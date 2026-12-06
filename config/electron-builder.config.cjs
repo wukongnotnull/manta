@@ -940,9 +940,9 @@ module.exports = {
         to: 'MacOS/orca-provider-exec'
       }
     ],
-    // Allow arch-specific bundled binaries to coexist across x64/arm64 slices during universal merge.
+    // Allow arch-specific bundled binaries (including arm64-only Metal dylibs) to coexist during universal merge.
     x64ArchFiles:
-      'Contents/Resources/{agent-browser-darwin-*,ripgrep/darwin-*,node_modules/@napi-rs/canvas-darwin-*,node_modules/@transcribe-cpp/darwin-*,node_modules/@parcel/watcher-darwin-*}',
+      'Contents/Resources/{agent-browser-darwin-*,ripgrep/**,node_modules/@napi-rs/**,node_modules/@transcribe-cpp/**,node_modules/@parcel/**,node_modules/@koromix/**}',
     target: [
       {
         target: 'dmg',

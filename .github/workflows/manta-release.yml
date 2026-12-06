@@ -58,7 +58,7 @@ jobs:
           pnpm run build:desktop
           pnpm run build:native
           pnpm run ensure:electron-runtime
-          pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg --universal
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg --universal --publish never
           ls -lh dist/*.dmg
 
       - name: Upload macOS Universal DMG to Release
@@ -104,7 +104,7 @@ jobs:
         run: |
           pnpm run build:desktop
           pnpm run ensure:electron-runtime
-          pnpm exec electron-builder --config config/electron-builder.config.cjs --win nsis --x64
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --win nsis --x64 --publish never
           VERSION="${{ steps.meta.outputs.version }}"
           EXE_FILE=$(ls dist/*.exe | head -n 1)
           cp "$EXE_FILE" "dist/Manta-${VERSION}-win-x64-setup.exe"
@@ -158,7 +158,7 @@ jobs:
         run: |
           pnpm run build:desktop
           pnpm run ensure:electron-runtime
-          pnpm exec electron-builder --config config/electron-builder.config.cjs --linux AppImage deb --x64
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --linux AppImage deb --x64 --publish never
           VERSION="${{ steps.meta.outputs.version }}"
           APPIMAGE=$(ls dist/*.AppImage | head -n 1)
           DEB=$(ls dist/*.deb | head -n 1)
