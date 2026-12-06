@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 64" width="184" height="64" fill="none">
+  <defs>
+    <linearGradient id="clay-bg" x1="32" y1="4" x2="32" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97757"/>
+      <stop offset="100%" stop-color="#c6613f"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem -->
+  <g transform="translate(4, 4) scale(0.56)">
+    <rect x="0" y="0" width="100" height="100" rx="23" fill="url(#clay-bg)"/>
+    <rect x="1" y="1" width="98" height="98" rx="22" stroke="#f09978" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M 50 25.5 C 55.5 25.5 57.5 22 55.5 17.2 C 59.8 19.8 62.2 24.5 62.2 29.5 C 71.5 36.2 83.2 42.8 90.0 55.2 C 79.5 52.8 70.0 53.2 61.5 59.0 C 56.2 62.6 53.2 66.2 52.2 70.5 L 50.6 87.2 C 50.4 88.6 49.6 88.6 49.4 87.2 L 47.8 70.5 C 46.8 66.2 43.8 62.6 38.5 59.0 C 30.0 53.2 20.5 52.8 10.0 55.2 C 16.8 42.8 28.5 36.2 37.8 29.5 C 37.8 24.5 40.2 19.8 44.5 17.2 C 42.5 22 44.5 25.5 50 25.5 Z" fill="#fcfcfb"/>
+    <path d="M 50 25.5 C 55.5 25.5 57.5 22 55.5 17.2 C 59.8 19.8 62.2 24.5 62.2 29.5 C 71.5 36.2 83.2 42.8 90.0 55.2 C 79.5 52.8 70.0 53.2 61.5 59.0 C 56.2 62.6 53.2 66.2 52.2 70.5 L 50.6 87.2 C 50.4 88.6 50 88.6 50 88.2 Z" fill="#efeee9"/>
+    <path d="M 10.0 55.2 C 20.5 52.8 30.0 53.2 38.5 59.0 C 43.8 62.6 46.8 66.2 47.8 70.5 C 43.0 62.0 34.0 54.0 25.5 49.0 C 20.5 49.0 15.0 51.5 10.0 55.2 Z" fill="#e4e2dc"/>
+    <path d="M 90.0 55.2 C 79.5 52.8 70.0 53.2 61.5 59.0 C 56.2 62.6 53.2 66.2 52.2 70.5 C 57.0 62.0 66.0 54.0 74.5 49.0 C 79.5 49.0 85.0 51.5 90.0 55.2 Z" fill="#dcd9d1"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="74" y="43" fill="#fcfcfb" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="650" letter-spacing="-0.03em">Manta</text>
+</svg>

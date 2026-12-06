@@ -276,7 +276,7 @@ export function createUiPreferenceActions(set: UISliceSet, get: UISliceGet): Par
 
     agentDashboardDrawerOpen: false,
     setAgentDashboardDrawerOpen: (open) => set({ agentDashboardDrawerOpen: open }),
-    statusBarVisible: true,
+    statusBarVisible: false,
     setStatusBarVisible: (v) => {
       window.api.ui.set({ statusBarVisible: v }).catch(console.error)
       set({ statusBarVisible: v })

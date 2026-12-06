@@ -1795,7 +1795,7 @@
       "df1d56bf87": "La vista del espacio de trabajo tuvo un error.",
       "9e0b441a91": "Alternar barra lateral derecha",
       "e81217c1b7": "Ocultar nombre de la aplicación",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "Manta",
       "8b0b8eb54f": "Menú de aplicaciones",
       "caea5b51b9": "Reiniciar ahora",
       "0a9e810705": "Hasta que reinicies, los cambios no se guardarán. Tus pestañas anteriores siguen guardadas en disco.",
@@ -3314,8 +3314,8 @@
       },
       "Landing": {
         "f9eaa9e12d": "Agregar proyecto",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "logotipo de Orca",
+        "6ca6ff404e": "MANTA",
+        "520304a067": "logotipo de Manta",
         "c1cf168479": "Ocultar",
         "00cee697c1": "Ejecuta \"gh auth login\" en una terminal para conectar tu cuenta de GitHub.",
         "9f96d018b7": "La CLI de GitHub no está autenticada",
@@ -16443,10 +16443,10 @@
           "90b5d2e363": "macOS no está entregando las notificaciones de Orca"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Bienvenido a Orca",
+          "1b5e182e9f": "Bienvenido a Manta",
           "adaa0aa627": "Vaya al paso de incorporación {{value0}}: {{value1}}",
-          "a249f81538": "Orca",
-          "277ba45540": "Incorporación de Orca",
+          "a249f81538": "Manta",
+          "277ba45540": "Incorporación de Manta",
           "97c42cda00": "Instale la CLI de GitHub para:",
           "ae3b00ca82": "Configurar tareas de GitHub",
           "ff92d15436": "Orca te notificará cuando los agentes terminen o necesiten ayuda.",

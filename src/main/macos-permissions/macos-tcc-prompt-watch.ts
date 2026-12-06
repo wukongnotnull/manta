@@ -9,6 +9,12 @@ export type LogStreamChild = ChildProcessByStdio<Writable, Readable, Readable>
 
 // TCC can attribute terminal access to the detached helper independently of the main app.
 const ORCA_RESPONSIBLE_IDENTIFIERS = new Set([
+  'dev.manta.app',
+  'dev.manta.app.helper',
+  'dev.manta.app.dev',
+  'dev.manta.app.dev.helper',
+  'dev.manta.app.local',
+  'dev.manta.app.local.helper',
   'com.stablyai.orca',
   'com.stablyai.orca.helper',
   'com.stablyai.orca.dev',

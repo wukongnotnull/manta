@@ -45,9 +45,11 @@ export async function flushOrchestrationStdout(): Promise<void> {
 }
 
 export function isDevCliInvocation(): boolean {
+  const userDataPath = process.env.ORCA_USER_DATA_PATH
   return (
     process.env.ORCA_DEV_CLI_INVOCATION === '1' ||
-    (process.env.ORCA_USER_DATA_PATH?.includes('orca-dev') ?? false)
+    (userDataPath?.includes('manta-dev') ?? false) ||
+    (userDataPath?.includes('orca-dev') ?? false)
   )
 }
 

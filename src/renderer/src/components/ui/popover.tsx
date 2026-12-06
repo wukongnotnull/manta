@@ -18,13 +18,13 @@ const consumerPreventedWheelEvents = new WeakSet<WheelEvent>()
 type PopoverTone = 'default' | 'inverted' | 'menu' | 'panel'
 
 const FLOATING_SHADOW =
-  'shadow-[0_16px_36px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.14)] dark:shadow-[0_20px_44px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.04)]'
+  'shadow-[0_8px_24px_rgba(0,0,0,0.12),0_2px_6px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.18)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.44),0_2px_8px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.1)]'
 
 const popoverToneVariants = cva('', {
   variants: {
     tone: {
       default: cn(
-        'overflow-hidden rounded-md border border-floating-border bg-floating-surface text-popover-foreground backdrop-blur-2xl',
+        'overflow-hidden rounded-[10px] border border-floating-border bg-floating-surface text-popover-foreground backdrop-blur-2xl',
         FLOATING_SHADOW
       ),
       // The callout arrow sits outside the box.
@@ -196,7 +196,7 @@ function PopoverContent({
             sideOffset={sideOffset}
             // Match dropdown surface/border/shadow tokens so popovers remain distinct from the dark canvas.
             className={cn(
-              'z-[60] outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+              'z-[60] outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:ease-[cubic-bezier(0.34,1.3,0.64,1)] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
               popoverToneVariants({ tone }),
               wheelScroll && 'popover-wheel-scroll',
               className

@@ -12,7 +12,7 @@ export const DEFAULT_EXPERIMENTAL_SETTINGS = {
   experimentalNewWorktreeCardStyle: true,
   experimentalWorktreeCardV2: true,
   // New profiles only; saved profiles without a choice keep both off (keepAppRailAndActivityCenterOffForExistingProfiles).
-  experimentalAppRail: true,
+  experimentalAppRail: false,
   experimentalRustTerminalHost: false,
   experimentalActivityCenter: true,
   experimentalEphemeralVms: false,

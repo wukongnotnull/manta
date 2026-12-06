@@ -2529,7 +2529,7 @@
       "df1d56bf87": "Çalışma alanı kabuğu bir hatayla karşılaştı.",
       "9e0b441a91": "Sağ kenar çubuğunu aç/kapat",
       "e81217c1b7": "Uygulama Adını Gizle",
-      "5096cbbc86": "Orca",
+      "5096cbbc86": "Manta",
       "8b0b8eb54f": "Uygulama menüsü",
       "caea5b51b9": "Şimdi yeniden başlat",
       "0a9e810705": "Değişiklikler yeniden başlatana kadar kaydedilmeyecek. Önceki sekmeleriniz diskte güvende.",
@@ -4036,8 +4036,8 @@
       },
       "Landing": {
         "f9eaa9e12d": "Proje ekle",
-        "6ca6ff404e": "ORCA",
-        "520304a067": "Orca logosu",
+        "6ca6ff404e": "MANTA",
+        "520304a067": "Manta logosu",
         "c1cf168479": "Gizle",
         "00cee697c1": "GitHub hesabınızı bağlamak için bir terminalde \"gh auth login\" komutunu çalıştırın.",
         "9f96d018b7": "GitHub CLI kimlik doğrulaması yapılmamış",
@@ -16993,10 +16993,10 @@
           "90b5d2e363": "macOS, Orca bildirimlerini iletmiyor"
         },
         "OnboardingFlow": {
-          "1b5e182e9f": "Orca'ya Hoş Geldiniz",
+          "1b5e182e9f": "Manta'ya Hoş Geldiniz",
           "adaa0aa627": "Onboarding adımı {{value0}}'a git: {{value1}}",
-          "a249f81538": "Orca",
-          "277ba45540": "Orca onboarding",
+          "a249f81538": "Manta",
+          "277ba45540": "Manta onboarding",
           "97c42cda00": "Şunlar için GitHub CLI'yi kurun:",
           "ae3b00ca82": "GitHub görevlerini ayarla",
           "ff92d15436": "Orca, ajanlar işlerini bitirdiğinde veya yardıma ihtiyaç duyduğunda size bildirim gönderecek.",

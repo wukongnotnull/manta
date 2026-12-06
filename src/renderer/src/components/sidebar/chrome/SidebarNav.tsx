@@ -1,5 +1,5 @@
 import React from 'react'
-import { BookOpen, CalendarClock, EyeOff, Files, Search, Smartphone } from 'lucide-react'
+import { BookOpen, CalendarClock, EyeOff, Files, Plus, Search, Smartphone } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
@@ -16,6 +16,7 @@ import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { useBotsEnabled } from '@/lib/bot-catalog'
 import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
+import { openWorkspaceCreationComposerWithTourHandoff } from '../../contextual-tours/workspace-creation-tour-handoff'
 
 export function shouldShowMobileButton(
   settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
@@ -100,9 +101,21 @@ const SidebarNav = React.memo(function SidebarNav() {
 
   return (
     <div
-      className="flex flex-col gap-0.5 px-2 pt-2 pb-1"
+      className="flex flex-col gap-1 px-2.5 pt-2.5 pb-1.5"
       data-contextual-tour-target="sidebar-navigation"
     >
+      <Button
+        type="button"
+        variant="default"
+        size="sm"
+        onClick={openWorkspaceCreationComposerWithTourHandoff}
+        className="mb-1 w-full justify-start"
+      >
+        <Plus className="size-4 shrink-0" strokeWidth={2.25} />
+        <span className="truncate">
+          {t('auto.components.sidebar.SidebarHeader.92154beb7e', 'New workspace')}
+        </span>
+      </Button>
       <button
         type="button"
         onClick={() => openModal('worktree-palette')}
@@ -114,7 +127,7 @@ const SidebarNav = React.memo(function SidebarNav() {
                 'Search worktrees and browser tabs'
               )
         }
-        className="group flex w-full items-center gap-2 rounded-md bg-worktree-sidebar-foreground/5 px-2 py-1.5 text-left text-[13px] font-medium tracking-tight text-worktree-sidebar-foreground/60 transition-colors hover:bg-worktree-sidebar-foreground/8"
+        className="group flex w-full items-center gap-2 rounded-lg bg-worktree-sidebar-foreground/5 px-2.5 py-1.5 text-left text-[13px] font-medium tracking-tight text-worktree-sidebar-foreground/65 transition-colors hover:bg-worktree-sidebar-foreground/8"
       >
         <Search
           className={`size-4 shrink-0 ${SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME}`}

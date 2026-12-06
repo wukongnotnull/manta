@@ -2,7 +2,7 @@
 @property --shimmer-angle {
   syntax: '<angle>';
   inherits: true;
-  initial-value: 20deg;
+  initial-value: 15deg;
 }
 @property --shimmer-image {
   syntax: '*';

@@ -12,6 +12,17 @@ import { DEFAULT_UI_LOCALE } from './ui-locale'
 import type { PluginLanguagePackRegistration } from '../plugins/artifacts/plugin-language-pack-artifact'
 import { replacePluginLanguagePackResources } from '../plugins/plugin-language-pack-i18n-resources'
 
+const BRAND_ORCA_RE = /(?<![/@.A-Za-z0-9_-])Orca(?![.A-Za-z0-9_-])/g
+const BRAND_ORCA_UPPER_RE = /(?<![/@.A-Za-z0-9_-])ORCA(?![.A-Za-z0-9_-])/g
+
+// Map upstream UI copy at render time so locale catalogs stay mergeable with upstream/main.
+function applyMantaBrandCopy(text: string): string {
+  if (!text.includes('Orca') && !text.includes('ORCA')) {
+    return text
+  }
+  return text.replace(BRAND_ORCA_RE, 'Manta').replace(BRAND_ORCA_UPPER_RE, 'MANTA')
+}
+
 export type OrcaI18n = {
   i18n: I18nInstance
   translate: (key: string, fallback: string, options?: TOptions) => string
@@ -71,7 +82,9 @@ export function createOrcaI18n(options: {
   return {
     i18n,
     translate: (key, fallback, translateOptions) => {
-      const value = i18n.t(key, withEnglishPluralDefault(fallback, translateOptions))
+      const value = applyMantaBrandCopy(
+        i18n.t(key, withEnglishPluralDefault(fallback, translateOptions))
+      )
       return isPseudoLocalizationLocale(i18n.language) ? pseudoLocalizeString(value) : value
     },
     setPluginLanguagePacks: (packs) => {

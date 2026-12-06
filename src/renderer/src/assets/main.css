@@ -224,7 +224,7 @@
   --color-git-graph-lane-5: var(--git-graph-lane-5);
   --color-annotation-highlight: var(--annotation-highlight);
   --color-search-match: var(--markdown-search-match);
-  --shadow-floating: 0 10px 24px rgb(0 0 0 / 0.18);
+  --shadow-floating: 0 8px 24px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08);
   --shadow-notice: var(--notice-shadow);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -267,8 +267,8 @@
 
 :root {
   --workspace-tab-row-height: 32px;
-  --card-gutter: 6px;
-  --pane-card-gap: 6px;
+  --card-gutter: 8px;
+  --pane-card-gap: 8px;
   --tab-strip-gap: 6px;
   --tab-strip-inset: 6px;
   --pill-height: 26px;
@@ -277,13 +277,13 @@
   /* How far a split divider's invisible grab area reaches past its visible line. */
   --divider-grab-reach: 7px;
   --divider-hover-delay: 200ms;
-  --app-header-height: 36px;
+  --app-header-height: 40px;
   --app-font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: var(--app-font-family);
   --font-mono:
     'SF Mono', SFMono-Regular, ui-monospace, 'Cascadia Code', Menlo, Consolas, 'Liberation Mono',
     monospace;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --orca-security-background: #fff;
   --orca-security-foreground: #0a0a0a;
   --orca-security-card: #fff;
@@ -303,9 +303,9 @@
   --orca-security-ring: #a1a1a1;
   --orca-security-floating-surface: rgba(255, 255, 255, 0.82);
   --orca-security-dialog-surface: rgba(255, 255, 255, 0.96);
-  --background: #fff;
+  --background: #fcfcfb;
   --editor-surface: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: #0b0b0b;
   --chat-canvas-mix: 0%;
   --chat-foreground-mix: 88%;
   --chat-strong-mix: 98%;
@@ -319,37 +319,37 @@
   --chat-inline-code-base: var(--chat-canvas);
   --chat-inline-code-border-mix: 9%;
   --chat-composer-mix: 0%;
-  --chat-composer-base: var(--chat-canvas);
-  --chat-composer-border-mix: 11%;
+  --chat-composer-base: var(--card);
+  --chat-composer-border-mix: 10%;
   --chat-selection-mix: 30%;
   --chat-content-max-width: 46rem;
   /* Why: unitless so each markdown surface multiplies it by its own font size; zoom keeps characters per line. */
   --markdown-reading-measure-em: 60;
-  --card: #fff;
-  --card-foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0b0b0b;
   /* Why: another product's logo is drawn for a white backdrop in both themes. */
-  --brand-mark: #fff;
-  --brand-mark-foreground: #0a0a0a;
-  --popover: #fff;
-  --popover-foreground: #0a0a0a;
+  --brand-mark: #ffffff;
+  --brand-mark-foreground: #0b0b0b;
+  --popover: #ffffff;
+  --popover-foreground: #0b0b0b;
   /* Glass tints for menus and dialogs; a plugin theme replaces both with its --popover. */
-  --floating-surface: rgba(255, 255, 255, 0.82);
-  --dialog-surface: color-mix(in srgb, var(--background) 96%, transparent);
+  --floating-surface: rgba(255, 255, 255, 0.92);
+  --dialog-surface: color-mix(in srgb, var(--card) 98%, transparent);
   /* Built-in floating outlines and menu separators; app themes override via --floating-border / --menu-separator. */
-  --floating-border-default: rgb(0 0 0 / 0.14);
-  --menu-border-default: rgb(0 0 0 / 0.07);
-  --menu-separator-default: rgb(0 0 0 / 0.07);
-  --primary: #171717;
-  --primary-foreground: #fafafa;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #171717;
-  --muted: #f5f5f5;
-  --muted-foreground: #696969;
-  --accent: #f5f5f5;
-  --accent-foreground: #171717;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #a1a1a1;
+  --floating-border-default: rgb(11 11 11 / 0.12);
+  --menu-border-default: rgb(11 11 11 / 0.08);
+  --menu-separator-default: rgb(11 11 11 / 0.08);
+  --primary: #c6613f;
+  --primary-foreground: #fcfcfb;
+  --secondary: #f0efec;
+  --secondary-foreground: #0b0b0b;
+  --muted: #f0efec;
+  --muted-foreground: #6d6b67;
+  --accent: #eae9e4;
+  --accent-foreground: #0b0b0b;
+  --border: rgb(11 11 11 / 0.1);
+  --input: rgb(11 11 11 / 0.16);
+  --ring: #d97757;
   --terminal-pane-locate: var(--color-blue-600);
   --ai-action-accent: var(--color-violet-500);
   /* Use one question hue across surfaces, distinct from working-yellow. */
@@ -380,22 +380,22 @@
   --chart-3: var(--color-blue-600);
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
-  --worktree-sidebar: #f5f5f5;
-  --worktree-sidebar-foreground: #0a0a0a;
-  --worktree-sidebar-accent: #eaeaea;
-  --worktree-sidebar-accent-foreground: #171717;
-  --worktree-sidebar-border: #e5e5e5;
-  --worktree-sidebar-section-divider: #d4d4d8;
-  --worktree-sidebar-ring: #a1a1a1;
+  --worktree-sidebar: #f9f9f7;
+  --worktree-sidebar-foreground: #0b0b0b;
+  --worktree-sidebar-accent: #eae9e4;
+  --worktree-sidebar-accent-foreground: #0b0b0b;
+  --worktree-sidebar-border: rgb(11 11 11 / 0.09);
+  --worktree-sidebar-section-divider: rgb(11 11 11 / 0.14);
+  --worktree-sidebar-ring: #d97757;
   --sidebar-seam-border: none;
-  --sidebar: #fafafa;
-  --sidebar-foreground: #0a0a0a;
-  --sidebar-primary: #171717;
-  --sidebar-primary-foreground: #fafafa;
-  --sidebar-accent: #f5f5f5;
-  --sidebar-accent-foreground: #171717;
-  --sidebar-border: #e5e5e5;
-  --sidebar-ring: #a1a1a1;
+  --sidebar: #f9f9f7;
+  --sidebar-foreground: #0b0b0b;
+  --sidebar-primary: #c6613f;
+  --sidebar-primary-foreground: #fcfcfb;
+  --sidebar-accent: #f0efec;
+  --sidebar-accent-foreground: #0b0b0b;
+  --sidebar-border: rgb(11 11 11 / 0.09);
+  --sidebar-ring: #d97757;
   --terminal-pane-title-on-dark-fg: rgb(255 255 255 / 0.49);
   --terminal-pane-title-on-dark-active-fg: rgb(255 255 255 / 0.58);
   --terminal-pane-title-on-dark-input-fg: rgb(255 255 255 / 0.7);
@@ -487,9 +487,9 @@
   --orca-security-ring: #737373;
   --orca-security-floating-surface: rgba(0, 0, 0, 0.72);
   --orca-security-dialog-surface: rgba(23, 23, 23, 0.96);
-  --background: #0a0a0a;
-  --editor-surface: #1e1e1e;
-  --foreground: #f0f0f0;
+  --background: #151515;
+  --editor-surface: #1a1a19;
+  --foreground: #f0efec;
   --chat-canvas-mix: 5%;
   --chat-foreground-mix: 88%;
   --chat-strong-mix: 98%;
@@ -507,28 +507,29 @@
   --chat-composer-border-mix: 9%;
   --chat-selection-mix: 40%;
   --chat-content-max-width: 46rem;
-  --card: #171717;
-  --card-foreground: #f0f0f0;
-  --brand-mark: #fff;
-  --brand-mark-foreground: #0a0a0a;
-  --popover: #171717;
-  --popover-foreground: #f0f0f0;
-  --floating-surface: rgba(0, 0, 0, 0.72);
-  --dialog-surface: rgba(23, 23, 23, 0.96);
+  --card: #1a1a19;
+  --card-foreground: #f0efec;
+  --brand-mark: #fcfcfb;
+  --brand-mark-foreground: #0b0b0b;
+  --popover: #2c2c2a;
+  --popover-foreground: #f0efec;
+  --floating-surface: rgba(32, 32, 31, 0.9);
+  --dialog-surface: rgba(26, 26, 25, 0.97);
   --floating-border-default: rgb(255 255 255 / 0.14);
-  --menu-border-default: rgb(255 255 255 / 0.09);
+  --menu-border-default: rgb(255 255 255 / 0.1);
   --menu-separator-default: rgb(255 255 255 / 0.1);
-  --primary: #e5e5e5;
-  --primary-foreground: #171717;
-  --secondary: #262626;
-  --secondary-foreground: #f0f0f0;
-  --muted: #262626;
-  --muted-foreground: #acacac;
-  --accent: #404040;
-  --accent-foreground: #f0f0f0;
-  --border: rgb(255 255 255 / 0.07);
-  --input: rgb(255 255 255 / 0.15);
-  --ring: #737373;
+  --shadow-floating: 0 8px 24px rgb(0 0 0 / 0.36), 0 2px 6px rgb(0 0 0 / 0.22);
+  --primary: #d97757;
+  --primary-foreground: #0b0b0b;
+  --secondary: #20201f;
+  --secondary-foreground: #f0efec;
+  --muted: #20201f;
+  --muted-foreground: #a5a49a;
+  --accent: #2c2c2a;
+  --accent-foreground: #f0efec;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.18);
+  --ring: #d97757;
   --terminal-pane-locate: var(--color-blue-400);
   --ai-action-accent: var(--color-violet-400);
   --agent-question: var(--color-orange-500);
@@ -547,24 +548,24 @@
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
   /* Mirror light mode’s lifted worktree sidebar above the dark canvas. */
-  --worktree-sidebar: #2a2a2a;
-  --worktree-sidebar-foreground: #f0f0f0;
-  --worktree-sidebar-accent: #353535;
-  --worktree-sidebar-accent-foreground: #f0f0f0;
-  /* Match --border / --sidebar-border (7%) so the left sidebar's divider lines
-     aren't brighter than the rest of the UI in dark mode (#5906). */
-  --worktree-sidebar-border: rgb(255 255 255 / 0.07);
+  --worktree-sidebar: #0b0b0b;
+  --worktree-sidebar-foreground: #f0efec;
+  --worktree-sidebar-accent: #20201f;
+  --worktree-sidebar-accent-foreground: #f0efec;
+  /* Match --border / --sidebar-border so the left sidebar's divider lines
+     stay subtle and consistent across dark surfaces. */
+  --worktree-sidebar-border: rgb(255 255 255 / 0.09);
   --worktree-sidebar-section-divider: rgb(255 255 255 / 0.14);
-  --worktree-sidebar-ring: #737373;
+  --worktree-sidebar-ring: #d97757;
   --sidebar-seam-border: none;
-  --sidebar: #171717;
-  --sidebar-foreground: #f0f0f0;
-  --sidebar-primary: #1447e6;
-  --sidebar-primary-foreground: #f0f0f0;
-  --sidebar-accent: #262626;
-  --sidebar-accent-foreground: #f0f0f0;
-  --sidebar-border: rgb(255 255 255 / 0.07);
-  --sidebar-ring: #525252;
+  --sidebar: #0b0b0b;
+  --sidebar-foreground: #f0efec;
+  --sidebar-primary: #d97757;
+  --sidebar-primary-foreground: #0b0b0b;
+  --sidebar-accent: #20201f;
+  --sidebar-accent-foreground: #f0efec;
+  --sidebar-border: rgb(255 255 255 / 0.09);
+  --sidebar-ring: #d97757;
   --terminal-pane-title-on-dark-fg: rgb(255 255 255 / 0.49);
   --terminal-pane-title-on-dark-active-fg: rgb(255 255 255 / 0.58);
   --terminal-pane-title-on-dark-input-fg: rgb(255 255 255 / 0.7);
@@ -648,10 +649,10 @@
   --status-warning-border: color-mix(in srgb, var(--status-warning) 25%, transparent);
   /* Warning text on a plain surface; the bare hue is ~3:1 on light backgrounds. */
   --status-warning-foreground: color-mix(in srgb, var(--status-warning) 70%, var(--foreground));
-  /* GitHub's own hues for the two callout kinds no status token covers. */
-  --callout-note: #0969da;
+  /* Manta Editorial Warmth terracotta accent (clears 4.5:1 on light surfaces and with light ink). */
+  --callout-note: #b85332;
   /* Keep in step with accentInkHex (src/shared/color/accent-ink.ts): white reads better on this accent. */
-  --theme-accent-foreground: #fafafa;
+  --theme-accent-foreground: #fcfcfb;
   --callout-important: #8250df;
   --git-decoration-added: #587c0c;
   --git-decoration-modified: #895503;
@@ -689,9 +690,9 @@
   --status-warning-border: color-mix(in srgb, var(--status-warning) 25%, transparent);
   /* Warning text on a plain surface; the bare hue is ~3:1 on light backgrounds. */
   --status-warning-foreground: color-mix(in srgb, var(--status-warning) 70%, var(--foreground));
-  --callout-note: #4493f8;
+  --callout-note: #d97757;
   /* Keep in step with accentInkHex (src/shared/color/accent-ink.ts): near-black reads better on this accent. */
-  --theme-accent-foreground: #171717;
+  --theme-accent-foreground: #151515;
   --callout-important: #ab7df8;
   --git-decoration-added: #81b88b;
   --git-decoration-modified: #e2c08d;
@@ -708,6 +709,15 @@
   --diff-removed-background: color-mix(in srgb, var(--diff-removed) 18%, transparent);
   --diff-removed-gutter: color-mix(in srgb, var(--diff-removed) 32%, transparent);
   --diff-removed-emphasis: color-mix(in srgb, var(--diff-removed) 20%, transparent);
+}
+
+/* CDS dark-mode optical font-weight compensation to counter light-on-dark halation. */
+.dark .font-medium {
+  font-variation-settings: 'wght' 465;
+}
+
+.dark .font-semibold {
+  font-variation-settings: 'wght' 560;
 }
 
 .plugin-security-chrome {
@@ -2992,21 +3002,23 @@ html.native-shell .app-layout {
   animation: none;
 }
 
-/* The worker chip's running dot grid: an opacity-only wave (compositor), each cell delayed by its diagonal. */
+/* The worker chip's running dot grid: CDS tri-dot wave bounce + luminance pulse. */
 @keyframes worker-dock-dot-wave {
   0%,
   60%,
   100% {
-    opacity: 0.3;
+    opacity: 0.32;
+    transform: translateY(0);
   }
   25% {
-    opacity: 0.9;
+    opacity: 1;
+    transform: translateY(-1.5px);
   }
 }
 
 .worker-dock-dot-grid > * {
   opacity: 0.9;
-  animation: worker-dock-dot-wave 2s ease-in-out infinite both;
+  animation: worker-dock-dot-wave 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite both;
 }
 
 /* Offscreen, the cells drop the wave instead of pausing it, so the reveal re-anchors their phase. */
@@ -3252,6 +3264,51 @@ html.native-shell .app-layout {
   }
 }
 
+/* CDS Composer dual-ring floating elevation + 3-layer clay focus halo. */
+.native-chat-composer-card {
+  border-radius: 14px;
+  box-shadow:
+    0 4px 20px rgb(0 0 0 / 0.04),
+    0 1px 2px rgb(0 0 0 / 0.03);
+  transition:
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.native-chat-composer-card:hover {
+  box-shadow:
+    0 4px 24px rgb(0 0 0 / 0.07),
+    0 1px 3px rgb(0 0 0 / 0.04);
+}
+
+.native-chat-composer-card:focus-within {
+  border-color: var(--ring);
+  box-shadow:
+    0 4px 24px rgb(0 0 0 / 0.06),
+    0 0 0 1px var(--ring),
+    0 0 8px 1px color-mix(in srgb, var(--ring) 22%, transparent);
+}
+
+.dark .native-chat-composer-card {
+  box-shadow:
+    0 4px 20px rgb(0 0 0 / 0.36),
+    inset 0 1px 0 rgb(255 255 255 / 0.07);
+}
+
+.dark .native-chat-composer-card:hover {
+  box-shadow:
+    0 4px 24px rgb(0 0 0 / 0.48),
+    inset 0 1px 0 rgb(255 255 255 / 0.11);
+}
+
+.dark .native-chat-composer-card:focus-within {
+  border-color: var(--ring);
+  box-shadow:
+    0 4px 24px rgb(0 0 0 / 0.48),
+    0 0 0 1px var(--ring),
+    0 0 10px 1px color-mix(in srgb, var(--ring) 28%, transparent);
+}
+
 /* Text handed to a chat composer for the user to finish, or a bot's Up next its row's count points to: one bright ring and halo that hold for 1s, then fade into its own shadow.
    On the box itself, not a pseudo-element, because its paint containment would clip an outer halo.
    2s matches NATIVE_CHAT_COMPOSER_GLOW_MS. */
@@ -3263,9 +3320,73 @@ html.native-shell .app-layout {
   0%,
   50% {
     box-shadow:
-      0 0 0 1px var(--ring),
-      0 0 16px color-mix(in srgb, var(--chat-foreground) 35%, transparent);
+      0 0 0 1.5px var(--ring),
+      0 0 16px color-mix(in srgb, var(--ring) 32%, transparent);
   }
+}
+
+/* CDS 28px Zero-JS scroll-driven fade masks for chat transcript and sidebar lists. */
+@property --cds-scroll-fade-top {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --cds-scroll-fade-bottom {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes cds-scroll-fade-top-track {
+  0% {
+    --cds-scroll-fade-top: 0px;
+  }
+  8%,
+  100% {
+    --cds-scroll-fade-top: 28px;
+  }
+}
+
+@keyframes cds-scroll-fade-bottom-track {
+  0%,
+  92% {
+    --cds-scroll-fade-bottom: 28px;
+  }
+  100% {
+    --cds-scroll-fade-bottom: 0px;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-native-chat-scroll],
+  .worktree-sidebar-scrollbar {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 var(--cds-scroll-fade-top),
+      #000 calc(100% - var(--cds-scroll-fade-bottom)),
+      transparent 100%
+    );
+    animation:
+      cds-scroll-fade-top-track linear both,
+      cds-scroll-fade-bottom-track linear both;
+    animation-timeline: scroll(self y);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-native-chat-scroll],
+  .worktree-sidebar-scrollbar {
+    animation: none;
+    mask-image: none;
+  }
+}
+
+:root[data-reduce-effects] [data-native-chat-scroll],
+:root[data-reduce-effects] .worktree-sidebar-scrollbar {
+  animation: none;
+  mask-image: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

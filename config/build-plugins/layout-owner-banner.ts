@@ -64,7 +64,7 @@ export function createLayoutOwnerBanner(buildEnabled = layoutOwnerBuildRequested
       }
       // The userData configureDevUserDataPath picks later, before Electron's own default.
       let dir = env.ORCA_E2E_USER_DATA_DIR
-      if (!dir && !app.isPackaged) dir = env.ORCA_DEV_USER_DATA_PATH || path.join(appData(), 'orca-dev')
+      if (!dir && !app.isPackaged) dir = env.ORCA_DEV_USER_DATA_PATH || path.join(appData(), 'manta-dev')
       if (!dir) dir = process.platform === 'win32' ? path.win32.join(appData(), app.getName()) : app.getPath('userData')
       globalThis[${JSON.stringify(LAYOUT_OWNER_FLAG_DIR_KEY)}] = dir
       raw = require('node:fs').readFileSync(path.join(dir, source), 'utf8')

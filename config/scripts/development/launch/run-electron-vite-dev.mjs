@@ -50,8 +50,10 @@ import { prepareStandaloneDevMenuBar } from './dev-menu-bar.mjs'
 import * as menuBar from '../../native-build/macos/build-menu-bar-macos.mjs'
 import {
   DEV_BUNDLE_ID,
+  getDevBundleIconHash,
   getDevBundlePlistPatches,
-  getDevHelperPlistPatches
+  getDevHelperPlistPatches,
+  patchDevBundleIcon
 } from '../electron-bundle-cache/dev-electron-bundle-identity.mjs'
 
 // Clear inherited ELECTRON_RUN_AS_NODE from Electron-hosted terminals or child boots plain Node and returns npm electron stub.
@@ -120,7 +122,7 @@ function formatDevInstanceLabel(branch, worktreeName) {
 }
 
 function createDockTitle(branch, label) {
-  return `Orca: ${branch || label || 'dev'}`
+  return `Manta: ${branch || label || 'dev'}`
 }
 
 function seedDevInstanceIdentityEnv() {
@@ -161,7 +163,7 @@ function sanitizeMacAppBundleName(value) {
       .join('')
       .replace(/\s+/g, ' ')
       .trim()
-      .slice(0, 120) || 'Orca'
+      .slice(0, 120) || 'Manta'
   )
 }
 
@@ -203,7 +205,7 @@ function prepareMacDevElectronApp() {
     electronVersion = JSON.parse(readFileSync(electronPackagePath, 'utf8')).version ?? null
   } catch {}
 
-  const title = process.env.ORCA_DEV_DOCK_TITLE || 'Orca: dev'
+  const title = process.env.ORCA_DEV_DOCK_TITLE || 'Manta: dev'
   const identityKey = process.env.ORCA_DEV_INSTANCE_KEY || repoRoot
   // v11 stabilizes Info.plist/cdhash; ignored stale marker fields permit schema narrowing without another bump.
   const bundleLayoutVersion = 'stable-cdhash-dock-name-from-bundle-dir-v11'
@@ -230,6 +232,7 @@ function prepareMacDevElectronApp() {
       sourceAppPath,
       electronVersion,
       bundleLayoutVersion,
+      devIconHash: getDevBundleIconHash(repoRoot),
       plistPatches: [...getDevBundlePlistPatches(), ...getDevHelperPlistPatches()]
     },
     null,
@@ -299,6 +302,7 @@ function prepareMacDevElectronApp() {
   // Clone ~280MB bundle first; only plist/helper/signature bytes vary per branch/version.
   copyPrivateTree(sourceAppPath, appPath)
   restoreElectronFrameworkSymlinks(appPath)
+  patchDevBundleIcon(appPath, repoRoot)
 
   const plistPath = path.join(appPath, 'Contents', 'Info.plist')
   const helperPlistPath = path.join(

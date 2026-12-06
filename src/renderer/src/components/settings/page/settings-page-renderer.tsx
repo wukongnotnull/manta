@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { SettingsHeader } from '../navigation/SettingsHeader'
 import { getGeneralSubPageTitle } from '../general/general-sub-pages'
 import { ActiveSettingsSectionProvider } from '../section-layout/SettingsSection'
@@ -90,26 +91,22 @@ export function renderSettingsPage(
   t: Translate = translate
 ): React.JSX.Element {
   const { model, interactions, navigation, actions, view } = context
-  return (
+  const modal = (
     <div
-      ref={interactions.setSettingsRootNode}
-      className="settings-view-shell flex min-h-0 flex-1 overflow-hidden bg-background"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/45 p-5 sm:p-8 animate-in fade-in-0 duration-150"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          void interactions.closeSettingsPageWithPromptGuard()
+        }
+      }}
     >
-      <SettingsSidebar
-        settings={model.settings}
-        activeSectionId={model.activeSectionId}
-        generalGroups={view.generalNavGroups}
-        repoSections={view.repoNavSections}
-        searchCandidates={navigation.searchCandidates}
-        searchInputRef={interactions.searchInputRef}
-        // Deep-linked panes/modals own focus; plain entry focuses search.
-        searchAutoFocus={model.settingsNavigationTarget == null}
-        onBack={interactions.closeSettingsPageWithPromptGuard}
-        onSelectSection={actions.scrollToSection}
-        onOpenSearchResult={(result) => void actions.openSettingsSearchResult(result)}
-      />
-
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <div
+        ref={interactions.setSettingsRootNode}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('settings.breadcrumb.settings', 'Settings')}
+        className="settings-view-shell flex h-[min(86vh,780px)] w-[min(92vw,960px)] flex-col overflow-hidden rounded-2xl border border-floating-border bg-card text-foreground shadow-[0_24px_72px_rgba(0,0,0,0.24)] dark:shadow-[0_28px_84px_rgba(0,0,0,0.62),inset_0_1px_0_rgba(255,255,255,0.1)] animate-in fade-in-0 zoom-in-95 duration-200 ease-[cubic-bezier(0.34,1.3,0.64,1)]"
+      >
         <SettingsHeader
           title={
             // A bot's page is under Bots; its view draws its own crumb below.
@@ -148,84 +145,107 @@ export function renderSettingsPage(
             ) : null
           }
         />
-        <div
-          ref={interactions.setContentScrollNode}
-          className={cn(
-            'min-h-0 flex-1',
-            // Why a stable gutter: pages that start or stop scrolling must not shift sideways.
-            view.isFocusedShortcutsPane
-              ? 'overflow-hidden'
-              : 'overflow-y-auto scrollbar-sleek [scrollbar-gutter:stable]'
-          )}
-        >
-          <div
-            className={cn(
-              'mx-auto flex w-full flex-col gap-6 px-8 pt-6',
-              view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-24',
-              view.isFocusedSetupGuidePane || view.isWidePluginsPane ? 'max-w-6xl' : 'max-w-[784px]'
-            )}
-          >
-            {navigation.visibleNavSections.length === 0 ? (
-              <div className="flex min-h-[24rem] items-center justify-center rounded-2xl border border-dashed border-border/60 bg-card/30 text-sm text-muted-foreground">
-                {t(
-                  'auto.components.settings.Settings.noSettingsFoundForQuery',
-                  'No settings found for "{{value0}}"',
-                  { value0: model.settingsSearchQuery.trim() }
+
+        <div className="flex min-h-0 flex-1 overflow-hidden">
+          <SettingsSidebar
+            modal
+            settings={model.settings}
+            activeSectionId={model.activeSectionId}
+            generalGroups={view.generalNavGroups}
+            repoSections={view.repoNavSections}
+            searchCandidates={navigation.searchCandidates}
+            searchInputRef={interactions.searchInputRef}
+            // Deep-linked panes/modals own focus; plain entry focuses search.
+            searchAutoFocus={model.settingsNavigationTarget == null}
+            onBack={interactions.closeSettingsPageWithPromptGuard}
+            onSelectSection={actions.scrollToSection}
+            onOpenSearchResult={(result) => void actions.openSettingsSearchResult(result)}
+          />
+
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+            <div
+              ref={interactions.setContentScrollNode}
+              className={cn(
+                'min-h-0 flex-1',
+                // Why a stable gutter: pages that start or stop scrolling must not shift sideways.
+                view.isFocusedShortcutsPane
+                  ? 'overflow-hidden'
+                  : 'overflow-y-auto scrollbar-sleek [scrollbar-gutter:stable]'
+              )}
+            >
+              <div
+                className={cn(
+                  'mx-auto flex w-full flex-col gap-6 px-8 pt-6',
+                  view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-24',
+                  view.isFocusedSetupGuidePane || view.isWidePluginsPane
+                    ? 'max-w-6xl'
+                    : 'max-w-[784px]'
+                )}
+              >
+                {navigation.visibleNavSections.length === 0 ? (
+                  <div className="flex min-h-[24rem] items-center justify-center rounded-2xl border border-dashed border-border/60 bg-card/30 text-sm text-muted-foreground">
+                    {t(
+                      'auto.components.settings.Settings.noSettingsFoundForQuery',
+                      'No settings found for "{{value0}}"',
+                      { value0: model.settingsSearchQuery.trim() }
+                    )}
+                  </div>
+                ) : (
+                  <SettingsContentScrollElementProvider value={interactions.contentScrollElement}>
+                    <ActiveSettingsSectionProvider value={model.activeSectionId}>
+                      <PickedSettingsHostProvider
+                        value={model.isWebClient ? null : getSettingsHostServerName(model, t)}
+                      >
+                        {renderAgentsSettingsSection(context, t)}
+                        {renderMcpServersSettingsSection(context, t)}
+                        {renderAccountsSettingsSection(context, t)}
+                        {renderOrchestrationSettingsSection(context, t)}
+                        {renderLinearSettingsSection(context, t)}
+                        {renderDesktopCapabilitySettingsSections(context, t)}
+                        {renderOrcaAccountSettingsSection(context, t)}
+                        {renderSetupGuideSettingsSection(context, t)}
+                        {renderGeneralSettingsSection(context, t)}
+                        {renderWorkspaceCleanupSettingsSection(context, t)}
+                        {renderIntegrationsSettingsSection(context, t)}
+                        {renderBotsSettingsSections(context)}
+                        {renderMobileSettingsSection(context, t)}
+                        {renderAutomationsSettingsSection(context, t)}
+                        {renderArtifactsSettingsSection(context, t)}
+                        {renderShareSkillsSettingsSection(context, t)}
+                        {renderSharedLinksSettingsSection(context, t)}
+                        {renderSessionHistorySettingsSection(context, t)}
+                        {renderGitSettingsSection(context, t)}
+                        {renderTasksSettingsSection(context, t)}
+                        {renderTerminalSettingsSection(context, t)}
+                        {renderQuickCommandsSettingsSection(context, t)}
+                        {renderBrowserSettingsSection(context, t)}
+                        {renderMobileEmulatorSettingsSection(context, t)}
+                        {renderFloatingWorkspaceSettingsSection(context, t)}
+                        {renderAppearanceSettingsSection(context, t)}
+                        {renderChatSettingsSection(context)}
+                        {renderInputSettingsSection(context, t)}
+                        {renderNotificationsSettingsSection(context, t)}
+                        {renderShortcutsSettingsSection(context, t)}
+                        {renderStatsSettingsSection(context, t)}
+                        {renderServersSettingsSection(context, t)}
+                        {renderSshSettingsSection(context, t)}
+                        {renderDeveloperPermissionsSettingsSection(context, t)}
+                        {renderPrivacySettingsSection(context, t)}
+                        {renderAdvancedSettingsSection(context, t)}
+                        {renderDevSettingsSection(context, t)}
+                        {renderExperimentalSettingsSection(context, t)}
+                        {renderPluginsSettingsSection(context)}
+                        {renderProjectSettingsSections(context, t)}
+                      </PickedSettingsHostProvider>
+                    </ActiveSettingsSectionProvider>
+                  </SettingsContentScrollElementProvider>
                 )}
               </div>
-            ) : (
-              <SettingsContentScrollElementProvider value={interactions.contentScrollElement}>
-                <ActiveSettingsSectionProvider value={model.activeSectionId}>
-                  <PickedSettingsHostProvider
-                    value={model.isWebClient ? null : getSettingsHostServerName(model, t)}
-                  >
-                    {renderAgentsSettingsSection(context, t)}
-                    {renderMcpServersSettingsSection(context, t)}
-                    {renderAccountsSettingsSection(context, t)}
-                    {renderOrchestrationSettingsSection(context, t)}
-                    {renderLinearSettingsSection(context, t)}
-                    {renderDesktopCapabilitySettingsSections(context, t)}
-                    {renderOrcaAccountSettingsSection(context, t)}
-                    {renderSetupGuideSettingsSection(context, t)}
-                    {renderGeneralSettingsSection(context, t)}
-                    {renderWorkspaceCleanupSettingsSection(context, t)}
-                    {renderIntegrationsSettingsSection(context, t)}
-                    {renderBotsSettingsSections(context)}
-                    {renderMobileSettingsSection(context, t)}
-                    {renderAutomationsSettingsSection(context, t)}
-                    {renderArtifactsSettingsSection(context, t)}
-                    {renderShareSkillsSettingsSection(context, t)}
-                    {renderSharedLinksSettingsSection(context, t)}
-                    {renderSessionHistorySettingsSection(context, t)}
-                    {renderGitSettingsSection(context, t)}
-                    {renderTasksSettingsSection(context, t)}
-                    {renderTerminalSettingsSection(context, t)}
-                    {renderQuickCommandsSettingsSection(context, t)}
-                    {renderBrowserSettingsSection(context, t)}
-                    {renderMobileEmulatorSettingsSection(context, t)}
-                    {renderFloatingWorkspaceSettingsSection(context, t)}
-                    {renderAppearanceSettingsSection(context, t)}
-                    {renderChatSettingsSection(context)}
-                    {renderInputSettingsSection(context, t)}
-                    {renderNotificationsSettingsSection(context, t)}
-                    {renderShortcutsSettingsSection(context, t)}
-                    {renderStatsSettingsSection(context, t)}
-                    {renderServersSettingsSection(context, t)}
-                    {renderSshSettingsSection(context, t)}
-                    {renderDeveloperPermissionsSettingsSection(context, t)}
-                    {renderPrivacySettingsSection(context, t)}
-                    {renderAdvancedSettingsSection(context, t)}
-                    {renderDevSettingsSection(context, t)}
-                    {renderExperimentalSettingsSection(context, t)}
-                    {renderPluginsSettingsSection(context)}
-                    {renderProjectSettingsSections(context, t)}
-                  </PickedSettingsHostProvider>
-                </ActiveSettingsSectionProvider>
-              </SettingsContentScrollElementProvider>
-            )}
+            </div>
           </div>
         </div>
       </div>
     </div>
   )
+  return typeof document !== 'undefined' ? createPortal(modal, document.body) : modal
 }

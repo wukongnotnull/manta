@@ -58,6 +58,7 @@ type SettingsSidebarProps = {
   searchCandidates: readonly SettingsSearchResult[]
   searchInputRef?: RefObject<HTMLInputElement | null>
   searchAutoFocus?: boolean
+  modal?: boolean
   setupGuideProgress?: SettingsSetupGuideProgress
   onBack: () => void
   onSelectSection: (sectionId: string, checkout?: SettingsProjectHostSelection) => void
@@ -83,6 +84,7 @@ export function SettingsSidebar({
   searchCandidates,
   searchInputRef,
   searchAutoFocus = false,
+  modal = false,
   setupGuideProgress: setupGuideProgressProp,
   onBack,
   onSelectSection,
@@ -235,23 +237,30 @@ export function SettingsSidebar({
 
   return (
     <aside
-      className="flex w-[280px] shrink-0 flex-col border-r border-worktree-sidebar-border bg-worktree-sidebar"
-      style={leftSidebarStyle}
+      className={cn(
+        'flex shrink-0 flex-col border-r',
+        modal
+          ? 'w-[228px] border-border bg-card pt-3'
+          : 'w-[280px] border-worktree-sidebar-border bg-worktree-sidebar'
+      )}
+      style={modal ? undefined : leftSidebarStyle}
     >
       {/* Match SettingsHeader's 48px height so Back to app aligns across the sidebar edge. */}
-      <div className="box-border flex h-12 shrink-0 items-center px-3">
-        {/* Raw button matches navItemClassName's 12/24/48px rail geometry without Button restyle overrides. */}
-        <button
-          type="button"
-          onClick={onBack}
-          className="flex h-8 w-full items-center gap-2 rounded-lg px-3 text-left text-[13px] font-medium text-muted-foreground outline-none transition-colors hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50"
-        >
-          <ArrowLeft className="size-4 shrink-0" />
-          <span className="truncate">
-            {t('auto.components.settings.SettingsSidebar.60f8a673a7', 'Back to app')}
-          </span>
-        </button>
-      </div>
+      {!modal ? (
+        <div className="box-border flex h-12 shrink-0 items-center px-3">
+          {/* Raw button matches navItemClassName's 12/24/48px rail geometry without Button restyle overrides. */}
+          <button
+            type="button"
+            onClick={onBack}
+            className="flex h-8 w-full items-center gap-2 rounded-lg px-3 text-left text-[13px] font-medium text-muted-foreground outline-none transition-colors hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50"
+          >
+            <ArrowLeft className="size-4 shrink-0" />
+            <span className="truncate">
+              {t('auto.components.settings.SettingsSidebar.60f8a673a7', 'Back to app')}
+            </span>
+          </button>
+        </div>
+      ) : null}
 
       <SettingsSearchField
         searchInputRef={searchInputRef}

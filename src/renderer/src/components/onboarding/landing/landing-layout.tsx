@@ -17,17 +17,17 @@ export function LandingBrand(): React.JSX.Element {
   return (
     <>
       <div
-        className="flex items-center justify-center size-20 rounded-2xl border border-border/80 shadow-lg shadow-black/40"
-        style={{ backgroundColor: '#12181e' }}
+        className="flex items-center justify-center size-20 rounded-2xl border border-white/15 shadow-lg shadow-[#c6613f]/25"
+        style={{ background: 'linear-gradient(145deg, #d97757 0%, #c6613f 100%)' }}
       >
         <img
           src={logo}
-          alt={t('auto.components.Landing.520304a067', 'Orca logo')}
+          alt={t('auto.components.Landing.520304a067', 'Manta logo')}
           className="size-12"
         />
       </div>
       <h1 className="text-4xl font-bold text-foreground tracking-tight">
-        {t('auto.components.Landing.6ca6ff404e', 'ORCA')}
+        {t('auto.components.Landing.6ca6ff404e', 'MANTA')}
       </h1>
     </>
   )

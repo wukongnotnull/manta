@@ -64,7 +64,7 @@ export function getStartupErrorFallbackUI(uiHydrated: boolean): PersistedUIState
     worktreeCardProperties: [...DEFAULT_WORKTREE_CARD_PROPERTIES],
     _worktreeCardModeDefaulted: true,
     statusBarItems: [...DEFAULT_STATUS_BAR_ITEMS],
-    statusBarVisible: true,
+    statusBarVisible: false,
     dismissedUpdateVersion: null,
     lastUpdateCheckAt: null
   }
