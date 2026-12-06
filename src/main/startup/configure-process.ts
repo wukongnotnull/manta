@@ -220,6 +220,8 @@ export function configureDevUserDataPath(isDev: boolean): void {
   }
 
   if (!isDev) {
+    // Isolate packaged Manta userData & single-instance lock from an installed Orca.app.
+    app.setPath('userData', join(app.getPath('appData'), 'manta'))
     return
   }
   const overrideUserDataPath = process.env.ORCA_DEV_USER_DATA_PATH
