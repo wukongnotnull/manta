@@ -1,0 +1,175 @@
+name: Manta Multi-Platform Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing or new release tag (e.g. v0.1.0)'
+        required: true
+        default: 'v0.1.0'
+
+permissions:
+  contents: write
+
+env:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+  CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+jobs:
+  build-macos-universal:
+    name: macOS (Universal arm64 + x64)
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve release tag and version
+        id: meta
+        shell: bash
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Rust (arm64 + x64 targets)
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Install dependencies (dual-arch)
+        run: |
+          pnpm run install:release
+          pnpm -C mobile install --frozen-lockfile
+
+      - name: Build desktop, native helpers, and universal DMG
+        env:
+          RUSTFLAGS: '-C link-arg=-Wl,-no_fixup_chains'
+          ORCA_LOCAL_BUILD_VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          pnpm run build:desktop
+          pnpm run build:native
+          pnpm run ensure:electron-runtime
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg --universal
+          ls -lh dist/*.dmg
+
+      - name: Upload macOS Universal DMG to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Manta $TAG" --generate-notes
+          gh release upload "$TAG" dist/Manta-*.dmg --clobber
+
+  build-windows:
+    name: Windows (x64 NSIS)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve release tag and version
+        id: meta
+        shell: bash
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -C mobile install --frozen-lockfile
+
+      - name: Build desktop and Windows x64 installer
+        shell: bash
+        env:
+          ORCA_LOCAL_BUILD_VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          pnpm run build:desktop
+          pnpm run ensure:electron-runtime
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --win nsis --x64
+          VERSION="${{ steps.meta.outputs.version }}"
+          EXE_FILE=$(ls dist/*.exe | head -n 1)
+          cp "$EXE_FILE" "dist/Manta-${VERSION}-win-x64-setup.exe"
+          ls -lh dist/Manta-*-win-x64-setup.exe
+
+      - name: Upload Windows installer to Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Manta $TAG" --generate-notes
+          gh release upload "$TAG" dist/Manta-*-win-x64-setup.exe --clobber
+
+  build-linux:
+    name: Linux (x64 AppImage & deb)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve release tag and version
+        id: meta
+        shell: bash
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential python3 libgtk-3-0 libnss3 libgbm1 libasound2t64
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -C mobile install --frozen-lockfile
+
+      - name: Build desktop and Linux x64 packages
+        env:
+          ORCA_LOCAL_BUILD_VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          pnpm run build:desktop
+          pnpm run ensure:electron-runtime
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --linux AppImage deb --x64
+          VERSION="${{ steps.meta.outputs.version }}"
+          APPIMAGE=$(ls dist/*.AppImage | head -n 1)
+          DEB=$(ls dist/*.deb | head -n 1)
+          cp "$APPIMAGE" "dist/Manta-${VERSION}-linux-x64.AppImage"
+          cp "$DEB" "dist/Manta-${VERSION}-linux-x64.deb"
+          ls -lh dist/Manta-*-linux-x64.*
+
+      - name: Upload Linux packages to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Manta $TAG" --generate-notes
+          gh release upload "$TAG" dist/Manta-*-linux-x64.AppImage dist/Manta-*-linux-x64.deb --clobber

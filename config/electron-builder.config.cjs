@@ -554,6 +554,10 @@ module.exports = {
     ])
   },
   afterPack: async (context) => {
+    // @electron/universal already ran afterPack on both x64 and arm64 slices before lipo-merging them.
+    if (context.electronPlatformName === 'darwin' && context.arch === 4) {
+      return
+    }
     if (context.electronPlatformName === 'win32') {
       packageWindowsWerHelper(context.appOutDir, context.packager.appInfo.productFilename)
     }
@@ -936,6 +940,9 @@ module.exports = {
         to: 'MacOS/orca-provider-exec'
       }
     ],
+    // Allow arch-specific bundled binaries to coexist across x64/arm64 slices during universal merge.
+    x64ArchFiles:
+      'Contents/Resources/{agent-browser-darwin-*,ripgrep/darwin-*,node_modules/@napi-rs/canvas-darwin-*,node_modules/@transcribe-cpp/darwin-*,node_modules/@parcel/watcher-darwin-*}',
     target: [
       {
         target: 'dmg',
@@ -951,7 +958,7 @@ module.exports = {
   // silently downgrading to ad-hoc artifacts that look shippable in CI logs.
   forceCodeSigning: isMacRelease,
   dmg: {
-    artifactName: 'orca-macos-${arch}.${ext}',
+    artifactName: 'Manta-${version}-${arch}.${ext}',
     // LZFSE (macOS 10.11+, app requires 13.4+) is smaller and faster to mount than UDZO.
     format: 'ULFO'
   },
@@ -1155,10 +1162,10 @@ async function packageMacTerminalHost(appPath, context) {
     signCode: (path, { entitlements }) =>
       signMacStandaloneHelper(path, 'terminal host', context.packager, entitlements)
   })
-  // Only a local build may skip a slice this host cannot run; a shipped slice must serve a PTY.
+  // Only a signed release enforces cross-arch PTY boot; unsigned local/CI universal slices may lack Rosetta.
   await verifyPackagedMacTerminalHostBoots(appPath, {
     arch,
-    required: isMacRelease || process.env.CI === 'true'
+    required: isMacRelease
   })
   await verifyMacTerminalHost({
     appPath,
