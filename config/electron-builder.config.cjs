@@ -1162,11 +1162,17 @@ async function packageMacTerminalHost(appPath, context) {
     signCode: (path, { entitlements }) =>
       signMacStandaloneHelper(path, 'terminal host', context.packager, entitlements)
   })
-  // Only a signed release enforces cross-arch PTY boot; unsigned local/CI universal slices may lack Rosetta.
-  await verifyPackagedMacTerminalHostBoots(appPath, {
-    arch,
-    required: isMacRelease
-  })
+  // Only a signed release enforces cross-arch PTY boot; unsigned local/CI universal slices skip Rosetta boot.
+  if (isMacRelease || arch === process.arch) {
+    await verifyPackagedMacTerminalHostBoots(appPath, {
+      arch,
+      required: isMacRelease
+    })
+  } else {
+    console.log(
+      `[verify-packaged-daemon-entry] skipped unsigned cross-arch ${arch} terminal host boot on ${process.arch}`
+    )
+  }
   await verifyMacTerminalHost({
     appPath,
     arch,

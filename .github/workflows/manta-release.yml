@@ -10,6 +10,16 @@ on:
         description: 'Existing or new release tag (e.g. v0.1.0)'
         required: true
         default: 'v0.1.0'
+      platform:
+        description: 'Target platform(s) to build'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - macos
+          - windows
+          - linux
 
 permissions:
   contents: write
@@ -20,6 +30,7 @@ env:
 
 jobs:
   build-macos-universal:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'macos' }}
     name: macOS (Universal arm64 + x64)
     runs-on: macos-15
     timeout-minutes: 45
@@ -70,6 +81,7 @@ jobs:
           gh release upload "$TAG" dist/Manta-*.dmg --clobber
 
   build-windows:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'windows' }}
     name: Windows (x64 NSIS)
     runs-on: windows-latest
     timeout-minutes: 45
@@ -120,6 +132,7 @@ jobs:
           gh release upload "$TAG" dist/Manta-*-win-x64-setup.exe --clobber
 
   build-linux:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'linux' }}
     name: Linux (x64 AppImage & deb)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
