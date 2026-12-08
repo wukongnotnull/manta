@@ -2,6 +2,7 @@ import { OnboardingLanguageSwitcher } from './OnboardingLanguageSwitcher'
 import { useOnboardingLanguageOffer } from './use-onboarding-language-offer'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/class-names'
+import { MODAL_SCRIM_CLASS, MODAL_SURFACE_CLASS } from '@/components/ui/modal-surface'
 import { isEditableTarget } from '@/lib/text-input/focus/editable-target'
 import {
   getScreenSubmitModifierLabel,
@@ -123,7 +124,10 @@ export default function OnboardingFlow({
   return (
     <TooltipProvider skipDelayDuration={0}>
       <div
-        className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black/50 p-4 text-foreground"
+        className={cn(
+          'fixed inset-0 z-[100] flex items-center justify-center overflow-hidden p-4 text-foreground',
+          MODAL_SCRIM_CLASS
+        )}
         data-onboarding-overlay
         onPointerDown={(event) => {
           if (!shouldRequestOnboardingSkipConfirmation(event)) {
@@ -145,7 +149,8 @@ export default function OnboardingFlow({
           data-onboarding-modal
           data-agent-surface-treatment={showTreatment || undefined}
           className={cn(
-            'relative flex h-[calc(100vh-2rem)] max-h-[960px] min-h-0 w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-[0_10px_24px_rgba(0,0,0,0.18)] transition-[max-width] duration-[760ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+            'relative flex h-[calc(100vh-2rem)] max-h-[960px] min-h-0 w-[calc(100vw-2rem)] flex-col overflow-hidden transition-[max-width] duration-[760ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+            MODAL_SURFACE_CLASS,
             'max-w-[1100px]'
           )}
         >

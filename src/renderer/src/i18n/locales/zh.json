@@ -24306,6 +24306,13 @@
     }
   },
   "sidebar": {
+    "more": {
+      "button": "更多",
+      "editSidebar": "编辑侧边栏…",
+      "editDialogTitle": "编辑侧边栏",
+      "editDialogDescription": "选择显示在侧边栏中的导航项，隐藏的项仍可在“更多”中访问。",
+      "done": "完成"
+    },
     "worktreeCardsIntroNotice": {
       "classicTitle": "试用极简卡片",
       "v1Title": "了解极简卡片",
@@ -24593,6 +24600,23 @@
         "reloadFromDisk": "从磁盘重新加载",
         "refreshFile": "刷新文件",
         "revertFile": "还原文件"
+      }
+    },
+    "markdown": {
+      "wordCount": {
+        "words": "{{count}} 字",
+        "characters": "{{count}} 字符",
+        "lines": "{{count}} 行",
+        "readingTime": "约 {{minutes}} 分钟",
+        "tooltipWords": "字数：{{total}}（中文/日韩 {{cjk}} · 英文词 {{latin}}）",
+        "tooltipChars": "字符：{{noSpaces}}（含空格 {{withSpaces}}）",
+        "tooltipLines": "行数：{{lines}}"
+      },
+      "autoSave": {
+        "toggleTooltip": "切换 Markdown 文件自动保存",
+        "saving": "自动保存 · 保存中…",
+        "saved": "自动保存 · 已保存",
+        "off": "自动保存：关"
       }
     }
   },

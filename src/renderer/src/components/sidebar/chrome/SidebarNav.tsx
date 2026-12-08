@@ -1,5 +1,14 @@
 import React from 'react'
-import { BookOpen, CalendarClock, EyeOff, Files, Plus, Search, Smartphone } from 'lucide-react'
+import {
+  Blocks,
+  BookOpen,
+  CalendarClock,
+  EyeOff,
+  Files,
+  Plus,
+  Search,
+  Smartphone
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
@@ -15,8 +24,12 @@ import { useTranslate } from '@/i18n/use-translate'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { useBotsEnabled } from '@/lib/bot-catalog'
+import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
+import { shouldShowPluginsRailPage } from '../../app-rail/plugins-rail-page-visibility'
 import { openWorkspaceCreationComposerWithTourHandoff } from '../../contextual-tours/workspace-creation-tour-handoff'
+import { SidebarBotsDialog, SidebarBotsNavButton } from './SidebarBotsNavButton'
+import { SidebarMoreNavButton } from './SidebarMoreNavButton'
 
 export function shouldShowMobileButton(
   settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
@@ -43,6 +56,12 @@ export function shouldShowSkillsButton(
   return settings?.showSkillsButton === true
 }
 
+export function shouldShowBotsButton(
+  settings: Partial<Pick<GlobalSettings, 'showBotsButton'>> | null | undefined
+): boolean {
+  return settings?.showBotsButton !== false
+}
+
 export function shouldShowAgentDashboardButton(
   settings: Partial<Pick<GlobalSettings, 'experimentalAgentDashboardPopout'>> | null | undefined
 ): boolean {
@@ -63,6 +82,7 @@ const LazySidebarTaskNavButton = lazyWithRetry(
 const SidebarNav = React.memo(function SidebarNav() {
   const t = useTranslate()
   const botsEnabled = useBotsEnabled()
+  const pluginsAvailable = !isWebClientLocation()
   // Subscribe across this memo boundary; translate still handles pseudo-localization.
   useTranslation()
   const worktreePaletteShortcutCombos = useShortcutKeyComboDetails('worktree.palette')
@@ -70,20 +90,26 @@ const SidebarNav = React.memo(function SidebarNav() {
   const openMobilePage = useAppStore((s) => s.openMobilePage)
   const openArtifactsPage = useAppStore((s) => s.openArtifactsPage)
   const openSkillsPage = useAppStore((s) => s.openSkillsPage)
+  const openPluginsPage = useAppStore((s) => s.openPluginsPage)
   const openModal = useAppStore((s) => s.openModal)
   const updateSettings = useAppStore((s) => s.updateSettings)
   const activeView = useAppStore((s) => s.activeView)
   const showAgentDashboardButton = useAppStore((s) => shouldShowAgentDashboardButton(s.settings))
+  const showTasksButton = useAppStore((s) => s.settings?.showTasksButton !== false)
   const showAutomationsButton = useAppStore((s) => shouldShowAutomationsButton(s.settings))
   const showMobileButton = useAppStore((s) => shouldShowMobileButton(s.settings))
   const showArtifactsButton = useAppStore((s) => shouldShowArtifactsButton(s.settings))
   const showSkillsButton = useAppStore((s) => shouldShowSkillsButton(s.settings))
+  const showPluginsButton = useAppStore((s) => shouldShowPluginsRailPage(s.settings))
+  const showBotsButton = useAppStore((s) => shouldShowBotsButton(s.settings))
+  const [botsDialogOpen, setBotsDialogOpen] = React.useState(false)
   const automationsActive = activeView === 'automations'
   // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
   const appRailVisible = useAppStore(selectAppRailVisible)
   const mobileActive = activeView === 'mobile'
   const artifactsActive = activeView === 'artifacts'
   const skillsActive = activeView === 'skills'
+  const pluginsActive = activeView === 'plugins'
   // The badge's paired-device lookup runs only while the list shows the Mobile row.
   const mobileOnboardingBadge = useMobileSidebarOnboardingBadge(showMobileButton && !appRailVisible)
   const hideAutomationsButton = React.useCallback(() => {
@@ -97,6 +123,12 @@ const SidebarNav = React.memo(function SidebarNav() {
   }, [updateSettings])
   const hideSkillsButton = React.useCallback(() => {
     void updateSettings({ showSkillsButton: false })
+  }, [updateSettings])
+  const hidePluginsButton = React.useCallback(() => {
+    void updateSettings({ showPluginsButton: false })
+  }, [updateSettings])
+  const hideBotsButton = React.useCallback(() => {
+    void updateSettings({ showBotsButton: false })
   }, [updateSettings])
 
   return (
@@ -213,6 +245,35 @@ const SidebarNav = React.memo(function SidebarNav() {
           <HideSidebarMenu onHide={hideSkillsButton} />
         </ContextMenu>
       ) : null}
+      {showPluginsButton && !appRailVisible ? (
+        <ContextMenu>
+          <ContextMenuTrigger asChild>
+            <button
+              type="button"
+              onClick={openPluginsPage}
+              aria-current={pluginsActive ? 'page' : undefined}
+              className={cn(
+                'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
+                pluginsActive
+                  ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
+                  : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
+              )}
+            >
+              <Blocks
+                className={cn(
+                  'size-4 shrink-0',
+                  !pluginsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
+                )}
+                strokeWidth={pluginsActive ? 2.25 : 1.75}
+              />
+              <span className="flex-1">
+                {t('auto.components.settings.PluginsSettingsSection.title', 'Plugins')}
+              </span>
+            </button>
+          </ContextMenuTrigger>
+          <HideSidebarMenu onHide={hidePluginsButton} />
+        </ContextMenu>
+      ) : null}
       {showAutomationsButton && !appRailVisible ? (
         <ContextMenu>
           <ContextMenuTrigger asChild>
@@ -241,6 +302,13 @@ const SidebarNav = React.memo(function SidebarNav() {
           </ContextMenuTrigger>
           <HideSidebarMenu onHide={hideAutomationsButton} />
         </ContextMenu>
+      ) : null}
+      {botsEnabled && showBotsButton && !appRailVisible ? (
+        <SidebarBotsNavButton
+          open={botsDialogOpen}
+          onOpen={() => setBotsDialogOpen(true)}
+          onHide={hideBotsButton}
+        />
       ) : null}
       {showAgentDashboardButton ? (
         <React.Suspense fallback={null}>
@@ -316,6 +384,23 @@ const SidebarNav = React.memo(function SidebarNav() {
           </ContextMenuTrigger>
           <HideSidebarMenu onHide={hideMobileButton} />
         </ContextMenu>
+      ) : null}
+      {!appRailVisible ? (
+        <SidebarMoreNavButton
+          botsEnabled={botsEnabled}
+          pluginsAvailable={pluginsAvailable}
+          showTasksButton={showTasksButton}
+          showArtifactsButton={showArtifactsButton}
+          showSkillsButton={showSkillsButton}
+          showPluginsButton={showPluginsButton}
+          showAutomationsButton={showAutomationsButton}
+          showBotsButton={showBotsButton}
+          showMobileButton={showMobileButton}
+          onOpenBots={() => setBotsDialogOpen(true)}
+        />
+      ) : null}
+      {botsEnabled && !appRailVisible ? (
+        <SidebarBotsDialog open={botsDialogOpen} onOpenChange={setBotsDialogOpen} />
       ) : null}
     </div>
   )

@@ -76,6 +76,13 @@
     "failed": "無法開啟檔案。"
   },
   "sidebar": {
+    "more": {
+      "button": "更多",
+      "editSidebar": "編輯側邊欄…",
+      "editDialogTitle": "編輯側邊欄",
+      "editDialogDescription": "選擇顯示在側邊欄中的導覽項目，隱藏的項目仍可在「更多」中存取。",
+      "done": "完成"
+    },
     "botsSplit": {
       "resize": "調整機器人與專案的大小"
     },
@@ -755,6 +762,23 @@
         "reloadFromDisk": "從磁碟重新載入",
         "refreshFile": "重新整理檔案",
         "revertFile": "還原檔案"
+      }
+    },
+    "markdown": {
+      "wordCount": {
+        "words": "{{count}} 字",
+        "characters": "{{count}} 字元",
+        "lines": "{{count}} 行",
+        "readingTime": "約 {{minutes}} 分鐘",
+        "tooltipWords": "字數：{{total}}（中日韓 {{cjk}} · 英文詞 {{latin}}）",
+        "tooltipChars": "字元：{{noSpaces}}（含空白 {{withSpaces}}）",
+        "tooltipLines": "行數：{{lines}}"
+      },
+      "autoSave": {
+        "toggleTooltip": "切換 Markdown 檔案自動儲存",
+        "saving": "自動儲存 · 儲存中…",
+        "saved": "自動儲存 · 已儲存",
+        "off": "自動儲存：關"
       }
     }
   },

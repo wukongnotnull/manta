@@ -10,6 +10,7 @@ export type AutosaveSubscriberInputs = {
   openFiles: AppState['openFiles']
   editorDrafts: AppState['editorDrafts']
   editorAutoSave: boolean | undefined
+  markdownAutoSave: boolean | undefined
   editorAutoSaveDelayMs: number | undefined
 }
 
@@ -18,6 +19,7 @@ export function getAutosaveSubscriberInputs(state: AppState): AutosaveSubscriber
     openFiles: state.openFiles,
     editorDrafts: state.editorDrafts,
     editorAutoSave: state.settings?.editorAutoSave,
+    markdownAutoSave: state.settings?.markdownAutoSave,
     editorAutoSaveDelayMs: state.settings?.editorAutoSaveDelayMs
   }
 }
@@ -30,6 +32,7 @@ export function autosaveSubscriberInputsEqual(
     a.openFiles === b.openFiles &&
     a.editorDrafts === b.editorDrafts &&
     a.editorAutoSave === b.editorAutoSave &&
+    a.markdownAutoSave === b.markdownAutoSave &&
     a.editorAutoSaveDelayMs === b.editorAutoSaveDelayMs
   )
 }

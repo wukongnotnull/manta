@@ -259,12 +259,6 @@
   inherits: false;
 }
 
-/* Why: non-inherited and keyed on .app-layout, so a modal toggle restyles only its direct children, not the whole app. */
-@property --app-layout-modal-blur {
-  syntax: '*';
-  inherits: false;
-}
-
 :root {
   --workspace-tab-row-height: 32px;
   --card-gutter: 8px;
@@ -332,9 +326,9 @@
   --brand-mark-foreground: #0b0b0b;
   --popover: #ffffff;
   --popover-foreground: #0b0b0b;
-  /* Glass tints for menus and dialogs; a plugin theme replaces both with its --popover. */
+  /* Glass tint for menus; dialogs use the solid card surface, and plugin themes replace both with --popover. */
   --floating-surface: rgba(255, 255, 255, 0.92);
-  --dialog-surface: color-mix(in srgb, var(--card) 98%, transparent);
+  --dialog-surface: var(--card);
   /* Built-in floating outlines and menu separators; app themes override via --floating-border / --menu-separator. */
   --floating-border-default: rgb(11 11 11 / 0.12);
   --menu-border-default: rgb(11 11 11 / 0.08);
@@ -514,7 +508,7 @@
   --popover: #2c2c2a;
   --popover-foreground: #f0efec;
   --floating-surface: rgba(32, 32, 31, 0.9);
-  --dialog-surface: rgba(26, 26, 25, 0.97);
+  --dialog-surface: var(--card);
   --floating-border-default: rgb(255 255 255 / 0.14);
   --menu-border-default: rgb(255 255 255 / 0.1);
   --menu-separator-default: rgb(255 255 255 / 0.1);
@@ -1685,32 +1679,6 @@ body[data-modal-overlay-open]
 :root:is([data-window-material], [data-theme-background])
   :is(.workspace-shell-row-rounded-left, .workspace-shell-content-rounded-left) {
   background-color: transparent;
-}
-
-/* Blur source regions independently so status-bar animation cannot re-filter the workspace. */
-:root:not([data-reduce-effects])
-  body:is([data-modal-overlay-open], [data-onboarding-overlay-open])
-  .app-layout {
-  --app-layout-modal-blur: blur(2px);
-}
-
-/* Always applies, so it overrides any filter utility on a direct child of .app-layout. */
-.app-layout > :not(.window-controls) {
-  --app-layout-modal-blur: inherit;
-  filter: var(--app-layout-modal-blur);
-}
-
-:root:not([data-reduce-effects])
-  body
-  > :is(
-    [data-slot='dialog-content'],
-    [data-slot='command-dialog-content'],
-    [data-slot='sheet-content'],
-    [data-onboarding-overlay]
-  ):has(
-    ~ :is([data-slot='dialog-overlay'], [data-slot='sheet-overlay']):not([data-state='closed'])
-  ) {
-  filter: blur(2px);
 }
 
 /* Reduce visual effects (#20936): no blur passes over the workspace, and solid floating surfaces. */

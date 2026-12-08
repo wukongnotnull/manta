@@ -53,7 +53,8 @@ async function writeLocalSettings(updates: Partial<GlobalSettings>) {
   if ('providerAccountOrder' in updates) {
     emitProviderAccountOrderChanged(LOCAL_EXECUTION_HOST_ID)
   }
-  return settings
+  // Manta uses the 2-column layout without the far-left App Rail; prevent legacy persisted true from leaking back on writes.
+  return settings ? { ...settings, experimentalAppRail: false } : settings
 }
 
 export async function persistVisibilityAwareSettings(args: {

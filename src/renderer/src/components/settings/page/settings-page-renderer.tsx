@@ -5,6 +5,7 @@ import { ActiveSettingsSectionProvider } from '../section-layout/SettingsSection
 import { SettingsContentScrollElementProvider } from './settings-content-scroll-element'
 import { SettingsSidebar } from '../navigation/SettingsSidebar'
 import { cn } from '@/lib/class-names'
+import { MODAL_SCRIM_CLASS, MODAL_SURFACE_CLASS } from '@/components/ui/modal-surface'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsInteractionController } from './use-settings-interaction-controller'
@@ -93,7 +94,10 @@ export function renderSettingsPage(
   const { model, interactions, navigation, actions, view } = context
   const modal = (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/45 p-5 sm:p-8 animate-in fade-in-0 duration-150"
+      className={cn(
+        'fixed inset-0 z-[70] flex items-center justify-center p-5 sm:p-8 animate-in fade-in-0 duration-150',
+        MODAL_SCRIM_CLASS
+      )}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           void interactions.closeSettingsPageWithPromptGuard()
@@ -105,7 +109,10 @@ export function renderSettingsPage(
         role="dialog"
         aria-modal="true"
         aria-label={t('settings.breadcrumb.settings', 'Settings')}
-        className="settings-view-shell flex h-[min(86vh,780px)] w-[min(92vw,960px)] flex-col overflow-hidden rounded-2xl border border-floating-border bg-card text-foreground shadow-[0_24px_72px_rgba(0,0,0,0.24)] dark:shadow-[0_28px_84px_rgba(0,0,0,0.62),inset_0_1px_0_rgba(255,255,255,0.1)] animate-in fade-in-0 zoom-in-95 duration-200 ease-[cubic-bezier(0.34,1.3,0.64,1)]"
+        className={cn(
+          'settings-view-shell flex h-[min(86vh,780px)] w-[min(92vw,960px)] flex-col overflow-hidden animate-in fade-in-0 zoom-in-95 duration-200 ease-[cubic-bezier(0.34,1.3,0.64,1)]',
+          MODAL_SURFACE_CLASS
+        )}
       >
         <SettingsHeader
           title={

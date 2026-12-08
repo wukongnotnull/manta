@@ -87,7 +87,7 @@ export function loadWorktreeVisibilityDefaults(set: SettingsStateSetter, get: ()
 }
 
 export async function hydrateOwnerWorktreeVisibilityDefaults(
-  settings: GlobalSettings,
+  rawSettings: GlobalSettings,
   defaultsByHost: WorktreeVisibilityDefaultsByHost
 ): Promise<{
   settings: GlobalSettings
@@ -95,6 +95,7 @@ export async function hydrateOwnerWorktreeVisibilityDefaults(
   supportedRuntimeEnvironmentId: string | null
   sourceDefaultsSupportedRuntimeEnvironmentId: string | null
 }> {
+  const settings: GlobalSettings = { ...rawSettings, experimentalAppRail: false }
   // The aggregate settings view mirrors defaults for the default scope host.
   const target = defaultScopeHost(settings)
   if (target.kind !== 'environment') {

@@ -77,6 +77,7 @@ export function buildDefaultSettings(args: {
     editorWordWrap: true,
     richMarkdownSpellcheckEnabled: true,
     markdownDefaultViewMode: 'rich',
+    markdownAutoSave: true,
     markdownReviewToolsEnabled: true,
     primarySelectionMiddleClickPaste: args.primarySelectionMiddleClickPaste,
     primarySelectionMiddleClickPasteDefaultedForLinux: args.primarySelectionDefaultedForLinux,
@@ -195,6 +196,7 @@ export function buildDefaultSettings(args: {
     showArtifactsButton: false,
     showSkillsButton: false,
     showPluginsButton: false,
+    showBotsButton: true,
     // New profiles only; saved profiles without a choice keep it shown (keepMobileButtonForExistingProfiles).
     showMobileButton: false,
     showPinnedWorktreesInGroups: false,

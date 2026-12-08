@@ -277,9 +277,9 @@ export function createUiPreferenceActions(set: UISliceSet, get: UISliceGet): Par
     agentDashboardDrawerOpen: false,
     setAgentDashboardDrawerOpen: (open) => set({ agentDashboardDrawerOpen: open }),
     statusBarVisible: false,
-    setStatusBarVisible: (v) => {
-      window.api.ui.set({ statusBarVisible: v }).catch(console.error)
-      set({ statusBarVisible: v })
+    setStatusBarVisible: () => {
+      window.api.ui.set({ statusBarVisible: false }).catch(console.error)
+      set({ statusBarVisible: false })
     },
     usagePercentageDisplay: DEFAULT_USAGE_PERCENTAGE_DISPLAY,
     setUsagePercentageDisplay: (display) => {

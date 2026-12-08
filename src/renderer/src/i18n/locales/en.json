@@ -90,6 +90,13 @@
     "failed": "Failed to open the file."
   },
   "sidebar": {
+    "more": {
+      "button": "More",
+      "editSidebar": "Edit sidebar...",
+      "editDialogTitle": "Edit sidebar",
+      "editDialogDescription": "Choose which navigation items appear in the sidebar. Hidden items remain available under More.",
+      "done": "Done"
+    },
     "botsSplit": {
       "resize": "Resize bots and projects"
     },
@@ -870,6 +877,23 @@
         "reloadFromDisk": "reload from disk",
         "refreshFile": "refresh file",
         "revertFile": "revert file"
+      }
+    },
+    "markdown": {
+      "wordCount": {
+        "words": "{{count}} words",
+        "characters": "{{count}} chars",
+        "lines": "{{count}} lines",
+        "readingTime": "~{{minutes}} min read",
+        "tooltipWords": "Words: {{total}} (CJK {{cjk}} · Latin {{latin}})",
+        "tooltipChars": "Characters: {{noSpaces}} (with spaces: {{withSpaces}})",
+        "tooltipLines": "Lines: {{lines}}"
+      },
+      "autoSave": {
+        "toggleTooltip": "Toggle automatic saving for Markdown files",
+        "saving": "Auto-save · Saving…",
+        "saved": "Auto-save · Saved",
+        "off": "Auto-save: Off"
       }
     }
   },

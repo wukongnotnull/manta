@@ -15,6 +15,7 @@ import { exceedsMarkdownRenderOverrideSizeLimit } from '../markdown/render-mode/
 import type { MarkdownRenderState } from '../markdown/render-mode/markdown-render-mode'
 import { RichMarkdownErrorBoundary } from '../rich-markdown/instance/RichMarkdownErrorBoundary'
 import type { useMarkdownDocuments } from '../markdown/documents/useMarkdownDocuments'
+import { MarkdownWordCountBar } from '../markdown/statistics/MarkdownWordCountBar'
 
 type MarkdownDocumentsController = ReturnType<typeof useMarkdownDocuments>
 
@@ -58,7 +59,16 @@ export function EditorMarkdownFileSurface({
     return <div className="h-full min-h-0">{monacoEditor}</div>
   }
   if (!inlineMarkdownRenderState) {
-    return <div className="h-full min-h-0">{monacoEditor}</div>
+    return (
+      <div className="flex h-full min-h-0 flex-col">
+        <div className="min-h-0 flex-1">{monacoEditor}</div>
+        <MarkdownWordCountBar
+          content={currentContent}
+          isDirty={activeFile.isDirty}
+          isUntitled={activeFile.isUntitled === true}
+        />
+      </div>
+    )
   }
   const { renderMode, richModeUnsupportedMessage } = inlineMarkdownRenderState
   if (renderMode === 'source' && mdViewMode === 'rich') {
@@ -90,6 +100,11 @@ export function EditorMarkdownFileSurface({
           ) : null}
         </div>
         <div className="min-h-0 flex-1 h-full">{monacoEditor}</div>
+        <MarkdownWordCountBar
+          content={currentContent}
+          isDirty={activeFile.isDirty}
+          isUntitled={activeFile.isUntitled === true}
+        />
       </div>
     )
   }
@@ -146,6 +161,11 @@ export function EditorMarkdownFileSurface({
             />
           </RichMarkdownErrorBoundary>
         </div>
+        <MarkdownWordCountBar
+          content={currentContent}
+          isDirty={activeFile.isDirty}
+          isUntitled={activeFile.isUntitled === true}
+        />
       </div>
     )
   }
@@ -175,10 +195,20 @@ export function EditorMarkdownFileSurface({
             {...markdownDocuments.previewProps}
           />
         </div>
+        <MarkdownWordCountBar
+          content={currentContent}
+          isDirty={activeFile.isDirty}
+          isUntitled={activeFile.isUntitled === true}
+        />
       </div>
     )
   }
-  return <div className="h-full min-h-0">{monacoEditor}</div>
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="min-h-0 flex-1">{monacoEditor}</div>
+      <MarkdownWordCountBar content={currentContent} />
+    </div>
+  )
 }
 
 function FrontMatterBanner({ inner }: { inner: string }): React.JSX.Element {

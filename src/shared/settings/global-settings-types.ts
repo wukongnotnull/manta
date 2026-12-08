@@ -86,6 +86,8 @@ export type GlobalSettings = GlobalSettingsBase & {
   richMarkdownSpellcheckEnabled?: boolean
   /** View newly opened Markdown files start in (see markdown-default-view-mode.ts); absent = Rich. */
   markdownDefaultViewMode?: 'source' | 'rich'
+  /** Auto-save Markdown files after the configured editorAutoSaveDelayMs; defaults on unless explicitly disabled. */
+  markdownAutoSave?: boolean
   /** Whether local markdown review note controls and the review panel are shown. */
   markdownReviewToolsEnabled: boolean
   /** Selection paste preserves the normal clipboard; defaults on for Linux/macOS, off for Windows. */
@@ -253,6 +255,8 @@ export type GlobalSettings = GlobalSettingsBase & {
   showArtifactsButton?: boolean
   /** Only toggles the sidebar shortcut; Skills stay reachable from Settings. */
   showSkillsButton?: boolean
+  /** Only toggles the sidebar shortcut; Bots stays reachable from the More menu. */
+  showBotsButton?: boolean
   /** Only toggles the sidebar shortcut; Orca Mobile stays reachable from Settings. */
   showMobileButton?: boolean
   /** Pinned workspaces show in one sidebar location by default; opt in to also show them in their natural groups. */
