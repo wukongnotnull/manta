@@ -78,7 +78,7 @@ jobs:
         run: |
           TAG="${{ steps.meta.outputs.tag }}"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Manta $TAG" --generate-notes
-          gh release upload "$TAG" dist/Manta-*.dmg --clobber
+          gh release upload "$TAG" dist/Manta-*-universal.dmg --clobber
 
   build-windows:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'windows' }}
