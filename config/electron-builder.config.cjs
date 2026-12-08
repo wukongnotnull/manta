@@ -670,6 +670,12 @@ module.exports = {
     prunePackagedRuntimeNodeModules(resourcesDir, context.electronPlatformName, context.arch, {
       preserveAllDarwinWatcherArches: isMacUniversalSlice
     })
+    if (isMacUniversalSlice) {
+      // @electron/rebuild writes arch-specific .forge-meta; strip before universal SHA check and terminal-host copy.
+      rmSync(join(resourcesDir, 'node_modules', 'node-pty', 'build', 'Release', '.forge-meta'), {
+        force: true
+      })
+    }
     minifyPackagedRuntimeNodeModules(resourcesDir)
     prunePackagedUnusedSharedFiles(resourcesDir)
     // Platform-specific app icons: macOS uses -mac variants; Windows/Linux use the standard tile.
