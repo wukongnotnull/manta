@@ -5,7 +5,7 @@ export const LOCAL_BUILD_COMPATIBILITY_FORMAT_VERSION =
   LOCAL_BUILD_COMPATIBILITY_CONTRACT.formatVersion
 export const ORCA_APP_ID = LOCAL_BUILD_COMPATIBILITY_CONTRACT.appId
 
-export type LocalBuildArchitecture = 'arm64' | 'x64'
+export type LocalBuildArchitecture = 'arm64' | 'x64' | 'universal'
 
 export type LocalBuildCompatibility = {
   formatVersion: number
@@ -60,7 +60,7 @@ export function parseLocalBuildCompatibility(value: unknown): LocalBuildCompatib
     Number(record.daemonProtocolVersion) <= 0 ||
     !isIntegerArray(record.attachableDaemonProtocolVersions) ||
     record.platform !== 'darwin' ||
-    (architecture !== 'arm64' && architecture !== 'x64')
+    (architecture !== 'arm64' && architecture !== 'x64' && architecture !== 'universal')
   ) {
     throw new Error('The selected build has invalid compatibility metadata.')
   }

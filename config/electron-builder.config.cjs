@@ -1,5 +1,6 @@
 const {
   chmodSync,
+  copyFileSync,
   existsSync,
   lstatSync,
   readdirSync,
@@ -27,6 +28,7 @@ const {
 } = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-main-chunks.cjs')
 const {
   buildMacTerminalHost,
+  macTerminalHostPaths,
   macTerminalHostSignIgnore,
   verifyMacTerminalHost
 } = require('./scripts/macos/terminal-host-bundle/macos-terminal-host-bundle.cjs')
@@ -573,6 +575,37 @@ module.exports = {
     if (!existsSync(resourcesDir)) {
       throw new Error(`Missing packaged resources directory: ${resourcesDir}`)
     }
+    // Post-merge universal bundle (Arch.universal=4): slices already ran afterPack; re-sign merged nested apps.
+    if (context.electronPlatformName === 'darwin' && context.arch === 4) {
+      const universalAppPath = join(
+        context.appOutDir,
+        `${context.packager.appInfo.productFilename}.app`
+      )
+      await signMacComputerUseHelper(join(resourcesDir, 'Orca Computer Use.app'), context.packager)
+      const menuBarApp = join(resourcesDir, 'Orca Menu Bar.app')
+      if (existsSync(join(menuBarApp, 'Contents', 'MacOS', 'orca-menu-bar'))) {
+        await signMacStandaloneHelper(
+          join(menuBarApp, 'Contents', 'MacOS', 'orca-menu-bar'),
+          'orca-menu-bar',
+          context.packager
+        )
+        await signMacStandaloneHelper(menuBarApp, 'Orca Menu Bar app', context.packager)
+      }
+      const terminalHostPaths = macTerminalHostPaths(universalAppPath)
+      const macEntitlements = resolve(__dirname, '../resources/build/entitlements.mac.plist')
+      for (const [binPath, label, entitlements] of [
+        [terminalHostPaths.ptyNode, 'terminal host pty.node', undefined],
+        [terminalHostPaths.spawnHelper, 'terminal host spawn-helper', undefined],
+        [terminalHostPaths.terminalHostBin, 'terminal host binary', undefined],
+        [terminalHostPaths.bundle, 'terminal host app', macEntitlements]
+      ]) {
+        await signMacStandaloneHelper(binPath, label, context.packager, entitlements)
+      }
+      return
+    }
+    const isMacUniversalSlice =
+      context.electronPlatformName === 'darwin' &&
+      /mac-universal-(x64|arm64)-temp$/.test(context.appOutDir)
     // FpmTarget replaces this with deb/rpm while building those artifacts from the shared app tree.
     if (context.electronPlatformName === 'linux') {
       writeFileSync(join(resourcesDir, 'package-type'), 'AppImage')
@@ -614,17 +647,29 @@ module.exports = {
           // Source archives can still produce a signed build with an explicit version.
         }
       }
-      writeMacBuildCompatibility(resourcesDir, { version, commit, architecture })
+      writeMacBuildCompatibility(resourcesDir, {
+        version,
+        commit,
+        architecture: isMacUniversalSlice ? 'universal' : architecture
+      })
     }
     stampPackagedCliVersion(resourcesDir, context.packager.appInfo.version)
     // Before the prune, which drops the copied packages' type declarations too.
-    copyPackagedTranscribeCpp(
-      readPackage,
-      resourcesDir,
-      context.electronPlatformName,
-      normalizeElectronArchitecture(context.arch)
-    )
-    prunePackagedRuntimeNodeModules(resourcesDir, context.electronPlatformName, context.arch)
+    if (isMacUniversalSlice) {
+      for (const darwinArch of ['x64', 'arm64']) {
+        copyPackagedTranscribeCpp(readPackage, resourcesDir, 'darwin', darwinArch)
+      }
+    } else {
+      copyPackagedTranscribeCpp(
+        readPackage,
+        resourcesDir,
+        context.electronPlatformName,
+        normalizeElectronArchitecture(context.arch)
+      )
+    }
+    prunePackagedRuntimeNodeModules(resourcesDir, context.electronPlatformName, context.arch, {
+      preserveAllDarwinWatcherArches: isMacUniversalSlice
+    })
     minifyPackagedRuntimeNodeModules(resourcesDir)
     prunePackagedUnusedSharedFiles(resourcesDir)
     // Platform-specific app icons: macOS uses -mac variants; Windows/Linux use the standard tile.
@@ -689,6 +734,20 @@ module.exports = {
     assertPackagedWebClient(resourcesDir)
     assertPackagedServeSelectionEntry(resourcesDir)
     finalizePackagedRipgrep(resourcesDir)
+    if (isMacUniversalSlice) {
+      for (const darwinArch of ['x64', 'arm64']) {
+        const dest = join(resourcesDir, `agent-browser-darwin-${darwinArch}`)
+        if (!existsSync(dest)) {
+          const src = resolve(
+            __dirname,
+            `../node_modules/@agent-browser/cli-darwin-${darwinArch}/bin/agent-browser`
+          )
+          if (existsSync(src)) {
+            copyFileSync(src, dest)
+          }
+        }
+      }
+    }
     const agentBrowserDrivers = readdirSync(resourcesDir).filter((filename) =>
       filename.startsWith('agent-browser-')
     )
@@ -792,6 +851,17 @@ module.exports = {
         context.packager
       )
       await packageMacTerminalHost(join(resourcesDir, '..', '..'), context)
+      if (isMacUniversalSlice) {
+        // Strip nested _CodeSignature dirs before @electron/universal merge; arch=4 afterPack re-signs merged apps.
+        const appRoot = join(resourcesDir, '..', '..')
+        for (const nestedApp of [
+          join(resourcesDir, 'Orca Computer Use.app'),
+          join(resourcesDir, 'Orca Menu Bar.app'),
+          macTerminalHostPaths(appRoot).bundle
+        ]) {
+          rmSync(join(nestedApp, 'Contents', '_CodeSignature'), { recursive: true, force: true })
+        }
+      }
     }
     if (context.electronPlatformName === 'linux') {
       // Strip group/world write bits so deb/rpm/AppImage never unpack 0777/0666 runtime binaries or chrome-sandbox.

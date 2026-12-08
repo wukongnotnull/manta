@@ -566,7 +566,12 @@ function prunePackagedNodePty(resourcesDir, electronPlatformName, electronArch) 
   rmSync(join(nodePtyDir, 'src'), { recursive: true, force: true })
 }
 
-function prunePackagedParcelWatcher(resourcesDir, electronPlatformName, electronArch) {
+function prunePackagedParcelWatcher(
+  resourcesDir,
+  electronPlatformName,
+  electronArch,
+  options = {}
+) {
   const parcelDir = join(resourcesDir, 'node_modules', '@parcel')
   if (!existsSync(parcelDir)) {
     return
@@ -583,6 +588,14 @@ function prunePackagedParcelWatcher(resourcesDir, electronPlatformName, electron
     // Why: only ever prune the watcher's own platform subpackages. Guards against
     // nuking an unrelated @parcel/* runtime dep if one is added to the roots later.
     if (!entry.name.startsWith('watcher-')) {
+      continue
+    }
+    if (
+      options.preserveAllDarwinWatcherArches &&
+      electronPlatformName === 'darwin' &&
+      keepPrefix &&
+      entry.name.startsWith(`${keepPrefix}-`)
+    ) {
       continue
     }
     if (
@@ -818,7 +831,12 @@ function assertPackagedNativeVariantsInstalled(electronPlatformName, electronArc
   )
 }
 
-function prunePackagedRuntimeNodeModules(resourcesDir, electronPlatformName, electronArch) {
+function prunePackagedRuntimeNodeModules(
+  resourcesDir,
+  electronPlatformName,
+  electronArch,
+  options = {}
+) {
   const architecture = normalizeElectronArchitecture(electronArch)
   const nodeModulesDir = join(resourcesDir, 'node_modules')
   const pathsBeforePrune = existsSync(nodeModulesDir)
@@ -827,7 +845,7 @@ function prunePackagedRuntimeNodeModules(resourcesDir, electronPlatformName, ele
   // Before the node-pty prune, which judges build/Release.
   adoptPackagedNativeBuildEntries(resourcesDir, electronPlatformName, architecture)
   prunePackagedNodePty(resourcesDir, electronPlatformName, architecture)
-  prunePackagedParcelWatcher(resourcesDir, electronPlatformName, architecture)
+  prunePackagedParcelWatcher(resourcesDir, electronPlatformName, architecture, options)
   // Why before the filename walk: zod/src is deleted wholesale, so walking it first is wasted work.
   prunePackagedZodSources(resourcesDir)
   prunePackagedBuildOnlyArtifacts(resourcesDir)
