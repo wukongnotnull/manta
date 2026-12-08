@@ -1016,6 +1016,8 @@ module.exports = {
         to: 'MacOS/orca-provider-exec'
       }
     ],
+    // app.asar contains only arch-neutral JS/assets (native modules live in Resources/node_modules).
+    mergeASARs: false,
     // Allow arch-specific bundled binaries (including arm64-only Metal dylibs) to coexist during universal merge.
     x64ArchFiles:
       'Contents/Resources/{agent-browser-darwin-*,ripgrep/**,node_modules/@napi-rs/**,node_modules/@transcribe-cpp/**,node_modules/@parcel/**,node_modules/@koromix/**}',
