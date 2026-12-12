@@ -61,7 +61,7 @@ jobs:
           pnpm run install:release
           pnpm -C mobile install --frozen-lockfile
 
-      - name: Build desktop, native helpers, and universal DMG
+      - name: Build desktop, native helpers, and universal DMG + ZIP
         env:
           RUSTFLAGS: '-C link-arg=-Wl,-no_fixup_chains'
           ORCA_LOCAL_BUILD_VERSION: ${{ steps.meta.outputs.version }}
@@ -69,16 +69,16 @@ jobs:
           pnpm run build:desktop
           pnpm run build:native
           pnpm run ensure:electron-runtime
-          pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg --universal --publish never
-          ls -lh dist/*.dmg
+          pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg zip --universal --publish never
+          ls -lh dist/*.dmg dist/*.zip dist/latest-mac.yml
 
-      - name: Upload macOS Universal DMG to Release
+      - name: Upload macOS Universal artifacts to Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${{ steps.meta.outputs.tag }}"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Manta $TAG" --generate-notes
-          gh release upload "$TAG" dist/Manta-*-universal.dmg --clobber
+          gh release upload "$TAG" dist/Manta-*-universal.dmg dist/Manta-*-universal.dmg.blockmap dist/Manta-*-universal-mac.zip dist/Manta-*-universal-mac.zip.blockmap dist/latest-mac.yml --clobber
 
   build-windows:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'windows' }}
@@ -113,14 +113,21 @@ jobs:
         shell: bash
         env:
           ORCA_LOCAL_BUILD_VERSION: ${{ steps.meta.outputs.version }}
+          MANTA_UNSIGNED_RELEASE: '1'
         run: |
           pnpm run build:desktop
           pnpm run ensure:electron-runtime
           pnpm exec electron-builder --config config/electron-builder.config.cjs --win nsis --x64 --publish never
           VERSION="${{ steps.meta.outputs.version }}"
           EXE_FILE=$(ls dist/*.exe | head -n 1)
-          cp "$EXE_FILE" "dist/Manta-${VERSION}-win-x64-setup.exe"
-          ls -lh dist/Manta-*-win-x64-setup.exe
+          EXE_BASE=$(basename "$EXE_FILE")
+          WIN_ASSET="Manta-${VERSION}-win-x64-setup.exe"
+          cp "$EXE_FILE" "dist/${WIN_ASSET}"
+          if [ -f "${EXE_FILE}.blockmap" ]; then
+            cp "${EXE_FILE}.blockmap" "dist/${WIN_ASSET}.blockmap"
+          fi
+          sed -i "s|${EXE_BASE}|${WIN_ASSET}|g" dist/latest.yml
+          ls -lh dist/Manta-*-win-x64-setup.exe* dist/latest.yml
 
       - name: Upload Windows installer to Release
         shell: bash
@@ -129,7 +136,7 @@ jobs:
         run: |
           TAG="${{ steps.meta.outputs.tag }}"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Manta $TAG" --generate-notes
-          gh release upload "$TAG" dist/Manta-*-win-x64-setup.exe --clobber
+          gh release upload "$TAG" dist/Manta-*-win-x64-setup.exe* dist/latest.yml --clobber
 
   build-linux:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'linux' }}
@@ -174,10 +181,13 @@ jobs:
           pnpm exec electron-builder --config config/electron-builder.config.cjs --linux AppImage deb --x64 --publish never
           VERSION="${{ steps.meta.outputs.version }}"
           APPIMAGE=$(ls dist/*.AppImage | head -n 1)
+          APPIMAGE_BASE=$(basename "$APPIMAGE")
           DEB=$(ls dist/*.deb | head -n 1)
-          cp "$APPIMAGE" "dist/Manta-${VERSION}-linux-x64.AppImage"
+          APPIMAGE_ASSET="Manta-${VERSION}-linux-x64.AppImage"
+          cp "$APPIMAGE" "dist/${APPIMAGE_ASSET}"
           cp "$DEB" "dist/Manta-${VERSION}-linux-x64.deb"
-          ls -lh dist/Manta-*-linux-x64.*
+          sed -i "s|${APPIMAGE_BASE}|${APPIMAGE_ASSET}|g" dist/latest-linux.yml
+          ls -lh dist/Manta-*-linux-x64.* dist/latest-linux.yml
 
       - name: Upload Linux packages to Release
         env:
@@ -185,4 +195,4 @@ jobs:
         run: |
           TAG="${{ steps.meta.outputs.tag }}"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Manta $TAG" --generate-notes
-          gh release upload "$TAG" dist/Manta-*-linux-x64.AppImage dist/Manta-*-linux-x64.deb --clobber
+          gh release upload "$TAG" dist/Manta-*-linux-x64.AppImage dist/Manta-*-linux-x64.deb dist/latest-linux.yml --clobber

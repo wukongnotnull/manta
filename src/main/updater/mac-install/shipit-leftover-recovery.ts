@@ -10,7 +10,6 @@ import {
   isShipItRunningForBundleId,
   listProcessCommands
 } from '../../../shared/desktop-distribution/macos/shipit-process-listing'
-import { LOCAL_BUILD_COMPATIBILITY_CONTRACT } from '../../../shared/remote-runtime/orcad-distribution/local-build-compatibility-contract'
 import { recordUpdaterLifecycle } from '../updater-lifecycle-diagnostics'
 
 export type ShipItStagingDeps = {
@@ -157,7 +156,7 @@ export function prepareThisProcessShipItStaging(): Promise<void> | null {
     return null
   }
   const home = homedir()
-  const bundleId = LOCAL_BUILD_COMPATIBILITY_CONTRACT.appId
+  const bundleId = 'dev.manta.app'
   return prepareShipItStaging({
     bundleId,
     cacheDir: join(home, 'Library', 'Caches', `${bundleId}.ShipIt`),

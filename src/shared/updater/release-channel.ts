@@ -12,9 +12,9 @@ export const RELEASE_CHANNEL_LABELS: Readonly<Record<ReleaseChannel, string>> = 
 }
 
 /** Keep dev tags out of the 10-entry main releases feed, where hourlies would evict stable/RC updates. */
-export const HOURLY_RELEASE_REPO = 'stablyai/orca-hourly'
-export const ADHOC_RELEASE_REPO = 'stablyai/orca-adhoc'
-export const MAIN_RELEASE_REPO = 'stablyai/orca'
+export const HOURLY_RELEASE_REPO = 'wukongnotnull/manta-hourly'
+export const ADHOC_RELEASE_REPO = 'wukongnotnull/manta-adhoc'
+export const MAIN_RELEASE_REPO = 'wukongnotnull/manta'
 
 /** The dev channels, each published to its own repo rather than the main one. */
 const DEDICATED_REPO_CHANNELS = ['hourly', 'adhoc'] as const
@@ -202,7 +202,7 @@ export function hasInstallableArtifactForPlatform(
 /** Match electron-builder’s runnable installer names for manual bootstrap when in-app switching cannot work. */
 const PLATFORM_INSTALLER_PATTERNS: Partial<Record<NodeJS.Platform, RegExp>> = {
   darwin: /\.dmg$/i,
-  win32: /windows-setup\.exe$/i,
+  win32: /(?:windows|win(?:-[a-z0-9]+)?)-setup\.exe$/i,
   linux: /\.AppImage$/i
 }
 
