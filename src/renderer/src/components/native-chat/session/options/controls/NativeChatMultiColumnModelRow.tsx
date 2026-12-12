@@ -1,0 +1,93 @@
+import { Check, Star } from 'lucide-react'
+import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
+import { cn } from '@/lib/class-names'
+import { useTranslate } from '@/i18n/use-translate'
+import { isTuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent-config'
+import { getStarredModelShortcutPrefix } from './native-chat-starred-models'
+
+export function NativeChatMultiColumnModelRow({
+  agent,
+  label,
+  detail,
+  selected,
+  disabled,
+  starred,
+  shortcutNumber,
+  onSelect,
+  onToggleStar
+}: {
+  agent: string
+  label: string
+  detail?: string
+  selected: boolean
+  disabled?: boolean
+  starred: boolean
+  shortcutNumber?: number | null
+  onSelect: () => void
+  onToggleStar: () => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  const prefix = getStarredModelShortcutPrefix()
+
+  return (
+    <div
+      className={cn(
+        'group/model-row flex h-8 w-full items-center gap-1 rounded-md px-2 text-xs transition-colors',
+        selected
+          ? 'bg-muted/80 text-foreground'
+          : 'text-muted-foreground hover:bg-muted/45 hover:text-foreground',
+        disabled && 'opacity-50'
+      )}
+    >
+      <button
+        type="button"
+        disabled={disabled}
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={onSelect}
+        className="flex min-w-0 flex-1 items-center gap-2 text-left outline-none disabled:cursor-not-allowed"
+      >
+        {isTuiAgent(agent) ? (
+          <AgentVariantIcon agent={agent} size={15} className="shrink-0" />
+        ) : null}
+        <span className="truncate font-medium text-foreground">{label}</span>
+        {detail ? <span className="truncate text-2xs text-muted-foreground">{detail}</span> : null}
+        {selected ? <Check className="size-3.5 shrink-0 text-foreground" aria-hidden /> : null}
+      </button>
+
+      <button
+        type="button"
+        aria-label={
+          starred
+            ? t('components.native-chat.modelPicker.unstarModel', 'Remove {{model}} from starred', {
+                model: label
+              })
+            : t('components.native-chat.modelPicker.starModel', 'Star {{model}}', {
+                model: label
+              })
+        }
+        aria-pressed={starred}
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={(event) => {
+          event.stopPropagation()
+          onToggleStar()
+        }}
+        className={cn(
+          'grid size-5 shrink-0 place-items-center rounded transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-ring',
+          starred
+            ? 'text-foreground opacity-100'
+            : 'text-muted-foreground opacity-0 group-hover/model-row:opacity-100 focus-visible:opacity-100 hover:text-foreground',
+          selected && !starred && 'opacity-70'
+        )}
+      >
+        <Star className={cn('size-3.5', starred && 'fill-current')} />
+      </button>
+
+      {shortcutNumber ? (
+        <kbd className="shrink-0 rounded bg-muted px-1 py-0.5 font-sans text-3xs leading-none text-muted-foreground">
+          {prefix}
+          {shortcutNumber}
+        </kbd>
+      ) : null}
+    </div>
+  )
+}

@@ -1,7 +1,6 @@
 import React from 'react'
 import {
   CircleX,
-  Eye,
   EyeOff,
   FolderInput,
   FolderTree,
@@ -18,46 +17,15 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
-import { translate } from '@/i18n/i18n'
-import { useTranslate, type Translate } from '@/i18n/use-translate'
+import { useTranslate } from '@/i18n/use-translate'
 import { getRepositoryIconSectionId } from '@/components/settings/repository/repository-settings-targets'
 import { WslMoveProjectMenuItem } from '@/components/wsl-move/WslMoveProjectMenuItem'
 import { WslMovedRepoUseHereMenuItem } from '@/components/wsl-move/WslMovedUseHereMenuItem'
 import type { ProjectGroup } from '../../../../../../shared/project/groups/project-group-types'
-import type {
-  Repo,
-  WorktreeVisibilityDefaults
-} from '../../../../../../shared/repository/repo-types'
-import { isGitRepoKind } from '../../../../../../shared/repository/repo-kind'
-import '../../../../../../shared/worktree/visibility/ownership'
-import {
-  effectiveExternalWorktreeVisibility,
-  isLegacyRepoForExternalWorktreeVisibility
-} from '../../../../../../shared/worktree/visibility/external-worktree-visibility'
+import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { setProjectHidden } from '../../hidden-projects/set-project-hidden'
 import { stopRepoHeaderMenuEvent } from './header-event-guards'
 import type { RepoHeaderProjectActions } from './repo-header-project-actions'
-
-function getWorktreeVisibilityMenuLabel(
-  repo: Repo,
-  visibilityDefaults?: WorktreeVisibilityDefaults,
-  t: Translate = translate
-): string {
-  const visibility = effectiveExternalWorktreeVisibility(
-    repo,
-    isLegacyRepoForExternalWorktreeVisibility(repo),
-    visibilityDefaults
-  )
-  return visibility === 'show'
-    ? t(
-        'auto.components.sidebar.repoHeaderProjectActions.hideNonOrcaWorktrees',
-        'Hide non-Orca worktrees'
-      )
-    : t(
-        'auto.components.sidebar.repoHeaderProjectActions.showHiddenWorktrees',
-        'Show hidden worktrees'
-      )
-}
 
 export function RepoHeaderProjectActionsMenuContent({
   repo,
@@ -96,12 +64,6 @@ export function RepoHeaderProjectActionsMenuContent({
         <Shapes className="size-3.5" />
         {t('auto.components.sidebar.WorktreeList.e82d3589a1', 'Change Project Icon')}
       </DropdownMenuItem>
-      {isGitRepoKind(repo) ? (
-        <DropdownMenuItem onSelect={() => actions.onOpenWorktreeVisibility(repo)}>
-          <Eye className="size-3.5" />
-          {getWorktreeVisibilityMenuLabel(repo, actions.getWorktreeVisibilityDefaults(repo), t)}
-        </DropdownMenuItem>
-      ) : null}
       <DropdownMenuItem onSelect={() => actions.onCreateGroupFromRepo(repo)}>
         {/* Not FolderPlus: that now means "Add project" in the sidebar header above. */}
         <FolderTree className="size-3.5" />

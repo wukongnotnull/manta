@@ -4544,7 +4544,6 @@
         "52404f8096": "Onglet actuel",
         "739bda980c": "principal",
         "556e7232ca": "Actuel",
-        "4ee378034d": "Aller à...",
         "f7fda8d562": "Créez un worktree ou ouvrez un onglet dans Orca pour commencer.",
         "1628fd7dfa": "Aucun worktree actif, paramètre, action ni onglet ouvert",
         "b781ae05e3": "Saisissez pour rechercher parmi les worktrees, paramètres, onglets et actions.",
@@ -7659,14 +7658,12 @@
           "keepDefaultBranchAria": "Garder la branche par défaut visible tout en masquant les espaces de travail en veille"
         },
         "SidebarHeader": {
-          "92154beb7e": "Nouvel espace de travail",
           "addProject": "Ajouter un projet",
           "expandAllProjects": "Développer tous les projets",
           "collapseAllProjects": "Réduire tous les projets"
         },
         "SidebarNav": {
           "80611a8b10": "Recherche",
-          "0c3395fd32": "Rechercher parmi les worktrees et les onglets du navigateur",
           "c86d83b5c3": "Nouveau",
           "1b5c41caee": "Orca Mobile",
           "f323383e9a": "Automatisations",
@@ -7750,7 +7747,6 @@
             "title": "Affichage des cartes"
           },
           "09faabd875": "Ordre des projets",
-          "7bada3b1ab": "Trier par",
           "dc0bb670bc": "Grouper par",
           "9919ae1082": "Options des espaces de travail",
           "af9249c505": "Activité d'espace de travail la plus récente",
@@ -7785,13 +7781,7 @@
           "65a9820bd1": "Statuts des agents",
           "219ebf1961": "Nom de branche",
           "folderPathIdentity": "Branche / chemin de dossier",
-          "cli": "Orca CLI",
-          "optionsActiveFilters_one": "Options de l’espace de travail ({{count}} filtre actif)",
-          "optionsActiveFilters_other": "Options de l’espace de travail ({{count}} filtres actifs)",
-          "optionsActiveFilters_many": "Options de l’espace de travail ({{count}} filtres actifs)",
-          "optionsFilterCount_one": "Options de l’espace de travail ({{count}} filtre)",
-          "optionsFilterCount_other": "Options de l’espace de travail ({{count}} filtres)",
-          "optionsFilterCount_many": "Options de l’espace de travail ({{count}} filtres)"
+          "cli": "Orca CLI"
         },
         "SshTargetRow": {
           "4677394048": "Connexion…",
@@ -7980,7 +7970,6 @@
           "4d7b73658c": "Renommer le groupe",
           "79465e9034": "Actions du groupe pour {{value0}}",
           "bfbedc547b": "Worktrees",
-          "bb85cd86ba": "Créer un espace de travail pour {{value0}}",
           "bd37a57ac8": "Créer un espace de travail pour {{value0}}",
           "b667b59632": "Certains projets n'ont pas pu être retirés d'Orca",
           "groupDeleteFailed": "Échec de la suppression du groupe",
@@ -8157,10 +8146,8 @@
           "header": {
             "create": {
               "state": {
-                "992cfbc44b": "Créer un nouveau worktree pour {{value0}}",
                 "3a70acd808": "Reconnectez la cible SSH avant de créer des espaces de travail pour {{value0}}",
-                "6d022563a8": "Reconnectez la cible SSH avant de créer des espaces de travail",
-                "62e71f2d5d": "Créer un espace de travail pour {{value0}}"
+                "6d022563a8": "Reconnectez la cible SSH avant de créer des espaces de travail"
               }
             }
           }
@@ -8678,10 +8665,6 @@
         "importedWorktreesCardActions": {
           "keepHiddenError": "Impossible de garder masqués les worktrees détectés. Réessayez.",
           "showError": "Impossible d'afficher les worktrees détectés. Réessayez."
-        },
-        "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "Masquer les worktrees hors Orca",
-          "showHiddenWorktrees": "Afficher les worktrees masqués"
         },
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "Détails de l'issue indisponibles",
@@ -9450,7 +9433,6 @@
             "modePopout": "Fenêtre indépendante"
           },
           "worktreeCardStyle": {
-            "title": "Style des cartes",
             "classic": "Classique"
           },
           "appRail": {
@@ -25069,7 +25051,6 @@
       "cancel": "Conserver les filtres"
     },
     "revealCurrent": {
-      "label": "Afficher l’élément actuel",
       "noWorkspace": "Rien n’est ouvert",
       "fullPageView": "Cette page n’a pas de ligne dans la barre latérale",
       "archived": "Les espaces de travail archivés ne sont pas listés dans la barre latérale",
@@ -28743,7 +28724,6 @@
       "scopedStatus_one": "Bots uniquement. {{count}} résultat trouvé.",
       "scopedStatus_other": "Bots uniquement. {{count}} résultats trouvés.",
       "scopedStatus_many": "Bots uniquement. {{count}} résultats trouvés.",
-      "sidebarSearchLabel": "Rechercher parmi les bots, les espaces de travail et les onglets du navigateur",
       "section": "Bots",
       "upNext_one": "{{count}} nouvelle suggestion",
       "upNext_other": "{{count}} nouvelles suggestions",

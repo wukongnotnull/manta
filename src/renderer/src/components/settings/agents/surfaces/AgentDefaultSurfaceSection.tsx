@@ -4,7 +4,6 @@ import { Check, ChevronRight } from 'lucide-react'
 import { toast } from 'sonner'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { AgentDefaultSurface } from '../../../../../../shared/native-chat/settings/native-chat-appearance-settings'
-import { normalizeAgentDefaultSurface } from '../../../../../../shared/native-chat/settings/native-chat-providers'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useImmediateMutation } from '@/hooks/useImmediateMutation'
 import { useMountedRef } from '@/hooks/useMountedRef'
@@ -20,7 +19,10 @@ import { AGENT_DEFAULT_SURFACE_SECTION_ID } from '../agents-search'
 import { SettingsRow } from '../../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
 import { Button } from '../../../ui/button'
-import { saveAgentDefaultSurface } from '../../../../lib/agent-session/launch/native-chat-provider-choice'
+import {
+  resolveEffectiveAgentSurface,
+  saveAgentDefaultSurface
+} from '../../../../lib/agent-session/launch/native-chat-provider-choice'
 import type { SettingsHostScope } from '../../host-scope/settings-host-scope'
 import { LOCAL_SETTINGS_HOST_SCOPE } from '../../host-scope/settings-host-scope'
 import {
@@ -149,8 +151,7 @@ export function AgentDefaultSurfaceSection({
     ? hostSurface.setting.state === 'ready'
       ? hostSurface.setting.value
       : null
-    : normalizeAgentDefaultSurface(settings.agentDefaultSurface)
-  const title = t('settings.agents.defaultSurfaceTitle', 'Open agents as')
+    : resolveEffectiveAgentSurface(settings)
   const choose = (next: AgentDefaultSurface): void => {
     if (onServer) {
       void hostSurface.update(next)
@@ -161,7 +162,7 @@ export function AgentDefaultSurfaceSection({
       mutate: () => saveAgentDefaultSurface({ surface: next, ...writer }),
       onSuccess: () => {
         trackAgentDefaultSurfaceChanged({
-          from_mode: normalizeAgentDefaultSurface(settings.agentDefaultSurface),
+          from_mode: resolveEffectiveAgentSurface(settings),
           to_mode: next,
           source: 'settings'
         })
@@ -170,6 +171,7 @@ export function AgentDefaultSurfaceSection({
       onError: agentSettingsSaveFailed
     })
   }
+  const title = t('settings.agents.defaultSurfaceTitle', 'Open agents as')
   if (presentation === 'switch') {
     return (
       <SettingsGroup>

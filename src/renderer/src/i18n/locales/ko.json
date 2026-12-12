@@ -4065,7 +4065,6 @@
         "52404f8096": "현재 탭",
         "739bda980c": "기본",
         "556e7232ca": "현재",
-        "4ee378034d": "다음으로 이동...",
         "f7fda8d562": "워크트리를 만들거나 Orca에서 탭을 열어 시작하세요.",
         "1628fd7dfa": "활성 워크트리, 설정, 작업 또는 열린 탭이 없습니다.",
         "b781ae05e3": "워크트리, 설정, 탭 및 작업을 검색하려면 입력하세요.",
@@ -7068,14 +7067,12 @@
           "keepDefaultBranchAria": "절전 중인 워크스페이스를 숨겨도 기본 브랜치는 계속 표시"
         },
         "SidebarHeader": {
-          "92154beb7e": "새로운 워크스페이스",
           "addProject": "프로젝트 추가",
           "expandAllProjects": "모든 프로젝트 확장",
           "collapseAllProjects": "모든 프로젝트 축소"
         },
         "SidebarNav": {
           "80611a8b10": "검색",
-          "0c3395fd32": "워크트리 및 브라우저 탭 검색",
           "c86d83b5c3": "신규",
           "1b5c41caee": "Orca 모바일",
           "f323383e9a": "자동화",
@@ -7144,7 +7141,6 @@
             "title": "카드 표시"
           },
           "09faabd875": "프로젝트 순서",
-          "7bada3b1ab": "정렬 기준",
           "dc0bb670bc": "그룹화 기준",
           "9919ae1082": "워크스페이스 옵션",
           "af9249c505": "가장 최근의 워크스페이스 활동",
@@ -7186,11 +7182,7 @@
           "219ebf1961": "브랜치 이름",
           "automation": "자동화",
           "folderPathIdentity": "브랜치 / 폴더 경로",
-          "cli": "Orca CLI",
-          "optionsActiveFilters_one": "워크스페이스 옵션 (필터 {{count}}개 적용 중)",
-          "optionsActiveFilters_other": "워크스페이스 옵션(필터 {{count}}개 활성)",
-          "optionsFilterCount_one": "워크스페이스 옵션 (필터 {{count}}개)",
-          "optionsFilterCount_other": "워크스페이스 옵션(필터 {{count}}개)"
+          "cli": "Orca CLI"
         },
         "SshTargetRow": {
           "4677394048": "연결 중…",
@@ -7374,7 +7366,6 @@
           "4d7b73658c": "그룹 이름 바꾸기",
           "79465e9034": "{{value0}}에 대한 그룹 작업",
           "bfbedc547b": "워크트리",
-          "bb85cd86ba": "{{value0}}에 대한 워크스페이스 만들기",
           "bd37a57ac8": "{{value0}}에 대한 워크스페이스 만들기",
           "b667b59632": "일부 프로젝트를 Orca에서 제거하지 못했습니다.",
           "groupDeleteFailed": "그룹을 삭제하지 못했습니다.",
@@ -7574,10 +7565,8 @@
           "header": {
             "create": {
               "state": {
-                "992cfbc44b": "{{value0}}에 대한 새 워크트리 만들기",
                 "3a70acd808": "{{value0}}에 대한 워크스페이스를 만들기 전에 SSH 대상을 다시 연결하세요.",
-                "6d022563a8": "워크스페이스를 만들기 전에 SSH 대상을 다시 연결하세요.",
-                "62e71f2d5d": "{{value0}}에 대한 워크스페이스 만들기"
+                "6d022563a8": "워크스페이스를 만들기 전에 SSH 대상을 다시 연결하세요."
               }
             }
           }
@@ -8100,10 +8089,6 @@
         "importedWorktreesCardActions": {
           "keepHiddenError": "발견된 워크트리를 숨김 상태로 유지할 수 없습니다. 다시 시도하세요.",
           "showError": "발견된 워크트리를 표시할 수 없습니다. 다시 시도하세요."
-        },
-        "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "Orca 외부 워크트리 숨기기",
-          "showHiddenWorktrees": "숨긴 워크트리 표시"
         },
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "이슈 세부 정보를 사용할 수 없음",
@@ -8853,7 +8838,6 @@
             "modePopout": "팝업"
           },
           "worktreeCardStyle": {
-            "title": "카드 스타일",
             "classic": "클래식"
           },
           "appRail": {
@@ -24480,7 +24464,6 @@
       "cancel": "필터 유지"
     },
     "revealCurrent": {
-      "label": "현재 항목 표시",
       "noWorkspace": "열려 있는 항목이 없습니다",
       "fullPageView": "이 페이지는 사이드바에 행이 없습니다",
       "archived": "보관된 워크스페이스는 사이드바에 표시되지 않습니다",
@@ -28473,7 +28456,6 @@
       "footerBots": "Bots",
       "matchesPurpose": "목적과 일치합니다.",
       "scopedStatus_other": "bots만 표시 중. 결과 {{count}}개를 찾았습니다.",
-      "sidebarSearchLabel": "bots, 워크스페이스 및 브라우저 탭 검색",
       "section": "Bots",
       "upNext_other": "새 제안 {{count}}개"
     },

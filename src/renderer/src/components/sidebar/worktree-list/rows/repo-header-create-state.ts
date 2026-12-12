@@ -21,19 +21,16 @@ export function getRepoHeaderCreateState(
   },
   t: Translate = translate
 ): RepoHeaderCreateState {
+  const newSessionLabel = t(
+    'sidebar.projectSessions.newSessionForProject',
+    'New session in {{value0}}',
+    { value0: input.label }
+  )
   if (!isGitRepoKind(input.repo)) {
     return {
       disabled: false,
-      tooltip: t(
-        'auto.components.sidebar.repo.header.create.state.62e71f2d5d',
-        'Create workspace for {{value0}}',
-        { value0: input.label }
-      ),
-      ariaLabel: t(
-        'auto.components.sidebar.repo.header.create.state.62e71f2d5d',
-        'Create workspace for {{value0}}',
-        { value0: input.label }
-      ),
+      tooltip: newSessionLabel,
+      ariaLabel: newSessionLabel,
       requiresSshReconnect: false
     }
   }
@@ -57,16 +54,8 @@ export function getRepoHeaderCreateState(
 
   return {
     disabled: false,
-    tooltip: t(
-      'auto.components.sidebar.repo.header.create.state.992cfbc44b',
-      'Create new worktree for {{value0}}',
-      { value0: input.label }
-    ),
-    ariaLabel: t(
-      'auto.components.sidebar.repo.header.create.state.992cfbc44b',
-      'Create new worktree for {{value0}}',
-      { value0: input.label }
-    ),
+    tooltip: newSessionLabel,
+    ariaLabel: newSessionLabel,
     requiresSshReconnect: false
   }
 }

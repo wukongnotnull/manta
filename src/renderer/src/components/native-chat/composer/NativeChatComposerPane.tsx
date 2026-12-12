@@ -25,8 +25,7 @@ import {
   useNativeChatDictation,
   nativeChatDictationFieldProps
 } from './editor/use-native-chat-dictation'
-import { useNativeChatPtyComposerSend } from './submit/use-native-chat-pty-composer-send'
-import { useNativeChatStructuredComposerSend } from './submit/use-native-chat-structured-composer-send'
+import { useNativeChatWorktreeSpawnSend } from './submit/spawn-worktree-from-chat-send'
 import { useImeEnterGestureOwnership } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { useNativeChatComposerAppMenuSelection } from './focus/use-native-chat-composer-app-menu-selection'
 import { useNativeChatComposerSubmit } from './submit/use-native-chat-composer-submit'
@@ -230,16 +229,6 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
 
     // What every send does to the box once it takes the draft.
     const draftEdits = { setDraft, setCaret, clearSkillOrigin }
-    const sendStructured = useNativeChatStructuredComposerSend({
-      agent,
-      draftScopeKey,
-      imageAttachments,
-      structuredTransport,
-      isComposing: imeEnterGesture.isComposing,
-      classifySend,
-      ...draftEdits
-    })
-
     const ptyCommandRouting = {
       ...ptyCommandTarget,
       ...sessionOptions.ptyCommandRouting,
@@ -249,17 +238,20 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       clearImageAttachments,
       setNotice
     }
-    const sendPty = useNativeChatPtyComposerSend({
+    const { sendStructured, sendPty } = useNativeChatWorktreeSpawnSend({
       draftScopeKey,
       ...ptyCommandRouting,
       draft,
       imageAttachments,
+      structuredTransport,
+      isComposing: imeEnterGesture.isComposing,
       launchDraft: launchSeed?.launchDraft,
       launchDraftResolved: launchSeed?.launchDraftResolved === true,
       classifySend,
       onOptimisticSend,
       optimisticSendOutcome,
-      terminalTabId
+      terminalTabId,
+      sessionOptionsSnapshot: sessionOptions.snapshot
     })
     const { goalMode, ...submission } = useNativeChatComposerSubmit({
       agent,
@@ -359,9 +351,18 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       flushPendingAttachments: attachments.flushPendingAttachments
     })
 
-    const workspace = { terminalTabId, structuredTransport, isWorking }
     const workspaceFooter =
-      editSession || launchPrompt ? undefined : <NativeChatComposerDetails {...workspace} />
+      editSession || launchPrompt ? undefined : (
+        <NativeChatComposerDetails
+          terminalTabId={terminalTabId}
+          draftScopeKey={draftScopeKey}
+          structuredTransport={structuredTransport}
+          isWorking={isWorking}
+          agent={agent}
+          sessionOptionsSnapshot={sessionOptions.snapshot}
+          recallSource={recallSource}
+        />
+      )
     return (
       <div ref={root} data-native-chat-composer-scope={draftScopeKey}>
         <NativeChatComposerRoomProvider mentions={mentions}>

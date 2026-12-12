@@ -4058,7 +4058,6 @@
         "52404f8096": "当前选项卡",
         "739bda980c": "主要",
         "556e7232ca": "当前",
-        "4ee378034d": "跳转到...",
         "f7fda8d562": "在 Orca 中创建工作树或打开选项卡即可开始",
         "1628fd7dfa": "没有活动的工作树、设置、操作或打开的选项卡",
         "b781ae05e3": "键入以搜索工作树、设置、选项卡和操作",
@@ -6998,14 +6997,12 @@
           "keepDefaultBranchAria": "隐藏休眠工作区时仍显示默认分支"
         },
         "SidebarHeader": {
-          "92154beb7e": "新工作区",
           "addProject": "添加项目",
           "expandAllProjects": "展开所有项目",
           "collapseAllProjects": "折叠所有项目"
         },
         "SidebarNav": {
           "80611a8b10": "搜索",
-          "0c3395fd32": "搜索工作树和浏览器标签页",
           "c86d83b5c3": "新功能",
           "1b5c41caee": "Orca 手机端",
           "f323383e9a": "自动化",
@@ -7073,7 +7070,6 @@
             "title": "卡片显示"
           },
           "09faabd875": "项目排序",
-          "7bada3b1ab": "排序方式",
           "dc0bb670bc": "分组依据",
           "9919ae1082": "工作区选项",
           "af9249c505": "最近的工作区活动",
@@ -7115,9 +7111,7 @@
           "219ebf1961": "分支名称",
           "automation": "自动化",
           "folderPathIdentity": "分支 / 文件夹路径",
-          "cli": "Orca CLI",
-          "optionsActiveFilters_other": "工作区选项（{{count}} 个筛选条件已启用）",
-          "optionsFilterCount_other": "工作区选项（{{count}} 个筛选条件）"
+          "cli": "Orca CLI"
         },
         "SshTargetRow": {
           "4677394048": "正在连接…",
@@ -7299,7 +7293,6 @@
           "4d7b73658c": "重命名组",
           "79465e9034": "{{value0}} 的分组操作",
           "bfbedc547b": "工作树",
-          "bb85cd86ba": "为 {{value0}} 创建工作区",
           "bd37a57ac8": "为 {{value0}} 创建工作区",
           "b667b59632": "部分项目无法从 Orca 中移除",
           "groupDeleteFailed": "删除分组失败",
@@ -7495,10 +7488,8 @@
           "header": {
             "create": {
               "state": {
-                "992cfbc44b": "为 {{value0}} 创建新工作树",
                 "3a70acd808": "在为 {{value0}} 创建工作区之前重新连接 SSH 目标",
-                "6d022563a8": "创建工作区之前重新连接 SSH 目标",
-                "62e71f2d5d": "为 {{value0}} 创建工作区"
+                "6d022563a8": "创建工作区之前重新连接 SSH 目标"
               }
             }
           }
@@ -8012,10 +8003,6 @@
         "importedWorktreesCardActions": {
           "keepHiddenError": "无法保持检测到的工作树为隐藏状态。请重试",
           "showError": "无法显示检测到的工作树。请重试"
-        },
-        "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "隐藏非 Orca 工作树",
-          "showHiddenWorktrees": "显示隐藏的工作树"
         },
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "议题详情不可用",
@@ -8768,7 +8755,6 @@
             "modePopout": "弹出窗口"
           },
           "worktreeCardStyle": {
-            "title": "卡片样式",
             "classic": "经典"
           },
           "appRail": {
@@ -21581,6 +21567,33 @@
         "turnWorking": "请等待此聊天回合完成",
         "worktree": "工作树"
       },
+      "worktreeMenu": {
+        "baseBranchLabel": "基准分支",
+        "cancel": "取消",
+        "carryContext": "切换时携带当前对话上下文",
+        "copyPath": "复制路径",
+        "createAndSwitch": "创建并切换",
+        "createImmediate": "立即新建工作树…",
+        "delete": "删除工作树",
+        "hasChanges": "有未提交更改",
+        "nameLabel": "工作树名称",
+        "namePlaceholder": "留空则自动生成名称",
+        "noMatches": "没有匹配的工作树",
+        "rename": "重命名工作树",
+        "renameFailed": "重命名工作树失败",
+        "searchPlaceholder": "搜索工作树或分支…",
+        "spawnOnSendOption": "下次发送时自动新建工作树",
+        "spawnOnSendTrigger": "发送时新建工作树"
+      },
+      "modelPicker": {
+        "favorites": "收藏模型",
+        "noFavorites": "点击模型右侧的 ☆ 即可收藏常用模型",
+        "reasoning": "Reasoning",
+        "showLess": "收起更多",
+        "showMore": "显示更多",
+        "starModel": "收藏 {{model}}",
+        "unstarModel": "取消收藏 {{model}}"
+      },
       "explicitChatWindows": "此智能体的聊天暂不支持 Windows。请改为在终端中打开",
       "fork": {
         "action": "从此回复创建分支",
@@ -24306,6 +24319,23 @@
     }
   },
   "sidebar": {
+    "projectSessions": {
+      "agentMode": "智能体打开方式",
+      "agentModeChat": "聊天模式",
+      "agentModeTerminal": "终端模式",
+      "closeSession": "关闭会话",
+      "deleteSession": "删除会话",
+      "empty": "暂无会话",
+      "listOptions": "列表选项",
+      "listOptionsActiveFilters": "列表选项（{{count}} 个筛选已启用）",
+      "listOptionsFilterCount": "列表选项（{{count}} 个筛选）",
+      "newSession": "新建会话",
+      "newSessionForProject": "在 {{value0}} 中新建会话",
+      "openTerminalInDir": "在终端中打开目录",
+      "renameSession": "重命名会话",
+      "revealCurrentSession": "定位当前会话",
+      "searchSessionsAndProjects": "搜索会话与项目…"
+    },
     "more": {
       "button": "更多",
       "editSidebar": "编辑侧边栏…",
@@ -24361,7 +24391,6 @@
       "cancel": "保留筛选条件"
     },
     "revealCurrent": {
-      "label": "显示当前项",
       "noWorkspace": "没有打开任何内容",
       "fullPageView": "此页面在侧边栏中没有对应的行",
       "archived": "已归档的工作区不会列在侧边栏中",
@@ -27952,7 +27981,6 @@
       "footerBots": "Bots",
       "matchesPurpose": "与用途匹配",
       "scopedStatus_other": "仅显示 bots。找到 {{count}} 个结果",
-      "sidebarSearchLabel": "搜索 bots、工作区和浏览器标签页",
       "section": "Bots",
       "upNext_one": "{{count}} 条新建议",
       "upNext_other": "{{count}} 条新建议",

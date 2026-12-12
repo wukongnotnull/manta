@@ -35,6 +35,18 @@ export function agentsKeepingOwnSurface(
   )
 }
 
+export function resolveEffectiveAgentSurface(
+  settings:
+    | Partial<Pick<GlobalSettings, 'agentDefaultSurface' | 'agentDefaultSurfaceChosen'>>
+    | null
+    | undefined
+): AgentDefaultSurface {
+  if (settings?.agentDefaultSurfaceChosen === true && settings.agentDefaultSurface === 'terminal') {
+    return 'terminal'
+  }
+  return 'chat'
+}
+
 export function saveAgentDefaultSurface({
   surface,
   ...writer
@@ -42,7 +54,7 @@ export function saveAgentDefaultSurface({
   return enqueueProviderUpdate({
     getSettings: () => useAppStore.getState().settings,
     ...writer,
-    buildUpdate: () => ({ agentDefaultSurface: surface })
+    buildUpdate: () => ({ agentDefaultSurface: surface, agentDefaultSurfaceChosen: true })
   })
 }
 

@@ -15,6 +15,8 @@ import {
   type NativeChatComposerWorkspaceTarget
 } from './native-chat-composer-workspace'
 import { NativeChatComposerBranchPicker } from './NativeChatComposerBranchPicker'
+import { NativeChatComposerWorktreeMenu } from './NativeChatComposerWorktreeMenu'
+import type { NativeChatWorktreeSessionBridge } from './native-chat-worktree-session-actions'
 import { NativeChatSlackMirrorItem } from '../../slack-mirror/NativeChatSlackMirrorItem'
 import { NativeChatAntigravityAuthChip } from '../../antigravity-auth/NativeChatAntigravityAuthChip'
 
@@ -24,14 +26,18 @@ const FOOTER_TEXT =
 
 export function NativeChatComposerWorkspace({
   terminalTabId,
+  draftScopeKey = terminalTabId,
   structuredTransport,
   pendingCreationId,
-  isWorking = false
+  isWorking = false,
+  worktreeBridge
 }: {
   terminalTabId: string
+  draftScopeKey?: string
   pendingCreationId?: string
   structuredTransport?: NativeChatComposerWorkspaceTarget
   isWorking?: boolean
+  worktreeBridge?: NativeChatWorktreeSessionBridge
 }): React.JSX.Element {
   const t = useTranslate()
   const { worktreeId, runtimeEnvironmentId } = structuredTransport ?? {}
@@ -153,40 +159,57 @@ export function NativeChatComposerWorkspace({
           )}
         </span>
       )}
-      {checkout && (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="xs"
-              className={
-                identity
-                  ? 'hidden h-5.5 min-w-0 max-w-56 shrink justify-start @sm:flex'
-                  : 'h-5.5 min-w-0 max-w-56 shrink justify-start'
-              }
-              aria-label={t(
-                'components.native-chat.composerWorkspace.copyIdentity',
-                'Copy {{value0}}',
-                { value0: checkout }
-              )}
-              onClick={() => void copyValue(checkout)}
-            >
-              <Folder className="size-3" aria-hidden />
-              <span className={FOOTER_TEXT}>{checkout}</span>
-              {kindLabel && (
-                <span
-                  className={`${FOOTER_TEXT} max-w-[max(0px,calc(100%_-_var(--spacing)*5))] shrink-0 font-normal text-chat-foreground-faint`}
-                >
-                  · {kindLabel}
-                </span>
-              )}
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="top" sideOffset={4}>
-            {path}
-          </TooltipContent>
-        </Tooltip>
+      {kind === 'main' || kind === 'worktree' ? (
+        <NativeChatComposerWorktreeMenu
+          terminalTabId={terminalTabId}
+          draftScopeKey={draftScopeKey}
+          worktreeId={rowWorktreeId}
+          repoId={repoId}
+          hostId={hostId}
+          checkout={checkout}
+          kind={kind}
+          path={path}
+          branch={branch}
+          isWorking={isWorking}
+          textClassName={FOOTER_TEXT}
+          bridge={worktreeBridge}
+        />
+      ) : (
+        checkout && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="xs"
+                className={
+                  identity
+                    ? 'hidden h-5.5 min-w-0 max-w-56 shrink justify-start @sm:flex'
+                    : 'h-5.5 min-w-0 max-w-56 shrink justify-start'
+                }
+                aria-label={t(
+                  'components.native-chat.composerWorkspace.copyIdentity',
+                  'Copy {{value0}}',
+                  { value0: checkout }
+                )}
+                onClick={() => void copyValue(checkout)}
+              >
+                <Folder className="size-3" aria-hidden />
+                <span className={FOOTER_TEXT}>{checkout}</span>
+                {kindLabel && (
+                  <span
+                    className={`${FOOTER_TEXT} max-w-[max(0px,calc(100%_-_var(--spacing)*5))] shrink-0 font-normal text-chat-foreground-faint`}
+                  >
+                    · {kindLabel}
+                  </span>
+                )}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="top" sideOffset={4}>
+              {path}
+            </TooltipContent>
+          </Tooltip>
+        )
       )}
       <NativeChatSlackMirrorItem />
       {identity && (

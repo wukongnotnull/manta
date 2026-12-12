@@ -48,21 +48,25 @@ type WorktreeJumpPaletteSectionsInput = WorktreeJumpPaletteOpenTabs &
     | 'selectedItemId'
   >
 
+const EMPTY_WORKTREE_ITEMS: readonly WorktreePaletteItem[] = []
+
 export function useWorktreeJumpPaletteSections({
   scoped,
   hasQuery,
-  worktreeItems,
+  worktreeItems: _unusedWorktreeItems,
   openTabItems,
   recentTabItems,
   projectTargetItems,
   middleItems,
   extraSections,
   createWorktreeName,
-  showCreateAction,
+  showCreateAction: _unusedShowCreateAction,
   expandedSectionCaps,
   setExpandedSectionCaps,
   selectedItemId
 }: WorktreeJumpPaletteSectionsInput) {
+  const worktreeItems = EMPTY_WORKTREE_ITEMS
+  const showCreateAction = false
   const openTabsLeadSections = useMemo(() => {
     if (!hasQuery) {
       return true
@@ -162,7 +166,7 @@ export function useWorktreeJumpPaletteSections({
           overflowCount: Math.max(0, worktreeItems.length - worktreeCap)
         }
     const projectTargets = capPaletteSection(
-      hasQuery ? projectTargetItems : [],
+      projectTargetItems,
       PALETTE_SECTION_RENDER_CAP + (expandedSectionCaps.projects ?? 0)
     )
     const middle = capPaletteSection(

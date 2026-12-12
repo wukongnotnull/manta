@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import { useAppStore } from '../../../store/index'
 import TabBar from '../../tab-bar/TabBar'
 import { TabGroupStripActions } from './TabGroupStripActions'
@@ -68,6 +68,61 @@ export function TabGroupHeaderStrip({
     ? worktreeClientHostedRows
     : EMPTY_CLIENT_HOSTED_ROWS
 
+  const [rememberedSession, setRememberedSession] = useState<{
+    worktreeId: string
+    kind: 'agent-session' | 'terminal'
+    id: string
+  } | null>(null)
+  const currentAgentSessionId =
+    activeTab && toVisibleTabType(activeTab.contentType) === 'agent-session' ? activeTab.id : null
+  const currentAgentTerminalId =
+    activeTab?.contentType === 'terminal' &&
+    terminalTabs.some(
+      (t) => t.id === activeTab.entityId && (Boolean(t.launchAgent) || t.viewMode === 'chat')
+    )
+      ? activeTab.entityId
+      : null
+  const nextSession = currentAgentSessionId
+    ? ({ worktreeId, kind: 'agent-session' as const, id: currentAgentSessionId } as const)
+    : currentAgentTerminalId
+      ? ({ worktreeId, kind: 'terminal' as const, id: currentAgentTerminalId } as const)
+      : rememberedSession?.worktreeId === worktreeId
+        ? rememberedSession
+        : null
+  if (
+    nextSession?.worktreeId !== rememberedSession?.worktreeId ||
+    nextSession?.kind !== rememberedSession?.kind ||
+    nextSession?.id !== rememberedSession?.id
+  ) {
+    setRememberedSession(nextSession)
+  }
+
+  const pinnedAgentSessionId =
+    nextSession?.kind === 'agent-session' &&
+    agentSessionItems.some((item) => item.id === nextSession.id)
+      ? nextSession.id
+      : nextSession?.kind === 'terminal'
+        ? null
+        : (agentSessionItems[0]?.id ?? null)
+  const pinnedAgentTerminalId =
+    nextSession?.kind === 'terminal' && terminalTabs.some((t) => t.id === nextSession.id)
+      ? nextSession.id
+      : pinnedAgentSessionId === null
+        ? (terminalTabs.find((t) => Boolean(t.launchAgent) || t.viewMode === 'chat')?.id ?? null)
+        : null
+
+  const filteredAgentSessionItems = pinnedAgentSessionId
+    ? agentSessionItems.filter((item) => item.id === pinnedAgentSessionId)
+    : []
+  const filteredTerminalTabs = terminalTabs.filter((tab) => {
+    const isAgentChatTab = Boolean(tab.launchAgent) || tab.viewMode === 'chat'
+    if (!isAgentChatTab) {
+      return true
+    }
+    return pinnedAgentTerminalId !== null && tab.id === pinnedAgentTerminalId
+  })
+  const showTerminalWorktreeMenu = activeTab?.contentType === 'terminal'
+
   const holdTabStripPointerGesture = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
     const targetWindow = event.currentTarget.ownerDocument.defaultView
     if (!targetWindow) {
@@ -104,7 +159,7 @@ export function TabGroupHeaderStrip({
         <div className="@container/tab-strip group/tab-strip-row flex min-w-0 flex-1 items-stretch">
           <div className="min-w-10 flex-1 h-full">
             <TabBar
-              tabs={terminalTabs}
+              tabs={filteredTerminalTabs}
               activeTabId={
                 activeTab?.contentType === 'terminal'
                   ? activeTab.entityId
@@ -161,7 +216,7 @@ export function TabGroupHeaderStrip({
               browserTabs={browserItems}
               clientHostedBrowserRows={clientHostedRows}
               groupActiveTabId={activeTab?.id ?? null}
-              agentSessionTabs={agentSessionItems}
+              agentSessionTabs={filteredAgentSessionItems}
               activeFileId={
                 activeTab && toVisibleTabType(activeTab.contentType) !== 'editor'
                   ? null
@@ -219,6 +274,8 @@ export function TabGroupHeaderStrip({
             isFocused={isFocused}
             hasSplitGroups={hasSplitGroups}
             onCloseGroup={commands.closeGroup}
+            activeTerminalTabId={activeTab?.contentType === 'terminal' ? activeTab.entityId : null}
+            showWorktreeMenu={showTerminalWorktreeMenu}
           />
         </div>
         {/* Why: this no-drag spacer keeps right-sidebar controls clickable. */}

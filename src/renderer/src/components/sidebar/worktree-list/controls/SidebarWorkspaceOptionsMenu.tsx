@@ -37,31 +37,28 @@ const SidebarWorkspaceOptionsMenu = React.memo(function SidebarWorkspaceOptionsM
     useWorkspaceOptionsFilterBadge()
   const keptHintOpen = useAppStore((s) => s.worktreeCardsIntroKeptHintOpen)
 
+  const baseLabel = t('sidebar.projectSessions.listOptions', 'List options')
   return (
     <SidebarOptionsPopover
       ariaLabel={
         hasAnyFilter
           ? t(
-              'auto.components.sidebar.SidebarWorkspaceOptionsMenu.optionsActiveFilters',
-              'Workspace options ({{count}} filters active)',
-              {
-                count: activeFilterCount,
-                defaultValue_one: 'Workspace options ({{count}} filter active)'
-              }
+              'sidebar.projectSessions.listOptionsActiveFilters',
+              'List options ({{count}} filters active)',
+              { count: activeFilterCount }
             )
-          : t('auto.components.sidebar.SidebarWorkspaceOptionsMenu.9919ae1082', 'Workspace options')
+          : baseLabel
       }
       tooltip={
         hasAnyFilter
           ? t(
-              'auto.components.sidebar.SidebarWorkspaceOptionsMenu.optionsFilterCount',
-              'Workspace options ({{count}} filters)',
+              'sidebar.projectSessions.listOptionsFilterCount',
+              'List options ({{count}} filters)',
               {
-                count: activeFilterCount,
-                defaultValue_one: 'Workspace options ({{count}} filter)'
+                count: activeFilterCount
               }
             )
-          : t('auto.components.sidebar.SidebarWorkspaceOptionsMenu.9919ae1082', 'Workspace options')
+          : baseLabel
       }
       preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
       onMenuOpenChange={onMenuOpenChange}

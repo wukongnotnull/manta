@@ -10,6 +10,7 @@ import {
   getRepoWorkspaceCreationTargetHint,
   type WorkspaceCreationTargetHint
 } from '@/lib/workspace/creation/project-host-workspace-target'
+import { openProjectChatSessionForRepo } from '@/lib/workspace/creation/open-project-chat-session'
 
 /** A single-host project header's create target, when its repo id alone can't pick the host. */
 export function getHeaderCreateWorkspaceTarget(
@@ -30,12 +31,17 @@ export function getHeaderCreateWorkspaceTarget(
     : {}
 }
 
-/** A project header's Create: the composer seeded with its repo, pinned to its host when its rows all sit there. */
+/** A project header's Create: opens a new chat session directly in the project's primary workspace, falling back to the composer modal when uncloned. */
 export function openHeaderCreateComposer(repo: Repo, { pinHost }: { pinHost: boolean }): void {
-  const { repos, projectHostSetups, openModal } = useAppStore.getState()
-  openModal('new-workspace-composer', {
-    initialRepoId: repo.id,
-    ...(pinHost ? getHeaderCreateWorkspaceTarget(repo, repos, projectHostSetups) : {}),
-    telemetrySource: 'sidebar'
+  openProjectChatSessionForRepo(repo, {
+    pinHost,
+    fallbackToComposer: () => {
+      const { repos, projectHostSetups, openModal } = useAppStore.getState()
+      openModal('new-workspace-composer', {
+        initialRepoId: repo.id,
+        ...(pinHost ? getHeaderCreateWorkspaceTarget(repo, repos, projectHostSetups) : {}),
+        telemetrySource: 'sidebar'
+      })
+    }
   })
 }

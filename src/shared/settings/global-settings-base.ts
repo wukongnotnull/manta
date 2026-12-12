@@ -107,4 +107,6 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
     nativeChatIdleCompaction?: boolean
     experimentalRustTerminalHost?: boolean
     providerAccountOrder?: ProviderAccountOrder
+    /** Starred (favorite) chat agent + model pairs shown in the composer model picker's ★ rail tab. */
+    starredChatModels?: readonly { agent: string; model: string; label?: string }[]
   }

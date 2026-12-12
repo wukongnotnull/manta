@@ -140,25 +140,20 @@ const SidebarNav = React.memo(function SidebarNav() {
         type="button"
         variant="default"
         size="sm"
+        data-contextual-tour-target="workspace-create-control"
         onClick={openWorkspaceCreationComposerWithTourHandoff}
         className="mb-1 w-full justify-start"
       >
         <Plus className="size-4 shrink-0" strokeWidth={2.25} />
-        <span className="truncate">
-          {t('auto.components.sidebar.SidebarHeader.92154beb7e', 'New workspace')}
-        </span>
+        <span className="truncate">{t('sidebar.projectSessions.newSession', 'New session')}</span>
       </Button>
       <button
         type="button"
         onClick={() => openModal('worktree-palette')}
-        aria-label={
-          botsEnabled
-            ? t('bots.palette.sidebarSearchLabel', 'Search bots, workspaces, and browser tabs')
-            : t(
-                'auto.components.sidebar.SidebarNav.0c3395fd32',
-                'Search worktrees and browser tabs'
-              )
-        }
+        aria-label={t(
+          'sidebar.projectSessions.searchSessionsAndProjects',
+          'Search sessions and projects…'
+        )}
         className="group flex w-full items-center gap-2 rounded-lg bg-worktree-sidebar-foreground/5 px-2.5 py-1.5 text-left text-[13px] font-medium tracking-tight text-worktree-sidebar-foreground/65 transition-colors hover:bg-worktree-sidebar-foreground/8"
       >
         <Search

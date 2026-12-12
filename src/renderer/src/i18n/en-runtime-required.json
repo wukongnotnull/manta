@@ -1035,12 +1035,6 @@
           "selectedProjects_one": "{{count}} project",
           "selectedProjects_other": "{{count}} projects"
         },
-        "SidebarWorkspaceOptionsMenu": {
-          "optionsActiveFilters_one": "Workspace options ({{count}} filter active)",
-          "optionsActiveFilters_other": "Workspace options ({{count}} filters active)",
-          "optionsFilterCount_one": "Workspace options ({{count}} filter)",
-          "optionsFilterCount_other": "Workspace options ({{count}} filters)"
-        },
         "WorkspaceKanbanDrawerHeader": {
           "selectedCount_one": "{{count}} selected",
           "selectedCount_other": "{{count}} selected"

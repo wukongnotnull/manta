@@ -517,7 +517,6 @@
       "cancel": "Manter filtros"
     },
     "revealCurrent": {
-      "label": "Mostrar atual",
       "noWorkspace": "Nada está aberto",
       "fullPageView": "Esta página não tem linha na barra lateral",
       "archived": "Espaços de trabalho arquivados não aparecem na barra lateral",
@@ -7494,7 +7493,6 @@
             "modePopout": "Janela separada"
           },
           "worktreeCardStyle": {
-            "title": "Estilo dos cartões",
             "classic": "Clássico"
           },
           "sharedCodexServers": {
@@ -13362,7 +13360,6 @@
             "title": "Exibição do cartão"
           },
           "09faabd875": "Ordem do projeto",
-          "7bada3b1ab": "Ordenar por",
           "dc0bb670bc": "Agrupar por",
           "9919ae1082": "Opções do espaço de trabalho",
           "af9249c505": "Atividade mais recente do espaço de trabalho",
@@ -13398,12 +13395,6 @@
           "folderPathIdentity": "Branch / caminho da pasta",
           "cli": "CLI do Orca",
           "host": "Host",
-          "optionsActiveFilters_one": "Opções do espaço de trabalho ({{count}} filtro ativo)",
-          "optionsActiveFilters_other": "Opções do espaço de trabalho ({{count}} filtros ativos)",
-          "optionsActiveFilters_many": "Opções do espaço de trabalho ({{count}} filtros ativos)",
-          "optionsFilterCount_one": "Opções do espaço de trabalho ({{count}} filtro)",
-          "optionsFilterCount_other": "Opções do espaço de trabalho ({{count}} filtros)",
-          "optionsFilterCount_many": "Opções do espaço de trabalho ({{count}} filtros)",
           "selectionSection": "Seleção"
         },
         "WorktreeList": {
@@ -13428,7 +13419,6 @@
           "4d7b73658c": "Renomear grupo",
           "79465e9034": "Ações do grupo para {{value0}}",
           "bfbedc547b": "Worktrees",
-          "bb85cd86ba": "Criar espaço de trabalho para {{value0}}",
           "bd37a57ac8": "Criar espaço de trabalho para {{value0}}",
           "b667b59632": "Alguns projetos não puderam ser removidos do Orca",
           "groupDeleteFailed": "Falha ao excluir o grupo",
@@ -13954,7 +13944,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "Buscar",
-          "0c3395fd32": "Buscar worktrees e abas do navegador",
           "c86d83b5c3": "Novo",
           "1b5c41caee": "Orca Mobile",
           "f323383e9a": "Automações",
@@ -14240,7 +14229,6 @@
           }
         },
         "SidebarHeader": {
-          "92154beb7e": "Novo espaço de trabalho",
           "addProject": "Adicionar projeto",
           "expandAllProjects": "Expandir todos os projetos",
           "collapseAllProjects": "Recolher todos os projetos"
@@ -14484,10 +14472,8 @@
           "header": {
             "create": {
               "state": {
-                "992cfbc44b": "Criar nova worktree para {{value0}}",
                 "3a70acd808": "Reconecte o destino SSH antes de criar espaços de trabalho para {{value0}}",
-                "6d022563a8": "Reconecte o destino SSH antes de criar espaços de trabalho",
-                "62e71f2d5d": "Criar espaço de trabalho para {{value0}}"
+                "6d022563a8": "Reconecte o destino SSH antes de criar espaços de trabalho"
               }
             }
           }
@@ -14726,10 +14712,6 @@
         "importedWorktreesCardActions": {
           "keepHiddenError": "Não foi possível manter ocultas as worktrees descobertas. Tente novamente.",
           "showError": "Não foi possível mostrar as worktrees descobertas. Tente novamente."
-        },
-        "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "Ocultar worktrees que não são do Orca",
-          "showHiddenWorktrees": "Mostrar worktrees ocultas"
         },
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "Detalhes da issue indisponíveis",
@@ -20656,7 +20638,6 @@
         "52404f8096": "Aba Atual",
         "739bda980c": "primária",
         "556e7232ca": "Atual",
-        "4ee378034d": "Ir para...",
         "f7fda8d562": "Crie uma worktree ou abra uma aba no Orca para começar.",
         "1628fd7dfa": "Nenhuma worktree ativa, configuração, ação, ou aba aberta",
         "b781ae05e3": "Digite para buscar worktrees, configurações, abas e ações.",
@@ -28749,7 +28730,6 @@
       "scopedStatus_one": "Mostrando só bots. {{count}} resultado encontrado.",
       "scopedStatus_other": "Mostrando só bots. {{count}} resultados encontrados.",
       "scopedStatus_many": "Mostrando só bots. {{count}} resultados encontrados.",
-      "sidebarSearchLabel": "Buscar bots, espaços de trabalho e abas do navegador",
       "section": "Bots",
       "upNext_one": "{{count}} nova sugestão",
       "upNext_other": "{{count}} novas sugestões",

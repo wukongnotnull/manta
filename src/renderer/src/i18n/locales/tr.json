@@ -89,7 +89,6 @@
       "cancel": "Filtreleri koru"
     },
     "revealCurrent": {
-      "label": "Geçerli olanı göster",
       "noWorkspace": "Açık bir şey yok",
       "fullPageView": "Bu sayfanın kenar çubuğunda satırı yok",
       "archived": "Arşivlenmiş çalışma alanları kenar çubuğunda listelenmez",
@@ -4859,7 +4858,6 @@
         "52404f8096": "Geçerli Sekme",
         "739bda980c": "birincil",
         "556e7232ca": "Geçerli",
-        "4ee378034d": "Şuraya atla...",
         "f7fda8d562": "Başlamak için Orca'da bir worktree oluşturun veya bir sekme açın.",
         "1628fd7dfa": "Aktif worktree, ayar, işlem veya açık sekme yok",
         "b781ae05e3": "Worktree'lerde, ayarlarda, sekmelerde ve işlemlerde aramak için yazın.",
@@ -7892,14 +7890,12 @@
           "keepDefaultBranchAria": "Uyuyan çalışma alanlarını gizlerken varsayılan branch'i görünür tut"
         },
         "SidebarHeader": {
-          "92154beb7e": "Yeni çalışma alanı",
           "addProject": "Proje ekle",
           "expandAllProjects": "Tüm projeleri genişlet",
           "collapseAllProjects": "Tüm projeleri daralt"
         },
         "SidebarNav": {
           "80611a8b10": "Ara",
-          "0c3395fd32": "Worktree'lerde ve tarayıcı sekmelerinde ara",
           "c86d83b5c3": "Yeni",
           "1b5c41caee": "Orca Mobile",
           "f323383e9a": "Otomasyonlar",
@@ -7980,7 +7976,6 @@
             "title": "Kart görünümü"
           },
           "09faabd875": "Proje sırası",
-          "7bada3b1ab": "Sıralama ölçütü",
           "dc0bb670bc": "Gruplama ölçütü",
           "9919ae1082": "Çalışma alanı seçenekleri",
           "af9249c505": "En son çalışma alanı etkinliği",
@@ -8016,10 +8011,6 @@
           "219ebf1961": "Branch adı",
           "folderPathIdentity": "Branch / klasör yolu",
           "cli": "Orca CLI",
-          "optionsActiveFilters_one": "Çalışma alanı seçenekleri ({{count}} etkin filtre)",
-          "optionsActiveFilters_other": "Çalışma alanı seçenekleri ({{count}} etkin filtre)",
-          "optionsFilterCount_one": "Çalışma alanı seçenekleri ({{count}} filtre)",
-          "optionsFilterCount_other": "Çalışma alanı seçenekleri ({{count}} filtre)",
           "selectionSection": "Seçim"
         },
         "SshTargetRow": {
@@ -8207,7 +8198,6 @@
           "4d7b73658c": "Grubu yeniden adlandır",
           "79465e9034": "{{value0}} için grup işlemleri",
           "bfbedc547b": "Worktree'ler",
-          "bb85cd86ba": "{{value0}} için çalışma alanı oluştur",
           "bd37a57ac8": "{{value0}} için çalışma alanı oluştur",
           "b667b59632": "Bazı projeler Orca'dan kaldırılamadı",
           "groupDeleteFailed": "Grup silinemedi",
@@ -8378,10 +8368,8 @@
           "header": {
             "create": {
               "state": {
-                "992cfbc44b": "{{value0}} için yeni worktree oluştur",
                 "3a70acd808": "{{value0}} için çalışma alanları oluşturmadan önce SSH hedefine yeniden bağlanın",
-                "6d022563a8": "Çalışma alanları oluşturmadan önce SSH hedefine yeniden bağlanın",
-                "62e71f2d5d": "{{value0}} için çalışma alanı oluştur"
+                "6d022563a8": "Çalışma alanları oluşturmadan önce SSH hedefine yeniden bağlanın"
               }
             }
           }
@@ -8889,10 +8877,6 @@
         "importedWorktreesCardActions": {
           "keepHiddenError": "Bulunan worktree'ler gizli tutulamadı. Tekrar deneyin.",
           "showError": "Bulunan worktree'ler gösterilemedi. Tekrar deneyin."
-        },
-        "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "Orca dışında oluşturulan worktree'leri gizle",
-          "showHiddenWorktrees": "Gizli worktree'leri göster"
         },
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "Sorun ayrıntıları kullanılamıyor",
@@ -9665,7 +9649,6 @@
             "modePopout": "Ayrı pencere"
           },
           "worktreeCardStyle": {
-            "title": "Kart stili",
             "classic": "Klasik"
           },
           "appRail": {
@@ -27990,7 +27973,6 @@
       "matchesPurpose": "Amacıyla eşleşiyor.",
       "scopedStatus_one": "Yalnızca bots gösteriliyor. {{count}} sonuç bulundu.",
       "scopedStatus_other": "Yalnızca bots gösteriliyor. {{count}} sonuç bulundu.",
-      "sidebarSearchLabel": "Bots’ta, çalışma alanlarında ve tarayıcı sekmelerinde ara",
       "section": "Bots",
       "upNext_one": "{{count}} yeni öneri",
       "upNext_other": "{{count}} yeni öneri"

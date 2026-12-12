@@ -4128,7 +4128,6 @@
         "52404f8096": "Pestaña actual",
         "739bda980c": "primario",
         "556e7232ca": "Actual",
-        "4ee378034d": "Saltar a...",
         "f7fda8d562": "Crea un worktree o abre una pestaña en Orca para comenzar.",
         "1628fd7dfa": "No hay worktrees activos, ajustes, acciones ni pestañas abiertas",
         "b781ae05e3": "Escribe para buscar worktrees, ajustes, pestañas y acciones.",
@@ -7238,14 +7237,12 @@
           "keepDefaultBranchAria": "Mantener visible la rama predeterminada al ocultar los espacios de trabajo en reposo"
         },
         "SidebarHeader": {
-          "92154beb7e": "Nuevo espacio de trabajo",
           "addProject": "Agregar proyecto",
           "expandAllProjects": "Expandir todos los proyectos",
           "collapseAllProjects": "Contraer todos los proyectos"
         },
         "SidebarNav": {
           "80611a8b10": "Buscar",
-          "0c3395fd32": "Buscar worktrees y pestañas del navegador",
           "c86d83b5c3": "Nuevo",
           "1b5c41caee": "Orca Móvil",
           "f323383e9a": "Automatizaciones",
@@ -7315,7 +7312,6 @@
             "title": "Visualización de tarjeta"
           },
           "09faabd875": "Orden del proyecto",
-          "7bada3b1ab": "Ordenar por",
           "dc0bb670bc": "Agrupar por",
           "9919ae1082": "Opciones de espacio de trabajo",
           "af9249c505": "Actividad más reciente en el espacio de trabajo",
@@ -7357,12 +7353,6 @@
           "219ebf1961": "Nombre de rama",
           "folderPathIdentity": "Rama / ruta de carpeta",
           "cli": "Orca CLI",
-          "optionsActiveFilters_one": "Opciones de espacio de trabajo ({{count}} filtro activo)",
-          "optionsActiveFilters_other": "Opciones de espacio de trabajo ({{count}} filtros activos)",
-          "optionsActiveFilters_many": "Opciones de espacio de trabajo ({{count}} filtros activos)",
-          "optionsFilterCount_one": "Opciones de espacio de trabajo ({{count}} filtro)",
-          "optionsFilterCount_other": "Opciones de espacio de trabajo ({{count}} filtros)",
-          "optionsFilterCount_many": "Opciones de espacio de trabajo ({{count}} filtros)",
           "selectionSection": "Selección"
         },
         "SshTargetRow": {
@@ -7549,7 +7539,6 @@
           "4d7b73658c": "Cambiar nombre de grupo",
           "79465e9034": "Acciones del grupo para {{value0}}",
           "bfbedc547b": "Worktrees",
-          "bb85cd86ba": "Crear espacio de trabajo para {{value0}}",
           "bd37a57ac8": "Crear espacio de trabajo para {{value0}}",
           "b667b59632": "Algunos proyectos no se pudieron eliminar de Orca",
           "groupDeleteFailed": "No se pudo eliminar el grupo",
@@ -7755,10 +7744,8 @@
           "header": {
             "create": {
               "state": {
-                "992cfbc44b": "Crear un nuevo worktree para {{value0}}",
                 "3a70acd808": "Reconecta el destino SSH antes de crear espacios de trabajo para {{value0}}",
-                "6d022563a8": "Reconecta el destino SSH antes de crear espacios de trabajo",
-                "62e71f2d5d": "Crear espacio de trabajo para {{value0}}"
+                "6d022563a8": "Reconecta el destino SSH antes de crear espacios de trabajo"
               }
             }
           }
@@ -8272,10 +8259,6 @@
         "importedWorktreesCardActions": {
           "keepHiddenError": "No se pudieron mantener ocultos los worktrees detectados. Inténtalo de nuevo.",
           "showError": "No se pudieron mostrar los worktrees detectados. Inténtalo de nuevo."
-        },
-        "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "Ocultar worktrees ajenos a Orca",
-          "showHiddenWorktrees": "Mostrar worktrees ocultos"
         },
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "Detalles del issue no disponibles",
@@ -9044,7 +9027,6 @@
             "modePopout": "Ventana emergente"
           },
           "worktreeCardStyle": {
-            "title": "Estilo de tarjeta",
             "classic": "Clásico"
           },
           "sharedCodexServers": {
@@ -25510,7 +25492,6 @@
       "cancel": "Mantener filtros"
     },
     "revealCurrent": {
-      "label": "Mostrar actual",
       "noWorkspace": "No hay nada abierto",
       "fullPageView": "Esta página no tiene fila en la barra lateral",
       "archived": "Los espacios de trabajo archivados no aparecen en la barra lateral",
@@ -28985,7 +28966,6 @@
       "scopedStatus_one": "Mostrando solo bots. {{count}} resultado encontrado.",
       "scopedStatus_other": "Mostrando solo bots. {{count}} resultados encontrados.",
       "scopedStatus_many": "Mostrando solo bots. {{count}} resultados encontrados.",
-      "sidebarSearchLabel": "Buscar bots, espacios de trabajo y pestañas del navegador",
       "section": "Bots",
       "upNext_one": "{{count}} sugerencia nueva",
       "upNext_other": "{{count}} sugerencias nuevas",

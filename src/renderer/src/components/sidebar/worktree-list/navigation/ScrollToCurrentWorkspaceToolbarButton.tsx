@@ -39,7 +39,7 @@ export type RevealCurrentControl = {
 export function useRevealCurrentControl(): RevealCurrentControl {
   const t = useTranslate()
   const reasonText = useReasonText(useSidebarRevealUnavailableReason())
-  const label = t('sidebar.revealCurrent.label', 'Reveal current')
+  const label = t('sidebar.projectSessions.revealCurrentSession', 'Reveal current session')
   return {
     label,
     reasonText,

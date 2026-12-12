@@ -9,6 +9,7 @@ import { activateBrowserPagePaletteResult } from '@/lib/browser/palette/browser-
 import { activateSimulatorTabPaletteResult } from '@/lib/simulator/tabs/simulator-tab-palette-activation'
 import { activateWorkspaceTabPaletteResult } from '@/lib/workspace/search/tabs/workspace-tab-palette-activation'
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
+import { openProjectChatSessionForRepo } from '@/lib/workspace/creation/open-project-chat-session'
 import { queueWorkspaceActivationTerminalFocus } from '@/lib/workspace/activation/workspace-activation-terminal-focus'
 import type { BrowserPaletteSearchResult } from '@/lib/browser/palette/browser-palette-search'
 import type { SimulatorPaletteSearchResult } from '@/lib/simulator/search/simulator-palette-search-types'
@@ -218,13 +219,14 @@ export function useWorktreeJumpPaletteSelectionActions({
   )
   const handleSelectProjectTarget = useCallback(
     (result: CmdJProjectSearchResult) => {
-      skipRestoreFocusRef.current = true
-      // Why switch: picking a project row explicitly asks to see it in the workspace list.
       useAppStore.getState().setSidebarBody('workspaces')
       revealSidebarRow(result.rowKey, { behavior: 'smooth', highlight: true })
       recordFeatureInteraction('cmd-j')
-      closeModal()
-      setSelectedItemId('')
+      dismissForSelection()
+      if (result.kind === 'project') {
+        openProjectChatSessionForRepo(result.repo)
+        return
+      }
       if (previousActiveTabTypeRef.current === 'browser' && previousBrowserPageIdRef.current) {
         requestBrowserFocus({
           pageId: previousBrowserPageIdRef.current,
@@ -237,7 +239,7 @@ export function useWorktreeJumpPaletteSelectionActions({
       }
     },
     [
-      closeModal,
+      dismissForSelection,
       focusFallbackSurface,
       previousActiveTabTypeRef,
       previousBrowserFocusTargetRef,
@@ -246,9 +248,7 @@ export function useWorktreeJumpPaletteSelectionActions({
       previousWorktreeIdRef,
       recordFeatureInteraction,
       requestBrowserFocus,
-      revealSidebarRow,
-      setSelectedItemId,
-      skipRestoreFocusRef
+      revealSidebarRow
     ]
   )
   const handleSelectTask = useWorktreeJumpPaletteTaskSelection({

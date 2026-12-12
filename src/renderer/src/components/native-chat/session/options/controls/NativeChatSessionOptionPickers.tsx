@@ -90,6 +90,8 @@ function pillAccessibleName(title: string, value: string, t: Translate = transla
 }
 
 function SessionOptionPopover(props: {
+  surface: SessionOptionsSurface
+  fullSnapshot: readonly SessionOptionDescriptor[]
   demandModelCatalog?: () => void
   cliUpdate?: SessionOptionsCliUpdate
   model: SessionOptionDescriptor
@@ -242,12 +244,13 @@ function SessionOptionPopover(props: {
       />
       <PopoverContent
         // Why end: the pill's label changes under an open picker; only its right edge stays put.
+        tone={harnessSwitch ? 'panel' : 'default'}
         align="end"
         side="top"
         collisionPadding={8}
         className={
           harnessSwitch
-            ? 'flex w-[min(26rem,var(--radix-popover-content-available-width))] max-w-(--radix-popover-content-available-width) flex-col'
+            ? 'flex w-[min(36rem,var(--radix-popover-content-available-width))] max-w-(--radix-popover-content-available-width) flex-col overflow-hidden'
             : 'flex w-96 max-w-(--radix-popover-content-available-width) flex-col'
         }
         onOpenAutoFocus={(event) => {
@@ -296,6 +299,8 @@ function SessionOptionPopover(props: {
           open ? (
             <NativeChatHarnessSwitcherPopover
               harnessSwitch={harnessSwitch}
+              surface={props.surface}
+              fullSnapshot={props.fullSnapshot}
               model={model}
               modelReason={modelReason}
               options={options}
@@ -392,6 +397,8 @@ function NativeChatSessionOptionPickersInner({
   return (
     <div className="flex min-w-0 items-center text-chat-foreground-faint">
       <SessionOptionPopover
+        surface={surface}
+        fullSnapshot={snapshot}
         demandModelCatalog={surface.demandModelCatalog}
         cliUpdate={surface.cliUpdate}
         model={model}

@@ -120,8 +120,8 @@ export const RepoHeaderCreateWorkspaceButton = React.memo(function RepoHeaderCre
   const sshGate = useRepoSshGate(repo)
   const createState = getRepoHeaderCreateState({ repo, label, sshGate }, t)
   const fallbackLabel = t(
-    'auto.components.sidebar.WorktreeList.bb85cd86ba',
-    'Create workspace for {{value0}}',
+    'sidebar.projectSessions.newSessionForProject',
+    'New session in {{value0}}',
     { value0: label }
   )
   return (

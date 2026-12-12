@@ -4045,7 +4045,6 @@
         "52404f8096": "現在のタブ",
         "739bda980c": "プライマリ",
         "556e7232ca": "現在",
-        "4ee378034d": "移動先…",
         "f7fda8d562": "まず、ワークツリーを作成するか、Orca でタブを開きます。",
         "1628fd7dfa": "アクティブなワークツリー、設定、操作、または開いているタブがありません",
         "b781ae05e3": "入力してワークツリー、設定、タブ、操作を検索します。",
@@ -6972,14 +6971,12 @@
           "keepDefaultBranchAria": "スリープ中のワークスペースを非表示にしてもデフォルトのブランチは表示したままにする"
         },
         "SidebarHeader": {
-          "92154beb7e": "新規ワークスペース",
           "addProject": "プロジェクトを追加",
           "expandAllProjects": "すべてのプロジェクトを展開",
           "collapseAllProjects": "すべてのプロジェクトを折りたたむ"
         },
         "SidebarNav": {
           "80611a8b10": "検索",
-          "0c3395fd32": "ワークツリーとブラウザタブを検索する",
           "c86d83b5c3": "新機能",
           "1b5c41caee": "Orca モバイル",
           "f323383e9a": "自動化",
@@ -7047,7 +7044,6 @@
             "title": "カード表示"
           },
           "09faabd875": "プロジェクトの順序",
-          "7bada3b1ab": "並べ替え",
           "dc0bb670bc": "グループ化",
           "9919ae1082": "ワークスペースのオプション",
           "af9249c505": "最新のワークスペースアクティビティ",
@@ -7089,8 +7085,6 @@
           "automation": "オートメーション",
           "folderPathIdentity": "ブランチ / フォルダーパス",
           "cli": "Orca CLI",
-          "optionsActiveFilters_other": "ワークスペースのオプション（{{count}} 個のフィルターが有効）",
-          "optionsFilterCount_other": "ワークスペースのオプション（{{count}} 個のフィルター）",
           "selectionSection": "選択"
         },
         "SshTargetRow": {
@@ -7273,7 +7267,6 @@
           "4d7b73658c": "グループ名の変更",
           "79465e9034": "{{value0}} のグループ操作",
           "bfbedc547b": "ワークツリー",
-          "bb85cd86ba": "{{value0}} のワークスペースを作成",
           "bd37a57ac8": "{{value0}} のワークスペースを作成",
           "b667b59632": "一部のプロジェクトを Orca から削除できませんでした",
           "groupDeleteFailed": "グループの削除に失敗しました",
@@ -7467,10 +7460,8 @@
           "header": {
             "create": {
               "state": {
-                "992cfbc44b": "{{value0}} の新規ワークツリーを作成します",
                 "3a70acd808": "{{value0}} のワークスペースを作成する前に SSH ターゲットを再接続してください",
-                "6d022563a8": "ワークスペースを作成する前に SSH ターゲットを再接続します",
-                "62e71f2d5d": "{{value0}} のワークスペースを作成"
+                "6d022563a8": "ワークスペースを作成する前に SSH ターゲットを再接続します"
               }
             }
           }
@@ -7984,10 +7975,6 @@
         "importedWorktreesCardActions": {
           "keepHiddenError": "検出されたワークツリーを非表示のままにできませんでした。もう一度お試しください。",
           "showError": "検出されたワークツリーを表示できませんでした。もう一度お試しください。"
-        },
-        "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "Orca 以外のワークツリーを非表示にする",
-          "showHiddenWorktrees": "非表示のワークツリーを表示する"
         },
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "Issue の詳細を表示できません",
@@ -8735,7 +8722,6 @@
             "modePopout": "ポップアウト"
           },
           "worktreeCardStyle": {
-            "title": "カードのスタイル",
             "classic": "クラシック"
           },
           "sharedCodexServers": {
@@ -24184,7 +24170,6 @@
       "cancel": "フィルタを保持する"
     },
     "revealCurrent": {
-      "label": "現在の項目を表示",
       "noWorkspace": "何も開いていません",
       "fullPageView": "このページにはサイドバーの行がありません",
       "archived": "アーカイブされたワークスペースはサイドバーに表示されません",
@@ -28178,7 +28163,6 @@
       "footerBots": "Bots",
       "matchesPurpose": "目的が一致しています。",
       "scopedStatus_other": "bots のみ表示中。{{count}} 件の結果が見つかりました。",
-      "sidebarSearchLabel": "bots、ワークスペース、ブラウザタブを検索する",
       "section": "Bots",
       "upNext_other": "新規提案 {{count}} 件"
     },

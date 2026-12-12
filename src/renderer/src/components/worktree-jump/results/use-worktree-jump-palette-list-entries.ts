@@ -35,7 +35,7 @@ export function useWorktreeJumpPaletteListEntries({
   hasQuery,
   openTabsLeadSections,
   paletteSections,
-  showCreateAction,
+  showCreateAction: _unusedShowCreateAction,
   autoSelectedItemIdRef,
   taskSourceUrl,
   handleExpandSection,
@@ -43,6 +43,7 @@ export function useWorktreeJumpPaletteListEntries({
   taskItems,
   botScopeEntries
 }: WorktreeJumpPaletteListEntriesInput) {
+  const showCreateAction = false
   const t = useTranslate()
   const languageRevision = useUiLanguageRevision()
   const { listEntries, defaultSelectionStart } = useMemo(() => {

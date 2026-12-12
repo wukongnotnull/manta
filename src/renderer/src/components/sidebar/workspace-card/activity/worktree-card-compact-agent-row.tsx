@@ -118,6 +118,8 @@ type CompactAgentRowProps = {
   hideIdentityIcon?: boolean
   cacheTimerActive?: boolean
   isUnvisited?: boolean
+  /** Names the session's worktree when rows from several worktrees share one list. */
+  contextLabel?: string
 }
 
 export const CompactAgentRow = React.memo(function CompactAgentRow({
@@ -136,7 +138,8 @@ export const CompactAgentRow = React.memo(function CompactAgentRow({
   isFocusedPane = false,
   hideIdentityIcon = false,
   cacheTimerActive = true,
-  isUnvisited = false
+  isUnvisited = false,
+  contextLabel
 }: CompactAgentRowProps) {
   const intlLocale = useIntlLocale()
   const t = useTranslate()
@@ -251,6 +254,17 @@ export const CompactAgentRow = React.memo(function CompactAgentRow({
         </span>
       )}
       {cacheTimer && <CacheTimer startedAt={cacheTimer.startedAt} ttlMs={cacheTimer.ttlMs} />}
+      {contextLabel ? (
+        <span
+          className={cn(
+            'min-w-0 max-w-20 shrink-0 truncate rounded-sm bg-worktree-sidebar-foreground/8 px-1 py-px text-3xs',
+            highlighted ? 'text-foreground/80' : 'text-muted-foreground'
+          )}
+          title={contextLabel}
+        >
+          {contextLabel}
+        </span>
+      ) : null}
     </>
   )
 

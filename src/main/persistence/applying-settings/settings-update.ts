@@ -127,6 +127,12 @@ export function updateSettings(
   if ('agentDefaultSurface' in updates) {
     sanitizedUpdates.agentDefaultSurface = normalizeAgentDefaultSurface(updates.agentDefaultSurface)
   }
+  if (
+    'agentDefaultSurfaceChosen' in updates &&
+    typeof updates.agentDefaultSurfaceChosen === 'boolean'
+  ) {
+    sanitizedUpdates.agentDefaultSurfaceChosen = updates.agentDefaultSurfaceChosen
+  }
   if ('nativeChatProviders' in updates) {
     sanitizedUpdates.nativeChatProviders = normalizeNativeChatProviderChoices(
       updates.nativeChatProviders

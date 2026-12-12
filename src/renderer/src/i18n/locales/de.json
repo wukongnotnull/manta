@@ -96,7 +96,6 @@
       "cancel": "Filter beibehalten"
     },
     "revealCurrent": {
-      "label": "Aktuelles anzeigen",
       "noWorkspace": "Nichts ist geöffnet",
       "fullPageView": "Diese Seite hat keine Zeile in der Seitenleiste",
       "archived": "Archivierte Arbeitsbereiche werden in der Seitenleiste nicht aufgeführt",
@@ -4850,7 +4849,6 @@
         "52404f8096": "Aktueller Tab",
         "739bda980c": "Primär",
         "556e7232ca": "Aktuell",
-        "4ee378034d": "Springen zu…",
         "f7fda8d562": "Zum Einstieg einen Worktree erstellen oder einen Tab in Orca öffnen.",
         "1628fd7dfa": "Keine aktiven Worktrees, Einstellungen, Aktionen oder offenen Tabs",
         "b781ae05e3": "Zum Suchen nach Worktrees, Einstellungen, Tabs und Aktionen Text eingeben.",
@@ -7888,14 +7886,12 @@
           "keepDefaultBranchAria": "Standard-Branch sichtbar lassen, während ruhende Arbeitsbereiche ausgeblendet werden"
         },
         "SidebarHeader": {
-          "92154beb7e": "Neuer Arbeitsbereich",
           "addProject": "Projekt hinzufügen",
           "expandAllProjects": "Alle Projekte aufklappen",
           "collapseAllProjects": "Alle Projekte zuklappen"
         },
         "SidebarNav": {
           "80611a8b10": "Suchen",
-          "0c3395fd32": "Worktrees und Browser-Tabs durchsuchen",
           "c86d83b5c3": "Neu",
           "1b5c41caee": "Orca Mobile",
           "f323383e9a": "Automatisierungen",
@@ -7976,7 +7972,6 @@
             "title": "Kartendarstellung"
           },
           "09faabd875": "Projektreihenfolge",
-          "7bada3b1ab": "Sortieren nach",
           "dc0bb670bc": "Gruppieren nach",
           "9919ae1082": "Arbeitsbereichsoptionen",
           "af9249c505": "Letzte Arbeitsbereichsaktivität",
@@ -8012,10 +8007,6 @@
           "219ebf1961": "Branch-Name",
           "folderPathIdentity": "Branch / Ordnerpfad",
           "cli": "Orca CLI",
-          "optionsActiveFilters_one": "Arbeitsbereichsoptionen ({{count}} Filter aktiv)",
-          "optionsActiveFilters_other": "Arbeitsbereichsoptionen ({{count}} Filter aktiv)",
-          "optionsFilterCount_one": "Arbeitsbereichsoptionen ({{count}} Filter)",
-          "optionsFilterCount_other": "Arbeitsbereichsoptionen ({{count}} Filter)",
           "selectionSection": "Auswahl"
         },
         "SshTargetRow": {
@@ -8203,7 +8194,6 @@
           "4d7b73658c": "Gruppe umbenennen",
           "79465e9034": "Gruppenaktionen für {{value0}}",
           "bfbedc547b": "Worktrees",
-          "bb85cd86ba": "Arbeitsbereich für {{value0}} erstellen",
           "bd37a57ac8": "Arbeitsbereich für {{value0}} erstellen",
           "b667b59632": "Einige Projekte konnten nicht aus Orca entfernt werden",
           "groupDeleteFailed": "Gruppe konnte nicht gelöscht werden",
@@ -8374,10 +8364,8 @@
           "header": {
             "create": {
               "state": {
-                "992cfbc44b": "Neuen Worktree für {{value0}} erstellen",
                 "3a70acd808": "SSH-Ziel erneut verbinden, bevor Arbeitsbereiche für {{value0}} erstellt werden",
-                "6d022563a8": "SSH-Ziel erneut verbinden, bevor Arbeitsbereiche erstellt werden",
-                "62e71f2d5d": "Arbeitsbereich für {{value0}} erstellen"
+                "6d022563a8": "SSH-Ziel erneut verbinden, bevor Arbeitsbereiche erstellt werden"
               }
             }
           }
@@ -8885,10 +8873,6 @@
         "importedWorktreesCardActions": {
           "keepHiddenError": "Entdeckte Worktrees konnten nicht weiter ausgeblendet werden. Erneut versuchen.",
           "showError": "Entdeckte Worktrees konnten nicht angezeigt werden. Erneut versuchen."
-        },
-        "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "Nicht von Orca erstellte Worktrees ausblenden",
-          "showHiddenWorktrees": "Ausgeblendete Worktrees anzeigen"
         },
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "Issue-Details nicht verfügbar",
@@ -9653,7 +9637,6 @@
             "modePopout": "Separates Fenster"
           },
           "worktreeCardStyle": {
-            "title": "Kartenstil",
             "classic": "Klassisch"
           },
           "sharedCodexServers": {
@@ -28371,7 +28354,6 @@
       "matchesPurpose": "Passt zum Zweck.",
       "scopedStatus_one": "Nur Bots werden angezeigt. {{count}} Ergebnis gefunden.",
       "scopedStatus_other": "Nur Bots werden angezeigt. {{count}} Ergebnisse gefunden.",
-      "sidebarSearchLabel": "Bots, Arbeitsbereiche und Browser-Tabs durchsuchen",
       "section": "Bots",
       "upNext_one": "{{count}} neuer Vorschlag",
       "upNext_other": "{{count}} neue Vorschläge"

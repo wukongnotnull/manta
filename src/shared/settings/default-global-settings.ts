@@ -197,6 +197,7 @@ export function buildDefaultSettings(args: {
     showSkillsButton: false,
     showPluginsButton: false,
     showBotsButton: true,
+    starredChatModels: [],
     // New profiles only; saved profiles without a choice keep it shown (keepMobileButtonForExistingProfiles).
     showMobileButton: false,
     showPinnedWorktreesInGroups: false,

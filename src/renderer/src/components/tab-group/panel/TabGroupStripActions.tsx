@@ -1,9 +1,12 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 import { useAppStore } from '@/store/index'
 import { getIndexedReposById } from '@/store/repos/repository-catalog-index'
 import { getRepoIdFromWorktreeId } from '../../../../../shared/worktree/id'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { cn } from '@/lib/class-names'
+import { createNativeChatComposerWorkspaceSelector } from '../../native-chat/composer/controls/native-chat-composer-workspace'
+import { NativeChatComposerWorktreeMenu } from '../../native-chat/composer/controls/NativeChatComposerWorktreeMenu'
 import { TabBarQuickCommandsButton } from '../../tab-bar/quick-commands/TabBarQuickCommandsButton'
 import { TabGroupPaneActionsMenu } from './TabGroupPaneActionsMenu'
 
@@ -19,6 +22,47 @@ type TabGroupStripActionsProps = {
   isFocused: boolean
   hasSplitGroups: boolean
   onCloseGroup?: () => void
+  activeTerminalTabId?: string | null
+  showWorktreeMenu?: boolean
+}
+
+function TerminalStripWorktreeMenu({
+  worktreeId,
+  terminalTabId
+}: {
+  worktreeId: string
+  terminalTabId: string
+}): React.JSX.Element | null {
+  const selector = useMemo(
+    () =>
+      createNativeChatComposerWorkspaceSelector(terminalTabId, {
+        worktreeId,
+        runtimeEnvironmentId: null
+      }),
+    [terminalTabId, worktreeId]
+  )
+  const {
+    worktreeId: rowWorktreeId,
+    repoId,
+    hostId,
+    checkout,
+    kind,
+    path,
+    branch
+  } = useAppStore(useShallow(selector))
+  return (
+    <NativeChatComposerWorktreeMenu
+      terminalTabId={terminalTabId}
+      draftScopeKey={terminalTabId}
+      worktreeId={rowWorktreeId}
+      repoId={repoId}
+      hostId={hostId}
+      checkout={checkout}
+      kind={kind}
+      path={path}
+      branch={branch}
+    />
+  )
 }
 
 export function TabGroupStripActions({
@@ -26,7 +70,9 @@ export function TabGroupStripActions({
   groupId,
   isFocused,
   hasSplitGroups,
-  onCloseGroup
+  onCloseGroup,
+  activeTerminalTabId,
+  showWorktreeMenu = false
 }: TabGroupStripActionsProps): React.JSX.Element {
   const quickCommandsSlotRef = useRef<HTMLDivElement>(null)
   const [paneActionsOpen, setPaneActionsOpen] = useState(false)
@@ -46,6 +92,11 @@ export function TabGroupStripActions({
       )}
       style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
     >
+      {showWorktreeMenu && activeTerminalTabId ? (
+        <div className="contents @max-[240px]/tab-strip:hidden">
+          <TerminalStripWorktreeMenu worktreeId={worktreeId} terminalTabId={activeTerminalTabId} />
+        </div>
+      ) : null}
       {/* Why: drop an action whole once it cannot fit beside the tab floor. */}
       <div ref={quickCommandsSlotRef} className={QUICK_COMMANDS_SLOT_CLASS}>
         <TabBarQuickCommandsButton
