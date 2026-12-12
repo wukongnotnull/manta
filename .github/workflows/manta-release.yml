@@ -183,10 +183,12 @@ jobs:
           APPIMAGE=$(ls dist/*.AppImage | head -n 1)
           APPIMAGE_BASE=$(basename "$APPIMAGE")
           DEB=$(ls dist/*.deb | head -n 1)
+          DEB_BASE=$(basename "$DEB")
           APPIMAGE_ASSET="Manta-${VERSION}-linux-x64.AppImage"
+          DEB_ASSET="Manta-${VERSION}-linux-x64.deb"
           cp "$APPIMAGE" "dist/${APPIMAGE_ASSET}"
-          cp "$DEB" "dist/Manta-${VERSION}-linux-x64.deb"
-          sed -i "s|${APPIMAGE_BASE}|${APPIMAGE_ASSET}|g" dist/latest-linux.yml
+          cp "$DEB" "dist/${DEB_ASSET}"
+          sed -i "s|${APPIMAGE_BASE}|${APPIMAGE_ASSET}|g; s|${DEB_BASE}|${DEB_ASSET}|g" dist/latest-linux.yml
           ls -lh dist/Manta-*-linux-x64.* dist/latest-linux.yml
 
       - name: Upload Linux packages to Release
