@@ -33,7 +33,7 @@ jobs:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'macos' }}
     name: macOS (Universal arm64 + x64)
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -61,16 +61,43 @@ jobs:
           pnpm run install:release
           pnpm -C mobile install --frozen-lockfile
 
-      - name: Build desktop, native helpers, and universal DMG + ZIP
+      # Fail before the long build: an unsigned or unnotarized app opens as "damaged" once downloaded.
+      - name: Verify macOS signing environment
         env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'true'
+          CSC_LINK: ${{ secrets.MAC_CERTS }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: node config/scripts/desktop-distribution/macos/verify-macos-release-env.mjs
+
+      # Release packaging boots the x64 terminal host, which needs Rosetta on the arm64 runner.
+      - name: Ensure Rosetta
+        run: /usr/bin/arch -x86_64 /usr/bin/true || softwareupdate --install-rosetta --agree-to-license
+
+      - name: Build desktop, native helpers, and signed + notarized universal DMG + ZIP
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'true'
+          CSC_LINK: ${{ secrets.MAC_CERTS }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           RUSTFLAGS: '-C link-arg=-Wl,-no_fixup_chains'
           ORCA_LOCAL_BUILD_VERSION: ${{ steps.meta.outputs.version }}
+          ORCA_MAC_RELEASE: '1'
         run: |
           pnpm run build:desktop
           pnpm run build:native
           pnpm run ensure:electron-runtime
           pnpm exec electron-builder --config config/electron-builder.config.cjs --mac dmg zip --universal --publish never
           ls -lh dist/*.dmg dist/*.zip dist/latest-mac.yml
+
+      - name: Verify signature and notarization ticket
+        run: |
+          codesign --verify --deep --strict dist/mac-universal/Manta.app
+          xcrun stapler validate dist/mac-universal/Manta.app
 
       - name: Upload macOS Universal artifacts to Release
         env:

@@ -142,8 +142,7 @@ const isWinDevChannel = isWinHourly || isWinAdhoc
 const isUnsignedWinBuild = isWinDevChannel || process.env.MANTA_UNSIGNED_RELEASE === '1'
 const isMacRelease = process.env.ORCA_MAC_RELEASE === '1' || isMacHourly || isMacAdhoc
 const isLinuxArm64Release = process.env.ORCA_LINUX_ARM64_RELEASE === '1'
-const localBuildVersion =
-  isMacRelease || isWinDevChannel ? undefined : process.env.ORCA_LOCAL_BUILD_VERSION
+const localBuildVersion = isWinDevChannel ? undefined : process.env.ORCA_LOCAL_BUILD_VERSION
 const isHourlyChannel = isMacHourly || isWinHourly
 const isAdhocChannel = isMacAdhoc || isWinAdhoc
 const devChannelBuildVersion = isHourlyChannel
@@ -307,7 +306,7 @@ const macUsageDescriptions = {
   ...MACOS_FOLDER_USAGE_DESCRIPTIONS
 }
 // Developer ID team that signs every release-channel mac build.
-const ORCA_MAC_TEAM_ID = '6CX3WHS9HZ'
+const ORCA_MAC_TEAM_ID = 'WCYC8XY4V2'
 
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
@@ -557,10 +556,6 @@ module.exports = {
     ])
   },
   afterPack: async (context) => {
-    // @electron/universal already ran afterPack on both x64 and arm64 slices before lipo-merging them.
-    if (context.electronPlatformName === 'darwin' && context.arch === 4) {
-      return
-    }
     if (context.electronPlatformName === 'win32') {
       packageWindowsWerHelper(context.appOutDir, context.packager.appInfo.productFilename)
     }
@@ -602,11 +597,30 @@ module.exports = {
       ]) {
         await signMacStandaloneHelper(binPath, label, context.packager, entitlements)
       }
+      for (const filename of readdirSync(resourcesDir)) {
+        if (filename.startsWith('agent-browser-')) {
+          await signMacStandaloneHelper(
+            join(resourcesDir, filename),
+            filename,
+            context.packager,
+            macEntitlements
+          )
+        }
+      }
+      for (const rgArch of ['darwin-x64', 'darwin-arm64']) {
+        await signMacStandaloneHelper(
+          join(resourcesDir, 'ripgrep', rgArch, 'rg'),
+          `ripgrep-${rgArch}`,
+          context.packager
+        )
+      }
       return
     }
     const isMacUniversalSlice =
       context.electronPlatformName === 'darwin' &&
       /mac-universal-(x64|arm64)-temp$/.test(context.appOutDir)
+    // Both slices carry these single-arch files; timestamped signatures would differ and break the merge.
+    const signsAfterUniversalMerge = isMacUniversalSlice && isMacRelease
     // FpmTarget replaces this with deb/rpm while building those artifacts from the shared app tree.
     if (context.electronPlatformName === 'linux') {
       writeFileSync(join(resourcesDir, 'package-type'), 'AppImage')
@@ -768,7 +782,7 @@ module.exports = {
       // Upstream executable bits vary (notably darwin-x64); restore them so packaged execFile works.
       chmodSync(join(resourcesDir, filename), 0o755)
       // The orcad template hashes this exact file next, so app signing must not rewrite it later.
-      if (context.electronPlatformName === 'darwin') {
+      if (context.electronPlatformName === 'darwin' && !signsAfterUniversalMerge) {
         await signMacStandaloneHelper(
           join(resourcesDir, filename),
           filename,
@@ -791,7 +805,11 @@ module.exports = {
         )
     })
     // Local builds without an orcad template still need signed darwin ripgrep (ignored by outer app signIgnore).
-    if (context.electronPlatformName === 'darwin' && !signedDarwinRipgrep) {
+    if (
+      context.electronPlatformName === 'darwin' &&
+      !signedDarwinRipgrep &&
+      !signsAfterUniversalMerge
+    ) {
       for (const rgArch of ['darwin-x64', 'darwin-arm64']) {
         const rgPath = join(resourcesDir, 'ripgrep', rgArch, 'rg')
         if (existsSync(rgPath)) {
