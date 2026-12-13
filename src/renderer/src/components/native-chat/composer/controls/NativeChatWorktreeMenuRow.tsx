@@ -9,6 +9,21 @@ import { useTranslate } from '@/i18n/use-translate'
 import { getWorktreeGitIdentityDisplay } from '../../../../../../shared/worktree/row-display/git-identity-display'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 
+async function renameWorktree(worktree: Worktree, displayName: string): Promise<boolean> {
+  try {
+    await useAppStore
+      .getState()
+      .updateWorktreeMeta(
+        worktree.id,
+        { displayName },
+        worktree.hostId ? { executionHostId: worktree.hostId } : undefined
+      )
+    return true
+  } catch {
+    return false
+  }
+}
+
 export const NativeChatWorktreeMenuRow = memo(function NativeChatWorktreeMenuRow({
   worktree,
   isCurrent,
@@ -52,21 +67,14 @@ export const NativeChatWorktreeMenuRow = memo(function NativeChatWorktreeMenuRow
       return
     }
     setSaving(true)
-    try {
-      await useAppStore
-        .getState()
-        .updateWorktreeMeta(
-          worktree.id,
-          { displayName: trimmed },
-          worktree.hostId ? { executionHostId: worktree.hostId } : undefined
-        )
+    const renamed = await renameWorktree(worktree, trimmed)
+    setSaving(false)
+    if (renamed) {
       setEditing(false)
-    } catch {
+    } else {
       toast.error(
         t('components.native-chat.worktreeMenu.renameFailed', 'Could not rename worktree')
       )
-    } finally {
-      setSaving(false)
     }
   }
 
