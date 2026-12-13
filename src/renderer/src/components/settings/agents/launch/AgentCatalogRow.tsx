@@ -73,6 +73,8 @@ export type AgentCatalogRowProps = {
   chatRuntime?: React.ReactNode
   /** Update for the user's own CLI, shown while a newer release is out. */
   cliUpdate?: React.ReactNode
+  /** Installs an agent this host lacks. */
+  install?: React.ReactNode
   launchChoiceEditor?: (permissionControlRef: React.Ref<HTMLDivElement>) => React.ReactNode
 }
 
@@ -108,6 +110,7 @@ export function AgentCatalogRow({
   reserveOpensAsSlot = false,
   chatRuntime,
   cliUpdate,
+  install,
   expanded: cmdOpen,
   onExpandedChange: setCmdOpen
 }: AgentCatalogRowViewProps): React.JSX.Element {
@@ -215,6 +218,7 @@ export function AgentCatalogRow({
             )
           )}
           {cliUpdate}
+          {install}
           <Switch
             checked={isEnabled}
             onCheckedChange={onSetEnabled}

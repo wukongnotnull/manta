@@ -1,4 +1,4 @@
-import { Star } from 'lucide-react'
+import { Settings, Star } from 'lucide-react'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -12,14 +12,17 @@ export function NativeChatAgentPickerRail({
   entries,
   selectedPane,
   hasFavorites,
-  onSelectPane
+  onSelectPane,
+  onManageAgents
 }: {
   entries: readonly AgentPickerEntry[]
   selectedPane: NativeChatModelPickerPaneId | null
   hasFavorites: boolean
   onSelectPane: (pane: NativeChatModelPickerPaneId) => void
+  onManageAgents: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const manageLabel = t('auto.components.tab.bar.QuickLaunchButton.348a04c1ad', 'Agent settings…')
   const favoritesLabel = t('components.native-chat.modelPicker.favorites', 'Starred models')
   const favoritesSelected = selectedPane === 'favorites'
 
@@ -66,10 +69,10 @@ export function NativeChatAgentPickerRail({
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => onSelectPane('favorites')}
               className={cn(
-                'relative flex h-8 w-full shrink-0 items-center justify-center outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
+                'flex size-8 shrink-0 items-center justify-center rounded-md outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
                 favoritesSelected
-                  ? 'text-foreground after:absolute after:top-1.5 after:right-0 after:bottom-1.5 after:w-[2.5px] after:rounded-full after:bg-primary'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'bg-accent text-accent-foreground'
+                  : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
               )}
             >
               <Star
@@ -100,10 +103,10 @@ export function NativeChatAgentPickerRail({
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={() => onSelectPane(entry.agent)}
                     className={cn(
-                      'relative flex h-8 w-full shrink-0 items-center justify-center outline-none transition-[color,opacity] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
+                      'flex size-8 shrink-0 items-center justify-center rounded-md outline-none transition-[color,background-color,opacity] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
                       selected
-                        ? 'text-foreground after:absolute after:top-1.5 after:right-0 after:bottom-1.5 after:w-[2.5px] after:rounded-full after:bg-primary'
-                        : 'text-muted-foreground hover:text-foreground',
+                        ? 'bg-accent text-accent-foreground'
+                        : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
                       missing && (selected ? 'opacity-65' : 'opacity-40 hover:opacity-70')
                     )}
                   >
@@ -117,6 +120,22 @@ export function NativeChatAgentPickerRail({
             )
           })}
         </div>
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              aria-label={manageLabel}
+              onClick={onManageAgents}
+              className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            >
+              <Settings className="size-4" />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="left" sideOffset={6}>
+            {manageLabel}
+          </TooltipContent>
+        </Tooltip>
       </div>
     </TooltipProvider>
   )

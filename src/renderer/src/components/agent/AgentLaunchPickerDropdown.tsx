@@ -15,7 +15,7 @@ import {
 import { AgentPickerChoiceRows, type AgentPickerChoice } from './agent-picker-search-rows'
 import { useAgentPickerSetup } from './agent-launch-picker-drafts'
 import { useRetiredAgentPickerDrafts } from './AgentLaunchPickerMenu'
-import { chatUnavailableLabel, entrySetupLabel } from './launch-menu/agent-menu-row-presentation'
+import { chatUnavailableLabel } from './launch-menu/agent-menu-row-presentation'
 import {
   acceptAgentPickerArguments,
   applyAgentPickerEdit
@@ -404,9 +404,6 @@ function AgentLaunchOpenAs({
           primary={entry.defaultSurface}
           onSelect={onChoose}
         />
-        {entrySetupLabel(entry, t) ? (
-          <span className="ml-auto text-xs text-muted-foreground">{entrySetupLabel(entry, t)}</span>
-        ) : null}
       </div>
       {chatRefused ? <p className="text-xs text-muted-foreground">{chatRefused}</p> : null}
     </div>

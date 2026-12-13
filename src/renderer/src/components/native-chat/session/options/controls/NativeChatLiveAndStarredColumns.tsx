@@ -27,6 +27,7 @@ import { useStarredChatModels } from './native-chat-starred-models'
 
 export function NativeChatLiveAndStarredColumns({
   mode,
+  installedAgents,
   harnessSwitch,
   model,
   modelReason,
@@ -37,6 +38,8 @@ export function NativeChatLiveAndStarredColumns({
   onNotePick
 }: {
   mode: 'favorites' | 'live'
+  /** Starred models of agents this host lacks stay saved but aren't listed. */
+  installedAgents: ReadonlySet<string>
   harnessSwitch: NativeChatHarnessSwitchControl
   model: SessionOptionDescriptor
   modelReason: string | null
@@ -75,23 +78,24 @@ export function NativeChatLiveAndStarredColumns({
     return matcher(nativeChatModelSearchText([choice.value, label, choice.description ?? '']))
   })
   const legacyCount = listedLiveChoices.filter((choice) => Boolean(choice.legacy)).length
-  const visibleStarred = starredModels.filter((item) =>
-    matcher
-      ? matcher(
+  const visibleStarred = starredModels.filter(
+    (item) =>
+      installedAgents.has(item.agent) &&
+      (!matcher ||
+        matcher(
           nativeChatModelSearchText([
             item.agent,
             item.model,
             item.label ?? '',
             structuredAgentLabel(item.agent)
           ])
-        )
-      : true
+        ))
   )
   const liveModelShortLabel = nativeChatModelPillLabel(model, say)
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1">
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <div className="flex min-h-0 min-w-52 flex-1 flex-col">
         <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border/70 px-3 focus-within:border-primary">
           <Search className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
           <input
@@ -105,10 +109,10 @@ export function NativeChatLiveAndStarredColumns({
         </div>
 
         {mode === 'favorites' ? (
-          <div className="flex max-h-[250px] min-h-[180px] flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 scrollbar-sleek">
+          <div className="flex max-h-80 flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 scrollbar-sleek">
             {visibleStarred.length === 0 ? (
               <div className="px-3 py-8 text-center text-xs text-muted-foreground">
-                {starredModels.length === 0
+                {!matcher
                   ? t(
                       'components.native-chat.modelPicker.noFavorites',
                       'Click ☆ beside any model to pin it here.'
@@ -130,6 +134,7 @@ export function NativeChatLiveAndStarredColumns({
                   <NativeChatMultiColumnModelRow
                     key={`${item.agent}::${item.model}`}
                     agent={item.agent}
+                    showAgentIcon
                     label={label}
                     detail={structuredAgentLabel(item.agent)}
                     selected={selected}
@@ -151,7 +156,7 @@ export function NativeChatLiveAndStarredColumns({
             )}
           </div>
         ) : model.kind.type === 'select' && !model.action ? (
-          <div className="flex max-h-[250px] min-h-[180px] flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 scrollbar-sleek">
+          <div className="flex max-h-80 flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 scrollbar-sleek">
             {!model.settable && modelReason ? (
               <div className="px-2 py-1 text-xs text-muted-foreground">{modelReason}</div>
             ) : null}
@@ -169,6 +174,7 @@ export function NativeChatLiveAndStarredColumns({
                     agent={harnessSwitch.activeAgent}
                     label={label}
                     detail={duplicateDetails.get(choice.value)}
+                    description={choice.description}
                     selected={selected}
                     disabled={
                       !model.settable || pendingIds.has(model.id) || harnessSwitch.switching

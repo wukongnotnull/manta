@@ -25,6 +25,7 @@ import { NativeChatLiveAndStarredColumns } from './NativeChatLiveAndStarredColum
 import { NativeChatOtherAgentColumns } from './NativeChatOtherAgentColumns'
 import { NativeChatComposerPermissionPicker } from './NativeChatPermissionModePicker'
 import { useStarredChatModels } from './native-chat-starred-models'
+import { openAgentSettingsAction } from '@/components/settings/navigation/open-agent-settings'
 
 const EMPTY_SNAPSHOT: readonly SessionOptionDescriptor[] = []
 
@@ -56,11 +57,15 @@ function HarnessSwitcherBody({
   pendingIds,
   onSetOption,
   onAction,
-  onNotePick
+  onClose,
+  onNotePick,
+  detection
 }: NativeChatHarnessSwitcherPopoverProps & {
   entries: AgentPickerEntry[]
   pane: NativeChatModelPickerPaneId | null
   onSelectPane: (pane: NativeChatModelPickerPaneId) => void
+  /** Set when the host's agents couldn't be listed, so only the chat's own shows. */
+  detection?: { retry: () => void }
 }): React.JSX.Element {
   const t = useTranslate()
   const draftScope = useAgentPickerDraftScope()
@@ -74,6 +79,11 @@ function HarnessSwitcherBody({
         harnessSwitch.selectedAgent
       ),
     [entries, harnessSwitch.activeAgent, harnessSwitch.selectedAgent]
+  )
+
+  const installedAgents = useMemo(
+    () => new Set<string>(chatEntries.map((entry) => entry.agent)),
+    [chatEntries]
   )
 
   const activeTuiAgent = isTuiAgent(harnessSwitch.activeAgent) ? harnessSwitch.activeAgent : null
@@ -105,12 +115,17 @@ function HarnessSwitcherBody({
             selectedPane={currentPane}
             hasFavorites={starredModels.length > 0}
             onSelectPane={onSelectPane}
+            onManageAgents={() => {
+              onClose()
+              openAgentSettingsAction(harnessSwitch.target).onClick()
+            }}
           />
         ) : null}
 
         {showingFavorites || showingLiveActive || !paneEntry ? (
           <NativeChatLiveAndStarredColumns
             mode={showingFavorites ? 'favorites' : 'live'}
+            installedAgents={installedAgents}
             harnessSwitch={harnessSwitch}
             model={model}
             modelReason={modelReason}
@@ -139,7 +154,7 @@ function HarnessSwitcherBody({
         )}
       </div>
 
-      {(harnessSwitch.pendingSwitch || surface) && (
+      {(harnessSwitch.pendingSwitch || surface || detection) && (
         <div className="flex items-center justify-between gap-2 border-t border-border/70 px-3 py-1.5 text-xs text-muted-foreground">
           {harnessSwitch.pendingSwitch ? (
             <div role="status" className="flex min-w-0 items-center gap-2">
@@ -161,6 +176,18 @@ function HarnessSwitcherBody({
                 }}
               >
                 {t('common.cancel', 'Cancel')}
+              </Button>
+            </div>
+          ) : detection ? (
+            <div role="status" className="flex min-w-0 items-center gap-2">
+              <span className="truncate">
+                {t(
+                  'components.native-chat.harnessSwitch.detectionFailed',
+                  'Couldn’t detect agents on this host'
+                )}
+              </span>
+              <Button type="button" variant="ghost" size="xs" onClick={detection.retry}>
+                {t('common.retry', 'Retry')}
               </Button>
             </div>
           ) : (
@@ -227,7 +254,18 @@ function ObservedHarnessSwitcherPopover(
     true,
     observedAgent
   )
-  return <HarnessSwitcherBody {...props} entries={observedEntries} />
+  const { detection } = observation.model.state === 'settled' ? observation.model : {}
+  return (
+    <HarnessSwitcherBody
+      {...props}
+      entries={observedEntries}
+      detection={
+        detection?.detectedIds === null && detection.detectionFailed
+          ? { retry: () => void detection.refresh() }
+          : undefined
+      }
+    />
+  )
 }
 
 /** Mounted only while the composer model/harness popover is open so closed chats add zero overhead. */

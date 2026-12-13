@@ -8,8 +8,7 @@ import type { AgentPickerSetupIdentity } from '../../agent/agent-launch-picker-d
 import {
   rowLabel,
   rowId,
-  rowStatusLabel,
-  entrySetupLabel
+  rowStatusLabel
 } from '../../agent/launch-menu/agent-menu-row-presentation'
 import { getAgentCatalog } from '@/lib/agent-catalog/agent-catalog'
 import {
@@ -227,7 +226,6 @@ export function matchingAgentPickerLaunchOptions(
         kind: surface === 'chat' ? 'chat' : 'cli',
         executionHostId: setup.entry.rows[0]?.executionHostId
       },
-      ...(surface === 'chat' ? { reason: entrySetupLabel(setup.entry) } : {}),
       preset: { model: setup.model.id, effort: setup.choices.options?.effort },
       setup: { agent: setup.entry.agent, surface, choices: setup.choices },
       pickerEntry: setup.entry

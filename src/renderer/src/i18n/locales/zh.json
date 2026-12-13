@@ -603,7 +603,9 @@
       "newAgentsTitle": "新智能体",
       "defaultSurfaceServerDescription": "{{host}} 自行启动的智能体（例如通过其 CLI 或编排工作者启动）所用的默认设置。你从这台电脑打开的智能体遵循“这台电脑”的选择",
       "hideAgentDetails": "隐藏 {{agent}} 详情",
-      "showAgentDetails": "显示 {{agent}} 详情"
+      "showAgentDetails": "显示 {{agent}} 详情",
+      "install": "安装",
+      "installNeedsWorkspace": "请先打开此主机上的工作区，再在这里安装智能体"
     },
     "followSymlinkedDirectoriesKeywords": {
       "symlink": "符号链接",
@@ -5074,7 +5076,6 @@
             "terminalListNeedsServerUpdate": "更新此服务器上的 Orca 以列出终端智能体",
             "terminalListFailed": "无法列出此工作区的终端智能体",
             "chatNotInstalled": "未安装",
-            "chatInstallRequired": "需要安装",
             "startChat": "与 {{value0}} 开始聊天",
             "chatUnavailableAfterSelection": "无法启动 {{value0}} 聊天",
             "chatCheckFailed": "无法检查聊天可用性",
@@ -22229,7 +22230,10 @@
       "htmlView": "HTML 视图",
       "htmlViewCode": "代码",
       "htmlViewPreview": "预览",
-      "htmlViewPreviewWaiting": "此代码块完成后即可预览"
+      "htmlViewPreviewWaiting": "此代码块完成后即可预览",
+      "harnessSwitch": {
+        "detectionFailed": "无法检测此主机上的智能体"
+      }
     },
     "tab": {
       "bar": {

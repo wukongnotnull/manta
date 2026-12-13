@@ -42,25 +42,12 @@ export function chatUnavailableLabel(
   }
 }
 
-/** What a row says beside its name: why its chat can't start, or that the chat asks to install the agent. */
+/** What a row says beside its name: why its chat can't start. */
 export function rowStatusLabel(
   row: NewTabAgentMenuRow,
   t: Translate = translate
 ): string | undefined {
-  return row.kind === 'chat-unavailable'
-    ? chatUnavailableLabel(row.reason, t)
-    : row.kind === 'chat' && row.setup
-      ? t('auto.components.tab.bar.QuickLaunchButton.chatInstallRequired', 'Install required')
-      : undefined
-}
-
-/** An agent's chat that offers to install the agent, for surfaces that list whole agents. */
-export function entrySetupLabel(
-  entry: { rows: readonly NewTabAgentMenuRow[] },
-  t: Translate = translate
-): string | undefined {
-  const row = entry.rows.find((candidate) => candidate.kind === 'chat' && candidate.setup)
-  return row ? rowStatusLabel(row, t) : undefined
+  return row.kind === 'chat-unavailable' ? chatUnavailableLabel(row.reason, t) : undefined
 }
 
 export function rowTitle(row: NewTabAgentMenuRow, label: string, t: Translate = translate): string {

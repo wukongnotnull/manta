@@ -7,8 +7,10 @@ import { getStarredModelShortcutPrefix } from './native-chat-starred-models'
 
 export function NativeChatMultiColumnModelRow({
   agent,
+  showAgentIcon,
   label,
   detail,
+  description,
   selected,
   disabled,
   starred,
@@ -17,8 +19,11 @@ export function NativeChatMultiColumnModelRow({
   onToggleStar
 }: {
   agent: string
+  /** Where rows of several agents mix; one agent's own list is named by the rail. */
+  showAgentIcon?: boolean
   label: string
   detail?: string
+  description?: string
   selected: boolean
   disabled?: boolean
   starred: boolean
@@ -31,22 +36,24 @@ export function NativeChatMultiColumnModelRow({
 
   return (
     <div
+      data-current={selected || undefined}
       className={cn(
-        'group/model-row flex h-8 w-full items-center gap-1 rounded-md px-2 text-xs transition-colors',
+        'group/model-row flex h-8 w-full shrink-0 items-center gap-1 rounded-md px-2 text-xs transition-colors',
         selected
-          ? 'bg-muted/80 text-foreground'
-          : 'text-muted-foreground hover:bg-muted/45 hover:text-foreground',
+          ? 'bg-accent text-accent-foreground'
+          : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
         disabled && 'opacity-50'
       )}
     >
       <button
         type="button"
         disabled={disabled}
+        title={description}
         onMouseDown={(event) => event.preventDefault()}
         onClick={onSelect}
         className="flex min-w-0 flex-1 items-center gap-2 text-left outline-none disabled:cursor-not-allowed"
       >
-        {isTuiAgent(agent) ? (
+        {showAgentIcon && isTuiAgent(agent) ? (
           <AgentVariantIcon agent={agent} size={15} className="shrink-0" />
         ) : null}
         <span className="truncate font-medium text-foreground">{label}</span>

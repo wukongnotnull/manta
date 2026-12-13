@@ -56,6 +56,7 @@ import {
 import { AgentLaunchDefaultsGroup } from '@/components/settings/agents/launch/AgentLaunchDefaultsGroup'
 import { DefaultAgentSetting } from '@/components/settings/agents/launch/DefaultAgentSetting'
 import { AgentDetectionCatalog } from '@/components/settings/agents/launch/AgentDetectionCatalog'
+import { AgentInstallButton } from '@/components/settings/agents/launch/AgentInstallButton'
 import type { AgentCatalogRowProps } from '@/components/settings/agents/launch/AgentCatalogRow'
 import { HostAgentEnvironmentEditor } from '@/components/settings/agents/launch/HostAgentEnvironmentEditor'
 import { buildCodexSessionSourceHomeControl } from '@/components/agent/launch-settings/codex-session-source-home-control'
@@ -144,6 +145,17 @@ export function AgentLaunchSettingsCatalog({
       .join(' ')
   })
   const chatOnly = new Set(chatOnlyKey.split(' '))
+  const chatCapableKey = useAppStateValueWithHostStatuses((appState, statuses) => {
+    if (detectionTarget.kind === 'ssh') {
+      return ''
+    }
+    const context = resolveChatProgramContext(
+      agentLaunchRouteStoreFor(appState, statuses),
+      workspace
+    )
+    return chatProviderAgents(context.executionHostId, statuses).join(' ')
+  })
+  const chatCapable = new Set(chatCapableKey.split(' '))
   const catalog = getAgentCatalog()
   const installedAgents = catalog.filter(
     (agent) => detectedIds?.has(agent.id) || chatOnly.has(agent.id)
@@ -314,6 +326,10 @@ export function AgentLaunchSettingsCatalog({
           })
         : undefined,
       reserveOpensAsSlot: Boolean(local),
+      install:
+        !listedInstalled && chatCapable.has(agent.id) ? (
+          <AgentInstallButton detectionTarget={detectionTarget} agent={agent.id} />
+        ) : undefined,
       chatRuntime:
         chatAgents.includes(agent.id) &&
         (managedChatAgents.has(agent.id) || chatUnavailableOnThisDesktop(agent.id)) &&

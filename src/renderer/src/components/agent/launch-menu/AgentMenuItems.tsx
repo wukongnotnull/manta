@@ -2,6 +2,7 @@ import { terminalPendingReason } from './new-tab-agent-menu-model'
 import { useAppStateValue } from '@/store/retained-views/app-state-view'
 import { SubscribedAgentLaunchPickerMenu } from '@/components/agent/AgentLaunchPickerMenu'
 import React from 'react'
+import { RefreshCw } from 'lucide-react'
 import { TabAgentSurfaceChoiceRow } from './TabAgentSurfaceChoiceRow'
 import { OpenAgentSettingsMenuItem } from './OpenAgentSettingsMenuItem'
 import {
@@ -115,6 +116,19 @@ export function ProjectedAgentMenuItems({
           </span>
         </DropdownMenuItem>
       ) : null}
+      {detectedIds === null && detectionFailed && !needsServerUpdate ? (
+        <DropdownMenuItem
+          variant="launch"
+          onSelect={(event) => {
+            // Keeps the menu open for the retried list.
+            event.preventDefault()
+            void model.detection.refresh()
+          }}
+        >
+          <RefreshCw className="size-4" />
+          {t('common.retry', 'Retry')}
+        </DropdownMenuItem>
+      ) : null}
       {pickerInventory ? (
         <SubscribedAgentLaunchPickerMenu
           shortcutLabels={shortcutLabels}
@@ -194,7 +208,7 @@ export function ProjectedAgentMenuItems({
           )
         })
       )}
-      <OpenAgentSettingsMenuItem />
+      <OpenAgentSettingsMenuItem executionHostId={model.pickerContext?.executionHostId} />
     </>
   )
 }
