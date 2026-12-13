@@ -2,6 +2,7 @@ import { StrictMode, useRef, useState } from 'react'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { getAgentCatalog, type AgentCatalogEntry } from '@/lib/agent-catalog/agent-catalog'
 import { AgentDetectionCatalog } from './AgentDetectionCatalog'
+import { AgentInstallButton } from './AgentInstallButton'
 import { Button } from '../../../ui/button'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
 import { SettingsSwitchRow } from '../../form-controls/SettingsFormControls'
@@ -51,6 +52,9 @@ function AgentLists({ short = false }: { short?: boolean }): React.JSX.Element {
             onSelect: () => {}
           }
         : undefined,
+    install: detected ? undefined : (
+      <AgentInstallButton detectionTarget={{ kind: 'local' }} agent={agent.id} />
+    ),
     onSetEnabled: () => {},
     onSaveOverride: async (value: string) => {
       if (deferSave) {

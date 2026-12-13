@@ -1,16 +1,13 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import { createContext, useContext, useMemo } from 'react'
+import { useNativeChatInstall, type NativeChatInstall } from './native-chat-install'
 import { useManagedAccountSignIn } from './native-chat-managed-account-sign-in'
-import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { runtimeHostStatusEntry } from '@/store/slices/runtime-status/views/runtime-status-owner'
 import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
-import { readAgentInventoryForTarget } from '@/lib/agent-session/launch/inventory/agent-detection-target-inventory'
-import { runtimeHostPlatform } from '@/components/terminal-pane/pty-transport/host-ownership/pty-owner-machine-platform'
 import {
-  agentSessionInstallCommand,
   agentSessionSignInCommand,
   agentSessionSignInDisplayCommand
 } from '../../../../../shared/agent-session/lifecycle/launch/agent-session-setup-commands'
@@ -73,13 +70,6 @@ export type NativeChatSignIn = {
   loginCommand?: string
 }
 
-type NativeChatInstall = {
-  /** `recheck` after the installer opened: re-reads the host's agents instead of opening another. */
-  phase: 'install' | 'recheck'
-  busy: boolean
-  run: () => void
-}
-
 export type NativeChatHostSetup = {
   signIn: NativeChatSignIn | null
   install: NativeChatInstall | null
@@ -134,7 +124,7 @@ export function nativeChatSetupAction(
   return undefined
 }
 
-type NativeChatHostSetupInput = {
+export type NativeChatHostSetupInput = {
   agent: string
   sessionId: string
   target: RuntimeClientTarget
@@ -230,74 +220,6 @@ function useNativeChatSignIn(
   const viaTerminal = useNativeChatTerminalSignIn(input, terminal, command, displayCommand)
   // A managed account owns sign-in: a terminal login after it succeeds would sign in another account.
   return accountId ? managed : (antigravity ?? viaTerminal)
-}
-
-function useNativeChatInstall(
-  input: NativeChatHostSetupInput,
-  terminal: NativeChatHostCommandTerminal | null
-): NativeChatInstall | null {
-  const { worktreeId, onRechecked } = input
-  const environmentId = input.target.kind === 'environment' ? input.target.environmentId : null
-  const command = agentSessionInstallCommand(
-    input.agent,
-    useAppStoreWithHostStatuses((_s, statuses) =>
-      environmentId ? runtimeHostPlatform(statuses, environmentId) : getRendererAppPlatform()
-    )
-  )
-  const [opened, setOpened] = useState(false)
-  const [rechecking, setRechecking] = useState(false)
-  const recheck = useCallback(() => {
-    const state = useAppStore.getState()
-    const reportFailure = () =>
-      toast.error(
-        translate(
-          'components.native-chat.install.cliRecheckFailed',
-          'Could not check installed agents on this host. Try again.'
-        )
-      )
-    setRechecking(true)
-    void (
-      environmentId
-        ? state.refreshRuntimeDetectedAgents(environmentId, worktreeId, { userInitiated: true })
-        : state.refreshDetectedAgents(worktreeId, { wakeWslDistro: true, userInitiated: true })
-    )
-      .then(() => {
-        // Refreshes can resolve with cached agents after failure; check their explicit outcome.
-        const inventory = readAgentInventoryForTarget(
-          useAppStore.getState(),
-          environmentId
-            ? { kind: 'runtime', environmentId, worktreeId }
-            : { kind: 'local', worktreeId }
-        )
-        if (inventory.state === 'successful') {
-          setOpened(false)
-          onRechecked()
-        } else {
-          reportFailure()
-        }
-      })
-      .catch(reportFailure)
-      .finally(() => setRechecking(false))
-  }, [environmentId, worktreeId, onRechecked])
-  return useMemo(
-    () =>
-      command && terminal
-        ? {
-            phase: opened ? ('recheck' as const) : ('install' as const),
-            busy: terminal.opening || rechecking,
-            run: opened
-              ? recheck
-              : () => {
-                  void terminal.open(command).then((didOpen) => {
-                    if (didOpen) {
-                      setOpened(true)
-                    }
-                  })
-                }
-          }
-        : null,
-    [command, terminal, opened, rechecking, recheck]
-  )
 }
 
 /** Sign-in and install for a chat's own host; each is null where that host can't run it. */

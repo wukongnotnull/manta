@@ -1506,7 +1506,9 @@
       "defaultAgentTitle": "Default agent",
       "defaultAgentAuto": "Auto",
       "newAgentsTitle": "New agents",
-      "defaultSurfaceServerDescription": "The default for agents {{host}} starts itself, such as from its CLI or orchestration workers. Agents you open from this computer follow This computer's choice."
+      "defaultSurfaceServerDescription": "The default for agents {{host}} starts itself, such as from its CLI or orchestration workers. Agents you open from this computer follow This computer's choice.",
+      "install": "Install",
+      "installNeedsWorkspace": "Open a workspace on this host to install agents here."
     },
     "followSymlinkedDirectoriesKeywords": {
       "symlink": "symlink",
@@ -6308,7 +6310,6 @@
             "terminalListNeedsServerUpdate": "Update Orca on this server to list terminal agents",
             "terminalListFailed": "Couldn’t list terminal agents for this workspace",
             "chatNotInstalled": "Not installed",
-            "chatInstallRequired": "Install required",
             "chatNotOverSsh": "No chat over SSH",
             "chatNotInWsl": "No chat in WSL",
             "chatNotInSubfolder": "No chat in a subfolder",
@@ -24052,7 +24053,8 @@
       },
       "harnessSwitch": {
         "switchTo": "Switch to {{agent}}",
-        "pendingNextTurn": "Switches to {{agent}} for your next message"
+        "pendingNextTurn": "Switches to {{agent}} for your next message",
+        "detectionFailed": "Couldn’t detect agents on this host"
       },
       "sharedHeld": {
         "waiting": "Waiting for {{owner}}’s computer",

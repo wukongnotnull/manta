@@ -1,20 +1,26 @@
 import { AgentSettingsMenuItem } from '@/components/agent/AgentSettingsMenuItem'
-import { useAppStore } from '@/store'
+import { openAgentSettingsAction } from '@/components/settings/navigation/open-agent-settings'
+import { parseExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 
 /** Opens Settings › Agents; ends every agent list in the + menu. */
 export function OpenAgentSettingsMenuItem({
-  variant
+  variant,
+  executionHostId
 }: {
   variant?: 'launch' | 'create'
+  /** The host the list above is for, so Settings opens on its agents. */
+  executionHostId?: string
 }): React.JSX.Element {
-  const openSettingsPage = useAppStore((s) => s.openSettingsPage)
-  const openSettingsTarget = useAppStore((s) => s.openSettingsTarget)
   return (
     <AgentSettingsMenuItem
       variant={variant}
       onSelect={() => {
-        openSettingsTarget({ pane: 'agents', repoId: null })
-        openSettingsPage()
+        const host = executionHostId ? parseExecutionHostId(executionHostId) : null
+        openAgentSettingsAction(
+          host?.kind === 'runtime'
+            ? { kind: 'environment', environmentId: host.environmentId }
+            : undefined
+        ).onClick()
       }}
     />
   )

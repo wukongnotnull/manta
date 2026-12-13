@@ -1,4 +1,4 @@
-import { Star } from 'lucide-react'
+import { Settings, Star } from 'lucide-react'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -12,14 +12,17 @@ export function NativeChatAgentPickerRail({
   entries,
   selectedPane,
   hasFavorites,
-  onSelectPane
+  onSelectPane,
+  onManageAgents
 }: {
   entries: readonly AgentPickerEntry[]
   selectedPane: NativeChatModelPickerPaneId | null
   hasFavorites: boolean
   onSelectPane: (pane: NativeChatModelPickerPaneId) => void
+  onManageAgents: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const manageLabel = t('auto.components.tab.bar.QuickLaunchButton.348a04c1ad', 'Agent settings…')
   const favoritesLabel = t('components.native-chat.modelPicker.favorites', 'Starred models')
   const favoritesSelected = selectedPane === 'favorites'
 
@@ -117,6 +120,22 @@ export function NativeChatAgentPickerRail({
             )
           })}
         </div>
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              aria-label={manageLabel}
+              onClick={onManageAgents}
+              className="mt-1 flex h-8 w-full shrink-0 items-center justify-center text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            >
+              <Settings className="size-4" />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="left" sideOffset={6}>
+            {manageLabel}
+          </TooltipContent>
+        </Tooltip>
       </div>
     </TooltipProvider>
   )
