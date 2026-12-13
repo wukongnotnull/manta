@@ -59,10 +59,10 @@ it('anchors all nine cells to the shared clock as soon as the first cell starts'
   expect(other.startTime).toBe(1234)
 })
 
-it('animates opacity only, drops the wave offscreen and holds every cell lit under reduced motion', () => {
-  expect(rule('@keyframes worker-dock-dot-wave', '\n}').replace(/opacity/g, '')).not.toMatch(
-    /[a-z-]+:/
-  )
+it('animates opacity and transform only, drops the wave offscreen and holds every cell lit under reduced motion', () => {
+  expect(
+    rule('@keyframes worker-dock-dot-wave', '\n}').replace(/opacity|transform/g, '')
+  ).not.toMatch(/[a-z-]+:/)
   expect(rule('.worker-dock-dot-grid[data-animation-offscreen] > * {')).toMatch(/animation: none;/)
   expect(rule('.worker-dock-dot-grid > * {')).toMatch(/opacity: 0\.9;/)
   expect(
