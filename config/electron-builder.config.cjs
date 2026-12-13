@@ -1232,7 +1232,7 @@ async function signMacComputerUseHelper(helperAppPath, packager) {
   }
   // Why: TCC grants attach to this nested app's code identity. Sign it before
   // the outer Orca.app is sealed so production builds preserve that identity.
-  execFileSync('codesign', codesignArgs(identity, helperAppPath), { stdio: 'inherit' })
+  runCodesign(codesignArgs(identity, helperAppPath))
   execFileSync('codesign', ['--verify', '--deep', '--strict', helperAppPath], {
     stdio: 'inherit'
   })
@@ -1305,8 +1305,23 @@ async function signMacStandaloneHelper(helperPath, helperName, packager, entitle
     args.push('--entitlements', entitlements)
   }
   args.push(helperPath)
-  execFileSync('codesign', args, { stdio: 'inherit' })
+  runCodesign(args)
   execFileSync('codesign', ['--verify', '--strict', helperPath], { stdio: 'inherit' })
+}
+
+// Apple's timestamp service fails intermittently ("A timestamp was expected but was not found").
+function runCodesign(args) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      execFileSync('codesign', args, { stdio: 'inherit' })
+      return
+    } catch (error) {
+      if (attempt === 3) {
+        throw error
+      }
+      execFileSync('sleep', ['10'])
+    }
+  }
 }
 
 function codesignArgs(identity, targetPath) {
