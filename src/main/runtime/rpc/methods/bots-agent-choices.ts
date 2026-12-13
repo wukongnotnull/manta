@@ -105,9 +105,7 @@ export async function hostBotAgentChoices(
     detectedOnHost: detectedIds,
     chatAgents,
     hostChatAnswer,
-    chatProgram: (agent) => roster?.get(agent)?.chatProgram ?? 'unknown',
-    offerAgentSetup: true,
-    hostPlatform: process.platform
+    chatProgram: (agent) => roster?.get(agent)?.chatProgram ?? 'unknown'
   })
   const model = { state: 'settled' as const, rows, detection: { detectedIds } }
   const agents = botAgentChoices(model)

@@ -4,7 +4,6 @@ import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
 import { CommandItem } from '@/components/ui/command'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { AgentDefaultContextMenu } from './agent-combobox-items'
-import { entrySetupLabel } from './launch-menu/agent-menu-row-presentation'
 import { HighlightedText } from '@/components/worktree-jump/rows/worktree-jump-palette-row-content'
 import {
   agentPickerSearchPattern,
@@ -100,9 +99,6 @@ export function AgentPickerSearchResults({
         >
           <AgentVariantIcon agent={candidate.agent} size={14} className="size-3.5 shrink-0" />
           <span className="min-w-0 flex-1 truncate">{candidate.label}</span>
-          {candidate.defaultSurface === 'chat' && entrySetupLabel(candidate) ? (
-            <span className="text-xs text-muted-foreground">{entrySetupLabel(candidate)}</span>
-          ) : null}
         </CommandItem>
       ))}
       {results.map((setup) => {

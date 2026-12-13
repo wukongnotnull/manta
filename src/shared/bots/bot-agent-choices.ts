@@ -1,7 +1,6 @@
 // Which agents a bot can run on a host, and whether each can start; the desktop's New bot and the
 // host's own answer to a phone read it the same way.
 import {
-  agentMenuRowReady,
   agentMenuRowSupportsChat,
   type ChatUnavailableReason,
   type NewTabAgentMenuRow
@@ -42,9 +41,9 @@ function botAgentOnHost(
 }
 
 /** Whether the user has `agent` here: the menu's rows already leave out agents disabled in Agent
- *  settings, and a chat that only offers to install the agent first doesn't count. */
+ *  settings and agents the host lacks. */
 function botAgentEnabledOnHost(agent: BotAgent, rows: readonly NewTabAgentMenuRow[]): boolean {
-  return rows.some((row) => row.agent === agent && !(row.kind === 'chat' && row.setup))
+  return rows.some((row) => row.agent === agent)
 }
 
 /** Every agent enabled on a settled host that can run there or says why not, in catalog order: what
@@ -104,35 +103,24 @@ export function botHomeOffers(
 }
 
 /** The agents a bot can be set to here: the installed ones, and `current` always; empty while the
- *  menu is still learning the host. `installedOnly` drops chats that would install their agent first,
- *  so a new bot's default (`newBotAgent`) is never an agent the host lacks. */
-export function botAgentChoices(
-  model: BotAgentMenuModel,
-  current?: BotAgent,
-  installedOnly = false
-): BotAgent[] {
+ *  menu is still learning the host. */
+export function botAgentChoices(model: BotAgentMenuModel, current?: BotAgent): BotAgent[] {
   if (model.state === 'loading') {
     return current ? [current] : []
   }
   return BOT_AGENTS.filter(
     (agent) =>
       agent === current ||
-      model.rows.some(
-        (row) =>
-          row.agent === agent &&
-          agentMenuRowSupportsChat(row) &&
-          (!installedOnly || agentMenuRowReady(row))
-      )
+      model.rows.some((row) => row.agent === agent && agentMenuRowSupportsChat(row))
   )
 }
 
-/** The host's default agent when a bot can start it there as it is now, not by installing it first:
- *  the menu leads with chats the host runs now, so an install-first default doesn't beat a ready one. */
+/** The host's default agent when a bot can start it there. */
 export function readyBotDefaultAgent(
   model: BotAgentMenuModel,
   defaultAgent: string | null | undefined
 ): BotAgent | undefined {
-  return botAgentChoices(model, undefined, true).find((agent) => agent === defaultAgent)
+  return botAgentChoices(model).find((agent) => agent === defaultAgent)
 }
 
 /** A new bot's agent from `choices`: the host's default agent when a bot can run it, else the
@@ -173,15 +161,14 @@ export function botAgentAvailability(
   }
 }
 
-/** Each bot agent that can't run here as it is now, and why: New bot's reason, or `not-installed`
- *  for one it only offers to install first. */
+/** Each bot agent that can't run here as it is now, and why: New bot's reason. */
 export function botAgentsNotRunnable(
   model: BotAgentMenuModel
 ): Partial<Record<BotAgent, ChatUnavailableReason | 'off'>> {
   if (model.state === 'loading') {
     return {}
   }
-  const runnable = botAgentChoices(model, undefined, true)
+  const runnable = botAgentChoices(model)
   const unavailable: Partial<Record<BotAgent, ChatUnavailableReason | 'off'>> = {}
   for (const agent of BOT_AGENTS) {
     if (!runnable.includes(agent)) {

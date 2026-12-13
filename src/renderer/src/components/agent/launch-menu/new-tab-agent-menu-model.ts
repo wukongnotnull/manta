@@ -76,8 +76,7 @@ export function sameAgentLaunchPickerModel(a: NewTabAgentMenuModel, b: NewTabAge
         row.agent,
         row.kind,
         row.executionHostId,
-        'reason' in row ? row.reason : undefined,
-        'setup' in row ? row.setup : undefined
+        'reason' in row ? row.reason : undefined
       ])
     ],
     [
@@ -105,8 +104,7 @@ export function sameAgentLaunchPickerModel(a: NewTabAgentMenuModel, b: NewTabAge
         row.agent,
         row.kind,
         row.executionHostId,
-        'reason' in row ? row.reason : undefined,
-        'setup' in row ? row.setup : undefined
+        'reason' in row ? row.reason : undefined
       ])
     ]
   )

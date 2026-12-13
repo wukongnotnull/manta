@@ -378,23 +378,6 @@ export const newTabSubmenuShortWindow = defineFixture({
   }
 })
 
-/** Antigravity isn't installed, so its chat offers to install it. */
-export const newTabSetupChat = defineFixture({
-  width: 320,
-  render: () => (
-    <NewTabMenu
-      entries={[
-        ...ENTRIES.slice(0, 3),
-        {
-          ...entry('antigravity', 'Antigravity', ['chat']),
-          rows: [{ kind: 'chat', agent: 'antigravity', setup: true }],
-          defaultSurface: 'chat'
-        }
-      ]}
-    />
-  )
-})
-
 // Codex's widest effort row: every level it can advertise, then Fast.
 const CODEX_ALL_EFFORTS = [level('minimal', 'Minimal'), ...CLAUDE_EFFORTS, level('ultra', 'Ultra')]
 const WIDEST_ENTRIES = ENTRIES.map((row) =>

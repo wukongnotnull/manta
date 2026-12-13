@@ -7,7 +7,6 @@ import {
 } from '@/components/ui/dropdown-menu'
 import type { Bot } from '../../../../shared/bot-types'
 import type { NewTabAgentMenuRow } from '../../../../shared/agent-launch/picker/agent-launch-picker-rows'
-import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { ConfirmationDialogProvider } from '../dismiss/confirmation/confirmation-dialog'
 import { OpenAgentSettingsMenuItem } from '../agent/launch-menu/OpenAgentSettingsMenuItem'
 import type { NewTabAgentMenuModel } from '../agent/launch-menu/new-tab-agent-menu-model'
@@ -34,31 +33,10 @@ const bot: Bot = {
 }
 
 // The user has three agents on this host, one whose chat this host can't run, and has turned one
-// off in Agent settings (no row); every other agent only offers to install itself first.
-const SETUP_ONLY: TuiAgent[] = [
-  'grok',
-  'omp',
-  'pi',
-  'antigravity',
-  'hermes',
-  'copilot',
-  'opencode2',
-  'kimi',
-  'kiro',
-  'aug',
-  'goose',
-  'kilo',
-  'mimo-code',
-  'droid',
-  'qwen-code',
-  'cline',
-  'devin',
-  'codebuddy'
-]
+// off in Agent settings (no row).
 const rows: NewTabAgentMenuRow[] = [
   { kind: 'chat', agent: 'claude' },
   { kind: 'chat', agent: 'codex' },
-  ...SETUP_ONLY.map((agent) => ({ kind: 'chat' as const, agent, setup: true as const })),
   { kind: 'chat-unavailable', agent: 'cursor', reason: 'not-on-host' },
   { kind: 'cli', agent: 'opencode', chat: true }
 ]

@@ -9,7 +9,6 @@ import type {
   NewTabAgentMenuModel
 } from '../agent/launch-menu/new-tab-agent-menu-model'
 import { botAgentChoices, readyBotDefaultAgent } from '../../../../shared/bots/bot-agent-choices'
-import { useWslHostDistro } from '@/components/wsl-host-mark/WslHostMark'
 
 export type BotAgentMenu = {
   model: NewTabAgentMenuModel
@@ -23,8 +22,7 @@ export type BotAgentMenu = {
 export function useBotAgentMenu(
   hostId: ExecutionHostId,
   open: boolean,
-  current?: BotAgent,
-  installedOnly = false
+  current?: BotAgent
 ): BotAgentMenu {
   // A bot lives in a folder workspace on its host.
   const home = useMemo<AgentMenuRowsTarget>(
@@ -37,13 +35,11 @@ export function useBotAgentMenu(
       ? { kind: 'runtime', environmentId: target.environmentId }
       : target
   }, [hostId])
-  const { model, preferences } = useAgentMenuObservation(home, open, detection, {
-    offerAgentSetup: true
-  })
+  const { model, preferences } = useAgentMenuObservation(home, open, detection)
   const hostDefault = preferences.defaultTuiAgent
   return {
     model,
-    choices: botAgentChoices(model, current, installedOnly),
+    choices: botAgentChoices(model, current),
     defaultAgent:
       model.state === 'settled'
         ? readyBotDefaultAgent(model, model.defaultTuiAgent)
@@ -62,7 +58,6 @@ export function useBotAgentChoices(
   return useBotAgentMenu(hostId, open, current).choices
 }
 
-/** New bot's menu: on a WSL host, whose install chats offer agents only Windows has, only installed agents. */
 export function useNewBotAgentMenu(hostId: ExecutionHostId, open: boolean): BotAgentMenu {
-  return useBotAgentMenu(hostId, open, undefined, useWslHostDistro(hostId) !== null)
+  return useBotAgentMenu(hostId, open)
 }

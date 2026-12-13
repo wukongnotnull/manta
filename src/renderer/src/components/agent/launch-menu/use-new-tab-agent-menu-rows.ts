@@ -55,9 +55,7 @@ export function useNewTabAgentMenuRows(
   detectionTarget: AgentDetectionTarget | undefined,
   options?: AgentMenuObservationOptions
 ): NewTabAgentMenuModel {
-  // Only the new-tab menu opens setup chats; pickers that save an agent need one that runs.
-  const observationOptions = { ...options, offerAgentSetup: true }
-  return useAgentMenuObservation(target, open, detectionTarget, observationOptions).model
+  return useAgentMenuObservation(target, open, detectionTarget, options).model
 }
 
 export type { AgentMenuObservationOptions }
@@ -239,9 +237,7 @@ export function useAgentMenuObservation(
     chatAgents,
     chatProgram: (agent) =>
       unresolvedTarget ? 'unlearned' : readChatProgram(hostStatuses, agent, input, detectedIds),
-    hostChatAnswer: answerFor,
-    offerAgentSetup: options?.offerAgentSetup,
-    hostPlatform: facts.hostPlatform
+    hostChatAnswer: answerFor
   }).map((row) => ({ ...row, executionHostId }))
   const model: NewTabAgentMenuModel = loading
     ? {
