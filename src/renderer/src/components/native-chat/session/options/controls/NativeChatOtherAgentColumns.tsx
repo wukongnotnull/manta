@@ -138,6 +138,7 @@ export function NativeChatOtherAgentColumns({
                     agent={entry.agent}
                     label={candidate.label}
                     detail={modelRows.details.get(candidate.id)}
+                    description={candidate.description}
                     selected={selected}
                     disabled={disabled}
                     starred={isStarred(entry.agent, candidate.id)}

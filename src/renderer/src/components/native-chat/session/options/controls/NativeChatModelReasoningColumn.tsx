@@ -68,13 +68,14 @@ export function NativeChatModelReasoningColumn({
                     key={choice.value}
                     type="button"
                     disabled={itemDisabled}
+                    data-current={active || undefined}
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={() => onSet(effort, choice.value)}
                     className={cn(
                       'flex h-7 w-full items-center justify-between gap-2 rounded-md px-2 text-left text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
                       active
-                        ? 'font-medium text-foreground'
-                        : 'text-muted-foreground hover:bg-muted/55 hover:text-foreground'
+                        ? 'bg-accent font-medium text-accent-foreground'
+                        : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
                     )}
                   >
                     <span className="truncate">
@@ -130,7 +131,7 @@ export function NativeChatModelReasoningColumn({
                       onSet(descriptor, nextChoice.value)
                     }
                   }}
-                  className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-muted/45 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-2xs text-muted-foreground">{label}</span>

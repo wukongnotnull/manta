@@ -134,6 +134,7 @@ export function NativeChatLiveAndStarredColumns({
                   <NativeChatMultiColumnModelRow
                     key={`${item.agent}::${item.model}`}
                     agent={item.agent}
+                    showAgentIcon
                     label={label}
                     detail={structuredAgentLabel(item.agent)}
                     selected={selected}
@@ -173,6 +174,7 @@ export function NativeChatLiveAndStarredColumns({
                     agent={harnessSwitch.activeAgent}
                     label={label}
                     detail={duplicateDetails.get(choice.value)}
+                    description={choice.description}
                     selected={selected}
                     disabled={
                       !model.settable || pendingIds.has(model.id) || harnessSwitch.switching
