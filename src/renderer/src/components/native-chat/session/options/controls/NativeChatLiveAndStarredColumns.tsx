@@ -95,7 +95,7 @@ export function NativeChatLiveAndStarredColumns({
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1">
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <div className="flex min-h-0 min-w-52 flex-1 flex-col">
         <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border/70 px-3 focus-within:border-primary">
           <Search className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
           <input
@@ -109,7 +109,7 @@ export function NativeChatLiveAndStarredColumns({
         </div>
 
         {mode === 'favorites' ? (
-          <div className="flex max-h-[250px] min-h-[180px] flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 scrollbar-sleek">
+          <div className="flex max-h-80 flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 scrollbar-sleek">
             {visibleStarred.length === 0 ? (
               <div className="px-3 py-8 text-center text-xs text-muted-foreground">
                 {!matcher
@@ -156,7 +156,7 @@ export function NativeChatLiveAndStarredColumns({
             )}
           </div>
         ) : model.kind.type === 'select' && !model.action ? (
-          <div className="flex max-h-[250px] min-h-[180px] flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 scrollbar-sleek">
+          <div className="flex max-h-80 flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 scrollbar-sleek">
             {!model.settable && modelReason ? (
               <div className="px-2 py-1 text-xs text-muted-foreground">{modelReason}</div>
             ) : null}

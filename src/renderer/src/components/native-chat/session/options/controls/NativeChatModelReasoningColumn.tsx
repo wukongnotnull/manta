@@ -45,7 +45,7 @@ export function NativeChatModelReasoningColumn({
   }
 
   return (
-    <div className="flex w-44 shrink-0 flex-col border-l border-border/70">
+    <div className="flex min-w-36 shrink-0 flex-col border-l border-border/70">
       {effort && effort.kind.type === 'select' ? (
         <>
           <div className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-border/60 px-3 text-xs text-muted-foreground">

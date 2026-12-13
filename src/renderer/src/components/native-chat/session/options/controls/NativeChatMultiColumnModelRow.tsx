@@ -38,7 +38,7 @@ export function NativeChatMultiColumnModelRow({
     <div
       data-current={selected || undefined}
       className={cn(
-        'group/model-row flex h-8 w-full items-center gap-1 rounded-md px-2 text-xs transition-colors',
+        'group/model-row flex h-8 w-full shrink-0 items-center gap-1 rounded-md px-2 text-xs transition-colors',
         selected
           ? 'bg-accent text-accent-foreground'
           : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
