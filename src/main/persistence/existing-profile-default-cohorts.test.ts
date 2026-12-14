@@ -54,10 +54,10 @@ describe('existing-profile default cohorts', () => {
     workspaceSession: {}
   })
 
-  it('starts App rail and Activity Center on and the sidebar Mobile item off for a new profile, and keeps turning them off across restart', async () => {
+  it('starts App rail off and Activity Center on and the sidebar Mobile item off for a new profile, and keeps turning them off across restart', async () => {
     const store = createStore()
     expect(store.getSettings()).toMatchObject({
-      experimentalAppRail: true,
+      experimentalAppRail: false,
       experimentalActivityCenter: true,
       showMobileButton: false
     })
@@ -66,7 +66,7 @@ describe('existing-profile default cohorts', () => {
 
     const reopened = createStore()
     expect(reopened.getSettings()).toMatchObject({
-      experimentalAppRail: true,
+      experimentalAppRail: false,
       experimentalActivityCenter: true,
       showMobileButton: false
     })
@@ -76,7 +76,7 @@ describe('existing-profile default cohorts', () => {
 
     const afterActivityOff = createStore()
     expect(afterActivityOff.getSettings()).toMatchObject({
-      experimentalAppRail: true,
+      experimentalAppRail: false,
       experimentalActivityCenter: false
     })
     afterActivityOff.updateSettings({ experimentalActivityCenter: true })
@@ -90,18 +90,18 @@ describe('existing-profile default cohorts', () => {
     })
   })
 
-  it('starts App rail and Activity Center on for a profile created before its first load, through that load', async () => {
+  it('starts App rail off and Activity Center on for a profile created before its first load, through that load', async () => {
     installFakeAppEnvironment({ getPath: () => testState.dir })
     initializeNewOrcaProfileState('persistence-test', undefined, testState.dir)
     const createdFile = getOrcaProfileDataFile('persistence-test', testState.dir)
     expect(readPersistedState(createdFile).settings).toMatchObject({
-      experimentalAppRail: true,
+      experimentalAppRail: false,
       experimentalActivityCenter: true
     })
     for (let run = 0; run < 2; run++) {
       const store = createSqliteTestStore(Store, { dataFile: createdFile })
       expect(store.getSettings()).toMatchObject({
-        experimentalAppRail: true,
+        experimentalAppRail: false,
         experimentalActivityCenter: true
       })
       await store.flushAsync()
@@ -138,7 +138,7 @@ describe('existing-profile default cohorts', () => {
     expect(store.getSettings().experimentalActivityCenter).toBe(false)
   })
 
-  it('keeps App rail and Activity Center off for an existing profile without a choice, keeps saved choices, and starts telemetry-only secondary profiles on', async () => {
+  it('keeps App rail and Activity Center off for an existing profile without a choice, keeps saved choices, and starts telemetry-only secondary profiles like new ones', async () => {
     const railAndActivity = (store: Store) => {
       const { experimentalAppRail, experimentalActivityCenter } = store.getSettings()
       return [experimentalAppRail, experimentalActivityCenter]
@@ -181,7 +181,7 @@ describe('existing-profile default cohorts', () => {
         }
       }
     })
-    expect(railAndActivity(createStore())).toEqual([true, true])
+    expect(railAndActivity(createStore())).toEqual([false, true])
   })
 
   it('keeps the sidebar Mobile item shown for an existing profile without a choice and keeps a saved choice', async () => {
@@ -777,14 +777,14 @@ describe('existing-profile default cohorts', () => {
     })
   })
 
-  it('starts App rail and Activity Center on for a never-loaded profile first written offline', () => {
+  it('starts App rail off and Activity Center on for a never-loaded profile first written offline', () => {
     updateAgentHookSettingsFromProfileState(offlineLocation(), false)
     expect(readPersistedState().settings).toMatchObject({
-      experimentalAppRail: true,
+      experimentalAppRail: false,
       experimentalActivityCenter: true
     })
     expect(createStore().getSettings()).toMatchObject({
-      experimentalAppRail: true,
+      experimentalAppRail: false,
       experimentalActivityCenter: true
     })
   })
