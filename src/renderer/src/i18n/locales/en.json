@@ -141,7 +141,6 @@
       "cancel": "Keep filters"
     },
     "revealCurrent": {
-      "label": "Reveal current",
       "noWorkspace": "Nothing is open",
       "fullPageView": "This page has no row in the sidebar",
       "archived": "Archived workspaces aren’t listed in the sidebar",
@@ -6033,7 +6032,6 @@
         "52404f8096": "Current Tab",
         "739bda980c": "primary",
         "556e7232ca": "Current",
-        "4ee378034d": "Jump to...",
         "f7fda8d562": "Create a worktree or open a tab in Orca to get started.",
         "1628fd7dfa": "No active worktrees, settings, actions, or open tabs",
         "b781ae05e3": "Type to search worktrees, settings, tabs, and actions.",
@@ -9223,7 +9221,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "Search",
-          "0c3395fd32": "Search worktrees and browser tabs",
           "c86d83b5c3": "New",
           "1b5c41caee": "Orca Mobile",
           "f323383e9a": "Automations",
@@ -9306,7 +9303,6 @@
             "title": "Card display"
           },
           "09faabd875": "Project order",
-          "7bada3b1ab": "Sort by",
           "dc0bb670bc": "Group by",
           "9919ae1082": "Workspace options",
           "af9249c505": "Most recent workspace activity",
@@ -9343,10 +9339,6 @@
           "folderPathOnly": "Folder path",
           "folderPathIdentity": "Branch / folder path",
           "cli": "Orca CLI",
-          "optionsActiveFilters_one": "Workspace options ({{count}} filter active)",
-          "optionsActiveFilters_other": "Workspace options ({{count}} filters active)",
-          "optionsFilterCount_one": "Workspace options ({{count}} filter)",
-          "optionsFilterCount_other": "Workspace options ({{count}} filters)",
           "clearProjectFilter": "Clear project filter"
         },
         "SshTargetRow": {
@@ -9540,7 +9532,6 @@
           "4d7b73658c": "Rename group",
           "79465e9034": "Group actions for {{value0}}",
           "bfbedc547b": "Worktrees",
-          "bb85cd86ba": "Create workspace for {{value0}}",
           "bd37a57ac8": "Create workspace for {{value0}}",
           "b667b59632": "Some projects could not be removed from Orca",
           "groupDeleteFailed": "Failed to delete group",
@@ -9705,10 +9696,8 @@
           "header": {
             "create": {
               "state": {
-                "992cfbc44b": "Create new worktree for {{value0}}",
                 "3a70acd808": "Reconnect SSH target before creating workspaces for {{value0}}",
-                "6d022563a8": "Reconnect SSH target before creating workspaces",
-                "62e71f2d5d": "Create workspace for {{value0}}"
+                "6d022563a8": "Reconnect SSH target before creating workspaces"
               }
             }
           }
@@ -10230,10 +10219,7 @@
           "keepHiddenError": "Could not keep discovered worktrees hidden. Try again.",
           "showError": "Could not show discovered worktrees. Try again."
         },
-        "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "Hide non-Orca worktrees",
-          "showHiddenWorktrees": "Show hidden worktrees"
-        },
+        "repoHeaderProjectActions": {},
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "Issue details unavailable",
           "linearIssueUnavailable": "Linear issue details unavailable",
@@ -10971,7 +10957,6 @@
             "modePopout": "Pop-out"
           },
           "worktreeCardStyle": {
-            "title": "Card style",
             "classic": "Classic"
           },
           "appRail": {
@@ -25143,11 +25128,6 @@
       "harnessSwitch": {
         "pendingNextTurn": "Switches to {{agent}} for your next message",
         "queuedMessageSwitchesTo": "Queued message switches to {{agent}}",
-        "thisServer": "this server",
-        "updateHostToSwitchAgents": "Switching needs a newer version on {{host}}",
-        "hostOff": "{{host}} can't switch agents yet",
-        "serverOff": "This server can't switch agents yet",
-        "hostUnreachable": "Can't reach {{host}}, so agents can't be switched right now",
         "detectionFailed": "Couldn’t detect agents on this host"
       },
       "sharedHeld": {
@@ -33250,8 +33230,7 @@
       "footerBots": "Bots",
       "matchesPurpose": "Matches purpose.",
       "scopedStatus_one": "Showing only bots. {{count}} result found.",
-      "scopedStatus_other": "Showing only bots. {{count}} results found.",
-      "sidebarSearchLabel": "Search bots, workspaces, and browser tabs"
+      "scopedStatus_other": "Showing only bots. {{count}} results found."
     },
     "settingsPage": {
       "paused": "Paused",

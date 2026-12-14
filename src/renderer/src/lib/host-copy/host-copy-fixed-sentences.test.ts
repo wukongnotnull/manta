@@ -21,12 +21,14 @@ describe('fixed journal and command sentences', () => {
   it('reads the fallback row and the Pi warning in the UI language', async () => {
     const fallbackRow = { text: HOST_COPY.claudeUnrenderableContent, providerFrame: PROVIDER_FRAME }
     const piWarning = { text: HOST_COPY.piDialogTooLarge, tone: 'warning' }
-    expect(hostCopyStatusRowText(fallbackRow)).toBe(HOST_COPY.claudeUnrenderableContent)
-    expect(hostCopyStatusRowText(piWarning)).toBe(HOST_COPY.piDialogTooLarge)
-    await setRendererUiLanguage('zh-Hant')
-    expect(hostCopyStatusRowText(fallbackRow)).toBe('Claude 傳送了 Orca 目前還無法顯示的內容')
+    expect(hostCopyStatusRowText(fallbackRow)).toBe('Claude sent content Manta cannot display yet')
     expect(hostCopyStatusRowText(piWarning)).toBe(
-      'Pi 要求的對話方塊過大，或超過可同時開啟的對話方塊上限，因此 Orca 已將其取消。'
+      'Pi requested a dialog that was too large or exceeded the open dialog limit, so Manta cancelled it.'
+    )
+    await setRendererUiLanguage('zh-Hant')
+    expect(hostCopyStatusRowText(fallbackRow)).toBe('Claude 傳送了 Manta 目前還無法顯示的內容')
+    expect(hostCopyStatusRowText(piWarning)).toBe(
+      'Pi 要求的對話方塊過大，或超過可同時開啟的對話方塊上限，因此 Manta 已將其取消。'
     )
   })
 

@@ -127,7 +127,6 @@
       "cancel": "保留篩選條件"
     },
     "revealCurrent": {
-      "label": "顯示目前項目",
       "noWorkspace": "沒有開啟任何項目",
       "fullPageView": "此頁面在側邊欄中沒有對應的列",
       "archived": "封存的工作區不會列在側邊欄中",
@@ -6017,7 +6016,6 @@
         "52404f8096": "目前分頁",
         "739bda980c": "主要",
         "556e7232ca": "目前",
-        "4ee378034d": "跳至...",
         "f7fda8d562": "在 Orca 中建立工作樹或開啟分頁即可開始。",
         "1628fd7dfa": "沒有作用中的工作樹、設定、操作或開啟的分頁",
         "b781ae05e3": "鍵入以搜尋工作樹、設定、分頁和操作。",
@@ -9207,7 +9205,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "搜尋",
-          "0c3395fd32": "搜尋工作樹和瀏覽器分頁",
           "c86d83b5c3": "新功能",
           "1b5c41caee": "Orca Mobile",
           "f323383e9a": "自動化",
@@ -9290,7 +9287,6 @@
             "title": "卡片顯示"
           },
           "09faabd875": "專案排序",
-          "7bada3b1ab": "排序方式",
           "dc0bb670bc": "分組依據",
           "9919ae1082": "工作區選項",
           "af9249c505": "最近的工作區活動",
@@ -9326,11 +9322,7 @@
           "219ebf1961": "分支名稱",
           "folderPathIdentity": "分支 / 資料夾路徑",
           "cli": "Orca CLI",
-          "optionsActiveFilters_other": "工作區選項（{{count}} 個篩選條件已啟用）",
-          "optionsFilterCount_other": "工作區選項（{{count}} 個篩選條件）",
           "folderPathOnly": "資料夾路徑",
-          "optionsActiveFilters_one": "工作區選項（{{count}} 個篩選條件已啟用）",
-          "optionsFilterCount_one": "工作區選項（{{count}} 個篩選條件）",
           "clearProjectFilter": "清除專案篩選"
         },
         "SshTargetRow": {
@@ -9524,7 +9516,6 @@
           "4d7b73658c": "重新命名群組",
           "79465e9034": "{{value0}} 的群組操作",
           "bfbedc547b": "工作樹",
-          "bb85cd86ba": "為 {{value0}} 建立工作區",
           "bd37a57ac8": "為 {{value0}} 建立工作區",
           "b667b59632": "部分專案無法從 Orca 中移除",
           "groupDeleteFailed": "刪除群組失敗",
@@ -9689,10 +9680,8 @@
           "header": {
             "create": {
               "state": {
-                "992cfbc44b": "為 {{value0}} 建立新工作樹",
                 "3a70acd808": "在為 {{value0}} 建立工作區之前重新連線 SSH 目標",
-                "6d022563a8": "建立工作區之前重新連線 SSH 目標",
-                "62e71f2d5d": "為 {{value0}} 建立工作區"
+                "6d022563a8": "建立工作區之前重新連線 SSH 目標"
               }
             }
           }
@@ -10214,10 +10203,7 @@
           "keepHiddenError": "無法讓偵測到的工作樹保持隱藏。請再試一次。",
           "showError": "無法顯示偵測到的工作樹。請再試一次。"
         },
-        "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "隱藏非 Orca 工作樹",
-          "showHiddenWorktrees": "顯示隱藏的工作樹"
-        },
+        "repoHeaderProjectActions": {},
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "無法取得議題詳細資訊",
           "linearIssueUnavailable": "無法取得 Linear 議題詳細資訊",
@@ -10955,7 +10941,6 @@
             "modePopout": "彈出視窗"
           },
           "worktreeCardStyle": {
-            "title": "卡片樣式",
             "classic": "經典"
           },
           "appRail": {
@@ -25195,12 +25180,7 @@
       },
       "harnessSwitch": {
         "pendingNextTurn": "下一則訊息將使用 {{agent}}",
-        "queuedMessageSwitchesTo": "佇列中的訊息會切換至 {{agent}}",
-        "thisServer": "此伺服器",
-        "updateHostToSwitchAgents": "需要更新 {{host}} 上的 Orca 才能切換",
-        "hostOff": "{{host}} 目前尚無法切換代理程式",
-        "serverOff": "此伺服器目前尚無法切換代理程式",
-        "hostUnreachable": "無法連線至 {{host}}，暫時無法切換代理程式"
+        "queuedMessageSwitchesTo": "佇列中的訊息會切換至 {{agent}}"
       },
       "attachment": {
         "preview": "預覽附件"
@@ -30930,7 +30910,6 @@
       "footerBots": "Bots",
       "matchesPurpose": "與用途相符。",
       "scopedStatus_other": "僅顯示 bots。找到 {{count}} 個結果。",
-      "sidebarSearchLabel": "搜尋 bots、工作區和瀏覽器分頁",
       "section": "Bots",
       "upNext_other": "{{count}} 則新建議",
       "upNext_one": "{{count}} 則新建議",

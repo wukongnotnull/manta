@@ -15,6 +15,7 @@ export const RELEASE_CHANNEL_LABELS: Readonly<Record<ReleaseChannel, string>> = 
 export const HOURLY_RELEASE_REPO = 'wukongnotnull/manta-hourly'
 export const ADHOC_RELEASE_REPO = 'wukongnotnull/manta-adhoc'
 export const MAIN_RELEASE_REPO = 'wukongnotnull/manta'
+export const MAIN_RELEASE_FEED_URL = `https://github.com/${MAIN_RELEASE_REPO}/releases/latest/download`
 
 /** The dev channels, each published to its own repo rather than the main one. */
 const DEDICATED_REPO_CHANNELS = ['hourly', 'adhoc'] as const

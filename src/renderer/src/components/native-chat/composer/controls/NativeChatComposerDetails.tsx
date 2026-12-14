@@ -12,6 +12,7 @@ export const NativeChatComposerDetails = memo(function NativeChatComposerDetails
   sessionOptionsSnapshot,
   structuredTransport,
   recallSource,
+  hidden,
   ...rest
 }: Omit<ComponentProps<typeof NativeChatComposerWorkspace>, 'worktreeBridge'> & {
   draftScopeKey?: string
@@ -19,6 +20,7 @@ export const NativeChatComposerDetails = memo(function NativeChatComposerDetails
   sessionOptionsSnapshot?: readonly SessionOptionDescriptor[]
   structuredTransport?: NativeChatStructuredComposerTransport
   recallSource?: NativeChatRecallSource
+  hidden?: boolean
 }): React.JSX.Element | null {
   const shown = useAppStore((state) => state.settings?.nativeChatComposerDetails === true)
   const hasHistory =
@@ -33,6 +35,9 @@ export const NativeChatComposerDetails = memo(function NativeChatComposerDetails
       messages: recallSource?.messages,
       hasHistory
     }
+  }
+  if (hidden) {
+    return null
   }
   return shown ? (
     <NativeChatComposerWorkspace {...props} />

@@ -7,7 +7,6 @@ import { sortNativeChatSessionOptions } from '../../../../../../../shared/native
 import {
   sessionOptionDispatchUnconfirmed,
   type SessionOptionDescriptor,
-  type SessionOptionsCliUpdate,
   type SessionOptionsSurface,
   type SessionOptionValue
 } from '../../../../../../../shared/native-chat/input/native-chat-session-options'
@@ -84,9 +83,6 @@ function withPendingValue(
 function SessionOptionPopover(props: {
   surface: SessionOptionsSurface
   fullSnapshot: readonly SessionOptionDescriptor[]
-  demandModelCatalog?: () => void
-  checkCliUpdate?: () => void
-  cliUpdate?: SessionOptionsCliUpdate
   model: SessionOptionDescriptor
   options: readonly SessionOptionDescriptor[]
   isWorking: boolean
@@ -100,7 +96,7 @@ function SessionOptionPopover(props: {
   defaultOpen?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
-  const { model, options, pendingIds, demandModelCatalog, checkCliUpdate } = props
+  const { model, options, pendingIds, surface } = props
   // Until released, the pill and picker stay as they were before switching: no agent icon or tabs.
   const harnessSwitch = isAgentSessionProviderSwitchReleased() ? props.harnessSwitch : null
   const canOpen =
@@ -126,14 +122,14 @@ function SessionOptionPopover(props: {
   const wasOpen = useRef(false)
   useEffect(() => {
     if (open && !wasOpen.current) {
-      demandModelCatalog?.()
+      surface.demandModelCatalog?.()
       // The agent switcher asks for the agent it shows, which a kept pick makes another one.
       if (!harnessSwitch) {
-        checkCliUpdate?.()
+        surface.checkCliUpdate?.()
       }
     }
     wasOpen.current = open
-  }, [open, demandModelCatalog, checkCliUpdate, harnessSwitch])
+  }, [open, surface, harnessSwitch])
   const focusReturn = useNativeChatPickerFocusReturn(props.focusComposer)
   const modelTitle = t('components.native-chat.composer.model', 'Model')
   const liveModelLabel = nativeChatModelPillLabel(model, say)
@@ -306,8 +302,8 @@ function SessionOptionPopover(props: {
               model={model}
               options={options}
               pendingIds={pendingIds}
-              cliUpdate={props.cliUpdate}
-              onActiveCliUpdated={demandModelCatalog}
+              cliUpdate={surface.cliUpdate}
+              onActiveCliUpdated={surface.demandModelCatalog}
               onSetOption={set}
               onClose={() => setOpen(false)}
               onNotePick={focusReturn.notePick}
@@ -323,7 +319,7 @@ function SessionOptionPopover(props: {
                 readOnlyReason={modelReason}
                 busy={pendingIds.has(model.id)}
                 onSelect={(value) => set(model, value)}
-                cliUpdate={props.cliUpdate}
+                cliUpdate={surface.cliUpdate}
               />
             ) : (
               <NativeChatSessionOptionWriteGroup
@@ -398,9 +394,6 @@ function NativeChatSessionOptionPickersInner({
       <SessionOptionPopover
         surface={surface}
         fullSnapshot={snapshot}
-        demandModelCatalog={surface.demandModelCatalog}
-        checkCliUpdate={surface.checkCliUpdate}
-        cliUpdate={surface.cliUpdate}
         model={model}
         options={options}
         isWorking={isWorking}

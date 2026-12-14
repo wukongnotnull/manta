@@ -10,6 +10,7 @@ import {
   Smartphone,
   type LucideIcon
 } from 'lucide-react'
+import { appStoreActions } from '@/store/actions'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -72,13 +73,13 @@ export function SidebarMoreNavButton({
   const [editDialogOpen, setEditDialogOpen] = useState(false)
 
   const activeView = useAppStore((s) => s.activeView)
-  const openTaskPage = useAppStore((s) => s.openTaskPage)
-  const openArtifactsPage = useAppStore((s) => s.openArtifactsPage)
-  const openSkillsPage = useAppStore((s) => s.openSkillsPage)
-  const openPluginsPage = useAppStore((s) => s.openPluginsPage)
-  const openAutomationsPage = useAppStore((s) => s.openAutomationsPage)
-  const openMobilePage = useAppStore((s) => s.openMobilePage)
-  const updateSettings = useAppStore((s) => s.updateSettings)
+  const openTaskPage = appStoreActions.openTaskPage
+  const openArtifactsPage = appStoreActions.openArtifactsPage
+  const openSkillsPage = appStoreActions.openSkillsPage
+  const openPluginsPage = appStoreActions.openPluginsPage
+  const openAutomationsPage = appStoreActions.openAutomationsPage
+  const openMobilePage = appStoreActions.openMobilePage
+  const updateSettings = appStoreActions.updateSettings
 
   const navItems: SidebarNavItemEntry[] = [
     {

@@ -9,13 +9,11 @@ import { activateBrowserPagePaletteResult } from '@/lib/browser/palette/browser-
 import { activateSimulatorTabPaletteResult } from '@/lib/simulator/tabs/simulator-tab-palette-activation'
 import { activateWorkspaceTabPaletteResult } from '@/lib/workspace/search/tabs/workspace-tab-palette-activation'
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
-import { openProjectChatSessionForRepo } from '@/lib/workspace/creation/open-project-chat-session'
 import { queueWorkspaceActivationTerminalFocus } from '@/lib/workspace/activation/workspace-activation-terminal-focus'
 import type { BrowserPaletteSearchResult } from '@/lib/browser/palette/browser-palette-search'
 import type { SimulatorPaletteSearchResult } from '@/lib/simulator/search/simulator-palette-search-types'
 import type { WorkspaceTabPaletteSearchResult } from '@/lib/workspace/search/tabs/workspace-tab-palette-results'
 import type { CmdJActionResult, CmdJSettingsResult } from '@/components/cmd-j/palette-results'
-import type { CmdJProjectSearchResult } from '@/components/cmd-j/palette-project-results'
 import { getUnavailableQuickActionMessage } from '../../cmd-j/quick-action-context'
 import { getSettingsTargetFromSectionId } from '../worktree-jump-palette-settings-target'
 import type { Worktree } from '../../../../../shared/worktree/types'
@@ -232,7 +230,7 @@ export function useWorktreeJumpPaletteSelectionActions({
     },
     [buildQuickActionContext, dismissForSelection, liveQueryRef, recordFeatureInteraction]
   )
-  const selectProjectTarget = useWorktreeJumpProjectTargetAction({
+  const handleSelectProjectTarget = useWorktreeJumpProjectTargetAction({
     closeModal,
     focusFallbackSurface,
     previousActiveTabTypeRef,
@@ -246,20 +244,7 @@ export function useWorktreeJumpPaletteSelectionActions({
     setSelectedItemId,
     skipRestoreFocusRef
   })
-  const handleSelectProjectTarget = useCallback(
-    (result: CmdJProjectSearchResult) => {
-      if (result.kind === 'project') {
-        useAppStore.getState().setSidebarBody('workspaces')
-        revealSidebarRow(result.rowKey, { behavior: 'smooth', highlight: true })
-        recordFeatureInteraction('cmd-j')
-        dismissForSelection()
-        openProjectChatSessionForRepo(result.repo)
-        return
-      }
-      selectProjectTarget(result)
-    },
-    [dismissForSelection, recordFeatureInteraction, revealSidebarRow, selectProjectTarget]
-  )
+
   const handleSelectTask = useWorktreeJumpPaletteTaskSelection({
     visible,
     taskItems,

@@ -1,7 +1,7 @@
 import { app } from 'electron'
 import type { BrowserWindow } from 'electron'
 import {
-  MAIN_RELEASE_REPO,
+  MAIN_RELEASE_FEED_URL,
   type ReleaseBuild,
   type ReleaseChannel
 } from '../../../shared/updater/release-channel'
@@ -232,11 +232,7 @@ export class UpdaterSetup extends UpdaterDownloadInstall {
 
     // Security: never re-add a verifyUpdateCodeSignature override — a no-op disables electron-updater's built-in Authenticode check and accepts any installer.
     if (this.activeUpdateSource === 'release') {
-      autoUpdater.setFeedURL(
-        getGenericUpdateFeedOptions(
-          `https://github.com/${MAIN_RELEASE_REPO}/releases/latest/download`
-        )
-      )
+      autoUpdater.setFeedURL(getGenericUpdateFeedOptions(MAIN_RELEASE_FEED_URL))
     }
     if (this.autoUpdaterInitialized) {
       return

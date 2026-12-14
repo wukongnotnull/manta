@@ -1,7 +1,9 @@
 import { useCallback } from 'react'
 import { useAppStore } from '@/store/index'
 import type { CmdJProjectSearchResult } from '@/components/cmd-j/palette-project-results'
+import { openProjectChatSessionForRepo } from '@/lib/workspace/creation/open-project-chat-session'
 import type { WorktreeJumpPaletteLocalState } from '../state/use-worktree-jump-palette-local-state'
+import { skipPaletteExitAnimation } from './worktree-jump-palette-exit-animation'
 
 export function useWorktreeJumpProjectTargetAction({
   closeModal,
@@ -44,6 +46,11 @@ export function useWorktreeJumpProjectTargetAction({
       recordFeatureInteraction('cmd-j')
       closeModal()
       setSelectedItemId('')
+      if (result.kind === 'project') {
+        skipPaletteExitAnimation()
+        openProjectChatSessionForRepo(result.repo)
+        return
+      }
       if (previousActiveTabTypeRef.current === 'browser' && previousBrowserPageIdRef.current) {
         requestBrowserFocus({
           pageId: previousBrowserPageIdRef.current,

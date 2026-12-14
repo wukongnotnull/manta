@@ -4928,7 +4928,6 @@
         "52404f8096": "当前选项卡",
         "739bda980c": "主要",
         "556e7232ca": "当前",
-        "4ee378034d": "跳转到...",
         "f7fda8d562": "在 Orca 中创建工作树或打开选项卡即可开始",
         "1628fd7dfa": "没有活动的工作树、设置、操作或打开的选项卡",
         "b781ae05e3": "键入以搜索工作树、设置、选项卡和操作",
@@ -8078,7 +8077,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "搜索",
-          "0c3395fd32": "搜索工作树和浏览器标签页",
           "c86d83b5c3": "新功能",
           "1b5c41caee": "Orca 手机端",
           "f323383e9a": "自动化",
@@ -8148,7 +8146,6 @@
             "title": "卡片显示"
           },
           "09faabd875": "项目排序",
-          "7bada3b1ab": "排序方式",
           "dc0bb670bc": "分组依据",
           "9919ae1082": "工作区选项",
           "af9249c505": "最近的工作区活动",
@@ -8191,11 +8188,7 @@
           "automation": "自动化",
           "folderPathIdentity": "分支 / 文件夹路径",
           "cli": "Orca CLI",
-          "optionsActiveFilters_other": "工作区选项（{{count}} 个筛选条件已启用）",
-          "optionsFilterCount_other": "工作区选项（{{count}} 个筛选条件）",
           "folderPathOnly": "文件夹路径",
-          "optionsActiveFilters_one": "工作区选项（已启用 {{count}} 个筛选）",
-          "optionsFilterCount_one": "工作区选项（{{count}} 个筛选）",
           "clearProjectFilter": "清除项目筛选"
         },
         "SshTargetRow": {
@@ -8386,7 +8379,6 @@
           "4d7b73658c": "重命名组",
           "79465e9034": "{{value0}} 的分组操作",
           "bfbedc547b": "工作树",
-          "bb85cd86ba": "为 {{value0}} 创建工作区",
           "bd37a57ac8": "为 {{value0}} 创建工作区",
           "b667b59632": "部分项目无法从 Orca 中移除",
           "groupDeleteFailed": "删除分组失败",
@@ -8577,10 +8569,8 @@
           "header": {
             "create": {
               "state": {
-                "992cfbc44b": "为 {{value0}} 创建新工作树",
                 "3a70acd808": "在为 {{value0}} 创建工作区之前重新连接 SSH 目标",
-                "6d022563a8": "创建工作区之前重新连接 SSH 目标",
-                "62e71f2d5d": "为 {{value0}} 创建工作区"
+                "6d022563a8": "创建工作区之前重新连接 SSH 目标"
               }
             }
           }
@@ -9120,10 +9110,7 @@
           "keepHiddenError": "无法保持检测到的工作树为隐藏状态。请重试",
           "showError": "无法显示检测到的工作树。请重试"
         },
-        "repoHeaderProjectActions": {
-          "hideNonOrcaWorktrees": "隐藏非 Orca 工作树",
-          "showHiddenWorktrees": "显示隐藏的工作树"
-        },
+        "repoHeaderProjectActions": {},
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "议题详情不可用",
           "linearIssueUnavailable": "Linear 议题详情不可用",
@@ -9851,7 +9838,6 @@
             "modePopout": "弹出窗口"
           },
           "worktreeCardStyle": {
-            "title": "卡片样式",
             "classic": "经典"
           },
           "appRail": {
@@ -24011,11 +23997,6 @@
       "harnessSwitch": {
         "pendingNextTurn": "发送下一条消息时将切换到 {{agent}}",
         "queuedMessageSwitchesTo": "排队的消息将切换到 {{agent}}",
-        "thisServer": "此服务器",
-        "updateHostToSwitchAgents": "切换智能体需要 {{host}} 更新到更高版本",
-        "hostOff": "{{host}} 暂不支持切换智能体",
-        "serverOff": "此服务器暂不支持切换智能体",
-        "hostUnreachable": "无法连接 {{host}}，暂时无法切换智能体",
         "detectionFailed": "无法检测此主机上的智能体"
       },
       "sharedHeld": {
@@ -26465,7 +26446,6 @@
       "cancel": "保留筛选条件"
     },
     "revealCurrent": {
-      "label": "显示当前项",
       "noWorkspace": "没有打开任何内容",
       "fullPageView": "此页面在侧边栏中没有对应的行",
       "archived": "已归档的工作区不会列在侧边栏中",
@@ -30618,7 +30598,6 @@
       "footerBots": "Bots",
       "matchesPurpose": "与用途匹配",
       "scopedStatus_other": "仅显示 bots。找到 {{count}} 个结果",
-      "sidebarSearchLabel": "搜索 bots、工作区和浏览器标签页",
       "section": "Bots",
       "upNext_one": "{{count}} 条新建议",
       "upNext_other": "{{count}} 条新建议",

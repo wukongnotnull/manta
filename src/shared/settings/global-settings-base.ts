@@ -140,4 +140,8 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
     pausedAccounts?: PausedAccounts
     /** Why: a Claude rate-limit reset spends a saved reset grant on the live account; applies only when one kind fits. */
     skipClaudeRateLimitResetConfirm: boolean
+    /** Auto-save Markdown files after the configured editorAutoSaveDelayMs; defaults on unless explicitly disabled. */
+    markdownAutoSave?: boolean
+    /** Only toggles the sidebar shortcut; Bots stays reachable from the More menu. */
+    showBotsButton?: boolean
   }

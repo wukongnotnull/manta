@@ -137,32 +137,22 @@ export function AgentLaunchSettingsCatalog({
     managedRuntimeChatAgents(LOCAL_EXECUTION_HOST_ID, undefined)
   )
   // Agents whose chat program is here without their CLI, like a downloaded chat runtime, are installed for chat.
-  const chatOnlyKey = useAppStateValueWithHostStatuses((appState, statuses) => {
+  const [chatOnlyKey, chatCapableKey] = useAppStateValueWithHostStatuses((appState, statuses) => {
     if (detectionTarget.kind === 'ssh') {
-      return ''
+      return ['', '']
     }
     const state = agentLaunchRouteStoreFor(appState, statuses)
     const context = resolveChatProgramContext(state, workspace)
     const selectedDetected = detectionTarget.kind === 'runtime' ? detected : installedHere
-    return chatProviderAgents(context.executionHostId, statuses)
-      .filter(
-        (agent) =>
-          !selectedDetected?.includes(agent) &&
-          chatProgramInstalled(readChatProgram(statuses, agent, context, selectedDetected))
-      )
-      .join(' ')
+    const providers = chatProviderAgents(context.executionHostId, statuses)
+    const installed = providers.filter(
+      (agent) =>
+        !selectedDetected?.includes(agent) &&
+        chatProgramInstalled(readChatProgram(statuses, agent, context, selectedDetected))
+    )
+    return [installed.join(' '), providers.join(' ')]
   })
   const chatOnly = new Set(chatOnlyKey.split(' '))
-  const chatCapableKey = useAppStateValueWithHostStatuses((appState, statuses) => {
-    if (detectionTarget.kind === 'ssh') {
-      return ''
-    }
-    const context = resolveChatProgramContext(
-      agentLaunchRouteStoreFor(appState, statuses),
-      workspace
-    )
-    return chatProviderAgents(context.executionHostId, statuses).join(' ')
-  })
   const chatCapable = new Set(chatCapableKey.split(' '))
   const catalog = getAgentCatalog()
   const installedAgents = catalog.filter(

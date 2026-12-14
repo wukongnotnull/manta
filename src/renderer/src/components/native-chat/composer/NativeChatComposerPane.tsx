@@ -354,18 +354,16 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       flushPendingAttachments: attachments.flushPendingAttachments
     })
 
-    const workspaceFooter =
-      editSession || launchPrompt ? undefined : (
-        <NativeChatComposerDetails
-          terminalTabId={terminalTabId}
-          draftScopeKey={draftScopeKey}
-          structuredTransport={structuredTransport}
-          isWorking={isWorking}
-          agent={agent}
-          sessionOptionsSnapshot={sessionOptions.snapshot}
-          recallSource={recallSource}
-        />
-      )
+    const workspace = {
+      terminalTabId,
+      draftScopeKey,
+      structuredTransport,
+      isWorking,
+      agent,
+      sessionOptionsSnapshot: sessionOptions.snapshot,
+      recallSource,
+      hidden: Boolean(editSession || launchPrompt)
+    }
     return (
       <div ref={root} data-native-chat-composer-scope={draftScopeKey}>
         <NativeChatComposerRoomProvider mentions={mentions}>
@@ -415,7 +413,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
             harnessSwitch={structuredTransport?.harnessSwitch ?? null}
             agent={agent}
             launchPrompt={launchPrompt}
-            workspaceFooter={workspaceFooter}
+            workspaceFooter={<NativeChatComposerDetails {...workspace} />}
             {...fieldOverrides}
           />
         </NativeChatComposerRoomProvider>
