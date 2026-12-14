@@ -166,10 +166,10 @@ const isLinuxAdhoc = process.env.ORCA_LINUX_ADHOC === '1'
 const isLinuxDevChannel = isLinuxHourly || isLinuxAdhoc
 const isMacRelease = process.env.ORCA_MAC_RELEASE === '1' || isMacHourly || isMacAdhoc
 const isLinuxArm64Release = process.env.ORCA_LINUX_ARM64_RELEASE === '1'
+// Manta releases stamp the tag version via ORCA_LOCAL_BUILD_VERSION on every
+// platform (manta-release.yml), including macOS; dev channels still pin package.json.
 const localBuildVersion =
-  isMacRelease || isWinDevChannel || isLinuxDevChannel
-    ? undefined
-    : process.env.ORCA_LOCAL_BUILD_VERSION
+  isWinDevChannel || isLinuxDevChannel ? undefined : process.env.ORCA_LOCAL_BUILD_VERSION
 const isHourlyChannel = isMacHourly || isWinHourly || isLinuxHourly
 const isAdhocChannel = isMacAdhoc || isWinAdhoc || isLinuxAdhoc
 const devChannelBuildVersion = isHourlyChannel
