@@ -12,8 +12,10 @@ import { DEFAULT_UI_LOCALE } from './ui-locale'
 import type { PluginLanguagePackRegistration } from '../plugins/artifacts/plugin-language-pack-artifact'
 import { replacePluginLanguagePackResources } from '../plugins/plugin-language-pack-i18n-resources'
 
-const BRAND_ORCA_RE = /(?<![/@.A-Za-z0-9_-])Orca(?![.A-Za-z0-9_-])/g
-const BRAND_ORCA_UPPER_RE = /(?<![/@.A-Za-z0-9_-])ORCA(?![.A-Za-z0-9_-])/g
+// A trailing "." blocks replacement only with a word char after it (Orca.exe/.app/.com stay);
+// sentence-final "Orca." still rebrands.
+const BRAND_ORCA_RE = /(?<![/@.A-Za-z0-9_-])Orca(?!\.[A-Za-z0-9_-]|[A-Za-z0-9_-])/g
+const BRAND_ORCA_UPPER_RE = /(?<![/@.A-Za-z0-9_-])ORCA(?!\.[A-Za-z0-9_-]|[A-Za-z0-9_-])/g
 
 // Map upstream UI copy at render time so locale catalogs stay mergeable with upstream/main.
 function applyMantaBrandCopy(text: string): string {

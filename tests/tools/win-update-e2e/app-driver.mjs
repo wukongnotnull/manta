@@ -10,7 +10,8 @@ import { isPidAlive } from './daemon-processes.mjs'
 
 const NEW_TAB_BUTTON = { role: 'button', name: 'New tab' }
 const NEW_TERMINAL_ITEM = /New Terminal/i
-const NEW_WORKSPACE_BUTTON = { role: 'button', name: 'New workspace' }
+// Manta keeps the create affordance on the landing surface, not a header "New workspace" button.
+const NEW_WORKSPACE_BUTTON = { role: 'button', name: 'Create worktree' }
 const SORTABLE_TAB = '[data-testid="sortable-tab"]'
 // Target :visible because hidden duplicate panes must not receive focus or measurements.
 const TERMINAL_SURFACE_VISIBLE = '[data-terminal-tab-id]:visible'

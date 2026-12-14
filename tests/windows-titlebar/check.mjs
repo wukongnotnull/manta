@@ -75,15 +75,18 @@ function checkChrome({ drawn, zoom }) {
       document.querySelectorAll('.titlebar-icon-button,.sidebar-toggle').length >= 3,
     'Missing title bar actions'
   )
+  // Drawn buttons span --app-header-height (40px here, 36px upstream); the overlay
+  // stops above the header's 1px bottom line.
+  const headerHeight = Number.parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue('--app-header-height')
+  )
   for (const [index, el] of controls.entries()) {
     const { left, top, width, height } = el.getBoundingClientRect()
     check(
       Math.abs(left - boundary - index * buttonWidth) < 0.1 &&
         Math.abs(width - buttonWidth) < 0.1 &&
         top === 0 &&
-        // The overlay stops above the header's 1px bottom line.
-        height <= 36 &&
-        height >= 35,
+        (drawn ? Math.abs(height - headerHeight) < 0.1 : height <= 36 && height >= 35),
       `Incorrect caption bounds: ${labels[index]}`
     )
   }
