@@ -233,22 +233,30 @@ function ObservedHarnessSwitcherPopover(
     true,
     detectionTarget
   )
+  const blocked = Boolean(harnessSwitch.unavailable)
   const chatModel = useMemo(
     () =>
       observation.model.state === 'settled'
         ? {
             ...observation.model,
-            rows: observation.model.rows.filter(
-              (row) =>
-                row.agent !== harnessSwitch.activeAgent &&
-                (agentMenuRowSupportsChat(row) || row.agent === harnessSwitch.selectedAgent)
+            rows: observation.model.rows.filter((row) =>
+              blocked
+                ? row.agent === harnessSwitch.activeAgent
+                : agentMenuRowSupportsChat(row) ||
+                  row.agent === harnessSwitch.selectedAgent ||
+                  row.agent === harnessSwitch.activeAgent
             )
           }
         : observation.model,
-    [observation.model, harnessSwitch.activeAgent, harnessSwitch.selectedAgent]
+    [blocked, observation.model, harnessSwitch.activeAgent, harnessSwitch.selectedAgent]
   )
+  // The shown pane's catalog reads first; the live column owns the active agent otherwise.
   const observedAgent =
-    pane && pane !== 'favorites' && pane !== harnessSwitch.activeAgent ? pane : undefined
+    pane && pane !== 'favorites'
+      ? pane
+      : isTuiAgent(harnessSwitch.activeAgent)
+        ? harnessSwitch.activeAgent
+        : undefined
   const observedEntries = useAgentLaunchPickerInventory(
     harnessSwitch.worktreeId,
     chatModel,

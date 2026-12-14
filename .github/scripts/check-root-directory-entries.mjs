@@ -12,6 +12,7 @@ function readRootEntries(sha) {
 
 // These reviewed additions stay listed until the base tree carries them.
 const REVIEWED_ROOT_ENTRIES = new Set([
+  '.anti-slop-plugin',
   '.claude',
   '.coderabbit.yaml',
   '.mcp.json',

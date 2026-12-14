@@ -129,6 +129,13 @@ function renderSettingsHeaderHostPicker(context: SettingsRenderContext): React.R
   ) : null
 }
 
+// A component, not a render body: renderSettingsPage runs outside React render in perf probes.
+function SettingsSidebarWithSetupProgress(
+  props: Omit<React.ComponentProps<typeof SettingsSidebar>, 'setupGuideProgress'>
+): React.JSX.Element {
+  return <SettingsSidebar {...props} setupGuideProgress={useSettingsSetupGuideProgress()} />
+}
+
 export function renderSettingsPage(
   context: SettingsRenderContext,
   t: Translate = translate
@@ -136,9 +143,7 @@ export function renderSettingsPage(
   const { model, interactions, navigation, actions, view } = context
   const { compact, navigationOpen, setNavigationOpen, browseButtonRef } = interactions
   const browseLabel = t('settings.navigation.browse', 'Browse settings')
-  const setupGuideProgress = useSettingsSetupGuideProgress()
   const modal = (
-
     <div
       className={cn(
         'fixed inset-0 z-[70] flex items-center justify-center p-5 sm:p-8 animate-in fade-in-0 duration-150',
@@ -160,7 +165,6 @@ export function renderSettingsPage(
           MODAL_SURFACE_CLASS
         )}
       >
-
         <SettingsHeader
           navigationToggle={
             compact ? (
@@ -227,10 +231,9 @@ export function renderSettingsPage(
           hostPicker={renderSettingsHeaderHostPicker(context)}
         />
         <div className="flex min-h-0 flex-1 overflow-hidden">
-          <SettingsSidebar
+          <SettingsSidebarWithSetupProgress
             modal
             settings={model.settings}
-            setupGuideProgress={setupGuideProgress}
             activeSectionId={model.activeSectionId}
             activeCheckout={view.activeCheckout}
             revealRequestTick={model.pendingNavRequestTick}
