@@ -851,6 +851,10 @@ jobs:
           DIFF_BASE="$(node config/scripts/git/pr-diff-base/git-pull-request-diff-base.mjs "$BASE_SHA")"
           pnpm run check:runtime-launcher-protocol-ratchet -- --base "$DIFF_BASE"
 
+      # The fork's own tags are v0.1.x; cross-version tests pin upstream v1.4.x releases.
+      - name: Fetch upstream release tags for cross-version checkouts
+        run: git fetch https://github.com/stablyai/orca '+refs/tags/v1.4.*:refs/tags/v1.4.*'
+
       # Run the entire directory; zero matches fail so new contracts cannot be omitted silently.
       - name: Old/new client and server compatibility journeys
         run: pnpm exec vitest run --config config/vitest.config.ts tests/e2e/cross-version-wire/

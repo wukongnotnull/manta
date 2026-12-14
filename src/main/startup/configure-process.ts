@@ -215,8 +215,13 @@ export function configureDevUserDataPath(isDev: boolean): void {
   }
 
   if (!isDev) {
-    // Isolate packaged Manta userData & single-instance lock from an installed Orca.app.
-    app.setPath('userData', join(app.getPath('appData'), 'manta'))
+    // Isolate packaged Manta userData & single-instance lock from an installed Orca.app;
+    // --user-data-dir pins (serve/CLI profile fences) must win over the rename.
+    if (
+      !process.argv.some((arg) => arg === '--user-data-dir' || arg.startsWith('--user-data-dir='))
+    ) {
+      app.setPath('userData', join(app.getPath('appData'), 'manta'))
+    }
     return
   }
   const overrideUserDataPath = process.env.ORCA_DEV_USER_DATA_PATH
