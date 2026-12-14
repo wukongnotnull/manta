@@ -1,9 +1,14 @@
+import { useMemo } from 'react'
 import { folderWorkspaceToWorktree } from '../../../../../../shared/folder-workspaces/folder-workspace-worktree'
 import { PINNED_GROUP_KEY } from '../../../../../../shared/sidebar-list/sections/group-keys'
 import type { WorktreeGroupBy } from '../../../../../../shared/sidebar-list/row-types'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import type { RenderRow } from './render-row'
 import type { WorktreeItemRow } from './renderable-rows'
+
+export function useProjectSessionRows(rows: RenderRow[], groupBy: WorktreeGroupBy): RenderRow[] {
+  return useMemo(() => mergeProjectSessionRows(rows, groupBy), [rows, groupBy])
+}
 
 /** In project grouping, every project's git worktrees or folder workspaces collapse into one session list row. */
 export function mergeProjectSessionRows(rows: RenderRow[], groupBy: WorktreeGroupBy): RenderRow[] {
@@ -63,7 +68,7 @@ export function mergeProjectSessionRows(rows: RenderRow[], groupBy: WorktreeGrou
         depth: 0,
         isLastLineageChild: false,
         lineageChildCount: 0,
-        lineageChildWorktreeIds: undefined,
+        lineageChildRefs: undefined,
         lineageGroupKey: undefined,
         lineageCollapsed: undefined,
         lineageDescendantIdentities: undefined,

@@ -28,18 +28,20 @@ import { useStarredChatModels } from './native-chat-starred-models'
 import { openAgentSettingsAction } from '@/components/settings/navigation/open-agent-settings'
 
 const EMPTY_SNAPSHOT: readonly SessionOptionDescriptor[] = []
+const noop = (): void => {}
 
 type NativeChatHarnessSwitcherPopoverProps = {
   harnessSwitch: NativeChatHarnessSwitchControl
   surface?: SessionOptionsSurface | null
   fullSnapshot?: readonly SessionOptionDescriptor[]
   model: SessionOptionDescriptor
-  modelReason: string | null
+  modelReason?: string | null
   options: readonly SessionOptionDescriptor[]
   pendingIds: ReadonlySet<string>
   cliUpdate?: SessionOptionsCliUpdate
+  onActiveCliUpdated?: () => void
   onSetOption: (descriptor: SessionOptionDescriptor, value: SessionOptionValue) => void
-  onAction: (descriptor: SessionOptionDescriptor) => void
+  onAction?: (descriptor: SessionOptionDescriptor) => void
   onClose: () => void
   onNotePick: () => void
 }
@@ -52,7 +54,7 @@ function HarnessSwitcherBody({
   pane,
   onSelectPane,
   model,
-  modelReason,
+  modelReason = null,
   options,
   pendingIds,
   onSetOption,
@@ -132,7 +134,7 @@ function HarnessSwitcherBody({
             options={options}
             pendingIds={pendingIds}
             onSetLiveOption={setLiveOption}
-            onAction={onAction}
+            onAction={onAction ?? noop}
             onNotePick={onNotePick}
           />
         ) : (
@@ -229,8 +231,7 @@ function ObservedHarnessSwitcherPopover(
   const observation = useAgentMenuObservation(
     harnessSwitch.worktreeId ?? null,
     true,
-    detectionTarget,
-    { wakeOnOpen: true }
+    detectionTarget
   )
   const chatModel = useMemo(
     () =>

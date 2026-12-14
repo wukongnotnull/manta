@@ -1,4 +1,9 @@
 import type { JSX } from 'react'
+import {
+  isProjectWindow,
+  isSingleWorkspaceWindow
+} from '@/lib/workspace/ownership/window-ownership-client'
+
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
 import { useAppStore } from '@/store'
 import {
@@ -151,8 +156,9 @@ export function WorkspaceOptionsMenuItems({
   const t = useTranslate()
   const repoCount = useUserManagedRepos().length
   const { hostOptions } = useSidebarHostScopeOptions()
-  const showHosts = shouldShowHostScopeControls(hostOptions)
-  const showProjects = repoCount > 1
+  const projectScoped = isProjectWindow() || isSingleWorkspaceWindow()
+  const showHosts = !projectScoped && shouldShowHostScopeControls(hostOptions)
+  const showProjects = !projectScoped && repoCount > 1
 
   return (
     <>
@@ -171,10 +177,12 @@ export function WorkspaceOptionsMenuItems({
         preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
         hostOptions={hostOptions}
       />
-      <ProjectOrderOptionItem
-        preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
-        hostOptions={hostOptions}
-      />
+      {projectScoped ? null : (
+        <ProjectOrderOptionItem
+          preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
+          hostOptions={hostOptions}
+        />
+      )}
       {(showProjects || showHosts) && (
         <>
           <DropdownMenuSeparator />

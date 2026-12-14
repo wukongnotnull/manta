@@ -3,12 +3,15 @@
 import * as React from 'react'
 import { XIcon } from 'lucide-react'
 import * as SheetPrimitive from 'radix-ui/dialog'
+import { useComposedRefs } from 'radix-ui/internal'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { usePortalContainer } from './portal-container-context'
+import { useInsidePopover } from './popover-layer-context'
 import { cn } from '@/lib/class-names'
 import { handleOverlayCloseAutoFocus } from '@/lib/overlay-interaction/overlay-focus-ownership'
 import { OverlayFocusScope, useOverlayFocusScope } from './use-overlay-focus-scope'
+import { useSuppressInitialFocusRing } from './use-suppress-initial-focus-ring'
 import { handleImeOverlayEscape } from '@/lib/text-input/ime/ime-overlay-escape'
 import { useTranslate } from '@/i18n/use-translate'
 import { MODAL_SCRIM_CLASS, SHEET_SURFACE_CLASS } from './modal-surface'
@@ -32,12 +35,14 @@ function SheetOverlay({
   style,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Overlay>) {
+  const insidePopover = useInsidePopover()
   return (
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        'fixed inset-0 z-50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0',
+        'fixed inset-0 z-50 motion-safe:data-[state=closed]:animate-out data-[state=closed]:fade-out-0 motion-safe:data-[state=open]:animate-in data-[state=open]:fade-in-0',
         MODAL_SCRIM_CLASS,
+        insidePopover && 'z-[65]',
         className
       )}
       // Disable native dragging: the titlebar hit-test ignores z-index and would drag the window instead of activating sheet controls.
@@ -49,7 +54,7 @@ function SheetOverlay({
 
 const sheetContentVariants = cva(
   // Match canonical modal surface/border/shadow tokens across themes.
-  `fixed z-50 flex flex-col gap-0 ${SHEET_SURFACE_CLASS} outline-none transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:animate-in data-[state=open]:duration-300`,
+  `fixed z-50 flex flex-col gap-0 ${SHEET_SURFACE_CLASS} outline-none transition ease-in-out motion-safe:data-[state=closed]:animate-out data-[state=closed]:duration-200 motion-safe:data-[state=open]:animate-in data-[state=open]:duration-300`,
   {
     variants: {
       side: {
@@ -83,18 +88,25 @@ function SheetContent({
     overlayStyle?: React.CSSProperties
   }) {
   const t = useTranslate()
+  const insidePopover = useInsidePopover()
   const { ref: focusScopeRef, scope } = useOverlayFocusScope(props.ref)
+  const { ref: initialFocusRingRef, ...initialFocusRingHandlers } = useSuppressInitialFocusRing({
+    onKeyDownCapture: props.onKeyDownCapture,
+    onBlurCapture: props.onBlurCapture
+  })
+  const contentRef = useComposedRefs(focusScopeRef, initialFocusRingRef)
   return (
     <SheetPortal>
       <SheetOverlay className={overlayClassName} style={overlayStyle} />
       <OverlayFocusScope value={scope}>
         <SheetPrimitive.Content
           data-slot="sheet-content"
-          className={cn(sheetContentVariants({ side }), className)}
+          className={cn(sheetContentVariants({ side }), insidePopover && 'z-[65]', className)}
           // Disable native dragging where portaled sheet headers overlap the titlebar.
           style={{ ...style, WebkitAppRegion: 'no-drag' } as React.CSSProperties}
           {...props}
-          ref={focusScopeRef}
+          {...initialFocusRingHandlers}
+          ref={contentRef}
           onCloseAutoFocus={(event) => handleOverlayCloseAutoFocus(event, props.onCloseAutoFocus)}
           onEscapeKeyDown={(event) => handleImeOverlayEscape(event, props.onEscapeKeyDown)}
         >

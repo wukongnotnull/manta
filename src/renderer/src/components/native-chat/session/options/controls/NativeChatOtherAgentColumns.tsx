@@ -14,19 +14,45 @@ import type {
 } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
 import { applyAgentPickerEdit } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-edits'
 import { agentPickerEffectiveChoices } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-effective-choices'
-import type { AgentSessionPendingProviderSwitchSummary } from '../../../../../../../shared/agent-session/agent-session-wire'
 import {
   nativeChatModelSearchMatcher,
   nativeChatModelSearchText
 } from '../../../../../../../shared/native-chat/input/session-options/native-chat-model-search'
 import {
-  pendingDraftForEntry,
   switchModelLabel,
-  switchOptionsFromChoices
+  switchOptionsFromChoices,
+  type NativeChatComposerPickedSwitch
 } from './native-chat-harness-switcher-options'
 import { NativeChatMultiColumnModelRow } from './NativeChatMultiColumnModelRow'
 import { NativeChatModelReasoningColumn } from './NativeChatModelReasoningColumn'
 import { useStarredChatModels } from './native-chat-starred-models'
+
+function pendingDraftForEntry(
+  entry: AgentPickerEntry,
+  pendingSwitch: NativeChatComposerPickedSwitch | null | undefined
+): AgentPickerDraft | undefined {
+  if (!pendingSwitch) {
+    return undefined
+  }
+  const options: Record<string, string> = {}
+  if (pendingSwitch.effort) {
+    options.effort = pendingSwitch.effort
+  }
+  if (pendingSwitch.fastMode) {
+    options.fastMode = pendingSwitch.fastMode
+  }
+  if (pendingSwitch.serviceTier) {
+    options.serviceTier = pendingSwitch.serviceTier
+  }
+  return {
+    agent: entry.agent,
+    surface: 'chat',
+    choices: {
+      ...(pendingSwitch.model ? { model: pendingSwitch.model } : {}),
+      ...(Object.keys(options).length > 0 ? { options } : {})
+    }
+  }
+}
 
 export function NativeChatOtherAgentColumns({
   entry,
@@ -37,7 +63,7 @@ export function NativeChatOtherAgentColumns({
 }: {
   entry: AgentPickerEntry
   draftScope: AgentPickerDraftOwner
-  pendingSwitch: AgentSessionPendingProviderSwitchSummary | undefined
+  pendingSwitch: NativeChatComposerPickedSwitch | null | undefined
   disabled: boolean
   onCommit: (
     agent: TuiAgent,

@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import { memo, type ComponentProps } from 'react'
 import { useAppStore } from '@/store'
 import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
 import type { SessionOptionDescriptor } from '../../../../../../shared/native-chat/input/native-chat-session-options'
@@ -7,7 +7,7 @@ import type { NativeChatStructuredComposerTransport } from '../submit/native-cha
 import { NativeChatComposerWorkspace } from './NativeChatComposerWorkspace'
 import { NativeChatComposerWorktreeBar } from './NativeChatComposerWorktreeBar'
 
-export function NativeChatComposerDetails({
+export const NativeChatComposerDetails = memo(function NativeChatComposerDetails({
   agent,
   sessionOptionsSnapshot,
   structuredTransport,
@@ -39,4 +39,4 @@ export function NativeChatComposerDetails({
   ) : (
     <NativeChatComposerWorktreeBar {...props} />
   )
-}
+})

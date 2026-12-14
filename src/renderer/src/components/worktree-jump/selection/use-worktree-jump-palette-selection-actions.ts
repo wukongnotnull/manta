@@ -22,6 +22,11 @@ import type { Worktree } from '../../../../../shared/worktree/types'
 import { useAppStore } from '@/store/index'
 import { selectActivityInboxEnabled } from '@/lib/activity-center-enabled'
 import { getPaletteWorktreeExecutionHostId } from '@/lib/workspace/search/palette-repo-resolution'
+import {
+  routeJumpPaletteItemToOwner,
+  routeJumpWorkspaceToOwner
+} from './worktree-jump-ownership-routing'
+import { useWorktreeJumpProjectTargetAction } from './use-worktree-jump-project-target-action'
 import { translate } from '@/i18n/i18n'
 import type { PaletteItem } from '../worktree-jump-palette-model'
 import type { WorktreeJumpPaletteLocalState } from '../state/use-worktree-jump-palette-local-state'
@@ -74,6 +79,16 @@ export function useWorktreeJumpPaletteSelectionActions({
         toast.error(
           translate('auto.components.WorktreeJumpPalette.2c38630a01', 'Workspace no longer exists')
         )
+        return
+      }
+      if (
+        routeJumpWorkspaceToOwner(
+          worktree.id,
+          executionHostId,
+          dismissForSelection,
+          'cmd-j-workspace-open'
+        )
+      ) {
         return
       }
       const activation = activateAndRevealWorkspace(worktree.id, {
@@ -217,39 +232,33 @@ export function useWorktreeJumpPaletteSelectionActions({
     },
     [buildQuickActionContext, dismissForSelection, liveQueryRef, recordFeatureInteraction]
   )
+  const selectProjectTarget = useWorktreeJumpProjectTargetAction({
+    closeModal,
+    focusFallbackSurface,
+    previousActiveTabTypeRef,
+    previousBrowserFocusTargetRef,
+    previousBrowserPageIdRef,
+    previousFocusElementRef,
+    previousWorktreeIdRef,
+    recordFeatureInteraction,
+    requestBrowserFocus,
+    revealSidebarRow,
+    setSelectedItemId,
+    skipRestoreFocusRef
+  })
   const handleSelectProjectTarget = useCallback(
     (result: CmdJProjectSearchResult) => {
-      useAppStore.getState().setSidebarBody('workspaces')
-      revealSidebarRow(result.rowKey, { behavior: 'smooth', highlight: true })
-      recordFeatureInteraction('cmd-j')
-      dismissForSelection()
       if (result.kind === 'project') {
+        useAppStore.getState().setSidebarBody('workspaces')
+        revealSidebarRow(result.rowKey, { behavior: 'smooth', highlight: true })
+        recordFeatureInteraction('cmd-j')
+        dismissForSelection()
         openProjectChatSessionForRepo(result.repo)
         return
       }
-      if (previousActiveTabTypeRef.current === 'browser' && previousBrowserPageIdRef.current) {
-        requestBrowserFocus({
-          pageId: previousBrowserPageIdRef.current,
-          target: previousBrowserFocusTargetRef.current
-        })
-        return
-      }
-      if (previousWorktreeIdRef.current) {
-        focusFallbackSurface(previousFocusElementRef.current)
-      }
+      selectProjectTarget(result)
     },
-    [
-      dismissForSelection,
-      focusFallbackSurface,
-      previousActiveTabTypeRef,
-      previousBrowserFocusTargetRef,
-      previousBrowserPageIdRef,
-      previousFocusElementRef,
-      previousWorktreeIdRef,
-      recordFeatureInteraction,
-      requestBrowserFocus,
-      revealSidebarRow
-    ]
+    [dismissForSelection, recordFeatureInteraction, revealSidebarRow, selectProjectTarget]
   )
   const handleSelectTask = useWorktreeJumpPaletteTaskSelection({
     visible,
@@ -264,6 +273,9 @@ export function useWorktreeJumpPaletteSelectionActions({
     (item: PaletteItem) => {
       // Any selection supersedes a bot reveal still waiting from an earlier one.
       advanceBotPaletteGeneration()
+      if (routeJumpPaletteItemToOwner(item, dismissForSelection)) {
+        return
+      }
       if (item.type === 'worktree') {
         handleSelectWorktree(item.worktree)
       } else if (item.type === 'project-target') {

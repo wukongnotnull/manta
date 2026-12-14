@@ -1,4 +1,4 @@
-import type { AgentPickerEntry } from './agent-launch-picker'
+import type { AgentPickerEntry, AgentPickerSurface } from './agent-launch-picker'
 import type { GlobalSettings } from '../../settings/global-settings-types'
 import {
   nativeChatPreferenceFor,
@@ -8,6 +8,7 @@ import type { ExecutionHostId } from '../../execution-host/execution-host'
 import type { TuiAgent } from '../catalog/tui-agent'
 import { filterEnabledTuiAgents, TUI_AGENT_AUTO_PICK_ORDER } from '../catalog/tui-agent-selection'
 import type { AgentSessionChatProgram } from '../../agent-session/agent-discovery/agent-session-agent-availability'
+import { agentSessionInstallCommand } from '../../agent-session/lifecycle/launch/agent-session-setup-commands'
 
 export type HostChatAnswer =
   | 'yes'
@@ -51,20 +52,30 @@ export type ChatUnavailableReason =
   | 'windows'
   | 'too-old'
 
-export type NewTabAgentMenuRow = (
-  | { kind: 'chat'; agent: TuiAgent }
-  | { kind: 'chat-unavailable'; agent: TuiAgent; reason: ChatUnavailableReason }
-  | { kind: 'cli'; agent: TuiAgent; chat?: true }
-  | { kind: 'terminal'; agent: TuiAgent }
-) & { executionHostId?: ExecutionHostId }
+export type NewTabAgentMenuRow =
+  /** `setup`: the agent isn't installed there, so its chat opens with an offer to install it. */
+  (
+    | { kind: 'chat'; agent: TuiAgent; setup?: true }
+    | { kind: 'chat-unavailable'; agent: TuiAgent; reason: ChatUnavailableReason }
+    | { kind: 'cli'; agent: TuiAgent; chat?: true }
+    | { kind: 'terminal'; agent: TuiAgent }
+  ) & { executionHostId?: ExecutionHostId }
 
 export function agentMenuRowSupportsChat(row: NewTabAgentMenuRow): boolean {
   return row.kind === 'chat' || (row.kind === 'cli' && row.chat === true)
 }
 
-/** Launches the agent on the host now, not an unavailable chat. */
+/** Launches the agent as it is on the host now: not a chat that installs it first, not an unavailable one. */
 export function agentMenuRowReady(row: NewTabAgentMenuRow): boolean {
-  return row.kind !== 'chat-unavailable'
+  return row.kind === 'cli' || row.kind === 'terminal' || (row.kind === 'chat' && !row.setup)
+}
+
+/** The same readiness for a whole-agent row showing `surface`: its chat must not be one that installs the agent first. */
+export function agentPickerSurfaceReady(
+  entry: { rows: readonly NewTabAgentMenuRow[] },
+  surface: AgentPickerSurface
+): boolean {
+  return surface !== 'chat' || !entry.rows.some((row) => row.kind === 'chat' && row.setup)
 }
 
 export type NewTabAgentMenuSettings = NativeChatDefaultSettings &
@@ -77,6 +88,9 @@ export function buildNewTabAgentMenuRows(args: {
   hostChatAnswer: (agent: TuiAgent) => HostChatAnswer
   /** Whether the chat's own program runs there, which for some agents is not their CLI. */
   chatProgram: (agent: TuiAgent) => ChatProgramObservation
+  /** Offer chats for agents the host lacks: the chat walks through installing and signing in. */
+  offerAgentSetup?: boolean
+  hostPlatform?: string | null
 }): NewTabAgentMenuRow[] {
   const { settings } = args
   const defaultAgent = settings?.defaultTuiAgent
@@ -93,8 +107,16 @@ export function buildNewTabAgentMenuRows(args: {
   const canOpen = (agent: TuiAgent): boolean =>
     chatProgramOffered(args.chatProgram(agent)) ||
     (args.chatProgram(agent) === 'unknown' && installed.includes(agent))
-  // Agents the host lacks are installed from Settings; an unreadable program stays a failed check.
+  // Only uninstalled programs: an unreadable one stays a failed check, never an install prompt.
+  const needsSetup = (agent: TuiAgent): boolean =>
+    args.offerAgentSetup === true &&
+    agentSessionInstallCommand(agent, args.hostPlatform) !== null &&
+    args.detectedOnHost !== null &&
+    !installed.includes(agent) &&
+    ['missing', 'installable'].includes(args.chatProgram(agent))
+  // Agents the host lacks stay out of the picker unless a setup chat was asked for.
   const notInstalled = (agent: TuiAgent): boolean =>
+    !needsSetup(agent) &&
     args.detectedOnHost !== null &&
     !installed.includes(agent) &&
     ['missing', 'installable'].includes(args.chatProgram(agent))
@@ -115,7 +137,7 @@ export function buildNewTabAgentMenuRows(args: {
       continue
     }
     const program = args.chatProgram(agent)
-    if (answer === 'yes' && canOpen(agent)) {
+    if (answer === 'yes' && (canOpen(agent) || needsSetup(agent))) {
       runnable.push(agent)
     } else {
       unavailable.set(
@@ -134,12 +156,23 @@ export function buildNewTabAgentMenuRows(args: {
       )
     }
   }
+  // A host with no agents at all offers chats that set one up, so a first agent is findable.
+  if (runnable.length === 0 && unavailable.size === 0 && installed.length === 0) {
+    runnable.push(
+      ...chatAgents.filter((agent) => needsSetup(agent) && args.hostChatAnswer(agent) === 'yes')
+    )
+  }
   const chats = orderAgentLaunchPickerAgents(defaultAgent, runnable).map((agent) => ({
     kind: 'chat' as const,
-    agent
+    agent,
+    ...(!args.detectedOnHost?.includes(agent) && !chatProgramInstalled(args.chatProgram(agent))
+      ? { setup: true as const }
+      : {})
   }))
   return [
-    ...chats,
+    // Chats the host runs now lead the ones that install their agent first.
+    ...chats.filter(agentMenuRowReady),
+    ...chats.filter((row) => !agentMenuRowReady(row)),
     ...orderAgentLaunchPickerAgents(defaultAgent, [...unavailable.keys()]).map((agent) => ({
       kind: 'chat-unavailable' as const,
       agent,
