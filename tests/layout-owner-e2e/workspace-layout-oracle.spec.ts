@@ -39,6 +39,8 @@ type Scenario = {
   journey: (run: OracleRun, worktreeId: string) => Promise<void>
   /** False where a pane runs an agent, not a shell, so an echo proves nothing. */
   endMarkers?: false
+  /** Manta's project→session sidebar has no worktree rows; row-driven journeys can't run. */
+  skipReason?: string
 }
 
 async function listTerminals(run: OracleRun, worktreeId: string) {
@@ -433,6 +435,7 @@ const SCENARIOS: Scenario[] = [
   {
     // A host creates and manually splits a terminal, then the user returns to its saved layout.
     id: 'host-split-reactivation',
+    skipReason: "Manta's project→session sidebar has no worktree rows to click for activation",
     // Its own worktree's panes are checked in the journey; the seeded one is no longer shown.
     endMarkers: false,
     setup: async (run) => addHostCreatedSplitWorktree(run.page, run.userDataDir),
@@ -448,6 +451,8 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: 'sleep-quit-resume',
+    skipReason:
+      "Manta's project→session sidebar has no worktree rows to sleep/wake via context menu",
     endMarkers: false,
     journey: async (run, worktreeId) => {
       await sleepAgentPane(run.page, worktreeId)
@@ -471,6 +476,7 @@ for (const scenario of SCENARIOS) {
     const suffix = REPEAT > 1 ? ` #${attempt}` : ''
     // oxlint-disable-next-line no-empty-pattern -- Each scenario owns its launches.
     test(`layout oracle: ${scenario.id}${suffix}`, async ({}, testInfo) => {
+      test.skip(Boolean(scenario.skipReason), scenario.skipReason ?? '')
       const repoPath = seededRepoPathOrSkip()
       const findings = await runOracleScenario(testInfo, scenario.id, async (run) => {
         let cleanup: (() => void) | undefined

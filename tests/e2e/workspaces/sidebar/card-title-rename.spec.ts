@@ -4,6 +4,9 @@ import { test } from '../../desktop/electron-fixtures/orca-app'
 import { waitForActiveWorktree, waitForSessionReady } from '../../desktop/renderer-probes/store'
 import { dismissSetupScriptPrompts } from './sidebar-setup-prompt'
 
+// Manta's project→session sidebar has no worktree cards or double-click rename.
+test.skip()
+
 test.beforeEach(async ({ orcaPage }) => {
   await orcaPage.setViewportSize({ width: 1440, height: 900 })
   await waitForSessionReady(orcaPage)

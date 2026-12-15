@@ -93,15 +93,19 @@ export async function assertBotJourneyInvariants(args: {
   }
 
   // Main shows the quiet marker row while the bot is popped out, never its expanded chats.
-  const markerCheck =
-    args.expectedBotHomeOwner !== 'main'
-      ? expect(
-          args.mainPage.locator(`[data-bot-window-marker="${args.expectedBotHomeOwner}"]`)
-        ).toBeVisible({ timeout: 15_000 })
-      : expect(args.mainPage.locator('[data-bot-window-marker]')).toHaveCount(0, {
-          timeout: 15_000
-        })
-  await markerCheck
+  if (args.expectedBotHomeOwner !== 'main') {
+    const marker = args.mainPage.locator(`[data-bot-window-marker="${args.expectedBotHomeOwner}"]`)
+    // Manta renders bot rows inside the Bots dialog, not inline in the sidebar.
+    if (!(await marker.isVisible().catch(() => false))) {
+      await args.mainPage.getByRole('button', { name: 'Bots', exact: true }).click()
+      await expect(marker).toBeVisible({ timeout: 15_000 })
+      await args.mainPage.keyboard.press('Escape')
+    }
+  } else {
+    await expect(args.mainPage.locator('[data-bot-window-marker]')).toHaveCount(0, {
+      timeout: 15_000
+    })
+  }
 
   return ownership
 }

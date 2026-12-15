@@ -140,10 +140,10 @@ test('@golden multi-window journey: pop out project and workspace, type, create 
       `[data-scoped-window-sidebar][data-project-window-repo-id="${repoA.repoId}"]`
     )
     const repoHeader = projectSidebar.locator(`[data-repo-header-id="${repoA.repoId}"]`).first()
-    await repoHeader.hover()
-    const createBtn = repoHeader.getByRole('button', {
-      name: /Create (?:new worktree|workspace) for|New workspace in/i
-    })
+    // Manta's scoped window has no repo header; its header + opens the same composer.
+    const createBtn = repoHeader
+      .getByRole('button', { name: /Create (?:new worktree|workspace) for|New workspace in/i })
+      .or(projectSidebar.getByRole('button', { name: 'New workspace', exact: true }))
     await createBtn.first().click()
     const createDialog = projectPage.getByRole('dialog', { name: /Create (Workspace|Worktree)/i })
     await expect(createDialog).toBeVisible({ timeout: 15_000 })
@@ -151,9 +151,10 @@ test('@golden multi-window journey: pop out project and workspace, type, create 
     await createDialog.getByRole('button', { name: /Create (Workspace|Worktree)/i }).click()
     await expect(createDialog).toBeHidden({ timeout: 20_000 })
 
-    await expect(
-      projectPage.locator('[role="option"][aria-current="page"]').filter({ hasText: createdName })
-    ).toBeVisible({ timeout: 30_000 })
+    // Upstream marks the active worktree option row; Manta's session/pending rows differ.
+    await expect(projectSidebar.getByText(createdName, { exact: true }).first()).toBeVisible({
+      timeout: 30_000
+    })
     const createdWorktreeId = await waitForActiveWorktree(projectPage)
     expect(createdWorktreeId).not.toBe(wtA1)
 

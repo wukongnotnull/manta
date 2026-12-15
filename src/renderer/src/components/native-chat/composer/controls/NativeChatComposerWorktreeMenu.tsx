@@ -27,6 +27,8 @@ import {
 import { NativeChatWorktreeCreateForm } from './NativeChatWorktreeCreateForm'
 import { NativeChatWorktreeMenuRow } from './NativeChatWorktreeMenuRow'
 
+const EMPTY_WORKTREES: readonly Worktree[] = []
+
 function matchesHost(worktree: Worktree, hostId?: ExecutionHostId): boolean {
   if (!hostId) {
     return true
@@ -81,7 +83,11 @@ export function NativeChatComposerWorktreeMenu({
   const pendingDeletedActiveIdRef = useRef<string | null>(null)
 
   const repoWorktrees = useAppStore(
-    useMemo(() => (state) => (repoId ? (selectWorktreesByRepo(state)[repoId] ?? []) : []), [repoId])
+    useMemo(
+      () => (state) =>
+        repoId ? (selectWorktreesByRepo(state)[repoId] ?? EMPTY_WORKTREES) : EMPTY_WORKTREES,
+      [repoId]
+    )
   )
 
   const hostWorktrees = useMemo(() => {
