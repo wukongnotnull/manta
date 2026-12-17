@@ -20,6 +20,8 @@ export function getE2ECompletedOnboardingProfile() {
     settings: {
       // Pin English so text locators match upstream CI (en-US runners) on any host locale.
       uiLanguage: 'en',
+      // Manta auto-saves markdown drafts to disk; upstream specs assert drafts stay unsaved.
+      markdownAutoSave: false,
       telemetry: {
         optedIn: true,
         installId: '00000000-0000-4000-8000-000000000000',
