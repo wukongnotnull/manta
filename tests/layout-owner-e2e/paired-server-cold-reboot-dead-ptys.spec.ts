@@ -69,15 +69,20 @@ async function expectServerSnapshotNotStuckStarting(
   worktreeId: string,
   expectedPaneCount: number
 ): Promise<void> {
-  const layout = await readPublishedLayout(host.pairingUrl, worktreeId)
-  expect(layout, 'Rebooted server published no layout snapshot').not.toBeNull()
-  const panes = (layout?.tabs ?? []).flatMap((tab) => tab.terminal?.panes ?? [])
+  // The dead-PTY sweep clears 'starting' asynchronously after reboot; poll so a
+  // slower CI runner does not race a still-sweeping snapshot.
+  let panes: { status?: string }[] = []
+  await expect
+    .poll(
+      async () => {
+        const layout = await readPublishedLayout(host.pairingUrl, worktreeId)
+        panes = (layout?.tabs ?? []).flatMap((tab) => tab.terminal?.panes ?? [])
+        return panes.filter((pane) => pane.status === 'starting')
+      },
+      { timeout: 60_000 }
+    )
+    .toEqual([])
   expect(panes.length).toBeGreaterThanOrEqual(expectedPaneCount)
-  const stuckStarting = panes.filter((pane) => pane.status === 'starting')
-  expect(
-    stuckStarting,
-    `Rebooted server with dead PTYs published status:'starting' panes: ${JSON.stringify(stuckStarting)}`
-  ).toEqual([])
 }
 
 async function startAndEchoPaneOnDesktop(args: {

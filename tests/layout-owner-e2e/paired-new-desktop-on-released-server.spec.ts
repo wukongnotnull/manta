@@ -301,11 +301,12 @@ async function closeTabById(page: Page, tabId: string, expectedRemaining: number
     .toBe(expectedRemaining)
 }
 
-async function sleepFromSidebar(page: Page, worktreeId: string): Promise<void> {
-  const row = page.locator(`[data-worktree-sidebar] [data-worktree-id="${worktreeId}"]`).first()
-  await row.scrollIntoViewIfNeeded()
-  await row.click({ button: 'right' })
-  await page.getByRole('menuitem', { name: 'Sleep', exact: true }).click()
+// Manta's project→session sidebar has no worktree rows; issue the same worktree.sleep RPC the sidebar item sends.
+async function sleepWorkspace(
+  host: Awaited<ReturnType<typeof launchPackagedServeHost>>,
+  worktree: string
+): Promise<void> {
+  await host.client.call('worktree.sleep', { worktree })
 }
 
 async function waitForWorkspacesListed(
@@ -605,11 +606,11 @@ test.describe('paired current desktop on released server: end-to-end journey', (
           ])
         )
 
-      // 8. Sleep the workspace from the sidebar, wake it, and prove first-input works on the woken leaf.
+      // 8. Sleep the workspace, wake it, and prove first-input works on the woken leaf.
       await desktop.page.locator(`${TAB}[data-tab-id="${tabA}"]`).click()
       await expect(desktop.page.locator(PANE)).toHaveCount(1, { timeout: 30_000 })
 
-      await sleepFromSidebar(desktop.page, worktreeId1)
+      await sleepWorkspace(host, worktree1)
       await expect
         .poll(async () => (await listLiveTerminals(host, worktree1, true)).length, {
           timeout: 30_000,

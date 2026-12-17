@@ -5,7 +5,7 @@ import { LOCAL_EXECUTION_HOST_ID } from '../../../src/shared/execution-host/exec
 import { workspaceIdentityOf } from '../../../src/shared/window-ownership/window-claims'
 import { test } from '../desktop/electron-fixtures/orca-app'
 import { createRestartSession } from '../desktop/electron-fixtures/orca-restart'
-import { waitForActiveWorktree, waitForSessionReady } from '../desktop/renderer-probes/store'
+import { waitForSessionReady } from '../desktop/renderer-probes/store'
 import { waitForActivePanePtyId } from '../terminal/input/terminal'
 import { splitMarkerEchoCommand } from '../terminal/input/terminal-marker-echo-command'
 import {
@@ -43,6 +43,7 @@ import {
   splitTerminalInTabWindow
 } from './multi-window/multi-window-tab-restore-assertions'
 import { runMultiWindowBotPopoutJourney } from './multi-window/multi-window-bot-golden-journey'
+import { createWorktreeInProjectWindow } from './multi-window/multi-window-create-worktree'
 import {
   activateBrowserTabInWorkspace,
   activateSimulatorTabInWorkspace,
@@ -135,28 +136,11 @@ test('@golden multi-window journey: pop out project and workspace, type, create 
     await assertNothingShownTwice(currentApp, 3, 'after typing in terminals across all 3 windows')
 
     // 3. Create a worktree in the project window and check it joins that window.
-    const createdName = 'mw-proj-child'
-    const projectSidebar = projectPage.locator(
-      `[data-scoped-window-sidebar][data-project-window-repo-id="${repoA.repoId}"]`
+    const createdWorktreeId = await createWorktreeInProjectWindow(
+      projectPage,
+      repoA.repoId,
+      'mw-proj-child'
     )
-    const repoHeader = projectSidebar.locator(`[data-repo-header-id="${repoA.repoId}"]`).first()
-    // Manta's scoped window has no repo header; its header + opens the same composer.
-    const createBtn = repoHeader
-      .getByRole('button', { name: /Create (?:new worktree|workspace) for|New workspace in/i })
-      .or(projectSidebar.getByRole('button', { name: 'New workspace', exact: true }))
-    await createBtn.first().click()
-    const createDialog = projectPage.getByRole('dialog', { name: /Create (Workspace|Worktree)/i })
-    await expect(createDialog).toBeVisible({ timeout: 15_000 })
-    await createDialog.getByPlaceholder(/Type a name/i).fill(createdName)
-    await createDialog.getByRole('button', { name: /Create (Workspace|Worktree)/i }).click()
-    await expect(createDialog).toBeHidden({ timeout: 20_000 })
-
-    // Upstream marks the active worktree option row; Manta's session/pending rows differ.
-    await expect(projectSidebar.getByText(createdName, { exact: true }).first()).toBeVisible({
-      timeout: 30_000
-    })
-    const createdWorktreeId = await waitForActiveWorktree(projectPage)
-    expect(createdWorktreeId).not.toBe(wtA1)
 
     const ownershipAfterCreate = await assertNothingShownTwice(
       currentApp,
