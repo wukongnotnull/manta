@@ -197,7 +197,7 @@ export function NativeChatQueuedMessageList({
       {/* A paused queue holding only agent mail, which the transcript draws, still offers Resume. */}
       {cards.length > 0 || pause ? (
         <div ref={queueRef} className="@container shrink-0 bg-chat-pane px-3 pt-2 sm:px-4">
-          <div className="mx-auto w-full max-w-(--chat-content-max-width) rounded-lg border border-border bg-muted/50 text-xs text-muted-foreground shadow-xs">
+          <div className="mx-auto w-full max-w-(--chat-content-max-width) rounded-xl border border-chat-composer-border bg-card text-xs text-muted-foreground shadow-xs">
             <NativeChatQueueHeader
               foldRef={foldRef}
               count={cards.length}
@@ -310,7 +310,7 @@ export function NativeChatQueuedMessageList({
                   }
                   setShowAll(!showAll)
                 }}
-                className="mx-1 shrink-0 rounded-md px-1.5 py-1 text-left text-xs font-medium text-muted-foreground hover:bg-foreground/5 hover:text-foreground focus-visible:outline-[1.5px] focus-visible:outline-foreground/45 [[data-native-chat-dock-fit~=queue]_[data-native-chat-queue]:not([data-user-open],[data-editing],[data-list-focus])_&]:hidden"
+                className="mx-1 shrink-0 rounded-md px-1.5 py-1 text-left text-xs font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [[data-native-chat-dock-fit~=queue]_[data-native-chat-queue]:not([data-user-open],[data-editing],[data-list-focus])_&]:hidden"
               >
                 {showAll
                   ? t('components.native-chat.queuedMessages.showLessRows', 'Show less')

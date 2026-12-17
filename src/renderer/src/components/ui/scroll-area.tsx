@@ -29,7 +29,7 @@ function ScrollArea({
         tabIndex={viewportTabIndex}
         data-slot="scroll-area-viewport"
         className={cn(
-          'size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1',
+          'size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-1',
           viewportClassName
         )}
         {...viewportProps}
@@ -61,7 +61,7 @@ function ScrollBar({
     >
       <ScrollAreaPrimitive.ScrollAreaThumb
         data-slot="scroll-area-thumb"
-        className="relative flex-1 rounded-full bg-muted-foreground/40 hover:bg-muted-foreground/60"
+        className="relative flex-1 rounded-full bg-muted-foreground/30 transition-colors hover:bg-muted-foreground/60 motion-reduce:transition-none"
       />
     </ScrollAreaPrimitive.ScrollAreaScrollbar>
   )

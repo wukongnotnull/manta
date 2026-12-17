@@ -12,9 +12,17 @@
 
 - **Tests are the exception.** Prove a change by running it (app via CDP screenshot, CLI, script), not by committing a test. Commit one only for logic where a silent regression is costly: parsers/codecs/round-trips, security boundaries (escaping, path traversal, auth, crypto), persistence/migrations/data loss, concurrency or state-machine invariants, cross-platform paths. It must call real code with minimal mocks, hardcode its expectations, and fail if the fix is reverted; prefer one invariant over many examples. Never test UI behavior ("button does X"), wiring/IPC glue, mock calls, copy, constants, or timing. Critical user flows belong in the golden E2E journeys (`tests/e2e/golden-journeys`), not unit tests. Delete low-value tests you touch instead of updating them. Perf contracts: `*.performance.test.*` only ([rules](./docs/agents-md-refs/test-antipatterns.md#perf-contracts)); more in [anti-patterns](./docs/agents-md-refs/test-antipatterns.md).
 
+# Upstream Sync
+
+- Sync only business logic from `upstream`. Never import upstream UI, UX, or design system changes.
+- If a change mixes business logic with presentation or interaction changes, extract only the logic and preserve Manta's existing UI, UX, and design system.
+- Replace upstream branding in imported changes: `orca` -> `manta`, `Orca` -> `Manta`, `ORCA` -> `MANTA`.
+
 # Design System
 
-All UI work — layout, color, typography, spacing, component selection, UX behavior — must follow [`docs/STYLEGUIDE.md`](./docs/STYLEGUIDE.md). Use the tokens defined in `src/renderer/src/assets/main.css` (the canonical source) and the shadcn primitives in `src/renderer/src/components/ui/`. Don't invent new color values, font sizes, or shadow tiers when a documented one already covers the role.
+- **All UI and UX work must follow [open-claude-ui](https://github.com/Caho1/open-claude-ui)**, including layout, color, typography, spacing, component selection, and interaction behavior.
+- If [`docs/STYLEGUIDE.md`](./docs/STYLEGUIDE.md) or existing Manta styles conflict with open-claude-ui, **open-claude-ui takes precedence**.
+- Reuse compatible tokens from `src/renderer/src/assets/main.css` and shadcn primitives from `src/renderer/src/components/ui/`. Don't invent new color values, font sizes, or shadow tiers when a documented one already covers the role.
 
 # Electron UI Validation
 
@@ -22,7 +30,7 @@ All UI work — layout, color, typography, spacing, component selection, UX beha
 - Never steal monitor focus or reveal test windows: no `show()`, `showInactive()`, `bringToFront()`, `app.focus()`, or OS activation. Use CDP screenshots of hidden renderers.
 - Keep native-focus and visible-window tests paused on the user's desktop; run them on an isolated display or CI.
 - Rebuild modified launch-policy code before running an app (stale build wrappers are not safe).
-- Use the `$electron` skill and Playwright CDP for rendered Orca UI checks. Do not use computer-use for Orca UI validation.
+- Use the `$electron` skill and Playwright CDP for rendered Manta UI checks. Do not use computer-use for Manta UI validation.
 - Rendered UI E2E checks need an explicit, reproducible viewport and state.
 - Screenshot presentational components without Electron: `pnpm fixtures:shot <id>` ([fixtures](docs/agents-md-refs/component-fixtures.md)).
 - Screenshots/GIFs: dev build with seeded data, fixtures or mockups only; never real data.

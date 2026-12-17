@@ -1,4 +1,5 @@
 import React from 'react'
+import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import { EyeOff, Smartphone } from 'lucide-react'
 import { cn } from '@/lib/class-names'
 import { useMobileSidebarOnboardingBadge } from './mobile-sidebar-onboarding-badge'
@@ -23,14 +24,7 @@ export function SidebarMobileNavButton({ active }: { active: boolean }): React.J
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild>
-        <div
-          className={cn(
-            'group flex w-full items-center rounded-md text-[13px] font-medium tracking-tight transition-colors',
-            active
-              ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-              : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-          )}
-        >
+        <div className={sidebarNavigation({ active: active, layout: 'split' })}>
           <button
             type="button"
             onClick={() => {
@@ -38,7 +32,7 @@ export function SidebarMobileNavButton({ active }: { active: boolean }): React.J
               openMobilePage()
             }}
             aria-current={active ? 'page' : undefined}
-            className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left"
+            className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring"
           >
             <Smartphone
               className={cn('size-4 shrink-0', !active && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
@@ -48,7 +42,7 @@ export function SidebarMobileNavButton({ active }: { active: boolean }): React.J
               {t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Orca Mobile')}
             </span>
             {mobileOnboardingBadge.visible ? (
-              <span className="shrink-0 rounded-full bg-primary px-1.5 py-px text-[10px] font-semibold text-primary-foreground">
+              <span className="shrink-0 rounded-full bg-primary px-1.5 py-px text-3xs font-semibold text-primary-foreground">
                 {t('auto.components.sidebar.SidebarNav.c86d83b5c3', 'New')}
               </span>
             ) : null}
@@ -58,13 +52,9 @@ export function SidebarMobileNavButton({ active }: { active: boolean }): React.J
               <TooltipTrigger asChild>
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="sidebar-chip"
                   size="icon-xs"
-                  className={cn(
-                    'mr-1 text-worktree-sidebar-foreground/55 hover:bg-worktree-sidebar-foreground/10 hover:text-worktree-sidebar-foreground',
-                    active &&
-                      'text-worktree-sidebar-accent-foreground/70 hover:text-worktree-sidebar-accent-foreground'
-                  )}
+                  className="mr-1"
                   onClick={(event) => {
                     event.stopPropagation()
                     hideMobileButton()

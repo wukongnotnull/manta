@@ -46,7 +46,7 @@ function DialogError({
     <p
       role="alert"
       className={cn(
-        'flex flex-wrap items-baseline gap-x-2 text-[13px] break-words text-destructive',
+        'flex flex-wrap items-baseline gap-x-2 text-footnote break-words text-destructive',
         className
       )}
       {...props}
@@ -55,7 +55,7 @@ function DialogError({
       {onRetry ? (
         <button
           type="button"
-          className="rounded-sm font-medium underline underline-offset-2 outline-none hover:no-underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="rounded-sm font-medium underline underline-offset-2 outline-none hover:no-underline focus-visible:ring-2 focus-visible:ring-ring"
           onClick={onRetry}
         >
           {retryLabel ?? t('components.ui.dialog.tryAgain', 'Try again')}
@@ -70,7 +70,7 @@ function DialogWarning({ className, ...props }: React.ComponentProps<'p'>): Reac
   return (
     <p
       data-slot="dialog-warning"
-      className={cn('text-[13px] leading-normal text-status-warning-text', className)}
+      className={cn('text-footnote leading-normal text-status-warning-text', className)}
       {...props}
     />
   )
@@ -119,14 +119,7 @@ function DialogDisclosure({
         onOpenChange?.(next)
       }}
     >
-      <CollapsibleTrigger
-        aria-controls={contentId}
-        className={cn(
-          'flex w-fit items-center gap-1 rounded-sm text-[13px] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50',
-          status && 'h-5 max-w-full min-w-0 gap-1.5 leading-5',
-          status === 'warning' && 'text-status-warning-text hover:text-status-warning-text'
-        )}
-      >
+      <CollapsibleTrigger aria-controls={contentId} variant="details" data-status={status}>
         {label}
         {chevronIcon}
       </CollapsibleTrigger>
@@ -137,7 +130,7 @@ function DialogDisclosure({
               className={cn(
                 'min-w-0',
                 variant !== 'plain' &&
-                  'rounded-lg border border-input bg-muted/25 px-3 py-2 text-[11px] leading-normal text-muted-foreground',
+                  'rounded-lg border border-input bg-muted/25 px-3 py-2 text-2xs leading-normal text-muted-foreground',
                 variant === 'code' &&
                   'scrollbar-sleek max-h-44 overflow-y-auto font-mono text-xs leading-[18px]'
               )}
@@ -153,7 +146,7 @@ function DialogDisclosure({
               className={cn(
                 'min-w-0',
                 variant !== 'plain' &&
-                  'rounded-lg border border-input bg-muted/25 px-3 py-2 text-[11px] leading-normal text-muted-foreground',
+                  'rounded-lg border border-input bg-muted/25 px-3 py-2 text-2xs leading-normal text-muted-foreground',
                 variant === 'code' &&
                   'scrollbar-sleek max-h-44 overflow-y-auto font-mono text-xs leading-[18px]'
               )}

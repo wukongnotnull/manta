@@ -4,11 +4,15 @@ import * as Slot from 'radix-ui/slot'
 
 import { cn } from '@/lib/class-names'
 
-const outlineButtonClasses =
-  'border border-border bg-background text-foreground shadow-xs hover:border-muted-foreground/35 hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50'
+const primaryButtonClasses =
+  'bg-primary text-primary-foreground shadow-2xs hover:brightness-95 focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+const secondaryButtonClasses =
+  'bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary-hover'
 
-const mutedGhostButtonClasses =
-  'text-muted-foreground hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50'
+const outlineButtonClasses =
+  'border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground'
+
+const mutedGhostButtonClasses = 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
 
 const disabledOnAccentButtonClasses =
   'disabled:bg-accent disabled:text-muted-foreground disabled:opacity-100 disabled:hover:bg-accent disabled:hover:text-muted-foreground'
@@ -22,20 +26,20 @@ const insetFocusRingClasses =
   'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md cursor-pointer text-sm font-medium whitespace-nowrap transition-[color,background-color,opacity,transform] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg cursor-pointer text-sm font-medium whitespace-nowrap transition-[color,background-color,opacity,transform] duration-150 ease-swift motion-safe:active:scale-[0.98] motion-reduce:transition-none outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
-        'composer-primary': `bg-primary text-primary-foreground hover:bg-primary/90 ${composerDisabledButtonClasses}`,
-        'composer-secondary': `bg-secondary text-secondary-foreground hover:bg-secondary/80 ${composerDisabledButtonClasses}`,
+        default: primaryButtonClasses,
+        'composer-primary': `${primaryButtonClasses} ${composerDisabledButtonClasses}`,
+        'composer-secondary': `${secondaryButtonClasses} ${composerDisabledButtonClasses}`,
         destructive:
-          'bg-destructive text-white hover:bg-destructive/90 focus-visible:border-destructive focus-visible:ring-destructive/40 dark:bg-destructive/60 dark:focus-visible:ring-destructive/50',
+          'bg-destructive text-destructive-foreground shadow-2xs hover:brightness-95 focus-visible:ring-destructive focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         outline: outlineButtonClasses,
         'orchestration-tab': `${outlineButtonClasses} border-(--crew-border) bg-(--crew-surface) text-card-foreground shadow-floating dark:border-(--crew-border) dark:bg-(--crew-surface) dark:hover:bg-accent dark:hover:text-accent-foreground`,
         // An outline that must read as a control on a card: its border reaches 3:1 in both themes.
         'outline-strong': `${outlineButtonClasses} border-muted-foreground/75 hover:border-muted-foreground dark:border-muted-foreground/60 dark:hover:border-muted-foreground`,
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
+        secondary: secondaryButtonClasses,
         // A tonal pill in dense app/connector rows: slightly higher contrast and a 1px inset hairline than shared `secondary`.
         'secondary-pill':
           'bg-[color-mix(in_srgb,var(--secondary),var(--secondary-foreground)_4.5%)] text-secondary-foreground outline-solid outline-1 -outline-offset-1 outline-black/12 hover:bg-[color-mix(in_srgb,var(--secondary),var(--secondary-foreground)_10.5%)] dark:bg-[color-mix(in_srgb,var(--secondary),var(--secondary-foreground)_6.5%)] dark:outline-white/12 dark:hover:bg-[color-mix(in_srgb,var(--secondary),var(--secondary-foreground)_11.5%)]',
@@ -46,14 +50,13 @@ const buttonVariants = cva(
         'theme-accent':
           'bg-theme-accent-fill text-theme-accent-foreground hover:bg-theme-accent-fill-hover',
         'notice-primary': 'bg-popover-foreground text-popover transition-none hover:underline',
-        ghost: 'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
+        ghost: 'hover:bg-accent hover:text-accent-foreground',
         // A quiet secondary action under a title, such as a toast's "Show list": muted until hovered.
         'ghost-muted': mutedGhostButtonClasses,
         // `ghost-muted` at the edge of a clipped pane, where an outset focus ring would lose a side.
         'ghost-muted-inset': `${mutedGhostButtonClasses} ${insetFocusRingClasses}`,
         // `ghost-muted` for a quiet Remove that turns red only while hovered.
-        'ghost-muted-destructive':
-          'text-muted-foreground hover:bg-accent hover:text-destructive dark:hover:bg-accent/50',
+        'ghost-muted-destructive': 'text-muted-foreground hover:bg-accent hover:text-destructive',
         // `ghost-muted` for a Details toggle that stays filled while its list is open.
         'ghost-muted-disclosure': `${mutedGhostButtonClasses} aria-expanded:bg-accent aria-expanded:text-accent-foreground`,
         // A row action over its hovered row's accent fill, where ghost's accent hover would not show.
@@ -62,15 +65,14 @@ const buttonVariants = cva(
         'ghost-on-accent-inset': `text-accent-foreground hover:bg-foreground/10 ${disabledOnAccentButtonClasses} ${insetFocusRingClasses}`,
         // `ghost-on-accent`'s outlined partner: outline's accent hover would not show on the accent fill.
         'outline-on-accent': `${outlineButtonClasses} hover:bg-foreground/5 ${disabledOnAccentButtonClasses} disabled:border-border disabled:shadow-none disabled:hover:border-border dark:disabled:border-border dark:disabled:bg-accent dark:disabled:hover:bg-accent`,
-        disclosure:
-          'text-xs focus-visible:ring-inset hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
-        'ghost-inset': `hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 transition-colors ${insetFocusRingClasses}`,
+        disclosure: 'text-xs focus-visible:ring-inset hover:bg-accent hover:text-accent-foreground',
+        'ghost-inset': `hover:bg-accent hover:text-accent-foreground transition-colors ${insetFocusRingClasses}`,
         // Keep icon states visible on muted fields, which share accent's light-theme fill.
         'muted-field-icon':
           'text-muted-foreground hover:bg-foreground/[0.08] hover:text-foreground focus-visible:bg-foreground/[0.08] focus-visible:text-foreground aria-expanded:bg-foreground/[0.08] aria-expanded:text-foreground data-[state=open]:bg-foreground/[0.08] data-[state=open]:text-foreground aria-pressed:bg-foreground/15 aria-pressed:text-foreground data-[active=true]:bg-foreground/15 data-[active=true]:text-foreground',
         // The head queued card's Steer: ghost, filled as the primary while the composer previews Steer queued.
         'queued-head-steer':
-          'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 [[data-native-chat-root]:has([data-native-chat-steer-preview=steer-queued])_&]:bg-primary [[data-native-chat-root]:has([data-native-chat-steer-preview=steer-queued])_&]:text-primary-foreground',
+          'hover:bg-accent hover:text-accent-foreground [[data-native-chat-root]:has([data-native-chat-steer-preview=steer-queued])_&]:bg-primary [[data-native-chat-root]:has([data-native-chat-steer-preview=steer-queued])_&]:text-primary-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
         // A link in muted prose that must read as clickable at rest, such as a held ask's "send anyway":
         // foreground, always underlined, at the sentence's weight.
@@ -83,8 +85,7 @@ const buttonVariants = cva(
         'link-quiet': 'font-normal text-foreground underline-offset-4 hover:underline',
         // A link-style action on an error line, e.g. "Delete anyway" under a failed row.
         'destructive-link': 'text-destructive underline-offset-4 hover:underline',
-        'menu-launch':
-          'min-w-0 flex-1 justify-start rounded-l-[7px] rounded-r-none text-foreground',
+        'menu-launch': 'min-w-0 flex-1 justify-start rounded-l-lg rounded-r-none text-foreground',
         'menu-segment': 'rounded-l-none border-l border-border',
         // A row's trailing chevron in a menu list: spacing separates it, not a rule.
         'menu-segment-flush': 'rounded-l-none',
@@ -141,14 +142,14 @@ const buttonVariants = cva(
           '[-webkit-app-region:no-drag] text-tab-inactive-foreground hover:bg-pill-hover-bg hover:text-tab-active-foreground focus-visible:ring-1 focus-visible:ring-ring dark:hover:bg-pill-hover-bg'
       },
       size: {
-        default: 'h-9 px-4 py-2 has-[>svg]:px-3',
-        xs: "h-6 gap-1 rounded-md px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
+        default: 'h-8 px-2',
+        xs: "h-6 gap-1 rounded-md px-1.5 text-control-xs [&_svg:not([class*='size-'])]:size-3",
         // `xs` at 11px with tighter horizontal padding for equal-width paired buttons in narrow sidebars.
         'xs-tight': "h-6 gap-1 rounded-md px-1 text-2xs [&_svg:not([class*='size-'])]:size-3",
         // `xs` at 13px with a 6px radius, for the one action in a 36px browser notice bar.
-        'xs-notice': 'h-6 gap-1 rounded-sm px-2.5 text-[13px]',
+        'xs-notice': 'h-6 gap-1 rounded-sm px-2.5 text-footnote',
         // `sm` at 13px/600, for primary and ghost action buttons inside toast cards.
-        'sm-notice': 'h-8 gap-1.5 rounded-[9px] px-3 text-[13px] font-semibold',
+        'sm-notice': 'h-8 gap-1.5 rounded-lg px-3 text-footnote font-semibold',
         // `xs` trimmed to its text, for an action inside a 32px status line.
         'xs-compact':
           "h-5 gap-1 rounded-md px-1.5 py-0.5 text-xs [&_svg:not([class*='size-'])]:size-3",
@@ -161,7 +162,7 @@ const buttonVariants = cva(
         inline: 'h-6 gap-1 px-0 has-[>svg]:px-0',
         // A ghost name inside a row label: `inline`'s height, padded so its hover fill clears the text.
         inlineChip: 'h-6 gap-1 px-1.5',
-        sm: 'h-8 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5',
+        sm: 'h-7 px-2 text-xs',
         // A rail page's header and toolbar bands: every control there is 28px.
         toolbar: 'h-7 gap-1.5 rounded-md px-2.5 text-xs has-[>svg]:px-2',
         // `toolbar` that collapses to a 28px square icon button below 480px.
@@ -175,30 +176,30 @@ const buttonVariants = cva(
         'send-notes-sm': 'h-6 gap-1.5 rounded-md px-2.5 text-xs font-medium has-[>svg]:px-2.5',
         menu: 'h-8 gap-2 px-2 py-1.5 text-xs leading-5',
         // A launch-menu row's label segment, matching DropdownMenuItem's `launch` rows.
-        'menu-launch': 'h-9 gap-2 px-2 text-[13px] leading-4',
-        lg: 'h-10 rounded-md px-6 has-[>svg]:px-4',
-        icon: 'size-9',
+        'menu-launch': 'h-9 gap-2 px-2 text-footnote leading-4',
+        lg: 'h-10 gap-2 rounded-xl px-3 text-heading',
+        icon: 'size-8',
         'icon-xs': "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         // The dictation pill's round finish button.
         'icon-xs-round': "size-6 rounded-full [&_svg:not([class*='size-'])]:size-3",
-        'icon-sm': 'size-8',
+        'icon-sm': 'size-7',
         // Icon form of `toolbar`, for a rail page's 28px bands.
         'icon-toolbar': 'size-7 rounded-md',
         // The chat composer's round Send/Stop/Steer, and its compact form for one-line boxes.
         'icon-round': 'size-8 rounded-full pointer-coarse:size-10',
         'icon-round-compact': 'size-6 rounded-full pointer-coarse:size-8',
-        'icon-lg': 'size-10',
+        'icon-lg': 'size-10 rounded-xl',
         // Matches the tab strip's 26px pill height (--pill-height).
         'strip-pill':
           "h-pill gap-1.5 rounded-md px-2 text-xs font-medium [&_svg:not([class*='size-'])]:size-3",
         'strip-icon': "h-pill w-pill rounded-md [&_svg:not([class*='size-'])]:size-3.5",
-        chip: "h-4 gap-0.5 rounded px-0.5 text-[10px] leading-none has-[>svg]:px-0.5 [&_svg:not([class*='size-'])]:size-2.5",
+        chip: "h-4 gap-0.5 rounded px-0.5 text-3xs leading-none has-[>svg]:px-0.5 [&_svg:not([class*='size-'])]:size-2.5",
         // A sidebar card details-row chip (e.g. inline child toggle): `chip`'s height with 6px horizontal padding and 4px gap.
         'chip-padded':
-          "h-4 gap-1 rounded px-1.5 text-[10px] leading-none has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-2.5",
+          "h-4 gap-1 rounded px-1.5 text-3xs leading-none has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-2.5",
         // A fill-free sidebar card details-row chip (agent mark stack): `chip-padded`'s height and gap, flush with the row's left edge.
         'chip-flush':
-          "h-4 gap-1 rounded px-0 text-[10px] leading-none has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-2.5"
+          "h-4 gap-1 rounded px-0 text-3xs leading-none has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-2.5"
       }
     },
     defaultVariants: {

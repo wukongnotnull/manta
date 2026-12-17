@@ -3,9 +3,14 @@ import { fontFamilyListBuilder } from '../../../../shared/styles/font-family-lis
 
 const APP_FONT_FALLBACKS = [
   DEFAULT_APP_FONT_FAMILY,
-  '-apple-system',
-  'BlinkMacSystemFont',
   'Segoe UI',
+  'Roboto',
+  'Helvetica',
+  'Arial',
+  'PingFang SC',
+  'PingFang TC',
+  'Hiragino Sans',
+  'Apple SD Gothic Neo',
   'sans-serif'
 ] as const
 

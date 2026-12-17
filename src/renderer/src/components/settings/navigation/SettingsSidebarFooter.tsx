@@ -64,7 +64,7 @@ export function SettingsSidebarFooter({
               { value0: progress.doneCount, value1: progress.total }
             )}
           />
-          <span className="min-w-0 flex-1 wrap-anywhere text-[13px] leading-5">
+          <span className="min-w-0 flex-1 wrap-anywhere">
             {t('auto.components.settings.SettingsSidebar.6503182299', 'Onboarding checklist')}
           </span>
           <span className="text-xs tabular-nums text-worktree-sidebar-foreground/65">

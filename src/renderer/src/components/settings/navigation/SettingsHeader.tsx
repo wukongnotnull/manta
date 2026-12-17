@@ -43,7 +43,7 @@ export function SettingsHeader({
   return (
     <header
       className={cn(
-        '@container/header flex h-12 shrink-0 items-center gap-2 border-b px-4 text-[13px] transition-colors',
+        '@container/header flex h-12 shrink-0 items-center gap-2 border-b bg-background px-4 text-footnote text-foreground transition-colors',
         navigationToggle && 'px-3',
         scrolled ? 'border-border' : 'border-transparent'
       )}
@@ -55,7 +55,7 @@ export function SettingsHeader({
       >
         <span
           className={cn(
-            'flex shrink-0 items-center gap-2',
+            'flex shrink-0 items-center gap-2 @max-[12rem]/header:hidden',
             (subPageTitle || groupTitle) && '@max-2xl/header:hidden'
           )}
         >
@@ -89,7 +89,7 @@ export function SettingsHeader({
             {separator}
           </>
         ) : null}
-        <span aria-current="page" className="truncate font-medium">
+        <span aria-current="page" className="truncate text-sm font-semibold">
           {subPageTitle ?? title}
         </span>
       </nav>

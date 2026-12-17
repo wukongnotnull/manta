@@ -12,7 +12,7 @@ import { OverlayFocusScope, useOverlayFocusScope } from './use-overlay-focus-sco
 import { useSuppressInitialFocusRing } from './use-suppress-initial-focus-ring'
 import { handleImeOverlayEscape } from '@/lib/text-input/ime/ime-overlay-escape'
 import { PortalContainerContext, usePortalContainer } from './portal-container-context'
-import { MENU_SURFACE_CLASS } from './menu-surface'
+import { FLOATING_SURFACE_CLASS, MENU_SURFACE_CLASS } from './menu-surface'
 import { PopoverLayerContext } from './popover-layer-context'
 
 // React delegates wheel passively, so native defaultPrevented may not reflect synthetic cancellation.
@@ -20,24 +20,18 @@ const consumerPreventedWheelEvents = new WeakSet<WheelEvent>()
 
 type PopoverTone = 'default' | 'inverted' | 'menu' | 'panel'
 
-const FLOATING_SHADOW =
-  'shadow-[0_8px_24px_rgba(0,0,0,0.12),0_2px_6px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.18)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.44),0_2px_8px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.1)]'
-
 const popoverToneVariants = cva('', {
   variants: {
     tone: {
-      default: cn(
-        'overflow-hidden rounded-[10px] border border-floating-border bg-floating-surface text-popover-foreground backdrop-blur-2xl',
-        FLOATING_SHADOW
-      ),
+      default: cn('overflow-hidden', FLOATING_SURFACE_CLASS),
       // The callout arrow sits outside the box.
       inverted:
         'overflow-visible rounded-lg bg-foreground p-2.5 text-xs text-background shadow-floating',
-      menu: cn('overflow-hidden backdrop-blur-2xl', MENU_SURFACE_CLASS),
+      menu: cn('overflow-hidden', MENU_SURFACE_CLASS),
       // Opaque floating panel with solid lift and no inner padding, for rich content with sticky headers and scroll fades.
       // Why --foreground: the fill follows a theme's --popover, so text-foreground labels inside must follow its pair.
       panel:
-        'overflow-hidden rounded-[10px] border border-panel-border bg-panel-surface p-0 text-popover-foreground [--foreground:var(--popover-foreground)] shadow-[0_22px_52px_rgba(0,0,0,0.16),0_5px_14px_rgba(0,0,0,0.08)] dark:shadow-[0_22px_52px_rgba(0,0,0,0.62),0_5px_14px_rgba(0,0,0,0.38)]'
+        'overflow-hidden rounded-xl border border-panel-border bg-panel-surface p-0 text-popover-foreground [--foreground:var(--popover-foreground)] shadow-floating'
     }
   }
 })

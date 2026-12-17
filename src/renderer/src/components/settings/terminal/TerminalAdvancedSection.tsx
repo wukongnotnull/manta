@@ -160,13 +160,12 @@ export function TerminalAdvancedSection({
                 }}
                 variant="outline"
                 size="sm"
-                className="h-8 flex-wrap justify-end"
+                className="flex-wrap justify-end"
               >
                 {SCROLLBACK_PRESETS_ROWS.map((preset) => (
                   <ToggleGroupItem
                     key={preset}
                     value={`${preset}`}
-                    className="h-8 px-3 text-xs"
                     aria-label={t(
                       'auto.components.settings.TerminalPane.5336c096af',
                       '{{value0}} rows',
@@ -178,7 +177,6 @@ export function TerminalAdvancedSection({
                 ))}
                 <ToggleGroupItem
                   value="custom"
-                  className="h-8 px-3 text-xs"
                   aria-label={t('auto.components.settings.TerminalPane.907b0b9d3e', 'Custom')}
                 >
                   {t('auto.components.settings.TerminalPane.907b0b9d3e', 'Custom')}
@@ -199,7 +197,8 @@ export function TerminalAdvancedSection({
                         commitScrollbackRowsDraft()
                       }
                     }}
-                    className="number-input-clean w-24 tabular-nums"
+                    variant="numeric"
+                    className="w-24"
                   />
                   <span className="text-xs text-muted-foreground">
                     {t('auto.components.settings.TerminalPane.12e06178fa', 'rows')}

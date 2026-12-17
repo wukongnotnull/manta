@@ -19,7 +19,7 @@ const radioGroupVariants = cva('', {
 })
 
 const radioGroupItemVariants = cva(
-  'shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50',
+  'shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
   {
     variants: {
       variant: {

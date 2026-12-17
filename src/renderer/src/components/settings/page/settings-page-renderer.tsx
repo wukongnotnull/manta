@@ -146,7 +146,7 @@ export function renderSettingsPage(
   const modal = (
     <div
       className={cn(
-        'fixed inset-0 z-[70] flex items-center justify-center p-5 sm:p-8 animate-in fade-in-0 duration-150',
+        'fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-8 motion-safe:animate-in motion-safe:fade-in-0 duration-150',
         MODAL_SCRIM_CLASS
       )}
       onClick={(event) => {
@@ -161,7 +161,7 @@ export function renderSettingsPage(
         aria-modal="true"
         aria-label={t('settings.breadcrumb.settings', 'Settings')}
         className={cn(
-          'settings-view-shell flex h-[min(86vh,780px)] w-[min(92vw,960px)] flex-col overflow-hidden animate-in fade-in-0 zoom-in-95 duration-200 ease-[cubic-bezier(0.34,1.3,0.64,1)]',
+          'settings-view-shell flex h-[min(86dvh,780px)] max-h-full w-full max-w-[960px] flex-col overflow-hidden',
           MODAL_SURFACE_CLASS
         )}
       >
@@ -250,7 +250,7 @@ export function renderSettingsPage(
             onOpenSearchResult={(result) => void actions.openSettingsSearchResult(result)}
           />
 
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background text-foreground">
             <div
               ref={interactions.setContentScrollNode}
               tabIndex={-1}
@@ -264,7 +264,7 @@ export function renderSettingsPage(
             >
               <div
                 className={cn(
-                  'mx-auto flex w-full flex-col gap-6 px-3 pt-6 sm:px-8',
+                  'mx-auto flex w-full flex-col gap-6 px-4 pt-5 sm:px-8 sm:pt-6',
                   view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-24',
                   view.isFocusedSetupGuidePane || view.isWidePluginsPane
                     ? 'max-w-6xl'
@@ -272,7 +272,7 @@ export function renderSettingsPage(
                 )}
               >
                 {navigation.visibleNavSections.length === 0 ? (
-                  <div className="flex min-h-[24rem] items-center justify-center rounded-2xl border border-dashed border-border/60 bg-card/30 text-sm text-muted-foreground">
+                  <div className="flex min-h-48 items-center justify-center rounded-xl border border-dashed border-border bg-card p-6 text-center text-sm wrap-anywhere text-muted-foreground">
                     {t(
                       'auto.components.settings.Settings.noSettingsFoundForQuery',
                       'No settings found for "{{value0}}"',

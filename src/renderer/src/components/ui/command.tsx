@@ -186,11 +186,11 @@ export function CommandInput({
       data-slot="command-input"
       className={cn(
         'flex h-10 w-full rounded-md bg-transparent py-3 text-sm text-ellipsis outline-none placeholder:text-muted-foreground placeholder:text-ellipsis disabled:cursor-not-allowed disabled:opacity-50',
-        variant === 'menu' && 'h-8 py-0 text-[13px]',
-        variant === 'pill' && 'h-full py-0 text-[13px]',
-        variant === 'picker' && 'h-full py-0 text-[13px]',
+        variant === 'menu' && 'h-8 py-0 text-footnote',
+        variant === 'pill' && 'h-full py-0 text-footnote',
+        variant === 'picker' && 'h-full py-0 text-footnote',
         variant === 'switcher' &&
-          'h-9 min-w-0 flex-1 rounded-none py-0 text-[13px] leading-[18.57px]',
+          'h-9 min-w-0 flex-1 rounded-none py-0 text-footnote leading-[18.57px]',
         className
       )}
       {...props}

@@ -6,6 +6,7 @@ import type { SettingsNavSection, SettingsNavInstallStatus } from './settings-na
 import type { ProjectHostSetup } from '../../../../../shared/project/project-types'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { cn } from '@/lib/class-names'
+import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import type { SettingsSetupGuideProgress } from '../setup-guide/settings-setup-guide-progress'
 
 import { useTranslate } from '@/i18n/use-translate'
@@ -204,13 +205,8 @@ export function SettingsSidebar({
     repoSections.length,
     projectTree.length
   ])
-  const navItemClassName = (isActive: boolean): string =>
-    cn(
-      'flex w-full items-center gap-2 min-h-8 rounded-md px-3 py-1 text-left text-[13px] leading-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring',
-      isActive
-        ? 'bg-worktree-sidebar-accent font-medium text-worktree-sidebar-accent-foreground'
-        : 'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-accent/70 hover:text-worktree-sidebar-foreground'
-    )
+  const navItemClassName = (active: boolean): string =>
+    sidebarNavigation({ layout: 'settings', active })
   const installStatusLabel = (status: VisibleInstallStatus): string => {
     switch (status) {
       case 'update-available':
@@ -230,9 +226,9 @@ export function SettingsSidebar({
       data-settings-sidebar=""
       aria-label={t('settings.breadcrumb.settings', 'Settings')}
       className={cn(
-        '@container relative flex min-h-0 shrink-0 flex-col bg-worktree-sidebar',
+        '@container relative flex min-h-0 shrink-0 flex-col bg-worktree-sidebar text-worktree-sidebar-foreground',
         modal
-          ? 'w-[228px] border-r border-border bg-card pt-3'
+          ? 'w-[228px] border-r border-worktree-sidebar-border pt-3'
           : inSheet
             ? 'w-full flex-1'
             : 'w-[280px] border-r border-worktree-sidebar-border'
@@ -243,11 +239,7 @@ export function SettingsSidebar({
       {!modal ? (
         <div className={cn('box-border flex h-12 shrink-0 items-center px-3', inSheet && 'pr-12')}>
           {/* Raw button matches navItemClassName's 12/24/48px rail geometry without Button restyle overrides. */}
-          <button
-            type="button"
-            onClick={onBack}
-            className="flex h-8 w-full items-center gap-2 rounded-lg px-3 text-left text-[13px] font-medium text-muted-foreground outline-none transition-colors hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50"
-          >
+          <button type="button" onClick={onBack} className={navItemClassName(false)}>
             <ArrowLeft className="size-4 shrink-0" />
             <span className="truncate">
               {t('auto.components.settings.SettingsSidebar.60f8a673a7', 'Back to app')}
@@ -330,10 +322,7 @@ export function SettingsSidebar({
                           className={navItemClassName(isActive)}
                         >
                           {section.bot ? (
-                            <BotAvatar
-                              bot={section.bot}
-                              className="size-4 rounded-[4px] text-3xs"
-                            />
+                            <BotAvatar bot={section.bot} className="size-4 rounded-sm text-3xs" />
                           ) : (
                             <Icon
                               className={cn(
