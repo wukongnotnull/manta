@@ -5,7 +5,12 @@ RUN sed -i -E \
     -e 's#http://ports\.ubuntu\.com/ubuntu-ports#http://mirrors.mit.edu/ubuntu-ports#g' \
     /etc/apt/sources.list \
     && printf 'Acquire::Retries "2";\nAcquire::http::Timeout "15";\n' > /etc/apt/apt.conf.d/99-orca-mirror \
-    && apt-get update \
+    && (apt-get update && apt-cache show libwayland-dev >/dev/null 2>&1 \
+        || (sed -i -E \
+            -e 's#http://mirrors\.mit\.edu/ubuntu#http://archive.ubuntu.com/ubuntu#g' \
+            -e 's#http://mirrors\.mit\.edu/ubuntu-ports#http://ports.ubuntu.com/ubuntu-ports#g' \
+            /etc/apt/sources.list \
+            && apt-get update)) \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     build-essential libwayland-dev python3 libgtk-3-0 xvfb xclip \
     $(if [ "$TARGETARCH" = arm64 ]; then echo gcc-x86-64-linux-gnu libc6-dev-amd64-cross; else echo gcc-aarch64-linux-gnu libc6-dev-arm64-cross; fi) \

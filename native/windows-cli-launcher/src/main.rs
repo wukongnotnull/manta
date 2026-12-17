@@ -40,21 +40,21 @@ fn main() {
 
     let Some(resources_directory) = launcher.parent().and_then(Path::parent) else {
         fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
+            "Unable to locate Manta.exe next to \"{}\"",
             launcher.display()
         ))
     };
     let Some(app_directory) = resources_directory.parent() else {
         fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
+            "Unable to locate Manta.exe next to \"{}\"",
             resources_directory.display()
         ))
     };
 
-    let electron_path = app_directory.join("Orca.exe");
+    let electron_path = app_directory.join("Manta.exe");
     if !electron_path.is_file() {
         fail(&format!(
-            "Unable to locate Orca.exe next to \"{}\"",
+            "Unable to locate Manta.exe next to \"{}\"",
             resources_directory.display()
         ));
     }
@@ -105,13 +105,17 @@ fn run_server_cli(config_path: &Path) -> ! {
     let cli_path = PathBuf::from(config_value(&config, "cli", config_path));
     let user_data_path = config_value(&config, "user-data", config_path);
     let runtime_kind = optional_config_value(&config, "runtime");
-    for path in [&node_path, &cli_path] {
-        if !path.is_file() {
-            fail(&format!(
-                "Unable to locate \"{}\"; reconnect to the Orca server to refresh the CLI",
-                path.display()
-            ));
-        }
+    if !node_path.is_file() {
+        fail(&format!(
+            "Unable to locate \"{}\"; reconnect to the Orca server to refresh the CLI",
+            node_path.display()
+        ));
+    }
+    if runtime_kind != Some("bun-aot") && !cli_path.is_file() {
+        fail(&format!(
+            "Unable to locate \"{}\"; reconnect to the Orca server to refresh the CLI",
+            cli_path.display()
+        ));
     }
     env::set_var("ORCA_USER_DATA_PATH", user_data_path);
     for name in [
@@ -125,7 +129,14 @@ fn run_server_cli(config_path: &Path) -> ! {
     ] {
         env::remove_var(name);
     }
-    if runtime_kind == Some("bun-compiled") {
+    if runtime_kind == Some("bun-aot") {
+        env::remove_var("BUN_BE_BUN");
+        run_cli_with_prefix(
+            &node_path,
+            &[std::ffi::OsString::from("--orca-internal-child")],
+            Path::new("cli"),
+        )
+    } else if runtime_kind == Some("bun-compiled") {
         env::set_var("BUN_BE_BUN", "1");
         // Block BUN_BE_BUN interpreter mode from autoloading cwd bunfig.toml preloads or .env files.
         // Use create_new so concurrent first-run invocations never race with ERROR_SHARING_VIOLATION.

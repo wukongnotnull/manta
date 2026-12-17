@@ -130,8 +130,8 @@ function HandOffField({ entries = ENTRIES }: { entries?: AgentPickerEntry[] }): 
     }
   })
   return (
-    <div className="min-h-[470px] bg-background p-4">
-      <div className="w-[420px] space-y-1.5">
+    <div className="min-h-[520px] bg-background p-4">
+      <div className="w-[560px] space-y-1.5">
         <label className="text-xs font-medium">Agent</label>
         <AgentLaunchPicker
           model={entries === ENTRIES ? MODEL : menuModel(entries)}
@@ -278,7 +278,7 @@ export const dropdownSearch = defineFixture({
 export const dropdownWithBlankTerminal = defineFixture({
   width: 460,
   render: () => (
-    <div className="min-h-[470px] bg-background p-4">
+    <div className="min-h-[520px] bg-background p-4">
       <div className="w-[420px]">
         <AgentLaunchPicker
           model={MODEL}
@@ -376,6 +376,22 @@ export const newTabSubmenuShortWindow = defineFixture({
     card?.style.setProperty('max-height', '320px')
     await settle()
   }
+})
+
+/** No agent is ready, so the list holds the ones to install: Antigravity's chat offers to. */
+export const newTabSetupChat = defineFixture({
+  width: 320,
+  render: () => (
+    <NewTabMenu
+      entries={[
+        {
+          ...entry('antigravity', 'Antigravity', ['chat']),
+          rows: [{ kind: 'chat', agent: 'antigravity', setup: true }],
+          defaultSurface: 'chat'
+        }
+      ]}
+    />
+  )
 })
 
 // Codex's widest effort row: every level it can advertise, then Fast.

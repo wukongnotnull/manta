@@ -2,6 +2,7 @@ import { useDeferredValue, useMemo } from 'react'
 import { Check } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { uiNumberFormat } from '@/i18n/ui-intl-formatters'
+import { appStoreActions } from '@/store/actions'
 import { useAppStore } from '@/store/index'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { countMarkdownStats } from './markdown-word-count'
@@ -23,7 +24,7 @@ export function MarkdownWordCountBar({
   const numberFormat = uiNumberFormat(INTEGER_FORMAT)
   const globalAutoSave = useAppStore((s) => s.settings?.editorAutoSave === true)
   const markdownAutoSave = useAppStore((s) => s.settings?.markdownAutoSave !== false)
-  const updateSettings = useAppStore((s) => s.updateSettings)
+  const updateSettings = appStoreActions.updateSettings
   const autoSaveEnabled = globalAutoSave || markdownAutoSave
 
   const handleToggleAutoSave = (): void => {

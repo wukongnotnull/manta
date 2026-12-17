@@ -1,5 +1,5 @@
 // Drive user/CLI/paired-client layout journeys; compare structural rules, window DOM, client/CLI views, expected layout and restart preservation after every step.
-// Fail findings absent from workspace-layout-oracle-known-on-main.ts. ORCA_LAYOUT_ORACLE_RECORD=1 records without failing; ORCA_LAYOUT_ORACLE_REPEAT=<n> repeats.
+// Fail on any findings. ORCA_LAYOUT_ORACLE_RECORD=1 records without failing; ORCA_LAYOUT_ORACLE_REPEAT=<n> repeats.
 
 import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
@@ -29,7 +29,6 @@ import {
 } from './helpers/host-split-and-sleep-journeys'
 import { runOracleScenario, type OracleRun } from './helpers/workspace-layout-oracle-session'
 import { RuntimeClient } from '../../src/cli/runtime/client'
-import { unexpectedFindings } from './workspace-layout-oracle-known-on-main'
 import type { RuntimeTerminalListResult } from '../../src/shared/terminal/runtime/runtime-terminal-contracts'
 import type { RuntimeMobileSessionTabsResult } from '../../src/shared/remote-runtime/session-graph/runtime-session-contracts'
 
@@ -40,6 +39,8 @@ type Scenario = {
   journey: (run: OracleRun, worktreeId: string) => Promise<void>
   /** False where a pane runs an agent, not a shell, so an echo proves nothing. */
   endMarkers?: false
+  /** Manta's project→session sidebar has no worktree rows; row-driven journeys can't run. */
+  skipReason?: string
 }
 
 async function listTerminals(run: OracleRun, worktreeId: string) {
@@ -154,6 +155,8 @@ const SCENARIOS: Scenario[] = [
       await newTabFromMenu(run.page)
       await run.oracle.step('new tab', { worktreeId, panesPerTab: [1, 1] })
       const firstTab = run.page.locator(SORTABLE_TAB).first()
+      // Only the active tab shows its close button, so select the tab first.
+      await firstTab.click()
       await firstTab.getByRole('button', { name: /^Close tab /i }).click()
       await expect(run.page.locator(SORTABLE_TAB)).toHaveCount(1)
       await run.oracle.step('close first tab', { worktreeId, panesPerTab: [1], removed: 1 })
@@ -432,6 +435,7 @@ const SCENARIOS: Scenario[] = [
   {
     // A host creates and manually splits a terminal, then the user returns to its saved layout.
     id: 'host-split-reactivation',
+    skipReason: "Manta's project→session sidebar has no worktree rows to click for activation",
     // Its own worktree's panes are checked in the journey; the seeded one is no longer shown.
     endMarkers: false,
     setup: async (run) => addHostCreatedSplitWorktree(run.page, run.userDataDir),
@@ -447,6 +451,8 @@ const SCENARIOS: Scenario[] = [
   },
   {
     id: 'sleep-quit-resume',
+    skipReason:
+      "Manta's project→session sidebar has no worktree rows to sleep/wake via context menu",
     endMarkers: false,
     journey: async (run, worktreeId) => {
       await sleepAgentPane(run.page, worktreeId)
@@ -470,6 +476,7 @@ for (const scenario of SCENARIOS) {
     const suffix = REPEAT > 1 ? ` #${attempt}` : ''
     // oxlint-disable-next-line no-empty-pattern -- Each scenario owns its launches.
     test(`layout oracle: ${scenario.id}${suffix}`, async ({}, testInfo) => {
+      test.skip(Boolean(scenario.skipReason), scenario.skipReason ?? '')
       const repoPath = seededRepoPathOrSkip()
       const findings = await runOracleScenario(testInfo, scenario.id, async (run) => {
         let cleanup: (() => void) | undefined
@@ -499,7 +506,7 @@ for (const scenario of SCENARIOS) {
         )
       }
       if (!RECORD_ONLY) {
-        expect(unexpectedFindings(scenario.id, findings)).toEqual([])
+        expect(findings).toEqual([])
       }
     })
   }

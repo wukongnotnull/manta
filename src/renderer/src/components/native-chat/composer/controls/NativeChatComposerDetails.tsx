@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import { memo, type ComponentProps } from 'react'
 import { useAppStore } from '@/store'
 import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
 import type { SessionOptionDescriptor } from '../../../../../../shared/native-chat/input/native-chat-session-options'
@@ -7,11 +7,12 @@ import type { NativeChatStructuredComposerTransport } from '../submit/native-cha
 import { NativeChatComposerWorkspace } from './NativeChatComposerWorkspace'
 import { NativeChatComposerWorktreeBar } from './NativeChatComposerWorktreeBar'
 
-export function NativeChatComposerDetails({
+export const NativeChatComposerDetails = memo(function NativeChatComposerDetails({
   agent,
   sessionOptionsSnapshot,
   structuredTransport,
   recallSource,
+  hidden,
   ...rest
 }: Omit<ComponentProps<typeof NativeChatComposerWorkspace>, 'worktreeBridge'> & {
   draftScopeKey?: string
@@ -19,6 +20,7 @@ export function NativeChatComposerDetails({
   sessionOptionsSnapshot?: readonly SessionOptionDescriptor[]
   structuredTransport?: NativeChatStructuredComposerTransport
   recallSource?: NativeChatRecallSource
+  hidden?: boolean
 }): React.JSX.Element | null {
   const shown = useAppStore((state) => state.settings?.nativeChatComposerDetails === true)
   const hasHistory =
@@ -34,9 +36,12 @@ export function NativeChatComposerDetails({
       hasHistory
     }
   }
+  if (hidden) {
+    return null
+  }
   return shown ? (
     <NativeChatComposerWorkspace {...props} />
   ) : (
     <NativeChatComposerWorktreeBar {...props} />
   )
-}
+})

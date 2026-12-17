@@ -14,14 +14,14 @@ protected files keeps working after its old executable is deleted.
 
 So a packaged macOS GUI app starts its daemon from a private copy that the updater never touches:
 
-- Each packaged macOS app ships a signed helper, `Contents/Helpers/Orca Agents.app` (about
+- Each packaged macOS app ships a signed helper, `Contents/Helpers/Manta Agents.app` (about
   124 MiB): the pinned Node from `src/shared/node-runtime/node-runtime-pin.ts` as its main executable, the
   daemon's `out/main` JS and that slice's node-pty.
   `config/scripts/macos/terminal-host-bundle/macos-terminal-host-bundle.cjs`
   builds and signs it in `afterPack`, boots it through one PTY round trip, and fails the build on any
   layout, Info.plist, OS floor, architecture or signature drift.
 - `macos-daemon-bundle.ts` keeps one copy per helper build, named by the helper's CDHash, at
-  `userData/daemon-host/macos/terminal-host-<cdhash>/app.noindex/Orca Agents.app`. The helper
+  `userData/daemon-host/macos/terminal-host-<cdhash>/app.noindex/Manta Agents.app`. The helper
   is read from the bundle the running main process executes from, never the whole app. A present
   copy is reused as is. Otherwise the helper is cloned (APFS clone, regular copy otherwise) into a
   `.staging-<pid>-*` sibling, verified once with
@@ -56,7 +56,7 @@ Signing the helper with the app's own identifier lets it inherit every existing 
 Disk Access, which a user can only add by hand. A distinct identifier would be a new client: new
 folder prompts naming it, and a new Full Disk Access row for every user.
 
-The helper's bundle, executable and display name are `Orca Agents`; its identifier, signing team
+The helper's bundle, executable and display name are `Manta Agents`; its identifier, signing team
 and designated requirement still match Orca.app. This names the existing terminal-agent process
 without changing its privacy client. Supported local macOS native chat providers also start
 under the independent host when it supports provider spawning and its executable can be resolved:
@@ -127,7 +127,7 @@ The helper declares no links, documents or types, has a lower `CFBundleVersion` 
 `.noindex` folder, which Spotlight skips, and Orca never registers them. Starting the daemon through
 launchd leaves no record, but another process running the copy's executable directly can make
 macOS register it, so retirement runs `lsregister -u` on the bundle before deleting it.
-Retirement recognizes both `Orca Agents.app` and the legacy `Orca Terminal Host.app` inside unused
+Retirement recognizes both `Manta Agents.app` and the legacy `Orca Terminal Host.app` inside unused
 copies, so changing the current bundle name does not leave old LaunchServices registrations behind.
 
 Do not register copies explicitly (`lsregister -f` or `LSRegisterURL`).

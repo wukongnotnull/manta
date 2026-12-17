@@ -10,7 +10,8 @@ import { isPidAlive } from './daemon-processes.mjs'
 
 const NEW_TAB_BUTTON = { role: 'button', name: 'New tab' }
 const NEW_TERMINAL_ITEM = /New Terminal/i
-const NEW_WORKSPACE_BUTTON = { role: 'button', name: 'New workspace' }
+// Manta keeps the create affordance on the landing surface, not a header "New workspace" button.
+const NEW_WORKSPACE_BUTTON = { role: 'button', name: 'Create worktree' }
 const SORTABLE_TAB = '[data-testid="sortable-tab"]'
 // Target :visible because hidden duplicate panes must not receive focus or measurements.
 const TERMINAL_SURFACE_VISIBLE = '[data-terminal-tab-id]:visible'
@@ -54,7 +55,7 @@ export async function launchInstalledApp({
   // Isolate Codex home separately: relocating userData does not change Node home.
   const requestedIsolatedHome = path.join(userDataDir, 'home')
   mkdirSync(requestedIsolatedHome, { recursive: true })
-  // Canonicalize Windows 8.3 home aliases so Git worktree paths match Orca’s comparisons.
+  // Canonicalize Windows 8.3 home aliases so Git worktree paths match Manta’s comparisons.
   const isolatedHome = realpathSync.native(requestedIsolatedHome)
   const app = await electron.launch({
     executablePath: exePath,
@@ -250,9 +251,9 @@ const OVERLAY_DISMISS_LABELS = [
 ]
 const FEATURE_TIP_DIALOG_TITLES = [
   'Chat UI is here',
-  'Let agents drive Orca with the Orca CLI',
+  'Let agents drive Manta with the Manta CLI',
   'Search every agent session',
-  // The Orca Bots tip auto-advances, and its shown page's title names the dialog.
+  // The Manta Bots tip auto-advances, and its shown page's title names the dialog.
   'Your AI teammate',
   'Its work, in one list',
   'Bots work together'

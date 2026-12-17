@@ -1,4 +1,5 @@
 import { useCallback, useMemo } from 'react'
+import { appStoreActions } from '@/store/actions'
 import { useAppStore } from '@/store'
 import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
 
@@ -18,7 +19,7 @@ export function useStarredChatModels() {
   const starredModels = useAppStore(
     (state) => state.settings?.starredChatModels ?? EMPTY_STARRED_MODELS
   )
-  const updateSettings = useAppStore((state) => state.updateSettings)
+  const updateSettings = appStoreActions.updateSettings
 
   const indexMap = useMemo(() => {
     const map = new Map<string, number>()

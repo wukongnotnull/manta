@@ -1,14 +1,14 @@
-// Drive per-user oneClick NSIS /S install/update/uninstall. Discover Orca.exe under Programs with case tolerance; install directory casing varies.
+// Drive per-user oneClick NSIS /S install/update/uninstall. Discover Manta.exe under Programs with case tolerance; install directory casing varies.
 
-import { existsSync, mkdtempSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { assertWin32 } from './platform-guard.mjs'
 import { runCommandSync } from './powershell-runner.mjs'
 
-const PRODUCT_NAME = 'Orca'
-const EXE_NAME = 'Orca.exe'
+const PRODUCT_NAME = 'Manta'
+const EXE_NAME = 'Manta.exe'
 
 /** Programs root that per-user oneClick NSIS installs into. */
 function programsRoot() {
@@ -89,14 +89,14 @@ export function silentInstall(
     const found = locateInstalledExe(installDir)
     throw new Error(
       `Installed ${EXE_NAME} exists at ${found} but its version ` +
-        `(${getExeVersion(found)}) never matched the installer's (${targetVersion}) within ${timeoutMs}ms`
+        `(${getInstalledAppVersion(found)}) never matched the installer's (${targetVersion}) within ${timeoutMs}ms`
     )
   }
   if (!exePath) {
     const where = installDir ?? programsRoot()
     throw new Error(`Installed ${EXE_NAME} did not appear under ${where} within ${timeoutMs}ms`)
   }
-  return { exePath, version: getExeVersion(exePath) }
+  return { exePath, version: getInstalledAppVersion(exePath) }
 }
 
 // Compare numeric major.minor.patch: setup full semver and installed four-part versions never compare equal as strings (runs 28898246592/28981670571).
@@ -112,7 +112,7 @@ function waitForInstalledExe(timeoutMs, installDir = null, expectedVersion = nul
   while (Date.now() < deadline) {
     const exe = locateInstalledExe(installDir)
     // Skip unparseable version gates rather than wait forever; retain presence check.
-    if (exe && (!expected || normalizeExeVersion(getExeVersion(exe)) === expected)) {
+    if (exe && (!expected || normalizeExeVersion(getInstalledAppVersion(exe)) === expected)) {
       return exe
     }
     sleepSync(1000)
@@ -120,7 +120,7 @@ function waitForInstalledExe(timeoutMs, installDir = null, expectedVersion = nul
   return null
 }
 
-// Use fixed isolated installDir/Orca.exe or case-tolerant per-user Programs discovery.
+// Use fixed isolated installDir/Manta.exe or case-tolerant per-user Programs discovery.
 export function locateInstalledExe(installDir = null) {
   if (installDir) {
     const exe = path.join(installDir, EXE_NAME)
@@ -146,6 +146,29 @@ export function getExeVersion(exePath) {
 }
 
 /**
+ * Read the full installed app version from the unpacked CLI package metadata (which carries the
+ * exact patch version even when Manta.exe's PE FileVersion/ProductVersion is pinned to major.minor).
+ */
+export function getInstalledAppVersion(exePath) {
+  const metadataPath = path.join(
+    path.dirname(exePath),
+    'resources',
+    'app.asar.unpacked',
+    'out',
+    'package.json'
+  )
+  try {
+    const parsed = JSON.parse(readFileSync(metadataPath, 'utf8'))
+    if (typeof parsed?.version === 'string' && parsed.version.trim().length > 0) {
+      return parsed.version.trim()
+    }
+  } catch {
+    // Fall back to the PE version resource for older installs without unpacked metadata.
+  }
+  return getExeVersion(exePath)
+}
+
+/**
  * Silently uninstall the test install at an EXPLICIT directory via its
  * NSIS-generated uninstaller. Best-effort: returns false if no uninstaller is
  * found rather than throwing, so teardown never masks the real assertion result.
@@ -153,7 +176,7 @@ export function getExeVersion(exePath) {
  * SAFETY: `installDir` is REQUIRED and must be the exact directory the harness
  * installed into this run — there is deliberately no scan-and-discover fallback,
  * because a `null` default once made this function locate and uninstall the
- * developer's REAL Orca. It additionally refuses to run against the default
+ * developer's REAL Manta. It additionally refuses to run against the default
  * per-user install location unless `allowDefaultLocation` is explicitly set (only
  * the owns-the-install non-isolated teardown may do so).
  */
@@ -166,7 +189,7 @@ export function silentUninstall(installDir, { allowDefaultLocation = false } = {
   if (!allowDefaultLocation && pathsEqual(resolved, path.join(programsRoot(), PRODUCT_NAME))) {
     throw new Error(
       `Refusing to uninstall the default install location "${resolved}" — this is where a ` +
-        `developer's REAL Orca lives. Isolated mode must target a separate --install-dir.`
+        `developer's REAL Manta lives. Isolated mode must target a separate --install-dir.`
     )
   }
   const exe = path.join(resolved, EXE_NAME)

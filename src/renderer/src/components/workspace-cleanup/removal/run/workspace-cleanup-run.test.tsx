@@ -69,6 +69,7 @@ describe('workspace cleanup run', () => {
     expect(getWorkspaceCleanupRunCounts(run())).toEqual({
       total: 3,
       deleted: 1,
+      kept: 0,
       failed: 2,
       settled: 3
     })

@@ -1,6 +1,7 @@
 // Which agents a bot can run on a host, and whether each can start; the desktop's New bot and the
 // host's own answer to a phone read it the same way.
 import {
+  agentMenuRowReady,
   agentMenuRowSupportsChat,
   type ChatUnavailableReason,
   type NewTabAgentMenuRow
@@ -16,10 +17,10 @@ export type BotAgentMenuModel =
       detection: { detectedIds: readonly string[] | null }
     }
 
-export type BotNewChatAgent = {
-  agent: BotAgent
+export type BotNewChatAgent<Reason = ChatUnavailableReason, Agent extends string = BotAgent> = {
+  agent: Agent
   /** Absent while it can start, or while the menu has not settled what this host offers. */
-  unavailable?: ChatUnavailableReason
+  unavailable?: Reason
 }
 
 /** Whether `agent`'s chat can start here, as its agent row says. */
@@ -41,9 +42,9 @@ function botAgentOnHost(
 }
 
 /** Whether the user has `agent` here: the menu's rows already leave out agents disabled in Agent
- *  settings and agents the host lacks. */
+ *  settings, and a chat that only offers to install the agent first doesn't count. */
 function botAgentEnabledOnHost(agent: BotAgent, rows: readonly NewTabAgentMenuRow[]): boolean {
-  return rows.some((row) => row.agent === agent)
+  return rows.some((row) => row.agent === agent && !(row.kind === 'chat' && row.setup))
 }
 
 /** Every agent enabled on a settled host that can run there or says why not, in catalog order: what
@@ -56,7 +57,10 @@ export function hostNewChatAgents(
     .filter((entry) => entry.unavailable !== 'not-installed')
 }
 
-function ownAgentFirst(agent: BotAgent, entries: readonly BotNewChatAgent[]): BotNewChatAgent[] {
+function ownAgentFirst<Reason, Agent extends string>(
+  agent: Agent,
+  entries: readonly BotNewChatAgent<Reason, Agent>[]
+): BotNewChatAgent<Reason, Agent>[] {
   return [
     ...entries.filter((entry) => entry.agent === agent),
     ...entries.filter((entry) => entry.agent !== agent)
@@ -65,13 +69,13 @@ function ownAgentFirst(agent: BotAgent, entries: readonly BotNewChatAgent[]): Bo
 
 /** The bot's own agent first, then every other agent enabled here; each unavailable one says why,
  *  as agent rows do. With none enabled, the bot's own agent as it stands here, so the list is never
- *  empty. Only the bot's own while the menu is still learning the host. */
+ *  empty. None while the menu is still learning the host. */
 export function botNewChatAgents(
   bot: Pick<Bot, 'agent'>,
   model: BotAgentMenuModel
 ): BotNewChatAgent[] {
   if (model.state === 'loading') {
-    return [{ agent: bot.agent }]
+    return []
   }
   const enabled = ownAgentFirst(bot.agent, hostNewChatAgents(model))
   return enabled.length > 0 ? enabled : [botAgentOnHost(bot.agent, model)]
@@ -95,36 +99,55 @@ export function botHomeOffers(
   if (!shared) {
     return { agents: botNewChatAgents(bot, model), workspaceTabs: 'all' }
   }
-  const owner = ownAgentFirst(bot.agent, shared.ownerAgents ?? [])
-  return {
-    agents: owner.length > 0 ? owner : [{ agent: bot.agent }],
-    workspaceTabs: 'teammate'
-  }
+  return { agents: hostBotSideChatAgents(bot, shared.ownerAgents), workspaceTabs: 'teammate' }
+}
+
+/** A bot's side chats on a host whose + menu answered from another client (a teammate's Orca, a
+ *  phone): the host's `hostNewChatAgents`, the bot's own agent first; that agent alone until the
+ *  host answers, or when it lists none. */
+export function hostBotSideChatAgents<Reason, Agent extends string>(
+  bot: { agent: Agent },
+  hostAgents: readonly BotNewChatAgent<Reason, Agent>[] | null
+): BotNewChatAgent<Reason, Agent>[] {
+  const listed = ownAgentFirst(bot.agent, hostAgents ?? [])
+  return listed.length > 0 ? listed : [{ agent: bot.agent }]
 }
 
 /** The agents a bot can be set to here: the installed ones, and `current` always; empty while the
- *  menu is still learning the host. */
-export function botAgentChoices(model: BotAgentMenuModel, current?: BotAgent): BotAgent[] {
+ *  menu is still learning the host. `installedOnly` drops chats that would install their agent first,
+ *  so a new bot's default (`newBotAgent`) is never an agent the host lacks. */
+export function botAgentChoices(
+  model: BotAgentMenuModel,
+  current?: BotAgent,
+  installedOnly = false
+): BotAgent[] {
   if (model.state === 'loading') {
     return current ? [current] : []
   }
   return BOT_AGENTS.filter(
     (agent) =>
       agent === current ||
-      model.rows.some((row) => row.agent === agent && agentMenuRowSupportsChat(row))
+      model.rows.some(
+        (row) =>
+          row.agent === agent &&
+          agentMenuRowSupportsChat(row) &&
+          (!installedOnly || agentMenuRowReady(row))
+      )
   )
 }
 
-/** The host's default agent when a bot can start it there. */
+/** A new bot's agent among those a bot can start here as it is now, not by installing them first: the
+ *  host's default agent, else the highest-priority one; none when the host runs none yet. So an
+ *  install-first agent never beats a ready one. */
 export function readyBotDefaultAgent(
   model: BotAgentMenuModel,
   defaultAgent: string | null | undefined
 ): BotAgent | undefined {
-  return botAgentChoices(model).find((agent) => agent === defaultAgent)
+  return newBotAgent(botAgentChoices(model, undefined, true), defaultAgent)
 }
 
-/** A new bot's agent from `choices`: the host's default agent when a bot can run it, else the
- *  highest-priority choice. */
+/** A new bot's agent from `choices`: `defaultAgent` when among them (`readyBotDefaultAgent`, so a
+ *  ready agent), else the highest-priority choice. */
 export function newBotAgent(
   choices: readonly BotAgent[],
   defaultAgent: string | null | undefined
@@ -161,14 +184,15 @@ export function botAgentAvailability(
   }
 }
 
-/** Each bot agent that can't run here as it is now, and why: New bot's reason. */
+/** Each bot agent that can't run here as it is now, and why: New bot's reason, or `not-installed`
+ *  for one it only offers to install first. */
 export function botAgentsNotRunnable(
   model: BotAgentMenuModel
 ): Partial<Record<BotAgent, ChatUnavailableReason | 'off'>> {
   if (model.state === 'loading') {
     return {}
   }
-  const runnable = botAgentChoices(model)
+  const runnable = botAgentChoices(model, undefined, true)
   const unavailable: Partial<Record<BotAgent, ChatUnavailableReason | 'off'>> = {}
   for (const agent of BOT_AGENTS) {
     if (!runnable.includes(agent)) {
