@@ -111,9 +111,35 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-brand-clay: var(--cds-clay);
+  --color-control-fill: var(--cds-control-fill);
+  --color-control-ink: var(--cds-control-ink);
+  --color-control-hover: var(--cds-control-hover);
+  --color-control-track: var(--cds-control-track);
+  --color-control-secondary: var(--cds-fill-secondary);
+  --color-control-secondary-hover: var(--cds-fill-secondary-hover);
+  --color-control-secondary-ink: var(--cds-secondary-ink);
+  --color-control-ghost: var(--cds-ghost-ink);
+  --color-control-ghost-hover: var(--cds-fill-ghost-hover);
+  --color-control-field: var(--cds-input-fill);
+  --color-control-copy: var(--cds-input-ink);
+  --color-control-edge: var(--cds-input-edge);
+  --color-control-placeholder: #a3a3a3;
+  --color-control-spinner: #525252;
+  --color-control-search: var(--cds-search-fill);
+  --color-control-search-edge: var(--cds-search-edge);
+  --color-control-outline: var(--cds-outline-ink);
+  --color-control-outline-edge: var(--cds-outline-edge);
+  --color-control-outline-hover: var(--cds-outline-hover);
+  --color-control-danger: var(--cds-danger);
+  --color-control-danger-hover: var(--cds-danger-hover);
+  --color-control-danger-ink: var(--cds-danger-ink);
+  --color-secondary-hover: color-mix(in srgb, var(--secondary-foreground) 5%, var(--secondary));
+  --radius-checkbox: 0.3125rem;
+  --shadow-control-thumb: var(--cds-control-thumb-shadow);
+  --shadow-control-field: var(--cds-control-field-shadow);
+  --shadow-control-focus: var(--cds-control-focus);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
-  --color-secondary-hover: color-mix(in srgb, var(--secondary-foreground) 5%, var(--secondary));
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -329,6 +355,160 @@
   --primary: var(--cds-clay);
   --primary-foreground: #0b0b0b;
   --shadow-floating: 0 8px 24px rgb(0 0 0 / 0.32), 0 2px 6px rgb(0 0 0 / 0.2);
+}
+
+/* Storybook control paints are independent of the app's contrast-adjusted primary pair. */
+:root,
+.nc-l {
+  --cds-control-fill: var(--cds-clay);
+  --cds-control-ink: #fff;
+  --cds-control-hover: #cc5a36;
+  --cds-control-track: #d4d4d4;
+  --cds-input-fill: #fff;
+  --cds-input-ink: #171717;
+  --cds-input-edge: rgb(212 212 212 / 80%);
+  --cds-search-fill: #f5f5f5;
+  --cds-search-edge: rgb(229 229 229 / 60%);
+  --cds-outline-ink: #404040;
+  --cds-outline-edge: rgb(229 229 229 / 90%);
+  --cds-outline-hover: rgb(245 245 245 / 60%);
+  --cds-danger: #dc2626;
+  --cds-danger-hover: #b91c1c;
+  --cds-danger-ink: #fff;
+  --cds-fill-secondary: rgb(255 255 255 / 10%);
+  --cds-fill-secondary-hover: rgb(11 11 11 / 5%);
+  --cds-secondary-ink: #262626;
+  --cds-ghost-ink: #525252;
+  --cds-fill-ghost-hover: rgb(11 11 11 / 5%);
+  --cds-control-thumb-shadow: 0 2px 4px rgb(0 0 0 / 5%), 0 6px 16px rgb(0 0 0 / 8%);
+  --cds-control-field-shadow: 0 1px 2px rgb(0 0 0 / 5%), 0 2px 8px rgb(0 0 0 / 8%);
+  --cds-control-focus:
+    inset 0 0 0 1px var(--cds-surface-1), 0 0 0 1.5px var(--cds-clay),
+    0 0 6px 1px rgb(217 119 87 / 25%);
+  --cds-segmented-track: rgb(0 0 0 / 6%);
+  --cds-segmented-thumb: #fff;
+  --cds-segmented-ink: #171717;
+  --cds-segmented-label: #737373;
+  --cds-segmented-hover: #262626;
+}
+
+.dark,
+.nc-d {
+  --cds-control-track: #404040;
+  --cds-input-fill: #111;
+  --cds-input-ink: #f5f5f5;
+  --cds-input-edge: #404040;
+  --cds-search-fill: rgb(38 38 38 / 60%);
+  --cds-search-edge: rgb(64 64 64 / 60%);
+  --cds-outline-ink: #d4d4d4;
+  --cds-outline-edge: rgb(64 64 64 / 80%);
+  --cds-outline-hover: rgb(38 38 38 / 60%);
+  --cds-fill-secondary-hover: rgb(255 255 255 / 15%);
+  --cds-secondary-ink: #e5e5e5;
+  --cds-ghost-ink: #d4d4d4;
+  --cds-fill-ghost-hover: rgb(255 255 255 / 5%);
+  --cds-control-thumb-shadow: 0 2px 4px rgb(0 0 0 / 40%), 0 6px 16px rgb(0 0 0 / 40%);
+  --cds-control-field-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 2px 8px rgb(0 0 0 / 40%);
+  --cds-control-focus:
+    inset 0 0 0 1px var(--cds-surface-1), 0 0 0 1.5px var(--cds-clay),
+    0 0 8px 2px rgb(217 119 87 / 35%);
+  --cds-segmented-track: rgb(255 255 255 / 8%);
+  --cds-segmented-thumb: #2c2c2a;
+  --cds-segmented-ink: #fff;
+  --cds-segmented-hover: #d4d4d4;
+}
+
+:root[data-plugin-app-theme],
+.plugin-security-chrome {
+  --cds-control-fill: var(--primary);
+  --cds-control-ink: var(--primary-foreground);
+  --cds-control-hover: color-mix(in srgb, var(--primary) 95%, var(--foreground));
+  --cds-control-track: color-mix(in srgb, var(--muted-foreground) 40%, transparent);
+  --cds-control-focus: 0 0 0 2px var(--ring);
+  --cds-input-fill: var(--field);
+  --cds-input-ink: var(--foreground);
+  --cds-input-edge: var(--input);
+  --cds-search-fill: var(--field);
+  --cds-search-edge: var(--input);
+  --cds-outline-ink: var(--foreground);
+  --cds-outline-edge: var(--input);
+  --cds-outline-hover: var(--accent);
+  --cds-danger: var(--destructive);
+  --cds-danger-hover: color-mix(in srgb, var(--destructive) 95%, var(--foreground));
+  --cds-danger-ink: var(--destructive-foreground);
+  --cds-fill-secondary: var(--secondary);
+  --cds-fill-secondary-hover: var(--accent);
+  --cds-secondary-ink: var(--secondary-foreground);
+  --cds-ghost-ink: var(--foreground);
+  --cds-fill-ghost-hover: var(--accent);
+  --cds-segmented-track: var(--muted);
+  --cds-segmented-thumb: var(--card);
+  --cds-segmented-ink: var(--card-foreground);
+  --cds-segmented-label: var(--muted-foreground);
+  --cds-segmented-hover: var(--foreground);
+}
+
+@layer components {
+  .cds-segments[data-orientation='horizontal'][data-has-selection]::before,
+  .cds-segments[data-orientation='vertical'] > [aria-selected='true'] {
+    background: var(--cds-segmented-thumb);
+    box-shadow:
+      inset 0 0 0 0.5px var(--border),
+      0 1px 2px rgb(0 0 0 / 6%),
+      0 2px 6px -1px rgb(0 0 0 / 5%);
+  }
+
+  .cds-segments[data-orientation='horizontal'][data-has-selection]::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset-block: 1px;
+    inset-inline-start: 1px;
+    width: calc((100% - 2px) / var(--segment-count));
+    border-radius: inherit;
+    translate: calc(100% * var(--segment-index)) 0;
+  }
+
+  .cds-segments[data-orientation='horizontal'][data-has-selection]:dir(rtl)::before {
+    translate: calc(-100% * var(--segment-index)) 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cds-segments::before {
+      transition: translate 120ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .cds-button {
+      --cds-btn-spring: linear(
+        0,
+        0.2459,
+        0.6526,
+        0.9468,
+        1.0764,
+        1.0915,
+        1.0585,
+        1.0219,
+        0.9993,
+        0.9914,
+        0.9921,
+        0.9957,
+        0.9988,
+        1.0004,
+        1
+      );
+      transition:
+        scale 450ms var(--cds-btn-spring),
+        background-color 60ms ease-out,
+        box-shadow 60ms ease-out,
+        color 60ms ease-out;
+    }
+
+    .cds-button:active:not(:disabled, [aria-disabled='true']) {
+      scale: 0.975;
+      transition-duration: 60ms;
+      transition-timing-function: ease-out;
+    }
+  }
 }
 
 /* Resolve aliases at each scheme boundary, including nested fixture roots. */

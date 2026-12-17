@@ -1,4 +1,5 @@
 import { useAppStateValue } from '@/store/retained-views/app-state-view'
+import { shallow } from '@/store/shallow'
 import { useAppStateValueWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { AgentCliUpdateButton } from '@/components/agent-cli-update/AgentCliUpdateButton'
 
@@ -151,7 +152,7 @@ export function AgentLaunchSettingsCatalog({
         chatProgramInstalled(readChatProgram(statuses, agent, context, selectedDetected))
     )
     return [installed.join(' '), providers.join(' ')]
-  })
+  }, shallow)
   const chatOnly = new Set(chatOnlyKey.split(' '))
   const chatCapable = new Set(chatCapableKey.split(' '))
   const catalog = getAgentCatalog()

@@ -5,10 +5,10 @@ import { Loader2 } from 'lucide-react'
 import { cn } from '@/lib/class-names'
 
 const trackClassName =
-  'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent p-0.5 transition-colors data-[state=checked]:bg-foreground data-[state=unchecked]:bg-muted-foreground/40'
+  'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 ease-in-out motion-reduce:transition-none data-[state=checked]:bg-control-fill data-[state=unchecked]:bg-control-track'
 const thumbClassName =
-  'pointer-events-none block size-3.5 translate-x-0 rounded-full bg-background shadow-xs motion-safe:transition-transform motion-safe:ease-swift data-[state=checked]:translate-x-4'
-const compactTrackClassName = 'h-3.5 w-6 border-0 p-0.5'
+  'pointer-events-none block size-5 translate-x-0 rounded-full bg-white shadow-control-thumb transition-transform duration-200 ease-in-out motion-reduce:transition-none data-[state=checked]:translate-x-5'
+const compactTrackClassName = 'h-3.5 w-6'
 const compactThumbClassName = 'size-2.5 data-[state=checked]:translate-x-2.5'
 
 type SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
@@ -37,7 +37,7 @@ function Switch({
         'cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed',
         // A pending switch is unavailable but stays at full strength; its spinner says why.
         !pending && 'aria-disabled:opacity-50',
-        pending === 'turning-on' && 'data-[state=checked]:bg-foreground/45',
+        pending === 'turning-on' && 'data-[state=checked]:bg-control-fill/45',
         className
       )}
       aria-busy={pending ? true : undefined}
@@ -56,7 +56,7 @@ function Switch({
           <Loader2
             aria-hidden="true"
             className={cn(
-              'animate-spin text-muted-foreground motion-reduce:animate-none',
+              'animate-spin text-control-spinner motion-reduce:animate-none',
               size === 'compact' ? 'size-2' : 'size-2.5'
             )}
           />
