@@ -260,7 +260,8 @@ function TerminalLimitField({ scope }: { scope: SettingsHostScope }): React.JSX.
                   setFailed(false)
                 }
               }}
-              className="number-input-clean w-24 tabular-nums"
+              variant="numeric"
+              className="w-24"
             />
             <span className="text-xs text-muted-foreground">
               {t('settings.terminal.limit.unit', 'terminals')}

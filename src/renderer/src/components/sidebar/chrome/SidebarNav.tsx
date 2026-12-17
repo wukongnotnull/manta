@@ -1,4 +1,5 @@
 import React from 'react'
+import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import { Blocks, BookOpen, CalendarClock, Files, Plus, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppStore } from '@/store/index'
@@ -161,7 +162,7 @@ const SidebarNav = React.memo(function SidebarNav({
                 'Search sessions and projects…'
               )
         }
-        className="group flex w-full items-center gap-2 rounded-lg bg-worktree-sidebar-foreground/5 px-2.5 py-1.5 text-left text-[13px] font-medium tracking-tight text-worktree-sidebar-foreground/65 transition-colors hover:bg-worktree-sidebar-foreground/8"
+        className="group flex w-full items-center gap-2 rounded-lg border border-worktree-sidebar-border bg-field px-2.5 py-1.5 text-left text-footnote text-muted-foreground shadow-xs transition-colors hover:border-input hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-worktree-sidebar-ring"
       >
         <Search
           className={`size-4 shrink-0 ${SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME}`}
@@ -180,9 +181,7 @@ const SidebarNav = React.memo(function SidebarNav({
               key={combo.keys.join('-')}
               keys={combo.keys}
               doubleTap={combo.doubleTap}
-              className="inline-flex gap-0.5"
-              keyCapClassName="min-w-4 border-worktree-sidebar-border/80 bg-worktree-sidebar-foreground/8 px-1 py-px text-[9px] text-worktree-sidebar-foreground/55 shadow-none"
-              separatorClassName="text-[9px] text-worktree-sidebar-foreground/45"
+              size="compact"
             />
           ))}
         </span>
@@ -202,12 +201,7 @@ const SidebarNav = React.memo(function SidebarNav({
                   type="button"
                   onClick={openArtifactsPage}
                   aria-current={artifactsActive ? 'page' : undefined}
-                  className={cn(
-                    'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-                    artifactsActive
-                      ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-                  )}
+                  className={sidebarNavigation({ active: artifactsActive })}
                 >
                   <Files
                     className={cn(
@@ -231,12 +225,7 @@ const SidebarNav = React.memo(function SidebarNav({
                   type="button"
                   onClick={openSkillsPage}
                   aria-current={skillsActive ? 'page' : undefined}
-                  className={cn(
-                    'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-                    skillsActive
-                      ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-                  )}
+                  className={sidebarNavigation({ active: skillsActive })}
                 >
                   <BookOpen
                     className={cn(
@@ -260,12 +249,7 @@ const SidebarNav = React.memo(function SidebarNav({
                   type="button"
                   onClick={openPluginsPage}
                   aria-current={pluginsActive ? 'page' : undefined}
-                  className={cn(
-                    'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-                    pluginsActive
-                      ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-                  )}
+                  className={sidebarNavigation({ active: pluginsActive })}
                 >
                   <Blocks
                     className={cn(
@@ -289,12 +273,7 @@ const SidebarNav = React.memo(function SidebarNav({
                   type="button"
                   onClick={openAutomationsPage}
                   aria-current={automationsActive ? 'page' : undefined}
-                  className={cn(
-                    'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-                    automationsActive
-                      ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                      : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-                  )}
+                  className={sidebarNavigation({ active: automationsActive })}
                 >
                   <CalendarClock
                     className={cn(

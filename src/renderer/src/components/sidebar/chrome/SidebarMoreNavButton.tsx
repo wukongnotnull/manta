@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import {
   Blocks,
   BookOpen,
@@ -166,12 +167,7 @@ export function SidebarMoreNavButton({
           <button
             type="button"
             aria-expanded={menuOpen}
-            className={cn(
-              'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-              isHighlighted
-                ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-            )}
+            className={sidebarNavigation({ active: isHighlighted })}
           >
             <MoreHorizontal
               className={cn(

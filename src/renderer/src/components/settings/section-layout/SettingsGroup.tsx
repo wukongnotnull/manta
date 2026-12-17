@@ -55,7 +55,7 @@ export function SettingsGroup({
       data-settings-group-card=""
       className={cn(
         // Search can filter out every row; hide the empty card but keep the header and its action.
-        'overflow-hidden rounded-xl border border-border bg-card shadow-xs has-[>[data-settings-group-body]:empty]:hidden',
+        'overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs has-[>[data-settings-group-body]:empty]:hidden',
         SETTINGS_GROUP_INSET_CLASS,
         bodyClassName
       )}
@@ -104,7 +104,10 @@ export function SettingsGroupHeader({
           {title}
         </h3>
         {description ? (
-          <p data-settings-group-description="" className="text-xs text-muted-foreground">
+          <p
+            data-settings-group-description=""
+            className="text-settings-detail text-muted-foreground"
+          >
             {description}
           </p>
         ) : null}

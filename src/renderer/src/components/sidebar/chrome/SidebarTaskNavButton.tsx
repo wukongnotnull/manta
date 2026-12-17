@@ -1,4 +1,5 @@
 import React from 'react'
+import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import { EyeOff, Github, Gitlab, List } from 'lucide-react'
 import { JiraIcon } from '@/components/icons/JiraIcon'
 import { LinearIcon } from '@/components/icons/LinearIcon'
@@ -160,12 +161,10 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
             onFocus={handlePrefetch}
             aria-current={tasksActive ? 'page' : undefined}
             data-contextual-tour-target="sidebar-tasks"
-            className={cn(
-              'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-              tasksActive
-                ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                : 'text-worktree-sidebar-foreground/60 group-hover:bg-worktree-sidebar-foreground/8'
-            )}
+            className={sidebarNavigation({
+              active: tasksActive,
+              className: !tasksActive && 'group-hover:bg-worktree-sidebar-accent'
+            })}
           >
             <List
               className={cn('size-4 shrink-0', !tasksActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}

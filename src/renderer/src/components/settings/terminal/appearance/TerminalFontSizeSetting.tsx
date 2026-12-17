@@ -97,7 +97,8 @@ export function TerminalFontSizeSetting({
                   commitDraft()
                 }
               }}
-              className="number-input-clean w-14 text-center tabular-nums"
+              variant="numeric"
+              className="w-14 text-center"
             />
             <Button
               variant="outline"

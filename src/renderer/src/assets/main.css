@@ -110,6 +110,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-brand-clay: var(--cds-clay);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-hover: color-mix(in srgb, var(--secondary-foreground) 5%, var(--secondary));
@@ -157,6 +158,10 @@
   --color-shell-frame: var(--shell-frame);
   --color-worktree-sidebar-foreground: var(--worktree-sidebar-foreground);
   --color-worktree-sidebar-accent: var(--worktree-sidebar-accent);
+  --color-worktree-sidebar-selected: var(
+    --worktree-sidebar-active,
+    color-mix(in srgb, var(--worktree-sidebar-foreground) var(--sidebar-selection-mix), transparent)
+  );
   --color-worktree-sidebar-accent-foreground: var(--worktree-sidebar-accent-foreground);
   --color-worktree-sidebar-border: var(--worktree-sidebar-border);
   /* Section dividers must read at a glance as a 1px line, so they mix foreground into
@@ -294,6 +299,7 @@
 :root {
   --cds-clay: #d97757;
   --cds-surface-0: #f9f9f7;
+  --sidebar-selection-mix: 8%;
   --cds-surface-1: #fcfcfb;
   --cds-surface-2: #ffffff;
   --cds-surface-3: #ffffff;
@@ -310,6 +316,7 @@
 
 .dark {
   --cds-surface-0: #0b0b0b;
+  --sidebar-selection-mix: 10%;
   --cds-surface-1: #151515;
   --cds-surface-2: #1a1a19;
   --cds-surface-3: #20201f;
@@ -393,8 +400,7 @@
   /* The app-rail shell: header row, rail, list, right sidebar, gutter and status bar share the sidebar color;
      the workspace panel floats on it as a rounded card. */
   --shell-frame: var(--worktree-sidebar);
-  /* Matches the pane card radius so a pane in a card corner follows the same arc. */
-  --shell-card-radius: var(--radius-md);
+  --shell-card-radius: var(--radius-xl);
   --shell-card-inset: 6px;
   --app-font-family:
     system-ui, 'Segoe UI', Roboto, Helvetica, Arial, 'PingFang SC', 'PingFang TC', 'Hiragino Sans',
@@ -697,6 +703,9 @@
   /* Native scrollbars and form controls follow the scheme instead of Chromium's light default. */
   color-scheme: light;
   --chat-sheet-mix: 0%;
+  --chat-composer-shadow: 0 4px 20px rgb(0 0 0 / 0.035);
+  --chat-composer-hover-shadow: 0 4px 24px rgb(0 0 0 / 0.06);
+  --chat-composer-focus-shadow: 0 4px 24px rgb(0 0 0 / 0.08);
   --destructive: #e40014;
   --destructive-foreground: #fff;
   --status-success: #147638;
@@ -737,6 +746,9 @@
 
 .dark,
 .native-chat-appearance[data-native-chat-scheme='dark'] {
+  --chat-composer-shadow: 0 4px 20px rgb(0 0 0 / 0.2);
+  --chat-composer-hover-shadow: 0 4px 24px rgb(0 0 0 / 0.24);
+  --chat-composer-focus-shadow: 0 4px 24px rgb(0 0 0 / 0.32);
   color-scheme: dark;
   --chat-sheet-mix: 3%;
   --destructive: #ff6568;
@@ -2771,8 +2783,8 @@ html.native-shell .app-layout {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
-  transition: background 150ms;
+  border-radius: var(--radius-md);
+  transition: background-color 150ms var(--ease-swift);
 }
 
 .sidebar-toggle:hover {
@@ -2841,8 +2853,14 @@ html.native-shell .app-layout {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
-  transition: background 150ms;
+  border-radius: var(--radius-md);
+  transition: background-color 150ms var(--ease-swift);
+}
+
+.sidebar-toggle:focus-visible,
+.titlebar-icon-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
 }
 
 .titlebar-icon-button:hover {
@@ -3117,13 +3135,9 @@ html.native-shell .app-layout {
   transition: width 200ms ease;
 }
 
-/* Light sidebar-accent/40 disappears on the panel; lift nested hover without overpowering workspace cards. */
-.worktree-sidebar-card-hover:hover {
-  background: color-mix(in srgb, var(--sidebar-foreground) 4%, transparent);
-}
-
-.dark .worktree-sidebar-card-hover:hover {
-  background: color-mix(in srgb, var(--sidebar-accent) 40%, transparent);
+/* Navigation can set the active attribute before React drops the hover class. */
+.worktree-sidebar-card-hover:not([data-worktree-card-active], [data-worktree-card-selected]):hover {
+  background: var(--worktree-sidebar-accent);
 }
 
 /* Why: the Option delete button sits over the end of the title row; hide what it covers instead of reflowing every row (#54022).
@@ -3196,50 +3210,15 @@ html.native-shell .app-layout {
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--worktree-sidebar-ring) 30%, transparent);
 }
 
-/* Why: the brighter border carries the selected state; a translucent wash keeps
-   card text legible instead of lifting the surface toward the foreground color. */
+/* Match the active wash used for plugin and tinted sidebar contrast checks. */
 [data-worktree-family-segment='primary'],
 [data-worktree-card-surface][data-worktree-card-active='primary'] {
-  border-color: var(
-    --worktree-sidebar-active-border,
-    color-mix(in srgb, var(--worktree-sidebar-border) 40%, transparent)
-  );
-  background: var(
-    --worktree-sidebar-active,
-    color-mix(in srgb, var(--worktree-sidebar-foreground) 8%, transparent)
-  );
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--worktree-sidebar-foreground) 4%, transparent);
+  border-color: var(--worktree-sidebar-active-border, var(--worktree-sidebar-border));
+  @apply bg-worktree-sidebar-selected;
+  box-shadow: var(--shadow-xs);
 }
 
-.dark [data-worktree-family-segment='primary'],
-.dark [data-worktree-card-surface][data-worktree-card-active='primary'] {
-  border-color: var(
-    --worktree-sidebar-active-border,
-    color-mix(in srgb, var(--worktree-sidebar-foreground) 18%, var(--worktree-sidebar-border))
-  );
-  background: var(
-    --worktree-sidebar-active,
-    color-mix(in srgb, var(--worktree-sidebar-foreground) 10%, transparent)
-  );
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--worktree-sidebar-foreground) 3%, transparent);
-}
-
-/* Minimal (v2) card style: borderless native list selection (a theme's active border still wins).
-   Hover skips active cards: navigation sets the active attribute before React drops the hover class.
-   Must stay before the family-root rule, which ties on specificity and has to keep winning. */
-.worktree-sidebar-card-hover[data-worktree-card-v2]:not([data-worktree-card-selected]):not(
-    [data-worktree-card-active]
-  ):hover {
-  background: color-mix(in srgb, var(--worktree-sidebar-foreground) 4.5%, transparent);
-}
-
-.dark
-  .worktree-sidebar-card-hover[data-worktree-card-v2]:not([data-worktree-card-selected]):not(
-    [data-worktree-card-active]
-  ):hover {
-  background: color-mix(in srgb, var(--worktree-sidebar-foreground) 5.5%, transparent);
-}
-
+/* Keep minimal cards flat without losing the theme's active outline. */
 [data-worktree-card-surface][data-worktree-card-v2][data-worktree-card-selected]:not(
     [data-worktree-card-active]
   ) {
@@ -3249,20 +3228,6 @@ html.native-shell .app-layout {
 [data-worktree-family-segment='primary'][data-worktree-card-v2],
 [data-worktree-card-surface][data-worktree-card-v2][data-worktree-card-active='primary'] {
   border-color: var(--worktree-sidebar-active-border, transparent);
-  background: var(
-    --worktree-sidebar-active,
-    color-mix(in srgb, var(--worktree-sidebar-foreground) 7.5%, transparent)
-  );
-  box-shadow: none;
-}
-
-.dark [data-worktree-family-segment='primary'][data-worktree-card-v2],
-.dark [data-worktree-card-surface][data-worktree-card-v2][data-worktree-card-active='primary'] {
-  border-color: var(--worktree-sidebar-active-border, transparent);
-  background: var(
-    --worktree-sidebar-active,
-    color-mix(in srgb, var(--worktree-sidebar-foreground) 9%, transparent)
-  );
   box-shadow: none;
 }
 
@@ -4156,49 +4121,26 @@ html.native-shell .app-layout {
   }
 }
 
-/* CDS Composer dual-ring floating elevation + 3-layer clay focus halo. */
+/* The field owns its corners: an attached dock must meet the composer flush. */
 .native-chat-composer-card {
-  border-radius: 14px;
-  box-shadow:
-    0 4px 20px rgb(0 0 0 / 0.04),
-    0 1px 2px rgb(0 0 0 / 0.03);
-  transition:
-    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--chat-composer-shadow);
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      box-shadow 150ms var(--ease-swift),
+      border-color 150ms var(--ease-swift);
+  }
 }
 
 .native-chat-composer-card:hover {
-  box-shadow:
-    0 4px 24px rgb(0 0 0 / 0.07),
-    0 1px 3px rgb(0 0 0 / 0.04);
+  border-color: var(--input);
+  box-shadow: var(--chat-composer-hover-shadow);
 }
 
 .native-chat-composer-card:focus-within {
   border-color: var(--ring);
   box-shadow:
-    0 4px 24px rgb(0 0 0 / 0.06),
-    0 0 0 1px var(--ring),
-    0 0 8px 1px color-mix(in srgb, var(--ring) 22%, transparent);
-}
-
-.dark .native-chat-composer-card {
-  box-shadow:
-    0 4px 20px rgb(0 0 0 / 0.36),
-    inset 0 1px 0 rgb(255 255 255 / 0.07);
-}
-
-.dark .native-chat-composer-card:hover {
-  box-shadow:
-    0 4px 24px rgb(0 0 0 / 0.48),
-    inset 0 1px 0 rgb(255 255 255 / 0.11);
-}
-
-.dark .native-chat-composer-card:focus-within {
-  border-color: var(--ring);
-  box-shadow:
-    0 4px 24px rgb(0 0 0 / 0.48),
-    0 0 0 1px var(--ring),
-    0 0 10px 1px color-mix(in srgb, var(--ring) 28%, transparent);
+    var(--chat-composer-focus-shadow),
+    0 0 0 1px var(--ring);
 }
 
 /* Text handed to a chat composer for the user to finish, or a bot's Up next its row's count points to: one bright ring and halo that hold for 1s, then fade into its own shadow.
@@ -4378,8 +4320,10 @@ html.native-shell .app-layout {
   }
 }
 
-.settings-view-shell {
-  animation: settings-shell-enter 180ms ease-out;
+@media (prefers-reduced-motion: no-preference) {
+  .settings-view-shell {
+    animation: settings-shell-enter 180ms var(--ease-swift);
+  }
 }
 
 /* A capped list flush with its card's rounded corner keeps the square thumb out of the curve,
@@ -4431,14 +4375,6 @@ html.native-shell .app-layout {
 .settings-view-shell > :not(aside) [data-settings-row]:not(:has([data-settings-row])) {
   padding-block: 9px;
   min-height: 44px;
-}
-
-.settings-view-shell > :not(aside) [data-settings-group-heading] {
-  font-size: var(--text-settings-heading);
-}
-
-.settings-view-shell > :not(aside) [data-settings-group-description] {
-  font-size: var(--text-settings-detail);
 }
 
 .collapsible-height-content {

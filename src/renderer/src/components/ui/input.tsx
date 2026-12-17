@@ -13,11 +13,12 @@ const inputVariants = cva('', {
       identity:
         'h-8 border-0 bg-transparent px-0 text-xl font-semibold shadow-none md:text-xl dark:bg-transparent',
       code: 'font-mono text-xs md:text-xs',
+      numeric: 'number-input-clean tabular-nums',
       // A large centered name with an underline, for a dialog whose first job is naming something.
       heading:
         'h-auto rounded-none border-0 border-b bg-transparent px-9 pt-1 pb-2 text-center text-2xl font-semibold shadow-none placeholder:font-medium hover:border-ring focus-visible:border-foreground focus-visible:ring-0 md:text-2xl dark:bg-transparent',
       // Framed search field inside the Settings sidebar.
-      sidebarSearch: 'bg-background/60 text-footnote not-focus:text-ellipsis md:text-footnote'
+      sidebarSearch: 'bg-field not-focus:text-ellipsis md:text-footnote'
     },
     surface: {
       default: '',

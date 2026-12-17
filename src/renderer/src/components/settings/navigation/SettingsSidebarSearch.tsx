@@ -14,6 +14,7 @@ import { cn } from '@/lib/class-names'
 import { RepoIconGlyph } from '../../repo/repo-icon'
 import { Button } from '../../ui/button'
 import { Input } from '../../ui/input'
+import { sidebarNavigation } from '../../ui/sidebar-navigation'
 import { useTranslate } from '@/i18n/use-translate'
 import { HighlightedText } from '../../worktree-jump/rows/worktree-jump-palette-row-content'
 import {
@@ -177,12 +178,11 @@ export function SettingsSearchResultsList({
                 // Keep focus in the search field so arrows keep moving through results.
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => onSelect(result)}
-                className={cn(
-                  'flex w-full items-start gap-2 rounded-md px-3 py-1.5 text-left outline-none transition-colors',
-                  isSelected
-                    ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground inset-ring inset-ring-worktree-sidebar-foreground/20 dark:inset-ring-worktree-sidebar-foreground/15'
-                    : 'text-worktree-sidebar-foreground/85 hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground'
-                )}
+                className={sidebarNavigation({
+                  layout: 'result',
+                  active: isSelected,
+                  className: isSelected && 'inset-ring inset-ring-worktree-sidebar-ring'
+                })}
               >
                 {repoSection ? (
                   <RepoIconGlyph
@@ -195,7 +195,7 @@ export function SettingsSearchResultsList({
                   <Icon className={cn('mt-0.5 size-4 shrink-0', !isSelected && 'opacity-80')} />
                 )}
                 <span className="min-w-0 flex-1 wrap-anywhere">
-                  <span className="block text-[13px] leading-[18px]">
+                  <span className="block leading-snug">
                     <HighlightedText
                       text={result.entry.title}
                       matchRanges={titleMatchRanges[index]}
@@ -227,7 +227,7 @@ export function SettingsSearchResultsList({
       {searchResults.length === 0 && !pending ? (
         <div className="flex flex-col items-center gap-2 px-3 py-6 text-center text-worktree-sidebar-foreground/75">
           <SearchX className="size-4" />
-          <p role="status" className="line-clamp-3 text-[13px] wrap-anywhere">
+          <p role="status" className="line-clamp-3 text-footnote wrap-anywhere">
             {t('settings.search.noResults', 'No settings match “{{value0}}”', {
               value0: ellipsizeCodeUnits(searchQuery.trim(), 48)
             })}

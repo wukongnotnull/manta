@@ -69,7 +69,7 @@ export function SettingsRow({
           labelElement
         )}
         {description ? (
-          <p id={descriptionId} className="select-text text-xs text-muted-foreground">
+          <p id={descriptionId} className="select-text text-settings-detail text-muted-foreground">
             {description}
           </p>
         ) : null}
@@ -169,10 +169,12 @@ export function SettingsSubsectionHeader({
   return (
     <div className={cn('flex flex-wrap items-start justify-between gap-x-3 gap-y-2', className)}>
       <div className="min-w-0 grow basis-52 space-y-1 wrap-anywhere">
-        <h3 data-settings-group-heading="" className="text-sm font-semibold">
+        <h3 data-settings-group-heading="" className="text-settings-heading font-semibold">
           {title}
         </h3>
-        {description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
+        {description ? (
+          <p className="text-settings-detail text-muted-foreground">{description}</p>
+        ) : null}
       </div>
       {action ? <div className="max-w-full shrink-0">{action}</div> : null}
     </div>
@@ -231,14 +233,15 @@ export function ColorField({
             type="color"
             value={normalized}
             onChange={(e) => onChange(e.target.value)}
-            className="h-8 w-10 rounded-md border border-input bg-transparent p-1 focus-visible:outline-hidden forced-colors:focus-visible:outline-[Highlight] focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="h-8 w-10 rounded-lg border border-input bg-field p-1 focus-visible:outline-hidden forced-colors:focus-visible:outline-[Highlight] focus-visible:ring-2 focus-visible:ring-ring"
           />
           <Input
             id={fieldId}
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder={fallback}
-            className="w-32 text-xs"
+            variant="code"
+            className="w-32"
           />
         </div>
       }
@@ -340,7 +343,8 @@ export function NumberField({
                   commit()
                 }
               }}
-              className="number-input-clean w-24 tabular-nums"
+              variant="numeric"
+              className="w-24"
             />
           </SettingsDisabledControlTooltip>
           {suffix ? <span className="shrink-0 text-xs text-muted-foreground">{suffix}</span> : null}

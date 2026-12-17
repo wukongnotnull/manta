@@ -149,7 +149,8 @@ export function GeneralEditorSettingsSection({
                   commitAutoSaveDelay()
                 }
               }}
-              className="number-input-clean w-28 text-right tabular-nums"
+              variant="numeric"
+              className="w-28 text-right"
             />
             <span className="text-xs text-muted-foreground">
               {t('auto.components.settings.GeneralEditorSettingsSection.a5db1d3975', 'ms')}

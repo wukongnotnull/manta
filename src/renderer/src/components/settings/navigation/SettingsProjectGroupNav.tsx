@@ -200,7 +200,7 @@ function SettingsProjectGroupRow({
     return (
       <div
         style={{ paddingInlineStart }}
-        className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-[13px] font-semibold text-worktree-sidebar-foreground"
+        className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-footnote font-semibold text-worktree-sidebar-foreground"
         title={groupTitle}
       >
         {headerContent}

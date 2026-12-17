@@ -263,16 +263,14 @@ export function NativeChatComposerField({
             ref={card}
             data-native-chat-dock-pinned={launch ? undefined : ''}
             className={cn(
-              // Use a constant container border so focus changes cannot flash it.
-              'group/composer border p-1.5 shadow-xs',
+              'group/composer border p-1.5',
               // Inside the queue card, no rounder than the card around it.
               editSession ? 'rounded-lg' : 'rounded-xl',
               // A joined card above makes the two one shape.
               joinedCard !== null && 'rounded-t-none',
-              !launch && 'native-chat-composer-card',
               launch
-                ? 'border-foreground/10 bg-background dark:bg-foreground/[0.04]'
-                : 'border-chat-composer-border bg-chat-composer-surface',
+                ? 'border-input bg-field shadow-xs focus-within:border-ring focus-within:ring-1 focus-within:ring-ring'
+                : 'native-chat-composer-card border-chat-composer-border bg-chat-composer-surface',
               // Contain caret-blink repaint to the composer; keep 4px slack around overhanging attachment buttons, while menus use portals.
               '[contain:paint]',
               glowing && 'native-chat-composer-glow'
