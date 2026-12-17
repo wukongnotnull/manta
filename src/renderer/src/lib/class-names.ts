@@ -5,6 +5,9 @@ import { extendTailwindMerge } from 'tailwind-merge'
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
+      shadow: ['control-field', 'control-focus', 'control-thumb'],
+      ease: ['swift'],
+      radius: ['checkbox'],
       text: [
         '2xs',
         '3xs',

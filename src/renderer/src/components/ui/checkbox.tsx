@@ -21,7 +21,7 @@ function Checkbox({
       data-size={size}
       checked={checked}
       className={cn(
-        'peer size-4 shrink-0 rounded-sm data-[size=sm]:size-3 data-[size=sm]:rounded-xs border border-input bg-field shadow-xs outline-none transition-shadow focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground dark:data-[state=unchecked]:border-muted-foreground/60',
+        'peer size-3.5 shrink-0 rounded-checkbox data-[size=sm]:size-3 data-[size=sm]:rounded-xs border border-control-fill bg-control-fill text-control-ink outline-none transition-colors duration-[60ms] motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-control-fill/40 disabled:cursor-not-allowed disabled:opacity-50 data-[state=unchecked]:border-control-track data-[state=unchecked]:bg-field',
         className
       )}
       {...props}
@@ -31,9 +31,9 @@ function Checkbox({
         className="flex items-center justify-center text-current"
       >
         {checked === 'indeterminate' ? (
-          <MinusIcon className={size === 'sm' ? 'size-2.5' : 'size-3.5'} />
+          <MinusIcon className={size === 'sm' ? 'size-2.5' : 'size-3'} />
         ) : (
-          <CheckIcon className={size === 'sm' ? 'size-2.5' : 'size-3.5'} />
+          <CheckIcon className={size === 'sm' ? 'size-2.5' : 'size-3'} />
         )}
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>

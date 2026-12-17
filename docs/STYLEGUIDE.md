@@ -22,7 +22,7 @@ The shell frames the work. Separate the sidebar, document and controls with warm
 | Popover   | `bg-popover text-popover-foreground` | Opaque menus above arbitrary content                                      |
 | Dialog    | `bg-dialog-surface text-foreground`  | Blocking decisions and sheets above a scrim                               |
 
-Use `text-muted-foreground` for readable secondary copy, not opacity on a container. Normal text needs 4.5:1 against the actual painted surface. In particular, white text on raw Clay (`#d97757`) fails this target. Manta pairs a deeper clay with white in light mode and Clay with dark ink in dark mode. Use `bg-primary text-primary-foreground` together. Never force white on a custom primary.
+Use `text-muted-foreground` for readable secondary copy, not opacity on a container. Normal text needs 4.5:1 against the actual painted surface. The built-in CDS primary button reproduces white on Clay (`#d97757`, 3.12:1), a known exception that does not meet this target. Do not extend that exception to other text. Keep `bg-primary text-primary-foreground` paired on app surfaces and use the custom theme's own pair on themed controls.
 
 Idle rows are transparent. Use `bg-accent` for hover, `bg-selected` for a menu cursor or pressed control, and `data-current` for persistent navigation. Keep the jump palette's inset keyboard highlight. Use `border-border` for a hairline and `ring-ring` for focus. Use `destructive` for irreversible actions, not Cancel. Git and diff colors stay confined to source control. See [color roles](./styleguide/color.md).
 
@@ -67,6 +67,8 @@ Canonical token definitions live in `main.css` (app canvas, pills, and layout sp
 - Use `shadow-notice` with the notice surface and border for notifications over arbitrary editor or terminal content. Never use elevation to signal keyboard focus.
 
 ## Components
+
+Use the [control reference matrix](./styleguide/components.md#control-reference) for the reference-specific dimensions, colors and motion that override general guidance.
 
 Keep Radix, cmdk and IME wrappers responsible for behavior. Preserve public variants, refs, slots, portal targets and keyboard semantics. Merge overrides last with `cn()`. Follow the [primitive guide](./styleguide/components.md) for component choice, icons, shortcut labels and form anatomy.
 

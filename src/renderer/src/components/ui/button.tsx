@@ -4,10 +4,9 @@ import * as Slot from 'radix-ui/slot'
 
 import { cn } from '@/lib/class-names'
 
-const primaryButtonClasses =
-  'bg-primary text-primary-foreground shadow-2xs hover:brightness-95 focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+const primaryButtonClasses = 'bg-control-fill text-control-ink shadow-2xs hover:bg-control-hover'
 const secondaryButtonClasses =
-  'bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary-hover'
+  'bg-control-secondary text-control-secondary-ink font-normal shadow-xs hover:bg-control-secondary-hover'
 
 const outlineButtonClasses =
   'border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground'
@@ -26,7 +25,7 @@ const insetFocusRingClasses =
   'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg cursor-pointer text-sm font-medium whitespace-nowrap transition-[color,background-color,opacity,transform] duration-150 ease-swift motion-safe:active:scale-[0.98] motion-reduce:transition-none outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "cds-button inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg cursor-pointer text-sm font-medium whitespace-nowrap select-none motion-reduce:transition-none outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-35 aria-disabled:opacity-35 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -34,8 +33,9 @@ const buttonVariants = cva(
         'composer-primary': `${primaryButtonClasses} ${composerDisabledButtonClasses}`,
         'composer-secondary': `${secondaryButtonClasses} ${composerDisabledButtonClasses}`,
         destructive:
-          'bg-destructive text-destructive-foreground shadow-2xs hover:brightness-95 focus-visible:ring-destructive focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-        outline: outlineButtonClasses,
+          'bg-control-danger text-control-danger-ink shadow-2xs hover:bg-control-danger-hover',
+        outline:
+          'bg-transparent font-normal text-control-outline inset-ring inset-ring-control-outline-edge hover:bg-control-outline-hover',
         'orchestration-tab': `${outlineButtonClasses} border-(--crew-border) bg-(--crew-surface) text-card-foreground shadow-floating dark:border-(--crew-border) dark:bg-(--crew-surface) dark:hover:bg-accent dark:hover:text-accent-foreground`,
         // An outline that must read as a control on a card: its border reaches 3:1 in both themes.
         'outline-strong': `${outlineButtonClasses} border-muted-foreground/75 hover:border-muted-foreground dark:border-muted-foreground/60 dark:hover:border-muted-foreground`,
@@ -50,7 +50,7 @@ const buttonVariants = cva(
         'theme-accent':
           'bg-theme-accent-fill text-theme-accent-foreground hover:bg-theme-accent-fill-hover',
         'notice-primary': 'bg-popover-foreground text-popover transition-none hover:underline',
-        ghost: 'hover:bg-accent hover:text-accent-foreground',
+        ghost: 'bg-transparent font-normal text-control-ghost hover:bg-control-ghost-hover',
         // A quiet secondary action under a title, such as a toast's "Show list": muted until hovered.
         'ghost-muted': mutedGhostButtonClasses,
         // `ghost-muted` at the edge of a clipped pane, where an outset focus ring would lose a side.
@@ -143,6 +143,7 @@ const buttonVariants = cva(
       },
       size: {
         default: 'h-8 px-2',
+        xxs: 'h-5 gap-1 rounded-sm px-1.5 text-2xs',
         xs: "h-6 gap-1 rounded-md px-1.5 text-control-xs [&_svg:not([class*='size-'])]:size-3",
         // `xs` at 11px with tighter horizontal padding for equal-width paired buttons in narrow sidebars.
         'xs-tight': "h-6 gap-1 rounded-md px-1 text-2xs [&_svg:not([class*='size-'])]:size-3",

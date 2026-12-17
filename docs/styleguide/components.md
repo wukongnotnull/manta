@@ -11,6 +11,20 @@ The shadcn-style wrappers in `src/renderer/src/components/ui/` follow a consiste
 - Use `class-variance-authority` (CVA) for variants when there are multiple.
 - Most wrap a Radix UI primitive. Exceptions are `command` (wraps `cmdk`), `sonner` (wraps `sonner`), and the visual-only wrappers (`badge`, `button-group`, `card`, `input`), which apply tokens and Tailwind utilities directly. Never reimplement headless behavior; extend the existing wrapper.
 
+## Control reference
+
+Pinned to [open-claude-ui c89e1b38](https://github.com/Caho1/open-claude-ui/tree/c89e1b38). Prefer standalone components over demos when they disagree. Inspect `ui/controls:reference` in both themes.
+
+| Control          | Source and scope                                                                                                                                                                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Switch           | [Storybook](https://github.com/Caho1/open-claude-ui/blob/c89e1b38/docs/claude-components-storybook.html#L2226-L2237): 44 x 24, 2px inset, 20px white thumb and travel, Clay on, neutral 300/700 off, 200ms ease-in-out. Compact and pending are local extensions.  |
+| Checkbox         | Storybook lines 3168-3181: 14px, Clay, 40% focus ring. Use `cds-theme.css`'s explicit 5px checkbox radius and 60ms feedback. The indeterminate mark is local.                                                                                                      |
+| Button           | `code-examples/CdsButton.tsx` and `cds-theme.css`: 20/24/28/32/40px, 60ms press at 0.975 scale, 450ms spring return. Map Manta `default` to CDS primary, not the reference's implicit secondary. `shadow-field` has no exported value; secondary uses `shadow-xs`. |
+| Input            | Storybook lines 1361-1370 and 1473-1481: 36px default, 32px search, 8px corners, 12px desktop text. Use the demo focus glow instead of its inline resting shadow on focus. Preserve embedded and mobile sizes.                                                     |
+| Tabs             | `code-examples/SegmentedControl.tsx`: horizontal pill 32/28px with a 1px inset, equal segments and 120ms snap. The separate 36px Storybook demo is not the source. Keep Manta line and vertical layouts.                                                           |
+| Radio and Slider | No standalone radio or continuous range example. Use the CDS selection fill, track, thumb and fast feedback. Keep Manta's 16px radio and thumb and 6px range track.                                                                                                |
+| Select           | No generic select example. Compose the input paint with `ModelSelectorEffort.tsx` menu spacing (8px inset, 8px item corners, 10px label inset, 12px text) and 150ms opening. Keep Radix sizing, focus and portal behavior.                                         |
+
 ## Buttons (`button.tsx`)
 
 Variants in priority order:

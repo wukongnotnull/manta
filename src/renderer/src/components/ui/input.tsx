@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '@/lib/class-names'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
-import { FIELD_SURFACE_CLASS } from './field-surface'
+import { CONTROL_FIELD_CLASS, CONTROL_FOCUS_CLASS, FIELD_SURFACE_CLASS } from './field-surface'
 
 const inputVariants = cva('', {
   variants: {
@@ -18,7 +18,8 @@ const inputVariants = cva('', {
       heading:
         'h-auto rounded-none border-0 border-b bg-transparent px-9 pt-1 pb-2 text-center text-2xl font-semibold shadow-none placeholder:font-medium hover:border-ring focus-visible:border-foreground focus-visible:ring-0 md:text-2xl dark:bg-transparent',
       // Framed search field inside the Settings sidebar.
-      sidebarSearch: 'bg-field not-focus:text-ellipsis md:text-footnote'
+      sidebarSearch:
+        'h-8 bg-control-search border-control-search-edge shadow-none not-focus:text-ellipsis md:text-xs'
     },
     surface: {
       default: '',
@@ -62,6 +63,20 @@ const inputVariants = cva('', {
       quiet: 'focus-visible:border-border focus-visible:ring-0'
     }
   },
+  compoundVariants: [
+    {
+      variant: 'default',
+      surface: 'default',
+      density: 'default',
+      className: `${CONTROL_FIELD_CLASS} h-9 placeholder:text-control-placeholder md:text-xs`
+    },
+    {
+      variant: 'default',
+      surface: 'default',
+      focusFeedback: 'default',
+      className: CONTROL_FOCUS_CLASS
+    }
+  ],
   defaultVariants: {
     variant: 'default',
     surface: 'default',

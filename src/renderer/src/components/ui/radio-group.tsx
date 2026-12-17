@@ -23,7 +23,8 @@ const radioGroupItemVariants = cva(
   {
     variants: {
       variant: {
-        default: 'size-4 rounded-full border border-input text-primary',
+        default:
+          'size-4 rounded-full border border-control-track bg-field text-control-fill transition-colors duration-[60ms] motion-reduce:transition-none data-[state=checked]:border-control-fill focus-visible:ring-control-fill/40',
         card: 'size-auto overflow-hidden rounded-xl border border-border p-3 text-left text-foreground transition-colors hover:bg-accent/60 data-[state=checked]:border-foreground/60 data-[state=checked]:bg-accent',
         // Preview tile above a caption; children read the checked state via group-data-[state=checked].
         media:
