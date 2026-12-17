@@ -51,3 +51,7 @@ Every change must consider these areas:
 ## Git / GitHub
 
 If changing code around `git`, `gh`, source-control, or review behavior read [`docs/agents-md-refs/git-workflow.md`](./docs/agents-md-refs/git-workflow.md).
+
+## Upstream sync
+
+Merging `stablyai/orca` into manta: read [`docs/agents-md-refs/upstream-sync.md`](./docs/agents-md-refs/upstream-sync.md) — fork divergences (brand copy, sidebar model, universal packaging), gate conventions, and the release flow.
