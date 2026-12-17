@@ -39,9 +39,16 @@ function ToggleGroup({
     spacing?: number
     density?: 'default' | 'compact'
   }) {
+  // Multi-select filters need independent chips rather than a single moving selection.
+  const singleTrack = props.type === 'single' && variant === 'segmented'
   const contextValue = React.useMemo(
-    () => ({ variant, size, spacing, density }),
-    [variant, size, spacing, density]
+    () => ({
+      variant: singleTrack ? ('segmented-pill' as const) : variant,
+      size,
+      spacing,
+      density
+    }),
+    [variant, size, spacing, density, singleTrack]
   )
 
   return (
@@ -52,9 +59,14 @@ function ToggleGroup({
       data-spacing={spacing}
       style={{ '--gap': spacing } as React.CSSProperties}
       className={cn(
-        'group/toggle-group flex w-fit items-center gap-[--spacing(var(--gap))] rounded-md data-[spacing=default]:data-[variant=outline]:shadow-xs',
-        variant === 'segmented-card' && 'grid w-full grid-cols-2 rounded-md bg-muted p-0.5',
-        variant === 'segmented-pill' && 'shrink-0 bg-foreground/7 p-0.5',
+        'group/toggle-group flex w-fit items-center gap-[--spacing(var(--gap))] data-[spacing=default]:data-[variant=outline]:shadow-xs',
+        variant === 'segmented-card'
+          ? 'cds-choice-track grid w-full grid-cols-2'
+          : variant === 'segmented-pill'
+            ? 'cds-choice-track shrink-0'
+            : singleTrack
+              ? 'cds-choice-track max-w-full'
+              : 'rounded-md',
         // A rail page's view row: flush tabs sharing the toolbar's bottom hairline.
         variant === 'underline' && 'h-full shrink-0 items-stretch gap-4.5 rounded-none',
         className
@@ -75,6 +87,7 @@ function ToggleGroupItem({
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Item> & ToggleGroupVariantProps) {
   const context = React.useContext(ToggleGroupContext)
   const selectedVariant = context.variant || variant
+  const segmented = selectedVariant === 'segmented-card' || selectedVariant === 'segmented-pill'
 
   return (
     <ToggleGroupPrimitive.Item
@@ -83,24 +96,18 @@ function ToggleGroupItem({
       data-size={context.size || size}
       data-spacing={context.spacing}
       className={cn(
-        toggleVariants({
-          variant:
-            selectedVariant === 'segmented-card' ||
-            selectedVariant === 'segmented-pill' ||
-            selectedVariant === 'underline'
-              ? 'default'
-              : selectedVariant,
-          size: context.size || size
-        }),
+        segmented
+          ? 'cds-choice inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50'
+          : toggleVariants({
+              variant: selectedVariant === 'underline' ? 'default' : selectedVariant,
+              size: context.size || size
+            }),
         'w-auto min-w-0 shrink-0 px-3 focus:z-10 focus-visible:z-10',
         context.density === 'compact' ? 'data-[size=xs]:px-1' : 'data-[size=xs]:px-2',
-        'data-[spacing=0]:rounded-none data-[spacing=0]:shadow-none data-[spacing=0]:first:rounded-l-md data-[spacing=0]:last:rounded-r-md data-[spacing=0]:data-[variant=outline]:border-l-0 data-[spacing=0]:data-[variant=outline]:first:border-l',
-        // Why foreground-derived cues: themes often paint --card and --muted the same, hiding a card-only thumb.
-        selectedVariant === 'segmented-card' &&
-          'h-7 rounded-sm border-0 bg-transparent text-muted-foreground shadow-none hover:bg-card/70 hover:text-foreground data-[state=on]:bg-card data-[state=on]:text-card-foreground data-[state=on]:shadow-xs data-[state=on]:inset-ring-1 data-[state=on]:inset-ring-foreground/12',
-        // Compact pill for a block header: 20px segments, the same foreground-derived thumb.
-        selectedVariant === 'segmented-pill' &&
-          'h-5 rounded-sm border-0 bg-transparent px-2 text-xs font-normal text-muted-foreground shadow-none hover:bg-transparent hover:text-foreground data-[state=on]:bg-card data-[state=on]:text-card-foreground data-[state=on]:inset-ring-1 data-[state=on]:inset-ring-foreground/12',
+        !segmented &&
+          'data-[spacing=0]:rounded-none data-[spacing=0]:shadow-none data-[spacing=0]:first:rounded-l-md data-[spacing=0]:last:rounded-r-md data-[spacing=0]:data-[variant=outline]:border-l-0 data-[spacing=0]:data-[variant=outline]:first:border-l',
+        selectedVariant === 'segmented-card' && 'h-7.5',
+        selectedVariant === 'segmented-pill' && 'h-5.5 px-2 data-[size=sm]:h-6.5',
         selectedVariant === 'underline' && RAIL_UNDERLINE_ITEM_CLASS,
         className
       )}

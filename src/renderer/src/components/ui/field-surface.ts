@@ -5,3 +5,5 @@ export const CONTROL_FIELD_CLASS =
   'bg-control-field border-control-edge text-control-copy shadow-control-field duration-200 ease-in-out'
 export const CONTROL_FOCUS_CLASS =
   'focus-visible:ring-0 focus-visible:shadow-control-focus focus-visible:border-control-fill'
+
+export const SELECT_FIELD_CLASS = `${FIELD_SURFACE_CLASS} ${CONTROL_FIELD_CLASS} ${CONTROL_FOCUS_CLASS} min-w-0 justify-between gap-2 text-xs font-medium`

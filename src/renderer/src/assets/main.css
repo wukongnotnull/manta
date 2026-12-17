@@ -449,6 +449,37 @@
 }
 
 @layer components {
+  .cds-choice-track {
+    position: relative;
+    isolation: isolate;
+    border-radius: 999px;
+    padding: 1px;
+    background: var(--cds-segmented-track);
+  }
+
+  .cds-choice {
+    border-radius: 999px;
+    color: var(--cds-segmented-label);
+    font-weight: 400;
+  }
+
+  .cds-choice:hover:not(
+      [aria-disabled='true'],
+      :disabled,
+      [aria-checked='true'],
+      [data-state='on']
+    ) {
+    color: var(--cds-segmented-hover);
+  }
+
+  .cds-choice:is([aria-checked='true'], [data-state='on']) {
+    color: var(--cds-segmented-ink);
+    font-weight: 500;
+    anchor-name: --selected-choice;
+  }
+
+  .cds-choice-track::after,
+  .cds-choice:is([aria-checked='true'], [data-state='on']),
   .cds-segments[data-orientation='horizontal'][data-has-selection]::before,
   .cds-segments[data-orientation='vertical'] > [aria-selected='true'] {
     background: var(--cds-segmented-thumb);
@@ -456,6 +487,31 @@
       inset 0 0 0 0.5px var(--border),
       0 1px 2px rgb(0 0 0 / 6%),
       0 2px 6px -1px rgb(0 0 0 / 5%);
+  }
+
+  /* Unlike equal-width tabs, radio labels can wrap and change width with locale. */
+  @supports (anchor-scope: --selected-choice) and (width: anchor-size(width)) {
+    .cds-choice-track {
+      anchor-scope: --selected-choice;
+    }
+
+    .cds-choice-track:has(> [aria-checked='true'], > [data-state='on'])::after {
+      content: '';
+      position: absolute;
+      position-anchor: --selected-choice;
+      pointer-events: none;
+      z-index: -1;
+      top: anchor(top);
+      left: anchor(left);
+      width: anchor-size(width);
+      height: anchor-size(height);
+      border-radius: inherit;
+    }
+
+    .cds-choice:is([aria-checked='true'], [data-state='on']) {
+      background: transparent;
+      box-shadow: none;
+    }
   }
 
   .cds-segments[data-orientation='horizontal'][data-has-selection]::before {
@@ -474,6 +530,15 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .cds-choice-track::after {
+      transition: 120ms cubic-bezier(0.32, 0.72, 0, 1);
+      transition-property: left, top, width, height;
+    }
+
+    .cds-choice {
+      transition: color 150ms;
+    }
+
     .cds-segments::before {
       transition: translate 120ms cubic-bezier(0.32, 0.72, 0, 1);
     }

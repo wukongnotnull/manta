@@ -6,6 +6,26 @@ import * as CheckboxPrimitive from 'radix-ui/checkbox'
 
 import { cn } from '@/lib/class-names'
 
+const checkboxClass =
+  'size-3.5 shrink-0 rounded-checkbox data-[size=sm]:size-3 data-[size=sm]:rounded-xs border border-control-fill bg-control-fill text-control-ink transition-[color,background-color,border-color] duration-[60ms] motion-reduce:transition-none data-[state=unchecked]:border-control-track data-[state=unchecked]:bg-field'
+
+// The picker row owns focus and activation. Never nest a second button inside it.
+function CheckboxIndicator({ checked }: { checked: boolean | 'mixed' }) {
+  return (
+    <span
+      aria-hidden="true"
+      data-state={checked ? 'checked' : 'unchecked'}
+      className={cn(checkboxClass, 'inline-flex items-center justify-center')}
+    >
+      {checked === 'mixed' ? (
+        <MinusIcon className="size-3" />
+      ) : (
+        checked && <CheckIcon className="size-3" />
+      )}
+    </span>
+  )
+}
+
 function Checkbox({
   className,
   checked,
@@ -21,7 +41,8 @@ function Checkbox({
       data-size={size}
       checked={checked}
       className={cn(
-        'peer size-3.5 shrink-0 rounded-checkbox data-[size=sm]:size-3 data-[size=sm]:rounded-xs border border-control-fill bg-control-fill text-control-ink outline-none transition-colors duration-[60ms] motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-control-fill/40 disabled:cursor-not-allowed disabled:opacity-50 data-[state=unchecked]:border-control-track data-[state=unchecked]:bg-field',
+        checkboxClass,
+        'peer outline-none focus-visible:ring-2 focus-visible:ring-control-fill/40 disabled:cursor-not-allowed disabled:opacity-50',
         className
       )}
       {...props}
@@ -40,4 +61,4 @@ function Checkbox({
   )
 }
 
-export { Checkbox }
+export { Checkbox, CheckboxIndicator }

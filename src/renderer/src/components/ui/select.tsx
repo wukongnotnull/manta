@@ -6,7 +6,7 @@ import * as SelectPrimitive from 'radix-ui/select'
 import { cva, type VariantProps } from 'class-variance-authority'
 
 import { usePortalContainer } from './portal-container-context'
-import { CONTROL_FIELD_CLASS, CONTROL_FOCUS_CLASS, FIELD_SURFACE_CLASS } from './field-surface'
+import { SELECT_FIELD_CLASS } from './field-surface'
 import { FLOATING_SURFACE_CLASS } from './menu-surface'
 import { cn } from '@/lib/class-names'
 import { handleOverlayCloseAutoFocus } from '@/lib/overlay-interaction/overlay-focus-ownership'
@@ -59,11 +59,8 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        FIELD_SURFACE_CLASS,
-        CONTROL_FIELD_CLASS,
-        CONTROL_FOCUS_CLASS,
-        "flex w-fit items-center justify-between gap-2 py-1 text-sm whitespace-nowrap data-[placeholder]:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
-        'text-xs font-medium',
+        SELECT_FIELD_CLASS,
+        "flex w-fit items-center py-1 whitespace-nowrap data-[placeholder]:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         size === 'xs' && 'h-7 gap-1 px-2 py-0',
         selectTriggerVariants({ density }),
         className
