@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import type { GitHubWorkItem } from '../../../../../../shared/github/work-items/work-item-types'
 import type { GitHubAssignableUser } from '../../../../../../shared/github/pull-requests/pull-request-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
@@ -15,7 +16,8 @@ import { gitHubSlugApiForTarget } from '@/runtime/repository-github/github-slug-
 import { githubProjectHost } from '../../../../../../shared/github/projects/project-identity'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
-import { LoaderCircle, ChevronDown, Check } from 'lucide-react'
+import { LoaderCircle, ChevronDown } from 'lucide-react'
+import { CheckboxIndicator } from '@/components/ui/checkbox'
 import type { TaskPageGitHubWorkItemMutationRunner } from '../mutations/task-page-github-work-item-mutation-types'
 import { GitHubAssigneeAvatar } from './Avatars'
 import { GitHubUserAvatar } from '@/components/github/github-user-avatar'
@@ -241,28 +243,23 @@ export function GHAssigneesCell({
             const isOn = assignees.some((a) => a.login.toLowerCase() === user.login.toLowerCase())
             const pending = pendingLogin === user.login
             return (
-              <button
+              <Button
                 key={user.login}
                 type="button"
                 disabled={pendingLogin !== null}
-                className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs hover:bg-muted/50 disabled:opacity-60"
+                aria-pressed={isOn}
+                variant="picker-item"
+                size="picker-item"
                 onClick={(event) => {
                   event.stopPropagation()
                   void toggleAssignee(user)
                 }}
               >
-                <span
-                  className={cn(
-                    'flex size-3.5 shrink-0 items-center justify-center rounded-sm border',
-                    isOn ? 'border-primary bg-primary text-primary-foreground' : 'border-input'
-                  )}
-                >
-                  {pending ? (
-                    <LoaderCircle className="size-3 animate-spin" />
-                  ) : isOn ? (
-                    <Check className="size-3" />
-                  ) : null}
-                </span>
+                {pending ? (
+                  <LoaderCircle className="size-3.5 animate-spin" />
+                ) : (
+                  <CheckboxIndicator checked={isOn} />
+                )}
                 <GitHubUserAvatar
                   login={user.login}
                   name={user.name}
@@ -277,7 +274,7 @@ export function GHAssigneesCell({
                     </span>
                   ) : null}
                 </span>
-              </button>
+              </Button>
             )
           })
         )}

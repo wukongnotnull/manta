@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type { ChatApproval } from '../../../../../shared/native-chat/input/native-chat-interactive-prompt'
@@ -39,15 +40,16 @@ export function NativeChatApprovalActions({
 }): React.JSX.Element {
   const t = useTranslate()
   const detailsToggle = details ? (
-    <button
+    <Button
+      variant="ghost-muted-disclosure"
+      size="xs"
       type="button"
       aria-expanded={details.open}
       onClick={() => details.setOpen(!details.open)}
-      className="inline-flex h-6 items-center gap-0.5 rounded-md px-1.5 text-xs font-medium text-chat-foreground-faint transition-colors hover:bg-chat-foreground/5 hover:text-chat-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {t('components.native-chat.notices.details', 'Details')}
       <ChevronDown className={cn('size-3.5', details.open && 'rotate-180')} aria-hidden />
-    </button>
+    </Button>
   ) : null
   if (declineWords) {
     const typed = declineWords.value.trim() !== ''
@@ -91,16 +93,9 @@ export function NativeChatApprovalActions({
         renderOption(opt, i, { primary: i === 0 && !approval.neutralOptions, ghost: url !== null })
       )}
       {approval.options.length === 0 && onOpenTerminal ? (
-        <button
-          type="button"
-          onClick={onOpenTerminal}
-          className={cn(
-            'rounded-md bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-            quiet ? 'h-6 px-2.5 text-xs font-medium' : 'px-4 py-1.5 text-sm font-semibold'
-          )}
-        >
+        <Button size={quiet ? 'xs' : 'default'} type="button" onClick={onOpenTerminal}>
           {t('components.native-chat.question.openTerminal', 'Answer in terminal')}
-        </button>
+        </Button>
       ) : null}
       {detailsToggle}
     </div>

@@ -237,7 +237,7 @@ export function NewWorkspaceComposerProjectSection({
                   projectPlaceholder ??
                   t('auto.components.NewWorkspaceComposerCard.dccd26d4e4', 'Choose project')
                 }
-                triggerClassName="h-9 w-full border-input text-sm focus:border-ring focus:ring-[3px] focus:ring-ring/50"
+                triggerClassName="w-full"
                 invalid={Boolean(projectError)}
                 describedBy={projectDescriptionId}
               />

@@ -234,14 +234,11 @@ export default function AutomationProjectCombobox({
       <PopoverTrigger asChild>
         <Button
           type="button"
-          variant="outline"
+          variant="combobox"
           role="combobox"
           aria-expanded={open}
           aria-label={placeholder}
-          className={cn(
-            'h-8 min-w-[184px] justify-between px-3 text-xs font-normal',
-            triggerClassName
-          )}
+          className={cn('min-w-[184px]', triggerClassName)}
         >
           {selectedBot ? (
             <span className="inline-flex min-w-0 items-center gap-1.5">

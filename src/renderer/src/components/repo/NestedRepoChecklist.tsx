@@ -1,4 +1,5 @@
-import { useCallback, useMemo, type Dispatch, type SetStateAction } from 'react'
+import { useMemo, type Dispatch, type SetStateAction } from 'react'
+import { Checkbox } from '@/components/ui/checkbox'
 import { GitBranch } from 'lucide-react'
 import type { NestedRepoScanResult } from '../../../../shared/project/groups/project-group-types'
 import { cn } from '@/lib/class-names'
@@ -23,23 +24,12 @@ function NestedRepoSelectAllRow({
   const allSelected = total > 0 && selectedCount === total
   const noneSelected = selectedCount === 0
   const isMixed = !allSelected && !noneSelected
-  const handleCheckboxRef = useCallback(
-    (checkbox: HTMLInputElement | null) => {
-      if (checkbox) {
-        checkbox.indeterminate = isMixed
-      }
-    },
-    [isMixed]
-  )
   return (
     <label className="flex min-w-0 cursor-pointer items-center gap-2.5 bg-muted/30 px-3 py-2 text-sm hover:bg-muted/50">
-      <input
-        ref={handleCheckboxRef}
-        type="checkbox"
-        className="size-3.5"
-        checked={allSelected}
+      <Checkbox
+        checked={isMixed ? 'indeterminate' : allSelected}
         disabled={disabled}
-        onChange={onToggle}
+        onCheckedChange={onToggle}
         aria-label={
           allSelected
             ? t('auto.components.repo.NestedRepoChecklist.929734aea5', 'Deselect all')
@@ -101,15 +91,13 @@ export function NestedRepoChecklist({
         {scan.repos.map((repo) => (
           <li key={repo.path}>
             <label className="flex min-w-0 max-w-full cursor-pointer items-center gap-2.5 overflow-hidden border-t border-border px-3 py-2 text-sm hover:bg-accent">
-              <input
-                type="checkbox"
-                className="size-3.5"
+              <Checkbox
                 checked={selectedPaths.has(repo.path)}
                 disabled={disabled}
-                onChange={(event) => {
+                onCheckedChange={(checked) => {
                   onSelectedPathsChange((previous) => {
                     const next = new Set(previous)
-                    if (event.target.checked) {
+                    if (checked === true) {
                       next.add(repo.path)
                     } else {
                       next.delete(repo.path)

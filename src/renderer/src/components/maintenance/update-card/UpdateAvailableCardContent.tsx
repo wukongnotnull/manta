@@ -80,9 +80,10 @@ export function UpdateAvailableRichContent({
         {releasesBehind !== null && releasesBehind > 1 && (
           <>
             {' '}
-            <button
+            <Button
               type="button"
-              className="text-xs text-muted-foreground/70 underline hover:text-foreground inline"
+              variant="link-underlined"
+              size="inlineInherit"
               onClick={(event) => openAppHttpLink(release.releaseNotesUrl, { event })}
             >
               {t(
@@ -90,17 +91,19 @@ export function UpdateAvailableRichContent({
                 '+{{count}} more since your last update',
                 { count: releasesBehind - 1 }
               )}
-            </button>
+            </Button>
           </>
         )}
       </p>
-      <button
+      <Button
         type="button"
-        className="text-xs text-muted-foreground underline hover:text-foreground self-start"
+        variant="link-underlined"
+        size="inlineInherit"
+        className="self-start"
         onClick={(event) => openAppHttpLink(release.releaseNotesUrl, { event })}
       >
         {t('auto.components.UpdateCard.aad383aecc', 'Release notes')}
-      </button>
+      </Button>
       {externallyManaged ? (
         <ExternallyManagedNote />
       ) : (
@@ -155,13 +158,15 @@ export function UpdateAvailableSimpleContent({
         )
       )}
       {releaseUrl && (
-        <button
+        <Button
           type="button"
-          className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground self-start"
+          variant="link-underlined"
+          size="inlineInherit"
+          className="self-start"
           onClick={(event) => openAppHttpLink(releaseUrl, { event })}
         >
           {t('auto.components.UpdateCard.44324ef542', 'Release notes')}
-        </button>
+        </Button>
       )}
       {!externallyManaged && (
         <Button

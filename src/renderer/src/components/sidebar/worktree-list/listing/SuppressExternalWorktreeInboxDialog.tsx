@@ -52,16 +52,18 @@ export default function SuppressExternalWorktreeInboxDialog({
             'auto.components.sidebar.SuppressExternalWorktreeInboxDialog.1f8a5d9e73',
             'You can turn this back on later from project settings.'
           )}
-          <button
+          <Button
             type="button"
-            className="mt-1 block font-medium text-foreground underline underline-offset-2"
+            variant="link-underlined"
+            size="inlineInherit"
+            className="mt-1"
             onClick={onOpenRecovery}
           >
             {t(
               'auto.components.sidebar.SuppressExternalWorktreeInboxDialog.8c0b2e7a41',
               'Worktree settings'
             )}
-          </button>
+          </Button>
         </div>
 
         <DialogFooter>

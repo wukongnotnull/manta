@@ -259,22 +259,24 @@ const SidebarFilter = React.memo(function SidebarFilter({
                 )}
               </span>
               <div className="flex items-center gap-1">
-                <button
+                <Button
                   type="button"
                   onClick={selectAllRepos}
-                  className="rounded-full px-2 py-0.5 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-40 disabled:hover:bg-transparent"
+                  variant="ghost-muted"
+                  size="xs"
                   disabled={allSelected}
                 >
                   {t('auto.components.sidebar.SidebarFilter.139877b384', 'Select all')}
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
                   onClick={clearRepos}
-                  className="rounded-full px-2 py-0.5 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-40 disabled:hover:bg-transparent"
+                  variant="ghost-muted"
+                  size="xs"
                   disabled={!hasRepoFilter}
                 >
                   {t('auto.components.sidebar.SidebarFilter.779b7ba05d', 'Clear')}
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -340,24 +342,21 @@ const SidebarFilter = React.memo(function SidebarFilter({
         {/* Keep Add project visible even when the project-filter section disappears at zero/one projects. */}
         <div className="flex items-center justify-between gap-1 px-1 py-1">
           {hasAnyFilter ? (
-            <button
+            <Button
               type="button"
               onClick={clearSidebarFiltersKeepingActiveRow}
-              className="rounded-[5px] px-2 py-1 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              variant="ghost-muted"
+              size="xs"
             >
               {t('auto.components.sidebar.SidebarFilter.92a23e6d07', 'Reset filters')}
-            </button>
+            </Button>
           ) : (
             <span />
           )}
-          <button
-            type="button"
-            onClick={() => addRepo()}
-            className="inline-flex items-center gap-1.5 rounded-[5px] px-2 py-1 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          >
+          <Button type="button" onClick={() => addRepo()} variant="ghost-muted" size="xs">
             <FolderPlus className="size-3.5" />
             {t('auto.components.sidebar.SidebarFilter.e3b3898218', 'Add project')}
-          </button>
+          </Button>
         </div>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -95,13 +95,9 @@ function useReservePaneTopSpace(): React.RefObject<HTMLDivElement | null> {
 export function PaneBannerLearnMore({ onClick }: { onClick: () => void }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <button
-      type="button"
-      className="text-foreground underline underline-offset-2 hover:text-foreground/80"
-      onClick={onClick}
-    >
+    <Button type="button" variant="link-underlined" size="inlineInherit" onClick={onClick}>
       {t('terminal.paneTopBanner.learnMore', 'Learn more')}
-    </button>
+    </Button>
   )
 }
 

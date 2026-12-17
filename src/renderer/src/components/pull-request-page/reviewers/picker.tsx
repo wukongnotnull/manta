@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React, { useId } from 'react'
 import { LoaderCircle, Pencil } from 'lucide-react'
 import { Input } from '@/components/ui/input'
@@ -54,18 +55,19 @@ export function ReviewerPicker({
   return (
     <Popover open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>
-        <button
+        <Button
           type="button"
           disabled={submitting || !canRequestReview}
           aria-label={t('auto.components.PullRequestPage.a04c137bb7', 'Reviewer')}
-          className="rounded p-0.5 text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-50"
+          variant="ghost"
+          size="icon-xs"
         >
           {submitting ? (
             <LoaderCircle className="size-3 animate-spin" />
           ) : (
             <Pencil className="size-3" />
           )}
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent
         className="flex max-h-[420px] w-[330px] flex-col overflow-hidden rounded-md border-border/70 p-0"

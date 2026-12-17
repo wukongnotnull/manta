@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React, { useCallback, useMemo } from 'react'
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
 import { useAppStore } from '@/store'
@@ -121,14 +122,15 @@ const SidebarRepositoryFilterSection = React.memo(function SidebarRepositoryFilt
               <span className="ml-1.5 font-medium text-foreground">· {selectedCount}</span>
             )}
           </span>
-          <button
+          <Button
             type="button"
             onClick={clearRepos}
-            className="rounded-full px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-40 disabled:hover:bg-transparent"
+            variant="ghost-muted"
+            size="xs"
             disabled={!hasRepoFilter}
           >
             {t('auto.components.sidebar.SidebarRepositoryFilterSection.d3a9c4cea1', 'Clear')}
-          </button>
+          </Button>
         </div>
 
         <SidebarProjectFilterPanel

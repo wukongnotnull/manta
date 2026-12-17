@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import type { BundledSkillPlan } from '../../../../../shared/skills/bundled/bundled-skill-plan'
 import { useCallback, useState } from 'react'
 import { OrchestrationSkillPromptDialog } from './OrchestrationSkillPromptDialog'
@@ -129,16 +130,17 @@ export function OrchestrationPane({
             // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
             actionHint={
               activeSkillRuntime.agentRuntime?.runtime === 'wsl' && !orchestrationSkillDetected ? (
-                <button
+                <Button
                   type="button"
-                  className="text-xs text-muted-foreground underline-offset-2 hover:underline"
+                  variant="link-quiet"
+                  size="inlineInherit"
                   onClick={() => setSkillPromptOpen(true)}
                 >
                   {t(
                     'auto.components.settings.OrchestrationPane.7bc082f4de',
                     'Copy install command'
                   )}
-                </button>
+                </Button>
               ) : undefined
             }
             footer={renderCoverage}

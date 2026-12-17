@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -38,9 +39,10 @@ export function JiraConnectCredentialGuide({
           )}
           components={{
             link: (
-              <button
+              <Button
                 type="button"
-                className="text-primary underline-offset-2 hover:underline"
+                variant="link-quiet"
+                size="inlineInherit"
                 onClick={() =>
                   window.api.shell.openUrl(
                     'https://id.atlassian.com/manage-profile/security/api-tokens'

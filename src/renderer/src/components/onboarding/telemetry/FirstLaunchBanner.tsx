@@ -84,13 +84,14 @@ export function FirstLaunchBanner({
             'auto.components.FirstLaunchBanner.958d2cc31b',
             'Anonymous counts of which features you use help us prioritize what to build. No file contents, prompts, terminal output, or anything that identifies you. Change anytime in Settings -> Privacy & Telemetry.'
           )}{' '}
-          <button
+          <Button
             type="button"
-            className="underline underline-offset-2 hover:text-foreground"
+            variant="link-underlined"
+            size="inlineInherit"
             onClick={(event) => openAppHttpLink(PRIVACY_URL, { event })}
           >
             {t('auto.components.FirstLaunchBanner.d1deebb050', 'Privacy policy')}
-          </button>
+          </Button>
           .
         </p>
       </div>

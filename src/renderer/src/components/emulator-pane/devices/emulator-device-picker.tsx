@@ -96,13 +96,13 @@ export function EmulatorDevicePicker({
     >
       <PopoverTrigger asChild>
         <Button
-          variant="outline"
-          size="xs"
+          variant="combobox"
+          size="sm"
           role="combobox"
           aria-expanded={open}
           aria-label={chooseLabel}
           disabled={disabled || devices.length === 0}
-          className="h-7 w-56 min-w-7 shrink justify-between"
+          className="w-56 min-w-7 shrink"
         >
           <span className="truncate">
             {selected ? `${selected.name} · ${emulatorDeviceDescription(selected)}` : chooseLabel}

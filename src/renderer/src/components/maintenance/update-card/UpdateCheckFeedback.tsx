@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { AlertCircle, Check, Loader2 } from 'lucide-react'
 import { NoticeCloseButton } from '../../ui/notice-close-button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -31,13 +32,15 @@ export function UpdateCheckFeedback({
       <div className="flex-1 min-w-0">
         <p className="text-sm truncate">{text}</p>
         {action && (
-          <button
+          <Button
             type="button"
-            className="text-xs text-muted-foreground underline hover:text-foreground mt-0.5"
+            variant="link-underlined"
+            size="inlineInherit"
+            className="mt-0.5"
             onClick={(event) => openAppHttpLink(action.url, { event })}
           >
             {action.label}
-          </button>
+          </Button>
         )}
       </div>
     </div>

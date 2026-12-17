@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React, { useMemo, useState } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -78,10 +79,11 @@ export function ProjectAssigneesCell({
             ? metadata.data.map((user) => {
                 const selected = assignees.some((assignee) => assignee.login === user.login)
                 return (
-                  <button
+                  <Button
                     key={user.login}
                     type="button"
-                    className="flex w-full items-center gap-2 rounded px-2 py-1 text-xs hover:bg-muted/50"
+                    variant="picker-item"
+                    size="picker-item"
                     onClick={() =>
                       selected
                         ? onEditAssignees?.([], [user.login])
@@ -93,7 +95,7 @@ export function ProjectAssigneesCell({
                       <img src={user.avatarUrl} alt="" className="size-4 rounded-full" />
                     ) : null}
                     {user.login}
-                  </button>
+                  </Button>
                 )
               })
             : null}

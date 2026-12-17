@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React, { useState } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
@@ -60,10 +61,11 @@ export function ProjectSingleSelectCell({
       <PopoverContent className="w-56" wheelScroll>
         <div className="popover-scroll-content scrollbar-sleek p-1">
           {options.map((option) => (
-            <button
+            <Button
               key={option.id}
               type="button"
-              className="flex w-full items-center gap-2 rounded px-2 py-1 text-sm hover:bg-muted/50"
+              variant="picker-item"
+              size="picker-item"
               onClick={() => {
                 onEditField?.(field.id, { kind: 'single-select', optionId: option.id })
                 setOpen(false)
@@ -74,7 +76,7 @@ export function ProjectSingleSelectCell({
                 style={{ background: colorHex(option.color) }}
               />
               {option.name}
-            </button>
+            </Button>
           ))}
           <ClearSelectionButton
             onClick={() => {

@@ -108,9 +108,10 @@ function CommentRow({
       <div className="mb-1 flex items-center justify-between text-[11px] text-muted-foreground">
         <span>{comment.author}</span>
         <div className="flex gap-2">
-          <button
+          <Button
             type="button"
-            className="hover:underline"
+            variant="link-quiet"
+            size="inlineInherit"
             disabled={saving}
             onClick={() => {
               setDraft(comment.body)
@@ -118,10 +119,15 @@ function CommentRow({
             }}
           >
             {t('auto.components.github.project.slug.dialog.Comments.8564f58542', 'Edit')}
-          </button>
-          <button type="button" className="hover:underline" onClick={() => void onDelete()}>
+          </Button>
+          <Button
+            type="button"
+            variant="link-quiet"
+            size="inlineInherit"
+            onClick={() => void onDelete()}
+          >
             {t('auto.components.github.project.slug.dialog.Comments.463d030ae4', 'Delete')}
-          </button>
+          </Button>
         </div>
       </div>
       {editing ? (

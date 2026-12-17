@@ -117,16 +117,12 @@ export function MobileEmulatorAgentSetupGuide({
         <div className="scrollbar-sleek max-h-[min(36vh,16rem)] overflow-y-auto border-t border-border/60 px-3 pb-2">
           <MobileEmulatorAgentSetupGuideSteps setup={setup} />
           <div className="pb-1 pt-1">
-            <button
-              type="button"
-              onClick={openSettings}
-              className="text-[11px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
-            >
+            <Button type="button" onClick={openSettings} variant="link-quiet" size="inlineInherit">
               {t(
                 'auto.components.emulator.pane.MobileEmulatorAgentSetupGuide.3f003507f4',
                 'Open setup'
               )}
-            </button>
+            </Button>
           </div>
         </div>
       ) : null}

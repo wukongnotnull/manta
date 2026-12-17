@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { Suspense, useCallback, useMemo, useState, type RefObject } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { Check, Plus, Settings, X } from 'lucide-react'
@@ -223,14 +224,10 @@ export function BotProjectPicker({
           </span>
         ) : (
           <PopoverTrigger asChild>
-            <button
-              type="button"
-              disabled={disabled}
-              className="inline-flex h-7 items-center gap-1.5 rounded-full border border-dashed border-border px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-solid hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
-            >
+            <Button type="button" disabled={disabled} variant="outline" size="pill">
               <Plus className="size-3.5" />
               <span>{t('bots.new.linkProject', 'Link to a project')}</span>
-            </button>
+            </Button>
           </PopoverTrigger>
         )}
 
@@ -280,23 +277,25 @@ export function BotProjectPicker({
               ) : null}
             </CommandList>
             <div className="border-t border-border p-1">
-              <button
+              <Button
                 type="button"
                 onClick={handleAddProjectClick}
-                className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                variant="picker-item"
+                size="picker-item"
               >
                 <Plus className="size-3.5 shrink-0" />
                 <span>{t('bots.new.addProject', 'Add project…')}</span>
-              </button>
+              </Button>
               {onManageProjects ? (
-                <button
+                <Button
                   type="button"
                   onClick={handleManageProjectsClick}
-                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  variant="picker-item"
+                  size="picker-item"
                 >
                   <Settings className="size-3.5 shrink-0" />
                   <span>{t('bots.new.manageProjects', 'Manage projects')}</span>
-                </button>
+                </Button>
               ) : null}
             </div>
           </Command>

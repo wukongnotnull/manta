@@ -1,9 +1,10 @@
+import { CheckboxIndicator } from '@/components/ui/checkbox'
+import { Button } from '@/components/ui/button'
 import React, { useCallback, useMemo, useState } from 'react'
 import { useShallow } from '@/store/shallow'
 import { LoaderCircle, Pencil } from 'lucide-react'
 import { toast } from 'sonner'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import { useImmediateMutation } from '@/hooks/useImmediateMutation'
@@ -163,36 +164,25 @@ export function PRAssigneesPanel({
     ]
   )
 
-  const checkIcon = (
-    <svg className="size-2.5" viewBox="0 0 12 12" fill="none">
-      <path
-        d="M2 6l3 3 5-5"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-
   return (
     <section>
       <div className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
         <span>{t('auto.components.GitHubItemDialog.83ac703dda', 'Assignees')}</span>
         <Popover open={assigneePopoverOpen} onOpenChange={setAssigneePopoverOpen}>
           <PopoverTrigger asChild>
-            <button
+            <Button
               type="button"
               disabled={!canEditAssignees || isPending('assignees') || repoAssignees.loading}
               aria-label={t('auto.components.GitHubItemDialog.76adcf5fe2', 'Edit assignees')}
-              className="rounded p-0.5 text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-50"
+              variant="ghost"
+              size="icon-xs"
             >
               {isPending('assignees') ? (
                 <LoaderCircle className="size-3 animate-spin" />
               ) : (
                 <Pencil className="size-3" />
               )}
-            </button>
+            </Button>
           </PopoverTrigger>
           <PopoverContent className="popover-scroll-content scrollbar-sleek w-60 p-1" align="end">
             {repoAssignees.error ? (
@@ -206,22 +196,15 @@ export function PRAssigneesPanel({
                     (assignee) => assignee.login.toLowerCase() === user.login.toLowerCase()
                   )
                   return (
-                    <button
+                    <Button
                       key={user.login}
                       type="button"
                       onClick={() => handleAssigneeToggle(user.login)}
-                      className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[12px] hover:bg-accent"
+                      variant="picker-item"
+                      size="picker-item"
+                      aria-pressed={selected}
                     >
-                      <span
-                        className={cn(
-                          'flex size-3.5 items-center justify-center rounded-sm border',
-                          selected
-                            ? 'border-primary bg-primary text-primary-foreground'
-                            : 'border-input'
-                        )}
-                      >
-                        {selected && checkIcon}
-                      </span>
+                      <CheckboxIndicator checked={selected} />
                       {user.avatarUrl ? (
                         <img src={user.avatarUrl} alt="" className="size-5 rounded-full" />
                       ) : null}
@@ -233,7 +216,7 @@ export function PRAssigneesPanel({
                           </span>
                         ) : null}
                       </span>
-                    </button>
+                    </Button>
                   )
                 })}
               </div>

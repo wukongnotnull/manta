@@ -264,18 +264,13 @@ export default function AgentCombobox({
             <Button
               ref={triggerRef}
               type="button"
-              variant="outline"
+              variant="combobox"
               role="combobox"
               aria-expanded={open}
               onKeyDown={handleTriggerKeyDown}
               // Why: the "(CLI)" suffix depends on the host's answer; it never pops in on a settled field.
               disabled={disabled || (surfaceAnswerPending(surfaceRows) && value !== null)}
-              className={cn(
-                // Retain room for long labels; py-0 clears default vertical padding to center content in h-8/h-9.
-                'h-8 justify-between px-3 py-0 text-xs font-normal',
-                triggerClassName,
-                !allowNarrowTrigger && TRIGGER_MIN_WIDTH_CLASS
-              )}
+              className={cn(triggerClassName, !allowNarrowTrigger && TRIGGER_MIN_WIDTH_CLASS)}
               data-agent-combobox-root="true"
             >
               <span className={cn('inline-flex min-w-0 flex-1', canClear && 'pr-8')}>

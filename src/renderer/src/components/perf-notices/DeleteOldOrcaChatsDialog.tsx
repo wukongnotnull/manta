@@ -206,9 +206,10 @@ export default function DeleteOldOrcaChatsDialog(): React.JSX.Element | null {
               )}
               components={{
                 settingsLink: (
-                  <button
+                  <Button
                     type="button"
-                    className="underline underline-offset-2 text-foreground hover:text-foreground/80 cursor-pointer"
+                    variant="link-underlined"
+                    size="inlineInherit"
                     onClick={() => {
                       closeModal()
                       openCleanupSetting()

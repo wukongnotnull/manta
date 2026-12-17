@@ -1,21 +1,10 @@
+import { CheckboxIndicator } from '@/components/ui/checkbox'
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import { ChevronDown, LoaderCircle, Pencil } from 'lucide-react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { GitHubLabelsSettingsLink } from './github-labels-settings-link'
-
-const checkIcon = (
-  <svg className="size-2.5" viewBox="0 0 12 12" fill="none">
-    <path
-      d="M2 6l3 3 5-5"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-)
 
 export function GHEditSectionLabelsColumn({
   localLabels,
@@ -41,18 +30,19 @@ export function GHEditSectionLabelsColumn({
         <span>{t('auto.components.GitHubItemDialog.217e55d87c', 'Labels')}</span>
         <Popover open={popoverOpen} onOpenChange={onPopoverOpenChange}>
           <PopoverTrigger asChild>
-            <button
+            <Button
               type="button"
               disabled={isPending || repoLabels.loading}
               aria-label={t('auto.components.GitHubItemDialog.4ba0132f37', 'Edit labels')}
-              className="rounded p-0.5 text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-50"
+              variant="ghost"
+              size="icon-xs"
             >
               {isPending ? (
                 <LoaderCircle className="size-3 animate-spin" />
               ) : (
                 <Pencil className="size-3" />
               )}
-            </button>
+            </Button>
           </PopoverTrigger>
           <PopoverContent className="popover-scroll-content scrollbar-sleek w-60 p-1" align="end">
             {repoLabels.error ? (
@@ -63,24 +53,17 @@ export function GHEditSectionLabelsColumn({
             {!repoLabels.error ? (
               <div>
                 {repoLabels.data.map((label) => (
-                  <button
+                  <Button
                     key={label}
                     type="button"
                     onClick={() => onToggle(label)}
-                    className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[12px] hover:bg-accent"
+                    variant="picker-item"
+                    size="picker-item"
+                    aria-pressed={localLabels.includes(label)}
                   >
-                    <span
-                      className={cn(
-                        'flex size-3.5 items-center justify-center rounded-sm border',
-                        localLabels.includes(label)
-                          ? 'border-primary bg-primary text-primary-foreground'
-                          : 'border-input'
-                      )}
-                    >
-                      {localLabels.includes(label) && checkIcon}
-                    </span>
+                    <CheckboxIndicator checked={localLabels.includes(label)} />
                     {label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             ) : null}
@@ -133,10 +116,11 @@ export function GHEditSectionLabelsPill({
   return (
     <Popover open={popoverOpen} onOpenChange={onPopoverOpenChange}>
       <PopoverTrigger asChild>
-        <button
+        <Button
           type="button"
           disabled={isPending || repoLabels.loading}
-          className="group/labels inline-flex items-center gap-1 rounded-full border border-border/30 bg-muted/20 px-2 py-0.5 text-[11px] transition hover:brightness-125 hover:ring-1 hover:ring-white/10 disabled:opacity-50"
+          variant="combobox"
+          size="xs"
         >
           {localLabels.length === 0 ? (
             <span className="text-muted-foreground">
@@ -154,7 +138,7 @@ export function GHEditSectionLabelsPill({
           ) : (
             <ChevronDown className="size-2.5 opacity-50" />
           )}
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent className="popover-scroll-content scrollbar-sleek w-52 p-1" align="start">
         {repoLabels.error ? (
@@ -165,24 +149,17 @@ export function GHEditSectionLabelsPill({
         {!repoLabels.error ? (
           <div>
             {repoLabels.data.map((label) => (
-              <button
+              <Button
                 key={label}
                 type="button"
                 onClick={() => onToggle(label)}
-                className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[12px] hover:bg-accent"
+                variant="picker-item"
+                size="picker-item"
+                aria-pressed={localLabels.includes(label)}
               >
-                <span
-                  className={cn(
-                    'flex size-3.5 items-center justify-center rounded-sm border',
-                    localLabels.includes(label)
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-input'
-                  )}
-                >
-                  {localLabels.includes(label) && checkIcon}
-                </span>
+                <CheckboxIndicator checked={localLabels.includes(label)} />
                 {label}
-              </button>
+              </Button>
             ))}
           </div>
         ) : null}

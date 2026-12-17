@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 // Markdown cut at a height with Show more: the item's description and plain comments.
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronRight } from 'lucide-react'
@@ -76,11 +77,13 @@ export function BotItemClampedText({
       </div>
       {clamped || open ? (
         variant === 'underlined' ? (
-          <button
+          <Button
             type="button"
             aria-expanded={open}
             aria-controls={id}
-            className="mt-1 inline-flex cursor-pointer items-center gap-[3px] rounded-[3px] border-0 bg-transparent p-0 text-xs font-semibold leading-4 text-foreground underline underline-offset-2 outline-none transition-colors hover:text-black focus-visible:text-black focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:text-white dark:focus-visible:text-white"
+            variant="link-underlined"
+            size="inlineInherit"
+            className="mt-1"
             onClick={toggle}
           >
             <span>{label}</span>
@@ -91,17 +94,18 @@ export function BotItemClampedText({
                 open && 'rotate-90'
               )}
             />
-          </button>
+          </Button>
         ) : (
-          <button
+          <Button
             type="button"
             aria-expanded={open}
             aria-controls={id}
-            className="text-xs font-medium text-foreground hover:underline"
+            variant="link-quiet"
+            size="inlineInherit"
             onClick={toggle}
           >
             {label}
-          </button>
+          </Button>
         )
       ) : null}
     </div>

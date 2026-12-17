@@ -87,15 +87,17 @@ export function UpdateDownloadingContent({
             })}
       </p>
       {showReleaseNotes && releaseNotesUrl && (
-        <button
+        <Button
           type="button"
-          className="text-xs text-muted-foreground underline hover:text-foreground self-start"
+          variant="link-underlined"
+          size="inlineInherit"
+          className="self-start"
           onClick={(event) => openAppHttpLink(releaseNotesUrl, { event })}
         >
           {release
             ? t('auto.components.UpdateCard.aad383aecc', 'Release notes')
             : t('auto.components.UpdateCard.44324ef542', 'Release notes')}
-        </button>
+        </Button>
       )}
       <div className="flex flex-col gap-2 mt-1">
         <Progress value={percent} className="h-1.5" />

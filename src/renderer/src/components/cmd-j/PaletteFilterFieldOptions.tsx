@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
@@ -301,28 +302,25 @@ export function PaletteFilterFieldOptions({
       {canSelectAll || canClear ? (
         <div className="flex items-center justify-between gap-2 border-t border-border/55 px-2 py-1.5">
           {canSelectAll ? (
-            <button
+            <Button
               type="button"
               onClick={() => onSelectAllMatching(ranked.unselectedIds)}
-              className="rounded-md px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-accent hover:text-foreground"
+              variant="ghost-muted"
+              size="xs"
             >
               {t(
                 'worktreeJumpPalette.filter.selectAllMatching',
                 'Select all matching ({{value0}})',
                 { value0: ranked.unselectedCount }
               )}
-            </button>
+            </Button>
           ) : (
             <span />
           )}
           {canClear ? (
-            <button
-              type="button"
-              onClick={onClearField}
-              className="rounded-md px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-accent hover:text-foreground"
-            >
+            <Button type="button" onClick={onClearField} variant="ghost-muted" size="xs">
               {clearLabel}
-            </button>
+            </Button>
           ) : null}
         </div>
       ) : null}

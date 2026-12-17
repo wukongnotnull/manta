@@ -61,7 +61,7 @@ export function WorkItemScopePicker<T>({
       <PopoverTrigger asChild>
         <Button
           type="button"
-          variant="outline"
+          variant="combobox"
           size={size}
           role="combobox"
           aria-label={label}

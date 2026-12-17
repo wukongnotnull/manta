@@ -8,6 +8,7 @@ import { Info, RefreshCw, RotateCcw, Settings, Sparkles, TriangleAlert } from 'l
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
 import { sourceControlPickerDraft } from '../../../../lib/source-control/ai/source-control-agent-launch-picker'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import { DialogFooter } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
 import {
@@ -317,11 +318,10 @@ export function SourceControlAgentActionDialogForm({
             )}
           >
             <label className="grid cursor-pointer grid-cols-[1rem_1fr] items-start gap-2.5">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={saveLaunchRecipe}
-                onChange={(event) => onSaveLaunchRecipeChange(event.target.checked)}
-                className="mt-0.5 size-3.5 accent-foreground"
+                onCheckedChange={(next) => onSaveLaunchRecipeChange(next === true)}
+                className="mt-0.5"
               />
               <span>
                 <span className="block text-xs font-semibold">

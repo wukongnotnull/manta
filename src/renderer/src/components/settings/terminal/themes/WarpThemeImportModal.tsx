@@ -153,15 +153,16 @@ export function WarpThemeImportModal({
                       )
                     : ''}
                 </span>
-                <button
+                <Button
                   type="button"
-                  className="text-xs font-medium text-foreground hover:underline"
+                  variant="link-quiet"
+                  size="inlineInherit"
                   onClick={() => handleToggleAll(!allSelected)}
                 >
                   {allSelected
                     ? t('auto.components.settings.WarpThemeImportModal.clear_all', 'Clear all')
                     : t('auto.components.settings.WarpThemeImportModal.select_all', 'Select all')}
-                </button>
+                </Button>
               </div>
 
               <div className="rounded-lg border border-border/50">

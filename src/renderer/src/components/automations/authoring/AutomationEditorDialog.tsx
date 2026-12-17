@@ -44,8 +44,7 @@ import { AutomationEditorPromptSection } from './AutomationEditorPromptSection'
 import { AutomationEditorSettingsSidebar } from './AutomationEditorSettingsSidebar'
 import { getAutomationTemplates, type AutomationTemplate } from './automation-templates'
 
-export const AUTOMATION_EDITOR_PICKER_TRIGGER_CLASS =
-  'border-input bg-input/30 shadow-xs hover:bg-accent/60 dark:bg-input/30 dark:hover:bg-input/50'
+export const AUTOMATION_EDITOR_PICKER_TRIGGER_CLASS = 'max-w-full'
 
 export type AutomationDraft = {
   name: string

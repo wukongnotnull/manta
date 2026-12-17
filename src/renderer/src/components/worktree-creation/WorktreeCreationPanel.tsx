@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import { Loader2, RotateCcw } from 'lucide-react'
 import { useAppStore } from '@/store'
@@ -95,21 +96,18 @@ export default function WorktreeCreationPanel({
             {entry.errorHelp ? (
               <span className="basis-full text-muted-foreground">{entry.errorHelp}</span>
             ) : null}
-            <button
+            <Button
               type="button"
               onClick={() => retryBackgroundWorktreeCreation(creationId)}
-              className="inline-flex items-center gap-1 text-foreground hover:underline"
+              variant="link-quiet"
+              size="inlineInherit"
             >
               <RotateCcw className="size-3" />
               {t('auto.components.worktree.creation.WorktreeCreationPanel.34dd5ee38b', 'Retry')}
-            </button>
-            <button
-              type="button"
-              onClick={dismiss}
-              className="text-muted-foreground hover:text-foreground hover:underline"
-            >
+            </Button>
+            <Button type="button" onClick={dismiss} variant="link-quiet" size="inlineInherit">
               {t('auto.components.worktree.creation.WorktreeCreationPanel.dabd226118', 'Dismiss')}
-            </button>
+            </Button>
           </div>
         ) : (
           <div className="flex min-h-0 max-w-3xl flex-col gap-2 text-xs text-muted-foreground">

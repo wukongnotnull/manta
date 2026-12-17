@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useMemo, useState } from 'react'
 import {
   FileText,
@@ -233,30 +234,32 @@ export function BotProjectContextChip({
           {!readOnly ? (
             <div className="border-t border-border p-1">
               {onOpenBotSettings ? (
-                <button
+                <Button
                   type="button"
                   onClick={() => {
                     setOpen(false)
                     onOpenBotSettings()
                   }}
-                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  variant="picker-item"
+                  size="picker-item"
                 >
                   <Settings className="size-3.5 shrink-0" />
                   <span>{t('bots.panel.manageInBotSettings', 'Manage in Bot Settings')}</span>
-                </button>
+                </Button>
               ) : null}
               {contextSummary.primaryRepoId ? (
-                <button
+                <Button
                   type="button"
                   onClick={() => {
                     setOpen(false)
                     openManageProjectsSettings(contextSummary.primaryRepoId)
                   }}
-                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  variant="picker-item"
+                  size="picker-item"
                 >
                   <FolderGit2 className="size-3.5 shrink-0" />
                   <span>{t('bots.panel.openProjectSettings', 'Open Project Settings')}</span>
-                </button>
+                </Button>
               ) : null}
             </div>
           ) : null}

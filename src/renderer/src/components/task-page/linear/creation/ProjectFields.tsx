@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
 import { useTranslate } from '@/i18n/use-translate'
@@ -6,7 +7,6 @@ import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover
 import { LinearPriorityIcon } from '@/components/task-page/linear/issues/linear-priority-icon'
 import { getLinearPriorityLabel } from '@/components/task-page/task-page-localized-options'
 import { ChevronDown, Check, UserRound, LoaderCircle, Users, Tag, Clock3 } from 'lucide-react'
-import { cn } from '@/lib/class-names'
 export function TaskPageLinearProjectFields({
   model
 }: {
@@ -66,31 +66,30 @@ export function TaskPageLinearProjectFields({
       <div className="flex flex-wrap items-center gap-2">
         <Popover>
           <PopoverTrigger asChild>
-            <button
+            <Button
               type="button"
               disabled={newLinearProjectSubmitting}
-              className="flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/15 px-2 py-1 text-xs text-foreground/80 transition-colors hover:bg-muted/50 active:bg-muted disabled:opacity-50"
+              variant="combobox"
+              size="sm"
             >
               <LinearPriorityIcon priority={newLinearProjectPriority} className="size-3.5" />
               <span>{getLinearPriorityLabel(newLinearProjectPriority)}</span>
               <ChevronDown className="size-3 text-muted-foreground/70" />
-            </button>
+            </Button>
           </PopoverTrigger>
           <PopoverContent align="start" className="w-48 p-1">
             <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               {t('auto.components.TaskPage.c8d5bec5f7', 'Priority')}
             </div>
             {[0, 1, 2, 3, 4].map((priority) => (
-              <button
+              <Button
                 key={priority}
                 type="button"
                 onClick={() => setNewLinearProjectPriority(priority)}
-                className={cn(
-                  'flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-left text-xs transition-colors hover:bg-muted',
-                  newLinearProjectPriority === priority
-                    ? 'bg-muted font-medium text-foreground'
-                    : 'text-foreground/80'
-                )}
+                variant="picker-item"
+                size="picker-item"
+                className="justify-between"
+                aria-pressed={newLinearProjectPriority === priority}
               >
                 <span className="flex items-center gap-2">
                   <LinearPriorityIcon priority={priority} className="size-3.5" />
@@ -99,17 +98,18 @@ export function TaskPageLinearProjectFields({
                 {newLinearProjectPriority === priority ? (
                   <Check className="size-3 text-foreground" />
                 ) : null}
-              </button>
+              </Button>
             ))}
           </PopoverContent>
         </Popover>
 
         <Popover>
           <PopoverTrigger asChild>
-            <button
+            <Button
               type="button"
               disabled={newLinearProjectSubmitting}
-              className="flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/15 px-2 py-1 text-xs text-foreground/80 transition-colors hover:bg-muted/50 active:bg-muted disabled:opacity-50"
+              variant="combobox"
+              size="sm"
             >
               <UserRound className="size-3.5 text-muted-foreground/70" />
               <span className="max-w-[120px] truncate">
@@ -117,7 +117,7 @@ export function TaskPageLinearProjectFields({
                   ?.displayName ?? t('auto.components.TaskPage.34da8ac06c', 'Lead')}
               </span>
               <ChevronDown className="size-3 text-muted-foreground/70" />
-            </button>
+            </Button>
           </PopoverTrigger>
           <PopoverContent align="start" className="w-64" wheelScroll>
             <div className="mx-1 mt-1 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -129,33 +129,29 @@ export function TaskPageLinearProjectFields({
               </div>
             ) : (
               <div className="mx-1 mb-1 max-h-64 overflow-y-auto scrollbar-sleek">
-                <button
+                <Button
                   type="button"
                   onClick={() => setNewLinearProjectLeadId(null)}
-                  className={cn(
-                    'flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-left text-xs transition-colors hover:bg-muted',
-                    newLinearProjectLeadId === null
-                      ? 'bg-muted font-medium text-foreground'
-                      : 'text-foreground/80'
-                  )}
+                  variant="picker-item"
+                  size="picker-item"
+                  className="justify-between"
+                  aria-pressed={newLinearProjectLeadId === null}
                 >
                   <span className="flex items-center gap-2">
                     <UserRound className="size-3.5 text-muted-foreground/50" />
                     {t('auto.components.TaskPage.cfaadb6b22', 'No lead')}
                   </span>
                   {newLinearProjectLeadId === null ? <Check className="size-3" /> : null}
-                </button>
+                </Button>
                 {newLinearProjectMembers.data.map((member) => (
-                  <button
+                  <Button
                     key={member.id}
                     type="button"
                     onClick={() => setNewLinearProjectLeadId(member.id)}
-                    className={cn(
-                      'flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-left text-xs transition-colors hover:bg-muted',
-                      newLinearProjectLeadId === member.id
-                        ? 'bg-muted font-medium text-foreground'
-                        : 'text-foreground/80'
-                    )}
+                    variant="picker-item"
+                    size="picker-item"
+                    className="justify-between"
+                    aria-pressed={newLinearProjectLeadId === member.id}
                   >
                     <span className="flex min-w-0 items-center gap-2">
                       {member.avatarUrl ? (
@@ -172,7 +168,7 @@ export function TaskPageLinearProjectFields({
                     {newLinearProjectLeadId === member.id ? (
                       <Check className="size-3 flex-none" />
                     ) : null}
-                  </button>
+                  </Button>
                 ))}
               </div>
             )}
@@ -181,10 +177,11 @@ export function TaskPageLinearProjectFields({
 
         <Popover>
           <PopoverTrigger asChild>
-            <button
+            <Button
               type="button"
               disabled={newLinearProjectSubmitting}
-              className="flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/15 px-2 py-1 text-xs text-foreground/80 transition-colors hover:bg-muted/50 active:bg-muted disabled:opacity-50"
+              variant="combobox"
+              size="sm"
             >
               <Users className="size-3.5 text-muted-foreground/70" />
               <span>
@@ -193,7 +190,7 @@ export function TaskPageLinearProjectFields({
                   : linearMemberCountLabel(newLinearProjectMemberIds.length, t)}
               </span>
               <ChevronDown className="size-3 text-muted-foreground/70" />
-            </button>
+            </Button>
           </PopoverTrigger>
           <PopoverContent align="start" className="w-64" wheelScroll>
             <div className="mx-1 mt-1 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -208,7 +205,7 @@ export function TaskPageLinearProjectFields({
                 {newLinearProjectMembers.data.map((member) => {
                   const selected = newLinearProjectMemberIds.includes(member.id)
                   return (
-                    <button
+                    <Button
                       key={member.id}
                       type="button"
                       onClick={() =>
@@ -218,10 +215,10 @@ export function TaskPageLinearProjectFields({
                             : [...current, member.id]
                         )
                       }
-                      className={cn(
-                        'flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-left text-xs transition-colors hover:bg-muted',
-                        selected ? 'bg-muted font-medium text-foreground' : 'text-foreground/80'
-                      )}
+                      variant="picker-item"
+                      size="picker-item"
+                      className="justify-between"
+                      aria-pressed={selected}
                     >
                       <span className="flex min-w-0 items-center gap-2">
                         {member.avatarUrl ? (
@@ -236,7 +233,7 @@ export function TaskPageLinearProjectFields({
                         <span className="truncate">{member.displayName}</span>
                       </span>
                       {selected ? <Check className="size-3 flex-none" /> : null}
-                    </button>
+                    </Button>
                   )
                 })}
               </div>
@@ -246,10 +243,11 @@ export function TaskPageLinearProjectFields({
 
         <Popover>
           <PopoverTrigger asChild>
-            <button
+            <Button
               type="button"
               disabled={newLinearProjectSubmitting}
-              className="flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/15 px-2 py-1 text-xs text-foreground/80 transition-colors hover:bg-muted/50 active:bg-muted disabled:opacity-50"
+              variant="combobox"
+              size="sm"
             >
               <Tag className="size-3.5 text-muted-foreground/70" />
               <span>
@@ -258,7 +256,7 @@ export function TaskPageLinearProjectFields({
                   : linearLabelCountLabel(newLinearProjectLabelIds.length, t)}
               </span>
               <ChevronDown className="size-3 text-muted-foreground/70" />
-            </button>
+            </Button>
           </PopoverTrigger>
           <PopoverContent align="start" className="w-64" wheelScroll>
             <div className="mx-1 mt-1 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -278,7 +276,7 @@ export function TaskPageLinearProjectFields({
                   newLinearProjectLabels.data.map((label) => {
                     const selected = newLinearProjectLabelIds.includes(label.id)
                     return (
-                      <button
+                      <Button
                         key={label.id}
                         type="button"
                         onClick={() =>
@@ -288,10 +286,10 @@ export function TaskPageLinearProjectFields({
                               : [...current, label.id]
                           )
                         }
-                        className={cn(
-                          'flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-left text-xs transition-colors hover:bg-muted',
-                          selected ? 'bg-muted font-medium text-foreground' : 'text-foreground/80'
-                        )}
+                        variant="picker-item"
+                        size="picker-item"
+                        className="justify-between"
+                        aria-pressed={selected}
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <span
@@ -307,7 +305,7 @@ export function TaskPageLinearProjectFields({
                           <span className="truncate">{label.name}</span>
                         </span>
                         {selected ? <Check className="size-3 flex-none" /> : null}
-                      </button>
+                      </Button>
                     )
                   })
                 )}

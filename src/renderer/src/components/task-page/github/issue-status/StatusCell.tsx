@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import type { GitHubWorkItem } from '../../../../../../shared/github/work-items/work-item-types'
 import type { GitHubIssueUpdate } from '../../../../../../shared/work-items/issue-mutation-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
@@ -283,21 +284,20 @@ export function GHStatusCell({
           />
         ) : (
           <>
-            <button
+            <Button
               type="button"
               onClick={() => {
                 handleStateChange('open')
                 setOpen(false)
               }}
-              className={cn(
-                'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[12px] hover:bg-accent',
-                localState === 'open' && 'bg-accent/50'
-              )}
+              variant="picker-item"
+              size="picker-item"
+              aria-pressed={localState === 'open'}
             >
               <CircleDot className="size-4 text-muted-foreground" />
               {t('auto.components.TaskPage.606a85c774', 'Open')}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               onClick={() => {
                 handleStateChange('closed', {
@@ -305,15 +305,14 @@ export function GHStatusCell({
                 })
                 setOpen(false)
               }}
-              className={cn(
-                'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent',
-                localState === 'closed' && 'bg-accent/50'
-              )}
+              variant="picker-item"
+              size="picker-item"
+              aria-pressed={localState === 'closed'}
             >
               <CheckCircle2 className="size-4 text-muted-foreground" />
               {t('auto.components.TaskPage.closeAsCompleted', 'Close as completed')}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               onClick={() => {
                 handleStateChange('closed', {
@@ -321,26 +320,28 @@ export function GHStatusCell({
                 })
                 setOpen(false)
               }}
-              className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent"
+              variant="picker-item"
+              size="picker-item"
             >
               <Ban className="size-4 text-muted-foreground" />
               {t('auto.components.TaskPage.closeAsNotPlanned', 'Close as not planned')}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               onClick={() => {
                 setDuplicatePickerOpen(true)
                 setDuplicateSearch('')
                 setDuplicateError(null)
               }}
-              className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent"
+              variant="picker-item"
+              size="picker-item"
             >
               <Copy className="size-4 text-muted-foreground" />
               <span className="min-w-0 flex-1 truncate">
                 {t('auto.components.TaskPage.closeAsDuplicate', 'Close as duplicate')}
               </span>
               <ChevronRight className="size-3.5 text-muted-foreground" />
-            </button>
+            </Button>
           </>
         )}
       </PopoverContent>

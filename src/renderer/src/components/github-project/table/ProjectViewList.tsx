@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown, Columns3 } from 'lucide-react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Checkbox } from '@/components/ui/checkbox'
 import { cn } from '@/lib/class-names'
 import { LIST_TABLE_SPAN_TRACKS_CLASS } from '@/lib/list-interaction/list-table-layout'
 import ColumnResizeHandle from './ColumnResizeHandle'
@@ -372,12 +373,10 @@ function ProjectHeaderRow({
                       locked && 'cursor-not-allowed opacity-60'
                     )}
                   >
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       checked={visible}
                       disabled={locked}
-                      onChange={() => onToggleColumn(f.id)}
-                      className="size-3.5"
+                      onCheckedChange={() => onToggleColumn(f.id)}
                     />
                     <span className="truncate">{f.name}</span>
                   </label>

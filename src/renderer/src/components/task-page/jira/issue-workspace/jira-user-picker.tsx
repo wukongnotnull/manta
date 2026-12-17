@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React, { useEffect, useMemo, useState } from 'react'
 import { LoaderCircle } from 'lucide-react'
 
@@ -21,17 +22,18 @@ export function JiraUserOptionList({
   return (
     <>
       {users.map((user) => (
-        <button
+        <Button
           key={user.accountId}
           type="button"
           onClick={() => onSelect(user)}
-          className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent"
+          variant="picker-item"
+          size="picker-item"
         >
           {user.avatarUrl ? (
             <img src={user.avatarUrl} alt="" className="size-5 rounded-full" />
           ) : null}
           <span className="truncate">{user.displayName}</span>
-        </button>
+        </Button>
       ))}
     </>
   )
@@ -146,17 +148,18 @@ export function JiraUserPicker({
           autoFocus
         />
         {fixedOptions?.map((option) => (
-          <button
+          <Button
             key={option.key}
             type="button"
             onClick={() => {
               option.onSelect()
               setOpen(false)
             }}
-            className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent"
+            variant="picker-item"
+            size="picker-item"
           >
             {option.label}
-          </button>
+          </Button>
         ))}
         {users.length === 0 && !loading ? (
           <p className="px-2 py-1.5 text-[12px] text-muted-foreground">
@@ -172,18 +175,19 @@ export function JiraUserPicker({
           />
         )}
         {allowKnownUserId && knownUserId ? (
-          <button
+          <Button
             type="button"
             onClick={() => {
               onSelect({ accountId: knownUserId, displayName: knownUserId })
               setOpen(false)
             }}
-            className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs hover:bg-accent"
+            variant="picker-item"
+            size="picker-item"
           >
             {t('components.jiraUserPicker.useKnownId', 'Use known user ID "{{value0}}"', {
               value0: knownUserId
             })}
-          </button>
+          </Button>
         ) : null}
       </PopoverContent>
     </Popover>

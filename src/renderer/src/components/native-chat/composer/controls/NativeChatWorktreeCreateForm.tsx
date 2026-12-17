@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { GitBranch } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { ChoiceSelect } from '@/components/ui/choice-select'
 import { Input } from '@/components/ui/input'
 import { useWorktreeGitOwnerTarget } from '@/components/right-sidebar/source-control/sync/worktree-git-owner-target'
 import { listRuntimeGitBranches } from '@/runtime/source-control/git/runtime-git-branch-client'
@@ -102,23 +103,14 @@ export function NativeChatWorktreeCreateForm({
           <label className="text-2xs font-medium text-muted-foreground">
             {t('components.native-chat.worktreeMenu.baseBranchLabel', 'Base branch')}
           </label>
-          <div className="relative flex items-center">
-            <GitBranch
-              className="pointer-events-none absolute left-2 size-3 text-muted-foreground"
-              aria-hidden
-            />
-            <select
-              value={baseBranch}
-              onChange={(event) => setBaseBranch(event.target.value)}
-              className="h-7 w-full rounded-md border border-border bg-input/50 pr-2 pl-6 font-mono text-xs text-foreground outline-none focus-visible:border-ring"
-            >
-              {branches.map((branchName) => (
-                <option key={branchName} value={branchName}>
-                  {branchName}
-                </option>
-              ))}
-            </select>
-          </div>
+          <ChoiceSelect
+            label={t('components.native-chat.worktreeMenu.baseBranchLabel', 'Base branch')}
+            icon={<GitBranch aria-hidden className="size-3" />}
+            size="sm"
+            value={baseBranch}
+            onValueChange={setBaseBranch}
+            options={branches.map((branch) => ({ value: branch, label: branch }))}
+          />
         </div>
       ) : null}
       <div className="flex items-center justify-end gap-1.5 pt-0.5">

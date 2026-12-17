@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { Info } from 'lucide-react'
 import {
   Select,
@@ -33,16 +34,17 @@ export function AutomationMissedRunGraceField({
           {t('auto.components.automations.AutomationMissedRunGraceField.fc089e5fde', 'Grace')}
           <Tooltip>
             <TooltipTrigger asChild>
-              <button
+              <Button
                 type="button"
                 aria-label={t(
                   'auto.components.automations.AutomationMissedRunGraceField.3df53d554a',
                   'Missed-run grace help'
                 )}
-                className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                variant="ghost-muted"
+                size="icon-xs"
               >
                 <Info className="size-3.5" />
-              </button>
+              </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={6} className="max-w-72">
               {t(

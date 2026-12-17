@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React from 'react'
 import { ExternalLink, Play } from 'lucide-react'
@@ -121,17 +122,18 @@ export default function ProjectRow({
         {row.content.url ? (
           <Tooltip>
             <TooltipTrigger asChild>
-              <button
+              <Button
                 type="button"
                 onClick={onOpenInBrowser}
                 aria-label={t(
                   'auto.components.github.project.ProjectRow.e12be8b4d4',
                   'Open in GitHub'
                 )}
-                className="rounded p-1 hover:bg-muted"
+                variant="ghost"
+                size="icon-xs"
               >
                 <ExternalLink className="size-3.5" />
-              </button>
+              </Button>
             </TooltipTrigger>
             <TooltipContent>
               {t('auto.components.github.project.ProjectRow.e12be8b4d4', 'Open in GitHub')}
@@ -141,14 +143,15 @@ export default function ProjectRow({
         {!disabled && row.itemType !== 'DRAFT_ISSUE' && row.content.number != null ? (
           <Tooltip>
             <TooltipTrigger asChild>
-              <button
+              <Button
                 type="button"
                 onClick={onStartWork}
                 aria-label={t('auto.components.github.project.ProjectRow.75b5d816e3', 'Start work')}
-                className="rounded p-1 hover:bg-muted"
+                variant="ghost"
+                size="icon-xs"
               >
                 <Play className="size-3.5" />
-              </button>
+              </Button>
             </TooltipTrigger>
             <TooltipContent>
               {t('auto.components.github.project.ProjectRow.75b5d816e3', 'Start work')}

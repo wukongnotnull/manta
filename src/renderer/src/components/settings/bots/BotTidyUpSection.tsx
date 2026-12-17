@@ -166,13 +166,14 @@ export function BotTidyUpSection({
                       defaultValue_one: '{{count}} change'
                     })}
                     {' · '}
-                    <button
+                    <Button
                       type="button"
-                      className="underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      variant="link-underlined"
+                      size="inlineInherit"
                       onClick={() => setReviewing(true)}
                     >
                       {t('settings.bots.tidyUp.review', 'Review')}
-                    </button>
+                    </Button>
                   </>
                 ) : (
                   t('settings.bots.tidyUp.neverAnyTime', 'Not yet. The first runs after new chats.')

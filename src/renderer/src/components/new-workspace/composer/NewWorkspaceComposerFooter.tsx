@@ -1,7 +1,7 @@
 import React, { useEffect, useId } from 'react'
 import { LoaderCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { SwitchIndicator } from '@/components/ui/switch'
+import { Switch } from '@/components/ui/switch'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { ButtonKeyHint } from '@/components/ui/ButtonKeyHint'
@@ -73,29 +73,25 @@ export function NewWorkspaceComposerFooter({
         )}
       >
         {showCreateMultiple ? (
-          <button
-            type="button"
-            role="switch"
-            aria-checked={createMultiple}
-            onClick={() => {
-              if (!createMultiple) {
-                trackCreateMore('enabled')
-              }
-              onCreateMultipleChange?.(!createMultiple)
-            }}
-            className="group flex w-fit cursor-pointer items-center gap-2 rounded-md text-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          >
-            <SwitchIndicator checked={createMultiple} />
+          <label className="group flex w-fit cursor-pointer items-center gap-2 text-xs">
+            <Switch
+              checked={createMultiple}
+              onCheckedChange={(checked) => {
+                if (checked) {
+                  trackCreateMore('enabled')
+                }
+                onCreateMultipleChange?.(checked)
+              }}
+            />
             <span className="text-muted-foreground transition-colors group-hover:text-foreground">
               {t('auto.components.NewWorkspaceComposerCard.createMultiple', 'Create more')}
             </span>
-          </button>
+          </label>
         ) : null}
         <Button
           onClick={() => void onCreate()}
           disabled={createDisabled}
           size="sm"
-          className="text-xs"
           // Why: the title already says what is created; the button keeps the full name for AT.
           aria-label={primaryActionLabel}
           aria-describedby={createDisabledReason ? disabledReasonId : undefined}

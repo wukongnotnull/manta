@@ -4,6 +4,7 @@ import { Check, Settings } from 'lucide-react'
 import { toast } from 'sonner'
 import { PermissionDefaultBadge } from '@/components/agent/launch-settings/AgentPermissionChoiceItems'
 import { useConfirmBotAgentSwitch } from '@/components/bots/bot-home-chat-confirm'
+import { Button } from '@/components/ui/button'
 import { useBotAgentMenu } from '@/components/bots/use-bot-agent-choices'
 import { BotAgentLaunchPicker, type BotAgentSetup } from '@/components/bots/BotAgentLaunchPicker'
 import {
@@ -198,13 +199,9 @@ export function BotPermissionSettings({
         {t('settings.chat.permissionsAgentsLink', 'Settings → Agents')}
       </span>
     ) : (
-      <button
-        type="button"
-        onClick={openAgents}
-        className="whitespace-nowrap text-foreground underline decoration-ring underline-offset-2 hover:decoration-foreground"
-      >
+      <Button variant="link" size="inlineInherit" type="button" onClick={openAgents}>
         {t('settings.chat.permissionsAgentsLink', 'Settings → Agents')}
-      </button>
+      </Button>
     )
 
   type ChoiceSpec = {
@@ -352,14 +349,15 @@ export function BotPermissionSettings({
             })}
           </span>
           <span aria-hidden>·</span>
-          <button
+          <Button
+            variant="link"
+            size="inlineInherit"
             type="button"
             disabled={controlsOff}
             onClick={() => void update({ permissionMode: null })}
-            className="whitespace-nowrap text-foreground underline decoration-ring underline-offset-2 hover:decoration-foreground disabled:pointer-events-none"
           >
             {t('settings.bots.permissionReset', 'Reset to default')}
-          </button>
+          </Button>
         </p>
       ) : null}
       {asksNoApprovals ? null : (

@@ -335,35 +335,33 @@ export function GhAuthErrorHelp({
         ) : null}
         <div className="mt-1 flex flex-wrap gap-1">
           {remedy.commands.map((c) => (
-            <button
+            <Button
               key={c.command}
               type="button"
               onClick={() => copyToClipboard(c.command)}
               title={c.command}
-              className="inline-flex items-center gap-1 rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[11px] hover:bg-amber-500/20"
+              variant="outline"
+              size="xs"
             >
               <Copy className="size-3" /> {c.label}
-            </button>
+            </Button>
           ))}
           {docsUrl ? (
-            <button
+            <Button
               type="button"
               onClick={(event) => openAppHttpLink(docsUrl, { event })}
-              className="inline-flex items-center gap-1 rounded border border-amber-500/30 px-1.5 py-0.5 text-[11px] hover:bg-amber-500/20"
+              variant="outline"
+              size="xs"
             >
               <ExternalLink className="size-3" />{' '}
               {t('auto.components.github.project.GhAuthErrorHelp.baa006f9af', 'Docs')}
-            </button>
+            </Button>
           ) : null}
           {/* Reload diagnostics after refreshing credentials in a terminal. */}
-          <button
-            type="button"
-            onClick={reloadOrcaRenderer}
-            className="inline-flex items-center gap-1 rounded border border-amber-500/30 px-1.5 py-0.5 text-[11px] hover:bg-amber-500/20"
-          >
+          <Button type="button" onClick={reloadOrcaRenderer} variant="outline" size="xs">
             <RotateCw className="size-3" />{' '}
             {t('auto.components.github.project.GhAuthErrorHelp.7e800068d8', 'Reload')}
-          </button>
+          </Button>
         </div>
       </div>
     )

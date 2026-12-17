@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 // A comment in an item's Activity: one quiet surface for every author, with avatar, name and time, then
 // the text as Markdown, its images and its file links. An agent's Needs you question is a comment too:
 // its body and attachments, then its question footer (BotItemQuestionLines). A reply to a question quotes it, and leads back to it.
@@ -271,9 +272,9 @@ export function BotItemCommentCard({
                 'Waiting for upload to finish…'
               )}
             </span>
-            <button type="button" className="hover:underline" onClick={onDiscard}>
+            <Button type="button" variant="link-quiet" size="inlineInherit" onClick={onDiscard}>
               {t('bots.items.activity.discard', 'Discard')}
-            </button>
+            </Button>
           </div>
         ) : null}
         {notice?.kind === 'sending' ? (
@@ -292,16 +293,12 @@ export function BotItemCommentCard({
                   ? t('components.native-chat.composer.uploadFailed', 'Upload failed')
                   : t('bots.items.activity.notSent', 'Not sent.')}
             </span>
-            <button
-              type="button"
-              className="font-medium text-foreground hover:underline"
-              onClick={onRetry}
-            >
+            <Button type="button" variant="link-quiet" size="inlineInherit" onClick={onRetry}>
               {t('bots.items.activity.retry', 'Retry')}
-            </button>
-            <button type="button" className="hover:underline" onClick={onDiscard}>
+            </Button>
+            <Button type="button" variant="link-quiet" size="inlineInherit" onClick={onDiscard}>
               {t('bots.items.activity.discard', 'Discard')}
-            </button>
+            </Button>
           </div>
         ) : null}
       </div>

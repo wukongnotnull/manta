@@ -1,5 +1,6 @@
 import type { SourceControlAiSettings } from '../../../../../shared/source-control/ai/settings/source-control-ai-settings-types'
 import { Label } from '../../ui/label'
+import { Checkbox } from '../../ui/checkbox'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { PR_CREATION_DEFAULTS_SETTING_ID } from './commit-message-ai-search'
 import { translate } from '@/i18n/i18n'
@@ -115,11 +116,10 @@ export function HostedReviewCreationDefaults({
               <span className="block text-xs font-medium text-foreground">{row.label}</span>
               <span className="block text-[11px] text-muted-foreground">{row.description}</span>
             </span>
-            <input
-              type="checkbox"
+            <Checkbox
               checked={prDefaults[row.key] === true}
-              onChange={(event) => onPrDefaultChange(row.key, event.target.checked)}
-              className="mt-0.5 size-4 rounded border-border accent-primary"
+              onCheckedChange={(next) => onPrDefaultChange(row.key, next === true)}
+              className="mt-0.5"
             />
           </label>
         ))}

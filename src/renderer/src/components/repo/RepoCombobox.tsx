@@ -176,16 +176,13 @@ export default function RepoCombobox({
           <Button
             ref={triggerRef}
             type="button"
-            variant="outline"
+            variant="combobox"
             role="combobox"
             aria-expanded={open}
             aria-invalid={invalid ? true : undefined}
             aria-describedby={describedBy}
             onKeyDown={handleTriggerKeyDown}
-            className={cn(
-              'h-8 min-w-[184px] justify-between px-3 text-xs font-normal',
-              triggerClassName
-            )}
+            className={cn('min-w-[184px]', triggerClassName)}
             data-repo-combobox-root="true"
           >
             {selectedRepo ? (

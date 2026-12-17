@@ -10,6 +10,8 @@ import { Check, ChevronDown, FolderKanban, LoaderCircle } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -133,9 +135,11 @@ export function LinearIssueProjectSelector({
       </div>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <button
+          <Button
+            variant="combobox"
+            size="picker-field"
             type="button"
-            className="m-3 flex min-h-9 w-[calc(100%-1.5rem)] items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-muted-foreground transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="m-3 w-[calc(100%-1.5rem)]"
           >
             <FolderKanban className="size-4 shrink-0" />
             <span className="min-w-0 flex-1 truncate">
@@ -143,15 +147,14 @@ export function LinearIssueProjectSelector({
                 t('auto.components.LinearIssueWorkspace.519c3587f3', 'Add to project')}
             </span>
             <ChevronDown className="size-3.5 shrink-0" />
-          </button>
+          </Button>
         </PopoverTrigger>
         <PopoverContent className="w-72 p-2" align="start">
           <div className="space-y-2">
-            <input
+            <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t('auto.components.LinearIssueWorkspace.db3f269d98', 'Search projects')}
-              className="h-8 w-full rounded-md border border-input bg-background px-2 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
             />
             <div className="max-h-64 overflow-y-auto scrollbar-sleek">
               {displayedLoading ? (
@@ -161,12 +164,14 @@ export function LinearIssueProjectSelector({
                 </div>
               ) : displayedProjects.length > 0 ? (
                 displayedProjects.map((project) => (
-                  <button
+                  <Button
+                    variant="picker-item"
+                    size="picker-item"
+                    aria-pressed={issue.project?.id === project.id}
                     key={project.id}
                     type="button"
                     onClick={() => void handleSelectProject(project)}
                     disabled={savingProjectId !== null}
-                    className="flex min-h-8 w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-70"
                   >
                     <span
                       className="size-2 shrink-0 rounded-full bg-muted"
@@ -178,7 +183,7 @@ export function LinearIssueProjectSelector({
                     ) : issue.project?.id === project.id ? (
                       <Check className="size-3.5" />
                     ) : null}
-                  </button>
+                  </Button>
                 ))
               ) : (
                 <div className="px-2 py-3 text-sm text-muted-foreground">

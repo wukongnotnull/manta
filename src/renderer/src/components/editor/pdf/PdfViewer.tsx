@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { type JSX, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Image as ImageIcon, RotateCcw, Search, ZoomIn, ZoomOut } from 'lucide-react'
 import * as pdfjsLib from 'pdfjs-dist'
@@ -255,44 +256,48 @@ function PdfDocumentViewer({
       </div>
       <div className="flex items-center gap-4 border-t px-4 py-2 text-xs text-muted-foreground">
         <div className="flex items-center gap-1">
-          <button
+          <Button
             type="button"
-            className="rounded p-1 hover:bg-accent hover:text-foreground disabled:opacity-50"
+            variant="ghost"
+            size="icon-xs"
             onClick={zoomOut}
             disabled={scale <= MIN_SCALE}
             title={t('auto.components.editor.PdfViewer.fa5d096b00', 'Zoom out')}
           >
             <ZoomOut size={14} />
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="rounded p-1 hover:bg-accent hover:text-foreground"
+            variant="ghost"
+            size="icon-xs"
             onClick={zoomReset}
             title={t('auto.components.editor.PdfViewer.c0119616d6', 'Fit to width')}
           >
             <RotateCcw size={14} />
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="rounded p-1 hover:bg-accent hover:text-foreground disabled:opacity-50"
+            variant="ghost"
+            size="icon-xs"
             onClick={zoomIn}
             disabled={scale >= MAX_SCALE}
             title={t('auto.components.editor.PdfViewer.2b6eb1ccd6', 'Zoom in')}
           >
             <ZoomIn size={14} />
-          </button>
+          </Button>
           <span className="ml-1 tabular-nums">{zoomPercent}%</span>
         </div>
-        <button
+        <Button
           type="button"
-          className="rounded p-1 hover:bg-accent hover:text-foreground"
+          variant="ghost"
+          size="icon-xs"
           onClick={() => setFindOpen(true)}
           title={t('auto.components.editor.PdfViewer.069ff59932', 'Find in PDF ({{value0}})', {
             value0: findShortcutLabel
           })}
         >
           <Search size={14} />
-        </button>
+        </Button>
         <span className="min-w-0 truncate" title={filename}>
           {filename}
         </span>

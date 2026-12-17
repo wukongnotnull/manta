@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
@@ -53,22 +54,24 @@ export function MobileSettingsPane({
                 'auto.components.settings.MobileSettingsPane.installIntro',
                 'Install Orca Mobile from the'
               )}{' '}
-              <button
+              <Button
                 type="button"
                 onClick={(event) => openAppHttpLink(ORCA_IOS_APP_STORE_URL, { event })}
-                className="cursor-pointer underline underline-offset-2 hover:text-foreground"
+                variant="link-underlined"
+                size="inlineInherit"
               >
                 {t('auto.components.settings.MobileSettingsPane.b5a2ed83ff', 'App Store')}
-              </button>
+              </Button>
               {' · '}
-              <button
+              <Button
                 type="button"
                 // Link the pinned release APK until Android distribution moves to Google Play.
                 onClick={(event) => openAppHttpLink(ORCA_ANDROID_APK_URL, { event })}
-                className="cursor-pointer underline underline-offset-2 hover:text-foreground"
+                variant="link-underlined"
+                size="inlineInherit"
               >
                 {t('auto.components.settings.MobileSettingsPane.androidApkLabel', 'Android APK')}
-              </button>
+              </Button>
               {t('auto.components.settings.MobileSettingsPane.installOutro', ', then pair below.')}
             </p>
             <MobileRelayBetaNotice />

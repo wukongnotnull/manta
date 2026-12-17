@@ -132,10 +132,11 @@ export function GHEditSectionStatusPopover({
             ) : null}
             <div className="scrollbar-sleek max-h-72 overflow-y-auto pr-1">
               {directDuplicateTarget ? (
-                <button
+                <Button
                   type="button"
                   onClick={() => onCloseAsDuplicate(directDuplicateTarget)}
-                  className="flex w-full items-center gap-2 rounded-sm px-2 py-2 text-left hover:bg-accent"
+                  variant="picker-item"
+                  size="picker-item"
                 >
                   <Copy className="size-4 text-primary" />
                   <span className="min-w-0 flex-1 text-[12px] font-medium">
@@ -143,7 +144,7 @@ export function GHEditSectionStatusPopover({
                       value0: directDuplicateTarget
                     })}
                   </span>
-                </button>
+                </Button>
               ) : null}
               {filteredDuplicateCandidates.map((candidate) => (
                 <button
@@ -179,56 +180,56 @@ export function GHEditSectionStatusPopover({
           </div>
         ) : (
           <>
-            <button
+            <Button
               type="button"
               onClick={() => {
                 onStateChange('open')
                 onOpenChange(false)
               }}
-              className={cn(
-                'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[12px] hover:bg-accent',
-                localState === 'open' && 'bg-accent/50'
-              )}
+              variant="picker-item"
+              size="picker-item"
+              aria-pressed={localState === 'open'}
             >
               <CircleDot className="size-4 text-muted-foreground" />
               {t('auto.components.GitHubItemDialog.dc1ca081a8', 'Open')}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               onClick={() => {
                 onStateChange('closed', { stateReason: 'completed' })
                 onOpenChange(false)
               }}
-              className={cn(
-                'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent',
-                localState === 'closed' && 'bg-accent/50'
-              )}
+              variant="picker-item"
+              size="picker-item"
+              aria-pressed={localState === 'closed'}
             >
               <Check className="size-4 text-muted-foreground" />
               {t('auto.components.TaskPage.closeAsCompleted', 'Close as completed')}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               onClick={() => {
                 onStateChange('closed', { stateReason: 'not_planned' })
                 onOpenChange(false)
               }}
-              className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent"
+              variant="picker-item"
+              size="picker-item"
             >
               <Ban className="size-4 text-muted-foreground" />
               {t('auto.components.TaskPage.closeAsNotPlanned', 'Close as not planned')}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               onClick={onOpenDuplicatePicker}
-              className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent"
+              variant="picker-item"
+              size="picker-item"
             >
               <Copy className="size-4 text-muted-foreground" />
               <span className="min-w-0 flex-1 truncate">
                 {t('auto.components.TaskPage.closeAsDuplicate', 'Close as duplicate')}
               </span>
               <ChevronRight className="size-3.5 text-muted-foreground" />
-            </button>
+            </Button>
           </>
         )}
       </PopoverContent>

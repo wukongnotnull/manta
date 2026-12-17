@@ -269,14 +269,14 @@ export function AddressPicker({
           <Button
             id={id}
             type="button"
-            variant="outline"
+            variant="combobox"
             size="sm"
             role="combobox"
             aria-controls={pickerOpen ? listId : undefined}
             aria-expanded={pickerOpen}
             aria-label={triggerAriaLabel}
             disabled={disabled}
-            className={cn('w-fit min-w-0 justify-between px-3 font-normal', className)}
+            className={cn('w-fit', className)}
           >
             <span className="min-w-0 flex-1 truncate text-left">
               {selectedOption?.label ?? placeholder}

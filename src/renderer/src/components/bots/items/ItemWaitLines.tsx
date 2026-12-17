@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 // An item's Activity lines for its linked automations: "<agent> set wait <name>", and how each ended
 // with a link to the chat its run woke. Never what the run did: that chat says so.
 import { useTranslate } from '@/i18n/use-translate'
@@ -63,16 +64,17 @@ export function ItemWaitEndedLine({
       {chatId ? (
         <>
           {' · '}
-          <button
+          <Button
             type="button"
-            className="underline underline-offset-2 hover:text-foreground"
+            variant="link-underlined"
+            size="inlineInherit"
             onClick={() => {
               openBotSession(bot, chatId)
               onLinkOpened?.()
             }}
           >
             {t('bots.items.activity.openChat', 'Open chat')}
-          </button>
+          </Button>
         </>
       ) : null}
     </>
