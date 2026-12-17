@@ -1,10 +1,13 @@
 const {
   chmodSync,
   copyFileSync,
+  cpSync,
   existsSync,
   lstatSync,
+  mkdirSync,
   readdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   writeFileSync
 } = require('node:fs')
@@ -613,6 +616,7 @@ module.exports = {
         context.appOutDir,
         `${context.packager.appInfo.productFilename}.app`
       )
+      injectStagedMacCompileCaches(universalAppPath, context.appOutDir)
       await signMacComputerUseHelper(join(resourcesDir, 'Orca Computer Use.app'), context.packager)
       const menuBarApp = join(resourcesDir, 'Orca Menu Bar.app')
       if (existsSync(join(menuBarApp, 'Contents', 'MacOS', 'orca-menu-bar'))) {
@@ -959,6 +963,11 @@ module.exports = {
       productFilename: context.packager.appInfo.productFilename,
       executableName: context.packager.executableName
     })
+    // Universal slices cannot keep arch-tagged caches inside the app: @electron/universal aborts
+    // on files unique to one slice. Stash them and inject both into the merged bundle at arch=4.
+    if (isMacUniversalSlice) {
+      relocateMacSliceCompileCache(context.appOutDir, resourcesDir, packagedArch)
+    }
   },
   win: {
     executableName: 'Manta',
@@ -1263,6 +1272,64 @@ function chmodUnixCliLaunchers(resourcesDir, electronPlatformName) {
     // Public shell commands need executable extraResources modes despite source/packager drift.
     chmodSync(launcherPath, 0o755)
   }
+}
+
+// Universal-merge staging for per-arch compile caches: each slice generates its own
+// `Contents/Resources/node-compile-cache/v{node}-{arch}-{hash}/` + manifest.json inside afterPack,
+// but @electron/universal aborts on files unique to one slice, so slices stash theirs beside dist/
+// and the arch=4 pass injects both arch tag dirs with a merged manifest.
+const MAC_COMPILE_CACHE_STAGING_DIRNAME = 'node-compile-cache-staging'
+
+function relocateMacSliceCompileCache(appOutDir, resourcesDir, packagedArch) {
+  const cacheDir = join(resourcesDir, 'node-compile-cache')
+  if (!existsSync(cacheDir)) {
+    return
+  }
+  const stagingRoot = join(appOutDir, '..', MAC_COMPILE_CACHE_STAGING_DIRNAME)
+  const stagingDir = join(stagingRoot, packagedArch)
+  rmSync(stagingDir, { recursive: true, force: true })
+  mkdirSync(stagingRoot, { recursive: true })
+  renameSync(cacheDir, stagingDir)
+}
+
+function injectStagedMacCompileCaches(universalAppPath, appOutDir) {
+  const stagingRoot = join(appOutDir, '..', MAC_COMPILE_CACHE_STAGING_DIRNAME)
+  if (!existsSync(stagingRoot)) {
+    return
+  }
+  const cacheDir = join(universalAppPath, 'Contents', 'Resources', 'node-compile-cache')
+  const byArch = {}
+  let injected = 0
+  mkdirSync(cacheDir, { recursive: true })
+  for (const arch of ['x64', 'arm64']) {
+    const stagedDir = join(stagingRoot, arch)
+    if (!existsSync(stagedDir)) {
+      continue
+    }
+    for (const entry of readdirSync(stagedDir, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        cpSync(join(stagedDir, entry.name), join(cacheDir, entry.name), { recursive: true })
+        injected += 1
+      }
+    }
+    const manifestPath = join(stagedDir, 'manifest.json')
+    if (existsSync(manifestPath)) {
+      byArch[arch] = JSON.parse(readFileSync(manifestPath, 'utf8'))
+    }
+  }
+  rmSync(stagingRoot, { recursive: true, force: true })
+  if (injected === 0) {
+    rmSync(cacheDir, { recursive: true, force: true })
+    return
+  }
+  const preferred = byArch.arm64 ?? Object.values(byArch)[0]
+  writeFileSync(
+    join(cacheDir, 'manifest.json'),
+    JSON.stringify({ tag: preferred.tag, entries: preferred.entries, byArch })
+  )
+  console.log(
+    `[mac-universal-compile-cache] injected ${injected} arch cache dir(s) into ${cacheDir}`
+  )
 }
 
 function stripGroupWorldWritePermissions(rootDir) {
