@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import { FileText, GitPullRequest, Lock } from 'lucide-react'
 import { cn } from '@/lib/class-names'
@@ -54,13 +55,15 @@ export default function ProjectBoardCard({
         {Glyph ? <Glyph className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" /> : null}
         <div className="min-w-0 flex-1">
           {clickable ? (
-            <button
+            <Button
               type="button"
               onClick={onOpenDialog}
-              className="block w-full cursor-pointer text-left text-xs font-medium leading-snug hover:underline"
+              variant="link-quiet"
+              size="inlineInherit"
+              className="block w-full"
             >
-              <span className="line-clamp-2">{title}</span>
-            </button>
+              <span className="line-clamp-2 leading-snug">{title}</span>
+            </Button>
           ) : (
             <span
               className={cn(

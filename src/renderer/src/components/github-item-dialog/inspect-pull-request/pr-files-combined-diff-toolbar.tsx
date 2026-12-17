@@ -58,24 +58,22 @@ export function PRFilesCombinedDiffToolbar({
         </span>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <button
+        <Button
+          variant="picker-item"
+          size="picker-item"
           type="button"
-          className="min-w-20 text-left text-xs text-muted-foreground transition-colors hover:text-foreground"
+          className="min-w-20"
           onClick={onToggleAllCollapsed}
         >
           {allSectionsCollapsed
             ? t('auto.components.GitHubItemDialog.3c19ec3069', 'Expand All')
             : t('auto.components.GitHubItemDialog.d00a0a7f8f', 'Collapse All')}
-        </button>
-        <button
-          type="button"
-          className="min-w-24 rounded border border-border px-2 py-0.5 text-center text-xs text-muted-foreground transition-colors hover:text-foreground"
-          onClick={onToggleSideBySide}
-        >
+        </Button>
+        <Button variant="outline" size="xs" type="button" onClick={onToggleSideBySide}>
           {sideBySide
             ? t('auto.components.GitHubItemDialog.6e43a16435', 'Inline')
             : t('auto.components.GitHubItemDialog.31770bef03', 'Side by Side')}
-        </button>
+        </Button>
       </div>
     </div>
   )

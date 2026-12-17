@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useCallback, useRef, useState } from 'react'
 import { useNativeChatPaneLifetimeEffect } from '../../pane/ownership/native-chat-pane-lifetime'
 import { Check, Copy } from 'lucide-react'
@@ -53,19 +54,20 @@ export function NativeChatCopyButton({
     : (copyLabel ?? t('components.native-chat.copyMessage.copy', 'Copy message'))
 
   return (
-    <button
+    <Button
+      variant="ghost"
+      size="icon-xs"
       type="button"
       onClick={handleCopy}
       aria-label={label}
       title={label}
       className={cn(
-        'flex size-6 shrink-0 items-center justify-center rounded-md text-chat-foreground-faint transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         className,
         // After className, so a caller's tone never hides the copied check.
         copied && 'text-status-success'
       )}
     >
       {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-    </button>
+    </Button>
   )
 }

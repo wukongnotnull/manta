@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React, { useCallback, useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -83,19 +84,17 @@ export function SshUnrestoredPortRow({
               )}
         </div>
       </div>
-      <button
+      <Button
+        variant="ghost"
+        size="icon-xs"
         type="button"
-        className={cn(
-          'p-1 rounded hover:bg-accent transition-colors text-muted-foreground hover:text-foreground',
-          removing && 'opacity-50'
-        )}
         onClick={(event) => void handleRemove(event)}
         disabled={removing}
         aria-label={t('auto.components.right.sidebar.PortsPanel.e740075063', 'Remove')}
         title={t('auto.components.right.sidebar.PortsPanel.e740075063', 'Remove')}
       >
         <Trash2 size={13} />
-      </button>
+      </Button>
     </div>
   )
 }

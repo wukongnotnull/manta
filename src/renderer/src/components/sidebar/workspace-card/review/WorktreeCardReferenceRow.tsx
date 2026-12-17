@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import type { MouseEvent, ReactNode } from 'react'
 import { Circle, GitMerge, GitPullRequest } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -128,9 +129,11 @@ export function WorktreeCardReferenceRow({
             <HoverScrollText>{title}</HoverScrollText>
           </a>
         ) : (
-          <button
+          <Button
             type="button"
-            className="block w-full rounded-sm text-left text-xs font-medium leading-snug outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+            variant="link-quiet"
+            size="inlineInherit"
+            className="block w-full"
             disabled={!onManage}
             aria-label={t('workspace.links.openItem', 'Open {{label}}', {
               label
@@ -139,7 +142,7 @@ export function WorktreeCardReferenceRow({
             onKeyDown={(event) => event.stopPropagation()}
           >
             <HoverScrollText>{title}</HoverScrollText>
-          </button>
+          </Button>
         )}
         <div
           ref={stale ? observeOffscreenAnimation : undefined}

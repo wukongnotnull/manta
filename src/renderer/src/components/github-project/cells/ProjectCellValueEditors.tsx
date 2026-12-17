@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React, { useState } from 'react'
 import { Plus } from 'lucide-react'
@@ -39,16 +40,18 @@ export function ProjectTextCell({
   }
   if (!editing) {
     return (
-      <button
+      <Button
         type="button"
         onClick={() => {
           setDraft(value)
           setEditing(true)
         }}
-        className="flex h-full w-full cursor-pointer items-center px-1 text-left text-xs hover:underline"
+        variant="link-quiet"
+        size="inlineInherit"
+        className="flex h-full w-full"
       >
         {value || <EmptyProjectCell label={placeholder} />}
-      </button>
+      </Button>
     )
   }
   const commit = (): void => {

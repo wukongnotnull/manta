@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import { ChevronRight } from 'lucide-react'
 import {
@@ -114,29 +115,26 @@ export function SectionMenu({
           : t('auto.components.github.PRFilterSections.filterIssues', 'Filter issues')}
       </div>
       {rows.map((row) => (
-        <button
+        <Button
           key={row.key}
           type="button"
           onClick={() => onPick(row.key)}
-          className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left transition hover:bg-muted/50"
+          variant="picker-item"
+          size="picker-item"
         >
           <span>{row.label}</span>
           <span className="flex items-center gap-1 text-muted-foreground">
             {row.value ? <span className="max-w-[140px] truncate">{row.value}</span> : null}
             <ChevronRight className="size-3.5" />
           </span>
-        </button>
+        </Button>
       ))}
       {onClearAll ? (
         <>
           <div className="my-1 h-px bg-border" />
-          <button
-            type="button"
-            onClick={onClearAll}
-            className="w-full px-3 py-1.5 text-left text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
-          >
+          <Button variant="picker-item" size="picker-item" type="button" onClick={onClearAll}>
             {t('auto.components.github.PRFilterSections.30ebb6ca44', 'Clear all filters')}
-          </button>
+          </Button>
         </>
       ) : null}
     </div>

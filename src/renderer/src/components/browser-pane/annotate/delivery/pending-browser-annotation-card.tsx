@@ -170,16 +170,17 @@ export function PendingBrowserAnnotationCard({
                 </span>
                 <span className="truncate font-medium">{selectedElementChipLabel(item)}</span>
                 {isMultiTarget && onRemoveElement ? (
-                  <button
+                  <Button
                     type="button"
                     onClick={() => onRemoveElement(index)}
                     aria-label={t('browser.annotateSelection.remove', 'Remove element {{index}}', {
                       index: index + 1
                     })}
-                    className="shrink-0 rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    variant="ghost"
+                    size="icon-xs"
                   >
                     <X className="size-3" />
-                  </button>
+                  </Button>
                 ) : null}
               </span>
             ))}

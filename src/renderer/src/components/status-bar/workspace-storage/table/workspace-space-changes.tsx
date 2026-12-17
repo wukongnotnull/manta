@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useMemo, useState } from 'react'
 import { ChevronRight } from 'lucide-react'
 import type { GitStatusEntry } from '../../../../../../shared/git/status/git-status-types'
@@ -82,12 +83,13 @@ export function WorkspaceSpaceChanges({
             getRowKey={(entry) => `${entry.area}:${entry.path}`}
             announceListPosition
             renderRow={(entry) => (
-              <button
+              <Button
                 key={`${entry.area}:${entry.path}`}
                 type="button"
                 disabled={!canOpen}
                 onClick={() => openWorkspaceSpaceChange(worktree, entry)}
-                className="flex min-h-9 w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:opacity-50"
+                variant="picker-item"
+                size="picker-item"
               >
                 <FileTypeIcon
                   filePath={entry.path}
@@ -113,7 +115,7 @@ export function WorkspaceSpaceChanges({
                 <span style={{ color: STATUS_COLORS[entry.status] }}>
                   {STATUS_LABELS[entry.status]}
                 </span>
-              </button>
+              </Button>
             )}
           />
           {rows.length === 0 ? (

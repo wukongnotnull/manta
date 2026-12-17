@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React, { useCallback, useRef, useState } from 'react'
 import {
   Bot,
@@ -231,9 +232,10 @@ export function CommentMoreMenu({
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
-        <button
+        <Button
           type="button"
-          className="shrink-0 rounded p-1 text-muted-foreground/40 transition-colors hover:bg-accent hover:text-foreground"
+          variant="ghost"
+          size="icon-xs"
           aria-label={t(
             'auto.components.right.sidebar.checks.panel.content.74c6885b8a',
             'More comment actions'
@@ -241,8 +243,8 @@ export function CommentMoreMenu({
           title={t('auto.components.right.sidebar.checks.panel.content.1abb17aac9', 'More')}
           onClick={(event) => event.stopPropagation()}
         >
-          <MoreHorizontal className="size-3" />
-        </button>
+          <MoreHorizontal className="size-3 text-muted-foreground/40" />
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={4}>
         {hasQueue ? (

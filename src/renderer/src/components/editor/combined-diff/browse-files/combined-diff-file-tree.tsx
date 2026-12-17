@@ -240,10 +240,11 @@ function CombinedDiffFileTreePanel({
                 {availableExtensions.map((extension) => {
                   const checked = !excludedExtensions.has(extension)
                   return (
-                    <button
+                    <Button
                       key={extension}
                       type="button"
-                      className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs transition-colors hover:bg-accent hover:text-accent-foreground"
+                      variant="picker-item"
+                      size="picker-item"
                       onClick={() => toggleExtension(extension)}
                     >
                       <Check
@@ -257,14 +258,15 @@ function CombinedDiffFileTreePanel({
                             )
                           : extension}
                       </span>
-                    </button>
+                    </Button>
                   )
                 })}
               </div>
               <div className="border-t border-border py-1">
-                <button
+                <Button
                   type="button"
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs transition-colors hover:bg-accent hover:text-accent-foreground"
+                  variant="picker-item"
+                  size="picker-item"
                   onClick={() =>
                     setTreeState((prev) => ({ ...prev, includeViewed: !prev.includeViewed }))
                   }
@@ -275,15 +277,16 @@ function CombinedDiffFileTreePanel({
                   <span className="min-w-0 flex-1 truncate">
                     {t('auto.components.editor.CombinedDiffFileTree.be119cb9d1', 'Viewed files')}
                   </span>
-                </button>
+                </Button>
                 {activeFilterCount > 0 && (
-                  <button
+                  <Button
+                    variant="picker-item"
+                    size="picker-item"
                     type="button"
-                    className="w-full px-3 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                     onClick={resetFilters}
                   >
                     {t('auto.components.editor.CombinedDiffFileTree.eafe1aeb53', 'Reset filters')}
-                  </button>
+                  </Button>
                 )}
               </div>
             </PopoverContent>

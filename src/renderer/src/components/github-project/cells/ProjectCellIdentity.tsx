@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React from 'react'
 import { FileText, GitPullRequest, Lock } from 'lucide-react'
@@ -41,13 +42,15 @@ export function ProjectTitleCell({
     return <div className="flex items-center gap-2">{content}</div>
   }
   return (
-    <button
+    <Button
       type="button"
       onClick={onOpenDialog}
-      className="flex h-full w-full min-w-0 cursor-pointer items-center text-left hover:underline"
+      variant="link-quiet"
+      size="inlineInherit"
+      className="flex h-full w-full min-w-0"
     >
       {content}
-    </button>
+    </Button>
   )
 }
 

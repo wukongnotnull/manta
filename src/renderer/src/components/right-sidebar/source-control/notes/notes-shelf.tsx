@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useDiffCommentView } from '@/components/diff-comments/use-diff-comment-owner'
 import type { AppState } from '@/store/types'
 import React from 'react'
@@ -73,9 +74,10 @@ export function SourceControlNotesShelf({
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
                     type="button"
-                    className="inline-flex size-6 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                     onClick={() => void handleCopyDiffComments()}
                     aria-label={t(
                       'auto.components.right.sidebar.SourceControl.3baf6c77b4',
@@ -87,7 +89,7 @@ export function SourceControlNotesShelf({
                     ) : (
                       <Copy className="size-3.5" />
                     )}
-                  </button>
+                  </Button>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>
                   {t('auto.components.right.sidebar.SourceControl.eae2d051af', 'Copy all notes')}
@@ -100,16 +102,17 @@ export function SourceControlNotesShelf({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <DropdownMenuTrigger asChild>
-                    <button
+                    <Button
+                      variant="ghost"
+                      size="icon-xs"
                       type="button"
-                      className="inline-flex size-6 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                       aria-label={t(
                         'auto.components.right.sidebar.SourceControl.2fe2a67580',
                         'More note actions'
                       )}
                     >
                       <MoreHorizontal className="size-3.5" />
-                    </button>
+                    </Button>
                   </DropdownMenuTrigger>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>

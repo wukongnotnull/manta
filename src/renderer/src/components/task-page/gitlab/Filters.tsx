@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import type { TaskPageComposerActionsModel } from '../use-task-page-composer-actions'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -18,19 +19,20 @@ function FilterChip({
   onSelect: () => void
 }): React.JSX.Element {
   return (
-    <button
+    <Button
+      variant="outline"
+      size="xs"
       type="button"
       aria-pressed={active}
       onClick={onSelect}
       className={cn(
-        'rounded-md border px-2 py-1 text-xs transition',
         active
           ? 'border-border/50 bg-foreground/90 text-background backdrop-blur-md'
           : 'border-border/50 bg-transparent text-foreground hover:bg-muted/50'
       )}
     >
       {label}
-    </button>
+    </Button>
   )
 }
 

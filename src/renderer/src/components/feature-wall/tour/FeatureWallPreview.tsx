@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import type { JSX } from 'react'
 import { ChevronRight } from 'lucide-react'
@@ -75,7 +76,7 @@ export function RelatedFeatures(props: {
       <ul className="flex flex-col gap-1" role="list">
         {items.map((tile) => (
           <li key={tile.id}>
-            <button
+            <Button
               type="button"
               onClick={(event) => {
                 track('feature_wall_docs_clicked', {
@@ -86,11 +87,12 @@ export function RelatedFeatures(props: {
                 track('feature_wall_tile_clicked', { tile_id: tile.id })
                 openAppHttpLink(tile.docsUrl, { event })
               }}
-              className="inline-flex items-center gap-1.5 text-left text-[13px] hover:underline hover:underline-offset-2"
+              variant="link-quiet"
+              size="inlineInherit"
             >
               {getLocalizedFeatureWallTileTitle(tile.id)}
               <ChevronRight className="size-3 text-muted-foreground" />
-            </button>
+            </Button>
           </li>
         ))}
       </ul>

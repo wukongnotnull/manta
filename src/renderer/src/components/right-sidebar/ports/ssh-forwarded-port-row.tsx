@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React, { useCallback, useState } from 'react'
 import { Copy, ExternalLink, Pencil, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/class-names'
@@ -127,44 +128,45 @@ export function SshForwardedPortRow({
         )}
       </div>
       <div className="flex items-center gap-0.5 can-hover:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
-        <button
+        <Button
+          variant="ghost"
+          size="icon-xs"
           type="button"
-          className="p-1 rounded hover:bg-accent transition-colors text-muted-foreground hover:text-foreground"
           onClick={handleOpenBrowserButtonClick}
           title={openBrowserTitle}
         >
           <ExternalLink size={13} />
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-xs"
           type="button"
-          className="p-1 rounded hover:bg-accent transition-colors text-muted-foreground hover:text-foreground"
           onClick={handleCopyButtonClick}
           title={t('auto.components.right.sidebar.PortsPanel.1004af16ab', 'Copy {{value0}}', {
             value0: forwardedAddress
           })}
         >
           <Copy size={13} />
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-xs"
           type="button"
-          className="p-1 rounded hover:bg-accent transition-colors text-muted-foreground hover:text-foreground"
           onClick={handleEditButtonClick}
           title={t('auto.components.right.sidebar.PortsPanel.b3548e59f4', 'Edit')}
         >
           <Pencil size={13} />
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-xs"
           type="button"
-          className={cn(
-            'p-1 rounded hover:bg-accent transition-colors text-muted-foreground hover:text-foreground',
-            removing && 'opacity-50'
-          )}
           onClick={handleRemoveButtonClick}
           disabled={removing}
           title={t('auto.components.right.sidebar.PortsPanel.e740075063', 'Remove')}
         >
           <Trash2 size={13} />
-        </button>
+        </Button>
       </div>
     </div>
   )

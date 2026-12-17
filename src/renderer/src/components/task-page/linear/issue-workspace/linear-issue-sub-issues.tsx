@@ -190,12 +190,13 @@ export function LinearIssueSubIssues({
       {subIssues.length > 0 ? (
         <div className="mb-3 space-y-1">
           {subIssues.map((subIssue) => (
-            <button
+            <Button
               key={subIssue.id}
               type="button"
               onClick={() => void handleOpenSubIssue(subIssue)}
               disabled={openingSubIssueId !== null}
-              className="flex min-h-8 w-full min-w-0 items-center gap-2 rounded-md px-1.5 py-1 text-left text-sm text-muted-foreground transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              variant="picker-item"
+              size="picker-item"
             >
               <span className="shrink-0 font-mono text-xs">{subIssue.identifier}</span>
               <span className="min-w-0 flex-1 truncate">{subIssue.title}</span>
@@ -213,7 +214,7 @@ export function LinearIssueSubIssues({
               ) : (
                 <ArrowRight className="size-3.5 shrink-0" />
               )}
-            </button>
+            </Button>
           ))}
         </div>
       ) : null}

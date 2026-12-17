@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { getLinearSourceScope } from '../../../../store/slices/linear/linear-slice-scope'
 import { writeLinearIssue } from '../../../../lib/work-items/linear/linear-issue-write'
 import { taskProviderErrorMessage } from '../../../../lib/work-items/task-provider-error-copy'
@@ -135,17 +136,16 @@ export function LinearStateCell({
           </div>
         ) : states.data.length > 0 ? (
           states.data.map((state) => (
-            <button
+            <Button
+              variant="picker-item"
+              size="picker-item"
               key={state.id}
               type="button"
               onClick={() => {
                 handleStateChange(state.id)
                 setOpen(false)
               }}
-              className={cn(
-                'flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent',
-                currentStateId === state.id && 'bg-accent/50'
-              )}
+              aria-pressed={currentStateId === state.id}
             >
               <span
                 className="inline-block size-2 rounded-full"
@@ -154,7 +154,7 @@ export function LinearStateCell({
                 }}
               />
               {state.name}
-            </button>
+            </Button>
           ))
         ) : (
           <div className="px-2 py-3 text-center text-[12px] text-muted-foreground">

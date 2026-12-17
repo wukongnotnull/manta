@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import { AlertTriangle, GitBranch, X } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
@@ -36,7 +37,9 @@ export default function WorktreeCreationTabStrip({
           <GitBranch className="size-3.5 shrink-0 text-muted-foreground" />
         )}
         <span className="truncate font-medium text-foreground">{title}</span>
-        <button
+        <Button
+          variant="ghost"
+          size="icon-xs"
           type="button"
           title={t('auto.components.worktree.creation.WorktreeCreationPanel.532aea14ce', 'Cancel')}
           aria-label={t(
@@ -44,10 +47,9 @@ export default function WorktreeCreationTabStrip({
             'Cancel worktree creation'
           )}
           onClick={onCancel}
-          className="flex size-4 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <X className="size-3" />
-        </button>
+        </Button>
       </div>
     </div>
   )

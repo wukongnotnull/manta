@@ -195,13 +195,15 @@ export function RuntimeShareComputerSection({
               })}
             </span>
             <span aria-hidden>·</span>
-            <button
+            <Button
               type="button"
-              className="shrink-0 cursor-pointer rounded-sm text-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              variant="link-quiet"
+              size="inlineInherit"
+              className="shrink-0"
               onClick={() => setEditingName(true)}
             >
               {t('auto.components.settings.serverList.editName', 'Edit')}
-            </button>
+            </Button>
           </div>
         )}
         <DialogFooter>

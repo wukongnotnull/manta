@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import { ChevronRight } from 'lucide-react'
 import {
@@ -5,7 +6,6 @@ import {
   SingleSelectList,
   type PickerOption
 } from '@/components/github/PRFilterPickers'
-import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { translateUnassignedLabel } from '@/i18n/unassigned-label'
@@ -121,11 +121,12 @@ export function LinearIssueFilterSectionMenu({
   return (
     <div className="py-1 text-xs">
       {sections.map((section) => (
-        <button
+        <Button
           key={section.key}
           type="button"
           onClick={() => onOpenSection(section.key)}
-          className="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left transition hover:bg-muted/50"
+          variant="picker-item"
+          size="picker-item"
         >
           <span className="font-medium">{section.label}</span>
           <span className="inline-flex min-w-0 items-center gap-1 text-muted-foreground">
@@ -143,7 +144,7 @@ export function LinearIssueFilterSectionMenu({
             ) : null}
             <ChevronRight className="size-3.5 shrink-0" />
           </span>
-        </button>
+        </Button>
       ))}
     </div>
   )
@@ -220,12 +221,11 @@ export function LinearIssueFilterSectionDetail({
         <SectionBack onBack={onBack} />
         {section === 'assignee' ? (
           <div className="px-3 py-1.5">
-            <button
+            <Button
+              variant="picker-item"
+              size="picker-item"
               type="button"
-              className={cn(
-                'w-full rounded-md px-2 py-1.5 text-left text-xs transition hover:bg-muted/50',
-                value.assignee?.kind === 'unassigned' && 'bg-muted/40 font-medium'
-              )}
+              aria-pressed={value.assignee?.kind === 'unassigned'}
               onClick={() =>
                 onChange({
                   ...value,
@@ -234,7 +234,7 @@ export function LinearIssueFilterSectionDetail({
               }
             >
               {translateUnassignedLabel()}
-            </button>
+            </Button>
           </div>
         ) : null}
         <p className="px-3 py-2 text-xs text-muted-foreground">{teamRequiredMessage}</p>

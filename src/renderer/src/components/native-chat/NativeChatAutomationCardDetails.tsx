@@ -100,16 +100,18 @@ function RecentRuns({
     >
       {runs.map((run) => (
         <li key={run.id}>
-          <button
+          <Button
             type="button"
-            className="flex w-full min-w-0 items-baseline justify-between gap-3 rounded-md px-1 py-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            variant="picker-item"
+            size="picker-item"
+            className="items-baseline"
             onClick={() => openBotAutomation(hostId, automationId, run.id)}
           >
             <span className="min-w-0 truncate text-sm text-foreground">{run.title}</span>
             <span className="shrink-0 text-xs text-muted-foreground">
               {formatUiRelativeTime(run.createdAt - now)}
             </span>
-          </button>
+          </Button>
         </li>
       ))}
     </ul>

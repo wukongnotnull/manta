@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { RailPageFilterButton } from '@/components/rail-page/RailPageToolbar'
@@ -92,7 +93,7 @@ function ActivePill({
           </TooltipContent>
         </Tooltip>
       ) : null}
-      <button
+      <Button
         type="button"
         aria-label={t(
           'auto.components.linear-issue-attribute-filter-dropdowns.removeFilter',
@@ -100,10 +101,11 @@ function ActivePill({
           { value0: label }
         )}
         onClick={onClear}
-        className="rounded-full p-0.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
+        variant="ghost"
+        size="icon-xs"
       >
         <X className="size-3" />
-      </button>
+      </Button>
     </span>
   )
 }
@@ -380,16 +382,17 @@ export default function LinearIssueAttributeFilterDropdowns({
             )}
             {activeCount > 0 ? (
               <div className="border-t border-border/50 p-2">
-                <button
+                <Button
                   type="button"
-                  className="w-full rounded-md px-2 py-1.5 text-left text-xs text-muted-foreground transition hover:bg-muted/50 hover:text-foreground"
+                  variant="picker-item"
+                  size="picker-item"
                   onClick={() => onChange(emptyLinearIssueAttributeFilter())}
                 >
                   {t(
                     'auto.components.linear-issue-attribute-filter-dropdowns.clearAll',
                     'Clear all filters'
                   )}
-                </button>
+                </Button>
               </div>
             ) : null}
           </>

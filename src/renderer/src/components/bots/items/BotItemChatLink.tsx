@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { ExternalLink, House, MessageSquare } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../../shared/bot-types'
@@ -18,7 +19,7 @@ export function BotItemChatLink({
   const onLinkOpened = useBotItemLinkOpened()
   const ChatIcon = chat.isHome ? House : MessageSquare
   return (
-    <button
+    <Button
       type="button"
       disabled={!chat.sessionId}
       title={
@@ -26,7 +27,9 @@ export function BotItemChatLink({
           ? t('bots.items.chatDeletedFallback', 'Original chat was deleted. Opens Home Chat.')
           : undefined
       }
-      className="flex min-w-0 items-center gap-1.5 text-foreground hover:underline disabled:pointer-events-none disabled:text-muted-foreground"
+      variant="link-quiet"
+      size="inlineInherit"
+      className="flex min-w-0"
       onClick={() => {
         if (!chat.sessionId) {
           return
@@ -38,6 +41,6 @@ export function BotItemChatLink({
       <ChatIcon className="size-3 shrink-0 text-muted-foreground" />
       <span className="truncate">{title}</span>
       {chat.sessionId ? <ExternalLink className="size-3 shrink-0 text-muted-foreground" /> : null}
-    </button>
+    </Button>
   )
 }

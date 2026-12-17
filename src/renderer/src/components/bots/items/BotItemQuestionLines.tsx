@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 // A Needs you comment's question footer: under the body, each question line (`--ask`) with its quick
 // replies. While the item waits on it, the open line reads bold over its reply rows (BotItemQuickReplyRows).
 // One question: a quick reply posts its words as the owner's comment, and Alt- or Shift-click puts them
@@ -251,13 +252,15 @@ export function BotItemQuestionLines({
         })}
       </div>
       {shownEnd === 'replaced' && onShowLive ? (
-        <button
+        <Button
           type="button"
-          className="mt-1.5 block rounded-sm text-xs text-muted-foreground outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring/50"
+          variant="link-quiet"
+          size="inlineInherit"
+          className="mt-1.5 block"
           onClick={onShowLive}
         >
           {t('bots.items.ask.replacedByNewer', 'Replaced by a newer question')}
-        </button>
+        </Button>
       ) : shownEnd ? (
         <div className="mt-1.5 text-xs text-muted-foreground">
           {shownEnd === 'skipped'

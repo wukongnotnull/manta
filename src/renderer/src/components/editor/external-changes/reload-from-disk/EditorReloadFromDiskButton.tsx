@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useEffect, useRef } from 'react'
 import { LoaderCircle, RefreshCw } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -49,13 +50,15 @@ export function EditorReloadFromDiskButton({
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>
-            <button
+            <Button
+              variant="ghost"
+              size="icon-xs"
               type="button"
               // Why aria-disabled, not disabled: the button keeps focus and looks unchanged until the spinner shows.
               aria-disabled={busy || undefined}
               aria-busy={spinner || undefined}
               aria-label={ariaLabel}
-              className="p-1 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors flex-shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="flex-shrink-0"
               onFocus={() => {
                 focusedRef.current = true
               }}
@@ -76,7 +79,7 @@ export function EditorReloadFromDiskButton({
               ) : (
                 <RefreshCw size={14} />
               )}
-            </button>
+            </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={4}>
             {tooltip}
