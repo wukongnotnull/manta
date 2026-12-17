@@ -1,6 +1,6 @@
 # Screen UX review rubric
 
-Use this rubric when reviewing any Orca IDE screen, screenshot, or prototype, and when polishing a whole screen or flow. Core rules: [`docs/STYLEGUIDE.md`](../STYLEGUIDE.md#ux-rules). A good review names the highest-impact friction first, then gives concrete changes the implementer can make.
+Use this rubric when reviewing any Manta screen, screenshot, or prototype. Check the [surface, typography and action hierarchy](../STYLEGUIDE.md) in both themes. Name the highest-impact friction first, then give concrete changes the implementer can make.
 
 ## Review output format
 

@@ -23,13 +23,13 @@ export const commandItemVariants = cva('', {
     selection: {
       default: '',
       palette: 'jump-palette-item',
-      menu: 'data-[selected=true]:bg-black/8 data-[selected=true]:text-popover-foreground dark:data-[selected=true]:bg-white/14'
+      menu: 'data-[selected=true]:bg-selected data-[selected=true]:text-popover-foreground'
     },
     density: {
       default: '',
       workspace: 'px-3 py-2 text-xs',
       flush: 'p-0',
-      menu: 'rounded-md px-2.5 py-[5px] text-[13px] leading-4',
+      menu: 'rounded-md px-2.5 py-[5px] text-footnote leading-4',
       // Title + subtitle rows in a field-anchored picker: 40px with the check column 6px in from a p-1 list.
       picker: 'min-h-10 gap-2 rounded-md py-1 pr-1 pl-1.5'
     },
@@ -55,13 +55,12 @@ export const commandInputVariants = cva('flex items-center bg-muted/30 px-3 py-1
   variants: {
     variant: {
       default: 'border-b border-border',
-      framed: 'rounded-md border border-input',
+      framed: 'rounded-lg border border-input bg-field focus-within:border-ring',
       menu: 'h-8 border-b border-menu-separator bg-transparent px-2.5 py-0',
       pill: 'h-9 rounded-md border border-transparent bg-muted/70 px-2.5 py-0 transition-[background-color,border-color] focus-within:border-border focus-within:bg-background',
       // 36px search over `picker` rows; px-2.5 puts the icon on the rows' check column.
       picker: 'h-9 border-b border-border px-2.5 py-0',
-      palette:
-        'rounded-lg border border-border/55 bg-muted/28 px-3 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
+      palette: 'rounded-lg border border-border bg-field px-3 py-1 shadow-xs'
     }
   },
   defaultVariants: { variant: 'default' }
@@ -80,15 +79,15 @@ export const commandVariants = cva(
       density: {
         default: '',
         // Why: matches DropdownMenuItem type so a searchable picker reads like its sibling menus.
-        menu: '[&_[cmdk-item]]:py-[4px] [&_[cmdk-item]]:text-[12px]',
+        menu: '[&_[cmdk-item]]:py-1 [&_[cmdk-item]]:text-xs',
         // Why: the agent picker's compact list: inset pill search over rounded 32px model rows.
         model: [
           '[&_[cmdk-group]]:p-1',
-          '[&_[cmdk-item]]:h-8 [&_[cmdk-item]]:rounded-md [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-0 [&_[cmdk-item]]:text-[13px]'
+          '[&_[cmdk-item]]:h-8 [&_[cmdk-item]]:rounded-md [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-0 [&_[cmdk-item]]:text-footnote'
         ],
         // Why: the in-chat switcher's full-bleed 36px square rows matching the approved mock.
         switcher:
-          'rounded-none [&_[cmdk-group]]:p-0 [&_[cmdk-item]]:h-9 [&_[cmdk-item]]:cursor-pointer [&_[cmdk-item]]:gap-2 [&_[cmdk-item]]:rounded-none [&_[cmdk-item]]:px-2.5 [&_[cmdk-item]]:py-0 [&_[cmdk-item]]:text-[13px] [&_[cmdk-item]]:leading-[18.57px]',
+          'rounded-none [&_[cmdk-group]]:p-0 [&_[cmdk-item]]:h-9 [&_[cmdk-item]]:cursor-pointer [&_[cmdk-item]]:gap-2 [&_[cmdk-item]]:rounded-none [&_[cmdk-item]]:px-2.5 [&_[cmdk-item]]:py-0 [&_[cmdk-item]]:text-footnote [&_[cmdk-item]]:leading-[18.57px]',
         // Why: a flat launcher card (split-pane landing): field on a divider over a fixed-height list of 36px rows.
         card: [
           'rounded-[12px] border border-border',
@@ -104,7 +103,7 @@ export const commandVariants = cva(
       {
         density: 'menu',
         className:
-          '[&_[cmdk-empty]]:text-[12px] [&_[cmdk-input-wrapper]_svg]:size-3.5 [&_[cmdk-input]]:h-8 [&_[cmdk-input]]:text-[12px] [&_[cmdk-item]]:rounded-md [&_[cmdk-item]]:leading-[17px] [&_[cmdk-item]]:font-[450]'
+          '[&_[cmdk-empty]]:text-xs [&_[cmdk-input-wrapper]_svg]:size-3.5 [&_[cmdk-input]]:h-8 [&_[cmdk-input]]:text-xs [&_[cmdk-item]]:rounded-md [&_[cmdk-item]]:leading-[17px] [&_[cmdk-item]]:font-[450]'
       }
     ],
     defaultVariants: { surface: 'default', density: 'default' }

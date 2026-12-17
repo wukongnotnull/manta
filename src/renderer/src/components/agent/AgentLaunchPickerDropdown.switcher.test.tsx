@@ -191,7 +191,6 @@ it('renders the 38px full-width search bar, clear button, and Legacy badge in sw
   const input = search()
   expect(input.getAttribute('placeholder')).toBe('Search all models and agents…')
   expect(input.getAttribute('aria-label')).toBe('Search all models and agents…')
-  expect(input.className).toContain('text-[13px]')
   const wrap = input.closest('[data-cmdk-input-wrapper]')
   expect(wrap?.className).toMatch(/h-\[38px\].*border-b|border-b.*h-\[38px\]/)
   expect(wrap?.querySelector('svg')?.getAttribute('class')).toMatch(

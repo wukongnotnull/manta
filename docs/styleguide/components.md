@@ -24,7 +24,14 @@ Variants in priority order:
 | `link`        | Inline text actions inside paragraphs.                             |
 | `destructive` | Delete, discard, irreversible. Never for Cancel.                   |
 
-Sizes are defined in `button.tsx` (`default`, `sm`, `xs`, `lg`, plus `icon`, `icon-xs`, `icon-sm`, `icon-lg`). Match the size to the surrounding row height — don't drop a `default` button into a 28px toolbar.
+Use the [open-claude-ui action scale](https://github.com/Caho1/open-claude-ui/blob/c89e1b38/code-examples/CdsButton.tsx) in `button.tsx`. Match the control to its row. Preserve the named toolbar, pane and compact variants where the host owns the geometry.
+
+| Size      | Icon equivalent | Height | Corner | Type              |
+| --------- | --------------- | ------ | ------ | ----------------- |
+| `xs`      | `icon-xs`       | 24px   | 6px    | `text-control-xs` |
+| `sm`      | `icon-sm`       | 28px   | 8px    | `text-xs`         |
+| `default` | `icon`          | 32px   | 8px    | `text-sm`         |
+| `lg`      | `icon-lg`       | 40px   | 12px   | `text-heading`    |
 
 Buttons inside `DialogFooter` get an outline on hover, a solid `ring` outline on keyboard focus (`:focus-visible`, so an auto-focused action usually shows no ring when the dialog opens from a click; Chromium may still show it after keyboard input), and a closer outline while pressed (see `main.css`). Disabled and `aria-disabled` buttons skip these cues; a focusable `aria-disabled` button keeps the default `focus-visible` ring. Keep these cues scoped to dialog actions; elsewhere buttons use the default `focus-visible` ring only — toolbar and icon buttons should not get hover outlines.
 

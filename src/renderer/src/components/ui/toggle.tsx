@@ -5,7 +5,7 @@ import * as TogglePrimitive from 'radix-ui/toggle'
 import { cn } from '@/lib/class-names'
 
 const toggleVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[color,box-shadow] outline-none hover:bg-muted hover:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex items-center justify-center gap-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-[color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[state=on]:bg-selected data-[state=on]:text-accent-foreground dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -24,13 +24,13 @@ const toggleVariants = cva(
           'border border-border bg-background text-foreground shadow-xs transition-[color,background-color,border-color,box-shadow] hover:border-muted-foreground/35 hover:bg-accent hover:text-accent-foreground data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background data-[state=on]:hover:border-foreground/90 data-[state=on]:hover:bg-foreground/90 dark:border-input dark:bg-input/30 dark:hover:bg-input/50 dark:data-[state=on]:border-foreground dark:data-[state=on]:bg-foreground dark:data-[state=on]:text-background'
       },
       size: {
-        default: 'h-9 min-w-9 px-2',
+        default: 'h-8 min-w-8 px-2',
         xs: 'h-6 min-w-6 px-2 text-xs',
         // A 24px toolbar chip for narrow sidebar bands; shrink-0 so a squeezed row never clips its label.
         'toolbar-compact': 'h-6 min-w-6 shrink-0 gap-1 rounded-md px-2 text-xs',
         'icon-toolbar-compact': 'size-6 shrink-0 rounded-md',
-        sm: 'h-8 min-w-8 px-1.5',
-        lg: 'h-10 min-w-10 px-2.5'
+        sm: 'h-7 min-w-7 px-1.5 text-xs',
+        lg: 'h-10 min-w-10 rounded-xl px-3 text-heading'
       }
     },
     defaultVariants: {

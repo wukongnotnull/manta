@@ -3,6 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '@/lib/class-names'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
+import { FIELD_SURFACE_CLASS } from './field-surface'
 
 const inputVariants = cva('', {
   variants: {
@@ -16,7 +17,7 @@ const inputVariants = cva('', {
       heading:
         'h-auto rounded-none border-0 border-b bg-transparent px-9 pt-1 pb-2 text-center text-2xl font-semibold shadow-none placeholder:font-medium hover:border-ring focus-visible:border-foreground focus-visible:ring-0 md:text-2xl dark:bg-transparent',
       // Framed search field inside the Settings sidebar.
-      sidebarSearch: 'bg-background/60 text-[13px] not-focus:text-ellipsis md:text-[13px]'
+      sidebarSearch: 'bg-background/60 text-footnote not-focus:text-ellipsis md:text-footnote'
     },
     surface: {
       default: '',
@@ -60,7 +61,6 @@ const inputVariants = cva('', {
       quiet: 'focus-visible:border-border focus-visible:ring-0'
     }
   },
-  compoundVariants: [{ density: 'compact', surface: 'default', className: 'bg-input/50' }],
   defaultVariants: {
     variant: 'default',
     surface: 'default',
@@ -85,9 +85,8 @@ const Input = React.forwardRef<
         type={type}
         data-slot="input"
         className={cn(
-          'h-9 w-full min-w-0 appearance-none rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30',
-          'focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
-          'aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40',
+          FIELD_SURFACE_CLASS,
+          'h-8 w-full min-w-0 appearance-none py-1 text-base selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground disabled:pointer-events-none md:text-sm',
           inputVariants({
             variant,
             surface: surface ?? undefined,

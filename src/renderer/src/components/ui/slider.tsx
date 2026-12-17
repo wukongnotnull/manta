@@ -32,7 +32,7 @@ function Slider({
     >
       <SliderPrimitive.Track
         data-slot="slider-track"
-        className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-primary/20"
+        className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-selected"
       >
         <SliderPrimitive.Range data-slot="slider-range" className="absolute h-full bg-primary" />
       </SliderPrimitive.Track>
@@ -43,7 +43,7 @@ function Slider({
           aria-label={thumbLabels?.[index]}
           aria-valuetext={thumbValueLabels?.[index]}
           className={cn(
-            'block size-4 rounded-full border border-primary/40 bg-background shadow-sm',
+            'block size-4 rounded-full border border-primary/40 bg-field shadow-xs',
             'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
             'disabled:pointer-events-none disabled:opacity-50'
           )}

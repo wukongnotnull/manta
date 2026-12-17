@@ -41,13 +41,19 @@
 
 /* Not inline: the chat root rescales these, so utilities must read the variables. */
 @theme {
+  --text-control-xs: 0.71875rem;
+  --text-footnote: 0.8125rem;
+  --text-heading: 0.9375rem;
+  --text-title: 1.375rem;
+  --shadow-floating: 0 8px 24px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08);
+  --ease-swift: cubic-bezier(0.16, 1, 0.3, 1);
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: calc(1 / 0.6875);
   --text-3xs: 0.625rem;
   --text-3xs--line-height: calc(0.875 / 0.625);
   --text-settings-detail: 0.78125rem;
   --text-settings-detail--line-height: 1.35;
-  --text-settings-heading: 0.9375rem;
+  --text-settings-heading: var(--text-heading);
   --text-settings-heading--line-height: 1.4;
   --text-chat-code: 0.75rem;
   --text-chat-code--line-height: calc(1 / 0.75);
@@ -106,6 +112,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
+  --color-secondary-hover: color-mix(in srgb, var(--secondary-foreground) 5%, var(--secondary));
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -116,6 +123,8 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-field: var(--field);
+  --color-selected: var(--selected);
   --color-ring: var(--ring);
   --color-editor-surface: var(--editor-surface);
   --color-floating-surface: var(--floating-surface);
@@ -246,15 +255,15 @@
   --color-git-graph-lane-5: var(--git-graph-lane-5);
   --color-annotation-highlight: var(--annotation-highlight);
   --color-search-match: var(--markdown-search-match);
-  --shadow-floating: 0 8px 24px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08);
   --shadow-notice: var(--notice-shadow);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-xs: calc(var(--radius) * 0.25);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
   --spacing-card-gutter: var(--card-gutter);
   --spacing-pane-card-gap: var(--pane-card-gap);
   --spacing-tab-strip-gap: var(--tab-strip-gap);
@@ -281,6 +290,92 @@
   inherits: false;
 }
 
+/* open-claude-ui c89e1b38: surfaces run from the shell to raised controls. */
+:root {
+  --cds-clay: #d97757;
+  --cds-surface-0: #f9f9f7;
+  --cds-surface-1: #fcfcfb;
+  --cds-surface-2: #ffffff;
+  --cds-surface-3: #ffffff;
+  --cds-surface-popover: #ffffff;
+  --cds-text-primary: #0b0b0b;
+  --cds-text-secondary: #52514e;
+  --cds-fill-neutral: #f0efec;
+  --cds-alpha-2: rgb(11 11 11 / 0.1);
+  --cds-alpha-3: rgb(11 11 11 / 0.2);
+  /* White on unmodified Clay falls below 4.5:1 for small labels. */
+  --primary: #b85332;
+  --primary-foreground: #ffffff;
+}
+
+.dark {
+  --cds-surface-0: #0b0b0b;
+  --cds-surface-1: #151515;
+  --cds-surface-2: #1a1a19;
+  --cds-surface-3: #20201f;
+  --cds-surface-popover: #2c2c2a;
+  --cds-text-primary: #f0efec;
+  --cds-text-secondary: #c3c2b7;
+  --cds-fill-neutral: var(--cds-surface-3);
+  --cds-alpha-2: rgb(255 255 255 / 0.1);
+  --cds-alpha-3: rgb(255 255 255 / 0.2);
+  --primary: var(--cds-clay);
+  --primary-foreground: #0b0b0b;
+  --shadow-floating: 0 8px 24px rgb(0 0 0 / 0.32), 0 2px 6px rgb(0 0 0 / 0.2);
+}
+
+/* Resolve aliases at each scheme boundary, including nested fixture roots. */
+:root,
+.dark {
+  --background: var(--cds-surface-1);
+  --foreground: var(--cds-text-primary);
+  --editor-surface: var(--cds-surface-2);
+  --card: var(--cds-surface-2);
+  --card-foreground: var(--cds-text-primary);
+  --field: var(--cds-surface-3);
+  --popover: var(--cds-surface-popover);
+  --popover-foreground: var(--cds-text-primary);
+  --floating-surface: var(--popover);
+  --panel-surface: var(--popover);
+  --dialog-surface: var(--card);
+  --floating-border-default: var(--cds-alpha-2);
+  --panel-border-default: var(--cds-alpha-3);
+  --menu-border-default: var(--cds-alpha-2);
+  --menu-separator-default: var(--cds-alpha-2);
+  --secondary: var(--cds-fill-neutral);
+  --secondary-foreground: var(--cds-text-primary);
+  --muted: var(--cds-fill-neutral);
+  --muted-foreground: var(--cds-text-secondary);
+  /* The theme contract requires opaque hover surfaces, including nested cutouts. */
+  --accent: color-mix(in srgb, var(--cds-text-primary) 5%, var(--cds-surface-1));
+  --selected: var(--cds-alpha-2);
+  --accent-foreground: var(--cds-text-primary);
+  --border: var(--cds-alpha-2);
+  --input: var(--cds-alpha-3);
+  --ring: var(--cds-clay);
+  --sidebar: var(--cds-surface-0);
+  --sidebar-foreground: var(--cds-text-primary);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: color-mix(in srgb, var(--cds-text-primary) 5%, var(--cds-surface-0));
+  --sidebar-accent-foreground: var(--cds-text-primary);
+  --sidebar-border: var(--cds-alpha-2);
+  --sidebar-ring: var(--cds-clay);
+  --worktree-sidebar: var(--sidebar);
+  --worktree-sidebar-foreground: var(--sidebar-foreground);
+  --worktree-sidebar-accent: var(--sidebar-accent);
+  --worktree-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --worktree-sidebar-border: var(--sidebar-border);
+  --worktree-sidebar-ring: var(--sidebar-ring);
+}
+
+[data-plugin-app-theme],
+.plugin-security-chrome,
+.native-chat-appearance {
+  --field: var(--background);
+  --selected: var(--accent);
+}
+
 :root {
   --workspace-tab-row-height: 32px;
   --card-gutter: 8px;
@@ -301,7 +396,9 @@
   /* Matches the pane card radius so a pane in a card corner follows the same arc. */
   --shell-card-radius: var(--radius-md);
   --shell-card-inset: 6px;
-  --app-font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --app-font-family:
+    system-ui, 'Segoe UI', Roboto, Helvetica, Arial, 'PingFang SC', 'PingFang TC', 'Hiragino Sans',
+    'Apple SD Gothic Neo', sans-serif;
   --font-sans: var(--app-font-family);
   --font-mono:
     'SF Mono', SFMono-Regular, 'Cascadia Mono', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono',
@@ -326,9 +423,6 @@
   --orca-security-ring: #a1a1a1;
   --orca-security-floating-surface: rgba(255, 255, 255, 0.82);
   --orca-security-dialog-surface: rgba(255, 255, 255, 0.96);
-  --background: #fcfcfb;
-  --editor-surface: #ffffff;
-  --foreground: #0b0b0b;
   --chat-canvas-mix: 0%;
   --chat-foreground-mix: 88%;
   --chat-strong-mix: 98%;
@@ -348,38 +442,13 @@
   --chat-content-max-width: 46rem;
   /* Why: unitless so each markdown surface multiplies it by its own font size; zoom keeps characters per line. */
   --markdown-reading-measure-em: 60;
-  --card: #ffffff;
-  --card-foreground: #0b0b0b;
   /* Why: another product's logo is drawn for a white backdrop in both themes. */
   --brand-mark: #ffffff;
   --brand-mark-foreground: #0b0b0b;
   /* Why: Discord's mention chip tint and label, paired for contrast in both themes. */
   --discord-mention: rgb(88 101 242 / 0.12);
   --discord-mention-foreground: #4752c4;
-  --popover: #ffffff;
-  --popover-foreground: #0b0b0b;
-  /* Glass tint for menus; dialogs use the solid card surface, and plugin themes replace both with --popover. */
-  --floating-surface: rgba(255, 255, 255, 0.92);
-  --dialog-surface: var(--card);
-  /* Opaque rich-content popovers (Popover tone="panel"); an app theme replaces it with its --popover. */
-  --panel-surface: #fff;
-  /* Built-in floating outlines and menu separators; app themes override via --floating-border / --menu-separator. */
-  --floating-border-default: rgb(11 11 11 / 0.12);
-  --panel-border-default: rgb(0 0 0 / 0.22);
-  --menu-border-default: rgb(11 11 11 / 0.08);
-  --menu-separator-default: rgb(11 11 11 / 0.08);
-  --primary: #c6613f;
-  --primary-foreground: #fcfcfb;
-  --secondary: #f0efec;
-  --secondary-foreground: #0b0b0b;
-  --muted: #f0efec;
-  --muted-foreground: #6d6b67;
   --quiet-banner-surface: color-mix(in srgb, var(--muted) 70%, transparent);
-  --accent: #eae9e4;
-  --accent-foreground: #0b0b0b;
-  --border: rgb(11 11 11 / 0.1);
-  --input: rgb(11 11 11 / 0.16);
-  --ring: #d97757;
   --terminal-pane-locate: var(--color-blue-600);
   --ai-action-accent: var(--color-violet-500);
   /* Use one question hue across surfaces, distinct from working-yellow. */
@@ -410,13 +479,7 @@
   --chart-3: var(--color-blue-600);
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
-  --worktree-sidebar: #f9f9f7;
-  --worktree-sidebar-foreground: #0b0b0b;
-  --worktree-sidebar-accent: #eae9e4;
-  --worktree-sidebar-accent-foreground: #0b0b0b;
-  --worktree-sidebar-border: rgb(11 11 11 / 0.09);
   --worktree-sidebar-section-divider: rgb(11 11 11 / 0.14);
-  --worktree-sidebar-ring: #d97757;
   /* Popped-out sidebar marker rows: foreground mix percentages keeping name >= 4.5:1 and secondary >= 3:1. */
   --window-marker-name-mix: 58%;
   --window-marker-secondary-mix: 50%;
@@ -424,14 +487,6 @@
   --window-marker-hover-secondary-mix: 76%;
   --window-marker-hover-bg-mix: 4.5%;
   --sidebar-seam-border: none;
-  --sidebar: #f9f9f7;
-  --sidebar-foreground: #0b0b0b;
-  --sidebar-primary: #c6613f;
-  --sidebar-primary-foreground: #fcfcfb;
-  --sidebar-accent: #f0efec;
-  --sidebar-accent-foreground: #0b0b0b;
-  --sidebar-border: rgb(11 11 11 / 0.09);
-  --sidebar-ring: #d97757;
   --terminal-pane-title-on-dark-fg: rgb(255 255 255 / 0.49);
   --terminal-pane-title-on-dark-active-fg: rgb(255 255 255 / 0.58);
   --terminal-pane-title-on-dark-input-fg: rgb(255 255 255 / 0.7);
@@ -531,9 +586,6 @@
   --orca-security-ring: #737373;
   --orca-security-floating-surface: rgba(0, 0, 0, 0.72);
   --orca-security-dialog-surface: rgba(23, 23, 23, 0.96);
-  --background: #151515;
-  --editor-surface: #1a1a19;
-  --foreground: #f0efec;
   --chat-canvas-mix: 5%;
   --chat-foreground-mix: 88%;
   --chat-strong-mix: 98%;
@@ -551,34 +603,11 @@
   --chat-composer-border-mix: 9%;
   --chat-selection-mix: 40%;
   --chat-content-max-width: 46rem;
-  --card: #1a1a19;
-  --card-foreground: #f0efec;
   --brand-mark: #fcfcfb;
   --brand-mark-foreground: #0b0b0b;
   --discord-mention: rgb(88 101 242 / 0.2);
   --discord-mention-foreground: #a5b0ff;
-  --popover: #2c2c2a;
-  --popover-foreground: #f0efec;
-  --floating-surface: rgba(32, 32, 31, 0.9);
-  --dialog-surface: var(--card);
-  --panel-surface: rgb(31 31 35);
-  --floating-border-default: rgb(255 255 255 / 0.14);
-  --panel-border-default: rgb(255 255 255 / 0.22);
-  --menu-border-default: rgb(255 255 255 / 0.1);
-  --menu-separator-default: rgb(255 255 255 / 0.1);
-  --shadow-floating: 0 8px 24px rgb(0 0 0 / 0.36), 0 2px 6px rgb(0 0 0 / 0.22);
-  --primary: #d97757;
-  --primary-foreground: #0b0b0b;
-  --secondary: #20201f;
-  --secondary-foreground: #f0efec;
-  --muted: #20201f;
-  --muted-foreground: #a5a49a;
   --quiet-banner-surface: color-mix(in srgb, var(--muted) 36%, var(--background));
-  --accent: #2c2c2a;
-  --accent-foreground: #f0efec;
-  --border: rgb(255 255 255 / 0.1);
-  --input: rgb(255 255 255 / 0.18);
-  --ring: #d97757;
   --terminal-pane-locate: var(--color-blue-400);
   --ai-action-accent: var(--color-violet-400);
   --agent-question: var(--color-orange-500);
@@ -596,30 +625,13 @@
   --chart-3: var(--color-blue-600);
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
-  /* Mirror light mode’s lifted worktree sidebar above the dark canvas. */
-  --worktree-sidebar: #0b0b0b;
-  --worktree-sidebar-foreground: #f0efec;
-  --worktree-sidebar-accent: #20201f;
-  --worktree-sidebar-accent-foreground: #f0efec;
-  /* Match --border / --sidebar-border so the left sidebar's divider lines
-     stay subtle and consistent across dark surfaces. */
-  --worktree-sidebar-border: rgb(255 255 255 / 0.09);
   --worktree-sidebar-section-divider: rgb(255 255 255 / 0.14);
-  --worktree-sidebar-ring: #d97757;
   --window-marker-name-mix: 53.5%;
   --window-marker-secondary-mix: 46.5%;
   --window-marker-hover-name-mix: 92%;
   --window-marker-hover-secondary-mix: 78%;
   --window-marker-hover-bg-mix: 5.5%;
   --sidebar-seam-border: none;
-  --sidebar: #0b0b0b;
-  --sidebar-foreground: #f0efec;
-  --sidebar-primary: #d97757;
-  --sidebar-primary-foreground: #0b0b0b;
-  --sidebar-accent: #20201f;
-  --sidebar-accent-foreground: #f0efec;
-  --sidebar-border: rgb(255 255 255 / 0.09);
-  --sidebar-ring: #d97757;
   --terminal-pane-title-on-dark-fg: rgb(255 255 255 / 0.49);
   --terminal-pane-title-on-dark-active-fg: rgb(255 255 255 / 0.58);
   --terminal-pane-title-on-dark-input-fg: rgb(255 255 255 / 0.7);
@@ -1279,15 +1291,10 @@ body[data-modal-overlay-open]
     overflow: hidden;
     /* Why: mobile browser chrome changes the visible viewport while open. */
     height: 100dvh;
-    font-family: var(
-      --app-font-family,
-      'Geist',
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      sans-serif
-    );
-    letter-spacing: 0.01em;
+    font-family: var(--app-font-family);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    letter-spacing: normal;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
