@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { pathSpellingMatcher } from '../../../../../../shared/git/status/git-path-decoration'
 import { lazyWorktreeHostFoldsUnicodeSpellings } from '@/runtime/hosts/platform/worktree-host-folds-unicode-spellings'
 import { useMemo, useRef } from 'react'
@@ -191,14 +192,16 @@ export function EditorPanelHeader({
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
-              <button
+              <Button
+                variant="ghost"
+                size="icon-xs"
                 type="button"
-                className="p-1 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
+                className="flex-shrink-0"
                 onClick={onOpenPreview}
                 aria-label={t('auto.components.editor.EditorViewToggle.0d193dc03c', 'Preview')}
               >
                 <Eye size={14} />
-              </button>
+              </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
               {t('auto.components.editor.EditorViewToggle.0d193dc03c', 'Preview')}
@@ -240,14 +243,16 @@ export function EditorPanelHeader({
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
-              <button
+              <Button
+                variant="ghost"
+                size="icon-xs"
                 type="button"
-                className="p-1 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
+                className="flex-shrink-0"
                 onClick={onToggleSideBySide}
                 aria-label={sideBySideToggleLabel}
               >
                 {sideBySide ? <Rows2 size={14} /> : <Columns2 size={14} />}
-              </button>
+              </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
               {sideBySideToggleLabel}

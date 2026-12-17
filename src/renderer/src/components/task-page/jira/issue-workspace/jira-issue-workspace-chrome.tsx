@@ -138,26 +138,28 @@ export function JiraIssueMetadataBar({
           </button>
         </PopoverTrigger>
         <PopoverContent className="popover-scroll-content scrollbar-sleek w-48 p-1" align="start">
-          <button
+          <Button
             type="button"
             onClick={() =>
               void mutateIssue('priority', { priorityId: null }, { priority: undefined })
             }
-            className="flex w-full items-center rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent"
+            variant="picker-item"
+            size="picker-item"
           >
             {t('auto.components.JiraIssueWorkspace.51bed73f88', 'No priority')}
-          </button>
+          </Button>
           {priorities.map((priority) => (
-            <button
+            <Button
               key={priority.id}
               type="button"
               onClick={() =>
                 void mutateIssue('priority', { priorityId: priority.id }, { priority })
               }
-              className="flex w-full items-center rounded-sm px-2 py-1.5 text-left text-[12px] hover:bg-accent"
+              variant="picker-item"
+              size="picker-item"
             >
               {priority.name}
-            </button>
+            </Button>
           ))}
         </PopoverContent>
       </Popover>

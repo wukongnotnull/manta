@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import { ChevronRight, ArrowUp, Home } from 'lucide-react'
 import { cn } from '@/lib/class-names'
@@ -43,15 +44,16 @@ export function RemoteFileBrowserBreadcrumbs({
       >
         <ArrowUp className="size-3.5" />
       </button>
-      <button
+      <Button
+        variant="ghost"
+        size="icon-xs"
         type="button"
         onClick={() => navigate('~')}
         disabled={loading}
         aria-label={t('auto.components.sidebar.RemoteFileBrowser.homeFolder', 'Home folder')}
-        className="shrink-0 p-1 rounded hover:bg-accent transition-colors cursor-pointer"
       >
         <Home className="size-3.5" />
-      </button>
+      </Button>
       <div className="flex items-center gap-0 text-[11px] text-muted-foreground ml-1 min-w-0">
         <button
           type="button"

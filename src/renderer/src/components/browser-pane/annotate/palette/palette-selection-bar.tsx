@@ -52,16 +52,17 @@ export function BrowserAnnotateSelectionBar({
             </span>
             <span className="font-mono text-3xs text-muted-foreground">{item.target.tagName}</span>
             <span className="max-w-28 truncate font-medium">{selectedElementChipLabel(item)}</span>
-            <button
+            <Button
               type="button"
               onClick={() => onRemove(index)}
               aria-label={t('browser.annotateSelection.remove', 'Remove element {{index}}', {
                 index: index + 1
               })}
-              className="rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              variant="ghost"
+              size="icon-xs"
             >
               <X className="size-3" />
-            </button>
+            </Button>
           </span>
         ))}
       </div>

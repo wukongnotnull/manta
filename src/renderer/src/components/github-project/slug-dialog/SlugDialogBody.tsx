@@ -351,20 +351,24 @@ export function SlugDialogBody({
                   />
                 </button>
               ) : (
-                <button
+                <Button
                   type="button"
                   disabled={!row}
-                  className="text-xs italic text-muted-foreground hover:underline disabled:cursor-not-allowed disabled:no-underline"
+                  variant="link-quiet"
+                  size="inlineInherit"
+                  className="disabled:cursor-not-allowed"
                   onClick={() => {
                     setBodyDraft('')
                     setEditingBody(true)
                   }}
                 >
-                  {t(
-                    'auto.components.github.project.slug.dialog.SlugDialogBody.41169e41fb',
-                    'Add a description…'
-                  )}
-                </button>
+                  <span className="italic">
+                    {t(
+                      'auto.components.github.project.slug.dialog.SlugDialogBody.41169e41fb',
+                      'Add a description…'
+                    )}
+                  </span>
+                </Button>
               )}
             </section>
             <section className="flex flex-col gap-3">

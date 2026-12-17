@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React, { useEffect, useMemo, useState } from 'react'
 import { useShallow } from '@/store/shallow'
@@ -123,10 +124,12 @@ export function ProjectIssueTypeCell({
             />
           ) : (
             options.map((option) => (
-              <button
+              <Button
                 key={option.id}
                 type="button"
-                className="flex w-full items-start gap-2 rounded px-2 py-1 text-left text-xs hover:bg-muted/50"
+                variant="picker-item"
+                size="picker-item"
+                className="items-start"
                 onClick={() => {
                   onEditIssueType?.(option)
                   setOpen(false)
@@ -144,7 +147,7 @@ export function ProjectIssueTypeCell({
                     </span>
                   ) : null}
                 </span>
-              </button>
+              </Button>
             ))
           )}
           {issueType ? (

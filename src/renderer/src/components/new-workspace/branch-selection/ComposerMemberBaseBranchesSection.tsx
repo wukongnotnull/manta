@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { ChevronDown, ChevronRight, GitBranch } from 'lucide-react'
 import type { ProjectMember } from '../../../../../shared/project/project-types'
@@ -79,10 +80,11 @@ export function ComposerMemberBaseBranchesSection({
 
   return (
     <div className="rounded-lg border border-border/70 bg-muted/20 px-2.5 py-1.5">
-      <button
+      <Button
         type="button"
         onClick={() => setExpanded((current) => !current)}
-        className="flex w-full items-center justify-between gap-2 text-left text-xs text-muted-foreground transition-colors hover:text-foreground"
+        variant="picker-item"
+        size="picker-item"
       >
         <span className="flex items-center gap-1.5 font-medium">
           {expanded ? (
@@ -108,7 +110,7 @@ export function ComposerMemberBaseBranchesSection({
             {t('newWorkspace.memberBaseBranches.usingDefaults', 'Project defaults')}
           </span>
         )}
-      </button>
+      </Button>
 
       {expanded ? (
         <div className="mt-2 space-y-1.5 border-t border-border/60 pt-2">

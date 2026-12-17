@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import { ChevronDown, Clipboard, FolderOpen, GitBranch } from 'lucide-react'
 
@@ -29,18 +30,19 @@ function LinearIssueWorkspaceAttachmentCard({
       </div>
       <div className="p-3">
         {label ? (
-          <button
+          <Button
             type="button"
             onClick={onOpen}
             aria-label={t(
               'auto.components.LinearIssueWorkspace.openAttachedWorkspace',
               'Open workspace attached to issue'
             )}
-            className="flex min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-muted-foreground transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            variant="picker-item"
+            size="picker-item"
           >
             <FolderOpen className="size-4 shrink-0" />
             <span className="min-w-0 flex-1 truncate">{label}</span>
-          </button>
+          </Button>
         ) : (
           <div className="px-2 py-1.5 text-sm text-muted-foreground">
             {t('auto.components.LinearIssueWorkspace.noWorkspaceYet', 'None yet')}
@@ -102,14 +104,15 @@ function LinearIssueActionsCard({
           return (
             <Tooltip key={item.label}>
               <TooltipTrigger asChild>
-                <button
+                <Button
                   type="button"
                   onClick={item.action}
-                  className="flex min-h-9 w-full min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-muted-foreground transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  variant="picker-item"
+                  size="picker-item"
                 >
                   <Icon className="size-4 shrink-0" />
                   <span className="truncate">{item.label}</span>
-                </button>
+                </Button>
               </TooltipTrigger>
               <TooltipContent side="left" sideOffset={6}>
                 {item.label}

@@ -91,11 +91,13 @@ export function TaskPageGitHubDuplicatePicker({
           </Button>
         ) : null}
         {filteredDuplicateCandidates.map((candidate) => (
-          <button
+          <Button
             key={`${candidate.repoId}:${candidate.number}`}
             type="button"
             onClick={() => closeAsDuplicate(candidate.number)}
-            className="flex w-full items-start gap-2 rounded-sm px-2 py-2 text-left hover:bg-accent"
+            variant="picker-item"
+            size="picker-item"
+            className="items-start"
           >
             {candidate.state === 'closed' ? (
               <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
@@ -106,7 +108,7 @@ export function TaskPageGitHubDuplicatePicker({
               <span className="block text-[12px] font-medium leading-snug">{candidate.title}</span>
             </span>
             <span className="shrink-0 text-[12px] text-muted-foreground">#{candidate.number}</span>
-          </button>
+          </Button>
         ))}
         {!directDuplicateTarget && filteredDuplicateCandidates.length === 0 ? (
           <p className="px-2 py-3 text-[12px] text-muted-foreground">

@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -232,10 +233,12 @@ export const AgentKanbanCard = memo(
               : 'border-border/60 bg-card hover:border-border hover:bg-accent/40'
         )}
       >
-        <button
+        <Button
           type="button"
           onClick={() => onOpenTerminal(card)}
-          className="flex w-full flex-col gap-1.5 text-left focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          variant="picker-item"
+          size="picker-item"
+          className="flex-col"
         >
           <div className="flex w-full items-center gap-1.5">
             {/* Why: a bare <svg> flex item shrinks with the row. */}
@@ -267,7 +270,7 @@ export const AgentKanbanCard = memo(
               <span className="line-clamp-2">{card.askSummary}</span>
             </div>
           ) : null}
-        </button>
+        </Button>
 
         {card.subagents?.length ? (
           <>

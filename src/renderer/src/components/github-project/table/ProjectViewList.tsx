@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React, { useCallback, useMemo, useState } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown, Columns3 } from 'lucide-react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -345,16 +346,17 @@ function ProjectHeaderRow({
       <div className="flex items-center justify-end">
         <Popover>
           <PopoverTrigger asChild>
-            <button
+            <Button
               type="button"
               aria-label={t(
                 'auto.components.github.project.ProjectViewList.f949f5b2b7',
                 'Configure columns'
               )}
-              className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+              variant="ghost"
+              size="icon-xs"
             >
               <Columns3 className="size-3.5" />
-            </button>
+            </Button>
           </PopoverTrigger>
           <PopoverContent align="end" className="w-56" wheelScroll>
             <div className="popover-scroll-content scrollbar-sleek p-1">

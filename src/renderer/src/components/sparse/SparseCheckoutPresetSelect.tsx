@@ -375,14 +375,16 @@ export default function SparseCheckoutPresetSelect({
                   <span className="break-words">{presetsLoadError}</span>
                 </div>
               ) : null}
-              <button
+              <Button
+                variant="picker-item"
+                size="picker-item"
                 type="button"
-                className="flex h-9 w-full items-center gap-2 rounded-md px-2 text-left text-xs hover:bg-accent hover:text-accent-foreground"
+                className="h-9"
                 onClick={handleRetryLoadPresets}
               >
                 <RefreshCcw className="size-3.5 text-muted-foreground" />
                 <span className="truncate">{triggerLabel}</span>
-              </button>
+              </Button>
             </div>
           ) : (
             <SparsePresetChooser

@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useCallback, useEffect, useState } from 'react'
 import { ChevronDown, ChevronRight, GitBranch } from 'lucide-react'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
@@ -63,12 +64,13 @@ export function FolderWorkspaceNestedReposSection({
             key={repo.rootPath}
             className="overflow-hidden rounded-lg border border-border bg-card"
           >
-            <button
+            <Button
               type="button"
               onClick={() =>
                 setCollapsedByRoot((prev) => ({ ...prev, [repo.rootPath]: !isCollapsed }))
               }
-              className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-accent"
+              variant="picker-item"
+              size="picker-item"
             >
               {isCollapsed ? (
                 <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
@@ -85,7 +87,7 @@ export function FolderWorkspaceNestedReposSection({
               <Badge variant="secondary" className="ml-auto shrink-0">
                 {repo.changes.length}
               </Badge>
-            </button>
+            </Button>
             {!isCollapsed ? (
               <div className="border-t border-border px-3 py-2">
                 {repo.error ? (

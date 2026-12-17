@@ -230,13 +230,15 @@ function OfferCard({
         label={view.title}
         title={
           card.canOpen ? (
-            <button
+            <Button
               type="button"
-              className="min-w-0 rounded-sm text-left [overflow-wrap:anywhere] hover:underline focus-visible:outline-none"
+              variant="link-quiet"
+              size="inlineInherit"
+              className="min-w-0 [overflow-wrap:anywhere]"
               onClick={card.openCreated}
             >
               {view.title}
-            </button>
+            </Button>
           ) : (
             view.title
           )

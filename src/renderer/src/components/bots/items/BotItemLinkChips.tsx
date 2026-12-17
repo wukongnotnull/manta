@@ -188,17 +188,19 @@ function WorkerChip({
         {canStop ? (
           <Tooltip>
             <TooltipTrigger asChild>
-              <button
+              <Button
+                variant="ghost"
+                size="icon-xs"
                 type="button"
                 aria-label={t('bots.activity.stopWorker', 'Stop {{value0}}', {
                   value0: worker.title
                 })}
                 disabled={stopping}
                 onClick={stop}
-                className="mr-0.5 flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-50"
+                className="mr-0.5"
               >
                 <Square className="size-2.5 fill-current" />
-              </button>
+              </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom">{t('bots.activity.stop', 'Stop')}</TooltipContent>
           </Tooltip>

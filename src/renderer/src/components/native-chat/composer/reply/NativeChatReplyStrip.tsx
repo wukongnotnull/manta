@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Reply, X } from 'lucide-react'
 import { Trans } from 'react-i18next'
@@ -187,7 +188,9 @@ function ReplyStripRow({
           {snippet ? <span className="min-w-0 truncate">· {snippet}</span> : null}
         </span>
       )}
-      <button
+      <Button
+        variant="ghost"
+        size="icon-xs"
         type="button"
         aria-label={cancelLabel}
         title={cancelLabel}
@@ -195,10 +198,9 @@ function ReplyStripRow({
           onCancel()
           onDone()
         }}
-        className="flex size-6 shrink-0 items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <X className="size-3.5" />
-      </button>
+      </Button>
     </div>
   )
 }

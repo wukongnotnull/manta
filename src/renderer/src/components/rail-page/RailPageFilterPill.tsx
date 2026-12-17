@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import { X } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -28,7 +29,7 @@ export function RailPageFilterPill({
           {value}
         </TooltipContent>
       </Tooltip>
-      <button
+      <Button
         type="button"
         aria-label={
           removeLabel ??
@@ -39,10 +40,11 @@ export function RailPageFilterPill({
           )
         }
         onClick={onClear}
-        className="rounded-full p-0.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
+        variant="ghost"
+        size="icon-xs"
       >
         <X className="size-3" />
-      </button>
+      </Button>
     </span>
   )
 }

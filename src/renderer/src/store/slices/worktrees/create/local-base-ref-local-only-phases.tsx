@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import {
   checkAgainLabel,
   checkedOutAfterLine,
@@ -100,13 +101,15 @@ export function phaseCard(
           onClick: actions.sync
         },
         details: (
-          <button
+          <Button
             type="button"
-            className="mt-1 rounded-sm text-left text-popover-foreground/80 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            variant="link-quiet"
+            size="inlineInherit"
+            className="mt-1"
             onClick={actions.stopChecking}
           >
-            {stopCheckingLabel(branch)}
-          </button>
+            <span className="text-popover-foreground/80">{stopCheckingLabel(branch)}</span>
+          </Button>
         )
       }
     }

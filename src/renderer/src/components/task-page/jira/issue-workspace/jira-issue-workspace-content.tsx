@@ -229,14 +229,15 @@ export function JiraIssueWorkspaceContent({
             return (
               <Tooltip key={item.label}>
                 <TooltipTrigger asChild>
-                  <button
+                  <Button
+                    variant="picker-item"
+                    size="picker-item"
                     type="button"
                     onClick={item.action}
-                    className="flex min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-muted-foreground transition hover:bg-accent hover:text-accent-foreground"
                   >
                     <Icon className="size-3.5 shrink-0" />
                     <span className="truncate">{item.label}</span>
-                  </button>
+                  </Button>
                 </TooltipTrigger>
                 <TooltipContent side="left" sideOffset={6}>
                   {item.label}
