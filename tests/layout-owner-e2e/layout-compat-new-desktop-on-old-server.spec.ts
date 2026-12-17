@@ -109,11 +109,12 @@ async function createTerminalTabOnDesktop(page: Page, expectedTabs: number): Pro
   await expect(page.locator(TAB)).toHaveCount(expectedTabs, { timeout: 30_000 })
 }
 
-async function sleepFromSidebar(page: Page, worktreeId: string): Promise<void> {
-  const row = page.locator(`[data-worktree-sidebar] [data-worktree-id="${worktreeId}"]`).first()
-  await row.scrollIntoViewIfNeeded()
-  await row.click({ button: 'right' })
-  await page.getByRole('menuitem', { name: 'Sleep', exact: true }).click()
+// Manta's project→session sidebar has no worktree rows; issue the same worktree.sleep RPC the sidebar item sends.
+async function sleepWorkspace(
+  host: Awaited<ReturnType<typeof launchPackagedServeHost>>,
+  worktree: string
+): Promise<void> {
+  await host.client.call('worktree.sleep', { worktree })
 }
 
 test.describe('layout compat: current desktop on a released origin/main server', () => {
@@ -287,7 +288,7 @@ test.describe('layout compat: current desktop on a released origin/main server',
           )
           .toBe(2)
 
-        await sleepFromSidebar(page, worktreeId)
+        await sleepWorkspace(host, `id:${worktreeId}`)
         await expect
           .poll(
             async () =>

@@ -142,16 +142,19 @@ test('@golden multi-window journey: pop out project and workspace, type, create 
       'mw-proj-child'
     )
 
-    const ownershipAfterCreate = await assertNothingShownTwice(
-      currentApp,
-      3,
-      'after creating worktree in project window'
-    )
-    expect(
-      ownershipAfterCreate.ownerByWorkspace[
-        workspaceIdentityOf(LOCAL_EXECUTION_HOST_ID, createdWorktreeId)
-      ]
-    ).toBe(projectWindowKey)
+    await assertNothingShownTwice(currentApp, 3, 'after creating worktree in project window')
+    const createdIdentity = workspaceIdentityOf(LOCAL_EXECUTION_HOST_ID, createdWorktreeId)
+    await expect
+      .poll(
+        async () =>
+          (
+            await mainPage.evaluate(
+              () => window.api.ownership?.get() ?? { claims: [], ownerByWorkspace: {} }
+            )
+          ).ownerByWorkspace[createdIdentity],
+        { timeout: 30_000, message: 'created worktree never claimed by project window' }
+      )
+      .toBe(projectWindowKey)
 
     // 4. Create an unsaved editor draft in the workspace pop-out, close the pop-out,
     //    and verify the draft survives and the workspace returns to main.
