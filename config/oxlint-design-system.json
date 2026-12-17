@@ -12,6 +12,10 @@
   },
   "jsPlugins": [
     {
+      "name": "manta",
+      "specifier": "./oxlint-plugins/shared-controls.mjs"
+    },
+    {
       "name": "shadcn",
       "specifier": "@shadcn/lint"
     }
@@ -23,6 +27,19 @@
   },
   "rules": {},
   "overrides": [
+    {
+      "files": ["**/src/renderer/**/*.{tsx,jsx}"],
+      "rules": { "manta/shared-controls": "error" }
+    },
+    {
+      "files": [
+        "**/src/renderer/src/components/ui/**",
+        "**/*.{test,spec,fixture}.{tsx,jsx}",
+        "**/*-fixture.{tsx,jsx}",
+        "**/{__tests__,__mocks__}/**"
+      ],
+      "rules": { "manta/shared-controls": "off" }
+    },
     {
       "files": ["**/src/renderer/**/*.tsx"],
       "rules": {
