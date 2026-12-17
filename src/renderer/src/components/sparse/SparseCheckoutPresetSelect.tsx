@@ -327,7 +327,7 @@ export default function SparseCheckoutPresetSelect({
             <Button
               ref={triggerRef}
               type="button"
-              variant="outline"
+              variant="combobox"
               role="combobox"
               aria-haspopup="listbox"
               aria-label={t('sparsePreset.checkoutPreset', 'Checkout preset')}
@@ -335,7 +335,7 @@ export default function SparseCheckoutPresetSelect({
               aria-busy={isLoadingPresets}
               aria-disabled={Boolean(draft) || undefined}
               disabled={disabled || isLoadingPresets}
-              className="w-full justify-between"
+              className="w-full"
             >
               <span className="truncate">{triggerLabel}</span>
               {triggerIcon}

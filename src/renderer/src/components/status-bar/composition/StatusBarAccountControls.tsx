@@ -1,6 +1,7 @@
 import { TriangleAlert } from 'lucide-react'
 import React, { useMemo } from 'react'
 import { Button } from '@/components/ui/button'
+import { SegmentedControl } from '@/components/ui/segmented-control'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useAppStore } from '../../../store/index'
 import type { AppState } from '../../../store/types'
@@ -120,31 +121,22 @@ export function AccountRuntimeToggle<TGroup extends { key: string; label: string
 
   return (
     <div className="px-2 pt-2">
-      <div
-        role="radiogroup"
-        aria-label={ariaLabel}
-        className="inline-flex w-full items-center rounded-md border border-border bg-background/50 p-0.5"
-      >
-        {groups.map((group) => {
-          const active = group.key === value
-          return (
-            <button
-              key={group.key}
-              type="button"
-              role="radio"
-              aria-checked={active}
-              onClick={() => onChange(group)}
-              className={`min-w-0 flex-1 rounded-sm px-2 py-1 text-center text-xs outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 ${
-                active
-                  ? 'bg-accent font-medium text-accent-foreground'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              <span className="block truncate">{group.label}</span>
-            </button>
-          )
-        })}
-      </div>
+      <SegmentedControl
+        ariaLabel={ariaLabel}
+        equalWidth
+        size="sm"
+        value={value}
+        options={groups.map((group) => ({
+          value: group.key,
+          label: <span className="block truncate">{group.label}</span>
+        }))}
+        onChange={(key) => {
+          const group = groups.find((item) => item.key === key)
+          if (group) {
+            onChange(group)
+          }
+        }}
+      />
     </div>
   )
 }

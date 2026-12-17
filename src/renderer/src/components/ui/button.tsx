@@ -3,6 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import * as Slot from 'radix-ui/slot'
 
 import { cn } from '@/lib/class-names'
+import { SELECT_FIELD_CLASS } from './field-surface'
 
 const primaryButtonClasses = 'bg-control-fill text-control-ink shadow-2xs hover:bg-control-hover'
 const secondaryButtonClasses =
@@ -30,6 +31,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: primaryButtonClasses,
+        combobox: SELECT_FIELD_CLASS,
+        'picker-item':
+          'w-full min-w-0 justify-start text-left font-normal whitespace-normal wrap-anywhere hover:bg-accent aria-pressed:bg-selected aria-pressed:font-medium focus-visible:ring-inset',
         'composer-primary': `${primaryButtonClasses} ${composerDisabledButtonClasses}`,
         'composer-secondary': `${secondaryButtonClasses} ${composerDisabledButtonClasses}`,
         destructive:
@@ -143,6 +147,8 @@ const buttonVariants = cva(
       },
       size: {
         default: 'h-8 px-2',
+        'picker-item': 'h-auto min-h-7 gap-2 rounded-lg px-2.5 py-1.5 text-xs',
+        'picker-field': 'h-auto min-h-9 gap-2 px-3 py-2',
         xxs: 'h-5 gap-1 rounded-sm px-1.5 text-2xs',
         xs: "h-6 gap-1 rounded-md px-1.5 text-control-xs [&_svg:not([class*='size-'])]:size-3",
         // `xs` at 11px with tighter horizontal padding for equal-width paired buttons in narrow sidebars.

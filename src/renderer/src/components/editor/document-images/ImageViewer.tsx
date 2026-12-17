@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { Image as ImageIcon, Maximize2, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
 import { type JSX, Suspense, type SyntheticEvent, useMemo, useState } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
@@ -246,42 +247,47 @@ function FilledImage({
       </ContextMenu>
       <div className="flex items-center gap-4 border-t px-4 py-2 text-xs text-muted-foreground">
         <div className="flex items-center gap-1">
-          <button
+          <Button
             type="button"
-            className="rounded p-1 hover:bg-accent hover:text-foreground disabled:opacity-50"
+            variant="ghost"
+            size="icon-xs"
             onClick={() => panZoom.zoomBy(1 / IMAGE_VIEWER_ZOOM_STEP)}
             disabled={!panZoom.canZoomOut}
             title={t('auto.components.editor.ImageViewer.be27304574', 'Zoom out')}
           >
             <ZoomOut size={14} />
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="rounded p-1 hover:bg-accent hover:text-foreground disabled:opacity-50"
+            variant="ghost"
+            size="icon-xs"
             onClick={panZoom.fit}
             disabled={panZoom.isFitted}
             title={t('auto.components.editor.ImageViewer.fitToView', 'Fit to view')}
           >
             <RotateCcw size={14} />
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="rounded p-1 hover:bg-accent hover:text-foreground disabled:opacity-50"
+            variant="ghost"
+            size="icon-xs"
             onClick={() => panZoom.zoomBy(IMAGE_VIEWER_ZOOM_STEP)}
             disabled={!panZoom.canZoomIn}
             title={t('auto.components.editor.ImageViewer.3c9217f5a6', 'Zoom in')}
           >
             <ZoomIn size={14} />
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="ml-1 rounded px-1 tabular-nums hover:bg-accent hover:text-foreground disabled:hover:bg-transparent"
+            variant="ghost"
+            size="xs"
+            className="ml-1"
             onClick={panZoom.showActualSize}
             disabled={!imageSize || zoomPercent === 100}
             title={t('auto.components.editor.ImageViewer.actualSize', 'Actual size')}
           >
             {imageSize ? `${zoomPercent}%` : '—'}
-          </button>
+          </Button>
         </div>
         <span className="min-w-0 truncate" title={filename}>
           {filename}

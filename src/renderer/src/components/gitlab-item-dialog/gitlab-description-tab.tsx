@@ -2,10 +2,11 @@ import { useId } from 'react'
 import { Check, LoaderCircle, Pencil, X } from 'lucide-react'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'
 import { Button } from '@/components/ui/button'
+import { ChoiceSelect } from '@/components/ui/choice-select'
+import { Toggle } from '@/components/ui/toggle'
 import { TabsContent } from '@/components/ui/tabs'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
-import { cn } from '@/lib/class-names'
 import type { GitLabMRApprovalState, GitLabWorkItem } from '../../../../shared/gitlab/gitlab-types'
 import {
   dedupeGitLabUsers,
@@ -123,7 +124,9 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
                   className="inline-flex h-6 items-center gap-1 rounded-full border border-border/50 bg-background px-2 text-[11px] text-foreground"
                 >
                   {reviewer.username}
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="icon-xs-round"
                     type="button"
                     disabled={reviewerUpdating}
                     onClick={() =>
@@ -133,7 +136,6 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
                         )
                       )
                     }
-                    className="rounded-full p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"
                     aria-label={t(
                       'auto.components.GitLabItemDialog.1b19cdc510',
                       'Remove reviewer {{value0}}',
@@ -141,7 +143,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
                     )}
                   >
                     <X className="size-3" />
-                  </button>
+                  </Button>
                 </span>
               ))
             ) : (
@@ -152,22 +154,17 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
           </div>
           {reviewerOptions ? (
             <div className="mt-2 flex items-center gap-2">
-              <select
+              <ChoiceSelect
                 value={reviewerDraftId}
                 disabled={reviewerUpdating || reviewerOptionRows.length === 0}
-                onChange={(event) => setReviewerDraftId(event.target.value)}
-                aria-label={t('auto.components.GitLabItemDialog.05939e977d', 'Add reviewer')}
-                className="h-8 min-w-0 flex-1 rounded-md border border-input bg-background px-2 text-xs text-foreground"
-              >
-                <option value="">
-                  {t('auto.components.GitLabItemDialog.05939e977d', 'Add reviewer')}
-                </option>
-                {reviewerOptionRows.map((reviewer) => (
-                  <option key={gitLabUserKey(reviewer)} value={gitLabUserKey(reviewer)}>
-                    {reviewer.username}
-                  </option>
-                ))}
-              </select>
+                onValueChange={setReviewerDraftId}
+                label={t('auto.components.GitLabItemDialog.05939e977d', 'Add reviewer')}
+                allowEmpty
+                options={reviewerOptionRows.map((reviewer) => ({
+                  value: gitLabUserKey(reviewer),
+                  label: reviewer.username
+                }))}
+              />
               <Button
                 type="button"
                 size="xs"
@@ -272,21 +269,19 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
                     (item) => item.toLowerCase() === label.toLowerCase()
                   )
                   return (
-                    <button
+                    <Toggle
                       key={label}
-                      type="button"
+                      variant="chip"
+                      size="xs"
+                      pressed={selected}
                       disabled={detailsSaving}
-                      onClick={() => setLabelDraft(toggleGitLabLabelDraft(labelDraft, label))}
-                      className={cn(
-                        'inline-flex h-6 items-center gap-1 rounded-full border px-2 text-[11px] transition-colors',
-                        selected
-                          ? 'border-primary/40 bg-primary/10 text-primary'
-                          : 'border-border/50 bg-muted/30 text-muted-foreground hover:bg-muted/60'
-                      )}
+                      onPressedChange={() =>
+                        setLabelDraft(toggleGitLabLabelDraft(labelDraft, label))
+                      }
                     >
                       {selected ? <Check className="size-3" /> : null}
                       {label}
-                    </button>
+                    </Toggle>
                   )
                 })}
               </div>
@@ -322,13 +317,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
         <div>
           {isMR && details ? (
             <div className="mb-3 flex justify-end">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={handleStartDetailsEdit}
-                className="gap-1.5"
-              >
+              <Button type="button" variant="outline" size="sm" onClick={handleStartDetailsEdit}>
                 <Pencil className="size-3.5" />
                 {t('auto.components.GitLabItemDialog.da4174b00f', 'Edit')}
               </Button>
@@ -345,13 +334,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
         <div>
           {isMR && details ? (
             <div className="mb-3 flex justify-end">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={handleStartDetailsEdit}
-                className="gap-1.5"
-              >
+              <Button type="button" variant="outline" size="sm" onClick={handleStartDetailsEdit}>
                 <Pencil className="size-3.5" />
                 {t('auto.components.GitLabItemDialog.da4174b00f', 'Edit')}
               </Button>

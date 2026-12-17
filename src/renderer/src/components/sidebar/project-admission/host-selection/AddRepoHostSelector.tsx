@@ -93,11 +93,12 @@ export function AddRepoHostSelector({
         <PopoverTrigger asChild>
           <Button
             type="button"
-            variant="ghost"
+            variant="combobox"
+            size="sm"
             role="combobox"
             aria-expanded={open}
             aria-labelledby={hostLabelId}
-            className="h-7 min-w-0 max-w-[18rem] gap-1.5 rounded-md border border-border bg-muted/30 px-2 text-xs font-medium text-foreground hover:bg-accent hover:text-accent-foreground"
+            className="max-w-[18rem]"
           >
             <span className="min-w-0 truncate">{sidebarHostDisplayLabel(selectedHost, t)}</span>
             {selectedHost.health !== 'local' ? (

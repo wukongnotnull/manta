@@ -56,11 +56,7 @@ export function TaskPageLinearIssueDialog({
             {availableTeams.length > 1 ? (
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    className="h-7 gap-1 px-2 font-medium text-xs text-foreground hover:bg-muted"
-                  >
+                  <Button variant="combobox" size="sm">
                     {newLinearIssueTargetTeam?.key ??
                       t('auto.components.TaskPage.d7f16d0e32', 'Select Team')}
                     <ChevronDown className="size-3 text-muted-foreground" />
@@ -74,17 +70,20 @@ export function TaskPageLinearIssueDialog({
                     {t('auto.components.TaskPage.4f3cb99f41', 'Switch Team')}
                   </div>
                   {availableTeams.map((team) => (
-                    <button
+                    <Button
                       key={team.id}
                       type="button"
                       onClick={() => setNewLinearIssueTeamId(team.id)}
-                      className={`w-full flex items-center justify-between text-left px-2 py-1.5 text-xs rounded-sm hover:bg-muted transition-colors ${newLinearIssueTeamId === team.id ? 'bg-muted font-medium' : ''}`}
+                      variant="picker-item"
+                      size="picker-item"
+                      className="justify-between"
+                      aria-pressed={newLinearIssueTeamId === team.id}
                     >
                       <span>
                         {team.key} — {team.name}
                       </span>
                       {newLinearIssueTeamId === team.id && <Check className="size-3" />}
-                    </button>
+                    </Button>
                   ))}
                 </PopoverContent>
               </Popover>
@@ -94,15 +93,16 @@ export function TaskPageLinearIssueDialog({
               </span>
             )}
           </div>
-          <button
+          <Button
+            variant="ghost"
+            size="icon-xs"
             type="button"
             aria-label={t('auto.components.TaskPage.b6795e65fd', 'Close')}
             onClick={() => setNewLinearIssueOpen(false)}
-            className="text-muted-foreground hover:text-foreground p-1 rounded-md transition-colors"
             disabled={newLinearIssueSubmitting}
           >
             <X className="size-4" />
-          </button>
+          </Button>
         </div>
 
         <div className="flex flex-col px-6 py-4 gap-3">
@@ -145,7 +145,6 @@ export function TaskPageLinearIssueDialog({
               size="sm"
               onClick={() => setNewLinearIssueOpen(false)}
               disabled={newLinearIssueSubmitting}
-              className="text-xs h-8 text-muted-foreground hover:text-foreground"
             >
               {t('auto.components.TaskPage.ff69a30681', 'Cancel')}
             </Button>
@@ -155,7 +154,6 @@ export function TaskPageLinearIssueDialog({
               disabled={
                 !newLinearIssueTargetTeam || !newLinearIssueTitle.trim() || newLinearIssueSubmitting
               }
-              className="text-xs h-8 bg-foreground text-background hover:bg-foreground/90 disabled:opacity-50"
             >
               {newLinearIssueSubmitting ? (
                 <>

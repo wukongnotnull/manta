@@ -1,6 +1,7 @@
 import React from 'react'
 import { Check, PackageOpen, Trash2, Upload } from 'lucide-react'
 import { toast } from 'sonner'
+import { Slider } from '@/components/ui/slider'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -169,15 +170,13 @@ function PetStatusSegmentInner(): React.JSX.Element {
               {t('auto.components.status.bar.PetStatusSegment.c6aa805b1b', 'px')}
             </span>
           </div>
-          <input
-            type="range"
+          <Slider
             min={PET_SIZE_MIN}
             max={PET_SIZE_MAX}
             step={10}
-            value={petSize}
-            onChange={(e) => setPetSize(Number(e.target.value))}
-            className="w-full"
-            aria-label={t('auto.components.status.bar.PetStatusSegment.b75484a01a', 'Pet size')}
+            value={[petSize]}
+            onValueChange={([size]) => setPetSize(size)}
+            thumbLabels={[t('auto.components.status.bar.PetStatusSegment.b75484a01a', 'Pet size')]}
           />
         </div>
         <DropdownMenuSub>

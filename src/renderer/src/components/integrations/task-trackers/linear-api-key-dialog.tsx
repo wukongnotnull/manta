@@ -241,23 +241,25 @@ export function LinearApiKeyDialog({
               )}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <button
+              <Button
                 type="button"
-                className="inline-flex items-center gap-1 text-primary underline-offset-2 hover:underline"
+                variant="link-quiet"
+                size="inlineInherit"
                 onClick={() => window.api.shell.openUrl(personalKeyUrl)}
               >
                 <ExternalLink className="size-3" />
                 {t('auto.components.linear.api.key.dialog.dc7ccb0f7c', 'Personal API keys')}
-              </button>
+              </Button>
               <span className="text-muted-foreground/60">|</span>
-              <button
+              <Button
                 type="button"
-                className="inline-flex items-center gap-1 text-primary underline-offset-2 hover:underline"
+                variant="link-quiet"
+                size="inlineInherit"
                 onClick={() => window.api.shell.openUrl(workspaceApiUrl)}
               >
                 <ExternalLink className="size-3" />
                 {t('auto.components.linear.api.key.dialog.e603ee9156', 'Workspace API settings')}
-              </button>
+              </Button>
             </div>
           </div>
           <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground/70">

@@ -116,14 +116,14 @@ export function SparseDirectoryPicker({
       <PopoverTrigger asChild>
         <Button
           type="button"
-          variant="outline"
+          variant="combobox"
           role="combobox"
           // Why: combobox takes no name from content, so the visible label is not enough.
           aria-label={t('sparsePreset.addPath', 'Add a folder')}
           aria-expanded={open}
           aria-describedby={describedById}
           disabled={disabled || !rootPath}
-          className="w-full justify-between"
+          className="w-full"
         >
           <span className="truncate">{t('sparsePreset.addPath', 'Add a folder')}</span>
           <ChevronsUpDown className="size-3.5 opacity-50" />

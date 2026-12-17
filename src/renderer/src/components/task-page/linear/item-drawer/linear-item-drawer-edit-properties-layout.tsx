@@ -1,10 +1,10 @@
+import { CheckboxIndicator } from '@/components/ui/checkbox'
 import React from 'react'
 import { ChevronDown, Gauge, LoaderCircle, Tag, UserRound } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { cn } from '@/lib/class-names'
 import { getLinearStateMarkerStyle } from '@/components/task-page/linear/issues/linear-state-pill-style'
 import { LinearPriorityIcon } from '@/components/task-page/linear/issues/linear-priority-icon'
 import { getLinearPriorityLabel } from '@/components/task-page/task-page-localized-options'
@@ -12,8 +12,6 @@ import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { translateUnassignedLabel } from '@/i18n/unassigned-label'
 import {
-  LINEAR_EDIT_MENU_ITEM_CLASS,
-  LINEAR_EDIT_MENU_ITEM_WITH_ICON_CLASS,
   LINEAR_ESTIMATE_PRESETS,
   LinearEditChipAdornment,
   formatLinearEstimateLabel
@@ -52,12 +50,9 @@ export function renderLinearIssuePropertiesLayout(
     labelSummary,
     labels,
     localLabelIds,
-    handleLabelToggle,
-    checkIcon
+    handleLabelToggle
   } = controller
 
-  const propertyRowClass =
-    'flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-foreground transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-80'
   const propertyIconClass = 'size-4 shrink-0 text-muted-foreground'
 
   return (
@@ -70,10 +65,12 @@ export function renderLinearIssuePropertiesLayout(
         <div className="space-y-1 p-3">
           <Popover>
             <PopoverTrigger asChild>
-              <button
+              <Button
                 type="button"
                 disabled={statePending}
-                className={propertyRowClass}
+                variant="ghost"
+                size="picker-field"
+                className="w-full justify-start"
                 aria-busy={statePending || states.loading}
               >
                 <span
@@ -82,7 +79,7 @@ export function renderLinearIssuePropertiesLayout(
                 />
                 <span className="min-w-0 flex-1 truncate">{localState.name}</span>
                 <LinearEditChipAdornment loading={states.loading} pending={statePending} />
-              </button>
+              </Button>
             </PopoverTrigger>
             <PopoverContent
               className="popover-scroll-content scrollbar-sleek w-48 p-1"
@@ -100,21 +97,20 @@ export function renderLinearIssuePropertiesLayout(
               ) : states.data.length > 0 ? (
                 <div>
                   {states.data.map((s) => (
-                    <button
+                    <Button
                       key={s.id}
                       type="button"
                       onClick={() => handleStateChange(s.id)}
-                      className={cn(
-                        LINEAR_EDIT_MENU_ITEM_WITH_ICON_CLASS,
-                        currentStateId === s.id && 'bg-accent/50'
-                      )}
+                      variant="picker-item"
+                      size="picker-item"
+                      aria-pressed={currentStateId === s.id}
                     >
                       <span
                         className="inline-block size-2 rounded-full"
                         style={{ backgroundColor: s.color }}
                       />
                       {s.name}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               ) : (
@@ -127,10 +123,12 @@ export function renderLinearIssuePropertiesLayout(
 
           <Popover>
             <PopoverTrigger asChild>
-              <button
+              <Button
                 type="button"
                 disabled={priorityPending}
-                className={propertyRowClass}
+                variant="ghost"
+                size="picker-field"
+                className="w-full justify-start"
                 aria-busy={priorityPending}
               >
                 <LinearPriorityIcon priority={localPriority} />
@@ -138,32 +136,33 @@ export function renderLinearIssuePropertiesLayout(
                   {getLinearPriorityLabel(localPriority)}
                 </span>
                 <LinearEditChipAdornment pending={priorityPending} />
-              </button>
+              </Button>
             </PopoverTrigger>
             <PopoverContent className="w-36 p-1" align="start">
               {[0, 1, 2, 3, 4].map((p) => (
-                <button
+                <Button
                   key={p}
                   type="button"
                   onClick={() => handlePriorityChange(String(p))}
-                  className={cn(
-                    LINEAR_EDIT_MENU_ITEM_WITH_ICON_CLASS,
-                    localPriority === p && 'bg-accent/50'
-                  )}
+                  variant="picker-item"
+                  size="picker-item"
+                  aria-pressed={localPriority === p}
                 >
                   <LinearPriorityIcon priority={p} />
                   {getLinearPriorityLabel(p)}
-                </button>
+                </Button>
               ))}
             </PopoverContent>
           </Popover>
 
           <Popover>
             <PopoverTrigger asChild>
-              <button
+              <Button
                 type="button"
                 disabled={assigneePending}
-                className={propertyRowClass}
+                variant="ghost"
+                size="picker-field"
+                className="w-full justify-start"
                 aria-busy={assigneePending || members.loading}
               >
                 {localAssignee?.avatarUrl ? (
@@ -179,20 +178,22 @@ export function renderLinearIssuePropertiesLayout(
                   {localAssignee ? localAssignee.displayName : translateUnassignedLabel()}
                 </span>
                 <LinearEditChipAdornment loading={members.loading} pending={assigneePending} />
-              </button>
+              </Button>
             </PopoverTrigger>
             <PopoverContent
               className="popover-scroll-content scrollbar-sleek w-48 p-1"
               align="start"
             >
               <div>
-                <button
+                <Button
                   type="button"
                   onClick={() => handleAssigneeChange('__unassign__')}
-                  className={cn(LINEAR_EDIT_MENU_ITEM_CLASS, !localAssignee && 'bg-accent/50')}
+                  variant="picker-item"
+                  size="picker-item"
+                  aria-pressed={!localAssignee}
                 >
                   {translateUnassignedLabel()}
-                </button>
+                </Button>
                 {members.error ? (
                   <div className="px-2 py-3 text-center text-[12px] text-destructive">
                     {members.error}
@@ -204,17 +205,16 @@ export function renderLinearIssuePropertiesLayout(
                   </div>
                 ) : (
                   members.data.map((m) => (
-                    <button
+                    <Button
                       key={m.id}
                       type="button"
                       onClick={() => handleAssigneeChange(m.id)}
-                      className={cn(
-                        LINEAR_EDIT_MENU_ITEM_CLASS,
-                        localAssignee?.id === m.id && 'bg-accent/50'
-                      )}
+                      variant="picker-item"
+                      size="picker-item"
+                      aria-pressed={localAssignee?.id === m.id}
                     >
                       {m.displayName}
-                    </button>
+                    </Button>
                   ))
                 )}
               </div>
@@ -223,10 +223,12 @@ export function renderLinearIssuePropertiesLayout(
 
           <Popover open={estimatePopoverOpen} onOpenChange={handleEstimatePopoverOpenChange}>
             <PopoverTrigger asChild>
-              <button
+              <Button
                 type="button"
                 disabled={estimatePending}
-                className={propertyRowClass}
+                variant="ghost"
+                size="picker-field"
+                className="w-full justify-start"
                 aria-busy={estimatePending}
               >
                 <Gauge className={propertyIconClass} />
@@ -234,23 +236,22 @@ export function renderLinearIssuePropertiesLayout(
                   {formatLinearEstimateLabel(localEstimate, t)}
                 </span>
                 <LinearEditChipAdornment pending={estimatePending} />
-              </button>
+              </Button>
             </PopoverTrigger>
             <PopoverContent className="w-64 p-3" align="start">
               <div className="space-y-3">
                 <div className="grid grid-cols-5 gap-1.5">
                   {LINEAR_ESTIMATE_PRESETS.map((estimate) => (
-                    <button
+                    <Button
                       key={estimate}
                       type="button"
                       onClick={() => handleEstimateChange(estimate)}
-                      className={cn(
-                        'flex h-8 items-center justify-center rounded-md border border-border text-sm hover:bg-accent',
-                        localEstimate === estimate && 'border-primary bg-accent text-foreground'
-                      )}
+                      size="default"
+                      variant={localEstimate === estimate ? 'secondary' : 'outline'}
+                      aria-pressed={localEstimate === estimate}
                     >
                       {estimate}
-                    </button>
+                    </Button>
                   ))}
                 </div>
                 <Input
@@ -299,10 +300,12 @@ export function renderLinearIssuePropertiesLayout(
         <div className="p-3">
           <Popover open={labelPopoverOpen} onOpenChange={setLabelPopoverOpen}>
             <PopoverTrigger asChild>
-              <button
+              <Button
                 type="button"
                 disabled={labelsPending}
-                className={propertyRowClass}
+                variant="ghost"
+                size="picker-field"
+                className="w-full justify-start"
                 aria-label={
                   localLabels.length
                     ? t('auto.components.LinearItemDrawer.7f7b89b631', 'Labels: {{value0}}', {
@@ -319,7 +322,7 @@ export function renderLinearIssuePropertiesLayout(
                     : t('auto.components.LinearItemDrawer.23886c7eec', 'Add label')}
                 </span>
                 <LinearEditChipAdornment loading={labels.loading} pending={labelsPending} />
-              </button>
+              </Button>
             </PopoverTrigger>
             <PopoverContent
               className="popover-scroll-content scrollbar-sleek w-52 p-1"
@@ -337,28 +340,21 @@ export function renderLinearIssuePropertiesLayout(
               ) : labels.data.length > 0 ? (
                 <div>
                   {labels.data.map((label) => (
-                    <button
+                    <Button
                       key={label.id}
                       type="button"
                       onClick={() => handleLabelToggle(label.id)}
-                      className={LINEAR_EDIT_MENU_ITEM_WITH_ICON_CLASS}
+                      variant="picker-item"
+                      size="picker-item"
+                      aria-pressed={localLabelIds.includes(label.id)}
                     >
-                      <span
-                        className={cn(
-                          'flex size-3.5 items-center justify-center rounded-sm border',
-                          localLabelIds.includes(label.id)
-                            ? 'border-primary bg-primary text-primary-foreground'
-                            : 'border-input'
-                        )}
-                      >
-                        {localLabelIds.includes(label.id) && checkIcon}
-                      </span>
+                      <CheckboxIndicator checked={localLabelIds.includes(label.id)} />
                       <span
                         className="inline-block size-2 rounded-full"
                         style={{ backgroundColor: label.color }}
                       />
                       {label.name}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               ) : (

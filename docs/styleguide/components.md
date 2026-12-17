@@ -25,6 +25,18 @@ Pinned to [open-claude-ui c89e1b38](https://github.com/Caho1/open-claude-ui/tree
 | Radio and Slider | No standalone radio or continuous range example. Use the CDS selection fill, track, thumb and fast feedback. Keep Manta's 16px radio and thumb and 6px range track.                                                                                                |
 | Select           | No generic select example. Compose the input paint with `ModelSelectorEffort.tsx` menu spacing (8px inset, 8px item corners, 10px label inset, 12px text) and 150ms opening. Keep Radix sizing, focus and portal behavior.                                         |
 
+Use `SegmentedControl` for a single setting, not a tab list. It keeps radio semantics, disabled-option hints and wrapping. Use `Tabs` for switching panels, `ToggleGroup` for optional or multiple choices, and `Switch` for a boolean. A row that already owns the switch role can render `SwitchIndicator` rather than nesting buttons.
+
+Use `ChoiceSelect` for a flat string list (including a clearable choice), `Select` for custom options and `Button variant="combobox"` for a searchable popover trigger. Keep search, keyboard handling and focus return with the picker. Do not repaint the trigger in the page.
+
+## Business control checks
+
+`pnpm check:changed` runs `manta/shared-controls` on changed renderer JSX. `pnpm lint:design-system` audits the whole renderer, including older violations. The rule checks opening tags, so adding local styles to an existing native control also requires review. Shared primitives, tests, mocks and fixtures are excluded.
+
+- Use `Button` for actions. For a popover with arbitrary content, use `variant="combobox"` on its trigger and `variant="picker-item" size="picker-item"` on option buttons. Use `aria-pressed` and `CheckboxIndicator` for a multi-select button, not a nested checkbox.
+- Use `Checkbox` for form selections, including `checked="indeterminate"` for a partial group. Use `Slider` with `thumbLabels` for ranges.
+- Native semantics that cannot be expressed by a shared control (for example an editor-owned selection) need a narrow `oxlint-disable-next-line manta/shared-controls -- <reason>` at the opening tag. Never disable the rule for a business directory.
+
 ## Buttons (`button.tsx`)
 
 Variants in priority order:

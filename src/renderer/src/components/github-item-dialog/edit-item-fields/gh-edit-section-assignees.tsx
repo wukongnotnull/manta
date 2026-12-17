@@ -1,21 +1,10 @@
+import { CheckboxIndicator } from '@/components/ui/checkbox'
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import { ChevronDown, LoaderCircle, Pencil } from 'lucide-react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { cn } from '@/lib/class-names'
 import type { GitHubAssignableUser } from '../../../../../shared/github/pull-requests/pull-request-types'
 import { useTranslate } from '@/i18n/use-translate'
-
-const checkIcon = (
-  <svg className="size-2.5" viewBox="0 0 12 12" fill="none">
-    <path
-      d="M2 6l3 3 5-5"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-)
 
 export function GHEditSectionAssigneesColumn({
   localAssignees,
@@ -39,18 +28,19 @@ export function GHEditSectionAssigneesColumn({
         <span>{t('auto.components.GitHubItemDialog.83ac703dda', 'Assignees')}</span>
         <Popover open={popoverOpen} onOpenChange={onPopoverOpenChange}>
           <PopoverTrigger asChild>
-            <button
+            <Button
               type="button"
               disabled={isPending || repoAssignees.loading}
               aria-label={t('auto.components.GitHubItemDialog.76adcf5fe2', 'Edit assignees')}
-              className="rounded p-0.5 text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-50"
+              variant="ghost"
+              size="icon-xs"
             >
               {isPending ? (
                 <LoaderCircle className="size-3 animate-spin" />
               ) : (
                 <Pencil className="size-3" />
               )}
-            </button>
+            </Button>
           </PopoverTrigger>
           <PopoverContent className="popover-scroll-content scrollbar-sleek w-60 p-1" align="end">
             {repoAssignees.error ? (
@@ -60,22 +50,15 @@ export function GHEditSectionAssigneesColumn({
             ) : (
               <div>
                 {repoAssignees.data.map((user) => (
-                  <button
+                  <Button
                     key={user.login}
                     type="button"
                     onClick={() => onToggle(user.login)}
-                    className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[12px] hover:bg-accent"
+                    variant="picker-item"
+                    size="picker-item"
+                    aria-pressed={localAssignees.includes(user.login)}
                   >
-                    <span
-                      className={cn(
-                        'flex size-3.5 items-center justify-center rounded-sm border',
-                        localAssignees.includes(user.login)
-                          ? 'border-primary bg-primary text-primary-foreground'
-                          : 'border-input'
-                      )}
-                    >
-                      {localAssignees.includes(user.login) && checkIcon}
-                    </span>
+                    <CheckboxIndicator checked={localAssignees.includes(user.login)} />
                     <span className="min-w-0 flex-1 text-left">
                       <span className="block truncate">{user.login}</span>
                       {user.name && (
@@ -84,7 +67,7 @@ export function GHEditSectionAssigneesColumn({
                         </span>
                       )}
                     </span>
-                  </button>
+                  </Button>
                 ))}
               </div>
             )}
@@ -141,10 +124,11 @@ export function GHEditSectionAssigneesPill({
   return (
     <Popover open={popoverOpen} onOpenChange={onPopoverOpenChange}>
       <PopoverTrigger asChild>
-        <button
+        <Button
           type="button"
           disabled={isPending || repoAssignees.loading}
-          className="group/assignees inline-flex items-center gap-1 rounded-full border border-border/30 bg-muted/20 px-2 py-0.5 text-[11px] transition hover:brightness-125 hover:ring-1 hover:ring-white/10 disabled:opacity-50"
+          variant="combobox"
+          size="xs"
         >
           {localAssignees.length === 0 ? (
             <span className="text-muted-foreground">
@@ -162,7 +146,7 @@ export function GHEditSectionAssigneesPill({
           ) : (
             <ChevronDown className="size-2.5 opacity-50" />
           )}
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent className="popover-scroll-content scrollbar-sleek w-52 p-1" align="start">
         {repoAssignees.error ? (
@@ -172,22 +156,15 @@ export function GHEditSectionAssigneesPill({
         ) : (
           <div>
             {repoAssignees.data.map((user) => (
-              <button
+              <Button
                 key={user.login}
                 type="button"
                 onClick={() => onToggle(user.login)}
-                className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[12px] hover:bg-accent"
+                variant="picker-item"
+                size="picker-item"
+                aria-pressed={localAssignees.includes(user.login)}
               >
-                <span
-                  className={cn(
-                    'flex size-3.5 items-center justify-center rounded-sm border',
-                    localAssignees.includes(user.login)
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-input'
-                  )}
-                >
-                  {localAssignees.includes(user.login) && checkIcon}
-                </span>
+                <CheckboxIndicator checked={localAssignees.includes(user.login)} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate">{user.login}</span>
                   {user.name && (
@@ -196,7 +173,7 @@ export function GHEditSectionAssigneesPill({
                     </span>
                   )}
                 </span>
-              </button>
+              </Button>
             ))}
           </div>
         )}

@@ -1,5 +1,6 @@
 import React, { useId } from 'react'
-import { Check, Trash2 } from 'lucide-react'
+import { Trash2 } from 'lucide-react'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -109,24 +110,10 @@ export function AutomationDeleteDialog({
             </div>
           </div>
         ) : null}
-        <button
-          type="button"
-          role="checkbox"
-          aria-checked={dontAskDeleteAgain}
-          onClick={onDontAskAgainToggle}
-          className="flex items-center gap-2 rounded-sm px-1 py-1 text-xs text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <span
-            className={`flex size-4 items-center justify-center rounded-sm border transition-colors ${
-              dontAskDeleteAgain
-                ? 'border-foreground bg-foreground text-background'
-                : 'border-muted-foreground bg-transparent'
-            }`}
-          >
-            {dontAskDeleteAgain ? <Check className="size-3" strokeWidth={3} /> : null}
-          </span>
+        <label className="flex w-fit cursor-pointer items-center gap-2 px-1 py-1 text-xs">
+          <Checkbox checked={dontAskDeleteAgain} onCheckedChange={onDontAskAgainToggle} />
           {t('auto.components.automations.AutomationsPage.1e2e41392f', "Don't ask again")}
-        </button>
+        </label>
         <DialogFooter>
           <Button variant="outline" onClick={onCancel}>
             {t('auto.components.automations.AutomationsPage.73f630b49d', 'Cancel')}

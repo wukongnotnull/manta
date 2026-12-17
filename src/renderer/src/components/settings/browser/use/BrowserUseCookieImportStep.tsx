@@ -104,13 +104,14 @@ export function BrowserUseCookieImportStep({
             </p>
           ) : null}
           {onConfigureMoreBrowsers ? (
-            <button
+            <Button
               type="button"
               onClick={onConfigureMoreBrowsers}
-              className="text-2xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+              variant="link-underlined"
+              size="inlineInherit"
             >
               {t('auto.components.settings.BrowserUsePane.67d9a53f47', 'Manage profiles')}
-            </button>
+            </Button>
           ) : null}
         </div>
         <Button

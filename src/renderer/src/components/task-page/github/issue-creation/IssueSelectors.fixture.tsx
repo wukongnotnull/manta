@@ -1,5 +1,28 @@
 import { defineFixture } from '@/component-fixtures/component-fixture'
+import { useState } from 'react'
 import { GitHubIssueLabelSelector } from './IssueSelectors'
+
+function LabelPicker() {
+  const [selected, setSelected] = useState(['bug'])
+  return (
+    <div className="p-3">
+      <GitHubIssueLabelSelector
+        labels={['bug', 'documentation', 'platform:workspace-synchronization']}
+        selectedLabels={selected}
+        loading={false}
+        error={null}
+        disabled={false}
+        onChange={setSelected}
+      />
+    </div>
+  )
+}
+
+export const multiSelect = defineFixture({
+  width: 320,
+  render: () => <LabelPicker />,
+  interact: (frame) => frame.querySelector<HTMLButtonElement>('button')?.click()
+})
 
 // Why: gh's unknown fallback is one stderr line, usually a request URL with no break points.
 const LONG_URL_ERROR =

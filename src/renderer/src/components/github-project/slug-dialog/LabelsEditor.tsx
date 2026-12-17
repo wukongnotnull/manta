@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React, { useState } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -28,16 +29,12 @@ export function LabelsEditor({
   return (
     <Popover open={open} onOpenChange={(o) => !disabled && setOpen(o)}>
       <PopoverTrigger asChild>
-        <button
-          type="button"
-          disabled={disabled}
-          className="rounded-md border border-border/50 bg-muted/30 px-2 py-0.5 text-[11px] hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-muted/30"
-        >
+        <Button type="button" disabled={disabled} variant="combobox" size="xs">
           {t('auto.components.github.project.slug.dialog.LabelsEditor.a7b182fcda', 'Labels:')}
           {selected.length === 0
             ? t('auto.components.github.project.slug.dialog.LabelsEditor.1a5366b5be', 'none')
             : selected.join(', ')}
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent className="w-64" wheelScroll>
         <div className="popover-scroll-content scrollbar-sleek p-1">
@@ -49,10 +46,11 @@ export function LabelsEditor({
             metadata.data.map((name) => {
               const isOn = selected.includes(name)
               return (
-                <button
+                <Button
                   key={name}
                   type="button"
-                  className="flex w-full items-center gap-2 rounded px-2 py-1 text-xs hover:bg-muted/50"
+                  variant="picker-item"
+                  size="picker-item"
                   onClick={() => {
                     if (isOn) {
                       void onChange([], [name])
@@ -68,7 +66,7 @@ export function LabelsEditor({
                     )}
                   />
                   {name}
-                </button>
+                </Button>
               )
             })
           )}

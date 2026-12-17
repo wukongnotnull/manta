@@ -76,10 +76,11 @@ export function TaskPageGitHubDuplicatePicker({
       ) : null}
       <div className="scrollbar-sleek max-h-72 overflow-y-auto pr-1">
         {directDuplicateTarget ? (
-          <button
+          <Button
             type="button"
             onClick={() => closeAsDuplicate(directDuplicateTarget)}
-            className="flex w-full items-center gap-2 rounded-sm px-2 py-2 text-left hover:bg-accent"
+            variant="picker-item"
+            size="picker-item"
           >
             <Copy className="size-4 text-primary" />
             <span className="min-w-0 flex-1 text-[12px] font-medium">
@@ -87,7 +88,7 @@ export function TaskPageGitHubDuplicatePicker({
                 value0: directDuplicateTarget
               })}
             </span>
-          </button>
+          </Button>
         ) : null}
         {filteredDuplicateCandidates.map((candidate) => (
           <button

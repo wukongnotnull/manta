@@ -113,14 +113,14 @@ export function ReleaseBuildPicker({
         <Button
           ref={triggerRef}
           type="button"
-          variant="outline"
+          variant="combobox"
           size="sm"
           role="combobox"
           aria-label={buildLabel}
           aria-expanded={open && !disabled}
           disabled={disabled}
           onBlur={handleSurfaceBlur}
-          className="min-w-0 flex-1 justify-between"
+          className="flex-1"
         >
           <span className={cn('truncate', !selected && 'text-muted-foreground')}>
             {selected?.label ?? placeholder}

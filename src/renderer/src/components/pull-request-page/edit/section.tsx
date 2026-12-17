@@ -1,3 +1,4 @@
+import { CheckboxIndicator } from '@/components/ui/checkbox'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useShallow } from '@/store/shallow'
 import { ArrowRight, ChevronDown, CircleDashed, CircleDot, LoaderCircle } from 'lucide-react'
@@ -113,18 +114,6 @@ export function GHEditSection({
     return null
   }
 
-  const checkIcon = (
-    <svg className="size-2.5" viewBox="0 0 12 12" fill="none">
-      <path
-        d="M2 6l3 3 5-5"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border/60 px-4 py-2.5">
       <Popover>
@@ -141,7 +130,7 @@ export function GHEditSection({
           </button>
         </PopoverTrigger>
         <PopoverContent className="w-36 p-1" align="start">
-          <button
+          <Button
             type="button"
             onClick={() =>
               changeIssueState({
@@ -158,15 +147,14 @@ export function GHEditSection({
                 onMutated
               })
             }
-            className={cn(
-              'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[12px] hover:bg-accent',
-              localState === 'open' && 'bg-accent/50'
-            )}
+            variant="picker-item"
+            size="picker-item"
+            aria-pressed={localState === 'open'}
           >
             <CircleDot className="size-3 text-emerald-500" />
             {t('auto.components.PullRequestPage.7b8f6bf6d8', 'Open')}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             onClick={() =>
               changeIssueState({
@@ -183,23 +171,23 @@ export function GHEditSection({
                 onMutated
               })
             }
-            className={cn(
-              'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[12px] hover:bg-accent',
-              localState === 'closed' && 'bg-accent/50'
-            )}
+            variant="picker-item"
+            size="picker-item"
+            aria-pressed={localState === 'closed'}
           >
             <CircleDashed className="size-3 text-rose-500" />
             {t('auto.components.PullRequestPage.b936cc51a4', 'Closed')}
-          </button>
+          </Button>
         </PopoverContent>
       </Popover>
 
       <Popover open={labelPopoverOpen} onOpenChange={setLabelPopoverOpen}>
         <PopoverTrigger asChild>
-          <button
+          <Button
             type="button"
             disabled={isPending('labels') || repoLabels.loading}
-            className="group/labels inline-flex items-center gap-1 rounded-full border border-border/30 bg-muted/20 px-2 py-0.5 text-[11px] transition hover:brightness-125 hover:ring-1 hover:ring-white/10 disabled:opacity-50"
+            variant="combobox"
+            size="xs"
           >
             {localLabels.length === 0 ? (
               <span className="text-muted-foreground">
@@ -217,7 +205,7 @@ export function GHEditSection({
             ) : (
               <ChevronDown className="size-2.5 opacity-50" />
             )}
-          </button>
+          </Button>
         </PopoverTrigger>
         <PopoverContent className="popover-scroll-content scrollbar-sleek w-52 p-1" align="start">
           {repoLabels.error ? (
@@ -227,7 +215,7 @@ export function GHEditSection({
           ) : (
             <div>
               {repoLabels.data.map((label) => (
-                <button
+                <Button
                   key={label}
                   type="button"
                   onClick={() =>
@@ -245,20 +233,13 @@ export function GHEditSection({
                       onMutated
                     })
                   }
-                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[12px] hover:bg-accent"
+                  variant="picker-item"
+                  size="picker-item"
+                  aria-pressed={localLabels.includes(label)}
                 >
-                  <span
-                    className={cn(
-                      'flex size-3.5 items-center justify-center rounded-sm border',
-                      localLabels.includes(label)
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-input'
-                    )}
-                  >
-                    {localLabels.includes(label) && checkIcon}
-                  </span>
+                  <CheckboxIndicator checked={localLabels.includes(label)} />
                   {label}
-                </button>
+                </Button>
               ))}
             </div>
           )}
@@ -267,10 +248,11 @@ export function GHEditSection({
 
       <Popover open={assigneePopoverOpen} onOpenChange={setAssigneePopoverOpen}>
         <PopoverTrigger asChild>
-          <button
+          <Button
             type="button"
             disabled={isPending('assignees') || repoAssignees.loading}
-            className="group/assignees inline-flex items-center gap-1 rounded-full border border-border/30 bg-muted/20 px-2 py-0.5 text-[11px] transition hover:brightness-125 hover:ring-1 hover:ring-white/10 disabled:opacity-50"
+            variant="combobox"
+            size="xs"
           >
             {localAssignees.length === 0 ? (
               <span className="text-muted-foreground">
@@ -288,7 +270,7 @@ export function GHEditSection({
             ) : (
               <ChevronDown className="size-2.5 opacity-50" />
             )}
-          </button>
+          </Button>
         </PopoverTrigger>
         <PopoverContent className="popover-scroll-content scrollbar-sleek w-52 p-1" align="start">
           {repoAssignees.error ? (
@@ -298,7 +280,7 @@ export function GHEditSection({
           ) : (
             <div>
               {repoAssignees.data.map((user) => (
-                <button
+                <Button
                   key={user.login}
                   type="button"
                   onClick={() =>
@@ -317,18 +299,11 @@ export function GHEditSection({
                       onMutated
                     })
                   }
-                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[12px] hover:bg-accent"
+                  variant="picker-item"
+                  size="picker-item"
+                  aria-pressed={localAssignees.includes(user.login)}
                 >
-                  <span
-                    className={cn(
-                      'flex size-3.5 items-center justify-center rounded-sm border',
-                      localAssignees.includes(user.login)
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-input'
-                    )}
-                  >
-                    {localAssignees.includes(user.login) && checkIcon}
-                  </span>
+                  <CheckboxIndicator checked={localAssignees.includes(user.login)} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate">{user.login}</span>
                     {user.name && (
@@ -337,7 +312,7 @@ export function GHEditSection({
                       </span>
                     )}
                   </span>
-                </button>
+                </Button>
               ))}
             </div>
           )}

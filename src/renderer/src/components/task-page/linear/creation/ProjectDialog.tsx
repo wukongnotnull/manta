@@ -11,7 +11,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
 import { ChevronDown, Check, X, LoaderCircle } from 'lucide-react'
-import { cn } from '@/lib/class-names'
 import { TaskPageLinearProjectFields } from './ProjectFields'
 export function TaskPageLinearProjectDialog({
   model
@@ -66,11 +65,7 @@ export function TaskPageLinearProjectDialog({
             {availableTeams.length > 1 ? (
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    className="h-7 max-w-56 gap-1 px-2 text-xs font-medium text-foreground hover:bg-muted"
-                  >
+                  <Button variant="combobox" size="sm" className="max-w-56">
                     <span className="truncate">
                       {newLinearProjectTargetTeam
                         ? `${newLinearProjectTargetTeam.key} - ${newLinearProjectTargetTeam.name}`
@@ -85,16 +80,14 @@ export function TaskPageLinearProjectDialog({
                   </div>
                   <div className="mx-1 mb-1 max-h-64 overflow-y-auto scrollbar-sleek">
                     {availableTeams.map((team) => (
-                      <button
+                      <Button
                         key={team.id}
                         type="button"
                         onClick={() => setNewLinearProjectTeamId(team.id)}
-                        className={cn(
-                          'flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-left text-xs transition-colors hover:bg-muted',
-                          newLinearProjectTargetTeam?.id === team.id
-                            ? 'bg-muted font-medium text-foreground'
-                            : 'text-foreground/80'
-                        )}
+                        variant="picker-item"
+                        size="picker-item"
+                        className="justify-between"
+                        aria-pressed={newLinearProjectTargetTeam?.id === team.id}
                       >
                         <span className="truncate">
                           {team.key} - {team.name}
@@ -102,7 +95,7 @@ export function TaskPageLinearProjectDialog({
                         {newLinearProjectTargetTeam?.id === team.id ? (
                           <Check className="size-3 flex-none" />
                         ) : null}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </PopoverContent>
@@ -115,15 +108,16 @@ export function TaskPageLinearProjectDialog({
               </span>
             )}
           </div>
-          <button
+          <Button
+            variant="ghost"
+            size="icon-xs"
             type="button"
             onClick={() => setNewLinearProjectOpen(false)}
-            className="rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
             disabled={newLinearProjectSubmitting}
             aria-label={t('auto.components.TaskPage.b6795e65fd', 'Close')}
           >
             <X className="size-4" />
-          </button>
+          </Button>
         </div>
 
         <TaskPageLinearProjectFields model={model} />

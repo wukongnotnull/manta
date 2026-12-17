@@ -219,11 +219,11 @@ export function WorkspaceCombobox({
       <PopoverTrigger asChild>
         <Button
           type="button"
-          variant="outline"
+          variant="combobox"
           role="combobox"
           aria-expanded={open}
           aria-label={selectWorkspaceLabel}
-          className={cn('h-9 w-full justify-between px-3 text-sm font-normal', triggerClassName)}
+          className={cn('w-full', triggerClassName)}
         >
           <span className={cn('truncate', !selected && 'text-muted-foreground')}>
             {selected?.displayName ?? selectWorkspaceLabel}

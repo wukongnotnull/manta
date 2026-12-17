@@ -68,14 +68,14 @@ export function QuickCommandsScopeFilter({
         <PopoverTrigger asChild>
           <Button
             type="button"
-            variant="outline"
+            variant="combobox"
             role="combobox"
             aria-expanded={scopePopoverOpen}
             aria-label={t(
               'auto.components.terminal.quick.commands.TerminalQuickCommandScopeField.c25cf350ef',
               'Scope'
             )}
-            className="h-8 min-w-52 justify-between px-3 text-xs font-normal"
+            className="min-w-52 max-w-full"
           >
             <ScopeTriggerLabel
               showAll={showAll}
@@ -91,14 +91,14 @@ export function QuickCommandsScopeFilter({
         >
           <Command>
             <div className="border-b border-border">
-              <button
+              <Button
+                variant="ghost"
+                size="sm"
                 type="button"
                 onClick={handleSelectAll}
                 onMouseDown={(event) => event.preventDefault()}
-                className={cn(
-                  'flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-foreground transition-colors hover:bg-accent hover:text-accent-foreground',
-                  showAll && 'opacity-80'
-                )}
+                aria-pressed={showAll}
+                className="w-full justify-start"
               >
                 <Check
                   className={cn(
@@ -109,7 +109,7 @@ export function QuickCommandsScopeFilter({
                 <span>
                   {t('auto.components.settings.QuickCommandsPane.c6b155911b', 'All commands')}
                 </span>
-              </button>
+              </Button>
             </div>
             <CommandList>
               <CommandItem

@@ -356,13 +356,14 @@ export function TaskFolderUnifiedSourceControl({
                     { included: includedRepos.length, total: repositories.length }
                   )}
                 </span>
-                <button
+                <Button
                   type="button"
                   onClick={() => setExcludedRoots({})}
-                  className="font-medium text-foreground hover:underline"
+                  variant="link-quiet"
+                  size="inlineInherit"
                 >
                   {t('sourceControl.multiRepo.includeAll', 'Include all')}
-                </button>
+                </Button>
               </div>
             ) : null}
           </div>

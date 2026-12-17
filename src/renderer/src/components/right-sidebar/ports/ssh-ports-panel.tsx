@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React, { useCallback, useMemo, useState } from 'react'
 import { ChevronRight, Plus, Unplug } from 'lucide-react'
 import { toast } from 'sonner'
@@ -252,13 +253,14 @@ export function SshPortsPanel({
               'Forward a port to access remote services on your local machine.'
             )}
           </p>
-          <button
+          <Button
             type="button"
-            className="text-xs px-3 py-1.5 rounded bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+            variant="default"
+            size="sm"
             onClick={() => setDialogState({ mode: 'add', owner, defaults: {} })}
           >
             {t('auto.components.right.sidebar.PortsPanel.907eb53ed2', 'Forward a Port')}
-          </button>
+          </Button>
         </div>
       )}
 

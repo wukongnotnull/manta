@@ -2,6 +2,7 @@ import type React from 'react'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Check, ChevronsUpDown, CircleX } from 'lucide-react'
 import { Input } from '../../../ui/input'
+import { Button } from '../../../ui/button'
 import { Popover, PopoverAnchor, PopoverContent } from '../../../ui/popover'
 import { ScrollArea } from '../../../ui/scroll-area'
 import { filterFontSuggestions, getRenderedFontSuggestions } from './font-suggestion-filter'
@@ -284,7 +285,7 @@ export function FontAutocomplete({
                 }
               }}
               placeholder={placeholder}
-              className="pr-18"
+              adornment="warningAndClear"
               role="combobox"
               aria-autocomplete="list"
               aria-expanded={open}
@@ -297,7 +298,9 @@ export function FontAutocomplete({
             />
             <div className="absolute inset-y-0 right-2 flex items-center gap-1">
               {query ? (
-                <button
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
                   type="button"
                   disabled={disabled}
                   onMouseDown={(e) => e.preventDefault()}
@@ -312,7 +315,6 @@ export function FontAutocomplete({
                     setOpen(true)
                     focusInput()
                   }}
-                  className="rounded-sm p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   aria-label={t(
                     'auto.components.settings.SettingsFormControls.a4ff6143f8',
                     'Clear font selection'
@@ -320,9 +322,11 @@ export function FontAutocomplete({
                   title={t('auto.components.settings.SettingsFormControls.74bcecd5ec', 'Clear')}
                 >
                   <CircleX className="size-3.5" />
-                </button>
+                </Button>
               ) : null}
-              <button
+              <Button
+                variant="ghost"
+                size="icon-xs"
                 type="button"
                 disabled={disabled}
                 onMouseDown={(e) => e.preventDefault()}
@@ -337,7 +341,6 @@ export function FontAutocomplete({
                     focusInput()
                   }
                 }}
-                className="rounded-sm p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 aria-label={t(
                   'auto.components.settings.SettingsFormControls.c766f8ac75',
                   'Toggle font suggestions'
@@ -345,7 +348,7 @@ export function FontAutocomplete({
                 title={t('auto.components.settings.SettingsFormControls.b55371ea18', 'Fonts')}
               >
                 <ChevronsUpDown className="size-3.5" />
-              </button>
+              </Button>
             </div>
           </div>
         </PopoverAnchor>

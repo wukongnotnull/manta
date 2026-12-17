@@ -192,7 +192,7 @@ export function SettingsSearchableSelect({
       <PopoverTrigger asChild>
         <Button
           type="button"
-          variant={compact ? 'ghost' : 'outline'}
+          variant={compact ? 'ghost' : 'combobox'}
           size="sm"
           role="combobox"
           aria-expanded={open && !disabled}
@@ -203,8 +203,8 @@ export function SettingsSearchableSelect({
             compact
               ? 'w-auto min-w-0 max-w-56 justify-between'
               : fitValue
-                ? 'min-w-32 justify-between'
-                : 'min-w-[220px] justify-between'
+                ? 'min-w-32 max-w-full'
+                : 'w-55 max-w-full'
           }
         >
           <span className="inline-flex min-w-0 flex-1 items-center gap-2">
@@ -260,10 +260,12 @@ export function SettingsSearchableSelect({
                 {/* Why beside, not inside, the heading: cmdk marks headings aria-hidden. */}
                 <div className="relative">
                   {group.headingAction ? (
-                    <button
+                    <Button
+                      variant="ghost"
+                      size="sm"
                       type="button"
                       aria-label={group.headingAction.ariaLabel}
-                      className="absolute top-1 right-2 z-10 flex h-7 items-center gap-1 rounded-sm px-1 text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                      className="absolute top-1 right-2 z-10"
                       onClick={(event) => {
                         event.preventDefault()
                         close()
@@ -272,7 +274,7 @@ export function SettingsSearchableSelect({
                     >
                       {group.headingAction.label}
                       {group.headingAction.icon}
-                    </button>
+                    </Button>
                   ) : null}
                   <CommandGroup heading={group.heading}>
                     {group.options.map((option) => (

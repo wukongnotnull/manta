@@ -1,5 +1,6 @@
-import { ArrowDown, ArrowUp, Check, Circle, Minus } from 'lucide-react'
-import { cn } from '@/lib/class-names'
+import { ArrowDown, ArrowUp, Circle } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { CheckboxIndicator } from '@/components/ui/checkbox'
 import type {
   WorkspaceSpaceSortDirection,
   WorkspaceSpaceSortKey
@@ -16,11 +17,11 @@ export function CheckButton({
   label: string
   onClick: () => void
 }): React.JSX.Element {
-  const isChecked = checked === true
-  const isMixed = checked === 'mixed'
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
+      size="icon-xs"
       role="checkbox"
       aria-checked={checked}
       aria-label={label}
@@ -31,23 +32,9 @@ export function CheckButton({
         event.stopPropagation()
         onClick()
       }}
-      className={cn(
-        'flex size-6 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        disabled && 'cursor-default opacity-35'
-      )}
     >
-      <span
-        className={cn(
-          'flex size-4 items-center justify-center rounded-sm border transition-colors',
-          isChecked || isMixed
-            ? 'border-foreground bg-foreground text-background'
-            : 'border-muted-foreground/50 bg-background/40 text-transparent'
-        )}
-      >
-        {isChecked ? <Check className="size-3" strokeWidth={3} /> : null}
-        {isMixed ? <Minus className="size-3" strokeWidth={3} /> : null}
-      </span>
-    </button>
+      <CheckboxIndicator checked={checked} />
+    </Button>
   )
 }
 

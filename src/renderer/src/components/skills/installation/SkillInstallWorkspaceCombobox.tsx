@@ -356,16 +356,13 @@ export function SkillInstallWorkspaceCombobox({
         <Button
           id={id}
           type="button"
-          variant="outline"
+          variant="combobox"
           role="combobox"
           aria-expanded={open}
           disabled={disabled || choices.length === 0}
           onKeyDown={handleTriggerKeyDown}
           title={selectedFullLabel}
-          className={cn(
-            'h-9 w-full min-w-0 justify-between px-3 text-sm font-normal',
-            triggerClassName
-          )}
+          className={cn('w-full', triggerClassName)}
         >
           {selectedChoice ? (
             <span className="truncate">

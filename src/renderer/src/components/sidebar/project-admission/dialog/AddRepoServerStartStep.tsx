@@ -143,14 +143,16 @@ export function AddRepoServerPathStartStep({
             </span>
           </div>
 
-          <button
+          <Button
             type="button"
             onClick={() => setPathEntryOpen(true)}
             disabled={disabled}
-            className="mx-auto block rounded px-2 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-default disabled:opacity-40"
+            variant="ghost-muted"
+            size="xs"
+            className="mx-auto"
           >
             {t('auto.components.sidebar.AddRepoServerStartStep.438493f214', 'Enter host path')}
-          </button>
+          </Button>
         </div>
       </>
     )
@@ -244,14 +246,16 @@ export function AddRepoServerPathStartStep({
           </div>
         ) : null}
         {!directEntry ? (
-          <button
+          <Button
             type="button"
             onClick={() => setPathEntryOpen(false)}
             disabled={isAddingServerPath}
-            className="mx-auto block rounded px-2 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-default disabled:opacity-40"
+            variant="ghost-muted"
+            size="xs"
+            className="mx-auto"
           >
             {t('auto.components.sidebar.AddRepoServerStartStep.ae990c86a0', 'Back to add options')}
-          </button>
+          </Button>
         ) : null}
       </div>
     </>

@@ -1,4 +1,8 @@
+import { useState } from 'react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
+import { ChoiceSelect } from './choice-select'
+import { SegmentedControl } from './segmented-control'
+import { ToggleGroup, ToggleGroupItem } from './toggle-group'
 import { Button } from './button'
 import { Checkbox } from './checkbox'
 import { Input } from './input'
@@ -7,6 +11,44 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Slider } from './slider'
 import { Switch, SwitchIndicator } from './switch'
 import { Tabs, TabsList, TabsTrigger } from './tabs'
+
+function BusinessControls() {
+  const [file, setFile] = useState('')
+  const [mode, setMode] = useState('auto')
+  return (
+    <div className="grid min-w-0 gap-4 bg-background p-4 text-foreground">
+      <SegmentedControl
+        ariaLabel="Mode"
+        value={mode}
+        onChange={setMode}
+        options={[
+          { value: 'auto', label: 'Auto' },
+          { value: 'remote', label: 'Remote', disabled: true, tooltip: 'Not connected' },
+          { value: 'local', label: 'Local workspace' }
+        ]}
+      />
+      <ToggleGroup type="single" aria-label="Surface" defaultValue="chat" variant="segmented-card">
+        <ToggleGroupItem value="chat">Chat</ToggleGroupItem>
+        <ToggleGroupItem value="cli">CLI</ToggleGroupItem>
+      </ToggleGroup>
+      <ChoiceSelect
+        label="File"
+        value={file}
+        onValueChange={setFile}
+        allowEmpty
+        options={[
+          { value: 'none', label: 'none' },
+          {
+            value: 'src/components/a-long-path/WorkspaceSettings.tsx',
+            label: 'src/components/a-long-path/WorkspaceSettings.tsx'
+          }
+        ]}
+      />
+    </div>
+  )
+}
+
+export const business = defineFixture({ width: 320, render: () => <BusinessControls /> })
 
 export const reference = defineFixture({
   width: 360,

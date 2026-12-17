@@ -1,5 +1,8 @@
 import { LoaderCircle, Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { ChoiceSelect } from '@/components/ui/choice-select'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { TabsContent } from '@/components/ui/tabs'
 import { useTranslate } from '@/i18n/use-translate'
 import { hasBoundedCommentBodyText } from '@/lib/source-control/review/comments/comment-body-submit-state'
@@ -33,44 +36,38 @@ export function GitLabFilesTab({ item, state, reviewActions }: Props) {
   const lineLabel = t('auto.components.GitLabItemDialog.7a7204417f', 'Line')
   const inlineCommentLabel = t('auto.components.GitLabItemDialog.21f8dde18a', 'Inline comment')
   return (
-    <TabsContent value="files" className="mt-0 space-y-3">
+    <TabsContent value="files" className="mt-0">
       {loading && !details ? (
         <div className="flex items-center justify-center py-12">
           <LoaderCircle className="size-5 animate-spin text-muted-foreground" />
         </div>
       ) : details?.files?.length ? (
-        <>
+        <div className="space-y-3">
           <div className="rounded-md border border-border/50 bg-muted/20 p-3">
             <div className="grid grid-cols-[minmax(0,1fr)_80px] gap-2">
-              <select
+              <ChoiceSelect
                 value={inlineCommentFilePath}
-                onChange={(event) => setInlineCommentFilePath(event.target.value)}
-                aria-label={t('auto.components.GitLabItemDialog.ceb08a733d', 'File')}
-                className="h-8 min-w-0 rounded-md border border-input bg-background px-2 text-xs text-foreground"
-              >
-                <option value="">{t('auto.components.GitLabItemDialog.ceb08a733d', 'File')}</option>
-                {details.files.map((file) => (
-                  <option key={file.path} value={file.path}>
-                    {file.path}
-                  </option>
-                ))}
-              </select>
-              <input
+                onValueChange={setInlineCommentFilePath}
+                label={t('auto.components.GitLabItemDialog.ceb08a733d', 'File')}
+                allowEmpty
+                options={details.files.map(({ path }) => ({ value: path, label: path }))}
+              />
+              <Input
+                variant="numeric"
                 value={inlineCommentLine}
                 onChange={(event) => setInlineCommentLine(event.target.value)}
                 inputMode="numeric"
                 aria-label={lineLabel}
                 placeholder={lineLabel}
-                className="h-8 rounded-md border border-input bg-background px-2 text-xs text-foreground"
               />
             </div>
-            <textarea
+            <Textarea
               value={inlineCommentBody}
               onChange={(event) => setInlineCommentBody(event.target.value)}
               rows={2}
               aria-label={inlineCommentLabel}
               placeholder={inlineCommentLabel}
-              className="mt-2 w-full resize-none rounded-md border border-input bg-background px-2.5 py-1.5 text-sm shadow-xs focus:border-ring focus:outline-none focus:ring-[3px] focus:ring-ring/50"
+              className="mt-2 resize-none"
             />
             <div className="mt-2 flex justify-end">
               <Button
@@ -106,8 +103,8 @@ export function GitLabFilesTab({ item, state, reviewActions }: Props) {
                     ) : null}
                   </div>
                   <div className="shrink-0 text-[11px] text-muted-foreground">
-                    <span className="text-emerald-600">+{file.additions}</span>{' '}
-                    <span className="text-rose-600">-{file.deletions}</span>
+                    <span className="text-status-success">+{file.additions}</span>{' '}
+                    <span className="text-destructive">-{file.deletions}</span>
                   </div>
                 </div>
                 {file.diff ? (
@@ -122,7 +119,7 @@ export function GitLabFilesTab({ item, state, reviewActions }: Props) {
               </div>
             ))}
           </div>
-        </>
+        </div>
       ) : (
         <p className="text-sm text-muted-foreground">
           {t('auto.components.GitLabItemDialog.808b1ca1ba', 'No changed files.')}

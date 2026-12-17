@@ -5,6 +5,7 @@ import { cn } from '@/lib/class-names'
 import { formatBytes } from '../../../../../shared/text/format-bytes'
 import type { WorkspaceCleanupPreviewRow } from '../../../../../shared/workspace-cleanup/workspace-cleanup-run'
 import { Collapse } from '@/components/ui/collapse'
+import { Button } from '@/components/ui/button'
 import { Label } from '../../ui/label'
 import { workspaceCleanupRowKey } from './workspace-cleanup-workspace-line'
 
@@ -167,35 +168,30 @@ export function WorkspaceCleanupRuleRowCard({
                 'components.settings.workspaceCleanup.rules.checkFailed',
                 "Couldn't check which workspaces match."
               )}{' '}
-              <button
-                type="button"
-                onClick={onRetry}
-                className="font-medium underline decoration-destructive/50 underline-offset-4 hover:decoration-destructive"
-              >
+              <Button variant="link" size="inlineInherit" type="button" onClick={onRetry}>
                 {t('components.settings.workspaceCleanup.retry', 'Try again')}
-              </button>
+              </Button>
             </p>
           ) : hasDisclosure ? (
-            <button
+            <Button
+              variant="ghost-muted-disclosure"
+              size="sm"
               type="button"
               aria-expanded={open}
               onClick={() => setOpenState((prev) => ({ key: resetKey, open: !prev.open }))}
-              className={cn(
-                'mt-1.5 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium tabular-nums ring-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
-                open
-                  ? 'bg-muted/70 text-foreground ring-border'
-                  : 'bg-muted/40 text-muted-foreground ring-border/60 hover:bg-muted/70 hover:text-foreground'
-              )}
+              className="mt-1.5"
             >
               {open ? (
                 <ChevronDown className="size-3.5 shrink-0" aria-hidden="true" />
               ) : (
                 <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
               )}
-              <span>{open ? expandedLabel : collapsedLabel}</span>
-            </button>
+              <span className="tabular-nums">{open ? expandedLabel : collapsedLabel}</span>
+            </Button>
           ) : canPreview ? (
-            <button
+            <Button
+              variant="outline"
+              size="sm"
               type="button"
               disabled={previewDisabled}
               aria-label={t(
@@ -204,11 +200,11 @@ export function WorkspaceCleanupRuleRowCard({
                 { rule: ruleTitle }
               )}
               onClick={onPreview}
-              className="mt-1.5 inline-flex items-center gap-1.5 rounded-md bg-muted/40 px-2 py-1 text-xs font-medium text-muted-foreground ring-1 ring-border/60 transition-colors hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:opacity-50"
+              className="mt-1.5"
             >
               <Eye className="size-3.5 shrink-0" aria-hidden="true" />
               {t('components.settings.workspaceCleanup.rules.previewMatches', 'Preview matches')}
-            </button>
+            </Button>
           ) : null}
         </div>
         <div className="max-w-full shrink-0 pt-0.5">{control}</div>
@@ -280,7 +276,9 @@ export function WorkspaceCleanupRuleRowCard({
                                 )}
                               </span>
                             ) : (
-                              <button
+                              <Button
+                                variant={pinned ? 'secondary' : 'outline'}
+                                size="sm"
                                 type="button"
                                 aria-pressed={pinned}
                                 aria-label={t(
@@ -294,12 +292,7 @@ export function WorkspaceCleanupRuleRowCard({
                                 )}
                                 disabled={pinKeep.disabled}
                                 onClick={() => pinKeep.onToggle(row)}
-                                className={cn(
-                                  'inline-flex min-w-24 items-center justify-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:opacity-50',
-                                  pinned
-                                    ? 'border-status-success-border bg-status-success-background text-status-success hover:bg-status-success-background/80'
-                                    : 'border-border bg-background/70 text-foreground hover:bg-accent hover:text-accent-foreground'
-                                )}
+                                className="min-w-24"
                               >
                                 <Pin
                                   className={cn('size-3 shrink-0', pinned && 'fill-current')}
@@ -314,7 +307,7 @@ export function WorkspaceCleanupRuleRowCard({
                                       'components.settings.workspaceCleanup.pinAndKeep.short',
                                       'Pin & keep'
                                     )}
-                              </button>
+                              </Button>
                             )}
                           </div>
                         ) : null}

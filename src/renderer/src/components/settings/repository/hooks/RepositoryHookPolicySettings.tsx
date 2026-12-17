@@ -12,34 +12,34 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { matchesSettingsSearch, type SettingsSearchEntry } from '../../search/settings-search'
 import { searchKeywordTranslator } from '../../search/settings-search-keywords'
 import { Switch } from '@/components/ui/switch'
+import { SegmentedControl } from '@/components/ui/segmented-control'
 import { RepositoryHooksYamlStatus } from './RepositoryHooksYamlStatus'
 import type { HookYamlPresentation } from './repository-hook-settings-draft'
 
 type PolicyOption<Policy> = { policy: Policy; label: string; description: string }
 
 function SegmentedPolicyToggle<Policy extends string>({
+  ariaLabel,
   options,
   selected,
   onSelect
 }: {
+  ariaLabel: string
   options: PolicyOption<Policy>[]
   selected: Policy
   onSelect: (policy: Policy) => void
 }): React.JSX.Element {
   return (
-    <div className="inline-flex gap-0.5 rounded-lg border border-border/60 bg-muted/50 p-0.5">
-      {options.map(({ policy, label, description }) => (
-        <button
-          type="button"
-          key={policy}
-          onClick={() => onSelect(policy)}
-          title={description}
-          className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${selected === policy ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:bg-background/60 hover:text-foreground'}`}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
+    <SegmentedControl
+      ariaLabel={ariaLabel}
+      value={selected}
+      onChange={onSelect}
+      options={options.map(({ policy, label, description }) => ({
+        value: policy,
+        label,
+        tooltip: description
+      }))}
+    />
   )
 }
 
@@ -132,6 +132,7 @@ export function RepositorySetupRunPolicySetting({
         </p>
       </div>
       <SegmentedPolicyToggle
+        ariaLabel={t('auto.components.settings.RepositoryHooksSection.793dcee97d', 'When to run')}
         options={getSetupRunPolicyOptions(t)}
         selected={setupRunPolicy}
         onSelect={onRunPolicyChange}
@@ -302,6 +303,10 @@ export function RepositoryHookCommandSourceSetting({
           </div>
           <div className="space-y-1.5">
             <SegmentedPolicyToggle
+              ariaLabel={t(
+                'auto.components.settings.RepositoryHooksSection.88c6d1e54a',
+                'Command source'
+              )}
               options={options}
               selected={selectedPolicy}
               onSelect={onSelectPolicy}

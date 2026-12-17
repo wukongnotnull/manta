@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React, { useState } from 'react'
 import { Bot, UserRound, X } from 'lucide-react'
 import { ConnectorAvatar } from '@/components/ConnectorAvatar'
@@ -242,27 +243,24 @@ export function BotPeopleChips({
       ))}
       {hidden > 0 ? (
         <li>
-          <button
+          <Button
             type="button"
             aria-label={t('bots.whoCanAsk.showMore', 'Show {{count}} more', {
               count: hidden
             })}
             onClick={() => setShowAll(true)}
-            className="inline-flex h-7 items-center rounded-full border border-border px-2.5 text-xs text-muted-foreground transition-colors outline-none hover:bg-accent/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:border-input"
+            variant="outline"
+            size="pill"
           >
             +{hidden}
-          </button>
+          </Button>
         </li>
       ) : null}
       {expanded ? (
         <li>
-          <button
-            type="button"
-            onClick={() => setShowAll(false)}
-            className="inline-flex h-7 items-center rounded-full border border-border px-2.5 text-xs text-muted-foreground transition-colors outline-none hover:bg-accent/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:border-input"
-          >
+          <Button type="button" onClick={() => setShowAll(false)} variant="outline" size="pill">
             {t('bots.whoCanAsk.showLess', 'Show less')}
-          </button>
+          </Button>
         </li>
       ) : null}
       {add ? <li>{add}</li> : null}

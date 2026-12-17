@@ -11,7 +11,7 @@ import {
   DialogTitle
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import { SwitchIndicator } from '@/components/ui/switch'
+import { Switch } from '@/components/ui/switch'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useAppStore } from '@/store/index'
 import { getIndexedAllWorktrees } from '@/store/slices/worktrees/listing/worktree-catalog-index'
@@ -266,7 +266,7 @@ function HostRemoveDialogBody({
             size="sm"
             onClick={() => setAdvancedOpen((v) => !v)}
             aria-expanded={advancedOpen}
-            className="-ml-2 text-xs"
+            className="-ml-2"
           >
             {t('auto.components.sidebar.HostRemoveDialog.advanced', 'Advanced')}
             <ChevronDown
@@ -282,15 +282,12 @@ function HostRemoveDialogBody({
           >
             <div className="min-h-0">
               <div className="flex items-start gap-3 px-1 pt-1">
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={deleteWorkspaces}
-                  onClick={() => setDeleteWorkspaces((v) => !v)}
-                  className="group mt-0.5 flex shrink-0 cursor-pointer items-center rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                >
-                  <SwitchIndicator checked={deleteWorkspaces} />
-                </button>
+                <Switch
+                  aria-label={deleteOptionLabel}
+                  checked={deleteWorkspaces}
+                  onCheckedChange={setDeleteWorkspaces}
+                  disabled={!advancedOpen}
+                />
                 <span className="min-w-0 flex-1 text-xs leading-snug">
                   <span className="font-medium text-foreground">{deleteOptionLabel}</span>
                   <span className="mt-0.5 block text-muted-foreground">
@@ -308,7 +305,7 @@ function HostRemoveDialogBody({
 
       <RemovalUnsavedFilesNotice targets={unsavedTargets} enabled={open} />
 
-      <DialogFooter className="gap-2 sm:gap-2">
+      <DialogFooter>
         <Button type="button" variant="outline" disabled={busy} onClick={() => onOpenChange(false)}>
           {t('auto.components.sidebar.HostRemoveDialog.6f7a8b9c0d', 'Cancel')}
         </Button>

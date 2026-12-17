@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Check, ExternalLink, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
@@ -166,41 +167,18 @@ export function BotSoulEditor({
           </div>
 
           <div className="flex shrink-0 items-center gap-1">
-            <div
-              role="tablist"
-              aria-label={t('settings.bots.soulView', 'Soul view')}
-              className="inline-flex h-7 items-center rounded-md bg-foreground/[0.06] p-0.5 text-2xs"
+            <Tabs
+              value={effectiveMode}
+              activationMode="manual"
+              onValueChange={(mode) => (mode === 'read' ? enterRead() : enterEdit())}
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={effectiveMode === 'read'}
-                disabled={changedOnDisk}
-                onClick={enterRead}
-                className={cn(
-                  'inline-flex h-6 items-center rounded-[5px] px-2.5 font-medium transition-colors disabled:opacity-50',
-                  effectiveMode === 'read'
-                    ? 'bg-background text-foreground shadow-xs dark:bg-foreground/[0.14] dark:shadow-none'
-                    : 'text-muted-foreground hover:text-foreground'
-                )}
-              >
-                {t('settings.bots.soulRead', 'Read')}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={effectiveMode === 'edit'}
-                onClick={enterEdit}
-                className={cn(
-                  'inline-flex h-6 items-center rounded-[5px] px-2.5 font-medium transition-colors',
-                  effectiveMode === 'edit'
-                    ? 'bg-background text-foreground shadow-xs dark:bg-foreground/[0.14] dark:shadow-none'
-                    : 'text-muted-foreground hover:text-foreground'
-                )}
-              >
-                {t('settings.bots.soulEdit', 'Edit')}
-              </button>
-            </div>
+              <TabsList size="sm" aria-label={t('settings.bots.soulView', 'Soul view')}>
+                <TabsTrigger value="read" disabled={changedOnDisk}>
+                  {t('settings.bots.soulRead', 'Read')}
+                </TabsTrigger>
+                <TabsTrigger value="edit">{t('settings.bots.soulEdit', 'Edit')}</TabsTrigger>
+              </TabsList>
+            </Tabs>
 
             {onOpenAsFile ? (
               <Tooltip>

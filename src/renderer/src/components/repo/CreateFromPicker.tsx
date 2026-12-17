@@ -257,29 +257,26 @@ export function CreateFromPicker({
         {compactTriggerContent}
       </span>
     ) : (
-      <button
+      <Button
         type="button"
+        variant="combobox"
+        size="xs"
         role="combobox"
         aria-expanded={open}
         aria-controls={listId}
         aria-label={t('auto.components.automations.CreateFromPicker.dd3841b442', 'Branch from')}
-        className={cn(
-          'inline-flex h-6 max-w-44 items-center gap-1 rounded-md border border-border bg-muted/30 px-1.5 text-[11px] text-muted-foreground',
-          'cursor-pointer hover:bg-accent hover:text-foreground',
-          'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
-          triggerClassName
-        )}
+        className={cn('max-w-44', triggerClassName)}
       >
         {compactTriggerContent}
-      </button>
+      </Button>
     )
   ) : (
     <Button
       type="button"
-      variant="outline"
+      variant="combobox"
       role="combobox"
       aria-expanded={open}
-      className={cn('h-9 w-full justify-between px-3 text-sm font-normal', triggerClassName)}
+      className={cn('w-full', triggerClassName)}
     >
       <span className="flex min-w-0 items-center gap-1.5">
         <span className="shrink-0 text-muted-foreground">

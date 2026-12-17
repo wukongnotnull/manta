@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import { ExternalLink, Github } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import {
   Dialog,
   DialogContent,
@@ -370,13 +371,9 @@ export function SidebarFeedbackDialog({
                 </span>
               </span>
               <label className="flex cursor-pointer items-center gap-2 text-foreground">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={submitAnonymously}
-                  onChange={(event) =>
-                    setFeedbackDraft({ submitAnonymously: event.target.checked })
-                  }
-                  className="size-3.5 rounded border border-border bg-background align-middle accent-foreground"
+                  onCheckedChange={(next) => setFeedbackDraft({ submitAnonymously: next === true })}
                 />
                 {t(
                   'auto.components.sidebar.SidebarFeedbackDialog.5b120b9634',

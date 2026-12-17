@@ -133,13 +133,13 @@ function ComposerParentWorktreePickerImpl({
         ) : (
           <Button
             type="button"
-            variant="outline"
+            variant="combobox"
             role="combobox"
             aria-haspopup="listbox"
             aria-expanded={open}
             aria-labelledby={labelId}
             disabled={disabled}
-            className="w-full justify-between"
+            className="w-full"
           >
             <span className="truncate">{parentName ?? noneLabel}</span>
             <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />

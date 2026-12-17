@@ -126,12 +126,12 @@ export function TaskPageJiraIssueDialog({
                 <PopoverTrigger asChild>
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="combobox"
                     role="combobox"
                     aria-expanded={newJiraIssueProjectComboboxOpen}
                     onKeyDown={handleNewJiraIssueProjectTriggerKeyDown}
                     disabled={newJiraIssueSubmitting || sortedAvailableJiraProjects.length === 0}
-                    className="h-9 w-full justify-between px-3 text-left text-xs font-normal"
+                    className="w-full text-left"
                   >
                     {newJiraIssueTargetProject ? (
                       <span className="min-w-0 truncate">

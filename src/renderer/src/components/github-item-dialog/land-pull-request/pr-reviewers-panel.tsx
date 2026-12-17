@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from '@/store/shallow'
 import { LoaderCircle, Pencil } from 'lucide-react'
@@ -284,18 +285,19 @@ export function PRReviewersPanel({
         <span>{t('auto.components.GitHubItemDialog.dc8a092c57', 'Reviewers')}</span>
         <Popover open={open} onOpenChange={handleReviewerPickerOpenChange}>
           <PopoverTrigger asChild>
-            <button
+            <Button
               type="button"
               disabled={submitting || !canRequestReview}
               aria-label={t('auto.components.GitHubItemDialog.934add88b6', 'Reviewer')}
-              className="rounded p-0.5 text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-50"
+              variant="ghost"
+              size="icon-xs"
             >
               {submitting ? (
                 <LoaderCircle className="size-3 animate-spin" />
               ) : (
                 <Pencil className="size-3" />
               )}
-            </button>
+            </Button>
           </PopoverTrigger>
           <PopoverContent
             className="flex max-h-[420px] w-[330px] flex-col overflow-hidden rounded-md border-border/70 p-0"

@@ -259,11 +259,12 @@ export default function WorkspaceCleanupSetupDialog(): React.JSX.Element {
               defaults="You can change these anytime in <settingsLink>Settings > Workspace Cleanup</settingsLink>."
               components={{
                 settingsLink: (
-                  <button
+                  <Button
                     type="button"
                     disabled={applying}
                     onClick={openSettings}
-                    className="font-medium underline underline-offset-4 hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+                    variant="link-underlined"
+                    size="inlineInherit"
                   />
                 )
               }}
@@ -331,13 +332,14 @@ export default function WorkspaceCleanupSetupDialog(): React.JSX.Element {
                     'components.settings.workspaceCleanup.rules.checkFailed',
                     "Couldn't check which workspaces match."
                   )}{' '}
-                  <button
+                  <Button
                     type="button"
                     onClick={preview.retryStaged}
-                    className="font-medium underline underline-offset-4 hover:text-foreground"
+                    variant="link-underlined"
+                    size="inlineInherit"
                   >
                     {t('components.settings.workspaceCleanup.retry', 'Try again')}
-                  </button>
+                  </Button>
                 </>
               ) : willDelete.length > 0 ? (
                 t(

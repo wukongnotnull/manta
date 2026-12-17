@@ -1,5 +1,6 @@
 import React from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -51,7 +52,8 @@ export function AutomationSetupDecisionField({
         variant="ghost"
         size="sm"
         onClick={() => setAdvancedOpen((open) => !open)}
-        className="-ml-2 text-xs"
+        className="-ml-2"
+        aria-expanded={advancedOpen}
       >
         {t('auto.components.automations.AutomationSetupDecisionField.18f000ad4e', 'Advanced')}
         <ChevronDown className={cn('size-4 transition-transform', advancedOpen && 'rotate-180')} />
@@ -73,29 +75,16 @@ export function AutomationSetupDecisionField({
             )}
           >
             <label className="group flex items-center gap-2 text-xs text-foreground">
-              <span
-                className={cn(
-                  'flex size-4 items-center justify-center rounded-[3px] border shadow-sm transition',
-                  checked
-                    ? 'border-emerald-500/60 bg-emerald-500 text-white'
-                    : 'border-foreground/20 bg-background dark:border-white/20 dark:bg-muted/10'
-                )}
-              >
-                <Check
-                  className={cn('size-3 transition-opacity', checked ? 'opacity-100' : 'opacity-0')}
-                />
-              </span>
-              <input
-                type="checkbox"
+              <Checkbox
+                disabled={!advancedOpen}
                 checked={checked}
-                onChange={(event) => {
+                onCheckedChange={(next) => {
                   onSetupDecisionTouched()
                   onDraftChange((current) => ({
                     ...current,
-                    setupDecision: event.target.checked ? 'run' : 'skip'
+                    setupDecision: next === true ? 'run' : 'skip'
                   }))
                 }}
-                className="sr-only"
               />
               <span>{label}</span>
             </label>

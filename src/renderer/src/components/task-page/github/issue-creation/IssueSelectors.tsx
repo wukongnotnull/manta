@@ -1,9 +1,9 @@
+import { CheckboxIndicator } from '@/components/ui/checkbox'
 import React, { useMemo, useCallback } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
-import { LoaderCircle, Check } from 'lucide-react'
-import { cn } from '@/lib/class-names'
+import { LoaderCircle } from 'lucide-react'
 import type { GitHubAssignableUser } from '../../../../../../shared/github/pull-requests/pull-request-types'
 import { GitHubAssigneeAvatar } from '../listing/Avatars'
 export function GitHubIssueLabelSelector({
@@ -42,9 +42,10 @@ export function GitHubIssueLabelSelector({
         <PopoverTrigger asChild>
           <Button
             type="button"
-            variant="outline"
+            variant="combobox"
+            size="picker-field"
             disabled={disabled}
-            className="h-auto min-h-9 justify-start gap-2 px-3 py-2 text-left"
+            className="justify-start text-left"
           >
             {selectedLabels.length === 0 ? (
               <span className="text-muted-foreground">
@@ -55,7 +56,7 @@ export function GitHubIssueLabelSelector({
                 {selectedLabels.map((label) => (
                   <span
                     key={label}
-                    className="rounded-full border border-border/50 bg-muted/40 px-2 py-0.5 text-[11px] font-medium"
+                    className="max-w-full truncate rounded-full border border-border/50 bg-muted/40 px-2 py-0.5 text-[11px] font-medium"
                   >
                     {label}
                   </span>
@@ -74,24 +75,17 @@ export function GitHubIssueLabelSelector({
             </div>
           ) : (
             labels.map((label) => (
-              <button
+              <Button
                 key={label}
                 type="button"
                 onClick={() => toggleLabel(label)}
-                className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs hover:bg-accent"
+                variant="picker-item"
+                size="picker-item"
+                aria-pressed={selectedSet.has(label)}
               >
-                <span
-                  className={cn(
-                    'flex size-3.5 shrink-0 items-center justify-center rounded-sm border',
-                    selectedSet.has(label)
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-input'
-                  )}
-                >
-                  {selectedSet.has(label) ? <Check className="size-2.5" /> : null}
-                </span>
+                <CheckboxIndicator checked={selectedSet.has(label)} />
                 <span className="min-w-0 truncate">{label}</span>
-              </button>
+              </Button>
             ))
           )}
         </PopoverContent>
@@ -139,9 +133,10 @@ export function GitHubIssueAssigneeSelector({
         <PopoverTrigger asChild>
           <Button
             type="button"
-            variant="outline"
+            variant="combobox"
+            size="picker-field"
             disabled={disabled}
-            className="h-auto min-h-9 justify-start gap-2 px-3 py-2 text-left"
+            className="justify-start text-left"
           >
             {selectedAssignees.length === 0 ? (
               <span className="text-muted-foreground">
@@ -173,22 +168,15 @@ export function GitHubIssueAssigneeSelector({
             assignees.map((assignee) => {
               const selected = selectedLogins.has(assignee.login.toLowerCase())
               return (
-                <button
+                <Button
                   key={assignee.login}
                   type="button"
                   onClick={() => toggleAssignee(assignee)}
-                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs hover:bg-accent"
+                  variant="picker-item"
+                  size="picker-item"
+                  aria-pressed={selected}
                 >
-                  <span
-                    className={cn(
-                      'flex size-3.5 shrink-0 items-center justify-center rounded-sm border',
-                      selected
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-input'
-                    )}
-                  >
-                    {selected ? <Check className="size-2.5" /> : null}
-                  </span>
+                  <CheckboxIndicator checked={selected} />
                   <GitHubAssigneeAvatar assignee={assignee} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{assignee.login}</span>
@@ -198,7 +186,7 @@ export function GitHubIssueAssigneeSelector({
                       </span>
                     ) : null}
                   </span>
-                </button>
+                </Button>
               )
             })
           )}

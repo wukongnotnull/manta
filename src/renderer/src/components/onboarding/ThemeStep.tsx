@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useEffect, useState } from 'react'
 import { ExternalLink, Puzzle, Settings2 } from 'lucide-react'
 import { Trans } from 'react-i18next'
@@ -254,14 +255,15 @@ export function ThemeStep({
               'More themes are available as plugins.'
             )}
           </span>
-          <button
+          <Button
             type="button"
-            className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
+            variant="link-quiet"
+            size="inlineInherit"
             onClick={openThemePluginDirectory}
           >
             {t('components.onboarding.theme.looks.browseThemePlugins', 'Browse theme plugins')}
             <ExternalLink className="size-3" />
-          </button>
+          </Button>
         </div>
         <div className="flex items-center gap-2">
           <Settings2 className="size-3.5" />

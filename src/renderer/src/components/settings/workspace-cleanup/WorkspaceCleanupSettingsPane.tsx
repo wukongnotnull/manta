@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useMemo } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStateValue } from '@/store/retained-views/app-state-view'
@@ -99,13 +100,9 @@ export function WorkspaceCleanupSettingsPane({
           "Couldn't load this host's cleanup rules: {{error}}",
           { error: hostRules.message }
         )}{' '}
-        <button
-          type="button"
-          onClick={reload}
-          className="underline decoration-muted-foreground/50 underline-offset-4 hover:text-foreground"
-        >
+        <Button type="button" onClick={reload} variant="link-underlined" size="inlineInherit">
           {t('components.settings.workspaceCleanup.retry', 'Try again')}
-        </button>
+        </Button>
       </p>
     )
   }

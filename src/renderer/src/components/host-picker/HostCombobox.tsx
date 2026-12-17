@@ -124,13 +124,13 @@ export function HostCombobox({
           ref={triggerRef}
           id={id}
           type="button"
-          variant="outline"
+          variant="combobox"
           size={inline ? 'xs' : size}
           role="combobox"
           aria-expanded={open}
           aria-label={ariaLabel}
           disabled={disabled}
-          className={cn(inline ? 'min-w-0 shrink' : 'w-full justify-between', className)}
+          className={cn(inline ? 'shrink' : 'w-full', className)}
         >
           {selected?.triggerContent ?? (
             <span className="min-w-0 truncate">
