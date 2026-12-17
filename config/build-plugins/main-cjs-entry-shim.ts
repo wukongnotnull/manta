@@ -42,17 +42,19 @@ export function createMainCompileCacheEnableBanner(): string {
         cache.closeSync()
       }
       const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'))
-      if (manifest.tag !== path.basename(active) || !Array.isArray(manifest.entries)) return
+      // Universal builds carry per-arch sections; single-arch builds use the top-level fields.
+      const section = manifest.byArch && manifest.byArch[process.arch] ? manifest.byArch[process.arch] : manifest
+      if (section.tag !== path.basename(active) || !Array.isArray(section.entries)) return
       const resources = path.dirname(dir)
       const { crc32 } = require('node:zlib')
       const cjsSeed = crc32(Buffer.from([0]))
-      for (const entry of manifest.entries) {
+      for (const entry of section.entries) {
         if (typeof entry?.module !== 'string' || !/^[0-9a-f]{8}$/.test(entry.file)) continue
         const relativeModule = path.relative(active, path.join(resources, entry.module))
         const key = crc32(relativeModule, cjsSeed).toString(16).padStart(8, '0')
         try {
           // Node replaces a missed entry by rename, leaving the shipped target untouched.
-          fs.symlinkSync(path.join(dir, manifest.tag, entry.file), path.join(active, key))
+          fs.symlinkSync(path.join(dir, section.tag, entry.file), path.join(active, key))
         } catch {}
       }
       return
