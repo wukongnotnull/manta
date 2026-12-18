@@ -71,8 +71,8 @@ export function IpynbCellSource(props: IpynbCellSourceProps): React.JSX.Element 
     setPress(nextPress)
     onActivate()
   }
-  const activateOnEnter = (event: React.KeyboardEvent): void => {
-    if (event.key === 'Enter' && event.target === event.currentTarget) {
+  const activateOnKeyDown = (event: React.KeyboardEvent): void => {
+    if ((event.key === 'Enter' || event.key === ' ') && event.target === event.currentTarget) {
       event.preventDefault()
       activate(null)
     }
@@ -80,12 +80,13 @@ export function IpynbCellSource(props: IpynbCellSourceProps): React.JSX.Element 
 
   if (!active && cell.kind === 'markdown') {
     return (
+      // oxlint-disable-next-line manta/shared-controls -- activation surface, not an action: the rendered markdown preview can nest links, which a native button cannot contain, and press replay requires mousedown activation before layout movement.
       <div
         role="button"
         tabIndex={0}
         className="min-h-8 cursor-text rounded-md px-3 py-1 outline-none focus-visible:ring-1 focus-visible:ring-ring"
         onDoubleClick={() => activate(null)}
-        onKeyDown={activateOnEnter}
+        onKeyDown={activateOnKeyDown}
       >
         <IpynbCellAttachments attachments={cell.attachments}>
           <IpynbMarkdownCell source={source} components={IPYNB_MARKDOWN_CELL_COMPONENTS} />
@@ -99,6 +100,7 @@ export function IpynbCellSource(props: IpynbCellSourceProps): React.JSX.Element 
       {active ? (
         <IpynbSourceEditor {...props} press={press} />
       ) : (
+        // oxlint-disable-next-line manta/shared-controls -- editor activation surface: mousedown must fire before the previous cell collapses and moves the press target, and the press is replayed into Monaco; a native button's click-centric activation cannot express this.
         <div
           role="button"
           tabIndex={0}
@@ -121,7 +123,7 @@ export function IpynbCellSource(props: IpynbCellSourceProps): React.JSX.Element 
           onPointerDown={(event) => {
             pressedByTouchRef.current = event.pointerType === 'touch'
           }}
-          onKeyDown={activateOnEnter}
+          onKeyDown={activateOnKeyDown}
         >
           <IpynbCodePreview source={source} language={cell.language} />
         </div>

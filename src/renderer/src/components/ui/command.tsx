@@ -30,6 +30,8 @@ import {
 } from './command-list-variants'
 import { nonLatinCmdkVimLetter } from './command-vim-keys'
 
+export { CommandOption } from './command-option'
+
 export function Command({
   className,
   surface,
@@ -102,11 +104,13 @@ export function CommandDialog({
 
   return (
     <DialogPrimitive.Root {...props}>
-      <DialogPrimitive.Portal container={usePortalContainer() ?? undefined}>
-        <DialogOverlay className={overlayClassName} />
-        <OverlayFocusScope value={scope}>
+      {/* Radix needs the content ref on a direct portal child to wait for its exit animation. */}
+      <OverlayFocusScope value={scope}>
+        <DialogPrimitive.Portal container={usePortalContainer() ?? undefined}>
+          <DialogOverlay data-command-dialog-surface={surface} className={overlayClassName} />
           <DialogPrimitive.Content
             data-slot="command-dialog-content"
+            data-command-dialog-surface={surface}
             ref={focusScopeRef}
             // Match DialogContent’s surface/border/shadow recipe so the palette remains distinct in dark mode.
             className={cn(
@@ -143,8 +147,8 @@ export function CommandDialog({
               {children}
             </Command>
           </DialogPrimitive.Content>
-        </OverlayFocusScope>
-      </DialogPrimitive.Portal>
+        </DialogPrimitive.Portal>
+      </OverlayFocusScope>
     </DialogPrimitive.Root>
   )
 }
@@ -358,52 +362,6 @@ export function CommandItem({
     <CommandPrimitive.Item
       ref={ref}
       data-slot="command-item"
-      className={cn(
-        COMMAND_ITEM_BASE_CLASS,
-        commandItemVariants({ selection, density, emphasis, shape }),
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
-type CommandOptionProps = Omit<React.ComponentProps<'div'>, 'onSelect'> &
-  VariantProps<typeof commandItemVariants> & {
-    selected: boolean
-    /** Rendered as `data-value`, the identity automation reads from command rows. */
-    value?: string
-    disabled?: boolean
-    onHighlight?: () => void
-    onSelect?: () => void
-  }
-
-/** A listbox option cmdk never sees, for windowed lists that own selection; omitting `cmdk-item` keeps cmdk's DOM queries off it. */
-export function CommandOption({
-  className,
-  selection,
-  density,
-  emphasis,
-  shape,
-  selected,
-  value,
-  disabled = false,
-  onHighlight,
-  onSelect,
-  ...props
-}: CommandOptionProps): React.JSX.Element {
-  return (
-    <div
-      data-slot="command-item"
-      data-value={value}
-      role="option"
-      aria-selected={selected}
-      data-selected={selected}
-      aria-disabled={disabled}
-      data-disabled={disabled}
-      // Like cmdk, moving over the already-highlighted option does no work.
-      onPointerMove={disabled || selected ? undefined : onHighlight}
-      onClick={disabled ? undefined : onSelect}
       className={cn(
         COMMAND_ITEM_BASE_CLASS,
         commandItemVariants({ selection, density, emphasis, shape }),

@@ -5,17 +5,18 @@ import {
 import { bundledSkillSetupActionLabel } from '../../../skills/setup/bundled-skill-setup-copy'
 import { useOnboardingSkillRuntime } from '@/hooks/skills/runtime/use-onboarding-skill-runtime'
 import { FeatureSetupInlineTerminal } from '../../../onboarding/FeatureSetupInlineTerminal'
-import { buildAgentFeatureSkillInstallCommand } from '@/lib/skills/installation/agent-feature-install-commands'
-import { buildSkillCommandForRuntime } from '../../../../lib/skills/runtime/skill-runtime-command'
+import { copyWslCapabilitySkillCommand } from './copy-wsl-capability-skill-command'
 import type { OnboardingFeatureSetupRuntimeContext } from '../../../onboarding/onboarding-feature-setup-runtime'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Check, Download, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { CheckboxIndicator } from '@/components/ui/checkbox'
 import { cn } from '@/lib/class-names'
 import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
 import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
-import { AgentCapabilityStatusNote, AgentCapabilityStatusPill } from './AgentCapabilityStatusBadges'
+import { ComputerUseAccessButton } from './ComputerUseAccessButton'
+import { AgentCapabilityStatus } from './AgentCapabilityStatusBadges'
 import {
   bundledSkillInstallNeedsAttention,
   useBundledSkillInstall,
@@ -153,17 +154,18 @@ function AgentCapabilitiesSetupForRuntime(
             'auto.components.feature.wall.AgentCapabilitiesSetupAction.1aa657d8f4',
             'Some capability setup needs attention'
           ),
-          {
-            description: firstWarning.message
-          }
+          { description: firstWarning.message }
         )
       }
       // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
       if (legacyWsl) {
-        const command = buildAgentFeatureSkillInstallCommand(result.skillNames)
-        await window.api.ui.writeClipboardText(
-          buildSkillCommandForRuntime(command, activeRuntime.agentRuntime)
+        const command = await copyWslCapabilitySkillCommand(
+          result.skillNames,
+          activeRuntime.agentRuntime
         )
+        if (command === null) {
+          return
+        }
         setWslSetup({ command, runtime: activeRuntime, selection: featureSetup })
         return
       }
@@ -260,10 +262,14 @@ function AgentCapabilitySetupControls(props: {
     props.installAction?.kind !== 'unsupported' &&
     !bundledSkillInstallNeedsAttention(installState) &&
     props.installAction?.kind !== 'attention'
-  // Why: a disabled install button is noise once everything is set up.
-  const showAllReady =
+  const noInstallWork =
     (props.installAction?.kind === 'none' || (props.allReady && !hasSelectedFeatures)) &&
     !props.setupBusyLabel
+  const showComputerUseAccess =
+    noInstallWork &&
+    props.featureSetup.computerUse &&
+    props.installStatus.computerUse.installed === true &&
+    props.installStatus.computerUse.tone === 'pending'
 
   return (
     <>
@@ -274,12 +280,14 @@ function AgentCapabilitySetupControls(props: {
         computerUseBlocked={props.computerUseBlocked}
         browserUseBlocked={props.browserUseBlocked}
       />
-      {showSetupAction && showAllReady ? (
+      {showSetupAction && showComputerUseAccess && installState.kind !== 'installing' ? (
+        <ComputerUseAccessButton />
+      ) : showSetupAction && noInstallWork && props.allReady ? (
         <p className="mt-6 flex items-center gap-1.5 text-sm text-muted-foreground">
           <Check className="size-4" />
           {t('auto.components.skills.skillPlanOpCopy.installed', 'Installed')}
         </p>
-      ) : showSetupAction ? (
+      ) : showSetupAction && !noInstallWork ? (
         <div className="mt-6 flex items-center">
           <BundledSkillReplaceHint
             action={buttonAction}
@@ -353,47 +361,38 @@ function AgentCapabilitySetupChecklist(props: {
           const selected = props.value[row.id]
           const installStatus = props.installStatus[row.id]
           return (
-            <button
+            <Button
               key={row.id}
               type="button"
-              role="checkbox"
-              aria-checked={selected}
+              variant="hit-zone"
+              size="inlineInherit"
+              aria-pressed={selected}
               aria-label={capabilityToggleLabel(selected, row.title, t)}
-              className={cn(
-                'flex min-h-24 flex-col rounded-lg border px-4 py-3.5 text-left transition-colors',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                selected ? 'border-foreground/60 bg-accent' : 'border-border hover:bg-accent/60'
-              )}
+              className="min-w-0"
               onClick={() => props.onChange({ ...props.value, [row.id]: !selected })}
             >
-              <span className="flex items-start justify-between gap-3">
-                <span className="grid size-7 place-items-center rounded-md bg-muted text-foreground">
-                  {row.icon}
-                </span>
-                <span className="flex items-center gap-2">
-                  <AgentCapabilityStatusPill status={installStatus} />
-                  {/* Why: an empty circle on an installed card reads as "not done"; show it only when it means something. */}
+              <span
+                className={cn(
+                  'flex min-h-24 min-w-0 flex-col rounded-lg border px-4 py-3.5 text-left wrap-anywhere transition-colors',
+                  selected ? 'border-foreground/60 bg-accent' : 'border-border hover:bg-accent/60'
+                )}
+              >
+                <span className="flex items-start justify-between gap-3">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-md bg-muted text-foreground">
+                    {row.icon}
+                  </span>
+                  {/* Why: an empty box on an installed card reads as "not done"; show it only when it means something. */}
                   {selected || !installStatus.installed ? (
-                    <span
-                      aria-hidden
-                      className={cn(
-                        'flex size-5 items-center justify-center rounded-full border transition-colors',
-                        selected
-                          ? 'border-foreground bg-foreground text-background'
-                          : 'border-border'
-                      )}
-                    >
-                      {selected ? <Check className="size-3" strokeWidth={3} /> : null}
-                    </span>
+                    <CheckboxIndicator checked={selected} />
                   ) : null}
                 </span>
+                <span className="mt-3 text-sm font-medium text-foreground">{row.title}</span>
+                <span className="mt-1 text-xs leading-snug text-muted-foreground">
+                  {row.description}
+                </span>
+                <AgentCapabilityStatus status={installStatus} />
               </span>
-              <span className="mt-3 text-sm font-medium text-foreground">{row.title}</span>
-              <span className="mt-1 text-xs leading-snug text-muted-foreground">
-                {row.description}
-              </span>
-              <AgentCapabilityStatusNote status={installStatus} />
-            </button>
+            </Button>
           )
         })}
       </div>

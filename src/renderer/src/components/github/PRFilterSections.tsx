@@ -193,6 +193,7 @@ export function SectionDetail({
           )}
           emptyText={t('auto.components.github.PRFilterSections.458ea3602b', 'No authors')}
           allowCustomValue
+          stripLeadingAt
           renderOption={(opt) => <UserOptionRow option={opt} />}
           onChange={(next, selection) =>
             onSelect(
@@ -213,6 +214,7 @@ export function SectionDetail({
           )}
           emptyText={t('auto.components.github.PRFilterSections.a00830d3f7', 'No users')}
           allowCustomValue
+          stripLeadingAt
           renderOption={(opt) => <UserOptionRow option={opt} />}
           onSelect={(value) => onSelect({ assignee: value })}
         />
@@ -274,6 +276,7 @@ export function SectionDetail({
             )}
             emptyText={t('auto.components.github.PRFilterSections.a00830d3f7', 'No users')}
             allowCustomValue
+            stripLeadingAt
             renderOption={(opt) => <UserOptionRow option={opt} />}
             onSelect={(login) =>
               onSelect({ reviewer: login ? { kind: reviewerMode, login } : null })

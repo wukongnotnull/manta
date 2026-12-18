@@ -1,6 +1,8 @@
+import { handlePaletteButtonKeyDown } from '@/components/cmd-j/palette-button-keydown'
 import React, { useMemo } from 'react'
 import { ListFilter, X } from 'lucide-react'
 import { syncCommandPaletteGutterTarget } from '@/components/ui/command-palette-gutter'
+import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { PaletteFilterModel } from './palette-filter-options'
 import {
@@ -51,7 +53,7 @@ export default function PaletteFilterChips({
     <div
       ref={syncCommandPaletteGutterTarget}
       data-slot="palette-filter-chips"
-      className="mt-2 flex items-center gap-1.5 pl-[25px] pr-[calc(25px+var(--palette-scrollbar-gutter,0px))] text-[11px] text-muted-foreground"
+      className="mt-2 flex h-6 shrink-0 items-center gap-1.5 pl-[25px] pr-[calc(25px+var(--palette-scrollbar-gutter,0px))] text-[11px] text-muted-foreground"
     >
       {/* Why: a fixed anchor the eye can find at one filter, where a bare muted line vanishes. */}
       <ListFilter className="size-3 shrink-0" aria-hidden="true" />
@@ -65,31 +67,41 @@ export default function PaletteFilterChips({
                 ·
               </span>
             ) : null}
-            <button
+            <Button
               type="button"
+              variant="hit-zone"
+              size="inlineInherit"
+              onKeyDown={handlePaletteButtonKeyDown}
               onClick={() => onFilterChange(togglePaletteFilterValue(filter, chip.field, chip.id))}
               aria-label={t('worktreeJumpPalette.filter.removeChip', 'Remove filter {{value0}}', {
                 value0: chip.label
               })}
-              className="group flex h-6 max-w-[140px] shrink-0 items-center gap-1 rounded-sm px-1.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground"
+              className="group h-6 max-w-[140px] shrink-0"
             >
-              <span className="min-w-0 truncate">{chip.label}</span>
-              {/* Space stays reserved so revealing the dismiss does not shift the row. */}
-              <X
-                className="size-2.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-70 group-focus-visible:opacity-70"
-                aria-hidden="true"
-              />
-            </button>
+              <span className="flex h-full items-center gap-1 rounded-sm px-1.5 text-muted-foreground transition-colors hover:text-foreground group-focus-visible:bg-accent group-focus-visible:text-foreground">
+                <span className="min-w-0 truncate">{chip.label}</span>
+                {/* Space stays reserved so revealing the dismiss does not shift the row. */}
+                <X
+                  className="size-2.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-70 group-focus-visible:opacity-70"
+                  aria-hidden="true"
+                />
+              </span>
+            </Button>
           </React.Fragment>
         ))}
       </div>
-      <button
+      <Button
         type="button"
+        variant="hit-zone"
+        size="inlineInherit"
+        onKeyDown={handlePaletteButtonKeyDown}
         onClick={() => onFilterChange(EMPTY_PALETTE_FILTER)}
-        className="ml-1 -mr-1.5 shrink-0 rounded-md px-1.5 py-0.5 hover:bg-accent hover:text-foreground"
+        className="ml-1 -mr-1.5 shrink-0"
       >
-        {t('worktreeJumpPalette.filter.clearAll', 'Clear all')}
-      </button>
+        <span className="block rounded-md px-1.5 py-0.5 hover:bg-accent hover:text-foreground">
+          {t('worktreeJumpPalette.filter.clearAll', 'Clear all')}
+        </span>
+      </Button>
     </div>
   )
 }

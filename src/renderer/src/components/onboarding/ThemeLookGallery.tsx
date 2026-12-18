@@ -1,10 +1,10 @@
 import type React from 'react'
+import { SegmentedControl } from '@/components/ui/segmented-control'
 import { useMemo } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { usePluginTerminalThemes, usePluginThemes } from '@/store/plugins/appearance/plugin-themes'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
-import { SettingsSegmentedControl } from '../settings/form-controls/SettingsFormControls'
 import { buildThemeLooks, type ThemeLook, type ThemeLookBase } from './onboarding-theme-looks'
 import { selectedThemeLookId } from './onboarding-theme-look-settings'
 
@@ -47,7 +47,7 @@ export function useThemeLooks(
   return { looks, selected, pluginTerminalThemes }
 }
 
-/** Under System: which of the two persisted looks the list edits; marks the one showing now. */
+/** Under System: quiet borderless switch for which persisted look the strip edits. */
 export function ThemeSlotControl({
   value,
   osBase,
@@ -58,44 +58,46 @@ export function ThemeSlotControl({
   onChange: (base: ThemeLookBase) => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const label = (base: ThemeLookBase): React.ReactNode => (
-    <span className="flex items-center gap-1.5 whitespace-nowrap">
-      {base === 'dark'
-        ? t('components.onboarding.theme.looks.darkLook', 'Dark look')
-        : t('components.onboarding.theme.looks.lightLook', 'Light look')}
-      {base === osBase && (
-        <span className="text-2xs font-normal text-muted-foreground">
-          {t('components.onboarding.theme.looks.activeNow', 'now')}
-        </span>
-      )}
-    </span>
-  )
+  const options: { value: ThemeLookBase; label: string; tooltip: string }[] = [
+    {
+      value: 'dark',
+      label: t('components.onboarding.theme.looks.darkLook', 'Dark look'),
+      tooltip: t(
+        'components.onboarding.theme.looks.showsWhenDark',
+        'Shows when your system is dark'
+      )
+    },
+    {
+      value: 'light',
+      label: t('components.onboarding.theme.looks.lightLook', 'Light look'),
+      tooltip: t(
+        'components.onboarding.theme.looks.showsWhenLight',
+        'Shows when your system is light'
+      )
+    }
+  ]
+
   return (
-    <SettingsSegmentedControl
+    <SegmentedControl
       ariaLabel={t('components.onboarding.theme.looks.slotLabel', 'Look to edit')}
       value={value}
       onChange={onChange}
-      equalWidth
       size="sm"
       overlayTooltip
-      options={[
-        {
-          value: 'dark',
-          label: label('dark'),
-          tooltip: t(
-            'components.onboarding.theme.looks.showsWhenDark',
-            'Shows when your system is dark'
-          )
-        },
-        {
-          value: 'light',
-          label: label('light'),
-          tooltip: t(
-            'components.onboarding.theme.looks.showsWhenLight',
-            'Shows when your system is light'
-          )
-        }
-      ]}
+      options={options.map((opt) => ({
+        value: opt.value,
+        label: (
+          <span className="inline-flex items-baseline gap-1 whitespace-nowrap">
+            {opt.label}
+            {opt.value === osBase ? (
+              <span className="text-2xs font-normal text-muted-foreground">
+                {t('components.onboarding.theme.looks.activeNow', 'now')}
+              </span>
+            ) : null}
+          </span>
+        ),
+        tooltip: opt.tooltip
+      }))}
     />
   )
 }

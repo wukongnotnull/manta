@@ -105,7 +105,8 @@ export async function hostBotAgentChoices(
     detectedOnHost: detectedIds,
     chatAgents,
     hostChatAnswer,
-    chatProgram: (agent) => roster?.get(agent)?.chatProgram ?? 'unknown'
+    chatProgram: (agent) => roster?.get(agent)?.chatProgram ?? 'unknown',
+    includeChatOnlyInstalled: true
   })
   const model = { state: 'settled' as const, rows, detection: { detectedIds } }
   const agents = botAgentChoices(model)

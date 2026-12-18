@@ -1,4 +1,4 @@
-import { mkdirSync, realpathSync } from 'node:fs'
+import { mkdirSync, realpathSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
@@ -92,21 +92,26 @@ export function createElectronHomeIsolation({
     throw new Error('Refusing to launch E2E with the developer home as its isolated HOME')
   }
 
-  return {
-    isolatedHome,
-    realHome,
-    env: {
-      ...stripAmbientHomeAndCodexEnv(inheritedEnv),
-      ...Object.fromEntries(definedEnvEntries(launchEnv)),
-      ...extraEnv,
-      HOME: isolatedHome,
-      USERPROFILE: isolatedHome,
-      ORCA_E2E_USER_DATA_DIR: userDataDir,
-      ORCA_E2E_HOME_DIR: isolatedHome,
-      // macOS login resets HOME to the native account before the shell starts.
-      ...(process.platform === 'darwin' ? { ORCA_DISABLE_MACOS_LOGIN_SHELL: '1' } : {})
-    }
+  const env: Record<string, string> = {
+    ...stripAmbientHomeAndCodexEnv(inheritedEnv),
+    ...Object.fromEntries(definedEnvEntries(launchEnv)),
+    ...extraEnv,
+    HOME: isolatedHome,
+    USERPROFILE: isolatedHome,
+    ORCA_E2E_USER_DATA_DIR: userDataDir,
+    ORCA_E2E_HOME_DIR: isolatedHome,
+    // macOS login resets HOME to the native account before the shell starts.
+    ...(process.platform === 'darwin' ? { ORCA_DISABLE_MACOS_LOGIN_SHELL: '1' } : {})
   }
+  if (process.platform !== 'win32' && env.PATH) {
+    // Shell hydration reads this empty HOME; keep the runner's PATH order instead of system defaults.
+    const quotedPath = `'${env.PATH.replaceAll("'", "'\\''")}'`
+    const profile = `export PATH=${quotedPath}\n`
+    writeFileSync(path.join(isolatedHome, '.zprofile'), profile, { mode: 0o600 })
+    writeFileSync(path.join(isolatedHome, '.bash_profile'), profile, { mode: 0o600 })
+  }
+
+  return { isolatedHome, realHome, env }
 }
 
 export function assertElectronResolvedIsolatedHome(

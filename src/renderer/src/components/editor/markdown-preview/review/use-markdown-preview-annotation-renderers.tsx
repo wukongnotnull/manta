@@ -1,4 +1,5 @@
 import { diffCommentOwnerKey } from '@/store/slices/diff-comments/diff-comment-owner'
+import { Button } from '@/components/ui/button'
 import { cloneElement, isValidElement, useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
 import { Check, Copy, Plus } from 'lucide-react'
@@ -46,7 +47,8 @@ export function useMarkdownPreviewAnnotationRenderers({
     sourceRelativePath,
     activeAnnotationBlockKey,
     setActiveAnnotationBlockKey,
-    annotationSelectionRef,
+    annotationSelection,
+    setAnnotationSelection,
     activeReviewCommentId,
     attentionReviewCommentId,
     addDiffComment,
@@ -75,12 +77,13 @@ export function useMarkdownPreviewAnnotationRenderers({
         return null
       }
       const commentsForBlock = getMarkdownCommentsForRange(range)
+      const startLine = range.startLine === range.endLine ? undefined : range.startLine
+      const activeSelectedText =
+        annotationSelection?.blockKey === blockKey ? annotationSelection.selectedText : undefined
 
       const handleSubmit = async (body: string): Promise<boolean> => {
-        const startLine = range.startLine === range.endLine ? undefined : range.startLine
-        const selection = annotationSelectionRef.current
         const selectedText =
-          (selection?.blockKey === blockKey ? selection.selectedText : undefined) ??
+          activeSelectedText ??
           annotationQuote ??
           getMarkdownReviewHighlightedText(content, { startLine, lineNumber: range.endLine })
         const result = await addDiffComment(commentOwner, {
@@ -107,8 +110,11 @@ export function useMarkdownPreviewAnnotationRenderers({
       return (
         // Mark transient review controls for both PDF scrubbing and export CSS because they render inside the document subtree.
         <div className="markdown-annotation-controls" data-orca-export-hide="true">
-          <button
+          {/* oxlint-disable shadcn/no-restyle -- markdown-annotation-add owns absolute positioning inside the document subtree; its parent-child hover selectors require it on the interactive element itself. */}
+          <Button
             type="button"
+            variant="hit-zone"
+            size="inlineInherit"
             className="markdown-annotation-add"
             aria-label={translate('auto.components.editor.MarkdownPreview.13f94d760c', 'Add note')}
             title={translate('auto.components.editor.MarkdownPreview.13f94d760c', 'Add note')}
@@ -121,17 +127,23 @@ export function useMarkdownPreviewAnnotationRenderers({
               const selectedText = block
                 ? getMarkdownAnnotationSelectedText(block, window.getSelection())
                 : undefined
-              annotationSelectionRef.current = selectedText ? { blockKey, selectedText } : null
+              setAnnotationSelection(selectedText ? { blockKey, selectedText } : null)
               setActiveAnnotationBlockKey((current) => (current === blockKey ? null : blockKey))
             }}
           >
             <Plus className="size-3" />
-          </button>
+          </Button>
+          {/* oxlint-enable shadcn/no-restyle */}
           {activeAnnotationBlockKey === blockKey ? (
             <MarkdownPreviewAnnotationComposer
               key={diffCommentOwnerKey(commentOwner)}
               lineNumber={range.endLine}
-              startLine={range.startLine === range.endLine ? undefined : range.startLine}
+              startLine={startLine}
+              quote={
+                formatMarkdownReviewCardQuote(activeSelectedText) ??
+                annotationQuote ??
+                getMarkdownReviewCardQuote(content, { startLine, lineNumber: range.endLine })
+              }
               onCancel={() => setActiveAnnotationBlockKey(null)}
               onSubmit={handleSubmit}
             />
@@ -228,7 +240,8 @@ export function useMarkdownPreviewAnnotationRenderers({
       activeReviewCommentId,
       attentionReviewCommentId,
       addDiffComment,
-      annotationSelectionRef,
+      annotationSelection,
+      setAnnotationSelection,
       clearDeliveredDiffComments,
       copiedReviewNoteId,
       deleteDiffComment,

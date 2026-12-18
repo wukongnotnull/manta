@@ -1,6 +1,6 @@
 import React, { useCallback, useRef } from 'react'
 import { FolderPlus, Plus } from 'lucide-react'
-import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { formatOptionalPrimaryShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
@@ -66,7 +66,7 @@ function NewWorkspaceButton({
   windowScoped?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
-  const keybindings = useAppStore((s) => s.keybindings)
+  const keybindings = useAppStoreKey('keybindings')
   // Show the primary create shortcut so aliases do not crowd the tooltip.
   const shortcutLabel = formatOptionalPrimaryShortcutLabel('workspace.create', keybindings)
   const label = t('auto.components.sidebar.SidebarHeader.92154beb7e', 'New workspace')

@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { launchAgentInNewTabWithOutcome } from '@/lib/agent-session/launch/new-tab/launch-agent-in-new-tab'
 import { useAgentDetectionTargetForWorktree } from '@/lib/agent-session/launch/inventory/useAgentDetectionTarget'
 import type { AgentDetectionTarget } from '@/lib/agent-session/launch/inventory/useDetectedAgents'
@@ -34,7 +35,7 @@ export function AgentInstallButton({
   agent: TuiAgent
 }): React.JSX.Element {
   const t = useTranslate()
-  const worktreeId = useAppStore((s) => s.activeWorktreeId)
+  const worktreeId = useAppStoreKey('activeWorktreeId')
   const workspaceTarget = useAgentDetectionTargetForWorktree(worktreeId)
   const ready = worktreeId !== null && onSameHost(workspaceTarget, detectionTarget)
   const button = (

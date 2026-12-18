@@ -3,11 +3,12 @@ import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import { useAppStore } from '@/store/index'
 import { useAppStateViewActive } from '@/store/retained-views/app-state-view'
-import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
+import { useRuntimeHostStatusSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
 import { readAgentInventoryForTarget } from '@/lib/agent-session/launch/inventory/agent-detection-target-inventory'
-import { runtimeHostPlatform } from '@/components/terminal-pane/pty-transport/host-ownership/pty-owner-machine-platform'
 import { agentSessionInstallCommand } from '../../../../../shared/agent-session/lifecycle/launch/agent-session-setup-commands'
+import { lastVerifiedRuntimeStatus } from '../../../../../shared/remote-runtime/host-status/runtime-host-status'
+import { relayedWslHostPlatform } from '../../../../../shared/remote-runtime/relay/relayed-wsl-host-id'
 import type { NativeChatHostCommandTerminal } from './native-chat-host-command-terminal'
 import type { NativeChatHostSetupInput } from './native-chat-host-setup'
 
@@ -24,12 +25,12 @@ export function useNativeChatInstall(
 ): NativeChatInstall | null {
   const { worktreeId, onRechecked, agent } = input
   const environmentId = input.target.kind === 'environment' ? input.target.environmentId : null
-  const command = agentSessionInstallCommand(
-    input.agent,
-    useAppStoreWithHostStatuses((_s, statuses) =>
-      environmentId ? runtimeHostPlatform(statuses, environmentId) : getRendererAppPlatform()
-    )
+  const hostPlatform = useRuntimeHostStatusSelector(environmentId, (entry) =>
+    environmentId
+      ? (lastVerifiedRuntimeStatus(entry)?.hostPlatform ?? relayedWslHostPlatform(environmentId))
+      : getRendererAppPlatform()
   )
+  const command = agentSessionInstallCommand(input.agent, hostPlatform)
   const [opened, setOpened] = useState(false)
   const [rechecking, setRechecking] = useState(false)
   const recheck = useCallback(() => {

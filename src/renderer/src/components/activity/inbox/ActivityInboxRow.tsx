@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useNow } from '@/lib/window-activity/use-now'
 import { cn } from '@/lib/class-names'
 import { Checkbox } from '@/components/ui/checkbox'
+import { Button } from '@/components/ui/button'
 import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
 import { useIntlLocale } from '@/i18n/use-translate'
 import { formatAbsoluteDate } from '../threads/activity-thread-presentation'
@@ -199,8 +200,10 @@ export function ActivityInboxRow({
       }
       className="group/inbox-row relative pb-0.5"
     >
-      <button
+      <Button
         type="button"
+        variant="hit-zone"
+        size="inlineInherit"
         onClick={onOpen}
         aria-current={selected ? 'true' : undefined}
         aria-haspopup={isPopupRow ? 'dialog' : undefined}
@@ -210,54 +213,59 @@ export function ActivityInboxRow({
         data-activity-inbox-item-row={isPopupRow ? 'true' : undefined}
         data-worktree-card-surface="true"
         data-worktree-card-active={selected ? 'primary' : undefined}
-        data-worktree-card-selected={pick?.picked ? 'true' : undefined}
-        className="relative flex w-full flex-col gap-1 rounded-lg border border-transparent px-1.5 py-1.5 text-left outline-none worktree-sidebar-card-hover focus-visible:ring-2 focus-visible:ring-ring/50"
+        // Why: borderless fill-only selection, independent of the sidebar card style.
+        data-worktree-card-v2-active-paint=""
+        // Why: no data-worktree-card-selected; the checkbox alone marks a picked row, so Select All
+        // doesn't draw the card surface's multi-select rim on every card.
+        className="relative w-full"
       >
-        <span className="flex min-w-0 items-start gap-1.5">
-          <span
-            className={cn(
-              'mt-0.5 inline-flex size-4 shrink-0 items-center justify-center',
-              pick && 'group-data-[picking=true]/inbox:invisible',
-              pick?.picked && 'invisible'
-            )}
-          >
-            {avatar}
-          </span>
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="flex min-w-0 items-start gap-2">
-              <span
-                className={cn(
-                  'block min-w-0 flex-1 truncate text-[13px] leading-5',
-                  read ? 'font-medium text-foreground' : 'font-semibold text-foreground'
+        <span className="worktree-sidebar-card-hover relative flex w-full flex-col gap-1 rounded-lg border border-transparent px-1.5 py-1.5 text-left">
+          <span className="flex min-w-0 items-start gap-1.5">
+            <span
+              className={cn(
+                'mt-0.5 inline-flex size-4 shrink-0 items-center justify-center',
+                pick && 'group-data-[picking=true]/inbox:invisible',
+                pick?.picked && 'invisible'
+              )}
+            >
+              {avatar}
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="flex min-w-0 items-start gap-2">
+                <span
+                  className={cn(
+                    'block min-w-0 flex-1 truncate text-[13px] leading-5',
+                    read ? 'font-medium text-foreground' : 'font-semibold text-foreground'
+                  )}
+                >
+                  {title}
+                </span>
+                {readLabel ? <span className="sr-only">{readLabel}</span> : null}
+                {badge ? (
+                  <span className="mt-0.5 shrink-0 rounded-sm border border-border px-1 text-[10px] font-medium leading-4 text-muted-foreground">
+                    {badge}
+                  </span>
+                ) : null}
+                {timestamp === undefined ? null : (
+                  <RowTime
+                    timestamp={timestamp}
+                    coveredOnHover={actions !== undefined && insetActions}
+                  />
                 )}
-              >
-                {title}
               </span>
-              {readLabel ? <span className="sr-only">{readLabel}</span> : null}
-              {badge ? (
-                <span className="mt-0.5 shrink-0 rounded-sm border border-border px-1 text-[10px] font-medium leading-4 text-muted-foreground">
-                  {badge}
+              {line ? (
+                <span className="line-clamp-2 min-w-0 break-words text-[13px] leading-5 text-foreground/80">
+                  {line}
                 </span>
               ) : null}
-              {timestamp === undefined ? null : (
-                <RowTime
-                  timestamp={timestamp}
-                  coveredOnHover={actions !== undefined && insetActions}
-                />
-              )}
-            </span>
-            {line ? (
-              <span className="line-clamp-2 min-w-0 break-words text-[13px] leading-5 text-foreground/80">
-                {line}
+              <span className="flex min-w-0 items-center gap-1.5 pt-0.5 text-[11px] text-muted-foreground">
+                <span className="inline-flex shrink-0 items-center">{contextIcon}</span>
+                <span className="truncate">{context}</span>
               </span>
-            ) : null}
-            <span className="flex min-w-0 items-center gap-1.5 pt-0.5 text-[11px] text-muted-foreground">
-              <span className="inline-flex shrink-0 items-center">{contextIcon}</span>
-              <span className="truncate">{context}</span>
             </span>
           </span>
         </span>
-      </button>
+      </Button>
       {pick ? (
         <span
           className={cn(

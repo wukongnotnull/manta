@@ -1,4 +1,4 @@
-import { extractFrontMatter } from '../source-scanning/markdown-frontmatter'
+import { extractFrontMatter } from '../../../../../../shared/markdown/markdown-front-matter'
 
 export type MarkdownWordCountStats = {
   words: number

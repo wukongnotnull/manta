@@ -16,6 +16,7 @@ import { terminalConfigImportSettingsUpdate } from '../../../../shared/terminal/
 import type { TerminalConfigImportPreview } from '../../../../shared/terminal/appearance/terminal-config-import-preview'
 import { getSystemPrefersDark } from '@/lib/terminal/appearance/terminal-theme'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
+import { appStoreActions } from '@/store/actions'
 import { useSystemPrefersDark } from '@/hooks/theme/use-system-prefers-dark'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { DiscoveryStatusEmitted } from '../../../../shared/onboarding/onboarding-state-types'
@@ -154,7 +155,8 @@ export function ThemeStep({
         resolved,
         getSystemPrefersDark()
       )
-      await updateSettings(imported)
+      // Why: a failed settings save must reach the catch instead of marking the import applied.
+      await appStoreActions.updateSettingsOrThrow(imported)
       // Why: later look picks start from the imported terminal, not the one it replaced.
       if (mountedRef.current) {
         onLookBaselineChange({ ...(lookBaseline ?? settings), ...imported })
@@ -204,40 +206,47 @@ export function ThemeStep({
   }
 
   return (
-    <div className="space-y-5">
-      <section className="space-y-2.5">
-        <ThemeSectionHeading
-          title={t('components.onboarding.theme.looks.colorMode', 'Color mode')}
+    <div className="space-y-6">
+      <div className="space-y-3">
+        <ThemeLookCarousel
+          looks={looks[base]}
+          selectedId={selected[base]}
+          onPick={pickLook}
+          ariaLabel={
+            base === 'dark'
+              ? t('components.onboarding.theme.looks.darkLooks', 'Dark looks')
+              : t('components.onboarding.theme.looks.lightLooks', 'Light looks')
+          }
+          header={
+            <ThemeModeControl
+              value={theme}
+              onChange={(id) => {
+                setSystemSlot(null)
+                applyOnboardingThemeSelection(id, onThemeChange, updateSettings)
+              }}
+            />
+          }
+          trailingHeader={
+            theme === 'system' ? (
+              <ThemeSlotControl value={base} osBase={osBase} onChange={setSystemSlot} />
+            ) : undefined
+          }
         />
-        <ThemeModeControl
-          value={theme}
-          onChange={(id) => {
-            setSystemSlot(null)
-            applyOnboardingThemeSelection(id, onThemeChange, updateSettings)
-          }}
-        />
-      </section>
 
-      <ThemeLookCarousel
-        looks={looks[base]}
-        selectedId={selected[base]}
-        onPick={pickLook}
-        ariaLabel={
-          base === 'dark'
-            ? t('components.onboarding.theme.looks.darkLooks', 'Dark looks')
-            : t('components.onboarding.theme.looks.lightLooks', 'Light looks')
-        }
-        header={
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <ThemeSectionHeading title={t('components.onboarding.theme.looks.themes', 'Theme')} />
-            {theme === 'system' && (
-              <div className="w-60 shrink-0">
-                <ThemeSlotControl value={base} osBase={osBase} onChange={setSystemSlot} />
-              </div>
-            )}
-          </div>
-        }
-      />
+        <div className="px-0.5">
+          <Button
+            type="button"
+            variant="hit-zone"
+            size="inlineInherit"
+            onClick={openThemePluginDirectory}
+          >
+            <span className="inline-flex items-center gap-1 rounded-sm text-xs text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none">
+              {t('components.onboarding.theme.looks.browseThemePlugins', 'Browse theme plugins')}
+              <ExternalLink className="size-3" />
+            </span>
+          </Button>
+        </div>
+      </div>
 
       <GhosttyDiscoveryRow
         discovery={discovery}
@@ -324,8 +333,4 @@ function humanFields(diff: Partial<GlobalSettings>): string[] {
     }
   ]
   return groups.filter(({ keys }) => keys.some((k) => k in diff)).map(({ label }) => label)
-}
-
-function ThemeSectionHeading({ title }: { title: string }): React.JSX.Element {
-  return <h3 className="text-sm font-medium text-foreground">{title}</h3>
 }

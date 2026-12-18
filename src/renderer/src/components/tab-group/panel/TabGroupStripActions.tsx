@@ -1,12 +1,14 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { useShallow } from '@/store/shallow'
-
-import { useAppStore } from '@/store/index'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { getIndexedReposById } from '@/store/repos/repository-catalog-index'
 import { getRepoIdFromWorktreeId } from '../../../../../shared/worktree/id'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { cn } from '@/lib/class-names'
-import { createNativeChatComposerWorkspaceSelector } from '../../native-chat/composer/controls/native-chat-composer-workspace'
+import {
+  createNativeChatComposerWorkspaceSelector,
+  SEAM_NATIVE_CHAT_COMPOSER_WORKSPACE_FIELDS
+} from '../../native-chat/composer/controls/native-chat-composer-workspace'
 import { NativeChatComposerWorktreeMenu } from '../../native-chat/composer/controls/NativeChatComposerWorktreeMenu'
 import { TabBarQuickCommandsButton } from '../../tab-bar/quick-commands/TabBarQuickCommandsButton'
 import { TabGroupPaneActionsMenu } from './TabGroupPaneActionsMenu'
@@ -50,7 +52,7 @@ function TerminalStripWorktreeMenu({
     kind,
     path,
     branch
-  } = useAppStore(useShallow(selector))
+  } = useAppStoreFields(SEAM_NATIVE_CHAT_COMPOSER_WORKSPACE_FIELDS, useShallow(selector))
   return (
     <NativeChatComposerWorktreeMenu
       terminalTabId={terminalTabId}
@@ -84,8 +86,8 @@ export function TabGroupStripActions({
   }, [])
   const repoCandidate =
     worktreeId === FLOATING_TERMINAL_WORKTREE_ID ? null : getRepoIdFromWorktreeId(worktreeId)
-  const hasQuickCommandsTarget = useAppStore((state) =>
-    repoCandidate ? getIndexedReposById(state.repos, repoCandidate).length > 0 : false
+  const hasQuickCommandsTarget = useAppStoreKey('repos', (repos) =>
+    repoCandidate ? getIndexedReposById(repos, repoCandidate).length > 0 : false
   )
 
   return (

@@ -149,7 +149,17 @@ describe('explicit branch reuse with real Git', () => {
     it(`rejects a loose ref alias of a busy branch (${alias})`, async (context) => {
       const f = await fixture()
       const busy = join(f.root, 'external-workspace')
-      await git(f.repoPath, 'worktree', 'add', '--no-track', '-b', f.branch, busy, f.base)
+      await git(
+        f.repoPath,
+        '-c',
+        'branch.autoSetupMerge=false',
+        'worktree',
+        'add',
+        '-b',
+        f.branch,
+        busy,
+        f.base
+      )
       try {
         await git(f.repoPath, 'rev-parse', '--verify', `refs/heads/${alias}`)
       } catch {
@@ -191,9 +201,10 @@ describe('explicit branch reuse with real Git', () => {
     const f = await fixture()
     await git(
       f.repoPath,
+      '-c',
+      'branch.autoSetupMerge=false',
       'worktree',
       'add',
-      '--no-track',
       '-b',
       f.branch,
       join(f.root, 'busy'),

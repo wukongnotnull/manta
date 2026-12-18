@@ -21,7 +21,7 @@ break CI after a merge. Written after the v0.1.6 sync (PR #6).
 - Rebranding is a **runtime `t()` rewrite** in `orca-i18n-instance.ts`. Upstream tests
   that assert literal "Orca" strings fail — update expectations to Manta, not the code.
 - The rewrite regex only guards `Orca` before extensions (`.exe`/`.app`/`.com`).
-  A lookahead that skips `Orca` before *any* `.` leaks sentence-ending "Orca." strings.
+  A lookahead that skips `Orca` before _any_ `.` leaks sentence-ending "Orca." strings.
 - Data fixtures may legitimately carry legacy `Orca` paths (e.g. `Local\Orca`
   daemon-host profiles) — rebranding is display-only; don't rewrite wire/persisted data.
 - Internal product names stay Orca: `orcad`, `orca-terminal-host`, `orca-data.json`,
@@ -76,7 +76,7 @@ Upstream specs assume upstream defaults. Pin divergent ones in
 
 - **React #185 (useSyncExternalStore loop)**: a store selector returning a fresh `[]`
   per call loops forever → error boundary unmounts the workbench → panes never mount
-  with *no* console error. Symptom was remote `session.tabs` never appearing.
+  with _no_ console error. Symptom was remote `session.tabs` never appearing.
   Reproduce with an unminified e2e renderer build + sourcemap to get the component
   stack; fix by sharing an `EMPTY_*` constant.
 - **Cross-window state races**: prefer `expect.poll` over single snapshot reads —
@@ -93,6 +93,10 @@ Upstream specs assume upstream defaults. Pin divergent ones in
   outside the app, inject all arch tag dirs + a merged `manifest.json` (`byArch`
   section, read via `manifest.byArch[process.arch] ?? manifest`) at `context.arch === 4`
   before signing.
+- `orca-worktree-cow-clone` is a same-path Mach-O in both slices: build thin per
+  `.build/${arch}` and let `@electron/universal` `lipo` the signed slice binaries. Do
+  not prebuild a universal helper or hide it in `x64ArchFiles`; the arch=4 `afterPack`
+  verifies executable mode, both `lipo -archs`, and `codesign --verify --strict`.
 - `ORCA_LOCAL_BUILD_VERSION` stamps the release version; keep `localBuildVersion`
   honoring it on mac release (`isMacRelease` must not swallow the env).
 - `configure-process.ts`: never override a `--user-data-dir` pin — serve's profile

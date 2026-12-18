@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState } from 'react'
 import { Check, Copy, GitBranch, Pencil, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
+import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/class-names'
@@ -36,7 +37,7 @@ export const NativeChatWorktreeMenuRow = memo(function NativeChatWorktreeMenuRow
   onDelete: (worktree: Worktree) => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const isDirty = useAppStore((state) => (state.gitStatusByWorktree[worktree.id]?.length ?? 0) > 0)
+  const isDirty = (useAppStoreEntry('gitStatusByWorktree', worktree.id)?.length ?? 0) > 0
   const [editing, setEditing] = useState(false)
   const [draftName, setDraftName] = useState(worktree.displayName)
   const [saving, setSaving] = useState(false)

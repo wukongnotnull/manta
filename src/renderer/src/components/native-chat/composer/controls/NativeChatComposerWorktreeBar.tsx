@@ -1,10 +1,11 @@
 import { useMemo } from 'react'
 import { Folder } from 'lucide-react'
 import { useShallow } from '@/store/shallow'
-import { useAppStore } from '@/store'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
   createNativeChatComposerWorkspaceSelector,
+  SEAM_NATIVE_CHAT_COMPOSER_WORKSPACE_FIELDS,
   type NativeChatComposerWorkspaceTarget
 } from './native-chat-composer-workspace'
 import { NativeChatComposerWorktreeMenu } from './NativeChatComposerWorktreeMenu'
@@ -47,14 +48,10 @@ export function NativeChatComposerWorktreeBar({
     kind,
     path,
     branch
-  } = useAppStore(useShallow(selector))
-  const repoDisplayName = useAppStore((state) => {
-    if (!repoId) {
-      return null
-    }
-    const repo = state.repos.find((candidate) => candidate.id === repoId)
-    return repo?.displayName ?? null
-  })
+  } = useAppStoreFields(SEAM_NATIVE_CHAT_COMPOSER_WORKSPACE_FIELDS, useShallow(selector))
+  const repoDisplayName = useAppStoreKey('repos', (repos) =>
+    repoId ? (repos.find((candidate) => candidate.id === repoId)?.displayName ?? null) : null
+  )
 
   const displayName = checkout ?? repoDisplayName
   if (!displayName && kind !== 'main' && kind !== 'worktree') {

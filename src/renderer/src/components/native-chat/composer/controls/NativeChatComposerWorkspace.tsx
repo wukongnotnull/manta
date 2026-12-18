@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Folder, GitBranch, GitCommitHorizontal, Server } from 'lucide-react'
 import { useShallow } from '@/store/shallow'
 import { toast } from 'sonner'
-import { useAppStore } from '@/store'
+import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -12,6 +12,7 @@ import { getWorktreeGitIdentityDisplay } from '../../../../../../shared/worktree
 import { parseExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import {
   createNativeChatComposerWorkspaceSelector,
+  SEAM_NATIVE_CHAT_COMPOSER_WORKSPACE_FIELDS,
   type NativeChatComposerWorkspaceTarget
 } from './native-chat-composer-workspace'
 import { NativeChatComposerBranchPicker } from './NativeChatComposerBranchPicker'
@@ -64,7 +65,7 @@ export function NativeChatComposerWorkspace({
     path,
     branch,
     head
-  } = useAppStore(useShallow(selector))
+  } = useAppStoreFields(SEAM_NATIVE_CHAT_COMPOSER_WORKSPACE_FIELDS, useShallow(selector))
   const parsedHost = hostId ? parseExecutionHostId(hostId) : null
   const probedMachineName = useRuntimeHostStatusSelector(
     parsedHost?.kind === 'runtime' ? parsedHost.environmentId : null,
@@ -100,15 +101,6 @@ export function NativeChatComposerWorkspace({
       toast.error(t('components.native-chat.composerWorkspace.copyFailed', 'Failed to copy'))
     }
   }
-  // Why: for a plain folder the folder icon is literally the kind, so "· Folder" only repeats it.
-  // Worktrees and main checkouts reuse that icon, so they keep a suffix to tell them apart.
-  const kindLabel =
-    kind === 'folder'
-      ? null
-      : kind === 'main'
-        ? t('components.native-chat.composerWorkspace.mainCheckout', 'Main checkout')
-        : t('components.native-chat.composerWorkspace.worktree', 'Worktree')
-
   const copyIdentityButton =
     identity && label ? (
       <Tooltip>
@@ -196,13 +188,6 @@ export function NativeChatComposerWorkspace({
               >
                 <Folder className="size-3" aria-hidden />
                 <span className={FOOTER_TEXT}>{checkout}</span>
-                {kindLabel && (
-                  <span
-                    className={`${FOOTER_TEXT} max-w-[max(0px,calc(100%_-_var(--spacing)*5))] shrink-0 font-normal text-chat-foreground-faint`}
-                  >
-                    · {kindLabel}
-                  </span>
-                )}
               </Button>
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>

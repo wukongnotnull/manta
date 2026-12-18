@@ -384,7 +384,7 @@ describe('desktop machine consent', () => {
     await advance()
     await advance()
     expect(screen.getByText('Update server to change')).toBeTruthy()
-    expect(screen.getByRole('radio', { checked: true }).className).toContain('bg-accent')
+    expect(screen.getByRole('radio', { checked: true }).className).toContain('cds-choice')
     expect(screen.getByRole('combobox').title).toMatch(/Auto-update unavailable/)
     rerender(<MachineUpdates settings={settings} hostScope={scope('managed')} />)
     await advance()

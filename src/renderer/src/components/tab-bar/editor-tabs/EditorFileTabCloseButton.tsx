@@ -1,39 +1,49 @@
-import { X } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
+import { cn } from '@/lib/class-names'
 import { keepFocusPressProps } from '@/lib/overlay-interaction/focus-keeping-press'
-import { INACTIVE_TAB_CLOSE_BUTTON_CLASSES } from '../strip/drop-indicator'
+import { Button } from '@/components/ui/button'
+import { INACTIVE_TAB_CLOSE_WRAPPER_CLASSES } from '../strip/drop-indicator'
+import { TabCloseGlyph } from '../strip/TabCloseGlyph'
 
 export function EditorFileTabCloseButton({
   fileIsDirty,
+  isPinned,
   showsSelectionChrome,
   onClose
 }: {
   fileIsDirty: boolean
+  isPinned: boolean
   showsSelectionChrome: boolean
   onClose: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  // Active or pinned clean tabs keep the button visible; others, and dirty tabs, reveal it on hover/focus.
+  const revealOnHover = !((showsSelectionChrome || isPinned) && !fileIsDirty)
   return (
-    <button
-      className={`flex items-center justify-center w-4 h-4 rounded-sm ${
-        // Active clean tabs keep the close button visible; inactive or dirty tabs reveal it on hover/focus.
-        showsSelectionChrome && !fileIsDirty
-          ? 'text-muted-foreground hover:text-foreground hover:bg-muted'
-          : INACTIVE_TAB_CLOSE_BUTTON_CLASSES
-      }`}
-      type="button"
-      // Share the real close affordance with simulator tabs so E2E exercises their actual button.
-      data-tab-close-button="true"
-      aria-label={t('auto.components.tab.bar.EditorFileTabCloseButton.4655cf570e', 'Close tab')}
-      {...keepFocusPressProps}
-      onPointerDown={(e) => e.stopPropagation()}
-      onClick={(e) => {
-        e.stopPropagation()
-        onClose()
-      }}
+    <span
+      className={cn(
+        'flex size-4 items-center justify-center',
+        revealOnHover && INACTIVE_TAB_CLOSE_WRAPPER_CLASSES
+      )}
     >
-      <X className="w-3 h-3" />
-    </button>
+      <Button
+        variant="ghost-muted"
+        size="icon-xs"
+        className="size-4"
+        type="button"
+        // Share the real close affordance with simulator tabs so E2E exercises their actual button.
+        data-tab-close-button="true"
+        aria-label={t('auto.components.tab.bar.EditorFileTabCloseButton.4655cf570e', 'Close tab')}
+        {...keepFocusPressProps}
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation()
+          onClose()
+        }}
+      >
+        <TabCloseGlyph isPinned={isPinned} />
+      </Button>
+    </span>
   )
 }
 
@@ -52,22 +62,15 @@ export function EditorFileTabStatusSlot({
   return (
     <div className="relative flex items-center justify-center w-4 h-4 shrink-0">
       {isDirty && (
-        // Gives way to the close button on hover or keyboard focus; pinned tabs have none, so their dot stays.
-        <span
-          className={`absolute size-1.5 rounded-full bg-foreground/60${
-            isPinned
-              ? ''
-              : ' group-hover:hidden group-has-[[data-tab-close-button]:focus-visible]:hidden'
-          }`}
-        />
+        // Gives way to the close button on hover or keyboard focus.
+        <span className="absolute size-1.5 rounded-full bg-foreground/60 group-hover:hidden group-has-[[data-tab-close-button]:focus-visible]:hidden" />
       )}
-      {!isPinned && (
-        <EditorFileTabCloseButton
-          fileIsDirty={isDirty}
-          showsSelectionChrome={showsSelectionChrome}
-          onClose={onClose}
-        />
-      )}
+      <EditorFileTabCloseButton
+        fileIsDirty={isDirty}
+        isPinned={isPinned}
+        showsSelectionChrome={showsSelectionChrome}
+        onClose={onClose}
+      />
     </div>
   )
 }

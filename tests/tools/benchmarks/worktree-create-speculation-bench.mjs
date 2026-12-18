@@ -85,7 +85,16 @@ function benchmark(options) {
       const baselineBranch = `${prefix}-baseline-${index}`
       samples.baseline.push(
         time(() =>
-          git(repo, ['worktree', 'add', '--no-track', '-b', baselineBranch, baselinePath, base])
+          git(repo, [
+            '-c',
+            'branch.autoSetupMerge=false',
+            'worktree',
+            'add',
+            '-b',
+            baselineBranch,
+            baselinePath,
+            base
+          ])
         )
       )
       removeWorktree(repo, baselinePath, baselineBranch)
@@ -111,7 +120,14 @@ function benchmark(options) {
           const targetHead = git(repo, ['rev-parse', '--verify', `${base}^{commit}`])
           git(preparedPath, ['rev-parse', '--verify', 'HEAD'])
           git(repo, ['worktree', 'move', '-f', '-f', preparedPath, finalPath])
-          git(finalPath, ['checkout', '--no-track', '-b', finalBranch, targetHead])
+          git(finalPath, [
+            '-c',
+            'branch.autoSetupMerge=false',
+            'checkout',
+            '-b',
+            finalBranch,
+            targetHead
+          ])
           git(repo, ['worktree', 'unlock', finalPath])
         })
       )

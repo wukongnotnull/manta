@@ -36,7 +36,9 @@ export function useBotAgentMenu(
       ? { kind: 'runtime', environmentId: target.environmentId }
       : target
   }, [hostId])
-  const { model, preferences } = useAgentMenuObservation(home, open, detection)
+  const { model, preferences } = useAgentMenuObservation(home, open, detection, {
+    includeChatOnlyInstalled: true
+  })
   const hostDefault = preferences.defaultTuiAgent
   return {
     model,
