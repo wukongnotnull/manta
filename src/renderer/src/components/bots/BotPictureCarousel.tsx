@@ -12,6 +12,7 @@ import type { BotOutfitSprite } from './bot-outfit-art'
 import { BotMascotBitmapTile } from './BotMascotBitmapTile'
 import { BotPictureVeil } from './BotPictureIntakeLine'
 
+// oxlint-disable shadcn/no-restyle -- the sliding face is carousel tile art, not button chrome: no button variant models an animated picture tile, and the treatment is unchanged from the pre-migration markup.
 const FACE_CLASS =
   'absolute top-1/2 left-1/2 rounded-xl transition-[transform,opacity] duration-300 ease-out outline-none motion-reduce:transition-none data-[position=current]:z-20 data-[position=current]:cursor-default data-[position=current]:data-pickable:cursor-pointer data-[position=current]:group-focus-visible:ring-[3px] data-[position=current]:group-focus-visible:ring-ring/50 data-[position=hidden]:pointer-events-none data-[position=hidden]:opacity-0 data-[position=neighbour]:z-10 data-[position=neighbour]:opacity-40 data-[position=neighbour]:data-dropping:opacity-20'
 
@@ -132,6 +133,7 @@ export function BotPictureCarousel({
     '@min-[240px]:[--picture-neighbour-size:56]',
     sliding ? 'will-change-[transform,opacity]' : 'transition-none'
   )
+  // oxlint-enable shadcn/no-restyle
   return (
     <div
       role="group"

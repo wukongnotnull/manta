@@ -1,41 +1,40 @@
 import { expect, it } from 'vitest'
-import { applyCodexConfiguredLaunchDefaults } from '../../../../../../../main/codex/structured/launch/codex-configured-launch-defaults'
 import type { AgentPickerEntry } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
 import { nativeChatHarnessSwitchPick } from './native-chat-harness-switch-pick'
 
-const models = applyCodexConfiguredLaunchDefaults(
-  [
-    {
-      id: 'gpt-6.1-sol',
-      label: 'GPT-6.1-Sol',
-      isDefault: true,
-      defaultEffort: 'medium',
-      declaredDefaultEffort: 'medium',
-      serviceTiers: [{ value: 'fast', label: 'Fast' }],
-      supportsFastMode: true,
-      efforts: [
-        { value: 'low', label: 'Low' },
-        { value: 'medium', label: 'Medium' },
-        { value: 'high', label: 'High' }
-      ]
-    },
-    {
-      id: 'gpt-6.3-astra',
-      label: 'GPT-6.3-Astra',
-      isDefault: false,
-      defaultEffort: 'medium',
-      declaredDefaultEffort: 'medium',
-      serviceTiers: [{ value: 'fast', label: 'Fast' }],
-      supportsFastMode: true,
-      efforts: [
-        { value: 'low', label: 'Low' },
-        { value: 'medium', label: 'Medium' },
-        { value: 'high', label: 'High' }
-      ]
-    }
-  ],
-  { model: 'gpt-6.1-sol', effort: 'xhigh', serviceTier: 'fast' }
-)
+// Shape produced by applyCodexConfiguredLaunchDefaults for the configured default; importing it
+// here would pull the main-process codex closure into the composite web typecheck project.
+const models = [
+  {
+    id: 'gpt-6.1-sol',
+    label: 'GPT-6.1-Sol',
+    isDefault: true,
+    defaultEffort: 'medium',
+    declaredDefaultEffort: null,
+    serviceTiers: [{ value: 'fast', label: 'Fast' }],
+    supportsFastMode: true,
+    efforts: [
+      { value: 'low', label: 'Low' },
+      { value: 'medium', label: 'Medium' },
+      { value: 'high', label: 'High' }
+    ],
+    defaultFastMode: true
+  },
+  {
+    id: 'gpt-6.3-astra',
+    label: 'GPT-6.3-Astra',
+    isDefault: false,
+    defaultEffort: 'medium',
+    declaredDefaultEffort: 'medium',
+    serviceTiers: [{ value: 'fast', label: 'Fast' }],
+    supportsFastMode: true,
+    efforts: [
+      { value: 'low', label: 'Low' },
+      { value: 'medium', label: 'Medium' },
+      { value: 'high', label: 'High' }
+    ]
+  }
+]
 
 const entry: AgentPickerEntry = {
   agent: 'codex',
