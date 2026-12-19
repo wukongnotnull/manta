@@ -15,7 +15,7 @@ import { cancelPendingBotThreadOpen } from './agent-session/open/bot-thread-open
 import { cancelPendingChatOpen } from './agent-session/open/chat-open-intent'
 import { activateAndRevealFolderWorkspaceWithOutcome } from './workspace/activation/worktree-activation'
 import type { AppState } from '../store/types'
-import { selectFrontTab } from '../store/slices/tabs/active-tab-selection'
+import { selectActiveWorkspaceTab } from '../store/slices/tabs/active-tab-selection'
 
 /** The tab of one room in the group: the original room's, or a thread's. */
 function roomTab(state: AppState, group: Pick<BotGroup, 'folderWorkspaceId'>, roomId: string) {
@@ -153,7 +153,7 @@ export async function openBotGroupRoom(
 
 /** The room in front, the group's or a thread's, for the sidebar's current row. */
 export function selectActiveBotGroupRoomId(state: AppState): string | null {
-  const tab = selectFrontTab(state)
+  const tab = selectActiveWorkspaceTab(state)
   return tab?.contentType === 'room' ? tab.entityId : null
 }
 

@@ -163,7 +163,7 @@ export async function openBotChatTab(
   const workspaceId = folderWorkspaceKey(bot.folderWorkspaceId)
   return activateAiVaultStructuredSession(
     { structuredSession: { sessionId, workspaceId } },
-    { retry },
+    { retry, ...(options?.preserveActiveView ? { preserveActiveView: true } : {}) },
     target
   )
 }
@@ -196,7 +196,10 @@ function shownChatTab(workspaceId: string, sessionId: string): { id: string } | 
     return null
   }
   const state = useAppStore.getState()
-  if (!selectWorkspaceShown(state, workspaceId)) {
+  // The bots view projects exactly the workspace it activates, so a bot workspace active underneath
+  // it is on screen; any other non-terminal view shows no chat and keeps the terminal-only answer.
+  const projected = state.activeView === 'bots' && state.activeWorktreeId === workspaceId
+  if (!projected && !selectWorkspaceShown(state, workspaceId)) {
     return null
   }
   const tab = selectFocusedChatTab(state, workspaceId)

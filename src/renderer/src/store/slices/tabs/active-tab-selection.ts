@@ -23,6 +23,21 @@ export function selectActiveTabForWorktree(
   )
 }
 
+/** The active workspace's active tab whatever the view: a row's current marker is a fact of the
+ *  workspace, not of which view frames it. */
+export function selectActiveWorkspaceTab(state: {
+  activeWorkspaceKey: string | null
+  activeWorktreeId: string | null
+  activeGroupIdByWorktree: Record<string, string>
+  groupsByWorktree: Record<string, TabGroup[]>
+  unifiedTabsByWorktree: Record<string, Tab[]>
+}): Tab | null {
+  const workspaceId = state.activeWorkspaceKey ?? state.activeWorktreeId
+  return workspaceId
+    ? selectActiveTabForWorktree(state, normalizeWorkspaceSessionKeyToWorkspaceId(workspaceId))
+    : null
+}
+
 /** The tab in front of the window: the active workspace's, while its tabs are the view. */
 export function selectFrontTab(state: {
   activeView: string
