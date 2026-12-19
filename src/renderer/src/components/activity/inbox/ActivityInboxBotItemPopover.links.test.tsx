@@ -492,6 +492,7 @@ describe('ActivityInboxBotItemPopover link dismissal', () => {
     document.body.append(destination)
     vi.mocked(openBotSession).mockImplementationOnce(() => {
       destination.focus()
+      return Promise.resolve(true)
     })
     try {
       render(

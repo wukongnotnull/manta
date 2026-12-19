@@ -1,5 +1,63 @@
-import React from 'react'
+import React, { useRef } from 'react'
+import { RailPage, RailPageBody } from '@/components/rail-page/RailPage'
+import { useIsNarrowerThan } from '@/components/rail-page/use-is-narrower-than'
+import { cn } from '@/lib/class-names'
+import { SidebarBotsSectionContent } from '@/components/bots/SidebarBotsSectionContent'
+import { BotsRowOpenBehaviorProvider } from '@/components/bots/bots-row-open-behavior'
+import { useBotsPageController } from './use-bots-page-controller'
+import { BotsPageDetail } from './BotsPageDetail'
+
+const noop = (): void => undefined
+
+/** The master list: the sidebar's full Bots section, whose rows the page behavior reroutes in-page. */
+function BotsPageMaster({ narrow }: { narrow: boolean }): React.JSX.Element {
+  return (
+    <aside
+      data-bots-page-master=""
+      className={cn(
+        'flex h-full min-h-0 flex-col',
+        narrow
+          ? 'min-w-0 flex-1'
+          : 'w-70 shrink-0 border-r border-border/60 @max-[60rem]/rail-page:w-65'
+      )}
+    >
+      <div className="bot-sidebar-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto pt-1">
+        <SidebarBotsSectionContent onOpenBot={noop} reorderable />
+      </div>
+    </aside>
+  )
+}
+
+function BotsPageContent(): React.JSX.Element {
+  const controller = useBotsPageController()
+  const contentRef = useRef<HTMLDivElement>(null)
+  const narrow = useIsNarrowerThan(contentRef, 720)
+  const masterVisible = !narrow || !controller.detailEntered
+  const detailVisible = !narrow || controller.detailEntered
+
+  return (
+    <RailPageBody className="flex-row">
+      <div ref={contentRef} className="flex min-h-0 min-w-0 flex-1 flex-row">
+        <BotsRowOpenBehaviorProvider value={controller.behavior}>
+          {masterVisible ? <BotsPageMaster narrow={narrow} /> : null}
+          {detailVisible ? (
+            <BotsPageDetail
+              detail={controller.detail}
+              narrow={narrow}
+              onBack={controller.leaveDetail}
+              onRetry={controller.retry}
+            />
+          ) : null}
+        </BotsRowOpenBehaviorProvider>
+      </div>
+    </RailPageBody>
+  )
+}
 
 export default function BotsPage(): React.JSX.Element {
-  return <div data-bots-page="" className="flex min-h-0 flex-1" />
+  return (
+    <RailPage data-bots-page="">
+      <BotsPageContent />
+    </RailPage>
+  )
 }
