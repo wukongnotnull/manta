@@ -1,0 +1,52 @@
+# Bots master-detail 页面实施计划
+
+Apply the [bots master-detail spec](../specs/2026-12-19-1226-bots-master-detail-design.md)（需用户先明确批准 spec）。
+分支 `feat/bots-master-detail`。Electron/pnpm/TypeScript workspace；renderer 改动为主，无 main-process 新表面。
+
+全局约束：open-claude-ui 视觉与 Manta design tokens；现有入口行为逐字节不变（`preserveActiveView` 仅页面调用方传入）；store 用最小订阅 hooks + `appStoreActions`；测试只写高价值逻辑（状态机/去重/激活行为），UI 接线以 fixtures + CDP 渲染验证代替。
+
+## Main file groups
+
+- 视图 plumbing：`shared/ui-chrome/ui-chrome-types.ts`、`shared/rpc-contract/client-ui/client-ui-params.ts`、`shared/window-ownership/window-claims.ts`、`ui-slice-contract-core.ts`、`ui-slice-view-actions.ts`、persisted/crash/mobile 枚举点。
+- 激活管线：`worktree-activation.ts`、`folder-workspace-activation.ts`、`bot-home-open.ts`、`bot-session-open.ts`、`bot-group-catalog.ts`、`shared-bot-pending-open.ts`。
+- 导航历史：`workspace-navigation-history.ts`、新增 `bots-page-location.ts`、`worktree-nav-view-history-replay.ts`、`titlebar-worktree-history-controls.ts`。
+- 行行为适配：新增 `bots-row-open-behavior.tsx`；`BotRow.tsx`、`BotSidebarChats.tsx`、`BotGroupRow.tsx`、`use-bot-sidebar-search.ts`、`bots-keyboard-cycle-publication.ts` 改经 context。
+- 视图解耦前置：`bot-group-catalog.ts`(`selectActiveBotGroupRoomId`)、`use-bot-sidebar-older-chats.ts`、`BotChatRowControls.tsx` 改 `selectActiveTabForWorktree` 基底。
+- 页面本体：新增 `src/renderer/src/components/bots-page/`（`BotsPage.tsx`、master/detail/projection/header/状态组件）；`AppWorkspaceShell.tsx`、`useAppChromeLayout`、`right-sidebar-visibility.ts`。
+- 导航集成：`SidebarNav.tsx`、`SidebarBotsNavButton.tsx`（弹窗拆除）、`SidebarMoreNavButton.tsx`、`app-rail-layout.ts`、`app-rail-destinations.ts`、`AppRailButton.tsx`、`AppRail.tsx`。
+- 创建落点：`new-bot-dialog-types.ts`、`NewBotDialog.tsx`、`ImportBotDialog.tsx`、`lazy-bot-dialogs.tsx`、`bot-create-open.ts`、`SidebarBotsSectionContent.tsx`。
+
+## Tasks
+
+1. 视图 plumbing：`bots` 加入全部枚举点 + `openBotsPage`/`closeBotsPage` action + `AppWorkspaceShell` 空壳 lazy 页面（先渲染占位）。
+   - 失败验证入口：`pnpm tc:web` 在漏改任一枚举点时直接报类型错误（穷尽性检查即验证）。
+   - Checks：`pnpm tc:web`；oxlint/oxfmt touched files。提交。
+2. `preserveActiveView` 激活选项（TDD）。
+   - 先写失败测试：`preserveActiveView` 下激活不改 `activeView`、跳过 `recordWorktreeVisit`、plain-reselect 判定正确；确认失败。
+   - 最小实现：两处 activation + options threading（`BotHomeOpenOptions`、`openBotChatTab`/`admitHome`、`openBotGroupRoom`/`openBotGroup`）；确认通过。
+   - Checks：`pnpm test <touched> --maxWorkers=2`、`pnpm tc:web`。提交。
+3. 前方 tab 视图解耦前置重构：`selectActiveBotGroupRoomId`/`useBotHomeFrontTab`/`useBotChatPress` highlight/`shownChatTab` 改 `selectActiveTabForWorktree` 基底。
+   - 验证：现有 sidebar 行为不变的代码审查 + `pnpm tc:web`；有既有相关测试则跑。提交。
+4. 页面内导航历史（TDD）。
+   - 先写失败测试：`botsPageLocationKey` 去重、`appendBotsPageEntry` 原位替换 sentinel/前一条目、return 模式 index 回退、`getHistoryEntryKey` 分支；确认失败。
+   - 最小实现：`bots-page-location.ts` + history 扩展 + replay（sentinel/object → `setActiveView` + `botsPageLocationRequest`）+ titlebar controls 可见性；确认通过。提交。
+5. `BotsRowOpenBehavior` context + 行组件改经 context（default 逐字节保持现行为）。
+   - 验证：`pnpm tc:web` + 代码审查逐行比对 default 实现与原硬编码路径一致；sidebar 相关既有测试/ fixtures 不回归。提交。
+6. 页面本体：布局（52px 双上下文 band + 分栏 + 窄屏两级）+ master 列挂载 `SidebarBotsSectionContent` + detail 投影（structured/room/ownership/各 inline 态）+ 行 override（含历史 append）。
+   - 失败验证入口：`BotsPage` fixture（空态/选择态/窄屏/ownership/loading）先建，`pnpm fixtures:shot` 对比亮暗截图。
+   - Checks：`pnpm tc:web`、oxlint。提交。
+7. 创建完成落点：`revealCreated` 透传 + 页面 reveal（view-preserving + 条目 append）+ group 创建变体。
+   - Checks：`pnpm tc:web` + fixture/渲染验证创建流程留在页面。提交。
+8. 导航集成收尾：SidebarNav/More 改 `openBotsPage`、拆弹窗、rail destination 三 map + icon/label、right-sidebar suppress。
+   - Checks：`pnpm tc:web` + CDP 渲染验证两种导航进入。提交。
+9. 键盘/Escape/窄屏返回：page-level keydown（blur 优先、overlay 让步、return 模式）、窄屏 detail 返回。
+   - Checks：CDP 渲染验证按键路径。提交。
+10. 渲染验收矩阵：dev build + seeded data，`ORCA_BACKGROUND_LAUNCH=1` CDP 截图逐项过 spec §6 矩阵；修复发现的问题。
+    - 最后运行一次 `pnpm check:changed`（不用 `--no-verify`）；失败后修复再跑，两次失败停下报告。
+
+## Stop conditions
+
+- `preserveActiveView` 若与 pending-creation/setup/startup 激活分支产生语义冲突，停下报告而不是扩散特判。
+- 投影若发现 `NativeChatView` structured 在 `groupId=undefined` 下有不可收口的 split/hand-off 硬依赖，停下报告并给出最小 props 收口方案。
+- 行组件 context 化若与 windowScoped/tabScoped 变体（bot windows）产生行为分叉，停下报告。
+- 任何需要改动 main-process 或持久化 schema 才能打通的发现，停下报告。
