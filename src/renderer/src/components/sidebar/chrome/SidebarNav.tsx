@@ -15,12 +15,10 @@ import { WorktreeJumpPalette } from '@/components/worktree-jump/worktree-jump-pa
 import { useTranslate } from '@/i18n/use-translate'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { useBotsEnabled } from '@/lib/bot-catalog'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
 import { shouldShowPluginsRailPage } from '../../app-rail/plugins-rail-page-visibility'
 import { openWorkspaceCreationComposerWithTourHandoff } from '../../contextual-tours/workspace-creation-tour-handoff'
-import { SidebarBotsNavButton } from './SidebarBotsNavButton'
 import { SidebarMobileNavButton } from './SidebarMobileNavButton'
 import { SidebarMoreNavButton } from './SidebarMoreNavButton'
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
@@ -81,7 +79,6 @@ const SidebarNav = React.memo(function SidebarNav({
   projectScoped?: boolean
 }) {
   const t = useTranslate()
-  const botsEnabled = useBotsEnabled()
   const pluginsAvailable = !isWebClientLocation()
   // Subscribe across this memo boundary; translate still handles pseudo-localization.
   useTranslation()
@@ -95,7 +92,6 @@ const SidebarNav = React.memo(function SidebarNav({
   }, [projectClaim, projectScoped, repos])
   const worktreePaletteShortcutCombos = useShortcutKeyComboDetails('worktree.palette')
   const openAutomationsPage = appStoreActions.openAutomationsPage
-  const openBotsPage = appStoreActions.openBotsPage
   const openArtifactsPage = appStoreActions.openArtifactsPage
   const openSkillsPage = appStoreActions.openSkillsPage
   const openPluginsPage = appStoreActions.openPluginsPage
@@ -124,9 +120,7 @@ const SidebarNav = React.memo(function SidebarNav({
   const showPluginsButton = useAppStoreKey('settings', (settings) =>
     shouldShowPluginsRailPage(settings)
   )
-  const showBotsButton = useAppStoreKey('settings', (settings) => shouldShowBotsButton(settings))
   const automationsActive = activeView === 'automations'
-  const botsActive = activeView === 'bots'
   // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
   const appRailVisible = useAppStore(selectAppRailVisible)
   const mobileActive = activeView === 'mobile'
@@ -145,9 +139,6 @@ const SidebarNav = React.memo(function SidebarNav({
   }, [updateSettings])
   const hidePluginsButton = React.useCallback(() => {
     void updateSettings({ showPluginsButton: false })
-  }, [updateSettings])
-  const hideBotsButton = React.useCallback(() => {
-    void updateSettings({ showBotsButton: false })
   }, [updateSettings])
 
   return (
@@ -313,13 +304,6 @@ const SidebarNav = React.memo(function SidebarNav({
               <HideSidebarMenu onHide={hideAutomationsButton} />
             </ContextMenu>
           ) : null}
-          {botsEnabled && showBotsButton && !appRailVisible ? (
-            <SidebarBotsNavButton
-              active={botsActive}
-              onOpen={botsActive ? appStoreActions.closeBotsPage : openBotsPage}
-              onHide={hideBotsButton}
-            />
-          ) : null}
           {showAgentDashboardButton ? (
             <React.Suspense fallback={null}>
               <AgentDashboardSidebarEntry />
@@ -330,16 +314,13 @@ const SidebarNav = React.memo(function SidebarNav({
           ) : null}
           {!appRailVisible ? (
             <SidebarMoreNavButton
-              botsEnabled={botsEnabled}
               pluginsAvailable={pluginsAvailable}
               showTasksButton={showTasksButton}
               showArtifactsButton={showArtifactsButton}
               showSkillsButton={showSkillsButton}
               showPluginsButton={showPluginsButton}
               showAutomationsButton={showAutomationsButton}
-              showBotsButton={showBotsButton}
               showMobileButton={showMobileButton}
-              onOpenBots={openBotsPage}
             />
           ) : null}
         </>

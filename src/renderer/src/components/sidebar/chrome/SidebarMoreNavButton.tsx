@@ -3,7 +3,6 @@ import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import {
   Blocks,
   BookOpen,
-  Bot,
   CalendarClock,
   Files,
   List,
@@ -35,16 +34,13 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-nav-controls'
 
 type SidebarMoreNavButtonProps = {
-  botsEnabled: boolean
   pluginsAvailable: boolean
   showTasksButton: boolean
   showArtifactsButton: boolean
   showSkillsButton: boolean
   showPluginsButton: boolean
   showAutomationsButton: boolean
-  showBotsButton: boolean
   showMobileButton: boolean
-  onOpenBots: () => void
 }
 
 type SidebarNavItemEntry = {
@@ -58,16 +54,13 @@ type SidebarNavItemEntry = {
 }
 
 export function SidebarMoreNavButton({
-  botsEnabled,
   pluginsAvailable,
   showTasksButton,
   showArtifactsButton,
   showSkillsButton,
   showPluginsButton,
   showAutomationsButton,
-  showBotsButton,
-  showMobileButton,
-  onOpenBots
+  showMobileButton
 }: SidebarMoreNavButtonProps): React.JSX.Element {
   const t = useTranslate()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -132,19 +125,6 @@ export function SidebarMoreNavButton({
       onSelect: openAutomationsPage,
       onToggle: (checked) => void updateSettings({ showAutomationsButton: checked })
     },
-    ...(botsEnabled
-      ? [
-          {
-            id: 'bots',
-            label: t('bots.section.title', 'Bots'),
-            icon: Bot,
-            visible: showBotsButton,
-            active: false,
-            onSelect: onOpenBots,
-            onToggle: (checked: boolean) => void updateSettings({ showBotsButton: checked })
-          }
-        ]
-      : []),
     {
       id: 'mobile',
       label: t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Orca Mobile'),

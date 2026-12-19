@@ -75,15 +75,22 @@ export function reopenBotsPageLocation(
   )
 }
 
-/** The in-page row behavior: bot rows open the Home chat, chat rows their chat, group rows the
+/** The row behavior everywhere: bot rows open the Home chat, chat rows their chat, group rows the
  *  main room — each a view-preserving open recorded into the page history. One singleton per
- *  window, shared by the sidebar-hosted list and the in-page master column. */
+ *  window, shared by the sidebar section and the in-page master column. Every open first activates
+ *  the Bots view, an idempotent no-op for rows already inside it. */
+function activateThenOpen(
+  location: BotsPageLocation,
+  open: () => Promise<BotsPageOpenResult>,
+  onSettled?: () => void
+): void {
+  useAppStore.getState().openBotsPage()
+  void openBotsPageControlled(location, open, { record: true, onSettled })
+}
+
 export const botsPageRowOpenBehavior: BotsRowOpenBehavior = {
   openBotRow(bot, _windowMarkerKey, onOpened) {
-    void openBotsPageControlled(locationOfBot(bot), () => openBotsPageBotHome(bot), {
-      record: true,
-      onSettled: onOpened
-    })
+    activateThenOpen(locationOfBot(bot), () => openBotsPageBotHome(bot), onOpened)
     return true
   },
   openBotChatRow(bot, chatId, origin) {
@@ -91,9 +98,7 @@ export const botsPageRowOpenBehavior: BotsRowOpenBehavior = {
       origin === 'home'
         ? locationOfBot(bot)
         : { kind: 'bot-chat', hostId: bot.hostId, botId: bot.id, sessionId: chatId }
-    void openBotsPageControlled(location, () => openBotsPageBotChat(bot, chatId, origin), {
-      record: true
-    })
+    activateThenOpen(location, () => openBotsPageBotChat(bot, chatId, origin))
   },
   openBotGroupRow(group, _windowMarkerKey, onOpened) {
     const location: BotsPageLocation = {
@@ -102,24 +107,25 @@ export const botsPageRowOpenBehavior: BotsRowOpenBehavior = {
       groupId: group.id,
       roomId: group.id
     }
-    void openBotsPageControlled(location, () => openBotsPageGroupRoom(group), {
-      record: true,
-      onSettled: onOpened
-    })
+    activateThenOpen(location, () => openBotsPageGroupRoom(group), onOpened)
     return true
   }
 }
 
-/** A creation inside the page lands like its row click: same in-page open, same history entry. */
+/** A creation lands like its row click: same view activation, same in-page open, same history entry. */
 export const botsPageCreationReveal: BotCreationReveal = {
-  bot: (bot) =>
-    openBotsPageControlled(locationOfBot(bot), () => openBotsPageBotHome(bot), {
+  bot: (bot) => {
+    useAppStore.getState().openBotsPage()
+    return openBotsPageControlled(locationOfBot(bot), () => openBotsPageBotHome(bot), {
       record: true
-    }).then((result) => result.outcome === 'opened'),
-  group: (group) =>
-    openBotsPageControlled(
+    }).then((result) => result.outcome === 'opened')
+  },
+  group: (group) => {
+    useAppStore.getState().openBotsPage()
+    return openBotsPageControlled(
       { kind: 'group-room', hostId: group.hostId, groupId: group.id, roomId: group.id },
       () => openBotsPageGroupRoom(group),
       { record: true }
     ).then(() => undefined)
+  }
 }

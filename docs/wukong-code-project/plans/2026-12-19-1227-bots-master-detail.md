@@ -62,3 +62,9 @@ Apply the [bots master-detail spec](../specs/2026-12-19-1226-bots-master-detail-
 - **§2.11 master-in-page 废弃**：宽屏传统布局下 bot 列表移入外层 sidebar（半替换——nav 区保留，项目列表区整体换成完整 bots section）；页面变纯 detail。rail 模式无外层 sidebar，保留页内 master-detail；窄屏保留全宽两级。三形态分叉点 = 导航模式 × 容器宽度。spec 修订见 commit `0a4b5daa855`。
 - **detail 状态入 store**：sidebar 行（sidebar 子树）与页面 detail（主区子树）分居两树，controller 的页内状态无法共享——`botsPageDetailState` 提升到 ui slice，打开控制器抽为共享模块 `bots-page-open.ts`，行行为经 context 接入。
 - **视图生命周期强制**：进入 bots 视图强制 sidebar 展开（记忆原状态，退出恢复），激活期间抑制隐藏入口；退出路径 = 点 active Bots nav 行回 previousView + section 顶部 Back 按钮 + 既有 Escape/历史路径。
+
+### 设计修正第二轮（用户活体评审后）
+
+- **半替换方案废弃，回归常驻 section**:bots 列表恢复为 sidebar 常驻 split section（`botsShown` 还原），位于项目列表之上（`sidebarProjectsFirst=false` 默认即此序）；不再有视图激活时的替换。拆除：`SidebarBotsViewSwap`、SidebarNav 的 Bots nav 行、More 菜单 bots 入口、进入强制展开/退出恢复、toggleSidebar 抑制、Back 按钮。
+- **入口语义**:bots 视图唯一入口 = 点击 sidebar 常驻 section 的行（行打开行为单例内幂等激活视图）；rail 模式保留 rail destination（rail 无 sidebar section）。退出 = Escape/历史/点其他 nav 行或项目行，无专属退出 chrome。
+- **保留**:detail 状态入 store、共享打开控制器、行行为 context、三形态页面布局（rail 页内 master-detail、窄屏两级不变）、Escape 契约、创建落点 reveal。

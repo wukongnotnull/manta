@@ -1,11 +1,10 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useRef } from 'react'
 import { RailPage, RailPageBody } from '@/components/rail-page/RailPage'
 import { useIsNarrowerThan } from '@/components/rail-page/use-is-narrower-than'
 import { cn } from '@/lib/class-names'
 import { SidebarBotsSectionContent } from '@/components/bots/SidebarBotsSectionContent'
 import { BotsRowOpenBehaviorProvider } from '@/components/bots/bots-row-open-behavior'
 import { BotCreationRevealProvider } from '@/components/bots/bot-creation-reveal'
-import { useAppStore } from '@/store'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { selectAppRailVisible } from '@/components/app-rail/app-rail-layout'
 import { useBotsPageController } from './use-bots-page-controller'
@@ -71,19 +70,6 @@ function BotsPageContent(): React.JSX.Element {
 }
 
 export default function BotsPage(): React.JSX.Element {
-  // The traditional layout's list lives in the outer sidebar: a user who hid it must still reach
-  // the list. Forced open while the page is mounted, restored to the hidden preference on exit;
-  // the hide affordance is suppressed in-view (toggleSidebar). Rail mode lists in-page instead.
-  useEffect(() => {
-    const state = useAppStore.getState()
-    if (selectAppRailVisible(state) || state.sidebarOpen) {
-      return
-    }
-    state.setSidebarOpen(true)
-    return () => {
-      useAppStore.getState().setSidebarOpen(false)
-    }
-  }, [])
   return (
     <RailPage data-bots-page="">
       <BotsPageContent />
