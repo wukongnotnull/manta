@@ -60,6 +60,7 @@ export function NativeChatAgentPickerRail({
       >
         <Tooltip>
           <TooltipTrigger asChild>
+            {/* oxlint-disable-next-line manta/shared-controls -- rail-owned roving tabindex tablist: pointer down must keep focus out of the rail so the search input keeps it, which the shared Tabs composition does not express. */}
             <button
               type="button"
               role="tab"
@@ -94,6 +95,7 @@ export function NativeChatAgentPickerRail({
             return (
               <Tooltip key={entry.agent}>
                 <TooltipTrigger asChild>
+                  {/* oxlint-disable-next-line manta/shared-controls -- rail-owned roving tabindex tablist: pointer down must keep focus out of the rail so the search input keeps it, which the shared Tabs composition does not express. */}
                   <button
                     type="button"
                     role="tab"
