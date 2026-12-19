@@ -81,7 +81,12 @@ function stampActivationVisits(
 export function buildActivationStateTransition(
   state: VisitState & Pick<AppState, 'activeRepoId' | 'isNavigatingHistory'>,
   worktreeId: string,
-  args: { repoId: string; stampsVisit: boolean; nextHostId: ExecutionHostId | null }
+  args: {
+    repoId: string
+    stampsVisit: boolean
+    nextHostId: ExecutionHostId | null
+    suppressHistoryRecording?: boolean
+  }
 ): { stateTransition: ActiveWorktreeStateTransition } | undefined {
   const { stampsVisit, nextHostId } = args
   const repoId = args.repoId === state.activeRepoId ? null : args.repoId
@@ -89,8 +94,9 @@ export function buildActivationStateTransition(
     return undefined
   }
   const previousActive = readPreviousActive(state)
-  // History replay moves the index instead of visiting anew.
-  const recordsHistory = stampsVisit && !state.isNavigatingHistory
+  // History replay moves the index instead of visiting anew; a page-presented activation records
+  // its own semantic entries instead of a bare worktree one.
+  const recordsHistory = stampsVisit && !state.isNavigatingHistory && !args.suppressHistoryRecording
   return {
     stateTransition: (current) => ({
       activate: true,

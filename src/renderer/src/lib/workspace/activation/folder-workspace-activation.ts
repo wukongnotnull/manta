@@ -74,7 +74,7 @@ export function activateAndRevealFolderWorkspaceWithOutcome(
     !opts?.backendStartupTerminalSpawned &&
     state.activeWorktreeId === workspaceKey &&
     state.activeWorkspaceExecutionHostId === (opts?.executionHostId ?? null) &&
-    state.activeView === 'terminal'
+    (opts?.preserveActiveView === true || state.activeView === 'terminal')
   if (
     state.setActiveFolderWorkspace(
       folderWorkspaceId,
@@ -85,7 +85,7 @@ export function activateAndRevealFolderWorkspaceWithOutcome(
     return { refused: { reason: 'owned-by-other-window', failureNotified: true } }
   }
   signalWorkspaceActivation()
-  if (state.activeView !== 'terminal') {
+  if (!opts?.preserveActiveView && state.activeView !== 'terminal') {
     state.setActiveView('terminal')
   }
 
@@ -95,7 +95,7 @@ export function activateAndRevealFolderWorkspaceWithOutcome(
     noteUserWorkspaceOpen(workspaceKey, opts?.navigationIntent)
   } else {
     markVisited(state, workspaceKey, previousActive, opts?.executionHostId, opts?.navigationIntent)
-    if (!state.isNavigatingHistory) {
+    if (!state.isNavigatingHistory && !opts?.preserveActiveView) {
       state.recordWorktreeVisit(workspaceKey)
     }
   }

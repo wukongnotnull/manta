@@ -36,10 +36,21 @@ function showRoomTab(workspace: string, tabId: string): void {
 
 /** Opens the group's home and focuses one room's tab there, the original room's unless a thread is
  *  named, adding the tab the first time. */
-export async function openBotGroup(group: BotGroup, threadId?: string): Promise<void> {
+export async function openBotGroup(
+  group: BotGroup,
+  threadId?: string,
+  options?: { preserveActiveView?: boolean }
+): Promise<void> {
   cancelPendingBotThreadOpen()
   cancelPendingChatOpen()
-  await openBotGroupRoom(group, threadId ?? group.id, botGroupRoomLabel(group, threadId))
+  await openBotGroupRoom(
+    group,
+    threadId ?? group.id,
+    botGroupRoomLabel(group, threadId),
+    undefined,
+    undefined,
+    options
+  )
 }
 
 /** A new thread in the group, opened in its own room tab beside the others. */
@@ -69,7 +80,8 @@ export async function openBotGroupRoom(
   roomId: string,
   label: string,
   current?: () => boolean,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  options?: { preserveActiveView?: boolean }
 ): Promise<boolean> {
   try {
     await waitForPromiseWithSignal(
@@ -89,7 +101,8 @@ export async function openBotGroupRoom(
   // Group homes are not sidebar rows, so there is nothing to reveal.
   const outcome = activateAndRevealFolderWorkspaceWithOutcome(group.folderWorkspaceId, {
     executionHostId: group.hostId,
-    revealInSidebar: false
+    revealInSidebar: false,
+    ...(options?.preserveActiveView ? { preserveActiveView: true } : {})
   })
   if ('refused' in outcome) {
     throw new BotGroupRoomUnavailableError(

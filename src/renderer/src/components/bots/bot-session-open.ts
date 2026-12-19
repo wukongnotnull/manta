@@ -40,11 +40,15 @@ function homeDidNotLoad(): string {
   return translate('bots.chatOpen.homeDidNotLoad', "Bot's Home didn't load.")
 }
 
-function admitHome(bot: BotHome): ReturnType<typeof activateAndRevealFolderWorkspaceWithOutcome> {
+function admitHome(
+  bot: BotHome,
+  options?: { preserveActiveView?: boolean }
+): ReturnType<typeof activateAndRevealFolderWorkspaceWithOutcome> {
   return activateAndRevealFolderWorkspaceWithOutcome(bot.folderWorkspaceId, {
     executionHostId: bot.hostId,
     // Bots are not rows of the workspace list, so there is nothing there to reveal.
     revealInSidebar: false,
+    ...(options?.preserveActiveView ? { preserveActiveView: true } : {}),
     ...(isFromOwnerRouting() ? { fromOwnerRouting: true } : {})
   })
 }
@@ -55,7 +59,8 @@ function admitHome(bot: BotHome): ReturnType<typeof activateAndRevealFolderWorks
  *  moved to another workspace since asking, so the window stays where they put it. */
 async function admitServerBotHome(
   bot: BotHome,
-  intent: ChatOpenIntent
+  intent: ChatOpenIntent,
+  options?: { preserveActiveView?: boolean }
 ): Promise<'opened' | 'refused' | 'notified' | 'stale'> {
   if (intent.moved()) {
     return 'stale'
@@ -63,7 +68,7 @@ async function admitServerBotHome(
   if (bot.hostId === LOCAL_EXECUTION_HOST_ID) {
     return 'opened'
   }
-  let outcome = admitHome(bot)
+  let outcome = admitHome(bot, options)
   if ('refused' in outcome && outcome.refused.reason === 'workspace-missing') {
     // The home must be in the catalog before it can open; a failed read leaves it refused.
     try {
@@ -76,7 +81,7 @@ async function admitServerBotHome(
     if (intent.moved()) {
       return 'stale'
     }
-    outcome = admitHome(bot)
+    outcome = admitHome(bot, options)
   }
   return 'opened' in outcome ? 'opened' : outcome.refused.failureNotified ? 'notified' : 'refused'
 }
@@ -97,9 +102,11 @@ function clickBotOpen(): ChatOpenIntent {
 export async function openBotChatTab(
   bot: BotHome,
   sessionId: string,
-  intent: ChatOpenIntent = clickBotOpen()
+  intent: ChatOpenIntent = clickBotOpen(),
+  options?: { preserveActiveView?: boolean }
 ): Promise<boolean> {
-  const retry = (): Promise<boolean> => openBotChatTab(bot, sessionId)
+  // A retry starts a fresh click intent (as before); only the view-preservation option carries over.
+  const retry = (): Promise<boolean> => openBotChatTab(bot, sessionId, undefined, options)
   if (!isBotGroupMemberSession(sessionId)) {
     const botId =
       'id' in bot && typeof bot.id === 'string'
@@ -138,7 +145,7 @@ export async function openBotChatTab(
     )
   }
   // The home switch below is this open's own move; nothing past it is watched.
-  const home = await admitServerBotHome(bot, intent).finally(intent.stop)
+  const home = await admitServerBotHome(bot, intent, options).finally(intent.stop)
   if (home !== 'opened') {
     if (home === 'refused') {
       showChatOpenUnavailable({
