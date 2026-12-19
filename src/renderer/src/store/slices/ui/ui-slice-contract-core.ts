@@ -20,6 +20,7 @@ import type {
   AutomationsPageLocation,
   AutomationsPageVisitMode
 } from './automations-page-location'
+import type { BotsPageLocation, BotsPageVisitMode } from './bots-page-location'
 
 /** Open an automation (runId null) or one of its runs once its host's list has loaded. */
 export type PendingAutomationRunNavigation = {
@@ -251,6 +252,14 @@ export type UISliceCore = {
   closeArtifactsPage: () => void
   openBotsPage: () => void
   closeBotsPage: () => void
+  /** A history replay's target selection; the Bots page applies it and clears it. */
+  botsPageLocationRequest: BotsPageLocation | null
+  setBotsPageLocationRequest: (location: BotsPageLocation | null) => void
+  /** Record a settled Bots page selection in back/forward history. */
+  recordBotsPageVisit: (location: BotsPageLocation) => void
+  /** How the next recorded selection enters history; consumed by the next record. */
+  botsPageNextVisitMode: BotsPageVisitMode
+  setBotsPageNextVisitMode: (mode: BotsPageVisitMode) => void
   openMobilePage: () => void
   closeMobilePage: () => void
   openPluginsPage: () => void

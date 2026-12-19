@@ -4,6 +4,8 @@ import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
 import { rewindHistoryIndexPastView } from './workspace-navigation-history'
 import { isAutomationsHistoryEntry } from './automations-page-location'
 import { appendAutomationsPageEntry } from './automations-page-history'
+import { isBotsHistoryEntry } from './bots-page-location'
+import { appendBotsPageEntry } from './bots-page-history'
 
 export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
@@ -159,7 +161,15 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
         routeAppViewToMainWindow({ view: 'bots' })
         return
       }
-      get().recordViewVisit('bots')
+      const state = get()
+      // Why: an open page already recorded its selection; a second sentinel would be a dead Back step.
+      if (
+        state.activeView !== 'bots' ||
+        !isBotsHistoryEntry(state.worktreeNavHistory[state.worktreeNavHistoryIndex])
+      ) {
+        state.recordViewVisit('bots')
+      }
+      set({ botsPageNextVisitMode: 'push' })
       set((state) => ({
         activeView: 'bots',
         previousViewBeforeBots:
@@ -169,8 +179,24 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
     closeBotsPage: () =>
       set((state) => ({
         activeView: state.previousViewBeforeBots,
-        worktreeNavHistoryIndex: rewindHistoryIndexPastView(state, 'bots')
+        worktreeNavHistoryIndex: rewindHistoryIndexPastView(state, 'bots'),
+        botsPageNextVisitMode: 'push'
       })),
+    botsPageLocationRequest: null,
+    setBotsPageLocationRequest: (location) => set({ botsPageLocationRequest: location }),
+    recordBotsPageVisit: (location) => {
+      // Why: replaying an entry must not record it again and truncate the forward stack.
+      if (get().isNavigatingHistory) {
+        set({ botsPageNextVisitMode: 'push' })
+        return
+      }
+      set((state) => ({
+        ...appendBotsPageEntry(state, location, state.botsPageNextVisitMode),
+        botsPageNextVisitMode: 'push'
+      }))
+    },
+    botsPageNextVisitMode: 'push',
+    setBotsPageNextVisitMode: (mode) => set({ botsPageNextVisitMode: mode }),
     openMobilePage: () => {
       if (!isMainWindow()) {
         routeAppViewToMainWindow({ view: 'mobile' })

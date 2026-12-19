@@ -20,6 +20,11 @@ export function applyWorktreeNavViewEntry(entry: WorktreeNavHistoryViewEntry): v
     })
     return
   }
+  if (typeof entry === 'object' && entry.kind === 'bots-page') {
+    // Why: the page owns its selection; it applies this request with a view-preserving open and clears it.
+    useAppStore.setState({ activeView: 'bots', botsPageLocationRequest: entry.location })
+    return
+  }
   if (entry === 'tasks') {
     useAppStore.setState((state) => ({
       activeView: 'tasks',
