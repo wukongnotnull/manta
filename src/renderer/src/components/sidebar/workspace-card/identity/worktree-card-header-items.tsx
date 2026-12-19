@@ -4,7 +4,8 @@ import { FolderMinus, House, Star, Trash2 } from 'lucide-react'
 import { ProjectPeekPopover } from '@/components/repo/project-peek/ProjectPeekPopover'
 import { RepoMark } from '@/components/repo/RepoMark'
 import { DetachedHeadBadge } from '@/components/source-control/DetachedHeadBadge'
-import { Badge } from '@/components/ui/badge'
+import { Badge, badgeVariants } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -64,6 +65,89 @@ export function WorktreeCardRepoChip({
         <RepoMark repo={repo} />
       </button>
     </ProjectPeekPopover>
+  )
+}
+
+export function WorktreeCardProjectNameBadge({
+  repo,
+  card,
+  hasHoverDetails = false
+}: {
+  repo: Repo
+  card: IdentityBadgeProps['card']
+  hasHoverDetails?: boolean
+}): React.JSX.Element {
+  const t = useTranslate()
+  const hover = identityIndicatorHoverHandlers({ card, hasHoverDetails })
+  const [editorOpen, setEditorOpen] = React.useState(false)
+  return (
+    <Tooltip>
+      <ProjectPeekPopover
+        repo={repo}
+        onOpenChange={(open) => {
+          setEditorOpen(open)
+          if (open) {
+            hover.onPointerEnter()
+          }
+        }}
+      >
+        <TooltipTrigger asChild>
+          <Button
+            type="button"
+            variant="hit-zone"
+            size="inlineInherit"
+            aria-haspopup="dialog"
+            aria-label={t('auto.components.sidebar.WorktreeCard.35ccfe2475', 'Project {{value0}}', {
+              value0: repo.displayName
+            })}
+            data-worktree-card-project-name=""
+            data-worktree-card-identity-indicator=""
+            onPointerDown={(event) => event.stopPropagation()}
+            onDoubleClick={(event) => event.stopPropagation()}
+            onPointerMove={(event) => {
+              if (editorOpen) {
+                event.stopPropagation()
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.stopPropagation()
+              }
+            }}
+            onPointerEnter={hover.onPointerEnter}
+            onPointerLeave={(event) => {
+              if (!editorOpen) {
+                hover.onPointerLeave(event)
+              }
+            }}
+            onFocus={hover.onFocus}
+            className="max-w-full has-[~[data-worktree-card-branch-slot]]:max-w-[min(100%,55cqi)]"
+          >
+            <span
+              className={cn(
+                badgeVariants({ variant: 'projectName' }),
+                'max-w-full cursor-pointer hover:bg-foreground/10'
+              )}
+            >
+              <span dir="auto" className="min-w-0 truncate">
+                {repo.displayName}
+              </span>
+            </span>
+          </Button>
+        </TooltipTrigger>
+      </ProjectPeekPopover>
+      <TooltipContent
+        side="right"
+        sideOffset={8}
+        className={cn(
+          (editorOpen ||
+            (card.newCardStyle && hasHoverDetails && card.detailsHoverControl.hoverOpen)) &&
+            'hidden'
+        )}
+      >
+        {repo.displayName}
+      </TooltipContent>
+    </Tooltip>
   )
 }
 

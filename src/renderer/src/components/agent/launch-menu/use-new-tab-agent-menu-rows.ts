@@ -213,7 +213,8 @@ export function useAgentMenuObservation(
     chatAgents,
     chatProgram: (agent) =>
       unresolvedTarget ? 'unlearned' : readChatProgram(hostStatuses, agent, input, detectedIds),
-    hostChatAnswer: answerFor
+    hostChatAnswer: answerFor,
+    includeChatOnlyInstalled: options?.includeChatOnlyInstalled
   }).map((row) => ({ ...row, executionHostId }))
   const { acquisitionKey, contextKey } = agentMenuContextKeys(workspace, launchCwd, facts)
   const model: NewTabAgentMenuModel = loading

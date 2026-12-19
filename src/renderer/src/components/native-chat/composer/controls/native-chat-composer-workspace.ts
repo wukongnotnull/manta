@@ -42,6 +42,25 @@ const OWNER_CONTEXT_INPUT_KEYS = FILE_LINK_CONTEXT_INPUT_KEYS.filter(
     key !== 'activeWorkspaceExecutionHostId'
 )
 
+export const SEAM_NATIVE_CHAT_COMPOSER_WORKSPACE_FIELDS = [
+  ...FILE_LINK_CONTEXT_INPUT_KEYS,
+  'activeRepoId',
+  'pendingWorktreeCreations',
+  'projects',
+  'tabsByWorktree',
+  'unifiedTabsByWorktree',
+  'structuredSessionLaunchDirectoryByTabId',
+  'runtimeStatusByEnvironmentId',
+  'sshTargetLabels',
+  'removedSshTargetLabels',
+  'sshStateByEnvironment'
+] as const satisfies readonly (keyof AppState)[]
+
+type NativeChatComposerWorkspaceState = Pick<
+  AppState,
+  (typeof SEAM_NATIVE_CHAT_COMPOSER_WORKSPACE_FIELDS)[number]
+>
+
 export type NativeChatComposerWorkspaceTarget = Pick<
   NativeChatStructuredComposerTransport,
   'worktreeId' | 'runtimeEnvironmentId' | 'pendingCreationId'
@@ -72,7 +91,7 @@ export function createNativeChatComposerWorkspaceSelector(
     branch?: string
     head?: string
   } = {}
-  return (state: AppState) => {
+  return (state: NativeChatComposerWorkspaceState) => {
     const pendingOwner = creationId ? pendingChatAccountOwner(state, creationId) : undefined
     const worktreeId = pendingOwner
       ? pendingOwner.sourceWorktreeId
@@ -199,7 +218,10 @@ function createComposerMachineSelector(terminalBacked: boolean) {
   let environment: AppState['runtimeEnvironments'][number] | undefined
   let machineInputs: unknown[] | undefined
   let machine: string | undefined
-  return (state: AppState, context: ComposerWorkspaceContext): string | undefined => {
+  return (
+    state: NativeChatComposerWorkspaceState,
+    context: ComposerWorkspaceContext
+  ): string | undefined => {
     const { host, row, repo, path } = context
     const parsed = host ? parseExecutionHostId(host) : null
     if (runtimeSource !== state.runtimeEnvironments || environmentHost !== host) {

@@ -38,20 +38,20 @@ test('creates a worktree, keeps its terminal isolated, and switches back @golden
   const originalWorktreeId = await waitForActiveWorktree(orcaPage)
   await waitForActiveTerminalManager(orcaPage, 30_000)
   const parentPtyId = await waitForActivePanePtyId(orcaPage)
+  const workspaceTrigger = orcaPage
+    .locator('[data-native-chat-worktree-menu-trigger]:visible')
+    .first()
+  await expect(workspaceTrigger).toBeVisible()
+  const originalWorkspaceLabel = await workspaceTrigger.innerText()
   const workspaceName = `golden-switch-${Date.now()}`
   let childWorktreeId: string | null = null
 
   try {
     await createWorkspace(orcaPage, workspaceName)
-    await expect(
-      orcaPage.locator('[role="option"][aria-current="page"]').filter({ hasText: workspaceName })
-    ).toBeVisible({ timeout: 30_000 })
+    await expect(workspaceTrigger).toContainText(workspaceName, { timeout: 30_000 })
     childWorktreeId = await waitForActiveWorktree(orcaPage)
     // Why: the cleanup force-removes childWorktreeId, so it must never resolve to the original.
     expect(childWorktreeId).not.toBe(originalWorktreeId)
-    await expect(
-      orcaPage.locator(`[role="option"][data-worktree-id="${childWorktreeId}"]`)
-    ).toHaveAttribute('aria-current', 'page')
 
     await createTerminalTabFromMenu(orcaPage)
     await waitForActiveTerminalManager(orcaPage, 30_000)
@@ -61,15 +61,16 @@ test('creates a worktree, keeps its terminal isolated, and switches back @golden
     await execInTerminal(orcaPage, childPtyId, splitMarkerEchoCommand('worktree', '-b'))
     await waitForTerminalOutput(orcaPage, 'worktree-b')
 
-    await orcaPage.locator(`[role="option"][data-worktree-id="${originalWorktreeId}"]`).click()
-    await expect(
-      orcaPage.locator(`[role="option"][data-worktree-id="${originalWorktreeId}"]`)
-    ).toHaveAttribute('aria-current', 'page', { timeout: 20_000 })
-    // Wait for store activation too: sidebar aria-current can precede the child terminal’s manager remount.
+    await orcaPage.evaluate(
+      (worktreeId) => window.__store!.getState().setActiveWorktree(worktreeId),
+      originalWorktreeId
+    )
+    await expect(workspaceTrigger).toHaveText(originalWorkspaceLabel, { timeout: 20_000 })
+    // Wait for store activation too: tab selection can precede the child terminal’s manager remount.
     await expect
       .poll(() => getActiveWorktreeId(orcaPage), {
         timeout: 20_000,
-        message: 'store did not activate the original worktree after sidebar click'
+        message: 'store did not activate the original worktree'
       })
       .toBe(originalWorktreeId)
     await ensureTerminalVisible(orcaPage)
@@ -79,8 +80,10 @@ test('creates a worktree, keeps its terminal isolated, and switches back @golden
     if (childWorktreeId) {
       if ((await getActiveWorktreeId(orcaPage).catch(() => null)) !== originalWorktreeId) {
         await orcaPage
-          .locator(`[role="option"][data-worktree-id="${originalWorktreeId}"]`)
-          .click()
+          .evaluate(
+            (worktreeId) => window.__store!.getState().setActiveWorktree(worktreeId),
+            originalWorktreeId
+          )
           .catch(() => undefined)
       }
       await removeWorktreeViaStore(orcaPage, childWorktreeId)

@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { GitLabWorkItem } from '../../../../shared/gitlab/gitlab-types'
 import GitLabItemDialog from './GitLabItemDialog'
@@ -42,7 +43,8 @@ const draftBox = () => screen.findByLabelText<HTMLTextAreaElement>('Inline comme
 async function writeInlineComment(body: string): Promise<void> {
   openTab(/Files/)
   fireEvent.change(await draftBox(), { target: { value: body } })
-  fireEvent.change(screen.getByRole('combobox', { name: 'File' }), { target: { value: 'a.ts' } })
+  await userEvent.click(screen.getByRole('combobox', { name: 'File' }))
+  await userEvent.click(await screen.findByRole('option', { name: 'a.ts' }))
   fireEvent.change(screen.getByLabelText('Line'), { target: { value: '1' } })
 }
 

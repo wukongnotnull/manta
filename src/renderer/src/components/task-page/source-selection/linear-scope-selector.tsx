@@ -257,6 +257,7 @@ export function LinearScopeSelector({
           type="button"
           variant="combobox"
           role="combobox"
+          aria-label={t('auto.components.linear.scope.selector.e1ae6bebb0', 'Teams')}
           aria-expanded={open}
           className={cn('w-55 max-w-[calc(100vw-5rem)]', className)}
         >

@@ -26,3 +26,7 @@ export function getTabRootStateClasses(isActive: boolean): string {
  */
 export const INACTIVE_TAB_CLOSE_BUTTON_CLASSES =
   'pointer-events-none opacity-0 text-muted-foreground group-hover:pointer-events-auto group-hover:opacity-100 hover:bg-muted hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:bg-muted focus-visible:text-foreground'
+
+// Wrapper form for shared-controls-migrated close buttons: Button owns its effects, so the reveal lives on the slot and catches keyboard focus through :has().
+export const INACTIVE_TAB_CLOSE_WRAPPER_CLASSES =
+  'pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 has-[[data-tab-close-button]:focus-visible]:pointer-events-auto has-[[data-tab-close-button]:focus-visible]:opacity-100'

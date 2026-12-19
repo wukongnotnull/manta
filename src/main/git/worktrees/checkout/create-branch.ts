@@ -8,6 +8,7 @@ import {
 } from '../../command-runner/git-runtime-options'
 import { gitExecFileAsync } from '../../command-runner/git-exec-file'
 import { runWithGitReadCacheInvalidation } from '../../source-control/git-read-cache-invalidation'
+import { withNoTrackConfigArgs } from '../../../../shared/git/compatibility/git-no-track-args'
 
 export async function createBranch(
   worktreePath: string,
@@ -22,7 +23,10 @@ export async function createBranch(
     }
     const execution = gitOptionsForWorktree(worktreePath, options)
     await runWithGitReadCacheInvalidation(() =>
-      gitExecFileAsync(['branch', '--no-track', '--', name, `${startPoint}^{commit}`], execution)
+      gitExecFileAsync(
+        withNoTrackConfigArgs(['branch', '--', name, `${startPoint}^{commit}`]),
+        execution
+      )
     ).catch((error) => {
       if (/already exists/.test(readGitCommandFailureStderr(error) ?? '')) {
         throw new BranchSwitchCollisionError(name)

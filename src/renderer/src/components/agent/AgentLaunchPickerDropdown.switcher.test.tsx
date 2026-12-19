@@ -87,12 +87,16 @@ it('keeps the launch picker identical to main when variant is omitted', async ()
   const selected = screen.getByRole('tab', { name: 'Claude' })
   const other = screen.getByRole('tab', { name: 'Codex' })
   for (const tab of [selected, other]) {
-    expect(tab.className).toContain('size-[30px]')
-    expect(tab.className).toContain('rounded-[8px]')
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the migrated tab always renders one visual tile span inside the Button.
+    const tile = tab.firstElementChild as HTMLElement
+    expect(tile.className).toContain('size-[30px]')
+    expect(tile.className).toContain('rounded-[8px]')
     expect(tab.className).toContain('mx-auto')
   }
-  expect(selected.classList).toContain('bg-foreground/8')
-  expect(other.className).toContain('text-muted-foreground')
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the migrated tab always renders one visual tile span inside the Button.
+  expect((selected.firstElementChild as HTMLElement).className).toContain('bg-foreground/14')
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the migrated tab always renders one visual tile span inside the Button.
+  expect((other.firstElementChild as HTMLElement).className).toContain('text-muted-foreground')
   const rail = selected.closest('[role="tablist"]')?.parentElement
   const pane = rail?.nextElementSibling
   expect(rail?.classList).toContain('w-[46px]')
@@ -127,13 +131,16 @@ it('draws 30px rounded rail tiles centered in the 40px rail in switcher variant'
   const selected = screen.getByRole('tab', { name: 'Claude' })
   const other = screen.getByRole('tab', { name: 'Codex' })
   for (const tab of [selected, other]) {
-    expect(tab.className).toContain('size-[30px]')
-    expect(tab.className).toContain('rounded-[8px]')
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the migrated tab always renders one visual tile span inside the Button.
+    const tile = tab.firstElementChild as HTMLElement
+    expect(tile.className).toContain('size-[30px]')
+    expect(tile.className).toContain('rounded-[8px]')
     expect(tab.className).toContain('mx-auto')
-    expect(tab.className).toContain('text-foreground')
-    expect(tab.className).not.toMatch(/text-muted-foreground|opacity-40|opacity-60/)
+    expect(tile.className).toContain('text-foreground')
+    expect(tile.className).not.toMatch(/text-muted-foreground|opacity-40|opacity-60/)
   }
-  expect(selected.classList).toContain('bg-foreground/8')
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the migrated tab always renders one visual tile span inside the Button.
+  expect((selected.firstElementChild as HTMLElement).className).toContain('bg-foreground/14')
   expect(selected.className).not.toMatch(/w-full|rounded-r-none|rounded-l/)
   const rail = selected.closest('[role="tablist"]')?.parentElement
   expect(rail?.classList).toContain('w-10')
@@ -310,6 +317,18 @@ it('commits on rail click for switcher variant without browseOnTab, and only bro
   await act(async () => fireEvent.keyDown(search(), { key: 'Enter' }))
   expect(onBrowsePick).not.toHaveBeenCalled()
   expect(search().value).toBe('')
+})
+
+it('keeps typing focus in search across a rail switch, and on the tab when switched by keyboard', async () => {
+  renderDropdown({ variant: 'switcher', browseOnTab: true })
+  search().focus()
+  await act(async () => fireEvent.click(screen.getByRole('tab', { name: 'Codex' })))
+  expect(document.activeElement).toBe(search())
+
+  const claude = screen.getByRole('tab', { name: 'Claude' })
+  claude.focus()
+  await act(async () => fireEvent.click(claude))
+  expect(document.activeElement).toBe(claude)
 })
 
 it('does not crash when rendered with empty entries under React Compiler', () => {

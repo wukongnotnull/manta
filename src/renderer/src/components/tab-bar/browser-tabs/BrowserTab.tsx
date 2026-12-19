@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { useSortable } from '@dnd-kit/sortable'
-import { X, Volume2, VolumeX } from 'lucide-react'
+import { Volume2, VolumeX } from 'lucide-react'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
+import { Button } from '@/components/ui/button'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { TabHoverCard } from '../strip/TabHoverCard'
@@ -15,7 +16,7 @@ import {
   getDropIndicatorClasses,
   getTabRootStateClasses,
   type DropIndicator,
-  INACTIVE_TAB_CLOSE_BUTTON_CLASSES
+  INACTIVE_TAB_CLOSE_WRAPPER_CLASSES
 } from '../strip/drop-indicator'
 import { preventMiddleButtonDefault } from '../strip/middle-button-default-guard'
 import '@/i18n/i18n'
@@ -31,7 +32,7 @@ import {
   useBrowserAgentDrivesAnyPage
 } from '../../browser-pane/agent-cursor/browser-agent-activity-state'
 import { useBrowserPagesHaveHeldPrompt } from '../../browser-pane/page-prompts/browser-page-prompt-held-state'
-import { useAppStore } from '@/store/index'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 
 const LazyBrowserTabContextMenu = lazyWithRetry(
   () => import('./BrowserTabContextMenu').then((m) => ({ default: m.BrowserTabContextMenu })),
@@ -41,6 +42,7 @@ const LazyBrowserTabContextMenu = lazyWithRetry(
 import { formatBrowserTabUrlLabel, getBrowserTabLabel } from './browser-tab-label'
 import { isBlankBrowserUrl } from '@/lib/browser/palette/browser-palette-search'
 import { appStoreActions } from '@/store/actions'
+import { TabCloseGlyph } from '../strip/TabCloseGlyph'
 
 export default function BrowserTab({
   tab,
@@ -77,10 +79,12 @@ export default function BrowserTab({
   const hasOpenedMenu = useLatchedOpen(menuOpen)
 
   const tabLabel = getBrowserTabLabel(tab, t)
-  const audible = useAppStore((s) =>
+  const audible = useAppStoreFields(['browserPagesByWorkspace', 'browserAudiblePageIds'], (s) =>
     (s.browserPagesByWorkspace[tab.id] ?? []).some((page) => s.browserAudiblePageIds[page.id])
   )
-  const audioMuted = useAppStore((s) => Boolean(s.browserAudioMutedTabIds[tab.id]))
+  const audioMuted = useAppStoreKey('browserAudioMutedTabIds', (browserAudioMutedTabIds) =>
+    Boolean(browserAudioMutedTabIds[tab.id])
+  )
   // Why: a muted tab keeps its icon after sound stops, so it can be unmuted from the strip.
   const showAudioControl = audible || audioMuted
   const setBrowserTabAudioMuted = appStoreActions.setBrowserTabAudioMuted
@@ -109,20 +113,18 @@ export default function BrowserTab({
     data: { ...dragData, leadingIcon }
   })
 
-  useEffect(() => {
-    const closeMenu = (): void => setMenuOpen(false)
-    window.addEventListener(CLOSE_ALL_CONTEXT_MENUS_EVENT, closeMenu)
-    return () => window.removeEventListener(CLOSE_ALL_CONTEXT_MENUS_EVENT, closeMenu)
-  }, [])
-
   // Webview clicks bypass renderer pointerdown, so window blur dismisses menus Radix cannot detect as outside clicks.
   useEffect(() => {
     if (!menuOpen) {
       return
     }
     const dismiss = (): void => setMenuOpen(false)
+    window.addEventListener(CLOSE_ALL_CONTEXT_MENUS_EVENT, dismiss)
     window.addEventListener('blur', dismiss)
-    return () => window.removeEventListener('blur', dismiss)
+    return () => {
+      window.removeEventListener(CLOSE_ALL_CONTEXT_MENUS_EVENT, dismiss)
+      window.removeEventListener('blur', dismiss)
+    }
   }, [menuOpen])
 
   // Activate on pointer-up so drag gestures cannot switch tabs mid-drag.
@@ -180,10 +182,12 @@ export default function BrowserTab({
       )}
       {showAudioControl && (
         // Why: unlike close, stays visible on inactive tabs; finding the playing tab is the point.
-        <button
+        <Button
           type="button"
+          variant="ghost-muted"
+          size="icon-xs"
           aria-label={toggleAudioMutedLabel}
-          className="flex items-center justify-center w-4 h-4 rounded-sm shrink-0 text-muted-foreground hover:text-foreground hover:bg-muted"
+          className="size-4"
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => {
             e.stopPropagation()
@@ -191,17 +195,20 @@ export default function BrowserTab({
           }}
         >
           {audioMuted ? <VolumeX className="size-3" /> : <Volume2 className="size-3" />}
-        </button>
+        </Button>
       )}
-      {!isPinned && (
-        <button
+      <span
+        className={`flex size-4 shrink-0 items-center justify-center ${
+          isActive || isPinned ? '' : INACTIVE_TAB_CLOSE_WRAPPER_CLASSES
+        }`}
+      >
+        <Button
           type="button"
+          variant="ghost-muted"
+          size="icon-xs"
           aria-label={t('auto.components.tab.bar.SortableTab.95db5f2f7d', 'Close tab')}
-          className={`flex items-center justify-center w-4 h-4 rounded-sm shrink-0 ${
-            isActive
-              ? 'text-muted-foreground hover:text-foreground hover:bg-muted'
-              : INACTIVE_TAB_CLOSE_BUTTON_CLASSES
-          }`}
+          className="size-4"
+          data-tab-close-button="true"
           {...keepFocusPressProps}
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => {
@@ -209,9 +216,9 @@ export default function BrowserTab({
             onClose()
           }}
         >
-          <X className="w-3 h-3" />
-        </button>
-      )}
+          <TabCloseGlyph isPinned={isPinned} />
+        </Button>
+      </span>
     </div>
   )
 

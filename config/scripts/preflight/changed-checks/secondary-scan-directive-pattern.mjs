@@ -22,7 +22,10 @@ const rootRuleNames = new Set(readConfigRules('.oxlintrc.json'))
 const secondaryOnlyRuleNames = [
   ...new Set([
     ...readConfigRules('config/oxlint-code-quality-type-aware.json'),
-    ...readConfigRules('config/oxlint-code-quality-native-plugins.json')
+    ...readConfigRules('config/oxlint-code-quality-native-plugins.json'),
+    // The design-system scan owns its plugin rules too; documented shared-controls/no-restyle
+    // suppressions read as unused under the root scan, which never loads them.
+    ...readConfigRules('config/oxlint-design-system.json')
   ])
 ].filter((rule) => !rootRuleNames.has(rule))
 

@@ -12,7 +12,7 @@ import {
   type LucideIcon
 } from 'lucide-react'
 import { appStoreActions } from '@/store/actions'
-import { useAppStore } from '@/store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -73,7 +73,7 @@ export function SidebarMoreNavButton({
   const [menuOpen, setMenuOpen] = useState(false)
   const [editDialogOpen, setEditDialogOpen] = useState(false)
 
-  const activeView = useAppStore((s) => s.activeView)
+  const activeView = useAppStoreKey('activeView')
   const openTaskPage = appStoreActions.openTaskPage
   const openArtifactsPage = appStoreActions.openArtifactsPage
   const openSkillsPage = appStoreActions.openSkillsPage

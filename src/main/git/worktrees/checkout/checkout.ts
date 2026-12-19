@@ -11,6 +11,7 @@ import { gitEnvWithoutYesNoPrompt } from '../../command-runner/git-environment/g
 import { translateWorktreePath } from '../catalog/worktree-path-comparison'
 import { parseCheckoutSkippedPaths } from './checkout-skipped-paths'
 import { runWithGitReadCacheInvalidation } from '../../source-control/git-read-cache-invalidation'
+import { withNoTrackConfigArgs } from '../../../../shared/git/compatibility/git-no-track-args'
 
 /** Reject empty and option-like names here too: relay callers can bypass RPC schema validation. */
 export function assertValidBranchName(branch: string): void {
@@ -29,7 +30,7 @@ export async function checkoutBranch(
   assertValidBranchName(branch)
   const args =
     creation?.kind === 'new'
-      ? ['checkout', '--no-track', '-b', branch, '--']
+      ? withNoTrackConfigArgs(['checkout', '-b', branch, '--'])
       : creation?.kind === 'remote'
         ? ['checkout', '--track', '-b', branch, creation.startPoint, '--']
         : ['checkout', ...(options.detached ? ['--detach', `${branch}^{commit}`] : [branch]), '--']

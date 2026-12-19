@@ -1,5 +1,6 @@
 import { Check, ChevronRight } from 'lucide-react'
 import { Switch } from '@/components/ui/switch'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type {
@@ -13,18 +14,24 @@ import {
 } from '../../../../../../../shared/native-chat/input/session-options/native-chat-session-option-labels'
 import { sayNativeChatSessionOptionTranslated as say } from './native-chat-session-option-labels-text'
 import { AGENT_CHAT_PERMISSION_MODE_OPTION_ID } from '../../../../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
+import { NativeChatSessionOptionWriteGroup } from './NativeChatSessionOptionWriteGroup'
 
 export function NativeChatModelReasoningColumn({
   options,
   modelShortLabel,
   pendingIds,
   disabled = false,
+  busy = false,
+  effortWriteAllowed,
   onSet
 }: {
   options: readonly SessionOptionDescriptor[]
   modelShortLabel?: string | null
   pendingIds?: ReadonlySet<string>
   disabled?: boolean
+  /** A live option write is in flight; reject picks without disabling the focused control. */
+  busy?: boolean
+  effortWriteAllowed?: (descriptor: SessionOptionDescriptor, value: SessionOptionValue) => boolean
   onSet: (descriptor: SessionOptionDescriptor, value: SessionOptionValue) => void
 }): React.JSX.Element | null {
   const t = useTranslate()
@@ -44,8 +51,13 @@ export function NativeChatModelReasoningColumn({
     return null
   }
 
+  const writeBusy = busy || filtered.some((option) => pendingIds?.has(option.id))
+
   return (
-    <div className="flex min-w-36 shrink-0 flex-col border-l border-border/70">
+    <NativeChatSessionOptionWriteGroup
+      busy={writeBusy}
+      className="flex min-w-36 shrink-0 flex-col border-l border-border/70"
+    >
       {effort && effort.kind.type === 'select' ? (
         <>
           <div className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-border/60 px-3 text-xs text-muted-foreground">
@@ -61,28 +73,40 @@ export function NativeChatModelReasoningColumn({
               .filter((choice) => !choice.hidden || choice.value === effort.kind.currentValue)
               .map((choice) => {
                 const active = choice.value === effort.kind.currentValue
-                const itemDisabled =
-                  disabled || !effort.settable || Boolean(pendingIds?.has(effort.id))
+                const writable =
+                  effort.settable || effortWriteAllowed?.(effort, choice.value) === true
+                const itemDisabled = disabled || !writable
                 return (
-                  <button
+                  <Button
                     key={choice.value}
                     type="button"
+                    variant="hit-zone"
+                    size="inlineInherit"
                     disabled={itemDisabled}
+                    aria-disabled={itemDisabled || writeBusy || undefined}
                     data-current={active || undefined}
                     onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => onSet(effort, choice.value)}
-                    className={cn(
-                      'flex h-7 w-full items-center justify-between gap-2 rounded-md px-2 text-left text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
-                      active
-                        ? 'bg-accent font-medium text-accent-foreground'
-                        : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
-                    )}
+                    onClick={() => {
+                      if (!writeBusy) {
+                        onSet(effort, choice.value)
+                      }
+                    }}
+                    className="w-full"
                   >
-                    <span className="truncate">
-                      {nativeChatSessionChoiceLabel(choice, say, effort.id)}
+                    <span
+                      className={cn(
+                        'flex h-7 w-full items-center justify-between gap-2 rounded-md px-2 text-left text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+                        active
+                          ? 'bg-accent font-medium text-accent-foreground'
+                          : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+                      )}
+                    >
+                      <span className="truncate">
+                        {nativeChatSessionChoiceLabel(choice, say, effort.id)}
+                      </span>
+                      {active ? <Check className="size-3.5 shrink-0" aria-hidden /> : null}
                     </span>
-                    {active ? <Check className="size-3.5 shrink-0" aria-hidden /> : null}
-                  </button>
+                  </Button>
                 )
               })}
           </div>
@@ -92,8 +116,7 @@ export function NativeChatModelReasoningColumn({
       {secondaryOptions.length > 0 ? (
         <div className="mt-auto flex flex-col divide-y divide-border/60 border-t border-border/60">
           {secondaryOptions.map((descriptor) => {
-            const rowDisabled =
-              disabled || !descriptor.settable || Boolean(pendingIds?.has(descriptor.id))
+            const rowDisabled = disabled || !descriptor.settable
             const label = nativeChatSessionOptionLabel(descriptor, say)
             if (descriptor.kind.type === 'boolean') {
               const current = descriptor.kind.currentValue
@@ -106,8 +129,13 @@ export function NativeChatModelReasoningColumn({
                   <Switch
                     size="compact"
                     disabled={rowDisabled}
+                    aria-disabled={rowDisabled || writeBusy || undefined}
                     checked={current}
-                    onCheckedChange={(next) => onSet(descriptor, next)}
+                    onCheckedChange={(next) => {
+                      if (!writeBusy) {
+                        onSet(descriptor, next)
+                      }
+                    }}
                   />
                 </label>
               )
@@ -121,32 +149,37 @@ export function NativeChatModelReasoningColumn({
               const activeIdx = choices.findIndex((c) => c.value === descriptor.kind.currentValue)
               const nextChoice = choices[(activeIdx + 1) % choices.length]
               return (
-                <button
+                <Button
                   key={descriptor.id}
                   type="button"
+                  variant="hit-zone"
+                  size="inlineInherit"
                   disabled={rowDisabled || !nextChoice}
+                  aria-disabled={rowDisabled || writeBusy || !nextChoice || undefined}
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => {
-                    if (nextChoice) {
+                    if (nextChoice && !writeBusy) {
                       onSet(descriptor, nextChoice.value)
                     }
                   }}
-                  className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full"
                 >
-                  <span className="flex min-w-0 flex-col">
-                    <span className="truncate text-2xs text-muted-foreground">{label}</span>
-                    <span className="truncate text-xs font-medium text-foreground">
-                      {activeLabel}
+                  <span className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50">
+                    <span className="flex min-w-0 flex-col">
+                      <span className="truncate text-2xs text-muted-foreground">{label}</span>
+                      <span className="truncate text-xs font-medium text-foreground">
+                        {activeLabel}
+                      </span>
                     </span>
+                    <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
                   </span>
-                  <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
-                </button>
+                </Button>
               )
             }
             return null
           })}
         </div>
       ) : null}
-    </div>
+    </NativeChatSessionOptionWriteGroup>
   )
 }

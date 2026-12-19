@@ -23,7 +23,7 @@ import { NativeChatSessionOptionWriteGroup } from './NativeChatSessionOptionWrit
 import type { NativeChatHarnessSwitchControl } from '../structured/use-native-chat-harness-switch'
 import { NativeChatMultiColumnModelRow } from './NativeChatMultiColumnModelRow'
 import { NativeChatModelReasoningColumn } from './NativeChatModelReasoningColumn'
-import { useStarredChatModels } from './native-chat-starred-models'
+import { useStarredChatModels, type StarredChatModel } from './native-chat-starred-models'
 
 export function NativeChatLiveAndStarredColumns({
   mode,
@@ -35,7 +35,9 @@ export function NativeChatLiveAndStarredColumns({
   pendingIds,
   onSetLiveOption,
   onAction,
-  onNotePick
+  onNotePick,
+  effortWriteAllowed,
+  onPickAgentModel
 }: {
   mode: 'favorites' | 'live'
   /** Starred models of agents this host lacks stay saved but aren't listed. */
@@ -48,6 +50,8 @@ export function NativeChatLiveAndStarredColumns({
   onSetLiveOption: (descriptor: SessionOptionDescriptor, value: SessionOptionValue) => void
   onAction: (descriptor: SessionOptionDescriptor) => void
   onNotePick: () => void
+  effortWriteAllowed?: (descriptor: SessionOptionDescriptor, value: SessionOptionValue) => boolean
+  onPickAgentModel: (item: StarredChatModel) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const [query, setQuery] = useState('')
@@ -92,6 +96,7 @@ export function NativeChatLiveAndStarredColumns({
         ))
   )
   const liveModelShortLabel = nativeChatModelPillLabel(model, say)
+  const writing = [model, ...options].some((row) => pendingIds.has(row.id))
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1">
@@ -109,7 +114,10 @@ export function NativeChatLiveAndStarredColumns({
         </div>
 
         {mode === 'favorites' ? (
-          <div className="flex max-h-80 flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 scrollbar-sleek">
+          <NativeChatSessionOptionWriteGroup
+            busy={writing}
+            className="flex max-h-80 flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 scrollbar-sleek"
+          >
             {visibleStarred.length === 0 ? (
               <div className="px-3 py-8 text-center text-xs text-muted-foreground">
                 {!matcher
@@ -146,7 +154,7 @@ export function NativeChatLiveAndStarredColumns({
                       if (item.agent === harnessSwitch.activeAgent) {
                         onSetLiveOption(model, item.model)
                       } else {
-                        void harnessSwitch.switchTo(item.agent, { model: item.model }, label)
+                        onPickAgentModel(item)
                       }
                     }}
                     onToggleStar={() => toggleStarred(item)}
@@ -154,9 +162,12 @@ export function NativeChatLiveAndStarredColumns({
                 )
               })
             )}
-          </div>
+          </NativeChatSessionOptionWriteGroup>
         ) : model.kind.type === 'select' && !model.action ? (
-          <div className="flex max-h-80 flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 scrollbar-sleek">
+          <NativeChatSessionOptionWriteGroup
+            busy={writing}
+            className="flex max-h-80 flex-1 flex-col gap-0.5 overflow-y-auto p-1.5 scrollbar-sleek"
+          >
             {!model.settable && modelReason ? (
               <div className="px-2 py-1 text-xs text-muted-foreground">{modelReason}</div>
             ) : null}
@@ -176,9 +187,7 @@ export function NativeChatLiveAndStarredColumns({
                     detail={duplicateDetails.get(choice.value)}
                     description={choice.description}
                     selected={selected}
-                    disabled={
-                      !model.settable || pendingIds.has(model.id) || harnessSwitch.switching
-                    }
+                    disabled={!model.settable || harnessSwitch.switching}
                     starred={isStarred(harnessSwitch.activeAgent, choice.value)}
                     shortcutNumber={getShortcutNumber(harnessSwitch.activeAgent, choice.value)}
                     onSelect={() => onSetLiveOption(model, choice.value)}
@@ -205,7 +214,7 @@ export function NativeChatLiveAndStarredColumns({
                   : t('components.native-chat.modelPicker.showMore', 'Show more')}
               </button>
             ) : null}
-          </div>
+          </NativeChatSessionOptionWriteGroup>
         ) : (
           <NativeChatSessionOptionWriteGroup
             busy={pendingIds.has(model.id)}
@@ -232,6 +241,8 @@ export function NativeChatLiveAndStarredColumns({
         options={options}
         modelShortLabel={liveModelShortLabel}
         pendingIds={pendingIds}
+        busy={writing}
+        effortWriteAllowed={effortWriteAllowed}
         onSet={onSetLiveOption}
       />
     </div>

@@ -11,10 +11,10 @@ export async function openSidebarProjectMenu(page: Page): Promise<void> {
 }
 
 export async function openSidebarWorkspaceComposer(page: Page): Promise<void> {
-  const createButton = sidebarHeaderActions(page).getByRole('button', {
-    name: 'New workspace',
-    exact: true
-  })
-  await expect(createButton).toBeVisible()
-  await createButton.click()
+  await page.getByRole('button', { name: /Search sessions and projects/i }).click()
+  await page.locator('[data-slot="command-input"]').fill('Create Worktree')
+  await page
+    .getByRole('option', { name: /Create Worktree/ })
+    .first()
+    .click()
 }

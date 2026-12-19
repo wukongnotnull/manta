@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { buildHarnessSwitcherChatEntries } from './native-chat-harness-switcher-options'
+import {
+  buildHarnessSwitcherChatEntries,
+  liveHarnessPick
+} from './native-chat-harness-switcher-options'
 import type { AgentPickerEntry } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
 import { agentPickerModels } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-catalog'
 import type { SessionOptionDescriptor } from '../../../../../../../shared/native-chat/input/native-chat-session-options'
@@ -145,5 +148,89 @@ describe('buildHarnessSwitcherChatEntries', () => {
     }
     const [running] = buildHarnessSwitcherChatEntries([unavailableCursor], 'cursor', 'cursor')
     expect(running?.surfaces).toContain('chat')
+  })
+
+  it('merges live-reported models missing from a stale host catalog for non-independent agents like pi', () => {
+    const stalePiEntry: AgentPickerEntry = {
+      agent: 'pi',
+      label: 'Pi',
+      rows: [],
+      surfaces: ['chat'],
+      defaultSurface: 'chat',
+      terminal: {},
+      structured: {},
+      catalog: {
+        origin: 'probe',
+        fetchedAt: 100,
+        models: [
+          {
+            id: 'openai/gpt-6.2-astra',
+            label: 'GPT-6.2 Astra',
+            isDefault: false,
+            efforts: [{ value: 'high', label: 'high' }]
+          }
+        ]
+      },
+      catalogRead: 'settled'
+    }
+    const livePiModel: SessionOptionDescriptor = {
+      id: 'model',
+      category: 'model',
+      label: 'Model',
+      transport: 'agent-session',
+      settable: true,
+      valueSource: 'reported',
+      kind: {
+        type: 'select',
+        currentValue: 'openai/gpt-6.2-astra',
+        choices: [
+          { value: '', label: 'Model not reported' },
+          { value: 'openai/gpt-6.2-astra', label: 'GPT-6.2 Astra' },
+          { value: 'openai/gpt-6.3-astra', label: 'GPT-6.3 Astra' }
+        ]
+      }
+    }
+
+    const [active] = buildHarnessSwitcherChatEntries(
+      [stalePiEntry],
+      'pi',
+      'pi',
+      'high',
+      livePiModel
+    )
+    const models = active ? agentPickerModels(active, 'chat') : []
+    expect(models.map((item) => item.id)).toEqual(['openai/gpt-6.2-astra', 'openai/gpt-6.3-astra'])
+    expect(models[0]?.efforts).toEqual([{ value: 'high', label: 'high' }])
+    expect(models[1]?.label).toBe('GPT-6.3 Astra')
+  })
+})
+
+describe('liveHarnessPick', () => {
+  it('ignores an unsettable defaulted model even when explicitly picked', () => {
+    const model: SessionOptionDescriptor = { ...liveModel, valueSource: 'default', settable: false }
+    expect(liveHarnessPick({ model: 'claude-sonnet-4-6' }, [model], undefined, true)).toEqual([])
+  })
+
+  it('lets only an explicit model pick through when it matches the shown default or unknown value', () => {
+    for (const valueSource of ['default', 'unknown'] as const) {
+      const model: SessionOptionDescriptor = { ...liveModel, valueSource }
+      expect(liveHarnessPick({ model: 'claude-sonnet-4-6' }, [model], undefined, true)).toEqual([
+        [model, 'claude-sonnet-4-6']
+      ])
+      expect(liveHarnessPick({ model: 'claude-sonnet-4-6' }, [model], undefined)).toEqual([])
+    }
+  })
+
+  it('writes a picked model before the levels that depend on it', () => {
+    const writes = liveHarnessPick(
+      { effort: 'medium', model: 'claude-custom-remote' },
+      [liveEffort, liveModel],
+      undefined,
+      true
+    )
+    expect(writes).toEqual([
+      [liveModel, 'claude-custom-remote'],
+      [liveEffort, 'medium']
+    ])
   })
 })

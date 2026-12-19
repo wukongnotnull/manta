@@ -107,6 +107,7 @@ export function HostSectionHeader({
   return (
     <div className="px-2 pt-1">
       {/* Why: outlined card + server glyph marks hosts as machines, not mere groups. */}
+      {/* oxlint-disable-next-line manta/shared-controls -- composite disclosure row: it nests the header menu trigger and drag handle, which a native button cannot validly contain; same row semantics as SectionHeader. */}
       <div
         role="button"
         tabIndex={0}
@@ -114,7 +115,7 @@ export function HostSectionHeader({
         aria-expanded={!row.collapsed}
         className={cn(
           'group/host-header flex h-8 w-full cursor-pointer items-center gap-2 rounded-md border px-2 text-left transition-all',
-          onDragPointerDown && 'cursor-grab active:cursor-grabbing select-none',
+          onDragPointerDown && 'select-none',
           isBlocked
             ? 'border-destructive/40 bg-destructive/10'
             : isDisconnected || isSuspended
@@ -122,7 +123,11 @@ export function HostSectionHeader({
               : 'border-worktree-sidebar-border bg-worktree-sidebar-accent/70',
           dragging && 'pointer-events-none opacity-0'
         )}
-        onPointerDown={onDragPointerDown}
+        onPointerDown={(event) => {
+          if (event.target instanceof Element && event.target.closest('[data-host-drag-handle]')) {
+            onDragPointerDown?.(event)
+          }
+        }}
         onClick={onToggle}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -131,13 +136,21 @@ export function HostSectionHeader({
           }
         }}
       >
-        {row.vmState ? (
-          <VmHostIcon state={row.vmState} muted={isSuspended} />
-        ) : isDisconnected ? (
-          <ServerOff className="size-3.5 shrink-0 text-muted-foreground/80" />
-        ) : (
-          <Server className="size-3.5 shrink-0 text-muted-foreground" />
-        )}
+        <span
+          data-host-drag-handle=""
+          className={cn(
+            'inline-flex shrink-0',
+            onDragPointerDown && 'cursor-grab active:cursor-grabbing'
+          )}
+        >
+          {row.vmState ? (
+            <VmHostIcon state={row.vmState} muted={isSuspended} />
+          ) : isDisconnected ? (
+            <ServerOff className="size-3.5 shrink-0 text-muted-foreground/80" />
+          ) : (
+            <Server className="size-3.5 shrink-0 text-muted-foreground" />
+          )}
+        </span>
         {row.vmState ? null : <HostHeaderHealthIcon health={row.health} />}
         {/* Why: badge hugs the label (like repo headers) instead of floating by the hover controls. */}
         <div className="flex min-w-0 flex-1 items-center gap-1.5">

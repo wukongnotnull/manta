@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react'
 import { appStoreActions } from '@/store/actions'
 import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
 
 export type StarredChatModel = {
@@ -16,8 +17,9 @@ export function getStarredModelShortcutPrefix(): string {
 }
 
 export function useStarredChatModels() {
-  const starredModels = useAppStore(
-    (state) => state.settings?.starredChatModels ?? EMPTY_STARRED_MODELS
+  const starredModels = useAppStoreKey(
+    'settings',
+    (settings) => settings?.starredChatModels ?? EMPTY_STARRED_MODELS
   )
   const updateSettings = appStoreActions.updateSettings
 

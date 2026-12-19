@@ -2,13 +2,14 @@ import { useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { structuredAgentLabel } from '@/lib/agent-session/launch/structured-agent-session-launch-label'
-import { useAgentDetectionTargetForWorktree } from '@/lib/agent-session/launch/inventory/useAgentDetectionTarget'
-import { useAgentMenuObservation } from '../../../../agent/launch-menu/use-new-tab-agent-menu-rows'
-import { useAgentLaunchPickerInventory } from '../../../../agent/use-agent-launch-picker-inventory'
 import { useAgentPickerDraftScope } from '../../../../agent/agent-launch-picker-drafts'
-import { agentMenuRowSupportsChat } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-rows'
 import { isTuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent-config'
-import type { AgentPickerEntry } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
+import {
+  codexLiveSwitchDefaults,
+  type AgentPickerDraft,
+  type AgentPickerEntry
+} from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
+import { agentPickerEffectiveChoices } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-effective-choices'
 import type {
   SessionOptionDescriptor,
   SessionOptionsCliUpdate,
@@ -16,7 +17,15 @@ import type {
   SessionOptionValue
 } from '../../../../../../../shared/native-chat/input/native-chat-session-options'
 import type { NativeChatHarnessSwitchControl } from '../structured/use-native-chat-harness-switch'
-import { buildHarnessSwitcherChatEntries } from './native-chat-harness-switcher-options'
+import {
+  buildHarnessSwitcherChatEntries,
+  liveHarnessPick,
+  switchOptionsFromChoices
+} from './native-chat-harness-switcher-options'
+import { codexPickerOffersEffort } from './native-chat-harness-switcher-effort'
+import { nativeChatHarnessSwitchPick } from './native-chat-harness-switch-pick'
+import { useHarnessSwitcherEntries } from './use-harness-switcher-entries'
+import type { StarredChatModel } from './native-chat-starred-models'
 import {
   NativeChatAgentPickerRail,
   type NativeChatModelPickerPaneId
@@ -73,15 +82,26 @@ function HarnessSwitcherBody({
   const draftScope = useAgentPickerDraftScope()
   const { starredModels } = useStarredChatModels()
 
+  const live = useMemo(() => [model, ...options], [model, options])
+  const effort = options.find((row) => row.id === 'effort')
+  const effortLevel =
+    effort?.kind.type === 'select' && effort.valueSource !== 'unknown'
+      ? effort.kind.currentValue
+      : undefined
   const chatEntries = useMemo(
     () =>
       buildHarnessSwitcherChatEntries(
         entries,
         harnessSwitch.activeAgent,
-        harnessSwitch.selectedAgent
+        harnessSwitch.selectedAgent,
+        effortLevel,
+        model,
+        options
       ),
-    [entries, harnessSwitch.activeAgent, harnessSwitch.selectedAgent]
+    [entries, harnessSwitch.activeAgent, harnessSwitch.selectedAgent, effortLevel, model, options]
   )
+  const activeEntry = chatEntries.find((entry) => entry.agent === harnessSwitch.activeAgent)
+  const writing = live.some((row) => pendingIds.has(row.id))
 
   const installedAgents = useMemo(
     () => new Set<string>(chatEntries.map((entry) => entry.agent)),
@@ -101,11 +121,69 @@ function HarnessSwitcherBody({
     currentPane && currentPane !== 'favorites' ? currentPane : harnessSwitch.selectedAgent
 
   const setLiveOption: typeof onSetOption = (row, value) => {
+    if (writing) {
+      return
+    }
+    const write = (): void => {
+      if (row.id === model.id && typeof value === 'string' && activeEntry) {
+        const chat: AgentPickerDraft = {
+          agent: activeEntry.agent,
+          surface: 'chat',
+          choices: { model: value }
+        }
+        const choices = agentPickerEffectiveChoices(activeEntry, chat)
+        const defaults = codexLiveSwitchDefaults(activeEntry, chat, model, live)
+        const picked = switchOptionsFromChoices({
+          ...choices,
+          options: { ...defaults, ...choices.options }
+        })
+        liveHarnessPick(picked, live, activeEntry, true).forEach(([writeRow, next]) =>
+          onSetOption(writeRow, next)
+        )
+        return
+      }
+      onSetOption(row, value)
+    }
     if (harnessSwitch.pendingSwitch && (row.id === model.id || row.id === 'effort')) {
       onNotePick()
-      void harnessSwitch.switchTo(harnessSwitch.activeAgent)
+      void harnessSwitch.switchTo(harnessSwitch.activeAgent).then((saved) => {
+        if (saved) {
+          write()
+        }
+      })
+      return
     }
-    onSetOption(row, value)
+    write()
+  }
+
+  const effortWriteAllowed = (row: SessionOptionDescriptor, value: SessionOptionValue): boolean => {
+    const currentModel = model.kind.type === 'select' ? model.kind.currentValue : undefined
+    return Boolean(
+      currentModel &&
+      typeof value === 'string' &&
+      codexPickerOffersEffort(activeEntry, live, { model: currentModel, effort: value }, row)
+    )
+  }
+
+  const pickStarredModel = (item: StarredChatModel): void => {
+    if (writing) {
+      return
+    }
+    const entry = chatEntries.find((candidate) => candidate.agent === item.agent)
+    if (!entry || !isTuiAgent(item.agent)) {
+      void harnessSwitch.switchTo(item.agent, { model: item.model }, item.label ?? item.model)
+      return
+    }
+    const picked = nativeChatHarnessSwitchPick(entry, {
+      agent: entry.agent,
+      surface: 'chat',
+      choices: { model: item.model }
+    })
+    void harnessSwitch.switchTo(
+      item.agent,
+      picked.options ?? { model: item.model },
+      picked.modelLabel ?? item.label ?? item.model
+    )
   }
 
   return (
@@ -136,6 +214,8 @@ function HarnessSwitcherBody({
             onSetLiveOption={setLiveOption}
             onAction={onAction ?? noop}
             onNotePick={onNotePick}
+            effortWriteAllowed={effortWriteAllowed}
+            onPickAgentModel={pickStarredModel}
           />
         ) : (
           <NativeChatOtherAgentColumns
@@ -149,6 +229,9 @@ function HarnessSwitcherBody({
             }
             disabled={harnessSwitch.switching}
             onCommit={(agent, nextOptions, modelLabel) => {
+              if (writing) {
+                return Promise.resolve(false)
+              }
               onNotePick()
               return harnessSwitch.switchTo(agent, nextOptions, modelLabel)
             }}
@@ -215,59 +298,17 @@ function ObservedHarnessSwitcherPopover(
   }
 ): React.JSX.Element {
   const { harnessSwitch, pane } = props
-  const worktreeDetectionTarget = useAgentDetectionTargetForWorktree(
-    harnessSwitch.worktreeId ?? null
-  )
-  const fallbackDetectionTarget = useMemo(() => {
-    if (harnessSwitch.worktreeId) {
-      return undefined
-    }
-    if (harnessSwitch.target?.kind === 'environment') {
-      return { kind: 'runtime' as const, environmentId: harnessSwitch.target.environmentId }
-    }
-    return { kind: 'local' as const }
-  }, [harnessSwitch.worktreeId, harnessSwitch.target])
-  const detectionTarget = worktreeDetectionTarget ?? fallbackDetectionTarget
-  const observation = useAgentMenuObservation(
-    harnessSwitch.worktreeId ?? null,
-    true,
-    detectionTarget
-  )
-  const blocked = Boolean(harnessSwitch.unavailable)
-  const chatModel = useMemo(
-    () =>
-      observation.model.state === 'settled'
-        ? {
-            ...observation.model,
-            rows: observation.model.rows.filter((row) =>
-              blocked
-                ? row.agent === harnessSwitch.activeAgent
-                : agentMenuRowSupportsChat(row) ||
-                  row.agent === harnessSwitch.selectedAgent ||
-                  row.agent === harnessSwitch.activeAgent
-            )
-          }
-        : observation.model,
-    [blocked, observation.model, harnessSwitch.activeAgent, harnessSwitch.selectedAgent]
-  )
-  // The shown pane's catalog reads first; the live column owns the active agent otherwise.
   const observedAgent =
     pane && pane !== 'favorites'
       ? pane
       : isTuiAgent(harnessSwitch.activeAgent)
         ? harnessSwitch.activeAgent
         : undefined
-  const observedEntries = useAgentLaunchPickerInventory(
-    harnessSwitch.worktreeId,
-    chatModel,
-    true,
-    observedAgent
-  )
-  const { detection } = observation.model.state === 'settled' ? observation.model : {}
+  const { entries, detection } = useHarnessSwitcherEntries(harnessSwitch, observedAgent)
   return (
     <HarnessSwitcherBody
       {...props}
-      entries={observedEntries}
+      entries={entries}
       detection={
         detection?.detectedIds === null && detection.detectionFailed
           ? { retry: () => void detection.refresh() }

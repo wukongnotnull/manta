@@ -133,7 +133,16 @@ describe('released orchestration worker remote-head cleanup invariants', () => {
   it('deletes released paired-server checkouts (branched and detached) with pushed commits while keeping unreleased, unpushed, ignored-file, and zero-remote checkouts', async () => {
     const { root, repo } = createRepo(true)
     const branched = join(root, 'wt-branched')
-    git(repo.path, ['worktree', 'add', '--no-track', '-b', 'worker/1', branched, 'origin/main'])
+    git(repo.path, [
+      '-c',
+      'branch.autoSetupMerge=false',
+      'worktree',
+      'add',
+      '-b',
+      'worker/1',
+      branched,
+      'origin/main'
+    ])
     const branchedHead = commitFile(branched, 'a.txt')
     git(branched, ['push', 'origin', 'HEAD:refs/heads/worker/1'])
     expect(await verdict(repo, branched, 'refs/heads/worker/1', branchedHead)).toEqual({

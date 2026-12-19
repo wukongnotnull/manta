@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 
@@ -49,11 +50,13 @@ export function AgentPickerRailTab({
       onOpenChange={setTipOpen}
     >
       <TooltipTrigger asChild>
-        <button
+        <Button
           // The context menu trigger above hands its handlers through here.
           {...trigger}
           ref={setButtonRef}
           type="button"
+          variant="hit-zone"
+          size="inlineInherit"
           role="tab"
           tabIndex={selected ? 0 : -1}
           aria-selected={selected}
@@ -82,29 +85,33 @@ export function AgentPickerRailTab({
               onClick()
             }
           }}
-          className={cn(
-            'relative mx-auto grid size-[30px] shrink-0 place-items-center rounded-[8px] outline-none transition-[color,background-color,opacity] focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset',
-            disabledReason
-              ? 'cursor-not-allowed text-foreground opacity-40'
-              : cn(
-                  'cursor-pointer',
-                  selected
-                    ? 'bg-foreground/8 text-foreground'
-                    : isSwitcher
-                      ? 'text-foreground hover:bg-foreground/4'
-                      : 'text-muted-foreground hover:bg-foreground/4 hover:text-foreground',
-                  !isSwitcher &&
-                    missing &&
-                    (selected ? 'opacity-60' : 'opacity-40 hover:opacity-70'),
-                  dimmed && 'opacity-25 hover:opacity-[.78]'
-                )
-          )}
+          className="relative mx-auto shrink-0"
         >
+          <span
+            className={cn(
+              'grid size-[30px] place-items-center rounded-[8px] transition-[color,background-color,opacity]',
+              disabledReason
+                ? 'cursor-not-allowed text-foreground opacity-40'
+                : cn(
+                    'cursor-pointer',
+                    selected
+                      ? 'bg-foreground/14 text-foreground'
+                      : isSwitcher
+                        ? 'text-foreground hover:bg-foreground/4'
+                        : 'text-muted-foreground hover:bg-foreground/4 hover:text-foreground',
+                    !isSwitcher &&
+                      missing &&
+                      (selected ? 'opacity-60' : 'opacity-40 hover:opacity-70'),
+                    dimmed && 'opacity-25 hover:opacity-[.78]'
+                  )
+            )}
+          >
+            {children}
+          </span>
           {matched ? (
             <span className="absolute right-0.5 top-0.5 size-1 rounded-full bg-foreground/55" />
           ) : null}
-          {children}
-        </button>
+        </Button>
       </TooltipTrigger>
       {/* Beside the rail, so the label never covers the list. */}
       <TooltipContent

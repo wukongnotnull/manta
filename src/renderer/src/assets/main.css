@@ -2,7 +2,6 @@
 @source not '../**/*.test.{ts,tsx}';
 @source not '../**/*.spec.{ts,tsx}';
 @import 'tw-animate-css';
-@import '@xterm/xterm/css/xterm.css';
 @import './terminal.css';
 @import './text-shimmer.css';
 @import '../../../shared/styles/scrollbar-sleek.css';
@@ -305,6 +304,12 @@
 
 /* Why: react-remove-scroll-bar sets this on body per modal and nothing reads it; inheriting it restyles the whole app. */
 @property --removed-body-scroll-bar-size {
+  syntax: '*';
+  inherits: false;
+}
+
+/* Only the list reads its measured height. Inheriting it restyles every result on resize. */
+@property --cmdk-list-height {
   syntax: '*';
   inherits: false;
 }
@@ -2114,6 +2119,9 @@ body[data-modal-overlay-open]
   border: 1px solid var(--sidebar-border);
   border-top: none;
   border-radius: var(--shell-card-radius);
+  /* Without a top border, match the inner radii so Chromium skips full-card clip masks. */
+  border-top-left-radius: var(--shell-card-radius) calc(var(--shell-card-radius) - 1px);
+  border-top-right-radius: var(--shell-card-radius) calc(var(--shell-card-radius) - 1px);
   background-color: var(--background);
   background-clip: padding-box;
 }
@@ -2121,6 +2129,7 @@ body[data-modal-overlay-open]
 /* Non-workspace pages sit below a 36px .titlebar, so keep the top hairline visible there. */
 [data-shell-card] .titlebar + * > [data-workspace-shell-content] {
   border-top: 1px solid var(--sidebar-border);
+  border-radius: var(--shell-card-radius);
 }
 
 [data-shell-card] [data-workspace-shell-content][data-shell-card-inset-left] {
@@ -2366,8 +2375,8 @@ body[data-modal-overlay-open]
 }
 
 /* Window material and theme backgrounds show through the seams and translucent bodies, so the frame and the
-   canvas panel paint nothing there. The chrome that otherwise borrows the frame's fill paints it itself, and the
-   inset shadow fills the frame's right padding. */
+   terminal workbench card paint nothing there; opaque pages keep their card fill. The chrome that otherwise
+   borrows the frame's fill paints it itself, and the inset shadow fills the frame's right padding. */
 :root:is([data-window-material], [data-theme-background]) .app-shell-frame[data-shell-card] {
   background-color: transparent;
   box-shadow: inset calc(-1 * var(--shell-card-inset)) 0 0 var(--shell-frame);
@@ -2375,11 +2384,17 @@ body[data-modal-overlay-open]
 
 :root:is([data-window-material], [data-theme-background])
   [data-shell-card]
-  [data-workspace-shell-content],
+  [data-workspace-shell-content]:not([data-shell-card-page]),
 :root:is([data-window-material], [data-theme-background])
   [data-shell-card]
-  [data-workspace-shell-content][data-shell-card-below-header]::before {
+  [data-workspace-shell-content][data-shell-card-below-header]:not([data-shell-card-page])::before {
   background-color: transparent;
+}
+
+:root:is([data-window-material], [data-theme-background])
+  [data-shell-card]
+  [data-workspace-shell-content][data-shell-card-settings] {
+  background-color: var(--shell-frame);
 }
 
 :root:is([data-window-material], [data-theme-background])
@@ -2464,6 +2479,37 @@ body[data-modal-overlay-open]
 /* The strip sits on --tab-active-base here, so a docked tab's backing matches it too. */
 [data-shell-card] .terminal-tab-strip > [data-active-tab-dock] {
   --tab-dock-fill: var(--tab-active-base);
+}
+
+/* Keep live status updates on a thin layer instead of repainting the bottom workspace tile. */
+.app-layout > [data-orca-status-bar] {
+  will-change: opacity;
+}
+
+/* Blur source regions independently so status-bar animation cannot re-filter the workspace. */
+:root:not([data-reduce-effects])
+  body:is([data-modal-overlay-open], [data-onboarding-overlay-open])
+  .app-layout {
+  --app-layout-modal-blur: blur(2px);
+}
+
+/* Always applies, so it overrides any filter utility on a direct child of .app-layout. */
+.app-layout > :not(.window-controls) {
+  --app-layout-modal-blur: inherit;
+  filter: var(--app-layout-modal-blur);
+}
+
+:root:not([data-reduce-effects])
+  body
+  > :is(
+    [data-slot='dialog-content'],
+    [data-slot='command-dialog-content'],
+    [data-slot='sheet-content'],
+    [data-onboarding-overlay]
+  ):has(
+    ~ :is([data-slot='dialog-overlay'], [data-slot='sheet-overlay']):not([data-state='closed'])
+  ) {
+  filter: blur(2px);
 }
 
 /* Reduce visual effects (#20936): no blur passes over the workspace, and solid floating surfaces. */
@@ -3323,10 +3369,14 @@ html.native-shell .app-layout {
   }
 }
 
+.palette-skeleton-bar,
+.palette-skeleton-static {
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
+}
+
 .palette-skeleton-bar {
   position: relative;
   overflow: hidden;
-  background: color-mix(in srgb, var(--foreground) 7%, transparent);
 }
 
 .palette-skeleton-bar::after {
@@ -3470,8 +3520,10 @@ html.native-shell .app-layout {
   border-color: transparent;
 }
 
+/* Bot rows and their compact lines opt into this paint only; they keep their own hover. */
 [data-worktree-family-segment='primary'][data-worktree-card-v2],
-[data-worktree-card-surface][data-worktree-card-v2][data-worktree-card-active='primary'] {
+[data-worktree-card-surface][data-worktree-card-v2][data-worktree-card-active='primary'],
+[data-worktree-card-surface][data-worktree-card-v2-active-paint][data-worktree-card-active='primary'] {
   border-color: var(--worktree-sidebar-active-border, transparent);
   box-shadow: none;
 }
@@ -4568,6 +4620,17 @@ html.native-shell .app-layout {
 @media (prefers-reduced-motion: no-preference) {
   .settings-view-shell {
     animation: settings-shell-enter 180ms var(--ease-swift);
+  }
+}
+
+.settings-content-scroll {
+  container: settings-content / inline-size scroll-state;
+}
+
+/* Rasterize the scrolling column without its empty gutters on wide displays. */
+@container settings-content (width > 72rem) and scroll-state(scrollable: y) {
+  .settings-content-scroll > div > [data-settings-section]:only-child {
+    will-change: opacity;
   }
 }
 
@@ -6260,6 +6323,8 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
 
 .orca-diff-comment-popover-footer {
   display: flex;
+  /* Why: longer translations don't fit narrow cards; wrap instead of spilling past the left edge. */
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
@@ -6357,11 +6422,11 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   }
 }
 
-/* Agent cursor over a browser page: it never takes input and only moves by transform/opacity. */
+/* Agent cursor over a browser page: above z-10 page surfaces, below z-20 sibling overlays. */
 .browser-agent-cursor-layer {
   position: absolute;
   inset: 0;
-  z-index: 20;
+  z-index: 15;
   overflow: hidden;
   pointer-events: none;
   contain: strict;
@@ -6372,6 +6437,9 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   left: 0;
   top: 0;
   transform-origin: 0 0;
+}
+
+.browser-agent-cursor-layer[data-agent-active] > .browser-agent-cursor {
   will-change: transform, opacity;
 }
 
@@ -6395,20 +6463,25 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
   opacity: 0;
 }
 
-/* While an agent drives the page, a soft inner glow breathes at its edge. */
-.browser-agent-cursor-layer::before {
+/* While an agent drives the page, a soft inner glow breathes at its edge. Fade and breathe stay separate so deactivation never snaps to zero. */
+.browser-agent-cursor-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.browser-agent-cursor-layer[data-agent-active] > .browser-agent-cursor-glow {
+  opacity: 1;
+}
+
+.browser-agent-cursor-glow::before {
   content: '';
   position: absolute;
   inset: 0;
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--ai-action-accent) 35%, transparent),
     inset 0 0 32px color-mix(in srgb, var(--ai-action-accent) 30%, transparent);
-  opacity: 0;
-  transition: opacity 0.3s ease-out;
-}
-
-.browser-agent-cursor-layer[data-agent-active]::before {
-  opacity: 1;
   animation: browser-agent-glow-breathe 2.4s ease-in-out infinite;
 }
 
@@ -6423,17 +6496,17 @@ body[data-tab-create-menu-open] [data-contextual-tour-overlay='workspace-agent-s
 }
 
 /* The descendant pause above doesn't reach pseudo-elements. */
-[data-animation-offscreen] .browser-agent-cursor-layer::before {
+[data-animation-offscreen] .browser-agent-cursor-glow::before {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .browser-agent-cursor-glyph,
-  .browser-agent-cursor-layer::before {
+  .browser-agent-cursor-glow {
     transition: none;
   }
 
-  .browser-agent-cursor-layer[data-agent-active]::before {
+  .browser-agent-cursor-glow::before {
     animation: none;
   }
 }

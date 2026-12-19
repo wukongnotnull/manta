@@ -1,12 +1,12 @@
 import { useCallback } from 'react'
-import { useAppStore } from '@/store/index'
+import { appStoreActions } from '@/store/actions'
 import type { CmdJProjectSearchResult } from '@/components/cmd-j/palette-project-results'
 import { openProjectChatSessionForRepo } from '@/lib/workspace/creation/open-project-chat-session'
 import type { WorktreeJumpPaletteLocalState } from '../state/use-worktree-jump-palette-local-state'
 import { skipPaletteExitAnimation } from './worktree-jump-palette-exit-animation'
 
 export function useWorktreeJumpProjectTargetAction({
-  closeModal,
+  dismissForSelection,
   focusFallbackSurface,
   previousActiveTabTypeRef,
   previousBrowserFocusTargetRef,
@@ -15,9 +15,7 @@ export function useWorktreeJumpProjectTargetAction({
   previousWorktreeIdRef,
   recordFeatureInteraction,
   requestBrowserFocus,
-  revealSidebarRow,
-  setSelectedItemId,
-  skipRestoreFocusRef
+  revealSidebarRow
 }: Pick<
   WorktreeJumpPaletteLocalState,
   | 'previousActiveTabTypeRef'
@@ -25,10 +23,8 @@ export function useWorktreeJumpProjectTargetAction({
   | 'previousBrowserPageIdRef'
   | 'previousFocusElementRef'
   | 'previousWorktreeIdRef'
-  | 'setSelectedItemId'
-  | 'skipRestoreFocusRef'
 > & {
-  closeModal: () => void
+  dismissForSelection: () => void
   focusFallbackSurface: (preferredElement?: HTMLElement | null) => void
   recordFeatureInteraction: (name: 'cmd-j') => void
   requestBrowserFocus: (req: { pageId: string; target: 'address-bar' | 'webview' }) => void
@@ -39,13 +35,11 @@ export function useWorktreeJumpProjectTargetAction({
 }): (result: CmdJProjectSearchResult) => void {
   return useCallback(
     (result: CmdJProjectSearchResult) => {
-      skipRestoreFocusRef.current = true
       // Why switch: picking a project row explicitly asks to see it in the workspace list.
-      useAppStore.getState().setSidebarBody('workspaces')
+      appStoreActions.setSidebarBody('workspaces')
       revealSidebarRow(result.rowKey, { behavior: 'smooth', highlight: true })
       recordFeatureInteraction('cmd-j')
-      closeModal()
-      setSelectedItemId('')
+      dismissForSelection()
       if (result.kind === 'project') {
         skipPaletteExitAnimation()
         openProjectChatSessionForRepo(result.repo)
@@ -63,7 +57,7 @@ export function useWorktreeJumpProjectTargetAction({
       }
     },
     [
-      closeModal,
+      dismissForSelection,
       focusFallbackSurface,
       previousActiveTabTypeRef,
       previousBrowserFocusTargetRef,
@@ -72,9 +66,7 @@ export function useWorktreeJumpProjectTargetAction({
       previousWorktreeIdRef,
       recordFeatureInteraction,
       requestBrowserFocus,
-      revealSidebarRow,
-      setSelectedItemId,
-      skipRestoreFocusRef
+      revealSidebarRow
     ]
   )
 }

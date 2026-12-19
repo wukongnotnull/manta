@@ -143,7 +143,11 @@ const buttonVariants = cva(
           '[-webkit-app-region:no-drag] border border-transparent bg-pill-hover-bg text-tab-inactive-foreground hover:bg-pill-active-bg hover:text-tab-active-foreground focus-visible:ring-1 focus-visible:ring-ring dark:hover:bg-pill-active-bg forced-colors:border-[ButtonText]',
         // Borderless tab-strip icon trigger matching the strip's + button.
         'strip-icon':
-          '[-webkit-app-region:no-drag] text-tab-inactive-foreground hover:bg-pill-hover-bg hover:text-tab-active-foreground focus-visible:ring-1 focus-visible:ring-ring dark:hover:bg-pill-hover-bg'
+          '[-webkit-app-region:no-drag] text-tab-inactive-foreground hover:bg-pill-hover-bg hover:text-tab-active-foreground focus-visible:ring-1 focus-visible:ring-ring dark:hover:bg-pill-hover-bg',
+        // An invisible hit layer over a host that paints its own state (a timeline row, a card's
+        // stretched link, a rail edge grab): no fill, color or shape of its own, only the focus ring.
+        // Pair with size `inlineInherit` so the layer takes the host's type and never imposes a box.
+        'hit-zone': 'font-normal whitespace-normal focus-visible:ring-inset'
       },
       size: {
         default: 'h-8 px-2',

@@ -1,6 +1,7 @@
 import React from 'react'
-import { AlertTriangle, MemoryStick, Terminal } from 'lucide-react'
+import { Activity, AlertTriangle } from 'lucide-react'
 import { PopoverTrigger } from '@/components/ui/popover'
+import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
@@ -19,7 +20,8 @@ export function renderResourceUsageStatusTrigger(
     commitToneClass,
     triggerSessionCount,
     orphanCount,
-    resourceManagerTooltipLines
+    resourceManagerTooltipLines,
+    onIntent
   }: {
     daemonUnreachable: boolean
     resourceManagerAriaLabel: string
@@ -28,6 +30,8 @@ export function renderResourceUsageStatusTrigger(
     triggerSessionCount: number | null
     orphanCount: number
     resourceManagerTooltipLines: { id: string; text: string; emphasized: boolean }[]
+    /** Hover or focus: load the popover body before the click that opens it. */
+    onIntent?: () => void
   },
   t: Translate = translate
 ): React.JSX.Element {
@@ -35,11 +39,15 @@ export function renderResourceUsageStatusTrigger(
     <Tooltip>
       <TooltipTrigger asChild>
         <PopoverTrigger asChild>
-          <button
+          <Button
             type="button"
+            variant="hit-zone"
+            size="inlineInherit"
             data-resource-manager-trigger=""
             {...STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS}
-            className="relative inline-flex items-center gap-1.5 cursor-pointer rounded px-1 py-0.5 hover:bg-accent/70"
+            className="relative"
+            onPointerEnter={onIntent}
+            onFocus={onIntent}
             aria-label={
               daemonUnreachable
                 ? t(
@@ -50,30 +58,31 @@ export function renderResourceUsageStatusTrigger(
                 : resourceManagerAriaLabel
             }
           >
-            {spaceScanReady ? (
-              <span
-                className="absolute -right-0.5 -top-0.5 size-1.5 rounded-full bg-primary"
-                aria-hidden="true"
-              />
-            ) : null}
-            <MemoryStick className={cn('size-3', commitToneClass ?? 'text-muted-foreground')} />
-            <Terminal className="size-3 text-muted-foreground" />
-            <span className="text-[11px] tabular-nums text-muted-foreground">
-              {triggerSessionCount}
-              {orphanCount > 0 && (
-                <span className="ml-0.5 text-status-warning-text">({orphanCount})</span>
+            <span className="inline-flex items-center gap-1.5 rounded px-1 py-0.5 hover:bg-accent/70">
+              {spaceScanReady ? (
+                <span
+                  className="absolute -right-0.5 -top-0.5 size-1.5 rounded-full bg-primary"
+                  aria-hidden="true"
+                />
+              ) : null}
+              <Activity className={cn('size-3', commitToneClass ?? 'text-muted-foreground')} />
+              <span className="text-[11px] tabular-nums text-muted-foreground empty:hidden">
+                {triggerSessionCount}
+                {orphanCount > 0 && (
+                  <span className="ml-0.5 text-status-warning-text">({orphanCount})</span>
+                )}
+              </span>
+              {daemonUnreachable && (
+                <AlertTriangle
+                  className="size-3 text-yellow-500"
+                  aria-label={t(
+                    'auto.components.status.bar.ResourceUsageStatusSegment.ca95d077db',
+                    'Daemon unreachable'
+                  )}
+                />
               )}
             </span>
-            {daemonUnreachable && (
-              <AlertTriangle
-                className="size-3 text-yellow-500"
-                aria-label={t(
-                  'auto.components.status.bar.ResourceUsageStatusSegment.ca95d077db',
-                  'Daemon unreachable'
-                )}
-              />
-            )}
-          </button>
+          </Button>
         </PopoverTrigger>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={6}>

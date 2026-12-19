@@ -1,5 +1,5 @@
 import { memo, type ComponentProps } from 'react'
-import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
 import type { SessionOptionDescriptor } from '../../../../../../shared/native-chat/input/native-chat-session-options'
 import type { NativeChatRecallSource } from '../../drafts/native-chat-sent-prompt-history'
@@ -22,7 +22,10 @@ export const NativeChatComposerDetails = memo(function NativeChatComposerDetails
   recallSource?: NativeChatRecallSource
   hidden?: boolean
 }): React.JSX.Element | null {
-  const shown = useAppStore((state) => state.settings?.nativeChatComposerDetails === true)
+  const shown = useAppStoreKey(
+    'settings',
+    (settings) => settings?.nativeChatComposerDetails === true
+  )
   const hasHistory =
     (recallSource?.messages.length ?? 0) > 0 || (recallSource?.commands?.length ?? 0) > 0
   const props = {

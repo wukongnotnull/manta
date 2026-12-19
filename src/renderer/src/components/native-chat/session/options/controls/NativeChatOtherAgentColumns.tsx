@@ -13,16 +13,12 @@ import type {
   AgentPickerEntry
 } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
 import { applyAgentPickerEdit } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-edits'
-import { agentPickerEffectiveChoices } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-effective-choices'
 import {
   nativeChatModelSearchMatcher,
   nativeChatModelSearchText
 } from '../../../../../../../shared/native-chat/input/session-options/native-chat-model-search'
-import {
-  switchModelLabel,
-  switchOptionsFromChoices,
-  type NativeChatComposerPickedSwitch
-} from './native-chat-harness-switcher-options'
+import type { NativeChatComposerPickedSwitch } from './native-chat-harness-switcher-options'
+import { nativeChatHarnessSwitchPick } from './native-chat-harness-switch-pick'
 import { NativeChatMultiColumnModelRow } from './NativeChatMultiColumnModelRow'
 import { NativeChatModelReasoningColumn } from './NativeChatModelReasoningColumn'
 import { useStarredChatModels } from './native-chat-starred-models'
@@ -100,12 +96,8 @@ export function NativeChatOtherAgentColumns({
     if (!setup.accept(chatDraft, true)) {
       return
     }
-    const effective = agentPickerEffectiveChoices(entry, chatDraft)
-    void onCommit(
-      entry.agent,
-      switchOptionsFromChoices(effective),
-      switchModelLabel(entry, effective)
-    )
+    const picked = nativeChatHarnessSwitchPick(entry, chatDraft)
+    void onCommit(entry.agent, picked.options, picked.modelLabel)
   }
 
   const matcher = nativeChatModelSearchMatcher(query)

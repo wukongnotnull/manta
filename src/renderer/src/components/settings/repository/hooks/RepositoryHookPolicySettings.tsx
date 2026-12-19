@@ -13,7 +13,7 @@ import { matchesSettingsSearch, type SettingsSearchEntry } from '../../search/se
 import { searchKeywordTranslator } from '../../search/settings-search-keywords'
 import { Switch } from '@/components/ui/switch'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { RepositoryHooksYamlStatus } from './RepositoryHooksYamlStatus'
+import { RepositoryHooksYamlStatus, type YamlHooksState } from './RepositoryHooksYamlStatus'
 import type { HookYamlPresentation } from './repository-hook-settings-draft'
 
 type PolicyOption<Policy> = { policy: Policy; label: string; description: string }
@@ -194,7 +194,7 @@ export function RepositoryHookCommandSourceSetting({
   selectedPolicy: HookCommandSourcePolicy
   setupOnly?: boolean
   yamlPresentation?: HookYamlPresentation
-  yamlState: string
+  yamlState: YamlHooksState
   yamlHooks: OrcaHooks | null
   copiedTemplate: boolean
   isAdvancedOpen: boolean

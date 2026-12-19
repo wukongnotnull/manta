@@ -6,6 +6,7 @@ import {
 
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
 import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -46,7 +47,7 @@ function HostsOptionItem({
   hostOptions
 }: OptionItemProps): JSX.Element {
   const t = useTranslate()
-  const visibleWorkspaceHostIds = useAppStore((s) => s.visibleWorkspaceHostIds)
+  const visibleWorkspaceHostIds = useAppStoreKey('visibleWorkspaceHostIds')
   const { setWorkspaceHostScope, setVisibleWorkspaceHostIds } = getAppStoreState()
   return (
     <SidebarHostScopeMenuSection
@@ -62,7 +63,7 @@ function HostsOptionItem({
 
 function AgentOpenModeOptionItem({ preserveWorkspaceBoardOpen }: OptionItemProps): JSX.Element {
   const t = useTranslate()
-  const surface = useAppStore((s) => resolveEffectiveAgentSurface(s.settings))
+  const surface = useAppStoreKey('settings', (settings) => resolveEffectiveAgentSurface(settings))
   const chatLabel = t('sidebar.projectSessions.agentModeChat', 'Chat mode')
   const terminalLabel = t('sidebar.projectSessions.agentModeTerminal', 'Terminal mode')
   const handleChange = (next: string): void => {
@@ -104,7 +105,7 @@ function AgentOpenModeOptionItem({ preserveWorkspaceBoardOpen }: OptionItemProps
 
 function ProjectOrderOptionItem({ preserveWorkspaceBoardOpen }: OptionItemProps): JSX.Element {
   const t = useTranslate()
-  const projectOrderBy = useAppStore((s) => s.projectOrderBy)
+  const projectOrderBy = useAppStoreKey('projectOrderBy')
   const { setProjectOrderBy } = getAppStoreState()
   return (
     <OptionChoiceSubmenu

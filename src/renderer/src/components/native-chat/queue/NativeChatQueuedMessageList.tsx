@@ -11,7 +11,7 @@ import type { StructuredAgentSessionQueuedMessagesController } from './use-struc
 import type { AgentSessionFailureFact } from '../../../../../shared/agent-session/failures/agent-session-failure'
 import { refocusAfterQueueAction } from './native-chat-queue-refocus'
 import {
-  headSteerableQueuedMessageCard,
+  headSendableQueuedMessageCard,
   queuedMessageCardNeedsAttention
 } from '../../../../../shared/agent-session/view/structured-agent-session-queued-cards'
 import type { QueuedEditAttachTarget } from './editing/NativeChatQueuedMessageComposer'
@@ -26,6 +26,7 @@ export function NativeChatQueuedMessageList({
   agentName,
   statedFailures,
   steerHeld = false,
+  hideSwitchBadge = false,
   focusComposer,
   editAttachTo
 }: {
@@ -36,6 +37,8 @@ export function NativeChatQueuedMessageList({
   statedFailures?: readonly AgentSessionFailureFact[]
   /** The chat reads Stopping: no card steers into the turn a Stop is ending. */
   steerHeld?: boolean
+  /** Hide the "Switches to <agent>" badge before any turn has started. */
+  hideSwitchBadge?: boolean
   /** Where focus goes once Steer, Delete or a closing edit takes the focused card away. */
   focusComposer?: () => void
   /** The chat files added in a card's editor attach to, as its chat box attaches them. */
@@ -102,13 +105,17 @@ export function NativeChatQueuedMessageList({
   const newest = cards.at(-1)
   // Mail first in line is what the shortcut sends, so no card advertises it then.
   const steerableHead =
-    controller.queueCapable && !controller.mailLeads ? headSteerableQueuedMessageCard(cards) : null
+    controller.queueCapable && !controller.mailLeads
+      ? headSendableQueuedMessageCard(cards, controller.isWorking, controller.steerInterrupts)
+      : null
   // The first attention card that states a failure: an unconfirmed one has no caption and must not hide a later Retry.
   const attentionCaption = listShown
     ? null
     : (cards
         .filter(queuedMessageCardNeedsAttention)
-        .map((card) => queuedMessageCardCaption(card, agentName, statedFailures, t))
+        .map((card) =>
+          queuedMessageCardCaption(card, agentName, statedFailures, t, controller.isWorking)
+        )
         .find((caption) => caption !== null) ?? null)
   const newestIsPersons = newest !== undefined && !newest.from
   const shownIds = useRef<ReadonlySet<string> | null>(null)
@@ -177,7 +184,11 @@ export function NativeChatQueuedMessageList({
       return
     }
     // Folding hides the focused row; keep focus on the control that folded it.
-    if (expanded && listRef.current?.contains(document.activeElement)) {
+    if (
+      expanded &&
+      (listRef.current?.contains(document.activeElement) ||
+        moreRef.current === document.activeElement)
+    ) {
       foldRef.current?.focus()
     }
     setExpanded(!expanded)
@@ -256,6 +267,7 @@ export function NativeChatQueuedMessageList({
                       agentWorking={controller.isWorking}
                       steerInterrupts={controller.steerInterrupts}
                       steerHeld={steerHeld}
+                      hideSwitchBadge={hideSwitchBadge}
                       pending={controller.pending(card.messageId)}
                       onSteer={() => refocusAfter(controller.steer(card.messageId))}
                       onDelete={() => refocusAfter(controller.remove(card.messageId))}

@@ -1,13 +1,13 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Check, ChevronDown, FolderGit2, Plus, Search, Sparkles } from 'lucide-react'
 import { useAppStore } from '@/store'
+import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { runWorktreeDelete } from '@/components/sidebar/workspace-actions/deletion/delete-worktree-flow'
-import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -82,13 +82,7 @@ export function NativeChatComposerWorktreeMenu({
   const [carryContext, setCarryContext] = useNativeChatWorktreeCarryContext()
   const pendingDeletedActiveIdRef = useRef<string | null>(null)
 
-  const repoWorktrees = useAppStore(
-    useMemo(
-      () => (state) =>
-        repoId ? (selectWorktreesByRepo(state)[repoId] ?? EMPTY_WORKTREES) : EMPTY_WORKTREES,
-      [repoId]
-    )
-  )
+  const repoWorktrees = useAppStoreEntry('worktreesByRepo', repoId ?? null) ?? EMPTY_WORKTREES
 
   const hostWorktrees = useMemo(() => {
     const filtered = repoWorktrees.filter((wt) => matchesHost(wt, hostId) && !wt.removing)

@@ -1,11 +1,10 @@
-import React, { useEffect, useId } from 'react'
+import React, { useId } from 'react'
 import { LoaderCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { ButtonKeyHint } from '@/components/ui/ButtonKeyHint'
-import { trackCreateMore } from '@/lib/workspace/creation/create-more-telemetry'
 import type { NewWorkspaceComposerCardProps } from './new-workspace-composer-card-props'
 
 type NewWorkspaceComposerFooterProps = Pick<
@@ -37,11 +36,6 @@ export function NewWorkspaceComposerFooter({
 }: NewWorkspaceComposerFooterProps): React.JSX.Element {
   const t = useTranslate()
   const disabledReasonId = useId()
-  useEffect(() => {
-    if (showCreateMultiple) {
-      trackCreateMore('shown')
-    }
-  }, [showCreateMultiple])
   return (
     <>
       {createDisabledReason ? (
@@ -77,9 +71,6 @@ export function NewWorkspaceComposerFooter({
             <Switch
               checked={createMultiple}
               onCheckedChange={(checked) => {
-                if (checked) {
-                  trackCreateMore('enabled')
-                }
                 onCreateMultipleChange?.(checked)
               }}
             />

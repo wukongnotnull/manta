@@ -3,6 +3,7 @@ import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import { Blocks, BookOpen, CalendarClock, Files, Plus, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppStore } from '@/store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { useShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
@@ -10,6 +11,7 @@ import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { Button } from '@/components/ui/button'
 import { SetupGuideSidebarEntry } from '../../setup-guide/SetupGuideSidebarEntry'
 import { HideSidebarMenu, SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-nav-controls'
+import { WorktreeJumpPalette } from '@/components/worktree-jump/worktree-jump-palette-preload'
 import { useTranslate } from '@/i18n/use-translate'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
@@ -84,7 +86,7 @@ const SidebarNav = React.memo(function SidebarNav({
   // Subscribe across this memo boundary; translate still handles pseudo-localization.
   useTranslation()
   const projectClaim = useCurrentWindowProjectClaim()
-  const repos = useAppStore((s) => s.repos)
+  const repos = useAppStoreKey('repos')
   const projectName = React.useMemo(() => {
     if (!projectScoped || !projectClaim) {
       return null
@@ -98,16 +100,30 @@ const SidebarNav = React.memo(function SidebarNav({
   const openPluginsPage = appStoreActions.openPluginsPage
   const openModal = appStoreActions.openModal
   const updateSettings = appStoreActions.updateSettings
-
-  const activeView = useAppStore((s) => s.activeView)
-  const showAgentDashboardButton = useAppStore((s) => shouldShowAgentDashboardButton(s.settings))
-  const showTasksButton = useAppStore((s) => s.settings?.showTasksButton !== false)
-  const showAutomationsButton = useAppStore((s) => shouldShowAutomationsButton(s.settings))
-  const showMobileButton = useAppStore((s) => shouldShowMobileButton(s.settings))
-  const showArtifactsButton = useAppStore((s) => shouldShowArtifactsButton(s.settings))
-  const showSkillsButton = useAppStore((s) => shouldShowSkillsButton(s.settings))
-  const showPluginsButton = useAppStore((s) => shouldShowPluginsRailPage(s.settings))
-  const showBotsButton = useAppStore((s) => shouldShowBotsButton(s.settings))
+  const activeView = useAppStoreKey('activeView')
+  const showAgentDashboardButton = useAppStoreKey('settings', (settings) =>
+    shouldShowAgentDashboardButton(settings)
+  )
+  const showTasksButton = useAppStoreKey(
+    'settings',
+    (settings) => settings?.showTasksButton !== false
+  )
+  const showAutomationsButton = useAppStoreKey('settings', (settings) =>
+    shouldShowAutomationsButton(settings)
+  )
+  const showMobileButton = useAppStoreKey('settings', (settings) =>
+    shouldShowMobileButton(settings)
+  )
+  const showArtifactsButton = useAppStoreKey('settings', (settings) =>
+    shouldShowArtifactsButton(settings)
+  )
+  const showSkillsButton = useAppStoreKey('settings', (settings) =>
+    shouldShowSkillsButton(settings)
+  )
+  const showPluginsButton = useAppStoreKey('settings', (settings) =>
+    shouldShowPluginsRailPage(settings)
+  )
+  const showBotsButton = useAppStoreKey('settings', (settings) => shouldShowBotsButton(settings))
   const [botsDialogOpen, setBotsDialogOpen] = React.useState(false)
   const automationsActive = activeView === 'automations'
   // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
@@ -149,9 +165,13 @@ const SidebarNav = React.memo(function SidebarNav({
         <Plus className="size-4 shrink-0" strokeWidth={2.25} />
         <span className="truncate">{t('sidebar.projectSessions.newSession', 'New session')}</span>
       </Button>
-      <button
+      <Button
         type="button"
+        variant="hit-zone"
+        size="inlineInherit"
         onClick={() => openModal('worktree-palette')}
+        onPointerEnter={WorktreeJumpPalette.preload}
+        onFocus={WorktreeJumpPalette.preload}
         aria-label={
           projectName
             ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
@@ -162,30 +182,32 @@ const SidebarNav = React.memo(function SidebarNav({
                 'Search sessions and projects…'
               )
         }
-        className="group flex w-full items-center gap-2 rounded-lg border border-worktree-sidebar-border bg-field px-2.5 py-1.5 text-left text-footnote text-muted-foreground shadow-xs transition-colors hover:border-input hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-worktree-sidebar-ring"
+        className="group w-full"
       >
-        <Search
-          className={`size-4 shrink-0 ${SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME}`}
-          strokeWidth={1.75}
-        />
-        <span className="min-w-0 flex-1 truncate">
-          {projectName
-            ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
-                project: projectName
-              })
-            : t('auto.components.sidebar.SidebarNav.80611a8b10', 'Search')}
+        <span className="flex w-full items-center gap-2 rounded-lg border border-worktree-sidebar-border bg-field px-2.5 py-1.5 text-left text-footnote text-muted-foreground shadow-xs transition-colors hover:border-input hover:text-foreground">
+          <Search
+            className={`size-4 shrink-0 ${SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME}`}
+            strokeWidth={1.75}
+          />
+          <span className="min-w-0 flex-1 truncate">
+            {projectName
+              ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
+                  project: projectName
+                })
+              : t('auto.components.sidebar.SidebarNav.80611a8b10', 'Search')}
+          </span>
+          <span className="pointer-events-none hidden shrink-0 items-center gap-1 group-hover:flex group-focus-within:flex">
+            {worktreePaletteShortcutCombos.map((combo) => (
+              <ShortcutKeyCombo
+                key={combo.keys.join('-')}
+                keys={combo.keys}
+                doubleTap={combo.doubleTap}
+                size="compact"
+              />
+            ))}
+          </span>
         </span>
-        <span className="pointer-events-none hidden shrink-0 items-center gap-1 group-hover:flex group-focus-within:flex">
-          {worktreePaletteShortcutCombos.map((combo) => (
-            <ShortcutKeyCombo
-              key={combo.keys.join('-')}
-              keys={combo.keys}
-              doubleTap={combo.doubleTap}
-              size="compact"
-            />
-          ))}
-        </span>
-      </button>
+      </Button>
       {projectScoped ? null : (
         <>
           <SetupGuideSidebarEntry />

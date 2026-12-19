@@ -3,6 +3,7 @@ import { Image as ImageIcon, Maximize2, RotateCcw, ZoomIn, ZoomOut } from 'lucid
 import { type JSX, Suspense, type SyntheticEvent, useMemo, useState } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { cn } from '@/lib/class-names'
+import type { EditorTabViewStateOwner } from '../model-lifetime/retention/editor-view-state-cache'
 import type { ViewerFocusPane } from '../commands/use-viewer-pending-focus'
 import { IMAGE_VIEWER_ZOOM_STEP } from '../viewer-viewport/image-viewer-zoom'
 import type { PanZoomSize } from '../../../../../shared/document-preview/pan-zoom-view'
@@ -45,6 +46,9 @@ type ImageViewerProps = {
   preferenceKey?: string | null
   // Omission disables PDF scroll memory because diff/conflict surfaces can share a path.
   scrollCacheKey?: string | null
+  /** Optional per-pane cache key for preserving image pan/zoom transforms across remounts. */
+  panZoomCacheKey?: string | null
+  viewStateOwner?: EditorTabViewStateOwner
   /** A writable tab's id; only then can a PDF's form fields be filled in and saved. */
   editFileId?: string | null
   focusPane?: ViewerFocusPane | null
@@ -60,6 +64,8 @@ export default function ImageViewer({
   layout = 'fill',
   preferenceKey,
   scrollCacheKey = null,
+  panZoomCacheKey = null,
+  viewStateOwner,
   editFileId = null,
   focusPane = null
 }: ImageViewerProps): JSX.Element {
@@ -123,6 +129,7 @@ export default function ImageViewer({
           filePath={filePath}
           preferenceKey={preferenceKey}
           scrollCacheKey={scrollCacheKey}
+          viewStateOwner={viewStateOwner}
           editFileId={editFileId}
           focusPane={focusPane}
         />
@@ -189,6 +196,8 @@ export default function ImageViewer({
       imageSize={imageSize}
       isVector={svgMarkup !== null}
       estimatedSize={estimatedSize}
+      panZoomCacheKey={panZoomCacheKey ?? scrollCacheKey}
+      viewStateOwner={viewStateOwner}
       onLoad={onLoad}
       onError={onError}
     />
@@ -207,6 +216,8 @@ function FilledImage({
   imageSize,
   isVector,
   estimatedSize,
+  panZoomCacheKey,
+  viewStateOwner,
   onLoad,
   onError
 }: {
@@ -215,9 +226,17 @@ function FilledImage({
   imageSize: PanZoomSize | null
   isVector: boolean
   estimatedSize: string
+  panZoomCacheKey?: string | null
+  viewStateOwner?: EditorTabViewStateOwner
 } & ImageLoadHandlers): JSX.Element {
   const t = useTranslate()
-  const panZoom = usePanZoomViewport({ content: imageSize, upscale: isVector, contain: true })
+  const panZoom = usePanZoomViewport({
+    content: imageSize,
+    upscale: isVector,
+    contain: true,
+    cacheKey: panZoomCacheKey,
+    cacheOwner: viewStateOwner
+  })
   useViewerZoomCommands(panZoom, 'pane')
   const zoomPercent = Math.round(panZoom.scale * 100)
 

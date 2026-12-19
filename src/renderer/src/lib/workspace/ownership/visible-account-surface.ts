@@ -43,8 +43,13 @@ export type AccountSurfaceOwner = {
   sourceWorktreeId?: string
 }
 
+type PendingChatAccountOwnerState = Pick<
+  VisibleAccountSurfaceState,
+  'repos' | 'pendingWorktreeCreations'
+>
+
 export function pendingChatAccountOwner(
-  state: VisibleAccountSurfaceState,
+  state: PendingChatAccountOwnerState,
   creationId: string
 ): AccountSurfaceOwner {
   const entry = state.pendingWorktreeCreations[creationId]

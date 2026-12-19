@@ -10,6 +10,7 @@ import { GitBranch, Pencil, SquareTerminal, Trash2, X } from 'lucide-react'
 import { useStore } from 'zustand'
 import { useAppStore } from '@/store/index'
 import { useAppStateView } from '@/store/retained-views/app-state-view'
+import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { AgentStateDot, agentStateLabel } from '@/components/agent/status/AgentStateDot'
@@ -32,7 +33,7 @@ import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useDeleteOrcaChat } from '@/lib/agent-session/chat-deletion/orca-chat-delete'
 import { viewClaudeAgentFromRow } from '@/lib/agent-session/navigation/claude-agent-row-view'
 import {
-  structuredChatTabById,
+  workspaceTabById,
   workspaceTabs
 } from '@/lib/agent-session/tab-identity/structured-chat-tab-index'
 import { cn } from '@/lib/class-names'
@@ -103,11 +104,12 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
   const focusedPaneKey = useFocusedAgentPaneKey(worktreeId)
   const view = useClaudeAgentRowView(row)
   const highlighted = view ? view.current && view.focused : row.paneKey === focusedPaneKey
-  const acknowledgedAt = useAppStore((s) => s.acknowledgedAgentsByPaneKey[row.paneKey] ?? 0)
+  const acknowledgedAt = useAppStoreEntry('acknowledgedAgentsByPaneKey', row.paneKey) ?? 0
   const isUnvisited = row.rowSource === 'live' && acknowledgedAt < agentAttentionTurnAt(row.entry)
-  const structuredTab = useAppStore((s) =>
-    structuredChatTabById(s.unifiedTabsByWorktree, worktreeId, row.tab.id)
-  )
+  const structuredTab = useAppStoreEntry('unifiedTabsByWorktree', worktreeId, (tabs) => {
+    const tab = workspaceTabById(tabs, row.tab.id)
+    return tab?.contentType === 'agent-session' ? tab : undefined
+  })
   const { presentation, dotStateOverride } = resolveRowProgramStatus(row)
   const dotState = dotStateOverride ?? agentRowDisplayDotState(row)
   const { name: conversationName, forked } = useAgentRowConversationNaming(row)
