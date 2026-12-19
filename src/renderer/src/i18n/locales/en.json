@@ -33695,8 +33695,7 @@
       "back": "Back",
       "noSelection": "Select a bot or chat",
       "openWorkspace": "Open workspace",
-      "selectPrompt": "Select a bot or chat to start.",
-      "exitBack": "Back"
+      "selectPrompt": "Select a bot or chat to start."
     },
     "host": {
       "errors": {
