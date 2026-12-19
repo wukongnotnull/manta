@@ -6,6 +6,7 @@ import { SidebarBotsSectionContent } from '@/components/bots/SidebarBotsSectionC
 import { BotsRowOpenBehaviorProvider } from '@/components/bots/bots-row-open-behavior'
 import { BotCreationRevealProvider } from '@/components/bots/bot-creation-reveal'
 import { useBotsPageController } from './use-bots-page-controller'
+import { useBotsPageEscape } from './use-bots-page-escape'
 import { BotsPageDetail } from './BotsPageDetail'
 
 const noop = (): void => undefined
@@ -33,6 +34,11 @@ function BotsPageContent(): React.JSX.Element {
   const controller = useBotsPageController()
   const contentRef = useRef<HTMLDivElement>(null)
   const narrow = useIsNarrowerThan(contentRef, 720)
+  useBotsPageEscape({
+    narrow,
+    detailEntered: controller.detailEntered,
+    leaveDetail: controller.leaveDetail
+  })
   const masterVisible = !narrow || !controller.detailEntered
   const detailVisible = !narrow || controller.detailEntered
 

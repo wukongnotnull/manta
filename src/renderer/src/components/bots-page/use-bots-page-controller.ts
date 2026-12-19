@@ -126,6 +126,8 @@ export function useBotsPageController(): {
     [openLocation]
   )
 
+  const leaveDetail = useCallback((): void => setDetailEntered(false), [])
+
   const retry = useCallback((): void => {
     if (state.kind !== 'failed') {
       return
@@ -161,7 +163,7 @@ export function useBotsPageController(): {
     behavior,
     creationReveal,
     detailEntered,
-    leaveDetail: () => setDetailEntered(false),
+    leaveDetail,
     retry
   }
 }
