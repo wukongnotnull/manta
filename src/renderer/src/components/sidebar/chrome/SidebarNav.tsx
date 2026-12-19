@@ -5,8 +5,6 @@ import { useTranslation } from 'react-i18next'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
-import { useShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
-import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { Button } from '@/components/ui/button'
 import { SetupGuideSidebarEntry } from '../../setup-guide/SetupGuideSidebarEntry'
@@ -93,7 +91,6 @@ const SidebarNav = React.memo(function SidebarNav({
     }
     return findProjectWindowRepo(repos, projectClaim)?.displayName ?? projectClaim.repoId
   }, [projectClaim, projectScoped, repos])
-  const worktreePaletteShortcutCombos = useShortcutKeyComboDetails('worktree.palette')
   const openAutomationsPage = appStoreActions.openAutomationsPage
   const openArtifactsPage = appStoreActions.openArtifactsPage
   const openSkillsPage = appStoreActions.openSkillsPage
@@ -165,10 +162,8 @@ const SidebarNav = React.memo(function SidebarNav({
         <Plus className="size-4 shrink-0" strokeWidth={2.25} />
         <span className="truncate">{t('sidebar.projectSessions.newSession', 'New session')}</span>
       </Button>
-      <Button
+      <button
         type="button"
-        variant="hit-zone"
-        size="inlineInherit"
         onClick={() => openModal('worktree-palette')}
         onPointerEnter={WorktreeJumpPalette.preload}
         onFocus={WorktreeJumpPalette.preload}
@@ -182,32 +177,20 @@ const SidebarNav = React.memo(function SidebarNav({
                 'Search sessions and projects…'
               )
         }
-        className="group w-full"
+        className={sidebarNavigation({ active: false })}
       >
-        <span className="flex w-full items-center gap-2 rounded-lg border border-worktree-sidebar-border bg-field px-2.5 py-1.5 text-left text-footnote text-muted-foreground shadow-xs transition-colors hover:border-input hover:text-foreground">
-          <Search
-            className={`size-4 shrink-0 ${SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME}`}
-            strokeWidth={1.75}
-          />
-          <span className="min-w-0 flex-1 truncate">
-            {projectName
-              ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
-                  project: projectName
-                })
-              : t('auto.components.sidebar.SidebarNav.80611a8b10', 'Search')}
-          </span>
-          <span className="pointer-events-none hidden shrink-0 items-center gap-1 group-hover:flex group-focus-within:flex">
-            {worktreePaletteShortcutCombos.map((combo) => (
-              <ShortcutKeyCombo
-                key={combo.keys.join('-')}
-                keys={combo.keys}
-                doubleTap={combo.doubleTap}
-                size="compact"
-              />
-            ))}
-          </span>
+        <Search
+          className={cn('size-4 shrink-0', SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
+          strokeWidth={1.75}
+        />
+        <span className="flex-1 truncate">
+          {projectName
+            ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
+                project: projectName
+              })
+            : t('auto.components.sidebar.SidebarNav.80611a8b10', 'Search')}
         </span>
-      </Button>
+      </button>
       {projectScoped ? null : (
         <>
           <SetupGuideSidebarEntry />
