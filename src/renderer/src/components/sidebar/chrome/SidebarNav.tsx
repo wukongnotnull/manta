@@ -20,7 +20,7 @@ import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
 import { shouldShowPluginsRailPage } from '../../app-rail/plugins-rail-page-visibility'
 import { openWorkspaceCreationComposerWithTourHandoff } from '../../contextual-tours/workspace-creation-tour-handoff'
-import { SidebarBotsDialog, SidebarBotsNavButton } from './SidebarBotsNavButton'
+import { SidebarBotsNavButton } from './SidebarBotsNavButton'
 import { SidebarMobileNavButton } from './SidebarMobileNavButton'
 import { SidebarMoreNavButton } from './SidebarMoreNavButton'
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
@@ -95,6 +95,7 @@ const SidebarNav = React.memo(function SidebarNav({
   }, [projectClaim, projectScoped, repos])
   const worktreePaletteShortcutCombos = useShortcutKeyComboDetails('worktree.palette')
   const openAutomationsPage = appStoreActions.openAutomationsPage
+  const openBotsPage = appStoreActions.openBotsPage
   const openArtifactsPage = appStoreActions.openArtifactsPage
   const openSkillsPage = appStoreActions.openSkillsPage
   const openPluginsPage = appStoreActions.openPluginsPage
@@ -124,8 +125,8 @@ const SidebarNav = React.memo(function SidebarNav({
     shouldShowPluginsRailPage(settings)
   )
   const showBotsButton = useAppStoreKey('settings', (settings) => shouldShowBotsButton(settings))
-  const [botsDialogOpen, setBotsDialogOpen] = React.useState(false)
   const automationsActive = activeView === 'automations'
+  const botsActive = activeView === 'bots'
   // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
   const appRailVisible = useAppStore(selectAppRailVisible)
   const mobileActive = activeView === 'mobile'
@@ -314,8 +315,8 @@ const SidebarNav = React.memo(function SidebarNav({
           ) : null}
           {botsEnabled && showBotsButton && !appRailVisible ? (
             <SidebarBotsNavButton
-              open={botsDialogOpen}
-              onOpen={() => setBotsDialogOpen(true)}
+              active={botsActive}
+              onOpen={openBotsPage}
               onHide={hideBotsButton}
             />
           ) : null}
@@ -338,11 +339,8 @@ const SidebarNav = React.memo(function SidebarNav({
               showAutomationsButton={showAutomationsButton}
               showBotsButton={showBotsButton}
               showMobileButton={showMobileButton}
-              onOpenBots={() => setBotsDialogOpen(true)}
+              onOpenBots={openBotsPage}
             />
-          ) : null}
-          {botsEnabled && !appRailVisible ? (
-            <SidebarBotsDialog open={botsDialogOpen} onOpenChange={setBotsDialogOpen} />
           ) : null}
         </>
       )}

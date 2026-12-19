@@ -4,6 +4,7 @@ import { useAppStore } from '@/store/index'
 import {
   shouldShowArtifactsButton,
   shouldShowAutomationsButton,
+  shouldShowBotsButton,
   shouldShowMobileButton,
   shouldShowSkillsButton
 } from '@/components/sidebar/chrome/SidebarNav'
@@ -20,6 +21,7 @@ const DESTINATION_VISIBLE: Record<
 > = {
   tasks: (settings) => settings?.showTasksButton !== false,
   automations: shouldShowAutomationsButton,
+  bots: shouldShowBotsButton,
   artifacts: shouldShowArtifactsButton,
   skills: shouldShowSkillsButton,
   plugins: shouldShowPluginsRailPage,
@@ -31,6 +33,7 @@ const DESTINATION_SETTING: Record<
   AppRailDestinationId,
   | 'showTasksButton'
   | 'showAutomationsButton'
+  | 'showBotsButton'
   | 'showArtifactsButton'
   | 'showSkillsButton'
   | 'showPluginsButton'
@@ -38,6 +41,7 @@ const DESTINATION_SETTING: Record<
 > = {
   tasks: 'showTasksButton',
   automations: 'showAutomationsButton',
+  bots: 'showBotsButton',
   artifacts: 'showArtifactsButton',
   skills: 'showSkillsButton',
   plugins: 'showPluginsButton',
@@ -52,6 +56,7 @@ export function setRailDestinationShown(id: AppRailDestinationId, shown: boolean
 const DESTINATION_OPEN: Record<AppRailDestinationId, (state: AppState) => void> = {
   tasks: (state) => state.openTaskPage(),
   automations: (state) => state.openAutomationsPage(),
+  bots: (state) => state.openBotsPage(),
   artifacts: (state) => state.openArtifactsPage(),
   skills: (state) => state.openSkillsPage(),
   plugins: (state) => state.openPluginsPage(),
