@@ -1,7 +1,8 @@
 import React, { Suspense, useMemo } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import type { Tab } from '../../../../shared/workspace-layout/tab-groups/tab-types'
-import { useAppStore } from '@/store'
+import { useAppStoreFields } from '@/store/use-app-store-keys'
+import { workspaceOwnerKeys } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
 import {
   structuredAgentSessionOwnerForTab,
   structuredAgentSessionTargetForHost
@@ -21,10 +22,16 @@ type StructuredTab = Tab & {
   agentSessionAgent: NonNullable<Tab['agentSessionAgent']>
 }
 
+function isStructuredTab(tab: Tab): tab is StructuredTab {
+  return tab.contentType === 'agent-session' && Boolean(tab.agentSessionAgent)
+}
+
 /** The overlay slot's wrapping minus its split/pane chrome: the page has one visible, focused
  *  projection and no group concept, so groupId is undefined throughout. */
 function StructuredProjection({ tab }: { tab: StructuredTab }): React.JSX.Element | null {
-  const owner = useAppStore((state) => structuredAgentSessionOwnerForTab(state, tab))
+  const owner = useAppStoreFields(workspaceOwnerKeys, (state) =>
+    structuredAgentSessionOwnerForTab(state, tab)
+  )
   const target = useMemo(() => structuredAgentSessionTargetForHost(owner), [owner])
   const viewTab = useMemo(
     () => ({ tabId: tab.id, worktreeId: tab.worktreeId, conversation: `${owner}:${tab.entityId}` }),
@@ -73,10 +80,10 @@ function RoomProjection({ tab }: { tab: Tab }): React.JSX.Element {
 
 /** The chat the backing workspace's front tab projects, or null when it is not a chat. */
 export function BotsPageChatProjection({ tab }: { tab: Tab }): React.JSX.Element | null {
-  if (tab.contentType === 'agent-session' && tab.agentSessionAgent) {
+  if (isStructuredTab(tab)) {
     return (
       <div data-bots-page-projection="" className="flex min-h-0 flex-1 flex-col">
-        <StructuredProjection tab={tab as StructuredTab} />
+        <StructuredProjection tab={tab} />
       </div>
     )
   }

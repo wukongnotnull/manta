@@ -23,6 +23,7 @@ export function SidebarBotsNavButton({
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- nav row: the sidebar nav cluster (Tasks/More/Mobile rows) styles through the shared sidebarNavigation primitive, whose visual contract the design-system Button's base styles would break. */}
         <button
           type="button"
           onClick={onOpen}

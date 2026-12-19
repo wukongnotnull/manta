@@ -35,16 +35,20 @@ const BOTS = [
   bot('release', 'Release manager', 'H1', 2)
 ]
 
+function seededFolderWorkspaces(bots: readonly Bot[]): ReturnType<typeof makeFolderWorkspace>[] {
+  return bots.map((owner) =>
+    makeFolderWorkspace({
+      id: owner.folderWorkspaceId,
+      projectGroupId: 'bots',
+      name: owner.name,
+      folderPath: `/home/me/.orca/bots/${owner.folder}`
+    })
+  )
+}
+
 function seededStore(bots: readonly Bot[]): Record<string, unknown> {
   return {
-    folderWorkspaces: bots.map((owner) =>
-      makeFolderWorkspace({
-        id: owner.folderWorkspaceId,
-        projectGroupId: 'bots',
-        name: owner.name,
-        folderPath: `/home/me/.orca/bots/${owner.folder}`
-      })
-    )
+    folderWorkspaces: seededFolderWorkspaces(bots)
   }
 }
 
@@ -100,7 +104,7 @@ export const activeProjectElsewhere = defineFixture({
     ...seededStore(BOTS),
     activeWorkspaceKey: folderWorkspaceKey('fw-unrelated'),
     folderWorkspaces: [
-      ...(seededStore(BOTS).folderWorkspaces as ReturnType<typeof makeFolderWorkspace>[]),
+      ...seededFolderWorkspaces(BOTS),
       makeFolderWorkspace({
         id: 'fw-unrelated',
         projectGroupId: 'p1',

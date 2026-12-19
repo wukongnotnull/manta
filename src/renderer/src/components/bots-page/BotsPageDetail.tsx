@@ -18,7 +18,7 @@ function displayName(display: BotsPageDisplay): string | null {
     case 'failed':
     case 'owned':
       return display.name
-    default:
+    case 'empty':
       return null
   }
 }
@@ -51,16 +51,17 @@ function DetailState({
     )
   }
   if (display.kind === 'owned') {
+    const windowKey = display.windowKey
     return (
       <InlineState
         title={t('bots.page.ownedElsewhere', 'This chat is open in another window.')}
         action={
-          display.windowKey ? (
+          windowKey ? (
             <Button
               size="sm"
               variant="outline"
               onClick={() => {
-                void focusWindowByKey(display.windowKey as string)
+                void focusWindowByKey(windowKey)
               }}
             >
               <MonitorDown className="size-3.5" />

@@ -124,12 +124,13 @@ describe('getHistoryEntryKey', () => {
 
 describe('rewindHistoryIndexPastView', () => {
   it('steps the index past bots-page entries as well as the sentinel when the page closes', () => {
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test double with only the fields the rewind reads.
     const state = {
       worktreeNavHistory: [
         'worktree-1',
-        { kind: 'bots-page', location: home } as WorktreeNavHistoryEntry,
-        { kind: 'bots-page', location: chat } as WorktreeNavHistoryEntry
-      ],
+        { kind: 'bots-page', location: home },
+        { kind: 'bots-page', location: chat }
+      ] satisfies WorktreeNavHistoryEntry[],
       worktreeNavHistoryIndex: 2,
       folderWorkspaces: [],
       worktreesByRepo: { 'repo-1': [makeWorktree({ id: 'worktree-1', repoId: 'repo-1' })] }
