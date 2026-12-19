@@ -56,7 +56,7 @@ export function NativeChatModelReasoningColumn({
   return (
     <NativeChatSessionOptionWriteGroup
       busy={writeBusy}
-      className="flex w-40 shrink-0 flex-col border-l border-border/70"
+      className="scrollbar-sleek flex min-h-0 w-40 shrink-0 flex-col overflow-y-auto border-l border-border/70"
     >
       {effort && effort.kind.type === 'select' ? (
         <>
@@ -68,7 +68,7 @@ export function NativeChatModelReasoningColumn({
               <span className="max-w-20 truncate text-2xs">{modelShortLabel}</span>
             ) : null}
           </div>
-          <div className="flex flex-col gap-0.5 p-1.5">
+          <div className="flex shrink-0 flex-col gap-0.5 p-1.5">
             {effort.kind.choices
               .filter((choice) => !choice.hidden || choice.value === effort.kind.currentValue)
               .map((choice) => {
@@ -114,7 +114,7 @@ export function NativeChatModelReasoningColumn({
       ) : null}
 
       {secondaryOptions.length > 0 ? (
-        <div className="mt-auto flex flex-col divide-y divide-border/60 border-t border-border/60">
+        <div className="mt-auto flex shrink-0 flex-col divide-y divide-border/60 border-t border-border/60">
           {secondaryOptions.map((descriptor) => {
             const rowDisabled = disabled || !descriptor.settable
             const label = nativeChatSessionOptionLabel(descriptor, say)

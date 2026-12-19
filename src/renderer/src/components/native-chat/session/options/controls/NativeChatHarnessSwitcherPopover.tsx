@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { structuredAgentLabel } from '@/lib/agent-session/launch/structured-agent-session-launch-label'
+import { addAppKeyListener, removeAppKeyListener } from '@/lib/keyboard/app-keyboard-router'
+import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
 import { useAgentPickerDraftScope } from '../../../../agent/agent-launch-picker-drafts'
 import { isTuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent-config'
 import {
@@ -108,6 +110,13 @@ function HarnessSwitcherBody({
     [chatEntries]
   )
 
+  // Pointer pane picks refocus the search so typing works at once; keyboard picks keep the rail focus.
+  const [autoFocusSearch, setAutoFocusSearch] = useState(false)
+  const selectPane = (next: NativeChatModelPickerPaneId, viaPointer: boolean): void => {
+    setAutoFocusSearch(viaPointer)
+    onSelectPane(next)
+  }
+
   const activeTuiAgent = isTuiAgent(harnessSwitch.activeAgent) ? harnessSwitch.activeAgent : null
   const currentPane: NativeChatModelPickerPaneId | null =
     pane ?? (isTuiAgent(harnessSwitch.selectedAgent) ? harnessSwitch.selectedAgent : activeTuiAgent)
@@ -186,15 +195,46 @@ function HarnessSwitcherBody({
     )
   }
 
+  // Cmd/Ctrl+1-9 picks a starred model while open; the digit-index tab bindings own the keys when closed.
+  const starShortcutRef = useRef({ starredModels, pickStarredModel })
+  useLayoutEffect(() => {
+    starShortcutRef.current = { starredModels, pickStarredModel }
+  })
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (
+        event.isComposing ||
+        event.shiftKey ||
+        event.altKey ||
+        !/^[1-9]$/.test(event.key) ||
+        (getRendererAppPlatform() === 'darwin'
+          ? !event.metaKey || event.ctrlKey
+          : !event.ctrlKey || event.metaKey)
+      ) {
+        return
+      }
+      const item = starShortcutRef.current.starredModels[Number(event.key) - 1]
+      if (!item) {
+        return
+      }
+      event.preventDefault()
+      // Why first: the app router runs ahead of React, so only its immediate stop shields the tab digit bindings.
+      event.stopImmediatePropagation()
+      starShortcutRef.current.pickStarredModel(item)
+    }
+    addAppKeyListener('keydown', onKeyDown, { first: true })
+    return () => removeAppKeyListener('keydown', onKeyDown)
+  }, [])
+
   return (
     <div className="flex min-h-0 flex-col" data-agent-launch-picker="true">
-      <div className="flex min-h-0 min-w-0">
+      <div className="flex h-[min(18rem,var(--radix-popover-content-available-height,18rem))] min-h-0 min-w-0">
         {chatEntries.length > 0 ? (
           <NativeChatAgentPickerRail
             entries={chatEntries}
             selectedPane={currentPane}
             hasFavorites={starredModels.length > 0}
-            onSelectPane={onSelectPane}
+            onSelectPane={selectPane}
             onManageAgents={() => {
               onClose()
               openAgentSettingsAction(harnessSwitch.target).onClick()
@@ -204,6 +244,7 @@ function HarnessSwitcherBody({
 
         {showingFavorites || showingLiveActive || !paneEntry ? (
           <NativeChatLiveAndStarredColumns
+            autoFocusSearch={autoFocusSearch}
             mode={showingFavorites ? 'favorites' : 'live'}
             installedAgents={installedAgents}
             harnessSwitch={harnessSwitch}
@@ -219,6 +260,7 @@ function HarnessSwitcherBody({
           />
         ) : (
           <NativeChatOtherAgentColumns
+            autoFocusSearch={autoFocusSearch}
             key={paneEntry.agent}
             entry={paneEntry}
             draftScope={draftScope}

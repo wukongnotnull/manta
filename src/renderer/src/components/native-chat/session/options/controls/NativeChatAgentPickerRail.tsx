@@ -18,7 +18,7 @@ export function NativeChatAgentPickerRail({
   entries: readonly AgentPickerEntry[]
   selectedPane: NativeChatModelPickerPaneId | null
   hasFavorites: boolean
-  onSelectPane: (pane: NativeChatModelPickerPaneId) => void
+  onSelectPane: (pane: NativeChatModelPickerPaneId, viaPointer: boolean) => void
   onManageAgents: () => void
 }): React.JSX.Element {
   const t = useTranslate()
@@ -67,7 +67,7 @@ export function NativeChatAgentPickerRail({
               aria-selected={favoritesSelected}
               aria-label={favoritesLabel}
               onMouseDown={(event) => event.preventDefault()}
-              onClick={() => onSelectPane('favorites')}
+              onClick={(event) => onSelectPane('favorites', event.detail > 0)}
               className={cn(
                 'flex size-8 shrink-0 items-center justify-center rounded-md outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
                 favoritesSelected
@@ -101,7 +101,7 @@ export function NativeChatAgentPickerRail({
                     aria-selected={selected}
                     aria-label={entry.label}
                     onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => onSelectPane(entry.agent)}
+                    onClick={(event) => onSelectPane(entry.agent, event.detail > 0)}
                     className={cn(
                       'flex size-8 shrink-0 items-center justify-center rounded-md outline-none transition-[color,background-color,opacity] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
                       selected

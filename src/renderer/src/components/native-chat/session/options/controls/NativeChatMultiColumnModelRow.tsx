@@ -12,10 +12,12 @@ export function NativeChatMultiColumnModelRow({
   detail,
   description,
   selected,
+  highlighted = false,
   disabled,
   starred,
   shortcutNumber,
   onSelect,
+  onHighlight,
   onToggleStar
 }: {
   agent: string
@@ -25,10 +27,13 @@ export function NativeChatMultiColumnModelRow({
   detail?: string
   description?: string
   selected: boolean
+  /** Keyboard cursor row; hover reports back so mouse and keys share one highlight. */
+  highlighted?: boolean
   disabled?: boolean
   starred: boolean
   shortcutNumber?: number | null
   onSelect: () => void
+  onHighlight?: () => void
   onToggleStar: () => void
 }): React.JSX.Element {
   const t = useTranslate()
@@ -37,9 +42,12 @@ export function NativeChatMultiColumnModelRow({
   return (
     <div
       data-current={selected || undefined}
+      data-model-row=""
+      data-highlighted={highlighted || undefined}
+      onMouseEnter={onHighlight}
       className={cn(
         'group/model-row flex h-8 w-full shrink-0 items-center gap-1 rounded-md px-2 text-xs transition-colors',
-        selected
+        selected || highlighted
           ? 'bg-accent text-accent-foreground'
           : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
         disabled && 'opacity-50'

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentLaunchInstallPrompt } from '../../../../agent/AgentLaunchInstallPrompt'
@@ -22,6 +22,7 @@ import { nativeChatHarnessSwitchPick } from './native-chat-harness-switch-pick'
 import { NativeChatMultiColumnModelRow } from './NativeChatMultiColumnModelRow'
 import { NativeChatModelReasoningColumn } from './NativeChatModelReasoningColumn'
 import { useStarredChatModels } from './native-chat-starred-models'
+import { useNativeChatModelListHighlight } from './use-native-chat-model-list-highlight'
 
 function pendingDraftForEntry(
   entry: AgentPickerEntry,
@@ -51,12 +52,15 @@ function pendingDraftForEntry(
 }
 
 export function NativeChatOtherAgentColumns({
+  autoFocusSearch = false,
   entry,
   draftScope,
   pendingSwitch,
   disabled,
   onCommit
 }: {
+  /** Focus the search input on mount, after a pointer pane pick. */
+  autoFocusSearch?: boolean
   entry: AgentPickerEntry
   draftScope: AgentPickerDraftOwner
   pendingSwitch: NativeChatComposerPickedSwitch | null | undefined
@@ -69,6 +73,14 @@ export function NativeChatOtherAgentColumns({
 }): React.JSX.Element | null {
   const t = useTranslate()
   const [query, setQuery] = useState('')
+  const focusSearchRef = useCallback(
+    (node: HTMLInputElement | null) => {
+      if (node && autoFocusSearch) {
+        node.focus({ preventScroll: true })
+      }
+    },
+    [autoFocusSearch]
+  )
   const seed = useMemo(() => pendingDraftForEntry(entry, pendingSwitch), [entry, pendingSwitch])
   const setup = useAgentPickerSetup({
     entry,
@@ -85,21 +97,6 @@ export function NativeChatOtherAgentColumns({
   )
   const { isStarred, getShortcutNumber, toggleStarred } = useStarredChatModels()
 
-  if (!setup.ready) {
-    return null
-  }
-
-  const installed = entry.surfaces.length > 0
-  const commitDraft = (next: AgentPickerDraft): void => {
-    const chatDraft: AgentPickerDraft = { ...next, surface: 'chat' }
-    setup.change(chatDraft)
-    if (!setup.accept(chatDraft, true)) {
-      return
-    }
-    const picked = nativeChatHarnessSwitchPick(entry, chatDraft)
-    void onCommit(entry.agent, picked.options, picked.modelLabel)
-  }
-
   const matcher = nativeChatModelSearchMatcher(query)
   const modelRows = agentLaunchSetupModelRows(
     state.models,
@@ -111,11 +108,53 @@ export function NativeChatOtherAgentColumns({
   const candidateRows = [...modelRows.rows, ...modelRows.legacyRows].filter((row) =>
     matcher ? matcher(nativeChatModelSearchText([row.id, row.label, row.description ?? ''])) : true
   )
+  const isAgentPicked = pendingSwitch?.agent === entry.agent
+
+  const commitDraft = (next: AgentPickerDraft): void => {
+    const chatDraft: AgentPickerDraft = { ...next, surface: 'chat' }
+    setup.change(chatDraft)
+    if (!setup.accept(chatDraft, true)) {
+      return
+    }
+    const picked = nativeChatHarnessSwitchPick(entry, chatDraft)
+    void onCommit(entry.agent, picked.options, picked.modelLabel)
+  }
+  const pickModel = (modelId: string): void => {
+    const current = setup.getDraft()
+    if (current) {
+      commitDraft(
+        applyAgentPickerEdit(entry, current, {
+          kind: 'choice',
+          patch: { model: modelId }
+        })
+      )
+    }
+  }
+
+  const highlight = useNativeChatModelListHighlight({
+    rowCount: candidateRows.length,
+    preferredIndex: candidateRows.findIndex(
+      (candidate) => isAgentPicked && candidate.id === state.currentModel
+    ),
+    query,
+    onPick: (index) => {
+      const candidate = candidateRows[index]
+      if (!candidate || disabled) {
+        return
+      }
+      pickModel(candidate.id)
+    }
+  })
+
+  if (!setup.ready) {
+    return null
+  }
+
+  const installed = entry.surfaces.length > 0
   const currentModelLabel =
     state.models.find((candidate) => candidate.id === state.currentModel)?.label ??
     state.currentModel ??
     null
-  const isAgentPicked = pendingSwitch?.agent === entry.agent
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1">
@@ -123,10 +162,12 @@ export function NativeChatOtherAgentColumns({
         <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border/70 px-3 focus-within:border-primary">
           <Search className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
           <input
+            ref={focusSearchRef}
             type="text"
             cmdk-input=""
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={highlight.onKeyDown}
             placeholder={t('components.native-chat.composer.searchModels', 'Search models…')}
             className="w-full bg-transparent text-xs text-foreground placeholder:text-muted-foreground outline-none"
           />
@@ -148,7 +189,7 @@ export function NativeChatOtherAgentColumns({
                     )}
               </div>
             ) : (
-              candidateRows.map((candidate) => {
+              candidateRows.map((candidate, index) => {
                 const selected = isAgentPicked && candidate.id === state.currentModel
                 return (
                   <NativeChatMultiColumnModelRow
@@ -158,20 +199,12 @@ export function NativeChatOtherAgentColumns({
                     detail={modelRows.details.get(candidate.id)}
                     description={candidate.description}
                     selected={selected}
+                    highlighted={index === highlight.highlightedIndex}
                     disabled={disabled}
                     starred={isStarred(entry.agent, candidate.id)}
                     shortcutNumber={getShortcutNumber(entry.agent, candidate.id)}
-                    onSelect={() => {
-                      const current = setup.getDraft()
-                      if (current) {
-                        commitDraft(
-                          applyAgentPickerEdit(entry, current, {
-                            kind: 'choice',
-                            patch: { model: candidate.id }
-                          })
-                        )
-                      }
-                    }}
+                    onSelect={() => pickModel(candidate.id)}
+                    onHighlight={() => highlight.highlightRow(index)}
                     onToggleStar={() =>
                       toggleStarred({
                         agent: entry.agent,

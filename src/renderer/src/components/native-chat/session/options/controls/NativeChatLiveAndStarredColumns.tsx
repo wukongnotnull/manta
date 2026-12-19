@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
@@ -24,8 +24,10 @@ import type { NativeChatHarnessSwitchControl } from '../structured/use-native-ch
 import { NativeChatMultiColumnModelRow } from './NativeChatMultiColumnModelRow'
 import { NativeChatModelReasoningColumn } from './NativeChatModelReasoningColumn'
 import { useStarredChatModels, type StarredChatModel } from './native-chat-starred-models'
+import { useNativeChatModelListHighlight } from './use-native-chat-model-list-highlight'
 
 export function NativeChatLiveAndStarredColumns({
+  autoFocusSearch = false,
   mode,
   installedAgents,
   harnessSwitch,
@@ -39,6 +41,8 @@ export function NativeChatLiveAndStarredColumns({
   effortWriteAllowed,
   onPickAgentModel
 }: {
+  /** Focus the search input on mount, after a pointer pane pick. */
+  autoFocusSearch?: boolean
   mode: 'favorites' | 'live'
   /** Starred models of agents this host lacks stay saved but aren't listed. */
   installedAgents: ReadonlySet<string>
@@ -55,6 +59,14 @@ export function NativeChatLiveAndStarredColumns({
 }): React.JSX.Element {
   const t = useTranslate()
   const [query, setQuery] = useState('')
+  const focusSearchRef = useCallback(
+    (node: HTMLInputElement | null) => {
+      if (node && autoFocusSearch) {
+        node.focus({ preventScroll: true })
+      }
+    },
+    [autoFocusSearch]
+  )
   const { starredModels, isStarred, getShortcutNumber, toggleStarred } = useStarredChatModels()
 
   const currentLiveModel =
@@ -98,16 +110,62 @@ export function NativeChatLiveAndStarredColumns({
   const liveModelShortLabel = nativeChatModelPillLabel(model, say)
   const writing = [model, ...options].some((row) => pendingIds.has(row.id))
 
+  const showingSelectList = mode === 'favorites' || (model.kind.type === 'select' && !model.action)
+  const pickRow = (index: number): void => {
+    if (mode === 'favorites') {
+      const item = visibleStarred[index]
+      if (!item || harnessSwitch.switching) {
+        return
+      }
+      onNotePick()
+      if (item.agent === harnessSwitch.activeAgent) {
+        onSetLiveOption(model, item.model)
+      } else {
+        onPickAgentModel(item)
+      }
+      return
+    }
+    const choice = visibleLiveChoices[index]
+    if (!choice || !model.settable || harnessSwitch.switching) {
+      return
+    }
+    onSetLiveOption(model, choice.value)
+  }
+  const preferredIndex =
+    mode === 'favorites'
+      ? visibleStarred.findIndex((item) =>
+          harnessSwitch.pendingSwitch !== null
+            ? harnessSwitch.pendingSwitch.agent === item.agent &&
+              harnessSwitch.pickedTargetSelection?.options?.model === item.model
+            : harnessSwitch.activeAgent === item.agent && currentLiveModel === item.model
+        )
+      : visibleLiveChoices.findIndex(
+          (choice) => !harnessSwitch.pendingSwitch && choice.value === currentLiveModel
+        )
+  const highlight = useNativeChatModelListHighlight({
+    rowCount:
+      mode === 'favorites'
+        ? visibleStarred.length
+        : showingSelectList
+          ? visibleLiveChoices.length
+          : 0,
+    preferredIndex,
+    query,
+    onPick: pickRow
+  })
+
   return (
     <div className="flex min-h-0 min-w-0 flex-1">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border/70 px-3 focus-within:border-primary">
           <Search className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
           <input
+            ref={focusSearchRef}
             type="text"
             cmdk-input=""
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={highlight.onKeyDown}
             placeholder={t('components.native-chat.composer.searchModels', 'Search models…')}
             className="w-full bg-transparent text-xs text-foreground placeholder:text-muted-foreground outline-none"
           />
@@ -131,7 +189,7 @@ export function NativeChatLiveAndStarredColumns({
                     )}
               </div>
             ) : (
-              visibleStarred.map((item) => {
+              visibleStarred.map((item, index) => {
                 const selected =
                   harnessSwitch.pendingSwitch !== null
                     ? harnessSwitch.pendingSwitch.agent === item.agent &&
@@ -146,6 +204,7 @@ export function NativeChatLiveAndStarredColumns({
                     label={label}
                     detail={structuredAgentLabel(item.agent)}
                     selected={selected}
+                    highlighted={index === highlight.highlightedIndex}
                     disabled={harnessSwitch.switching}
                     starred
                     shortcutNumber={getShortcutNumber(item.agent, item.model)}
@@ -157,6 +216,7 @@ export function NativeChatLiveAndStarredColumns({
                         onPickAgentModel(item)
                       }
                     }}
+                    onHighlight={() => highlight.highlightRow(index)}
                     onToggleStar={() => toggleStarred(item)}
                   />
                 )
@@ -176,7 +236,7 @@ export function NativeChatLiveAndStarredColumns({
                 {t('components.native-chat.composer.noModelsMatch', 'No models match your search.')}
               </div>
             ) : (
-              visibleLiveChoices.map((choice) => {
+              visibleLiveChoices.map((choice, index) => {
                 const label = nativeChatSessionChoiceLabel(choice, say)
                 const selected = !harnessSwitch.pendingSwitch && choice.value === currentLiveModel
                 return (
@@ -187,10 +247,12 @@ export function NativeChatLiveAndStarredColumns({
                     detail={duplicateDetails.get(choice.value)}
                     description={choice.description}
                     selected={selected}
+                    highlighted={index === highlight.highlightedIndex}
                     disabled={!model.settable || harnessSwitch.switching}
                     starred={isStarred(harnessSwitch.activeAgent, choice.value)}
                     shortcutNumber={getShortcutNumber(harnessSwitch.activeAgent, choice.value)}
                     onSelect={() => onSetLiveOption(model, choice.value)}
+                    onHighlight={() => highlight.highlightRow(index)}
                     onToggleStar={() =>
                       toggleStarred({
                         agent: harnessSwitch.activeAgent,
