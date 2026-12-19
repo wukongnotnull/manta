@@ -1,10 +1,13 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { RailPage, RailPageBody } from '@/components/rail-page/RailPage'
 import { useIsNarrowerThan } from '@/components/rail-page/use-is-narrower-than'
 import { cn } from '@/lib/class-names'
 import { SidebarBotsSectionContent } from '@/components/bots/SidebarBotsSectionContent'
 import { BotsRowOpenBehaviorProvider } from '@/components/bots/bots-row-open-behavior'
 import { BotCreationRevealProvider } from '@/components/bots/bot-creation-reveal'
+import { useAppStore } from '@/store'
+import { useAppStoreFields } from '@/store/use-app-store-keys'
+import { selectAppRailVisible } from '@/components/app-rail/app-rail-layout'
 import { useBotsPageController } from './use-bots-page-controller'
 import { useBotsPageEscape } from './use-bots-page-escape'
 import { BotsPageDetail } from './BotsPageDetail'
@@ -34,12 +37,16 @@ function BotsPageContent(): React.JSX.Element {
   const controller = useBotsPageController()
   const contentRef = useRef<HTMLDivElement>(null)
   const narrow = useIsNarrowerThan(contentRef, 720)
+  // The list lives in the outer sidebar in the traditional wide layout; the page carries it in
+  // rail mode, which has no outer sidebar, and in narrow mode's full-width two-level navigation.
+  const railVisible = useAppStoreFields(['settings', 'appRailIntroStage'], selectAppRailVisible)
+  const masterInPage = narrow || railVisible
   useBotsPageEscape({
     narrow,
     detailEntered: controller.detailEntered,
     leaveDetail: controller.leaveDetail
   })
-  const masterVisible = !narrow || !controller.detailEntered
+  const masterVisible = masterInPage && (!narrow || !controller.detailEntered)
   const detailVisible = !narrow || controller.detailEntered
 
   return (
@@ -64,6 +71,19 @@ function BotsPageContent(): React.JSX.Element {
 }
 
 export default function BotsPage(): React.JSX.Element {
+  // The traditional layout's list lives in the outer sidebar: a user who hid it must still reach
+  // the list. Forced open while the page is mounted, restored to the hidden preference on exit;
+  // the hide affordance is suppressed in-view (toggleSidebar). Rail mode lists in-page instead.
+  useEffect(() => {
+    const state = useAppStore.getState()
+    if (selectAppRailVisible(state) || state.sidebarOpen) {
+      return
+    }
+    state.setSidebarOpen(true)
+    return () => {
+      useAppStore.getState().setSidebarOpen(false)
+    }
+  }, [])
   return (
     <RailPage data-bots-page="">
       <BotsPageContent />

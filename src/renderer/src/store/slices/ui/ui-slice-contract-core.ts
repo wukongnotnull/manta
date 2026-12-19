@@ -21,6 +21,7 @@ import type {
   AutomationsPageVisitMode
 } from './automations-page-location'
 import type { BotsPageLocation, BotsPageVisitMode } from './bots-page-location'
+import type { BotsPageDetailState } from './bots-page-detail-state'
 
 /** Open an automation (runId null) or one of its runs once its host's list has loaded. */
 export type PendingAutomationRunNavigation = {
@@ -260,6 +261,12 @@ export type UISliceCore = {
   /** How the next recorded selection enters history; consumed by the next record. */
   botsPageNextVisitMode: BotsPageVisitMode
   setBotsPageNextVisitMode: (mode: BotsPageVisitMode) => void
+  /** The detail area's non-projection state; shared between the sidebar-hosted list and the page. */
+  botsPageDetail: BotsPageDetailState
+  setBotsPageDetail: (detail: BotsPageDetailState) => void
+  /** Narrow two-level navigation: a selection has taken the detail over the list. */
+  botsPageDetailEntered: boolean
+  setBotsPageDetailEntered: (entered: boolean) => void
   openMobilePage: () => void
   closeMobilePage: () => void
   openPluginsPage: () => void

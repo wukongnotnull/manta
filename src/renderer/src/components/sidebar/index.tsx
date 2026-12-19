@@ -58,6 +58,7 @@ import { useRailPageListFocusRelease } from '@/components/app-rail/rail-page-lis
 import { setWorkspaceListRegionPresent } from '@/components/app-rail/workspace-list-region-presence'
 import { SidebarModalHost } from './SidebarModalHost'
 import { appStoreActions } from '@/store/actions'
+import { SidebarBotsViewSwap } from './SidebarBotsViewSwap'
 
 const MainSidebarBotsSection = lazyWithPreload(() =>
   import('@/components/bots/SidebarBotsSectionGate').then((module) => ({
@@ -198,6 +199,7 @@ function Sidebar({
     workspaceBoardRenderedOpen || (showAgentDashboard && agentDashboardDrawerOpen)
 
   useWorkspaceRevealBodyRedirect(sidebarOpen && sidebarBody === 'agents')
+  const botsViewActive = useAppStoreKey('activeView') === 'bots'
   const projectsFirst = useAppStoreKey('sidebarProjectsFirst')
   const sidebarSectionDragSensors = useSidebarSectionDragSensors()
   // Bots is presented as a compact nav button in SidebarNav instead of an inline sidebar split.
@@ -366,7 +368,7 @@ function Sidebar({
                       {activityInbox && sidebarBody === 'agents' ? null : (
                         <SidebarNav projectScoped={false} />
                       )}
-                      {sections}
+                      {botsViewActive ? <SidebarBotsViewSwap /> : sections}
                     </>
                   )}
                 </SidebarContentViewport>

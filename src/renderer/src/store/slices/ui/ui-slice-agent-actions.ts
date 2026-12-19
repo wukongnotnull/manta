@@ -1,3 +1,4 @@
+import { selectAppRailVisible } from '@/components/app-rail/app-rail-layout'
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
 import { formatAgentTypeLabel } from '../../../../../shared/agent-status/presentation/agent-type-label'
 import { agentKindForAgentType } from '../../../lib/agent-status/aggregation/worktree-agent-status'
@@ -65,7 +66,12 @@ export function createUiAgentActions(
     ...createUiActivityActions(set, get),
     sidebarOpen: !isTabWindow(),
     sidebarWidth: 280,
-    toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen })),
+    toggleSidebar: () =>
+      set((s) =>
+        // The Bots view's traditional layout carries its list in this sidebar; hiding it in-view
+        // would orphan the page, so the toggle waits for the exit.
+        s.activeView === 'bots' && !selectAppRailVisible(s) ? s : { sidebarOpen: !s.sidebarOpen }
+      ),
     setSidebarOpen: (open) => set({ sidebarOpen: open }),
     setSidebarWidth: (width) => set({ sidebarWidth: width }),
     agentSendPopoverTargetMode: null,

@@ -7,7 +7,7 @@ import { activateAndRevealFolderWorkspaceWithOutcome } from '@/lib/workspace/act
 import { focusWindowByKey } from '@/lib/workspace/ownership/window-ownership-rpc'
 import { BotsPageChatProjection } from './BotsPageChatProjection'
 import { useBotsPageDisplay, type BotsPageDisplay } from './bots-page-display'
-import type { BotsPageDetailState } from './use-bots-page-controller'
+import type { BotsPageDetailState } from '@/store/slices/ui/bots-page-detail-state'
 
 function displayName(display: BotsPageDisplay): string | null {
   switch (display.kind) {

@@ -7,7 +7,7 @@ import { readBotGroups } from '@/lib/bot-group-catalog-snapshot'
 import { findBotByWorkspace, useBotGroupForWorkspace } from '@/components/bots/bot-workspace'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { selectActiveWorkspaceTab } from '@/store/slices/tabs/active-tab-selection'
-import type { BotsPageDetailState } from './use-bots-page-controller'
+import type { BotsPageDetailState } from '@/store/slices/ui/bots-page-detail-state'
 import type { BotsPageLocation } from '@/store/slices/ui/bots-page-location'
 
 export type BotsPageDisplay =

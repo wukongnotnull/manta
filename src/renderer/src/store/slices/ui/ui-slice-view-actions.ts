@@ -197,6 +197,10 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
     },
     botsPageNextVisitMode: 'push',
     setBotsPageNextVisitMode: (mode) => set({ botsPageNextVisitMode: mode }),
+    botsPageDetail: { kind: 'idle' },
+    setBotsPageDetail: (detail) => set({ botsPageDetail: detail }),
+    botsPageDetailEntered: false,
+    setBotsPageDetailEntered: (entered) => set({ botsPageDetailEntered: entered }),
     openMobilePage: () => {
       if (!isMainWindow()) {
         routeAppViewToMainWindow({ view: 'mobile' })

@@ -316,7 +316,7 @@ const SidebarNav = React.memo(function SidebarNav({
           {botsEnabled && showBotsButton && !appRailVisible ? (
             <SidebarBotsNavButton
               active={botsActive}
-              onOpen={openBotsPage}
+              onOpen={botsActive ? appStoreActions.closeBotsPage : openBotsPage}
               onHide={hideBotsButton}
             />
           ) : null}
