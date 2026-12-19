@@ -1,4 +1,5 @@
 import { defineFixture } from '../../../../../component-fixtures/component-fixture'
+import { getDefaultSettings } from '../../../../../../../shared/orca-profiles/constants'
 import type { AgentPickerEntry } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
 import type {
   SessionOptionDescriptor,
@@ -148,7 +149,7 @@ function SwitcherFrame({
 }
 
 export const open = defineFixture({
-  width: 460,
+  width: 560,
   render: () => (
     <SwitcherFrame
       harnessSwitch={{
@@ -163,8 +164,83 @@ export const open = defineFixture({
   )
 })
 
+export const longNames = defineFixture({
+  width: 560,
+  render: () => (
+    <SwitcherFrame
+      harnessSwitch={{
+        activeAgent: 'claude',
+        pendingSwitch: null,
+        selectedAgent: 'claude',
+        switching: false,
+        entries: [
+          sampleEntries[0]!,
+          makeEntry(
+            'codex',
+            'Codex',
+            [
+              { id: 'gpt-6.2-sol', name: 'GPT-6.2-Sol' },
+              { id: 'orchestrator-carbon', name: 'Orchestrator (Carbon)' },
+              { id: 'orchestrator-neon-extended', name: 'Orchestrator (Neon) extended' }
+            ],
+            'gpt-6.2-sol'
+          ),
+          ...sampleEntries.slice(2)
+        ],
+        switchTo: noopSwitch
+      }}
+    />
+  ),
+  interact: async () => {
+    const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 120))
+    const tabs = [...document.querySelectorAll<HTMLElement>('[role="tab"]')]
+    for (const tab of tabs) {
+      if (tab.getAttribute('aria-label') === 'Codex') {
+        tab.click()
+        await settle()
+      }
+    }
+  }
+})
+
+export const starred = defineFixture({
+  width: 560,
+  store: {
+    settings: {
+      ...getDefaultSettings('/home/fixture'),
+      starredChatModels: [
+        { agent: 'claude', model: 'claude-sonnet-4-6', label: 'Sonnet 4.6' },
+        { agent: 'codex', model: 'gpt-6.2-sol', label: 'GPT-6.2-Sol' },
+        { agent: 'antigravity', model: 'gemini-4-neon-medium', label: 'Gemini 4 Neon' }
+      ]
+    }
+  },
+  render: () => (
+    <SwitcherFrame
+      harnessSwitch={{
+        activeAgent: 'claude',
+        pendingSwitch: null,
+        selectedAgent: 'claude',
+        switching: false,
+        entries: sampleEntries,
+        switchTo: noopSwitch
+      }}
+    />
+  ),
+  interact: async () => {
+    const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 120))
+    const tabs = [...document.querySelectorAll<HTMLElement>('[role="tab"]')]
+    for (const tab of tabs) {
+      if (tab.getAttribute('aria-label') === 'Starred models') {
+        tab.click()
+        await settle()
+      }
+    }
+  }
+})
+
 export const pendingNextTurn = defineFixture({
-  width: 460,
+  width: 560,
   render: () => (
     <SwitcherFrame
       harnessSwitch={{

@@ -56,7 +56,7 @@ export function NativeChatModelReasoningColumn({
   return (
     <NativeChatSessionOptionWriteGroup
       busy={writeBusy}
-      className="flex min-w-36 shrink-0 flex-col border-l border-border/70"
+      className="flex w-40 shrink-0 flex-col border-l border-border/70"
     >
       {effort && effort.kind.type === 'select' ? (
         <>
