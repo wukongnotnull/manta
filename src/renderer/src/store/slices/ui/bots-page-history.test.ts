@@ -54,6 +54,25 @@ describe('appendBotsPageEntry', () => {
     expect(next.worktreeNavHistoryIndex).toBe(1)
   })
 
+  it('drops the sentinel instead of duplicating the previous entry when reselecting it', () => {
+    // Open page, select bot, leave, reopen: the sentinel sits over the same bot's entry.
+    const s = historyOf(['worktree-1', { kind: 'bots-page', location: home }, 'bots'])
+    const next = appendBotsPageEntry(s, home)
+    expect(next.worktreeNavHistory).toEqual(['worktree-1', { kind: 'bots-page', location: home }])
+    expect(next.worktreeNavHistoryIndex).toBe(1)
+  })
+
+  it('keeps the sentinel replacement when the previous entry is another location', () => {
+    const s = historyOf(['worktree-1', { kind: 'bots-page', location: chat }, 'bots'])
+    const next = appendBotsPageEntry(s, home)
+    expect(next.worktreeNavHistory).toEqual([
+      'worktree-1',
+      { kind: 'bots-page', location: chat },
+      { kind: 'bots-page', location: home }
+    ])
+    expect(next.worktreeNavHistoryIndex).toBe(2)
+  })
+
   it('appends a new selection over a previous bots-page entry', () => {
     const s = historyOf(['worktree-1', { kind: 'bots-page', location: home }])
     const next = appendBotsPageEntry(s, chat)

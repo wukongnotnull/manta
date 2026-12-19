@@ -38,6 +38,12 @@ export function appendBotsPageEntry(
 ): HistoryState {
   const entry: WorktreeNavHistoryEntry = { kind: 'bots-page', location }
   if (s.worktreeNavHistory[s.worktreeNavHistoryIndex] === 'bots') {
+    // Why: reopening the page over a selection it already shows must not duplicate that entry:
+    // the sentinel is the page again, so the earlier entry is this position.
+    if (isPreviousEntry(s, location)) {
+      const next = s.worktreeNavHistory.slice(0, s.worktreeNavHistoryIndex)
+      return { worktreeNavHistory: next, worktreeNavHistoryIndex: s.worktreeNavHistoryIndex - 1 }
+    }
     return replaceCurrentEntry(s, entry)
   }
   if (mode === 'return' && isPreviousEntry(s, location)) {
