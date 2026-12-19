@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 
 import { useShallow } from '@/store/shallow'
 import { AttachedWorktreeCards } from '@/components/sidebar/AttachedWorktreeCards'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
-import { openBotHomeTab } from '@/lib/bot-catalog'
 import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
 import { cn } from '@/lib/class-names'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
@@ -22,9 +21,9 @@ import {
 import type { Worktree } from '../../../../shared/worktree/types'
 import { BotChatStatusSlot, useBotChatLabel } from './BotChatOriginIcon'
 import { BotChatPaging, BotChatRowEnd, useBotChatPress } from './BotChatRowControls'
+import { useBotsRowOpenBehavior } from './bots-row-open-behavior'
 import type { BotChatTree } from './use-bot-chat-tree'
 import { BotChatContextMenu, BotChatMoreButton, botChatHasMenu } from './BotChatRowMenu'
-import { openBotSession } from './bot-session-open'
 import { botSidebarEntryKey } from './bot-sidebar-entry-keys'
 import {
   findFoldedRevealChatId,
@@ -335,6 +334,7 @@ function BotSidebarChat({
   const intlLocale = useIntlLocale()
   const t = useTranslate()
   const { chat, foldable, open, lines, paging, steps } = view
+  const rowOpenBehavior = useBotsRowOpenBehavior()
   const { toggle, highlight } = useBotChatPress(bot, chat.chatId)
   const title = chat.origin === 'home' ? t('bots.chats.home', 'Home Chat') : chat.title
   const label = useBotChatLabel(chat, title)
@@ -348,11 +348,7 @@ function BotSidebarChat({
     if (active) {
       highlight()
     }
-    if (chat.origin === 'home') {
-      void openBotHomeTab(bot)
-    } else {
-      openBotSession(bot, chat.chatId)
-    }
+    rowOpenBehavior.openBotChatRow(bot, chat.chatId, chat.origin)
   }
 
   return (

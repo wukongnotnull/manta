@@ -1,14 +1,13 @@
 import React, { useState } from 'react'
 import { callBotRpc } from '@/lib/bot-hosts'
 import { Trash2, Users } from 'lucide-react'
-import { toast } from 'sonner'
 import { ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu'
 import { createAgentStatusEpochSelector } from '@/lib/agent-status/evidence/agent-status-epoch-selector'
 import { useNow } from '@/lib/window-activity/use-now'
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
-import { openBotGroup } from '@/lib/bot-group-catalog'
+import { useBotsRowOpenBehavior } from './bots-row-open-behavior'
 import type { Bot } from '../../../../shared/bot-types'
 import type { BotGroup } from '../../../../shared/bots/bot-group'
 import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folder-workspace-types'
@@ -21,11 +20,10 @@ import { botGroupStatus } from '../../../../shared/bots/bot-group-status'
 import { botGroupRowLine } from '../../../../shared/bots/bot-sidebar-entries'
 import { BotSidebarRow, type BotSidebarRowSelection } from './BotSidebarRow'
 import { BotRowWindowMenuItems } from './BotRowContextMenu'
-import { botErrorMessage, botErrorText } from './bot-presentation'
+import { botErrorMessage } from './bot-presentation'
 import { botGroupFaces } from '../../../../shared/bots/bot-group-face-layout'
 import { BotGroupFaces } from './BotGroupFaces'
 import { WindowMarkerBadge } from '@/components/window-ownership/WindowMarkerBadge'
-import { focusWindowByKey } from '@/lib/workspace/ownership/window-ownership-client'
 import {
   getSidebarWorkspaceMarkerWindowKey,
   useWindowOwnershipIndex
@@ -63,6 +61,7 @@ export function BotGroupRow({
   onBeginRenameConsumed?: () => void
   selection?: BotSidebarRowSelection
 }): React.JSX.Element {
+  const rowOpenBehavior = useBotsRowOpenBehavior()
   const intlLocale = useIntlLocale()
   const t = useTranslate()
   const workspaceId = folderWorkspaceKey(home.id)
@@ -103,15 +102,7 @@ export function BotGroupRow({
       dragHandle={dragHandle}
       beginRename={beginRename}
       onBeginRenameConsumed={onBeginRenameConsumed}
-      onOpen={() => {
-        if (windowMarkerKey) {
-          void focusWindowByKey(windowMarkerKey).catch(() => {})
-          return
-        }
-        void openBotGroup(group)
-          .then(onOpen)
-          .catch((error: unknown) => toast.error(botErrorText(error)))
-      }}
+      onOpen={() => rowOpenBehavior.openBotGroupRow(group, windowMarkerKey, onOpen)}
       onRename={async (name) => {
         try {
           await callBotRpc(group, 'bots.groups.update', {

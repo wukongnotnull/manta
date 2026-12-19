@@ -22,7 +22,7 @@ import { clearRuntimeCompatibilityCache } from '../rpc/compatibility/runtime-com
 import type { Bot } from '../../../../shared/bot-types'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { publishBots, setBotHostListing, stampBotHost } from '@/lib/bot-catalog-snapshot'
-import { openBotFromSidebar } from '@/components/bots/BotRow'
+import { openBotFromSidebar } from '@/components/bots/bot-sidebar-open'
 import { withTeammateViewGlobalsRouted } from '@/lib/workspace/persistence/workspace-session-view-routing'
 import { endTeammateView } from './teammate-view-owner'
 

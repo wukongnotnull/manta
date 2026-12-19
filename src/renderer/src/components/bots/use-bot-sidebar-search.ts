@@ -1,8 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { toast } from 'sonner'
-import { openBotGroup } from '@/lib/bot-group-catalog'
-import { routeWorkspaceSelectionToOwner } from '@/lib/workspace/ownership/window-ownership-client'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
@@ -10,10 +7,9 @@ import {
   getLineageGroupKey
 } from '../../../../shared/sidebar-list/sections/group-keys'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
-import { openBotFromSidebar } from './BotRow'
+import { useBotsRowOpenBehavior } from './bots-row-open-behavior'
 import type { BotSearchEntry } from './BotSearchResultRow'
 import { pruneBotAutoUnfoldMemory } from './bot-auto-unfold-memory'
-import { botErrorMessage } from './bot-presentation'
 import { pruneBotSidebarChildren } from './bot-sidebar-child-presence'
 import { pruneBotSidebarPaging } from './bot-sidebar-paging'
 import { pruneBotSidebarOlderChats } from './use-bot-sidebar-older-chats'
@@ -68,6 +64,7 @@ export function useBotSidebarSearch({
   onOpenBot: () => void
   enabled?: boolean
 }): BotSidebarSearchState {
+  const rowOpenBehavior = useBotsRowOpenBehavior()
   const [open, setOpen] = useState(false)
   const [hasQuery, setHasQuery] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -172,48 +169,22 @@ export function useBotSidebarSearch({
   const select = useCallback(
     (entry: BotSearchEntry): void => {
       const session = endSession()
-      if (entry.kind === 'bot') {
-        if (
-          routeWorkspaceSelectionToOwner(
-            folderWorkspaceKey(entry.bot.folderWorkspaceId),
-            entry.bot.hostId
-          )
-        ) {
+      const opened = (): void => {
+        if (session === generation.current) {
+          onOpenBot()
           complete(entry.id)
-          return
         }
-        openBotFromSidebar(entry.bot, () => {
-          if (session === generation.current) {
-            onOpenBot()
-            complete(entry.id)
-          }
-        })
-        return
       }
-      if (
-        routeWorkspaceSelectionToOwner(
-          folderWorkspaceKey(entry.group.folderWorkspaceId),
-          entry.group.hostId
-        )
-      ) {
+      // Both behaviors route a cross-window-owned open away themselves; false means nothing opened here.
+      const started =
+        entry.kind === 'bot'
+          ? rowOpenBehavior.openBotRow(entry.bot, null, opened)
+          : rowOpenBehavior.openBotGroupRow(entry.group, null, opened)
+      if (!started) {
         complete(entry.id)
-        return
       }
-      void openBotGroup(entry.group).then(
-        () => {
-          if (session === generation.current) {
-            onOpenBot()
-            complete(entry.id)
-          }
-        },
-        (error: unknown) => {
-          if (session === generation.current) {
-            toast.error(botErrorMessage(error))
-          }
-        }
-      )
     },
-    [complete, endSession, onOpenBot]
+    [complete, endSession, onOpenBot, rowOpenBehavior]
   )
 
   const cancel = useCallback((): void => {

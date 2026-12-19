@@ -66,7 +66,7 @@ vi.mock('@/lib/agent-session/open/shared-bot-chat-open', async (importOriginal) 
 vi.mock('sonner', () => ({ toast: { error: mocks.error } }))
 vi.mock('./BotHoverNeedsYou', () => ({ revealBotHome: mocks.revealHome }))
 
-import { openBotFromSidebar } from './BotRow'
+import { openBotFromSidebar } from './bot-sidebar-open'
 import { setWindowOwnershipSnapshot } from '@/lib/workspace/ownership/window-ownership-client'
 
 const HOME_ID = 'bot-home-1'
