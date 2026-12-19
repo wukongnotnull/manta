@@ -50,3 +50,9 @@ Apply the [bots master-detail spec](../specs/2026-12-19-1226-bots-master-detail-
 - 投影若发现 `NativeChatView` structured 在 `groupId=undefined` 下有不可收口的 split/hand-off 硬依赖，停下报告并给出最小 props 收口方案。
 - 行组件 context 化若与 windowScoped/tabScoped 变体（bot windows）产生行为分叉，停下报告。
 - 任何需要改动 main-process 或持久化 schema 才能打通的发现，停下报告。
+
+## 实施偏差记录（验收时确认）
+
+- §2.11 header：左栏不重建自定义 band，保留 `SidebarBotsSectionContent` 内部 section header（搜索/新建/折叠全套）作为列表工具栏，右侧 detail header 承载 bot 名/状态/Open workspace。零重构风险，视觉节奏一致。
+- §2.7：`shownChatTab` 采用 terminal-shown 或 (bots 视图+workspace 活跃) 的折中语义，并将 `preserveActiveView` threading 进 `activateAiVaultStructuredSession` 的再激活回退（本地 bot 依赖该回退，不能跳过只能 preserve）——避免 automations 等视图死点击回归。
+- Escape 的页面内后退直接复用全局历史 replay（与标题栏 Back 同路径），return 模式保留给未来窄屏返回按钮等需要。

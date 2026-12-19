@@ -18,16 +18,6 @@ export type BotsPageDisplay =
   | { kind: 'non-chat'; bot: Bot | null; group: BotGroup | null }
   | { kind: 'chat'; tab: Tab; bot: Bot | null; group: BotGroup | null }
 
-const activeWorkspaceTabFields = [
-  'activeWorkspaceKey',
-  'activeWorktreeId',
-  'activeGroupIdByWorktree',
-  'groupsByWorktree',
-  'unifiedTabsByWorktree'
-] as const
-
-const workspaceKeyFields = ['activeWorkspaceKey', 'activeWorktreeId'] as const
-
 function projectable(tab: Tab | null): tab is Tab {
   return Boolean(
     tab &&
@@ -52,10 +42,19 @@ function nameOfLocation(location: BotsPageLocation): string | null {
 export function useBotsPageDisplay(detail: BotsPageDetailState): BotsPageDisplay {
   const bots = useBots()
   const workspaceKey = useAppStoreFields(
-    workspaceKeyFields,
+    ['activeWorkspaceKey', 'activeWorktreeId'],
     (s) => s.activeWorkspaceKey ?? s.activeWorktreeId
   )
-  const frontTab = useAppStoreFields(activeWorkspaceTabFields, selectActiveWorkspaceTab)
+  const frontTab = useAppStoreFields(
+    [
+      'activeWorkspaceKey',
+      'activeWorktreeId',
+      'activeGroupIdByWorktree',
+      'groupsByWorktree',
+      'unifiedTabsByWorktree'
+    ],
+    selectActiveWorkspaceTab
+  )
   const group = useBotGroupForWorkspace(workspaceKey)
   const bot = workspaceKey ? findBotByWorkspace(bots, workspaceKey) : null
 
