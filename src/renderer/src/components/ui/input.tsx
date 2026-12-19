@@ -30,7 +30,10 @@ const inputVariants = cva('', {
         'h-auto border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent',
       // Text edited in place, such as a name: one line of the surrounding type, no box, so nothing moves.
       inline:
-        'h-[1lh] rounded-none border-0 bg-transparent p-0 shadow-none focus-visible:ring-0 dark:bg-transparent'
+        'h-[1lh] rounded-none border-0 bg-transparent p-0 shadow-none focus-visible:ring-0 dark:bg-transparent',
+      // A bare compact search run inside a menu or popover; the caret alone carries focus.
+      menuSearch:
+        'h-9 rounded-none border-0 bg-transparent px-0 text-xs font-normal text-foreground shadow-none placeholder:font-normal placeholder:text-muted-foreground focus-visible:border-0 focus-visible:shadow-none focus-visible:ring-0 aria-invalid:border-0 aria-invalid:ring-0 md:text-xs dark:bg-transparent'
     },
     density: {
       default: '',

@@ -382,7 +382,7 @@ function TabBarCreateEntrySession({
           aria-invalid={error ? true : undefined}
           aria-errormessage={error ? 'tab-create-entry-error' : undefined}
           placeholder={getTabEntryOmniboxPlaceholder(t)}
-          className="h-9 rounded-none border-0 bg-transparent px-0 text-xs font-normal text-foreground shadow-none placeholder:font-normal placeholder:text-muted-foreground focus-visible:border-0 focus-visible:ring-0 aria-invalid:border-0 aria-invalid:ring-0 md:text-xs dark:bg-transparent"
+          surface="menuSearch"
         />
       </div>
       <TabBarCreateEntryResults

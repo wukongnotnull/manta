@@ -30,6 +30,7 @@ import { useSidebarProjectDrop } from './project-admission/drop/useSidebarProjec
 import { SidebarProjectDropOverlay } from './project-admission/drop/SidebarProjectDropOverlay'
 import { useWorkspaceBoardPanel } from './workspace-board/surface/useWorkspaceBoardPanel'
 import { useWorkspaceRevealBodyRedirect } from './worktree-list/navigation/use-workspace-reveal-body-redirect'
+import { useSidebarBotsShown } from './worktree-list/navigation/sidebar-keyboard-cycle-state'
 import { resolveLeftSidebarStyleVariables } from '@/app-shell/appearance/left-sidebar-appearance'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
@@ -200,8 +201,7 @@ function Sidebar({
   useWorkspaceRevealBodyRedirect(sidebarOpen && sidebarBody === 'agents')
   const projectsFirst = useAppStoreKey('sidebarProjectsFirst')
   const sidebarSectionDragSensors = useSidebarSectionDragSensors()
-  // Bots is presented as a compact nav button in SidebarNav instead of an inline sidebar split.
-  const botsShown = false
+  const botsShown = useSidebarBotsShown(setScoped)
   // Projects folds only when Bots is shown, so turning bots off always brings the list back.
   const projectsCollapsed = useAppStoreKey(
     'collapsedGroups',
