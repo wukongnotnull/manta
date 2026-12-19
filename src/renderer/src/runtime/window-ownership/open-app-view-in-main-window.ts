@@ -38,6 +38,9 @@ function applyMainWindowViewRequest(request: OpenInMainWindowRequest): void {
     case 'artifacts':
       store.openArtifactsPage()
       return
+    case 'bots':
+      store.openBotsPage()
+      return
     case 'mobile':
       store.openMobilePage()
       return
