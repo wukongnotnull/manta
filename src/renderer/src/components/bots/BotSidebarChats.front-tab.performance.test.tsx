@@ -22,9 +22,9 @@ vi.mock('@/store/slices/tabs/active-tab-selection', async (importOriginal) => {
   return {
     ...actual,
     // Each front-tab read counts once.
-    selectFrontTab: (...args: Parameters<typeof actual.selectFrontTab>) => {
+    selectActiveWorkspaceTab: (...args: Parameters<typeof actual.selectActiveWorkspaceTab>) => {
       frontReads += 1
-      return actual.selectFrontTab(...args)
+      return actual.selectActiveWorkspaceTab(...args)
     }
   }
 })
