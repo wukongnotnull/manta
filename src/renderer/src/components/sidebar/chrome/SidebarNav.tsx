@@ -162,8 +162,10 @@ const SidebarNav = React.memo(function SidebarNav({
         <Plus className="size-4 shrink-0" strokeWidth={2.25} />
         <span className="truncate">{t('sidebar.projectSessions.newSession', 'New session')}</span>
       </Button>
-      <button
+      <Button
         type="button"
+        variant="hit-zone"
+        size="inlineInherit"
         onClick={() => openModal('worktree-palette')}
         onPointerEnter={WorktreeJumpPalette.preload}
         onFocus={WorktreeJumpPalette.preload}
@@ -177,7 +179,7 @@ const SidebarNav = React.memo(function SidebarNav({
                 'Search sessions and projects…'
               )
         }
-        className={sidebarNavigation({ active: false })}
+        className={cn(sidebarNavigation({ active: false }), 'justify-start')}
       >
         <Search
           className={cn('size-4 shrink-0', SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
@@ -190,7 +192,7 @@ const SidebarNav = React.memo(function SidebarNav({
               })
             : t('auto.components.sidebar.SidebarNav.80611a8b10', 'Search')}
         </span>
-      </button>
+      </Button>
       {projectScoped ? null : (
         <>
           <SetupGuideSidebarEntry />
