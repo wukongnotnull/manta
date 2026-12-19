@@ -56,3 +56,9 @@ Apply the [bots master-detail spec](../specs/2026-12-19-1226-bots-master-detail-
 - §2.11 header：左栏不重建自定义 band，保留 `SidebarBotsSectionContent` 内部 section header（搜索/新建/折叠全套）作为列表工具栏，右侧 detail header 承载 bot 名/状态/Open workspace。零重构风险，视觉节奏一致。
 - §2.7：`shownChatTab` 采用 terminal-shown 或 (bots 视图+workspace 活跃) 的折中语义，并将 `preserveActiveView` threading 进 `activateAiVaultStructuredSession` 的再激活回退（本地 bot 依赖该回退，不能跳过只能 preserve）——避免 automations 等视图死点击回归。
 - Escape 的页面内后退直接复用全局历史 replay（与标题栏 Back 同路径），return 模式保留给未来窄屏返回按钮等需要。
+
+### 设计修正（PR 合并前，grilling 后确认）
+
+- **§2.11 master-in-page 废弃**：宽屏传统布局下 bot 列表移入外层 sidebar（半替换——nav 区保留，项目列表区整体换成完整 bots section）；页面变纯 detail。rail 模式无外层 sidebar，保留页内 master-detail；窄屏保留全宽两级。三形态分叉点 = 导航模式 × 容器宽度。spec 修订见 commit `0a4b5daa855`。
+- **detail 状态入 store**：sidebar 行（sidebar 子树）与页面 detail（主区子树）分居两树，controller 的页内状态无法共享——`botsPageDetailState` 提升到 ui slice，打开控制器抽为共享模块 `bots-page-open.ts`，行行为经 context 接入。
+- **视图生命周期强制**：进入 bots 视图强制 sidebar 展开（记忆原状态，退出恢复），激活期间抑制隐藏入口；退出路径 = 点 active Bots nav 行回 previousView + section 顶部 Back 按钮 + 既有 Escape/历史路径。
