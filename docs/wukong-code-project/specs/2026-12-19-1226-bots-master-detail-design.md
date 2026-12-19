@@ -346,3 +346,44 @@ detail header 的 Open workspace：对当前 backing workspace 执行标准 `act
 - 渲染验证：dev build + seeded data，CDP 后台截图走验收矩阵关键路径；
 - 行行为/投影接线不写 UI 单元测试（仓库规则：critical flow 属 golden journey，此处以 CDP 渲染验证代替）；
 - 运行 `pnpm tc:web` + touched-file `oxlint`/`oxfmt` + 相关 targeted tests；push 前一次 `pnpm check:changed`。
+
+---
+
+# 修订 1（2026-12-19，用户已确认）：Bot 列表移入侧边栏
+
+初版实现完成后，用户在真实渲染验收中提出方向修正并经三轮 grilling 确认：**页面内 master 列与外层 sidebar 并排构成"双重侧边栏"冗余,bot 列表应回归外层 sidebar**。本修订替代初版 §2.11 之前的布局假设，投影/历史/ownership/创建落点等核心语义全部不变。
+
+## R1. 三形态布局（替代初版桌面/窄屏两分）
+
+| 形态      | 条件                      | 布局                                                                                                                                                                                             |
+| --------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 传统宽屏  | 非 rail 且容器 ≥720px     | **外层 sidebar 半替换**:nav 区（新建会话/搜索/各 nav 行）原样保留，下方项目列表区域整个替换为完整 bot 列表（`SidebarBotsSectionContent` 全套能力）；主区纯 detail,52px band 单上下文。页面无左栏 |
+| Rail 宽屏 | rail 且容器 ≥720px        | 初版页面内 master-detail 布局保留，专供 rail(rail 无外层 sidebar 可承载列表）                                                                                                                    |
+| 窄屏      | 容器 <720px，任意导航模式 | 初版全宽两级导航（列表整页→详情整页→返回）原样保留；不为 sidebar 发明抽屉化行为                                                                                                                  |
+
+分叉点唯一：导航模式 × 容器宽度。
+
+## R2. sidebar 可见性强制
+
+- 进入 bots 视图时若 `sidebarOpen` 为 false：自动展开并记住原状态，退出视图时恢复。
+- 视图激活期间隐藏 sidebar 的入口（标题栏 toggle/快捷键）被抑制。
+- rail 模式无需强制（列表在页内）。
+
+## R3. 退出路径（补充初版 Escape/Back 契约）
+
+1. 再点一次 active 的 Bots nav 行 → 回 `previousViewBeforeBots`（仅 Bots 行实现，不动 Tasks/Automations 行）。
+2. bot 列表 section 顶部显式关闭/返回按钮。
+3. 既有：Escape 到底、Open workspace、标题栏 Back 退尽。
+
+## R4. 不变的语义（重申）
+
+- tab-backed 真实投影、ownership inline、页面内导航历史与 Escape 契约、创建落点、worker 行跳出、不自动唤醒、inline 状态族——全部不变，仅列表容器搬家。
+- sidebar 承载的列表行点击使用与页面相同的 view-preserving 打开行为（`BotsRowOpenBehavior` override 随列表容器迁移）。
+- 其他视图下 sidebar 不显示任何 bot 内容；入口只有 Bots nav 行。
+
+## R5. 验收增补
+
+- 三形态各自渲染验证：传统宽屏（sidebar 列表+纯 detail)、rail 宽屏（页内 master-detail)、窄屏（两级）。
+- sidebar 隐藏→进入 bots 视图自动展开→退出恢复。
+- 点 active Bots 行退出；section 关闭按钮退出。
+- group room 投影在 agent 可用环境复验（初版遗留项）。
