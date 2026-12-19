@@ -28,11 +28,13 @@ async function renameWorktree(worktree: Worktree, displayName: string): Promise<
 export const NativeChatWorktreeMenuRow = memo(function NativeChatWorktreeMenuRow({
   worktree,
   isCurrent,
+  isExternal = false,
   onSelect,
   onDelete
 }: {
   worktree: Worktree
   isCurrent: boolean
+  isExternal?: boolean
   onSelect: (worktree: Worktree) => void
   onDelete: (worktree: Worktree) => void
 }): React.JSX.Element {
@@ -156,6 +158,11 @@ export const NativeChatWorktreeMenuRow = memo(function NativeChatWorktreeMenuRow
               ({worktree.displayName})
             </span>
           ) : null}
+          {isExternal && !worktree.isMainWorktree ? (
+            <span className="shrink-0 rounded bg-muted px-1 py-0.5 text-3xs font-medium leading-none text-muted-foreground">
+              {t('components.native-chat.worktreeMenu.externalBadge', 'External')}
+            </span>
+          ) : null}
           {isDirty ? (
             <span
               className="size-1.5 shrink-0 rounded-full bg-status-warning-text"
@@ -171,7 +178,7 @@ export const NativeChatWorktreeMenuRow = memo(function NativeChatWorktreeMenuRow
         ) : null}
       </div>
       <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
-        {isCurrent ? (
+        {isCurrent || isExternal ? (
           <Button
             type="button"
             variant="ghost-muted"
@@ -200,20 +207,22 @@ export const NativeChatWorktreeMenuRow = memo(function NativeChatWorktreeMenuRow
             >
               <Pencil className="size-3" />
             </Button>
-            <Button
-              type="button"
-              variant="ghost-muted-destructive"
-              size="icon-xs"
-              className="size-5"
-              title={t('components.native-chat.worktreeMenu.delete', 'Delete worktree')}
-              aria-label={t('components.native-chat.worktreeMenu.delete', 'Delete worktree')}
-              onClick={(event) => {
-                event.stopPropagation()
-                onDelete(worktree)
-              }}
-            >
-              <Trash2 className="size-3" />
-            </Button>
+            {!isExternal ? (
+              <Button
+                type="button"
+                variant="ghost-muted-destructive"
+                size="icon-xs"
+                className="size-5"
+                title={t('components.native-chat.worktreeMenu.delete', 'Delete worktree')}
+                aria-label={t('components.native-chat.worktreeMenu.delete', 'Delete worktree')}
+                onClick={(event) => {
+                  event.stopPropagation()
+                  onDelete(worktree)
+                }}
+              >
+                <Trash2 className="size-3" />
+              </Button>
+            ) : null}
           </>
         ) : null}
       </div>

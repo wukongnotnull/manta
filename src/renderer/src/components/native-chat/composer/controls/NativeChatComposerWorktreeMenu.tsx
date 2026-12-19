@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Check, ChevronDown, FolderGit2, Plus, Search, Sparkles } from 'lucide-react'
+import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'
@@ -10,11 +11,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { runWorktreeDelete } from '@/components/sidebar/workspace-actions/deletion/delete-worktree-flow'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
-import {
-  parseExecutionHostId,
-  type ExecutionHostId
-} from '../../../../../../shared/execution-host/execution-host'
+import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import type { Worktree } from '../../../../../../shared/worktree/types'
+import {
+  buildNativeChatWorktreeMenuItems,
+  importExternalWorktreeForMenu,
+  type NativeChatWorktreeMenuItem
+} from './native-chat-worktree-menu-items'
 import {
   createWorktreeAndSwitchSession,
   switchChatSessionToWorktree,
@@ -29,21 +32,28 @@ import { NativeChatWorktreeMenuRow } from './NativeChatWorktreeMenuRow'
 
 const EMPTY_WORKTREES: readonly Worktree[] = []
 
-function matchesHost(worktree: Worktree, hostId?: ExecutionHostId): boolean {
-  if (!hostId) {
-    return true
+async function importExternalWorktreeOnce(args: {
+  inFlightRef: { current: string | null }
+  repoId: string
+  hostId?: ExecutionHostId
+  worktree: Worktree
+}): Promise<Worktree | 'skipped' | 'failed'> {
+  if (args.inFlightRef.current === args.worktree.id) {
+    return 'skipped'
   }
-  const parsed = parseExecutionHostId(hostId)
-  if (parsed?.kind === 'runtime') {
-    if (worktree.runtimeOwnerEnvironmentId) {
-      return worktree.runtimeOwnerEnvironmentId === parsed.environmentId
+  args.inFlightRef.current = args.worktree.id
+  try {
+    const imported = await importExternalWorktreeForMenu({
+      repoId: args.repoId,
+      hostId: args.hostId,
+      worktree: args.worktree
+    })
+    return imported.ok ? imported.worktree : 'failed'
+  } finally {
+    if (args.inFlightRef.current === args.worktree.id) {
+      args.inFlightRef.current = null
     }
-    return worktree.hostId === hostId
   }
-  if (worktree.runtimeOwnerEnvironmentId) {
-    return false
-  }
-  return worktree.hostId ? worktree.hostId === hostId : hostId === 'local'
 }
 
 export function NativeChatComposerWorktreeMenu({
@@ -81,30 +91,27 @@ export function NativeChatComposerWorktreeMenu({
   const [spawnInWorktree, setSpawnInWorktree] = useNativeChatWorktreeSpawn(draftScopeKey)
   const [carryContext, setCarryContext] = useNativeChatWorktreeCarryContext()
   const pendingDeletedActiveIdRef = useRef<string | null>(null)
+  const importingWorktreeIdRef = useRef<string | null>(null)
 
   const repoWorktrees = useAppStoreEntry('worktreesByRepo', repoId ?? null) ?? EMPTY_WORKTREES
+  const detectedWorktrees = useAppStoreEntry('detectedWorktreesByRepo', repoId ?? null)?.worktrees
 
-  const hostWorktrees = useMemo(() => {
-    const filtered = repoWorktrees.filter((wt) => matchesHost(wt, hostId) && !wt.removing)
-    return [...filtered].sort((left, right) => {
-      if (left.isMainWorktree !== right.isMainWorktree) {
-        return left.isMainWorktree ? -1 : 1
-      }
-      return left.displayName.localeCompare(right.displayName)
-    })
-  }, [hostId, repoWorktrees])
+  const hostWorktrees = useMemo(
+    () => buildNativeChatWorktreeMenuItems(repoWorktrees, detectedWorktrees, hostId),
+    [detectedWorktrees, hostId, repoWorktrees]
+  )
 
   useEffect(() => {
     const deletedId = pendingDeletedActiveIdRef.current
     if (!deletedId) {
       return
     }
-    const stillExists = hostWorktrees.some((wt) => wt.id === deletedId)
+    const stillExists = hostWorktrees.some((item) => item.worktree.id === deletedId)
     if (stillExists) {
       return
     }
     pendingDeletedActiveIdRef.current = null
-    const mainWorktree = hostWorktrees.find((wt) => wt.isMainWorktree)
+    const mainWorktree = hostWorktrees.find((item) => item.worktree.isMainWorktree)?.worktree
     if (mainWorktree && !bridge?.hasHistory && !isWorking) {
       switchChatSessionToWorktree({
         terminalTabId,
@@ -125,7 +132,7 @@ export function NativeChatComposerWorktreeMenu({
       return hostWorktrees
     }
     return hostWorktrees.filter(
-      (wt) =>
+      ({ worktree: wt }) =>
         wt.displayName.toLowerCase().includes(normalizedQuery) ||
         wt.branch.toLowerCase().includes(normalizedQuery) ||
         (wt.isMainWorktree &&
@@ -159,13 +166,32 @@ export function NativeChatComposerWorktreeMenu({
     }
   }
 
-  const handleSelectWorktree = (target: Worktree): void => {
+  const handleSelectWorktree = async (item: NativeChatWorktreeMenuItem): Promise<void> => {
     setOpen(false)
+    let targetWorktree = item.worktree
+    if (item.needsImport) {
+      const imported = await importExternalWorktreeOnce({
+        inFlightRef: importingWorktreeIdRef,
+        repoId,
+        hostId,
+        worktree: targetWorktree
+      })
+      if (imported === 'skipped') {
+        return
+      }
+      if (imported === 'failed') {
+        toast.error(
+          t('components.native-chat.worktreeMenu.importFailed', 'Could not open external worktree')
+        )
+        return
+      }
+      targetWorktree = imported
+    }
     switchChatSessionToWorktree({
       terminalTabId,
       draftScopeKey,
       sourceWorktreeId: worktreeId,
-      targetWorktree: target,
+      targetWorktree,
       executionHostId: hostId,
       isWorking,
       carryContext,
@@ -325,10 +351,11 @@ export function NativeChatComposerWorktreeMenu({
           ) : (
             visibleWorktrees.map((item) => (
               <NativeChatWorktreeMenuRow
-                key={item.id}
-                worktree={item}
-                isCurrent={!spawnInWorktree && item.id === worktreeId}
-                onSelect={handleSelectWorktree}
+                key={item.worktree.id}
+                worktree={item.worktree}
+                isCurrent={!spawnInWorktree && item.worktree.id === worktreeId}
+                isExternal={item.isExternal}
+                onSelect={() => void handleSelectWorktree(item)}
                 onDelete={handleDeleteWorktree}
               />
             ))
