@@ -7,6 +7,7 @@ import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { BotsPageLocation } from '@/store/slices/ui/bots-page-location'
 import type { BotsRowOpenBehavior } from '@/components/bots/bots-row-open-behavior'
+import type { BotCreationReveal } from '@/components/bots/bot-creation-reveal'
 import {
   openBotsPageBotChat,
   openBotsPageBotHome,
@@ -36,6 +37,7 @@ function locationOfBot(bot: Bot): BotsPageLocation {
 export function useBotsPageController(): {
   detail: BotsPageDetailState
   behavior: BotsRowOpenBehavior
+  creationReveal: BotCreationReveal
   detailEntered: boolean
   leaveDetail: () => void
   retry: () => void
@@ -51,26 +53,26 @@ export function useBotsPageController(): {
       location: BotsPageLocation,
       open: () => Promise<BotsPageOpenResult>,
       options: { record: boolean; onSettled?: () => void }
-    ): void => {
+    ): Promise<BotsPageOpenResult> => {
       generation.current += 1
       const mine = generation.current
       setDetailEntered(true)
       setState({ kind: 'opening', location })
-      void open().then((result) => {
-        if (mine !== generation.current) {
-          return
-        }
-        if (result.outcome === 'opened') {
-          setState({ kind: 'selected', location })
-          if (options.record) {
-            useAppStore.getState().recordBotsPageVisit(location)
+      return open().then((result) => {
+        if (mine === generation.current) {
+          if (result.outcome === 'opened') {
+            setState({ kind: 'selected', location })
+            if (options.record) {
+              useAppStore.getState().recordBotsPageVisit(location)
+            }
+          } else if (result.outcome === 'owned') {
+            setState({ kind: 'owned', location, windowKey: result.windowKey, scope: result.scope })
+          } else {
+            setState({ kind: 'failed', location })
           }
-        } else if (result.outcome === 'owned') {
-          setState({ kind: 'owned', location, windowKey: result.windowKey, scope: result.scope })
-        } else {
-          setState({ kind: 'failed', location })
+          options.onSettled?.()
         }
-        options.onSettled?.()
+        return result
       })
     },
     []
@@ -137,9 +139,27 @@ export function useBotsPageController(): {
     )
   }, [state, openLocation])
 
+  // A creation inside the page lands like its row click: same in-page open, same history entry.
+  const creationReveal = useMemo<BotCreationReveal>(
+    () => ({
+      bot: (bot) =>
+        openLocation(locationOfBot(bot), () => openBotsPageBotHome(bot), { record: true }).then(
+          (result) => result.outcome === 'opened'
+        ),
+      group: (group) =>
+        openLocation(
+          { kind: 'group-room', hostId: group.hostId, groupId: group.id, roomId: group.id },
+          () => openBotsPageGroupRoom(group),
+          { record: true }
+        ).then(() => undefined)
+    }),
+    [openLocation]
+  )
+
   return {
     detail: state,
     behavior,
+    creationReveal,
     detailEntered,
     leaveDetail: () => setDetailEntered(false),
     retry

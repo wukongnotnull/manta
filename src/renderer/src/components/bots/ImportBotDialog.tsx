@@ -32,6 +32,7 @@ import { useBotNameError } from './use-bot-name-error'
 import { BotNameSuggestion, takeSuggestionOnTab } from './BotNameSuggestion'
 import { BotRunsOnPicker } from './BotRunsOnPicker'
 import { openCreatedBot } from './bot-create-open'
+import { useBotCreationReveal } from './bot-creation-reveal'
 import { useBotImportSources } from './bot-import-sources'
 import {
   exportImportPaths,
@@ -63,6 +64,10 @@ export function ImportBotDialog({
   onCreated?: (bot: Bot) => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const creationReveal = useBotCreationReveal()
+  const creationRevealBot = creationReveal.bot
+  const creationRevealFor = (created: Bot): (() => Promise<boolean>) | undefined =>
+    creationRevealBot ? () => creationRevealBot(created) : undefined
   const hostChoice = useBotCreateHost(open)
   const { hostId, blocked } = hostChoice.host
   const read = useBotImportSources(open, hostId)
@@ -207,7 +212,7 @@ export function ImportBotDialog({
           importFrom
         }).then(picture.saveUpload)
       )
-      const opened = await openCreatedBot(bot)
+      const opened = await openCreatedBot(bot, creationRevealFor(bot))
       close()
       if (opened) {
         onCreated?.(bot)

@@ -1,5 +1,4 @@
 import { botErrorText } from './bot-presentation'
-import { translate } from '@/i18n/i18n'
 import { botRefKey } from '@/lib/bot-hosts'
 import { callBotGroupRpc } from '@/lib/bot-group-rpc'
 import { useTranslate } from '@/i18n/use-translate'
@@ -23,8 +22,11 @@ import { Label } from '@/components/ui/label'
 import { useBots } from '@/lib/bot-catalog'
 import { refreshBotGroups } from '@/lib/bot-group-list'
 import { openCreatedBotGroup } from './bot-create-open'
+import { suggestGroupName } from './bot-group-name-suggestion'
+import { missingText } from './bot-group-members-dialog-copy'
+export { suggestGroupName }
+import { useBotCreationReveal } from './bot-creation-reveal'
 import type { BotGroup } from '../../../../shared/bots/bot-group'
-import { sliceAtCodeUnitLimit } from '../../../../shared/text/surrogate-safe-text-slice'
 import type { Bot } from '../../../../shared/bot-types'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { BotGroupMemberHostGroup, BotGroupMemberRow } from './BotGroupMemberRow'
@@ -42,7 +44,6 @@ import {
 import {
   BOT_GROUP_NAME_MAX_LENGTH,
   botGroupMissing,
-  botGroupNameSuggestion,
   botGroupPickOrder,
   botGroupUnchanged
 } from '../../../../shared/bots/bot-group-pick'
@@ -62,6 +63,7 @@ export function BotGroupMembersDialog({
   onClose: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const creationRevealGroup = useBotCreationReveal().group
   const allListedBots = useBots()
   const listedBots = availableBots ?? allListedBots
   // A room on this computer can also hold bots on paired computers; a paired server's room holds
@@ -192,7 +194,10 @@ export function BotGroupMembersDialog({
       await refreshBotGroups()
       onClose()
       if (!group) {
-        openCreatedBotGroup(saved)
+        openCreatedBotGroup(
+          saved,
+          creationRevealGroup ? () => creationRevealGroup(saved) : undefined
+        )
       }
     } catch (error) {
       setError(botErrorText(error))
@@ -390,29 +395,4 @@ export function BotGroupMembersDialog({
       <DialogContent {...groupDialogLayout(Boolean(group))}>{body}</DialogContent>
     </Dialog>
   )
-}
-
-/** The shared suggestion, in this client's words. */
-export function suggestGroupName(names: readonly string[]): string | null {
-  const suggestion = botGroupNameSuggestion(names)
-  if (!suggestion) {
-    return null
-  }
-  const text =
-    suggestion.key === 'suggestTwo'
-      ? translate('bots.groups.suggestTwo', '{{a}} & {{b}}', suggestion.values)
-      : suggestion.key === 'suggestThree'
-        ? translate('bots.groups.suggestThree', '{{a}}, {{b}} & {{c}}', suggestion.values)
-        : translate('bots.groups.suggestMore', '{{a}}, {{b}} & {{count}} more', suggestion.values)
-  return sliceAtCodeUnitLimit(text, BOT_GROUP_NAME_MAX_LENGTH)
-}
-
-function missingText(missing: ReturnType<typeof botGroupMissing>): string | null {
-  return missing === 'pickTwo'
-    ? translate('bots.groups.pickTwo', 'Pick 2 or more bots')
-    : missing === 'pickOne'
-      ? translate('bots.groups.pickOne', 'Pick a bot')
-      : missing === 'nameIt'
-        ? translate('bots.groups.nameIt', 'Name the group')
-        : null
 }

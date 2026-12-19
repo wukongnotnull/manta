@@ -4,6 +4,7 @@ import { useIsNarrowerThan } from '@/components/rail-page/use-is-narrower-than'
 import { cn } from '@/lib/class-names'
 import { SidebarBotsSectionContent } from '@/components/bots/SidebarBotsSectionContent'
 import { BotsRowOpenBehaviorProvider } from '@/components/bots/bots-row-open-behavior'
+import { BotCreationRevealProvider } from '@/components/bots/bot-creation-reveal'
 import { useBotsPageController } from './use-bots-page-controller'
 import { BotsPageDetail } from './BotsPageDetail'
 
@@ -39,15 +40,17 @@ function BotsPageContent(): React.JSX.Element {
     <RailPageBody className="flex-row">
       <div ref={contentRef} className="flex min-h-0 min-w-0 flex-1 flex-row">
         <BotsRowOpenBehaviorProvider value={controller.behavior}>
-          {masterVisible ? <BotsPageMaster narrow={narrow} /> : null}
-          {detailVisible ? (
-            <BotsPageDetail
-              detail={controller.detail}
-              narrow={narrow}
-              onBack={controller.leaveDetail}
-              onRetry={controller.retry}
-            />
-          ) : null}
+          <BotCreationRevealProvider value={controller.creationReveal}>
+            {masterVisible ? <BotsPageMaster narrow={narrow} /> : null}
+            {detailVisible ? (
+              <BotsPageDetail
+                detail={controller.detail}
+                narrow={narrow}
+                onBack={controller.leaveDetail}
+                onRetry={controller.retry}
+              />
+            ) : null}
+          </BotCreationRevealProvider>
         </BotsRowOpenBehaviorProvider>
       </div>
     </RailPageBody>
