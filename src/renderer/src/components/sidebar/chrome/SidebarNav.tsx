@@ -179,18 +179,20 @@ const SidebarNav = React.memo(function SidebarNav({
                 'Search sessions and projects…'
               )
         }
-        className={cn(sidebarNavigation({ active: false }), 'justify-start')}
+        className="w-full"
       >
-        <Search
-          className={cn('size-4 shrink-0', SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
-          strokeWidth={1.75}
-        />
-        <span className="flex-1 truncate">
-          {projectName
-            ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
-                project: projectName
-              })
-            : t('auto.components.sidebar.SidebarNav.80611a8b10', 'Search')}
+        <span className={sidebarNavigation({ active: false })}>
+          <Search
+            className={cn('size-4 shrink-0', SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
+            strokeWidth={1.75}
+          />
+          <span className="flex-1 truncate">
+            {projectName
+              ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
+                  project: projectName
+                })
+              : t('auto.components.sidebar.SidebarNav.80611a8b10', 'Search')}
+          </span>
         </span>
       </Button>
       {projectScoped ? null : (
