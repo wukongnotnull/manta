@@ -1,6 +1,6 @@
 # Bots master-detail 页面设计
 
-Status: Draft（待用户明确批准）
+Status: Confirmed
 
 对应需求：`docs/wukong-code-project/prd.md`（已批准），GitHub issue [#12](https://github.com/wukongnotnull/manta/issues/12)。
 
