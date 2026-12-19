@@ -50,14 +50,13 @@ export async function openBotChat(bot: BotRef, rpc?: BotHomeOpenOptions['rpc']):
 }
 
 /** False when the home is not in the catalog (or not reachable) yet. */
-export const openBotHome = (bot: Bot, options?: { preserveActiveView?: boolean }): boolean =>
+export const openBotHome = (bot: Bot): boolean =>
   activateAndRevealFolderWorkspace(bot.folderWorkspaceId, {
     executionHostId: bot.hostId,
     // Bots are not rows of the workspace list, so there is nothing there to reveal.
     revealInSidebar: false,
     // Its surface is this account's Home chat, which BotHomeChat opens on the page: never a seeded terminal.
     providesInitialSurface: true,
-    ...(options?.preserveActiveView ? { preserveActiveView: true } : {}),
     ...(isFromOwnerRouting() ? { fromOwnerRouting: true } : {})
   }) !== false
 
@@ -109,8 +108,7 @@ export async function openBotWorkspace(
   }
   const hadPending = readSharedBotPendingOpen() !== null
   const opened =
-    Boolean(useAppStore.getState().getKnownWorktreeById(worktreeId, bot.hostId)) &&
-    openBotHome(bot, options)
+    Boolean(useAppStore.getState().getKnownWorktreeById(worktreeId, bot.hostId)) && openBotHome(bot)
   const activeTab = opened
     ? selectLocalActiveTabForWorktree(useAppStore.getState(), worktreeId, bot.hostId)
     : null
@@ -176,7 +174,7 @@ export async function openBotHomeTab(bot: Bot, options?: BotHomeOpenOptions): Pr
     callerCurrentActive ? options?.current?.() !== false : readSharedBotPendingOpen() === null
   const openHomeNow = (): boolean => {
     const before = callerCurrent()
-    const opened = intent.navigate(() => openBotHome(bot, options))
+    const opened = intent.navigate(() => openBotHome(bot))
     // Opening a pending shared agent's real Home ends its remembered-click state via
     // onWorkspaceActivation; that hand-off itself is not a superseding navigation.
     if (opened && before && !callerCurrent()) {

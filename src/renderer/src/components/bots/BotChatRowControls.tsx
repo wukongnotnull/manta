@@ -5,7 +5,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'
 import type { Bot } from '../../../../shared/bot-types'
-import { selectActiveWorkspaceTab } from '@/store/slices/tabs/active-tab-selection'
+import { selectFrontTab } from '@/store/slices/tabs/active-tab-selection'
 import { flashChatPaneRim } from '@/components/terminal-pane/input/focus/focused-pane-rim-flash'
 import { appStoreActions } from '@/store/actions'
 
@@ -22,7 +22,7 @@ export function useBotChatPress(
   return {
     toggle: (open) => setBotChatFold(bot.hostId, bot.id, chatId, open ? 'folded' : 'open'),
     highlight: () => {
-      const tab = selectActiveWorkspaceTab(useAppStore.getState())
+      const tab = selectFrontTab(useAppStore.getState())
       if (tab?.contentType === 'agent-session' && tab.entityId === chatId) {
         flashChatPaneRim(tab.id)
       }

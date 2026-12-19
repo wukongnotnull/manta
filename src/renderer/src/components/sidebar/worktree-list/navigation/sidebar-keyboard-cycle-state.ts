@@ -38,6 +38,12 @@ export function selectSidebarBotsShown(
   )
 }
 
+export function useSidebarBotsShown(setScoped: boolean): boolean {
+  return useAppStoreFields(['sidebarBody', 'settings', 'orcaProfileAuthStatus'], (s) =>
+    !setScoped ? selectSidebarBotsShown(s) : false
+  )
+}
+
 /** Project and workspace windows have a foldable Projects header even without Bots. */
 export function selectSidebarProjectsShown(
   state: Parameters<typeof selectSidebarBotsShown>[0] & Pick<AppState, 'collapsedGroups'>

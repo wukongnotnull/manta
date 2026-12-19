@@ -73,3 +73,16 @@ Apply the [bots master-detail spec](../specs/2026-12-19-1226-bots-master-detail-
 
 - **detail band 的 Open workspace 出口移除**：页面自足，不再需要跳转 workspace。
 - **右侧栏在 bots 视图解禁**(`RIGHT_SIDEBAR_SUPPRESSED_VIEWS` 移除 bots):workspace 级右侧面板（主页/连接器/聊天/文件 + bot 事项/自动化面板）直接在页面内可用，跟随投影的 bot workspace——取代 Open workspace 出口的价值。
+
+### 解散（第四轮，最终决策）
+
+用户活体评审 detail band 与 workspace tab strip 的关系后确认：detail 区的终点就是真实 workspace 表面，bots 视图与"terminal 视图激活 bot workspace"在视觉上已无区别——视图解散，回归 terminal。
+
+- **实现 = 大型 revert-to-merge-base(`baa6fc16e4`)+ 少量有意偏差**。23 个 feature-only 文件删除（bots-page 组件树、detail/历史/location store 机制、行打开行为 context、共享打开控制器、creation reveal、group 名称建议等）,55 个文件回退 merge-base 版本。
+- **有意偏差**(branch vs merge-base 的全部差异）:
+  1. `index.tsx`:`botsShown` 恢复 selector 接线（merge-base 硬编码 `false`，因上游当时用 nav 按钮+弹窗呈现 bots)——常驻 section 在项目列表之上是用户确认的最终形态；
+  2. `SidebarNav.tsx`：剥除 merge-base 版弹窗接线（SidebarBotsNavButton 用法/botsDialogOpen/SidebarBotsDialog 渲染/More 菜单 bots 入口/Bot icon/shouldShowBotsButton 导出）——不恢复弹窗，入口只有行点击；
+  3. `SidebarMoreNavButton.tsx`:bots 条目剥除（同 2);
+  4. `SidebarBotsNavButton.tsx` 删除：回退连带恢复后为无引用死代码。
+- **终态语义**：点 sidebar bots 行 = 默认 sidebar 行为（terminal 视图激活对应 workspace)，用户得到完整真实 workspace 表面（tab strip/文件编辑/终端/右侧栏面板）——第四轮用户指令的全部价值由 merge-base 既有架构免费承载，本 feature 的机器一行不留。
+- **教训**:master-detail 投影路线在"聊天之外的 tab 类型"（文件/终端）面前必然撞墙；与其逐类补齐投影，不如直接使用真实表面。三轮迭代的真实产品需求其实是"bots 列表的可达性"，而非"bots 的独立页面"。

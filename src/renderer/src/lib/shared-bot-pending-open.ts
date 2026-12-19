@@ -23,8 +23,6 @@ export type BotHomeOpenOptions = {
   draft?: string
   current?: () => boolean
   rpc?: Parameters<typeof callRuntimeRpc>[3]
-  /** Open underneath the current top-level view (the Bots page) instead of forcing the terminal view. */
-  preserveActiveView?: boolean
 }
 
 export type SharedBotPendingOpen = { hostId: ExecutionHostId; botId: string }

@@ -1,6 +1,6 @@
 # Bots master-detail 页面设计
 
-Status: Confirmed
+Status: Dissolved before merge（第四轮评审后视图解散，见文末）
 
 对应需求：`docs/wukong-code-project/prd.md`（已批准），GitHub issue [#12](https://github.com/wukongnotnull/manta/issues/12)。
 
@@ -387,3 +387,15 @@ detail header 的 Open workspace：对当前 backing workspace 执行标准 `act
 - sidebar 隐藏→进入 bots 视图自动展开→退出恢复。
 - 点 active Bots 行退出；section 关闭按钮退出。
 - group room 投影在 agent 可用环境复验（初版遗留项）。
+
+---
+
+## 解散修订（最终状态，取代全文设计)
+
+第四轮活体评审后用户确认：detail 区的诚实终点是真实 workspace 表面本身，bots 独立视图解散。本 spec 描述的 master-detail 页面**未合并、已全部拆除**(revert-to-merge-base + 少量偏差，详见 plan 解散记录）。
+
+**最终落地的形态**(branch vs merge-base 的全部差异）:
+
+- sidebar 常驻 bots section 在项目列表之上（merge-base 架构，仅恢复 `botsShown` selector 接线——上游当时硬编码 `false` 是因为用 nav 按钮+弹窗呈现）;
+- 无 Bots nav 行、无弹窗、无独立视图；点行 = 默认 sidebar 行为，terminal 视图激活 bot workspace,tab strip/文件/终端/右侧栏全部为真实生产实现；
+- rail 模式 bots 不可达性回归 merge-base 原状（留待未来 rail 自身演进处理）。

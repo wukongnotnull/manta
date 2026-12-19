@@ -3,7 +3,7 @@ import type { WorktreeNavHistoryViewEntry } from '@/store/slices/ui/workspace-na
 
 // Replay via setActiveView: open*Page would mutate previousViewBefore* or duplicate history (navigateToIndex).
 export function applyWorktreeNavViewEntry(entry: WorktreeNavHistoryViewEntry): void {
-  if (entry === 'automations' || entry === 'artifacts' || entry === 'skills' || entry === 'bots') {
+  if (entry === 'automations' || entry === 'artifacts' || entry === 'skills') {
     if (entry === 'automations') {
       // Why: Back/Forward is a user navigation; the page focuses its title once it settles.
       useAppStore.setState({ automationsPageFocusTitleOnOpen: true })
@@ -18,11 +18,6 @@ export function applyWorktreeNavViewEntry(entry: WorktreeNavHistoryViewEntry): v
       automationsPageLocationRequest: entry.location,
       automationsPageFocusTitleOnOpen: true
     })
-    return
-  }
-  if (typeof entry === 'object' && entry.kind === 'bots-page') {
-    // Why: the page owns its selection; it applies this request with a view-preserving open and clears it.
-    useAppStore.setState({ activeView: 'bots', botsPageLocationRequest: entry.location })
     return
   }
   if (entry === 'tasks') {

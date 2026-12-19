@@ -11,7 +11,7 @@ import {
 } from '@/components/sidebar/worktree-list/navigation/bots-keyboard-cycle-entries'
 import type { Bot } from '../../../../shared/bot-types'
 import { botsListIsCyclable, planBotsCycleRows } from './bots-keyboard-cycle-rows'
-import { useBotsRowOpenBehavior, type BotsRowOpenBehavior } from './bots-row-open-behavior'
+import { openBotFromSidebar } from './BotRow'
 
 type CycleBotEntry = { id: string; bot: Bot; home: { id: string } }
 /** A list entry: a bot's row, or a group's, which is not a stop. */
@@ -28,11 +28,10 @@ export function useBotsKeyboardCyclePublication(args: {
   listShown: boolean
   onOpenBot: () => void
 }): void {
-  const rowOpenBehavior = useBotsRowOpenBehavior()
   const [owner] = useState(() => Symbol('bots-keyboard-cycle'))
-  const latest = useRef({ ...args, rowOpenBehavior })
+  const latest = useRef(args)
   useEffect(() => {
-    latest.current = { ...args, rowOpenBehavior }
+    latest.current = args
   })
   useEffect(() => {
     publishBotsKeyboardCycleEntries(owner, () => readCycleEntries(latest.current))
@@ -45,7 +44,6 @@ function readCycleEntries(args: {
   listRef: React.RefObject<HTMLDivElement | null>
   listShown: boolean
   onOpenBot: () => void
-  rowOpenBehavior: BotsRowOpenBehavior
 }): BotsKeyboardCycleEntry[] {
   const list = args.listRef.current
   const cyclable = botsListIsCyclable({
@@ -76,7 +74,7 @@ function readCycleEntries(args: {
       entryKey: row.owner.entryKey,
       worktreeId: row.worktreeId,
       executionHostId: row.executionHostId,
-      open: () => args.rowOpenBehavior.openBotRow(row.owner.bot, null, args.onOpenBot)
+      open: () => openBotFromSidebar(row.owner.bot, args.onOpenBot)
     }))
 }
 

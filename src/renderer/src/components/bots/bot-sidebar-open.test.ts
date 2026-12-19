@@ -53,7 +53,7 @@ vi.mock('@/lib/agent-session/open/shared-bot-chat-open', async (importOriginal) 
 vi.mock('sonner', () => ({ toast: { error: mocks.error } }))
 vi.mock('./BotHoverNeedsYou', () => ({ revealBotHome: mocks.revealHome }))
 
-import { openBotFromSidebar, openBotHomePanelFromSidebar } from './bot-sidebar-open'
+import { openBotFromSidebar, openBotHomePanelFromSidebar } from './BotRow'
 import { activeTabOf } from './bot-palette-open-focus'
 import { openBotHomeTab, openBotWorkspace } from '@/lib/bot-catalog'
 import { watchChatOpenIntent } from '@/lib/agent-session/open/chat-open-intent'

@@ -15,7 +15,7 @@ import { cancelPendingBotThreadOpen } from './agent-session/open/bot-thread-open
 import { cancelPendingChatOpen } from './agent-session/open/chat-open-intent'
 import { activateAndRevealFolderWorkspaceWithOutcome } from './workspace/activation/worktree-activation'
 import type { AppState } from '../store/types'
-import { selectActiveWorkspaceTab } from '../store/slices/tabs/active-tab-selection'
+import { selectFrontTab } from '../store/slices/tabs/active-tab-selection'
 
 /** The tab of one room in the group: the original room's, or a thread's. */
 function roomTab(state: AppState, group: Pick<BotGroup, 'folderWorkspaceId'>, roomId: string) {
@@ -36,21 +36,10 @@ function showRoomTab(workspace: string, tabId: string): void {
 
 /** Opens the group's home and focuses one room's tab there, the original room's unless a thread is
  *  named, adding the tab the first time. */
-export async function openBotGroup(
-  group: BotGroup,
-  threadId?: string,
-  options?: { preserveActiveView?: boolean }
-): Promise<void> {
+export async function openBotGroup(group: BotGroup, threadId?: string): Promise<void> {
   cancelPendingBotThreadOpen()
   cancelPendingChatOpen()
-  await openBotGroupRoom(
-    group,
-    threadId ?? group.id,
-    botGroupRoomLabel(group, threadId),
-    undefined,
-    undefined,
-    options
-  )
+  await openBotGroupRoom(group, threadId ?? group.id, botGroupRoomLabel(group, threadId))
 }
 
 /** A new thread in the group, opened in its own room tab beside the others. */
@@ -80,8 +69,7 @@ export async function openBotGroupRoom(
   roomId: string,
   label: string,
   current?: () => boolean,
-  signal?: AbortSignal,
-  options?: { preserveActiveView?: boolean }
+  signal?: AbortSignal
 ): Promise<boolean> {
   try {
     await waitForPromiseWithSignal(
@@ -101,8 +89,7 @@ export async function openBotGroupRoom(
   // Group homes are not sidebar rows, so there is nothing to reveal.
   const outcome = activateAndRevealFolderWorkspaceWithOutcome(group.folderWorkspaceId, {
     executionHostId: group.hostId,
-    revealInSidebar: false,
-    ...(options?.preserveActiveView ? { preserveActiveView: true } : {})
+    revealInSidebar: false
   })
   if ('refused' in outcome) {
     throw new BotGroupRoomUnavailableError(
@@ -153,7 +140,7 @@ export async function openBotGroupRoom(
 
 /** The room in front, the group's or a thread's, for the sidebar's current row. */
 export function selectActiveBotGroupRoomId(state: AppState): string | null {
-  const tab = selectActiveWorkspaceTab(state)
+  const tab = selectFrontTab(state)
   return tab?.contentType === 'room' ? tab.entityId : null
 }
 

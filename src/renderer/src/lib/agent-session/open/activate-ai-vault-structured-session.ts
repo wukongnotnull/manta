@@ -1,6 +1,12 @@
 import { openDesktopStructuredSessionInteraction } from './open-existing-structured-session'
 import type { StructuredSessionOpenAdapterDeps } from './open-existing-structured-session'
+import { showAgentPaneUnavailable } from '@/components/terminal-pane/agent-status/stale-agent-row'
+import { translate } from '@/i18n/i18n'
 import { toast } from 'sonner'
+import { activateAndRevealWorktree } from '../../workspace/activation/worktree-activation'
+import { activateWslMovedWorkspace } from '../../workspace/activation/wsl-moved-chat-activation'
+import { selectWorkspaceShown } from '../../workspace/creation/worktree-creation-surface'
+import { useAppStore } from '@/store/index'
 import {
   LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
@@ -12,13 +18,14 @@ import type {
   StructuredSessionOpenDeps
 } from '../../../../../shared/agent-session/view/open-structured-agent-session'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
+import { nativeChatRestartStillStarting } from '@/components/native-chat-recovery/offers/native-chat-restart-runtimes'
 import { showChatOpenUnavailable, type ChatOpenUnavailable } from './chat-open-failure-toast'
 import {
   followPairedOpenRedirect,
   selectPairedOpenRedirect,
   type PairedOpenRedirect
 } from './remote-paired-server-redirect'
-import { presentDesktopStructuredSession } from './present-desktop-structured-session'
+import { openingSessionId } from './structured-session-restore'
 import { cancelPendingBotThreadOpen } from './bot-thread-open-lifecycle'
 import { historyChatOpenKey, watchChatOpenIntent } from './chat-open-intent'
 import { isBotGroupMemberSession } from '../../../../../shared/bots/bot-group'
@@ -27,7 +34,7 @@ import {
   openLocatedBotGroupMemberRoom,
   type LocatedBotGroupMember
 } from './open-bot-group-member-room'
-import { openingPairedHostId } from './structured-session-open-host'
+import { openingPairedHostId, selectsOtherHost } from './structured-session-open-host'
 import { focusOpenSessionInTwinRow } from './twin-row-session-focus'
 import { structuredSessionOpenFeedbackText } from './structured-session-open-feedback-text'
 import { ipcOrRuntimeTargetForHostId } from '@/runtime/rpc/targets/runtime-client-target'
@@ -66,8 +73,6 @@ export async function activateAiVaultStructuredSession(
     feedback?: StructuredSessionOpenFeedback
     retry: () => Promise<unknown>
     onSuperseded?: () => void
-    /** Page-presented opens keep the current view even if the fallback workspace re-activation runs. */
-    preserveActiveView?: boolean
   },
   target?: RuntimeClientTarget
 ): Promise<boolean> {
@@ -116,13 +121,7 @@ export async function activateAiVaultStructuredSession(
     }
     const result = await openDesktopStructuredSessionWhileCurrent(
       source,
-      {
-        target: owner,
-        deps: options?.deps,
-        feedback: options?.feedback,
-        retry,
-        preserveActiveView: options?.preserveActiveView
-      },
+      { target: owner, deps: options?.deps, feedback: options?.feedback, retry },
       current
     )
     if (result.kind === 'superseded') {
@@ -143,7 +142,6 @@ type DesktopStructuredSessionOpenOptions = {
   locate?: StructuredSessionOpenDeps['locate']
   feedback?: StructuredSessionOpenFeedback
   retry?: 'open' | (() => Promise<unknown>)
-  preserveActiveView?: boolean
 }
 
 export async function openDesktopStructuredSession(
@@ -193,8 +191,7 @@ async function openDesktopStructuredSessionWhileCurrent(
       if (!redirect) {
         presentDesktopStructuredSession(answer, source, base, pairedHostId, {
           owner,
-          retry: retryOpen,
-          preserveActiveView: options.preserveActiveView
+          retry: retryOpen
         })
       }
     }
@@ -226,4 +223,96 @@ async function openDesktopStructuredSessionWhileCurrent(
       openDesktopStructuredSessionWhileCurrent(source, redirectOptions(host, onHost), current),
     { current: () => current() && deps?.current?.() !== false, signal: deps?.signal }
   )
+}
+
+function presentDesktopStructuredSession(
+  result: StructuredSessionOpenResult,
+  source: StructuredSessionOpenSource,
+  deps: StructuredSessionOpenFeedback,
+  pairedHostId: ExecutionHostId | null,
+  opening: { owner: RuntimeClientTarget; retry?: () => Promise<unknown> }
+): void {
+  if (result.kind === 'opened') {
+    const workspace = result.target.worktreeId
+    const state = useAppStore.getState()
+    // A same-id twin on another host can be selected while the chat lives on this one.
+    const otherHostSelected = selectsOtherHost(
+      state.activeWorkspaceExecutionHostId,
+      pairedHostId,
+      workspace
+    )
+    const onPairedHost = pairedHostId !== null && pairedHostId !== LOCAL_EXECUTION_HOST_ID
+    if (
+      (!selectWorkspaceShown(state, workspace) || otherHostSelected) &&
+      // A moved WSL workspace is this machine's; it never stands in for a paired host's copy.
+      (onPairedHost || !activateWslMovedWorkspace(workspace))
+    ) {
+      // A local open names its host only to move off a paired twin, as every other local open does.
+      if (pairedHostId && (onPairedHost || otherHostSelected)) {
+        activateAndRevealWorktree(workspace, { executionHostId: pairedHostId })
+      } else {
+        activateAndRevealWorktree(workspace)
+      }
+    }
+  } else if (result.kind === 'failed') {
+    const agent = source.kind === 'sender' ? (source.displayName ?? '') : (source.agent ?? '')
+    if (result.failure.reason === 'workspace-missing') {
+      toast.error(
+        result.failure.workspaceKind === 'folder'
+          ? translate(
+              'auto.lib.activateAiVaultStructuredSession.folderWorkspaceRemoved',
+              'The folder workspace was removed.'
+            )
+          : result.failure.workspaceKind === 'project'
+            ? translate(
+                'auto.lib.activateAiVaultStructuredSession.projectRemoved',
+                'The project was removed from Orca.'
+              )
+            : translate(
+                'auto.lib.activateAiVaultStructuredSession.worktreeDeleted',
+                'The worktree was deleted.'
+              )
+      )
+    } else if (
+      deps.ended &&
+      (result.failure.reason === 'gone' ||
+        (result.failure.reason === 'unknown' && source.kind === 'sender'))
+    ) {
+      deps.ended(agent)
+    } else if (result.failure.reason === 'gone') {
+      if (result.failure.surface === 'terminal') {
+        const terminalGone = deps.terminalGone ?? showAgentPaneUnavailable
+        terminalGone()
+      } else {
+        deps.gone(agent)
+      }
+    } else if (result.failure.reason === 'unsupported') {
+      if (result.failure.code === 'forbidden') {
+        toast.error(structuredSessionOpenFeedbackText.permissionDenied())
+      } else {
+        deps.hostCannotOpen(agent)
+      }
+    } else if (result.failure.reason === 'unknown' && source.kind === 'sender') {
+      // The host answered and found no chat or terminal for this agent: no session is pending.
+      if (deps.notLocated) {
+        deps.notLocated(agent)
+      } else {
+        toast.error(structuredSessionOpenFeedbackText.notLocated(agent))
+      }
+    } else {
+      const sessionId = openingSessionId(source)
+      const { code, detail } = result.failure
+      const { retry } = opening
+      deps.unavailable(agent, {
+        starting: !!sessionId && nativeChatRestartStillStarting(opening.owner, sessionId),
+        detail: detail ?? code,
+        retry:
+          retry &&
+          (() =>
+            void Promise.resolve()
+              .then(retry)
+              .catch(() => {}))
+      })
+    }
+  }
 }

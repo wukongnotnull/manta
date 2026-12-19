@@ -29,9 +29,6 @@ export type WorkspaceRevealOptions = WorktreeActivationSurfaceSelection & {
   clearSidebarFilters?: boolean
   /** Main already routed this activation to the owning window; skip renderer ownership re-routing (F7). */
   fromOwnerRouting?: boolean
-  /** Page-presented activations (the Bots page): activate the workspace underneath without touching
-   *  activeView or recording a worktree nav-history entry — the page records its own semantic entries. */
-  preserveActiveView?: boolean
 }
 
 export type FolderWorkspaceActivationOptions = Omit<

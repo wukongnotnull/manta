@@ -23,7 +23,7 @@ import {
   writeNativeChatDraftCache
 } from '@/components/native-chat/drafts/native-chat-draft-views'
 import { useAppStore } from '@/store'
-import { openBotHomePanelFromSidebar } from '@/components/bots/bot-sidebar-open'
+import { openBotHomePanelFromSidebar } from '@/components/bots/BotRow'
 import { useRightSidebarTabRouting } from '@/components/right-sidebar/activity-bar/use-right-sidebar-tab-routing'
 import {
   markBotsListFailed,

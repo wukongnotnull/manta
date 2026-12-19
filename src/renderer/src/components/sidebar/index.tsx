@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo } from 'react'
 import { DndContext, pointerWithin } from '@dnd-kit/core'
 import { useAppStore } from '@/store/index'
-import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { useSidebarResize } from '@/hooks/useSidebarResize'
 import SidebarHeader from './chrome/SidebarHeader'
@@ -30,18 +30,17 @@ import { useSidebarProjectDrop } from './project-admission/drop/useSidebarProjec
 import { SidebarProjectDropOverlay } from './project-admission/drop/SidebarProjectDropOverlay'
 import { useWorkspaceBoardPanel } from './workspace-board/surface/useWorkspaceBoardPanel'
 import { useWorkspaceRevealBodyRedirect } from './worktree-list/navigation/use-workspace-reveal-body-redirect'
-import { selectSidebarBotsShown } from './worktree-list/navigation/sidebar-keyboard-cycle-state'
-import { SidebarBotsSectionSlot, sidebarBotsSectionLoaded } from './SidebarBotsSectionSlot'
+import { useSidebarBotsShown } from './worktree-list/navigation/sidebar-keyboard-cycle-state'
 import { resolveLeftSidebarStyleVariables } from '@/app-shell/appearance/left-sidebar-appearance'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
-import { SidebarLoadingStatus } from './SidebarLoadingStatus'
+import { LoadingMarker, SidebarLoadingBoundary, SidebarLoadingStatus } from './SidebarLoadingStatus'
 import { SidebarActivityBody } from './sidebar-activity-body'
 import { LocalGitToolchainScanBanner } from '../repo/toolchain/LocalGitToolchainScanBanner'
 import { SeveredTerminalDaemonBanner } from '../maintenance/terminal-daemon/SeveredTerminalDaemonBanner'
 import { StalledTerminalDaemonBanner } from '../maintenance/terminal-daemon/StalledTerminalDaemonBanner'
 import { WslSidebarAskSlot } from '../wsl-move/WslSidebarAskSlot'
-import { SidebarProjectsListSlot } from './SidebarBotsSplit'
+import { SidebarBotsSplit, SidebarProjectsListSlot } from './SidebarBotsSplit'
 import { SidebarContentViewport } from './SidebarContentViewport'
 import {
   SidebarSectionDragOverlay,
@@ -60,6 +59,12 @@ import { useRailPageListFocusRelease } from '@/components/app-rail/rail-page-lis
 import { setWorkspaceListRegionPresent } from '@/components/app-rail/workspace-list-region-presence'
 import { SidebarModalHost } from './SidebarModalHost'
 import { appStoreActions } from '@/store/actions'
+
+const MainSidebarBotsSection = lazyWithPreload(() =>
+  import('@/components/bots/SidebarBotsSectionGate').then((module) => ({
+    default: module.SidebarBotsSectionGate
+  }))
+)
 
 const SidebarBotsSection = lazyWithPreload(() =>
   import('@/components/bots/SidebarBotsSection').then((module) => ({
@@ -196,10 +201,7 @@ function Sidebar({
   useWorkspaceRevealBodyRedirect(sidebarOpen && sidebarBody === 'agents')
   const projectsFirst = useAppStoreKey('sidebarProjectsFirst')
   const sidebarSectionDragSensors = useSidebarSectionDragSensors()
-  const botsShown = useAppStoreFields(
-    ['sidebarBody', 'settings', 'orcaProfileAuthStatus'],
-    (s) => !setScoped && selectSidebarBotsShown(s)
-  )
+  const botsShown = useSidebarBotsShown(setScoped)
   // Projects folds only when Bots is shown, so turning bots off always brings the list back.
   const projectsCollapsed = useAppStoreKey(
     'collapsedGroups',
@@ -215,14 +217,22 @@ function Sidebar({
   )
 
   const botsSection =
-    botsShown && (sidebarOpen || sidebarBotsSectionLoaded()) ? (
-      <SidebarBotsSectionSlot
+    botsShown && (sidebarOpen || MainSidebarBotsSection.isLoaded()) ? (
+      <SidebarBotsSplit
         key="bots"
-        sidebarOpen={sidebarOpen}
         projectsCollapsed={projectsCollapsed}
         projectsFirst={projectsFirst}
-        onOpenBot={closeWorkspaceBoard}
-      />
+      >
+        <SidebarLoadingBoundary section="bots">
+          <MainSidebarBotsSection.WithFallback
+            recoveryEnabled={sidebarOpen}
+            sidebarOpen={sidebarOpen}
+            fallback={<LoadingMarker active={sidebarOpen} />}
+            onOpenBot={closeWorkspaceBoard}
+            reorderable
+          />
+        </SidebarLoadingBoundary>
+      </SidebarBotsSplit>
     ) : null
   const projectsSection = (
     <React.Fragment key="projects">

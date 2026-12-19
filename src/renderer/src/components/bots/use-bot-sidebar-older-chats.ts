@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { useNowSnapshot } from '@/lib/window-activity/use-now'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
-import { selectActiveWorkspaceTab } from '@/store/slices/tabs/active-tab-selection'
+import { selectFrontTab } from '@/store/slices/tabs/active-tab-selection'
 import type { Bot } from '../../../../shared/bot-types'
 import {
   botSidebarChatFoldTimes,
@@ -56,7 +56,7 @@ export function useBotHomeFrontTab(folderWorkspaceId: string): BotHomeFrontTab |
       if (!activeKey || physicalWorkspaceOf(activeKey) !== homeKey) {
         return null
       }
-      const tab = selectActiveWorkspaceTab(s)
+      const tab = selectFrontTab(s)
       return tab?.contentType === 'agent-session'
         ? { id: tab.id, entityId: tab.entityId, executionHostId: tab.executionHostId }
         : null

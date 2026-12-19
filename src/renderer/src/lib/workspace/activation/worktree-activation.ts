@@ -60,9 +60,7 @@ export function activateAndRevealWorktreeWithOutcome(
     signalWorkspaceActivation()
     state.setActivePendingWorktreeCreation(pendingCreationId)
     state.updatePendingWorktreeCreation(pendingCreationId, { loaderVisible: true })
-    if (!opts?.preserveActiveView) {
-      state.setActiveView('terminal')
-    }
+    state.setActiveView('terminal')
     return { opened: { primaryTabId: null } }
   }
   const hasActivationWork = Boolean(
@@ -76,15 +74,14 @@ export function activateAndRevealWorktreeWithOutcome(
     state.activeRepoId === wt.repoId &&
     state.activeWorktreeId === worktreeId &&
     state.activeWorkspaceExecutionHostId === (opts?.executionHostId ?? null) &&
-    (opts?.preserveActiveView === true || state.activeView === 'terminal')
+    state.activeView === 'terminal'
 
   const activated = state.setActiveWorktree(worktreeId, opts?.executionHostId, {
     ...buildActivationStateTransition(state, worktreeId, {
       repoId: wt.repoId,
       // Why: Cmd+J focus recency (docs/cmd-j-empty-query-ordering.md); a plain reselect must not restamp it.
       stampsVisit: !isPlainAlreadyActiveTerminal,
-      nextHostId: opts?.executionHostId ?? null,
-      suppressHistoryRecording: opts?.preserveActiveView === true
+      nextHostId: opts?.executionHostId ?? null
     }),
     ...(opts?.fromOwnerRouting ? { fromOwnerRouting: true } : {})
   })
@@ -92,7 +89,7 @@ export function activateAndRevealWorktreeWithOutcome(
     return { refused: { reason: 'owned-by-other-window', failureNotified: true } }
   }
   signalWorkspaceActivation()
-  if (!opts?.preserveActiveView && state.activeView !== 'terminal') {
+  if (state.activeView !== 'terminal') {
     state.setActiveView('terminal')
   }
   noteUserWorkspaceOpen(worktreeId, opts?.navigationIntent)

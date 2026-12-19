@@ -40,15 +40,11 @@ function homeDidNotLoad(): string {
   return translate('bots.chatOpen.homeDidNotLoad', "Bot's Home didn't load.")
 }
 
-function admitHome(
-  bot: BotHome,
-  options?: { preserveActiveView?: boolean }
-): ReturnType<typeof activateAndRevealFolderWorkspaceWithOutcome> {
+function admitHome(bot: BotHome): ReturnType<typeof activateAndRevealFolderWorkspaceWithOutcome> {
   return activateAndRevealFolderWorkspaceWithOutcome(bot.folderWorkspaceId, {
     executionHostId: bot.hostId,
     // Bots are not rows of the workspace list, so there is nothing there to reveal.
     revealInSidebar: false,
-    ...(options?.preserveActiveView ? { preserveActiveView: true } : {}),
     ...(isFromOwnerRouting() ? { fromOwnerRouting: true } : {})
   })
 }
@@ -59,8 +55,7 @@ function admitHome(
  *  moved to another workspace since asking, so the window stays where they put it. */
 async function admitServerBotHome(
   bot: BotHome,
-  intent: ChatOpenIntent,
-  options?: { preserveActiveView?: boolean }
+  intent: ChatOpenIntent
 ): Promise<'opened' | 'refused' | 'notified' | 'stale'> {
   if (intent.moved()) {
     return 'stale'
@@ -68,7 +63,7 @@ async function admitServerBotHome(
   if (bot.hostId === LOCAL_EXECUTION_HOST_ID) {
     return 'opened'
   }
-  let outcome = admitHome(bot, options)
+  let outcome = admitHome(bot)
   if ('refused' in outcome && outcome.refused.reason === 'workspace-missing') {
     // The home must be in the catalog before it can open; a failed read leaves it refused.
     try {
@@ -81,7 +76,7 @@ async function admitServerBotHome(
     if (intent.moved()) {
       return 'stale'
     }
-    outcome = admitHome(bot, options)
+    outcome = admitHome(bot)
   }
   return 'opened' in outcome ? 'opened' : outcome.refused.failureNotified ? 'notified' : 'refused'
 }
@@ -102,11 +97,9 @@ function clickBotOpen(): ChatOpenIntent {
 export async function openBotChatTab(
   bot: BotHome,
   sessionId: string,
-  intent: ChatOpenIntent = clickBotOpen(),
-  options?: { preserveActiveView?: boolean }
+  intent: ChatOpenIntent = clickBotOpen()
 ): Promise<boolean> {
-  // A retry starts a fresh click intent (as before); only the view-preservation option carries over.
-  const retry = (): Promise<boolean> => openBotChatTab(bot, sessionId, undefined, options)
+  const retry = (): Promise<boolean> => openBotChatTab(bot, sessionId)
   if (!isBotGroupMemberSession(sessionId)) {
     const botId =
       'id' in bot && typeof bot.id === 'string'
@@ -145,7 +138,7 @@ export async function openBotChatTab(
     )
   }
   // The home switch below is this open's own move; nothing past it is watched.
-  const home = await admitServerBotHome(bot, intent, options).finally(intent.stop)
+  const home = await admitServerBotHome(bot, intent).finally(intent.stop)
   if (home !== 'opened') {
     if (home === 'refused') {
       showChatOpenUnavailable({
@@ -163,7 +156,7 @@ export async function openBotChatTab(
   const workspaceId = folderWorkspaceKey(bot.folderWorkspaceId)
   return activateAiVaultStructuredSession(
     { structuredSession: { sessionId, workspaceId } },
-    { retry, ...(options?.preserveActiveView ? { preserveActiveView: true } : {}) },
+    { retry },
     target
   )
 }
@@ -196,10 +189,7 @@ function shownChatTab(workspaceId: string, sessionId: string): { id: string } | 
     return null
   }
   const state = useAppStore.getState()
-  // The bots view projects exactly the workspace it activates, so a bot workspace active underneath
-  // it is on screen; any other non-terminal view shows no chat and keeps the terminal-only answer.
-  const projected = state.activeView === 'bots' && state.activeWorktreeId === workspaceId
-  if (!projected && !selectWorkspaceShown(state, workspaceId)) {
+  if (!selectWorkspaceShown(state, workspaceId)) {
     return null
   }
   const tab = selectFocusedChatTab(state, workspaceId)
@@ -208,19 +198,13 @@ function shownChatTab(workspaceId: string, sessionId: string): { id: string } | 
 
 /** Opens one of the agent's chats as a focused tab in `workspaceId` (defaulting to the agent's Home).
  *  The chat already on screen goes to its newest output, its composer focused with the usual glow. */
-export function openBotSession(bot: BotHome & BotRef, sessionId: string): Promise<boolean>
-export function openBotSession(
-  bot: Bot,
-  sessionId: string,
-  workspaceId?: string,
-  options?: { preserveActiveView?: boolean }
-): Promise<boolean>
+export function openBotSession(bot: BotHome & BotRef, sessionId: string): void
+export function openBotSession(bot: Bot, sessionId: string, workspaceId?: string): void
 export function openBotSession(
   bot: Bot | (BotHome & BotRef),
   sessionId: string,
-  workspaceId?: string,
-  options?: { preserveActiveView?: boolean }
-): Promise<boolean> {
+  workspaceId?: string
+): void {
   // Only a viewed teammate's workspace resolves elsewhere; any other open is the agent's own Home.
   const resolved = workspaceId && 'name' in bot ? resolveWorkspaceAction(bot, workspaceId) : null
   const teammate = resolved?.isOwnWorkspace === false ? resolved : null
@@ -233,21 +217,19 @@ export function openBotSession(
     cancelPendingChatOpen()
     targetBotChatLatest(sessionId)
     requestNativeChatComposerFocus(shown.id, { revealDraft: true })
-    return Promise.resolve(true)
+    return
   }
   if (!teammate) {
     const agent = resolved?.agent ?? bot
-    return openBotChatTab(agent, sessionId, undefined, options).then((opened) => {
-      if (opened) {
-        void markSeen(agent, [sessionId])
-      }
-      return opened
-    })
+    void openBotChatTab(agent, sessionId).then((opened) =>
+      opened ? markSeen(agent, [sessionId]) : undefined
+    )
+    return
   }
   if (!teammate.target) {
-    return Promise.resolve(false)
+    return
   }
-  return activateAiVaultStructuredSession(
+  void activateAiVaultStructuredSession(
     { structuredSession: { sessionId, workspaceId: teammate.workspaceId } },
     undefined,
     teammate.activationTarget

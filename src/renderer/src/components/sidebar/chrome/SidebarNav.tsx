@@ -50,12 +50,6 @@ export function shouldShowSkillsButton(
   return settings?.showSkillsButton === true
 }
 
-export function shouldShowBotsButton(
-  settings: Partial<Pick<GlobalSettings, 'showBotsButton'>> | null | undefined
-): boolean {
-  return settings?.showBotsButton !== false
-}
-
 export function shouldShowAgentDashboardButton(
   settings: Partial<Pick<GlobalSettings, 'experimentalAgentDashboardPopout'>> | null | undefined
 ): boolean {

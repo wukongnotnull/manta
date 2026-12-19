@@ -23,7 +23,6 @@ import { BotRunsOnPicker } from './BotRunsOnPicker'
 import { NewBotDialogFooter, NewBotTopBand } from './NewBotDialogFooter'
 import { BotImportNudge } from './BotImportNudge'
 import { openCreatedBot } from './bot-create-open'
-import { useBotCreationReveal } from './bot-creation-reveal'
 import { NewBotPictureButton } from './NewBotPictureButton'
 import { useNewBotHostLooks, useNewBotPicture } from './use-new-bot-picture'
 import { followedByPicture, useNewBotDialogPicture } from './use-new-bot-generate-face'
@@ -107,11 +106,6 @@ export function NewBotDialogBody({
   const shown = shownDraft(proposal, draft, t)
   const keepDraft = (next: typeof draft): void => setDraft(canonicalDraft(proposal, next, t))
   const offer = useBotOfferHostChoice(open, hosts, offerHostId, offerAcceptance, proposal)
-  const creationReveal = useBotCreationReveal()
-  // The page's reveal wins only when the offer has no remote flow of its own.
-  const creationRevealBot = creationReveal.bot
-  const creationRevealFor = (bot: Bot): (() => Promise<boolean>) | undefined =>
-    creationRevealBot ? () => creationRevealBot(bot) : undefined
   const { hostChoice, create } = offer
   const { hostId, blocked, label } = hostChoice.host
   const hostBots = useHostBots(hostId)
@@ -273,7 +267,7 @@ export function NewBotDialogBody({
     // its agent starting.
     markCreated()
     close(bot)
-    void openCreatedBot(bot, offer.reveal(bot) ?? creationRevealFor(bot)).then((opened) => {
+    void openCreatedBot(bot, offer.reveal(bot)).then((opened) => {
       if (opened || takingOver) {
         onCreated?.(bot)
       }

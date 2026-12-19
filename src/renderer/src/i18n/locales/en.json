@@ -33685,16 +33685,7 @@
       "serverReconnectingTitle": "Reconnecting to {{host}}",
       "serverDownBody": "Check that Orca is running on {{host}}, then reconnect.",
       "serverReconnectingBody": "The connection to the server dropped. Orca is retrying automatically.",
-      "serverReconnect": "Reconnect",
-      "loading": "Loading chat…",
-      "openFailed": "This chat could not be opened.",
-      "retry": "Retry",
-      "ownedElsewhere": "This chat is open in another window.",
-      "goToWindow": "Go to that window",
-      "frontNotChat": "The front tab of this workspace is not a chat.",
-      "back": "Back",
-      "noSelection": "Select a bot or chat",
-      "selectPrompt": "Select a bot or chat to start."
+      "serverReconnect": "Reconnect"
     },
     "host": {
       "errors": {

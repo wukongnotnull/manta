@@ -15,10 +15,7 @@ import { botErrorText } from './bot-presentation'
 
 /** Opens a group just made. It exists now, so a failed open is a toast with Retry: pressing
  *  Create again would make a second group. */
-export function openCreatedBotGroup(
-  group: BotGroup,
-  reveal: () => Promise<void> = () => openBotGroup(group)
-): void {
+export function openCreatedBotGroup(group: BotGroup): void {
   const open = async (): Promise<void> => {
     if (isBotWindow()) {
       const claimed = await claimCreatedBotGroupInCurrentWindow(group)
@@ -28,7 +25,7 @@ export function openCreatedBotGroup(
         )
       }
     }
-    await reveal()
+    await openBotGroup(group)
   }
   void open().catch((error: unknown) =>
     toast.error(
@@ -42,7 +39,7 @@ export function openCreatedBotGroup(
         duration: 10000,
         action: {
           label: translate('bots.groups.retryOpen', 'Retry'),
-          onClick: () => openCreatedBotGroup(group, reveal)
+          onClick: () => openCreatedBotGroup(group)
         }
       }
     )
