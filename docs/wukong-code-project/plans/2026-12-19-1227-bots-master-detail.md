@@ -68,3 +68,8 @@ Apply the [bots master-detail spec](../specs/2026-12-19-1226-bots-master-detail-
 - **半替换方案废弃，回归常驻 section**:bots 列表恢复为 sidebar 常驻 split section（`botsShown` 还原），位于项目列表之上（`sidebarProjectsFirst=false` 默认即此序）；不再有视图激活时的替换。拆除：`SidebarBotsViewSwap`、SidebarNav 的 Bots nav 行、More 菜单 bots 入口、进入强制展开/退出恢复、toggleSidebar 抑制、Back 按钮。
 - **入口语义**:bots 视图唯一入口 = 点击 sidebar 常驻 section 的行（行打开行为单例内幂等激活视图）；rail 模式保留 rail destination（rail 无 sidebar section）。退出 = Escape/历史/点其他 nav 行或项目行，无专属退出 chrome。
 - **保留**:detail 状态入 store、共享打开控制器、行行为 context、三形态页面布局（rail 页内 master-detail、窄屏两级不变）、Escape 契约、创建落点 reveal。
+
+### 设计修正第三轮（右侧面板并入）
+
+- **detail band 的 Open workspace 出口移除**：页面自足，不再需要跳转 workspace。
+- **右侧栏在 bots 视图解禁**(`RIGHT_SIDEBAR_SUPPRESSED_VIEWS` 移除 bots):workspace 级右侧面板（主页/连接器/聊天/文件 + bot 事项/自动化面板）直接在页面内可用，跟随投影的 bot workspace——取代 Open workspace 出口的价值。

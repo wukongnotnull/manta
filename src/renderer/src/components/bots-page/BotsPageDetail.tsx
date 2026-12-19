@@ -1,9 +1,8 @@
-import React, { useCallback } from 'react'
-import { ArrowLeft, ArrowUpRight, MonitorDown } from 'lucide-react'
+import React from 'react'
+import { ArrowLeft, MonitorDown } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { DelayedLoadingStatus } from '@/components/ui/DelayedLoadingStatus'
-import { activateAndRevealFolderWorkspaceWithOutcome } from '@/lib/workspace/activation/folder-workspace-activation'
 import { focusWindowByKey } from '@/lib/workspace/ownership/window-ownership-rpc'
 import { BotsPageChatProjection } from './BotsPageChatProjection'
 import { useBotsPageDisplay, type BotsPageDisplay } from './bots-page-display'
@@ -113,19 +112,6 @@ export function BotsPageDetail({
   const display = useBotsPageDisplay(detail)
   const name = displayName(display)
 
-  const openWorkspace = useCallback((): void => {
-    if (display.kind !== 'chat' && display.kind !== 'non-chat') {
-      return
-    }
-    const owner = display.bot ?? display.group
-    if (!owner) {
-      return
-    }
-    activateAndRevealFolderWorkspaceWithOutcome(owner.folderWorkspaceId, {
-      executionHostId: owner.hostId
-    })
-  }, [display])
-
   return (
     <div data-bots-page-detail="" className="flex min-h-0 min-w-0 flex-1 flex-col">
       <div className="flex h-13 shrink-0 items-center gap-2 border-b border-border/60 px-4">
@@ -142,12 +128,6 @@ export function BotsPageDetail({
         <div className="min-w-0 flex-1 truncate text-sm font-medium">
           {name ?? t('bots.page.noSelection', 'Select a bot or chat')}
         </div>
-        {display.kind === 'chat' || display.kind === 'non-chat' ? (
-          <Button size="sm" variant="outline" onClick={openWorkspace}>
-            <ArrowUpRight className="size-3.5" />
-            {t('bots.page.openWorkspace', 'Open workspace')}
-          </Button>
-        ) : null}
       </div>
       {display.kind === 'chat' ? (
         <BotsPageChatProjection tab={display.tab} />
