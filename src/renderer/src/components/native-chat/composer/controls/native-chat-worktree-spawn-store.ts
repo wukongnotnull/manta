@@ -1,10 +1,42 @@
 import { useCallback, useSyncExternalStore } from 'react'
 
 const worktreeSpawnByScope = new Map<string, boolean>()
+const worktreeSpawnBaseBranchByScope = new Map<string, string>()
 const listenersByScope = new Map<string, Set<() => void>>()
+const baseBranchListenersByScope = new Map<string, Set<() => void>>()
+
+function notifyScopeListeners(map: Map<string, Set<() => void>>, scopeKey: string): void {
+  const listeners = map.get(scopeKey)
+  if (!listeners) {
+    return
+  }
+  for (const listener of listeners) {
+    listener()
+  }
+}
 
 export function readNativeChatWorktreeSpawn(scopeKey: string): boolean {
   return worktreeSpawnByScope.get(scopeKey) === true
+}
+
+export function readNativeChatWorktreeSpawnBaseBranch(scopeKey: string): string | null {
+  return worktreeSpawnBaseBranchByScope.get(scopeKey) ?? null
+}
+
+export function setNativeChatWorktreeSpawnBaseBranch(
+  scopeKey: string,
+  baseBranch: string | null
+): void {
+  const normalized = baseBranch?.trim() || null
+  if (readNativeChatWorktreeSpawnBaseBranch(scopeKey) === normalized) {
+    return
+  }
+  if (normalized) {
+    worktreeSpawnBaseBranchByScope.set(scopeKey, normalized)
+  } else {
+    worktreeSpawnBaseBranchByScope.delete(scopeKey)
+  }
+  notifyScopeListeners(baseBranchListenersByScope, scopeKey)
 }
 
 export function setNativeChatWorktreeSpawn(scopeKey: string, enabled: boolean): void {
@@ -16,26 +48,28 @@ export function setNativeChatWorktreeSpawn(scopeKey: string, enabled: boolean): 
     worktreeSpawnByScope.set(scopeKey, true)
   } else {
     worktreeSpawnByScope.delete(scopeKey)
-  }
-  const listeners = listenersByScope.get(scopeKey)
-  if (listeners) {
-    for (const listener of listeners) {
-      listener()
+    if (worktreeSpawnBaseBranchByScope.delete(scopeKey)) {
+      notifyScopeListeners(baseBranchListenersByScope, scopeKey)
     }
   }
+  notifyScopeListeners(listenersByScope, scopeKey)
 }
 
-function subscribeWorktreeSpawn(scopeKey: string, listener: () => void): () => void {
-  let set = listenersByScope.get(scopeKey)
+function subscribeScopeMap(
+  map: Map<string, Set<() => void>>,
+  scopeKey: string,
+  listener: () => void
+): () => void {
+  let set = map.get(scopeKey)
   if (!set) {
     set = new Set()
-    listenersByScope.set(scopeKey, set)
+    map.set(scopeKey, set)
   }
   set.add(listener)
   return () => {
     set.delete(listener)
     if (set.size === 0) {
-      listenersByScope.delete(scopeKey)
+      map.delete(scopeKey)
     }
   }
 }
@@ -44,7 +78,7 @@ export function useNativeChatWorktreeSpawn(
   scopeKey: string
 ): [boolean, (enabled: boolean) => void] {
   const subscribe = useCallback(
-    (listener: () => void) => subscribeWorktreeSpawn(scopeKey, listener),
+    (listener: () => void) => subscribeScopeMap(listenersByScope, scopeKey, listener),
     [scopeKey]
   )
   const enabled = useSyncExternalStore(
@@ -57,6 +91,25 @@ export function useNativeChatWorktreeSpawn(
     [scopeKey]
   )
   return [enabled, setEnabled]
+}
+
+export function useNativeChatWorktreeSpawnBaseBranch(
+  scopeKey: string
+): [string | null, (baseBranch: string | null) => void] {
+  const subscribe = useCallback(
+    (listener: () => void) => subscribeScopeMap(baseBranchListenersByScope, scopeKey, listener),
+    [scopeKey]
+  )
+  const baseBranch = useSyncExternalStore(
+    subscribe,
+    () => readNativeChatWorktreeSpawnBaseBranch(scopeKey),
+    () => null
+  )
+  const setBaseBranch = useCallback(
+    (next: string | null) => setNativeChatWorktreeSpawnBaseBranch(scopeKey, next),
+    [scopeKey]
+  )
+  return [baseBranch, setBaseBranch]
 }
 
 const CARRY_CONTEXT_STORAGE_KEY = 'manta:native-chat:worktree-switch-carry-context'

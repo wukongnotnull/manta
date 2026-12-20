@@ -1,5 +1,9 @@
 import { useSyncExternalStore } from 'react'
-import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
+import {
+  getRepoExecutionHostId,
+  type ExecutionHostId
+} from '../../../../shared/execution-host/execution-host'
+import type { Repo } from '../../../../shared/repository/repo-types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import {
   EMPTY_NEW_SESSION_DRAFT_SELECTION,
@@ -104,6 +108,17 @@ export function setNewSessionDraftOptionValue(optionId: string, value: string): 
     ...selectionState,
     options: { ...selectionState.options, [optionId]: value },
     ...(optionId === 'model' ? { modelLabel: undefined } : {})
+  })
+}
+
+export function seedNewSessionDraftForRepo(repo: Repo): void {
+  setSelectionState({
+    ...selectionState,
+    initialized: true,
+    hostId: getRepoExecutionHostId(repo),
+    project: { kind: 'repo', repoId: repo.id },
+    worktreeMode: { kind: 'local-checkout' },
+    baseBranch: null
   })
 }
 

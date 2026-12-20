@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useAppStore } from '@/store'
+import type { AppState } from '@/store/types'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
@@ -27,6 +28,14 @@ import { worktreeLaunchWorkspace } from '@/lib/agent-session/launch/routing/agen
 import { setNewSessionDraftOptionValue } from './new-session-draft-store'
 import { useNewSessionHarnessSwitch } from './use-new-session-harness-switch'
 import { useNewSessionModelCatalog } from './use-new-session-model-catalog'
+
+function readPreferredChatAgentForNewSession(
+  worktreeId: string | undefined,
+  _hostId: ExecutionHostId,
+  _settings: AppState['settings']
+): TuiAgent {
+  return resolvePreferredChatAgent(useAppStore.getState(), worktreeId)
+}
 
 export function useNewSessionComposerOptions({
   hostId,
@@ -94,8 +103,7 @@ export function useNewSessionComposerOptions({
   const offeredAgentIds = useAgentsOfferedForLaunch(launchWorkspace, detectedSet)
 
   const fallbackAgent = useMemo(
-    () => resolvePreferredChatAgent(useAppStore.getState(), worktreeId),
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
+    () => readPreferredChatAgentForNewSession(worktreeId, hostId, settings),
     [hostId, settings, worktreeId]
   )
 

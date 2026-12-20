@@ -35,6 +35,18 @@ import { useNewSessionComposerOptions } from './use-new-session-composer-options
 import { useNewSessionViewState } from './use-new-session-view-state'
 import { submitNewSessionDraft } from './submit-new-session-draft'
 
+async function runWithSubmittingFlag(
+  setSubmitting: (next: boolean) => void,
+  task: () => Promise<boolean>
+): Promise<boolean> {
+  setSubmitting(true)
+  try {
+    return await task()
+  } finally {
+    setSubmitting(false)
+  }
+}
+
 const NO_COMMAND_CAUSES = {
   working: false,
   prompt: false,
@@ -139,9 +151,8 @@ export default function NewSessionView(): React.JSX.Element {
         if (!selectedProjectOption || !hostConnected || submitting) {
           return false
         }
-        setSubmitting(true)
-        try {
-          return await submitNewSessionDraft({
+        return runWithSubmittingFlag(setSubmitting, () =>
+          submitNewSessionDraft({
             rawText: text,
             attachments,
             requestSkills: request?.skills,
@@ -153,9 +164,7 @@ export default function NewSessionView(): React.JSX.Element {
             selectedOptions: selection.options,
             sessionOptionsSnapshot: composerOptions.snapshot
           })
-        } finally {
-          setSubmitting(false)
-        }
+        )
       },
       ...(sendBlockedReason ? { sendBlockedReason } : {}),
       optionsSurface: composerOptions.surface,

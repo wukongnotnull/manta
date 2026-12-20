@@ -13,7 +13,7 @@ import {
   getRepoWorkspaceCreationTargetHint,
   type WorkspaceCreationTargetHint
 } from '@/lib/workspace/creation/project-host-workspace-target'
-import { openProjectChatSessionForRepo } from '@/lib/workspace/creation/open-project-chat-session'
+import { seedNewSessionDraftForRepo } from '@/components/new-session/new-session-draft-store'
 
 /** A single-host project header's create target; host-localized headers pin over defaultWorktreeHostId, unified ones honor it. */
 export function getHeaderCreateWorkspaceTarget(
@@ -56,27 +56,21 @@ export function getHeaderCreateWorkspaceTarget(
   return { initialWorkspaceTarget: targetHint }
 }
 
-/** A project header's Create: opens a new chat session directly in the project's primary workspace, falling back to the composer modal when uncloned. */
+/** A project header's Create: opens the unpersisted new-session view pre-selected to this project and host. */
 export function openHeaderCreateComposer(
   repo: Repo,
-  { pinHost, hostLocalized }: { pinHost: boolean; hostLocalized?: boolean }
+  { pinHost }: { pinHost: boolean; hostLocalized?: boolean }
 ): void {
-  openProjectChatSessionForRepo(repo, {
-    pinHost,
-    fallbackToComposer: () => {
-      const { repos, projectHostSetups, settings, openModal } = useAppStore.getState()
-      const hasDefaultWorktreeHost =
-        normalizeDefaultWorktreeHostId(settings?.defaultWorktreeHostId) !== null
-      openModal('new-workspace-composer', {
-        initialRepoId: repo.id,
-        ...(pinHost
-          ? getHeaderCreateWorkspaceTarget(repo, repos, projectHostSetups, {
-              hostLocalized,
-              hasDefaultWorktreeHost
-            })
-          : {}),
-        telemetrySource: 'sidebar'
-      })
-    }
-  })
+  const state = useAppStore.getState()
+  const defaultHostId = pinHost
+    ? null
+    : normalizeDefaultWorktreeHostId(state.settings?.defaultWorktreeHostId)
+  const preferredRepo = defaultHostId
+    ? state.repos.find(
+        (candidate) =>
+          candidate.id === repo.id && getRepoExecutionHostId(candidate) === defaultHostId
+      )
+    : undefined
+  seedNewSessionDraftForRepo(preferredRepo ?? repo)
+  state.openNewSessionView()
 }

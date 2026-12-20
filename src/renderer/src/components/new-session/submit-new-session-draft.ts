@@ -16,7 +16,6 @@ import { folderWorkspaceKey } from '../../../../shared/workspace/identity/worksp
 import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import { resolveEffectiveAgentSurface } from '@/lib/agent-session/launch/native-chat-provider-choice'
 import { launchAgentInNewTabWithOutcome } from '@/lib/agent-session/launch/new-tab/launch-agent-in-new-tab'
-import { resolveAgentSessionLaunchRoute } from '@/lib/agent-session/launch/routing/agent-session-launch-plan'
 import {
   activateAndRevealFolderWorkspaceWithOutcome,
   activateAndRevealWorktree
@@ -32,7 +31,9 @@ import {
 import { projectNativeChatPastedText } from '../native-chat/paste/native-chat-composer-pasted-text-references'
 import { promptSkillRefs } from '../native-chat/composer/editor/native-chat-prompt-document'
 import {
+  buildTerminalFallbackStartupForNewWorktree,
   resolveExistingWorktreeForNewSession,
+  resolveNewSessionWorktreeLaunchRoute,
   resolvePrimaryWorktreeForNewSession
 } from './resolve-new-session-submit-target'
 import {
@@ -215,14 +216,23 @@ export async function submitNewSessionDraft(args: {
       linkedPR: null,
       fallbackName
     })
-    const agentLaunchRoute = resolveAgentSessionLaunchRoute(state, {
+    const agentLaunchRoute = await resolveNewSessionWorktreeLaunchRoute({
+      getStore: () => useAppStore.getState(),
       agent,
-      workspace: { kind: 'git-worktree', repoId, executionHostId: hostId },
+      repoId,
+      hostId,
+      prompt: projectedText
+    })
+    const terminalFallback = buildTerminalFallbackStartupForNewWorktree({
+      agent,
+      repo: projectOption.repo,
+      hostId,
       prompt: projectedText,
-      promptDelivery: 'auto-submit'
+      launchInputs,
+      route: agentLaunchRoute
     })
 
-    state.setActiveView('terminal')
+    useAppStore.getState().setActiveView('terminal')
     const creationId = runBackgroundWorktreeCreation({
       repoId,
       executionHostId: hostId,
@@ -236,7 +246,7 @@ export async function submitNewSessionDraft(args: {
       launchInputs,
       pendingFirstAgentMessageRename: true,
       note: '',
-      startupPlan: null,
+      ...terminalFallback,
       quickPrompt: projectedText,
       promptDelivery: 'auto-submit',
       quickTelemetry: null

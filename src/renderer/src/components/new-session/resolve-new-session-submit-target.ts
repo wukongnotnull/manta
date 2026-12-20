@@ -1,13 +1,95 @@
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { translate } from '@/i18n/i18n'
+import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import type { Worktree } from '../../../../shared/worktree/types'
-import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
+import {
+  selectDetectedWorktreesByRepo,
+  selectWorktreesByRepo
+} from '@/store/workspaces/catalog/workspace-record-fields'
+import {
+  awaitStructuredRouteHostAnswer,
+  resolveAgentSessionLaunchRoute
+} from '@/lib/agent-session/launch/routing/agent-session-launch-plan'
+import type { AgentLaunchRouteStore } from '@/lib/agent-session/launch/routing/agent-launch-route-input'
+import type { AgentLaunchRoute } from '@/lib/agent-session/launch/routing/agent-launch-routing'
 import {
   buildNativeChatWorktreeMenuItems,
   importExternalWorktreeForMenu
 } from '../native-chat/composer/controls/native-chat-worktree-menu-items'
+import { buildQuickComposerStartup } from '@/hooks/composer-state/submission/quick-startup-plan'
+import { resolveRepoExecutionHostPlatform } from '@/runtime/hosts/platform/execution-host-facts'
+import { readRuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
+import type { Repo } from '../../../../shared/repository/repo-types'
+import type { WorktreeCreationRequest } from '@/lib/workspace/creation/pending-worktree-creation'
+
+const WORKTREE_ROUTE_HOST_ANSWER_WAIT_MS = 3_000
+
+export async function resolveNewSessionWorktreeLaunchRoute(args: {
+  getStore: () => AgentLaunchRouteStore
+  agent: TuiAgent
+  repoId: string
+  hostId: ExecutionHostId
+  prompt: string
+}): Promise<AgentLaunchRoute> {
+  const request = {
+    agent: args.agent,
+    preferredSurface: 'chat' as const,
+    workspace: { kind: 'git-worktree' as const, repoId: args.repoId, executionHostId: args.hostId },
+    prompt: args.prompt,
+    promptDelivery: 'auto-submit' as const
+  }
+  const wait = awaitStructuredRouteHostAnswer(
+    args.getStore(),
+    request,
+    WORKTREE_ROUTE_HOST_ANSWER_WAIT_MS
+  )
+  if (wait) {
+    await wait
+  }
+  return resolveAgentSessionLaunchRoute(args.getStore(), request)
+}
+
+export function buildTerminalFallbackStartupForNewWorktree(args: {
+  agent: TuiAgent
+  repo: Repo | undefined
+  hostId: ExecutionHostId
+  prompt: string
+  launchInputs: WorktreeCreationRequest['launchInputs']
+  route: AgentLaunchRoute
+}): Pick<WorktreeCreationRequest, 'startupPlan' | 'startup'> {
+  if (args.route === 'structured-native-chat' || !args.repo) {
+    return { startupPlan: null }
+  }
+  try {
+    const state = useAppStore.getState()
+    const launchHost = resolveRepoExecutionHostPlatform(
+      state,
+      readRuntimeStatuses(),
+      args.repo,
+      () => undefined
+    )
+    const quickStartup = buildQuickComposerStartup({
+      agent: args.agent,
+      prompt: args.prompt,
+      draftPrompt: null,
+      settings: state.settings,
+      launchHost,
+      shell: undefined,
+      isRemote: args.hostId !== 'local',
+      telemetrySource: 'sidebar',
+      launchInputs: args.launchInputs,
+      route: args.route
+    })
+    return {
+      startupPlan: quickStartup.startupPlan,
+      ...(quickStartup.backendStartup ? { startup: quickStartup.backendStartup } : {})
+    }
+  } catch {
+    return { startupPlan: null }
+  }
+}
 
 export async function resolvePrimaryWorktreeForNewSession(
   repoId: string,
@@ -17,7 +99,7 @@ export async function resolvePrimaryWorktreeForNewSession(
     const state = useAppStore.getState()
     const items = buildNativeChatWorktreeMenuItems(
       selectWorktreesByRepo(state)[repoId] ?? [],
-      state.detectedWorktreesByRepo[repoId]?.worktrees,
+      selectDetectedWorktreesByRepo(state)[repoId]?.worktrees,
       hostId
     )
     return (
@@ -44,7 +126,7 @@ export async function resolveExistingWorktreeForNewSession(
   const state = useAppStore.getState()
   const items = buildNativeChatWorktreeMenuItems(
     selectWorktreesByRepo(state)[repoId] ?? [],
-    state.detectedWorktreesByRepo[repoId]?.worktrees,
+    selectDetectedWorktreesByRepo(state)[repoId]?.worktrees,
     hostId
   )
   const matched = items.find((item) => item.worktree.id === worktreeId)

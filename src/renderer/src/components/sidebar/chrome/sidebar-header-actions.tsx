@@ -1,5 +1,5 @@
-import React, { useCallback, useRef } from 'react'
-import { FolderPlus, Plus } from 'lucide-react'
+import React, { useCallback } from 'react'
+import { Plus } from 'lucide-react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -10,51 +10,7 @@ import {
   openProjectWindowCreateComposer,
   openWorkspaceWindowCreateComposer
 } from '@/lib/workspace/creation/project-window-create-target'
-import type { AddRepoDialogEntryRequest } from '../project-admission/dialog/add-repo-dialog-types'
-import { AddProjectMenu } from '../project-admission/menu/AddProjectMenu'
 import SidebarWorkspaceOptionsMenu from '../worktree-list/controls/SidebarWorkspaceOptionsMenu'
-import { appStoreActions } from '@/store/actions'
-
-function AddProjectButton({
-  preserveWorkspaceBoardOpen,
-  onMenuOpenChange
-}: {
-  preserveWorkspaceBoardOpen: boolean
-  onMenuOpenChange?: (open: boolean) => void
-}): React.JSX.Element {
-  const t = useTranslate()
-  const openModal = appStoreActions.openModal
-  const label = t('auto.components.sidebar.SidebarHeader.addProject', 'Add project')
-  const handleOpenEntryRequest = useCallback(
-    (entryRequest: AddRepoDialogEntryRequest) => {
-      openModal('add-repo', { entryRequest })
-    },
-    [openModal]
-  )
-
-  return (
-    <AddProjectMenu
-      side="bottom"
-      align="start"
-      tooltipLabel={label}
-      tooltipSide="bottom"
-      preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
-      onOpenChange={onMenuOpenChange}
-      onOpenEntryRequest={handleOpenEntryRequest}
-    >
-      <Button
-        variant="ghost"
-        size="icon-xs"
-        type="button"
-        className="text-muted-foreground"
-        aria-label={label}
-        data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
-      >
-        <FolderPlus className="size-3.5" strokeWidth={2.25} />
-      </Button>
-    </AddProjectMenu>
-  )
-}
 
 function NewWorkspaceButton({
   preserveWorkspaceBoardOpen,
@@ -124,18 +80,6 @@ export function SidebarHeaderActions({
   /** Always-visible activity bell, placed beside New workspace so hover-only controls leave no gap. */
   activityBell?: React.ReactNode
 }): React.JSX.Element {
-  const hideAddProject = projectScoped || windowScoped
-  const openMenusRef = useRef({ options: false, addProject: false })
-  const updateMenuOpen = useCallback(
-    (menu: 'options' | 'addProject', open: boolean) => {
-      openMenusRef.current[menu] = open
-      onWorkspaceBoardMenuOpenChange(
-        openMenusRef.current.options || openMenusRef.current.addProject
-      )
-    },
-    [onWorkspaceBoardMenuOpenChange]
-  )
-
   return (
     <div className="flex shrink-0 items-center gap-1" data-sidebar-header-actions="">
       <div
@@ -150,21 +94,12 @@ export function SidebarHeaderActions({
         {agentsViewActive ? null : (
           <SidebarWorkspaceOptionsMenu
             preserveWorkspaceBoardOpen
-            onMenuOpenChange={(open) => updateMenuOpen('options', open)}
+            onMenuOpenChange={onWorkspaceBoardMenuOpenChange}
           />
         )}
       </div>
       {inboxShowing ? null : (
         <>
-          {/* The activity view lists agents, not projects. */}
-          {hideAddProject || agentsViewActive ? null : (
-            <div className="flex shrink-0 items-center">
-              <AddProjectButton
-                preserveWorkspaceBoardOpen
-                onMenuOpenChange={(open) => updateMenuOpen('addProject', open)}
-              />
-            </div>
-          )}
           {activityBell}
           {/* Scoped windows need their create affordance; the main sidebar keeps Manta's layout. */}
           {projectScoped || windowScoped ? (

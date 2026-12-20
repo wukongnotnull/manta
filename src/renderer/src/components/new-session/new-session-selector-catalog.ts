@@ -9,6 +9,7 @@ import { isMergedAwayExecutionHost } from '../../../../shared/execution-host/man
 import { isEphemeralVmRuntimeEnvironment } from '../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
 import { getFolderWorkspaceHostId } from '../../../../shared/sidebar-list/hosts/folder-workspace-host-id'
+import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
 import type {
   NewSessionCatalogSnapshot,
   NewSessionHostOption,
@@ -109,7 +110,7 @@ export function buildNewSessionProjectOptionsForHost(
   }
 
   const groupById = new Map(catalog.projectGroups.map((group) => [group.id, group]))
-  for (const folderWorkspace of catalog.folderWorkspaces) {
+  for (const folderWorkspace of selectFolderWorkspaces(catalog)) {
     if (folderWorkspace.isArchived) {
       continue
     }

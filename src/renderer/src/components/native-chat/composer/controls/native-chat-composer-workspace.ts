@@ -85,8 +85,10 @@ export function createNativeChatComposerWorkspaceSelector(
     repoId?: string
     hostId?: ExecutionHostId
     machine?: string
+    projectName?: string
     checkout?: string
     kind?: 'folder' | 'main' | 'worktree'
+    isFloating?: boolean
     path?: string
     branch?: string
     head?: string
@@ -187,11 +189,16 @@ export function createNativeChatComposerWorkspaceSelector(
         repoName !== identity.branchName
           ? repoName
           : row?.displayName
+      const projectName =
+        repoName || (kind === 'folder' ? row?.displayName?.trim() : undefined) || checkout
+      const isFloating = Boolean(worktreeId && isFloatingWorkspaceId(worktreeId))
       presentation = {
         worktreeId: row?.id,
         repoId: repo?.id,
+        projectName,
         checkout,
         kind,
+        isFloating,
         path: path ?? undefined,
         branch: row?.branch,
         head: row?.head

@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry, useAppStoreFields } from '@/store/use-app-store-keys'
+import {
+  selectFolderWorkspaces,
+  selectWorktreesByRepo
+} from '@/store/workspaces/catalog/workspace-record-fields'
 import { useShallow } from '@/store/shallow'
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
 import { buildExecutionHostRegistry } from '../../../../shared/execution-host/execution-host-registry'
@@ -29,6 +33,23 @@ import {
   useNewSessionDraftSelection
 } from './new-session-draft-store'
 import { connectNewSessionHost } from './connect-new-session-host'
+
+async function runHostConnection(
+  host: NewSessionHostOption,
+  setConnectingHostId: (
+    next: ExecutionHostId | null | ((current: ExecutionHostId | null) => ExecutionHostId | null)
+  ) => void
+): Promise<void> {
+  if (!host.connectAction) {
+    return
+  }
+  setConnectingHostId(host.hostId)
+  try {
+    await connectNewSessionHost(host)
+  } finally {
+    setConnectingHostId((current) => (current === host.hostId ? null : current))
+  }
+}
 
 export function useNewSessionViewState() {
   const [connectingHostId, setConnectingHostId] = useState<ExecutionHostId | null>(null)
@@ -62,7 +83,7 @@ export function useNewSessionViewState() {
       sshTargetLabels: s.sshTargetLabels,
       sshConnectionStates: s.sshConnectionStates,
       runtimeEnvironments: s.runtimeEnvironments,
-      folderWorkspaces: s.folderWorkspaces,
+      folderWorkspaces: selectFolderWorkspaces(s),
       projectGroups: s.projectGroups,
       activeWorktreeId: s.activeWorktreeId,
       activeRepoId: s.activeRepoId
@@ -107,7 +128,7 @@ export function useNewSessionViewState() {
   useEffect(() => {
     ensureNewSessionDraftInitialized({
       ...catalogBase,
-      worktreesByRepo: useAppStore.getState().worktreesByRepo,
+      worktreesByRepo: selectWorktreesByRepo(useAppStore.getState()),
       activeWorktreeId,
       activeRepoId,
       lockedProjectRepoId: projectClaim?.repoId ?? null
@@ -187,17 +208,11 @@ export function useNewSessionViewState() {
     [catalogBase]
   )
 
-  const handleConnectHost = useCallback(async (host: NewSessionHostOption): Promise<void> => {
-    if (!host.connectAction) {
-      return
-    }
-    setConnectingHostId(host.hostId)
-    try {
-      await connectNewSessionHost(host)
-    } finally {
-      setConnectingHostId((current) => (current === host.hostId ? null : current))
-    }
-  }, [])
+  const handleConnectHost = useCallback(
+    async (host: NewSessionHostOption): Promise<void> =>
+      runHostConnection(host, setConnectingHostId),
+    []
+  )
 
   const handleSelectProject = useCallback(
     (project: NewSessionProjectSelection): void => setNewSessionDraftProject(project),
@@ -214,7 +229,7 @@ export function useNewSessionViewState() {
         defaultBaseBranch
       })
     },
-    [selectedProjectOption?.isGit, selectedRepo?.worktreeBaseRef, targetWorktree?.branch]
+    [selectedProjectOption, selectedRepo, targetWorktree]
   )
 
   const handleSelectBaseBranch = useCallback(

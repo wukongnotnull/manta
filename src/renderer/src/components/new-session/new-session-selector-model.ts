@@ -8,6 +8,10 @@ import { getFolderWorkspaceHostId } from '../../../../shared/sidebar-list/hosts/
 import { parseWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import type { Worktree } from '../../../../shared/worktree/types'
 import {
+  selectFolderWorkspaces,
+  selectWorktreesByRepo
+} from '@/store/workspaces/catalog/workspace-record-fields'
+import {
   buildNewSessionHostOptions,
   buildNewSessionProjectOptionsForHost,
   resolveCanonicalHostId
@@ -96,7 +100,9 @@ export function resolveInitialNewSessionSelection(
   if (catalog.activeWorktreeId) {
     const parsed = parseWorkspaceKey(catalog.activeWorktreeId)
     if (parsed?.type === 'folder') {
-      const folder = catalog.folderWorkspaces.find((fw) => fw.id === parsed.folderWorkspaceId)
+      const folder = selectFolderWorkspaces(catalog).find(
+        (fw) => fw.id === parsed.folderWorkspaceId
+      )
       if (folder && !folder.isArchived) {
         const group = catalog.projectGroups.find((g) => g.id === folder.projectGroupId)
         const hostId = resolveCanonicalHostId(
@@ -123,7 +129,10 @@ export function resolveInitialNewSessionSelection(
         }
       }
     } else {
-      const activeWorktree = findWorktreeById(catalog.worktreesByRepo, catalog.activeWorktreeId)
+      const activeWorktree = findWorktreeById(
+        selectWorktreesByRepo(catalog),
+        catalog.activeWorktreeId
+      )
       if (activeWorktree) {
         const repo = catalog.repos.find((candidate) => candidate.id === activeWorktree.repoId)
         if (repo && !repo.hiddenAt) {
@@ -254,8 +263,9 @@ export function reconcileNewSessionSelection(
   }
 
   const hostOptions = buildNewSessionHostOptions(catalog.hosts)
-  const resolvedHostId = hostOptions.some((option) => option.hostId === previous.hostId)
-    ? previous.hostId
+  const canonicalHostId = resolveCanonicalHostId(previous.hostId, catalog.hosts)
+  const resolvedHostId = hostOptions.some((option) => option.hostId === canonicalHostId)
+    ? canonicalHostId
     : (hostOptions[0]?.hostId ?? LOCAL_EXECUTION_HOST_ID)
 
   const projectsOnHost = buildNewSessionProjectOptionsForHost(resolvedHostId, catalog)
@@ -279,7 +289,7 @@ export function reconcileNewSessionSelection(
     nextBaseBranch = null
   } else if (nextWorktreeMode.kind === 'existing-worktree' && nextProject?.kind === 'repo') {
     const targetWorktreeId = nextWorktreeMode.worktreeId
-    const repoWorktrees = catalog.worktreesByRepo[nextProject.repoId] ?? []
+    const repoWorktrees = selectWorktreesByRepo(catalog)[nextProject.repoId] ?? []
     if (!repoWorktrees.some((wt) => wt.id === targetWorktreeId)) {
       nextWorktreeMode = { kind: 'local-checkout' }
     }

@@ -189,31 +189,6 @@ export const getChatBehaviorEntriesByKey = createLocalizedCatalog(() => ({
       )
     ]
   },
-  composerDetails: {
-    targetSectionId: 'chat-composer-details',
-    title: translate(
-      'components.settings.nativeChat.displayFolderAndBranchDetailsTitle',
-      'Show folder and branch'
-    ),
-    keywords: [
-      ...translateSearchKeyword(
-        'components.settings.nativeChat.composerDetailsSearchComposer',
-        'composer'
-      ),
-      ...translateSearchKeyword(
-        'components.settings.nativeChat.composerDetailsSearchRow',
-        'bottom row'
-      ),
-      ...translateSearchKeyword(
-        'components.settings.nativeChat.composerDetailsSearchBranch',
-        'branch'
-      ),
-      ...translateSearchKeyword(
-        'components.settings.nativeChat.composerDetailsSearchFolder',
-        'folder'
-      )
-    ]
-  },
   continueInTerminalButton: {
     targetSectionId: 'chat-continue-in-terminal-button',
     title: translate(

@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { GitBranch } from 'lucide-react'
+import { ChevronDown, GitBranch } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useWorktreeGitOwnerTarget } from '@/components/right-sidebar/source-control/sync/worktree-git-owner-target'
@@ -15,6 +15,7 @@ export function NativeChatComposerBranchPicker({
   branch,
   turnActive,
   textClassName,
+  headerStyle = false,
   onCopyBranch,
   fallback
 }: {
@@ -25,7 +26,8 @@ export function NativeChatComposerBranchPicker({
   branch: string
   /** This chat's own turn; the picker names it instead of a generic agent. */
   turnActive: boolean
-  textClassName: string
+  textClassName?: string
+  headerStyle?: boolean
   onCopyBranch: () => void
   /** Shown while the copy's owner is unresolved, so no git call can reach another host's copy. */
   fallback: React.ReactNode
@@ -57,21 +59,29 @@ export function NativeChatComposerBranchPicker({
           : undefined
       }
       refreshOnOpen
+      side="top"
       onCopyBranch={onCopyBranch}
       onLanded={onLanded}
       trigger={
         <Button
           type="button"
-          variant="ghost"
+          variant={headerStyle ? 'ghost-muted-disclosure' : 'ghost'}
           size="xs"
-          className="h-5.5 min-w-0 max-w-full shrink justify-start"
+          className={
+            headerStyle
+              ? 'min-w-0 max-w-44 shrink justify-start'
+              : 'min-w-0 max-w-full shrink justify-start'
+          }
           title={branch}
           aria-label={t('sourceControl.branchPicker.switch', 'Switch branch: {{branch}}', {
             branch
           })}
         >
-          <GitBranch className="size-3" aria-hidden />
-          <span className={`${textClassName} font-mono`}>{branch}</span>
+          <GitBranch className={headerStyle ? 'size-3.5 shrink-0' : 'size-3'} aria-hidden />
+          <span className={headerStyle ? 'truncate font-mono' : `${textClassName ?? ''} font-mono`}>
+            {branch}
+          </span>
+          {headerStyle ? <ChevronDown className="size-3 shrink-0 opacity-60" aria-hidden /> : null}
         </Button>
       }
     />

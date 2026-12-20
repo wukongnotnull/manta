@@ -30,7 +30,7 @@ import type { NewSessionWorktreeMode } from './new-session-selector-types'
 
 const TRIGGER_LAYOUT_CLASS = 'min-w-0 max-w-44 shrink justify-start'
 
-function NewWorktreeBaseBranchPicker({
+export function NewWorktreeBaseBranchPicker({
   repo,
   hostId,
   worktrees,
@@ -97,14 +97,22 @@ function NewWorktreeBaseBranchPicker({
   const currentRef = baseBranch ?? effectiveDefault
 
   const { options, labels } = useMemo(() => {
+    const trimmed = query.trim().toLowerCase()
+    const matchesQuery = (ref: string): boolean =>
+      !trimmed || branchRefLabel(ref).toLowerCase().includes(trimmed)
     const merged = new Set<string>()
-    if (effectiveDefault) {
+    if (effectiveDefault && matchesQuery(effectiveDefault)) {
       merged.add(effectiveDefault)
     }
     for (const wt of worktrees) {
       const normalized = wt.branch.trim().replace(/^refs\/heads\//, '')
       if (normalized) {
-        merged.add(searchResults.includes(normalized) ? normalized : `refs/heads/${normalized}`)
+        const candidate = searchResults.includes(normalized)
+          ? normalized
+          : `refs/heads/${normalized}`
+        if (matchesQuery(candidate)) {
+          merged.add(candidate)
+        }
       }
     }
     for (const ref of searchResults) {
@@ -114,7 +122,7 @@ function NewWorktreeBaseBranchPicker({
     const labelMap = branchRefLabels(list)
     list.sort((a, b) => (labelMap.get(a) ?? a).localeCompare(labelMap.get(b) ?? b))
     return { options: list, labels: labelMap }
-  }, [effectiveDefault, searchResults, worktrees])
+  }, [effectiveDefault, query, searchResults, worktrees])
 
   const displayLabel = currentRef
     ? branchRefLabel(currentRef)
@@ -314,6 +322,7 @@ function LiveCheckoutBranchPicker({
       target={target}
       branch={identity.branchName}
       refreshOnOpen
+      side="top"
       onCopyBranch={() => void copyValue(identity.branchName)}
       onLanded={onLanded}
       trigger={
