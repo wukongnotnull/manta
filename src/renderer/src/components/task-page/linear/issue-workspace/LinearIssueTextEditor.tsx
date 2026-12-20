@@ -187,11 +187,7 @@ export function LinearIssueTextEditor({
             )}
           />
           <div className="pointer-events-none absolute bottom-1.5 right-2 z-10 flex items-center gap-1 text-3xs text-muted-foreground/75 opacity-0 transition-opacity peer-focus:opacity-100">
-            <ShortcutKeyCombo
-              keys={['↵']}
-              size="compact"
-              keyCapClassName="h-4 min-w-4 select-none border-border bg-muted/70 px-1 font-mono text-3xs shadow-xs"
-            />
+            <ShortcutKeyCombo keys={['↵']} size="compact" className="select-none" />
             <span>{t('auto.components.LinearIssueTextEditor.947ba2d6f4', 'to save')}</span>
           </div>
           {savingField === 'title' ? (

@@ -75,8 +75,6 @@ export function CmdJPaletteTipDialog({
                   keys={displayShortcutKeys}
                   doubleTap={worktreePaletteShortcut.doubleTap}
                   className="ml-0.5 align-middle"
-                  keyCapClassName="rounded-md border-border bg-card px-2 py-0.5 font-mono text-base font-medium text-foreground shadow-none"
-                  separatorClassName="mx-0.5 text-base text-muted-foreground"
                 />
               </>
             ) : null}

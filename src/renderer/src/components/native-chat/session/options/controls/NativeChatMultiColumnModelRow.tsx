@@ -102,9 +102,7 @@ export function NativeChatMultiColumnModelRow({
         <ShortcutKeyCombo
           keys={[prefix === '⌘' ? '⌘' : 'Ctrl', String(shortcutNumber)]}
           size="compact"
-          className="shrink-0 gap-0.5"
-          keyCapClassName="border-0 bg-muted px-1 py-0.5 font-sans text-3xs leading-none"
-          separatorClassName="text-3xs text-muted-foreground"
+          className="shrink-0"
         />
       ) : null}
     </div>

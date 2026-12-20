@@ -231,7 +231,6 @@ export function CheckDetailsPanel({
                 type="button"
                 variant="ghost"
                 size="xs"
-                className="h-7 gap-1 px-2 text-2xs"
                 onClick={(event) => openAppHttpLink(openUrl, { event })}
               >
                 {t('auto.components.PullRequestPage.1b14d0a69c', 'Open in GitHub')}
