@@ -33,7 +33,7 @@ const buttonVariants = cva(
         default: primaryButtonClasses,
         combobox: SELECT_FIELD_CLASS,
         'picker-item':
-          'w-full min-w-0 justify-start text-left font-normal whitespace-normal wrap-anywhere hover:bg-accent aria-pressed:bg-selected aria-pressed:font-medium focus-visible:ring-inset',
+          'w-full min-w-0 justify-start text-left font-normal whitespace-normal wrap-anywhere hover:bg-accent data-[picker-highlighted=true]:bg-accent aria-pressed:bg-selected aria-pressed:font-medium focus-visible:ring-inset',
         'composer-primary': `${primaryButtonClasses} ${composerDisabledButtonClasses}`,
         'composer-secondary': `${secondaryButtonClasses} ${composerDisabledButtonClasses}`,
         destructive:

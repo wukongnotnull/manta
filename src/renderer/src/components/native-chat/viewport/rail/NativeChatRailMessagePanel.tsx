@@ -220,7 +220,7 @@ export function NativeChatRailMessagePanel({
       }}
       className={cn(
         MENU_SURFACE_CLASS,
-        'absolute top-1/2 left-[44px] z-20 flex max-h-[60%] w-[300px] -translate-y-1/2 flex-col rounded-[10px] p-0'
+        'absolute top-1/2 left-[44px] z-20 flex max-h-[60%] w-[min(300px,calc(100%-56px))] -translate-y-1/2 flex-col rounded-xl p-0'
       )}
     >
       <div className="relative m-2 mb-0 flex shrink-0 items-center gap-2">

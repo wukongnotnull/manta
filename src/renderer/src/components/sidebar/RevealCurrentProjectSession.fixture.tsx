@@ -272,6 +272,11 @@ export const secondaryWorktreeSessionRevealed = defineFixture({
     if (activeRow.dataset.scrollRevealHighlight !== 'true') {
       throw new Error('Expected active project session row to have reveal highlight')
     }
+    if (activeRow.tabIndex !== 0) {
+      throw new Error(
+        `Expected project session row to be keyboard focusable, got tabIndex=${activeRow.tabIndex}`
+      )
+    }
     const scrollerRect = scroller.getBoundingClientRect()
     const rowRect = activeRow.getBoundingClientRect()
     if (rowRect.top < scrollerRect.top || rowRect.bottom > scrollerRect.bottom + 1) {

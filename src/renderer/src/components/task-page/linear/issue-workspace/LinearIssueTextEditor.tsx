@@ -1,4 +1,5 @@
 import { useFieldError, useSubmitAttempt } from '@/components/ui/field-error'
+import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { writeLinearIssue } from '@/lib/work-items/linear/linear-issue-write'
 import { taskProviderErrorMessage } from '@/lib/work-items/task-provider-error-copy'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
@@ -164,7 +165,7 @@ export function LinearIssueTextEditor({
   const titleClass =
     density === 'page'
       ? 'text-[28px] font-semibold leading-tight'
-      : 'text-[15px] font-semibold leading-tight'
+      : 'text-heading font-semibold leading-tight'
   return (
     <div className="min-w-0">
       {fields !== 'description' ? (
@@ -185,10 +186,12 @@ export function LinearIssueTextEditor({
               titleClass
             )}
           />
-          <div className="pointer-events-none absolute bottom-1.5 right-2 z-10 flex items-center gap-1 text-[10px] text-muted-foreground/75 opacity-0 transition-opacity peer-focus:opacity-100">
-            <kbd className="inline-flex h-4 min-w-4 select-none items-center justify-center rounded border border-border bg-muted/70 px-1 font-mono text-[9px] font-medium shadow-xs">
-              ↵
-            </kbd>
+          <div className="pointer-events-none absolute bottom-1.5 right-2 z-10 flex items-center gap-1 text-3xs text-muted-foreground/75 opacity-0 transition-opacity peer-focus:opacity-100">
+            <ShortcutKeyCombo
+              keys={['↵']}
+              size="compact"
+              keyCapClassName="h-4 min-w-4 select-none border-border bg-muted/70 px-1 font-mono text-3xs shadow-xs"
+            />
             <span>{t('auto.components.LinearIssueTextEditor.947ba2d6f4', 'to save')}</span>
           </div>
           {savingField === 'title' ? (

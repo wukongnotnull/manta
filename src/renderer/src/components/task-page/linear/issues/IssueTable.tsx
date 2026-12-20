@@ -56,10 +56,10 @@ export function TaskPageLinearIssueTable({
               }}
               className="flex h-9 w-full cursor-pointer items-center justify-start gap-2 rounded-md bg-muted/35 rail-page-row-gutter py-2 text-left text-sm font-medium whitespace-nowrap transition-all hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring dark:hover:bg-accent/50"
             >
-              <span className="min-w-0 truncate text-[13px] font-medium text-foreground">
+              <span className="min-w-0 truncate text-footnote font-medium text-foreground">
                 {row.label}
               </span>
-              <span className="shrink-0 text-[11px] text-muted-foreground">{row.count}</span>
+              <span className="shrink-0 text-2xs text-muted-foreground">{row.count}</span>
               <ChevronDown
                 className={cn(
                   'size-3 shrink-0 text-muted-foreground transition-transform',
@@ -112,7 +112,7 @@ export function TaskPageLinearIssueTable({
             style={linearIssueGridStyle}
           >
             <div className="flex min-w-0 items-center gap-2 max-lg:!hidden">
-              <span className="min-w-0 truncate font-mono text-[12px] text-muted-foreground">
+              <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">
                 {issue.identifier}
               </span>
             </div>
@@ -123,10 +123,10 @@ export function TaskPageLinearIssueTable({
                   {effectiveLinearDisplayProperties.has('priority') ? (
                     <LinearPriorityIcon priority={issue.priority} />
                   ) : null}
-                  <span className="shrink-0 font-mono text-[11px] text-muted-foreground lg:hidden">
+                  <span className="shrink-0 font-mono text-2xs text-muted-foreground lg:hidden">
                     {issue.identifier}
                   </span>
-                  <h3 className="min-w-0 truncate text-[13px] font-medium text-foreground">
+                  <h3 className="min-w-0 truncate text-footnote font-medium text-foreground">
                     {issue.title}
                   </h3>
                 </div>
@@ -141,18 +141,18 @@ export function TaskPageLinearIssueTable({
                   />
                 ) : null}
                 {effectiveLinearDisplayProperties.has('assignee') ? (
-                  <span className="min-w-0 truncate text-[11px] text-muted-foreground">
+                  <span className="min-w-0 truncate text-2xs text-muted-foreground">
                     {issue.assignee?.displayName ??
                       t('auto.components.TaskPage.42a9160321', 'Unassigned')}
                   </span>
                 ) : null}
                 {effectiveLinearDisplayProperties.has('team') ? (
-                  <span className="min-w-0 truncate text-[11px] text-muted-foreground">
+                  <span className="min-w-0 truncate text-2xs text-muted-foreground">
                     {teamLabel}
                   </span>
                 ) : null}
                 {attachedWorkspaceLabel ? (
-                  <span className="inline-flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground">
+                  <span className="inline-flex min-w-0 items-center gap-1 text-2xs text-muted-foreground">
                     <FolderOpen className="size-3 shrink-0" />
                     <span className="truncate">{attachedWorkspaceLabel}</span>
                   </span>
@@ -165,13 +165,13 @@ export function TaskPageLinearIssueTable({
                 {labels.map((label) => (
                   <span
                     key={label}
-                    className="max-w-[150px] truncate rounded-full border border-border/50 bg-muted/35 px-1.5 py-0.5 text-[11px] text-muted-foreground"
+                    className="max-w-[150px] truncate rounded-full border border-border/50 bg-muted/35 px-1.5 py-0.5 text-2xs text-muted-foreground"
                   >
                     {label}
                   </span>
                 ))}
                 {issue.labels.length > labels.length ? (
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-2xs text-muted-foreground">
                     +{issue.labels.length - labels.length}
                   </span>
                 ) : null}
@@ -179,7 +179,7 @@ export function TaskPageLinearIssueTable({
             ) : null}
 
             {effectiveLinearDisplayProperties.has('team') ? (
-              <div className="block min-w-0 text-[12px] text-muted-foreground max-lg:!hidden">
+              <div className="block min-w-0 text-xs text-muted-foreground max-lg:!hidden">
                 <div className="truncate">{teamLabel}</div>
               </div>
             ) : null}
@@ -199,7 +199,7 @@ export function TaskPageLinearIssueTable({
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <div
-                      className="flex size-5 shrink-0 items-center justify-center rounded-full border border-border/50 bg-muted/40 text-[10px] text-muted-foreground"
+                      className="flex size-5 shrink-0 items-center justify-center rounded-full border border-border/50 bg-muted/40 text-3xs text-muted-foreground"
                       aria-label={
                         issue.assignee?.displayName ??
                         t('auto.components.TaskPage.42a9160321', 'Unassigned')
@@ -227,7 +227,7 @@ export function TaskPageLinearIssueTable({
             {effectiveLinearDisplayProperties.has('updated') ? (
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <div className="block min-w-0 truncate text-[12px] text-muted-foreground max-lg:!hidden">
+                  <div className="block min-w-0 truncate text-xs text-muted-foreground max-lg:!hidden">
                     {formatRelativeTime(issue.updatedAt)}
                   </div>
                 </TooltipTrigger>

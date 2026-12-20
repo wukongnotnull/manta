@@ -7,6 +7,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { translateHostDisplayLabel } from '@/runtime/hosts/display/execution-host-label'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import type { NewSessionHostOption } from './new-session-selector-types'
+import { usePickerListboxNavigation } from './use-picker-listbox-navigation'
 
 const TRIGGER_LAYOUT_CLASS = 'min-w-0 max-w-44 shrink justify-start'
 
@@ -29,6 +30,7 @@ export function NewSessionHostPicker({
 }): React.JSX.Element {
   const t = useTranslate()
   const [open, setOpen] = useState(false)
+  const { containerRef, onKeyDown, onPointerMove } = usePickerListboxNavigation({ open })
   const selected = hosts.find((item) => item.hostId === selectedHostId) ?? hosts[0]
   const selectedLabel = selected
     ? selected.isLocal
@@ -83,7 +85,12 @@ export function NewSessionHostPicker({
             wheelScroll
             className="w-60 max-w-[calc(100vw-24px)]"
           >
-            <div className="p-1">
+            <div
+              ref={containerRef}
+              onKeyDown={onKeyDown}
+              onPointerMove={onPointerMove}
+              className="p-1"
+            >
               <div
                 role="listbox"
                 aria-label={t('components.newSession.host.ariaLabel', 'Host')}

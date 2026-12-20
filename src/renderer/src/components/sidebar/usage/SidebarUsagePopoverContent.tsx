@@ -180,36 +180,47 @@ export function SidebarUsagePopoverContent({
       {/* Footer */}
       {actionsAvailable ? (
         <div className="flex items-center justify-between gap-2 border-t border-border/70 px-2 py-1.5">
-          <Button
-            type="button"
-            variant="ghost-muted"
-            size="xs"
+          <UsageFooterAction
+            projectScoped={projectScoped}
             onClick={() => handleOpenProviderAccounts(null, onClose)}
-            title={
-              projectScoped
-                ? t('sidebar.projectWindow.settingsOpensInMain', 'Settings (opens in main window)')
-                : undefined
-            }
           >
             <Users className="size-3" aria-hidden="true" />
             {t('sidebar.usage.manageAccounts', 'Manage accounts')}
-          </Button>
-          <Button
-            type="button"
-            variant="ghost-muted"
-            size="xs"
-            onClick={() => handleOpenStats(onClose)}
-            title={
-              projectScoped
-                ? t('sidebar.projectWindow.settingsOpensInMain', 'Settings (opens in main window)')
-                : undefined
-            }
-          >
+          </UsageFooterAction>
+          <UsageFooterAction projectScoped={projectScoped} onClick={() => handleOpenStats(onClose)}>
             <BarChart3 className="size-3" aria-hidden="true" />
             {t('sidebar.usage.detailedStats', 'Detailed stats')}
-          </Button>
+          </UsageFooterAction>
         </div>
       ) : null}
     </div>
+  )
+}
+
+function UsageFooterAction({
+  projectScoped,
+  onClick,
+  children
+}: {
+  projectScoped: boolean
+  onClick: () => void
+  children: React.ReactNode
+}): React.JSX.Element {
+  const t = useTranslate()
+  const button = (
+    <Button type="button" variant="ghost-muted" size="xs" onClick={onClick}>
+      {children}
+    </Button>
+  )
+  if (!projectScoped) {
+    return button
+  }
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{button}</TooltipTrigger>
+      <TooltipContent side="top" sideOffset={4}>
+        {t('sidebar.projectWindow.settingsOpensInMain', 'Settings (opens in main window)')}
+      </TooltipContent>
+    </Tooltip>
   )
 }

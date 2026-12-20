@@ -243,9 +243,7 @@ export function SidebarUsageProviderRow({
                     })}
                   </div>
                 ) : p.prepaidBalance ? (
-                  <div className="-ml-[30px]">
-                    <PrepaidBalanceRosterSummary balance={p.prepaidBalance} />
-                  </div>
+                  <PrepaidBalanceRosterSummary balance={p.prepaidBalance} inset={false} />
                 ) : null}
                 {soonestReset ? (
                   <div className="text-3xs text-muted-foreground">{soonestReset}</div>
@@ -268,7 +266,7 @@ export function SidebarUsageProviderRow({
                 'inline-flex transition-opacity duration-150',
                 isRefreshing || showAlwaysRefresh || expanded
                   ? 'opacity-100'
-                  : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
+                  : 'can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100'
               )}
             >
               <Button

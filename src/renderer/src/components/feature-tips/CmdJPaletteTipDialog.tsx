@@ -1,7 +1,12 @@
 import type { JSX } from 'react'
 import type { FeatureTip } from '../../../../shared/feature-education/feature-tips'
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { formatShortcutLabel, useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
+import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
+import {
+  formatShortcutLabel,
+  useShortcutKeyDetails,
+  useShortcutLabel
+} from '@/lib/keyboard/useShortcutLabel'
 import { CmdJPaletteFeatureTipVisual } from './CmdJPaletteFeatureTipVisual'
 import { FeatureTipActions } from './FeatureTipActions'
 import { getLocalizedFeatureTipCopy } from './feature-tip-localized-copy'
@@ -32,10 +37,17 @@ export function CmdJPaletteTipDialog({
   const t = useTranslate()
   // Use the live binding for rebindings and platform-specific shortcuts.
   const worktreePaletteShortcutLabel = useShortcutLabel('worktree.palette')
+  const worktreePaletteShortcut = useShortcutKeyDetails('worktree.palette')
   const displayShortcutLabel =
     worktreePaletteShortcutLabel !== 'Unassigned'
       ? worktreePaletteShortcutLabel
       : formatShortcutLabel('worktree.palette')
+  const displayShortcutKeys =
+    worktreePaletteShortcut.keys.length > 0
+      ? worktreePaletteShortcut.keys
+      : displayShortcutLabel
+        ? [displayShortcutLabel]
+        : []
   // Split the translated placeholder to render the shortcut as an inline key chip.
   const copy = getLocalizedFeatureTipCopy(tip)
   const titleParts = copy.title.split('<shortcut>')
@@ -56,12 +68,16 @@ export function CmdJPaletteTipDialog({
           {/* Keep the shortcut inline so wide Windows/Linux bindings wrap naturally. */}
           <DialogTitle className="text-2xl font-semibold leading-tight tracking-tight md:text-[1.75rem]">
             {titlePrefix.trimEnd()}
-            {displayShortcutLabel ? (
+            {displayShortcutKeys.length > 0 ? (
               <>
                 {' '}
-                <kbd className="ml-0.5 inline-flex items-center whitespace-nowrap rounded-md border border-border bg-card px-2 py-0.5 align-middle font-mono text-base font-medium text-foreground">
-                  {displayShortcutLabel}
-                </kbd>
+                <ShortcutKeyCombo
+                  keys={displayShortcutKeys}
+                  doubleTap={worktreePaletteShortcut.doubleTap}
+                  className="ml-0.5 align-middle"
+                  keyCapClassName="rounded-md border-border bg-card px-2 py-0.5 font-mono text-base font-medium text-foreground shadow-none"
+                  separatorClassName="mx-0.5 text-base text-muted-foreground"
+                />
               </>
             ) : null}
             {titleSuffix ? ` ${titleSuffix}` : null}

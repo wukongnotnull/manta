@@ -36,7 +36,7 @@ import {
 const EMPTY_WORKTREES: readonly Worktree[] = []
 
 const READONLY_CHIP =
-  'inline-flex h-6 min-w-0 max-w-48 shrink items-center gap-1 rounded-md px-1.5 text-xs font-medium text-muted-foreground select-none'
+  'inline-flex h-6 min-w-0 max-w-48 shrink items-center gap-1 rounded-md px-1.5 text-xs font-normal text-muted-foreground select-none'
 
 export function NativeChatComposerWorkspace({
   terminalTabId,
@@ -168,6 +168,21 @@ export function NativeChatComposerWorkspace({
     pendingEntry?.request.baseBranch?.trim() ||
     (identity?.kind === 'branch' ? identity.branchName : undefined)
 
+  const hasReadonlyContext = Boolean(hostId || projectName)
+  const hasInteractiveTarget = !isPending && (kind === 'main' || kind === 'worktree')
+  const remoteHostChip = (
+    <span data-native-chat-workspace-host="" className={READONLY_CHIP}>
+      <Server className="size-3.5 shrink-0" aria-hidden />
+      <span className="truncate">{displayedMachine}</span>
+    </span>
+  )
+  const projectChip = (
+    <span data-native-chat-workspace-project="" className={READONLY_CHIP}>
+      <Folder className="size-3.5 shrink-0" aria-hidden />
+      <span className="truncate">{projectName}</span>
+    </span>
+  )
+
   return (
     <div
       data-native-chat-workspace-header=""
@@ -176,45 +191,37 @@ export function NativeChatComposerWorkspace({
       {hostId ? (
         hostId === 'local' ? (
           <LocalHostChip name={displayedMachine ?? ''} />
-        ) : (
+        ) : displayedMachine ? (
           <Tooltip>
-            <TooltipTrigger asChild>
-              <span
-                data-native-chat-workspace-host=""
-                className={READONLY_CHIP}
-                title={displayedMachine}
-              >
-                <Server className="size-3.5 shrink-0" aria-hidden />
-                <span className="truncate">{displayedMachine}</span>
-              </span>
-            </TooltipTrigger>
-            {displayedMachine ? (
-              <TooltipContent side="top" sideOffset={4}>
-                {displayedMachine}
-              </TooltipContent>
-            ) : null}
+            <TooltipTrigger asChild>{remoteHostChip}</TooltipTrigger>
+            <TooltipContent side="top" sideOffset={4}>
+              {displayedMachine}
+            </TooltipContent>
           </Tooltip>
+        ) : (
+          remoteHostChip
         )
       ) : null}
 
       {projectName ? (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <span
-              data-native-chat-workspace-project=""
-              className={READONLY_CHIP}
-              title={path ?? projectName}
-            >
-              <Folder className="size-3.5 shrink-0" aria-hidden />
-              <span className="truncate">{projectName}</span>
-            </span>
-          </TooltipTrigger>
-          {path ? (
+        path ? (
+          <Tooltip>
+            <TooltipTrigger asChild>{projectChip}</TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>
               {path}
             </TooltipContent>
-          ) : null}
-        </Tooltip>
+          </Tooltip>
+        ) : (
+          projectChip
+        )
+      ) : null}
+
+      {hasReadonlyContext && hasInteractiveTarget ? (
+        <span
+          aria-hidden="true"
+          data-native-chat-workspace-divider=""
+          className="mx-0.5 h-3 w-px shrink-0 bg-border"
+        />
       ) : null}
 
       {isPending ? (
@@ -315,8 +322,8 @@ function LocalHostChip({ name }: { name: string }): React.JSX.Element {
   const chip = (
     <span
       data-native-chat-workspace-host=""
+      data-machine-name={published || undefined}
       className={READONLY_CHIP}
-      title={published || undefined}
     >
       <Monitor className="size-3.5 shrink-0" aria-hidden />
       <span className="truncate">{label}</span>

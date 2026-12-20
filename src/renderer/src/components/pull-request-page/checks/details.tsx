@@ -55,13 +55,13 @@ export function CheckDetailsPanel({
   return (
     <div className="mx-2 mb-2 mt-1 min-w-0 rounded-md border border-border/50 bg-muted/20 px-3 py-2">
       {state?.loading && !state.error ? (
-        <div className="flex items-center gap-2 py-2 text-[12px] text-muted-foreground">
+        <div className="flex items-center gap-2 py-2 text-xs text-muted-foreground">
           <LoaderCircle className="size-3.5 animate-spin" />
           {t('auto.components.PullRequestPage.d8e82b7f15', 'Loading check details…')}
         </div>
       ) : (
         <div className="flex min-w-0 flex-col gap-2">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-2xs text-muted-foreground">
             <span>
               {t('auto.components.PullRequestPage.662bc2998d', 'Status:')}{' '}
               {details ? getCheckStatusLabel(detailsStatusCheck, t) : getCheckStatusLabel(check, t)}
@@ -86,7 +86,7 @@ export function CheckDetailsPanel({
 
           {state?.error && (
             <div role="alert" className="flex min-w-0 items-start justify-between gap-2">
-              <div className="min-w-0 break-words text-[12px] text-destructive">{state.error}</div>
+              <div className="min-w-0 break-words text-xs text-destructive">{state.error}</div>
               <Button
                 type="button"
                 variant="outline"
@@ -107,20 +107,20 @@ export function CheckDetailsPanel({
           {hasOutput && (
             <div className="min-w-0 rounded-md border border-border/40 bg-background/70 px-2.5 py-2">
               {details?.title && (
-                <div className="mb-1 text-[12px] font-medium text-foreground">{details.title}</div>
+                <div className="mb-1 text-xs font-medium text-foreground">{details.title}</div>
               )}
               {details?.summary && (
                 <CommentMarkdown
                   content={details.summary}
                   variant="document"
-                  className="min-w-0 max-w-full overflow-hidden break-words text-[12px] leading-relaxed [&_a]:break-all [&_code]:break-words [&_pre]:max-w-full"
+                  className="min-w-0 max-w-full overflow-hidden break-words text-xs leading-relaxed [&_a]:break-all [&_code]:break-words [&_pre]:max-w-full"
                 />
               )}
               {details?.text && (
                 <CommentMarkdown
                   content={details.text}
                   variant="document"
-                  className="mt-2 min-w-0 max-w-full overflow-hidden break-words text-[12px] leading-relaxed [&_a]:break-all [&_code]:break-words [&_pre]:max-w-full"
+                  className="mt-2 min-w-0 max-w-full overflow-hidden break-words text-xs leading-relaxed [&_a]:break-all [&_code]:break-words [&_pre]:max-w-full"
                 />
               )}
             </div>
@@ -128,7 +128,7 @@ export function CheckDetailsPanel({
 
           {hasAnnotations && (
             <div className="min-w-0 rounded-md border border-border/40 bg-background/70">
-              <div className="border-b border-border/40 px-2.5 py-1.5 text-[11px] font-medium text-foreground">
+              <div className="border-b border-border/40 px-2.5 py-1.5 text-2xs font-medium text-foreground">
                 {t('auto.components.PullRequestPage.8432d17901', 'Annotations')}
               </div>
               <div className="flex flex-col">
@@ -136,32 +136,32 @@ export function CheckDetailsPanel({
                   <div
                     key={key}
                     className={cn(
-                      'min-w-0 px-2.5 py-2 text-[12px]',
+                      'min-w-0 px-2.5 py-2 text-xs',
                       index > 0 && 'border-t border-border/30'
                     )}
                   >
                     <div className="flex min-w-0 items-center gap-2">
-                      <span className="min-w-0 truncate font-mono text-[11px] text-muted-foreground">
+                      <span className="min-w-0 truncate font-mono text-2xs text-muted-foreground">
                         {annotation.path ??
                           t('auto.components.PullRequestPage.35a0573f41', 'Annotation')}
                         {annotation.startLine ? `:${annotation.startLine}` : ''}
                       </span>
                       {annotation.annotationLevel && (
-                        <span className="shrink-0 text-[11px] text-muted-foreground">
+                        <span className="shrink-0 text-2xs text-muted-foreground">
                           {annotation.annotationLevel}
                         </span>
                       )}
                     </div>
                     {annotation.title && (
-                      <div className="mt-1 text-[12px] font-medium text-foreground">
+                      <div className="mt-1 text-xs font-medium text-foreground">
                         {annotation.title}
                       </div>
                     )}
-                    <div className="mt-1 break-words text-[12px] text-foreground">
+                    <div className="mt-1 break-words text-xs text-foreground">
                       {annotation.message}
                     </div>
                     {annotation.rawDetails && (
-                      <pre className="mt-1 whitespace-pre-wrap rounded bg-muted/40 p-2 font-mono text-[11px] text-muted-foreground">
+                      <pre className="mt-1 whitespace-pre-wrap rounded bg-muted/40 p-2 font-mono text-2xs text-muted-foreground">
                         {annotation.rawDetails}
                       </pre>
                     )}
@@ -173,7 +173,7 @@ export function CheckDetailsPanel({
 
           {hasJobs && (
             <div className="min-w-0 rounded-md border border-border/40 bg-background/70">
-              <div className="border-b border-border/40 px-2.5 py-1.5 text-[11px] font-medium text-foreground">
+              <div className="border-b border-border/40 px-2.5 py-1.5 text-2xs font-medium text-foreground">
                 {t('auto.components.PullRequestPage.7720c9c3f5', 'Jobs')}
               </div>
               <div className="flex flex-col">
@@ -183,10 +183,10 @@ export function CheckDetailsPanel({
                     className={cn('min-w-0 px-2.5 py-2', index > 0 && 'border-t border-border/30')}
                   >
                     <div className="flex min-w-0 items-center gap-2">
-                      <span className="min-w-0 flex-1 truncate text-[12px] font-medium text-foreground">
+                      <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground">
                         {job.name}
                       </span>
-                      <span className="shrink-0 text-[11px] text-muted-foreground">
+                      <span className="shrink-0 text-2xs text-muted-foreground">
                         {job.conclusion ??
                           job.status ??
                           t('auto.components.PullRequestPage.77d9388fb0', 'unknown')}
@@ -197,7 +197,7 @@ export function CheckDetailsPanel({
                         {job.steps.map((step) => (
                           <div
                             key={step.name}
-                            className="flex min-w-0 items-center gap-2 text-[11px] text-muted-foreground"
+                            className="flex min-w-0 items-center gap-2 text-2xs text-muted-foreground"
                           >
                             <span className="min-w-0 flex-1 truncate">{step.name}</span>
                             <span className="shrink-0">{step.conclusion ?? step.status}</span>
@@ -212,7 +212,7 @@ export function CheckDetailsPanel({
           )}
 
           {!state?.error && !hasOutput && !hasAnnotations && !hasJobs && (
-            <div className="text-[12px] text-muted-foreground">
+            <div className="text-xs text-muted-foreground">
               {getCheckConclusion(check) === 'action_required'
                 ? t(
                     'auto.components.PullRequestPage.checkActionRequiredHint',
@@ -231,7 +231,7 @@ export function CheckDetailsPanel({
                 type="button"
                 variant="ghost"
                 size="xs"
-                className="h-7 gap-1 px-2 text-[11px]"
+                className="h-7 gap-1 px-2 text-2xs"
                 onClick={(event) => openAppHttpLink(openUrl, { event })}
               >
                 {t('auto.components.PullRequestPage.1b14d0a69c', 'Open in GitHub')}

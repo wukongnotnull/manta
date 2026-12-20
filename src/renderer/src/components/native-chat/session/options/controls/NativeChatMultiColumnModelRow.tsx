@@ -1,5 +1,6 @@
 import { Check, Star } from 'lucide-react'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
+import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { isTuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent-config'
@@ -98,10 +99,13 @@ export function NativeChatMultiColumnModelRow({
       </button>
 
       {shortcutNumber ? (
-        <kbd className="shrink-0 rounded bg-muted px-1 py-0.5 font-sans text-3xs leading-none text-muted-foreground">
-          {prefix}
-          {shortcutNumber}
-        </kbd>
+        <ShortcutKeyCombo
+          keys={[prefix === '⌘' ? '⌘' : 'Ctrl', String(shortcutNumber)]}
+          size="compact"
+          className="shrink-0 gap-0.5"
+          keyCapClassName="border-0 bg-muted px-1 py-0.5 font-sans text-3xs leading-none"
+          separatorClassName="text-3xs text-muted-foreground"
+        />
       ) : null}
     </div>
   )

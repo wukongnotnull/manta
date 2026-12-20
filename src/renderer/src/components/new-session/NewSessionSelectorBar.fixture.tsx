@@ -125,7 +125,7 @@ function makeScene(args: {
       >
         <div
           data-native-chat-composer-shell=""
-          className="rounded-2xl border border-chat-composer-border bg-muted/45 p-1.5"
+          className="rounded-2xl border border-chat-composer-border bg-muted/45 p-1"
         >
           <NewSessionSelectorBar
             hosts={hosts}
