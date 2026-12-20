@@ -125,7 +125,8 @@ export type OwnerUsageRateLimits = {
 /** Read provider usage from the focused workspace’s account owner (or a picked machine's), including that host’s own remote snapshot. */
 export function useOwnerUsageRateLimits(
   local: RateLimitState,
-  overrideHostId: ExecutionHostId | null = null
+  overrideHostId: ExecutionHostId | null = null,
+  options?: AccountOwnerUsageOptions
 ): OwnerUsageRateLimits {
   // Why: route by the focused workspace's owner, never by the Active Server setting.
   const owner = useActiveAccountOwner(LOCAL_TARGET, overrideHostId)
@@ -145,11 +146,13 @@ export function useOwnerUsageRateLimits(
     }
   }, [owner])
 
-  return useAccountOwnerUsage(owner, local, visibleHostLabel)
+  return useAccountOwnerUsage(owner, local, visibleHostLabel, options)
 }
 
 export type AccountOwnerUsageOptions = {
   includeAntigravity?: boolean
+  /** True when mounted by an always-available usage surface such as the sidebar footer popover. */
+  usageSurfaceActive?: boolean
 }
 
 /** One owner's usage: this device's store, a host's accounts stream, or a WSL host's distro read; null shows unavailable. */

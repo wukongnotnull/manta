@@ -8,7 +8,11 @@ import { selectCodexRestartStatusSummary } from '../accounts/codex-restart-statu
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 
-export function CodexRestartStatusPrompt(): React.JSX.Element | null {
+export function CodexRestartStatusPrompt({
+  standalone = false
+}: {
+  standalone?: boolean
+} = {}): React.JSX.Element | null {
   const t = useTranslate()
   const staleCodexStatus = useAppStore(selectCodexRestartStatusSummary)
   const queuePaneAccountRestarts = appStoreActions.queuePaneAccountRestarts
@@ -16,6 +20,13 @@ export function CodexRestartStatusPrompt(): React.JSX.Element | null {
   if (staleCodexStatus.staleTabCount === 0) {
     return null
   }
+
+  const restartLabel =
+    staleCodexStatus.staleSessionCount === 1
+      ? t('auto.components.status.bar.StatusBar.6cd6650b4c', 'Restart Session')
+      : t('auto.components.status.bar.StatusBar.cd9d7b40ff', 'Restart {{value0}} Sessions', {
+          value0: staleCodexStatus.staleSessionCount
+        })
 
   return (
     <div className="mx-1 mb-1 flex items-center gap-2 rounded-md border border-status-warning-border bg-status-warning-background px-2 py-1.5">
@@ -39,21 +50,29 @@ export function CodexRestartStatusPrompt(): React.JSX.Element | null {
           </span>
         ) : null}
       </div>
-      <DropdownMenuItem
-        asChild
-        onSelect={(event) => {
-          event.preventDefault()
-          queuePaneAccountRestarts(staleCodexStatus.stalePtyIds, 'codex')
-        }}
-      >
-        <Button type="button" variant="outline" size="xs" className="shrink-0">
-          {staleCodexStatus.staleSessionCount === 1
-            ? t('auto.components.status.bar.StatusBar.6cd6650b4c', 'Restart Session')
-            : t('auto.components.status.bar.StatusBar.cd9d7b40ff', 'Restart {{value0}} Sessions', {
-                value0: staleCodexStatus.staleSessionCount
-              })}
+      {standalone ? (
+        <Button
+          type="button"
+          variant="outline"
+          size="xs"
+          className="shrink-0"
+          onClick={() => queuePaneAccountRestarts(staleCodexStatus.stalePtyIds, 'codex')}
+        >
+          {restartLabel}
         </Button>
-      </DropdownMenuItem>
+      ) : (
+        <DropdownMenuItem
+          asChild
+          onSelect={(event) => {
+            event.preventDefault()
+            queuePaneAccountRestarts(staleCodexStatus.stalePtyIds, 'codex')
+          }}
+        >
+          <Button type="button" variant="outline" size="xs" className="shrink-0">
+            {restartLabel}
+          </Button>
+        </DropdownMenuItem>
+      )}
     </div>
   )
 }

@@ -99,7 +99,7 @@ export function useWslOwnerUsage(
   distro: string | null,
   local: RateLimitState,
   ownerLabel: string,
-  options?: { includeAntigravity?: boolean }
+  options?: { includeAntigravity?: boolean; usageSurfaceActive?: boolean }
 ): {
   state: OwnerUsageState | null
   refresh: (
@@ -121,12 +121,13 @@ export function useWslOwnerUsage(
   const claudeKey =
     distro && !claudeLive ? wslProviderUsageKey(distro, 'claude', claudeAccount) : null
   const codexKey = distro && !codexLive ? wslProviderUsageKey(distro, 'codex', codexAccount) : null
+  const usageSurfaceActive = options?.usageSurfaceActive === true
   // Why: mirror main's Copilot usage policy so disabled Copilot neither sends IPC nor caches a 90s skipped null.
   const copilotEnabled = useAppStoreFields(
     ['settings', 'statusBarVisible', 'statusBarItems'],
     (s) =>
       isTuiAgentEnabled('copilot', s.settings?.disabledTuiAgents) ||
-      (s.statusBarVisible !== false &&
+      ((usageSurfaceActive || s.statusBarVisible !== false) &&
         (s.statusBarItems ? s.statusBarItems.includes('copilot') : true))
   )
   // Why: Copilot is read for the distro only when enabled and set up here, so no other user pays a wsl.exe read.
@@ -144,7 +145,8 @@ export function useWslOwnerUsage(
   const antigravity = useWslAntigravityOwnerUsage(
     distro,
     local,
-    options?.includeAntigravity ?? true
+    options?.includeAntigravity ?? true,
+    usageSurfaceActive
   )
   const selection = useMemo<WslProviderSelection>(
     () => ({

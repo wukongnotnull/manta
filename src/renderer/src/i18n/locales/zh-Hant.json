@@ -407,6 +407,20 @@
       "editDialogTitle": "編輯側邊欄",
       "editDialogDescription": "選擇顯示在側邊欄中的導覽項目，隱藏的項目仍可在「更多」中存取。",
       "done": "完成"
+    },
+    "usage": {
+      "title": "Agent 用量",
+      "warningHint": "用量偏高",
+      "urgentHint": "即將耗盡",
+      "switchToCompact": "切換為精簡檢視",
+      "switchToDetailed": "切換為詳細檢視",
+      "emptyTitle": "暫未偵測到可用 Agent",
+      "emptyDescription": "安裝 Agent CLI 或登入 AI Provider 帳號即可檢視即時用量。",
+      "manageAccounts": "管理帳號",
+      "detailedStats": "檢視詳細統計",
+      "manageInSettings": "在設定中管理",
+      "refreshData": "重新整理用量資料",
+      "refreshProvider": "重新整理 {{name}}"
     }
   },
   "app": {

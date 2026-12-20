@@ -68,7 +68,8 @@ function useAntigravityEntry(key: string | null): WslAntigravityUsageEntry | nul
 export function useWslAntigravityOwnerUsage(
   distro: string | null,
   local: RateLimitState,
-  active = true
+  active = true,
+  usageSurfaceActive = false
 ): {
   provider: WslProviderState
   accounts: AntigravityAccountUsage[]
@@ -78,7 +79,7 @@ export function useWslAntigravityOwnerUsage(
     ['statusBarVisible', 'settings', 'statusBarItems'],
     (s) =>
       active &&
-      s.statusBarVisible !== false &&
+      (usageSurfaceActive || s.statusBarVisible !== false) &&
       isTuiAgentEnabled('antigravity', s.settings?.disabledTuiAgents) &&
       (s.statusBarItems ? s.statusBarItems.includes('antigravity') : true)
   )
