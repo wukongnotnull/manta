@@ -1,9 +1,14 @@
 import { defineFixture } from '../../../component-fixtures/component-fixture'
+import { ActivityStatusGroupHeader } from './activity-thread-controls'
 import { ActivityThreadRow } from './activity-thread-row'
 import { ActivityThreadHoverCardSummary } from '../thread-preview/activity-thread-hover-card-summary'
-import type { AgentPaneThread } from '../threads/activity-thread-types'
+import type { ActivityThreadGroup, AgentPaneThread } from '../threads/activity-thread-types'
 
-function thread(minutesAgo: number, unread: boolean): AgentPaneThread {
+function thread(
+  minutesAgo: number,
+  unread: boolean,
+  state: AgentPaneThread['currentAgentState'] = 'working'
+): AgentPaneThread {
   return {
     paneKey: `activity-fixture-${minutesAgo}`,
     paneTitle: 'Make the agent activity timestamp easier to scan',
@@ -44,7 +49,7 @@ function thread(minutesAgo: number, unread: boolean): AgentPaneThread {
       createdAt: 0
     },
     agentType: 'codex',
-    currentAgentState: 'working',
+    currentAgentState: state,
     currentAgentEntry: null,
     responsePreview: 'Checking the activity card layout in light and dark mode.',
     latestTimestamp: Date.now() - minutesAgo * 60_000,
@@ -84,6 +89,44 @@ export const full = defineFixture({
 export const narrowCompact = defineFixture({
   width: 240,
   render: () => <ActivityCards compactMode />
+})
+
+export const statusGroups = defineFixture({
+  width: 320,
+  render: () => {
+    const workingThreads = [thread(1, false, 'working'), thread(2, false, 'working')]
+    const doneThreads = [thread(9, false, null)]
+    const groups: ActivityThreadGroup[] = [
+      { key: 'working', label: '工作中', state: 'working', threads: workingThreads },
+      { key: 'done', label: '完成', state: 'done', threads: doneThreads }
+    ]
+    return (
+      <div className="space-y-1 bg-worktree-sidebar p-1.5 text-foreground">
+        {groups.map((group) => (
+          <div key={group.key} className="space-y-0.5">
+            <div className="pb-0.5">
+              <ActivityStatusGroupHeader group={group} onToggle={() => {}} />
+            </div>
+            {group.threads.map((entry, index) => (
+              <ActivityThreadRow
+                key={`${group.key}-${entry.paneKey}`}
+                thread={entry}
+                selected={group.key === 'working' && index === 1}
+                compactMode={false}
+                canJump
+                previewSuppressed
+                onSelect={() => {}}
+                onJump={() => {}}
+                onMarkRead={() => {}}
+                onMarkUnread={() => {}}
+                onClear={() => {}}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+    )
+  }
 })
 
 // The hover card body for the first row, framed like the real popover.
