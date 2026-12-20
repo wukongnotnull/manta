@@ -1,3 +1,11 @@
+const ZERO_OID_PATTERN = /^0+$/
+
+/** True when a worktree HEAD is missing or Git's all-zero null OID (unborn branch with no commits). */
+export function isUnbornGitHead(head: string | null | undefined): boolean {
+  const trimmed = (head ?? '').trim()
+  return trimmed.length === 0 || ZERO_OID_PATTERN.test(trimmed)
+}
+
 export function branchRefLabel(ref: string): string {
   return ref.replace(/^refs\/(heads|remotes)\//, '')
 }

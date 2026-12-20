@@ -16,6 +16,7 @@ export function NativeChatCompactWorktreePopoverBody({
   hostId,
   branch,
   isWorking,
+  repoHasNoCommits = false,
   spawnInWorktree,
   creating,
   search,
@@ -36,6 +37,7 @@ export function NativeChatCompactWorktreePopoverBody({
   hostId: ExecutionHostId | undefined
   branch: string | undefined
   isWorking: boolean
+  repoHasNoCommits?: boolean
   spawnInWorktree: boolean
   creating: boolean
   search: string
@@ -81,7 +83,7 @@ export function NativeChatCompactWorktreePopoverBody({
           type="button"
           variant="picker-item"
           size="picker-item"
-          disabled={isWorking}
+          disabled={isWorking || repoHasNoCommits}
           aria-pressed={spawnInWorktree}
           onClick={onToggleSpawnInWorktree}
         >
@@ -99,6 +101,7 @@ export function NativeChatCompactWorktreePopoverBody({
           type="button"
           variant="picker-item"
           size="picker-item"
+          disabled={repoHasNoCommits}
           aria-pressed={creating}
           onClick={onToggleCreating}
         >
@@ -107,6 +110,15 @@ export function NativeChatCompactWorktreePopoverBody({
             {t('components.native-chat.worktreeMenu.createImmediate', 'New worktree now…')}
           </span>
         </Button>
+
+        {repoHasNoCommits ? (
+          <p className="px-2.5 pt-1 pb-1.5 text-xs text-muted-foreground">
+            {t(
+              'components.newSession.worktree.noCommitsHint',
+              'Create an initial commit before using worktrees'
+            )}
+          </p>
+        ) : null}
       </div>
 
       {creating ? (

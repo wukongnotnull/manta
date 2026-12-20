@@ -14,6 +14,7 @@ export function NativeChatHeaderWorktreePopoverBody({
   worktreeId,
   kind,
   isWorking,
+  repoHasNoCommits = false,
   spawnInWorktree,
   search,
   onSearchChange,
@@ -30,6 +31,7 @@ export function NativeChatHeaderWorktreePopoverBody({
   worktreeId: string | undefined
   kind: 'main' | 'worktree'
   isWorking: boolean
+  repoHasNoCommits?: boolean
   spawnInWorktree: boolean
   search: string
   onSearchChange: (next: string) => void
@@ -74,7 +76,7 @@ export function NativeChatHeaderWorktreePopoverBody({
           variant="picker-item"
           size="picker-item"
           role="option"
-          disabled={isWorking}
+          disabled={isWorking || repoHasNoCommits}
           aria-selected={spawnInWorktree}
           aria-pressed={spawnInWorktree}
           onClick={onToggleNewWorktree}
@@ -87,6 +89,15 @@ export function NativeChatHeaderWorktreePopoverBody({
             <Check className="size-3.5 shrink-0 text-foreground" aria-hidden />
           ) : null}
         </Button>
+
+        {repoHasNoCommits ? (
+          <p className="px-2.5 pt-1 pb-1.5 text-xs text-muted-foreground">
+            {t(
+              'components.newSession.worktree.noCommitsHint',
+              'Create an initial commit before using worktrees'
+            )}
+          </p>
+        ) : null}
       </div>
 
       {existingWorktrees.length > 0 ? (

@@ -13,6 +13,7 @@ import {
 import {
   branchRefLabel,
   branchRefLabels,
+  isUnbornGitHead,
   probedDefaultBranchRef
 } from '../../../../shared/git/refs/branch-ref-label'
 import type { Repo } from '../../../../shared/repository/repo-types'
@@ -105,6 +106,9 @@ export function NewWorktreeBaseBranchPicker({
       merged.add(effectiveDefault)
     }
     for (const wt of worktrees) {
+      if (isUnbornGitHead(wt.head)) {
+        continue
+      }
       const normalized = wt.branch.trim().replace(/^refs\/heads\//, '')
       if (normalized) {
         const candidate = searchResults.includes(normalized)

@@ -8,6 +8,7 @@ export type WorkspaceCreateErrorDisplay = {
 
 const MISSING_BASE_REF_ANCHOR = 'could not resolve a default base ref'
 const BASE_REF_LOOKUP_FAILED_ANCHOR = 'could not look up the default base branch'
+const INVALID_REFERENCE_PATTERN = /fatal:\s*invalid reference:\s*([^\r\n]+)/i
 
 export function formatWorkspaceCreateError(error: unknown): WorkspaceCreateErrorDisplay {
   const message =
@@ -37,6 +38,26 @@ export function formatWorkspaceCreateError(error: unknown): WorkspaceCreateError
       message: translate(
         'auto.lib.workspace.create.error.format.37cf0bc991',
         'Orca could not resolve a usable base ref for this workspace.'
+      ),
+      help: translate(
+        'components.toastFallbacks.missingBaseBranchHelp',
+        'Create an initial commit (for example on main), or select an existing branch in Create From, then try again.'
+      )
+    }
+  }
+  const invalidRefMatch = message.match(INVALID_REFERENCE_PATTERN)
+  const invalidRef = invalidRefMatch?.[1]?.trim()
+  if (invalidRef) {
+    return {
+      title: translate(
+        'components.toastFallbacks.invalidBaseRefTitle',
+        'Base branch "{{ref}}" not found',
+        { ref: invalidRef }
+      ),
+      message: translate(
+        'components.toastFallbacks.invalidBaseRefMessage',
+        'Base branch "{{ref}}" does not exist or has no commits yet.',
+        { ref: invalidRef }
       ),
       help: translate(
         'components.toastFallbacks.missingBaseBranchHelp',

@@ -33,6 +33,7 @@ import {
   useNewSessionDraftSelection
 } from './new-session-draft-store'
 import { connectNewSessionHost } from './connect-new-session-host'
+import { useRepoHasNoCommits } from './use-repo-has-no-commits'
 
 async function runHostConnection(
   host: NewSessionHostOption,
@@ -200,6 +201,23 @@ export function useNewSessionViewState() {
     return targetWorktree?.id
   }, [selectedProjectOption, targetWorktree?.id])
 
+  const repoHasNoCommits = useRepoHasNoCommits({
+    repoId: selectedRepo?.id,
+    hostId: selection.hostId,
+    isGitProject: selectedProjectOption?.isGit ?? false,
+    worktrees: repoWorktrees,
+    enabled: hostConnected
+  })
+
+  useEffect(() => {
+    if (repoHasNoCommits && selection.worktreeMode.kind === 'new-worktree') {
+      setNewSessionDraftWorktreeMode(
+        { kind: 'local-checkout' },
+        { isGitProject: selectedProjectOption?.isGit ?? false }
+      )
+    }
+  }, [repoHasNoCommits, selectedProjectOption?.isGit, selection.worktreeMode.kind])
+
   const parsedHost = parseExecutionHostId(selection.hostId)
   const runtimeEnvironmentId = parsedHost?.kind === 'runtime' ? parsedHost.environmentId : null
 
@@ -221,15 +239,16 @@ export function useNewSessionViewState() {
 
   const handleSelectWorktreeMode = useCallback(
     (mode: NewSessionWorktreeMode): void => {
-      const defaultBaseBranch =
-        selectedRepo?.worktreeBaseRef ??
-        (targetWorktree?.branch ? targetWorktree.branch.replace(/^refs\/heads\//, '') : null)
+      if (mode.kind === 'new-worktree' && repoHasNoCommits) {
+        return
+      }
+      // Leave baseBranch unset until explicitly chosen so backend default-base & stale-ref fallback apply.
       setNewSessionDraftWorktreeMode(mode, {
         isGitProject: selectedProjectOption?.isGit ?? false,
-        defaultBaseBranch
+        defaultBaseBranch: null
       })
     },
-    [selectedProjectOption, selectedRepo, targetWorktree]
+    [repoHasNoCommits, selectedProjectOption]
   )
 
   const handleSelectBaseBranch = useCallback(
@@ -246,6 +265,7 @@ export function useNewSessionViewState() {
     projectOptions,
     selectedProjectOption,
     repoWorktrees,
+    repoHasNoCommits,
     targetWorktree,
     contextWorktreeId,
     runtimeEnvironmentId,

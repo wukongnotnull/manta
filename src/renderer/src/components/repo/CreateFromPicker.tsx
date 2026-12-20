@@ -19,6 +19,7 @@ import { cn } from '@/lib/class-names'
 import {
   branchRefLabel,
   branchRefLabels,
+  isUnbornGitHead,
   probedDefaultBranchRef
 } from '../../../../shared/git/refs/branch-ref-label'
 import type { Repo } from '../../../../shared/repository/repo-types'
@@ -44,6 +45,9 @@ function createBranchOptions(
     options.add(effectiveDefault)
   }
   for (const worktree of worktrees) {
+    if (isUnbornGitHead(worktree.head)) {
+      continue
+    }
     const branch = worktree.branch.trim().replace(/^refs\/heads\//, '')
     if (branch) {
       options.add(searchResults.includes(branch) ? branch : `refs/heads/${branch}`)
