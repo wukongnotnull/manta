@@ -105,20 +105,16 @@ export function ActivityStatusGroupHeader({
           : undefined
       }
       className={cn(
-        'group flex h-7 select-none items-center gap-1.5 rounded-md px-1.5 py-1 text-muted-foreground transition-colors',
-        isInteractive && 'cursor-pointer hover:bg-accent/60 hover:text-foreground',
+        'group flex h-7 select-none items-center gap-1.5 rounded-md bg-muted px-2 py-1 text-muted-foreground transition-colors',
+        isInteractive &&
+          'cursor-pointer hover:bg-secondary-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
         className
       )}
     >
-      {group.state ? (
-        <span className="inline-flex size-4 shrink-0 items-center justify-center">
-          <AgentStateDot state={group.state} size="sm" />
-        </span>
-      ) : null}
       <span className="min-w-0 flex-1 truncate text-[11px] font-semibold uppercase tracking-[0.05em] text-foreground/80 transition-colors group-hover:text-foreground">
         {group.label}
       </span>
-      <span className="rounded-full border border-border/80 bg-muted/80 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums leading-none text-foreground/80 shadow-xs">
+      <span className="rounded-full border border-border/80 bg-background/80 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums leading-none text-foreground/80 shadow-xs">
         {group.threads.length}
       </span>
       <ChevronDown
