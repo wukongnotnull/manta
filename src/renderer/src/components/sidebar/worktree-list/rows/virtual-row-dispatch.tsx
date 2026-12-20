@@ -36,6 +36,7 @@ import { renderWorktreeItemRow, type WorktreeItemRowContext } from './item-row'
 import { LineageGuides } from './lineage-guides'
 import { renderProjectWindowMarkerVirtualRow } from './ProjectWindowMarkerRow'
 import { ProjectSessionList } from './ProjectSessionList'
+import { getWorktreeOptionId } from './option-dom'
 
 import { renderWorktreeSectionHeaderRow } from './SectionHeader'
 import { getCollapsibleSectionHeaderKeys } from './header-event-guards'
@@ -197,6 +198,7 @@ export function renderWorktreeVirtualRow(
   }
 
   if (row.type === 'item' && row.projectSessionWorktrees) {
+    const revealHighlight = ctx.item.highlightedRevealRowKey === row.rowKey
     return (
       <div
         key={vItem.key}
@@ -209,7 +211,17 @@ export function renderWorktreeVirtualRow(
         className="absolute left-0 right-0 top-0"
         style={{ transform: getVirtualRowTransform(vItem.start) }}
       >
-        <ProjectSessionList worktrees={row.projectSessionWorktrees} />
+        <div
+          id={getWorktreeOptionId(row.rowKey)}
+          data-worktree-row-key={row.rowKey}
+          data-project-session-list=""
+          data-scroll-reveal-highlight={revealHighlight ? 'true' : undefined}
+        >
+          <ProjectSessionList
+            worktrees={row.projectSessionWorktrees}
+            revealHighlight={revealHighlight}
+          />
+        </div>
       </div>
     )
   }

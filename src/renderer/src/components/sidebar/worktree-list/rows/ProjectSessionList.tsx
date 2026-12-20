@@ -1,6 +1,7 @@
 import React, {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -91,11 +92,13 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
   row,
   now,
   worktreeLabel,
+  revealHighlight,
   onDeleteChat
 }: {
   row: DashboardAgentRow
   now: number
   worktreeLabel?: string
+  revealHighlight: boolean
   onDeleteChat: ReturnType<typeof useDeleteOrcaChat>
 }) {
   const t = useTranslate()
@@ -235,6 +238,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
           role="listitem"
           data-workspace-agent-row=""
           data-focused-agent-pane={highlighted ? 'true' : undefined}
+          data-scroll-reveal-highlight={revealHighlight && highlighted ? 'true' : undefined}
           aria-current={highlighted ? 'true' : undefined}
           title={primaryTitle}
           onClick={handleActivate}
@@ -243,7 +247,8 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
             'group/session-row flex h-7 min-w-0 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs transition-colors select-none',
             highlighted
               ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-              : 'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-foreground/8'
+              : 'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-foreground/8',
+            revealHighlight && highlighted && 'scroll-to-current-workspace-reveal-highlight'
           )}
         >
           <AgentStateDot
@@ -337,14 +342,29 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
 })
 
 export const ProjectSessionList = React.memo(function ProjectSessionList({
-  worktrees
+  worktrees,
+  revealHighlight = false
 }: {
   worktrees: readonly Worktree[]
+  revealHighlight?: boolean
 }) {
   const t = useTranslate()
   const rows = useProjectSessionRows(worktrees)
   const now = useNow(30_000)
   const deleteOrcaChat = useDeleteOrcaChat()
+  const listRef = useRef<HTMLDivElement>(null)
+  const [highlightListFallback, setHighlightListFallback] = useState(false)
+  useLayoutEffect(() => {
+    if (!revealHighlight || rows.length === 0) {
+      setHighlightListFallback(false)
+      return
+    }
+    setHighlightListFallback(
+      listRef.current?.querySelector(
+        '[data-workspace-agent-row][data-focused-agent-pane="true"]'
+      ) === null
+    )
+  }, [revealHighlight, rows])
   const labelByWorktreeId = useMemo(() => {
     const labels = new Map<string, string>()
     for (const worktree of worktrees) {
@@ -356,19 +376,32 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
   }, [worktrees])
   if (rows.length === 0) {
     return (
-      <div className="px-3 py-1 text-[11px] text-muted-foreground">
+      <div
+        className={cn(
+          'mx-1 my-0.5 rounded-md px-2 py-1 text-[11px] text-muted-foreground',
+          revealHighlight && 'scroll-to-current-workspace-reveal-highlight'
+        )}
+      >
         {t('sidebar.projectSessions.empty', 'No sessions yet')}
       </div>
     )
   }
   return (
-    <div className="flex flex-col gap-0.5 py-0.5 pr-1.5 pl-1" role="list">
+    <div
+      ref={listRef}
+      className={cn(
+        'flex flex-col gap-0.5 rounded-md py-0.5 pr-1.5 pl-1',
+        highlightListFallback && 'scroll-to-current-workspace-reveal-highlight'
+      )}
+      role="list"
+    >
       {rows.map((row) => (
         <ProjectSessionRow
           key={row.paneKey}
           row={row}
           now={now}
           worktreeLabel={labelByWorktreeId.get(row.tab.worktreeId)}
+          revealHighlight={revealHighlight}
           onDeleteChat={deleteOrcaChat}
         />
       ))}
