@@ -47,16 +47,21 @@ export function rowKeyMatchesRenderRow(row: RenderRow, rowKey: string): boolean 
   return getRenderRowSidebarKey(row) === rowKey
 }
 
+function itemWorktrees(item: WorktreeItemRow): readonly Worktree[] {
+  return item.projectSessionWorktrees ?? [item.worktree]
+}
+
 function itemMatchesWorktree(
   item: WorktreeItemRow,
   worktreeId: string,
   executionHostId?: ExecutionHostId
 ): boolean {
   // Hostless matching is presentation-only legacy fallback; it never routes a workspace action.
-  return (
-    item.worktree.id === worktreeId &&
-    (executionHostId === undefined ||
-      getWorktreeExecutionHostId(item.worktree, item.repo) === executionHostId)
+  return itemWorktrees(item).some(
+    (worktree) =>
+      worktree.id === worktreeId &&
+      (executionHostId === undefined ||
+        getWorktreeExecutionHostId(worktree, item.repo) === executionHostId)
   )
 }
 
@@ -117,9 +122,16 @@ export function findPreferredRenderRowIndexForWorktreeIdentity(
   pinnedDisplayPolicy: PinnedWorktreeDisplayPolicy
 ): number {
   const identity = getWorktreeHostIdentity(worktree)
-  return preferredRowIndex(renderRows, pinnedDisplayPolicy, (row) =>
-    row.type === 'folder-workspace' && !worktree.hostId
+  return preferredRowIndex(renderRows, pinnedDisplayPolicy, (row) => {
+    if (row.type === 'item' && row.projectSessionWorktrees) {
+      return row.projectSessionWorktrees.some((candidate) =>
+        worktree.hostId
+          ? getWorktreeHostIdentity(candidate) === identity
+          : candidate.id === worktree.id
+      )
+    }
+    return row.type === 'folder-workspace' && !worktree.hostId
       ? folderWorkspaceKey(row.folderWorkspace.id) === worktree.id
       : workspaceRowIdentity(row) === identity
-  )
+  })
 }

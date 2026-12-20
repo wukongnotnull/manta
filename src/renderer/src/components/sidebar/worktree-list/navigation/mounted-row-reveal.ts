@@ -82,6 +82,17 @@ export function getPreferredMountedWorktreeOptionId(
   )
 }
 
+function resolveMountedRevealTarget(element: HTMLElement): HTMLElement {
+  if (!element.hasAttribute('data-project-session-list')) {
+    return element
+  }
+  return (
+    element.querySelector<HTMLElement>(
+      '[data-workspace-agent-row][data-focused-agent-pane="true"]'
+    ) ?? element
+  )
+}
+
 export function revealMountedWorktreeElement(
   container: HTMLElement,
   worktreeId: string,
@@ -96,7 +107,8 @@ export function revealMountedWorktreeElement(
   if (!element || !container.contains(element)) {
     return null
   }
-  return revealElementInScrollContainer(container, element, behavior, onScrollIssued, scrollTo)
+  const target = resolveMountedRevealTarget(element)
+  return revealElementInScrollContainer(container, target, behavior, onScrollIssued, scrollTo)
     ? element
     : null
 }

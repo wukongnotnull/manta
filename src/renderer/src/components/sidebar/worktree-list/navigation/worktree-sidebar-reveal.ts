@@ -6,6 +6,8 @@ import {
 } from '@/lib/list-interaction/virtualized-scrolling/requestVirtualizedScrollAnchorRecord'
 
 const WORKTREE_REVEAL_TOP_CLEARANCE = 6
+// Matches `--cds-scroll-fade-bottom` on `.worktree-sidebar-scrollbar` so compact 28px session rows clear the bottom fade mask.
+const SESSION_ROW_REVEAL_BOTTOM_INSET = 28
 export const WORKTREE_SIDEBAR_REVEAL_TOP_INSET =
   GROUP_HEADER_ROW_HEIGHT + WORKTREE_REVEAL_TOP_CLEARANCE
 
@@ -80,16 +82,24 @@ export function getRevealTargetBounds(
 export function getScrollTopToRevealBounds(
   container: HTMLElement,
   bounds: SidebarRevealBounds,
-  topInset = 0
+  topInset = 0,
+  bottomInset = 0
 ): number | null {
   const viewportTopInset = Math.max(0, Math.min(container.clientHeight, topInset))
+  const viewportBottomInset = Math.max(
+    0,
+    Math.min(
+      container.clientHeight - viewportTopInset - Math.max(0, bounds.end - bounds.start),
+      bottomInset
+    )
+  )
   const viewportTop = container.scrollTop + viewportTopInset
-  const viewportBottom = container.scrollTop + container.clientHeight
+  const viewportBottom = container.scrollTop + container.clientHeight - viewportBottomInset
   if (bounds.start < viewportTop) {
     return bounds.start - viewportTopInset
   }
   if (bounds.end > viewportBottom) {
-    return bounds.end - container.clientHeight
+    return bounds.end - (container.clientHeight - viewportBottomInset)
   }
   return null
 }
@@ -142,7 +152,10 @@ export function revealElementInScrollContainer(
     bounds.end - bounds.start > leadingHeight
       ? { start: bounds.start, end: bounds.start + leadingHeight }
       : bounds
-  const nextScrollTop = getScrollTopToRevealBounds(container, leadingBounds, topInset)
+  const bottomInset = element.hasAttribute('data-workspace-agent-row')
+    ? SESSION_ROW_REVEAL_BOTTOM_INSET
+    : 0
+  const nextScrollTop = getScrollTopToRevealBounds(container, leadingBounds, topInset, bottomInset)
   // Short sidebars can clip the entire Projects scroller despite an internally visible row.
   const outer = container.closest<HTMLElement>('[data-sidebar-content-viewport]')
   if (outer && outer !== container) {
