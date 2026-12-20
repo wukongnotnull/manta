@@ -22,12 +22,14 @@ export function NewSessionWorktreePicker({
   repoId,
   hostId,
   isGitProject,
+  repoHasNoCommits = false,
   worktreeMode,
   onSelectMode
 }: {
   repoId: string | null
   hostId: ExecutionHostId
   isGitProject: boolean
+  repoHasNoCommits?: boolean
   worktreeMode: NewSessionWorktreeMode
   onSelectMode: (mode: NewSessionWorktreeMode) => void
 }): React.JSX.Element {
@@ -151,11 +153,11 @@ export function NewSessionWorktreePicker({
               variant="picker-item"
               size="picker-item"
               role="option"
-              disabled={!isGitProject}
+              disabled={!isGitProject || repoHasNoCommits}
               aria-selected={isNewWorktree}
               aria-pressed={isNewWorktree}
               onClick={() => {
-                if (!isGitProject) {
+                if (!isGitProject || repoHasNoCommits) {
                   return
                 }
                 onSelectMode({ kind: 'new-worktree' })
@@ -176,6 +178,13 @@ export function NewSessionWorktreePicker({
                 {t(
                   'components.newSession.worktree.gitOnlyHint',
                   'Worktrees are only available for Git repositories'
+                )}
+              </p>
+            ) : repoHasNoCommits ? (
+              <p className="px-2.5 pt-1 pb-1.5 text-xs text-muted-foreground">
+                {t(
+                  'components.newSession.worktree.noCommitsHint',
+                  'Create an initial commit before using worktrees'
                 )}
               </p>
             ) : null}

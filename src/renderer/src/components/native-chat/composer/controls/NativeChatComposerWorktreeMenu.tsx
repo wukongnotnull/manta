@@ -27,6 +27,7 @@ import {
 } from './native-chat-worktree-spawn-store'
 import { NativeChatCompactWorktreePopoverBody } from './NativeChatCompactWorktreePopoverBody'
 import { NativeChatHeaderWorktreePopoverBody } from './NativeChatHeaderWorktreePopoverBody'
+import { useRepoHasNoCommits } from '@/components/new-session/use-repo-has-no-commits'
 
 const EMPTY_WORKTREES: readonly Worktree[] = []
 
@@ -87,6 +88,7 @@ export function NativeChatComposerWorktreeMenu({
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [creating, setCreating] = useState(false)
+  const [probeRefreshToken, setProbeRefreshToken] = useState(0)
   const [spawnInWorktree, setSpawnInWorktree] = useNativeChatWorktreeSpawn(draftScopeKey)
   const [carryContext, setCarryContext] = useNativeChatWorktreeCarryContext()
   const pendingDeletedActiveIdRef = useRef<string | null>(null)
@@ -99,6 +101,23 @@ export function NativeChatComposerWorktreeMenu({
     () => buildNativeChatWorktreeMenuItems(repoWorktrees, detectedWorktrees, hostId),
     [detectedWorktrees, hostId, repoWorktrees]
   )
+  const hostWorktreeEntries = useMemo(
+    () => hostWorktrees.map((item) => item.worktree),
+    [hostWorktrees]
+  )
+  const repoHasNoCommits = useRepoHasNoCommits({
+    repoId,
+    hostId,
+    isGitProject: kind === 'main' || kind === 'worktree',
+    worktrees: hostWorktreeEntries,
+    refreshToken: probeRefreshToken
+  })
+
+  useEffect(() => {
+    if (repoHasNoCommits && spawnInWorktree) {
+      setSpawnInWorktree(false)
+    }
+  }, [repoHasNoCommits, setSpawnInWorktree, spawnInWorktree])
 
   useEffect(() => {
     const deletedId = pendingDeletedActiveIdRef.current
@@ -185,6 +204,7 @@ export function NativeChatComposerWorktreeMenu({
       setSearch('')
       setCreating(false)
     } else {
+      setProbeRefreshToken((count) => count + 1)
       void useAppStore
         .getState()
         .fetchWorktrees(repoId, hostId ? { executionHostId: hostId } : undefined)
@@ -299,6 +319,7 @@ export function NativeChatComposerWorktreeMenu({
             worktreeId={worktreeId}
             kind={kind}
             isWorking={isWorking}
+            repoHasNoCommits={repoHasNoCommits}
             spawnInWorktree={spawnInWorktree}
             search={search}
             onSearchChange={setSearch}
@@ -319,6 +340,9 @@ export function NativeChatComposerWorktreeMenu({
               }
             }}
             onToggleNewWorktree={() => {
+              if (repoHasNoCommits) {
+                return
+              }
               setSpawnInWorktree(!spawnInWorktree)
               setOpen(false)
             }}
@@ -340,6 +364,7 @@ export function NativeChatComposerWorktreeMenu({
             hostId={hostId}
             branch={branch}
             isWorking={isWorking}
+            repoHasNoCommits={repoHasNoCommits}
             spawnInWorktree={spawnInWorktree}
             creating={creating}
             search={search}
@@ -348,10 +373,18 @@ export function NativeChatComposerWorktreeMenu({
             carryContext={carryContext}
             onSearchChange={setSearch}
             onToggleSpawnInWorktree={() => {
+              if (repoHasNoCommits) {
+                return
+              }
               setSpawnInWorktree(!spawnInWorktree)
               setOpen(false)
             }}
-            onToggleCreating={() => setCreating((prev) => !prev)}
+            onToggleCreating={() => {
+              if (repoHasNoCommits) {
+                return
+              }
+              setCreating((prev) => !prev)
+            }}
             onCancelCreating={() => setCreating(false)}
             onSubmitCreate={({ name, baseBranch }) => {
               setCreating(false)

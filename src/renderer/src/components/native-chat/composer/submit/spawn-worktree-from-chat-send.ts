@@ -166,8 +166,6 @@ export function useNativeChatWorktreeSpawnSend(
       const skillRefs = promptSkillRefs(storedDraft.document)
       const draftImages = storedDraft.images ? [...storedDraft.images] : undefined
       const selectedBaseBranch = readNativeChatWorktreeSpawnBaseBranch(draftScopeKey)
-      const repo = state.repos.find((candidate) => candidate.id === workspace.repoId)
-      const effectiveBaseBranch = selectedBaseBranch ?? repo?.worktreeBaseRef
 
       setNativeChatWorktreeSpawn(draftScopeKey, false)
       updateNativeChatComposerDraft(
@@ -185,7 +183,7 @@ export function useNativeChatWorktreeSpawnSend(
         ...(executionHostId ? { executionHostId } : {}),
         name: workspaceName,
         nameWasGenerated: workspaceName === fallbackName,
-        ...(effectiveBaseBranch ? { baseBranch: effectiveBaseBranch } : {}),
+        ...(selectedBaseBranch ? { baseBranch: selectedBaseBranch } : {}),
         setupDecision: 'inherit',
         telemetrySource: 'sidebar',
         agent: targetAgent,

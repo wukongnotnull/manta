@@ -19,6 +19,7 @@ export function NewSessionSelectorBar({
   selectedProjectOption,
   selectedProject,
   worktrees,
+  repoHasNoCommits = false,
   targetWorktree,
   worktreeMode,
   baseBranch,
@@ -38,6 +39,7 @@ export function NewSessionSelectorBar({
   selectedProjectOption: NewSessionProjectOption | null
   selectedProject: NewSessionProjectSelection | null
   worktrees: readonly Worktree[]
+  repoHasNoCommits?: boolean
   targetWorktree: Worktree | null
   worktreeMode: NewSessionWorktreeMode
   baseBranch: string | null
@@ -80,6 +82,7 @@ export function NewSessionSelectorBar({
           repoId={selectedRepo?.id ?? null}
           hostId={selectedHostId}
           isGitProject={isGitProject}
+          repoHasNoCommits={repoHasNoCommits}
           worktreeMode={worktreeMode}
           onSelectMode={onSelectWorktreeMode}
         />

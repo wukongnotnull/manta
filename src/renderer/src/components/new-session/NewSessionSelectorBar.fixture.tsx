@@ -112,6 +112,7 @@ function makeScene(args: {
   projectIndex: number
   worktreeMode: NewSessionWorktreeMode
   baseBranch?: string | null
+  repoHasNoCommits?: boolean
   openTrigger?: 'project' | 'worktree' | 'host'
 }) {
   const selected = projects[args.projectIndex] ?? projects[0]!
@@ -133,6 +134,7 @@ function makeScene(args: {
             selectedProjectOption={selected}
             selectedProject={selected.selection}
             worktrees={[mainWorktree]}
+            repoHasNoCommits={args.repoHasNoCommits}
             targetWorktree={selected.isGit ? mainWorktree : null}
             worktreeMode={args.worktreeMode}
             baseBranch={args.baseBranch ?? null}
@@ -186,6 +188,14 @@ export const nonGitWorktreePopover720 = makeScene({
   width: 720,
   projectIndex: 1,
   worktreeMode: { kind: 'local-checkout' },
+  openTrigger: 'worktree'
+})
+
+export const emptyGitWorktreePopover720 = makeScene({
+  width: 720,
+  projectIndex: 0,
+  worktreeMode: { kind: 'local-checkout' },
+  repoHasNoCommits: true,
   openTrigger: 'worktree'
 })
 

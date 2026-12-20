@@ -75,6 +75,7 @@ export default function NewSessionView(): React.JSX.Element {
     projectOptions,
     selectedProjectOption,
     repoWorktrees,
+    repoHasNoCommits,
     targetWorktree,
     contextWorktreeId,
     runtimeEnvironmentId
@@ -218,6 +219,7 @@ export default function NewSessionView(): React.JSX.Element {
       selectedProjectOption={selectedProjectOption}
       selectedProject={selection.project}
       worktrees={repoWorktrees}
+      repoHasNoCommits={repoHasNoCommits}
       targetWorktree={targetWorktree}
       worktreeMode={selection.worktreeMode}
       baseBranch={selection.baseBranch}
