@@ -6,7 +6,27 @@ import {
 } from '@/lib/workspace/activation/worktree-activation'
 import { resolveEffectiveAgentSurface } from '@/lib/agent-session/launch/native-chat-provider-choice'
 import { launchAgentInNewTabWithOutcome } from '@/lib/agent-session/launch/new-tab/launch-agent-in-new-tab'
-import { orderAgentLaunchPickerAgents } from '../../../../../shared/agent-launch/picker/agent-launch-picker-rows'
+import {
+  loadDetectedAgentsForWorktree,
+  readDetectedAgentsForWorktree
+} from '@/lib/agent-session/launch/inventory/agent-detection-target-inventory'
+import { agentChoiceMayOpenAsChat } from '@/lib/agent-session/launch/inventory/host-chat-program'
+import { worktreeLaunchWorkspace } from '@/lib/agent-session/launch/routing/agent-launch-route-input'
+import type { AgentLaunchPreferences } from '@/runtime/agent-launch-settings/host-agent-launch-preferences-resource'
+import {
+  ensureAgentLaunchPreferences,
+  readAgentLaunchPreferencesForWorktree,
+  readAnsweredAgentLaunchPreferencesForWorkspace
+} from '@/runtime/agent-launch-settings/use-host-agent-launch-preferences'
+import { isTuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent-config'
+import {
+  isTuiAgentEnabled,
+  pickTuiAgent
+} from '../../../../../shared/agent-launch/catalog/tui-agent-selection'
+import {
+  AGENT_INSTALL_OFFER_AGENTS,
+  listedAgentIds
+} from '../../../../../shared/agent-launch/picker/agent-launch-picker-listing'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import {
   getRepoExecutionHostId,
@@ -23,13 +43,134 @@ import { findKnownWorktreeById } from '@/store/slices/worktrees/listing/detected
 import { parseWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
 import { createNonSecureContextUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
 
-export function resolvePreferredChatAgent(state: AppState): TuiAgent {
-  const ordered = orderAgentLaunchPickerAgents(
-    state.settings?.defaultTuiAgent,
-    [],
-    state.settings?.disabledTuiAgents
+type ChatAgentPreferences = Pick<AgentLaunchPreferences, 'defaultTuiAgent' | 'disabledTuiAgents'>
+
+function resolveChatAgentFromPreferences(
+  state: AppState,
+  preferences: ChatAgentPreferences,
+  detected: readonly TuiAgent[] | null,
+  worktreeId?: string
+): TuiAgent | null {
+  const preferred = preferences.defaultTuiAgent === 'blank' ? null : preferences.defaultTuiAgent
+  const preferredSurface =
+    resolveEffectiveAgentSurface(state.settings) === 'chat' ? 'chat' : undefined
+  const workspace = worktreeId ? worktreeLaunchWorkspace(worktreeId) : undefined
+  const chosenUsable = (agent: TuiAgent): boolean =>
+    workspace !== undefined &&
+    agentChoiceMayOpenAsChat(state, agent, workspace, detected, preferredSurface)
+  return pickTuiAgent(preferred, detected ?? [], preferences.disabledTuiAgents, chosenUsable)
+}
+
+function resolveFallbackChatAgent(
+  preferences: ChatAgentPreferences,
+  detected: readonly TuiAgent[] | null
+): TuiAgent {
+  if (
+    isTuiAgent(preferences.defaultTuiAgent) &&
+    isTuiAgentEnabled(preferences.defaultTuiAgent, preferences.disabledTuiAgents)
+  ) {
+    return preferences.defaultTuiAgent
+  }
+  return (
+    listedAgentIds({ detected, disabled: preferences.disabledTuiAgents })[0] ??
+    listedAgentIds({
+      detected: AGENT_INSTALL_OFFER_AGENTS,
+      disabled: preferences.disabledTuiAgents
+    })[0] ??
+    'claude'
   )
-  return ordered[0] ?? 'claude'
+}
+
+function readReadyPreferredChatAgent(state: AppState, worktreeId: string): TuiAgent | null {
+  const workspace = worktreeLaunchWorkspace(worktreeId)
+  const preferences = readAnsweredAgentLaunchPreferencesForWorkspace(state, workspace)
+  if (!preferences) {
+    return null
+  }
+  const detected = readDetectedAgentsForWorktree(state, worktreeId)
+  if (detected === null) {
+    if (
+      isTuiAgent(preferences.defaultTuiAgent) &&
+      isTuiAgentEnabled(preferences.defaultTuiAgent, preferences.disabledTuiAgents)
+    ) {
+      return preferences.defaultTuiAgent
+    }
+    return null
+  }
+  return (
+    resolveChatAgentFromPreferences(state, preferences, detected, worktreeId) ??
+    resolveFallbackChatAgent(preferences, detected)
+  )
+}
+
+async function resolvePreferredChatAgentForWorkspace(
+  getState: () => AppState,
+  worktreeId: string
+): Promise<TuiAgent> {
+  const workspace = worktreeLaunchWorkspace(worktreeId)
+  const [preferences, detected] = await Promise.all([
+    ensureAgentLaunchPreferences(getState(), workspace).catch(() =>
+      readAgentLaunchPreferencesForWorktree(getState(), worktreeId)
+    ),
+    loadDetectedAgentsForWorktree(getState(), worktreeId).catch(() =>
+      readDetectedAgentsForWorktree(getState(), worktreeId)
+    )
+  ])
+  const latestState = getState()
+  return (
+    resolveChatAgentFromPreferences(latestState, preferences, detected, worktreeId) ??
+    resolveFallbackChatAgent(preferences, detected)
+  )
+}
+
+export function resolvePreferredChatAgent(state: AppState, worktreeId?: string): TuiAgent {
+  const targetWorktreeId = worktreeId ?? state.activeWorktreeId ?? undefined
+  const preferences: ChatAgentPreferences = targetWorktreeId
+    ? readAgentLaunchPreferencesForWorktree(state, targetWorktreeId)
+    : {
+        defaultTuiAgent: state.settings?.defaultTuiAgent,
+        disabledTuiAgents: state.settings?.disabledTuiAgents
+      }
+  const detected = targetWorktreeId
+    ? readDetectedAgentsForWorktree(state, targetWorktreeId)
+    : state.detectedAgentIds
+  return (
+    resolveChatAgentFromPreferences(state, preferences, detected, targetWorktreeId) ??
+    resolveFallbackChatAgent(preferences, detected)
+  )
+}
+
+function launchPreferredAgentInWorkspace(
+  state: AppState,
+  worktreeId: string,
+  executionHostId?: ExecutionHostId
+): void {
+  const launch = (latestState: AppState, agent: TuiAgent): void => {
+    const surface = resolveEffectiveAgentSurface(latestState.settings)
+    void launchAgentInNewTabWithOutcome({
+      requestId: createNonSecureContextUuid(),
+      agent,
+      worktreeId,
+      ...(executionHostId ? { selectedExecutionHostId: executionHostId } : {}),
+      ...(surface === 'terminal'
+        ? { requestedSurface: 'terminal' as const }
+        : { preferredSurface: 'chat' as const })
+    })
+  }
+
+  const readyAgent = readReadyPreferredChatAgent(state, worktreeId)
+  if (readyAgent) {
+    launch(state, readyAgent)
+    return
+  }
+
+  void resolvePreferredChatAgentForWorkspace(useAppStore.getState, worktreeId).then((agent) => {
+    const latestState = useAppStore.getState()
+    if (latestState.activeWorktreeId !== worktreeId) {
+      return
+    }
+    launch(latestState, agent)
+  })
 }
 
 function matchesExecutionHost(worktree: Worktree, executionHostId?: ExecutionHostId): boolean {
@@ -65,22 +206,12 @@ function launchSessionInWorktree(
   worktree: Worktree,
   executionHostId?: ExecutionHostId
 ): void {
-  const agent = resolvePreferredChatAgent(state)
-  const surface = resolveEffectiveAgentSurface(state.settings)
   state.setActiveView('terminal')
   activateAndRevealWorktree(worktree.id, {
     providesInitialSurface: true,
     ...(executionHostId ? { executionHostId } : {})
   })
-  void launchAgentInNewTabWithOutcome({
-    requestId: createNonSecureContextUuid(),
-    agent,
-    worktreeId: worktree.id,
-    ...(executionHostId ? { selectedExecutionHostId: executionHostId } : {}),
-    ...(surface === 'terminal'
-      ? { requestedSurface: 'terminal' as const }
-      : { preferredSurface: 'chat' as const })
-  })
+  launchPreferredAgentInWorkspace(useAppStore.getState(), worktree.id, executionHostId)
 }
 
 export function openProjectChatSessionForRepo(
@@ -124,20 +255,11 @@ export function openCurrentProjectChatSessionOrFallback(fallbackToComposer: () =
         (fw) => fw.id === parsed.folderWorkspaceId
       )
       if (folderExists) {
-        const agent = resolvePreferredChatAgent(state)
-        const surface = resolveEffectiveAgentSurface(state.settings)
         state.setActiveView('terminal')
         activateAndRevealFolderWorkspaceWithOutcome(parsed.folderWorkspaceId, {
           providesInitialSurface: true
         })
-        void launchAgentInNewTabWithOutcome({
-          requestId: createNonSecureContextUuid(),
-          agent,
-          worktreeId: activeWorktreeId,
-          ...(surface === 'terminal'
-            ? { requestedSurface: 'terminal' as const }
-            : { preferredSurface: 'chat' as const })
-        })
+        launchPreferredAgentInWorkspace(useAppStore.getState(), activeWorktreeId)
         return
       }
     }

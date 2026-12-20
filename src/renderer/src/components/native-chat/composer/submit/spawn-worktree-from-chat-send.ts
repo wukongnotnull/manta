@@ -114,7 +114,7 @@ export function useNativeChatWorktreeSpawnSend(
       const candidateAgent = structuredTransport?.harnessSwitch?.selectedAgent ?? agent
       const targetAgent = isTuiAgent(candidateAgent)
         ? candidateAgent
-        : resolvePreferredChatAgent(state)
+        : resolvePreferredChatAgent(state, structuredTransport?.worktreeId)
 
       const pickedOptions = structuredTransport?.harnessSwitch?.pickedTargetSelection?.options
       const model =
