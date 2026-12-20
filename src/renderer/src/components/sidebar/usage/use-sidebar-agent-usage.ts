@@ -15,10 +15,7 @@ import {
   getVisibleUsageProvider,
   isAnyUsageProviderFetching
 } from '../../status-bar/composition/status-bar-provider-visibility'
-import {
-  getUsageProviderAccountsSectionId,
-  usageRowSignInOpensSettings
-} from '../../status-bar/usage/usage-provider-settings-target'
+import { getUsageProviderAccountsSectionId } from '../../status-bar/usage/usage-provider-settings-target'
 import {
   getUsageOwnerHostScope,
   useOwnerUsageRateLimits
@@ -265,8 +262,14 @@ export function useSidebarAgentUsage(popoverOpen: boolean) {
 
   const canSignInFromUsageRow = useCallback(
     (provider: ProviderRateLimits['provider']): boolean =>
-      hostScope !== null && usageRowSignInOpensSettings(provider, settings),
-    [hostScope, settings]
+      hostScope !== null &&
+      getUsageProviderAccountsSectionId(provider) !== null &&
+      !(
+        provider === 'claude' &&
+        !remoteOwned &&
+        (settings?.claudeManagedAccounts?.length ?? 0) > 0
+      ),
+    [hostScope, remoteOwned, settings?.claudeManagedAccounts?.length]
   )
 
   const recordUsageOpen = useCallback((): void => {

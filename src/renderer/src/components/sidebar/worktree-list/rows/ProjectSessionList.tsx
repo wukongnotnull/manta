@@ -353,17 +353,22 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
   const now = useNow(30_000)
   const deleteOrcaChat = useDeleteOrcaChat()
   const listRef = useRef<HTMLDivElement>(null)
-  const [highlightListFallback, setHighlightListFallback] = useState(false)
   useLayoutEffect(() => {
-    if (!revealHighlight || rows.length === 0) {
-      setHighlightListFallback(false)
+    const element = listRef.current
+    if (!element) {
       return
     }
-    setHighlightListFallback(
-      listRef.current?.querySelector(
-        '[data-workspace-agent-row][data-focused-agent-pane="true"]'
-      ) === null
+    const shouldHighlightFallback =
+      revealHighlight &&
+      rows.length > 0 &&
+      element.querySelector('[data-workspace-agent-row][data-focused-agent-pane="true"]') === null
+    element.classList.toggle(
+      'scroll-to-current-workspace-reveal-highlight',
+      shouldHighlightFallback
     )
+    return () => {
+      element.classList.remove('scroll-to-current-workspace-reveal-highlight')
+    }
   }, [revealHighlight, rows])
   const labelByWorktreeId = useMemo(() => {
     const labels = new Map<string, string>()
@@ -387,14 +392,7 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
     )
   }
   return (
-    <div
-      ref={listRef}
-      className={cn(
-        'flex flex-col gap-0.5 rounded-md py-0.5 pr-1.5 pl-1',
-        highlightListFallback && 'scroll-to-current-workspace-reveal-highlight'
-      )}
-      role="list"
-    >
+    <div ref={listRef} className="flex flex-col gap-0.5 rounded-md py-0.5 pr-1.5 pl-1" role="list">
       {rows.map((row) => (
         <ProjectSessionRow
           key={row.paneKey}

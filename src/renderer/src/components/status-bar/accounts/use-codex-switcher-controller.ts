@@ -17,7 +17,7 @@ import {
   useWindowsTerminalCapabilities
 } from '@/runtime/hosts/capabilities/windows-terminal-capabilities'
 import { getOwnerAccountRows } from './owner-account-rows'
-import { getCodexAccountSyncKey, getCodexSwitcherSettings } from './provider-account-sync-key'
+import { getCodexAccountRosterSyncKey, getCodexSwitcherSettings } from './provider-account-sync-key'
 import {
   getCodexStatusRuntimeKey,
   getStatusBarPreferredWslDistro,
@@ -77,7 +77,7 @@ export function useCodexSwitcherController(
     runtimeTarget
   )
   const codexAccountSyncKey = useAppStoreKey('settings', (settings) =>
-    getCodexAccountSyncKey(settings)
+    hasActiveRuntimeEnvironment ? '' : getCodexAccountRosterSyncKey(settings)
   )
   const {
     accounts,

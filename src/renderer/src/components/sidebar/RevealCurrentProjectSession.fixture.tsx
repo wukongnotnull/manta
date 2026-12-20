@@ -210,7 +210,7 @@ function stubSidebarFeed(): void {
   Reflect.set(window.api, 'runtime', {
     ...runtime,
     onSidebarInputsChanged: () => () => {},
-    call: async (request: { method: string; params?: unknown }) =>
+    call: async (request: Parameters<typeof call>[0]) =>
       request.method === 'sidebarInputs.read'
         ? {
             ok: true,
@@ -231,7 +231,7 @@ function stubSidebarFeed(): void {
               next: null
             }
           }
-        : call(request as Parameters<typeof call>[0])
+        : call(request)
   })
 }
 

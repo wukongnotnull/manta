@@ -1,6 +1,7 @@
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
-import { findRepoForHost } from '@/store/repos/repo-host-identity'
+import { repoMatchesHostIdentity, repoOwnsWorktreeHost } from '@/store/repos/repo-host-identity'
+import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import { toVisibleWorktree } from '@/store/slices/worktrees/listing/worktree-catalog-visibility'
 import {
   parseExecutionHostId,
@@ -123,10 +124,13 @@ export async function importExternalWorktreeForMenu({
   getState?: () => ImportExternalWorktreeStoreSlice
 }): Promise<ImportExternalWorktreeResult> {
   const state = getState()
-  const repo = findRepoForHost(state.repos, repoId, {
-    hostId,
-    settings: state.settings
-  })
+  const matchingRepos = state.repos.filter((candidate) => candidate.id === repoId)
+  const repo = hostId
+    ? (matchingRepos.find((candidate) => repoMatchesHostIdentity(candidate, repoId, hostId)) ??
+      null)
+    : matchingRepos.length === 1
+      ? matchingRepos[0]
+      : (matchingRepos.find((candidate) => repoOwnsWorktreeHost(candidate, worktree)) ?? null)
   if (!repo) {
     return { ok: false }
   }
@@ -154,7 +158,7 @@ export async function importExternalWorktreeForMenu({
     requireAuthoritative: true,
     ...(hostId ? { executionHostId: hostId } : {})
   })
-  const refreshed = (getState().worktreesByRepo[repo.id] ?? []).find(
+  const refreshed = (selectWorktreesByRepo(getState())[repo.id] ?? []).find(
     (candidate) => candidate.id === worktree.id && matchesWorktreeMenuHost(candidate, hostId)
   )
   return { ok: true, worktree: refreshed ?? worktree }
