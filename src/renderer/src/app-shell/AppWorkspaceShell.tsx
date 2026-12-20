@@ -114,7 +114,11 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'space' ? <WorkspaceSpacePage /> : null}
       {activeView === 'mobile' ? <MobilePage /> : null}
       {activeView === 'plugins' ? <PluginsPage /> : null}
-      {activeView === 'new-session' ? <NewSessionView /> : null}
+      {activeView === 'new-session' ? (
+        <NewSessionView
+          reserveCollapsedSidebarHeaderSpace={layout.leftTitlebarChromeLayout.isFloating}
+        />
+      ) : null}
       <BotDialogMounts />
       {activeView === 'terminal' && creationLayoutActive && activePendingCreationId ? (
         <PendingCreationSurface

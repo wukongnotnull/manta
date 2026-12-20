@@ -10,6 +10,7 @@ import type { ExecutionHostId } from '../../../../shared/execution-host/executio
 import type { Worktree } from '../../../../shared/worktree/types'
 import { buildNativeChatWorktreeMenuItems } from '../native-chat/composer/controls/native-chat-worktree-menu-items'
 import type { NewSessionWorktreeMode } from './new-session-selector-types'
+import { usePickerListboxNavigation } from './use-picker-listbox-navigation'
 
 const EMPTY_WORKTREES: readonly Worktree[] = []
 const TRIGGER_LAYOUT_CLASS = 'min-w-0 max-w-48 shrink justify-start'
@@ -67,6 +68,11 @@ export function NewSessionWorktreePicker({
         shortBranchName(worktree.branch).toLowerCase().includes(normalizedQuery)
     )
   }, [existingWorktrees, normalizedQuery])
+  const { containerRef, onKeyDown, onPointerMove } = usePickerListboxNavigation({
+    open,
+    query,
+    optionCount: visibleExisting.length
+  })
 
   const isNewWorktree = isGitProject && worktreeMode.kind === 'new-worktree'
   const isExistingWorktree = isGitProject && worktreeMode.kind === 'existing-worktree'
@@ -120,7 +126,7 @@ export function NewSessionWorktreePicker({
         wheelScroll
         className="w-68 max-w-[calc(100vw-24px)]"
       >
-        <div className="p-1">
+        <div ref={containerRef} onKeyDown={onKeyDown} onPointerMove={onPointerMove} className="p-1">
           <div
             role="listbox"
             aria-label={t('components.newSession.worktree.ariaLabel', 'Worktree')}
@@ -208,7 +214,15 @@ export function NewSessionWorktreePicker({
                   </div>
                 </div>
               ) : null}
-              <div className="max-h-48 overflow-y-auto scrollbar-sleek">
+              <div
+                role="listbox"
+                aria-label={t(
+                  'components.newSession.worktree.existingHeading',
+                  'Existing worktrees'
+                )}
+                data-picker-filtered-options=""
+                className="max-h-48 overflow-y-auto scrollbar-sleek"
+              >
                 {visibleExisting.length === 0 ? (
                   <div className="px-2.5 py-2 text-center text-xs text-muted-foreground">
                     {t('components.native-chat.worktreeMenu.noMatches', 'No matching worktrees')}

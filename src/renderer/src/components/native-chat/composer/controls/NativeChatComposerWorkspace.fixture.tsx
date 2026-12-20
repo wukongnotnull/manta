@@ -108,7 +108,7 @@ function workspaceFixture({
           fontSize ? nativeChatAppearanceStyle({ nativeChatAppearance: { fontSize } }) : undefined
         }
       >
-        <div className="rounded-2xl border border-chat-composer-border bg-muted/45 p-1.5">
+        <div className="rounded-2xl border border-chat-composer-border bg-muted/45 p-1">
           <NativeChatComposerWorkspace
             terminalTabId="composer-preview-tab"
             pending={pending}
@@ -126,12 +126,20 @@ function workspaceFixture({
       if (!hostChip || hostChip.getBoundingClientRect().width === 0) {
         throw new Error('The host chip must be visible')
       }
-      if (hostId === 'local' && machineName && hostChip.getAttribute('title') !== machineName) {
-        throw new Error('Local host chip must expose machine name in its title tooltip')
+      if (hostId === 'local' && machineName) {
+        if (hostChip.getAttribute('data-machine-name') !== machineName) {
+          throw new Error('Local host chip must expose machine name for its tooltip')
+        }
+        if (hostChip.hasAttribute('title')) {
+          throw new Error('Local host chip must not set native title alongside Radix Tooltip')
+        }
       }
       const projectChip = header.querySelector<HTMLElement>('[data-native-chat-workspace-project]')
       if (!projectChip || projectChip.getBoundingClientRect().width === 0) {
         throw new Error('The project chip must be visible')
+      }
+      if (projectChip.hasAttribute('title')) {
+        throw new Error('Project chip must not set native title alongside Radix Tooltip')
       }
       if (pending) {
         const pendingWorktree = header.querySelector<HTMLElement>(
@@ -163,8 +171,34 @@ function workspaceFixture({
       if (openWorktreeMenu) {
         worktreeTrigger.click()
         await new Promise((resolve) => setTimeout(resolve, 60))
-        if (!document.querySelector('[role="listbox"]')) {
+        const listbox = document.querySelector<HTMLElement>('[role="listbox"]')
+        if (!listbox) {
           throw new Error('The header worktree popover must open')
+        }
+        const options = Array.from(
+          document.querySelectorAll<HTMLButtonElement>('[role="option"]:not(:disabled)')
+        )
+        if (options.length < 3) {
+          throw new Error(`Expected at least 3 enabled worktree options, got ${options.length}`)
+        }
+        options[0]!.focus()
+        options[0]!.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
+        )
+        if (document.activeElement !== options[1]) {
+          throw new Error('ArrowDown must move focus to the next option')
+        }
+        options[1]!.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
+        )
+        if (document.activeElement !== options[2]) {
+          throw new Error('ArrowDown must continue across sections into existing worktrees')
+        }
+        options[2]!.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true })
+        )
+        if (document.activeElement !== options[0]) {
+          throw new Error('Home must move focus back to the first option')
         }
         return
       }

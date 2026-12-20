@@ -27,6 +27,7 @@ import { useWorktreeGitOwnerTarget } from '@/components/right-sidebar/source-con
 import { WorkspaceBranchPicker } from '@/components/right-sidebar/source-control/branches/WorkspaceBranchPicker'
 import { recordWorktreeBranchSwitchLanded } from '@/components/right-sidebar/source-control/branches/workspace-branch-switch-status'
 import type { NewSessionWorktreeMode } from './new-session-selector-types'
+import { usePickerListboxNavigation } from './use-picker-listbox-navigation'
 
 const TRIGGER_LAYOUT_CLASS = 'min-w-0 max-w-44 shrink justify-start'
 
@@ -127,6 +128,11 @@ export function NewWorktreeBaseBranchPicker({
   const displayLabel = currentRef
     ? branchRefLabel(currentRef)
     : t('components.newSession.branch.select', 'Select branch')
+  const { containerRef, onKeyDown, onPointerMove } = usePickerListboxNavigation({
+    open,
+    query,
+    optionCount: options.length
+  })
 
   return (
     <Popover
@@ -159,7 +165,7 @@ export function NewWorktreeBaseBranchPicker({
         wheelScroll
         className="w-64 max-w-[calc(100vw-24px)]"
       >
-        <div className="p-1">
+        <div ref={containerRef} onKeyDown={onKeyDown} onPointerMove={onPointerMove} className="p-1">
           <div className="px-2.5 py-1 text-2xs font-medium text-muted-foreground">
             {t('components.newSession.branch.baseBranchHeading', 'Base branch')}
           </div>

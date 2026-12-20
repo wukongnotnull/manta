@@ -1,5 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FolderPlus } from 'lucide-react'
+import { FolderPlus, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -55,11 +55,16 @@ const NO_COMMAND_CAUSES = {
   retry: false
 } as const
 
-export default function NewSessionView(): React.JSX.Element {
+export default function NewSessionView({
+  reserveCollapsedSidebarHeaderSpace
+}: {
+  reserveCollapsedSidebarHeaderSpace?: boolean
+} = {}): React.JSX.Element {
   const t = useTranslate()
   const appearanceStyle = useNativeChatStoreAppearanceStyle()
   const syntaxColorScheme = normalizeSyntaxColorScheme(appearanceStyle.colorScheme)
   const sidebarOpen = useAppStoreKey('sidebarOpen')
+  const reserveHeaderSpace = reserveCollapsedSidebarHeaderSpace ?? !sidebarOpen
   const composerRef = useRef<NativeChatComposerHandle>(null)
   const { composerError, reportComposerError } = useNativeChatComposerError(NO_COMMAND_CAUSES)
   const [submitting, setSubmitting] = useState(false)
@@ -233,10 +238,21 @@ export default function NewSessionView(): React.JSX.Element {
     />
   )
 
+  const selectedHostOption = useMemo(
+    () => hostOptions.find((host) => host.hostId === selection.hostId) ?? null,
+    [hostOptions, selection.hostId]
+  )
+  const isSelectedHostConnecting =
+    selectedHostOption !== null &&
+    (selectedHostOption.isConnecting || connectingHostId === selectedHostOption.hostId)
+
   return (
     <div
       data-new-session-view=""
-      className={cn('absolute inset-0 flex min-h-0 flex-col bg-background', !sidebarOpen && 'pt-9')}
+      className={cn(
+        'absolute inset-0 flex min-h-0 flex-col bg-shell-frame',
+        reserveHeaderSpace && 'pt-9'
+      )}
     >
       <PaneCard>
         <NativeChatPaneFileDropSurface className="relative flex min-h-0 w-full flex-1 flex-col">
@@ -258,10 +274,39 @@ export default function NewSessionView(): React.JSX.Element {
               <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-y-auto px-3 py-6 sm:px-6">
                 <div className="w-full max-w-(--chat-content-max-width)">
                   <div className="mb-5 text-center">
-                    <h1 className="text-lg font-semibold tracking-tight text-chat-foreground-strong">
+                    <h1 className="text-title font-semibold tracking-tight text-chat-foreground-strong">
                       {t('components.newSession.heading', 'Start a new session')}
                     </h1>
-                    {projectOptions.length === 0 && hostConnected && !projectLocked ? (
+                    {!hostConnected && selectedHostOption ? (
+                      <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-chat-foreground-faint">
+                        <span>
+                          {t(
+                            'components.newSession.submit.hostDisconnected',
+                            'Connect to the selected host before sending'
+                          )}
+                        </span>
+                        {selectedHostOption.connectAction ? (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="xs"
+                            disabled={isSelectedHostConnecting}
+                            onClick={() => void viewState.handleConnectHost(selectedHostOption)}
+                          >
+                            {isSelectedHostConnecting ? (
+                              <>
+                                <Loader2 className="size-3 animate-spin" aria-hidden />
+                                <span>
+                                  {t('components.newSession.host.connecting', 'Connecting…')}
+                                </span>
+                              </>
+                            ) : (
+                              <span>{t('components.newSession.host.connect', 'Connect')}</span>
+                            )}
+                          </Button>
+                        ) : null}
+                      </div>
+                    ) : projectOptions.length === 0 && hostConnected && !projectLocked ? (
                       <div className="mt-2 flex items-center justify-center gap-2 text-xs text-chat-foreground-faint">
                         <span>
                           {t(

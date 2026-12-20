@@ -79,16 +79,16 @@ const MARKDOWN_BASE = cn(
   '[&>:is(pre,ul,ol,blockquote,hr,div,table,dl):not(:first-child)]:mt-2 [&_details]:my-2',
   '[&_.comment-md-h]:mt-4 [&_.comment-md-h]:mb-1 [&_.comment-md-h]:block [&_.comment-md-h]:leading-tight [&_.comment-md-h:first-child]:mt-0',
   // Match document headings at 18/16/15px over the 13px body so heading hierarchy stays visible.
-  '[&_.comment-md-h1]:text-[18px] [&_.comment-md-h2]:text-[16px] [&_.comment-md-h3]:text-[15px]',
+  '[&_.comment-md-h1]:text-lg [&_.comment-md-h2]:text-base [&_.comment-md-h3]:text-heading',
   // Promote bold-then-break bot section titles while preserving inline emphasis.
-  '[&_.comment-md-p>strong:first-child:has(+br)]:mt-3 [&_.comment-md-p>strong:first-child:has(+br)]:mb-0.5 [&_.comment-md-p>strong:first-child:has(+br)]:block [&_.comment-md-p>strong:first-child:has(+br)]:text-[15px] [&_.comment-md-p>strong:first-child:has(+br)]:leading-tight',
+  '[&_.comment-md-p>strong:first-child:has(+br)]:mt-3 [&_.comment-md-p>strong:first-child:has(+br)]:mb-0.5 [&_.comment-md-p>strong:first-child:has(+br)]:block [&_.comment-md-p>strong:first-child:has(+br)]:text-heading [&_.comment-md-p>strong:first-child:has(+br)]:leading-tight',
   '[&_.comment-md-p:first-child>strong:first-child:has(+br)]:mt-0',
   // The label's own <br> would double the break once it is block-level.
   '[&_.comment-md-p>strong:first-child:has(+br)+br]:hidden',
   // Override compact's 10px code/table sizes; 0.92em matches the document inline-code ratio.
-  '[&_code]:text-[0.92em] [&_pre]:text-xs [&_pre_code]:text-[1em] [&_table]:text-[12px]',
+  '[&_code]:text-[0.92em] [&_pre]:text-xs [&_pre_code]:text-[1em] [&_table]:text-xs',
   // Use absolute caption sizes because nested sub/sup percentages compound into illegible text.
-  '[&_sub]:text-[11px] [&_sup]:text-[11px]',
+  '[&_sub]:text-2xs [&_sup]:text-2xs',
   // Nested sub wrappers compound image/icon offsets; preserve real subscripts.
   '[&_sub:has(img,svg)]:bottom-0 [&_sub:has(img,svg)]:align-middle',
   '[&_sup:has(img,svg)]:top-0 [&_sup:has(img,svg)]:align-middle',
@@ -107,11 +107,11 @@ const COMMENT_AVATAR =
   'shrink-0 rounded-full border border-border bg-background object-cover shadow-xs dark:shadow-none'
 
 const RESOLVED_SECTION_LABEL =
-  'text-[11px] font-semibold uppercase tracking-wider text-muted-foreground'
+  'text-2xs font-semibold uppercase tracking-wider text-muted-foreground'
 
 // Match document body text across review surfaces and leave room for a visible heading scale.
-const CARD_COMMENT_BODY_SIZE = 'text-[13px] leading-relaxed'
-const CARD_COMMENT_AUTHOR_SIZE = 'text-[13px]'
+const CARD_COMMENT_BODY_SIZE = 'text-footnote leading-relaxed'
+const CARD_COMMENT_AUTHOR_SIZE = 'text-footnote'
 const CARD_COMMENT_LIST_GAP = 'gap-2'
 const CARD_COMMENT_BODY_PADDING = 'px-4 py-2.5'
 const CARD_COMMENT_HEADER_PADDING = 'px-3 py-2'
@@ -154,16 +154,16 @@ export function getPRCommentPresentationClasses(
       commentRowReply: 'pl-7 pr-3',
       commentHeader: 'flex min-w-0 items-center gap-1.5',
       commentHeaderReply: 'flex min-w-0 items-center gap-1.5',
-      commentBody: 'mt-1 pl-[22px] text-[11px] leading-snug text-muted-foreground',
-      commentBodyReply: 'mt-1 pl-5 text-[11px] leading-snug text-muted-foreground',
+      commentBody: 'mt-1 pl-[22px] text-2xs leading-snug text-muted-foreground',
+      commentBodyReply: 'mt-1 pl-5 text-2xs leading-snug text-muted-foreground',
       commentBodyMarkdown: MARKDOWN_BASE,
-      author: 'shrink-0 text-[11px] font-semibold text-foreground',
+      author: 'shrink-0 text-2xs font-semibold text-foreground',
       authorResolved: 'text-muted-foreground',
       avatar: `size-4 ${COMMENT_AVATAR}`,
       avatarReply: `size-3.5 ${COMMENT_AVATAR}`,
       botBadge:
         'shrink-0 rounded border border-border bg-accent/40 px-1 py-px text-[9px] font-medium uppercase tracking-wide text-muted-foreground',
-      pathBadge: 'min-w-0 flex-1 truncate text-[10px] font-mono text-muted-foreground/60',
+      pathBadge: 'min-w-0 flex-1 truncate text-3xs font-mono text-muted-foreground/60',
       time: 'hidden',
       resolvedContainer: 'opacity-50',
       repliesContainer: 'ml-3 border-l-2 border-border/50',
@@ -171,17 +171,17 @@ export function getPRCommentPresentationClasses(
       resolvedSectionTrigger: RESOLVED_SECTION_TRIGGER,
       resolvedSectionContent: 'flex flex-col gap-2 pb-1 pt-1',
       sectionHeader: 'flex flex-col gap-2.5 border-b border-border px-3 py-2.5',
-      sectionHeaderLabel: 'text-[11px] font-medium text-foreground',
-      sectionCount: 'text-[10px] text-muted-foreground',
+      sectionHeaderLabel: 'text-2xs font-medium text-foreground',
+      sectionCount: 'text-3xs text-muted-foreground',
       audienceTabs: 'grid grid-cols-3 rounded-md border border-border bg-background p-0.5',
       audienceTab:
-        'flex h-7 items-center justify-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-muted-foreground transition-colors',
+        'flex h-7 items-center justify-center gap-1 rounded-md px-1.5 text-2xs font-medium text-muted-foreground transition-colors',
       audienceTabActive: 'bg-muted text-foreground',
       sectionTriageLabel: cn('px-3 pt-2', RESOLVED_SECTION_LABEL),
       statusBadgeResolved:
-        'shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground',
+        'shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-3xs font-semibold uppercase tracking-wide text-muted-foreground',
       statusBadgeQueued:
-        'shrink-0 rounded border border-ring/40 bg-accent px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-foreground',
+        'shrink-0 rounded border border-ring/40 bg-accent px-1.5 py-0.5 text-3xs font-semibold uppercase tracking-wide text-foreground',
       commentHeaderPrimary: 'flex min-w-0 items-center gap-1.5',
       commentHeaderMeta: '',
       commentHeaderMetaWithSelection: '',
@@ -211,36 +211,36 @@ export function getPRCommentPresentationClasses(
     avatar: `size-5 ${COMMENT_AVATAR}`,
     avatarReply: `size-4 ${COMMENT_AVATAR}`,
     botBadge:
-      'shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground',
+      'shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-3xs font-semibold uppercase tracking-wide text-muted-foreground',
     pathBadge: 'min-w-0 max-w-full truncate font-mono text-muted-foreground',
-    time: 'shrink-0 text-[11px] text-muted-foreground',
+    time: 'shrink-0 text-2xs text-muted-foreground',
     resolvedContainer: 'opacity-60',
     repliesContainer: 'ml-3 flex flex-col border-l-2 border-border/50',
     resolvedSection: 'mt-1 border-t border-border pt-1',
     resolvedSectionTrigger: RESOLVED_SECTION_TRIGGER,
     resolvedSectionContent: 'flex flex-col gap-2 pb-1 pt-1',
     sectionHeader: 'flex flex-col gap-2.5 border-b border-border px-3 py-2.5',
-    sectionHeaderLabel: 'text-[11px] font-semibold uppercase tracking-wider text-muted-foreground',
+    sectionHeaderLabel: 'text-2xs font-semibold uppercase tracking-wider text-muted-foreground',
     sectionCount:
-      'rounded-full border border-border bg-muted px-1.5 py-px text-[10px] font-semibold tabular-nums text-muted-foreground',
+      'rounded-full border border-border bg-muted px-1.5 py-px text-3xs font-semibold tabular-nums text-muted-foreground',
     audienceTabs: 'grid grid-cols-3 rounded-md border border-border bg-background p-0.5',
     audienceTab:
-      'flex h-7 items-center justify-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-muted-foreground transition-colors',
+      'flex h-7 items-center justify-center gap-1 rounded-md px-1.5 text-2xs font-medium text-muted-foreground transition-colors',
     audienceTabActive: 'bg-muted text-foreground shadow-xs',
     sectionTriageLabel: cn('px-3 pt-1', RESOLVED_SECTION_LABEL),
     statusBadgeResolved:
-      'shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground',
+      'shrink-0 rounded border border-border bg-muted px-1.5 py-0.5 text-3xs font-semibold uppercase tracking-wide text-muted-foreground',
     statusBadgeQueued:
-      'shrink-0 rounded border border-ring/40 bg-accent px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-foreground',
+      'shrink-0 rounded border border-ring/40 bg-accent px-1.5 py-0.5 text-3xs font-semibold uppercase tracking-wide text-foreground',
     commentHeaderPrimary: 'flex min-w-0 items-center gap-2',
     commentHeaderMeta: cn(
       CARD_COMMENT_META_INDENT,
-      'flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground'
+      'flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-2xs text-muted-foreground'
     ),
     // Account for the 16px checkbox and gap before the avatar/meta indent.
     commentHeaderMetaWithSelection: cn(
       CARD_COMMENT_META_SELECTION_INDENT,
-      'flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground'
+      'flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-2xs text-muted-foreground'
     ),
     // The status badge already marks open threads; omit a redundant green rail.
     groupOpen: '',

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
+import { usePickerListboxNavigation } from '@/components/new-session/use-picker-listbox-navigation'
 import type { NativeChatWorktreeMenuItem } from './native-chat-worktree-menu-items'
 
 function shortBranchName(branch: string): string {
@@ -46,9 +47,13 @@ export function NativeChatHeaderWorktreePopoverBody({
   const t = useTranslate()
   const carryCheckboxId = useId()
   const isLocalSelected = !spawnInWorktree && kind === 'main'
+  const { containerRef, onKeyDown, onPointerMove } = usePickerListboxNavigation({
+    query: search,
+    optionCount: visibleExistingWorktrees.length
+  })
 
   return (
-    <div className="p-1">
+    <div ref={containerRef} onKeyDown={onKeyDown} onPointerMove={onPointerMove} className="p-1">
       <div role="listbox" aria-label={t('components.newSession.worktree.ariaLabel', 'Worktree')}>
         <Button
           type="button"
@@ -116,7 +121,12 @@ export function NativeChatHeaderWorktreePopoverBody({
               </div>
             </div>
           ) : null}
-          <div className="max-h-48 overflow-y-auto scrollbar-sleek">
+          <div
+            role="listbox"
+            aria-label={t('components.newSession.worktree.existingHeading', 'Existing worktrees')}
+            data-picker-filtered-options=""
+            className="max-h-48 overflow-y-auto scrollbar-sleek"
+          >
             {visibleExistingWorktrees.length === 0 ? (
               <div className="px-2.5 py-2 text-center text-xs text-muted-foreground">
                 {t('components.native-chat.worktreeMenu.noMatches', 'No matching worktrees')}

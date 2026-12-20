@@ -16324,7 +16324,9 @@
             "clearNotesFromWorkspace_one": "要清除此工作区中的 {{count}} 条备注吗？",
             "clearNotesFromFile_one": "要清除 {{path}} 中的 {{count}} 条备注吗？",
             "generateCommitFailed": "生成提交信息失败",
-            "loadCommitsFailed": "加载提交记录失败"
+            "loadCommitsFailed": "加载提交记录失败",
+            "createPrIntentAutostashConflict": "未提交的更改与更新后的分支存在冲突。请先解决冲突，再重试创建 PR。",
+            "pullAutostashConflict": "已拉取更新。未提交的更改未能自动重新应用，已保留在储藏区中。"
           },
           "SourceControlAgentActionDialog": {
             "8e856842d1": "无法启动选定的智能体",
@@ -21283,7 +21285,15 @@
       "LinuxPackageInstallRecoveryCard": {
         "53c4b8e148": "没有可用的身份验证代理响应特权安装请求",
         "aa57fa4f80": "命令已复制，在系统终端中运行以安装 {{value0}}，然后退出并重新打开 Orca",
-        "b7e7c5bc95": "Orca 在构建此命令时会对照发布元数据检查下载的文件，系统包本身不做签名校验，此后 Orca 无法为该文件背书"
+        "b7e7c5bc95": "Orca 在构建此命令时会对照发布元数据检查下载的文件，系统包本身不做签名校验，此后 Orca 无法为该文件背书",
+        "title": "手动安装更新",
+        "body": "退出 Orca，然后在终端中运行该命令。",
+        "bodyCommandUnavailable": "退出 Orca，然后安装该软件包。",
+        "copyCommand": "复制命令",
+        "showPackage": "显示软件包",
+        "download": "下载",
+        "downloadManually": "手动下载",
+        "checking": "正在检查…"
       },
       "BrowserPane": {
         "streamConnectionLost": "与远程服务器的连接已断开",
@@ -22343,7 +22353,12 @@
         "sendTemporarilyBlocked": "暂时无法发送，请等待当前操作完成",
         "uploadNotSent": "未发送：无法连接到 {{host}}。",
         "uploadHostUnreachable": "无法连接到 {{host}}。",
-        "uploadIncomplete": "{{name}} 未完成上传。{{reason}}"
+        "uploadIncomplete": "{{name}} 未完成上传。{{reason}}",
+        "uploadTooLarge": "{{name}} 过大（上限 {{limit}}）",
+        "uploadMissing": "找不到 {{name}}",
+        "uploadUnreadable": "无法读取 {{name}}",
+        "uploadOldHost": "{{host}} 无法接收文件，请更新该主机上的 Orca。",
+        "uploadMoreNotAttached": "另有 {{count}} 个文件未附加"
       },
       "tool": {
         "result": "结果",
@@ -23371,7 +23386,9 @@
         "continuesAt": "将于 {{time}} 继续",
         "switchAccountsAutomatically": "自动切换账户",
         "resumeOnReset": "用量重置后继续",
-        "resumeOnResetAt": "用量重置后继续（{{time}}）"
+        "resumeOnResetAt": "用量重置后继续（{{time}}）",
+        "titleModelLimitHit": "{{model}} 已达用量上限",
+        "titleUnnamedModelLimitHit": "模型已达用量上限"
       },
       "usageLimitAutoContinue": {
         "cancelFailed": "无法取消自动继续。请重试",
@@ -26290,7 +26307,8 @@
         "fileNoValidCookies_one": "未找到有效的 Cookie。由于字段缺失或无效，已跳过 {{count}} 条记录。",
         "noCookiesForSites": "未找到 {{sites}} 的 Cookie。",
         "serverCantImportSites": "请更新此服务器上的 Orca 以导入所选网站。",
-        "noRefreshSource": "此配置文件没有可刷新的浏览器导入记录。"
+        "noRefreshSource": "此配置文件没有可刷新的浏览器导入记录。",
+        "blockedByTeamPolicy": "团队策略已禁用 Cookie 导入。"
       },
       "notice": {
         "failed": "Cookie 导入失败：{{reason}}",
@@ -28140,7 +28158,17 @@
       "addExpired": "请先重新登录已过期的账户。",
       "addInstall": "请在此主机上安装 agy CLI 以添加账户。",
       "addPlatform": "请在终端中使用 agy 在此主机上登录。",
-      "addWsl": "请在 WSL 终端中使用 agy 登录以添加账户。"
+      "addWsl": "请在 WSL 终端中使用 agy 登录以添加账户。",
+      "verificationTitle": "需要验证账号",
+      "verificationOpenedBody": "已在浏览器中完成验证？重新登录即可完成设置，或重新获取验证链接。",
+      "verificationBody": "Google 要求对此 Antigravity 方案进行验证。请在浏览器中完成 Google 验证后重新登录。",
+      "verificationHelpBody": "Google 要求对此 Antigravity 方案进行验证。更新 agy CLI 可在此直接获取验证链接，或查看 Google 验证帮助后重新登录。",
+      "openVerificationAgain": "打开验证链接",
+      "verifyGoogleAccount": "验证 Google 账号",
+      "googleVerificationHelp": "Google 验证帮助",
+      "copyVerificationLink": "复制链接",
+      "verificationLinkMeta": "{{host}} · 验证链接几分钟后会过期。",
+      "dismissVerification": "忽略"
     },
     "claude": {
       "added": "已添加账户，选择它即可将其用于你下次启动的 Claude",
@@ -28280,7 +28308,9 @@
       "historyCannotMove": "{{agent}} 用量已用尽，但此对话无法切换到其他账户继续。请新建对话以使用其他账户",
       "onwardMoved": "{{from}} 未登录，已切换至 {{to}}",
       "onwardStopped": "{{from}} 未登录，且没有其他可用的 {{agent}} 账户。请登录 {{from}} 以继续",
-      "staysOnProfile": "此对话继续使用 {{from}}。新对话将使用 {{to}}。"
+      "staysOnProfile": "此对话继续使用 {{from}}。新对话将使用 {{to}}。",
+      "allCoolingDownModel": "所有已保存的 {{agent}} 账号的 {{model}} 额度均已用尽。任一账号重置后，此对话将继续。",
+      "allCoolingDownUnnamedModel": "所有已保存的 {{agent}} 账号的该模型额度均已用尽。任一账号重置后，此对话将继续。"
     },
     "order": {
       "handle": "调整 {{account}} 的顺序",
@@ -30017,7 +30047,8 @@
     "fewerModels": "收起更多模型",
     "openIn": "打开方式",
     "surfaceChat": "聊天",
-    "surfaceTerminal": "终端"
+    "surfaceTerminal": "终端",
+    "loadingModels": "正在加载模型…"
   },
   "wslMove": {
     "entry": {

@@ -10,6 +10,7 @@ import {
   type NewSessionProjectOption,
   type NewSessionProjectSelection
 } from './new-session-selector-model'
+import { usePickerListboxNavigation } from './use-picker-listbox-navigation'
 
 const TRIGGER_LAYOUT_CLASS = 'min-w-0 max-w-52 shrink justify-start'
 
@@ -46,6 +47,11 @@ export function NewSessionProjectPicker({
         item.path.toLowerCase().includes(normalizedQuery)
     )
   }, [normalizedQuery, projects])
+  const { containerRef, onKeyDown, onPointerMove } = usePickerListboxNavigation({
+    open,
+    query,
+    optionCount: visibleProjects.length
+  })
 
   const triggerLabel =
     selectedOption?.displayName ?? t('components.newSession.project.select', 'Select project')
@@ -88,7 +94,7 @@ export function NewSessionProjectPicker({
         wheelScroll
         className="w-64 max-w-[calc(100vw-24px)]"
       >
-        <div className="p-1">
+        <div ref={containerRef} onKeyDown={onKeyDown} onPointerMove={onPointerMove} className="p-1">
           {showSearch ? (
             <div className="mb-1 border-b border-border/60 px-1 pt-0.5 pb-1.5">
               <div className="relative flex items-center">

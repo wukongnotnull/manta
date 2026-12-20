@@ -1,16 +1,6 @@
-import React, {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore
-} from 'react'
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { GitBranch, Pencil, SquareTerminal, Trash2, X } from 'lucide-react'
-import { useStore } from 'zustand'
 import { useAppStore } from '@/store/index'
-import { useAppStateView } from '@/store/retained-views/app-state-view'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
@@ -49,44 +39,8 @@ import { parseWorkspaceKey } from '../../../../../../shared/workspace/identity/w
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { useFocusedAgentPaneKey } from '../../workspace-card/activity/focused-agent-row-highlight'
 import { activateWorktreeAgentPane } from '../../workspace-card/activity/use-worktree-agent-activation'
-import { compareWorktreeAgentRows } from '../../workspace-card/activity/worktree-agent-row-order'
 import { getCompactAgentTimestamp } from '../../workspace-card/activity/worktree-card-compact-agent-row'
-
-const EMPTY_ROWS: readonly DashboardAgentRow[] = []
-
-function useProjectSessionRows(worktrees: readonly Worktree[]): readonly DashboardAgentRow[] {
-  const store = useAppStateView()
-  const projection = useStore(store, (state) => state.agentStatusByPaneKey.projection)
-  const ids = useMemo(() => worktrees.map((worktree) => worktree.id), [worktrees])
-  const cache = useRef<{ lists: DashboardAgentRow[][]; rows: readonly DashboardAgentRow[] }>({
-    lists: [],
-    rows: EMPTY_ROWS
-  })
-  const subscribe = useCallback(
-    (listener: () => void) => {
-      const unsubscribes = ids.map((id) => projection.subscribe(`list\0${id}`, listener))
-      return () => unsubscribes.forEach((unsubscribe) => unsubscribe())
-    },
-    [ids, projection]
-  )
-  const snapshot = useCallback(() => {
-    const lists = ids.map((id) => projection.list(id))
-    const previous = cache.current
-    if (
-      lists.length === previous.lists.length &&
-      lists.every((list, index) => list === previous.lists[index])
-    ) {
-      return previous.rows
-    }
-    const rows = lists
-      .flat()
-      .filter((row) => (row.lineage?.depth ?? 0) === 0)
-      .sort(compareWorktreeAgentRows)
-    cache.current = { lists, rows: rows.length > 0 ? rows : EMPTY_ROWS }
-    return cache.current.rows
-  }, [ids, projection])
-  return useSyncExternalStore(subscribe, snapshot, snapshot)
-}
+import { useProjectSessionRows } from './use-project-session-rows'
 
 const ProjectSessionRow = React.memo(function ProjectSessionRow({
   row,
@@ -148,21 +102,39 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
     useAppStore.getState().setTabCustomTitle(row.tab.id, trimmed)
   }
 
+  const activateSession = useCallback(() => {
+    activateWorktreeAgentPane(
+      worktreeId,
+      row.tab.id,
+      row.activationPaneKey ?? row.paneKey,
+      undefined,
+      {
+        revealInSidebar: false
+      }
+    )
+    void viewClaudeAgentFromRow(row)
+  }, [row, worktreeId])
+
   const handleActivate = useCallback(
     (event: React.MouseEvent) => {
       event.stopPropagation()
-      activateWorktreeAgentPane(
-        worktreeId,
-        row.tab.id,
-        row.activationPaneKey ?? row.paneKey,
-        undefined,
-        {
-          revealInSidebar: false
-        }
-      )
-      void viewClaudeAgentFromRow(row)
+      activateSession()
     },
-    [row, worktreeId]
+    [activateSession]
+  )
+
+  const handleKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLDivElement>) => {
+      if (event.target !== event.currentTarget) {
+        return
+      }
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        event.stopPropagation()
+        activateSession()
+      }
+    },
+    [activateSession]
   )
 
   const handleCloseSession = useCallback(() => {
@@ -236,18 +208,20 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
       <ContextMenuTrigger asChild>
         <div
           role="listitem"
+          tabIndex={0}
           data-workspace-agent-row=""
           data-focused-agent-pane={highlighted ? 'true' : undefined}
           data-scroll-reveal-highlight={revealHighlight && highlighted ? 'true' : undefined}
           aria-current={highlighted ? 'true' : undefined}
           title={primaryTitle}
           onClick={handleActivate}
+          onKeyDown={handleKeyDown}
           onPointerDown={(event) => event.stopPropagation()}
           className={cn(
-            'group/session-row flex h-7 min-w-0 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs transition-colors select-none',
+            'group/session-row flex h-7 min-w-0 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs transition-colors duration-150 ease-swift select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring motion-reduce:transition-none',
             highlighted
-              ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-              : 'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-foreground/8',
+              ? 'bg-worktree-sidebar-selected text-worktree-sidebar-foreground'
+              : 'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-accent hover:text-worktree-sidebar-accent-foreground',
             revealHighlight && highlighted && 'scroll-to-current-workspace-reveal-highlight'
           )}
         >
@@ -272,7 +246,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
           </span>
           {worktreeLabel ? (
             <span
-              className="inline-flex max-w-22 shrink-0 items-center gap-0.5 truncate rounded-sm bg-worktree-sidebar-foreground/8 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+              className="inline-flex max-w-22 shrink-0 items-center gap-0.5 truncate rounded-sm bg-worktree-sidebar-foreground/8 px-1.5 py-0.5 font-mono text-3xs text-muted-foreground"
               title={worktreeLabel}
             >
               <GitBranch className="size-2.5 shrink-0" aria-hidden />
@@ -280,11 +254,11 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
             </span>
           ) : null}
           {shortTime ? (
-            <span className="min-w-6 shrink-0 text-right text-[10px] text-muted-foreground tabular-nums group-hover/session-row:hidden group-focus-within/session-row:hidden">
+            <span className="min-w-6 shrink-0 text-right text-3xs text-muted-foreground tabular-nums can-hover:group-hover/session-row:hidden can-hover:group-focus-within/session-row:hidden">
               {shortTime}
             </span>
           ) : null}
-          <div className="hidden shrink-0 items-center gap-0.5 group-hover/session-row:flex group-focus-within/session-row:flex">
+          <div className="flex shrink-0 items-center gap-0.5 can-hover:hidden can-hover:group-hover/session-row:flex can-hover:group-focus-within/session-row:flex">
             <Button
               type="button"
               variant="ghost-muted"
@@ -383,7 +357,7 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
     return (
       <div
         className={cn(
-          'mx-1 my-0.5 rounded-md px-2 py-1 text-[11px] text-muted-foreground',
+          'mx-1 my-0.5 rounded-md px-2 py-1 text-2xs text-muted-foreground',
           revealHighlight && 'scroll-to-current-workspace-reveal-highlight'
         )}
       >

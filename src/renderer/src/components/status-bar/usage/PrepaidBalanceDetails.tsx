@@ -81,14 +81,16 @@ export function PrepaidBalanceDetails({
 }
 
 export function PrepaidBalanceRosterSummary({
-  balance
+  balance,
+  inset = true
 }: {
   balance: PrepaidAccountBalance
+  inset?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
   if (balance.entries.length === 0) {
     return (
-      <span className="text-[11px] text-muted-foreground">
+      <span className="text-2xs text-muted-foreground">
         {balance.available
           ? t('auto.components.status.bar.prepaidBalance.noBalanceEntries', 'No balance reported')
           : t(
@@ -99,9 +101,11 @@ export function PrepaidBalanceRosterSummary({
     )
   }
   return (
-    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-[30px] tabular-nums">
+    <div
+      className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 tabular-nums${inset ? ' pl-[30px]' : ''}`}
+    >
       {balance.entries.map((entry) => (
-        <span key={entry.currencyCode} className="inline-flex items-center gap-1.5 text-[11px]">
+        <span key={entry.currencyCode} className="inline-flex items-center gap-1.5 text-2xs">
           <span className="font-medium text-foreground">{formatPrepaidBalanceEntry(entry)}</span>
           {entry.granted > 0 && entry.toppedUp > 0 ? (
             <span className="text-muted-foreground">
@@ -118,7 +122,7 @@ export function PrepaidBalanceRosterSummary({
         </span>
       ))}
       {!balance.available ? (
-        <span className="text-[11px] text-muted-foreground">
+        <span className="text-2xs text-muted-foreground">
           {t('auto.components.status.bar.prepaidBalance.insufficientShort', 'Insufficient balance')}
         </span>
       ) : null}
