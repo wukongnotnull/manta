@@ -235,7 +235,7 @@ export const NativeChatMessageRail = memo(function NativeChatMessageRail({
               element.scrollTop += event.deltaY * scale
             }}
             // Subtle at rest; hover, keyboard focus, or an open preview/list expands and brightens ticks.
-            className="group/rail absolute top-1/2 right-2.5 z-10 flex w-6 -translate-y-1/2 flex-col"
+            className="group/rail absolute top-1/2 left-2.5 z-10 flex w-6 -translate-y-1/2 flex-col"
           >
             {ticks.map((item) => {
               // Preview ownership overrides scroll-position highlighting.
@@ -301,7 +301,7 @@ export const NativeChatMessageRail = memo(function NativeChatMessageRail({
           </div>
         </HoverCardTrigger>
         <HoverCardContent
-          side="left"
+          side="right"
           align="start"
           alignOffset={(target?.top ?? 0) - PREVIEW_FIRST_LINE_PX}
           sideOffset={8}
