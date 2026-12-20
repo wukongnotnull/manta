@@ -48,12 +48,17 @@ function readSnapshotSelectOption(
   return entry?.kind.type === 'select' ? entry.kind.currentValue : undefined
 }
 
-function resolveComposerLaunchConfig(bridge: NativeChatWorktreeSessionBridge | undefined) {
+function resolveComposerLaunchConfig(
+  bridge: NativeChatWorktreeSessionBridge | undefined,
+  worktreeId?: string
+) {
   const state = useAppStore.getState()
   const snapshot = bridge?.sessionOptionsSnapshot ?? []
   const candidateAgent = bridge?.structuredTransport?.harnessSwitch?.selectedAgent ?? bridge?.agent
   const targetAgent =
-    candidateAgent && isTuiAgent(candidateAgent) ? candidateAgent : resolvePreferredChatAgent(state)
+    candidateAgent && isTuiAgent(candidateAgent)
+      ? candidateAgent
+      : resolvePreferredChatAgent(state, worktreeId)
 
   const pickedOptions = bridge?.structuredTransport?.harnessSwitch?.pickedTargetSelection?.options
   const model =
@@ -171,7 +176,7 @@ export function switchChatSessionToWorktree(args: {
 
   const hasHistory = Boolean(bridge?.hasHistory)
   const replaceBlankTab = !hasHistory && !isWorking
-  const { targetAgent, launchInputs } = resolveComposerLaunchConfig(bridge)
+  const { targetAgent, launchInputs } = resolveComposerLaunchConfig(bridge, targetWorktree.id)
   const { combinedText, hadLocalDraft } = composeTransferredDraft({
     draftScopeKey,
     hasHistory,
@@ -244,7 +249,7 @@ export function createWorktreeAndSwitchSession(args: {
   const state = useAppStore.getState()
   const hasHistory = Boolean(bridge?.hasHistory)
   const replaceBlankTab = !hasHistory && !isWorking
-  const { targetAgent, launchInputs } = resolveComposerLaunchConfig(bridge)
+  const { targetAgent, launchInputs } = resolveComposerLaunchConfig(bridge, sourceWorktreeId)
   const { combinedText, draftImages, skillRefs, hadLocalDraft } = composeTransferredDraft({
     draftScopeKey,
     hasHistory,
