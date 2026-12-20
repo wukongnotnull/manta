@@ -21,6 +21,11 @@ CI runs everything on every push, and this machine is shared with other agents. 
 - If a change mixes business logic with presentation or interaction changes, extract only the logic and preserve Manta's existing UI, UX, and design system.
 - Replace upstream branding in imported changes: `orca` -> `manta`, `Orca` -> `Manta`, `ORCA` -> `MANTA`.
 
+# Releases
+
+- Write concrete, user-facing release notes summarizing the actual changes (features, improvements, bug fixes, and notable changes) — never leave a release with only a `Full Changelog` compare link.
+- `manta-release.yml` falls back to `gh release create --generate-notes`, which collapses to a bare compare link when commits aren't merged via PRs; create the release with curated notes or update it via `gh release edit` when publishing.
+
 # Renderer store
 
 Use `useAppStoreKey`, `useAppStoreEntry` or `useAppStoreFields` from `@/store/use-app-store-keys` for reactive reads and `appStoreActions` for commands. See [store guidance](src/renderer/src/store/AGENTS.md) when editing a store reader or writer, including in components.
