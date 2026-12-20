@@ -4456,7 +4456,7 @@ html.native-shell .app-layout {
   }
 }
 
-/* CDS 28px Zero-JS scroll-driven fade masks for chat transcript and sidebar lists. */
+/* CDS 28px scroll-driven fade masks for chat transcript (longhand avoids LightningCSS expanding duration to 0s). */
 @property --cds-scroll-fade-top {
   syntax: '<length>';
   inherits: false;
@@ -4490,8 +4490,7 @@ html.native-shell .app-layout {
 }
 
 @supports (animation-timeline: scroll()) {
-  [data-native-chat-scroll],
-  .worktree-sidebar-scrollbar {
+  [data-native-chat-scroll] {
     mask-image: linear-gradient(
       to bottom,
       transparent 0,
@@ -4499,23 +4498,21 @@ html.native-shell .app-layout {
       #000 calc(100% - var(--cds-scroll-fade-bottom)),
       transparent 100%
     );
-    animation:
-      cds-scroll-fade-top-track linear both,
-      cds-scroll-fade-bottom-track linear both;
+    animation-name: cds-scroll-fade-top-track, cds-scroll-fade-bottom-track;
+    animation-timing-function: linear, linear;
+    animation-fill-mode: both, both;
     animation-timeline: scroll(self y);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-native-chat-scroll],
-  .worktree-sidebar-scrollbar {
+  [data-native-chat-scroll] {
     animation: none;
     mask-image: none;
   }
 }
 
-:root[data-reduce-effects] [data-native-chat-scroll],
-:root[data-reduce-effects] .worktree-sidebar-scrollbar {
+:root[data-reduce-effects] [data-native-chat-scroll] {
   animation: none;
   mask-image: none;
 }
