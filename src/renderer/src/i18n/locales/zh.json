@@ -26982,6 +26982,20 @@
       "editDialogTitle": "编辑侧边栏",
       "editDialogDescription": "选择显示在侧边栏中的导航项，隐藏的项仍可在“更多”中访问。",
       "done": "完成"
+    },
+    "usage": {
+      "title": "Agent 用量",
+      "warningHint": "用量偏高",
+      "urgentHint": "即将耗尽",
+      "switchToCompact": "切换为紧凑视图",
+      "switchToDetailed": "切换为详细视图",
+      "emptyTitle": "暂未检测到可用 Agent",
+      "emptyDescription": "安装 Agent CLI 或登录 AI Provider 账号即可查看实时用量。",
+      "manageAccounts": "管理账号",
+      "detailedStats": "查看详细统计",
+      "manageInSettings": "在设置中管理",
+      "refreshData": "刷新用量数据",
+      "refreshProvider": "刷新 {{name}}"
     }
   },
   "editor": {

@@ -421,6 +421,20 @@
       "renameSession": "Rename session",
       "revealCurrentSession": "Reveal current session",
       "searchSessionsAndProjects": "Search sessions and projects…"
+    },
+    "usage": {
+      "title": "Agent usage",
+      "warningHint": "High usage",
+      "urgentHint": "Near limit",
+      "switchToCompact": "Switch to compact view",
+      "switchToDetailed": "Switch to detailed view",
+      "emptyTitle": "No active agents detected",
+      "emptyDescription": "Install an agent CLI or sign in to an AI provider account to track real-time usage.",
+      "manageAccounts": "Manage accounts",
+      "detailedStats": "Detailed stats",
+      "manageInSettings": "Manage in Settings",
+      "refreshData": "Refresh usage data",
+      "refreshProvider": "Refresh {{name}}"
     }
   },
   "app": {

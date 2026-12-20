@@ -25,11 +25,14 @@ const OPTION_CLS =
 /** Borderless header host switcher: Follow active workspace, then real machine names with subtle badges. */
 export function UsageMachineSwitcher({
   machine,
-  iconOnly = false
+  iconOnly = false,
+  standalone = false
 }: {
   machine: UsageMachineView
   /** The Resources tab row's icon button, named in its tooltip; otherwise the usage dropdown's menu item. */
   iconOnly?: boolean
+  /** Render outside a DropdownMenu (e.g. inside the sidebar usage Popover header). */
+  standalone?: boolean
 }): React.JSX.Element | null {
   const t = useTranslate()
   const [open, setOpen] = useState(false)
@@ -92,6 +95,8 @@ export function UsageMachineSwitcher({
             {shownLabel}
           </TooltipContent>
         </Tooltip>
+      ) : standalone ? (
+        trigger
       ) : (
         <DropdownMenuItem asChild {...triggerItem}>
           {trigger}

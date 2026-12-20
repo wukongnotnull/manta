@@ -23,6 +23,8 @@ export type ClaudeResetSlotsArgs = {
   needsSignIn: boolean
   activeAccountLabel?: string
   resolveHostAccountLabel: (accountId: string | null) => string | undefined
+  /** Render reset action as a plain button (outside a DropdownMenu). */
+  standalone?: boolean
 }
 export function buildClaudeResetDialogProps(
   reset: ReturnType<typeof useClaudeResetAction>,
@@ -135,15 +137,19 @@ export function useClaudeResetSlots(a: ClaudeResetSlotsArgs) {
         resetFailed={reset.resetFailed}
         disabled={reset.resetBlocked}
         onReset={reset.handleResetMenuSelect}
-        renderAction={(action) => (
-          <DropdownMenuItem
-            asChild
-            disabled={reset.isRedeemingReset}
-            onSelect={(e) => e.preventDefault()}
-          >
-            {action}
-          </DropdownMenuItem>
-        )}
+        renderAction={
+          a.standalone
+            ? undefined
+            : (action) => (
+                <DropdownMenuItem
+                  asChild
+                  disabled={reset.isRedeemingReset}
+                  onSelect={(e) => e.preventDefault()}
+                >
+                  {action}
+                </DropdownMenuItem>
+              )
+        }
       />
     ) : undefined
   return { rowAction, dialog, panelFooter }

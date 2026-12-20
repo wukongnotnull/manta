@@ -1,0 +1,97 @@
+import React, { useState } from 'react'
+import { Gauge } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { cn } from '@/lib/class-names'
+import { useTranslate } from '@/i18n/use-translate'
+import { useSidebarAgentUsage } from './use-sidebar-agent-usage'
+import { SidebarUsagePopoverContent } from './SidebarUsagePopoverContent'
+
+const COLLISION_PADDING = { top: 8, right: 8, bottom: 8, left: 8 } as const
+
+export function SidebarUsageButton({
+  projectScoped = false,
+  defaultOpen = false
+}: {
+  projectScoped?: boolean
+  /** Fixture/testing hook to render the popover initially open. */
+  defaultOpen?: boolean
+}): React.JSX.Element {
+  const t = useTranslate()
+  const [open, setOpen] = useState(defaultOpen)
+  const [tooltipOpen, setTooltipOpen] = useState(false)
+  const hasOpened = useLatchedOpen(open)
+  const controller = useSidebarAgentUsage(open)
+
+  const handleOpenChange = (nextOpen: boolean): void => {
+    setOpen(nextOpen)
+    if (nextOpen) {
+      setTooltipOpen(false)
+      controller.recordUsageOpen()
+    }
+  }
+
+  const label = t('sidebar.usage.title', 'Agent usage')
+  const warningHint =
+    controller.worstHealthTone === 'urgent'
+      ? t('sidebar.usage.urgentHint', 'Near limit')
+      : controller.worstHealthTone === 'warning'
+        ? t('sidebar.usage.warningHint', 'High usage')
+        : null
+
+  return (
+    <Popover open={open} onOpenChange={handleOpenChange}>
+      <Tooltip open={tooltipOpen && !open} onOpenChange={setTooltipOpen}>
+        <TooltipTrigger asChild>
+          <PopoverTrigger asChild>
+            <Button
+              type="button"
+              variant="ghost-muted-disclosure"
+              size="icon-xs"
+              data-testid="sidebar-usage-button"
+              aria-label={warningHint ? `${label} (${warningHint})` : label}
+              className="relative"
+            >
+              <Gauge className="size-3.5" aria-hidden="true" />
+              {controller.worstHealthTone ? (
+                <span
+                  data-sidebar-usage-dot={controller.worstHealthTone}
+                  aria-hidden="true"
+                  className={cn(
+                    'pointer-events-none absolute top-0.5 right-0.5 size-1.5 rounded-full ring-1 ring-worktree-sidebar',
+                    controller.worstHealthTone === 'urgent' ? 'bg-destructive' : 'bg-status-warning'
+                  )}
+                />
+              ) : null}
+            </Button>
+          </PopoverTrigger>
+        </TooltipTrigger>
+        <TooltipContent side="top" sideOffset={4}>
+          <span>{label}</span>
+          {warningHint ? <span className="ml-1.5 opacity-75">· {warningHint}</span> : null}
+        </TooltipContent>
+      </Tooltip>
+
+      {hasOpened ? (
+        <PopoverContent
+          tone="panel"
+          wheelScroll
+          side="top"
+          align="end"
+          sideOffset={8}
+          collisionPadding={COLLISION_PADDING}
+          data-testid="sidebar-usage-popover"
+          className="w-[380px] max-w-[calc(100vw-16px)]"
+        >
+          <SidebarUsagePopoverContent
+            controller={controller}
+            projectScoped={projectScoped}
+            onClose={() => setOpen(false)}
+          />
+        </PopoverContent>
+      ) : null}
+    </Popover>
+  )
+}

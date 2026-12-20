@@ -14,6 +14,11 @@ export function windowSupportsStatusBar(kind: AppWindowKind): boolean {
   return kind === 'main' || kind === 'project' || kind === 'bot'
 }
 
+/** Main and project windows always expose the sidebar footer agent usage surface. */
+export function windowSupportsSidebarUsage(kind: AppWindowKind): boolean {
+  return kind === 'main' || kind === 'project'
+}
+
 /** Focused full window's effective status bar visibility for the native Appearance menu checkbox. */
 export function isFocusedWindowStatusBarVisible(
   mainStatusBarVisible: boolean,
@@ -65,6 +70,53 @@ export function createDesktopStatusBarVisibilitySource(
     onChanged: (listener) => {
       const unsubscribeWindows = onAppWindowsChanged((event) => {
         if (windowSupportsStatusBar(event.entry.kind)) {
+          listener()
+        }
+      })
+      const unsubscribeUI = windowUIStore.onChanged(() => {
+        listener()
+      })
+      return () => {
+        unsubscribeWindows()
+        unsubscribeUI()
+      }
+    }
+  }
+}
+
+/** True while any live desktop window exposes a usage surface (sidebar usage popover or status bar). */
+export function isAnyWindowUsageSurfaceVisible(
+  mainStatusBarVisible: boolean,
+  deps?: {
+    fullWindows?: () => readonly AppWindowEntry[]
+    windowUIStore?: Pick<WindowListUIStore, 'get'>
+  }
+): boolean {
+  if (isAnyWindowStatusBarVisible(mainStatusBarVisible, deps)) {
+    return true
+  }
+  const getWindows = deps?.fullWindows ?? fullAppWindows
+  const liveFull = getWindows().filter((entry) => !entry.window.isDestroyed())
+  // Before the first full window mounts, keep polling active for Manta's main sidebar usage button.
+  if (liveFull.length === 0) {
+    return true
+  }
+  return liveFull.some((entry) => windowSupportsSidebarUsage(entry.kind))
+}
+
+/** Desktop source keeping provider usage polling active whenever a sidebar usage surface or status bar is live. */
+export function createDesktopUsageSurfaceVisibilitySource(
+  windowUIStore: Pick<WindowListUIStore, 'get' | 'onChanged'> = appWindowList.ui
+): ProviderAccountStatusBarVisibilitySource {
+  return {
+    isAnyVisible: (mainStatusBarVisible) =>
+      isAnyWindowUsageSurfaceVisible(mainStatusBarVisible, { windowUIStore }),
+    onChanged: (listener) => {
+      const unsubscribeWindows = onAppWindowsChanged((event) => {
+        if (
+          windowSupportsStatusBar(event.entry.kind) ||
+          windowSupportsSidebarUsage(event.entry.kind)
+        ) {
           listener()
         }
       })
