@@ -16,7 +16,7 @@ export type FocusedAgentRowHighlightState = Pick<
   | 'terminalLayoutsByTabId'
   | 'agentStatusByPaneKey'
   | 'migrationUnsupportedByPtyId'
->
+> & { activeView?: AppState['activeView'] }
 
 function getActivePaneKeyForWorktree(
   state: FocusedAgentRowHighlightState,
@@ -54,6 +54,9 @@ export function getFocusedAgentPaneKeyForWorktree(
   state: FocusedAgentRowHighlightState,
   worktreeId: string
 ): string | null {
+  if (state.activeView === 'new-session') {
+    return null
+  }
   if (state.activeWorktreeId !== worktreeId) {
     return null
   }

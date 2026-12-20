@@ -12,11 +12,12 @@ function workspaceFixture({
   hostId = 'local',
   folder = false,
   checkout = 'orca',
-  expectedCheckout = checkout,
   isMainWorktree = true,
   openBranchPicker = false,
+  openWorktreeMenu = false,
   folderName = 'notes',
   machineName = '',
+  pending = false,
   fontSize
 }: {
   branch?: string
@@ -24,17 +25,18 @@ function workspaceFixture({
   hostId?: 'local' | `runtime:${string}` | `ssh:${string}`
   folder?: boolean
   checkout?: string
-  expectedCheckout?: string
   isMainWorktree?: boolean
   openBranchPicker?: boolean
+  openWorktreeMenu?: boolean
   folderName?: string
   machineName?: string
+  pending?: boolean
   fontSize?: number
 } = {}) {
   const repo: Repo = {
     id: 'composer-preview',
     path: '/preview/orca',
-    displayName: 'orca',
+    displayName: folder ? folderName : 'orca',
     badgeColor: '',
     addedAt: 1,
     kind: folder ? 'folder' : 'git',
@@ -61,11 +63,20 @@ function workspaceFixture({
     sortOrder: 0,
     lastActivityAt: 1
   }
+  const siblingWorktree: Worktree = {
+    ...workspace,
+    id: `${repo.id}::/preview/orca-worktrees/skipjack`,
+    path: '/preview/orca-worktrees/skipjack',
+    displayName: 'skipjack',
+    branch: 'skipjack',
+    isMainWorktree: false
+  }
+  const extraWorktrees = openWorktreeMenu ? [workspace, siblingWorktree] : [workspace]
   return defineFixture({
     width,
     store: {
       repos: [repo],
-      worktreesByRepo: { [repo.id]: [workspace] },
+      worktreesByRepo: { [repo.id]: extraWorktrees },
       unifiedTabsByWorktree: {
         [workspace.id]: [
           {
@@ -92,132 +103,101 @@ function workspaceFixture({
     },
     render: () => (
       <div
-        className="native-chat-appearance bg-background py-3"
+        className="native-chat-appearance bg-background p-3"
         style={
           fontSize ? nativeChatAppearanceStyle({ nativeChatAppearance: { fontSize } }) : undefined
         }
       >
-        <NativeChatComposerWorkspace terminalTabId="composer-preview-tab" />
+        <div className="rounded-2xl border border-chat-composer-border bg-muted/45 p-1.5">
+          <NativeChatComposerWorkspace
+            terminalTabId="composer-preview-tab"
+            pending={pending}
+            worktreeBridge={openWorktreeMenu ? { hasHistory: true } : undefined}
+          />
+        </div>
       </div>
     ),
     interact: async (frame) => {
-      if (machineName) {
-        const machine = frame.querySelector<HTMLElement>(`[title="${machineName}"]`)
-        if (!machine || machine.getBoundingClientRect().width === 0) {
-          throw new Error('The large-text case must include the visible machine context')
-        }
+      const header = frame.querySelector<HTMLElement>('[data-native-chat-workspace-header]')
+      if (!header) {
+        throw new Error('The workspace header bar must render')
       }
-      if (folder) {
-        const folderButton = frame.querySelector<HTMLButtonElement>(
-          `[aria-label="Copy ${folderName}"]`
+      const hostChip = header.querySelector<HTMLElement>('[data-native-chat-workspace-host]')
+      if (!hostChip || hostChip.getBoundingClientRect().width === 0) {
+        throw new Error('The host chip must be visible')
+      }
+      if (hostId === 'local' && machineName && hostChip.getAttribute('title') !== machineName) {
+        throw new Error('Local host chip must expose machine name in its title tooltip')
+      }
+      const projectChip = header.querySelector<HTMLElement>('[data-native-chat-workspace-project]')
+      if (!projectChip || projectChip.getBoundingClientRect().width === 0) {
+        throw new Error('The project chip must be visible')
+      }
+      if (pending) {
+        const pendingWorktree = header.querySelector<HTMLElement>(
+          '[data-native-chat-workspace-pending-worktree]'
         )
-        if (!folderButton) {
-          throw new Error('The folder chip must be present')
-        }
-        if (folderButton.textContent !== folderName) {
-          throw new Error('The folder chip must show only the folder name, with no kind suffix')
-        }
-        const name = folderButton.querySelector('span')
-        const row = folderButton.closest<HTMLElement>('[class~="@container"]')
-        if (
-          !name ||
-          !row ||
-          folderButton.getBoundingClientRect().right > row.getBoundingClientRect().right + 1
-        ) {
-          throw new Error('The folder chip must fit inside the composer footer')
-        }
-        if (folderName.length > 40 && name.scrollWidth <= name.clientWidth) {
-          throw new Error('A long folder name must truncate in a narrow composer')
+        if (!pendingWorktree) {
+          throw new Error('Pending creation header must render read-only worktree chip')
         }
         return
       }
-      const button =
-        frame.querySelector<HTMLButtonElement>('[aria-label^="Switch branch:"]') ??
-        Array.from(frame.querySelectorAll<HTMLButtonElement>('button')).at(-1)
-      if (!button) {
-        throw new Error('The workspace identity control must be present')
-      }
-      if (button) {
-        const expectedAction = !branch
-          ? 'Copy Commit a1b2c3d (not a branch)'
-          : hostId.startsWith('ssh:')
-            ? `Copy ${branch}`
-            : `Switch branch: ${branch}`
-        if (button.getAttribute('aria-label') !== expectedAction) {
-          throw new Error('The identity control must retain its switch or copy action')
-        }
-        const label = button.querySelector('span')
-        const icon = button.querySelector('svg')
-        const row = button.closest<HTMLElement>('[class~="@container"]')
-        if (
-          !label ||
-          !row ||
-          button.getBoundingClientRect().right > row.getBoundingClientRect().right + 1
-        ) {
-          throw new Error('The branch control must fit inside the composer footer')
-        }
-        if (
-          (branch === 'master' || !branch) &&
-          button.getBoundingClientRect().right - label.getBoundingClientRect().right > 16
-        ) {
-          throw new Error('The branch hover target must end beside its short label')
-        }
-        if (width === 260 && label.scrollWidth <= label.clientWidth) {
-          throw new Error('A long branch name must truncate in a narrow composer')
-        }
-        if (
-          !icon ||
-          icon.getBoundingClientRect().width === 0 ||
-          icon.getBoundingClientRect().left < button.getBoundingClientRect().left ||
-          icon.getBoundingClientRect().right > button.getBoundingClientRect().right
-        ) {
-          throw new Error('The branch control must have room for its icon')
-        }
-        const checkoutButton = frame.querySelector<HTMLButtonElement>(
-          `[aria-label="Copy ${expectedCheckout}"]`
+      if (folder) {
+        const folderCheckout = header.querySelector<HTMLElement>(
+          '[data-native-chat-workspace-folder-checkout]'
         )
-        if (expectedCheckout !== checkout) {
-          const checkoutLabel = checkoutButton?.querySelector('span')
-          if (!checkoutButton || checkoutLabel?.textContent !== expectedCheckout) {
-            throw new Error(
-              `The checkout chip must display "${expectedCheckout}" instead of duplicating the branch`
-            )
-          }
+        if (!folderCheckout) {
+          throw new Error('Folder workspace must show read-only Local checkout chip')
         }
-        const checkoutName = checkoutButton?.querySelector('span')
-        if (checkoutButton && checkoutButton.textContent !== checkoutName?.textContent) {
-          throw new Error('The checkout chip must show only the checkout name, with no kind suffix')
+        if (header.querySelector('[aria-label^="Switch branch:"]')) {
+          throw new Error('Folder workspace must hide the branch control')
         }
-        if (
-          checkoutButton &&
-          checkoutName &&
-          checkoutButton.getBoundingClientRect().width > 0 &&
-          checkoutName.getBoundingClientRect().right > button.getBoundingClientRect().left
-        ) {
-          throw new Error('The checkout label must not overlap the branch control')
+        return
+      }
+      const worktreeTrigger = header.querySelector<HTMLButtonElement>(
+        '[data-native-chat-worktree-menu-trigger]'
+      )
+      if (!worktreeTrigger) {
+        throw new Error('Git workspace must render the interactive worktree menu trigger')
+      }
+      if (openWorktreeMenu) {
+        worktreeTrigger.click()
+        await new Promise((resolve) => setTimeout(resolve, 60))
+        if (!document.querySelector('[role="listbox"]')) {
+          throw new Error('The header worktree popover must open')
         }
-        // Freeze the primitive's hover colours for a deterministic hover preview.
-        button.style.backgroundColor = frame.closest('.dark')
-          ? 'color-mix(in srgb, var(--accent) 50%, transparent)'
-          : 'var(--accent)'
-        button.style.color = 'var(--accent-foreground)'
-        if (openBranchPicker) {
-          button.click()
-          let copyBranchButton: HTMLButtonElement | null = null
-          for (let attempt = 0; attempt < 20; attempt += 1) {
-            copyBranchButton = document.querySelector<HTMLButtonElement>(
-              'button[aria-label="Copy branch name"]'
-            )
-            if (copyBranchButton) {
-              break
-            }
-            await new Promise((resolve) => setTimeout(resolve, 25))
+        return
+      }
+      const branchButton =
+        header.querySelector<HTMLButtonElement>('[aria-label^="Switch branch:"]') ??
+        Array.from(header.querySelectorAll<HTMLButtonElement>('button')).at(-1)
+      if (!branchButton) {
+        throw new Error('The branch control must be present')
+      }
+      const expectedAction = !branch
+        ? 'Copy Commit a1b2c3d (not a branch)'
+        : hostId.startsWith('ssh:')
+          ? `Copy ${branch}`
+          : `Switch branch: ${branch}`
+      if (branchButton.getAttribute('aria-label') !== expectedAction) {
+        throw new Error('The identity control must retain its switch or copy action')
+      }
+      if (openBranchPicker) {
+        branchButton.click()
+        let copyBranchButton: HTMLButtonElement | null = null
+        for (let attempt = 0; attempt < 20; attempt += 1) {
+          copyBranchButton = document.querySelector<HTMLButtonElement>(
+            'button[aria-label="Copy branch name"]'
+          )
+          if (copyBranchButton) {
+            break
           }
-          if (!copyBranchButton) {
-            throw new Error(
-              'The branch picker must still offer Copy branch name when localBranches has not loaded'
-            )
-          }
+          await new Promise((resolve) => setTimeout(resolve, 25))
+        }
+        if (!copyBranchButton) {
+          throw new Error(
+            'The branch picker must still offer Copy branch name when localBranches has not loaded'
+          )
         }
       }
     }
@@ -227,20 +207,17 @@ function workspaceFixture({
 export const shortBranch = workspaceFixture()
 export const branchNamedWorktree = workspaceFixture({
   branch: 'worktree-branch-name',
-  checkout: 'worktree-branch-name',
-  expectedCheckout: 'orca',
+  checkout: 'worktree',
   isMainWorktree: false
 })
 export const branchNamedMainCheckout = workspaceFixture({
   branch: 'main',
   checkout: 'main',
-  expectedCheckout: 'orca',
   isMainWorktree: true
 })
 export const branchNamedWorktreePicker = workspaceFixture({
   branch: 'worktree-branch-name',
-  checkout: 'worktree-branch-name',
-  expectedCheckout: 'orca',
+  checkout: 'worktree',
   isMainWorktree: false,
   openBranchPicker: true
 })
@@ -260,16 +237,7 @@ export const largeTextContext = workspaceFixture({
   width: 584,
   fontSize: 20,
   checkout: 'workspace-with-a-long-checkout-name',
-  machineName: 'Brennans-development-machine-with-a-long-name'
-})
-export const longCheckout = workspaceFixture({
-  checkout: 'feature-keep-the-composer-branch-button-within-a-narrow-pane'
-})
-export const largeTextLongBranch = workspaceFixture({
-  width: 584,
-  fontSize: 20,
-  branch: 'feature/keep-the-composer-branch-button-within-a-narrow-pane',
-  checkout: 'workspace-with-a-long-checkout-name',
+  isMainWorktree: false,
   machineName: 'Brennans-development-machine-with-a-long-name'
 })
 export const remoteBranch = workspaceFixture({ hostId: 'runtime:preview-server' })
@@ -280,4 +248,11 @@ export const narrowLongFolder = workspaceFixture({
   folder: true,
   width: 260,
   folderName: 'quarterly-planning-notes-and-research-for-the-design-team'
+})
+export const pendingWorktree = workspaceFixture({ pending: true, branch: 'main' })
+export const worktreeMenuOpen = workspaceFixture({
+  branch: 'main',
+  checkout: 'orca',
+  isMainWorktree: true,
+  openWorktreeMenu: true
 })

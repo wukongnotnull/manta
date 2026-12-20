@@ -1,11 +1,9 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { Check, ChevronDown, FolderGit2, Plus, Search, Sparkles } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ChevronDown, FolderGit2, GitFork, Laptop, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
-import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { runWorktreeDelete } from '@/components/sidebar/workspace-actions/deletion/delete-worktree-flow'
@@ -27,8 +25,8 @@ import {
   useNativeChatWorktreeCarryContext,
   useNativeChatWorktreeSpawn
 } from './native-chat-worktree-spawn-store'
-import { NativeChatWorktreeCreateForm } from './NativeChatWorktreeCreateForm'
-import { NativeChatWorktreeMenuRow } from './NativeChatWorktreeMenuRow'
+import { NativeChatCompactWorktreePopoverBody } from './NativeChatCompactWorktreePopoverBody'
+import { NativeChatHeaderWorktreePopoverBody } from './NativeChatHeaderWorktreePopoverBody'
 
 const EMPTY_WORKTREES: readonly Worktree[] = []
 
@@ -68,6 +66,7 @@ export function NativeChatComposerWorktreeMenu({
   branch,
   isWorking = false,
   textClassName,
+  headerStyle = false,
   bridge
 }: {
   terminalTabId: string
@@ -81,10 +80,10 @@ export function NativeChatComposerWorktreeMenu({
   branch: string | undefined
   isWorking?: boolean
   textClassName?: string
+  headerStyle?: boolean
   bridge?: NativeChatWorktreeSessionBridge
 }): React.JSX.Element | null {
   const t = useTranslate()
-  const carryCheckboxId = useId()
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [creating, setCreating] = useState(false)
@@ -142,16 +141,42 @@ export function NativeChatComposerWorktreeMenu({
     )
   }, [hostWorktrees, normalizedQuery, t])
 
+  const mainWorktreeItem = useMemo(
+    () => hostWorktrees.find((item) => item.worktree.isMainWorktree),
+    [hostWorktrees]
+  )
+  const existingWorktrees = useMemo(
+    () => hostWorktrees.filter((item) => !item.worktree.isMainWorktree),
+    [hostWorktrees]
+  )
+  const visibleExistingWorktrees = useMemo(() => {
+    if (!normalizedQuery) {
+      return existingWorktrees
+    }
+    return existingWorktrees.filter(
+      ({ worktree: wt }) =>
+        wt.displayName.toLowerCase().includes(normalizedQuery) ||
+        wt.branch
+          .replace(/^refs\/heads\//, '')
+          .toLowerCase()
+          .includes(normalizedQuery)
+    )
+  }, [existingWorktrees, normalizedQuery])
+
   if ((kind !== 'main' && kind !== 'worktree') || !repoId) {
     return null
   }
 
   const triggerLabel = spawnInWorktree
-    ? t('components.native-chat.worktreeMenu.spawnOnSendTrigger', 'New worktree on send')
+    ? headerStyle
+      ? t('components.newSession.worktree.newWorktree', 'New worktree')
+      : t('components.native-chat.worktreeMenu.spawnOnSendTrigger', 'New worktree on send')
     : kind === 'main'
-      ? checkout
-        ? `${checkout} · ${t('components.native-chat.composerWorkspace.mainCheckout', 'Main checkout')}`
-        : t('components.native-chat.composerWorkspace.mainCheckout', 'Main checkout')
+      ? headerStyle
+        ? t('components.newSession.worktree.localCheckout', 'Local checkout')
+        : checkout
+          ? `${checkout} · ${t('components.native-chat.composerWorkspace.mainCheckout', 'Main checkout')}`
+          : t('components.native-chat.composerWorkspace.mainCheckout', 'Main checkout')
       : (checkout ?? t('components.native-chat.composerWorkspace.worktree', 'Worktree'))
 
   const handleOpenChange = (next: boolean): void => {
@@ -217,18 +242,33 @@ export function NativeChatComposerWorktreeMenu({
   const triggerButton = (
     <Button
       type="button"
-      variant={spawnInWorktree ? 'theme-accent' : 'ghost'}
+      variant={spawnInWorktree ? 'theme-accent' : headerStyle ? 'ghost-muted-disclosure' : 'ghost'}
       size="xs"
       data-native-chat-worktree-menu-trigger=""
-      className="h-5.5 min-w-0 max-w-56 shrink justify-start"
+      className={
+        headerStyle
+          ? 'min-w-0 max-w-48 shrink justify-start'
+          : 'min-w-0 max-w-56 shrink justify-start'
+      }
     >
       {spawnInWorktree ? (
-        <Sparkles className="size-3 shrink-0" aria-hidden />
+        headerStyle ? (
+          <GitFork className="size-3.5 shrink-0" aria-hidden />
+        ) : (
+          <Sparkles className="size-3 shrink-0" aria-hidden />
+        )
+      ) : headerStyle && kind === 'main' ? (
+        <Laptop className="size-3.5 shrink-0" aria-hidden />
       ) : (
-        <FolderGit2 className="size-3 shrink-0" aria-hidden />
+        <FolderGit2 className={headerStyle ? 'size-3.5 shrink-0' : 'size-3 shrink-0'} aria-hidden />
       )}
-      <span className={cn('min-w-0 truncate text-xs', textClassName)}>{triggerLabel}</span>
-      <ChevronDown className="size-3 shrink-0 opacity-65" aria-hidden />
+      <span className={cn('min-w-0 truncate', headerStyle ? undefined : 'text-xs', textClassName)}>
+        {triggerLabel}
+      </span>
+      <ChevronDown
+        className={headerStyle ? 'size-3 shrink-0 opacity-60' : 'size-3 shrink-0 opacity-65'}
+        aria-hidden
+      />
     </Button>
   )
 
@@ -250,77 +290,70 @@ export function NativeChatComposerWorktreeMenu({
         tone="menu"
         align="start"
         side="top"
-        sideOffset={6}
+        sideOffset={headerStyle ? 8 : 6}
         wheelScroll
-        className="w-76 max-w-[calc(100vw-24px)]"
+        className={headerStyle ? 'w-68 max-w-[calc(100vw-24px)]' : 'w-76 max-w-[calc(100vw-24px)]'}
       >
-        <div className="border-b border-border/60 px-2 py-1.5">
-          <div className="relative flex items-center">
-            <Search
-              className="pointer-events-none absolute left-2 size-3.5 text-muted-foreground"
-              aria-hidden
-            />
-            <Input
-              surface="embedded"
-              density="compact"
-              inset="leadingIcon"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder={t(
-                'components.native-chat.worktreeMenu.searchPlaceholder',
-                'Search worktrees or branches…'
-              )}
-            />
-          </div>
-        </div>
-
-        <div className="border-b border-border/60 p-1">
-          <button
-            type="button"
-            disabled={isWorking}
-            onClick={() => {
+        {headerStyle ? (
+          <NativeChatHeaderWorktreePopoverBody
+            worktreeId={worktreeId}
+            kind={kind}
+            isWorking={isWorking}
+            spawnInWorktree={spawnInWorktree}
+            search={search}
+            onSearchChange={setSearch}
+            mainWorktreeItem={mainWorktreeItem}
+            existingWorktrees={existingWorktrees}
+            visibleExistingWorktrees={visibleExistingWorktrees}
+            hasHistory={Boolean(bridge?.hasHistory)}
+            carryContext={carryContext}
+            onCarryContextChange={setCarryContext}
+            onSelectLocalCheckout={() => {
+              if (spawnInWorktree) {
+                setSpawnInWorktree(false)
+              }
+              if (kind !== 'main' && mainWorktreeItem) {
+                void handleSelectWorktree(mainWorktreeItem)
+              } else {
+                setOpen(false)
+              }
+            }}
+            onToggleNewWorktree={() => {
               setSpawnInWorktree(!spawnInWorktree)
               setOpen(false)
             }}
-            className={cn(
-              'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors',
-              isWorking ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:bg-accent/50',
-              spawnInWorktree && 'bg-primary/10 text-primary'
-            )}
-          >
-            <Sparkles className="size-3.5 shrink-0" aria-hidden />
-            <span className="min-w-0 flex-1 truncate font-medium">
-              {t(
-                'components.native-chat.worktreeMenu.spawnOnSendOption',
-                'Auto-create worktree on next send'
-              )}
-            </span>
-            {spawnInWorktree ? <Check className="size-3.5 shrink-0" /> : null}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setCreating((prev) => !prev)}
-            className={cn(
-              'flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs font-medium transition-colors hover:bg-accent/50',
-              creating && 'bg-accent/50'
-            )}
-          >
-            <Plus className="size-3.5 shrink-0" aria-hidden />
-            <span className="truncate">
-              {t('components.native-chat.worktreeMenu.createImmediate', 'New worktree now…')}
-            </span>
-          </button>
-        </div>
-
-        {creating ? (
-          <NativeChatWorktreeCreateForm
+            onSelectExistingWorktree={(item) => {
+              if (spawnInWorktree) {
+                setSpawnInWorktree(false)
+              }
+              if (item.worktree.id !== worktreeId) {
+                void handleSelectWorktree(item)
+              } else {
+                setOpen(false)
+              }
+            }}
+          />
+        ) : (
+          <NativeChatCompactWorktreePopoverBody
             worktreeId={worktreeId}
             worktreePath={path}
             hostId={hostId}
-            currentBranch={branch}
-            onCancel={() => setCreating(false)}
-            onSubmit={({ name, baseBranch }) => {
+            branch={branch}
+            isWorking={isWorking}
+            spawnInWorktree={spawnInWorktree}
+            creating={creating}
+            search={search}
+            visibleWorktrees={visibleWorktrees}
+            hasHistory={Boolean(bridge?.hasHistory)}
+            carryContext={carryContext}
+            onSearchChange={setSearch}
+            onToggleSpawnInWorktree={() => {
+              setSpawnInWorktree(!spawnInWorktree)
+              setOpen(false)
+            }}
+            onToggleCreating={() => setCreating((prev) => !prev)}
+            onCancelCreating={() => setCreating(false)}
+            onSubmitCreate={({ name, baseBranch }) => {
               setCreating(false)
               setOpen(false)
               createWorktreeAndSwitchSession({
@@ -336,53 +369,11 @@ export function NativeChatComposerWorktreeMenu({
                 bridge
               })
             }}
+            onSelectWorktree={(item) => void handleSelectWorktree(item)}
+            onDeleteWorktree={handleDeleteWorktree}
+            onCarryContextChange={setCarryContext}
           />
-        ) : null}
-
-        <div
-          role="listbox"
-          className="max-h-56 overflow-y-auto p-1 scrollbar-sleek"
-          aria-label={t('components.native-chat.composerWorkspace.worktree', 'Worktree')}
-        >
-          {visibleWorktrees.length === 0 ? (
-            <div className="px-2.5 py-3 text-center text-xs text-muted-foreground">
-              {t('components.native-chat.worktreeMenu.noMatches', 'No matching worktrees')}
-            </div>
-          ) : (
-            visibleWorktrees.map((item) => (
-              <NativeChatWorktreeMenuRow
-                key={item.worktree.id}
-                worktree={item.worktree}
-                isCurrent={!spawnInWorktree && item.worktree.id === worktreeId}
-                isExternal={item.isExternal}
-                onSelect={() => void handleSelectWorktree(item)}
-                onDelete={handleDeleteWorktree}
-              />
-            ))
-          )}
-        </div>
-
-        {bridge?.hasHistory ? (
-          <div className="border-t border-border/60 bg-muted/25 px-2.5 py-1.5">
-            <label
-              htmlFor={carryCheckboxId}
-              className="flex cursor-pointer items-center gap-2 text-2xs text-muted-foreground select-none hover:text-foreground"
-            >
-              <Checkbox
-                id={carryCheckboxId}
-                size="sm"
-                checked={carryContext}
-                onCheckedChange={(next) => setCarryContext(next === true)}
-              />
-              <span className="truncate">
-                {t(
-                  'components.native-chat.worktreeMenu.carryContext',
-                  'Carry current chat context when switching'
-                )}
-              </span>
-            </label>
-          </div>
-        ) : null}
+        )}
       </PopoverContent>
     </Popover>
   )

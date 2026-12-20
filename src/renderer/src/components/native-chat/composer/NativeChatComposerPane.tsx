@@ -14,6 +14,7 @@ import { useNativeChatLaunchDraftAdoption } from '../drafts/use-native-chat-laun
 import { useNativeChatComposerMentions } from '../native-chat-composer-room'
 import { NativeChatComposerRoomProvider } from '../NativeChatComposerRoomProvider'
 import { NativeChatComposerDetails } from './controls/NativeChatComposerDetails'
+import { useNativeChatComposerHeader } from './controls/use-native-chat-composer-header'
 import { NativeChatComposerField } from './editor/NativeChatComposerField'
 import { useNativeChatComposerAttachments } from '../attachments/chips/use-native-chat-composer-attachments'
 import { nativeChatComposerSendState } from './submit/native-chat-composer-send-state'
@@ -69,7 +70,9 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       inputOwnedByCard = false,
       notices: chatNotices,
       workspacePending: pending = false,
-      launchPrompt
+      launchPrompt,
+      composerHeader,
+      hideWorkspaceFooter = false
     },
     ref
   ): React.JSX.Element {
@@ -358,30 +361,42 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       flushPendingAttachments: attachments.flushPendingAttachments
     })
 
-    const workspace = {
+    const dict = useNativeChatDictation(textareaRef, disabled)
+    const contextUsage = useNativeChatContextUsageSummary(structuredTransport)
+    const hideChrome = Boolean(editSession || launchPrompt || hideWorkspaceFooter)
+    const resolvedComposerHeader = useNativeChatComposerHeader({
       terminalTabId,
       draftScopeKey,
       structuredTransport,
       isWorking,
+      pending,
       agent,
       sessionOptionsSnapshot: sessionOptions.snapshot,
       recallSource,
-      hidden: Boolean(editSession || launchPrompt)
-    }
-    const workspaceFooter = <NativeChatComposerDetails {...workspace} />
-    const dict = useNativeChatDictation(textareaRef, disabled)
-    const contextUsage = useNativeChatContextUsageSummary(structuredTransport)
-    const hasNotices = up.notices.length > 0
-    useNativeChatComposerNoticeSibling(root, hasNotices)
+      composerHeader,
+      hidden: hideChrome || Boolean(room)
+    })
+    useNativeChatComposerNoticeSibling(root, up.notices.length > 0)
     return (
       <div
         ref={root}
         data-native-chat-composer-scope={draftScopeKey}
-        data-composer-has-notices={hasNotices ? '' : undefined}
+        data-composer-has-notices={up.notices.length > 0 ? '' : undefined}
       >
         <NativeChatComposerRoomProvider mentions={mentions} uploadCtx={up.uploadCtx}>
           <NativeChatComposerField
             {...{ draftScopeKey, textareaRef, sideChat, draft, disabled, hasPty, canSend }}
+            {...{ isWorking, isStopping, afterStop, attachDisabled, imeEnterGesture }}
+            {...{ agent, launchPrompt, imageAttachments, contextUsage, goalMode }}
+            {...{ onKeyDown: handleKeyDown, onPaste: handlePasteEvent, onSend: sendDraft }}
+            {...{ onAttach: fileDrops.pickAttachments, onStop: interrupt }}
+            {...{ onRetrySkills: picker.retrySkills, pickerListboxId: picker.listboxId }}
+            {...{ steerPreview: steerChord.preview, onSteerPreview: steerChord.runPreview }}
+            {...{ sessionOptionsSurface: sessionOptions.surface }}
+            composerHeader={resolvedComposerHeader}
+            {...sendButton}
+            {...nativeChatDictationFieldProps(dict)}
+            {...draftEvents}
             positionTarget={editSession ? undefined : terminalTabId}
             placeholderHint={unavailableHint}
             idleHint={afterStop ? undefined : mentions.hint}
@@ -392,28 +407,13 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
             numberImages={Boolean(structuredTransport)}
             attachmentEnvironmentId={structuredTransport?.runtimeEnvironmentId ?? undefined}
             terminalHost={structuredTransport ? undefined : imageOwner?.runtimeContext}
-            {...sendButton}
-            {...{ isWorking, isStopping, afterStop, attachDisabled, imeEnterGesture }}
-            {...nativeChatDictationFieldProps(dict)}
-            {...draftEvents}
-            onKeyDown={handleKeyDown}
-            onPaste={handlePasteEvent}
-            pickerListboxId={picker.listboxId}
             onChoosePickerItem={goalMode.interceptPick(orcaCommands.interceptPick(completeItem))}
-            goalMode={goalMode}
-            onRetrySkills={picker.retrySkills}
             onChooseMentionFile={mentions.chooseMention}
             onRemoveImageAttachment={attachments.removeImageAttachment}
-            onAttach={fileDrops.pickAttachments}
-            onSend={sendDraft}
-            steerPreview={steerChord.preview}
-            onSteerPreview={steerChord.runPreview}
-            onStop={interrupt}
-            sessionOptionsSurface={sessionOptions.surface}
             sessionOptionsSnapshot={sessionOptions.snapshot}
             sessionOptionsPickerRequest={structuredTransport?.optionPickerRequest ?? null}
             harnessSwitch={structuredTransport?.harnessSwitch ?? null}
-            {...{ agent, launchPrompt, workspaceFooter, imageAttachments, contextUsage }}
+            workspaceFooter={<NativeChatComposerDetails hidden={hideChrome} />}
             {...fieldOverrides}
           />
         </NativeChatComposerRoomProvider>

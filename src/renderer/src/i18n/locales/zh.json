@@ -21866,6 +21866,47 @@
     }
   },
   "components": {
+    "newSession": {
+      "heading": "开始新会话",
+      "emptyHostPrompt": "请先在此主机上添加项目后再开始对话。",
+      "host": {
+        "thisComputer": "此电脑",
+        "ariaLabel": "主机",
+        "connecting": "连接中…",
+        "disconnected": "未连接",
+        "connect": "连接",
+        "addRemote": "添加远程主机"
+      },
+      "project": {
+        "select": "选择项目",
+        "ariaLabel": "项目",
+        "searchPlaceholder": "搜索项目…",
+        "emptyHost": "当前主机暂无项目",
+        "noMatches": "没有匹配的项目",
+        "newProject": "新建项目"
+      },
+      "worktree": {
+        "localCheckout": "本地检出",
+        "newWorktree": "新建工作区树",
+        "ariaLabel": "工作区树",
+        "gitOnlyHint": "工作区树仅适用于 Git 仓库",
+        "existingHeading": "已有工作区树",
+        "externalBadge": "外部"
+      },
+      "branch": {
+        "select": "选择分支",
+        "baseBranchHeading": "基线分支",
+        "searchPlaceholder": "搜索分支…",
+        "noMatches": "没有匹配的分支",
+        "directSshReadOnly": "直连 SSH 暂不支持原地切换分支，点击可复制分支名"
+      },
+      "submit": {
+        "starting": "正在创建会话…",
+        "hostDisconnected": "请先连接所选主机后再发送",
+        "projectRequired": "请先选择或新建项目后再发送",
+        "workspaceUnavailable": "无法在所选主机上定位该项目的工作区"
+      }
+    },
     "native-chat": {
       "install": {
         "checking": "正在检查 {{agent}} 是否已在此主机上就绪…",
@@ -24803,11 +24844,6 @@
         "idleCompactionSearchCache": "缓存",
         "idleCompactionSearchUsage": "用量",
         "idleCompactionToggleLabel": "切换闲置 Claude 聊天的上下文压缩",
-        "displayFolderAndBranchDetailsTitle": "显示文件夹和分支",
-        "composerDetailsSearchComposer": "输入框",
-        "composerDetailsSearchRow": "底部行",
-        "composerDetailsSearchBranch": "分支",
-        "composerDetailsSearchFolder": "文件夹",
         "composerMarkdownTitle": "输入时格式化 Markdown",
         "composerMarkdownCopy": "在消息框中预览格式。智能体收到的仍是原始 Markdown。",
         "composerMarkdownSearchMarkdown": "markdown",

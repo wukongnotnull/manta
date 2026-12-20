@@ -1,50 +1,26 @@
-import { memo, type ComponentProps } from 'react'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
-import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
-import type { SessionOptionDescriptor } from '../../../../../../shared/native-chat/input/native-chat-session-options'
-import type { NativeChatRecallSource } from '../../drafts/native-chat-sent-prompt-history'
-import type { NativeChatStructuredComposerTransport } from '../submit/native-chat-structured-composer-transport'
-import { NativeChatComposerWorkspace } from './NativeChatComposerWorkspace'
-import { NativeChatComposerWorktreeBar } from './NativeChatComposerWorktreeBar'
+import { memo } from 'react'
+import { NativeChatSlackMirrorItem } from '../../slack-mirror/NativeChatSlackMirrorItem'
+import { NativeChatAntigravityAuthChip } from '../../antigravity-auth/NativeChatAntigravityAuthChip'
+
+// Trim to cap height so flex centering aligns glyphs with icons; clip x only to keep descenders.
+const FOOTER_TEXT =
+  'min-w-0 overflow-x-clip text-ellipsis text-2xs whitespace-nowrap [text-box:trim-both_cap_alphabetic]'
 
 export const NativeChatComposerDetails = memo(function NativeChatComposerDetails({
-  agent,
-  sessionOptionsSnapshot,
-  structuredTransport,
-  recallSource,
-  hidden,
-  ...rest
-}: Omit<ComponentProps<typeof NativeChatComposerWorkspace>, 'worktreeBridge'> & {
-  draftScopeKey?: string
-  agent?: AgentType
-  sessionOptionsSnapshot?: readonly SessionOptionDescriptor[]
-  structuredTransport?: NativeChatStructuredComposerTransport
-  recallSource?: NativeChatRecallSource
+  hidden
+}: {
   hidden?: boolean
 }): React.JSX.Element | null {
-  const shown = useAppStoreKey(
-    'settings',
-    (settings) => settings?.nativeChatComposerDetails === true
-  )
-  const hasHistory =
-    (recallSource?.messages.length ?? 0) > 0 || (recallSource?.commands?.length ?? 0) > 0
-  const props = {
-    ...rest,
-    structuredTransport,
-    worktreeBridge: {
-      agent,
-      sessionOptionsSnapshot,
-      structuredTransport,
-      messages: recallSource?.messages,
-      hasHistory
-    }
-  }
   if (hidden) {
     return null
   }
-  return shown ? (
-    <NativeChatComposerWorkspace {...props} />
-  ) : (
-    <NativeChatComposerWorktreeBar {...props} />
+  return (
+    <div
+      data-native-chat-composer-footer-extras=""
+      className="mt-1 flex h-5.5 shrink-0 min-w-0 items-center justify-end gap-2 px-3 text-2xs text-chat-foreground-faint empty:hidden"
+    >
+      <NativeChatSlackMirrorItem />
+      <NativeChatAntigravityAuthChip textClassName={FOOTER_TEXT} />
+    </div>
   )
 })

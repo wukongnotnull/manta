@@ -14,6 +14,8 @@ export type BranchPickerProps = BranchPickerOptions & {
   dirtyOnlyBlocker?: boolean
   /** Replaces the header trigger; it must forward a ref and props to a button. */
   trigger?: ReactNode
+  /** Preferred popover placement; defaults to Radix's bottom placement. */
+  side?: 'top' | 'bottom'
   /** Adds a copy button to the current branch's row. */
   onCopyBranch?: () => void
 }
@@ -22,6 +24,7 @@ export function BranchPicker({
   blocker,
   dirtyOnlyBlocker = false,
   trigger,
+  side,
   onCopyBranch,
   ...options
 }: BranchPickerProps) {
@@ -60,7 +63,12 @@ export function BranchPicker({
           </button>
         )}
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-80">
+      <PopoverContent
+        align="start"
+        side={side}
+        sideOffset={side === 'top' ? 8 : undefined}
+        className="w-80"
+      >
         <Command shouldFilter={false}>
           <CommandInput
             placeholder={t('sourceControl.branchPicker.search', 'Search branches')}

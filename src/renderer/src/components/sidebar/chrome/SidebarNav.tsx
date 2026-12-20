@@ -111,6 +111,7 @@ const SidebarNav = React.memo(function SidebarNav({
   const showPluginsButton = useAppStoreKey('settings', (settings) =>
     shouldShowPluginsRailPage(settings)
   )
+  const newSessionActive = activeView === 'new-session'
   const automationsActive = activeView === 'automations'
   // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
   const appRailVisible = useAppStore(selectAppRailVisible)
@@ -139,8 +140,9 @@ const SidebarNav = React.memo(function SidebarNav({
     >
       <Button
         type="button"
-        variant="default"
+        variant={newSessionActive ? 'secondary' : 'default'}
         size="sm"
+        aria-current={newSessionActive ? 'page' : undefined}
         data-contextual-tour-target="workspace-create-control"
         onClick={openWorkspaceCreationComposerWithTourHandoff}
         className="mb-1 w-full justify-start"

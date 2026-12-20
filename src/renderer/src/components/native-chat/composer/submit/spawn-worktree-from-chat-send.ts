@@ -17,6 +17,7 @@ import { getSuggestedCreatureName } from '@/components/sidebar/workspace-creatio
 import { createNativeChatComposerWorkspaceSelector } from '../controls/native-chat-composer-workspace'
 import {
   readNativeChatWorktreeSpawn,
+  readNativeChatWorktreeSpawnBaseBranch,
   setNativeChatWorktreeSpawn
 } from '../controls/native-chat-worktree-spawn-store'
 import { promptSkillRefs } from '../editor/native-chat-prompt-document'
@@ -152,6 +153,7 @@ export function useNativeChatWorktreeSpawnSend(
       const executionHostId = workspace.hostId
       const agentLaunchRoute = resolveAgentSessionLaunchRoute(state, {
         agent: targetAgent,
+        preferredSurface: 'chat',
         workspace: {
           kind: 'git-worktree',
           repoId: workspace.repoId,
@@ -163,6 +165,9 @@ export function useNativeChatWorktreeSpawnSend(
 
       const skillRefs = promptSkillRefs(storedDraft.document)
       const draftImages = storedDraft.images ? [...storedDraft.images] : undefined
+      const selectedBaseBranch = readNativeChatWorktreeSpawnBaseBranch(draftScopeKey)
+      const repo = state.repos.find((candidate) => candidate.id === workspace.repoId)
+      const effectiveBaseBranch = selectedBaseBranch ?? repo?.worktreeBaseRef
 
       setNativeChatWorktreeSpawn(draftScopeKey, false)
       updateNativeChatComposerDraft(
@@ -180,7 +185,7 @@ export function useNativeChatWorktreeSpawnSend(
         ...(executionHostId ? { executionHostId } : {}),
         name: workspaceName,
         nameWasGenerated: workspaceName === fallbackName,
-        ...(workspace.branch ? { baseBranch: workspace.branch } : {}),
+        ...(effectiveBaseBranch ? { baseBranch: effectiveBaseBranch } : {}),
         setupDecision: 'inherit',
         telemetrySource: 'sidebar',
         agent: targetAgent,

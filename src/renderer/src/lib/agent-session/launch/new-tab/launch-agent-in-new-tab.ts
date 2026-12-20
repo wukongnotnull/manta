@@ -28,6 +28,7 @@ import {
   resolveAgentLaunchExecutionContext
 } from '@/lib/agent-session/launch/new-tab/launch-agent-execution-context'
 import { launchStructuredAgentFromNewTab } from '@/lib/agent-session/launch/new-tab/launch-agent-in-new-tab-structured-route'
+import { adoptAgentSessionLaunchVerdict } from '@/lib/agent-session/launch/routing/agent-session-launch-plan'
 import '@/lib/agent-session/launch/routing/agent-launch-route-input'
 import { workspaceKindForWorktreeId } from '../../../../../../shared/agent-launch/contracts/workspace-launch-kind'
 import {
@@ -118,8 +119,18 @@ function openAgentInNewTab(
   }
   const { plan } = route
   if (plan?.route === 'structured-native-chat') {
+    const structuredPlan =
+      args.promptAttachments?.length || args.promptSkills?.length
+        ? adoptAgentSessionLaunchVerdict({
+            ...plan,
+            ...(args.promptAttachments?.length
+              ? { promptAttachments: args.promptAttachments }
+              : {}),
+            ...(args.promptSkills?.length ? { promptSkills: args.promptSkills } : {})
+          })
+        : plan
     const structured = launchStructuredAgentFromNewTab({
-      plan,
+      plan: structuredPlan,
       worktreeId,
       ...(args.focusIntent ? { focusIntent: args.focusIntent } : {}),
       ...(groupId ? { groupId } : {}),

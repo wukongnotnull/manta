@@ -27,6 +27,8 @@ export type WorkspaceBranchPickerProps = {
   /** Replaces the generic agent notice, e.g. when the working agent is this chat's own. */
   agentNotice?: string
   trigger?: ReactNode
+  /** Preferred popover placement for the branch picker. */
+  side?: 'top' | 'bottom'
   /** Reads status when the picker opens; polling already covers the selected workspace. */
   refreshOnOpen?: boolean
   onCopyBranch?: () => void
@@ -60,6 +62,7 @@ export function WorkspaceBranchPicker({
   branch,
   agentNotice,
   trigger,
+  side,
   refreshOnOpen = false,
   onCopyBranch,
   onLanded
@@ -152,6 +155,7 @@ export function WorkspaceBranchPicker({
       blocker={blocker}
       dirtyOnlyBlocker={showDirtyBlocker && !agentWorking}
       trigger={trigger}
+      side={side}
       onOpenChange={setOpen}
       onCopyBranch={onCopyBranch}
       context={{ target, worktreeId, worktreePath }}

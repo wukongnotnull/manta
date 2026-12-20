@@ -5,7 +5,9 @@ import type { PublicKnownRuntimeEnvironment } from '../../../../../../shared/rem
 import type { NewWorkspaceProjectOption } from '@/lib/workspace/creation/new-workspace-project-options'
 import type { ProjectHostSetupOption } from '@/lib/workspace/creation/project-host-setup-options'
 import { NewWorkspaceComposerProjectSection } from '@/components/new-workspace/composer/NewWorkspaceComposerProjectSection'
-import { SidebarHeaderActions } from '../../chrome/sidebar-header-actions'
+import { FolderPlus } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { AddProjectMenu } from './AddProjectMenu'
 
 const ubuntuRuntime: PublicKnownRuntimeEnvironment = {
   id: 'wsl-ubuntu',
@@ -111,7 +113,17 @@ function SidebarHeaderFrame(): React.JSX.Element {
     <div className="min-h-[260px] rounded-xl border border-border bg-sidebar p-3">
       <div className="flex w-64 items-center justify-between rounded-lg border border-border/60 bg-background/40 px-2.5 py-1.5">
         <span className="text-xs font-semibold text-foreground">Workspaces</span>
-        <SidebarHeaderActions onWorkspaceBoardMenuOpenChange={() => {}} />
+        <AddProjectMenu
+          side="bottom"
+          align="start"
+          tooltipLabel="Add project"
+          tooltipSide="bottom"
+          onOpenEntryRequest={() => {}}
+        >
+          <Button variant="ghost-muted" size="icon-xs" type="button" aria-label="Add project">
+            <FolderPlus className="size-3.5" strokeWidth={2.25} />
+          </Button>
+        </AddProjectMenu>
       </div>
     </div>
   )

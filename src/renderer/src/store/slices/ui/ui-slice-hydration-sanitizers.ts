@@ -141,6 +141,9 @@ export function sanitizeHydratedActiveView(
   if (value === 'plugins' && webClient) {
     return 'terminal'
   }
+  if (value === 'new-session') {
+    return 'terminal'
+  }
   return value
 }
 
