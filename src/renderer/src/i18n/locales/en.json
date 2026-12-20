@@ -23000,6 +23000,47 @@
     }
   },
   "components": {
+    "newSession": {
+      "heading": "Start a new session",
+      "emptyHostPrompt": "Add a project on this host to start chatting.",
+      "host": {
+        "thisComputer": "This computer",
+        "ariaLabel": "Host",
+        "connecting": "Connecting…",
+        "disconnected": "Offline",
+        "connect": "Connect",
+        "addRemote": "Add remote host"
+      },
+      "project": {
+        "select": "Select project",
+        "ariaLabel": "Project",
+        "searchPlaceholder": "Search projects…",
+        "emptyHost": "No projects on this host",
+        "noMatches": "No matching projects",
+        "newProject": "New project"
+      },
+      "worktree": {
+        "localCheckout": "Local checkout",
+        "newWorktree": "New worktree",
+        "ariaLabel": "Worktree",
+        "gitOnlyHint": "Worktrees are only available for Git repositories",
+        "existingHeading": "Existing worktrees",
+        "externalBadge": "External"
+      },
+      "branch": {
+        "select": "Select branch",
+        "baseBranchHeading": "Base branch",
+        "searchPlaceholder": "Search branches…",
+        "noMatches": "No matching branches",
+        "directSshReadOnly": "Direct SSH does not support in-place branch switching; click to copy"
+      },
+      "submit": {
+        "starting": "Starting session…",
+        "hostDisconnected": "Connect to the selected host before sending",
+        "projectRequired": "Select or add a project before sending",
+        "workspaceUnavailable": "Could not locate a checkout for this project on the selected host."
+      }
+    },
     "onboarding": {
       "flow": {
         "stepTooltip": {

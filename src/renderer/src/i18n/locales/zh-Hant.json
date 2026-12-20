@@ -22983,6 +22983,47 @@
     }
   },
   "components": {
+    "newSession": {
+      "heading": "開始新工作階段",
+      "emptyHostPrompt": "請先在此主機上新增專案後再開始對話。",
+      "host": {
+        "thisComputer": "這部電腦",
+        "ariaLabel": "主機",
+        "connecting": "連線中…",
+        "disconnected": "未連線",
+        "connect": "連線",
+        "addRemote": "新增遠端主機"
+      },
+      "project": {
+        "select": "選擇專案",
+        "ariaLabel": "專案",
+        "searchPlaceholder": "搜尋專案…",
+        "emptyHost": "目前主機尚無專案",
+        "noMatches": "沒有符合的專案",
+        "newProject": "新增專案"
+      },
+      "worktree": {
+        "localCheckout": "本機檢出",
+        "newWorktree": "新增工作區樹",
+        "ariaLabel": "工作區樹",
+        "gitOnlyHint": "工作區樹僅適用於 Git 存放庫",
+        "existingHeading": "現有工作區樹",
+        "externalBadge": "外部"
+      },
+      "branch": {
+        "select": "選擇分支",
+        "baseBranchHeading": "基準分支",
+        "searchPlaceholder": "搜尋分支…",
+        "noMatches": "沒有符合的分支",
+        "directSshReadOnly": "直連 SSH 暫不支援原地切換分支，點擊可複製分支名稱"
+      },
+      "submit": {
+        "starting": "正在建立工作階段…",
+        "hostDisconnected": "請先連線所選主機後再傳送",
+        "projectRequired": "請先選擇或新增專案後再傳送",
+        "workspaceUnavailable": "無法在所選主機上定位此專案的工作區"
+      }
+    },
     "onboarding": {
       "flow": {
         "stepTooltip": {

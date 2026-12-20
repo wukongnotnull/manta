@@ -112,6 +112,10 @@ export type NativeChatComposerProps = {
   notices?: readonly NativeChatComposerNotice[]
   /** The conversation Up/Down recalls prompts from. */
   recallSource?: NativeChatRecallSource
+  /** Optional header strip wrapped seamlessly above the composer card (e.g. new-session target bar). */
+  composerHeader?: React.ReactNode
+  /** Suppress the bottom workspace details bar when another surface owns target selection. */
+  hideWorkspaceFooter?: boolean
 }
 
 export type NativeChatComposerHandle = {

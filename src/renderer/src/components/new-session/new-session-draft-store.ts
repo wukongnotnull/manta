@@ -1,0 +1,112 @@
+import { useSyncExternalStore } from 'react'
+import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
+import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
+import {
+  EMPTY_NEW_SESSION_DRAFT_SELECTION,
+  reconcileNewSessionSelection,
+  resolveInitialNewSessionSelection,
+  selectNewSessionHost,
+  selectNewSessionProject,
+  selectNewSessionWorktreeMode,
+  type NewSessionCatalogSnapshot,
+  type NewSessionDraftSelection,
+  type NewSessionProjectSelection,
+  type NewSessionWorktreeMode
+} from './new-session-selector-model'
+
+export const NEW_SESSION_DRAFT_SCOPE_KEY = 'manta:new-session-draft'
+
+let selectionState: NewSessionDraftSelection = EMPTY_NEW_SESSION_DRAFT_SELECTION
+const listeners = new Set<() => void>()
+
+function emit(): void {
+  for (const listener of listeners) {
+    listener()
+  }
+}
+
+function setSelectionState(next: NewSessionDraftSelection): void {
+  if (Object.is(next, selectionState)) {
+    return
+  }
+  selectionState = next
+  emit()
+}
+
+export function readNewSessionDraftSelection(): NewSessionDraftSelection {
+  return selectionState
+}
+
+export function subscribeNewSessionDraftSelection(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+export function useNewSessionDraftSelection(): NewSessionDraftSelection {
+  return useSyncExternalStore(
+    subscribeNewSessionDraftSelection,
+    readNewSessionDraftSelection,
+    readNewSessionDraftSelection
+  )
+}
+
+export function ensureNewSessionDraftInitialized(catalog: NewSessionCatalogSnapshot): void {
+  if (!selectionState.initialized) {
+    setSelectionState(resolveInitialNewSessionSelection(catalog))
+    return
+  }
+  setSelectionState(reconcileNewSessionSelection(selectionState, catalog))
+}
+
+export function setNewSessionDraftHost(
+  hostId: ExecutionHostId,
+  catalog: Pick<NewSessionCatalogSnapshot, 'hosts' | 'repos' | 'folderWorkspaces' | 'projectGroups'>
+): void {
+  setSelectionState(selectNewSessionHost(selectionState, hostId, catalog))
+}
+
+export function setNewSessionDraftProject(project: NewSessionProjectSelection | null): void {
+  setSelectionState(selectNewSessionProject(selectionState, project))
+}
+
+export function setNewSessionDraftWorktreeMode(
+  mode: NewSessionWorktreeMode,
+  options: { isGitProject: boolean; defaultBaseBranch?: string | null }
+): void {
+  setSelectionState(selectNewSessionWorktreeMode(selectionState, mode, options))
+}
+
+export function setNewSessionDraftBaseBranch(baseBranch: string | null): void {
+  if (selectionState.baseBranch === baseBranch) {
+    return
+  }
+  setSelectionState({ ...selectionState, baseBranch })
+}
+
+export function setNewSessionDraftAgentChoice(
+  agent: TuiAgent,
+  options?: Readonly<Record<string, string>>,
+  modelLabel?: string
+): void {
+  setSelectionState({
+    ...selectionState,
+    agent,
+    options: options ? { ...options } : {},
+    modelLabel
+  })
+}
+
+export function setNewSessionDraftOptionValue(optionId: string, value: string): void {
+  if (selectionState.options[optionId] === value) {
+    return
+  }
+  setSelectionState({
+    ...selectionState,
+    options: { ...selectionState.options, [optionId]: value },
+    ...(optionId === 'model' ? { modelLabel: undefined } : {})
+  })
+}
+
+export function resetNewSessionDraftSelection(): void {
+  setSelectionState(EMPTY_NEW_SESSION_DRAFT_SELECTION)
+}

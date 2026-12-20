@@ -72,7 +72,10 @@ export function buildNewWorkspaceShortcutModalData(
 }
 
 export function openNewWorkspaceFromShortcut(
-  state: Pick<AppState, 'activeModal' | 'activeView' | 'taskPageData' | 'openModal'> &
+  state: Pick<
+    AppState,
+    'activeModal' | 'activeView' | 'taskPageData' | 'openModal' | 'openNewSessionView'
+  > &
     Partial<
       Pick<
         AppState,
@@ -86,6 +89,12 @@ export function openNewWorkspaceFromShortcut(
       >
     >
 ): void {
+  const linearIssue =
+    state.activeView === 'tasks' ? (state.taskPageData.openLinearIssue ?? null) : null
+  if (!linearIssue) {
+    state.openNewSessionView()
+    return
+  }
   if (state.activeModal === 'new-workspace-composer') {
     return
   }
