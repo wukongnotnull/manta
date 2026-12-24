@@ -7381,7 +7381,10 @@
         },
         "filter": {
           "allAgents": "所有智能体",
-          "sharedAgent": "共享 (.agents)"
+          "sharedAgent": "共享 (.agents)",
+          "aiTools": "AI 工具",
+          "sectionLabel": "技能筛选",
+          "sourceRow": "来源"
         },
         "SkillsSelectionHeader": {
           "exit": "退出选择",
@@ -7784,6 +7787,59 @@
           "movedAsideReason": "无法备份旧副本：它在另一个驱动器上",
           "noReminder": "请把它移出技能文件夹，Orca 不会再提醒你",
           "tryAgain": "把它移出技能文件夹后重试"
+        },
+        "CapabilitiesHeader": {
+          "title": "技能与插件"
+        },
+        "CapabilitiesTabs": {
+          "plugins": "插件",
+          "skills": "技能"
+        },
+        "plugins": {
+          "copyFailed": "复制失败",
+          "copyName": "复制名称",
+          "detailContributions": "插件贡献：",
+          "detailEnabled": "启用状态：",
+          "detailLocation": "位置：",
+          "detailProject": "项目：",
+          "detailSource": "来源：",
+          "detailVersion": "版本：",
+          "done": "完成",
+          "emptyCopy": "扫描的 AI 工具都没有安装插件包。",
+          "emptyTitle": "未找到插件",
+          "enabledNo": "未启用",
+          "enabledYes": "已启用",
+          "filter": {
+            "sectionLabel": "插件筛选"
+          },
+          "nameCopied": "已复制名称",
+          "noContributions": "未发现贡献",
+          "noDescription": "未提供说明",
+          "noMatchesCopy": "没有插件匹配当前搜索和筛选。",
+          "scope": {
+            "all": "全部",
+            "builtin": "内置",
+            "external": "外置",
+            "local": "仅限本机",
+            "project": "项目级",
+            "shared": "项目共享",
+            "user": "用户级"
+          },
+          "scopeRow": "作用域",
+          "scopeText": {
+            "projectLocal": "项目级 · 仅限本机",
+            "projectShared": "项目级 · 项目共享",
+            "userBuiltin": "用户级 · 内置",
+            "userExternal": "用户级 · 外置"
+          },
+          "searchLabel": "搜索插件",
+          "searchPlaceholder": "搜索插件或插件内技能",
+          "sharingSubRow": "共享方式",
+          "sourceSubRow": "来源",
+          "unknown": "未知",
+          "unknownProject": "未知项目",
+          "unsupportedCopy": "拥有这些工具的主机尚不上报插件包，更新主机后即可在此查看插件。",
+          "unsupportedTitle": "无法扫描插件"
         }
       },
       "sidebar": {
@@ -8192,7 +8248,7 @@
         "SidebarNav": {
           "80611a8b10": "搜索",
           "c86d83b5c3": "新功能",
-          "1b5c41caee": "Orca 手机端",
+          "1b5c41caee": "Manta 手机端",
           "f323383e9a": "自动化",
           "e7ad3c540d": "打开 Jira 任务",
           "c39ab10000": "打开 Linear 任务",
@@ -20089,6 +20145,7 @@
           "1e2e41392f": "不要再问",
           "19a6e30eae": "刷新自动化",
           "77c2778945": "自动化",
+          "introDescription": "按计划或事件触发智能体。触发后在后台工作区运行。",
           "e1bf9b1512": "工作区不可用",
           "126d726546": "外部自动化操作失败",
           "37288942f0": "外部自动化恢复",

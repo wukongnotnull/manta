@@ -8706,7 +8706,10 @@
         },
         "filter": {
           "allAgents": "All agents",
-          "sharedAgent": "Shared (.agents)"
+          "sharedAgent": "Shared (.agents)",
+          "aiTools": "AI tools",
+          "sectionLabel": "Skill filters",
+          "sourceRow": "Source"
         },
         "SkillsSelectionHeader": {
           "exit": "Exit selection",
@@ -8864,6 +8867,59 @@
           "noReminder": "Move it out of the skills folder. Orca won't remind you.",
           "copyPathFor": "Copy path for {{value0}}",
           "copyFailed": "Couldn't copy the path."
+        },
+        "CapabilitiesHeader": {
+          "title": "Skills & plugins"
+        },
+        "CapabilitiesTabs": {
+          "plugins": "Plugins",
+          "skills": "Skills"
+        },
+        "plugins": {
+          "copyFailed": "Copy failed",
+          "copyName": "Copy name",
+          "detailContributions": "Contributions: ",
+          "detailEnabled": "Enabled: ",
+          "detailLocation": "Location: ",
+          "detailProject": "Project: ",
+          "detailSource": "Source: ",
+          "detailVersion": "Version: ",
+          "done": "Done",
+          "emptyCopy": "None of the scanned AI tools have plugin packages installed.",
+          "emptyTitle": "No plugins found",
+          "enabledNo": "No",
+          "enabledYes": "Yes",
+          "filter": {
+            "sectionLabel": "Plugin filters"
+          },
+          "nameCopied": "Name copied",
+          "noContributions": "None found",
+          "noDescription": "No description",
+          "noMatchesCopy": "No plugin matches the current search and filters.",
+          "scope": {
+            "all": "All",
+            "builtin": "Built-in",
+            "external": "External",
+            "local": "This machine",
+            "project": "Project",
+            "shared": "Shared",
+            "user": "User"
+          },
+          "scopeRow": "Scope",
+          "scopeText": {
+            "projectLocal": "Project · This machine",
+            "projectShared": "Project · Shared",
+            "userBuiltin": "User · Built-in",
+            "userExternal": "User · External"
+          },
+          "searchLabel": "Search plugins",
+          "searchPlaceholder": "Search plugins or their skills",
+          "sharingSubRow": "Sharing",
+          "sourceSubRow": "Origin",
+          "unknown": "Unknown",
+          "unknownProject": "Unknown project",
+          "unsupportedCopy": "The host that owns these tools does not report plugin packages yet. Update it to see plugins here.",
+          "unsupportedTitle": "Plugin scan unavailable"
         }
       },
       "sidebar": {
@@ -9312,7 +9368,7 @@
         "SidebarNav": {
           "80611a8b10": "Search",
           "c86d83b5c3": "New",
-          "1b5c41caee": "Orca Mobile",
+          "1b5c41caee": "Manta Mobile",
           "f323383e9a": "Automations",
           "e7ad3c540d": "Open Jira tasks",
           "c39ab10000": "Open Linear tasks",
@@ -21144,6 +21200,7 @@
           "1e2e41392f": "Don't ask again",
           "19a6e30eae": "Refresh automations",
           "77c2778945": "Automations",
+          "introDescription": "Trigger agents on a schedule or when events arrive. Runs execute in background workspaces.",
           "e1bf9b1512": "Workspace is not available.",
           "126d726546": "External automation action failed.",
           "37288942f0": "External automation resumed.",
