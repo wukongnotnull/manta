@@ -20,7 +20,7 @@ export type IconName =
   | "caret-right"
   | "chat-circle"
   | "check"
-  | "dot-outline"
+  | "circle-dot"
   | "clock"
   | "code"
   | "copy"

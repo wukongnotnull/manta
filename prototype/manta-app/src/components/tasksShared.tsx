@@ -140,7 +140,7 @@ export function RailButton({ label, count, active, onClick, bold }: { label: str
   );
 }
 
-export function SectionHead({ icon, title, count }: { icon: "git-pull-request" | "dot-outline" | "kanban" | "bell" | "user" | "push-pin"; title: string; count?: number }) {
+export function SectionHead({ icon, title, count }: { icon: "git-pull-request" | "circle-dot" | "kanban" | "bell" | "user" | "push-pin"; title: string; count?: number }) {
   return (
     <div className="flex items-center gap-1.5 px-1 pt-4 pb-1.5">
       <Icon name={icon} size={13} className="text-ink-muted" />

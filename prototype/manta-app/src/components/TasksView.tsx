@@ -94,7 +94,7 @@ function InboxAssignedRow({ item, onStart, onOpen }: { item: TaskInboxAssigned; 
   return (
     <RowShell open={() => onOpen(assignedDetail(item))} start={onStart}>
       <span className="mt-0.5 shrink-0 self-start pt-0.5">
-        <Icon name={item.kind === "pr" ? "git-pull-request" : "dot-outline"} size={13} className="text-ink-muted" />
+        <Icon name={item.kind === "pr" ? "git-pull-request" : "circle-dot"} size={13} className="text-ink-muted" />
       </span>
       <span className="flex-1 min-w-0">
         <span className="flex items-baseline gap-2 min-w-0">
@@ -284,7 +284,7 @@ function ItemDetail({ item, onBack, onStart }: { item: DetailData; onBack: () =>
       </button>
 
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-1.5 text-[12px] text-ink-muted">
-        <Icon name={item.kind === "pr" ? "git-pull-request" : "dot-outline"} size={12} />
+        <Icon name={item.kind === "pr" ? "git-pull-request" : "circle-dot"} size={12} />
         <span>{kindLabel}</span>
         <span className="opacity-50">·</span>
         <span className="font-mono text-[11.5px]">{item.repoFull}</span>

@@ -508,7 +508,7 @@ export function TypeSituation({
         {/* rows */}
         {rows.length === 0 ? (
           <div className="cds-empty-state py-14">
-            <Icon name={kind === "pr" ? "git-pull-request" : "dot-outline"} size={20} className="text-ink-muted" />
+            <Icon name={kind === "pr" ? "git-pull-request" : "circle-dot"} size={20} className="text-ink-muted" />
             <div className="cds-empty-state__title">没有匹配的{typeLabel === "Pull requests" ? " Pull Request" : " Issue"}</div>
             <div className="cds-empty-state__hint">试试调整搜索或过滤条件</div>
           </div>

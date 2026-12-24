@@ -1,6 +1,7 @@
-# Never steal focus
+# Development preview focus
 
-- Run tests and agent-launched apps with `ORCA_BACKGROUND_LAUNCH=1`. Never show, focus or activate windows on the user's desktop; use CDP screenshots of hidden renderers.
+- During development, local app previews must be shown in the desktop foreground so the user can inspect them. Do not use hidden or background launch for development previews unless the user explicitly asks.
+- Run automated tests and unattended agent-launched apps with `ORCA_BACKGROUND_LAUNCH=1`. Never show, focus or activate those windows on the user's desktop; use CDP screenshots of hidden renderers.
 
 # Checks
 
@@ -38,8 +39,9 @@ Use `useAppStoreKey`, `useAppStoreEntry` or `useAppStoreFields` from `@/store/us
 
 # Electron UI Validation
 
-- Always run tests and agent-launched apps in the background with `ORCA_BACKGROUND_LAUNCH=1`.
+- Always run automated tests and unattended agent-launched apps in the background with `ORCA_BACKGROUND_LAUNCH=1`.
 - Never steal monitor focus or reveal test windows: no `show()`, `showInactive()`, `bringToFront()`, `app.focus()`, or OS activation. Use CDP screenshots of hidden renderers.
+- Development previews are not tests: launch them visibly in the desktop foreground so the user can inspect the running app.
 - Keep native-focus and visible-window tests paused on the user's desktop; run them on an isolated display or CI.
 - Rebuild modified launch-policy code before running an app (stale build wrappers are not safe).
 - Use the `$electron` skill and Playwright CDP for rendered Manta UI checks. Do not use computer-use for Manta UI validation.
