@@ -1,4 +1,4 @@
-import { useEffect, useRef, type SetStateAction } from 'react'
+import { useEffect, useRef, useState, type SetStateAction } from 'react'
 import { Maximize2, Minimize2, PanelRight, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -9,9 +9,13 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { basename } from '@/lib/path'
+import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
+import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
+import { relativePathInsideRoot } from '../../../../../shared/file-access/cross-platform-path'
 import { useTranslate } from '@/i18n/use-translate'
 import {
-  NATIVE_CHAT_SIDE_PANEL_KINDS,
+  NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS,
   closeNativeChatSidePanelTab,
   openNativeChatSidePanelKind,
   selectNativeChatSidePanelTab,
@@ -24,6 +28,7 @@ import {
 } from './native-chat-side-panel-kinds'
 import { NativeChatSidePanelTabButton } from './NativeChatSidePanelTabButton'
 import { NativeChatSidePanelResizer } from './NativeChatSidePanelResizer'
+import { NativeChatSidePanelFiles } from './files/NativeChatSidePanelFiles'
 
 type SetSidePanelState = (action: SetStateAction<NativeChatSidePanelState>) => void
 
@@ -63,7 +68,7 @@ function SidePanelLauncher({
         aria-label={t('components.native-chat.sidePanel.launcher', 'Open in side panel')}
         className="m-auto flex w-full max-w-[280px] flex-col gap-1 p-3"
       >
-        {NATIVE_CHAT_SIDE_PANEL_KINDS.map((kind) => {
+        {NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS.map((kind) => {
           const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
           return (
             <button
@@ -82,18 +87,35 @@ function SidePanelLauncher({
   )
 }
 
+export type SidePanelFilePreview = { path: string; kept: boolean }
+
 export function NativeChatSidePanel({
   state,
-  setState
+  setState,
+  worktreeId
 }: {
   state: NativeChatSidePanelState
   setState: SetSidePanelState
+  worktreeId: string | null
 }): React.JSX.Element {
   const t = useTranslate()
+  // Per session: the layout is shared, but which file is open belongs to this chat's workspace.
+  const [filePreview, setFilePreview] = useState<SidePanelFilePreview | null>(null)
+  const fileRoot = workspaceFileRoot(useWorktreeById(worktreeId))
+  const filesOpen = state.tabs.some((tab) => tab.kind === 'files')
+  const [previewOwner, setPreviewOwner] = useState(worktreeId)
+  if (previewOwner !== worktreeId || (!filesOpen && filePreview)) {
+    setPreviewOwner(worktreeId)
+    setFilePreview(null)
+  }
   const panelRef = useRef<HTMLElement | null>(null)
   const tablistRef = useRef<HTMLDivElement | null>(null)
   const activeTab = state.tabs.find((tab) => tab.id === state.activeTabId) ?? null
-  const activeLabel = activeTab ? nativeChatSidePanelKindLabel(t, activeTab.kind) : null
+  const activeLabel = activeTab
+    ? activeTab.kind === 'files' && filePreview
+      ? basename(filePreview.path)
+      : nativeChatSidePanelKindLabel(t, activeTab.kind)
+    : null
   const newTabLabel = t('components.native-chat.sidePanel.newTab', 'New tab')
   const hideLabel = t('components.native-chat.sidePanel.hide', 'Hide side panel')
   const expanded = state.expanded
@@ -113,6 +135,7 @@ export function NativeChatSidePanel({
     <aside
       ref={panelRef}
       aria-label={t('components.native-chat.sidePanel.panel', 'Side panel')}
+      data-native-chat-side-panel=""
       data-expanded={expanded ? 'true' : undefined}
       className="relative flex min-h-0 min-w-0 flex-col border-l border-chat-composer-border bg-chat-canvas"
       style={{
@@ -173,6 +196,19 @@ export function NativeChatSidePanel({
                 count={state.tabs.length}
                 active={tab.id === activeTab?.id}
                 setState={setState}
+                file={
+                  tab.kind === 'files' && filePreview
+                    ? {
+                        ...filePreview,
+                        relativePath: fileRoot
+                          ? (relativePathInsideRoot(fileRoot, filePreview.path) ?? filePreview.path)
+                          : filePreview.path
+                      }
+                    : null
+                }
+                onKeepFileOpen={() =>
+                  setFilePreview((current) => (current ? { ...current, kept: true } : current))
+                }
               />
             ))}
           </div>
@@ -190,7 +226,7 @@ export function NativeChatSidePanel({
               </TooltipContent>
             </Tooltip>
             <DropdownMenuContent align="start" sideOffset={4} className="min-w-[240px]">
-              {NATIVE_CHAT_SIDE_PANEL_KINDS.map((kind) => {
+              {NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS.map((kind) => {
                 const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
                 return [
                   kind === 'side-chat' ? <DropdownMenuSeparator key={`${kind}-separator`} /> : null,
@@ -239,11 +275,26 @@ export function NativeChatSidePanel({
           </Tooltip>
         </div>
       </div>
-      {activeTab ? (
-        <NativeChatSidePanelContent kind={activeTab.kind} />
-      ) : (
-        <SidePanelLauncher onOpenKind={openKind} />
-      )}
+      {/* Hidden tabs stay mounted so switching keeps their state; closing a tab disposes it. */}
+      {state.tabs.map((tab) => (
+        <div
+          key={tab.id}
+          role="tabpanel"
+          hidden={tab.id !== activeTab?.id}
+          className="flex min-h-0 flex-1 flex-col"
+        >
+          {tab.kind === 'files' ? (
+            <NativeChatSidePanelFiles
+              worktreeId={worktreeId}
+              previewPath={filePreview?.path ?? null}
+              onOpenFile={(path) => setFilePreview({ path, kept: false })}
+            />
+          ) : (
+            <NativeChatSidePanelContent kind={tab.kind} />
+          )}
+        </div>
+      ))}
+      {activeTab ? null : <SidePanelLauncher onOpenKind={openKind} />}
     </aside>
   )
 }

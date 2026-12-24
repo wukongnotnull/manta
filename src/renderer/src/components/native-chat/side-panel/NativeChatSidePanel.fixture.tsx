@@ -2,7 +2,10 @@ import { useState } from 'react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { nativeChatAppearanceStyle } from '../appearance/native-chat-appearance-style'
 import { NativeChatSidePanel } from './NativeChatSidePanel'
-import type { NativeChatSidePanelState } from './native-chat-side-panel-state'
+import {
+  NATIVE_CHAT_SIDE_PANEL_KINDS,
+  type NativeChatSidePanelState
+} from './native-chat-side-panel-state'
 
 const WITH_TABS: NativeChatSidePanelState = {
   open: true,
@@ -17,6 +20,12 @@ const WITH_TABS: NativeChatSidePanelState = {
 
 const NO_TABS: NativeChatSidePanelState = { ...WITH_TABS, tabs: [], activeTabId: null }
 
+const MANY_TABS: NativeChatSidePanelState = {
+  ...WITH_TABS,
+  activeTabId: 'background-tasks',
+  tabs: NATIVE_CHAT_SIDE_PANEL_KINDS.map((kind) => ({ id: kind, kind }))
+}
+
 function PanelScene({ initial }: { initial: NativeChatSidePanelState }): React.JSX.Element {
   const [state, setState] = useState(initial)
   return (
@@ -27,7 +36,9 @@ function PanelScene({ initial }: { initial: NativeChatSidePanelState }): React.J
       <div className="flex min-w-80 flex-1 items-center justify-center text-sm text-chat-hint">
         Session conversation
       </div>
-      {state.open ? <NativeChatSidePanel state={state} setState={setState} /> : null}
+      {state.open ? (
+        <NativeChatSidePanel state={state} setState={setState} worktreeId={null} />
+      ) : null}
     </div>
   )
 }
@@ -65,12 +76,15 @@ export const addTabMenu = defineFixture({
 
 export const overflowingTabs = defineFixture({
   width: 900,
-  render: () => <PanelScene initial={WITH_TABS} />,
+  render: () => <PanelScene initial={MANY_TABS} />
+})
+
+export const filesWithoutWorkspace = defineFixture({
+  width: 900,
+  render: () => <PanelScene initial={NO_TABS} />,
   interact: async (frame) => {
-    for (const label of ['Browser', 'Files', 'Side chat', 'Background tasks']) {
-      await openAddTabMenu(frame)
-      await chooseMenuItem(label)
-    }
+    await openAddTabMenu(frame)
+    await chooseMenuItem('Files')
   }
 })
 

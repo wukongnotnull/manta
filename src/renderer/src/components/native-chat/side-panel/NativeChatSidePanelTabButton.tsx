@@ -1,5 +1,5 @@
 import type { SetStateAction } from 'react'
-import { X } from 'lucide-react'
+import { File, X } from 'lucide-react'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/context-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
+import { basename } from '@/lib/path'
 import {
   closeAllNativeChatSidePanelTabs,
   closeNativeChatSidePanelTab,
@@ -31,24 +32,37 @@ export function NativeChatSidePanelTabButton({
   index,
   count,
   active,
-  setState
+  setState,
+  file,
+  onKeepFileOpen
 }: {
   tab: NativeChatSidePanelTab
   index: number
   count: number
   active: boolean
   setState: (action: SetStateAction<NativeChatSidePanelState>) => void
+  /** The file a Files tab shows; an unkept one is a preview the next pick replaces. */
+  file: { path: string; relativePath: string; kept: boolean } | null
+  onKeepFileOpen: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[tab.kind]
-  const label = nativeChatSidePanelKindLabel(t, tab.kind)
+  const Icon = file ? File : NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[tab.kind]
+  const label = file ? basename(file.path) : nativeChatSidePanelKindLabel(t, tab.kind)
+  const preview = file !== null && !file.kept
+  const name = preview
+    ? t('components.native-chat.sidePanel.previewTabName', '{{name}}, preview', { name: label })
+    : label
   const several = count > 1
+  const copy = (value: string) => () => {
+    void window.api.ui.writeClipboardText(value).catch(() => {})
+  }
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild>
         <span
           className={cn(
             'inline-flex h-7 min-w-0 shrink-0 items-center gap-0.5 rounded-lg border pr-0.5 pl-2 text-sm transition-colors',
+            preview && 'italic',
             active
               ? 'border-chat-composer-border bg-chat-composer-surface text-chat-foreground-strong'
               : 'border-transparent text-chat-hint hover:bg-chat-composer-border/25 hover:text-chat-foreground-strong'
@@ -58,6 +72,8 @@ export function NativeChatSidePanelTabButton({
             type="button"
             role="tab"
             aria-selected={active}
+            aria-label={name}
+            data-preview={preview ? 'true' : undefined}
             tabIndex={active ? 0 : -1}
             className="inline-flex h-full min-w-0 items-center gap-1.5 px-0.5 whitespace-nowrap focus-visible:outline-none"
             onClick={() => setState((current) => selectNativeChatSidePanelTab(current, tab.id))}
@@ -68,7 +84,7 @@ export function NativeChatSidePanelTabButton({
           <button
             type="button"
             aria-label={t('components.native-chat.sidePanel.closeNamedTab', 'Close tab {{name}}', {
-              name: label
+              name
             })}
             className="inline-flex size-5 shrink-0 items-center justify-center rounded-md text-chat-hint hover:bg-chat-composer-border/30 hover:text-chat-foreground-strong"
             onClick={() => setState((current) => closeNativeChatSidePanelTab(current, tab.id))}
@@ -83,6 +99,11 @@ export function NativeChatSidePanelTabButton({
         >
           {t('components.native-chat.sidePanel.closeTab', 'Close tab')}
         </ContextMenuItem>
+        {preview ? (
+          <ContextMenuItem onSelect={onKeepFileOpen}>
+            {t('components.native-chat.sidePanel.keepOpen', 'Keep open')}
+          </ContextMenuItem>
+        ) : null}
         {several ? (
           <>
             <ContextMenuItem
@@ -97,6 +118,31 @@ export function NativeChatSidePanelTabButton({
             >
               {t('components.native-chat.sidePanel.closeAllTabs', 'Close all tabs')}
             </ContextMenuItem>
+          </>
+        ) : null}
+        {file ? (
+          <>
+            <ContextMenuSeparator />
+            <ContextMenuSub>
+              <ContextMenuSubTrigger>
+                {t('components.native-chat.sidePanel.copy', 'Copy')}
+              </ContextMenuSubTrigger>
+              <ContextMenuSubContent>
+                <ContextMenuItem onSelect={copy(file.path)}>
+                  {t('components.native-chat.sidePanel.copyAbsolutePath', 'Absolute path')}
+                </ContextMenuItem>
+                <ContextMenuItem onSelect={copy(file.relativePath)}>
+                  {t('components.native-chat.sidePanel.copyRelativePath', 'Relative path')}
+                </ContextMenuItem>
+                <ContextMenuItem onSelect={copy(label)}>
+                  {t('components.native-chat.sidePanel.copyFilename', 'Filename')}
+                </ContextMenuItem>
+              </ContextMenuSubContent>
+            </ContextMenuSub>
+          </>
+        ) : null}
+        {several ? (
+          <>
             <ContextMenuSeparator />
             <ContextMenuSub>
               <ContextMenuSubTrigger>

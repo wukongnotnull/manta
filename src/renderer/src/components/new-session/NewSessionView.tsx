@@ -386,7 +386,7 @@ export default function NewSessionView({
                     </div>
                   </div>
                 </div>
-                <NativeChatSidePanelDock />
+                <NativeChatSidePanelDock worktreeId={contextWorktreeId ?? null} />
               </div>
             </SyntaxColorSchemeContext.Provider>
           </div>

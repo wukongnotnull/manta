@@ -51,7 +51,7 @@ export function NativeChatActivityFrame({
           />
         ) : null}
       </div>
-      <NativeChatSidePanelDock />
+      <NativeChatSidePanelDock worktreeId={worktreeId} />
     </div>
   )
 }

@@ -2,6 +2,7 @@ import {
   useCallback,
   useRef,
   type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
   type RefObject
 } from 'react'
@@ -152,7 +153,14 @@ export function useNativeChatSurface({
       rootInput.onKeyDownCapture(event)
     },
     onKeyDown,
-    onContextMenuCapture: contextMenu.onContextMenuCapture
+    onContextMenuCapture: (event: ReactMouseEvent<HTMLDivElement>) => {
+      // The side panel docks inside the chat surface but owns its own menus.
+      if (!(
+        event.target instanceof Element && event.target.closest('[data-native-chat-side-panel]')
+      )) {
+        contextMenu.onContextMenuCapture(event)
+      }
+    }
   }
   return {
     rootRef,
