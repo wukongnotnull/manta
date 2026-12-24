@@ -3485,7 +3485,6 @@
     "checkForUpdates": "Check for Updates...",
     "settings": "Settings",
     "exploreOrca": "Explore Orca",
-    "gettingStarted": "Getting Started with Orca",
     "reportCrash": "Report Crash...",
     "file": "File",
     "exit": "Exit",
@@ -4891,12 +4890,6 @@
         "2b043783ef": "Integrations",
         "2cd4ea75da": "Workspace defaults, app setup, and maintenance.",
         "13241992bd": "General",
-        "724c440e72": "getting started",
-        "0505d0df29": "get started with Orca",
-        "ea0b1bc7b8": "setup guide",
-        "17005c73d4": "Open the onboarding checklist for setup and milestone steps.",
-        "ded9e9032f": "Onboarding checklist",
-        "5f32ac08f3": "Finish the onboarding checklist for core Orca workflows.",
         "8ac3de82f5": "Local speech-to-text dictation with on-device models.",
         "6a50cdcd7c": "Voice",
         "0059bd17f3": "Enable agents to control any app on your computer.",
@@ -9248,10 +9241,6 @@
           "openTerminalWarning_one": "{{count}} open terminal in this project will be closed.",
           "openTerminalWarning_other": "{{count}} open terminals in this project will be closed."
         },
-        "SetupGuideSidebarEntry": {
-          "b0a7bfc34c": "Hide from sidebar",
-          "88d402b71d": "Onboarding checklist"
-        },
         "SetupScriptCodeBlock": {
           "showLess": "Show less",
           "showMore_one": "Show {{count}} more line",
@@ -10343,7 +10332,6 @@
           "keepHiddenError": "Could not keep discovered worktrees hidden. Try again.",
           "showError": "Could not show discovered worktrees. Try again."
         },
-        "repoHeaderProjectActions": {},
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "Issue details unavailable",
           "linearIssueUnavailable": "Linear issue details unavailable",
@@ -10496,18 +10484,6 @@
           "desktop": "Desktop folder",
           "downloads": "Downloads folder",
           "workspace": "workspace folder"
-        }
-      },
-      "setup": {
-        "guide": {
-          "SetupGuideModal": {
-            "3598a3ca0c": "Finish the core workflows that make Orca useful for parallel agent work.",
-            "48a9e5ef2d": "Getting started",
-            "f3b5ffb2a6": "Hide checklist"
-          },
-          "SetupGuideProgressRing": {
-            "dac3a4724a": "{{value0}} of {{value1}} setup steps complete"
-          }
         }
       },
       "settings": {
@@ -11980,8 +11956,6 @@
           "b07041697f": "Connect GitHub, GitLab, Linear, and source-hosting services.",
           "c9ca101a3b": "Integrations",
           "7807c11c4d": "General",
-          "6855b0f77d": "Finish the core workflows that make Orca useful for parallel agent work.",
-          "6d119427ef": "Onboarding checklist",
           "5063bb47a5": "Voice",
           "7118953f14": "Enable agents to control any app on your computer.",
           "475980f53d": "Coordinate multiple coding agents through Orca.",
@@ -12033,10 +12007,7 @@
           "5c9669ff9c": "Projects",
           "dbceaa8840": "Search settings",
           "60f8a673a7": "Back to app",
-          "6503182299": "Onboarding checklist",
-          "82db1b7de4": "Onboarding checklist, {{value0}} of {{value1}} done. Show setup guide.",
-          "df38d612b7": "No projects added yet.",
-          "progressComplete": "{{value0}}/{{value1}} complete"
+          "df38d612b7": "No projects added yet."
         },
         "ShortcutFilterRail": {
           "28b63545bf": "Status",
@@ -19133,23 +19104,6 @@
       },
       "feature": {
         "wall": {
-          "AgentCapabilitiesSetupAction": {
-            "b8dc9dd8a2": "Installed",
-            "1b51644c2d": "Let agents control the desktop, moving the cursor, clicking, and typing in any app.",
-            "362a07517d": "Computer Use",
-            "5e8fe5a72d": "Give agents direct access to Orca's browser so they can test pages, capture screenshots, and act on what they see.",
-            "e638da007a": "Agent Browser Use",
-            "c61c91e642": "Let agents coordinate through Orca to keep large, multi-step tasks moving to completion.",
-            "ac07f8887f": "Agent Orchestration",
-            "e9eb197e12": "Opened Computer Use permissions",
-            "c605f51f2b": "Capability setup ready",
-            "1aa657d8f4": "Some capability setup needs attention",
-            "installSkills": "Install skills",
-            "settingUp": "Setting up capabilities...",
-            "disableRow": "Disable {{title}}",
-            "enableRow": "Enable {{title}}",
-            "grantMacosAccess": "Grant macOS access"
-          },
           "AiCommitPrSettingsCard": {
             "8d4152701a": "e.g. ollama run llama3.1 {{value0}}",
             "9ee54037a4": "Custom command",
@@ -19222,21 +19176,7 @@
             "69ea857689": "Completed",
             "7593d15f94": "Workflows"
           },
-          "FeatureWallSetupChecklist": {
-            "1a6a7d6c80": "Setup",
-            "713cc529a5": "Milestones",
-            "13294d3405": "Done"
-          },
           "FeatureWallSetupWorkflowActions": {
-            "486c2f4d8d": "Add a git project first, then configure the setup script for that repository.",
-            "00078a6134": "View in settings",
-            "14327073cc": "Save",
-            "88469e926b": "Setup script",
-            "5c5b65044e": "pnpm install",
-            "a7463915b6": "Failed to save setup script",
-            "6299297dac": "Setup script saved",
-            "f0bbf7da77": "Try it out",
-            "522cce9e33": "Add project",
             "addProjectFirst": "First add a project you'd like to work on."
           },
           "FeatureWallTourPanel": {
@@ -19330,48 +19270,8 @@
             "0bc9ad0cd1": "Same pane:",
             "fc84f17fe7": "Codex session started"
           },
-          "agent": {
-            "capability": {
-              "setup": {
-                "status": {
-                  "8eccfcb314": "Installed",
-                  "5c9293e51a": "checking app access",
-                  "aa8e143a2f": "Could not check install",
-                  "9b33e7fb13": "Checking install",
-                  "6d2b0a84e1": "Unavailable in this build",
-                  "notInstalled": "Not installed",
-                  "needsMacAccess": "Needs macOS access",
-                  "requiresOrcaDesktop": "Requires Orca Desktop"
-                }
-              }
-            }
-          },
           "feature": {
             "wall": {
-              "setup": {
-                "checklist": {
-                  "localized": {
-                    "copy": {
-                      "workOnTwoTasks": "Work on two tasks at once",
-                      "62bac8f43c": "Work in 2 different worktrees at once. Each one is isolated (even in the same project). Perfect for working on 2 features at once.",
-                      "908898c3ee": "Use Orca's browser",
-                      "43781563c3": "Browse your web app without leaving Orca. Grab any element and send its exact source and styles to an agent with one click.",
-                      "29aa2c2077": "Turn on notifications",
-                      "71bd9a8c95": "Know the moment an agent finishes, needs attention, or gets blocked.",
-                      "46db810da8": "Choose your default agent",
-                      "b8e5bae17f": "Start new work faster with your preferred agent already selected.",
-                      "ad342dd4c6": "Connect integrations",
-                      "06fe30fdb0": "Start an agent from a task in one click and keep PR status in view.",
-                      "eddc532e58": "Automate workspace setup",
-                      "56049b74c2": "Run install and setup commands automatically so every new worktree is ready for agents.",
-                      "2cf795433b": "Start work in multiple repos",
-                      "42525ba8a4": "Bring your key repos into Orca so you can start agent work without hunting for folders.",
-                      "agentSkillsName": "Give agents Orca skills",
-                      "agentSkillsDescription": "Install the skills agents use to drive Orca's browser, control your computer, and coordinate multi-step work."
-                    }
-                  }
-                }
-              },
               "usage": {
                 "tracking": {
                   "b94ec70eda": "Tracking not set up",
@@ -19487,17 +19387,6 @@
                 "close_step": "Close"
               }
             }
-          },
-          "FullDiskAccessSetupPrompt": {
-            "bbb3f1e404": "Checking",
-            "48d87edcd2": "Granted",
-            "6db9a69f4e": "Recommended",
-            "fa809e8ada": "Opened macOS Privacy & Security",
-            "bfa3402305": "Could not request permission",
-            "c566bca278": "Full Disk Access",
-            "0d6efe9cf4": "Recommended on macOS when projects or worktrees live in protected folders.",
-            "dac08ec03e": "Opening...",
-            "6e3d62b816": "Open Full Disk Access"
           },
           "FeatureWallTourSurface": {
             "reopenHint": "Reopen any time from Help > Explore Orca.",
@@ -22202,7 +22091,6 @@
           "clearSearch": "Clear search",
           "notInstalled": "Not installed"
         },
-        "PluginListGroup": {},
         "PluginListRow": {
           "official": "Official"
         }

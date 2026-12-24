@@ -224,7 +224,7 @@ export function ConnectIntegrationsList({
   const taskExpanded = taskToggleCurrent ? taskToggle.expanded : reviewDone && !trackerDone
 
   return (
-    <IntegrationCardPresentationProvider value="setup-guide">
+    <IntegrationCardPresentationProvider value="embedded">
       <div className="space-y-2.5">
         {showHostPicker ? (
           <div className="flex justify-end">

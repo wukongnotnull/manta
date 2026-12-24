@@ -41,7 +41,6 @@ import {
   runUserInitiatedUpdateCheck,
   sendOpenCrashReport,
   sendOpenFeatureTour,
-  sendOpenSetupGuide,
   sendOpenWorktreePalette
 } from './main-window-actions'
 import { logStartupMilestone } from '../diagnostics/startup-diagnostics'
@@ -251,10 +250,6 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
       sendOpenWorktreePalette(targetWindow instanceof BrowserWindow ? targetWindow : null),
     toggleFocusedPageDevTools: (focused, window) =>
       getLoadedBrowserHub()?.browserManager.toggleDevToolsOfFocusedPage(focused, window) ?? false,
-    onOpenSetupGuide: (targetWindow) => {
-      recordCrashBreadcrumb('setup_guide_opened')
-      sendOpenSetupGuide(targetWindow instanceof BrowserWindow ? targetWindow : null)
-    },
     onOpenCrashReport: (targetWindow) => {
       recordCrashBreadcrumb('crash_report_opened')
       sendOpenCrashReport(targetWindow instanceof BrowserWindow ? targetWindow : null)

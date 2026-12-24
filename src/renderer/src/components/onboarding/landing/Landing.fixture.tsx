@@ -5,7 +5,6 @@ import Landing from './Landing'
 const emptyWorkspace = {
   store: {
     repos: [],
-    setupGuideSidebarDismissed: true,
     refreshPreflightStatus: async () => {}
   },
   setup: () => {

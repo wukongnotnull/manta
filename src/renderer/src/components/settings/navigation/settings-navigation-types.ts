@@ -53,7 +53,6 @@ const SETTINGS_NAV_TARGETS = [
   'bots',
   'orca-account',
   'linear',
-  'setup-guide',
   'servers',
   'mobile',
   'mobile-emulator',

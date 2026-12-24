@@ -6,7 +6,6 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { Button } from '@/components/ui/button'
-import { SetupGuideSidebarEntry } from '../../setup-guide/SetupGuideSidebarEntry'
 import { HideSidebarMenu, SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-nav-controls'
 import { WorktreeJumpPalette } from '@/components/worktree-jump/worktree-jump-palette-preload'
 import { useTranslate } from '@/i18n/use-translate'
@@ -187,7 +186,6 @@ const SidebarNav = React.memo(function SidebarNav({
       </Button>
       {projectScoped ? null : (
         <>
-          <SetupGuideSidebarEntry />
           <React.Suspense fallback={null}>
             <LazySidebarTaskNavButton />
           </React.Suspense>

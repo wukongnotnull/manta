@@ -101,7 +101,7 @@ export function IntegrationsPane({
   const reviewCardProps = { hostScope: reviewHostScope, pickedPreflight }
 
   return (
-    <IntegrationCardPresentationProvider value="setup-guide">
+    <IntegrationCardPresentationProvider value="embedded">
       <div className="space-y-10">
         <SettingsGroup
           title={t('auto.components.settings.IntegrationsPane.298c65ecac', 'Review providers')}

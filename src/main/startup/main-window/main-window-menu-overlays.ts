@@ -28,10 +28,6 @@ export function sendOpenFeatureTour(targetWindow?: BrowserWindow | null): void {
   resolveMenuTargetRenderer(targetWindow)?.send('ui:openFeatureTour')
 }
 
-export function sendOpenSetupGuide(targetWindow?: BrowserWindow | null): void {
-  resolveMenuTargetRenderer(targetWindow)?.send('ui:openSetupGuide')
-}
-
 export function sendOpenCrashReport(targetWindow?: BrowserWindow | null): void {
   resolveMenuTargetRenderer(targetWindow)?.send('ui:openCrashReport')
 }

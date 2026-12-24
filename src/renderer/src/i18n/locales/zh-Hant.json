@@ -3468,7 +3468,6 @@
     "checkForUpdates": "檢查更新...",
     "settings": "設定",
     "exploreOrca": "探索 Orca",
-    "gettingStarted": "Orca 入門",
     "reportCrash": "傳送當機報告...",
     "file": "檔案",
     "exit": "結束",
@@ -4874,12 +4873,6 @@
         "2b043783ef": "整合",
         "2cd4ea75da": "工作區預設值、應用程式設定和維護。",
         "13241992bd": "一般",
-        "724c440e72": "入門",
-        "0505d0df29": "開始使用 Orca",
-        "ea0b1bc7b8": "設定指南",
-        "17005c73d4": "開啟入門清單以瞭解設定和里程碑步驟。",
-        "ded9e9032f": "入門清單",
-        "5f32ac08f3": "完成 Orca 核心工作流程的入門清單。",
         "8ac3de82f5": "使用裝置端模型進行本機語音轉文字聽寫。",
         "6a50cdcd7c": "語音",
         "0059bd17f3": "使代理程式能夠控制你電腦上的任何應用程式。",
@@ -9231,10 +9224,6 @@
           "linkedWorkspaceWarning_one": "此專案中的 {{count}} 個工作區也會從 Orca 中移除。",
           "openTerminalWarning_one": "此專案中開啟的 {{count}} 個終端機將會關閉。"
         },
-        "SetupGuideSidebarEntry": {
-          "b0a7bfc34c": "從側邊欄隱藏",
-          "88d402b71d": "入門清單"
-        },
         "SetupScriptCodeBlock": {
           "showLess": "收合",
           "showMore_other": "再顯示 {{count}} 行",
@@ -10326,7 +10315,6 @@
           "keepHiddenError": "無法讓偵測到的工作樹保持隱藏。請再試一次。",
           "showError": "無法顯示偵測到的工作樹。請再試一次。"
         },
-        "repoHeaderProjectActions": {},
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "無法取得議題詳細資訊",
           "linearIssueUnavailable": "無法取得 Linear 議題詳細資訊",
@@ -10479,18 +10467,6 @@
           "desktop": "桌面資料夾",
           "downloads": "下載資料夾",
           "workspace": "工作區資料夾"
-        }
-      },
-      "setup": {
-        "guide": {
-          "SetupGuideModal": {
-            "3598a3ca0c": "完成讓 Orca 適用於代理程式平行工作的核心工作流程。",
-            "48a9e5ef2d": "入門",
-            "f3b5ffb2a6": "隱藏清單"
-          },
-          "SetupGuideProgressRing": {
-            "dac3a4724a": "已完成 {{value0}} 個設定步驟，共 {{value1}} 個"
-          }
         }
       },
       "settings": {
@@ -11963,8 +11939,6 @@
           "b07041697f": "連線 GitHub、GitLab、Linear 和原始碼代管服務。",
           "c9ca101a3b": "整合",
           "7807c11c4d": "一般",
-          "6855b0f77d": "完成核心工作流程，讓 Orca 有效協助代理程式並行工作。",
-          "6d119427ef": "入門清單",
           "5063bb47a5": "語音",
           "7118953f14": "使代理程式能夠控制你電腦上的任何應用程式。",
           "475980f53d": "透過 Orca 協調多個程式開發代理程式。",
@@ -12016,10 +11990,7 @@
           "5c9669ff9c": "專案",
           "dbceaa8840": "搜尋設定",
           "60f8a673a7": "返回應用程式",
-          "6503182299": "入門清單",
-          "82db1b7de4": "入門清單，已完成 {{value0}}/{{value1}}。顯示設定指南。",
-          "df38d612b7": "尚未新增專案。",
-          "progressComplete": "已完成 {{value0}}/{{value1}}"
+          "df38d612b7": "尚未新增專案。"
         },
         "ShortcutFilterRail": {
           "28b63545bf": "狀態",
@@ -19116,23 +19087,6 @@
       },
       "feature": {
         "wall": {
-          "AgentCapabilitiesSetupAction": {
-            "b8dc9dd8a2": "已安裝",
-            "1b51644c2d": "讓代理程式控制桌面、移動游標、按一下並在任何應用程式中鍵入。",
-            "362a07517d": "電腦控制",
-            "5e8fe5a72d": "讓代理程式直接存取 Orca 的瀏覽器，以便測試頁面、擷取螢幕畫面並根據所見內容執行操作。",
-            "e638da007a": "代理程式瀏覽器操作",
-            "c61c91e642": "讓代理程式透過 Orca 進行協調，以確保大型、多步驟的任務順利完成。",
-            "ac07f8887f": "代理程式編排",
-            "e9eb197e12": "已開啟「電腦控制」權限設定",
-            "c605f51f2b": "能力設定就緒",
-            "1aa657d8f4": "一些能力設定需要注意",
-            "installSkills": "安裝技能",
-            "settingUp": "正在設定支援功能…",
-            "disableRow": "停用 {{title}}",
-            "enableRow": "啟用 {{title}}",
-            "grantMacosAccess": "授予 macOS 權限"
-          },
           "AiCommitPrSettingsCard": {
             "8d4152701a": "例如 ollama run llama3.1 {{value0}}",
             "9ee54037a4": "自訂命令",
@@ -19205,21 +19159,7 @@
             "69ea857689": "已完成",
             "7593d15f94": "工作流程"
           },
-          "FeatureWallSetupChecklist": {
-            "1a6a7d6c80": "設定",
-            "713cc529a5": "里程碑",
-            "13294d3405": "完成"
-          },
           "FeatureWallSetupWorkflowActions": {
-            "486c2f4d8d": "請先新增 git 專案，再設定該存放庫的設定指令碼。",
-            "00078a6134": "在設定中檢視",
-            "14327073cc": "儲存",
-            "88469e926b": "設定指令碼",
-            "5c5b65044e": "pnpm install",
-            "a7463915b6": "無法儲存設定指令碼",
-            "6299297dac": "設定指令碼已儲存",
-            "f0bbf7da77": "嘗試一下",
-            "522cce9e33": "新增專案",
             "addProjectFirst": "請先新增一個想要處理的專案。"
           },
           "FeatureWallTourPanel": {
@@ -19313,48 +19253,8 @@
             "0bc9ad0cd1": "同一窗格：",
             "fc84f17fe7": "Codex 工作階段已啟動"
           },
-          "agent": {
-            "capability": {
-              "setup": {
-                "status": {
-                  "8eccfcb314": "已安裝",
-                  "5c9293e51a": "檢查應用程式存取權限",
-                  "aa8e143a2f": "無法檢查安裝",
-                  "9b33e7fb13": "檢查安裝",
-                  "6d2b0a84e1": "此版本不可用",
-                  "notInstalled": "未安裝",
-                  "needsMacAccess": "需要 macOS 存取權限",
-                  "requiresOrcaDesktop": "需要 Orca Desktop"
-                }
-              }
-            }
-          },
           "feature": {
             "wall": {
-              "setup": {
-                "checklist": {
-                  "localized": {
-                    "copy": {
-                      "workOnTwoTasks": "同時處理兩項任務",
-                      "62bac8f43c": "同時在兩個不同的工作樹中工作。即使屬於同一專案，兩個工作樹也彼此隔離，適合同時開發兩項功能。",
-                      "908898c3ee": "使用 Orca 瀏覽器",
-                      "43781563c3": "無需離開 Orca 即可瀏覽你的網頁應用程式。抓取任何元素，然後一鍵將其確切的原始碼和樣式傳送給代理程式。",
-                      "29aa2c2077": "開啟通知",
-                      "71bd9a8c95": "即時得知代理程式何時完成、需要關注或受阻。",
-                      "46db810da8": "選擇你的預設代理程式",
-                      "b8e5bae17f": "透過已選擇的首選代理程式，更快地開始新工作。",
-                      "ad342dd4c6": "連線整合",
-                      "06fe30fdb0": "一鍵從任務啟動代理程式並檢視 PR 狀態。",
-                      "eddc532e58": "自動化工作區設定",
-                      "56049b74c2": "自動執行安裝和設定命令，以便每個新工作樹都為代理程式做好準備。",
-                      "2cf795433b": "在多個存放庫中開始工作",
-                      "42525ba8a4": "將你的關鍵存放庫帶入 Orca，這樣你就可以讓代理程式開始工作，而無需尋找資料夾。",
-                      "agentSkillsName": "為代理程式提供 Orca 技能",
-                      "agentSkillsDescription": "安裝代理程式用於操作 Orca 瀏覽器、控制你的電腦以及協調多步驟工作的技能。"
-                    }
-                  }
-                }
-              },
               "usage": {
                 "tracking": {
                   "b94ec70eda": "未設定追蹤",
@@ -19470,17 +19370,6 @@
                 "close_step": "關閉"
               }
             }
-          },
-          "FullDiskAccessSetupPrompt": {
-            "bbb3f1e404": "檢查中",
-            "48d87edcd2": "已授予",
-            "6db9a69f4e": "推薦",
-            "fa809e8ada": "已開啟 macOS「隱私權與安全性」",
-            "bfa3402305": "無法請求權限",
-            "c566bca278": "完全取用磁碟",
-            "0d6efe9cf4": "當專案或工作樹位於受保護資料夾時，建議在 macOS 上開啟。",
-            "dac08ec03e": "正在開啟...",
-            "6e3d62b816": "開啟「完全取用磁碟」"
           },
           "FeatureWallTourSurface": {
             "reopenHint": "可隨時從「說明」>「探索 Orca」重新開啟。",
@@ -22187,8 +22076,7 @@
         },
         "PluginListRow": {
           "official": "官方"
-        },
-        "PluginListGroup": {}
+        }
       },
       "terminalPane": {
         "useManualTerminalWorktreeParking": {

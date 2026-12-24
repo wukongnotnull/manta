@@ -39,7 +39,6 @@ export type ComposerModalData = {
   /** Creation-surface telemetry; each opener supplies it, otherwise use unknown. */
   telemetrySource?: WorkspaceCreateTelemetrySource
   contextualTourSource?: string
-  setupGuideTourRequestId?: string
 }
 
 export function hasComposerModalUnsavedDraft(

@@ -46,7 +46,6 @@ export function StatusBarUsageEmptyCta({
     dismissUsageEmptyState()
   }, [dismissUsageEmptyState])
 
-  // Mirror the setup-guide dismiss control so hiding this teaching CTA stays recognizable.
   const hideButton = (
     <EyeOffDismissButton
       label={t(

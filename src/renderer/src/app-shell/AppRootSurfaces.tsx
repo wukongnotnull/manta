@@ -66,8 +66,6 @@ import {
   ProjectAddedDialog,
   QuickOpen,
   RemoteServerUpdateDialog,
-  SetupGuideModal,
-  SetupGuideTelemetryObserver,
   SshPassphraseDialog,
   StatusBar,
   WorkspaceCleanupDialog
@@ -228,11 +226,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
             <QuickOpen />
           </ModalBoundary>
         ) : null}
-        {mountedLazyModalIds.has('setup-guide') ? (
-          <ModalBoundary boundaryId="modal.setup-guide" resetKey={activeModal === 'setup-guide'}>
-            <SetupGuideModal />
-          </ModalBoundary>
-        ) : null}
         {mountedLazyModalIds.has('feature-wall') ? (
           <ModalBoundary boundaryId="modal.feature-wall" resetKey={activeModal === 'feature-wall'}>
             <FeatureWallModal />
@@ -254,11 +247,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
           </Suspense>
         </ModalBoundary>
       ) : null}
-      {persistedUIReady && !isSecondaryAppWindow() && (
-        <Suspense fallback={null}>
-          <SetupGuideTelemetryObserver />
-        </Suspense>
-      )}
       {activeContextualTourId !== null && (
         <Suspense fallback={null}>
           <ContextualTourOverlay />

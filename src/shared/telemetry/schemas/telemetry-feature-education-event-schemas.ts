@@ -4,21 +4,12 @@ import {
   CONTEXTUAL_TOUR_OUTCOMES,
   FEATURE_EDUCATION_CONTEXTUAL_TOUR_IDS,
   FEATURE_EDUCATION_SOURCES,
-  SETUP_GUIDE_CLOSE_OUTCOMES,
-  SETUP_GUIDE_SOURCES,
   TERMINAL_PANE_SPLIT_SOURCES
 } from '../../feature-education/feature-education-telemetry'
-import { FEATURE_WALL_SETUP_STEP_IDS } from '../../feature-education/explore/feature-wall-setup-steps'
 
 export const featureEducationSourceSchema = lazyZodSchema(() => z.enum(FEATURE_EDUCATION_SOURCES))
 export const featureEducationContextualTourIdSchema = lazyZodSchema(() =>
   z.enum(FEATURE_EDUCATION_CONTEXTUAL_TOUR_IDS)
-)
-export const setupGuideSourceSchema = lazyZodSchema(() => z.enum(SETUP_GUIDE_SOURCES))
-export const setupGuideCloseOutcomeSchema = lazyZodSchema(() => z.enum(SETUP_GUIDE_CLOSE_OUTCOMES))
-export const setupGuideStepIdSchema = lazyZodSchema(() => z.enum(FEATURE_WALL_SETUP_STEP_IDS))
-export const setupGuideStepIdOrNoneSchema = lazyZodSchema(() =>
-  z.enum([...FEATURE_WALL_SETUP_STEP_IDS, 'none'] as const)
 )
 export const terminalPaneSplitSourceSchema = lazyZodSchema(() =>
   z.enum(TERMINAL_PANE_SPLIT_SOURCES)
@@ -67,46 +58,6 @@ export const contextualTourOutcomeSchema = lazyZodSchema(() =>
         path: ['defined_step_count']
       }
     )
-    .strict()
-)
-
-export const setupGuideOpenedSchema = lazyZodSchema(() =>
-  z
-    .object({
-      source: setupGuideSourceSchema,
-      initial_completed_count: z.number().int().min(0).max(8),
-      total_steps: z.literal(8),
-      first_incomplete_step_id: setupGuideStepIdOrNoneSchema
-    })
-    .strict()
-)
-
-export const setupGuideClosedSchema = lazyZodSchema(() =>
-  z
-    .object({
-      source: setupGuideSourceSchema,
-      outcome: setupGuideCloseOutcomeSchema,
-      initial_completed_count: z.number().int().min(0).max(8),
-      final_completed_count: z.number().int().min(0).max(8),
-      total_steps: z.literal(8),
-      active_step_id: setupGuideStepIdOrNoneSchema
-    })
-    .refine((payload) => payload.final_completed_count >= payload.initial_completed_count, {
-      message: 'final_completed_count must be greater than or equal to initial_completed_count',
-      path: ['final_completed_count']
-    })
-    .strict()
-)
-
-export const setupGuideStepCompletedSchema = lazyZodSchema(() =>
-  z
-    .object({
-      step_id: setupGuideStepIdSchema,
-      section_id: z.enum(['parallel-work', 'setup']),
-      completed_count: z.number().int().min(1).max(8),
-      total_steps: z.literal(8),
-      setup_guide_visible: z.boolean()
-    })
     .strict()
 )
 

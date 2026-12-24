@@ -25,7 +25,6 @@ export type ContextualTourStepActionKind =
   | 'create-worktree'
   | 'show-worktrees'
   | 'open-tasks'
-  | 'open-getting-started'
   | 'open-client-hosted-browser-settings'
   | 'open-chrome-web-store'
 

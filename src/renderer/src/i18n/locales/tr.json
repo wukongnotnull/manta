@@ -3413,7 +3413,6 @@
     "checkForUpdates": "Güncellemeleri Kontrol Et...",
     "settings": "Ayarlar",
     "exploreOrca": "Orca'yı Keşfet",
-    "gettingStarted": "Orca ile Başlarken",
     "reportCrash": "Çökme Bildir...",
     "file": "Dosya",
     "exit": "Çıkış",
@@ -4819,12 +4818,6 @@
         "2b043783ef": "Entegrasyonlar",
         "2cd4ea75da": "Çalışma alanı varsayılanları, uygulama kurulumu ve bakım.",
         "13241992bd": "Genel",
-        "724c440e72": "başlarken",
-        "0505d0df29": "Orca ile başlayın",
-        "ea0b1bc7b8": "kurulum kılavuzu",
-        "17005c73d4": "Kurulum ve kilometre taşı adımları için katılım kontrol listesini açın.",
-        "ded9e9032f": "Katılım kontrol listesi",
-        "5f32ac08f3": "Temel Orca iş akışları için katılım kontrol listesini tamamlayın.",
         "8ac3de82f5": "Cihaz üzerindeki modellerle yerel sesten metne dikte.",
         "6a50cdcd7c": "Ses",
         "0059bd17f3": "Ajanların bilgisayarınızdaki herhangi bir uygulamayı kontrol etmesini etkinleştirin.",
@@ -9176,10 +9169,6 @@
           "openTerminalWarning_one": "Bu projedeki {{count}} açık terminal kapatılacak.",
           "openTerminalWarning_other": "Bu projedeki {{count}} açık terminal kapatılacak."
         },
-        "SetupGuideSidebarEntry": {
-          "b0a7bfc34c": "Kenar çubuğundan gizle",
-          "88d402b71d": "Başlangıç kontrol listesi"
-        },
         "SetupScriptPromptCard": {
           "ff1e819a11": "Kurulum betiği ekle",
           "70715947fb": "Kurulum betiği boş olamaz",
@@ -10266,7 +10255,6 @@
           "keepHiddenError": "Bulunan worktree'ler gizli tutulamadı. Tekrar deneyin.",
           "showError": "Bulunan worktree'ler gösterilemedi. Tekrar deneyin."
         },
-        "repoHeaderProjectActions": {},
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "Sorun ayrıntıları kullanılamıyor",
           "linearIssueUnavailable": "Linear sorun ayrıntıları kullanılamıyor",
@@ -10424,18 +10412,6 @@
           "desktop": "Masaüstü klasörü",
           "downloads": "İndirilenler klasörü",
           "workspace": "çalışma alanı klasörü"
-        }
-      },
-      "setup": {
-        "guide": {
-          "SetupGuideModal": {
-            "3598a3ca0c": "Orca'yı paralel ajan çalışması için kullanışlı hale getiren temel iş akışlarını tamamlayın.",
-            "48a9e5ef2d": "Başlarken",
-            "f3b5ffb2a6": "Kontrol listesini gizle"
-          },
-          "SetupGuideProgressRing": {
-            "dac3a4724a": "{{value1}} kurulum adımından {{value0}} tanesi tamamlandı"
-          }
         }
       },
       "settings": {
@@ -11911,8 +11887,6 @@
           "b07041697f": "GitHub, GitLab, Linear ve kaynak barındırma hizmetlerine bağlanın.",
           "c9ca101a3b": "Entegrasyonlar",
           "7807c11c4d": "Genel",
-          "6855b0f77d": "Orca'yı paralel ajan çalışması için kullanışlı kılan temel iş akışlarını tamamlayın.",
-          "6d119427ef": "Başlangıç kontrol listesi",
           "5063bb47a5": "Ses",
           "7118953f14": "Ajanların bilgisayarınızdaki herhangi bir uygulamayı kontrol etmesini sağlayın.",
           "475980f53d": "Orca üzerinden birden fazla kodlama ajanını koordine edin.",
@@ -11964,10 +11938,7 @@
           "5c9669ff9c": "Projeler",
           "dbceaa8840": "Ayarlarda ara",
           "60f8a673a7": "Uygulamaya dön",
-          "6503182299": "Başlangıç kontrol listesi",
-          "82db1b7de4": "Başlangıç kontrol listesi, {{value1}} adımdan {{value0}} tanesi tamamlandı. Kurulum kılavuzunu göster.",
-          "df38d612b7": "Henüz proje eklenmedi.",
-          "progressComplete": "{{value0}}/{{value1}} tamamlandı"
+          "df38d612b7": "Henüz proje eklenmedi."
         },
         "ShortcutFilterRail": {
           "28b63545bf": "Durum",
@@ -19059,23 +19030,6 @@
       },
       "feature": {
         "wall": {
-          "AgentCapabilitiesSetupAction": {
-            "b8dc9dd8a2": "Kuruldu",
-            "1b51644c2d": "Ajanların masaüstünü kontrol etmesine izin verin; herhangi bir uygulamada imleci hareket ettirebilir, tıklayabilir ve yazabilirler.",
-            "362a07517d": "Bilgisayar Kullanımı",
-            "5e8fe5a72d": "Ajanlara Orca'nın tarayıcısına doğrudan erişim verin; böylece sayfaları test edebilir, ekran görüntüsü alabilir ve gördükleri üzerinde işlem yapabilirler.",
-            "e638da007a": "Ajan Tarayıcı Kullanımı",
-            "c61c91e642": "Büyük, çok adımlı görevlerin tamamlanmaya devam etmesi için ajanların Orca üzerinden koordinasyon sağlamasına izin verin.",
-            "ac07f8887f": "Ajan Orkestrasyonu",
-            "e9eb197e12": "Bilgisayar Kullanımı izinleri açıldı",
-            "c605f51f2b": "Yetenek kurulumu hazır",
-            "1aa657d8f4": "Bazı yetenek kurulumları dikkat gerektiriyor",
-            "installSkills": "Becerileri yükle",
-            "settingUp": "Yetenekler ayarlanıyor…",
-            "disableRow": "{{title}} özelliğini devre dışı bırak",
-            "enableRow": "{{title}} özelliğini etkinleştir",
-            "grantMacosAccess": "macOS erişim izni ver"
-          },
           "AiCommitPrSettingsCard": {
             "8d4152701a": "örn. ollama run llama3.1 {{value0}}",
             "9ee54037a4": "Özel komut",
@@ -19148,21 +19102,7 @@
             "69ea857689": "Tamamlandı",
             "7593d15f94": "İş Akışları"
           },
-          "FeatureWallSetupChecklist": {
-            "1a6a7d6c80": "Kurulum",
-            "713cc529a5": "Kilometre Taşları",
-            "13294d3405": "Bitti"
-          },
           "FeatureWallSetupWorkflowActions": {
-            "486c2f4d8d": "Önce bir git projesi ekleyin, ardından o repository için kurulum betiğini yapılandırın.",
-            "00078a6134": "Ayarlarda görüntüle",
-            "14327073cc": "Kaydet",
-            "88469e926b": "Kurulum betiği",
-            "5c5b65044e": "pnpm install",
-            "a7463915b6": "Kurulum betiği kaydedilemedi",
-            "6299297dac": "Kurulum betiği kaydedildi",
-            "f0bbf7da77": "Deneyin",
-            "522cce9e33": "Proje ekle",
             "addProjectFirst": "Önce üzerinde çalışmak istediğiniz bir proje ekleyin."
           },
           "FeatureWallTourPanel": {
@@ -19256,48 +19196,8 @@
             "0bc9ad0cd1": "Aynı bölme:",
             "fc84f17fe7": "Codex oturumu başlatıldı"
           },
-          "agent": {
-            "capability": {
-              "setup": {
-                "status": {
-                  "8eccfcb314": "Kuruldu",
-                  "5c9293e51a": "uygulama erişimi kontrol ediliyor",
-                  "aa8e143a2f": "Kurulum kontrol edilemedi",
-                  "9b33e7fb13": "Kurulum kontrol ediliyor",
-                  "6d2b0a84e1": "Bu derlemede kullanılamıyor",
-                  "notInstalled": "Yüklü değil",
-                  "needsMacAccess": "macOS erişimi gerekiyor",
-                  "requiresOrcaDesktop": "Orca Desktop gerekiyor"
-                }
-              }
-            }
-          },
           "feature": {
             "wall": {
-              "setup": {
-                "checklist": {
-                  "localized": {
-                    "copy": {
-                      "workOnTwoTasks": "Aynı anda iki görev üzerinde çalışın",
-                      "62bac8f43c": "Aynı anda 2 farklı worktree'de çalışın. Her biri izole edilmiştir (aynı proje içinde bile). Aynı anda 2 özellik üzerinde çalışmak için idealdir.",
-                      "908898c3ee": "Orca'nın tarayıcısını kullanın",
-                      "43781563c3": "Orca'dan çıkmadan web uygulamanıza göz atın. Herhangi bir öğeyi seçin ve tam kaynağını ve stillerini tek tıklamayla bir ajana gönderin.",
-                      "29aa2c2077": "Bildirimleri açın",
-                      "71bd9a8c95": "Bir ajan işini bitirdiği, dikkat gerektirdiği veya engellendiği anı hemen öğrenin.",
-                      "46db810da8": "Varsayılan ajanınızı seçin",
-                      "b8e5bae17f": "Tercih ettiğiniz ajan önceden seçili olduğu için yeni işlere daha hızlı başlayın.",
-                      "ad342dd4c6": "Entegrasyonları bağlayın",
-                      "06fe30fdb0": "Bir görevden tek tıklamayla ajan başlatın ve PR durumunu görünür tutun.",
-                      "eddc532e58": "Çalışma alanı kurulumunu otomatikleştirin",
-                      "56049b74c2": "Her yeni worktree'nin ajanlar için hazır olması için kurulum komutlarını otomatik olarak çalıştırın.",
-                      "2cf795433b": "Birden fazla repoda çalışmaya başlayın",
-                      "42525ba8a4": "Klasör aramadan ajan işine başlayabilmeniz için önemli repolarınızı Orca'ya getirin.",
-                      "agentSkillsName": "Ajanlara Orca becerilerini kazandırın",
-                      "agentSkillsDescription": "Ajanların Orca'nın tarayıcısını kullanmak, bilgisayarınızı kontrol etmek ve birden fazla adımdan oluşan işleri koordine etmek için kullandığı becerileri yükleyin."
-                    }
-                  }
-                }
-              },
               "usage": {
                 "tracking": {
                   "b94ec70eda": "İzleme kurulmadı",
@@ -19413,17 +19313,6 @@
                 "close_step": "Kapat"
               }
             }
-          },
-          "FullDiskAccessSetupPrompt": {
-            "bbb3f1e404": "Kontrol ediliyor",
-            "48d87edcd2": "Verildi",
-            "6db9a69f4e": "Önerilir",
-            "fa809e8ada": "macOS Gizlilik ve Güvenlik açıldı",
-            "bfa3402305": "İzin istenemedi",
-            "c566bca278": "Tam Disk Erişimi",
-            "0d6efe9cf4": "Projeler veya worktree'ler korunan klasörlerde bulunduğunda macOS'ta önerilir.",
-            "dac08ec03e": "Açılıyor...",
-            "6e3d62b816": "Tam Disk Erişimini Aç"
           },
           "FeatureWallTourSurface": {
             "reopenHint": "Yardım > Orca'yı keşfet bölümünden istediğiniz zaman yeniden açın.",
@@ -22130,8 +22019,7 @@
         },
         "PluginListRow": {
           "official": "Resmi"
-        },
-        "PluginListGroup": {}
+        }
       },
       "terminalPane": {
         "useManualTerminalWorktreeParking": {

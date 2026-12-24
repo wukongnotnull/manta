@@ -2361,7 +2361,6 @@
     "checkForUpdates": "检查更新...",
     "settings": "设置",
     "exploreOrca": "探索 Orca",
-    "gettingStarted": "Orca 入门",
     "reportCrash": "报告崩溃...",
     "file": "文件",
     "exit": "退出",
@@ -3767,12 +3766,6 @@
         "2b043783ef": "集成",
         "2cd4ea75da": "工作区默认值、应用设置与维护",
         "13241992bd": "通用",
-        "724c440e72": "入门",
-        "0505d0df29": "开始使用 Orca",
-        "ea0b1bc7b8": "设置指南",
-        "17005c73d4": "打开入门清单，查看设置与里程碑",
-        "ded9e9032f": "入门清单",
-        "5f32ac08f3": "完成 Orca 核心工作流的入门清单",
         "8ac3de82f5": "设备端模型本地语音转文字",
         "6a50cdcd7c": "语音",
         "0059bd17f3": "让智能体控制本机应用",
@@ -8074,10 +8067,6 @@
           "linkedWorkspaceWarning_one": "此项目中的 {{count}} 个工作区也将从 Orca 中移除。",
           "openTerminalWarning_one": "此项目中已打开的 {{count}} 个终端将被关闭。"
         },
-        "SetupGuideSidebarEntry": {
-          "b0a7bfc34c": "从侧边栏隐藏",
-          "88d402b71d": "入门清单"
-        },
         "SetupScriptPromptCard": {
           "ff1e819a11": "添加设置脚本",
           "70715947fb": "安装脚本不能为空",
@@ -9199,7 +9188,6 @@
           "keepHiddenError": "无法保持检测到的工作树为隐藏状态。请重试",
           "showError": "无法显示检测到的工作树。请重试"
         },
-        "repoHeaderProjectActions": {},
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "议题详情不可用",
           "linearIssueUnavailable": "Linear 议题详情不可用",
@@ -9357,18 +9345,6 @@
           "desktop": "桌面文件夹",
           "downloads": "下载文件夹",
           "workspace": "工作区文件夹"
-        }
-      },
-      "setup": {
-        "guide": {
-          "SetupGuideModal": {
-            "3598a3ca0c": "完成使 Orca 对于并行智能体工作有用的核心工作流程",
-            "48a9e5ef2d": "入门",
-            "f3b5ffb2a6": "隐藏清单"
-          },
-          "SetupGuideProgressRing": {
-            "dac3a4724a": "{{value1}} 设置步骤中的 {{value0}} 已完成"
-          }
         }
       },
       "settings": {
@@ -10781,8 +10757,6 @@
           "b07041697f": "连接 GitHub、GitLab、Linear 和代码托管服务",
           "c9ca101a3b": "集成",
           "7807c11c4d": "通用",
-          "6855b0f77d": "完成 Orca 并行智能体工作流所需的核心步骤",
-          "6d119427ef": "入门清单",
           "5063bb47a5": "语音",
           "7118953f14": "让智能体控制本机应用",
           "475980f53d": "通过 Orca 协调多个编码智能体",
@@ -10834,10 +10808,7 @@
           "5c9669ff9c": "项目",
           "dbceaa8840": "搜索设置",
           "60f8a673a7": "返回应用",
-          "6503182299": "入门清单",
-          "82db1b7de4": "入门清单，已完成 {{value0}}/{{value1}}，显示设置指南",
-          "df38d612b7": "尚未添加项目",
-          "progressComplete": "已完成 {{value0}}/{{value1}}"
+          "df38d612b7": "尚未添加项目"
         },
         "ShortcutFilterRail": {
           "28b63545bf": "状态",
@@ -17994,23 +17965,6 @@
       },
       "feature": {
         "wall": {
-          "AgentCapabilitiesSetupAction": {
-            "b8dc9dd8a2": "已安装",
-            "1b51644c2d": "让智能体控制桌面、手机光标、单击并在任何应用程序中键入",
-            "362a07517d": "计算机控制",
-            "5e8fe5a72d": "让智能体直接访问 Orca 的浏览器，以便测试页面、捕获屏幕截图并根据所见内容执行操作",
-            "e638da007a": "智能体浏览器使用",
-            "c61c91e642": "让智能体通过 Orca 进行协调，以确保大型、多步骤的任务顺利完成",
-            "ac07f8887f": "智能体编排",
-            "e9eb197e12": "打开计算机使用权限",
-            "c605f51f2b": "能力设置就绪",
-            "1aa657d8f4": "一些能力设置需要注意",
-            "installSkills": "安装技能",
-            "settingUp": "正在设置能力…",
-            "disableRow": "禁用 {{title}}",
-            "enableRow": "启用 {{title}}",
-            "grantMacosAccess": "授予 macOS 权限"
-          },
           "AiCommitPrSettingsCard": {
             "8d4152701a": "例如llama 运行 llama3.1 {{value0}}",
             "9ee54037a4": "自定义命令",
@@ -18083,21 +18037,7 @@
             "69ea857689": "已完成",
             "7593d15f94": "工作流程"
           },
-          "FeatureWallSetupChecklist": {
-            "1a6a7d6c80": "设置",
-            "713cc529a5": "里程碑",
-            "13294d3405": "完成"
-          },
           "FeatureWallSetupWorkflowActions": {
-            "486c2f4d8d": "首先添加 git 项目，然后配置该存储库的安装脚本",
-            "00078a6134": "在设置中查看",
-            "14327073cc": "保存",
-            "88469e926b": "设置脚本",
-            "5c5b65044e": "pnpm install",
-            "a7463915b6": "无法保存设置脚本",
-            "6299297dac": "设置脚本已保存",
-            "f0bbf7da77": "尝试一下",
-            "522cce9e33": "添加项目",
             "addProjectFirst": "请先添加一个你想参与的项目"
           },
           "FeatureWallTourPanel": {
@@ -18191,22 +18131,6 @@
             "0bc9ad0cd1": "同一窗格：",
             "fc84f17fe7": "Codex 会话已开始"
           },
-          "agent": {
-            "capability": {
-              "setup": {
-                "status": {
-                  "8eccfcb314": "已安装",
-                  "5c9293e51a": "检查应用程序访问权限",
-                  "aa8e143a2f": "无法检查安装",
-                  "9b33e7fb13": "检查安装",
-                  "6d2b0a84e1": "此版本不可用",
-                  "needsMacAccess": "需要 macOS 访问权限",
-                  "notInstalled": "未安装",
-                  "requiresOrcaDesktop": "需要 Orca 桌面应用"
-                }
-              }
-            }
-          },
           "feature": {
             "wall": {
               "usage": {
@@ -18214,30 +18138,6 @@
                   "b94ec70eda": "未设置跟踪",
                   "cc39a87288": "已连接·系统默认",
                   "00087eecb2": "已连接 · {{value0}}"
-                }
-              },
-              "setup": {
-                "checklist": {
-                  "localized": {
-                    "copy": {
-                      "62bac8f43c": "同时在 2 个工作树中工作，即使属于同一项目也彼此隔离，适合并行推进两个功能",
-                      "908898c3ee": "使用 Orca 浏览器",
-                      "43781563c3": "无需离开 Orca 即可浏览网页应用，一键抓取元素，并把精确源码与样式发给智能体",
-                      "29aa2c2077": "开启通知",
-                      "71bd9a8c95": "智能体完成、需要关注或受阻时立即收到提醒",
-                      "46db810da8": "选择默认智能体",
-                      "b8e5bae17f": "预先选好常用智能体，开始新工作时更快",
-                      "ad342dd4c6": "连接集成",
-                      "06fe30fdb0": "从任务一键启动智能体，并持续查看 PR 状态",
-                      "eddc532e58": "自动完成工作区准备",
-                      "56049b74c2": "自动运行安装与配置命令，让每个新工作树都能直接给智能体使用",
-                      "2cf795433b": "在多个仓库中开始工作",
-                      "42525ba8a4": "把常用仓库加入 Orca，启动智能体时不必再翻文件夹",
-                      "workOnTwoTasks": "同时处理两项任务",
-                      "agentSkillsName": "为智能体提供 Orca 技能",
-                      "agentSkillsDescription": "安装智能体用于操作 Orca 浏览器、控制你的电脑以及协调多步骤工作的技能"
-                    }
-                  }
                 }
               }
             }
@@ -18348,17 +18248,6 @@
                 "close_step": "关闭"
               }
             }
-          },
-          "FullDiskAccessSetupPrompt": {
-            "bbb3f1e404": "检查中",
-            "48d87edcd2": "已授予",
-            "6db9a69f4e": "推荐",
-            "fa809e8ada": "已打开 macOS 隐私与安全性",
-            "bfa3402305": "无法请求权限",
-            "c566bca278": "完全磁盘访问权限",
-            "0d6efe9cf4": "当项目或工作树位于受保护文件夹时，建议在 macOS 上开启",
-            "dac08ec03e": "正在打开...",
-            "6e3d62b816": "打开完全磁盘访问权限"
           },
           "FeatureWallTourSurface": {
             "reopenHint": "可随时从 帮助 > 探索 Orca 重新打开",
@@ -21057,7 +20946,6 @@
           "clearSearch": "清除搜索",
           "notInstalled": "未安装"
         },
-        "PluginListGroup": {},
         "PluginListRow": {
           "official": "官方"
         }

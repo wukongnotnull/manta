@@ -11,7 +11,6 @@ export const DeleteOldOrcaChatsDialog = lazy(
 export const StatusBar = lazy(() =>
   import('../../components/status-bar/StatusBar').then((module) => ({ default: module.StatusBar }))
 )
-export const SetupGuideModal = lazy(() => import('../../components/setup-guide/SetupGuideModal'))
 export const FeatureWallModal = lazy(() => import('../../components/feature-wall/FeatureWallModal'))
 export const FeatureTipsModal = lazy(() => import('../../components/feature-tips/FeatureTipsModal'))
 export const AddRepoDialog = lazy(
@@ -58,11 +57,6 @@ export const RemoteServerUpdateDialog = lazy(
 export const ContextualTourOverlay = lazy(() =>
   import('../../components/contextual-tours/ContextualTourOverlay').then((module) => ({
     default: module.ContextualTourOverlay
-  }))
-)
-export const SetupGuideTelemetryObserver = lazy(() =>
-  import('../../components/setup-guide/SetupGuideTelemetryObserver').then((module) => ({
-    default: module.SetupGuideTelemetryObserver
   }))
 )
 export const FloatingTerminalPanel = lazy(

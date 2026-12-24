@@ -253,14 +253,6 @@ export function normalizeLoadedOnboardingState(
   }
 }
 
-export function resolveSetupGuideSidebarDismissedOnLoad(
-  persistedDismissed: unknown,
-  onboarding: OnboardingState
-): boolean {
-  // Once closed, a saved false is the old default, not a request to reopen the checklist.
-  return onboarding.closedAt !== null || persistedDismissed === true
-}
-
 // Read the retired on-disk flag only for inline-agent migration.
 export function readDeprecatedExperimentFlag(parsed: PersistedState | undefined): boolean {
   return (

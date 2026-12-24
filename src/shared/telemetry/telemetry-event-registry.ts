@@ -68,9 +68,6 @@ import {
   contextualTourShownSchema,
   editorExternalChangeConflictActionSchema,
   editorExternalChangeConflictShownSchema,
-  setupGuideClosedSchema,
-  setupGuideOpenedSchema,
-  setupGuideStepCompletedSchema,
   terminalPaneSplitSchema,
   toastActionOverModalSchema
 } from './schemas/telemetry-feature-education-event-schemas'
@@ -272,9 +269,6 @@ export const eventSchemas = {
 
   contextual_tour_shown: contextualTourShownSchema,
   contextual_tour_outcome: contextualTourOutcomeSchema,
-  setup_guide_opened: setupGuideOpenedSchema,
-  setup_guide_closed: setupGuideClosedSchema,
-  setup_guide_step_completed: setupGuideStepCompletedSchema,
   terminal_pane_split: terminalPaneSplitSchema,
   toast_action_over_modal: toastActionOverModalSchema,
 

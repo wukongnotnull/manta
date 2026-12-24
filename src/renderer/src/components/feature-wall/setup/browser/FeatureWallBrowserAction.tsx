@@ -25,10 +25,7 @@ import {
   runOnboardingFeatureSetup
 } from '../../../onboarding/onboarding-feature-setup'
 import type { OnboardingFeatureSetupSelection } from '../../../onboarding/onboarding-feature-setup'
-import {
-  promptForSetupGuideProject,
-  useSetupTargetWorktree
-} from '../FeatureWallSetupWorkflowActions'
+import { promptForSetupProject, useSetupTargetWorktree } from '../FeatureWallSetupWorkflowActions'
 import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
 import type { OnboardingFeatureSetupRuntimeContext } from '../../../onboarding/onboarding-feature-setup-runtime'
 import { appStoreActions } from '@/store/actions'
@@ -47,7 +44,7 @@ export function BrowserAction(props: { done: boolean }): React.JSX.Element {
 
   const handleTryIt = useCallback(() => {
     if (!targetWorktree) {
-      promptForSetupGuideProject(openModal)
+      promptForSetupProject(openModal)
       return
     }
     closeModal()

@@ -3413,7 +3413,6 @@
     "checkForUpdates": "Nach Updates suchen…",
     "settings": "Einstellungen",
     "exploreOrca": "Orca erkunden",
-    "gettingStarted": "Erste Schritte mit Orca",
     "reportCrash": "Absturz melden…",
     "file": "Datei",
     "exit": "Beenden",
@@ -4819,12 +4818,6 @@
         "2b043783ef": "Integrationen",
         "2cd4ea75da": "Standardeinstellungen für Arbeitsbereiche, App-Einrichtung und Wartung.",
         "13241992bd": "Allgemein",
-        "724c440e72": "Erste Schritte",
-        "0505d0df29": "Erste Schritte mit Orca",
-        "ea0b1bc7b8": "Einrichtungsanleitung",
-        "17005c73d4": "Die Checkliste für den Einstieg mit Einrichtungs- und Meilensteinschritten öffnen.",
-        "ded9e9032f": "Checkliste für den Einstieg",
-        "5f32ac08f3": "Die Checkliste für den Einstieg in die grundlegenden Orca-Arbeitsabläufe abschließen.",
         "8ac3de82f5": "Lokales Diktieren mit Spracherkennungsmodellen auf dem Gerät.",
         "6a50cdcd7c": "Spracheingabe",
         "0059bd17f3": "Agenten die Steuerung beliebiger Apps auf dem Computer ermöglichen.",
@@ -9173,10 +9166,6 @@
           "openTerminalWarning_one": "{{count}} offenes Terminal in diesem Projekt wird geschlossen.",
           "openTerminalWarning_other": "{{count}} offene Terminals in diesem Projekt werden geschlossen."
         },
-        "SetupGuideSidebarEntry": {
-          "b0a7bfc34c": "Aus der Seitenleiste ausblenden",
-          "88d402b71d": "Checkliste für den Einstieg"
-        },
         "SetupScriptCodeBlock": {
           "showLess": "Weniger anzeigen",
           "showMore_one": "{{count}} weitere Zeile anzeigen",
@@ -10268,7 +10257,6 @@
           "keepHiddenError": "Entdeckte Worktrees konnten nicht weiter ausgeblendet werden. Erneut versuchen.",
           "showError": "Entdeckte Worktrees konnten nicht angezeigt werden. Erneut versuchen."
         },
-        "repoHeaderProjectActions": {},
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "Issue-Details nicht verfügbar",
           "linearIssueUnavailable": "Linear-Issue-Details nicht verfügbar",
@@ -10421,18 +10409,6 @@
           "desktop": "Desktop-Ordner",
           "downloads": "Downloads-Ordner",
           "workspace": "Arbeitsbereichsordner"
-        }
-      },
-      "setup": {
-        "guide": {
-          "SetupGuideModal": {
-            "3598a3ca0c": "Die grundlegenden Abläufe abschließen, die Orca für die parallele Arbeit mit Agenten nützlich machen.",
-            "48a9e5ef2d": "Erste Schritte",
-            "f3b5ffb2a6": "Checkliste ausblenden"
-          },
-          "SetupGuideProgressRing": {
-            "dac3a4724a": "{{value0}} von {{value1}} Einrichtungsschritten abgeschlossen"
-          }
         }
       },
       "settings": {
@@ -11905,8 +11881,6 @@
           "b07041697f": "GitHub, GitLab, Linear und Dienste zum Hosten von Quellcode verbinden.",
           "c9ca101a3b": "Integrationen",
           "7807c11c4d": "Allgemein",
-          "6855b0f77d": "Die grundlegenden Abläufe abschließen, die Orca für die parallele Arbeit mit Agenten nützlich machen.",
-          "6d119427ef": "Checkliste für den Einstieg",
           "5063bb47a5": "Spracheingabe",
           "7118953f14": "Agenten die Steuerung beliebiger Apps auf dem Computer ermöglichen.",
           "475980f53d": "Mehrere Coding-Agenten über Orca koordinieren.",
@@ -11958,10 +11932,7 @@
           "5c9669ff9c": "Projekte",
           "dbceaa8840": "Einstellungen suchen",
           "60f8a673a7": "Zur App zurückkehren",
-          "6503182299": "Checkliste für den Einstieg",
-          "82db1b7de4": "Einrichtungscheckliste, {{value0}} von {{value1}} erledigt. Einrichtungsanleitung anzeigen.",
-          "df38d612b7": "Noch keine Projekte hinzugefügt.",
-          "progressComplete": "{{value0}}/{{value1}} abgeschlossen"
+          "df38d612b7": "Noch keine Projekte hinzugefügt."
         },
         "ShortcutFilterRail": {
           "28b63545bf": "Status",
@@ -19058,23 +19029,6 @@
       },
       "feature": {
         "wall": {
-          "AgentCapabilitiesSetupAction": {
-            "b8dc9dd8a2": "Installiert",
-            "1b51644c2d": "Agenten die Steuerung des Desktops ermöglichen: den Cursor bewegen, klicken und in beliebigen Apps tippen.",
-            "362a07517d": "Computersteuerung",
-            "5e8fe5a72d": "Agenten direkten Zugriff auf Orcas Browser geben, damit sie Seiten testen, Screenshots erstellen und anhand der angezeigten Inhalte handeln können.",
-            "e638da007a": "Browsersteuerung durch Agenten",
-            "c61c91e642": "Agenten die Koordination über Orca ermöglichen, um große Aufgaben mit mehreren Schritten bis zum Abschluss voranzubringen.",
-            "ac07f8887f": "Agenten-Orchestrierung",
-            "e9eb197e12": "Berechtigungen für die Computersteuerung geöffnet",
-            "c605f51f2b": "Funktionen eingerichtet",
-            "1aa657d8f4": "Die Einrichtung einiger Funktionen erfordert Aufmerksamkeit",
-            "installSkills": "Skills installieren",
-            "settingUp": "Funktionen werden eingerichtet…",
-            "disableRow": "{{title}} deaktivieren",
-            "enableRow": "{{title}} aktivieren",
-            "grantMacosAccess": "macOS-Zugriff erlauben"
-          },
           "AiCommitPrSettingsCard": {
             "8d4152701a": "z. B. ollama run llama3.1 {{value0}}",
             "9ee54037a4": "Benutzerdefinierter Befehl",
@@ -19147,21 +19101,7 @@
             "69ea857689": "Abgeschlossen",
             "7593d15f94": "Arbeitsabläufe"
           },
-          "FeatureWallSetupChecklist": {
-            "1a6a7d6c80": "Einrichtung",
-            "713cc529a5": "Meilensteine",
-            "13294d3405": "Erledigt"
-          },
           "FeatureWallSetupWorkflowActions": {
-            "486c2f4d8d": "Zuerst ein Git-Projekt hinzufügen, dann das Einrichtungsskript für dieses Repository konfigurieren.",
-            "00078a6134": "In den Einstellungen anzeigen",
-            "14327073cc": "Speichern",
-            "88469e926b": "Einrichtungsskript",
-            "5c5b65044e": "pnpm install",
-            "a7463915b6": "Setup-Skript konnte nicht gespeichert werden",
-            "6299297dac": "Einrichtungsskript gespeichert",
-            "f0bbf7da77": "Ausprobieren",
-            "522cce9e33": "Projekt hinzufügen",
             "addProjectFirst": "Zuerst ein Projekt hinzufügen, an dem du arbeiten möchtest."
           },
           "FeatureWallTourPanel": {
@@ -19255,48 +19195,8 @@
             "0bc9ad0cd1": "Im selben Bereich:",
             "fc84f17fe7": "Codex-Sitzung gestartet"
           },
-          "agent": {
-            "capability": {
-              "setup": {
-                "status": {
-                  "8eccfcb314": "Installiert",
-                  "5c9293e51a": "App-Zugriff wird geprüft",
-                  "aa8e143a2f": "Installation konnte nicht geprüft werden",
-                  "9b33e7fb13": "Installation wird geprüft",
-                  "6d2b0a84e1": "In dieser Version nicht verfügbar",
-                  "notInstalled": "Nicht installiert",
-                  "needsMacAccess": "macOS-Zugriff erforderlich",
-                  "requiresOrcaDesktop": "Orca Desktop erforderlich"
-                }
-              }
-            }
-          },
           "feature": {
             "wall": {
-              "setup": {
-                "checklist": {
-                  "localized": {
-                    "copy": {
-                      "workOnTwoTasks": "Zwei Aufgaben gleichzeitig bearbeiten",
-                      "62bac8f43c": "Gleichzeitig in 2 verschiedenen Worktrees arbeiten. Jeder ist isoliert (auch innerhalb desselben Projekts). Ideal, um 2 Funktionen gleichzeitig zu entwickeln.",
-                      "908898c3ee": "Orcas Browser verwenden",
-                      "43781563c3": "Die Web-App direkt in Orca nutzen. Ein beliebiges Element auswählen und dessen exakten Quellcode und Stile mit einem Klick an einen Agenten senden.",
-                      "29aa2c2077": "Benachrichtigungen aktivieren",
-                      "71bd9a8c95": "Sofort erfahren, wenn ein Agent fertig ist, Aufmerksamkeit benötigt oder blockiert wird.",
-                      "46db810da8": "Standardagenten auswählen",
-                      "b8e5bae17f": "Neue Aufgaben schneller starten, da der bevorzugte Agent bereits ausgewählt ist.",
-                      "ad342dd4c6": "Integrationen verbinden",
-                      "06fe30fdb0": "Mit einem Klick einen Agenten aus einer Aufgabe starten und den PR-Status im Blick behalten.",
-                      "eddc532e58": "Einrichtung von Arbeitsbereichen automatisieren",
-                      "56049b74c2": "Installations- und Einrichtungsbefehle automatisch ausführen, damit jeder neue Worktree für Agenten bereit ist.",
-                      "2cf795433b": "Arbeit in mehreren Repos starten",
-                      "42525ba8a4": "Wichtige Repos in Orca einbinden, um die Arbeit mit Agenten ohne Ordnersuche zu starten.",
-                      "agentSkillsName": "Agenten mit Orca-Skills ausstatten",
-                      "agentSkillsDescription": "Die Skills installieren, mit denen Agenten Orcas Browser steuern, den Computer bedienen und Aufgaben mit mehreren Schritten koordinieren."
-                    }
-                  }
-                }
-              },
               "usage": {
                 "tracking": {
                   "b94ec70eda": "Nutzungserfassung nicht eingerichtet",
@@ -19412,17 +19312,6 @@
                 "close_step": "Schließen"
               }
             }
-          },
-          "FullDiskAccessSetupPrompt": {
-            "bbb3f1e404": "Wird geprüft",
-            "48d87edcd2": "Erteilt",
-            "6db9a69f4e": "Empfohlen",
-            "fa809e8ada": "macOS-Bereich „Datenschutz & Sicherheit“ geöffnet",
-            "bfa3402305": "Berechtigung konnte nicht angefordert werden",
-            "c566bca278": "Festplattenvollzugriff",
-            "0d6efe9cf4": "Unter macOS empfohlen, wenn Projekte oder Worktrees in geschützten Ordnern liegen.",
-            "dac08ec03e": "Wird geöffnet…",
-            "6e3d62b816": "Festplattenvollzugriff öffnen"
           },
           "FeatureWallTourSurface": {
             "reopenHint": "Jederzeit über Hilfe > Orca erkunden erneut öffnen.",
@@ -22129,8 +22018,7 @@
         },
         "PluginListRow": {
           "official": "Offiziell"
-        },
-        "PluginListGroup": {}
+        }
       },
       "terminalPane": {
         "useManualTerminalWorktreeParking": {

@@ -10,7 +10,6 @@ import { MobileSettingsPane } from '../mobile/MobileSettingsPane'
 import { OrcaAccountSettingsPane } from '../accounts/orca/OrcaAccountSettingsPane'
 import { ServerOrcaAccountPane } from '../accounts/orca/ServerOrcaAccountPane'
 import { SettingsHostScopeUnavailableNotice } from '../host-scope/SettingsHostScopePicker'
-import { SettingsSetupGuidePane } from '../setup-guide/SettingsSetupGuidePane'
 import { ShareSkillsSettingsPane } from '../skills/sharing/ShareSkillsSettingsPane'
 import { SettingsSection } from '../section-layout/SettingsSection'
 import { translate } from '@/i18n/i18n'
@@ -57,29 +56,6 @@ export function renderOrcaAccountSettingsSection(
       )}
     </SettingsSection>
   ) : null
-}
-
-export function renderSetupGuideSettingsSection(
-  context: SettingsRenderContext,
-  t: Translate = translate
-): React.JSX.Element {
-  const { model, navigation, view } = context
-  return (
-    <SettingsSection
-      id="setup-guide"
-      title={t('auto.components.settings.Settings.6d119427ef', 'Onboarding checklist')}
-      description={t(
-        'auto.components.settings.Settings.6855b0f77d',
-        'Finish the core workflows that make Orca useful for parallel agent work.'
-      )}
-      searchEntries={navigation.getSectionSearchEntries('setup-guide')}
-      bodyClassName="overflow-hidden"
-    >
-      {view.isSectionMounted('setup-guide') ? (
-        <SettingsSetupGuidePane hostScope={model.settingsHostScope} />
-      ) : null}
-    </SettingsSection>
-  )
 }
 
 export function renderGeneralSettingsSection(

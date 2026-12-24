@@ -21,10 +21,7 @@ import {
   normalizeSortBy
 } from '../../applying-settings/ui-selection-normalization'
 import { stripMainOwnedTelemetryMarkerFromUI } from '../../applying-settings/ui-interaction-merge'
-import {
-  readDeprecatedExperimentFlag,
-  resolveSetupGuideSidebarDismissedOnLoad
-} from '../../applying-settings/onboarding-normalization'
+import { readDeprecatedExperimentFlag } from '../../applying-settings/onboarding-normalization'
 import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
 import { ONE_SHOT_MIGRATION_MARKERS } from './new-profile-cohort-seeds'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
@@ -163,16 +160,6 @@ export function normalizeLoadedUiState(
   ) {
     markNeedsSave()
   }
-  const setupGuideSidebarDismissed = resolveSetupGuideSidebarDismissedOnLoad(
-    parsed.ui?.setupGuideSidebarDismissed,
-    normalizedOnboarding
-  )
-  if (
-    parsed.ui?.setupGuideSidebarDismissed !== setupGuideSidebarDismissed &&
-    (setupGuideSidebarDismissed || parsed.ui?.setupGuideSidebarDismissed !== undefined)
-  ) {
-    markNeedsSave()
-  }
   // Only upgraded profiles on the new default need the usage-display notice.
   const percentageNoticeDismissed = resolveUsagePercentageDisplayChangeNoticeDismissed({
     rawDismissed: parsed.ui?.usagePercentageDisplayChangeNoticeDismissed,
@@ -228,15 +215,8 @@ export function normalizeLoadedUiState(
     rightSidebarOpen,
     rightSidebarTab: normalizeRightSidebarTab(parsed.ui?.rightSidebarTab),
     rightSidebarExplorerView,
-    setupGuideSidebarDismissed,
     usagePercentageDisplayChangeNoticeDismissed,
     statusBarCompactChangeNoticeDismissed,
-    setupGuideBrowserMilestoneMigrated:
-      typeof parsed.ui?.setupGuideBrowserMilestoneMigrated === 'boolean'
-        ? parsed.ui.setupGuideBrowserMilestoneMigrated
-        : false,
-    setupGuideBrowserMilestoneLegacyComplete:
-      parsed.ui?.setupGuideBrowserMilestoneLegacyComplete === true,
     // Persist pending notices before windows exist so a crash cannot discard them.
     osc52ClipboardDefaultOnNoticePending: osc52ClipboardNoticePending,
     sortBy: migrate ? ('smart' as const) : sort,

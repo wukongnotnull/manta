@@ -220,10 +220,6 @@ export function createUiHydrationActions(set: UISliceSet, _get: UISliceGet): Par
                   ),
                   s.wslMovedProjects
                 ),
-          setupGuideSidebarDismissed: ui.setupGuideSidebarDismissed === true,
-          setupGuideBrowserMilestoneMigrated: ui.setupGuideBrowserMilestoneMigrated === true,
-          setupGuideBrowserMilestoneLegacyComplete:
-            ui.setupGuideBrowserMilestoneLegacyComplete === true,
           browserImportHintHidden: ui.browserImportHintHidden === true,
           mobileEmulatorTabIntroDismissed: ui.mobileEmulatorTabIntroDismissed === true,
           mobileEmulatorAgentSetupDismissed: ui.mobileEmulatorAgentSetupDismissed === true,

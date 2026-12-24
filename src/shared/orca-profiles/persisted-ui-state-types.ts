@@ -233,11 +233,11 @@ export type PersistedUIState = {
       manuallyUnreadTurnsByPaneKey?: Record<string, number>
     }
   >
-  /** User-hidden setup-guide sidebar entry; a reversible declutter pref (Help menu stays available), not completion. */
+  /** Retired onboarding-checklist sidebar dismissal; kept because a paired client from that build still sends it. */
   setupGuideSidebarDismissed?: boolean
-  /** One-shot marker for the browser setup-guide milestone; profiles missing it are evaluated once in the renderer (completion needs runtime probes). */
+  /** Retired onboarding-checklist milestone marker; kept because a paired client from that build still sends it. */
   setupGuideBrowserMilestoneMigrated?: boolean
-  /** Existing users who completed/dismissed the pre-browser checklist stay complete after the browser milestone is added. */
+  /** Retired onboarding-checklist legacy-completion flag; kept because a paired client from that build still sends it. */
   setupGuideBrowserMilestoneLegacyComplete?: boolean
   /** User-dismissed browser import toolbar hint; import stays available from Settings > Browser and the overflow menu. */
   browserImportHintHidden?: boolean

@@ -53,7 +53,6 @@ export type UISliceContextual = {
     | 'delete-old-orca-chats'
     | 'project-added'
     | 'worktree-visibility'
-    | 'setup-guide'
     | 'feature-wall'
     | 'bot-templates'
     | 'feature-tips'
@@ -123,11 +122,6 @@ export type UISliceContextual = {
   ) => void
   setupScriptPromptDismissedRepoIds: readonly string[]
   dismissSetupScriptPrompt: (repoHostIdentity: string) => void
-  setupGuideSidebarDismissed: boolean
-  setSetupGuideSidebarDismissed: (dismissed: boolean) => void
-  setupGuideBrowserMilestoneMigrated: boolean
-  setupGuideBrowserMilestoneLegacyComplete: boolean
-  markSetupGuideBrowserMilestoneMigrated: (legacyComplete: boolean) => void
   browserImportHintHidden: boolean
   setBrowserImportHintHidden: (hidden: boolean) => void
   mobileEmulatorTabIntroDismissed: boolean
