@@ -29,3 +29,7 @@ export function takeNativeChatSidePanelHandoff(
   handoff = null
   return state
 }
+
+export function clearNativeChatSidePanelHandoff(): void {
+  handoff = null
+}
