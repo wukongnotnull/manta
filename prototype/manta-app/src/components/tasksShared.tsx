@@ -1,3 +1,4 @@
+import { ui } from "../i18n/locale";
 import type { CSSProperties } from "react";
 import type { TaskChecksState, TaskComment } from "../types";
 import { Icon } from "./Icons";
@@ -29,11 +30,11 @@ export function timeAgo(iso: string): string {
   const d = new Date(iso).getTime();
   if (!d) return "";
   const mins = Math.max(0, Math.round((Date.now() - d) / 60000));
-  if (mins < 60) return `${mins} 分钟前`;
+  if (mins < 60) return ui("{0} 分钟前", mins);
   const hours = Math.round(mins / 60);
-  if (hours < 24) return `${hours} 小时前`;
+  if (hours < 24) return ui("{0} 小时前", hours);
   const days = Math.round(hours / 24);
-  if (days < 30) return `${days} 天前`;
+  if (days < 30) return ui("{0} 天前", days);
   return new Date(iso).toLocaleDateString("zh-CN");
 }
 
@@ -41,8 +42,8 @@ export function waitingDays(iso: string): string {
   const d = new Date(iso).getTime();
   if (!d) return "";
   const days = Math.floor((Date.now() - d) / 86400000);
-  if (days < 1) return "今天更新";
-  return `等待 ${days} 天`;
+  if (days < 1) return ui("今天更新");
+  return ui("等待 {0} 天", days);
 }
 
 export function labelHue(color: string) {
@@ -60,9 +61,9 @@ export function rowMatches(query: string, title: string, number: number) {
 export function ChecksBadge({ checks }: { checks: TaskChecksState }) {
   if (checks === "none") return null;
   const map = {
-    passing: { dot: "bg-success", text: "CI 通过", tone: "text-success" },
-    failing: { dot: "bg-danger", text: "CI 失败", tone: "text-danger" },
-    pending: { dot: "bg-warning", text: "CI 进行中", tone: "text-warning" },
+    passing: { dot: "bg-success", text: ui("CI 通过"), tone: "text-success" },
+    failing: { dot: "bg-danger", text: ui("CI 失败"), tone: "text-danger" },
+    pending: { dot: "bg-warning", text: ui("CI 进行中"), tone: "text-warning" },
   } as const;
   const m = map[checks];
   return (
@@ -97,7 +98,7 @@ export function RowShell({
             dense ? "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" : ""
           }`}
         >
-          开始
+          {ui("开始")}
           <Icon name="arrow-up-right" size={11} />
         </button>
       )}

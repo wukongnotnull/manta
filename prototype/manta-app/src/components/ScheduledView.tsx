@@ -1,3 +1,4 @@
+import { ui } from "../i18n/locale";
 import { useMemo, useState } from "react";
 import { SCHEDULED_TEMPLATES } from "../data/mockData";
 import type { ScheduledTaskItem } from "../types";
@@ -75,12 +76,12 @@ export function ScheduledView({
     <div className="flex-1 min-h-0 overflow-y-auto px-8 pt-2 pb-8">
       <div className="max-w-[1000px] mx-auto">
         <h1 className="font-prose text-[26px] font-medium text-ink-primary mt-0 mb-5">
-          自动化
+          {ui("自动化")}
         </h1>
 
         {/* Sub-header tabs & toolbar matching local Claude 19.39161.4 */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
-          <div role="tablist" aria-label="自动化 view" className="flex items-center gap-5">
+          <div role="tablist" aria-label={ui("自动化 view")} className="flex items-center gap-5">
             <button
               type="button"
               role="tab"
@@ -97,7 +98,7 @@ export function ScheduledView({
               }
               onClick={() => setTab("yours")}
             >
-              我的
+              {ui("我的")}
             </button>
             <button
               type="button"
@@ -115,7 +116,7 @@ export function ScheduledView({
               }
               onClick={() => setTab("templates")}
             >
-              模板
+              {ui("模板")}
             </button>
           </div>
 
@@ -194,13 +195,13 @@ export function ScheduledView({
             />
 
             <PopoverMenu<"claude" | "manual">
-              menuLabel="新建自动化"
+              menuLabel={ui("新建自动化")}
               alignRight
               dropDown
               mode="action"
               options={[
                 { value: "claude", label: "Create with Manta", icon: "chat-circle" },
-                { value: "manual", label: "手动创建", icon: "gear" },
+                { value: "manual", label: ui("手动创建"), icon: "gear" },
               ]}
               onSelect={onNewTask}
               renderTrigger={({ toggle, triggerRef, ariaProps }) => (
@@ -211,7 +212,7 @@ export function ScheduledView({
                   onClick={toggle}
                   {...ariaProps}
                 >
-                  <span>新建自动化</span>
+                  <span>{ui("新建自动化")}</span>
                   <Icon name="caret-down" size={12} />
                 </button>
               )}
@@ -226,14 +227,14 @@ export function ScheduledView({
               <div className="flex flex-col items-center justify-center py-10 text-center">
                 <Icon name="clock" size={56} className="text-ink-primary mb-4" />
                 <p className="text-[14px] text-ink-secondary mt-0 mb-3">
-                  还没有自动化。
+                  {ui("还没有自动化。")}
                 </p>
                 <button
                   type="button"
                   className="cds-btn cds-btn--secondary cds-btn--sm"
                   onClick={() => onNewTask("manual")}
                 >
-                  手动创建
+                  {ui("手动创建")}
                 </button>
               </div>
             ) : (

@@ -1,3 +1,4 @@
+import { ui } from "../i18n/locale";
 import { useEffect, useMemo, useState } from "react";
 import { APP_VERSION_LABEL } from "../data/mockData";
 import { INITIAL_CODE_FOLDERS } from "../data/sourceData";
@@ -44,47 +45,47 @@ interface NavGroup {
 const NAV_GROUPS: NavGroup[] = [
   {
     items: [
-      { id: "general", label: "通用", icon: "sliders-horizontal", keywords: "workspace tabs autosave updates cli" },
-      { id: "plugins", label: "插件", icon: "plug", keywords: "connectors skills mcp" },
+      { id: "general", get label() { return ui("通用"); }, icon: "sliders-horizontal", keywords: "workspace tabs autosave updates cli" },
+      { id: "plugins", get label() { return ui("插件"); }, icon: "plug", keywords: "connectors skills mcp" },
     ],
   },
   {
-    label: "智能体",
+    get label() { return ui("智能体"); },
     items: [
-      { id: "agents", label: "智能体", icon: "user", keywords: "agents claude codex gemini" },
-      { id: "provider-accounts", label: "AI 提供商账户", icon: "shapes", keywords: "provider accounts login" },
-      { id: "bots", label: "机器人", icon: "robot", keywords: "bots" },
-      { id: "chat-voice", label: "聊天与语音", icon: "chat-circle", keywords: "chat voice dictation" },
-      { id: "orchestration", label: "编排", icon: "share-network", keywords: "orchestration workers" },
-      { id: "automations-settings", label: "自动化", icon: "clock", keywords: "automations schedules" },
-      { id: "browser-computer", label: "浏览器与电脑操控", icon: "desktop", keywords: "browser computer use" },
-      { id: "skills-mcp", label: "技能与 MCP", icon: "book-open", keywords: "skills mcp" },
+      { id: "agents", get label() { return ui("智能体"); }, icon: "user", keywords: "agents claude codex gemini" },
+      { id: "provider-accounts", get label() { return ui("AI 提供商账户"); }, icon: "shapes", keywords: "provider accounts login" },
+      { id: "bots", get label() { return ui("机器人"); }, icon: "robot", keywords: "bots" },
+      { id: "chat-voice", get label() { return ui("聊天与语音"); }, icon: "chat-circle", keywords: "chat voice dictation" },
+      { id: "orchestration", get label() { return ui("编排"); }, icon: "share-network", keywords: "orchestration workers" },
+      { id: "automations-settings", get label() { return ui("自动化"); }, icon: "clock", keywords: "automations schedules" },
+      { id: "browser-computer", get label() { return ui("浏览器与电脑操控"); }, icon: "desktop", keywords: "browser computer use" },
+      { id: "skills-mcp", get label() { return ui("技能与 MCP"); }, icon: "book-open", keywords: "skills mcp" },
     ],
   },
   {
-    label: "连接",
+    get label() { return ui("连接"); },
     items: [
-      { id: "remote-hosts", label: "远程主机", icon: "laptop", keywords: "remote ssh hosts" },
-      { id: "mobile", label: "移动端", icon: "device-mobile", keywords: "mobile pairing" },
-      { id: "integrations", label: "集成", icon: "link", keywords: "integrations github linear" },
-      { id: "sharing", label: "共享", icon: "share-network", keywords: "sharing" },
+      { id: "remote-hosts", get label() { return ui("远程主机"); }, icon: "laptop", keywords: "remote ssh hosts" },
+      { id: "mobile", get label() { return ui("移动端"); }, icon: "device-mobile", keywords: "mobile pairing" },
+      { id: "integrations", get label() { return ui("集成"); }, icon: "link", keywords: "integrations github linear" },
+      { id: "sharing", get label() { return ui("共享"); }, icon: "share-network", keywords: "sharing" },
     ],
   },
   {
-    label: "工作区",
+    get label() { return ui("工作区"); },
     items: [
-      { id: "workspace-input", label: "工作区与输入", icon: "folder", keywords: "workspace input" },
-      { id: "terminal", label: "终端", icon: "terminal", keywords: "terminal shell" },
-      { id: "git-review", label: "Git 与代码审查", icon: "git-branch", keywords: "git diff review" },
+      { id: "workspace-input", get label() { return ui("工作区与输入"); }, icon: "folder", keywords: "workspace input" },
+      { id: "terminal", get label() { return ui("终端"); }, icon: "terminal", keywords: "terminal shell" },
+      { id: "git-review", get label() { return ui("Git 与代码审查"); }, icon: "git-branch", keywords: "git diff review" },
     ],
   },
   {
-    label: "应用",
+    get label() { return ui("应用"); },
     items: [
-      { id: "appearance", label: "外观", icon: "palette", keywords: "theme light dark system font zoom width" },
-      { id: "notifications", label: "通知", icon: "bell", keywords: "sound chime alerts desktop badge" },
-      { id: "shortcuts", label: "键盘快捷键", icon: "code", keywords: "keyboard shortcuts hotkeys" },
-      { id: "privacy", label: "隐私与安全", icon: "shield", keywords: "data retention export delete" },
+      { id: "appearance", get label() { return ui("外观"); }, icon: "palette", keywords: "theme light dark system font zoom width" },
+      { id: "notifications", get label() { return ui("通知"); }, icon: "bell", keywords: "sound chime alerts desktop badge" },
+      { id: "shortcuts", get label() { return ui("键盘快捷键"); }, icon: "code", keywords: "keyboard shortcuts hotkeys" },
+      { id: "privacy", get label() { return ui("隐私与安全"); }, icon: "shield", keywords: "data retention export delete" },
     ],
   },
 ];
@@ -136,7 +137,7 @@ export function SettingsModal({
         >
           {/* Top header */}
           <div className="cds-dialog-header py-3.5 px-5">
-            <h2 className="cds-dialog-title text-[15.5px]">设置</h2>
+            <h2 className="cds-dialog-title text-[15.5px]">{ui("设置")}</h2>
             <button
               type="button"
               className="cds-btn cds-btn--ghost cds-btn--sm cds-btn--icon"
@@ -161,7 +162,7 @@ export function SettingsModal({
                   type="text"
                   className="cds-input w-full text-[12.5px]"
                   style={{ height: 30, paddingLeft: 28 }}
-                  placeholder="搜索设置"
+                  placeholder={ui("搜索设置")}
                   aria-label="Search settings"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -198,7 +199,7 @@ export function SettingsModal({
                   </div>
                 ))}
                 <div className="flex flex-col gap-0.5 pt-2.5 border-t border-border-token">
-                  <div className="cds-menu-label px-2 pb-0.5">项目</div>
+                  <div className="cds-menu-label px-2 pb-0.5">{ui("项目")}</div>
                   {projectFolders.map((f) => (
                     <button
                       key={f.id}
@@ -229,7 +230,7 @@ export function SettingsModal({
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
                       <Icon name="gauge" size={15} className="shrink-0" />
-                      <span className="truncate">用量与账户</span>
+                      <span className="truncate">{ui("用量与账户")}</span>
                     </span>
                   </button>
                 </div>
@@ -861,7 +862,7 @@ export function SettingsModal({
               {activeTab === "general" && <MantaGeneralPanel onShowToast={onShowToast} />}
               {activeTab === "usage-account" && <MantaUsageAccountPanel onShowToast={onShowToast} />}
               {activeTab === "project" && (
-                <MantaPlaceholderPanel title={`项目设置 · ${activeProject ?? ""}`} />
+                <MantaPlaceholderPanel title={ui("项目设置 · {0}", activeProject ?? "")} />
               )}
               {(["agents", "provider-accounts", "bots", "chat-voice", "orchestration", "automations-settings", "browser-computer", "skills-mcp", "remote-hosts", "mobile", "integrations", "sharing", "workspace-input", "terminal", "git-review", "shortcuts"] as SettingsTabId[]).includes(activeTab) && (
                 <MantaPlaceholderPanel

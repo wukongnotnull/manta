@@ -434,7 +434,7 @@ export function MenuTrigger({
 }: MenuTriggerProps) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const closedAtRef = useRef(0);
+  const closedAtRef = useRef(-Infinity);
   const anchorEl = anchorClosest ? triggerRef.current?.closest(anchorClosest) : triggerRef.current;
   const base = open ? (anchorEl ?? triggerRef.current)?.getBoundingClientRect() : undefined;
   const edge = open && edgeClosest ? triggerRef.current?.closest(edgeClosest)?.getBoundingClientRect() : undefined;

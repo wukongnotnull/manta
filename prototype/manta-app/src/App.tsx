@@ -1,3 +1,4 @@
+import { ui, useLocale } from "./i18n/locale";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityPanel } from "./components/ActivityPanel";
 import { ArtifactsView } from "./components/ArtifactsView";
@@ -71,6 +72,8 @@ interface ActiveStream {
 }
 
 export default function App() {
+  const interfaceLocale = useLocale();
+  useEffect(() => { document.documentElement.lang = interfaceLocale; }, [interfaceLocale]);
   const [settings, setSettings] = useState<AppSettingsState>(INITIAL_SETTINGS);
   const [systemDark, setSystemDark] = useState(() =>
     typeof window !== "undefined"
@@ -1657,7 +1660,7 @@ export default function App() {
                     updatedAt: formatShortTime(),
                     sessionTitle: "New session",
                     previewText:
-                      "交互原型内生成的产物摘要，数据取自 manta-desktop 工作区模型。",
+                      ui("交互原型内生成的产物摘要，数据取自 manta-desktop 工作区模型。"),
                   };
                   setArtifacts((prev) => [next, ...prev]);
                   showToast(`Created artifact “${title}”`);
@@ -1716,7 +1719,7 @@ export default function App() {
                 plugins={INITIAL_PLUGINS}
                 onShowToast={showToast}
                 onCreateWithClaude={() => {
-                  setComposerText("帮我创建一个 Manta 平台扩展。");
+                  setComposerText(ui("帮我创建一个 Manta 平台扩展。"));
                   navigate({ mode, view: "new" });
                 }}
               />

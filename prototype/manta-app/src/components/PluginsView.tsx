@@ -1,3 +1,4 @@
+import { getLocale, ui } from "../i18n/locale";
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import type { PluginItem } from "../types";
@@ -15,9 +16,9 @@ type ScopeFilter = "all" | "installed" | "available";
 type SourceFilter = "all" | "builtin" | PluginItem["source"];
 
 const SCOPES: { id: ScopeFilter; label: string }[] = [
-  { id: "all", label: "全部" },
-  { id: "installed", label: "已安装" },
-  { id: "available", label: "可安装" },
+  { id: "all", get label() { return ui("全部"); } },
+  { id: "installed", get label() { return ui("已安装"); } },
+  { id: "available", get label() { return ui("可安装"); } },
 ];
 
 type CategoryFilter =
@@ -33,41 +34,37 @@ type CategoryFilter =
   | "integrations";
 
 const CATEGORY_GROUPS: { id: CategoryFilter; label: string; aliases: string[] }[] = [
-  { id: "all", label: "全部类型", aliases: [] },
-  { id: "themes", label: "主题", aliases: ["themes", "app-themes", "terminal-themes"] },
-  { id: "editors", label: "编辑器", aliases: ["editors", "file-viewers"] },
-  { id: "commands", label: "面板/命令", aliases: ["panels", "commands", "keybindings"] },
-  { id: "languages", label: "语言", aliases: ["syntax", "syntaxes", "languages"] },
-  { id: "icons", label: "图标", aliases: ["icons", "icon-themes"] },
+  { id: "all", get label() { return ui("全部类型"); }, aliases: [] },
+  { id: "themes", get label() { return ui("主题"); }, aliases: ["themes", "app-themes", "terminal-themes"] },
+  { id: "editors", get label() { return ui("编辑器"); }, aliases: ["editors", "file-viewers"] },
+  { id: "commands", get label() { return ui("面板/命令"); }, aliases: ["panels", "commands", "keybindings"] },
+  { id: "languages", get label() { return ui("语言"); }, aliases: ["syntax", "syntaxes", "languages"] },
+  { id: "icons", get label() { return ui("图标"); }, aliases: ["icons", "icon-themes"] },
   {
     id: "translations",
-    label: "翻译",
+    get label() { return ui("翻译"); },
     aliases: ["language-packs", "translations", "interface-language", "localization", "i18n"],
   },
-  { id: "machines", label: "远程/VM", aliases: ["vm-recipes", "machines", "recipes"] },
-  { id: "games", label: "游戏", aliases: ["games"] },
-  { id: "integrations", label: "集成", aliases: ["integrations"] },
+  { id: "machines", get label() { return ui("远程/VM"); }, aliases: ["vm-recipes", "machines", "recipes"] },
+  { id: "games", get label() { return ui("游戏"); }, aliases: ["games"] },
+  { id: "integrations", get label() { return ui("集成"); }, aliases: ["integrations"] },
 ];
 
 const SOURCES: { id: PluginItem["source"]; label: string; icon: IconName }[] = [
-  { id: "official", label: "官方", icon: "shield-check" },
-  { id: "community", label: "社区", icon: "share-network" },
-  { id: "local", label: "本地", icon: "user" },
-  { id: "dev", label: "开发", icon: "code" },
+  { id: "official", get label() { return ui("官方"); }, icon: "shield-check" },
+  { id: "community", get label() { return ui("社区"); }, icon: "share-network" },
+  { id: "local", get label() { return ui("本地"); }, icon: "user" },
+  { id: "dev", get label() { return ui("开发"); }, icon: "code" },
 ];
 
-const SOURCE_LABELS = Object.fromEntries(SOURCES.map((s) => [s.id, s.label])) as Record<
-  PluginItem["source"],
-  string
->;
 
 const INITIAL_VISIBLE_AVAILABLE = 60;
 
 const EXECUTION_LABELS: Record<NonNullable<PluginItem["execution"]>, string> = {
-  data: "内容包",
-  declarative: "声明式",
-  "sandboxed-ui": "沙盒界面",
-  "trusted-worker": "完整权限",
+  get data() { return ui("内容包"); },
+  get declarative() { return ui("声明式"); },
+  get "sandboxed-ui"() { return ui("沙盒界面"); },
+  get "trusted-worker"() { return ui("完整权限"); },
 };
 
 function categoriesMatch(plugin: PluginItem, filter: CategoryFilter) {
@@ -82,20 +79,22 @@ function categoryLabel(category: string) {
 
 function formatInstalls(count?: number) {
   if (!count) return null;
-  if (count >= 10000) return `${(count / 10000).toFixed(1).replace(/\.0$/, "")} 万安装`;
-  if (count >= 1000) return `${(count / 1000).toFixed(1).replace(/\.0$/, "")}k 安装`;
-  return `${count} 安装`;
+  if (getLocale() === "en-US") return `${count.toLocaleString("en-US", { notation: "compact" })} installs`;
+  if (count >= 10000) return ui("{0} 万安装", (count / 10000).toFixed(1).replace(/\.0$/, ""));
+  if (count >= 1000) return ui("{0}k 安装", (count / 1000).toFixed(1).replace(/\.0$/, ""));
+  return ui("{0} 安装", count);
 }
 
 function formatUpdated(value?: string) {
   if (!value) return null;
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
+  if (getLocale() === "en-US") return `Updated ${date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
   const now = new Date();
   if (date.getFullYear() === now.getFullYear()) {
-    return `更新于 ${date.getMonth() + 1} 月 ${date.getDate()} 日`;
+    return ui("更新于 {0} 月 {1} 日", date.getMonth() + 1, date.getDate());
   }
-  return `更新于 ${date.getFullYear()} 年 ${date.getMonth() + 1} 月`;
+  return ui("更新于 {0} 年 {1} 月", date.getFullYear(), date.getMonth() + 1);
 }
 
 function pluginSearchText(plugin: PluginItem) {
@@ -104,7 +103,7 @@ function pluginSearchText(plugin: PluginItem) {
     plugin.publisher,
     plugin.pluginKey,
     plugin.description,
-    SOURCE_LABELS[plugin.source],
+    SOURCES.find(source => source.id === plugin.source)?.label,
     plugin.execution ? EXECUTION_LABELS[plugin.execution] : undefined,
     plugin.repository,
     ...(plugin.capabilities ?? []),
@@ -222,32 +221,32 @@ function PluginCard({
             </div>
             {installed ? (
               <span className="inline-flex items-center h-[24px] px-2 rounded-full bg-success/10 text-success text-[11px] font-medium shrink-0">
-                已安装
+                {ui("已安装")}
               </span>
             ) : (
               <button
                 type="button"
                 className="cds-btn cds-btn--xs cds-btn--secondary shrink-0"
-                onClick={() => onShowToast(`原型不执行真实安装：${plugin.name}`)}
+                onClick={() => onShowToast(ui("原型不执行真实安装：{0}", plugin.name))}
               >
-                安装
+                {ui("安装")}
               </button>
             )}
           </div>
 
           <p className="text-[12.5px] leading-relaxed text-ink-secondary line-clamp-2 mt-2 mb-2.5">
-            {plugin.description || "（目录未提供简介）"}
+            {plugin.description || ui("（目录未提供简介）")}
           </p>
 
           <div className="flex flex-wrap items-center gap-1.5">
             <MetaBadge tone={plugin.source === "official" ? "trust" : "neutral"}>
               {source && <Icon name={source.icon} size={11} />}
-              {SOURCE_LABELS[plugin.source]}
+              {source?.label}
             </MetaBadge>
             {plugin.execution && (
               <MetaBadge tone={plugin.execution === "trusted-worker" ? "warning" : "neutral"}>
                 {EXECUTION_LABELS[plugin.execution]}
-                {plugin.capabilities?.length ? ` · ${plugin.capabilities.length} 项权限` : ""}
+                {plugin.capabilities?.length ? ui(" · {0} 项权限", plugin.capabilities.length) : ""}
               </MetaBadge>
             )}
             {labels.map((label) => (
@@ -303,6 +302,7 @@ export function PluginsView({
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [source, setSource] = useState<SourceFilter>("all");
   const [query, setQuery] = useState("");
+  const locale = getLocale();
   const [visibleAvailableCount, setVisibleAvailableCount] = useState(INITIAL_VISIBLE_AVAILABLE);
 
   const baseFiltered = useMemo(() => {
@@ -312,7 +312,7 @@ export function PluginsView({
       if (source !== "all" && (source === "builtin" ? !plugin.bundled : plugin.source !== source)) return false;
       return !q || pluginSearchText(plugin).includes(q);
     });
-  }, [plugins, query, scope, source]);
+  }, [plugins, query, scope, source, locale]);
 
   const categoryCounts = useMemo(
     () =>
@@ -342,7 +342,7 @@ export function PluginsView({
       installed: matchesOtherFilters.filter((plugin) => plugin.installState === "installed").length,
       available: matchesOtherFilters.filter((plugin) => plugin.installState === "available").length,
     } satisfies Record<ScopeFilter, number>;
-  }, [plugins, query, source, category]);
+  }, [plugins, query, source, category, locale]);
 
   const installed = useMemo(
     () =>
@@ -390,20 +390,20 @@ export function PluginsView({
     <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-8 pt-2 pb-8">
       <div className="max-w-[1120px] mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
-          <h1 className="font-prose text-[26px] font-medium text-ink-primary mt-0 mb-1">平台扩展</h1>
+          <h1 className="font-prose text-[26px] font-medium text-ink-primary mt-0 mb-1">{ui("平台扩展")}</h1>
           <MenuTrigger
-            label="添加扩展"
+            label={ui("添加扩展")}
             placement="bottom-end"
             items={[
-              { id: "upload", label: "上传扩展（仅演示）", onSelect: () => onShowToast("原型不上传文件，未安装扩展") },
+              { id: "upload", label: ui("上传扩展（仅演示）"), onSelect: () => onShowToast(ui("原型不上传文件，未安装扩展")) },
               { type: "separator" },
-              { id: "create", label: "创建扩展（仅演示）", onSelect: () => onShowToast("原型不创建扩展，安装清单未更改") },
-              { id: "claude", label: "用 Manta 创建", onSelect: onCreateWithClaude },
+              { id: "create", label: ui("创建扩展（仅演示）"), onSelect: () => onShowToast(ui("原型不创建扩展，安装清单未更改")) },
+              { id: "claude", label: ui("用 Manta 创建"), onSelect: onCreateWithClaude },
               { type: "separator" },
               {
                 id: "marketplace",
-                label: "添加扩展市场",
-                onSelect: () => onShowToast("扩展市场管理不在此原型范围内"),
+                label: ui("添加扩展市场"),
+                onSelect: () => onShowToast(ui("扩展市场管理不在此原型范围内")),
               },
             ]}
             renderTrigger={({ toggle, triggerRef, ariaProps }) => (
@@ -411,11 +411,11 @@ export function PluginsView({
                 ref={triggerRef}
                 type="button"
                 className="cds-btn cds-btn--strong cds-btn--sm"
-                aria-label="添加扩展"
+                aria-label={ui("添加扩展")}
                 onClick={toggle}
                 {...ariaProps}
               >
-                <span>添加</span>
+                <span>{ui("添加")}</span>
                 <Icon name="caret-down" size={12} />
               </button>
             )}
@@ -434,8 +434,8 @@ export function PluginsView({
                 type="search"
                 className="cds-input w-full"
                 style={{ paddingLeft: 32 }}
-                placeholder="搜索名称、发布者、简介或类型"
-                aria-label="搜索扩展"
+                placeholder={ui("搜索名称、发布者、简介或类型")}
+                aria-label={ui("搜索扩展")}
                 value={query}
                 onChange={(event) => {
                   setQuery(event.target.value);
@@ -444,7 +444,7 @@ export function PluginsView({
               />
             </div>
             <span className="text-[12px] text-ink-muted whitespace-nowrap tabular-nums">
-              {filtered.length} / {plugins.length} 个结果
+              {filtered.length} / {plugins.length} {ui("个结果")}
             </span>
             {hasFilters && (
               <button
@@ -452,7 +452,7 @@ export function PluginsView({
                 className="cds-btn cds-btn--ghost cds-btn--xs"
                 onClick={resetFilters}
               >
-                清除筛选
+                {ui("清除筛选")}
               </button>
             )}
           </div>
@@ -460,18 +460,18 @@ export function PluginsView({
           <div className="space-y-2">
             <div className="flex items-center gap-3 min-h-[30px]">
               <span className="w-[52px] shrink-0 text-[11.5px] font-medium text-ink-muted">
-                来源
+                {ui("来源")}
               </span>
-              <div className="cds-segmented cds-segmented--wrap" role="group" aria-label="扩展来源">
+              <div className="cds-segmented cds-segmented--wrap" role="group" aria-label={ui("扩展来源")}>
                 <button
                   type="button"
                   aria-pressed={source === "all"}
                   className={`cds-segmented__btn ${source === "all" ? "active" : ""}`}
                   onClick={() => updateSource("all")}
                 >
-                  全部
+                  {ui("全部")}
                 </button>
-                {plugins.some(p => p.bundled) && <button type="button" aria-pressed={source === "builtin"} className={`cds-segmented__btn ${source === "builtin" ? "active" : ""}`} onClick={() => updateSource("builtin")}>内置</button>}
+                {plugins.some(p => p.bundled) && <button type="button" aria-pressed={source === "builtin"} className={`cds-segmented__btn ${source === "builtin" ? "active" : ""}`} onClick={() => updateSource("builtin")}>{ui("内置")}</button>}
                 {SOURCES.filter(s => plugins.some(p => p.source === s.id)).map((option) => (
                   <button
                     key={option.id}
@@ -488,10 +488,10 @@ export function PluginsView({
 
             <div className="flex items-center gap-3 min-h-[30px]">
               <span className="w-[52px] shrink-0 text-[11.5px] font-medium text-ink-muted">
-                类型
+                {ui("类型")}
               </span>
               <div className="min-w-0 flex-1">
-                <div className="cds-segmented cds-segmented--wrap" role="group" aria-label="扩展类型">
+                <div className="cds-segmented cds-segmented--wrap" role="group" aria-label={ui("扩展类型")}>
                   {CATEGORY_GROUPS.filter(g => g.id === "all" || plugins.some(p => categoriesMatch(p, g.id))).map((group) => (
                     <button
                       key={group.id}
@@ -510,9 +510,9 @@ export function PluginsView({
 
             <div className="flex items-center gap-3 min-h-[30px]">
               <span className="w-[52px] shrink-0 text-[11.5px] font-medium text-ink-muted">
-                状态
+                {ui("状态")}
               </span>
-              <div className="cds-segmented cds-segmented--wrap" role="group" aria-label="安装状态">
+              <div className="cds-segmented cds-segmented--wrap" role="group" aria-label={ui("安装状态")}>
                 {SCOPES.map((option) => (
                   <button
                     key={option.id}
@@ -533,35 +533,35 @@ export function PluginsView({
         {filtered.length === 0 ? (
           <div className="cds-empty-state max-w-[430px] mx-auto py-16">
             <Icon name="plug" size={22} />
-            <div className="cds-empty-state__title">没有符合当前筛选的扩展</div>
+            <div className="cds-empty-state__title">{ui("没有符合当前筛选的扩展")}</div>
             <div className="cds-empty-state__hint mb-3">
-              可以单独使用搜索，也可以组合状态、类型和来源。可以清除筛选，回到完整目录。
+              {ui("可以单独使用搜索，也可以组合状态、类型和来源。可以清除筛选，回到完整目录。")}
             </div>
             <button
               type="button"
               className="cds-btn cds-btn--secondary cds-btn--sm"
               onClick={resetFilters}
             >
-              清除筛选
+              {ui("清除筛选")}
             </button>
           </div>
         ) : (
           <>
             {scope !== "available" && (
               <PluginSection
-                title="本机已安装"
-                detail={`${installed.length} 个`}
+                title={ui("本机已安装")}
+                detail={ui("{0} 个", installed.length)}
                 plugins={installed}
-                emptyLabel="没有符合当前类型、来源或搜索条件的已安装扩展。"
+                emptyLabel={ui("没有符合当前类型、来源或搜索条件的已安装扩展。")}
                 onShowToast={onShowToast}
               />
             )}
             {scope !== "installed" && (
               <PluginSection
-                title="可安装目录"
-                detail={`${available.length} 个 · 按安装量排序`}
+                title={ui("可安装目录")}
+                detail={ui("{0} 个 · 按安装量排序", available.length)}
                 plugins={shownAvailable}
-                emptyLabel="没有符合当前类型、来源或搜索条件的目录扩展。"
+                emptyLabel={ui("没有符合当前类型、来源或搜索条件的目录扩展。")}
                 onShowToast={onShowToast}
               />
             )}
@@ -572,7 +572,7 @@ export function PluginsView({
                   className="cds-btn cds-btn--secondary cds-btn--sm"
                   onClick={() => setVisibleAvailableCount((count) => count + INITIAL_VISIBLE_AVAILABLE)}
                 >
-                  再显示 {Math.min(INITIAL_VISIBLE_AVAILABLE, hiddenAvailableCount)} 个 · 剩余 {hiddenAvailableCount} 个
+                  {ui("再显示")} {Math.min(INITIAL_VISIBLE_AVAILABLE, hiddenAvailableCount)} {ui("个 · 剩余")} {hiddenAvailableCount} {ui("个")}
                 </button>
               </div>
             )}

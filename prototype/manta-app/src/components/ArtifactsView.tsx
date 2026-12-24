@@ -1,3 +1,4 @@
+import { ui } from "../i18n/locale";
 import { useMemo, useState } from "react";
 import type { ArtifactRecord } from "../types";
 import { Icon } from "./Icons";
@@ -28,7 +29,7 @@ export function ArtifactsView({ artifacts, onCreateArtifact }: ArtifactsViewProp
         {/* Header matching local Claude 19.39161.4 Artifacts page */}
         <div className="flex items-center justify-between gap-4 mb-8">
           <h1 className="font-prose text-[26px] font-medium text-ink-primary m-0">
-            产物
+            {ui("产物")}
           </h1>
 
           <div className="flex items-center gap-2">
@@ -37,7 +38,7 @@ export function ArtifactsView({ artifacts, onCreateArtifact }: ArtifactsViewProp
                 type="text"
                 className="cds-input"
                 style={{ width: 200, height: 32 }}
-                placeholder="搜索产物…"
+                placeholder={ui("搜索产物…")}
                 value={query}
                 autoFocus
                 onChange={(e) => setQuery(e.target.value)}
@@ -72,7 +73,7 @@ export function ArtifactsView({ artifacts, onCreateArtifact }: ArtifactsViewProp
               className="cds-btn cds-btn--strong cds-btn--sm"
               onClick={() => onCreateArtifact("Untitled artifact")}
             >
-              <span>新建产物</span>
+              <span>{ui("新建产物")}</span>
             </button>
           </div>
         </div>
@@ -81,15 +82,15 @@ export function ArtifactsView({ artifacts, onCreateArtifact }: ArtifactsViewProp
           <div className="flex flex-col items-center justify-center py-20 text-center">
             <Icon name="folder" size={56} className="text-ink-primary mb-4" />
             <p className="text-[14.5px] font-medium text-ink-primary mt-0 mb-3">
-              还没有产物
+              {ui("还没有产物")}
             </p>
             <button
               type="button"
               className="cds-btn cds-btn--secondary cds-btn--sm"
-              onClick={() => onCreateArtifact("从会话发布你的第一个产物")}
+              onClick={() => onCreateArtifact(ui("从会话发布你的第一个产物"))}
             >
               <Icon name="shapes" size={14} />
-              <span>从会话发布你的第一个产物</span>
+              <span>{ui("从会话发布你的第一个产物")}</span>
             </button>
           </div>
         ) : (

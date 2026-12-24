@@ -1,3 +1,4 @@
+import { ui } from "../i18n/locale";
 import { useState } from "react";
 import { DEFAULT_USER } from "../data/mockData";
 import { Icon } from "./Icons";
@@ -513,129 +514,129 @@ export function MantaGeneralPanel({ onShowToast }: { onShowToast: (msg: string) 
     cliExternal: true,
   });
   const flip = (k: string) => setToggles((prev) => ({ ...prev, [k]: !prev[k] }));
-  const nav = (what: string) => () => onShowToast(`${what} — 原型中未复现`);
+  const nav = (what: string) => () => onShowToast(ui("{0} — 原型中未复现", what));
 
   return (
     <div>
-      <h3 className="text-[14px] font-semibold text-ink-primary mt-0 mb-1">通用</h3>
+      <h3 className="text-[14px] font-semibold text-ink-primary mt-0 mb-1">{ui("通用")}</h3>
 
-      <h4 className="text-[13px] font-semibold text-ink-primary mt-5 mb-1">工作区</h4>
+      <h4 className="text-[13px] font-semibold text-ink-primary mt-5 mb-1">{ui("工作区")}</h4>
       <SettingRow
-        title="工作区文件夹"
-        description="~/orca/workspaces · 按项目分文件夹"
+        title={ui("工作区文件夹")}
+        description={ui("~/orca/workspaces · 按项目分文件夹")}
         control={
-          <button type="button" className="cds-btn cds-btn--secondary cds-btn--xs" onClick={nav("更改工作区文件夹")}>
-            更改
+          <button type="button" className="cds-btn cds-btn--secondary cds-btn--xs" onClick={nav(ui("更改工作区文件夹"))}>
+            {ui("更改")}
           </button>
         }
       />
       <SettingRow
-        title="来自其他工具的工作树"
-        description="Claude Code、GSD 及其他位置"
+        title={ui("来自其他工具的工作树")}
+        description={ui("Claude Code、GSD 及其他位置")}
         control={
-          <span className="text-[12.5px] text-ink-secondary">全部隐藏</span>
+          <span className="text-[12.5px] text-ink-secondary">{ui("全部隐藏")}</span>
         }
       />
-      <SettingRow title="打开方式" description="工作区“打开方式”菜单中的应用" control={
+      <SettingRow title={ui("打开方式")} description={ui("工作区“打开方式”菜单中的应用")} control={
         <span className="text-[12.5px] text-ink-secondary">VS Code, Cursor</span>
       } />
       <SettingRow
-        title="新工作树的默认主机"
-        description="项目在对应主机上可用时，新工作树的默认主机。"
+        title={ui("新工作树的默认主机")}
+        description={ui("项目在对应主机上可用时，新工作树的默认主机。")}
         control={
-          <SelectControl ariaLabel="新工作树的默认主机" value="自动" options={["自动", "此电脑"] as const} onChange={() => {}} />
+          <SelectControl ariaLabel={ui("新工作树的默认主机")} value={ui("自动")} options={[ui("自动"), ui("此电脑")] as const} onChange={() => {}} />
         }
       />
 
-      <h4 className="text-[13px] font-semibold text-ink-primary mt-5 mb-1">标签页</h4>
+      <h4 className="text-[13px] font-semibold text-ink-primary mt-5 mb-1">{ui("标签页")}</h4>
       <SettingRow
-        title="标签页顺序"
-        description="按最近使用顺序或位置切换标签页。"
+        title={ui("标签页顺序")}
+        description={ui("按最近使用顺序或位置切换标签页。")}
         control={
-          <SelectControl ariaLabel="标签页顺序" value="最近使用" options={["最近使用", "位置"] as const} onChange={() => {}} />
+          <SelectControl ariaLabel={ui("标签页顺序")} value={ui("最近使用")} options={[ui("最近使用"), ui("位置")] as const} onChange={() => {}} />
         }
       />
       <SettingRow
-        title="预览标签页"
-        description="单击时复用预览标签页，直到你编辑或固定它。"
-        control={<ToggleSwitch checked={toggles.previewTab} onChange={() => flip("previewTab")} label="预览标签页" />}
+        title={ui("预览标签页")}
+        description={ui("单击时复用预览标签页，直到你编辑或固定它。")}
+        control={<ToggleSwitch checked={toggles.previewTab} onChange={() => flip("previewTab")} label={ui("预览标签页")} />}
       />
 
-      <h4 className="text-[13px] font-semibold text-ink-primary mt-5 mb-1">编辑</h4>
+      <h4 className="text-[13px] font-semibold text-ink-primary mt-5 mb-1">{ui("编辑")}</h4>
       <SettingRow
-        title="自动保存"
-        description="停止编辑片刻后自动保存"
-        control={<ToggleSwitch checked={toggles.autosave} onChange={() => flip("autosave")} label="自动保存" />}
+        title={ui("自动保存")}
+        description={ui("停止编辑片刻后自动保存")}
+        control={<ToggleSwitch checked={toggles.autosave} onChange={() => flip("autosave")} label={ui("自动保存")} />}
       />
 
-      <h4 className="text-[13px] font-semibold text-ink-primary mt-5 mb-1">操作确认</h4>
-      <SettingRow title="关闭固定的标签页" control={
-        <ToggleSwitch checked={toggles.confirmPinned} onChange={() => flip("confirmPinned")} label="关闭固定的标签页" />
+      <h4 className="text-[13px] font-semibold text-ink-primary mt-5 mb-1">{ui("操作确认")}</h4>
+      <SettingRow title={ui("关闭固定的标签页")} control={
+        <ToggleSwitch checked={toggles.confirmPinned} onChange={() => flip("confirmPinned")} label={ui("关闭固定的标签页")} />
       } />
-      <SettingRow title="关闭运行中的聊天或终端" description="停止仍在运行的智能体或命令前先询问" control={
-        <ToggleSwitch checked={toggles.confirmRunning} onChange={() => flip("confirmRunning")} label="关闭运行中的聊天或终端" />
+      <SettingRow title={ui("关闭运行中的聊天或终端")} description={ui("停止仍在运行的智能体或命令前先询问")} control={
+        <ToggleSwitch checked={toggles.confirmRunning} onChange={() => flip("confirmRunning")} label={ui("关闭运行中的聊天或终端")} />
       } />
-      <SettingRow title="删除工作区" control={
-        <ToggleSwitch checked={toggles.confirmDeleteWorktree} onChange={() => flip("confirmDeleteWorktree")} label="删除工作区" />
+      <SettingRow title={ui("删除工作区")} control={
+        <ToggleSwitch checked={toggles.confirmDeleteWorktree} onChange={() => flip("confirmDeleteWorktree")} label={ui("删除工作区")} />
       } />
-      <SettingRow title="删除自动化" description="其运行历史记录也会一并删除" control={
-        <ToggleSwitch checked={toggles.confirmDeleteAutomation} onChange={() => flip("confirmDeleteAutomation")} label="删除自动化" />
+      <SettingRow title={ui("删除自动化")} description={ui("其运行历史记录也会一并删除")} control={
+        <ToggleSwitch checked={toggles.confirmDeleteAutomation} onChange={() => flip("confirmDeleteAutomation")} label={ui("删除自动化")} />
       } />
-      <SettingRow title="删除聊天" control={
-        <ToggleSwitch checked={toggles.confirmDeleteChat} onChange={() => flip("confirmDeleteChat")} label="删除聊天" />
+      <SettingRow title={ui("删除聊天")} control={
+        <ToggleSwitch checked={toggles.confirmDeleteChat} onChange={() => flip("confirmDeleteChat")} label={ui("删除聊天")} />
       } />
-      <SettingRow title="删除产物" description="持有其公开链接的人将无法再访问" control={
-        <ToggleSwitch checked={toggles.confirmDeleteArtifact} onChange={() => flip("confirmDeleteArtifact")} label="删除产物" />
+      <SettingRow title={ui("删除产物")} description={ui("持有其公开链接的人将无法再访问")} control={
+        <ToggleSwitch checked={toggles.confirmDeleteArtifact} onChange={() => flip("confirmDeleteArtifact")} label={ui("删除产物")} />
       } />
-      <SettingRow title="强制推送分支" control={
-        <ToggleSwitch checked={toggles.confirmForcePush} onChange={() => flip("confirmForcePush")} label="强制推送分支" />
+      <SettingRow title={ui("强制推送分支")} control={
+        <ToggleSwitch checked={toggles.confirmForcePush} onChange={() => flip("confirmForcePush")} label={ui("强制推送分支")} />
       } />
 
-      <h4 className="text-[13px] font-semibold text-ink-primary mt-5 mb-1">命令行</h4>
+      <h4 className="text-[13px] font-semibold text-ink-primary mt-5 mb-1">{ui("命令行")}</h4>
       <SettingRow
-        title="在其他终端中使用 orca"
-        description="Manta 自带的终端已内置该命令"
+        title={ui("在其他终端中使用 orca")}
+        description={ui("Manta 自带的终端已内置该命令")}
         control={
           <div className="flex items-center gap-2">
-            <button type="button" className="cds-btn cds-btn--secondary cds-btn--xs" onClick={nav("刷新 CLI 状态")}>
-              刷新 CLI 状态
+            <button type="button" className="cds-btn cds-btn--secondary cds-btn--xs" onClick={nav(ui("刷新 CLI 状态"))}>
+              {ui("刷新 CLI 状态")}
             </button>
-            <ToggleSwitch checked={toggles.cliExternal} onChange={() => flip("cliExternal")} label="在其他终端中使用 orca" />
+            <ToggleSwitch checked={toggles.cliExternal} onChange={() => flip("cliExternal")} label={ui("在其他终端中使用 orca")} />
           </div>
         }
       />
       <SettingRow
-        title="供智能体使用的 Manta 技能"
-        description="使智能体能够使用 Manta 工作区、终端和进度命令 · 已安装"
+        title={ui("供智能体使用的 Manta 技能")}
+        description={ui("使智能体能够使用 Manta 工作区、终端和进度命令 · 已安装")}
         control={
-          <button type="button" className="cds-btn cds-btn--secondary cds-btn--xs" onClick={nav("技能详情")}>
-            详情
+          <button type="button" className="cds-btn cds-btn--secondary cds-btn--xs" onClick={nav(ui("技能详情"))}>
+            {ui("详情")}
           </button>
         }
       />
 
-      <h4 className="text-[13px] font-semibold text-ink-primary mt-5 mb-1">Manta 更新</h4>
+      <h4 className="text-[13px] font-semibold text-ink-primary mt-5 mb-1">{ui("Manta 更新")}</h4>
       <SettingRow
         title="Manta 0.2.7"
-        description="已是最新"
+        description={ui("已是最新")}
         control={
-          <button type="button" className="cds-btn cds-btn--secondary cds-btn--xs" onClick={() => onShowToast("Manta 0.2.7 已是最新")}>
-            检查
+          <button type="button" className="cds-btn cds-btn--secondary cds-btn--xs" onClick={() => onShowToast(ui("Manta 0.2.7 已是最新"))}>
+            {ui("检查")}
           </button>
         }
       />
       <SettingRow
-        title="更新方式"
-        description="下载符合条件的更新，并自动重启以完成安装。"
+        title={ui("更新方式")}
+        description={ui("下载符合条件的更新，并自动重启以完成安装。")}
         control={
-          <SelectControl ariaLabel="更新方式" value="检查" options={["关闭", "检查", "安装"] as const} onChange={() => {}} />
+          <SelectControl ariaLabel={ui("更新方式")} value={ui("检查")} options={[ui("关闭"), ui("检查"), ui("安装")] as const} onChange={() => {}} />
         }
       />
       <SettingRow
-        title="更新延迟"
-        description="提供新版本前等待的天数。"
+        title={ui("更新延迟")}
+        description={ui("提供新版本前等待的天数。")}
         control={
-          <SelectControl ariaLabel="更新延迟" value="无" options={["无", "1 天", "3 天", "7 天"] as const} onChange={() => {}} />
+          <SelectControl ariaLabel={ui("更新延迟")} value={ui("无")} options={[ui("无"), ui("1 天"), ui("3 天"), ui("7 天")] as const} onChange={() => {}} />
         }
       />
     </div>
@@ -646,28 +647,28 @@ export function MantaGeneralPanel({ onShowToast }: { onShowToast: (msg: string) 
 export function MantaUsageAccountPanel({ onShowToast }: { onShowToast: (msg: string) => void }) {
   return (
     <div>
-      <h3 className="text-[14px] font-semibold text-ink-primary mt-0 mb-1">Manta 账户</h3>
+      <h3 className="text-[14px] font-semibold text-ink-primary mt-0 mb-1">{ui("Manta 账户")}</h3>
       <p className="text-[12.5px] text-ink-secondary mt-0 mb-3">
-        登录以使用产物、Manta Relay 和其他云功能。
+        {ui("登录以使用产物、Manta Relay 和其他云功能。")}
       </p>
       <div className="mb-4">
-        <button type="button" className="cds-btn cds-btn--primary cds-btn--sm" onClick={() => onShowToast("原型中不支持登录")}>
-          登录 Manta
+        <button type="button" className="cds-btn cds-btn--primary cds-btn--sm" onClick={() => onShowToast(ui("原型中不支持登录"))}>
+          {ui("登录 Manta")}
         </button>
       </div>
       <div className="flex flex-col gap-1.5 mb-6 text-[12.5px] text-ink-secondary">
-        <div><span className="text-ink-primary font-medium">产物分享</span> — 发布 HTML 和 Markdown 文件，然后在 Manta 中管理所有分享链接</div>
-        <div><span className="text-ink-primary font-medium">Manta Relay</span> — 通过蜂窝网络或任意 Wi-Fi 将 Manta Mobile 连接到此桌面</div>
-        <div><span className="text-ink-primary font-medium">技能分享</span> — 通过不公开列出的链接共享技能，并在其他设备上安装。</div>
+        <div><span className="text-ink-primary font-medium">{ui("产物分享")}</span> {ui("— 发布 HTML 和 Markdown 文件，然后在 Manta 中管理所有分享链接")}</div>
+        <div><span className="text-ink-primary font-medium">Manta Relay</span> {ui("— 通过蜂窝网络或任意 Wi-Fi 将 Manta Mobile 连接到此桌面")}</div>
+        <div><span className="text-ink-primary font-medium">{ui("技能分享")}</span> {ui("— 通过不公开列出的链接共享技能，并在其他设备上安装。")}</div>
       </div>
 
-      <h3 className="text-[14px] font-semibold text-ink-primary mt-5 mb-1">统计和使用情况</h3>
-      <p className="text-[12.5px] text-ink-muted mt-0 mb-3">自 2026年12月8日 起跟踪</p>
+      <h3 className="text-[14px] font-semibold text-ink-primary mt-5 mb-1">{ui("统计和使用情况")}</h3>
+      <p className="text-[12.5px] text-ink-muted mt-0 mb-3">{ui("自 2026年12月8日 起跟踪")}</p>
       <div className="flex gap-3 mb-6">
         {[
-          { value: "648", label: "已启动智能体" },
-          { value: "2d 3h", label: "智能体工作时间" },
-          { value: "16", label: "已创建 PR" },
+          { value: "648", label: ui("已启动智能体") },
+          { value: "2d 3h", label: ui("智能体工作时间") },
+          { value: "16", label: ui("已创建 PR") },
         ].map((stat) => (
           <div key={stat.label} className="cds-mcp-card" style={{ minWidth: 110, padding: "12px 14px" }}>
             <span className="text-[20px] font-semibold text-ink-primary">{stat.value}</span>
@@ -676,14 +677,14 @@ export function MantaUsageAccountPanel({ onShowToast }: { onShowToast: (msg: str
         ))}
       </div>
 
-      <h3 className="text-[14px] font-semibold text-ink-primary mt-5 mb-1">使用情况分析</h3>
-      <p className="text-[12.5px] text-ink-muted mt-0 mb-3">提供商：概览 · 更新于 2026/12/23 21:03</p>
+      <h3 className="text-[14px] font-semibold text-ink-primary mt-5 mb-1">{ui("使用情况分析")}</h3>
+      <p className="text-[12.5px] text-ink-muted mt-0 mb-3">{ui("提供商：概览 · 更新于 2026/12/23 21:03")}</p>
       <div className="flex gap-3 flex-wrap">
         {[
-          { value: "201.6M", label: "Token 总数" },
-          { value: "$58.11", label: "预计成本" },
-          { value: "6", label: "活跃天数" },
-          { value: "99%", label: "缓存共享" },
+          { value: "201.6M", label: ui("Token 总数") },
+          { value: "$58.11", label: ui("预计成本") },
+          { value: "6", label: ui("活跃天数") },
+          { value: "99%", label: ui("缓存共享") },
         ].map((stat) => (
           <div key={stat.label} className="cds-mcp-card" style={{ minWidth: 100, padding: "12px 14px" }}>
             <span className="text-[20px] font-semibold text-ink-primary">{stat.value}</span>
@@ -692,7 +693,7 @@ export function MantaUsageAccountPanel({ onShowToast }: { onShowToast: (msg: str
         ))}
       </div>
       <p className="text-[12px] text-ink-muted mt-4">
-        每日强度热图与分提供商明细在原型中未复现。
+        {ui("每日强度热图与分提供商明细在原型中未复现。")}
       </p>
     </div>
   );
@@ -703,7 +704,7 @@ export function MantaPlaceholderPanel({ title }: { title: string }) {
   return (
     <div>
       <h3 className="text-[14px] font-semibold text-ink-primary mt-0 mb-1">{title}</h3>
-      <p className="text-[12.5px] text-ink-muted">此设置页在原型中暂未复现。</p>
+      <p className="text-[12.5px] text-ink-muted">{ui("此设置页在原型中暂未复现。")}</p>
     </div>
   );
 }

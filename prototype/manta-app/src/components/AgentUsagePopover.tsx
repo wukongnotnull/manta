@@ -1,3 +1,4 @@
+import { ui } from "../i18n/locale";
 import { useState } from "react";
 import { AGENT_USAGE_SNAPSHOT } from "../data/usageSnapshot";
 import { Icon } from "./Icons";
@@ -25,25 +26,25 @@ export function AgentUsagePopover({ onClose, onNotice, onOpenUsageSettings }: Ag
   return (
     <>
       <div className="cds-usage-backdrop" onClick={onClose} />
-      <div className="cds-usage-panel" role="dialog" aria-label="Agent 用量">
+      <div className="cds-usage-panel" role="dialog" aria-label={ui("Agent 用量")}>
         <div className="cds-usage-header">
-          <span className="text-[13px] font-medium text-ink-primary">Agent 用量</span>
+          <span className="text-[13px] font-medium text-ink-primary">{ui("Agent 用量")}</span>
           <div className="flex items-center gap-0.5">
             <button
               type="button"
               className="cds-btn cds-btn--ghost cds-btn--sm cds-usage-mode-btn"
-              aria-label="切换剩余或已用视图"
-              title="切换剩余或已用视图"
+              aria-label={ui("切换剩余或已用视图")}
+              title={ui("切换剩余或已用视图")}
               onClick={() => setMode((m) => (m === "剩余" ? "已用" : "剩余"))}
             >
-              {mode}
+              {ui(mode)}
               <Icon name="arrows-down-up" size={11} />
             </button>
             <button
               type="button"
               className={`cds-btn cds-btn--ghost cds-btn--sm cds-btn--icon${compact ? " cds-usage-compact-on" : ""}`}
-              aria-label={compact ? "切换为详细视图" : "切换为紧凑视图"}
-              title={compact ? "切换为详细视图" : "切换为紧凑视图"}
+              aria-label={compact ? ui("切换为详细视图") : ui("切换为紧凑视图")}
+              title={compact ? ui("切换为详细视图") : ui("切换为紧凑视图")}
               aria-pressed={compact}
               onClick={() => setCompact((v) => !v)}
             >
@@ -52,8 +53,8 @@ export function AgentUsagePopover({ onClose, onNotice, onOpenUsageSettings }: Ag
             <button
               type="button"
               className="cds-btn cds-btn--ghost cds-btn--sm cds-btn--icon"
-              aria-label="刷新速率限制"
-              title="刷新速率限制"
+              aria-label={ui("刷新速率限制")}
+              title={ui("刷新速率限制")}
               disabled
             >
               <Icon name="arrow-clockwise" size={13} />
@@ -92,7 +93,7 @@ export function AgentUsagePopover({ onClose, onNotice, onOpenUsageSettings }: Ag
                         className="text-[12px] text-ink-secondary underline"
                         onClick={(e) => {
                           e.stopPropagation();
-                          onNotice?.("原型中不支持登录");
+                          onNotice?.(ui("原型中不支持登录"));
                         }}
                       >
                         {row.statusAction}
@@ -101,7 +102,7 @@ export function AgentUsagePopover({ onClose, onNotice, onOpenUsageSettings }: Ag
                     <span
                       className="cds-usage-row-refresh"
                       role="button"
-                      aria-label={`刷新 ${row.name}`}
+                      aria-label={ui("刷新 {0}", row.name)}
                       aria-disabled="true"
                       onClick={(e) => e.stopPropagation()}
                     >
@@ -144,14 +145,14 @@ export function AgentUsagePopover({ onClose, onNotice, onOpenUsageSettings }: Ag
             className="cds-btn cds-btn--ghost cds-btn--sm"
             onClick={() => { onClose(); onOpenUsageSettings?.(); }}
           >
-            管理账号
+            {ui("管理账号")}
           </button>
           <button
             type="button"
             className="cds-btn cds-btn--ghost cds-btn--sm"
             onClick={() => { onClose(); onOpenUsageSettings?.(); }}
           >
-            查看详细统计
+            {ui("查看详细统计")}
           </button>
         </div>
       </div>

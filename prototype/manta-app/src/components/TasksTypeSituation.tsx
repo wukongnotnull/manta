@@ -1,3 +1,4 @@
+import { ui } from "../i18n/locale";
 import { useLayoutEffect, useRef, useMemo, useState } from "react";
 import type { TaskRepoGroup, TaskPullRequest, TaskIssue } from "../types";
 import { Icon } from "./Icons";
@@ -356,7 +357,7 @@ export function TypeSituation({
               <span className="text-ink-primary font-medium">{c.value}</span>
               <button
                 type="button"
-                aria-label={`移除 ${c.qual}:${c.value}`}
+                aria-label={ui("移除 {0}:{1}", c.qual, c.value)}
                 onClick={c.clear}
                 className="bg-transparent border-0 cursor-pointer text-ink-muted hover:text-ink-primary p-[1px] leading-none flex items-center"
               >
@@ -369,8 +370,8 @@ export function TypeSituation({
             type="text"
             className="flex-1 min-w-[110px] bg-transparent border-0 outline-none text-[12.5px] text-ink-primary placeholder:text-ink-muted py-[2px] px-0.5"
             style={{ fontFamily: "inherit" }}
-            placeholder="搜索标题或编号"
-            aria-label="搜索"
+            placeholder={ui("搜索标题或编号")}
+            aria-label={ui("搜索")}
             value={text}
             onBlur={onSearchSubmit}
             onChange={(e) => onSearchInput(e.target.value)}
@@ -381,8 +382,8 @@ export function TypeSituation({
           {dirty && (
             <button
               type="button"
-              aria-label="清除全部过滤"
-              title="清除全部过滤"
+              aria-label={ui("清除全部过滤")}
+              title={ui("清除全部过滤")}
               onClick={clearAll}
               className="bg-transparent border-0 cursor-pointer text-ink-muted hover:text-ink-primary p-0.5 leading-none flex items-center rounded-full"
             >
@@ -392,34 +393,34 @@ export function TypeSituation({
         </div>
 
         <span role="status" className="text-[12px] text-ink-muted tabular-nums">
-          {rows.length !== loaded && `匹配 ${rows.length} 条 · `}本机已载入 {loaded} 条 · 仓库共 {repoTotal.toLocaleString("zh-CN")} 条
+          {rows.length !== loaded && ui("匹配 {0} 条 · ", rows.length)}{ui("本机已载入")} {loaded} {ui("条 · 仓库共")} {repoTotal.toLocaleString("zh-CN")} {ui("条")}
         </span>
         </div>
 
         <div className="space-y-2">
           <div className="flex items-start gap-3">
-            <span className={labelClass}>参与关系</span>
-            <div className="cds-segmented cds-segmented--wrap" role="group" aria-label="参与关系">
-              {situations.map(s => choice(s.key, s.key === "all" ? "全部" : s.label, situation === s.key, () => setSituation(s.key)))}
+            <span className={labelClass}>{ui("参与关系")}</span>
+            <div className="cds-segmented cds-segmented--wrap" role="group" aria-label={ui("参与关系")}>
+              {situations.map(s => choice(s.key, s.key === "all" ? ui("全部") : s.label, situation === s.key, () => setSituation(s.key)))}
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <span className={labelClass}>你的仓库</span>
-            <div className="cds-segmented cds-segmented--wrap" role="group" aria-label="你的仓库">
-              {choice("all", "全部", repoSel === null, () => setRepoSel(null), railRepos.own.reduce((n,r) => n + r.count, 0))}
+            <span className={labelClass}>{ui("你的仓库")}</span>
+            <div className="cds-segmented cds-segmented--wrap" role="group" aria-label={ui("你的仓库")}>
+              {choice("all", ui("全部"), repoSel === null, () => setRepoSel(null), railRepos.own.reduce((n,r) => n + r.count, 0))}
               {railRepos.own.map(r => choice(r.data.repoFull, r.repoName, repoSel === r.data.repoFull, () => setRepoSel(r.data.repoFull), r.count))}
             </div>
           </div>
           {railRepos.ups.length > 0 && <div className="flex items-start gap-3">
-            <span className={labelClass}>上游仓库</span>
-            <div className="cds-segmented cds-segmented--wrap" role="group" aria-label="上游仓库">
+            <span className={labelClass}>{ui("上游仓库")}</span>
+            <div className="cds-segmented cds-segmented--wrap" role="group" aria-label={ui("上游仓库")}>
               {railRepos.ups.map(r => choice(r.data.repoFull, r.data.repoFull, repoSel === r.data.repoFull, () => setRepoSel(r.data.repoFull), r.count))}
             </div>
           </div>}
         </div>
         <div className="flex flex-wrap items-center gap-3 mt-2 mb-3">
-          <span className="w-[52px] shrink-0 text-[11.5px] font-medium text-ink-muted">状态</span>
-          <div className="cds-segmented cds-segmented--wrap" role="radiogroup" aria-label="状态" onKeyDown={e => {
+          <span className="w-[52px] shrink-0 text-[11.5px] font-medium text-ink-muted">{ui("状态")}</span>
+          <div className="cds-segmented cds-segmented--wrap" role="radiogroup" aria-label={ui("状态")} onKeyDown={e => {
             if (!["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown"].includes(e.key)) return;
             const buttons = e.currentTarget.querySelectorAll("button");
             const next = e.target === buttons[0] ? 1 : 0;
@@ -486,8 +487,8 @@ export function TypeSituation({
         {rows.length === 0 ? (
           <div className="cds-empty-state py-14">
             <Icon name={kind === "pr" ? "git-pull-request" : "circle-dot"} size={20} className="text-ink-muted" />
-            <div className="cds-empty-state__title">没有匹配的{typeLabel === "Pull requests" ? " Pull Request" : " Issue"}</div>
-            <div className="cds-empty-state__hint">试试调整搜索或过滤条件</div>
+            <div className="cds-empty-state__title">{ui("没有匹配的")}{typeLabel === "Pull requests" ? " Pull Request" : " Issue"}</div>
+            <div className="cds-empty-state__hint">{ui("试试调整搜索或过滤条件")}</div>
           </div>
         ) : (
           <div className="flex flex-col">
@@ -506,7 +507,7 @@ export function TypeSituation({
                 className="w-full px-3 py-1.5 flex items-center gap-1.5 text-[12px] text-ink-secondary hover:bg-[var(--cds-fill-ghost-hover)] transition-colors bg-transparent border-0 cursor-pointer text-left rounded-lg"
                 onClick={() => setExpanded(true)}
               >
-                展开其余 {hidden} 条
+                {ui("展开其余")} {hidden} {ui("条")}
                 <Icon name="caret-down" size={11} />
               </button>
             ) : singleRepo ? (
@@ -516,7 +517,7 @@ export function TypeSituation({
                 rel="noreferrer"
                 className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] text-ink-secondary hover:bg-[var(--cds-fill-ghost-hover)] transition-colors rounded-lg no-underline"
               >
-                在 GitHub 上查看全部 {repoTotal.toLocaleString("zh-CN")} 个
+                {ui("在 GitHub 上查看全部")} {repoTotal.toLocaleString("zh-CN")} {ui("个")}
                 <Icon name="arrow-up-right" size={11} />
               </a>
             ) : null}
@@ -587,13 +588,13 @@ function TypeRowView({
   return (
     <RowShell dense open={onOpen} start={onStart}>
       {closed && (
-        <span className="shrink-0 text-ink-muted" title={row.state === "MERGED" ? "已合并" : "已关闭"}>
+        <span className="shrink-0 text-ink-muted" title={row.state === "MERGED" ? ui("已合并") : ui("已关闭")}>
           <Icon name={row.state === "MERGED" ? "git-merge" : "check"} size={11} />
         </span>
       )}
       <span className="text-[12px] text-ink-muted font-mono shrink-0">#{row.number}</span>
       <span className={`truncate flex-1 min-w-0 text-[13px] ${closed ? "text-ink-secondary" : "text-ink-primary"}`}>
-        {row.draft && <span className="text-ink-muted">[草稿] </span>}
+        {row.draft && <span className="text-ink-muted">{ui("[草稿]")} </span>}
         {row.title}
       </span>
       {showRepo && (
@@ -726,7 +727,7 @@ function SortMenu({
       <div
         className="cds-popover-menu align-right drop-down"
         role="menu"
-        aria-label="排序"
+        aria-label={ui("排序")}
         hidden={!open}
         onKeyDown={(e) => {
           if (e.key === "Tab") {

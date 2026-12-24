@@ -1,0 +1,32 @@
+{
+  "zh-Hans": {
+    "Help": "帮助",
+    "Language": "语言",
+    "Keyboard shortcuts": "键盘快捷键",
+    "View changelog": "变更日志",
+    "Close": "关闭",
+    "Choose your language": "选择你的语言",
+    "Search languages": "搜索语言",
+    "No matches": "没有匹配项",
+    "Feedback": "发送反馈",
+    "Onboarding": "入门引导",
+    "Docs": "文档",
+    "Updates": "检查更新",
+    "Restart": "重启 Manta"
+  },
+  "en-US": {
+    "Help": "Help",
+    "Language": "Language",
+    "Keyboard shortcuts": "Keyboard shortcuts",
+    "View changelog": "View changelog",
+    "Close": "Close",
+    "Choose your language": "Choose your language",
+    "Search languages": "Search languages",
+    "No matches": "No matches",
+    "Feedback": "Send feedback",
+    "Onboarding": "Getting started",
+    "Docs": "Documentation",
+    "Updates": "Check for updates",
+    "Restart": "Restart Manta"
+  }
+}

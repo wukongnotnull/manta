@@ -1,3 +1,4 @@
+import { ui } from "../i18n/locale";
 import { useEffect, useRef, useState } from "react";
 import type {
   TaskInboxAssigned,
@@ -57,7 +58,7 @@ function InboxPrRow({ pr, flavor, onStart, onOpen }: { pr: TaskInboxPr; flavor: 
         <span className="flex items-baseline gap-2 min-w-0">
           <span className="text-[12.5px] text-ink-muted font-mono shrink-0">#{pr.number}</span>
           <span className="truncate text-[13.5px] text-ink-primary">
-            {pr.draft && <span className="text-ink-muted">[草稿] </span>}
+            {pr.draft && <span className="text-ink-muted">{ui("[草稿]")} </span>}
             {pr.title}
           </span>
         </span>
@@ -121,7 +122,7 @@ export function TasksView({ taskRepos, taskProjects, taskInbox, onShowToast }: T
   const scrollRef = useRef<HTMLDivElement>(null);
   const savedScroll = useRef(0);
 
-  const start = () => onShowToast("原型中不真的启动 agent 会话");
+  const start = () => onShowToast(ui("原型中不真的启动 agent 会话"));
 
   const openDetail = (d: DetailData) => {
     savedScroll.current = scrollRef.current?.scrollTop ?? 0;
@@ -140,7 +141,7 @@ export function TasksView({ taskRepos, taskProjects, taskInbox, onShowToast }: T
   const inboxCount = taskInbox.review.length + taskInbox.authoring.length + taskInbox.assigned.length;
 
   const tabs: { id: SituationId; label: string; badge?: number }[] = [
-    { id: "inbox", label: "需要你的", badge: inboxCount },
+    { id: "inbox", label: ui("需要你的"), badge: inboxCount },
     { id: "issues", label: "Issues" },
     { id: "prs", label: "Pull requests" },
     { id: "boards", label: "Projects" },
@@ -155,12 +156,12 @@ export function TasksView({ taskRepos, taskProjects, taskInbox, onShowToast }: T
       )}
       <div className={`max-w-[1000px] mx-auto ${detail ? "hidden" : ""}`}>
         <div className="flex items-center gap-3 mt-0 mb-1">
-          <h1 className="font-prose text-[26px] font-medium text-ink-primary">任务</h1>
+          <h1 className="font-prose text-[26px] font-medium text-ink-primary">{ui("任务")}</h1>
         </div>
 
         {/* Matrix navigation: 需要你的 is the cross-type inbox GitHub lacks;
             the other three are type tabs with situation × repo rails inside. */}
-        <nav className="flex flex-wrap items-center gap-x-5 gap-y-1 mb-4" aria-label="情境">
+        <nav className="flex flex-wrap items-center gap-x-5 gap-y-1 mb-4" aria-label={ui("情境")}>
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -184,17 +185,17 @@ export function TasksView({ taskRepos, taskProjects, taskInbox, onShowToast }: T
 
         {/* ── 需要你的 ─────────────────────────────────────────── */}
         {tab === "inbox" && (
-          <section aria-label="需要你的">
+          <section aria-label={ui("需要你的")}>
             {inboxCount === 0 ? (
               <div className="flex items-center gap-2 justify-center py-16 text-ink-muted text-[13.5px]">
                 <Icon name="check" size={15} className="text-success" />
-                没有需要你处理的事项
+                {ui("没有需要你处理的事项")}
               </div>
             ) : (
               <>
                 {taskInbox.review.length > 0 && (
                   <div>
-                    <SectionHead icon="bell" title="待你评审" count={taskInbox.review.length} />
+                    <SectionHead icon="bell" title={ui("待你评审")} count={taskInbox.review.length} />
                     <div className="flex flex-col">
                       {taskInbox.review.map((p) => (
                         <InboxPrRow key={p.url} pr={p} flavor="review" onStart={start} onOpen={openDetail} />
@@ -204,7 +205,7 @@ export function TasksView({ taskRepos, taskProjects, taskInbox, onShowToast }: T
                 )}
                 {taskInbox.authoring.length > 0 && (
                   <div>
-                    <SectionHead icon="git-pull-request" title="你的进行中" count={taskInbox.authoring.length} />
+                    <SectionHead icon="git-pull-request" title={ui("你的进行中")} count={taskInbox.authoring.length} />
                     <div className="flex flex-col">
                       {taskInbox.authoring.map((p) => (
                         <InboxPrRow key={p.url} pr={p} flavor="authoring" onStart={start} onOpen={openDetail} />
@@ -214,7 +215,7 @@ export function TasksView({ taskRepos, taskProjects, taskInbox, onShowToast }: T
                 )}
                 {taskInbox.assigned.length > 0 && (
                   <div>
-                    <SectionHead icon="user" title="分配给你" count={taskInbox.assigned.length} />
+                    <SectionHead icon="user" title={ui("分配给你")} count={taskInbox.assigned.length} />
                     <div className="flex flex-col">
                       {taskInbox.assigned.map((i) => (
                         <InboxAssignedRow key={i.url} item={i} onStart={start} onOpen={openDetail} />
@@ -228,10 +229,10 @@ export function TasksView({ taskRepos, taskProjects, taskInbox, onShowToast }: T
               <button
                 type="button"
                 className="flex items-center gap-1.5 text-[12.5px] text-ink-muted hover:text-ink-secondary bg-transparent border-0 cursor-pointer transition-colors"
-                onClick={() => onShowToast("原型中不真的连接 Jira")}
+                onClick={() => onShowToast(ui("原型中不真的连接 Jira"))}
               >
                 <Icon name="plug" size={13} />
-                连接 Jira 等更多来源
+                {ui("连接 Jira 等更多来源")}
               </button>
             </div>
           </section>
@@ -249,7 +250,7 @@ export function TasksView({ taskRepos, taskProjects, taskInbox, onShowToast }: T
         {tab === "boards" && (
           <section aria-label="Projects">
             {taskProjects.length === 0 ? (
-              <div className="text-center py-14 text-ink-muted text-[13.5px]">没有 GitHub Projects 看板</div>
+              <div className="text-center py-14 text-ink-muted text-[13.5px]">{ui("没有 GitHub Projects 看板")}</div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2">
                 {taskProjects.map((b) => (
@@ -271,7 +272,7 @@ export function TasksView({ taskRepos, taskProjects, taskInbox, onShowToast }: T
 // actually happens.
 function ItemDetail({ item, onBack, onStart }: { item: DetailData; onBack: () => void; onStart: () => void }) {
   const kindLabel = item.kind === "pr" ? "Pull Request" : "Issue";
-  const stateLabel = item.state === "MERGED" ? "已合并" : item.state === "CLOSED" ? "已关闭" : "开放";
+  const stateLabel = item.state === "MERGED" ? ui("已合并") : item.state === "CLOSED" ? ui("已关闭") : ui("开放");
   return (
     <div className="pt-1 pb-8 max-w-[760px]">
       <button
@@ -280,7 +281,7 @@ function ItemDetail({ item, onBack, onStart }: { item: DetailData; onBack: () =>
         className="flex items-center gap-1 text-[12.5px] text-ink-muted hover:text-ink-secondary bg-transparent border-0 cursor-pointer transition-colors -ml-1 px-1 py-1"
       >
         <Icon name="caret-left" size={12} />
-        返回
+        {ui("返回")}
       </button>
 
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-1.5 text-[12px] text-ink-muted">
@@ -304,7 +305,7 @@ function ItemDetail({ item, onBack, onStart }: { item: DetailData; onBack: () =>
       </div>
 
       <h1 className="font-prose text-[22px] leading-snug font-semibold text-ink-primary mt-2.5 tracking-[-0.01em]">
-        {item.draft && <span className="text-ink-muted">[草稿] </span>}
+        {item.draft && <span className="text-ink-muted">{ui("[草稿]")} </span>}
         {item.title}
       </h1>
 
@@ -313,11 +314,11 @@ function ItemDetail({ item, onBack, onStart }: { item: DetailData; onBack: () =>
         {item.createdAt && (
           <>
             <span className="text-ink-muted">·</span>
-            <span>{timeAgo(item.createdAt)}打开</span>
+            <span>{timeAgo(item.createdAt)}{ui("打开")}</span>
           </>
         )}
         <span className="text-ink-muted">·</span>
-        <span>{timeAgo(item.updatedAt)}更新</span>
+        <span>{timeAgo(item.updatedAt)}{ui("更新")}</span>
         {item.branch && (
           <>
             <span className="text-ink-muted">·</span>
@@ -347,11 +348,11 @@ function ItemDetail({ item, onBack, onStart }: { item: DetailData; onBack: () =>
 
       <div className="flex items-center gap-2 mt-4">
         <button type="button" className="cds-btn cds-btn--primary cds-btn--sm" onClick={onStart}>
-          开始
+          {ui("开始")}
           <Icon name="arrow-up-right" size={11} />
         </button>
         <a href={item.url} target="_blank" rel="noreferrer" className="cds-btn cds-btn--secondary cds-btn--sm no-underline">
-          在 GitHub 中查看
+          {ui("在 GitHub 中查看")}
           <Icon name="arrow-square-out" size={11} />
         </a>
       </div>
@@ -360,7 +361,7 @@ function ItemDetail({ item, onBack, onStart }: { item: DetailData; onBack: () =>
         {item.body.trim() ? (
           <MarkdownRenderer content={item.body} />
         ) : (
-          <p className="text-[13px] text-ink-muted">（没有描述）</p>
+          <p className="text-[13px] text-ink-muted">{ui("（没有描述）")}</p>
         )}
       </div>
 
@@ -368,7 +369,7 @@ function ItemDetail({ item, onBack, onStart }: { item: DetailData; onBack: () =>
         <div className="mt-10">
           <div className="flex items-center gap-1.5 mb-4">
             <Icon name="chat-circle" size={13} className="text-ink-muted" />
-            <span className="text-[12.5px] font-medium text-ink-secondary">评论</span>
+            <span className="text-[12.5px] font-medium text-ink-secondary">{ui("评论")}</span>
             <span className="text-[11.5px] text-ink-muted">{item.comments.length}</span>
           </div>
           <div className="flex flex-col gap-7">
@@ -402,7 +403,7 @@ function BoardCard({ board }: { board: TaskProjectBoard }) {
       </span>
       <span className="flex-1 min-w-0">
         <span className="block truncate text-[13.5px] text-ink-primary">{board.title}</span>
-        <span className="block text-[11.5px] text-ink-muted mt-0.5">{board.itemCount} 个条目</span>
+        <span className="block text-[11.5px] text-ink-muted mt-0.5">{board.itemCount} {ui("个条目")}</span>
       </span>
       <Icon name="arrow-up-right" size={13} className="text-ink-muted shrink-0" />
     </a>

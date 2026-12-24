@@ -1,3 +1,4 @@
+import { ui } from "../i18n/locale";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type {
   ChatSession,
@@ -8,6 +9,9 @@ import type {
   SettingsTabId,
 } from "../types";
 import { Dialog } from "./Dialog";
+import { LanguageDialog } from "./LanguageDialog";
+import { LANGUAGE_OPTIONS } from "../i18n/languages";
+import { useMenuLanguage } from "../i18n/useMenuLanguage";
 import { AgentUsagePopover } from "./AgentUsagePopover";
 import { Icon } from "./Icons";
 import { MenuTrigger, NestedMenu, type MenuNode, type MenuPlacement } from "./NestedMenu";
@@ -48,12 +52,12 @@ interface SidebarProps {
 
 // Nav items the user can pin through "Edit sidebar…"; unpinned ones live under More.
 const CODE_NAV_ITEMS = [
-  { id: "tasks", label: "任务", icon: "list-checks", view: "tasks" },
-  { id: "artifacts", label: "产物", icon: "copy", view: "artifacts" },
-  { id: "skills", label: "能力库", icon: "book-open", view: "skills" },
-  { id: "plugins", label: "平台扩展", icon: "squares-four", view: "plugins" },
-  { id: "automations", label: "自动化", icon: "clock", view: "scheduled" },
-  { id: "mobile", label: "Manta 手机端", icon: "device-mobile", view: "mobile" },
+  { id: "tasks", get label() { return ui("任务"); }, icon: "list-checks", view: "tasks" },
+  { id: "artifacts", get label() { return ui("产物"); }, icon: "copy", view: "artifacts" },
+  { id: "skills", get label() { return ui("能力库"); }, icon: "book-open", view: "skills" },
+  { id: "plugins", get label() { return ui("平台扩展"); }, icon: "squares-four", view: "plugins" },
+  { id: "automations", get label() { return ui("自动化"); }, icon: "clock", view: "scheduled" },
+  { id: "mobile", get label() { return ui("Manta 手机端"); }, icon: "device-mobile", view: "mobile" },
 ] as const;
 type CodeNavId = (typeof CODE_NAV_ITEMS)[number]["id"];
 
@@ -140,6 +144,9 @@ export function Sidebar({
   const [codeView, setCodeView] = useState(CODE_VIEW_DEFAULTS);
   const [codeNav, setCodeNav] = useState<Record<CodeNavId, boolean>>({ tasks: true, artifacts: true, skills: true, plugins: true, automations: true, mobile: true });
   const [editSidebarOpen, setEditSidebarOpen] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const language = useMenuLanguage();
+  const { t } = language;
   const [menuState, setMenuState] = useState<FloatingMenuState | null>(null);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState("");
@@ -492,7 +499,7 @@ export function Sidebar({
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
                       <Icon name="plus" size={15} className="shrink-0" />
-                      <span className="truncate">新建会话</span>
+                      <span className="truncate">{ui("新建会话")}</span>
                     </span>
                     <span aria-hidden="true" className="cds-nav-hint text-[11px] text-ink-muted font-mono shrink-0">⌘N</span>
                   </button>
@@ -504,7 +511,7 @@ export function Sidebar({
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
                       <Icon name="magnifying-glass" size={15} className="shrink-0" />
-                      <span className="truncate">搜索</span>
+                      <span className="truncate">{ui("搜索")}</span>
                     </span>
                     <span aria-hidden="true" className="cds-nav-hint text-[11px] text-ink-muted font-mono shrink-0">⌘K</span>
                   </button>
@@ -546,13 +553,13 @@ export function Sidebar({
                         type="button"
                         className="cds-session-row w-full border-0 text-left"
                         data-active={morePage ? "true" : undefined}
-                        aria-label={morePage ?? "更多"}
+                        aria-label={morePage ?? ui("更多")}
                         onClick={toggle}
                         {...ariaProps}
                       >
                         <span className="flex items-center gap-2.5 min-w-0">
                           <Icon name="dots-three" size={15} className="shrink-0" />
-                          <span className="truncate">{morePage ?? "更多"}</span>
+                          <span className="truncate">{morePage ?? ui("更多")}</span>
                         </span>
                       </button>
                     )}
@@ -650,38 +657,39 @@ export function Sidebar({
               <button
                 type="button"
                 className="cds-btn cds-btn--ghost cds-btn--sm cds-btn--icon"
-                aria-label="设置"
-                title="设置"
+                aria-label={ui("设置")}
+                title={ui("设置")}
                 onClick={() => onOpenSettings("general")}
               >
                 <Icon name="gear" size={16} />
               </button>
               <MenuTrigger
-                label="帮助"
+                label={t("Help")}
                 placement="top-start"
                 items={() => [
-                  { id: "shortcuts", label: "键盘快捷键", onSelect: () => onShowToast("⌘N 新建 · ⌘K 搜索 · ⌘, 设置") },
+                  { id: "shortcuts", label: t("Keyboard shortcuts"), onSelect: () => onShowToast(ui("⌘N 新建 · ⌘K 搜索 · ⌘, 设置")) },
+                  { id: "language", label: t("Language"), hint: LANGUAGE_OPTIONS.find(option => option.code === language.locale)?.localName, onSelect: () => requestAnimationFrame(() => setLanguageOpen(true)) },
                   { type: "separator" },
-                  { id: "feedback", label: "发送反馈", onSelect: notInPrototype("Sending feedback") },
-                  { id: "onboarding", label: "入门引导", onSelect: notInPrototype("Onboarding") },
-                  { id: "docs", label: "文档", onSelect: notInPrototype("Documentation") },
-                  { id: "changelog", label: "变更日志", onSelect: notInPrototype("The changelog") },
+                  { id: "feedback", label: t("Feedback"), onSelect: notInPrototype("Sending feedback") },
+                  { id: "onboarding", label: t("Onboarding"), onSelect: notInPrototype("Onboarding") },
+                  { id: "docs", label: t("Docs"), onSelect: notInPrototype("Documentation") },
+                  { id: "changelog", label: t("View changelog"), onSelect: notInPrototype("The changelog") },
                   { type: "separator" },
                   { id: "github", label: "GitHub", onSelect: () => window.open("https://github.com/wukongnotnull/manta", "_blank") },
                   { id: "discord", label: "Discord", onSelect: notInPrototype("Discord") },
                   { id: "x", label: "X", onSelect: notInPrototype("X") },
                   { type: "separator" },
-                  { id: "check-update", label: "检查更新", onSelect: () => onShowToast("Manta 0.2.7 已是最新") },
+                  { id: "check-update", label: t("Updates"), onSelect: () => onShowToast(ui("Manta 0.2.7 已是最新")) },
                   { type: "separator" },
-                  { id: "restart", label: "重启 Manta", onSelect: notInPrototype("Restarting") },
+                  { id: "restart", label: t("Restart"), onSelect: notInPrototype("Restarting") },
                 ]}
                 renderTrigger={({ toggle, triggerRef, ariaProps }) => (
                   <button
                     ref={triggerRef}
                     type="button"
                     className="cds-btn cds-btn--ghost cds-btn--sm cds-btn--icon"
-                    aria-label="帮助"
-                    title="帮助"
+                    aria-label={t("Help")}
+                    title={t("Help")}
                     onClick={toggle}
                     {...ariaProps}
                   >
@@ -694,8 +702,8 @@ export function Sidebar({
               <button
                 type="button"
                 className="cds-btn cds-btn--ghost cds-btn--sm cds-btn--icon cds-usage-btn"
-                aria-label="Agent 用量（即将耗尽）"
-                title="Agent 用量（即将耗尽）"
+                aria-label={ui("Agent 用量（即将耗尽）")}
+                title={ui("Agent 用量（即将耗尽）")}
                 aria-expanded={usageOpen}
                 onClick={() => setUsageOpen((v) => !v)}
               >
@@ -708,8 +716,8 @@ export function Sidebar({
               <button
                 type="button"
                 className="cds-btn cds-btn--ghost cds-btn--sm cds-btn--icon"
-                aria-label="定位当前会话"
-                title="定位当前会话"
+                aria-label={ui("定位当前会话")}
+                title={ui("定位当前会话")}
                 onClick={() => {
                   document
                     .querySelector(".cds-session-row[data-active='true'], .cds-session-row[aria-current]")
@@ -735,6 +743,7 @@ export function Sidebar({
         )}
       </aside>
 
+      <LanguageDialog {...language} open={languageOpen} onClose={() => setLanguageOpen(false)} />
       <Dialog
         open={editSidebarOpen}
         onClose={() => setEditSidebarOpen(false)}

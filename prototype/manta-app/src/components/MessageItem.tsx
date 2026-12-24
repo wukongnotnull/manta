@@ -1,3 +1,4 @@
+import { ui } from "../i18n/locale";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { MessageNode } from "../types";
 import { RUNTIME_GUARDS } from "../utils/guards";
@@ -262,7 +263,7 @@ export function MessageItem({
           >
             <span className="flex items-center gap-2 min-w-0">
               <Icon name="wrench" size={14} />
-              <span>使用了 {tools.length} 个工具</span>
+              <span>{ui("使用了")} {tools.length} {ui("个工具")}</span>
               {!toolsOpen && (
                 <span className="cds-tools__preview">
                   {tools.slice(0, 3).map((t) => t.name).join("、")}
@@ -315,7 +316,7 @@ export function MessageItem({
       {message.isStreaming && !message.content ? (
         <div className="flex items-center gap-2.5 py-1 text-[13.5px] text-ink-muted">
           <SparkIcon size={18} generating />
-          <span>处理中…</span>
+          <span>{ui("处理中…")}</span>
         </div>
       ) : (
         <div className={message.isStreaming ? "cds-streaming-cursor" : undefined}>

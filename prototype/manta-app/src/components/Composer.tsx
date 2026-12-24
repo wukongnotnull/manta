@@ -1,3 +1,4 @@
+import { ui } from "../i18n/locale";
 import { useEffect, useRef, useState } from "react";
 import type {
   AgentModelItem,
@@ -56,10 +57,10 @@ interface ComposerProps {
 }
 
 const PERMISSION_MODES: { id: PermissionMode; label: string; icon: "hand" | "pencil-simple" | "shield-check" | "shield-warning" }[] = [
-  { id: "Ask before edits", label: "请求批准", icon: "hand" },
-  { id: "Accept edits", label: "接受编辑", icon: "pencil-simple" },
-  { id: "Approve for me", label: "替我批准", icon: "shield-check" },
-  { id: "Full access", label: "完全访问", icon: "shield-warning" },
+  { id: "Ask before edits", get label() { return ui("请求批准"); }, icon: "hand" },
+  { id: "Accept edits", get label() { return ui("接受编辑"); }, icon: "pencil-simple" },
+  { id: "Approve for me", get label() { return ui("替我批准"); }, icon: "shield-check" },
+  { id: "Full access", get label() { return ui("完全访问"); }, icon: "shield-warning" },
 ];
 
 const MODELS: ModelOption[] = [
@@ -168,8 +169,8 @@ export function Composer({
       ? "How can I help you today?"
       : variant === "code"
       ? stage === "new"
-        ? "随心输入，@ 引用文件，/ 使用命令"
-        : "有问题尽管问，@ 或 /"
+        ? ui("随心输入，@ 引用文件，/ 使用命令")
+        : ui("有问题尽管问，@ 或 /")
       : "Reply";
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -284,23 +285,23 @@ export function Composer({
               <div className="cds-composer-chain flex items-center flex-wrap gap-0.5 px-2 pt-1 pb-0.5 text-[12.5px]">
                 {hosts.length > 0 && (
                   <MenuTrigger
-                    label="选择主机"
+                    label={ui("选择主机")}
                     placement="bottom-start"
                     items={() => [
                       ...hosts.map<MenuNode>((h) => ({
                         id: h.id,
                         label: h.name,
                         icon: h.kind === "local" ? "laptop" : "desktop",
-                        hint: h.connected === false ? "未连接" : h.kind === "local" ? undefined : h.machineName,
+                        hint: h.connected === false ? ui("未连接") : h.kind === "local" ? undefined : h.machineName,
                         checked: h.id === selectedHost?.id,
                         onSelect: () => setSelectedHostId(h.id),
                       })),
                       SEP,
                       {
                         id: "add-remote-host",
-                        label: "添加远程主机",
+                        label: ui("添加远程主机"),
                         icon: "plus",
-                        onSelect: () => onNotice?.("原型中不支持添加远程主机"),
+                        onSelect: () => onNotice?.(ui("原型中不支持添加远程主机")),
                       },
                     ]}
                     renderTrigger={({ toggle, triggerRef, ariaProps }) => (
@@ -312,16 +313,16 @@ export function Composer({
                         {...ariaProps}
                       >
                         <Icon name="laptop" size={13} />
-                        <span>{selectedHost?.name ?? "此电脑"}</span>
+                        <span>{selectedHost?.name ?? ui("此电脑")}</span>
                         <Icon name="caret-down" size={11} className="text-ink-muted" />
                       </button>
                     )}
                   />
                 )}
                 <MenuTrigger
-                  label="选择仓库"
+                  label={ui("选择仓库")}
                   placement="bottom-start"
-                  searchPlaceholder="搜索项目…"
+                  searchPlaceholder={ui("搜索项目…")}
                   items={() => [
                     ...codeFolders.map<MenuNode>((f) => ({
                       id: f.id,
@@ -336,21 +337,21 @@ export function Composer({
                     SEP,
                     {
                       id: "browse-folder",
-                      label: "浏览文件夹",
+                      label: ui("浏览文件夹"),
                       icon: "folder",
-                      onSelect: () => onNotice?.("原型中不支持浏览文件夹"),
+                      onSelect: () => onNotice?.(ui("原型中不支持浏览文件夹")),
                     },
                     {
                       id: "clone-url",
-                      label: "从 URL 克隆",
+                      label: ui("从 URL 克隆"),
                       icon: "globe",
-                      onSelect: () => onNotice?.("原型中不支持从 URL 克隆"),
+                      onSelect: () => onNotice?.(ui("原型中不支持从 URL 克隆")),
                     },
                     {
                       id: "create-project",
-                      label: "创建新项目",
+                      label: ui("创建新项目"),
                       icon: "plus",
-                      onSelect: () => onNotice?.("原型中不支持创建新项目"),
+                      onSelect: () => onNotice?.(ui("原型中不支持创建新项目")),
                     },
                   ]}
                   renderTrigger={({ toggle, triggerRef, ariaProps }) => (
@@ -362,31 +363,31 @@ export function Composer({
                       {...ariaProps}
                     >
                       <Icon name="folder" size={13} />
-                      <span>{activeFolder?.name ?? "选择仓库"}</span>
+                      <span>{activeFolder?.name ?? ui("选择仓库")}</span>
                       <Icon name="caret-down" size={11} className="text-ink-muted" />
                     </button>
                   )}
                 />
                 {folderWorktrees.length > 0 && (
                   <MenuTrigger
-                    label="选择工作区"
+                    label={ui("选择工作区")}
                     placement="bottom-start"
-                    searchPlaceholder="搜索工作区"
+                    searchPlaceholder={ui("搜索工作区")}
                     items={() => [
                       {
                         id: "local-checkout",
-                        label: "本地检出",
+                        label: ui("本地检出"),
                         icon: "laptop",
-                        onSelect: () => onNotice?.("原型中不支持本地检出"),
+                        onSelect: () => onNotice?.(ui("原型中不支持本地检出")),
                       },
                       {
                         id: "new-worktree",
-                        label: "新建工作区树",
+                        label: ui("新建工作区树"),
                         icon: "git-branch",
-                        onSelect: () => onNotice?.("原型中不支持新建工作区树"),
+                        onSelect: () => onNotice?.(ui("原型中不支持新建工作区树")),
                       },
                       SEP,
-                      { type: "label", label: "已有工作区树" } as MenuNode,
+                      { type: "label", label: ui("已有工作区树") } as MenuNode,
                       ...folderWorktrees.map<MenuNode>((w) => ({
                         id: w.id,
                         label: w.name,
@@ -404,7 +405,7 @@ export function Composer({
                         {...ariaProps}
                       >
                         <Icon name="git-branch" size={13} />
-                        <span>{selectedWorktree?.name ?? "工作区"}</span>
+                        <span>{selectedWorktree?.name ?? ui("工作区")}</span>
                         <Icon name="caret-down" size={11} className="text-ink-muted" />
                       </button>
                     )}
@@ -415,9 +416,9 @@ export function Composer({
                   const dirty = dirtyCounts[selectedWorktree?.id ?? ""] ?? 0;
                   const relTime = (ts: number) => {
                     const days = Math.floor((Date.now() - ts) / 86400000);
-                    if (days <= 0) return "今天";
-                    if (days === 1) return "昨天";
-                    return `${days}天前`;
+                    if (days <= 0) return ui("今天");
+                    if (days === 1) return ui("昨天");
+                    return ui("{0}天前", days);
                   };
                   if (repoBranches.length === 0) {
                     return (
@@ -432,14 +433,14 @@ export function Composer({
                   );
                   return (
                     <MenuTrigger
-                      label="切换分支"
+                      label={ui("切换分支")}
                       placement="bottom-start"
-                      searchPlaceholder="搜索分支"
+                      searchPlaceholder={ui("搜索分支")}
                       items={() => [
                         ...(dirty > 0
                           ? [{
                               id: "dirty-banner",
-                              label: `切换分支前，请提交或放弃 ${dirty} 个已更改的文件`,
+                              label: ui("切换分支前，请提交或放弃 {0} 个已更改的文件", dirty),
                               icon: "info",
                               disabled: true,
                             } as MenuNode]
@@ -447,7 +448,7 @@ export function Composer({
                         ...sorted.map<MenuNode>((b) => ({
                           id: `branch-${b.name}`,
                           label: b.name,
-                          hint: b.remote ? "远程" : relTime(b.lastCommitAt),
+                          hint: b.remote ? ui("远程") : relTime(b.lastCommitAt),
                           checked: b.name === effectiveBranch,
                           onSelect: () => setBranchOverride(b.name),
                         })),
@@ -488,7 +489,7 @@ export function Composer({
                 {addButton}
                 {variant === "code" && onPermissionModeChange && (
                   <MenuTrigger
-                    label="权限模式"
+                    label={ui("权限模式")}
                     placement="bottom-start"
                     items={() => [
                       ...PERMISSION_MODES.map<MenuNode>((pm) => ({
@@ -504,8 +505,8 @@ export function Composer({
                         ref={triggerRef}
                         type="button"
                         className="cds-btn cds-btn--ghost cds-btn--sm cds-btn--icon"
-                        aria-label="权限模式"
-                        title="权限模式"
+                        aria-label={ui("权限模式")}
+                        title={ui("权限模式")}
                         onClick={toggle}
                         {...ariaProps}
                       >
@@ -519,7 +520,7 @@ export function Composer({
               <div className="cds-composer-group">
                 {variant === "code" && agentModels.length > 0 && (
                   <MenuTrigger
-                    label="选择模型"
+                    label={ui("选择模型")}
                     placement="bottom-end"
                     items={() => [
                       { type: "label", label: "Agent" } as MenuNode,
@@ -529,7 +530,7 @@ export function Composer({
                           return {
                             id: a.id,
                             label: a.label,
-                            hint: a.error ? "未登录" : undefined,
+                            hint: a.error ? ui("未登录") : undefined,
                             checked: a.id === selectedAgent?.id && !selectedModel,
                             onSelect: () => pickModel(a.id, null, null),
                           };
@@ -537,7 +538,7 @@ export function Composer({
                         return {
                           id: a.id,
                           label: a.label,
-                          searchPlaceholder: "搜索模型…",
+                          searchPlaceholder: ui("搜索模型…"),
                           children: models.map<MenuNode>((m) => {
                             if (m.efforts.length === 0) {
                               return {
@@ -585,9 +586,9 @@ export function Composer({
                   <button
                     type="button"
                     className="cds-btn cds-btn--ghost cds-btn--sm cds-btn--icon"
-                    aria-label="语音输入"
-                    title="语音输入"
-                    onClick={() => onNotice?.("原型中不支持语音输入")}
+                    aria-label={ui("语音输入")}
+                    title={ui("语音输入")}
+                    onClick={() => onNotice?.(ui("原型中不支持语音输入"))}
                   >
                     <Icon name="microphone" size={15} />
                   </button>
