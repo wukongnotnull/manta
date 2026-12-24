@@ -1,5 +1,5 @@
 import { useCallback, useId, type MouseEventHandler } from 'react'
-import { ChevronDown, Workflow } from 'lucide-react'
+import { ChevronDown, ChevronRight, Workflow } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -220,10 +220,10 @@ function BareLineageCaret({
       onDoubleClick={handleDoubleClick}
       onClick={onToggle}
     >
-      <ChevronDown
+      <ChevronRight
         className={cn(
-          'size-3 shrink-0 transition-transform motion-reduce:transition-none',
-          collapsed && '-rotate-90'
+          'size-[11px] shrink-0 transition-transform motion-reduce:transition-none',
+          !collapsed && 'rotate-90'
         )}
       />
     </button>

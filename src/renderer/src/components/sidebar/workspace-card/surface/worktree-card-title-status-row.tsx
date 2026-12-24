@@ -70,6 +70,7 @@ export function WorktreeCardTitleStatus(): React.JSX.Element | null {
   const workingLabel = t('sidebar.cardSlot.working', 'Working')
   const monitoringLabel = t('sidebar.cardSlot.monitoring', 'Monitoring')
   const sleepingLabel = t('auto.components.sidebar.WorktreeCardStatusSlot.sleeping', 'Sleeping')
+  const unreadLabel = t('sidebar.cardSlot.unread', 'Unread result')
   return (
     <>
       {status.showStatus ? (
@@ -135,6 +136,14 @@ export function WorktreeCardTitleStatus(): React.JSX.Element | null {
             />
           )}
         </span>
+      ) : null}
+      {status.unread ? (
+        <span
+          role="img"
+          aria-label={unreadLabel}
+          title={unreadLabel}
+          className="size-1.5 shrink-0 rounded-full bg-brand-clay"
+        />
       ) : null}
     </>
   )

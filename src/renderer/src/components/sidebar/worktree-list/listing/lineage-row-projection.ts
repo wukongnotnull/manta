@@ -84,7 +84,8 @@ export function buildLineageRowProjection(
             FLUSH_CARD_CONTENT_PULLBACK -
             (statusLane ? NEW_CARD_STYLE_STATUS_LANE_EXTRA_PULLBACK : 0)
         )
-        const childInlineOffset = v2 ? 10 : LINEAGE_CHILDREN_INLINE_OFFSET
+        // Why: the prototype session list steps 20px per depth; v2 card padding supplies the rest.
+        const childInlineOffset = v2 ? 5 : LINEAGE_CHILDREN_INLINE_OFFSET
         left = ancestor.left + WORKTREE_CARD_SURFACE_LEFT_INSET + padding + childInlineOffset
         right = ancestor.right
         // Why: v1 already carries pb-1.5 + border below its toggle; v2 starts the tree line below the card.
