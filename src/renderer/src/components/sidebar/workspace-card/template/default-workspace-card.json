@@ -85,7 +85,11 @@
                 { "el": "LineAgentMore", "when": "!vars.hasWindowMarker && place.compactLine" },
                 {
                   "el": "Title",
-                  "props": { "dimWhenRead": "=vars.v1", "tooltip": "=!vars.hoverDetails" }
+                  "props": {
+                    "dimWhenRead": "=vars.v1",
+                    "unreadEmphasis": "=!vars.v2",
+                    "tooltip": "=!vars.hoverDetails"
+                  }
                 },
                 {
                   "el": "ChildToggle",
