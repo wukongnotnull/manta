@@ -1,5 +1,7 @@
 /* Text steps are ratios of the text size setting, so the tiers scale together. */
 .native-chat-appearance {
+  /* Session chrome follows the prototype's 45px title strip; terminals keep their compact title. */
+  --orca-pane-title-height: 45px;
   --text-sm: var(--chat-font-size, 0.875rem);
   /* One line height for body text, paragraphs and list items alike (20px at the default 13px). */
   --text-sm--line-height: var(--chat-line-height, calc(1.25 / 0.875));

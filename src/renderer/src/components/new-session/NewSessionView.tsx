@@ -251,6 +251,7 @@ export default function NewSessionView({
     selectedHostOption !== null &&
     (selectedHostOption.isConnecting || connectingHostId === selectedHostOption.hostId)
   const [sidePanelState, setSidePanelState] = useNewSessionSidePanelState()
+  const sidePanelExpanded = sidePanelState.open && sidePanelState.expanded === true
   const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
 
   return (
@@ -279,27 +280,31 @@ export default function NewSessionView({
           >
             <SyntaxColorSchemeContext.Provider value={syntaxColorScheme}>
               <div className="flex min-h-0 flex-1">
-                <div className="relative flex min-w-0 flex-1 flex-col">
-                  <div className="absolute top-3 right-3 z-20">
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          type="button"
-                          variant="chat-tool"
-                          size="icon-sm"
-                          aria-label={sidePanelLabel}
-                          aria-pressed={sidePanelState.open}
-                          onClick={() =>
-                            setSidePanelState((current) => ({ ...current, open: !current.open }))
-                          }
-                        >
-                          <PanelRight className="size-3.5" />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent side="bottom" sideOffset={4}>
-                        {sidePanelLabel}
-                      </TooltipContent>
-                    </Tooltip>
+                <div
+                  className={sidePanelExpanded ? 'hidden' : 'relative flex min-w-0 flex-1 flex-col'}
+                >
+                  <div className="absolute inset-x-0 top-0 z-20 flex h-[var(--orca-pane-title-height)] items-center justify-end border-b border-chat-composer-border px-2">
+                    {!sidePanelState.open ? (
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            type="button"
+                            variant="chat-tool"
+                            size="icon-sm"
+                            aria-label={sidePanelLabel}
+                            aria-pressed={false}
+                            onClick={() =>
+                              setSidePanelState((current) => ({ ...current, open: true }))
+                            }
+                          >
+                            <PanelRight className="size-3.5" />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent side="bottom" sideOffset={4}>
+                          {sidePanelLabel}
+                        </TooltipContent>
+                      </Tooltip>
+                    ) : null}
                   </div>
                   <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-y-auto px-3 py-6 sm:px-6">
                     <div className="w-full max-w-(--chat-content-max-width)">

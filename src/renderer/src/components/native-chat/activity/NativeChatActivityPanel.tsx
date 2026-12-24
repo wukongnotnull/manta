@@ -246,7 +246,7 @@ export function NativeChatActivityPanel({
   return (
     <aside
       aria-label={t('components.native-chat.activity.panel', 'Session activity')}
-      className="scrollbar-sleek flex w-[290px] shrink-0 flex-col gap-1 overflow-y-auto border-l border-chat-composer-border bg-chat-canvas px-4 py-3"
+      className="scrollbar-sleek flex w-[290px] shrink-0 flex-col gap-1 overflow-y-auto border-l border-chat-composer-border bg-chat-canvas px-4 pt-[calc(var(--orca-pane-title-height)+var(--spacing)*3)] pb-3"
     >
       {worktreeId ? <EnvironmentSection worktreeId={worktreeId} /> : null}
       <OutputsSection

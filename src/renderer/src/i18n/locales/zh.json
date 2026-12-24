@@ -21896,6 +21896,8 @@
         "contentPending": "此会话工具将在面板集成完成后显示在这里。",
         "newTab": "新建标签页",
         "hide": "隐藏侧边面板",
+        "expand": "放大侧边面板",
+        "restore": "恢复侧边面板",
         "panel": "侧边面板",
         "closeTab": "关闭标签页",
         "emptyTitle": "打开会话工具",

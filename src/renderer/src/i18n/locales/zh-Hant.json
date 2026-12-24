@@ -23060,6 +23060,8 @@
         "contentPending": "此會話工具將在面板整合完成後顯示在這裡。",
         "newTab": "新增分頁",
         "hide": "隱藏側邊面板",
+        "expand": "放大側邊面板",
+        "restore": "還原側邊面板",
         "panel": "側邊面板",
         "closeTab": "關閉分頁",
         "emptyTitle": "開啟會話工具",

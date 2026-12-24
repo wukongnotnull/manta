@@ -29,13 +29,15 @@ export type NativeChatSidePanelState = {
   tabs: readonly NativeChatSidePanelTab[]
   activeTabId: string | null
   width: number
+  expanded: boolean
 }
 
 export const DEFAULT_NATIVE_CHAT_SIDE_PANEL_STATE: NativeChatSidePanelState = {
   open: false,
   tabs: [],
   activeTabId: null,
-  width: 380
+  width: 380,
+  expanded: false
 }
 
 export function sidePanelTabId(kind: NativeChatSidePanelKind): string {

@@ -7,6 +7,7 @@ import type { AgentSessionLatestTurn } from '../../../../../shared/agent-session
 import { NativeChatActivityPanel } from './NativeChatActivityPanel'
 import { useNativeChatActivityOpen } from './native-chat-activity-open'
 import { NativeChatSidePanelDock } from '../side-panel/NativeChatSidePanelFrame'
+import { useNativeChatSidePanelState } from '../side-panel/native-chat-side-panel-state'
 
 /** The controller fields the activity column reads, structurally typed against the session's controller. */
 export type NativeChatActivityController = {
@@ -27,18 +28,24 @@ export function NativeChatActivityFrame({
   children: React.ReactNode
 }): React.JSX.Element {
   const [open] = useNativeChatActivityOpen()
+  const [sidePanelState] = useNativeChatSidePanelState()
+  const sidePanelExpanded = sidePanelState.open && sidePanelState.expanded === true
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-row">
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
-      {open ? (
-        <NativeChatActivityPanel
-          messages={controller.messages}
-          journalItems={controller.journalItems}
-          journalSubmissions={controller.submissions}
-          latestTurn={controller.latestTurn}
-          worktreeId={worktreeId}
-        />
-      ) : null}
+      <div
+        className={sidePanelExpanded ? 'hidden' : 'relative flex min-h-0 min-w-0 flex-1 flex-row'}
+      >
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
+        {open ? (
+          <NativeChatActivityPanel
+            messages={controller.messages}
+            journalItems={controller.journalItems}
+            journalSubmissions={controller.submissions}
+            latestTurn={controller.latestTurn}
+            worktreeId={worktreeId}
+          />
+        ) : null}
+      </div>
       <NativeChatSidePanelDock />
     </div>
   )

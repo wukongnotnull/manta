@@ -3,7 +3,10 @@ import {
   GitBranch,
   Globe,
   ListChecks,
+  Maximize2,
   MessagesSquare,
+  Minimize2,
+  PanelRight,
   Plus,
   Terminal,
   X
@@ -87,25 +90,34 @@ export function NativeChatSidePanel({
   state,
   onOpenKind,
   onCloseTab,
-  onHide
+  onHide,
+  onToggleExpanded
 }: {
   state: NativeChatSidePanelState
   onOpenKind: (kind: NativeChatSidePanelKind) => void
   onCloseTab: (tabId: string) => void
   onHide: () => void
+  onToggleExpanded: () => void
 }): React.JSX.Element {
   const t = useTranslate()
   const activeTab = state.tabs.find((tab) => tab.id === state.activeTabId) ?? state.tabs[0] ?? null
   const newTabLabel = t('components.native-chat.sidePanel.newTab', 'New tab')
   const hideLabel = t('components.native-chat.sidePanel.hide', 'Hide side panel')
+  const expanded = state.expanded === true
+  const expandLabel = expanded
+    ? t('components.native-chat.sidePanel.restore', 'Restore side panel')
+    : t('components.native-chat.sidePanel.expand', 'Expand side panel')
   return (
     <aside
       aria-label={t('components.native-chat.sidePanel.panel', 'Side panel')}
-      className="flex min-h-0 shrink-0 flex-col border-l border-chat-composer-border bg-chat-canvas"
-      style={{ width: state.width }}
+      className={cn(
+        'flex min-h-0 flex-col border-l border-chat-composer-border bg-chat-canvas',
+        expanded ? 'min-w-0 flex-1' : 'shrink-0'
+      )}
+      style={expanded ? undefined : { width: state.width }}
     >
-      <div className="flex h-9 shrink-0 items-center gap-0.5 border-b border-chat-composer-border px-1.5">
-        <div className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto scrollbar-none">
+      <div className="flex h-[var(--orca-pane-title-height)] shrink-0 items-center gap-0.5 border-b border-chat-composer-border px-2">
+        <div className="flex min-w-0 items-center gap-0.5 overflow-x-auto scrollbar-none">
           {state.tabs.map((tab) => {
             const Icon = KIND_ICONS[tab.kind]
             const active = tab.id === activeTab?.id
@@ -142,7 +154,7 @@ export function NativeChatSidePanel({
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button type="button" variant="chat-tool" size="icon-xs" aria-label={newTabLabel}>
+            <Button type="button" variant="chat-tool" size="icon-sm" aria-label={newTabLabel}>
               <Plus className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
@@ -158,22 +170,42 @@ export function NativeChatSidePanel({
             })}
           </DropdownMenuContent>
         </DropdownMenu>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="chat-tool"
-              size="icon-xs"
-              aria-label={hideLabel}
-              onClick={onHide}
-            >
-              <X className="size-3.5" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={4}>
-            {hideLabel}
-          </TooltipContent>
-        </Tooltip>
+        <div className="min-w-0 flex-1" />
+        <div className="flex shrink-0 items-center gap-0.5">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="chat-tool"
+                size="icon-sm"
+                aria-label={expandLabel}
+                aria-pressed={expanded}
+                onClick={onToggleExpanded}
+              >
+                {expanded ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" sideOffset={4}>
+              {expandLabel}
+            </TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="chat-tool"
+                size="icon-sm"
+                aria-label={hideLabel}
+                onClick={onHide}
+              >
+                <PanelRight className="size-3.5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" sideOffset={4}>
+              {hideLabel}
+            </TooltipContent>
+          </Tooltip>
+        </div>
       </div>
       {activeTab ? (
         <NativeChatSidePanelContent kind={activeTab.kind} />

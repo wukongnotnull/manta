@@ -25483,6 +25483,24 @@
         "showMore": "Show more",
         "starModel": "Star {{model}}",
         "unstarModel": "Remove {{model}} from starred"
+      },
+      "sidePanel": {
+        "toggle": "Side panel",
+        "changes": "Changes",
+        "browser": "Browser",
+        "files": "Files",
+        "terminal": "Terminal",
+        "sideChat": "Side chat",
+        "backgroundTasks": "Background tasks",
+        "contentPending": "This session tool opens here as the panel integrations land.",
+        "newTab": "New tab",
+        "hide": "Hide side panel",
+        "expand": "Expand side panel",
+        "restore": "Restore side panel",
+        "panel": "Side panel",
+        "closeTab": "Close tab",
+        "emptyTitle": "Open a session tool",
+        "emptyBody": "Use + to open Changes, Browser, Files, Terminal, Side chat, or Background tasks here."
       }
     },
     "tab": {

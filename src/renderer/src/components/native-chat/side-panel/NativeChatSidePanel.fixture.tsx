@@ -11,6 +11,7 @@ import {
 const INITIAL_STATE: NativeChatSidePanelState = {
   open: true,
   width: 380,
+  expanded: false,
   activeTabId: 'changes',
   tabs: [
     { id: 'changes', kind: 'changes' },
@@ -33,7 +34,10 @@ function PanelScene(): React.JSX.Element {
           state={state}
           onOpenKind={(kind) => setState((current) => openNativeChatSidePanelKind(current, kind))}
           onCloseTab={(tabId) => setState((current) => closeNativeChatSidePanelTab(current, tabId))}
-          onHide={() => setState((current) => ({ ...current, open: false }))}
+          onHide={() => setState((current) => ({ ...current, open: false, expanded: false }))}
+          onToggleExpanded={() =>
+            setState((current) => ({ ...current, expanded: !current.expanded }))
+          }
         />
       ) : null}
     </div>

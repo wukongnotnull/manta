@@ -121,7 +121,7 @@ export function NativeChatPaneHeader({
           : undefined
   return (
     <div
-      className="pane-title-bar z-20"
+      className="pane-title-bar z-20 border-b border-chat-composer-border"
       data-chromeless=""
       data-active-pane={focused ? '' : undefined}
       data-pane-title-surface={light ? 'light' : 'dark'}
@@ -206,26 +206,28 @@ export function NativeChatPaneHeader({
           </TooltipContent>
         </Tooltip>
         <NativeChatSettingsButton />
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="pane-title"
-              size="icon-xs"
-              aria-label={sidePanelLabel}
-              aria-pressed={sidePanelOpen}
-              onClick={(event) => {
-                event.stopPropagation()
-                setSidePanelOpen(!sidePanelOpen)
-              }}
-            >
-              <PanelRight className="size-3" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={4}>
-            {sidePanelLabel}
-          </TooltipContent>
-        </Tooltip>
+        {!sidePanelOpen ? (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="pane-title"
+                size="icon-xs"
+                aria-label={sidePanelLabel}
+                aria-pressed={false}
+                onClick={(event) => {
+                  event.stopPropagation()
+                  setSidePanelOpen(true)
+                }}
+              >
+                <PanelRight className="size-3" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" sideOffset={4}>
+              {sidePanelLabel}
+            </TooltipContent>
+          </Tooltip>
+        ) : null}
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
