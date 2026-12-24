@@ -66,6 +66,16 @@ export function openNativeChatSidePanelKind(
   }
 }
 
+/** Shortcut behavior: show the tool, or hide the panel when that tool is already in front. */
+export function toggleNativeChatSidePanelKind(
+  state: NativeChatSidePanelState,
+  kind: NativeChatSidePanelKind
+): NativeChatSidePanelState {
+  return state.open && state.activeTabId === sidePanelTabId(kind)
+    ? { ...state, open: false }
+    : openNativeChatSidePanelKind(state, kind)
+}
+
 export function selectNativeChatSidePanelTab(
   state: NativeChatSidePanelState,
   tabId: string

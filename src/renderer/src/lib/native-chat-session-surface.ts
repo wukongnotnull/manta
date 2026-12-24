@@ -1,0 +1,29 @@
+import type { AppState } from '@/store/types'
+import type { Tab } from '../../../shared/workspace-layout/tab-groups/tab-types'
+import { isStructuredTab } from '../../../shared/agent-session/view/structured-agent-session-tab'
+
+/** The tab the workspace's focused tab group shows. */
+export function selectFocusedTab(state: AppState, worktreeId: string | null): Tab | null {
+  if (!worktreeId) {
+    return null
+  }
+  const groups = state.groupsByWorktree[worktreeId]
+  const groupId = state.activeGroupIdByWorktree[worktreeId] ?? groups?.[0]?.id
+  const tabId = groups?.find((group) => group.id === groupId)?.activeTabId
+  return (tabId && state.unifiedTabsByWorktree[worktreeId]?.find((t) => t.id === tabId)) || null
+}
+
+/** The native chat in the workspace's focused tab group, if that group shows one. */
+export function selectFocusedChatTab(state: AppState, worktreeId: string | null): Tab | null {
+  const tab = selectFocusedTab(state, worktreeId)
+  return tab && isStructuredTab(tab) ? tab : null
+}
+
+/** Session and new-session pages, where the chat side panel replaces the right sidebar. */
+export function isNativeChatSessionSurface(state: AppState): boolean {
+  return (
+    state.activeView === 'new-session' ||
+    (state.activeView === 'terminal' &&
+      selectFocusedChatTab(state, state.activeWorktreeId) !== null)
+  )
+}

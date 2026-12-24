@@ -31,6 +31,8 @@ export type TabBarProps = {
   onOpenEntry?: (args: TabCreateEntryArgs) => Promise<void>
   terminalOnly?: boolean
   showAgentLaunchItems?: boolean
+  /** Native chat pages open tools from their side panel instead of this menu. */
+  hideNewTabMenu?: boolean
   onNewFileTab?: () => void
   onOpenFileTab?: () => void
   onSetCustomTitle: (tabId: string, title: string | null) => void

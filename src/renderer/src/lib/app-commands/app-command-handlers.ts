@@ -17,6 +17,8 @@ import {
 } from '../../components/sidebar/workspace-card/identity/child-workspaces-toggle-target'
 import { requestTerminalTabRename } from '../../components/tab-bar/terminal-tabs/terminal-tab-rename-request'
 import { useAppStore } from '../../store/index'
+import { isNativeChatSessionSurface } from '@/lib/native-chat-session-surface'
+import { createNativeChatSidePanelShortcuts } from './native-chat-side-panel-shortcuts'
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
 import { readRuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
 import type { usePluginCommands } from '@/store/plugins/catalog/plugin-contribution-catalog'
@@ -96,7 +98,10 @@ export function createAppCommandHandlers(
     workspaceChromeActive
   } = state
   const floatingWorkspaceFocused = isFloatingWorkspacePanelFocused()
-  const rightSidebarRevealable = rightSidebarVisibility.canRevealRightSidebar(state)
+  // Chat pages hide the right sidebar; their side panel takes its shortcuts.
+  const nativeChatSurface = isNativeChatSessionSurface(useAppStore.getState())
+  const rightSidebarRevealable =
+    !nativeChatSurface && rightSidebarVisibility.canRevealRightSidebar(state)
   const claim = (actionId: KeybindingActionId, run: () => void): boolean => {
     input?.preventDefault()
     if (
@@ -306,6 +311,7 @@ export function createAppCommandHandlers(
           : revealRightSidebarTab('sidebar.sourceControl.toggle', 'source-control')
     ],
     ['sidebar.checks.toggle', () => revealRightSidebarTab('sidebar.checks.toggle', 'checks')],
-    ['sidebar.ports.toggle', () => revealRightSidebarTab('sidebar.ports.toggle', 'ports')]
+    ['sidebar.ports.toggle', () => revealRightSidebarTab('sidebar.ports.toggle', 'ports')],
+    ...(nativeChatSurface ? createNativeChatSidePanelShortcuts(claim) : [])
   ])
 }

@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { CollapsedSidebarHeaderSpacer } from '@/app-shell/chrome/CollapsedSidebarHeaderSpacer'
 import TabBar from '../../tab-bar/TabBar'
+import { isStructuredTab } from '../../../../../shared/agent-session/view/structured-agent-session-tab'
 import { TabGroupStripActions } from './TabGroupStripActions'
 import { TabWindowStripChips } from './TabWindowStripChips'
 import { useTabGroupWorkspaceModel } from '../workspace-model/useTabGroupWorkspaceModel'
@@ -233,6 +234,7 @@ export function TabGroupHeaderStrip({
               activeBrowserTabId={activeTab?.contentType === 'browser' ? activeTab.entityId : null}
               activeSimulatorTabId={activeTab?.contentType === 'simulator' ? activeTab.id : null}
               activeTabType={activeTab ? toVisibleTabType(activeTab.contentType) : 'editor'}
+              hideNewTabMenu={activeTab ? isStructuredTab(activeTab) : false}
               onActivateFile={commands.activateEditor}
               onCloseFile={commands.closeItem}
               onActivateBrowserTab={commands.activateBrowser}

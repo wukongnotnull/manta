@@ -27,8 +27,6 @@ import type { NativeChatStructuredViewProps } from '../../native-chat-view-types
 import { aiVaultTitleOfSession } from '../../../../../../shared/ai-vault/contracts/ai-vault-session-title'
 import type { NativeChatHandOff } from './use-native-chat-hand-off'
 import { NativeChatStartedInStrip } from '../NativeChatStartedInStrip'
-import { appStoreActions } from '@/store/actions'
-import { SidebarToggleIcon } from '@/components/icons/SidebarToggleIcon'
 
 const HEADER_STYLE: React.CSSProperties & Record<'--orca-pane-title-bg', string> = {
   '--orca-pane-title-bg': 'var(--chat-canvas)'
@@ -89,7 +87,6 @@ export function NativeChatPaneHeader({
     'settings',
     (settings) => settings?.nativeChatContinueInTerminalButton !== false
   )
-  const rightSidebarOpen = useAppStoreKey('rightSidebarOpen')
   const [activityOpen, setActivityOpen] = useNativeChatActivityOpen()
   const [sidePanelOpen, setSidePanelOpen] = useNativeChatSidePanelOpen()
   const activityLabel = t('components.native-chat.activity.toggle', 'Activity panel')
@@ -101,10 +98,6 @@ export function NativeChatPaneHeader({
   const handOffLabel = t(
     'components.agentSessionContinuation.handOffToAnotherAgent',
     'Hand off to agent'
-  )
-  const rightSidebarLabel = t(
-    'auto.components.right.sidebar.index.e8e2e4ce74',
-    'Toggle right sidebar'
   )
   // Whose Home this chat is: on a shared agent the Home slot is the viewer's own.
   const homeOf = hostedChat && homeRule && bot ? botHomeOfSession(bot, nativeChat.sessionId) : null
@@ -246,26 +239,6 @@ export function NativeChatPaneHeader({
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={4}>
             {activityLabel}
-          </TooltipContent>
-        </Tooltip>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="pane-title"
-              size="icon-xs"
-              aria-label={rightSidebarLabel}
-              aria-pressed={rightSidebarOpen}
-              onClick={(event) => {
-                event.stopPropagation()
-                appStoreActions.toggleRightSidebar()
-              }}
-            >
-              <SidebarToggleIcon side="right" size={12} />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={4}>
-            {rightSidebarLabel}
           </TooltipContent>
         </Tooltip>
       </div>

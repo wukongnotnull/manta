@@ -3,7 +3,6 @@ import { Brain, ChevronRight, FileText, Folder, GitBranch, Laptop, Shapes } from
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
-import { appStoreActions } from '@/store/actions'
 import type { NativeChatMessage } from '../../../../../shared/native-chat/native-chat-types'
 import type {
   AgentJournalRenderItem,
@@ -15,6 +14,10 @@ import { useNativeChatChangedFileOpen } from '../files/use-native-chat-changed-f
 import { getRelativePathInsideRoot } from '@/lib/path'
 import { useNativeChatFileOpen } from '../links/actions/native-chat-link-click-context'
 import { nativeChatEditFileBaseName } from '../../../../../shared/native-chat/tools/native-chat-edit-model'
+import {
+  openNativeChatSidePanelKind,
+  setNativeChatSidePanelState
+} from '../side-panel/native-chat-side-panel-state'
 import {
   useNativeChatSessionOutputs,
   type NativeChatSessionOutputFile
@@ -194,8 +197,7 @@ function ChangesSection({ worktreeId }: { worktreeId: string | null }): React.JS
   const lineTotal = useAppStoreEntry('gitBranchLineTotalByWorktree', worktreeId)
   const fileCount = status?.length ?? 0
   const openSourceControl = (): void => {
-    appStoreActions.setRightSidebarOpen(true)
-    appStoreActions.setRightSidebarTab('source-control')
+    setNativeChatSidePanelState((state) => openNativeChatSidePanelKind(state, 'changes'))
   }
   return (
     <ActivitySection name={t('components.native-chat.activity.changes', 'Changes')}>

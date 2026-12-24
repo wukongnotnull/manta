@@ -220,7 +220,7 @@ export function AppWorkspaceShell(props: {
               {/* Why: overflow-clip (not hidden) so focus or scrollIntoView can't scroll the frame and expose a strip below the page. */}
               <div className="relative flex flex-1 min-w-0 min-h-0 overflow-clip">
                 {/* Match the open sidebar header’s alignment to prevent toggle jitter. */}
-                {showsFloatingRightSidebarToggle(layout) && (
+                {layout.showRightSidebarControls && showsFloatingRightSidebarToggle(layout) && (
                   <div
                     data-window-controls-inset=""
                     className="absolute top-0 z-10 flex h-(--app-header-height) items-center"
