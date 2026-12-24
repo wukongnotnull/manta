@@ -79,7 +79,6 @@ export function LineageGuidesFixturePreview({
           <div
             key={row.rowKey}
             className="relative"
-            data-worktree-lineage-row={frame.guides ? '' : undefined}
             style={{
               paddingTop: frame.before,
               paddingBottom: frame.closing + frame.after

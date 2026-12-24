@@ -17,8 +17,7 @@ import {
   FLUSH_CARD_MIN_CONTENT_INSET,
   NEW_CARD_MIN_CONTENT_INSET,
   WORKTREE_CARD_SURFACE_LEFT_INSET,
-  LINEAGE_CHILDREN_INLINE_OFFSET,
-  LEGACY_STATUS_LANE_CENTER
+  LINEAGE_CHILDREN_INLINE_OFFSET
 } from '../rows/indentation'
 
 export type LineageRowFrame = {
@@ -31,30 +30,7 @@ export type LineageRowFrame = {
   before: number
   after: number
   closing: number
-  guides: LineageRowGuides | null
 }
-
-/** One ancestor line passing through a row; rows share their parent's tail so building is O(1). */
-export type LineageRail = { readonly x: number; readonly next: LineageRail | null }
-
-/** Tree connector x-offsets (row-relative px) that tie a nested workspace to its parent. */
-export type LineageRowGuides = {
-  // Ancestors whose later children sit below this row, so their line passes straight through.
-  rails: LineageRail | null
-  // The elbow from the immediate parent's line into this row's card.
-  branch: { x: number; to: number; last: boolean } | null
-  // This row's own line down to its first visible child.
-  stem: number | null
-}
-
-// Why: children inset LINEAGE_CHILDREN_INLINE_OFFSET from the parent's status lane, so the lane
-// center sits this far left of the child surface (w-5 new-style lane vs size-4 legacy dot).
-const NEW_STYLE_GUIDE_OFFSET = 8
-const LEGACY_GUIDE_OFFSET = LINEAGE_CHILDREN_INLINE_OFFSET - LEGACY_STATUS_LANE_CENTER
-// Why: ends the elbow on the child card's left border (ml-1 margin + 1px border).
-const BRANCH_END_INSET = WORKTREE_CARD_SURFACE_LEFT_INSET
-// Why: a compact line has no branch icon, so its tick runs to its own status glyph; CSS trims it by the glyph's ink.
-const COMPACT_TICK_END = BRANCH_END_INSET + FLUSH_CARD_MIN_CONTENT_INSET + LEGACY_STATUS_LANE_CENTER
 
 export type LineageRowProjection = ReturnType<typeof buildLineageRowProjection>
 
@@ -145,8 +121,7 @@ export function buildLineageRowProjection(
       contentIndent,
       before,
       after: rowGap,
-      closing: 0,
-      guides: null
+      closing: 0
     })
     if (isWorkspace) {
       stack.push(index)
@@ -163,39 +138,6 @@ export function buildLineageRowProjection(
       }
       const next = frames[index + 1]
       frame.after = next?.root === frame.root ? 0 : rowGap
-    }
-    const guideOffset = statusLane || v2 ? NEW_STYLE_GUIDE_OFFSET : LEGACY_GUIDE_OFFSET
-    const guideX = (index: number) => frames[index].left - guideOffset
-    for (let index = 0; index < frames.length; index += 1) {
-      const frame = frames[index]
-      const hasChildren = frame.end > index && frames[index + 1]?.parent === index
-      if (frame.parent === null && !hasChildren) {
-        continue
-      }
-      let rails: LineageRail | null = null
-      let branch: LineageRowGuides['branch'] = null
-      const parent = frame.parent
-      if (parent !== null) {
-        branch = {
-          x: guideX(index),
-          to: frame.left + (compactLine ? COMPACT_TICK_END : BRANCH_END_INSET),
-          last: frame.end === frames[parent].end
-        }
-        // Why: this runs for every row before virtualization, so extend the parent's shared rail list
-        // in O(1) instead of walking or copying ancestors; only visible rows walk it to paint.
-        const parentRails = frames[parent].guides!.rails
-        const grandparent = frames[parent].parent
-        rails =
-          grandparent !== null && frames[parent].end < frames[grandparent].end
-            ? { x: guideX(parent), next: parentRails }
-            : parentRails
-      }
-      frame.guides = {
-        rails,
-        branch,
-        // Why: v2 has no leading status lane, so a parent stem would slice through line 2 text.
-        stem: hasChildren && !v2 ? guideX(index + 1) : null
-      }
     }
   }
   let cachedOccurrencesByIdentity: Map<string, number[]> | null = null

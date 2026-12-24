@@ -279,7 +279,6 @@ export function renderWorktreeVirtualRow(
     >
       <div
         className="relative"
-        data-worktree-lineage-row={frame.guides ? '' : undefined}
         style={{ paddingTop: frame.before, paddingBottom: frame.closing + frame.after }}
       >
         <div className={cn('relative', sourceHidden && 'pointer-events-none opacity-0')}>

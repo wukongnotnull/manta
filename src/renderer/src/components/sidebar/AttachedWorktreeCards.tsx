@@ -184,8 +184,6 @@ export function AttachedWorktreeCards({
                   // A bot's lines carry their identity, so "Reveal current" can find the open one.
                   data-bot-sidebar-line={row.rowKey}
                   data-worktree-window-marker={isWindowMarker ? 'true' : undefined}
-                  data-worktree-lineage-row={frame.guides ? '' : undefined}
-                  data-worktree-lineage-compact={frame.guides ? '' : undefined}
                   className="relative"
                   style={{
                     paddingLeft: frame.left || undefined,
