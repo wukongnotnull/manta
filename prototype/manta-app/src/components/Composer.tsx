@@ -510,7 +510,7 @@ export function Composer({
                         onClick={toggle}
                         {...ariaProps}
                       >
-                        <Icon name="shield" size={15} />
+                        <Icon name={PERMISSION_MODES.find((pm) => pm.id === permissionMode)?.icon ?? "shield"} size={15} />
                       </button>
                     )}
                   />
