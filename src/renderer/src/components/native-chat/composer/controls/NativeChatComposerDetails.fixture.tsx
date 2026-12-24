@@ -7,6 +7,11 @@ import { nativeChatAppearanceStyle } from '../../appearance/native-chat-appearan
 import { NativeChatComposerField } from '../editor/NativeChatComposerField'
 import { NativeChatComposerDetails } from './NativeChatComposerDetails'
 import { NativeChatComposerWorkspace } from './NativeChatComposerWorkspace'
+import {
+  claudeSnapshot,
+  noopOption,
+  sampleEntries
+} from '../../session/options/controls/NativeChatHarnessSwitcher.fixture-shared'
 
 const TAB = 'composer-details-tab'
 const noop = () => {}
@@ -57,8 +62,22 @@ function ComposerHeaderShellPreview(): React.JSX.Element {
         onDictationHoldStart={noop}
         onDictationHoldEnd={noop}
         onSend={noop}
-        sessionOptionsSurface={null}
-        sessionOptionsSnapshot={[]}
+        sessionOptionsSurface={{
+          getSnapshot: () => claudeSnapshot,
+          subscribe: () => () => {},
+          setOption: noopOption,
+          invokeAction: noopOption
+        }}
+        sessionOptionsSnapshot={claudeSnapshot}
+        harnessSwitch={{
+          activeAgent: 'claude',
+          pendingSwitch: null,
+          selectedAgent: 'claude',
+          switching: false,
+          entries: sampleEntries,
+          switchTo: async () => true
+        }}
+        agent="claude"
         composerHeader={<NativeChatComposerWorkspace terminalTabId={TAB} />}
         workspaceFooter={<NativeChatComposerDetails />}
       />

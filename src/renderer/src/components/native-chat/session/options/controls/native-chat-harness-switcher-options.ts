@@ -276,7 +276,6 @@ export function sessionOptionTriggerCopy(
   shownAgentLabel: string | null,
   knownModel: boolean,
   pendingSwitch: NativeChatComposerPickedSwitch | null,
-  pendingSwitchHint: string | null,
   effortLabel: string | null,
   modelTitle: string,
   optionsTitle: string,
@@ -313,6 +312,6 @@ export function sessionOptionTriggerCopy(
       pendingSwitch || knownModel
         ? [modelLabel, agentPart, fullEffort].filter(Boolean).join(' · ')
         : (shownAgentLabel ?? fallback),
-    ariaDescription: [fullEffort, pendingSwitchHint].filter(Boolean).join('. ') || undefined
+    ariaDescription: fullEffort ?? undefined
   }
 }

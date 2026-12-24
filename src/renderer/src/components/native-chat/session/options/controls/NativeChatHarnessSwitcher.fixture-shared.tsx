@@ -9,7 +9,7 @@ import type { NativeChatHarnessSwitchControl } from '../structured/use-native-ch
 
 export const noopSwitch = async (): Promise<boolean> => true
 
-function makeEntry(
+export function makeEntry(
   agent: AgentPickerEntry['agent'],
   label: string,
   models: { id: string; name: string }[],
@@ -63,6 +63,7 @@ export const sampleEntries: AgentPickerEntry[] = [
     ],
     'gpt-6.2-sol'
   ),
+  makeEntry('hermes', 'Hermes', [], ''),
   makeEntry(
     'antigravity',
     'Antigravity',

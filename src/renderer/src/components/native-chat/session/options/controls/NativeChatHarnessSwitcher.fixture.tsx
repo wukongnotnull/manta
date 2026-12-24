@@ -3,6 +3,7 @@ import {
   clickTrigger,
   escapeClosesMenu,
   keyTrigger,
+  makeEntry,
   noopSwitch,
   openCascade,
   pickCascadeEffort,

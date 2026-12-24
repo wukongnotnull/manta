@@ -24,7 +24,11 @@ import {
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
 
-export type PickModel = (entry: AgentPickerEntry, modelId: string, effort?: string) => void
+export type PickModel = (
+  entry: AgentPickerEntry,
+  modelId: string | undefined,
+  effort?: string
+) => void
 
 function menuStatus(
   entry: AgentPickerEntry,
@@ -178,9 +182,12 @@ function CascadeModelRow({
         onFocus={demandEfforts}
       >
         <span className="min-w-0 flex-1 truncate">{modelRow.label}</span>
-        {selected ? <Check className="size-3.5 shrink-0" aria-hidden /> : null}
       </DropdownMenuSubTrigger>
-      <DropdownMenuSubContent collisionPadding={8} className="min-w-40 max-w-64">
+      <DropdownMenuSubContent
+        collisionPadding={8}
+        alignOffset={-5}
+        className="flex min-w-44 max-w-64 flex-col gap-0.5 p-1"
+      >
         <EffortMenuItems
           entry={entry}
           modelRow={modelRow}
@@ -242,10 +249,14 @@ function AgentModelSubmenu({
     <DropdownMenuSubContent
       variant="picker"
       collisionPadding={8}
+      alignOffset={-5}
       className="w-80 max-w-[calc(100vw-1rem)]"
     >
       <ModelSearchInput value={query} onValueChange={setQuery} />
-      <div className="scrollbar-sleek max-h-60 overflow-y-auto p-1">
+      <div
+        className="scrollbar-sleek flex flex-col gap-0.5 overflow-y-auto p-1"
+        style={{ maxHeight: 'min(420px, calc(100vh - 10rem))' }}
+      >
         {rows.length === 0 ? (
           <DropdownMenuItem disabled>
             {query
@@ -290,6 +301,7 @@ export function HarnessAgentMenu({
 }): React.JSX.Element {
   const t = useTranslate()
   const status = menuStatus(entry, t)
+  const models = useMemo(() => agentPickerModels(entry, 'chat'), [entry])
   if (status) {
     return (
       <DropdownMenuItem disabled>
@@ -298,11 +310,20 @@ export function HarnessAgentMenu({
       </DropdownMenuItem>
     )
   }
+  if (models.length === 0) {
+    return (
+      <DropdownMenuItem disabled={disabled} onSelect={() => onPick(entry, undefined)}>
+        <span className="min-w-0 flex-1 truncate">{entry.label}</span>
+        {selectedAgent && !selectedModel ? (
+          <Check className="ml-auto size-3.5 shrink-0" aria-hidden />
+        ) : null}
+      </DropdownMenuItem>
+    )
+  }
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger disabled={disabled}>
         <span className="min-w-0 flex-1 truncate">{entry.label}</span>
-        {selectedAgent ? <Check className="size-3.5 shrink-0" aria-hidden /> : null}
       </DropdownMenuSubTrigger>
       <AgentModelSubmenu
         entry={entry}

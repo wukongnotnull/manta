@@ -21,7 +21,6 @@ export function NativeChatSessionOptionPickerTrigger({
   accessibleName: string
   ariaDescription?: string | null
   tooltipLabel: string
-  pendingSwitchHint?: string | null
   disabled: boolean
   disabledReason: string | null
   dispatched: boolean
@@ -87,7 +86,6 @@ export function NativeChatSessionOptionPickerTrigger({
       <TooltipContent side="top" sideOffset={4}>
         <div className="space-y-0.5">
           <div className="line-clamp-2 max-w-64 break-words">{props.tooltipLabel}</div>
-          {props.pendingSwitchHint ? <div>{props.pendingSwitchHint}</div> : null}
           {props.disabledReason ? <div>{props.disabledReason}</div> : null}
           {props.dispatched ? (
             <div>

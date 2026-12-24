@@ -84,8 +84,12 @@ function HarnessSwitcherMenu({
   const liveModel = selectedLiveValue(model)
   const pickedTarget = harnessSwitch.pickedTargetSelection
 
-  const writeActivePick = (modelId: string, effortValue?: string): void => {
+  const writeActivePick = (modelId: string | undefined, effortValue?: string): void => {
     if (writing || !activeEntry) {
+      return
+    }
+    if (!modelId) {
+      onNotePick()
       return
     }
     const write = (): void => {
@@ -131,7 +135,7 @@ function HarnessSwitcherMenu({
       agent: entry.agent,
       surface: 'chat',
       choices: {
-        model: modelId,
+        ...(modelId ? { model: modelId } : {}),
         ...(effortValue ? { options: { effort: effortValue } } : {})
       }
     }
@@ -140,8 +144,8 @@ function HarnessSwitcherMenu({
     void harnessSwitch.switchTo(entry.agent, picked.options, picked.modelLabel)
   }
 
-  const activeEffortSettable = (modelId: string, value?: string): boolean => {
-    if (!value || !effort) {
+  const activeEffortSettable = (modelId: string | undefined, value?: string): boolean => {
+    if (!modelId || !value || !effort) {
       return true
     }
     return (

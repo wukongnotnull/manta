@@ -157,7 +157,6 @@ function SessionOptionPopover(props: {
   const optionsLabel = harnessSwitch
     ? harnessSwitchOptionsLabel(pendingSwitch, liveEffortLabel, say)
     : liveOptionsLabel
-  const pendingSwitchHint: string | null = null
   const {
     accessibleName,
     tooltipLabel: baseTooltipLabel,
@@ -169,7 +168,6 @@ function SessionOptionPopover(props: {
     shownAgentLabel,
     Boolean(knownModel),
     pendingSwitch,
-    pendingSwitchHint,
     effortLabel,
     modelTitle,
     nativeChatOptionsPillTitle(options, say),
@@ -213,7 +211,6 @@ function SessionOptionPopover(props: {
       modelLabel={modelLabel}
       optionsLabel={optionsLabel}
       tooltipLabel={baseTooltipLabel}
-      pendingSwitchHint={pendingSwitchHint}
       accessibleName={accessibleName}
       ariaDescription={ariaDescription}
       disabled={!canOpen}
@@ -243,7 +240,8 @@ function SessionOptionPopover(props: {
           side="top"
           sideOffset={6}
           collisionPadding={8}
-          className="min-w-41 max-w-64 p-1"
+          density="comfortable"
+          className="flex min-w-41 max-w-64 flex-col gap-0.5 p-1"
           onInteractOutside={focusReturn.onInteractOutside}
           onCloseAutoFocus={focusReturn.onCloseAutoFocus}
           onOpenAutoFocus={() => setRequestedOptionId(null)}
