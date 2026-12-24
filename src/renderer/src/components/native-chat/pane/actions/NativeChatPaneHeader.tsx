@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { MessageSquarePlus, SquareSplitVertical } from 'lucide-react'
+import { LayoutList, MessageSquarePlus, SquareSplitVertical } from 'lucide-react'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -12,6 +12,7 @@ import type { NativeChatTabSession } from '../../../tab-bar/session-actions/tab-
 import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
 import { useStructuredChatPaneActions } from './use-structured-chat-pane-actions'
 import { NativeChatResumeInCliButton } from './NativeChatResumeInCliButton'
+import { useNativeChatActivityOpen } from '../../activity/native-chat-activity-open'
 import { useBotForChatTab } from '../../../bots/bot-workspace'
 import { BotHomeBanner } from '../../../bots/home-chat/BotHomeBanner'
 import { botHomeOfSession, botSharePersonName } from '../../../../../../shared/bots/bot-home-of'
@@ -88,6 +89,8 @@ export function NativeChatPaneHeader({
     (settings) => settings?.nativeChatContinueInTerminalButton !== false
   )
   const rightSidebarOpen = useAppStoreKey('rightSidebarOpen')
+  const [activityOpen, setActivityOpen] = useNativeChatActivityOpen()
+  const activityLabel = t('components.native-chat.activity.toggle', 'Activity panel')
   const documentDark = useDocumentDarkTheme()
   const light = colorScheme ? colorScheme === 'light' : !documentDark
   const split = t('components.native-chat.splitRight', 'Split Right')
@@ -200,6 +203,26 @@ export function NativeChatPaneHeader({
           </TooltipContent>
         </Tooltip>
         <NativeChatSettingsButton />
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="pane-title"
+              size="icon-xs"
+              aria-label={activityLabel}
+              aria-pressed={activityOpen}
+              onClick={(event) => {
+                event.stopPropagation()
+                setActivityOpen((open) => !open)
+              }}
+            >
+              <LayoutList className="size-3" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={4}>
+            {activityLabel}
+          </TooltipContent>
+        </Tooltip>
         <Tooltip>
           <TooltipTrigger asChild>
             <Button

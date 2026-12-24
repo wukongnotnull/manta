@@ -21833,6 +21833,25 @@
     },
     "native-chat": {
       "startedIn": "开始于 {{name}}",
+      "activity": {
+        "toggle": "活动面板",
+        "panel": "会话活动",
+        "environment": "环境",
+        "local": "本地",
+        "instructions": "指令",
+        "memory": "记忆",
+        "outputs": "产出",
+        "outputsEmpty": "智能体产出的文件会显示在这里。",
+        "changes": "变更",
+        "noChanges": "没有未提交的变更",
+        "filesChanged": "{{count}} 个文件",
+        "openSourceControl": "打开源代码管理",
+        "showMore": "显示更多",
+        "showLess": "收起",
+        "deleted": "已删除",
+        "emptyTitle": "这里还没有内容",
+        "emptyBody": "智能体产出的文件和使用的工具会显示在这里。"
+      },
       "install": {
         "checking": "正在检查 {{agent}} 是否已在此主机上就绪…",
         "cliInstall": "安装",

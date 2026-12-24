@@ -22061,6 +22061,25 @@
   "components": {
     "native-chat": {
       "startedIn": "Iniciado en {{name}}",
+      "activity": {
+        "toggle": "Panel de actividad",
+        "panel": "Actividad de la sesión",
+        "environment": "Entorno",
+        "local": "Local",
+        "instructions": "Instrucciones",
+        "memory": "Memoria",
+        "outputs": "Resultados",
+        "outputsEmpty": "Los archivos que cree el agente aparecerán aquí.",
+        "changes": "Cambios",
+        "noChanges": "No hay cambios sin confirmar",
+        "filesChanged": "{{count}} archivos",
+        "openSourceControl": "Abrir control de código fuente",
+        "showMore": "Mostrar más",
+        "showLess": "Mostrar menos",
+        "deleted": "Eliminado",
+        "emptyTitle": "Aún no hay nada aquí",
+        "emptyBody": "Los archivos que creen los agentes y las herramientas que usen aparecerán aquí."
+      },
       "imagePreview": {
         "fileActions": "Acciones de archivo",
         "linkActions": "Acciones de enlace"

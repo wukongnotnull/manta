@@ -54,15 +54,15 @@ import { useNativeChatStructuredComposerTransport } from '@/components/native-ch
 import { BotChatSwitchScopeContext, useBotChatHarnessSwitch } from '../bots/bot-chat-switch'
 import { NativeChatStructuredComposerTabStrips } from '@/components/native-chat/pane/actions/NativeChatStructuredComposerTabStrips'
 import { nativeChatPaneHeader } from '@/components/native-chat/pane/actions/NativeChatPaneHeader'
+import { NativeChatActivityFrame } from '@/components/native-chat/activity/NativeChatActivityFrame'
 import { NativeChatWorkerAutoCloseBanner } from '@/components/native-chat/worker-lifetime/NativeChatWorkerAutoCloseBanner'
 import { structuredAgentSessionReadFailureNotice } from '@/components/native-chat/messages/notices/structured-agent-session-read-failure-notice'
 import { useStructuredAgentSessionDeliveryNotices } from '@/components/native-chat/session/structured/delivery/use-structured-agent-session-delivery-notices'
-import { dispatchWasWithdrawn } from '../../../../shared/agent-session/requests/structured-agent-session-dispatch-rejection'
 import { useNativeChatHostOutage } from '@/components/native-chat/host-access/use-native-chat-host-outage'
 import { useNativeChatHostOutageNotice } from '@/components/native-chat/host-access/use-native-chat-host-outage-notice'
 import { useBotForWorkspace } from '@/components/bots/bot-workspace'
 import { useNativeChatHostSendGate } from '@/components/native-chat/host-access/use-native-chat-host-send-gate'
-import { useStructuredAgentSessionStartFailureFacts } from '@/components/native-chat/messages/notices/use-structured-agent-session-start-failure-facts'
+import { useStructuredSessionStartFailures } from '@/components/native-chat/messages/notices/use-structured-session-start-failures'
 import { pendingPromptsAllUnanswerableHere } from '../../../../shared/agent-session/requests/prompts/agent-session-approval-subject'
 import { NativeChatHostSetupContext } from '@/components/native-chat/host-access/native-chat-host-setup'
 import {
@@ -106,16 +106,11 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
   const hostHeld = hostSendGate.sendBlockedReason !== null
   const submits = useSubmitReveal(controller, provisionalLaunch.retry, hostHeld, focusComposer)
   const promptResponse = useStructuredPromptResponseHold(submits.respond)
-  const needsFailureFacts =
-    submits.queuedMessages.cards.some((card) => card.state === 'returned') ||
-    controller.submissions.some(
-      (submission) => submission.dispatchState === 'rejected' && !dispatchWasWithdrawn(submission)
-    )
   const pairedAsks = { bot: chatBot, sessionId: props.sessionId, session: controller }
-  const startFailures = useStructuredAgentSessionStartFailureFacts(
-    controller.journalItems,
-    needsFailureFacts || activeAgent === 'claude' || activeAgent === 'antigravity',
-    controller.submissions
+  const startFailures = useStructuredSessionStartFailures(
+    controller,
+    submits.queuedMessages.cards,
+    activeAgent
   )
   const deliveryNotices = useStructuredAgentSessionDeliveryNotices({
     ...controller,
@@ -260,145 +255,149 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
       <NativeChatSlackMirrorContext.Provider value={slackMirror}>
         <NativeChatSurface surface={surface} working={controller.isWorking} className="relative">
           <NativeChatSubagentSheetLayer {...subagents.layer}>
-            {nativeChatPaneHeader(activeProps, ownerWorktreeId, colorScheme, handOff)}
-            <NativeChatWorkerAutoCloseBanner pane={activeProps} />
-            <NativeChatDockTranscript>
-              <NativeChatWorkerChipHost chip={subagents.chip}>
-                <NativeChatContextClearFade
-                  clearing={controller.contextClear.clearing && viewState.kind !== 'error'}
-                  overlay={
-                    <NativeChatHostFindContext value={hostFind}>
-                      <NativeChatSurfaceFindBar surface={surface} isVisible={props.isVisible} />
-                    </NativeChatHostFindContext>
-                  }
-                >
-                  {viewState.kind !== 'ready' ? (
-                    <NativeChatHistoryPlaceholder
-                      kind={viewState.kind}
-                      readFailure={readFailure}
-                      cue={historyPhase !== 'unread'}
-                      pane={{ slot: install.slot, agent: install.agent, home }}
-                    />
-                  ) : (
-                    <NativeChatRowActionsProvider
-                      pane={activeProps}
-                      chat={submits.rows}
-                      forks={forks}
-                    >
-                      <NativeChatOrcaStopContext.Provider value={continuation.view}>
-                        <NativeChatHostSetupContext.Provider value={setup}>
-                          <BotChatSwitchScopeContext.Provider value={switchScope}>
-                            <NativeChatWorkerApprovalTimeline
-                              party={nativeChatWorkerApprovalParty(activeProps)}
-                              target={props.target}
-                            >
-                              {(timedRows) => (
-                                <NativeChatSubagentTranscripts
-                                  find={surface.find}
-                                  // A rewind or a /clear replaces the conversation; switching chats reuses the list.
-                                  key={transcriptResetCount}
-                                  paneKey={paneKey}
-                                  ref={submits.messageListRef}
-                                  session={session}
-                                  journalItems={controller.journalItems}
-                                  journalSubmissions={controller.submissions}
-                                  journalLatestTurn={controller.latestTurn}
-                                  journalHostWork={controller.hostWork}
-                                  subagentRoster={controller.subagentRoster}
-                                  railOutline={controller.railOutline}
-                                  isVisible={props.isVisible}
-                                  isWorking={controller.isWorking}
-                                  expandSignal={false}
-                                  workingStartedAt={controller.workingStartedAt}
-                                  settledTurns={controller.settledTurns}
-                                  awaitingInput={prompt === null ? null : 'shown'}
-                                  turnActivity={controller.turnActivity}
-                                  stopping={bot.stopControls.stopping}
-                                  structuredAttachments
-                                  runtimeContext={imageRuntimeContext}
-                                  deliveryNotices={deliveryNotices}
-                                  {...{ turnBot, botHome: bot.kickoff, timedRows, transport }}
-                                  workerChip={<NativeChatWorkerChipSlot />}
-                                />
-                              )}
-                            </NativeChatWorkerApprovalTimeline>
-                          </BotChatSwitchScopeContext.Provider>
-                        </NativeChatHostSetupContext.Provider>
-                      </NativeChatOrcaStopContext.Provider>
-                    </NativeChatRowActionsProvider>
-                  )}
-                </NativeChatContextClearFade>
-              </NativeChatWorkerChipHost>
-            </NativeChatDockTranscript>
-            <NativeChatUsageLimitActionsProvider {...usageProviderProps}>
-              {subagents.dock}
-              <NativeChatPairedServerAskStack {...pairedAsks} />
-              {prompt ? null : (
-                <NativeChatStructuredComposerTabStrips
-                  runtimeContext={imageRuntimeContext}
-                  threadGoal={controller.threadGoal}
-                  transport={transport}
-                  isWorking={controller.isWorking}
-                  isVisible={props.isVisible}
-                  turnId={controller.turnId}
-                  workingStartedAt={controller.workingStartedAt}
-                  target={props.target}
+            <NativeChatActivityFrame controller={controller} worktreeId={ownerWorktreeId ?? null}>
+              {nativeChatPaneHeader(activeProps, ownerWorktreeId, colorScheme, handOff)}
+              <NativeChatWorkerAutoCloseBanner pane={activeProps} />
+              <NativeChatDockTranscript>
+                <NativeChatWorkerChipHost chip={subagents.chip}>
+                  <NativeChatContextClearFade
+                    clearing={controller.contextClear.clearing && viewState.kind !== 'error'}
+                    overlay={
+                      <NativeChatHostFindContext value={hostFind}>
+                        <NativeChatSurfaceFindBar surface={surface} isVisible={props.isVisible} />
+                      </NativeChatHostFindContext>
+                    }
+                  >
+                    {viewState.kind !== 'ready' ? (
+                      <NativeChatHistoryPlaceholder
+                        kind={viewState.kind}
+                        readFailure={readFailure}
+                        cue={historyPhase !== 'unread'}
+                        pane={{ slot: install.slot, agent: install.agent, home }}
+                      />
+                    ) : (
+                      <NativeChatRowActionsProvider
+                        pane={activeProps}
+                        chat={submits.rows}
+                        forks={forks}
+                      >
+                        <NativeChatOrcaStopContext.Provider value={continuation.view}>
+                          <NativeChatHostSetupContext.Provider value={setup}>
+                            <BotChatSwitchScopeContext.Provider value={switchScope}>
+                              <NativeChatWorkerApprovalTimeline
+                                party={nativeChatWorkerApprovalParty(activeProps)}
+                                target={props.target}
+                              >
+                                {(timedRows) => (
+                                  <NativeChatSubagentTranscripts
+                                    find={surface.find}
+                                    // A rewind or a /clear replaces the conversation; switching chats reuses the list.
+                                    key={transcriptResetCount}
+                                    paneKey={paneKey}
+                                    ref={submits.messageListRef}
+                                    session={session}
+                                    journalItems={controller.journalItems}
+                                    journalSubmissions={controller.submissions}
+                                    journalLatestTurn={controller.latestTurn}
+                                    journalHostWork={controller.hostWork}
+                                    subagentRoster={controller.subagentRoster}
+                                    railOutline={controller.railOutline}
+                                    isVisible={props.isVisible}
+                                    isWorking={controller.isWorking}
+                                    expandSignal={false}
+                                    workingStartedAt={controller.workingStartedAt}
+                                    settledTurns={controller.settledTurns}
+                                    awaitingInput={prompt === null ? null : 'shown'}
+                                    turnActivity={controller.turnActivity}
+                                    stopping={bot.stopControls.stopping}
+                                    structuredAttachments
+                                    runtimeContext={imageRuntimeContext}
+                                    deliveryNotices={deliveryNotices}
+                                    {...{ turnBot, botHome: bot.kickoff, timedRows, transport }}
+                                    workerChip={<NativeChatWorkerChipSlot />}
+                                  />
+                                )}
+                              </NativeChatWorkerApprovalTimeline>
+                            </BotChatSwitchScopeContext.Provider>
+                          </NativeChatHostSetupContext.Provider>
+                        </NativeChatOrcaStopContext.Provider>
+                      </NativeChatRowActionsProvider>
+                    )}
+                  </NativeChatContextClearFade>
+                </NativeChatWorkerChipHost>
+              </NativeChatDockTranscript>
+              <NativeChatUsageLimitActionsProvider {...usageProviderProps}>
+                {subagents.dock}
+                <NativeChatPairedServerAskStack {...pairedAsks} />
+                {prompt ? null : (
+                  <NativeChatStructuredComposerTabStrips
+                    runtimeContext={imageRuntimeContext}
+                    threadGoal={controller.threadGoal}
+                    transport={transport}
+                    isWorking={controller.isWorking}
+                    isVisible={props.isVisible}
+                    turnId={controller.turnId}
+                    workingStartedAt={controller.workingStartedAt}
+                    target={props.target}
+                    focusComposer={focusComposer}
+                  />
+                )}
+                {composerShown ? null : <NativeChatPromptSlotNotices notices={notices} />}
+                {subagents.promptSlot(
+                  <NativeChatStructuredPromptCard
+                    key={prompt ? `${prompt.itemId}:${prompt.revision}` : undefined}
+                    {...{ prompt, promptResponse }}
+                    awaitingAuthority={controller.awaitingPromptAuthority}
+                    declineReply={{ send: transport.send, sessionId: props.sessionId, agentLabel }}
+                    onCancel={() => cancelStructuredPrompt(controller, prompt)}
+                    shouldFocus={!promptsUnanswerable && props.isVisible && props.isFocusedGroup}
+                    answerInputRef={questionAnswerInputRef}
+                    attachTo={{
+                      target: props.target,
+                      paneKey,
+                      tabId: props.tabId,
+                      worktreeId: ownerWorktreeId ?? undefined,
+                      sessionId: props.sessionId,
+                      runtimeEnvironmentId: transport.runtimeEnvironmentId
+                    }}
+                  />
+                )}
+                {nativeChatStructuredAsyncQuestion(
+                  activeProps,
+                  controller,
+                  session,
+                  transport,
+                  submits
+                )}
+                <NativeChatQueuedMessageList
+                  controller={submits.queuedMessages}
+                  chatWorktreeId={ownerWorktreeId ?? null}
+                  agentName={agentLabel}
+                  statedFailures={startFailures}
+                  steerHeld={bot.stopControls.stopping || hostHeld}
+                  hideSwitchBadge={hidePreWorkSwitchUi}
                   focusComposer={focusComposer}
+                  editAttachTo={{ terminalTabId: props.tabId, agent: activeAgent, transport }}
                 />
-              )}
-              {composerShown ? null : <NativeChatPromptSlotNotices notices={notices} />}
-              {subagents.promptSlot(
-                <NativeChatStructuredPromptCard
-                  key={prompt ? `${prompt.itemId}:${prompt.revision}` : undefined}
-                  {...{ prompt, promptResponse }}
-                  awaitingAuthority={controller.awaitingPromptAuthority}
-                  declineReply={{ send: transport.send, sessionId: props.sessionId, agentLabel }}
-                  onCancel={() => cancelStructuredPrompt(controller, prompt)}
-                  shouldFocus={!promptsUnanswerable && props.isVisible && props.isFocusedGroup}
-                  answerInputRef={questionAnswerInputRef}
-                  attachTo={{
-                    target: props.target,
-                    paneKey,
-                    tabId: props.tabId,
-                    worktreeId: ownerWorktreeId ?? undefined,
-                    sessionId: props.sessionId,
-                    runtimeEnvironmentId: transport.runtimeEnvironmentId
-                  }}
+                <NativeChatStructuredDockFooter
+                  pane={activeProps}
+                  paneKey={paneKey}
+                  composerRef={composerRef}
+                  composerShown={composerShown}
+                  botServerDown={botServerDown}
+                  hostOutage={hostOutage}
+                  install={install}
+                  setupFailedInCard={viewState.kind === 'ready' && bot.setupFailed}
+                  composerStopControls={bot.stopControls.composer}
+                  steerHead={
+                    bot.stopControls.stopping ? undefined : submits.queuedMessages.steerHead
+                  }
+                  transport={transport}
+                  notices={notices}
+                  messages={session.messages}
                 />
-              )}
-              {nativeChatStructuredAsyncQuestion(
-                activeProps,
-                controller,
-                session,
-                transport,
-                submits
-              )}
-              <NativeChatQueuedMessageList
-                controller={submits.queuedMessages}
-                chatWorktreeId={ownerWorktreeId ?? null}
-                agentName={agentLabel}
-                statedFailures={startFailures}
-                steerHeld={bot.stopControls.stopping || hostHeld}
-                hideSwitchBadge={hidePreWorkSwitchUi}
-                focusComposer={focusComposer}
-                editAttachTo={{ terminalTabId: props.tabId, agent: activeAgent, transport }}
-              />
-              <NativeChatStructuredDockFooter
-                pane={activeProps}
-                paneKey={paneKey}
-                composerRef={composerRef}
-                composerShown={composerShown}
-                botServerDown={botServerDown}
-                hostOutage={hostOutage}
-                install={install}
-                setupFailedInCard={viewState.kind === 'ready' && bot.setupFailed}
-                composerStopControls={bot.stopControls.composer}
-                steerHead={bot.stopControls.stopping ? undefined : submits.queuedMessages.steerHead}
-                transport={transport}
-                notices={notices}
-                messages={session.messages}
-              />
-            </NativeChatUsageLimitActionsProvider>
+              </NativeChatUsageLimitActionsProvider>
+            </NativeChatActivityFrame>
           </NativeChatSubagentSheetLayer>
           {handOff.dialog}
           <NativeChatRewindDialogHost controller={controller.rewind.dialogController} />

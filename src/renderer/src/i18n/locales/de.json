@@ -22912,6 +22912,25 @@
     },
     "native-chat": {
       "startedIn": "Gestartet in {{name}}",
+      "activity": {
+        "toggle": "Aktivitätspanel",
+        "panel": "Sitzungsaktivität",
+        "environment": "Umgebung",
+        "local": "Lokal",
+        "instructions": "Anweisungen",
+        "memory": "Gedächtnis",
+        "outputs": "Ausgaben",
+        "outputsEmpty": "Dateien, die der Agent erstellt, erscheinen hier.",
+        "changes": "Änderungen",
+        "noChanges": "Keine nicht committeten Änderungen",
+        "filesChanged": "{{count}} Dateien",
+        "openSourceControl": "Quellcodeverwaltung öffnen",
+        "showMore": "Mehr anzeigen",
+        "showLess": "Weniger anzeigen",
+        "deleted": "Gelöscht",
+        "emptyTitle": "Noch nichts hier",
+        "emptyBody": "Dateien, die Agenten erstellen, und Werkzeuge, die sie verwenden, erscheinen hier."
+      },
       "install": {
         "checking": "Es wird geprüft, ob {{agent}} auf diesem Host bereit ist…",
         "cliInstall": "Installieren",

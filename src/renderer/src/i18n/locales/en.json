@@ -23029,6 +23029,25 @@
     },
     "native-chat": {
       "startedIn": "Started in {{name}}",
+      "activity": {
+        "toggle": "Activity panel",
+        "panel": "Session activity",
+        "environment": "Environment",
+        "local": "Local",
+        "instructions": "Instructions",
+        "memory": "Memory",
+        "outputs": "Outputs",
+        "outputsEmpty": "Files the agent makes will show up here.",
+        "changes": "Changes",
+        "noChanges": "No uncommitted changes",
+        "filesChanged": "{{count}} files",
+        "openSourceControl": "Open Source Control",
+        "showMore": "Show more",
+        "showLess": "Show less",
+        "deleted": "Deleted",
+        "emptyTitle": "Nothing here yet",
+        "emptyBody": "Files agents make and tools they use will show up here."
+      },
       "install": {
         "checking": "Checking whether {{agent}} is ready on this host…",
         "cliInstall": "Install",

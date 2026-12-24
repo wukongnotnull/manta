@@ -21840,6 +21840,25 @@
     },
     "native-chat": {
       "startedIn": "{{name}} で開始",
+      "activity": {
+        "toggle": "アクティビティパネル",
+        "panel": "セッションアクティビティ",
+        "environment": "環境",
+        "local": "ローカル",
+        "instructions": "インストラクション",
+        "memory": "メモリ",
+        "outputs": "出力",
+        "outputsEmpty": "エージェントが作成したファイルがここに表示されます。",
+        "changes": "変更",
+        "noChanges": "コミットされていない変更はありません",
+        "filesChanged": "{{count}} 個のファイル",
+        "openSourceControl": "ソース管理を開く",
+        "showMore": "もっと見る",
+        "showLess": "折りたたむ",
+        "deleted": "削除済み",
+        "emptyTitle": "まだ何もありません",
+        "emptyBody": "エージェントが作成したファイルや使用したツールがここに表示されます。"
+      },
       "install": {
         "checking": "このホストで {{agent}} の準備ができているか確認しています…",
         "cliInstall": "インストール",

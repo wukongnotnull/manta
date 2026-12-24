@@ -23012,6 +23012,25 @@
     },
     "native-chat": {
       "startedIn": "開始於 {{name}}",
+      "activity": {
+        "toggle": "活動面板",
+        "panel": "會話活動",
+        "environment": "環境",
+        "local": "本機",
+        "instructions": "指令",
+        "memory": "記憶",
+        "outputs": "產出",
+        "outputsEmpty": "智慧體產出的檔案會顯示在這裡。",
+        "changes": "變更",
+        "noChanges": "沒有未提交的變更",
+        "filesChanged": "{{count}} 個檔案",
+        "openSourceControl": "開啟原始碼管理",
+        "showMore": "顯示更多",
+        "showLess": "收起",
+        "deleted": "已刪除",
+        "emptyTitle": "這裡還沒有內容",
+        "emptyBody": "智慧體產出的檔案和使用的工具會顯示在這裡。"
+      },
       "install": {
         "checking": "正在檢查 {{agent}} 是否已在此主機上準備就緒…",
         "cliInstall": "安裝",

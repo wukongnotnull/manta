@@ -22905,6 +22905,25 @@
     },
     "native-chat": {
       "startedIn": "{{name}} içinde başlatıldı",
+      "activity": {
+        "toggle": "Etkinlik paneli",
+        "panel": "Oturum etkinliği",
+        "environment": "Ortam",
+        "local": "Yerel",
+        "instructions": "Talimatlar",
+        "memory": "Bellek",
+        "outputs": "Çıktılar",
+        "outputsEmpty": "Aracının oluşturduğu dosyalar burada görünecek.",
+        "changes": "Değişiklikler",
+        "noChanges": "Commitlenmemiş değişiklik yok",
+        "filesChanged": "{{count}} dosya",
+        "openSourceControl": "Kaynak kontrolünü aç",
+        "showMore": "Daha fazla göster",
+        "showLess": "Daha az göster",
+        "deleted": "Silindi",
+        "emptyTitle": "Henüz burada bir şey yok",
+        "emptyBody": "Aracıların oluşturduğu dosyalar ve kullandıkları araçlar burada görünecek."
+      },
       "install": {
         "checking": "{{agent}} ajanının bu ana makinede hazır olup olmadığı denetleniyor…",
         "cliInstall": "Yükle",

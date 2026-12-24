@@ -1,0 +1,43 @@
+import type { NativeChatMessage } from '../../../../../shared/native-chat/native-chat-types'
+import type {
+  AgentJournalRenderItem,
+  AgentJournalSubmission
+} from '../../../../../shared/agent-session/journal/agent-session-journal-types'
+import type { AgentSessionLatestTurn } from '../../../../../shared/agent-session/agent-session-wire'
+import { NativeChatActivityPanel } from './NativeChatActivityPanel'
+import { useNativeChatActivityOpen } from './native-chat-activity-open'
+
+/** The controller fields the activity column reads, structurally typed against the session's controller. */
+export type NativeChatActivityController = {
+  messages: readonly NativeChatMessage[]
+  journalItems: readonly AgentJournalRenderItem[] | undefined
+  submissions: readonly AgentJournalSubmission[]
+  latestTurn?: AgentSessionLatestTurn | null
+}
+
+/** Splits the chat surface into the conversation column and the toggleable activity column. */
+export function NativeChatActivityFrame({
+  controller,
+  worktreeId,
+  children
+}: {
+  controller: NativeChatActivityController
+  worktreeId: string | null
+  children: React.ReactNode
+}): React.JSX.Element {
+  const [open] = useNativeChatActivityOpen()
+  return (
+    <div className="flex min-h-0 min-w-0 flex-1 flex-row">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
+      {open ? (
+        <NativeChatActivityPanel
+          messages={controller.messages}
+          journalItems={controller.journalItems}
+          journalSubmissions={controller.submissions}
+          latestTurn={controller.latestTurn}
+          worktreeId={worktreeId}
+        />
+      ) : null}
+    </div>
+  )
+}

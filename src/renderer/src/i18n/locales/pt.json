@@ -24156,6 +24156,25 @@
     },
     "native-chat": {
       "startedIn": "Iniciado em {{name}}",
+      "activity": {
+        "toggle": "Painel de atividade",
+        "panel": "Atividade da sessão",
+        "environment": "Ambiente",
+        "local": "Local",
+        "instructions": "Instruções",
+        "memory": "Memória",
+        "outputs": "Saídas",
+        "outputsEmpty": "Os arquivos criados pelo agente aparecerão aqui.",
+        "changes": "Alterações",
+        "noChanges": "Nenhuma alteração não confirmada",
+        "filesChanged": "{{count}} arquivos",
+        "openSourceControl": "Abrir controle de código-fonte",
+        "showMore": "Mostrar mais",
+        "showLess": "Mostrar menos",
+        "deleted": "Excluído",
+        "emptyTitle": "Nada aqui ainda",
+        "emptyBody": "Os arquivos criados pelos agentes e as ferramentas usadas aparecerão aqui."
+      },
       "taskList": {
         "title": "Tarefas",
         "completed": "Concluída",
