@@ -22060,6 +22060,7 @@
   },
   "components": {
     "native-chat": {
+      "startedIn": "Iniciado en {{name}}",
       "imagePreview": {
         "fileActions": "Acciones de archivo",
         "linkActions": "Acciones de enlace"

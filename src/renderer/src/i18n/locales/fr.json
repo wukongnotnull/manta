@@ -22689,6 +22689,7 @@
   },
   "components": {
     "native-chat": {
+      "startedIn": "Démarré dans {{name}}",
       "imagePreview": {
         "fileActions": "Actions sur le fichier",
         "linkActions": "Actions sur le lien"

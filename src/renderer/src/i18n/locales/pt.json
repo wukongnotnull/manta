@@ -24155,6 +24155,7 @@
       "useKnownId": "Usar o ID de usuário conhecido \"{{value0}}\""
     },
     "native-chat": {
+      "startedIn": "Iniciado em {{name}}",
       "taskList": {
         "title": "Tarefas",
         "completed": "Concluída",

@@ -23670,6 +23670,7 @@
       "useKnownId": "Использовать известный ID пользователя «{{value0}}»"
     },
     "native-chat": {
+      "startedIn": "Запущено в {{name}}",
       "install": {
         "checking": "Проверяем готовность {{agent}} на этом сервере…",
         "cliInstall": "Установить",

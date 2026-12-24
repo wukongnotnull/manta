@@ -22904,6 +22904,7 @@
       "useKnownId": "Bilinen \"{{value0}}\" kullanıcı kimliğini kullan"
     },
     "native-chat": {
+      "startedIn": "{{name}} içinde başlatıldı",
       "install": {
         "checking": "{{agent}} ajanının bu ana makinede hazır olup olmadığı denetleniyor…",
         "cliInstall": "Yükle",

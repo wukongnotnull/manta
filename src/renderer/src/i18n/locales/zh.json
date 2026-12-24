@@ -21773,6 +21773,7 @@
       }
     },
     "native-chat": {
+      "startedIn": "开始于 {{name}}",
       "install": {
         "checking": "正在检查 {{agent}} 是否已在此主机上就绪…",
         "cliInstall": "安装",

@@ -21839,6 +21839,7 @@
       }
     },
     "native-chat": {
+      "startedIn": "{{name}} で開始",
       "install": {
         "checking": "このホストで {{agent}} の準備ができているか確認しています…",
         "cliInstall": "インストール",

@@ -21849,6 +21849,7 @@
       }
     },
     "native-chat": {
+      "startedIn": "{{name}}에서 시작",
       "install": {
         "checking": "이 호스트에서 {{agent}}이(가) 준비되었는지 확인하는 중…",
         "cliInstall": "설치",

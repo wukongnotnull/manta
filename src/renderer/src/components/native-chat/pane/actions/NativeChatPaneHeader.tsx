@@ -23,6 +23,7 @@ import { useBotHomeRuleApplies } from '@/lib/bot-host-status'
 import { NativeChatSettingsButton } from '../../appearance/NativeChatSettingsButton'
 import type { NativeChatStructuredViewProps } from '../../native-chat-view-types'
 import type { NativeChatHandOff } from './use-native-chat-hand-off'
+import { NativeChatStartedInStrip } from '../NativeChatStartedInStrip'
 
 const HEADER_STYLE: React.CSSProperties & Record<'--orca-pane-title-bg', string> = {
   '--orca-pane-title-bg': 'var(--chat-canvas)'
@@ -194,19 +195,24 @@ export function nativeChatPaneHeader(
   colorScheme: React.CSSProperties['colorScheme'],
   handOff?: NativeChatHandOff
 ): React.JSX.Element | null {
-  return view.isVisible && worktreeId && view.groupId && !view.contextMenuActions ? (
-    <NativeChatPaneHeader
-      tabId={view.tabId}
-      worktreeId={worktreeId}
-      groupId={view.groupId}
-      nativeChat={{ sessionId: view.sessionId, agent: view.agent }}
-      focused={view.isFocusedGroup}
-      colorScheme={colorScheme}
-      handOff={
-        handOff?.available
-          ? { open: handOff.open, disabled: handOff.preparing || handOff.dialog !== null }
-          : undefined
-      }
-    />
-  ) : null
+  return (
+    <>
+      {view.isVisible && worktreeId && view.groupId && !view.contextMenuActions ? (
+        <NativeChatPaneHeader
+          tabId={view.tabId}
+          worktreeId={worktreeId}
+          groupId={view.groupId}
+          nativeChat={{ sessionId: view.sessionId, agent: view.agent }}
+          focused={view.isFocusedGroup}
+          colorScheme={colorScheme}
+          handOff={
+            handOff?.available
+              ? { open: handOff.open, disabled: handOff.preparing || handOff.dialog !== null }
+              : undefined
+          }
+        />
+      ) : null}
+      <NativeChatStartedInStrip ownerWorktreeId={worktreeId} />
+    </>
+  )
 }
