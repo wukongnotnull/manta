@@ -16,7 +16,7 @@ import { RecentsView } from "./components/RecentsView";
 import { ScheduledTaskForm } from "./components/ScheduledTaskForm";
 import { ScheduledView } from "./components/ScheduledView";
 import { SettingsModal } from "./components/SettingsModal";
-import { SkillsView } from "./components/SkillsView";
+import { CapabilityLibrary } from "./components/CapabilityLibrary";
 import { TasksView } from "./components/TasksView";
 import { useSidePanels, type SidePanelKind } from "./components/SidePanel";
 import { Sidebar } from "./components/Sidebar";
@@ -32,7 +32,6 @@ import {
   INITIAL_PLUGINS,
   INITIAL_AGENTS,
   INITIAL_HOSTS,
-  INITIAL_SKILLS,
   INITIAL_TASKS,
   INITIAL_TASK_PROJECTS,
   INITIAL_TASK_INBOX,
@@ -52,7 +51,6 @@ import type {
   ModelOption,
   NavRoute,
   PermissionMode,
-  PluginItem,
   ProjectItem,
   ResolvedTheme,
   ScheduledTaskItem,
@@ -101,7 +99,6 @@ export default function App() {
   const [codeFolders, setCodeFolders] = useState<CodeFolderGroup[]>(INITIAL_CODE_FOLDERS);
   const [artifacts, setArtifacts] = useState<ArtifactRecord[]>([]);
   const [scheduledTasks, setScheduledTasks] = useState<ScheduledTaskItem[]>(INITIAL_SCHEDULED);
-  const [plugins, setPlugins] = useState<PluginItem[]>(INITIAL_PLUGINS);
   const [sections, setSections] = useState<NamedGroup[]>([]);
   const [groups, setGroups] = useState<NamedGroup[]>([]);
   const [renameRequest, setRenameRequest] = useState<{ id: string; nonce: number } | null>(null);
@@ -1708,7 +1705,7 @@ export default function App() {
             )}
 
             {route.mode === "code" && route.view === "skills" && (
-              <SkillsView skills={INITIAL_SKILLS} onShowToast={showToast} />
+              <CapabilityLibrary onShowToast={showToast} />
             )}
 
             {route.mode === "code" && route.view === "mobile" && (
@@ -1716,28 +1713,11 @@ export default function App() {
             )}
             {route.mode === "code" && route.view === "plugins" && (
               <PluginsView
-                plugins={plugins}
+                plugins={INITIAL_PLUGINS}
                 onShowToast={showToast}
                 onCreateWithClaude={() => {
-                  setComposerText("Help me create a plugin.");
+                  setComposerText("帮我创建一个 Manta 平台扩展。");
                   navigate({ mode, view: "new" });
-                }}
-                onAddPlugin={(kind) => {
-                  const next: PluginItem = {
-                    id: `plug-${Date.now()}`,
-                    name:
-                      kind === "connector"
-                        ? "Local Workspace Connector"
-                        : "Editorial Review Skill",
-                    kind,
-                    description:
-                      kind === "connector"
-                        ? "Read-only local workspace index for the prototype."
-                        : "Checks prose tone and semantic token usage.",
-                    status: "connected",
-                  };
-                  setPlugins((prev) => [next, ...prev]);
-                  showToast(`Added ${next.name}`);
                 }}
               />
             )}

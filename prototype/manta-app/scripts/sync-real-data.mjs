@@ -3,7 +3,9 @@
 // into src/data/realData.local.ts for the prototype. Safe: read-only CLI calls.
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { collectInstalledSkills } from "./sync-skills.mjs";
+import { saveCapabilities } from "./capabilities.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -62,6 +64,144 @@ function shortBranch(ref) {
 }
 
 const esc = (s) => JSON.stringify(s ?? "");
+
+function pluginDataRoot() {
+  const home = process.env.HOME || process.env.USERPROFILE || "";
+  if (process.platform === "darwin") return path.join(home, "Library/Application Support/Manta");
+  if (process.platform === "win32") {
+    return path.join(process.env.APPDATA || path.join(home, "AppData", "Roaming"), "Manta");
+  }
+  return path.join(process.env.XDG_CONFIG_HOME || path.join(home, ".config"), "Manta");
+}
+
+function readJson(file) {
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+const CATEGORY_TYPE_MAP = {
+  themes: "themes",
+  terminalThemes: "themes",
+  iconThemes: "icons",
+  syntaxes: "languages",
+  languages: "languages",
+  languagePacks: "translations",
+  translations: "translations",
+  customEditors: "editors",
+  newFiles: "editors",
+  mcpServers: "integrations",
+  hooks: "integrations",
+  events: "integrations",
+  panels: "commands",
+  commands: "commands",
+  keybindings: "commands",
+  statusBarItems: "commands",
+  vmRecipes: "machines",
+};
+
+function cleanCategories(values) {
+  return [...new Set((values || []).filter((v) => v && v !== "official"))];
+}
+
+function categoriesFromContributes(contributes) {
+  return cleanCategories((contributes || []).map((c) => CATEGORY_TYPE_MAP[c.kind]).filter(Boolean));
+}
+
+function categoriesFromTypes(types) {
+  const out = [];
+  for (const type of types || []) {
+    if (type === "app-theme" || type === "terminal-theme") out.push("themes");
+    else if (type === "icon-theme") out.push("icons");
+    else if (type === "syntax") out.push("languages");
+    else if (type === "interface-language") out.push("translations");
+    else if (type === "editor") out.push("editors");
+    else if (type === "panel" || type === "worker" || type === "instructions") out.push("commands");
+    else if (type === "mcp") out.push("integrations");
+  }
+  return cleanCategories(out);
+}
+
+function capabilityKinds(capabilities) {
+  return (capabilities || []).map((c) => (typeof c === "string" ? c : c?.kind)).filter(Boolean);
+}
+
+function readPluginCatalog() {
+  const dataRoot = pluginDataRoot();
+  const snapshotDir = path.join(dataRoot, "plugins-data/marketplaces/snapshots");
+  const stats = readJson(path.join(dataRoot, "plugins-data/plugin-install-stats.json"))?.plugins || {};
+  if (!existsSync(snapshotDir)) return { entries: [], totalCount: 0 };
+  const entries = [];
+  for (const file of readdirSync(snapshotDir).filter((f) => f.endsWith(".json"))) {
+    const marketplace = readJson(path.join(snapshotDir, file))?.marketplace;
+    if (!marketplace?.plugins) continue;
+    const source = /official/i.test(marketplace.name || "") ? "official" : "community";
+    for (const plugin of marketplace.plugins) {
+      const release = plugin.releases?.[0] || {};
+      const categories = cleanCategories(plugin.categories);
+      entries.push({
+        pluginKey: plugin.id,
+        name: release.name || plugin.id,
+        publisher: plugin.id?.split(".")[0],
+        version: release.version ?? undefined,
+        description: plugin.description || "",
+        source,
+        categories: categories.length ? categories : categoriesFromContributes(release.contributes),
+        execution: release.execution ?? undefined,
+        capabilities: capabilityKinds(release.capabilities),
+        installCount: stats[plugin.id]?.installs,
+        updatedAt: release.updatedAt ?? undefined,
+        repository: release.repository ?? undefined,
+        themePreview: release.themePreview ?? undefined,
+      });
+    }
+  }
+  return { entries, totalCount: entries.length };
+}
+
+function installedSource(plugin, catalog) {
+  if (plugin.isDev) return "dev";
+  if (plugin.official || catalog?.source === "official") return "official";
+  if (catalog || plugin.source?.kind === "marketplace") return "community";
+  return "local";
+}
+
+function mergePluginData(pluginList, catalogEntries) {
+  const catalogByKey = new Map(catalogEntries.map((entry) => [entry.pluginKey, entry]));
+  const installed = pluginList.map((p) => {
+    const catalog = catalogByKey.get(p.pluginKey);
+    return {
+      id: `rp-${p.pluginKey}`,
+      pluginKey: p.pluginKey,
+      name: p.name || catalog?.name || p.pluginKey,
+      publisher: p.publisher || catalog?.publisher || undefined,
+      version: p.version || catalog?.version || undefined,
+      description: p.description || catalog?.description || "",
+      installState: "installed",
+      source: installedSource(p, catalog),
+      categories: catalog?.categories?.length ? catalog.categories : categoriesFromTypes(p.types),
+      execution: p.execution || catalog?.execution || undefined,
+      capabilities: capabilityKinds(p.capabilities?.length ? p.capabilities : catalog?.capabilities),
+      installCount: catalog?.installCount,
+      updatedAt: catalog?.updatedAt,
+      repository: p.repository || catalog?.repository || undefined,
+      themePreview: catalog?.themePreview,
+      status: p.status,
+      bundled: p.bundled || undefined,
+    };
+  });
+  const installedKeys = new Set(pluginList.map((p) => p.pluginKey));
+  const available = catalogEntries
+    .filter((entry) => !installedKeys.has(entry.pluginKey))
+    .map((entry) => ({
+      ...entry,
+      id: `cp-${entry.pluginKey}`,
+      installState: "available",
+    }));
+  return [...installed, ...available];
+}
 
 async function main() {
   console.log("sync: querying local Manta via", ORCA);
@@ -207,13 +347,10 @@ async function main() {
     };
   });
 
-  const realPlugins = pluginList.map((p) => ({
-    id: `rp-${p.pluginKey}`,
-    name: p.name,
-    kind: (p.types || []).some((t) => t.includes("connector") || t.includes("mcp")) ? "connector" : "skill",
-    description: p.description || "",
-    status: "connected",
-  }));
+  const catalog = readPluginCatalog();
+  const catalogEntries = catalog.entries;
+  const realPlugins = mergePluginData(pluginList, catalogEntries);
+  console.log(`sync: ${catalog.totalCount} catalog plugins, ${catalogEntries.length} included, ${pluginList.length} installed`);
 
   const realScheduled = autoList.map((t) => ({
     id: `ra-${t.id}`,
@@ -476,40 +613,8 @@ async function main() {
   console.log(`sync: inbox review=${review.length} authoring=${authoring.length} assigned=${assigned.length}`);
 
   // ---- Installed skills (Skills page) ----
-  const { readdirSync, readFileSync, existsSync } = await import("node:fs");
-  const HOME = process.env.HOME;
-  const skillSources = [
-    { dir: `${HOME}/.agents/skills`, source: "personal" },
-    { dir: `${HOME}/.config/devin/skills`, source: "devin" },
-  ];
-  const skills = [];
-  const seenSkills = new Set();
-  for (const { dir, source } of skillSources) {
-    if (!existsSync(dir)) continue;
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const f = `${dir}/${entry.name}/SKILL.md`;
-      if (!existsSync(f)) continue;
-      if (seenSkills.has(entry.name)) continue;
-      seenSkills.add(entry.name);
-      let description = "";
-      try {
-        const head = readFileSync(f, "utf8").slice(0, 3000);
-        const fm = head.match(/^---\n([\s\S]*?)\n---/);
-        if (fm) {
-          const dm = fm[1].match(/description:\s*(?:>-\s*\n)?([\s\S]*?)(?:\n[a-zA-Z_]+:|$)/);
-          if (dm) description = dm[1].replace(/\s+/g, " ").trim();
-        }
-      } catch {}
-      skills.push({
-        id: `skill-${entry.name}`,
-        name: entry.name,
-        description: description.slice(0, 180),
-        source,
-        path: `${dir}/${entry.name}`.replace(HOME, "~"),
-      });
-    }
-  }
+  const skills = await collectInstalledSkills(orcaJson);
+  saveCapabilities(repoList.filter(r => !r.connectionId && (!r.executionHostId || r.executionHostId === "local")).map(r => r.path));
   console.log(`sync: ${skills.length} installed skills`);
 
   // ---- Hosts / agents / worktrees for the new-session composer ----
@@ -591,7 +696,8 @@ async function main() {
   console.log(`sync: ${hosts.length} hosts, ${agentModels.length} agents, ${realWorktrees.length} worktrees, ${Object.keys(realBranches).length} repo branch sets`);
 
 
-  const out = `// GENERATED by scripts/sync-real-data.mjs at ${new Date().toISOString()}
+  const out = `// real-data-schema: 2
+// GENERATED by scripts/sync-real-data.mjs at ${new Date().toISOString()}
 // Real data snapshot from the local Manta install. Do not edit by hand;
 // re-run \`npm run sync-data\` to refresh. This file is gitignored.
 import type {

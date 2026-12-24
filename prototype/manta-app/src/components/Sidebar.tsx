@@ -50,8 +50,8 @@ interface SidebarProps {
 const CODE_NAV_ITEMS = [
   { id: "tasks", label: "任务", icon: "list-checks", view: "tasks" },
   { id: "artifacts", label: "产物", icon: "copy", view: "artifacts" },
-  { id: "skills", label: "技能", icon: "book-open", view: "skills" },
-  { id: "plugins", label: "插件", icon: "squares-four", view: "plugins" },
+  { id: "skills", label: "能力库", icon: "book-open", view: "skills" },
+  { id: "plugins", label: "平台扩展", icon: "squares-four", view: "plugins" },
   { id: "automations", label: "自动化", icon: "clock", view: "scheduled" },
   { id: "mobile", label: "Manta 手机端", icon: "device-mobile", view: "mobile" },
 ] as const;

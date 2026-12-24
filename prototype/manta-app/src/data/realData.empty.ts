@@ -1,3 +1,4 @@
+// real-data-schema: 2
 import type {
   ChatSession,
   CodeFolderGroup,

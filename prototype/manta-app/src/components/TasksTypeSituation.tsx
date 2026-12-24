@@ -1,9 +1,8 @@
-import { useEffect, useRef, useMemo, useState } from "react";
+import { useLayoutEffect, useRef, useMemo, useState } from "react";
 import type { TaskRepoGroup, TaskPullRequest, TaskIssue } from "../types";
 import { Icon } from "./Icons";
 import { PopoverMenu } from "./PopoverMenu";
 import {
-  RailButton,
   RowShell,
   labelHue,
   rowMatches,
@@ -11,14 +10,6 @@ import {
   type DetailData,
   type OpenDetail,
 } from "./tasksShared";
-
-// ── The GitHub matrix: type × (situation × repo) ─────────────────────
-// GitHub's new issues/PR UX transposed into claude-classic. Type is the top
-// tab; inside it the left rail carries situations (upper zone) and repos
-// (lower zone), orthogonal filters. The query state — open/closed, author,
-// label, assignee, free text — is one model projected into three control
-// surfaces that stay in sync: token chips, the Open/Closed toggle, and the
-// facet dropdowns. That interop is the soul of the GitHub interaction.
 
 interface TypeRow {
   number: number;
@@ -164,7 +155,6 @@ export function TypeSituation({
   const [situation, setSituation] = useState<SituationKey>("all");
   const [repoSel, setRepoSel] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
-  const [searchFocused, setSearchFocused] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Typed qualifiers extract into the model once they are followed by a
@@ -300,6 +290,8 @@ export function TypeSituation({
   ];
 
   const shown = expanded || text.trim() ? rows : rows.slice(0, CAP);
+  const loaded = allRows.filter(r => qstate === "all" || (r.state === "OPEN") === (qstate === "open")).length;
+  const repoTotal = qstate === "all" ? scopeTotals.open + scopeTotals.closed : scopeTotals[qstate];
   const hidden = rows.length - shown.length;
   const singleRepo = repoSel !== null;
   const multiRemotePool = new Set(allRows.map((r) => r.repoFull)).size > 1;
@@ -324,8 +316,12 @@ export function TypeSituation({
       : []),
   ];
   const dirty =
-    text.trim() !== "" || qstate !== "open" || author !== null || label !== null || assignee !== null;
+    situation !== "all" || repoSel !== null || sortBy !== "created" || sortOrder !== "desc" || text.trim() !== "" || qstate !== "open" || author !== null || label !== null || assignee !== null;
   const clearAll = () => {
+    setSituation("all");
+    setRepoSel(null);
+    setSortBy("created");
+    setSortOrder("desc");
     setQstate("open");
     setAuthor(null);
     setLabel(null);
@@ -333,66 +329,24 @@ export function TypeSituation({
     setText("");
   };
 
-  return (
-    <div className="flex gap-6 items-start">
-      {/* ── left rail ── */}
-      <nav className="sticky top-0 w-[188px] shrink-0 flex flex-col pt-1" aria-label="情境与仓库">
-        {situations.map((sit) => (
-          <RailButton
-            key={sit.key}
-            label={sit.label}
-            bold={sit.key === "all"}
-            active={situation === sit.key}
-            onClick={() => setSituation(sit.key)}
-          />
-        ))}
-        <div className="h-px bg-border-subtle my-2 mx-2" />
-        <div className="px-2.5 pb-1 text-[11px] text-ink-muted">你的仓库</div>
-        <RailButton
-          label="全部"
-          count={railRepos.own.reduce((n, r) => n + r.count, 0)}
-          active={repoSel === null}
-          onClick={() => setRepoSel(null)}
-        />
-        {railRepos.own.map((r) => (
-          <RailButton
-            key={r.data.repoFull}
-            label={r.repoName}
-            count={r.count}
-            active={repoSel === r.data.repoFull}
-            onClick={() => setRepoSel(r.data.repoFull)}
-          />
-        ))}
-        {railRepos.ups.length > 0 && (
-          <>
-            <div className="px-2.5 pb-1 pt-2 text-[11px] text-ink-muted">上游</div>
-            {railRepos.ups.map((r) => (
-              <RailButton
-                key={r.data.repoFull}
-                label={r.data.repoFull}
-                count={r.count}
-                active={repoSel === r.data.repoFull}
-                onClick={() => setRepoSel(r.data.repoFull)}
-              />
-            ))}
-          </>
-        )}
-      </nav>
+  const labelClass = "w-[52px] shrink-0 pt-1.5 text-[11.5px] font-medium text-ink-muted";
+  const choice = (key: string, name: string, active: boolean, pick: () => void, count?: number) => (
+    <button key={key} type="button" aria-pressed={active} onClick={pick} className={`cds-segmented__btn ${active ? "active" : ""}`}>
+      {name}{count !== undefined && <span className="text-ink-muted tabular-nums"> {count.toLocaleString("zh-CN")}</span>}
+    </button>
+  );
 
-      {/* ── content ── */}
-      <div className="flex-1 min-w-0">
+  return (
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-2.5 mb-3">
         {/* search: inline-token box — tokens live inside the field, GitHub-style */}
         <div
-          className="w-full flex items-center flex-wrap gap-1 px-2 py-[3px] mb-2 cursor-text"
-          style={{
-            background: "var(--cds-fill-secondary)",
-            borderRadius: "var(--radius-lg)",
-            boxShadow: searchFocused ? "var(--cds-focus-shadow)" : undefined,
-          }}
+          className="cds-token-input flex-1 min-w-[min(240px,100%)] flex items-center flex-wrap gap-1 px-2 py-[3px] cursor-text"
           onClick={(e) => {
             if (e.target === e.currentTarget) searchInputRef.current?.focus();
           }}
         >
+          <Icon name="magnifying-glass" size={13} className="text-ink-muted shrink-0 mx-0.5 pointer-events-none" />
           {chips.map((c) => (
             <span
               key={`${c.qual}:${c.value}`}
@@ -415,14 +369,10 @@ export function TypeSituation({
             type="text"
             className="flex-1 min-w-[110px] bg-transparent border-0 outline-none text-[12.5px] text-ink-primary placeholder:text-ink-muted py-[2px] px-0.5"
             style={{ fontFamily: "inherit" }}
-            placeholder={chips.length ? "" : "搜索标题或编号，或用 is:open author:x label:y 限定符"}
+            placeholder="搜索标题或编号"
             aria-label="搜索"
             value={text}
-            onFocus={() => setSearchFocused(true)}
-            onBlur={() => {
-              setSearchFocused(false);
-              onSearchSubmit();
-            }}
+            onBlur={onSearchSubmit}
             onChange={(e) => onSearchInput(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") onSearchSubmit();
@@ -439,23 +389,49 @@ export function TypeSituation({
               <Icon name="x" size={11} />
             </button>
           )}
-          <button
-            type="button"
-            aria-label="搜索"
-            onClick={onSearchSubmit}
-            className="bg-transparent border-0 cursor-pointer text-ink-muted hover:text-ink-secondary p-0.5 leading-none flex items-center"
-          >
-            <Icon name="magnifying-glass" size={12} />
-          </button>
         </div>
 
-        {/* filter bar: state segmented + facets */}
-        <div className="flex items-center gap-2 py-1.5 mb-1">
-          <div className="cds-segmented" role="radiogroup" aria-label="状态">
+        <span role="status" className="text-[12px] text-ink-muted tabular-nums">
+          {rows.length !== loaded && `匹配 ${rows.length} 条 · `}本机已载入 {loaded} 条 · 仓库共 {repoTotal.toLocaleString("zh-CN")} 条
+        </span>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-start gap-3">
+            <span className={labelClass}>参与关系</span>
+            <div className="cds-segmented cds-segmented--wrap" role="group" aria-label="参与关系">
+              {situations.map(s => choice(s.key, s.key === "all" ? "全部" : s.label, situation === s.key, () => setSituation(s.key)))}
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <span className={labelClass}>你的仓库</span>
+            <div className="cds-segmented cds-segmented--wrap" role="group" aria-label="你的仓库">
+              {choice("all", "全部", repoSel === null, () => setRepoSel(null), railRepos.own.reduce((n,r) => n + r.count, 0))}
+              {railRepos.own.map(r => choice(r.data.repoFull, r.repoName, repoSel === r.data.repoFull, () => setRepoSel(r.data.repoFull), r.count))}
+            </div>
+          </div>
+          {railRepos.ups.length > 0 && <div className="flex items-start gap-3">
+            <span className={labelClass}>上游仓库</span>
+            <div className="cds-segmented cds-segmented--wrap" role="group" aria-label="上游仓库">
+              {railRepos.ups.map(r => choice(r.data.repoFull, r.data.repoFull, repoSel === r.data.repoFull, () => setRepoSel(r.data.repoFull), r.count))}
+            </div>
+          </div>}
+        </div>
+        <div className="flex flex-wrap items-center gap-3 mt-2 mb-3">
+          <span className="w-[52px] shrink-0 text-[11.5px] font-medium text-ink-muted">状态</span>
+          <div className="cds-segmented cds-segmented--wrap" role="radiogroup" aria-label="状态" onKeyDown={e => {
+            if (!["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+            const buttons = e.currentTarget.querySelectorAll("button");
+            const next = e.target === buttons[0] ? 1 : 0;
+            e.preventDefault();
+            buttons[next].focus();
+            setQstate(next ? "closed" : "open");
+          }}>
             <button
               type="button"
               role="radio"
               aria-checked={qstate === "open"}
+              tabIndex={qstate === "closed" ? -1 : 0}
               onClick={() => setQstate("open")}
               className={`cds-segmented__btn flex items-center gap-1.5 ${qstate === "open" ? "active" : ""}`}
             >
@@ -466,6 +442,7 @@ export function TypeSituation({
               type="button"
               role="radio"
               aria-checked={qstate === "closed"}
+              tabIndex={qstate === "closed" ? 0 : -1}
               onClick={() => setQstate("closed")}
               className={`cds-segmented__btn flex items-center gap-1.5 ${qstate === "closed" ? "active" : ""}`}
             >
@@ -539,14 +516,13 @@ export function TypeSituation({
                 rel="noreferrer"
                 className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] text-ink-secondary hover:bg-[var(--cds-fill-ghost-hover)] transition-colors rounded-lg no-underline"
               >
-                在 GitHub 上查看全部 {(qstate === "closed" ? scopeTotals.closed : qstate === "all" ? scopeTotals.open + scopeTotals.closed : scopeTotals.open).toLocaleString("zh-CN")} 个
+                在 GitHub 上查看全部 {repoTotal.toLocaleString("zh-CN")} 个
                 <Icon name="arrow-up-right" size={11} />
               </a>
             ) : null}
           </div>
         )}
       </div>
-    </div>
   );
 }
 
@@ -609,14 +585,14 @@ function TypeRowView({
 }) {
   const closed = row.state !== "OPEN";
   return (
-    <RowShell dense open={onOpen} start={onStart} dimmed={closed}>
+    <RowShell dense open={onOpen} start={onStart}>
       {closed && (
         <span className="shrink-0 text-ink-muted" title={row.state === "MERGED" ? "已合并" : "已关闭"}>
           <Icon name={row.state === "MERGED" ? "git-merge" : "check"} size={11} />
         </span>
       )}
       <span className="text-[12px] text-ink-muted font-mono shrink-0">#{row.number}</span>
-      <span className="truncate flex-1 min-w-0 text-[13px] text-ink-primary">
+      <span className={`truncate flex-1 min-w-0 text-[13px] ${closed ? "text-ink-secondary" : "text-ink-primary"}`}>
         {row.draft && <span className="text-ink-muted">[草稿] </span>}
         {row.title}
       </span>
@@ -664,13 +640,11 @@ function SortMenu({
   const [reactOpen, setReactOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
-    const raf = requestAnimationFrame(() => {
-      const menu = wrapRef.current?.querySelector<HTMLDivElement>('.cds-popover-menu[role="menu"]');
-      const selected = menu?.querySelector<HTMLButtonElement>('.cds-popover-item[data-selected="true"]');
-      (selected ?? menu?.querySelector<HTMLButtonElement>(".cds-popover-item"))?.focus();
-    });
+    const menu = wrapRef.current?.querySelector<HTMLDivElement>('.cds-popover-menu[role="menu"]');
+    const selected = menu?.querySelector<HTMLButtonElement>('.cds-popover-item[data-selected="true"]');
+    (selected ?? menu?.querySelector<HTMLButtonElement>(".cds-popover-item"))?.focus();
     const onPointerDown = (e: PointerEvent) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
         setOpen(false);
@@ -686,7 +660,6 @@ function SortMenu({
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKey);
     return () => {
-      cancelAnimationFrame(raf);
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKey);
     };
@@ -756,6 +729,11 @@ function SortMenu({
         aria-label="排序"
         hidden={!open}
         onKeyDown={(e) => {
+          if (e.key === "Tab") {
+            triggerBtnRef.current?.focus();
+            close();
+            return;
+          }
           const activeMenu =
             (document.activeElement as HTMLElement | null)?.closest?.('[role="menu"]') ?? e.currentTarget;
           const items = [...activeMenu.querySelectorAll<HTMLButtonElement>(".cds-popover-item")].filter(

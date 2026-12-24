@@ -308,20 +308,50 @@ export interface AgentModelItem {
   error?: string;
 }
 
+export type SkillProvider = "codex" | "claude" | "agent-skills";
+export type SkillSourceKind = "home" | "repo" | "bundled" | "plugin";
+
 export interface SkillItem {
   id: string;
   name: string;
   description: string;
-  source: "personal" | "devin" | "project";
-  path: string;
+  sourceKind: SkillSourceKind;
+  sourceLabel: string;
+  providers: SkillProvider[];
+}
+
+export type PluginInstallState = "installed" | "available";
+export type PluginSourceKind = "official" | "community" | "local" | "dev";
+export type PluginExecutionKind = "data" | "declarative" | "sandboxed-ui" | "trusted-worker";
+
+export interface PluginThemePreview {
+  label: string;
+  base: "dark" | "light";
+  background: string;
+  foreground: string;
+  accent: string;
+  surface: string;
 }
 
 export interface PluginItem {
   id: string;
+  pluginKey?: string;
   name: string;
-  kind: "connector" | "skill";
+  publisher?: string;
+  version?: string;
   description: string;
-  status: "connected" | "available";
+  installState: PluginInstallState;
+  source: PluginSourceKind;
+  categories: string[];
+  execution?: PluginExecutionKind;
+  capabilities?: string[];
+  installCount?: number;
+  updatedAt?: string;
+  repository?: string;
+  themePreview?: PluginThemePreview[];
+  status?: "running" | "idle" | "pending" | "disabled" | "errored" | "invalid";
+  bundled?: boolean;
+  kind?: "connector" | "skill";
 }
 
 export interface AppSettingsState {

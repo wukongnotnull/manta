@@ -160,14 +160,14 @@ export function TasksView({ taskRepos, taskProjects, taskInbox, onShowToast }: T
 
         {/* Matrix navigation: 需要你的 is the cross-type inbox GitHub lacks;
             the other three are type tabs with situation × repo rails inside. */}
-        <nav className="flex items-center gap-5 mb-4" aria-label="情境">
+        <nav className="flex flex-wrap items-center gap-x-5 gap-y-1 mb-4" aria-label="情境">
           {tabs.map((t) => (
             <button
               key={t.id}
               type="button"
               aria-current={tab === t.id ? "page" : undefined}
               onClick={() => setTab(t.id)}
-              className={`relative flex items-center gap-1.5 pb-2 pt-1 bg-transparent border-0 cursor-pointer text-[13.5px] transition-colors ${
+              className={`relative flex whitespace-nowrap items-center gap-1.5 pb-2 pt-1 bg-transparent border-0 cursor-pointer text-[13.5px] transition-colors ${
                 tab === t.id ? "text-ink-primary font-medium" : "text-ink-muted hover:text-ink-secondary"
               }`}
             >
@@ -187,7 +187,7 @@ export function TasksView({ taskRepos, taskProjects, taskInbox, onShowToast }: T
           <section aria-label="需要你的">
             {inboxCount === 0 ? (
               <div className="flex items-center gap-2 justify-center py-16 text-ink-muted text-[13.5px]">
-                <Icon name="check" size={15} className="text-green-600" />
+                <Icon name="check" size={15} className="text-success" />
                 没有需要你处理的事项
               </div>
             ) : (
@@ -286,13 +286,13 @@ function ItemDetail({ item, onBack, onStart }: { item: DetailData; onBack: () =>
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 mt-1.5 text-[12px] text-ink-muted">
         <Icon name={item.kind === "pr" ? "git-pull-request" : "circle-dot"} size={12} />
         <span>{kindLabel}</span>
-        <span className="opacity-50">·</span>
+        <span className="text-ink-muted">·</span>
         <span className="font-mono text-[11.5px]">{item.repoFull}</span>
         <span className="font-mono">#{item.number}</span>
-        <span className="opacity-50">·</span>
+        <span className="text-ink-muted">·</span>
         {item.state === "OPEN" || !item.state ? (
-          <span className="inline-flex items-center gap-1 text-green-700 dark:text-green-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-600" />
+          <span className="inline-flex items-center gap-1 text-success">
+            <span className="w-1.5 h-1.5 rounded-full bg-success" />
             {stateLabel}
           </span>
         ) : (
@@ -312,15 +312,15 @@ function ItemDetail({ item, onBack, onStart }: { item: DetailData; onBack: () =>
         {item.author && <span>@{item.author}</span>}
         {item.createdAt && (
           <>
-            <span className="opacity-50">·</span>
+            <span className="text-ink-muted">·</span>
             <span>{timeAgo(item.createdAt)}打开</span>
           </>
         )}
-        <span className="opacity-50">·</span>
+        <span className="text-ink-muted">·</span>
         <span>{timeAgo(item.updatedAt)}更新</span>
         {item.branch && (
           <>
-            <span className="opacity-50">·</span>
+            <span className="text-ink-muted">·</span>
             <span className="inline-flex items-center gap-1 font-mono text-[11.5px]">
               <Icon name="git-branch" size={11} />
               {item.branch}
@@ -329,7 +329,7 @@ function ItemDetail({ item, onBack, onStart }: { item: DetailData; onBack: () =>
         )}
         {item.checks && (
           <>
-            <span className="opacity-50">·</span>
+            <span className="text-ink-muted">·</span>
             <ChecksBadge checks={item.checks} />
           </>
         )}
@@ -376,7 +376,7 @@ function ItemDetail({ item, onBack, onStart }: { item: DetailData; onBack: () =>
               <div key={i}>
                 <div className="flex items-center gap-1.5 text-[12px] mb-2">
                   <span className="font-medium text-ink-secondary">@{c.author}</span>
-                  <span className="text-ink-muted opacity-50">·</span>
+                  <span className="text-ink-muted">·</span>
                   <span className="text-ink-muted">{timeAgo(c.createdAt)}</span>
                 </div>
                 <MarkdownRenderer content={c.body} />

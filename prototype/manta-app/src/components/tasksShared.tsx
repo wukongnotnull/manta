@@ -60,9 +60,9 @@ export function rowMatches(query: string, title: string, number: number) {
 export function ChecksBadge({ checks }: { checks: TaskChecksState }) {
   if (checks === "none") return null;
   const map = {
-    passing: { dot: "bg-green-600", text: "CI 通过", tone: "text-green-700 dark:text-green-400" },
-    failing: { dot: "bg-red-500", text: "CI 失败", tone: "text-red-600 dark:text-red-400" },
-    pending: { dot: "bg-yellow-500", text: "CI 进行中", tone: "text-yellow-700 dark:text-yellow-400" },
+    passing: { dot: "bg-success", text: "CI 通过", tone: "text-success" },
+    failing: { dot: "bg-danger", text: "CI 失败", tone: "text-danger" },
+    pending: { dot: "bg-warning", text: "CI 进行中", tone: "text-warning" },
   } as const;
   const m = map[checks];
   return (
@@ -73,47 +73,28 @@ export function ChecksBadge({ checks }: { checks: TaskChecksState }) {
   );
 }
 
-// Row shell: the whole row opens the in-app detail page; the start button
-// floats above and stops propagation. pointer-events are off inside content
-// so the row owns every click except the button's.
 export function RowShell({
   dense,
   start,
   open,
-  dimmed,
   children,
 }: {
   dense?: boolean;
   start?: () => void;
   open: () => void;
-  dimmed?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={open}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          open();
-        }
-      }}
-      className={`group relative hover:bg-[var(--cds-fill-ghost-hover)] transition-colors rounded-lg cursor-pointer ${dimmed ? "opacity-55" : ""}`}
-    >
-      <div className={`relative z-0 pointer-events-none flex items-center gap-3 ${dense ? "px-3 py-1.5" : "px-4 py-3"}`}>
+    <div className="group relative rounded-lg hover:bg-[var(--cds-fill-ghost-hover)] transition-colors">
+      <button type="button" onClick={open} className={`w-full text-left bg-transparent border-0 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--cds-focus-shadow)] flex items-center gap-3 ${dense ? "px-3 py-1.5" : "px-4 py-3"}`}>
         {children}
-      </div>
+      </button>
       {start && (
         <button
           type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            start();
-          }}
+          onClick={start}
           className={`absolute right-2 top-1/2 -translate-y-1/2 z-[2] cds-btn cds-btn--secondary cds-btn--sm ${
-            dense ? "opacity-0 group-hover:opacity-100 transition-opacity" : ""
+            dense ? "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" : ""
           }`}
         >
           开始
