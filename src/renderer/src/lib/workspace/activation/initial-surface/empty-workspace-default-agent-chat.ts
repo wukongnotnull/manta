@@ -31,9 +31,9 @@ type DefaultChatHost = { target: AgentDetectionTarget; preferences: AgentLaunchP
 function defaultChatHost(state: AppState, worktreeId: string): DefaultChatHost | undefined {
   // Why the owner's copy: a paired host keeps its own default agent.
   const preferences = readAgentLaunchPreferencesForWorktree(state, worktreeId)
-  const chosen = preferences.defaultTuiAgent
-  // Why: only a saved agent asks for a chat here; Auto must not turn catalog order into a launch (#36594).
-  if (!chosen || chosen === 'blank' || !newAgentLaunchesMayOpenChats(state.settings)) {
+  // Chat-first product default: no saved agent auto-picks from the host's detected catalog;
+  // 'blank' stays an explicit opt-out and falls to a shell downstream.
+  if (!newAgentLaunchesMayOpenChats(state.settings)) {
     return undefined
   }
   // Why: an unresolved owner is an unknown host, not the local machine.
