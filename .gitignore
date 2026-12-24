@@ -67,6 +67,7 @@ desktop.ini
 /.cache/typecheck/
 /cloud/.cache/typecheck/
 /.cache/fixtures/
+/.cache/proto-shots/
 /.cache/check-changed.json
 
 *.log
