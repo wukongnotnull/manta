@@ -95,7 +95,7 @@ function Preview({ newCardStyle }: { newCardStyle: boolean }): React.JSX.Element
   )
 }
 
-function lineageFixture(newCardStyle: boolean, collapsedWorktree?: Worktree) {
+function lineageFixture(newCardStyle: boolean, collapsedWorktree?: Worktree, v2 = false) {
   return defineFixture({
     width: 664,
     setup: () => {
@@ -103,7 +103,8 @@ function lineageFixture(newCardStyle: boolean, collapsedWorktree?: Worktree) {
       useAppStore.setState({
         settings: {
           ...getDefaultSettings('/home/fixture'),
-          experimentalNewWorktreeCardStyle: newCardStyle
+          experimentalNewWorktreeCardStyle: newCardStyle,
+          experimentalWorktreeCardV2: v2
         },
         worktreeCardProperties: ['status', 'branch'],
         worktreesByRepo: { [FIXTURE_REPO.id]: worktrees },
@@ -122,3 +123,6 @@ export const legacyRootCollapsed = lineageFixture(false, root)
 export const newExpanded = lineageFixture(true)
 export const newIntermediateCollapsed = lineageFixture(true, intermediate)
 export const newRootCollapsed = lineageFixture(true, root)
+export const v2Expanded = lineageFixture(true, undefined, true)
+export const v2IntermediateCollapsed = lineageFixture(true, intermediate, true)
+export const v2RootCollapsed = lineageFixture(true, root, true)

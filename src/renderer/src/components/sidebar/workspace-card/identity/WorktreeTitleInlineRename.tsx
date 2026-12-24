@@ -190,7 +190,7 @@ export function WorktreeTitleInlineRename({
       <span
         className={cn(
           'relative grid min-w-0 truncate leading-tight text-foreground',
-          showUnreadEmphasis ? 'font-semibold' : 'font-normal',
+          showUnreadEmphasis ? 'font-semibold' : 'font-medium',
           className,
           editingClassName
         )}
@@ -221,8 +221,8 @@ export function WorktreeTitleInlineRename({
   const titleEmphasisClassName = showUnreadEmphasis
     ? 'font-semibold text-foreground'
     : dimReadTitle
-      ? 'font-normal text-foreground/80'
-      : 'font-normal text-foreground'
+      ? 'font-medium text-foreground/80'
+      : 'font-medium text-foreground'
 
   const title = (
     <span

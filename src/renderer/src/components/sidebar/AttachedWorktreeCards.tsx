@@ -5,7 +5,6 @@ import {
   getLineageChildrenInlineStyle,
   LINEAGE_CHILDREN_INLINE_OFFSET
 } from '@/components/sidebar/worktree-list/rows/indentation'
-import { LineageGuides } from '@/components/sidebar/worktree-list/rows/lineage-guides'
 import { buildLineageRowProjection } from '@/components/sidebar/worktree-list/listing/lineage-row-projection'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -221,9 +220,6 @@ export function AttachedWorktreeCards({
                         : undefined
                     }
                   />
-                  {frame.guides && (
-                    <LineageGuides guides={frame.guides} before={frame.before} hidden={false} />
-                  )}
                 </div>
               )
             })}

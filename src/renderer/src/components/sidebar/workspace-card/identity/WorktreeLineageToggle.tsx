@@ -26,7 +26,7 @@ const STATUS_ORDER: readonly WorktreeStatus[] = [
   'interrupted'
 ]
 
-export function WorktreeLineageToggle({
+function WorktreeLineageToggleChip({
   childRefs = EMPTY_CHILD_REFS,
   collapsed,
   ariaLabel,
@@ -43,6 +43,8 @@ export function WorktreeLineageToggle({
   label: string
   count: number
   inline?: boolean
+  /** Strip to a bare caret: the prototype session-row disclosure affordance. */
+  bare?: boolean
   card?: IdentityBadgeProps['card']
   hasHoverDetails?: boolean
   onToggle?: MouseEventHandler<HTMLButtonElement>
@@ -187,4 +189,56 @@ export function WorktreeLineageToggle({
       ) : null}
     </div>
   )
+}
+
+type LineageToggleProps = Parameters<typeof WorktreeLineageToggleChip>[0]
+
+/** Prototype session-row disclosure caret: no chrome, no count, no child-status subscription. */
+function BareLineageCaret({
+  collapsed,
+  ariaLabel,
+  onToggle
+}: {
+  collapsed: boolean
+  ariaLabel: string
+  onToggle?: MouseEventHandler<HTMLButtonElement>
+}): React.JSX.Element {
+  const handlePointerDown = useCallback((event: React.PointerEvent<HTMLButtonElement>) => {
+    event.stopPropagation()
+  }, [])
+  const handleDoubleClick = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault()
+    event.stopPropagation()
+  }, [])
+  return (
+    <button
+      type="button"
+      aria-label={ariaLabel}
+      aria-expanded={!collapsed}
+      className="inline-flex size-4 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-foreground"
+      onPointerDown={handlePointerDown}
+      onDoubleClick={handleDoubleClick}
+      onClick={onToggle}
+    >
+      <ChevronDown
+        className={cn(
+          'size-3 shrink-0 transition-transform motion-reduce:transition-none',
+          collapsed && '-rotate-90'
+        )}
+      />
+    </button>
+  )
+}
+
+export function WorktreeLineageToggle(props: LineageToggleProps): React.JSX.Element {
+  if (props.bare === true) {
+    return (
+      <BareLineageCaret
+        collapsed={props.collapsed}
+        ariaLabel={props.ariaLabel}
+        onToggle={props.onToggle}
+      />
+    )
+  }
+  return <WorktreeLineageToggleChip {...props} />
 }

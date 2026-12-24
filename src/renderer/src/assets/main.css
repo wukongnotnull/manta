@@ -3683,23 +3683,6 @@ html.native-shell .app-layout {
   outline-offset: -1px;
 }
 
-/* #19624: mix text tokens toward sidebar in oklab for theme-stable perceptual dimming; preserve unread amber at full brightness. */
-[data-worktree-sleeping-dim] {
-  color: color-mix(in oklab, var(--worktree-sidebar-foreground) 52%, var(--worktree-sidebar));
-  --foreground: color-mix(
-    in oklab,
-    var(--worktree-sidebar-foreground) 52%,
-    var(--worktree-sidebar)
-  );
-  --muted-foreground: color-mix(
-    in oklab,
-    var(--worktree-sidebar-foreground) 34%,
-    var(--worktree-sidebar)
-  );
-  --muted: color-mix(in oklab, var(--worktree-sidebar-foreground) 5%, var(--worktree-sidebar));
-  --border: color-mix(in oklab, var(--worktree-sidebar-foreground) 5%, var(--worktree-sidebar));
-}
-
 /* Popped-out sidebar marker rows (bots, workspaces, projects): contrast-safe greys with 40% greyscale avatar and window icon that brighten on hover. */
 .window-marker-row {
   --window-marker-name: color-mix(

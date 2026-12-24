@@ -8,7 +8,6 @@ import { createLineageToggleHandlerCache } from '../../workspace-card/identity/w
 import { buildLineageRowProjection } from '../listing/lineage-row-projection'
 import type { WorktreeItemRow } from '../listing/renderable-rows'
 import { renderWorktreeItemRow, type WorktreeItemRowContext } from './item-row'
-import { LineageGuides } from './lineage-guides'
 
 const noop = (): void => {}
 const rowContext: Omit<WorktreeItemRowContext, 'settings' | 'getLineageToggleHandler'> = {
@@ -86,9 +85,6 @@ export function LineageGuidesFixturePreview({
               paddingBottom: frame.closing + frame.after
             }}
           >
-            {frame.guides && (
-              <LineageGuides guides={frame.guides} before={frame.before} hidden={false} />
-            )}
             <div className="relative">{renderWorktreeItemRow(ctx, row, frame)}</div>
           </div>
         )

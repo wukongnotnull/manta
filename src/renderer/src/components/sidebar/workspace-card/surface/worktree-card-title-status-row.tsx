@@ -135,8 +135,6 @@ export function WorktreeCardTitleStatus(): React.JSX.Element | null {
             />
           )}
         </span>
-      ) : !status.offline || (status.showStatus && status.vmState) ? (
-        <LiveTitleTime exceptions={status.exceptions} at={status.at} />
       ) : null}
     </>
   )
