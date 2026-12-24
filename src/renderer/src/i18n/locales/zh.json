@@ -4903,7 +4903,66 @@
         "changedFileCount_one": "{{count}} 个文件",
         "shownCount_one": "已显示 {{count}} 项",
         "gitlabSearchIssues": "搜索 GitLab 议题或 #123",
-        "gitlabSearchMrs": "搜索 GitLab 合并请求"
+        "gitlabSearchMrs": "搜索 GitLab 合并请求",
+        "inbox": {
+          "start": "开始",
+          "draft": "[草稿]",
+          "ciPassing": "CI 通过",
+          "ciFailing": "CI 失败",
+          "ciPending": "CI 进行中",
+          "updatedToday": "今天更新",
+          "waitingDays": "等待 {{days}} 天",
+          "allDone": "没有需要你处理的事项",
+          "reviewSection": "待你评审",
+          "authoringSection": "你的进行中",
+          "assignedSection": "分配给你",
+          "connectMore": "连接 Jira 等更多来源",
+          "needsYou": "需要你的"
+        },
+        "tab": {
+          "needsYou": "需要你的",
+          "aria": "情境"
+        },
+        "typeSearch": {
+          "placeholder": "搜索标题或编号",
+          "aria": "搜索",
+          "clearAll": "清除全部过滤"
+        },
+        "situation": {
+          "all": "全部",
+          "label": "参与关系",
+          "authored": "我创建的",
+          "assigned": "指派给我",
+          "involves": "涉及我",
+          "review": "评审请求"
+        },
+        "repos": {
+          "label": "你的仓库"
+        },
+        "state": {
+          "label": "状态",
+          "open": "Open",
+          "closed": "Closed"
+        },
+        "empty": {
+          "noMatchingPrs": "没有匹配的 Pull Request",
+          "noMatchingIssues": "没有匹配的 Issue",
+          "adjustFilters": "试试调整搜索或过滤条件"
+        },
+        "facet": {
+          "author": "作者",
+          "label": "标签",
+          "assignee": "负责人"
+        },
+        "sort": {
+          "newest": "最新创建",
+          "oldest": "最早创建",
+          "recentlyUpdated": "最近更新",
+          "leastRecentlyUpdated": "最早更新",
+          "mostCommented": "评论最多",
+          "leastCommented": "评论最少",
+          "by": "排序方式"
+        }
       },
       "Terminal": {
         "73768427cf": "关闭",

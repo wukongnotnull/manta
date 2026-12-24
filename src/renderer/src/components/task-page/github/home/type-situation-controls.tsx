@@ -1,0 +1,106 @@
+import { cn } from '@/lib/class-names'
+import { Check, ChevronDown } from 'lucide-react'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem
+} from '@/components/ui/dropdown-menu'
+
+export function Pill({
+  label,
+  count,
+  active,
+  onClick
+}: {
+  label: string
+  count?: number
+  active: boolean
+  onClick: () => void
+}): React.JSX.Element {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        'cursor-pointer rounded-full border px-2.5 py-[3px] text-[12px] transition-colors',
+        active
+          ? 'border-foreground/80 bg-foreground font-medium text-background'
+          : 'border-border/60 bg-transparent text-foreground/80 hover:bg-accent/60'
+      )}
+    >
+      {label}
+      {count != null ? (
+        <span
+          className={cn('tabular-nums', active ? 'text-background/70' : 'text-muted-foreground')}
+        >
+          {' '}
+          {count.toLocaleString()}
+        </span>
+      ) : null}
+    </button>
+  )
+}
+
+export function PillRow({
+  label,
+  children
+}: {
+  label: string
+  children: React.ReactNode
+}): React.JSX.Element {
+  return (
+    <div className="flex items-start gap-3">
+      <span className="w-[52px] shrink-0 pt-1.5 text-[11.5px] font-medium text-muted-foreground">
+        {label}
+      </span>
+      <div className="flex flex-wrap items-center gap-1.5">{children}</div>
+    </div>
+  )
+}
+
+export function FacetSelect({
+  label,
+  value,
+  options,
+  onSelect
+}: {
+  label: string
+  value: string | null
+  options: string[]
+  onSelect: (v: string) => void
+}): React.JSX.Element {
+  if (options.length === 0) {
+    return (
+      <span className="flex items-center gap-1 px-1 text-[12px] text-muted-foreground/70">
+        {label}
+        <ChevronDown className="size-2.5" />
+      </span>
+    )
+  }
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          className={cn(
+            'flex cursor-pointer items-center gap-1 rounded-md border-0 bg-transparent px-1.5 py-1 text-[12px] transition-colors hover:bg-accent/60',
+            value ? 'font-medium text-foreground' : 'text-muted-foreground'
+          )}
+        >
+          {value ? `${label}: ${value}` : label}
+          <ChevronDown className="size-2.5" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="scrollbar-sleek max-h-72 overflow-y-auto">
+        {options.map((option) => (
+          <DropdownMenuItem key={option} onClick={() => onSelect(option)}>
+            <span className="flex-1 truncate">{option}</span>
+            {value === option ? <Check className="size-3.5" /> : null}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
