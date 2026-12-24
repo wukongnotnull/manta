@@ -22,6 +22,7 @@ import { hostlessChatsAreLocal } from '@/lib/workspace/ownership/recorded-worksp
 import { useBotHomeRuleApplies } from '@/lib/bot-host-status'
 import { NativeChatSettingsButton } from '../../appearance/NativeChatSettingsButton'
 import type { NativeChatStructuredViewProps } from '../../native-chat-view-types'
+import { aiVaultTitleOfSession } from '../../../../../../shared/ai-vault/contracts/ai-vault-session-title'
 import type { NativeChatHandOff } from './use-native-chat-hand-off'
 import { NativeChatStartedInStrip } from '../NativeChatStartedInStrip'
 
@@ -59,6 +60,18 @@ export function NativeChatPaneHeader({
   // A bot's chats stay native chats.
   const onBotPage = bot !== null
   const homeRule = useBotHomeRuleApplies(bot)
+  const sessionTitle = useAppStoreEntry('unifiedTabsByWorktree', worktreeId, (tabs) => {
+    const tab = tabs?.find((entry) => entry.id === tabId)
+    if (!tab) {
+      return null
+    }
+    const vault = aiVaultTitleOfSession(
+      tab.aiVaultTitle,
+      nativeChat.agent ?? null,
+      nativeChat.sessionId
+    )
+    return tab.customLabel ?? vault?.title ?? tab.generatedLabel ?? tab.label ?? null
+  })
   const hostedChat = useAppStore((state) => {
     const tab = state.unifiedTabsByWorktree[worktreeId]?.find((entry) => entry.id === tabId)
     return Boolean(
@@ -103,6 +116,11 @@ export function NativeChatPaneHeader({
     >
       {homeOf !== null && bot ? (
         <BotHomeBanner bot={bot} note={homeNote} opensPage={sharedHost === null} />
+      ) : null}
+      {sessionTitle ? (
+        <span className="min-w-0 flex-1 truncate pl-2 text-sm font-medium text-chat-foreground-faint select-none">
+          {sessionTitle}
+        </span>
       ) : null}
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
         {handOff && focused ? (
