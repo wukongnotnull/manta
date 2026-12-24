@@ -51,7 +51,7 @@ const CATEGORY_GROUPS: { id: CategoryFilter; label: string; aliases: string[] }[
 ];
 
 const SOURCES: { id: PluginItem["source"]; label: string; icon: IconName }[] = [
-  { id: "official", get label() { return ui("官方"); }, icon: "shield-check" },
+  { id: "official", get label() { return ui("Orca 官方"); }, icon: "shield-check" },
   { id: "community", get label() { return ui("社区"); }, icon: "share-network" },
   { id: "local", get label() { return ui("本地"); }, icon: "user" },
   { id: "dev", get label() { return ui("开发"); }, icon: "code" },
