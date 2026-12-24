@@ -142,7 +142,7 @@ export function NativeChatSidePanel({
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button type="button" variant="pane-title" size="icon-xs" aria-label={newTabLabel}>
+            <Button type="button" variant="chat-tool" size="icon-xs" aria-label={newTabLabel}>
               <Plus className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
@@ -162,7 +162,7 @@ export function NativeChatSidePanel({
           <TooltipTrigger asChild>
             <Button
               type="button"
-              variant="pane-title"
+              variant="chat-tool"
               size="icon-xs"
               aria-label={hideLabel}
               onClick={onHide}
