@@ -127,7 +127,7 @@ export function SidebarMoreNavButton({
     },
     {
       id: 'mobile',
-      label: t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Orca Mobile'),
+      label: t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Manta Mobile'),
       icon: Smartphone,
       visible: showMobileButton,
       active: activeView === 'mobile',
