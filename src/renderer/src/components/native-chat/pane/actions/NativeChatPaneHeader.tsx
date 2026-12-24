@@ -240,6 +240,9 @@ export function nativeChatPaneHeader(
   colorScheme: React.CSSProperties['colorScheme'],
   handOff?: NativeChatHandOff
 ): React.JSX.Element | null {
+  const headerVisible = Boolean(
+    view.isVisible && worktreeId && view.groupId && !view.contextMenuActions
+  )
   return (
     <>
       {view.isVisible && worktreeId && view.groupId && !view.contextMenuActions ? (
@@ -257,7 +260,7 @@ export function nativeChatPaneHeader(
           }
         />
       ) : null}
-      <NativeChatStartedInStrip ownerWorktreeId={worktreeId} />
+      <NativeChatStartedInStrip ownerWorktreeId={worktreeId} belowFloatingHeader={headerVisible} />
     </>
   )
 }
