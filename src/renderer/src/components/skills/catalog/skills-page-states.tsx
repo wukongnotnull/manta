@@ -1,9 +1,7 @@
 import { BookOpen, Download, RefreshCw } from 'lucide-react'
-import { RailPageNotice } from '@/components/rail-page/RailPage'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
-import { SKILLS_PAGE_COLUMN } from './skills-page-column'
 
 const SKELETON_ROWS = [0, 1, 2, 3, 4, 5, 6, 7]
 
@@ -105,10 +103,8 @@ export function SkillsScanErrorBand({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="border-b border-destructive/30 bg-destructive/10">
-      <div
-        className={cn(SKILLS_PAGE_COLUMN, 'flex flex-wrap items-center justify-between gap-3 py-2')}
-      >
+    <div className="mb-3 rounded-lg border border-destructive/30 bg-destructive/10">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2">
         {/* Announce the detail with the headline. */}
         <div className="min-w-0 flex-1" role="alert">
           <p className={cn('text-xs text-destructive', detail && 'font-medium')}>
@@ -133,14 +129,12 @@ export function SkillsScanErrorBand({
 export function SkillsRemoteShareNotice({ hostLabel }: { hostLabel: string }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <RailPageNotice>
-      <p className="text-xs text-muted-foreground">
-        {t(
-          'auto.components.skills.SkillsPage.remoteShareNotice',
-          'These skills live on {{host}}. Open Skills on that machine to share them.',
-          { host: hostLabel }
-        )}
-      </p>
-    </RailPageNotice>
+    <p className="mb-3 rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+      {t(
+        'auto.components.skills.SkillsPage.remoteShareNotice',
+        'These skills live on {{host}}. Open Skills on that machine to share them.',
+        { host: hostLabel }
+      )}
+    </p>
   )
 }

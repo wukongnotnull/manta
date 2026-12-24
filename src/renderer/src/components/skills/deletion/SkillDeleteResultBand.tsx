@@ -1,10 +1,8 @@
 import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type { SkillDeleteResult } from '../../../../../shared/skills/deletion/skill-delete-contract'
 import { skillDeleteResultLines } from './skill-delete-copy'
-import { SKILLS_PAGE_COLUMN } from '../catalog/skills-page-column'
 
 /** Keep grouped delete failures visible until acted on; a transient toast would lose actionable details. */
 export function SkillDeleteResultBand({
@@ -20,8 +18,8 @@ export function SkillDeleteResultBand({
     return null
   }
   return (
-    <div className="shrink-0 border-b border-border bg-muted/40">
-      <div className={cn(SKILLS_PAGE_COLUMN, 'flex items-start gap-2 py-2')} role="status">
+    <div className="mb-3 rounded-lg border border-border bg-muted/40">
+      <div className="flex items-start gap-2 px-3 py-2" role="status">
         <ul className="min-w-0 flex-1 space-y-0.5 text-xs text-muted-foreground">
           {lines.map((line) => (
             <li key={line.key} className="truncate">

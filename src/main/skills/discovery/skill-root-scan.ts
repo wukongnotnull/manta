@@ -1,0 +1,187 @@
+import { realpath } from 'node:fs/promises'
+import { basename, dirname, relative, sep } from 'node:path'
+import type { DiscoveredSkill } from '../../../shared/skills/discovery/skills'
+import {
+  sourceKindForSkill,
+  sourceLabelForSkill,
+  stablePathId
+} from './skill-discovery-classification'
+import { findSkillFiles } from './skill-root-file-walk'
+import { skillRootExists } from './skill-root-unreadable'
+import { runSkillCandidateTasks } from '../filesystem/skill-candidate-concurrency'
+import {
+  isSkillRootUnavailableError,
+  SkillScanCoalescer,
+  type SkillScanOutcome
+} from './skill-scan-coalescer'
+import { skillDirectoryMaxDepth } from '../../../shared/skills/discovery/skill-discovery-depth'
+import { readSharedSkillSummary, type SkillSummaryReads } from './skill-summary-shared-reads'
+import { bundledSkillNames } from '../../../shared/skills/bundled/bundled-skill-names'
+import type { SkillScanRoot } from './skill-discovery-sources'
+
+// Share fixed home-root scans across workspace panes to bound repeated filesystem walks.
+export const SKILL_ROOT_SCAN_TTL_MS = 10_000
+// A scan builds 26 fixed roots (+1 per relocated home others read) + 17/repo + cwd/plugin roots; the cache must hold whole scans or evict itself. Beyond capacity LRU degrades to repeated repo walks.
+const MAX_CACHED_SKILL_ROOTS = 1_024
+// Unavailable roots are unknown, not empty; retain last answers briefly without pinning permanently dead roots.
+export const LAST_KNOWN_ROOT_SCAN_RETENTION_MS = 5 * 60_000
+
+export type ScannedSkill = DiscoveredSkill & { canonicalSkillFilePath: string }
+
+type RootScan = { exists: boolean; skills: ScannedSkill[]; unavailable?: boolean }
+
+const rootScans = new SkillScanCoalescer<RootScan>(MAX_CACHED_SKILL_ROOTS)
+const lastKnownRootScans = new Map<string, { skills: ScannedSkill[]; recordedAt: number }>()
+
+/** Invalidate after skill mutations. */
+export function clearSkillRootScanCache(): void {
+  rootScans.clear()
+  // Mutation invalidates retained pre-mutation answers too.
+  lastKnownRootScans.clear()
+}
+
+function recordLastKnownRootScan(key: string, scan: RootScan): void {
+  if (!scan.exists) {
+    // Confirmed absence invalidates retained skills or a later stall would resurrect deleted entries.
+    lastKnownRootScans.delete(key)
+    return
+  }
+  // Reinsert to refresh LRU recency.
+  lastKnownRootScans.delete(key)
+  lastKnownRootScans.set(key, { skills: scan.skills, recordedAt: Date.now() })
+  while (lastKnownRootScans.size > MAX_CACHED_SKILL_ROOTS) {
+    const oldestKey = lastKnownRootScans.keys().next().value
+    if (oldestKey === undefined) {
+      break
+    }
+    lastKnownRootScans.delete(oldestKey)
+  }
+}
+
+function readLastKnownRootScan(key: string): ScannedSkill[] {
+  const retained = lastKnownRootScans.get(key)
+  if (!retained) {
+    return []
+  }
+  if (Date.now() - retained.recordedAt > LAST_KNOWN_ROOT_SCAN_RETENTION_MS) {
+    lastKnownRootScans.delete(key)
+    return []
+  }
+  return retained.skills
+}
+
+async function scanRoot(
+  root: SkillScanRoot,
+  signal: AbortSignal,
+  rejectUnreadableRoot: boolean,
+  summaryReads: SkillSummaryReads
+): Promise<ScannedSkill[]> {
+  const maxDepth = skillDirectoryMaxDepth(root.sourceKind)
+  const skillFiles = await findSkillFiles(root.path, maxDepth, signal, { rejectUnreadableRoot })
+  // Bound per-package metadata fan-out so one large root cannot occupy every core.
+  const skills = await runSkillCandidateTasks(
+    skillFiles.map((skillFilePath) => async (): Promise<ScannedSkill | null> => {
+      // Abandoned walks must stop queued realpath/stat/read work too.
+      signal.throwIfAborted()
+      // Canonicalize on the scanning host so symlinked roots cannot duplicate picker rows.
+      const canonicalSkillFilePath = await realpath(skillFilePath).catch(() => skillFilePath)
+      const directoryPath = dirname(skillFilePath)
+      const summary = await readSharedSkillSummary(
+        summaryReads,
+        canonicalSkillFilePath,
+        skillFilePath
+      )
+      if (!summary) {
+        return null
+      }
+      const sourceKind = sourceKindForSkill(root, skillFilePath, { relative, sep })
+      return {
+        id: stablePathId(canonicalSkillFilePath),
+        name: summary.name ?? basename(directoryPath),
+        ...(summary.bundledName ? { bundledName: summary.bundledName } : {}),
+        description: summary.description,
+        // Copy shared root tags before merges so siblings cannot mutate one another.
+        providers: [...root.providers],
+        sourceKind,
+        sourceLabel: sourceLabelForSkill(root, sourceKind),
+        ...(root.pluginName ? { pluginName: root.pluginName } : {}),
+        rootPath: root.path,
+        directoryPath,
+        skillFilePath,
+        installed: true,
+        updatedAt: summary.updatedAt,
+        canonicalSkillFilePath
+      } satisfies ScannedSkill
+    })
+  )
+  return skills.filter((skill): skill is ScannedSkill => skill !== null)
+}
+
+// A path can belong to home and repo roots with different depth; key by sourceKind too.
+function rootScanKey(root: SkillScanRoot): string {
+  return `${root.sourceKind}\0${root.path}`
+}
+
+export async function scanRootShared(
+  root: SkillScanRoot,
+  refresh: boolean,
+  summaryReads: SkillSummaryReads
+): Promise<SkillScanOutcome<RootScan>> {
+  const key = rootScanKey(root)
+  try {
+    const outcome = await rootScans.run(
+      key,
+      { ttlMs: SKILL_ROOT_SCAN_TTL_MS, refresh },
+      async (signal) => {
+        // Why: only a root still serving retained skills reads strictly, so a permanently unreadable root cannot leave install checks unverifiable.
+        const strict = readLastKnownRootScan(key).length > 0
+        const exists = await skillRootExists(root.path, strict)
+        return { exists, skills: exists ? await scanRoot(root, signal, strict, summaryReads) : [] }
+      }
+    )
+    recordLastKnownRootScan(key, outcome.value)
+    return outcome
+  } catch (error) {
+    if (!isSkillRootUnavailableError(error)) {
+      throw error
+    }
+    // One unavailable root must not fail healthy roots. Serve its last answer with explicit uncertainty; an empty list would falsely imply uninstall.
+    return {
+      value: { exists: true, skills: readLastKnownRootScan(key), unavailable: true },
+      cached: false
+    }
+  }
+}
+
+export function mergeScannedSkill(seen: Map<string, DiscoveredSkill>, skill: ScannedSkill): void {
+  // Deduplicate canonical files but retain every contributing root for per-agent visibility.
+  const existing = seen.get(skill.canonicalSkillFilePath)
+  if (!existing) {
+    const { canonicalSkillFilePath, ...publicSkill } = skill
+    // Cached scan objects are shared; copy their arrays into each caller's result.
+    seen.set(canonicalSkillFilePath, {
+      ...publicSkill,
+      providers: [...publicSkill.providers],
+      rootPaths: [skill.rootPath]
+    })
+    return
+  }
+  if (existing.rootPaths && !existing.rootPaths.includes(skill.rootPath)) {
+    existing.rootPaths.push(skill.rootPath)
+  }
+  if (
+    basename(skill.directoryPath) === skill.name &&
+    bundledSkillNames(existing.name).slice(1).includes(basename(existing.directoryPath))
+  ) {
+    existing.directoryPath = skill.directoryPath
+    existing.skillFilePath = skill.skillFilePath
+  }
+  // Merge all provider tags for visibility, using a fresh array so cached roots and sibling skills stay unchanged.
+  const mergedProviders = [...existing.providers]
+  for (const provider of skill.providers) {
+    if (!mergedProviders.includes(provider)) {
+      mergedProviders.push(provider)
+    }
+  }
+  existing.providers = mergedProviders
+}

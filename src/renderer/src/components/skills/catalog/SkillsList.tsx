@@ -160,6 +160,7 @@ export function SkillsList({
         aria-multiselectable={selectionMode !== null || undefined}
         aria-label={t('auto.components.skills.SkillsList.listLabel', 'Skills')}
         aria-orientation="vertical"
+        className="overflow-hidden rounded-xl border border-border bg-card"
       >
         {skills.map((skill, index) => {
           const duplicateNameSelected =

@@ -1,8 +1,8 @@
-import { Download, History, Link2, Share2, Trash2 } from 'lucide-react'
+import { Download, History, Link2, Share2, Trash2, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
-  RailPageHeader,
   RailPageMoreMenu,
   RailPagePrimaryButton,
   RailPageRefreshButton,
@@ -12,8 +12,8 @@ import { useTranslate } from '@/i18n/use-translate'
 import { SkillsSourcesPopover } from './SkillsSourcesPopover'
 import type { SkillSourceInventoryEntry } from './skill-source-inventory'
 
-export function SkillsPageHeader({
-  skillCount,
+/** Prototype capability-library title row: serif page title, scan context underneath, actions at the right. */
+export function CapabilitiesHeader({
   sourceEntries,
   scannedSourceCount,
   hostLabel,
@@ -28,15 +28,13 @@ export function SkillsPageHeader({
   onManageInstalls,
   onOpenSharedLinks
 }: {
-  skillCount: number | null
-  refreshing: boolean
-  onRefresh: () => void
   sourceEntries: readonly SkillSourceInventoryEntry[]
   scannedSourceCount: number
   hostLabel: string | null
   onClose: () => void
+  refreshing: boolean
+  onRefresh: () => void
   onStartShare: () => void
-  /** Disable deletion with a reason until the target and host capability are known. */
   deleteSupported: boolean
   deleteUnsupportedReason: string | null
   onStartDelete: () => void
@@ -51,28 +49,29 @@ export function SkillsPageHeader({
     'Share skills'
   )
   return (
-    <RailPageHeader
-      title={t('auto.components.skills.SkillsPage.f43ad6edf3', 'Skills')}
-      count={skillCount}
-      close={{
-        label: t('auto.components.skills.SkillsPage.closeSkills', 'Close skills'),
-        tooltip: t('auto.components.skills.SkillsPage.closeTooltip', 'Close · Esc'),
-        onClose
-      }}
-      scope={
-        <>
-          {sourceEntries.length > 0 ? (
-            <SkillsSourcesPopover entries={sourceEntries} scannedCount={scannedSourceCount} />
-          ) : null}
-          {hostLabel ? (
-            <span className="min-w-0 truncate text-xs text-muted-foreground" title={hostLabel}>
-              {hostLabel}
-            </span>
-          ) : null}
-        </>
-      }
-      actions={
-        <>
+    <div className="pt-5 pb-1">
+      <div className="flex items-center gap-2.5">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon-toolbar"
+              onClick={onClose}
+              aria-label={t('auto.components.skills.SkillsPage.closeSkills', 'Close skills')}
+              data-rail-page-close=""
+              className="-ml-2 self-start mt-0.5"
+            >
+              <X className="size-4" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={6}>
+            {t('auto.components.skills.SkillsPage.closeTooltip', 'Close · Esc')}
+          </TooltipContent>
+        </Tooltip>
+        <h1 className="min-w-0 flex-1 truncate font-prose text-[26px] leading-8 font-medium tracking-tight text-foreground">
+          {t('auto.components.skills.CapabilitiesHeader.title', 'Skills & plugins')}
+        </h1>
+        <div className="flex shrink-0 items-center gap-1.5">
           <RailPageRefreshButton
             label={t('auto.components.skills.SkillsPage.cb142070b4', 'Refresh')}
             busy={refreshing}
@@ -106,11 +105,11 @@ export function SkillsPageHeader({
                   </DropdownMenuItem>
                 </span>
               </TooltipTrigger>
-              {deleteSupported || !deleteUnsupportedReason ? null : (
-                <TooltipContent side="left" sideOffset={4}>
+              {!deleteSupported && deleteUnsupportedReason ? (
+                <TooltipContent side="left" sideOffset={6}>
                   {deleteUnsupportedReason}
                 </TooltipContent>
-              )}
+              ) : null}
             </Tooltip>
           </RailPageMoreMenu>
           <RailPagePrimaryButton
@@ -119,8 +118,20 @@ export function SkillsPageHeader({
             aria-label={installLabel}
             onClick={onInstallFromLink}
           />
-        </>
-      }
-    />
+        </div>
+      </div>
+      {sourceEntries.length > 0 || hostLabel ? (
+        <div className="mt-1 flex min-w-0 items-center gap-1.5 pl-8 text-xs text-muted-foreground">
+          {sourceEntries.length > 0 ? (
+            <SkillsSourcesPopover entries={sourceEntries} scannedCount={scannedSourceCount} />
+          ) : null}
+          {hostLabel ? (
+            <span className="min-w-0 truncate" title={hostLabel}>
+              {hostLabel}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
   )
 }

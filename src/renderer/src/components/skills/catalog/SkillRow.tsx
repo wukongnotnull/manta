@@ -1,5 +1,13 @@
 import { useId, useRef } from 'react'
-import { ClipboardCopy, FolderOpen, Info, MoreHorizontal, Share2, Trash2 } from 'lucide-react'
+import {
+  BookOpen,
+  ClipboardCopy,
+  FolderOpen,
+  Info,
+  MoreHorizontal,
+  Share2,
+  Trash2
+} from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -173,7 +181,7 @@ export function SkillRow({
             onKeyDown(event)
           }}
           className={cn(
-            'group flex w-full cursor-pointer items-start gap-3 border-b border-border/50 rail-page-row-gutter py-2.5 text-left transition-colors last:border-b-0 hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+            'group flex w-full cursor-pointer items-start gap-3 border-b border-border px-4 py-2.5 text-left transition-colors last:border-b-0 hover:bg-background/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
             selected && 'bg-accent',
             selectionBlocked && 'opacity-60'
           )}
@@ -194,12 +202,15 @@ export function SkillRow({
               />
             </span>
           ) : null}
-          {/* Reserve a metadata column so descriptions truncate before metadata rather than at the window edge. */}
-          <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3">
+          <BookOpen className="mt-0.5 size-[15px] shrink-0 text-muted-foreground" />
+          <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-baseline gap-2">
-              <span className="min-w-0 truncate text-sm font-medium" data-skill-name>
+              <strong
+                className="min-w-0 truncate text-[13px] font-medium text-foreground"
+                data-skill-name
+              >
                 {skill.name}
-              </span>
+              </strong>
               {!skill.installed ? (
                 <Badge variant="outline" className="h-4 shrink-0 px-1 text-[10px]">
                   {t('auto.components.skills.SkillsPage.35b9a724a0', 'Available')}
@@ -218,23 +229,19 @@ export function SkillRow({
                 </Tooltip>
               ) : null}
             </div>
-            <span className="flex shrink-0 items-center gap-2 text-[11px] text-muted-foreground">
-              <span>{sourceKindLabel(skill.sourceKind, t)}</span>
-              <span className="hidden sm:inline" aria-hidden>
-                ·
-              </span>
-              <span className="hidden sm:inline">
-                {skill.providers.map((provider) => providerLabels[provider]).join(', ')}
-              </span>
-              <span aria-hidden>·</span>
+            <p className="min-w-0 truncate text-[12px] text-muted-foreground/80">
+              {skill.description ??
+                t('auto.components.skills.SkillsPage.9963dff6d3', 'No description found.')}
+            </p>
+            <span className="block truncate text-[11px] text-muted-foreground">
+              {skill.providers.map((provider) => providerLabels[provider]).join(' / ')}
+              {' · '}
+              {sourceKindLabel(skill.sourceKind, t)}
+              {' · '}
               <span className="tabular-nums">
                 {formatUpdatedAt(skill.updatedAt, t, intlLocale)}
               </span>
             </span>
-            <p className="col-start-1 min-w-0 truncate text-xs leading-5 text-muted-foreground">
-              {skill.description ??
-                t('auto.components.skills.SkillsPage.9963dff6d3', 'No description found.')}
-            </p>
             {showReason ? (
               <span id={reasonId} className="sr-only">
                 {disabledReason}

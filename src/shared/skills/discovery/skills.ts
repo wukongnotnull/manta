@@ -3,6 +3,7 @@ import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 import type { AgentType } from '../../agent-status/contracts/agent-status-types'
 import type { ProjectExecutionRuntimeResolution } from '../../execution-host/project-execution-runtime'
 import type { SkillSourceLabelCode } from '../../host-copy/host-copy'
+import type { DiscoveredPlugin } from './plugins'
 
 export type SkillProvider = 'codex' | 'claude' | 'agent-skills'
 
@@ -53,6 +54,8 @@ export type SkillDiscoveryResult = {
   skills: DiscoveredSkill[]
   sources: SkillDiscoverySource[]
   scannedAt: number
+  /** Plugin packages on the scanned host; absent on older hosts and WSL scans. */
+  plugins?: DiscoveredPlugin[]
 }
 
 export type SkillDiscoveryTarget = {

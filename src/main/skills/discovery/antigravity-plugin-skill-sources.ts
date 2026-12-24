@@ -28,7 +28,7 @@ const MANIFEST_PATHS: readonly (readonly string[])[] = [
 
 // agy loads only the first manifest that exists, and skips the plugin when that one is not a
 // JSON object or has a non-boolean `disabled`.
-async function readManifest(
+export async function readAntigravityPluginManifest(
   pluginPath: string,
   signal?: AbortSignal
 ): Promise<Record<string, unknown> | null> {
@@ -100,7 +100,7 @@ export async function discoverAntigravityPluginSkillSources(args: {
         return null
       }
       const pluginPath = join(pluginsRoot, folder)
-      const manifest = await readManifest(pluginPath, args.signal)
+      const manifest = await readAntigravityPluginManifest(pluginPath, args.signal)
       if (!manifest || (manifest.disabled === true && !enabledInConfig)) {
         return null
       }
