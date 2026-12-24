@@ -1,0 +1,31 @@
+{
+  "name": "manta-desktop-classic-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev": "node scripts/ensure-real-data.mjs && vite",
+    "dev:desktop": "node scripts/ensure-real-data.mjs && node electron/dev.mjs",
+    "start:desktop": "npm run build && electron .",
+    "build": "node scripts/ensure-real-data.mjs && tsc --noEmit && vite build",
+    "typecheck": "node scripts/ensure-real-data.mjs && tsc --noEmit",
+    "parity": "node scripts/parity-check.mjs",
+    "preview": "vite preview",
+    "sync-data": "node scripts/sync-real-data.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.8.2",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.1.0"
+  }
+}

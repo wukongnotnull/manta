@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Manta 原型 · 任务</title>
+<link rel="stylesheet" href="assets/tokens.css" />
+<link rel="stylesheet" href="assets/proto.css" />
+<style>
+  .board { flex:1; min-height:0; display:flex; gap:12px; padding:14px 20px 20px; overflow-x:auto; }
+  .bcol { width:290px; flex:none; display:flex; flex-direction:column; min-height:0; }
+  .bcol-h { display:flex; align-items:center; gap:7px; padding:2px 4px 8px; font-size:12px; font-weight:600; }
+  .bcol-h .cnt { font-weight:400; color:var(--muted-foreground); }
+  .bcards { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px; min-height:0; padding:1px; }
+  .bcard { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 11px; cursor:pointer; box-shadow:var(--shadow-xs); }
+  .bcard:hover { border-color:var(--input); }
+  .bcard .bt { font-size:13px; font-weight:500; line-height:1.4; }
+  .bcard .bm { display:flex; align-items:center; gap:6px; margin-top:7px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div data-chrome="rail" data-active="tasks"></div>
+  <div class="center">
+    <div class="tbar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <div class="crumb"><span class="semibold">任务</span></div>
+      <div class="spacer"></div>
+      <div class="field" style="width:200px;height:26px"><i data-ic="search" data-ics="14" class="muted"></i><input placeholder="搜索任务…" /></div>
+      <button class="btn h28"><i data-ic="plus" data-ics="14"></i>新建任务</button>
+    </div>
+    <div class="canvas-wrap">
+      <div class="canvas rounded-bottom" style="border-bottom:1px solid var(--sidebar-border)">
+        <div style="display:flex;align-items:center;gap:10px;padding:14px 20px 0">
+          <span class="segtrack"><span class="on">看板</span><span>列表</span><span>日历</span></span>
+          <span class="muted t-xs">来自 Linear、GitHub 与本地工作区的 18 个任务</span>
+          <div style="flex:1"></div>
+          <button class="btn ghost h24"><i data-ic="filter" data-ics="12"></i>筛选</button>
+        </div>
+        <div class="board">
+          <div class="bcol">
+            <div class="bcol-h"><span class="dot clay"></span>待处理 <span class="cnt">5</span></div>
+            <div class="bcards">
+              <div class="bcard" style="border-color:color-mix(in srgb, var(--cds-clay) 35%, transparent)">
+                <div class="bt">批准 semver 升级并验证 git 测试</div>
+                <div class="bm"><span class="pillstatus needyou">Needs you</span><span class="chip mono">manta-desktop</span></div>
+                <div class="bm"><span class="muted t-2xs">dependency-audit · 1m</span></div>
+              </div>
+              <div class="bcard">
+                <div class="bt">回答 OAuth 回调的浏览器选择问题</div>
+                <div class="bm"><span class="pillstatus needyou">Question</span><span class="chip mono">orca-mobile</span></div>
+                <div class="bm"><span class="muted t-2xs">migrate-auth-flow · 14m</span></div>
+              </div>
+              <div class="bcard">
+                <div class="bt">审查 nightly-review 标记的两个潜在问题</div>
+                <div class="bm"><span class="pillstatus violet">Bot</span><span class="muted t-2xs">2h</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="bcol">
+            <div class="bcol-h"><span class="dot amber"></span>进行中 <span class="cnt">4</span></div>
+            <div class="bcards">
+              <div class="bcard">
+                <div class="bt">升级 lockfile 并跑全量类型检查</div>
+                <div class="bm"><span class="pillstatus working">Running</span><span class="chip mono">manta-desktop</span></div>
+                <div class="bm"><span class="muted t-2xs">update-lockfile · 64%</span></div>
+              </div>
+              <div class="bcard">
+                <div class="bt">修复 golden-journeys/auth 的 flaky 测试</div>
+                <div class="bm"><span class="pillstatus working">Running</span><span class="muted t-2xs">fix-flaky-e2e · 31%</span></div>
+              </div>
+              <div class="bcard">
+                <div class="bt">LIN-284 移动端配对页深链接</div>
+                <div class="bm"><span class="chip">Linear</span><span class="chip mono">orca-mobile</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="bcol">
+            <div class="bcol-h"><span class="dot green"></span>待审查 <span class="cnt">3</span></div>
+            <div class="bcards">
+              <div class="bcard">
+                <div class="bt">v0.48 发布说明草稿</div>
+                <div class="bm"><span class="pillstatus done">Ready</span><span class="muted t-2xs">+128 −43</span></div>
+                <div class="bm"><button class="btn outline h24">审查 diff</button><button class="btn ghost h24">打开会话</button></div>
+              </div>
+              <div class="bcard">
+                <div class="bt">设置页键盘导航补全</div>
+                <div class="bm"><span class="pillstatus done">Ready</span><span class="muted t-2xs">7 个文件</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="bcol">
+            <div class="bcol-h"><span class="dot gray"></span>已完成 <span class="cnt">6</span></div>
+            <div class="bcards">
+              <div class="bcard" style="opacity:.65">
+                <div class="bt">Electron 33 升级</div>
+                <div class="bm"><span class="pillstatus neutral">Merged</span><span class="muted t-2xs">PR #482 · 2h</span></div>
+              </div>
+              <div class="bcard" style="opacity:.65">
+                <div class="bt">侧栏密度修复</div>
+                <div class="bm"><span class="pillstatus neutral">Merged</span><span class="muted t-2xs">PR #479 · 4h</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-chrome="statusbar"></div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

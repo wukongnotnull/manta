@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manta 原型 · 仪表盘</title>
+<link rel="stylesheet" href="assets/tokens.css" />
+<link rel="stylesheet" href="assets/proto.css" />
+<style>
+  .dboard { flex:1; min-height:0; display:flex; }
+  .dmain { flex:1; min-width:0; display:flex; flex-direction:column; }
+  .dhead { padding:18px 24px 10px; display:flex; align-items:flex-end; gap:12px; }
+  .stats-row { display:flex; gap:10px; padding:0 24px 14px; }
+  .stat-card { flex:1; border:1px solid var(--border); border-radius:10px; padding:10px 13px; background:var(--card); }
+  .stat-card .n { font-size:22px; font-weight:600; letter-spacing:-0.01em; }
+  .stat-card .l { font-size:11.5px; color:var(--muted-foreground); margin-top:1px; }
+  .filter-row { display:flex; align-items:center; gap:8px; padding:0 24px 10px; }
+  .arows { flex:1; overflow-y:auto; padding:0 24px 40px; min-height:0; }
+  .agroup { font-size:11px; font-weight:500; color:var(--muted-foreground); padding:12px 2px 5px; }
+  .arow {
+    display:flex; align-items:center; gap:12px; padding:9px 12px; border-radius:10px; cursor:pointer;
+    border:1px solid transparent;
+  }
+  .arow:hover { background:var(--accent); }
+  .arow.attn { border-color: color-mix(in srgb, var(--cds-clay) 35%, transparent); background: color-mix(in srgb, var(--cds-clay) 4%, transparent); }
+  .arow .nm { font-size:13.5px; font-weight:500; width:190px; flex:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .arow .sum { flex:1; min-width:0; font-size:12.5px; color:var(--muted-foreground); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .arow .meta { display:flex; align-items:center; gap:8px; flex:none; }
+  .abar { width:56px; height:4px; border-radius:2px; background:color-mix(in srgb, var(--foreground) 10%, transparent); overflow:hidden; }
+  .abar i { display:block; height:100%; background:var(--workspace-status-progress); border-radius:2px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div data-chrome="rail" data-active="workspaces"></div>
+  <div class="center">
+    <div class="tbar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <div class="crumb"><span class="semibold">仪表盘</span><span class="sep muted">/</span><span class="muted">所有 Agent</span></div>
+      <div class="spacer"></div>
+      <div class="field" style="width:220px;height:26px"><i data-ic="search" data-ics="14" class="muted"></i><input placeholder="筛选 agent、仓库、分支…" /></div>
+      <button class="ibtn s22"><i data-ic="panelR" data-ics="14"></i></button>
+    </div>
+
+    <div class="canvas-wrap">
+      <div class="canvas rounded-bottom" style="border-bottom:1px solid var(--sidebar-border)">
+        <div class="dboard">
+          <div class="dmain">
+            <div class="dhead">
+              <div>
+                <div class="t-title">早上好，Wukong</div>
+                <div class="muted t-footnote" style="margin-top:3px">7 个 agent 正在运行，2 个需要你处理，今天已完成 12 个任务。</div>
+              </div>
+              <div style="flex:1"></div>
+              <button class="btn secondary h28"><i data-ic="rotate" data-ics="14"></i>全部恢复</button>
+              <button class="btn h28"><i data-ic="plus" data-ics="14"></i>新建 Agent</button>
+            </div>
+
+            <div class="stats-row">
+              <div class="stat-card"><div class="n" style="color:var(--callout-note)">2</div><div class="l">需要你处理</div></div>
+              <div class="stat-card"><div class="n">7</div><div class="l">运行中</div></div>
+              <div class="stat-card"><div class="n" style="color:var(--workspace-status-review)">5</div><div class="l">待审查</div></div>
+              <div class="stat-card"><div class="n">12</div><div class="l">今日完成</div></div>
+              <div class="stat-card"><div class="n muted" style="color:var(--muted-foreground)">38%</div><div class="l">本周用量 · 2d3h 后重置</div></div>
+            </div>
+
+            <div class="filter-row">
+              <span class="segtrack"><span class="on">全部 24</span><span>需要你 2</span><span>运行中 7</span><span>待审查 5</span><span>完成 10</span></span>
+              <div style="flex:1"></div>
+              <button class="btn ghost h24"><i data-ic="filter" data-ics="12"></i>按仓库分组</button>
+            </div>
+
+            <div class="arows">
+              <div class="agroup">需要你处理</div>
+              <div class="arow attn">
+                <span class="dot clay"></span>
+                <span class="nm">dependency-audit</span>
+                <span class="pillstatus needyou">Needs you</span>
+                <span class="sum">等待批准：pnpm update semver@7.5.4 并重新安装依赖…</span>
+                <span class="meta"><span class="chip mono">manta-desktop</span><span class="muted t-xs">1m</span><button class="btn h24">处理</button></span>
+              </div>
+              <div class="arow attn">
+                <span class="dot clay"></span>
+                <span class="nm">migrate-auth-flow</span>
+                <span class="pillstatus needyou">Question</span>
+                <span class="sum">OAuth 回调应该用系统浏览器还是内嵌 webview？</span>
+                <span class="meta"><span class="chip mono">orca-mobile</span><span class="muted t-xs">14m</span><button class="btn h24">回答</button></span>
+              </div>
+
+              <div class="agroup">运行中</div>
+              <div class="arow">
+                <span class="dot amber"></span>
+                <span class="nm">update-lockfile</span>
+                <span class="pillstatus working">Running</span>
+                <span class="sum">正在运行 pnpm install 并验证类型检查…</span>
+                <span class="meta"><span class="abar"><i style="width:64%"></i></span><span class="chip mono">manta-desktop</span><span class="muted t-xs">1m</span></span>
+              </div>
+              <div class="arow">
+                <span class="dot amber"></span>
+                <span class="nm">fix-flaky-e2e</span>
+                <span class="pillstatus working">Running</span>
+                <span class="sum">第 3 次重跑 golden-journeys/auth，对比 trace 差异…</span>
+                <span class="meta"><span class="abar"><i style="width:31%"></i></span><span class="chip mono">manta-desktop</span><span class="muted t-xs">8m</span></span>
+              </div>
+              <div class="arow">
+                <span class="dot violet"></span>
+                <span class="nm">nightly-review</span>
+                <span class="pillstatus violet">Bot</span>
+                <span class="sum">审查 main 分支过去 24h 的 14 个提交…</span>
+                <span class="meta"><span class="abar"><i style="width:47%"></i></span><span class="chip mono">manta-desktop</span><span class="muted t-xs">22m</span></span>
+              </div>
+              <div class="arow">
+                <span class="dot amber"></span>
+                <span class="nm">docs-translation</span>
+                <span class="pillstatus working">Remote</span>
+                <span class="sum">在 devbox-eu 上翻译 STYLEGUIDE.md 第 3 节…</span>
+                <span class="meta"><span class="abar"><i style="width:82%"></i></span><span class="chip mono">docs</span><span class="chip"><i data-ic="wifi" style="width:10px;height:10px"></i>devbox-eu</span><span class="muted t-xs">31m</span></span>
+              </div>
+
+              <div class="agroup">待审查</div>
+              <div class="arow">
+                <span class="dot green"></span>
+                <span class="nm">release-notes</span>
+                <span class="pillstatus done">Ready</span>
+                <span class="sum">v0.48 发布说明草稿完成，+128 −43 行</span>
+                <span class="meta"><span class="chip mono">manta-desktop</span><span class="muted t-xs">30m</span><button class="btn outline h24">审查</button></span>
+              </div>
+              <div class="arow">
+                <span class="dot green"></span>
+                <span class="nm">keyboard-nav-pass</span>
+                <span class="pillstatus done">Ready</span>
+                <span class="sum">设置页键盘导航补全，7 个文件变更</span>
+                <span class="meta"><span class="chip mono">manta-desktop</span><span class="muted t-xs">1h</span><button class="btn outline h24">审查</button></span>
+              </div>
+
+              <div class="agroup">已完成 · 今天</div>
+              <div class="arow" style="opacity:.65">
+                <span class="dot gray"></span>
+                <span class="nm">bump-electron-33</span>
+                <span class="pillstatus neutral">Merged</span>
+                <span class="sum">PR #482 已合并 · CI 通过</span>
+                <span class="meta"><span class="muted t-xs">2h</span></span>
+              </div>
+              <div class="arow" style="opacity:.65">
+                <span class="dot gray"></span>
+                <span class="nm">sidebar-density-fix</span>
+                <span class="pillstatus neutral">Merged</span>
+                <span class="sum">PR #479 已合并 · 审查者 wukong</span>
+                <span class="meta"><span class="muted t-xs">4h</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-chrome="statusbar"></div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manta 原型 · 设置</title>
+<link rel="stylesheet" href="assets/tokens.css" />
+<link rel="stylesheet" href="assets/proto.css" />
+<style>
+  .set-layout { flex:1; min-height:0; display:flex; }
+  .set-nav { width:200px; flex:none; padding:18px 8px; overflow-y:auto; border-right:1px solid var(--sidebar-border); }
+  .set-nav .ni { display:flex; align-items:center; gap:8px; padding:5px 9px; border-radius:7px; font-size:13px; cursor:pointer; color:var(--foreground); }
+  .set-nav .ni:hover { background:var(--accent); }
+  .set-nav .ni.on { background:var(--selected); font-weight:500; }
+  .set-nav .nsec { font-size:11px; color:var(--muted-foreground); padding:14px 9px 4px; }
+  .set-body { flex:1; min-width:0; overflow-y:auto; }
+  .theme-sw { display:flex; gap:10px; }
+  .theme-card { width:120px; cursor:pointer; }
+  .theme-card .pv { height:64px; border-radius:8px; border:1px solid var(--input); overflow:hidden; display:flex; }
+  .theme-card.on .pv { border-color:var(--cds-clay); box-shadow:0 0 0 1.5px var(--cds-clay); }
+  .theme-card .cap { font-size:12px; text-align:center; margin-top:5px; }
+  .sel { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 9px; border:1px solid var(--cds-input-edge); background:var(--cds-input-fill); border-radius:6px; font-size:13px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div data-chrome="rail" data-active="settings"></div>
+  <div class="center">
+    <div class="tbar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <div class="crumb"><span class="semibold">设置</span></div>
+      <div class="spacer"></div>
+      <div class="field" style="width:240px;height:26px"><i data-ic="search" data-ics="14" class="muted"></i><input placeholder="搜索设置…" /></div>
+    </div>
+
+    <div class="canvas-wrap">
+      <div class="canvas rounded-bottom" style="border-bottom:1px solid var(--sidebar-border)">
+        <div class="set-layout">
+          <div class="set-nav">
+            <div class="ni on"><i data-ic="monitor" data-ics="14"></i>外观</div>
+            <div class="ni"><i data-ic="settings" data-ics="14"></i>通用</div>
+            <div class="ni"><i data-ic="terminal" data-ics="14"></i>终端</div>
+            <div class="ni"><i data-ic="file" data-ics="14"></i>编辑器</div>
+            <div class="ni"><i data-ic="keyboard" data-ics="14"></i>快捷键</div>
+            <div class="nsec">Agent</div>
+            <div class="ni"><i data-ic="bot" data-ics="14"></i>模型与用量</div>
+            <div class="ni"><i data-ic="shield" data-ics="14"></i>权限与信任</div>
+            <div class="ni"><i data-ic="automations" data-ics="14"></i>自动化</div>
+            <div class="nsec">连接</div>
+            <div class="ni"><i data-ic="wifi" data-ics="14"></i>远程主机</div>
+            <div class="ni"><i data-ic="plugins" data-ics="14"></i>插件</div>
+            <div class="ni"><i data-ic="mobile" data-ics="14"></i>移动端</div>
+            <div class="nsec">账户</div>
+            <div class="ni"><i data-ic="layers" data-ics="14"></i>订阅与团队</div>
+            <div class="ni"><i data-ic="bell" data-ics="14"></i>通知</div>
+          </div>
+
+          <div class="set-body">
+            <div class="page-measure">
+              <div class="t-title">外观</div>
+              <div class="muted t-footnote" style="margin-top:4px">控制 Manta 的界面主题、密度与字体。遵循系统设置时，明暗会随 macOS 自动切换。</div>
+
+              <div class="sgroup">
+                <h3>主题</h3>
+                <div class="desc">内置主题遵循 open-claude-ui 设计系统，插件主题可以覆盖应用配色。</div>
+                <div class="theme-sw">
+                  <div class="theme-card on">
+                    <div class="pv">
+                      <div style="width:22%;background:#f9f9f7"></div>
+                      <div style="flex:1;background:#fcfcfb;padding:5px"><div style="height:8px;width:60%;border-radius:3px;background:#0b0b0b;opacity:.85"></div><div style="height:6px;width:85%;border-radius:3px;background:#f0efec;margin-top:5px"></div><div style="height:14px;width:42%;border-radius:4px;background:#d97757;margin-top:6px"></div></div>
+                    </div>
+                    <div class="cap semibold">Manta 浅色</div>
+                  </div>
+                  <div class="theme-card">
+                    <div class="pv">
+                      <div style="width:22%;background:#0b0b0b"></div>
+                      <div style="flex:1;background:#151515;padding:5px"><div style="height:8px;width:60%;border-radius:3px;background:#f0efec"></div><div style="height:6px;width:85%;border-radius:3px;background:#20201f;margin-top:5px"></div><div style="height:14px;width:42%;border-radius:4px;background:#d97757;margin-top:6px"></div></div>
+                    </div>
+                    <div class="cap">Manta 深色</div>
+                  </div>
+                  <div class="theme-card">
+                    <div class="pv">
+                      <div style="width:22%;background:linear-gradient(#f9f9f7 50%,#0b0b0b 50%)"></div>
+                      <div style="flex:1;background:linear-gradient(#fcfcfb 50%,#151515 50%);padding:5px"><div style="height:8px;width:60%;border-radius:3px;background:linear-gradient(90deg,#0b0b0b 50%,#f0efec 50%)"></div><div style="height:14px;width:42%;border-radius:4px;background:#d97757;margin-top:11px"></div></div>
+                    </div>
+                    <div class="cap">跟随系统</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sgroup">
+                <h3>界面</h3>
+                <div class="desc">布局密度与导航行为。</div>
+                <div class="srows">
+                  <div class="srow">
+                    <div class="lbl"><div class="t">应用导航栏</div><div class="d">在窗口左侧显示固定的图标导航栏</div></div>
+                    <span class="switch on"></span>
+                  </div>
+                  <div class="srow">
+                    <div class="lbl"><div class="t">自动隐藏导航栏</div><div class="d">悬停或键盘聚焦时滑出</div></div>
+                    <span class="switch"></span>
+                  </div>
+                  <div class="srow">
+                    <div class="lbl"><div class="t">界面密度</div><div class="d">紧凑模式会缩小行高与间距</div></div>
+                    <span class="sel">舒适<i data-ic="chevD" data-ics="14" class="muted"></i></span>
+                  </div>
+                  <div class="srow">
+                    <div class="lbl"><div class="t">界面字体</div><div class="d">默认使用系统字体栈</div></div>
+                    <span class="sel">系统默认<i data-ic="chevD" data-ics="14" class="muted"></i></span>
+                  </div>
+                  <div class="srow">
+                    <div class="lbl"><div class="t">减少动效</div><div class="d">关闭弹性动画与过渡，仅保留状态变化</div></div>
+                    <span class="switch"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sgroup">
+                <h3>工作区外观</h3>
+                <div class="desc">标签条、pane 卡片与分屏分隔线的视觉行为。</div>
+                <div class="srows">
+                  <div class="srow">
+                    <div class="lbl"><div class="t">分屏分隔线粗细</div><div class="d">默认 3px，可在 1–8px 之间调整</div></div>
+                    <span class="sel">3px<i data-ic="chevD" data-ics="14" class="muted"></i></span>
+                  </div>
+                  <div class="srow">
+                    <div class="lbl"><div class="t">终端 pane 头部</div><div class="d">在每个终端上方显示 24px 的无边框标题行</div></div>
+                    <span class="switch on"></span>
+                  </div>
+                  <div class="srow">
+                    <div class="lbl"><div class="t">非聚焦分组弱化</div><div class="d">通过更柔和的活动 pill 提示焦点位置，而不是降低透明度</div></div>
+                    <span class="switch on"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-chrome="statusbar"></div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

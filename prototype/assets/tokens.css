@@ -1,0 +1,171 @@
+/* open-claude-ui tokens, extracted from src/renderer/src/assets/main.css (c89e1b38 baseline). */
+:root {
+  --cds-clay: #d97757;
+  --cds-surface-0: #f9f9f7;
+  --cds-surface-1: #fcfcfb;
+  --cds-surface-2: #ffffff;
+  --cds-surface-3: #ffffff;
+  --cds-surface-popover: #ffffff;
+  --cds-text-primary: #0b0b0b;
+  --cds-text-secondary: #52514e;
+  --cds-fill-neutral: #f0efec;
+  --cds-alpha-2: rgb(11 11 11 / 0.1);
+  --cds-alpha-3: rgb(11 11 11 / 0.2);
+
+  --primary: #b85332;
+  --primary-foreground: #ffffff;
+
+  --background: var(--cds-surface-1);
+  --foreground: var(--cds-text-primary);
+  --card: var(--cds-surface-2);
+  --card-foreground: var(--cds-text-primary);
+  --field: var(--cds-surface-3);
+  --popover: var(--cds-surface-popover);
+  --popover-foreground: var(--cds-text-primary);
+  --dialog-surface: var(--card);
+  --secondary: var(--cds-fill-neutral);
+  --secondary-foreground: var(--cds-text-primary);
+  --muted: var(--cds-fill-neutral);
+  --muted-foreground: var(--cds-text-secondary);
+  --accent: color-mix(in srgb, var(--cds-text-primary) 5%, var(--cds-surface-1));
+  --selected: var(--cds-alpha-2);
+  --accent-foreground: var(--cds-text-primary);
+  --border: var(--cds-alpha-2);
+  --input: var(--cds-alpha-3);
+  --ring: var(--cds-clay);
+  --sidebar: var(--cds-surface-0);
+  --sidebar-foreground: var(--cds-text-primary);
+  --sidebar-accent: color-mix(in srgb, var(--cds-text-primary) 5%, var(--cds-surface-0));
+  --sidebar-border: var(--cds-alpha-2);
+  --shell-frame: var(--sidebar);
+
+  --destructive: #e40014;
+  --destructive-foreground: #fff;
+  --status-success: #147638;
+  --status-success-background: color-mix(in srgb, var(--status-success) 10%, transparent);
+  --status-success-border: color-mix(in srgb, var(--status-success) 25%, transparent);
+  --status-warning: #ca8a04;
+  --status-warning-text: color-mix(in srgb, var(--status-warning) 70%, var(--foreground));
+  --status-warning-background: color-mix(in srgb, var(--status-warning) 10%, transparent);
+  --status-warning-border: color-mix(in srgb, var(--status-warning) 25%, transparent);
+  --workspace-status-done: #c7a594;
+  --workspace-status-review: #16a34a;
+  --workspace-status-progress: #d4a300;
+  --callout-note: #b85332;
+  --callout-important: #8250df;
+  --git-added: #587c0c;
+  --git-modified: #895503;
+  --git-deleted: #ad0707;
+
+  /* controls */
+  --cds-control-fill: var(--cds-clay);
+  --cds-control-ink: #fff;
+  --cds-control-hover: #cc5a36;
+  --cds-input-fill: #fff;
+  --cds-input-ink: #171717;
+  --cds-input-edge: rgb(212 212 212 / 80%);
+  --cds-outline-ink: #404040;
+  --cds-outline-edge: rgb(229 229 229 / 90%);
+  --cds-outline-hover: rgb(245 245 245 / 60%);
+  --cds-danger: #dc2626;
+  --cds-danger-hover: #b91c1c;
+  --cds-fill-secondary: rgb(11 11 11 / 5%);
+  --cds-fill-secondary-hover: rgb(11 11 11 / 8%);
+  --cds-secondary-ink: #262626;
+  --cds-ghost-ink: #525252;
+  --cds-fill-ghost-hover: rgb(11 11 11 / 5%);
+  --cds-segmented-track: rgb(0 0 0 / 6%);
+  --cds-segmented-thumb: #fff;
+  --cds-segmented-ink: #171717;
+  --cds-segmented-label: #737373;
+  --cds-control-focus:
+    inset 0 0 0 1px var(--cds-surface-1), 0 0 0 1.5px var(--cds-clay),
+    0 0 6px 1px rgb(217 119 87 / 25%);
+
+  /* layout */
+  --radius: 0.5rem;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --shell-card-radius: var(--radius-xl);
+  --shell-card-inset: 6px;
+  --app-header-height: 40px;
+  --workspace-tab-row-height: 32px;
+  --pill-height: 26px;
+  --pane-card-header-height: 24px;
+  --tab-strip-gap: 6px;
+  --tab-strip-inset: 6px;
+  --rail-width: 40px;
+
+  --shadow-floating: 0 8px 24px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.06);
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.05);
+  --chat-composer-shadow: 0 4px 20px rgb(0 0 0 / 0.035);
+
+  --font-sans: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, 'PingFang SC', 'PingFang TC',
+    'Hiragino Sans', 'Apple SD Gothic Neo', sans-serif;
+  --font-mono: 'SF Mono', SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, ui-monospace,
+    'Microsoft YaHei', monospace;
+
+  /* terminal palette (built-in dark terminal) */
+  --term-bg: #141310;
+  --term-fg: #e8e6e3;
+  --term-muted: #97938b;
+  --term-green: #7eda8a;
+  --term-yellow: #e5c07b;
+  --term-blue: #6cb6ff;
+  --term-red: #e06c75;
+  --term-cyan: #56b6c2;
+  --term-magenta: #c678dd;
+}
+
+.dark {
+  --cds-surface-0: #0b0b0b;
+  --cds-surface-1: #151515;
+  --cds-surface-2: #1a1a19;
+  --cds-surface-3: #20201f;
+  --cds-surface-popover: #2c2c2a;
+  --cds-text-primary: #f0efec;
+  --cds-text-secondary: #c3c2b7;
+  --cds-fill-neutral: var(--cds-surface-3);
+  --cds-alpha-2: rgb(255 255 255 / 0.1);
+  --cds-alpha-3: rgb(255 255 255 / 0.2);
+  --primary: var(--cds-clay);
+  --primary-foreground: #0b0b0b;
+  --shadow-floating: 0 8px 24px rgb(0 0 0 / 0.32), 0 2px 6px rgb(0 0 0 / 0.2);
+
+  --destructive: #ff6568;
+  --destructive-foreground: #450a0a;
+  --status-success: #86efac;
+  --status-warning: #eab308;
+  --status-warning-text: var(--status-warning);
+  --callout-note: #d97757;
+  --callout-important: #ab7df8;
+  --git-added: #81b88b;
+  --git-modified: #e2c08d;
+  --git-deleted: #c74e39;
+
+  --cds-input-fill: #111;
+  --cds-input-ink: #f5f5f5;
+  --cds-input-edge: #404040;
+  --cds-outline-ink: #d4d4d4;
+  --cds-outline-edge: rgb(64 64 64 / 80%);
+  --cds-outline-hover: rgb(38 38 38 / 60%);
+  --cds-fill-secondary: rgb(255 255 255 / 10%);
+  --cds-fill-secondary-hover: rgb(255 255 255 / 15%);
+  --cds-secondary-ink: #e5e5e5;
+  --cds-ghost-ink: #d4d4d4;
+  --cds-fill-ghost-hover: rgb(255 255 255 / 5%);
+  --cds-segmented-track: rgb(255 255 255 / 8%);
+  --cds-segmented-thumb: #2c2c2a;
+  --cds-segmented-ink: #fff;
+  --cds-segmented-label: #c3c2b7;
+  --cds-control-focus:
+    inset 0 0 0 1px var(--cds-surface-1), 0 0 0 1.5px var(--cds-clay),
+    0 0 8px 2px rgb(217 119 87 / 35%);
+  --chat-composer-shadow: 0 4px 20px rgb(0 0 0 / 0.2);
+  color-scheme: dark;
+}

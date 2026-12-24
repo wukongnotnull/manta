@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manta Desktop · 界面重设计原型</title>
+<link rel="stylesheet" href="assets/tokens.css" />
+<link rel="stylesheet" href="assets/proto.css" />
+<style>
+  body { overflow-y: auto; background: var(--background); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 44px 36px 90px; }
+  .grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:22px; margin-top:28px; }
+  .shot {
+    display:block; text-decoration:none; color:inherit; border:1px solid var(--border); border-radius:14px;
+    overflow:hidden; background:var(--card); transition:border-color 120ms;
+  }
+  .shot:hover { border-color: var(--cds-clay); }
+  .shot .frame { height:260px; overflow:hidden; position:relative; background:var(--shell-frame); }
+  .shot iframe {
+    width:1440px; height:900px; border:none; pointer-events:none; position:absolute; top:0; left:0;
+    transform: scale(0.31); transform-origin: top left;
+  }
+  .shot .cap { padding:11px 14px 12px; border-top:1px solid var(--border); }
+  .shot .cap .t { font-size:14px; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .shot .cap .d { font-size:12px; color:var(--muted-foreground); margin-top:3px; line-height:1.5; }
+  .principle { display:flex; gap:14px; margin-top:14px; }
+  .principle .pc { flex:1; border:1px solid var(--border); border-radius:12px; padding:13px 15px; background:var(--card); }
+  .principle .pc .t { font-size:13.5px; font-weight:600; }
+  .principle .pc .d { font-size:12px; color:var(--muted-foreground); margin-top:4px; line-height:1.55; }
+  h2.sec { font-size:15px; font-weight:600; margin-top:40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#d97757,#b85332);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:700">M</div>
+    <div>
+      <div class="t-title">Manta Desktop · 界面重设计原型</div>
+      <div class="muted t-footnote" style="margin-top:2px">高保真静态原型 · 遵循 open-claude-ui 设计系统（c89e1b38）· 令牌直接取自 main.css</div>
+    </div>
+    <div style="flex:1"></div>
+    <button class="btn secondary h28" onclick="document.documentElement.classList.toggle('dark')">切换明暗主题</button>
+  </div>
+
+  <h2 class="sec">设计原则</h2>
+  <div class="principle">
+    <div class="pc"><div class="t">外壳退后，内容浮现</div><div class="d">导航栏、工作区列表与状态栏共享最暗的 surface-0 外壳色；实际工作区以圆角卡片浮于其上，视线自然落向内容。Clay 色只留给主行动与焦点。</div></div>
+    <div class="pc"><div class="t">状态即色彩</div><div class="d">需要你是 Clay、运行中是琥珀、待审查是绿、Bot 是紫——色彩只在描述真实状态时出现。闲置行透明，悬停中性，选中是中性高亮而非第二个主色按钮。</div></div>
+    <div class="pc"><div class="t">审批是主角</div><div class="d">并行 agent 工作流的核心动作是「批准 / 回答 / 审查」。它在列表、活动收件箱、会话与移动端保持同一视觉语言：Clay 描边卡片 + 一个明确的主动作。</div></div>
+    <div class="pc"><div class="t">本机与远程同权</div><div class="d">远程主机不再是高级菜单里的隐藏项：引导页三入口并列、列表行内主机徽标、状态栏连接段，处处可见。</div></div>
+  </div>
+
+  <h2 class="sec">核心框架</h2>
+  <div class="grid">
+    <a class="shot" href="shell.html">
+      <div class="frame"><iframe src="shell.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="cap"><div class="t">主工作区 · App Shell</div><div class="d">40px 导航栏 + 工作区列表 + 圆角画布卡。终端与编辑器分屏，右侧源码管理面板，底部状态栏。</div></div>
+    </a>
+    <a class="shot" href="chat.html">
+      <div class="frame"><iframe src="chat.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="cap"><div class="t">Agent 会话</div><div class="d">46rem 阅读列宽、工具调用折叠卡、Clay 色审批卡、带阴影的浮动 composer。模型与用量常驻 composer 行。</div></div>
+    </a>
+    <a class="shot" href="diff.html">
+      <div class="frame"><iframe src="diff.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="cap"><div class="t">审查与 Diff</div><div class="d">agent 产出按文件分组的审查流：文件树带增删计数、统一/分栏切换、底部悬浮审查条逐文件批准。</div></div>
+    </a>
+    <a class="shot" href="new-session.html">
+      <div class="frame"><iframe src="new-session.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="cap"><div class="t">新建会话</div><div class="d">一个居中大输入框 + 四张运行位置卡片（本机/远程/先讨论/Bot 自主），模型选择收口为分段控件。</div></div>
+    </a>
+  </div>
+
+  <h2 class="sec">一级页面</h2>
+  <div class="grid">
+    <a class="shot" href="dashboard.html">
+      <div class="frame"><iframe src="dashboard.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="cap"><div class="t">仪表盘</div><div class="d">所有 agent 的晨间总览：状态统计卡、分段筛选、按「需要你 / 运行中 / 待审查 / 已完成」分组的行列表。</div></div>
+    </a>
+    <a class="shot" href="activity.html">
+      <div class="frame"><iframe src="activity.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="cap"><div class="t">活动收件箱</div><div class="d">左列表右详情的邮件式布局。事件按时间线串联，审批动作直接内嵌在详情里，不必跳转会话。</div></div>
+    </a>
+    <a class="shot" href="tasks.html">
+      <div class="frame"><iframe src="tasks.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="cap"><div class="t">任务看板</div><div class="d">Linear / GitHub / 本地任务同一看板。四列状态与状态色严格对齐：待处理 Clay、进行琥珀、审查绿、完成灰。</div></div>
+    </a>
+    <a class="shot" href="automations.html">
+      <div class="frame"><iframe src="automations.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="cap"><div class="t">自动化</div><div class="d">定时与事件触发器提升为一级页面，每条直接暴露上次运行状态，失败一键看日志。</div></div>
+    </a>
+  </div>
+
+  <h2 class="sec">系统与边界</h2>
+  <div class="grid">
+    <a class="shot" href="settings.html">
+      <div class="frame"><iframe src="settings.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="cap"><div class="t">设置</div><div class="d">左侧分类导航 + 720px 内容宽。主题预览卡直接渲染真实令牌色，行高 44px、开关与分段控件统一。</div></div>
+    </a>
+    <a class="shot" href="landing.html">
+      <div class="frame"><iframe src="landing.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="cap"><div class="t">欢迎引导</div><div class="d">一句话讲清心智模型，三步进度建立预期，本地 / 克隆 / 远程三入口等权并列。</div></div>
+    </a>
+    <a class="shot" href="mobile.html">
+      <div class="frame"><iframe src="mobile.html" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="cap"><div class="t">移动端配对</div><div class="d">设备管理 + 配对码 + 通知策略，右侧手机实物预览呈现与桌面一致的审批卡语言。</div></div>
+    </a>
+  </div>
+
+  <div class="proto-note" style="margin-top:34px">
+    说明：这是设计评审用的高保真静态原型，所有色彩、字号、圆角、阴影令牌均直接取自 <span class="mono">src/renderer/src/assets/main.css</span> 的 open-claude-ui 实现，未发明新令牌。点击任意卡片进入全尺寸页面，右下角可切换明暗主题。
+  </div>
+</div>
+<script>
+  if (localStorage.getItem('proto-theme') === 'dark') document.documentElement.classList.add('dark')
+</script>
+</body>
+</html>

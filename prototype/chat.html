@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manta 原型 · Agent 会话</title>
+<link rel="stylesheet" href="assets/tokens.css" />
+<link rel="stylesheet" href="assets/proto.css" />
+<style>
+  .chat-scroll { flex:1; min-height:0; overflow-y:auto; }
+  .chat-col { max-width:46rem; margin:0 auto; padding:20px 24px 16px; display:flex; flex-direction:column; gap:18px; }
+  .msg-user {
+    align-self:flex-end; max-width:80%; background: color-mix(in srgb, var(--foreground) 4%, transparent);
+    border:1px solid color-mix(in srgb, var(--foreground) 7%, transparent);
+    border-radius: 14px; padding:9px 13px; font-size:14px; line-height:1.55;
+  }
+  .msg-agent { font-size:14px; line-height:1.65; }
+  .msg-agent p + p { margin-top:10px; }
+  .msg-agent code { font-family:var(--font-mono); font-size:12.5px; background:color-mix(in srgb, var(--foreground) 4%, transparent); border:1px solid color-mix(in srgb, var(--foreground) 9%, transparent); border-radius:4px; padding:1px 4px; }
+  .agent-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .agent-head .ava { width:22px; height:22px; border-radius:7px; background:linear-gradient(135deg,#d97757,#b85332); display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px; font-weight:700; }
+  .toolcall {
+    border:1px solid var(--border); border-radius:10px; overflow:hidden; background:var(--card);
+  }
+  .toolcall .tc-head { display:flex; align-items:center; gap:8px; padding:7px 11px; font-size:12.5px; cursor:pointer; }
+  .toolcall .tc-head .name { font-weight:500; font-family:var(--font-mono); font-size:12px; }
+  .toolcall .tc-body { border-top:1px solid var(--border); background:var(--term-bg); color:var(--term-fg); font-family:var(--font-mono); font-size:12px; padding:10px 12px; line-height:1.5; }
+  .approval {
+    border:1px solid color-mix(in srgb, var(--cds-clay) 40%, transparent);
+    background: color-mix(in srgb, var(--cds-clay) 5%, transparent);
+    border-radius:12px; padding:12px 14px;
+  }
+  .composer-wrap { flex:none; padding:6px 16px 14px; }
+  .composer {
+    max-width:46rem; margin:0 auto; background:var(--card); border:1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+    border-radius:16px; box-shadow:var(--chat-composer-shadow); padding:10px 12px 8px;
+  }
+  .composer textarea { width:100%; border:none; outline:none; resize:none; background:none; color:var(--foreground); font:inherit; font-size:14px; line-height:1.5; height:44px; }
+  .composer .row { display:flex; align-items:center; gap:4px; margin-top:6px; }
+  .ctx-chip { display:inline-flex; align-items:center; gap:4px; height:20px; padding:0 7px; border-radius:6px; background:var(--cds-fill-secondary); font-size:11px; color:var(--muted-foreground); }
+  .sendbtn { width:28px; height:28px; border-radius:50%; background:var(--cds-clay); color:#fff; border:none; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .sendbtn:hover { background:var(--cds-control-hover); }
+  .running-line { display:flex; align-items:center; gap:8px; color:var(--muted-foreground); font-size:12.5px; padding:2px 0; }
+  .shimmer { background: linear-gradient(90deg, var(--muted-foreground) 25%, var(--foreground) 50%, var(--muted-foreground) 75%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation: shim 1.6s linear infinite; font-weight:500; }
+  @keyframes shim { to { background-position:-200% 0; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div data-chrome="rail" data-active="workspaces"></div>
+  <div data-chrome="wlist"></div>
+
+  <div class="center">
+    <div class="tbar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <button class="ibtn s22"><i data-ic="panelL" data-ics="14"></i></button>
+      <div class="crumb"><span class="semibold">dependency-audit</span><span class="sep muted">/</span><span class="muted">审批安装计划</span></div>
+      <span class="pillstatus needyou" style="margin-left:8px">Needs you</span>
+      <div class="spacer"></div>
+      <button class="btn ghost h24"><i data-ic="zap" data-ics="12"></i>快速命令</button>
+      <button class="ibtn s22"><i data-ic="panelR" data-ics="14"></i></button>
+    </div>
+
+    <div class="canvas-wrap">
+      <div class="canvas">
+        <div class="tstrip">
+          <div class="tpill"><i data-ic="terminal" data-ics="12"></i><span class="lbl">zsh — dependency-audit</span></div>
+          <div class="tpill on"><i data-ic="chat" data-ics="12"></i><span class="lbl">审批安装计划</span><span class="x"><i data-ic="x"></i></span></div>
+          <div class="tpill"><i data-ic="file" data-ics="12"></i><span class="lbl">audit-report.md</span></div>
+          <button class="ibtn s22"><i data-ic="plus" data-ics="14"></i></button>
+          <div style="flex:1"></div>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; min-height:0">
+          <div class="chat-scroll">
+            <div class="chat-col">
+              <div class="msg-user">分析一下 pnpm audit 的结果，告诉我哪些必须马上修、哪些可以等，然后给我一个修复计划。</div>
+
+              <div class="msg-agent">
+                <div class="agent-head"><span class="ava">M</span><span class="semibold t-footnote">Manta</span><span class="muted t-xs">· Claude Opus 4.5</span><span class="muted t-xs" style="margin-left:auto">14:02</span></div>
+                <div class="toolcall">
+                  <div class="tc-head"><i data-ic="terminal" data-ics="14" class="muted"></i><span class="name">pnpm audit --json</span><span class="pillstatus neutral">exit 0</span><span class="muted t-xs" style="margin-left:auto">3.2s</span></div>
+                </div>
+                <div class="toolcall" style="margin-top:8px">
+                  <div class="tc-head"><i data-ic="file" data-ics="14" class="muted"></i><span class="name">读取 audit.json</span><span class="muted t-xs">1,482 个包 · 3 high</span><i data-ic="chevD" data-ics="14" class="muted" style="margin-left:auto"></i></div>
+                  <div class="tc-body">
+<div><span class="c-mut">"vulnerabilities": {</span></div>
+<div>  <span class="c-red">"lodash.template"</span><span class="c-mut">: { "severity": "high", "via": "electron-updater" },</span></div>
+<div>  <span class="c-red">"semver"</span><span class="c-mut">: { "severity": "high", "via": "simple-git" },</span></div>
+<div>  <span class="c-red">"tar"</span><span class="c-mut">: { "severity": "high", "via": "node-gyp" }</span></div>
+<div><span class="c-mut">}</span></div>
+                  </div>
+                </div>
+                <p style="margin-top:12px">三个 high 里有 <strong>两个需要马上处理</strong>，一个可以等：</p>
+                <p>· <code>lodash.template</code> — 原型链污染，只在打包工具链里触达，运行时不受影响，<strong>可以等</strong>下一个 electron-updater 大版本。<br>
+                · <code>semver</code> ReDoS — <code>simple-git</code> 解析用户输入时会经过，<strong>必须修</strong>，升级到 7.5.4 即可。<br>
+                · <code>tar</code> — node-gyp 只在编译原生模块时使用，但因为它可以任意写文件，<strong>建议修</strong>。</p>
+                <p>修复计划分两步：先升级 <code>semver</code> 并验证 git 相关测试，再处理 <code>tar</code>。两步都需要安装依赖，第二步会重建原生模块。</p>
+              </div>
+
+              <div class="approval">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                  <i data-ic="shield" data-ics="14" style="color:var(--callout-note)"></i>
+                  <span class="semibold t-footnote">需要你的批准</span>
+                  <span class="muted t-xs" style="margin-left:auto">步骤 1 / 2</span>
+                </div>
+                <div class="t-footnote" style="line-height:1.5">运行 <code style="font-family:var(--font-mono);font-size:12px">pnpm update semver@7.5.4</code> 并重新安装依赖。将修改 <span class="mono t-xs">package.json</span> 与 <span class="mono t-xs">pnpm-lock.yaml</span>。</div>
+                <div style="display:flex;gap:8px;margin-top:10px">
+                  <button class="btn h28"><i data-ic="check" data-ics="14"></i>批准并运行</button>
+                  <button class="btn secondary h28">修改命令</button>
+                  <button class="btn ghost h28">跳过</button>
+                </div>
+              </div>
+
+              <div class="running-line"><span class="shimmer">等待批准中——批准后将自动继续执行修复计划</span></div>
+            </div>
+          </div>
+
+          <div class="composer-wrap">
+            <div class="composer">
+              <textarea placeholder="回复 Manta，或用 / 唤起命令…"></textarea>
+              <div class="row">
+                <button class="ibtn s22" title="附件"><i data-ic="paperclip" data-ics="14"></i></button>
+                <button class="ibtn s22" title="语音输入"><i data-ic="mic" data-ics="14"></i></button>
+                <span class="ctx-chip"><i data-ic="file" data-ics="12"></i>audit.json</span>
+                <div style="flex:1"></div>
+                <span class="muted t-xs">Claude Opus 4.5</span>
+                <span class="muted t-xs">·</span>
+                <span class="muted t-xs">39% 用量</span>
+                <button class="sendbtn" title="发送"><i data-ic="arrowUp" data-ics="14" style="color:#fff"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-chrome="statusbar"></div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

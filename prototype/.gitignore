@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.cache/
+manta-app/src/data/realData.local.ts

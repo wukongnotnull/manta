@@ -1,0 +1,659 @@
+/* ==========================================================================
+   claude-classic-ui — Layer 1: Core Tokens, Themes & Motion
+   Single source of truth for tokens; tokens.json and the Tailwind config are generated.
+   Provenance of each value group: references/provenance.md
+
+   Scopes:
+     - Mode:     [data-mode="light"] (default) | [data-mode="dark"] / .dark
+     - Font:     [data-font="default"] (serif prose) | [data-font="system"] | [data-font="dyslexic"]
+     - Platform: [data-platform="web"] (default) | [data-platform="macos-desktop"]
+     - Focus:    [data-window-active="true"] (default) | [data-window-active="false"]
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Brand & Prismatic Accents
+     ------------------------------------------------------------------------ */
+  --brand: #c6613f;
+  --cds-clay: #d97757;
+  --cds-clay-emphasized: #c6613f;
+  --cds-clay-hover: #cc5a36;
+  --cds-clay-light: #fbf3ef;
+  --cds-ivory: #faf9f5;
+  --cds-slate: #141413;
+  --cds-oat: #e3dacc;
+
+  --cds-danger: #dc2626;
+  --cds-danger-bg: rgba(220, 38, 38, 0.08);
+  --cds-success: #16a34a;
+  --cds-success-bg: rgba(22, 163, 74, 0.08);
+  --cds-warning: #b45309;
+  --cds-warning-bg: rgba(217, 119, 6, 0.10);
+
+  /* macOS window controls (desktop shell only) */
+  --cds-traffic-close: #ff5f57;
+  --cds-traffic-minimize: #febc2e;
+  --cds-traffic-zoom: #28c840;
+
+  /* Prismatic illustration accents (do not use for structural chrome) */
+  --cds-fig: #c46686;
+  --cds-sky: #6a9bcc;
+  --cds-olive: #788c5d;
+  --cds-coral: #ebcece;
+  --cds-heather: #cbcadb;
+  --cds-cactus: #bcd1ca;
+
+  /* ------------------------------------------------------------------------
+     2. Official 21-Stop Warm Gray Ramp (Pure Parchment & Charcoal)
+     ------------------------------------------------------------------------ */
+  --warm-000: #ffffff;
+  --warm-050: #faf9f5;
+  --warm-100: #f5f4ed;
+  --warm-150: #f0eee6;
+  --warm-200: #e8e6dc;
+  --warm-250: #dedcd1;
+  --warm-300: #d1cfc5;
+  --warm-350: #c2c0b6;
+  --warm-400: #b0aea5;
+  --warm-450: #9c9a92;
+  --warm-500: #87867f;
+  --warm-550: #73726c;
+  --warm-600: #5e5d59;
+  --warm-650: #4d4c48;
+  --warm-700: #3d3d3a;
+  --warm-750: #30302e;
+  --warm-800: #262624;
+  --warm-850: #1f1e1d;
+  --warm-900: #1a1918;
+  --warm-950: #141413;
+  --warm-1000: #000000;
+
+  /* ------------------------------------------------------------------------
+     3. Semantic Surfaces & Inks — Light Warm Parchment (Default)
+     ------------------------------------------------------------------------ */
+  --cds-surface-0: var(--warm-100);          /* #f5f4ed Sidebar / Window base */
+  --cds-surface-1: var(--warm-050);          /* #faf9f5 Main chat canvas */
+  --cds-surface-2: var(--warm-000);          /* #ffffff Cards / Attachments */
+  --cds-surface-3: var(--warm-000);          /* #ffffff 20px Composer / Floating */
+  --cds-surface-popover: var(--warm-000);
+  --cds-bg-user-message: var(--warm-150);    /* #f0eee6 Right-aligned warm user bubble */
+  --cds-avatar-bg: var(--warm-800);          /* #262624 */
+  --cds-avatar-text: var(--warm-050);        /* #faf9f5 */
+  --cds-backdrop: rgba(20, 20, 19, 0.04);
+  --cds-selection-bg: rgba(31, 30, 29, 0.14);
+  --cds-tooltip-bg: var(--warm-950);
+  --cds-tooltip-text: var(--warm-050);
+
+  /* Code Blocks & Warm Editorial Syntax Highlighting (Light) */
+  --cds-code-bg: var(--warm-100);            /* #f5f4ed Warm paper code block */
+  --cds-code-header-bg: #eeece3;
+  --cds-code-border: rgba(31, 30, 29, 0.10);
+  --cds-code-inline-bg: rgba(31, 30, 29, 0.06);
+  --cds-code-inline-text: var(--warm-950);
+  --cds-syn-plain: #262624;
+  --cds-syn-comment: #87867f;
+  --cds-syn-keyword: #b54d2b;
+  --cds-syn-string: #506c3b;
+  --cds-syn-number: #9a5b13;
+  --cds-syn-func: #255b99;
+  --cds-syn-type: #7d416a;
+  --cds-syn-attr: #8a5628;
+  --cds-syn-punct: #73726c;
+
+  --cds-text-primary: var(--warm-950);       /* #141413 */
+  --cds-text-secondary: var(--warm-600);     /* #5e5d59 */
+  --cds-text-muted: var(--warm-500);         /* #87867f */
+  --cds-text-on-brand: #ffffff;
+
+  --cds-alpha-0: rgba(31, 30, 29, 0);
+  --cds-alpha-1: rgba(31, 30, 29, 0.05);
+  --cds-alpha-2: rgba(31, 30, 29, 0.12);
+  --cds-alpha-3: rgba(31, 30, 29, 0.22);
+  --cds-alpha-4: rgba(31, 30, 29, 0.35);
+
+  --cds-border: var(--cds-alpha-2);
+  --cds-border-strong: var(--cds-alpha-3);
+  --cds-ring-hairline: 1px;
+
+  --cds-fill-ghost-hover: var(--cds-alpha-1);
+  --cds-fill-ghost-selected: rgba(31, 30, 29, 0.09);
+  --cds-fill-secondary: rgba(31, 30, 29, 0.06);
+  --cds-fill-secondary-hover: rgba(31, 30, 29, 0.11);
+  --cds-fill-brand: var(--cds-clay-emphasized);
+  --cds-fill-brand-hover: var(--cds-clay);
+  --cds-fill-danger: var(--cds-danger);
+
+  --cds-segmented-track: rgba(31, 30, 29, 0.06);
+  --cds-segmented-thumb: #ffffff;
+  --cds-skeleton-base: var(--cds-alpha-1);
+  --cds-skeleton-sheen: rgba(255, 255, 255, 0.55);
+  --cds-skel-i: 0;
+
+  --cds-scrollbar-size: 6px;
+  --cds-scrollbar-thumb: rgba(31, 30, 29, 0.16);
+  --cds-scrollbar-thumb-hover: rgba(31, 30, 29, 0.30);
+
+  /* ------------------------------------------------------------------------
+     4. Dual-Ring Elevation & Composer Shadows (Light)
+     ------------------------------------------------------------------------ */
+  --cds-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 2px 8px 0 rgba(0, 0, 0, 0.06);
+  --cds-shadow-md: 0 2px 4px 0 rgba(0, 0, 0, 0.05), 0 6px 16px 0 rgba(0, 0, 0, 0.08);
+  --cds-shadow-lg: 0 4px 8px 0 rgba(0, 0, 0, 0.06), 0 12px 28px -2px rgba(0, 0, 0, 0.10);
+  --cds-shadow-popover:
+    0 0 0 1px var(--cds-border),
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+  --cds-shadow-floating-sidebar:
+    0 0 0 1px rgba(31, 30, 29, 0.10),
+    0 12px 36px rgba(20, 20, 19, 0.14);
+
+  --cds-panel-shadow: 0 0 0 1px var(--cds-border), var(--cds-shadow-sm);
+  --cds-panel-shadow-hover: 0 0 0 1px var(--cds-border-strong), 0 4px 16px -2px rgba(0, 0, 0, 0.09);
+
+  --cds-shadow-composer:
+    0 4px 20px rgba(0, 0, 0, 0.035),
+    inset 0 0 0 1px var(--cds-border);
+  --cds-shadow-composer-hover:
+    0 4px 24px rgba(0, 0, 0, 0.06),
+    inset 0 0 0 1px var(--cds-border-strong);
+  --cds-shadow-composer-focus:
+    0 4px 24px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 1px var(--cds-border-strong),
+    0 0 0 1px var(--cds-border-strong);
+
+  --cds-focus-shadow:
+    inset 0 0 0 1px var(--cds-surface-1),
+    0 0 0 1.5px var(--cds-clay),
+    0 0 6px 1px rgba(217, 119, 87, 0.25);
+  --cds-shadow-drop-glow:
+    inset 0 0 24px -2px rgba(217, 119, 87, 0.20),
+    inset 0 0 0 2px var(--cds-clay);
+
+  /* ------------------------------------------------------------------------
+     5. Classic Geometry, Radii & Layout Constants
+     ------------------------------------------------------------------------ */
+  --cds-rem-scale: 1;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --cds-radius: 8px;
+  --cds-panel-radius: 10px;
+  --radius-xl: 12px;
+  --radius-card: calc(var(--cds-radius) + 4px);
+  --radius-2xl: 16px;
+  --cds-message-bubble-radius: 18px;
+  --cds-radius-composer: 20px;
+  --cds-radius-pill: 9999px;
+
+  --cds-h-control--xxs: 20px;
+  --cds-h-control--xs: 24px;
+  --cds-h-control--sm: 28px;
+  --cds-h-control: 32px;
+  --cds-h-control--lg: 40px;
+
+  --cds-titlebar-height: 45px;
+  --cds-traffic-light-spacer: 0px;           /* 0px in Web; 74px in macOS desktop */
+  --cds-sidebar-width: 288px;
+  --cds-sidebar-row-height: 38px;
+  --cds-chat-max-width: 740px;
+  --cds-chat-extra-space: 35vh;
+  --cds-composer-max-height: 384px;
+  --cds-message-bubble-pad-x: 16px;
+  --cds-message-bubble-pad-y: 13px;
+  --cds-assistant-message-text-inset: 4px;
+  --cds-artifact-min-width: 420px;
+  --cds-attachment-tile-size: 120px;
+
+  --cds-scroll-fade-size: 28px;
+  --cds-scroll-fade-top: 0px;
+  --cds-scroll-fade-bottom: 0px;
+
+  /* ------------------------------------------------------------------------
+     6. Layered Editorial Typography Stacks & 3-Mode Font Switch
+     ------------------------------------------------------------------------ */
+  --font-cjk-sans-fallback: "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Microsoft YaHei";
+  --font-cjk-serif-fallback: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong";
+  --cds-font-sans: "Anthropic Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, var(--font-cjk-sans-fallback), sans-serif;
+  --cds-font-serif: "Anthropic Serif", "Newsreader", "Source Serif 4", var(--font-cjk-serif-fallback), ui-serif, Georgia, "Times New Roman", serif;
+  --cds-font-mono: "Anthropic Mono", "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --cds-font-dyslexic: "OpenDyslexic", "Atkinson Hyperlegible", var(--font-cjk-sans-fallback), system-ui, sans-serif;
+
+  /* Active prose voice (controlled by [data-font]) */
+  --cds-font-prose: var(--cds-font-serif);
+  --cds-prose-size: 16px;
+  --cds-prose-leading: 1.68;
+  --cds-prose-tracking: 0;
+
+  /* ------------------------------------------------------------------------
+     7. Motion Timing & Physical Curves
+     ------------------------------------------------------------------------ */
+  --cds-dur-fast: 60ms;
+  --cds-dur-snap: 120ms;
+  --cds-dur-base: 200ms;
+  --cds-dur-sheet: 300ms;
+  --cds-dur-slow: 450ms;
+
+  --cds-ease-swift: cubic-bezier(0.16, 1, 0.3, 1);
+  --cds-ease-expand: cubic-bezier(0.19, 1, 0.22, 1);
+  --cds-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --cds-ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --cds-ease-snap: cubic-bezier(0.32, 0.72, 0, 1);
+  --cds-ease-overshoot: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --cds-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cds-ease-pulse: cubic-bezier(0.4, 0, 0.2, 1);
+  --cds-btn-spring: linear(0, .2459, .6526, .9468, 1.0764, 1.0915, 1.0585, 1.0219, .9993, .9914, .9921, .9957, .9988, 1.0004, 1);
+}
+
+/* Retina Hairline Compensation */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+  :root { --cds-ring-hairline: 0.5px; }
+}
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 3dppx) {
+  :root { --cds-ring-hairline: calc(1px / 3); }
+}
+
+/* ==========================================================================
+   3-Mode Classic Font Preference Scope ([data-font])
+   ========================================================================== */
+[data-font="system"] {
+  --cds-font-prose: var(--cds-font-sans);
+  --cds-prose-size: 15px;
+  --cds-prose-leading: 1.62;
+}
+[data-font="dyslexic"] {
+  --cds-font-prose: var(--cds-font-dyslexic);
+  --cds-prose-size: 15.5px;
+  --cds-prose-leading: 1.78;
+  --cds-prose-tracking: 0.025em;
+}
+
+/* ==========================================================================
+   Dual-Platform Host Scope (Web Default -> macOS Desktop Opt-In / Auto)
+   ========================================================================== */
+[data-platform="macos-desktop"] {
+  --cds-traffic-light-spacer: 74px;
+}
+@supports (-webkit-app-region: drag) {
+  [data-platform="auto"] {
+    --cds-traffic-light-spacer: 74px;
+  }
+}
+
+/* ==========================================================================
+   Dark Mode — Classic Warm Charcoal
+   ========================================================================== */
+[data-mode="dark"],
+.dark {
+  --cds-surface-0: var(--warm-850);          /* #1f1e1d Classic warm charcoal sidebar */
+  --cds-surface-1: var(--warm-800);          /* #262624 Classic warm charcoal canvas */
+  --cds-surface-2: var(--warm-750);          /* #30302e Elevated cards */
+  --cds-surface-3: var(--warm-750);          /* #30302e 20px Composer */
+  --cds-surface-popover: var(--warm-750);        /* #30302e */
+  --cds-bg-user-message: var(--warm-950);    /* #141413 Recessed slate user block */
+  --cds-avatar-bg: var(--cds-oat);           /* #e3dacc */
+  --cds-avatar-text: var(--warm-950);        /* #141413 */
+  --cds-backdrop: rgba(0, 0, 0, 0.10);
+  --cds-selection-bg: rgba(255, 255, 255, 0.20);
+  --cds-tooltip-bg: var(--warm-700);
+
+  /* Code Blocks & Warm Luminous Syntax Highlighting (Dark) */
+  --cds-code-bg: var(--warm-950);            /* #141413 Deep warm charcoal */
+  --cds-code-header-bg: #1c1b1a;
+  --cds-code-border: rgba(255, 255, 255, 0.09);
+  --cds-code-inline-bg: rgba(255, 255, 255, 0.08);
+  --cds-code-inline-text: var(--warm-200);
+  --cds-syn-plain: #e8e6dc;
+  --cds-syn-comment: #87867f;
+  --cds-syn-keyword: #e88966;
+  --cds-syn-string: #9cb87c;
+  --cds-syn-number: #dfb06c;
+  --cds-syn-func: #7eb0e0;
+  --cds-syn-type: #d28ab5;
+  --cds-syn-attr: #d9a06c;
+  --cds-syn-punct: #9c9a92;
+
+  --cds-clay-hover: #e08264;
+  --cds-clay-light: rgba(217, 119, 87, 0.16);
+  --cds-oat: #3d3d3a;
+  --cds-danger: #f87171;
+  --cds-danger-bg: rgba(248, 113, 113, 0.14);
+  --cds-success: #34d399;
+  --cds-success-bg: rgba(52, 211, 153, 0.14);
+  --cds-warning: #fbbf24;
+  --cds-warning-bg: rgba(251, 191, 36, 0.14);
+
+  --cds-text-primary: #f0efec;
+  --cds-text-secondary: var(--warm-350);     /* #c2c0b6 */
+  --cds-text-muted: var(--warm-500);         /* #87867f */
+
+  --cds-alpha-0: rgba(255, 255, 255, 0);
+  --cds-alpha-1: rgba(255, 255, 255, 0.06);
+  --cds-alpha-2: rgba(255, 255, 255, 0.10);
+  --cds-alpha-3: rgba(255, 255, 255, 0.18);
+  --cds-alpha-4: rgba(255, 255, 255, 0.30);
+
+  --cds-border: var(--cds-alpha-2);
+  --cds-border-strong: var(--cds-alpha-3);
+
+  --cds-fill-ghost-hover: var(--cds-alpha-1);
+  --cds-fill-ghost-selected: rgba(255, 255, 255, 0.11);
+  --cds-fill-secondary: rgba(255, 255, 255, 0.09);
+  --cds-fill-secondary-hover: rgba(255, 255, 255, 0.14);
+
+  --cds-segmented-track: rgba(255, 255, 255, 0.08);
+  --cds-segmented-thumb: #3d3d3a;
+  --cds-skeleton-base: rgba(255, 255, 255, 0.06);
+  --cds-skeleton-sheen: rgba(255, 255, 255, 0.12);
+
+  --cds-scrollbar-thumb: rgba(255, 255, 255, 0.15);
+  --cds-scrollbar-thumb-hover: rgba(255, 255, 255, 0.28);
+
+  --cds-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35), 0 2px 8px 0 rgba(0, 0, 0, 0.40);
+  --cds-shadow-md: 0 2px 4px 0 rgba(0, 0, 0, 0.40), 0 6px 16px 0 rgba(0, 0, 0, 0.45);
+  --cds-shadow-lg: 0 4px 8px 0 rgba(0, 0, 0, 0.50), 0 16px 36px -2px rgba(0, 0, 0, 0.50);
+  --cds-shadow-popover:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.10),
+    0 8px 28px rgba(0, 0, 0, 0.65),
+    0 2px 8px rgba(0, 0, 0, 0.45);
+  --cds-shadow-floating-sidebar:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 16px 40px rgba(0, 0, 0, 0.58);
+
+  --cds-panel-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), var(--cds-shadow-sm);
+  --cds-panel-shadow-hover: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 6px 20px rgba(0, 0, 0, 0.55);
+
+  --cds-shadow-composer:
+    0 4px 20px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px var(--cds-border);
+  --cds-shadow-composer-hover:
+    0 4px 24px rgba(0, 0, 0, 0.48),
+    inset 0 0 0 1px var(--cds-border-strong);
+  --cds-shadow-composer-focus:
+    0 4px 24px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+
+  --cds-focus-shadow:
+    inset 0 0 0 1px var(--cds-surface-1),
+    0 0 0 1.5px var(--cds-clay),
+    0 0 6px 1px rgba(217, 119, 87, 0.35);
+}
+
+/* ==========================================================================
+   Window Inactive State (Native Desktop Desaturation & Softening)
+   ========================================================================== */
+[data-window-active="false"] {
+  --cds-fill-brand: var(--warm-450);
+  --cds-fill-brand-hover: var(--warm-500);
+  --cds-clay: #b58c7c;
+  --cds-text-primary: var(--warm-650);
+  --cds-text-secondary: var(--warm-550);
+}
+[data-mode="dark"][data-window-active="false"],
+.dark[data-window-active="false"] {
+  --cds-fill-brand: var(--warm-550);
+  --cds-fill-brand-hover: var(--warm-500);
+  --cds-clay: #9c7b6f;
+  --cds-text-primary: var(--warm-350);
+  --cds-text-secondary: var(--warm-500);
+}
+[data-window-active="false"] .cds-traffic-light {
+  background: var(--cds-border-strong) !important;
+}
+
+/* ==========================================================================
+   Optical Ergonomics, Scrollbars & Typography Helpers
+   ========================================================================== */
+html {
+  font-feature-settings: "dlig" 0;
+}
+
+[data-mode="dark"] .font-normal,
+.dark .font-normal { font-variation-settings: "wght" 360; }
+[data-mode="dark"] .font-medium,
+.dark .font-medium { font-variation-settings: "wght" 460; }
+[data-mode="dark"] .font-semibold,
+.dark .font-semibold { font-variation-settings: "wght" 550; }
+
+.cds-icon-inline { vertical-align: -0.125em; }
+.cds-icon-inline-sm { vertical-align: -0.075em; }
+.cds-tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Warm neutral text selection (the system default is a cold accent blue) */
+::selection {
+  background: var(--cds-selection-bg);
+  color: inherit;
+}
+
+/* Ultra-thin Warm Custom Scrollbars */
+.cds-scrollable,
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cds-scrollbar-thumb) transparent;
+}
+::-webkit-scrollbar {
+  width: var(--cds-scrollbar-size);
+  height: var(--cds-scrollbar-size);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cds-scrollbar-thumb);
+  border-radius: var(--cds-radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cds-scrollbar-thumb-hover);
+}
+
+/* ==========================================================================
+   Classic Keyframes
+   ========================================================================== */
+@keyframes cds-grapheme-reveal {
+  0% { opacity: 0; filter: blur(6px); }
+  100% { opacity: 1; filter: blur(0); }
+}
+
+@keyframes cds-message-fade-up {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cds-spark-generate {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.08); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes cds-stream-cursor {
+  0%, 45% { opacity: 1; }
+  55%, 100% { opacity: 0.15; }
+}
+
+@keyframes timeline-quiet-dot {
+  0%, 8% { opacity: 0; transform: translateY(2px); }
+  22% { opacity: 1; transform: translateY(-2.5px); }
+  36%, 70% { opacity: 1; transform: translateY(0); }
+  90%, 100% { opacity: 0; transform: translateY(0); }
+}
+
+@keyframes dframe-clay-breathe {
+  0%, 100% { filter: brightness(0.96); transform: scale(0.86); }
+  50% { filter: brightness(1.06); transform: scale(1); }
+}
+
+@keyframes dframe-dot-blink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes cds-skeleton-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes saved-check-decay {
+  0%, 75% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.92); }
+}
+
+@keyframes wl-glow {
+  0%, 100% {
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 0 0 2px var(--cds-fill-brand),
+      0 0 14px 3px color-mix(in srgb, var(--cds-fill-brand) 60%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 0 0 2px var(--cds-fill-brand),
+      0 0 16px 5px color-mix(in srgb, var(--cds-fill-brand) 85%, transparent);
+  }
+}
+
+/* ==========================================================================
+   Core Utility Primitives
+   ========================================================================== */
+.cds-btn-squish {
+  transform-origin: 50%;
+  transition: transform var(--cds-dur-slow) var(--cds-btn-spring);
+}
+.cds-btn-squish:active {
+  transform: scale(0.975);
+  transition: transform var(--cds-dur-fast) ease-out;
+}
+
+.cds-spark-icon {
+  display: inline-block;
+  color: var(--cds-clay);
+  fill: currentColor;
+  flex-shrink: 0;
+}
+.cds-spark-icon[data-state="generating"] {
+  animation: cds-spark-generate 3.2s linear infinite;
+}
+
+.cds-stream-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 15px;
+  margin-left: 3px;
+  vertical-align: -2px;
+  border-radius: 2px;
+  background: var(--cds-clay);
+  animation: cds-stream-cursor 0.9s ease-in-out infinite;
+}
+
+.timeline-quiet-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  position: relative;
+  top: 0.12em;
+}
+.timeline-quiet-dots > span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--cds-clay);
+  opacity: 0;
+  animation: 1.9s var(--cds-ease-pulse) infinite timeline-quiet-dot;
+}
+.timeline-quiet-dots > span:nth-child(2) { animation-delay: 0.15s; }
+.timeline-quiet-dots > span:nth-child(3) { animation-delay: 0.30s; }
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.status-dot[data-kind="clay"] {
+  background: var(--cds-clay);
+  animation: 3s ease-in-out infinite dframe-clay-breathe;
+}
+.status-dot[data-kind="running"] {
+  background: var(--cds-clay);
+  animation: 1.2s ease-in-out infinite dframe-dot-blink;
+}
+.status-dot[data-kind="ready"] { background: var(--cds-success); }
+.status-dot[data-kind="error"] { background: var(--cds-danger); }
+
+/* 7-Stop Non-Linear Scroll Fade Mask (y ≈ x^1.5) */
+.cds-scroll-fade-y {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #0000000d calc(var(--cds-scroll-fade-top) * 0.15),
+    #00000026 calc(var(--cds-scroll-fade-top) * 0.30),
+    #0000004d calc(var(--cds-scroll-fade-top) * 0.45),
+    #00000080 calc(var(--cds-scroll-fade-top) * 0.60),
+    #000000b3 calc(var(--cds-scroll-fade-top) * 0.75),
+    #000000d9 calc(var(--cds-scroll-fade-top) * 0.87),
+    #000000 var(--cds-scroll-fade-top),
+    #000000 calc(100% - var(--cds-scroll-fade-bottom)),
+    #000000d9 calc(100% - var(--cds-scroll-fade-bottom) * 0.87),
+    #000000b3 calc(100% - var(--cds-scroll-fade-bottom) * 0.75),
+    #00000080 calc(100% - var(--cds-scroll-fade-bottom) * 0.60),
+    #0000004d calc(100% - var(--cds-scroll-fade-bottom) * 0.45),
+    #00000026 calc(100% - var(--cds-scroll-fade-bottom) * 0.30),
+    #0000000d calc(100% - var(--cds-scroll-fade-bottom) * 0.15),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #0000000d calc(var(--cds-scroll-fade-top) * 0.15),
+    #00000026 calc(var(--cds-scroll-fade-top) * 0.30),
+    #0000004d calc(var(--cds-scroll-fade-top) * 0.45),
+    #00000080 calc(var(--cds-scroll-fade-top) * 0.60),
+    #000000b3 calc(var(--cds-scroll-fade-top) * 0.75),
+    #000000d9 calc(var(--cds-scroll-fade-top) * 0.87),
+    #000000 var(--cds-scroll-fade-top),
+    #000000 calc(100% - var(--cds-scroll-fade-bottom)),
+    #000000d9 calc(100% - var(--cds-scroll-fade-bottom) * 0.87),
+    #000000b3 calc(100% - var(--cds-scroll-fade-bottom) * 0.75),
+    #00000080 calc(100% - var(--cds-scroll-fade-bottom) * 0.60),
+    #0000004d calc(100% - var(--cds-scroll-fade-bottom) * 0.45),
+    #00000026 calc(100% - var(--cds-scroll-fade-bottom) * 0.30),
+    #0000000d calc(100% - var(--cds-scroll-fade-bottom) * 0.15),
+    transparent
+  );
+}
+
+/* Skeleton 105-deg Linear Sweep */
+.cds-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--cds-skeleton-base);
+}
+.cds-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, var(--cds-skeleton-sheen) 50%, transparent 65%);
+  animation: cds-skeleton-sweep 2s linear infinite;
+  animation-delay: calc(var(--cds-skel-i, 0) * 90ms);
+}
+[dir="rtl"] .cds-skeleton::after {
+  background: linear-gradient(255deg, transparent 35%, var(--cds-skeleton-sheen) 50%, transparent 65%);
+  animation-direction: reverse;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cds-btn-squish,
+  .cds-spark-icon,
+  .cds-stream-cursor,
+  .cds-skeleton::after,
+  .timeline-quiet-dots > span,
+  .status-dot {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

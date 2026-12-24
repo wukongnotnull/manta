@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Manta 原型 · 自动化</title>
+<link rel="stylesheet" href="assets/tokens.css" />
+<link rel="stylesheet" href="assets/proto.css" />
+<style>
+  .auto-list { flex:1; overflow-y:auto; padding:6px 20px 40px; min-height:0; }
+  .aitem { display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--border); border-radius:10px; background:var(--card); margin-top:10px; }
+  .aitem .ic-box { width:34px; height:34px; border-radius:9px; background:var(--cds-fill-secondary); display:flex; align-items:center; justify-content:center; color:var(--muted-foreground); flex:none; }
+  .aitem .tx { flex:1; min-width:0; }
+  .aitem .tx .t { font-size:13.5px; font-weight:500; }
+  .aitem .tx .d { font-size:12px; color:var(--muted-foreground); margin-top:1px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div data-chrome="rail" data-active="automations"></div>
+  <div class="center">
+    <div class="tbar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <div class="crumb"><span class="semibold">自动化</span></div>
+      <div class="spacer"></div>
+      <button class="btn h28"><i data-ic="plus" data-ics="14"></i>新建自动化</button>
+    </div>
+    <div class="canvas-wrap">
+      <div class="canvas rounded-bottom" style="border-bottom:1px solid var(--sidebar-border)">
+        <div class="auto-list">
+          <div style="max-width:760px;margin:0 auto">
+            <div class="t-title" style="padding:16px 0 2px">自动化</div>
+            <div class="muted t-footnote">按计划或事件触发 agent。触发后在后台工作区运行，结果进入活动收件箱。</div>
+
+            <div class="aitem">
+              <span class="ic-box"><i data-ic="clock" data-ics="18"></i></span>
+              <div class="tx"><div class="t">每晚代码审查</div><div class="d">每天 02:00 · 审查 main 过去 24h 的提交 · 在 nightly-review 工作区运行</div></div>
+              <span class="pillstatus done">上次运行成功</span>
+              <span class="switch on"></span>
+              <button class="ibtn s22"><i data-ic="ellipsis" data-ics="14"></i></button>
+            </div>
+            <div class="aitem">
+              <span class="ic-box"><i data-ic="inbox" data-ics="18"></i></span>
+              <div class="tx"><div class="t">Issue 自动分类</div><div class="d">GitHub webhook：新 issue 创建时 · 打标签并估算工作量</div></div>
+              <span class="pillstatus neutral">12 分钟前运行过</span>
+              <span class="switch on"></span>
+              <button class="ibtn s22"><i data-ic="ellipsis" data-ics="14"></i></button>
+            </div>
+            <div class="aitem">
+              <span class="ic-box"><i data-ic="rotate" data-ics="18"></i></span>
+              <div class="tx"><div class="t">依赖每周更新</div><div class="d">每周一 09:00 · pnpm update --latest，跑 check:changed，失败则开修复工作区</div></div>
+              <span class="pillstatus error">上次失败 · 查看日志</span>
+              <span class="switch on"></span>
+              <button class="ibtn s22"><i data-ic="ellipsis" data-ics="14"></i></button>
+            </div>
+            <div class="aitem" style="opacity:.6">
+              <span class="ic-box"><i data-ic="zap" data-ics="18"></i></span>
+              <div class="tx"><div class="t">PR 合并后清理工作区</div><div class="d">事件：PR merged · 归档关联 worktree 并释放磁盘</div></div>
+              <span class="pillstatus neutral">已暂停</span>
+              <span class="switch"></span>
+              <button class="ibtn s22"><i data-ic="ellipsis" data-ics="14"></i></button>
+            </div>
+
+            <div class="proto-note" style="margin-top:18px">重新设计要点：自动化从隐藏的高级功能提升为 rail 一级页面；每条自动化直接展示「上次运行状态」，失败的用红色 status 标记并可一键查看日志。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-chrome="statusbar"></div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

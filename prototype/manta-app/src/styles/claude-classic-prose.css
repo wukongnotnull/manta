@@ -1,0 +1,219 @@
+/* ==========================================================================
+   claude-classic-ui — Layer 2: Markdown Prose & Warm Syntax
+   Requires: ./claude-classic.css
+   ========================================================================== */
+
+.cds-prose {
+  font-family: var(--cds-font-prose);
+  font-size: var(--cds-prose-size);
+  line-height: var(--cds-prose-leading);
+  letter-spacing: var(--cds-prose-tracking);
+  color: var(--cds-text-primary);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.cds-prose img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--cds-border);
+  margin: 0.4em 0;
+  display: block;
+}
+
+.cds-prose > :first-child { margin-top: 0; }
+.cds-prose > :last-child { margin-bottom: 0; }
+
+/* Headings */
+.cds-prose h1,
+.cds-prose h2,
+.cds-prose h3,
+.cds-prose h4 {
+  font-family: var(--cds-font-prose);
+  color: var(--cds-text-primary);
+  font-weight: 600;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+.cds-prose h1 { font-size: 1.55em; line-height: 1.3; margin: 1.4em 0 0.55em; }
+.cds-prose h2 { font-size: 1.28em; line-height: 1.35; margin: 1.25em 0 0.45em; }
+.cds-prose h3 { font-size: 1.12em; line-height: 1.4; margin: 1.05em 0 0.35em; }
+.cds-prose h4 { font-size: 1em; line-height: 1.45; margin: 0.9em 0 0.3em; }
+
+/* Paragraphs & Emphasis */
+.cds-prose p {
+  margin: 0 0 0.85em;
+}
+.cds-prose strong,
+.cds-prose b {
+  font-weight: 600;
+  color: var(--cds-text-primary);
+}
+.cds-prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--cds-border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2.5px;
+  transition: text-decoration-color 140ms ease;
+}
+.cds-prose a:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Lists (explicit list-style-type preserves markers under Tailwind Preflight / CSS resets) */
+.cds-prose ul,
+.cds-prose ol {
+  margin: 0.4em 0 0.95em;
+  padding-left: 1.5em;
+}
+.cds-prose ul {
+  list-style-type: disc;
+}
+.cds-prose ul ul {
+  list-style-type: circle;
+}
+.cds-prose ol {
+  list-style-type: decimal;
+}
+.cds-prose li {
+  margin: 0.32em 0;
+  padding-left: 0.2em;
+}
+.cds-prose li::marker {
+  color: var(--cds-text-muted);
+}
+
+/* Blockquote */
+.cds-prose blockquote {
+  margin: 0.9em 0;
+  padding: 0.15em 0 0.15em 1em;
+  border-left: 2.5px solid var(--cds-border-strong);
+  color: var(--cds-text-secondary);
+  font-style: normal;
+}
+
+/* Horizontal Rule */
+.cds-prose hr {
+  border: 0;
+  border-top: var(--cds-ring-hairline) solid var(--cds-border);
+  margin: 1.4em 0;
+}
+
+/* Inline Code (Warm Tinted Pill) */
+.cds-prose :not(pre) > code {
+  font-family: var(--cds-font-mono);
+  font-size: 0.84em;
+  padding: 0.12em 0.38em;
+  border-radius: 5px;
+  background: var(--cds-code-inline-bg);
+  color: var(--cds-code-inline-text);
+  border: var(--cds-ring-hairline) solid var(--cds-code-border);
+  font-feature-settings: "dlig" 0;
+}
+
+/* Tables (Hairline Editorial Grid) */
+.cds-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-family: var(--cds-font-sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.cds-prose th,
+.cds-prose td {
+  text-align: left;
+  padding: 8px 11px;
+  border-bottom: var(--cds-ring-hairline) solid var(--cds-border);
+}
+.cds-prose th {
+  font-weight: 600;
+  color: var(--cds-text-secondary);
+  background: var(--cds-alpha-1);
+}
+.cds-prose tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ==========================================================================
+   Warm Editorial Code Block (Light Parchment #F5F4ED / Dark Charcoal #141413)
+   ========================================================================== */
+.cds-code-block {
+  border-radius: var(--radius-xl);
+  background: var(--cds-code-bg);
+  border: var(--cds-ring-hairline) solid var(--cds-code-border);
+  overflow: hidden;
+  margin: 0.9em 0;
+  font-family: var(--cds-font-mono);
+}
+
+.cds-code-header {
+  height: 36px;
+  padding: 0 12px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--cds-code-header-bg);
+  border-bottom: var(--cds-ring-hairline) solid var(--cds-code-border);
+  font-family: var(--cds-font-sans);
+  font-size: 11.5px;
+  color: var(--cds-text-secondary);
+  user-select: none;
+}
+
+.cds-code-lang {
+  font-family: var(--cds-font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--cds-text-secondary);
+}
+
+.cds-code-copy {
+  border: 0;
+  background: transparent;
+  color: var(--cds-text-secondary);
+  font-family: var(--cds-font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 140ms var(--cds-ease-swift), color 140ms ease;
+}
+.cds-code-copy:hover {
+  background: var(--cds-fill-ghost-hover);
+  color: var(--cds-text-primary);
+}
+.cds-code-copy[data-copied="true"] {
+  color: var(--cds-success);
+}
+
+.cds-code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  font-family: var(--cds-font-mono);
+  font-size: 12.5px;
+  line-height: 1.56;
+  color: var(--cds-syn-plain);
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+/* Warm Editorial Syntax Token Classes */
+.tok-plain   { color: var(--cds-syn-plain); }
+.tok-comment { color: var(--cds-syn-comment); font-style: italic; }
+.tok-keyword { color: var(--cds-syn-keyword); font-weight: 500; }
+.tok-string  { color: var(--cds-syn-string); }
+.tok-number  { color: var(--cds-syn-number); }
+.tok-func    { color: var(--cds-syn-func); }
+.tok-type    { color: var(--cds-syn-type); }
+.tok-attr    { color: var(--cds-syn-attr); }
+.tok-punct   { color: var(--cds-syn-punct); }

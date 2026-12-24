@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Manta 原型 · 移动端</title>
+<link rel="stylesheet" href="assets/tokens.css" />
+<link rel="stylesheet" href="assets/proto.css" />
+<style>
+  .mob-wrap { flex:1; overflow-y:auto; min-height:0; }
+  .mob-col { max-width:720px; margin:0 auto; padding:22px 32px 60px; display:flex; gap:28px; }
+  .phone {
+    width:230px; flex:none; aspect-ratio: 230/470; border-radius:30px; border:6px solid #1c1c1e;
+    background:var(--card); box-shadow:var(--shadow-floating); overflow:hidden; display:flex; flex-direction:column;
+  }
+  .phone .ph-head { padding:10px 12px 6px; font-size:11px; font-weight:600; display:flex; align-items:center; gap:5px; border-bottom:1px solid var(--border); }
+  .phone .ph-item { padding:8px 12px; border-bottom:1px solid var(--border); }
+  .phone .ph-item .a { font-size:11px; font-weight:500; display:flex; gap:5px; align-items:center; }
+  .phone .ph-item .b { font-size:10px; color:var(--muted-foreground); margin-top:1px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div data-chrome="rail" data-active="mobile"></div>
+  <div class="center">
+    <div class="tbar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <div class="crumb"><span class="semibold">移动端</span></div>
+      <div class="spacer"></div>
+    </div>
+    <div class="canvas-wrap">
+      <div class="canvas rounded-bottom" style="border-bottom:1px solid var(--sidebar-border)">
+        <div class="mob-wrap">
+          <div class="mob-col">
+            <div style="flex:1;min-width:0">
+              <div class="t-title">随身携带你的 agent</div>
+              <div class="muted t-footnote" style="margin-top:5px;line-height:1.5">iOS 与 Android 上的 Manta 镜像桌面端的会话与审批。离开工位时，agent 不会因此停摆。</div>
+
+              <div class="sgroup">
+                <h3>已配对的设备</h3>
+                <div class="srows">
+                  <div class="srow">
+                    <div class="lbl"><div class="t">iPhone 15 Pro</div><div class="d">已连接 · 30 秒前活跃</div></div>
+                    <span class="pillstatus done">在线</span>
+                    <button class="btn ghost h24">取消配对</button>
+                  </div>
+                  <div class="srow">
+                    <div class="lbl"><div class="t">iPad Air</div><div class="d">上次活跃 3 天前</div></div>
+                    <span class="pillstatus neutral">离线</span>
+                    <button class="btn ghost h24">取消配对</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sgroup">
+                <h3>添加设备</h3>
+                <div class="desc">在手机上打开 Manta 并扫码，或输入配对码。</div>
+                <div style="display:flex;gap:14px;align-items:center;border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--card)">
+                  <div style="width:96px;height:96px;border-radius:8px;background:repeating-conic-gradient(var(--foreground) 0% 25%, transparent 0% 50%) 50% / 12px 12px;opacity:.85;flex:none"></div>
+                  <div>
+                    <div class="t-footnote semibold">配对码 <span class="mono">MNTA-4821</span></div>
+                    <div class="muted t-xs" style="margin-top:3px">5 分钟内有效 · 端到端加密</div>
+                    <button class="btn secondary h24" style="margin-top:8px">刷新配对码</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sgroup">
+                <h3>移动端通知</h3>
+                <div class="srows">
+                  <div class="srow"><div class="lbl"><div class="t">需要批准时推送</div><div class="d">agent 等待权限或回答时立即通知</div></div><span class="switch on"></span></div>
+                  <div class="srow"><div class="lbl"><div class="t">任务完成时推送</div><div class="d">仅在等待审查或失败时通知，成功静默</div></div><span class="switch on"></span></div>
+                  <div class="srow"><div class="lbl"><div class="t">免打扰时段</div><div class="d">22:00 – 08:00 转为静默摘要</div></div><span class="switch"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone">
+              <div class="ph-head"><span class="dot clay"></span>Manta · 2 条待处理</div>
+              <div class="ph-item"><div class="a"><span class="dot clay"></span>dependency-audit</div><div class="b">等待批准：pnpm update semver…</div></div>
+              <div style="padding:8px 12px">
+                <div style="border:1px solid color-mix(in srgb, var(--cds-clay) 40%, transparent);border-radius:10px;padding:8px;background:color-mix(in srgb, var(--cds-clay) 5%, transparent)">
+                  <div style="font-size:10px;font-weight:600">需要批准</div>
+                  <div style="font-size:10px;color:var(--muted-foreground);margin-top:2px">pnpm update semver@7.5.4</div>
+                  <div style="display:flex;gap:6px;margin-top:6px">
+                    <span style="flex:1;background:var(--cds-clay);color:#fff;border-radius:6px;text-align:center;font-size:10px;padding:4px 0;font-weight:500">批准</span>
+                    <span style="flex:1;border:1px solid var(--input);border-radius:6px;text-align:center;font-size:10px;padding:4px 0">查看</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ph-item"><div class="a"><span class="dot amber"></span>update-lockfile</div><div class="b">Running · 64% · pnpm install</div></div>
+              <div class="ph-item"><div class="a"><span class="dot green"></span>release-notes</div><div class="b">Ready · 等待你的审查</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-chrome="statusbar"></div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

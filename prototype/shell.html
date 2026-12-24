@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manta 原型 · 主工作区</title>
+<link rel="stylesheet" href="assets/tokens.css" />
+<link rel="stylesheet" href="assets/proto.css" />
+<style>
+  .editor { position:absolute; inset:0; background: var(--card); font-family: var(--font-mono); font-size:12.5px; line-height:1.5; overflow:hidden; display:flex; }
+  .editor .gutter { width:44px; flex:none; padding:8px 0; text-align:right; color:var(--muted-foreground); opacity:.6; user-select:none; font-size:11px; line-height:1.64; }
+  .editor .code { flex:1; padding:8px 0; white-space:pre; overflow:hidden; line-height:1.64; }
+  .tk-k { color:#c678dd } .tk-s { color:#98c379 } .tk-f { color:#61afef } .tk-c { color:#7f848e; font-style:italic } .tk-n { color:#d19a66 } .tk-t{ color:#e5c07b }
+  .minimap { width:54px; flex:none; border-left:1px solid var(--border); opacity:.5; padding:6px 5px; }
+  .minimap i { display:block; height:2px; border-radius:1px; background:var(--muted-foreground); margin-bottom:3px; }
+  .editor-tabs { height:30px; flex:none; display:flex; align-items:center; gap:2px; padding:0 6px; border-bottom:1px solid var(--border); font-size:12px; }
+  .etab { display:flex; align-items:center; gap:5px; height:23px; padding:0 8px; border-radius:5px; color:var(--muted-foreground); cursor:pointer; }
+  .etab.on { background: color-mix(in srgb, var(--foreground) 8%, transparent); color: var(--foreground); }
+  .scm-rows { padding:4px 6px; overflow-y:auto; flex:1; min-height:0; }
+  .scm-file { display:flex; align-items:center; gap:7px; padding:4px 6px; border-radius:5px; font-size:12.5px; cursor:pointer; }
+  .scm-file:hover { background: var(--accent); }
+  .scm-file .st { margin-left:auto; font-size:11px; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div data-chrome="rail" data-active="workspaces"></div>
+  <div data-chrome="wlist"></div>
+
+  <div class="center">
+    <!-- titlebar -->
+    <div class="tbar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <button class="ibtn s22" title="收起侧栏"><i data-ic="panelL" data-ics="14"></i></button>
+      <div class="crumb">
+        <span class="semibold">dependency-audit</span>
+        <span class="sep muted">/</span>
+        <span class="muted">终端</span>
+      </div>
+      <span class="pillstatus needyou" style="margin-left:8px">Needs you</span>
+      <div class="spacer"></div>
+      <button class="btn ghost h24"><i data-ic="zap" data-ics="12"></i>快速命令</button>
+      <button class="ibtn s22" title="分屏"><i data-ic="columns" data-ics="14"></i></button>
+      <button class="ibtn s22 on" title="右侧面板"><i data-ic="panelR" data-ics="14"></i></button>
+    </div>
+
+    <div class="canvas-wrap">
+      <div class="canvas" style="border-radius:12px 0 0 0">
+        <!-- tab strip -->
+        <div class="tstrip">
+          <div class="tpill on"><i data-ic="terminal" data-ics="12"></i><span class="lbl">zsh — dependency-audit</span><span class="x"><i data-ic="x"></i></span></div>
+          <div class="tpill"><i data-ic="chat" data-ics="12"></i><span class="lbl">审批安装计划</span><span class="dot clay"></span></div>
+          <div class="tpill"><i data-ic="file" data-ics="12"></i><span class="lbl">audit-report.md</span></div>
+          <div class="tpill"><i data-ic="globe" data-ics="12"></i><span class="lbl">localhost:5173</span></div>
+          <button class="ibtn s22" title="新建标签 (⌘T)"><i data-ic="plus" data-ics="14"></i></button>
+          <div style="flex:1"></div>
+          <button class="ibtn s22" title="标签操作"><i data-ic="ellipsis" data-ics="14"></i></button>
+        </div>
+
+        <!-- split panes -->
+        <div class="panearea">
+          <div class="pane" style="flex:1.2">
+            <div class="pane-head"><i data-ic="terminal" data-ics="12"></i>zsh<span class="act"><button class="ibtn s20"><i data-ic="maximize" data-ics="12"></i></button><button class="ibtn s20"><i data-ic="ellipsis" data-ics="12"></i></button></span></div>
+            <div class="pane-body">
+              <div class="term">
+<div><span class="c-green">wukong@macbook</span> <span class="c-blue">~/orca/manta-desktop</span> <span class="c-mut">git:(</span><span class="c-red">user/dependency-audit</span><span class="c-mut">)</span></div>
+<div>$ pnpm audit --json > audit.json</div>
+<div class="c-mut">audited 1482 packages in 3s</div>
+<div>&nbsp;</div>
+<div>$ node scripts/summarize-audit.mjs</div>
+<div><span class="c-yellow">⚠</span> 3 high severity vulnerabilities</div>
+<div>&nbsp;</div>
+<div>  <span class="c-red">high</span>  lodash.template  prototype pollution   <span class="c-mut">via electron-updater</span></div>
+<div>  <span class="c-red">high</span>  semver          ReDoS                 <span class="c-mut">via simple-git</span></div>
+<div>  <span class="c-red">high</span>  tar             arbitrary overwrite   <span class="c-mut">via node-gyp</span></div>
+<div>&nbsp;</div>
+<div>$ <span class="cursor"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="vsplit"></div>
+          <div class="pane" style="flex:1.6">
+            <div class="pane-head"><i data-ic="file" data-ics="12"></i>summarize-audit.mjs<span class="muted" style="font-weight:400">· 已修改</span><span class="act"><button class="ibtn s20"><i data-ic="ellipsis" data-ics="12"></i></button></span></div>
+            <div class="pane-body">
+              <div class="editor">
+                <div class="editor" style="position:static; flex:1; flex-direction:column">
+                  <div class="editor-tabs">
+                    <span class="etab on"><i data-ic="file" data-ics="12"></i>summarize-audit.mjs</span>
+                    <span class="etab"><i data-ic="file" data-ics="12"></i>audit.json</span>
+                  </div>
+                  <div style="flex:1; display:flex; min-height:0">
+                    <div class="gutter">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11</div>
+                    <div class="code"><span class="tk-k">import</span> { readFileSync } <span class="tk-k">from</span> <span class="tk-s">'node:fs'</span>
+
+<span class="tk-c">// Aggregate pnpm audit into per-severity counts</span>
+<span class="tk-k">const</span> raw = <span class="tk-f">JSON.parse</span>(<span class="tk-f">readFileSync</span>(<span class="tk-s">'audit.json'</span>, <span class="tk-s">'utf8'</span>))
+<span class="tk-k">const</span> order = [<span class="tk-s">'critical'</span>, <span class="tk-s">'high'</span>, <span class="tk-s">'moderate'</span>, <span class="tk-s">'low'</span>]
+
+<span class="tk-k">for</span> (<span class="tk-k">const</span> sev <span class="tk-k">of</span> order) {
+  <span class="tk-k">const</span> hits = raw.vulnerabilities.<span class="tk-f">filter</span>(<span class="tk-t">v</span> =&gt; v.severity === sev)
+  console.<span class="tk-f">log</span>(<span class="tk-s">`<span class="tk-n">${sev}</span>: <span class="tk-n">${hits.length}</span>`</span>)
+}</div>
+                    <div class="minimap"><i style="width:70%"></i><i style="width:40%"></i><i style="width:85%"></i><i style="width:55%"></i><i style="width:90%"></i><i style="width:30%"></i><i style="width:64%"></i><i style="width:78%"></i><i style="width:44%"></i><i style="width:58%"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- right sidebar -->
+      <div class="rside" style="width:300px; border-left:none; margin-right:0">
+        <div class="rside-body" style="border-left:1px solid var(--sidebar-border)">
+          <div class="rside-head">
+            源代码管理
+            <span class="chip">4 个更改</span>
+            <div style="flex:1"></div>
+            <button class="ibtn s22"><i data-ic="rotate" data-ics="14"></i></button>
+            <button class="ibtn s22"><i data-ic="ellipsis" data-ics="14"></i></button>
+          </div>
+          <div style="padding:6px 10px 8px">
+            <div class="field" style="height:30px"><input placeholder="提交信息 (⌘Enter)" /></div>
+          </div>
+          <div class="scm-rows">
+            <div class="wsec" style="padding-top:2px">更改</div>
+            <div class="scm-file"><i data-ic="file" data-ics="14"></i><span class="ellipsis">summarize-audit.mjs</span><span class="st" style="color:var(--git-modified)">M</span></div>
+            <div class="scm-file"><i data-ic="file" data-ics="14"></i><span class="ellipsis">audit.json</span><span class="st" style="color:var(--git-added)">A</span></div>
+            <div class="scm-file"><i data-ic="file" data-ics="14"></i><span class="ellipsis">package.json</span><span class="st" style="color:var(--git-modified)">M</span></div>
+            <div class="scm-file"><i data-ic="file" data-ics="14"></i><span class="ellipsis">pnpm-lock.yaml</span><span class="st" style="color:var(--git-modified)">M</span></div>
+            <div class="wsec">合并检查</div>
+            <div style="padding:4px 8px; display:flex; flex-direction:column; gap:6px">
+              <span style="display:flex;gap:7px;align-items:center;font-size:12.5px"><i data-ic="check" data-ics="14" style="color:var(--workspace-status-review)"></i>类型检查通过</span>
+              <span style="display:flex;gap:7px;align-items:center;font-size:12.5px"><i data-ic="clock" data-ics="14" style="color:var(--workspace-status-progress)"></i>测试运行中 · 2/5</span>
+              <span style="display:flex;gap:7px;align-items:center;font-size:12.5px"><i data-ic="eye" data-ics="14" class="muted"></i><span class="muted">等待审查</span></span>
+            </div>
+          </div>
+          <div style="padding:10px; border-top:1px solid var(--sidebar-border); display:flex; gap:8px">
+            <button class="btn" style="flex:1"><i data-ic="check" data-ics="14"></i>提交</button>
+            <button class="btn outline h28" title="更多操作"><i data-ic="ellipsis" data-ics="14"></i></button>
+          </div>
+        </div>
+        <div class="rside-bar">
+          <button class="rbtn on" title="源代码管理"><i data-ic="git"></i></button>
+          <button class="rbtn" title="文件"><i data-ic="folder"></i></button>
+          <button class="rbtn" title="端口"><i data-ic="wifi"></i></button>
+          <button class="rbtn" title="检查"><i data-ic="check"></i></button>
+          <div class="spacer"></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-chrome="statusbar"></div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Manta 原型 · 欢迎引导</title>
+<link rel="stylesheet" href="assets/tokens.css" />
+<link rel="stylesheet" href="assets/proto.css" />
+<style>
+  .land { flex:1; min-height:0; overflow-y:auto; display:flex; align-items:center; justify-content:center; }
+  .land-col { width:680px; max-width:92%; padding:40px 0; text-align:center; }
+  .logo { width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg,#d97757,#b85332); margin:0 auto; display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:700; }
+  .quick-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:26px; text-align:left; }
+  .qcard { border:1px solid var(--border); border-radius:12px; padding:14px; background:var(--card); cursor:pointer; }
+  .qcard:hover { border-color:var(--cds-clay); }
+  .qcard .t { font-size:13.5px; font-weight:600; margin-top:9px; }
+  .qcard .d { font-size:12px; color:var(--muted-foreground); margin-top:3px; line-height:1.45; }
+  .qcard .ic-box { width:32px; height:32px; border-radius:9px; background:color-mix(in srgb, var(--cds-clay) 12%, transparent); color:var(--callout-note); display:flex; align-items:center; justify-content:center; }
+  .steps { display:flex; gap:0; justify-content:center; margin-top:26px; }
+  .step { display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted-foreground); }
+  .step .n { width:20px; height:20px; border-radius:50%; background:var(--cds-fill-secondary); display:flex; align-items:center; justify-content:center; font-size:11px; }
+  .step.done { color:var(--foreground); } .step.done .n { background:var(--cds-clay); color:#fff; }
+  .step .sep { width:42px; height:1px; background:var(--input); margin:0 12px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div data-chrome="rail" data-active="workspaces"></div>
+  <div class="center">
+    <div class="tbar">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <div class="spacer"></div>
+      <button class="btn ghost h24">跳过引导</button>
+    </div>
+    <div class="canvas-wrap">
+      <div class="canvas rounded-bottom" style="border-bottom:1px solid var(--sidebar-border)">
+        <div class="land">
+          <div class="land-col">
+            <div class="logo">M</div>
+            <div class="t-title" style="margin-top:16px">欢迎使用 Manta</div>
+            <div class="muted t-footnote" style="margin-top:6px">为并行 agent 工作流而生的桌面工作台。<br>每个任务一个隔离工作区，终端、编辑器、浏览器与会话在同一窗口协作。</div>
+
+            <div class="steps">
+              <span class="step done"><span class="n"><i data-ic="check" data-ics="12" style="color:#fff"></i></span>创建账户</span>
+              <span class="sep"></span>
+              <span class="step done"><span class="n" style="font-size:11px;color:#fff">2</span></span>连接仓库</span>
+              <span class="sep"></span>
+              <span class="step"><span class="n">3</span>开始第一个任务</span>
+            </div>
+
+            <div class="quick-grid">
+              <div class="qcard">
+                <span class="ic-box"><i data-ic="folder" data-ics="18"></i></span>
+                <div class="t">打开本地仓库</div>
+                <div class="d">选择一个 git 仓库或普通文件夹，Manta 会为其建立工作区模型。</div>
+              </div>
+              <div class="qcard">
+                <span class="ic-box"><i data-ic="git" data-ics="18"></i></span>
+                <div class="t">克隆 GitHub 仓库</div>
+                <div class="d">登录后浏览你的仓库，一键克隆并配置上游同步。</div>
+              </div>
+              <div class="qcard">
+                <span class="ic-box"><i data-ic="wifi" data-ics="18"></i></span>
+                <div class="t">连接远程主机</div>
+                <div class="d">SSH 到 devbox，远程工作区与本地体验完全一致。</div>
+              </div>
+            </div>
+
+            <div class="proto-note" style="margin-top:26px;text-align:left">重新设计要点：引导页不再是表单墙——先讲清产品心智模型（一句话），用三步进度建立预期，再以三张等权卡片并列三种入口（本地 / 克隆 / 远程），远程主机首次获得与本地相同的地位。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-chrome="statusbar"></div>
+  </div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>
