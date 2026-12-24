@@ -29,6 +29,10 @@ import {
 import { NativeChatSidePanelTabButton } from './NativeChatSidePanelTabButton'
 import { NativeChatSidePanelResizer } from './NativeChatSidePanelResizer'
 import { NativeChatSidePanelFiles } from './files/NativeChatSidePanelFiles'
+import { NativeChatSidePanelChanges } from './changes/NativeChatSidePanelChanges'
+import { NativeChatSidePanelDiffCount } from './changes/NativeChatSidePanelChangeRow'
+import { mergeUncommittedChanges, sumChanges } from './changes/native-chat-side-panel-changes'
+import { useAppStoreEntry } from '@/store/use-app-store-keys'
 
 type SetSidePanelState = (action: SetStateAction<NativeChatSidePanelState>) => void
 
@@ -56,11 +60,15 @@ function NativeChatSidePanelContent({
 }
 
 function SidePanelLauncher({
+  worktreeId,
   onOpenKind
 }: {
+  worktreeId: string | null
   onOpenKind: (kind: NativeChatSidePanelKind) => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const status = useAppStoreEntry('gitStatusByWorktree', worktreeId)
+  const totals = status?.length ? sumChanges(mergeUncommittedChanges(status)) : null
   return (
     <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col overflow-auto">
       <div
@@ -79,6 +87,9 @@ function SidePanelLauncher({
             >
               <Icon className="size-4 shrink-0" />
               <span className="truncate text-sm">{nativeChatSidePanelKindLabel(t, kind)}</span>
+              {kind === 'changes' && totals ? (
+                <NativeChatSidePanelDiffCount added={totals.added} removed={totals.removed} />
+              ) : null}
             </button>
           )
         })}
@@ -289,12 +300,21 @@ export function NativeChatSidePanel({
               previewPath={filePreview?.path ?? null}
               onOpenFile={(path) => setFilePreview({ path, kept: false })}
             />
+          ) : tab.kind === 'changes' ? (
+            <NativeChatSidePanelChanges
+              worktreeId={worktreeId}
+              visible={tab.id === activeTab?.id}
+              onOpenFile={(path) => {
+                setFilePreview({ path, kept: false })
+                openKind('files')
+              }}
+            />
           ) : (
             <NativeChatSidePanelContent kind={tab.kind} />
           )}
         </div>
       ))}
-      {activeTab ? null : <SidePanelLauncher onOpenKind={openKind} />}
+      {activeTab ? null : <SidePanelLauncher worktreeId={worktreeId} onOpenKind={openKind} />}
     </aside>
   )
 }
