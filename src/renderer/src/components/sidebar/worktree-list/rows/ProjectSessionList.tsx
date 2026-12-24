@@ -176,7 +176,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
   if (editing) {
     return (
       <div
-        className="flex h-7 items-center gap-1.5 rounded-md bg-worktree-sidebar-accent px-2"
+        className="flex h-8 items-center gap-1.5 rounded-lg bg-worktree-sidebar-accent px-2.5"
         onClick={(event) => event.stopPropagation()}
       >
         <AgentTypeIcon agentType={row.agentType} size={14} />
@@ -218,7 +218,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
           onKeyDown={handleKeyDown}
           onPointerDown={(event) => event.stopPropagation()}
           className={cn(
-            'group/session-row flex h-7 min-w-0 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs transition-colors duration-150 ease-swift select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring motion-reduce:transition-none',
+            'group/session-row flex h-8 min-w-0 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[13px] transition-colors duration-150 ease-swift select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring motion-reduce:transition-none',
             highlighted
               ? 'bg-worktree-sidebar-selected text-worktree-sidebar-foreground'
               : 'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-accent hover:text-worktree-sidebar-accent-foreground',
