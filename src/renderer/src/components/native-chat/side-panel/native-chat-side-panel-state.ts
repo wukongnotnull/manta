@@ -1,8 +1,12 @@
-import { useContext } from 'react'
+import { useCallback, useContext, useEffect } from 'react'
 import {
   NativeChatViewTabContext,
-  useNativeChatViewState
+  readNativeChatViewMemory,
+  useNativeChatViewState,
+  writeNativeChatViewMemory
 } from '../pane/ownership/native-chat-view-memory'
+import { useAppStoreEntry } from '@/store/use-app-store-keys'
+import { takeNativeChatSidePanelHandoff } from './native-chat-side-panel-handoff'
 
 export const NATIVE_CHAT_SIDE_PANEL_KINDS = [
   'changes',
@@ -73,7 +77,31 @@ export function useNativeChatSidePanelState(): ReturnType<
 > {
   const viewTab = useContext(NativeChatViewTabContext)
   const conversation = viewTab?.conversation ?? 'unscoped'
-  return useNativeChatViewState(`side-panel:${conversation}`, DEFAULT_NATIVE_CHAT_SIDE_PANEL_STATE)
+  const key = `side-panel:${conversation}`
+  const tabId = viewTab?.tabId
+  const selectTabCreatedAt = useCallback(
+    (tabs: readonly { id: string; createdAt: number }[] | undefined) =>
+      tabs?.find((tab) => tab.id === tabId)?.createdAt,
+    [tabId]
+  )
+  const tabCreatedAt = useAppStoreEntry(
+    'unifiedTabsByWorktree',
+    viewTab?.worktreeId ?? null,
+    selectTabCreatedAt
+  )
+  useEffect(() => {
+    if (!viewTab || tabCreatedAt === undefined) {
+      return
+    }
+    if (readNativeChatViewMemory(viewTab, key) !== undefined) {
+      return
+    }
+    const handedOff = takeNativeChatSidePanelHandoff(tabCreatedAt)
+    if (handedOff) {
+      writeNativeChatViewMemory(viewTab, key, handedOff)
+    }
+  }, [viewTab, key, tabCreatedAt])
+  return useNativeChatViewState(key, DEFAULT_NATIVE_CHAT_SIDE_PANEL_STATE)
 }
 
 export function useNativeChatSidePanelOpen(): [boolean, (open: boolean) => void] {

@@ -41,7 +41,10 @@ import {
   resetNewSessionDraftSelection
 } from './new-session-draft-store'
 import type { NewSessionProjectOption, NewSessionWorktreeMode } from './new-session-selector-types'
-import { resetNewSessionSidePanelState } from './new-session-side-panel-state'
+import {
+  handoffNewSessionSidePanelState,
+  resetNewSessionSidePanelState
+} from './new-session-side-panel-state'
 
 function readSnapshotSelectOption(
   snapshot: readonly SessionOptionDescriptor[],
@@ -85,6 +88,7 @@ function clearDraftAfterSubmit(): void {
     { text: '', document: undefined, images: [] },
     'immediate'
   )
+  handoffNewSessionSidePanelState()
   resetNewSessionDraftSelection()
   resetNewSessionSidePanelState()
 }

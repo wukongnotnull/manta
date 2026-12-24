@@ -3,6 +3,7 @@ import {
   DEFAULT_NATIVE_CHAT_SIDE_PANEL_STATE,
   type NativeChatSidePanelState
 } from '@/components/native-chat/side-panel/native-chat-side-panel-state'
+import { offerNativeChatSidePanelHandoff } from '@/components/native-chat/side-panel/native-chat-side-panel-handoff'
 
 let state: NativeChatSidePanelState = DEFAULT_NATIVE_CHAT_SIDE_PANEL_STATE
 const listeners = new Set<() => void>()
@@ -31,6 +32,10 @@ export function setNewSessionSidePanelState(
   }
   state = next
   emit()
+}
+
+export function handoffNewSessionSidePanelState(): void {
+  offerNativeChatSidePanelHandoff(state)
 }
 
 export function resetNewSessionSidePanelState(): void {
