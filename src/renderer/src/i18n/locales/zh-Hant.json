@@ -22688,6 +22688,11 @@
           "message": "{{name}} 不再接受這台電腦。請重新配對以繼續。",
           "repaired": "已與 {{name}} 重新配對。"
         }
+      },
+      "languages": {
+        "LanguageGridDialog": {
+          "3f8b2c91a4": "選擇你的語言"
+        }
       }
     },
     "i18n": {

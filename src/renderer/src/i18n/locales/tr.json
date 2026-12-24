@@ -22623,6 +22623,11 @@
           "message": "{{name}} artık bu bilgisayarı kabul etmiyor. Devam etmek için yeniden eşleştirin.",
           "repaired": "{{name}} ile yeniden eşleştirildi."
         }
+      },
+      "languages": {
+        "LanguageGridDialog": {
+          "3f8b2c91a4": "Dilinizi seçin"
+        }
       }
     },
     "i18n": {

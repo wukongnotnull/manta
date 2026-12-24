@@ -21641,6 +21641,11 @@
           "message": "{{name}} 不再接受此计算机。请重新配对以继续。",
           "repaired": "已与 {{name}} 重新配对。"
         }
+      },
+      "languages": {
+        "LanguageGridDialog": {
+          "3f8b2c91a4": "选择你的语言"
+        }
       }
     },
     "i18n": {

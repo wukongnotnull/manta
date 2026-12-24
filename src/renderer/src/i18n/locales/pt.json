@@ -24026,6 +24026,11 @@
           "message": "{{name}} não aceita mais este computador. Pareie novamente para continuar.",
           "repaired": "Pareado novamente com {{name}}."
         }
+      },
+      "languages": {
+        "LanguageGridDialog": {
+          "3f8b2c91a4": "Escolha seu idioma"
+        }
       }
     },
     "startup": {

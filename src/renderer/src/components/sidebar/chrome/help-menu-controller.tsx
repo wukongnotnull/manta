@@ -5,14 +5,23 @@ import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
 import type * as SidebarFeedbackDialogModule from '../sidebar-feedback/SidebarFeedbackDialog'
+import type * as LanguageGridDialogModule from '@/components/languages/LanguageGridDialog'
 
 // Keep feedback off the boot graph; menu warming and selection share the same lazy module entry.
 const loadSidebarFeedbackDialog = (): Promise<typeof SidebarFeedbackDialogModule> =>
   import('../sidebar-feedback/SidebarFeedbackDialog')
 
+const loadLanguageGridDialog = (): Promise<typeof LanguageGridDialogModule> =>
+  import('@/components/languages/LanguageGridDialog')
+
 const SidebarFeedbackDialog = lazyWithRetry(
   () => loadSidebarFeedbackDialog().then((module) => ({ default: module.SidebarFeedbackDialog })),
   { reloadKey: 'sidebar-feedback-dialog' }
+)
+
+const LanguageGridDialog = lazyWithRetry(
+  () => loadLanguageGridDialog().then((module) => ({ default: module.LanguageGridDialog })),
+  { reloadKey: 'language-grid-dialog' }
 )
 
 const LazyHelpMenuItems = lazyWithRetry(
@@ -34,6 +43,8 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
   const [feedbackOpen, setFeedbackOpen] = useState(false)
   // Retain the mounted dialog through its closing animation.
   const [feedbackDialogMounted, setFeedbackDialogMounted] = useState(false)
+  const [languageOpen, setLanguageOpen] = useState(false)
+  const [languageDialogMounted, setLanguageDialogMounted] = useState(false)
   const t = useTranslate()
   const [isRestartingOrca, setIsRestartingOrca] = useState(false)
   const lastShowOnboardingAtRef = React.useRef(0)
@@ -62,12 +73,18 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
     if (open) {
       // Warm while users read the menu so feedback is loaded before selection.
       void loadSidebarFeedbackDialog().catch(() => {})
+      void loadLanguageGridDialog().catch(() => {})
     }
   }
 
   const handleOpenFeedback = (): void => {
     setFeedbackDialogMounted(true)
     setFeedbackOpen(true)
+  }
+
+  const handleOpenLanguage = (): void => {
+    setLanguageDialogMounted(true)
+    setLanguageOpen(true)
   }
 
   return {
@@ -78,6 +95,7 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
           isRestartingOrca={isRestartingOrca}
           onRestartOrca={handleRestartOrca}
           onOpenFeedback={handleOpenFeedback}
+          onOpenLanguage={handleOpenLanguage}
           lastShowOnboardingAtRef={lastShowOnboardingAtRef}
         />
       </React.Suspense>
@@ -87,6 +105,11 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
         {feedbackDialogMounted ? (
           <React.Suspense fallback={null}>
             <SidebarFeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
+          </React.Suspense>
+        ) : null}
+        {languageDialogMounted ? (
+          <React.Suspense fallback={null}>
+            <LanguageGridDialog open={languageOpen} onOpenChange={setLanguageOpen} />
           </React.Suspense>
         ) : null}
       </>

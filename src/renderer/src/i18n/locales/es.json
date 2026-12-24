@@ -21910,6 +21910,11 @@
           "message": "{{name}} ya no acepta este equipo. Vuelve a emparejar para continuar.",
           "repaired": "Vuelto a emparejar con {{name}}."
         }
+      },
+      "languages": {
+        "LanguageGridDialog": {
+          "3f8b2c91a4": "Elige tu idioma"
+        }
       }
     },
     "i18n": {

@@ -22706,6 +22706,11 @@
           "message": "{{name}} no longer accepts this computer. Re-pair to continue.",
           "repaired": "Re-paired with {{name}}."
         }
+      },
+      "languages": {
+        "LanguageGridDialog": {
+          "3f8b2c91a4": "Choose your language"
+        }
       }
     },
     "i18n": {

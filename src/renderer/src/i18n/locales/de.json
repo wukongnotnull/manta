@@ -22630,6 +22630,11 @@
           "message": "{{name}} akzeptiert diesen Computer nicht mehr. Erneut koppeln, um fortzufahren.",
           "repaired": "Erneut mit {{name}} gekoppelt."
         }
+      },
+      "languages": {
+        "LanguageGridDialog": {
+          "3f8b2c91a4": "Sprache wählen"
+        }
       }
     },
     "i18n": {

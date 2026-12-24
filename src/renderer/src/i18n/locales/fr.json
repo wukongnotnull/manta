@@ -22539,6 +22539,11 @@
           "message": "{{name}} n’accepte plus cet ordinateur. Réappairez-le pour continuer.",
           "repaired": "Réappairé avec {{name}}."
         }
+      },
+      "languages": {
+        "LanguageGridDialog": {
+          "3f8b2c91a4": "Choisissez votre langue"
+        }
       }
     },
     "i18n": {

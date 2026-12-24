@@ -4,6 +4,7 @@ import {
   ExternalLink,
   Github,
   Keyboard,
+  Languages,
   Loader2,
   MessageSquareText,
   RefreshCw,
@@ -13,7 +14,13 @@ import {
 } from 'lucide-react'
 import { DiscordIcon } from '../../icons/DiscordIcon'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
+import {
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut
+} from '@/components/ui/dropdown-menu'
+import { useCurrentUiLanguageName } from '@/components/languages/use-current-ui-language-name'
+import { SHOW_UI_LANGUAGE_SETTING } from '@/i18n/supported-languages'
 import { showOnboardingFromRenderer } from '../../onboarding/show-onboarding-event'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -67,17 +74,20 @@ export function HelpMenuItems({
   isRestartingOrca,
   onRestartOrca,
   onOpenFeedback,
+  onOpenLanguage,
   lastShowOnboardingAtRef
 }: {
   dividers: HelpMenuDividers
   isRestartingOrca: boolean
   onRestartOrca: () => void
   onOpenFeedback: () => void
+  onOpenLanguage: () => void
   lastShowOnboardingAtRef: React.RefObject<number>
 }): React.JSX.Element {
   const t = useTranslate()
   const openSettingsPage = appStoreActions.openSettingsPage
   const openSettingsTarget = appStoreActions.openSettingsTarget
+  const languageName = useCurrentUiLanguageName()
   const updateStatus = useAppStoreKey('updateStatus')
   const updateCheckModifiersRef = React.useRef(NO_UPDATE_CHECK_MODIFIERS)
   const updateCheckHint = getUpdateCheckHint()
@@ -120,6 +130,13 @@ export function HelpMenuItems({
         <Keyboard className="size-3.5" />
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.e565171a7c', 'Keyboard Shortcuts')}
       </DropdownMenuItem>
+      {SHOW_UI_LANGUAGE_SETTING ? (
+        <DropdownMenuItem onSelect={onOpenLanguage}>
+          <Languages className="size-3.5" />
+          {t('settings.appearance.language.title', 'Language')}
+          <DropdownMenuShortcut className="text-xs">{languageName}</DropdownMenuShortcut>
+        </DropdownMenuItem>
+      ) : null}
       {innerSeparator}
       <DropdownMenuItem onSelect={onOpenFeedback}>
         <MessageSquareText className="size-3.5" />
