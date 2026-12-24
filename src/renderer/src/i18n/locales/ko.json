@@ -7320,7 +7320,10 @@
         },
         "filter": {
           "allAgents": "모든 에이전트",
-          "sharedAgent": "공유됨 (.agents)"
+          "sharedAgent": "공유됨 (.agents)",
+          "aiTools": "AI 도구",
+          "sectionLabel": "스킬 필터",
+          "sourceRow": "소스"
         },
         "SkillsSelectionHeader": {
           "exit": "선택 나가기",
@@ -7723,6 +7726,59 @@
           "noReminder": "스킬 폴더 밖으로 옮기세요. Orca가 다시 알려 주지 않습니다.",
           "copyPathFor": "{{value0}} 경로 복사",
           "copyFailed": "경로를 복사할 수 없습니다."
+        },
+        "CapabilitiesHeader": {
+          "title": "스킬 및 플러그인"
+        },
+        "CapabilitiesTabs": {
+          "plugins": "플러그인",
+          "skills": "스킬"
+        },
+        "plugins": {
+          "copyFailed": "복사 실패",
+          "copyName": "이름 복사",
+          "detailContributions": "제공 항목: ",
+          "detailEnabled": "활성화됨: ",
+          "detailLocation": "위치: ",
+          "detailProject": "프로젝트: ",
+          "detailSource": "소스: ",
+          "detailVersion": "버전: ",
+          "done": "완료",
+          "emptyCopy": "스캔한 AI 도구에 설치된 플러그인 패키지가 없습니다.",
+          "emptyTitle": "플러그인을 찾을 수 없음",
+          "enabledNo": "아니요",
+          "enabledYes": "예",
+          "filter": {
+            "sectionLabel": "플러그인 필터"
+          },
+          "nameCopied": "이름을 복사했습니다",
+          "noContributions": "찾을 수 없음",
+          "noDescription": "설명 없음",
+          "noMatchesCopy": "현재 검색 및 필터와 일치하는 플러그인이 없습니다.",
+          "scope": {
+            "all": "전체",
+            "builtin": "내장",
+            "external": "외부",
+            "local": "이 머신",
+            "project": "프로젝트",
+            "shared": "공유됨",
+            "user": "사용자"
+          },
+          "scopeRow": "범위",
+          "scopeText": {
+            "projectLocal": "프로젝트 · 이 머신",
+            "projectShared": "프로젝트 · 공유됨",
+            "userBuiltin": "사용자 · 내장",
+            "userExternal": "사용자 · 외부"
+          },
+          "searchLabel": "플러그인 검색",
+          "searchPlaceholder": "플러그인 또는 해당 스킬 검색",
+          "sharingSubRow": "공유 방식",
+          "sourceSubRow": "출처",
+          "unknown": "알 수 없음",
+          "unknownProject": "알 수 없는 프로젝트",
+          "unsupportedCopy": "이 도구를 소유한 호스트는 아직 플러그인 패키지를 보고하지 않습니다. 호스트를 업데이트하면 여기에서 플러그인을 볼 수 있습니다.",
+          "unsupportedTitle": "플러그인 스캔을 사용할 수 없음"
         }
       },
       "sidebar": {
@@ -22132,6 +22188,7 @@
         "thinking": "사고",
         "sessionOptions": "세션 옵션",
         "chooseInAgentPicker": "에이전트 선택기에서 선택…",
+        "agent": "에이전트",
         "searchModels": "모델 검색…",
         "noModelsMatch": "검색어와 일치하는 모델이 없습니다.",
         "noEffortLevels": "사용 가능한 추론 수준 없음",

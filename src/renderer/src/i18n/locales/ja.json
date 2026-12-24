@@ -7320,7 +7320,10 @@
         },
         "filter": {
           "allAgents": "すべての Agent",
-          "sharedAgent": "共有 (.agents)"
+          "sharedAgent": "共有 (.agents)",
+          "aiTools": "AI ツール",
+          "sectionLabel": "スキルのフィルター",
+          "sourceRow": "ソース"
         },
         "SkillsSelectionHeader": {
           "exit": "選択を終了",
@@ -7723,6 +7726,59 @@
           "noReminder": "スキルフォルダーの外へ移動してください。Orca からの通知はこれ以上ありません。",
           "copyPathFor": "{{value0}} のパスをコピー",
           "copyFailed": "パスをコピーできませんでした。"
+        },
+        "CapabilitiesHeader": {
+          "title": "スキルとプラグイン"
+        },
+        "CapabilitiesTabs": {
+          "plugins": "プラグイン",
+          "skills": "スキル"
+        },
+        "plugins": {
+          "copyFailed": "コピーに失敗しました",
+          "copyName": "名前をコピー",
+          "detailContributions": "提供内容: ",
+          "detailEnabled": "有効: ",
+          "detailLocation": "場所: ",
+          "detailProject": "プロジェクト: ",
+          "detailSource": "ソース: ",
+          "detailVersion": "バージョン: ",
+          "done": "完了",
+          "emptyCopy": "スキャンした AI ツールにはプラグインパッケージがインストールされていません。",
+          "emptyTitle": "プラグインが見つかりません",
+          "enabledNo": "いいえ",
+          "enabledYes": "はい",
+          "filter": {
+            "sectionLabel": "プラグインのフィルター"
+          },
+          "nameCopied": "名前をコピーしました",
+          "noContributions": "見つかりません",
+          "noDescription": "説明なし",
+          "noMatchesCopy": "現在の検索とフィルターに一致するプラグインがありません。",
+          "scope": {
+            "all": "すべて",
+            "builtin": "内蔵",
+            "external": "外部",
+            "local": "このマシン",
+            "project": "プロジェクト",
+            "shared": "共有",
+            "user": "ユーザー"
+          },
+          "scopeRow": "スコープ",
+          "scopeText": {
+            "projectLocal": "プロジェクト · このマシン",
+            "projectShared": "プロジェクト · 共有",
+            "userBuiltin": "ユーザー · 内蔵",
+            "userExternal": "ユーザー · 外部"
+          },
+          "searchLabel": "プラグインを検索",
+          "searchPlaceholder": "プラグインやそのスキルを検索",
+          "sharingSubRow": "共有方法",
+          "sourceSubRow": "入手元",
+          "unknown": "不明",
+          "unknownProject": "不明なプロジェクト",
+          "unsupportedCopy": "これらのツールを所有するホストはまだプラグインパッケージを報告していません。ホストを更新するとここにプラグインが表示されます。",
+          "unsupportedTitle": "プラグインのスキャンは利用できません"
         }
       },
       "sidebar": {
@@ -22120,6 +22176,7 @@
         "thinking": "思考",
         "sessionOptions": "セッションオプション",
         "chooseInAgentPicker": "Agent の選択画面で選ぶ…",
+        "agent": "Agent",
         "searchModels": "モデルを検索…",
         "noModelsMatch": "検索に一致するモデルはありません。",
         "noEffortLevels": "利用できる推論レベルがありません",

@@ -253,6 +253,7 @@ export default function SkillsPage(): React.JSX.Element {
           {!selectionMode ? (
             <CapabilitiesKindTabs
               kind={kind}
+              ariaLabel={t('auto.components.skills.CapabilitiesHeader.title', 'Skills & plugins')}
               counts={{
                 skills: totalCount,
                 plugins: pluginsScanned ? pluginGroups.length : null,

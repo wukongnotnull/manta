@@ -8689,7 +8689,10 @@
         },
         "filter": {
           "allAgents": "所有代理程式",
-          "sharedAgent": "共用（.agents）"
+          "sharedAgent": "共用（.agents）",
+          "aiTools": "AI 工具",
+          "sectionLabel": "技能篩選",
+          "sourceRow": "來源"
         },
         "SkillsSelectionHeader": {
           "exit": "結束選取",
@@ -8847,6 +8850,59 @@
           "noReminder": "請將它移出技能資料夾。Orca 不會再提醒你。",
           "copyPathFor": "複製 {{value0}} 的路徑",
           "copyFailed": "無法複製路徑。"
+        },
+        "CapabilitiesHeader": {
+          "title": "技能與外掛"
+        },
+        "CapabilitiesTabs": {
+          "plugins": "外掛",
+          "skills": "技能"
+        },
+        "plugins": {
+          "copyFailed": "複製失敗",
+          "copyName": "複製名稱",
+          "detailContributions": "外掛貢獻：",
+          "detailEnabled": "啟用狀態：",
+          "detailLocation": "位置：",
+          "detailProject": "專案：",
+          "detailSource": "來源：",
+          "detailVersion": "版本：",
+          "done": "完成",
+          "emptyCopy": "掃描的 AI 工具都沒有安裝外掛套件。",
+          "emptyTitle": "找不到外掛",
+          "enabledNo": "未啟用",
+          "enabledYes": "已啟用",
+          "filter": {
+            "sectionLabel": "外掛篩選"
+          },
+          "nameCopied": "已複製名稱",
+          "noContributions": "未發現貢獻",
+          "noDescription": "未提供說明",
+          "noMatchesCopy": "沒有外掛符合目前的搜尋和篩選。",
+          "scope": {
+            "all": "全部",
+            "builtin": "內建",
+            "external": "外部",
+            "local": "僅限本機",
+            "project": "專案級",
+            "shared": "專案共用",
+            "user": "使用者級"
+          },
+          "scopeRow": "作用域",
+          "scopeText": {
+            "projectLocal": "專案級 · 僅限本機",
+            "projectShared": "專案級 · 專案共用",
+            "userBuiltin": "使用者級 · 內建",
+            "userExternal": "使用者級 · 外部"
+          },
+          "searchLabel": "搜尋外掛",
+          "searchPlaceholder": "搜尋外掛或外掛內技能",
+          "sharingSubRow": "共用方式",
+          "sourceSubRow": "來源",
+          "unknown": "未知",
+          "unknownProject": "未知專案",
+          "unsupportedCopy": "擁有這些工具的主機尚不上報外掛套件，更新主機後即可在此查看外掛。",
+          "unsupportedTitle": "無法掃描外掛"
         }
       },
       "sidebar": {
@@ -23407,6 +23463,7 @@
         "thinking": "思考",
         "sessionOptions": "工作階段選項",
         "chooseInAgentPicker": "在代理程式選擇器中選擇…",
+        "agent": "代理程式",
         "searchModels": "搜尋模型…",
         "noModelsMatch": "沒有符合搜尋條件的模型。",
         "noEffortLevels": "沒有可用的推理強度選項",

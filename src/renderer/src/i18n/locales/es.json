@@ -7479,7 +7479,10 @@
         },
         "filter": {
           "allAgents": "Todos los agentes",
-          "sharedAgent": "Compartido (.agents)"
+          "sharedAgent": "Compartido (.agents)",
+          "aiTools": "Herramientas de IA",
+          "sectionLabel": "Filtros de skills",
+          "sourceRow": "Origen"
         },
         "SkillsSelectionHeader": {
           "exit": "Salir de la selección",
@@ -7896,6 +7899,59 @@
           "noReminder": "Muévela fuera de la carpeta de skills. Orca no te lo recordará.",
           "copyPathFor": "Copiar la ruta de {{value0}}",
           "copyFailed": "No se pudo copiar la ruta."
+        },
+        "CapabilitiesHeader": {
+          "title": "Skills y plugins"
+        },
+        "CapabilitiesTabs": {
+          "plugins": "Plugins",
+          "skills": "Skills"
+        },
+        "plugins": {
+          "copyFailed": "Error al copiar",
+          "copyName": "Copiar nombre",
+          "detailContributions": "Contribuciones: ",
+          "detailEnabled": "Activado: ",
+          "detailLocation": "Ubicación: ",
+          "detailProject": "Proyecto: ",
+          "detailSource": "Origen: ",
+          "detailVersion": "Versión: ",
+          "done": "Listo",
+          "emptyCopy": "Ninguna de las herramientas de IA escaneadas tiene paquetes de plugins instalados.",
+          "emptyTitle": "No se encontraron plugins",
+          "enabledNo": "No",
+          "enabledYes": "Sí",
+          "filter": {
+            "sectionLabel": "Filtros de plugins"
+          },
+          "nameCopied": "Nombre copiado",
+          "noContributions": "Ninguna encontrada",
+          "noDescription": "Sin descripción",
+          "noMatchesCopy": "Ningún plugin coincide con la búsqueda y los filtros actuales.",
+          "scope": {
+            "all": "Todo",
+            "builtin": "Incluido",
+            "external": "Externo",
+            "local": "Esta máquina",
+            "project": "Proyecto",
+            "shared": "Compartido",
+            "user": "Usuario"
+          },
+          "scopeRow": "Ámbito",
+          "scopeText": {
+            "projectLocal": "Proyecto · Esta máquina",
+            "projectShared": "Proyecto · Compartido",
+            "userBuiltin": "Usuario · Incluido",
+            "userExternal": "Usuario · Externo"
+          },
+          "searchLabel": "Buscar plugins",
+          "searchPlaceholder": "Buscar plugins o sus skills",
+          "sharingSubRow": "Compartir",
+          "sourceSubRow": "Origen",
+          "unknown": "Desconocido",
+          "unknownProject": "Proyecto desconocido",
+          "unsupportedCopy": "El host que posee estas herramientas aún no reporta paquetes de plugins. Actualízalo para ver plugins aquí.",
+          "unsupportedTitle": "Escaneo de plugins no disponible"
         }
       },
       "sidebar": {
@@ -22368,6 +22424,7 @@
         "thinking": "Razonamiento",
         "sessionOptions": "Opciones de sesión",
         "chooseInAgentPicker": "Elegir en el selector del agente…",
+        "agent": "Agente",
         "searchModels": "Buscar modelos…",
         "noModelsMatch": "Ningún modelo coincide con la búsqueda.",
         "noEffortLevels": "No hay niveles de esfuerzo disponibles",

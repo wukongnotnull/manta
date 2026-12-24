@@ -9034,7 +9034,10 @@
         },
         "filter": {
           "allAgents": "Все агенты",
-          "sharedAgent": "Общие (.agents)"
+          "sharedAgent": "Общие (.agents)",
+          "aiTools": "ИИ-инструменты",
+          "sectionLabel": "Фильтры навыков",
+          "sourceRow": "Источник"
         },
         "SkillsSelectionHeader": {
           "exit": "Выйти из выбора",
@@ -9196,6 +9199,59 @@
           "noReminder": "Переместите её из папки навыков. Orca не будет напоминать об этом.",
           "copyPathFor": "Копировать путь для {{value0}}",
           "copyFailed": "Не удалось скопировать путь."
+        },
+        "CapabilitiesHeader": {
+          "title": "Навыки и плагины"
+        },
+        "CapabilitiesTabs": {
+          "plugins": "Плагины",
+          "skills": "Навыки"
+        },
+        "plugins": {
+          "copyFailed": "Не удалось скопировать",
+          "copyName": "Копировать имя",
+          "detailContributions": "Состав: ",
+          "detailEnabled": "Включён: ",
+          "detailLocation": "Расположение: ",
+          "detailProject": "Проект: ",
+          "detailSource": "Источник: ",
+          "detailVersion": "Версия: ",
+          "done": "Готово",
+          "emptyCopy": "Ни в одном из сканированных ИИ-инструментов нет установленных пакетов плагинов.",
+          "emptyTitle": "Плагины не найдены",
+          "enabledNo": "Нет",
+          "enabledYes": "Да",
+          "filter": {
+            "sectionLabel": "Фильтры плагинов"
+          },
+          "nameCopied": "Имя скопировано",
+          "noContributions": "Не найдено",
+          "noDescription": "Нет описания",
+          "noMatchesCopy": "Ни один плагин не соответствует текущему поиску и фильтрам.",
+          "scope": {
+            "all": "Все",
+            "builtin": "Встроенный",
+            "external": "Внешний",
+            "local": "Этот компьютер",
+            "project": "Проект",
+            "shared": "Общий",
+            "user": "Пользователь"
+          },
+          "scopeRow": "Область",
+          "scopeText": {
+            "projectLocal": "Проект · Этот компьютер",
+            "projectShared": "Проект · Общий",
+            "userBuiltin": "Пользователь · Встроенный",
+            "userExternal": "Пользователь · Внешний"
+          },
+          "searchLabel": "Поиск плагинов",
+          "searchPlaceholder": "Поиск плагинов и их навыков",
+          "sharingSubRow": "Общий доступ",
+          "sourceSubRow": "Происхождение",
+          "unknown": "Неизвестно",
+          "unknownProject": "Неизвестный проект",
+          "unsupportedCopy": "Хост, которому принадлежат эти инструменты, пока не сообщает о пакетах плагинов. Обновите его, чтобы видеть плагины здесь.",
+          "unsupportedTitle": "Сканирование плагинов недоступно"
         }
       },
       "sidebar": {
@@ -24076,6 +24132,7 @@
         "thinking": "Обдумывание",
         "sessionOptions": "Параметры сессии",
         "chooseInAgentPicker": "Выбрать в списке агентов…",
+        "agent": "Агент",
         "searchModels": "Найти модель…",
         "noModelsMatch": "Подходящих моделей нет.",
         "toggleOption": "Переключить {{value0}}",

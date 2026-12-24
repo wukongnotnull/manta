@@ -8634,7 +8634,10 @@
         },
         "filter": {
           "allAgents": "Tüm ajanlar",
-          "sharedAgent": "Paylaşılan (.agents)"
+          "sharedAgent": "Paylaşılan (.agents)",
+          "aiTools": "AI araçları",
+          "sectionLabel": "Beceri filtreleri",
+          "sourceRow": "Kaynak"
         },
         "SkillsSelectionHeader": {
           "exit": "Seçimden çık",
@@ -8792,6 +8795,59 @@
           "noReminder": "Beceri klasörünün dışına taşıyın. Orca bunu size yeniden hatırlatmayacak.",
           "copyPathFor": "{{value0}} için yolu kopyala",
           "copyFailed": "Yol kopyalanamadı."
+        },
+        "CapabilitiesHeader": {
+          "title": "Beceriler ve eklentiler"
+        },
+        "CapabilitiesTabs": {
+          "plugins": "Eklentiler",
+          "skills": "Beceriler"
+        },
+        "plugins": {
+          "copyFailed": "Kopyalama başarısız",
+          "copyName": "Adı kopyala",
+          "detailContributions": "Katkılar: ",
+          "detailEnabled": "Etkin: ",
+          "detailLocation": "Konum: ",
+          "detailProject": "Proje: ",
+          "detailSource": "Kaynak: ",
+          "detailVersion": "Sürüm: ",
+          "done": "Bitti",
+          "emptyCopy": "Taranan AI araçlarının hiçbirinde eklenti paketi yüklü değil.",
+          "emptyTitle": "Eklenti bulunamadı",
+          "enabledNo": "Hayır",
+          "enabledYes": "Evet",
+          "filter": {
+            "sectionLabel": "Eklenti filtreleri"
+          },
+          "nameCopied": "Ad kopyalandı",
+          "noContributions": "Bulunamadı",
+          "noDescription": "Açıklama yok",
+          "noMatchesCopy": "Mevcut arama ve filtrelerle eşleşen eklenti yok.",
+          "scope": {
+            "all": "Tümü",
+            "builtin": "Yerleşik",
+            "external": "Harici",
+            "local": "Bu makine",
+            "project": "Proje",
+            "shared": "Paylaşılan",
+            "user": "Kullanıcı"
+          },
+          "scopeRow": "Kapsam",
+          "scopeText": {
+            "projectLocal": "Proje · Bu makine",
+            "projectShared": "Proje · Paylaşılan",
+            "userBuiltin": "Kullanıcı · Yerleşik",
+            "userExternal": "Kullanıcı · Harici"
+          },
+          "searchLabel": "Eklentilerde ara",
+          "searchPlaceholder": "Eklenti veya becerilerinde ara",
+          "sharingSubRow": "Paylaşım",
+          "sourceSubRow": "Kaynak",
+          "unknown": "Bilinmiyor",
+          "unknownProject": "Bilinmeyen proje",
+          "unsupportedCopy": "Bu araçlara sahip olan ana makine henüz eklenti paketlerini bildirmiyor. Eklentileri burada görmek için ana makineyi güncelleyin.",
+          "unsupportedTitle": "Eklenti taraması kullanılamıyor"
         }
       },
       "sidebar": {
@@ -23296,6 +23352,7 @@
         "thinking": "Düşünüyor",
         "sessionOptions": "Oturum seçenekleri",
         "chooseInAgentPicker": "Ajan seçicide seçin…",
+        "agent": "Ajan",
         "searchModels": "Model ara…",
         "noModelsMatch": "Aramanızla eşleşen model yok.",
         "noEffortLevels": "Kullanılabilir çaba düzeyi yok",

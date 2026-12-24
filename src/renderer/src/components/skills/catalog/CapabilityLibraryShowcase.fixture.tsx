@@ -8,7 +8,11 @@ import { CapabilitiesKindTabs } from './CapabilitiesKindTabs'
 import { SkillsList } from './SkillsList'
 import { UNRESOLVED_OWNER_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import { groupPluginsByName } from '../plugins-catalog/plugin-grouping'
-import { filterPluginGroups, NO_PLUGIN_FILTERS } from '../plugins-catalog/plugins-filter'
+import {
+  filterPluginGroups,
+  NO_PLUGIN_FILTERS,
+  type PluginsFilterState
+} from '../plugins-catalog/plugins-filter'
 import { PluginsFilterSection } from '../plugins-catalog/PluginsFilterSection'
 import { PluginsList } from '../plugins-catalog/PluginsList'
 
@@ -200,6 +204,7 @@ function SkillsShowcase(): React.JSX.Element {
       </h1>
       <CapabilitiesKindTabs
         kind="skills"
+        ariaLabel="Skills & plugins"
         counts={{ skills: SKILLS.length, plugins: 8, shared: 3 }}
         labels={{ skills: 'Skills', plugins: 'Plugins', shared: 'Shared links' }}
         onChange={() => undefined}
@@ -245,6 +250,7 @@ function PluginsShowcase(): React.JSX.Element {
       </h1>
       <CapabilitiesKindTabs
         kind="plugins"
+        ariaLabel="Skills & plugins"
         counts={{ skills: 6, plugins: groups.length, shared: 3 }}
         labels={{ skills: 'Skills', plugins: 'Plugins', shared: 'Shared links' }}
         onChange={() => undefined}
@@ -262,7 +268,10 @@ function PluginsShowcase(): React.JSX.Element {
 }
 
 function PluginsProjectShowcase(): React.JSX.Element {
-  const [filters, setFilters] = useState({ ...NO_PLUGIN_FILTERS, scope: 'project' as const })
+  const [filters, setFilters] = useState<PluginsFilterState>({
+    ...NO_PLUGIN_FILTERS,
+    scope: 'project'
+  })
   const groups = groupPluginsByName(PLUGINS)
   const visible = filterPluginGroups(groups, filters)
   return (

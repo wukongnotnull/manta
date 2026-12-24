@@ -8631,7 +8631,10 @@
         },
         "filter": {
           "allAgents": "Alle Agenten",
-          "sharedAgent": "Gemeinsam (.agents)"
+          "sharedAgent": "Gemeinsam (.agents)",
+          "aiTools": "KI-Tools",
+          "sectionLabel": "Skill-Filter",
+          "sourceRow": "Quelle"
         },
         "SkillsSelectionHeader": {
           "exit": "Auswahlmodus beenden",
@@ -8789,6 +8792,59 @@
           "noReminder": "Verschiebe es aus dem Skills-Ordner. Orca erinnert dich nicht daran.",
           "copyPathFor": "Pfad für {{value0}} kopieren",
           "copyFailed": "Der Pfad konnte nicht kopiert werden."
+        },
+        "CapabilitiesHeader": {
+          "title": "Skills & Plugins"
+        },
+        "CapabilitiesTabs": {
+          "plugins": "Plugins",
+          "skills": "Skills"
+        },
+        "plugins": {
+          "copyFailed": "Kopieren fehlgeschlagen",
+          "copyName": "Name kopieren",
+          "detailContributions": "Beiträge: ",
+          "detailEnabled": "Aktiviert: ",
+          "detailLocation": "Ort: ",
+          "detailProject": "Projekt: ",
+          "detailSource": "Quelle: ",
+          "detailVersion": "Version: ",
+          "done": "Fertig",
+          "emptyCopy": "Bei keinem der gescannten KI-Tools sind Plugin-Pakete installiert.",
+          "emptyTitle": "Keine Plugins gefunden",
+          "enabledNo": "Nein",
+          "enabledYes": "Ja",
+          "filter": {
+            "sectionLabel": "Plugin-Filter"
+          },
+          "nameCopied": "Name kopiert",
+          "noContributions": "Keine gefunden",
+          "noDescription": "Keine Beschreibung",
+          "noMatchesCopy": "Kein Plugin passt zur aktuellen Suche und den Filtern.",
+          "scope": {
+            "all": "Alle",
+            "builtin": "Mitgeliefert",
+            "external": "Extern",
+            "local": "Dieser Rechner",
+            "project": "Projekt",
+            "shared": "Geteilt",
+            "user": "Benutzer"
+          },
+          "scopeRow": "Bereich",
+          "scopeText": {
+            "projectLocal": "Projekt · Dieser Rechner",
+            "projectShared": "Projekt · Geteilt",
+            "userBuiltin": "Benutzer · Mitgeliefert",
+            "userExternal": "Benutzer · Extern"
+          },
+          "searchLabel": "Plugins suchen",
+          "searchPlaceholder": "Plugins oder ihre Skills suchen",
+          "sharingSubRow": "Teilen",
+          "sourceSubRow": "Herkunft",
+          "unknown": "Unbekannt",
+          "unknownProject": "Unbekanntes Projekt",
+          "unsupportedCopy": "Der Host dieser Tools meldet Plugin-Pakete noch nicht. Aktualisiere ihn, um Plugins hier zu sehen.",
+          "unsupportedTitle": "Plugin-Scan nicht verfügbar"
         }
       },
       "sidebar": {
@@ -23309,6 +23365,7 @@
         "thinking": "Nachdenken",
         "sessionOptions": "Sitzungsoptionen",
         "chooseInAgentPicker": "In der Agentenauswahl auswählen…",
+        "agent": "Agent",
         "searchModels": "Modelle suchen…",
         "noModelsMatch": "Keine Modelle entsprechen der Suche.",
         "noEffortLevels": "Keine Stufen für den Denkaufwand",

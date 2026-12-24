@@ -17869,7 +17869,10 @@
         },
         "filter": {
           "allAgents": "Todos os agentes",
-          "sharedAgent": "Compartilhado (.agents)"
+          "sharedAgent": "Compartilhado (.agents)",
+          "aiTools": "Ferramentas de IA",
+          "sectionLabel": "Filtros de skills",
+          "sourceRow": "Fonte"
         },
         "SkillSharedLinksView": {
           "loading": "Carregando links compartilhados…",
@@ -17960,6 +17963,59 @@
           "noReminder": "Mova-a para fora da pasta de skills. O Orca não vai lembrar você.",
           "copyPathFor": "Copiar caminho de {{value0}}",
           "copyFailed": "Não foi possível copiar o caminho."
+        },
+        "CapabilitiesHeader": {
+          "title": "Skills e plugins"
+        },
+        "CapabilitiesTabs": {
+          "plugins": "Plugins",
+          "skills": "Skills"
+        },
+        "plugins": {
+          "copyFailed": "Falha ao copiar",
+          "copyName": "Copiar nome",
+          "detailContributions": "Contribuições: ",
+          "detailEnabled": "Ativado: ",
+          "detailLocation": "Local: ",
+          "detailProject": "Projeto: ",
+          "detailSource": "Fonte: ",
+          "detailVersion": "Versão: ",
+          "done": "Concluído",
+          "emptyCopy": "Nenhuma das ferramentas de IA verificadas tem pacotes de plugins instalados.",
+          "emptyTitle": "Nenhum plugin encontrado",
+          "enabledNo": "Não",
+          "enabledYes": "Sim",
+          "filter": {
+            "sectionLabel": "Filtros de plugins"
+          },
+          "nameCopied": "Nome copiado",
+          "noContributions": "Nenhuma encontrada",
+          "noDescription": "Sem descrição",
+          "noMatchesCopy": "Nenhum plugin corresponde à busca e aos filtros atuais.",
+          "scope": {
+            "all": "Todos",
+            "builtin": "Integrado",
+            "external": "Externo",
+            "local": "Esta máquina",
+            "project": "Projeto",
+            "shared": "Compartilhado",
+            "user": "Usuário"
+          },
+          "scopeRow": "Escopo",
+          "scopeText": {
+            "projectLocal": "Projeto · Esta máquina",
+            "projectShared": "Projeto · Compartilhado",
+            "userBuiltin": "Usuário · Integrado",
+            "userExternal": "Usuário · Externo"
+          },
+          "searchLabel": "Buscar plugins",
+          "searchPlaceholder": "Buscar plugins ou suas skills",
+          "sharingSubRow": "Compartilhamento",
+          "sourceSubRow": "Origem",
+          "unknown": "Desconhecido",
+          "unknownProject": "Projeto desconhecido",
+          "unsupportedCopy": "O host que possui essas ferramentas ainda não reporta pacotes de plugins. Atualize-o para ver plugins aqui.",
+          "unsupportedTitle": "Verificação de plugins indisponível"
         }
       },
       "automations": {
@@ -24341,6 +24397,7 @@
         "sessionAttachmentsFailed": "Não foi possível abrir o chat do {{agent}}. Use Tentar novamente no chat e anexe os arquivos outra vez.",
         "pasteUnavailable": "Não é possível colar — este chat não está aceitando entradas no momento.",
         "speed": "Velocidade",
+        "agent": "Agente",
         "searchModels": "Buscar modelos…",
         "noModelsMatch": "Nenhum modelo corresponde à sua busca.",
         "copyImage": "Copiar imagem",
