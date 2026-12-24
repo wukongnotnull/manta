@@ -8490,27 +8490,9 @@
               "codex": "codex",
               "memory": "memória"
             },
-            "activityCenter": {
-              "title": "Central de atividades",
-              "description": "Caixa de entrada unificada na barra de apps para agentes e bots que precisam da sua atenção.",
-              "activity": "atividade",
-              "activityCenter": "central de atividades",
-              "inbox": "caixa de entrada",
-              "notifications": "notificações",
-              "agents": "agentes",
-              "bots": "bots"
-            },
             "worktreeCardStyle": {
               "title": "Estilo dos cartões",
               "description": "Escolha a aparência dos cartões de espaço de trabalho na barra lateral."
-            },
-            "appRail": {
-              "title": "Barra de apps",
-              "description": "Barra de ícones na borda esquerda para alternar entre espaços de trabalho e outras páginas.",
-              "rail": "barra",
-              "navigation": "navegação",
-              "sidebar": "barra lateral",
-              "icons": "ícones"
             }
           }
         },
@@ -9012,22 +8994,6 @@
             "description": "Execute chats do Codex com configurações iguais em um só processo.",
             "copy": "Novos chats locais iniciam mais rápido e usam menos memória. Se o processo falhar, todos os chats compartilhados se reconectam. Chats remotos e do WSL mantêm processos separados.",
             "toggleLabel": "Alternar servidores Codex compartilhados"
-          },
-          "activityCenter": {
-            "title": "Central de atividades",
-            "description": "Caixa de entrada unificada na barra de apps para agentes e bots que precisam da sua atenção.",
-            "toggleLabel": "Alternar Central de atividades",
-            "confirmAppRailTitle": "Ativar a Barra de apps para a Central de atividades?",
-            "confirmAppRailDescription": "A Central de atividades fica na barra de apps. Ao ativar a central, o recurso experimental Barra de apps também será ativado.",
-            "confirmAppRailCancel": "Cancelar",
-            "confirmAppRailConfirm": "Ativar ambas",
-            "copy": "Adiciona uma caixa de entrada de Atividade à barra de aplicativos para agentes aguardando você, avisos de conclusão não lidos e solicitações de bots. Requer a barra de aplicativos."
-          },
-          "appRail": {
-            "title": "Barra de apps",
-            "description": "Barra de ícones na borda esquerda para alternar entre espaços de trabalho e outras páginas.",
-            "copy": "Adiciona uma barra de ícones à esquerda da lista de espaços de trabalho. Espaços de Trabalho, Configurações e Ajuda passam para ela, e ela continua visível quando a lista está recolhida.",
-            "toggleLabel": "Alternar barra de apps"
           }
         },
         "RuntimePairingUrlGenerator": {
@@ -35895,47 +35861,6 @@
       "next": "Próximo mês"
     }
   },
-  "appRail": {
-    "navigationLabel": "Navegação do app",
-    "toolsLabel": "Ferramentas do app",
-    "workspaces": "Espaços de Trabalho",
-    "more": "Mais",
-    "customize": "Personalizar",
-    "pageRegion": "Página",
-    "account": "Conta",
-    "signIn": "Entrar",
-    "activity": "Atividade",
-    "activityNew": "Nova atividade",
-    "autoHide": "Ocultar barra automaticamente",
-    "keepOpen": "Manter barra aberta",
-    "hide": "Ocultar barra",
-    "intro": {
-      "notNow": "Agora não",
-      "eyebrow": "Novidade no Orca",
-      "title": "Conheça a Barra de apps",
-      "body": "Todas as páginas a um clique, e uma caixa de entrada de Atividade que avisa assim que um agente precisa de você.",
-      "preview": "Ver prévia",
-      "heroActivity": "Atividade",
-      "heroNeedYou": "2 precisam de você",
-      "heroRow1Title": "Claude precisa de você",
-      "heroRow1Detail": "Aprovar o plano de migração?",
-      "heroRow2Title": "Bot de lançamento",
-      "heroRow2Detail": "Escolha um revisor para o PR",
-      "heroRow3Title": "Codex terminou",
-      "heroRow3Detail": "Todos os 42 testes passaram",
-      "previewRegion": "Prévia da Barra de apps",
-      "previewTitle": "Você está vendo uma prévia da Barra de apps",
-      "previewBody": "Escolha Manter para salvar suas escolhas da barra.",
-      "goBack": "Voltar",
-      "keep": "Manter",
-      "keepFailed": "Não foi possível salvar a Barra de apps. Tente novamente.",
-      "keptTitle": "A Barra de apps e a Central de atividades estão ativadas",
-      "keptDescription": "Você pode alterá-las ou desativá-las a qualquer momento em Configurações › Experimental.",
-      "openSettings": "Abrir Configurações",
-      "declinedTitle": "A Barra de apps continua desativada",
-      "declinedDescription": "Você pode ativar a Barra de apps a qualquer momento em Configurações › Experimental."
-    }
-  },
   "chats": {
     "delete": {
       "updateHost": "Atualize {{host}} para excluir chats",
@@ -35970,49 +35895,6 @@
       "badJson": "Verifique o JSON colado: ele não pode ser analisado.",
       "none": "O Orca não encontrou nenhum servidor que possa adicionar. Servidores SSE, servidores com cliente OAuth próprio ou filtros de ferramentas e valores lidos do ambiente (${VAR}) não são suportados."
     }
-  },
-  "activityInbox": {
-    "accessRequest": "{{name}} pediu acesso",
-    "accessContext": "Solicitação de acesso · {{source}}",
-    "caughtUp": "Tudo em dia",
-    "caughtUpDetail": "Agentes esperando por você, bots com tarefas para você e trabalho concluído aparecem aqui. Agentes em execução permanecem nos cartões de espaço de trabalho.",
-    "itemNeedsYou": "Precisa de você",
-    "itemNoLongerNeedsYou": "Não precisa mais de você",
-    "accessContextExpires": "Solicitação de acesso · {{source}} · Expira em {{left}}",
-    "toDo": "A fazer",
-    "rowCount_one": "{{count}} item",
-    "rowCount_other": "{{count}} itens",
-    "rowCount_many": "{{count}} itens",
-    "openInBotMacHint": "Abrir no bot (⌘-clique)",
-    "openInBotOtherHint": "Abrir no bot (Ctrl-clique)",
-    "openInBot": "Abrir no bot",
-    "showRead": "Mostrar atividades lidas",
-    "select": "Selecionar",
-    "markRead": "Marcar como lido",
-    "markUnread": "Marcar como não lido",
-    "clear": "Limpar",
-    "selectRows": "Selecionar linhas",
-    "selectMenu": "Selecionar por",
-    "pickAll": "Todos",
-    "pickNone": "Nenhum",
-    "pickRead": "Lidos",
-    "pickUnread": "Não lidos",
-    "pickedCount": "Selecionados: {{count}}",
-    "unreads": "Não lidos",
-    "rowUnread": "Não lido",
-    "rowRead": "Lido",
-    "noMatchingActivity": "Nenhuma atividade correspondente",
-    "clearFilters": "Limpar filtros",
-    "statusAll": "Todos",
-    "statusAttention": "Precisa de você",
-    "statusDone": "Concluído",
-    "statusFailed": "Com falha",
-    "filterByStatus": "Filtrar por status",
-    "statusAllFull": "Todos os status",
-    "search": "Buscar atividade",
-    "searchPlaceholder": "Filtrar atividade…",
-    "clearSearch": "Limpar busca",
-    "filterByStatusActive": "Filtro: {{status}}"
   },
   "queueBatch": {
     "changed": "A fila mudou. Confira as mensagens mais recentes e tente novamente.",

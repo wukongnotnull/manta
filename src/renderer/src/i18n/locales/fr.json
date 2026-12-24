@@ -10782,27 +10782,11 @@
           "worktreeCardStyle": {
             "classic": "Classique"
           },
-          "appRail": {
-            "title": "Barre d'application",
-            "description": "Barre d'icônes sur le bord gauche pour passer d'un espace de travail ou d'une page à l'autre.",
-            "copy": "Ajoute une barre d'icônes à gauche de la liste des espaces de travail. Espaces de travail, Paramètres et Aide y sont déplacés, et elle reste visible quand la liste est réduite.",
-            "toggleLabel": "Activer/désactiver la barre d'application"
-          },
           "sharedCodexServers": {
             "title": "Serveurs Codex partagés",
             "description": "Exécutez les chats Codex aux réglages identiques dans un même processus.",
             "copy": "Les nouveaux chats locaux démarrent plus vite et utilisent moins de mémoire. Si le processus plante, tous les chats partagés se reconnectent. Les chats distants et WSL gardent des processus distincts.",
             "toggleLabel": "Activer ou désactiver les serveurs Codex partagés"
-          },
-          "activityCenter": {
-            "title": "Centre d'activité",
-            "description": "Boîte de réception unifiée dans la barre d'application pour les agents et les bots qui requièrent votre attention.",
-            "toggleLabel": "Activer/désactiver le Centre d'activité",
-            "confirmAppRailTitle": "Activer la barre d'application pour le Centre d'activité ?",
-            "confirmAppRailDescription": "Le Centre d'activité se trouve dans la barre d'application. Si vous l'activez, la fonctionnalité expérimentale « Barre d'application » sera aussi activée.",
-            "confirmAppRailCancel": "Annuler",
-            "confirmAppRailConfirm": "Activer les deux",
-            "copy": "Ajoute une boîte de réception Activité au rail d’applications pour les agents qui vous attendent, les tâches terminées non lues et les demandes des bots. Nécessite le rail d’applications."
           }
         },
         "FloatingWorkspacePane": {
@@ -13001,29 +12985,11 @@
               "title": "Style des cartes",
               "description": "Choisissez l'apparence des cartes d'espace de travail dans la barre latérale."
             },
-            "appRail": {
-              "title": "Barre d'application",
-              "description": "Barre d'icônes sur le bord gauche pour passer d'un espace de travail ou d'une page à l'autre.",
-              "rail": "barre",
-              "navigation": "navigation",
-              "sidebar": "barre latérale",
-              "icons": "icônes"
-            },
             "sharedCodexServers": {
               "title": "Serveurs Codex partagés",
               "description": "Exécutez les chats Codex aux réglages identiques dans un même processus.",
               "codex": "codex",
               "memory": "mémoire"
-            },
-            "activityCenter": {
-              "title": "Centre d'activité",
-              "description": "Boîte de réception unifiée dans la barre d'application pour les agents et les bots qui requièrent votre attention.",
-              "activity": "activité",
-              "activityCenter": "centre d'activité",
-              "inbox": "boîte de réception",
-              "notifications": "notifications",
-              "agents": "agents",
-              "bots": "bots"
             }
           }
         },
@@ -35888,47 +35854,6 @@
       "next": "Mois suivant"
     }
   },
-  "appRail": {
-    "navigationLabel": "Navigation de l'application",
-    "toolsLabel": "Outils de l'application",
-    "workspaces": "Espaces de travail",
-    "more": "Plus",
-    "customize": "Personnaliser",
-    "pageRegion": "Page",
-    "account": "Compte",
-    "signIn": "Se connecter",
-    "activity": "Activité",
-    "activityNew": "Nouvelle activité",
-    "autoHide": "Masquer automatiquement le rail",
-    "keepOpen": "Garder le rail ouvert",
-    "hide": "Masquer le rail",
-    "intro": {
-      "notNow": "Pas maintenant",
-      "eyebrow": "Nouveau dans Orca",
-      "title": "Découvrez la Barre d'application",
-      "body": "Chaque page à portée de clic, et une boîte de réception Activité qui vous prévient dès qu’un agent a besoin de vous.",
-      "preview": "Voir un aperçu",
-      "heroActivity": "Activité",
-      "heroNeedYou": "2 ont besoin de vous",
-      "heroRow1Title": "Claude a besoin de vous",
-      "heroRow1Detail": "Approuver le plan de migration ?",
-      "heroRow2Title": "Bot de livraison",
-      "heroRow2Detail": "Choisissez un relecteur pour la PR",
-      "heroRow3Title": "Codex a terminé",
-      "heroRow3Detail": "Les 42 tests sont réussis",
-      "previewRegion": "Aperçu de la Barre d'application",
-      "previewTitle": "Vous prévisualisez la Barre d'application",
-      "previewBody": "Choisissez Conserver pour enregistrer vos choix pour la barre.",
-      "goBack": "Revenir",
-      "keep": "Conserver",
-      "keepFailed": "Impossible d’enregistrer la Barre d'application. Réessayez.",
-      "keptTitle": "La Barre d'application et le Centre d'activité sont activés",
-      "keptDescription": "Vous pouvez les modifier ou les désactiver à tout moment dans Paramètres › Expérimental.",
-      "openSettings": "Ouvrir les paramètres",
-      "declinedTitle": "La Barre d'application reste désactivée",
-      "declinedDescription": "Vous pouvez activer la Barre d'application à tout moment dans Paramètres › Expérimental."
-    }
-  },
   "chats": {
     "delete": {
       "updateHost": "Mettez à jour {{host}} pour supprimer des chats",
@@ -35963,49 +35888,6 @@
       "badJson": "Vérifiez le JSON collé : il n'est pas analysable.",
       "none": "Orca n'a trouvé aucun serveur qu'il puisse ajouter. Les serveurs SSE, les serveurs avec leur propre client OAuth ou des filtres d'outils, et les valeurs lues dans l'environnement (${VAR}) ne sont pas pris en charge."
     }
-  },
-  "activityInbox": {
-    "accessRequest": "{{name}} a demandé l’accès",
-    "accessContext": "Demande d’accès · {{source}}",
-    "caughtUp": "Vous êtes à jour",
-    "caughtUpDetail": "Les agents qui vous attendent, les bots avec des tâches pour vous et le travail terminé apparaissent ici. Les agents en cours restent sur leurs cartes d’espace de travail.",
-    "itemNeedsYou": "À traiter",
-    "itemNoLongerNeedsYou": "Plus à traiter",
-    "accessContextExpires": "Demande d’accès · {{source}} · Expire dans {{left}}",
-    "toDo": "À faire",
-    "rowCount_one": "{{count}} élément",
-    "rowCount_other": "{{count}} éléments",
-    "rowCount_many": "{{count}} éléments",
-    "openInBotMacHint": "Ouvrir dans le bot (⌘-clic)",
-    "openInBotOtherHint": "Ouvrir dans le bot (Ctrl-clic)",
-    "openInBot": "Ouvrir dans le bot",
-    "showRead": "Afficher l’activité lue",
-    "select": "Sélectionner",
-    "markRead": "Marquer comme lu",
-    "markUnread": "Marquer comme non lu",
-    "clear": "Effacer",
-    "selectRows": "Sélectionner des lignes",
-    "selectMenu": "Sélectionner par",
-    "pickAll": "Tous",
-    "pickNone": "Aucun",
-    "pickRead": "Lus",
-    "pickUnread": "Non lus",
-    "pickedCount": "{{count}} sélectionné(s)",
-    "unreads": "Non lus",
-    "rowUnread": "Non lu",
-    "rowRead": "Lu",
-    "noMatchingActivity": "Aucune activité correspondante",
-    "clearFilters": "Effacer les filtres",
-    "statusAll": "Tous",
-    "statusAttention": "À traiter",
-    "statusDone": "Terminé",
-    "statusFailed": "Échec",
-    "filterByStatus": "Filtrer par statut",
-    "statusAllFull": "Tous les statuts",
-    "search": "Rechercher dans l’activité",
-    "searchPlaceholder": "Filtrer l’activité…",
-    "clearSearch": "Effacer la recherche",
-    "filterByStatusActive": "Filtre : {{status}}"
   },
   "queueBatch": {
     "changed": "La file d’attente a changé. Vérifiez les derniers messages, puis réessayez.",

@@ -9927,22 +9927,6 @@
             "description": "設定が一致する Codex チャットを 1 つのプロセスで実行します。",
             "copy": "新規ローカルチャットの起動を高速化し、メモリ使用量を減らします。プロセスがクラッシュすると、共有する全チャットが再接続します。リモートと WSL のチャットは個別のプロセスを使います。",
             "toggleLabel": "共有 Codex サーバーを切り替える"
-          },
-          "activityCenter": {
-            "title": "アクティビティセンター",
-            "description": "対応が必要な Agent とボットをまとめて確認できる、アプリレールの統合受信トレイです。",
-            "copy": "ユーザーの対応を待つ Agent、まだ読んでいない作業結果、ボットからのリクエストを確認できるアクティビティの受信トレイをアプリレールに追加します。アプリレールが必要です。",
-            "toggleLabel": "アクティビティセンターを切り替え",
-            "confirmAppRailTitle": "アクティビティセンターに必要なアプリレールをオンにしますか？",
-            "confirmAppRailDescription": "アクティビティセンターはアプリレールに表示されます。オンにすると、実験的機能のアプリレールもオンになります。",
-            "confirmAppRailCancel": "キャンセル",
-            "confirmAppRailConfirm": "両方をオンにする"
-          },
-          "appRail": {
-            "title": "アプリレール",
-            "description": "ワークスペースや他のページを切り替えるための、左端のアイコンバーです。",
-            "copy": "ワークスペース一覧の左にアイコンバーを追加します。ワークスペース、設定、ヘルプがそこに移動し、一覧を折りたたんでも表示されたままになります。",
-            "toggleLabel": "アプリレールを切り替え"
           }
         },
         "FloatingWorkspacePane": {
@@ -12132,27 +12116,9 @@
               "codex": "codex",
               "memory": "メモリ"
             },
-            "activityCenter": {
-              "title": "アクティビティセンター",
-              "description": "対応が必要な Agent とボットをまとめて確認できる、アプリレールの統合受信トレイです。",
-              "activity": "アクティビティ",
-              "activityCenter": "アクティビティセンター",
-              "inbox": "受信トレイ",
-              "notifications": "通知",
-              "agents": "Agent",
-              "bots": "ボット"
-            },
             "worktreeCardStyle": {
               "title": "カードのスタイル",
               "description": "サイドバーでのワークスペースカードの見た目を選択します。"
-            },
-            "appRail": {
-              "title": "アプリレール",
-              "description": "ワークスペースや他のページを切り替えるための、左端のアイコンバーです。",
-              "rail": "レール",
-              "navigation": "ナビゲーション",
-              "sidebar": "サイドバー",
-              "icons": "アイコン"
             }
           }
         },
@@ -35259,47 +35225,6 @@
       "next": "次の月"
     }
   },
-  "appRail": {
-    "navigationLabel": "アプリのナビゲーション",
-    "toolsLabel": "アプリのツール",
-    "workspaces": "ワークスペース",
-    "more": "その他",
-    "customize": "カスタマイズ",
-    "pageRegion": "ページ",
-    "account": "アカウント",
-    "signIn": "サインイン",
-    "activity": "アクティビティ",
-    "activityNew": "新しいアクティビティ",
-    "autoHide": "レールを自動で隠す",
-    "keepOpen": "レールを常に表示",
-    "hide": "レールを隠す",
-    "intro": {
-      "notNow": "後で",
-      "eyebrow": "Orca の新機能",
-      "title": "アプリレールのご紹介",
-      "body": "すべてのページにワンクリックで移動でき、Agent があなたの対応を必要とした瞬間に、アクティビティの受信トレイでお知らせします。",
-      "preview": "プレビュー",
-      "heroActivity": "アクティビティ",
-      "heroNeedYou": "2 件が対応待ち",
-      "heroRow1Title": "Claude が対応を求めています",
-      "heroRow1Detail": "移行計画を承認しますか？",
-      "heroRow2Title": "リリースボット",
-      "heroRow2Detail": "PR のレビュアーを選択",
-      "heroRow3Title": "Codex が完了しました",
-      "heroRow3Detail": "42 件のテストがすべて成功",
-      "previewRegion": "アプリレールのプレビュー",
-      "previewTitle": "アプリレールをプレビューしています",
-      "previewBody": "「保持する」を選ぶと、レールの設定が保存されます。",
-      "goBack": "戻る",
-      "keep": "保持する",
-      "keepFailed": "アプリレールを保存できませんでした。もう一度お試しください。",
-      "keptTitle": "アプリレールとアクティビティセンターがオンになりました",
-      "keptDescription": "「設定 › 実験的機能」からいつでも変更またはオフにできます。",
-      "openSettings": "設定を開く",
-      "declinedTitle": "アプリレールはオフのままです",
-      "declinedDescription": "アプリレールは「設定 › 実験的機能」からいつでもオンにできます。"
-    }
-  },
   "chats": {
     "delete": {
       "updateHost": "チャットを削除するには {{host}} を更新してください",
@@ -35334,48 +35259,6 @@
       "badJson": "貼り付けた JSON を確認してください。解析できません。",
       "none": "Orca は追加できるサーバーを見つけられませんでした。SSE サーバー、独自の OAuth クライアントやツールフィルターを持つサーバー、環境から読み取る値（${VAR}）には対応していません。"
     }
-  },
-  "activityInbox": {
-    "accessRequest": "{{name}} がアクセスをリクエストしました",
-    "accessContext": "アクセスリクエスト · {{source}}",
-    "caughtUp": "すべて確認済みです",
-    "caughtUpDetail": "返信待ちの Agent、対応が必要なボットのタスク、完了した作業がここに表示されます。実行中の Agent はワークスペースカードに表示されます。",
-    "itemNeedsYou": "要対応",
-    "itemNoLongerNeedsYou": "対応不要になりました",
-    "accessContextExpires": "アクセスリクエスト · {{source}} · 残り {{left}}",
-    "toDo": "要対応",
-    "rowCount_other": "{{count}} 件",
-    "openInBotMacHint": "ボットで開く（⌘+クリック）",
-    "openInBotOtherHint": "ボットで開く（Ctrl+クリック）",
-    "openInBot": "ボットで開く",
-    "showRead": "既読のアクティビティを表示",
-    "select": "選択",
-    "markRead": "既読にする",
-    "markUnread": "未読にする",
-    "clear": "クリア",
-    "selectRows": "行を選択",
-    "selectMenu": "条件で選択",
-    "pickAll": "すべて",
-    "pickNone": "なし",
-    "pickRead": "既読",
-    "pickUnread": "未読",
-    "pickedCount": "{{count}} 件選択中",
-    "unreads": "未読",
-    "rowUnread": "未読",
-    "rowRead": "既読",
-    "noMatchingActivity": "一致するアクティビティはありません",
-    "clearFilters": "フィルターをクリア",
-    "statusAll": "すべて",
-    "statusAttention": "要確認",
-    "statusDone": "完了",
-    "statusFailed": "失敗",
-    "filterByStatus": "ステータスで絞り込み",
-    "statusAllFull": "すべてのステータス",
-    "search": "アクティビティを検索",
-    "searchPlaceholder": "アクティビティを絞り込み…",
-    "clearSearch": "検索をクリア",
-    "filterByStatusActive": "フィルター：{{status}}",
-    "rowCount_one": "{{count}} 件"
   },
   "queueBatch": {
     "changed": "キューが変更されました。最新のメッセージを確認してから、もう一度お試しください。",

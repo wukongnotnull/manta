@@ -11008,22 +11008,6 @@
             "description": "Codex-Chats mit gleichen Einstellungen in einem Prozess ausführen.",
             "copy": "Neue lokale Chats starten schneller und brauchen weniger Speicher. Stürzt der Prozess ab, verbinden sich alle geteilten Chats neu. Remote- und WSL-Chats behalten separate Prozesse.",
             "toggleLabel": "Gemeinsame Codex-Server umschalten"
-          },
-          "activityCenter": {
-            "title": "Aktivitätscenter",
-            "description": "Einheitlicher Posteingang in der App-Leiste für Agenten und Bots, die deine Aufmerksamkeit brauchen.",
-            "copy": "Fügt der App-Leiste einen Posteingang „Aktivität“ für Agenten, die auf dich warten, ungelesene Abschlussmeldungen und Bot-Anfragen hinzu. Erfordert die App-Leiste.",
-            "toggleLabel": "Aktivitätscenter umschalten",
-            "confirmAppRailTitle": "App-Leiste für das Aktivitätscenter aktivieren?",
-            "confirmAppRailDescription": "Das Aktivitätscenter befindet sich in der App-Leiste. Wenn du es aktivierst, wird auch die experimentelle Funktion „App-Leiste“ aktiviert.",
-            "confirmAppRailCancel": "Abbrechen",
-            "confirmAppRailConfirm": "Beide aktivieren"
-          },
-          "appRail": {
-            "title": "App-Leiste",
-            "description": "Symbolleiste am linken Rand zum Wechseln zwischen Arbeitsbereichen und anderen Seiten.",
-            "copy": "Fügt links neben der Liste der Arbeitsbereiche eine Symbolleiste hinzu. Arbeitsbereiche, Einstellungen und Hilfe wandern dorthin, und sie bleibt sichtbar, wenn die Liste eingeklappt ist.",
-            "toggleLabel": "App-Leiste ein-/ausblenden"
           }
         },
         "FloatingWorkspacePane": {
@@ -13223,27 +13207,9 @@
               "codex": "codex",
               "memory": "Speicher"
             },
-            "activityCenter": {
-              "title": "Aktivitätscenter",
-              "description": "Einheitlicher Posteingang in der App-Leiste für Agenten und Bots, die deine Aufmerksamkeit brauchen.",
-              "activity": "Aktivität",
-              "activityCenter": "Aktivitätscenter",
-              "inbox": "Posteingang",
-              "notifications": "Benachrichtigungen",
-              "agents": "Agenten",
-              "bots": "Bots"
-            },
             "worktreeCardStyle": {
               "title": "Kartenstil",
               "description": "Lege fest, wie Arbeitsbereichskarten in der Seitenleiste aussehen."
-            },
-            "appRail": {
-              "title": "App-Leiste",
-              "description": "Symbolleiste am linken Rand zum Wechseln zwischen Arbeitsbereichen und anderen Seiten.",
-              "rail": "Leiste",
-              "navigation": "Navigation",
-              "sidebar": "Seitenleiste",
-              "icons": "Symbole"
             }
           }
         },
@@ -35233,47 +35199,6 @@
       "next": "Nächster Monat"
     }
   },
-  "appRail": {
-    "navigationLabel": "App-Navigation",
-    "toolsLabel": "App-Werkzeuge",
-    "workspaces": "Arbeitsbereiche",
-    "more": "Mehr",
-    "customize": "Anpassen",
-    "pageRegion": "Seite",
-    "account": "Konto",
-    "signIn": "Anmelden",
-    "activity": "Aktivität",
-    "activityNew": "Neue Aktivität",
-    "autoHide": "Leiste automatisch ausblenden",
-    "keepOpen": "Leiste geöffnet lassen",
-    "hide": "Leiste ausblenden",
-    "intro": {
-      "notNow": "Nicht jetzt",
-      "eyebrow": "Neu in Orca",
-      "title": "Die neue App-Leiste",
-      "body": "Jede Seite ist nur einen Klick entfernt, und ein Aktivitäts-Posteingang meldet sich, sobald ein Agent dich braucht.",
-      "preview": "Vorschau ansehen",
-      "heroActivity": "Aktivität",
-      "heroNeedYou": "2 brauchen dich",
-      "heroRow1Title": "Claude braucht dich",
-      "heroRow1Detail": "Migrationsplan genehmigen?",
-      "heroRow2Title": "Release-Bot",
-      "heroRow2Detail": "Reviewer für den PR auswählen",
-      "heroRow3Title": "Codex ist fertig",
-      "heroRow3Detail": "Alle 42 Tests bestanden",
-      "previewRegion": "Vorschau der App-Leiste",
-      "previewTitle": "Du siehst eine Vorschau der App-Leiste",
-      "previewBody": "„Beibehalten“ wählen, um die Auswahl für die Leiste zu speichern.",
-      "goBack": "Zurück",
-      "keep": "Beibehalten",
-      "keepFailed": "Die App-Leiste konnte nicht gespeichert werden. Erneut versuchen.",
-      "keptTitle": "App-Leiste und Aktivitätscenter sind aktiviert",
-      "keptDescription": "Beides lässt sich jederzeit unter Einstellungen › Experimentell ändern oder deaktivieren.",
-      "openSettings": "Einstellungen öffnen",
-      "declinedTitle": "App-Leiste bleibt aus",
-      "declinedDescription": "Die App-Leiste lässt sich jederzeit unter Einstellungen › Experimentell aktivieren."
-    }
-  },
   "perfNotices": {
     "orcaChatHistory": {
       "review": "Einstellung ansehen",
@@ -35350,48 +35275,6 @@
       "badJson": "Prüfe das eingefügte JSON: Es lässt sich nicht parsen.",
       "none": "Orca hat keinen Server gefunden, den es hinzufügen kann. SSE-Server, Server mit eigenem OAuth-Client oder Tool-Filtern sowie aus der Umgebung gelesene Werte (${VAR}) werden nicht unterstützt."
     }
-  },
-  "activityInbox": {
-    "accessRequest": "{{name}} hat Zugriff angefordert",
-    "accessContext": "Zugriffsanfrage · {{source}}",
-    "caughtUp": "Alles erledigt",
-    "caughtUpDetail": "Agenten, die auf dich warten, Bots mit Aufgaben für dich und abgeschlossene Arbeit erscheinen hier. Laufende Agenten bleiben auf ihren Arbeitsbereichskarten.",
-    "itemNeedsYou": "Braucht dich",
-    "itemNoLongerNeedsYou": "Braucht dich nicht mehr",
-    "accessContextExpires": "Zugriffsanfrage · {{source}} · Läuft ab in {{left}}",
-    "toDo": "Offen",
-    "rowCount_one": "{{count}} Eintrag",
-    "rowCount_other": "{{count}} Einträge",
-    "openInBotMacHint": "Im Bot öffnen (⌘-Klick)",
-    "openInBotOtherHint": "Im Bot öffnen (Ctrl-Klick)",
-    "openInBot": "Im Bot öffnen",
-    "showRead": "Gelesene Aktivitäten anzeigen",
-    "select": "Auswählen",
-    "markRead": "Als gelesen markieren",
-    "markUnread": "Als ungelesen markieren",
-    "clear": "Entfernen",
-    "selectRows": "Zeilen auswählen",
-    "selectMenu": "Auswählen nach",
-    "pickAll": "Alle",
-    "pickNone": "Keine",
-    "pickRead": "Gelesen",
-    "pickUnread": "Ungelesen",
-    "pickedCount": "{{count}} ausgewählt",
-    "unreads": "Ungelesene",
-    "rowUnread": "Ungelesen",
-    "rowRead": "Gelesen",
-    "noMatchingActivity": "Keine passenden Aktivitäten",
-    "clearFilters": "Filter zurücksetzen",
-    "statusAll": "Alle",
-    "statusAttention": "Braucht dich",
-    "statusDone": "Erledigt",
-    "statusFailed": "Fehlgeschlagen",
-    "filterByStatus": "Nach Status filtern",
-    "statusAllFull": "Alle Status",
-    "search": "Aktivitäten durchsuchen",
-    "searchPlaceholder": "Aktivitäten filtern…",
-    "clearSearch": "Suche leeren",
-    "filterByStatusActive": "Filter: {{status}}"
   },
   "queueBatch": {
     "changed": "Die Warteschlange hat sich geändert. Prüfe die aktuellen Nachrichten und versuche es erneut.",

@@ -11078,27 +11078,11 @@
           "worktreeCardStyle": {
             "classic": "Classic"
           },
-          "appRail": {
-            "title": "App rail",
-            "description": "Icon bar on the left edge for switching between workspaces and other pages.",
-            "copy": "Adds an icon bar to the left of the workspace list. Workspaces, Settings, and Help move onto it, and it stays visible when the list is collapsed.",
-            "toggleLabel": "Toggle app rail"
-          },
           "sharedCodexServers": {
             "title": "Shared Codex servers",
             "description": "Run Codex chats with matching settings in one process.",
             "copy": "New local chats start faster and use less memory. If the process crashes, all shared chats reconnect. Remote and WSL chats keep separate processes.",
             "toggleLabel": "Toggle shared Codex servers"
-          },
-          "activityCenter": {
-            "title": "Activity Center",
-            "description": "Unified inbox on the app rail for agents and bots that need your attention.",
-            "copy": "Adds an Activity inbox to the app rail for agents waiting on you, unread completions, and bot requests. Requires App rail.",
-            "toggleLabel": "Toggle Activity Center",
-            "confirmAppRailTitle": "Turn on App rail for Activity Center?",
-            "confirmAppRailDescription": "Activity Center lives on the app rail. Turning it on will also turn on the App rail experimental feature.",
-            "confirmAppRailCancel": "Cancel",
-            "confirmAppRailConfirm": "Turn on both"
           }
         },
         "FloatingWorkspacePane": {
@@ -13296,29 +13280,11 @@
               "title": "Card style",
               "description": "Choose how workspace cards look in the sidebar."
             },
-            "appRail": {
-              "title": "App rail",
-              "description": "Icon bar on the left edge for switching between workspaces and other pages.",
-              "rail": "rail",
-              "navigation": "navigation",
-              "sidebar": "sidebar",
-              "icons": "icons"
-            },
             "sharedCodexServers": {
               "title": "Shared Codex servers",
               "description": "Run Codex chats with matching settings in one process.",
               "codex": "codex",
               "memory": "memory"
-            },
-            "activityCenter": {
-              "title": "Activity Center",
-              "description": "Unified inbox on the app rail for agents and bots that need your attention.",
-              "activity": "activity",
-              "activityCenter": "activity center",
-              "inbox": "inbox",
-              "notifications": "notifications",
-              "agents": "agents",
-              "bots": "bots"
             }
           }
         },
@@ -35466,47 +35432,6 @@
       "next": "Next month"
     }
   },
-  "appRail": {
-    "navigationLabel": "App navigation",
-    "toolsLabel": "App tools",
-    "workspaces": "Workspaces",
-    "more": "More",
-    "customize": "Customize",
-    "pageRegion": "Page",
-    "account": "Account",
-    "signIn": "Sign in",
-    "activity": "Activity",
-    "activityNew": "New activity",
-    "autoHide": "Auto-hide rail",
-    "keepOpen": "Keep rail open",
-    "hide": "Hide rail",
-    "intro": {
-      "notNow": "Not now",
-      "eyebrow": "New in Orca",
-      "title": "Meet the App rail",
-      "body": "Every page one click away, and an Activity inbox that tells you the moment an agent needs you.",
-      "preview": "Preview it",
-      "heroActivity": "Activity",
-      "heroNeedYou": "2 need you",
-      "heroRow1Title": "Claude needs you",
-      "heroRow1Detail": "Approve the migration plan?",
-      "heroRow2Title": "Release bot",
-      "heroRow2Detail": "Pick a reviewer for the PR",
-      "heroRow3Title": "Codex finished",
-      "heroRow3Detail": "All 42 tests pass",
-      "previewRegion": "App rail preview",
-      "previewTitle": "You’re previewing the App rail",
-      "previewBody": "Keep it to save your rail choices.",
-      "goBack": "Go back",
-      "keep": "Keep it",
-      "keepFailed": "Couldn’t save the App rail. Try again.",
-      "keptTitle": "App rail and Activity Center are on",
-      "keptDescription": "You can change or turn them off anytime in Settings › Experimental.",
-      "openSettings": "Open Settings",
-      "declinedTitle": "App rail stays off",
-      "declinedDescription": "You can turn on App rail anytime in Settings › Experimental."
-    }
-  },
   "chats": {
     "delete": {
       "updateHost": "Update {{host}} to delete chats",
@@ -35541,48 +35466,6 @@
       "badJson": "Check the pasted JSON: it doesn’t parse.",
       "none": "Orca found no server it can add. SSE servers, servers with their own OAuth client or tool filters, and values read from the environment (${VAR}) aren’t supported."
     }
-  },
-  "activityInbox": {
-    "accessRequest": "{{name}} asked for access",
-    "accessContext": "Access request · {{source}}",
-    "caughtUp": "You’re all caught up",
-    "caughtUpDetail": "Agents waiting on you, bots with tasks for you and finished work show up here. Running agents stay on their workspace cards.",
-    "itemNeedsYou": "Needs you",
-    "itemNoLongerNeedsYou": "No longer needs you",
-    "accessContextExpires": "Access request · {{source}} · Expires in {{left}}",
-    "toDo": "To do",
-    "openInBotMacHint": "Open in bot (⌘-click)",
-    "openInBotOtherHint": "Open in bot (Ctrl-click)",
-    "openInBot": "Open in bot",
-    "showRead": "Show read activity",
-    "select": "Select",
-    "markRead": "Mark as read",
-    "markUnread": "Mark as unread",
-    "clear": "Clear",
-    "selectRows": "Select rows",
-    "selectMenu": "Select by",
-    "pickAll": "All",
-    "pickNone": "None",
-    "pickRead": "Read",
-    "pickUnread": "Unread",
-    "pickedCount": "{{count}} selected",
-    "unreads": "Unreads",
-    "rowUnread": "Unread",
-    "rowRead": "Read",
-    "noMatchingActivity": "No matching activity",
-    "clearFilters": "Clear filters",
-    "statusAll": "All",
-    "statusAttention": "Needs you",
-    "statusDone": "Done",
-    "statusFailed": "Failed",
-    "filterByStatus": "Filter by status",
-    "statusAllFull": "All statuses",
-    "search": "Search activity",
-    "searchPlaceholder": "Filter activity…",
-    "clearSearch": "Clear search",
-    "filterByStatusActive": "Filter: {{status}}",
-    "rowCount_one": "{{count}} item",
-    "rowCount_other": "{{count}} items"
   },
   "orchestration": {
     "progressNote": {

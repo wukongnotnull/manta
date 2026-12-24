@@ -9924,27 +9924,11 @@
           "worktreeCardStyle": {
             "classic": "经典"
           },
-          "appRail": {
-            "title": "应用栏",
-            "description": "位于左侧边缘的图标栏，用于在工作区和其他页面之间切换",
-            "copy": "在工作区列表左侧添加一个图标栏。“工作区”、“设置”和“帮助”会移到图标栏上，且在列表折叠时它仍保持可见",
-            "toggleLabel": "切换应用栏"
-          },
           "sharedCodexServers": {
             "title": "共享 Codex 服务器",
             "description": "在同一进程中运行设置相同的 Codex 聊天。",
             "copy": "新本地聊天启动更快，内存占用更少。若进程崩溃，所有共享聊天都会重新连接。远程和 WSL 聊天继续使用独立进程。",
             "toggleLabel": "切换共享 Codex 服务器"
-          },
-          "activityCenter": {
-            "title": "活动中心",
-            "description": "应用栏上的统一收件箱，汇集需要你关注的智能体和 bot",
-            "copy": "在应用栏中添加“活动”收件箱，汇集等待你处理的智能体、未读的完成通知和 bot 请求。需要启用应用栏",
-            "toggleLabel": "切换活动中心",
-            "confirmAppRailTitle": "要为活动中心开启应用栏吗？",
-            "confirmAppRailDescription": "活动中心位于应用栏上。开启它会同时开启“应用栏”实验性功能",
-            "confirmAppRailCancel": "取消",
-            "confirmAppRailConfirm": "同时开启"
           }
         },
         "FloatingWorkspacePane": {
@@ -12093,29 +12077,11 @@
               "title": "卡片样式",
               "description": "选择侧边栏中工作区卡片的样式"
             },
-            "appRail": {
-              "title": "应用栏",
-              "description": "位于左侧边缘的图标栏，用于在工作区和其他页面之间切换",
-              "rail": "导航栏",
-              "navigation": "导航",
-              "sidebar": "侧边栏",
-              "icons": "图标"
-            },
             "sharedCodexServers": {
               "title": "共享 Codex 服务器",
               "description": "在同一进程中运行设置相同的 Codex 聊天。",
               "codex": "codex",
               "memory": "内存"
-            },
-            "activityCenter": {
-              "title": "活动中心",
-              "description": "应用栏上的统一收件箱，汇集需要你关注的智能体和 bot",
-              "activity": "活动",
-              "activityCenter": "活动中心",
-              "inbox": "收件箱",
-              "notifications": "通知",
-              "agents": "智能体",
-              "bots": "bot"
             }
           }
         },
@@ -35421,47 +35387,6 @@
       "next": "下个月"
     }
   },
-  "appRail": {
-    "navigationLabel": "应用导航",
-    "toolsLabel": "应用工具",
-    "workspaces": "工作区",
-    "more": "更多",
-    "customize": "自定义",
-    "account": "账户",
-    "pageRegion": "页面",
-    "signIn": "登录",
-    "activity": "活动",
-    "activityNew": "新活动",
-    "autoHide": "自动隐藏导航栏",
-    "keepOpen": "保持导航栏展开",
-    "hide": "隐藏导航栏",
-    "intro": {
-      "notNow": "暂不",
-      "eyebrow": "Orca 新功能",
-      "title": "认识应用栏",
-      "body": "一键直达任意页面，智能体需要你时，“活动”收件箱会第一时间提醒你。",
-      "preview": "预览",
-      "heroActivity": "活动",
-      "heroNeedYou": "2 个需要你",
-      "heroRow1Title": "Claude 需要你",
-      "heroRow1Detail": "批准迁移计划？",
-      "heroRow2Title": "发布 bot",
-      "heroRow2Detail": "为 PR 选择审查者",
-      "heroRow3Title": "Codex 已完成",
-      "heroRow3Detail": "42 项测试全部通过",
-      "previewRegion": "应用栏预览",
-      "previewTitle": "你正在预览应用栏",
-      "previewBody": "选择“保留”即可保存你的应用栏设置。",
-      "goBack": "返回",
-      "keep": "保留",
-      "keepFailed": "无法保存应用栏，请重试。",
-      "keptTitle": "应用栏和活动中心已开启",
-      "keptDescription": "你可以随时在“设置 › 实验性”中更改或关闭它们。",
-      "openSettings": "打开设置",
-      "declinedTitle": "应用栏保持关闭",
-      "declinedDescription": "你可以随时在“设置 › 实验性”中开启应用栏。"
-    }
-  },
   "chats": {
     "delete": {
       "updateHost": "更新 {{host}} 后才能删除聊天",
@@ -35496,48 +35421,6 @@
       "none": "Orca 未找到可添加的服务器。SSE 服务器、自带 OAuth 客户端或工具筛选器的服务器，以及从环境读取的值（${VAR}）都不支持",
       "unsupported": "这个服务器用了 SSE、自带的 OAuth 客户端，或从环境读取的值，Orca 无法按原样添加"
     }
-  },
-  "activityInbox": {
-    "accessRequest": "{{name}} 请求访问权限",
-    "accessContext": "访问请求 · {{source}}",
-    "caughtUp": "已全部处理",
-    "caughtUpDetail": "等待你的智能体、有任务给你的 bots 以及已完成的工作会显示在这里。运行中的智能体留在工作区卡片上。",
-    "itemNeedsYou": "需要你",
-    "itemNoLongerNeedsYou": "不再需要你",
-    "accessContextExpires": "访问请求 · {{source}} · {{left}} 后过期",
-    "toDo": "待办",
-    "noMatchingActivity": "没有匹配的活动",
-    "clearFilters": "清除筛选",
-    "statusAll": "全部",
-    "statusAttention": "需要你",
-    "statusDone": "已完成",
-    "statusFailed": "失败",
-    "filterByStatus": "按状态筛选",
-    "statusAllFull": "全部状态",
-    "search": "搜索活动",
-    "searchPlaceholder": "筛选活动…",
-    "clearSearch": "清除搜索",
-    "filterByStatusActive": "筛选：{{status}}",
-    "rowCount_other": "{{count}} 项",
-    "openInBotMacHint": "在 bot 中打开（⌘+点击）",
-    "openInBotOtherHint": "在 bot 中打开（Ctrl+点击）",
-    "openInBot": "在 bot 中打开",
-    "showRead": "显示已读活动",
-    "select": "选择",
-    "markRead": "标为已读",
-    "markUnread": "标为未读",
-    "clear": "清除",
-    "selectRows": "选择行",
-    "selectMenu": "按条件选择",
-    "pickAll": "全部",
-    "pickNone": "无",
-    "pickRead": "已读",
-    "pickUnread": "未读",
-    "pickedCount": "已选择 {{count}} 项",
-    "unreads": "未读",
-    "rowUnread": "未读",
-    "rowRead": "已读",
-    "rowCount_one": "{{count}} 项"
   },
   "statusBar": {
     "attention": {

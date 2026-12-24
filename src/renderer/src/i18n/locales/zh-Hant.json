@@ -11061,27 +11061,11 @@
           "worktreeCardStyle": {
             "classic": "經典"
           },
-          "appRail": {
-            "title": "應用程式導覽列",
-            "description": "位於左側邊緣的圖示列，用於在工作區和其他頁面之間切換。",
-            "copy": "在工作區清單左側加入圖示列。「工作區」、「設定」和「說明」會移到圖示列上，且清單收合時圖示列仍會顯示。",
-            "toggleLabel": "切換應用程式導覽列"
-          },
           "sharedCodexServers": {
             "title": "共用 Codex 伺服器",
             "description": "在同一個行程中執行設定相同的 Codex 聊天。",
             "copy": "新的本機聊天啟動更快，記憶體用量更低。若行程當機，所有共用的聊天都會重新連線。遠端與 WSL 聊天仍使用獨立行程。",
             "toggleLabel": "切換共用 Codex 伺服器"
-          },
-          "activityCenter": {
-            "title": "活動中心",
-            "description": "應用程式導覽列上的統一收件匣，彙整需要你注意的代理程式和機器人。",
-            "copy": "在應用程式導覽列中新增「活動」收件匣，彙整等待你回應的代理程式、未讀的完成通知，以及機器人的要求。需要啟用「應用程式導覽列」。",
-            "toggleLabel": "切換活動中心",
-            "confirmAppRailTitle": "要為「活動中心」開啟「應用程式導覽列」嗎？",
-            "confirmAppRailDescription": "活動中心位於應用程式導覽列上。開啟活動中心也會一併開啟「應用程式導覽列」實驗性功能。",
-            "confirmAppRailCancel": "取消",
-            "confirmAppRailConfirm": "兩者都開啟"
           }
         },
         "FloatingWorkspacePane": {
@@ -13279,29 +13263,11 @@
               "title": "卡片樣式",
               "description": "選擇側邊欄中工作區卡片的外觀。"
             },
-            "appRail": {
-              "title": "應用程式導覽列",
-              "description": "位於左側邊緣的圖示列，用於在工作區和其他頁面之間切換。",
-              "rail": "導覽列",
-              "navigation": "導覽",
-              "sidebar": "側邊欄",
-              "icons": "圖示"
-            },
             "sharedCodexServers": {
               "title": "共用 Codex 伺服器",
               "description": "在同一個行程中執行設定相同的 Codex 聊天。",
               "codex": "codex",
               "memory": "記憶體"
-            },
-            "activityCenter": {
-              "title": "活動中心",
-              "description": "應用程式導覽列上的統一收件匣，彙整需要你注意的代理程式和機器人。",
-              "activity": "活動",
-              "activityCenter": "活動中心",
-              "inbox": "收件匣",
-              "notifications": "通知",
-              "agents": "代理程式",
-              "bots": "機器人"
             }
           }
         },
@@ -35369,47 +35335,6 @@
       "next": "下個月"
     }
   },
-  "appRail": {
-    "navigationLabel": "應用程式導覽",
-    "toolsLabel": "應用程式工具",
-    "workspaces": "工作區",
-    "more": "更多",
-    "customize": "自訂",
-    "pageRegion": "頁面",
-    "account": "帳戶",
-    "signIn": "登入",
-    "activity": "活動",
-    "activityNew": "新活動",
-    "autoHide": "自動隱藏導覽列",
-    "keepOpen": "保持導覽列開啟",
-    "hide": "隱藏導覽列",
-    "intro": {
-      "notNow": "稍後再說",
-      "eyebrow": "Orca 新功能",
-      "title": "認識「應用程式導覽列」",
-      "body": "按一下就能前往任何頁面。代理程式需要你回應時，「活動」收件匣會立即通知你。",
-      "preview": "預覽",
-      "heroActivity": "活動",
-      "heroNeedYou": "有 2 項需要你處理",
-      "heroRow1Title": "Claude 需要你回應",
-      "heroRow1Detail": "要核准遷移計畫嗎？",
-      "heroRow2Title": "發布機器人",
-      "heroRow2Detail": "為 PR 選擇審查者",
-      "heroRow3Title": "Codex 已完成",
-      "heroRow3Detail": "42 項測試全數通過",
-      "previewRegion": "應用程式導覽列預覽",
-      "previewTitle": "你正在預覽「應用程式導覽列」",
-      "previewBody": "選擇「保留」即可儲存你的導覽列設定。",
-      "goBack": "返回",
-      "keep": "保留",
-      "keepFailed": "無法儲存「應用程式導覽列」的設定。請再試一次。",
-      "keptTitle": "已開啟「應用程式導覽列」和「活動中心」",
-      "keptDescription": "你可以隨時到「設定 › 實驗性」調整或關閉這兩項功能。",
-      "openSettings": "開啟設定",
-      "declinedTitle": "「應用程式導覽列」維持關閉",
-      "declinedDescription": "你可以隨時到「設定 › 實驗性」開啟「應用程式導覽列」。"
-    }
-  },
   "chats": {
     "delete": {
       "updateHost": "請更新 {{host}} 上的 Orca，才能刪除聊天",
@@ -35486,48 +35411,6 @@
       "badJson": "請檢查貼上的 JSON：無法解析。",
       "none": "Orca 找不到可新增的伺服器。不支援 SSE 伺服器、有自己的 OAuth 用戶端或工具篩選器的伺服器，以及從環境讀取的值（${VAR}）。"
     }
-  },
-  "activityInbox": {
-    "accessRequest": "{{name}} 要求存取權限",
-    "accessContext": "存取要求 · {{source}}",
-    "caughtUp": "都已處理完畢",
-    "caughtUpDetail": "等待你的代理程式、有待辦任務的機器人以及已完成的工作會顯示在這裡。執行中的代理程式會留在工作區卡片上。",
-    "itemNeedsYou": "需要你",
-    "itemNoLongerNeedsYou": "不再需要你",
-    "accessContextExpires": "存取要求 · {{source}} · 將於 {{left}} 後過期",
-    "toDo": "待辦",
-    "rowCount_other": "{{count}} 項",
-    "openInBotMacHint": "在機器人中開啟（⌘-點選）",
-    "openInBotOtherHint": "在機器人中開啟（Ctrl-點選）",
-    "openInBot": "在機器人中開啟",
-    "showRead": "顯示已讀活動",
-    "select": "選取",
-    "markRead": "標為已讀",
-    "markUnread": "標為未讀",
-    "clear": "清除",
-    "selectRows": "選取列",
-    "selectMenu": "選取方式",
-    "pickAll": "全部",
-    "pickNone": "無",
-    "pickRead": "已讀",
-    "pickUnread": "未讀",
-    "pickedCount": "已選取 {{count}} 項",
-    "unreads": "未讀",
-    "rowUnread": "未讀",
-    "rowRead": "已讀",
-    "noMatchingActivity": "沒有符合的活動",
-    "clearFilters": "清除篩選",
-    "statusAll": "全部",
-    "statusAttention": "需要你",
-    "statusDone": "已完成",
-    "statusFailed": "失敗",
-    "filterByStatus": "依狀態篩選",
-    "statusAllFull": "所有狀態",
-    "search": "搜尋活動",
-    "searchPlaceholder": "篩選活動…",
-    "clearSearch": "清除搜尋",
-    "filterByStatusActive": "篩選：{{status}}",
-    "rowCount_one": "{{count}} 項"
   },
   "queueBatch": {
     "changed": "佇列已變更。請查看最新訊息後再試一次。",

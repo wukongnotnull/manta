@@ -11009,27 +11009,11 @@
           "worktreeCardStyle": {
             "classic": "Klasik"
           },
-          "appRail": {
-            "title": "Uygulama çubuğu",
-            "description": "Çalışma alanları ve diğer sayfalar arasında geçiş için sol kenardaki simge çubuğu.",
-            "copy": "Çalışma alanı listesinin soluna bir simge çubuğu ekler. Çalışma Alanları, Ayarlar ve Yardım bu çubuğa taşınır. Liste daraltıldığında çubuk görünür kalır.",
-            "toggleLabel": "Uygulama çubuğunu aç veya kapat"
-          },
           "sharedCodexServers": {
             "title": "Paylaşılan Codex sunucuları",
             "description": "Ayarları eşleşen Codex sohbetlerini tek işlemde çalıştırın.",
             "copy": "Yeni yerel sohbetler daha hızlı başlar ve daha az bellek kullanır. İşlem çökerse onu paylaşan tüm sohbetler yeniden bağlanır. Uzak ve WSL sohbetleri ayrı işlemlerde kalır.",
             "toggleLabel": "Paylaşılan Codex sunucularını aç veya kapat"
-          },
-          "activityCenter": {
-            "title": "Etkinlik Merkezi",
-            "description": "Dikkatinizi gerektiren ajanlar ve botlar için uygulama çubuğunda birleşik gelen kutusu.",
-            "copy": "Sizi bekleyen ajanlar, okunmamış tamamlanma bildirimleri ve bot istekleri için uygulama çubuğuna Etkinlik gelen kutusunu ekler. Uygulama çubuğu gerekir.",
-            "toggleLabel": "Etkinlik Merkezi'ni aç veya kapat",
-            "confirmAppRailTitle": "Etkinlik Merkezi için Uygulama çubuğu açılsın mı?",
-            "confirmAppRailDescription": "Etkinlik Merkezi uygulama çubuğunda yer alır. Etkinlik Merkezi'ni açtığınızda deneysel Uygulama çubuğu özelliği de açılır.",
-            "confirmAppRailCancel": "İptal",
-            "confirmAppRailConfirm": "İkisini de aç"
           }
         },
         "FloatingWorkspacePane": {
@@ -13227,29 +13211,11 @@
               "title": "Kart stili",
               "description": "Çalışma alanı kartlarının kenar çubuğunda nasıl görüneceğini seçin."
             },
-            "appRail": {
-              "title": "Uygulama çubuğu",
-              "description": "Çalışma alanları ve diğer sayfalar arasında geçiş için sol kenardaki simge çubuğu.",
-              "rail": "çubuk",
-              "navigation": "gezinme",
-              "sidebar": "kenar çubuğu",
-              "icons": "simgeler"
-            },
             "sharedCodexServers": {
               "title": "Paylaşılan Codex sunucuları",
               "description": "Ayarları eşleşen Codex sohbetlerini tek işlemde çalıştırın.",
               "codex": "codex",
               "memory": "bellek"
-            },
-            "activityCenter": {
-              "title": "Etkinlik Merkezi",
-              "description": "Dikkatinizi gerektiren ajanlar ve botlar için uygulama çubuğunda birleşik gelen kutusu.",
-              "activity": "etkinlik",
-              "activityCenter": "etkinlik merkezi",
-              "inbox": "gelen kutusu",
-              "notifications": "bildirimler",
-              "agents": "ajanlar",
-              "bots": "botlar"
             }
           }
         },
@@ -35045,47 +35011,6 @@
       "next": "Sonraki ay"
     }
   },
-  "appRail": {
-    "navigationLabel": "Uygulamada gezinme",
-    "toolsLabel": "Uygulama araçları",
-    "workspaces": "Çalışma Alanları",
-    "more": "Daha fazla",
-    "customize": "Özelleştir",
-    "pageRegion": "Sayfa",
-    "account": "Hesap",
-    "signIn": "Oturum aç",
-    "activity": "Etkinlik",
-    "activityNew": "Yeni etkinlik",
-    "autoHide": "Çubuğu otomatik gizle",
-    "keepOpen": "Çubuğu açık tut",
-    "hide": "Çubuğu gizle",
-    "intro": {
-      "notNow": "Şimdi değil",
-      "eyebrow": "Orca'da yeni",
-      "title": "Uygulama çubuğuyla tanışın",
-      "body": "Her sayfa bir tık uzağınızda; bir ajanın size ihtiyacı olduğu anda Etkinlik gelen kutusu sizi haberdar eder.",
-      "preview": "Önizle",
-      "heroActivity": "Etkinlik",
-      "heroNeedYou": "2 tanesi sizi bekliyor",
-      "heroRow1Title": "Claude sizi bekliyor",
-      "heroRow1Detail": "Geçiş planı onaylansın mı?",
-      "heroRow2Title": "Sürüm botu",
-      "heroRow2Detail": "PR için bir inceleyici seçin",
-      "heroRow3Title": "Codex bitirdi",
-      "heroRow3Detail": "42 testin tümü geçti",
-      "previewRegion": "Uygulama çubuğu önizlemesi",
-      "previewTitle": "Uygulama çubuğunu önizliyorsunuz",
-      "previewBody": "Çubuk seçimlerinizi kaydetmek için Tut'u seçin.",
-      "goBack": "Geri dön",
-      "keep": "Tut",
-      "keepFailed": "Uygulama çubuğu kaydedilemedi. Tekrar deneyin.",
-      "keptTitle": "Uygulama çubuğu ve Etkinlik Merkezi açık",
-      "keptDescription": "Bunları istediğiniz zaman Ayarlar › Deneysel bölümünden değiştirebilir veya kapatabilirsiniz.",
-      "openSettings": "Ayarları Aç",
-      "declinedTitle": "Uygulama çubuğu kapalı kalacak",
-      "declinedDescription": "Uygulama çubuğunu istediğiniz zaman Ayarlar › Deneysel bölümünden açabilirsiniz."
-    }
-  },
   "chats": {
     "delete": {
       "updateHost": "Sohbetleri silmek için {{host}} üzerindeki Orca'yı güncelleyin",
@@ -35334,48 +35259,6 @@
       "projectSplit": "Bu projede dönüşüme dâhil olmayan bir repository de var. Hiçbir değişiklik yapılmadı.",
       "wslWorktrees": "Bu çalışma alanlarını WSL Git oluşturdu ve Windows için Git bunları okuyamıyor: {{paths}}. Bunları kaldırın veya bu projeyi WSL üzerinden açmaya devam edin."
     }
-  },
-  "activityInbox": {
-    "accessRequest": "{{name}} erişim istedi",
-    "accessContext": "Erişim isteği · {{source}}",
-    "caughtUp": "Her şey güncel",
-    "caughtUpDetail": "Sizi bekleyen ajanlar, sizin için görevi olan botlar ve tamamlanan işler burada görünür. Çalışan ajanlar çalışma alanı kartlarında kalır.",
-    "itemNeedsYou": "Sizi bekliyor",
-    "itemNoLongerNeedsYou": "Artık sizi beklemiyor",
-    "accessContextExpires": "Erişim isteği · {{source}} · {{left}} içinde sona erer",
-    "toDo": "Yapılacak",
-    "rowCount_one": "{{count}} öğe",
-    "rowCount_other": "{{count}} öğe",
-    "openInBotMacHint": "Botta aç (⌘-tıklama)",
-    "openInBotOtherHint": "Botta aç (Ctrl-tıklama)",
-    "openInBot": "Botta aç",
-    "showRead": "Okunmuş etkinlikleri göster",
-    "select": "Seç",
-    "markRead": "Okundu olarak işaretle",
-    "markUnread": "Okunmadı olarak işaretle",
-    "clear": "Temizle",
-    "selectRows": "Satırları seç",
-    "selectMenu": "Ölçüte göre seç",
-    "pickAll": "Tümü",
-    "pickNone": "Hiçbiri",
-    "pickRead": "Okunmuş",
-    "pickUnread": "Okunmamış",
-    "pickedCount": "{{count}} seçili",
-    "unreads": "Okunmamışlar",
-    "rowUnread": "Okunmamış",
-    "rowRead": "Okunmuş",
-    "noMatchingActivity": "Eşleşen etkinlik yok",
-    "clearFilters": "Filtreleri temizle",
-    "statusAll": "Tümü",
-    "statusAttention": "Sizi bekliyor",
-    "statusDone": "Tamamlandı",
-    "statusFailed": "Başarısız",
-    "filterByStatus": "Duruma göre filtrele",
-    "statusAllFull": "Tüm durumlar",
-    "search": "Etkinliklerde ara",
-    "searchPlaceholder": "Etkinlikleri filtrele…",
-    "clearSearch": "Aramayı temizle",
-    "filterByStatusActive": "Filtre: {{status}}"
   },
   "queueBatch": {
     "changed": "Kuyruk değişti. Son mesajları kontrol edip tekrar deneyin.",
