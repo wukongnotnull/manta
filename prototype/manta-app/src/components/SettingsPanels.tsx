@@ -162,7 +162,7 @@ export function UsagePanel() {
                   </div>
                 ))}
               </dl>
-              <div className="text-[12.5px] text-ink-secondary mt-2">
+              <div className="text-[12.5px] text-ink-secondary tabular-nums mt-2">
                 {Math.round(block.searches * scale)} web searches
               </div>
             </div>
@@ -579,8 +579,8 @@ export function MantaGeneralPanel({ onShowToast }: { onShowToast: (msg: string) 
       <SettingRow title={ui("删除工作区")} control={
         <ToggleSwitch checked={toggles.confirmDeleteWorktree} onChange={() => flip("confirmDeleteWorktree")} label={ui("删除工作区")} />
       } />
-      <SettingRow title={ui("删除自动化")} description={ui("其运行历史记录也会一并删除")} control={
-        <ToggleSwitch checked={toggles.confirmDeleteAutomation} onChange={() => flip("confirmDeleteAutomation")} label={ui("删除自动化")} />
+      <SettingRow title={ui("删除定时任务")} description={ui("其运行历史记录也会一并删除")} control={
+        <ToggleSwitch checked={toggles.confirmDeleteAutomation} onChange={() => flip("confirmDeleteAutomation")} label={ui("删除定时任务")} />
       } />
       <SettingRow title={ui("删除聊天")} control={
         <ToggleSwitch checked={toggles.confirmDeleteChat} onChange={() => flip("confirmDeleteChat")} label={ui("删除聊天")} />

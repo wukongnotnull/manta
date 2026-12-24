@@ -45,8 +45,8 @@ export function AttachmentTile({ item, onRemove, onPreview }: AttachmentTileProp
           className="h-[54px] rounded-[7px] flex items-center justify-center text-[11px] font-semibold"
           style={{
             background:
-              "linear-gradient(135deg, var(--warm-100) 0%, var(--warm-250) 55%, var(--cds-clay) 100%)",
-            color: "var(--warm-950)",
+              "linear-gradient(135deg, var(--cds-surface-2) 0%, var(--cds-bg-user-message) 55%, var(--cds-clay-light) 100%)",
+            color: "var(--cds-text-primary)",
           }}
         >
           IMG · Preview

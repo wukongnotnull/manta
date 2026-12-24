@@ -54,9 +54,9 @@ interface SidebarProps {
 const CODE_NAV_ITEMS = [
   { id: "tasks", get label() { return ui("任务"); }, icon: "list-checks", view: "tasks" },
   { id: "artifacts", get label() { return ui("产物"); }, icon: "copy", view: "artifacts" },
-  { id: "skills", get label() { return ui("能力库"); }, icon: "book-open", view: "skills" },
-  { id: "plugins", get label() { return ui("平台扩展"); }, icon: "squares-four", view: "plugins" },
-  { id: "automations", get label() { return ui("自动化"); }, icon: "clock", view: "scheduled" },
+  { id: "skills", get label() { return ui("技能与插件"); }, icon: "book-open", view: "skills" },
+  { id: "plugins", get label() { return ui("扩展"); }, icon: "squares-four", view: "plugins" },
+  { id: "automations", get label() { return ui("定时任务"); }, icon: "clock", view: "scheduled" },
   { id: "mobile", get label() { return ui("Manta 手机端"); }, icon: "device-mobile", view: "mobile" },
 ] as const;
 type CodeNavId = (typeof CODE_NAV_ITEMS)[number]["id"];

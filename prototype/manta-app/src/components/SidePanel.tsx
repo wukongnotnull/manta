@@ -831,7 +831,7 @@ export function useSidePanels({ visible, folderName, branch, onHide, onNotice }:
               {chat.map((m, i) => (
                 <div
                   key={i}
-                  className={m.role === "user" ? "self-end max-w-[85%] px-3 py-2 rounded-2xl bg-surface-user" : "text-ink-primary"}
+                  className={m.role === "user" ? "self-end max-w-[85%] px-3 py-2 rounded-bubble bg-surface-user" : "text-ink-primary"}
                 >
                   {m.text}
                 </div>
@@ -876,7 +876,7 @@ export function useSidePanels({ visible, folderName, branch, onHide, onNotice }:
 
       {active === "Background tasks" && (
         <div className="flex-1 min-h-0 overflow-y-auto p-4">
-          <h3 className="text-[12.5px] font-normal text-ink-secondary mt-0 mb-2.5">Finished {tasks.length}</h3>
+          <h3 className="text-[12.5px] font-normal text-ink-secondary tabular-nums mt-0 mb-2.5">Finished {tasks.length}</h3>
           {tasks.length === 0 ? (
             <p className="text-[13px] text-ink-muted m-0">No background tasks.</p>
           ) : (

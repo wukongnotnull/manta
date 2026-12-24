@@ -17,6 +17,7 @@ interface DialogProps {
   maxWidth?: number;
   className?: string;
   initialFocusRef?: React.RefObject<HTMLElement | null>;
+  focusDialogOnOpen?: boolean;
   children: ReactNode;
 }
 
@@ -31,6 +32,7 @@ export function Dialog({
   maxWidth,
   className = "",
   initialFocusRef,
+  focusDialogOnOpen = false,
   children,
 }: DialogProps) {
   const idRef = useRef<symbol>(Symbol("cds-dialog"));
@@ -49,6 +51,10 @@ export function Dialog({
     const focusTimer = requestAnimationFrame(() => {
       if (initialFocusRef?.current) {
         initialFocusRef.current.focus();
+        return;
+      }
+      if (focusDialogOnOpen) {
+        dialogRef.current?.focus();
         return;
       }
       const first = dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
@@ -89,7 +95,7 @@ export function Dialog({
       if (idx !== -1) dialogStack.splice(idx, 1);
       previousFocusRef.current?.focus();
     };
-  }, [open, initialFocusRef]);
+  }, [open, initialFocusRef, focusDialogOnOpen]);
 
   if (!open) return null;
 
@@ -111,6 +117,7 @@ export function Dialog({
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
         data-nested-dialog-open={nestedOpen ? "true" : undefined}
+        tabIndex={focusDialogOnOpen ? -1 : undefined}
         style={maxWidth ? { maxWidth } : undefined}
       >
         {children}

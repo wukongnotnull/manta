@@ -10,7 +10,7 @@ export type Placement = {
 }
 export type Capability = { id: string; kind: string; name: string; description: string; records: Placement[] }
 const items: Capability[] = snapshot as Capability[]
-const kinds: Record<string,string> = {get skill() { return ui("独立技能"); },get plugin() { return ui("AI 插件"); }}
+const kinds: Record<string,string> = {get skill() { return ui("技能"); },get plugin() { return ui("插件"); }}
 const scopes: Record<string,string> = {get all() { return ui("全部作用域"); },get user() { return ui("用户级"); },get builtin() { return ui("内置"); },get external() { return ui("外置"); },get project() { return ui("项目级"); },get shared() { return ui("项目共享"); },get local() { return ui("仅限本机"); },get unknown() { return ui("作用域未知"); }}
 const projectScopes = ['project','shared','local']
 function matchesScope(value: string, scope: string) {
@@ -60,7 +60,7 @@ export function CapabilityLibrary({onShowToast, capabilities = items}: {onShowTo
     </button>
   )
   return <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-8 pt-2 pb-8"><div className="max-w-[1080px] mx-auto">
-    <h1 className="font-prose text-[26px] font-medium text-ink-primary mt-0 mb-1">{ui("能力库")}</h1>
+    <h1 className="font-prose text-[26px] font-medium text-ink-primary mt-0 mb-1">{ui("技能与插件")}</h1>
     <nav className="flex items-center gap-5 mb-4" aria-label={ui("对象类型")}>{Object.entries(kinds).map(([key,label])=>
       <button key={key} type="button" aria-current={key===kind?'page':undefined} onClick={()=>chooseKind(key)}
         className={`relative flex items-center gap-1.5 pb-2 pt-1 bg-transparent border-0 cursor-pointer text-[13.5px] transition-colors ${key===kind?'text-ink-primary font-medium':'text-ink-muted hover:text-ink-secondary'}`}>
@@ -103,11 +103,11 @@ export function CapabilityLibrary({onShowToast, capabilities = items}: {onShowTo
           </div>
         </div>}
       </div>
-      {kind==='plugin' && (!projectSupported || tools.includes('Cursor')) && <p className="mt-2 text-[12px] text-ink-muted">{[!projectSupported && ui("此工具不支持项目级插件安装"),tools.includes('Cursor') && ui("Cursor 不提供 AI 插件")].filter(Boolean).join(' · ')}</p>}
+      {kind==='plugin' && (!projectSupported || tools.includes('Cursor')) && <p className="mt-2 text-[12px] text-ink-muted">{[!projectSupported && ui("此工具不支持项目级插件安装"),tools.includes('Cursor') && ui("Cursor 不提供插件")].filter(Boolean).join(' · ')}</p>}
     </section>
     {!visible.length && <div className="cds-empty-state py-14"><div className="cds-empty-state__title">{capabilities.length?ui("没有匹配的能力"):ui("暂无本机能力快照")}</div><div className="cds-empty-state__hint">{capabilities.length?ui("试试其他关键词，或清除筛选。"):ui("运行 npm run sync:capabilities 后刷新页面。")}</div></div>}
-    {[...groups].sort(([a],[b])=>byProject?a.localeCompare(b):Number(a!==ui("独立技能"))-Number(b!==ui("独立技能"))).map(([group,rows])=><section key={group} className="mb-5">
-      {byProject && <h2 className="text-[14px] font-medium text-ink-primary break-all">{group} <span className="text-ink-muted">{rows.length}</span></h2>}
+    {[...groups].sort(([a],[b])=>byProject?a.localeCompare(b):Number(a!==ui("技能"))-Number(b!==ui("技能"))).map(([group,rows])=><section key={group} className="mb-5">
+      {byProject && <h2 className="text-[14px] font-medium text-ink-primary break-all">{group} <span className="text-ink-muted tabular-nums">{rows.length}</span></h2>}
       <div className="rounded-xl border border-border-token bg-surface-2">{rows.map(({item,records})=><button key={item.id} className="w-full text-left flex items-start gap-3 px-4 py-2.5 border-b border-border-token last:border-b-0 first:rounded-t-xl last:rounded-b-xl hover:bg-surface-1 focus-visible:relative focus-visible:z-[1] focus-visible:outline-none focus-visible:shadow-[var(--cds-focus-shadow)]" onClick={()=>setDetail(item)}>
         <Icon name={item.kind==='plugin'?'plug':'book-open'} size={15}/><span className="flex-1 min-w-0"><strong className="block truncate text-[13px]">{item.name}</strong><span className="block truncate text-[12px] text-ink-muted">{item.description || kinds[item.kind]}</span>
         <span className="block text-[11px] text-ink-secondary">{[...new Set(item.records.map(r=>r.tool))].join(' / ')} · {[...new Set(records.map(r=>scopeText(r)+(r.project?` · ${r.project.split(/[/\\]/).pop()}`:'')))].join('；')}</span></span></button>)}</div>

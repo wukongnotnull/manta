@@ -305,7 +305,7 @@ export function ProjectsView({
                 className="flex items-center gap-3 flex-1 min-w-0 text-left bg-transparent border-0 p-0 cursor-pointer"
                 onClick={() => onSelectProject(project.id)}
               >
-                <span className="w-10 h-10 rounded-lg bg-surface-2 border border-border-token flex items-center justify-center shrink-0 text-ink-secondary">
+                <span className="w-10 h-10 rounded-lg bg-surface-2 flex items-center justify-center shrink-0 text-ink-secondary">
                   <Icon name="stack" size={18} />
                 </span>
                 <span className="flex flex-col min-w-0">

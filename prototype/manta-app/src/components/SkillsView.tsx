@@ -285,7 +285,7 @@ export function SkillsView({ skills, onShowToast }: SkillsViewProps) {
                   className="w-full flex items-start gap-3 px-4 py-2.5 text-left border-b border-border-token last:border-b-0 bg-transparent cursor-pointer hover:bg-surface-1 transition-colors focus-visible:outline-none focus-visible:shadow-focus"
                   onClick={() => setDetailSkill(skill)}
                 >
-                  <span className="w-7 h-7 mt-0.5 rounded-lg bg-surface-1 border border-border-token flex items-center justify-center text-ink-secondary shrink-0">
+                  <span className="w-7 h-7 mt-0.5 rounded-lg bg-surface-1 flex items-center justify-center text-ink-secondary shrink-0">
                     <Icon name="book-open" size={14} />
                   </span>
                   <span className="min-w-0 flex-1">

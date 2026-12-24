@@ -57,7 +57,7 @@ const NAV_GROUPS: NavGroup[] = [
       { id: "bots", get label() { return ui("机器人"); }, icon: "robot", keywords: "bots" },
       { id: "chat-voice", get label() { return ui("聊天与语音"); }, icon: "chat-circle", keywords: "chat voice dictation" },
       { id: "orchestration", get label() { return ui("编排"); }, icon: "share-network", keywords: "orchestration workers" },
-      { id: "automations-settings", get label() { return ui("自动化"); }, icon: "clock", keywords: "automations schedules" },
+      { id: "automations-settings", get label() { return ui("定时任务"); }, icon: "clock", keywords: "automations schedules" },
       { id: "browser-computer", get label() { return ui("浏览器与电脑操控"); }, icon: "desktop", keywords: "browser computer use" },
       { id: "skills-mcp", get label() { return ui("技能与 MCP"); }, icon: "book-open", keywords: "skills mcp" },
     ],

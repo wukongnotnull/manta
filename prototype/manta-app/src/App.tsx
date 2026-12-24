@@ -1719,7 +1719,7 @@ export default function App() {
                 plugins={INITIAL_PLUGINS}
                 onShowToast={showToast}
                 onCreateWithClaude={() => {
-                  setComposerText(ui("帮我创建一个 Manta 平台扩展。"));
+                  setComposerText(ui("帮我创建一个 Manta 扩展。"));
                   navigate({ mode, view: "new" });
                 }}
               />

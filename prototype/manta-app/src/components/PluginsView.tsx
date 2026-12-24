@@ -389,37 +389,8 @@ export function PluginsView({
   return (
     <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-8 pt-2 pb-8">
       <div className="max-w-[1120px] mx-auto">
-        <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
-          <h1 className="font-prose text-[26px] font-medium text-ink-primary mt-0 mb-1">{ui("平台扩展")}</h1>
-          <MenuTrigger
-            label={ui("添加扩展")}
-            placement="bottom-end"
-            items={[
-              { id: "upload", label: ui("上传扩展（仅演示）"), onSelect: () => onShowToast(ui("原型不上传文件，未安装扩展")) },
-              { type: "separator" },
-              { id: "create", label: ui("创建扩展（仅演示）"), onSelect: () => onShowToast(ui("原型不创建扩展，安装清单未更改")) },
-              { id: "claude", label: ui("用 Manta 创建"), onSelect: onCreateWithClaude },
-              { type: "separator" },
-              {
-                id: "marketplace",
-                label: ui("添加扩展市场"),
-                onSelect: () => onShowToast(ui("扩展市场管理不在此原型范围内")),
-              },
-            ]}
-            renderTrigger={({ toggle, triggerRef, ariaProps }) => (
-              <button
-                ref={triggerRef}
-                type="button"
-                className="cds-btn cds-btn--strong cds-btn--sm"
-                aria-label={ui("添加扩展")}
-                onClick={toggle}
-                {...ariaProps}
-              >
-                <span>{ui("添加")}</span>
-                <Icon name="caret-down" size={12} />
-              </button>
-            )}
-          />
+        <div className="mb-5">
+          <h1 className="font-prose text-[26px] font-medium text-ink-primary mt-0 mb-1">{ui("扩展")}</h1>
         </div>
 
         <div className="mb-5">
@@ -455,6 +426,35 @@ export function PluginsView({
                 {ui("清除筛选")}
               </button>
             )}
+            <MenuTrigger
+              label={ui("添加扩展")}
+              placement="bottom-end"
+              items={[
+                { id: "upload", label: ui("上传扩展（仅演示）"), onSelect: () => onShowToast(ui("原型不上传文件，未安装扩展")) },
+                { type: "separator" },
+                { id: "create", label: ui("创建扩展（仅演示）"), onSelect: () => onShowToast(ui("原型不创建扩展，安装清单未更改")) },
+                { id: "claude", label: ui("用 Manta 创建"), onSelect: onCreateWithClaude },
+                { type: "separator" },
+                {
+                  id: "marketplace",
+                  label: ui("添加扩展市场"),
+                  onSelect: () => onShowToast(ui("扩展市场管理不在此原型范围内")),
+                },
+              ]}
+              renderTrigger={({ toggle, triggerRef, ariaProps }) => (
+                <button
+                  ref={triggerRef}
+                  type="button"
+                  className="cds-btn cds-btn--strong cds-btn--sm"
+                  aria-label={ui("添加扩展")}
+                  onClick={toggle}
+                  {...ariaProps}
+                >
+                  <span>{ui("添加")}</span>
+                  <Icon name="caret-down" size={12} />
+                </button>
+              )}
+            />
           </div>
 
           <div className="space-y-2">

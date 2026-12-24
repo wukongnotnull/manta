@@ -398,7 +398,7 @@ function BoardCard({ board }: { board: TaskProjectBoard }) {
       rel="noreferrer"
       className="rounded-xl border border-border-token bg-surface-0 px-4 py-3 flex items-center gap-3 hover:bg-surface-2 transition-colors"
     >
-      <span className="w-8 h-8 rounded-lg bg-surface-2 border border-border-subtle flex items-center justify-center shrink-0">
+      <span className="w-8 h-8 rounded-lg bg-surface-2 flex items-center justify-center shrink-0">
         <Icon name="kanban" size={15} className="text-ink-secondary" />
       </span>
       <span className="flex-1 min-w-0">

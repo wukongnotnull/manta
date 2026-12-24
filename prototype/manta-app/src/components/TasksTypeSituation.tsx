@@ -504,7 +504,7 @@ export function TypeSituation({
             {hidden > 0 ? (
               <button
                 type="button"
-                className="w-full px-3 py-1.5 flex items-center gap-1.5 text-[12px] text-ink-secondary hover:bg-[var(--cds-fill-ghost-hover)] transition-colors bg-transparent border-0 cursor-pointer text-left rounded-lg"
+                className="w-full px-3 py-1.5 flex items-center gap-1.5 text-[12px] text-ink-secondary tabular-nums hover:bg-[var(--cds-fill-ghost-hover)] transition-colors bg-transparent border-0 cursor-pointer text-left rounded-lg"
                 onClick={() => setExpanded(true)}
               >
                 {ui("展开其余")} {hidden} {ui("条")}
@@ -515,7 +515,7 @@ export function TypeSituation({
                 href={`https://github.com/${repoSel}/${kind === "pr" ? "pulls" : "issues"}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] text-ink-secondary hover:bg-[var(--cds-fill-ghost-hover)] transition-colors rounded-lg no-underline"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] text-ink-secondary tabular-nums hover:bg-[var(--cds-fill-ghost-hover)] transition-colors rounded-lg no-underline"
               >
                 {ui("在 GitHub 上查看全部")} {repoTotal.toLocaleString("zh-CN")} {ui("个")}
                 <Icon name="arrow-up-right" size={11} />
@@ -540,7 +540,7 @@ function FacetSelect({
 }) {
   if (options.length === 0) {
     return (
-      <span className="text-[12px] text-ink-muted opacity-50 px-2 flex items-center gap-1">
+      <span className="text-[12px] text-ink-muted px-2 flex items-center gap-1">
         {label}
         <Icon name="caret-down" size={9} />
       </span>

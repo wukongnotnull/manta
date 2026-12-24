@@ -3,6 +3,7 @@ import type { AppMode, ChatSession, CodeFolderGroup } from "../types";
 import { Dialog } from "./Dialog";
 import { Icon } from "./Icons";
 import { MenuTrigger, type MenuNode } from "./NestedMenu";
+import { splitFilenameForMidTruncate } from "../utils/guards";
 import { CHANGES_ADDED, CHANGES_REMOVED, DiffCount, type SidePanelKind } from "./SidePanel";
 
 const SECTIONS = ["Environment", "Outputs", "Changes"] as const;
@@ -315,17 +316,23 @@ export function ActivityPanel({
     ),
     Outputs: (
             <div className="flex flex-col gap-2 pt-1 text-[13px]">
-              {OUTPUT_FILES.slice(0, showAllOutputs ? undefined : 3).map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  className="flex items-center gap-2 min-w-0 bg-transparent border-0 p-0 cursor-pointer text-left text-ink-primary font-inherit hover:text-ink-secondary"
-                  onClick={() => onOpenSidePanel("Files")}
-                >
-                  <Icon name="file-text" size={15} className="text-ink-secondary shrink-0" />
-                  <span className="truncate">{name}</span>
-                </button>
-              ))}
+              {OUTPUT_FILES.slice(0, showAllOutputs ? undefined : 3).map((name) => {
+                const { stem, ext } = splitFilenameForMidTruncate(name);
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    className="flex items-center gap-2 min-w-0 bg-transparent border-0 p-0 cursor-pointer text-left text-ink-primary font-inherit hover:text-ink-secondary"
+                    onClick={() => onOpenSidePanel("Files")}
+                  >
+                    <Icon name="file-text" size={15} className="text-ink-secondary shrink-0" />
+                    <span className="cds-mid-truncate text-[13px]" title={name}>
+                      <span className="cds-mid-truncate__stem">{stem}</span>
+                      {ext && <span className="cds-mid-truncate__ext">{ext}</span>}
+                    </span>
+                  </button>
+                );
+              })}
               <button
                 type="button"
                 className="self-start bg-transparent border-0 p-0 cursor-pointer text-[12.5px] text-ink-secondary font-inherit hover:text-ink-primary"
@@ -508,7 +515,7 @@ export function ActivityPanel({
               <span className="font-mono">CLAUDE.md</span>
               <span className="ml-2">Created when you save</span>
             </span>
-            <span>Personal instructions ›</span>
+            <span className="inline-flex items-center gap-1">Personal instructions <Icon name="caret-right" size={10} /></span>
           </div>
         </div>
         <div className="cds-dialog-footer">
@@ -563,7 +570,7 @@ export function ActivityPanel({
             <Icon name="folder" size={15} className="text-ink-secondary shrink-0" />
             <span className="flex flex-col min-w-0 flex-1">
               <span className="truncate">{folderName}</span>
-              <span className="text-[12px] text-ink-secondary">AGENTS.md ›</span>
+              <span className="inline-flex items-center gap-1 text-[12px] text-ink-secondary">AGENTS.md <Icon name="caret-right" size={10} /></span>
             </span>
             <label className="flex items-center gap-2 text-[12.5px] text-ink-secondary">
               <input

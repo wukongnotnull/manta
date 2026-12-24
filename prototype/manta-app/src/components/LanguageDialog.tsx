@@ -11,7 +11,6 @@ interface LanguageDialogProps extends ReturnType<typeof useMenuLanguage> {
 
 export function LanguageDialog({ open, onClose, locale, setLocale, t }: LanguageDialogProps) {
   const [query, setQuery] = useState("");
-  const searchRef = useRef<HTMLInputElement | null>(null);
   const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
@@ -82,7 +81,7 @@ export function LanguageDialog({ open, onClose, locale, setLocale, t }: Language
       onClose={onClose}
       ariaLabel={t("Choose your language")}
       maxWidth={640}
-      initialFocusRef={searchRef}
+      focusDialogOnOpen
     >
       <div className="cds-dialog-header">
         <h3 className="cds-dialog-title">{t("Choose your language")}</h3>
@@ -97,7 +96,6 @@ export function LanguageDialog({ open, onClose, locale, setLocale, t }: Language
       </div>
       <div className="cds-dialog-body flex flex-col gap-4">
         <input
-          ref={searchRef}
           type="search"
           className="cds-input w-full"
           placeholder={t("Search languages")}

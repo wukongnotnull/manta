@@ -76,12 +76,12 @@ export function ScheduledView({
     <div className="flex-1 min-h-0 overflow-y-auto px-8 pt-2 pb-8">
       <div className="max-w-[1000px] mx-auto">
         <h1 className="font-prose text-[26px] font-medium text-ink-primary mt-0 mb-5">
-          {ui("自动化")}
+          {ui("定时任务")}
         </h1>
 
         {/* Sub-header tabs & toolbar matching local Claude 19.39161.4 */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
-          <div role="tablist" aria-label={ui("自动化 view")} className="flex items-center gap-5">
+          <div role="tablist" aria-label={ui("定时任务视图")} className="flex items-center gap-5">
             <button
               type="button"
               role="tab"
@@ -195,7 +195,7 @@ export function ScheduledView({
             />
 
             <PopoverMenu<"claude" | "manual">
-              menuLabel={ui("新建自动化")}
+              menuLabel={ui("新建定时任务")}
               alignRight
               dropDown
               mode="action"
@@ -212,7 +212,7 @@ export function ScheduledView({
                   onClick={toggle}
                   {...ariaProps}
                 >
-                  <span>{ui("新建自动化")}</span>
+                  <span>{ui("新建定时任务")}</span>
                   <Icon name="caret-down" size={12} />
                 </button>
               )}
@@ -227,7 +227,7 @@ export function ScheduledView({
               <div className="flex flex-col items-center justify-center py-10 text-center">
                 <Icon name="clock" size={56} className="text-ink-primary mb-4" />
                 <p className="text-[14px] text-ink-secondary mt-0 mb-3">
-                  {ui("还没有自动化。")}
+                  {ui("还没有定时任务。")}
                 </p>
                 <button
                   type="button"
@@ -245,7 +245,7 @@ export function ScheduledView({
                     className="flex items-center justify-between gap-4 p-4 rounded-xl border border-border-token bg-surface-0"
                   >
                     <div className="flex items-start gap-3 min-w-0">
-                      <span className="w-9 h-9 rounded-lg bg-surface-2 border border-border-token flex items-center justify-center text-ink-secondary shrink-0">
+                      <span className="w-9 h-9 rounded-lg bg-surface-2 flex items-center justify-center text-ink-secondary shrink-0">
                         <Icon name={task.icon} size={17} />
                       </span>
                       <div className="min-w-0">
@@ -314,7 +314,7 @@ export function ScheduledView({
               className="group flex items-start gap-3.5 p-3 -m-3 rounded-xl text-left bg-transparent border border-transparent hover:bg-surface-0 hover:border-border-token transition-colors cursor-pointer"
               onClick={() => adoptTemplate(tpl)}
             >
-              <span className="w-9 h-9 rounded-lg bg-surface-0 border border-border-token flex items-center justify-center text-ink-secondary shrink-0 mt-0.5">
+              <span className="w-9 h-9 rounded-lg bg-surface-2 flex items-center justify-center text-ink-secondary shrink-0 mt-0.5">
                 <Icon name={tpl.icon} size={17} />
               </span>
               <span className="flex flex-col min-w-0">
