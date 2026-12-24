@@ -329,36 +329,36 @@
 /* open-claude-ui c89e1b38: surfaces run from the shell to raised controls. */
 :root {
   --cds-clay: #d97757;
-  --cds-surface-0: #f9f9f7;
+  --cds-surface-0: #f5f4ed;
   --sidebar-selection-mix: 8%;
-  --cds-surface-1: #fcfcfb;
+  --cds-surface-1: #faf9f5;
   --cds-surface-2: #ffffff;
   --cds-surface-3: #ffffff;
   --cds-surface-popover: #ffffff;
-  --cds-text-primary: #0b0b0b;
-  --cds-text-secondary: #52514e;
-  --cds-fill-neutral: #f0efec;
-  --cds-alpha-2: rgb(11 11 11 / 0.1);
-  --cds-alpha-3: rgb(11 11 11 / 0.2);
+  --cds-text-primary: #141413;
+  --cds-text-secondary: #5e5d59;
+  --cds-fill-neutral: #f0eee6;
+  --cds-alpha-2: rgb(31 30 29 / 0.12);
+  --cds-alpha-3: rgb(31 30 29 / 0.22);
   /* White on unmodified Clay falls below 4.5:1 for small labels. */
-  --primary: #b85332;
+  --primary: #c6613f;
   --primary-foreground: #ffffff;
 }
 
 .dark {
-  --cds-surface-0: #0b0b0b;
+  --cds-surface-0: #1f1e1d;
   --sidebar-selection-mix: 10%;
-  --cds-surface-1: #151515;
-  --cds-surface-2: #1a1a19;
-  --cds-surface-3: #20201f;
-  --cds-surface-popover: #2c2c2a;
+  --cds-surface-1: #262624;
+  --cds-surface-2: #30302e;
+  --cds-surface-3: #30302e;
+  --cds-surface-popover: #30302e;
   --cds-text-primary: #f0efec;
-  --cds-text-secondary: #c3c2b7;
+  --cds-text-secondary: #c2c0b6;
   --cds-fill-neutral: var(--cds-surface-3);
   --cds-alpha-2: rgb(255 255 255 / 0.1);
-  --cds-alpha-3: rgb(255 255 255 / 0.2);
+  --cds-alpha-3: rgb(255 255 255 / 0.18);
   --primary: var(--cds-clay);
-  --primary-foreground: #0b0b0b;
+  --primary-foreground: #141413;
   --shadow-floating: 0 8px 24px rgb(0 0 0 / 0.32), 0 2px 6px rgb(0 0 0 / 0.2);
 }
 
@@ -368,49 +368,49 @@
   --cds-control-fill: var(--cds-clay);
   --cds-control-ink: #fff;
   --cds-control-hover: #cc5a36;
-  --cds-control-track: #d4d4d4;
+  --cds-control-track: #d1cfc5;
   --cds-input-fill: #fff;
-  --cds-input-ink: #171717;
-  --cds-input-edge: rgb(212 212 212 / 80%);
-  --cds-search-fill: #f5f5f5;
-  --cds-search-edge: rgb(229 229 229 / 60%);
-  --cds-outline-ink: #404040;
-  --cds-outline-edge: rgb(229 229 229 / 90%);
-  --cds-outline-hover: rgb(245 245 245 / 60%);
+  --cds-input-ink: #141413;
+  --cds-input-edge: rgb(209 207 197 / 80%);
+  --cds-search-fill: #f5f4ed;
+  --cds-search-edge: rgb(232 230 220 / 60%);
+  --cds-outline-ink: #4d4c48;
+  --cds-outline-edge: rgb(232 230 220 / 90%);
+  --cds-outline-hover: rgb(245 244 237 / 60%);
   --cds-danger: #dc2626;
   --cds-danger-hover: #b91c1c;
   --cds-danger-ink: #fff;
   --cds-fill-secondary: rgb(255 255 255 / 10%);
   --cds-fill-secondary-hover: rgb(11 11 11 / 5%);
-  --cds-secondary-ink: #262626;
-  --cds-ghost-ink: #525252;
-  --cds-fill-ghost-hover: rgb(11 11 11 / 5%);
+  --cds-secondary-ink: #262624;
+  --cds-ghost-ink: #5e5d59;
+  --cds-fill-ghost-hover: rgb(31 30 29 / 5%);
   --cds-control-thumb-shadow: 0 2px 4px rgb(0 0 0 / 5%), 0 6px 16px rgb(0 0 0 / 8%);
   --cds-control-field-shadow: 0 1px 2px rgb(0 0 0 / 5%), 0 2px 8px rgb(0 0 0 / 8%);
   --cds-control-focus:
     inset 0 0 0 1px var(--cds-surface-1), 0 0 0 1.5px var(--cds-clay),
     0 0 6px 1px rgb(217 119 87 / 25%);
-  --cds-segmented-track: rgb(0 0 0 / 6%);
+  --cds-segmented-track: rgb(31 30 29 / 6%);
   --cds-segmented-thumb: #fff;
-  --cds-segmented-ink: #171717;
-  --cds-segmented-label: #737373;
-  --cds-segmented-hover: #262626;
+  --cds-segmented-ink: #141413;
+  --cds-segmented-label: #5e5d59;
+  --cds-segmented-hover: #262624;
 }
 
 .dark,
 .nc-d {
-  --cds-control-track: #404040;
-  --cds-input-fill: #111;
-  --cds-input-ink: #f5f5f5;
-  --cds-input-edge: #404040;
-  --cds-search-fill: rgb(38 38 38 / 60%);
-  --cds-search-edge: rgb(64 64 64 / 60%);
-  --cds-outline-ink: #d4d4d4;
-  --cds-outline-edge: rgb(64 64 64 / 80%);
-  --cds-outline-hover: rgb(38 38 38 / 60%);
+  --cds-control-track: #3d3d3a;
+  --cds-input-fill: #30302e;
+  --cds-input-ink: #f0efec;
+  --cds-input-edge: rgb(255 255 255 / 0.14);
+  --cds-search-fill: rgb(48 48 46 / 60%);
+  --cds-search-edge: rgb(61 61 58 / 60%);
+  --cds-outline-ink: #d1cfc5;
+  --cds-outline-edge: rgb(61 61 58 / 80%);
+  --cds-outline-hover: rgb(48 48 46 / 60%);
   --cds-fill-secondary-hover: rgb(255 255 255 / 15%);
-  --cds-secondary-ink: #e5e5e5;
-  --cds-ghost-ink: #d4d4d4;
+  --cds-secondary-ink: #e8e6dc;
+  --cds-ghost-ink: #c2c0b6;
   --cds-fill-ghost-hover: rgb(255 255 255 / 5%);
   --cds-control-thumb-shadow: 0 2px 4px rgb(0 0 0 / 40%), 0 6px 16px rgb(0 0 0 / 40%);
   --cds-control-field-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 2px 8px rgb(0 0 0 / 40%);
@@ -418,9 +418,10 @@
     inset 0 0 0 1px var(--cds-surface-1), 0 0 0 1.5px var(--cds-clay),
     0 0 8px 2px rgb(217 119 87 / 35%);
   --cds-segmented-track: rgb(255 255 255 / 8%);
-  --cds-segmented-thumb: #2c2c2a;
+  --cds-segmented-thumb: #3d3d3a;
   --cds-segmented-ink: #fff;
-  --cds-segmented-hover: #d4d4d4;
+  --cds-segmented-label: #c2c0b6;
+  --cds-segmented-hover: #d1cfc5;
 }
 
 :root[data-plugin-app-theme],
