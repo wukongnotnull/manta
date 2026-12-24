@@ -21,8 +21,7 @@ import {
 import { buildExternalAutomationListEntries } from '../external/external-automation-list-entries'
 import { externalAutomationScopeEntries } from '../external/external-automation-scope-gating'
 import { externalAutomationUncheckedSummary } from '../external/external-automation-unchecked-hosts'
-import { buildAutomationListViewItems, sortAutomationListViewItems } from './automation-list-view'
-import { useIntlLocale } from '@/i18n/use-translate'
+import { buildAutomationListViewItems } from './automation-list-view'
 import { automationListBotHost } from './automation-list-bot-host'
 import { unscopedAutomationListRows } from './automation-list-row-identity'
 import { useAutomationHostCatalog } from '../hosts/use-automation-host-catalog'
@@ -43,7 +42,6 @@ export function useAutomationsPageListState({
     | 'failedAuthorityKeys'
     | 'listSearchQuery'
     | 'listFilter'
-    | 'listSort'
     | 'selectedRowKey'
     | 'selectedExternalKey'
     | 'selectedAutomationRuns'
@@ -54,14 +52,12 @@ export function useAutomationsPageListState({
     | 'setRunHistoryAcquisitionToken'
   >
 }) {
-  const intlLocale = useIntlLocale()
   const { repoMap, worktreeMap, selectedId, setSelectedId } = store
   const {
     automations,
     failedAuthorityKeys,
     listSearchQuery,
     listFilter,
-    listSort,
     selectedRowKey,
     selectedExternalKey,
     selectedAutomationRuns,
@@ -210,19 +206,13 @@ export function useAutomationsPageListState({
     () => externalAutomationUncheckedSummary(scopedExternal.failures, hostCatalog.entries),
     [hostCatalog.entries, scopedExternal.failures]
   )
-  // Pass locale into the sort memo because collation can change without row writes.
-  const sortLocale = intlLocale
   const sortedListItems = useMemo(
     () =>
-      sortAutomationListViewItems(
-        buildAutomationListViewItems({
-          rows: filteredRows,
-          externalEntries: filteredExternalAutomationEntries
-        }),
-        listSort,
-        sortLocale
-      ),
-    [filteredExternalAutomationEntries, filteredRows, listSort, sortLocale]
+      buildAutomationListViewItems({
+        rows: filteredRows,
+        externalEntries: filteredExternalAutomationEntries
+      }),
+    [filteredExternalAutomationEntries, filteredRows]
   )
 
   return {

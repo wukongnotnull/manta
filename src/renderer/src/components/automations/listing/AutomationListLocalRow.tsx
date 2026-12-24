@@ -21,7 +21,6 @@ import {
   ShieldCheck,
   Trash2
 } from 'lucide-react'
-import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { MenuItem, MenuRunItem, MenuSeparator } from './AutomationListRowContextMenuItems'
 import { pendingAutomationSetupReviewFromSummary } from '../authoring/automation-setup-review'
 import type { SetupTrustMismatch } from '../../../../../shared/worktree/create-types'
@@ -36,7 +35,7 @@ import { preloadAutomationsEditorDialog } from '../LazyAutomationsPageEditorDial
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
-import { cn } from '@/lib/class-names'
+import { Switch } from '@/components/ui/switch'
 import type { AutomationRun } from '../../../../../shared/automations/history/automation-run'
 import { getAutomationRunRepoId } from '../../../../../shared/automations/history/automation-run-identity'
 import type { SshConnectionState } from '../../../../../shared/remote-runtime/ssh/ssh-types'
@@ -49,23 +48,13 @@ import {
   getAutomationRowLastRunSnapshot,
   getLocalAutomationLastRunSnapshot
 } from './automation-list-last-run'
-import { AutomationListLastRunCell } from './AutomationListLastRunCell'
-import { formatAutomationDateTime } from '../automation-page-parts'
 import { getAutomationTargetAvailability } from '../hosts/automation-target-availability'
 import { automationProjectName, type AutomationListRow } from './automation-list-row-identity'
 import { formatAutomationUsageSummary } from '../runs/automation-usage-model'
-import { automationsTableGridClass } from './automations-table-layout'
 import { automationRowHostLabel } from './automation-list-host'
-import {
-  LIST_TABLE_ROW_CLASS,
-  LIST_TABLE_ROW_SELECTED_CLASS,
-  LIST_TABLE_STICKY_ROW_CELL_CLASS
-} from '@/lib/list-interaction/list-table-layout'
-import {
-  isPortaledRowMenuClick,
-  isRowActivationKey
-} from '@/lib/list-interaction/list-row-interaction'
-import { AutomationListNextRunCell } from './AutomationListNextRunCell'
+import { AutomationCardShell, AUTOMATION_CARD_ICON_SIZE } from './AutomationCardShell'
+import { AutomationStatusPill } from './AutomationStatusPill'
+import { automationCardPill } from './automation-card-pill'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { wslMovedProjectForAutomation } from '@/store/repos/wsl-moved-projects'
@@ -91,6 +80,7 @@ export type AutomationListLocalRowProps = {
   /** The list spans more than one host. */
   showHost?: boolean
   onSelect: (rowKey: string) => void
+  onSelectRunsTab?: (rowKey: string) => void
   onRunNow: (row: AutomationListRow) => void
   onEdit: (row: AutomationListRow) => void
   onToggle: (row: AutomationListRow) => void
@@ -120,6 +110,7 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
   needsMigration,
   showHost = false,
   onSelect,
+  onSelectRunsTab,
   onRunNow,
   onEdit,
   onToggle,
@@ -160,9 +151,6 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
       t('auto.components.automations.AutomationsPage.13118faadf', 'Unknown project'))
   const scheduleLabel = automationCadenceLabel(automation, t, intlLocale)
   const nextRun = automationNextRunDisplay(automation, relativeNow, t, intlLocale)
-  const nextRunTitle = nextRun.scheduledAt
-    ? formatAutomationDateTime(nextRun.scheduledAt, t, intlLocale)
-    : undefined
   const movedToDistro = useAppStoreKey(
     'wslMovedProjects',
     (wslMovedProjects) => wslMovedProjectForAutomation(wslMovedProjects, automation)?.distro ?? null
@@ -184,6 +172,29 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
 
   const copyUrl = automationWebhookUrlCopy(automation, bots)
   const copyUrlLabel = t('bots.webhooks.copyUrl', 'Copy URL')
+
+  // The card's one-line description: cadence, where it runs, then what happens next.
+  const descriptionParts = [scheduleLabel, projectLabel]
+  if (showHost) {
+    descriptionParts.push(hostLabel)
+  }
+  if (automation.enabled && !movedToDistro && !needsMigration?.(row)) {
+    descriptionParts.push(nextRun.label)
+  }
+  const descriptionLabel = descriptionParts.filter(Boolean).join(' · ')
+
+  const pill = automationCardPill(
+    {
+      enabled: automation.enabled,
+      needsMigration: Boolean(needsMigration?.(row)),
+      movedToDistro,
+      setupReview,
+      snapshot: lastRunSnapshot,
+      relativeNow,
+      intlLocale
+    },
+    t
+  )
 
   const dropdownRunItem = (
     <DropdownMenuItem
@@ -255,93 +266,69 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
   )
 
   return (
-    <ContextMenu>
-      <ContextMenuTrigger asChild>
-        <div
-          role="button"
-          tabIndex={0}
-          data-automation-row-id={row.key}
-          data-current={isSelected ? 'true' : undefined}
-          aria-label={`${automation.name}, ${scheduleLabel}`}
-          onClick={(event) => {
-            // React bubbles portaled menu clicks through this row; ignore them to avoid opening detail.
-            if (isPortaledRowMenuClick(event)) {
-              return
-            }
-            onSelect(row.key)
-          }}
-          onKeyDown={(event) => {
-            if (!isRowActivationKey(event)) {
-              return
-            }
-            event.preventDefault()
-            onSelect(row.key)
-          }}
-          className={cn(
-            automationsTableGridClass(showHost),
-            LIST_TABLE_ROW_CLASS,
-            isSelected && LIST_TABLE_ROW_SELECTED_CLASS
-          )}
-        >
-          <span className={cn(LIST_TABLE_STICKY_ROW_CELL_CLASS, 'gap-2.5')}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <span className="flex shrink-0 items-center" aria-label={agentTooltipLabel}>
-                  {onChatAgent ? (
-                    <MessageSquare className="size-4 text-muted-foreground" aria-hidden />
-                  ) : (
-                    <AgentIcon agent={automation.agentId} size={16} />
-                  )}
-                </span>
-              </TooltipTrigger>
-              <TooltipContent side="top" sideOffset={4}>
-                {agentTooltipLabel}
-              </TooltipContent>
-            </Tooltip>
-            <span className="flex min-w-0 flex-col">
-              <span className="min-w-0 truncate font-medium">{automation.name}</span>
-              <AutomationWontFireMark automation={automation} bots={bots} />
-              <span
-                className="min-w-0 truncate text-xs text-muted-foreground"
-                title={scheduleLabel}
-              >
-                {scheduleLabel}
-              </span>
+    <AutomationCardShell
+      dataRowId={row.key}
+      selected={isSelected}
+      dimmed={!automation.enabled}
+      ariaLabel={`${automation.name}, ${scheduleLabel}`}
+      icon={
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span className="flex items-center" aria-label={agentTooltipLabel}>
+              {onChatAgent ? (
+                <MessageSquare className="size-[18px]" aria-hidden />
+              ) : (
+                <AgentIcon agent={automation.agentId} size={AUTOMATION_CARD_ICON_SIZE} />
+              )}
             </span>
-          </span>
-          <span className="min-w-0 truncate text-muted-foreground" title={projectLabel}>
-            {projectLabel}
-          </span>
-          {showHost ? (
-            <span className="min-w-0 truncate text-muted-foreground" title={hostLabel}>
-              {hostLabel}
-            </span>
+          </TooltipTrigger>
+          <TooltipContent side="top" sideOffset={4}>
+            {agentTooltipLabel}
+          </TooltipContent>
+        </Tooltip>
+      }
+      title={automation.name}
+      titleSuffix={<AutomationWontFireMark automation={automation} bots={bots} />}
+      description={descriptionLabel}
+      descriptionTitle={descriptionLabel}
+      contextMenu={actionItems}
+      onSelect={() => onSelect(row.key)}
+      trailing={
+        <>
+          {pill ? (
+            <AutomationStatusPill
+              tone={pill.tone}
+              title={pill.title}
+              onClick={pill.failed && onSelectRunsTab ? () => onSelectRunsTab(row.key) : undefined}
+            >
+              {pill.label}
+            </AutomationStatusPill>
           ) : null}
-          <AutomationListNextRunCell
-            enabled={automation.enabled}
-            nextRunLabel={nextRun.label}
-            nextRunTitle={nextRunTitle}
-            movedToDistro={movedToDistro}
-            needsMigration={needsMigration?.(row)}
-            setupSkipped={Boolean(setupReview)}
+          <Switch
+            checked={automation.enabled}
+            disabled={!allows(row, 'toggle')}
+            onCheckedChange={() => onToggle(row)}
+            aria-label={
+              automation.enabled
+                ? t('auto.components.automations.AutomationsPage.b457436d6a', 'Pause')
+                : t('auto.components.automations.AutomationsPage.376631ef2b', 'Resume')
+            }
           />
-          <AutomationListLastRunCell snapshot={lastRunSnapshot} now={relativeNow} />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 type="button"
                 variant="ghost-muted"
                 size="icon-toolbar"
-                className="justify-self-end"
+                className="-mr-1.5 size-[22px]"
                 aria-label={t(
                   'auto.components.automations.AutomationListLocalRows.c92c9463c6',
                   'Automation actions'
                 )}
                 onPointerEnter={preloadAutomationsEditorDialog}
                 onFocus={preloadAutomationsEditorDialog}
-                onClick={(event) => event.stopPropagation()}
               >
-                <MoreHorizontal className="size-4" />
+                <MoreHorizontal className="size-3.5" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
@@ -387,9 +374,8 @@ export const AutomationListLocalRow = React.memo(function AutomationListLocalRow
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-        </div>
-      </ContextMenuTrigger>
-      <ContextMenuContent className="w-48">{actionItems}</ContextMenuContent>
-    </ContextMenu>
+        </>
+      }
+    />
   )
 })

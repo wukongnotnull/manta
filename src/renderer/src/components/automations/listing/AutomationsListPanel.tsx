@@ -1,8 +1,7 @@
 import type { SetupTrustMismatch } from '../../../../../shared/worktree/create-types'
 import type { RuntimeEnvironmentSshBucket } from '../../../store/slices/ssh/runtime-environment-ssh'
 import React, { useRef } from 'react'
-import { RailPageBody, RAIL_PAGE_GUTTER_X, RailPageScroll } from '@/components/rail-page/RailPage'
-import { RailPageToolbar } from '@/components/rail-page/RailPageToolbar'
+import { RailPageBody, RailPageScroll } from '@/components/rail-page/RailPage'
 import type { AutomationRun } from '../../../../../shared/automations/history/automation-run'
 import type {
   ExternalAutomationAction,
@@ -28,8 +27,6 @@ import { AutomationListFilterPills } from './AutomationListFilterMenu'
 import {
   isAutomationListFilterActive,
   type AutomationListFilter,
-  type AutomationListSort,
-  type AutomationListSortField,
   type AutomationListViewItem
 } from './automation-list-view'
 import {
@@ -57,15 +54,11 @@ import type { AutomationHostCatalogEntry } from '../hosts/automation-host-catalo
 import { useAutomationListFocusRecovery } from './use-automation-list-focus-recovery'
 import { useTranslate } from '@/i18n/use-translate'
 import { AutomationTemplateEmptyState } from '../authoring/AutomationTemplateEmptyState'
-import { AutomationListTableHeader } from './AutomationListTableHeader'
 import { AutomationListToolbar } from './AutomationListToolbar'
-import { AutomationListGroupSection } from './AutomationListGroupSection'
 import { useAutomationListGroups } from './use-automation-list-groups'
-import { LIST_TABLE_SCROLL_EDGE_SENTINEL_CLASS } from '@/lib/list-interaction/list-table-layout'
-import { useScrolledUnder } from '@/lib/list-interaction/use-scrolled-under'
-import { AUTOMATIONS_FLUSH_TABS_CLASS } from '../use-automations-list-chrome'
+import { AUTOMATIONS_MEASURE_CLASS } from '../AutomationsPageFrame'
 
-const EMPTY_AUTOMATION_RUNS: ReadonlyMap<string, AutomationRun> = new Map()
+/** The prototype's measure: one centered column the title, controls and cards all share. */
 export type AutomationsListPanelProps = {
   tabs: React.ReactNode
   notice: React.ReactNode
@@ -85,10 +78,8 @@ export type AutomationsListPanelProps = {
     action: AutomationHostRecoveryAction,
     entry?: AutomationHostCatalogEntry | null
   ) => void
-  /** Both collections as one list in render order; the sort spans local and external rows. */
+  /** Both collections as one list in render order. */
   sortedListItems: readonly AutomationListViewItem[]
-  listSort: AutomationListSort | null
-  onListSortChange: (field: AutomationListSortField) => void
   selectedRowKey: string | null
   selectedExternalKey: string | null
   relativeNow: number
@@ -141,8 +132,6 @@ export function AutomationsListPanel(props: AutomationsListPanelProps): React.JS
     onSelectHost,
     onRecoverHost,
     sortedListItems,
-    listSort,
-    onListSortChange,
     selectedRowKey,
     selectedExternalKey,
     relativeNow,
@@ -159,11 +148,10 @@ export function AutomationsListPanel(props: AutomationsListPanelProps): React.JS
     onOpenDetail
   } = props
   const listRef = useRef<HTMLDivElement>(null)
-  // Use the Filters toolbar as focus fallback now that it owns host controls.
+  // Use the controls row as focus fallback now that it owns host controls.
   const toolbarRef = useRef<HTMLDivElement>(null)
   const pendingKeyboardScrollRef = useRef(false)
-  const [sentinel, scrolledUnder] = useScrolledUnder()
-  const { groups, showHost, orderedItems } = useAutomationListGroups({
+  const { showHost, orderedItems } = useAutomationListGroups({
     sortedListItems,
     needsMigration,
     repoForRow,
@@ -268,6 +256,15 @@ export function AutomationsListPanel(props: AutomationsListPanelProps): React.JS
     },
     [onOpenDetail, selectAutomationRow, selectExternalKey]
   )
+  const selectLocalRowRunsTab = React.useCallback(
+    (rowKey: string) => {
+      selectExternalKey(null)
+      selectAutomationRow(rowKey)
+      setActivePaneTab('runs')
+      onOpenDetail()
+    },
+    [onOpenDetail, selectAutomationRow, selectExternalKey, setActivePaneTab]
+  )
   const selectExternalRow = React.useCallback(
     (entryKey: string) => {
       selectAutomationRow(null)
@@ -295,6 +292,7 @@ export function AutomationsListPanel(props: AutomationsListPanelProps): React.JS
     needsMigration,
     showHost,
     onSelect: selectLocalRow,
+    onSelectRunsTab: selectLocalRowRunsTab,
     onRunNow: props.runNow,
     onEdit: props.openEditDialog,
     onToggle: props.toggleAutomation,
@@ -303,104 +301,99 @@ export function AutomationsListPanel(props: AutomationsListPanelProps): React.JS
   }
 
   return (
-    <>
-      <RailPageToolbar
-        start={tabs}
-        className={AUTOMATIONS_FLUSH_TABS_CLASS}
-        endRef={toolbarRef}
-        end={
-          <AutomationListToolbar
-            listSearchQuery={listSearchQuery}
-            isListSearchQueryTooLarge={isListSearchQueryTooLarge}
-            onListSearchQueryChange={onListSearchQueryChange}
-            onSearchArrowNavigate={handleSearchArrowNavigate}
-            onSearchEnter={handleSearchEnter}
-            listFilter={listFilter}
-            onListFilterChange={onListFilterChange}
-            hostEntries={hostFilterMenu.hosts}
-          />
-        }
-      />
-      <div className={RAIL_PAGE_GUTTER_X}>
-        {notice}
-        {listFilterActive || legacyScopeStableKey !== null ? (
-          <div className="flex flex-wrap items-center gap-1.5 py-2">
-            <AutomationListFilterPills
-              filter={listFilter}
-              onChange={onListFilterChange}
-              hostLabel={hostFilterMenu.selectedLabel}
-              onClearHost={() => {
-                onListFilterChange({ ...listFilter, hostStableKeys: [] })
-                onSelectHost({ kind: 'all' })
-              }}
+    <RailPageBody>
+      <RailPageScroll
+        ref={listRef}
+        data-contextual-tour-target="automations-list"
+        className="scrollbar-sleek min-h-0 flex-1 overflow-auto"
+      >
+        <div className={AUTOMATIONS_MEASURE_CLASS}>
+          <header className="pt-5">
+            <h1 className="text-title font-semibold tracking-tight">
+              {t('auto.components.automations.AutomationsPage.77c2778945', 'Automations')}
+            </h1>
+            <p className="mt-1 text-footnote text-muted-foreground">
+              {t(
+                'auto.components.automations.AutomationsPage.introDescription',
+                'Trigger agents on a schedule or when events arrive. Runs execute in background workspaces.'
+              )}
+            </p>
+          </header>
+          <div className="mt-3 flex h-9 items-stretch">{tabs}</div>
+          <div ref={toolbarRef} className="flex items-center gap-2 pt-2.5">
+            <AutomationListToolbar
+              listSearchQuery={listSearchQuery}
+              isListSearchQueryTooLarge={isListSearchQueryTooLarge}
+              onListSearchQueryChange={onListSearchQueryChange}
+              onSearchArrowNavigate={handleSearchArrowNavigate}
+              onSearchEnter={handleSearchEnter}
+              listFilter={listFilter}
+              onListFilterChange={onListFilterChange}
+              hostEntries={hostFilterMenu.hosts}
             />
           </div>
-        ) : null}
-        <AutomationHostFilterNotice
-          resolution={hostCatalog.resolution}
-          onRecover={(action) => onRecoverHost(action)}
-          className="mb-2"
-        />
-        <AutomationHostLoadSummary {...hostCatalog.loadCounts} />
-        {uncheckedHostsLine(toolbarRef)}
-      </div>
-      <RailPageBody>
-        <RailPageScroll
-          ref={listRef}
-          data-contextual-tour-target="automations-list"
-          className="scrollbar-sleek min-h-0 flex-1 overflow-auto"
-        >
-          <div ref={sentinel} aria-hidden className={LIST_TABLE_SCROLL_EDGE_SENTINEL_CLASS} />
-          {hasFilteredListItems ? (
-            <div className="min-w-full w-fit">
-              <AutomationListTableHeader
-                sort={listSort}
-                onSort={onListSortChange}
-                showHost={showHost}
-                scrolledUnder={scrolledUnder}
+          {listFilterActive || legacyScopeStableKey !== null ? (
+            <div className="flex flex-wrap items-center gap-1.5 pt-2">
+              <AutomationListFilterPills
+                filter={listFilter}
+                onChange={onListFilterChange}
+                hostLabel={hostFilterMenu.selectedLabel}
+                onClearHost={() => {
+                  onListFilterChange({ ...listFilter, hostStableKeys: [] })
+                  onSelectHost({ kind: 'all' })
+                }}
               />
-              {groups.map((group, groupIndex) => (
-                <AutomationListGroupSection
-                  key={group.id}
-                  group={group}
-                  isFirst={groupIndex === 0}
-                  renderItem={(item) =>
-                    item.kind === 'local' ? (
-                      <AutomationListLocalRow
-                        key={item.id}
-                        {...rowProps}
-                        row={item.row}
-                        isSelected={selectedExternalKey === null && selectedRowKey === item.row.key}
-                      />
-                    ) : (
-                      <AutomationListExternalRow
-                        key={item.id}
-                        entry={item.entry}
-                        showHost={showHost}
-                        isSelected={selectedExternalKey === item.entry.key}
-                        relativeNow={relativeNow}
-                        sshConnectionStates={sshConnectionStates}
-                        externalActionKey={externalActionKey}
-                        onSelect={selectExternalRow}
-                        onRequestAction={props.requestExternalAction}
-                      />
-                    )
-                  }
-                />
-              ))}
+            </div>
+          ) : null}
+          {notice}
+          <AutomationHostFilterNotice
+            resolution={hostCatalog.resolution}
+            onRecover={(action) => onRecoverHost(action)}
+            className="mt-2"
+          />
+          <AutomationHostLoadSummary {...hostCatalog.loadCounts} />
+          {uncheckedHostsLine(toolbarRef)}
+          {hasFilteredListItems ? (
+            <div className="flex flex-col gap-2.5 pb-10 pt-2.5">
+              {orderedItems.map((item) =>
+                item.kind === 'local' ? (
+                  <AutomationListLocalRow
+                    key={item.id}
+                    {...rowProps}
+                    row={item.row}
+                    isSelected={selectedExternalKey === null && selectedRowKey === item.row.key}
+                  />
+                ) : (
+                  <AutomationListExternalRow
+                    key={item.id}
+                    entry={item.entry}
+                    showHost={showHost}
+                    isSelected={selectedExternalKey === item.entry.key}
+                    relativeNow={relativeNow}
+                    sshConnectionStates={sshConnectionStates}
+                    externalActionKey={externalActionKey}
+                    onSelect={selectExternalRow}
+                    onRequestAction={props.requestExternalAction}
+                  />
+                )
+              )}
             </div>
           ) : (
-            <AutomationListEmptyView
-              {...emptyStateInput}
-              onRecover={(action) => onRecoverHost(action)}
-            />
+            <div className="pb-10">
+              <AutomationListEmptyView
+                {...emptyStateInput}
+                onRecover={(action) => onRecoverHost(action)}
+              />
+            </div>
           )}
 
           {offersAutomationTemplates(emptyState, hasListItems) ? (
             <AutomationTemplateEmptyState onOpenCreate={openCreateDialog} />
           ) : null}
-        </RailPageScroll>
-      </RailPageBody>
-    </>
+        </div>
+      </RailPageScroll>
+    </RailPageBody>
   )
 }
+
+const EMPTY_AUTOMATION_RUNS: ReadonlyMap<string, AutomationRun> = new Map()

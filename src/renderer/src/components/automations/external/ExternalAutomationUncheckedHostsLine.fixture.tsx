@@ -1,16 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { Button } from '@/components/ui/button'
-import {
-  RailPage,
-  RailPageBody,
-  RAIL_PAGE_GUTTER_X,
-  RailPageScroll
-} from '@/components/rail-page/RailPage'
+import { RailPage, RailPageBody, RailPageScroll } from '@/components/rail-page/RailPage'
 import { RailPageNav, RailPageToolbar } from '@/components/rail-page/RailPageToolbar'
 import { makeAutomation, makeAutomationListRow } from '../automations-page-fixtures'
 import { AutomationListLocalRow } from '../listing/AutomationListLocalRow'
-import { AutomationListTableHeader } from '../listing/AutomationListTableHeader'
 import type {
   ExternalAutomationUncheckedHost,
   ExternalAutomationUncheckedSummary
@@ -146,22 +140,19 @@ function Page({
             </Button>
           }
         />
-        <div className={RAIL_PAGE_GUTTER_X}>
-          <ExternalAutomationUncheckedHostsLine
-            summary={summary}
-            focusFallbackRef={toolbarRef}
-            onRetry={() => {
-              logRetry()
-              if (dynamic) {
-                setSummary(null)
-              }
-            }}
-          />
-        </div>
         <RailPageBody>
           <RailPageScroll className="scrollbar-sleek min-h-0 flex-1 overflow-auto">
-            <div className="w-fit min-w-full">
-              <AutomationListTableHeader showHost />
+            <div className="mx-auto w-full max-w-[760px] px-4 pb-4 pt-2">
+              <ExternalAutomationUncheckedHostsLine
+                summary={summary}
+                focusFallbackRef={toolbarRef}
+                onRetry={() => {
+                  logRetry()
+                  if (dynamic) {
+                    setSummary(null)
+                  }
+                }}
+              />
               {withRows ? <Rows /> : null}
             </div>
           </RailPageScroll>

@@ -14,7 +14,7 @@ export function AutomationTemplateEmptyState({
 }: AutomationTemplateEmptyStateProps): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="mx-auto grid max-w-2xl gap-2 p-4">
+    <div className="grid gap-2 pt-2">
       <div className="px-1 pb-1 text-sm font-medium">
         {t('auto.components.automations.AutomationsPage.d207ab4c25', 'Start from a template')}
       </div>
@@ -25,7 +25,7 @@ export function AutomationTemplateEmptyState({
           onPointerEnter={preloadAutomationsEditorDialog}
           onFocus={preloadAutomationsEditorDialog}
           onClick={() => onOpenCreate(template)}
-          className="rounded-md border border-border/70 bg-background px-3 py-2 text-left shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="rounded-[10px] border border-border bg-card px-3.5 py-3 text-left transition-colors hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           <div className="text-[11px] font-medium uppercase text-muted-foreground">
             {template.category}

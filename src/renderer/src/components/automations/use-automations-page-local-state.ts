@@ -13,11 +13,7 @@ import type { AutomationActionNotice } from './hosts/automation-row-action-dispa
 import type { AutomationHostCatalogEntry } from './hosts/automation-host-catalog-types'
 import type { AutomationCreateDestination } from './authoring/automation-create-destination'
 import type { AutomationListRow } from './listing/automation-list-row-identity'
-import {
-  botListFilter,
-  type AutomationListFilter,
-  type AutomationListSort
-} from './listing/automation-list-view'
+import { botListFilter, type AutomationListFilter } from './listing/automation-list-view'
 import type {
   AutomationPaneTab,
   AutomationRunNotFound,
@@ -69,7 +65,6 @@ export function useAutomationsPageLocalState(store: AutomationsPageStoreState) {
   const [listFilter, setListFilter] = useState<AutomationListFilter>(() =>
     botListFilter(useAppStore.getState().automationsPageBotFilterRequest)
   )
-  const [listSort, setListSort] = useState<AutomationListSort | null>(null)
   const [createOpen, setCreateOpen] = useState(false)
   const [editingAutomationId, setEditingAutomationId] = useState<string | null>(null)
   const [editingRowKey, setEditingRowKey] = useState<string | null>(null)
@@ -196,8 +191,6 @@ export function useAutomationsPageLocalState(store: AutomationsPageStoreState) {
     setListSearchQuery,
     listFilter,
     setListFilter,
-    listSort,
-    setListSort,
     createOpen,
     setCreateOpen,
     editingAutomationId,

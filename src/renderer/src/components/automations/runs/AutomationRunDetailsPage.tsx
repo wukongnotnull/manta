@@ -372,7 +372,7 @@ export function AutomationRunDetailsPage({
           />
         ) : null}
 
-        <section className="min-w-0 rounded-lg border border-border/60">
+        <section className="min-w-0 rounded-[10px] border border-border bg-card">
           <h3
             className={cn(
               'border-b border-border/60 px-4 py-2.5 text-muted-foreground',

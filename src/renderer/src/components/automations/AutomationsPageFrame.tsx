@@ -1,16 +1,12 @@
 import React, { createContext, useContext, useRef } from 'react'
 import { PageBackButton } from '../ui/page-back-button'
 import { cn } from '@/lib/class-names'
-import { RAIL_PAGE_GUTTER_X, RailPageBody } from '@/components/rail-page/RailPage'
+import { RailPageBody } from '@/components/rail-page/RailPage'
 import { useIsNarrowerThan } from '@/components/rail-page/use-is-narrower-than'
 import { RailPageBand } from '@/components/rail-page/RailPageHeader'
 
-/**
- * One column for every Automations page: the header and the body share width and gutter.
- * Full width with no cap, so tables use wide and ultra-wide windows; the list's Name
- * column absorbs the extra space while the data columns keep their bounded widths.
- */
-const AUTOMATIONS_PAGE_CONTAINER_CLASS = `w-full ${RAIL_PAGE_GUTTER_X}`
+// One centered measure for every Automations page, the prototype's single-column language.
+export const AUTOMATIONS_MEASURE_CLASS = 'mx-auto w-full max-w-[760px] px-4'
 
 /** Page-wide notices (an owner conflict) that every sub-page shows above its content. */
 export const AutomationsPageNoticeContext = createContext<React.ReactNode>(null)
@@ -52,14 +48,14 @@ export function AutomationsPageFrame({
       </RailPageBand>
       {bodyScroll === 'page' ? (
         <div className="scrollbar-sleek min-h-0 flex-1 overflow-auto">
-          <div className={cn(AUTOMATIONS_PAGE_CONTAINER_CLASS, 'pb-10')}>
+          <div className={cn(AUTOMATIONS_MEASURE_CLASS, 'pb-10')}>
             {pageNotice}
             {notice}
             {children}
           </div>
         </div>
       ) : (
-        <RailPageBody className={cn(AUTOMATIONS_PAGE_CONTAINER_CLASS, 'pb-4')}>
+        <RailPageBody className={cn(AUTOMATIONS_MEASURE_CLASS, 'pb-4')}>
           {pageNotice}
           {notice}
           {children}

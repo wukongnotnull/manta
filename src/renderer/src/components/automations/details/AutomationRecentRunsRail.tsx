@@ -43,7 +43,7 @@ export function AutomationRecentRunsRail({
   return (
     <section
       aria-labelledby="automation-recent-runs-title"
-      className={cn('min-w-0 rounded-lg border border-border/60', className)}
+      className={cn('min-w-0 rounded-[10px] border border-border bg-card', className)}
     >
       <h3
         id="automation-recent-runs-title"

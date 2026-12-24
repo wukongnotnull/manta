@@ -1,18 +1,14 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { cn } from '@/lib/class-names'
-import { LIST_TABLE_SPAN_TRACKS_CLASS } from '@/lib/list-interaction/list-table-layout'
 import type { AutomationRun } from '../../../../../shared/automations/history/automation-run'
 import type { Worktree } from '../../../../../shared/worktree/types'
 import { getAutomationUsageStatusLabel } from './automation-usage-model'
-import {
-  AUTOMATION_RUN_TABLE_GRID_CLASS,
-  AutomationRunIdentityCell,
-  AutomationRunResultCell,
-  AutomationRunSpendCell,
-  AutomationRunTableHeaderCells,
-  AutomationRunWorkspaceCell
-} from './AutomationRunTableCells'
+import { AutomationRunStatusLabel } from './AutomationRunStatusDot'
+import { formatAutomationCost } from './automation-usage-model'
+import { formatAutomationRunLabel } from './automation-run-identity-label'
+import { formatAutomationDateTime } from '../automation-page-parts'
+import { getAutomationRunListedAt } from '../../../../../shared/automations/history/automation-run'
 import { automationRunOccurrenceLabel, isAutomationRunFolded } from './automation-run-occurrences'
 import { getAutomationRunWorkspaceDisplay } from './automation-run-workspace-display'
 import { useRevealAutomationRun } from './use-reveal-automation-run'
@@ -26,17 +22,12 @@ import {
 } from './automation-run-history-keyboard-navigation'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 
-// Base height covers date/workspace/padding; only folded occurrence text adds a line.
-const RUN_ROW_HEIGHT_PX = 57
+// Card height plus its gap; only folded occurrence text adds a line.
+const RUN_ROW_HEIGHT_PX = 76
 const RUN_ROW_OCCURRENCE_LINE_PX = 20
 const RUN_ROW_OVERSCAN = 10
 // Seed viewport geometry because first paint and happy-dom report zero height, which would mount no rows.
 const RUNS_VIEWPORT_INITIAL_RECT = { width: 1024, height: 600 }
-
-const RUN_ROW_GRID_CLASS = AUTOMATION_RUN_TABLE_GRID_CLASS
-// Share scroller width with rows, including scrollbar gutter; opaque sticky headers hide scrolled content.
-const RUN_ROW_HEADER_SURFACE_CLASS =
-  '[background:color-mix(in_srgb,var(--muted)_20%,var(--background))]'
 
 type AutomationRunHistoryProps = {
   runs: AutomationRun[]
@@ -73,7 +64,6 @@ export function AutomationRunHistory({
   const intlLocale = useIntlLocale()
   const containerRef = React.useRef<HTMLDivElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
-  const headerRef = useRef<HTMLDivElement>(null)
   const rowsRef = useRef<HTMLDivElement>(null)
   // Offset virtual coordinates/scrollToIndex by the sticky header height.
   const [scrollMargin, setScrollMargin] = useState(0)
@@ -151,13 +141,6 @@ export function AutomationRunHistory({
       setScrollMargin((current) => (current === next ? current : next))
     }
     measure()
-    if (typeof ResizeObserver === 'undefined' || !headerRef.current) {
-      return
-    }
-    // Only header resizing shifts the offset; observing rows would fire on every mount without a geometry change.
-    const observer = new ResizeObserver(measure)
-    observer.observe(headerRef.current)
-    return () => observer.disconnect()
   }, [])
 
   const findRunRow = React.useCallback(
@@ -236,22 +219,9 @@ export function AutomationRunHistory({
   })
 
   return (
-    <div
-      ref={containerRef}
-      className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-md border border-border/50 bg-muted/20 shadow-sm"
-    >
+    <div ref={containerRef} className="flex min-h-0 flex-1 flex-col overflow-hidden">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-        <div ref={scrollRef} className="scrollbar-sleek min-h-0 flex-1 overflow-auto">
-          <div
-            ref={headerRef}
-            className={cn(
-              RUN_ROW_GRID_CLASS,
-              RUN_ROW_HEADER_SURFACE_CLASS,
-              'sticky top-0 z-10 border-b border-border/50 px-3 py-1.5 text-[11px] font-medium uppercase text-muted-foreground'
-            )}
-          >
-            <AutomationRunTableHeaderCells />
-          </div>
+        <div ref={scrollRef} className="scrollbar-sleek min-h-0 flex-1 overflow-auto pt-2.5">
           <div
             ref={rowsRef}
             className="relative w-full"
@@ -277,10 +247,7 @@ export function AutomationRunHistory({
                   key={virtualRow.key}
                   data-index={virtualRow.index}
                   ref={virtualizer.measureElement}
-                  className={cn(
-                    'absolute left-0 top-0 border-b border-border/50',
-                    LIST_TABLE_SPAN_TRACKS_CLASS
-                  )}
+                  className="absolute left-0 top-0 w-full pb-2.5"
                   style={{ transform: `translateY(${virtualRow.start - scrollMargin}px)` }}
                 >
                   <button
@@ -289,36 +256,44 @@ export function AutomationRunHistory({
                     data-current={selectedRun?.id === run.id}
                     aria-current={selectedRun?.id === run.id || undefined}
                     className={cn(
-                      RUN_ROW_GRID_CLASS,
-                      'items-center px-3 py-2 text-left text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
-                      selectedRun?.id === run.id && 'bg-accent text-accent-foreground'
+                      'flex w-full min-w-0 items-center gap-3 rounded-[10px] border border-border bg-card px-3.5 py-3 text-left transition-colors hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                      selectedRun?.id === run.id && 'border-foreground/30'
                     )}
                     onClick={() => {
                       setSelectedRunState({ automationId, runId: run.id })
                       onOpenRun(run)
                     }}
                   >
-                    <AutomationRunIdentityCell
-                      run={run}
-                      extra={
-                        // The row's own date is the first occurrence; only this line says it recurred.
-                        occurrenceLabel ? (
-                          <div
-                            data-testid="automation-run-occurrences"
-                            className="mt-1 truncate text-xs text-foreground"
-                          >
-                            {occurrenceLabel}
-                          </div>
-                        ) : null
-                      }
-                    />
-                    <AutomationRunResultCell status={run.status} />
-                    <AutomationRunWorkspaceCell display={workspaceLabel} />
-                    <AutomationRunSpendCell
-                      estimatedCostUsd={run.usage?.estimatedCostUsd}
-                      usageKnown={run.usage?.status === 'known'}
-                      title={usageLabel}
-                    />
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span className="truncate text-[13.5px] font-medium">
+                        {formatAutomationRunLabel(run, t, intlLocale)}
+                      </span>
+                      <span className="truncate text-xs text-muted-foreground">
+                        {[
+                          formatAutomationDateTime(getAutomationRunListedAt(run), t, intlLocale),
+                          workspaceLabel.muted ? null : workspaceLabel.rowLabel
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </span>
+                      {occurrenceLabel ? (
+                        <span
+                          data-testid="automation-run-occurrences"
+                          className="truncate text-xs text-foreground"
+                        >
+                          {occurrenceLabel}
+                        </span>
+                      ) : null}
+                    </span>
+                    {run.usage?.estimatedCostUsd != null ? (
+                      <span
+                        className="shrink-0 text-xs tabular-nums text-muted-foreground"
+                        title={usageLabel}
+                      >
+                        {formatAutomationCost(run.usage.estimatedCostUsd, t)}
+                      </span>
+                    ) : null}
+                    <AutomationRunStatusLabel status={run.status} className="shrink-0" />
                   </button>
                 </div>
               )

@@ -12,9 +12,9 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-import { RailPageBody, RailPageNotice, RAIL_PAGE_GUTTER_X } from '@/components/rail-page/RailPage'
+import { RailPageBody, RailPageNotice } from '@/components/rail-page/RailPage'
 import { RailPageSearch } from '@/components/rail-page/RailPageSearch'
-import { RailPageFilterButton, RailPageToolbar } from '@/components/rail-page/RailPageToolbar'
+import { RailPageFilterButton } from '@/components/rail-page/RailPageToolbar'
 import { cn } from '@/lib/class-names'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
@@ -31,7 +31,7 @@ import {
   type AutomationRunsStatusFilter
 } from './automation-runs-dashboard-model'
 import { AutomationRunsTable } from './AutomationRunsTable'
-import { AUTOMATIONS_FLUSH_BAND_CLASS } from '../use-automations-list-chrome'
+import { AUTOMATIONS_MEASURE_CLASS } from '../AutomationsPageFrame'
 
 const STATUS_LABELS: Record<AutomationRunsStatusFilter, { key: string; fallback: string }> = {
   all: { key: 'allStatuses', fallback: 'All statuses' },
@@ -43,7 +43,7 @@ const STATUS_LABELS: Record<AutomationRunsStatusFilter, { key: string; fallback:
 
 function SummaryCard({ label, value }: { label: string; value: number }): React.JSX.Element {
   return (
-    <div className="rounded-lg border border-border/60 bg-card px-3 py-2.5 text-card-foreground">
+    <div className="rounded-[10px] border border-border bg-card px-3.5 py-3 text-card-foreground">
       <div className="text-xs text-muted-foreground">{label}</div>
       <div className="mt-1 text-lg font-medium tabular-nums">{value}</div>
     </div>
@@ -122,11 +122,22 @@ export function AutomationRunsDashboard({
 
   return (
     <>
-      <RailPageToolbar
-        start={tabs}
-        className={AUTOMATIONS_FLUSH_BAND_CLASS}
-        end={
-          <>
+      <RailPageNotice>{notice}</RailPageNotice>
+      <RailPageBody>
+        <div className={cn(AUTOMATIONS_MEASURE_CLASS, 'flex min-h-0 flex-1 flex-col')}>
+          <header className="shrink-0 pt-5">
+            <h1 className="text-title font-semibold tracking-tight">
+              {t('auto.components.automations.AutomationsPage.77c2778945', 'Automations')}
+            </h1>
+            <p className="mt-1 text-footnote text-muted-foreground">
+              {t(
+                'auto.components.automations.AutomationsPage.introDescription',
+                'Trigger agents on a schedule or when events arrive. Runs execute in background workspaces.'
+              )}
+            </p>
+          </header>
+          <div className="mt-3 flex h-9 shrink-0 items-stretch">{tabs}</div>
+          <div className="flex shrink-0 items-center gap-2 pt-2.5">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <RailPageFilterButton activeCount={activeFilterCount} />
@@ -202,68 +213,66 @@ export function AutomationRunsDashboard({
                 />
               </div>
             </RailPageSearch>
-          </>
-        }
-      />
-      <RailPageNotice>{notice}</RailPageNotice>
-      <RailPageBody>
-        <div
-          className={cn('my-3 grid shrink-0 grid-cols-2 gap-2 md:grid-cols-4', RAIL_PAGE_GUTTER_X)}
-        >
-          <SummaryCard
-            label={t(
-              'auto.components.automations.AutomationRunsDashboard.successful24h',
-              'Successful · 24h'
-            )}
-            value={counts.successful24h}
-          />
-          <SummaryCard
-            label={t(
-              'auto.components.automations.AutomationRunsDashboard.failed24h',
-              'Failed · 24h'
-            )}
-            value={counts.failed24h}
-          />
-          <SummaryCard
-            label={t(
-              'auto.components.automations.AutomationRunsDashboard.successful7d',
-              'Successful · 7d'
-            )}
-            value={counts.successful7d}
-          />
-          <SummaryCard
-            label={t('auto.components.automations.AutomationRunsDashboard.failed7d', 'Failed · 7d')}
-            value={counts.failed7d}
+          </div>
+          <div className="grid shrink-0 grid-cols-2 gap-2 pt-3 md:grid-cols-4">
+            <SummaryCard
+              label={t(
+                'auto.components.automations.AutomationRunsDashboard.successful24h',
+                'Successful · 24h'
+              )}
+              value={counts.successful24h}
+            />
+            <SummaryCard
+              label={t(
+                'auto.components.automations.AutomationRunsDashboard.failed24h',
+                'Failed · 24h'
+              )}
+              value={counts.failed24h}
+            />
+            <SummaryCard
+              label={t(
+                'auto.components.automations.AutomationRunsDashboard.successful7d',
+                'Successful · 7d'
+              )}
+              value={counts.successful7d}
+            />
+            <SummaryCard
+              label={t(
+                'auto.components.automations.AutomationRunsDashboard.failed7d',
+                'Failed · 7d'
+              )}
+              value={counts.failed7d}
+            />
+          </div>
+
+          {visibleFailures.length > 0 ? (
+            <div className="shrink-0 pt-2">
+              <div className="flex items-start gap-2 rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-foreground">
+                <AlertCircle className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+                <span>
+                  {t(
+                    'auto.components.automations.AutomationRunsDashboard.historyUnavailable',
+                    'Run history is unavailable for {{count}} automations. Counts include available history only.',
+                    {
+                      count: visibleFailures.length,
+                      defaultValue_one:
+                        'Run history is unavailable for {{count}} automation. Counts include available history only.'
+                    }
+                  )}
+                </span>
+              </div>
+            </div>
+          ) : null}
+
+          <AutomationRunsTable
+            entries={visibleEntries}
+            loading={loading}
+            hasMore={hasMore}
+            onLoadMore={onLoadMore}
+            onOpenRun={onOpenRun}
+            worktreeForRun={worktreeForRun}
           />
         </div>
-
-        {visibleFailures.length > 0 ? (
-          <RailPageNotice>
-            <div className="flex items-start gap-2 rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-foreground">
-              <AlertCircle className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
-              <span>
-                {t(
-                  'auto.components.automations.AutomationRunsDashboard.historyUnavailable',
-                  'Run history is unavailable for {{count}} automations. Counts include available history only.',
-                  {
-                    count: visibleFailures.length,
-                    defaultValue_one:
-                      'Run history is unavailable for {{count}} automation. Counts include available history only.'
-                  }
-                )}
-              </span>
-            </div>
-          </RailPageNotice>
-        ) : null}
-
-        <AutomationRunsTable
-          entries={visibleEntries}
-          loading={loading}
-          hasMore={hasMore}
-          onLoadMore={onLoadMore}
-          onOpenRun={onOpenRun}
-          worktreeForRun={worktreeForRun}
-        />
       </RailPageBody>
     </>
   )

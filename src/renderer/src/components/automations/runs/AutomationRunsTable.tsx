@@ -2,30 +2,64 @@ import { RailPageScroll } from '@/components/rail-page/RailPage'
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { Loader2 } from 'lucide-react'
-import { cn } from '@/lib/class-names'
-import {
-  LIST_TABLE_SCROLL_EDGE_SENTINEL_CLASS,
-  LIST_TABLE_SPAN_TRACKS_CLASS
-} from '@/lib/list-interaction/list-table-layout'
-import { useScrolledUnder } from '@/lib/list-interaction/use-scrolled-under'
-import { useTranslate } from '@/i18n/use-translate'
+import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { Worktree } from '../../../../../shared/worktree/types'
+import { getAutomationRunListedAt } from '../../../../../shared/automations/history/automation-run'
 import type { AutomationRunsDashboardEntry } from './automation-runs-dashboard-model'
 import { getAutomationRunWorkspaceDisplay } from './automation-run-workspace-display'
-import {
-  AUTOMATION_RUNS_DASHBOARD_GRID_CLASS,
-  AutomationRunIdentityCell,
-  AutomationRunResultCell,
-  AutomationRunSpendCell,
-  AutomationRunTableHeaderCells,
-  AutomationRunWorkspaceCell
-} from './AutomationRunTableCells'
+import { formatAutomationDateTime } from '../automation-page-parts'
+import { formatAutomationCost } from './automation-usage-model'
+import { AutomationRunStatusLabel } from './AutomationRunStatusDot'
 import { useRevealAutomationRun } from './use-reveal-automation-run'
 import { automationRunFocusKey } from './automations-reveal-run'
 
-const RUN_ROW_HEIGHT_PX = 59
+const RUN_ROW_HEIGHT_PX = 68
 const RUN_ROW_OVERSCAN = 10
 const RUNS_VIEWPORT_INITIAL_RECT = { width: 1024, height: 600 }
+
+function AutomationRunCard({
+  entry,
+  worktree,
+  onOpenRun
+}: {
+  entry: AutomationRunsDashboardEntry
+  worktree: Worktree | null
+  onOpenRun: (entry: AutomationRunsDashboardEntry) => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  const intlLocale = useIntlLocale()
+  const workspace = getAutomationRunWorkspaceDisplay(
+    { run: entry.run, worktree: entry.run.workspaceId ? worktree : null },
+    t
+  )
+  const description = [
+    formatAutomationDateTime(getAutomationRunListedAt(entry.run), t, intlLocale),
+    workspace.muted ? null : workspace.rowLabel
+  ]
+    .filter(Boolean)
+    .join(' · ')
+  return (
+    <button
+      type="button"
+      data-testid="automation-runs-row"
+      data-automation-run-id={entry.run.id}
+      data-automation-run-key={automationRunFocusKey(entry.row.key, entry.run.id)}
+      className="flex w-full min-w-0 items-center gap-3 rounded-[10px] border border-border bg-card px-3.5 py-3 text-left transition-colors hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      onClick={() => onOpenRun(entry)}
+    >
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="truncate text-[13.5px] font-medium">{entry.row.automation.name}</span>
+        <span className="truncate text-xs text-muted-foreground">{description}</span>
+      </span>
+      {entry.run.estimatedCostUsd != null ? (
+        <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+          {formatAutomationCost(entry.run.estimatedCostUsd, t)}
+        </span>
+      ) : null}
+      <AutomationRunStatusLabel status={entry.run.status} className="shrink-0" />
+    </button>
+  )
+}
 
 export function AutomationRunsTable({
   entries,
@@ -45,11 +79,9 @@ export function AutomationRunsTable({
 }): React.JSX.Element {
   const t = useTranslate()
   const scrollRef = useRef<HTMLDivElement>(null)
-  const headerRef = useRef<HTMLDivElement>(null)
   const rowsRef = useRef<HTMLDivElement>(null)
   const [scrollMargin, setScrollMargin] = useState(0)
   const loadMoreRequestedRef = useRef(false)
-  const [sentinel, scrolledUnder] = useScrolledUnder()
   useEffect(() => {
     if (!loading) {
       loadMoreRequestedRef.current = false
@@ -62,21 +94,12 @@ export function AutomationRunsTable({
     if (!hasEntries || !rows || !scrollElement) {
       return
     }
-    const measure = (): void => {
-      const next = Math.round(
-        rows.getBoundingClientRect().top -
-          scrollElement.getBoundingClientRect().top +
-          scrollElement.scrollTop
-      )
-      setScrollMargin((current) => (current === next ? current : next))
-    }
-    measure()
-    if (typeof ResizeObserver === 'undefined' || !headerRef.current) {
-      return
-    }
-    const observer = new ResizeObserver(measure)
-    observer.observe(headerRef.current)
-    return () => observer.disconnect()
+    const next = Math.round(
+      rows.getBoundingClientRect().top -
+        scrollElement.getBoundingClientRect().top +
+        scrollElement.scrollTop
+    )
+    setScrollMargin((current) => (current === next ? current : next))
   }, [hasEntries])
   const virtualizer = useVirtualizer({
     count: entries.length,
@@ -104,7 +127,7 @@ export function AutomationRunsTable({
     <div className="flex min-h-[15rem] flex-1 flex-col overflow-hidden">
       <RailPageScroll
         ref={scrollRef}
-        className="scrollbar-sleek flex min-h-0 flex-1 flex-col overflow-auto"
+        className="scrollbar-sleek flex min-h-0 flex-1 flex-col overflow-auto pt-2.5"
         onScroll={(event) => {
           const { clientHeight, scrollHeight, scrollTop } = event.currentTarget
           const nearEnd = scrollHeight - scrollTop - clientHeight < RUN_ROW_HEIGHT_PX * 10
@@ -114,17 +137,6 @@ export function AutomationRunsTable({
           }
         }}
       >
-        <div ref={sentinel} aria-hidden className={LIST_TABLE_SCROLL_EDGE_SENTINEL_CLASS} />
-        <div
-          ref={headerRef}
-          data-scrolled-under={scrolledUnder ? '' : undefined}
-          className={cn(
-            AUTOMATION_RUNS_DASHBOARD_GRID_CLASS,
-            'sticky top-0 z-10 shrink-0 border-b border-transparent bg-background data-[scrolled-under]:border-border/60 rail-page-row-gutter py-2 text-2xs font-semibold uppercase tracking-wider text-muted-foreground'
-          )}
-        >
-          <AutomationRunTableHeaderCells withAutomation />
-        </div>
         {loading && entries.length === 0 ? (
           <div className="flex min-h-0 flex-1 items-center justify-center gap-2 text-sm text-muted-foreground">
             <Loader2 className="size-4 animate-spin" />
@@ -158,42 +170,14 @@ export function AutomationRunsTable({
                   key={virtualRow.key}
                   data-index={virtualRow.index}
                   ref={virtualizer.measureElement}
-                  className={cn(
-                    'absolute left-0 top-0 border-b border-border/50',
-                    LIST_TABLE_SPAN_TRACKS_CLASS
-                  )}
+                  className="absolute left-0 top-0 w-full pb-2.5"
                   style={{ transform: `translateY(${virtualRow.start - scrollMargin}px)` }}
                 >
-                  <button
-                    type="button"
-                    data-testid="automation-runs-row"
-                    data-automation-run-id={entry.run.id}
-                    data-automation-run-key={automationRunFocusKey(entry.row.key, entry.run.id)}
-                    className={cn(
-                      AUTOMATION_RUNS_DASHBOARD_GRID_CLASS,
-                      'items-center rail-page-row-gutter py-2.5 text-left text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
-                    )}
-                    onClick={() => onOpenRun(entry)}
-                  >
-                    <AutomationRunIdentityCell run={entry.run} />
-                    <div className="min-w-0 truncate" title={entry.row.automation.name}>
-                      {entry.row.automation.name}
-                    </div>
-                    <AutomationRunResultCell status={entry.run.status} />
-                    <AutomationRunWorkspaceCell
-                      display={getAutomationRunWorkspaceDisplay(
-                        {
-                          run: entry.run,
-                          worktree: entry.run.workspaceId ? worktreeForRun(entry) : null
-                        },
-                        t
-                      )}
-                    />
-                    <AutomationRunSpendCell
-                      estimatedCostUsd={entry.run.estimatedCostUsd}
-                      usageKnown={entry.run.usageKnown}
-                    />
-                  </button>
+                  <AutomationRunCard
+                    entry={entry}
+                    worktree={worktreeForRun(entry)}
+                    onOpenRun={onOpenRun}
+                  />
                 </div>
               )
             })}

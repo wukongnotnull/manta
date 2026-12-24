@@ -73,9 +73,9 @@ function DetailPropertySection({
   properties: DetailProperty[]
 }): React.JSX.Element {
   return (
-    <section className="min-w-0 rounded-lg border border-border/60">
+    <section className="min-w-0 rounded-[10px] border border-border bg-card">
       <h3
-        className={`border-b border-border/60 px-4 py-2.5 text-muted-foreground ${AUTOMATION_EDITOR_SECTION_LABEL_CLASS}`}
+        className={`border-b border-border/60 px-3.5 py-2.5 text-muted-foreground ${AUTOMATION_EDITOR_SECTION_LABEL_CLASS}`}
       >
         {title}
       </h3>
@@ -386,34 +386,26 @@ export function AutomationDetail({
         onOpenRun={onOpenRun}
       />
 
-      {/* Why: the rail comes first so it sits above the settings when the column is narrow. */}
-      <div className="@container">
-        <div className="grid grid-cols-1 gap-5 @4xl:grid-cols-[minmax(0,1fr)_18.75rem]">
-          <AutomationRecentRunsRail
-            className="self-start @4xl:col-start-2 @4xl:row-start-1"
-            runs={runs}
-            notice={runsNotice}
-            onRecoverHistory={onRecoverHistory}
-            onOpenRun={onOpenRun}
-            onShowAllRuns={onShowAllRuns}
-          />
-          <div className="@container flex min-w-0 flex-col gap-5 @4xl:col-start-1 @4xl:row-start-1">
-            <AutomationPromptDisclosure
-              key={`${automation.id}:${automation.prompt}`}
-              prompt={automation.prompt}
-            />
-            <div className="grid grid-cols-1 gap-4 @xl:grid-cols-2">
-              <DetailPropertySection
-                title={t('auto.components.automations.AutomationDetail.18763ded26', 'Schedule')}
-                properties={scheduleProperties}
-              />
-              <DetailPropertySection
-                title={t('auto.components.automations.AutomationDetail.execution', 'Execution')}
-                properties={executionProperties}
-              />
-            </div>
-          </div>
-        </div>
+      <AutomationPromptDisclosure
+        key={`${automation.id}:${automation.prompt}`}
+        prompt={automation.prompt}
+      />
+      <AutomationRecentRunsRail
+        runs={runs}
+        notice={runsNotice}
+        onRecoverHistory={onRecoverHistory}
+        onOpenRun={onOpenRun}
+        onShowAllRuns={onShowAllRuns}
+      />
+      <div className="grid grid-cols-1 gap-4">
+        <DetailPropertySection
+          title={t('auto.components.automations.AutomationDetail.18763ded26', 'Schedule')}
+          properties={scheduleProperties}
+        />
+        <DetailPropertySection
+          title={t('auto.components.automations.AutomationDetail.execution', 'Execution')}
+          properties={executionProperties}
+        />
       </div>
     </div>
   )

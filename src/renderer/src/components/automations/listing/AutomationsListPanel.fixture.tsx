@@ -34,17 +34,38 @@ const NAMES = [
   'Check on CI owners'
 ]
 
+const usageOf = (
+  lastRunStatus: 'completed' | 'dispatch_failed' | 'dispatched' | null,
+  index: number
+) => ({
+  knownRuns: 4,
+  unavailableRuns: 0,
+  inputTokens: 4000,
+  outputTokens: 2000,
+  cacheTokens: 0,
+  reasoningOutputTokens: 0,
+  totalTokens: 6000,
+  estimatedCostUsd: 1.2,
+  lastRunStatus,
+  lastRunAt: lastRunStatus ? NOW - (index + 1) * HOUR : null,
+  lastRunListedAt: null
+})
+
 const rowsOf = (count: number) =>
-  Array.from({ length: count }, (_, index) =>
-    makeAutomationListRow({
+  Array.from({ length: count }, (_, index) => {
+    const enabled = index % 5 !== 4
+    const lastRunStatus =
+      index % 4 === 1 ? 'dispatch_failed' : index % 4 === 2 ? 'dispatched' : ('completed' as const)
+    return makeAutomationListRow({
       automation: makeAutomation({
         id: `a-${index}`,
         name: `${NAMES[index % NAMES.length]}${index >= NAMES.length ? ` ${index + 1}` : ''}`,
-        enabled: index % 5 !== 4,
+        enabled,
         nextRunAt: NOW + (index + 1) * HOUR
-      })
+      }),
+      usageSummary: index % 5 === 3 ? null : usageOf(lastRunStatus, index)
     })
-  )
+  })
 
 const hostCatalog: AutomationHostCatalogView = {
   catalog: {
@@ -143,8 +164,6 @@ function Page({
           onSelectHost={noop}
           onRecoverHost={noop}
           sortedListItems={items}
-          listSort={null}
-          onListSortChange={noop}
           selectedRowKey={null}
           selectedExternalKey={null}
           relativeNow={NOW}

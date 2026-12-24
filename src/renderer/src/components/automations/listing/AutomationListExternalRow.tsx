@@ -1,12 +1,6 @@
 import React from 'react'
 import { MoreHorizontal, Pause, Play, Trash2 } from 'lucide-react'
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSeparator,
-  ContextMenuTrigger
-} from '@/components/ui/context-menu'
+import { ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,7 +9,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/class-names'
+import { Switch } from '@/components/ui/switch'
 import type {
   ExternalAutomationAction,
   ExternalAutomationJob,
@@ -30,21 +24,14 @@ import {
 } from '../external/external-automation-display'
 import { getExternalAutomationScheduleDisplay } from '../external/external-automation-schedule-display'
 import { getExternalAutomationActionDisabledMessage } from '../external/external-automation-source-availability'
-import { automationsTableGridClass } from './automations-table-layout'
 import { externalAutomationHostLabel } from './automation-list-host'
 import {
-  LIST_TABLE_ROW_CLASS,
-  LIST_TABLE_ROW_SELECTED_CLASS,
-  LIST_TABLE_STICKY_ROW_CELL_CLASS
-} from '@/lib/list-interaction/list-table-layout'
-import {
-  isPortaledRowMenuClick,
-  isRowActivationKey
-} from '@/lib/list-interaction/list-row-interaction'
-import { getExternalAutomationLastRunSnapshot } from './automation-list-last-run'
-import { AutomationListLastRunCell } from './AutomationListLastRunCell'
-import { AutomationListNextRunCell } from './AutomationListNextRunCell'
+  getExternalAutomationLastRunSnapshot,
+  formatAutomationLastRunCell
+} from './automation-list-last-run'
 import { formatAutomationNextRun } from '../automation-page-parts'
+import { AutomationCardShell } from './AutomationCardShell'
+import { AutomationStatusPill, type AutomationStatusPillTone } from './AutomationStatusPill'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 
 export type AutomationListExternalRowProps = {
@@ -104,131 +91,47 @@ export const AutomationListExternalRow = React.memo(function AutomationListExter
     : t('auto.components.automations.AutomationsPage.paused', 'Paused')
   const lastRunSnapshot = getExternalAutomationLastRunSnapshot(entry.job, t)
 
-  return (
-    <ContextMenu>
-      <ContextMenuTrigger asChild>
-        <div
-          role="button"
-          tabIndex={0}
-          data-automation-external-id={entry.key}
-          data-current={isSelected ? 'true' : undefined}
-          aria-label={[entry.job.name, scheduleLabel, showHost ? hostLabel : null]
-            .filter(Boolean)
-            .join(', ')}
-          onClick={(event) => {
-            // React bubbles portaled menu clicks through this row; ignore them to avoid opening detail.
-            if (isPortaledRowMenuClick(event)) {
-              return
-            }
-            onSelect(entry.key)
-          }}
-          onKeyDown={(event) => {
-            if (!isRowActivationKey(event)) {
-              return
-            }
-            event.preventDefault()
-            onSelect(entry.key)
-          }}
-          className={cn(
-            automationsTableGridClass(showHost),
-            LIST_TABLE_ROW_CLASS,
-            isSelected && LIST_TABLE_ROW_SELECTED_CLASS
-          )}
-        >
-          <span className={cn(LIST_TABLE_STICKY_ROW_CELL_CLASS, 'gap-2.5')}>
-            <span
-              className="flex size-4 shrink-0 items-center justify-center rounded-sm bg-muted text-3xs font-semibold text-muted-foreground"
-              title={providerLabel}
-              aria-hidden="true"
-            >
-              {providerLabel.slice(0, 1)}
-            </span>
-            <span className="flex min-w-0 flex-col">
-              <span className="min-w-0 truncate font-medium">{entry.job.name}</span>
-              <span
-                className="min-w-0 truncate text-xs text-muted-foreground"
-                title={scheduleLabel}
-              >
-                {scheduleLabel}
-              </span>
-            </span>
-          </span>
-          <span className="min-w-0 truncate text-muted-foreground" title={projectLabel}>
-            {projectLabel}
-          </span>
-          {showHost ? (
-            <span className="min-w-0 truncate text-muted-foreground" title={hostLabel}>
-              {hostLabel}
-            </span>
-          ) : null}
-          <AutomationListNextRunCell
-            enabled={entry.job.enabled}
-            nextRunLabel={nextRunLabel}
-            nextRunTitle={
-              entry.job.enabled
-                ? formatExternalDate(entry.job.nextRunAt, relativeNow, t, intlLocale)
-                : undefined
-            }
-          />
-          <AutomationListLastRunCell snapshot={lastRunSnapshot} now={relativeNow} />
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                type="button"
-                variant="ghost-muted"
-                size="icon-toolbar"
-                className="justify-self-end"
-                aria-label={t(
-                  'auto.components.automations.AutomationsPage.rowActions',
-                  'Automation actions'
-                )}
-                onClick={(event) => event.stopPropagation()}
-              >
-                <MoreHorizontal className="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuItem
-                disabled={actionDisabled}
-                onSelect={() => onRequestAction(entry.manager, entry.job, 'run', entry.scope)}
-              >
-                <Play className="size-3.5" />
-                <span className="min-w-0 truncate">
-                  {disabledMessage ??
-                    t('auto.components.automations.AutomationsPage.2faecab10b', 'Run Now')}
-                </span>
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                disabled={actionDisabled}
-                onSelect={() =>
-                  onRequestAction(
-                    entry.manager,
-                    entry.job,
-                    entry.job.enabled ? 'pause' : 'resume',
-                    entry.scope
-                  )
-                }
-              >
-                {entry.job.enabled ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
-                {entry.job.enabled
-                  ? t('auto.components.automations.AutomationsPage.b457436d6a', 'Pause')
-                  : t('auto.components.automations.AutomationsPage.376631ef2b', 'Resume')}
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                variant="destructive"
-                disabled={actionDisabled}
-                onSelect={() => onRequestAction(entry.manager, entry.job, 'delete', entry.scope)}
-              >
-                <Trash2 className="size-3.5" />
-                {t('auto.components.automations.AutomationsPage.15e0bfb13b', 'Delete')}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      </ContextMenuTrigger>
-      <ContextMenuContent className="w-48">
-        <ContextMenuItem
+  const descriptionParts = [scheduleLabel, projectLabel]
+  if (showHost) {
+    descriptionParts.push(hostLabel)
+  }
+  if (entry.job.enabled) {
+    descriptionParts.push(nextRunLabel)
+  }
+  const descriptionLabel = descriptionParts.filter(Boolean).join(' · ')
+
+  const lastRunCell = formatAutomationLastRunCell(lastRunSnapshot, relativeNow, t, intlLocale)
+  let pill: { tone: AutomationStatusPillTone; label: string; title?: string } | null = null
+  if (!entry.job.enabled) {
+    pill = {
+      tone: 'neutral',
+      label: t('auto.components.automations.enablement.paused', 'Paused')
+    }
+  } else if (
+    lastRunSnapshot.tone !== 'never' &&
+    (lastRunSnapshot.at != null || lastRunSnapshot.statusLabel)
+  ) {
+    const tone: AutomationStatusPillTone =
+      lastRunSnapshot.tone === 'failed'
+        ? 'error'
+        : lastRunSnapshot.tone === 'succeeded'
+          ? 'success'
+          : lastRunSnapshot.tone === 'running'
+            ? 'working'
+            : 'neutral'
+    pill = { tone, label: lastRunCell.text, title: lastRunCell.title }
+  }
+
+  const pauseResumeLabel = entry.job.enabled
+    ? t('auto.components.automations.AutomationsPage.b457436d6a', 'Pause')
+    : t('auto.components.automations.AutomationsPage.376631ef2b', 'Resume')
+
+  const menuItems = (items: 'context' | 'dropdown'): React.JSX.Element => {
+    const Item = items === 'context' ? ContextMenuItem : DropdownMenuItem
+    const Separator = items === 'context' ? ContextMenuSeparator : DropdownMenuSeparator
+    return (
+      <>
+        <Item
           disabled={actionDisabled}
           onSelect={() => onRequestAction(entry.manager, entry.job, 'run', entry.scope)}
         >
@@ -237,8 +140,8 @@ export const AutomationListExternalRow = React.memo(function AutomationListExter
             {disabledMessage ??
               t('auto.components.automations.AutomationsPage.2faecab10b', 'Run Now')}
           </span>
-        </ContextMenuItem>
-        <ContextMenuItem
+        </Item>
+        <Item
           disabled={actionDisabled}
           onSelect={() =>
             onRequestAction(
@@ -250,20 +153,84 @@ export const AutomationListExternalRow = React.memo(function AutomationListExter
           }
         >
           {entry.job.enabled ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
-          {entry.job.enabled
-            ? t('auto.components.automations.AutomationsPage.b457436d6a', 'Pause')
-            : t('auto.components.automations.AutomationsPage.376631ef2b', 'Resume')}
-        </ContextMenuItem>
-        <ContextMenuSeparator />
-        <ContextMenuItem
+          {pauseResumeLabel}
+        </Item>
+        <Separator />
+        <Item
           variant="destructive"
           disabled={actionDisabled}
           onSelect={() => onRequestAction(entry.manager, entry.job, 'delete', entry.scope)}
         >
           <Trash2 className="size-3.5" />
           {t('auto.components.automations.AutomationsPage.15e0bfb13b', 'Delete')}
-        </ContextMenuItem>
-      </ContextMenuContent>
-    </ContextMenu>
+        </Item>
+      </>
+    )
+  }
+
+  return (
+    <AutomationCardShell
+      dataExternalId={entry.key}
+      selected={isSelected}
+      dimmed={!entry.job.enabled}
+      ariaLabel={[entry.job.name, scheduleLabel, showHost ? hostLabel : null]
+        .filter(Boolean)
+        .join(', ')}
+      icon={
+        <span
+          className="flex size-[18px] items-center justify-center rounded-sm text-3xs font-semibold"
+          title={providerLabel}
+          aria-hidden="true"
+        >
+          {providerLabel.slice(0, 1)}
+        </span>
+      }
+      title={entry.job.name}
+      description={descriptionLabel}
+      descriptionTitle={descriptionLabel}
+      contextMenu={menuItems('context')}
+      onSelect={() => onSelect(entry.key)}
+      trailing={
+        <>
+          {pill ? (
+            <AutomationStatusPill tone={pill.tone} title={pill.title}>
+              {pill.label}
+            </AutomationStatusPill>
+          ) : null}
+          <Switch
+            checked={entry.job.enabled}
+            disabled={actionDisabled}
+            onCheckedChange={() =>
+              onRequestAction(
+                entry.manager,
+                entry.job,
+                entry.job.enabled ? 'pause' : 'resume',
+                entry.scope
+              )
+            }
+            aria-label={pauseResumeLabel}
+          />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost-muted"
+                size="icon-toolbar"
+                className="-mr-1.5 size-[22px]"
+                aria-label={t(
+                  'auto.components.automations.AutomationsPage.rowActions',
+                  'Automation actions'
+                )}
+              >
+                <MoreHorizontal className="size-3.5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-48">
+              {menuItems('dropdown')}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </>
+      }
+    />
   )
 })
