@@ -23064,8 +23064,17 @@
         "restore": "還原側邊面板",
         "panel": "側邊面板",
         "closeTab": "關閉分頁",
-        "emptyTitle": "開啟會話工具",
-        "emptyBody": "使用 + 在這裡開啟變更、瀏覽器、檔案、終端機、側邊聊天或背景任務。"
+        "closeNamedTab": "關閉分頁 {{name}}",
+        "closeOtherTabs": "關閉其他分頁",
+        "closeAllTabs": "關閉全部分頁",
+        "reorder": "重新排序",
+        "moveLeft": "左移",
+        "moveRight": "右移",
+        "launcher": "在側邊面板中開啟",
+        "tabs": "側邊面板分頁",
+        "controls": "側邊面板控制項",
+        "resize": "調整對話與側邊面板寬度",
+        "resizeNamed": "調整對話與{{name}}寬度"
       },
       "install": {
         "checking": "正在檢查 {{agent}} 是否已在此主機上準備就緒…",

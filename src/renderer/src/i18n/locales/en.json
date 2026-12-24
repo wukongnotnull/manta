@@ -25499,8 +25499,17 @@
         "restore": "Restore side panel",
         "panel": "Side panel",
         "closeTab": "Close tab",
-        "emptyTitle": "Open a session tool",
-        "emptyBody": "Use + to open Changes, Browser, Files, Terminal, Side chat, or Background tasks here."
+        "closeNamedTab": "Close tab {{name}}",
+        "closeOtherTabs": "Close other tabs",
+        "closeAllTabs": "Close all tabs",
+        "reorder": "Reorder",
+        "moveLeft": "Move left",
+        "moveRight": "Move right",
+        "launcher": "Open in side panel",
+        "tabs": "Side panel tabs",
+        "controls": "Side panel controls",
+        "resize": "Resize Chat and side panel",
+        "resizeNamed": "Resize Chat and {{name}}"
       }
     },
     "tab": {

@@ -21900,8 +21900,17 @@
         "restore": "恢复侧边面板",
         "panel": "侧边面板",
         "closeTab": "关闭标签页",
-        "emptyTitle": "打开会话工具",
-        "emptyBody": "使用 + 在这里打开变更、浏览器、文件、终端、侧边聊天或后台任务。"
+        "closeNamedTab": "关闭标签页 {{name}}",
+        "closeOtherTabs": "关闭其他标签页",
+        "closeAllTabs": "关闭全部标签页",
+        "reorder": "重新排序",
+        "moveLeft": "左移",
+        "moveRight": "右移",
+        "launcher": "在侧边面板中打开",
+        "tabs": "侧边面板标签页",
+        "controls": "侧边面板控件",
+        "resize": "调整对话与侧边面板宽度",
+        "resizeNamed": "调整对话与{{name}}宽度"
       },
       "install": {
         "checking": "正在检查 {{agent}} 是否已在此主机上就绪…",

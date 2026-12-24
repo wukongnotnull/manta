@@ -2,15 +2,11 @@ import { useState } from 'react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { nativeChatAppearanceStyle } from '../appearance/native-chat-appearance-style'
 import { NativeChatSidePanel } from './NativeChatSidePanel'
-import {
-  closeNativeChatSidePanelTab,
-  openNativeChatSidePanelKind,
-  type NativeChatSidePanelState
-} from './native-chat-side-panel-state'
+import type { NativeChatSidePanelState } from './native-chat-side-panel-state'
 
-const INITIAL_STATE: NativeChatSidePanelState = {
+const WITH_TABS: NativeChatSidePanelState = {
   open: true,
-  width: 380,
+  width: 420,
   expanded: false,
   activeTabId: 'changes',
   tabs: [
@@ -19,64 +15,78 @@ const INITIAL_STATE: NativeChatSidePanelState = {
   ]
 }
 
-function PanelScene(): React.JSX.Element {
-  const [state, setState] = useState(INITIAL_STATE)
+const NO_TABS: NativeChatSidePanelState = { ...WITH_TABS, tabs: [], activeTabId: null }
+
+function PanelScene({ initial }: { initial: NativeChatSidePanelState }): React.JSX.Element {
+  const [state, setState] = useState(initial)
   return (
     <div
       className="native-chat-appearance flex h-[420px] overflow-hidden"
       style={nativeChatAppearanceStyle({ theme: 'dark' })}
     >
-      <div className="flex min-w-0 flex-1 items-center justify-center text-sm text-chat-hint">
+      <div className="flex min-w-80 flex-1 items-center justify-center text-sm text-chat-hint">
         Session conversation
       </div>
-      {state.open ? (
-        <NativeChatSidePanel
-          state={state}
-          onOpenKind={(kind) => setState((current) => openNativeChatSidePanelKind(current, kind))}
-          onCloseTab={(tabId) => setState((current) => closeNativeChatSidePanelTab(current, tabId))}
-          onHide={() => setState((current) => ({ ...current, open: false, expanded: false }))}
-          onToggleExpanded={() =>
-            setState((current) => ({ ...current, expanded: !current.expanded }))
-          }
-        />
-      ) : null}
+      {state.open ? <NativeChatSidePanel state={state} setState={setState} /> : null}
     </div>
   )
 }
 
 async function openAddTabMenu(frame: HTMLElement): Promise<void> {
-  const trigger = [...frame.querySelectorAll<HTMLButtonElement>('button')].find((button) =>
-    button.querySelector('svg.lucide-plus')
-  )
+  const trigger = frame.querySelector<HTMLButtonElement>('button[aria-label="New tab"]')
   trigger?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))
   trigger?.click()
   await new Promise((resolve) => setTimeout(resolve, 100))
 }
 
-async function chooseAddTabMenuItem(label: string): Promise<void> {
-  const item = [...document.querySelectorAll<HTMLElement>('[data-slot="dropdown-menu-item"]')].find(
-    (entry) => entry.textContent?.includes(label)
+async function chooseMenuItem(label: string): Promise<void> {
+  const item = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
+    (entry) => entry.textContent?.trim() === label
   )
   item?.click()
   await new Promise((resolve) => setTimeout(resolve, 100))
 }
 
 export const sessionTools = defineFixture({
-  width: 860,
-  render: () => <PanelScene />
+  width: 900,
+  render: () => <PanelScene initial={WITH_TABS} />
+})
+
+export const launcher = defineFixture({
+  width: 900,
+  render: () => <PanelScene initial={NO_TABS} />
 })
 
 export const addTabMenu = defineFixture({
-  width: 860,
-  render: () => <PanelScene />,
+  width: 900,
+  render: () => <PanelScene initial={WITH_TABS} />,
   interact: openAddTabMenu
 })
 
-export const browserTab = defineFixture({
-  width: 860,
-  render: () => <PanelScene />,
+export const overflowingTabs = defineFixture({
+  width: 900,
+  render: () => <PanelScene initial={WITH_TABS} />,
   interact: async (frame) => {
-    await openAddTabMenu(frame)
-    await chooseAddTabMenuItem('Browser')
+    for (const label of ['Browser', 'Files', 'Side chat', 'Background tasks']) {
+      await openAddTabMenu(frame)
+      await chooseMenuItem(label)
+    }
+  }
+})
+
+export const tabContextMenu = defineFixture({
+  width: 900,
+  render: () => <PanelScene initial={WITH_TABS} />,
+  interact: async (frame) => {
+    const tab = frame.querySelector<HTMLElement>('[role="tab"]')
+    const rect = tab?.getBoundingClientRect()
+    tab?.dispatchEvent(
+      new MouseEvent('contextmenu', {
+        bubbles: true,
+        clientX: (rect?.left ?? 0) + 10,
+        clientY: (rect?.bottom ?? 0) - 4
+      })
+    )
+    await new Promise((resolve) => setTimeout(resolve, 150))
   }
 })

@@ -1,72 +1,31 @@
-import {
-  Folder,
-  GitBranch,
-  Globe,
-  ListChecks,
-  Maximize2,
-  MessagesSquare,
-  Minimize2,
-  PanelRight,
-  Plus,
-  Terminal,
-  X
-} from 'lucide-react'
+import { useEffect, useRef, type SetStateAction } from 'react'
+import { Maximize2, Minimize2, PanelRight, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
-import { cn } from '@/lib/class-names'
 import {
   NATIVE_CHAT_SIDE_PANEL_KINDS,
+  closeNativeChatSidePanelTab,
+  openNativeChatSidePanelKind,
+  selectNativeChatSidePanelTab,
   type NativeChatSidePanelKind,
   type NativeChatSidePanelState
 } from './native-chat-side-panel-state'
+import {
+  NATIVE_CHAT_SIDE_PANEL_KIND_ICONS,
+  nativeChatSidePanelKindLabel
+} from './native-chat-side-panel-kinds'
+import { NativeChatSidePanelTabButton } from './NativeChatSidePanelTabButton'
+import { NativeChatSidePanelResizer } from './NativeChatSidePanelResizer'
 
-const KIND_ICONS = {
-  changes: GitBranch,
-  browser: Globe,
-  files: Folder,
-  terminal: Terminal,
-  'side-chat': MessagesSquare,
-  'background-tasks': ListChecks
-} as const
-
-function kindLabel(t: ReturnType<typeof useTranslate>, kind: NativeChatSidePanelKind): string {
-  switch (kind) {
-    case 'changes':
-      return t('components.native-chat.sidePanel.changes', 'Changes')
-    case 'browser':
-      return t('components.native-chat.sidePanel.browser', 'Browser')
-    case 'files':
-      return t('components.native-chat.sidePanel.files', 'Files')
-    case 'terminal':
-      return t('components.native-chat.sidePanel.terminal', 'Terminal')
-    case 'side-chat':
-      return t('components.native-chat.sidePanel.sideChat', 'Side chat')
-    case 'background-tasks':
-      return t('components.native-chat.sidePanel.backgroundTasks', 'Background tasks')
-  }
-}
-
-function SidePanelEmptyContent({
-  title,
-  body
-}: {
-  title: string
-  body: string
-}): React.JSX.Element {
-  return (
-    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
-      <div className="text-sm font-medium text-chat-foreground-strong">{title}</div>
-      <p className="m-0 max-w-64 text-xs leading-relaxed text-chat-hint">{body}</p>
-    </div>
-  )
-}
+type SetSidePanelState = (action: SetStateAction<NativeChatSidePanelState>) => void
 
 function NativeChatSidePanelContent({
   kind
@@ -74,103 +33,176 @@ function NativeChatSidePanelContent({
   kind: NativeChatSidePanelKind
 }): React.JSX.Element {
   const t = useTranslate()
-  const label = kindLabel(t, kind)
+  const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
   return (
-    <SidePanelEmptyContent
-      title={label}
-      body={t(
-        'components.native-chat.sidePanel.contentPending',
-        'This session tool opens here as the panel integrations land.'
-      )}
-    />
+    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
+      <Icon className="mb-1.5 size-5 text-chat-hint" />
+      <div className="text-sm font-medium text-chat-foreground-strong">
+        {nativeChatSidePanelKindLabel(t, kind)}
+      </div>
+      <p className="m-0 max-w-60 text-xs leading-relaxed text-chat-hint">
+        {t(
+          'components.native-chat.sidePanel.contentPending',
+          'This session tool opens here as the panel integrations land.'
+        )}
+      </p>
+    </div>
+  )
+}
+
+function SidePanelLauncher({
+  onOpenKind
+}: {
+  onOpenKind: (kind: NativeChatSidePanelKind) => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  return (
+    <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col overflow-auto">
+      <div
+        role="group"
+        aria-label={t('components.native-chat.sidePanel.launcher', 'Open in side panel')}
+        className="m-auto flex w-full max-w-[280px] flex-col gap-1 p-3"
+      >
+        {NATIVE_CHAT_SIDE_PANEL_KINDS.map((kind) => {
+          const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
+          return (
+            <button
+              key={kind}
+              type="button"
+              className="flex h-[38px] w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-chat-foreground-strong transition-colors hover:bg-chat-composer-border/30 focus-visible:bg-chat-composer-border/30 focus-visible:outline-none"
+              onClick={() => onOpenKind(kind)}
+            >
+              <Icon className="size-4 shrink-0" />
+              <span className="truncate text-sm">{nativeChatSidePanelKindLabel(t, kind)}</span>
+            </button>
+          )
+        })}
+      </div>
+    </div>
   )
 }
 
 export function NativeChatSidePanel({
   state,
-  onOpenKind,
-  onCloseTab,
-  onHide,
-  onToggleExpanded
+  setState
 }: {
   state: NativeChatSidePanelState
-  onOpenKind: (kind: NativeChatSidePanelKind) => void
-  onCloseTab: (tabId: string) => void
-  onHide: () => void
-  onToggleExpanded: () => void
+  setState: SetSidePanelState
 }): React.JSX.Element {
   const t = useTranslate()
-  const activeTab = state.tabs.find((tab) => tab.id === state.activeTabId) ?? state.tabs[0] ?? null
+  const panelRef = useRef<HTMLElement | null>(null)
+  const tablistRef = useRef<HTMLDivElement | null>(null)
+  const activeTab = state.tabs.find((tab) => tab.id === state.activeTabId) ?? null
+  const activeLabel = activeTab ? nativeChatSidePanelKindLabel(t, activeTab.kind) : null
   const newTabLabel = t('components.native-chat.sidePanel.newTab', 'New tab')
   const hideLabel = t('components.native-chat.sidePanel.hide', 'Hide side panel')
-  const expanded = state.expanded === true
+  const expanded = state.expanded
   const expandLabel = expanded
     ? t('components.native-chat.sidePanel.restore', 'Restore side panel')
     : t('components.native-chat.sidePanel.expand', 'Expand side panel')
+  const openKind = (kind: NativeChatSidePanelKind): void =>
+    setState((current) => openNativeChatSidePanelKind(current, kind))
+
+  useEffect(() => {
+    tablistRef.current
+      ?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [state.activeTabId, state.tabs])
+
   return (
     <aside
+      ref={panelRef}
       aria-label={t('components.native-chat.sidePanel.panel', 'Side panel')}
-      className={cn(
-        'flex min-h-0 flex-col border-l border-chat-composer-border bg-chat-canvas',
-        expanded ? 'min-w-0 flex-1' : 'shrink-0'
-      )}
-      style={expanded ? undefined : { width: state.width }}
+      data-expanded={expanded ? 'true' : undefined}
+      className="relative flex min-h-0 min-w-0 flex-col border-l border-chat-composer-border bg-chat-canvas"
+      style={{
+        minWidth: expanded ? undefined : 200,
+        flex: expanded ? '1 1 100%' : state.width ? `0 1 ${state.width}px` : '0 1 66%'
+      }}
     >
-      <div className="flex h-[var(--orca-pane-title-height)] shrink-0 items-center gap-0.5 border-b border-chat-composer-border px-2">
-        <div className="flex min-w-0 items-center gap-0.5 overflow-x-auto scrollbar-none">
-          {state.tabs.map((tab) => {
-            const Icon = KIND_ICONS[tab.kind]
-            const active = tab.id === activeTab?.id
-            return (
-              <div
+      {expanded ? null : (
+        <NativeChatSidePanelResizer
+          panelRef={panelRef}
+          setState={setState}
+          label={
+            activeLabel
+              ? t('components.native-chat.sidePanel.resizeNamed', 'Resize Chat and {{name}}', {
+                  name: activeLabel
+                })
+              : t('components.native-chat.sidePanel.resize', 'Resize Chat and side panel')
+          }
+        />
+      )}
+      <div
+        role="toolbar"
+        aria-label={t('components.native-chat.sidePanel.controls', 'Side panel controls')}
+        className="flex h-[var(--orca-pane-title-height)] shrink-0 items-center justify-between gap-2 border-b border-chat-composer-border px-2.5"
+      >
+        <div className="flex min-w-0 items-center gap-1">
+          <div
+            ref={tablistRef}
+            role="tablist"
+            aria-label={t('components.native-chat.sidePanel.tabs', 'Side panel tabs')}
+            className="flex min-w-0 items-center gap-1 overflow-x-auto scrollbar-none"
+            onKeyDown={(event) => {
+              const target = event.target as HTMLElement
+              if (target.getAttribute('role') !== 'tab' || !activeTab) {
+                return
+              }
+              const index = state.tabs.findIndex((tab) => tab.id === activeTab.id)
+              if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                event.preventDefault()
+                const step = event.key === 'ArrowRight' ? 1 : -1
+                const next = state.tabs[(index + step + state.tabs.length) % state.tabs.length]
+                setState((current) => selectNativeChatSidePanelTab(current, next.id))
+                const list = event.currentTarget
+                requestAnimationFrame(() =>
+                  list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus()
+                )
+              } else if (event.key === 'Delete' || event.key === 'Backspace') {
+                event.preventDefault()
+                setState((current) => closeNativeChatSidePanelTab(current, activeTab.id))
+              }
+            }}
+          >
+            {state.tabs.map((tab, index) => (
+              <NativeChatSidePanelTabButton
                 key={tab.id}
-                className={cn(
-                  'group flex h-7 max-w-36 shrink-0 items-center gap-1 rounded-md px-2 text-xs select-none',
-                  active
-                    ? 'bg-chat-composer-border/45 text-chat-foreground-strong'
-                    : 'text-chat-hint hover:bg-chat-composer-border/25 hover:text-chat-foreground-strong'
-                )}
-              >
-                <button
-                  type="button"
-                  className="flex min-w-0 items-center gap-1.5"
-                  onClick={() => onOpenKind(tab.kind)}
-                  title={kindLabel(t, tab.kind)}
-                >
-                  <Icon className="size-3.5 shrink-0" />
-                  <span className="truncate">{kindLabel(t, tab.kind)}</span>
-                </button>
-                <button
-                  type="button"
-                  aria-label={t('components.native-chat.sidePanel.closeTab', 'Close tab')}
-                  className="rounded-sm opacity-0 transition-opacity group-hover:opacity-100 hover:text-chat-foreground-strong"
-                  onClick={() => onCloseTab(tab.id)}
-                >
-                  <X className="size-3" />
-                </button>
-              </div>
-            )
-          })}
+                tab={tab}
+                index={index}
+                count={state.tabs.length}
+                active={tab.id === activeTab?.id}
+                setState={setState}
+              />
+            ))}
+          </div>
+          <DropdownMenu>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <DropdownMenuTrigger asChild>
+                  <Button type="button" variant="chat-tool" size="icon-sm" aria-label={newTabLabel}>
+                    <Plus className="size-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+              </TooltipTrigger>
+              <TooltipContent side="bottom" sideOffset={4}>
+                {newTabLabel}
+              </TooltipContent>
+            </Tooltip>
+            <DropdownMenuContent align="start" sideOffset={4} className="min-w-[240px]">
+              {NATIVE_CHAT_SIDE_PANEL_KINDS.map((kind) => {
+                const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
+                return [
+                  kind === 'side-chat' ? <DropdownMenuSeparator key={`${kind}-separator`} /> : null,
+                  <DropdownMenuItem key={kind} onSelect={() => openKind(kind)}>
+                    <Icon className="size-3.5" />
+                    {nativeChatSidePanelKindLabel(t, kind)}
+                  </DropdownMenuItem>
+                ]
+              })}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button type="button" variant="chat-tool" size="icon-sm" aria-label={newTabLabel}>
-              <Plus className="size-3.5" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" sideOffset={4}>
-            {NATIVE_CHAT_SIDE_PANEL_KINDS.map((kind) => {
-              const Icon = KIND_ICONS[kind]
-              return (
-                <DropdownMenuItem key={kind} onSelect={() => onOpenKind(kind)}>
-                  <Icon className="size-3.5" />
-                  {kindLabel(t, kind)}
-                </DropdownMenuItem>
-              )
-            })}
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <div className="min-w-0 flex-1" />
         <div className="flex shrink-0 items-center gap-0.5">
           <Tooltip>
             <TooltipTrigger asChild>
@@ -180,7 +212,7 @@ export function NativeChatSidePanel({
                 size="icon-sm"
                 aria-label={expandLabel}
                 aria-pressed={expanded}
-                onClick={onToggleExpanded}
+                onClick={() => setState((current) => ({ ...current, expanded: !current.expanded }))}
               >
                 {expanded ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
               </Button>
@@ -196,9 +228,9 @@ export function NativeChatSidePanel({
                 variant="chat-tool"
                 size="icon-sm"
                 aria-label={hideLabel}
-                onClick={onHide}
+                onClick={() => setState((current) => ({ ...current, open: false }))}
               >
-                <PanelRight className="size-3.5" />
+                <PanelRight className="size-4" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
@@ -210,13 +242,7 @@ export function NativeChatSidePanel({
       {activeTab ? (
         <NativeChatSidePanelContent kind={activeTab.kind} />
       ) : (
-        <SidePanelEmptyContent
-          title={t('components.native-chat.sidePanel.emptyTitle', 'Open a session tool')}
-          body={t(
-            'components.native-chat.sidePanel.emptyBody',
-            'Use + to open Changes, Browser, Files, Terminal, Side chat, or Background tasks here.'
-          )}
-        />
+        <SidePanelLauncher onOpenKind={openKind} />
       )}
     </aside>
   )

@@ -1,12 +1,4 @@
-import { useCallback, useContext, useEffect } from 'react'
-import {
-  NativeChatViewTabContext,
-  readNativeChatViewMemory,
-  useNativeChatViewState,
-  writeNativeChatViewMemory
-} from '../pane/ownership/native-chat-view-memory'
-import { useAppStoreEntry } from '@/store/use-app-store-keys'
-import { takeNativeChatSidePanelHandoff } from './native-chat-side-panel-handoff'
+import { useSyncExternalStore, type SetStateAction } from 'react'
 
 export const NATIVE_CHAT_SIDE_PANEL_KINDS = [
   'changes',
@@ -28,20 +20,33 @@ export type NativeChatSidePanelState = {
   open: boolean
   tabs: readonly NativeChatSidePanelTab[]
   activeTabId: string | null
-  width: number
+  /** Null keeps the default share of the session row; a number is a width the user dragged. */
+  width: number | null
   expanded: boolean
 }
+
+export const NATIVE_CHAT_SIDE_PANEL_MIN_WIDTH = 280
+/** Room the conversation keeps beside a dragged panel. */
+export const NATIVE_CHAT_SIDE_PANEL_RESERVED_WIDTH = 640
 
 export const DEFAULT_NATIVE_CHAT_SIDE_PANEL_STATE: NativeChatSidePanelState = {
   open: false,
   tabs: [],
   activeTabId: null,
-  width: 380,
+  width: null,
   expanded: false
 }
 
 export function sidePanelTabId(kind: NativeChatSidePanelKind): string {
   return kind
+}
+
+export function clampNativeChatSidePanelWidth(width: number, viewportWidth: number): number {
+  const max = Math.max(
+    NATIVE_CHAT_SIDE_PANEL_MIN_WIDTH,
+    viewportWidth - NATIVE_CHAT_SIDE_PANEL_RESERVED_WIDTH
+  )
+  return Math.round(Math.max(NATIVE_CHAT_SIDE_PANEL_MIN_WIDTH, Math.min(width, max)))
 }
 
 export function openNativeChatSidePanelKind(
@@ -57,61 +62,128 @@ export function openNativeChatSidePanelKind(
   }
 }
 
+export function selectNativeChatSidePanelTab(
+  state: NativeChatSidePanelState,
+  tabId: string
+): NativeChatSidePanelState {
+  if (state.activeTabId === tabId || !state.tabs.some((tab) => tab.id === tabId)) {
+    return state
+  }
+  return { ...state, activeTabId: tabId }
+}
+
+/** Closing the active tab focuses the last remaining tab, as the prototype does. */
 export function closeNativeChatSidePanelTab(
   state: NativeChatSidePanelState,
   tabId: string
 ): NativeChatSidePanelState {
-  const index = state.tabs.findIndex((tab) => tab.id === tabId)
-  if (index === -1) {
+  if (!state.tabs.some((tab) => tab.id === tabId)) {
     return state
   }
   const tabs = state.tabs.filter((tab) => tab.id !== tabId)
-  const activeTabId =
-    state.activeTabId === tabId
-      ? (tabs[Math.min(index, tabs.length - 1)]?.id ?? null)
-      : state.activeTabId
+  const activeTabId = state.activeTabId === tabId ? (tabs.at(-1)?.id ?? null) : state.activeTabId
   return { ...state, tabs, activeTabId }
 }
 
-/** The panel belongs to the conversation shown in this chat tab, so parking or switching panes keeps it with that session. */
-export function useNativeChatSidePanelState(): ReturnType<
-  typeof useNativeChatViewState<NativeChatSidePanelState>
-> {
-  const viewTab = useContext(NativeChatViewTabContext)
-  const conversation = viewTab?.conversation ?? 'unscoped'
-  const key = `side-panel:${conversation}`
-  const tabId = viewTab?.tabId
-  const selectTabCreatedAt = useCallback(
-    (tabs: readonly { id: string; createdAt: number }[] | undefined) =>
-      tabs?.find((tab) => tab.id === tabId)?.createdAt,
-    [tabId]
-  )
-  const tabCreatedAt = useAppStoreEntry(
-    'unifiedTabsByWorktree',
-    viewTab?.worktreeId ?? null,
-    selectTabCreatedAt
-  )
-  useEffect(() => {
-    if (!viewTab || tabCreatedAt === undefined) {
-      return
+export function closeOtherNativeChatSidePanelTabs(
+  state: NativeChatSidePanelState,
+  tabId: string
+): NativeChatSidePanelState {
+  const kept = state.tabs.filter((tab) => tab.id === tabId)
+  return kept.length === 0 ? state : { ...state, tabs: kept, activeTabId: tabId }
+}
+
+export function closeAllNativeChatSidePanelTabs(
+  state: NativeChatSidePanelState
+): NativeChatSidePanelState {
+  return state.tabs.length === 0 ? state : { ...state, tabs: [], activeTabId: null }
+}
+
+export function moveNativeChatSidePanelTab(
+  state: NativeChatSidePanelState,
+  tabId: string,
+  delta: -1 | 1
+): NativeChatSidePanelState {
+  const index = state.tabs.findIndex((tab) => tab.id === tabId)
+  const target = index + delta
+  if (index === -1 || target < 0 || target >= state.tabs.length) {
+    return state
+  }
+  const tabs = [...state.tabs]
+  ;[tabs[index], tabs[target]] = [tabs[target], tabs[index]]
+  return { ...state, tabs }
+}
+
+const STORAGE_KEY = 'manta.nativeChat.sidePanel.v1'
+
+type PersistedSidePanel = { open: boolean; width: number | null }
+
+function readPersisted(): PersistedSidePanel | null {
+  try {
+    const saved: unknown = JSON.parse(globalThis.localStorage?.getItem(STORAGE_KEY) ?? 'null')
+    if (typeof saved !== 'object' || saved === null) {
+      return null
     }
-    if (readNativeChatViewMemory(viewTab, key) !== undefined) {
-      return
+    const { open, width } = saved as Record<string, unknown>
+    return {
+      open: open === true,
+      width:
+        typeof width === 'number' && Number.isFinite(width) && width > 0 ? Math.round(width) : null
     }
-    const handedOff = takeNativeChatSidePanelHandoff(tabCreatedAt)
-    if (handedOff) {
-      writeNativeChatViewMemory(viewTab, key, handedOff)
-    }
-  }, [viewTab, key, tabCreatedAt])
-  return useNativeChatViewState(key, DEFAULT_NATIVE_CHAT_SIDE_PANEL_STATE)
+  } catch {
+    return null
+  }
+}
+
+function writePersisted(next: PersistedSidePanel): void {
+  try {
+    globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(next))
+  } catch {
+    // Storage can be full or unavailable; the panel still works for this window.
+  }
+}
+
+let state: NativeChatSidePanelState | null = null
+const listeners = new Set<() => void>()
+
+function read(): NativeChatSidePanelState {
+  if (state === null) {
+    state = { ...DEFAULT_NATIVE_CHAT_SIDE_PANEL_STATE, ...readPersisted() }
+  }
+  return state
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+export function setNativeChatSidePanelState(
+  action: SetStateAction<NativeChatSidePanelState>
+): void {
+  const current = read()
+  const next = typeof action === 'function' ? action(current) : action
+  if (Object.is(next, current)) {
+    return
+  }
+  state = next
+  if (next.open !== current.open || next.width !== current.width) {
+    writePersisted({ open: next.open, width: next.width })
+  }
+  for (const listener of listeners) {
+    listener()
+  }
+}
+
+/** One panel layout for the whole window: draft and session pages share it, and switching sessions keeps it. */
+export function useNativeChatSidePanelState(): [
+  NativeChatSidePanelState,
+  (action: SetStateAction<NativeChatSidePanelState>) => void
+] {
+  return [useSyncExternalStore(subscribe, read, read), setNativeChatSidePanelState]
 }
 
 export function useNativeChatSidePanelOpen(): [boolean, (open: boolean) => void] {
-  const [state, setState] = useNativeChatSidePanelState()
-  return [
-    state.open,
-    (open) => {
-      setState((current) => ({ ...current, open }))
-    }
-  ]
+  const [current, setState] = useNativeChatSidePanelState()
+  return [current.open, (open) => setState((prev) => ({ ...prev, open }))]
 }

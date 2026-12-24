@@ -30,13 +30,13 @@ import type { NativeChatComposerNotice } from '@/components/native-chat/composer
 import { NativeChatPaneFileDropSurface } from '@/components/native-chat/attachments/intake/NativeChatPaneFileDropSurface'
 import { NATIVE_CHAT_APPEARANCE_ROOT_CLASS } from '@/components/native-chat/appearance/native-chat-appearance-style'
 import { useNativeChatStoreAppearanceStyle } from '@/components/native-chat/appearance/use-native-chat-store-appearance-style'
-import { NativeChatSidePanelController } from '@/components/native-chat/side-panel/NativeChatSidePanelFrame'
+import { NativeChatSidePanelDock } from '@/components/native-chat/side-panel/NativeChatSidePanelFrame'
+import { useNativeChatSidePanelState } from '@/components/native-chat/side-panel/native-chat-side-panel-state'
 import { NEW_SESSION_DRAFT_SCOPE_KEY, setNewSessionDraftProject } from './new-session-draft-store'
 import { NewSessionSelectorBar } from './NewSessionSelectorBar'
 import { useNewSessionComposerOptions } from './use-new-session-composer-options'
 import { useNewSessionViewState } from './use-new-session-view-state'
 import { submitNewSessionDraft } from './submit-new-session-draft'
-import { useNewSessionSidePanelState } from './new-session-side-panel-state'
 
 async function runWithSubmittingFlag(
   setSubmitting: (next: boolean) => void,
@@ -250,8 +250,8 @@ export default function NewSessionView({
   const isSelectedHostConnecting =
     selectedHostOption !== null &&
     (selectedHostOption.isConnecting || connectingHostId === selectedHostOption.hostId)
-  const [sidePanelState, setSidePanelState] = useNewSessionSidePanelState()
-  const sidePanelExpanded = sidePanelState.open && sidePanelState.expanded === true
+  const [sidePanelState, setSidePanelState] = useNativeChatSidePanelState()
+  const sidePanelExpanded = sidePanelState.open && sidePanelState.expanded
   const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
 
   return (
@@ -281,7 +281,14 @@ export default function NewSessionView({
             <SyntaxColorSchemeContext.Provider value={syntaxColorScheme}>
               <div className="flex min-h-0 flex-1">
                 <div
-                  className={sidePanelExpanded ? 'hidden' : 'relative flex min-w-0 flex-1 flex-col'}
+                  className={
+                    sidePanelExpanded
+                      ? 'hidden'
+                      : cn(
+                          'relative flex min-w-0 flex-1 flex-col',
+                          sidePanelState.open && 'min-w-80'
+                        )
+                  }
                 >
                   <div className="absolute inset-x-0 top-0 z-20 flex h-[var(--orca-pane-title-height)] items-center justify-end border-b border-chat-composer-border px-2">
                     {!sidePanelState.open ? (
@@ -379,12 +386,7 @@ export default function NewSessionView({
                     </div>
                   </div>
                 </div>
-                {sidePanelState.open ? (
-                  <NativeChatSidePanelController
-                    state={sidePanelState}
-                    setState={setSidePanelState}
-                  />
-                ) : null}
+                <NativeChatSidePanelDock />
               </div>
             </SyntaxColorSchemeContext.Provider>
           </div>

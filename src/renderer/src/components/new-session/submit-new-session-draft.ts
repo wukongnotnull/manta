@@ -41,11 +41,6 @@ import {
   resetNewSessionDraftSelection
 } from './new-session-draft-store'
 import type { NewSessionProjectOption, NewSessionWorktreeMode } from './new-session-selector-types'
-import {
-  handoffNewSessionSidePanelState,
-  resetNewSessionSidePanelState
-} from './new-session-side-panel-state'
-import { clearNativeChatSidePanelHandoff } from '@/components/native-chat/side-panel/native-chat-side-panel-handoff'
 
 function readSnapshotSelectOption(
   snapshot: readonly SessionOptionDescriptor[],
@@ -90,7 +85,6 @@ function clearDraftAfterSubmit(): void {
     'immediate'
   )
   resetNewSessionDraftSelection()
-  resetNewSessionSidePanelState()
 }
 
 function toStructuredAttachments(
@@ -113,9 +107,6 @@ function launchInExistingWorkspace(args: {
   attachments?: StructuredAgentSessionAttachment[]
   skills: readonly AgentJournalSkillRef[]
 }): boolean {
-  if (args.surface === 'chat') {
-    handoffNewSessionSidePanelState()
-  }
   const outcome = launchAgentInNewTabWithOutcome({
     requestId: createNonSecureContextUuid(),
     agent: args.agent,
@@ -138,17 +129,7 @@ function launchInExistingWorkspace(args: {
     promptDelivery: 'auto-submit'
   })
   if (!outcome || 'refused' in outcome) {
-    clearNativeChatSidePanelHandoff()
     return false
-  }
-  if (!outcome.structuredSettlement) {
-    clearNativeChatSidePanelHandoff()
-  } else {
-    void outcome.structuredSettlement.then((settlement) => {
-      if (settlement.kind !== 'structured' && settlement.kind !== 'visibility-unknown') {
-        clearNativeChatSidePanelHandoff()
-      }
-    }, clearNativeChatSidePanelHandoff)
   }
   clearDraftAfterSubmit()
   return true
@@ -251,9 +232,6 @@ export async function submitNewSessionDraft(args: {
       route: agentLaunchRoute
     })
 
-    if (agentLaunchRoute === 'structured-native-chat') {
-      handoffNewSessionSidePanelState()
-    }
     useAppStore.getState().setActiveView('terminal')
     const creationId = runBackgroundWorktreeCreation({
       repoId,

@@ -4,6 +4,7 @@ import type {
   AgentJournalSubmission
 } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import type { AgentSessionLatestTurn } from '../../../../../shared/agent-session/agent-session-wire'
+import { cn } from '@/lib/class-names'
 import { NativeChatActivityPanel } from './NativeChatActivityPanel'
 import { useNativeChatActivityOpen } from './native-chat-activity-open'
 import { NativeChatSidePanelDock } from '../side-panel/NativeChatSidePanelFrame'
@@ -29,11 +30,15 @@ export function NativeChatActivityFrame({
 }): React.JSX.Element {
   const [open] = useNativeChatActivityOpen()
   const [sidePanelState] = useNativeChatSidePanelState()
-  const sidePanelExpanded = sidePanelState.open && sidePanelState.expanded === true
+  const sidePanelExpanded = sidePanelState.open && sidePanelState.expanded
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-row">
       <div
-        className={sidePanelExpanded ? 'hidden' : 'relative flex min-h-0 min-w-0 flex-1 flex-row'}
+        className={
+          sidePanelExpanded
+            ? 'hidden'
+            : cn('relative flex min-h-0 min-w-0 flex-1 flex-row', sidePanelState.open && 'min-w-80')
+        }
       >
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
         {open ? (
