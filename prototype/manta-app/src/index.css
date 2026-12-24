@@ -19,12 +19,8 @@
   }
 }
 
-/* Prototype-only proportions observed in local Claude 19.39161.4 (spec addendum,
-   second parity pass). Skill tokens stay untouched. */
+/* Prototype-only hover affordances. */
 @layer components {
-  .cds-app-shell {
-    --cds-sidebar-row-height: 34px;
-  }
   .cds-nav-hint {
     opacity: 0;
     transition: opacity 140ms ease;

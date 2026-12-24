@@ -106,11 +106,11 @@ export default function App() {
   const [createProjectOpen, setCreateProjectOpen] = useState(false);
 
   // Layout & panels
-  const [sidebarWidth, setSidebarWidth] = useState(320);
+  const [sidebarWidth, setSidebarWidth] = useState(288);
   const [manualCollapsed, setManualCollapsed] = useState(false);
   const [narrowCollapsed, setNarrowCollapsed] = useState(() =>
     typeof window !== "undefined"
-      ? window.matchMedia(`(max-width: ${RUNTIME_GUARDS.responsiveSidebarBreakpointPx}px)`).matches
+      ? window.matchMedia(`(max-width: ${RUNTIME_GUARDS.responsiveSidebarBreakpointPx - 1}px)`).matches
       : false
   );
   const [sidebarHoverOpen, setSidebarHoverOpen] = useState(false);
@@ -365,7 +365,7 @@ export default function App() {
   // Responsive <900px auto-collapse (preserving manual collapse)
   useEffect(() => {
     const mq = window.matchMedia(
-      `(max-width: ${RUNTIME_GUARDS.responsiveSidebarBreakpointPx}px)`
+      `(max-width: ${RUNTIME_GUARDS.responsiveSidebarBreakpointPx - 1}px)`
     );
     const onChange = (e: MediaQueryListEvent) => setNarrowCollapsed(e.matches);
     mq.addEventListener("change", onChange);

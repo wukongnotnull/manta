@@ -153,6 +153,7 @@
 }
 
 .cds-sidebar {
+  position: relative;
   width: var(--cds-sidebar-width);
   flex-shrink: 0;
   background: var(--cds-surface-0);
@@ -852,7 +853,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--cds-danger, #c83f3f);
+  background: var(--cds-danger);
 }
 
 .cds-sidebar-footer {

@@ -730,7 +730,7 @@ export function Sidebar({
             aria-label="Resize sidebar"
             className="absolute top-0 right-0 bottom-0 w-1.5 cursor-col-resize"
             onPointerDown={handleResizePointerDown}
-            onDoubleClick={() => onWidthChange(320)}
+            onDoubleClick={() => onWidthChange(288)}
           />
         )}
       </aside>
