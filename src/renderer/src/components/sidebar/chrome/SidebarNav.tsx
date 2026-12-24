@@ -135,21 +135,21 @@ const SidebarNav = React.memo(function SidebarNav({
 
   return (
     <div
-      className="flex flex-col gap-1 px-2.5 pt-2.5 pb-1.5"
+      className="flex flex-col gap-0.5 px-2.5 pt-2.5 pb-1.5"
       data-contextual-tour-target="sidebar-navigation"
     >
-      <Button
+      <button
         type="button"
-        variant={newSessionActive ? 'secondary' : 'default'}
-        size="sm"
         aria-current={newSessionActive ? 'page' : undefined}
         data-contextual-tour-target="workspace-create-control"
         onClick={openWorkspaceCreationComposerWithTourHandoff}
-        className="mb-1 w-full justify-start"
+        className="mb-1 flex h-9 w-full items-center gap-[9px] rounded-lg px-2.5 text-[13.5px] font-semibold text-(--cds-clay-emphasized) transition-colors duration-150 ease-swift hover:bg-worktree-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring motion-reduce:transition-none"
       >
-        <Plus className="size-4 shrink-0" strokeWidth={2.25} />
+        <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-(--cds-clay-emphasized)">
+          <Plus className="size-[15px] text-white" strokeWidth={2.25} />
+        </span>
         <span className="truncate">{t('sidebar.projectSessions.newSession', 'New session')}</span>
-      </Button>
+      </button>
       <Button
         type="button"
         variant="hit-zone"

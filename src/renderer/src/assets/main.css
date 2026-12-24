@@ -329,6 +329,7 @@
 /* open-claude-ui c89e1b38: surfaces run from the shell to raised controls. */
 :root {
   --cds-clay: #d97757;
+  --cds-clay-emphasized: #c6613f;
   --cds-surface-0: #f5f4ed;
   --sidebar-selection-mix: 8%;
   --cds-surface-1: #faf9f5;
