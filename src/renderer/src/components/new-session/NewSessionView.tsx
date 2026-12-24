@@ -1,5 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FolderPlus, Loader2 } from 'lucide-react'
+import { FolderPlus, Loader2, PanelRight } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -7,6 +7,7 @@ import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { parseExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { Button } from '@/components/ui/button'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { PaneCard } from '@/components/tab-group/panel/PaneCard'
 import {
   normalizeSyntaxColorScheme,
@@ -29,11 +30,13 @@ import type { NativeChatComposerNotice } from '@/components/native-chat/composer
 import { NativeChatPaneFileDropSurface } from '@/components/native-chat/attachments/intake/NativeChatPaneFileDropSurface'
 import { NATIVE_CHAT_APPEARANCE_ROOT_CLASS } from '@/components/native-chat/appearance/native-chat-appearance-style'
 import { useNativeChatStoreAppearanceStyle } from '@/components/native-chat/appearance/use-native-chat-store-appearance-style'
+import { NativeChatSidePanelController } from '@/components/native-chat/side-panel/NativeChatSidePanelFrame'
 import { NEW_SESSION_DRAFT_SCOPE_KEY, setNewSessionDraftProject } from './new-session-draft-store'
 import { NewSessionSelectorBar } from './NewSessionSelectorBar'
 import { useNewSessionComposerOptions } from './use-new-session-composer-options'
 import { useNewSessionViewState } from './use-new-session-view-state'
 import { submitNewSessionDraft } from './submit-new-session-draft'
+import { useNewSessionSidePanelState } from './new-session-side-panel-state'
 
 async function runWithSubmittingFlag(
   setSubmitting: (next: boolean) => void,
@@ -247,6 +250,8 @@ export default function NewSessionView({
   const isSelectedHostConnecting =
     selectedHostOption !== null &&
     (selectedHostOption.isConnecting || connectingHostId === selectedHostOption.hostId)
+  const [sidePanelState, setSidePanelState] = useNewSessionSidePanelState()
+  const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
 
   return (
     <div
@@ -273,77 +278,108 @@ export default function NewSessionView({
             data-native-chat-scheme={appearanceStyle.colorScheme}
           >
             <SyntaxColorSchemeContext.Provider value={syntaxColorScheme}>
-              <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-y-auto px-3 py-6 sm:px-6">
-                <div className="w-full max-w-(--chat-content-max-width)">
-                  <div className="mb-5 text-center">
-                    <h1 className="text-title font-semibold tracking-tight text-chat-foreground-strong">
-                      {t('components.newSession.heading', 'Start a new session')}
-                    </h1>
-                    {!hostConnected && selectedHostOption ? (
-                      <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-chat-foreground-faint">
-                        <span>
-                          {t(
-                            'components.newSession.submit.hostDisconnected',
-                            'Connect to the selected host before sending'
-                          )}
-                        </span>
-                        {selectedHostOption.connectAction ? (
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="xs"
-                            disabled={isSelectedHostConnecting}
-                            onClick={() => void viewState.handleConnectHost(selectedHostOption)}
-                          >
-                            {isSelectedHostConnecting ? (
-                              <>
-                                <Loader2 className="size-3 animate-spin" aria-hidden />
-                                <span>
-                                  {t('components.newSession.host.connecting', 'Connecting…')}
-                                </span>
-                              </>
-                            ) : (
-                              <span>{t('components.newSession.host.connect', 'Connect')}</span>
-                            )}
-                          </Button>
-                        ) : null}
-                      </div>
-                    ) : projectOptions.length === 0 && hostConnected && !projectLocked ? (
-                      <div className="mt-2 flex items-center justify-center gap-2 text-xs text-chat-foreground-faint">
-                        <span>
-                          {t(
-                            'components.newSession.emptyHostPrompt',
-                            'Add a project on this host to start chatting.'
-                          )}
-                        </span>
+              <div className="flex min-h-0 flex-1">
+                <div className="relative flex min-w-0 flex-1 flex-col">
+                  <div className="absolute top-3 right-3 z-20">
+                    <Tooltip>
+                      <TooltipTrigger asChild>
                         <Button
                           type="button"
-                          variant="outline"
-                          size="xs"
-                          onClick={handleOpenAddProject}
+                          variant="chat-tool"
+                          size="icon-sm"
+                          aria-label={sidePanelLabel}
+                          aria-pressed={sidePanelState.open}
+                          onClick={() =>
+                            setSidePanelState((current) => ({ ...current, open: !current.open }))
+                          }
                         >
-                          <FolderPlus className="size-3" aria-hidden />
-                          <span>
-                            {t('components.newSession.project.newProject', 'New project')}
-                          </span>
+                          <PanelRight className="size-3.5" />
                         </Button>
-                      </div>
-                    ) : null}
+                      </TooltipTrigger>
+                      <TooltipContent side="bottom" sideOffset={4}>
+                        {sidePanelLabel}
+                      </TooltipContent>
+                    </Tooltip>
                   </div>
-                  <NativeChatComposer
-                    ref={composerRef}
-                    terminalTabId={NEW_SESSION_DRAFT_SCOPE_KEY}
-                    paneKey={NEW_SESSION_DRAFT_SCOPE_KEY}
-                    draftScopeKey={NEW_SESSION_DRAFT_SCOPE_KEY}
-                    targetPtyId={null}
-                    agent={composerOptions.agent}
-                    canSend={!submitting}
-                    structuredTransport={transport}
-                    notices={notices}
-                    composerHeader={selectorBar}
-                    hideWorkspaceFooter
-                  />
+                  <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-y-auto px-3 py-6 sm:px-6">
+                    <div className="w-full max-w-(--chat-content-max-width)">
+                      <div className="mb-5 text-center">
+                        <h1 className="text-title font-semibold tracking-tight text-chat-foreground-strong">
+                          {t('components.newSession.heading', 'Start a new session')}
+                        </h1>
+                        {!hostConnected && selectedHostOption ? (
+                          <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-chat-foreground-faint">
+                            <span>
+                              {t(
+                                'components.newSession.submit.hostDisconnected',
+                                'Connect to the selected host before sending'
+                              )}
+                            </span>
+                            {selectedHostOption.connectAction ? (
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="xs"
+                                disabled={isSelectedHostConnecting}
+                                onClick={() => void viewState.handleConnectHost(selectedHostOption)}
+                              >
+                                {isSelectedHostConnecting ? (
+                                  <>
+                                    <Loader2 className="size-3 animate-spin" aria-hidden />
+                                    <span>
+                                      {t('components.newSession.host.connecting', 'Connecting…')}
+                                    </span>
+                                  </>
+                                ) : (
+                                  <span>{t('components.newSession.host.connect', 'Connect')}</span>
+                                )}
+                              </Button>
+                            ) : null}
+                          </div>
+                        ) : projectOptions.length === 0 && hostConnected && !projectLocked ? (
+                          <div className="mt-2 flex items-center justify-center gap-2 text-xs text-chat-foreground-faint">
+                            <span>
+                              {t(
+                                'components.newSession.emptyHostPrompt',
+                                'Add a project on this host to start chatting.'
+                              )}
+                            </span>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="xs"
+                              onClick={handleOpenAddProject}
+                            >
+                              <FolderPlus className="size-3" aria-hidden />
+                              <span>
+                                {t('components.newSession.project.newProject', 'New project')}
+                              </span>
+                            </Button>
+                          </div>
+                        ) : null}
+                      </div>
+                      <NativeChatComposer
+                        ref={composerRef}
+                        terminalTabId={NEW_SESSION_DRAFT_SCOPE_KEY}
+                        paneKey={NEW_SESSION_DRAFT_SCOPE_KEY}
+                        draftScopeKey={NEW_SESSION_DRAFT_SCOPE_KEY}
+                        targetPtyId={null}
+                        agent={composerOptions.agent}
+                        canSend={!submitting}
+                        structuredTransport={transport}
+                        notices={notices}
+                        composerHeader={selectorBar}
+                        hideWorkspaceFooter
+                      />
+                    </div>
+                  </div>
                 </div>
+                {sidePanelState.open ? (
+                  <NativeChatSidePanelController
+                    state={sidePanelState}
+                    setState={setSidePanelState}
+                  />
+                ) : null}
               </div>
             </SyntaxColorSchemeContext.Provider>
           </div>

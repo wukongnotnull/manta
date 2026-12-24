@@ -21871,6 +21871,22 @@
         "emptyTitle": "这里还没有内容",
         "emptyBody": "智能体产出的文件和使用的工具会显示在这里。"
       },
+      "sidePanel": {
+        "toggle": "侧边面板",
+        "changes": "变更",
+        "browser": "浏览器",
+        "files": "文件",
+        "terminal": "终端",
+        "sideChat": "侧边聊天",
+        "backgroundTasks": "后台任务",
+        "contentPending": "此会话工具将在面板集成完成后显示在这里。",
+        "newTab": "新建标签页",
+        "hide": "隐藏侧边面板",
+        "panel": "侧边面板",
+        "closeTab": "关闭标签页",
+        "emptyTitle": "打开会话工具",
+        "emptyBody": "使用 + 在这里打开变更、浏览器、文件、终端、侧边聊天或后台任务。"
+      },
       "install": {
         "checking": "正在检查 {{agent}} 是否已在此主机上就绪…",
         "cliInstall": "安装",

@@ -41,6 +41,7 @@ import {
   resetNewSessionDraftSelection
 } from './new-session-draft-store'
 import type { NewSessionProjectOption, NewSessionWorktreeMode } from './new-session-selector-types'
+import { resetNewSessionSidePanelState } from './new-session-side-panel-state'
 
 function readSnapshotSelectOption(
   snapshot: readonly SessionOptionDescriptor[],
@@ -85,6 +86,7 @@ function clearDraftAfterSubmit(): void {
     'immediate'
   )
   resetNewSessionDraftSelection()
+  resetNewSessionSidePanelState()
 }
 
 function toStructuredAttachments(
