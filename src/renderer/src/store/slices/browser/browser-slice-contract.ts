@@ -168,6 +168,8 @@ export type BrowserSlice = {
     url: string,
     options?: CreateBrowserTabOptions
   ) => BrowserWorkspace
+  /** Browser backing records without a workspace-layout tab, for surfaces embedded inside another pane. */
+  createEmbeddedBrowserTab: (worktreeId: string, url: string, title?: string) => BrowserWorkspace
   openNewBrowserTabInActiveWorkspace: (
     groupId: string,
     splitDirection?: TabSplitDirection
