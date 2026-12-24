@@ -91,7 +91,10 @@ export function useWorktreeJumpPaletteController({
     ...storeState,
     ...othersLocal,
     ...filter,
-    visible: visible && !scoped
+    visible:
+      visible &&
+      !scoped &&
+      (localState.resultTypeFilter === 'all' || localState.resultTypeFilter === 'tasks')
   })
   const worktrees = useWorktreeJumpPaletteWorktrees({
     ...storeState,

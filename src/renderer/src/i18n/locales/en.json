@@ -3586,6 +3586,20 @@
       "ariaActiveCount_one": "Filter: {{count}} active.",
       "ariaActiveCount_other": "Filter: {{count}} active."
     },
+    "typeFilter": {
+      "emptyTitle": "No results in this type",
+      "emptySubtitle": "Switch to All or another type above."
+    },
+    "typeTabs": {
+      "all": "All",
+      "sessions": "Sessions",
+      "code": "Code",
+      "projects": "Projects",
+      "tasks": "Tasks",
+      "actions": "Actions",
+      "label": "Result type",
+      "footerLabel": "Type"
+    },
     "taskUrl": {
       "loadingHint": "Loading {{value0}}…",
       "createHint": "Create worktree from {{value0}}",

@@ -35,6 +35,7 @@ export type PaletteExtraResult = {
 
 /** The Bots source's id: the @ scope lists it alone. */
 export const BOT_PALETTE_SOURCE_ID = 'bots'
+export const BOT_TEMPLATE_PALETTE_SOURCE_ID = 'bot-templates'
 
 /** One section a source contributes, with its rows for the current query. */
 export type PaletteExtraSource = {

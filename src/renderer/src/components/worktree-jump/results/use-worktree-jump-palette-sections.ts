@@ -32,6 +32,7 @@ import type { WorktreeJumpPaletteQuickActions } from '../workspaces/use-worktree
 import type { WorktreeJumpPaletteRecentTabs } from '../tabs/use-worktree-jump-palette-recent-tabs'
 import type { WorktreeJumpPaletteWorktrees } from '../workspaces/use-worktree-jump-palette-worktrees'
 import type { VisiblePaletteExtraSection } from './worktree-jump-palette-extra-list-entries'
+import { useWorktreeJumpPaletteTypeFilteredInputs } from './use-worktree-jump-palette-type-filtered-inputs'
 import type { WorktreeJumpPaletteExtraResults } from './use-worktree-jump-palette-extra-results'
 
 type WorktreeJumpPaletteSectionsInput = WorktreeJumpPaletteOpenTabs &
@@ -41,6 +42,7 @@ type WorktreeJumpPaletteSectionsInput = WorktreeJumpPaletteOpenTabs &
   Pick<WorktreeJumpPaletteWorktrees, 'hasQuery'> &
   Pick<WorktreeJumpPaletteExtraResults, 'extraSections'> & { scoped: boolean } & Pick<
     WorktreeJumpPaletteLocalState,
+    | 'resultTypeFilter'
     | 'createWorktreeName'
     | 'showCreateAction'
     | 'expandedSectionCaps'
@@ -54,12 +56,13 @@ export function useWorktreeJumpPaletteSections({
   scoped,
   hasQuery,
   worktreeItems: _unusedWorktreeItems,
-  openTabItems,
-  recentTabItems,
+  openTabItems: unfilteredOpenTabItems,
+  recentTabItems: unfilteredRecentTabItems,
   recentTabsReady,
-  projectTargetItems,
-  middleItems,
-  extraSections,
+  projectTargetItems: unfilteredProjectTargetItems,
+  middleItems: unfilteredMiddleItems,
+  extraSections: unfilteredExtraSections,
+  resultTypeFilter,
   createWorktreeName,
   showCreateAction: _unusedShowCreateAction,
   expandedSectionCaps,
@@ -67,6 +70,16 @@ export function useWorktreeJumpPaletteSections({
   selectedItemId
 }: WorktreeJumpPaletteSectionsInput) {
   const worktreeItems = EMPTY_WORKTREE_ITEMS
+  const { openTabItems, recentTabItems, projectTargetItems, middleItems, extraSections } =
+    useWorktreeJumpPaletteTypeFilteredInputs({
+      resultTypeFilter: scoped ? 'all' : resultTypeFilter,
+      openTabItems: unfilteredOpenTabItems,
+      recentTabItems: unfilteredRecentTabItems,
+      projectTargetItems: unfilteredProjectTargetItems,
+      middleItems: unfilteredMiddleItems,
+      extraSections: unfilteredExtraSections
+    })
+
   const showCreateAction = false
   const openTabsLeadSections = useMemo(() => {
     if (!hasQuery) {

@@ -58,6 +58,11 @@ export function WorktreeJumpPaletteFooter({
           </span>
         ) : (
           <>
+            <span className="hidden items-center gap-[3px] whitespace-nowrap @[441px]/palette:inline-flex">
+              <FooterKey compact>←</FooterKey>
+              <FooterKey compact>→</FooterKey>
+              <span>{t('worktreeJumpPalette.typeTabs.footerLabel', 'Type')}</span>
+            </span>
             {showFilterHint ? (
               <span className="inline-flex items-center gap-[3px] whitespace-nowrap">
                 <FooterKey compact>{t('worktreeJumpPalette.filter.tabKey', 'Tab')}</FooterKey>

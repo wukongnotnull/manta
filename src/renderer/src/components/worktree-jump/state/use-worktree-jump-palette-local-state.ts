@@ -10,6 +10,7 @@ import { parseCmdJTaskSourceUrl } from '@/lib/workspace/search/worktrees/worktre
 import { getWorktreePaletteCreateActionState } from '@/lib/workspace/search/worktrees/worktree-palette-create-action'
 import type { CmdJActiveGroupSnapshot } from '@/components/cmd-j/quick-action-context'
 import type { WorkspaceVisibleTabType } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
+import type { WorktreeJumpPaletteTypeFilter } from '../results/worktree-jump-palette-type-filter'
 
 export function useWorktreeJumpPaletteLocalState({
   createLookupGuard
@@ -67,6 +68,7 @@ export function useWorktreeJumpPaletteLocalState({
   const [filterSelection, setFilter] = useState<PaletteFilterSelection>(
     readWorktreeJumpPaletteOpeningFilter
   )
+  const [resultTypeFilter, setResultTypeFilter] = useState<WorktreeJumpPaletteTypeFilter>('all')
   const [dialogElement, setDialogElement] = useState<HTMLElement | null>(null)
   const previousWorktreeIdRef = useRef<string | null>(null)
   const previousActiveTabTypeRef = useRef<WorkspaceVisibleTabType>('terminal')
@@ -94,6 +96,7 @@ export function useWorktreeJumpPaletteLocalState({
       setQuery(seededQuery)
       setSelectedItemId('')
       setFilter(readWorktreeJumpPaletteOpeningFilter())
+      setResultTypeFilter('all')
       setScope('all')
       setScopeHeldQuery('')
     }
@@ -125,6 +128,8 @@ export function useWorktreeJumpPaletteLocalState({
     explicitSelectionRef,
     filterSelection,
     setFilter,
+    resultTypeFilter,
+    setResultTypeFilter,
     dialogElement,
     setDialogElement,
     previousWorktreeIdRef,

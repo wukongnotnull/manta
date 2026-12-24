@@ -28,6 +28,8 @@ import {
   getWorktreeJumpPaletteResultCount
 } from './results/worktree-jump-palette-empty-state'
 import { WorktreeJumpPaletteFooter } from './worktree-jump-palette-footer'
+import { WorktreeJumpPaletteTypeTabs } from './worktree-jump-palette-type-tabs'
+import { stepPaletteTypeFilter } from './results/worktree-jump-palette-type-filter'
 
 const RESULT_KEYS = new Set(['Enter', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'PageDown', 'PageUp'])
 
@@ -59,6 +61,12 @@ export function WorktreeJumpPaletteSurface({
   // Task sources may still answer: say so now instead of implying nothing matched.
   const awaitingTaskResults = resultCount === 0 && controller.taskSearchPending
   const { scoped, botsEnabled } = controller.botScope
+  const handleResultTypeFilterChange = (next: typeof controller.resultTypeFilter): void => {
+    pendingEnter.cancel()
+    controller.explicitSelectionRef.current = null
+    controller.setResultTypeFilter(next)
+    controller.listRef.current?.scrollTo(0, 0)
+  }
   const scopeHintId = 'worktree-jump-palette-bot-scope-hint'
   const placeholder = scoped
     ? t('bots.palette.scopedPlaceholder', 'Search bots...')
@@ -149,6 +157,25 @@ export function WorktreeJumpPaletteSurface({
             return
           }
           if (
+            !scoped &&
+            controller.query === '' &&
+            (event.key === 'ArrowRight' || event.key === 'ArrowLeft') &&
+            !event.shiftKey &&
+            !event.ctrlKey &&
+            !event.metaKey &&
+            !event.altKey &&
+            !event.nativeEvent.isComposing
+          ) {
+            handleResultTypeFilterChange(
+              stepPaletteTypeFilter(
+                controller.resultTypeFilter,
+                event.key === 'ArrowRight' ? 1 : -1
+              )
+            )
+            event.preventDefault()
+            return
+          }
+          if (
             event.key === 'Tab' &&
             !event.shiftKey &&
             !event.ctrlKey &&
@@ -218,6 +245,12 @@ export function WorktreeJumpPaletteSurface({
           {t('bots.palette.scopeHint', 'Type @ to show only bots')}
         </span>
       ) : null}
+      {scoped ? null : (
+        <WorktreeJumpPaletteTypeTabs
+          value={controller.resultTypeFilter}
+          onChange={handleResultTypeFilterChange}
+        />
+      )}
       {/* Paused while showing only bots, so nothing here can edit a filter that isn't applied. */}
       {scoped ? null : (
         <PaletteFilterChips

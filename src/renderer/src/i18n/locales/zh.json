@@ -2450,6 +2450,20 @@
       "ariaActiveCount_other": "筛选：已启用 {{count}} 个",
       "ariaActiveCount_one": "筛选器：已启用 {{count}} 项。"
     },
+    "typeFilter": {
+      "emptyTitle": "此类型下没有结果",
+      "emptySubtitle": "切换到上方的“全部”或其他类型。"
+    },
+    "typeTabs": {
+      "all": "全部",
+      "sessions": "会话",
+      "code": "代码",
+      "projects": "项目",
+      "tasks": "任务",
+      "actions": "操作",
+      "label": "结果类型",
+      "footerLabel": "类型"
+    },
     "linearIssue": {
       "createLabel": "从 Linear 议题 {{value0}} 创建工作树：{{value1}}",
       "pendingLabel": "从 Linear 议题 {{value0}} 创建工作树",

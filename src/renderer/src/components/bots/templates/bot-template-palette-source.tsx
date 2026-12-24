@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import {
+  BOT_TEMPLATE_PALETTE_SOURCE_ID,
   matchPaletteExtraFields,
   type PaletteExtraResult,
   type PaletteExtraSource
@@ -66,7 +67,7 @@ export function useBotTemplatePaletteSource({
     () =>
       shown
         ? {
-            id: 'bot-templates',
+            id: BOT_TEMPLATE_PALETTE_SOURCE_ID,
             sectionLabel: (translate) => translate('bots.templates.title', 'Bot templates'),
             emptyQueryCap: 0,
             typedPlacement: 'after-workspaces',

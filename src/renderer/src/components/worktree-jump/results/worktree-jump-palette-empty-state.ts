@@ -1,18 +1,28 @@
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { WorktreeJumpPaletteController } from '../use-worktree-jump-palette-controller'
+import type { PaletteItem } from '../worktree-jump-palette-model'
+import { matchesPaletteTypeFilter } from './worktree-jump-palette-type-filter'
 
 export function getWorktreeJumpPaletteResultCount(
   controller: WorktreeJumpPaletteController
 ): number {
-  return controller.hasQuery
-    ? controller.worktreeItems.length +
-        controller.projectTargetItems.length +
-        controller.middleItems.length +
-        controller.openTabItems.length +
-        controller.taskItems.length +
-        controller.extraSections.reduce((count, section) => count + section.items.length, 0)
-    : controller.selectableItems.length
+  if (!controller.hasQuery) {
+    return controller.selectableItems.length
+  }
+  const matchesType = (item: PaletteItem): boolean =>
+    matchesPaletteTypeFilter(item, controller.resultTypeFilter)
+  return (
+    controller.worktreeItems.filter(matchesType).length +
+    controller.projectTargetItems.filter(matchesType).length +
+    controller.middleItems.filter(matchesType).length +
+    controller.openTabItems.filter(matchesType).length +
+    controller.taskItems.filter(matchesType).length +
+    controller.extraSections.reduce(
+      (count, section) => count + section.items.filter(matchesType).length,
+      0
+    )
+  )
 }
 
 export function getWorktreeJumpPaletteEmptyState(
@@ -28,6 +38,15 @@ export function getWorktreeJumpPaletteEmptyState(
       subtitle: t(
         'worktreeJumpPalette.filter.emptySubtitle',
         'Clear the filter above, or widen it to more hosts and projects.'
+      )
+    }
+  }
+  if (controller.resultTypeFilter !== 'all') {
+    return {
+      title: t('worktreeJumpPalette.typeFilter.emptyTitle', 'No results in this type'),
+      subtitle: t(
+        'worktreeJumpPalette.typeFilter.emptySubtitle',
+        'Switch to All or another type above.'
       )
     }
   }
