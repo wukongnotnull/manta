@@ -1,5 +1,6 @@
 import { handlePaletteButtonKeyDown } from '@/components/cmd-j/palette-button-keydown'
 import React from 'react'
+import { Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { translate } from '@/i18n/i18n'
@@ -144,7 +145,7 @@ export function PaletteOpenTabPrimaryLine({
       <span
         data-slot="palette-open-tab-title"
         className={cn(
-          'truncate text-sm font-semibold tracking-[-0.01em] text-foreground',
+          'truncate text-sm font-medium tracking-[-0.01em] text-foreground',
           showSecondary ? 'max-w-[62%] shrink-0' : 'min-w-0'
         )}
       >
@@ -241,7 +242,7 @@ export function PaletteLocationChip({
     <span
       data-slot="palette-location-chip"
       className={cn(
-        'inline-flex min-w-0 max-w-[260px] items-center gap-1.5 overflow-hidden rounded-md border border-border bg-muted px-2 py-1 text-2xs font-semibold leading-none text-foreground',
+        'inline-flex min-w-0 max-w-[260px] items-center gap-1.5 overflow-hidden text-[11px] font-medium leading-none text-muted-foreground',
         className
       )}
     >
@@ -289,11 +290,10 @@ export function PaletteState({
   subtitle: string
 }): React.JSX.Element {
   return (
-    <div className="flex items-center justify-center px-5 py-9 text-center">
-      <div>
-        <p className="text-sm font-medium leading-5 text-muted-foreground">{title}</p>
-        {subtitle ? <p className="mt-1 text-xs text-muted-foreground">{subtitle}</p> : null}
-      </div>
+    <div className="flex flex-col items-center justify-center gap-1.5 px-4 py-7 text-center">
+      <Search className="size-6 text-muted-foreground" strokeWidth={1.75} aria-hidden="true" />
+      <p className="text-sm font-medium leading-5 text-muted-foreground">{title}</p>
+      {subtitle ? <p className="text-xs text-muted-foreground">{subtitle}</p> : null}
     </div>
   )
 }
@@ -308,10 +308,9 @@ export function FooterKey({
   return (
     <span
       className={cn(
-        'border border-border/60 bg-muted/35 font-medium text-foreground/85',
         compact
-          ? 'inline-flex h-[17px] min-w-[16px] items-center justify-center rounded-[4px] px-[3.5px] text-[9.5px] leading-none'
-          : 'rounded-full px-2 py-0.5 text-3xs'
+          ? 'inline-flex h-[17px] min-w-[16px] items-center justify-center rounded-sm border border-border/60 bg-card px-[3.5px] text-[9.5px] leading-none text-muted-foreground @[441px]/palette:h-[18px] @[441px]/palette:min-w-[18px] @[441px]/palette:px-1.5 @[441px]/palette:font-mono @[441px]/palette:text-[10.5px]'
+          : 'rounded-full border border-border/60 bg-muted/35 px-2 py-0.5 text-3xs font-medium text-foreground/85'
       )}
     >
       {children}

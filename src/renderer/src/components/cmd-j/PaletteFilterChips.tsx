@@ -53,7 +53,7 @@ export default function PaletteFilterChips({
     <div
       ref={syncCommandPaletteGutterTarget}
       data-slot="palette-filter-chips"
-      className="mt-2 flex h-6 shrink-0 items-center gap-1.5 pl-[25px] pr-[calc(25px+var(--palette-scrollbar-gutter,0px))] text-[11px] text-muted-foreground"
+      className="mt-1 flex h-8 shrink-0 items-center gap-1.5 border-b border-border/60 pl-[25px] pr-[calc(25px+var(--palette-scrollbar-gutter,0px))] text-[11px] text-muted-foreground"
     >
       {/* Why: a fixed anchor the eye can find at one filter, where a bare muted line vanishes. */}
       <ListFilter className="size-3 shrink-0" aria-hidden="true" />

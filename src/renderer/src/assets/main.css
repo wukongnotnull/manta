@@ -40,6 +40,10 @@
 
 /* Not inline: the chat root rescales these, so utilities must read the variables. */
 @theme {
+  /* Prototype serif face for page titles; the custom families fall through to system serifs. */
+  --font-prose:
+    'Anthropic Serif', 'Newsreader', 'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC',
+    'Songti SC', 'STSong', ui-serif, Georgia, 'Times New Roman', serif;
   --text-control-xs: 0.71875rem;
   --text-footnote: 0.8125rem;
   --text-heading: 0.9375rem;
@@ -336,6 +340,7 @@
   --cds-surface-2: #ffffff;
   --cds-surface-3: #ffffff;
   --cds-surface-popover: #ffffff;
+  --cds-backdrop: rgb(20 20 19 / 0.04);
   --cds-text-primary: #141413;
   --cds-text-secondary: #5e5d59;
   --cds-fill-neutral: #f0eee6;
@@ -353,6 +358,7 @@
   --cds-surface-2: #30302e;
   --cds-surface-3: #30302e;
   --cds-surface-popover: #30302e;
+  --cds-backdrop: rgb(0 0 0 / 0.1);
   --cds-text-primary: #f0efec;
   --cds-text-secondary: #c2c0b6;
   --cds-fill-neutral: var(--cds-surface-3);
@@ -3342,6 +3348,21 @@ html.native-shell .app-layout {
   background: var(--jump-palette-selection-surface);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 16%, transparent);
   color: var(--accent-foreground);
+}
+
+/* Cmd+J follows the reference palette's quieter selected row. */
+.jump-palette-command [data-slot='command-item'][data-selected='true'],
+.jump-palette-command [role='option'][data-selected='true'] {
+  --jump-palette-selection-surface: color-mix(in srgb, var(--foreground) 9%, var(--card));
+  background: var(--jump-palette-selection-surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 12%, transparent);
+}
+
+.dark .jump-palette-command [data-slot='command-item'][data-selected='true'],
+.dark .jump-palette-command [role='option'][data-selected='true'] {
+  --jump-palette-selection-surface: color-mix(in srgb, var(--foreground) 11%, var(--card));
+  background: var(--jump-palette-selection-surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 12%, transparent);
 }
 
 /* Why: the split-pane landing card and the agent picker's pane are flat surfaces (some inside

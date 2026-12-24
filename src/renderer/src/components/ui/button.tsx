@@ -197,8 +197,9 @@ const buttonVariants = cva(
         // Icon form of `toolbar`, for a rail page's 28px bands.
         'icon-toolbar': 'size-7 rounded-md',
         // The chat composer's round Send/Stop/Steer, and its compact form for one-line boxes.
-        'icon-round': 'size-8 rounded-full pointer-coarse:size-10',
-        'icon-round-compact': 'size-6 rounded-full pointer-coarse:size-8',
+        'icon-round': 'size-8 rounded-[10px] pointer-coarse:size-10 pointer-coarse:rounded-xl',
+        'icon-round-compact':
+          'size-6 rounded-lg pointer-coarse:size-8 pointer-coarse:rounded-[10px]',
         'icon-lg': 'size-10 rounded-xl',
         // Matches the tab strip's 26px pill height (--pill-height).
         'strip-pill':

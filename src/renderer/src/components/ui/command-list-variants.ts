@@ -37,7 +37,7 @@ export const commandItemVariants = cva('', {
     shape: {
       default: '',
       'palette-row':
-        'group mx-0.5 flex cursor-pointer items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-left transition-[background-color,border-color,box-shadow] data-[selected=true]:border-border data-[selected=true]:bg-accent data-[selected=true]:text-foreground'
+        'group mx-0.5 flex cursor-pointer items-center gap-3 rounded-lg border border-transparent px-3! py-2! text-left transition-[background-color,border-color,box-shadow] data-[selected=true]:border-border data-[selected=true]:bg-accent data-[selected=true]:text-foreground'
     },
     emphasis: { default: '', pinned: 'bg-muted/35' }
   },
@@ -60,7 +60,8 @@ export const commandInputVariants = cva('flex items-center bg-muted/30 px-3 py-1
       pill: 'h-9 rounded-md border border-transparent bg-muted/70 px-2.5 py-0 transition-[background-color,border-color] focus-within:border-border focus-within:bg-background',
       // 36px search over `picker` rows; px-2.5 puts the icon on the rows' check column.
       picker: 'h-9 border-b border-border px-2.5 py-0',
-      palette: 'rounded-lg border border-border bg-field px-3 py-1 shadow-xs'
+      palette:
+        'h-[52px] border-b border-border/70 bg-transparent pl-[25px] pr-[calc(25px+var(--palette-scrollbar-gutter,0px))] py-0'
     }
   },
   defaultVariants: { variant: 'default' }

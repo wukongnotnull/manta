@@ -42,7 +42,7 @@ function CategoryRoot({
             >
               <span className="min-w-0 flex-1 truncate text-foreground">{group.heading}</span>
               {selectedCount > 0 ? (
-                <span className="rounded-full bg-primary/85 px-1.5 text-[10px] font-semibold tabular-nums text-primary-foreground">
+                <span className="rounded-full bg-foreground/10 px-1.5 text-[10px] font-semibold tabular-nums text-foreground">
                   {selectedCount}
                 </span>
               ) : (
@@ -180,7 +180,7 @@ export default function PaletteFilterMenu({
       <ListFilter className="size-3.5" aria-hidden="true" />
       <span>{t('worktreeJumpPalette.filter.label', 'Filter')}</span>
       {active ? (
-        <span className="rounded-full bg-primary/85 px-1.5 text-[10px] font-semibold tabular-nums text-primary-foreground">
+        <span className="rounded-full bg-foreground/10 px-1.5 text-[10px] font-semibold tabular-nums text-foreground">
           {selectionCount}
         </span>
       ) : null}
@@ -196,7 +196,7 @@ export default function PaletteFilterMenu({
           <span className="ml-2 inline-flex opacity-50">
             <Button
               type="button"
-              variant={active ? 'secondary' : 'outline'}
+              variant={active ? 'secondary' : 'ghost-muted'}
               size="xs"
               aria-label={t('worktreeJumpPalette.filter.trigger', 'Filter results')}
               onKeyDown={handlePaletteButtonKeyDown}
@@ -222,7 +222,7 @@ export default function PaletteFilterMenu({
       <PopoverTrigger asChild>
         <Button
           type="button"
-          variant={active ? 'secondary' : 'outline'}
+          variant={active ? 'secondary' : 'ghost-muted'}
           size="xs"
           aria-label={t('worktreeJumpPalette.filter.trigger', 'Filter results')}
           data-active={active ? 'true' : undefined}

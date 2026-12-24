@@ -114,7 +114,7 @@ export function WorktreeJumpPaletteWorktreeRow({
                   )}
                 </span>
               )}
-              <span className="truncate text-[14px] font-semibold text-foreground">
+              <span className="truncate text-[14px] font-medium text-foreground">
                 <HighlightedText text={worktreeLabel} matchRanges={entry.match.displayNameRanges} />
               </span>
               {sessionAge ? (
@@ -166,7 +166,7 @@ export function WorktreeJumpPaletteWorktreeRow({
             {markerWindowKey ? <WindowMarkerBadge windowKey={markerWindowKey} /> : null}
             <PaletteHostBadgeChip badge={hostBadge} />
             {repoName && (
-              <span className="inline-flex max-w-[180px] items-center gap-1.5 rounded-md border border-border bg-muted px-2 py-1 text-[11px] font-semibold leading-none text-foreground">
+              <span className="inline-flex max-w-[180px] items-center gap-1.5 text-[11px] font-medium leading-none text-muted-foreground">
                 {repo ? <RepoMark repo={repo} /> : <RepoBadgeMark color={undefined} />}
                 <span className="truncate">
                   <HighlightedText text={repoName} matchRanges={entry.match.repoRanges} />

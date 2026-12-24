@@ -86,14 +86,13 @@ export function WorktreeJumpPaletteSurface({
             )
       }
       surface="palette"
-      contentClassName="@container/palette top-[min(10%,4rem)] w-[900px] max-w-[96vw] max-h-[min(90vh,calc(100vh-1.5rem))] overflow-hidden"
+      contentClassName="@container/palette top-[14vh] w-[672px] max-w-[96vw] max-h-[calc(100vh-14vh-1.5rem)] overflow-hidden"
       commandProps={{
         loop: true,
         inert: !visible,
         value: visible ? keyboardSelectionReveal.value : undefined,
         onValueChange: keyboardSelectionReveal.onValueChange,
-        className:
-          'jump-palette-command bg-transparent [&_[cmdk-item]]:px-3 [&_[cmdk-item]]:py-2.5',
+        className: 'jump-palette-command bg-transparent',
         onBlur: keyboardSelectionReveal.onBlur,
         onKeyDown: (event) => {
           if (
@@ -161,8 +160,6 @@ export function WorktreeJumpPaletteSurface({
             event.preventDefault()
           }
         }}
-        wrapperClassName="ml-3 mr-[calc(12px+var(--palette-scrollbar-gutter,0px))] mt-3"
-        className="h-12 min-w-0 flex-1"
         leading={
           scoped ? (
             <Button
@@ -239,7 +236,7 @@ export function WorktreeJumpPaletteSurface({
         onPointerMoveCapture={keyboardSelectionReveal.onPointerSelection}
         onPointerDownCapture={keyboardSelectionReveal.onPointerSelection}
         onClickCapture={keyboardSelectionReveal.onPointerSelection}
-        className="h-[min(calc(var(--cmdk-list-height,388px)+18px),600px,calc(100vh-14rem))] max-h-[min(600px,calc(100vh-14rem))]"
+        className="h-[min(calc(var(--cmdk-list-height,388px)+18px),420px,52vh)] max-h-[min(420px,52vh)]"
       >
         {/* The opening frame paints input + skeleton; results glide in once ready. */}
         {showLoadingSkeleton ? (

@@ -52,8 +52,8 @@ function DialogOverlay({
   scrim = 'default',
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Overlay> & {
-  /** `dark` dims the app behind media; `media-frosted` blurs the app behind the floating-dock viewer. */
-  scrim?: 'default' | 'dark' | 'media-frosted'
+  /** `dark` dims media; `media-frosted` blurs the floating-dock viewer; `subtle` uses the faint CDS backdrop. */
+  scrim?: 'default' | 'dark' | 'media-frosted' | 'subtle'
 }) {
   const insidePopover = useInsidePopover()
   return (
@@ -63,11 +63,13 @@ function DialogOverlay({
         'fixed inset-0 z-50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0',
         // Opened from popover content (z-[60]): stack above the popover, below menus (z-[70]).
         insidePopover && 'z-[65]',
-        scrim === 'media-frosted'
-          ? 'bg-media-scrim backdrop-blur-md'
-          : scrim === 'dark'
-            ? MODAL_MEDIA_SCRIM_CLASS
-            : MODAL_SCRIM_CLASS,
+        scrim === 'subtle'
+          ? 'bg-(--cds-backdrop)'
+          : scrim === 'media-frosted'
+            ? 'bg-media-scrim backdrop-blur-md'
+            : scrim === 'dark'
+              ? MODAL_MEDIA_SCRIM_CLASS
+              : MODAL_SCRIM_CLASS,
         className
       )}
       {...props}

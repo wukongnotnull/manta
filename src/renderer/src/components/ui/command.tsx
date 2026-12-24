@@ -107,7 +107,11 @@ export function CommandDialog({
       {/* Radix needs the content ref on a direct portal child to wait for its exit animation. */}
       <OverlayFocusScope value={scope}>
         <DialogPrimitive.Portal container={usePortalContainer() ?? undefined}>
-          <DialogOverlay data-command-dialog-surface={surface} className={overlayClassName} />
+          <DialogOverlay
+            data-command-dialog-surface={surface}
+            scrim={surface === 'palette' ? 'subtle' : 'default'}
+            className={overlayClassName}
+          />
           <DialogPrimitive.Content
             data-slot="command-dialog-content"
             data-command-dialog-surface={surface}
@@ -193,6 +197,7 @@ export function CommandInput({
         variant === 'menu' && 'h-8 py-0 text-footnote',
         variant === 'pill' && 'h-full py-0 text-footnote',
         variant === 'picker' && 'h-full py-0 text-footnote',
+        variant === 'palette' && 'h-[52px]! min-w-0 flex-1 py-0 text-[15px]',
         variant === 'switcher' &&
           'h-9 min-w-0 flex-1 rounded-none py-0 text-footnote leading-[18.57px]',
         className
@@ -227,7 +232,7 @@ export function CommandInput({
           variant === 'menu' && 'hidden',
           variant === 'pill' && 'mr-2 size-3.5 text-muted-foreground opacity-70',
           variant === 'switcher' && 'mr-0 size-3.5 opacity-50',
-          variant === 'palette' && 'mr-3 text-muted-foreground/60 opacity-100',
+          variant === 'palette' && 'mr-2.5 text-muted-foreground opacity-100',
           variant === 'picker' && 'size-3.5 text-muted-foreground opacity-100',
           iconClassName
         )}
@@ -241,7 +246,14 @@ export function CommandInput({
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 flex items-center"
             >
-              <span className="truncate text-sm text-muted-foreground">{props.placeholder}</span>
+              <span
+                className={cn(
+                  'truncate text-muted-foreground',
+                  variant === 'palette' ? 'text-[15px]' : 'text-sm'
+                )}
+              >
+                {props.placeholder}
+              </span>
             </span>
           )}
         </div>
