@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { Platform } from './MobileHero'
-import { getInstallCopy } from './mobile-platform-copy'
-import type { MobilePageStage } from './mobile-page-stage'
+import { getInstallCopy, type Platform } from './mobile-platform-copy'
 
 async function renderQrDataUrl(text: string): Promise<string> {
   const { default: QRCodeBrowser } = await import('qrcode/lib/browser')
@@ -12,17 +10,11 @@ async function renderQrDataUrl(text: string): Promise<string> {
   })
 }
 
-export function useMobileInstallQr(
-  stage: MobilePageStage | null,
-  platform: Platform
-): string | null {
+export function useMobileInstallQr(platform: Platform): string | null {
   const [installQrUrl, setInstallQrUrl] = useState<string | null>(null)
 
-  // Generate only during the flow and hide stale platform images while their replacement renders.
+  // Hide the stale platform image while its replacement renders.
   useEffect(() => {
-    if (stage !== 'flow') {
-      return
-    }
     setInstallQrUrl(null)
     let cancelled = false
     void (async () => {
@@ -40,7 +32,7 @@ export function useMobileInstallQr(
     return () => {
       cancelled = true
     }
-  }, [platform, stage])
+  }, [platform])
 
   return installQrUrl
 }

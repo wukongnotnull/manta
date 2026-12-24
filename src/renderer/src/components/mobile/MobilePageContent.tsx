@@ -1,12 +1,14 @@
+import { Trans } from 'react-i18next'
 import { useTranslate } from '@/i18n/use-translate'
+import { i18n } from '@/i18n/i18n'
 import type { PairingNetworkInterface } from '../../../../shared/remote-runtime/pairing/pairing-address-auto-selection'
-import { HeroFlow, type Platform, type StepIndex } from './MobileHero'
-import { HeroIntro } from './MobileHeroIntro'
-import { HeroPaired } from './MobileHeroPairedDevices'
+import type { Platform } from './mobile-platform-copy'
 import type { PairedMobileDevice } from './paired-mobile-devices'
 import { getInstallCopy } from './mobile-platform-copy'
-import type { MobilePageStage } from './mobile-page-stage'
 import { MobilePageToolbar } from './MobilePageToolbar'
+import { MobileDevicesSection } from './MobileDevicesSection'
+import { MobilePairingCard } from './MobilePairingCard'
+import { MobileInstallSection } from './MobileInstallSection'
 import { PhoneCarousel } from './PhoneCarousel'
 import type { MobilePairingConnectionMode } from '../../../../shared/remote-runtime/pairing/mobile-pairing-connection-mode'
 import type { MobileRelayMintFailure } from '../../../../shared/remote-runtime/relay/mobile-relay-mint-failure'
@@ -16,7 +18,7 @@ type MobilePageContentProps = {
   copyInstallUrl: () => void
   copyPairingCode: () => void
   devices: readonly PairedMobileDevice[]
-  enterFlow: () => void
+  devicesLoaded: boolean
   generatePairing: (rotate: boolean) => void
   canGeneratePairing: boolean
   handleAddressChange: (address: string) => void
@@ -25,14 +27,11 @@ type MobilePageContentProps = {
   onCustomAddressSelect: (address: string) => void
   onCustomAddressRemove: (address: string) => void
   beforeCustomAddressChange: (address: string) => Promise<boolean>
-  handleBack: () => void
-  handleContinue: () => void
   installQrUrl: string | null
   loadNetworkInterfaces: () => void
   networkInterfaces: PairingNetworkInterface[]
   openAndroidInstallGuide: () => void
   openInstallUrl: () => void
-  pairAnotherDevice: () => void
   pairLoading: boolean
   connectionMode: MobilePairingConnectionMode
   handleConnectionModeChange: (mode: MobilePairingConnectionMode) => void
@@ -52,9 +51,6 @@ type MobilePageContentProps = {
   selectedAddress: string | undefined
   setPlatform: (platform: Platform) => void
   showMobileButton: boolean
-  showPairedDevices: (deviceCount: number) => void
-  stage: MobilePageStage | null
-  stepIdx: StepIndex
   toggleMobileSidebarButton: () => void
 }
 
@@ -63,7 +59,7 @@ export function MobilePageContent({
   copyInstallUrl,
   copyPairingCode,
   devices,
-  enterFlow,
+  devicesLoaded,
   generatePairing,
   canGeneratePairing,
   handleAddressChange,
@@ -72,14 +68,11 @@ export function MobilePageContent({
   onCustomAddressSelect,
   onCustomAddressRemove,
   beforeCustomAddressChange,
-  handleBack,
-  handleContinue,
   installQrUrl,
   loadNetworkInterfaces,
   networkInterfaces,
   openAndroidInstallGuide,
   openInstallUrl,
-  pairAnotherDevice,
   pairLoading,
   connectionMode,
   handleConnectionModeChange,
@@ -99,9 +92,6 @@ export function MobilePageContent({
   selectedAddress,
   setPlatform,
   showMobileButton,
-  showPairedDevices,
-  stage,
-  stepIdx,
   toggleMobileSidebarButton
 }: MobilePageContentProps): React.JSX.Element {
   const t = useTranslate()
@@ -112,66 +102,88 @@ export function MobilePageContent({
         onClose={closeMobilePage}
         onToggleMobileSidebarButton={toggleMobileSidebarButton}
       />
-      <section className="mp-hero">
-        <div className="mp-hero-copy">
-          {stage === null ? null : stage === 'intro' ? (
-            <HeroIntro onStart={enterFlow} />
-          ) : stage === 'paired' ? (
-            <HeroPaired
+      <div className="mp-body">
+        <div className="mp-columns">
+          <div className="mp-main">
+            <h1 className="mp-title">
+              {t('auto.components.mobile.MobilePage.pocketTitle', 'Your agent, in your pocket.')}
+            </h1>
+            <p className="mp-sub">
+              {t(
+                'auto.components.mobile.MobilePage.pocketSubtitle',
+                'Manta on iOS and Android mirrors your desktop sessions and approvals. Agents keep moving when you step away from your desk.'
+              )}
+            </p>
+
+            <MobileDevicesSection
               devices={devices}
-              onPairAnother={pairAnotherDevice}
-              onRevoke={(id) => revokeDevice(id)}
+              devicesLoaded={devicesLoaded}
+              onRevoke={revokeDevice}
               revokingDeviceIds={revokingDeviceIds}
             />
-          ) : (
-            <HeroFlow
-              stepIdx={stepIdx}
-              platform={platform}
-              onPlatformChange={setPlatform}
-              installQrUrl={installQrUrl}
-              installCopy={getInstallCopy(platform, t)}
-              onOpenAndroidInstallGuide={openAndroidInstallGuide}
-              onOpenInstallUrl={openInstallUrl}
-              onCopyInstallUrl={copyInstallUrl}
-              pairQrDataUrl={pairQrDataUrl}
-              pairQrSize={pairQrSize}
-              pairingUrl={pairingUrl}
-              pairingEndpoint={pairingEndpoint}
-              pairingQrError={pairingQrError}
-              relayMintFailure={relayMintFailure}
-              onUseLan={onUseLan}
-              onRetryRelay={onRetryRelay}
-              onCopyRelayDiagnostics={onCopyRelayDiagnostics}
-              pairLoading={pairLoading}
-              connectionMode={connectionMode}
-              onConnectionModeChange={handleConnectionModeChange}
-              onRegeneratePairing={() => generatePairing(true)}
-              canGeneratePairing={canGeneratePairing}
-              onCopyPairingCode={copyPairingCode}
-              networkInterfaces={networkInterfaces}
-              customAddresses={customAddresses}
-              selectedAddress={selectedAddress}
-              selectedAddressIsCustom={selectedAddressIsCustom}
-              onSelectedAddressChange={handleAddressChange}
-              onCustomAddressSelect={onCustomAddressSelect}
-              onCustomAddressRemove={onCustomAddressRemove}
-              beforeCustomAddressChange={beforeCustomAddressChange}
-              onRefreshNetworkInterfaces={loadNetworkInterfaces}
-              refreshingNetworkInterfaces={refreshingNetworkInterfaces}
-              onBack={handleBack}
-              onContinue={handleContinue}
-              onDone={devices.length > 0 ? () => showPairedDevices(devices.length) : undefined}
-            />
-          )}
-        </div>
 
-        <div
-          className="mp-stage"
-          aria-label={t('auto.components.mobile.MobilePage.e17393c6a3', 'Phone preview')}
-        >
-          <PhoneCarousel />
+            <section className="mp-section">
+              <h3 className="mp-section-title">
+                {t('auto.components.mobile.MobilePage.addDevice', 'Add a device')}
+              </h3>
+              <p className="mp-section-desc">
+                <Trans
+                  i18n={i18n}
+                  defaults={t(
+                    'auto.components.mobile.MobileHero.openAppAndScan',
+                    'Open Orca Mobile, tap <strong>Pair Desktop</strong>, and scan the code.'
+                  )}
+                  components={{ strong: <strong /> }}
+                />
+              </p>
+              <MobilePairingCard
+                pairQrDataUrl={pairQrDataUrl}
+                pairQrSize={pairQrSize}
+                pairingUrl={pairingUrl}
+                pairingEndpoint={pairingEndpoint}
+                pairingQrError={pairingQrError}
+                relayMintFailure={relayMintFailure}
+                onUseLan={onUseLan}
+                onRetryRelay={onRetryRelay}
+                onCopyRelayDiagnostics={onCopyRelayDiagnostics}
+                pairLoading={pairLoading}
+                connectionMode={connectionMode}
+                onConnectionModeChange={handleConnectionModeChange}
+                onRegeneratePairing={() => generatePairing(true)}
+                canGeneratePairing={canGeneratePairing}
+                onCopyPairingCode={copyPairingCode}
+                networkInterfaces={networkInterfaces}
+                customAddresses={customAddresses}
+                selectedAddress={selectedAddress}
+                selectedAddressIsCustom={selectedAddressIsCustom}
+                onSelectedAddressChange={handleAddressChange}
+                onCustomAddressSelect={onCustomAddressSelect}
+                onCustomAddressRemove={onCustomAddressRemove}
+                beforeCustomAddressChange={beforeCustomAddressChange}
+                onRefreshNetworkInterfaces={loadNetworkInterfaces}
+                refreshingNetworkInterfaces={refreshingNetworkInterfaces}
+              />
+              <MobileInstallSection
+                platform={platform}
+                onPlatformChange={setPlatform}
+                installQrUrl={installQrUrl}
+                installCopy={getInstallCopy(platform, t)}
+                defaultOpen={devicesLoaded && devices.length === 0}
+                onOpenAndroidInstallGuide={openAndroidInstallGuide}
+                onOpenInstallUrl={openInstallUrl}
+                onCopyInstallUrl={copyInstallUrl}
+              />
+            </section>
+          </div>
+
+          <aside
+            className="mp-phone-aside"
+            aria-label={t('auto.components.mobile.MobilePage.e17393c6a3', 'Phone preview')}
+          >
+            <PhoneCarousel />
+          </aside>
         </div>
-      </section>
+      </div>
     </div>
   )
 }
