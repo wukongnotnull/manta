@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
 import { acceptedAgentStatuses } from '@/store/slices/agent-status/status-ownership/accepted-agent-statuses'
-import { AppRail } from '../../app-rail/AppRail'
 import { SidebarSectionHeader } from '../../sidebar/SidebarSectionHeader'
 import {
   SidebarActivityBadge,
@@ -179,9 +178,7 @@ function railSetup({ body, activity }: { body: 'workspaces' | 'agents'; activity
   return (): void => {
     const paneKey = 'fixture-tab:00000000-0000-4000-8000-000000000001'
     useAppStore.setState((state): Partial<AppState> => ({
-      settings: state.settings
-        ? { ...state.settings, experimentalAppRail: true, experimentalActivityCenter: true }
-        : state.settings,
+      settings: state.settings ? { ...state.settings } : state.settings,
       sidebarOpen: true,
       sidebarBody: body,
       activeView: 'terminal' as const,
@@ -236,14 +233,9 @@ function railSetup({ body, activity }: { body: 'workspaces' | 'agents'; activity
   }
 }
 
-/** The real rail and the list column beside it, as the app lays them out with the rail on. */
 function RailFrame({ height = 720, children }: { height?: number; children?: React.ReactNode }) {
   return (
     <div className="flex bg-worktree-sidebar text-foreground" style={{ height }}>
-      {/* The app shell's rail slot: a column, so the rail keeps its own width. */}
-      <div className="flex min-h-0 shrink-0 flex-col">
-        <AppRail listVisible />
-      </div>
       <div className="min-w-0 flex-1 overflow-hidden">{children}</div>
     </div>
   )

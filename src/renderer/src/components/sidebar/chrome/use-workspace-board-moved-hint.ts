@@ -1,8 +1,6 @@
 import React from 'react'
-import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useOrcaWindowForegroundFocused } from '@/attention/use-orca-window-foreground-focused'
-import { selectRailPageHidesWorkspaceList } from '@/components/app-rail/app-rail-layout'
 
 export const WORKSPACE_BOARD_MOVED_HINT_STORAGE_KEY = 'orca.workspaceBoardMovedHintSeen.v1'
 export const WORKSPACE_BOARD_MOVED_HINT_DURATION_MS = 12000
@@ -34,7 +32,6 @@ function writeHintSeen(): void {
 
 export type WorkspaceBoardMovedHint = {
   showing: boolean
-  /** False while a rail page (e.g. Tasks) hides the workspace list and its board button. */
   listVisible: boolean
   /** Showing or still fading out: the board's own hover label must stay unmounted. */
   labelSuppressed: boolean
@@ -43,8 +40,7 @@ export type WorkspaceBoardMovedHint = {
 
 /**
  * Drives the one-time "board moved" hint. The toolbar only mounts while the sidebar is open: closing the
- * sidebar unmounts it, which marks the hint seen. With the app rail, a rail page (Tasks, ...) keeps the
- * toolbar mounted but hides the list, so the hint also waits for (and yields to) a visible list.
+ * sidebar unmounts it, which marks the hint seen.
  */
 export function useWorkspaceBoardMovedHint(): WorkspaceBoardMovedHint {
   const [phase, setPhase] = React.useState<MovedHintPhase>('pending')
@@ -52,7 +48,7 @@ export function useWorkspaceBoardMovedHint(): WorkspaceBoardMovedHint {
   const persistedUIReady = useAppStoreKey('persistedUIReady')
   const boardUsedBeforeLaunch = useAppStoreKey('workspaceBoardUsedBeforeLaunch')
   const windowFocused = useOrcaWindowForegroundFocused(phase === 'idle')
-  const listVisible = !useAppStore(selectRailPageHidesWorkspaceList)
+  const listVisible = true
 
   React.useEffect(() => {
     phaseRef.current = phase
@@ -68,19 +64,10 @@ export function useWorkspaceBoardMovedHint(): WorkspaceBoardMovedHint {
 
   // Start only in a focused window with the board button on screen, so the 12 s are not spent unseen.
   React.useEffect(() => {
-    if (phase === 'idle' && windowFocused && listVisible) {
+    if (phase === 'idle' && windowFocused) {
       setPhase(readHintSeen() ? 'done' : 'showing')
     }
-  }, [listVisible, phase, windowFocused])
-
-  // Leaving for a rail page mid-display hides the hint without counting it as seen; it starts over
-  // (a fresh 12 s) once the list is visible again.
-  React.useEffect(() => {
-    if (phase === 'showing' && !listVisible) {
-      phaseRef.current = 'idle'
-      setPhase('idle')
-    }
-  }, [listVisible, phase])
+  }, [phase, windowFocused])
 
   const hide = React.useCallback(() => {
     if (phaseRef.current !== 'showing') {

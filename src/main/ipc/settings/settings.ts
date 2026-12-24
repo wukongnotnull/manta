@@ -73,14 +73,8 @@ export function registerSettingsHandlers(
     }
   })
 
-  // A paired enable is visible in memory before the writer can confirm or roll it back.
-  const pendingRailSaves = new Set<Promise<GlobalSettings>>()
-  const readSettledSettings = async (): Promise<GlobalSettings> => {
-    while (pendingRailSaves.size) {
-      await Promise.allSettled(pendingRailSaves)
-    }
-    return withEffectiveSharedCodexServersSetting(store.getSettings())
-  }
+  const readSettledSettings = async (): Promise<GlobalSettings> =>
+    withEffectiveSharedCodexServersSetting(store.getSettings())
   ipcMain.handle('settings:get', async () => {
     await readSettingsWithRuntimeEnvironmentPreference(store, registryRoot())
     return readSettledSettings()
@@ -131,8 +125,7 @@ export function registerSettingsHandlers(
       store,
       agentAwakeService,
       event,
-      args,
-      pendingRailSaves
+      args
     )
     if ('appIcon' in sanitizedArgs && before.appIcon !== result.appIcon) {
       const { applyAppIcon } = await import('../../window/desktop-integration/app-icon')

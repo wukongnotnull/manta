@@ -2,7 +2,6 @@ import { textFieldClaimsActionKey } from '@/lib/keyboard/text-field-shortcut-pol
 import { useCallback, useLayoutEffect, useRef, type RefObject } from 'react'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { listHiddenByRailPage } from '@/components/app-rail/app-rail-navigation'
 import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
 import {
   getWorktreeExecutionHostId,
@@ -51,8 +50,7 @@ export function readWorktreeListShortcut(
   focusOnly = false
 ): 'focus' | 'up' | 'down' | undefined {
   const { activeModal, keybindings } = useAppStore.getState()
-  // Why the rail check: a rail page hides the list (still mounted); its shortcuts must not act on hidden rows.
-  if (e.defaultPrevented || e.isComposing || activeModal !== 'none' || listHiddenByRailPage()) {
+  if (e.defaultPrevented || e.isComposing || activeModal !== 'none') {
     return
   }
 

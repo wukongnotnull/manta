@@ -3,7 +3,6 @@ import { defineFixture } from '../../component-fixtures/component-fixture'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { PluginHostListEntry } from '../../../../shared/plugins/plugin-list-entry'
-import { AppRail } from '../app-rail/AppRail'
 import PluginsPage from './PluginsPage'
 import { PluginsSettingsSection } from './list/PluginsSettingsSection'
 import { ActiveSettingsSectionProvider } from '../settings/section-layout/SettingsSection'
@@ -44,7 +43,6 @@ function setupWith(plugins: PluginHostListEntry[]): void {
     settings: state.settings
       ? {
           ...state.settings,
-          experimentalAppRail: true,
           pluginSystemEnabled: true,
           showSkillsButton: true,
           showPluginsButton: true
@@ -70,9 +68,6 @@ const setup = (): void => setupWith(PLUGINS)
 function Frame({ height }: { height: number }): React.JSX.Element {
   return (
     <div className="flex bg-worktree-sidebar" style={{ height }}>
-      <div className="flex w-10 shrink-0 flex-col">
-        <AppRail listVisible={false} />
-      </div>
       <div className="flex min-w-0 flex-1 flex-col pt-2">
         <PluginsPage />
       </div>

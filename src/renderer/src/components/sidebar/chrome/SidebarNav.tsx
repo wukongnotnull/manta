@@ -2,7 +2,6 @@ import React from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import { Blocks, BookOpen, CalendarClock, Files, Plus, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
@@ -14,8 +13,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
-import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
-import { shouldShowPluginsRailPage } from '../../app-rail/plugins-rail-page-visibility'
 import { openWorkspaceCreationComposerWithTourHandoff } from '../../contextual-tours/workspace-creation-tour-handoff'
 import { SidebarMobileNavButton } from './SidebarMobileNavButton'
 import { SidebarMoreNavButton } from './SidebarMoreNavButton'
@@ -28,6 +25,13 @@ export function shouldShowMobileButton(
 ): boolean {
   // Default-off: existing profiles without a choice were migrated to an explicit true on load.
   return settings?.showMobileButton === true
+}
+
+export function shouldShowPluginsButton(
+  settings: Partial<Pick<GlobalSettings, 'showPluginsButton'>> | null | undefined,
+  webClient = isWebClientLocation()
+): boolean {
+  return settings?.showPluginsButton === true && !webClient
 }
 
 export function shouldShowAutomationsButton(
@@ -109,12 +113,10 @@ const SidebarNav = React.memo(function SidebarNav({
     shouldShowSkillsButton(settings)
   )
   const showPluginsButton = useAppStoreKey('settings', (settings) =>
-    shouldShowPluginsRailPage(settings)
+    shouldShowPluginsButton(settings)
   )
   const newSessionActive = activeView === 'new-session'
   const automationsActive = activeView === 'automations'
-  // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
-  const appRailVisible = useAppStore(selectAppRailVisible)
   const mobileActive = activeView === 'mobile'
   const artifactsActive = activeView === 'artifacts'
   const skillsActive = activeView === 'skills'
@@ -186,12 +188,10 @@ const SidebarNav = React.memo(function SidebarNav({
       {projectScoped ? null : (
         <>
           <SetupGuideSidebarEntry />
-          {appRailVisible ? null : (
-            <React.Suspense fallback={null}>
-              <LazySidebarTaskNavButton />
-            </React.Suspense>
-          )}
-          {showArtifactsButton && !appRailVisible ? (
+          <React.Suspense fallback={null}>
+            <LazySidebarTaskNavButton />
+          </React.Suspense>
+          {showArtifactsButton ? (
             <ContextMenu>
               <ContextMenuTrigger asChild>
                 <button
@@ -215,7 +215,7 @@ const SidebarNav = React.memo(function SidebarNav({
               <HideSidebarMenu onHide={hideArtifactsButton} />
             </ContextMenu>
           ) : null}
-          {showSkillsButton && !appRailVisible ? (
+          {showSkillsButton ? (
             <ContextMenu>
               <ContextMenuTrigger asChild>
                 <button
@@ -239,7 +239,7 @@ const SidebarNav = React.memo(function SidebarNav({
               <HideSidebarMenu onHide={hideSkillsButton} />
             </ContextMenu>
           ) : null}
-          {showPluginsButton && !appRailVisible ? (
+          {showPluginsButton ? (
             <ContextMenu>
               <ContextMenuTrigger asChild>
                 <button
@@ -263,7 +263,7 @@ const SidebarNav = React.memo(function SidebarNav({
               <HideSidebarMenu onHide={hidePluginsButton} />
             </ContextMenu>
           ) : null}
-          {showAutomationsButton && !appRailVisible ? (
+          {showAutomationsButton ? (
             <ContextMenu>
               <ContextMenuTrigger asChild>
                 <button
@@ -292,20 +292,16 @@ const SidebarNav = React.memo(function SidebarNav({
               <AgentDashboardSidebarEntry />
             </React.Suspense>
           ) : null}
-          {showMobileButton && !appRailVisible ? (
-            <SidebarMobileNavButton active={mobileActive} />
-          ) : null}
-          {!appRailVisible ? (
-            <SidebarMoreNavButton
-              pluginsAvailable={pluginsAvailable}
-              showTasksButton={showTasksButton}
-              showArtifactsButton={showArtifactsButton}
-              showSkillsButton={showSkillsButton}
-              showPluginsButton={showPluginsButton}
-              showAutomationsButton={showAutomationsButton}
-              showMobileButton={showMobileButton}
-            />
-          ) : null}
+          {showMobileButton ? <SidebarMobileNavButton active={mobileActive} /> : null}
+          <SidebarMoreNavButton
+            pluginsAvailable={pluginsAvailable}
+            showTasksButton={showTasksButton}
+            showArtifactsButton={showArtifactsButton}
+            showSkillsButton={showSkillsButton}
+            showPluginsButton={showPluginsButton}
+            showAutomationsButton={showAutomationsButton}
+            showMobileButton={showMobileButton}
+          />
         </>
       )}
     </div>

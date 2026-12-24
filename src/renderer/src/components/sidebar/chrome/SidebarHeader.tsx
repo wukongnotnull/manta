@@ -23,15 +23,11 @@ const LazyAgentsSidebarIntroPopoverContent = lazyWithPreload(
 )
 
 type SidebarHeaderProps = {
-  /** Rail on: Activity opens from the rail, so the header has no bell and is titled Activity while it shows. */
-  activityInbox?: boolean
   activityBadgeTarget?: React.Ref<HTMLSpanElement>
   /** Receives the activity summary ("Needs You: 3") while the bell's tooltip is open. */
   activityTooltipTarget?: React.Ref<HTMLSpanElement>
   onWorkspaceBoardMenuOpenChange: (open: boolean) => void
   activityOptionsTarget?: React.Ref<HTMLDivElement>
-  /** Rail on: Activity portals its row count here, after the title. */
-  activityCountTarget?: React.Ref<HTMLSpanElement>
   /** Only with Bots present in main, or in popped-out windows where the header stays visible when folded. */
   collapsible?: boolean
   /** Enables dragging to reorder top-level sections; defaults to `collapsible`. */
@@ -46,12 +42,10 @@ type SidebarHeaderProps = {
 }
 
 const SidebarHeader = React.memo(function SidebarHeader({
-  activityInbox = false,
   activityBadgeTarget,
   activityTooltipTarget,
   onWorkspaceBoardMenuOpenChange,
   activityOptionsTarget,
-  activityCountTarget,
   collapsible = false,
   reorderable,
   flushTop = false,
@@ -80,8 +74,7 @@ const SidebarHeader = React.memo(function SidebarHeader({
   const introTitleId = useId()
   const introDescriptionId = useId()
   // Existing users who opted into the former Experimental Agents view get one explanation.
-  const introOpen =
-    migratedFromExperimental && !agentsSidebarIntroShown && !activityInbox && !scopedWindow
+  const introOpen = migratedFromExperimental && !agentsSidebarIntroShown && !scopedWindow
   const hasOpenedIntro = useLatchedOpen(introOpen)
   const acknowledgeIntro = React.useCallback(() => {
     void updateSettings?.({ agentsSidebarIntroShown: true })
@@ -91,10 +84,8 @@ const SidebarHeader = React.memo(function SidebarHeader({
     (collapsedGroups) => collapsible && collapsedGroups.has(PROJECTS_SECTION_GROUP_KEY)
   )
   const toggleCollapsedGroup = appStoreActions.toggleCollapsedGroup
-  const inboxShowing = !scopedWindow && activityInbox && agentsViewActive
-  const sidebarTitle = inboxShowing
-    ? t('appRail.activity', 'Activity')
-    : groupBy === 'repo'
+  const sidebarTitle =
+    groupBy === 'repo'
       ? t('dashboard.sidebar.projects', 'Projects')
       : t('dashboard.sidebar.workspaces', 'Workspaces')
   const activityLabel = t(
@@ -122,11 +113,11 @@ const SidebarHeader = React.memo(function SidebarHeader({
   return (
     <SidebarSectionHeader
       title={sidebarTitle}
-      sectionId={inboxShowing ? 'activity' : groupBy === 'repo' ? 'projects' : 'workspaces'}
+      sectionId={groupBy === 'repo' ? 'projects' : 'workspaces'}
       reorderable={reorderable ?? collapsible}
       flushTop={flushTop}
       fold={fold}
-      tourTarget={groupBy === 'repo' && !inboxShowing ? 'projects-collapse-all' : undefined}
+      tourTarget={groupBy === 'repo' ? 'projects-collapse-all' : undefined}
       // Removing the portal target also dismisses the collapse-all tour when folded.
       titleAccessory={
         projectsCollapsed ? null : (
@@ -136,21 +127,15 @@ const SidebarHeader = React.memo(function SidebarHeader({
           />
         )
       }
-      summary={
-        inboxShowing ? (
-          <span ref={activityCountTarget} className="flex shrink-0 items-center empty:hidden" />
-        ) : undefined
-      }
       actions={
         <SidebarHeaderActions
           onWorkspaceBoardMenuOpenChange={onWorkspaceBoardMenuOpenChange}
           agentsViewActive={agentsViewActive}
-          inboxShowing={inboxShowing}
           activityOptionsTarget={activityOptionsTarget}
           projectScoped={projectScoped}
           windowScoped={scopedWindow}
           activityBell={
-            activityInbox || scopedWindow ? null : (
+            scopedWindow ? null : (
               <Popover
                 open={introOpen}
                 onOpenChange={(open) => {

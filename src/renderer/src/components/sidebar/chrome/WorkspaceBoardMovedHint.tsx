@@ -2,8 +2,6 @@ import React from 'react'
 import { createPortal } from 'react-dom'
 import { Popper, Presence } from 'radix-ui/internal'
 import { usePortalContainer } from '@/components/ui/portal-container-context'
-import { selectAppRailWidth } from '@/components/app-rail/app-rail-layout'
-import { useAppStore } from '@/store'
 
 type WorkspaceBoardMovedHintProps = {
   id: string
@@ -22,15 +20,12 @@ export function WorkspaceBoardMovedHint({
 }: WorkspaceBoardMovedHintProps): React.JSX.Element {
   const container = usePortalContainer()
   const [sidebarLeft, setSidebarLeft] = React.useState(0)
-  // Toggling the app rail or its auto-hide moves the sidebar without a window resize, so it re-measures too.
-  const appRailWidth = useAppStore(selectAppRailWidth)
 
   React.useLayoutEffect(() => {
     if (!open) {
       return
     }
-    // The bubble may overhang the sidebar's right edge like the hover label, but never its left edge
-    // (the app rail, when shown, sits left of it).
+    // The bubble may overhang the sidebar's right edge like the hover label, but never its left edge.
     const measure = (): void => {
       const shell = anchorRef.current?.closest('[data-sidebar-content-shell]')
       setSidebarLeft(Math.max(0, Math.round(shell?.getBoundingClientRect().left ?? 0)))
@@ -38,7 +33,7 @@ export function WorkspaceBoardMovedHint({
     measure()
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
-  }, [anchorRef, appRailWidth, open])
+  }, [anchorRef, open])
 
   return (
     <Popper.Root>

@@ -6,7 +6,6 @@ import { Dialog } from 'radix-ui'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store'
-import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import SidebarToolbar from './SidebarToolbar'
 import {
   WORKSPACE_BOARD_MOVED_HINT_DURATION_MS,
@@ -389,27 +388,6 @@ it('does not let a focus during the fade revive a hover armed before the hint', 
   fireEvent.pointerLeave(boardButton(), { pointerType: 'mouse' })
   hoverBoardButton()
   expect(boardLabel()?.textContent).toBe('Workspace board')
-})
-
-function showRailPage(page: 'tasks' | 'terminal'): void {
-  act(() => {
-    useAppStore.setState((state) => ({
-      settings: {
-        ...(state.settings ?? getDefaultSettings('/home/test')),
-        experimentalAppRail: true
-      },
-      activeView: page
-    }))
-  })
-}
-
-it('never shows the footer hint while the rail is on, since the board button lives on the rail', () => {
-  seedEligible()
-  showRailPage('terminal')
-  render(<Harness />)
-  advance(WORKSPACE_BOARD_MOVED_HINT_DURATION_MS)
-  expect(hintBubble()).toBeNull()
-  expect(seenKey()).toBeNull()
 })
 
 it('never shows to a first-time user who opens the board and then remounts the sidebar', () => {

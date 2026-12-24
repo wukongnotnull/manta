@@ -1,5 +1,5 @@
 import type { ActivityBarPosition } from '../../../../../shared/ui-chrome/ui-chrome-types'
-import { selectLeftColumnWidth } from '@/components/app-rail/app-rail-layout'
+import type { TopLevelView } from '../../../../../shared/ui-chrome/ui-chrome-types'
 
 export const RIGHT_SIDEBAR_MIN_WIDTH = 220
 /** Kept for the chat, terminal or editor between the two sidebars. */
@@ -40,9 +40,18 @@ export function selectRightSidebarActivityBarWidth(state: {
   return state.activityBarPosition === 'side' ? RIGHT_SIDEBAR_SIDE_ACTIVITY_BAR_WIDTH : 0
 }
 
-/** Window width the panel cannot take: its side activity bar plus the left column. */
+const showsWorkspaceSidebarForView = (v: TopLevelView): boolean =>
+  v !== 'settings' && v !== 'activity' && v !== 'space'
+
+/** Window width the panel cannot take: its side activity bar plus the workspace list column. */
 export function selectRightSidebarOccupiedWidth(
-  state: Parameters<typeof selectLeftColumnWidth>[0] & { activityBarPosition: ActivityBarPosition }
+  state: {
+    activeView: TopLevelView
+    sidebarOpen: boolean
+    sidebarWidth: number
+  } & { activityBarPosition: ActivityBarPosition }
 ): number {
-  return selectRightSidebarActivityBarWidth(state) + selectLeftColumnWidth(state)
+  const listWidth =
+    showsWorkspaceSidebarForView(state.activeView) && state.sidebarOpen ? state.sidebarWidth : 0
+  return selectRightSidebarActivityBarWidth(state) + listWidth
 }

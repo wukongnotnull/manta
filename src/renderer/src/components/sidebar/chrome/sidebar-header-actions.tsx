@@ -64,7 +64,6 @@ function NewWorkspaceButton({
 export function SidebarHeaderActions({
   onWorkspaceBoardMenuOpenChange,
   agentsViewActive = false,
-  inboxShowing = false,
   activityOptionsTarget,
   projectScoped = false,
   windowScoped = false,
@@ -72,8 +71,6 @@ export function SidebarHeaderActions({
 }: {
   onWorkspaceBoardMenuOpenChange: (open: boolean) => void
   agentsViewActive?: boolean
-  /** Rail on with Activity open: the header is Activity's alone, so the project controls leave. */
-  inboxShowing?: boolean
   activityOptionsTarget?: React.Ref<HTMLDivElement>
   projectScoped?: boolean
   windowScoped?: boolean
@@ -82,15 +79,7 @@ export function SidebarHeaderActions({
 }): React.JSX.Element {
   return (
     <div className="flex shrink-0 items-center gap-1" data-sidebar-header-actions="">
-      <div
-        ref={activityOptionsTarget}
-        // The inbox adds Mark all read beside its options, so its slot grows with them.
-        className={
-          inboxShowing
-            ? 'flex h-6 shrink-0 items-center gap-1'
-            : 'flex size-6 shrink-0 items-center'
-        }
-      >
+      <div ref={activityOptionsTarget} className="flex size-6 shrink-0 items-center">
         {agentsViewActive ? null : (
           <SidebarWorkspaceOptionsMenu
             preserveWorkspaceBoardOpen
@@ -98,19 +87,15 @@ export function SidebarHeaderActions({
           />
         )}
       </div>
-      {inboxShowing ? null : (
-        <>
-          {activityBell}
-          {/* Scoped windows need their create affordance; the main sidebar keeps Manta's layout. */}
-          {projectScoped || windowScoped ? (
-            <NewWorkspaceButton
-              preserveWorkspaceBoardOpen
-              projectScoped={projectScoped}
-              windowScoped={windowScoped}
-            />
-          ) : null}
-        </>
-      )}
+      {activityBell}
+      {/* Scoped windows need their create affordance; the main sidebar keeps Manta's layout. */}
+      {projectScoped || windowScoped ? (
+        <NewWorkspaceButton
+          preserveWorkspaceBoardOpen
+          projectScoped={projectScoped}
+          windowScoped={windowScoped}
+        />
+      ) : null}
     </div>
   )
 }

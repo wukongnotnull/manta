@@ -4,7 +4,6 @@ import { getKeybindingContext } from '@/lib/app-commands/app-command-handlers'
 import { currentWindowProjectScope } from '@/lib/workspace/ownership/window-ownership-client'
 import { useAppStore } from '@/store/index'
 import { appStoreActions } from '@/store/actions'
-import { selectRailPageHidesWorkspaceList } from '@/components/app-rail/app-rail-layout'
 import { addAppKeyListener, removeAppKeyListener } from '@/lib/keyboard/app-keyboard-router'
 import { textFieldClaimsActionKey } from '@/lib/keyboard/text-field-shortcut-policy'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
@@ -36,7 +35,6 @@ function resolveProjectsToggle(mounted: Toggle | null | undefined): Toggle | nul
   if (
     mounted === null ||
     state.activeModal !== 'none' ||
-    selectRailPageHidesWorkspaceList(state) ||
     hasVisibleOverlay({ ignoreMatches: '[data-contextual-tour-panel="projects-collapse-all"]' }) ||
     document.querySelector('[data-shortcut-recorder-active]')
   ) {

@@ -26,7 +26,6 @@ import { useAgentDashboardTelemetry } from './board/use-agent-dashboard-telemetr
 import { useTranslate } from '@/i18n/use-translate'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
 import { resolveSidebarDrawerLeftEdge } from '@/components/sidebar/chrome/sidebar-drawer-left-edge'
-import { selectAppRailWidth, selectWorkspaceListOpen } from '@/components/app-rail/app-rail-layout'
 import { appStoreActions } from '@/store/actions'
 
 // Nested interactive overlays own Escape before the companion sheet; exclude the sheet’s own role=dialog marker.
@@ -106,7 +105,7 @@ export function AgentDashboardDrawer({
   const t = useTranslate()
   const open = useAppStoreKey('agentDashboardDrawerOpen')
   const setOpen = appStoreActions.setAgentDashboardDrawerOpen
-  const sidebarOpen = useAppStore(selectWorkspaceListOpen)
+  const sidebarOpen = useAppStoreKey('sidebarOpen')
   const sidebarWidth = useAppStoreKey('sidebarWidth')
   const [menuOpen, setMenuOpen] = useState(false)
   const boardRef = useRef<HTMLDivElement | null>(null)
@@ -191,11 +190,9 @@ export function AgentDashboardDrawer({
     return () => document.removeEventListener('keydown', handleKeyDown, true)
   }, [close, open])
 
-  const railWidth = useAppStore(selectAppRailWidth)
   const { left: drawerLeft, leftCss: drawerLeftCss } = resolveSidebarDrawerLeftEdge({
     sidebarOpen,
-    sidebarWidth,
-    railWidth
+    sidebarWidth
   })
   // Reserve the same status-row space as App so the portal cannot cover its controls.
   const drawerBottom = `${statusBarVisible ? STATUS_BAR_RESERVE_HEIGHT : 0}px`

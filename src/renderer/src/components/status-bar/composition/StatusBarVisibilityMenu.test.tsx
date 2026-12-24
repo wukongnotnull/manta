@@ -62,8 +62,7 @@ beforeEach(() => {
     statusBarItems: ['zcode'],
     // Detection ran and found no ZCode CLI on PATH.
     detectedAgentIds: [],
-    ensureDetectedAgents: vi.fn().mockResolvedValue(undefined),
-    settings: { experimentalAppRail: true }
+    ensureDetectedAgents: vi.fn().mockResolvedValue(undefined)
   }
 })
 afterEach(cleanup)

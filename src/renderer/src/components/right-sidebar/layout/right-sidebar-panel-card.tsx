@@ -13,7 +13,7 @@ export function RightSidebarPanelCard({
 }): React.JSX.Element {
   return (
     <div
-      // The app-rail shell clears the fill of the column that holds it (main.css [data-shell-card]).
+      // The shell clears the fill of the column that holds it (main.css [data-shell-card]).
       data-right-sidebar-panel-card=""
       data-activity-bar-position={activityBarPosition}
       className={cn(

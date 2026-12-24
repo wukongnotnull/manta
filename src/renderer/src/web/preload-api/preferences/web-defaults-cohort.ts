@@ -23,10 +23,7 @@ const EARLIER_STATE_STORAGE_KEYS = [
   KEYBINDINGS_STORAGE_KEY
 ]
 
-/** The App rail rollout's own cohort: a browser that ran an earlier release (any v1 marker) keeps the rail off. */
-export const WEB_APP_RAIL_COHORT_STORAGE_KEY = 'orca.web.appRailDefaultsCohort.v1'
-
-type WebCohorts = { existing: boolean; railExisting: boolean }
+type WebCohorts = { existing: boolean }
 
 const isFrozen = (value: string | null): boolean => value === 'existing' || value === 'new'
 
@@ -51,28 +48,19 @@ export function resetUnsavedWebCohortsForTests(): void {
 function readWebCohorts(rawStoredSettings: string | null): WebCohorts {
   const storage = window.localStorage
   const frozen = storage.getItem(WEB_DEFAULTS_COHORT_STORAGE_KEY)
-  const frozenRail = storage.getItem(WEB_APP_RAIL_COHORT_STORAGE_KEY)
-  if (isFrozen(frozen) && isFrozen(frozenRail)) {
+  if (isFrozen(frozen)) {
     unsavedCohorts = null
-    return { existing: frozen === 'existing', railExisting: frozenRail === 'existing' }
+    return { existing: frozen === 'existing' }
   }
   const earlierState = (): boolean =>
     rawStoredSettings !== null ||
     EARLIER_STATE_STORAGE_KEYS.some((key) => storage.getItem(key) !== null) ||
     SEARCH_SEED_STORAGE_KEYS.some((key) => storage.getItem(key) === 'legacy')
-  // A v1 marker frozen as new still means an earlier release ran here, possibly without saving settings.
-  const derived = unsavedCohorts ?? {
-    existing: earlierState(),
-    railExisting: frozen !== null || earlierState()
-  }
+  const derived = unsavedCohorts ?? { existing: earlierState() }
   const cohorts = {
-    existing: isFrozen(frozen) ? frozen === 'existing' : derived.existing,
-    railExisting: isFrozen(frozenRail) ? frozenRail === 'existing' : derived.railExisting
+    existing: isFrozen(frozen) ? frozen === 'existing' : derived.existing
   }
-  // Rail first: this build writes v1 only after the rail marker, so v1 alone means an earlier release wrote it.
-  const kept =
-    (isFrozen(frozenRail) || freezeCohort(WEB_APP_RAIL_COHORT_STORAGE_KEY, cohorts.railExisting)) &&
-    (isFrozen(frozen) || freezeCohort(WEB_DEFAULTS_COHORT_STORAGE_KEY, cohorts.existing))
+  const kept = isFrozen(frozen) || freezeCohort(WEB_DEFAULTS_COHORT_STORAGE_KEY, cohorts.existing)
   unsavedCohorts = kept ? null : cohorts
   return cohorts
 }
@@ -84,7 +72,7 @@ export function seedBrowserCohortDefaults(
   if (typeof settings.nativeChatComposerDetails !== 'boolean') {
     settings.nativeChatComposerDetails = true
   }
-  const { existing, railExisting } = readWebCohorts(rawStoredSettings)
+  const { existing } = readWebCohorts(rawStoredSettings)
   // A browser created before v2 may still belong to the frozen 'new' cohort.
   if (existing || rawStoredSettings !== null) {
     if (typeof settings.experimentalWorktreeCardV2 !== 'boolean') {
@@ -92,14 +80,6 @@ export function seedBrowserCohortDefaults(
     }
     if (typeof settings.worktreeCardStyleInSettings !== 'boolean') {
       settings.worktreeCardStyleInSettings = true
-    }
-  }
-  if (railExisting) {
-    if (typeof settings.experimentalAppRail !== 'boolean') {
-      settings.experimentalAppRail = false
-    }
-    if (typeof settings.experimentalActivityCenter !== 'boolean') {
-      settings.experimentalActivityCenter = false
     }
   }
   if (existing && typeof settings.showMobileButton !== 'boolean') {

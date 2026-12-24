@@ -5,9 +5,6 @@ import { createAgentModelCatalogSettingsExpiry } from '../../../native-chat/agen
 import { agentModelCatalogStore } from '../../../native-chat/agent-model-catalog/agent-model-catalog-store'
 
 const trackedSwitches = [
-  'experimentalAppRail',
-  'experimentalActivityCenter',
-  'appRailAutoHide',
   'showTasksButton',
   'showAutomationsButton',
   'showMobileButton',
@@ -63,9 +60,6 @@ export function createSettingsFlushRollback(
         Reflect.deleteProperty(restoredSettings, key)
         restoredUpdates[key] = undefined
       }
-    }
-    if (rollbackKeys.has('experimentalAppRail') && !restoredSettings.experimentalAppRail) {
-      restoredSettings.experimentalActivityCenter = false
     }
     if (chatHistoryKeys.length > 0) {
       // A concurrent settings write can change either part during the disk wait.

@@ -8,7 +8,6 @@ import { showsFloatingRightSidebarToggle } from '@/components/right-sidebar/visi
 import { RightSidebar } from '@/components/right-sidebar/right-sidebar-preload'
 import { withTerminalWebglPrime } from '@/lib/pane-manager/terminal-rendering/terminal-webgl-chunk-prime'
 import Sidebar from '../components/sidebar/index'
-import { AppRail } from '../components/app-rail/AppRail'
 import { RecoverableRenderErrorBoundary } from '../components/error-boundaries/RecoverableRenderErrorBoundary'
 import { FloatingTerminalToggleButton } from '../components/floating-terminal/trigger/FloatingTerminalToggleButton'
 import { TerminalWorkbenchContainer } from '../components/terminal/workbench/TerminalWorkbenchContainer'
@@ -20,7 +19,6 @@ import {
 } from './AppWorkspaceShellLazyHosts'
 import { TitlebarLeftControls } from './chrome/TitlebarLeftControls'
 import { AppShellLeftColumn } from './chrome/AppShellLeftColumn'
-import { useRailPageFocusRecovery } from './chrome/use-rail-page-focus-recovery'
 import { RightSidebarToggle } from './chrome/RightSidebarToggle'
 import { TitlebarMainStrip } from './chrome/TitlebarMainStrip'
 import type { AppChromeLayout } from './chrome/use-app-chrome-layout'
@@ -145,7 +143,6 @@ export function AppWorkspaceShell(props: {
   const { layout, floatingWorkspace } = props
   const titlebarLeftControls = <TitlebarLeftControls layout={layout} />
   const pageColumnRef = useRef<HTMLDivElement | null>(null)
-  useRailPageFocusRecovery(pageColumnRef)
   const titlebarMainStrip = <TitlebarMainStrip layout={layout} />
   // Keep scroll memory above sidebar view remounts to preserve list position.
   const scrollOffsetRef = useRef(0)
@@ -159,14 +156,9 @@ export function AppWorkspaceShell(props: {
     [setOpenWithFocus]
   )
 
-  // Without a docked left rail or open sidebar, inset the card's left edge so its rounded corners stay framed.
+  // Without an open sidebar, inset the card's left edge so its rounded corners stay framed.
   const insetCardLeft =
-    layout.appRailWidth === 0 &&
-    !(layout.showSidebar && layout.sidebarOpen) &&
-    layout.activeView !== 'settings'
-  // With a docked rail and collapsed sidebar, keep the top 36px on the frame so traffic lights and left controls
-  // never cross the card edge; the rounded card starts cleanly below the header row.
-  const cardBelowHeader = layout.appRailWidth > 0 && layout.leftTitlebarChromeLayout.isFloating
+    !(layout.showSidebar && layout.sidebarOpen) && layout.activeView !== 'settings'
   // Keep the workspace panel flush against the open right sidebar's 1px seam instead of separating them.
   const connectedToRightSidebar = layout.showRightSidebarControls && layout.rightSidebarOpen
   // Defer fetching RightSidebar until opened, then retain it when closed so plugin panels survive toggles.
@@ -189,8 +181,8 @@ export function AppWorkspaceShell(props: {
         'The app is still running. Retry the shell or use the menu to report the crash details.'
       )}
     >
-      {/* With or without the rail, the frame draws one card around the panes (main.css [data-shell-card]) so tabs
-          and sidebar look the same either way; the content column paints nothing of its own. */}
+      {/* The frame draws one card around the panes (main.css [data-shell-card]); the content column paints nothing
+          of its own. */}
       <div
         className="app-shell-frame flex flex-row flex-1 min-h-0 overflow-hidden"
         data-shell-card=""
@@ -203,22 +195,7 @@ export function AppWorkspaceShell(props: {
           {/* Workspace tab groups reach the top; other pages retain the titlebar. */}
           {!layout.leftTitlebarChromeLayout.shouldMount ? (
             <div className="titlebar">
-              <div
-                className="flex items-center shrink-0 mr-2"
-                // Why: a rail page lays the left segment out as Workspaces does for the saved state, so Back/Forward
-                // keep their x across the switch; untinted, because the list itself is not on screen.
-                style={
-                  layout.listHiddenByRailPage && layout.savedSidebarOpen
-                    ? {
-                        width: layout.appRailWidth + layout.sidebarWidth,
-                        alignSelf: 'stretch',
-                        marginRight: 0
-                      }
-                    : undefined
-                }
-              >
-                {titlebarLeftControls}
-              </div>
+              <div className="flex items-center shrink-0 mr-2">{titlebarLeftControls}</div>
               {titlebarMainStrip}
             </div>
           ) : null}
@@ -226,19 +203,12 @@ export function AppWorkspaceShell(props: {
             <AppShellLeftColumn
               layout={layout}
               titlebarLeftControls={titlebarLeftControls}
-              rail={
-                <AppRail
-                  listVisible={layout.showSidebar && layout.sidebarOpen}
-                  style={layout.leftSidebarStyle}
-                />
-              }
               list={<WorktreeSidebar layout={layout} scrollRefs={sidebarScrollRefs} />}
             />
             <div
               className="flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden"
               data-workspace-shell-content=""
               data-shell-card-inset-left={insetCardLeft ? '' : undefined}
-              data-shell-card-below-header={cardBelowHeader ? '' : undefined}
               data-shell-card-right-connected={connectedToRightSidebar ? '' : undefined}
               data-shell-card-settings={layout.activeView === 'settings' ? '' : undefined}
               data-shell-card-page={layout.terminalWorkbenchVisible ? undefined : ''}
@@ -268,7 +238,7 @@ export function AppWorkspaceShell(props: {
                 <div
                   ref={pageColumnRef}
                   data-app-page-column=""
-                  // Isolate non-workspace pages so sticky headers stay below the rail, sidebar handles, and floating panels.
+                  // Isolate non-workspace pages so sticky headers stay below sidebar handles and floating panels.
                   className={
                     layout.terminalWorkbenchVisible
                       ? 'relative flex flex-1 min-w-0 min-h-0 flex-col'

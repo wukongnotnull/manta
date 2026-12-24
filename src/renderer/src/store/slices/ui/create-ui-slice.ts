@@ -26,7 +26,7 @@ export const createUISlice: StateCreator<AppState, [], [], UISlice> = (set, get)
     ...createUiModalActions(set, get),
     ...createUiFeatureActions(set, get),
     ...createUiTourActions(set, get),
-    ...createUiTrustActions(set, get),
+    ...createUiTrustActions(set),
     ...createUiPreferenceActions(set, get),
     ...createUiSurfaceActions(set, get),
     ...createUiPersistenceActions(set, get),

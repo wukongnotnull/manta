@@ -222,7 +222,7 @@ export default function PendingNativeChatCreation({
   const syntaxColorScheme = normalizeSyntaxColorScheme(appearanceStyle.colorScheme)
 
   return (
-    // data-creation-surface: the app-rail shell paints this with the frame, like a real tab group's canvas (main.css).
+    // data-creation-surface: the shell paints this with the frame, like a real tab group's canvas (main.css).
     <div data-creation-surface="" className="absolute inset-0 flex flex-col bg-background">
       <WorktreeCreationTabStrip
         title={entry.request.displayName || entry.request.name}

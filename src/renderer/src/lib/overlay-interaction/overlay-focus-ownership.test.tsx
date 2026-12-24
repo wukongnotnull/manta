@@ -1,10 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, render, renderHook } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import {
-  refocusTriggerIfFocusLost,
-  useAppRailTriggerFocus
-} from '@/components/app-rail/app-rail-menu-focus'
 import { useWorktreeContextMenuLifecycle } from '@/components/sidebar/workspace-actions/context-menu/use-worktree-context-menu-lifecycle'
 import { makeWorktree } from '@/store/slices/worktrees/worktree.test-fixture'
 import { useReduceVisualEffects } from '@/hooks/theme/use-reduce-visual-effects'
@@ -177,23 +173,6 @@ it('releases the media opener and its replacement even on a canceled close', () 
   expect(document.activeElement).toBe(newer)
 })
 
-it('does not replay a canceled app rail fallback when the newer owner blurs', () => {
-  vi.useFakeTimers()
-  const { getByRole } = render(<DialogWithTrigger open={false} />)
-  const trigger = getByRole('button')
-  const input = getByRole('textbox')
-  input.focus()
-  const canceled = new Event('close', { cancelable: true })
-  canceled.preventDefault()
-  refocusTriggerIfFocusLost(canceled, trigger)
-  input.blur()
-  vi.advanceTimersToNextFrame()
-  expect(document.activeElement).toBe(document.body)
-  refocusTriggerIfFocusLost(new Event('close'), trigger)
-  vi.advanceTimersToNextFrame()
-  expect(document.activeElement).toBe(trigger)
-})
-
 it('consumes a pointer opener once even if the media return is canceled', () => {
   const tile = document.body.appendChild(document.createElement('button'))
   tile.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
@@ -213,18 +192,6 @@ it('consumes a pointer opener once even if the media return is canceled', () => 
   canceled.preventDefault()
   first.result.current.onCloseAutoFocus(canceled)
   expect(open().result.current.session.current.opener).toBeNull()
-})
-
-it('retires a suspended app rail return on replacement and unmount', () => {
-  vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] })
-  const { getByRole } = render(<DialogWithTrigger open={false} />)
-  const trigger = { current: getByRole('button') }
-  const { result, unmount } = renderHook(() => useAppRailTriggerFocus(trigger))
-  result.current(new Event('close'))
-  result.current(new Event('close'))
-  expect(vi.getTimerCount()).toBe(1)
-  unmount()
-  expect(vi.getTimerCount()).toBe(0)
 })
 
 it('keeps Set Parent cancellable until the menu releases focus', () => {

@@ -18,7 +18,7 @@ export default function WorktreeCreationTabStrip({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    // data-creation-tab-strip: the app-rail shell restyles this as its pill strip on the frame (main.css).
+    // data-creation-tab-strip: the shell restyles this as its pill strip on the frame (main.css).
     <div
       data-creation-tab-strip=""
       className="flex h-[36px] shrink-0 items-stretch border-b border-border bg-card"

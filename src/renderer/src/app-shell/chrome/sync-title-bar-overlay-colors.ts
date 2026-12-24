@@ -98,8 +98,6 @@ export type TitleBarOverlayLayoutInput = {
   rightSidebarOpen: boolean
   workspaceChromeActive: boolean
   creationLayoutActive: boolean
-  /** Docked rail + collapsed left sidebar: top 36px sits on the shell frame above the workspace card. */
-  cardBelowHeader: boolean
   /** Non-workspace page with docked left sidebar open: .titlebar sits inside [data-workspace-shell-content]. */
   stackedSidebarOpen: boolean
 }
@@ -120,11 +118,9 @@ export function resolveTitleBarOverlaySurface(
     return 'frame'
   }
   if (!layout.workspaceChromeActive) {
-    return layout.stackedSidebarOpen || (layout.creationLayoutActive && !layout.cardBelowHeader)
-      ? 'content'
-      : 'frame'
+    return layout.stackedSidebarOpen || layout.creationLayoutActive ? 'content' : 'frame'
   }
-  return layout.cardBelowHeader ? 'frame' : 'tab-strip'
+  return 'tab-strip'
 }
 
 const FRAME_SURFACE_TOKENS = [

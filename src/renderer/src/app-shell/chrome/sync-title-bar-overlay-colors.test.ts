@@ -21,7 +21,6 @@ const BASE_LAYOUT: TitleBarOverlayLayoutInput = {
   rightSidebarOpen: true,
   workspaceChromeActive: true,
   creationLayoutActive: false,
-  cardBelowHeader: false,
   stackedSidebarOpen: false
 }
 
@@ -49,13 +48,6 @@ describe('resolveTitleBarOverlaySurface', () => {
     expect(resolveTitleBarOverlaySurface({ ...BASE_LAYOUT, rightSidebarOpen: false })).toBe(
       'tab-strip'
     )
-    expect(
-      resolveTitleBarOverlaySurface({
-        ...BASE_LAYOUT,
-        rightSidebarOpen: false,
-        cardBelowHeader: true
-      })
-    ).toBe('frame')
     expect(
       resolveTitleBarOverlaySurface({
         ...BASE_LAYOUT,

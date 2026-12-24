@@ -144,11 +144,6 @@ export function registerUIHandlers(
         return
       }
       store.updateUI(args)
-      if (args.appRailIntroSeen === true) {
-        await store.flushPendingOrThrowAsync({ drainToStableGeneration: false, trackedOnly: true })
-      }
-    } else if (args.appRailIntroSeen === true) {
-      throw new Error('Cannot record App rail intro while moving workspaces')
     }
   })
 

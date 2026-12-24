@@ -325,7 +325,6 @@ function setup(): void {
     settings: state.settings
       ? {
           ...state.settings,
-          experimentalAppRail: true,
           pluginSystemEnabled: true,
           showPluginsButton: true
         }

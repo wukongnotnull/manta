@@ -3,16 +3,14 @@ import type { PersistedUIState } from '../../../../shared/orca-profiles/persiste
 import type { TopLevelView } from '../../../../shared/ui-chrome/ui-chrome-types'
 
 type ActiveViewUnloadState = {
-  appRailPreview?: { activeView: TopLevelView } | null
   activeView: TopLevelView
   persistedUIReady: boolean
 }
 
 export function selectPersistedActiveView(
-  state: Pick<ActiveViewUnloadState, 'activeView' | 'appRailPreview'>
+  state: Pick<ActiveViewUnloadState, 'activeView'>
 ): TopLevelView {
-  const view = state.appRailPreview?.activeView ?? state.activeView
-  return view === 'new-session' ? 'terminal' : view
+  return state.activeView === 'new-session' ? 'terminal' : state.activeView
 }
 
 export function buildActiveViewUnloadPatch(

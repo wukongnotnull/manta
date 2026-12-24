@@ -36,7 +36,7 @@ export const appOpenedSchema = lazyZodSchema(() =>
       bun_aot_runtime_enabled: z.boolean().optional(),
       automatic_account_switching: z.boolean().optional(),
       signing_provider: signingProviderSchema.optional(),
-      // App rail adoption at launch, whichever way a profile turned it on.
+      // Retired App rail fields; accept them from older callers, current builds no longer emit them.
       app_rail_enabled: z.boolean().optional(),
       activity_center_enabled: z.boolean().optional(),
       app_rail_auto_hide: z.boolean().optional(),

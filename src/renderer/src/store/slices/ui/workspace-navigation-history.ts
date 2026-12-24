@@ -1,4 +1,3 @@
-import { previewWorkspaceHistory } from './app-rail-preview-history'
 import type { StateCreator } from 'zustand'
 import type { AppState } from '../../types'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
@@ -162,9 +161,7 @@ export function isLiveEntry(
 // A duplicate returns the whole state, which would overwrite the activation's other changes.
 export function appendWorkspaceVisit(state: AppState, id: string): Partial<AppState> | null {
   const next = appendHistoryEntry(state, id)
-  const preview = state.appRailPreview && previewWorkspaceHistory(state, id, appendHistoryEntry)
-  const patch = next === state ? null : next
-  return preview?.appRailPreview ? { ...patch, ...preview } : patch
+  return next === state ? null : next
 }
 
 export function appendHistoryEntry(
@@ -333,8 +330,7 @@ function navigateToIndex(
       }
       // Why: `false` is the activator's only failure signal — advance the index only on success.
       if (activator(targetEntry) !== false) {
-        const preview = previewWorkspaceHistory(get(), targetEntry, direction, targetIndex)
-        set({ worktreeNavHistoryIndex: targetIndex, ...preview })
+        set({ worktreeNavHistoryIndex: targetIndex })
       }
     }
   } finally {

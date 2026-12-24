@@ -95,7 +95,7 @@ export async function hydrateOwnerWorktreeVisibilityDefaults(
   supportedRuntimeEnvironmentId: string | null
   sourceDefaultsSupportedRuntimeEnvironmentId: string | null
 }> {
-  const settings: GlobalSettings = { ...rawSettings, experimentalAppRail: false }
+  const settings: GlobalSettings = { ...rawSettings }
   // The aggregate settings view mirrors defaults for the default scope host.
   const target = defaultScopeHost(settings)
   if (target.kind !== 'environment') {

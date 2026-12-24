@@ -10,9 +10,7 @@ import { subscribeToDesktopPairingNotifications } from '../../components/mobile/
 import { translate } from '@/i18n/i18n'
 import { toast } from 'sonner'
 import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
-import { reconcileAppRailPreview } from '@/store/slices/ui/app-rail-preview-preferences'
 import { useAppStore } from '../../store/index'
-import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
 import { openPluginInstallLink } from '../../store/plugins/navigation/plugin-preview-request'
 import { emitProviderAccountOrderChanged } from '@/lib/provider-account-order-window-event'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
@@ -25,9 +23,7 @@ export function openSettingsFromShortcut(): void {
 
 export function toggleLeftSidebarFromShortcut(): void {
   runBuiltInOrReplacement('sidebar.left.toggle', () => {
-    if (!showWorkspaceListThen(useAppStore)) {
-      useAppStore.getState().toggleSidebar()
-    }
+    useAppStore.getState().toggleSidebar()
   })
 }
 
@@ -177,12 +173,6 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
         ? activeOwnerUpdates
         : updates
       useAppStore.setState({
-        ...(store.appRailPreview
-          ? {
-              appRailPreview: reconcileAppRailPreview(store, store.appRailPreview, settingsUpdates)
-                .appRailPreview
-            }
-          : {}),
         settings: {
           ...store.settings,
           ...settingsUpdates,

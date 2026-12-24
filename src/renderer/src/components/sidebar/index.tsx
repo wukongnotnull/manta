@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo } from 'react'
 import { DndContext, pointerWithin } from '@dnd-kit/core'
-import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { useSidebarResize } from '@/hooks/useSidebarResize'
@@ -48,15 +47,7 @@ import {
   useSidebarSectionDragSensors
 } from './SidebarSectionDragOverlay'
 import { PROJECTS_SECTION_GROUP_KEY } from '../../../../shared/sidebar-list/sections/group-keys'
-import { selectActivityInboxEnabled } from '@/lib/activity-center-enabled'
 import { WorktreeCardsIntroNotice } from './workspace-card/template/WorktreeCardsIntroNotice'
-import {
-  selectRailPageHidesWorkspaceList,
-  selectWorkspaceListOpen,
-  WORKSPACE_LIST_REGION_ID
-} from '@/components/app-rail/app-rail-layout'
-import { useRailPageListFocusRelease } from '@/components/app-rail/rail-page-list-focus-loss'
-import { setWorkspaceListRegionPresent } from '@/components/app-rail/workspace-list-region-presence'
 import { SidebarModalHost } from './SidebarModalHost'
 import { appStoreActions } from '@/store/actions'
 
@@ -88,13 +79,7 @@ function Sidebar({
   worktreeScrollOffsetRef,
   worktreeScrollAnchorRef
 }: SidebarProps): React.JSX.Element {
-  // Whether the list shows: collapsed on a rail page (rail on) while the saved choice stays.
-  const sidebarOpen = useAppStore(selectWorkspaceListOpen)
-  // Why the saved choice: a rail page only hides the rows (zero width, inert), so their drafts, open dialogs, sort
-  // session and smart-sort latch survive the visit; only the user's own collapse unmounts them.
-  const rowsMounted = useAppStoreKey('sidebarOpen')
-  const hiddenByRailPage = useAppStore(selectRailPageHidesWorkspaceList)
-  useRailPageListFocusRelease(hiddenByRailPage)
+  const sidebarOpen = useAppStoreKey('sidebarOpen')
   const sidebarWidth = useAppStoreKey('sidebarWidth')
   const { setSidebarWidth, setAgentDashboardDrawerOpen, fetchAllWorktrees } = appStoreActions
   const repoCount = useAppStoreKey('repos', (s) => s.length)
@@ -113,14 +98,11 @@ function Sidebar({
   // Manta keeps the Workspace board entry point off; Bots lives in the compact nav button.
   const workspaceBoardAvailable = false
 
-  // With the experimental Activity Center and app rail on, Activity is an inbox opened from the rail; it mounts only while open.
-  const activityInbox = useAppStore((s) => !setScoped && selectActivityInboxEnabled(s))
   const agentDashboardDrawerOpen = useAppStoreKey('agentDashboardDrawerOpen')
   const agentReadFilter = useAppStoreKey('agentsReadFilter')
   const agentGroupBy = useAppStoreKey('agentsGroupBy')
   const [agentQuery, setAgentQuery] = React.useState('')
   const [agentOptionsTarget, setAgentOptionsTarget] = React.useState<HTMLDivElement | null>(null)
-  const [activityCountTarget, setActivityCountTarget] = React.useState<HTMLSpanElement | null>(null)
   const [collapseTarget, setCollapseTarget] = React.useState<HTMLDivElement | null>(null)
   const [agentBadgeTarget, setAgentBadgeTarget] = React.useState<HTMLSpanElement | null>(null)
   const [agentBadgeTooltipTarget, setAgentBadgeTooltipTarget] =
@@ -211,7 +193,6 @@ function Sidebar({
     (node: HTMLDivElement | null) => {
       containerRef.current = node
       dropOwnerRef(!setScoped && sidebarOpen ? node : null)
-      setWorkspaceListRegionPresent(node !== null)
     },
     [containerRef, dropOwnerRef, setScoped, sidebarOpen]
   )
@@ -237,12 +218,10 @@ function Sidebar({
   const projectsSection = (
     <React.Fragment key="projects">
       <SidebarHeader
-        activityInbox={activityInbox}
         activityBadgeTarget={setAgentBadgeTarget}
         activityTooltipTarget={setAgentBadgeTooltipTarget}
         onWorkspaceBoardMenuOpenChange={setWorkspaceBoardMenuOpen}
         activityOptionsTarget={setAgentOptionsTarget}
-        activityCountTarget={setActivityCountTarget}
         collapsible={botsShown}
         projectsCollapseTarget={setCollapseTarget}
         projectScoped={projectScoped}
@@ -256,7 +235,6 @@ function Sidebar({
       {projectScoped ? null : (
         <ActivityThreadCollapseContext.Provider value={agentsCollapseState}>
           <SidebarActivityBody
-            inbox={activityInbox}
             active={sidebarBody === 'agents'}
             readFilter={agentReadFilter}
             setReadFilter={appStoreActions.setAgentsReadFilter}
@@ -265,7 +243,6 @@ function Sidebar({
             query={agentQuery}
             setQuery={setAgentQuery}
             optionsTarget={agentOptionsTarget}
-            countTarget={activityCountTarget}
             badgeTarget={agentBadgeTarget}
             badgeTooltipTarget={agentBadgeTooltipTarget}
             scrollTopRef={agentsScrollTopRef}
@@ -314,17 +291,12 @@ function Sidebar({
         <div
           ref={sidebarRef}
           data-sidebar-content-shell=""
-          // Lets the app-rail shell fill the content panel's rounded corners with the tint (main.css).
           data-sidebar-tinted={leftSidebarStyle ? '' : undefined}
-          id={WORKSPACE_LIST_REGION_ID}
           className="relative min-h-0 flex-shrink-0 bg-worktree-sidebar flex flex-col overflow-hidden"
           style={leftSidebarStyle}
-          // Hidden rows stay mounted but out of the tab order, pointer and accessibility tree.
-          inert={hiddenByRailPage || undefined}
-          aria-hidden={hiddenByRailPage || undefined}
           {...(setScoped ? {} : dropHandlers)}
         >
-          {rowsMounted && (
+          {sidebarOpen && (
             <>
               <DndContext
                 sensors={sidebarSectionDragSensors}
@@ -362,10 +334,7 @@ function Sidebar({
                     />
                   ) : (
                     <>
-                      {/* The inbox lists only what needs you; workspace search stays with Workspaces. */}
-                      {activityInbox && sidebarBody === 'agents' ? null : (
-                        <SidebarNav projectScoped={false} />
-                      )}
+                      <SidebarNav projectScoped={false} />
                       {sections}
                     </>
                   )}

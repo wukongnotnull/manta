@@ -125,8 +125,6 @@ export class ProfilePreferences {
   ): Promise<GlobalSettings> {
     const { runtime, switchWrites } = this[profilePreferencesContext]
     let changed: [string, unknown][] = []
-    const enablingRail =
-      updates.experimentalAppRail === true && updates.experimentalActivityCenter === true
     const publishLiveChanges = (originWebContentsId?: number): void => {
       if (options.notifyListeners && changed.length) {
         const live = new Map(Object.entries(runtime.state.settings))
@@ -154,16 +152,8 @@ export class ProfilePreferences {
         writtenHostIds: [],
         rollback: () => {
           rollback()
-          // A later matching edit looked unchanged against the tentative settings.
-          if (enablingRail) {
-            try {
-              publishLiveChanges()
-            } catch (error) {
-              console.error('[preferences] Settings rollback listener failed:', error)
-            }
-          }
         },
-        rollbackOnIndeterminate: 'agentCliUpdateMode' in updates || enablingRail
+        rollbackOnIndeterminate: 'agentCliUpdateMode' in updates
       }
     })
     publishLiveChanges(options.originWebContentsId)

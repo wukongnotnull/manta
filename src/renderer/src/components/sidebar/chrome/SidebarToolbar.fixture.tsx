@@ -1,6 +1,5 @@
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import { useAppStore } from '@/store'
 import SidebarToolbar from './SidebarToolbar'
 
 const HINT_SEEN_KEY = 'orca.workspaceBoardMovedHintSeen.v1'
@@ -68,24 +67,21 @@ export const movedHintNarrowWindow = defineFixture({
   render: () => <SidebarFooter width={220} inset={20} />
 })
 
-function setAppRail(on: boolean): void {
+function markHintSeen(): void {
   // Seen, so these show the steady footer rather than the one-time hint.
   window.localStorage.setItem(HINT_SEEN_KEY, 'true')
-  useAppStore.setState((state) =>
-    state.settings ? { settings: { ...state.settings, experimentalAppRail: on } } : {}
-  )
 }
 
-/** A new profile without the rail: Settings/Help and Reveal current, no board. */
+/** A new profile: Settings/Help and Reveal current, no board. */
 export const newProfile = defineFixture({
   width: 520,
-  setup: () => setAppRail(false),
+  setup: markHintSeen,
   render: () => <SidebarFooter width={280} workspaceBoardAvailable={false} />
 })
 
-/** An existing profile with the rail: Reveal current lives on the rail, the board stays here. */
-export const existingProfileWithRail = defineFixture({
+/** An existing profile: the footer carries Reveal current and the board toggle. */
+export const existingProfile = defineFixture({
   width: 520,
-  setup: () => setAppRail(true),
+  setup: markHintSeen,
   render: () => <SidebarFooter width={280} />
 })

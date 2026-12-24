@@ -275,7 +275,7 @@ export type PersistedUIState = {
   worktreeCardsV2IntroNoticeSeen?: boolean
   /** One-shot sidebar note showing new Minimal-only users card display toggles after their first agent run; set when shown. */
   worktreeCardsMinimalDisplayIntroSeen?: boolean
-  /** Suppress the App rail intro for new profiles, previous rail users and anyone already shown it. */
+  /** Retired App rail intro flag; kept because a paired client from that build still sends it. */
   appRailIntroSeen?: boolean
   /** Retired launch card for the speech model update; kept because a paired client from that build still sends it. */
   speechModelUpdateNoticeSeen?: boolean

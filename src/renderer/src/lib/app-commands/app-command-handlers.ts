@@ -17,12 +17,11 @@ import {
 } from '../../components/sidebar/workspace-card/identity/child-workspaces-toggle-target'
 import { requestTerminalTabRename } from '../../components/tab-bar/terminal-tabs/terminal-tab-rename-request'
 import { useAppStore } from '../../store/index'
-import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
 import { readRuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
 import type { usePluginCommands } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
-import { openPluginsFromShortcut } from '@/components/app-rail/open-plugins-shortcut'
+import { openPluginsSettings } from '@/components/settings/navigation/open-plugins-settings'
 import { resolveActiveTabRenameTarget } from './active-tab-rename-target'
 import { createPluginsSettingsShortcutHandler } from './plugin-settings-shortcut-handler'
 import type {
@@ -155,9 +154,7 @@ export function createAppCommandHandlers(
       'sidebar.left.toggle',
       () =>
         claim('sidebar.left.toggle', () => {
-          if (!showWorkspaceListThen(useAppStore)) {
-            actions.toggleSidebar()
-          }
+          actions.toggleSidebar()
         })
     ],
     [
@@ -258,9 +255,6 @@ export function createAppCommandHandlers(
           const toggleBoard = (): void => {
             window.dispatchEvent(new CustomEvent(TOGGLE_WORKSPACE_BOARD_EVENT))
           }
-          if (showWorkspaceListThen(useAppStore, toggleBoard)) {
-            return
-          }
           useAppStore.getState().setSidebarOpen(true)
           toggleBoard()
         })
@@ -279,7 +273,7 @@ export function createAppCommandHandlers(
     [
       'view.plugins',
       createPluginsSettingsShortcutHandler(input?.target, () =>
-        claim('view.plugins', openPluginsFromShortcut)
+        claim('view.plugins', openPluginsSettings)
       )
     ],
     [

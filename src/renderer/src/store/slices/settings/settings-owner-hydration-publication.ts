@@ -92,12 +92,7 @@ export async function fetchSettingsWithOwnerHydration(args: {
   const settleOwnerHydration = registerPendingOwnerWorktreeVisibilityDefaultsHydration(args.get)
   let ownerHydrationStarted = false
   try {
-    const fetchedSettings = (await window.api.settings.get()) as GlobalSettings
-    // Manta uses the Claude 2-column layout without the far-left App Rail.
-    const localSettings: GlobalSettings = {
-      ...fetchedSettings,
-      experimentalAppRail: false
-    }
+    const localSettings = (await window.api.settings.get()) as GlobalSettings
     if (!shouldPublishSettings()) {
       return
     }

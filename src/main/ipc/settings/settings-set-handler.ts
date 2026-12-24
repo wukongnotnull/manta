@@ -32,8 +32,7 @@ export async function handleSettingsSet(
   store: Store,
   _agentAwakeService: AgentAwakeService | undefined,
   event: { sender: Pick<IpcMainInvokeEvent['sender'], 'id'> },
-  args: Partial<GlobalSettings>,
-  pendingRailSaves?: Set<Promise<GlobalSettings>>
+  args: Partial<GlobalSettings>
 ): Promise<{
   sanitizedArgs: Partial<GlobalSettings>
   before: GlobalSettings
@@ -148,46 +147,9 @@ export async function handleSettingsSet(
     notifyListeners: true,
     originWebContentsId: event.sender.id
   }
-  const enablingRailAndInbox =
-    sanitizedArgs.experimentalAppRail === true && sanitizedArgs.experimentalActivityCenter === true
   let result: GlobalSettings
   if (saveConsent) {
     result = await saveConsent(event.sender.id)
-  } else if (enablingRailAndInbox) {
-    // A native menu edit can land while this write waits for an earlier profile save.
-    const edited = new Set<string>()
-    const unsubscribe = store.onSettingsChanged((updates) => {
-      for (const key of Object.keys(updates)) {
-        edited.add(key)
-      }
-    })
-    let superseded = false
-    try {
-      const save = store.updateSettingsAndFlush(sanitizedArgs, {
-        ...updateOptions,
-        shouldUpdate: (current) => {
-          superseded = Object.entries(sanitizedArgs).some(([key, requested]) => {
-            const value = Reflect.get(current, key)
-            return (
-              !Object.is(value, requested) &&
-              (edited.has(key) || !Object.is(value, Reflect.get(before, key)))
-            )
-          })
-          return !superseded
-        }
-      })
-      pendingRailSaves?.add(save)
-      try {
-        result = await save
-      } finally {
-        pendingRailSaves?.delete(save)
-      }
-    } finally {
-      unsubscribe()
-    }
-    if (superseded) {
-      throw new Error('App rail preferences changed while saving')
-    }
   } else if (
     'alwaysForceDeleteWorktrees' in sanitizedArgs ||
     'alwaysForceDeletePreservedBranches' in sanitizedArgs

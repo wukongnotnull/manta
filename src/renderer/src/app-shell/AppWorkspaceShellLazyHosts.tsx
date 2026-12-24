@@ -100,7 +100,7 @@ export function RightSidebarLoadingFallback({
   onResizingChange,
   onRetry
 }: {
-  layout: Pick<AppChromeLayout, 'appRailWidth' | 'showSidebar' | 'sidebarOpen' | 'sidebarWidth'>
+  layout: Pick<AppChromeLayout, 'showSidebar' | 'sidebarOpen' | 'sidebarWidth'>
   onResizingChange?: (resizing: boolean) => void
   onRetry?: () => void
 }): React.JSX.Element {
@@ -126,8 +126,7 @@ export function RightSidebarLoadingFallback({
   const setRightSidebarWidth = appStoreActions.setRightSidebarWidth
   const toggleRightSidebar = appStoreActions.toggleRightSidebar
   const activityBarWidth = selectRightSidebarActivityBarWidth({ activityBarPosition })
-  const leftColumnWidth =
-    layout.appRailWidth + (layout.showSidebar && layout.sidebarOpen ? layout.sidebarWidth : 0)
+  const leftColumnWidth = layout.showSidebar && layout.sidebarOpen ? layout.sidebarWidth : 0
   const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : null
   const reservedWidth = activityBarWidth + leftColumnWidth
   const maxWidth = computeMaxRightSidebarPanelWidth(viewportWidth, reservedWidth)
@@ -238,10 +237,7 @@ export function RightSidebarLazyHost({
   layout,
   children
 }: {
-  layout: Pick<
-    AppChromeLayout,
-    'appRailWidth' | 'showSidebar' | 'sidebarOpen' | 'sidebarWidth' | 'rightSidebarOpen'
-  >
+  layout: Pick<AppChromeLayout, 'showSidebar' | 'sidebarOpen' | 'sidebarWidth' | 'rightSidebarOpen'>
   children: React.ReactNode
 }): React.JSX.Element | null {
   const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>(() =>
