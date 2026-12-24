@@ -5,7 +5,6 @@ import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
 import { Button } from '../../ui/button'
 import type { PluginListEntry } from '../list/plugin-list-entries'
-import { PluginCard } from '../list/PluginCard'
 import { PluginCompactCard } from '../list/PluginCompactCard'
 import { PluginChips } from '../list/PluginChips'
 import { PluginCardAction } from './PluginCardAction'
@@ -64,14 +63,11 @@ export const CatalogCard = memo(function CatalogCard({
   entry,
   handlers,
   metaDetail,
-  variant = 'cover',
   rank
 }: {
   entry: PluginListEntry
   handlers: CatalogCardHandlers
   metaDetail?: string
-  /** `compact` is the dense row card long lists and charts use. */
-  variant?: 'cover' | 'compact'
   rank?: number
 }): React.JSX.Element {
   const t = useTranslate()
@@ -120,7 +116,7 @@ export const CatalogCard = memo(function CatalogCard({
       phase={phase}
       orcaVersion={handlers.orcaVersion}
       refreshing={handlers.refreshing}
-      fit={variant === 'compact'}
+      fit
       onInstall={() => {
         if (listing) {
           void handlers.install.install(listing)
@@ -131,41 +127,20 @@ export const CatalogCard = memo(function CatalogCard({
       installedHandlers={handlers.installedHandlers}
     />
   )
-  if (variant === 'compact') {
-    return (
-      <PluginCompactCard
-        entry={entry}
-        palettes={palettes}
-        rank={rank}
-        statusText={controls?.statusText}
-        metaDetail={metaDetail}
-        notice={notice}
-        chips={
-          <>
-            {fullAccessBadge}
-            {/* Why public catalogs go unlabelled: they are the default; any other source is named. */}
-            <PluginChips entry={entry} hideSource={entry.installCountEligible === true} />
-          </>
-        }
-        onOpen={onOpen}
-        onIntent={onIntent}
-        onIntentEnd={handlers.prefetch.cancel}
-        action={action}
-      />
-    )
-  }
   return (
-    <PluginCard
+    <PluginCompactCard
       entry={entry}
-      statusText={controls?.statusText}
       palettes={palettes}
+      rank={rank}
+      statusText={controls?.statusText}
       metaDetail={metaDetail}
       notice={notice}
       chips={
         <>
           <PluginCategoryBadge entry={entry} />
           {fullAccessBadge}
-          <PluginChips entry={entry} />
+          {/* Why public catalogs go unlabelled: they are the default; any other source is named. */}
+          <PluginChips entry={entry} hideSource={entry.installCountEligible === true} />
         </>
       }
       onOpen={onOpen}
@@ -180,36 +155,14 @@ export const CatalogCard = memo(function CatalogCard({
 export function PluginCardSkeletons(): React.JSX.Element {
   return (
     <>
-      {[0, 1, 2, 3].map((index) => (
-        <li
-          key={index}
-          aria-hidden="true"
-          className="overflow-hidden rounded-xl border border-border/70 bg-card"
-        >
-          <div className="aspect-[16/10] border-b border-border/70 bg-muted/60" />
-          <div className="space-y-2 px-3.5 py-3">
-            <div className="h-3.5 w-1/2 rounded bg-muted" />
-            <div className="h-3 w-1/3 rounded bg-muted" />
-            <div className="h-9 rounded bg-muted/60" />
-          </div>
-        </li>
-      ))}
-    </>
-  )
-}
-
-/** Compact row placeholders while the catalog loads. */
-export function PluginCompactSkeletons(): React.JSX.Element {
-  return (
-    <>
       {[0, 1, 2, 3, 4, 5].map((index) => (
         <li
           key={index}
           aria-hidden="true"
-          className="flex items-center gap-3 rounded-lg border border-border/60 bg-card px-3 py-2.5"
+          className="flex gap-3 rounded-xl border border-border/60 bg-card p-3.5"
         >
-          <div className="aspect-[16/10] w-16 shrink-0 rounded-md bg-muted" />
-          <div className="flex-1 space-y-1.5">
+          <div className="h-12 w-16 shrink-0 rounded-lg bg-muted" />
+          <div className="flex-1 space-y-1.5 py-0.5">
             <div className="h-3.5 w-1/2 rounded bg-muted" />
             <div className="h-3 w-3/4 rounded bg-muted/60" />
             <div className="h-2.5 w-1/3 rounded bg-muted/60" />

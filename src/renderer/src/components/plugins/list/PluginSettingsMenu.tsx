@@ -10,7 +10,6 @@ import {
   DropdownMenuTrigger
 } from '../../ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
-import { PluginAddMenu } from './PluginAddMenu'
 
 /** Set-once plugin preferences, kept out of the catalog's way. */
 export function PluginSettingsMenu({
@@ -101,20 +100,5 @@ export function PluginSettingsMenu({
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  )
-}
-
-/** The Plugins header: the rare ways to add a plugin, then its set-once settings. */
-export function PluginsHeaderActions({
-  onAdd,
-  ...menu
-}: React.ComponentProps<typeof PluginSettingsMenu> & {
-  onAdd: (kind: 'local-path' | 'git') => void
-}): React.JSX.Element {
-  return (
-    <div className="flex items-center gap-1.5">
-      <PluginAddMenu disabled={!menu.featureEnabled} onChoose={onAdd} railPage={menu.railPage} />
-      <PluginSettingsMenu {...menu} />
-    </div>
   )
 }

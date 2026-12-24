@@ -12,6 +12,9 @@ export const NO_PLUGIN_LIST_FILTER: PluginListFilter = {
   sourceIds: new Set()
 }
 
+/** Synthetic source for plugins no catalog lists: dev folders, local and Git installs. */
+export const PLUGIN_LOCAL_SOURCE_ID = 'local'
+
 // Why: "official" is trust, shown by the verified mark; it isn't a kind of plugin to filter by.
 const NON_KIND_CATEGORIES = new Set(['official'])
 
@@ -109,7 +112,10 @@ export function matchesPluginFilter(entry: PluginListEntry, filter: PluginListFi
     }
   }
   if (filter.sourceIds.size > 0) {
-    return entry.catalogIds.some((sourceId) => filter.sourceIds.has(sourceId))
+    if (entry.catalogIds.some((sourceId) => filter.sourceIds.has(sourceId))) {
+      return true
+    }
+    return entry.catalogIds.length === 0 && filter.sourceIds.has(PLUGIN_LOCAL_SOURCE_ID)
   }
   return true
 }

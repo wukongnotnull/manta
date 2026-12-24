@@ -1,5 +1,5 @@
 import { SettingsSubpageHeading } from '@/components/settings/navigation/SettingsBackButton'
-import { Blocks, Loader2, PackageCheck, SearchX } from 'lucide-react'
+import { Loader2, SearchX } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import { PluginCatalogEmptyState } from './PluginCatalogEmptyState'
@@ -73,44 +73,5 @@ export function PluginPageMissing({
         </p>
       )}
     </div>
-  )
-}
-
-/** The Installed or Updates filter with nothing installed. */
-export function PluginNoneInstalled({ onBrowse }: { onBrowse: () => void }): React.JSX.Element {
-  const t = useTranslate()
-  return (
-    <PluginCatalogEmptyState
-      icon={Blocks}
-      title={t('auto.components.settings.PluginManager.noneInstalledTitle', 'No plugins installed')}
-      action={
-        <Button variant="outline" size="sm" onClick={onBrowse}>
-          {t('auto.components.settings.PluginManager.browseAll', 'Browse all plugins')}
-        </Button>
-      }
-    />
-  )
-}
-
-/** The Not installed filter once every catalog plugin is installed. */
-export function PluginAllInstalled({
-  onShowInstalled
-}: {
-  onShowInstalled: () => void
-}): React.JSX.Element {
-  const t = useTranslate()
-  return (
-    <PluginCatalogEmptyState
-      icon={PackageCheck}
-      title={t(
-        'auto.components.settings.PluginManager.allInstalledTitle',
-        'Every catalog plugin is installed'
-      )}
-      action={
-        <Button variant="outline" size="sm" onClick={onShowInstalled}>
-          {t('auto.components.settings.PluginManager.showInstalled', 'Show installed plugins')}
-        </Button>
-      }
-    />
   )
 }

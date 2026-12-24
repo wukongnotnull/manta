@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ChevronDown } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { uiNumberFormat } from '@/i18n/ui-intl-formatters'
 import { Button } from '../../ui/button'
@@ -10,11 +10,11 @@ import { scrollingAncestor, PAGE_SIZE, type usePluginBrowseList } from './use-pl
 import {
   CatalogCard,
   CatalogNotice,
+  PluginCardSkeletons,
   PluginCatalogSourceNotices,
-  PluginCompactSkeletons,
   type CatalogCardHandlers
 } from './PluginCatalogGroups'
-import type { PluginCatalogSort } from './plugin-catalog-highlights'
+import type { PluginCatalogSort } from './plugin-catalog-sort'
 
 function isSort(value: string): value is PluginCatalogSort {
   return value === 'popular' || value === 'newest' || value === 'name'
@@ -51,14 +51,16 @@ export function PluginBrowseAll({
   browse,
   catalog,
   cardHandlers,
-  openSources
+  openSources,
+  title
 }: {
   browse: ReturnType<typeof usePluginBrowseList>
   catalog: ReturnType<typeof usePluginCatalog>
   cardHandlers: CatalogCardHandlers
   openSources: () => void
+  title: string
 }): React.JSX.Element {
-  const { title, rows, sort, setSort, ref, listKey, recallLoaded, rememberLoaded } = browse
+  const { rows, sort, setSort, ref, listKey, recallLoaded, rememberLoaded } = browse
   const [page, setPage] = useState(recallLoaded)
   if (page.listKey !== listKey) {
     setPage({ listKey, shown: PAGE_SIZE })
@@ -108,53 +110,55 @@ export function PluginBrowseAll({
         group="browse"
         layout="compact"
         title={title}
-        leading={
-          browse.highlight ? (
-            <Button
-              variant="outline"
-              size="xs"
-              onClick={() => {
-                browse.showEverything()
-                // Why: this button unmounts with the view; keep keyboard focus on the list's sort.
-                requestAnimationFrame(() =>
-                  ref.current?.querySelector<HTMLElement>('[role="combobox"]')?.focus()
-                )
-              }}
-            >
-              <ArrowLeft />
-              {t('auto.components.plugins.PluginBrowseAll.showEverything', 'All plugins')}
-            </Button>
-          ) : undefined
-        }
         detail={catalog.loading ? undefined : <span className="tabular-nums">{count}</span>}
         aside={
-          <Select value={sort} onValueChange={(value) => isSort(value) && setSort(value)}>
-            <SelectTrigger size="xs" aria-label={sortLabel} className="-my-1">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent position="popper" align="end">
-              <SelectItem value="popular">
-                {t('auto.components.plugins.PluginBrowseAll.sortPopular', 'Most installed')}
-              </SelectItem>
-              <SelectItem value="newest">
-                {t('auto.components.plugins.PluginBrowseAll.sortNewest', 'Newest')}
-              </SelectItem>
-              <SelectItem value="name">
-                {t('auto.components.plugins.PluginBrowseAll.sortName', 'Name')}
-              </SelectItem>
-            </SelectContent>
-          </Select>
+          rows.length === 0 && !catalog.loading ? undefined : (
+            <Select value={sort} onValueChange={(value) => isSort(value) && setSort(value)}>
+              <SelectTrigger size="xs" aria-label={sortLabel} className="-my-1">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent position="popper" align="end">
+                <SelectItem value="popular">
+                  {t('auto.components.plugins.PluginBrowseAll.sortPopular', 'Most installed')}
+                </SelectItem>
+                <SelectItem value="newest">
+                  {t('auto.components.plugins.PluginBrowseAll.sortNewest', 'Newest')}
+                </SelectItem>
+                <SelectItem value="name">
+                  {t('auto.components.plugins.PluginBrowseAll.sortName', 'Name')}
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          )
         }
         notice={
           catalog.loading ? undefined : (
             <div className="mb-3 empty:hidden">
               <PluginCatalogSourceNotices catalog={catalog} openSources={openSources} />
+              {rows.length === 0 ? (
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 pb-1 text-xs text-muted-foreground">
+                  {catalog.sources.length === 0
+                    ? t(
+                        'auto.components.plugins.PluginBrowseAll.noSources',
+                        'No plugin catalogs are set up yet.'
+                      )
+                    : t(
+                        'auto.components.plugins.PluginBrowseAll.noCatalogMatches',
+                        'No catalog plugins match the current type, source or search.'
+                      )}
+                  {catalog.sources.length === 0 ? (
+                    <Button variant="ghost" size="xs" onClick={openSources}>
+                      {t('auto.components.settings.PluginAddMenu.sources', 'Catalog sources…')}
+                    </Button>
+                  ) : null}
+                </p>
+              ) : null}
             </div>
           )
         }
       >
         {catalog.loading ? (
-          <PluginCompactSkeletons />
+          <PluginCardSkeletons />
         ) : (
           rows
             .slice(0, shown)
@@ -163,7 +167,6 @@ export function PluginBrowseAll({
                 key={`${entry.listing?.marketplaceSourceId ?? 'local'}:${entry.pluginKey}`}
                 entry={entry}
                 handlers={cardHandlers}
-                variant="compact"
               />
             ))
         )}

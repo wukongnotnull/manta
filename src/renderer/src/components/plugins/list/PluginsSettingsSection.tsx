@@ -11,7 +11,8 @@ import { sourceInstallTrustPrompt } from '../presentation/plugin-install-trust'
 import { usePluginInstallTrust } from '../state/use-plugin-install-trust'
 import { PluginRemoveDialog } from '../dialogs/PluginRemoveDialog'
 import { PluginRollbackDialog } from '../dialogs/PluginRollbackDialog'
-import { PluginsHeaderActions } from './PluginSettingsMenu'
+import { PluginSettingsMenu } from './PluginSettingsMenu'
+import { PluginAddMenu } from './PluginAddMenu'
 import { PluginSettingsOverview } from './PluginSettingsOverview'
 import { RequiredPluginWarnings } from './RequiredPluginWarnings'
 import { getPluginsSectionPresentation } from '../../settings/plugins/plugins-search'
@@ -335,7 +336,7 @@ export function PluginsSettingsSection({
 
   const featureEnabled = settings.pluginSystemEnabled
   const headerAction = (
-    <PluginsHeaderActions
+    <PluginSettingsMenu
       featureEnabled={featureEnabled}
       suggestionsEnabled={settings.pluginFileTypeSuggestions !== false}
       onToggleSuggestions={() => void toggleSuggestions()}
@@ -343,12 +344,14 @@ export function PluginsSettingsSection({
       onToggleAutoUpdate={() => void toggleAutoUpdate()}
       open={settingsMenuOpen}
       onOpenChange={setSettingsMenuOpen}
-      onAdd={setInstallKind}
       onSources={() => setSourcesOpen(true)}
       onDevelopment={() => setDevelopmentOpen(true)}
       railPage={railPage !== undefined}
     />
   )
+  const addAction = featureEnabled ? (
+    <PluginAddMenu disabled={false} onChoose={setInstallKind} strong />
+  ) : null
   const content = (
     <>
       {featureEnabled && page.openKey !== null ? null : <RequiredPluginWarnings />}
@@ -380,6 +383,7 @@ export function PluginsSettingsSection({
         setSourcesOpen={setSourcesOpen}
         page={page}
         onOpenShortcuts={() => openShortcutsSettingsFromPlugins(railPage !== undefined)}
+        addAction={addAction}
       />
       <PluginInstallDialog
         key={installKind ?? 'closed'}

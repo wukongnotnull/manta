@@ -363,13 +363,13 @@ function Frame({ height }: { height: number }): React.JSX.Element {
 
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
-async function seeAll(frame: HTMLElement, index: number): Promise<void> {
+async function pickTypeSegment(frame: HTMLElement, label: string): Promise<void> {
   for (let attempt = 0; attempt < 40; attempt++) {
-    const buttons = [...frame.querySelectorAll('button')].filter((button) =>
-      button.textContent?.includes('See all')
+    const segment = [...frame.querySelectorAll('button')].find((button) =>
+      button.textContent?.trim().startsWith(label)
     )
-    if (buttons[index]) {
-      buttons[index].click()
+    if (segment) {
+      segment.click()
       await wait(900)
       return
     }
@@ -388,15 +388,14 @@ export const narrow = defineFixture({ width: 480, setup, render: () => <Frame he
 export const allPlugins = defineFixture({
   width: 1280,
   setup,
-  render: () => <Frame height={860} />,
-  interact: (frame) => seeAll(frame, 0)
+  render: () => <Frame height={860} />
 })
 
 export const themes = defineFixture({
   width: 1280,
   setup,
   render: () => <Frame height={860} />,
-  interact: (frame) => seeAll(frame, 1)
+  interact: (frame) => pickTypeSegment(frame, 'Themes')
 })
 
 export const detail = defineFixture({

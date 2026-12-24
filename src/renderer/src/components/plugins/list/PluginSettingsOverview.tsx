@@ -27,6 +27,8 @@ type PluginSettingsOverviewProps = {
   sourcesOpen: boolean
   setSourcesOpen: (open: boolean) => void
   page: PluginPageNavigation
+  /** The ways to add a plugin outside the catalog, in the search row. */
+  addAction?: React.ReactNode
 }
 
 export function PluginSettingsOverview({
@@ -45,7 +47,8 @@ export function PluginSettingsOverview({
   onOpenShortcuts,
   sourcesOpen,
   setSourcesOpen,
-  page
+  page,
+  addAction
 }: PluginSettingsOverviewProps): React.JSX.Element {
   return (
     <>
@@ -67,6 +70,7 @@ export function PluginSettingsOverview({
           page={page}
           sourcesOpen={sourcesOpen}
           setSourcesOpen={setSourcesOpen}
+          addAction={addAction}
         />
       ) : null}
     </>
