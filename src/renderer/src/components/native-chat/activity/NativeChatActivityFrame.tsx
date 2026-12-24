@@ -6,6 +6,7 @@ import type {
 import type { AgentSessionLatestTurn } from '../../../../../shared/agent-session/agent-session-wire'
 import { NativeChatActivityPanel } from './NativeChatActivityPanel'
 import { useNativeChatActivityOpen } from './native-chat-activity-open'
+import { NativeChatSidePanelDock } from '../side-panel/NativeChatSidePanelFrame'
 
 /** The controller fields the activity column reads, structurally typed against the session's controller. */
 export type NativeChatActivityController = {
@@ -38,6 +39,7 @@ export function NativeChatActivityFrame({
           worktreeId={worktreeId}
         />
       ) : null}
+      <NativeChatSidePanelDock />
     </div>
   )
 }

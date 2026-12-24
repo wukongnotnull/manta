@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { LayoutList, MessageSquarePlus, SquareSplitVertical } from 'lucide-react'
+import { LayoutList, MessageSquarePlus, PanelRight, SquareSplitVertical } from 'lucide-react'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -13,6 +13,7 @@ import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
 import { useStructuredChatPaneActions } from './use-structured-chat-pane-actions'
 import { NativeChatResumeInCliButton } from './NativeChatResumeInCliButton'
 import { useNativeChatActivityOpen } from '../../activity/native-chat-activity-open'
+import { useNativeChatSidePanelOpen } from '../../side-panel/native-chat-side-panel-state'
 import { useBotForChatTab } from '../../../bots/bot-workspace'
 import { BotHomeBanner } from '../../../bots/home-chat/BotHomeBanner'
 import { botHomeOfSession, botSharePersonName } from '../../../../../../shared/bots/bot-home-of'
@@ -90,7 +91,9 @@ export function NativeChatPaneHeader({
   )
   const rightSidebarOpen = useAppStoreKey('rightSidebarOpen')
   const [activityOpen, setActivityOpen] = useNativeChatActivityOpen()
+  const [sidePanelOpen, setSidePanelOpen] = useNativeChatSidePanelOpen()
   const activityLabel = t('components.native-chat.activity.toggle', 'Activity panel')
+  const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
   const documentDark = useDocumentDarkTheme()
   const light = colorScheme ? colorScheme === 'light' : !documentDark
   const split = t('components.native-chat.splitRight', 'Split Right')
@@ -203,6 +206,26 @@ export function NativeChatPaneHeader({
           </TooltipContent>
         </Tooltip>
         <NativeChatSettingsButton />
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="pane-title"
+              size="icon-xs"
+              aria-label={sidePanelLabel}
+              aria-pressed={sidePanelOpen}
+              onClick={(event) => {
+                event.stopPropagation()
+                setSidePanelOpen(!sidePanelOpen)
+              }}
+            >
+              <PanelRight className="size-3" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={4}>
+            {sidePanelLabel}
+          </TooltipContent>
+        </Tooltip>
         <Tooltip>
           <TooltipTrigger asChild>
             <Button

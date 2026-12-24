@@ -266,12 +266,17 @@ export function NativeChatComposerField({
               ref={card}
               data-native-chat-dock-pinned={launch ? undefined : ''}
               className={cn(
-                'group/composer border p-1.5',
-                editSession ? 'rounded-lg' : 'rounded-xl',
-                joinedCard !== null && !shellHeader && 'rounded-t-none',
-                launch
-                  ? 'border-input bg-field shadow-xs focus-within:border-ring focus-within:ring-1 focus-within:ring-ring'
-                  : 'native-chat-composer-card border-chat-composer-border bg-chat-composer-surface',
+                'group/composer',
+                shellHeader
+                  ? null
+                  : [
+                      'border p-1.5',
+                      editSession ? 'rounded-lg' : 'rounded-[20px]',
+                      joinedCard !== null && 'rounded-t-none',
+                      launch
+                        ? 'border-input bg-field shadow-xs focus-within:border-ring focus-within:ring-1 focus-within:ring-ring'
+                        : 'native-chat-composer-card border-chat-composer-border bg-chat-composer-surface'
+                    ],
                 '[contain:paint]',
                 glowing && 'native-chat-composer-glow'
               )}
@@ -359,7 +364,8 @@ export function NativeChatComposerField({
               </div>
               <div
                 className={cn(
-                  'flex flex-wrap items-center gap-2 pt-0.5',
+                  'flex flex-wrap items-center gap-2',
+                  shellHeader ? 'pt-2.5' : 'pt-0.5',
                   launch &&
                     !isDictating &&
                     draft === '' &&

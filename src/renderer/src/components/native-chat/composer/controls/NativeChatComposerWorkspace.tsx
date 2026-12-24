@@ -186,7 +186,7 @@ export function NativeChatComposerWorkspace({
   return (
     <div
       data-native-chat-workspace-header=""
-      className="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-1 px-1.5 pt-0.5 pb-1.5"
+      className="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-1 px-2 pt-1 pb-0.5"
     >
       {hostId ? (
         hostId === 'local' ? (

@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent } from '@/components/ui/popover'
+import { DropdownMenu, DropdownMenuContent } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { sortNativeChatSessionOptions } from '../../../../../../../shared/native-chat/input/session-options/native-chat-session-option-snapshot'
@@ -141,7 +142,6 @@ function SessionOptionPopover(props: {
     effort && effort.valueSource !== 'unknown' ? selectedNativeChatChoice(effort) : null
   const knownModel = model.valueSource !== 'unknown' && selectedNativeChatChoice(model)
   const pendingSwitch = harnessSwitch?.pendingSwitch ?? null
-  const queuedSwitch = harnessSwitch?.queuedSwitch ?? null
   const targetSelection = harnessSwitch?.pickedTargetSelection
   const shownAgent = harnessSwitch ? harnessSwitch.selectedAgent : null
   const shownAgentLabel = shownAgent ? structuredAgentLabel(shownAgent) : null
@@ -150,27 +150,14 @@ function SessionOptionPopover(props: {
     targetSelection?.options?.model ??
     (pendingSwitch ? (pendingSwitch.model ?? shownAgentLabel ?? liveModelLabel) : liveModelLabel)
   const liveOptionsLabel = nativeChatOptionValuesLabel(options, say)
-  const optionsLabel = harnessSwitch
-    ? harnessSwitchOptionsLabel(pendingSwitch, liveOptionsLabel, say)
-    : liveOptionsLabel
   const effortLabel = effortChoice
     ? nativeChatSessionChoiceLabel(effortChoice, say, 'effort')
     : null
-  const pendingSwitchHint = harnessSwitch?.hidePendingSwitchNotice
-    ? null
-    : pendingSwitch
-      ? t(
-          'components.native-chat.harnessSwitch.pendingNextTurn',
-          'Switches to {{agent}} for your next message',
-          { agent: structuredAgentLabel(pendingSwitch.agent) }
-        )
-      : queuedSwitch
-        ? t(
-            'components.native-chat.harnessSwitch.queuedMessageSwitchesTo',
-            'Queued message switches to {{agent}}',
-            { agent: structuredAgentLabel(queuedSwitch.agent) }
-          )
-        : null
+  const liveEffortLabel = effortLabel ?? ''
+  const optionsLabel = harnessSwitch
+    ? harnessSwitchOptionsLabel(pendingSwitch, liveEffortLabel, say)
+    : liveOptionsLabel
+  const pendingSwitchHint: string | null = null
   const {
     accessibleName,
     tooltipLabel: baseTooltipLabel,
@@ -219,69 +206,90 @@ function SessionOptionPopover(props: {
     props.onAction(descriptor)
   }
 
+  const trigger = (
+    <NativeChatSessionOptionPickerTrigger
+      agentIcon={shownAgent}
+      compactAgentIcon={shownAgent ?? props.agent}
+      modelLabel={modelLabel}
+      optionsLabel={optionsLabel}
+      tooltipLabel={baseTooltipLabel}
+      pendingSwitchHint={pendingSwitchHint}
+      accessibleName={accessibleName}
+      ariaDescription={ariaDescription}
+      disabled={!canOpen}
+      disabledReason={harnessSwitch ? null : (modelReason ?? optionsReason)}
+      dispatched={
+        !pendingSwitch &&
+        (sessionOptionDispatchUnconfirmed(model) || options.some(sessionOptionDispatchUnconfirmed))
+      }
+      triggerRef={focusReturn.triggerRef}
+      triggerKind={harnessSwitch ? 'dropdown' : 'popover'}
+      // Why: a popover trigger opens on Enter and Space only; a menu also takes ArrowDown.
+      onKeyDown={(event) => {
+        if (!harnessSwitch && event.key === 'ArrowDown' && canOpen) {
+          event.preventDefault()
+          setOpen(true)
+        }
+      }}
+    />
+  )
+
+  if (harnessSwitch) {
+    return (
+      <DropdownMenu open={open} onOpenChange={(next) => setOpen(next && canOpen)}>
+        {trigger}
+        <DropdownMenuContent
+          align="end"
+          side="top"
+          sideOffset={6}
+          collisionPadding={8}
+          className="min-w-41 max-w-64 p-1"
+          onInteractOutside={focusReturn.onInteractOutside}
+          onCloseAutoFocus={focusReturn.onCloseAutoFocus}
+          onOpenAutoFocus={() => setRequestedOptionId(null)}
+        >
+          <NativeChatHarnessSwitcherPopover
+            harnessSwitch={harnessSwitch}
+            surface={props.surface}
+            fullSnapshot={props.fullSnapshot}
+            model={model}
+            options={options}
+            pendingIds={pendingIds}
+            cliUpdate={surface.cliUpdate}
+            onActiveCliUpdated={surface.demandModelCatalog}
+            onSetOption={set}
+            onClose={() => setOpen(false)}
+            onNotePick={focusReturn.notePick}
+          />
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )
+  }
+
   return (
     <Popover open={open} onOpenChange={(next) => setOpen(next && canOpen)}>
-      <NativeChatSessionOptionPickerTrigger
-        agentIcon={shownAgent}
-        compactAgentIcon={shownAgent ?? props.agent}
-        modelLabel={modelLabel}
-        optionsLabel={optionsLabel}
-        tooltipLabel={baseTooltipLabel}
-        pendingSwitchHint={pendingSwitchHint}
-        accessibleName={accessibleName}
-        ariaDescription={ariaDescription}
-        disabled={!canOpen}
-        disabledReason={harnessSwitch ? null : (modelReason ?? optionsReason)}
-        dispatched={
-          !pendingSwitch &&
-          (sessionOptionDispatchUnconfirmed(model) ||
-            options.some(sessionOptionDispatchUnconfirmed))
-        }
-        triggerRef={focusReturn.triggerRef}
-        // Why: a popover trigger opens on Enter and Space only; a menu also takes ArrowDown.
-        onKeyDown={(event) => {
-          if (event.key === 'ArrowDown' && canOpen) {
-            event.preventDefault()
-            setOpen(true)
-          }
-        }}
-      />
+      {trigger}
       <PopoverContent
         // Why end: the pill's label changes under an open picker; only its right edge stays put.
-        tone={harnessSwitch ? 'panel' : 'default'}
         align="end"
         side="top"
         collisionPadding={8}
-        className={
-          harnessSwitch
-            ? 'flex w-[29rem] max-w-(--radix-popover-content-available-width) flex-col overflow-hidden'
-            : 'flex w-96 max-w-(--radix-popover-content-available-width) flex-col'
-        }
+        className="flex w-96 max-w-(--radix-popover-content-available-width) flex-col"
         onOpenAutoFocus={(event) => {
           const content = event.currentTarget
           const optionId = requestedOptionId
           setRequestedOptionId(null)
-          if (!(content instanceof HTMLElement)) {
+          if (!(content instanceof HTMLElement) || !optionId) {
             return
           }
-          if (optionId) {
-            const row = content.querySelector(`[data-option-id="${CSS.escape(optionId)}"]`)
-            const control =
-              row?.querySelector<HTMLElement>('[role="slider"]:not([aria-disabled])') ??
-              row?.querySelector<HTMLElement>('[aria-checked="true"]:not(:disabled)') ??
-              row?.querySelector<HTMLElement>('button:not(:disabled)')
-            if (control) {
-              event.preventDefault()
-              control.focus()
-              return
-            }
-          }
-          if (harnessSwitch) {
-            const search = content.querySelector<HTMLElement>('[cmdk-input]')
-            if (search) {
-              event.preventDefault()
-              search.focus({ preventScroll: true })
-            }
+          const row = content.querySelector(`[data-option-id="${CSS.escape(optionId)}"]`)
+          const control =
+            row?.querySelector<HTMLElement>('[role="slider"]:not([aria-disabled])') ??
+            row?.querySelector<HTMLElement>('[aria-checked="true"]:not(:disabled)') ??
+            row?.querySelector<HTMLElement>('button:not(:disabled)')
+          if (control) {
+            event.preventDefault()
+            control.focus()
           }
         }}
         onInteractOutside={focusReturn.onInteractOutside}
@@ -299,63 +307,43 @@ function SessionOptionPopover(props: {
           }
         }}
       >
-        {harnessSwitch ? (
-          open ? (
-            <NativeChatHarnessSwitcherPopover
-              harnessSwitch={harnessSwitch}
-              surface={props.surface}
-              fullSnapshot={props.fullSnapshot}
-              model={model}
-              options={options}
-              pendingIds={pendingIds}
-              cliUpdate={surface.cliUpdate}
-              onActiveCliUpdated={surface.demandModelCatalog}
-              onSetOption={set}
-              onClose={() => setOpen(false)}
-              onNotePick={focusReturn.notePick}
-            />
-          ) : null
+        {model.kind.type === 'select' && !model.action ? (
+          <NativeChatModelCombobox
+            choices={model.kind.choices}
+            currentValue={model.fallbackModel ?? model.kind.currentValue}
+            readOnly={!model.settable}
+            readOnlyReason={modelReason}
+            busy={pendingIds.has(model.id)}
+            onSelect={(value) => set(model, value)}
+            cliUpdate={surface.cliUpdate}
+          />
         ) : (
-          <>
-            {model.kind.type === 'select' && !model.action ? (
-              <NativeChatModelCombobox
-                choices={model.kind.choices}
-                currentValue={model.fallbackModel ?? model.kind.currentValue}
-                readOnly={!model.settable}
-                readOnlyReason={modelReason}
-                busy={pendingIds.has(model.id)}
-                onSelect={(value) => set(model, value)}
-                cliUpdate={surface.cliUpdate}
-              />
-            ) : (
-              <NativeChatSessionOptionWriteGroup
-                busy={pendingIds.has(model.id)}
-                className="flex flex-col p-1"
-              >
-                {modelReason && !model.settable ? (
-                  <div className="px-2 py-1 text-xs text-muted-foreground">{modelReason}</div>
-                ) : null}
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="xs"
-                  disabled={!model.settable}
-                  className="w-full justify-start"
-                  onClick={() => act(model)}
-                >
-                  {nativeChatSessionOptionActionLabel(model, say)}
-                </Button>
-              </NativeChatSessionOptionWriteGroup>
-            )}
-            <NativeChatSessionOptionRows
-              options={options}
-              shownReason={model.settable ? null : modelReason}
-              pendingIds={pendingIds}
-              onSet={set}
-              onAction={act}
-            />
-          </>
+          <NativeChatSessionOptionWriteGroup
+            busy={pendingIds.has(model.id)}
+            className="flex flex-col p-1"
+          >
+            {modelReason && !model.settable ? (
+              <div className="px-2 py-1 text-xs text-muted-foreground">{modelReason}</div>
+            ) : null}
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              disabled={!model.settable}
+              className="w-full justify-start"
+              onClick={() => act(model)}
+            >
+              {nativeChatSessionOptionActionLabel(model, say)}
+            </Button>
+          </NativeChatSessionOptionWriteGroup>
         )}
+        <NativeChatSessionOptionRows
+          options={options}
+          shownReason={model.settable ? null : modelReason}
+          pendingIds={pendingIds}
+          onSet={set}
+          onAction={act}
+        />
       </PopoverContent>
     </Popover>
   )

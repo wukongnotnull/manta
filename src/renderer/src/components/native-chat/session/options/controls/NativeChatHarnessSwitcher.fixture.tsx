@@ -1,155 +1,19 @@
 import { defineFixture } from '../../../../../component-fixtures/component-fixture'
-import { getDefaultSettings } from '../../../../../../../shared/orca-profiles/constants'
-import type { AgentPickerEntry } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker'
-import type {
-  SessionOptionDescriptor,
-  SessionOptionsSurface
-} from '../../../../../../../shared/native-chat/input/native-chat-session-options'
-import { NativeChatSessionOptionPickers } from './NativeChatSessionOptionPickers'
-import type { NativeChatHarnessSwitchControl } from '../structured/use-native-chat-harness-switch'
-
-const noopSwitch = async (): Promise<boolean> => true
-
-function makeEntry(
-  agent: AgentPickerEntry['agent'],
-  label: string,
-  models: { id: string; name: string }[],
-  defaultModel: string
-): AgentPickerEntry {
-  return {
-    agent,
-    label,
-    rows: [],
-    surfaces: ['chat'],
-    defaultSurface: 'chat',
-    terminal: {},
-    structured: { model: defaultModel },
-    catalog: {
-      origin: 'probe',
-      fetchedAt: 1,
-      models: models.map((model) => ({
-        id: model.id,
-        label: model.name,
-        isDefault: model.id === defaultModel,
-        efforts: [
-          { value: 'low', label: 'Low' },
-          { value: 'medium', label: 'Medium' },
-          { value: 'high', label: 'High' },
-          { value: 'xhigh', label: 'XHigh' }
-        ]
-      }))
-    },
-    catalogRead: 'settled'
-  }
-}
-
-const sampleEntries: AgentPickerEntry[] = [
-  makeEntry(
-    'claude',
-    'Claude',
-    [
-      { id: 'claude-sonnet-4-6', name: 'Sonnet 4.6' },
-      { id: 'claude-opus-4-6', name: 'Opus 4.6' },
-      { id: 'claude-haiku-4-5', name: 'Haiku 4.5' }
-    ],
-    'claude-sonnet-4-6'
-  ),
-  makeEntry(
-    'codex',
-    'Codex',
-    [
-      { id: 'gpt-6.2-sol', name: 'GPT-6.2-Sol' },
-      { id: 'gpt-6.1-sol', name: 'GPT-6.1-Sol' },
-      { id: 'gpt-6.1-terra', name: 'GPT-6.1-Terra' }
-    ],
-    'gpt-6.2-sol'
-  ),
-  makeEntry(
-    'antigravity',
-    'Antigravity',
-    [{ id: 'gemini-4-neon-medium', name: 'Gemini 4 Neon' }],
-    'gemini-4-neon-medium'
-  ),
-  makeEntry(
-    'opencode',
-    'OpenCode',
-    [{ id: 'opencode-default', name: 'Default' }],
-    'opencode-default'
-  ),
-  makeEntry('cursor', 'Cursor', [{ id: 'cursor-default', name: 'Default' }], 'cursor-default')
-]
-
-const claudeSnapshot: SessionOptionDescriptor[] = [
-  {
-    id: 'model',
-    category: 'model',
-    label: 'Model',
-    transport: 'agent-session',
-    settable: true,
-    valueSource: 'reported',
-    kind: {
-      type: 'select',
-      currentValue: 'claude-sonnet-4-6',
-      choices: [
-        { value: 'claude-sonnet-4-6', label: 'Sonnet 4.6', shortLabel: 'Sonnet' },
-        { value: 'claude-opus-4-6', label: 'Opus 4.6', shortLabel: 'Opus' },
-        { value: 'claude-haiku-4-5', label: 'Haiku 4.5', shortLabel: 'Haiku' }
-      ]
-    }
-  },
-  {
-    id: 'effort',
-    category: 'thought_level',
-    label: 'Effort',
-    transport: 'agent-session',
-    settable: true,
-    valueSource: 'reported',
-    kind: {
-      type: 'select',
-      currentValue: 'low',
-      choices: [
-        { value: 'default', label: 'Default' },
-        { value: 'low', label: 'Low' },
-        { value: 'medium', label: 'Medium', shortLabel: 'Med' },
-        { value: 'high', label: 'High' },
-        { value: 'xhigh', label: 'XHigh' },
-        { value: 'max', label: 'Max' }
-      ]
-    }
-  }
-]
-
-const noopOption = async () => ({ ok: true as const, snapshot: claudeSnapshot })
-
-const surface: SessionOptionsSurface = {
-  getSnapshot: () => claudeSnapshot,
-  subscribe: () => () => {},
-  setOption: noopOption,
-  invokeAction: noopOption
-}
-
-function SwitcherFrame({
-  harnessSwitch
-}: {
-  harnessSwitch: NativeChatHarnessSwitchControl
-}): React.JSX.Element {
-  return (
-    <div className="native-chat-appearance flex min-h-[340px] flex-col justify-end bg-chat-pane p-4">
-      <div className="flex items-center justify-end rounded-xl border border-chat-composer-border bg-chat-composer-surface px-2.5 py-2 shadow-xs">
-        <NativeChatSessionOptionPickers
-          surface={surface}
-          snapshot={claudeSnapshot}
-          isWorking={Boolean(harnessSwitch.pendingSwitch)}
-          harnessSwitch={harnessSwitch}
-          defaultOpen
-        />
-      </div>
-    </div>
-  )
-}
+import {
+  clickTrigger,
+  escapeClosesMenu,
+  keyTrigger,
+  noopSwitch,
+  openCascade,
+  pickCascadeEffort,
+  sampleEntries,
+  searchAgentModels,
+  StatefulSwitcherFrame,
+  SwitcherFrame
+} from './NativeChatHarnessSwitcher.fixture-shared'
 
 export const open = defineFixture({
-  width: 560,
+  width: 900,
   render: () => (
     <SwitcherFrame
       harnessSwitch={{
@@ -161,11 +25,12 @@ export const open = defineFixture({
         switchTo: noopSwitch
       }}
     />
-  )
+  ),
+  interact: () => openCascade('Claude', 'Opus 4.6')
 })
 
 export const longNames = defineFixture({
-  width: 560,
+  width: 900,
   render: () => (
     <SwitcherFrame
       harnessSwitch={{
@@ -191,56 +56,11 @@ export const longNames = defineFixture({
       }}
     />
   ),
-  interact: async () => {
-    const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 120))
-    const tabs = [...document.querySelectorAll<HTMLElement>('[role="tab"]')]
-    for (const tab of tabs) {
-      if (tab.getAttribute('aria-label') === 'Codex') {
-        tab.click()
-        await settle()
-      }
-    }
-  }
-})
-
-export const starred = defineFixture({
-  width: 560,
-  store: {
-    settings: {
-      ...getDefaultSettings('/home/fixture'),
-      starredChatModels: [
-        { agent: 'claude', model: 'claude-sonnet-4-6', label: 'Sonnet 4.6' },
-        { agent: 'codex', model: 'gpt-6.2-sol', label: 'GPT-6.2-Sol' },
-        { agent: 'antigravity', model: 'gemini-4-neon-medium', label: 'Gemini 4 Neon' }
-      ]
-    }
-  },
-  render: () => (
-    <SwitcherFrame
-      harnessSwitch={{
-        activeAgent: 'claude',
-        pendingSwitch: null,
-        selectedAgent: 'claude',
-        switching: false,
-        entries: sampleEntries,
-        switchTo: noopSwitch
-      }}
-    />
-  ),
-  interact: async () => {
-    const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 120))
-    const tabs = [...document.querySelectorAll<HTMLElement>('[role="tab"]')]
-    for (const tab of tabs) {
-      if (tab.getAttribute('aria-label') === 'Starred models') {
-        tab.click()
-        await settle()
-      }
-    }
-  }
+  interact: () => openCascade('Codex', 'Orchestrator (Neon) extended')
 })
 
 export const pendingNextTurn = defineFixture({
-  width: 560,
+  width: 900,
   render: () => (
     <SwitcherFrame
       harnessSwitch={{
@@ -256,5 +76,122 @@ export const pendingNextTurn = defineFixture({
         switchTo: noopSwitch
       }}
     />
+  ),
+  interact: () => openCascade('Codex', 'GPT-6.2-Sol')
+})
+
+export const search = defineFixture({
+  width: 900,
+  render: () => (
+    <SwitcherFrame
+      harnessSwitch={{
+        activeAgent: 'claude',
+        pendingSwitch: null,
+        selectedAgent: 'claude',
+        switching: false,
+        entries: sampleEntries,
+        switchTo: noopSwitch
+      }}
+    />
+  ),
+  interact: () => searchAgentModels('Claude', 'opus')
+})
+
+export const signedOut = defineFixture({
+  width: 900,
+  render: () => (
+    <SwitcherFrame
+      harnessSwitch={{
+        activeAgent: 'claude',
+        pendingSwitch: null,
+        selectedAgent: 'claude',
+        switching: false,
+        entries: sampleEntries.map((entry) =>
+          entry.agent === 'codex'
+            ? {
+                ...entry,
+                catalog: { ...entry.catalog, unavailable: { reason: 'notSignedIn' as const } }
+              }
+            : entry
+        ),
+        switchTo: noopSwitch
+      }}
+    />
   )
+})
+
+export const pickOtherAgent = defineFixture({
+  width: 900,
+  render: () => <StatefulSwitcherFrame />,
+  interact: () => pickCascadeEffort('Codex', 'GPT-6.2-Sol', 'High')
+})
+export const clickOpen = defineFixture({
+  width: 900,
+  render: () => (
+    <SwitcherFrame
+      initiallyOpen={false}
+      harnessSwitch={{
+        activeAgent: 'claude',
+        pendingSwitch: null,
+        selectedAgent: 'claude',
+        switching: false,
+        entries: sampleEntries,
+        switchTo: noopSwitch
+      }}
+    />
+  ),
+  interact: clickTrigger
+})
+
+export const enterOpen = defineFixture({
+  width: 900,
+  render: () => (
+    <SwitcherFrame
+      initiallyOpen={false}
+      harnessSwitch={{
+        activeAgent: 'claude',
+        pendingSwitch: null,
+        selectedAgent: 'claude',
+        switching: false,
+        entries: sampleEntries,
+        switchTo: noopSwitch
+      }}
+    />
+  ),
+  interact: () => keyTrigger('Enter')
+})
+
+export const arrowDownOpen = defineFixture({
+  width: 900,
+  render: () => (
+    <SwitcherFrame
+      initiallyOpen={false}
+      harnessSwitch={{
+        activeAgent: 'claude',
+        pendingSwitch: null,
+        selectedAgent: 'claude',
+        switching: false,
+        entries: sampleEntries,
+        switchTo: noopSwitch
+      }}
+    />
+  ),
+  interact: () => keyTrigger('ArrowDown')
+})
+export const escapeClose = defineFixture({
+  width: 900,
+  render: () => (
+    <SwitcherFrame
+      initiallyOpen={false}
+      harnessSwitch={{
+        activeAgent: 'claude',
+        pendingSwitch: null,
+        selectedAgent: 'claude',
+        switching: false,
+        entries: sampleEntries,
+        switchTo: noopSwitch
+      }}
+    />
+  ),
+  interact: escapeClosesMenu
 })

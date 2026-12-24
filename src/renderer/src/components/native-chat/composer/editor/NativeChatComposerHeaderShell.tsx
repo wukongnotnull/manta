@@ -21,11 +21,11 @@ export function NativeChatComposerHeaderShell({
     <div
       data-native-chat-composer-shell=""
       className={cn(
-        'rounded-2xl border border-chat-composer-border bg-muted/45 p-1',
+        'native-chat-composer-card flex flex-col gap-2.5 rounded-[20px] border border-chat-composer-border bg-chat-composer-surface px-3.5 pt-3.5 pb-2.5 [contain:paint]',
         joined && 'rounded-t-none'
       )}
     >
-      {header}
+      <div className="border-b border-chat-composer-border/70">{header}</div>
       {children}
     </div>
   )

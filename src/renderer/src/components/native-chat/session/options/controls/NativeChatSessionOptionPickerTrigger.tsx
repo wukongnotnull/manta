@@ -1,6 +1,7 @@
 import { ChevronDown, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { PopoverTrigger } from '@/components/ui/popover'
+import { DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
@@ -26,72 +27,62 @@ export function NativeChatSessionOptionPickerTrigger({
   dispatched: boolean
   triggerRef: React.Ref<HTMLButtonElement>
   onKeyDown: React.KeyboardEventHandler<HTMLButtonElement>
+  /** Which overlay primitive owns the button. */
+  triggerKind?: 'popover' | 'dropdown'
 }): React.JSX.Element {
   const t = useTranslate()
+  const button = (
+    <Button
+      ref={triggerRef}
+      type="button"
+      variant="ghost"
+      size="xs"
+      aria-label={props.accessibleName}
+      aria-description={props.ariaDescription || undefined}
+      aria-disabled={props.disabled || undefined}
+      className={props.agentIcon ? 'max-w-72' : 'max-w-64'}
+      onClick={(event) => {
+        if (props.disabled) {
+          event.preventDefault()
+        }
+      }}
+      onKeyDown={(event) => {
+        if (props.disabled) {
+          if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
+            event.preventDefault()
+          }
+          return
+        }
+        props.onKeyDown(event)
+      }}
+    >
+      {/* Why: -mx-0.5 keeps the px-1.5 inset a direct svg child used to give xs buttons. */}
+      <span data-composer-label className="-mx-0.5 flex min-w-0 items-center gap-1">
+        <span className="truncate text-chat-foreground">{props.modelLabel}</span>
+        {props.optionsLabel ? <span className="shrink-0">{props.optionsLabel}</span> : null}
+        <ChevronDown className="size-3 shrink-0" />
+      </span>
+      <span data-composer-compact-icon aria-hidden className="-mx-0.5 hidden size-3.5 shrink-0">
+        <span className="grid size-full place-items-center">
+          {!props.compactAgentIcon ? (
+            <SlidersHorizontal className="size-3.5" />
+          ) : isTuiAgent(props.compactAgentIcon) ? (
+            <AgentVariantIcon agent={props.compactAgentIcon} size={14} className="size-3.5" />
+          ) : (
+            <AgentTypeIcon agentType={props.compactAgentIcon} size={14} className="size-3.5" />
+          )}
+        </span>
+      </span>
+    </Button>
+  )
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <PopoverTrigger asChild>
-          <Button
-            ref={triggerRef}
-            type="button"
-            variant="ghost"
-            size="xs"
-            aria-label={props.accessibleName}
-            aria-description={props.ariaDescription || undefined}
-            aria-disabled={props.disabled || undefined}
-            className={props.agentIcon ? 'max-w-72' : 'max-w-64'}
-            onClick={(event) => {
-              if (props.disabled) {
-                event.preventDefault()
-              }
-            }}
-            onKeyDown={(event) => {
-              if (props.disabled) {
-                if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
-                  event.preventDefault()
-                }
-                return
-              }
-              props.onKeyDown(event)
-            }}
-          >
-            {/* Why: -mx-0.5 keeps the px-1.5 inset a direct svg child used to give xs buttons. */}
-            <span data-composer-label className="-mx-0.5 flex min-w-0 items-center gap-1">
-              {props.agentIcon && isTuiAgent(props.agentIcon) ? (
-                <span
-                  data-agent-icon={props.agentIcon}
-                  aria-hidden
-                  className="inline-flex shrink-0"
-                >
-                  <AgentVariantIcon agent={props.agentIcon} size={12} />
-                </span>
-              ) : null}
-              <span className="truncate text-chat-foreground">{props.modelLabel}</span>
-              {props.optionsLabel ? <span className="shrink-0">{props.optionsLabel}</span> : null}
-              <ChevronDown className="size-3 shrink-0" />
-            </span>
-            <span
-              data-composer-compact-icon
-              aria-hidden
-              className="-mx-0.5 hidden size-3.5 shrink-0"
-            >
-              <span className="grid size-full place-items-center">
-                {!props.compactAgentIcon ? (
-                  <SlidersHorizontal className="size-3.5" />
-                ) : isTuiAgent(props.compactAgentIcon) ? (
-                  <AgentVariantIcon agent={props.compactAgentIcon} size={14} className="size-3.5" />
-                ) : (
-                  <AgentTypeIcon
-                    agentType={props.compactAgentIcon}
-                    size={14}
-                    className="size-3.5"
-                  />
-                )}
-              </span>
-            </span>
-          </Button>
-        </PopoverTrigger>
+        {props.triggerKind === 'dropdown' ? (
+          <DropdownMenuTrigger asChild>{button}</DropdownMenuTrigger>
+        ) : (
+          <PopoverTrigger asChild>{button}</PopoverTrigger>
+        )}
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>
         <div className="space-y-0.5">

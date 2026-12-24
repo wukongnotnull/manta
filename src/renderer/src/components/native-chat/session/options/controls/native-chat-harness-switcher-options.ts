@@ -18,7 +18,6 @@ import type {
 } from '../../../../../../../shared/native-chat/input/native-chat-session-options'
 import {
   nativeChatSessionChoiceLabel,
-  nativeChatSessionChoiceShortLabel,
   type NativeChatSessionOptionSay
 } from '../../../../../../../shared/native-chat/input/session-options/native-chat-session-option-labels'
 import { translate } from '@/i18n/i18n'
@@ -252,7 +251,7 @@ export function harnessSwitchOptionsLabel(
     return liveOptionsLabel.replaceAll(' · ', ' ')
   }
   return pendingSwitch.effort && pendingSwitch.effort !== 'default'
-    ? nativeChatSessionChoiceShortLabel(
+    ? nativeChatSessionChoiceLabel(
         { value: pendingSwitch.effort, label: pendingSwitch.effort },
         say,
         'effort'
