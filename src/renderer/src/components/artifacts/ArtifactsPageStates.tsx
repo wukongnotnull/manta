@@ -1,4 +1,4 @@
-import { ArrowRight, Files, Loader2 } from 'lucide-react'
+import { ArrowRight, Files, Folder, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { OrcaSignInButton, OrcaSignInWaitNotice } from '../orca-profiles/OrcaSignInProgress'
@@ -16,7 +16,7 @@ export function ArtifactsPageErrorBanner({
   return (
     <div
       role="alert"
-      className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-destructive/30 bg-destructive/10 px-(--rail-page-gutter) py-2"
+      className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2"
     >
       <p className="min-w-0 flex-1 text-xs text-destructive">{error}</p>
       <Button type="button" variant="outline" size="xs" disabled={loading} onClick={onRetry}>
@@ -107,9 +107,9 @@ export function ArtifactsPageEmptyState({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 py-5 text-center md:px-8">
-      <Files className="size-8 text-muted-foreground" />
-      <h2 className="text-sm font-semibold">
+    <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 py-20 text-center md:px-8">
+      <Folder className="mb-2 size-14 text-foreground" strokeWidth={1.5} />
+      <h2 className="text-sm font-medium">
         {hasMore
           ? t(
               'auto.components.artifacts.ArtifactsPage.moreAvailable',
@@ -140,7 +140,7 @@ export function ArtifactsPageEmptyState({
       {!hasMore && publishingBlocked && !publishingBlockedByTeam ? (
         <Button
           type="button"
-          variant="outline"
+          variant="secondary"
           size="sm"
           className="mt-1"
           onClick={onOpenArtifactsSettings}

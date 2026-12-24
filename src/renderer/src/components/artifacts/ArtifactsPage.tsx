@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
 import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
@@ -6,7 +6,6 @@ import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-ke
 import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/orca-profiles/orca-cloud-team-policy'
 import { ArtifactCollection } from './ArtifactCollection'
 import { RailPage } from '@/components/rail-page/RailPage'
-import { RailPageHeader, RailPageRefreshButton } from '@/components/rail-page/RailPageHeader'
 import { ArtifactDetailDrawer } from './ArtifactDetailDrawer'
 import { ArtifactsPageSkeleton } from './ArtifactsPageSkeleton'
 import {
@@ -14,26 +13,23 @@ import {
   ArtifactsPageEmptyState,
   ArtifactsPageErrorBanner
 } from './ArtifactsPageStates'
+import { ArtifactsPageControls, type ArtifactListLayout } from './ArtifactsPageControls'
+import { ArtifactsPageScaffold } from './ArtifactsPageScaffold'
 import { useArtifactPagination } from './useArtifactPagination'
 import { useArtifactDeletion } from './use-artifact-deletion'
 import { ArtifactLiveRegion } from './ArtifactLiveRegion'
+import { clampArtifactListSearchQuery } from './artifact-list-search'
 import { appStoreActions } from '@/store/actions'
 
-/** Why after a frame: the pressed control (pill ×, Clear, Delete, a deleted row) unmounts on commit and
- * drops focus to body. Only then does focus move: to the Filters button, or to the page itself once the
- * list and its Filters button are gone (the last row was deleted). Focus anywhere else is left alone. */
-function focusIfDropped(
-  filterButtonRef: React.RefObject<HTMLButtonElement | null>,
-  pageId: string
-) {
+/** Why after a frame: the pressed control unmounts on commit and drops focus to body. Only then does focus move
+ * back to the page. Focus anywhere else is left alone. */
+function focusPageIfDropped(pageId: string) {
   requestAnimationFrame(() => {
     const active = document.activeElement
     if (active && active !== document.body) {
       return
     }
-    const filterButton = filterButtonRef.current
-    const target = filterButton?.isConnected ? filterButton : document.getElementById(pageId)
-    target?.focus({ preventScroll: true })
+    document.getElementById(pageId)?.focus({ preventScroll: true })
   })
 }
 
@@ -52,6 +48,8 @@ export default function ArtifactsPage(): React.JSX.Element {
     settings ? settings.artifactSharingEnabled !== true : false
   )
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
+  const [query, setQuery] = useState('')
+  const [layout, setLayout] = useState<ArtifactListLayout>('grid')
   const signedIn = authStatus?.state === 'connected'
   const needsReconnect = authStatus?.state === 'reconnect-required'
   const openAccountSettings = (): void => {
@@ -61,7 +59,6 @@ export default function ArtifactsPage(): React.JSX.Element {
   const {
     accountIdentity,
     artifacts,
-    hasLoadedCurrentPage,
     error,
     loading,
     loadingMore,
@@ -77,10 +74,8 @@ export default function ArtifactsPage(): React.JSX.Element {
     removeArtifact,
     setError
   })
-  const clearSelectionRef = useRef<(() => boolean) | null>(null)
-  const filterButtonRef = useRef<HTMLButtonElement>(null)
   const pageId = useId()
-  const restoreFocus = (): void => focusIfDropped(filterButtonRef, pageId)
+  const restoreFocus = (): void => focusPageIfDropped(pageId)
   const selectedArtifact =
     selectedSlug === null
       ? null
@@ -118,10 +113,6 @@ export default function ArtifactsPage(): React.JSX.Element {
         setSelectedSlug(null)
         return
       }
-      if (clearSelectionRef.current?.()) {
-        event.preventDefault()
-        return
-      }
       event.preventDefault()
       closePage()
     }
@@ -129,9 +120,6 @@ export default function ArtifactsPage(): React.JSX.Element {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [closePage, selectedSlug])
 
-  // A true total only (D1 R6): every page is loaded, nothing is loading and the last load did not fail.
-  const artifactCount =
-    signedIn && hasLoadedCurrentPage && !loading && !error && !nextCursor ? artifacts.length : null
   const errorNotice = error ? (
     <ArtifactsPageErrorBanner
       error={error}
@@ -139,68 +127,72 @@ export default function ArtifactsPage(): React.JSX.Element {
       onRetry={() => void loadArtifacts()}
     />
   ) : null
+  const onQueryChange = (next: string): void => setQuery(clampArtifactListSearchQuery(next))
 
   return (
     <RailPage as="main" id={pageId} tabIndex={-1} className="outline-none">
-      <RailPageHeader
+      <ArtifactsPageScaffold
         title={t('auto.components.artifacts.ArtifactsPage.title', 'Artifacts')}
-        count={artifactCount}
         actions={
           signedIn ? (
-            <RailPageRefreshButton
-              label={t('auto.components.artifacts.ArtifactsPage.refresh', 'Refresh')}
-              busy={loading}
+            <ArtifactsPageControls
+              query={query}
+              layout={layout}
+              refreshing={loading}
+              onQueryChange={onQueryChange}
+              onLayoutChange={setLayout}
               onRefresh={() => void loadArtifacts()}
             />
           ) : null
         }
-      />
-      {!signedIn ? (
-        <>
-          {errorNotice}
-          <ArtifactsPageAuthState
-            needsReconnect={needsReconnect}
-            configured={authStatus?.configured === true}
-            onOpenAccountSettings={openAccountSettings}
-          />
-        </>
-      ) : loading && artifacts.length === 0 ? (
-        <>
-          {errorNotice}
-          <ArtifactsPageSkeleton />
-        </>
-      ) : artifacts.length === 0 ? (
-        <>
-          {errorNotice}
-          <ArtifactsPageEmptyState
+      >
+        {!signedIn ? (
+          <>
+            {errorNotice}
+            <ArtifactsPageAuthState
+              needsReconnect={needsReconnect}
+              configured={authStatus?.configured === true}
+              onOpenAccountSettings={openAccountSettings}
+            />
+          </>
+        ) : loading && artifacts.length === 0 ? (
+          <>
+            {errorNotice}
+            <ArtifactsPageSkeleton />
+          </>
+        ) : artifacts.length === 0 ? (
+          <>
+            {errorNotice}
+            <ArtifactsPageEmptyState
+              hasMore={Boolean(nextCursor)}
+              loadingMore={loadingMore}
+              publishingBlocked={publishingBlocked}
+              publishingBlockedByTeam={publishingBlockedByTeam}
+              onLoadMore={() => void loadMoreArtifacts()}
+              onOpenArtifactsSettings={() => {
+                openSettingsTarget({ pane: 'artifacts', repoId: null })
+                openSettingsPage()
+              }}
+            />
+          </>
+        ) : (
+          <ArtifactCollection
+            artifacts={artifacts}
+            query={query}
+            layout={layout}
+            onQueryChange={onQueryChange}
+            deleteBusy={deleteBusy}
+            deletingSlugs={deletingSlugs}
+            selectedSlug={selectedSlug}
+            selectArtifact={setSelectedSlug}
+            deleteArtifacts={deleteArtifacts}
             hasMore={Boolean(nextCursor)}
             loadingMore={loadingMore}
-            publishingBlocked={publishingBlocked}
-            publishingBlockedByTeam={publishingBlockedByTeam}
-            onLoadMore={() => void loadMoreArtifacts()}
-            onOpenArtifactsSettings={() => {
-              openSettingsTarget({ pane: 'artifacts', repoId: null })
-              openSettingsPage()
-            }}
+            loadMore={() => void loadMoreArtifacts()}
+            notice={errorNotice}
           />
-        </>
-      ) : (
-        <ArtifactCollection
-          artifacts={artifacts}
-          deleteBusy={deleteBusy}
-          deletingSlugs={deletingSlugs}
-          filterButtonRef={filterButtonRef}
-          restoreFocus={restoreFocus}
-          selectedSlug={selectedSlug}
-          selectArtifact={setSelectedSlug}
-          deleteArtifacts={deleteArtifacts}
-          clearSelectionRef={clearSelectionRef}
-          hasMore={Boolean(nextCursor)}
-          loadingMore={loadingMore}
-          loadMore={() => void loadMoreArtifacts()}
-          notice={errorNotice}
-        />
-      )}
+        )}
+      </ArtifactsPageScaffold>
 
       {/* Page-level, not in the list: deleting the last artifact unmounts the list before this reads. */}
       <ArtifactLiveRegion

@@ -1,9 +1,10 @@
-import { useRef } from 'react'
+import { useState } from 'react'
 import type { ArtifactListItem } from '../../../../shared/artifacts/artifacts'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { RailPage } from '@/components/rail-page/RailPage'
-import { RailPageHeader } from '@/components/rail-page/RailPageHeader'
 import { ArtifactCollection } from './ArtifactCollection'
+import { ArtifactsPageControls, type ArtifactListLayout } from './ArtifactsPageControls'
+import { ArtifactsPageScaffold } from './ArtifactsPageScaffold'
 
 const HOUR_MS = 60 * 60 * 1000
 const DAY_MS = 24 * HOUR_MS
@@ -45,30 +46,52 @@ const ARTIFACTS: readonly ArtifactListItem[] = [
 ]
 
 const NO_SLUGS: ReadonlySet<string> = new Set()
-/** The rows a running fixture delete is working through. */
-const BUSY_SLUGS: ReadonlySet<string> = new Set(['a2', 'a3', 'a4'])
+const BUSY_SLUGS: ReadonlySet<string> = new Set(['a2'])
 
-function Scene({ deleteBusy = false }: { deleteBusy?: boolean }): React.JSX.Element {
-  const clearSelectionRef = useRef<(() => boolean) | null>(null)
-  const filterButtonRef = useRef<HTMLButtonElement>(null)
+function Scene({
+  deleteBusy = false,
+  initialLayout = 'grid',
+  initialQuery = '',
+  hasMore = false
+}: {
+  deleteBusy?: boolean
+  initialLayout?: ArtifactListLayout
+  initialQuery?: string
+  hasMore?: boolean
+}): React.JSX.Element {
+  const [query, setQuery] = useState(initialQuery)
+  const [layout, setLayout] = useState<ArtifactListLayout>(initialLayout)
   return (
-    <div style={{ height: 460 }} className="flex">
+    <div style={{ height: 560 }} className="flex">
       <RailPage as="main">
-        <RailPageHeader title="Artifacts" count={ARTIFACTS.length} />
-        <ArtifactCollection
-          artifacts={ARTIFACTS}
-          deleteBusy={deleteBusy}
-          deletingSlugs={deleteBusy ? BUSY_SLUGS : NO_SLUGS}
-          filterButtonRef={filterButtonRef}
-          restoreFocus={() => {}}
-          selectedSlug={null}
-          selectArtifact={() => {}}
-          deleteArtifacts={async () => false}
-          clearSelectionRef={clearSelectionRef}
-          hasMore={false}
-          loadingMore={false}
-          loadMore={() => {}}
-        />
+        <ArtifactsPageScaffold
+          title="Artifacts"
+          actions={
+            <ArtifactsPageControls
+              query={query}
+              layout={layout}
+              refreshing={false}
+              onQueryChange={setQuery}
+              onLayoutChange={setLayout}
+              onRefresh={() => {}}
+            />
+          }
+        >
+          <ArtifactCollection
+            artifacts={ARTIFACTS}
+            query={query}
+            layout={layout}
+            onQueryChange={setQuery}
+            deleteBusy={deleteBusy}
+            deletingSlugs={deleteBusy ? BUSY_SLUGS : NO_SLUGS}
+            selectedSlug={null}
+            selectArtifact={() => {}}
+            deleteArtifacts={async () => false}
+            hasMore={hasMore}
+            loadingMore={false}
+            loadMore={() => {}}
+          />
+        </ArtifactsPageScaffold>
       </RailPage>
     </div>
   )
@@ -76,144 +99,51 @@ function Scene({ deleteBusy = false }: { deleteBusy?: boolean }): React.JSX.Elem
 
 const settle = (ms = 250): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
-function pointerDown(element: Element | null | undefined): void {
-  element?.dispatchEvent(
-    new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerType: 'mouse' })
-  )
-}
-
-function menuItem(label: string): HTMLElement | undefined {
-  return Array.from(document.querySelectorAll<HTMLElement>('[role^="menuitem"]')).find((item) =>
-    item.textContent?.trim().startsWith(label)
-  )
-}
-
-async function openFilterSubmenu(frame: HTMLElement, label: string): Promise<void> {
-  pointerDown(frame.querySelector('[data-rail-page-filter]'))
-  await settle()
-  const trigger = menuItem(label)
-  trigger?.focus()
-  trigger?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
-  await settle()
-}
-
-async function checkType(frame: HTMLElement, typeLabel: string): Promise<void> {
-  await openFilterSubmenu(frame, 'Type')
-  menuItem(typeLabel)?.click()
-  await settle()
-}
-
-function closeMenus(): void {
-  document.activeElement?.dispatchEvent(
-    new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })
-  )
-}
-
-function rowCheckbox(frame: HTMLElement, index: number): HTMLElement | undefined {
-  // The header's Select all is the first checkbox.
-  return Array.from(frame.querySelectorAll<HTMLElement>('[data-slot="checkbox"]'))[index + 1]
-}
-
 export const wide = defineFixture({ width: 960, render: () => <Scene /> })
 
 export const narrow = defineFixture({ width: 420, render: () => <Scene /> })
 
-export const filterMenuOpen = defineFixture({
+export const listLayout = defineFixture({
   width: 960,
-  render: () => <Scene />,
-  interact: (frame) => openFilterSubmenu(frame, 'Type')
+  render: () => <Scene initialLayout="list" />
 })
 
-export const filterChips = defineFixture({
+export const searchNoResults = defineFixture({
+  width: 960,
+  render: () => <Scene initialQuery="no such artifact" />
+})
+
+export const loadMore = defineFixture({
+  width: 960,
+  render: () => <Scene hasMore />
+})
+
+export const deleteBusy = defineFixture({
+  width: 960,
+  render: () => <Scene deleteBusy />
+})
+
+export const searchOpen = defineFixture({
   width: 960,
   render: () => <Scene />,
   interact: async (frame) => {
-    await checkType(frame, 'Markdown')
-    closeMenus()
-    await settle()
-    await openFilterSubmenu(frame, 'Updated')
-    menuItem('Past 30 days')?.click()
+    frame.querySelector<HTMLButtonElement>('[aria-label="Search your artifacts"]')?.click()
     await settle()
   }
 })
 
-export const filterChipsNarrow = defineFixture({
-  width: 420,
-  render: () => <Scene />,
-  interact: async (frame) => {
-    await checkType(frame, 'Markdown')
-    closeMenus()
-    await settle()
-  }
-})
-
-export const sortedByName = defineFixture({
+export const contextMenu = defineFixture({
   width: 960,
   render: () => <Scene />,
   interact: async (frame) => {
-    Array.from(frame.querySelectorAll<HTMLButtonElement>('button'))
-      .find((button) => button.textContent === 'Name')
-      ?.click()
-    await settle()
-  }
-})
-
-export const selection = defineFixture({
-  width: 960,
-  render: () => <Scene />,
-  interact: async (frame) => {
-    rowCheckbox(frame, 1)?.click()
-    await settle(50)
-    rowCheckbox(frame, 3)?.dispatchEvent(new MouseEvent('click', { bubbles: true, shiftKey: true }))
-    await settle()
-  }
-})
-
-export const selectionNarrow = defineFixture({
-  width: 420,
-  render: () => <Scene />,
-  interact: async (frame) => {
-    rowCheckbox(frame, 0)?.click()
-    await settle(50)
-    rowCheckbox(frame, 2)?.dispatchEvent(new MouseEvent('click', { bubbles: true, shiftKey: true }))
-    await settle()
-  }
-})
-
-/** A delete is running: the bar's Delete is dimmed (aria-disabled, keeps focus) until it settles. */
-export const selectionDeleteBusy = defineFixture({
-  width: 960,
-  render: () => <Scene deleteBusy />,
-  interact: async (frame) => {
-    rowCheckbox(frame, 1)?.click()
-    await settle(50)
-    rowCheckbox(frame, 3)?.dispatchEvent(new MouseEvent('click', { bubbles: true, shiftKey: true }))
-    await settle()
-  }
-})
-
-/** While a delete runs, a row's menu offers Delete disabled: one delete operation at a time. */
-export const rowMenuDeleteBusy = defineFixture({
-  width: 960,
-  render: () => <Scene deleteBusy />,
-  interact: async (frame) => {
-    pointerDown(frame.querySelector('[aria-label="Artifact actions"]'))
-    await settle()
-  }
-})
-
-/** HTML that has expired: no sample matches, so the empty line and its Clear filters show. */
-export const emptyResult = defineFixture({
-  width: 960,
-  render: () => <Scene />,
-  interact: async (frame) => {
-    await openFilterSubmenu(frame, 'Expires')
-    menuItem('Expired')?.click()
-    await settle()
-    closeMenus()
-    await settle()
-    await checkType(frame, 'HTML')
-    closeMenus()
+    frame.querySelector('[data-layout] button')?.dispatchEvent(
+      new MouseEvent('contextmenu', {
+        bubbles: true,
+        cancelable: true,
+        clientX: 320,
+        clientY: 180
+      })
+    )
     await settle()
   }
 })
