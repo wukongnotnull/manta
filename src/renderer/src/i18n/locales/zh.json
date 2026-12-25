@@ -7305,7 +7305,6 @@
         "SkillsPage": {
           "cb142070b4": "刷新",
           "a68dee6a32": "搜索技能",
-          "f43ad6edf3": "技能",
           "ea72d6185b": "无法扫描技能",
           "dc4c3328ee": "显示文件",
           "9963dff6d3": "未找到说明",
@@ -7317,7 +7316,6 @@
           "35b9a724a0": "可用",
           "c13b82793c": "管理安装",
           "aee7b99cc6": "从链接安装",
-          "filterProvider": "按智能体筛选",
           "allSources": "全部",
           "clearFilters": "清除筛选",
           "closeSkills": "关闭技能",
@@ -7327,7 +7325,6 @@
           "emptyCopy": "扫描的技能文件夹为空，请安装共享包，或添加技能后刷新",
           "retry": "重试",
           "remoteShareNotice": "这些技能位于 {{host}}，请在该机器上打开“技能”以进行共享",
-          "viewSwitch": "显示",
           "searchLinks": "搜索链接",
           "deleteSkills": "删除技能…"
         },
@@ -8299,7 +8296,6 @@
           "2991a0106c": "帮助",
           "4e8f5710d3": "无法重新启动 Orca",
           "5161eef55d": "正在重启 Orca…",
-          "f8a2c91d4e": "里程碑",
           "b7e4d2a19c": "入门引导",
           "c4f8e1b72a": "X"
         },
@@ -15301,7 +15297,6 @@
           "resultCount": "{{value0}} 个插件匹配",
           "resultCountOne": "1 个插件匹配",
           "updateAll": "全部更新…",
-          "notFromCatalog": "非目录来源",
           "allInstalledTitle": "目录中的插件已全部安装",
           "showInstalled": "显示已安装的插件",
           "namedSourceFailedTitle": "无法加载 {{value0}}。",
@@ -20118,9 +20113,6 @@
         },
         "AutomationRunHistory": {
           "402651bfb6": "还没有运行",
-          "86a248187e": "花费",
-          "149c0b49c7": "工作区",
-          "8faaa00726": "执行",
           "historyUnavailable": "无法从此主机获取运行历史，这并不表示自动化运行失败或从未运行"
         },
         "AutomationSchedulePicker": {
@@ -20193,14 +20185,10 @@
           "latestSavedOutput": "最近保存的输出",
           "fullOutputUnavailable": "无法加载完整输出",
           "retryFullOutput": "重试",
-          "tableName": "名称",
-          "tableProject": "项目",
           "tableHost": "主机",
           "tableStatus": "状态",
-          "tableActions": "操作",
           "newAutomation": "新建自动化",
           "rowActions": "自动化操作",
-          "tableLastRun": "最后一次运行",
           "ownerChanged": "此自动化已切换主机，请刷新后重试",
           "deleteAutomationDescription": "删除 <name/> 及其运行历史。不会删除之前运行创建的工作区",
           "deleteExternalAutomationDescription": "从 <host/> 上的 <provider/> 中删除 <name/>",
@@ -20573,14 +20561,6 @@
           "scheduledAt": "计划于 {{time}}",
           "startedAt": "开始于 {{time}}",
           "noFailureReason": "此次运行未启动，且没有记录原因"
-        },
-        "runTable": {
-          "result": "结果"
-        },
-        "listGroups": {
-          "attention": "需要处理",
-          "active": "已启用",
-          "paused": "已暂停"
         }
       },
       "agent": {
@@ -21024,14 +21004,11 @@
       "pluginCatalog": {
         "PluginCatalogLayout": {
           "title": "插件",
-          "filter": "插件筛选",
           "all": "全部",
           "installed": "已安装",
           "searchLabel": "搜索插件",
-          "searchPlaceholder": "搜索插件",
           "updates": "更新",
-          "clearSearch": "清除搜索",
-          "notInstalled": "未安装"
+          "clearSearch": "清除搜索"
         },
         "PluginListRow": {
           "official": "官方"
@@ -21515,17 +21492,6 @@
           "detail": "从其快捷键、命令面板和菜单触发时生效，如果插件失败，则运行 Orca 自带的命令",
           "switch": "使用 {{value0}} 代替 Orca 自带的 {{value1}}"
         },
-        "PluginCatalogHighlights": {
-          "justNow": "刚刚",
-          "added": "{{value0}}添加",
-          "seeAll": "查看全部",
-          "popular": "热门",
-          "topThemes": "热门主题",
-          "seeAllLabel": "查看全部：{{value0}}",
-          "popularDetail": "安装最多的工具",
-          "topThemesDetail": "主题和图标",
-          "newThisWeek": "本周新增"
-        },
         "PluginsPage": {
           "close": "关闭插件"
         },
@@ -21534,8 +21500,7 @@
           "sortPopular": "安装最多",
           "sortNewest": "最新",
           "sortName": "名称",
-          "showMore": "显示更多 · 还剩 {{value0}} 个",
-          "showEverything": "所有插件"
+          "showMore": "显示更多 · 还剩 {{value0}} 个"
         }
       },
       "agent-workspace-trust-decision": {
@@ -24287,11 +24252,6 @@
         "turnedOff_one": "已关闭巡视：最近 {{count}} 次巡视失败。可在设置中重新开启。",
         "turnedOff_other": "已关闭巡视：最近 {{count}} 次巡视均失败。可在设置中重新开启。"
       },
-      "harnessSwitch": {
-        "pendingNextTurn": "发送下一条消息时将切换到 {{agent}}",
-        "queuedMessageSwitchesTo": "排队的消息将切换到 {{agent}}",
-        "detectionFailed": "无法检测此主机上的智能体"
-      },
       "sharedHeld": {
         "waiting": "正在等待 {{owner}} 的电脑",
         "notSent": "未发送",
@@ -24356,13 +24316,7 @@
         "spawnOnSendTrigger": "发送时新建工作树"
       },
       "modelPicker": {
-        "favorites": "收藏模型",
-        "noFavorites": "点击模型右侧的 ☆ 即可收藏常用模型",
-        "reasoning": "Reasoning",
-        "showLess": "收起更多",
-        "showMore": "显示更多",
-        "starModel": "收藏 {{model}}",
-        "unstarModel": "取消收藏 {{model}}"
+        "reasoning": "Reasoning"
       }
     },
     "tab": {
@@ -25793,21 +25747,6 @@
         },
         "agent": {
           "folderBody": "创建此工作区时自动打开。"
-        }
-      },
-      "appRail": {
-        "activity": {
-          "title": "及时了解哪些智能体需要你",
-          "body": "提问、已完成的运行和 bot 请求都会汇集到同一个收件箱。蓝点表示有事项在等你。"
-        },
-        "pages": {
-          "title": "一键直达任意页面",
-          "body": "任务、自动化、技能等页面现在都在应用栏上。使用 ••• 选择要显示哪些页面。"
-        },
-        "hide": {
-          "title": "需要更多空间？把它收起来",
-          "body": "使用应用栏边缘的标签切换自动隐藏。导览结束后，将指针移到窗口左边缘即可显示隐藏的应用栏。",
-          "action": "完成"
         }
       }
     },
@@ -30049,8 +29988,6 @@
     "waitForImageUploads": "请等待图片上传完成，然后重试创建 PR"
   },
   "agentPicker": {
-    "launchPromptPlaceholder": "想让 {{agent}} 做什么？/ 选择技能，@ 选择文件",
-    "launchPromptPlaceholderFilesOnly": "想让 {{agent}} 做什么？@ 选择文件",
     "refreshModels": "刷新模型",
     "catalogUnsupportedLaunch": "此主机上无法使用 {{agent}} 模型。当前选择仍会生效",
     "catalogLoadFailed": "无法加载 {{agent}} 模型",
@@ -30073,15 +30010,13 @@
     "searchAgentModels": "搜索 {{agent}} 模型…",
     "moreModelsWithCount": "更多模型 ({{total}})",
     "select": "选择智能体",
-    "promptPlaceholder": "添加提示词（可选）：/ 选择技能，@ 选择文件",
-    "promptPlaceholderFilesOnly": "添加提示词（可选）：@ 选择文件",
+    "launchPromptPlaceholder": "想让 {{agent}} 做什么？/ 选择技能，@ 选择文件",
+    "launchPromptPlaceholderFilesOnly": "想让 {{agent}} 做什么？@ 选择文件",
     "agentNotInstalled": "此电脑上未安装 {{agent}}",
     "agentNotInstalledOnHost": "此主机上未安装 {{agent}}",
     "installAgent": "安装 {{agent}}",
     "chatTag": "（聊天）",
     "agents": "智能体",
-    "openAsChat": "以聊天方式打开",
-    "openAsTerminal": "以终端方式打开",
     "workspaceStartupFailed": "无法启动 {{agent}}。请检查此设置中的参数并重试",
     "sameAsTextDefault": "与默认值相同 · {{value0}}",
     "effortDefault": "默认",

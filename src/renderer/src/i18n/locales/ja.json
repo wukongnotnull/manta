@@ -7230,7 +7230,6 @@
         "SkillsPage": {
           "cb142070b4": "更新",
           "a68dee6a32": "スキルを検索",
-          "f43ad6edf3": "スキル",
           "ea72d6185b": "スキルをスキャンできませんでした",
           "dc4c3328ee": "ファイルを表示",
           "9963dff6d3": "説明が見つかりません。",
@@ -7242,7 +7241,6 @@
           "35b9a724a0": "利用可能",
           "c13b82793c": "インストールを管理",
           "aee7b99cc6": "リンクからインストール",
-          "filterProvider": "Agent で絞り込み",
           "allSources": "すべて",
           "clearFilters": "フィルターをクリア",
           "closeSkills": "スキルを閉じる",
@@ -7252,7 +7250,6 @@
           "emptyCopy": "スキャンしたスキルフォルダーは空です。共有バンドルをインストールするか、スキルを追加後に更新してください。",
           "retry": "再試行",
           "remoteShareNotice": "これらのスキルは {{host}} にあります。共有するには、そのマシンでスキルを開いてください。",
-          "viewSwitch": "表示",
           "searchLinks": "リンクを検索",
           "deleteSkills": "スキルを削除…"
         },
@@ -8229,7 +8226,6 @@
           "2991a0106c": "ヘルプ",
           "4e8f5710d3": "Orca を再起動できませんでした。",
           "5161eef55d": "Orca を再起動しています…",
-          "f8a2c91d4e": "マイルストーン",
           "b7e4d2a19c": "オンボーディング",
           "c4f8e1b72a": "X"
         },
@@ -15221,7 +15217,6 @@
           "resultCount": "{{value0}} 件のプラグインが一致",
           "resultCountOne": "1 件のプラグインが一致",
           "updateAll": "すべてアップデート…",
-          "notFromCatalog": "カタログ外",
           "allInstalledTitle": "カタログのプラグインはすべてインストール済みです",
           "showInstalled": "インストール済みのプラグインを表示",
           "namedSourceFailedTitle": "{{value0}} を読み込めませんでした。",
@@ -17748,8 +17743,8 @@
           "diagnosticsCopied": "診断がコピーされました",
           "diagnosticsCopyFailed": "診断情報のコピーに失敗しました",
           "addDevice": "デバイスを追加",
-          "pocketSubtitle": "iOS と Android の Manta は、デスクトップのセッションと承認をミラーリングします。席を離れてもエージェントは止まりません。",
-          "pocketTitle": "ポケットの中のエージェント。"
+          "pocketSubtitle": "iOS と Android の Manta は、デスクトップのセッションと承認をミラーリングします。席を離れても Agent は止まりません。",
+          "pocketTitle": "ポケットの中の Agent。"
         },
         "MobilePageToolbar": {
           "ad2284a9e2": "閉じる・Esc",
@@ -20041,9 +20036,6 @@
         },
         "AutomationRunHistory": {
           "402651bfb6": "まだ実行はありません。",
-          "86a248187e": "費用",
-          "149c0b49c7": "ワークスペース",
-          "8faaa00726": "実行",
           "historyUnavailable": "このホストからは実行履歴を利用できません。これは、自動化が失敗したり、実行されなかったりすることを意味するものではありません。"
         },
         "AutomationSchedulePicker": {
@@ -20115,14 +20107,10 @@
           "latestSavedOutput": "最新の保存済み出力",
           "fullOutputUnavailable": "完全な出力を読み込めませんでした。",
           "retryFullOutput": "再試行",
-          "tableName": "名前",
-          "tableProject": "プロジェクト",
           "tableHost": "ホスト",
           "tableStatus": "ステータス",
-          "tableActions": "操作",
           "newAutomation": "新しい自動化",
           "rowActions": "自動化の操作",
-          "tableLastRun": "最後の実行",
           "ownerChanged": "この自動化によりホストが変更されました。更新して再試行してください。",
           "setupSkippedChanged": "セットアップは実行されませんでした: この実行のブランチにある orca.yaml のセットアップコマンドが、オートメーション保存時に承認されたものと異なります。現在のコマンドを確認するには、オートメーションを再度保存してください。",
           "deleteAutomationDescription": "<name/> とその実行履歴を削除します。過去の実行で作成されたワークスペースは削除されません。",
@@ -20495,14 +20483,6 @@
           "scheduledAt": "{{time}} に予定",
           "startedAt": "{{time}} に開始",
           "noFailureReason": "この実行は開始されず、理由も記録されていません。"
-        },
-        "runTable": {
-          "result": "結果"
-        },
-        "listGroups": {
-          "attention": "対応が必要",
-          "active": "アクティブ",
-          "paused": "一時停止中"
         }
       },
       "agent": {
@@ -20946,14 +20926,11 @@
       "pluginCatalog": {
         "PluginCatalogLayout": {
           "title": "プラグイン",
-          "filter": "プラグインの絞り込み",
           "all": "全て",
           "installed": "インストール済み",
           "searchLabel": "プラグインを検索",
-          "searchPlaceholder": "プラグインを検索",
           "updates": "アップデート",
-          "clearSearch": "検索をクリア",
-          "notInstalled": "未インストール"
+          "clearSearch": "検索をクリア"
         },
         "PluginListRow": {
           "official": "公式"
@@ -21429,17 +21406,6 @@
         "pluginNameDisambiguation": {
           "nameWithPublisher": "{{value0}}（{{value1}}）"
         },
-        "PluginCatalogHighlights": {
-          "justNow": "たった今",
-          "added": "追加: {{value0}}",
-          "seeAll": "すべて表示",
-          "popular": "人気",
-          "topThemes": "人気のテーマ",
-          "seeAllLabel": "すべて表示: {{value0}}",
-          "popularDetail": "インストール数の多いツール",
-          "topThemesDetail": "テーマとアイコン",
-          "newThisWeek": "今週の新着"
-        },
         "PluginsPage": {
           "close": "プラグインを閉じる"
         },
@@ -21448,8 +21414,7 @@
           "sortPopular": "インストール数順",
           "sortNewest": "新しい順",
           "sortName": "名前",
-          "showMore": "さらに表示 · 残り {{value0}} 件",
-          "showEverything": "すべてのプラグイン"
+          "showMore": "さらに表示 · 残り {{value0}} 件"
         }
       },
       "agent-workspace-trust-decision": {
@@ -21866,7 +21831,7 @@
         "instructions": "インストラクション",
         "memory": "メモリ",
         "outputs": "出力",
-        "outputsEmpty": "エージェントが作成したファイルがここに表示されます。",
+        "outputsEmpty": "Agent が作成したファイルがここに表示されます。",
         "changes": "変更",
         "noChanges": "コミットされていない変更はありません",
         "filesChanged": "{{count}} 個のファイル",
@@ -21875,7 +21840,7 @@
         "showLess": "折りたたむ",
         "deleted": "削除済み",
         "emptyTitle": "まだ何もありません",
-        "emptyBody": "エージェントが作成したファイルや使用したツールがここに表示されます。"
+        "emptyBody": "Agent が作成したファイルや使用したツールがここに表示されます。"
       },
       "install": {
         "checking": "このホストで {{agent}} の準備ができているか確認しています…",
@@ -24173,10 +24138,6 @@
         "showNotes_one": "メモを表示（{{count}}）",
         "zoomToggleLabel": "{{current}} — {{action}}"
       },
-      "harnessSwitch": {
-        "pendingNextTurn": "次のメッセージから {{agent}} に切り替わります",
-        "queuedMessageSwitchesTo": "キュー内のメッセージで {{agent}} に切り替わります"
-      },
       "attachment": {
         "preview": "添付ファイルをプレビュー"
       },
@@ -25566,21 +25527,6 @@
         },
         "agent": {
           "folderBody": "このワークスペースの作成時に開きます。"
-        }
-      },
-      "appRail": {
-        "activity": {
-          "title": "Agent があなたを待っているときにすぐ把握",
-          "body": "質問、完了した実行、ボットからのリクエストが 1 つの受信トレイに届きます。青い点は対応待ちの項目があることを示します。"
-        },
-        "pages": {
-          "title": "すべてのページにワンクリックで",
-          "body": "タスク、自動化、スキルなどがレールに移動しました。••• で表示する項目を選べます。"
-        },
-        "hide": {
-          "title": "スペースが必要なら、しまっておけます",
-          "body": "レールの端にあるタブで自動非表示を切り替えます。ツアーの後は、ウィンドウの左端にポインターを合わせると非表示のレールが表示されます。",
-          "action": "完了"
         }
       }
     },
@@ -29815,8 +29761,6 @@
     "waitForImageUploads": "画像のアップロードが完了するまで待ってから、もう一度 [PR を作成] を実行してください。"
   },
   "agentPicker": {
-    "launchPromptPlaceholder": "{{agent}} に何を依頼しますか？ / でスキル、@ でファイル",
-    "launchPromptPlaceholderFilesOnly": "{{agent}} に何を依頼しますか？ @ でファイル",
     "refreshModels": "モデルを更新",
     "catalogUnsupportedLaunch": "このホストでは{{agent}}のモデルを利用できません。現在の選択はそのまま適用されます。",
     "catalogEmpty": "{{agent}}に利用可能なモデルはありません。",
@@ -29835,8 +29779,8 @@
     "searchAllModelsAndAgents": "すべてのモデルと Agent を検索",
     "moreModelsWithCount": "その他のモデル ({{total}})",
     "select": "Agent を選択",
-    "promptPlaceholder": "プロンプトを追加 (オプション): / でスキル、@ でファイル",
-    "promptPlaceholderFilesOnly": "プロンプトを追加 (オプション): @ でファイル",
+    "launchPromptPlaceholder": "{{agent}} に何を依頼しますか？ / でスキル、@ でファイル",
+    "launchPromptPlaceholderFilesOnly": "{{agent}} に何を依頼しますか？ @ でファイル",
     "workspaceStartupFailed": "{{agent}} を起動できませんでした。この設定の引数を確認して再試行してください。",
     "sameAsTextDefault": "デフォルトと同じ · {{value0}}",
     "effortDefault": "既定",
@@ -29853,8 +29797,6 @@
     "installAgent": "{{agent}} をインストール",
     "chatTag": "（チャット）",
     "agents": "Agent",
-    "openAsChat": "チャットとして開く",
-    "openAsTerminal": "ターミナルとして開く",
     "useAgentDefault": "{{agent}} のデフォルト",
     "searchAllModelsAndAgentsEllipsis": "すべてのモデルと Agent を検索…",
     "searchAllModelsAndAgentsPlaceholder": "すべての Agent とモデルを検索…",

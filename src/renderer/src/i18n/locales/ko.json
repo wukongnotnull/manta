@@ -7230,7 +7230,6 @@
         "SkillsPage": {
           "cb142070b4": "새로고침",
           "a68dee6a32": "스킬 검색",
-          "f43ad6edf3": "스킬",
           "ea72d6185b": "스킬을 검색하지 못했습니다",
           "dc4c3328ee": "파일 표시",
           "9963dff6d3": "설명을 찾을 수 없습니다.",
@@ -7242,7 +7241,6 @@
           "35b9a724a0": "사용 가능",
           "c13b82793c": "설치 관리",
           "aee7b99cc6": "링크에서 설치",
-          "filterProvider": "에이전트별 필터",
           "allSources": "전체",
           "clearFilters": "필터 지우기",
           "closeSkills": "스킬 닫기",
@@ -7252,7 +7250,6 @@
           "emptyCopy": "검색한 스킬 폴더가 비어 있습니다. 공유 번들을 설치하거나 스킬을 추가한 후 새로고침하세요.",
           "retry": "다시 시도",
           "remoteShareNotice": "이 스킬은 {{host}}에 있습니다. 공유하려면 해당 머신에서 스킬을 여세요.",
-          "viewSwitch": "표시",
           "searchLinks": "링크 검색",
           "deleteSkills": "스킬 삭제…"
         },
@@ -8229,7 +8226,6 @@
           "2991a0106c": "도움말",
           "4e8f5710d3": "Orca를 다시 시작할 수 없습니다.",
           "5161eef55d": "Orca를 다시 시작하는 중…",
-          "f8a2c91d4e": "마일스톤",
           "b7e4d2a19c": "온보딩",
           "c4f8e1b72a": "X"
         },
@@ -15221,7 +15217,6 @@
           "resultCount": "플러그인 {{value0}}개 일치",
           "resultCountOne": "플러그인 1개 일치",
           "updateAll": "모두 업데이트…",
-          "notFromCatalog": "카탈로그 외",
           "allInstalledTitle": "카탈로그의 모든 플러그인이 설치되었습니다",
           "showInstalled": "설치된 플러그인 보기",
           "namedSourceFailedTitle": "{{value0}}을(를) 불러오지 못했습니다.",
@@ -20043,9 +20038,6 @@
         },
         "AutomationRunHistory": {
           "402651bfb6": "아직 실행이 없습니다.",
-          "86a248187e": "비용",
-          "149c0b49c7": "워크스페이스",
-          "8faaa00726": "실행",
           "historyUnavailable": "이 호스트에서는 실행 기록을 사용할 수 없습니다. 이는 자동화가 실패했거나 실행이 없음을 의미하지 않습니다."
         },
         "AutomationSchedulePicker": {
@@ -20117,14 +20109,10 @@
           "latestSavedOutput": "최근 저장된 출력",
           "fullOutputUnavailable": "전체 출력을 불러오지 못했습니다.",
           "retryFullOutput": "다시 시도",
-          "tableName": "이름",
-          "tableProject": "프로젝트",
           "tableHost": "호스트",
           "tableStatus": "상태",
-          "tableActions": "작업",
           "newAutomation": "새 자동화",
           "rowActions": "자동화 작업",
-          "tableLastRun": "마지막 실행",
           "ownerChanged": "이 자동화의 호스트가 변경되었습니다. 새로고침하고 다시 시도하세요.",
           "setupSkippedChanged": "설정이 실행되지 않았습니다. 이번 실행 브랜치의 orca.yaml 설정 명령이 자동화를 저장할 때 승인된 명령과 다릅니다. 현재 명령을 검토하려면 자동화를 다시 저장하세요.",
           "deleteAutomationDescription": "<name/> 및 실행 기록을 삭제합니다. 이전 실행에서 생성된 워크스페이스는 삭제되지 않습니다.",
@@ -20497,14 +20485,6 @@
           "scheduledAt": "예약 시각 {{time}}",
           "startedAt": "{{time}}에 시작",
           "noFailureReason": "이번 실행이 시작되지 않았으며 기록된 이유가 없습니다."
-        },
-        "runTable": {
-          "result": "결과"
-        },
-        "listGroups": {
-          "attention": "주의 필요",
-          "active": "활성",
-          "paused": "일시 중지됨"
         }
       },
       "agent": {
@@ -20948,14 +20928,11 @@
       "pluginCatalog": {
         "PluginCatalogLayout": {
           "title": "플러그인",
-          "filter": "플러그인 필터",
           "all": "전체",
           "installed": "설치됨",
           "searchLabel": "플러그인 검색",
-          "searchPlaceholder": "플러그인 검색",
           "updates": "업데이트",
-          "clearSearch": "검색 지우기",
-          "notInstalled": "설치되지 않음"
+          "clearSearch": "검색 지우기"
         },
         "PluginListRow": {
           "official": "공식"
@@ -21439,17 +21416,6 @@
         "pluginNameDisambiguation": {
           "nameWithPublisher": "{{value0}} ({{value1}})"
         },
-        "PluginCatalogHighlights": {
-          "justNow": "방금",
-          "added": "{{value0}} 추가됨",
-          "seeAll": "모두 보기",
-          "popular": "인기",
-          "topThemes": "인기 테마",
-          "seeAllLabel": "모두 보기: {{value0}}",
-          "popularDetail": "가장 많이 설치된 도구",
-          "topThemesDetail": "테마 및 아이콘",
-          "newThisWeek": "이번 주 신규"
-        },
         "PluginsPage": {
           "close": "플러그인 닫기"
         },
@@ -21458,8 +21424,7 @@
           "sortPopular": "설치 많은 순",
           "sortNewest": "최신순",
           "sortName": "이름",
-          "showMore": "더 보기 · {{value0}}개 남음",
-          "showEverything": "모든 플러그인"
+          "showMore": "더 보기 · {{value0}}개 남음"
         }
       },
       "agent-workspace-trust-decision": {
@@ -24190,10 +24155,6 @@
         "showNotes_one": "메모 표시 ({{count}})",
         "zoomToggleLabel": "{{current}} — {{action}}"
       },
-      "harnessSwitch": {
-        "pendingNextTurn": "다음 메시지부터 {{agent}}(으)로 전환됩니다",
-        "queuedMessageSwitchesTo": "대기열의 메시지가 {{agent}}(으)로 전환됩니다"
-      },
       "attachment": {
         "preview": "첨부 파일 미리보기"
       },
@@ -25621,21 +25582,6 @@
         },
         "agent": {
           "folderBody": "이 워크스페이스가 생성될 때 열립니다."
-        }
-      },
-      "appRail": {
-        "activity": {
-          "title": "에이전트가 도움이 필요할 때 바로 확인",
-          "body": "질문, 완료된 실행, 봇 요청이 하나의 받은편지함에 모입니다. 파란 점은 대기 중인 항목이 있다는 뜻입니다."
-        },
-        "pages": {
-          "title": "모든 페이지를 한 번에",
-          "body": "작업, 자동화, 스킬 등이 이제 레일에 있습니다. •••를 사용해 표시할 항목을 선택하세요."
-        },
-        "hide": {
-          "title": "공간이 더 필요하다면 숨겨 두세요",
-          "body": "레일 가장자리의 탭으로 자동 숨기기를 켜고 끌 수 있습니다. 둘러보기가 끝난 후 창 왼쪽 가장자리를 가리키면 숨겨진 레일이 나타납니다.",
-          "action": "완료"
         }
       }
     },
@@ -29834,8 +29780,6 @@
     "waitForImageUploads": "이미지 업로드가 끝날 때까지 기다린 뒤 PR 만들기를 다시 시도하세요."
   },
   "agentPicker": {
-    "launchPromptPlaceholder": "{{agent}}에게 무엇을 맡길까요? 스킬은 /, 파일은 @",
-    "launchPromptPlaceholderFilesOnly": "{{agent}}에게 무엇을 맡길까요? 파일은 @",
     "refreshModels": "모델 새로고침",
     "catalogUnsupportedLaunch": "이 호스트에서는 {{agent}} 모델을 사용할 수 없습니다. 현재 선택은 그대로 적용됩니다.",
     "catalogLoadFailed": "{{agent}} 모델을 불러올 수 없습니다.",
@@ -29860,15 +29804,13 @@
     "searchAllModelsAndAgents": "모든 모델과 에이전트 검색",
     "moreModelsWithCount": "모델 더 보기 ({{total}})",
     "select": "에이전트 선택",
-    "promptPlaceholder": "프롬프트 추가(선택사항): 스킬은 /, 파일은 @",
-    "promptPlaceholderFilesOnly": "프롬프트 추가(선택사항): 파일은 @",
+    "launchPromptPlaceholder": "{{agent}}에게 무엇을 맡길까요? 스킬은 /, 파일은 @",
+    "launchPromptPlaceholderFilesOnly": "{{agent}}에게 무엇을 맡길까요? 파일은 @",
     "agentNotInstalled": "{{agent}}이(가) 이 컴퓨터에 설치되어 있지 않습니다.",
     "agentNotInstalledOnHost": "{{agent}}이(가) 이 호스트에 설치되어 있지 않습니다.",
     "installAgent": "{{agent}} 설치",
     "chatTag": "(채팅)",
     "agents": "에이전트",
-    "openAsChat": "채팅으로 열기",
-    "openAsTerminal": "터미널로 열기",
     "workspaceStartupFailed": "{{agent}}을(를) 시작할 수 없습니다. 이 설정의 인수를 확인하고 다시 시도하세요.",
     "sameAsTextDefault": "기본값과 동일 · {{value0}}",
     "effortDefault": "기본값",

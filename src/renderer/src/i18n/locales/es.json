@@ -4934,7 +4934,6 @@
         "filingInTarget": "Se creará en {{target}}",
         "filingInThisRepository": "Se creará en este repositorio",
         "shortcutToSubmit": "{{shortcut}} para enviar.",
-        "projectsFailedToLoad_many": "Error al cargar proyectos: {{failed}} de {{count}}",
         "loadGitHubWorkFailed": "No se pudo cargar el trabajo de GitHub.",
         "gitlabViewIssues": "Issues",
         "gitlabViewMrs": "MRs",
@@ -7377,7 +7376,6 @@
         "SkillsPage": {
           "cb142070b4": "Actualizar",
           "a68dee6a32": "Buscar skills",
-          "f43ad6edf3": "Skills",
           "ea72d6185b": "No se pudieron analizar las skills",
           "dc4c3328ee": "Mostrar archivo",
           "9963dff6d3": "No se encontró ninguna descripción.",
@@ -7389,7 +7387,6 @@
           "35b9a724a0": "Disponible",
           "c13b82793c": "Gestionar instalaciones",
           "aee7b99cc6": "Instalar desde un enlace",
-          "filterProvider": "Filtrar por agente",
           "allSources": "Todo",
           "clearFilters": "Borrar filtros",
           "closeSkills": "Cerrar skills",
@@ -7399,7 +7396,6 @@
           "emptyCopy": "Las carpetas de skills analizadas están vacías. Instala un paquete compartido o actualiza después de añadir una skill.",
           "retry": "Reintentar",
           "remoteShareNotice": "Estas skills están en {{host}}. Abre Skills en esa máquina para compartirlas.",
-          "viewSwitch": "Mostrar",
           "searchLinks": "Buscar enlaces",
           "deleteSkills": "Eliminar skills…"
         },
@@ -8442,7 +8438,6 @@
           "2991a0106c": "Ayuda",
           "4e8f5710d3": "No se pudo reiniciar Orca.",
           "5161eef55d": "Reiniciando Orca...",
-          "f8a2c91d4e": "Milestones",
           "b7e4d2a19c": "Onboarding",
           "c4f8e1b72a": "X"
         },
@@ -15451,7 +15446,6 @@
           "resultCount": "{{value0}} plugins coinciden",
           "resultCountOne": "1 plugin coincide",
           "updateAll": "Actualizar todo…",
-          "notFromCatalog": "fuera de catálogo",
           "allInstalledTitle": "Todos los plugins del catálogo están instalados",
           "showInstalled": "Mostrar plugins instalados",
           "namedSourceFailedTitle": "No se pudo cargar {{value0}}.",
@@ -20347,9 +20341,6 @@
         },
         "AutomationRunHistory": {
           "402651bfb6": "Aún no hay carreras.",
-          "86a248187e": "Gastar",
-          "149c0b49c7": "Espacio de trabajo",
-          "8faaa00726": "Correr",
           "historyUnavailable": "El historial de ejecuciones no está disponible desde este host. Esto no significa que la automatización haya fallado ni que no tenga ejecuciones."
         },
         "AutomationSchedulePicker": {
@@ -20421,14 +20412,10 @@
           "latestSavedOutput": "Última salida guardada",
           "fullOutputUnavailable": "No se pudo cargar la salida completa.",
           "retryFullOutput": "Reintentar",
-          "tableName": "Nombre",
-          "tableProject": "Proyecto",
           "tableHost": "Host",
           "tableStatus": "Estado",
-          "tableActions": "Acciones",
           "newAutomation": "Nueva automatización",
           "rowActions": "Acciones de automatización",
-          "tableLastRun": "Última ejecución",
           "ownerChanged": "Esta automatización cambió de host. Actualiza e inténtalo de nuevo.",
           "deleteAutomationDescription": "Eliminar <name/> y su historial de ejecuciones. No se eliminarán los espacios de trabajo creados por ejecuciones anteriores.",
           "deleteExternalAutomationDescription": "Eliminar <name/> de <provider/> en <host/>.",
@@ -20811,14 +20798,6 @@
           "scheduledAt": "Programación: {{time}}",
           "startedAt": "Inicio: {{time}}",
           "noFailureReason": "Esta ejecución no se inició y no se registró ningún motivo."
-        },
-        "runTable": {
-          "result": "Resultado"
-        },
-        "listGroups": {
-          "attention": "Requiere atención",
-          "active": "Activas",
-          "paused": "En pausa"
         }
       },
       "agent": {
@@ -21280,14 +21259,11 @@
       "pluginCatalog": {
         "PluginCatalogLayout": {
           "title": "Plugins",
-          "filter": "Filtro de plugins",
           "all": "Todos",
           "installed": "Instalados",
           "searchLabel": "Buscar plugins",
-          "searchPlaceholder": "Buscar plugins",
           "updates": "Actualizaciones",
-          "clearSearch": "Borrar búsqueda",
-          "notInstalled": "No instalado"
+          "clearSearch": "Borrar búsqueda"
         },
         "PluginListRow": {
           "official": "Oficial"
@@ -21758,17 +21734,6 @@
         "pluginNameDisambiguation": {
           "nameWithPublisher": "{{value0}} ({{value1}})"
         },
-        "PluginCatalogHighlights": {
-          "justNow": "justo ahora",
-          "added": "Agregado {{value0}}",
-          "seeAll": "Ver todo",
-          "popular": "Populares",
-          "topThemes": "Temas destacados",
-          "seeAllLabel": "Ver todo: {{value0}}",
-          "popularDetail": "herramientas más instaladas",
-          "topThemesDetail": "temas e iconos",
-          "newThisWeek": "Nuevos esta semana"
-        },
         "PluginsPage": {
           "close": "Cerrar plugins"
         },
@@ -21777,8 +21742,7 @@
           "sortPopular": "Más instalados",
           "sortNewest": "Más recientes",
           "sortName": "Nombre",
-          "showMore": "Mostrar más · quedan {{value0}}",
-          "showEverything": "Todos los plugins"
+          "showMore": "Mostrar más · quedan {{value0}}"
         }
       },
       "agent-workspace-trust-decision": {
@@ -24469,10 +24433,6 @@
         "showNotes": "Mostrar notas ({{count}})",
         "zoomToggleLabel": "{{current}} — {{action}}"
       },
-      "harnessSwitch": {
-        "pendingNextTurn": "Se cambiará a {{agent}} en tu próximo mensaje",
-        "queuedMessageSwitchesTo": "El mensaje en cola cambia a {{agent}}"
-      },
       "attachment": {
         "preview": "Previsualizar archivo adjunto"
       },
@@ -26053,21 +26013,6 @@
         },
         "agent": {
           "folderBody": "Se abre al crear este espacio de trabajo."
-        }
-      },
-      "appRail": {
-        "activity": {
-          "title": "Entérate de cuándo te necesitan los agentes",
-          "body": "Las preguntas, las ejecuciones terminadas y las solicitudes de bots llegan a una sola bandeja. Un punto azul indica que hay algo pendiente."
-        },
-        "pages": {
-          "title": "Todas las páginas a un clic",
-          "body": "Tareas, Automatizaciones, Habilidades y más ahora están en la barra. Usa ••• para elegir cuáles se muestran."
-        },
-        "hide": {
-          "title": "¿Necesitas espacio? Escóndela",
-          "body": "Usa la pestaña del borde de la barra para activar o desactivar la ocultación automática. Después del recorrido, apunta al borde izquierdo de la ventana para mostrar la barra oculta.",
-          "action": "Listo"
         }
       }
     },
@@ -30379,8 +30324,6 @@
     "waitForImageUploads": "Espera a que terminen de subirse las imágenes y vuelve a intentar Crear PR."
   },
   "agentPicker": {
-    "launchPromptPlaceholder": "¿Qué debe hacer {{agent}}? / para skills, @ para archivos",
-    "launchPromptPlaceholderFilesOnly": "¿Qué debe hacer {{agent}}? @ para archivos",
     "refreshModels": "Actualizar modelos",
     "catalogUnsupportedLaunch": "Los modelos de {{agent}} no están disponibles en este equipo. Tus opciones actuales se siguen aplicando.",
     "catalogEmpty": "{{agent}} no tiene modelos disponibles.",
@@ -30398,8 +30341,8 @@
     "searchAllModelsAndAgents": "Buscar en todos los modelos y agentes",
     "moreModelsWithCount": "Más modelos ({{total}})",
     "select": "Seleccionar agente",
-    "promptPlaceholder": "Agregar un prompt (opcional): / para skills, @ para archivos",
-    "promptPlaceholderFilesOnly": "Agregar un prompt (opcional): @ para archivos",
+    "launchPromptPlaceholder": "¿Qué debe hacer {{agent}}? / para skills, @ para archivos",
+    "launchPromptPlaceholderFilesOnly": "¿Qué debe hacer {{agent}}? @ para archivos",
     "workspaceStartupFailed": "No se pudo iniciar {{agent}}. Comprueba los argumentos de esta configuración e inténtalo de nuevo.",
     "sameAsTextDefault": "Igual que el predeterminado · {{value0}}",
     "effortDefault": "Predeterminado",
@@ -30417,8 +30360,6 @@
     "installAgent": "Instalar {{agent}}",
     "chatTag": "(Chat)",
     "agents": "Agentes",
-    "openAsChat": "Abrir como chat",
-    "openAsTerminal": "Abrir como terminal",
     "useAgentDefault": "Predeterminado de {{agent}}",
     "searchAllModelsAndAgentsEllipsis": "Buscar todos los modelos y agentes…",
     "searchAllModelsAndAgentsPlaceholder": "Buscar todos los agentes y modelos…",

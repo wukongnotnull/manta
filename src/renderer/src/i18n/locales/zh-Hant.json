@@ -8356,7 +8356,6 @@
         "SkillsPage": {
           "cb142070b4": "重新整理",
           "a68dee6a32": "搜尋技能",
-          "f43ad6edf3": "技能",
           "ea72d6185b": "無法掃描技能",
           "dc4c3328ee": "顯示檔案",
           "9963dff6d3": "沒有找到描述。",
@@ -8368,7 +8367,6 @@
           "35b9a724a0": "可用的",
           "c13b82793c": "管理安裝",
           "aee7b99cc6": "從連結安裝",
-          "filterProvider": "按代理程式篩選",
           "allSources": "全部",
           "clearFilters": "清除篩選",
           "closeSkills": "關閉技能",
@@ -8378,7 +8376,6 @@
           "emptyCopy": "掃描的技能資料夾為空。安裝共用套件，或新增技能後重新整理。",
           "retry": "重試",
           "remoteShareNotice": "這些技能位於 {{host}}。請在該電腦上開啟「技能」進行分享。",
-          "viewSwitch": "顯示",
           "searchLinks": "搜尋連結",
           "deleteSkills": "刪除技能…"
         },
@@ -9390,7 +9387,6 @@
           "2991a0106c": "說明",
           "4e8f5710d3": "無法重新啟動 Orca。",
           "5161eef55d": "正在重新啟動 Orca…",
-          "f8a2c91d4e": "里程碑",
           "b7e4d2a19c": "入門引導",
           "c4f8e1b72a": "X"
         },
@@ -16480,7 +16476,6 @@
           "resultCount": "{{value0}} 個外掛符合",
           "resultCountOne": "1 個外掛符合",
           "updateAll": "全部更新…",
-          "notFromCatalog": "非目錄來源",
           "allInstalledTitle": "目錄中的外掛已全部安裝",
           "showInstalled": "顯示已安裝的外掛",
           "catalogLoading": "目錄",
@@ -21144,9 +21139,6 @@
         },
         "AutomationRunHistory": {
           "402651bfb6": "還沒有執行。",
-          "86a248187e": "花費",
-          "149c0b49c7": "工作區",
-          "8faaa00726": "執行",
           "historyUnavailable": "該主機無法取得執行歷史記錄。這並不意味著自動化失敗或沒有執行。"
         },
         "AutomationSchedulePicker": {
@@ -21218,14 +21210,10 @@
           "latestSavedOutput": "最近儲存的輸出",
           "fullOutputUnavailable": "無法載入完整輸出。",
           "retryFullOutput": "重試",
-          "tableName": "名稱",
-          "tableProject": "專案",
           "tableHost": "主機",
           "tableStatus": "狀態",
-          "tableActions": "操作",
           "newAutomation": "新增自動化",
           "rowActions": "自動化操作",
-          "tableLastRun": "最後一次執行",
           "ownerChanged": "此自動化已切換主機。請重新整理後再試。",
           "setupSkippedChanged": "未執行設定：此次執行所用分支的 orca.yaml 設定指令，與儲存自動化時核准的指令不同。請再次儲存自動化，以審查目前的指令。",
           "deleteAutomationDescription": "刪除 <name/> 及其執行歷程。不會刪除先前執行所建立的工作區。",
@@ -21623,14 +21611,6 @@
           "scheduledAt": "排定於 {{time}}",
           "startedAt": "開始於 {{time}}",
           "noFailureReason": "此次執行未啟動，且未記錄原因。"
-        },
-        "runTable": {
-          "result": "結果"
-        },
-        "listGroups": {
-          "attention": "需要處理",
-          "active": "已啟用",
-          "paused": "已暫停"
         }
       },
       "agent": {
@@ -22080,14 +22060,11 @@
       "pluginCatalog": {
         "PluginCatalogLayout": {
           "title": "外掛",
-          "filter": "外掛篩選器",
           "all": "全部",
           "installed": "已安裝",
           "searchLabel": "搜尋外掛",
-          "searchPlaceholder": "搜尋外掛、分類或發布者",
           "updates": "更新",
-          "clearSearch": "清除搜尋",
-          "notInstalled": "未安裝"
+          "clearSearch": "清除搜尋"
         },
         "PluginListRow": {
           "official": "官方"
@@ -22550,17 +22527,6 @@
         "pluginNameDisambiguation": {
           "nameWithPublisher": "{{value0}}（{{value1}}）"
         },
-        "PluginCatalogHighlights": {
-          "justNow": "剛剛",
-          "added": "{{value0}}新增",
-          "seeAll": "查看全部",
-          "popular": "熱門",
-          "topThemes": "熱門主題",
-          "seeAllLabel": "查看全部：{{value0}}",
-          "popularDetail": "安裝次數最多的工具",
-          "topThemesDetail": "主題和圖示",
-          "newThisWeek": "本週新增"
-        },
         "PluginsPage": {
           "close": "關閉外掛"
         },
@@ -22569,8 +22535,7 @@
           "sortPopular": "安裝次數最多",
           "sortNewest": "最新",
           "sortName": "名稱",
-          "showMore": "顯示更多 · 還有 {{value0}} 個",
-          "showEverything": "所有外掛"
+          "showMore": "顯示更多 · 還有 {{value0}} 個"
         }
       },
       "agent-workspace-trust-decision": {
@@ -25430,10 +25395,6 @@
         "showNotes_one": "顯示備註（{{count}}）",
         "zoomToggleLabel": "{{current}} — {{action}}"
       },
-      "harnessSwitch": {
-        "pendingNextTurn": "下一則訊息將使用 {{agent}}",
-        "queuedMessageSwitchesTo": "佇列中的訊息會切換至 {{agent}}"
-      },
       "attachment": {
         "preview": "預覽附件"
       },
@@ -25521,13 +25482,7 @@
         "spawnOnSendTrigger": "傳送時新增工作樹"
       },
       "modelPicker": {
-        "favorites": "收藏模型",
-        "noFavorites": "點擊模型右側的 ☆ 即可收藏常用模型",
-        "reasoning": "Reasoning",
-        "showLess": "收合更多",
-        "showMore": "顯示更多",
-        "starModel": "收藏 {{model}}",
-        "unstarModel": "取消收藏 {{model}}"
+        "reasoning": "Reasoning"
       }
     },
     "tab": {
@@ -26841,21 +26796,6 @@
         },
         "agent": {
           "folderBody": "建立此工作區時會自動開啟。"
-        }
-      },
-      "appRail": {
-        "activity": {
-          "title": "隨時掌握哪些代理程式需要你回應",
-          "body": "代理程式的提問、執行完成通知和機器人的請求都會集中在同一個收件匣。藍點表示有待處理的項目。"
-        },
-        "pages": {
-          "title": "按一下就能前往任何頁面",
-          "body": "「任務」、「自動化」、「技能」等頁面都移到導覽列了。按一下 ••• 就能選擇要顯示哪些頁面。"
-        },
-        "hide": {
-          "title": "需要更多空間？把導覽列收起來",
-          "body": "按一下導覽列邊緣的把手即可切換自動隱藏。導覽結束後，將游標移到視窗左緣就能叫出隱藏的導覽列。",
-          "action": "完成"
         }
       }
     },
@@ -34925,8 +34865,6 @@
     "rerunUnsuccessful": "重新執行未成功的檢查"
   },
   "agentPicker": {
-    "launchPromptPlaceholder": "想讓 {{agent}} 做什麼？/ 選擇技能，@ 選擇檔案",
-    "launchPromptPlaceholderFilesOnly": "想讓 {{agent}} 做什麼？@ 選擇檔案",
     "refreshModels": "重新整理模型",
     "catalogUnsupportedLaunch": "此主機上無法使用 {{agent}} 模型。目前的選擇仍會套用。",
     "catalogLoadFailed": "無法載入 {{agent}} 模型。",
@@ -34951,15 +34889,13 @@
     "launchChat": "啟動聊天",
     "launchTerminal": "啟動終端機",
     "select": "選擇代理程式",
-    "promptPlaceholder": "新增提示詞（選填）：/ 選擇技能，@ 選擇檔案",
-    "promptPlaceholderFilesOnly": "新增提示詞（選填）：@ 選擇檔案",
+    "launchPromptPlaceholder": "想讓 {{agent}} 做什麼？/ 選擇技能，@ 選擇檔案",
+    "launchPromptPlaceholderFilesOnly": "想讓 {{agent}} 做什麼？@ 選擇檔案",
     "agentNotInstalled": "這台電腦未安裝 {{agent}}。",
     "agentNotInstalledOnHost": "此主機未安裝 {{agent}}。",
     "installAgent": "安裝 {{agent}}",
     "chatTag": "(聊天)",
     "agents": "代理程式",
-    "openAsChat": "以聊天開啟",
-    "openAsTerminal": "以終端機開啟",
     "workspaceStartupFailed": "無法啟動 {{agent}}。請檢查此設定中的引數並重試。",
     "sameAsTextDefault": "與預設值相同 · {{value0}}",
     "effortDefault": "預設",

@@ -8299,7 +8299,6 @@
         "SkillsPage": {
           "cb142070b4": "Yenile",
           "a68dee6a32": "Becerilerde ara",
-          "f43ad6edf3": "Beceriler",
           "ea72d6185b": "Beceriler taranamadı",
           "dc4c3328ee": "Dosyayı göster",
           "9963dff6d3": "Açıklama bulunamadı.",
@@ -8311,7 +8310,6 @@
           "35b9a724a0": "Kullanılabilir",
           "c13b82793c": "Yüklemeleri yönet",
           "aee7b99cc6": "Bağlantıdan yükle",
-          "filterProvider": "Ajana göre filtrele",
           "allSources": "Tümü",
           "clearFilters": "Filtreleri temizle",
           "closeSkills": "Becerileri kapat",
@@ -8321,7 +8319,6 @@
           "emptyCopy": "Taranan beceri klasörleri boş. Paylaşılan bir paket yükleyin veya bir beceri ekledikten sonra yenileyin.",
           "retry": "Yeniden dene",
           "remoteShareNotice": "Bu beceriler {{host}} üzerinde bulunuyor. Paylaşmak için o makinede Beceriler bölümünü açın.",
-          "viewSwitch": "Göster",
           "searchLinks": "Bağlantılarda ara",
           "deleteSkills": "Becerileri sil…"
         },
@@ -9328,7 +9325,6 @@
           "2991a0106c": "Yardım",
           "4e8f5710d3": "Orca yeniden başlatılamadı.",
           "5161eef55d": "Orca yeniden başlatılıyor…",
-          "f8a2c91d4e": "Dönüm noktaları",
           "b7e4d2a19c": "Başlangıç",
           "c4f8e1b72a": "X"
         },
@@ -16426,7 +16422,6 @@
           "resultCount": "{{value0}} eklenti eşleşiyor",
           "resultCountOne": "1 eklenti eşleşiyor",
           "updateAll": "Tümünü güncelle…",
-          "notFromCatalog": "katalog dışı",
           "allInstalledTitle": "Katalogdaki tüm eklentiler yüklü",
           "showInstalled": "Yüklü eklentileri göster",
           "namedSourceFailedTitle": "{{value0}} yüklenemedi.",
@@ -21085,9 +21080,6 @@
         },
         "AutomationRunHistory": {
           "402651bfb6": "Henüz çalıştırma yok.",
-          "86a248187e": "Harcama",
-          "149c0b49c7": "Çalışma alanı",
-          "8faaa00726": "Çalıştırma",
           "historyUnavailable": "Çalıştırma geçmişi bu sunucudan alınamıyor. Bu, otomasyonun başarısız olduğu veya hiç çalıştırılmadığı anlamına gelmez."
         },
         "AutomationSchedulePicker": {
@@ -21159,14 +21151,10 @@
           "latestSavedOutput": "En son kaydedilen çıktı",
           "fullOutputUnavailable": "Çıktının tamamı yüklenemedi.",
           "retryFullOutput": "Yeniden dene",
-          "tableName": "Ad",
-          "tableProject": "Proje",
           "tableHost": "Sunucu",
           "tableStatus": "Durum",
-          "tableActions": "İşlemler",
           "newAutomation": "Yeni Otomasyon",
           "rowActions": "Otomasyon işlemleri",
-          "tableLastRun": "Son çalıştırma",
           "ownerChanged": "Bu otomasyonun sunucusu değişti. Yenileyin ve tekrar deneyin.",
           "deleteAutomationDescription": "<name/> ve çalıştırma geçmişini sil. Önceki çalıştırmaların oluşturduğu çalışma alanları silinmez.",
           "deleteExternalAutomationDescription": "<host/> üzerindeki <provider/> içinden <name/> otomasyonunu sil.",
@@ -21564,14 +21552,6 @@
           "scheduledAt": "Planlanan zaman: {{time}}",
           "startedAt": "Başlangıç: {{time}}",
           "noFailureReason": "Bu çalıştırma başlatılamadı. Nedeni kaydedilmedi."
-        },
-        "runTable": {
-          "result": "Sonuç"
-        },
-        "listGroups": {
-          "attention": "Dikkat gerekiyor",
-          "active": "Etkin",
-          "paused": "Duraklatıldı"
         }
       },
       "agent": {
@@ -22021,14 +22001,11 @@
       "pluginCatalog": {
         "PluginCatalogLayout": {
           "title": "Eklentiler",
-          "filter": "Eklenti filtresi",
           "all": "Tümü",
           "installed": "Yüklü",
           "searchLabel": "Eklentileri ara",
-          "searchPlaceholder": "Eklentileri, kategorileri veya yayıncıları ara",
           "updates": "Güncellemeler",
-          "clearSearch": "Aramayı temizle",
-          "notInstalled": "Yüklü değil"
+          "clearSearch": "Aramayı temizle"
         },
         "PluginListRow": {
           "official": "Resmi"
@@ -22483,17 +22460,6 @@
           "detail": "Kısayoldan, komut paletinden veya menülerden çalıştırabilirsiniz. Eklenti başarısız olursa Orca’nın kendi işlemi çalışır.",
           "switch": "Orca’nın {{value1}} işlemi yerine {{value0}} kullan"
         },
-        "PluginCatalogHighlights": {
-          "justNow": "az önce",
-          "added": "{{value0}} eklendi",
-          "seeAll": "Tümünü gör",
-          "popular": "Popüler",
-          "topThemes": "Öne çıkan temalar",
-          "seeAllLabel": "Tümünü gör: {{value0}}",
-          "popularDetail": "en çok yüklenen araçlar",
-          "topThemesDetail": "temalar ve simgeler",
-          "newThisWeek": "Bu hafta yeni"
-        },
         "PluginsPage": {
           "close": "Eklentileri kapat"
         },
@@ -22502,8 +22468,7 @@
           "sortPopular": "En çok yüklenen",
           "sortNewest": "En yeni",
           "sortName": "Ad",
-          "showMore": "Daha fazla göster · {{value0}} kaldı",
-          "showEverything": "Tüm eklentiler"
+          "showMore": "Daha fazla göster · {{value0}} kaldı"
         }
       },
       "agent-workspace-trust-decision": {
@@ -25238,10 +25203,6 @@
         "showNotes": "Notları göster ({{count}})",
         "zoomToggleLabel": "{{current}} — {{action}}"
       },
-      "harnessSwitch": {
-        "pendingNextTurn": "Sonraki mesajınızda {{agent}} ajanına geçilecek",
-        "queuedMessageSwitchesTo": "Sıradaki mesajla {{agent}} ajanına geçilir"
-      },
       "attachment": {
         "preview": "Eki önizle"
       },
@@ -26594,21 +26555,6 @@
         },
         "agent": {
           "folderBody": "Bu çalışma alanı oluşturulduğunda açılır."
-        }
-      },
-      "appRail": {
-        "activity": {
-          "title": "Ajanların size ne zaman ihtiyaç duyduğunu görün",
-          "body": "Sorular, tamamlanan çalıştırmalar ve bot istekleri tek bir gelen kutusunda toplanır. Mavi nokta, bekleyen bir şey olduğunu gösterir."
-        },
-        "pages": {
-          "title": "Her sayfa bir tık uzağınızda",
-          "body": "Görevler, Otomasyonlar, Beceriler ve daha fazlası artık çubukta. Hangilerinin görüneceğini seçmek için ••• kullanın."
-        },
-        "hide": {
-          "title": "Yer mi lazım? Gizleyin",
-          "body": "Otomatik gizlemeyi açıp kapatmak için çubuğun kenarındaki sekmeyi kullanın. Turdan sonra gizli çubuğu göstermek için imleci pencerenin sol kenarına götürün.",
-          "action": "Bitti"
         }
       }
     },
@@ -34631,8 +34577,6 @@
     }
   },
   "agentPicker": {
-    "launchPromptPlaceholder": "{{agent}} ne yapsın? Beceriler için /, dosyalar için @",
-    "launchPromptPlaceholderFilesOnly": "{{agent}} ne yapsın? Dosyalar için @",
     "refreshModels": "Modelleri yenile",
     "catalogUnsupportedLaunch": "{{agent}} modelleri bu sunucuda kullanılamıyor. Geçerli seçimleriniz uygulanmaya devam eder.",
     "catalogEmpty": "{{agent}} için kullanılabilir model yok.",
@@ -34650,8 +34594,8 @@
     "launchChat": "Sohbet başlat",
     "launchTerminal": "Terminal başlat",
     "select": "Aracı seç",
-    "promptPlaceholder": "İstem ekleyin (isteğe bağlı): beceriler için /, dosyalar için @",
-    "promptPlaceholderFilesOnly": "İstem ekleyin (isteğe bağlı): dosyalar için @",
+    "launchPromptPlaceholder": "{{agent}} ne yapsın? Beceriler için /, dosyalar için @",
+    "launchPromptPlaceholderFilesOnly": "{{agent}} ne yapsın? Dosyalar için @",
     "workspaceStartupFailed": "{{agent}} başlatılamadı. Bu kurulumdaki Argümanlar'ı kontrol edip tekrar deneyin.",
     "sameAsTextDefault": "Varsayılanla aynı · {{value0}}",
     "effortDefault": "Varsayılan",
@@ -34669,8 +34613,6 @@
     "installAgent": "{{agent}} yükle",
     "chatTag": "(Sohbet)",
     "agents": "Ajanlar",
-    "openAsChat": "Sohbet olarak aç",
-    "openAsTerminal": "Terminal olarak aç",
     "useAgentDefault": "{{agent}} varsayılanı",
     "searchAllModelsAndAgentsEllipsis": "Tüm modellerde ve ajanlarda ara…",
     "searchAllModelsAndAgentsPlaceholder": "Tüm ajanlarda ve modellerde ara…",

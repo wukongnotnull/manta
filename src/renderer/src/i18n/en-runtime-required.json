@@ -239,11 +239,6 @@
           "usageDetail_one": "{{tokens}} tokens · {{known}}/{{count}} run reported",
           "usageDetail_other": "{{tokens}} tokens · {{known}}/{{count}} runs reported"
         },
-        "AutomationRunHistory": {
-          "149c0b49c7": "Workspace",
-          "86a248187e": "Spend",
-          "8faaa00726": "Run"
-        },
         "AutomationRunsDashboard": {
           "automation": "Automation",
           "filters": "Filters",
@@ -265,11 +260,7 @@
           "moveOriginalKept": "Created on {host}, but the original could not be deleted. Remove it on the old host.",
           "moveOriginalUnverified": "Created on {host}, but the original deletion could not be verified. Check the old host before retrying.",
           "runUsageSummaryTokens_one": "{{cost}} est. · {{tokens}} token",
-          "runUsageSummaryTokens_other": "{{cost}} est. · {{tokens}} tokens",
-          "tableActions": "Actions",
-          "tableLastRun": "Last run",
-          "tableName": "Name",
-          "tableProject": "Project"
+          "runUsageSummaryTokens_other": "{{cost}} est. · {{tokens}} tokens"
         },
         "ExternalAutomationManagers": {
           "automationCount_one": "{{count}} automation",
@@ -289,11 +280,6 @@
           "partialFailureOfHosts_one": "{{failed}} of {{count}} host could not be loaded",
           "partialFailureOfHosts_other": "{{failed}} of {{count}} hosts could not be loaded"
         },
-        "listGroups": {
-          "active": "Active",
-          "attention": "Needs attention",
-          "paused": "Paused"
-        },
         "recentRuns": {
           "allRuns": "All {{count}} runs",
           "allRuns_one": "All {{count}} run",
@@ -306,9 +292,6 @@
           "occurrencesWithLatestCount_other": "{{count}} times, most recently {{date}}",
           "runCountSummary_one": "{{count}} run · {{completed}} completed",
           "runCountSummary_other": "{{count}} runs · {{completed}} completed"
-        },
-        "runTable": {
-          "result": "Result"
         },
         "usage": {
           "tokensAndCost_one": "{{tokens}} token · {{cost}}",
@@ -458,29 +441,6 @@
           "showMoreAgents": "Show {{value0}} more agents →",
           "showMoreAgents_one": "Show {{count}} more agent →",
           "showMoreAgents_other": "Show {{count}} more agents →"
-        }
-      },
-      "pluginCatalog": {
-        "PluginCatalogLayout": {
-          "filter": "Plugin filter",
-          "notInstalled": "Not installed",
-          "searchPlaceholder": "Search plugins"
-        }
-      },
-      "plugins": {
-        "PluginBrowseAll": {
-          "showEverything": "All plugins"
-        },
-        "PluginCatalogHighlights": {
-          "added": "Added {{value0}}",
-          "justNow": "just now",
-          "newThisWeek": "New this week",
-          "popular": "Popular",
-          "popularDetail": "most installed tools",
-          "seeAll": "See all",
-          "seeAllLabel": "See all: {{value0}}",
-          "topThemes": "Top themes",
-          "topThemesDetail": "themes and icons"
         }
       },
       "prCheckCounts": {
@@ -814,7 +774,6 @@
           "allInstalledTitle": "Every catalog plugin is installed",
           "allPlugins": "All plugins",
           "browseAll": "Browse all plugins",
-          "notFromCatalog": "not from a catalog",
           "results": "Results",
           "showInstalled": "Show installed plugins",
           "shownOf": "{{value0}} of {{value1}}"
@@ -1034,9 +993,6 @@
           "selectedProjects_one": "{{count}} project",
           "selectedProjects_other": "{{count}} projects"
         },
-        "SidebarSettingsHelpMenu": {
-          "f8a2c91d4e": "Milestones"
-        },
         "WorkspaceKanbanDrawerHeader": {
           "selectedCount_one": "{{count}} selected",
           "selectedCount_other": "{{count}} selected"
@@ -1137,9 +1093,6 @@
           "placementsChecked_one": "{{count}} placement checked.",
           "placementsChecked_other": "{{count}} placements checked."
         },
-        "SkillsPage": {
-          "deleteSkills": "Delete skills…"
-        },
         "count": {
           "deleteFolder_one": "{{count}} folder",
           "deleteFolder_other": "{{count}} folders",
@@ -1165,9 +1118,6 @@
           "skill_other": "{{count}} skills",
           "source_one": "{{count}} source",
           "source_other": "{{count}} sources"
-        },
-        "filter": {
-          "allAgents": "All agents"
         },
         "install": {
           "agentCount_one": "{{count}} agent",
@@ -2335,23 +2285,6 @@
     }
   },
   "components": {
-    "contextualTours": {
-      "appRail": {
-        "activity": {
-          "body": "Questions, finished runs and bot requests land in one inbox. A blue dot means something’s waiting.",
-          "title": "Know when agents need you"
-        },
-        "hide": {
-          "action": "Done",
-          "body": "Use the tab on the rail’s edge to toggle auto-hide. After the tour, point at the left edge of the window to reveal a hidden rail.",
-          "title": "Need the room? Tuck it away"
-        },
-        "pages": {
-          "body": "Tasks, Automations, Skills and more live on the rail now. Use ••• to choose which ones show.",
-          "title": "Every page, one click away"
-        }
-      }
-    },
     "native-chat": {
       "agentMessage": {
         "foldedCount_one": "{{count}} messages",
@@ -2809,10 +2742,6 @@
         "settingsUnconfirmed": "Codex did not confirm the selected model and effort. This goal change was not sent. Check the chat and try again.",
         "stopUnconfirmed": "Codex could not confirm Stop. Check the chat before continuing.",
         "workloadUnconfirmed": "Codex accepted Stop. Orca could not verify that all background work ended. Check for running commands before continuing."
-      },
-      "harnessSwitch": {
-        "detectionFailed": "Couldn’t detect agents on this host",
-        "queuedMessageSwitchesTo": "Queued message switches to {{agent}}"
       },
       "lookAround": {
         "turnedOff_one": "Look around turned off: the last {{count}} look failed. Turn it back on in Settings.",

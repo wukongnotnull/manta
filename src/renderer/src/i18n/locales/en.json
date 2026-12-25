@@ -6029,7 +6029,66 @@
         },
         "shownCount_one": "{{count}} shown",
         "gitlabSearchIssues": "Search GitLab issues or #123",
-        "gitlabSearchMrs": "Search GitLab merge requests"
+        "gitlabSearchMrs": "Search GitLab merge requests",
+        "inbox": {
+          "start": "Start",
+          "draft": "[Draft]",
+          "updatedToday": "Updated today",
+          "waitingDays": "Waiting {{days}}d",
+          "allDone": "Nothing needs your attention",
+          "needsYou": "Needs you",
+          "reviewSection": "Waiting for your review",
+          "authoringSection": "Your open pull requests",
+          "assignedSection": "Assigned to you",
+          "connectMore": "Connect Jira and more sources",
+          "ciPassing": "CI passing",
+          "ciFailing": "CI failing",
+          "ciPending": "CI pending"
+        },
+        "tab": {
+          "needsYou": "Needs you",
+          "aria": "Task situations"
+        },
+        "situation": {
+          "all": "All",
+          "authored": "Authored by me",
+          "assigned": "Assigned to me",
+          "involves": "Involves me",
+          "review": "Review requests",
+          "label": "Relationship"
+        },
+        "typeSearch": {
+          "placeholder": "Search title or number",
+          "aria": "Search",
+          "clearAll": "Clear all filters"
+        },
+        "repos": {
+          "label": "Repositories"
+        },
+        "state": {
+          "label": "State",
+          "open": "Open",
+          "closed": "Closed"
+        },
+        "facet": {
+          "author": "Author",
+          "label": "Label",
+          "assignee": "Assignee"
+        },
+        "empty": {
+          "noMatchingPrs": "No matching pull requests",
+          "noMatchingIssues": "No matching issues",
+          "adjustFilters": "Try adjusting the search or filters"
+        },
+        "sort": {
+          "newest": "Newest",
+          "oldest": "Oldest",
+          "recentlyUpdated": "Recently updated",
+          "leastRecentlyUpdated": "Least recently updated",
+          "mostCommented": "Most commented",
+          "leastCommented": "Least commented",
+          "by": "Sort by"
+        }
       },
       "Terminal": {
         "73768427cf": "Close",
@@ -8387,7 +8446,6 @@
         "SkillsPage": {
           "cb142070b4": "Refresh",
           "a68dee6a32": "Search skills",
-          "f43ad6edf3": "Skills",
           "ea72d6185b": "Could not scan skills",
           "dc4c3328ee": "Reveal file",
           "9963dff6d3": "No description found.",
@@ -8399,7 +8457,6 @@
           "35b9a724a0": "Available",
           "c13b82793c": "Manage installs",
           "aee7b99cc6": "Install from link",
-          "filterProvider": "Filter by agent",
           "allSources": "All",
           "clearFilters": "Clear filters",
           "closeSkills": "Close skills",
@@ -8409,7 +8466,6 @@
           "emptyCopy": "The scanned skill folders are empty. Install a shared bundle, or refresh after adding a skill.",
           "retry": "Retry",
           "remoteShareNotice": "These skills live on {{host}}. Open Skills on that machine to share them.",
-          "viewSwitch": "Show",
           "searchLinks": "Search links",
           "deleteSkills": "Delete skills…"
         },
@@ -9421,7 +9477,6 @@
           "2991a0106c": "Help",
           "4e8f5710d3": "Couldn't restart Orca.",
           "5161eef55d": "Restarting Orca…",
-          "f8a2c91d4e": "Milestones",
           "b7e4d2a19c": "Onboarding",
           "c4f8e1b72a": "X"
         },
@@ -16324,7 +16379,6 @@
           "resultCount": "{{value0}} plugins match",
           "resultCountOne": "1 plugin matches",
           "updateAll": "Update all…",
-          "notFromCatalog": "not from a catalog",
           "allInstalledTitle": "Every catalog plugin is installed",
           "showInstalled": "Show installed plugins",
           "namedSourceFailedTitle": "Couldn’t load {{value0}}.",
@@ -21175,9 +21229,6 @@
         },
         "AutomationRunHistory": {
           "402651bfb6": "No runs yet.",
-          "86a248187e": "Spend",
-          "149c0b49c7": "Workspace",
-          "8faaa00726": "Run",
           "historyUnavailable": "Run history is unavailable from this host. This does not mean the automation failed or has no runs."
         },
         "AutomationSchedulePicker": {
@@ -21250,14 +21301,10 @@
           "latestSavedOutput": "Latest saved output",
           "fullOutputUnavailable": "Couldn't load the full output.",
           "retryFullOutput": "Retry",
-          "tableName": "Name",
-          "tableProject": "Project",
           "tableHost": "Host",
           "tableStatus": "Status",
-          "tableActions": "Actions",
           "newAutomation": "New Automation",
           "rowActions": "Automation actions",
-          "tableLastRun": "Last run",
           "ownerChanged": "This automation changed hosts. Refresh and try again.",
           "setupSkippedChanged": "Setup didn't run: this run's branch has different orca.yaml setup commands than the ones approved when the automation was saved. Save the automation again to review the current commands.",
           "deleteAutomationDescription": "Delete <name/> and its run history. Workspaces created by previous runs are not deleted.",
@@ -21655,14 +21702,6 @@
           "scheduledAt": "Scheduled {{time}}",
           "startedAt": "Started {{time}}",
           "noFailureReason": "This run did not start, and no reason was recorded."
-        },
-        "runTable": {
-          "result": "Result"
-        },
-        "listGroups": {
-          "attention": "Needs attention",
-          "active": "Active",
-          "paused": "Paused"
         }
       },
       "agent": {
@@ -22112,14 +22151,13 @@
       "pluginCatalog": {
         "PluginCatalogLayout": {
           "title": "Plugins",
-          "filter": "Plugin filter",
           "all": "All",
           "installed": "Installed",
           "searchLabel": "Search plugins",
-          "searchPlaceholder": "Search plugins",
           "updates": "Updates",
           "clearSearch": "Clear search",
-          "notInstalled": "Not installed"
+          "searchPlaceholderDetailed": "Search name, publisher, description or type",
+          "clearFilters": "Clear filters"
         },
         "PluginListRow": {
           "official": "Official"
@@ -22213,7 +22251,8 @@
         },
         "ArtifactCollection": {
           "loadMore": "Load more",
-          "noMatchingArtifacts": "No matching artifacts"
+          "noMatchingArtifacts": "No matching artifacts",
+          "clearSearch": "Clear search"
         },
         "ArtifactDetailHeader": {
           "publicLink": "Anyone with this link can view it",
@@ -22303,6 +22342,12 @@
           "clear": "Clear",
           "selected_one": "{{count}} selected",
           "selected_other": "{{count}} selected"
+        },
+        "ArtifactsPageControls": {
+          "listView": "List view",
+          "gridView": "Grid view",
+          "searchPlaceholder": "Search artifacts…",
+          "searchArtifacts": "Search your artifacts"
         }
       },
       "native": {
@@ -22600,17 +22645,6 @@
         "pluginNameDisambiguation": {
           "nameWithPublisher": "{{value0}} ({{value1}})"
         },
-        "PluginCatalogHighlights": {
-          "justNow": "just now",
-          "added": "Added {{value0}}",
-          "seeAll": "See all",
-          "popular": "Popular",
-          "topThemes": "Top themes",
-          "seeAllLabel": "See all: {{value0}}",
-          "popularDetail": "most installed tools",
-          "topThemesDetail": "themes and icons",
-          "newThisWeek": "New this week"
-        },
         "PluginsPage": {
           "close": "Close plugins"
         },
@@ -22620,7 +22654,24 @@
           "sortNewest": "Newest",
           "sortName": "Name",
           "showMore": "Show more · {{value0}} left",
-          "showEverything": "All plugins"
+          "noSources": "No plugin catalogs are set up yet.",
+          "noCatalogMatches": "No catalog plugins match the current type, source or search."
+        },
+        "PluginCompactCard": {
+          "updated": "Updated {{value0}}"
+        },
+        "PluginFilterRows": {
+          "source": "Source",
+          "type": "Type",
+          "state": "State"
+        },
+        "PluginManager": {
+          "noInstalledMatches": "No installed plugins match the current type, source or search.",
+          "resultTally": "{{value0}} / {{value1}} results",
+          "catalogSection": "Catalog",
+          "available": "Available",
+          "localSource": "This machine",
+          "allTypes": "All types"
         }
       },
       "agent-workspace-trust-decision": {
@@ -25315,11 +25366,6 @@
         "replyingToYouLabel": "Replying to your message",
         "replyingToYouName": "Replying to <name>your message</name>"
       },
-      "harnessSwitch": {
-        "pendingNextTurn": "Switches to {{agent}} for your next message",
-        "queuedMessageSwitchesTo": "Queued message switches to {{agent}}",
-        "detectionFailed": "Couldn’t detect agents on this host"
-      },
       "sharedHeld": {
         "waiting": "Waiting for {{owner}}’s computer",
         "notSent": "Not sent",
@@ -25478,13 +25524,7 @@
         "spawnOnSendTrigger": "New worktree on send"
       },
       "modelPicker": {
-        "favorites": "Starred models",
-        "noFavorites": "Click ☆ beside any model to pin it here.",
-        "reasoning": "Reasoning",
-        "showLess": "Show less",
-        "showMore": "Show more",
-        "starModel": "Star {{model}}",
-        "unstarModel": "Remove {{model}} from starred"
+        "reasoning": "Reasoning"
       },
       "sidePanel": {
         "toggle": "Side panel",
@@ -26856,21 +26896,6 @@
         },
         "agent": {
           "folderBody": "Opens when this workspace is created."
-        }
-      },
-      "appRail": {
-        "activity": {
-          "title": "Know when agents need you",
-          "body": "Questions, finished runs and bot requests land in one inbox. A blue dot means something’s waiting."
-        },
-        "pages": {
-          "title": "Every page, one click away",
-          "body": "Tasks, Automations, Skills and more live on the rail now. Use ••• to choose which ones show."
-        },
-        "hide": {
-          "title": "Need the room? Tuck it away",
-          "body": "Use the tab on the rail’s edge to toggle auto-hide. After the tour, point at the left edge of the window to reveal a hidden rail.",
-          "action": "Done"
         }
       }
     },
@@ -30362,8 +30387,6 @@
     "waitForImageUploads": "Wait for images to finish uploading, then retry Create PR."
   },
   "agentPicker": {
-    "launchPromptPlaceholder": "What should {{agent}} do? / for skills, @ for files",
-    "launchPromptPlaceholderFilesOnly": "What should {{agent}} do? @ for files",
     "refreshModels": "Refresh models",
     "catalogUnsupportedLaunch": "{{agent}} models are unavailable on this host. Your current choices still apply.",
     "catalogLoadFailed": "Could not load {{agent}} models.",
@@ -30399,15 +30422,13 @@
     "fewerModels": "Fewer models",
     "moreModelsWithCount": "More models ({{total}})",
     "select": "Select agent",
-    "promptPlaceholder": "Add a prompt (optional): / for skills, @ for files",
-    "promptPlaceholderFilesOnly": "Add a prompt (optional): @ for files",
+    "launchPromptPlaceholder": "What should {{agent}} do? / for skills, @ for files",
+    "launchPromptPlaceholderFilesOnly": "What should {{agent}} do? @ for files",
     "agentNotInstalled": "{{agent}} isn't installed on this machine.",
     "agentNotInstalledOnHost": "{{agent}} isn't installed on this host.",
     "installAgent": "Install {{agent}}",
     "chatTag": "(Chat)",
     "agents": "Agents",
-    "openAsChat": "Open as chat",
-    "openAsTerminal": "Open as terminal",
     "openIn": "Open in",
     "surfaceChat": "Chat",
     "surfaceTerminal": "Terminal",
