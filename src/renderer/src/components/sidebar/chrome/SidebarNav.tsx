@@ -16,6 +16,8 @@ import { openWorkspaceCreationComposerWithTourHandoff } from '../../contextual-t
 import { SidebarMobileNavButton } from './SidebarMobileNavButton'
 import { SidebarMoreNavButton } from './SidebarMoreNavButton'
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
+import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
+import { formatKeybinding } from '../../../../../shared/keybindings/formatting'
 import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-create-target'
 import { appStoreActions } from '@/store/actions'
 import { SidebarTerminalSessionLauncher } from './SidebarTerminalSessionLauncher'
@@ -68,6 +70,28 @@ const LazySidebarTaskNavButton = lazyWithRetry(
     })),
   { reloadKey: 'sidebar-task-nav-button' }
 )
+
+/** Prototype-style trailing chord hint: `⌘N` on macOS, `Ctrl+N` elsewhere. */
+function shortcutHintText(binding: string): string {
+  const platform = getRendererAppPlatform()
+  return formatKeybinding(binding, platform).join(platform === 'darwin' ? '' : '+')
+}
+
+function NavShortcutHint({ binding, active }: { binding: string; active?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'shrink-0 font-mono text-[11px] text-muted-foreground transition-opacity',
+        active
+          ? 'opacity-100'
+          : 'opacity-0 group-hover/nav-row:opacity-100 group-focus-within/nav-row:opacity-100'
+      )}
+    >
+      {shortcutHintText(binding)}
+    </span>
+  )
+}
 
 const SidebarNav = React.memo(function SidebarNav({
   projectScoped = false
@@ -141,19 +165,25 @@ const SidebarNav = React.memo(function SidebarNav({
       data-contextual-tour-target="sidebar-navigation"
     >
       <div className="relative mb-1">
-        <Button
+        <button
           type="button"
-          variant="sidebar-primary"
-          size="sidebar-nav-action"
           aria-current={newSessionActive ? 'page' : undefined}
           data-contextual-tour-target="workspace-create-control"
           onClick={openWorkspaceCreationComposerWithTourHandoff}
+          className={cn(sidebarNavigation({ active: newSessionActive }), 'group/nav-row pr-9')}
         >
-          <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-primary">
-            <Plus className="size-[15px] text-primary-foreground" strokeWidth={2.25} />
+          <Plus
+            className={cn(
+              'size-4 shrink-0',
+              !newSessionActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
+            )}
+            strokeWidth={newSessionActive ? 2.25 : 1.75}
+          />
+          <span className="flex-1 truncate">
+            {t('sidebar.projectSessions.newSession', 'New session')}
           </span>
-          <span className="truncate">{t('sidebar.projectSessions.newSession', 'New session')}</span>
-        </Button>
+          <NavShortcutHint binding="Mod+N" active={newSessionActive} />
+        </button>
         <SidebarTerminalSessionLauncher />
       </div>
       <Button
@@ -175,7 +205,7 @@ const SidebarNav = React.memo(function SidebarNav({
         }
         className="w-full"
       >
-        <span className={sidebarNavigation({ active: false })}>
+        <span className={cn(sidebarNavigation({ active: false }), 'group/nav-row')}>
           <Search
             className={cn('size-4 shrink-0', SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
             strokeWidth={1.75}
@@ -187,6 +217,7 @@ const SidebarNav = React.memo(function SidebarNav({
                 })
               : t('auto.components.sidebar.SidebarNav.80611a8b10', 'Search')}
           </span>
+          <NavShortcutHint binding="Mod+K" />
         </span>
       </Button>
       {projectScoped ? null : (

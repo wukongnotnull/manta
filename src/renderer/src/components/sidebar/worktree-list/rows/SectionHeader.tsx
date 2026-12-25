@@ -138,7 +138,7 @@ export function renderWorktreeSectionHeaderRow(
   const sectionPaddingLeft = isPinnedHeader
     ? PINNED_SECTION_HEADER_PADDING_LEFT
     : WORKTREE_SECTION_HEADER_PADDING_LEFT
-  const headerTitleTone = isPinnedHeader ? 'font-medium text-muted-foreground' : 'font-semibold'
+  const headerTitleTone = 'font-medium text-muted-foreground'
   const headerVisual = getSidebarHeaderVisual(row.icon, ctx.workspaceStatuses, t)
   const label = translateWorkspaceStatusHeaderLabel(
     headerWorkspaceStatus,
@@ -329,10 +329,10 @@ export function renderWorktreeSectionHeaderRow(
 
               <div className="min-w-0 flex-1">
                 <div className="flex min-w-0 items-center gap-1.5">
-                  <div className={cn('min-w-0 truncate text-[13px] leading-4', headerTitleTone)}>
+                  <div className={cn('min-w-0 truncate text-[11.5px] leading-4', headerTitleTone)}>
                     {label}
                   </div>
-                  {isPinnedHeader ? collapseAffordance : null}
+                  {collapseAffordance}
                   {hostContext ? <ProjectHeaderHostLabel context={hostContext} /> : null}
                   <RepoForkIndicator upstream={row.repo?.upstream} />
                   <FolderPathStatusIndicator status={projectGroupPathStatus} />
@@ -349,8 +349,6 @@ export function renderWorktreeSectionHeaderRow(
 
             {isPinnedHeader ? null : (
               <ProjectHeaderActions>
-                {collapseAffordance}
-
                 {isProjectGroupHeader && !row.repo && projectGroupIdForHeader ? (
                   <ProjectGroupHeaderMenu
                     groupId={projectGroupIdForHeader}

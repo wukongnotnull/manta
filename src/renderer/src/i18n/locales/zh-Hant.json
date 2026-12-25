@@ -22823,7 +22823,7 @@
   },
   "components": {
     "newSession": {
-      "heading": "開始新工作階段",
+      "heading": "接下來做什麼？",
       "emptyHostPrompt": "請先在此主機上新增專案後再開始對話。",
       "host": {
         "thisComputer": "這部電腦",

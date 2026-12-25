@@ -316,10 +316,10 @@ export default function NewSessionView({
                     ) : null}
                   </div>
                   <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-y-auto px-3 py-6 sm:px-6">
-                    <div className="w-full max-w-(--chat-content-max-width)">
-                      <div className="mb-5 text-center">
-                        <h1 className="text-title font-semibold tracking-tight text-chat-foreground-strong">
-                          {t('components.newSession.heading', 'Start a new session')}
+                    <div className="w-full max-w-[680px]">
+                      <div className="mb-7 text-center">
+                        <h1 className="font-prose text-[34px] font-normal tracking-tight text-chat-foreground-strong">
+                          {t('components.newSession.heading', 'What’s up next?')}
                         </h1>
                         {!hostConnected && selectedHostOption ? (
                           <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-chat-foreground-faint">

@@ -21789,7 +21789,7 @@
   },
   "components": {
     "newSession": {
-      "heading": "开始新会话",
+      "heading": "接下来做什么？",
       "emptyHostPrompt": "请先在此主机上添加项目后再开始对话。",
       "host": {
         "thisComputer": "此电脑",

@@ -1,10 +1,8 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { GitBranch, Pencil, SquareTerminal, Trash2, X } from 'lucide-react'
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { MoreHorizontal, Pencil, SquareTerminal, Trash2, X } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'
-import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
-import { AgentStateDot, agentStateLabel } from '@/components/agent/status/AgentStateDot'
 import type { DashboardAgentRow } from '@/components/dashboard/rows/dashboard-agent-row'
 import { useAgentRowConversationNaming } from '@/components/dashboard/rows/use-agent-row-conversation-name'
 import { useClaudeAgentRowView } from '@/components/dashboard/rows/use-claude-agent-row-view'
@@ -18,9 +16,15 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger
 } from '@/components/ui/context-menu'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
+} from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
-import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
-import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
+import { useTranslate } from '@/i18n/use-translate'
 import { useDeleteOrcaChat } from '@/lib/agent-session/chat-deletion/orca-chat-delete'
 import { viewClaudeAgentFromRow } from '@/lib/agent-session/navigation/claude-agent-row-view'
 import {
@@ -28,35 +32,24 @@ import {
   workspaceTabs
 } from '@/lib/agent-session/tab-identity/structured-chat-tab-index'
 import { cn } from '@/lib/class-names'
-import { resolveRowProgramStatus } from '@/lib/program-status/agent-row-presentation'
-import { useNow } from '@/lib/window-activity/use-now'
 import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
 import { structuredAgentSessionOwnerForTab } from '@/runtime/native-chat/session-ownership/structured-agent-session-owner'
-import { agentRowDisplayDotState } from '../../../../../../shared/agent-row-dot-state'
 import { getAgentRowPrimaryText } from '../../../../../../shared/agent-status/presentation/agent-row-primary-text'
-import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
-import { parseWorkspaceKey } from '../../../../../../shared/workspace/identity/workspace-scope'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { useFocusedAgentPaneKey } from '../../workspace-card/activity/focused-agent-row-highlight'
 import { activateWorktreeAgentPane } from '../../workspace-card/activity/use-worktree-agent-activation'
-import { getCompactAgentTimestamp } from '../../workspace-card/activity/worktree-card-compact-agent-row'
 import { useProjectSessionRows } from './use-project-session-rows'
 
 const ProjectSessionRow = React.memo(function ProjectSessionRow({
   row,
-  now,
-  worktreeLabel,
   revealHighlight,
   onDeleteChat
 }: {
   row: DashboardAgentRow
-  now: number
-  worktreeLabel?: string
   revealHighlight: boolean
   onDeleteChat: ReturnType<typeof useDeleteOrcaChat>
 }) {
   const t = useTranslate()
-  const intlLocale = useIntlLocale()
   const worktreeId = row.tab.worktreeId
   const focusedPaneKey = useFocusedAgentPaneKey(worktreeId)
   const view = useClaudeAgentRowView(row)
@@ -67,13 +60,14 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
     const tab = workspaceTabById(tabs, row.tab.id)
     return tab?.contentType === 'agent-session' ? tab : undefined
   })
-  const { presentation, dotStateOverride } = resolveRowProgramStatus(row)
-  const dotState = dotStateOverride ?? agentRowDisplayDotState(row)
   const { name: conversationName, forked } = useAgentRowConversationNaming(row)
-  const primaryTitle =
-    conversationName ?? getAgentRowPrimaryText(row.entry) ?? agentStateLabel(dotState, t)
-  const stamp = getCompactAgentTimestamp(row)
-  const shortTime = stamp === null ? null : formatUiShortTimeAgo(stamp, intlLocale, now)
+  const promptText = getAgentRowPrimaryText(row.entry)
+  const primaryTitle = conversationName ?? promptText
+  // Prototype-style rows carry a muted snippet beneath the title: the prompt behind a generated name.
+  const summary =
+    conversationName && promptText && promptText !== conversationName
+      ? promptText.replace(/\s+/g, ' ').trim()
+      : null
 
   const [editing, setEditing] = useState(false)
   const [draftTitle, setDraftTitle] = useState(primaryTitle)
@@ -179,7 +173,6 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
         className="flex h-8 items-center gap-1.5 rounded-lg bg-worktree-sidebar-accent px-2.5"
         onClick={(event) => event.stopPropagation()}
       >
-        <AgentTypeIcon agentType={row.agentType} size={14} />
         <Input
           ref={inputRef}
           density="compact"
@@ -218,76 +211,71 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
           onKeyDown={handleKeyDown}
           onPointerDown={(event) => event.stopPropagation()}
           className={cn(
-            'group/session-row flex h-8 min-w-0 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[13px] transition-colors duration-150 ease-swift select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring motion-reduce:transition-none',
+            'group/session-row flex min-w-0 cursor-pointer items-start gap-1 rounded-lg px-2.5 py-2 text-[13px] transition-colors duration-150 ease-swift select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring motion-reduce:transition-none',
             highlighted
               ? 'bg-worktree-sidebar-selected text-worktree-sidebar-foreground'
               : 'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-accent hover:text-worktree-sidebar-accent-foreground',
             revealHighlight && highlighted && 'scroll-to-current-workspace-reveal-highlight'
           )}
         >
-          <AgentStateDot
-            state={dotState}
-            size="sm"
-            tooltipSide="right"
-            progress={presentation.progress}
-            unread={isUnvisited}
-          />
-          <span className="inline-flex shrink-0" title={formatAgentTypeLabel(row.agentType)}>
-            <AgentTypeIcon agentType={row.agentType} size={14} />
-          </span>
-          <span
-            className={cn(
-              'min-w-0 flex-1 truncate',
-              isUnvisited ? 'font-semibold text-foreground' : 'font-normal',
-              highlighted && 'font-medium text-foreground'
-            )}
-          >
-            {forked && conversationName ? <ForkMarkedName name={primaryTitle} /> : primaryTitle}
-          </span>
-          {worktreeLabel ? (
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span
-              className="inline-flex max-w-22 shrink-0 items-center gap-0.5 truncate rounded-sm bg-worktree-sidebar-foreground/8 px-1.5 py-0.5 font-mono text-3xs text-muted-foreground"
-              title={worktreeLabel}
+              className={cn(
+                'min-w-0 truncate',
+                isUnvisited ? 'font-semibold text-foreground' : 'font-normal',
+                highlighted && 'font-medium text-foreground'
+              )}
             >
-              <GitBranch className="size-2.5 shrink-0" aria-hidden />
-              <span className="truncate">{worktreeLabel}</span>
+              {forked && conversationName ? <ForkMarkedName name={primaryTitle} /> : primaryTitle}
             </span>
-          ) : null}
-          {shortTime ? (
-            <span className="min-w-6 shrink-0 text-right text-3xs text-muted-foreground tabular-nums can-hover:group-hover/session-row:hidden can-hover:group-focus-within/session-row:hidden">
-              {shortTime}
-            </span>
-          ) : null}
-          <div className="flex shrink-0 items-center gap-0.5 can-hover:hidden can-hover:group-hover/session-row:flex can-hover:group-focus-within/session-row:flex">
-            <Button
-              type="button"
-              variant="ghost-muted"
-              size="icon-xs"
-              className="size-5"
-              title={t('sidebar.projectSessions.renameSession', 'Rename session')}
-              aria-label={t('sidebar.projectSessions.renameSession', 'Rename session')}
-              onClick={(event) => {
-                event.stopPropagation()
-                setEditing(true)
-              }}
-            >
-              <Pencil className="size-3" />
-            </Button>
-            <Button
-              type="button"
-              variant="ghost-muted"
-              size="icon-xs"
-              className="size-5"
-              title={t('sidebar.projectSessions.closeSession', 'Close session')}
-              aria-label={t('sidebar.projectSessions.closeSession', 'Close session')}
-              onClick={(event) => {
-                event.stopPropagation()
-                handleCloseSession()
-              }}
-            >
-              <X className="size-3" />
-            </Button>
+            {summary ? (
+              <span className="min-w-0 truncate text-xs text-muted-foreground">{summary}</span>
+            ) : null}
           </div>
+          {isUnvisited ? (
+            <span
+              className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary can-hover:group-hover/session-row:hidden can-hover:group-focus-within/session-row:hidden"
+              role="img"
+              aria-label={t('sidebar.projectSessions.unread', 'Unread')}
+            />
+          ) : null}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost-muted"
+                size="icon-xs"
+                className="mt-0.5 hidden size-6 shrink-0 can-hover:group-hover/session-row:flex can-hover:group-focus-within/session-row:flex data-[state=open]:flex"
+                title={t('sidebar.projectSessions.moreOptions', 'More options')}
+                aria-label={t('sidebar.projectSessions.moreOptions', 'More options')}
+                onClick={(event) => event.stopPropagation()}
+                onPointerDown={(event) => event.stopPropagation()}
+              >
+                <MoreHorizontal className="size-3.5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-48" align="end" side="bottom">
+              <DropdownMenuItem onSelect={() => setEditing(true)}>
+                <Pencil className="size-3.5" />
+                {t('sidebar.projectSessions.renameSession', 'Rename session')}
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={handleOpenTerminalInWorktree}>
+                <SquareTerminal className="size-3.5" />
+                {t('sidebar.projectSessions.openTerminalInDir', 'Open terminal in directory')}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={handleCloseSession}>
+                <X className="size-3.5" />
+                {t('sidebar.projectSessions.closeSession', 'Close session')}
+              </DropdownMenuItem>
+              {structuredTab ? (
+                <DropdownMenuItem variant="destructive" onSelect={() => void handleDeleteSession()}>
+                  <Trash2 className="size-3.5" />
+                  {t('sidebar.projectSessions.deleteSession', 'Delete session')}
+                </DropdownMenuItem>
+              ) : null}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </ContextMenuTrigger>
       <ContextMenuContent className="w-48">
@@ -324,7 +312,6 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
 }) {
   const t = useTranslate()
   const rows = useProjectSessionRows(worktrees)
-  const now = useNow(30_000)
   const deleteOrcaChat = useDeleteOrcaChat()
   const listRef = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -344,15 +331,6 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
       element.classList.remove('scroll-to-current-workspace-reveal-highlight')
     }
   }, [revealHighlight, rows])
-  const labelByWorktreeId = useMemo(() => {
-    const labels = new Map<string, string>()
-    for (const worktree of worktrees) {
-      if (!worktree.isMainWorktree && parseWorkspaceKey(worktree.id)?.type !== 'folder') {
-        labels.set(worktree.id, worktree.displayName)
-      }
-    }
-    return labels
-  }, [worktrees])
   if (rows.length === 0) {
     return (
       <div
@@ -371,8 +349,6 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
         <ProjectSessionRow
           key={row.paneKey}
           row={row}
-          now={now}
-          worktreeLabel={labelByWorktreeId.get(row.tab.worktreeId)}
           revealHighlight={revealHighlight}
           onDeleteChat={deleteOrcaChat}
         />

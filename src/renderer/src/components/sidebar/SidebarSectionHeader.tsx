@@ -110,7 +110,7 @@ export function SidebarSectionHeader({
         ) : null}
         <span
           className={cn(
-            'min-w-0 truncate select-none pl-2 text-xs font-semibold text-muted-foreground/80',
+            'min-w-0 truncate select-none pl-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground/80',
             !projectHeader && 'pr-0.5',
             fold && 'pointer-events-none'
           )}

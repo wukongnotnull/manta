@@ -22941,7 +22941,7 @@
   },
   "components": {
     "newSession": {
-      "heading": "Start a new session",
+      "heading": "What’s up next?",
       "emptyHostPrompt": "Add a project on this host to start chatting.",
       "host": {
         "thisComputer": "This computer",
