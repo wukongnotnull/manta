@@ -105,7 +105,7 @@ export default function App() {
   const [sections, setSections] = useState<NamedGroup[]>([]);
   const [groups, setGroups] = useState<NamedGroup[]>([]);
   const [renameRequest, setRenameRequest] = useState<{ id: string; nonce: number } | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<ChatSession | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<{ ids: string[]; title: string } | null>(null);
   const [createProjectOpen, setCreateProjectOpen] = useState(false);
 
   // Layout & panels
@@ -963,12 +963,18 @@ export default function App() {
     if (activeSession) retryMessageInSession(activeSession.id, assistantMsgId);
   };
 
-  const handleDeleteSession = (id: string) => {
-    setSessions((prev) => prev.filter((s) => s.id !== id));
-    if (activeSession?.id === id) {
+  const handleDeleteSessions = (ids: string[]) => {
+    setSessions((prev) => prev.filter((s) => !ids.includes(s.id)));
+    if (activeSession && ids.includes(activeSession.id)) {
       navigate({ mode, view: "new" });
     }
-    showToast("Conversation deleted");
+    showToast(ids.length === 1 ? "Conversation deleted" : `${ids.length} conversations deleted`);
+  };
+
+  const archiveSessions = (ids: string[]) => {
+    setSessions((prev) => prev.map((s) => (ids.includes(s.id) ? { ...s, archived: true } : s)));
+    if (activeSession && ids.includes(activeSession.id)) navigate({ mode, view: "new" });
+    showToast(ids.length === 1 ? "Session archived" : `${ids.length} sessions archived`);
   };
 
   const visibleProjects = useMemo(() => projects.filter((p) => !p.archived), [projects]);
@@ -1009,7 +1015,10 @@ export default function App() {
       );
     },
     requestRename: (id) => setRenameRequest({ id, nonce: Date.now() }),
-    requestDelete: (id) => setDeleteTarget(sessions.find((s) => s.id === id) ?? null),
+    requestDelete: (id) => {
+      const target = sessions.find((s) => s.id === id);
+      setDeleteTarget(target ? { ids: [id], title: target.title } : null);
+    },
     moveToNewSection: (id) => {
       const section = { id: `section-${Date.now()}`, name: `Section ${sections.length + 1}` };
       setSections((prev) => [...prev, section]);
@@ -1194,6 +1203,23 @@ export default function App() {
         }
         onSetAllFoldersCollapsed={(collapsed) =>
           setCodeFolders((prev) => prev.map((f) => ({ ...f, collapsed })))
+        }
+        onMoveFolder={(folderId, direction) =>
+          setCodeFolders((prev) => {
+            const index = prev.findIndex((f) => f.id === folderId);
+            const nextIndex = index + direction;
+            if (index < 0 || nextIndex < 0 || nextIndex >= prev.length) return prev;
+            const next = [...prev];
+            [next[index], next[nextIndex]] = [next[nextIndex], next[index]];
+            return next;
+          })
+        }
+        onArchiveSessions={archiveSessions}
+        onRequestDeleteSessions={(ids, groupName) =>
+          setDeleteTarget({
+            ids,
+            title: ids.length === 1 ? (sessions.find((s) => s.id === ids[0])?.title ?? groupName) : `${ids.length} conversations in ${groupName}`,
+          })
         }
         sections={sections}
         groups={groups}
@@ -1832,7 +1858,7 @@ export default function App() {
             type="button"
             className="cds-btn cds-btn--danger"
             onClick={() => {
-              if (deleteTarget) handleDeleteSession(deleteTarget.id);
+              if (deleteTarget) handleDeleteSessions(deleteTarget.ids);
               setDeleteTarget(null);
             }}
           >

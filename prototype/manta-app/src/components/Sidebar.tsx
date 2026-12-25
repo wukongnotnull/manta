@@ -43,6 +43,9 @@ interface SidebarProps {
   onShowToast: (message: string) => void;
   onToggleFolderCollapse: (folderId: string) => void;
   onSetAllFoldersCollapsed: (collapsed: boolean) => void;
+  onMoveFolder: (folderId: string, direction: -1 | 1) => void;
+  onArchiveSessions: (ids: string[]) => void;
+  onRequestDeleteSessions: (ids: string[], groupName: string) => void;
   sections: NamedGroup[];
   groups: NamedGroup[];
   sessionMenu: (session: ChatSession) => MenuNode[];
@@ -106,10 +109,12 @@ function groupSessions(list: ChatSession[], labelOf: (s: ChatSession) => string)
 }
 
 interface FloatingMenuState {
-  kind: "session" | "project";
+  kind: "session" | "project" | "group";
   id: string;
   anchor: { left: number; top: number; right: number; bottom: number };
   placement: MenuPlacement;
+  groupLabel?: string;
+  groupItems?: MenuNode[];
 }
 
 export function Sidebar({
@@ -137,6 +142,9 @@ export function Sidebar({
   onShowToast,
   onToggleFolderCollapse,
   onSetAllFoldersCollapsed,
+  onMoveFolder,
+  onArchiveSessions,
+  onRequestDeleteSessions,
   sections,
   sessionMenu,
   projectMenu,
@@ -203,6 +211,69 @@ export function Sidebar({
 
   const openMenuFromRow = (kind: "session" | "project", id: string, targetEl: HTMLElement) =>
     setMenuState({ kind, id, anchor: targetEl.getBoundingClientRect(), placement: "bottom-end" });
+
+  const openGroupMenu = (
+    e: React.MouseEvent,
+    target: {
+      label: string;
+      list: ChatSession[];
+      folderId?: string;
+      folderIndex?: number;
+    }
+  ) => {
+    e.preventDefault();
+    const count = target.list.length;
+    const movable = target.folderId !== undefined && target.folderIndex !== undefined;
+    const items: MenuNode[] = [
+      {
+        id: "new-session",
+        label: "New session",
+        onSelect: () =>
+          onNavigate(
+            target.folderId
+              ? { mode: "code", view: "new", folderId: target.folderId }
+              : { mode: "code", view: "new" }
+          ),
+      },
+      { type: "separator" },
+      {
+        id: "move-up",
+        label: "Move up",
+        disabled: !movable || target.folderIndex === 0,
+        onSelect: () => target.folderId && onMoveFolder(target.folderId, -1),
+      },
+      {
+        id: "move-down",
+        label: "Move down",
+        disabled: !movable || target.folderIndex === codeFolders.length - 1,
+        onSelect: () => target.folderId && onMoveFolder(target.folderId, 1),
+      },
+      { type: "separator" },
+      { id: "select-all", label: "Select all", disabled: true },
+      { type: "separator" },
+      {
+        id: "archive-all",
+        label: `Archive all (${count})`,
+        disabled: count === 0,
+        onSelect: () => onArchiveSessions(target.list.map((s) => s.id)),
+      },
+      {
+        id: "delete-all",
+        label: `Delete all sessions (${count})`,
+        danger: true,
+        disabled: count === 0,
+        onSelect: () => onRequestDeleteSessions(target.list.map((s) => s.id), target.label),
+      },
+    ];
+    setMenuState({
+      kind: "group",
+      id: target.label,
+      anchor: { left: e.clientX, top: e.clientY, right: e.clientX, bottom: e.clientY },
+      placement: "point",
+      groupLabel: target.label,
+      groupItems: items,
+    });
+  };
 
   const handleResizePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (collapsed) return;
@@ -600,7 +671,16 @@ export function Sidebar({
                 <div className="flex flex-col gap-2.5">
                   {sections.map((section) => (
                     <div key={section.id} className="flex flex-col gap-0.5">
-                      <div className="cds-session-row" style={{ height: 28 }}>
+                      <div
+                        className="cds-session-row"
+                        style={{ height: 28 }}
+                        onContextMenu={(e) =>
+                          openGroupMenu(e, {
+                            label: section.name,
+                            list: codeSessions.filter((x) => x.sectionId === section.id),
+                          })
+                        }
+                      >
                         <span className="truncate flex-1 text-[11.5px] font-medium text-ink-muted">
                           {section.name}
                         </span>
@@ -612,13 +692,19 @@ export function Sidebar({
                   ))}
 
                   {codeView.groupBy === "Folder"
-                    ? codeFolders.map((folder) => {
+                    ? codeFolders.map((folder, folderIndex) => {
                         const list = codeSessionsByFolder.get(folder.id) ?? [];
                         const isCollapsed = Boolean(folder.collapsed);
                         if (!list.length && !codeView.emptyGroups) return null;
                         return (
                           <div key={folder.id} className="flex flex-col gap-0.5">
-                            <div className="cds-session-row" style={{ height: 28 }}>
+                            <div
+                              className="cds-session-row"
+                              style={{ height: 28 }}
+                              onContextMenu={(e) =>
+                                openGroupMenu(e, { label: folder.name, list, folderId: folder.id, folderIndex })
+                              }
+                            >
                               <button
                                 type="button"
                                 className="flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer flex-1 min-w-0 text-left text-[11.5px] font-medium text-ink-muted"
@@ -666,7 +752,13 @@ export function Sidebar({
                                 : ""
                       ).map((group) => (
                         <div key={group.label} className="flex flex-col gap-0.5">
-                          <div className="cds-session-row" style={{ height: 28 }}>
+                          <div
+                            className="cds-session-row"
+                            style={{ height: 28 }}
+                            onContextMenu={(e) =>
+                              openGroupMenu(e, { label: group.label || "Sessions", list: group.items })
+                            }
+                          >
                             <span className="truncate flex-1 text-[11.5px] font-medium text-ink-muted">
                               {group.label || "Sessions"}
                             </span>
@@ -813,11 +905,17 @@ export function Sidebar({
         </div>
       </Dialog>
 
-      {/* Floating menu for a session or pinned project */}
-      {menuState && (activeMenuSession || activeMenuProject) && (
+      {/* Floating menu for a session, pinned project, or session group */}
+      {menuState && (activeMenuSession || activeMenuProject || menuState.kind === "group") && (
         <NestedMenu
-          label={`More options for ${activeMenuSession?.title ?? activeMenuProject?.name}`}
-          items={activeMenuSession ? sessionMenu(activeMenuSession) : projectMenu(activeMenuProject!)}
+          label={`More options for ${menuState.kind === "group" ? menuState.groupLabel : activeMenuSession?.title ?? activeMenuProject?.name}`}
+          items={
+            menuState.kind === "group"
+              ? (menuState.groupItems ?? [])
+              : activeMenuSession
+                ? sessionMenu(activeMenuSession)
+                : projectMenu(activeMenuProject!)
+          }
           anchor={menuState.anchor}
           placement={menuState.placement}
           onClose={() => setMenuState(null)}
