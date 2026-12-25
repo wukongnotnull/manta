@@ -79,6 +79,11 @@ const CODE_VIEW_DEFAULTS = {
   listsInFull: false,
 };
 
+const BOT_VIEW_DEFAULTS = {
+  sortBy: "Last updated",
+  lastActivity: "All",
+};
+
 /** Submenu of mutually exclusive options that shows the current value on its parent row. */
 function choice(
   label: string,
@@ -155,6 +160,7 @@ export function Sidebar({
   onRenameSession,
 }: SidebarProps) {
   const [codeView, setCodeView] = useState(CODE_VIEW_DEFAULTS);
+  const [botView, setBotView] = useState(BOT_VIEW_DEFAULTS);
   const [codeNav, setCodeNav] = useState<Record<CodeNavId, boolean>>({ tasks: true, artifacts: true, skills: true, plugins: true, automations: true, mobile: true });
   const [editSidebarOpen, setEditSidebarOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -209,8 +215,11 @@ export function Sidebar({
       if (!map.has(s.botId)) map.set(s.botId, []);
       map.get(s.botId)!.push(s);
     }
+    if (botView.sortBy === "Name") {
+      for (const list of map.values()) list.sort((a, b) => a.title.localeCompare(b.title));
+    }
     return map;
-  }, [sessions, bots]);
+  }, [sessions, bots, botView.sortBy]);
 
   useEffect(() => {
     if (renamingId) {
@@ -403,10 +412,59 @@ export function Sidebar({
     ];
   };
 
-  const groupAndSortButton = (suffix = "") => (
+  const botViewMenu = (): MenuNode[] => {
+    const set = (key: "sortBy" | "lastActivity") => (value: string) =>
+      setBotView((prev) => ({ ...prev, [key]: value }));
+    const allCollapsed = bots.every((bot) => botCollapsed[bot.id] ?? true);
+    const allExpanded = bots.every((bot) => !(botCollapsed[bot.id] ?? true));
+    const isDefault =
+      JSON.stringify(botView) === JSON.stringify(BOT_VIEW_DEFAULTS) &&
+      bots.every((bot) => (botCollapsed[bot.id] ?? true) === true);
+    const setAllCollapsed = (collapsed: boolean) =>
+      setBotCollapsed(Object.fromEntries(bots.map((bot) => [bot.id, collapsed])));
+    return [
+      choice("Sort by", ["Last updated", "Name"], botView.sortBy, set("sortBy")),
+      choice("Last activity", ACTIVITY_WINDOWS, botView.lastActivity, set("lastActivity")),
+      { type: "separator" },
+      {
+        id: "bots-collapse-all",
+        label: "Collapse all",
+        disabled: allCollapsed,
+        onSelect: () => setAllCollapsed(true),
+      },
+      {
+        id: "bots-expand-all",
+        label: "Expand all",
+        disabled: allExpanded,
+        onSelect: () => setAllCollapsed(false),
+      },
+      { type: "separator" },
+      {
+        id: "bots-reset",
+        label: "Reset to defaults",
+        disabled: isDefault,
+        onSelect: () => {
+          setBotView(BOT_VIEW_DEFAULTS);
+          setBotCollapsed({});
+        },
+      },
+      {
+        id: "bots-view-all",
+        label: "View all",
+        onSelect: () => onNavigate({ mode: "code", view: "sessions", tab: "active" }),
+      },
+      {
+        id: "bots-view-archived",
+        label: "View archived",
+        onSelect: () => onNavigate({ mode: "code", view: "sessions", tab: "archived" }),
+      },
+    ];
+  };
+
+  const funnelButton = (items: () => MenuNode[], suffix = "") => (
     <MenuTrigger
       label="Group and sort"
-      items={codeViewMenu}
+      items={items}
       placement="right-start"
       anchorClosest=".cds-session-row"
       edgeClosest="aside"
@@ -428,6 +486,9 @@ export function Sidebar({
       )}
     />
   );
+
+  const groupAndSortButton = (suffix = "") => funnelButton(codeViewMenu, suffix);
+  const botGroupAndSortButton = () => funnelButton(botViewMenu, " for bots");
 
   const [usageOpen, setUsageOpen] = useState(false);
   const notInPrototype = (what: string) => () => onShowToast(`${what} is not part of this prototype`);
@@ -682,6 +743,7 @@ export function Sidebar({
                       <h2 className="truncate flex-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-ink-muted opacity-80 m-0">
                         {ui("机器人")}
                       </h2>
+                      {botGroupAndSortButton()}
                     </div>
                     <div className="flex flex-col gap-2.5">
                       {bots.map((bot) => {
