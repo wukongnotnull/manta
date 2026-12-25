@@ -567,7 +567,7 @@ export function Sidebar({
                 </nav>
 
                 {/* Code sessions, grouped as chosen in Group and sort */}
-                <div className="cds-session-row mt-2" style={{ height: 28 }}>
+                <div className="cds-session-row shrink-0 mt-3 mb-2" style={{ height: 28 }}>
                   <h2 className="truncate flex-1 text-[11.5px] font-medium text-ink-muted m-0">
                     {ui("项目")}
                   </h2>
