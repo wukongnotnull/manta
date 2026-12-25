@@ -160,7 +160,15 @@ export function RecentsView({
             {query ? "No matching sessions" : tab === "archived" ? "No archived sessions" : "No sessions yet"}
           </p>
         ) : (
-          <table className="w-full border-collapse" aria-label={mode === "code" ? "Sessions" : "Recents"}>
+          <table className="w-full table-fixed border-collapse" aria-label={mode === "code" ? "Sessions" : "Recents"}>
+            <colgroup>
+              {selecting && <col className="w-7" />}
+              <col />
+              <col className="w-5" />
+              {metaOf && <col className="w-32" />}
+              <col className="w-24" />
+              <col className="w-10" />
+            </colgroup>
             <tbody>
               {rows.map((s) => (
                 <tr
@@ -190,11 +198,11 @@ export function RecentsView({
                   </td>
                   <td className="w-px py-3 pl-3">{s.unread && <span className="cds-unread-dot" data-unread="true" role="img" aria-label="Unread" />}</td>
                   {metaOf && (
-                    <td className="w-px py-3 pl-3 text-[12.5px] text-ink-secondary text-right whitespace-nowrap">
+                    <td className="w-px py-3 pl-3 text-[12.5px] text-ink-secondary text-right truncate">
                       {metaOf(s)}
                     </td>
                   )}
-                  <td className="w-px py-3 pl-3 text-[13px] text-ink-secondary text-right tabular-nums whitespace-nowrap">
+                  <td className="w-px py-3 pl-3 text-[13px] text-ink-secondary text-right tabular-nums truncate">
                     {s.updatedAt.split(",")[0]}
                   </td>
                   <td className="w-8 py-3 pl-2 text-right" onClick={(e) => e.stopPropagation()}>
