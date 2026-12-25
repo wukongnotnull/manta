@@ -580,7 +580,6 @@ export function Sidebar({
                         <span className="truncate flex-1 text-[11.5px] font-medium text-ink-muted">
                           {section.name}
                         </span>
-                        {groupAndSortButton(`, ${section.name}`)}
                       </div>
                       {orderNested(codeSessions.filter((x) => x.sectionId === section.id)).map(
                         renderCodeSession
@@ -610,7 +609,6 @@ export function Sidebar({
                                 />
                               </button>
                               {isCollapsed && list.some((x) => x.unread) && <span className="cds-unread-dot" data-unread="true" role="img" aria-label="Unread" />}
-                              {groupAndSortButton()}
                               <button
                                 type="button"
                                 className="cds-session-more"
@@ -648,7 +646,6 @@ export function Sidebar({
                             <span className="truncate flex-1 text-[11.5px] font-medium text-ink-muted">
                               {group.label || "Sessions"}
                             </span>
-                            {groupAndSortButton()}
                           </div>
                           {orderNested(group.items).map(renderCodeSession)}
                         </div>
