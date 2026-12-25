@@ -11,7 +11,8 @@ import { buildSanitizedTabsByWorktree } from './workspace-session-sanitized-tabs
 import type { WorkspaceSessionSnapshot } from './workspace-session'
 import {
   buildPersistedBrowserPagesByWorkspace,
-  buildPersistedBrowserTabsByWorktree
+  buildPersistedBrowserTabsByWorktree,
+  withoutEmbeddedBrowserPages
 } from './workspace-session-browser-tabs'
 import { withoutStagedBrowserTabs } from './workspace-session-staged-browser-tabs'
 import { savedWorkspaceKey } from './workspace-session-view-routing'
@@ -177,7 +178,7 @@ export function buildWorkspaceSessionPatch(
     changed.has('browserAnnotationsByPageId')
   ) {
     patch.browserPagesByWorkspace = buildPersistedBrowserPagesByWorkspace(
-      snapshot.browserPagesByWorkspace,
+      withoutEmbeddedBrowserPages(snapshot.browserPagesByWorkspace, snapshot.browserTabsByWorktree),
       snapshot.remoteBrowserPageHandlesByPageId,
       snapshot.browserAnnotationsByPageId
     )

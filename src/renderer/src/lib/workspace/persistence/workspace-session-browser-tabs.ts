@@ -1,4 +1,5 @@
 import { redactBrowserMetadata } from '../../../../../shared/browser/browser-metadata-redaction'
+import { isEmbeddedBrowserWorkspace } from '../../../../../shared/browser/workspaces/browser-workspace-embedded'
 import type {
   BrowserPage,
   BrowserWorkspace
@@ -6,6 +7,26 @@ import type {
 import type { BrowserPageAnnotation } from '../../../../../shared/browser/element-grab/browser-grab-types'
 import type { WorkspaceSessionState } from '../../../../../shared/workspace-session/workspace-session-state-types'
 import type { RemoteBrowserPageHandle } from '../../../store/slices/browser/browser-slice-contract'
+
+export function withoutEmbeddedBrowserPages(
+  browserPagesByWorkspace: Record<string, BrowserPage[]>,
+  browserTabsByWorktree: Record<string, BrowserWorkspace[]>
+): Record<string, BrowserPage[]> {
+  const embeddedWorkspaceIds = new Set(
+    Object.values(browserTabsByWorktree)
+      .flat()
+      .filter(isEmbeddedBrowserWorkspace)
+      .map((tab) => tab.id)
+  )
+  if (embeddedWorkspaceIds.size === 0) {
+    return browserPagesByWorkspace
+  }
+  return Object.fromEntries(
+    Object.entries(browserPagesByWorkspace).filter(
+      ([workspaceId]) => !embeddedWorkspaceIds.has(workspaceId)
+    )
+  )
+}
 
 export function buildBrowserSessionData(
   browserTabsByWorktree: Record<string, BrowserWorkspace[]>,
@@ -21,7 +42,7 @@ export function buildBrowserSessionData(
     // Why: guest webContents are recreated on restore, so persist only lightweight chrome state (loading reset to false).
     browserTabsByWorktree: buildPersistedBrowserTabsByWorktree(browserTabsByWorktree),
     browserPagesByWorkspace: buildPersistedBrowserPagesByWorkspace(
-      browserPagesByWorkspace,
+      withoutEmbeddedBrowserPages(browserPagesByWorkspace, browserTabsByWorktree),
       remoteBrowserPageHandlesByPageId,
       browserAnnotationsByPageId
     ),
@@ -35,7 +56,9 @@ export function buildPersistedBrowserTabsByWorktree(
   return Object.fromEntries(
     Object.entries(browserTabsByWorktree).map(([worktreeId, tabs]) => [
       worktreeId,
-      tabs.map((tab) => ({ ...redactBrowserMetadata(tab), loading: false }))
+      tabs.flatMap((tab) =>
+        isEmbeddedBrowserWorkspace(tab) ? [] : [{ ...redactBrowserMetadata(tab), loading: false }]
+      )
     ])
   )
 }

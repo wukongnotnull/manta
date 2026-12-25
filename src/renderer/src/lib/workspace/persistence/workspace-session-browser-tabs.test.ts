@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { getDefaultWorkspaceSession } from '../../../../../shared/orca-profiles/constants'
-import { buildPersistedBrowserPagesByWorkspace } from './workspace-session-browser-tabs'
+import {
+  buildBrowserSessionData,
+  buildPersistedBrowserPagesByWorkspace
+} from './workspace-session-browser-tabs'
 import { fetchWorkspaceSessionWithRuntimeHostOwners } from './workspace-session-host-hydration'
-import type { BrowserPage } from '../../../../../shared/browser/workspaces/browser-workspace-types'
+import type {
+  BrowserPage,
+  BrowserWorkspace
+} from '../../../../../shared/browser/workspaces/browser-workspace-types'
 
 const savedPage: BrowserPage = {
   id: 'p1',
@@ -21,6 +27,53 @@ const savedPage: BrowserPage = {
   remoteBrowserPageClientHosted: true,
   remoteBrowserPagePlacedHere: true
 }
+
+describe('buildBrowserSessionData embedded browsers', () => {
+  it('omits embedded backing records and their pages from workspace saves', () => {
+    const normalPage: BrowserPage = {
+      ...savedPage,
+      id: 'normal-page',
+      workspaceId: 'normal-browser'
+    }
+    const embeddedPage: BrowserPage = {
+      ...savedPage,
+      id: 'embedded-page',
+      workspaceId: 'embedded-browser'
+    }
+    const workspace = (id: string, embeddedIn?: 'native-chat-side-panel'): BrowserWorkspace => ({
+      id,
+      worktreeId: 'wt',
+      url: 'https://example.com/',
+      title: '',
+      loading: false,
+      faviconUrl: null,
+      canGoBack: false,
+      canGoForward: false,
+      loadError: null,
+      createdAt: 0,
+      activePageId: id.replace('browser', 'page'),
+      pageIds: [id.replace('browser', 'page')],
+      ...(embeddedIn ? { embeddedIn } : {})
+    })
+
+    const serialized = buildBrowserSessionData(
+      {
+        wt: [workspace('normal-browser'), workspace('embedded-browser', 'native-chat-side-panel')]
+      },
+      {
+        'normal-browser': [normalPage],
+        'embedded-browser': [embeddedPage]
+      },
+      {},
+      {},
+      {}
+    )
+
+    expect(serialized.browserTabsByWorktree?.wt?.map((tab) => tab.id)).toEqual(['normal-browser'])
+    expect(serialized.browserPagesByWorkspace?.['normal-browser']).toHaveLength(1)
+    expect(serialized.browserPagesByWorkspace?.['embedded-browser']).toBeUndefined()
+  })
+})
 
 describe('buildPersistedBrowserPagesByWorkspace', () => {
   it('saves placed-here only while the live handle still carries it', () => {

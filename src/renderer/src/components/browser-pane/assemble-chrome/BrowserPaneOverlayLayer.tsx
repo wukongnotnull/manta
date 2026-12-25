@@ -9,6 +9,7 @@ import { useAppStore } from '../../../store/index'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { resolveBrowserWorkspaceOwner } from '@/lib/browser/workspace/browser-workspace-source-resolution'
 import type { BrowserWorkspace } from '../../../../../shared/browser/workspaces/browser-workspace-types'
+import { isEmbeddedBrowserWorkspace } from '../../../../../shared/browser/workspaces/browser-workspace-embedded'
 import type { Tab, TabGroup } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import BrowserPane from './browser-workspace-pane'
 import { DeferredBrowserContent } from './DeferredBrowserContent'
@@ -188,6 +189,11 @@ const BrowserPaneOverlayLayer = memo(function BrowserPaneOverlayLayer({
     [focusGroup, worktreeId]
   )
 
+  const layoutBrowserTabs = useMemo(
+    () => browserTabs.filter((browserTab) => !isEmbeddedBrowserWorkspace(browserTab)),
+    [browserTabs]
+  )
+
   // Why: build this lookup outside the zustand selector — a fresh object inside it would break useShallow equality and re-render on every unrelated mutation.
   const groupActiveTabById = useMemo(() => {
     const lookup: Record<string, string | null | undefined> = {}
@@ -234,7 +240,7 @@ const BrowserPaneOverlayLayer = memo(function BrowserPaneOverlayLayer({
 
   return (
     <>
-      {browserTabs.map((browserTab) => {
+      {layoutBrowserTabs.map((browserTab) => {
         const assignment = assignments.get(browserTab.id)
         const isActive = Boolean(isWorktreeActive && assignment && assignment.isActiveInGroup)
         const inFocusedGroup =

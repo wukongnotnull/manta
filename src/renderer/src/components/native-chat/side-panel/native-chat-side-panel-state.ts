@@ -13,7 +13,9 @@ export type NativeChatSidePanelKind = (typeof NATIVE_CHAT_SIDE_PANEL_KINDS)[numb
 
 /** The tools that work today, in launcher order; the rest stay out of menus until they land. */
 export const NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS: readonly NativeChatSidePanelKind[] =
-  NATIVE_CHAT_SIDE_PANEL_KINDS.filter((kind) => kind === 'changes' || kind === 'files')
+  NATIVE_CHAT_SIDE_PANEL_KINDS.filter(
+    (kind) => kind === 'changes' || kind === 'browser' || kind === 'files'
+  )
 
 export type NativeChatSidePanelTab = {
   id: string

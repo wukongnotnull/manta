@@ -112,6 +112,8 @@ export type BrowserPage = {
   convertedTo?: BrowserPageConversionOrigin | null
 }
 
+export type BrowserWorkspaceEmbeddedIn = 'native-chat-side-panel'
+
 export type BrowserWorkspace = {
   id: string
   worktreeId: string
@@ -136,6 +138,8 @@ export type BrowserWorkspace = {
   createdAt: number
   /** Mirrored from the active page, like the fields above it. */
   docLocation?: BrowserPageDocLocation | null
+  /** Backing for a browser embedded in another pane; workspace layout neither draws nor persists it. */
+  embeddedIn?: BrowserWorkspaceEmbeddedIn
 }
 
 export type BrowserSessionProfileScope = 'default' | 'isolated' | 'imported'

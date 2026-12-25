@@ -49,14 +49,17 @@ export function createBrowserTabActions(
         worktreeId,
         getBrowserSessionProfileHostId(get(), worktreeId, null)
       )
-      const browserTab = buildWorkspaceFromPage(
-        workspaceId,
-        worktreeId,
-        page,
-        [page.id],
-        sessionProfileId,
-        sessionPartition
-      )
+      const browserTab = {
+        ...buildWorkspaceFromPage(
+          workspaceId,
+          worktreeId,
+          page,
+          [page.id],
+          sessionProfileId,
+          sessionPartition
+        ),
+        embeddedIn: 'native-chat-side-panel' as const
+      }
       admitBrowserPageMount(page.id)
       set((current) => ({
         browserTabsByWorktree: replaceTabBuckets(current.browserTabsByWorktree, [

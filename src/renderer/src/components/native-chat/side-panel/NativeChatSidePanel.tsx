@@ -30,6 +30,8 @@ import { NativeChatSidePanelTabButton } from './NativeChatSidePanelTabButton'
 import { NativeChatSidePanelResizer } from './NativeChatSidePanelResizer'
 import { NativeChatSidePanelFiles } from './files/NativeChatSidePanelFiles'
 import { NativeChatSidePanelChanges } from './changes/NativeChatSidePanelChanges'
+import { NativeChatSidePanelBrowser } from './browser/NativeChatSidePanelBrowser'
+import { closeNativeChatSidePanelBrowsers } from './browser/native-chat-side-panel-browser'
 import { NativeChatSidePanelDiffCount } from './changes/NativeChatSidePanelChangeRow'
 import { mergeUncommittedChanges, sumChanges } from './changes/native-chat-side-panel-changes'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
@@ -135,6 +137,15 @@ export function NativeChatSidePanel({
     : t('components.native-chat.sidePanel.expand', 'Expand side panel')
   const openKind = (kind: NativeChatSidePanelKind): void =>
     setState((current) => openNativeChatSidePanelKind(current, kind))
+
+  const browserOpen = state.tabs.some((tab) => tab.kind === 'browser')
+  const browserWasOpen = useRef(browserOpen)
+  useEffect(() => {
+    if (browserWasOpen.current && !browserOpen) {
+      closeNativeChatSidePanelBrowsers()
+    }
+    browserWasOpen.current = browserOpen
+  }, [browserOpen])
 
   useEffect(() => {
     tablistRef.current
@@ -303,11 +314,16 @@ export function NativeChatSidePanel({
           ) : tab.kind === 'changes' ? (
             <NativeChatSidePanelChanges
               worktreeId={worktreeId}
-              visible={tab.id === activeTab?.id}
+              visible={state.open && tab.id === activeTab?.id}
               onOpenFile={(path) => {
                 setFilePreview({ path, kept: false })
                 openKind('files')
               }}
+            />
+          ) : tab.kind === 'browser' ? (
+            <NativeChatSidePanelBrowser
+              worktreeId={worktreeId}
+              visible={state.open && tab.id === activeTab?.id}
             />
           ) : (
             <NativeChatSidePanelContent kind={tab.kind} />

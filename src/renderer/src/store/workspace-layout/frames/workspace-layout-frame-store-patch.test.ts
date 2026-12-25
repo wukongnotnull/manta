@@ -82,6 +82,26 @@ function frame(tabsByWorktree: Record<string, TerminalTab[]>): LayoutFrameSlices
 }
 
 describe('buildLayoutFrameStorePatch', () => {
+  it('keeps embedded browser backing records outside layout frames', () => {
+    const embedded = {
+      id: 'embedded-browser',
+      worktreeId: 'a',
+      embeddedIn: 'native-chat-side-panel'
+    }
+    const page = { id: 'embedded-page', workspaceId: 'embedded-browser', worktreeId: 'a' }
+    const state = {
+      ...storeState({ a: [tab('kept', 'a')] }),
+      browserTabsByWorktree: { a: [embedded] },
+      browserPagesByWorkspace: { 'embedded-browser': [page] }
+    } as unknown as LayoutFrameStoreState & DroppedTabRecordsState
+
+    const patch = buildLayoutFrameStorePatch(state, frame({ a: [tab('kept', 'a')] }), ['a'])
+    const after = { ...state, ...patch }
+
+    expect(after.browserTabsByWorktree.a).toEqual([embedded])
+    expect(after.browserPagesByWorkspace['embedded-browser']).toEqual([page])
+  })
+
   it('retires the window binding of a tab main dropped, and only that tab', () => {
     const state = storeState({
       a: [tab('closed', 'a'), tab('kept', 'a')],

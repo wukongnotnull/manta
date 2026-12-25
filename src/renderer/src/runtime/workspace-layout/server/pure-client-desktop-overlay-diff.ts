@@ -2,6 +2,7 @@
 
 import type { AppState } from '@/store/types'
 import type { BrowserPage } from '../../../../../shared/browser/workspaces/browser-workspace-types'
+import { isEmbeddedBrowserWorkspace } from '../../../../../shared/browser/workspaces/browser-workspace-embedded'
 import {
   pureClientDraftTabKey,
   type PureClientDesktopBrowserTabMeta,
@@ -118,9 +119,20 @@ export function diffBrowserOverlayEntries(
   const browserTabMetaSet: Record<string, PureClientDesktopBrowserTabMeta> = {}
   const browserTabMetaRemove: string[] = []
   const activePageWorktreeById = new Map<string, string>()
+  const embeddedWorkspaceIds = new Set(
+    Object.values(state.browserTabsByWorktree ?? {})
+      .flat()
+      .filter(isEmbeddedBrowserWorkspace)
+      .map((tab) => tab.id)
+  )
   const rawChanged: Record<string, BrowserPage[]> = {}
   for (const [wsId, pages] of Object.entries(state.browserPagesByWorkspace)) {
-    if (!pages || pages.length === 0 || !areDesktopPages(state, pages)) {
+    if (
+      !pages ||
+      pages.length === 0 ||
+      embeddedWorkspaceIds.has(wsId) ||
+      !areDesktopPages(state, pages)
+    ) {
       continue
     }
     const worktreeId = pages[0]?.worktreeId

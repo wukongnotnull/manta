@@ -7,6 +7,7 @@ import {
 // Patch framed workspaces, reusing equal objects to avoid rerenders and retaining window-owned terminal/editor/page state.
 
 import { BROWSER_TAB_LAYOUT_FIELDS } from '../../../../../shared/workspace-layout/persistence/workspace-layout-beside'
+import { isEmbeddedBrowserWorkspace } from '../../../../../shared/browser/workspaces/browser-workspace-embedded'
 import { sameJson } from '../../../../../shared/workspace-layout/persistence/workspace-layout-load-report'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
 import { isEditorTabContentType } from '../../slices/editor/tabs/editor-tab-content-type'
@@ -40,6 +41,18 @@ import {
 } from './frame-records-shown-outside'
 
 export { terminalLayoutsPatch } from './frame-terminal-rows'
+
+function withEmbeddedBrowserTabs(
+  existing: AppState['browserTabsByWorktree'][string] | undefined,
+  built: AppState['browserTabsByWorktree'][string] | undefined
+): AppState['browserTabsByWorktree'][string] | undefined {
+  const embedded = (existing ?? []).filter(isEmbeddedBrowserWorkspace)
+  if (embedded.length === 0) {
+    return built
+  }
+  const builtIds = new Set((built ?? []).map((tab) => tab.id))
+  return [...(built ?? []), ...embedded.filter((tab) => !builtIds.has(tab.id))]
+}
 
 type KeyedSlice =
   | 'tabsByWorktree'
@@ -108,7 +121,7 @@ export function buildLayoutFrameStorePatch(
   keyed('browserTabsByWorktree', (key) =>
     mergeById(
       state.browserTabsByWorktree[key],
-      built.browserTabsByWorktree[key],
+      withEmbeddedBrowserTabs(state.browserTabsByWorktree[key], built.browserTabsByWorktree[key]),
       (existing, next) => {
         if (!existing) {
           return next
@@ -232,7 +245,12 @@ export function buildLayoutFrameStorePatch(
   const browserTabElsewhere = shownOutside(state.browserTabsByWorktree, keys)
   const closedBrowserTabIds = keys.flatMap((key) =>
     (state.browserTabsByWorktree[key] ?? [])
-      .filter((tab) => !builtBrowserTabIds.has(tab.id) && !browserTabElsewhere(tab.id))
+      .filter(
+        (tab) =>
+          !isEmbeddedBrowserWorkspace(tab) &&
+          !builtBrowserTabIds.has(tab.id) &&
+          !browserTabElsewhere(tab.id)
+      )
       .map((tab) => tab.id)
   )
   const closedBrowserTabIdSet = closedBrowserTabIds.length > 0 ? new Set(closedBrowserTabIds) : null
