@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import type { useNativeChatProvisionalLaunch } from './host-access/use-native-chat-provisional-launch'
 import { useStructuredAgentSession } from './session/structured/use-structured-agent-session'
 import type { NativeChatStructuredViewProps } from './native-chat-view-types'
@@ -32,7 +32,7 @@ export function useNativeChatStructuredSessionController(
   // Paste target while a question card replaces the composer.
   const questionAnswerInputRef = useRef<HTMLTextAreaElement>(null)
   const { rewindHost, focusComposer } = useNativeChatRewindHost(activeProps, composerRef)
-  const controller = useStructuredAgentSession({
+  const sessionController = useStructuredAgentSession({
     ...activeProps,
     // Why: Stop and a queued card's Edit give text back to the conversation's draft, as the composer keeps it.
     composerScopeKey: structuredAgentSessionDraftScopeKey(props.sessionId),
@@ -46,5 +46,9 @@ export function useNativeChatStructuredSessionController(
     transportEnabled: provisionalLaunch.transportEnabled,
     ...(provisionalLaunch.launch ? { launch: provisionalLaunch.launch } : {})
   })
+  const controller = useMemo(
+    () => ({ ...sessionController, paneKey }),
+    [paneKey, sessionController]
+  )
   return { hostExecution, paneKey, composerRef, questionAnswerInputRef, focusComposer, controller }
 }

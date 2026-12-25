@@ -4,6 +4,7 @@ import type {
   AgentJournalSubmission
 } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import type { AgentSessionLatestTurn } from '../../../../../shared/agent-session/agent-session-wire'
+import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
 import { useContext, useMemo } from 'react'
 import { cn } from '@/lib/class-names'
 import { NativeChatActivityPanel } from './NativeChatActivityPanel'
@@ -23,6 +24,8 @@ export type NativeChatActivityController = {
   journalItems: readonly AgentJournalRenderItem[] | undefined
   submissions: readonly AgentJournalSubmission[]
   latestTurn?: AgentSessionLatestTurn | null
+  paneKey?: string
+  backgroundTaskInventory?: AgentSessionBackgroundTaskState | null
 }
 
 /** Splits the chat surface into the conversation column and the toggleable activity column. */
@@ -71,7 +74,11 @@ export function NativeChatActivityFrame({
         ) : null}
       </div>
       <NativeChatSideChatSourceContext value={source}>
-        <NativeChatSidePanelDock worktreeId={worktreeId} />
+        <NativeChatSidePanelDock
+          worktreeId={worktreeId}
+          paneKey={controller.paneKey}
+          backgroundTaskInventory={controller.backgroundTaskInventory}
+        />
       </NativeChatSideChatSourceContext>
     </div>
   )

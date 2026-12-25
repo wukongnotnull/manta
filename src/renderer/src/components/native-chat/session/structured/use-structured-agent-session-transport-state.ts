@@ -8,7 +8,10 @@ import { isStructuredAgentSessionMainAgentWorking } from '../../../../../../shar
 import type { StructuredAgentSessionState } from '../../../../../../shared/agent-session/view/live-read/structured-agent-session-reducer'
 import type { StructuredAgentSubagentRoster } from '../../../../../../shared/agent-session/view/structured-agent-session-subagent-roster'
 import { selectStructuredAgentTurnActivity } from '../../../../../../shared/native-chat/transcript/turns/native-chat-turn-activity'
-import { structuredSessionBackgroundTasksView } from '../../../../../../shared/agent-session/view/structured-session-background-tasks-view'
+import {
+  structuredSessionBackgroundTaskInventory,
+  structuredSessionBackgroundTasksView
+} from '../../../../../../shared/agent-session/view/structured-session-background-tasks-view'
 import { structuredSessionForegroundCommands } from '../../../../../../shared/agent-session/view/structured-session-foreground-commands'
 import { useStructuredAgentTurnTiming } from '../../conversation/turns/use-structured-agent-turn-timing'
 import { agentSessionCurrentContextRows } from '../../../../../../shared/agent-session/conversation-context/agent-session-context-clear'
@@ -81,6 +84,13 @@ export function useStructuredAgentSessionTransportState(
       structuredSessionForegroundCommands(roster, { items: rows, latestTurn })
     )
   }, [enabled, rows, latestTurn, state.backgroundTasks, turnId])
+  const backgroundTaskInventory = useMemo(() => {
+    const roster = enabled ? state.backgroundTasks : null
+    return structuredSessionBackgroundTaskInventory(
+      roster,
+      structuredSessionForegroundCommands(roster, { items: rows, latestTurn })
+    )
+  }, [enabled, rows, latestTurn, state.backgroundTasks])
   const hostWork = useMemo<StructuredAgentSessionHostWork>(
     () => ({
       ...(actionablePromptIds ? { actionablePromptIds } : {}),
@@ -112,6 +122,7 @@ export function useStructuredAgentSessionTransportState(
     /** Working only because the queue is about to send: nothing is in flight to stop yet. */
     queueSendsNext,
     backgroundTasks,
+    backgroundTaskInventory,
     conversationBusy: Boolean(turnId || backgroundTasks.isMonitoring)
   }
 }

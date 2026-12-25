@@ -82,6 +82,38 @@ export function structuredSessionBackgroundTasksView(
   }
 }
 
+/** The side panel's full roster: live and settled rows, with older hosts' foreground shells removed. */
+export function structuredSessionBackgroundTaskInventory(
+  backgroundTasks: AgentSessionBackgroundTaskState | null | undefined,
+  foregroundCommands: ReadonlySet<string> = NO_FOREGROUND_COMMANDS
+): AgentSessionBackgroundTaskState | null {
+  if (!backgroundTasks) {
+    return null
+  }
+  const tasks = backgroundTasks.tasks
+    ? withoutForeground(backgroundTasks.tasks, foregroundCommands, (task) => task.id)
+    : undefined
+  const settledTasks = backgroundTasks.settledTasks
+    ? withoutForeground(backgroundTasks.settledTasks, foregroundCommands, (task) => task.id)
+    : undefined
+  const children = backgroundTasks.children
+    ? withoutForeground(backgroundTasks.children, foregroundCommands, (child) => child.providerId)
+    : undefined
+  if (
+    tasks === backgroundTasks.tasks &&
+    settledTasks === backgroundTasks.settledTasks &&
+    children === backgroundTasks.children
+  ) {
+    return backgroundTasks
+  }
+  return {
+    ...backgroundTasks,
+    ...(tasks ? { tasks } : {}),
+    ...(settledTasks ? { settledTasks } : {}),
+    ...(children ? { children } : {})
+  }
+}
+
 /** Whether the roster holds live or unlisted child work; a worker-dock marker alone is not work. */
 export function structuredSessionBackgroundTasksHoldWork(
   backgroundTasks: AgentSessionBackgroundTaskState | null | undefined

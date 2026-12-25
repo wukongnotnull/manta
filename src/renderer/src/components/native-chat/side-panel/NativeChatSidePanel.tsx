@@ -33,6 +33,9 @@ import { NativeChatSidePanelChanges } from './changes/NativeChatSidePanelChanges
 import { NativeChatSidePanelBrowser } from './browser/NativeChatSidePanelBrowser'
 import { NativeChatSidePanelEmulator } from './emulator/NativeChatSidePanelEmulator'
 import { NativeChatSidePanelSideChat } from './side-chat/NativeChatSidePanelSideChat'
+import { NativeChatSidePanelBackgroundTasks } from './background-tasks/NativeChatSidePanelBackgroundTasks'
+import { NativeChatSidePanelContent } from './NativeChatSidePanelContent'
+import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
 import { closeNativeChatSidePanelBrowsers } from './browser/native-chat-side-panel-browser'
 import {
   NativeChatSidePanelMarkdown,
@@ -45,29 +48,6 @@ import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views
 import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
 
 type SetSidePanelState = (action: SetStateAction<NativeChatSidePanelState>) => void
-
-function NativeChatSidePanelContent({
-  kind
-}: {
-  kind: NativeChatSidePanelKind
-}): React.JSX.Element {
-  const t = useTranslate()
-  const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
-  return (
-    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
-      <Icon className="mb-1.5 size-5 text-chat-hint" />
-      <div className="text-sm font-medium text-chat-foreground-strong">
-        {nativeChatSidePanelKindLabel(t, kind)}
-      </div>
-      <p className="m-0 max-w-60 text-xs leading-relaxed text-chat-hint">
-        {t(
-          'components.native-chat.sidePanel.contentPending',
-          'This session tool opens here as the panel integrations land.'
-        )}
-      </p>
-    </div>
-  )
-}
 
 function SidePanelLauncher({
   worktreeId,
@@ -115,11 +95,15 @@ export type SidePanelFilePreview = { path: string; kept: boolean }
 export function NativeChatSidePanel({
   state,
   setState,
-  worktreeId
+  worktreeId,
+  paneKey,
+  backgroundTaskInventory
 }: {
   state: NativeChatSidePanelState
   setState: SetSidePanelState
   worktreeId: string | null
+  paneKey?: string | null
+  backgroundTaskInventory?: AgentSessionBackgroundTaskState | null
 }): React.JSX.Element {
   const t = useTranslate()
   // Per session: the layout is shared, but which file is open belongs to this chat's workspace.
@@ -383,6 +367,13 @@ export function NativeChatSidePanel({
             />
           ) : tab.kind === 'side-chat' ? (
             <NativeChatSidePanelSideChat visible={state.open && tab.id === activeTab?.id} />
+          ) : tab.kind === 'background-tasks' ? (
+            <NativeChatSidePanelBackgroundTasks
+              worktreeId={worktreeId}
+              paneKey={paneKey}
+              inventory={backgroundTaskInventory}
+              visible={state.open && tab.id === activeTab?.id}
+            />
           ) : (
             <NativeChatSidePanelContent kind={tab.kind} />
           )}
