@@ -114,12 +114,13 @@ export function useAppChromeLayout() {
   const leftTitlebarChromeLayout = useMemo(
     () =>
       resolveLeftTitlebarChromeLayout({
+        showSidebar,
         workspaceChromeActive,
         stackedSidebarOpen,
         creationLayoutActive,
         sidebarOpen
       }),
-    [workspaceChromeActive, stackedSidebarOpen, creationLayoutActive, sidebarOpen]
+    [showSidebar, workspaceChromeActive, stackedSidebarOpen, creationLayoutActive, sidebarOpen]
   )
 
   // Fit terminals before paint in the width-change frame to avoid transient wrong sizes.

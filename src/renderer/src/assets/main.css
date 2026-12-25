@@ -2930,15 +2930,10 @@ html.native-shell .app-layout {
   -webkit-app-region: drag;
 }
 
-/* Transparent macOS traffic-light clearance at the sidebar top; doubles as a drag handle. */
-.sidebar-traffic-light-pad {
-  height: 28px;
-  flex-shrink: 0;
-  -webkit-app-region: drag;
-}
-
 /* Reserve the same 36px header height for macOS traffic lights and sidebar chrome. */
 .titlebar-left {
+  position: relative;
+  z-index: 31;
   height: var(--app-header-height);
   min-height: var(--app-header-height);
   display: flex;

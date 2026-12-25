@@ -184,15 +184,18 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       set((state) => ({
         activeView: state.previousViewBeforePlugins
       })),
-    openNewSessionView: () =>
+    openNewSessionView: () => {
+      get().recordViewVisit('new-session')
       set((state) => ({
         activeView: 'new-session',
         previousViewBeforeNewSession:
           state.activeView === 'new-session' ? state.previousViewBeforeNewSession : state.activeView
-      })),
+      }))
+    },
     closeNewSessionView: () =>
       set((state) => ({
-        activeView: state.previousViewBeforeNewSession
+        activeView: state.previousViewBeforeNewSession,
+        worktreeNavHistoryIndex: rewindHistoryIndexPastView(state, 'new-session')
       })),
     setNewWorkspaceDraft: (draft) => set({ newWorkspaceDraft: draft }),
     clearNewWorkspaceDraft: () => set({ newWorkspaceDraft: null })

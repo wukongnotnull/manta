@@ -17,6 +17,7 @@ import {
   RightSidebarLazyHost,
   SharedBotPendingPageHost
 } from './AppWorkspaceShellLazyHosts'
+import { TitlebarLeftControls } from './chrome/TitlebarLeftControls'
 import { AppShellLeftColumn } from './chrome/AppShellLeftColumn'
 import { RightSidebarToggle } from './chrome/RightSidebarToggle'
 import { WindowDragStrip } from './chrome/WindowDragStrip'
@@ -140,6 +141,7 @@ export function AppWorkspaceShell(props: {
 }): React.JSX.Element {
   const t = useTranslate()
   const { layout, floatingWorkspace } = props
+  const titlebarLeftControls = <TitlebarLeftControls layout={layout} />
   const pageColumnRef = useRef<HTMLDivElement | null>(null)
   // Keep scroll memory above sidebar view remounts to preserve list position.
   const scrollOffsetRef = useRef(0)
@@ -193,6 +195,7 @@ export function AppWorkspaceShell(props: {
           <div className="flex flex-row flex-1 min-h-0 overflow-hidden">
             <AppShellLeftColumn
               layout={layout}
+              titlebarLeftControls={titlebarLeftControls}
               list={<WorktreeSidebar layout={layout} scrollRefs={sidebarScrollRefs} />}
             />
             <div
