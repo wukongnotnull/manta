@@ -70,6 +70,7 @@ const terminalWorkspaceStore = {
     ]
   },
   activeWorktreeId: TERMINAL_FIXTURE_WORKTREE_ID,
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: fixture ids mirror the agent catalog the row renders.
   detectedAgentIds: ['claude', 'codex', 'gemini'] as TuiAgent[],
   isDetectingAgents: false
 }

@@ -219,6 +219,7 @@ export function StatefulSwitcherFrame(): React.JSX.Element {
     modelLabel
   ) => {
     setPicked({
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the fixture double only receives the agents the fixture drives.
       agent: agent as 'claude' | 'codex',
       options: options ? { ...options } : undefined,
       modelLabel

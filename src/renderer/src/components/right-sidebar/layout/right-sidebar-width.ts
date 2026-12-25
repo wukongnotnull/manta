@@ -1,5 +1,7 @@
-import type { ActivityBarPosition } from '../../../../../shared/ui-chrome/ui-chrome-types'
-import type { TopLevelView } from '../../../../../shared/ui-chrome/ui-chrome-types'
+import type {
+  ActivityBarPosition,
+  TopLevelView
+} from '../../../../../shared/ui-chrome/ui-chrome-types'
 
 export const RIGHT_SIDEBAR_MIN_WIDTH = 220
 /** Kept for the chat, terminal or editor between the two sidebars. */

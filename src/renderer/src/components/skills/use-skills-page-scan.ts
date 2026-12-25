@@ -51,35 +51,38 @@ export function useSkillsPageScan(args: {
         // Wait for the owner instead of substituting client-local skills for an unresolved remote target.
         return
       }
+      let scanErrorDetail: string | null = null
+      let nextResult: Awaited<ReturnType<typeof discoverSkillsForRuntimeTarget>> | null = null
       try {
-        const nextResult = await discoverSkillsForRuntimeTarget(
+        nextResult = await discoverSkillsForRuntimeTarget(
           runtimeTarget,
           refresh ? { refresh: true } : undefined
         )
-        const local = runtimeTarget.kind === 'local'
-        if (isCurrentScan()) {
-          setScanState({ runtimeTarget, result: nextResult, error: null })
-          setSelectedSkillIds((current) =>
-            selectionModeRef.current === 'delete'
-              ? retainedDeletableSkillSelection(current, nextResult.skills)
-              : retainedShareableSkillSelection(current, nextResult.skills, local)
-          )
-        }
       } catch (error) {
         console.error('Failed to discover skills:', error)
-        if (isCurrentScan()) {
-          // Persist scan errors with retry because toasts disappear before the user can act.
-          setScanState((current) => ({
-            runtimeTarget,
-            result: current?.runtimeTarget === runtimeTarget ? current.result : null,
-            error: { detail: readIpcErrorDetail(error) }
-          }))
-        }
-      } finally {
-        if (isCurrentScan()) {
-          setLoading(false)
-        }
+        scanErrorDetail = readIpcErrorDetail(error) ?? null
       }
+      if (!isCurrentScan()) {
+        return
+      }
+      if (nextResult !== null) {
+        const discovered = nextResult
+        const local = runtimeTarget.kind === 'local'
+        setScanState({ runtimeTarget, result: discovered, error: null })
+        setSelectedSkillIds((current) =>
+          selectionModeRef.current === 'delete'
+            ? retainedDeletableSkillSelection(current, discovered.skills)
+            : retainedShareableSkillSelection(current, discovered.skills, local)
+        )
+      } else {
+        // Persist scan errors with retry because toasts disappear before the user can act.
+        setScanState((current) => ({
+          runtimeTarget,
+          result: current?.runtimeTarget === runtimeTarget ? current.result : null,
+          error: { detail: scanErrorDetail ?? undefined }
+        }))
+      }
+      setLoading(false)
     },
     [mountedRef, runtimeTarget, setSelectedSkillIds]
   )

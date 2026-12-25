@@ -13,18 +13,18 @@ const WITH_TABS: NativeChatSidePanelState = {
   open: true,
   width: 420,
   expanded: false,
-  activeTabId: 'changes',
+  selectedTabId: 'changes',
   tabs: [
     { id: 'changes', kind: 'changes' },
     { id: 'terminal', kind: 'terminal' }
   ]
 }
 
-const NO_TABS: NativeChatSidePanelState = { ...WITH_TABS, tabs: [], activeTabId: null }
+const NO_TABS: NativeChatSidePanelState = { ...WITH_TABS, tabs: [], selectedTabId: null }
 
 const SIDE_CHAT_ACTIVE: NativeChatSidePanelState = {
   ...WITH_TABS,
-  activeTabId: 'side-chat',
+  selectedTabId: 'side-chat',
   tabs: [{ id: 'side-chat', kind: 'side-chat' }]
 }
 
@@ -38,7 +38,7 @@ const READY_SIDE_CHAT: NativeChatSideChat = {
 
 const MANY_TABS: NativeChatSidePanelState = {
   ...WITH_TABS,
-  activeTabId: 'background-tasks',
+  selectedTabId: 'background-tasks',
   tabs: NATIVE_CHAT_SIDE_PANEL_KINDS.map((kind) => ({ id: kind, kind }))
 }
 

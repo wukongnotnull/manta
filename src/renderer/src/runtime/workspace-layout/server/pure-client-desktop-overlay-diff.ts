@@ -1,5 +1,6 @@
 // Per-tab diffing for incremental desktop-only overlay patches on pure-client paired servers (M1, S3).
 
+import { ownWorkspaceValues } from '@/lib/workspace/ownership/own-workspace-entries'
 import type { AppState } from '@/store/types'
 import type { BrowserPage } from '../../../../../shared/browser/workspaces/browser-workspace-types'
 import { isEmbeddedBrowserWorkspace } from '../../../../../shared/browser/workspaces/browser-workspace-embedded'
@@ -120,7 +121,7 @@ export function diffBrowserOverlayEntries(
   const browserTabMetaRemove: string[] = []
   const activePageWorktreeById = new Map<string, string>()
   const embeddedWorkspaceIds = new Set(
-    Object.values(state.browserTabsByWorktree ?? {})
+    ownWorkspaceValues(state.browserTabsByWorktree ?? {})
       .flat()
       .filter(isEmbeddedBrowserWorkspace)
       .map((tab) => tab.id)

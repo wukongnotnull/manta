@@ -94,6 +94,7 @@ export function NativeChatSidePanelTabButton({
               : 'border-transparent text-chat-hint hover:bg-chat-composer-border/25 hover:text-chat-foreground-strong'
           )}
         >
+          {/* oxlint-disable-next-line manta/shared-controls -- the tab hit-area fills the composite tab strip chrome and carries role=tab semantics; it is not a shared button. */}
           <button
             type="button"
             role="tab"
@@ -113,6 +114,7 @@ export function NativeChatSidePanelTabButton({
               />
             ) : null}
           </button>
+          {/* oxlint-disable-next-line manta/shared-controls -- a size-5 close control embedded inside tab chrome is below every shared icon size. */}
           <button
             type="button"
             aria-label={t('components.native-chat.sidePanel.closeNamedTab', 'Close tab {{name}}', {

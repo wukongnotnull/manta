@@ -85,9 +85,9 @@ function TaskRow({
           </div>
         </div>
       </div>
-      {row.owned.map((owned, index) => (
+      {row.owned.map((owned) => (
         <TaskRow
-          key={`${owned.id}:${index}`}
+          key={owned.id}
           row={owned}
           depth={depth + 1}
           now={now}
@@ -121,9 +121,9 @@ function TaskSection({
         <h4 className="m-0 text-2xs font-medium uppercase tracking-wide text-chat-hint">{label}</h4>
         <span className="text-2xs tabular-nums text-chat-hint">{countRows(rows, () => true)}</span>
       </div>
-      {rows.map((row, index) => (
+      {rows.map((row) => (
         <TaskRow
-          key={`${row.id}:${index}`}
+          key={row.id}
           row={row}
           depth={0}
           now={now}

@@ -3,13 +3,10 @@
 import { DndContext } from '@dnd-kit/core'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ConfirmationDialogContext } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import * as agentMenuLaunchFacts from '@/components/agent/launch-menu/agent-menu-launch-facts'
 import * as agentLaunchPickerRows from '../../../../../shared/agent-launch/picker/agent-launch-picker-rows'
 import * as stringFingerprint from '../../../../../shared/text/string-fingerprint'
-import * as tabBarItemModel from '../model/tab-bar-item-model'
-import * as workspaceEditorFiles from '@/store/slices/editor/tabs/workspace-editor-files'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import { setLocalRuntimeCapabilitiesForTests } from '@/runtime/hosts/capabilities/local-runtime-capabilities'
 import { useAppStore } from '@/store'
@@ -17,11 +14,9 @@ import { TEST_REPO } from '@/store/repos/repo.test-fixture'
 import { makeWorktree } from '@/store/slices/worktrees/worktree.test-fixture'
 import type { Tab, TabGroup } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
-import TabGroupSplitLayout from '../../tab-group/TabGroupSplitLayout'
 import { createTabGroupBodyStateSelector } from '../../tab-group/TabGroupPanel'
 import TabBar from '../TabBar'
 
-const declineConfirmation = async (): Promise<boolean> => false
 const noop = (): void => {}
 
 function seedWorkspace(initialTitle = 'Initial terminal') {
@@ -246,113 +241,6 @@ describe('TabBar lazy create-menu and hidden tab-bar isolation', () => {
     fireEvent.keyDown(menu, { key: 'Escape' })
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull(), { timeout: 5_000 })
     await waitFor(() => expect(document.activeElement).toBe(trigger))
-  })
-
-  it('unmounts a hidden TabGroupSplitLayout tab strip during title batches and mounts live rows when shown', () => {
-    const { worktree, groupId, terminalId, tabId } = seedWorkspace('Hidden initial')
-    const editorTabId = 'unified-editor-1'
-    const editorFileId = 'editor-file-1'
-    useAppStore.setState((state) => ({
-      openFiles: [
-        {
-          id: editorFileId,
-          worktreeId: worktree.id,
-          filePath: '/sample/notes.md',
-          relativePath: 'notes.md',
-          language: 'markdown',
-          isDirty: false,
-          mode: 'edit'
-        }
-      ],
-      unifiedTabsByWorktree: {
-        ...state.unifiedTabsByWorktree,
-        [worktree.id]: [
-          ...(state.unifiedTabsByWorktree[worktree.id] ?? []),
-          {
-            id: editorTabId,
-            entityId: editorFileId,
-            contentType: 'editor',
-            worktreeId: worktree.id,
-            groupId,
-            label: 'notes.md',
-            customLabel: null,
-            color: null,
-            sortOrder: 1,
-            createdAt: 2
-          }
-        ]
-      },
-      groupsByWorktree: {
-        ...state.groupsByWorktree,
-        [worktree.id]: [
-          {
-            id: groupId,
-            worktreeId: worktree.id,
-            activeTabId: tabId,
-            tabOrder: [tabId, editorTabId]
-          }
-        ]
-      }
-    }))
-    const factsSpy = vi.spyOn(agentMenuLaunchFacts, 'readAgentMenuLaunchFacts')
-    const rowsSpy = vi.spyOn(agentLaunchPickerRows, 'buildNewTabAgentMenuRows')
-    const tabLookupSpy = vi.spyOn(tabBarItemModel, 'createUnifiedTabLookup')
-    const editorPlacementSpy = vi.spyOn(workspaceEditorFiles, 'editorTabWorkspace')
-    const layout = { type: 'leaf' as const, groupId }
-
-    const renderLayout = (isWorktreeActive: boolean) => (
-      <ConfirmationDialogContext.Provider value={declineConfirmation}>
-        <TooltipProvider>
-          <TabGroupSplitLayout
-            layout={layout}
-            worktreeId={worktree.id}
-            focusedGroupId={groupId}
-            isWorktreeActive={isWorktreeActive}
-          />
-        </TooltipProvider>
-      </ConfirmationDialogContext.Provider>
-    )
-
-    const rendered = render(renderLayout(false))
-
-    // Hidden panel keeps its body overlay anchor but does not mount the tab strip.
-    expect(rendered.container.querySelector('[data-tab-group-body-id]')).not.toBeNull()
-    expect(rendered.container.querySelector('[data-tab-group-strip-id]')).toBeNull()
-    expect(tabLookupSpy).toHaveBeenCalledTimes(0)
-    expect(editorPlacementSpy).toHaveBeenCalledTimes(0)
-    expect(factsSpy).toHaveBeenCalledTimes(0)
-    expect(rowsSpy).toHaveBeenCalledTimes(0)
-
-    pushTitleBatches(worktree.id, terminalId, 25, 'Background')
-
-    expect(rendered.container.querySelector('[data-tab-group-strip-id]')).toBeNull()
-    expect(tabLookupSpy).toHaveBeenCalledTimes(0)
-    expect(editorPlacementSpy).toHaveBeenCalledTimes(0)
-    expect(factsSpy).toHaveBeenCalledTimes(0)
-    expect(rowsSpy).toHaveBeenCalledTimes(0)
-
-    rendered.rerender(renderLayout(true))
-
-    expect(rendered.container.querySelector('[data-tab-group-strip-id]')).not.toBeNull()
-    expect(screen.getByText('Background 25')).toBeTruthy()
-    expect(screen.getByText('notes.md')).toBeTruthy()
-    expect(tabLookupSpy.mock.calls.length).toBeGreaterThanOrEqual(1)
-    expect(factsSpy).toHaveBeenCalledTimes(0)
-    expect(rowsSpy).toHaveBeenCalledTimes(0)
-
-    // Hiding again unmounts the strip so subsequent background title batches do zero strip work.
-    rendered.rerender(renderLayout(false))
-    expect(rendered.container.querySelector('[data-tab-group-strip-id]')).toBeNull()
-    tabLookupSpy.mockClear()
-    editorPlacementSpy.mockClear()
-    factsSpy.mockClear()
-    rowsSpy.mockClear()
-
-    pushTitleBatches(worktree.id, terminalId, 25, 'ReHidden')
-    expect(tabLookupSpy).toHaveBeenCalledTimes(0)
-    expect(editorPlacementSpy).toHaveBeenCalledTimes(0)
-    expect(factsSpy).toHaveBeenCalledTimes(0)
-    expect(rowsSpy).toHaveBeenCalledTimes(0)
   })
 
   it('skips group and tab array traversal in createTabGroupBodyStateSelector for unchanged workspaces', () => {

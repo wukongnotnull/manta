@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Check, Search } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -71,12 +71,6 @@ export function LanguageGridDialog({
   })
   const busy = selecting !== null
 
-  useEffect(() => {
-    if (open) {
-      setQuery('')
-    }
-  }, [open])
-
   const title = t('auto.components.languages.LanguageGridDialog.3f8b2c91a4', 'Choose your language')
   const systemLabel = t('settings.appearance.language.system', 'System')
   const options = useMemo(() => {
@@ -136,7 +130,15 @@ export function LanguageGridDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) {
+          setQuery('')
+        }
+        onOpenChange(next)
+      }}
+    >
       <DialogContent
         surface="panel"
         className="flex max-h-[calc(100dvh-3rem)] flex-col overflow-hidden sm:max-w-[640px]"
@@ -191,6 +193,7 @@ export function LanguageGridDialog({
               const selected = option.value === current
               const rowBusy = selecting === option.value
               return (
+                // oxlint-disable-next-line manta/shared-controls -- language options are role=radio cards in a radiogroup grid, a composite picker tile no shared button covers.
                 <button
                   key={option.value}
                   ref={(node) => {

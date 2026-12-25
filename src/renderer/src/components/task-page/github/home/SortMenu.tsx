@@ -41,6 +41,7 @@ export function SortMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- the 12px sort trigger with a 10px chevron matches the prototype filter row, below shared control sizes. */}
         <button
           type="button"
           className="flex cursor-pointer items-center gap-1 rounded-md border-0 bg-transparent px-1.5 py-1 text-[12px] text-muted-foreground transition-colors hover:bg-accent/60"

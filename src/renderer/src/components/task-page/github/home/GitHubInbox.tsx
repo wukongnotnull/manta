@@ -146,7 +146,7 @@ export function GitHubInbox({
   if (!pending && total === 0) {
     return (
       <div className="flex items-center justify-center gap-2 py-16 text-[13.5px] text-muted-foreground">
-        <Check className="size-4 text-emerald-500" />
+        <Check className="size-4 text-workspace-status-review" />
         {t('auto.components.TaskPage.inbox.allDone', 'Nothing needs your attention')}
       </div>
     )
@@ -206,6 +206,7 @@ export function GitHubInbox({
         </div>
       ) : null}
       <div className="mt-8 px-1">
+        {/* oxlint-disable-next-line manta/shared-controls -- the quiet connect-sources footer action is a bespoke 12.5px hint row, not a shared button treatment. */}
         <button
           type="button"
           className="flex cursor-pointer items-center gap-1.5 border-0 bg-transparent text-[12.5px] text-muted-foreground transition-colors hover:text-foreground/80"

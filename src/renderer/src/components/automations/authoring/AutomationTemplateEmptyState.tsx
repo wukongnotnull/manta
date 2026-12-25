@@ -19,6 +19,7 @@ export function AutomationTemplateEmptyState({
         {t('auto.components.automations.AutomationsPage.d207ab4c25', 'Start from a template')}
       </div>
       {getAutomationTemplates().map((template) => (
+        // oxlint-disable-next-line manta/shared-controls -- template picker tiles are composite cards (category, label, description) with card chrome, not shared buttons.
         <button
           key={template.id}
           type="button"

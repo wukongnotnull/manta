@@ -250,6 +250,7 @@ export function AutomationRunHistory({
                   className="absolute left-0 top-0 w-full pb-2.5"
                   style={{ transform: `translateY(${virtualRow.start - scrollMargin}px)` }}
                 >
+                  {/* oxlint-disable-next-line manta/shared-controls -- run rows are full-width composite cards (status, title, timing) in a virtualized list, not shared button treatments. */}
                   <button
                     type="button"
                     data-automation-run-id={run.id}

@@ -3560,8 +3560,6 @@
       "8504ddf267": "Die App läuft weiterhin. Die Shell erneut laden oder die Absturzdetails über das Menü melden.",
       "df1d56bf87": "In der Arbeitsbereichs-Shell ist ein Fehler aufgetreten.",
       "9e0b441a91": "Rechte Seitenleiste ein-/ausblenden",
-      "e81217c1b7": "App-Namen ausblenden",
-      "5096cbbc86": "Manta",
       "8b0b8eb54f": "Anwendungsmenü",
       "caea5b51b9": "Jetzt neu starten",
       "0a9e810705": "Änderungen werden erst nach einem Neustart gespeichert. Die bisherigen Tabs sind sicher auf dem Datenträger gespeichert.",
@@ -9327,7 +9325,6 @@
           "2991a0106c": "Hilfe",
           "4e8f5710d3": "Orca konnte nicht neu gestartet werden.",
           "5161eef55d": "Orca wird neu gestartet…",
-          "b7e4d2a19c": "Einstieg",
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {

@@ -69,7 +69,8 @@ export function PluginCatalogLayout({
             <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={search}
-              className="pr-8 pl-9"
+              inset="leadingIcon"
+              adornment="trailing"
               aria-label={t(
                 'auto.components.pluginCatalog.PluginCatalogLayout.searchLabel',
                 'Search plugins'

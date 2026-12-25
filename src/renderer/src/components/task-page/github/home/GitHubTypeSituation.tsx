@@ -82,7 +82,7 @@ export function GitHubTypeSituation({
     ...(kind === 'prs'
       ? [
           {
-            key: 'review' as TypeSituationKey,
+            key: 'review' as const,
             label: t('auto.components.TaskPage.situation.review', 'Review requests')
           }
         ]
@@ -105,7 +105,9 @@ export function GitHubTypeSituation({
 
   const vocab = useMemo(() => {
     const items = model.filteredWorkItems
-    const authors = [...new Set(items.map((i) => i.author).filter(Boolean) as string[])].sort()
+    const authors = [
+      ...new Set(items.map((i) => i.author).filter((a): a is string => Boolean(a)))
+    ].sort()
     const assignees = [
       ...new Set(items.flatMap((i) => (i.assignees ?? []).map((a) => a.login).filter(Boolean)))
     ].sort()
@@ -188,9 +190,12 @@ export function GitHubTypeSituation({
             >
               <span className="text-muted-foreground">{chip.qual}:</span>
               <span className="font-medium text-foreground">{chip.value}</span>
+              {/* oxlint-disable-next-line manta/shared-controls -- a 10px chip-dismiss control inside an 11.5px filter chip is below every shared icon size. */}
               <button
                 type="button"
-                aria-label={`Remove ${chip.qual}:${chip.value}`}
+                aria-label={t('auto.components.TaskPage.search.removeFilter', 'Remove {{chip}}', {
+                  chip: `${chip.qual}:${chip.value}`
+                })}
                 onClick={chip.clear}
                 className="flex cursor-pointer items-center border-0 bg-transparent p-[1px] leading-none text-muted-foreground hover:text-foreground"
               >
@@ -227,6 +232,7 @@ export function GitHubTypeSituation({
             }}
           />
           {dirty ? (
+            // oxlint-disable-next-line manta/shared-controls -- the clear-all control lives inside the filter input row at chip scale, below every shared icon size.
             <button
               type="button"
               aria-label={t('auto.components.TaskPage.typeSearch.clearAll', 'Clear all filters')}
@@ -388,7 +394,6 @@ export function GitHubTypeSituation({
           disabled={model.githubListRevalidating}
           onPageChange={(page) => {
             if (model.pages[page] !== null && model.pages[page] !== undefined) {
-              model.currentPageRef.current = page
               model.setCurrentPage(page)
             } else {
               void model.handleLoadNextPage(page)

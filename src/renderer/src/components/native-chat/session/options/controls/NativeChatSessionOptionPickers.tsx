@@ -241,7 +241,7 @@ function SessionOptionPopover(props: {
           sideOffset={6}
           collisionPadding={8}
           density="comfortable"
-          className="flex min-w-41 max-w-64 flex-col gap-0.5 p-1"
+          className="flex min-w-41 max-w-64 flex-col"
           onInteractOutside={focusReturn.onInteractOutside}
           onCloseAutoFocus={focusReturn.onCloseAutoFocus}
           onOpenAutoFocus={() => setRequestedOptionId(null)}

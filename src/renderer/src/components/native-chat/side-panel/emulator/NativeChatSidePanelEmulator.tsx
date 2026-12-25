@@ -46,21 +46,21 @@ export function NativeChatSidePanelEmulator({
   visible: boolean
 }): React.JSX.Element {
   const t = useTranslate()
-  const [hostWorktreeIds, setHostWorktreeIds] = useState<string[]>(() =>
+  const [panelWorktreeIds, setPanelWorktreeIds] = useState<string[]>(() =>
     worktreeId ? [worktreeId] : []
   )
   useEffect(() => {
     if (!worktreeId) {
       return
     }
-    setHostWorktreeIds((current) =>
+    setPanelWorktreeIds((current) =>
       current.includes(worktreeId) ? current : [...current, worktreeId]
     )
   }, [worktreeId])
 
   return (
     <>
-      {hostWorktreeIds.map((id) => (
+      {panelWorktreeIds.map((id) => (
         <EmbeddedEmulatorHost key={id} worktreeId={id} visible={visible && id === worktreeId} />
       ))}
       {worktreeId ? null : (

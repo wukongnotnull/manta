@@ -2356,7 +2356,6 @@
         "event": "Event",
         "external": "External content · sent to the bot as information, not instructions",
         "factsAt": "{{facts}} · {{time}}",
-        "finished": "Finished",
         "firstCall": "First call",
         "github": "GitHub",
         "gmail": "Gmail",

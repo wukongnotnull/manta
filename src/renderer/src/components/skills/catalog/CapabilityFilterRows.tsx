@@ -19,7 +19,7 @@ export function filterChipLabel(label: string, count: number | null): React.Reac
 }
 
 /** One labeled filter row: small muted rail label, wrapping segmented control. */
-export function CapabilityFilterRow({
+export function CapabilityFilterRow<T extends string>({
   label,
   value,
   options,
@@ -27,9 +27,9 @@ export function CapabilityFilterRow({
   ariaLabel
 }: {
   label: string
-  value: string
-  options: readonly { value: string; label: string; count: number | null }[]
-  onChange: (value: string) => void
+  value: T
+  options: readonly { value: T; label: string; count: number | null }[]
+  onChange: (value: T) => void
   ariaLabel: string
 }): React.JSX.Element {
   return (

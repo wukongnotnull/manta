@@ -421,7 +421,9 @@
       "openTerminalInDir": "Open terminal in directory",
       "renameSession": "Rename session",
       "revealCurrentSession": "Reveal current session",
-      "searchSessionsAndProjects": "Search sessions and projects…"
+      "searchSessionsAndProjects": "Search sessions and projects…",
+      "unread": "Unread",
+      "moreOptions": "More options"
     },
     "usage": {
       "title": "Agent usage",
@@ -3647,8 +3649,6 @@
       "8504ddf267": "The app is still running. Retry the shell or use the menu to report the crash details.",
       "df1d56bf87": "The workspace shell hit an error.",
       "9e0b441a91": "Toggle right sidebar",
-      "e81217c1b7": "Hide App Name",
-      "5096cbbc86": "Manta",
       "8b0b8eb54f": "Application menu",
       "caea5b51b9": "Restart now",
       "0a9e810705": "Changes won't be saved until restart. Your previous tabs are safe on disk.",
@@ -6042,11 +6042,16 @@
           "connectMore": "Connect Jira and more sources",
           "ciPassing": "CI passing",
           "ciFailing": "CI failing",
-          "ciPending": "CI pending"
+          "ciPending": "CI pending",
+          "merged": "Merged",
+          "closed": "Closed"
         },
         "tab": {
           "needsYou": "Needs you",
-          "aria": "Task situations"
+          "aria": "Task situations",
+          "issues": "Issues",
+          "pullRequests": "Pull requests",
+          "projects": "Projects"
         },
         "situation": {
           "all": "All",
@@ -6087,6 +6092,9 @@
           "mostCommented": "Most commented",
           "leastCommented": "Least commented",
           "by": "Sort by"
+        },
+        "search": {
+          "removeFilter": "Remove {{chip}}"
         }
       },
       "Terminal": {
@@ -9477,7 +9485,6 @@
           "2991a0106c": "Help",
           "4e8f5710d3": "Couldn't restart Orca.",
           "5161eef55d": "Restarting Orca…",
-          "b7e4d2a19c": "Onboarding",
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {

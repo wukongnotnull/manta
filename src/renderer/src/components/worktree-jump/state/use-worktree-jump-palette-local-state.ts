@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useRef, useState } from 'react'
+import { useCallback, useDeferredValue, useMemo, useRef, useState } from 'react'
 import type { ExplicitPaletteSelection } from '../selection/palette-enter-action'
 import type { PaletteSettingsState } from './palette-settings-load'
 import type { WorktreePaletteRequestGuard } from '@/lib/workspace/search/worktrees/worktree-palette-create-action'
@@ -84,6 +84,13 @@ export function useWorktreeJumpPaletteLocalState({
   const preserveCreateLookupOnCloseRef = useRef(false)
   const [expandedSectionCaps, setExpandedSectionCaps] = useState<Record<string, number>>({})
 
+  // Switching result type invalidates the keyboard-picked row and restarts the list scroll.
+  const changeResultTypeFilter = useCallback((next: WorktreeJumpPaletteTypeFilter): void => {
+    explicitSelectionRef.current = null
+    setResultTypeFilter(next)
+    listRef.current?.scrollTo(0, 0)
+  }, [])
+
   // Reset expansion and seed each open before the palette paints.
   const [opening, setOpening] = useState({ session: openSession, key: 0 })
   if (opening.session !== openSession) {
@@ -130,6 +137,7 @@ export function useWorktreeJumpPaletteLocalState({
     setFilter,
     resultTypeFilter,
     setResultTypeFilter,
+    changeResultTypeFilter,
     dialogElement,
     setDialogElement,
     previousWorktreeIdRef,

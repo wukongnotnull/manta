@@ -30,16 +30,22 @@ export function useGitHubInbox(model: InboxModel, enabled: boolean) {
   const [refreshNonce, setRefreshNonce] = useState(0)
   const generationRef = useRef(0)
   const reposKey = selectedRepos.map((r) => `${r.id}:${r.path}`).join('|')
+  // The effect keys on reposKey, so the repo objects themselves come from a ref
+  // synced every commit; identity churn cannot retrigger the fan-out.
+  const selectedReposRef = useRef(selectedRepos)
+  useEffect(() => {
+    selectedReposRef.current = selectedRepos
+  })
 
   const refresh = useCallback(() => setRefreshNonce((n) => n + 1), [])
 
   useEffect(() => {
-    if (!enabled || selectedRepos.length === 0) {
+    if (!enabled || reposKey === '') {
       return
     }
     const generation = ++generationRef.current
     setPending(true)
-    const repoArgs = selectedRepos.map((r) => ({
+    const repoArgs = selectedReposRef.current.map((r) => ({
       repoId: r.id,
       path: r.path,
       executionHostId: r.executionHostId,
@@ -80,8 +86,7 @@ export function useGitHubInbox(model: InboxModel, enabled: boolean) {
       })
       setPending(false)
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, reposKey, refreshNonce])
+  }, [enabled, reposKey, refreshNonce, fetchWorkItemsAcrossRepos])
 
   return { data, pending, refresh }
 }

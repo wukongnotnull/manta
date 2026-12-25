@@ -176,6 +176,7 @@ const PLUGINS: DiscoveredPlugin[] = [
   })
 ]
 
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the showcase seeds the scan-shape prop loosely; rows read only these fields.
 const SCAN_RESULT = {
   skills: SKILLS,
   scannedAt: 0,

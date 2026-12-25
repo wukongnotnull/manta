@@ -76,7 +76,7 @@ export function ArtifactsPageControls({
             'Search artifacts…'
           )}
           data-escape-clears-value={query !== '' ? 'true' : undefined}
-          className="h-8 w-[min(200px,42vw)] rounded-lg px-3 text-xs shadow-none md:text-xs"
+          className="w-[min(200px,42vw)]"
           onChange={(event) => onQueryChange(event.target.value)}
           onBlur={() => {
             if (query === '') {

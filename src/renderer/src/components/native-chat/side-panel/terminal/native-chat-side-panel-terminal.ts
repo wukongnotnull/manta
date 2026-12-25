@@ -1,3 +1,4 @@
+import { ownWorkspaceValues } from '@/lib/workspace/ownership/own-workspace-entries'
 import type { TerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-types'
 import { isEmbeddedTerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-embedded'
 import { closeTerminalTab } from '@/components/terminal/tab-lifecycle/terminal-tab-actions'
@@ -47,7 +48,7 @@ export function ensureNativeChatSidePanelTerminal(
 }
 
 function embeddedTerminalRows(ownerTabId?: string): TerminalTab[] {
-  return Object.values(useAppStore.getState().tabsByWorktree).flatMap((tabs) =>
+  return ownWorkspaceValues(useAppStore.getState().tabsByWorktree).flatMap((tabs) =>
     tabs.filter(
       (tab) =>
         isNativeChatSidePanelTerminal(tab) &&

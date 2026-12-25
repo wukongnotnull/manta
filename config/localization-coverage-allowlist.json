@@ -468,5 +468,82 @@
     "dynamic": false,
     "count": 1,
     "reason": "Shape of a Telegram bot token, not prose."
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcher.fixture-shared.tsx",
+    "kind": "object-property:label",
+    "text": "Low",
+    "dynamic": false,
+    "count": 2
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcher.fixture-shared.tsx",
+    "kind": "object-property:label",
+    "text": "Medium",
+    "dynamic": false,
+    "count": 2
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcher.fixture-shared.tsx",
+    "kind": "object-property:label",
+    "text": "High",
+    "dynamic": false,
+    "count": 2
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcher.fixture-shared.tsx",
+    "kind": "object-property:label",
+    "text": "XHigh",
+    "dynamic": false,
+    "count": 2
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcher.fixture-shared.tsx",
+    "kind": "object-property:label",
+    "text": "Model",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcher.fixture-shared.tsx",
+    "kind": "object-property:label",
+    "text": "Sonnet 4.6",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcher.fixture-shared.tsx",
+    "kind": "object-property:label",
+    "text": "Opus 4.6",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcher.fixture-shared.tsx",
+    "kind": "object-property:label",
+    "text": "Haiku 4.5",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcher.fixture-shared.tsx",
+    "kind": "object-property:label",
+    "text": "Effort",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcher.fixture-shared.tsx",
+    "kind": "object-property:label",
+    "text": "Default",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/native-chat/session/options/controls/NativeChatHarnessSwitcher.fixture-shared.tsx",
+    "kind": "object-property:label",
+    "text": "Max",
+    "dynamic": false,
+    "count": 1
   }
 ]

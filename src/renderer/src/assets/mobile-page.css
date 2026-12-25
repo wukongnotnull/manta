@@ -240,10 +240,6 @@
 }
 
 /* ---------- install disclosure ---------- */
-.mobile-page-root .mp-install {
-  margin-top: 12px;
-}
-
 .mobile-page-root .mp-install-body {
   display: flex;
   align-items: flex-start;

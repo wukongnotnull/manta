@@ -161,7 +161,8 @@ export function main(
     throw new Error(`Refusing to pass an unsafe diff base to React Doctor: ${base}`)
   }
   const { comparisonBase, rangesByFile } = collectAddedLineRanges(root, base, {
-    includePath: (file) => SOURCE_FILE_PATTERN.test(file)
+    // The prototype is an exploratory design preview kept outside product lint gates (.oxlintrc.json).
+    includePath: (file) => SOURCE_FILE_PATTERN.test(file) && !file.startsWith('prototype/')
   })
   const result = run(
     'react-doctor',

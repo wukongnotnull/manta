@@ -9,30 +9,30 @@ function SkeletonBar({ className }: { className?: string }): React.JSX.Element {
 }
 
 const CARD_SKELETONS = [
-  { id: 'row-1', name: 'w-32', description: 'w-56', pill: 'w-16' },
-  { id: 'row-2', name: 'w-40', description: 'w-48', pill: 'w-14' },
-  { id: 'row-3', name: 'w-28', description: 'w-64', pill: null },
-  { id: 'row-4', name: 'w-36', description: 'w-52', pill: 'w-20' },
-  { id: 'row-5', name: 'w-44', description: 'w-44', pill: 'w-16' }
+  { id: 'row-1', nameWidth: 'w-32', descriptionWidth: 'w-56', pillWidth: 'w-16' },
+  { id: 'row-2', nameWidth: 'w-40', descriptionWidth: 'w-48', pillWidth: 'w-14' },
+  { id: 'row-3', nameWidth: 'w-28', descriptionWidth: 'w-64', pillWidth: null },
+  { id: 'row-4', nameWidth: 'w-36', descriptionWidth: 'w-52', pillWidth: 'w-20' },
+  { id: 'row-5', nameWidth: 'w-44', descriptionWidth: 'w-44', pillWidth: 'w-16' }
 ] as const
 
 function SkeletonCard({
-  name,
-  description,
-  pill
+  nameWidth,
+  descriptionWidth,
+  pillWidth
 }: {
-  name: string
-  description: string
-  pill: string | null
+  nameWidth: string
+  descriptionWidth: string
+  pillWidth: string | null
 }): React.JSX.Element {
   return (
     <div className="mt-2.5 flex items-center gap-3 rounded-[10px] border border-border bg-card px-3.5 py-3">
       <SkeletonBar className="size-[34px] shrink-0 rounded-[9px]" />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <SkeletonBar className={cn('h-3', name)} />
-        <SkeletonBar className={cn('h-2.5', description)} />
+        <SkeletonBar className={cn('h-3', nameWidth)} />
+        <SkeletonBar className={cn('h-2.5', descriptionWidth)} />
       </div>
-      {pill ? <SkeletonBar className={cn('h-[18px] rounded-full', pill)} /> : null}
+      {pillWidth ? <SkeletonBar className={cn('h-[18px] rounded-full', pillWidth)} /> : null}
       <SkeletonBar className="h-6 w-11 shrink-0 rounded-full" />
     </div>
   )
@@ -78,9 +78,9 @@ export function AutomationsPageSkeleton({
               {CARD_SKELETONS.map((row) => (
                 <SkeletonCard
                   key={row.id}
-                  name={row.name}
-                  description={row.description}
-                  pill={row.pill}
+                  nameWidth={row.nameWidth}
+                  descriptionWidth={row.descriptionWidth}
+                  pillWidth={row.pillWidth}
                 />
               ))}
             </div>

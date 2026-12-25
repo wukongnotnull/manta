@@ -5,6 +5,7 @@
   "printWidth": 100,
   "trailingComma": "none",
   "ignorePatterns": [
+    "prototype/**",
     "cloud/**",
     "resources/licenses/**",
     "resources/plugins/launch/*/**",

@@ -43,9 +43,17 @@ import {
   NativeChatSidePanelMarkdown,
   type SidePanelMarkdownTabMeta
 } from './markdown/NativeChatSidePanelMarkdown'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
-import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
+import { useRuntimeHostStatusSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
+import {
+  resolveClientCreationActionPolicy,
+  runtimeHostsPagesOnThisDesktop
+} from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
+import { workspaceOwnerKeys } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
+import { runtimeEnvironmentIdOrLocalUnlessTwin } from '@/lib/workspace/ownership/worktree-runtime-owner'
+import { sharedBotHostFor } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
+import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
+import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 
 type SetSidePanelState = (action: SetStateAction<NativeChatSidePanelState>) => void
 
@@ -74,10 +82,52 @@ export function NativeChatSidePanel({
     'settings',
     (settings) => settings?.mobileEmulatorEnabled !== false
   )
-  const mobileEmulatorCreationEnabled = useAppStoreWithHostStatuses((state, statuses) => {
-    const policy = getClientCreationActionPolicy(state, worktreeId, statuses)
+  const floatingWorkspace = worktreeId === FLOATING_TERMINAL_WORKTREE_ID
+  const emulatorEnvironmentId = useAppStoreFields(workspaceOwnerKeys, (state) =>
+    floatingWorkspace ? null : runtimeEnvironmentIdOrLocalUnlessTwin(state, worktreeId)
+  )
+  const emulatorHostStatus = useRuntimeHostStatusSelector(
+    emulatorEnvironmentId,
+    (entry) => entry?.status ?? null
+  )
+  const settings = useAppStoreKey('settings')
+  const runtimeEnvironments = useAppStoreKey('runtimeEnvironments')
+  const emulatorStatusMap = useMemo(
+    () =>
+      emulatorEnvironmentId === null
+        ? new Map<string, { status: typeof emulatorHostStatus }>()
+        : new Map([[emulatorEnvironmentId, { status: emulatorHostStatus }]]),
+    [emulatorEnvironmentId, emulatorHostStatus]
+  )
+  const mobileEmulatorCreationEnabled = useMemo(() => {
+    if (!worktreeId) {
+      return false
+    }
+    const policy = resolveClientCreationActionPolicy({
+      surface: isPairedWebClientWindow() ? 'paired-web' : 'electron',
+      runtimeStatus: emulatorHostStatus,
+      floatingWorkspace,
+      runtimeHostsPagesOnThisDesktop:
+        emulatorEnvironmentId !== null &&
+        runtimeHostsPagesOnThisDesktop(
+          { runtimeEnvironments, settings },
+          emulatorEnvironmentId,
+          emulatorStatusMap
+        ),
+      sharedWorkspaceHost:
+        emulatorEnvironmentId !== null &&
+        sharedBotHostFor({ kind: 'environment', environmentId: emulatorEnvironmentId }) !== null
+    })
     return policy['mobile-emulator'].state === 'enabled'
-  })
+  }, [
+    worktreeId,
+    floatingWorkspace,
+    emulatorEnvironmentId,
+    emulatorHostStatus,
+    runtimeEnvironments,
+    settings,
+    emulatorStatusMap
+  ])
   const availableKinds = useMemo(
     () =>
       NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS.filter(
@@ -101,7 +151,7 @@ export function NativeChatSidePanel({
   }, [])
   const panelRef = useRef<HTMLElement | null>(null)
   const tablistRef = useRef<HTMLDivElement | null>(null)
-  const activeTab = state.tabs.find((tab) => tab.id === state.activeTabId) ?? null
+  const activeTab = state.tabs.find((tab) => tab.id === state.selectedTabId) ?? null
   const activeLabel = activeTab
     ? activeTab.kind === 'files' && filePreview
       ? basename(filePreview.path)
@@ -133,7 +183,7 @@ export function NativeChatSidePanel({
     tablistRef.current
       ?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
       ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  }, [state.activeTabId, state.tabs])
+  }, [state.selectedTabId, state.tabs])
 
   return (
     <aside
@@ -172,8 +222,8 @@ export function NativeChatSidePanel({
             aria-label={t('components.native-chat.sidePanel.tabs', 'Side panel tabs')}
             className="flex min-w-0 items-center gap-1 overflow-x-auto scrollbar-none"
             onKeyDown={(event) => {
-              const target = event.target as HTMLElement
-              if (target.getAttribute('role') !== 'tab' || !activeTab) {
+              const target = event.target instanceof HTMLElement ? event.target : null
+              if (!target || target.getAttribute('role') !== 'tab' || !activeTab) {
                 return
               }
               const index = state.tabs.findIndex((tab) => tab.id === activeTab.id)

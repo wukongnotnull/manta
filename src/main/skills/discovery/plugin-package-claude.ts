@@ -90,6 +90,7 @@ export async function scanClaudePluginPackages(args: {
   if (!installed || typeof installed !== 'object' || Array.isArray(installed)) {
     return []
   }
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the object check above narrows the parsed plugin map for index access.
   const record = installed as Record<string, unknown>
   const contexts: ClaudePluginScanContext[] = [{ settings: [userSettings] }]
   const projectSettings = await mapWithConcurrency(

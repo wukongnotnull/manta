@@ -28,6 +28,7 @@ const DEVICES: readonly PairedMobileDevice[] = [
 type ContentProps = React.ComponentProps<typeof MobilePageContent>
 
 function baseProps(overrides: Partial<ContentProps> = {}): ContentProps {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the fixture base supplies every required prop; the spread only overrides them.
   return {
     closeMobilePage: noop,
     copyInstallUrl: noop,

@@ -3,7 +3,7 @@ import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-
 import { useGitHubInbox } from './use-github-inbox'
 import { GitHubInbox } from './GitHubInbox'
 import { GitHubTypeSituation } from './GitHubTypeSituation'
-import { useTranslate } from '@/i18n/use-translate'
+import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
 import { X, Plus, RefreshCw } from 'lucide-react'
@@ -21,6 +21,7 @@ export function GitHubTasksHome({
   model: TaskPageComposerActionsModel
 }): React.JSX.Element {
   const t = useTranslate()
+  const intlLocale = useIntlLocale()
   const [tab, setTab] = useState<TabId>(model.githubMode === 'project' ? 'boards' : 'inbox')
   const inbox = useGitHubInbox(model, true)
   const inboxCount =
@@ -52,9 +53,11 @@ export function GitHubTasksHome({
       label: t('auto.components.TaskPage.tab.needsYou', 'Needs you'),
       badge: inboxCount
     },
-    { id: 'issues', label: 'Issues' },
-    { id: 'prs', label: 'Pull requests' },
-    ...(model.projectModeVisible ? [{ id: 'boards' as TabId, label: 'Projects' }] : [])
+    { id: 'issues', label: t('auto.components.TaskPage.tab.issues', 'Issues') },
+    { id: 'prs', label: t('auto.components.TaskPage.tab.pullRequests', 'Pull requests') },
+    ...(model.projectModeVisible
+      ? [{ id: 'boards' as const, label: t('auto.components.TaskPage.tab.projects', 'Projects') }]
+      : [])
   ]
 
   const openNewIssue = (): void => {
@@ -106,7 +109,6 @@ export function GitHubTasksHome({
             type="button"
             variant="default"
             size="sm"
-            className="h-7 gap-1 text-xs"
             aria-label={t('auto.components.TaskPage.d3d0998b7d', 'New GitHub issue')}
             disabled={!model.newIssueTargetRepo}
             onClick={openNewIssue}
@@ -137,6 +139,7 @@ export function GitHubTasksHome({
           aria-label={t('auto.components.TaskPage.tab.aria', 'Task situations')}
         >
           {tabs.map((item) => (
+            // oxlint-disable-next-line manta/shared-controls -- underline tab navigation with aria-current and a bottom indicator has no shared control.
             <button
               key={item.id}
               type="button"
@@ -152,7 +155,7 @@ export function GitHubTasksHome({
               {item.label}
               {item.badge != null && item.badge > 0 ? (
                 <span className="rounded-full bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground tabular-nums">
-                  {item.badge.toLocaleString()}
+                  {item.badge.toLocaleString(intlLocale)}
                 </span>
               ) : null}
               {tab === item.id ? (

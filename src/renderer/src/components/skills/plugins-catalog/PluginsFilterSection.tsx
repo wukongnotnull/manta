@@ -6,6 +6,7 @@ import { isProjectScope, parentScopeOf, type PluginScopeFilter } from './plugin-
 import type { PluginCapabilityGroup } from './plugin-grouping'
 
 function pluginToolLabel(owner: string): string {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the label map is a partial catalog; unknown owners fall back to their id.
   return (AI_VAULT_AGENT_LABELS as Record<string, string>)[owner] ?? owner
 }
 
@@ -92,11 +93,11 @@ export function PluginsFilterSection({
           label={t('auto.components.skills.plugins.scopeRow', 'Scope')}
           ariaLabel={t('auto.components.skills.plugins.scopeRow', 'Scope')}
           value={parentScope}
-          onChange={(scope) => onFiltersChange({ ...filters, scope: scope as PluginScopeFilter })}
+          onChange={(scope) => onFiltersChange({ ...filters, scope })}
           options={[
-            { value: 'all', ...scopeValue('all') },
-            { value: 'user', ...scopeValue('user') },
-            ...(projectSupported ? [{ value: 'project', ...scopeValue('project') }] : [])
+            { value: 'all' as const, ...scopeValue('all') },
+            { value: 'user' as const, ...scopeValue('user') },
+            ...(projectSupported ? [{ value: 'project' as const, ...scopeValue('project') }] : [])
           ]}
         />
         {parentScope === 'user' ? (
@@ -104,10 +105,10 @@ export function PluginsFilterSection({
             label={t('auto.components.skills.plugins.sourceSubRow', 'Origin')}
             ariaLabel={t('auto.components.skills.plugins.sourceSubRow', 'Origin')}
             value={filters.scope}
-            onChange={(scope) => onFiltersChange({ ...filters, scope: scope as PluginScopeFilter })}
+            onChange={(scope) => onFiltersChange({ ...filters, scope })}
             options={[
-              { value: 'builtin', ...scopeValue('builtin') },
-              { value: 'external', ...scopeValue('external') }
+              { value: 'builtin' as const, ...scopeValue('builtin') },
+              { value: 'external' as const, ...scopeValue('external') }
             ]}
           />
         ) : null}
@@ -116,10 +117,10 @@ export function PluginsFilterSection({
             label={t('auto.components.skills.plugins.sharingSubRow', 'Sharing')}
             ariaLabel={t('auto.components.skills.plugins.sharingSubRow', 'Sharing')}
             value={filters.scope}
-            onChange={(scope) => onFiltersChange({ ...filters, scope: scope as PluginScopeFilter })}
+            onChange={(scope) => onFiltersChange({ ...filters, scope })}
             options={[
-              { value: 'shared', ...scopeValue('shared') },
-              { value: 'local', ...scopeValue('local') }
+              { value: 'shared' as const, ...scopeValue('shared') },
+              { value: 'local' as const, ...scopeValue('local') }
             ]}
           />
         ) : null}

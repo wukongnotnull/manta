@@ -1,3 +1,4 @@
+import { ownWorkspaceValues } from '@/lib/workspace/ownership/own-workspace-entries'
 import { ORCA_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
 import type { BrowserWorkspace } from '../../../../../../shared/browser/workspaces/browser-workspace-types'
 import { appStoreActions } from '@/store/actions'
@@ -22,7 +23,7 @@ export function ensureNativeChatSidePanelBrowser(worktreeId: string): BrowserWor
 }
 
 export function closeNativeChatSidePanelBrowsers(): void {
-  for (const workspaces of Object.values(useAppStore.getState().browserTabsByWorktree)) {
+  for (const workspaces of ownWorkspaceValues(useAppStore.getState().browserTabsByWorktree)) {
     for (const workspace of workspaces) {
       if (isNativeChatSidePanelBrowser(workspace)) {
         appStoreActions.closeBrowserTab(workspace.id, { reason: 'cleanup' })

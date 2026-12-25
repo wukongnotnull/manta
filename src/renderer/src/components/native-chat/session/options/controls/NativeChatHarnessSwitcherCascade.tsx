@@ -112,8 +112,10 @@ function EffortMenuItems({
   const checkedEffort = selectedModel ? (selectedEffort ?? modelRow.defaultEffort) : undefined
   return (
     <>
-      <DropdownMenuLabel className="truncate">
-        {t('components.native-chat.modelPicker.reasoning', 'Reasoning')} · {modelRow.label}
+      <DropdownMenuLabel>
+        <span className="block truncate">
+          {t('components.native-chat.modelPicker.reasoning', 'Reasoning')} · {modelRow.label}
+        </span>
       </DropdownMenuLabel>
       {loading ? (
         <DropdownMenuItem disabled>
@@ -186,7 +188,7 @@ function CascadeModelRow({
       <DropdownMenuSubContent
         collisionPadding={8}
         alignOffset={-5}
-        className="flex min-w-44 max-w-64 flex-col gap-0.5 p-1"
+        className="flex min-w-44 max-w-64 flex-col"
       >
         <EffortMenuItems
           entry={entry}

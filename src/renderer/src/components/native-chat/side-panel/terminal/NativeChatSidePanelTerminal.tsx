@@ -64,6 +64,7 @@ function EmbeddedTerminalHost({
     }
     try {
       ensureNativeChatSidePanelTerminal(worktreeId, cwd, ownerTabId)
+      // oxlint-disable-next-line react-doctor/no-adjust-state-on-prop-change -- this effect synchronizes the external terminal host; recording its outcome is part of that sync, not derived render state.
       setCreateError(null)
     } catch (error) {
       setCreateError(error instanceof Error ? error.message : String(error))
@@ -137,7 +138,7 @@ export function NativeChatSidePanelTerminal({
 }): React.JSX.Element {
   const t = useTranslate()
   const ownerTabId = useContext(NativeChatViewTabContext)?.tabId ?? null
-  const [hosts, setHosts] = useState<TerminalHost[]>(() =>
+  const [terminalEntries, setTerminalEntries] = useState<TerminalHost[]>(() =>
     worktreeId ? [{ worktreeId, ownerTabId }] : []
   )
   useEffect(() => {
@@ -145,14 +146,14 @@ export function NativeChatSidePanelTerminal({
       return
     }
     const next = { worktreeId, ownerTabId }
-    setHosts((current) =>
+    setTerminalEntries((current) =>
       current.some((host) => hostKey(host) === hostKey(next)) ? current : [...current, next]
     )
   }, [ownerTabId, worktreeId])
 
   return (
     <>
-      {hosts.map((host) => (
+      {terminalEntries.map((host) => (
         <EmbeddedTerminalHost
           key={hostKey(host)}
           worktreeId={host.worktreeId}

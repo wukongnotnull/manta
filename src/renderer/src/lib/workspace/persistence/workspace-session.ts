@@ -232,8 +232,9 @@ export function buildTerminalSessionData(
   const deferredSshSessions = snapshot.deferredSshSessionIdsByTabId ?? {}
   const restoredSessionId = (tabId: string): string | undefined =>
     lastKnown[tabId] || pendingReconnect[tabId] || deferredSshSessions[tabId]
-  const hasReconnectableSession = (tab: { id: string; ptyId: string | null }): boolean =>
-    !isEmbeddedTerminalTab(tab as { embeddedIn?: 'native-chat-side-panel' }) &&
+  type ReconnectTab = { id: string; ptyId: string | null; embeddedIn?: 'native-chat-side-panel' }
+  const hasReconnectableSession = (tab: ReconnectTab): boolean =>
+    !isEmbeddedTerminalTab(tab) &&
     (hasLivePty(tab.id) || (!tab.ptyId && Boolean(restoredSessionId(tab.id))))
 
   const activeWorktreeIdsOnShutdown = Object.entries(tabsByWorktree)

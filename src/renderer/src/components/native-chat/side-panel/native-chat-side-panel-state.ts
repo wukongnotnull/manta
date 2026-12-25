@@ -35,7 +35,7 @@ export type NativeChatSidePanelTab = {
 export type NativeChatSidePanelState = {
   open: boolean
   tabs: readonly NativeChatSidePanelTab[]
-  activeTabId: string | null
+  selectedTabId: string | null
   /** Null keeps the default share of the session row; a number is a width the user dragged. */
   width: number | null
   expanded: boolean
@@ -48,7 +48,7 @@ export const NATIVE_CHAT_SIDE_PANEL_RESERVED_WIDTH = 640
 export const DEFAULT_NATIVE_CHAT_SIDE_PANEL_STATE: NativeChatSidePanelState = {
   open: false,
   tabs: [],
-  activeTabId: null,
+  selectedTabId: null,
   width: null,
   expanded: false
 }
@@ -74,7 +74,7 @@ export function openNativeChatSidePanelKind(
     ...state,
     open: true,
     tabs: state.tabs.some((tab) => tab.id === id) ? state.tabs : [...state.tabs, { id, kind }],
-    activeTabId: id
+    selectedTabId: id
   }
 }
 
@@ -83,7 +83,7 @@ export function toggleNativeChatSidePanelKind(
   state: NativeChatSidePanelState,
   kind: NativeChatSidePanelKind
 ): NativeChatSidePanelState {
-  return state.open && state.activeTabId === sidePanelTabId(kind)
+  return state.open && state.selectedTabId === sidePanelTabId(kind)
     ? { ...state, open: false }
     : openNativeChatSidePanelKind(state, kind)
 }
@@ -92,10 +92,10 @@ export function selectNativeChatSidePanelTab(
   state: NativeChatSidePanelState,
   tabId: string
 ): NativeChatSidePanelState {
-  if (state.activeTabId === tabId || !state.tabs.some((tab) => tab.id === tabId)) {
+  if (state.selectedTabId === tabId || !state.tabs.some((tab) => tab.id === tabId)) {
     return state
   }
-  return { ...state, activeTabId: tabId }
+  return { ...state, selectedTabId: tabId }
 }
 
 /** Closing the active tab focuses the last remaining tab, as the prototype does. */
@@ -107,8 +107,9 @@ export function closeNativeChatSidePanelTab(
     return state
   }
   const tabs = state.tabs.filter((tab) => tab.id !== tabId)
-  const activeTabId = state.activeTabId === tabId ? (tabs.at(-1)?.id ?? null) : state.activeTabId
-  return { ...state, tabs, activeTabId }
+  const selectedTabId =
+    state.selectedTabId === tabId ? (tabs.at(-1)?.id ?? null) : state.selectedTabId
+  return { ...state, tabs, selectedTabId }
 }
 
 export function closeOtherNativeChatSidePanelTabs(
@@ -116,13 +117,13 @@ export function closeOtherNativeChatSidePanelTabs(
   tabId: string
 ): NativeChatSidePanelState {
   const kept = state.tabs.filter((tab) => tab.id === tabId)
-  return kept.length === 0 ? state : { ...state, tabs: kept, activeTabId: tabId }
+  return kept.length === 0 ? state : { ...state, tabs: kept, selectedTabId: tabId }
 }
 
 export function closeAllNativeChatSidePanelTabs(
   state: NativeChatSidePanelState
 ): NativeChatSidePanelState {
-  return state.tabs.length === 0 ? state : { ...state, tabs: [], activeTabId: null }
+  return state.tabs.length === 0 ? state : { ...state, tabs: [], selectedTabId: null }
 }
 
 export function moveNativeChatSidePanelTab(
@@ -150,6 +151,7 @@ function readPersisted(): PersistedSidePanel | null {
     if (typeof saved !== 'object' || saved === null) {
       return null
     }
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the object check above narrows the persisted JSON for index access.
     const { open, width } = saved as Record<string, unknown>
     return {
       open: open === true,

@@ -45,6 +45,7 @@ export function AutomationCardShell({
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- the card row nests interactive controls (switch, menu) that a real <button> cannot contain; role=button on the shell is required. */}
         <div
           role="button"
           tabIndex={0}

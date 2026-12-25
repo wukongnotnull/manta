@@ -13,6 +13,7 @@ import { pluginScopeText } from './plugin-scope-text'
 import type { PluginCapabilityGroup } from './plugin-grouping'
 
 function ownerLabel(owner: string): string {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the label map is a partial catalog; unknown owners fall back to their id.
   return (AI_VAULT_AGENT_LABELS as Record<string, string>)[owner] ?? owner
 }
 
@@ -47,8 +48,8 @@ export function PluginDetailDialog({
                 {group.description ??
                   t('auto.components.skills.plugins.noDescription', 'No description')}
               </p>
-              {group.records.map((record, index) => (
-                <section key={index} className="mt-1 border-t border-border py-3 break-words">
+              {group.records.map((record) => (
+                <section key={record.id} className="mt-1 border-t border-border py-3 break-words">
                   <strong className="font-medium">
                     {ownerLabel(record.owner)} · {pluginScopeText(record, t)}
                   </strong>

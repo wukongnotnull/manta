@@ -182,7 +182,7 @@ export function PluginCompactCard({
             {facts.length > 0 ? (
               <p className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] tabular-nums text-muted-foreground">
                 {facts.map((fact, index) => (
-                  <span key={index} className="flex items-center gap-1.5">
+                  <span key={fact} className="flex items-center gap-1.5">
                     {index > 0 ? <span aria-hidden>·</span> : null}
                     <span className="truncate">{fact}</span>
                   </span>

@@ -22,6 +22,7 @@ export function CapabilitiesKindTabs({
         const active = key === kind
         const count = counts[key]
         return (
+          // oxlint-disable-next-line manta/shared-controls -- the catalog kind switcher is an underline tab strip at 13.5px with counts, a bespoke treatment no shared variant covers.
           <button
             key={key}
             type="button"

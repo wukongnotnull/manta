@@ -46,8 +46,10 @@ export function useSidePanelMarkdownDocument({
   const autoSaveTimerRef = useRef<number | null>(null)
   const justSavedTimerRef = useRef<number | null>(null)
 
-  persistRef.current = persist
-  onUserEditRef.current = onUserEdit
+  useEffect(() => {
+    persistRef.current = persist
+    onUserEditRef.current = onUserEdit
+  })
 
   const globalAutoSave = useAppStoreKey('settings', (settings) => settings?.editorAutoSave === true)
   const markdownAutoSave = useAppStoreKey(
@@ -55,6 +57,19 @@ export function useSidePanelMarkdownDocument({
     (settings) => settings?.markdownAutoSave !== false
   )
   const autoSaveEnabled = globalAutoSave || markdownAutoSave
+
+  // Render-adjust on document change (react.dev pattern); refs and timers sync in the effect below.
+  const [prevSession, setPrevSession] = useState({ fileId, initialContent })
+  if (prevSession.fileId !== fileId || prevSession.initialContent !== initialContent) {
+    setPrevSession({ fileId, initialContent })
+    const next = initialContent ?? ''
+    setDraftContent(next)
+    setSavedContent(next)
+    setDirtyHint(false)
+    setSaving(false)
+    setJustSaved(false)
+    setSaveError(null)
+  }
 
   useEffect(() => {
     activeFileIdRef.current = fileId
@@ -69,13 +84,7 @@ export function useSidePanelMarkdownDocument({
     const next = initialContent ?? ''
     latestContentRef.current = next
     savedContentRef.current = next
-    setDraftContent(next)
-    setSavedContent(next)
-    setDirtyHint(false)
-    setSaving(false)
     savingRef.current = false
-    setJustSaved(false)
-    setSaveError(null)
   }, [fileId, initialContent])
 
   useEffect(
@@ -131,11 +140,17 @@ export function useSidePanelMarkdownDocument({
       savingRef.current = true
       setSaving(true)
       setSaveError(null)
+      let saveOutcome: 'saved' | 'file-changed' | 'failed'
+      let saveErrorMessage: string | null = null
       try {
         await persistRef.current(target)
-        if (activeFileIdRef.current !== capturedFileId) {
-          return true
-        }
+        saveOutcome = activeFileIdRef.current !== capturedFileId ? 'file-changed' : 'saved'
+      } catch (error) {
+        saveOutcome = 'failed'
+        saveErrorMessage = error instanceof Error ? error.message : String(error)
+      }
+      const sameFile = activeFileIdRef.current === capturedFileId
+      if (saveOutcome === 'saved') {
         savedContentRef.current = target
         setSavedContent(target)
         if (latestContentRef.current === target) {
@@ -146,20 +161,18 @@ export function useSidePanelMarkdownDocument({
           window.clearTimeout(justSavedTimerRef.current)
         }
         justSavedTimerRef.current = window.setTimeout(() => setJustSaved(false), 1500)
-        return true
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error)
-        if (activeFileIdRef.current === capturedFileId) {
+      } else if (saveOutcome === 'failed') {
+        const message = saveErrorMessage ?? 'Save failed'
+        if (sameFile) {
           setSaveError(message)
         }
         toast.error(message)
-        return false
-      } finally {
-        if (activeFileIdRef.current === capturedFileId) {
-          setSaving(false)
-        }
-        savingRef.current = false
       }
+      if (sameFile) {
+        setSaving(false)
+      }
+      savingRef.current = false
+      return saveOutcome !== 'failed'
     },
     [canSave]
   )

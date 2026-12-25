@@ -3560,8 +3560,6 @@
       "8504ddf267": "Uygulama çalışmaya devam ediyor. Kabuğu yeniden deneyin veya çökme ayrıntılarını bildirmek için menüyü kullanın.",
       "df1d56bf87": "Çalışma alanı kabuğu bir hatayla karşılaştı.",
       "9e0b441a91": "Sağ kenar çubuğunu aç/kapat",
-      "e81217c1b7": "Uygulama Adını Gizle",
-      "5096cbbc86": "Manta",
       "8b0b8eb54f": "Uygulama menüsü",
       "caea5b51b9": "Şimdi yeniden başlat",
       "0a9e810705": "Değişiklikler yeniden başlatana kadar kaydedilmeyecek. Önceki sekmeleriniz diskte güvende.",
@@ -9325,7 +9323,6 @@
           "2991a0106c": "Yardım",
           "4e8f5710d3": "Orca yeniden başlatılamadı.",
           "5161eef55d": "Orca yeniden başlatılıyor…",
-          "b7e4d2a19c": "Başlangıç",
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {

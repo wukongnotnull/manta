@@ -1,4 +1,5 @@
 import { cn } from '@/lib/class-names'
+import { useIntlLocale } from '@/i18n/use-translate'
 import { Check, ChevronDown } from 'lucide-react'
 import {
   DropdownMenu,
@@ -18,7 +19,9 @@ export function Pill({
   active: boolean
   onClick: () => void
 }): React.JSX.Element {
+  const intlLocale = useIntlLocale()
   return (
+    // oxlint-disable-next-line manta/shared-controls -- inverted-active filter pill (foreground fill on active) is a bespoke prototype control.
     <button
       type="button"
       aria-pressed={active}
@@ -36,7 +39,7 @@ export function Pill({
           className={cn('tabular-nums', active ? 'text-background/70' : 'text-muted-foreground')}
         >
           {' '}
-          {count.toLocaleString()}
+          {count.toLocaleString(intlLocale)}
         </span>
       ) : null}
     </button>
@@ -82,6 +85,7 @@ export function FacetSelect({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- the 12px facet trigger with a 10px chevron matches the prototype's filter row, below shared control sizes. */}
         <button
           type="button"
           className={cn(
@@ -93,7 +97,7 @@ export function FacetSelect({
           <ChevronDown className="size-2.5" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="scrollbar-sleek max-h-72 overflow-y-auto">
+      <DropdownMenuContent align="end">
         {options.map((option) => (
           <DropdownMenuItem key={option} onClick={() => onSelect(option)}>
             <span className="flex-1 truncate">{option}</span>

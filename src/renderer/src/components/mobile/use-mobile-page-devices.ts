@@ -10,6 +10,58 @@ import {
 } from './paired-mobile-devices'
 import { translate } from '@/i18n/i18n'
 
+type RevokeMobileDeviceArgs = {
+  deviceId: string
+  revokingDeviceIdsRef: React.RefObject<Set<string>>
+  setRevokingDeviceIds: React.Dispatch<React.SetStateAction<string[]>>
+  mountedRef: React.RefObject<boolean>
+  refreshDevices: (options?: { force?: boolean }) => Promise<unknown>
+}
+
+async function revokeMobileDevice(args: RevokeMobileDeviceArgs): Promise<void> {
+  const { deviceId, revokingDeviceIdsRef, setRevokingDeviceIds, mountedRef, refreshDevices } = args
+  // Ref, not a state updater: React may defer the updater past this check.
+  if (revokingDeviceIdsRef.current.has(deviceId)) {
+    return
+  }
+  revokingDeviceIdsRef.current.add(deviceId)
+  setRevokingDeviceIds((prev) => [...prev, deviceId])
+  const finish = (): void => {
+    revokingDeviceIdsRef.current.delete(deviceId)
+    if (mountedRef.current) {
+      setRevokingDeviceIds((prev) => prev.filter((id) => id !== deviceId))
+    }
+  }
+  let revoked = false
+  try {
+    ;({ revoked } = await window.api.mobile.revokeDevice({ deviceId }))
+  } catch {
+    revoked = false
+  }
+  // revoked=false is failure; do not refresh, announce success or route away.
+  if (!revoked) {
+    if (mountedRef.current) {
+      toast.error(
+        translate('auto.components.mobile.MobilePage.4e1eb5d55c', 'Failed to revoke device')
+      )
+    }
+    finish()
+    return
+  }
+  try {
+    // Re-read authoritative devices because another phone may have paired meanwhile.
+    await refreshDevices({ force: true })
+  } catch (err) {
+    console.error('mobile.listDevices failed after revoke', err)
+    const nextDevices = getPairedMobileDevicesSnapshot().filter((d) => d.deviceId !== deviceId)
+    replacePairedMobileDevices(nextDevices)
+  }
+  if (mountedRef.current) {
+    toast.success(translate('auto.components.settings.MobilePane.2e3dd0bc29', 'Device revoked'))
+  }
+  finish()
+}
+
 /**
  * Flat mobile page device state: the pairing code is always on screen, so polling
  * runs against a rolling baseline that re-arms whenever the count changes.
@@ -61,47 +113,14 @@ export function useMobilePageDevices(): {
   })
 
   const revokeDevice = useCallback(
-    async (deviceId: string) => {
-      // Ref, not a state updater: React may defer the updater past this check.
-      if (revokingDeviceIdsRef.current.has(deviceId)) {
-        return
-      }
-      revokingDeviceIdsRef.current.add(deviceId)
-      setRevokingDeviceIds((prev) => [...prev, deviceId])
-      try {
-        const { revoked } = await window.api.mobile.revokeDevice({ deviceId })
-        // revoked=false is failure; do not refresh, announce success or route away.
-        if (!revoked) {
-          throw new Error('mobile.revokeDevice returned revoked=false')
-        }
-        try {
-          // Re-read authoritative devices because another phone may have paired meanwhile.
-          await refreshDevices({ force: true })
-        } catch (err) {
-          console.error('mobile.listDevices failed after revoke', err)
-          const nextDevices = getPairedMobileDevicesSnapshot().filter(
-            (d) => d.deviceId !== deviceId
-          )
-          replacePairedMobileDevices(nextDevices)
-        }
-        if (mountedRef.current) {
-          toast.success(
-            translate('auto.components.settings.MobilePane.2e3dd0bc29', 'Device revoked')
-          )
-        }
-      } catch {
-        if (mountedRef.current) {
-          toast.error(
-            translate('auto.components.mobile.MobilePage.4e1eb5d55c', 'Failed to revoke device')
-          )
-        }
-      } finally {
-        revokingDeviceIdsRef.current.delete(deviceId)
-        if (mountedRef.current) {
-          setRevokingDeviceIds((prev) => prev.filter((id) => id !== deviceId))
-        }
-      }
-    },
+    (deviceId: string) =>
+      revokeMobileDevice({
+        deviceId,
+        revokingDeviceIdsRef,
+        setRevokingDeviceIds,
+        mountedRef,
+        refreshDevices
+      }),
     [mountedRef, refreshDevices]
   )
 

@@ -1,3 +1,4 @@
+import { ownWorkspaceValues } from '@/lib/workspace/ownership/own-workspace-entries'
 import { redactBrowserMetadata } from '../../../../../shared/browser/browser-metadata-redaction'
 import { isEmbeddedBrowserWorkspace } from '../../../../../shared/browser/workspaces/browser-workspace-embedded'
 import type {
@@ -13,7 +14,7 @@ export function withoutEmbeddedBrowserPages(
   browserTabsByWorktree: Record<string, BrowserWorkspace[]>
 ): Record<string, BrowserPage[]> {
   const embeddedWorkspaceIds = new Set(
-    Object.values(browserTabsByWorktree)
+    ownWorkspaceValues(browserTabsByWorktree)
       .flat()
       .filter(isEmbeddedBrowserWorkspace)
       .map((tab) => tab.id)

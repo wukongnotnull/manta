@@ -44,9 +44,10 @@ export function MobileInstallSection({
         userToggledRef.current = true
         setOpen(next)
       }}
-      className="mp-install"
+      className="mt-3"
     >
       <CollapsibleTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- mobile-pane disclosure uses the scoped mp-* stylesheet rather than the tailwind shared-control system. */}
         <button type="button" className="mp-disclosure-trigger">
           {t(
             'auto.components.mobile.MobileInstallSection.needApp',

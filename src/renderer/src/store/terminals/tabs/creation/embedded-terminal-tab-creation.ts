@@ -1,3 +1,4 @@
+import { ownWorkspaceEntries } from '@/lib/workspace/ownership/own-workspace-entries'
 import { singlePaneLayoutSnapshot } from '../../layout/terminal-single-pane-layout'
 import { replaceTabBuckets } from '../../../record-transitions/keyed-record-transitions'
 import { applyRecordOperations } from './terminal-companion-record-operations'
@@ -40,7 +41,7 @@ export function createEmbeddedTerminalTabActions(
     },
     claimEmbeddedTerminalTabOwner: (tabId, ownerTabId) => {
       set((current) => {
-        for (const [worktreeId, tabs] of Object.entries(current.tabsByWorktree)) {
+        for (const [worktreeId, tabs] of ownWorkspaceEntries(current.tabsByWorktree)) {
           const index = tabs.findIndex(
             (tab) =>
               tab.id === tabId &&

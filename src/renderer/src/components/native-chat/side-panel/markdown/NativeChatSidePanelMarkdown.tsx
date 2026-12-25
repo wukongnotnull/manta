@@ -80,7 +80,12 @@ export function NativeChatSidePanelMarkdown({
   const worktree = useWorktreeById(worktreeId)
   const root = workspaceFileRoot(worktree)
 
-  const [activeDoc, setActiveDoc] = useState<ActiveMarkdownDocument | null>(null)
+  const [activeDocState, setActiveDoc] = useState<ActiveMarkdownDocument | null>(null)
+  // A workspace-scoped document is only valid inside its own workspace.
+  const activeDoc =
+    activeDocState?.kind === 'workspace' && activeDocState.worktreeId !== worktreeId
+      ? null
+      : activeDocState
   const [load, setLoad] = useState<DocumentLoadState | null>(null)
   const [viewMode, setViewMode] = useState<SidePanelMarkdownViewMode>('rich')
   const [workspaceDocs, setWorkspaceDocs] = useState<MarkdownDocument[]>([])
@@ -95,26 +100,19 @@ export function NativeChatSidePanelMarkdown({
       return
     }
     setDocsLoading(true)
+    let docs: Awaited<ReturnType<typeof listSidePanelMarkdownDocuments>> = []
     try {
-      const docs = await listSidePanelMarkdownDocuments(worktreeId, root)
-      setWorkspaceDocs(docs)
+      docs = await listSidePanelMarkdownDocuments(worktreeId, root)
     } catch {
-      setWorkspaceDocs([])
-    } finally {
-      setDocsLoading(false)
+      docs = []
     }
+    setWorkspaceDocs(docs)
+    setDocsLoading(false)
   }, [root, worktreeId])
 
   useEffect(() => {
     void refreshWorkspaceDocs()
   }, [refreshWorkspaceDocs])
-
-  // Clear workspace-scoped document when switching to a different workspace.
-  useEffect(() => {
-    setActiveDoc((current) =>
-      current?.kind === 'workspace' && current.worktreeId !== worktreeId ? null : current
-    )
-  }, [worktreeId])
 
   useEffect(
     () => () => {
@@ -247,9 +245,8 @@ export function NativeChatSidePanelMarkdown({
       void refreshWorkspaceDocs()
     } catch (error) {
       toast.error(error instanceof Error ? error.message : String(error))
-    } finally {
-      setCreating(false)
     }
+    setCreating(false)
   }
 
   const handleOpenLocalFile = async (): Promise<void> => {

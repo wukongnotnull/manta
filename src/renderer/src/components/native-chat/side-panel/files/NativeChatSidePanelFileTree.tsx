@@ -100,6 +100,7 @@ export function NativeChatSidePanelFileTree({
           </p>
         ) : (
           rows.map((row) => (
+            // oxlint-disable-next-line manta/shared-controls -- tree rows carry role=treeitem with aria-level/expanded tree semantics and fill composite file-tree chrome no shared button provides.
             <button
               key={row.path}
               type="button"

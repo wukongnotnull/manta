@@ -39,6 +39,7 @@ function AutomationRunCard({
     .filter(Boolean)
     .join(' · ')
   return (
+    // oxlint-disable-next-line manta/shared-controls -- run rows are full-width composite cards (status, title, timing), not shared button treatments.
     <button
       type="button"
       data-testid="automation-runs-row"

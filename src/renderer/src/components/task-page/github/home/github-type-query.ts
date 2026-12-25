@@ -40,6 +40,7 @@ export function readTypeQuery(rawQuery: string): TypeQueryModel {
     }
     const sortMatch = token.match(SORT_RE)
     if (sortMatch) {
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: SORT_RE only matches the sort field and direction pairs that form valid keys.
       sort = `${sortMatch[1]}-${sortMatch[2]}` as TypeSortKey
       continue
     }

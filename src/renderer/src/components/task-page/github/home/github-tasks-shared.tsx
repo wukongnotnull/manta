@@ -1,7 +1,7 @@
 import type { GitHubWorkItem } from '../../../../../../shared/github/work-items/work-item-types'
 import { formatRelativeTime } from '../../task-page-source-context'
 import { cn } from '@/lib/class-names'
-import { useTranslate } from '@/i18n/use-translate'
+import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { ArrowUpRight } from 'lucide-react'
 
@@ -34,6 +34,7 @@ export function ChecksBadge({
       tone: 'text-amber-600 dark:text-amber-400'
     }
   } as const
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the undefined check below handles statuses outside the map.
   const m = map[status as keyof typeof map]
   if (!m) {
     return null
@@ -65,6 +66,7 @@ export function TaskRowShell({
 }): React.JSX.Element {
   return (
     <div className="group/taskrow relative rounded-lg transition-colors hover:bg-accent/60">
+      {/* oxlint-disable-next-line manta/shared-controls -- a native button cannot nest the row's own start action; the row needs button semantics on a container. */}
       <div
         role="button"
         tabIndex={0}
@@ -83,24 +85,27 @@ export function TaskRowShell({
         {children}
       </div>
       {onStart ? (
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          onClick={(event) => {
-            event.stopPropagation()
-            onStart()
-          }}
+        <span
           className={cn(
-            'absolute top-1/2 right-2 z-[2] h-7 -translate-y-1/2 gap-1 text-xs',
+            'absolute top-1/2 right-2 z-[2] -translate-y-1/2',
             dense
               ? 'opacity-0 transition-opacity group-hover/taskrow:opacity-100 group-focus-within/taskrow:opacity-100'
               : ''
           )}
         >
-          {startLabel}
-          <ArrowUpRight className="size-3" />
-        </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={(event) => {
+              event.stopPropagation()
+              onStart()
+            }}
+          >
+            {startLabel}
+            <ArrowUpRight className="size-3" />
+          </Button>
+        </span>
       ) : null}
     </div>
   )
@@ -115,13 +120,14 @@ export function TaskSectionHead({
   title: string
   count?: number
 }): React.JSX.Element {
+  const intlLocale = useIntlLocale()
   return (
     <div className="flex items-center gap-1.5 px-1 pt-4 pb-1.5">
       <span className="text-muted-foreground [&>svg]:size-3.5">{icon}</span>
       <span className="text-[12.5px] font-medium text-foreground/80">{title}</span>
       {count != null && count > 0 ? (
         <span className="text-[11.5px] text-muted-foreground tabular-nums">
-          {count.toLocaleString()}
+          {count.toLocaleString(intlLocale)}
         </span>
       ) : null}
     </div>

@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ActivityPortalContainer } from '@/components/ui/activity-portal-container'
 import { useTranslate } from '@/i18n/use-translate'
-import { useAppStore } from '@/store'
-import { useAppStoreEntry } from '@/store/use-app-store-keys'
+import { useAppStoreEntry, useAppStoreFields } from '@/store/use-app-store-keys'
+import { workspaceOwnerKeys } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
 import {
   structuredAgentSessionOwnerForTab,
   structuredAgentSessionTargetForHost
@@ -45,6 +45,7 @@ function findSideChatTab(
       entry.entityId === link.sessionId &&
       (entry.executionHostId === undefined || entry.executionHostId === link.executionHostId)
   )
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the isStructuredTab and agentSessionAgent checks above narrow the tab to the side-chat shape.
   return tab && isStructuredTab(tab) && tab.agentSessionAgent ? (tab as SideChatTab) : null
 }
 
@@ -134,8 +135,8 @@ function SideChatStart({ source }: { source: NativeChatSideChatSource }): React.
               <Button
                 type="submit"
                 variant="composer-primary"
-                size="icon-sm"
-                className="shrink-0 rounded-full"
+                size="icon-round-compact"
+                className="shrink-0"
                 aria-label={sendLabel}
                 disabled={!canSend}
               >
@@ -164,7 +165,9 @@ function EmbeddedSideChat({
   tab: SideChatTab
   visible: boolean
 }): React.JSX.Element | null {
-  const owner = useAppStore((state) => structuredAgentSessionOwnerForTab(state, tab))
+  const owner = useAppStoreFields(workspaceOwnerKeys, (state) =>
+    structuredAgentSessionOwnerForTab(state, tab)
+  )
   const target = useMemo(() => structuredAgentSessionTargetForHost(owner), [owner])
   const conversationKey = `${owner}:${tab.entityId}`
   const viewTab = useMemo(

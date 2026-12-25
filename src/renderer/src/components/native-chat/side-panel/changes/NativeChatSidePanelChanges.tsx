@@ -26,6 +26,7 @@ import {
 } from './native-chat-side-panel-changes'
 import { NativeChatSidePanelChangeRow } from './NativeChatSidePanelChangeRow'
 import type { SidePanelDiffDisplay } from './NativeChatSidePanelFileDiff'
+import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 
 type Listing =
   | { status: 'loading' }
@@ -115,18 +116,18 @@ export function NativeChatSidePanelChanges({
     if (!visible || !enabled || isActiveWorktree) {
       return
     }
-    const timer = window.setInterval(() => {
-      if (!document.hidden) {
-        setPollTick((tick) => tick + 1)
-      }
-    }, INACTIVE_WORKSPACE_POLL_MS)
-    return () => window.clearInterval(timer)
+    return installWindowVisibilityInterval({
+      run: () => setPollTick((tick) => tick + 1),
+      intervalMs: INACTIVE_WORKSPACE_POLL_MS,
+      slowWhileUnfocused: true
+    })
   }, [enabled, isActiveWorktree, visible])
 
   useEffect(() => {
     if (scope !== 'branch' || panelBaseRef || !enabled || !repo) {
       return
     }
+    // oxlint-disable-next-line react-doctor/no-adjust-state-on-prop-change -- resetting before re-subscribing clears the previous repo's base ref; the watcher callbacks own the value afterwards.
     setDefaultBaseRef(null)
     return watchRuntimeRepoBaseRefDefault(worktree?.hostId ?? 'local', repo.id, {
       onResult: (result) => setDefaultBaseRef(result.defaultBaseRef),
@@ -169,6 +170,7 @@ export function NativeChatSidePanelChanges({
   // The app polls the focused workspace; follow it so edits show up without a manual refresh.
   useEffect(() => {
     if (scope === 'uncommitted' && polledStatus) {
+      // oxlint-disable-next-line react-doctor/no-adjust-state-on-prop-change -- the listing merges several external sources; folding the workspace poll in here is synchronization, not derived render state.
       setListing((current) =>
         nextListing(current, 'uncommitted', mergeUncommittedChanges(polledStatus), null, false)
       )
@@ -237,7 +239,7 @@ export function NativeChatSidePanelChanges({
               type="button"
               variant="chat-tool"
               size="xs"
-              className="min-w-0 gap-1.5 text-xs"
+              className="min-w-0"
               aria-label={t('components.native-chat.sidePanel.diffScope', 'Diff scope')}
             >
               <span className="truncate text-chat-hint">{basename(target.worktreePath)}</span>

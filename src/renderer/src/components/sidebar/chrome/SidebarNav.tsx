@@ -165,6 +165,7 @@ const SidebarNav = React.memo(function SidebarNav({
       data-contextual-tour-target="sidebar-navigation"
     >
       <div className="relative mb-1">
+        {/* oxlint-disable-next-line manta/shared-controls -- sidebar nav rows are composite rows (icon, label, absolute trailing hover controls) using the sidebarNavigation row chrome, not shared button treatments. */}
         <button
           type="button"
           aria-current={newSessionActive ? 'page' : undefined}

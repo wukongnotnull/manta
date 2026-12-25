@@ -121,7 +121,7 @@ export function HelpMenuItems({
         <DropdownMenuItem onSelect={onOpenLanguage}>
           <Languages className="size-3.5" />
           {t('settings.appearance.language.title', 'Language')}
-          <DropdownMenuShortcut className="text-xs">{languageName}</DropdownMenuShortcut>
+          <DropdownMenuShortcut>{languageName}</DropdownMenuShortcut>
         </DropdownMenuItem>
       ) : null}
       {innerSeparator}

@@ -29,6 +29,7 @@ function readPersisted(): Map<string, NativeChatSideChatLink> {
       if (!Array.isArray(entry) || entry.length !== 2 || typeof entry[0] !== 'string') {
         continue
       }
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: persisted JSON entries are read defensively field by field below.
       const value = entry[1] as Record<string, unknown> | null
       const sessionId = value?.sessionId
       const executionHostId = value?.executionHostId
@@ -37,6 +38,7 @@ function readPersisted(): Map<string, NativeChatSideChatLink> {
         typeof executionHostId === 'string' &&
         parseExecutionHostId(executionHostId)
       ) {
+        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: parseExecutionHostId above validates the host id shape.
         next.set(entry[0], { sessionId, executionHostId: executionHostId as ExecutionHostId })
       }
     }
@@ -82,6 +84,7 @@ export function setNativeChatSideChatLink(
   if (link) {
     next.set(sourceSessionId, link)
     while (next.size > MAX_LINKS) {
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the loop condition guarantees a key exists.
       next.delete(next.keys().next().value as string)
     }
   }

@@ -6,6 +6,7 @@ import { pluginScopeSummary } from './plugin-scope-text'
 import type { PluginCapabilityGroup } from './plugin-grouping'
 
 function ownerLabel(owner: string): string {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the label map is a partial catalog; unknown owners fall back to their id.
   return (AI_VAULT_AGENT_LABELS as Record<string, string>)[owner] ?? owner
 }
 
@@ -20,6 +21,7 @@ export function PluginRow({
   const t = useTranslate()
   const tools = [...new Set(group.records.map((record) => ownerLabel(record.owner)))].join(' / ')
   return (
+    // oxlint-disable-next-line manta/shared-controls -- plugin rows are full-width composite list rows (icon, name, summary, owners), not shared button treatments.
     <button
       type="button"
       onClick={onOpenDetail}

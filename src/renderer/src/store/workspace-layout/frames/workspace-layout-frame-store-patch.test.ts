@@ -89,6 +89,7 @@ describe('buildLayoutFrameStorePatch', () => {
       embeddedIn: 'native-chat-side-panel'
     }
     const page = { id: 'embedded-page', workspaceId: 'embedded-browser', worktreeId: 'a' }
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the test seeds only the fields the patch logic reads.
     const state = {
       ...storeState({ a: [tab('kept', 'a')] }),
       browserTabsByWorktree: { a: [embedded] },

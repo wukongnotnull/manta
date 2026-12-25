@@ -1,13 +1,13 @@
 import { useMemo } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
-import type { SkillSourceKind } from '../../../../../shared/skills/discovery/skills'
 import { filterSkills, type SkillsFilterState } from './skills-filter'
 import { skillAgentOptions, type SkillAgentOption } from './skill-agent-filter'
 import { sourceKindLabel } from '../presentation/skill-display-labels'
 import { CapabilityFilterRow, CapabilitySearchRow } from './CapabilityFilterRows'
 import type {
   DiscoveredSkill,
-  SkillDiscoveryResult
+  SkillDiscoveryResult,
+  SkillSourceKind
 } from '../../../../../shared/skills/discovery/skills'
 
 const SOURCE_KINDS: SkillSourceKind[] = ['home', 'repo', 'bundled', 'plugin']
@@ -83,7 +83,7 @@ export function SkillsFilterSection({
           onChange={(sourceKind) =>
             onFiltersChange({
               ...filters,
-              sourceKind: sourceKind as SkillsFilterState['sourceKind']
+              sourceKind
             })
           }
           options={[
@@ -93,7 +93,7 @@ export function SkillsFilterSection({
               count: countFor({ sourceKind: 'all' })
             },
             ...SOURCE_KINDS.map((kind) => ({
-              value: kind as string,
+              value: kind,
               label: sourceKindLabel(kind, t),
               count: countFor({ sourceKind: kind })
             }))

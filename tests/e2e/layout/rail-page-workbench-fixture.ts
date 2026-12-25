@@ -93,7 +93,6 @@ export async function enter(
   await page.evaluate(async (theme) => {
     await window.__store!.getState().updateSettings({
       theme,
-      experimentalAppRail: true,
       showArtifactsButton: true,
       showAutomationsButton: true,
       showSkillsButton: true,

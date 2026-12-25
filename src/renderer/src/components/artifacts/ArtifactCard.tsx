@@ -45,6 +45,7 @@ export function ArtifactCard({
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- the artifact card is a full-width composite card row (title, size, type, preview) inside a context-menu trigger, not a shared button treatment. */}
         <button
           type="button"
           data-current={selected ? 'true' : undefined}

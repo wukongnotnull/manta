@@ -1,3 +1,4 @@
+import { ownWorkspaceValues } from '@/lib/workspace/ownership/own-workspace-entries'
 import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 import type { WorkspaceSessionSnapshot } from './workspace-session'
 
@@ -5,7 +6,7 @@ export function embeddedTerminalTabIds(
   tabsByWorktree: WorkspaceSessionSnapshot['tabsByWorktree']
 ): ReadonlySet<string> {
   const ids = new Set<string>()
-  for (const tabs of Object.values(tabsByWorktree)) {
+  for (const tabs of ownWorkspaceValues(tabsByWorktree)) {
     for (const tab of tabs) {
       if (isEmbeddedTerminalTab(tab)) {
         ids.add(tab.id)

@@ -211,6 +211,7 @@ function BareLineageCaret({
     event.stopPropagation()
   }, [])
   return (
+    // oxlint-disable-next-line manta/shared-controls -- a size-4 lineage disclosure chevron with an 11px icon inside a worktree row is below every shared icon size.
     <button
       type="button"
       aria-label={ariaLabel}

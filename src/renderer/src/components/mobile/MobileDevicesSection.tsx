@@ -63,6 +63,7 @@ export function MobileDevicesSection({
                     </div>
                   ) : null}
                 </div>
+                {/* oxlint-disable-next-line manta/shared-controls -- mobile-pane controls use the scoped mp-* stylesheet rather than the tailwind shared-control system. */}
                 <button
                   type="button"
                   className="mp-btn-ghost-sm"

@@ -140,6 +140,7 @@ export function NativeChatSidePanelChangeRow({
   return (
     <div className="border-b border-chat-composer-border">
       <div className="flex h-9 items-center gap-2 overflow-hidden pr-1.5 pl-2">
+        {/* oxlint-disable-next-line manta/shared-controls -- the change-row disclosure fills a composite file row (chevron, icon, name, diff counts) on chat tokens, not a shared button treatment. */}
         <button
           type="button"
           aria-expanded={open}

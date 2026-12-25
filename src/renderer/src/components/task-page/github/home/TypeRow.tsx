@@ -30,7 +30,11 @@ export function TypeRow({
       {closed ? (
         <span
           className="shrink-0 text-muted-foreground"
-          title={item.state === 'merged' ? 'Merged' : 'Closed'}
+          title={
+            item.state === 'merged'
+              ? t('auto.components.TaskPage.inbox.merged', 'Merged')
+              : t('auto.components.TaskPage.inbox.closed', 'Closed')
+          }
         >
           {item.state === 'merged' ? <GitMerge className="size-3" /> : <Check className="size-3" />}
         </span>

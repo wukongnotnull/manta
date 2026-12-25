@@ -30,6 +30,7 @@ export function SidePanelLauncher({
         {availableKinds.map((kind) => {
           const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
           return (
+            // oxlint-disable-next-line manta/shared-controls -- launcher rows are full-width menu-style list rows with a trailing diff counter, not shared button treatments.
             <button
               key={kind}
               type="button"

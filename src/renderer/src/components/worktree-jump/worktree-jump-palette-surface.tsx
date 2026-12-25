@@ -63,9 +63,7 @@ export function WorktreeJumpPaletteSurface({
   const { scoped, botsEnabled } = controller.botScope
   const handleResultTypeFilterChange = (next: typeof controller.resultTypeFilter): void => {
     pendingEnter.cancel()
-    controller.explicitSelectionRef.current = null
-    controller.setResultTypeFilter(next)
-    controller.listRef.current?.scrollTo(0, 0)
+    controller.changeResultTypeFilter(next)
   }
   const scopeHintId = 'worktree-jump-palette-bot-scope-hint'
   const placeholder = scoped

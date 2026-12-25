@@ -64,13 +64,9 @@ export function WorktreeJumpPaletteTypeTabs({
             aria-selected={active}
             tabIndex={active ? 0 : -1}
             data-type-filter={type}
-            variant="ghost-muted"
+            variant="palette-tab"
             size="xs"
-            className={
-              active
-                ? 'shrink-0 bg-foreground/[0.06] font-medium text-foreground hover:bg-foreground/[0.11] dark:bg-foreground/[0.09] dark:hover:bg-foreground/[0.14]'
-                : 'shrink-0 font-normal'
-            }
+            className="shrink-0"
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => onChange(type)}
           >

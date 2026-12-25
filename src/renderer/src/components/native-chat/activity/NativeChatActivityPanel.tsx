@@ -35,6 +35,7 @@ function ActivitySection({
   const [open, setOpen] = useState(true)
   return (
     <section aria-label={name} className="flex flex-col gap-2 pt-2 first:pt-0">
+      {/* oxlint-disable-next-line manta/shared-controls -- disclosure header row on the chat surface uses chat tokens and composite chevron+label chrome no shared variant covers. */}
       <button
         type="button"
         aria-expanded={open}
@@ -60,6 +61,7 @@ function OutputFileRow({ file }: { file: NativeChatSessionOutputFile }): React.J
   const shownPath = getRelativePathInsideRoot(file.path, worktreePath) ?? file.path
   const detail = shownPath.slice(0, -name.length)
   return (
+    // oxlint-disable-next-line manta/shared-controls -- the output file row is a full-width composite list row (icon, name, truncated path) on chat tokens, not a shared button treatment.
     <button
       type="button"
       disabled={!openAction}
@@ -117,6 +119,7 @@ function OutputsSection({
             <OutputFileRow key={file.path} file={file} />
           ))}
           {outputs.length > OUTPUT_ROWS_COLLAPSED ? (
+            // oxlint-disable-next-line manta/shared-controls -- chat-hint expander link uses chat-surface tokens shared link variants do not cover.
             <button
               type="button"
               onClick={() => setShowAll((v) => !v)}
@@ -217,6 +220,7 @@ function ChangesSection({ worktreeId }: { worktreeId: string | null }): React.JS
               })}
             </span>
           </div>
+          {/* oxlint-disable-next-line manta/shared-controls -- chat-surface underline link uses chat tokens shared link variants do not cover. */}
           <button
             type="button"
             onClick={openSourceControl}

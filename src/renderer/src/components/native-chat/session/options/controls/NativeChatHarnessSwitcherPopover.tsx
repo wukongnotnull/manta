@@ -67,17 +67,13 @@ function HarnessSwitcherMenu({
     effort?.kind.type === 'select' && effort.valueSource !== 'unknown'
       ? effort.kind.currentValue
       : undefined
-  const chatEntries = useMemo(
-    () =>
-      buildHarnessSwitcherChatEntries(
-        entries,
-        harnessSwitch.activeAgent,
-        harnessSwitch.selectedAgent,
-        liveEffort,
-        model,
-        options
-      ),
-    [entries, harnessSwitch.activeAgent, harnessSwitch.selectedAgent, liveEffort, model, options]
+  const chatEntries = buildHarnessSwitcherChatEntries(
+    entries,
+    harnessSwitch.activeAgent,
+    harnessSwitch.selectedAgent,
+    liveEffort,
+    model,
+    options
   )
   const activeEntry = chatEntries.find((entry) => entry.agent === harnessSwitch.activeAgent)
   const writing = live.some((row) => pendingIds.has(row.id))

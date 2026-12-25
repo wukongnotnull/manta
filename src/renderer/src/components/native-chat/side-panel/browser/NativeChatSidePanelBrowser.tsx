@@ -89,6 +89,7 @@ function EmbeddedBrowserHost({
     }
     try {
       ensureNativeChatSidePanelBrowser(worktreeId)
+      // oxlint-disable-next-line react-doctor/no-adjust-state-on-prop-change -- this effect synchronizes the external browser host; recording its outcome is part of that sync, not derived render state.
       setCreateError(null)
     } catch (error) {
       setCreateError(error instanceof Error ? error.message : String(error))
@@ -115,21 +116,21 @@ export function NativeChatSidePanelBrowser({
   visible: boolean
 }): React.JSX.Element {
   const t = useTranslate()
-  const [hostWorktreeIds, setHostWorktreeIds] = useState<string[]>(() =>
+  const [panelWorktreeIds, setPanelWorktreeIds] = useState<string[]>(() =>
     worktreeId ? [worktreeId] : []
   )
   useEffect(() => {
     if (!worktreeId) {
       return
     }
-    setHostWorktreeIds((current) =>
+    setPanelWorktreeIds((current) =>
       current.includes(worktreeId) ? current : [...current, worktreeId]
     )
   }, [worktreeId])
 
   return (
     <>
-      {hostWorktreeIds.map((id) => (
+      {panelWorktreeIds.map((id) => (
         <EmbeddedBrowserHost key={id} worktreeId={id} visible={visible && id === worktreeId} />
       ))}
       {worktreeId ? null : (
