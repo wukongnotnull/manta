@@ -1,6 +1,7 @@
 import { useAppStore } from '@/store/index'
 import { reconcileTabOrder } from '@/lib/workspace/tabs/order/reconcile-tab-order'
 import { workspaceEditorFiles } from '@/store/slices/editor/tabs/workspace-editor-files'
+import { isEmbeddedBrowserWorkspace } from '../../../../../../shared/browser/workspaces/browser-workspace-embedded'
 
 export function persistAgentLaunchTabOrder(worktreeId: string, tabId: string): void {
   const store = useAppStore.getState()
@@ -9,7 +10,9 @@ export function persistAgentLaunchTabOrder(worktreeId: string, tabId: string): v
     store.openFiles,
     store.unifiedTabsByWorktree[worktreeId]
   ).map((file) => file.id)
-  const browserIds = (store.browserTabsByWorktree?.[worktreeId] ?? []).map((tab) => tab.id)
+  const browserIds = (store.browserTabsByWorktree?.[worktreeId] ?? [])
+    .filter((tab) => !isEmbeddedBrowserWorkspace(tab))
+    .map((tab) => tab.id)
   const order = reconcileTabOrder(
     store.tabBarOrderByWorktree[worktreeId],
     terminalIds,

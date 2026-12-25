@@ -6,6 +6,7 @@ import {
 import { workspaceEditorFiles } from '@/store/slices/editor/tabs/workspace-editor-files'
 import type { AppState } from '../../../../store/types'
 import { reconcileTabOrder } from './reconcile-tab-order'
+import { isEmbeddedBrowserWorkspace } from '../../../../../../shared/browser/workspaces/browser-workspace-embedded'
 
 export type VisibleTabRef = {
   type: 'terminal' | 'editor' | 'agent-session' | 'browser' | 'simulator'
@@ -164,7 +165,10 @@ export function getActiveTabNavOrder(
     ids.editorIds ??
     workspaceEditorFiles(state.openFiles, state.unifiedTabsByWorktree[worktreeId]).map((f) => f.id)
   const browserIds =
-    ids.browserIds ?? (state.browserTabsByWorktree?.[worktreeId] ?? []).map((t) => t.id)
+    ids.browserIds ??
+    (state.browserTabsByWorktree?.[worktreeId] ?? [])
+      .filter((tab) => !isEmbeddedBrowserWorkspace(tab))
+      .map((t) => t.id)
   const simulatorIds =
     ids.simulatorIds ??
     (state.unifiedTabsByWorktree[worktreeId] ?? [])

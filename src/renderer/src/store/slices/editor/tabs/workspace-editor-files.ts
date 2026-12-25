@@ -1,4 +1,5 @@
 import type { Tab } from '../../../../../../shared/workspace-layout/tab-groups/tab-types'
+import { isEmbeddedBrowserWorkspace } from '../../../../../../shared/browser/workspaces/browser-workspace-embedded'
 import type { AppState } from '../../../types'
 import type { OpenFile } from '../types/open-file'
 import { isEditorTabContentType } from './editor-tab-content-type'
@@ -123,7 +124,9 @@ export function editorOpenTabBarOrder(
     ...workspaceEditorFiles(state.openFiles, state.unifiedTabsByWorktree[workspaceId]).map(
       (file) => file.id
     ),
-    ...(state.browserTabsByWorktree[workspaceId] ?? []).map((tab) => tab.id)
+    ...(state.browserTabsByWorktree[workspaceId] ?? [])
+      .filter((tab) => !isEmbeddedBrowserWorkspace(tab))
+      .map((tab) => tab.id)
   ]
   const live = new Set(entities)
   const order = (state.tabBarOrderByWorktree[workspaceId] ?? []).filter((id) => live.has(id))

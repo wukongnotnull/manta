@@ -9,6 +9,7 @@ import {
   destroyWebviewsRemovedFromStore
 } from '../../../store/slices/browser/cleanup/browser-webview-cleanup'
 import type { TerminalActivationController } from './use-terminal-activation-actions'
+import { isEmbeddedBrowserWorkspace } from '../../../../../shared/browser/workspaces/browser-workspace-embedded'
 
 export function useTerminalWindowLifecycle(
   controller: Pick<
@@ -114,7 +115,9 @@ export function useTerminalWindowLifecycle(
 
   useEffect(() => {
     const activeWorktreeBrowserTabs = renderedActiveWorktreeId
-      ? (useAppStore.getState().browserTabsByWorktree[renderedActiveWorktreeId] ?? [])
+      ? (useAppStore.getState().browserTabsByWorktree[renderedActiveWorktreeId] ?? []).filter(
+          (tab) => !isEmbeddedBrowserWorkspace(tab)
+        )
       : []
     if (
       activeTabType === 'browser' &&
