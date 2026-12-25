@@ -32,6 +32,7 @@ import type {
   PinnedWorktreeDisplayPolicy,
   WorktreeGroupBy
 } from '../../../../../../shared/sidebar-list/row-types'
+import type { HeaderCreateComposerOptions } from '../rows/header-create-workspace-target'
 
 export const EMPTY_PROJECT_GROUPS: readonly ProjectGroup[] = []
 export type VirtualizedWorktreeViewportProps = {
@@ -51,7 +52,7 @@ export type VirtualizedWorktreeViewportProps = {
   // Toggle-all lives outside the viewport; it must record through the same pinned-heading anchor.
   recordSectionToggleScrollAnchorRef?: React.Ref<() => void>
   collapsedGroups: Set<string>
-  handleCreateForRepo: (repo: Repo, options: { pinHost: boolean; hostLocalized?: boolean }) => void
+  handleCreateForRepo: (repo: Repo, options: HeaderCreateComposerOptions) => void
   handleOpenRepoSettings: (projectId: string, sectionId?: string) => void
   handleOpenWorktreeVisibility: (repo: Repo) => void
   handleShowImportedWorktrees: (projectId: string) => void

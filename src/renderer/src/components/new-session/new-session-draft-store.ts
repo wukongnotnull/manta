@@ -124,7 +124,10 @@ export function setNewSessionDraftOptionValue(optionId: string, value: string): 
   })
 }
 
-export function seedNewSessionDraftForRepo(repo: Repo): void {
+export function seedNewSessionDraftForRepo(
+  repo: Repo,
+  launchSurface: NewSessionLaunchSurface = 'chat'
+): void {
   setSelectionState({
     ...selectionState,
     initialized: true,
@@ -132,7 +135,7 @@ export function seedNewSessionDraftForRepo(repo: Repo): void {
     project: { kind: 'repo', repoId: repo.id },
     worktreeMode: { kind: 'local-checkout' },
     baseBranch: null,
-    launchSurface: 'chat'
+    launchSurface
   })
 }
 

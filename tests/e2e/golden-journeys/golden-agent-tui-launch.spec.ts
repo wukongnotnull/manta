@@ -78,3 +78,41 @@ test('sidebar terminal launcher opens new-session in terminal mode and launches 
   expect(terminal).toContain('GOLDEN_STUB_AGENT_ARGS')
   expect(terminal).toContain('sidebar-first-prompt')
 })
+
+test('project actions menu new terminal session opens new-session in terminal mode and launches agent TUI', async ({
+  orcaPage
+}) => {
+  await waitForSessionReady(orcaPage)
+  await waitForActiveWorktree(orcaPage)
+  await ensureTerminalVisible(orcaPage)
+  await configureGoldenStubAgent(orcaPage)
+
+  const projectMenuTrigger = orcaPage.locator('[data-repo-header-actions-menu-trigger]').first()
+  await expect(projectMenuTrigger).toBeVisible()
+  await projectMenuTrigger.click({ force: true })
+
+  const newTerminalMenuItem = orcaPage.getByRole('menuitem', { name: 'New terminal session' })
+  await expect(newTerminalMenuItem).toBeVisible()
+  await newTerminalMenuItem.click()
+
+  const newSessionView = orcaPage.locator('[data-new-session-view]')
+  await expect(newSessionView).toBeVisible()
+
+  const terminalSendButton = newSessionView.getByRole('button', { name: 'Send in terminal' })
+  await expect(terminalSendButton).toBeVisible()
+  await expect(terminalSendButton).toHaveAttribute('data-send-surface', 'terminal')
+
+  const prompt = newSessionView.locator('[contenteditable="true"]').first()
+  await expect(prompt).toBeVisible()
+  await prompt.click()
+  await orcaPage.keyboard.type('project-menu-terminal-prompt')
+  await expect(terminalSendButton).toBeEnabled()
+  await terminalSendButton.click()
+
+  await expect
+    .poll(() => getTerminalContent(orcaPage), { timeout: 20_000 })
+    .toContain('GOLDEN_STUB_AGENT_READY')
+  const terminal = await getTerminalContent(orcaPage)
+  expect(terminal).toContain('GOLDEN_STUB_AGENT_ARGS')
+  expect(terminal).toContain('project-menu-terminal-prompt')
+})

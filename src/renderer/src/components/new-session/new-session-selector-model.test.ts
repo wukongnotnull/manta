@@ -14,6 +14,11 @@ import {
   selectNewSessionWorktreeMode,
   type NewSessionCatalogSnapshot
 } from './new-session-selector-model'
+import {
+  readNewSessionDraftSelection,
+  resetNewSessionDraftSelection,
+  seedNewSessionDraftForRepo
+} from './new-session-draft-store'
 
 function makeHost(
   id: ExecutionHostRegistryEntry['id'],
@@ -254,5 +259,27 @@ describe('new-session-selector-model', () => {
       { isGitProject: true, defaultBaseBranch: 'main' }
     )
     expect(switchedWorktreeMode.launchSurface).toBe('terminal')
+  })
+
+  it('seeds a repo draft in terminal or default chat launch surface', () => {
+    resetNewSessionDraftSelection()
+
+    seedNewSessionDraftForRepo(remoteRepo, 'terminal')
+    expect(readNewSessionDraftSelection()).toMatchObject({
+      initialized: true,
+      hostId: 'runtime:env-1',
+      project: { kind: 'repo', repoId: 'repo-remote' },
+      worktreeMode: { kind: 'local-checkout' },
+      baseBranch: null,
+      launchSurface: 'terminal'
+    })
+
+    seedNewSessionDraftForRepo(gitRepo)
+    expect(readNewSessionDraftSelection()).toMatchObject({
+      initialized: true,
+      hostId: 'local',
+      project: { kind: 'repo', repoId: 'repo-git' },
+      launchSurface: 'chat'
+    })
   })
 })

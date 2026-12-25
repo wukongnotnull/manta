@@ -7,6 +7,7 @@ import {
   // `Shapes` is lucide-react's own export name; exempted in config/oxlint-anti-slop.json.
   Shapes,
   SlidersHorizontal,
+  SquareTerminal,
   Trash2
 } from 'lucide-react'
 import {
@@ -18,12 +19,14 @@ import {
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
+import { useRepoSshGate } from '@/lib/workspace/catalog/use-repo-ssh-gate'
 import { getRepositoryIconSectionId } from '@/components/settings/repository/repository-settings-targets'
 import { WslMoveProjectMenuItem } from '@/components/wsl-move/WslMoveProjectMenuItem'
 import type { ProjectGroup } from '../../../../../../shared/project/groups/project-group-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { setProjectHidden } from '../../hidden-projects/set-project-hidden'
 import { stopRepoHeaderMenuEvent } from './header-event-guards'
+import { getRepoHeaderCreateState } from './repo-header-create-state'
 import type { RepoHeaderProjectActions } from './repo-header-project-actions'
 import {
   RepoHeaderWindowMenuItems,
@@ -34,6 +37,8 @@ export function RepoHeaderProjectActionsMenuContent({
   repo,
   hostRepos,
   label,
+  pinHost = false,
+  hostLocalized = false,
   projectGroups,
   actions,
   resolvedWindowEntries,
@@ -43,6 +48,8 @@ export function RepoHeaderProjectActionsMenuContent({
   repo: Repo
   hostRepos?: ReadonlyMap<string, Repo>
   label: string
+  pinHost?: boolean
+  hostLocalized?: boolean
   projectGroups: readonly ProjectGroup[]
   actions: RepoHeaderProjectActions
   resolvedWindowEntries: readonly ResolvedProjectWindowEntry[] | null
@@ -50,6 +57,8 @@ export function RepoHeaderProjectActionsMenuContent({
   sideOffset?: number
 }): React.JSX.Element {
   const t = useTranslate()
+  const sshGate = useRepoSshGate(repo)
+  const createState = getRepoHeaderCreateState({ repo, label, sshGate }, t)
   return (
     <DropdownMenuContent
       align={align}
@@ -63,6 +72,20 @@ export function RepoHeaderProjectActionsMenuContent({
       onClick={stopRepoHeaderMenuEvent}
       onKeyDown={stopRepoHeaderMenuEvent}
     >
+      <DropdownMenuItem
+        disabled={createState.disabled}
+        onSelect={() =>
+          actions.onCreateForRepo(repo, {
+            pinHost,
+            hostLocalized,
+            launchSurface: 'terminal'
+          })
+        }
+      >
+        <SquareTerminal className="size-3.5" />
+        {t('sidebar.projectSessions.newTerminalSession', 'New terminal session')}
+      </DropdownMenuItem>
+      <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={() => actions.onOpenRepoSettings(repo.id)}>
         <SlidersHorizontal className="size-3.5" />
         {t('auto.components.sidebar.WorktreeList.2cdffbc728', 'Project Settings')}

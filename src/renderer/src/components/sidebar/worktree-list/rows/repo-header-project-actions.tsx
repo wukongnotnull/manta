@@ -13,6 +13,7 @@ import type {
   WorktreeVisibilityDefaults
 } from '../../../../../../shared/repository/repo-types'
 import { REPO_HEADER_ACTION_BUTTON_CLASS } from './repo-header-action-button-class'
+import type { HeaderCreateComposerOptions } from './header-create-workspace-target'
 import { getRepoHeaderCreateState } from './repo-header-create-state'
 import {
   handleRepoHeaderActionPointerDown,
@@ -40,7 +41,7 @@ export type RepoHeaderProjectActions = {
   onRemoveProjectFromGroup: (repo: Repo) => void
   onRemoveProject: (repo: Repo) => void
   /** `pinHost`: the header's rows all sit on its repo's host; `hostLocalized`: header is scoped under a host section. */
-  onCreateForRepo: (repo: Repo, options: { pinHost: boolean; hostLocalized?: boolean }) => void
+  onCreateForRepo: (repo: Repo, options: HeaderCreateComposerOptions) => void
 }
 
 type RepoHeaderMenuContextValue = {
@@ -55,6 +56,8 @@ export function RepoHeaderMenuScope({
   repo,
   hostRepos,
   label,
+  pinHost = false,
+  hostLocalized = false,
   projectGroups,
   actions,
   children
@@ -62,6 +65,8 @@ export function RepoHeaderMenuScope({
   repo: Repo | null
   hostRepos?: ReadonlyMap<string, Repo>
   label: string
+  pinHost?: boolean
+  hostLocalized?: boolean
   projectGroups: readonly ProjectGroup[]
   actions: RepoHeaderProjectActions
   children: React.ReactNode
@@ -144,6 +149,8 @@ export function RepoHeaderMenuScope({
                   repo={repo}
                   hostRepos={hostRepos}
                   label={label}
+                  pinHost={pinHost}
+                  hostLocalized={hostLocalized}
                   projectGroups={projectGroups}
                   actions={actions}
                   resolvedWindowEntries={resolvedWindowEntries}
@@ -164,6 +171,8 @@ export const RepoHeaderProjectActionsMenu = React.memo(function RepoHeaderProjec
   repo,
   hostRepos,
   label,
+  pinHost = false,
+  hostLocalized = false,
   projectGroups,
   actions
 }: {
@@ -171,6 +180,8 @@ export const RepoHeaderProjectActionsMenu = React.memo(function RepoHeaderProjec
   /** A header spanning hosts: every copy it shows, which Hide hides together. */
   hostRepos?: ReadonlyMap<string, Repo>
   label: string
+  pinHost?: boolean
+  hostLocalized?: boolean
   projectGroups: readonly ProjectGroup[]
   actions: RepoHeaderProjectActions
 }): React.JSX.Element {
@@ -231,6 +242,8 @@ export const RepoHeaderProjectActionsMenu = React.memo(function RepoHeaderProjec
             repo={repo}
             hostRepos={hostRepos}
             label={label}
+            pinHost={pinHost}
+            hostLocalized={hostLocalized}
             projectGroups={projectGroups}
             actions={actions}
             resolvedWindowEntries={resolvedWindowEntries}
@@ -264,6 +277,8 @@ export function RepoHeaderRepoButtons({
         repo={repo}
         hostRepos={hostRepos}
         label={label}
+        pinHost={pinHost}
+        hostLocalized={hostLocalized}
         projectGroups={projectGroups}
         actions={actions}
       />

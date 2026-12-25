@@ -14,6 +14,13 @@ import {
   type WorkspaceCreationTargetHint
 } from '@/lib/workspace/creation/project-host-workspace-target'
 import { seedNewSessionDraftForRepo } from '@/components/new-session/new-session-draft-store'
+import type { NewSessionLaunchSurface } from '@/components/new-session/new-session-selector-model'
+
+export type HeaderCreateComposerOptions = {
+  pinHost: boolean
+  hostLocalized?: boolean
+  launchSurface?: NewSessionLaunchSurface
+}
 
 /** A single-host project header's create target; host-localized headers pin over defaultWorktreeHostId, unified ones honor it. */
 export function getHeaderCreateWorkspaceTarget(
@@ -59,7 +66,7 @@ export function getHeaderCreateWorkspaceTarget(
 /** A project header's Create: opens the unpersisted new-session view pre-selected to this project and host. */
 export function openHeaderCreateComposer(
   repo: Repo,
-  { pinHost }: { pinHost: boolean; hostLocalized?: boolean }
+  { pinHost, launchSurface = 'chat' }: HeaderCreateComposerOptions
 ): void {
   const state = useAppStore.getState()
   const defaultHostId = pinHost
@@ -71,6 +78,6 @@ export function openHeaderCreateComposer(
           candidate.id === repo.id && getRepoExecutionHostId(candidate) === defaultHostId
       )
     : undefined
-  seedNewSessionDraftForRepo(preferredRepo ?? repo)
+  seedNewSessionDraftForRepo(preferredRepo ?? repo, launchSurface)
   state.openNewSessionView()
 }
