@@ -1,6 +1,7 @@
 import { ui } from "../i18n/locale";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type {
+  BotItem,
   ChatSession,
   CodeFolderGroup,
   NamedGroup,
@@ -19,6 +20,7 @@ import { MenuTrigger, NestedMenu, type MenuNode, type MenuPlacement } from "./Ne
 interface SidebarProps {
   route: NavRoute;
   sessions: ChatSession[];
+  bots: BotItem[];
   projects: ProjectItem[];
   codeFolders: CodeFolderGroup[];
   collapsed: boolean;
@@ -120,6 +122,7 @@ interface FloatingMenuState {
 export function Sidebar({
   route,
   sessions,
+  bots,
   projects,
   codeFolders,
   collapsed,
@@ -158,6 +161,7 @@ export function Sidebar({
   const language = useMenuLanguage();
   const { t } = language;
   const [menuState, setMenuState] = useState<FloatingMenuState | null>(null);
+  const [botCollapsed, setBotCollapsed] = useState<Record<string, boolean>>({});
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState("");
 
@@ -180,7 +184,7 @@ export function Sidebar({
   const morePage = CODE_NAV_ITEMS.find((item) => !codeNav[item.id] && codeNavActive(item.id))?.label ?? null;
 
   const codeSessions = useMemo(() => {
-    const list = sessions.filter((s) => s.mode === "code" && !s.archived);
+    const list = sessions.filter((s) => s.mode === "code" && !s.archived && !s.botId);
     return codeView.sortBy === "Name" ? [...list].sort((a, b) => a.title.localeCompare(b.title)) : list;
   }, [sessions, codeView.sortBy]);
 
@@ -196,6 +200,17 @@ export function Sidebar({
     }
     return map;
   }, [codeSessions, codeFolders]);
+
+  const botSessionsByBot = useMemo(() => {
+    const map = new Map<string, ChatSession[]>();
+    for (const bot of bots) map.set(bot.id, []);
+    for (const s of sessions) {
+      if (s.mode !== "code" || s.archived || !s.botId) continue;
+      if (!map.has(s.botId)) map.set(s.botId, []);
+      map.get(s.botId)!.push(s);
+    }
+    return map;
+  }, [sessions, bots]);
 
   useEffect(() => {
     if (renamingId) {
@@ -661,6 +676,47 @@ export function Sidebar({
                   />
                 </nav>
 
+                {bots.length > 0 && (
+                  <>
+                    <div className="cds-session-row shrink-0 mt-3 mb-2" style={{ height: 28 }}>
+                      <h2 className="truncate flex-1 text-[11.5px] font-medium text-ink-muted m-0">
+                        {ui("机器人")}
+                      </h2>
+                    </div>
+                    <div className="flex flex-col gap-2.5">
+                      {bots.map((bot) => {
+                        const list = botSessionsByBot.get(bot.id) ?? [];
+                        const isCollapsed = botCollapsed[bot.id] ?? true;
+                        return (
+                          <div key={bot.id} className="flex flex-col gap-0.5">
+                            <div
+                              className="cds-session-row"
+                              style={{ height: 28 }}
+                              onContextMenu={(e) => openGroupMenu(e, { label: bot.name, list })}
+                            >
+                              <button
+                                type="button"
+                                className="flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer flex-1 min-w-0 text-left text-[13px] font-medium text-ink-primary"
+                                onClick={() => setBotCollapsed((prev) => ({ ...prev, [bot.id]: !isCollapsed }))}
+                                aria-expanded={!isCollapsed}
+                              >
+                                <span className="truncate">{bot.name}</span>
+                                <Icon
+                                  name={isCollapsed ? "caret-right" : "caret-down"}
+                                  size={11}
+                                  className="shrink-0"
+                                />
+                              </button>
+                              {isCollapsed && list.some((x) => x.unread) && <span className="cds-unread-dot" data-unread="true" role="img" aria-label="Unread" />}
+                            </div>
+                            {!isCollapsed && orderNested(list).map(renderCodeSession)}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
+
                 {/* Code sessions, grouped as chosen in Group and sort */}
                 <div className="cds-session-row shrink-0 mt-3 mb-2" style={{ height: 28 }}>
                   <h2 className="truncate flex-1 text-[11.5px] font-medium text-ink-muted m-0">
@@ -681,7 +737,7 @@ export function Sidebar({
                           })
                         }
                       >
-                        <span className="truncate flex-1 text-[11.5px] font-medium text-ink-muted">
+                        <span className="truncate flex-1 text-[13px] font-medium text-ink-primary">
                           {section.name}
                         </span>
                       </div>
@@ -707,7 +763,7 @@ export function Sidebar({
                             >
                               <button
                                 type="button"
-                                className="flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer flex-1 min-w-0 text-left text-[11.5px] font-medium text-ink-muted"
+                                className="flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer flex-1 min-w-0 text-left text-[13px] font-medium text-ink-primary"
                                 onClick={() => onToggleFolderCollapse(folder.id)}
                                 aria-expanded={!isCollapsed}
                               >
@@ -759,7 +815,7 @@ export function Sidebar({
                               openGroupMenu(e, { label: group.label || "Sessions", list: group.items })
                             }
                           >
-                            <span className="truncate flex-1 text-[11.5px] font-medium text-ink-muted">
+                            <span className="truncate flex-1 text-[13px] font-medium text-ink-primary">
                               {group.label || "Sessions"}
                             </span>
                           </div>

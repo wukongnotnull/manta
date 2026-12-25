@@ -1,6 +1,7 @@
 import type {
   AppSettingsState,
   ArtifactRecord,
+  BotItem,
   ChatSession,
   CodeFolderGroup,
   MessageNode,
@@ -140,6 +141,11 @@ export const INITIAL_CODE_FOLDERS: CodeFolderGroup[] = [
     branch: "main",
     collapsed: false,
   },
+];
+
+export const INITIAL_BOTS: BotItem[] = [
+  { id: "bot-bot1", name: "bot1", agent: "antigravity" },
+  { id: "bot-bot2", name: "bot2", agent: "devin" },
 ];
 
 export const INITIAL_SESSIONS: ChatSession[] = [
@@ -550,7 +556,79 @@ pnpm install           # 运行中…
     childrenByParent: { __root__: ["us1-1"], "us1-1": ["us1-2"] },
     activeChildByParent: { __root__: "us1-1", "us1-1": "us1-2" },
   },
+  {
+    id: "bot-chat-bot1-home",
+    mode: "code",
+    title: "Home",
+    summary: "你好！你想让我先帮你处理什么事？",
+    botId: "bot-bot1",
+    updatedAt: "今天 09:20",
+    nodes: {
+      "b1-1": {
+        id: "b1-1",
+        parentId: null,
+        role: "user",
+        content: "你好",
+        timestamp: "今天 09:20",
+      },
+      "b1-2": {
+        id: "b1-2",
+        parentId: "b1-1",
+        role: "assistant",
+        content: "你好！你想让我先帮你处理什么事？",
+        timestamp: "今天 09:20",
+      },
+    },
+    childrenByParent: { __root__: ["b1-1"], "b1-1": ["b1-2"] },
+    activeChildByParent: { __root__: "b1-1", "b1-1": "b1-2" },
+  },
+  {
+    id: "bot-chat-bot1-team",
+    mode: "code",
+    title: "bot team1",
+    summary: "协调多个 bot 的分工与回复节奏。",
+    botId: "bot-bot1",
+    updatedAt: "昨天 18:42",
+    nodes: {
+      "bt1-1": {
+        id: "bt1-1",
+        parentId: null,
+        role: "assistant",
+        content: "我会把任务拆给合适的 bot，并在需要你做决定时汇总到这里。",
+        timestamp: "昨天 18:42",
+      },
+    },
+    childrenByParent: { __root__: ["bt1-1"] },
+    activeChildByParent: { __root__: "bt1-1" },
+  },
+  {
+    id: "bot-chat-bot2-home",
+    mode: "code",
+    title: "Home",
+    summary: "Hi! What should I start on?",
+    botId: "bot-bot2",
+    updatedAt: "今天 10:05",
+    nodes: {
+      "b2-1": {
+        id: "b2-1",
+        parentId: null,
+        role: "user",
+        content: "Getting set up",
+        timestamp: "今天 10:05",
+      },
+      "b2-2": {
+        id: "b2-2",
+        parentId: "b2-1",
+        role: "assistant",
+        content: "Hi! What should I start on?",
+        timestamp: "今天 10:05",
+      },
+    },
+    childrenByParent: { __root__: ["b2-1"], "b2-1": ["b2-2"] },
+    activeChildByParent: { __root__: "b2-1", "b2-1": "b2-2" },
+  },
 ];
+
 
 export const INITIAL_ARTIFACTS: ArtifactRecord[] = [
   {

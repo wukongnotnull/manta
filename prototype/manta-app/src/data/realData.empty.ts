@@ -1,5 +1,6 @@
-// real-data-schema: 2
+// real-data-schema: 3
 import type {
+  BotItem,
   ChatSession,
   CodeFolderGroup,
   PluginItem,
@@ -21,6 +22,7 @@ export const SYNC_META = {
   worktreeCount: 0,
 };
 
+export const REAL_BOTS: BotItem[] = [];
 export const REAL_CODE_FOLDERS: CodeFolderGroup[] = [];
 export const REAL_SESSIONS: ChatSession[] = [];
 export const REAL_PROJECTS: ProjectItem[] = [];

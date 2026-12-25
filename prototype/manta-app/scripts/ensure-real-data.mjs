@@ -13,7 +13,7 @@ if (!existsSync(inventory)) writeFileSync(inventory, "[]");
 if (!existsSync(target)) {
   copyFileSync(source, target);
   console.log("data: created src/data/realData.local.ts from the empty snapshot");
-} else if (!readFileSync(target, "utf8").includes("// real-data-schema: 2")) {
+} else if (!readFileSync(target, "utf8").includes("// real-data-schema: 3")) {
   copyFileSync(source, target);
   console.log("data: replaced stale src/data/realData.local.ts; run npm run sync-data to refresh real data");
 }

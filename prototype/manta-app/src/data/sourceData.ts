@@ -1,6 +1,7 @@
 // Real local snapshots are optional and gitignored; empty snapshots fall back
 // to mock data for surfaces that need a non-empty shell.
 import {
+  REAL_BOTS,
   REAL_CODE_FOLDERS,
   REAL_PLUGINS,
   REAL_PROJECTS,
@@ -17,6 +18,7 @@ import {
   REAL_DIRTY_COUNTS,
 } from "./realData.local";
 import {
+  INITIAL_BOTS as MOCK_BOTS,
   INITIAL_CODE_FOLDERS as MOCK_CODE_FOLDERS,
   INITIAL_PLUGINS as MOCK_PLUGINS,
   INITIAL_PROJECTS as MOCK_PROJECTS,
@@ -35,6 +37,7 @@ export {
 } from "./mockData";
 
 export const INITIAL_SESSIONS = REAL_SESSIONS.length ? REAL_SESSIONS : MOCK_SESSIONS;
+export const INITIAL_BOTS = REAL_SESSIONS.length ? REAL_BOTS : MOCK_BOTS;
 export const INITIAL_CODE_FOLDERS = REAL_CODE_FOLDERS.length ? REAL_CODE_FOLDERS : MOCK_CODE_FOLDERS;
 export const INITIAL_PROJECTS = REAL_PROJECTS.length ? REAL_PROJECTS : MOCK_PROJECTS;
 export const INITIAL_PLUGINS = REAL_PLUGINS.length ? REAL_PLUGINS : MOCK_PLUGINS;

@@ -25,6 +25,7 @@ import { buildProjectMenu, buildSessionMenu, type SessionMenuContext } from "./u
 import {
   buildSimulatedReply,
   getActiveThread,
+  INITIAL_BOTS,
   INITIAL_CODE_FOLDERS,
   INITIAL_PROJECTS,
   INITIAL_SESSIONS,
@@ -1152,6 +1153,7 @@ export default function App() {
       <Sidebar
         route={route}
         sessions={sessions}
+        bots={INITIAL_BOTS}
         splitSessionIds={splitViewActive ? splitPaneIds : undefined}
         focusedSplitSessionId={
           splitViewActive

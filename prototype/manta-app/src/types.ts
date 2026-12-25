@@ -108,6 +108,7 @@ export interface ChatSession {
   groupId?: string;
   projectId?: string;
   folderId?: string;
+  botId?: string;
   branch?: string;
   environment?: "Local" | "Cloud";
   prBadge?: { label: string; merged?: boolean };
@@ -128,6 +129,13 @@ export interface CodeFolderGroup {
   path: string;
   branch: string;
   collapsed?: boolean;
+}
+
+export interface BotItem {
+  id: string;
+  name: string;
+  agent: string;
+  paused?: boolean;
 }
 
 export interface ProjectItem {
