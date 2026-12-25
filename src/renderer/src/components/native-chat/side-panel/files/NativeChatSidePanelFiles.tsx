@@ -1,16 +1,22 @@
-import { useEffect, useRef, useState } from 'react'
-import { Check, Code, Copy, Eye, FolderOpen, ListTree, LoaderCircle } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Check, Code, Copy, Eye, FolderOpen, ListTree, LoaderCircle, Save } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
-import { cn } from '@/lib/class-names'
 import { basename, dirname } from '@/lib/path'
 import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
 import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
 import { relativePathInsideRoot } from '../../../../../../shared/file-access/cross-platform-path'
 import { NativeChatSidePanelFileTree } from './NativeChatSidePanelFileTree'
 import { NativeChatSidePanelFilePreview } from './NativeChatSidePanelFilePreview'
-import { readSidePanelFile } from './native-chat-side-panel-files'
+import {
+  isMarkdownPath,
+  readSidePanelFile,
+  writeSidePanelFile
+} from './native-chat-side-panel-files'
+import { NativeChatSidePanelMarkdownEditor } from '../markdown/NativeChatSidePanelMarkdownEditor'
+import { useSidePanelMarkdownDocument } from '../markdown/use-side-panel-markdown-document'
 import type { RendererRuntimeFilePreviewResult } from '@/runtime/files/reads/runtime-paged-file-read'
 
 export type SidePanelFileView = 'preview' | 'code'
@@ -23,11 +29,13 @@ type FileLoad =
 function ToolbarButton({
   label,
   pressed,
+  disabled,
   onClick,
   children
 }: {
   label: string
   pressed?: boolean
+  disabled?: boolean
   onClick: () => void
   children: React.ReactNode
 }): React.JSX.Element {
@@ -40,6 +48,7 @@ function ToolbarButton({
           size="icon-sm"
           aria-label={label}
           aria-pressed={pressed}
+          disabled={disabled}
           onClick={onClick}
         >
           {children}
@@ -56,11 +65,15 @@ function ToolbarButton({
 export function NativeChatSidePanelFiles({
   worktreeId,
   previewPath,
-  onOpenFile
+  onOpenFile,
+  onKeepFileOpen,
+  onDirtyChange
 }: {
   worktreeId: string | null
   previewPath: string | null
   onOpenFile: (path: string) => void
+  onKeepFileOpen?: () => void
+  onDirtyChange?: (dirty: boolean) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const worktree = useWorktreeById(worktreeId)
@@ -102,6 +115,42 @@ export function NativeChatSidePanelFiles({
     []
   )
 
+  const loadedFile = load?.status === 'ready' && load.path === previewPath ? load.file : null
+  const isEditableMarkdown = Boolean(
+    worktreeId &&
+    root &&
+    previewPath &&
+    loadedFile &&
+    !loadedFile.isBinary &&
+    isMarkdownPath(previewPath)
+  )
+  const markdownFileId =
+    isEditableMarkdown && worktreeId && previewPath
+      ? `side-panel-files:${worktreeId}:${previewPath}`
+      : null
+
+  const persistMarkdown = useCallback(
+    async (nextContent: string) => {
+      if (!worktreeId || !root || !previewPath) {
+        return
+      }
+      await writeSidePanelFile(worktreeId, root, previewPath, nextContent)
+    },
+    [previewPath, root, worktreeId]
+  )
+
+  const markdownDoc = useSidePanelMarkdownDocument({
+    fileId: markdownFileId,
+    initialContent: isEditableMarkdown && loadedFile ? loadedFile.content : null,
+    canSave: isEditableMarkdown,
+    persist: persistMarkdown,
+    onUserEdit: onKeepFileOpen
+  })
+
+  useEffect(() => {
+    onDirtyChange?.(isEditableMarkdown && markdownDoc.isDirty)
+  }, [isEditableMarkdown, markdownDoc.isDirty, onDirtyChange])
+
   if (!worktreeId || !root) {
     return (
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
@@ -121,9 +170,10 @@ export function NativeChatSidePanelFiles({
 
   const relative = previewPath ? (relativePathInsideRoot(root, previewPath) ?? previewPath) : ''
   const fileDir = relative.includes('/') ? dirname(relative) : ''
-  const textContent =
-    load?.status === 'ready' && !load.file.isBinary && load.path === previewPath
-      ? load.file.content
+  const textContent = isEditableMarkdown
+    ? markdownDoc.content
+    : loadedFile && !loadedFile.isBinary
+      ? loadedFile.content
       : null
   const copyContents = async (): Promise<void> => {
     if (textContent === null) {
@@ -143,6 +193,11 @@ export function NativeChatSidePanelFiles({
   const copyLabel = copied
     ? t('components.native-chat.copyMessage.copied', 'Copied')
     : t('components.native-chat.sidePanel.copyFileContents', 'Copy file contents')
+  const saveLabel = markdownDoc.saving
+    ? t('components.native-chat.sidePanel.savingFile', 'Saving…')
+    : markdownDoc.justSaved && !markdownDoc.isDirty
+      ? t('components.native-chat.sidePanel.savedFile', 'Saved')
+      : t('components.native-chat.sidePanel.saveFile', 'Save file')
   const treeLabel = t('components.native-chat.sidePanel.showFileTree', 'Show file tree')
 
   return (
@@ -158,40 +213,58 @@ export function NativeChatSidePanelFiles({
             <span className="truncate font-medium text-chat-foreground-strong">
               {basename(previewPath)}
             </span>
+            {isEditableMarkdown && markdownDoc.isDirty ? (
+              <span
+                className="size-1.5 shrink-0 rounded-full bg-primary"
+                title={t('components.native-chat.sidePanel.unsavedChanges', 'Unsaved changes')}
+                aria-label={t('components.native-chat.sidePanel.unsavedChanges', 'Unsaved changes')}
+              />
+            ) : null}
           </div>
           <div className="flex shrink-0 items-center gap-0.5">
-            <div
-              role="radiogroup"
-              aria-label={t('components.native-chat.sidePanel.fileViewMode', 'File view mode')}
-              className="mr-1 inline-flex items-center gap-0.5 rounded-full bg-chat-composer-border/30 p-0.5"
-            >
-              {(['preview', 'code'] as const).map((mode) => {
-                const label =
-                  mode === 'preview'
-                    ? t('components.native-chat.sidePanel.filePreviewMode', 'Preview')
+            {isEditableMarkdown ? (
+              <ToolbarButton
+                label={saveLabel}
+                disabled={markdownDoc.saving || !markdownDoc.isDirty}
+                onClick={() => void markdownDoc.saveNow()}
+              >
+                {markdownDoc.saving ? (
+                  <LoaderCircle className="size-3.5 animate-spin" />
+                ) : markdownDoc.justSaved && !markdownDoc.isDirty ? (
+                  <Check className="size-3.5" />
+                ) : (
+                  <Save className="size-3.5" />
+                )}
+              </ToolbarButton>
+            ) : null}
+            <SegmentedControl<SidePanelFileView>
+              value={view}
+              onChange={setView}
+              size="icon"
+              ariaLabel={t('components.native-chat.sidePanel.fileViewMode', 'File view mode')}
+              options={[
+                {
+                  value: 'preview',
+                  label: <Eye className="size-3.5" />,
+                  ariaLabel: isEditableMarkdown
+                    ? t('components.native-chat.sidePanel.markdownRichMode', 'Rich editor')
+                    : t('components.native-chat.sidePanel.filePreviewMode', 'Preview'),
+                  tooltip: isEditableMarkdown
+                    ? t('components.native-chat.sidePanel.markdownRichMode', 'Rich editor')
+                    : t('components.native-chat.sidePanel.filePreviewMode', 'Preview')
+                },
+                {
+                  value: 'code',
+                  label: <Code className="size-3.5" />,
+                  ariaLabel: isEditableMarkdown
+                    ? t('components.native-chat.sidePanel.markdownSourceMode', 'Source')
+                    : t('components.native-chat.sidePanel.fileCodeMode', 'Code'),
+                  tooltip: isEditableMarkdown
+                    ? t('components.native-chat.sidePanel.markdownSourceMode', 'Source')
                     : t('components.native-chat.sidePanel.fileCodeMode', 'Code')
-                const Icon = mode === 'preview' ? Eye : Code
-                return (
-                  <button
-                    key={mode}
-                    type="button"
-                    role="radio"
-                    aria-checked={view === mode}
-                    aria-label={label}
-                    title={label}
-                    className={cn(
-                      'inline-flex h-6 items-center rounded-full px-2 transition-colors',
-                      view === mode
-                        ? 'bg-chat-composer-surface text-chat-foreground-strong shadow-xs'
-                        : 'text-chat-hint hover:text-chat-foreground-strong'
-                    )}
-                    onClick={() => setView(mode)}
-                  >
-                    <Icon className="size-3.5" />
-                  </button>
-                )
-              })}
-            </div>
+                }
+              ]}
+            />
             <ToolbarButton label={copyLabel} onClick={() => void copyContents()}>
               {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
             </ToolbarButton>
@@ -207,8 +280,21 @@ export function NativeChatSidePanelFiles({
       ) : null}
       <div className="flex min-h-0 flex-1">
         {previewPath ? (
-          load?.status === 'ready' && load.path === previewPath ? (
-            <NativeChatSidePanelFilePreview path={previewPath} file={load.file} view={view} />
+          isEditableMarkdown && markdownFileId ? (
+            <NativeChatSidePanelMarkdownEditor
+              fileId={markdownFileId}
+              viewStateId={markdownFileId}
+              filePath={previewPath}
+              worktreeId={worktreeId}
+              content={markdownDoc.content}
+              isDirty={markdownDoc.isDirty}
+              viewMode={view === 'preview' ? 'rich' : 'source'}
+              onContentChange={markdownDoc.handleContentChange}
+              onDirtyStateHint={markdownDoc.handleDirtyStateHint}
+              onSave={(next) => void markdownDoc.saveNow(next)}
+            />
+          ) : loadedFile ? (
+            <NativeChatSidePanelFilePreview path={previewPath} file={loadedFile} view={view} />
           ) : load?.status === 'error' && load.path === previewPath ? (
             <p className="m-0 flex-1 p-4 text-xs text-chat-hint">{load.message}</p>
           ) : (

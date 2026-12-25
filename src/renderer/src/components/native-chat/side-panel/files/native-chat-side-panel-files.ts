@@ -5,8 +5,20 @@ import {
 } from '@/components/right-sidebar/file-explorer/navigation/file-explorer-operation-owner'
 import { readFileExplorerDirectory } from '@/components/right-sidebar/file-explorer/tree/file-explorer-directory-listing'
 import { readRuntimeFilePreview } from '@/runtime/files/reads/runtime-file-read-client'
+import { writeRuntimeFile } from '@/runtime/files/mutations/runtime-file-mutation-client'
+import { listRuntimeMarkdownDocuments } from '@/runtime/files/metadata/runtime-file-metadata-client'
 import type { RendererRuntimeFilePreviewResult } from '@/runtime/files/reads/runtime-paged-file-read'
+import type { RuntimeFileOperationArgs } from '@/runtime/files/runtime-file-client-types'
+import {
+  createUntitledMarkdownFile,
+  type UntitledMarkdownFileInfo
+} from '@/lib/editor/file-operations/create-untitled-markdown'
 import type { DirEntry } from '../../../../../../shared/file-listing/directory-entry'
+import type { MarkdownDocument } from '../../../../../../shared/file-listing/file-document'
+import {
+  assertFileWriteApplied,
+  parseFileWriteResult
+} from '../../../../../../shared/file-write/file-write-disk-precondition'
 
 export type SidePanelDirListing =
   | { status: 'loading' }
@@ -22,6 +34,22 @@ export type SidePanelFileRow = {
   loading: boolean
 }
 
+function getSidePanelFileOperationContext(
+  worktreeId: string,
+  root: string
+): RuntimeFileOperationArgs {
+  const route = getFileExplorerOperationRoute(getFileExplorerOperationOwner(worktreeId))
+  if (!route) {
+    throw new Error('The workspace host is not available yet.')
+  }
+  return {
+    target: route.target,
+    worktreeId,
+    worktreePath: root,
+    connectionId: route.connectionId
+  }
+}
+
 export function readSidePanelDirectory(
   worktreeId: string,
   root: string,
@@ -35,15 +63,61 @@ export async function readSidePanelFile(
   root: string,
   filePath: string
 ): Promise<RendererRuntimeFilePreviewResult> {
-  const route = getFileExplorerOperationRoute(getFileExplorerOperationOwner(worktreeId))
-  if (!route) {
-    throw new Error('The workspace host is not available yet.')
-  }
-  return readRuntimeFilePreview(
-    { target: route.target, worktreeId, worktreePath: root, connectionId: route.connectionId },
+  return readRuntimeFilePreview(getSidePanelFileOperationContext(worktreeId, root), filePath, {
+    kind: 'user-file'
+  })
+}
+
+export async function writeSidePanelFile(
+  worktreeId: string,
+  root: string,
+  filePath: string,
+  content: string
+): Promise<void> {
+  const result = await writeRuntimeFile(
+    getSidePanelFileOperationContext(worktreeId, root),
     filePath,
+    content,
     { kind: 'user-file' }
   )
+  assertFileWriteApplied(result)
+}
+
+export async function listSidePanelMarkdownDocuments(
+  worktreeId: string,
+  root: string
+): Promise<MarkdownDocument[]> {
+  return listRuntimeMarkdownDocuments(getSidePanelFileOperationContext(worktreeId, root), root)
+}
+
+export async function createSidePanelMarkdownFile(
+  worktreeId: string,
+  root: string
+): Promise<UntitledMarkdownFileInfo> {
+  const context = getSidePanelFileOperationContext(worktreeId, root)
+  return createUntitledMarkdownFile(root, worktreeId, context.connectionId, context.target)
+}
+
+export async function readLocalUserMarkdownFile(filePath: string): Promise<string> {
+  const result = await window.api.fs.readFile({
+    filePath,
+    access: { kind: 'user-file' }
+  })
+  if (result.isBinary) {
+    throw new Error('This file cannot be edited as Markdown text.')
+  }
+  return result.content
+}
+
+export async function writeLocalUserMarkdownFile(filePath: string, content: string): Promise<void> {
+  const result = parseFileWriteResult(
+    await window.api.fs.writeFile({
+      filePath,
+      content,
+      access: { kind: 'user-file' }
+    })
+  )
+  assertFileWriteApplied(result)
 }
 
 /**

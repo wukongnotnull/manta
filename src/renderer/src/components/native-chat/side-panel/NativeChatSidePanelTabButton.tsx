@@ -27,6 +27,14 @@ import {
   nativeChatSidePanelKindLabel
 } from './native-chat-side-panel-kinds'
 
+export type NativeChatSidePanelTabFile = {
+  path: string | null
+  relativePath: string | null
+  kept: boolean
+  label?: string
+  dirty?: boolean
+}
+
 export function NativeChatSidePanelTabButton({
   tab,
   index,
@@ -41,14 +49,17 @@ export function NativeChatSidePanelTabButton({
   count: number
   active: boolean
   setState: (action: SetStateAction<NativeChatSidePanelState>) => void
-  /** The file a Files tab shows; an unkept one is a preview the next pick replaces. */
-  file: { path: string; relativePath: string; kept: boolean } | null
+  /** The file a Files or Markdown tab shows; an unkept Files one is a preview the next pick replaces. */
+  file: NativeChatSidePanelTabFile | null
   onKeepFileOpen: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const Icon = file ? File : NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[tab.kind]
-  const label = file ? basename(file.path) : nativeChatSidePanelKindLabel(t, tab.kind)
-  const preview = file !== null && !file.kept
+  const Icon = tab.kind === 'files' && file ? File : NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[tab.kind]
+  const label = file
+    ? (file.label ?? (file.path ? basename(file.path) : nativeChatSidePanelKindLabel(t, tab.kind)))
+    : nativeChatSidePanelKindLabel(t, tab.kind)
+  const preview = tab.kind === 'files' && file !== null && !file.kept
+  const dirty = file?.dirty === true
   const name = preview
     ? t('components.native-chat.sidePanel.previewTabName', '{{name}}, preview', { name: label })
     : label
@@ -80,6 +91,12 @@ export function NativeChatSidePanelTabButton({
           >
             <Icon className="size-3.5 shrink-0" />
             <span className="truncate">{label}</span>
+            {dirty ? (
+              <span
+                className="size-1.5 shrink-0 rounded-full bg-primary"
+                aria-label={t('components.native-chat.sidePanel.unsavedChanges', 'Unsaved changes')}
+              />
+            ) : null}
           </button>
           <button
             type="button"
@@ -120,7 +137,7 @@ export function NativeChatSidePanelTabButton({
             </ContextMenuItem>
           </>
         ) : null}
-        {file ? (
+        {file?.path ? (
           <>
             <ContextMenuSeparator />
             <ContextMenuSub>
@@ -131,7 +148,7 @@ export function NativeChatSidePanelTabButton({
                 <ContextMenuItem onSelect={copy(file.path)}>
                   {t('components.native-chat.sidePanel.copyAbsolutePath', 'Absolute path')}
                 </ContextMenuItem>
-                <ContextMenuItem onSelect={copy(file.relativePath)}>
+                <ContextMenuItem onSelect={copy(file.relativePath ?? file.path)}>
                   {t('components.native-chat.sidePanel.copyRelativePath', 'Relative path')}
                 </ContextMenuItem>
                 <ContextMenuItem onSelect={copy(label)}>

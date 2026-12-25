@@ -3,7 +3,9 @@ import { useSyncExternalStore, type SetStateAction } from 'react'
 export const NATIVE_CHAT_SIDE_PANEL_KINDS = [
   'changes',
   'browser',
+  'emulator',
   'files',
+  'markdown',
   'terminal',
   'side-chat',
   'background-tasks'
@@ -14,7 +16,13 @@ export type NativeChatSidePanelKind = (typeof NATIVE_CHAT_SIDE_PANEL_KINDS)[numb
 /** The tools that work today, in launcher order; the rest stay out of menus until they land. */
 export const NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS: readonly NativeChatSidePanelKind[] =
   NATIVE_CHAT_SIDE_PANEL_KINDS.filter(
-    (kind) => kind === 'changes' || kind === 'browser' || kind === 'files'
+    (kind) =>
+      kind === 'changes' ||
+      kind === 'browser' ||
+      kind === 'emulator' ||
+      kind === 'files' ||
+      kind === 'markdown' ||
+      kind === 'side-chat'
   )
 
 export type NativeChatSidePanelTab = {

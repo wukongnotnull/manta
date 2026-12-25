@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type SetStateAction } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type SetStateAction } from 'react'
 import { Maximize2, Minimize2, PanelRight, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -31,10 +31,17 @@ import { NativeChatSidePanelResizer } from './NativeChatSidePanelResizer'
 import { NativeChatSidePanelFiles } from './files/NativeChatSidePanelFiles'
 import { NativeChatSidePanelChanges } from './changes/NativeChatSidePanelChanges'
 import { NativeChatSidePanelBrowser } from './browser/NativeChatSidePanelBrowser'
+import { NativeChatSidePanelEmulator } from './emulator/NativeChatSidePanelEmulator'
 import { closeNativeChatSidePanelBrowsers } from './browser/native-chat-side-panel-browser'
+import {
+  NativeChatSidePanelMarkdown,
+  type SidePanelMarkdownTabMeta
+} from './markdown/NativeChatSidePanelMarkdown'
 import { NativeChatSidePanelDiffCount } from './changes/NativeChatSidePanelChangeRow'
 import { mergeUncommittedChanges, sumChanges } from './changes/native-chat-side-panel-changes'
-import { useAppStoreEntry } from '@/store/use-app-store-keys'
+import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
+import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
 
 type SetSidePanelState = (action: SetStateAction<NativeChatSidePanelState>) => void
 
@@ -63,9 +70,11 @@ function NativeChatSidePanelContent({
 
 function SidePanelLauncher({
   worktreeId,
+  availableKinds,
   onOpenKind
 }: {
   worktreeId: string | null
+  availableKinds: readonly NativeChatSidePanelKind[]
   onOpenKind: (kind: NativeChatSidePanelKind) => void
 }): React.JSX.Element {
   const t = useTranslate()
@@ -78,7 +87,7 @@ function SidePanelLauncher({
         aria-label={t('components.native-chat.sidePanel.launcher', 'Open in side panel')}
         className="m-auto flex w-full max-w-[280px] flex-col gap-1 p-3"
       >
-        {NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS.map((kind) => {
+        {availableKinds.map((kind) => {
           const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
           return (
             <button
@@ -114,20 +123,47 @@ export function NativeChatSidePanel({
   const t = useTranslate()
   // Per session: the layout is shared, but which file is open belongs to this chat's workspace.
   const [filePreview, setFilePreview] = useState<SidePanelFilePreview | null>(null)
+  const [fileDirty, setFileDirty] = useState(false)
+  const [markdownTabMeta, setMarkdownTabMeta] = useState<SidePanelMarkdownTabMeta | null>(null)
   const fileRoot = workspaceFileRoot(useWorktreeById(worktreeId))
+  const mobileEmulatorEnabled = useAppStoreKey(
+    'settings',
+    (settings) => settings?.mobileEmulatorEnabled !== false
+  )
+  const mobileEmulatorCreationEnabled = useAppStoreWithHostStatuses((state, statuses) => {
+    const policy = getClientCreationActionPolicy(state, worktreeId, statuses)
+    return policy['mobile-emulator'].state === 'enabled'
+  })
+  const availableKinds = useMemo(
+    () =>
+      NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS.filter(
+        (kind) => kind !== 'emulator' || (mobileEmulatorEnabled && mobileEmulatorCreationEnabled)
+      ),
+    [mobileEmulatorCreationEnabled, mobileEmulatorEnabled]
+  )
   const filesOpen = state.tabs.some((tab) => tab.kind === 'files')
+  const markdownOpen = state.tabs.some((tab) => tab.kind === 'markdown')
   const [previewOwner, setPreviewOwner] = useState(worktreeId)
   if (previewOwner !== worktreeId || (!filesOpen && filePreview)) {
     setPreviewOwner(worktreeId)
     setFilePreview(null)
+    setFileDirty(false)
   }
+  if (!markdownOpen && markdownTabMeta) {
+    setMarkdownTabMeta(null)
+  }
+  const keepFileOpen = useCallback(() => {
+    setFilePreview((current) => (current ? { ...current, kept: true } : current))
+  }, [])
   const panelRef = useRef<HTMLElement | null>(null)
   const tablistRef = useRef<HTMLDivElement | null>(null)
   const activeTab = state.tabs.find((tab) => tab.id === state.activeTabId) ?? null
   const activeLabel = activeTab
     ? activeTab.kind === 'files' && filePreview
       ? basename(filePreview.path)
-      : nativeChatSidePanelKindLabel(t, activeTab.kind)
+      : activeTab.kind === 'markdown' && markdownTabMeta
+        ? markdownTabMeta.title
+        : nativeChatSidePanelKindLabel(t, activeTab.kind)
     : null
   const newTabLabel = t('components.native-chat.sidePanel.newTab', 'New tab')
   const hideLabel = t('components.native-chat.sidePanel.hide', 'Hide side panel')
@@ -224,13 +260,20 @@ export function NativeChatSidePanel({
                         ...filePreview,
                         relativePath: fileRoot
                           ? (relativePathInsideRoot(fileRoot, filePreview.path) ?? filePreview.path)
-                          : filePreview.path
+                          : filePreview.path,
+                        dirty: fileDirty
                       }
-                    : null
+                    : tab.kind === 'markdown' && markdownTabMeta
+                      ? {
+                          path: markdownTabMeta.path,
+                          relativePath: markdownTabMeta.relativePath,
+                          label: markdownTabMeta.title,
+                          kept: true,
+                          dirty: markdownTabMeta.dirty
+                        }
+                      : null
                 }
-                onKeepFileOpen={() =>
-                  setFilePreview((current) => (current ? { ...current, kept: true } : current))
-                }
+                onKeepFileOpen={keepFileOpen}
               />
             ))}
           </div>
@@ -248,7 +291,7 @@ export function NativeChatSidePanel({
               </TooltipContent>
             </Tooltip>
             <DropdownMenuContent align="start" sideOffset={4} className="min-w-[240px]">
-              {NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS.map((kind) => {
+              {availableKinds.map((kind) => {
                 const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
                 return [
                   kind === 'side-chat' ? <DropdownMenuSeparator key={`${kind}-separator`} /> : null,
@@ -310,6 +353,8 @@ export function NativeChatSidePanel({
               worktreeId={worktreeId}
               previewPath={filePreview?.path ?? null}
               onOpenFile={(path) => setFilePreview({ path, kept: false })}
+              onKeepFileOpen={keepFileOpen}
+              onDirtyChange={setFileDirty}
             />
           ) : tab.kind === 'changes' ? (
             <NativeChatSidePanelChanges
@@ -325,12 +370,28 @@ export function NativeChatSidePanel({
               worktreeId={worktreeId}
               visible={state.open && tab.id === activeTab?.id}
             />
+          ) : tab.kind === 'emulator' ? (
+            <NativeChatSidePanelEmulator
+              worktreeId={worktreeId}
+              visible={state.open && tab.id === activeTab?.id}
+            />
+          ) : tab.kind === 'markdown' ? (
+            <NativeChatSidePanelMarkdown
+              worktreeId={worktreeId}
+              onDocumentChange={setMarkdownTabMeta}
+            />
           ) : (
             <NativeChatSidePanelContent kind={tab.kind} />
           )}
         </div>
       ))}
-      {activeTab ? null : <SidePanelLauncher worktreeId={worktreeId} onOpenKind={openKind} />}
+      {activeTab ? null : (
+        <SidePanelLauncher
+          worktreeId={worktreeId}
+          availableKinds={availableKinds}
+          onOpenKind={openKind}
+        />
+      )}
     </aside>
   )
 }
