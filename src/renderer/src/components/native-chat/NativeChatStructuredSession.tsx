@@ -256,7 +256,7 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
         <NativeChatSurface surface={surface} working={controller.isWorking} className="relative">
           <NativeChatSubagentSheetLayer {...subagents.layer}>
             <NativeChatActivityFrame controller={controller} worktreeId={ownerWorktreeId ?? null}>
-              {nativeChatPaneHeader(activeProps, ownerWorktreeId, colorScheme, handOff)}
+              {nativeChatPaneHeader(activeProps, ownerWorktreeId, colorScheme)}
               <NativeChatWorkerAutoCloseBanner pane={activeProps} />
               <NativeChatDockTranscript>
                 <NativeChatWorkerChipHost chip={subagents.chip}>

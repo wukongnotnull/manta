@@ -1,4 +1,4 @@
-import { Minus, Plus, RotateCcw, Settings } from 'lucide-react'
+import { Ellipsis, Minus, Plus, RotateCcw } from 'lucide-react'
 import { useShallow } from '@/store/shallow'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { formatPrimaryShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
@@ -137,7 +137,7 @@ export function NativeChatSettingsButton(): React.JSX.Element {
               aria-label={label}
               onClick={(event) => event.stopPropagation()}
             >
-              <Settings className="size-3" />
+              <Ellipsis className="size-3" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

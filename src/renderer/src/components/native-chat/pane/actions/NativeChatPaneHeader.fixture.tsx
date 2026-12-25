@@ -13,7 +13,7 @@ import { NativeChatMessageList } from '../../NativeChatMessageList'
 import type { NativeChatLiveSession } from '../../session/terminal/read/native-chat-live-session-contract'
 import { NativeChatPaneHeader } from './NativeChatPaneHeader'
 
-export const splitShortcut = defineFixture({
+export const defaultHeader = defineFixture({
   width: 420,
   render: () => (
     <div className="relative bg-background p-6 pb-20">
@@ -26,14 +26,11 @@ export const splitShortcut = defineFixture({
         colorScheme={undefined}
       />
     </div>
-  ),
-  interact: (frame) => {
-    frame.querySelector<HTMLButtonElement>('button[aria-label="Split Chat Right"]')?.focus()
-  }
+  )
 })
 
 export const settings = defineFixture({
-  ...splitShortcut,
+  ...defaultHeader,
   interact: (frame) => {
     frame
       .querySelector<HTMLButtonElement>('button[aria-label="Chat settings"]')
