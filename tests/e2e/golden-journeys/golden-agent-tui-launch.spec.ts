@@ -35,3 +35,30 @@ test('launches an agent TUI with a live multiline composer', async ({ orcaPage }
     .toContain('> hello from e2e\r\n  second line')
   expect(await getTerminalContent(orcaPage)).not.toContain('GOLDEN_STUB_AGENT_SUBMITTED')
 })
+
+test('sidebar terminal launcher passes a first prompt to the agent TUI', async ({ orcaPage }) => {
+  await waitForSessionReady(orcaPage)
+  await waitForActiveWorktree(orcaPage)
+  await ensureTerminalVisible(orcaPage)
+  await configureGoldenStubAgent(orcaPage)
+
+  await orcaPage.getByRole('button', { name: 'New terminal session' }).click()
+  const codexRow = orcaPage.locator('[data-agent-launch-row]', { hasText: 'Codex' }).first()
+  await expect(codexRow).toBeVisible({ timeout: 15_000 })
+  await codexRow.click()
+
+  const card = orcaPage.locator('[data-agent-launch-card]')
+  await expect(card).toBeVisible()
+  const prompt = card.locator('[contenteditable="true"]').first()
+  await expect(prompt).toBeVisible()
+  await prompt.click()
+  await orcaPage.keyboard.type('sidebar-first-prompt')
+  await card.getByRole('button', { name: 'Launch terminal' }).click()
+
+  await expect
+    .poll(() => getTerminalContent(orcaPage), { timeout: 20_000 })
+    .toContain('GOLDEN_STUB_AGENT_READY')
+  const terminal = await getTerminalContent(orcaPage)
+  expect(terminal).toContain('GOLDEN_STUB_AGENT_ARGS')
+  expect(terminal).toContain('sidebar-first-prompt')
+})

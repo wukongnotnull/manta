@@ -35916,6 +35916,8 @@
     }
   },
   "agentPicker": {
+    "launchPromptPlaceholder": "Что должен сделать {{agent}}? / — навыки, @ — файлы",
+    "launchPromptPlaceholderFilesOnly": "Что должен сделать {{agent}}? @ — файлы",
     "refreshModels": "Обновить модели",
     "catalogUnsupportedLaunch": "Модели {{agent}} недоступны на этом сервере. Текущий выбор по-прежнему применяется.",
     "catalogLoadFailed": "Не удалось загрузить модели {{agent}}.",

@@ -60,7 +60,8 @@ export function ProjectedAgentMenuItems({
   runLaunch,
   pickerInventory,
   onSelectPickerAgent,
-  hidePickerSearch
+  hidePickerSearch,
+  openPickerSetupOnSelect
 }: {
   disabled?: boolean
   prompt?: string
@@ -69,6 +70,7 @@ export function ProjectedAgentMenuItems({
   pickerInventory?: AgentPickerInventorySource
   onSelectPickerAgent?: (agent: AgentPickerEntry['agent']) => void
   hidePickerSearch?: boolean
+  openPickerSetupOnSelect?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
   const shortcutLabels = useAgentMenuShortcutLabels(prompt === undefined ? model : undefined)
@@ -142,6 +144,7 @@ export function ProjectedAgentMenuItems({
           runLaunch={runLaunch}
           onSelectAgent={onSelectPickerAgent}
           hideSearch={hidePickerSearch}
+          openSetupOnSelect={openPickerSetupOnSelect}
         />
       ) : zeroReady ? (
         <AgentInstallOffers

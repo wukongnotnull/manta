@@ -34631,6 +34631,8 @@
     }
   },
   "agentPicker": {
+    "launchPromptPlaceholder": "{{agent}} ne yapsın? Beceriler için /, dosyalar için @",
+    "launchPromptPlaceholderFilesOnly": "{{agent}} ne yapsın? Dosyalar için @",
     "refreshModels": "Modelleri yenile",
     "catalogUnsupportedLaunch": "{{agent}} modelleri bu sunucuda kullanılamıyor. Geçerli seçimleriniz uygulanmaya devam eder.",
     "catalogEmpty": "{{agent}} için kullanılabilir model yok.",

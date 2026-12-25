@@ -30379,6 +30379,8 @@
     "waitForImageUploads": "Espera a que terminen de subirse las imágenes y vuelve a intentar Crear PR."
   },
   "agentPicker": {
+    "launchPromptPlaceholder": "¿Qué debe hacer {{agent}}? / para skills, @ para archivos",
+    "launchPromptPlaceholderFilesOnly": "¿Qué debe hacer {{agent}}? @ para archivos",
     "refreshModels": "Actualizar modelos",
     "catalogUnsupportedLaunch": "Los modelos de {{agent}} no están disponibles en este equipo. Tus opciones actuales se siguen aplicando.",
     "catalogEmpty": "{{agent}} no tiene modelos disponibles.",

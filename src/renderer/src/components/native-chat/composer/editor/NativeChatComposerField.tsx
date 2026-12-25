@@ -267,11 +267,12 @@ export function NativeChatComposerField({
               data-native-chat-dock-pinned={launch ? undefined : ''}
               className={cn(
                 'group/composer',
+                launch && 'flex flex-wrap items-start',
                 shellHeader
                   ? null
                   : [
                       'border p-1.5',
-                      editSession ? 'rounded-lg' : 'rounded-[20px]',
+                      launch ? 'rounded-xl' : editSession ? 'rounded-lg' : 'rounded-[20px]',
                       joinedCard !== null && 'rounded-t-none',
                       launch
                         ? 'border-input bg-field shadow-xs focus-within:border-ring focus-within:ring-1 focus-within:ring-ring'
@@ -290,7 +291,7 @@ export function NativeChatComposerField({
                 numberImages={numberImages}
                 onRemove={onRemoveImageAttachment}
               />
-              <div className="group/suggestion relative">
+              <div className={cn('group/suggestion relative', launch && 'min-w-0 flex-1')}>
                 <NativeChatPromptEditor
                   scopeKey={draftScopeKey}
                   positionTarget={positionTarget}
@@ -364,13 +365,8 @@ export function NativeChatComposerField({
               </div>
               <div
                 className={cn(
-                  'flex flex-wrap items-center gap-2',
-                  shellHeader ? 'pt-2.5' : 'pt-0.5',
-                  launch &&
-                    !isDictating &&
-                    draft === '' &&
-                    imageAttachments.length === 0 &&
-                    'hidden group-focus-within/composer:flex'
+                  launch ? 'shrink-0' : 'flex flex-wrap items-center gap-2',
+                  !launch && (shellHeader ? 'pt-2.5' : 'pt-0.5')
                 )}
               >
                 <NativeChatComposerActions

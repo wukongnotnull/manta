@@ -10,6 +10,7 @@ import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { AgentDefaultContextMenu } from './agent-combobox-items'
 import { AgentLaunchSetupButton, type AgentPickerSetupIdentity } from './AgentLaunchSetupButton'
+import { preloadAgentLaunchPrompt } from './AgentLaunchCard'
 import { applyAgentPickerEdit } from '../../../../shared/agent-launch/picker/agent-launch-picker-edits'
 import { chatUnavailableLabel, entrySetupLabel } from './launch-menu/agent-menu-row-presentation'
 import {
@@ -47,6 +48,7 @@ export const AgentPickerMenuRow = memo(function AgentPickerMenuRow({
   initialEffort,
   openSetup,
   onSetupOpenChange,
+  returnFocus,
   label = entry.label,
   searchDefault,
   source,
@@ -56,6 +58,7 @@ export const AgentPickerMenuRow = memo(function AgentPickerMenuRow({
   disabled,
   terminalBlocked,
   runLaunch,
+  openSetupOnSelect,
   shortcut,
   onSelectAgent,
   isDefault = false,
@@ -67,6 +70,7 @@ export const AgentPickerMenuRow = memo(function AgentPickerMenuRow({
   initialModel?: string
   initialEffort?: string
   openSetup: string | null
+  returnFocus?: () => void
   onSetupOpenChange: (
     setup: {
       id: string
@@ -85,6 +89,7 @@ export const AgentPickerMenuRow = memo(function AgentPickerMenuRow({
   disabled?: boolean
   terminalBlocked?: boolean
   runLaunch: AgentPickerMenuLaunch
+  openSetupOnSelect?: boolean
   shortcut?: string
   onSelectAgent?: (agent: AgentPickerEntry['agent']) => void
   isDefault?: boolean
@@ -160,6 +165,7 @@ export const AgentPickerMenuRow = memo(function AgentPickerMenuRow({
       seed={initial ?? source}
       terminalBlocked={terminalBlocked}
       open={openSetup === setupId}
+      returnFocus={returnFocus}
       disabled={disabled || setupDisabled || !entry.surfaces.length}
       onOpenChange={(next) => {
         if (next || openSetup === setupId) {
@@ -183,6 +189,12 @@ export const AgentPickerMenuRow = memo(function AgentPickerMenuRow({
           onClick={(event) => {
             event.preventDefault()
             if (disabled || launchBlocked || !entry.surfaces.length) {
+              return
+            }
+            if (openSetupOnSelect) {
+              preloadAgentLaunchPrompt()
+              onSelectAgent?.(entry.agent)
+              onSetupOpenChange({ id: setupId, agent: entry.agent, preset, label })
               return
             }
             const draft = initial

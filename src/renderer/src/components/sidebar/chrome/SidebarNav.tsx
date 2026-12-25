@@ -18,6 +18,7 @@ import { SidebarMoreNavButton } from './SidebarMoreNavButton'
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
 import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-create-target'
 import { appStoreActions } from '@/store/actions'
+import { SidebarTerminalSessionLauncher } from './SidebarTerminalSessionLauncher'
 
 export function shouldShowMobileButton(
   settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
@@ -139,18 +140,22 @@ const SidebarNav = React.memo(function SidebarNav({
       className="flex flex-col gap-0.5 px-2.5 pt-2.5 pb-1.5"
       data-contextual-tour-target="sidebar-navigation"
     >
-      <button
-        type="button"
-        aria-current={newSessionActive ? 'page' : undefined}
-        data-contextual-tour-target="workspace-create-control"
-        onClick={openWorkspaceCreationComposerWithTourHandoff}
-        className="mb-1 flex h-9 w-full items-center gap-[9px] rounded-lg px-2.5 text-[13.5px] font-semibold text-(--cds-clay-emphasized) transition-colors duration-150 ease-swift hover:bg-worktree-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring motion-reduce:transition-none"
-      >
-        <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-(--cds-clay-emphasized)">
-          <Plus className="size-[15px] text-white" strokeWidth={2.25} />
-        </span>
-        <span className="truncate">{t('sidebar.projectSessions.newSession', 'New session')}</span>
-      </button>
+      <div className="relative mb-1">
+        <Button
+          type="button"
+          variant="sidebar-primary"
+          size="sidebar-nav-action"
+          aria-current={newSessionActive ? 'page' : undefined}
+          data-contextual-tour-target="workspace-create-control"
+          onClick={openWorkspaceCreationComposerWithTourHandoff}
+        >
+          <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-primary">
+            <Plus className="size-[15px] text-primary-foreground" strokeWidth={2.25} />
+          </span>
+          <span className="truncate">{t('sidebar.projectSessions.newSession', 'New session')}</span>
+        </Button>
+        <SidebarTerminalSessionLauncher />
+      </div>
       <Button
         type="button"
         variant="hit-zone"

@@ -417,10 +417,12 @@
       "listOptionsFilterCount": "List options ({{count}} filters)",
       "newSession": "New session",
       "newSessionForProject": "New session in {{value0}}",
+      "newTerminalSession": "New terminal session",
       "openTerminalInDir": "Open terminal in directory",
       "renameSession": "Rename session",
       "revealCurrentSession": "Reveal current session",
-      "searchSessionsAndProjects": "Search sessions and projects…"
+      "searchSessionsAndProjects": "Search sessions and projects…",
+      "selectWorkspaceForTerminalSession": "Select a workspace to start a terminal session"
     },
     "usage": {
       "title": "Agent usage",
@@ -30360,6 +30362,8 @@
     "waitForImageUploads": "Wait for images to finish uploading, then retry Create PR."
   },
   "agentPicker": {
+    "launchPromptPlaceholder": "What should {{agent}} do? / for skills, @ for files",
+    "launchPromptPlaceholderFilesOnly": "What should {{agent}} do? @ for files",
     "refreshModels": "Refresh models",
     "catalogUnsupportedLaunch": "{{agent}} models are unavailable on this host. Your current choices still apply.",
     "catalogLoadFailed": "Could not load {{agent}} models.",

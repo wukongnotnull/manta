@@ -25,7 +25,7 @@ import { readAgentMenuTerminalPending } from './agent-menu-launch-facts'
 
 export type QuickLaunchAgentMenuItemsProps = {
   worktreeId: string
-  groupId: string
+  groupId?: string
   /** Reuse the tab bar’s focus handoff after creating a terminal tab. */
   onFocusTerminal: (tabId: string) => void
   /** Forward the initial prompt; delivery policy determines submission versus a user-confirmed draft. */

@@ -10,6 +10,7 @@ if (process.argv[2] === 'app-server') {
 }
 
 const ESC = '\x1b'
+const initialArgs = process.argv.slice(2)
 const keyboardProtocolMode = process.argv.includes('--keyboard-protocol')
 const keyboardProtocolAgent = process.argv.includes('--grok') ? 'Grok' : 'Codex'
 // Match CSI/SS3 tails after ESC; handle Shift+Enter first.
@@ -32,7 +33,8 @@ function render() {
       ...renderedComposer,
       '',
       'Shift+Enter inserts a newline. Type exit then Enter to quit.',
-      ...(lastSubmission ? [`[GOLDEN_STUB_AGENT_SUBMITTED] ${lastSubmission}`] : [])
+      ...(lastSubmission ? [`[GOLDEN_STUB_AGENT_SUBMITTED] ${lastSubmission}`] : []),
+      ...(initialArgs.length ? [`[GOLDEN_STUB_AGENT_ARGS] ${JSON.stringify(initialArgs)}`] : [])
     ].join('\r\n')}`
   )
 }

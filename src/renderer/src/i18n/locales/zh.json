@@ -27071,10 +27071,12 @@
       "listOptionsFilterCount": "列表选项（{{count}} 个筛选）",
       "newSession": "新建会话",
       "newSessionForProject": "在 {{value0}} 中新建会话",
+      "newTerminalSession": "新建终端会话",
       "openTerminalInDir": "在终端中打开目录",
       "renameSession": "重命名会话",
       "revealCurrentSession": "定位当前会话",
-      "searchSessionsAndProjects": "搜索会话与项目…"
+      "searchSessionsAndProjects": "搜索会话与项目…",
+      "selectWorkspaceForTerminalSession": "选择工作区后启动终端会话"
     },
     "more": {
       "button": "更多",
@@ -30047,6 +30049,8 @@
     "waitForImageUploads": "请等待图片上传完成，然后重试创建 PR"
   },
   "agentPicker": {
+    "launchPromptPlaceholder": "想让 {{agent}} 做什么？/ 选择技能，@ 选择文件",
+    "launchPromptPlaceholderFilesOnly": "想让 {{agent}} 做什么？@ 选择文件",
     "refreshModels": "刷新模型",
     "catalogUnsupportedLaunch": "此主机上无法使用 {{agent}} 模型。当前选择仍会生效",
     "catalogLoadFailed": "无法加载 {{agent}} 模型",

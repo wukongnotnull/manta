@@ -134,7 +134,6 @@ export function AgentLaunchPickerPane(
   return (
     <AgentLaunchSetupPanel
       {...{ entry, browseOnTab: props.browseOnTab, browsing }}
-      mode="select"
       draft={setup.draft}
       getDraft={setup.getDraft}
       disabled={props.disabled}

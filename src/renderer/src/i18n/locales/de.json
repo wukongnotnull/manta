@@ -34707,6 +34707,8 @@
     }
   },
   "agentPicker": {
+    "launchPromptPlaceholder": "Was soll {{agent}} tun? / für Skills, @ für Dateien",
+    "launchPromptPlaceholderFilesOnly": "Was soll {{agent}} tun? @ für Dateien",
     "refreshModels": "Modelle aktualisieren",
     "catalogUnsupportedLaunch": "Modelle für {{agent}} sind auf diesem Host nicht verfügbar. Deine aktuelle Auswahl gilt weiterhin.",
     "catalogEmpty": "Für {{agent}} sind keine Modelle verfügbar.",

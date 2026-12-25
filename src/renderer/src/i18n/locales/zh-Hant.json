@@ -396,10 +396,12 @@
       "listOptionsFilterCount": "清單選項（{{count}} 個篩選）",
       "newSession": "新對話",
       "newSessionForProject": "在 {{value0}} 中開始新對話",
+      "newTerminalSession": "新終端機對話",
       "openTerminalInDir": "在終端機中開啟目錄",
       "renameSession": "重新命名對話",
       "revealCurrentSession": "定位目前對話",
-      "searchSessionsAndProjects": "搜尋對話與專案…"
+      "searchSessionsAndProjects": "搜尋對話與專案…",
+      "selectWorkspaceForTerminalSession": "選擇工作區後啟動終端機對話"
     },
     "more": {
       "button": "更多",
@@ -34923,6 +34925,8 @@
     "rerunUnsuccessful": "重新執行未成功的檢查"
   },
   "agentPicker": {
+    "launchPromptPlaceholder": "想讓 {{agent}} 做什麼？/ 選擇技能，@ 選擇檔案",
+    "launchPromptPlaceholderFilesOnly": "想讓 {{agent}} 做什麼？@ 選擇檔案",
     "refreshModels": "重新整理模型",
     "catalogUnsupportedLaunch": "此主機上無法使用 {{agent}} 模型。目前的選擇仍會套用。",
     "catalogLoadFailed": "無法載入 {{agent}} 模型。",

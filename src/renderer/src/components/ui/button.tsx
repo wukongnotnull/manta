@@ -132,6 +132,9 @@ const buttonVariants = cva(
         // A small red failure chip the user can open, e.g. a failed rebase.
         'destructive-chip':
           'border border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/15 hover:text-destructive',
+        // The sidebar's primary navigation action (New session): Clay text on the row hover fill.
+        'sidebar-primary':
+          'font-semibold text-primary hover:bg-worktree-sidebar-accent focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring',
         // A sidebar card details-row chip (e.g. agent mark stack): no background fill, subtle text emphasis on hover or while expanded.
         'sidebar-chip':
           'text-muted-foreground hover:text-worktree-sidebar-foreground aria-expanded:text-worktree-sidebar-foreground focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring',
@@ -188,6 +191,9 @@ const buttonVariants = cva(
         menu: 'h-8 gap-2 px-2 py-1.5 text-xs leading-5',
         // A launch-menu row's label segment, matching DropdownMenuItem's `launch` rows.
         'menu-launch': 'h-9 gap-2 px-2 text-footnote leading-4',
+        // A sidebar navigation row with a trailing icon action.
+        'sidebar-nav-action':
+          'h-9 w-full justify-start gap-[9px] rounded-lg px-2.5 pr-9 text-[13.5px] leading-5',
         lg: 'h-10 gap-2 rounded-xl px-3 text-heading',
         icon: 'size-8',
         'icon-xs': "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
