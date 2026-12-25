@@ -15,12 +15,15 @@ export type NewSessionWorktreeMode =
   | { kind: 'new-worktree' }
   | { kind: 'existing-worktree'; worktreeId: string }
 
+export type NewSessionLaunchSurface = 'chat' | 'terminal'
+
 export type NewSessionDraftSelection = {
   initialized: boolean
   hostId: ExecutionHostId
   project: NewSessionProjectSelection | null
   worktreeMode: NewSessionWorktreeMode
   baseBranch: string | null
+  launchSurface: NewSessionLaunchSurface
   agent: TuiAgent | null
   options: Record<string, string>
   modelLabel?: string

@@ -50,6 +50,8 @@ export type NativeChatComposerFieldProps = {
   sendBlockedReason?: string | null
   /** Send was taken and is still going out: the button shows it working. */
   sendPending?: boolean
+  /** Destination surface shown on the Send button when starting a new session. */
+  sendSurface?: 'chat' | 'terminal'
   isWorking: boolean
   /** The draft holds text or images, so Send takes Stop's place while the agent works. */
   hasDraft?: boolean

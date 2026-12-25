@@ -72,7 +72,8 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       workspacePending: pending = false,
       launchPrompt,
       composerHeader,
-      hideWorkspaceFooter = false
+      hideWorkspaceFooter = false,
+      sendSurface
     },
     ref
   ): React.JSX.Element {
@@ -387,16 +388,14 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
           <NativeChatComposerField
             {...{ draftScopeKey, textareaRef, sideChat, draft, disabled, hasPty, canSend }}
             {...{ isWorking, isStopping, afterStop, attachDisabled, imeEnterGesture }}
-            {...{ agent, launchPrompt, imageAttachments, contextUsage, goalMode }}
+            {...{ agent, launchPrompt, imageAttachments, contextUsage, goalMode, sendSurface }}
             {...{ onKeyDown: handleKeyDown, onPaste: handlePasteEvent, onSend: sendDraft }}
             {...{ onAttach: fileDrops.pickAttachments, onStop: interrupt }}
             {...{ onRetrySkills: picker.retrySkills, pickerListboxId: picker.listboxId }}
             {...{ steerPreview: steerChord.preview, onSteerPreview: steerChord.runPreview }}
             {...{ sessionOptionsSurface: sessionOptions.surface }}
             composerHeader={resolvedComposerHeader}
-            {...sendButton}
-            {...nativeChatDictationFieldProps(dict)}
-            {...draftEvents}
+            {...{ ...sendButton, ...nativeChatDictationFieldProps(dict), ...draftEvents }}
             positionTarget={editSession ? undefined : terminalTabId}
             placeholderHint={unavailableHint}
             idleHint={afterStop ? undefined : mentions.hint}

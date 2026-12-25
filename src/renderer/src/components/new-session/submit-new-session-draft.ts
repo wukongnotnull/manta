@@ -36,11 +36,16 @@ import {
   resolveNewSessionWorktreeLaunchRoute,
   resolvePrimaryWorktreeForNewSession
 } from './resolve-new-session-submit-target'
+import { focusTerminalTabSurface } from '@/components/terminal-pane/input/focus/focus-terminal-tab-surface'
 import {
   NEW_SESSION_DRAFT_SCOPE_KEY,
   resetNewSessionDraftSelection
 } from './new-session-draft-store'
-import type { NewSessionProjectOption, NewSessionWorktreeMode } from './new-session-selector-types'
+import type {
+  NewSessionLaunchSurface,
+  NewSessionProjectOption,
+  NewSessionWorktreeMode
+} from './new-session-selector-types'
 
 function readSnapshotSelectOption(
   snapshot: readonly SessionOptionDescriptor[],
@@ -53,7 +58,8 @@ function readSnapshotSelectOption(
 function resolveLaunchInputs(
   agent: TuiAgent,
   selectedOptions: Readonly<Record<string, string>>,
-  snapshot: readonly SessionOptionDescriptor[]
+  snapshot: readonly SessionOptionDescriptor[],
+  surface: NewSessionLaunchSurface
 ) {
   const model =
     selectedOptions.model ??
@@ -69,7 +75,7 @@ function resolveLaunchInputs(
 
   return agentPickerLaunchInputs({
     agent,
-    surface: 'chat',
+    surface,
     choices: {
       ...(model && typeof model === 'string' ? { model } : {}),
       ...(permissionMode ? { permissionMode } : {}),
@@ -131,6 +137,9 @@ function launchInExistingWorkspace(args: {
   if (!outcome || 'refused' in outcome) {
     return false
   }
+  if (args.surface === 'terminal' && outcome.surface.kind === 'local-terminal') {
+    focusTerminalTabSurface(outcome.surface.tabId)
+  }
   clearDraftAfterSubmit()
   return true
 }
@@ -143,6 +152,7 @@ export async function submitNewSessionDraft(args: {
   projectOption: NewSessionProjectOption
   worktreeMode: NewSessionWorktreeMode
   baseBranch: string | null
+  launchSurface?: NewSessionLaunchSurface
   agent: TuiAgent
   selectedOptions: Readonly<Record<string, string>>
   sessionOptionsSnapshot: readonly SessionOptionDescriptor[]
@@ -155,6 +165,7 @@ export async function submitNewSessionDraft(args: {
     projectOption,
     worktreeMode,
     baseBranch,
+    launchSurface = 'chat',
     agent,
     selectedOptions,
     sessionOptionsSnapshot
@@ -185,9 +196,10 @@ export async function submitNewSessionDraft(args: {
       : storedDraft.images.length > 0
         ? [...storedDraft.images]
         : undefined
-  const launchInputs = resolveLaunchInputs(agent, selectedOptions, sessionOptionsSnapshot)
   const state = useAppStore.getState()
-  const surface = resolveEffectiveAgentSurface(state.settings)
+  const surface: NewSessionLaunchSurface =
+    launchSurface === 'terminal' ? 'terminal' : resolveEffectiveAgentSurface(state.settings)
+  const launchInputs = resolveLaunchInputs(agent, selectedOptions, sessionOptionsSnapshot, surface)
 
   if (projectOption.selection.kind === 'folder-workspace') {
     const folderWorkspaceId = projectOption.selection.folderWorkspaceId
@@ -221,7 +233,8 @@ export async function submitNewSessionDraft(args: {
       agent,
       repoId,
       hostId,
-      prompt: projectedText
+      prompt: projectedText,
+      ...(surface === 'terminal' ? { requestedSurface: 'terminal' as const } : {})
     })
     const terminalFallback = buildTerminalFallbackStartupForNewWorktree({
       agent,

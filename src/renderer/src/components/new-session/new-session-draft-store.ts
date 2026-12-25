@@ -14,6 +14,7 @@ import {
   selectNewSessionWorktreeMode,
   type NewSessionCatalogSnapshot,
   type NewSessionDraftSelection,
+  type NewSessionLaunchSurface,
   type NewSessionProjectSelection,
   type NewSessionWorktreeMode
 } from './new-session-selector-model'
@@ -56,7 +57,12 @@ export function useNewSessionDraftSelection(): NewSessionDraftSelection {
 
 export function ensureNewSessionDraftInitialized(catalog: NewSessionCatalogSnapshot): void {
   if (!selectionState.initialized) {
-    setSelectionState(resolveInitialNewSessionSelection(catalog))
+    const initial = resolveInitialNewSessionSelection(catalog)
+    setSelectionState(
+      selectionState.launchSurface === initial.launchSurface
+        ? initial
+        : { ...initial, launchSurface: selectionState.launchSurface }
+    )
     return
   }
   setSelectionState(reconcileNewSessionSelection(selectionState, catalog))
@@ -85,6 +91,13 @@ export function setNewSessionDraftBaseBranch(baseBranch: string | null): void {
     return
   }
   setSelectionState({ ...selectionState, baseBranch })
+}
+
+export function setNewSessionDraftLaunchSurface(launchSurface: NewSessionLaunchSurface): void {
+  if (selectionState.launchSurface === launchSurface) {
+    return
+  }
+  setSelectionState({ ...selectionState, launchSurface })
 }
 
 export function setNewSessionDraftAgentChoice(
@@ -118,7 +131,8 @@ export function seedNewSessionDraftForRepo(repo: Repo): void {
     hostId: getRepoExecutionHostId(repo),
     project: { kind: 'repo', repoId: repo.id },
     worktreeMode: { kind: 'local-checkout' },
-    baseBranch: null
+    baseBranch: null,
+    launchSurface: 'chat'
   })
 }
 

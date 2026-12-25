@@ -1,4 +1,5 @@
 import { useAppStore } from '@/store'
+import { setNewSessionDraftLaunchSurface } from '@/components/new-session/new-session-draft-store'
 import { getContextualTour } from '../../../../shared/feature-education/contextual-tours/contextual-tours'
 import { requestContextualTourWhenReady } from './request-contextual-tour-when-ready'
 
@@ -13,6 +14,7 @@ export function openWorkspaceCreationComposerWithTourHandoff(): void {
       'agent-sessions-parallel'
 
   if (!shouldHandoffFromAgentSessionsTour) {
+    setNewSessionDraftLaunchSurface('chat')
     state.openNewSessionView()
     return
   }

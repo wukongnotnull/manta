@@ -400,8 +400,7 @@
       "openTerminalInDir": "在終端機中開啟目錄",
       "renameSession": "重新命名對話",
       "revealCurrentSession": "定位目前對話",
-      "searchSessionsAndProjects": "搜尋對話與專案…",
-      "selectWorkspaceForTerminalSession": "選擇工作區後啟動終端機對話"
+      "searchSessionsAndProjects": "搜尋對話與專案…"
     },
     "more": {
       "button": "更多",
@@ -23442,6 +23441,7 @@
       "composer": {
         "planMode": "計畫",
         "send": "傳送",
+        "sendInTerminal": "在終端機中傳送",
         "alternateSteerHint": "{{shortcut}} 引導",
         "alternateInterruptHint": "{{shortcut}} 中斷並傳送",
         "previewQueue": "加入佇列",

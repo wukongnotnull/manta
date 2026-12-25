@@ -74,10 +74,11 @@ const terminalWorkspaceStore = {
   isDetectingAgents: false
 }
 
-export const terminalMenuOpen = defineFixture({
-  width: 820,
+export const terminalModeActive = defineFixture({
+  width: 288,
   store: {
     settings: { ...allNavButtons, nativeChatProviders: {} },
+    activeView: 'new-session',
     ...terminalWorkspaceStore
   },
   render: () => (
@@ -86,29 +87,17 @@ export const terminalMenuOpen = defineFixture({
     </div>
   ),
   interact: async (frame) => {
-    const click = (element: Element | null | undefined): void => {
-      element?.dispatchEvent(
-        new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerType: 'mouse' })
-      )
-      element?.dispatchEvent(new MouseEvent('click', { bubbles: true, button: 0 }))
-    }
-    const waitFor = async (query: string): Promise<Element> => {
-      for (let i = 0; i < 200; i += 1) {
-        const found = frame.ownerDocument.querySelector(query)
-        if (found) {
-          return found
-        }
-        await new Promise((resolve) => setTimeout(resolve, 25))
+    const button = frame.querySelector<HTMLButtonElement>(
+      'button[aria-label="New terminal session"]'
+    )
+    button?.click()
+    for (let i = 0; i < 100; i += 1) {
+      if (button?.getAttribute('aria-pressed') === 'true') {
+        return
       }
-      throw new Error(`Sidebar terminal fixture timed out waiting for ${query}`)
+      await new Promise((resolve) => setTimeout(resolve, 20))
     }
-    click(frame.querySelector('button[aria-label="New terminal session"]'))
-    await waitFor('[role="menu"]')
-    const rows = [...frame.ownerDocument.querySelectorAll('[data-agent-launch-row]')]
-    const gemini = rows.find((row) => row.textContent?.includes('Gemini'))
-    click(gemini?.querySelector('button'))
-    await waitFor('[data-agent-launch-card] [contenteditable]')
-    await new Promise((resolve) => setTimeout(resolve, 200))
+    throw new Error('Sidebar terminal fixture timed out waiting for aria-pressed="true"')
   }
 })
 

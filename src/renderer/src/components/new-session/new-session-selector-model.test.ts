@@ -4,6 +4,7 @@ import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folde
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { Worktree } from '../../../../shared/worktree/types'
 import {
+  EMPTY_NEW_SESSION_DRAFT_SELECTION,
   buildNewSessionHostOptions,
   buildNewSessionProjectOptionsForHost,
   reconcileNewSessionSelection,
@@ -225,5 +226,33 @@ describe('new-session-selector-model', () => {
       worktreesByRepo: { 'repo-git': [mainWorktree] }
     })
     expect(reconciled.worktreeMode).toEqual({ kind: 'local-checkout' })
+  })
+
+  it('preserves launchSurface across initialization, reconciliation, and target changes', () => {
+    const uninitializedTerminal = {
+      ...EMPTY_NEW_SESSION_DRAFT_SELECTION,
+      launchSurface: 'terminal' as const
+    }
+    const initialized = reconcileNewSessionSelection(uninitializedTerminal, {
+      ...baseCatalog,
+      activeWorktreeId: 'wt-feat'
+    })
+    expect(initialized.launchSurface).toBe('terminal')
+
+    const switchedHost = selectNewSessionHost(initialized, 'runtime:env-1', baseCatalog)
+    expect(switchedHost.launchSurface).toBe('terminal')
+
+    const switchedProject = selectNewSessionProject(initialized, {
+      kind: 'repo',
+      repoId: 'repo-folder'
+    })
+    expect(switchedProject.launchSurface).toBe('terminal')
+
+    const switchedWorktreeMode = selectNewSessionWorktreeMode(
+      initialized,
+      { kind: 'new-worktree' },
+      { isGitProject: true, defaultBaseBranch: 'main' }
+    )
+    expect(switchedWorktreeMode.launchSurface).toBe('terminal')
   })
 })

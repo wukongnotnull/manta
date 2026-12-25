@@ -22181,6 +22181,7 @@
       "composer": {
         "planMode": "规划",
         "send": "发送",
+        "sendInTerminal": "在终端中发送",
         "alternateSteerHint": "{{shortcut}} 立即发送",
         "alternateInterruptHint": "{{shortcut}} 中断并发送",
         "previewQueue": "加入队列",
@@ -27014,8 +27015,7 @@
       "openTerminalInDir": "在终端中打开目录",
       "renameSession": "重命名会话",
       "revealCurrentSession": "定位当前会话",
-      "searchSessionsAndProjects": "搜索会话与项目…",
-      "selectWorkspaceForTerminalSession": "选择工作区后启动终端会话"
+      "searchSessionsAndProjects": "搜索会话与项目…"
     },
     "more": {
       "button": "更多",

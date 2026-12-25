@@ -1,7 +1,16 @@
 import { NativeChatComposerDraftNotSavedIcon } from '../../drafts/NativeChatComposerDraftNotSavedIcon'
 import { NativeChatRoomContext } from '../../native-chat-room-context'
 import { memo, useContext } from 'react'
-import { ArrowUp, CircleStop, CornerDownRight, ListEnd, Loader2, Save, Square } from 'lucide-react'
+import {
+  ArrowUp,
+  CircleStop,
+  CornerDownRight,
+  ListEnd,
+  Loader2,
+  Save,
+  Square,
+  SquareTerminal
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -40,6 +49,8 @@ export type NativeChatComposerActionsProps = {
   sendBlockedReason?: string | null
   /** Send was taken and is still going out: the button shows it working. */
   sendPending?: boolean
+  /** Destination surface shown on the Send button when starting a new session. */
+  sendSurface?: 'chat' | 'terminal'
   /** Storage refused this draft; it is held in memory only. */
   draftNotSaved?: boolean
   isWorking: boolean
@@ -86,6 +97,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
   saveReasonId,
   sendBlockedReason,
   sendPending = false,
+  sendSurface,
   draftNotSaved,
   isWorking,
   hasDraft = false,
@@ -135,6 +147,10 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
       onSend()
     }
   }
+  const terminalSend = sendSurface === 'terminal'
+  const terminalSendLabel = terminalSend
+    ? t('components.native-chat.composer.sendInTerminal', 'Send in terminal')
+    : null
   const sendReason = stops ? null : (sendBlockedReason ?? null)
   const sendHint =
     sendReason ??
@@ -154,7 +170,9 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
         : t('components.native-chat.composer.alternateQueueHint', '{{shortcut}} to queue', {
             shortcut: getScreenSubmitShortcutLabel()
           })
-      : null)
+      : !stops && terminalSendLabel
+        ? terminalSendLabel
+        : null)
   const interruptsPreview =
     steerInterrupts && isWorking && (steerPreview === 'steer' || steerPreview === 'steer-queued')
   const steerPreviewLabel =
@@ -187,13 +205,14 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
   ) : (
     <NativeChatComposerPrimaryButton
       data-native-chat-critical-action={stops ? 'stop' : undefined}
+      data-send-surface={terminalSend && !stops ? 'terminal' : undefined}
       focusComposer={focusComposer}
       aria-label={
         stops
           ? isStopping
             ? t('components.native-chat.status.stopping', 'Stopping…')
             : t('components.native-chat.stop', 'Stop the agent')
-          : (sendReason ?? t('components.native-chat.composer.send', 'Send'))
+          : (sendReason ?? terminalSendLabel ?? t('components.native-chat.composer.send', 'Send'))
       }
       disabled={sendDisabled || (stops && isStopping)}
       onClick={handleCriticalAction}
@@ -203,6 +222,8 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
         <Square className="size-3.5 fill-current" />
       ) : sendPending ? (
         <Loader2 className="size-4 animate-spin" />
+      ) : terminalSend ? (
+        <SquareTerminal className="size-4" />
       ) : (
         <ArrowUp className="size-4" />
       )}

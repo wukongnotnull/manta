@@ -421,8 +421,7 @@
       "openTerminalInDir": "Open terminal in directory",
       "renameSession": "Rename session",
       "revealCurrentSession": "Reveal current session",
-      "searchSessionsAndProjects": "Search sessions and projects…",
-      "selectWorkspaceForTerminalSession": "Select a workspace to start a terminal session"
+      "searchSessionsAndProjects": "Search sessions and projects…"
     },
     "usage": {
       "title": "Agent usage",
@@ -23483,6 +23482,7 @@
       },
       "composer": {
         "send": "Send",
+        "sendInTerminal": "Send in terminal",
         "planMode": "Plan",
         "moreControls": "More chat controls",
         "exitPlanMode": "Exit plan mode",

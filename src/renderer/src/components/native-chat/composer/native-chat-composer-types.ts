@@ -116,6 +116,8 @@ export type NativeChatComposerProps = {
   composerHeader?: React.ReactNode
   /** Suppress the bottom workspace details bar when another surface owns target selection. */
   hideWorkspaceFooter?: boolean
+  /** Destination surface shown on the Send button when starting a new session. */
+  sendSurface?: 'chat' | 'terminal'
 }
 
 export type NativeChatComposerHandle = {

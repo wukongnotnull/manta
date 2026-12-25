@@ -10,7 +10,8 @@ import {
 } from '@/store/workspaces/catalog/workspace-record-fields'
 import {
   awaitStructuredRouteHostAnswer,
-  resolveAgentSessionLaunchRoute
+  resolveAgentSessionLaunchRoute,
+  type AgentLaunchSurface
 } from '@/lib/agent-session/launch/routing/agent-session-launch-plan'
 import type { AgentLaunchRouteStore } from '@/lib/agent-session/launch/routing/agent-launch-route-input'
 import type { AgentLaunchRoute } from '@/lib/agent-session/launch/routing/agent-launch-routing'
@@ -32,7 +33,11 @@ export async function resolveNewSessionWorktreeLaunchRoute(args: {
   repoId: string
   hostId: ExecutionHostId
   prompt: string
+  requestedSurface?: AgentLaunchSurface
 }): Promise<AgentLaunchRoute> {
+  if (args.requestedSurface === 'terminal') {
+    return 'terminal-tui'
+  }
   const request = {
     agent: args.agent,
     preferredSurface: 'chat' as const,

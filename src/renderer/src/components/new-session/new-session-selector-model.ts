@@ -27,6 +27,7 @@ export type {
   NewSessionCatalogSnapshot,
   NewSessionDraftSelection,
   NewSessionHostOption,
+  NewSessionLaunchSurface,
   NewSessionProjectOption,
   NewSessionProjectSelection,
   NewSessionWorktreeMode
@@ -42,6 +43,7 @@ export const EMPTY_NEW_SESSION_DRAFT_SELECTION: NewSessionDraftSelection = {
   project: null,
   worktreeMode: { kind: 'local-checkout' },
   baseBranch: null,
+  launchSurface: 'chat',
   agent: null,
   options: {}
 }
@@ -242,7 +244,10 @@ export function reconcileNewSessionSelection(
   catalog: NewSessionCatalogSnapshot
 ): NewSessionDraftSelection {
   if (!previous.initialized) {
-    return resolveInitialNewSessionSelection(catalog)
+    const initial = resolveInitialNewSessionSelection(catalog)
+    return previous.launchSurface === initial.launchSurface
+      ? initial
+      : { ...initial, launchSurface: previous.launchSurface }
   }
 
   if (catalog.lockedProjectRepoId) {

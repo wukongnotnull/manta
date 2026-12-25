@@ -169,6 +169,7 @@ export default function NewSessionView({
             projectOption: selectedProjectOption,
             worktreeMode: selection.worktreeMode,
             baseBranch: selection.baseBranch,
+            launchSurface: selection.launchSurface,
             agent: composerOptions.agent,
             selectedOptions: selection.options,
             sessionOptionsSnapshot: composerOptions.snapshot
@@ -198,6 +199,7 @@ export default function NewSessionView({
     selectedProjectOption,
     selection.baseBranch,
     selection.hostId,
+    selection.launchSurface,
     selection.options,
     selection.worktreeMode,
     sendBlockedReason,
@@ -217,7 +219,7 @@ export default function NewSessionView({
       }
     })
     return () => cancelAnimationFrame(frame)
-  }, [])
+  }, [selection.launchSurface])
 
   const selectorBar = (
     <NewSessionSelectorBar
@@ -382,6 +384,7 @@ export default function NewSessionView({
                         notices={notices}
                         composerHeader={selectorBar}
                         hideWorkspaceFooter
+                        sendSurface={selection.launchSurface}
                       />
                     </div>
                   </div>

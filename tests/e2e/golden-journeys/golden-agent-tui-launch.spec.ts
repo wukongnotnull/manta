@@ -36,24 +36,40 @@ test('launches an agent TUI with a live multiline composer', async ({ orcaPage }
   expect(await getTerminalContent(orcaPage)).not.toContain('GOLDEN_STUB_AGENT_SUBMITTED')
 })
 
-test('sidebar terminal launcher passes a first prompt to the agent TUI', async ({ orcaPage }) => {
+test('sidebar terminal launcher opens new-session in terminal mode and launches agent TUI', async ({
+  orcaPage
+}) => {
   await waitForSessionReady(orcaPage)
   await waitForActiveWorktree(orcaPage)
   await ensureTerminalVisible(orcaPage)
   await configureGoldenStubAgent(orcaPage)
 
-  await orcaPage.getByRole('button', { name: 'New terminal session' }).click()
-  const codexRow = orcaPage.locator('[data-agent-launch-row]', { hasText: 'Codex' }).first()
-  await expect(codexRow).toBeVisible({ timeout: 15_000 })
-  await codexRow.click()
+  const newSessionButton = orcaPage.getByRole('button', { name: 'New session', exact: true })
+  const newTerminalButton = orcaPage.getByRole('button', { name: 'New terminal session' })
+  await newTerminalButton.click()
+  await expect(newTerminalButton).toHaveAttribute('aria-pressed', 'true')
 
-  const card = orcaPage.locator('[data-agent-launch-card]')
-  await expect(card).toBeVisible()
-  const prompt = card.locator('[contenteditable="true"]').first()
+  const newSessionView = orcaPage.locator('[data-new-session-view]')
+  await expect(newSessionView).toBeVisible()
+
+  const terminalSendButton = newSessionView.getByRole('button', { name: 'Send in terminal' })
+  await expect(terminalSendButton).toBeVisible()
+  await expect(terminalSendButton).toHaveAttribute('data-send-surface', 'terminal')
+
+  await newSessionButton.click()
+  await expect(newTerminalButton).toHaveAttribute('aria-pressed', 'false')
+  await expect(newSessionView.getByRole('button', { name: 'Send', exact: true })).toBeVisible()
+
+  await newTerminalButton.click()
+  await expect(newTerminalButton).toHaveAttribute('aria-pressed', 'true')
+  await expect(terminalSendButton).toBeVisible()
+
+  const prompt = newSessionView.locator('[contenteditable="true"]').first()
   await expect(prompt).toBeVisible()
   await prompt.click()
   await orcaPage.keyboard.type('sidebar-first-prompt')
-  await card.getByRole('button', { name: 'Launch terminal' }).click()
+  await expect(terminalSendButton).toBeEnabled()
+  await terminalSendButton.click()
 
   await expect
     .poll(() => getTerminalContent(orcaPage), { timeout: 20_000 })

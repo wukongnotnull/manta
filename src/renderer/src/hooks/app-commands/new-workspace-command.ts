@@ -6,6 +6,7 @@ import {
 } from '@/lib/workspace/creation/project-window-create-target'
 import type { WorkspaceCreationTargetHint } from '@/lib/workspace/creation/project-host-workspace-target'
 import { getLinearIssueWorkspaceName } from '../../../../shared/workspace/naming/workspace-name'
+import { setNewSessionDraftLaunchSurface } from '@/components/new-session/new-session-draft-store'
 import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
 import type { AppState } from '../../store/types'
 
@@ -92,6 +93,7 @@ export function openNewWorkspaceFromShortcut(
   const linearIssue =
     state.activeView === 'tasks' ? (state.taskPageData.openLinearIssue ?? null) : null
   if (!linearIssue) {
+    setNewSessionDraftLaunchSurface('chat')
     state.openNewSessionView()
     return
   }
