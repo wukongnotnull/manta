@@ -32,6 +32,7 @@ import { NativeChatSidePanelFiles } from './files/NativeChatSidePanelFiles'
 import { NativeChatSidePanelChanges } from './changes/NativeChatSidePanelChanges'
 import { NativeChatSidePanelBrowser } from './browser/NativeChatSidePanelBrowser'
 import { NativeChatSidePanelEmulator } from './emulator/NativeChatSidePanelEmulator'
+import { NativeChatSidePanelSideChat } from './side-chat/NativeChatSidePanelSideChat'
 import { closeNativeChatSidePanelBrowsers } from './browser/native-chat-side-panel-browser'
 import {
   NativeChatSidePanelMarkdown,
@@ -380,6 +381,8 @@ export function NativeChatSidePanel({
               worktreeId={worktreeId}
               onDocumentChange={setMarkdownTabMeta}
             />
+          ) : tab.kind === 'side-chat' ? (
+            <NativeChatSidePanelSideChat visible={state.open && tab.id === activeTab?.id} />
           ) : (
             <NativeChatSidePanelContent kind={tab.kind} />
           )}

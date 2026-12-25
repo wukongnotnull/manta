@@ -6,6 +6,8 @@ import {
   NATIVE_CHAT_SIDE_PANEL_KINDS,
   type NativeChatSidePanelState
 } from './native-chat-side-panel-state'
+import { NativeChatSideChatSourceContext } from './side-chat/native-chat-side-chat-source'
+import type { NativeChatSideChat } from '../messages/actions/use-native-chat-side-chat'
 
 const WITH_TABS: NativeChatSidePanelState = {
   open: true,
@@ -19,6 +21,20 @@ const WITH_TABS: NativeChatSidePanelState = {
 }
 
 const NO_TABS: NativeChatSidePanelState = { ...WITH_TABS, tabs: [], activeTabId: null }
+
+const SIDE_CHAT_ACTIVE: NativeChatSidePanelState = {
+  ...WITH_TABS,
+  activeTabId: 'side-chat',
+  tabs: [{ id: 'side-chat', kind: 'side-chat' }]
+}
+
+const READY_SIDE_CHAT: NativeChatSideChat = {
+  notReadyReason: null,
+  opening: false,
+  finishedForkItemId: 'reply-1',
+  reportForkPoint: () => {},
+  open: async () => ({ started: false })
+}
 
 const MANY_TABS: NativeChatSidePanelState = {
   ...WITH_TABS,
@@ -95,6 +111,17 @@ export const emulatorWithoutWorkspace = defineFixture({
     await openAddTabMenu(frame)
     await chooseMenuItem('Mobile emulator')
   }
+})
+
+export const sideChatStart = defineFixture({
+  width: 900,
+  render: () => (
+    <NativeChatSideChatSourceContext
+      value={{ sessionId: 'session-1', worktreeId: null, sideChat: READY_SIDE_CHAT }}
+    >
+      <PanelScene initial={SIDE_CHAT_ACTIVE} />
+    </NativeChatSideChatSourceContext>
+  )
 })
 
 export const tabContextMenu = defineFixture({

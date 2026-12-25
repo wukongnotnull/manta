@@ -4,11 +4,18 @@ import type {
   AgentJournalSubmission
 } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import type { AgentSessionLatestTurn } from '../../../../../shared/agent-session/agent-session-wire'
+import { useContext, useMemo } from 'react'
 import { cn } from '@/lib/class-names'
 import { NativeChatActivityPanel } from './NativeChatActivityPanel'
 import { useNativeChatActivityOpen } from './native-chat-activity-open'
 import { NativeChatSidePanelDock } from '../side-panel/NativeChatSidePanelFrame'
 import { useNativeChatSidePanelState } from '../side-panel/native-chat-side-panel-state'
+import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
+import {
+  NativeChatEmbeddedSideChatContext,
+  NativeChatSideChatSourceContext,
+  useNativeChatSideChatSourceForTab
+} from '../side-panel/side-chat/native-chat-side-chat-source'
 
 /** The controller fields the activity column reads, structurally typed against the session's controller. */
 export type NativeChatActivityController = {
@@ -30,6 +37,18 @@ export function NativeChatActivityFrame({
 }): React.JSX.Element {
   const [open] = useNativeChatActivityOpen()
   const [sidePanelState] = useNativeChatSidePanelState()
+  // A side chat drawn in the side panel must not draw that panel again inside itself.
+  const embedded = useContext(NativeChatEmbeddedSideChatContext)
+  const reported = useNativeChatSideChatSourceForTab(
+    useContext(NativeChatViewTabContext)?.tabId ?? null
+  )
+  const source = useMemo(
+    () => (reported ? { ...reported, worktreeId } : null),
+    [reported, worktreeId]
+  )
+  if (embedded) {
+    return <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
+  }
   const sidePanelExpanded = sidePanelState.open && sidePanelState.expanded
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-row">
@@ -51,7 +70,9 @@ export function NativeChatActivityFrame({
           />
         ) : null}
       </div>
-      <NativeChatSidePanelDock worktreeId={worktreeId} />
+      <NativeChatSideChatSourceContext value={source}>
+        <NativeChatSidePanelDock worktreeId={worktreeId} />
+      </NativeChatSideChatSourceContext>
     </div>
   )
 }

@@ -60,7 +60,7 @@ function executionHostIdFor(target: RuntimeClientTarget): ExecutionHostId {
     : toRuntimeExecutionHostId(target.environmentId)
 }
 
-/** A side chat (`/btw`) opens beside its source; its question, if any, is the fork's first message. */
+/** A side chat (`/btw`) opens in its source's side panel; its question, if any, is the fork's first message. */
 export type NativeChatSideChatRequest = { question?: string }
 
 /** Whether a side question reached the fork; `unconfirmed` may have. */
@@ -85,7 +85,7 @@ export async function launchNativeChatFork(
       executionHostId: executionHostIdFor(request.target),
       forkFrom: request.forkFrom,
       forkRequiresInheritedOriginal: request.forkRequiresInheritedOriginal,
-      // A side chat is selected once it sits beside its source.
+      // A side chat opens in its source's side panel, not in a pane.
       activate: request.side === undefined,
       surfaceAddress: request.surfaceAddress,
       ...(question ? { prompt: question, promptKeptByCaller: true as const } : {})

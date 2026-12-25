@@ -13,6 +13,7 @@ import type { ShortcutDispatchInput } from '../../lib/app-commands/app-command-h
 export const DEFERRED_APP_ACTIONS_WITH_PLUGINS: readonly KeybindingActionId[] = [
   'sidebar.childWorkspaces.toggle',
   'view.plugins',
+  'chat.sideChat.toggle',
   ...PLUGIN_COMMAND_ALIAS_ACTION_IDS
 ]
 
