@@ -1090,6 +1090,9 @@ export default function App() {
   const isSessionView =
     (route.mode === "claude" && route.view === "chat") ||
     (route.mode === "code" && route.view === "session");
+  const isWelcomeView =
+    (route.mode === "claude" && route.view === "new") ||
+    (route.mode === "code" && route.view === "new");
 
   const splitSessions = useMemo(
     () =>
@@ -1120,7 +1123,7 @@ export default function App() {
     route.mode === "code" && route.view === "session" && splitSessions.length > 1;
 
   const panels = useSidePanels({
-    visible: isSessionView && sidePanelOpen && !splitViewActive,
+    visible: (isSessionView || isWelcomeView) && sidePanelOpen && !splitViewActive,
     folderName: activeFolder?.name ?? "workspace",
     branch: activeSession?.branch ?? activeFolder?.branch ?? "main",
     onHide: () => setSidePanelOpen(false),
@@ -1130,10 +1133,6 @@ export default function App() {
   const activityPanelShown = isSessionView && activityPanelOpen && !splitViewActive;
   // The local app floats the panel at a chat width of about 715px and keeps it inline at 950px.
   const activityPanelFloating = chatColumnWidth < 760;
-
-  const isWelcomeView =
-    (route.mode === "claude" && route.view === "new") ||
-    (route.mode === "code" && route.view === "new");
 
   return (
     <div className="cds-app-shell">
@@ -1284,19 +1283,21 @@ export default function App() {
             )}
           </div>
 
-          {isSessionView && (
+          {(isSessionView || isWelcomeView) && (
             <div className="flex items-center gap-1 cds-no-drag" role="toolbar" aria-label="Page tools">
-              <button
-                type="button"
-                className="cds-btn cds-btn--ghost cds-btn--sm cds-btn--icon"
-                aria-label="Activity panel"
-                aria-pressed={activityPanelOpen}
-                aria-expanded={activityPanelShown}
-                title="Activity panel"
-                onClick={() => setActivityPanelOpen((v) => !v)}
-              >
-                <Icon name="list-bullets" size={16} />
-              </button>
+              {isSessionView && (
+                <button
+                  type="button"
+                  className="cds-btn cds-btn--ghost cds-btn--sm cds-btn--icon"
+                  aria-label="Activity panel"
+                  aria-pressed={activityPanelOpen}
+                  aria-expanded={activityPanelShown}
+                  title="Activity panel"
+                  onClick={() => setActivityPanelOpen((v) => !v)}
+                >
+                  <Icon name="list-bullets" size={16} />
+                </button>
+              )}
               {!sidePanelOpen && (
                 <button
                   type="button"
