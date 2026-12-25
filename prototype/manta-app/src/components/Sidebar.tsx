@@ -289,7 +289,16 @@ export function Sidebar({
         disabled: isDefault,
         onSelect: () => setCodeView(CODE_VIEW_DEFAULTS),
       },
-      { id: "view-all", label: "View all", onSelect: () => onNavigate({ mode: "code", view: "sessions" }) },
+      {
+        id: "view-all",
+        label: "View all",
+        onSelect: () => onNavigate({ mode: "code", view: "sessions", tab: "active" }),
+      },
+      {
+        id: "view-archived",
+        label: "View archived",
+        onSelect: () => onNavigate({ mode: "code", view: "sessions", tab: "archived" }),
+      },
     ];
   };
 

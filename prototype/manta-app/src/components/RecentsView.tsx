@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { AppMode, ChatSession } from "../types";
 import { Icon } from "./Icons";
 import { MenuTrigger, type MenuNode } from "./NestedMenu";
@@ -6,6 +6,7 @@ import { MenuTrigger, type MenuNode } from "./NestedMenu";
 interface RecentsViewProps {
   /** "claude" renders the Recents page, "code" the Sessions page reached from View all. */
   mode: AppMode;
+  initialTab?: "active" | "archived";
   /** Text shown before the date on each row, e.g. the session's folder in Code mode. */
   metaOf?: (session: ChatSession) => string | undefined;
   onFindMissing?: () => void;
@@ -23,6 +24,7 @@ const TABS = [
 
 export function RecentsView({
   mode,
+  initialTab = "active",
   metaOf,
   onFindMissing,
   sessions,
@@ -31,7 +33,11 @@ export function RecentsView({
   onSetArchived,
   sessionMenu,
 }: RecentsViewProps) {
-  const [tab, setTab] = useState<"active" | "archived">("active");
+  const [tab, setTab] = useState<"active" | "archived">(initialTab);
+
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selecting, setSelecting] = useState(false);

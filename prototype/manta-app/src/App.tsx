@@ -1093,6 +1093,8 @@ export default function App() {
   const isWelcomeView =
     (route.mode === "claude" && route.view === "new") ||
     (route.mode === "code" && route.view === "new");
+  const sessionsInitialTab =
+    route.mode === "code" && route.view === "sessions" ? (route.tab ?? "active") : "active";
 
   const splitSessions = useMemo(
     () =>
@@ -1624,6 +1626,7 @@ export default function App() {
               <RecentsView
                 key={mode}
                 mode={mode}
+                initialTab={sessionsInitialTab}
                 metaOf={
                   mode === "code"
                     ? (s) => codeFolders.find((f) => f.id === s.folderId)?.name
