@@ -567,7 +567,12 @@ export function Sidebar({
                 </nav>
 
                 {/* Code sessions, grouped as chosen in Group and sort */}
-                <h2 className="cds-sidebar-section m-0">{ui("项目")}</h2>
+                <div className="cds-session-row mt-2" style={{ height: 28 }}>
+                  <h2 className="truncate flex-1 text-[11.5px] font-medium text-ink-muted m-0">
+                    {ui("项目")}
+                  </h2>
+                  {groupAndSortButton()}
+                </div>
                 <div className="flex flex-col gap-2.5">
                   {sections.map((section) => (
                     <div key={section.id} className="flex flex-col gap-0.5">
