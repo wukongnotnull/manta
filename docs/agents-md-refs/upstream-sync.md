@@ -115,3 +115,7 @@ Upstream specs assume upstream defaults. Pin divergent ones in
   the `NATIVE_SOURCE_HASH` cache is warm after one success.
 - macOS compile-cache generation timeout on first Rosetta launch (Gatekeeper verify);
   timeout is now 240s.
+- node:sqlite truncates TEXT keys at embedded NUL on node 25.x (fixed in 24.16+); sqlite
+  tests fail locally under a node-25 toolchain. `run-vitest.mjs` pins the worker executable
+  to `process.execPath`, so put a node-24 first in PATH rather than setting
+  `ORCA_TEST_NODE_EXECUTABLE`. CI is unaffected (setup-node pins 24).
