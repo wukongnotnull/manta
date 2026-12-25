@@ -17,10 +17,9 @@ import {
   RightSidebarLazyHost,
   SharedBotPendingPageHost
 } from './AppWorkspaceShellLazyHosts'
-import { TitlebarLeftControls } from './chrome/TitlebarLeftControls'
 import { AppShellLeftColumn } from './chrome/AppShellLeftColumn'
 import { RightSidebarToggle } from './chrome/RightSidebarToggle'
-import { TitlebarMainStrip } from './chrome/TitlebarMainStrip'
+import { WindowDragStrip } from './chrome/WindowDragStrip'
 import type { AppChromeLayout } from './chrome/use-app-chrome-layout'
 import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
 
@@ -141,9 +140,7 @@ export function AppWorkspaceShell(props: {
 }): React.JSX.Element {
   const t = useTranslate()
   const { layout, floatingWorkspace } = props
-  const titlebarLeftControls = <TitlebarLeftControls layout={layout} />
   const pageColumnRef = useRef<HTMLDivElement | null>(null)
-  const titlebarMainStrip = <TitlebarMainStrip layout={layout} />
   // Keep scroll memory above sidebar view remounts to preserve list position.
   const scrollOffsetRef = useRef(0)
   const scrollAnchorRef = useRef<VirtualizedScrollAnchor>(null)
@@ -190,19 +187,12 @@ export function AppWorkspaceShell(props: {
         data-workspace-window={layout.workspaceWindowMode ? '' : undefined}
         data-bot-window={layout.botWindowMode ? '' : undefined}
       >
+        <WindowDragStrip />
         {/* Keep the non-workspace titlebar from spanning the right sidebar. */}
         <div className="flex flex-col flex-1 min-w-0 min-h-0">
-          {/* Workspace tab groups reach the top; other pages retain the titlebar. */}
-          {!layout.leftTitlebarChromeLayout.shouldMount ? (
-            <div className="titlebar">
-              <div className="flex items-center shrink-0 mr-2">{titlebarLeftControls}</div>
-              {titlebarMainStrip}
-            </div>
-          ) : null}
           <div className="flex flex-row flex-1 min-h-0 overflow-hidden">
             <AppShellLeftColumn
               layout={layout}
-              titlebarLeftControls={titlebarLeftControls}
               list={<WorktreeSidebar layout={layout} scrollRefs={sidebarScrollRefs} />}
             />
             <div
@@ -213,10 +203,6 @@ export function AppWorkspaceShell(props: {
               data-shell-card-settings={layout.activeView === 'settings' ? '' : undefined}
               data-shell-card-page={layout.terminalWorkbenchVisible ? undefined : ''}
             >
-              {/* Every page sits under the top bar; window controls and board sheets rely on it. */}
-              {layout.stackedSidebarOpen ? (
-                <div className="titlebar">{titlebarMainStrip}</div>
-              ) : null}
               {/* Why: overflow-clip (not hidden) so focus or scrollIntoView can't scroll the frame and expose a strip below the page. */}
               <div className="relative flex flex-1 min-w-0 min-h-0 overflow-clip">
                 {/* Match the open sidebar header’s alignment to prevent toggle jitter. */}

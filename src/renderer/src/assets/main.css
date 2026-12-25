@@ -2919,6 +2919,24 @@ html.native-shell .app-layout {
   -webkit-app-region: no-drag;
 }
 
+/* Chromeless windows keep a thin invisible drag strip across the top edge. */
+[data-window-drag-strip] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  z-index: 30;
+  -webkit-app-region: drag;
+}
+
+/* Transparent macOS traffic-light clearance at the sidebar top; doubles as a drag handle. */
+.sidebar-traffic-light-pad {
+  height: 28px;
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+}
+
 /* Reserve the same 36px header height for macOS traffic lights and sidebar chrome. */
 .titlebar-left {
   height: var(--app-header-height);
