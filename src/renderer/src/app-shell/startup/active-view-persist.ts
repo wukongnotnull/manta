@@ -10,7 +10,8 @@ type ActiveViewUnloadState = {
 export function selectPersistedActiveView(
   state: Pick<ActiveViewUnloadState, 'activeView'>
 ): TopLevelView {
-  return state.activeView === 'new-session' ? 'terminal' : state.activeView
+  // Manta lands on the new-session page, so quitting there restores it like any other view.
+  return state.activeView
 }
 
 export function buildActiveViewUnloadPatch(

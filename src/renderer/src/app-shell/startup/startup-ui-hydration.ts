@@ -42,7 +42,7 @@ export function getStartupErrorFallbackUI(uiHydrated: boolean): PersistedUIState
   return {
     lastActiveRepoId: null,
     lastActiveWorktreeId: null,
-    activeView: 'terminal',
+    activeView: 'new-session',
     sidebarOpen: !isTabWindow(),
     sidebarWidth: 280,
     rightSidebarOpen: !isTabWindow(),

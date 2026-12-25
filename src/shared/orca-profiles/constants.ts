@@ -123,7 +123,7 @@ export function getDefaultUIState(): PersistedUIState {
   return {
     lastActiveRepoId: null,
     lastActiveWorktreeId: null,
-    activeView: 'terminal',
+    activeView: 'new-session',
     sidebarWidth: 260,
     rightSidebarOpen: false,
     rightSidebarTab: 'explorer',
