@@ -678,8 +678,8 @@ export function Sidebar({
 
                 {bots.length > 0 && (
                   <>
-                    <div className="cds-session-row shrink-0 mt-3 mb-2" style={{ height: 28 }}>
-                      <h2 className="truncate flex-1 text-[11.5px] font-medium text-ink-muted m-0">
+                    <div className="cds-session-row shrink-0 mt-4 mb-1" style={{ height: 28 }}>
+                      <h2 className="truncate flex-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-ink-muted opacity-80 m-0">
                         {ui("机器人")}
                       </h2>
                     </div>
@@ -718,8 +718,8 @@ export function Sidebar({
                 )}
 
                 {/* Code sessions, grouped as chosen in Group and sort */}
-                <div className="cds-session-row shrink-0 mt-3 mb-2" style={{ height: 28 }}>
-                  <h2 className="truncate flex-1 text-[11.5px] font-medium text-ink-muted m-0">
+                <div className="cds-session-row shrink-0 mt-4 mb-1" style={{ height: 28 }}>
+                  <h2 className="truncate flex-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-ink-muted opacity-80 m-0">
                     {ui("项目")}
                   </h2>
                   {groupAndSortButton()}
