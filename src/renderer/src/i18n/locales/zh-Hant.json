@@ -9358,7 +9358,8 @@
           "fee535205b": "任務",
           "d599269755": "從側邊欄隱藏",
           "artifacts": "成品",
-          "skills": "技能"
+          "skills": "技能與外掛",
+          "extensions": "擴充功能"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "清除",

@@ -235,7 +235,7 @@ const SidebarNav = React.memo(function SidebarNav({
                     strokeWidth={skillsActive ? 2.25 : 1.75}
                   />
                   <span className="flex-1">
-                    {t('auto.components.sidebar.SidebarNav.skills', 'Skills')}
+                    {t('auto.components.sidebar.SidebarNav.skills', 'Skills & Plugins')}
                   </span>
                 </button>
               </ContextMenuTrigger>
@@ -259,7 +259,7 @@ const SidebarNav = React.memo(function SidebarNav({
                     strokeWidth={pluginsActive ? 2.25 : 1.75}
                   />
                   <span className="flex-1">
-                    {t('auto.components.settings.PluginsSettingsSection.title', 'Plugins')}
+                    {t('auto.components.sidebar.SidebarNav.extensions', 'Extensions')}
                   </span>
                 </button>
               </ContextMenuTrigger>

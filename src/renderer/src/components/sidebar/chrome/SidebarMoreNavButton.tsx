@@ -96,7 +96,7 @@ export function SidebarMoreNavButton({
     },
     {
       id: 'skills',
-      label: t('auto.components.sidebar.SidebarNav.skills', 'Skills'),
+      label: t('auto.components.sidebar.SidebarNav.skills', 'Skills & Plugins'),
       icon: BookOpen,
       visible: showSkillsButton,
       active: activeView === 'skills',
@@ -107,7 +107,7 @@ export function SidebarMoreNavButton({
       ? [
           {
             id: 'plugins',
-            label: t('auto.components.settings.PluginsSettingsSection.title', 'Plugins'),
+            label: t('auto.components.sidebar.SidebarNav.extensions', 'Extensions'),
             icon: Blocks,
             visible: showPluginsButton,
             active: activeView === 'plugins',

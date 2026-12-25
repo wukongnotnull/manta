@@ -8268,7 +8268,8 @@
           "fee535205b": "任务",
           "d599269755": "从侧边栏隐藏",
           "artifacts": "产物",
-          "skills": "技能"
+          "skills": "技能与插件",
+          "extensions": "扩展"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "清除",
