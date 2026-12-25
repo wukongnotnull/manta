@@ -1,4 +1,5 @@
 import { terminalViewMountTabIds } from '../workspace-mounting/terminal-provider-probe-holds'
+import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 import { createPortal } from 'react-dom'
 import TerminalPane from '../../terminal-pane/TerminalPane'
 import { TerminalRestoringPlaceholder } from '../../terminal-pane/mounting/TerminalRestoringPlaceholder'
@@ -67,48 +68,55 @@ export function TerminalLegacyTerminalPanes({
               }
               aria-hidden={!isVisible}
             >
-              {(tabsByWorktree[workspace.id] ?? []).map((tab) => {
-                const isActiveTerminalTab =
-                  isVisible && tab.id === activeTabId && activeTabType === 'terminal'
-                if (!shouldMountBackgroundWorktreeTab(mountTabIds, tab.id)) {
-                  // Only startup-held tabs remain visibly deferred; reveal admits other visible tabs in this render.
-                  return isActiveTerminalTab ? <TerminalRestoringPlaceholder key={tab.id} /> : null
-                }
-                const activityTerminalPortal = findActivityTerminalPortal(activityTerminalPortals, {
-                  worktreeId: workspace.id,
-                  tabId: tab.id
-                })
-                const isActivityPortalTab = activityTerminalPortal !== null
-                if (
-                  shouldColdParkTerminalPanes &&
-                  !isActivityPortalTab &&
-                  !evictionExemptTerminalTabIds.has(tab.id)
-                ) {
-                  return null
-                }
-                const terminalPane = (
-                  <TerminalPane
-                    key={`${tab.id}-${tab.generation ?? 0}`}
-                    tabId={tab.id}
-                    worktreeId={workspace.id}
-                    cwd={tab.startupCwd ?? workspace.path}
-                    isActive={isActiveTerminalTab || activityTerminalPortal?.active === true}
-                    isVisible={isActiveTerminalTab || isActivityPortalTab}
-                    isWorktreeActive={isVisible || isActivityPortalTab}
-                    isolatedPaneKey={activityTerminalPortal?.paneKey ?? null}
-                    onPtyExit={(ptyId, exitCode) => handlePtyExit(tab.id, ptyId, exitCode)}
-                    onCloseTab={(reason) => handleCloseTab(tab.id, reason)}
-                  />
-                )
-                if (activityTerminalPortal) {
-                  return createPortal(
-                    terminalPane,
-                    activityTerminalPortal.target,
-                    `activity-terminal-${tab.id}`
+              {(tabsByWorktree[workspace.id] ?? [])
+                .filter((tab) => !isEmbeddedTerminalTab(tab))
+                .map((tab) => {
+                  const isActiveTerminalTab =
+                    isVisible && tab.id === activeTabId && activeTabType === 'terminal'
+                  if (!shouldMountBackgroundWorktreeTab(mountTabIds, tab.id)) {
+                    // Only startup-held tabs remain visibly deferred; reveal admits other visible tabs in this render.
+                    return isActiveTerminalTab ? (
+                      <TerminalRestoringPlaceholder key={tab.id} />
+                    ) : null
+                  }
+                  const activityTerminalPortal = findActivityTerminalPortal(
+                    activityTerminalPortals,
+                    {
+                      worktreeId: workspace.id,
+                      tabId: tab.id
+                    }
                   )
-                }
-                return terminalPane
-              })}
+                  const isActivityPortalTab = activityTerminalPortal !== null
+                  if (
+                    shouldColdParkTerminalPanes &&
+                    !isActivityPortalTab &&
+                    !evictionExemptTerminalTabIds.has(tab.id)
+                  ) {
+                    return null
+                  }
+                  const terminalPane = (
+                    <TerminalPane
+                      key={`${tab.id}-${tab.generation ?? 0}`}
+                      tabId={tab.id}
+                      worktreeId={workspace.id}
+                      cwd={tab.startupCwd ?? workspace.path}
+                      isActive={isActiveTerminalTab || activityTerminalPortal?.active === true}
+                      isVisible={isActiveTerminalTab || isActivityPortalTab}
+                      isWorktreeActive={isVisible || isActivityPortalTab}
+                      isolatedPaneKey={activityTerminalPortal?.paneKey ?? null}
+                      onPtyExit={(ptyId, exitCode) => handlePtyExit(tab.id, ptyId, exitCode)}
+                      onCloseTab={(reason) => handleCloseTab(tab.id, reason)}
+                    />
+                  )
+                  if (activityTerminalPortal) {
+                    return createPortal(
+                      terminalPane,
+                      activityTerminalPortal.target,
+                      `activity-terminal-${tab.id}`
+                    )
+                  }
+                  return terminalPane
+                })}
             </div>
           )
         })}

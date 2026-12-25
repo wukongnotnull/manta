@@ -76,6 +76,12 @@ export type TerminalActions = {
     shellOverride?: string,
     options?: TerminalTabCreateOptions
   ) => TerminalTab
+  /** Window-local terminal row backing an embedded surface; no unified tab, group, layout-owner row, or persistence. */
+  createEmbeddedTerminalTab: (
+    worktreeId: string,
+    options?: { startupCwd?: string; ownerTabId?: string | null }
+  ) => TerminalTab
+  claimEmbeddedTerminalTabOwner: (tabId: string, ownerTabId: string) => void
   openNewTerminalTabInActiveWorkspace: (
     groupId: string,
     options?: { autoFocus?: boolean }

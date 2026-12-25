@@ -32,6 +32,7 @@ import {
   terminalTabCloseWireReason,
   type TerminalTabCloseIntent
 } from './terminal-tab-close-intent'
+import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 import {
   getWorktreeTerminalTabIds,
   resolveTerminalCloseTarget,
@@ -91,6 +92,9 @@ export function closeTerminalTab(tabId: string, options: CloseTerminalTabOptions
     return
   }
   const { worktreeId: owningWorktreeId, terminalTabId } = target
+  const closingEmbeddedTerminal = isEmbeddedTerminalTab(
+    state.tabsByWorktree[owningWorktreeId]?.find((tab) => tab.id === terminalTabId)
+  )
   // Unrouted closes still prune and record locally; unproven-host PTY teardown fails closed independently.
   const worktreeRoute = resolveTerminalCloseRoute(state, owningWorktreeId, terminalTabId)
 
@@ -207,6 +211,7 @@ export function closeTerminalTab(tabId: string, options: CloseTerminalTabOptions
       tab.contentType === 'terminal' && (tab.entityId === terminalTabId || tab.id === terminalTabId)
   )
   if (
+    !closingEmbeddedTerminal &&
     !hasUnifiedRow &&
     terminalCountBeforeClose > 1 &&
     state.activeWorktreeId === owningWorktreeId &&
@@ -241,6 +246,7 @@ export function closeTerminalTab(tabId: string, options: CloseTerminalTabOptions
     retireTerminalNoticeLifetime(exitedNotice)
   }
   if (
+    !closingEmbeddedTerminal &&
     !options?.preserveWorktreeSelection &&
     terminalCountBeforeClose <= 1 &&
     state.activeWorktreeId === owningWorktreeId

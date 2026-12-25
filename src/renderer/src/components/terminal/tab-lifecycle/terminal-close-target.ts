@@ -1,5 +1,6 @@
 import type { AppState } from '@/store/types'
 import type { TerminalTabRetirementPlan } from '@/store/terminals/retirement/terminal-tab-retirement'
+import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 
 export type PrecomputedTerminalCloseState = {
   owningWorktreeId: string
@@ -54,7 +55,9 @@ export function getWorktreeTerminalTabIds(
 ): string[] {
   const ids = new Set<string>()
   for (const tab of state.tabsByWorktree[worktreeId] ?? []) {
-    ids.add(tab.id)
+    if (!isEmbeddedTerminalTab(tab)) {
+      ids.add(tab.id)
+    }
   }
   for (const tab of state.unifiedTabsByWorktree?.[worktreeId] ?? []) {
     if (tab.contentType === 'terminal') {

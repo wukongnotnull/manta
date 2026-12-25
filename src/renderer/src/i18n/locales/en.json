@@ -25630,7 +25630,9 @@
         "hideWhitespace": "Hide whitespace changes",
         "refresh": "Refresh",
         "compareUnavailable": "This branch can’t be compared with {{base}}.",
-        "noChanges": "No changes"
+        "noChanges": "No changes",
+        "terminalClosed": "Terminal closed",
+        "restartTerminal": "Restart terminal"
       }
     },
     "tab": {

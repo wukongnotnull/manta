@@ -133,7 +133,9 @@ const ROW = {
   pendingActivationSpawn: 'unwritten',
   recovery: 'unwritten',
   restoredFromSession: 'unwritten',
-  sessionTitleFromHost: 'unwritten'
+  sessionTitleFromHost: 'unwritten',
+  embeddedIn: 'unwritten',
+  embeddedOwnerTabId: 'unwritten'
 } as const satisfies Record<keyof TerminalTab, DiskFieldWritten>
 
 const ENTRY_FIELDS = {

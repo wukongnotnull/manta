@@ -5,6 +5,7 @@ import { LOCAL_STRUCTURED_SESSION_OWNER } from '../native-chat/local-sessions/lo
 import { readLiveRuntimePaneTitlesRecord } from '@/store/keyed-subscriptions/live-tab-title-store'
 import type { AppState } from '@/store/types'
 import { makePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
+import { isEmbeddedTerminalTab } from '../../../../shared/workspace-layout/terminal-tab-embedded'
 import { nativeChatLaunchAgentForLeaf } from '../../components/native-chat/pane/routing/native-chat-leaf-routing'
 import { getIndexedWorktreesById } from '@/store/slices/worktrees/listing/worktree-catalog-index'
 import {
@@ -71,9 +72,12 @@ export function buildMobileSessionWorktreeInputs(
 ): MobileSessionWorktreeInputs {
   // Legacy tab-ID maps cannot distinguish twins; omit ambiguous entries until hydration repairs ownership.
   const sourceTerminalTabs = state.tabsByWorktree[worktreeId] ?? EMPTY_WORKTREE_TERMINAL_TABS
+  // Embedded rows are window-local surfaces: publishing them makes the host mirror them back as unified tabs.
+  const isPublishedTerminalTab = (tab: (typeof sourceTerminalTabs)[number]): boolean =>
+    !ambiguousTerminalTabIds.has(tab.id) && !isEmbeddedTerminalTab(tab)
   // Keep unfiltered source identity so title ticks reuse mobile snapshot cache.
-  const terminalTabs = sourceTerminalTabs.some((tab) => ambiguousTerminalTabIds.has(tab.id))
-    ? sourceTerminalTabs.filter((tab) => !ambiguousTerminalTabIds.has(tab.id))
+  const terminalTabs = sourceTerminalTabs.some((tab) => !isPublishedTerminalTab(tab))
+    ? sourceTerminalTabs.filter(isPublishedTerminalTab)
     : sourceTerminalTabs
   const terminalTabIds = terminalTabs.map((tab) => tab.id)
   const terminalLayoutByTabId = narrowRecordByKeys(state.terminalLayoutsByTabId, terminalTabIds)

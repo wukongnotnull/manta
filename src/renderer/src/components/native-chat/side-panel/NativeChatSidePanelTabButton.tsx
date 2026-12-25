@@ -42,7 +42,8 @@ export function NativeChatSidePanelTabButton({
   active,
   setState,
   file,
-  onKeepFileOpen
+  onKeepFileOpen,
+  closeActions
 }: {
   tab: NativeChatSidePanelTab
   index: number
@@ -52,6 +53,11 @@ export function NativeChatSidePanelTabButton({
   /** The file a Files or Markdown tab shows; an unkept Files one is a preview the next pick replaces. */
   file: NativeChatSidePanelTabFile | null
   onKeepFileOpen: () => void
+  closeActions?: {
+    closeTab: (tabId: string) => void
+    closeOtherTabs: (tabId: string) => void
+    closeAllTabs: () => void
+  }
 }): React.JSX.Element {
   const t = useTranslate()
   const Icon = tab.kind === 'files' && file ? File : NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[tab.kind]
@@ -67,6 +73,15 @@ export function NativeChatSidePanelTabButton({
   const copy = (value: string) => () => {
     void window.api.ui.writeClipboardText(value).catch(() => {})
   }
+  const closeTab =
+    closeActions?.closeTab ??
+    ((tabId: string) => setState((current) => closeNativeChatSidePanelTab(current, tabId)))
+  const closeOtherTabs =
+    closeActions?.closeOtherTabs ??
+    ((tabId: string) => setState((current) => closeOtherNativeChatSidePanelTabs(current, tabId)))
+  const closeAllTabs =
+    closeActions?.closeAllTabs ??
+    (() => setState((current) => closeAllNativeChatSidePanelTabs(current)))
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild>
@@ -104,16 +119,14 @@ export function NativeChatSidePanelTabButton({
               name
             })}
             className="inline-flex size-5 shrink-0 items-center justify-center rounded-md text-chat-hint hover:bg-chat-composer-border/30 hover:text-chat-foreground-strong"
-            onClick={() => setState((current) => closeNativeChatSidePanelTab(current, tab.id))}
+            onClick={() => closeTab(tab.id)}
           >
             <X className="size-3" />
           </button>
         </span>
       </ContextMenuTrigger>
       <ContextMenuContent className="min-w-[200px]">
-        <ContextMenuItem
-          onSelect={() => setState((current) => closeNativeChatSidePanelTab(current, tab.id))}
-        >
+        <ContextMenuItem onSelect={() => closeTab(tab.id)}>
           {t('components.native-chat.sidePanel.closeTab', 'Close tab')}
         </ContextMenuItem>
         {preview ? (
@@ -123,16 +136,10 @@ export function NativeChatSidePanelTabButton({
         ) : null}
         {several ? (
           <>
-            <ContextMenuItem
-              onSelect={() =>
-                setState((current) => closeOtherNativeChatSidePanelTabs(current, tab.id))
-              }
-            >
+            <ContextMenuItem onSelect={() => closeOtherTabs(tab.id)}>
               {t('components.native-chat.sidePanel.closeOtherTabs', 'Close other tabs')}
             </ContextMenuItem>
-            <ContextMenuItem
-              onSelect={() => setState((current) => closeAllNativeChatSidePanelTabs(current))}
-            >
+            <ContextMenuItem onSelect={closeAllTabs}>
               {t('components.native-chat.sidePanel.closeAllTabs', 'Close all tabs')}
             </ContextMenuItem>
           </>

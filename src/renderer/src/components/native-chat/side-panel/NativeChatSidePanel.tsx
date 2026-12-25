@@ -16,7 +16,6 @@ import { relativePathInsideRoot } from '../../../../../shared/file-access/cross-
 import { useTranslate } from '@/i18n/use-translate'
 import {
   NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS,
-  closeNativeChatSidePanelTab,
   openNativeChatSidePanelKind,
   selectNativeChatSidePanelTab,
   type NativeChatSidePanelKind,
@@ -27,6 +26,7 @@ import {
   nativeChatSidePanelKindLabel
 } from './native-chat-side-panel-kinds'
 import { NativeChatSidePanelTabButton } from './NativeChatSidePanelTabButton'
+import { SidePanelLauncher } from './NativeChatSidePanelLauncher'
 import { NativeChatSidePanelResizer } from './NativeChatSidePanelResizer'
 import { NativeChatSidePanelFiles } from './files/NativeChatSidePanelFiles'
 import { NativeChatSidePanelChanges } from './changes/NativeChatSidePanelChanges'
@@ -37,58 +37,17 @@ import { NativeChatSidePanelBackgroundTasks } from './background-tasks/NativeCha
 import { NativeChatSidePanelContent } from './NativeChatSidePanelContent'
 import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
 import { closeNativeChatSidePanelBrowsers } from './browser/native-chat-side-panel-browser'
+import { NativeChatSidePanelTerminal } from './terminal/NativeChatSidePanelTerminal'
+import { useNativeChatSidePanelTabCloseActions } from './use-native-chat-side-panel-tab-close-actions'
 import {
   NativeChatSidePanelMarkdown,
   type SidePanelMarkdownTabMeta
 } from './markdown/NativeChatSidePanelMarkdown'
-import { NativeChatSidePanelDiffCount } from './changes/NativeChatSidePanelChangeRow'
-import { mergeUncommittedChanges, sumChanges } from './changes/native-chat-side-panel-changes'
-import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
 
 type SetSidePanelState = (action: SetStateAction<NativeChatSidePanelState>) => void
-
-function SidePanelLauncher({
-  worktreeId,
-  availableKinds,
-  onOpenKind
-}: {
-  worktreeId: string | null
-  availableKinds: readonly NativeChatSidePanelKind[]
-  onOpenKind: (kind: NativeChatSidePanelKind) => void
-}): React.JSX.Element {
-  const t = useTranslate()
-  const status = useAppStoreEntry('gitStatusByWorktree', worktreeId)
-  const totals = status?.length ? sumChanges(mergeUncommittedChanges(status)) : null
-  return (
-    <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col overflow-auto">
-      <div
-        role="group"
-        aria-label={t('components.native-chat.sidePanel.launcher', 'Open in side panel')}
-        className="m-auto flex w-full max-w-[280px] flex-col gap-1 p-3"
-      >
-        {availableKinds.map((kind) => {
-          const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
-          return (
-            <button
-              key={kind}
-              type="button"
-              className="flex h-[38px] w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-chat-foreground-strong transition-colors hover:bg-chat-composer-border/30 focus-visible:bg-chat-composer-border/30 focus-visible:outline-none"
-              onClick={() => onOpenKind(kind)}
-            >
-              <Icon className="size-4 shrink-0" />
-              <span className="truncate text-sm">{nativeChatSidePanelKindLabel(t, kind)}</span>
-              {kind === 'changes' && totals ? (
-                <NativeChatSidePanelDiffCount added={totals.added} removed={totals.removed} />
-              ) : null}
-            </button>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
 
 export type SidePanelFilePreview = { path: string; kept: boolean }
 
@@ -159,6 +118,8 @@ export function NativeChatSidePanel({
   const openKind = (kind: NativeChatSidePanelKind): void =>
     setState((current) => openNativeChatSidePanelKind(current, kind))
 
+  const tabCloseActions = useNativeChatSidePanelTabCloseActions(state, setState)
+
   const browserOpen = state.tabs.some((tab) => tab.kind === 'browser')
   const browserWasOpen = useRef(browserOpen)
   useEffect(() => {
@@ -227,7 +188,7 @@ export function NativeChatSidePanel({
                 )
               } else if (event.key === 'Delete' || event.key === 'Backspace') {
                 event.preventDefault()
-                setState((current) => closeNativeChatSidePanelTab(current, activeTab.id))
+                tabCloseActions.closeTab(activeTab.id)
               }
             }}
           >
@@ -259,6 +220,7 @@ export function NativeChatSidePanel({
                       : null
                 }
                 onKeepFileOpen={keepFileOpen}
+                closeActions={tabCloseActions}
               />
             ))}
           </div>
@@ -357,6 +319,11 @@ export function NativeChatSidePanel({
             />
           ) : tab.kind === 'emulator' ? (
             <NativeChatSidePanelEmulator
+              worktreeId={worktreeId}
+              visible={state.open && tab.id === activeTab?.id}
+            />
+          ) : tab.kind === 'terminal' ? (
+            <NativeChatSidePanelTerminal
               worktreeId={worktreeId}
               visible={state.open && tab.id === activeTab?.id}
             />

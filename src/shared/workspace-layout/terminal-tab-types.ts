@@ -83,6 +83,10 @@ export type TerminalTab = {
   restoredFromSession?: true
   /** Never persist in-flight recovery: stale ledgers would refuse valid post-restart recovery. Sanitize like pendingActivationSpawn. */
   recovery?: TerminalTabRecoveryLedger
+  /** Client-local embedded backing surface; never part of the workspace's tab layout. */
+  embeddedIn?: 'native-chat-side-panel'
+  /** Native chat tab whose closure retires this embedded backing terminal. */
+  embeddedOwnerTabId?: string
 }
 
 export type TerminalPaneSplitDirection = 'vertical' | 'horizontal'

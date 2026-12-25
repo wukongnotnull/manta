@@ -21,6 +21,7 @@ import {
 } from './terminal-tab-create-through-layout-owner'
 import { tryCreateTerminalTabMainFirst } from './terminal-tab-main-first-create'
 import { normalizeTabStartupCommand } from './terminal-startup-queues'
+import { createEmbeddedTerminalTabActions } from './embedded-terminal-tab-creation'
 import {
   replaceRecordEntries,
   replaceTabBuckets
@@ -39,8 +40,12 @@ import type { TerminalSlice, TerminalStoreGet, TerminalStoreSet } from '../../te
 export function createTerminalTabCreationActions(
   set: TerminalStoreSet,
   get: TerminalStoreGet
-): Pick<TerminalSlice, 'createTab'> {
+): Pick<
+  TerminalSlice,
+  'createTab' | 'createEmbeddedTerminalTab' | 'claimEmbeddedTerminalTabOwner'
+> {
   return {
+    ...createEmbeddedTerminalTabActions(set),
     createTab: (worktreeId, targetGroupId, shellOverride, options) => {
       let tab!: TerminalTab
       const split = options?.split

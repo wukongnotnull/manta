@@ -12,6 +12,7 @@ function diffUnknownProjectionKeys(source: Readonly<Record<string, unknown>>): s
 export function createWorktreeTabBucketProjection<T, P>(args: {
   projectTab: (tab: T) => P
   isSameProjectedTab: (previous: P, next: T) => boolean
+  includeTab?: (tab: T) => boolean
   onInspectBucket?: (worktreeId: string) => void
 }): WorktreeTabBucketProjection<T, P> {
   let previousSource: Readonly<Record<string, readonly T[]>> | null = null
@@ -73,17 +74,17 @@ export function createWorktreeTabBucketProjection<T, P>(args: {
           const cached = projectionBySourceBucket.get(sourceTabs)
           if (cached) {
             projectedTabs = cached
-          } else if (
-            previousTabs &&
-            previousTabs.length === sourceTabs.length &&
-            sourceTabs.every((tab, index) => {
-              const previousTab = previousTabs[index]
-              return previousTab !== undefined && args.isSameProjectedTab(previousTab, tab)
-            })
-          ) {
-            projectedTabs = previousTabs
           } else {
-            projectedTabs = sourceTabs.map(args.projectTab)
+            const includedTabs = args.includeTab ? sourceTabs.filter(args.includeTab) : sourceTabs
+            projectedTabs =
+              previousTabs &&
+              previousTabs.length === includedTabs.length &&
+              includedTabs.every((tab, index) => {
+                const previousTab = previousTabs[index]
+                return previousTab !== undefined && args.isSameProjectedTab(previousTab, tab)
+              })
+                ? previousTabs
+                : includedTabs.map(args.projectTab)
           }
           projectionBySourceBucket.set(sourceTabs, projectedTabs)
         }

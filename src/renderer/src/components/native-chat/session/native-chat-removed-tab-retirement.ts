@@ -28,6 +28,13 @@ export function retireNativeChatTab(
   /** Resolves an unstamped legacy tab's host the way its view registered it. */
   ownerState: WorktreeRuntimeOwnerState
 ): void {
+  // Lazy: the store imports this module, and the panel terminal closer reads the store back.
+  void import('../side-panel/terminal/native-chat-side-panel-terminal').then((m) =>
+    m.closeNativeChatSidePanelTerminals({
+      ownerTabId: tab.id,
+      skipRunningProcessConfirm: true
+    })
+  )
   const host = parseExecutionHostId(tab.executionHostId)
   if (host?.kind === 'runtime') {
     forgetDirectlyOpenedChat(host.environmentId, tab.worktreeId, tab.entityId, tab.id)

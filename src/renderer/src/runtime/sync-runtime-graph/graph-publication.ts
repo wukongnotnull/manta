@@ -1,3 +1,4 @@
+import { isEmbeddedTerminalTab } from '../../../../shared/workspace-layout/terminal-tab-embedded'
 import { rendererStatusGraphAccepted } from '../agent-status/renderer-status-publication'
 import { syncedPaneTitleFields } from '@/store/terminals/tabs/presentation/renderer-owned-pane-title'
 import { warnTerminalLifecycleAnomaly } from '@/components/terminal-pane/layout/reconciliation/terminal-lifecycle-diagnostics'
@@ -104,7 +105,7 @@ export async function syncRuntimeGraph(): Promise<void> {
       registeredTab.worktreeId,
       registeredTab.tabId
     )
-    if (!tab) {
+    if (!tab || isEmbeddedTerminalTab(tab)) {
       continue
     }
     if (isWebOnlyMirroredTerminalTab(tab, state.terminalLayoutsByTabId[registeredTab.tabId])) {

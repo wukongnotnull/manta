@@ -8,6 +8,7 @@ import { dedupeTabOrder } from '../../../../../shared/workspace-layout/tab-group
 import { ensureWorktreeGroup, updateGroup } from './tab-group-state'
 import { sanitizeRecentTabIds } from './tab-selection-history'
 import { pruneTabGroupLayoutForGroups } from './tabs-hydration'
+import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 import {
   buildOrphanTerminalCleanupPatch,
   getOrphanTerminalIds,
@@ -50,7 +51,7 @@ export function projectWorktreeTabModelReconciliation(
     unifiedTabs.filter((tab) => tab.contentType === 'terminal').map((tab) => tab.entityId)
   )
   const legacyRuntimeTerminalTabs = runtimeTerminalTabs.filter((tab) => {
-    if (unifiedTerminalEntityIds.has(tab.id)) {
+    if (isEmbeddedTerminalTab(tab) || unifiedTerminalEntityIds.has(tab.id)) {
       return false
     }
     // Reconnect or unverified host-loss evidence keeps legacy tabs live until replacement binds or user closes them.

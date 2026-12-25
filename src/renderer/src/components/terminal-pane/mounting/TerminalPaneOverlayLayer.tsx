@@ -3,6 +3,7 @@ import { createWorktreePanePrewarm } from '@/lib/pane-manager/terminal-rendering
 import { useShallow } from '@/store/shallow'
 import type { Tab, TabGroup } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
+import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import {
   findActivityTerminalPortal,
@@ -70,7 +71,12 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
   /** Grant global keyboard chords to one workspace even when another overlay workspace remains visible. */
   ownsNativeChatToggleShortcut?: boolean
 }): React.JSX.Element | null {
-  const { terminalTabs, unifiedTabs, groups, activeGroupId } = useAppStoreFields(
+  const {
+    terminalTabs: allTerminalTabs,
+    unifiedTabs,
+    groups,
+    activeGroupId
+  } = useAppStoreFields(
     ['tabsByWorktree', 'unifiedTabsByWorktree', 'groupsByWorktree', 'activeGroupIdByWorktree'],
     useShallow((state) => {
       const terminalTabs = state.tabsByWorktree[worktreeId]
@@ -84,6 +90,10 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
         activeGroupId: state.activeGroupIdByWorktree[worktreeId]
       }
     })
+  )
+  const terminalTabs = useMemo(
+    () => allTerminalTabs.filter((tab) => !isEmbeddedTerminalTab(tab)),
+    [allTerminalTabs]
   )
   const focusGroup = appStoreActions.focusGroup
   const consumeSuppressedPtyExit = appStoreActions.consumeSuppressedPtyExit

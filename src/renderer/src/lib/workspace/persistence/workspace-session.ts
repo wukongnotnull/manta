@@ -21,6 +21,8 @@ import { savedWorkspaceKey } from './workspace-session-view-routing'
 import { buildBrowserSessionData } from './workspace-session-browser-tabs'
 import { pickCloseIntents, type CloseIntentFields } from './workspace-session-close-intents'
 import { buildSanitizedTabsByWorktree } from './workspace-session-sanitized-tabs'
+import { withoutEmbeddedTerminalSessionRecords } from './workspace-session-embedded-terminal-tabs'
+import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 import { withStrandedEditorDrafts, type StrandedEditorDrafts } from './stranded-editor-drafts'
 import { filterPersistedActiveTabTypes } from './workspace-session-editor-filters'
 
@@ -231,7 +233,8 @@ export function buildTerminalSessionData(
   const restoredSessionId = (tabId: string): string | undefined =>
     lastKnown[tabId] || pendingReconnect[tabId] || deferredSshSessions[tabId]
   const hasReconnectableSession = (tab: { id: string; ptyId: string | null }): boolean =>
-    hasLivePty(tab.id) || (!tab.ptyId && Boolean(restoredSessionId(tab.id)))
+    !isEmbeddedTerminalTab(tab as { embeddedIn?: 'native-chat-side-panel' }) &&
+    (hasLivePty(tab.id) || (!tab.ptyId && Boolean(restoredSessionId(tab.id))))
 
   const activeWorktreeIdsOnShutdown = Object.entries(tabsByWorktree)
     .filter(([, tabs]) => tabs.some(hasReconnectableSession))
@@ -280,7 +283,8 @@ export function buildWorkspaceSessionPayload(
 ): WorkspaceSessionState {
   const snapshot = withoutStagedBrowserTabs(fullSnapshot)
   const terminalSessionData = buildTerminalSessionData(snapshot)
-
+  const { terminalLayoutsByTabId, localOnlyScrollbackByTabId } =
+    withoutEmbeddedTerminalSessionRecords(snapshot)
   const payload = {
     activeRepoId: snapshot.activeRepoId,
     activeWorkspaceKey: savedWorkspaceKey(snapshot.activeWorkspaceKey),
@@ -288,8 +292,8 @@ export function buildWorkspaceSessionPayload(
     activeWorktreeId: snapshot.activeWorktreeId,
     activeTabId: snapshot.activeTabId,
     tabsByWorktree: buildSanitizedTabsByWorktree(snapshot.tabsByWorktree),
-    terminalLayoutsByTabId: snapshot.terminalLayoutsByTabId,
-    localOnlyScrollbackByTabId: snapshot.localOnlyScrollbackByTabId,
+    terminalLayoutsByTabId,
+    localOnlyScrollbackByTabId,
     // Why: session:set fully replaces the persisted object, so dropping this silently disables eager terminal reconnect on restart.
     activeWorktreeIdsOnShutdown: terminalSessionData.activeWorktreeIdsOnShutdown,
     activeTabIdByWorktree: snapshot.activeTabIdByWorktree,

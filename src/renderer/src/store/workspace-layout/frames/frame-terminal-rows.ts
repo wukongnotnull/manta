@@ -5,6 +5,7 @@ import {
   sameJsonExcluding
 } from '../../../../../shared/workspace-layout/persistence/workspace-layout-load-report'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
+import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 import {
   linkOf,
   markFullResync,
@@ -25,7 +26,9 @@ const WINDOW_TERMINAL_TAB_FIELDS = [
   'pendingActivationSpawn',
   'recovery',
   'restoredFromSession',
-  'agentLaunchPane'
+  'agentLaunchPane',
+  'embeddedIn',
+  'embeddedOwnerTabId'
 ] as const satisfies readonly (keyof TerminalTab)[]
 
 const WINDOW_TERMINAL_TAB_FIELD_SET = new Set<string>(WINDOW_TERMINAL_TAB_FIELDS)
@@ -132,10 +135,24 @@ export function buildLayoutFrameTerminalPatch(
   activeTabIdByWorktree?: AppState['activeTabIdByWorktree']
 ): Partial<TerminalPatchState> {
   const rows = keyedDraft(tabBucketDraft(state.tabsByWorktree))
+  const embeddedTabIds = new Set<string>()
   for (const key of keys) {
+    const existingRows = state.tabsByWorktree[key]
+    const embeddedRows = (existingRows ?? []).filter((tab) => {
+      if (!isEmbeddedTerminalTab(tab)) {
+        return false
+      }
+      embeddedTabIds.add(tab.id)
+      return true
+    })
+    const builtIds = new Set((built.tabsByWorktree[key] ?? []).map((tab) => tab.id))
+    const rowsWithEmbedded = [
+      ...(built.tabsByWorktree[key] ?? []),
+      ...embeddedRows.filter((tab) => !builtIds.has(tab.id))
+    ]
     rows.set(
       key,
-      mergeById(state.tabsByWorktree[key], built.tabsByWorktree[key], (existing, next) =>
+      mergeById(existingRows, rowsWithEmbedded, (existing, next) =>
         mergeTerminalRow(existing, next, newRowFields)
       )
     )
@@ -147,6 +164,9 @@ export function buildLayoutFrameTerminalPatch(
   const builtTabIds = tabIdsOf(tabsByWorktree)
   const elsewhere = shownOutside(state.tabsByWorktree, keys)
   for (const tabId of new Set([...tabIdsOf(state.tabsByWorktree), ...builtTabIds])) {
+    if (embeddedTabIds.has(tabId)) {
+      continue
+    }
     if (!builtTabIds.has(tabId) && elsewhere(tabId)) {
       continue
     }

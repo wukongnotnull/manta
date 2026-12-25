@@ -3,6 +3,7 @@ import {
   replaceRecordEntries
 } from '@/store/record-transitions/keyed-record-transitions'
 import type { AppState } from '../../types'
+import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 
 type TerminalTabReconnectState = Pick<
   AppState,
@@ -66,7 +67,7 @@ export function getOrphanTerminalIds(
   return new Set(
     runtimeTabs
       .filter((tab) => {
-        if (unifiedTerminalEntityIds.has(tab.id)) {
+        if (isEmbeddedTerminalTab(tab) || unifiedTerminalEntityIds.has(tab.id)) {
           return false
         }
         // Host loss can emit synthetic exit; missing PTY alone cannot prove user closure. Keep until replacement or explicit close.

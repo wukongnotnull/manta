@@ -1,6 +1,7 @@
 import { pendingAgentLaunchPane } from '../../../../../shared/agent-launch/contracts/agent-launch-pane-verdict'
 import type { WorkspaceSessionState } from '../../../../../shared/workspace-session/workspace-session-state-types'
 import type { WorkspaceSessionSnapshot } from './workspace-session'
+import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 
 type SanitizedTabs = WorkspaceSessionState['tabsByWorktree'][string]
 
@@ -17,20 +18,22 @@ export function sanitizeTabs(
   if (cached) {
     return cached
   }
-  const sanitized = tabs.map((tab) => {
-    const {
-      pendingActivationSpawn: _unused,
-      recovery: _recovery,
-      restoredFromSession: _restored,
-      ...rest
-    } = tab
-    void _unused
-    void _recovery
-    void _restored
-    return rest.agentLaunchPane
-      ? { ...rest, agentLaunchPane: pendingAgentLaunchPane(rest.agentLaunchPane) }
-      : rest
-  })
+  const sanitized = tabs
+    .filter((tab) => !isEmbeddedTerminalTab(tab))
+    .map((tab) => {
+      const {
+        pendingActivationSpawn: _unused,
+        recovery: _recovery,
+        restoredFromSession: _restored,
+        ...rest
+      } = tab
+      void _unused
+      void _recovery
+      void _restored
+      return rest.agentLaunchPane
+        ? { ...rest, agentLaunchPane: pendingAgentLaunchPane(rest.agentLaunchPane) }
+        : rest
+    })
   sanitizedByTabs.set(tabs, sanitized)
   return sanitized
 }

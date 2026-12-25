@@ -8,6 +8,10 @@ import { normalizeWorkspaceDocHistoryEntries } from '../../../../../shared/works
 import { buildActiveConnectionIdsAtShutdown } from './workspace-session-reconnect-targets'
 import { buildEditorSessionData, buildTerminalSessionData } from './workspace-session'
 import { buildSanitizedTabsByWorktree } from './workspace-session-sanitized-tabs'
+import {
+  embeddedTerminalTabIds,
+  withoutRecordKeys
+} from './workspace-session-embedded-terminal-tabs'
 import type { WorkspaceSessionSnapshot } from './workspace-session'
 import {
   buildPersistedBrowserPagesByWorkspace,
@@ -47,11 +51,12 @@ function buildPrunedTerminalScrollback(
     },
     snapshot.repos
   )
-  return {
-    terminalLayoutsByTabId: pruned.terminalLayoutsByTabId,
-    // Why `{}` and not undefined: a patch assigns the key, so an emptied map must be written as empty.
-    localOnlyScrollbackByTabId: pruned.localOnlyScrollbackByTabId ?? {}
-  }
+  const embeddedIds = embeddedTerminalTabIds(snapshot.tabsByWorktree)
+  const terminalLayoutsByTabId = withoutRecordKeys(pruned.terminalLayoutsByTabId, embeddedIds)
+  // Why `{}` and not undefined: a patch assigns the key, so an emptied map must be written as empty.
+  const localOnlyScrollbackByTabId =
+    withoutRecordKeys(pruned.localOnlyScrollbackByTabId, embeddedIds) ?? {}
+  return { terminalLayoutsByTabId, localOnlyScrollbackByTabId }
 }
 
 export function buildWorkspaceSessionPatch(

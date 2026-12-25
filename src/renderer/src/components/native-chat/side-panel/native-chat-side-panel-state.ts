@@ -22,6 +22,7 @@ export const NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS: readonly NativeChatSidePane
       kind === 'emulator' ||
       kind === 'files' ||
       kind === 'markdown' ||
+      kind === 'terminal' ||
       kind === 'side-chat' ||
       kind === 'background-tasks'
   )

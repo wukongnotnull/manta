@@ -7,6 +7,7 @@ import {
 import { getNextTerminalOrdinal } from '../../../../../../shared/workspace-layout/terminal-topology/terminal-tab-ordinal'
 import { isTerminalLeafId } from '../../../../../../shared/workspace-layout/stable-pane-id'
 import { getOrphanTerminalIds } from '../../retirement/terminal-orphan-cleanup'
+import { isEmbeddedTerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-embedded'
 import { createNonSecureContextUuid as createBrowserUuid } from '../../../../../../shared/identifiers/non-secure-context-uuid'
 import { newGroupSplitIn } from '@/runtime/workspace-layout/commands/layout-owner-new-group-split'
 import { emptySplitGroup, splitGroupEntries } from '../../../slices/tabs/tabs-group-actions'
@@ -43,7 +44,7 @@ export function buildTerminalTabDraft(
 ) {
   const orphanTerminalIds = getOrphanTerminalIds(s, worktreeId)
   const existing = (s.tabsByWorktree[worktreeId] ?? []).filter(
-    (entry) => !orphanTerminalIds.has(entry.id)
+    (entry) => !orphanTerminalIds.has(entry.id) && !isEmbeddedTerminalTab(entry)
   )
   // Trim ID hints: IPC can include empty IDs, which break pane-key routing.
   const trimmedHint = typeof options?.id === 'string' ? options.id.trim() : ''
