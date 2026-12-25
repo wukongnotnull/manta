@@ -226,7 +226,7 @@ export function prepareLoadedProfileSettings(
     parsed.onboarding,
     defaults.onboarding
   )
-  if (!parsed.onboarding) {
+  if (!parsed.onboarding || parsed.onboarding.closedAt !== normalizedOnboarding.closedAt) {
     markNeedsSave()
   }
   const normalizedProjectGroups = normalizeProjectGroups(parsed.projectGroups)

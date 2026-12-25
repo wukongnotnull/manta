@@ -4,11 +4,12 @@ import type { OnboardingChecklistState, OnboardingState } from './onboarding-sta
 export const ONBOARDING_FINAL_STEP = 5
 export const ONBOARDING_FLOW_VERSION = 4
 
+// Manta retires the wizard, so new states start closed and mirror the in-flow dismiss writes.
 export function getDefaultOnboardingState(): OnboardingState {
   return {
     flowVersion: ONBOARDING_FLOW_VERSION,
-    closedAt: null,
-    outcome: null,
+    closedAt: Date.now(),
+    outcome: 'dismissed',
     lastCompletedStep: -1,
     checklist: {
       addedRepo: false,
@@ -22,7 +23,7 @@ export function getDefaultOnboardingState(): OnboardingState {
       addedFolder: false,
       openedFile: false,
       ranAgentOnFile: false,
-      dismissed: false
+      dismissed: true
     } satisfies OnboardingChecklistState
   }
 }

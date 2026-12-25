@@ -47,7 +47,6 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
   const [languageDialogMounted, setLanguageDialogMounted] = useState(false)
   const t = useTranslate()
   const [isRestartingOrca, setIsRestartingOrca] = useState(false)
-  const lastShowOnboardingAtRef = React.useRef(0)
   const mountedRef = useMountedRef()
 
   // Owned here, not by the menu items: selecting Restart closes the menu and unmounts the items,
@@ -96,7 +95,6 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
           onRestartOrca={handleRestartOrca}
           onOpenFeedback={handleOpenFeedback}
           onOpenLanguage={handleOpenLanguage}
-          lastShowOnboardingAtRef={lastShowOnboardingAtRef}
         />
       </React.Suspense>
     ),

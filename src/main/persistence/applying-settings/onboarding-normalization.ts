@@ -242,7 +242,7 @@ export function normalizeLoadedOnboardingState(
       : sanitized.outcome !== null && sanitized.outcome !== undefined
         ? Date.now()
         : sanitized.closedAt
-  return {
+  const merged = {
     ...defaults,
     ...sanitized,
     closedAt: recoveredClosedAt ?? defaults.closedAt,
@@ -250,6 +250,16 @@ export function normalizeLoadedOnboardingState(
       ...defaults.checklist,
       ...sanitized.checklist
     }
+  }
+  // Manta retires the wizard: any still-open state closes as if dismissed in flow.
+  if (merged.closedAt !== null) {
+    return merged
+  }
+  return {
+    ...merged,
+    closedAt: Date.now(),
+    outcome: 'dismissed',
+    checklist: { ...merged.checklist, dismissed: true }
   }
 }
 

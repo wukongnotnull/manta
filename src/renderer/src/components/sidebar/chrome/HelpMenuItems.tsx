@@ -9,7 +9,6 @@ import {
   MessageSquareText,
   RefreshCw,
   RotateCw,
-  School,
   ScrollText
 } from 'lucide-react'
 import { DiscordIcon } from '../../icons/DiscordIcon'
@@ -21,7 +20,6 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useCurrentUiLanguageName } from '@/components/languages/use-current-ui-language-name'
 import { SHOW_UI_LANGUAGE_SETTING } from '@/i18n/supported-languages'
-import { showOnboardingFromRenderer } from '../../onboarding/show-onboarding-event'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   getUpdateCheckClickOptions,
@@ -74,15 +72,13 @@ export function HelpMenuItems({
   isRestartingOrca,
   onRestartOrca,
   onOpenFeedback,
-  onOpenLanguage,
-  lastShowOnboardingAtRef
+  onOpenLanguage
 }: {
   dividers: HelpMenuDividers
   isRestartingOrca: boolean
   onRestartOrca: () => void
   onOpenFeedback: () => void
   onOpenLanguage: () => void
-  lastShowOnboardingAtRef: React.RefObject<number>
 }): React.JSX.Element {
   const t = useTranslate()
   const openSettingsPage = appStoreActions.openSettingsPage
@@ -91,15 +87,6 @@ export function HelpMenuItems({
   const updateStatus = useAppStoreKey('updateStatus')
   const updateCheckModifiersRef = React.useRef(NO_UPDATE_CHECK_MODIFIERS)
   const updateCheckHint = getUpdateCheckHint()
-
-  const handleShowOnboarding = (): void => {
-    const now = Date.now()
-    if (now - lastShowOnboardingAtRef.current < 500) {
-      return
-    }
-    lastShowOnboardingAtRef.current = now
-    void showOnboardingFromRenderer()
-  }
 
   const openShortcutsSettings = (): void => {
     openSettingsTarget({ pane: 'shortcuts', repoId: null })
@@ -141,14 +128,6 @@ export function HelpMenuItems({
       <DropdownMenuItem onSelect={onOpenFeedback}>
         <MessageSquareText className="size-3.5" />
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.4cf5b868d7', 'Send Feedback')}
-      </DropdownMenuItem>
-      <DropdownMenuItem
-        className="whitespace-nowrap"
-        onClick={handleShowOnboarding}
-        onSelect={handleShowOnboarding}
-      >
-        <School className="size-3.5" />
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.b7e4d2a19c', 'Onboarding')}
       </DropdownMenuItem>
       <ExternalMenuItem
         label={t('auto.components.sidebar.SidebarSettingsHelpMenu.cdc87f897e', 'Docs')}

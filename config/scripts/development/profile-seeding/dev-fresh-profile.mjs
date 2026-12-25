@@ -78,7 +78,7 @@ const child = spawnProcess({
   env: {
     ...process.env,
     ORCA_DEV_USER_DATA_PATH: profileDir,
-    // Why: seeded profiles already finished onboarding; only empty ones should show first-run education.
+    // Why: seeded profiles already saw feature education; only empty ones should show tips and tours.
     ...(options.seedFrom ? {} : { ORCA_DEV_SHOW_FIRST_RUN_EDUCATION: '1' })
   },
   stdio: 'inherit'

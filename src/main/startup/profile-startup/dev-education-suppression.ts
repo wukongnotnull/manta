@@ -28,7 +28,7 @@ export function shouldSuppressDevEducation(args: {
 export function suppressDevEducationForStore(store: DevEducationStore, now = Date.now()): void {
   const onboarding = store.getOnboarding()
   if (onboarding.closedAt === null) {
-    // Default dev profiles skip first-run surfaces; the env override keeps onboarding testable.
+    // Default dev profiles skip first-run surfaces; the env override keeps tips and tours testable.
     store.updateOnboarding({
       flowVersion: ONBOARDING_FLOW_VERSION,
       closedAt: now,
