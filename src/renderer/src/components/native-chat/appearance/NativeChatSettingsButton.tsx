@@ -121,7 +121,11 @@ function NativeChatSettingsMenuItems(): React.JSX.Element {
   )
 }
 
-export function NativeChatSettingsButton(): React.JSX.Element {
+export function NativeChatSettingsButton({
+  align = 'end'
+}: {
+  align?: 'start' | 'end'
+} = {}): React.JSX.Element {
   const t = useTranslate()
   const label = t('components.native-chat.settings', 'Chat settings')
 
@@ -145,7 +149,7 @@ export function NativeChatSettingsButton(): React.JSX.Element {
           {label}
         </TooltipContent>
       </Tooltip>
-      <DropdownMenuContent align="end" onClick={(event) => event.stopPropagation()}>
+      <DropdownMenuContent align={align} onClick={(event) => event.stopPropagation()}>
         <NativeChatSettingsMenuItems />
       </DropdownMenuContent>
     </DropdownMenu>

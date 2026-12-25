@@ -106,11 +106,16 @@ export function NativeChatPaneHeader({
       {homeOf !== null && bot ? (
         <BotHomeBanner bot={bot} note={homeNote} opensPage={sharedHost === null} />
       ) : null}
-      {sessionTitle ? (
-        <span className="min-w-0 flex-1 truncate pl-2 text-sm font-medium text-chat-foreground-faint select-none">
-          {sessionTitle}
-        </span>
-      ) : null}
+      <div className="flex min-w-0 flex-1 items-center gap-1">
+        {sessionTitle ? (
+          <span className="min-w-0 truncate pl-2 text-sm font-medium text-chat-foreground-faint select-none">
+            {sessionTitle}
+          </span>
+        ) : null}
+        <div className="pane-title-actions flex shrink-0 items-center">
+          <NativeChatSettingsButton align="start" />
+        </div>
+      </div>
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
         {continueInTerminalShown &&
         !onBotPage &&
@@ -122,7 +127,26 @@ export function NativeChatPaneHeader({
             nativeChat={nativeChat}
           />
         ) : null}
-        <NativeChatSettingsButton />
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="pane-title"
+              size="icon-xs"
+              aria-label={activityLabel}
+              aria-pressed={activityOpen}
+              onClick={(event) => {
+                event.stopPropagation()
+                setActivityOpen((open) => !open)
+              }}
+            >
+              <LayoutList className="size-3" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={4}>
+            {activityLabel}
+          </TooltipContent>
+        </Tooltip>
         {!sidePanelOpen ? (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -145,26 +169,6 @@ export function NativeChatPaneHeader({
             </TooltipContent>
           </Tooltip>
         ) : null}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="pane-title"
-              size="icon-xs"
-              aria-label={activityLabel}
-              aria-pressed={activityOpen}
-              onClick={(event) => {
-                event.stopPropagation()
-                setActivityOpen((open) => !open)
-              }}
-            >
-              <LayoutList className="size-3" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={4}>
-            {activityLabel}
-          </TooltipContent>
-        </Tooltip>
       </div>
     </div>
   )
