@@ -25531,6 +25531,7 @@
         "toggle": "Side panel",
         "changes": "Changes",
         "browser": "Browser",
+        "emulator": "Mobile emulator",
         "files": "Files",
         "markdown": "Markdown",
         "markdownControls": "Markdown controls",

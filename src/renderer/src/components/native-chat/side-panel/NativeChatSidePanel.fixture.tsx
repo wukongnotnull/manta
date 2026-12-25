@@ -88,6 +88,15 @@ export const filesWithoutWorkspace = defineFixture({
   }
 })
 
+export const emulatorWithoutWorkspace = defineFixture({
+  width: 900,
+  render: () => <PanelScene initial={NO_TABS} />,
+  interact: async (frame) => {
+    await openAddTabMenu(frame)
+    await chooseMenuItem('Mobile emulator')
+  }
+})
+
 export const tabContextMenu = defineFixture({
   width: 900,
   render: () => <PanelScene initial={WITH_TABS} />,
