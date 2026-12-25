@@ -696,7 +696,7 @@ export function Sidebar({
                             >
                               <button
                                 type="button"
-                                className="flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer flex-1 min-w-0 text-left text-[13px] font-medium text-ink-primary"
+                                className="flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer flex-1 min-w-0 text-left text-[11.5px] font-medium text-ink-muted"
                                 onClick={() => setBotCollapsed((prev) => ({ ...prev, [bot.id]: !isCollapsed }))}
                                 aria-expanded={!isCollapsed}
                               >
@@ -737,7 +737,7 @@ export function Sidebar({
                           })
                         }
                       >
-                        <span className="truncate flex-1 text-[13px] font-medium text-ink-primary">
+                        <span className="truncate flex-1 text-[11.5px] font-medium text-ink-muted">
                           {section.name}
                         </span>
                       </div>
@@ -763,7 +763,7 @@ export function Sidebar({
                             >
                               <button
                                 type="button"
-                                className="flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer flex-1 min-w-0 text-left text-[13px] font-medium text-ink-primary"
+                                className="flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer flex-1 min-w-0 text-left text-[11.5px] font-medium text-ink-muted"
                                 onClick={() => onToggleFolderCollapse(folder.id)}
                                 aria-expanded={!isCollapsed}
                               >
@@ -815,7 +815,7 @@ export function Sidebar({
                               openGroupMenu(e, { label: group.label || "Sessions", list: group.items })
                             }
                           >
-                            <span className="truncate flex-1 text-[13px] font-medium text-ink-primary">
+                            <span className="truncate flex-1 text-[11.5px] font-medium text-ink-muted">
                               {group.label || "Sessions"}
                             </span>
                           </div>
