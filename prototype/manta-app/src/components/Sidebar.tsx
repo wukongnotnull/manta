@@ -42,6 +42,7 @@ interface SidebarProps {
   onCreateSection: () => void;
   onShowToast: (message: string) => void;
   onToggleFolderCollapse: (folderId: string) => void;
+  onSetAllFoldersCollapsed: (collapsed: boolean) => void;
   sections: NamedGroup[];
   groups: NamedGroup[];
   sessionMenu: (session: ChatSession) => MenuNode[];
@@ -135,6 +136,7 @@ export function Sidebar({
   onCreateSection,
   onShowToast,
   onToggleFolderCollapse,
+  onSetAllFoldersCollapsed,
   sections,
   sessionMenu,
   projectMenu,
@@ -279,6 +281,19 @@ export function Sidebar({
               ]
             : []),
         ],
+      },
+      { type: "separator" },
+      {
+        id: "collapse-all",
+        label: "Collapse all",
+        disabled: codeView.groupBy !== "Folder" || codeFolders.every((f) => f.collapsed),
+        onSelect: () => onSetAllFoldersCollapsed(true),
+      },
+      {
+        id: "expand-all",
+        label: "Expand all",
+        disabled: codeView.groupBy !== "Folder" || codeFolders.every((f) => !f.collapsed),
+        onSelect: () => onSetAllFoldersCollapsed(false),
       },
       { type: "separator" },
       { id: "new-section", label: "New section", onSelect: onCreateSection },

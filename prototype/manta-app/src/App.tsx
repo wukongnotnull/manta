@@ -1192,6 +1192,9 @@ export default function App() {
             prev.map((f) => (f.id === folderId ? { ...f, collapsed: !f.collapsed } : f))
           )
         }
+        onSetAllFoldersCollapsed={(collapsed) =>
+          setCodeFolders((prev) => prev.map((f) => ({ ...f, collapsed })))
+        }
         sections={sections}
         groups={groups}
         sessionMenu={sessionMenu}
