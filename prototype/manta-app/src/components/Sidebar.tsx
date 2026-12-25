@@ -451,12 +451,12 @@ export function Sidebar({
       {
         id: "bots-view-all",
         label: "View all",
-        onSelect: () => onNavigate({ mode: "code", view: "sessions", tab: "active" }),
+        onSelect: () => onNavigate({ mode: "code", view: "sessions", tab: "active", source: "bots" }),
       },
       {
         id: "bots-view-archived",
         label: "View archived",
-        onSelect: () => onNavigate({ mode: "code", view: "sessions", tab: "archived" }),
+        onSelect: () => onNavigate({ mode: "code", view: "sessions", tab: "archived", source: "bots" }),
       },
     ];
   };

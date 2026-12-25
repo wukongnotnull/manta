@@ -22,7 +22,7 @@ export type NavRoute =
   | { mode: "code"; view: "tasks" }
   | { mode: "code"; view: "skills" }
   | { mode: "code"; view: "mobile" }
-  | { mode: "code"; view: "sessions"; tab?: "active" | "archived" };
+  | { mode: "code"; view: "sessions"; tab?: "active" | "archived"; source?: "bots" };
 
 export type SearchFilterType =
   | "all"

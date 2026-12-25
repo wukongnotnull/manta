@@ -1105,6 +1105,8 @@ export default function App() {
     (route.mode === "code" && route.view === "new");
   const sessionsInitialTab =
     route.mode === "code" && route.view === "sessions" ? (route.tab ?? "active") : "active";
+  const sessionsSource = route.mode === "code" && route.view === "sessions" ? route.source : undefined;
+  const sessionsForRecents = sessionsSource === "bots" ? sessions.filter((s) => s.botId) : sessions;
 
   const splitSessions = useMemo(
     () =>
@@ -1660,13 +1662,16 @@ export default function App() {
                 initialTab={sessionsInitialTab}
                 metaOf={
                   mode === "code"
-                    ? (s) => codeFolders.find((f) => f.id === s.folderId)?.name
+                    ? (s) =>
+                        sessionsSource === "bots"
+                          ? INITIAL_BOTS.find((bot) => bot.id === s.botId)?.name
+                          : codeFolders.find((f) => f.id === s.folderId)?.name
                     : undefined
                 }
                 onFindMissing={
                   mode === "code" ? () => showToast("Finding missing sessions is not part of this prototype") : undefined
                 }
-                sessions={sessions}
+                sessions={sessionsForRecents}
                 onOpenSession={(sessionId) =>
                   navigate(
                     mode === "code"
