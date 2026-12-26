@@ -50,6 +50,10 @@ export function mergeWorkspaceSessions(
     activeWorkspaceExecutionHostId:
       base.activeWorkspaceExecutionHostId ?? incoming.activeWorkspaceExecutionHostId,
     tabsByWorktree: { ...base.tabsByWorktree, ...incoming.tabsByWorktree },
+    embeddedBackingByWorktree: {
+      ...base.embeddedBackingByWorktree,
+      ...incoming.embeddedBackingByWorktree
+    },
     terminalLayoutsByTabId: {
       ...base.terminalLayoutsByTabId,
       ...incoming.terminalLayoutsByTabId

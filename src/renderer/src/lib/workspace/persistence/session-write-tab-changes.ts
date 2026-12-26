@@ -169,6 +169,33 @@ function addressedMapChanges(
   return new Set(changes.keys)
 }
 
+function scopeIncludesEmbeddedTerminalRow(
+  scope: Set<string> | 'whole',
+  tabsSource: Keyed
+): boolean {
+  if (scope === 'whole' || tabsSource instanceof Map) {
+    return false
+  }
+  for (const rows of Object.values(tabsSource)) {
+    if (!Array.isArray(rows)) {
+      continue
+    }
+    for (const row of rows) {
+      if (
+        typeof row === 'object' &&
+        row !== null &&
+        'id' in row &&
+        typeof row.id === 'string' &&
+        'embeddedIn' in row &&
+        scope.has(row.id)
+      ) {
+        return true
+      }
+    }
+  }
+  return false
+}
+
 export function resolveSessionFieldChangeScope(args: {
   field: SessionRelevantField
   persistKeyed: boolean
@@ -222,7 +249,15 @@ export function resolveSessionFieldChangeScope(args: {
     return addressedMapChanges(args.prevFields?.[args.field], args.nextFields?.[args.field], true)
   }
   if (args.field === ACTIVE_GROUP_KEYED_FIELD || args.field === TERMINAL_LAYOUTS_KEYED_FIELD) {
-    return addressedMapChanges(args.prevFields?.[args.field], args.nextFields?.[args.field], false)
+    const scope = addressedMapChanges(
+      args.prevFields?.[args.field],
+      args.nextFields?.[args.field],
+      false
+    )
+    return args.field === TERMINAL_LAYOUTS_KEYED_FIELD &&
+      scopeIncludesEmbeddedTerminalRow(scope, args.tabsSource)
+      ? 'whole'
+      : scope
   }
   return 'whole'
 }

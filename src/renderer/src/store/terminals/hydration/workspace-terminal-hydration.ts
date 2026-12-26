@@ -42,13 +42,15 @@ import { resolveHydratedActiveWorkspace } from './workspace-terminal-host-validi
 import { retainPairedTerminalTabCloseIntentsForCatalog } from '../../../runtime/web-session-tabs-sync/closing/paired-terminal-tab-close-intents'
 import { knownRuntimeHostIds } from '../../../runtime/hosts/known-runtime-host-ids'
 import { runtimeChatDockLayouts } from '../../../lib/workspace/persistence/workspace-session-chat-dock'
+import { mergeEmbeddedBackingIntoSession } from '../../../../../shared/workspace-session/workspace-session-embedded-backing'
 
 export function createWorkspaceTerminalHydrationActions(
   set: TerminalStoreSet,
   get: TerminalStoreGet
 ): Pick<TerminalSlice, 'hydrateWorkspaceSession'> {
   return {
-    hydrateWorkspaceSession: (session, options) => {
+    hydrateWorkspaceSession: (persistedSession, options) => {
+      const session = mergeEmbeddedBackingIntoSession(persistedSession)
       const ownershipTransferTabIds = options?.replaceWorkspaceKeys
         ? new Set(
             options.replaceWorkspaceKeys.flatMap((workspaceKey) =>

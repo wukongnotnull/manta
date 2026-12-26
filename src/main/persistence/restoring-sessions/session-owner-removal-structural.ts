@@ -62,7 +62,12 @@ export function removeWorkspaceSessionOwnersStructurally(
   let clearActiveWorktreeId = false
 
   for (const ownerKey of ownerKeys) {
-    const ownerTabIds = new Set((session.tabsByWorktree?.[ownerKey] ?? []).map((tab) => tab.id))
+    const embeddedBacking = session.embeddedBackingByWorktree?.[ownerKey]
+    const ownerTabIds = new Set(
+      [...(session.tabsByWorktree?.[ownerKey] ?? []), ...(embeddedBacking?.terminalTabs ?? [])].map(
+        (tab) => tab.id
+      )
+    )
     for (const tab of session.unifiedTabs?.[ownerKey] ?? []) {
       if (tab.contentType === 'terminal') {
         ownerTabIds.add(tab.entityId)
@@ -105,7 +110,10 @@ export function removeWorkspaceSessionOwnersStructurally(
       }
       revisions[repoId] = (revisions[repoId] ?? 0) + 1
     }
-    const browserWorkspaces = session.browserTabsByWorktree?.[ownerKey] ?? []
+    const browserWorkspaces = [
+      ...(session.browserTabsByWorktree?.[ownerKey] ?? []),
+      ...(embeddedBacking?.browserTabs ?? [])
+    ]
     deleteMapKey('browserTabsByWorktree', ownerKey)
     for (const workspace of browserWorkspaces) {
       deleteMapKey('browserPagesByWorkspace', workspace.id)

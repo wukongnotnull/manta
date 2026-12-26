@@ -38,7 +38,7 @@ chatDockLayoutBySessionId: Record<sessionKey, ChatDockLayout>
 
 关键语义变更（本特性必需）：
 
-1. **持久化**：`withoutEmbeddedTerminalSessionRecords` 的剥离逻辑改为保留——嵌入式终端的 `terminalLayoutsByTabId`/`localOnlyScrollbackByTabId` 与 tab 记录一并写入 workspace session 持久化负载；浏览器嵌入式 tab 同样纳入 `buildBrowserSessionData`。重启后按既有远程/本地终端重连机制恢复（`activeWorktreeIdsOnShutdown`/`hasReconnectableSession` 机制已存在，嵌入式记录纳入同一恢复路径）。
+1. **持久化**：`withoutEmbeddedTerminalSessionRecords` 的剥离逻辑改为保留，但嵌入式 backing 不直接写回 `tabsByWorktree`/`browserTabsByWorktree`/`terminalLayoutsByTabId`；它们写入独立的 workspace-keyed carrier 字段 `embeddedBackingByWorktree`（terminal rows、hidden terminal layouts、local-only scrollback、browser workspaces）。renderer 水合时把 carrier 合并回现有内存 homes，因此终端/浏览器基础设施仍 keyed 在既有记录 id 上；浏览器 pages 继续走 `browserPagesByWorkspace`。重启后按既有远程/本地终端重连机制恢复（`activeWorktreeIdsOnShutdown`/`hasReconnectableSession` 机制已存在，嵌入式记录纳入同一恢复路径）。独立 carrier 同时满足两点：旧版本 zod 剥离未知顶层字段时不会把嵌入式行误当普通 tab 恢复；main-owned layout 路径把它作为 carried session field 透传，不需要绕过布局所有权。
 2. **生命周期重键**：嵌入式记录的归属从 `embeddedOwnerTabId`（chat tab id，重开即变）升级为归属会话身份（owner session key）。会话删除时其嵌入式记录与进程一并销毁；会话 tab 关闭但会话未删除时按进程活跃度区分：**有活跃子进程（非 shell 子孙）的终端 PTY 存活**、输出持续累积，重开会话原样接上；**空闲 shell 则终止 PTY 只留记录**，重开时按持久化记录重新拉起——避免闲置 shell 在后台无限累积。
 3. **认领**：恢复时按 owner session key 把嵌入式记录重新关联到 dock 状态；孤儿记录（owner 会话已删除）在加载时清理。
 
@@ -128,7 +128,7 @@ setDockOpen(sessionKey, open)              // 面板整体显隐
 
 - v0.3.0 用户的 localStorage 面板偏好（open/width）不迁移，按默认值重新开始；无数据损失（tab 列表本就从未持久化）。
 - 持久化负载中无 `chatDockLayoutBySessionId` 字段时视为空布局。
-- 嵌入式记录持久化结构变更对旧版本回滚兼容：旧版本读取含嵌入式记录的负载时按原剥离逻辑忽略之，不崩溃（验证点）。
+- 嵌入式记录持久化结构变更对旧版本回滚兼容：`embeddedBackingByWorktree` 是新增顶层字段，旧版本 zod 按未知键剥离，嵌入式 backing 因此整体缺席而不会以普通终端/浏览器 tab 复活；不崩溃（验证点）。
 
 ## 4. 约束、兼容性与非目标
 

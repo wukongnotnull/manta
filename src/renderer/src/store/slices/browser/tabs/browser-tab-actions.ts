@@ -23,54 +23,16 @@ import { openBrowserTabThroughLayoutOwner } from './browser-tab-open-through-lay
 import { browserTabOpenView } from './browser-tab-open-view'
 import { resolveWebRuntimeBrowserClientTargetGroup } from '@/runtime/browser/creation/web-runtime-browser-client-target-group'
 import type { BrowserSlice, BrowserSliceGet, BrowserSliceSet } from '../browser-slice-contract'
-import {
-  replaceRecordEntries,
-  replaceTabBuckets
-} from '../../../record-transitions/keyed-record-transitions'
-
 export function createBrowserTabActions(
   set: BrowserSliceSet,
   get: BrowserSliceGet
 ): Pick<
   BrowserSlice,
   | 'createBrowserTab'
-  | 'createEmbeddedBrowserTab'
   | 'openNewBrowserTabInActiveWorkspace'
   | 'openBrowserProfileTabInActiveWorkspace'
 > {
   return {
-    createEmbeddedBrowserTab: (worktreeId, url, title) => {
-      assertManagedBrowserMaterializationAllowed(get(), null)
-      const workspaceId = createBrowserUuid()
-      const page = buildBrowserPage(workspaceId, worktreeId, url, title, null)
-      queueKagiPrivateInitialNavigation(page.id, url)
-      const { sessionProfileId, sessionPartition } = resolveNewBrowserTabProfile(
-        get(),
-        worktreeId,
-        getBrowserSessionProfileHostId(get(), worktreeId, null)
-      )
-      const browserTab = {
-        ...buildWorkspaceFromPage(
-          workspaceId,
-          worktreeId,
-          page,
-          [page.id],
-          sessionProfileId,
-          sessionPartition
-        ),
-        embeddedIn: 'native-chat-side-panel' as const
-      }
-      admitBrowserPageMount(page.id)
-      set((current) => ({
-        browserTabsByWorktree: replaceTabBuckets(current.browserTabsByWorktree, [
-          [worktreeId, [...(current.browserTabsByWorktree[worktreeId] ?? []), browserTab]]
-        ]),
-        browserPagesByWorkspace: replaceRecordEntries(current.browserPagesByWorkspace, [
-          [workspaceId, [page]]
-        ])
-      }))
-      return browserTab
-    },
     createBrowserTab: (worktreeId, url, options) => {
       options?.validateLinkPlacement?.(get())
       assertManagedBrowserMaterializationAllowed(get(), options?.browserRuntimeEnvironmentId)

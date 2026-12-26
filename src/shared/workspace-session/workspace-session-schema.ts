@@ -70,6 +70,18 @@ const persistedChatDockLayoutSchema = lazyZodSchema(() =>
   })
 )
 
+const embeddedWorkspaceBackingSchema = lazyZodSchema(() =>
+  z.object({
+    terminalTabs: salvagingArray(terminalTabSchema).optional(),
+    terminalLayoutsByTabId: salvagingRecord(
+      terminalTabIdSchema,
+      terminalLayoutSnapshotSchema
+    ).optional(),
+    localOnlyScrollbackByTabId: salvagingRecord(terminalTabIdSchema, leafStringsSchema).optional(),
+    browserTabs: salvagingArray(browserWorkspaceSchema).optional()
+  })
+)
+
 export const workspaceSessionStateSchema: z.ZodType<WorkspaceSessionState> = lazyZodSchema(() =>
   z.object({
     activeRepoId: salvagedField('activeRepoId', z.string().nullable(), () => null),
@@ -84,6 +96,10 @@ export const workspaceSessionStateSchema: z.ZodType<WorkspaceSessionState> = laz
       'tabsByWorktree',
       salvagingRecord(worktreeIdSchema, salvagingArray(terminalTabSchema)),
       () => ({})
+    ),
+    embeddedBackingByWorktree: salvagedOptional(
+      'embeddedBackingByWorktree',
+      salvagingRecord(worktreeIdSchema, embeddedWorkspaceBackingSchema)
     ),
     terminalLayoutsByTabId: salvagedField(
       'terminalLayoutsByTabId',

@@ -5,23 +5,24 @@ import {
 } from './workspace-session-host-field-ownership'
 import { normalizeWorkspaceSessionKeyToWorkspaceId } from '../workspace/identity/workspace-scope'
 import { isWorktreeHostIdentity as isHostQualifiedSessionKey } from '../worktree/host-qualified-identity'
-import {
-  buildWorktreeIdByFileId,
-  buildWorktreeIdByTabId,
-  worktreeIdForPaneKey
-} from './workspace-session-host-records'
+import { buildWorktreeIdByFileId, buildWorktreeIdByTabId } from './workspace-session-host-records'
 import { keepUnsavedDrafts } from './workspace-session-draft-retention'
+import {
+  SESSION_FIELDS,
+  entryWorkspaceResolver,
+  withoutWorkspaces
+} from './workspace-session-entry-workspace-resolver'
+
+export {
+  filterWorkspaceRows,
+  withoutWorkspaces
+} from './workspace-session-entry-workspace-resolver'
 
 /** Repair sessions split between local and SSH partitions by older writers (#12723). Walk the ownership table exhaustively so terminal-less editor/browser state and future field kinds cannot be stranded; host terminal snapshots cannot recover them.
  * Caller-supplied contested keys permit gap-filling only; foreign keys are never adopted. Report uncontested adopted IDs so writes return rows to their source even before catalog hydration.
  * Keep populated base terminal workspaces to avoid resurrecting closed tabs, except catalog-proven host ownership with populated host tabs supersedes base residue. Empty rows never prove closure (docs/reference/ssh-execution-boundary.md); preserve unsaved drafts across replacement (#12721, #23390, #25616). */
 
 type KeyedRecord = Record<string, unknown>
-
-// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: Object.keys over the ownership table yields exactly the session field names it is keyed by.
-const SESSION_FIELDS = Object.keys(
-  WORKSPACE_SESSION_FIELD_OWNERSHIP
-) as (keyof WorkspaceSessionState)[]
 
 function isRecord(value: unknown): value is KeyedRecord {
   return !!value && typeof value === 'object' && !Array.isArray(value)
@@ -31,21 +32,16 @@ function asRecord(value: unknown): KeyedRecord | null {
   return isRecord(value) ? value : null
 }
 
-function recordWorkspaceId(entry: unknown): string | null {
-  const worktreeId = asRecord(entry)?.worktreeId
-  return typeof worktreeId === 'string' ? worktreeId : null
-}
-
-function browserPagesWorkspaceId(entry: unknown): string | null {
-  const first: unknown = Array.isArray(entry) ? entry[0] : null
-  return recordWorkspaceId(first)
-}
-
 /** Workspaces the base holds terminal tabs for: its live copies, which adoption never touches. */
 function workspacesTheBaseOwns(base: WorkspaceSessionState): Set<string> {
   const owned = new Set<string>()
   for (const [key, tabs] of Object.entries(base.tabsByWorktree ?? {})) {
     if (Array.isArray(tabs) && tabs.length > 0) {
+      owned.add(normalizeWorkspaceSessionKeyToWorkspaceId(key))
+    }
+  }
+  for (const [key, backing] of Object.entries(base.embeddedBackingByWorktree ?? {})) {
+    if ((backing.terminalTabs?.length ?? 0) > 0 || (backing.browserTabs?.length ?? 0) > 0) {
       owned.add(normalizeWorkspaceSessionKeyToWorkspaceId(key))
     }
   }
@@ -159,65 +155,6 @@ export function partitionRowsTheWriteWontReturn(
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: every key written here is a session field name taken from the ownership table, and every value is that field's own record copied by reference.
   return parked as WorkspaceSessionState | null
-}
-
-/** Which workspace an entry of a scoped field belongs to; null for global and host-private fields. */
-function entryWorkspaceResolver(
-  field: keyof WorkspaceSessionState,
-  worktreeIdByTabId: Map<string, string>,
-  worktreeIdByFileId: Map<string, string>
-): ((key: string, entry: unknown) => string | null | undefined) | null {
-  const ownership: WorkspaceSessionFieldOwnership = WORKSPACE_SESSION_FIELD_OWNERSHIP[field]
-  switch (ownership) {
-    case 'global':
-    case 'hostPrivate':
-      return null
-    case 'worktreeKeyed':
-    case 'worktreeArray':
-      return (key) => key
-    case 'tabKeyed':
-      return (key) => worktreeIdByTabId.get(key)
-    case 'paneKeyed':
-      return (key) => worktreeIdForPaneKey(worktreeIdByTabId, key)
-    case 'sleepingAgentKeyed':
-    case 'surfaceTombstoneKeyed':
-      // After tab/pane removal, route records by their own workspace field, matching the split.
-      return (_key, entry) => recordWorkspaceId(entry)
-    case 'browserWorkspaceKeyed':
-      return (_key, entry) => browserPagesWorkspaceId(entry)
-    case 'fileKeyed':
-      return (key) => worktreeIdByFileId.get(key)
-  }
-}
-
-export function withoutWorkspaces(
-  base: WorkspaceSessionState,
-  workspaceIds: ReadonlySet<string>
-): WorkspaceSessionState {
-  return filterWorkspaceRows(base, (workspaceId) => !workspaceIds.has(workspaceId))
-}
-
-export function filterWorkspaceRows(
-  base: WorkspaceSessionState,
-  keepsWorkspace: (workspaceId: string) => boolean
-): WorkspaceSessionState {
-  const worktreeIdByTabId = buildWorktreeIdByTabId(base)
-  const worktreeIdByFileId = buildWorktreeIdByFileId(base)
-  const next: KeyedRecord = { ...base }
-  for (const field of SESSION_FIELDS) {
-    const workspaceOf = entryWorkspaceResolver(field, worktreeIdByTabId, worktreeIdByFileId)
-    const keeps = (key: string, entry: unknown): boolean =>
-      keepsWorkspace(normalizeWorkspaceSessionKeyToWorkspaceId(workspaceOf?.(key, entry) ?? ''))
-    const value: unknown = base[field]
-    if (!workspaceOf || !value) {
-      continue
-    }
-    next[field] = Array.isArray(value)
-      ? value.filter((id: string) => keeps(id, id))
-      : Object.fromEntries(Object.entries(value).filter(([key, entry]) => keeps(key, entry)))
-  }
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: every field is the base's own value or a filtered copy of it.
-  return next as WorkspaceSessionState
 }
 
 /** Owned, uncontested and holding tabs: the host's copy is the live one. No tabs is not a close. */

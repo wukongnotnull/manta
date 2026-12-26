@@ -51,7 +51,9 @@ export const browserWorkspaceSchema: z.ZodType<BrowserWorkspace> = lazyZodSchema
       canGoForward: z.boolean(),
       loadError: browserLoadErrorSchema.nullable(),
       createdAt: z.number(),
-      docLocation: browserPageDocLocationSchema.nullable().optional()
+      docLocation: browserPageDocLocationSchema.nullable().optional(),
+      embeddedIn: z.literal('native-chat-side-panel').optional(),
+      embeddedOwnerSessionKey: z.string().min(1).optional()
     })
     .transform(redactBrowserMetadata)
 )

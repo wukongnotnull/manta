@@ -13,6 +13,25 @@ export function withoutWindowsShellChoices(session: WorkspaceSessionState): Work
         owner,
         tabs.map(({ shellOverride: _shell, forceHostRuntime: _pinned, ...tab }) => tab)
       ])
-    )
+    ),
+    ...(session.embeddedBackingByWorktree
+      ? {
+          embeddedBackingByWorktree: Object.fromEntries(
+            Object.entries(session.embeddedBackingByWorktree).map(([owner, backing]) => [
+              owner,
+              {
+                ...backing,
+                ...(backing.terminalTabs
+                  ? {
+                      terminalTabs: backing.terminalTabs.map(
+                        ({ shellOverride: _shell, forceHostRuntime: _pinned, ...tab }) => tab
+                      )
+                    }
+                  : {})
+              }
+            ])
+          )
+        }
+      : {})
   }
 }

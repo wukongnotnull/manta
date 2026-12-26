@@ -11,13 +11,15 @@ import { ensureBrowserClientHostsForRestoredPages } from '@/runtime/browser/clie
 
 import { selectFolderWorkspaces } from '../../../workspaces/catalog/workspace-record-fields'
 import { runtimeEnvironmentIdUnlessTwin } from '@/lib/workspace/ownership/resolve-owner'
+import { mergeEmbeddedBackingIntoSession } from '../../../../../../shared/workspace-session/workspace-session-embedded-backing'
 
 export function createBrowserHydrationActions(
   set: BrowserSliceSet,
   get: BrowserSliceGet
 ): Pick<BrowserSlice, 'hydrateBrowserSession'> {
   return {
-    hydrateBrowserSession: (session, options) => {
+    hydrateBrowserSession: (persistedSession, options) => {
+      const session = mergeEmbeddedBackingIntoSession(persistedSession)
       const persistedTabsByWorktree = session.browserTabsByWorktree ?? {}
       const replaceKeys = options?.replaceWorkspaceKeys
         ? new Set(options.replaceWorkspaceKeys)

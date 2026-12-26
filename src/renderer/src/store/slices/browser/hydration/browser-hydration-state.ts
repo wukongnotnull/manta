@@ -13,6 +13,7 @@ import type { BrowserPageAnnotation } from '../../../../../../shared/browser/ele
 import { normalizeBrowserHistoryEntries } from '../../../../../../shared/workspace-session/workspace-session-browser-history'
 import { normalizeWorkspaceDocHistoryEntries } from '../../../../../../shared/workspace-session/workspace-doc-history'
 import type { AppState } from '../../../types'
+import { isEmbeddedBrowserWorkspace } from '../../../../../../shared/browser/workspaces/browser-workspace-embedded'
 import { mirrorWorkspaceFromActivePage, normalizeUrl } from '../pages/browser-page-records'
 import {
   buildRestoredRemoteBrowserPageHandles,
@@ -127,21 +128,17 @@ export function projectHydratedBrowserSession(
     }
   }
 
-  const validBrowserTabIds = new Set(
-    Object.values(browserTabsByWorktree)
-      .flat()
-      .map((tab) => tab.id)
-  )
-
   const activeBrowserTabIdByWorktree: Record<string, string | null> = {}
   for (const [worktreeId, tabs] of Object.entries(browserTabsByWorktree)) {
+    const selectableTabs = tabs.filter((tab) => !isEmbeddedBrowserWorkspace(tab))
+    const selectableTabIds = new Set(selectableTabs.map((tab) => tab.id))
     const persistedTabId = persistedActiveBrowserTabIdByWorktree[worktreeId]
     activeBrowserTabIdByWorktree[worktreeId] =
-      persistedTabId && validBrowserTabIds.has(persistedTabId)
+      persistedTabId && selectableTabIds.has(persistedTabId)
         ? persistedTabId
         : !persistedTabId && options.unchosenStaysUnset
           ? null
-          : (tabs[0]?.id ?? null)
+          : (selectableTabs[0]?.id ?? null)
   }
 
   const activeWorktreeId = s.activeWorktreeId
@@ -152,7 +149,9 @@ export function projectHydratedBrowserSession(
 
   const nextActiveTabTypeByWorktree = { ...s.activeTabTypeByWorktree }
   for (const worktreeId of validWorktreeIds) {
-    const hasBrowserTabs = (browserTabsByWorktree[worktreeId] ?? []).length > 0
+    const hasBrowserTabs = (browserTabsByWorktree[worktreeId] ?? []).some(
+      (tab) => !isEmbeddedBrowserWorkspace(tab)
+    )
     if (
       persistedActiveTabTypeByWorktree[worktreeId] === 'browser' &&
       hasBrowserTabs &&

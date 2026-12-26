@@ -6,90 +6,9 @@ import type { ClosedTerminalTabTombstone } from '../terminal-surfaces/closed-ter
 import type { Tab, TabGroup } from '../tab-groups/tab-types'
 import type { TerminalLayoutSnapshot, TerminalTab } from '../terminal-tab-types'
 import type { PersistedOpenFile } from '../../workspace-session/workspace-session-state-types'
-import {
-  SESSION_FIELD_OWNERS,
-  type BrowserTabLiveState,
-  type CarriedSessionFields,
-  type DesktopLayoutView,
-  type EditorDraft,
-  type LayoutContentFacts,
-  type TerminalRowFacts
-} from './workspace-layout-beside'
-import type { LoadedWorkspaceLayout } from './workspace-layout-load-types'
-import type {
-  LayoutBrowserTab,
-  LayoutClosedTab,
-  LayoutContentTab,
-  LayoutEditorFile,
-  LayoutGroup,
-  LayoutLeaf,
-  LayoutSleepingRecord,
-  LayoutTerminalCreation,
-  LayoutTerminalPanes,
-  LayoutTerminalTab,
-  LegacyLayoutPersistence,
-  WorkspaceLayout,
-  WorkspaceLayoutModel,
-  WorkspaceLayoutRecords
-} from '../workspace-layout-model'
-
-type Prefixed<Prefix extends string, Key> = Key extends string ? `${Prefix}.${Key}` : never
-type Inner<Map> = Map extends Record<string, Record<string, infer Value>> ? Value : never
-
-type PartSources = {
-  layout:
-    | Prefixed<'model', Exclude<keyof WorkspaceLayoutModel, 'workspaces' | 'records' | 'legacy'>>
-    | Prefixed<'records', keyof WorkspaceLayoutRecords>
-    | Prefixed<'legacy', keyof LegacyLayoutPersistence>
-    | Prefixed<
-        'workspace',
-        Exclude<
-          keyof WorkspaceLayout,
-          // `editorViews` is in memory only: the view is not saved.
-          | 'tabs'
-          | 'groups'
-          | 'editorFiles'
-          | 'editorViews'
-          | 'browserTabs'
-          | 'leaves'
-          | 'closedTerminalTabs'
-        >
-      >
-    | Prefixed<
-        'tab',
-        Exclude<keyof LayoutTerminalTab | keyof LayoutContentTab, 'terminal' | 'panes'>
-      >
-    | Prefixed<'tab.terminal', keyof LayoutTerminalCreation>
-    | Prefixed<'tab.panes', keyof LayoutTerminalPanes>
-    | Prefixed<'group', keyof LayoutGroup>
-    | Prefixed<'file', keyof LayoutEditorFile>
-    | Prefixed<'browserTab', keyof LayoutBrowserTab>
-    // `$key`: the map key the entry is stored under.
-    // `ptyGeneration` is in memory only: a load starts every pane's count afresh.
-    | Prefixed<'leaf', Exclude<keyof LayoutLeaf, 'sleeping' | 'resume' | 'ptyGeneration'> | '$key'>
-    | Prefixed<'leaf.sleeping', keyof LayoutSleepingRecord>
-    | Prefixed<'leaf.resume', keyof LayoutSleepingRecord>
-    | Prefixed<'closedTab', keyof LayoutClosedTab>
-  desktopView:
-    | Prefixed<'view', Exclude<keyof DesktopLayoutView, 'groups' | 'panes' | 'editorDrafts'>>
-    | Prefixed<'viewGroup', keyof Inner<DesktopLayoutView['groups']>>
-    | Prefixed<'viewPane', keyof DesktopLayoutView['panes'][string]>
-    | Prefixed<'editorDraft', keyof EditorDraft>
-  facts:
-    | Prefixed<
-        'facts',
-        Exclude<keyof LayoutContentFacts, 'terminalRows' | 'scrollback' | 'browserTabs'>
-      >
-    | Prefixed<'terminalRow', keyof TerminalRowFacts>
-    | Prefixed<'scrollback', keyof LayoutContentFacts['scrollback'][string]>
-    | Prefixed<'browserLive', keyof BrowserTabLiveState>
-  carried: Prefixed<'carried', keyof CarriedSessionFields>
-}
-
-/** Every field of the model and of the side data. A new part of a loaded layout fails here. */
-export type LayoutSource = {
-  [Part in keyof LoadedWorkspaceLayout]: PartSources[Part]
-}[keyof LoadedWorkspaceLayout]
+import { SESSION_FIELD_OWNERS } from './workspace-layout-beside'
+import type { LayoutSleepingRecord } from '../workspace-layout-model'
+import type { LayoutSource, Prefixed } from './workspace-layout-source-types'
 
 /** from names the writer; via only selects/validates. orFrom permits a second holder, but each record belongs to exactly one. */
 export type DiskFieldWritten =
@@ -135,7 +54,8 @@ const ROW = {
   restoredFromSession: 'unwritten',
   sessionTitleFromHost: 'unwritten',
   embeddedIn: 'unwritten',
-  embeddedOwnerTabId: 'unwritten'
+  embeddedOwnerTabId: 'unwritten',
+  embeddedOwnerSessionKey: 'unwritten'
 } as const satisfies Record<keyof TerminalTab, DiskFieldWritten>
 
 const ENTRY_FIELDS = {
@@ -223,7 +143,9 @@ const BROWSER = {
   canGoForward: own('browserLive', 'canGoForward'),
   loadError: own('browserLive', 'loadError'),
   docLocation: own('browserLive', 'docLocation'),
-  embeddedIn: 'unwritten'
+  embeddedIn: 'unwritten',
+  embeddedOwnerTabId: 'unwritten',
+  embeddedOwnerSessionKey: 'unwritten'
 } as const satisfies Record<keyof BrowserWorkspace, DiskFieldWritten>
 
 // Write records only for mounted tree panes; derive keys from tab and leaf IDs.

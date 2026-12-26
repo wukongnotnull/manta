@@ -68,6 +68,7 @@ function collectSessionWorktreeIds(
   addOwnerKeys(session.tabsByWorktree)
   addOwnerKeys(session.openFilesByWorktree)
   addOwnerKeys(session.browserTabsByWorktree)
+  addOwnerKeys(session.embeddedBackingByWorktree)
   addOwnerKeys(session.activeBrowserTabIdByWorktree)
   addOwnerKeys(session.activeTabTypeByWorktree)
   addOwnerKeys(session.activeTabIdByWorktree)

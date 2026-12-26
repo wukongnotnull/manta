@@ -105,6 +105,7 @@ const FIELDS: {
         createdAt: NOW
       }
     ]),
+  embeddedBackingByWorktree: (ws) => byWorkspace(ws, () => ({})),
   openFilesByWorktree: (ws) =>
     byWorkspace(ws, (w) =>
       w === VIEWED

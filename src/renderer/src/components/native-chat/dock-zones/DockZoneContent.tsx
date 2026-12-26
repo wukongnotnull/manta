@@ -132,11 +132,19 @@ export function DockZoneContent({
           }}
         />
       ) : tab.kind === 'browser' ? (
-        <NativeChatSidePanelBrowser worktreeId={worktreeId} visible={visible} />
+        <NativeChatSidePanelBrowser
+          worktreeId={worktreeId}
+          visible={visible}
+          ownerSessionKey={sessionKey}
+        />
       ) : tab.kind === 'emulator' ? (
         <NativeChatSidePanelEmulator worktreeId={worktreeId} visible={visible} />
       ) : tab.kind === 'terminal' ? (
-        <NativeChatSidePanelTerminal worktreeId={worktreeId} visible={visible} />
+        <NativeChatSidePanelTerminal
+          worktreeId={worktreeId}
+          visible={visible}
+          ownerSessionKey={sessionKey}
+        />
       ) : tab.kind === 'markdown' ? (
         <NativeChatSidePanelMarkdown
           worktreeId={worktreeId}

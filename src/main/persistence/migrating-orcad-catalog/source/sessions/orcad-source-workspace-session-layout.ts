@@ -14,6 +14,13 @@ export function collectOwnedTerminalTabIds(
       orcadMigrationOwnerMatchesScope(ownerKey, scope) ? tabs.map((tab) => tab.id) : []
     )
   )
+  for (const [ownerKey, backing] of Object.entries(session.embeddedBackingByWorktree ?? {})) {
+    if (orcadMigrationOwnerMatchesScope(ownerKey, scope)) {
+      for (const tab of backing.terminalTabs ?? []) {
+        tabIds.add(tab.id)
+      }
+    }
+  }
   for (const [ownerKey, tabs] of Object.entries(session.unifiedTabs ?? {})) {
     if (!orcadMigrationOwnerMatchesScope(ownerKey, scope)) {
       continue
@@ -28,14 +35,30 @@ export function collectOwnedTerminalTabIds(
   return tabIds
 }
 /** The terminal gate proves exit; move layouts without relay handles so destination shells start fresh. */
+function dropTerminalRowBinding(tab: { ptyId: string | null }): void {
+  tab.ptyId = null
+}
+
+function dropTerminalLayoutBindings(layout: { ptyIdsByLeafId?: Record<string, string> }): void {
+  delete layout.ptyIdsByLeafId
+}
+
 export function dropOrcadMigrationTerminalBindings(fragment: WorkspaceSessionState): void {
   for (const tabs of Object.values(fragment.tabsByWorktree ?? {})) {
     for (const tab of tabs) {
-      tab.ptyId = null
+      dropTerminalRowBinding(tab)
     }
   }
   for (const layout of Object.values(fragment.terminalLayoutsByTabId ?? {})) {
-    delete layout.ptyIdsByLeafId
+    dropTerminalLayoutBindings(layout)
+  }
+  for (const backing of Object.values(fragment.embeddedBackingByWorktree ?? {})) {
+    for (const tab of backing.terminalTabs ?? []) {
+      dropTerminalRowBinding(tab)
+    }
+    for (const layout of Object.values(backing.terminalLayoutsByTabId ?? {})) {
+      dropTerminalLayoutBindings(layout)
+    }
   }
   delete fragment.remoteSessionIdsByTabId
   delete fragment.desktopRelayOwnerByTabId

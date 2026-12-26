@@ -85,6 +85,38 @@ export function extractSessionOwnersForTransfer(
       return mapBrowserWorkspace(tab, projection)
     })
   )
+  transferred.embeddedBackingByWorktree = mapOwnerRecord(
+    source.embeddedBackingByWorktree,
+    (backing) => {
+      const terminalTabs = (backing.terminalTabs ?? []).map((tab) => {
+        terminalTabIds.add(tab.id)
+        return mapTerminalTab(tab, projection)
+      })
+      const browserTabs = (backing.browserTabs ?? []).map((tab) => {
+        browserWorkspaceIds.add(tab.id)
+        return mapBrowserWorkspace(tab, projection)
+      })
+      const terminalIds = new Set(terminalTabs.map((tab) => tab.id))
+      const terminalLayoutsByTabId = Object.fromEntries(
+        Object.entries(backing.terminalLayoutsByTabId ?? {}).flatMap(([tabId, layout]) =>
+          terminalIds.has(tabId) ? [[tabId, structuredClone(layout)] as const] : []
+        )
+      )
+      const localOnlyScrollbackByTabId = Object.fromEntries(
+        Object.entries(backing.localOnlyScrollbackByTabId ?? {}).flatMap(([tabId, buffers]) =>
+          terminalIds.has(tabId) ? [[tabId, structuredClone(buffers)] as const] : []
+        )
+      )
+      return {
+        ...(terminalTabs.length > 0 ? { terminalTabs } : {}),
+        ...(Object.keys(terminalLayoutsByTabId).length > 0 ? { terminalLayoutsByTabId } : {}),
+        ...(Object.keys(localOnlyScrollbackByTabId).length > 0
+          ? { localOnlyScrollbackByTabId }
+          : {}),
+        ...(browserTabs.length > 0 ? { browserTabs } : {})
+      }
+    }
+  )
   transferred.browserPagesByWorkspace = copyBrowserPages(
     source.browserPagesByWorkspace,
     browserWorkspaceIds,
@@ -172,6 +204,7 @@ export function hasTransferredSessionState(session: WorkspaceSessionState): bool
     Object.keys(session.openFilesByWorktree ?? {}).length > 0 ||
     Object.keys(session.markdownFrontmatterVisible ?? {}).length > 0 ||
     Object.keys(session.browserTabsByWorktree ?? {}).length > 0 ||
+    Object.keys(session.embeddedBackingByWorktree ?? {}).length > 0 ||
     Object.keys(session.browserPagesByWorkspace ?? {}).length > 0 ||
     Object.keys(session.unifiedTabs ?? {}).length > 0 ||
     Object.keys(session.tabGroups ?? {}).length > 0 ||

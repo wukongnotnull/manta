@@ -5,12 +5,11 @@ import { ownWorkspaceEntries, ownWorkspaceValues } from '../ownership/own-worksp
 import { readRecordChanges } from '../../../store/record-transitions/keyed-record-change-reads'
 import type { WorkspaceSessionSnapshot } from './workspace-session'
 import type { HostPersistenceState } from './workspace-session-host-entries-write'
-import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 
 const tabPtyIdByTabsCache = new WeakMap<AppState['tabsByWorktree'], Map<string, string | null>>()
 const terminalTabMetaByTabsCache = new WeakMap<
   WorkspaceSessionSnapshot['tabsByWorktree'],
-  Map<string, { worktreeId: string; ptyId: string | null; embedded: boolean }>
+  Map<string, { worktreeId: string; ptyId: string | null }>
 >()
 const uniqueWorktreeByTabCache = new WeakMap<
   NonNullable<HostPersistenceState['tabsByWorktree']>,
@@ -37,13 +36,13 @@ function getTabPtyIdMap(tabsByWorktree: AppState['tabsByWorktree']): Map<string,
 
 function getIndexedTerminalTabMeta(
   tabsByWorktree: WorkspaceSessionSnapshot['tabsByWorktree']
-): Map<string, { worktreeId: string; ptyId: string | null; embedded: boolean }> {
+): Map<string, { worktreeId: string; ptyId: string | null }> {
   let cached = terminalTabMetaByTabsCache.get(tabsByWorktree)
   if (!cached) {
     cached = new Map()
     for (const [worktreeId, tabs] of ownWorkspaceEntries(tabsByWorktree)) {
       for (const tab of tabs) {
-        cached.set(tab.id, { worktreeId, ptyId: tab.ptyId, embedded: isEmbeddedTerminalTab(tab) })
+        cached.set(tab.id, { worktreeId, ptyId: tab.ptyId })
       }
     }
     terminalTabMetaByTabsCache.set(tabsByWorktree, cached)
@@ -101,14 +100,10 @@ export function buildKeyedTerminalLayoutEntries(
   tabIds: Iterable<string>
 ): Record<string, WorkspaceSessionSnapshot['terminalLayoutsByTabId'][string]> | null {
   const entries: Record<string, WorkspaceSessionSnapshot['terminalLayoutsByTabId'][string]> = {}
-  let tabMeta: Map<string, { worktreeId: string; ptyId: string | null; embedded: boolean }> | null =
-    null
+  let tabMeta: Map<string, { worktreeId: string; ptyId: string | null }> | null = null
   let repoById: ReturnType<typeof getIndexedRepoMap> | null = null
   for (const tabId of tabIds) {
     tabMeta ??= getIndexedTerminalTabMeta(snapshot.tabsByWorktree)
-    if (tabMeta.get(tabId)?.embedded === true) {
-      continue
-    }
     if (!Object.hasOwn(snapshot.terminalLayoutsByTabId, tabId)) {
       return null
     }

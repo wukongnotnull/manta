@@ -18,10 +18,15 @@ import { buildBrowserSessionData } from './workspace-session-browser-tabs'
 import { pickCloseIntents, type CloseIntentFields } from './workspace-session-close-intents'
 import { buildSanitizedTabsByWorktree } from './workspace-session-sanitized-tabs'
 import { withoutEmbeddedTerminalSessionRecords } from './workspace-session-embedded-terminal-tabs'
+import {
+  buildEmbeddedBackingByWorktree,
+  hasEmbeddedBacking
+} from './workspace-session-embedded-backing'
 import { withStrandedEditorDrafts, type StrandedEditorDrafts } from './stranded-editor-drafts'
 import { filterPersistedActiveTabTypes } from './workspace-session-editor-filters'
 import { buildPersistedChatDockLayouts } from './workspace-session-chat-dock'
 import { buildTerminalSessionData } from './workspace-session-terminal-data'
+import { pruneSnapshotTerminalScrollback } from './workspace-session-terminal-scrollback'
 
 /** Why (issue #1158): require both flags so a hydration failure can't overwrite orca-data.json with empty error-path state. */
 export function shouldPersistWorkspaceSession(
@@ -220,8 +225,10 @@ export function buildWorkspaceSessionPayload(
 ): WorkspaceSessionState {
   const snapshot = withoutStagedBrowserTabs(fullSnapshot)
   const terminalSessionData = buildTerminalSessionData(snapshot)
+  const scrollbackSnapshot = { ...snapshot, ...pruneSnapshotTerminalScrollback(snapshot) }
   const { terminalLayoutsByTabId, localOnlyScrollbackByTabId } =
-    withoutEmbeddedTerminalSessionRecords(snapshot)
+    withoutEmbeddedTerminalSessionRecords(scrollbackSnapshot)
+  const embeddedBackingByWorktree = buildEmbeddedBackingByWorktree(scrollbackSnapshot)
   const chatDockLayoutBySessionId = buildPersistedChatDockLayouts(
     snapshot.chatDockLayoutBySessionId
   )
@@ -232,6 +239,7 @@ export function buildWorkspaceSessionPayload(
     activeWorktreeId: snapshot.activeWorktreeId,
     activeTabId: snapshot.activeTabId,
     tabsByWorktree: buildSanitizedTabsByWorktree(snapshot.tabsByWorktree),
+    ...(hasEmbeddedBacking(embeddedBackingByWorktree) ? { embeddedBackingByWorktree } : {}),
     terminalLayoutsByTabId,
     localOnlyScrollbackByTabId,
     // Why: session:set fully replaces the persisted object, so dropping this silently disables eager terminal reconnect on restart.

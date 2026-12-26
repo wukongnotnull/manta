@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { Globe } from 'lucide-react'
 import BrowserPane from '@/components/browser-pane/assemble-chrome/browser-workspace-pane'
 import { BrowserExtensionSidePanelDock } from '@/components/browser-pane/extension-side-panel/BrowserExtensionSidePanelDock'
@@ -12,8 +12,10 @@ import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import type { BrowserWorkspace } from '../../../../../../shared/browser/workspaces/browser-workspace-types'
 import {
   ensureNativeChatSidePanelBrowser,
-  isNativeChatSidePanelBrowser
+  selectNativeChatSidePanelBrowser
 } from './native-chat-side-panel-browser'
+import { NativeChatViewTabContext } from '../../pane/ownership/native-chat-view-memory'
+import { DRAFT_EMBEDDED_OWNER_SESSION_KEY } from '../../../../../../shared/native-chat/embedded-owner-session-key'
 
 function BrowserEmpty({ title, body }: { title: string; body?: string }): React.JSX.Element {
   return (
@@ -70,31 +72,35 @@ function EmbeddedBrowserWorkspace({
 
 function EmbeddedBrowserHost({
   worktreeId,
+  ownerTabId,
+  ownerSessionKey,
   visible
 }: {
   worktreeId: string
+  ownerTabId: string | null
+  ownerSessionKey: string | null
   visible: boolean
 }): React.JSX.Element | null {
   const browserTabs = useAppStoreEntry('browserTabsByWorktree', worktreeId)
   const browserTab = useMemo(
-    () => browserTabs?.find(isNativeChatSidePanelBrowser) ?? null,
-    [browserTabs]
+    () => selectNativeChatSidePanelBrowser(browserTabs, { ownerTabId, ownerSessionKey }),
+    [browserTabs, ownerSessionKey, ownerTabId]
   )
   const [createError, setCreateError] = useState<string | null>(null)
   const t = useTranslate()
 
   useEffect(() => {
-    if (!visible || browserTab) {
+    if (!visible) {
       return
     }
     try {
-      ensureNativeChatSidePanelBrowser(worktreeId)
+      ensureNativeChatSidePanelBrowser(worktreeId, { ownerTabId, ownerSessionKey })
       // oxlint-disable-next-line react-doctor/no-adjust-state-on-prop-change -- this effect synchronizes the external browser host; recording its outcome is part of that sync, not derived render state.
       setCreateError(null)
     } catch (error) {
       setCreateError(error instanceof Error ? error.message : String(error))
     }
-  }, [browserTab, visible, worktreeId])
+  }, [browserTab, ownerSessionKey, ownerTabId, visible, worktreeId])
 
   if (!browserTab) {
     return createError && visible ? (
@@ -107,31 +113,91 @@ function EmbeddedBrowserHost({
   return <EmbeddedBrowserWorkspace key={browserTab.id} browserTab={browserTab} visible={visible} />
 }
 
-/** Remounting reloads a guest, so each visited workspace keeps its host for this surface's life. */
+type BrowserHost = {
+  slot: string
+  worktreeId: string
+  ownerTabId: string | null
+  ownerSessionKey: string | null
+}
+
+const browserHostKey = (host: {
+  worktreeId: string | null
+  ownerTabId: string | null
+  ownerSessionKey: string | null
+}): string =>
+  `${
+    host.ownerSessionKey === DRAFT_EMBEDDED_OWNER_SESSION_KEY
+      ? `${host.ownerSessionKey}:${host.ownerTabId ?? 'tab'}`
+      : (host.ownerSessionKey ?? 'draft')
+  }:${host.worktreeId}`
+
+const browserHost = (
+  worktreeId: string,
+  ownerTabId: string | null,
+  ownerSessionKey: string | null
+): BrowserHost => ({
+  slot: browserHostKey({ worktreeId, ownerTabId, ownerSessionKey }),
+  worktreeId,
+  ownerTabId,
+  ownerSessionKey
+})
+
+/** Remounting reloads a guest, so each visited session/workspace pair keeps its host for this surface's life. */
 export function NativeChatSidePanelBrowser({
   worktreeId,
-  visible
+  visible,
+  ownerSessionKey: ownerSessionKeyProp
 }: {
   worktreeId: string | null
   visible: boolean
+  ownerSessionKey?: string | null
 }): React.JSX.Element {
   const t = useTranslate()
-  const [panelWorktreeIds, setPanelWorktreeIds] = useState<string[]>(() =>
-    worktreeId ? [worktreeId] : []
+  const viewTab = useContext(NativeChatViewTabContext)
+  const ownerSessionKey = ownerSessionKeyProp ?? viewTab?.conversation ?? null
+  const [browserSlots, setBrowserSlots] = useState<BrowserHost[]>(() =>
+    worktreeId ? [browserHost(worktreeId, viewTab?.tabId ?? null, ownerSessionKey)] : []
   )
+  const ownerTabId = viewTab?.tabId ?? null
   useEffect(() => {
     if (!worktreeId) {
       return
     }
-    setPanelWorktreeIds((current) =>
-      current.includes(worktreeId) ? current : [...current, worktreeId]
-    )
-  }, [worktreeId])
+    const next = browserHost(worktreeId, ownerTabId, ownerSessionKey)
+    setBrowserSlots((current) => {
+      if (current.some((host) => browserHostKey(host) === browserHostKey(next))) {
+        return current
+      }
+      const promotedDraftIndex = current.findIndex(
+        (host) =>
+          host.worktreeId === worktreeId &&
+          host.ownerTabId === ownerTabId &&
+          host.ownerSessionKey === DRAFT_EMBEDDED_OWNER_SESSION_KEY &&
+          ownerSessionKey !== DRAFT_EMBEDDED_OWNER_SESSION_KEY
+      )
+      if (promotedDraftIndex !== -1) {
+        const copy = [...current]
+        copy[promotedDraftIndex] = { ...next, slot: current[promotedDraftIndex]!.slot }
+        return copy
+      }
+      return [...current, next]
+    })
+  }, [ownerSessionKey, ownerTabId, worktreeId])
 
   return (
     <>
-      {panelWorktreeIds.map((id) => (
-        <EmbeddedBrowserHost key={id} worktreeId={id} visible={visible && id === worktreeId} />
+      {browserSlots.map((host) => (
+        <EmbeddedBrowserHost
+          key={host.slot}
+          worktreeId={host.worktreeId}
+          ownerTabId={host.ownerTabId}
+          ownerSessionKey={host.ownerSessionKey}
+          visible={
+            visible &&
+            host.worktreeId === worktreeId &&
+            browserHostKey(host) === browserHostKey({ worktreeId, ownerTabId, ownerSessionKey })
+          }
+        />
       ))}
       {worktreeId ? null : (
         <BrowserEmpty

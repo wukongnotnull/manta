@@ -17,6 +17,7 @@ import type {
   RemoteBrowserPageHandle
 } from '../browser-slice-contract'
 import { parseRelayedWslHostEnvironmentId } from '../../../../../../shared/remote-runtime/relay/relayed-wsl-host-id'
+import { isEmbeddedBrowserWorkspace } from '../../../../../../shared/browser/workspaces/browser-workspace-embedded'
 import { getExecutionHostIdForWorktree } from '@/lib/workspace/ownership/worktree-runtime-owner'
 
 /** Seed restored handles only for client-hosted pages, without dead lease placement generations. Server-hosted pages may vanish during runtime restart; leaving their handle absent recreates the saved URL instead of adopting a missing page and deleting the row. First snapshot supplies live placement. */
@@ -231,7 +232,7 @@ export function getFallbackTabTypeForWorktree(
   if (openFiles.some((file) => file.worktreeId === worktreeId)) {
     return 'editor'
   }
-  if ((browserTabsByWorktree?.[worktreeId] ?? []).length > 0) {
+  if ((browserTabsByWorktree?.[worktreeId] ?? []).some((tab) => !isEmbeddedBrowserWorkspace(tab))) {
     return 'browser'
   }
   if ((terminalTabsByWorktree[worktreeId] ?? []).length > 0) {

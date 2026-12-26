@@ -38,7 +38,10 @@ export function orcadMigrationSessionPartitions(
       .flatMap(([, session]) => [...workspaceIdsNamedByPartition(session)])
   )
   const owned = new Set(
-    Object.keys(host.tabsByWorktree ?? {})
+    [
+      ...Object.keys(host.tabsByWorktree ?? {}),
+      ...Object.keys(host.embeddedBackingByWorktree ?? {})
+    ]
       .filter((key) => orcadMigrationOwnerMatchesScope(key, localScope))
       .map(normalizeWorkspaceSessionKeyToWorkspaceId)
   )

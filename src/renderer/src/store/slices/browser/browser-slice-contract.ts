@@ -7,7 +7,6 @@ export type NewBrowserTabProfile = { sessionProfileId: string | null; sessionPar
 import type { AppState } from '../../types'
 import type {
   BrowserCertificateFailure,
-  BrowserCookieImportResult,
   BrowserCookieImportSummary,
   BrowserHistoryEntry,
   BrowserLoadError,
@@ -30,9 +29,21 @@ import type {
   PendingClientHostedBrowserClose
 } from '@/runtime/browser/closing/client-hosted-browser-close-intents'
 import type { WorkspaceSessionHydrationOptions } from '@/lib/workspace/persistence/workspace-session-hydration-keys'
+import type { RemoteBrowserPageHandle } from './browser-remote-page-handle-types'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { TabSplitDirection, TabSplitTarget } from '../tabs/tabs-slice-contract'
-import type { RuntimeBrowserPlacement } from '../../../../../shared/browser/client-hosting/runtime-browser-placement'
+import type {
+  BrowserCookieImportExecutionResult,
+  BrowserPageCookieImportRoute
+} from './browser-cookie-import-types'
+
+export type { RemoteBrowserPageHandle } from './browser-remote-page-handle-types'
+
+export type {
+  BrowserCookieImportExecutionResult,
+  BrowserPageCookieImportRoute,
+  BrowserSshPageCookieImportRoute
+} from './browser-cookie-import-types'
 
 export type CreateBrowserTabOptions = {
   /** Link-only guard, checked before records and again at the unified-tab mutation. */
@@ -90,52 +101,10 @@ export type ClosedBrowserWorkspaceSnapshot = {
   position?: RecentlyClosedTabPosition
 }
 
-import type { BrowserInitializationPresentation } from '@/runtime/web-session-tabs-sync/tab-projection/browser-initialization-presentation'
-
-export type RemoteBrowserPageHandle = {
-  initializationPresentation?: BrowserInitializationPresentation
-  environmentId: string
-  remotePageId: string
-  /** Profile identity confirmed by the host's current page snapshot. */
-  browserProfileId?: string
-  placement?: RuntimeBrowserPlacement
-  /** Optimistically staged by this client; the host has not published the page yet. */
-  staged?: true
-  /** Predict client hosting before live placement so staging mounts the correct component without an adoption remount. */
-  stagedClientHosted?: true
-  /** Restored IDs are real but host presence is unproven; exempt from omission culling until first republication clears marker. */
-  restoredFromSession?: true
-  /** The restored page was hosted by this desktop, so it must not restore as a streamed pane. */
-  restoredClientHosted?: true
-  /** This desktop itself asked the server to place the page here. Set locally, kept across republishes, never read from a snapshot. */
-  placedHere?: true
-}
-
 export type RemovedBrowserHistory = {
   browserUrlHistory: BrowserHistoryEntry[]
   workspaceDocHistory: WorkspaceDocHistoryEntry[]
 }
-
-export type BrowserCookieImportExecutionResult = BrowserCookieImportResult & {
-  executionHostId: ExecutionHostId
-  executionHostLabel: string
-  // Why: for a remote environment the import silently runs on either machine; toasts must say which.
-  executionMachine: 'client' | 'remote'
-  executionRemoteEnvironment: boolean
-}
-
-/** A page browsing through an SSH host keeps cookies in that host's jar, not the profile's. */
-export type BrowserSshPageCookieImportRoute = {
-  sshTargetId: string
-  hostLabel: string
-}
-
-/** The jar a page's own import fills; Settings imports (no route) follow the Settings host instead. */
-export type BrowserPageCookieImportRoute =
-  | { kind: 'local' }
-  | ({ kind: 'ssh' } & BrowserSshPageCookieImportRoute)
-  /** A server's page this desktop hosts: its jar depends on the page's profile and network host. */
-  | { kind: 'client-host'; environmentId: string; browserPageId: string; hostLabel: string }
 
 export type BrowserSlice = {
   browserTabsByWorktree: Record<string, BrowserWorkspace[]>
@@ -169,7 +138,17 @@ export type BrowserSlice = {
     options?: CreateBrowserTabOptions
   ) => BrowserWorkspace
   /** Browser backing records without a workspace-layout tab, for surfaces embedded inside another pane. */
-  createEmbeddedBrowserTab: (worktreeId: string, url: string, title?: string) => BrowserWorkspace
+  createEmbeddedBrowserTab: (
+    worktreeId: string,
+    url: string,
+    title?: string,
+    options?: { ownerTabId?: string | null; ownerSessionKey?: string | null }
+  ) => BrowserWorkspace
+  claimEmbeddedBrowserTabOwner: (
+    workspaceId: string,
+    ownerTabId: string | null,
+    ownerSessionKey: string
+  ) => void
   openNewBrowserTabInActiveWorkspace: (
     groupId: string,
     splitDirection?: TabSplitDirection

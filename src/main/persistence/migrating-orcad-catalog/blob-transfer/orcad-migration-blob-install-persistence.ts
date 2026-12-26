@@ -225,6 +225,11 @@ function findPaneWorktreeId(state: PersistedState, paneKey: string): string | nu
         return worktreeId
       }
     }
+    for (const [worktreeId, backing] of Object.entries(session?.embeddedBackingByWorktree ?? {})) {
+      if ((backing.terminalTabs ?? []).some((tab) => tab.id === tabId)) {
+        return worktreeId
+      }
+    }
   }
   return null
 }

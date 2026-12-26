@@ -8,6 +8,7 @@ import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
 import { NativeChatViewTabContext } from '../../pane/ownership/native-chat-view-memory'
+import { DRAFT_EMBEDDED_OWNER_SESSION_KEY } from '../../../../../../shared/native-chat/embedded-owner-session-key'
 import {
   ensureNativeChatSidePanelTerminal,
   selectNativeChatSidePanelTerminal
@@ -41,10 +42,12 @@ function TerminalEmpty({
 function EmbeddedTerminalHost({
   worktreeId,
   ownerTabId,
+  ownerSessionKey,
   visible
 }: {
   worktreeId: string
   ownerTabId: string | null
+  ownerSessionKey: string | null
   visible: boolean
 }): React.JSX.Element | null {
   const t = useTranslate()
@@ -52,24 +55,24 @@ function EmbeddedTerminalHost({
   const cwd = workspaceFileRoot(worktree)
   const tabs = useAppStoreEntry('tabsByWorktree', worktreeId)
   const terminalTab = useMemo(
-    () => selectNativeChatSidePanelTerminal(tabs, ownerTabId),
-    [ownerTabId, tabs]
+    () => selectNativeChatSidePanelTerminal(tabs, { ownerTabId, ownerSessionKey }),
+    [ownerSessionKey, ownerTabId, tabs]
   )
   const [closed, setClosed] = useState(false)
   const [createError, setCreateError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!visible || terminalTab || closed) {
+    if (!visible || closed) {
       return
     }
     try {
-      ensureNativeChatSidePanelTerminal(worktreeId, cwd, ownerTabId)
+      ensureNativeChatSidePanelTerminal(worktreeId, cwd, { ownerTabId, ownerSessionKey })
       // oxlint-disable-next-line react-doctor/no-adjust-state-on-prop-change -- this effect synchronizes the external terminal host; recording its outcome is part of that sync, not derived render state.
       setCreateError(null)
     } catch (error) {
       setCreateError(error instanceof Error ? error.message : String(error))
     }
-  }, [closed, cwd, ownerTabId, terminalTab, visible, worktreeId])
+  }, [closed, cwd, ownerSessionKey, ownerTabId, terminalTab, visible, worktreeId])
 
   if (!terminalTab) {
     if (closed && visible) {
@@ -124,41 +127,90 @@ function EmbeddedTerminalHost({
   )
 }
 
-type TerminalHost = { worktreeId: string; ownerTabId: string | null }
+type TerminalHost = {
+  slot: string
+  worktreeId: string
+  ownerTabId: string | null
+  ownerSessionKey: string | null
+}
 
-const hostKey = (host: TerminalHost): string => `${host.ownerTabId ?? 'draft'}:${host.worktreeId}`
+const hostKey = (host: {
+  worktreeId: string | null
+  ownerTabId: string | null
+  ownerSessionKey: string | null
+}): string =>
+  `${
+    host.ownerSessionKey === DRAFT_EMBEDDED_OWNER_SESSION_KEY
+      ? `${host.ownerSessionKey}:${host.ownerTabId ?? 'tab'}`
+      : (host.ownerSessionKey ?? host.ownerTabId ?? 'draft')
+  }:${host.worktreeId}`
+
+const terminalHost = (
+  worktreeId: string,
+  ownerTabId: string | null,
+  ownerSessionKey: string | null
+): TerminalHost => ({
+  slot: hostKey({ worktreeId, ownerTabId, ownerSessionKey }),
+  worktreeId,
+  ownerTabId,
+  ownerSessionKey
+})
 
 /** Each visited session keeps its terminal host while this panel surface stays mounted. */
 export function NativeChatSidePanelTerminal({
   worktreeId,
-  visible
+  visible,
+  ownerSessionKey: ownerSessionKeyProp
 }: {
   worktreeId: string | null
   visible: boolean
+  ownerSessionKey?: string | null
 }): React.JSX.Element {
   const t = useTranslate()
-  const ownerTabId = useContext(NativeChatViewTabContext)?.tabId ?? null
+  const viewTab = useContext(NativeChatViewTabContext)
+  const ownerTabId = viewTab?.tabId ?? null
+  const ownerSessionKey = ownerSessionKeyProp ?? viewTab?.conversation ?? null
   const [terminalEntries, setTerminalEntries] = useState<TerminalHost[]>(() =>
-    worktreeId ? [{ worktreeId, ownerTabId }] : []
+    worktreeId ? [terminalHost(worktreeId, ownerTabId, ownerSessionKey)] : []
   )
   useEffect(() => {
     if (!worktreeId) {
       return
     }
-    const next = { worktreeId, ownerTabId }
-    setTerminalEntries((current) =>
-      current.some((host) => hostKey(host) === hostKey(next)) ? current : [...current, next]
-    )
-  }, [ownerTabId, worktreeId])
+    const next = terminalHost(worktreeId, ownerTabId, ownerSessionKey)
+    setTerminalEntries((current) => {
+      if (current.some((host) => hostKey(host) === hostKey(next))) {
+        return current
+      }
+      const promotedDraftIndex = current.findIndex(
+        (host) =>
+          host.worktreeId === worktreeId &&
+          host.ownerTabId === ownerTabId &&
+          host.ownerSessionKey === DRAFT_EMBEDDED_OWNER_SESSION_KEY &&
+          ownerSessionKey !== DRAFT_EMBEDDED_OWNER_SESSION_KEY
+      )
+      if (promotedDraftIndex !== -1) {
+        const copy = [...current]
+        copy[promotedDraftIndex] = { ...next, slot: current[promotedDraftIndex]!.slot }
+        return copy
+      }
+      return [...current, next]
+    })
+  }, [ownerSessionKey, ownerTabId, worktreeId])
 
   return (
     <>
       {terminalEntries.map((host) => (
         <EmbeddedTerminalHost
-          key={hostKey(host)}
+          key={host.slot}
           worktreeId={host.worktreeId}
           ownerTabId={host.ownerTabId}
-          visible={visible && host.worktreeId === worktreeId && host.ownerTabId === ownerTabId}
+          ownerSessionKey={host.ownerSessionKey}
+          visible={
+            visible &&
+            host.worktreeId === worktreeId &&
+            hostKey(host) === hostKey({ worktreeId, ownerTabId, ownerSessionKey })
+          }
         />
       ))}
       {worktreeId ? null : (

@@ -2,6 +2,7 @@ import type { WorkspaceSessionState } from './workspace-session-state-types'
 
 const SESSION_RECORD_FIELDS = [
   'tabsByWorktree',
+  'embeddedBackingByWorktree',
   'terminalLayoutsByTabId',
   'openFilesByWorktree',
   'markdownFrontmatterVisible',

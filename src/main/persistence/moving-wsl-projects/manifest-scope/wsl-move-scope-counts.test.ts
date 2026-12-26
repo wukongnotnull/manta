@@ -29,6 +29,14 @@ describe('wslMoveScopeCounts', () => {
                   { id: 'u-3', entityId: 'chat-1', contentType: 'agent-session' },
                   { id: 'u-4', entityId: 'file', contentType: 'editor' }
                 ]
+              },
+              embeddedBackingByWorktree: {
+                [worktreeId]: {
+                  terminalTabs: [{ id: 'embedded-term' }],
+                  terminalLayoutsByTabId: {
+                    'embedded-term': { root: { type: 'leaf', leafId: 'embedded-leaf' } }
+                  }
+                }
               }
             }
           }
@@ -38,7 +46,7 @@ describe('wslMoveScopeCounts', () => {
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the count reads only these fields.
     expect(wslMoveScopeCounts(exported as never)).toEqual({
       workspaces: 2,
-      terminals: 3,
+      terminals: 4,
       chats: 1
     })
   })

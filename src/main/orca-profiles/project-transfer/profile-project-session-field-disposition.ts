@@ -71,6 +71,11 @@ export const WORKSPACE_SESSION_FIELD_DISPOSITION = {
     onTransfer: 'copiedByBespokeRule',
     onWorkspaceRemoval: 'bespoke'
   },
+  embeddedBackingByWorktree: {
+    onRepoRemoval: 'prunedByOwnerKey',
+    onTransfer: 'copiedByBespokeRule',
+    onWorkspaceRemoval: 'ownerKey'
+  },
   // Follow tab IDs removed or carried by terminal maps.
   terminalLayoutsByTabId: {
     onRepoRemoval: 'prunedByBespokeRule',

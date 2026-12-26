@@ -19,6 +19,12 @@ export function wslMoveScopeCounts(
     const root = session?.terminalLayoutsByTabId?.[tabId]?.root
     terminals += Math.max(1, collectLayoutLeafIdsInOrder(root).length)
   }
+  for (const backing of Object.values(session?.embeddedBackingByWorktree ?? {})) {
+    for (const tab of backing.terminalTabs ?? []) {
+      const root = backing.terminalLayoutsByTabId?.[tab.id]?.root
+      terminals += Math.max(1, collectLayoutLeafIdsInOrder(root).length)
+    }
+  }
   const chats = new Set(
     (unified ?? []).filter((tab) => tab.contentType === 'agent-session').map((tab) => tab.id)
   ).size

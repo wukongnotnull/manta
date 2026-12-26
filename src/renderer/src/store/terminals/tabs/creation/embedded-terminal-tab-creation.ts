@@ -24,7 +24,8 @@ export function createEmbeddedTerminalTabActions(
           ...draft.tab,
           title: 'Terminal',
           embeddedIn: 'native-chat-side-panel',
-          ...(options?.ownerTabId ? { embeddedOwnerTabId: options.ownerTabId } : {})
+          ...(options?.ownerTabId ? { embeddedOwnerTabId: options.ownerTabId } : {}),
+          ...(options?.ownerSessionKey ? { embeddedOwnerSessionKey: options.ownerSessionKey } : {})
         }
         settlePaneStartOwner(makePaneKey(tab.id, draft.initialLeafId), 'window')
         return {
@@ -39,20 +40,25 @@ export function createEmbeddedTerminalTabActions(
       })
       return tab
     },
-    claimEmbeddedTerminalTabOwner: (tabId, ownerTabId) => {
+    claimEmbeddedTerminalTabOwner: (tabId, ownerTabId, ownerSessionKey) => {
       set((current) => {
         for (const [worktreeId, tabs] of ownWorkspaceEntries(current.tabsByWorktree)) {
           const index = tabs.findIndex(
             (tab) =>
               tab.id === tabId &&
               tab.embeddedIn === 'native-chat-side-panel' &&
-              tab.embeddedOwnerTabId === undefined
+              (tab.embeddedOwnerSessionKey !== ownerSessionKey ||
+                (ownerTabId !== null && tab.embeddedOwnerTabId !== ownerTabId))
           )
           if (index === -1) {
             continue
           }
           const nextTabs = [...tabs]
-          nextTabs[index] = { ...tabs[index], embeddedOwnerTabId: ownerTabId }
+          nextTabs[index] = {
+            ...tabs[index],
+            ...(ownerTabId ? { embeddedOwnerTabId: ownerTabId } : {}),
+            embeddedOwnerSessionKey: ownerSessionKey
+          }
           return {
             tabsByWorktree: replaceTabBuckets(current.tabsByWorktree, [[worktreeId, nextTabs]])
           }

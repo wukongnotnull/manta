@@ -76,6 +76,23 @@ export function migrateWorkspaceSessionWorktreeIdentity(
       workspaces.map(withNewBrowserWorktreeId)
     )
   )
+  setField(
+    'embeddedBackingByWorktree',
+    moveSessionKey(session.embeddedBackingByWorktree, (backing) => ({
+      ...(backing.terminalTabs
+        ? { terminalTabs: backing.terminalTabs.map(withNewWorktreeId) }
+        : {}),
+      ...(backing.terminalLayoutsByTabId
+        ? { terminalLayoutsByTabId: structuredClone(backing.terminalLayoutsByTabId) }
+        : {}),
+      ...(backing.localOnlyScrollbackByTabId
+        ? { localOnlyScrollbackByTabId: structuredClone(backing.localOnlyScrollbackByTabId) }
+        : {}),
+      ...(backing.browserTabs
+        ? { browserTabs: backing.browserTabs.map(withNewBrowserWorktreeId) }
+        : {})
+    }))
+  )
   if (session.browserPagesByWorkspace) {
     let pagesChanged = false
     const nextPagesByWorkspace = { ...session.browserPagesByWorkspace }

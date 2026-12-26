@@ -25,6 +25,11 @@ export function collectDuplicateOrcadMigrationSessionIdentities(
       tabs.map((tab) => [tab.id, { worktreeId, title: tab.customTitle ?? tab.title }] as const)
     )
   )
+  for (const [worktreeId, backing] of Object.entries(session.embeddedBackingByWorktree ?? {})) {
+    for (const tab of backing.terminalTabs ?? []) {
+      terminalTabs.set(tab.id, { worktreeId, title: tab.customTitle ?? tab.title })
+    }
+  }
   const items: string[] = []
   for (const [key, keyOwners] of owners) {
     if (keyOwners.length < 2) {

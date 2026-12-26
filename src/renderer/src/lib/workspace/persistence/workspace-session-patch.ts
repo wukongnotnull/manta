@@ -2,7 +2,6 @@ import type {
   WorkspaceSessionPatch,
   WorkspaceSessionState
 } from '../../../../../shared/workspace-session/workspace-session-state-types'
-import { pruneLocalTerminalScrollbackBuffers } from '../../../../../shared/workspace-session/workspace-session-terminal-buffers'
 import { normalizeBrowserHistoryEntries } from '../../../../../shared/workspace-session/workspace-session-browser-history'
 import { normalizeWorkspaceDocHistoryEntries } from '../../../../../shared/workspace-session/workspace-doc-history'
 import { buildActiveConnectionIdsAtShutdown } from './workspace-session-reconnect-targets'
@@ -17,7 +16,7 @@ import type { WorkspaceSessionSnapshot } from './workspace-session'
 import {
   buildPersistedBrowserPagesByWorkspace,
   buildPersistedBrowserTabsByWorktree,
-  withoutEmbeddedBrowserPages
+  withoutUnpersistedEmbeddedBrowserPages
 } from './workspace-session-browser-tabs'
 import { withoutStagedBrowserTabs } from './workspace-session-staged-browser-tabs'
 import { savedWorkspaceKey } from './workspace-session-view-routing'
@@ -29,8 +28,19 @@ import { buildLastVisitedAtByWorktreeId } from './workspace-session-focus-recenc
 import { assignSelectedEditorSessionFields } from './workspace-session-editor-filters'
 import { buildSleepingAgentSessionData } from './workspace-session-sleeping-agents'
 import { buildPersistedChatDockLayouts } from './workspace-session-chat-dock'
+import { buildEmbeddedBackingByWorktree } from './workspace-session-embedded-backing'
+import { pruneSnapshotTerminalScrollback } from './workspace-session-terminal-scrollback'
 
 type SessionRelevantField = keyof WorkspaceSessionSnapshot
+
+const SEAM_EMBEDDED_BACKING_FIELDS = [
+  'terminalLayoutsByTabId',
+  'localOnlyScrollbackByTabId',
+  'tabsByWorktree',
+  'repos',
+  'remoteBrowserPageHandlesByPageId',
+  'browserTabsByWorktree'
+] as const
 
 function hasAnyChangedField(
   changedFields: ReadonlySet<SessionRelevantField>,
@@ -39,26 +49,24 @@ function hasAnyChangedField(
   return fields.some((field) => changedFields.has(field))
 }
 
-function buildPrunedTerminalScrollback(
-  snapshot: WorkspaceSessionSnapshot
-): Pick<WorkspaceSessionState, 'terminalLayoutsByTabId' | 'localOnlyScrollbackByTabId'> {
-  const pruned = pruneLocalTerminalScrollbackBuffers(
-    {
-      activeRepoId: snapshot.activeRepoId,
-      activeWorktreeId: snapshot.activeWorktreeId,
-      activeTabId: snapshot.activeTabId,
-      tabsByWorktree: snapshot.tabsByWorktree,
-      terminalLayoutsByTabId: snapshot.terminalLayoutsByTabId,
-      localOnlyScrollbackByTabId: snapshot.localOnlyScrollbackByTabId
-    },
-    snapshot.repos
-  )
+function buildPrunedTerminalScrollback(snapshot: WorkspaceSessionSnapshot): Pick<
+  WorkspaceSessionState,
+  'terminalLayoutsByTabId' | 'localOnlyScrollbackByTabId'
+> & {
+  embeddedBackingSnapshot: WorkspaceSessionSnapshot
+} {
+  const pruned = pruneSnapshotTerminalScrollback(snapshot)
+  const embeddedBackingSnapshot = Object.assign({}, snapshot, pruned)
   const embeddedIds = embeddedTerminalTabIds(snapshot.tabsByWorktree)
   const terminalLayoutsByTabId = withoutRecordKeys(pruned.terminalLayoutsByTabId, embeddedIds)
   // Why `{}` and not undefined: a patch assigns the key, so an emptied map must be written as empty.
   const localOnlyScrollbackByTabId =
     withoutRecordKeys(pruned.localOnlyScrollbackByTabId, embeddedIds) ?? {}
-  return { terminalLayoutsByTabId, localOnlyScrollbackByTabId }
+  return {
+    terminalLayoutsByTabId,
+    localOnlyScrollbackByTabId,
+    embeddedBackingSnapshot
+  }
 }
 
 export function buildWorkspaceSessionPatch(
@@ -95,12 +103,17 @@ export function buildWorkspaceSessionPatch(
     'tabsByWorktree',
     'repos'
   ] as const)
-  if (scrollbackHomesChanged) {
-    const pruned = buildPrunedTerminalScrollback(snapshot)
+  // Staged-browser filtering depends on handles; clearing staged status changes persisted rows even when browser/tab objects are unchanged.
+  const stagedVisibilityChanged = changed.has('remoteBrowserPageHandlesByPageId')
+  const embeddedBackingChanged = hasAnyChangedField(changed, SEAM_EMBEDDED_BACKING_FIELDS)
+  const prunedTerminalScrollback = embeddedBackingChanged
+    ? buildPrunedTerminalScrollback(snapshot)
+    : null
+  if (scrollbackHomesChanged && prunedTerminalScrollback) {
     if (
       hasAnyChangedField(changed, ['terminalLayoutsByTabId', 'tabsByWorktree', 'repos'] as const)
     ) {
-      patch.terminalLayoutsByTabId = pruned.terminalLayoutsByTabId
+      patch.terminalLayoutsByTabId = prunedTerminalScrollback.terminalLayoutsByTabId
     }
     if (
       hasAnyChangedField(changed, [
@@ -109,8 +122,13 @@ export function buildWorkspaceSessionPatch(
         'repos'
       ] as const)
     ) {
-      patch.localOnlyScrollbackByTabId = pruned.localOnlyScrollbackByTabId
+      patch.localOnlyScrollbackByTabId = prunedTerminalScrollback.localOnlyScrollbackByTabId
     }
+  }
+  if (embeddedBackingChanged && prunedTerminalScrollback) {
+    patch.embeddedBackingByWorktree = buildEmbeddedBackingByWorktree(
+      prunedTerminalScrollback.embeddedBackingSnapshot
+    )
   }
   if (changed.has('activeTabIdByWorktree')) {
     patch.activeTabIdByWorktree = snapshot.activeTabIdByWorktree
@@ -172,8 +190,6 @@ export function buildWorkspaceSessionPatch(
       markdownFrontmatterVisible
     })
   }
-  // Staged-browser filtering depends on handles; clearing staged status changes persisted rows even when browser/tab objects are unchanged.
-  const stagedVisibilityChanged = changed.has('remoteBrowserPageHandlesByPageId')
   if (stagedVisibilityChanged || changed.has('browserTabsByWorktree')) {
     patch.browserTabsByWorktree = buildPersistedBrowserTabsByWorktree(
       snapshot.browserTabsByWorktree
@@ -185,7 +201,10 @@ export function buildWorkspaceSessionPatch(
     changed.has('browserAnnotationsByPageId')
   ) {
     patch.browserPagesByWorkspace = buildPersistedBrowserPagesByWorkspace(
-      withoutEmbeddedBrowserPages(snapshot.browserPagesByWorkspace, snapshot.browserTabsByWorktree),
+      withoutUnpersistedEmbeddedBrowserPages(
+        snapshot.browserPagesByWorkspace,
+        snapshot.browserTabsByWorktree
+      ),
       snapshot.remoteBrowserPageHandlesByPageId,
       snapshot.browserAnnotationsByPageId
     )

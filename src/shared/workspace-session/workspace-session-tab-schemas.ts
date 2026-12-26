@@ -50,7 +50,9 @@ export const terminalTabSchema = lazyZodSchema(() =>
     launchAgent: z
       .custom<TuiAgent>((v) => isTuiAgent(v))
       .optional()
-      .catch(undefined)
+      .catch(undefined),
+    embeddedIn: z.literal('native-chat-side-panel').optional(),
+    embeddedOwnerSessionKey: z.string().min(1).optional()
   })
 )
 

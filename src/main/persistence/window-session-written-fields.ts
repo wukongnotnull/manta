@@ -31,6 +31,7 @@ const KEYED_BY = {
   activeTabId: 'none',
   markdownFrontmatterVisible: 'none',
   tabsByWorktree: 'workspace',
+  embeddedBackingByWorktree: 'workspace',
   terminalLayoutsByTabId: 'row',
   localOnlyScrollbackByTabId: 'none',
   activeWorktreeIdsOnShutdown: 'none',

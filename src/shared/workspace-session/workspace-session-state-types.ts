@@ -50,6 +50,13 @@ export type PersistedOpenFile = {
 /** A saved page carries its unsent notes; the store keeps them in browserAnnotationsByPageId. */
 export type PersistedBrowserPage = BrowserPage & { annotations?: BrowserPageAnnotation[] }
 
+export type EmbeddedWorkspaceBacking = {
+  terminalTabs?: TerminalTab[]
+  terminalLayoutsByTabId?: Record<string, TerminalLayoutSnapshot>
+  localOnlyScrollbackByTabId?: Record<string, Record<string, string>>
+  browserTabs?: BrowserWorkspace[]
+}
+
 export type WorkspaceSessionState = {
   activeRepoId: string | null
   /** Scope-aware active owner for folder workspaces. Legacy worktree UI still reads activeWorktreeId. */
@@ -59,6 +66,8 @@ export type WorkspaceSessionState = {
   activeTabId: string | null
   /** Keys may be legacy raw worktree IDs or canonical WorkspaceKey values. */
   tabsByWorktree: Record<string, TerminalTab[]>
+  /** Hidden chat-dock backing, kept outside layout-owned tab fields so older builds ignore it whole. */
+  embeddedBackingByWorktree?: Record<string, EmbeddedWorkspaceBacking>
   terminalLayoutsByTabId: Record<string, TerminalLayoutSnapshot>
   /** Ordinary cold-park scrollback, tabId → leafId → buffer; never leaves this client.
    * Keep separate from peer-shared layout buffers: wholesale layout copies would upload frequent hidden-workspace captures. Inventory apply rewrites layouts, leaving this home intact. Read through resolveLeafScrollbackBuffers for precedence between homes. */

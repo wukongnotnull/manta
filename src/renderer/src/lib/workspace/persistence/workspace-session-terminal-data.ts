@@ -3,7 +3,6 @@ import { getRepoIdFromWorktreeId } from '../../../../../shared/worktree/id'
 import { getIndexedRepoMap } from '../../../store/repos/repository-catalog-index'
 import { getIndexedLastWorktreeRepoId, hasAnySshRepo } from './workspace-session-terminal-indexes'
 import { getRepoSshConnectionId } from '../../../../../shared/execution-host/execution-host'
-import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 import type { WorkspaceSessionSnapshot } from './workspace-session'
 
 export function buildTerminalSessionData(
@@ -22,10 +21,9 @@ export function buildTerminalSessionData(
   const deferredSshSessions = snapshot.deferredSshSessionIdsByTabId ?? {}
   const restoredSessionId = (tabId: string): string | undefined =>
     lastKnown[tabId] || pendingReconnect[tabId] || deferredSshSessions[tabId]
-  type ReconnectTab = { id: string; ptyId: string | null; embeddedIn?: 'native-chat-side-panel' }
+  type ReconnectTab = { id: string; ptyId: string | null }
   const hasReconnectableSession = (tab: ReconnectTab): boolean =>
-    !isEmbeddedTerminalTab(tab) &&
-    (hasLivePty(tab.id) || (!tab.ptyId && Boolean(restoredSessionId(tab.id))))
+    hasLivePty(tab.id) || (!tab.ptyId && Boolean(restoredSessionId(tab.id)))
 
   const activeWorktreeIdsOnShutdown = Object.entries(tabsByWorktree)
     .filter(([, tabs]) => tabs.some(hasReconnectableSession))

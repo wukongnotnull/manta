@@ -1,5 +1,8 @@
 import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
-import type { WorkspaceSessionState } from '../../../shared/workspace-session/workspace-session-state-types'
+import type {
+  EmbeddedWorkspaceBacking,
+  WorkspaceSessionState
+} from '../../../shared/workspace-session/workspace-session-state-types'
 import type { TabGroupLayoutNode } from '../../../shared/workspace-layout/tab-groups/tab-types'
 import { worktreeWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
 
@@ -34,6 +37,40 @@ function idsOf(list: unknown): Set<unknown> {
   return new Set(Array.isArray(list) ? list.map(rowId) : [])
 }
 
+function mergeBackingRows<T extends { id: string }>(
+  destination: readonly T[] | undefined,
+  source: readonly T[] | undefined
+): T[] | undefined {
+  if (!destination && !source) {
+    return undefined
+  }
+  const kept = [...(destination ?? [])]
+  const ids = new Set(kept.map((row) => row.id))
+  return [...kept, ...(source ?? []).filter((row) => !ids.has(row.id))]
+}
+
+function mergeEmbeddedBacking(
+  destination: EmbeddedWorkspaceBacking | undefined,
+  source: EmbeddedWorkspaceBacking | undefined
+): EmbeddedWorkspaceBacking {
+  const terminalLayoutsByTabId = {
+    ...source?.terminalLayoutsByTabId,
+    ...destination?.terminalLayoutsByTabId
+  }
+  const localOnlyScrollbackByTabId = {
+    ...source?.localOnlyScrollbackByTabId,
+    ...destination?.localOnlyScrollbackByTabId
+  }
+  const terminalTabs = mergeBackingRows(destination?.terminalTabs, source?.terminalTabs)
+  const browserTabs = mergeBackingRows(destination?.browserTabs, source?.browserTabs)
+  return {
+    ...(terminalTabs ? { terminalTabs } : {}),
+    ...(Object.keys(terminalLayoutsByTabId).length > 0 ? { terminalLayoutsByTabId } : {}),
+    ...(Object.keys(localOnlyScrollbackByTabId).length > 0 ? { localOnlyScrollbackByTabId } : {}),
+    ...(browserTabs ? { browserTabs } : {})
+  }
+}
+
 /**
  * Fold the destination's rows under `newWorktreeId` into the source's under `oldWorktreeId`, so a
  * following migrateWorktreeIdentity moves one merged set instead of refusing on the collision.
@@ -47,13 +84,22 @@ export function foldWorktreeSessionDestination(
 ): WorkspaceSessionState | null {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: only the worktree-keyed record fields listed above are read, each a Record<string, unknown> or undefined.
   const view = session as unknown as Readonly<Record<string, Keyed>>
+  const backingRecord = session.embeddedBackingByWorktree
+  const backingTouched = Boolean(backingRecord && newWorktreeId in backingRecord)
   const touched = [...LIST_FIELDS, ...VALUE_FIELDS].filter(
     (field) => view[field] && newWorktreeId in (view[field] ?? {})
   )
-  if (touched.length === 0) {
+  if (touched.length === 0 && !backingTouched) {
     return null
   }
   const next: Record<string, unknown> = { ...session }
+  if (backingRecord && backingTouched) {
+    const { [newWorktreeId]: destination, ...rest } = backingRecord
+    next.embeddedBackingByWorktree = {
+      ...rest,
+      [oldWorktreeId]: mergeEmbeddedBacking(destination, backingRecord[oldWorktreeId])
+    }
+  }
   const mergedLists: Record<string, unknown> = {}
   for (const field of LIST_FIELDS) {
     const record = view[field]

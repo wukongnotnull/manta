@@ -184,7 +184,32 @@ export function withoutPtyBindings(session: WorkspaceSessionState): WorkspaceSes
         const { ptyIdsByLeafId: _ptyIds, ...unbound } = layout
         return [tabId, unbound]
       })
-    )
+    ),
+    ...(session.embeddedBackingByWorktree
+      ? {
+          embeddedBackingByWorktree: Object.fromEntries(
+            Object.entries(session.embeddedBackingByWorktree).map(([owner, backing]) => [
+              owner,
+              {
+                ...backing,
+                ...(backing.terminalTabs
+                  ? { terminalTabs: backing.terminalTabs.map((tab) => ({ ...tab, ptyId: null })) }
+                  : {}),
+                ...(backing.terminalLayoutsByTabId
+                  ? {
+                      terminalLayoutsByTabId: Object.fromEntries(
+                        Object.entries(backing.terminalLayoutsByTabId).map(([tabId, layout]) => {
+                          const { ptyIdsByLeafId: _ptyIds, ...unbound } = layout
+                          return [tabId, unbound]
+                        })
+                      )
+                    }
+                  : {})
+              }
+            ])
+          )
+        }
+      : {})
   }
 }
 

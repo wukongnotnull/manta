@@ -9,12 +9,21 @@ export function isWorkspaceSessionRecord(value: unknown): value is WorkspaceSess
 }
 
 export function buildWorktreeIdByTabId(
-  state: Partial<Pick<WorkspaceSessionState, 'tabsByWorktree' | 'unifiedTabs'>>
+  state: Partial<
+    Pick<WorkspaceSessionState, 'tabsByWorktree' | 'unifiedTabs' | 'embeddedBackingByWorktree'>
+  >
 ): Map<string, string> {
   const byTab = new Map<string, string>()
   for (const [worktreeId, tabs] of Object.entries(state.tabsByWorktree ?? {})) {
     for (const tab of tabs) {
       byTab.set(tab.id, worktreeId)
+    }
+  }
+  for (const [worktreeId, backing] of Object.entries(state.embeddedBackingByWorktree ?? {})) {
+    for (const tab of backing.terminalTabs ?? []) {
+      if (!byTab.has(tab.id)) {
+        byTab.set(tab.id, worktreeId)
+      }
     }
   }
   // Why: unified-only tabs still need their host-owned layout and PTY records routed correctly.

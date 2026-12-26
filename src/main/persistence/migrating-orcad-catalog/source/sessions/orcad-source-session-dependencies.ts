@@ -48,6 +48,22 @@ function inspectSession(
       }
     }
   }
+  for (const [ownerKey, backing] of Object.entries(session.embeddedBackingByWorktree ?? {})) {
+    if (!matchesOwner(ownerKey)) {
+      continue
+    }
+    for (const tab of backing.terminalTabs ?? []) {
+      result.tabIds.add(tab.id)
+      if (tab.ptyId) {
+        result.ptyIds.add(tab.ptyId)
+      }
+    }
+    for (const layout of Object.values(backing.terminalLayoutsByTabId ?? {})) {
+      for (const ptyId of Object.values(layout.ptyIdsByLeafId ?? {})) {
+        result.ptyIds.add(ptyId)
+      }
+    }
+  }
   for (const [ownerKey, tabs] of Object.entries(session.unifiedTabs ?? {})) {
     if (!matchesOwner(ownerKey)) {
       continue

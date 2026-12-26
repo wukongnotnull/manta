@@ -1,6 +1,7 @@
 import { ownWorkspaceValues } from '@/lib/workspace/ownership/own-workspace-entries'
 import { ORCA_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
 import type { BrowserWorkspace } from '../../../../../../shared/browser/workspaces/browser-workspace-types'
+import { DRAFT_EMBEDDED_OWNER_SESSION_KEY } from '../../../../../../shared/native-chat/embedded-owner-session-key'
 import { appStoreActions } from '@/store/actions'
 import { useAppStore } from '@/store/index'
 
@@ -12,14 +13,68 @@ export function isNativeChatSidePanelBrowser(
   return workspace.embeddedIn === EMBEDDED_IN
 }
 
-export function ensureNativeChatSidePanelBrowser(worktreeId: string): BrowserWorkspace {
-  const existing = (useAppStore.getState().browserTabsByWorktree[worktreeId] ?? []).find(
-    isNativeChatSidePanelBrowser
+export type NativeChatEmbeddedBrowserOwner = {
+  ownerTabId: string | null
+  ownerSessionKey: string | null
+}
+
+const canRekey = (workspace: BrowserWorkspace): boolean =>
+  workspace.embeddedOwnerSessionKey === undefined ||
+  workspace.embeddedOwnerSessionKey === DRAFT_EMBEDDED_OWNER_SESSION_KEY
+
+export function selectNativeChatSidePanelBrowser(
+  workspaces: readonly BrowserWorkspace[] | undefined,
+  owner: NativeChatEmbeddedBrowserOwner
+): BrowserWorkspace | null {
+  const embedded = (workspaces ?? []).filter(isNativeChatSidePanelBrowser)
+  if (owner.ownerSessionKey) {
+    const exact = embedded.find((tab) => {
+      if (tab.embeddedOwnerSessionKey !== owner.ownerSessionKey) {
+        return false
+      }
+      return owner.ownerSessionKey === DRAFT_EMBEDDED_OWNER_SESSION_KEY && owner.ownerTabId
+        ? tab.embeddedOwnerTabId === owner.ownerTabId
+        : true
+    })
+    if (exact) {
+      return exact
+    }
+  }
+  if (owner.ownerTabId) {
+    return (
+      embedded.find((tab) => tab.embeddedOwnerTabId === owner.ownerTabId && canRekey(tab)) ?? null
+    )
+  }
+  return null
+}
+
+export function ensureNativeChatSidePanelBrowser(
+  worktreeId: string,
+  owner: NativeChatEmbeddedBrowserOwner
+): BrowserWorkspace {
+  const existing = selectNativeChatSidePanelBrowser(
+    useAppStore.getState().browserTabsByWorktree[worktreeId],
+    owner
   )
   if (existing) {
+    if (
+      owner.ownerSessionKey &&
+      (existing.embeddedOwnerSessionKey !== owner.ownerSessionKey ||
+        (owner.ownerTabId && existing.embeddedOwnerTabId !== owner.ownerTabId)) &&
+      (existing.embeddedOwnerSessionKey === owner.ownerSessionKey || canRekey(existing))
+    ) {
+      appStoreActions.claimEmbeddedBrowserTabOwner(
+        existing.id,
+        owner.ownerTabId,
+        owner.ownerSessionKey
+      )
+    }
     return existing
   }
-  return appStoreActions.createEmbeddedBrowserTab(worktreeId, ORCA_BROWSER_BLANK_URL)
+  return appStoreActions.createEmbeddedBrowserTab(worktreeId, ORCA_BROWSER_BLANK_URL, undefined, {
+    ownerTabId: owner.ownerTabId,
+    ownerSessionKey: owner.ownerSessionKey
+  })
 }
 
 export function closeNativeChatSidePanelBrowsers(): void {

@@ -1,6 +1,7 @@
 import { ownWorkspaceValues } from '@/lib/workspace/ownership/own-workspace-entries'
 import { redactBrowserMetadata } from '../../../../../shared/browser/browser-metadata-redaction'
 import { isEmbeddedBrowserWorkspace } from '../../../../../shared/browser/workspaces/browser-workspace-embedded'
+import { isPersistedEmbeddedOwnerSessionKey } from '../../../../../shared/native-chat/embedded-owner-session-key'
 import type {
   BrowserPage,
   BrowserWorkspace
@@ -9,22 +10,26 @@ import type { BrowserPageAnnotation } from '../../../../../shared/browser/elemen
 import type { WorkspaceSessionState } from '../../../../../shared/workspace-session/workspace-session-state-types'
 import type { RemoteBrowserPageHandle } from '../../../store/slices/browser/browser-slice-contract'
 
-export function withoutEmbeddedBrowserPages(
+export function withoutUnpersistedEmbeddedBrowserPages(
   browserPagesByWorkspace: Record<string, BrowserPage[]>,
   browserTabsByWorktree: Record<string, BrowserWorkspace[]>
 ): Record<string, BrowserPage[]> {
-  const embeddedWorkspaceIds = new Set(
+  const unpersistedWorkspaceIds = new Set(
     ownWorkspaceValues(browserTabsByWorktree)
       .flat()
-      .filter(isEmbeddedBrowserWorkspace)
+      .filter(
+        (tab) =>
+          isEmbeddedBrowserWorkspace(tab) &&
+          !isPersistedEmbeddedOwnerSessionKey(tab.embeddedOwnerSessionKey)
+      )
       .map((tab) => tab.id)
   )
-  if (embeddedWorkspaceIds.size === 0) {
+  if (unpersistedWorkspaceIds.size === 0) {
     return browserPagesByWorkspace
   }
   return Object.fromEntries(
     Object.entries(browserPagesByWorkspace).filter(
-      ([workspaceId]) => !embeddedWorkspaceIds.has(workspaceId)
+      ([workspaceId]) => !unpersistedWorkspaceIds.has(workspaceId)
     )
   )
 }
@@ -43,12 +48,18 @@ export function buildBrowserSessionData(
     // Why: guest webContents are recreated on restore, so persist only lightweight chrome state (loading reset to false).
     browserTabsByWorktree: buildPersistedBrowserTabsByWorktree(browserTabsByWorktree),
     browserPagesByWorkspace: buildPersistedBrowserPagesByWorkspace(
-      withoutEmbeddedBrowserPages(browserPagesByWorkspace, browserTabsByWorktree),
+      withoutUnpersistedEmbeddedBrowserPages(browserPagesByWorkspace, browserTabsByWorktree),
       remoteBrowserPageHandlesByPageId,
       browserAnnotationsByPageId
     ),
     activeBrowserTabIdByWorktree
   }
+}
+
+export function persistedBrowserWorkspaceForSession(tab: BrowserWorkspace): BrowserWorkspace {
+  const { embeddedOwnerTabId: _transientOwnerTabId, ...persisted } = redactBrowserMetadata(tab)
+  void _transientOwnerTabId
+  return { ...persisted, loading: false }
 }
 
 export function buildPersistedBrowserTabsByWorktree(
@@ -58,7 +69,7 @@ export function buildPersistedBrowserTabsByWorktree(
     Object.entries(browserTabsByWorktree).map(([worktreeId, tabs]) => [
       worktreeId,
       tabs.flatMap((tab) =>
-        isEmbeddedBrowserWorkspace(tab) ? [] : [{ ...redactBrowserMetadata(tab), loading: false }]
+        isEmbeddedBrowserWorkspace(tab) ? [] : [persistedBrowserWorkspaceForSession(tab)]
       )
     ])
   )

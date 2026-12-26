@@ -12,6 +12,7 @@ import type {
 } from './browser-slice-contract'
 import { createBrowserHostActions } from './hosts/browser-host-actions'
 import { createBrowserTabActions } from './tabs/browser-tab-actions'
+import { createEmbeddedBrowserTabActions } from './tabs/embedded-browser-tab-actions'
 import { createBrowserCloseActions } from './cleanup/browser-close-actions'
 import { createBrowserTabFocusActions } from './tabs/browser-tab-focus-actions'
 import { createBrowserPageCreateActions } from './pages/browser-page-create-actions'
@@ -73,6 +74,7 @@ export const createBrowserSlice: StateCreator<AppState, [], [], BrowserSlice> = 
   detectedBrowsersHost: null,
   ...createBrowserHostActions(set, get),
   ...createBrowserTabActions(set, get),
+  ...createEmbeddedBrowserTabActions(set, get),
   ...createBrowserCloseActions(set, get),
   ...createBrowserTabFocusActions(set, get),
   ...createBrowserPageCreateActions(set, get),

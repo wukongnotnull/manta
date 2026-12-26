@@ -11,7 +11,7 @@ import {
   localDesktopSession,
   WORKSPACE_LAYOUT_PROFILES
 } from './persistence/workspace-layout-profile.test-fixture'
-import { leaf } from './persistence/workspace-layout-session.test-fixture'
+import { emptySession, leaf } from './persistence/workspace-layout-session.test-fixture'
 
 /** What reaches disk: the profile documents are JSON, so an undefined field is a missing one. */
 const onDisk = (session: WorkspaceSessionState): unknown => JSON.parse(JSON.stringify(session))
@@ -131,6 +131,87 @@ describe('workspace layout Loader and Serializer', () => {
     })
     expect(saved.chatDockLayoutBySessionId).toEqual({ 'local:agent-session-1': dockLayout })
     expect(checkLayoutRoundTrip(LOCAL_EXECUTION_HOST_ID, stored).findings).toEqual([])
+  })
+
+  it('round-trips embedded backing as carried records without visible promotion', () => {
+    const worktreeId = 'repo-1::/Users/dev/orca'
+    const terminalId = 'embedded-terminal-1'
+    const browserId = 'embedded-browser-1'
+    const terminalLeaf = leaf(9)
+    const backing = {
+      terminalTabs: [
+        {
+          id: terminalId,
+          ptyId: null,
+          worktreeId,
+          title: 'Embedded terminal',
+          customTitle: null,
+          color: null,
+          sortOrder: 0,
+          createdAt: 1_700_000_000_000,
+          embeddedIn: 'native-chat-side-panel' as const,
+          embeddedOwnerSessionKey: 'local:session-1'
+        }
+      ],
+      terminalLayoutsByTabId: {
+        [terminalId]: {
+          root: { type: 'leaf' as const, leafId: terminalLeaf },
+          activeLeafId: terminalLeaf,
+          expandedLeafId: null,
+          ptyIdsByLeafId: { [terminalLeaf]: 'pty-embedded' },
+          buffersByLeafId: { [terminalLeaf]: 'embedded output' }
+        }
+      },
+      localOnlyScrollbackByTabId: {
+        [terminalId]: { [terminalLeaf]: 'local embedded output' }
+      },
+      browserTabs: [
+        {
+          id: browserId,
+          worktreeId,
+          activePageId: 'embedded-page-1',
+          pageIds: ['embedded-page-1'],
+          url: 'https://example.com',
+          title: 'Example',
+          loading: false,
+          faviconUrl: null,
+          canGoBack: false,
+          canGoForward: false,
+          loadError: null,
+          createdAt: 1_700_000_000_000,
+          embeddedIn: 'native-chat-side-panel' as const,
+          embeddedOwnerSessionKey: 'local:session-1'
+        }
+      ]
+    }
+    const stored = emptySession()
+    stored.embeddedBackingByWorktree = { [worktreeId]: backing }
+    stored.browserPagesByWorkspace = {
+      [browserId]: [
+        {
+          id: 'embedded-page-1',
+          workspaceId: browserId,
+          worktreeId,
+          url: 'https://example.com',
+          title: 'Example',
+          loading: false,
+          faviconUrl: null,
+          canGoBack: false,
+          canGoForward: false,
+          loadError: null,
+          createdAt: 1_700_000_000_000
+        }
+      ]
+    }
+
+    const { loaded, saved } = roundTrip(LOCAL_EXECUTION_HOST_ID, stored)
+
+    expect(loaded.changes).toEqual([])
+    expect(loaded.layout.workspaces[worktreeId]).toBeUndefined()
+    expect(saved.tabsByWorktree[worktreeId] ?? []).toEqual([])
+    expect(saved.browserTabsByWorktree?.[worktreeId] ?? []).toEqual([])
+    expect(saved.embeddedBackingByWorktree).toEqual({ [worktreeId]: backing })
+    expect(onDisk(saved)).toEqual(onDisk(stored))
   })
 
   it('keeps one record per tab and per-view state out of the model', () => {

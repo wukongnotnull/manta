@@ -82,6 +82,31 @@ function frame(tabsByWorktree: Record<string, TerminalTab[]>): LayoutFrameSlices
 }
 
 describe('buildLayoutFrameStorePatch', () => {
+  it('keeps embedded terminal backing rows and live bindings outside layout frames', () => {
+    const embedded = {
+      ...tab('embedded-terminal', 'a'),
+      embeddedIn: 'native-chat-side-panel' as const
+    }
+    const layout = {
+      root: { type: 'leaf' as const, leafId: 'embedded-leaf' },
+      activeLeafId: 'embedded-leaf',
+      expandedLeafId: null,
+      ptyIdsByLeafId: { 'embedded-leaf': 'pty-embedded' }
+    }
+    const state = {
+      ...storeState({ a: [tab('kept', 'a'), embedded] }),
+      terminalLayoutsByTabId: { 'embedded-terminal': layout },
+      ptyIdsByTabId: { 'embedded-terminal': ['pty-embedded'] }
+    }
+
+    const patch = buildLayoutFrameStorePatch(state, frame({ a: [tab('kept', 'a')] }), ['a'])
+    const after = { ...state, ...patch }
+
+    expect(after.tabsByWorktree.a?.map((row) => row.id)).toEqual(['kept', 'embedded-terminal'])
+    expect(after.terminalLayoutsByTabId['embedded-terminal']).toEqual(layout)
+    expect(after.ptyIdsByTabId['embedded-terminal']).toEqual(['pty-embedded'])
+  })
+
   it('keeps embedded browser backing records outside layout frames', () => {
     const embedded = {
       id: 'embedded-browser',

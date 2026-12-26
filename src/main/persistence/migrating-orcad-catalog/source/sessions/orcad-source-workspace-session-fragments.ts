@@ -178,6 +178,10 @@ export function collectSessionEntityKeys(session: WorkspaceSessionState): string
   Object.values(session.browserTabsByWorktree ?? {})
     .flat()
     .forEach((tab) => keys.push(`browser:${tab.id}`))
+  Object.values(session.embeddedBackingByWorktree ?? {}).forEach((backing) => {
+    ;(backing.terminalTabs ?? []).forEach((tab) => keys.push(`terminal:${tab.id}`))
+    ;(backing.browserTabs ?? []).forEach((tab) => keys.push(`browser:${tab.id}`))
+  })
   Object.values(session.clientHostedBrowserPagesByWorktree ?? {})
     .flat()
     .forEach((page) => keys.push(`client-browser-page:${page.browserPageId}`))

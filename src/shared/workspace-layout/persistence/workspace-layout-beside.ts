@@ -20,6 +20,7 @@ export const SESSION_FIELD_OWNERS = {
   activeWorktreeId: 'view',
   activeTabId: 'view',
   tabsByWorktree: 'layout',
+  embeddedBackingByWorktree: 'carried',
   terminalLayoutsByTabId: 'layout',
   localOnlyScrollbackByTabId: 'fact',
   activeWorktreeIdsOnShutdown: 'carried',

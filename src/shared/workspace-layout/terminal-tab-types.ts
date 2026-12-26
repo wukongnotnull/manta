@@ -85,8 +85,10 @@ export type TerminalTab = {
   recovery?: TerminalTabRecoveryLedger
   /** Client-local embedded backing surface; never part of the workspace's tab layout. */
   embeddedIn?: 'native-chat-side-panel'
-  /** Native chat tab whose closure retires this embedded backing terminal. */
+  /** Transient chat-tab lifecycle owner; the durable record key is embeddedOwnerSessionKey. */
   embeddedOwnerTabId?: string
+  /** Durable chat-session owner used to persist and reclaim this embedded backing terminal. */
+  embeddedOwnerSessionKey?: string
 }
 
 export type TerminalPaneSplitDirection = 'vertical' | 'horizontal'

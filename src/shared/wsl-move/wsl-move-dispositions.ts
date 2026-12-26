@@ -146,6 +146,7 @@ export const WORKSPACE_SESSION_DISPOSITIONS = {
     'Closes owed to a paired runtime host, not to a local or WSL project.'
   ),
   tabsByWorktree: moveDisposition(22),
+  embeddedBackingByWorktree: moveDisposition(22),
   openFilesByWorktree: moveDisposition(26),
   activeFileIdByWorktree: moveDisposition(27),
   activeBrowserTabIdByWorktree: moveDisposition(29),

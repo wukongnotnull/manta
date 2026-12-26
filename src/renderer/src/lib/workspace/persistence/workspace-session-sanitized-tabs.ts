@@ -11,6 +11,25 @@ const sanitizedByTabs = new WeakMap<
   SanitizedTabs
 >()
 
+export function sanitizeTerminalTabForSession(
+  tab: WorkspaceSessionSnapshot['tabsByWorktree'][string][number]
+): SanitizedTabs[number] {
+  const {
+    pendingActivationSpawn: _unused,
+    recovery: _recovery,
+    restoredFromSession: _restored,
+    embeddedOwnerTabId: _embeddedOwnerTabId,
+    ...rest
+  } = tab
+  void _unused
+  void _recovery
+  void _restored
+  void _embeddedOwnerTabId
+  return rest.agentLaunchPane
+    ? { ...rest, agentLaunchPane: pendingAgentLaunchPane(rest.agentLaunchPane) }
+    : rest
+}
+
 export function sanitizeTabs(
   tabs: WorkspaceSessionSnapshot['tabsByWorktree'][string]
 ): SanitizedTabs {
@@ -20,20 +39,7 @@ export function sanitizeTabs(
   }
   const sanitized = tabs
     .filter((tab) => !isEmbeddedTerminalTab(tab))
-    .map((tab) => {
-      const {
-        pendingActivationSpawn: _unused,
-        recovery: _recovery,
-        restoredFromSession: _restored,
-        ...rest
-      } = tab
-      void _unused
-      void _recovery
-      void _restored
-      return rest.agentLaunchPane
-        ? { ...rest, agentLaunchPane: pendingAgentLaunchPane(rest.agentLaunchPane) }
-        : rest
-    })
+    .map(sanitizeTerminalTabForSession)
   sanitizedByTabs.set(tabs, sanitized)
   return sanitized
 }

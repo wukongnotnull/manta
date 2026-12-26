@@ -56,6 +56,35 @@ export const ORCAD_MIGRATION_PATH_FIELDS: readonly {
   { at: 'dormantState.workspaceSession.tabsByWorktree{}[].startupCwd', kind: 'absolute' },
   { at: 'dormantState.workspaceSession.tabsByWorktree{}[].ptyId', kind: 'pty-session-id' },
   { at: 'dormantState.workspaceSession.activeWorktreeIdsOnShutdown[]', kind: 'worktree-id' },
+  { at: 'dormantState.workspaceSession.embeddedBackingByWorktree{key}', kind: 'owner-key' },
+  {
+    at: 'dormantState.workspaceSession.embeddedBackingByWorktree{}.terminalTabs[].worktreeId',
+    kind: 'worktree-id'
+  },
+  {
+    at: 'dormantState.workspaceSession.embeddedBackingByWorktree{}.terminalTabs[].startupCwd',
+    kind: 'absolute'
+  },
+  {
+    at: 'dormantState.workspaceSession.embeddedBackingByWorktree{}.terminalTabs[].ptyId',
+    kind: 'pty-session-id'
+  },
+  {
+    at: 'dormantState.workspaceSession.embeddedBackingByWorktree{}.browserTabs[].worktreeId',
+    kind: 'worktree-id'
+  },
+  {
+    at: 'dormantState.workspaceSession.embeddedBackingByWorktree{}.browserTabs[].url',
+    kind: 'url'
+  },
+  {
+    at: 'dormantState.workspaceSession.embeddedBackingByWorktree{}.browserTabs[].docLocation.worktreeId',
+    kind: 'worktree-id'
+  },
+  {
+    at: 'dormantState.workspaceSession.embeddedBackingByWorktree{}.browserTabs[].docLocation.filePath',
+    kind: 'absolute'
+  },
   { at: 'dormantState.workspaceSession.openFilesByWorktree{key}', kind: 'owner-key' },
   { at: 'dormantState.workspaceSession.openFilesByWorktree{}[].filePath', kind: 'absolute' },
   { at: 'dormantState.workspaceSession.openFilesByWorktree{}[].relativePath', kind: 'relative' },

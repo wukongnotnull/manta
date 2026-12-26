@@ -25,6 +25,7 @@ export const WORKSPACE_SESSION_FIELD_OWNERSHIP = {
   clientHostedBrowserCloseIntentsByEnvironment: 'global',
   pairedTerminalTabCloseIntentsByEnvironment: 'global',
   tabsByWorktree: 'worktreeKeyed',
+  embeddedBackingByWorktree: 'worktreeKeyed',
   openFilesByWorktree: 'worktreeKeyed',
   activeFileIdByWorktree: 'worktreeKeyed',
   activeBrowserTabIdByWorktree: 'worktreeKeyed',

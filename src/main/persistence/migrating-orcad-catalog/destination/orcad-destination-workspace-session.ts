@@ -7,8 +7,9 @@ import { SESSION_FOCUS_FIELDS } from '../../../../shared/workspace-session/works
 import { mergeWorkspaceSessions } from '../../../orca-profiles/project-transfer/profile-project-session-state'
 import { collectLayoutLeafIdsInOrder } from '../../../../shared/workspace-layout/terminal-topology/terminal-pane-tree'
 
-const MERGED_SESSION_RECORD_FIELDS = [
+export const MERGED_SESSION_RECORD_FIELDS = [
   'tabsByWorktree',
+  'embeddedBackingByWorktree',
   'terminalLayoutsByTabId',
   'openFilesByWorktree',
   'markdownFrontmatterVisible',
@@ -131,10 +132,10 @@ export function visitOrcadMigrationSessionEntities(
   session: WorkspaceSessionState,
   add: (key: string, owner: string) => void
 ): void {
-  for (const [owner, tabs] of Object.entries(session.tabsByWorktree ?? {})) {
-    tabs.forEach((tab) => add(`terminal:${tab.id}`, owner))
-  }
-  for (const [tabId, layout] of Object.entries(session.terminalLayoutsByTabId ?? {})) {
+  const visitTerminalLayout = (
+    tabId: string,
+    layout: WorkspaceSessionState['terminalLayoutsByTabId'][string]
+  ): void => {
     const topologyLeaves = collectLayoutLeafIdsInOrder(layout.root)
     topologyLeaves.forEach((leafId) => add(`terminal-leaf:${leafId}`, tabId))
     const topologyIds = new Set(topologyLeaves)
@@ -151,6 +152,23 @@ export function visitOrcadMigrationSessionEntities(
       if (!topologyIds.has(leafId)) {
         add(`terminal-leaf:${leafId}`, tabId)
       }
+    }
+  }
+  for (const [owner, tabs] of Object.entries(session.tabsByWorktree ?? {})) {
+    tabs.forEach((tab) => add(`terminal:${tab.id}`, owner))
+  }
+  for (const [tabId, layout] of Object.entries(session.terminalLayoutsByTabId ?? {})) {
+    visitTerminalLayout(tabId, layout)
+  }
+  for (const [owner, backing] of Object.entries(session.embeddedBackingByWorktree ?? {})) {
+    for (const tab of backing.terminalTabs ?? []) {
+      add(`terminal:${tab.id}`, owner)
+    }
+    for (const workspace of backing.browserTabs ?? []) {
+      add(`browser:${workspace.id}`, owner)
+    }
+    for (const [tabId, layout] of Object.entries(backing.terminalLayoutsByTabId ?? {})) {
+      visitTerminalLayout(tabId, layout)
     }
   }
   for (const [owner, workspaces] of Object.entries(session.browserTabsByWorktree ?? {})) {

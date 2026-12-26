@@ -288,6 +288,7 @@ function scopedWorktreeIds(
     ...(dormant?.worktreeMeta.map((row) => row.worktreeId) ?? []),
     ...(dormant?.worktreeLineage.map((row) => row.worktreeId) ?? []),
     ...Object.keys(dormant?.workspaceSession?.tabsByWorktree ?? {}),
+    ...Object.keys(dormant?.workspaceSession?.embeddedBackingByWorktree ?? {}),
     ...Object.keys(dormant?.workspaceSession?.openFilesByWorktree ?? {})
   ]
   for (const key of named) {

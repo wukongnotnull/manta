@@ -29,7 +29,7 @@ const savedPage: BrowserPage = {
 }
 
 describe('buildBrowserSessionData embedded browsers', () => {
-  it('omits embedded backing records and their pages from workspace saves', () => {
+  it('keeps embedded backing records out of visible browser fields while retaining their pages', () => {
     const normalPage: BrowserPage = {
       ...savedPage,
       id: 'normal-page',
@@ -53,7 +53,7 @@ describe('buildBrowserSessionData embedded browsers', () => {
       createdAt: 0,
       activePageId: id.replace('browser', 'page'),
       pageIds: [id.replace('browser', 'page')],
-      ...(embeddedIn ? { embeddedIn } : {})
+      ...(embeddedIn ? { embeddedIn, embeddedOwnerSessionKey: 'local:session-1' } : {})
     })
 
     const serialized = buildBrowserSessionData(
@@ -71,7 +71,7 @@ describe('buildBrowserSessionData embedded browsers', () => {
 
     expect(serialized.browserTabsByWorktree?.wt?.map((tab) => tab.id)).toEqual(['normal-browser'])
     expect(serialized.browserPagesByWorkspace?.['normal-browser']).toHaveLength(1)
-    expect(serialized.browserPagesByWorkspace?.['embedded-browser']).toBeUndefined()
+    expect(serialized.browserPagesByWorkspace?.['embedded-browser']).toHaveLength(1)
   })
 })
 

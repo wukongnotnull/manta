@@ -138,8 +138,12 @@ export type BrowserWorkspace = {
   createdAt: number
   /** Mirrored from the active page, like the fields above it. */
   docLocation?: BrowserPageDocLocation | null
-  /** Backing for a browser embedded in another pane; workspace layout neither draws nor persists it. */
+  /** Backing for a browser embedded in another pane; workspace layout never draws it as a workspace tab. */
   embeddedIn?: BrowserWorkspaceEmbeddedIn
+  /** Transient chat tab owner used only for draft promotion and close lifecycle. */
+  embeddedOwnerTabId?: string
+  /** Durable chat-session owner used to persist and reclaim this embedded backing browser. */
+  embeddedOwnerSessionKey?: string
 }
 
 export type BrowserSessionProfileScope = 'default' | 'isolated' | 'imported'

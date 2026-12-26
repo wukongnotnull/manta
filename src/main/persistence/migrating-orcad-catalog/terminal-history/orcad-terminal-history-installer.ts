@@ -185,6 +185,16 @@ function findPaneWorktreeId(manifest: OrcadMigrationManifest, paneKey: string): 
   const owner = Object.entries(session.tabsByWorktree ?? {}).find(([, tabs]) =>
     tabs.some((tab) => tab.id === pane.tabId)
   )?.[0]
-  const layout = session.terminalLayoutsByTabId?.[pane.tabId]
-  return owner && layout ? owner : null
+  if (owner && session.terminalLayoutsByTabId?.[pane.tabId]) {
+    return owner
+  }
+  for (const [backingOwner, backing] of Object.entries(session.embeddedBackingByWorktree ?? {})) {
+    if (
+      (backing.terminalTabs ?? []).some((tab) => tab.id === pane.tabId) &&
+      backing.terminalLayoutsByTabId?.[pane.tabId]
+    ) {
+      return backingOwner
+    }
+  }
+  return null
 }
