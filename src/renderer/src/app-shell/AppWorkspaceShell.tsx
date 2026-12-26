@@ -1,25 +1,18 @@
-import { memo, Suspense, useCallback, useRef, useState } from 'react'
+import { memo, Suspense, useCallback, useRef } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { usePluginViewCaptureStore } from '@/store/plugins/capture/plugin-view-capture'
 import { pendingCreationOpensNativeChat } from '@/lib/workspace/creation/pending-worktree-creation'
-import { showsFloatingRightSidebarToggle } from '@/components/right-sidebar/visibility/right-sidebar-visibility'
-import { RightSidebar } from '@/components/right-sidebar/right-sidebar-preload'
 import { withTerminalWebglPrime } from '@/lib/pane-manager/terminal-rendering/terminal-webgl-chunk-prime'
 import Sidebar from '../components/sidebar/index'
 import { RecoverableRenderErrorBoundary } from '../components/error-boundaries/RecoverableRenderErrorBoundary'
 import { FloatingTerminalToggleButton } from '../components/floating-terminal/trigger/FloatingTerminalToggleButton'
 import { TerminalWorkbenchContainer } from '../components/terminal/workbench/TerminalWorkbenchContainer'
 import type { VirtualizedScrollAnchor } from '../lib/list-interaction/virtualized-scrolling/useVirtualizedScrollAnchor'
-import {
-  BotDialogMounts,
-  RightSidebarLazyHost,
-  SharedBotPendingPageHost
-} from './AppWorkspaceShellLazyHosts'
+import { BotDialogMounts, SharedBotPendingPageHost } from './AppWorkspaceShellLazyHosts'
 import { TitlebarLeftControls } from './chrome/TitlebarLeftControls'
 import { AppShellLeftColumn } from './chrome/AppShellLeftColumn'
-import { RightSidebarToggle } from './chrome/RightSidebarToggle'
 import { WindowDragStrip } from './chrome/WindowDragStrip'
 import type { AppChromeLayout } from './chrome/use-app-chrome-layout'
 import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
@@ -158,16 +151,6 @@ export function AppWorkspaceShell(props: {
   // Without an open sidebar, inset the card's left edge so its rounded corners stay framed.
   const insetCardLeft =
     !(layout.showSidebar && layout.sidebarOpen) && layout.activeView !== 'settings'
-  // Keep the workspace panel flush against the open right sidebar's 1px seam instead of separating them.
-  const connectedToRightSidebar = layout.showRightSidebarControls && layout.rightSidebarOpen
-  // Defer fetching RightSidebar until opened, then retain it when closed so plugin panels survive toggles.
-  const [hasOpenedRightSidebar, setHasOpenedRightSidebar] = useState(layout.rightSidebarOpen)
-  if (layout.rightSidebarOpen && !hasOpenedRightSidebar) {
-    setHasOpenedRightSidebar(true)
-  }
-  const shouldMountRightSidebar =
-    layout.showRightSidebarControls && (layout.rightSidebarOpen || hasOpenedRightSidebar)
-
   return (
     // Avoid active-worktree reset keys that remount whole surfaces during wake.
     <RecoverableRenderErrorBoundary
@@ -202,28 +185,11 @@ export function AppWorkspaceShell(props: {
               className="flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden"
               data-workspace-shell-content=""
               data-shell-card-inset-left={insetCardLeft ? '' : undefined}
-              data-shell-card-right-connected={connectedToRightSidebar ? '' : undefined}
               data-shell-card-settings={layout.activeView === 'settings' ? '' : undefined}
               data-shell-card-page={layout.terminalWorkbenchVisible ? undefined : ''}
             >
               {/* Why: overflow-clip (not hidden) so focus or scrollIntoView can't scroll the frame and expose a strip below the page. */}
               <div className="relative flex flex-1 min-w-0 min-h-0 overflow-clip">
-                {/* Match the open sidebar header’s alignment to prevent toggle jitter. */}
-                {layout.showRightSidebarControls && showsFloatingRightSidebarToggle(layout) && (
-                  <div
-                    data-window-controls-inset=""
-                    className="absolute top-0 z-10 flex h-(--app-header-height) items-center"
-                    style={
-                      {
-                        // Why: --window-controls-width keeps the toggle clear of the fixed window-controls overlay (138px on custom chrome, 0px otherwise); no internal spacer — one would cover the pane-actions Ellipsis button with an unclickable div.
-                        right: 'var(--window-controls-width)',
-                        WebkitAppRegion: 'no-drag'
-                      } as React.CSSProperties
-                    }
-                  >
-                    <RightSidebarToggle />
-                  </div>
-                )}
                 <div
                   ref={pageColumnRef}
                   data-app-page-column=""
@@ -272,27 +238,6 @@ export function AppWorkspaceShell(props: {
             </div>
           </div>
         </div>
-        {/* Retain the shell for stable layout while heavy panels disconnect; tasks can unmount it. */}
-        {shouldMountRightSidebar ? (
-          <RightSidebarLazyHost layout={layout}>
-            <RecoverableRenderErrorBoundary
-              boundaryId="right-sidebar"
-              surface="right-sidebar"
-              resetKey={
-                layout.rightSidebarTab === 'explorer'
-                  ? `${layout.rightSidebarTab}:${layout.rightSidebarExplorerView}`
-                  : layout.rightSidebarTab
-              }
-              title={t('auto.App.ed6b168d00', 'The right sidebar hit an error.')}
-              description={t(
-                'auto.App.8d1e160ed1',
-                'Retry the sidebar or switch tabs to reload this surface.'
-              )}
-            >
-              <RightSidebar />
-            </RecoverableRenderErrorBoundary>
-          </RightSidebarLazyHost>
-        ) : null}
         {/* Why: outside the content column so the parked launcher stays above the right sidebar too; hide while Settings is shown (unless open) so it never covers Settings switches. */}
         {floatingWorkspace.showToggleButton &&
         !capturingPluginShot &&
