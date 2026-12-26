@@ -7,6 +7,8 @@ import { useTranslate } from '@/i18n/use-translate'
 import { basename, dirname } from '@/lib/path'
 import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
 import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
+import { useIsNarrowerThan } from '@/components/rail-page/use-is-narrower-than'
+import { cn } from '@/lib/class-names'
 import { relativePathInsideRoot } from '../../../../../../shared/file-access/cross-platform-path'
 import { NativeChatSidePanelFileTree } from './NativeChatSidePanelFileTree'
 import { NativeChatSidePanelFilePreview } from './NativeChatSidePanelFilePreview'
@@ -61,6 +63,9 @@ function ToolbarButton({
   )
 }
 
+// Below this width the panel shows the open file or the tree, not both squeezed side by side.
+const NARROW_PANEL_PX = 448
+
 /** The session's workspace files: the open file on the left, the tree on the right. */
 export function NativeChatSidePanelFiles({
   worktreeId,
@@ -80,6 +85,10 @@ export function NativeChatSidePanelFiles({
   const root = workspaceFileRoot(worktree)
   const [view, setView] = useState<SidePanelFileView>('preview')
   const [showTree, setShowTree] = useState(true)
+  const paneRef = useRef<HTMLDivElement | null>(null)
+  const narrow = useIsNarrowerThan(paneRef, NARROW_PANEL_PX)
+  const [treeOverPath, setTreeOverPath] = useState<string | null>(null)
+  const treeVisible = !previewPath || (narrow ? treeOverPath === previewPath : showTree)
   const [load, setLoad] = useState<FileLoad | null>(null)
   const [copied, setCopied] = useState(false)
   const copiedTimer = useRef<number | null>(null)
@@ -270,40 +279,46 @@ export function NativeChatSidePanelFiles({
             </ToolbarButton>
             <ToolbarButton
               label={treeLabel}
-              pressed={showTree}
-              onClick={() => setShowTree((current) => !current)}
+              pressed={treeVisible}
+              onClick={() =>
+                narrow
+                  ? setTreeOverPath((current) => (current === previewPath ? null : previewPath))
+                  : setShowTree((current) => !current)
+              }
             >
               <ListTree className="size-3.5" />
             </ToolbarButton>
           </div>
         </div>
       ) : null}
-      <div className="@container flex min-h-0 flex-1">
+      <div ref={paneRef} className="flex min-h-0 flex-1">
         {previewPath ? (
-          isEditableMarkdown && markdownFileId ? (
-            <NativeChatSidePanelMarkdownEditor
-              fileId={markdownFileId}
-              viewStateId={markdownFileId}
-              filePath={previewPath}
-              worktreeId={worktreeId}
-              content={markdownDoc.content}
-              isDirty={markdownDoc.isDirty}
-              viewMode={view === 'preview' ? 'rich' : 'source'}
-              onContentChange={markdownDoc.handleContentChange}
-              onDirtyStateHint={markdownDoc.handleDirtyStateHint}
-              onSave={(next) => void markdownDoc.saveNow(next)}
-            />
-          ) : loadedFile ? (
-            <NativeChatSidePanelFilePreview path={previewPath} file={loadedFile} view={view} />
-          ) : load?.status === 'error' && load.path === previewPath ? (
-            <p className="m-0 flex-1 p-4 text-xs text-chat-hint">{load.message}</p>
-          ) : (
-            <div className="flex-1 p-4">
-              <LoaderCircle className="size-4 animate-spin text-chat-hint" />
-            </div>
-          )
-        ) : (
-          <div className="hidden min-w-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center @md:flex">
+          <div className={cn('min-h-0 min-w-0 flex-1', narrow && treeVisible ? 'hidden' : 'flex')}>
+            {isEditableMarkdown && markdownFileId ? (
+              <NativeChatSidePanelMarkdownEditor
+                fileId={markdownFileId}
+                viewStateId={markdownFileId}
+                filePath={previewPath}
+                worktreeId={worktreeId}
+                content={markdownDoc.content}
+                isDirty={markdownDoc.isDirty}
+                viewMode={view === 'preview' ? 'rich' : 'source'}
+                onContentChange={markdownDoc.handleContentChange}
+                onDirtyStateHint={markdownDoc.handleDirtyStateHint}
+                onSave={(next) => void markdownDoc.saveNow(next)}
+              />
+            ) : loadedFile ? (
+              <NativeChatSidePanelFilePreview path={previewPath} file={loadedFile} view={view} />
+            ) : load?.status === 'error' && load.path === previewPath ? (
+              <p className="m-0 flex-1 p-4 text-xs text-chat-hint">{load.message}</p>
+            ) : (
+              <div className="flex-1 p-4">
+                <LoaderCircle className="size-4 animate-spin text-chat-hint" />
+              </div>
+            )}
+          </div>
+        ) : narrow ? null : (
+          <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
             <FolderOpen className="mb-1.5 size-5 text-chat-hint" />
             <div className="text-sm font-medium text-chat-foreground-strong">
               {t('components.native-chat.sidePanel.filesEmptyTitle', 'Open files appear here')}
@@ -313,13 +328,16 @@ export function NativeChatSidePanelFiles({
             </p>
           </div>
         )}
-        {showTree || !previewPath ? (
+        {treeVisible ? (
           <NativeChatSidePanelFileTree
             worktreeId={worktreeId}
             root={root}
             selectedPath={previewPath}
-            onOpenFile={onOpenFile}
-            fill={!previewPath}
+            onOpenFile={(path) => {
+              setTreeOverPath(null)
+              onOpenFile(path)
+            }}
+            fill={narrow}
           />
         ) : null}
       </div>

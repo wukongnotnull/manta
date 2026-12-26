@@ -136,7 +136,7 @@ export function DockZone({
       ref={zoneRef}
       aria-label={dockZoneLabel(t, zone)}
       data-chat-dock-zone={zone}
-      className={`relative flex min-h-0 min-w-0 flex-col bg-chat-canvas ${
+      className={`relative flex min-h-0 min-w-0 flex-col overflow-clip bg-chat-canvas [overflow-clip-margin:4px] ${
         zone === 'side' || zone === 'right'
           ? 'border-l border-chat-composer-border'
           : zone === 'left'

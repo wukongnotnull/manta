@@ -2,7 +2,8 @@ import type { DockZoneId } from './chat-dock-layout-state'
 
 // The chat keeps this much of its row and of its surface, so zones give way before the composer does.
 const CHAT_RESERVED_WIDTH_PX = 360
-const CHAT_RESERVED_HEIGHT_PX = 220
+// Tall enough for the chat header and a composer whose context row has wrapped onto two lines.
+const CHAT_RESERVED_HEIGHT_PX = 360
 const CHAT_RESERVED_SHARE = 0.5
 const COLUMN_ZONE_FLOOR_PX = 200
 const BAND_ZONE_FLOOR_PX = 120

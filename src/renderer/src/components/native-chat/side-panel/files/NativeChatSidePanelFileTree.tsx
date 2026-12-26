@@ -20,7 +20,7 @@ export function NativeChatSidePanelFileTree({
   root: string
   selectedPath: string | null
   onOpenFile: (path: string) => void
-  /** With no preview beside it, the tree takes a narrow panel's whole width. */
+  /** In a narrow panel the tree is shown alone and takes the whole width. */
   fill?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
@@ -80,9 +80,7 @@ export function NativeChatSidePanelFileTree({
     <div
       className={cn(
         'flex flex-col gap-1.5 border-chat-composer-border p-2',
-        fill
-          ? 'min-w-0 flex-1 @md:w-[220px] @md:flex-none @md:border-l'
-          : 'w-[220px] shrink-0 border-l'
+        fill ? 'min-w-0 flex-1' : 'w-[220px] shrink-0 border-l'
       )}
     >
       <input
