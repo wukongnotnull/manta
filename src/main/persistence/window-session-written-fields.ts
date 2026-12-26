@@ -43,6 +43,7 @@ const KEYED_BY = {
   clientHostedBrowserCloseIntentsByEnvironment: 'none',
   pairedTerminalTabCloseIntentsByEnvironment: 'none',
   activeTabTypeByWorktree: 'workspace-claim',
+  chatDockLayoutBySessionId: 'none',
   browserUrlHistory: 'none',
   workspaceDocHistory: 'none',
   activeTabIdByWorktree: 'workspace-claim',

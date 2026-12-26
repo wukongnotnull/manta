@@ -150,6 +150,10 @@ export const WORKSPACE_SESSION_DISPOSITIONS = {
   activeFileIdByWorktree: moveDisposition(27),
   activeBrowserTabIdByWorktree: moveDisposition(29),
   activeTabTypeByWorktree: moveDisposition(27),
+  chatDockLayoutBySessionId: notApplicableDisposition(
+    32,
+    'Desktop-local view state; a missing key only falls back to the default dock.'
+  ),
   activeTabIdByWorktree: moveDisposition(27),
   browserTabsByWorktree: moveDisposition(29),
   clientHostedBrowserPagesByWorktree: moveDisposition(29),

@@ -1,33 +1,14 @@
-import type { NativeChatSidePanelKind } from '../side-panel/native-chat-side-panel-state'
+import {
+  DOCK_ZONE_IDS,
+  type ChatDockLayout,
+  type ChatDockTab,
+  type DockZoneId,
+  type DockZoneState,
+  type NativeChatSidePanelKind
+} from '../../../../../shared/native-chat/chat-dock-layout'
 
-export const DOCK_ZONE_IDS = ['left', 'right', 'top', 'bottom', 'side'] as const
-export type DockZoneId = (typeof DOCK_ZONE_IDS)[number]
-
-export type ChatDockTab = {
-  /** Backing record id for terminal/browser; the kind itself for derived kinds. */
-  id: string
-  kind: NativeChatSidePanelKind
-}
-
-export type DockZoneState = {
-  tabs: readonly ChatDockTab[]
-  activeTabId: string | null
-}
-
-export type ChatDockLayout = {
-  /** Empty zones are absent: an emptied zone collapses instead of rendering. */
-  zones: Partial<Record<DockZoneId, DockZoneState>>
-  /** Container ratios the user dragged; absent entries fall back to default shares. */
-  sizes: Partial<Record<DockZoneId, number>>
-  expandedZone: DockZoneId | null
-  /** Master visibility for every zone; hidden zones keep their state. */
-  visible: boolean
-  /**
-   * Set when the user summons an empty dock; passive emptying clears it, so the launcher
-   * answers only the explicit summon and never reappears on its own.
-   */
-  launcherSummoned: boolean
-}
+export { DOCK_ZONE_IDS }
+export type { ChatDockLayout, ChatDockTab, DockZoneId, DockZoneState, NativeChatSidePanelKind }
 
 export const EMPTY_CHAT_DOCK_LAYOUT: ChatDockLayout = {
   zones: {},

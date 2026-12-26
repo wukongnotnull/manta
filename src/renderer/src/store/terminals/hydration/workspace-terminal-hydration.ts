@@ -41,6 +41,7 @@ import { restoreActiveTabIdByWorktree } from './workspace-terminal-active-tabs'
 import { resolveHydratedActiveWorkspace } from './workspace-terminal-host-validity'
 import { retainPairedTerminalTabCloseIntentsForCatalog } from '../../../runtime/web-session-tabs-sync/closing/paired-terminal-tab-close-intents'
 import { knownRuntimeHostIds } from '../../../runtime/hosts/known-runtime-host-ids'
+import { runtimeChatDockLayouts } from '../../../lib/workspace/persistence/workspace-session-chat-dock'
 
 export function createWorkspaceTerminalHydrationActions(
   set: TerminalStoreSet,
@@ -189,6 +190,7 @@ export function createWorkspaceTerminalHydrationActions(
           activeWorkspaceExecutionHostId,
           activeTabId,
           activeTabIdByWorktree,
+          chatDockLayoutBySessionId: runtimeChatDockLayouts(session.chatDockLayoutBySessionId),
           restoredRuntimeHostIdByWorkspaceSessionKey:
             options?.runtimeHostIdByWorkspaceSessionKey ?? {},
           // Mid-session SSH pulls omit the shadow; clearing it would lose co-claimant rows needed by the next write.

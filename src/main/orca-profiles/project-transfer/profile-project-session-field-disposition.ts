@@ -140,6 +140,12 @@ export const WORKSPACE_SESSION_FIELD_DISPOSITION = {
     onTransfer: 'copiedByOwnerKey',
     onWorkspaceRemoval: 'ownerKey'
   },
+  // Session keys name no workspace; deleting the owning session clears the entry.
+  chatDockLayoutBySessionId: {
+    onRepoRemoval: 'notRepoScoped',
+    onTransfer: 'notTransferred',
+    onWorkspaceRemoval: 'kept'
+  },
   browserUrlHistory: {
     onRepoRemoval: 'notRepoScoped',
     onTransfer: 'notTransferred',

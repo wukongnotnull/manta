@@ -20,6 +20,7 @@ import type { PairedTerminalTabCloseIntent } from '../workspace-layout/terminal-
 import type { PersistedClientHostedBrowserPage } from './client-hosted-browser-page-record'
 import type { ClosedTerminalTabTombstonesByTabId } from '../workspace-layout/terminal-surfaces/closed-terminal-tab-tombstones'
 import type { ClosedTerminalPanesByPaneKey } from '../workspace-layout/terminal-surfaces/closed-terminal-panes'
+import type { PersistedChatDockLayout } from '../native-chat/chat-dock-layout'
 
 /** Persist edit-mode files only; reconstruct transient diffs/conflicts from git state. */
 export type PersistedOpenFile = {
@@ -84,6 +85,8 @@ export type WorkspaceSessionState = {
   pairedTerminalTabCloseIntentsByEnvironment?: Record<string, PairedTerminalTabCloseIntent[]>
   /** Per-worktree active tab type (terminal vs editor vs browser) at shutdown. */
   activeTabTypeByWorktree?: Record<string, WorkspaceVisibleTabType>
+  /** Per-conversation dock layout; keys are host-qualified structured-session keys. */
+  chatDockLayoutBySessionId?: Record<string, PersistedChatDockLayout>
   /** Global browser URL history for address bar autocomplete. */
   browserUrlHistory?: BrowserHistoryEntry[]
   /** Previewed workspace documents for the same dropdown — document identities, never URLs. */

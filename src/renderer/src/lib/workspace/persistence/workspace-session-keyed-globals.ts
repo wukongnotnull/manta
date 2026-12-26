@@ -5,6 +5,7 @@ import { hasTeammateViewGlobalPatchEntries } from '../../../../../shared/workspa
 import type { WorkspaceSessionPatch } from '../../../../../shared/workspace-session/workspace-session-state-types'
 import type { SessionRelevantField, WorkspaceSessionSnapshot } from './workspace-session'
 import { savedWorkspaceKey } from './workspace-session-view-routing'
+import { buildPersistedChatDockLayouts } from './workspace-session-chat-dock'
 import {
   ACTIVE_BROWSER_TAB_KEYED_FIELD,
   ACTIVE_EXECUTION_HOST_KEYED_FIELD,
@@ -15,6 +16,7 @@ import {
   ACTIVE_WORKTREE_KEYED_FIELD,
   BROWSER_CLOSE_INTENTS_KEYED_FIELD,
   BROWSER_HISTORY_KEYED_FIELD,
+  CHAT_DOCK_LAYOUT_KEYED_FIELD,
   DEFAULT_TABS_APPLIED_KEYED_FIELD,
   LAST_VISITED_KEYED_FIELD,
   TERMINAL_CLOSE_INTENTS_KEYED_FIELD,
@@ -115,6 +117,12 @@ export function assignKeyedGlobalField(
     Reflect.set(target, field, normalizeBrowserHistoryEntries(snapshot.browserUrlHistory))
   } else if (field === WORKSPACE_DOC_HISTORY_KEYED_FIELD) {
     Reflect.set(target, field, normalizeWorkspaceDocHistoryEntries(snapshot.workspaceDocHistory))
+  } else if (field === CHAT_DOCK_LAYOUT_KEYED_FIELD) {
+    Reflect.set(
+      target,
+      field,
+      buildPersistedChatDockLayouts(snapshot.chatDockLayoutBySessionId) ?? {}
+    )
   } else if (field === BROWSER_CLOSE_INTENTS_KEYED_FIELD) {
     Reflect.set(target, field, snapshot.clientHostedBrowserCloseIntentsByEnvironment)
   } else if (field === TERMINAL_CLOSE_INTENTS_KEYED_FIELD) {

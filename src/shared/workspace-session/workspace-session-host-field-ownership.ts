@@ -19,6 +19,7 @@ export const WORKSPACE_SESSION_FIELD_OWNERSHIP = {
   activeTabId: 'global',
   browserUrlHistory: 'global',
   workspaceDocHistory: 'global',
+  chatDockLayoutBySessionId: 'global',
   // Client shutdown/reconnect obligations are global, independent of workspace ownership.
   activeConnectionIdsAtShutdown: 'global',
   clientHostedBrowserCloseIntentsByEnvironment: 'global',
@@ -83,7 +84,8 @@ export const GLOBAL_WORKSPACE_SESSION_FIELDS = (
  * Keep focus/workspace references used to establish ownership and fields with main-side partition readers (activeTabId, activeConnectionIdsAtShutdown, activeRepoId). The partition tests verify both exclusions. */
 export const HOST_PARTITION_REDUNDANT_GLOBAL_FIELDS = [
   'browserUrlHistory',
-  'workspaceDocHistory'
+  'workspaceDocHistory',
+  'chatDockLayoutBySessionId'
 ] as const satisfies readonly (keyof WorkspaceSessionState)[]
 
 /** Sweep non-local slices on serialization because default spreading reintroduces these fields on load. Return the input if nothing drops. */

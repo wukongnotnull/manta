@@ -1,17 +1,11 @@
 import { useSyncExternalStore, type SetStateAction } from 'react'
+import {
+  NATIVE_CHAT_SIDE_PANEL_KINDS,
+  type NativeChatSidePanelKind
+} from '../../../../../shared/native-chat/chat-dock-layout'
 
-export const NATIVE_CHAT_SIDE_PANEL_KINDS = [
-  'changes',
-  'browser',
-  'emulator',
-  'files',
-  'markdown',
-  'terminal',
-  'side-chat',
-  'background-tasks'
-] as const
-
-export type NativeChatSidePanelKind = (typeof NATIVE_CHAT_SIDE_PANEL_KINDS)[number]
+export { NATIVE_CHAT_SIDE_PANEL_KINDS }
+export type { NativeChatSidePanelKind }
 
 /** The tools that work today, in launcher order; the rest stay out of menus until they land. */
 export const NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS: readonly NativeChatSidePanelKind[] =

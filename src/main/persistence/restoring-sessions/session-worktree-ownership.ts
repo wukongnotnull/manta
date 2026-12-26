@@ -44,6 +44,7 @@ export const WORKSPACE_SESSION_WORKTREE_REFERENCE_KIND = {
   clientHostedBrowserCloseIntentsByEnvironment: 'row-arrays',
   pairedTerminalTabCloseIntentsByEnvironment: 'row-arrays',
   activeTabTypeByWorktree: 'owner-keyed',
+  chatDockLayoutBySessionId: 'none',
   browserUrlHistory: 'none',
   workspaceDocHistory: 'none',
   activeTabIdByWorktree: 'owner-keyed',

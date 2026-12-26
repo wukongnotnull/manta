@@ -23,7 +23,7 @@ chatDockLayoutBySessionId: Record<sessionKey, ChatDockLayout>
 
 **统一规则（经两轮 grilling 确认）：dock 相关的一切状态——zone 布局、active tab、尺寸、expanded、五区总显隐——都按会话键控、都跨重启持久化，无例外。**
 
-- `sessionKey`：聊天会话的稳定身份。结构化会话 tab 的 `Tab.entityId` 即 backing 会话 id，在 tab 关闭/重开后保持稳定；zone 布局按它键控，而非按 tab id（tab id 在重开时会变）。
+- `sessionKey`：聊天会话的稳定身份，形如 `<ownerHostId>:<entityId>`；`entityId` 在 tab 关闭/重开后保持稳定，host 前缀避免同名远程会话冲突。zone 布局按它键控，而非按 tab id（tab id 在重开时会变）。
 - 存储位置：renderer store 新 slice，跟随既有 renderer-store → workspace session 持久化管线写入磁盘（见 2.4）。
 - 多窗口：布局**跨窗口跟随会话**——布局数据归会话而非窗口，哪个窗口打开该会话就恢复到哪里；沿用现有会话 ownership 单窗口独占语义，不存在双窗同时写的冲突，非拥有窗口不渲染该会话的 dock。
 - 尺寸记忆：按容器**比例**而非绝对像素，适配不同窗口尺寸。
@@ -63,13 +63,15 @@ chatDockLayoutBySessionId: Record<sessionKey, ChatDockLayout>
 新增持久化数据（随 workspace session 负载写入）：
 
 ```
-dockLayoutBySessionId: Record<sessionKey, {
+chatDockLayoutBySessionId: Record<sessionKey, {
   zones: { [zone in 'left'|'right'|'top'|'bottom'|'side']?: {
     tabs: { kind, id }[]      // 有序 tab 列表；kind 为 8 种之一，id 对终端/浏览器为 backing tab 记录 id
     activeTabId: string | null
   } },
   sizes: { [zone]?: number },  // 用户拖拽尺寸；缺省走默认比例
   expandedZone: zone | null,
+  visible: boolean,            // 五区总显隐；隐藏时 zones 完整保留
+  launcherSummoned: boolean,   // 空 dock 是否由用户显式召唤 launcher
   version: 1
 }>
 ```
@@ -81,12 +83,12 @@ dockLayoutBySessionId: Record<sessionKey, {
 
 ### 2.5 键控与身份细则
 
-| 概念                | 键                            | 说明                                      |
-| ------------------- | ----------------------------- | ----------------------------------------- |
-| dock 布局           | sessionKey（= 会话 entityId） | 跨 tab 关闭/重开稳定                      |
-| 终端 backing 记录   | tab id（tabsByWorktree 内）   | 创建时生成，dock tab 条目引用它           |
-| 浏览器 backing 记录 | browser workspace id          | 同上                                      |
-| 其余 6 种 kind      | kind 本身                     | 无独立 backing 记录，内容按会话上下文派生 |
+| 概念                | 键                                 | 说明                                      |
+| ------------------- | ---------------------------------- | ----------------------------------------- |
+| dock 布局           | sessionKey（ownerHostId:entityId） | 跨 tab 关闭/重开稳定，host 前缀防冲突     |
+| 终端 backing 记录   | tab id（tabsByWorktree 内）        | 创建时生成，dock tab 条目引用它           |
+| 浏览器 backing 记录 | browser workspace id               | 同上                                      |
+| 其余 6 种 kind      | kind 本身                          | 无独立 backing 记录，内容按会话上下文派生 |
 
 每会话每 kind 至多一个 tab（与原型及现状一致）；终端/浏览器若未来需要多实例，属范围外演进。
 
@@ -125,7 +127,7 @@ setDockOpen(sessionKey, open)              // 面板整体显隐
 ### 3.3 迁移兼容
 
 - v0.3.0 用户的 localStorage 面板偏好（open/width）不迁移，按默认值重新开始；无数据损失（tab 列表本就从未持久化）。
-- 持久化负载中无 `dockLayoutBySessionId` 字段时视为空布局。
+- 持久化负载中无 `chatDockLayoutBySessionId` 字段时视为空布局。
 - 嵌入式记录持久化结构变更对旧版本回滚兼容：旧版本读取含嵌入式记录的负载时按原剥离逻辑忽略之，不崩溃（验证点）。
 
 ## 4. 约束、兼容性与非目标

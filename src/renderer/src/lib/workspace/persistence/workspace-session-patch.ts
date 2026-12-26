@@ -6,7 +6,8 @@ import { pruneLocalTerminalScrollbackBuffers } from '../../../../../shared/works
 import { normalizeBrowserHistoryEntries } from '../../../../../shared/workspace-session/workspace-session-browser-history'
 import { normalizeWorkspaceDocHistoryEntries } from '../../../../../shared/workspace-session/workspace-doc-history'
 import { buildActiveConnectionIdsAtShutdown } from './workspace-session-reconnect-targets'
-import { buildEditorSessionData, buildTerminalSessionData } from './workspace-session'
+import { buildEditorSessionData } from './workspace-session'
+import { buildTerminalSessionData } from './workspace-session-terminal-data'
 import { buildSanitizedTabsByWorktree } from './workspace-session-sanitized-tabs'
 import {
   embeddedTerminalTabIds,
@@ -27,6 +28,7 @@ import {
 import { buildLastVisitedAtByWorktreeId } from './workspace-session-focus-recency'
 import { assignSelectedEditorSessionFields } from './workspace-session-editor-filters'
 import { buildSleepingAgentSessionData } from './workspace-session-sleeping-agents'
+import { buildPersistedChatDockLayouts } from './workspace-session-chat-dock'
 
 type SessionRelevantField = keyof WorkspaceSessionSnapshot
 
@@ -190,6 +192,10 @@ export function buildWorkspaceSessionPatch(
   }
   if (stagedVisibilityChanged || changed.has('activeBrowserTabIdByWorktree')) {
     patch.activeBrowserTabIdByWorktree = snapshot.activeBrowserTabIdByWorktree
+  }
+  if (changed.has('chatDockLayoutBySessionId')) {
+    patch.chatDockLayoutBySessionId =
+      buildPersistedChatDockLayouts(snapshot.chatDockLayoutBySessionId) ?? {}
   }
   if (changed.has('browserUrlHistory')) {
     patch.browserUrlHistory = normalizeBrowserHistoryEntries(snapshot.browserUrlHistory)

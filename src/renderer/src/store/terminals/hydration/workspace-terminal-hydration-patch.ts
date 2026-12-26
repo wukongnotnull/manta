@@ -21,6 +21,7 @@ export type WorkspaceHydrationPatch = Pick<
   | 'activeWorkspaceExecutionHostId'
   | 'activeTabId'
   | 'activeTabIdByWorktree'
+  | 'chatDockLayoutBySessionId'
   | 'restoredRuntimeHostIdByWorkspaceSessionKey'
   | 'repos'
   | 'tabsByWorktree'
@@ -191,6 +192,10 @@ export function targetScopedWorkspaceHydrationPatch(
       hydrated.activeTabIdByWorktree,
       workspaceKeys
     ),
+    chatDockLayoutBySessionId: {
+      ...state.chatDockLayoutBySessionId,
+      ...hydrated.chatDockLayoutBySessionId
+    },
     tabsByWorktree: markFullResync(
       replaceHydratedRecordKeys(state.tabsByWorktree, hydrated.tabsByWorktree, workspaceKeys),
       'hydration'

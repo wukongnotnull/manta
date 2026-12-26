@@ -124,6 +124,21 @@ const FIELDS: {
   activeFileIdByWorktree: (ws) => byWorkspace(ws, file),
   activeBrowserTabIdByWorktree: (ws) => byWorkspace(ws, (w) => `${w.n}-bw`),
   activeTabTypeByWorktree: (ws) => byWorkspace(ws, () => 'terminal' as const),
+  chatDockLayoutBySessionId: () => ({
+    'local:session-1': {
+      version: 1 as const,
+      zones: {
+        side: {
+          tabs: [{ id: 'background-tasks', kind: 'background-tasks' as const }],
+          activeTabId: 'background-tasks'
+        }
+      },
+      sizes: { side: 0.66 },
+      expandedZone: null,
+      visible: true,
+      launcherSummoned: false
+    }
+  }),
   activeTabIdByWorktree: (ws) => byWorkspace(ws, tab),
   tabListChangedAtByWorktree: (ws) => byWorkspace(ws, () => NOW),
   browserTabsByWorktree: (ws) =>

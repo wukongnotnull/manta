@@ -106,6 +106,33 @@ describe('workspace layout Loader and Serializer', () => {
     ).not.toHaveProperty('deleteUntouchedOnClose')
   })
 
+  it('round-trips chat dock layouts as desktop view state', () => {
+    const stored = localDesktopSession()
+    const dockLayout = {
+      version: 1 as const,
+      zones: {
+        side: {
+          tabs: [{ id: 'background-tasks', kind: 'background-tasks' as const }],
+          activeTabId: 'background-tasks'
+        }
+      },
+      sizes: { side: 0.66 },
+      expandedZone: null,
+      visible: true,
+      launcherSummoned: false
+    }
+    stored.chatDockLayoutBySessionId = { 'local:agent-session-1': dockLayout }
+
+    const { loaded, saved } = roundTrip(LOCAL_EXECUTION_HOST_ID, stored)
+
+    expect(loaded.changes).toEqual([])
+    expect(loaded.desktopView.chatDockLayoutBySessionId).toEqual({
+      'local:agent-session-1': dockLayout
+    })
+    expect(saved.chatDockLayoutBySessionId).toEqual({ 'local:agent-session-1': dockLayout })
+    expect(checkLayoutRoundTrip(LOCAL_EXECUTION_HOST_ID, stored).findings).toEqual([])
+  })
+
   it('keeps one record per tab and per-view state out of the model', () => {
     const { loaded } = roundTrip(LOCAL_EXECUTION_HOST_ID, localDesktopSession())
     const layoutJson = JSON.stringify(loaded.layout)

@@ -18,6 +18,7 @@ const SEAM_GLOBAL_KEYED_SESSION_FIELDS = [
   'activeTabId',
   'browserUrlHistory',
   'workspaceDocHistory',
+  'chatDockLayoutBySessionId',
   'clientHostedBrowserCloseIntentsByEnvironment',
   'pairedTerminalTabCloseIntentsByEnvironment'
 ] as const
@@ -30,6 +31,7 @@ export const [
   ACTIVE_GLOBAL_TAB_KEYED_FIELD,
   BROWSER_HISTORY_KEYED_FIELD,
   WORKSPACE_DOC_HISTORY_KEYED_FIELD,
+  CHAT_DOCK_LAYOUT_KEYED_FIELD,
   BROWSER_CLOSE_INTENTS_KEYED_FIELD,
   TERMINAL_CLOSE_INTENTS_KEYED_FIELD
 ] = SEAM_GLOBAL_KEYED_SESSION_FIELDS

@@ -33,6 +33,7 @@ export const SESSION_FIELD_OWNERS = {
   clientHostedBrowserCloseIntentsByEnvironment: 'carried',
   pairedTerminalTabCloseIntentsByEnvironment: 'carried',
   activeTabTypeByWorktree: 'view',
+  chatDockLayoutBySessionId: 'view',
   browserUrlHistory: 'carried',
   workspaceDocHistory: 'carried',
   activeTabIdByWorktree: 'view',
