@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import type { DockZoneId } from './chat-dock-layout-state'
+import { maxColumnZoneWidthPx } from './dock-zone-chat-reserve'
 
 const DRAG_THRESHOLD_PX = 4
 const KEYBOARD_RESIZE_STEP_PX = 16
@@ -26,6 +27,16 @@ function zoneDelta(zone: DockZoneId, rect: DOMRect, clientX: number, clientY: nu
   }
 }
 
+function otherZonesWidth(row: HTMLElement | null, own: HTMLElement | null): number {
+  let width = 0
+  for (const zone of row?.querySelectorAll<HTMLElement>('[data-chat-dock-zone]') ?? []) {
+    if (zone !== own) {
+      width += zone.getBoundingClientRect().width
+    }
+  }
+  return width
+}
+
 export function DockZoneResizer({
   zone,
   zoneRef,
@@ -48,9 +59,12 @@ export function DockZoneResizer({
       if (!span || span <= 0) {
         return
       }
-      setSize(clampRatio(px / span))
+      const maxPx = horizontal
+        ? maxColumnZoneWidthPx(span, otherZonesWidth(containerRef.current, zoneRef.current))
+        : span
+      setSize(clampRatio(Math.min(px, maxPx) / span))
     },
-    [containerRef, horizontal, setSize]
+    [containerRef, horizontal, setSize, zoneRef]
   )
   const startResize = (event: React.PointerEvent<HTMLDivElement>): void => {
     if (event.button !== 0) {

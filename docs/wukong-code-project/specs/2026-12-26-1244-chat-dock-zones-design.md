@@ -118,7 +118,7 @@ setDockOpen(sessionKey, open)              // 面板整体显隐
 - **显隐总开关**：panel 显隐按钮是全部五个 zone 的总开关，按会话键控并持久化；隐藏时 zones 状态完整保留，重新打开原样恢复。用户主动打开总开关且所有 zone 均无 tab 时，Side zone 以 launcher 形态出现（保证主动召唤必有响应）；此后新建 tab 取代 launcher，再被动空置则按上条消失。
 - expand：目标 zone 占据聊天旁全部区域，其余 zone 与聊天隐藏；restore 复原。
 - corner zone 规则（Top > Right > Side panel）承载隐藏按钮（FR-DZ-14），其语义即显隐总开关。
-- resize 默认比例：side `0 1 66%`、Left/Right `0 1 34%`、Top/Bottom `0 1 45%`；横向最小 280px、纵向最小 160px，上限为视口减去聊天保留区；持久化按容器比例。
+- resize 默认比例：side `0 1 66%`、Left/Right `0 1 34%`、Top/Bottom `0 1 45%`；横向最小 280px、纵向最小 160px，上限为视口减去聊天保留区；持久化按容器比例。聊天保留区为 `min(360px, 行宽的 50%)`：聊天列以它为最小宽度，Left/Side/Right 先于聊天让出宽度；这三个 zone 的最小宽度是 `min(200px, (行宽 − 聊天保留区) / zone 数)`，所以放不下时 zone 变窄而不是整行溢出；拖拽和键盘调整时，zone 宽度的上限是行宽减去聊天保留区和其余 zone 的当前宽度。Top/Bottom 的高度不设聊天保留。
 - 键盘：tab 条方向键切换、Delete 关闭；resizer 方向键 16px 步进、Enter/双击复位。既有 kind 快捷键（如终端）聚焦该 kind 所在 zone 的 tab，zones 隐藏时先恢复显示再聚焦。
 - 会话 tab 关闭但会话存活：dock 状态保留，backing 进程按 2.2-2 的活跃度规则存活或转记录；会话重新打开时原样恢复。
 - 会话删除：dock 状态与嵌入式 backing 记录一并销毁，终端进程按现有终端关闭路径终止。

@@ -28,6 +28,7 @@ import {
 } from './chat-dock-layout-state'
 import { DockZone } from './DockZone'
 import { dockZoneLabel } from './DockZoneTabButton'
+import { CHAT_RESERVED_MIN_WIDTH, columnZoneMinWidth } from './dock-zone-chat-reserve'
 import { useTranslate } from '@/i18n/use-translate'
 import { useDockZoneFileCoordination } from './DockZoneContent'
 
@@ -110,6 +111,8 @@ function cornerZone(layout: ChatDockLayout): DockZoneId | null {
  * middle row beside the conversation. Zones with no tab render nothing; hiding the master switch
  * keeps every zone mounted so terminal and browser guests survive.
  */
+const COLUMN_ZONES = ['left', 'side', 'right'] as const satisfies readonly DockZoneId[]
+
 export function ChatDockSurface({
   sessionKey,
   worktreeId,
@@ -151,6 +154,9 @@ export function ChatDockSurface({
   const expandedZone = layout.expandedZone
   const corner = cornerZone(layout)
   const launcher = shouldShowDockLauncher(layout)
+  const columnMinWidth = columnZoneMinWidth(
+    COLUMN_ZONES.filter((zone) => layout.zones[zone]).length
+  )
 
   const renderZone = (zone: DockZoneId): React.JSX.Element | null => {
     const zoneState = layout.zones[zone]
@@ -175,6 +181,7 @@ export function ChatDockSurface({
           zoneVisible={layout.visible && !hiddenByExpand}
           expanded={expanded}
           showHideButton={corner === zone}
+          columnMinWidth={columnMinWidth}
         />
       </div>
     )
@@ -193,6 +200,7 @@ export function ChatDockSurface({
           className={
             expandedZone !== null ? 'hidden' : 'relative flex min-h-0 min-w-0 flex-1 flex-row'
           }
+          style={{ minWidth: CHAT_RESERVED_MIN_WIDTH }}
         >
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
         </div>
@@ -201,7 +209,7 @@ export function ChatDockSurface({
             aria-label={dockZoneLabel(t, 'side')}
             data-chat-dock-zone="side"
             className="flex min-h-0 min-w-0 flex-col border-l border-chat-composer-border bg-chat-canvas"
-            style={{ flex: '0 1 28%', minWidth: 200 }}
+            style={{ flex: '0 1 28%', minWidth: columnMinWidth }}
           >
             <SidePanelLauncher
               worktreeId={worktreeId}

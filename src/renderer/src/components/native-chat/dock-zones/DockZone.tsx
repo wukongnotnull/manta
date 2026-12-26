@@ -89,7 +89,8 @@ export function DockZone({
   containerRef,
   zoneVisible,
   expanded,
-  showHideButton
+  showHideButton,
+  columnMinWidth
 }: {
   zone: DockZoneId
   zoneState: DockZoneState
@@ -104,6 +105,7 @@ export function DockZone({
   zoneVisible: boolean
   expanded: boolean
   showHideButton: boolean
+  columnMinWidth: string
 }): React.JSX.Element {
   const t = useTranslate()
   const zoneRef = useRef<HTMLElement | null>(null)
@@ -144,7 +146,7 @@ export function DockZone({
       }`}
       style={{
         flex: expanded ? '1 1 100%' : `0 1 ${basis}`,
-        minWidth: horizontal || expanded ? undefined : 200,
+        minWidth: horizontal || expanded ? undefined : columnMinWidth,
         minHeight: !horizontal || expanded ? undefined : 120
       }}
     >
