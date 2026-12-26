@@ -3,10 +3,7 @@ import {
   parseExecutionHostId,
   type ExecutionHostId
 } from '../../../../../../shared/execution-host/execution-host'
-import {
-  openNativeChatSidePanelKind,
-  setNativeChatSidePanelState
-} from '../native-chat-side-panel-state'
+import { appStoreActions } from '@/store/actions'
 
 /** The fork a chat's side chat lives in. */
 export type NativeChatSideChatLink = { sessionId: string; executionHostId: ExecutionHostId }
@@ -99,10 +96,15 @@ export function useNativeChatSideChatLink(
 }
 
 /** One side question's claim on the side panel: shown at Send, linked once its fork opened. */
-export function beginNativeChatSideChatPanelPlacement(sourceSessionId: string): {
+export function beginNativeChatSideChatPanelPlacement(
+  sourceSessionId: string,
+  dockSessionKey: string | null
+): {
   settle: (chat: NativeChatSideChatLink | undefined) => void
 } {
-  setNativeChatSidePanelState((state) => openNativeChatSidePanelKind(state, 'side-chat'))
+  if (dockSessionKey) {
+    appStoreActions.openChatDockKind(dockSessionKey, 'side-chat')
+  }
   return {
     settle: (chat) => {
       if (chat) {

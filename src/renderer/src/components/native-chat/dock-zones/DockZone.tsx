@@ -12,10 +12,10 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
-import type { NativeChatSidePanelKind } from '../side-panel/native-chat-side-panel-state'
 import {
   NATIVE_CHAT_SIDE_PANEL_KIND_ICONS,
-  nativeChatSidePanelKindLabel
+  nativeChatSidePanelKindLabel,
+  type NativeChatSidePanelKind
 } from '../side-panel/native-chat-side-panel-kinds'
 import { closeNativeChatSidePanelTerminals } from '../side-panel/terminal/native-chat-side-panel-terminal'
 import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'

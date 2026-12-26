@@ -2,11 +2,11 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import {
   NATIVE_CHAT_SIDE_PANEL_KIND_ICONS,
-  nativeChatSidePanelKindLabel
+  nativeChatSidePanelKindLabel,
+  type NativeChatSidePanelKind
 } from './native-chat-side-panel-kinds'
 import { NativeChatSidePanelDiffCount } from './changes/NativeChatSidePanelChangeRow'
 import { mergeUncommittedChanges, sumChanges } from './changes/native-chat-side-panel-changes'
-import type { NativeChatSidePanelKind } from './native-chat-side-panel-state'
 
 export function SidePanelLauncher({
   worktreeId,

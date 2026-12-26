@@ -9,7 +9,26 @@ import {
   Terminal
 } from 'lucide-react'
 import type { useTranslate } from '@/i18n/use-translate'
-import type { NativeChatSidePanelKind } from './native-chat-side-panel-state'
+import {
+  NATIVE_CHAT_SIDE_PANEL_KINDS,
+  type NativeChatSidePanelKind
+} from '../../../../../shared/native-chat/chat-dock-layout'
+
+export type { NativeChatSidePanelKind }
+
+/** The tools that work today, in launcher order; the rest stay out of menus until they land. */
+export const NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS: readonly NativeChatSidePanelKind[] =
+  NATIVE_CHAT_SIDE_PANEL_KINDS.filter(
+    (kind) =>
+      kind === 'changes' ||
+      kind === 'browser' ||
+      kind === 'emulator' ||
+      kind === 'files' ||
+      kind === 'markdown' ||
+      kind === 'terminal' ||
+      kind === 'side-chat' ||
+      kind === 'background-tasks'
+  )
 
 export const NATIVE_CHAT_SIDE_PANEL_KIND_ICONS = {
   changes: Diff,

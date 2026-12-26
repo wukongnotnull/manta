@@ -1,6 +1,9 @@
 import { rowsBesideStreamedText } from '../../../../../../shared/agent-session/view/structured-agent-session-streamed-text-rows'
-import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
-import { useNativeChatViewGuard } from '../../pane/ownership/native-chat-view-memory'
+import { useCallback, useContext, useLayoutEffect, useMemo, useRef } from 'react'
+import {
+  NativeChatViewTabContext,
+  useNativeChatViewGuard
+} from '../../pane/ownership/native-chat-view-memory'
 import { useHostStructuredAgent } from '@/runtime/native-chat/agent-catalogs/use-host-structured-agent'
 import { useStructuredAgentSessionHostCapabilityState } from '@/runtime/native-chat/host-capabilities/structured-agent-session-host-capability'
 import {
@@ -36,7 +39,10 @@ import {
 } from '@/components/native-chat/messages/actions/native-chat-fork-launch'
 import type { NativeChatStructuredViewProps } from '@/components/native-chat/native-chat-view-types'
 import { beginNativeChatSideChatPanelPlacement } from '@/components/native-chat/side-panel/side-chat/native-chat-side-chat-links'
-import { useReportNativeChatSideChatSource } from '@/components/native-chat/side-panel/side-chat/native-chat-side-chat-source'
+import {
+  NativeChatEmbeddedSideChatContext,
+  useReportNativeChatSideChatSource
+} from '@/components/native-chat/side-panel/side-chat/native-chat-side-chat-source'
 import {
   useNativeChatSideChat,
   type NativeChatSideChat
@@ -101,9 +107,14 @@ export function useNativeChatFork(input: {
     input.sessionForkSupport,
     inheritedOriginalHost
   )
-  const latest = useRef({ ...input, support })
+  const conversation = useContext(NativeChatViewTabContext)?.conversation
+  // Why: a side chat drawn in its source's dock has no dock of its own to claim.
+  const dockSessionKey = useContext(NativeChatEmbeddedSideChatContext)
+    ? null
+    : (conversation ?? null)
+  const latest = useRef({ ...input, support, dockSessionKey })
   useLayoutEffect(() => {
-    latest.current = { ...input, support }
+    latest.current = { ...input, support, dockSessionKey }
   })
   // Reserved at the click, before any await, so a second click never starts a second fork.
   const inFlight = useRef(false)
@@ -117,13 +128,15 @@ export function useNativeChatFork(input: {
       throughItemId: string,
       side?: NativeChatSideChatRequest
     ): Promise<NativeChatForkOutcome | undefined> => {
-      const { agent, sessionId, tabId, target, worktreeId } = latest.current
+      const { agent, sessionId, tabId, target, worktreeId, dockSessionKey } = latest.current
       if (inFlight.current || readPending() !== null || !worktreeId || !isTuiAgent(agent)) {
         return Promise.resolve(undefined)
       }
       inFlight.current = true
       setPendingItemId(throughItemId)
-      const placement = side ? beginNativeChatSideChatPanelPlacement(sessionId) : undefined
+      const placement = side
+        ? beginNativeChatSideChatPanelPlacement(sessionId, dockSessionKey)
+        : undefined
       let outcome: NativeChatForkOutcome = {}
       return launchNativeChatFork({
         agent,

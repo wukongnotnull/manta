@@ -1,7 +1,7 @@
-import type { NativeChatSidePanelKind } from '@/components/native-chat/side-panel/native-chat-side-panel-state'
 import {
   DOCK_ZONE_IDS,
-  EMPTY_CHAT_DOCK_LAYOUT
+  EMPTY_CHAT_DOCK_LAYOUT,
+  type NativeChatSidePanelKind
 } from '@/components/native-chat/dock-zones/chat-dock-layout-state'
 import { focusedChatDockSessionKey } from '@/components/native-chat/dock-zones/chat-dock-session-key'
 import { appStoreActions } from '@/store/actions'

@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { Brain, ChevronRight, FileText, Folder, GitBranch, Laptop, Shapes } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
+import { appStoreActions } from '@/store/actions'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
 import type { NativeChatMessage } from '../../../../../shared/native-chat/native-chat-types'
@@ -14,10 +15,7 @@ import { useNativeChatChangedFileOpen } from '../files/use-native-chat-changed-f
 import { getRelativePathInsideRoot } from '@/lib/path'
 import { useNativeChatFileOpen } from '../links/actions/native-chat-link-click-context'
 import { nativeChatEditFileBaseName } from '../../../../../shared/native-chat/tools/native-chat-edit-model'
-import {
-  openNativeChatSidePanelKind,
-  setNativeChatSidePanelState
-} from '../side-panel/native-chat-side-panel-state'
+import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
 import {
   useNativeChatSessionOutputs,
   type NativeChatSessionOutputFile
@@ -199,8 +197,11 @@ function ChangesSection({ worktreeId }: { worktreeId: string | null }): React.JS
   const status = useAppStoreEntry('gitStatusByWorktree', worktreeId)
   const lineTotal = useAppStoreEntry('gitBranchLineTotalByWorktree', worktreeId)
   const fileCount = status?.length ?? 0
+  const dockSessionKey = useContext(NativeChatViewTabContext)?.conversation ?? null
   const openSourceControl = (): void => {
-    setNativeChatSidePanelState((state) => openNativeChatSidePanelKind(state, 'changes'))
+    if (dockSessionKey) {
+      appStoreActions.openChatDockKind(dockSessionKey, 'changes')
+    }
   }
   return (
     <ActivitySection name={t('components.native-chat.activity.changes', 'Changes')}>

@@ -1,9 +1,9 @@
 import { useTranslate } from '@/i18n/use-translate'
 import {
   NATIVE_CHAT_SIDE_PANEL_KIND_ICONS,
-  nativeChatSidePanelKindLabel
+  nativeChatSidePanelKindLabel,
+  type NativeChatSidePanelKind
 } from './native-chat-side-panel-kinds'
-import type { NativeChatSidePanelKind } from './native-chat-side-panel-state'
 
 export function NativeChatSidePanelContent({
   kind

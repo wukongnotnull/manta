@@ -14,7 +14,7 @@ import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/i
 import {
   NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS,
   type NativeChatSidePanelKind
-} from '../side-panel/native-chat-side-panel-state'
+} from '../side-panel/native-chat-side-panel-kinds'
 import { closeNativeChatSidePanelBrowsers } from '../side-panel/browser/native-chat-side-panel-browser'
 import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
 import { SidePanelLauncher } from '../side-panel/NativeChatSidePanelLauncher'

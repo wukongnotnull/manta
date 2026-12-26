@@ -11,9 +11,9 @@ import {
   setDockZoneActive,
   setDockZoneSize,
   type ChatDockLayout,
-  type DockZoneId
+  type DockZoneId,
+  type NativeChatSidePanelKind
 } from '@/components/native-chat/dock-zones/chat-dock-layout-state'
-import type { NativeChatSidePanelKind } from '@/components/native-chat/side-panel/native-chat-side-panel-state'
 import { replaceRecordEntries } from '@/store/record-transitions/keyed-record-transitions'
 import type { AppState } from '../../types'
 import type { UISliceGet, UISliceSet } from './ui-slice-contract'

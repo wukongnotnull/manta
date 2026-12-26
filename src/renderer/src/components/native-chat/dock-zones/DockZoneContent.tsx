@@ -16,9 +16,10 @@ import {
   NativeChatSidePanelMarkdown,
   type SidePanelMarkdownTabMeta
 } from '../side-panel/markdown/NativeChatSidePanelMarkdown'
-import type { NativeChatSidePanelTabFile } from '../side-panel/NativeChatSidePanelTabButton'
-import type { SidePanelFilePreview } from '../side-panel/NativeChatSidePanel'
 import type { ChatDockTab } from './chat-dock-layout-state'
+import type { NativeChatSidePanelTabFile } from './DockZoneTabButton'
+
+type SidePanelFilePreview = { path: string; kept: boolean }
 
 export type DockZoneFileCoordination = {
   filePreview: SidePanelFilePreview | null

@@ -13,7 +13,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { basename } from '@/lib/path'
 import { appStoreActions } from '@/store/actions'
-import type { NativeChatSidePanelTabFile } from '../side-panel/NativeChatSidePanelTabButton'
 import {
   NATIVE_CHAT_SIDE_PANEL_KIND_ICONS,
   nativeChatSidePanelKindLabel
@@ -42,6 +41,14 @@ function zoneLabel(t: (key: string, fallback: string) => string, zone: DockZoneI
 }
 
 export { zoneLabel as dockZoneLabel }
+
+export type NativeChatSidePanelTabFile = {
+  path: string | null
+  relativePath: string | null
+  kept: boolean
+  label?: string
+  dirty?: boolean
+}
 
 export function DockZoneTabButton({
   tab,
