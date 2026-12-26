@@ -1,9 +1,11 @@
 import { parentPort } from 'node:worker_threads'
 import { scanClaudeUsageFiles } from '../../claude-usage/scanner'
 import { scanCodexUsageFiles } from '../../codex-usage/scanner'
+import { scanDevinUsageDatabases } from '../../devin-usage/scanner'
 import { scanOpenCodeUsageDatabases } from '../../opencode-usage/scanner'
 import { scanMuseUsageFiles } from '../../muse-usage/scanner'
 import { normalizeMuseUsagePersistedFiles } from '../../muse-usage/persisted-file-normalization'
+import { normalizeDevinUsagePersistedDatabases } from '../../devin-usage/persisted-database-normalization'
 import { normalizeOpenCodeUsagePersistedDatabases } from '../../opencode-usage/persisted-database-normalization'
 import {
   readClaudeUsageSourceCache,
@@ -12,6 +14,7 @@ import {
   writeClaudeUsageSourceCache
 } from '../../claude-usage/persisted-source-cache'
 import type { CodexUsagePersistedFile } from '../../codex-usage/types'
+import type { DevinUsagePersistedDatabase } from '../../devin-usage/types'
 import type { OpenCodeUsagePersistedDatabase } from '../../opencode-usage/types'
 import type { MuseUsagePersistedFile } from '../../muse-usage/types'
 import type {
@@ -112,6 +115,23 @@ async function runScan(
       return {
         operation: 'scan',
         providerId: 'codex',
+        sessions: result.sessions,
+        dailyAggregates: result.dailyAggregates
+      }
+    }
+    case 'devin': {
+      const result = await scanDevinUsageDatabases(
+        request.worktrees,
+        normalizeDevinUsagePersistedDatabases(
+          await readUsageSourceCache<DevinUsagePersistedDatabase>(request.sourceCache)
+        ),
+        onFilesScanned,
+        request.accountDataDirs
+      )
+      await persistSourceCache(request.sourceCache, result.processedDatabases)
+      return {
+        operation: 'scan',
+        providerId: 'devin',
         sessions: result.sessions,
         dailyAggregates: result.dailyAggregates
       }

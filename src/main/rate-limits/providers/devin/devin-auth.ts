@@ -69,7 +69,7 @@ function defaultManagedAccountsReader(): DevinManagedAccountsReader | null {
   }
 }
 
-function resolveSystemDevinDataHome(
+export function resolveSystemDevinDataHome(
   platform: NodeJS.Platform,
   env: NodeJS.ProcessEnv,
   homeDir: string

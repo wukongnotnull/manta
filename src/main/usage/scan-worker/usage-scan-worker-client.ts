@@ -2,6 +2,7 @@ import { UsageScanRequestScheduler } from '../usage-scan-request-scheduler'
 import type { WorkerThreadFactory } from '../../worker-threads/worker-thread-transport'
 import type { ClaudeUsageDailyAggregate, ClaudeUsageSession } from '../../claude-usage/types'
 import type { CodexUsageDailyAggregate, CodexUsageSession } from '../../codex-usage/types'
+import type { DevinUsageDailyAggregate, DevinUsageSession } from '../../devin-usage/types'
 import type { OpenCodeUsageDailyAggregate, OpenCodeUsageSession } from '../../opencode-usage/types'
 import type { MuseUsageDailyAggregate, MuseUsageSession } from '../../muse-usage/types'
 import type { UsageScanWorktreeRef } from '../provider-lifecycle/usage-provider-contract'
@@ -115,6 +116,18 @@ export async function scanCodexUsageOnWorker(
   const value = await scan({ operation: 'scan', providerId: 'codex', worktrees, sourceCache })
   if (value.operation !== 'scan' || value.providerId !== 'codex') {
     throw wrongProvider('codex', value)
+  }
+  return { sessions: value.sessions, dailyAggregates: value.dailyAggregates }
+}
+
+export async function scanDevinUsageOnWorker(
+  scan: (body: UsageScanWorkerScanBody) => Promise<UsageScanWorkerValue>,
+  worktrees: UsageScanWorktreeRef[],
+  sourceCache: UsageSourceCacheRef
+): Promise<ProviderScanResult<DevinUsageSession, DevinUsageDailyAggregate>> {
+  const value = await scan({ operation: 'scan', providerId: 'devin', worktrees, sourceCache })
+  if (value.operation !== 'scan' || value.providerId !== 'devin') {
+    throw wrongProvider('devin', value)
   }
   return { sessions: value.sessions, dailyAggregates: value.dailyAggregates }
 }
