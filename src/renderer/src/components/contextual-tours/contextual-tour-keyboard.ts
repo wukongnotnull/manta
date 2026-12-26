@@ -5,7 +5,6 @@ import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
 import { isEditableTarget } from '@/lib/text-input/focus/editable-target'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
-import { runActiveNativeChatSplit } from '@/components/native-chat/pane/routing/native-chat-layout-actions'
 import { requestActiveTerminalPaneSplit } from '@/components/tab-bar/pane-actions/request-active-terminal-pane-split'
 import { keybindingMatchesAction } from '../../../../shared/keybindings/matching'
 import { shortcutProducesText } from '../../../../shared/keybindings/text-input-shortcut-policy'
@@ -83,10 +82,10 @@ export function handleContextualTourGlobalKeyDown(event: globalThis.KeyboardEven
 
   const step = getContextualTour(activeTourId).steps[state.activeContextualTourStepIndex]
   const isEscape = event.key === 'Escape'
+  // Split keybindings are terminal-scoped: the chat split step advances through its own
+  // Split pane button or the tab menu, never the keyboard.
   const splitActionKind =
-    !isEscape &&
-    (step?.primaryAction?.kind === 'split-chat-pane' ||
-      step?.primaryAction?.kind === 'split-terminal-pane')
+    !isEscape && step?.primaryAction?.kind === 'split-terminal-pane'
       ? step.primaryAction.kind
       : null
   const splitDirection = splitActionKind
@@ -128,38 +127,24 @@ export function handleContextualTourGlobalKeyDown(event: globalThis.KeyboardEven
   ) {
     return
   }
-  if (splitActionKind === 'split-chat-pane') {
-    if (
-      isEditableTarget(eventTarget) &&
-      !(eventTarget instanceof Element && eventTarget.closest('[data-native-chat-root="true"]'))
-    ) {
-      return
-    }
-    const worktreeId = state.activeWorktreeId
-    const groupId = worktreeId ? (state.activeGroupIdByWorktree[worktreeId] ?? null) : null
-    if (!runActiveNativeChatSplit(worktreeId, groupId, splitDirection)) {
-      return
-    }
-  } else {
-    // Let a focused xterm handle its own split shortcut so terminal-first policy and notifications still apply.
-    if (
-      eventTarget instanceof HTMLElement &&
-      eventTarget.classList.contains('xterm-helper-textarea')
-    ) {
-      return
-    }
-    if (
-      isEditableTarget(eventTarget) ||
-      !state.activeTabId ||
-      (state.activeTabType !== undefined && state.activeTabType !== 'terminal')
-    ) {
-      return
-    }
-    requestActiveTerminalPaneSplit({
-      tabId: state.activeTabId,
-      direction: splitDirection === 'right' ? 'vertical' : 'horizontal'
-    })
+  // Let a focused xterm handle its own split shortcut so terminal-first policy and notifications still apply.
+  if (
+    eventTarget instanceof HTMLElement &&
+    eventTarget.classList.contains('xterm-helper-textarea')
+  ) {
+    return
   }
+  if (
+    isEditableTarget(eventTarget) ||
+    !state.activeTabId ||
+    (state.activeTabType !== undefined && state.activeTabType !== 'terminal')
+  ) {
+    return
+  }
+  requestActiveTerminalPaneSplit({
+    tabId: state.activeTabId,
+    direction: splitDirection === 'right' ? 'vertical' : 'horizontal'
+  })
 
   event.preventDefault()
   event.stopPropagation()

@@ -25977,8 +25977,8 @@
           "body": "Haz clic en + para iniciar un agente, un terminal o una pestaña del navegador."
         },
         "splitChat": {
-          "body": "Pulsa {terminal.splitRight} o haz clic en el botón de dividir en la parte superior del chat. Cada lado tiene sus propias pestañas.",
-          "bodyWithoutShortcut": "Haz clic en el botón de dividir en la parte superior del chat. Cada lado tiene sus propias pestañas."
+          "body": "Haz clic derecho en la pestaña del chat para ver las opciones de división. Cada lado tiene sus propias pestañas.",
+          "bodyWithoutShortcut": "Haz clic derecho en la pestaña del chat para ver las opciones de división. Cada lado tiene sus propias pestañas."
         },
         "split": {
           "bodyWithoutShortcut": "Haz clic derecho en el panel para ver las opciones de división."

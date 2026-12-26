@@ -26898,8 +26898,8 @@
           "body": "Click + to start an agent, a terminal, or a browser tab."
         },
         "splitChat": {
-          "body": "Press {terminal.splitRight}, or click the split button at the top of the chat. Each side gets its own tabs.",
-          "bodyWithoutShortcut": "Click the split button at the top of the chat. Each side gets its own tabs."
+          "body": "Right-click the chat tab for split options. Each side gets its own tabs.",
+          "bodyWithoutShortcut": "Right-click the chat tab for split options. Each side gets its own tabs."
         },
         "split": {
           "bodyWithoutShortcut": "Right-click the pane for split options."

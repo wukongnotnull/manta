@@ -8,7 +8,6 @@ import {
   type NativeChatPaneShortcut
 } from '../routing/native-chat-pane-shortcut'
 import type { NativeChatSurfaceMenu } from '../../use-native-chat-surface'
-import { runNativeChatSplitTarget } from '../routing/native-chat-layout-actions'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
 import type { NativeChatComposerHandle } from '../../composer/native-chat-composer-types'
 
@@ -43,15 +42,11 @@ export function useStructuredNativeChatPaneCommands({
       if (terminalPaneActions) {
         return runNativeChatTerminalPaneShortcut(shortcut, terminalPaneActions)
       }
-      // Tab groups have no equalize command; only terminal panes do.
-      return groupId && shortcut !== 'equalize'
-        ? runNativeChatSplitTarget(
-            { kind: 'workspace-tab', unifiedTabId: tabId, groupId },
-            shortcut
-          )
-        : false
+      // Split keybindings are terminal-scoped: a bare chat never splits from the keyboard,
+      // only through its explicit menu or quick-action rows.
+      return false
     },
-    [groupId, tabId, terminalPaneActions]
+    [terminalPaneActions]
   )
   const menu: NativeChatSurfaceMenu = {
     rewind,

@@ -26519,8 +26519,8 @@
           "body": "Bir ajan, terminal veya tarayıcı sekmesi açmak için + düğmesine tıklayın."
         },
         "splitChat": {
-          "body": "{terminal.splitRight} tuşlarına basın veya sohbetin üstündeki bölme düğmesine tıklayın. Her iki bölmenin kendi sekmeleri olur.",
-          "bodyWithoutShortcut": "Sohbetin üstündeki bölme düğmesine tıklayın. Her iki bölmenin kendi sekmeleri olur."
+          "body": "Bölme seçenekleri için sohbet sekmesine sağ tıklayın. Her tarafın kendi sekmeleri olur.",
+          "bodyWithoutShortcut": "Bölme seçenekleri için sohbet sekmesine sağ tıklayın. Her tarafın kendi sekmeleri olur."
         },
         "split": {
           "bodyWithoutShortcut": "Bölme seçenekleri için bölmeye sağ tıklayın."

@@ -61,11 +61,11 @@ const LOCALIZED_STEP_COPY: Partial<Record<string, StepCopyThunk>> = {
     ),
     body: translate(
       'components.contextualTours.agentSessions.splitChat.body',
-      'Press {terminal.splitRight}, or click the split button at the top of the chat. Each side gets its own tabs.'
+      'Right-click the chat tab for split options. Each side gets its own tabs.'
     ),
     bodyWithoutShortcut: translate(
       'components.contextualTours.agentSessions.splitChat.bodyWithoutShortcut',
-      'Click the split button at the top of the chat. Each side gets its own tabs.'
+      'Right-click the chat tab for split options. Each side gets its own tabs.'
     ),
     primaryActionLabel: translate(
       'components.contextualTours.agentSessions.splitChatPane.action',

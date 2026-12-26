@@ -25742,8 +25742,8 @@
           "body": "点击 + 即可启动智能体、终端或浏览器标签页"
         },
         "splitChat": {
-          "body": "按 {terminal.splitRight}，或点击聊天顶部的拆分按钮，两侧各有独立的标签页",
-          "bodyWithoutShortcut": "点击聊天顶部的拆分按钮，两侧各有独立的标签页"
+          "body": "右键点击聊天标签页查看拆分选项，两侧各有独立的标签页",
+          "bodyWithoutShortcut": "右键点击聊天标签页查看拆分选项，两侧各有独立的标签页"
         },
         "split": {
           "bodyWithoutShortcut": "右键点击窗格查看拆分选项"

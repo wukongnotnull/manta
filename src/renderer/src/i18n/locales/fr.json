@@ -26564,8 +26564,8 @@
           "body": "Cliquez sur + pour démarrer un agent, un terminal ou un onglet de navigateur."
         },
         "splitChat": {
-          "body": "Appuyez sur {terminal.splitRight}, ou cliquez sur le bouton de division en haut du chat. Chaque côté a ses propres onglets.",
-          "bodyWithoutShortcut": "Cliquez sur le bouton de division en haut du chat. Chaque côté a ses propres onglets."
+          "body": "Faites un clic droit sur l'onglet de discussion pour les options de division. Chaque côté a ses propres onglets.",
+          "bodyWithoutShortcut": "Faites un clic droit sur l'onglet de discussion pour les options de division. Chaque côté a ses propres onglets."
         },
         "split": {
           "bodyWithoutShortcut": "Faites un clic droit sur le volet pour les options de division."

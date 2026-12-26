@@ -99,18 +99,15 @@ describe('handleContextualTourGlobalKeyDown split shortcuts', () => {
     document.body.innerHTML = ''
   })
 
-  it('splits the active chat pane right on Cmd+D when focus is on the tour callout', () => {
+  it('never splits the chat pane from the keyboard on the chat split tour step', () => {
     const { button } = mountTourOverlay()
     const event = createCmdDEvent(button)
-    const stopPropagation = vi.spyOn(event, 'stopPropagation')
-    const stopImmediatePropagation = vi.spyOn(event, 'stopImmediatePropagation')
 
     handleContextualTourGlobalKeyDown(event)
 
-    expect(runActiveNativeChatSplitMock).toHaveBeenCalledWith('wt-1', 'group-1', 'right')
-    expect(event.defaultPrevented).toBe(true)
-    expect(stopPropagation).toHaveBeenCalled()
-    expect(stopImmediatePropagation).toHaveBeenCalled()
+    expect(runActiveNativeChatSplitMock).not.toHaveBeenCalled()
+    expect(requestActiveTerminalPaneSplitMock).not.toHaveBeenCalled()
+    expect(event.defaultPrevented).toBe(false)
   })
 
   it('splits the active terminal pane on Cmd+D when on the terminal split tour step', () => {

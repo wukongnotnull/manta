@@ -26559,8 +26559,8 @@
           "body": "Klicke auf +, um einen Agenten, ein Terminal oder einen Browser-Tab zu starten."
         },
         "splitChat": {
-          "body": "Drücke {terminal.splitRight} oder klicke oben im Chat auf die Schaltfläche zum Teilen. Jede Seite erhält ihre eigenen Tabs.",
-          "bodyWithoutShortcut": "Klicke oben im Chat auf die Schaltfläche zum Teilen. Jede Seite erhält ihre eigenen Tabs."
+          "body": "Klicke mit der rechten Maustaste auf den Chat-Tab, um Optionen zum Teilen zu sehen. Jede Seite hat eigene Tabs.",
+          "bodyWithoutShortcut": "Klicke mit der rechten Maustaste auf den Chat-Tab, um Optionen zum Teilen zu sehen. Jede Seite hat eigene Tabs."
         },
         "split": {
           "bodyWithoutShortcut": "Klicke mit der rechten Maustaste auf den Bereich, um Optionen zum Teilen zu sehen."

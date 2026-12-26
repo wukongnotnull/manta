@@ -27894,8 +27894,8 @@
           "body": "Clique em + para iniciar um agente, um terminal ou uma guia do navegador."
         },
         "splitChat": {
-          "body": "Pressione {terminal.splitRight} ou clique no botão dividir na parte superior do bate-papo. Cada lado recebe suas próprias guias.",
-          "bodyWithoutShortcut": "Clique no botão dividir na parte superior do bate-papo. Cada lado recebe suas próprias guias."
+          "body": "Clique com o botão direito na aba do chat para opções de divisão. Cada lado tem suas próprias abas.",
+          "bodyWithoutShortcut": "Clique com o botão direito na aba do chat para opções de divisão. Cada lado tem suas próprias abas."
         },
         "split": {
           "bodyWithoutShortcut": "Clique com o botão direito no painel para opções de divisão."
