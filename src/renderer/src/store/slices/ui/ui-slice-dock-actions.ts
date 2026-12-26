@@ -1,0 +1,95 @@
+import {
+  EMPTY_CHAT_DOCK_LAYOUT,
+  closeAllDockTabs,
+  closeDockTab,
+  closeOtherDockTabs,
+  moveDockTab,
+  openDockKind,
+  reorderDockTab,
+  setDockExpandedZone,
+  setDockVisible,
+  setDockZoneActive,
+  setDockZoneSize,
+  type ChatDockLayout,
+  type DockZoneId
+} from '@/components/native-chat/dock-zones/chat-dock-layout-state'
+import type { NativeChatSidePanelKind } from '@/components/native-chat/side-panel/native-chat-side-panel-state'
+import { replaceRecordEntries } from '@/store/record-transitions/keyed-record-transitions'
+import type { AppState } from '../../types'
+import type { UISliceGet, UISliceSet } from './ui-slice-contract'
+
+export type ChatDockActions = {
+  chatDockLayoutBySessionId: Record<string, ChatDockLayout>
+  openChatDockKind: (
+    sessionKey: string,
+    kind: NativeChatSidePanelKind,
+    zone?: DockZoneId,
+    id?: string
+  ) => void
+  closeChatDockTab: (sessionKey: string, tabId: string) => void
+  closeOtherChatDockTabs: (sessionKey: string, tabId: string) => void
+  closeAllChatDockTabs: (sessionKey: string, zone: DockZoneId) => void
+  moveChatDockTab: (sessionKey: string, tabId: string, zone: DockZoneId) => void
+  reorderChatDockTab: (sessionKey: string, zone: DockZoneId, tabId: string, delta: -1 | 1) => void
+  setChatDockZoneActive: (sessionKey: string, zone: DockZoneId, tabId: string) => void
+  setChatDockZoneSize: (sessionKey: string, zone: DockZoneId, ratio: number | null) => void
+  setChatDockExpandedZone: (sessionKey: string, zone: DockZoneId | null) => void
+  setChatDockVisible: (sessionKey: string, visible: boolean) => void
+}
+
+function transitionDockLayout(
+  sessionKey: string,
+  transition: (layout: ChatDockLayout) => ChatDockLayout
+): (s: AppState) => AppState | Partial<AppState> {
+  return (s) => {
+    if (!sessionKey) {
+      return s
+    }
+    const previous = s.chatDockLayoutBySessionId[sessionKey] ?? EMPTY_CHAT_DOCK_LAYOUT
+    const next = transition(previous)
+    if (next === previous) {
+      return s
+    }
+    return {
+      chatDockLayoutBySessionId: replaceRecordEntries(s.chatDockLayoutBySessionId, [
+        [sessionKey, next]
+      ])
+    }
+  }
+}
+
+export function createUiDockActions(set: UISliceSet, _get: UISliceGet): ChatDockActions {
+  return {
+    chatDockLayoutBySessionId: {},
+
+    openChatDockKind: (sessionKey, kind, zone, id) =>
+      set(transitionDockLayout(sessionKey, (layout) => openDockKind(layout, kind, zone, id))),
+
+    closeChatDockTab: (sessionKey, tabId) =>
+      set(transitionDockLayout(sessionKey, (layout) => closeDockTab(layout, tabId))),
+
+    closeOtherChatDockTabs: (sessionKey, tabId) =>
+      set(transitionDockLayout(sessionKey, (layout) => closeOtherDockTabs(layout, tabId))),
+
+    closeAllChatDockTabs: (sessionKey, zone) =>
+      set(transitionDockLayout(sessionKey, (layout) => closeAllDockTabs(layout, zone))),
+
+    moveChatDockTab: (sessionKey, tabId, zone) =>
+      set(transitionDockLayout(sessionKey, (layout) => moveDockTab(layout, tabId, zone))),
+
+    reorderChatDockTab: (sessionKey, zone, tabId, delta) =>
+      set(transitionDockLayout(sessionKey, (layout) => reorderDockTab(layout, zone, tabId, delta))),
+
+    setChatDockZoneActive: (sessionKey, zone, tabId) =>
+      set(transitionDockLayout(sessionKey, (layout) => setDockZoneActive(layout, zone, tabId))),
+
+    setChatDockZoneSize: (sessionKey, zone, ratio) =>
+      set(transitionDockLayout(sessionKey, (layout) => setDockZoneSize(layout, zone, ratio))),
+
+    setChatDockExpandedZone: (sessionKey, zone) =>
+      set(transitionDockLayout(sessionKey, (layout) => setDockExpandedZone(layout, zone))),
+
+    setChatDockVisible: (sessionKey, visible) =>
+      set(transitionDockLayout(sessionKey, (layout) => setDockVisible(layout, visible)))
+  }
+}
