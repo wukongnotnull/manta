@@ -13,12 +13,15 @@ export function NativeChatSidePanelFileTree({
   worktreeId,
   root,
   selectedPath,
-  onOpenFile
+  onOpenFile,
+  fill
 }: {
   worktreeId: string
   root: string
   selectedPath: string | null
   onOpenFile: (path: string) => void
+  /** With no preview beside it, the tree takes a narrow panel's whole width. */
+  fill?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
   const showDotfiles = useAppStoreEntry('showDotfilesByWorktree', worktreeId) ?? true
@@ -74,7 +77,14 @@ export function NativeChatSidePanelFileTree({
   }
 
   return (
-    <div className="flex w-[220px] shrink-0 flex-col gap-1.5 border-l border-chat-composer-border p-2">
+    <div
+      className={cn(
+        'flex flex-col gap-1.5 border-chat-composer-border p-2',
+        fill
+          ? 'min-w-0 flex-1 @md:w-[220px] @md:flex-none @md:border-l'
+          : 'w-[220px] shrink-0 border-l'
+      )}
+    >
       <input
         type="text"
         value={filter}

@@ -1,16 +1,9 @@
 import { useCallback } from 'react'
 import type { DockZoneId } from './chat-dock-layout-state'
-import { maxColumnZoneWidthPx } from './dock-zone-chat-reserve'
+import { clampDockZoneResizePx, isBandZone } from './dock-zone-sizing'
 
 const DRAG_THRESHOLD_PX = 4
 const KEYBOARD_RESIZE_STEP_PX = 16
-
-const MIN_RATIO = 0.1
-const MAX_RATIO = 0.8
-
-function clampRatio(ratio: number): number {
-  return Math.min(MAX_RATIO, Math.max(MIN_RATIO, ratio))
-}
 
 /** Pointer delta in px toward growing the zone, by which edge its resizer sits on. */
 function zoneDelta(zone: DockZoneId, rect: DOMRect, clientX: number, clientY: number): number {
@@ -27,14 +20,21 @@ function zoneDelta(zone: DockZoneId, rect: DOMRect, clientX: number, clientY: nu
   }
 }
 
-function otherZonesWidth(row: HTMLElement | null, own: HTMLElement | null): number {
-  let width = 0
-  for (const zone of row?.querySelectorAll<HTMLElement>('[data-chat-dock-zone]') ?? []) {
-    if (zone !== own) {
-      width += zone.getBoundingClientRect().width
+/** What the other zones on this zone's axis take of the container it is measured against. */
+function otherZonesSize(
+  container: HTMLElement | null,
+  own: HTMLElement | null,
+  band: boolean
+): number {
+  let size = 0
+  for (const zone of container?.querySelectorAll<HTMLElement>('[data-chat-dock-zone]') ?? []) {
+    const zoneIsBand = zone.dataset.chatDockZone === 'top' || zone.dataset.chatDockZone === 'bottom'
+    if (zone !== own && zoneIsBand === band) {
+      const rect = zone.getBoundingClientRect()
+      size += band ? rect.height : rect.width
     }
   }
-  return width
+  return size
 }
 
 export function DockZoneResizer({
@@ -59,12 +59,10 @@ export function DockZoneResizer({
       if (!span || span <= 0) {
         return
       }
-      const maxPx = horizontal
-        ? maxColumnZoneWidthPx(span, otherZonesWidth(containerRef.current, zoneRef.current))
-        : span
-      setSize(clampRatio(Math.min(px, maxPx) / span))
+      const others = otherZonesSize(containerRef.current, zoneRef.current, isBandZone(zone))
+      setSize(clampDockZoneResizePx(zone, px, span, others) / span)
     },
-    [containerRef, horizontal, setSize, zoneRef]
+    [containerRef, horizontal, setSize, zone, zoneRef]
   )
   const startResize = (event: React.PointerEvent<HTMLDivElement>): void => {
     if (event.button !== 0) {

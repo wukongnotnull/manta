@@ -28,7 +28,13 @@ import {
 } from './chat-dock-layout-state'
 import { DockZone } from './DockZone'
 import { dockZoneLabel } from './DockZoneTabButton'
-import { CHAT_RESERVED_MIN_WIDTH, columnZoneMinWidth } from './dock-zone-chat-reserve'
+import {
+  CHAT_RESERVED_MIN_HEIGHT,
+  CHAT_RESERVED_MIN_WIDTH,
+  dockZoneDefaultBasis,
+  dockZoneMinSize,
+  isBandZone
+} from './dock-zone-sizing'
 import { useTranslate } from '@/i18n/use-translate'
 import { useDockZoneFileCoordination } from './DockZoneContent'
 
@@ -111,8 +117,6 @@ function cornerZone(layout: ChatDockLayout): DockZoneId | null {
  * middle row beside the conversation. Zones with no tab render nothing; hiding the master switch
  * keeps every zone mounted so terminal and browser guests survive.
  */
-const COLUMN_ZONES = ['left', 'side', 'right'] as const satisfies readonly DockZoneId[]
-
 export function ChatDockSurface({
   sessionKey,
   worktreeId,
@@ -154,9 +158,9 @@ export function ChatDockSurface({
   const expandedZone = layout.expandedZone
   const corner = cornerZone(layout)
   const launcher = shouldShowDockLauncher(layout)
-  const columnMinWidth = columnZoneMinWidth(
-    COLUMN_ZONES.filter((zone) => layout.zones[zone]).length
-  )
+  const openZones = DOCK_ZONE_IDS.filter((zone) => layout.zones[zone])
+  const minSizeOf = (zone: DockZoneId): string =>
+    dockZoneMinSize(zone, openZones.filter((open) => isBandZone(open) === isBandZone(zone)).length)
 
   const renderZone = (zone: DockZoneId): React.JSX.Element | null => {
     const zoneState = layout.zones[zone]
@@ -181,7 +185,7 @@ export function ChatDockSurface({
           zoneVisible={layout.visible && !hiddenByExpand}
           expanded={expanded}
           showHideButton={corner === zone}
-          columnMinWidth={columnMinWidth}
+          minSize={minSizeOf(zone)}
         />
       </div>
     )
@@ -194,7 +198,13 @@ export function ChatDockSurface({
       data-chat-dock-surface=""
     >
       {renderZone('top')}
-      <div ref={rowRef} className="flex min-h-0 min-w-0 flex-1 flex-row">
+      <div
+        ref={rowRef}
+        className="flex min-h-0 min-w-0 flex-1 flex-row"
+        style={{
+          minHeight: expandedZone && isBandZone(expandedZone) ? undefined : CHAT_RESERVED_MIN_HEIGHT
+        }}
+      >
         {renderZone('left')}
         <div
           className={
@@ -209,7 +219,7 @@ export function ChatDockSurface({
             aria-label={dockZoneLabel(t, 'side')}
             data-chat-dock-zone="side"
             className="flex min-h-0 min-w-0 flex-col border-l border-chat-composer-border bg-chat-canvas"
-            style={{ flex: '0 1 28%', minWidth: columnMinWidth }}
+            style={{ flex: `0 1 ${dockZoneDefaultBasis('side')}`, minWidth: minSizeOf('side') }}
           >
             <SidePanelLauncher
               worktreeId={worktreeId}

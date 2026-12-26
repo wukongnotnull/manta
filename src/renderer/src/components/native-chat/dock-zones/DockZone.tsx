@@ -23,6 +23,7 @@ import type { ChatDockLayout, DockZoneState, DockZoneId } from './chat-dock-layo
 import { DockZoneContent, type DockZoneFileCoordination } from './DockZoneContent'
 import { DockZoneResizer } from './DockZoneResizer'
 import { DockZoneTabButton, dockZoneLabel } from './DockZoneTabButton'
+import { dockZoneDefaultBasis } from './dock-zone-sizing'
 
 export function useDockZoneCloseActions(
   sessionKey: string,
@@ -90,7 +91,7 @@ export function DockZone({
   zoneVisible,
   expanded,
   showHideButton,
-  columnMinWidth
+  minSize
 }: {
   zone: DockZoneId
   zoneState: DockZoneState
@@ -105,7 +106,7 @@ export function DockZone({
   zoneVisible: boolean
   expanded: boolean
   showHideButton: boolean
-  columnMinWidth: string
+  minSize: string
 }): React.JSX.Element {
   const t = useTranslate()
   const zoneRef = useRef<HTMLElement | null>(null)
@@ -128,7 +129,7 @@ export function DockZone({
     zone: dockZoneLabel(t, zone)
   })
   const newTabLabel = t('components.native-chat.sidePanel.newTab', 'New tab')
-  const basis = size != null ? `${Math.round(size * 1000) / 10}%` : horizontal ? '30%' : '28%'
+  const basis = size != null ? `${Math.round(size * 1000) / 10}%` : dockZoneDefaultBasis(zone)
 
   return (
     <aside
@@ -146,8 +147,8 @@ export function DockZone({
       }`}
       style={{
         flex: expanded ? '1 1 100%' : `0 1 ${basis}`,
-        minWidth: horizontal || expanded ? undefined : columnMinWidth,
-        minHeight: !horizontal || expanded ? undefined : 120
+        minWidth: horizontal || expanded ? undefined : minSize,
+        minHeight: !horizontal || expanded ? undefined : minSize
       }}
     >
       {expanded ? null : (

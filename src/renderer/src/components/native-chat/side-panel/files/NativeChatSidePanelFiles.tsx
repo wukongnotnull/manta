@@ -278,7 +278,7 @@ export function NativeChatSidePanelFiles({
           </div>
         </div>
       ) : null}
-      <div className="flex min-h-0 flex-1">
+      <div className="@container flex min-h-0 flex-1">
         {previewPath ? (
           isEditableMarkdown && markdownFileId ? (
             <NativeChatSidePanelMarkdownEditor
@@ -303,7 +303,7 @@ export function NativeChatSidePanelFiles({
             </div>
           )
         ) : (
-          <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
+          <div className="hidden min-w-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center @md:flex">
             <FolderOpen className="mb-1.5 size-5 text-chat-hint" />
             <div className="text-sm font-medium text-chat-foreground-strong">
               {t('components.native-chat.sidePanel.filesEmptyTitle', 'Open files appear here')}
@@ -319,6 +319,7 @@ export function NativeChatSidePanelFiles({
             root={root}
             selectedPath={previewPath}
             onOpenFile={onOpenFile}
+            fill={!previewPath}
           />
         ) : null}
       </div>

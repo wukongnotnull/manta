@@ -239,11 +239,11 @@ export function NativeChatSidePanelChanges({
               type="button"
               variant="chat-tool"
               size="xs"
-              className="min-w-0"
+              className="min-w-0 shrink"
               aria-label={t('components.native-chat.sidePanel.diffScope', 'Diff scope')}
             >
               <span className="truncate text-chat-hint">{basename(target.worktreePath)}</span>
-              <span className="whitespace-nowrap text-chat-foreground-strong">
+              <span className="truncate text-chat-foreground-strong">
                 {branch ? `${branch} → ${scopeLabel}` : scopeLabel}
               </span>
               <ChevronDown className="size-3 text-chat-hint" />
@@ -264,6 +264,7 @@ export function NativeChatSidePanelChanges({
               type="button"
               variant="chat-tool"
               size="icon-sm"
+              className="shrink-0"
               aria-label={settingsLabel}
               title={settingsLabel}
             >
