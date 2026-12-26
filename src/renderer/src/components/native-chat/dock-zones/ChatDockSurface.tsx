@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useContext, useEffect, useMemo, useRef } from 'react'
 import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
 import { useAppStoreEntry, useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { useRuntimeHostStatusSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
@@ -16,6 +16,7 @@ import {
   type NativeChatSidePanelKind
 } from '../side-panel/native-chat-side-panel-state'
 import { closeNativeChatSidePanelBrowsers } from '../side-panel/browser/native-chat-side-panel-browser'
+import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
 import { SidePanelLauncher } from '../side-panel/NativeChatSidePanelLauncher'
 import { appStoreActions } from '@/store/actions'
 import {
@@ -121,6 +122,7 @@ export function ChatDockSurface({
   children: React.ReactNode
 }): React.JSX.Element {
   const layout = useAppStoreEntry('chatDockLayoutBySessionId', sessionKey) ?? EMPTY_CHAT_DOCK_LAYOUT
+  const ownerTabId = useContext(NativeChatViewTabContext)?.tabId ?? null
   const availableKinds = useAvailableDockKinds(worktreeId)
   const coordination = useDockZoneFileCoordination(worktreeId)
   const surfaceRef = useRef<HTMLDivElement | null>(null)
@@ -131,10 +133,10 @@ export function ChatDockSurface({
   const browserWasOpen = useRef(browserOpen)
   useEffect(() => {
     if (browserWasOpen.current && !browserOpen) {
-      closeNativeChatSidePanelBrowsers()
+      closeNativeChatSidePanelBrowsers({ ownerSessionKey: sessionKey, ownerTabId })
     }
     browserWasOpen.current = browserOpen
-  }, [browserOpen])
+  }, [browserOpen, ownerTabId, sessionKey])
 
   const filesOpen = tabs.some((tab) => tab.kind === 'files')
   const markdownOpen = tabs.some((tab) => tab.kind === 'markdown')

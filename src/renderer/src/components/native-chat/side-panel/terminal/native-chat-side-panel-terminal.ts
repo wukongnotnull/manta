@@ -2,8 +2,11 @@ import { ownWorkspaceValues } from '@/lib/workspace/ownership/own-workspace-entr
 import type { TerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-types'
 import { isEmbeddedTerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-embedded'
 import { closeTerminalTab } from '@/components/terminal/tab-lifecycle/terminal-tab-actions'
+import { RUNNING_CLOSE_PROBE_TIMEOUT_MS } from '@/components/terminal/tab-lifecycle/terminal-close-ptys'
+import { probePtyRunningWork } from '@/components/terminal/tab-lifecycle/pty-running-work-probe'
 import { appStoreActions } from '@/store/actions'
 import { useAppStore } from '@/store/index'
+import { collectEmbeddedTerminalLivePtyIds } from '@/store/terminals/sleep/embedded-terminal-sleep'
 import { DRAFT_EMBEDDED_OWNER_SESSION_KEY } from '../../../../../../shared/native-chat/embedded-owner-session-key'
 
 export function isNativeChatSidePanelTerminal(tab: {
@@ -78,23 +81,29 @@ export function ensureNativeChatSidePanelTerminal(
   })
 }
 
-function embeddedTerminalRows(ownerTabId?: string): TerminalTab[] {
-  return ownWorkspaceValues(useAppStore.getState().tabsByWorktree).flatMap((tabs) =>
-    tabs.filter(
-      (tab) =>
-        isNativeChatSidePanelTerminal(tab) &&
-        (ownerTabId === undefined || tab.embeddedOwnerTabId === ownerTabId)
+function embeddedTerminalRows(owner?: NativeChatEmbeddedTerminalOwner): TerminalTab[] {
+  if (!owner) {
+    return ownWorkspaceValues(useAppStore.getState().tabsByWorktree).flatMap((tabs) =>
+      tabs.filter(isNativeChatSidePanelTerminal)
     )
-  )
+  }
+  return ownWorkspaceValues(useAppStore.getState().tabsByWorktree).flatMap((tabs) => {
+    const row = selectNativeChatSidePanelTerminal(tabs, owner)
+    return row ? [row] : []
+  })
 }
 
 export function closeNativeChatSidePanelTerminals(args?: {
+  owner?: NativeChatEmbeddedTerminalOwner
   ownerTabId?: string
   skipRunningProcessConfirm?: boolean
   onAllClosed?: () => void
   onCancel?: () => void
 }): void {
-  const rows = embeddedTerminalRows(args?.ownerTabId)
+  const owner =
+    args?.owner ??
+    (args?.ownerTabId ? { ownerTabId: args.ownerTabId, ownerSessionKey: null } : undefined)
+  const rows = embeddedTerminalRows(owner)
   if (rows.length === 0) {
     args?.onAllClosed?.()
     return
@@ -123,4 +132,84 @@ export function closeNativeChatSidePanelTerminals(args?: {
       onCancel: canceledClose
     })
   }
+}
+
+function rowOwnedByClosedChat(tab: TerminalTab, owner: NativeChatEmbeddedTerminalOwner): boolean {
+  if (owner.ownerSessionKey && tab.embeddedOwnerSessionKey === owner.ownerSessionKey) {
+    return true
+  }
+  return Boolean(owner.ownerTabId && tab.embeddedOwnerTabId === owner.ownerTabId && canRekey(tab))
+}
+
+function embeddedTerminalRowById(tabId: string): TerminalTab | null {
+  for (const tabs of ownWorkspaceValues(useAppStore.getState().tabsByWorktree)) {
+    const row = tabs.find((tab) => tab.id === tabId && isNativeChatSidePanelTerminal(tab))
+    if (row) {
+      return row
+    }
+  }
+  return null
+}
+
+function nativeChatSessionHasOpenView(sessionId: string): boolean {
+  return Object.values(useAppStore.getState().unifiedTabsByWorktree ?? {}).some((tabs) =>
+    tabs.some((tab) => tab.contentType === 'agent-session' && tab.entityId === sessionId)
+  )
+}
+
+async function retireEmbeddedTerminalIfIdle(
+  row: TerminalTab,
+  args: {
+    owner: NativeChatEmbeddedTerminalOwner
+    sessionId?: string
+    isSessionStillClosed?: () => boolean
+  }
+): Promise<void> {
+  const ptyIds = collectEmbeddedTerminalLivePtyIds(useAppStore.getState(), row)
+  if (ptyIds.length === 0) {
+    return
+  }
+  const probes = await probePtyRunningWork(ptyIds, { timeoutMs: RUNNING_CLOSE_PROBE_TIMEOUT_MS })
+  if (probes.some((probe) => probe.timedOut || probe.verdict !== 'exited')) {
+    return
+  }
+  if (args.isSessionStillClosed && !args.isSessionStillClosed()) {
+    return
+  }
+  if (args.sessionId && nativeChatSessionHasOpenView(args.sessionId)) {
+    return
+  }
+  const current = embeddedTerminalRowById(row.id)
+  if (!current || !rowOwnedByClosedChat(current, args.owner)) {
+    return
+  }
+  try {
+    await useAppStore.getState().retireIdleEmbeddedTerminalPtys(row.id, ptyIds)
+  } catch (error) {
+    if (!String(error).includes('embedded_terminal_binding_changed')) {
+      console.warn('[native-chat-terminal] idle embedded terminal retirement failed', error)
+    }
+  }
+}
+
+/** Chat-view close parks only proven-idle shells; live or unverifiable work stays running. */
+export async function retireNativeChatSidePanelTerminalsForClosedChat(args: {
+  ownerTabId: string | null
+  ownerSessionKey: string | null
+  sessionId?: string
+  isSessionStillClosed?: () => boolean
+}): Promise<void> {
+  const owner = { ownerTabId: args.ownerTabId, ownerSessionKey: args.ownerSessionKey }
+  const rows = ownWorkspaceValues(useAppStore.getState().tabsByWorktree).flatMap((tabs) =>
+    tabs.filter((tab) => isNativeChatSidePanelTerminal(tab) && rowOwnedByClosedChat(tab, owner))
+  )
+  await Promise.all(
+    rows.map((row) =>
+      retireEmbeddedTerminalIfIdle(row, {
+        owner,
+        ...(args.sessionId ? { sessionId: args.sessionId } : {}),
+        ...(args.isSessionStillClosed ? { isSessionStillClosed: args.isSessionStillClosed } : {})
+      })
+    )
+  )
 }

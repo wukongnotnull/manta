@@ -77,12 +77,20 @@ export function ensureNativeChatSidePanelBrowser(
   })
 }
 
-export function closeNativeChatSidePanelBrowsers(): void {
-  for (const workspaces of ownWorkspaceValues(useAppStore.getState().browserTabsByWorktree)) {
-    for (const workspace of workspaces) {
-      if (isNativeChatSidePanelBrowser(workspace)) {
-        appStoreActions.closeBrowserTab(workspace.id, { reason: 'cleanup' })
-      }
-    }
+function embeddedBrowserRows(owner?: NativeChatEmbeddedBrowserOwner): BrowserWorkspace[] {
+  if (!owner) {
+    return ownWorkspaceValues(useAppStore.getState().browserTabsByWorktree).flatMap((workspaces) =>
+      workspaces.filter(isNativeChatSidePanelBrowser)
+    )
+  }
+  return ownWorkspaceValues(useAppStore.getState().browserTabsByWorktree).flatMap((workspaces) => {
+    const row = selectNativeChatSidePanelBrowser(workspaces, owner)
+    return row ? [row] : []
+  })
+}
+
+export function closeNativeChatSidePanelBrowsers(owner?: NativeChatEmbeddedBrowserOwner): void {
+  for (const workspace of embeddedBrowserRows(owner)) {
+    appStoreActions.closeBrowserTab(workspace.id, { reason: 'cleanup' })
   }
 }

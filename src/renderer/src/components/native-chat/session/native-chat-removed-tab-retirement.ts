@@ -12,7 +12,10 @@ import { retireNativeChatSubagentViews } from '../subagents/native-chat-open-sub
 import { releaseRemovedChatTabsLater } from './native-chat-removed-tab-releaser'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { WorktreeRuntimeOwnerState } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
-import { structuredAgentSessionTargetForTab } from '@/runtime/native-chat/session-ownership/structured-agent-session-owner'
+import {
+  structuredAgentSessionOwnerForTab,
+  structuredAgentSessionTargetForTab
+} from '@/runtime/native-chat/session-ownership/structured-agent-session-owner'
 import { disposeStructuredSessionSelection } from '@/lib/agent-session/options/structured-agent-session-selection-controller'
 import { disposeOrchestrationSessionWorkers } from '@/lib/orchestration-session-workers'
 import { releaseRecordedStructuredAgentSessionSends } from './structured/delivery/structured-agent-session-pending-sends'
@@ -28,13 +31,6 @@ export function retireNativeChatTab(
   /** Resolves an unstamped legacy tab's host the way its view registered it. */
   ownerState: WorktreeRuntimeOwnerState
 ): void {
-  // Lazy: the store imports this module, and the panel terminal closer reads the store back.
-  void import('../side-panel/terminal/native-chat-side-panel-terminal').then((m) =>
-    m.closeNativeChatSidePanelTerminals({
-      ownerTabId: tab.id,
-      skipRunningProcessConfirm: true
-    })
-  )
   const host = parseExecutionHostId(tab.executionHostId)
   if (host?.kind === 'runtime') {
     forgetDirectlyOpenedChat(host.environmentId, tab.worktreeId, tab.entityId, tab.id)
@@ -58,6 +54,15 @@ export function retireNativeChatTab(
   ) {
     return
   }
+  const owner = structuredAgentSessionOwnerForTab(ownerState, tab)
+  // Lazy: the store imports this module, and the panel terminal lifecycle reads the store back.
+  void import('../side-panel/terminal/native-chat-side-panel-terminal').then((m) =>
+    m.retireNativeChatSidePanelTerminalsForClosedChat({
+      ownerTabId: tab.id,
+      ownerSessionKey: owner ? `${owner}:${tab.entityId}` : null,
+      sessionId: tab.entityId
+    })
+  )
   // A never-shown chat's owner has no holder to release it; a held one releases itself on unmount.
   releaseUnusedStructuredReadOwner(tab.entityId, target, tab.executionHostId ?? '')
   if (target) {

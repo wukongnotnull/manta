@@ -17,6 +17,7 @@ import { createTerminalPtyReleaseActions } from './pty/terminal-pty-release'
 import { createTerminalUnverifiedPtyLossActions } from './pty/terminal-unverified-pty-loss'
 import { createTerminalDisownedPtySourceActions } from './pty/terminal-disowned-pty-sources'
 import { createTerminalPaneHibernationActions } from './sleep/terminal-pane-hibernation'
+import { createEmbeddedTerminalSleepActions } from './sleep/embedded-terminal-sleep'
 import { createTerminalShutdownActions } from './sleep/terminal-shutdown'
 import { createTerminalRestartActions } from './pty/terminal-restart-state'
 import { createTerminalLayoutActions } from './layout/terminal-layout-state'
@@ -104,6 +105,7 @@ export const createTerminalSlice: (
   ...createTerminalUnverifiedPtyLossActions(set),
   ...createTerminalDisownedPtySourceActions(set),
   ...createTerminalPaneHibernationActions(set, get),
+  ...createEmbeddedTerminalSleepActions(set, get),
   ...createTerminalShutdownActions(set, get),
   ...createTerminalRestartActions(set, get),
   ...createTerminalLayoutActions(set, get),

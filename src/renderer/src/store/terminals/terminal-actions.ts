@@ -184,6 +184,8 @@ export type TerminalActions = {
       stillEligible?: () => Promise<boolean>
     }
   ) => Promise<void>
+  /** Stops proven-idle embedded dock PTYs while keeping their backing row and scrollback restorable. */
+  retireIdleEmbeddedTerminalPtys: (tabId: string, expectedPtyIds: string[]) => Promise<void>
   suppressPtyExit: (ptyId: string) => void
   consumeSuppressedPtyExit: (ptyId: string) => boolean
   isPtyShutdownPending: (ptyId: string) => boolean

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useContext, useEffect, useMemo, useRef } from 'react'
 import { Maximize2, Minimize2, PanelRight, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -18,6 +18,7 @@ import {
   nativeChatSidePanelKindLabel
 } from '../side-panel/native-chat-side-panel-kinds'
 import { closeNativeChatSidePanelTerminals } from '../side-panel/terminal/native-chat-side-panel-terminal'
+import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
 import type { ChatDockLayout, DockZoneState, DockZoneId } from './chat-dock-layout-state'
 import { DockZoneContent, type DockZoneFileCoordination } from './DockZoneContent'
 import { DockZoneResizer } from './DockZoneResizer'
@@ -32,7 +33,9 @@ export function useDockZoneCloseActions(
   closeOtherTabs: (tabId: string) => void
   closeAllTabs: () => void
 } {
+  const ownerTabId = useContext(NativeChatViewTabContext)?.tabId ?? null
   return useMemo(() => {
+    const owner = { ownerSessionKey: sessionKey, ownerTabId }
     const isTerminal = (tabId: string): boolean =>
       zoneState?.tabs.find((tab) => tab.id === tabId)?.kind === 'terminal'
     const otherTerminalOpen = (tabId: string): boolean =>
@@ -42,6 +45,7 @@ export function useDockZoneCloseActions(
       closeTab: (tabId) => {
         if (isTerminal(tabId)) {
           closeNativeChatSidePanelTerminals({
+            owner,
             onAllClosed: () => appStoreActions.closeChatDockTab(sessionKey, tabId)
           })
           return
@@ -51,6 +55,7 @@ export function useDockZoneCloseActions(
       closeOtherTabs: (tabId) => {
         if (otherTerminalOpen(tabId)) {
           closeNativeChatSidePanelTerminals({
+            owner,
             onAllClosed: () => appStoreActions.closeOtherChatDockTabs(sessionKey, tabId)
           })
           return
@@ -60,6 +65,7 @@ export function useDockZoneCloseActions(
       closeAllTabs: () => {
         if (anyTerminalOpen) {
           closeNativeChatSidePanelTerminals({
+            owner,
             onAllClosed: () => appStoreActions.closeAllChatDockTabs(sessionKey, zone)
           })
           return
@@ -67,7 +73,7 @@ export function useDockZoneCloseActions(
         appStoreActions.closeAllChatDockTabs(sessionKey, zone)
       }
     }
-  }, [sessionKey, zone, zoneState])
+  }, [ownerTabId, sessionKey, zone, zoneState])
 }
 
 export function DockZone({
