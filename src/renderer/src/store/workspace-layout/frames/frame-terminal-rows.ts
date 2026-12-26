@@ -28,7 +28,8 @@ const WINDOW_TERMINAL_TAB_FIELDS = [
   'restoredFromSession',
   'agentLaunchPane',
   'embeddedIn',
-  'embeddedOwnerTabId'
+  'embeddedOwnerTabId',
+  'embeddedOwnerSessionKey'
 ] as const satisfies readonly (keyof TerminalTab)[]
 
 const WINDOW_TERMINAL_TAB_FIELD_SET = new Set<string>(WINDOW_TERMINAL_TAB_FIELDS)

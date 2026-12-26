@@ -34,6 +34,7 @@ import {
   type FrameEditorDraftStoreState
 } from './frame-editor-draft-patch'
 import { buildLayoutFrameTerminalPatch, keyedDraft, mergeById } from './frame-terminal-rows'
+import { withoutEmbeddedTerminalFramePromotion } from './frame-embedded-terminal-promotion'
 import {
   advanceFrameOutsideIndexesIfWarm,
   shownEditorEntityOutside,
@@ -92,7 +93,11 @@ export function buildLayoutFrameStorePatch(
   held: HeldDrawnTabs = NO_HELD_TABS
 ): Partial<LayoutFrameStoreState & DroppedTabRecordsState> {
   advanceFrameOutsideIndexesIfWarm(state)
-  const built = withHeldTabsAsDrawn(state, frameSlices, keys, held)
+  const built = withoutEmbeddedTerminalFramePromotion(
+    state,
+    withHeldTabsAsDrawn(state, frameSlices, keys, held),
+    keys
+  )
   const patch: Partial<LayoutFrameStoreState & DroppedTabRecordsState> = {}
   const keyedThrough = <V>(
     slice: KeyedSlice,

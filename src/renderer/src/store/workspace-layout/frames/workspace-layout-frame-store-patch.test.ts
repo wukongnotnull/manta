@@ -107,6 +107,91 @@ describe('buildLayoutFrameStorePatch', () => {
     expect(after.ptyIdsByTabId['embedded-terminal']).toEqual(['pty-embedded'])
   })
 
+  it('does not let a runtime-spilled frame promote embedded terminal backing into workspace tabs', () => {
+    const embedded = {
+      ...tab('embedded-terminal', 'a'),
+      ptyId: 'pty-embedded',
+      embeddedIn: 'native-chat-side-panel' as const,
+      embeddedOwnerTabId: 'chat-tab',
+      embeddedOwnerSessionKey: 'local:session-1'
+    }
+    const layout = {
+      root: { type: 'leaf' as const, leafId: 'embedded-leaf' },
+      activeLeafId: 'embedded-leaf',
+      expandedLeafId: null,
+      ptyIdsByLeafId: { 'embedded-leaf': 'pty-embedded' }
+    }
+    const keptUnified: Tab = {
+      id: 'kept',
+      entityId: 'kept',
+      groupId: 'group-a',
+      worktreeId: 'a',
+      contentType: 'terminal',
+      label: 'kept',
+      customLabel: null,
+      color: null,
+      sortOrder: 0,
+      createdAt: 1
+    }
+    const spilledUnified: Tab = {
+      ...keptUnified,
+      id: 'embedded-terminal',
+      entityId: 'embedded-terminal',
+      label: 'Terminal 2',
+      sortOrder: 1,
+      createdAt: 2
+    }
+    const keptGroup: TabGroup = {
+      id: 'group-a',
+      worktreeId: 'a',
+      activeTabId: 'kept',
+      tabOrder: ['kept'],
+      recentTabIds: ['kept']
+    }
+    const state = {
+      ...storeState({ a: [tab('kept', 'a'), embedded] }),
+      unifiedTabsByWorktree: { a: [keptUnified] },
+      groupsByWorktree: { a: [keptGroup] },
+      layoutByWorktree: { a: { type: 'leaf' as const, groupId: 'group-a' } },
+      activeGroupIdByWorktree: { a: 'group-a' },
+      terminalLayoutsByTabId: { 'embedded-terminal': layout },
+      ptyIdsByTabId: { 'embedded-terminal': ['pty-embedded'] }
+    }
+    const spilledRow = {
+      ...tab('embedded-terminal', 'a'),
+      ptyId: 'pty-embedded',
+      title: 'Terminal 2'
+    }
+    const spilledGroup = {
+      ...keptGroup,
+      tabOrder: ['kept', 'embedded-terminal'],
+      recentTabIds: ['kept', 'embedded-terminal']
+    }
+    const built = {
+      ...frame({ a: [tab('kept', 'a'), spilledRow] }),
+      unifiedTabsByWorktree: { a: [keptUnified, spilledUnified] },
+      groupsByWorktree: { a: [spilledGroup] },
+      layoutByWorktree: { a: { type: 'leaf' as const, groupId: 'group-a' } },
+      activeGroupIdByWorktree: { a: 'group-a' },
+      terminalLayoutsByTabId: { 'embedded-terminal': layout }
+    }
+
+    const patch = buildLayoutFrameStorePatch(state, built, ['a'])
+    const after = { ...state, ...patch }
+
+    expect(after.unifiedTabsByWorktree.a?.map((entry) => entry.id)).toEqual(['kept'])
+    expect(after.groupsByWorktree.a?.[0]?.tabOrder).toEqual(['kept'])
+    expect(after.groupsByWorktree.a?.[0]?.recentTabIds).toEqual(['kept'])
+    expect(after.groupsByWorktree.a?.[0]?.activeTabId).toBe('kept')
+    expect(after.tabsByWorktree.a?.find((row) => row.id === 'embedded-terminal')).toMatchObject({
+      embeddedIn: 'native-chat-side-panel',
+      embeddedOwnerTabId: 'chat-tab',
+      embeddedOwnerSessionKey: 'local:session-1',
+      ptyId: 'pty-embedded'
+    })
+    expect(after.terminalLayoutsByTabId['embedded-terminal']).toEqual(layout)
+  })
+
   it('keeps embedded browser backing records outside layout frames', () => {
     const embedded = {
       id: 'embedded-browser',
