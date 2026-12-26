@@ -59,6 +59,8 @@ export type PtySpawnIpcArgs = {
   // Persist pane binding before returning spawn so an abrupt app kill cannot lose daemon history.
   tabId?: string
   leafId?: string
+  // Only `true` counts: a chat dock's backing terminal, which gets no layout row.
+  embeddedBacking?: unknown
   // Explicit restart must replace a live owner that ordinary spawn would reattach.
   replacesPtyId?: string
   // Validate untyped placement only through parseTerminalPanePlacement.

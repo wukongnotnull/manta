@@ -84,6 +84,7 @@ export const ptySessionControlApi = {
     initiallyHidden?: boolean
     tabId?: string
     leafId?: string
+    embeddedBacking?: true
     replacesPtyId?: string
     placement?: TerminalPanePlacement
     spawnIntent?: SpawnIntent

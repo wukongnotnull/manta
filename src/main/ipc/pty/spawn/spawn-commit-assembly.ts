@@ -104,6 +104,8 @@ export type PtySpawnCommitInput = {
     launchedAgent: TuiAgent | null
     /** Neither a reattach nor an adoption of a live pane's process. */
     freshSpawn: boolean
+    /** A chat dock's backing terminal, which main's layout never holds. */
+    embeddedBacking?: true
   }
   preAllocatedHandle: string | null | undefined
   spawnTiming?: PtySpawnTiming
@@ -183,6 +185,7 @@ export async function commitPtySpawn(input: PtySpawnCommitInput): Promise<PtySpa
             ...(registration.launchedAgent ? { launchedAgent: registration.launchedAgent } : {}),
             ...(providerReattachLaunchIdentity ? { providerReattachLaunchIdentity } : {}),
             ...(registration.freshSpawn ? { freshSpawn: true as const } : {}),
+            ...(registration.embeddedBacking ? { embeddedBacking: true as const } : {}),
             ...reattachLaunchBinding(result)
           }
         : undefined,

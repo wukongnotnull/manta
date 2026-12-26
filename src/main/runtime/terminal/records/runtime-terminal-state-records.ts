@@ -126,6 +126,8 @@ export type RuntimePtyWorktreeRecord = RuntimeTerminalTailState & {
   readonly worktreeInferredFromCwd?: true
   readonly connectionId: string | null
   runtimeSessionOwned: boolean
+  /** A chat dock's hidden backing terminal: no layout pane holds it and no tab is made for it. */
+  embeddedBacking?: true
   readonly isWsl: boolean | null
   readonly wslDistro: string | null
   /** Window-owned builds only (L80): read through paneOfPty; layout-owner records never carry it. */

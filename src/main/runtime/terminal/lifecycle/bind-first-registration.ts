@@ -4,17 +4,18 @@ import { parseExecutionHostId } from '../../../../shared/execution-host/executio
 import type { WorkspaceSessionPartitionId } from '../../../../shared/workspace-session/teammate-homes-session-partition'
 
 export function assertPaneBoundAtRegistration(
-  ptyId: string,
+  pty: { ptyId: string; embeddedBacking?: true },
   claimedPaneKey: string,
   boundPaneKey: string | null
 ): void {
   if (import.meta.env.MODE !== 'test' && import.meta.env.MODE !== 'development') {
     return
   }
-  if (boundPaneKey !== null) {
+  // A chat dock's backing terminal is held by its dock, never by a layout pane.
+  if (boundPaneKey !== null || pty.embeddedBacking) {
     return
   }
-  const message = `pane_unbound_at_registration: ${ptyId} registered for ${claimedPaneKey} before main's layout bound it`
+  const message = `pane_unbound_at_registration: ${pty.ptyId} registered for ${claimedPaneKey} before main's layout bound it`
   if (import.meta.env.MODE === 'test') {
     throw new Error(message)
   }

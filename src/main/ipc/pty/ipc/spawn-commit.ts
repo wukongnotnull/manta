@@ -55,7 +55,8 @@ export async function commitPtyIpcSpawn(ctx: PtyIpcSpawnState): Promise<PtySpawn
           incarnationId: ctx.result.incarnationId
         }),
         launchedAgent: freshSpawn ? resolveLaunchedAgent(args.command, args.launchAgent) : null,
-        freshSpawn
+        freshSpawn,
+        ...(args.embeddedBacking === true ? { embeddedBacking: true as const } : {})
       },
       preAllocatedHandle: ctx.preAllocatedHandle,
       spawnTiming: ctx.spawnTiming,
@@ -100,6 +101,7 @@ function ipcSpawnPaneBinding(ctx: PtyIpcSpawnState): PtySpawnPaneBinding | undef
       ...(startupCwd ? { startupCwd } : {}),
       ...(placement ? { placement } : {}),
       ...(ctx.paneSpawnOperation?.mustExist ? { mayCreate: false } : {}),
+      ...(args.embeddedBacking === true ? { embeddedBacking: true as const } : {}),
       origin: spawnCommitBindingOrigin(ctx.result)
     },
     absentOwner: ctx.paneSpawnOperation?.absentOwner,

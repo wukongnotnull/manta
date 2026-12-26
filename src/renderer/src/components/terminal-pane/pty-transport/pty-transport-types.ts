@@ -367,6 +367,8 @@ export type IpcPtyTransportOptions = {
   worktreeId?: string
   tabId?: string
   leafId?: string
+  /** A chat dock's backing terminal: main writes no layout row for it. */
+  embeddedBacking?: true
   /** Sent on fresh spawns only; a reattach names a PTY whose leaf main already knows. */
   placement?: TerminalPanePlacement
   activate?: boolean

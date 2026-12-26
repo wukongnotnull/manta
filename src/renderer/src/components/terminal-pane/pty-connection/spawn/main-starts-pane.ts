@@ -4,6 +4,14 @@ import { isRemoteClientLayoutWorkspace } from '@/runtime/workspace-layout/server
 import type { ConnectPanePtySession } from '../connect-pane-pty-session'
 import { paneStartOwner } from '@/store/terminals/tabs/creation/pane-start-owner'
 import { tabStartRunsInMain } from '@/store/terminals/tabs/creation/window-tab-start-in-main'
+import { isEmbeddedTerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-embedded'
+
+/** A chat dock's backing terminal: main's layout holds no pane for it, so the window starts it. */
+export function isEmbeddedTerminalPane(deps: { worktreeId: string; tabId: string }): boolean {
+  return isEmbeddedTerminalTab(
+    useAppStore.getState().tabsByWorktree[deps.worktreeId]?.find((tab) => tab.id === deps.tabId)
+  )
+}
 
 /** True when this pane belongs to a paired server advertising layout.remoteClient.v1 (server main owns starts/sleep). */
 export function isPureClientPairedPane(session: {
@@ -28,6 +36,9 @@ export function mainStartsPane(session: {
 }): boolean {
   // Main handed a twin's start back: the window starts it as today from then on.
   if (session.cacheKey !== undefined && paneStartOwner(session.cacheKey) === 'window') {
+    return false
+  }
+  if (isEmbeddedTerminalPane(session.deps)) {
     return false
   }
   const envId =

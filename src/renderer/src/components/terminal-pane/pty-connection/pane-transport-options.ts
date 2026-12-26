@@ -7,7 +7,7 @@ import { isWebTerminalSurfaceTabId } from '../../../../../shared/workspace-layou
 import { mirroredPaneResumeHint } from './startup/mirrored-pane-resume-hint'
 import { shouldRetainDisposedPaneSpawn } from './spawn/disposed-spawn-retention'
 import { findColdRestoreResumeSource } from './startup/cold-restore-resume-startup'
-import { mainStartsPane } from './spawn/main-starts-pane'
+import { isEmbeddedTerminalPane, mainStartsPane } from './spawn/main-starts-pane'
 import { requestTerminalPaneRecovery } from '../render-health/recovery/terminal-pane-recovery'
 import type { IpcPtyTransportOptions } from '../pty-transport/pty-transport-types'
 import { commandSessionOptions } from '@/lib/agent-session/launch/startup/command-session-options'
@@ -166,6 +166,7 @@ export function buildPaneTransportOptions(session: ConnectPanePtySession): IpcPt
     // Flush pane↔PTY binding before spawn reply so a SIGKILL cannot lose it.
     tabId: session.deps.tabId,
     leafId: session.pane.leafId,
+    ...(isEmbeddedTerminalPane(session.deps) ? { embeddedBacking: true as const } : {}),
     ...(session.deps.placement ? { placement: session.deps.placement } : {}),
     activate: session.deps.isActiveRef.current && session.deps.isVisibleRef.current,
     ...(session.shellOverride ? { shellOverride: session.shellOverride } : {}),

@@ -58,6 +58,7 @@ export abstract class OrcaRuntimeWithRegisterPty extends OrcaRuntimeWithDaemonLa
       }
       /** A newly started process, which runs no launch but an admitted one. */
       freshSpawn?: true
+      embeddedBacking?: true
       /** A reattach, with its host's launch note; none when the host keeps no notes (an older daemon, SSH). */
       reattach?: { launchNote?: DaemonLaunchNote | null }
     },
@@ -133,6 +134,7 @@ export abstract class OrcaRuntimeWithRegisterPty extends OrcaRuntimeWithDaemonLa
         : {}),
       ...(binding?.incarnationId ? { incarnationId: binding.incarnationId } : {})
     })
+    pty.embeddedBacking ||= binding?.embeddedBacking
     if (paneKey) {
       bindAgyTerminalAuthority(paneKey, ptyId)
     }
@@ -142,7 +144,7 @@ export abstract class OrcaRuntimeWithRegisterPty extends OrcaRuntimeWithDaemonLa
       this.store?.getWorkspaceSession &&
       !isRuntimeHostedWorkspace(this.tryGetWorkspaceSessionHostIdForWorktree(worktreeId))
     ) {
-      assertPaneBoundAtRegistration(ptyId, paneKey, this.paneOfPty(pty).paneKey)
+      assertPaneBoundAtRegistration(pty, paneKey, this.paneOfPty(pty).paneKey)
     }
     const hostScope = this.getOrchestrationCompatibilityHostScope(pty)
     if (paneKey && binding?.incarnationId && hostScope) {

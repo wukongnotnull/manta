@@ -92,6 +92,8 @@ export type PersistPtyBindingArgs = {
   placement?: TerminalPanePlacement
   /** Replacement without incarnationId clears the saved incarnation. */
   dropsIncarnation?: true
+  /** Chat-dock backing: the window saves it in embeddedBackingByWorktree, so no layout row is written. */
+  embeddedBacking?: true
 }
 
 const ptyBindingPersistenceOperationsContext = Symbol('PtyBindingPersistenceOperations')
@@ -179,6 +181,9 @@ export class PtyBindingPersistenceOperations {
           const args = typeof input === 'function' ? input() : input
           if (!args) {
             return { value: false, persist: false, writtenHostIds: [] }
+          }
+          if (args.embeddedBacking) {
+            return { value: true, persist: false, writtenHostIds: [] }
           }
           // Measure admitted execution after queue wait, before current-state checks; reuse on replay.
           span ??= startPtyBindingSpan({

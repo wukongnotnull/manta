@@ -82,6 +82,8 @@ export type PtyApi = PtyPaneAttachApi &
       // Main persists the pane-to-PTY binding before replying so SIGKILL cannot lose ownership.
       tabId?: string
       leafId?: string
+      // A chat dock's backing terminal: main writes no layout row for it.
+      embeddedBacking?: true
       // Stop this PTY before restarting; otherwise a live pane owner is reattached.
       replacesPtyId?: string
       // Which tab and leaf a fresh PTY joins; older mains ignore it.

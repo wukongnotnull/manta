@@ -15,7 +15,12 @@ import type { PtyPaneOf, PtyPaneSource } from '../surface/pty-pane-query'
 type PlacementPty = PtyPaneSource &
   Pick<
     RuntimePtyWorktreeRecord,
-    'incarnationId' | 'worktreeId' | 'connectionId' | 'runtimeSessionOwned' | 'connected'
+    | 'incarnationId'
+    | 'worktreeId'
+    | 'connectionId'
+    | 'runtimeSessionOwned'
+    | 'connected'
+    | 'embeddedBacking'
   >
 
 export type LiveTerminalPlacementPorts = {
@@ -56,6 +61,21 @@ function paneBoundPtyIds(ports: LiveTerminalPlacementPorts): Set<string> {
         }
       }
     }
+    // A chat dock's saved backing terminal is shown by its dock, before any window reattaches it.
+    for (const backing of Object.values(session?.embeddedBackingByWorktree ?? {})) {
+      for (const tab of backing.terminalTabs ?? []) {
+        if (tab.ptyId) {
+          bound.add(tab.ptyId)
+        }
+      }
+      for (const layout of Object.values(backing.terminalLayoutsByTabId ?? {})) {
+        for (const ptyId of Object.values(layout.ptyIdsByLeafId ?? {})) {
+          if (ptyId) {
+            bound.add(ptyId)
+          }
+        }
+      }
+    }
   }
   return bound
 }
@@ -79,6 +99,7 @@ function isPlacementCandidate(
     inventory.workspaceIds.has(pty.worktreeId) &&
     pty.connectionId === null &&
     !pty.runtimeSessionOwned &&
+    !pty.embeddedBacking &&
     pty.worktreeId !== FLOATING_TERMINAL_WORKTREE_ID &&
     !inventory.exitingPtyIds?.has(pty.ptyId)
   )
