@@ -7,24 +7,24 @@ import type { DevinUsageDimensionTotal, DevinUsageParsedEvent } from './types'
 // untouched so server-reported credits/ACUs surface without Orca-side pricing.
 const TOKEN_DIMENSION_UIDS = new Set(['input_tokens', 'output_tokens', 'cached_input_tokens'])
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
 function parseJsonObject(value: unknown): Record<string, unknown> | null {
   if (typeof value !== 'string') {
     return null
   }
   try {
-    const parsed = JSON.parse(value) as unknown
-    return typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)
-      ? (parsed as Record<string, unknown>)
-      : null
+    const parsed: unknown = JSON.parse(value)
+    return isRecord(parsed) ? parsed : null
   } catch {
     return null
   }
 }
 
 function asObject(value: unknown): Record<string, unknown> | null {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : null
+  return isRecord(value) ? value : null
 }
 
 function extractTimestamp(metadata: Record<string, unknown>, row: DevinUsageRow): string | null {

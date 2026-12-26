@@ -27,9 +27,9 @@ describe('fetchDevinRateLimits', () => {
         'https://server.codeium.com/exa.seat_management_pb.SeatManagementService/GetUserStatus'
       )
       expect(init?.method).toBe('POST')
-      const headers = init?.headers as Record<string, string>
-      expect(headers['Connect-Protocol-Version']).toBe('1')
-      expect(headers['Content-Type']).toBe('application/json')
+      const headers = new Headers(init?.headers)
+      expect(headers.get('Connect-Protocol-Version')).toBe('1')
+      expect(headers.get('Content-Type')).toBe('application/json')
       expect(JSON.parse(String(init?.body))).toMatchObject({
         metadata: { apiKey: 'secret-devin-api-key', ideName: 'devin-cli' }
       })

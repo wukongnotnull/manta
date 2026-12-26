@@ -176,7 +176,7 @@ const devinUsageStore: Partial<AppState> = {
 }
 
 function stubDevinUsageApi(state: DevinUsageScanState): void {
-  Reflect.set(window.api as object, 'devinUsage', {
+  Reflect.set(window.api, 'devinUsage', {
     getScanState: async () => state,
     setEnabled: async ({ enabled }: { enabled: boolean }) => ({ ...state, enabled }),
     refresh: async () => state,
