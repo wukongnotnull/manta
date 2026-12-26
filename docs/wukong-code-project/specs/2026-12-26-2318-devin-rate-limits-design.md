@@ -1,6 +1,6 @@
 # Devin 实时套餐配额展示（方案 C 第一期）设计 Spec
 
-Status: Draft（待用户审阅批准）
+Status: Confirmed（用户已批准）
 Last updated: 2026-12-26
 Issue：<https://github.com/wukongnotnull/manta/issues/55>
 
