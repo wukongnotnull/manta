@@ -154,9 +154,10 @@ export function useNativeChatSurface({
     },
     onKeyDown,
     onContextMenuCapture: (event: ReactMouseEvent<HTMLDivElement>) => {
-      // The side panel docks inside the chat surface but owns its own menus.
+      // The side panel and dock zones dock inside the chat surface but own their menus.
       if (!(
-        event.target instanceof Element && event.target.closest('[data-native-chat-side-panel]')
+        event.target instanceof Element &&
+        event.target.closest('[data-native-chat-side-panel], [data-chat-dock-zone]')
       )) {
         contextMenu.onContextMenuCapture(event)
       }

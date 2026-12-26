@@ -6,11 +6,9 @@ import type {
 import type { AgentSessionLatestTurn } from '../../../../../shared/agent-session/agent-session-wire'
 import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
 import { useContext, useMemo } from 'react'
-import { cn } from '@/lib/class-names'
 import { NativeChatActivityPanel } from './NativeChatActivityPanel'
 import { useNativeChatActivityOpen } from './native-chat-activity-open'
-import { NativeChatSidePanelDock } from '../side-panel/NativeChatSidePanelFrame'
-import { useNativeChatSidePanelState } from '../side-panel/native-chat-side-panel-state'
+import { ChatDockSurface } from '../dock-zones/ChatDockSurface'
 import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
 import {
   NativeChatEmbeddedSideChatContext,
@@ -39,12 +37,10 @@ export function NativeChatActivityFrame({
   children: React.ReactNode
 }): React.JSX.Element {
   const [open] = useNativeChatActivityOpen()
-  const [sidePanelState] = useNativeChatSidePanelState()
   // A side chat drawn in the side panel must not draw that panel again inside itself.
   const embedded = useContext(NativeChatEmbeddedSideChatContext)
-  const reported = useNativeChatSideChatSourceForTab(
-    useContext(NativeChatViewTabContext)?.tabId ?? null
-  )
+  const viewTab = useContext(NativeChatViewTabContext)
+  const reported = useNativeChatSideChatSourceForTab(viewTab?.tabId ?? null)
   const source = useMemo(
     () => (reported ? { ...reported, worktreeId } : null),
     [reported, worktreeId]
@@ -52,34 +48,33 @@ export function NativeChatActivityFrame({
   if (embedded) {
     return <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
   }
-  const sidePanelExpanded = sidePanelState.open && sidePanelState.expanded
-  return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-row">
-      <div
-        className={
-          sidePanelExpanded
-            ? 'hidden'
-            : cn('relative flex min-h-0 min-w-0 flex-1 flex-row', sidePanelState.open && 'min-w-80')
-        }
-      >
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
-        {open ? (
-          <NativeChatActivityPanel
-            messages={controller.messages}
-            journalItems={controller.journalItems}
-            journalSubmissions={controller.submissions}
-            latestTurn={controller.latestTurn}
-            worktreeId={worktreeId}
-          />
-        ) : null}
-      </div>
-      <NativeChatSideChatSourceContext value={source}>
-        <NativeChatSidePanelDock
+  const center = (
+    <div className="relative flex min-h-0 min-w-0 flex-1 flex-row">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
+      {open ? (
+        <NativeChatActivityPanel
+          messages={controller.messages}
+          journalItems={controller.journalItems}
+          journalSubmissions={controller.submissions}
+          latestTurn={controller.latestTurn}
           worktreeId={worktreeId}
-          paneKey={controller.paneKey}
-          backgroundTaskInventory={controller.backgroundTaskInventory}
         />
-      </NativeChatSideChatSourceContext>
+      ) : null}
     </div>
+  )
+  if (!viewTab?.conversation) {
+    return center
+  }
+  return (
+    <NativeChatSideChatSourceContext value={source}>
+      <ChatDockSurface
+        sessionKey={viewTab.conversation}
+        worktreeId={worktreeId}
+        paneKey={controller.paneKey}
+        backgroundTaskInventory={controller.backgroundTaskInventory}
+      >
+        {center}
+      </ChatDockSurface>
+    </NativeChatSideChatSourceContext>
   )
 }

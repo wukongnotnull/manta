@@ -27,6 +27,13 @@ describe('chat dock layout state machine', () => {
     expect(dockTabCount(layout)).toBe(1)
   })
 
+  it('opening a kind implies the dock is visible', () => {
+    expect(openTerminalInSide().visible).toBe(true)
+    const hidden = setDockVisible(openTerminalInSide(), false)
+    expect(openDockKind(hidden, 'terminal').visible).toBe(true)
+    expect(openDockKind(hidden, 'browser').visible).toBe(true)
+  })
+
   it('opening the same kind twice never duplicates it', () => {
     const once = openTerminalInSide()
     const twice = openDockKind(once, 'terminal')

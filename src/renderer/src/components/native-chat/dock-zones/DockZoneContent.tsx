@@ -1,0 +1,159 @@
+import { useCallback, useState } from 'react'
+import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
+import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
+import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
+import { relativePathInsideRoot } from '../../../../../shared/file-access/cross-platform-path'
+import { appStoreActions } from '@/store/actions'
+import { NativeChatSidePanelFiles } from '../side-panel/files/NativeChatSidePanelFiles'
+import { NativeChatSidePanelChanges } from '../side-panel/changes/NativeChatSidePanelChanges'
+import { NativeChatSidePanelBrowser } from '../side-panel/browser/NativeChatSidePanelBrowser'
+import { NativeChatSidePanelEmulator } from '../side-panel/emulator/NativeChatSidePanelEmulator'
+import { NativeChatSidePanelSideChat } from '../side-panel/side-chat/NativeChatSidePanelSideChat'
+import { NativeChatSidePanelBackgroundTasks } from '../side-panel/background-tasks/NativeChatSidePanelBackgroundTasks'
+import { NativeChatSidePanelContent } from '../side-panel/NativeChatSidePanelContent'
+import { NativeChatSidePanelTerminal } from '../side-panel/terminal/NativeChatSidePanelTerminal'
+import {
+  NativeChatSidePanelMarkdown,
+  type SidePanelMarkdownTabMeta
+} from '../side-panel/markdown/NativeChatSidePanelMarkdown'
+import type { NativeChatSidePanelTabFile } from '../side-panel/NativeChatSidePanelTabButton'
+import type { SidePanelFilePreview } from '../side-panel/NativeChatSidePanel'
+import type { ChatDockTab } from './chat-dock-layout-state'
+
+export type DockZoneFileCoordination = {
+  filePreview: SidePanelFilePreview | null
+  fileDirty: boolean
+  markdownTabMeta: SidePanelMarkdownTabMeta | null
+  fileForTab: (tab: ChatDockTab) => NativeChatSidePanelTabFile | null
+  keepFileOpen: () => void
+  setFilePreview: (preview: SidePanelFilePreview | null) => void
+  setFileDirty: (dirty: boolean) => void
+  setMarkdownTabMeta: (meta: SidePanelMarkdownTabMeta | null) => void
+  resetForClosedTabs: (filesOpen: boolean, markdownOpen: boolean) => void
+}
+
+/** Per-zone files/markdown coordination; kinds are singletons per chat, so one instance covers them. */
+export function useDockZoneFileCoordination(worktreeId: string | null): DockZoneFileCoordination {
+  const [filePreview, setFilePreview] = useState<SidePanelFilePreview | null>(null)
+  const [fileDirty, setFileDirty] = useState(false)
+  const [markdownTabMeta, setMarkdownTabMeta] = useState<SidePanelMarkdownTabMeta | null>(null)
+  const fileRoot = workspaceFileRoot(useWorktreeById(worktreeId))
+  const [previewOwner, setPreviewOwner] = useState(worktreeId)
+  if (previewOwner !== worktreeId) {
+    setPreviewOwner(worktreeId)
+    setFilePreview(null)
+    setFileDirty(false)
+  }
+  const keepFileOpen = useCallback(() => {
+    setFilePreview((current) => (current ? { ...current, kept: true } : current))
+  }, [])
+  const fileForTab = useCallback(
+    (tab: ChatDockTab): NativeChatSidePanelTabFile | null =>
+      tab.kind === 'files' && filePreview
+        ? {
+            ...filePreview,
+            relativePath: fileRoot
+              ? (relativePathInsideRoot(fileRoot, filePreview.path) ?? filePreview.path)
+              : filePreview.path,
+            dirty: fileDirty
+          }
+        : tab.kind === 'markdown' && markdownTabMeta
+          ? {
+              path: markdownTabMeta.path,
+              relativePath: markdownTabMeta.relativePath,
+              label: markdownTabMeta.title,
+              kept: true,
+              dirty: markdownTabMeta.dirty
+            }
+          : null,
+    [fileDirty, filePreview, fileRoot, markdownTabMeta]
+  )
+  const resetForClosedTabs = useCallback((filesOpen: boolean, markdownOpen: boolean) => {
+    if (!filesOpen) {
+      setFilePreview(null)
+      setFileDirty(false)
+    }
+    if (!markdownOpen) {
+      setMarkdownTabMeta(null)
+    }
+  }, [])
+  return {
+    filePreview,
+    fileDirty,
+    markdownTabMeta,
+    fileForTab,
+    keepFileOpen,
+    setFilePreview,
+    setFileDirty,
+    setMarkdownTabMeta,
+    resetForClosedTabs
+  }
+}
+
+export function DockZoneContent({
+  tab,
+  active,
+  zoneVisible,
+  sessionKey,
+  worktreeId,
+  paneKey,
+  backgroundTaskInventory,
+  coordination
+}: {
+  tab: ChatDockTab
+  active: boolean
+  zoneVisible: boolean
+  sessionKey: string
+  worktreeId: string | null
+  paneKey?: string | null
+  backgroundTaskInventory?: AgentSessionBackgroundTaskState | null
+  coordination: DockZoneFileCoordination
+}): React.JSX.Element {
+  const { filePreview, setFilePreview, setFileDirty, keepFileOpen, setMarkdownTabMeta } =
+    coordination
+  const visible = zoneVisible && active
+  return (
+    <div role="tabpanel" hidden={!active} className="flex min-h-0 flex-1 flex-col">
+      {tab.kind === 'files' ? (
+        <NativeChatSidePanelFiles
+          worktreeId={worktreeId}
+          previewPath={filePreview?.path ?? null}
+          onOpenFile={(path) => setFilePreview({ path, kept: false })}
+          onKeepFileOpen={keepFileOpen}
+          onDirtyChange={setFileDirty}
+        />
+      ) : tab.kind === 'changes' ? (
+        <NativeChatSidePanelChanges
+          worktreeId={worktreeId}
+          visible={visible}
+          onOpenFile={(path) => {
+            setFilePreview({ path, kept: false })
+            appStoreActions.openChatDockKind(sessionKey, 'files')
+          }}
+        />
+      ) : tab.kind === 'browser' ? (
+        <NativeChatSidePanelBrowser worktreeId={worktreeId} visible={visible} />
+      ) : tab.kind === 'emulator' ? (
+        <NativeChatSidePanelEmulator worktreeId={worktreeId} visible={visible} />
+      ) : tab.kind === 'terminal' ? (
+        <NativeChatSidePanelTerminal worktreeId={worktreeId} visible={visible} />
+      ) : tab.kind === 'markdown' ? (
+        <NativeChatSidePanelMarkdown
+          worktreeId={worktreeId}
+          onDocumentChange={setMarkdownTabMeta}
+        />
+      ) : tab.kind === 'side-chat' ? (
+        <NativeChatSidePanelSideChat visible={visible} />
+      ) : tab.kind === 'background-tasks' ? (
+        <NativeChatSidePanelBackgroundTasks
+          worktreeId={worktreeId}
+          paneKey={paneKey}
+          inventory={backgroundTaskInventory}
+          visible={visible}
+        />
+      ) : (
+        <NativeChatSidePanelContent kind={tab.kind} />
+      )}
+    </div>
+  )
+}

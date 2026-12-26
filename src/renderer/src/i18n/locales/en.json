@@ -25640,6 +25640,20 @@
         "noChanges": "No changes",
         "terminalClosed": "Terminal closed",
         "restartTerminal": "Restart terminal"
+      },
+      "dockZones": {
+        "controls": "Dock zone controls",
+        "tabs": "Dock zone tabs",
+        "moveTo": "Move to",
+        "noMoveTarget": "No available zone",
+        "resize": "Resize {{zone}} and chat",
+        "zone": {
+          "left": "Left",
+          "right": "Right",
+          "top": "Top",
+          "bottom": "Bottom",
+          "side": "Side panel"
+        }
       }
     },
     "tab": {

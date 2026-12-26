@@ -30,8 +30,9 @@ import type { NativeChatComposerNotice } from '@/components/native-chat/composer
 import { NativeChatPaneFileDropSurface } from '@/components/native-chat/attachments/intake/NativeChatPaneFileDropSurface'
 import { NATIVE_CHAT_APPEARANCE_ROOT_CLASS } from '@/components/native-chat/appearance/native-chat-appearance-style'
 import { useNativeChatStoreAppearanceStyle } from '@/components/native-chat/appearance/use-native-chat-store-appearance-style'
-import { NativeChatSidePanelDock } from '@/components/native-chat/side-panel/NativeChatSidePanelFrame'
-import { useNativeChatSidePanelState } from '@/components/native-chat/side-panel/native-chat-side-panel-state'
+import { ChatDockSurface } from '@/components/native-chat/dock-zones/ChatDockSurface'
+import { useAppStoreEntry } from '@/store/use-app-store-keys'
+import { appStoreActions } from '@/store/actions'
 import { NEW_SESSION_DRAFT_SCOPE_KEY, setNewSessionDraftProject } from './new-session-draft-store'
 import { NewSessionSelectorBar } from './NewSessionSelectorBar'
 import { useNewSessionComposerOptions } from './use-new-session-composer-options'
@@ -252,8 +253,9 @@ export default function NewSessionView({
   const isSelectedHostConnecting =
     selectedHostOption !== null &&
     (selectedHostOption.isConnecting || connectingHostId === selectedHostOption.hostId)
-  const [sidePanelState, setSidePanelState] = useNativeChatSidePanelState()
-  const sidePanelExpanded = sidePanelState.open && sidePanelState.expanded
+  const draftDockSessionKey = 'new-session'
+  const dockVisible =
+    useAppStoreEntry('chatDockLayoutBySessionId', draftDockSessionKey)?.visible ?? false
   const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
 
   return (
@@ -281,19 +283,13 @@ export default function NewSessionView({
             data-native-chat-scheme={appearanceStyle.colorScheme}
           >
             <SyntaxColorSchemeContext.Provider value={syntaxColorScheme}>
-              <div className="flex min-h-0 flex-1">
-                <div
-                  className={
-                    sidePanelExpanded
-                      ? 'hidden'
-                      : cn(
-                          'relative flex min-w-0 flex-1 flex-col',
-                          sidePanelState.open && 'min-w-80'
-                        )
-                  }
-                >
+              <ChatDockSurface
+                sessionKey={draftDockSessionKey}
+                worktreeId={contextWorktreeId ?? null}
+              >
+                <div className="relative flex min-w-0 flex-1 flex-col">
                   <div className="absolute inset-x-0 top-0 z-20 flex h-[var(--orca-pane-title-height)] items-center justify-end border-b border-chat-composer-border px-2">
-                    {!sidePanelState.open ? (
+                    {!dockVisible ? (
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Button
@@ -303,7 +299,7 @@ export default function NewSessionView({
                             aria-label={sidePanelLabel}
                             aria-pressed={false}
                             onClick={() =>
-                              setSidePanelState((current) => ({ ...current, open: true }))
+                              appStoreActions.setChatDockVisible(draftDockSessionKey, true)
                             }
                           >
                             <PanelRight className="size-3.5" />
@@ -389,8 +385,7 @@ export default function NewSessionView({
                     </div>
                   </div>
                 </div>
-                <NativeChatSidePanelDock worktreeId={contextWorktreeId ?? null} />
-              </div>
+              </ChatDockSurface>
             </SyntaxColorSchemeContext.Provider>
           </div>
         </NativeChatPaneFileDropSurface>

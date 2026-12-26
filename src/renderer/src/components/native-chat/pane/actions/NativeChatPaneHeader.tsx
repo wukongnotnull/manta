@@ -1,3 +1,4 @@
+import { useContext } from 'react'
 import { LayoutList, PanelRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -9,7 +10,8 @@ import type { NativeChatTabSession } from '../../../tab-bar/session-actions/tab-
 import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
 import { NativeChatResumeInCliButton } from './NativeChatResumeInCliButton'
 import { useNativeChatActivityOpen } from '../../activity/native-chat-activity-open'
-import { useNativeChatSidePanelOpen } from '../../side-panel/native-chat-side-panel-state'
+import { NativeChatViewTabContext } from '../ownership/native-chat-view-memory'
+import { appStoreActions } from '@/store/actions'
 import { useBotForChatTab } from '../../../bots/bot-workspace'
 import { BotHomeBanner } from '../../../bots/home-chat/BotHomeBanner'
 import { botHomeOfSession, botSharePersonName } from '../../../../../../shared/bots/bot-home-of'
@@ -77,7 +79,9 @@ export function NativeChatPaneHeader({
     (settings) => settings?.nativeChatContinueInTerminalButton !== false
   )
   const [activityOpen, setActivityOpen] = useNativeChatActivityOpen()
-  const [sidePanelOpen, setSidePanelOpen] = useNativeChatSidePanelOpen()
+  const dockSessionKey = useContext(NativeChatViewTabContext)?.conversation ?? null
+  const dockVisible =
+    useAppStoreEntry('chatDockLayoutBySessionId', dockSessionKey)?.visible ?? false
   const activityLabel = t('components.native-chat.activity.toggle', 'Activity panel')
   const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
   const documentDark = useDocumentDarkTheme()
@@ -147,7 +151,7 @@ export function NativeChatPaneHeader({
             {activityLabel}
           </TooltipContent>
         </Tooltip>
-        {!sidePanelOpen ? (
+        {dockSessionKey !== null && !dockVisible ? (
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -158,7 +162,7 @@ export function NativeChatPaneHeader({
                 aria-pressed={false}
                 onClick={(event) => {
                   event.stopPropagation()
-                  setSidePanelOpen(true)
+                  appStoreActions.setChatDockVisible(dockSessionKey, true)
                 }}
               >
                 <PanelRight className="size-3" />

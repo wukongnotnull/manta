@@ -93,9 +93,10 @@ export function openDockKind(
   if (existingZone !== undefined && zone === undefined) {
     const existing = layout.zones[existingZone]
     const tab = existing?.tabs.find((candidate) => candidate.kind === kind)
-    if (existing && tab && existing.activeTabId !== tab.id) {
+    if (existing && tab && (existing.activeTabId !== tab.id || !layout.visible)) {
       return {
         ...layout,
+        visible: true,
         zones: { ...layout.zones, [existingZone]: { ...existing, activeTabId: tab.id } }
       }
     }
@@ -107,6 +108,7 @@ export function openDockKind(
     if (existing && tab) {
       return {
         ...layout,
+        visible: true,
         zones: { ...layout.zones, [existingZone]: { ...existing, activeTabId: tab.id } }
       }
     }
@@ -116,10 +118,10 @@ export function openDockKind(
     const existing = layout.zones[existingZone]
     const tab = existing?.tabs.find((candidate) => candidate.kind === kind)
     if (tab) {
-      return putTab(layout, zone, tab)
+      return { ...putTab(layout, zone, tab), visible: true }
     }
   }
-  return putTab(layout, zone ?? 'side', { id: id ?? kind, kind })
+  return { ...putTab(layout, zone ?? 'side', { id: id ?? kind, kind }), visible: true }
 }
 
 /** The side zone's only tab is not offered the right dock, which would render beside it identically. */

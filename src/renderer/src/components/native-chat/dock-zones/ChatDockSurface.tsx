@@ -1,0 +1,214 @@
+import { useEffect, useMemo, useRef } from 'react'
+import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
+import { useAppStoreEntry, useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
+import { useRuntimeHostStatusSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
+import {
+  resolveClientCreationActionPolicy,
+  runtimeHostsPagesOnThisDesktop
+} from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
+import { workspaceOwnerKeys } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
+import { runtimeEnvironmentIdOrLocalUnlessTwin } from '@/lib/workspace/ownership/worktree-runtime-owner'
+import { sharedBotHostFor } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
+import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
+import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
+import {
+  NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS,
+  type NativeChatSidePanelKind
+} from '../side-panel/native-chat-side-panel-state'
+import { closeNativeChatSidePanelBrowsers } from '../side-panel/browser/native-chat-side-panel-browser'
+import { SidePanelLauncher } from '../side-panel/NativeChatSidePanelLauncher'
+import { appStoreActions } from '@/store/actions'
+import {
+  DOCK_ZONE_IDS,
+  EMPTY_CHAT_DOCK_LAYOUT,
+  shouldShowDockLauncher,
+  type ChatDockLayout,
+  type DockZoneId
+} from './chat-dock-layout-state'
+import { DockZone } from './DockZone'
+import { useDockZoneFileCoordination } from './DockZoneContent'
+
+function useAvailableDockKinds(worktreeId: string | null): readonly NativeChatSidePanelKind[] {
+  const mobileEmulatorEnabled = useAppStoreKey(
+    'settings',
+    (settings) => settings?.mobileEmulatorEnabled !== false
+  )
+  const floatingWorkspace = worktreeId === FLOATING_TERMINAL_WORKTREE_ID
+  const emulatorEnvironmentId = useAppStoreFields(workspaceOwnerKeys, (state) =>
+    floatingWorkspace ? null : runtimeEnvironmentIdOrLocalUnlessTwin(state, worktreeId)
+  )
+  const emulatorHostStatus = useRuntimeHostStatusSelector(
+    emulatorEnvironmentId,
+    (entry) => entry?.status ?? null
+  )
+  const settings = useAppStoreKey('settings')
+  const runtimeEnvironments = useAppStoreKey('runtimeEnvironments')
+  const emulatorStatusMap = useMemo(
+    () =>
+      emulatorEnvironmentId === null
+        ? new Map<string, { status: typeof emulatorHostStatus }>()
+        : new Map([[emulatorEnvironmentId, { status: emulatorHostStatus }]]),
+    [emulatorEnvironmentId, emulatorHostStatus]
+  )
+  const mobileEmulatorCreationEnabled = useMemo(() => {
+    if (!worktreeId) {
+      return false
+    }
+    const policy = resolveClientCreationActionPolicy({
+      surface: isPairedWebClientWindow() ? 'paired-web' : 'electron',
+      runtimeStatus: emulatorHostStatus,
+      floatingWorkspace,
+      runtimeHostsPagesOnThisDesktop:
+        emulatorEnvironmentId !== null &&
+        runtimeHostsPagesOnThisDesktop(
+          { runtimeEnvironments, settings },
+          emulatorEnvironmentId,
+          emulatorStatusMap
+        ),
+      sharedWorkspaceHost:
+        emulatorEnvironmentId !== null &&
+        sharedBotHostFor({ kind: 'environment', environmentId: emulatorEnvironmentId }) !== null
+    })
+    return policy['mobile-emulator'].state === 'enabled'
+  }, [
+    worktreeId,
+    floatingWorkspace,
+    emulatorEnvironmentId,
+    emulatorHostStatus,
+    runtimeEnvironments,
+    settings,
+    emulatorStatusMap
+  ])
+  return useMemo(
+    () =>
+      NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS.filter(
+        (kind) => kind !== 'emulator' || (mobileEmulatorEnabled && mobileEmulatorCreationEnabled)
+      ),
+    [mobileEmulatorCreationEnabled, mobileEmulatorEnabled]
+  )
+}
+
+function allDockTabs(layout: ChatDockLayout): { kind: NativeChatSidePanelKind }[] {
+  return DOCK_ZONE_IDS.flatMap((zone) => layout.zones[zone]?.tabs ?? [])
+}
+
+/** The corner zone hosts the master hide button: top first, then right, then side. */
+function cornerZone(layout: ChatDockLayout): DockZoneId | null {
+  for (const zone of ['top', 'right', 'side'] as const) {
+    if (layout.zones[zone]) {
+      return zone
+    }
+  }
+  return null
+}
+
+/**
+ * The chat pane's five-zone dock: top/bottom bands span the pane, left/side/right stack in the
+ * middle row beside the conversation. Zones with no tab render nothing; hiding the master switch
+ * keeps every zone mounted so terminal and browser guests survive.
+ */
+export function ChatDockSurface({
+  sessionKey,
+  worktreeId,
+  paneKey,
+  backgroundTaskInventory,
+  children
+}: {
+  sessionKey: string
+  worktreeId: string | null
+  paneKey?: string | null
+  backgroundTaskInventory?: AgentSessionBackgroundTaskState | null
+  children: React.ReactNode
+}): React.JSX.Element {
+  const layout = useAppStoreEntry('chatDockLayoutBySessionId', sessionKey) ?? EMPTY_CHAT_DOCK_LAYOUT
+  const availableKinds = useAvailableDockKinds(worktreeId)
+  const coordination = useDockZoneFileCoordination(worktreeId)
+  const surfaceRef = useRef<HTMLDivElement | null>(null)
+  const rowRef = useRef<HTMLDivElement | null>(null)
+
+  const tabs = allDockTabs(layout)
+  const browserOpen = tabs.some((tab) => tab.kind === 'browser')
+  const browserWasOpen = useRef(browserOpen)
+  useEffect(() => {
+    if (browserWasOpen.current && !browserOpen) {
+      closeNativeChatSidePanelBrowsers()
+    }
+    browserWasOpen.current = browserOpen
+  }, [browserOpen])
+
+  const filesOpen = tabs.some((tab) => tab.kind === 'files')
+  const markdownOpen = tabs.some((tab) => tab.kind === 'markdown')
+  useEffect(() => {
+    coordination.resetForClosedTabs(filesOpen, markdownOpen)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reset identity is stable; fire on membership changes only.
+  }, [filesOpen, markdownOpen])
+
+  const expandedZone = layout.expandedZone
+  const corner = cornerZone(layout)
+  const launcher = shouldShowDockLauncher(layout)
+
+  const renderZone = (zone: DockZoneId): React.JSX.Element | null => {
+    const zoneState = layout.zones[zone]
+    if (!zoneState) {
+      return null
+    }
+    const expanded = expandedZone === zone
+    const hiddenByExpand = expandedZone !== null && !expanded
+    return (
+      <div key={zone} style={{ display: hiddenByExpand || !layout.visible ? 'none' : 'contents' }}>
+        <DockZone
+          zone={zone}
+          zoneState={zoneState}
+          layout={layout}
+          sessionKey={sessionKey}
+          worktreeId={worktreeId}
+          paneKey={paneKey}
+          backgroundTaskInventory={backgroundTaskInventory}
+          availableKinds={availableKinds}
+          coordination={coordination}
+          containerRef={zone === 'top' || zone === 'bottom' ? surfaceRef : rowRef}
+          zoneVisible={layout.visible && !hiddenByExpand}
+          expanded={expanded}
+          showHideButton={corner === zone}
+        />
+      </div>
+    )
+  }
+
+  return (
+    <div
+      ref={surfaceRef}
+      className="flex min-h-0 min-w-0 flex-1 flex-col"
+      data-chat-dock-surface=""
+    >
+      {renderZone('top')}
+      <div ref={rowRef} className="flex min-h-0 min-w-0 flex-1 flex-row">
+        {renderZone('left')}
+        <div
+          className={
+            expandedZone !== null ? 'hidden' : 'relative flex min-h-0 min-w-0 flex-1 flex-row'
+          }
+        >
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
+        </div>
+        {launcher && layout.visible ? (
+          <aside
+            aria-label="dock launcher"
+            data-chat-dock-zone="side"
+            className="flex min-h-0 min-w-0 flex-col border-l border-chat-composer-border bg-chat-canvas"
+            style={{ flex: '0 1 28%', minWidth: 200 }}
+          >
+            <SidePanelLauncher
+              worktreeId={worktreeId}
+              availableKinds={availableKinds}
+              onOpenKind={(kind) => appStoreActions.openChatDockKind(sessionKey, kind, 'side')}
+            />
+          </aside>
+        ) : null}
+        {renderZone('side')}
+        {renderZone('right')}
+      </div>
+      {renderZone('bottom')}
+    </div>
+  )
+}
