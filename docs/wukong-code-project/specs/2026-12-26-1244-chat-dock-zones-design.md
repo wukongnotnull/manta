@@ -1,0 +1,155 @@
+# 对话级停靠区（Dock Zones）设计 Spec
+
+Status: Draft
+Last updated: 2026-12-26
+PRD：`docs/wukong-code-project/prd.md` 特性二（已 Confirmed）
+Issue：<https://github.com/wukongnotnull/manta/issues/54>
+
+## 1. 问题与目标
+
+当前对话级侧边面板把 8 种工具 tab 限制在聊天右侧单一栏内，且其状态是**模块级单例**（`native-chat-side-panel-state.ts` 的 `let state`）：全部会话共享一份、仅 `open`/`width` 存入 localStorage、tab 列表完全不持久化。本特性按 PRD 特性二实现固定五区 dock 模型，使面板 tab 可在 Left/Right/Top/Bottom/Side panel 五个 zone 间移动，布局按会话记忆并跨重启恢复。
+
+目标行为、交互细节与验收标准以 PRD 特性二和原型源码 `prototype/manta-app/src/components/SidePanel.tsx`、`App.tsx`、`CodeSplitSessionPane.tsx` 为准，本 spec 只定义架构、数据与实现边界，不重复产品文案。
+
+## 2. 架构与组件边界
+
+### 2.1 核心架构决策：zone 布局不进工作区布局
+
+zone 布局状态（哪些 tab 在哪个 zone、active、尺寸、expanded）**不是工作区布局的一部分**，不写入 `tabsByWorktree`/`groupsByWorktree` 等任何布局字段，不产生新的 layout-writer 绕过（满足 NFR-DZ-5）。它是一个独立的、按会话键控的领域状态：
+
+```
+chatDockLayoutBySessionId: Record<sessionKey, ChatDockLayout>
+```
+
+- `sessionKey`：聊天会话的稳定身份。结构化会话 tab 的 `Tab.entityId` 即 backing 会话 id，在 tab 关闭/重开后保持稳定；zone 布局按它键控，而非按 tab id（tab id 在重开时会变）。
+- 存储位置：renderer store 新 slice，跟随既有 renderer-store → workspace session 持久化管线写入磁盘（见 2.4）。
+- 多窗口：沿用现有会话 ownership 语义——同一时刻只有一个窗口拥有某会话的聊天，dock 状态由拥有者窗口写入；非拥有窗口不渲染该会话的 dock。
+
+### 2.2 支撑性 tab 记录：维持 `tabsByWorktree` 嵌入式现状，改为持久化
+
+终端/浏览器 tab 的后端记录（PTY spawn 配置、cwd、host、URL 等）**继续**以 `embeddedIn: 'native-chat-side-panel'` 记录存放在 `tabsByWorktree`，理由：
+
+- 终端连接生命周期、渲染管线、滚动回滚等基础设施全部 keyed 在 `tabsByWorktree` 的 tab 记录上；抽离是 #52 评估的数天级重构，不应阻塞本特性。
+- 不新增任何绕过布局所有权的写入：创建/认领/销毁仍是现有 5 处 baseline 写入，zone 迁移（Move to）只写 dock 状态，完全不触碰工作区布局。
+- 与 #52 迁移方向兼容：若未来抽离嵌入式记录到独立 store，持久化数据原样迁移存储键即可，zone 布局状态不受影响（它本来就独立）。
+
+关键语义变更（本特性必需）：
+
+1. **持久化**：`withoutEmbeddedTerminalSessionRecords` 的剥离逻辑改为保留——嵌入式终端的 `terminalLayoutsByTabId`/`localOnlyScrollbackByTabId` 与 tab 记录一并写入 workspace session 持久化负载；浏览器嵌入式 tab 同样纳入 `buildBrowserSessionData`。重启后按既有远程/本地终端重连机制恢复（`activeWorktreeIdsOnShutdown`/`hasReconnectableSession` 机制已存在，嵌入式记录纳入同一恢复路径）。
+2. **生命周期重键**：嵌入式记录的归属从 `embeddedOwnerTabId`（chat tab id，重开即变）升级为归属会话身份（owner session key）。会话删除时其嵌入式记录随之销毁；会话 tab 关闭但会话未删除时，嵌入式记录**存活**（PTY 不断线），重开会话时重新挂载。
+3. **认领**：恢复时按 owner session key 把嵌入式记录重新关联到 dock 状态；孤儿记录（owner 会话已删除）在加载时清理。
+
+### 2.3 组件边界
+
+```
+原生聊天窗口（NativeChatView / structured session 宿主）
+└── ChatDockSurface（新）：按会话键控的 dock 容器
+    ├── DockZone × 5（Left/Right/Top/Bottom/Side panel）
+    │   ├── ZoneTabStrip（tab 条：激活/关闭/重排/右键菜单/新建 +）
+    │   ├── ZoneResizer（拖拽 + 键盘 + 双击复位）
+    │   └── ZoneContent（按 tab kind 渲染既有内容组件，复用不做重写）
+    └── 聊天区（既有，不改动）
+```
+
+- **ZoneContent 复用现有渲染**：8 种 tab kind 的内容组件（`NativeChatSidePanel` 内现有的 terminal/browser/emulator/files/markdown/side-chat/changes/background-tasks 渲染分支）原样复用，仅宿主容器从单一 panel 变为 zone。**移动 zone 时 React 组件树迁移挂载点，backing 进程/连接不动**（终端 PTY、浏览器 WebContents、side-chat 会话均 keyed 在稳定 id 上，与渲染位置无关）。
+- **split view**：每个对话 pane 渲染各自的 `ChatDockSurface`，状态按各自 sessionKey 隔离，与原型 `CodeSplitSessionPane` 一致。
+- 现有 `NativeChatSidePanel` 单例状态机（`native-chat-side-panel-state.ts`）整体退役，由按会话键控的 dock 状态取代；localStorage 的 `open`/`width` 不迁移（仅存两项窗口级偏好，丢弃成本低于迁移成本），首次使用按默认值。
+
+### 2.4 持久化设计
+
+新增持久化数据（随 workspace session 负载写入）：
+
+```
+dockLayoutBySessionId: Record<sessionKey, {
+  zones: { [zone in 'left'|'right'|'top'|'bottom'|'side']?: {
+    tabs: { kind, id }[]      // 有序 tab 列表；kind 为 8 种之一，id 对终端/浏览器为 backing tab 记录 id
+    activeTabId: string | null
+  } },
+  sizes: { [zone]?: number },  // 用户拖拽尺寸；缺省走默认比例
+  expandedZone: zone | null,
+  version: 1
+}>
+```
+
+- 写路径：dock 状态变更经 renderer store slice 进入既有 session 持久化队列（与 `tabsByWorktree` 同一负载通道），失败降级见第 5 节。
+- 读路径：加载时 hydrate store slice；`sessionKey` 对应的会话不存在时该条目随会话删除而清除。
+- 嵌入式 backing 记录的持久化按 2.2-1 改造现有负载构建器。
+- 版本字段 `version` 用于未来结构演进；无法解析的条目整体丢弃并降级为空布局。
+
+### 2.5 键控与身份细则
+
+| 概念                | 键                            | 说明                                      |
+| ------------------- | ----------------------------- | ----------------------------------------- |
+| dock 布局           | sessionKey（= 会话 entityId） | 跨 tab 关闭/重开稳定                      |
+| 终端 backing 记录   | tab id（tabsByWorktree 内）   | 创建时生成，dock tab 条目引用它           |
+| 浏览器 backing 记录 | browser workspace id          | 同上                                      |
+| 其余 6 种 kind      | kind 本身                     | 无独立 backing 记录，内容按会话上下文派生 |
+
+每会话每 kind 至多一个 tab（与原型及现状一致）；终端/浏览器若未来需要多实例，属范围外演进。
+
+## 3. 接口、数据与行为
+
+### 3.1 store slice 接口（renderer）
+
+```
+// 读
+useChatDockLayout(sessionKey): ChatDockLayout（useAppStoreEntry 模式）
+// 命令（appStoreActions 模式）
+openDockTab(sessionKey, kind, zone?)      // 默认进 side zone；已在其他 zone 则迁移
+closeDockTab(sessionKey, zone, tabId)
+moveDockTab(sessionKey, tabId, targetZone)  // FR-DZ-3/FR-DZ-9：仅写 dock 状态
+reorderDockTab(sessionKey, zone, tabId, delta)
+setDockZoneActive(sessionKey, zone, tabId)
+setDockZoneSize(sessionKey, zone, px | null)
+setDockExpandedZone(sessionKey, zone | null)
+setDockOpen(sessionKey, open)              // 面板整体显隐
+```
+
+`moveDockTab` 实现 FR-DZ-4 规则：side zone 仅剩一个 tab 时不提供到 right 的迁移（菜单层禁用，命令层校验）。
+
+### 3.2 行为要点（对齐原型，PRD 已列的不再重复）
+
+- zone 为空即整体隐藏（含 resizer）；side zone 空时显示 launcher。
+- expand：目标 zone 占据聊天旁全部区域，其余 zone 与聊天隐藏；restore 复原。
+- corner zone 规则（Top > Right > Side panel）承载隐藏按钮（FR-DZ-14）。
+- resize 默认比例：side `0 1 66%`、Left/Right `0 1 34%`、Top/Bottom `0 1 45%`；横向最小 280px、纵向最小 160px，上限为视口减去聊天保留区。
+- 键盘：tab 条方向键切换、Delete 关闭；resizer 方向键 16px 步进、Enter/双击复位。
+- 会话 tab 关闭但会话存活：dock 状态保留、backing 进程存活；会话重新打开时原样恢复（同一窗口内）。
+- 会话删除：dock 状态与嵌入式 backing 记录一并销毁，终端进程按现有终端关闭路径终止。
+
+### 3.3 迁移兼容
+
+- v0.3.0 用户的 localStorage 面板偏好（open/width）不迁移，按默认值重新开始；无数据损失（tab 列表本就从未持久化）。
+- 持久化负载中无 `dockLayoutBySessionId` 字段时视为空布局。
+- 嵌入式记录持久化结构变更对旧版本回滚兼容：旧版本读取含嵌入式记录的负载时按原剥离逻辑忽略之，不崩溃（验证点）。
+
+## 4. 约束、兼容性与非目标
+
+- 不从 upstream 导入 UI/UX；交互与视觉以仓库内原型为准，遵循 open-claude-ui 与设计 tokens，覆盖亮暗主题。
+- 跨平台 mac/linux/windows、远程 host、folder workspace 均为 first-class：终端 backing 记录的 host 语义不变；远程会话重连沿用既有 SSH 重连机制。
+- 移动端保持现状：dock zones 为桌面能力，移动端渲染路径不引入 zone 容器。
+- 非目标（同 PRD）：自由递归 tiling、拖拽移动 tab、Move to new window、多实例同 kind tab。
+- 不得新增绕过布局所有权的写入；本特性完成后 `renderer-layout-writer` baseline 中嵌入式相关 5 处计数不得增加，zone 相关代码零计数。
+
+## 5. 错误处理与运维
+
+- dock 状态持久化读写失败：降级为该会话空布局（panel 关闭态），会话本身不受影响；错误进现有日志通道，不弹窗。
+- backing 记录恢复失败（如远程 host 离线）：tab 条目保留并显示离线/重连态，沿用终端现有重连 UX；浏览器 URL 恢复失败显示错误页。
+- 孤儿嵌入式记录（owner 会话已不存在）：加载时静默清理，终止残留 PTY。
+- 渲染容器迁移异常（如 WebGL 上下文丢失）：终端组件已有 hidden/reattach 路径，zone 迁移复用之；浏览器 WebContents 不销毁，仅迁移挂载。
+
+## 6. 验收标准与测试
+
+验收标准即 PRD 的 AC-DZ-1 ~ AC-DZ-10，测试策略按仓库规则：
+
+- **逻辑测试**（值得提交的）：dock 状态机的 zone 迁移/重排/关闭/expanded 不变量（纯函数状态转移）；持久化负载的序列化往返（含嵌入式记录保留、版本字段、损坏降级）；孤儿清理。
+- **golden e2e**：关键用户流（Move to、跨会话恢复、重启恢复）入 golden journeys 或后台 CDP 验证，不写 UI 行为单测。
+- **实机验证**：AC-DZ-4（进程不断）与 AC-DZ-6（重启恢复）必须通过 dev 预览实机验证，截图/录屏存档于 PR。
+- 不提交的：UI wiring、mock 调用、文案、常量测试。
+
+## 7. 分阶段边界（供实施计划引用）
+
+- 阶段 1：dock 状态机 + 五区容器 + Move to + resize/expand（内存态，不持久化）——可独立验证 AC-DZ-1/2/3/4/8。
+- 阶段 2：按会话记忆 + split view per-pane——AC-DZ-5/7。
+- 阶段 3：持久化（dock 状态 + 嵌入式 backing 记录纳入）+ 重启恢复 + 孤儿清理——AC-DZ-6。
+- 阶段 4：单例状态机退役与迁移收尾、键盘完整化、主题/设计系统走查——AC-DZ-9/10。
