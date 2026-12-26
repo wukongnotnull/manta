@@ -1,7 +1,7 @@
 # 对话级停靠区（Dock Zones）设计 Spec
 
-Status: Draft
-Last updated: 2026-12-26（两轮 grilling 决策并入）
+Status: Confirmed
+Last updated: 2026-12-26（两轮 grilling 决策并入，用户批准）
 PRD：`docs/wukong-code-project/prd.md` 特性二（已 Confirmed）
 Issue：<https://github.com/wukongnotnull/manta/issues/54>
 
