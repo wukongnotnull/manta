@@ -1,7 +1,7 @@
 # 对话级停靠区（Dock Zones）设计 Spec
 
 Status: Draft
-Last updated: 2026-12-26
+Last updated: 2026-12-26（两轮 grilling 决策并入）
 PRD：`docs/wukong-code-project/prd.md` 特性二（已 Confirmed）
 Issue：<https://github.com/wukongnotnull/manta/issues/54>
 
@@ -21,9 +21,12 @@ zone 布局状态（哪些 tab 在哪个 zone、active、尺寸、expanded）**�
 chatDockLayoutBySessionId: Record<sessionKey, ChatDockLayout>
 ```
 
+**统一规则（经两轮 grilling 确认）：dock 相关的一切状态——zone 布局、active tab、尺寸、expanded、五区总显隐——都按会话键控、都跨重启持久化，无例外。**
+
 - `sessionKey`：聊天会话的稳定身份。结构化会话 tab 的 `Tab.entityId` 即 backing 会话 id，在 tab 关闭/重开后保持稳定；zone 布局按它键控，而非按 tab id（tab id 在重开时会变）。
 - 存储位置：renderer store 新 slice，跟随既有 renderer-store → workspace session 持久化管线写入磁盘（见 2.4）。
-- 多窗口：沿用现有会话 ownership 语义——同一时刻只有一个窗口拥有某会话的聊天，dock 状态由拥有者窗口写入；非拥有窗口不渲染该会话的 dock。
+- 多窗口：布局**跨窗口跟随会话**——布局数据归会话而非窗口，哪个窗口打开该会话就恢复到哪里；沿用现有会话 ownership 单窗口独占语义，不存在双窗同时写的冲突，非拥有窗口不渲染该会话的 dock。
+- 尺寸记忆：按容器**比例**而非绝对像素，适配不同窗口尺寸。
 
 ### 2.2 支撑性 tab 记录：维持 `tabsByWorktree` 嵌入式现状，改为持久化
 
@@ -36,7 +39,7 @@ chatDockLayoutBySessionId: Record<sessionKey, ChatDockLayout>
 关键语义变更（本特性必需）：
 
 1. **持久化**：`withoutEmbeddedTerminalSessionRecords` 的剥离逻辑改为保留——嵌入式终端的 `terminalLayoutsByTabId`/`localOnlyScrollbackByTabId` 与 tab 记录一并写入 workspace session 持久化负载；浏览器嵌入式 tab 同样纳入 `buildBrowserSessionData`。重启后按既有远程/本地终端重连机制恢复（`activeWorktreeIdsOnShutdown`/`hasReconnectableSession` 机制已存在，嵌入式记录纳入同一恢复路径）。
-2. **生命周期重键**：嵌入式记录的归属从 `embeddedOwnerTabId`（chat tab id，重开即变）升级为归属会话身份（owner session key）。会话删除时其嵌入式记录随之销毁；会话 tab 关闭但会话未删除时，嵌入式记录**存活**（PTY 不断线），重开会话时重新挂载。
+2. **生命周期重键**：嵌入式记录的归属从 `embeddedOwnerTabId`（chat tab id，重开即变）升级为归属会话身份（owner session key）。会话删除时其嵌入式记录与进程一并销毁；会话 tab 关闭但会话未删除时按进程活跃度区分：**有活跃子进程（非 shell 子孙）的终端 PTY 存活**、输出持续累积，重开会话原样接上；**空闲 shell 则终止 PTY 只留记录**，重开时按持久化记录重新拉起——避免闲置 shell 在后台无限累积。
 3. **认领**：恢复时按 owner session key 把嵌入式记录重新关联到 dock 状态；孤儿记录（owner 会话已删除）在加载时清理。
 
 ### 2.3 组件边界
@@ -107,15 +110,17 @@ setDockOpen(sessionKey, open)              // 面板整体显隐
 
 `moveDockTab` 实现 FR-DZ-4 规则：side zone 仅剩一个 tab 时不提供到 right 的迁移（菜单层禁用，命令层校验）。
 
-### 3.2 行为要点（对齐原型，PRD 已列的不再重复）
+### 3.2 行为要点（对齐原型并经 grilling 确认，PRD 已列的不再重复）
 
-- zone 为空即整体隐藏（含 resizer）；side zone 空时显示 launcher。
+- **空 zone 一律消失（含 side，无特例）**：tab 被移走或关闭导致的空置 zone 整体隐藏（含 resizer）。
+- **显隐总开关**：panel 显隐按钮是全部五个 zone 的总开关，按会话键控并持久化；隐藏时 zones 状态完整保留，重新打开原样恢复。用户主动打开总开关且所有 zone 均无 tab 时，Side zone 以 launcher 形态出现（保证主动召唤必有响应）；此后新建 tab 取代 launcher，再被动空置则按上条消失。
 - expand：目标 zone 占据聊天旁全部区域，其余 zone 与聊天隐藏；restore 复原。
-- corner zone 规则（Top > Right > Side panel）承载隐藏按钮（FR-DZ-14）。
-- resize 默认比例：side `0 1 66%`、Left/Right `0 1 34%`、Top/Bottom `0 1 45%`；横向最小 280px、纵向最小 160px，上限为视口减去聊天保留区。
-- 键盘：tab 条方向键切换、Delete 关闭；resizer 方向键 16px 步进、Enter/双击复位。
-- 会话 tab 关闭但会话存活：dock 状态保留、backing 进程存活；会话重新打开时原样恢复（同一窗口内）。
+- corner zone 规则（Top > Right > Side panel）承载隐藏按钮（FR-DZ-14），其语义即显隐总开关。
+- resize 默认比例：side `0 1 66%`、Left/Right `0 1 34%`、Top/Bottom `0 1 45%`；横向最小 280px、纵向最小 160px，上限为视口减去聊天保留区；持久化按容器比例。
+- 键盘：tab 条方向键切换、Delete 关闭；resizer 方向键 16px 步进、Enter/双击复位。既有 kind 快捷键（如终端）聚焦该 kind 所在 zone 的 tab，zones 隐藏时先恢复显示再聚焦。
+- 会话 tab 关闭但会话存活：dock 状态保留，backing 进程按 2.2-2 的活跃度规则存活或转记录；会话重新打开时原样恢复。
 - 会话删除：dock 状态与嵌入式 backing 记录一并销毁，终端进程按现有终端关闭路径终止。
+- split view 不做宽度阈值限制：并排 pane 挤压是用户的主动组合，可随时撤销。
 
 ### 3.3 迁移兼容
 
@@ -149,7 +154,9 @@ setDockOpen(sessionKey, open)              // 面板整体显隐
 
 ## 7. 分阶段边界（供实施计划引用）
 
-- 阶段 1：dock 状态机 + 五区容器 + Move to + resize/expand（内存态，不持久化）——可独立验证 AC-DZ-1/2/3/4/8。
-- 阶段 2：按会话记忆 + split view per-pane——AC-DZ-5/7。
-- 阶段 3：持久化（dock 状态 + 嵌入式 backing 记录纳入）+ 重启恢复 + 孤儿清理——AC-DZ-6。
+- 阶段 1：dock 状态机（**按会话键控的内存记忆，一步到位**）+ 五区容器 + Move to + resize/expand + 显隐总开关——可独立验证 AC-DZ-1/2/3/4/5/8；重启丢失是本阶段已知边界。
+- 阶段 2：split view per-pane 验证与修正——AC-DZ-7。
+- 阶段 3：磁盘持久化（dock 状态 + 嵌入式 backing 记录纳入）+ 重启恢复 + 孤儿清理 + PTY 活跃度存活规则——AC-DZ-6。
 - 阶段 4：单例状态机退役与迁移收尾、键盘完整化、主题/设计系统走查——AC-DZ-9/10。
+
+交付形态：**直接替换**（无 flag 并存）——阶段 1 上线即替换现有面板，中间态行为不劣于 v0.3.0 现状；各阶段可独立发布。
