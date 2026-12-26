@@ -1,7 +1,11 @@
 # Manta 产品需求文档
 
-Status: Confirmed  
-Last updated: 2026-12-19
+Status: Draft（特性二待批准；特性一已 Confirmed）  
+Last updated: 2026-12-26
+
+---
+
+# 特性一：Bots master-detail 页面（已发布 v0.3.0）
 
 ## 1. 背景与问题
 
@@ -120,3 +124,113 @@ Manta 当前左侧导航中的【Bots】按钮只打开一个紧凑对话框，�
 ## 10. 修订记录
 
 - 2026-12-19：根据用户对 Bots master-detail 页面的原始需求和三轮 grilling 确认创建初稿，并经用户确认批准；关联 issue <https://github.com/wukongnotnull/manta/issues/12>。
+- 2026-12-26：追加特性二「对话级停靠区」；特性一内容原样保留、标记已发布 v0.3.0。关联 issue 见特性二章节。
+
+---
+
+# 特性二：对话级停靠区（Dock Zones）
+
+## 1. 背景与问题
+
+Manta v0.3.0 的对话级侧边面板把 8 种工具 tab（变更/浏览器/移动端模拟器/文件/Markdown/终端/侧边聊天/后台任务）限制在聊天右侧的单一面板栏内，同一时刻只能看到一个工具。实际工作流需要并排使用多个工具：写代码时同时看终端输出和浏览器预览、对照 changes 和参考文件等。
+
+已核实的事实：
+
+- 真实 manta 侧边面板已接入全部 8 种 tab 类型（用户实机截图确认，launcher 在无 tab 时居中展示）。
+- 当前面板 tab 只能在栏内左右重排，无法移出面板形成并排区域（已查 `NativeChatSidePanelTabButton.tsx` 确认）。
+- 用户对目标布局的设计就是仓库内原型源码的实现：`prototype/manta-app/src/components/SidePanel.tsx` 为**固定五区 dock 模型**（Left/Right/Top/Bottom/Side panel），用户原话「我把对应用布局结构设计就是源码那样」。
+- 工作区层已存在对话并排（tab-splits）和 tab 四方向移动能力；原型中 split view 下每个对话 pane 各自拥有一套完整的五区 dock。
+- 嵌入式面板 tab 目前为 ephemeral 设计（持久化前剥离），与本需求的持久化要求存在架构冲突，关联 issue <https://github.com/wukongnotnull/manta/issues/52>。
+
+## 2. 目标与非目标
+
+### 目标
+
+- 每个对话窗口内实现固定五区 dock：Left/Right/Top/Bottom 四个停靠区 + 现有侧边面板（Side panel 为默认区）。
+- 面板 tab 可在五个 zone 之间移动，每个 zone 是独立的 tab 组。
+- zone 布局按会话记忆、跨重启恢复；终端/浏览器等 tab 内容跨重启恢复。
+- split view（对话并排）下每个对话 pane 各自拥有独立的一套 zones，行为以原型为准。
+
+### 非目标
+
+- 不做自由递归 tiling：zone 数量恒定为 5，位置固定，不可嵌套拆分、不可新增任意窗口。
+- 第一版不做「Move to new window」（弹出独立 OS 窗口）。
+- 第一版不做拖拽移动 tab，仅右键菜单「Move to」。
+- 移动端保持现状，本特性为桌面能力。
+- 不改变工作区层 tab-splits 的既有语义；不从 upstream 导入 UI/UX。
+
+## 3. 用户与场景
+
+- 作为 Manta 用户，我想把终端移到聊天底部、浏览器放在右侧，以便边聊边同时看命令输出和页面预览。
+- 作为 Manta 用户，我想把同一个工具 tab 在不同位置之间搬动，以便按当前任务阶段调整布局，而不是关掉重开。
+- 作为 Manta 用户，我想切到其他会话再切回来时布局原样恢复，以便每个会话保持自己的工作现场。
+- 作为 Manta 用户，我想重启应用后布局和工具现场还在，以便中断后继续工作。
+- 作为并排使用多个会话的用户，我想每个对话窗口有各自独立的工具布局，以便并行任务互不干扰。
+
+## 4. 功能需求
+
+### Must
+
+- FR-DZ-1：对话窗口内必须提供固定五个 dock zone：Left、Right、Top、Bottom、Side panel；Side panel 是新建 tab 的默认归属区，位置与结构以 `prototype/manta-app` 为准（Top/Bottom 横向贯通，Left 在聊天区左侧，Side panel 与 Right 在聊天区右侧、Right 在最右）。
+- FR-DZ-2：每个 zone 必须是独立 tab 组：有自己的 tab 条、active tab、关闭/关闭其他/关闭全部、重排，空 zone 必须收起不可见。
+- FR-DZ-3：tab 右键菜单必须提供「Move to」子菜单，列出其余四个 zone，点击后该 tab 迁入目标 zone 并激活；移出后原 zone 若变空则收起。
+- FR-DZ-4：沿用原型规则：侧边面板只剩唯一一个 tab 时，「Move to」不提供 Right 选项（避免视觉冗余）。
+- FR-DZ-5：Left/Right/Side panel 区可横向拖拽调宽，Top/Bottom 区可纵向拖拽调高；支持键盘方向键微调、双击复位默认尺寸。
+- FR-DZ-6：每个 zone 必须支持 expand（最大化填满聊天旁全部区域）与 restore。
+- FR-DZ-7：zone 布局（哪些 tab 在哪个 zone、active tab、尺寸、expanded）必须**按会话记忆**：切换到其他会话再切回时，该会话的布局原样恢复。
+- FR-DZ-8：重启应用后必须恢复 zone 布局与 tab：终端 tab 在原工作目录重新拉起 shell（不要求恢复已死进程），浏览器 tab 重开原 URL，其余类型按各自既有持久化语义恢复。
+- FR-DZ-9：tab 在 zone 间移动时，其存活会话必须保持：终端进程不断、浏览器页面不重载、后台任务/侧边聊天状态不丢。
+- FR-DZ-10：split view 下每个对话 pane 必须拥有各自独立的一套 zones，互不可见、互不干扰，行为以原型 `CodeSplitSessionPane` 为准。
+- FR-DZ-11：8 种既有 tab 类型全部可在任意 zone 中使用，不限制类型与 zone 的组合。
+- FR-DZ-12：无 tab 的 Side panel 必须保持现有 launcher 形态（居中列出可用类型）。
+
+### Should
+
+- FR-DZ-13：zone tab 条键盘可达，方向键切换 tab、Delete 关闭，对齐原型交互。
+- FR-DZ-14：角落 zone（Top 优先、其次 Right、否则 Side panel）承载面板隐藏按钮，对齐原型 corner zone 规则。
+
+### Could
+
+- FR-DZ-15：后续可追加拖拽移动 tab（拖出面板、拖到 zone 边缘方向指示）。
+- FR-DZ-16：后续可追加「Move to new window」。
+- FR-DZ-17：后续可探索移动端折叠形态。
+
+## 5. 非功能要求
+
+- NFR-DZ-1：必须支持 macOS、Linux、Windows、远程 host 与 folder workspace；移动端保持现状不受影响。
+- NFR-DZ-2：UI 必须遵循 open-claude-ui 与 Manta design tokens，覆盖亮暗主题；不从 upstream 导入 UI/UX。
+- NFR-DZ-3：zone 布局记忆与持久化不得泄漏到其他会话/窗口；多窗口下同一会话的布局所有权规则沿用现有会话 ownership 语义。
+- NFR-DZ-4：布局记忆的读写不得阻塞聊天渲染路径；恢复失败时降级为默认空布局，不得让会话打不开。
+- NFR-DZ-5：本特性落地应顺势消解 issue #52 的嵌入式 tab 布局写入债务，或明确与其迁移方向兼容，不得新增绕过布局所有权的写入。
+
+## 6. 验收标准
+
+- AC-DZ-1：在对话中新建两个以上工具 tab，右键「Move to Right」后，目标 tab 出现在聊天右侧独立区域，源 zone 剩余 tab 不受影响。
+- AC-DZ-2：分别把 tab 移入 Left/Right/Top/Bottom，布局结构与原型一致；空 zone 不可见。
+- AC-DZ-3：拖拽调整各 zone 尺寸、双击复位、键盘微调均生效；expand 后 restore 回到原尺寸。
+- AC-DZ-4：移动终端 tab 到另一 zone 后，终端内正在运行的进程不中断、输出连续；移动浏览器 tab 后页面不重载。
+- AC-DZ-5：在会话 A 摆好布局，切到会话 B 再切回，A 的布局原样恢复；B 的布局与 A 互不影响。
+- AC-DZ-6：重启应用后，zone 布局、终端 tab（重新拉起的 shell 与原工作目录）、浏览器 tab（原 URL）恢复。
+- AC-DZ-7：对话并排（split view）时，两个 pane 各自独立移动/调整 zones，互不干扰。
+- AC-DZ-8：侧边面板仅剩一个 tab 时其「Move to」无 Right 选项；有两个以上时可移到 Right。
+- AC-DZ-9：亮暗主题截图符合设计系统，无明显溢出、错位或对比度问题。
+- AC-DZ-10：通过针对性 lint、typecheck、相关逻辑测试与后台 CDP 渲染验证。
+
+## 7. 成功指标
+
+待定。第一版以验收标准全部通过作为成功条件。
+
+## 8. 范围外与风险
+
+- 风险：持久化要求与现有 ephemeral 嵌入式 tab 语义冲突，牵涉 issue #52 的布局所有权架构迁移；对策是把本特性与该迁移一并规划，spec 中明确归属模型后再动工。
+- 风险：终端/浏览器 tab 的跨 zone 移动涉及渲染容器迁移，可能出现 PTY 重连、WebGL 上下文丢失；对策是移动时保持宿主进程不重启，仅迁移视图挂载点。
+- 风险：与工作区 tab-splits 的嵌套（对话并排 + 每 pane 内 zones）布局复杂度高；对策是严格以原型的行为边界为准，不做超原型能力。
+- 假设：用户确认的四个决策——按会话记忆、重启恢复、8 种 tab 已接入、split view 按原型——为最终方向。
+
+## 9. 待定事项
+
+无阻塞 spec 的待定事项。成功指标暂未定义，但不阻塞第一版实现。
+
+## 10. 修订记录
+
+- 2026-12-26：根据用户「应用布局结构设计就是原型源码那样」的确认及四个语义决策（按会话记忆/重启恢复/8 种 tab 已接入/split view 按原型）创建初稿；证据来源 `prototype/manta-app/src/components/SidePanel.tsx`、`App.tsx`、`CodeSplitSessionPane.tsx` 与真实 manta 面板实机截图。
