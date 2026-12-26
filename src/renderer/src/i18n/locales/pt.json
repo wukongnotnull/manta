@@ -4514,8 +4514,6 @@
       "2e8ff36f94": "A barra de status encontrou um erro.",
       "7cbfbf622f": "Tente novamente o espaço de trabalho flutuante ou feche e reabra-o.",
       "1b3024bcd6": "O espaço de trabalho flutuante encontrou um erro.",
-      "8d1e160ed1": "Tente novamente a barra lateral ou alterne de aba para recarregar esta área.",
-      "ed6b168d00": "A barra lateral direita encontrou um erro.",
       "03a14f6b5b": "Tente novamente a página ou navegue para outra área do Orca.",
       "b7a714db1e": "Esta página encontrou um erro.",
       "98d4ea2823": "Não foi possível exibir o terminal, o navegador ou o editor neste espaço de trabalho. Tente novamente para recarregá-lo.",
@@ -4526,7 +4524,6 @@
       "c1cf0b0e4a": "Recolher painel",
       "8504ddf267": "O aplicativo continua em execução. Tente novamente a visualização ou use o menu para relatar os detalhes da falha.",
       "df1d56bf87": "A visualização do espaço de trabalho encontrou um erro.",
-      "9e0b441a91": "Alternar barra lateral direita",
       "8b0b8eb54f": "Menu do aplicativo",
       "caea5b51b9": "Reiniciar agora",
       "0a9e810705": "As alterações não serão salvas até reiniciar. Suas abas anteriores estão salvas no disco.",
@@ -4535,7 +4532,6 @@
       "c9d6f98459": "Maximizar",
       "66f0a552e5": "Restaurar",
       "bbb7f90669": "Minimizar",
-      "c184e056de": "Alternar barra lateral direita ({{value0}})",
       "f7aa73e785": "Avançar ({{value0}})",
       "cf9099fe98": "Avançar",
       "fe21e8f6f5": "Voltar ({{value0}})",
@@ -14580,23 +14576,13 @@
             "70893f017b": "Lado",
             "7b415c39e9": "Topo",
             "864111caa2": "Posição da Barra de Atividades",
-            "e8e2e4ce74": "Alternar barra lateral direita",
             "441733b630": "Portas",
             "83a10e3c44": "Verificações",
             "0314901467": "Controle de Código-Fonte",
             "8bc2bbc3a0": "Explorador",
-            "9fffaf17c1": "Alternar barra lateral direita ({{value0}})",
             "aiVaultSessionHistory": "Agentes",
             "folderWorkspaces": "Worktrees anexadas",
-            "parentPrChecks": "Verificações de PR",
-            "creatingWorkspace": "Disponível quando o espaço de trabalho estiver pronto",
-            "explorer": "Explorador",
-            "sourceControl": "Controle de Código-Fonte",
-            "checks": "Verificações",
-            "ports": "Portas",
-            "vault": "AI Vault",
-            "workspaces": "Espaços de trabalho",
-            "prChecks": "Verificações de PR"
+            "parentPrChecks": "Verificações de PR"
           },
           "GitHubPRStackMap": {
             "3511405914": "fechado",
@@ -14771,14 +14757,6 @@
             "8c2d5fab13": "Copiar hash do commit",
             "9d3e60bc24": "Copiar mensagem do commit",
             "ae4f71cd35": "Explicar alterações"
-          },
-          "PluginPanel": {
-            "unavailable": "Este painel de plugin não está mais disponível.",
-            "loading": "Carregando painel de plugin...",
-            "unresponsive": "Este painel de plugin parou de responder e foi suspenso.",
-            "loadFailed": "Não foi possível carregar o painel de plugin.",
-            "needsDesktop": "Este painel funciona apenas no aplicativo Orca para desktop.",
-            "needsIsolatedFrames": "Este painel não está disponível porque precisa de quadros isolados de plugins, que estão desativados."
           },
           "CreateHostedReviewBasePicker": {
             "205ef284fa": "Branch base",
@@ -22217,14 +22195,6 @@
           "changeCount_other": "{{count}} alterações",
           "changeCount_many": "{{count}} alterações"
         },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "Descartar",
-          "invalidTree": "O painel enviou um layout que o Orca não pode mostrar.",
-          "loadFailed": "{{value0}} falhou ao carregar.",
-          "loadFailedKeptLastGood": "{{value0}} falhou ao carregar. Mostrando a última versão carregada.",
-          "pluginMessage": "Mensagem de {{value0}}: {{value1}}",
-          "reloaded": "Recarregado"
-        },
         "FolderWorkspaceEmptyState": {
           "createWorktree": "Criar worktree",
           "created": "Worktree {{name}} criada em {{repo}}",
@@ -28090,8 +28060,7 @@
       }
     },
     "paneResize": {
-      "resizeSplit": "Redimensionar divisão",
-      "resizeSidebar": "Redimensionar barra lateral"
+      "resizeSplit": "Redimensionar divisão"
     },
     "integrations": {
       "linear": {
@@ -31272,8 +31241,7 @@
       "add": "Adicionar",
       "addAnotherServer": "Adicionar outro servidor",
       "telegram": "Converse com o bot em grupos do Telegram, tópicos de fórum e mensagens diretas.",
-      "lark": "Converse com o bot em grupos e mensagens diretas do Feishu ou Lark.",
-      "title": "Conectores"
+      "lark": "Converse com o bot em grupos e mensagens diretas do Feishu ou Lark."
     },
     "files": {
       "tab": "Arquivos"
@@ -32761,9 +32729,6 @@
       "runsOn": "Executa em {{host}}",
       "idle": "Ocioso",
       "more": "Mais",
-      "showNeedYou_one": "Mostrar painel · {{count}} precisa de você",
-      "showNeedYou_other": "Mostrar painel · {{count}} precisam de você",
-      "showNeedYou_many": "Mostrar painel · {{count}} precisam de você",
       "settings": {
         "title": "Configurações"
       },
@@ -34883,8 +34848,7 @@
       "shareButton": "Compartilhar",
       "viewing": "Visualizando o espaço de trabalho de {{name}}",
       "back": "Voltar",
-      "backTip": "Voltar (Esc)",
-      "title": "Pessoas"
+      "backTip": "Voltar (Esc)"
     },
     "offline": "Offline",
     "telegram": {
@@ -35746,10 +35710,6 @@
     "moveDown": "Mover para baixo",
     "hide": "Ocultar",
     "show": "Mostrar {{name}}",
-    "dragStart": "{{name}} selecionado",
-    "dragOver": "{{name}} sobre {{target}}",
-    "dragEnd": "{{name}} solto",
-    "dragCancel": "Movimentação de {{name}} cancelada",
     "moveLeft": "Mover para a esquerda",
     "moveRight": "Mover para a direita",
     "reset": "Restaurar ordem das abas"
@@ -36173,10 +36133,6 @@
       "hostAsleep": "{{host}} está suspenso. Estes encaminhamentos voltam a funcionar assim que ele for despertado: abra um terminal nele para despertá-lo.",
       "hostNeedsUpdate": "{{host}} precisa de uma atualização em {{machine}} para que estes encaminhamentos funcionem."
     }
-  },
-  "rightSidebar": {
-    "loadingNamedPanel": "Carregando {{panel}}…",
-    "loadingPanel": "Carregando painel…"
   },
   "projectSetup": {
     "absolutePath": "O caminho do projeto deve ser um caminho absoluto",

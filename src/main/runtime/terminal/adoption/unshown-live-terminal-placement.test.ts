@@ -26,6 +26,7 @@ function livePty(ptyId: string, embeddedBacking?: true): PlacementPty {
 
 // A placed backing terminal becomes a second, visible tab beside the dock that already shows it.
 it('places unshown live terminals in tabs, but never a chat dock backing terminal', async () => {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: placement reads only a session's pane bindings.
   const session = {
     tabsByWorktree: {},
     terminalLayoutsByTabId: {},

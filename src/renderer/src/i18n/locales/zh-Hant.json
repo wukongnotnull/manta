@@ -3603,8 +3603,6 @@
       "2e8ff36f94": "狀態列出現錯誤。",
       "7cbfbf622f": "重試浮動工作區或關閉並重新開啟它。",
       "1b3024bcd6": "浮動工作區遇到錯誤。",
-      "8d1e160ed1": "重試側邊欄或切換分頁以重新載入此面板。",
-      "ed6b168d00": "右側邊欄出現錯誤。",
       "03a14f6b5b": "重試此頁面，或導覽到其他 Orca 介面。",
       "b7a714db1e": "此頁面出現錯誤。",
       "98d4ea2823": "此工作區中的終端機、瀏覽器或編輯器畫面無法呈現。請重試以重新掛載。",
@@ -3615,7 +3613,6 @@
       "c1cf0b0e4a": "收合窗格",
       "8504ddf267": "應用程式仍在執行。請重試工作區介面，或透過選單回報當機詳情。",
       "df1d56bf87": "工作區介面遇到錯誤。",
-      "9e0b441a91": "切換右側邊欄",
       "8b0b8eb54f": "應用程式選單",
       "caea5b51b9": "立即重新啟動",
       "0a9e810705": "重新啟動前不會儲存變更。先前的分頁已安全儲存在磁碟上。",
@@ -3624,7 +3621,6 @@
       "c9d6f98459": "最大化",
       "66f0a552e5": "恢復",
       "bbb7f90669": "最小化",
-      "c184e056de": "切換右側邊欄 ({{value0}})",
       "f7aa73e785": "前進 ({{value0}})",
       "cf9099fe98": "前進",
       "fe21e8f6f5": "返回 ({{value0}})",
@@ -17764,23 +17760,13 @@
             "70893f017b": "側邊",
             "7b415c39e9": "頂端",
             "864111caa2": "活動欄位置",
-            "e8e2e4ce74": "切換右側邊欄",
             "441733b630": "連接埠",
             "83a10e3c44": "檢查項",
             "0314901467": "原始碼控制",
             "8bc2bbc3a0": "檔案總管",
-            "9fffaf17c1": "切換右側邊欄 ({{value0}})",
             "aiVaultSessionHistory": "代理程式",
             "folderWorkspaces": "已附加的工作樹",
-            "parentPrChecks": "PR 檢查",
-            "creatingWorkspace": "工作區就緒後即可使用",
-            "explorer": "檔案總管",
-            "sourceControl": "原始碼控制",
-            "checks": "檢查項",
-            "ports": "連接埠",
-            "vault": "AI Vault",
-            "workspaces": "工作區",
-            "prChecks": "PR 檢查"
+            "parentPrChecks": "PR 檢查"
           },
           "right": {
             "panel": {
@@ -18369,14 +18355,6 @@
                 }
               }
             }
-          },
-          "PluginPanel": {
-            "unavailable": "此外掛面板已不可用。",
-            "loading": "正在載入外掛面板...",
-            "unresponsive": "外掛面板停止回應，已被暫停。",
-            "loadFailed": "無法載入外掛面板。",
-            "needsDesktop": "此面板只能在 Orca 桌面應用程式中執行。",
-            "needsIsolatedFrames": "此面板無法使用：它需要隔離的外掛框架，但該功能已關閉。"
           },
           "activityBar": {
             "error": "錯誤",
@@ -21834,14 +21812,6 @@
           "actionsUnavailable": "此用戶端不支援外掛操作。",
           "messageTooLarge": "訊息超過大小限制。",
           "tooManyRequests": "請求過多。"
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "關閉",
-          "invalidTree": "面板傳來的版面配置 Orca 無法顯示。",
-          "loadFailed": "{{value0}} 載入失敗。",
-          "loadFailedKeptLastGood": "{{value0}} 載入失敗。正在顯示上次成功載入的版本。",
-          "pluginMessage": "來自 {{value0}} 的訊息：{{value1}}",
-          "reloaded": "已重新載入"
         },
         "FolderWorkspaceSourceControl": {
           "changeCount_other": "{{count}} 項變更",
@@ -26978,8 +26948,7 @@
       }
     },
     "paneResize": {
-      "resizeSplit": "調整分割大小",
-      "resizeSidebar": "調整側邊欄大小"
+      "resizeSplit": "調整分割大小"
     },
     "integrations": {
       "linear": {
@@ -30955,8 +30924,7 @@
       "needYou_one": "{{count}} 個需要你",
       "addAnotherServer": "新增另一個伺服器",
       "telegram": "在 Telegram 群組、論壇主題與私訊中與機器人聊天。",
-      "lark": "在 Feishu 或 Lark 群組與私訊中與機器人聊天。",
-      "title": "連接器"
+      "lark": "在 Feishu 或 Lark 群組與私訊中與機器人聊天。"
     },
     "files": {
       "tab": "檔案"
@@ -32537,7 +32505,6 @@
       "idle": "閒置",
       "more": "更多",
       "needYou_other": "{{count}} 項需要你",
-      "showNeedYou_other": "顯示面板 · {{count}} 項需要你",
       "working": "{{count}} 項工作進行中",
       "settings": {
         "title": "設定"
@@ -32567,7 +32534,6 @@
       "contextEnabled": "已啟用",
       "manageInBotSettings": "在機器人設定中管理",
       "openProjectSettings": "開啟專案設定",
-      "showNeedYou_one": "顯示面板 · {{count}} 項需要你",
       "projectSection": "專案"
     },
     "usageLimit": {
@@ -34504,8 +34470,7 @@
       "shareButton": "分享",
       "viewing": "正在檢視 {{name}} 的工作區",
       "back": "返回",
-      "backTip": "返回（Esc）",
-      "title": "人員"
+      "backTip": "返回（Esc）"
     },
     "telegram": {
       "setup": {
@@ -35375,10 +35340,6 @@
     "moveDown": "下移",
     "hide": "隱藏",
     "show": "顯示 {{name}}",
-    "dragStart": "已拿起 {{name}}",
-    "dragOver": "{{name}} 移到 {{target}} 上",
-    "dragEnd": "已放下 {{name}}",
-    "dragCancel": "已取消移動 {{name}}",
     "moveLeft": "左移",
     "moveRight": "右移",
     "reset": "重設分頁順序"
@@ -35781,10 +35742,6 @@
       "hostAsleep": "{{host}} 已休眠。喚醒後，這些轉送將恢復正常：在其上開啟終端機即可喚醒。",
       "hostNeedsUpdate": "需要先在 {{machine}} 上更新 {{host}}，這些轉送才能正常運作。"
     }
-  },
-  "rightSidebar": {
-    "loadingNamedPanel": "正在載入「{{panel}}」…",
-    "loadingPanel": "正在載入面板…"
   },
   "projectSetup": {
     "absolutePath": "專案路徑必須是絕對路徑",

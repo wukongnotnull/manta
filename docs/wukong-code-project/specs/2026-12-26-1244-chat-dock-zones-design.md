@@ -137,7 +137,7 @@ setDockOpen(sessionKey, open)              // 面板整体显隐
 - 移动端保持现状：dock zones 为桌面能力，移动端渲染路径不引入 zone 容器。
 - 非目标（同 PRD）：自由递归 tiling、拖拽移动 tab、Move to new window、多实例同 kind tab。
 - **已知降级（用户已批准，2026-12-26）**：浏览器 tab 跨 zone 移动时 guest webcontents 重载——URL 与导航历史保留在 backing 记录中，但页面内状态（表单、滚动、JS 运行态）丢失。根因是 `NativeChatSidePanelBrowser` 的 remount-reload 架构（其注释明示 "Remounting reloads a guest"）。终端 backing 在主进程，无此问题。后续版本可复用 hidden/reattach 路径做 keep-alive 宿主迁移修复。
-- 不得新增绕过布局所有权的写入；本特性完成后 `renderer-layout-writer` baseline 中嵌入式相关 5 处计数不得增加，zone 相关代码零计数。
+- 不得新增绕过布局所有权的写入。`renderer-layout-writer` baseline 的实际结果（用户于 2026-12-26 签字，#54）：zone 代码没有工作区布局写入，但 `chat-dock-layout-state.ts` 因 dock zone 自己的 `activeTabId` 与布局字段重名被计 7 处；`workspace-session-embedded-backing.ts` 因 carrier 的键名被计 1 处；嵌入式相关新增 3 处真实写入（`embedded-terminal-sleep.ts`，空闲嵌入式终端回收时清除窗口本地行上的 PTY 绑定，见 2.2-2）；原有 1 处随代码从 `browser-tab-actions.ts` 移到 `embedded-browser-tab-actions.ts`，净增为零。
 
 ## 5. 错误处理与运维
 

@@ -4,10 +4,7 @@ import {
   unregisterPtyDataHandlers
 } from '@/components/terminal-pane/pty-transport/shutdown/pty-shutdown-data-suspension'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
-import {
-  resolveTerminalPtyOwner,
-  resolveTerminalWorktreeRoute
-} from '@/lib/workspace/ownership/terminal-worktree-route'
+import { ownWorkspaceEntries } from '@/lib/workspace/ownership/own-workspace-entries'
 import {
   replaceRecordEntries,
   replaceTabBuckets
@@ -30,7 +27,8 @@ export function collectEmbeddedTerminalLivePtyIds(
       ids.add(ptyId)
     }
   }
-  for (const ptyId of Object.values(state.terminalLayoutsByTabId[tab.id]?.ptyIdsByLeafId ?? {})) {
+  const layout = state.terminalLayoutsByTabId[tab.id]
+  for (const ptyId of Object.values(layout?.ptyIdsByLeafId ?? {})) {
     if (ptyId) {
       ids.add(ptyId)
     }
@@ -53,7 +51,7 @@ function findEmbeddedTab(
   state: Pick<AppState, 'tabsByWorktree'>,
   tabId: string
 ): { worktreeId: string; tab: TerminalTab } | null {
-  for (const [worktreeId, tabs] of Object.entries(state.tabsByWorktree)) {
+  for (const [worktreeId, tabs] of ownWorkspaceEntries(state.tabsByWorktree)) {
     const tab = tabs.find((row) => row.id === tabId)
     if (tab && isEmbeddedTerminalTab(tab)) {
       return { worktreeId, tab }
@@ -62,24 +60,12 @@ function findEmbeddedTab(
   return null
 }
 
-async function closeRuntimeTerminal(
-  state: AppState,
-  worktreeId: string,
-  terminal: { ptyId: string; environmentId: string | null; handle: string }
-): Promise<void> {
-  let environmentId = terminal.environmentId
-  if (!environmentId) {
-    if (resolveTerminalPtyOwner(state, worktreeId, 'spawn').kind === 'ambiguous') {
-      throw new Error('ambiguous_terminal_owner')
-    }
-    const route = resolveTerminalWorktreeRoute(state, worktreeId)
-    if (!route) {
-      throw new Error('embedded_terminal_owner_unroutable')
-    }
-    environmentId = route.runtimeEnvironmentId
-  }
-  const target = environmentId
-    ? { kind: 'environment' as const, environmentId }
+async function closeRuntimeTerminal(terminal: {
+  environmentId: string | null
+  handle: string
+}): Promise<void> {
+  const target = terminal.environmentId
+    ? { kind: 'environment' as const, environmentId: terminal.environmentId }
     : { kind: 'local' as const }
   await callRuntimeRpc(target, 'terminal.close', { terminal: terminal.handle })
 }
@@ -137,7 +123,7 @@ export function createEmbeddedTerminalSleepActions(
         })),
         ...runtimeTerminals.map((terminal) => ({
           ptyId: terminal.ptyId,
-          stop: () => closeRuntimeTerminal(state, located.worktreeId, terminal)
+          stop: () => closeRuntimeTerminal(terminal)
         }))
       ]
       const results = await Promise.allSettled(stops.map((candidate) => candidate.stop()))

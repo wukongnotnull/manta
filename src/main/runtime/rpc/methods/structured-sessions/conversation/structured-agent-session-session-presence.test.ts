@@ -9,6 +9,7 @@ it('counts unreadable records as present rather than deleted', async () => {
     ),
     isSessionUnreadable: vi.fn((sessionId: string) => sessionId === 'unreadable-session')
   }
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the handler reads only runtime.openAgentSessionRecordStore.
   const ctx = {
     runtime: { openAgentSessionRecordStore: async () => store }
   } as unknown as RpcContext

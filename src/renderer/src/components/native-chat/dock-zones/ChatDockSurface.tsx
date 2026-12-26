@@ -27,6 +27,8 @@ import {
   type DockZoneId
 } from './chat-dock-layout-state'
 import { DockZone } from './DockZone'
+import { dockZoneLabel } from './DockZoneTabButton'
+import { useTranslate } from '@/i18n/use-translate'
 import { useDockZoneFileCoordination } from './DockZoneContent'
 
 function useAvailableDockKinds(worktreeId: string | null): readonly NativeChatSidePanelKind[] {
@@ -121,6 +123,7 @@ export function ChatDockSurface({
   backgroundTaskInventory?: AgentSessionBackgroundTaskState | null
   children: React.ReactNode
 }): React.JSX.Element {
+  const t = useTranslate()
   const layout = useAppStoreEntry('chatDockLayoutBySessionId', sessionKey) ?? EMPTY_CHAT_DOCK_LAYOUT
   const ownerTabId = useContext(NativeChatViewTabContext)?.tabId ?? null
   const availableKinds = useAvailableDockKinds(worktreeId)
@@ -140,10 +143,10 @@ export function ChatDockSurface({
 
   const filesOpen = tabs.some((tab) => tab.kind === 'files')
   const markdownOpen = tabs.some((tab) => tab.kind === 'markdown')
+  const { resetForClosedTabs } = coordination
   useEffect(() => {
-    coordination.resetForClosedTabs(filesOpen, markdownOpen)
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- reset identity is stable; fire on membership changes only.
-  }, [filesOpen, markdownOpen])
+    resetForClosedTabs(filesOpen, markdownOpen)
+  }, [filesOpen, markdownOpen, resetForClosedTabs])
 
   const expandedZone = layout.expandedZone
   const corner = cornerZone(layout)
@@ -195,7 +198,7 @@ export function ChatDockSurface({
         </div>
         {launcher && layout.visible ? (
           <aside
-            aria-label="dock launcher"
+            aria-label={dockZoneLabel(t, 'side')}
             data-chat-dock-zone="side"
             className="flex min-h-0 min-w-0 flex-col border-l border-chat-composer-border bg-chat-canvas"
             style={{ flex: '0 1 28%', minWidth: 200 }}

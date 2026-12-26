@@ -3547,8 +3547,6 @@
       "2e8ff36f94": "In der Statusleiste ist ein Fehler aufgetreten.",
       "7cbfbf622f": "Den schwebenden Arbeitsbereich erneut laden oder schließen und wieder öffnen.",
       "1b3024bcd6": "Im schwebenden Arbeitsbereich ist ein Fehler aufgetreten.",
-      "8d1e160ed1": "Die Seitenleiste erneut laden oder den Tab wechseln, um diese Ansicht neu zu laden.",
-      "ed6b168d00": "In der rechten Seitenleiste ist ein Fehler aufgetreten.",
       "03a14f6b5b": "Die Seite erneut laden oder einen anderen Bereich von Orca öffnen.",
       "b7a714db1e": "Auf dieser Seite ist ein Fehler aufgetreten.",
       "98d4ea2823": "Terminal, Browser oder Editor konnten in diesem Arbeitsbereich nicht dargestellt werden. Erneut versuchen, um den Arbeitsbereich neu einzubinden.",
@@ -3559,7 +3557,6 @@
       "c1cf0b0e4a": "Bereich einklappen",
       "8504ddf267": "Die App läuft weiterhin. Die Shell erneut laden oder die Absturzdetails über das Menü melden.",
       "df1d56bf87": "In der Arbeitsbereichs-Shell ist ein Fehler aufgetreten.",
-      "9e0b441a91": "Rechte Seitenleiste ein-/ausblenden",
       "8b0b8eb54f": "Anwendungsmenü",
       "caea5b51b9": "Jetzt neu starten",
       "0a9e810705": "Änderungen werden erst nach einem Neustart gespeichert. Die bisherigen Tabs sind sicher auf dem Datenträger gespeichert.",
@@ -3568,7 +3565,6 @@
       "c9d6f98459": "Maximieren",
       "66f0a552e5": "Wiederherstellen",
       "bbb7f90669": "Minimieren",
-      "c184e056de": "Rechte Seitenleiste ein-/ausblenden ({{value0}})",
       "f7aa73e785": "Vorwärts navigieren ({{value0}})",
       "cf9099fe98": "Vorwärts navigieren",
       "fe21e8f6f5": "Zurück navigieren ({{value0}})",
@@ -17704,23 +17700,13 @@
             "70893f017b": "Seitlich",
             "7b415c39e9": "Oben",
             "864111caa2": "Position der Aktivitätsleiste",
-            "e8e2e4ce74": "Rechte Seitenleiste ein-/ausblenden",
             "441733b630": "Ports",
             "83a10e3c44": "Checks",
             "0314901467": "Quellcodeverwaltung",
             "8bc2bbc3a0": "Dateiübersicht",
-            "9fffaf17c1": "Rechte Seitenleiste ein-/ausblenden ({{value0}})",
             "aiVaultSessionHistory": "Agenten",
             "folderWorkspaces": "Angehängte Worktrees",
-            "parentPrChecks": "PR-Checks",
-            "creatingWorkspace": "Verfügbar, sobald der Arbeitsbereich bereit ist",
-            "explorer": "Dateiübersicht",
-            "sourceControl": "Quellcodeverwaltung",
-            "checks": "Checks",
-            "ports": "Ports",
-            "vault": "AI Vault",
-            "workspaces": "Arbeitsbereiche",
-            "prChecks": "PR-Checks"
+            "parentPrChecks": "PR-Checks"
           },
           "right": {
             "panel": {
@@ -18309,14 +18295,6 @@
                 }
               }
             }
-          },
-          "PluginPanel": {
-            "unavailable": "Dieses Plugin-Panel ist nicht mehr verfügbar.",
-            "loading": "Plugin-Panel wird geladen…",
-            "unresponsive": "Dieses Plugin-Panel reagiert nicht mehr und wurde angehalten.",
-            "loadFailed": "Das Plugin-Panel konnte nicht geladen werden.",
-            "needsDesktop": "Dieses Panel läuft nur in der Orca-Desktop-App.",
-            "needsIsolatedFrames": "Dieses Panel ist nicht verfügbar: Es benötigt isolierte Plugin-Frames, die deaktiviert sind."
           },
           "activityBar": {
             "error": "Fehler",
@@ -21780,14 +21758,6 @@
           "reconnect": "Stelle die Verbindung wieder her, um die Änderungen dieses Worktrees zu sehen.",
           "changeCount_one": "{{count}} Änderung",
           "changeCount_other": "{{count}} Änderungen"
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "Schließen",
-          "invalidTree": "Das Panel hat ein Layout gesendet, das Orca nicht anzeigen kann.",
-          "loadFailed": "{{value0}} konnte nicht geladen werden.",
-          "loadFailedKeptLastGood": "{{value0}} konnte nicht geladen werden. Die zuletzt geladene Version wird angezeigt.",
-          "pluginMessage": "Nachricht von {{value0}}: {{value1}}",
-          "reloaded": "Neu geladen"
         },
         "FolderWorkspaceEmptyState": {
           "createWorktree": "Worktree erstellen",
@@ -26736,8 +26706,7 @@
       }
     },
     "paneResize": {
-      "resizeSplit": "Größe der Teilung ändern",
-      "resizeSidebar": "Größe der Seitenleiste ändern"
+      "resizeSplit": "Größe der Teilung ändern"
     },
     "integrations": {
       "linear": {
@@ -30653,8 +30622,7 @@
       "needYou_other": "{{count}} brauchen dich",
       "addAnotherServer": "Weiteren Server hinzufügen",
       "telegram": "Chatte mit dem Bot in Telegram-Gruppen, Foren-Themen und Direktnachrichten.",
-      "lark": "Chatte mit dem Bot in Feishu- oder Lark-Gruppen und Direktnachrichten.",
-      "title": "Konnektoren"
+      "lark": "Chatte mit dem Bot in Feishu- oder Lark-Gruppen und Direktnachrichten."
     },
     "files": {
       "tab": "Dateien"
@@ -32236,8 +32204,6 @@
       "more": "Mehr",
       "needYou_one": "{{count}} braucht dich",
       "needYou_other": "{{count}} brauchen dich",
-      "showNeedYou_one": "Panel anzeigen · {{count}} braucht dich",
-      "showNeedYou_other": "Panel anzeigen · {{count}} brauchen dich",
       "working": "{{count}} aktiv",
       "settings": {
         "title": "Einstellungen"
@@ -34224,8 +34190,7 @@
       "shareButton": "Teilen",
       "viewing": "Ansicht des Arbeitsbereichs von {{name}}",
       "back": "Zurück",
-      "backTip": "Zurück (Esc)",
-      "title": "Personen"
+      "backTip": "Zurück (Esc)"
     },
     "offline": "Offline",
     "telegram": {
@@ -35127,10 +35092,6 @@
     "moveDown": "Nach unten verschieben",
     "hide": "Ausblenden",
     "show": "{{name}} anzeigen",
-    "dragStart": "{{name}} aufgenommen",
-    "dragOver": "{{name}} über {{target}}",
-    "dragEnd": "{{name}} abgelegt",
-    "dragCancel": "Verschieben von {{name}} abgebrochen",
     "moveLeft": "Nach links verschieben",
     "moveRight": "Nach rechts verschieben",
     "reset": "Tab-Reihenfolge zurücksetzen"
@@ -35538,10 +35499,6 @@
       "hostAsleep": "{{host}} befindet sich im Ruhezustand. Diese Weiterleitungen funktionieren wieder, sobald er aufgeweckt wird: Öffne ein Terminal darauf, um ihn aufzuwecken.",
       "hostNeedsUpdate": "{{host}} benötigt ein Update auf {{machine}}, bevor diese Weiterleitungen funktionieren."
     }
-  },
-  "rightSidebar": {
-    "loadingNamedPanel": "{{panel}} wird geladen…",
-    "loadingPanel": "Panel wird geladen…"
   },
   "projectSetup": {
     "absolutePath": "Projektpfad muss ein absoluter Pfad sein",

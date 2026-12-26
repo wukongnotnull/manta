@@ -161,12 +161,8 @@ function collectSessionFieldOwners(
         if (!backing || typeof backing !== 'object') {
           continue
         }
-        const record = backing as {
-          terminalTabs?: unknown
-          browserTabs?: unknown
-        }
-        collectWorktreeRows(record.terminalTabs, add)
-        collectBrowserRows(record.browserTabs, add)
+        collectWorktreeRows('terminalTabs' in backing ? backing.terminalTabs : undefined, add)
+        collectBrowserRows('browserTabs' in backing ? backing.browserTabs : undefined, add)
       }
       return
     case 'worktree-id-array':

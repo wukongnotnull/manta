@@ -2493,8 +2493,6 @@
       "2e8ff36f94": "ステータスバーにエラーが発生しました。",
       "7cbfbf622f": "フローティングワークスペースを再試行するか、閉じてから再度開きます。",
       "1b3024bcd6": "フローティングワークスペースでエラーが発生しました。",
-      "8d1e160ed1": "サイドバーを再試行するか、タブを切り替えてこのサーフェスを再読み込みしてください。",
-      "ed6b168d00": "右側のサイドバーでエラーが発生しました。",
       "03a14f6b5b": "ページを再試行するか、別の Orca サーフェスに移動します。",
       "b7a714db1e": "このページでエラーが発生しました。",
       "98d4ea2823": "このワークスペースでは、ターミナル、ブラウザ、またはエディターのレンダリングに失敗しました。再マウントを試してください。",
@@ -2505,7 +2503,6 @@
       "c1cf0b0e4a": "ペインを折りたたむ",
       "8504ddf267": "アプリはまだ実行中です。シェルを再試行するか、メニューを使用してクラッシュの詳細を報告します。",
       "df1d56bf87": "ワークスペースシェルでエラーが発生しました。",
-      "9e0b441a91": "右サイドバーを切り替えます",
       "8b0b8eb54f": "アプリケーションメニュー",
       "caea5b51b9": "今すぐ再起動",
       "0a9e810705": "変更は再起動するまで保存されません。以前のタブはディスク上に安全に保存されています。",
@@ -2514,7 +2511,6 @@
       "c9d6f98459": "最大化",
       "66f0a552e5": "復元",
       "bbb7f90669": "最小化",
-      "c184e056de": "右サイドバーを切り替えます ({{value0}})",
       "f7aa73e785": "進む ({{value0}})",
       "cf9099fe98": "進む",
       "fe21e8f6f5": "戻る ({{value0}})",
@@ -16636,23 +16632,13 @@
             "70893f017b": "側",
             "7b415c39e9": "トップ",
             "864111caa2": "アクティビティバーの位置",
-            "e8e2e4ce74": "右サイドバーを切り替えます",
             "441733b630": "ポート",
             "83a10e3c44": "チェック",
             "0314901467": "ソース管理",
             "8bc2bbc3a0": "エクスプローラー",
-            "9fffaf17c1": "右サイドバーを切り替えます ({{value0}})",
             "aiVaultSessionHistory": "Agent",
             "folderWorkspaces": "添付ワークツリー",
-            "parentPrChecks": "PR チェック",
-            "creatingWorkspace": "ワークスペースの準備ができると利用できます",
-            "explorer": "エクスプローラー",
-            "sourceControl": "ソース管理",
-            "checks": "チェック",
-            "ports": "ポート",
-            "vault": "AI Vault",
-            "workspaces": "ワークスペース",
-            "prChecks": "PR チェック"
+            "parentPrChecks": "PR チェック"
           },
           "right": {
             "panel": {
@@ -17241,14 +17227,6 @@
                 }
               }
             }
-          },
-          "PluginPanel": {
-            "unavailable": "このプラグインパネルは利用できなくなりました。",
-            "loading": "プラグインパネルを読み込み中…",
-            "unresponsive": "プラグインパネルが応答しなくなったため停止しました。",
-            "loadFailed": "プラグインパネルを読み込めませんでした。",
-            "needsDesktop": "このパネルは Orca デスクトップアプリでのみ動作します。",
-            "needsIsolatedFrames": "このパネルは利用できません。分離されたプラグインフレームが必要ですが、オフになっています。"
           },
           "activityBar": {
             "error": "エラー",
@@ -20706,14 +20684,6 @@
           "actionsUnavailable": "このクライアントではプラグイン操作を利用できません。",
           "messageTooLarge": "メッセージがサイズ制限を超えています。",
           "tooManyRequests": "リクエストが多すぎます。"
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "閉じる",
-          "invalidTree": "パネルから Orca で表示できないレイアウトが送信されました。",
-          "loadFailed": "{{value0}} の読み込みに失敗しました。",
-          "loadFailedKeptLastGood": "{{value0}} の読み込みに失敗しました。最後に読み込めたバージョンを表示しています。",
-          "pluginMessage": "{{value0}} からのメッセージ: {{value1}}",
-          "reloaded": "再読み込みしました"
         },
         "FolderWorkspaceSourceControl": {
           "changeCount_other": "{{count}} 件の変更",
@@ -25668,8 +25638,7 @@
       }
     },
     "paneResize": {
-      "resizeSplit": "分割のサイズを変更",
-      "resizeSidebar": "サイドバーのサイズを変更"
+      "resizeSplit": "分割のサイズを変更"
     },
     "integrations": {
       "linear": {
@@ -30844,8 +30813,7 @@
       "needYou_one": "{{count}} 件が要確認",
       "addAnotherServer": "別のサーバーを追加",
       "telegram": "Telegram のグループ、フォーラムトピック、ダイレクトメッセージからボットとチャットできます。",
-      "lark": "Feishu または Lark のグループやダイレクトメッセージからボットとチャットできます。",
-      "title": "コネクター"
+      "lark": "Feishu または Lark のグループやダイレクトメッセージからボットとチャットできます。"
     },
     "files": {
       "tab": "ファイル"
@@ -32531,7 +32499,6 @@
       "idle": "アイドル",
       "more": "その他",
       "needYou_other": "要対応 {{count}} 件",
-      "showNeedYou_other": "パネルを表示 · 要対応 {{count}} 件",
       "working": "{{count}} 件が作業中",
       "settings": {
         "title": "設定"
@@ -32561,7 +32528,6 @@
       "contextEnabled": "有効",
       "manageInBotSettings": "ボット設定で管理",
       "openProjectSettings": "プロジェクト設定を開く",
-      "showNeedYou_one": "パネルを表示 · {{count}} 件が要確認",
       "projectSection": "プロジェクト"
     },
     "usageLimit": {
@@ -34404,8 +34370,7 @@
       "shareButton": "共有",
       "viewing": "{{name}} さんのワークスペースを表示中",
       "back": "戻る",
-      "backTip": "戻る（Esc）",
-      "title": "メンバー"
+      "backTip": "戻る（Esc）"
     },
     "offline": "オフライン",
     "telegram": {
@@ -35111,10 +35076,6 @@
     "moveDown": "下へ移動",
     "hide": "非表示",
     "show": "{{name}} を表示",
-    "dragStart": "{{name}} を持ち上げました",
-    "dragOver": "{{name}} が {{target}} の上にあります",
-    "dragEnd": "{{name}} をドロップしました",
-    "dragCancel": "{{name}} の移動をキャンセルしました",
     "moveLeft": "左へ移動",
     "moveRight": "右へ移動",
     "reset": "タブの順序をリセット"
@@ -35522,10 +35483,6 @@
       "hostAsleep": "{{host}} はスリープ中です。スリープを解除すると、これらの転送は再び機能します。解除するには、そのホストでターミナルを開いてください。",
       "hostNeedsUpdate": "これらの転送を機能させるには、{{machine}} で {{host}} を更新する必要があります。"
     }
-  },
-  "rightSidebar": {
-    "loadingNamedPanel": "{{panel}} を読み込み中…",
-    "loadingPanel": "パネルを読み込み中…"
   },
   "projectSetup": {
     "absolutePath": "プロジェクトのパスは絶対パスである必要があります",

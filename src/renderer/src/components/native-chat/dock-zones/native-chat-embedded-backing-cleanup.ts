@@ -108,9 +108,9 @@ export async function probeNativeChatEmbeddedOwnerPresence(
     }
     return new Set(
       replies.flatMap((result) =>
-        (result.existingSessionIds as unknown[]).filter(
-          (id): id is string => typeof id === 'string'
-        )
+        Array.isArray(result.existingSessionIds)
+          ? result.existingSessionIds.filter((id): id is string => typeof id === 'string')
+          : []
       )
     )
   } catch {

@@ -8,7 +8,7 @@ import {
   probeNativeChatEmbeddedOwnerPresence
 } from './native-chat-embedded-backing-cleanup'
 
-const OWNING_STORE_KEYS = [
+const SEAM_OWNING_STORE_FIELDS = [
   'chatDockLayoutBySessionId',
   'tabsByWorktree',
   'browserTabsByWorktree'
@@ -115,7 +115,7 @@ export function startNativeChatEmbeddedBackingLifecycle(): () => void {
   if (stopLifecycle) {
     return stopLifecycle
   }
-  const unsubscribeStore = subscribeAppStoreKeys([...OWNING_STORE_KEYS], () => {
+  const unsubscribeStore = subscribeAppStoreKeys([...SEAM_OWNING_STORE_FIELDS], () => {
     syncWatches()
   })
   const stop = (): void => {

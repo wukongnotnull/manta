@@ -2509,8 +2509,6 @@
       "2e8ff36f94": "状态栏出现错误",
       "7cbfbf622f": "重试浮动工作区或关闭并重新打开它",
       "1b3024bcd6": "浮动工作区遇到错误",
-      "8d1e160ed1": "重试侧边栏或切换标签页以重新加载此面板",
-      "ed6b168d00": "右侧边栏出现错误",
       "03a14f6b5b": "重试此页面，或导航到其他 Orca 界面",
       "b7a714db1e": "此页面出现错误",
       "98d4ea2823": "此工作区中的终端、浏览器或编辑器渲染失败，请重试以重新挂载",
@@ -2521,7 +2519,6 @@
       "c1cf0b0e4a": "折叠窗格",
       "8504ddf267": "应用仍在运行，请重试工作区界面，或通过菜单报告崩溃详情",
       "df1d56bf87": "工作区界面遇到错误",
-      "9e0b441a91": "切换右侧边栏",
       "8b0b8eb54f": "应用菜单",
       "caea5b51b9": "立即重启",
       "0a9e810705": "重新启动之前不会保存更改，你以前的选项卡在磁盘上是安全的",
@@ -2530,7 +2527,6 @@
       "c9d6f98459": "最大化",
       "66f0a552e5": "恢复",
       "bbb7f90669": "最小化",
-      "c184e056de": "切换右侧边栏 ({{value0}})",
       "f7aa73e785": "前进 ({{value0}})",
       "cf9099fe98": "前进",
       "fe21e8f6f5": "返回 ({{value0}})",
@@ -16714,23 +16710,13 @@
             "70893f017b": "边",
             "7b415c39e9": "顶部",
             "864111caa2": "活动栏位置",
-            "e8e2e4ce74": "切换右侧边栏",
             "441733b630": "端口",
             "83a10e3c44": "检查项",
             "0314901467": "源代码控制",
             "8bc2bbc3a0": "资源管理器",
-            "9fffaf17c1": "切换右侧边栏 ({{value0}})",
             "aiVaultSessionHistory": "智能体",
             "folderWorkspaces": "已附加的工作树",
-            "parentPrChecks": "PR 检查",
-            "creatingWorkspace": "工作区就绪后可用",
-            "explorer": "资源管理器",
-            "sourceControl": "源代码控制",
-            "checks": "检查项",
-            "ports": "端口",
-            "vault": "AI Vault",
-            "workspaces": "工作区",
-            "prChecks": "PR 检查"
+            "parentPrChecks": "PR 检查"
           },
           "right": {
             "panel": {
@@ -17319,14 +17305,6 @@
                 }
               }
             }
-          },
-          "PluginPanel": {
-            "unavailable": "此插件面板已不可用",
-            "loading": "正在加载插件面板...",
-            "unresponsive": "插件面板停止响应，已被暂停",
-            "loadFailed": "无法加载插件面板",
-            "needsDesktop": "此面板只能在 Orca 桌面应用中运行",
-            "needsIsolatedFrames": "此面板不可用：它需要隔离插件框架，而该功能已关闭"
           },
           "activityBar": {
             "error": "错误",
@@ -20791,14 +20769,6 @@
           "reconnect": "请重新连接以查看此工作树的更改",
           "changeCount_other": "{{count}} 项更改",
           "changeCount_one": "{{count}} 项更改"
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "关闭",
-          "invalidTree": "面板发送了 Orca 无法显示的布局",
-          "loadFailed": "{{value0}} 加载失败",
-          "loadFailedKeptLastGood": "{{value0}} 加载失败，正在显示上次成功加载的版本",
-          "pluginMessage": "来自 {{value0}} 的消息：{{value1}}",
-          "reloaded": "已重新加载"
         },
         "FolderWorkspaceEmptyState": {
           "createWorktree": "创建工作树",
@@ -25944,8 +25914,7 @@
       }
     },
     "paneResize": {
-      "resizeSplit": "调整分割大小",
-      "resizeSidebar": "调整侧边栏大小"
+      "resizeSplit": "调整分割大小"
     },
     "integrations": {
       "linear": {
@@ -31046,8 +31015,7 @@
       "needYou_other": "{{count}} 个需要你",
       "addAnotherServer": "添加另一个服务器",
       "telegram": "在 Telegram 群组、论坛话题和私信中与 bot 聊天。",
-      "lark": "在飞书或 Lark 群组和私信中与 bot 聊天。",
-      "title": "连接器"
+      "lark": "在飞书或 Lark 群组和私信中与 bot 聊天。"
     },
     "files": {
       "tab": "文件"
@@ -31969,8 +31937,6 @@
       "idle": "空闲",
       "more": "更多",
       "needYou_one": "{{count}} 个需要你",
-      "showNeedYou_one": "显示面板 · {{count}} 个需要你",
-      "showNeedYou_other": "显示面板 · {{count}} 个需要你",
       "working_one": "{{count}} 个处理中",
       "settings": {
         "title": "设置"
@@ -34614,8 +34580,7 @@
       "shareButton": "共享",
       "viewing": "正在查看 {{name}} 的工作区",
       "back": "返回",
-      "backTip": "返回（Esc）",
-      "title": "人员"
+      "backTip": "返回（Esc）"
     },
     "offline": "离线",
     "telegram": {
@@ -35458,10 +35423,6 @@
     "moveDown": "下移",
     "hide": "隐藏",
     "show": "显示 {{name}}",
-    "dragStart": "已拿起 {{name}}",
-    "dragOver": "{{name}} 悬停在 {{target}} 上",
-    "dragEnd": "已放下 {{name}}",
-    "dragCancel": "已取消移动 {{name}}",
     "moveLeft": "左移",
     "moveRight": "右移",
     "reset": "重置标签页顺序"
@@ -35869,10 +35830,6 @@
       "hostAsleep": "{{host}} 已休眠。唤醒后，这些转发将恢复正常：在其上打开终端即可唤醒。",
       "hostNeedsUpdate": "需要先在 {{machine}} 上更新 {{host}}，这些转发才能正常工作。"
     }
-  },
-  "rightSidebar": {
-    "loadingNamedPanel": "正在加载 {{panel}}…",
-    "loadingPanel": "正在加载面板…"
   },
   "projectSetup": {
     "absolutePath": "项目路径必须为绝对路径",

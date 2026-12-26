@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { parseWorkspaceSessionSalvaging } from '../../../../../shared/workspace-session/workspace-session-salvage'
+import { isWorkspaceSessionRecord } from '../../../../../shared/workspace-session/workspace-session-host-records'
 import type { ChatDockLayout } from '@/components/native-chat/dock-zones/chat-dock-layout-state'
 import { createTestStore, seedStore } from '@/store/testing/app-store-test-fixture'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
@@ -25,9 +26,9 @@ const DOCK_LAYOUT: ChatDockLayout = {
 }
 
 function persistedDockLayouts(payload: object): Record<string, unknown> | undefined {
-  return (payload as Record<string, unknown>).chatDockLayoutBySessionId as
-    | Record<string, unknown>
-    | undefined
+  const layouts: unknown =
+    'chatDockLayoutBySessionId' in payload ? payload.chatDockLayoutBySessionId : undefined
+  return isWorkspaceSessionRecord(layouts) ? layouts : undefined
 }
 
 describe('chat dock workspace-session persistence', () => {
@@ -66,9 +67,9 @@ describe('chat dock workspace-session persistence', () => {
         'local:session-3': { ...DOCK_LAYOUT, expandedZone: 'bottom' }
       }
     })
-    const raw = JSON.parse(JSON.stringify(buildWorkspaceSessionPayload(before.getState()))) as {
+    const raw: {
       chatDockLayoutBySessionId: Record<string, { version?: number; zones?: object }>
-    }
+    } = JSON.parse(JSON.stringify(buildWorkspaceSessionPayload(before.getState())))
     raw.chatDockLayoutBySessionId[SESSION_KEY]!.version = 2
     raw.chatDockLayoutBySessionId['local:session-2']!.zones = { mars: {} }
 

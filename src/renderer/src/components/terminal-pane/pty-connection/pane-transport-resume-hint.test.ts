@@ -6,7 +6,9 @@ import { buildPaneTransportOptions } from './pane-transport-options'
 import type { ConnectPanePtySession } from './connect-pane-pty-session'
 
 vi.mock('@/store', () => ({
-  useAppStore: { getState: () => ({ paneForegroundAgentByPaneKey: {}, settings: undefined }) }
+  useAppStore: {
+    getState: () => ({ paneForegroundAgentByPaneKey: {}, settings: undefined, tabsByWorktree: {} })
+  }
 }))
 
 const TAB_ID = toWebTerminalSurfaceTabId('host-tab-1')

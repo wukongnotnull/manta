@@ -3547,8 +3547,6 @@
       "2e8ff36f94": "Durum çubuğu bir hatayla karşılaştı.",
       "7cbfbf622f": "Yüzen çalışma alanını yeniden deneyin veya kapatıp yeniden açın.",
       "1b3024bcd6": "Yüzen çalışma alanı bir hatayla karşılaştı.",
-      "8d1e160ed1": "Kenar çubuğunu yeniden deneyin veya bu yüzeyi yeniden yüklemek için sekme değiştirin.",
-      "ed6b168d00": "Sağ kenar çubuğu bir hatayla karşılaştı.",
       "03a14f6b5b": "Sayfayı yeniden deneyin veya başka bir Orca yüzeyine geçin.",
       "b7a714db1e": "Bu sayfa bir hatayla karşılaştı.",
       "98d4ea2823": "Bu çalışma alanında terminal, tarayıcı veya düzenleyici görüntülenemedi. Yeniden yüklemek için tekrar deneyin.",
@@ -3559,7 +3557,6 @@
       "c1cf0b0e4a": "Bölmeyi daralt",
       "8504ddf267": "Uygulama çalışmaya devam ediyor. Kabuğu yeniden deneyin veya çökme ayrıntılarını bildirmek için menüyü kullanın.",
       "df1d56bf87": "Çalışma alanı kabuğu bir hatayla karşılaştı.",
-      "9e0b441a91": "Sağ kenar çubuğunu aç/kapat",
       "8b0b8eb54f": "Uygulama menüsü",
       "caea5b51b9": "Şimdi yeniden başlat",
       "0a9e810705": "Değişiklikler yeniden başlatana kadar kaydedilmeyecek. Önceki sekmeleriniz diskte güvende.",
@@ -3568,7 +3565,6 @@
       "c9d6f98459": "Büyüt",
       "66f0a552e5": "Geri Yükle",
       "bbb7f90669": "Küçült",
-      "c184e056de": "Sağ kenar çubuğunu aç/kapat ({{value0}})",
       "f7aa73e785": "İleri git ({{value0}})",
       "cf9099fe98": "İleri git",
       "fe21e8f6f5": "Geri git ({{value0}})",
@@ -17705,23 +17701,13 @@
             "70893f017b": "Yan",
             "7b415c39e9": "Üst",
             "864111caa2": "Etkinlik Çubuğu Konumu",
-            "e8e2e4ce74": "Sağ kenar çubuğunu aç/kapat",
             "441733b630": "Portlar",
             "83a10e3c44": "Kontroller",
             "0314901467": "Kaynak Kontrolü",
             "8bc2bbc3a0": "Gezgin",
-            "9fffaf17c1": "Sağ kenar çubuğunu aç/kapat ({{value0}})",
             "aiVaultSessionHistory": "Ajanlar",
             "folderWorkspaces": "Eklenmiş worktree'ler",
-            "parentPrChecks": "PR Kontrolleri",
-            "creatingWorkspace": "Çalışma alanı hazır olduğunda kullanılabilir",
-            "explorer": "Gezgin",
-            "sourceControl": "Kaynak Kontrolü",
-            "checks": "Kontroller",
-            "ports": "Portlar",
-            "vault": "AI Vault",
-            "workspaces": "Çalışma alanları",
-            "prChecks": "PR Kontrolleri"
+            "parentPrChecks": "PR Kontrolleri"
           },
           "right": {
             "panel": {
@@ -18310,14 +18296,6 @@
                 }
               }
             }
-          },
-          "PluginPanel": {
-            "unavailable": "Bu eklenti paneli artık kullanılamıyor.",
-            "loading": "Eklenti paneli yükleniyor...",
-            "unresponsive": "Bu eklenti paneli yanıt vermeyi durdurdu ve askıya alındı.",
-            "loadFailed": "Eklenti paneli yüklenemedi.",
-            "needsDesktop": "Bu panel yalnızca Orca masaüstü uygulamasında çalışır.",
-            "needsIsolatedFrames": "Bu panel için yalıtılmış eklenti çerçeveleri gerekir. Bu özellik kapalı olduğu için panel kullanılamıyor."
           },
           "activityBar": {
             "error": "Hata",
@@ -21781,14 +21759,6 @@
           "reconnect": "Bu çalışma ağacının değişikliklerini görmek için yeniden bağlanın.",
           "changeCount_one": "{{count}} değişiklik",
           "changeCount_other": "{{count}} değişiklik"
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "Kapat",
-          "invalidTree": "Panel, Orca’nın görüntüleyemediği bir düzen gönderdi.",
-          "loadFailed": "{{value0}} yüklenemedi.",
-          "loadFailedKeptLastGood": "{{value0}} yüklenemedi. Başarıyla yüklenen son sürüm gösteriliyor.",
-          "pluginMessage": "{{value0}} tarafından gönderilen mesaj: {{value1}}",
-          "reloaded": "Yeniden yüklendi"
         },
         "FolderWorkspaceEmptyState": {
           "createWorktree": "Worktree oluştur",
@@ -26722,8 +26692,7 @@
       }
     },
     "paneResize": {
-      "resizeSplit": "Bölmeyi yeniden boyutlandır",
-      "resizeSidebar": "Kenar çubuğunu yeniden boyutlandır"
+      "resizeSplit": "Bölmeyi yeniden boyutlandır"
     },
     "integrations": {
       "linear": {
@@ -30539,8 +30508,7 @@
       "add": "Ekle",
       "addAnotherServer": "Başka bir sunucu ekle",
       "telegram": "Telegram gruplarından, forum konularından ve doğrudan mesajlardan botla sohbet edin.",
-      "lark": "Feishu veya Lark gruplarından ve doğrudan mesajlardan botla sohbet edin.",
-      "title": "Bağlayıcılar"
+      "lark": "Feishu veya Lark gruplarından ve doğrudan mesajlardan botla sohbet edin."
     },
     "files": {
       "tab": "Dosyalar"
@@ -31746,8 +31714,6 @@
       "runsOn": "{{host}} üzerinde çalışır",
       "idle": "Boşta",
       "more": "Daha fazla",
-      "showNeedYou_one": "Paneli göster · {{count}} öğe sizi bekliyor",
-      "showNeedYou_other": "Paneli göster · {{count}} öğe sizi bekliyor",
       "settings": {
         "title": "Ayarlar"
       },
@@ -34129,8 +34095,7 @@
       "shareButton": "Paylaş",
       "viewing": "{{name}} adlı kişinin çalışma alanı görüntüleniyor",
       "back": "Geri",
-      "backTip": "Geri (Esc)",
-      "title": "Kişiler"
+      "backTip": "Geri (Esc)"
     },
     "offline": "Çevrimdışı",
     "telegram": {
@@ -34897,10 +34862,6 @@
     "moveDown": "Aşağı taşı",
     "hide": "Gizle",
     "show": "{{name}} öğesini göster",
-    "dragStart": "{{name}} alındı",
-    "dragOver": "{{name}}, {{target}} üzerinde",
-    "dragEnd": "{{name}} bırakıldı",
-    "dragCancel": "{{name}} öğesini taşıma iptal edildi",
     "moveLeft": "Sola taşı",
     "moveRight": "Sağa taşı",
     "reset": "Sekme sırasını sıfırla"
@@ -35522,10 +35483,6 @@
       "hostAsleep": "{{host}} uyku modunda. Uyandırıldığında bu yönlendirmeler tekrar çalışır: uyandırmak için üzerinde bir terminal açın.",
       "hostNeedsUpdate": "Bu yönlendirmelerin çalışması için {{machine}} üzerinde {{host}} güncellenmelidir."
     }
-  },
-  "rightSidebar": {
-    "loadingNamedPanel": "{{panel}} yükleniyor…",
-    "loadingPanel": "Panel yükleniyor…"
   },
   "projectSetup": {
     "absolutePath": "Proje yolu mutlak bir yol olmalıdır",

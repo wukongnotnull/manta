@@ -2547,8 +2547,6 @@
       "2e8ff36f94": "La barra de estado tuvo un error.",
       "7cbfbf622f": "Vuelve a intentarlo, o cierra y vuelve a abrir el espacio de trabajo flotante.",
       "1b3024bcd6": "El espacio de trabajo flotante tuvo un error.",
-      "8d1e160ed1": "Vuelve a intentarlo o cambia de pestaña para recargar la barra lateral.",
-      "ed6b168d00": "La barra lateral derecha tuvo un error.",
       "03a14f6b5b": "Vuelve a intentarlo con la página o navega a otra sección de Orca.",
       "b7a714db1e": "Esta página tuvo un error.",
       "98d4ea2823": "No se pudo mostrar el terminal, el navegador o el editor en este espacio de trabajo. Vuelve a intentarlo para recargarlo.",
@@ -2559,7 +2557,6 @@
       "c1cf0b0e4a": "Contraer panel",
       "8504ddf267": "La aplicación sigue ejecutándose. Vuelve a intentar cargar el espacio de trabajo o usa el menú para informar los detalles del fallo.",
       "df1d56bf87": "La vista del espacio de trabajo tuvo un error.",
-      "9e0b441a91": "Alternar barra lateral derecha",
       "8b0b8eb54f": "Menú de aplicaciones",
       "caea5b51b9": "Reiniciar ahora",
       "0a9e810705": "Hasta que reinicies, los cambios no se guardarán. Tus pestañas anteriores siguen guardadas en disco.",
@@ -2568,7 +2565,6 @@
       "c9d6f98459": "Maximizar",
       "66f0a552e5": "Restaurar",
       "bbb7f90669": "Minimizar",
-      "c184e056de": "Alternar barra lateral derecha ({{value0}})",
       "f7aa73e785": "Avanzar ({{value0}})",
       "cf9099fe98": "Avanzar",
       "fe21e8f6f5": "Volver ({{value0}})",
@@ -16909,23 +16905,13 @@
             "70893f017b": "Lado",
             "7b415c39e9": "Arriba",
             "864111caa2": "Posición de la barra de actividades",
-            "e8e2e4ce74": "Alternar barra lateral derecha",
             "441733b630": "Puertos",
             "83a10e3c44": "Checks",
             "0314901467": "Control de código fuente",
             "8bc2bbc3a0": "Explorador",
-            "9fffaf17c1": "Alternar barra lateral derecha ({{value0}})",
             "aiVaultSessionHistory": "Agentes",
             "folderWorkspaces": "Worktrees adjuntos",
-            "parentPrChecks": "Checks de PR",
-            "creatingWorkspace": "Disponible cuando el espacio de trabajo esté listo",
-            "explorer": "Explorador",
-            "sourceControl": "Control de código fuente",
-            "checks": "Checks",
-            "ports": "Puertos",
-            "vault": "AI Vault",
-            "workspaces": "Espacios de trabajo",
-            "prChecks": "Checks de PR"
+            "parentPrChecks": "Checks de PR"
           },
           "right": {
             "panel": {
@@ -17536,14 +17522,6 @@
                 }
               }
             }
-          },
-          "PluginPanel": {
-            "unavailable": "Este panel de plugin ya no está disponible.",
-            "loading": "Cargando el panel del plugin...",
-            "unresponsive": "El panel del plugin dejó de responder y se suspendió.",
-            "loadFailed": "No se pudo cargar el panel del plugin.",
-            "needsDesktop": "Este panel solo funciona en la app de escritorio de Orca.",
-            "needsIsolatedFrames": "Este panel no está disponible: necesita marcos de plugin aislados, que están desactivados."
           },
           "activityBar": {
             "error": "Error",
@@ -21039,14 +21017,6 @@
           "changeCount_one": "{{count}} cambio",
           "changeCount_other": "{{count}} cambios",
           "changeCount_many": "{{count}} cambios"
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "Descartar",
-          "invalidTree": "El panel envió un diseño que Orca no puede mostrar.",
-          "loadFailed": "{{value0}} no se pudo cargar.",
-          "loadFailedKeptLastGood": "{{value0}} no se pudo cargar. Se muestra la última versión que se cargó.",
-          "pluginMessage": "Mensaje de {{value0}}: {{value1}}",
-          "reloaded": "Recargado"
         },
         "FolderWorkspaceEmptyState": {
           "createWorktree": "Crear worktree",
@@ -26121,8 +26091,7 @@
       }
     },
     "paneResize": {
-      "resizeSplit": "Cambiar el tamaño de la división",
-      "resizeSidebar": "Cambiar el tamaño de la barra lateral"
+      "resizeSplit": "Cambiar el tamaño de la división"
     },
     "integrations": {
       "linear": {
@@ -31364,8 +31333,7 @@
       "needYou_many": "{{count}} te necesitan",
       "addAnotherServer": "Agregar otro servidor",
       "telegram": "Chatea con el bot desde grupos de Telegram, temas de foros y mensajes directos.",
-      "lark": "Chatea con el bot desde grupos y mensajes directos de Feishu o Lark.",
-      "title": "Conectores"
+      "lark": "Chatea con el bot desde grupos y mensajes directos de Feishu o Lark."
     },
     "files": {
       "tab": "Archivos"
@@ -33074,9 +33042,6 @@
       "needYou_one": "{{count}} te necesita",
       "needYou_other": "{{count}} te necesitan",
       "needYou_many": "{{count}} te necesitan",
-      "showNeedYou_one": "Mostrar panel · {{count}} te necesita",
-      "showNeedYou_other": "Mostrar panel · {{count}} te necesitan",
-      "showNeedYou_many": "Mostrar panel · {{count}} te necesitan",
       "working": "{{count}} trabajando",
       "settings": {
         "title": "Ajustes"
@@ -34955,8 +34920,7 @@
       "shareButton": "Compartir",
       "viewing": "Viendo el espacio de trabajo de {{name}}",
       "back": "Atrás",
-      "backTip": "Atrás (Esc)",
-      "title": "Personas"
+      "backTip": "Atrás (Esc)"
     },
     "offline": "Sin conexión",
     "telegram": {
@@ -35739,10 +35703,6 @@
     "moveDown": "Mover hacia abajo",
     "hide": "Ocultar",
     "show": "Mostrar {{name}}",
-    "dragStart": "Se levantó {{name}}",
-    "dragOver": "{{name}} sobre {{target}}",
-    "dragEnd": "Se soltó {{name}}",
-    "dragCancel": "Se canceló el movimiento de {{name}}",
     "moveLeft": "Mover a la izquierda",
     "moveRight": "Mover a la derecha",
     "reset": "Restablecer el orden de las pestañas"
@@ -36166,10 +36126,6 @@
       "hostAsleep": "{{host}} está en reposo. Estos reenvíos volverán a funcionar cuando se reactive: abre una terminal en él para reactivarlo.",
       "hostNeedsUpdate": "{{host}} necesita una actualización en {{machine}} antes de que estos reenvíos funcionen."
     }
-  },
-  "rightSidebar": {
-    "loadingNamedPanel": "Cargando {{panel}}…",
-    "loadingPanel": "Cargando panel…"
   },
   "projectSetup": {
     "absolutePath": "La ruta del proyecto debe ser una ruta absoluta",

@@ -152,7 +152,7 @@ function embeddedTerminalRowById(tabId: string): TerminalTab | null {
 }
 
 function nativeChatSessionHasOpenView(sessionId: string): boolean {
-  return Object.values(useAppStore.getState().unifiedTabsByWorktree ?? {}).some((tabs) =>
+  return ownWorkspaceValues(useAppStore.getState().unifiedTabsByWorktree ?? {}).some((tabs) =>
     tabs.some((tab) => tab.contentType === 'agent-session' && tab.entityId === sessionId)
   )
 }

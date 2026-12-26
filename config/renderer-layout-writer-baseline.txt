@@ -5,6 +5,7 @@
 3 src/renderer/src/attention/notification-subject-owner.ts
 3 src/renderer/src/components/cmd-j/palette-live-status.tsx
 4 src/renderer/src/components/floating-terminal/workspace/floating-workspace-terminal-actions.ts
+7 src/renderer/src/components/native-chat/dock-zones/chat-dock-layout-state.ts # dock zone activeTabId is per-chat dock state, not workspace layout (field-name collision), signed off: #54
 1 src/renderer/src/components/sidebar/workspace-card/activity/use-worktree-activity-status.ts
 4 src/renderer/src/components/sidebar/workspace-card/activity/worktree-card-send-target-inputs.ts
 1 src/renderer/src/components/status-bar/workspace-storage/decisions/workspace-space-decision-inputs.ts
@@ -14,6 +15,7 @@
 1 src/renderer/src/lib/agent-session/hibernation/agent-hibernation-coordinator.ts
 4 src/renderer/src/lib/workspace/persistence/session-write-subscriber.ts
 1 src/renderer/src/lib/workspace/persistence/workspace-session-browser-tabs.ts
+1 src/renderer/src/lib/workspace/persistence/workspace-session-embedded-backing.ts # embeddedBackingByWorktree carrier payload key, not a store write, signed off: #54
 7 src/renderer/src/lib/workspace/persistence/workspace-session-host-hydration.ts
 7 src/renderer/src/lib/workspace/persistence/workspace-session-hydration-keys.ts
 25 src/renderer/src/lib/workspace/persistence/workspace-session-patch.ts
@@ -45,9 +47,10 @@
 5 src/renderer/src/store/slices/browser/pages/browser-page-focus-actions.ts
 2 src/renderer/src/store/slices/browser/pages/browser-page-state-actions.ts
 1 src/renderer/src/store/slices/browser/profiles/browser-profile-switch-actions.ts
-2 src/renderer/src/store/slices/browser/tabs/browser-tab-actions.ts # +1 embedded side-panel backing records, signed off: #52
+1 src/renderer/src/store/slices/browser/tabs/browser-tab-actions.ts
 4 src/renderer/src/store/slices/browser/tabs/browser-tab-focus-actions.ts
 5 src/renderer/src/store/slices/browser/tabs/browser-tab-open-view.ts # extracted from browser-tab-actions.ts
+1 src/renderer/src/store/slices/browser/tabs/embedded-browser-tab-actions.ts # embedded side-panel backing records, moved from browser-tab-actions.ts, signed off: #52
 9 src/renderer/src/store/slices/editor/checks/check-run-details-actions.ts
 6 src/renderer/src/store/slices/editor/closing/close-file-action.ts
 10 src/renderer/src/store/slices/editor/closing/recently-closed-editor-tabs.ts
@@ -104,11 +107,12 @@
 2 src/renderer/src/store/terminals/pty/terminal-pty-release.ts
 6 src/renderer/src/store/terminals/retirement/terminal-orphan-cleanup.ts
 6 src/renderer/src/store/terminals/retirement/terminal-tab-close.ts
+3 src/renderer/src/store/terminals/sleep/embedded-terminal-sleep.ts # clears PTY bindings on a window-local embedded row when its idle shell is retired, signed off: #54
 2 src/renderer/src/store/terminals/sleep/terminal-pane-hibernation.ts
 1 src/renderer/src/store/terminals/sleep/terminal-shutdown-guards.ts
 3 src/renderer/src/store/terminals/sleep/terminal-shutdown-state.ts
-1 src/renderer/src/store/terminals/tabs/creation/terminal-tab-agent-launch-pane.ts
 4 src/renderer/src/store/terminals/tabs/creation/embedded-terminal-tab-creation.ts # embedded panel tabs are window-local, signed off: #52
+1 src/renderer/src/store/terminals/tabs/creation/terminal-tab-agent-launch-pane.ts
 10 src/renderer/src/store/terminals/tabs/creation/terminal-tab-creation.ts
 1 src/renderer/src/store/terminals/tabs/presentation/terminal-tab-appearance.ts
 3 src/renderer/src/store/terminals/tabs/presentation/terminal-tab-presentation.ts

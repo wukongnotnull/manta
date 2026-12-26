@@ -3636,8 +3636,6 @@
       "2e8ff36f94": "The status bar hit an error.",
       "7cbfbf622f": "Retry the floating workspace or close and reopen it.",
       "1b3024bcd6": "The floating workspace hit an error.",
-      "8d1e160ed1": "Retry the sidebar or switch tabs to reload this surface.",
-      "ed6b168d00": "The right sidebar hit an error.",
       "03a14f6b5b": "Retry the page or navigate to another Orca surface.",
       "b7a714db1e": "This page hit an error.",
       "98d4ea2823": "Terminal, browser, or editor rendering failed in this workspace. Retry to remount it.",
@@ -3648,7 +3646,6 @@
       "c1cf0b0e4a": "Collapse pane",
       "8504ddf267": "The app is still running. Retry the shell or use the menu to report the crash details.",
       "df1d56bf87": "The workspace shell hit an error.",
-      "9e0b441a91": "Toggle right sidebar",
       "8b0b8eb54f": "Application menu",
       "caea5b51b9": "Restart now",
       "0a9e810705": "Changes won't be saved until restart. Your previous tabs are safe on disk.",
@@ -3657,7 +3654,6 @@
       "c9d6f98459": "Maximize",
       "66f0a552e5": "Restore",
       "bbb7f90669": "Minimize",
-      "c184e056de": "Toggle right sidebar ({{value0}})",
       "f7aa73e785": "Go forward ({{value0}})",
       "cf9099fe98": "Go forward",
       "fe21e8f6f5": "Go back ({{value0}})",
@@ -17864,23 +17860,13 @@
             "70893f017b": "Side",
             "7b415c39e9": "Top",
             "864111caa2": "Activity Bar Position",
-            "e8e2e4ce74": "Toggle right sidebar",
             "441733b630": "Ports",
             "83a10e3c44": "Checks",
             "0314901467": "Source Control",
             "8bc2bbc3a0": "Explorer",
-            "9fffaf17c1": "Toggle right sidebar ({{value0}})",
             "aiVaultSessionHistory": "Agents",
             "folderWorkspaces": "Attached worktrees",
-            "parentPrChecks": "PR Checks",
-            "creatingWorkspace": "Available when the workspace is ready",
-            "explorer": "Explorer",
-            "sourceControl": "Source Control",
-            "checks": "Checks",
-            "ports": "Ports",
-            "vault": "AI Vault",
-            "workspaces": "Workspaces",
-            "prChecks": "PR Checks"
+            "parentPrChecks": "PR Checks"
           },
           "right": {
             "panel": {
@@ -18469,14 +18455,6 @@
                 }
               }
             }
-          },
-          "PluginPanel": {
-            "unavailable": "This plugin panel is no longer available.",
-            "loading": "Loading plugin panel...",
-            "unresponsive": "This plugin panel stopped responding and was suspended.",
-            "loadFailed": "The plugin panel could not be loaded.",
-            "needsDesktop": "This panel runs only in the Orca desktop app.",
-            "needsIsolatedFrames": "This panel is not available: it needs isolated plugin frames, which are turned off."
           },
           "activityBar": {
             "error": "Error",
@@ -21935,14 +21913,6 @@
           "actionsUnavailable": "Plugin actions are not available in this client.",
           "messageTooLarge": "Message exceeds the size limit.",
           "tooManyRequests": "Too many requests."
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "Dismiss",
-          "invalidTree": "The panel sent a layout Orca cannot show.",
-          "loadFailed": "{{value0}} failed to load.",
-          "loadFailedKeptLastGood": "{{value0}} failed to load. Showing the last version that loaded.",
-          "pluginMessage": "Message from {{value0}}: {{value1}}",
-          "reloaded": "Reloaded"
         },
         "FolderWorkspaceSourceControl": {
           "changeCount_one": "{{count}} change",
@@ -27124,8 +27094,7 @@
       "hostUnreachable": "Couldn't reach {{host}}."
     },
     "paneResize": {
-      "resizeSplit": "Resize split",
-      "resizeSidebar": "Resize sidebar"
+      "resizeSplit": "Resize split"
     },
     "mobile": {
       "web": {
@@ -31537,8 +31506,7 @@
       "needYou_other": "{{count}} need you",
       "addAnotherServer": "Add another server",
       "telegram": "Chat with the bot from Telegram groups, forum topics, and direct messages.",
-      "lark": "Chat with the bot from Feishu or Lark groups and direct messages.",
-      "title": "Connectors"
+      "lark": "Chat with the bot from Feishu or Lark groups and direct messages."
     },
     "files": {
       "tab": "Files"
@@ -33650,8 +33618,6 @@
       "openProjectSettings": "Open Project Settings",
       "needYou_one": "{{count}} needs you",
       "needYou_other": "{{count}} need you",
-      "showNeedYou_one": "Show panel · {{count}} needs you",
-      "showNeedYou_other": "Show panel · {{count}} need you",
       "working_one": "{{count}} working",
       "working_other": "{{count}} working",
       "working": "{{count}} working",
@@ -34576,8 +34542,7 @@
       "shareButton": "Share",
       "viewing": "Viewing {{name}}’s workspace",
       "back": "Back",
-      "backTip": "Back (Esc)",
-      "title": "People"
+      "backTip": "Back (Esc)"
     },
     "offline": "Offline",
     "windowMenu": {
@@ -35542,10 +35507,6 @@
     "moveDown": "Move down",
     "hide": "Hide",
     "show": "Show {{name}}",
-    "dragStart": "Picked up {{name}}",
-    "dragOver": "{{name}} over {{target}}",
-    "dragEnd": "Dropped {{name}}",
-    "dragCancel": "Cancelled moving {{name}}",
     "moveLeft": "Move left",
     "moveRight": "Move right",
     "reset": "Reset tab order"
@@ -35908,10 +35869,6 @@
       "hostAsleep": "{{host}} is asleep. These forwards work again once it's woken: open a terminal on it to wake it.",
       "hostNeedsUpdate": "{{host}} needs an update on {{machine}} before these forwards work."
     }
-  },
-  "rightSidebar": {
-    "loadingNamedPanel": "Loading {{panel}}…",
-    "loadingPanel": "Loading panel…"
   },
   "projectSetup": {
     "absolutePath": "Project path must be an absolute path",
