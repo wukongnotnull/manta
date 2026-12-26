@@ -37,6 +37,7 @@ function emptyDailyTotals(day: string): Omit<UsageOverviewDailyPoint, 'intensity
     totalTokens: 0,
     claudeTokens: 0,
     codexTokens: 0,
+    devinTokens: 0,
     openCodeTokens: 0,
     museTokens: 0
   }
@@ -57,6 +58,13 @@ export function buildDailyOverview(input: UsageOverviewInput): UsageOverviewDail
     const current = byDay.get(entry.day) ?? emptyDailyTotals(entry.day)
     current.totalTokens += entry.totalTokens
     current.codexTokens += entry.totalTokens
+    byDay.set(entry.day, current)
+  }
+
+  for (const entry of input.devin.daily) {
+    const current = byDay.get(entry.day) ?? emptyDailyTotals(entry.day)
+    current.totalTokens += entry.totalTokens
+    current.devinTokens += entry.totalTokens
     byDay.set(entry.day, current)
   }
 

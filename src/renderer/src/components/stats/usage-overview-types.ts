@@ -14,12 +14,17 @@ import type {
   OpenCodeUsageSummary
 } from '../../../../shared/agent-usage/analytics/opencode-usage-types'
 import type {
+  DevinUsageDailyPoint,
+  DevinUsageScanState,
+  DevinUsageSummary
+} from '../../../../shared/agent-usage/analytics/devin-usage-types'
+import type {
   MuseUsageDailyPoint,
   MuseUsageScanState,
   MuseUsageSummary
 } from '../../../../shared/agent-usage/analytics/muse-usage-types'
 
-export type UsageProviderId = 'claude' | 'codex' | 'opencode' | 'muse'
+export type UsageProviderId = 'claude' | 'codex' | 'devin' | 'opencode' | 'muse'
 
 export type UsageProviderOverview = {
   id: UsageProviderId
@@ -50,6 +55,7 @@ export type UsageOverviewDailyPoint = {
   totalTokens: number
   claudeTokens: number
   codexTokens: number
+  devinTokens: number
   openCodeTokens: number
   museTokens: number
   intensity: 0 | 1 | 2 | 3 | 4
@@ -92,6 +98,11 @@ export type UsageOverviewInput = {
     scanState: CodexUsageScanState | null
     summary: CodexUsageSummary | null
     daily: CodexUsageDailyPoint[]
+  }
+  devin: {
+    scanState: DevinUsageScanState | null
+    summary: DevinUsageSummary | null
+    daily: DevinUsageDailyPoint[]
   }
   opencode: {
     scanState: OpenCodeUsageScanState | null

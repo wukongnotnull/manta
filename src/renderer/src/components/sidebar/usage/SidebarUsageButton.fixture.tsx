@@ -65,7 +65,12 @@ const SEEDED_RATE_LIMITS = createEmptyRateLimitState({
       available: true,
       entries: [{ currencyCode: 'USD', total: 14.5, granted: 0, toppedUp: 14.5 }]
     }
-  })
+  }),
+  devin: makeProvider('devin', {
+    planType: 'Max',
+    weekly: makeWindow(33, 10080, 2 * 86400_000)
+  }),
+  devinAuthConfigured: true
 })
 
 const EMPTY_RATE_LIMITS = createEmptyRateLimitState()
@@ -139,6 +144,24 @@ export const emptyOpen = defineFixture({
     rateLimits: EMPTY_RATE_LIMITS,
     detectedAgentIds: [],
     ensureDetectedAgents: async () => []
+  },
+  render: () => <UsagePopoverFrame />
+})
+
+export const expandedDevinRow = defineFixture({
+  width: 520,
+  store: {
+    rateLimits: SEEDED_RATE_LIMITS,
+    detectedAgentIds: ['claude', 'codex', 'antigravity', 'devin'],
+    ensureDetectedAgents: async () => ['claude', 'codex', 'antigravity', 'devin'],
+    statusBarUsageMode: 'verbose',
+    usagePercentageDisplay: 'used'
+  },
+  interact: async (frame) => {
+    const row = frame.ownerDocument.querySelector<HTMLButtonElement>(
+      '[data-sidebar-usage-provider="devin"] button'
+    )
+    row?.click()
   },
   render: () => <UsagePopoverFrame />
 })

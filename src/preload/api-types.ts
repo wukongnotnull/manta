@@ -16,6 +16,7 @@ import type { AgentAwakeApi, AgentStatusApi } from './api/agent-status/agent-sta
 import type {
   ClaudeUsageApi,
   CodexUsageApi,
+  DevinUsageApi,
   MuseUsageApi,
   OpenCodeUsageApi,
   RateLimitsApi
@@ -182,6 +183,7 @@ export type PreloadApi = {
   memory: MemoryApi
   claudeUsage: ClaudeUsageApi
   codexUsage: CodexUsageApi
+  devinUsage: DevinUsageApi
   openCodeUsage: OpenCodeUsageApi
   museUsage: MuseUsageApi
   aiVault: AiVaultApi

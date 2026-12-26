@@ -3,6 +3,7 @@ import { runWithFinally } from '@/lib/run-with-finally'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
 import type { ProviderRateLimits } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
+import { isTuiAgentEnabled } from '../../../../../shared/agent-launch/catalog/tui-agent-selection'
 import { normalizeUsagePercentageDisplay } from '../../../../../shared/agent-usage/display/usage-percentage-display'
 import { normalizeStatusBarUsageMode } from '../../../../../shared/status-bar/status-bar-usage-mode'
 import {
@@ -107,6 +108,7 @@ export function useSidebarAgentUsage(popoverOpen: boolean) {
     const visibleZcode = getVisibleUsageProvider('zcode', rateLimits.zcode, usageSettings)
     const visibleMuse = getVisibleUsageProvider('muse', rateLimits.muse, usageSettings)
     const visibleDeepSeek = getVisibleUsageProvider('deepseek', rateLimits.deepseek, usageSettings)
+    const visibleDevin = getVisibleUsageProvider('devin', rateLimits.devin, usageSettings)
     const visibleOpencodeGo = getVisibleUsageProvider(
       'opencode-go',
       rateLimits.opencodeGo,
@@ -144,6 +146,10 @@ export function useSidebarAgentUsage(popoverOpen: boolean) {
       isZcodeStatusBarItemAvailable(detectedAgentIds, rateLimits.zcodePlanApiKeyConfigured)
     const museShown = showCliProvider('muse', visibleMuse)
     const deepSeekShown = visibleDeepSeek !== null && statusBarItems.includes('deepseek')
+    const devinShown =
+      visibleDevin !== null &&
+      statusBarItems.includes('devin') &&
+      (remoteOwned || isTuiAgentEnabled('devin', settings?.disabledTuiAgents))
     const opencodeGoShown = visibleOpencodeGo !== null && statusBarItems.includes('opencode-go')
 
     const providers = sortUsageRosterProviders(
@@ -160,11 +166,19 @@ export function useSidebarAgentUsage(popoverOpen: boolean) {
         copilotShown ? visibleCopilot : null,
         zcodeShown ? visibleZcode : null,
         museShown ? visibleMuse : null,
-        deepSeekShown ? visibleDeepSeek : null
+        deepSeekShown ? visibleDeepSeek : null,
+        devinShown ? visibleDevin : null
       ].filter((p): p is ProviderRateLimits => p !== null)
     )
     return { rosterProviders: providers, showClaude: claudeShown, showCodex: codexShown }
-  }, [rateLimits, usageSettings, statusBarItems, detectedAgentIds])
+  }, [
+    rateLimits,
+    usageSettings,
+    statusBarItems,
+    detectedAgentIds,
+    remoteOwned,
+    settings?.disabledTuiAgents
+  ])
 
   const worstHealthTone = useMemo(() => getWorstUsageHealthTone(rosterProviders), [rosterProviders])
   const anyFetching = isAnyUsageProviderFetching(rateLimits)

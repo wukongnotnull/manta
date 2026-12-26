@@ -11,6 +11,7 @@ import type {
 import {
   createClaudeProvider,
   createCodexProvider,
+  createDevinProvider,
   createMuseProvider,
   createOpenCodeProvider
 } from './usage-provider-normalization'
@@ -20,6 +21,7 @@ export function buildUsageOverview(input: UsageOverviewInput, t?: Translate): Us
   const providers = [
     createClaudeProvider(input.claude, t),
     createCodexProvider(input.codex, t),
+    createDevinProvider(input.devin, t),
     createOpenCodeProvider(input.opencode, t),
     createMuseProvider(input.muse, t)
   ]

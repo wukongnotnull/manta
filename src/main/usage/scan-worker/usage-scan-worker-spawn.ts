@@ -7,6 +7,7 @@ import {
 } from '../../worker-threads/worker-thread-entry-path'
 import type { ClaudeUsageDailyAggregate, ClaudeUsageSession } from '../../claude-usage/types'
 import type { CodexUsageDailyAggregate, CodexUsageSession } from '../../codex-usage/types'
+import type { DevinUsageDailyAggregate, DevinUsageSession } from '../../devin-usage/types'
 import type { OpenCodeUsageDailyAggregate, OpenCodeUsageSession } from '../../opencode-usage/types'
 import type { MuseUsageDailyAggregate, MuseUsageSession } from '../../muse-usage/types'
 import type { UsageScanWorktreeRef } from '../provider-lifecycle/usage-provider-contract'
@@ -19,6 +20,7 @@ import {
   scanClaudeUsageOnWorker,
   scanCodexUsageOnWorker,
   scanMuseUsageOnWorker,
+  scanDevinUsageOnWorker,
   scanOpenCodeUsageOnWorker,
   UsageScanWorkerClient
 } from './usage-scan-worker-client'
@@ -70,6 +72,22 @@ export function scanCodexUsageFilesViaWorker(
   dailyAggregates: CodexUsageDailyAggregate[]
 }> {
   return scanCodexUsageOnWorker((body) => getSharedClient().scan(body), worktrees, sourceCache)
+}
+
+export function scanDevinUsageDatabasesViaWorker(
+  worktrees: UsageScanWorktreeRef[],
+  sourceCache: UsageSourceCacheRef,
+  accountDataDirs: string[]
+): Promise<{
+  sessions: DevinUsageSession[]
+  dailyAggregates: DevinUsageDailyAggregate[]
+}> {
+  return scanDevinUsageOnWorker(
+    (body) =>
+      getSharedClient().scan(body.providerId === 'devin' ? { ...body, accountDataDirs } : body),
+    worktrees,
+    sourceCache
+  )
 }
 
 export function scanOpenCodeUsageDatabasesViaWorker(

@@ -5,6 +5,7 @@ import type { AppState } from '../../types'
 import type {
   ClaudeUsageTypes,
   CodexUsageTypes,
+  DevinUsageTypes,
   OpenCodeUsageTypes,
   MuseUsageTypes
 } from './usage-provider-slice-contract'
@@ -12,6 +13,7 @@ import type {
 export type {
   ClaudeUsageSlice,
   CodexUsageSlice,
+  DevinUsageSlice,
   OpenCodeUsageSlice,
   MuseUsageSlice
 } from './usage-provider-slice-contract'
@@ -51,6 +53,15 @@ export const createOpenCodeUsageSlice = createUsageProviderSlice<
   hasCachedData: (state) => state.hasAnyOpenCodeData
 })
 
+export const createDevinUsageSlice = createUsageProviderSlice<'devin', 'Devin', DevinUsageTypes>({
+  prefix: 'devin',
+  name: 'Devin',
+  initialScope: 'orca',
+  initialRange: '30d',
+  getApi: (host) => usageApiForHost(host, 'devinUsage'),
+  hasCachedData: (state) => state.hasAnyDevinData
+})
+
 export const createMuseUsageSlice = createUsageProviderSlice<'muse', 'Muse', MuseUsageTypes>({
   prefix: 'muse',
   name: 'Muse',
@@ -64,7 +75,7 @@ export const createMuseUsageSlice = createUsageProviderSlice<'muse', 'Muse', Mus
 export function clearUsageProviderData(): Partial<AppState> {
   return Object.assign(
     {},
-    ...(['claude', 'codex', 'openCode', 'muse'] as const).map((prefix) =>
+    ...(['claude', 'codex', 'devin', 'openCode', 'muse'] as const).map((prefix) =>
       createUsagePatch(prefix, {
         failure: null,
         scanState: null,

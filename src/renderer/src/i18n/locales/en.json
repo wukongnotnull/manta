@@ -8290,6 +8290,7 @@
           "85457c02fe": "Claude",
           "b2cf4310ce": "Overview",
           "grokUsageTab": "Grok",
+          "devinUsageTab": "Devin",
           "trackingSince": "Tracking since {{value0}}"
         },
         "UsageOverviewPane": {
@@ -8308,7 +8309,8 @@
           "c760c481c5": "Usage Overview",
           "55c910f4f1": "- some model prices are unavailable",
           "enableMuse": "Enable Muse",
-          "noLocalUsageYet": "No local Claude, Codex, OpenCode, or Muse usage found yet. The overview will populate after the next agent session writes token logs.",
+          "enableDevin": "Enable Devin",
+          "noLocalUsageYet": "No local Claude, Codex, Devin, OpenCode, or Muse usage found yet. The overview will populate after the next agent session writes token logs.",
           "providersEnabledWithData": "{{enabled}} enabled - {{withData}} with data",
           "sessionCount_one": "{{formatted}} session",
           "sessionCount_other": "{{formatted}} sessions"
@@ -8357,7 +8359,8 @@
             "model": {
               "bc474051e5": "OpenCode",
               "eb220d193b": "Codex",
-              "544d6d4c16": "Claude"
+              "544d6d4c16": "Claude",
+              "devinLabel": "Devin"
             },
             "sections": {
               "32330a6e66": "{{value0}}: {{value1}} tokens",
@@ -8416,6 +8419,20 @@
           "emptyMessage": "No local Muse usage found yet for this scope.",
           "noCostNote": "Muse session logs record tokens but not cost, so no cost estimate is shown.",
           "recentSessionsDescription": "Most recent local Muse sessions in this scope."
+        },
+        "DevinUsagePane": {
+          "title": "Devin Usage Tracking",
+          "enableLabel": "Enable Devin usage analytics",
+          "disabledDescription": "Reads local Devin CLI session logs to show token, model, and session stats.",
+          "scopeAll": "All local Devin usage",
+          "optionsLabel": "Devin usage options",
+          "refreshAriaLabel": "Refresh Devin usage",
+          "emptyMessage": "No local Devin usage found yet for this scope.",
+          "noCostNote": "Devin session logs record tokens but not cost, so no cost estimate is shown.",
+          "recentSessionsDescription": "Most recent local Devin sessions in this scope.",
+          "todayTokens": "Today",
+          "dimensionsTitle": "Server-reported usage",
+          "dimensionsDescription": "Cumulative dimensions reported by the Devin server, shown as recorded."
         },
         "usageFormatters": {
           "notScannedYet": "Not scanned yet",

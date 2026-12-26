@@ -230,6 +230,10 @@ async function bootstrap(raw: unknown, port: BackendNativePort): Promise<void> {
           const dirs = await call('usage.openCodeAccountDataDirs')
           return Array.isArray(dirs) ? dirs.filter((dir) => typeof dir === 'string') : []
         },
+        devinAccountDataDirs: async () => {
+          const dirs = await call('usage.devinAccountDataDirs')
+          return Array.isArray(dirs) ? dirs.filter((dir) => typeof dir === 'string') : []
+        },
         telemetry: {
           isEnabled: async () => (await call('usage.telemetry.enabled')) === true,
           capture: async (totals) =>

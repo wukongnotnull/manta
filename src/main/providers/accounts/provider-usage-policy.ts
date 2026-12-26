@@ -50,6 +50,8 @@ export function resolveProviderUsagePolicy(
         : 'disabled'
     case 'grok':
       return isTuiAgentEnabled('grok', disabled) ? 'enabled' : 'disabled'
+    case 'devin':
+      return isTuiAgentEnabled('devin', disabled) ? 'enabled' : 'disabled'
     case 'kimi':
       return isTuiAgentEnabled('kimi', disabled) ? 'enabled' : 'disabled'
     case 'antigravity':

@@ -116,6 +116,11 @@ export class RateLimitService extends RateLimitServiceTargetUsageRead {
     return this.getState()
   }
 
+  async refreshDevin(): Promise<RateLimitState> {
+    await this.fetchDevinOnly({ force: true })
+    return this.getState()
+  }
+
   setClaudeOAuthUsageEnabledResolver(resolver: ClaudeOAuthUsageEnabledResolver): void {
     this.claudeOAuthUsageEnabledResolver = resolver
   }
@@ -304,6 +309,7 @@ export class RateLimitService extends RateLimitServiceTargetUsageRead {
         grokAuthConfigured: this.grokAuthConfigured,
         cursorAuthConfigured: this.cursorAuthConfigured,
         copilotAuthConfigured: this.copilotAuthConfigured,
+        devinAuthConfigured: this.devinAuthConfigured,
         claudeTarget: this.claudeFetchTarget,
         codexTarget: this.codexFetchTarget,
         antigravityTarget: this.antigravityFetchTarget,

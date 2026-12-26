@@ -3,6 +3,7 @@ import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import { ClaudeUsageStore } from '../claude-usage/store'
 import { CodexUsageStore } from '../codex-usage/store'
 import { OpenCodeUsageStore } from '../opencode-usage/store'
+import { DevinUsageStore } from '../devin-usage/store'
 import { MuseUsageStore } from '../muse-usage/store'
 import {
   getUsageRangeCutoff,
@@ -112,6 +113,7 @@ export function createUsageService(host: UsageStoreHost) {
   const stores = {
     claudeUsage: new ClaudeUsageStore(host),
     codexUsage: new CodexUsageStore(host),
+    devinUsage: new DevinUsageStore(host),
     openCodeUsage: new OpenCodeUsageStore(host),
     museUsage: new MuseUsageStore(host)
   }
@@ -151,6 +153,19 @@ export function createUsageService(host: UsageStoreHost) {
         partlyUnpriced: false,
         tokens: t.tokens,
         pricesKnown: true
+      }
+    )
+  })
+  registerUsageQueries(handlers, 'devinUsage', stores.devinUsage, async () => {
+    const t = await stores.devinUsage.getTodayTotals()
+    // Devin cost is whatever the server reports via dimensions; Manta never prices it.
+    return (
+      t && {
+        day: t.day,
+        costUsd: null,
+        partlyUnpriced: false,
+        tokens: t.tokens,
+        pricesKnown: false
       }
     )
   })

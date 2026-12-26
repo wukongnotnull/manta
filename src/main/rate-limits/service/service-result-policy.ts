@@ -23,6 +23,7 @@ import {
 } from './api-spend'
 import { formatLocalDay } from '../../usage/reporting/range-query/usage-calendar-range'
 import type { CopilotUsageHost } from './service-copilot-usage-fetch'
+import type { DevinUsageHost } from './service-devin-usage-fetch'
 import {
   INDIVIDUALLY_REFRESHABLE_PROVIDERS,
   LONG_STALE_THRESHOLD_MS,
@@ -302,19 +303,31 @@ export abstract class RateLimitServiceResultPolicy extends RateLimitServiceFetch
     return { ...current, status: 'fetching' }
   }
 
-  protected copilotUsageHost(): CopilotUsageHost {
+  private buildConfiguredProviderHost(
+    provider: 'copilot' | 'devin',
+    flag: 'copilotAuthConfigured' | 'devinAuthConfigured'
+  ): DevinUsageHost {
     return {
-      isEnabled: () => this.providerUsageGate.isEnabled('copilot', this.usageViewers > 0),
-      providerSignal: () => this.providerUsageGate.signal('copilot'),
-      getCurrent: () => this.state.copilot,
-      setCurrent: (copilot) => this.updateState({ ...this.state, copilot }),
-      getConfigured: () => this.copilotAuthConfigured,
+      isEnabled: () => this.providerUsageGate.isEnabled(provider, this.usageViewers > 0),
+      providerSignal: () => this.providerUsageGate.signal(provider),
+      getCurrent: () => this.state[provider],
+      setCurrent: (next) => this.updateState({ ...this.state, [provider]: next }),
+      getConfigured: () => this[flag],
       setConfigured: (configured) => {
-        this.copilotAuthConfigured = configured
+        this[flag] = configured
       },
-      withFetchingStatus: (prev) => this.withFetchingStatus(prev, 'copilot'),
+      getNetworkProxySettings: () => this.networkProxySettingsResolver?.(),
+      withFetchingStatus: (prev) => this.withFetchingStatus(prev, provider),
       applyStalePolicy: (fresh, prev) => this.applyStalePolicy(fresh, prev),
-      trackFailureStreak: (reading) => this.trackActiveFailureStreak('copilot', reading)
+      trackFailureStreak: (reading) => this.trackActiveFailureStreak(provider, reading)
     }
+  }
+
+  protected copilotUsageHost(): CopilotUsageHost {
+    return this.buildConfiguredProviderHost('copilot', 'copilotAuthConfigured')
+  }
+
+  protected devinUsageHost(): DevinUsageHost {
+    return this.buildConfiguredProviderHost('devin', 'devinAuthConfigured')
   }
 }

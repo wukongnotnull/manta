@@ -18,6 +18,7 @@ import type { WorkspaceSpaceSlice } from './slices/workspace-cleanup/workspace-s
 import type {
   ClaudeUsageSlice,
   CodexUsageSlice,
+  DevinUsageSlice,
   MuseUsageSlice,
   OpenCodeUsageSlice
 } from './slices/usage/usage-provider-slice-contract'
@@ -73,6 +74,7 @@ export type AppState = RepoSlice &
   WorkspaceSpaceSlice &
   ClaudeUsageSlice &
   CodexUsageSlice &
+  DevinUsageSlice &
   OpenCodeUsageSlice &
   MuseUsageSlice &
   BrowserSlice &

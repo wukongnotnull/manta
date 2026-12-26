@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ProviderRateLimits } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
+import { applyDefaultOnStatusBarItems } from '../../../../../shared/status-bar/status-bar-defaults'
 import { isAntigravityStatusBarItemAvailable } from './status-bar-agent-gating'
 import { needsUsageRefresh } from '../usage/usage-row-actions'
 import {
@@ -235,6 +236,63 @@ describe('Antigravity status-bar visibility', () => {
           deepseek: UNAVAILABLE('deepseek')
         },
         settings
+      )
+    ).toBe(false)
+  })
+})
+
+describe('Devin default migration and visibility', () => {
+  it('backfills devin into legacy persisted statusBarItems once and respects devinAuthConfigured', () => {
+    const upgraded = applyDefaultOnStatusBarItems({
+      statusBarItems: ['claude', 'codex'],
+      _portsStatusBarDefaultAdded: true,
+      _kimiStatusBarDefaultAdded: true,
+      _minimaxStatusBarDefaultAdded: true,
+      _antigravityStatusBarDefaultRestored: true,
+      _grokStatusBarDefaultAdded: true,
+      _cursorStatusBarDefaultAdded: true,
+      _copilotStatusBarDefaultAdded: true,
+      _zcodeStatusBarDefaultAdded: true,
+      _museStatusBarDefaultAdded: true,
+      _deepseekStatusBarDefaultAdded: true,
+      _gitBlameStatusBarDefaultAdded: true
+    })
+    expect(upgraded.needsSave).toBe(true)
+    expect(upgraded.items).toContain('devin')
+    expect(upgraded.flags._devinStatusBarDefaultAdded).toBe(true)
+
+    const userUnchecked = applyDefaultOnStatusBarItems({
+      statusBarItems: ['claude', 'codex'],
+      ...upgraded.flags
+    })
+    expect(userUnchecked.needsSave).toBe(false)
+    expect(userUnchecked.items).not.toContain('devin')
+
+    expect(
+      getVisibleUsageProvider('devin', UNAVAILABLE('devin'), { devinAuthConfigured: false })
+    ).toBeNull()
+    expect(getVisibleUsageProvider('devin', null, { devinAuthConfigured: true })?.status).toBe(
+      'fetching'
+    )
+    expect(
+      isUsageEmptyState(
+        {
+          claude: UNAVAILABLE('claude'),
+          codex: UNAVAILABLE('codex'),
+          gemini: UNAVAILABLE('gemini'),
+          opencodeGo: UNAVAILABLE('opencode-go'),
+          kimi: UNAVAILABLE('kimi'),
+          minimax: UNAVAILABLE('minimax'),
+          grok: UNAVAILABLE('grok'),
+          antigravity: UNAVAILABLE('antigravity'),
+          cursor: UNAVAILABLE('cursor'),
+          copilot: UNAVAILABLE('copilot'),
+          zcode: UNAVAILABLE('zcode'),
+          muse: UNAVAILABLE('muse'),
+          deepseek: UNAVAILABLE('deepseek'),
+          devin: UNAVAILABLE('devin')
+        },
+        { devinAuthConfigured: true }
       )
     ).toBe(false)
   })
