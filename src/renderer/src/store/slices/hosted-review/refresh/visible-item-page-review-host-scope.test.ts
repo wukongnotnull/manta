@@ -9,6 +9,7 @@ const LOCAL_ID = 'repo1::/repo1/worker'
 function seeded(source: 'item' | 'sidebar') {
   const store = createTestStore()
   seedStore(store, {
+    activeView: 'terminal',
     worktreesByRepo: {
       repo1: [makeWorktree({ id: LOCAL_ID, repoId: 'repo1', path: '/repo1/worker' })]
     },

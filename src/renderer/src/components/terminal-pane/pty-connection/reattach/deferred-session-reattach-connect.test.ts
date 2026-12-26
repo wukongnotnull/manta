@@ -4,6 +4,7 @@ import type { SleepingAgentSessionRecord } from '../../../../../../shared/agent-
 const storeState: {
   deleteStateByWorktreeId: Record<string, unknown>
   sleepingAgentSessionsByPaneKey: Record<string, SleepingAgentSessionRecord>
+  tabsByWorktree: Record<string, unknown[]>
   terminalLayoutsByTabId: Record<string, { ptyIdsByLeafId?: Record<string, string> }>
   ptyIdsByTabId: Record<string, string[]>
   terminalPaneResumeOutcomesByPaneKey: Record<string, unknown>
@@ -16,6 +17,7 @@ const storeState: {
 } = vi.hoisted(() => ({
   deleteStateByWorktreeId: {},
   sleepingAgentSessionsByPaneKey: {},
+  tabsByWorktree: {},
   terminalLayoutsByTabId: {},
   ptyIdsByTabId: {},
   terminalPaneResumeOutcomesByPaneKey: {},

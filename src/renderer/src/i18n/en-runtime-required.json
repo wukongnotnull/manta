@@ -34,12 +34,6 @@
       }
     }
   },
-  "activityBar": {
-    "dragCancel": "Cancelled moving {{name}}",
-    "dragEnd": "Dropped {{name}}",
-    "dragOver": "{{name}} over {{target}}",
-    "dragStart": "Picked up {{name}}"
-  },
   "agentCliUpdate": {
     "antigravityProduct": "Antigravity CLI",
     "auggieProduct": "Auggie",
@@ -122,12 +116,6 @@
     }
   },
   "auto": {
-    "App": {
-      "8d1e160ed1": "Retry the sidebar or switch tabs to reload this surface.",
-      "9e0b441a91": "Toggle right sidebar",
-      "c184e056de": "Toggle right sidebar ({{value0}})",
-      "ed6b168d00": "The right sidebar hit an error."
-    },
     "components": {
       "GitHubItemDialog": {
         "filesViewed_one": "{{viewed}} / {{count}} file viewed",
@@ -501,14 +489,6 @@
             "selectedCount_one": "{{count}} selected",
             "selectedCount_other": "{{count}} selected"
           },
-          "PluginPanel": {
-            "loadFailed": "The plugin panel could not be loaded.",
-            "loading": "Loading plugin panel...",
-            "needsDesktop": "This panel runs only in the Orca desktop app.",
-            "needsIsolatedFrames": "This panel is not available: it needs isolated plugin frames, which are turned off.",
-            "unavailable": "This plugin panel is no longer available.",
-            "unresponsive": "This plugin panel stopped responding and was suspended."
-          },
           "SourceControl": {
             "branchFilesChangedVsBase_one": "{{count}} file changed vs {{ref}}",
             "branchFilesChangedVsBase_other": "{{count}} files changed vs {{ref}}",
@@ -666,18 +646,6 @@
               }
             }
           },
-          "index": {
-            "9fffaf17c1": "Toggle right sidebar ({{value0}})",
-            "checks": "Checks",
-            "creatingWorkspace": "Available when the workspace is ready",
-            "e8e2e4ce74": "Toggle right sidebar",
-            "explorer": "Explorer",
-            "ports": "Ports",
-            "prChecks": "PR Checks",
-            "sourceControl": "Source Control",
-            "vault": "AI Vault",
-            "workspaces": "Workspaces"
-          },
           "pull": {
             "policy": {
               "notice": {
@@ -754,14 +722,6 @@
         "FolderWorkspaceWorktreesPanel": {
           "attachedCount_one": "{{count}} attached worktree",
           "attachedCount_other": "{{count}} attached worktrees"
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "Dismiss",
-          "invalidTree": "The panel sent a layout Orca cannot show.",
-          "loadFailed": "{{value0}} failed to load.",
-          "loadFailedKeptLastGood": "{{value0}} failed to load. Showing the last version that loaded.",
-          "pluginMessage": "Message from {{value0}}: {{value1}}",
-          "reloaded": "Reloaded"
         },
         "checksPanel": {
           "commentTime": {
@@ -1848,8 +1808,7 @@
     },
     "connectors": {
       "needYou_one": "{{count}} needs you",
-      "needYou_other": "{{count}} need you",
-      "title": "Connectors"
+      "needYou_other": "{{count}} need you"
     },
     "failures": {
       "attachmentExpired": "{{names}}: this attachment expired. Attach it again.",
@@ -2057,9 +2016,6 @@
       "working": "{{count}} working",
       "working_one": "{{count}} working",
       "working_other": "{{count}} working"
-    },
-    "people": {
-      "title": "People"
     },
     "row": {
       "reading": "Reading your message",
@@ -3198,9 +3154,6 @@
         }
       }
     },
-    "paneResize": {
-      "resizeSidebar": "Resize sidebar"
-    },
     "settings": {
       "workspaceCleanup": {
         "activity": {
@@ -3582,10 +3535,6 @@
     },
     "terminalsNotMeasured_one": "{{count}} terminal not measured",
     "terminalsNotMeasured_other": "{{count}} terminals not measured"
-  },
-  "rightSidebar": {
-    "loadingNamedPanel": "Loading {{panel}}…",
-    "loadingPanel": "Loading panel…"
   },
   "runtime": {
     "remoteServerPairingErrors": {

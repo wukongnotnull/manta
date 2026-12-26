@@ -46,6 +46,7 @@ const FRAME_SLICES: Partial<AppState> = {
   layoutByWorktree: {},
   activeGroupIdByWorktree: {},
   browserUrlHistory: [],
+  chatDockLayoutBySessionId: {},
   sshConnectionStates: new Map()
 }
 

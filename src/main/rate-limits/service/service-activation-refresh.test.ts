@@ -63,6 +63,15 @@ vi.mock('../providers/copilot/copilot-fetcher', () => ({
     rateLimits: await unavailable('copilot')()
   })
 }))
+vi.mock('../providers/devin/devin-fetcher', () => ({
+  fetchDevinRateLimits: async () => ({
+    configured: false,
+    rateLimits: await unavailable('devin')()
+  })
+}))
+vi.mock('../providers/devin/devin-auth', () => ({
+  readDevinAuthSession: () => ({ configured: false })
+}))
 vi.mock('../../minimax/minimax-cookie-store', () => ({
   hasMiniMaxSessionCookie: async () => false
 }))
