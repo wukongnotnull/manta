@@ -27,6 +27,7 @@ export type ChatDockActions = {
     id?: string
   ) => void
   closeChatDockTab: (sessionKey: string, tabId: string) => void
+  deleteChatDockLayout: (sessionKey: string) => void
   closeOtherChatDockTabs: (sessionKey: string, tabId: string) => void
   closeAllChatDockTabs: (sessionKey: string, zone: DockZoneId) => void
   moveChatDockTab: (sessionKey: string, tabId: string, zone: DockZoneId) => void
@@ -51,7 +52,7 @@ function transitionDockLayout(
       return s
     }
     return {
-      chatDockLayoutBySessionId: replaceRecordEntries(s.chatDockLayoutBySessionId, [
+      chatDockLayoutBySessionId: replaceRecordEntries<ChatDockLayout>(s.chatDockLayoutBySessionId, [
         [sessionKey, next]
       ])
     }
@@ -67,6 +68,19 @@ export function createUiDockActions(set: UISliceSet, _get: UISliceGet): ChatDock
 
     closeChatDockTab: (sessionKey, tabId) =>
       set(transitionDockLayout(sessionKey, (layout) => closeDockTab(layout, tabId))),
+
+    deleteChatDockLayout: (sessionKey) =>
+      set((s) => {
+        if (!Object.hasOwn(s.chatDockLayoutBySessionId, sessionKey)) {
+          return s
+        }
+        return {
+          chatDockLayoutBySessionId: replaceRecordEntries<ChatDockLayout>(
+            s.chatDockLayoutBySessionId,
+            [[sessionKey, null]]
+          )
+        }
+      }),
 
     closeOtherChatDockTabs: (sessionKey, tabId) =>
       set(transitionDockLayout(sessionKey, (layout) => closeOtherDockTabs(layout, tabId))),

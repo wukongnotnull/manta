@@ -14,6 +14,7 @@ import { lastVerifiedRuntimeStatus } from '../../../../../shared/remote-runtime/
 import { pairingEnvironmentId } from '../../../../../shared/remote-runtime/relay/relayed-wsl-host-id'
 import { useRuntimeHostStatusSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useAppStore } from '@/store'
+import { retireNativeChatSessionEmbeddedBacking } from '@/components/native-chat/dock-zones/native-chat-embedded-backing-cleanup'
 import {
   parseRoutableExecutionHostId,
   type ExecutionHostId
@@ -133,6 +134,7 @@ export function useDeleteOrcaChat(): (target: OrcaChatDeleteTarget) => Promise<b
         )
         // Not found: another delete got there first, so the chat is gone all the same.
         if (result.outcome === 'deleted' || result.reason === 'not-found') {
+          retireNativeChatSessionEmbeddedBacking(`${target.hostId}:${target.sessionId}`)
           return true
         }
         toast.error(orcaChatDeleteRefusalText(translate, result.reason))

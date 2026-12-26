@@ -4,6 +4,7 @@ import { collectFolderWorkspaceKeysFromSession } from '../../lib/workspace/persi
 import type { WorkspaceSessionHostRead } from '../../lib/workspace/persistence/workspace-session-host-hydration'
 import { seedHydratedMainOwnedSessionBaselines } from '../../lib/workspace/persistence/window-layout-copy-state'
 import { collectWslMovedWorkspaceKeysFromSession } from '../../store/repos/wsl-moved-projects'
+import { cleanupOrphanedNativeChatEmbeddedBacking } from '../../components/native-chat/dock-zones/native-chat-embedded-backing-cleanup'
 import { loadChunkWithRetry } from './lazy-with-retry'
 import type { StartupActions } from './startup-actions-selector'
 import type * as LayoutStreamsModule from './reconcile-hydrated-workspace-tab-models'
@@ -43,6 +44,7 @@ export function hydrateStartupSessionStores(
     actions.hydrateTabsSession(sessionRead.session, sessionHydrationOptions)
     actions.hydrateEditorSession(sessionRead.session, sessionHydrationOptions)
     actions.hydrateBrowserSession(sessionRead.session, sessionHydrationOptions)
+    cleanupOrphanedNativeChatEmbeddedBacking()
     seedHydratedMainOwnedSessionBaselines(sessionRead.hydratedMainOwnedSessionsByHost)
     layoutStreams.startHydratedWorkspaceLayoutStreams()
   })
