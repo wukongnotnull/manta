@@ -5,6 +5,7 @@ import { useAppStore } from '../../../store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { selectFloatingWorkspaceHasUnread } from '../../../store/workspaces/floating/floating-workspace-unread-selector'
 import type { ProviderRateLimits } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
+import { isTuiAgentEnabled } from '../../../../../shared/agent-launch/catalog/tui-agent-selection'
 import { normalizeUsagePercentageDisplay } from '../../../../../shared/agent-usage/display/usage-percentage-display'
 import { normalizeStatusBarUsageMode } from '../../../../../shared/status-bar/status-bar-usage-mode'
 import {
@@ -113,22 +114,24 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
     isWslOwner: remoteOwner?.wslDistro !== undefined,
     detectedAgentIds
   })
-  const visibleClaude = getVisibleUsageProvider('claude', rateLimits.claude, usageSettings)
-  const visibleCodex = getVisibleUsageProvider('codex', rateLimits.codex, usageSettings)
-  const visibleGemini = getVisibleUsageProvider('gemini', rateLimits.gemini, usageSettings)
-  const visibleKimi = getVisibleUsageProvider('kimi', rateLimits.kimi, usageSettings)
-  const visibleAntigravity = getVisibleUsageProvider(
-    'antigravity',
-    rateLimits.antigravity,
-    usageSettings
-  )
-  const visibleMiniMax = getVisibleUsageProvider('minimax', rateLimits.minimax, usageSettings)
-  const visibleGrok = getVisibleUsageProvider('grok', rateLimits.grok, usageSettings)
-  const visibleCursor = getVisibleUsageProvider('cursor', rateLimits.cursor, usageSettings)
-  const visibleCopilot = getVisibleUsageProvider('copilot', rateLimits.copilot, usageSettings)
-  const visibleZcode = getVisibleUsageProvider('zcode', rateLimits.zcode, usageSettings)
-  const visibleMuse = getVisibleUsageProvider('muse', rateLimits.muse, usageSettings)
-  const visibleDeepSeek = getVisibleUsageProvider('deepseek', rateLimits.deepseek, usageSettings)
+  const getVisible = (
+    id: ProviderRateLimits['provider'],
+    p: ProviderRateLimits | null | undefined
+  ) => getVisibleUsageProvider(id, p, usageSettings)
+  const visibleClaude = getVisible('claude', rateLimits.claude)
+  const visibleCodex = getVisible('codex', rateLimits.codex)
+  const visibleGemini = getVisible('gemini', rateLimits.gemini)
+  const visibleKimi = getVisible('kimi', rateLimits.kimi)
+  const visibleAntigravity = getVisible('antigravity', rateLimits.antigravity)
+  const visibleMiniMax = getVisible('minimax', rateLimits.minimax)
+  const visibleGrok = getVisible('grok', rateLimits.grok)
+  const visibleCursor = getVisible('cursor', rateLimits.cursor)
+  const visibleCopilot = getVisible('copilot', rateLimits.copilot)
+  const visibleZcode = getVisible('zcode', rateLimits.zcode)
+  const visibleMuse = getVisible('muse', rateLimits.muse)
+  const visibleDeepSeek = getVisible('deepseek', rateLimits.deepseek)
+  const visibleDevin = getVisible('devin', rateLimits.devin)
+  const visibleOpencodeGo = getVisible('opencode-go', rateLimits.opencodeGo)
   const showCliProvider = (
     id: 'claude' | 'codex' | 'gemini' | 'kimi' | 'grok' | 'muse',
     visible: ProviderRateLimits | null
@@ -162,12 +165,9 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
   const showMuse = showCliProvider('muse', visibleMuse)
   // DeepSeek balance uses an API key (saved or env) without requiring an installed CLI.
   const showDeepSeek = visibleDeepSeek !== null && statusBarItems.includes('deepseek')
+  const devinEnabled = remoteOwned || isTuiAgentEnabled('devin', settings?.disabledTuiAgents)
+  const showDevin = visibleDevin !== null && statusBarItems.includes('devin') && devinEnabled
   // OpenCode Go usage can use web credentials independently of CLI detection.
-  const visibleOpencodeGo = getVisibleUsageProvider(
-    'opencode-go',
-    rateLimits.opencodeGo,
-    usageSettings
-  )
   const showOpencodeGo = visibleOpencodeGo !== null && statusBarItems.includes('opencode-go')
   const showSsh = statusBarItems.includes('ssh')
   const showResourceUsage = statusBarItems.includes('resource-usage')
@@ -190,7 +190,8 @@ export function useStatusBarController(floatingTerminalOpen: boolean) {
       showCopilot ? visibleCopilot : null,
       showZcode ? visibleZcode : null,
       showMuse ? visibleMuse : null,
-      showDeepSeek ? visibleDeepSeek : null
+      showDeepSeek ? visibleDeepSeek : null,
+      showDevin ? visibleDevin : null
     ].filter((p): p is ProviderRateLimits => p !== null)
   )
   const hasVisibleUsageMeters = rosterProviders.length > 0

@@ -6,6 +6,7 @@ import { fetchGrokRateLimits } from '../../../../rate-limits/providers/grok/grok
 import { fetchOpenCodeGoUsage } from '../../../../rate-limits/providers/opencode-go/opencode-go-usage-source-selection'
 import { fetchZcodeRateLimits } from '../../../../rate-limits/providers/zcode/zcode-usage-fetcher'
 import { fetchCodexRateLimits } from '../../../../rate-limits/providers/codex/codex-fetcher'
+import { fetchDevinRateLimits } from '../../../../rate-limits/providers/devin/devin-fetcher'
 import { RateLimitService } from '../../../../rate-limits/service/rate-limit-service'
 import { eraseRpcMethods, type RpcContext } from '../../core'
 import { ACCOUNT_METHODS } from './accounts'
@@ -55,6 +56,9 @@ vi.mock('../../../../rate-limits/providers/zcode/zcode-usage-fetcher', () => ({
 vi.mock('../../../../rate-limits/providers/codex/codex-fetcher', () => ({
   fetchCodexRateLimits: vi.fn()
 }))
+vi.mock('../../../../rate-limits/providers/devin/devin-fetcher', () => ({
+  fetchDevinRateLimits: vi.fn()
+}))
 
 const listMethod = eraseRpcMethods(ACCOUNT_METHODS).find(
   (method) => method.name === 'accounts.list'
@@ -65,6 +69,9 @@ beforeEach(() => {
   vi.mocked(fetchCursorRateLimits).mockReset().mockResolvedValue(okReading('cursor', 22))
   vi.mocked(fetchOpenCodeGoUsage).mockReset().mockResolvedValue(okReading('opencode-go', 33))
   vi.mocked(fetchZcodeRateLimits).mockReset().mockResolvedValue(okReading('zcode', 44))
+  vi.mocked(fetchDevinRateLimits)
+    .mockReset()
+    .mockResolvedValue({ configured: true, rateLimits: okReading('devin', 55) })
 })
 
 it('routes accounts.list refreshProvider to single-provider explicit refreshes while global refresh skips disabled+hidden providers', async () => {
@@ -87,7 +94,8 @@ it('routes accounts.list refreshProvider to single-provider explicit refreshes w
           'opencode',
           'opencode2',
           'zcode',
-          'muse'
+          'muse',
+          'devin'
         ],
         claudeManagedAccounts: [],
         codexManagedAccounts: []
@@ -121,6 +129,7 @@ it('routes accounts.list refreshProvider to single-provider explicit refreshes w
     expect(fetchCursorRateLimits).not.toHaveBeenCalled()
     expect(fetchOpenCodeGoUsage).not.toHaveBeenCalled()
     expect(fetchZcodeRateLimits).not.toHaveBeenCalled()
+    expect(fetchDevinRateLimits).not.toHaveBeenCalled()
 
     await listMethod.handler(
       listMethod.params!.parse({ refreshUsage: true, refreshProvider: 'grok' }),
@@ -138,12 +147,17 @@ it('routes accounts.list refreshProvider to single-provider explicit refreshes w
       listMethod.params!.parse({ refreshUsage: true, refreshProvider: 'zcode' }),
       context
     )
+    await listMethod.handler(
+      listMethod.params!.parse({ refreshUsage: true, refreshProvider: 'devin' }),
+      context
+    )
 
     expect(refreshAccountsForMobile).toHaveBeenCalledTimes(1)
     expect(fetchGrokRateLimits).toHaveBeenCalledTimes(1)
     expect(fetchCursorRateLimits).toHaveBeenCalledTimes(1)
     expect(fetchOpenCodeGoUsage).toHaveBeenCalledTimes(1)
     expect(fetchZcodeRateLimits).toHaveBeenCalledTimes(1)
+    expect(fetchDevinRateLimits).toHaveBeenCalledTimes(1)
 
     const refreshClaudeSpy = vi
       .spyOn(rateLimits, 'refreshClaudeForTarget')

@@ -32,6 +32,7 @@ import type { InactiveClaudeAccount } from '../providers/claude/claude-managed-a
 import type { ClaudeRejectedToken } from '../providers/claude/claude-usage-fetch-options'
 import type { NetworkProxySettings } from '../../../shared/network/network-proxy'
 import { readGrokAuthSession } from '../providers/grok/grok-auth'
+import { readDevinAuthSession } from '../providers/devin/devin-auth'
 import { CredentialChangeWatcher } from './credential-change-fingerprint'
 import type { AntigravityQueuedFetch } from './antigravity-reading-fetch'
 import { UsagePollScheduler } from './service-poll-scheduler'
@@ -50,9 +51,11 @@ export abstract class RateLimitServiceState {
     copilot: null,
     zcode: null,
     muse: null,
-    deepseek: null
+    deepseek: null,
+    devin: null
   }
   protected grokAuthConfigured = readGrokAuthSession().status === 'ok'
+  protected devinAuthConfigured = readDevinAuthSession().configured
   // Async Keychain/desktop DB probing belongs in fetch cycles, never synchronous construction.
   protected cursorAuthConfigured = false
   protected copilotAuthConfigured = false
@@ -75,7 +78,8 @@ export abstract class RateLimitServiceState {
     copilot: 0,
     zcode: 0,
     muse: 0,
-    deepseek: 0
+    deepseek: 0,
+    devin: 0
   }
   // Failures increase activation backoff; success/unavailable resets it.
   protected activeFailureStreakByProvider: Record<ActiveRateLimitProvider, number> = {
@@ -91,7 +95,8 @@ export abstract class RateLimitServiceState {
     copilot: 0,
     zcode: 0,
     muse: 0,
-    deepseek: 0
+    deepseek: 0,
+    devin: 0
   }
   protected mainWindow: BrowserWindow | null = null
   protected publishStateToWindows: ((state: RateLimitState) => void) | null = null
@@ -111,6 +116,7 @@ export abstract class RateLimitServiceState {
   protected openCodeGoOnlyFetchQueued = false
   protected zcodeOnlyFetchQueued = false
   protected deepseekOnlyFetchQueued = false
+  protected devinOnlyFetchQueued = false
   protected isAntigravityFetching = false
   protected isAntigravityCycleRunning = false
   protected antigravityFetchQueued: AntigravityQueuedFetch | null = null

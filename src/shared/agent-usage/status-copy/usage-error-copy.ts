@@ -164,8 +164,11 @@ export function getProviderUsageStatusLabel(
   ) {
     return t('auto.components.status.bar.tooltip.minimax.expired.label', 'Sign-in expired')
   }
-  // Cursor-agent owns token rotation; signing into its CLI repairs expiry, not another Orca fetch.
-  if (p.provider === 'cursor' && p.usageMetadata?.failureKind === 'stale-token') {
+  // Cursor-agent and Devin CLI own token rotation; signing into their CLI repairs expiry, not another fetch.
+  if (
+    (p.provider === 'cursor' || p.provider === 'devin') &&
+    p.usageMetadata?.failureKind === 'stale-token'
+  ) {
     return t('auto.components.status.bar.tooltip.cursor.expired.label', 'Sign-in expired')
   }
   // No subscription is settled account state; refresh-failure copy would imply a fetch problem.

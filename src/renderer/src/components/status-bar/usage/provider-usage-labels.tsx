@@ -67,7 +67,8 @@ const AGENT_ICON_PROVIDERS = [
   'zcode',
   'muse',
   'cursor',
-  'copilot'
+  'copilot',
+  'devin'
 ] as const
 
 export function ProviderIcon({

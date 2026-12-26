@@ -1,4 +1,6 @@
 // Keep Electron imports out: both desktop and orcad bundle these account services.
+import { hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
+import { getManagedDataAccountService } from '../../managed-data-accounts/service'
 import { setAntigravityAccountSwitchingEnabled } from '../../antigravity/native-account-host'
 import { getClaudeAgentViewService } from '../../claude/agent-view/agent-view-service'
 import type { Store } from '../../persistence/loading-store/store'
@@ -273,6 +275,23 @@ export function createProviderAccountServices(
     )
   )
   // Every host runs the poll timer; ticks fetch only while a window or remote reader watches.
+  if (hasAppEnvironment()) {
+    const managedDataAccounts = getManagedDataAccountService()
+    const snapshotDevinKey = (): string => {
+      const devinState = managedDataAccounts.list('devin')
+      return `${devinState.activeAccountId ?? 'system'}:${devinState.accounts.map((a) => a.id).join(',')}`
+    }
+    let lastDevinKey = snapshotDevinKey()
+    managedDataAccounts.onChanged(() => {
+      const nextDevinKey = snapshotDevinKey()
+      if (nextDevinKey !== lastDevinKey) {
+        lastDevinKey = nextDevinKey
+        void rateLimits.refreshDevin().catch((error: unknown) => {
+          console.warn('[rate-limits] Failed to refresh Devin usage after account change:', error)
+        })
+      }
+    })
+  }
   rateLimits.start({ fetchImmediately: false })
   return { rateLimits, codexRuntimeHome, codexAccounts, claudeRuntimeAuth, claudeAccounts }
 }
