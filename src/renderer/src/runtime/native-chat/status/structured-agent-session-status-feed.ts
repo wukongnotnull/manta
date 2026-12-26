@@ -22,6 +22,7 @@ import { runtimeEnvironmentSupportsCapability } from '../../rpc/compatibility/ru
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { subscribeStructuredAgentSessionStatus } from '../requests/structured-agent-session-subscriptions'
 import { holdUntilRelayedHostFollowable } from '../../hosts/relayed-wsl-hosts/relayed-wsl-host-follow-hold'
+import { createStructuredAgentSessionStatusFeedEventListeners } from './structured-agent-session-status-feed-event-listeners'
 import {
   createStructuredAgentSessionStatusDispatch,
   membershipChanges,
@@ -43,6 +44,10 @@ export type StructuredAgentSessionStatusFeedOwner = {
   subscribe: (listener: (change: StructuredAgentSessionStatusChange) => void) => () => void
   /** Per-chat readers wake only for updates touching their session. */
   subscribeSession: (sessionId: string, listener: () => void) => () => void
+  /** Authoritative host deletions, even for chats whose hidden row was never in the status snapshot. */
+  subscribeRemovals: (listener: (sessionIds: readonly string[]) => void) => () => void
+  /** Each fresh host snapshot is a reconnection boundary: tombstones older than a host restart may be gone. */
+  subscribeSnapshots: (listener: () => void) => () => void
 }
 
 const RECONNECT_MAX_DELAY_MS = 5_000
@@ -68,6 +73,7 @@ function createOwner(target: RuntimeClientTarget): OwnedStatusFeed {
   const knownSleep = new Map<string, number | null>()
   const dispatch = createStructuredAgentSessionStatusDispatch()
   const emit = dispatch.emit
+  const eventListeners = createStructuredAgentSessionStatusFeedEventListeners()
   const activations = new Set<symbol>()
   let sleepResolved = false
   let generation = 0
@@ -114,6 +120,7 @@ function createOwner(target: RuntimeClientTarget): OwnedStatusFeed {
     } else {
       return
     }
+    eventListeners.emit(event)
     associations.observe(event)
     // Mutate in place with a revision counter so a single rename never clones tens of thousands of entries.
     if (applyAgentSessionConversationNames(names, event)) {
@@ -287,6 +294,8 @@ function createOwner(target: RuntimeClientTarget): OwnedStatusFeed {
       confirmedSessions.has(sessionId) ? 'live' : 'unverifiable',
     subscribe: dispatch.subscribe,
     subscribeSession: dispatch.subscribeSession,
+    subscribeRemovals: eventListeners.subscribeRemovals,
+    subscribeSnapshots: eventListeners.subscribeSnapshots,
     stop
   }
 }

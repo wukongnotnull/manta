@@ -40,7 +40,7 @@ chatDockLayoutBySessionId: Record<sessionKey, ChatDockLayout>
 
 1. **持久化**：`withoutEmbeddedTerminalSessionRecords` 的剥离逻辑改为保留，但嵌入式 backing 不直接写回 `tabsByWorktree`/`browserTabsByWorktree`/`terminalLayoutsByTabId`；它们写入独立的 workspace-keyed carrier 字段 `embeddedBackingByWorktree`（terminal rows、hidden terminal layouts、local-only scrollback、browser workspaces）。renderer 水合时把 carrier 合并回现有内存 homes，因此终端/浏览器基础设施仍 keyed 在既有记录 id 上；浏览器 pages 继续走 `browserPagesByWorkspace`。重启后按既有远程/本地终端重连机制恢复（`activeWorktreeIdsOnShutdown`/`hasReconnectableSession` 机制已存在，嵌入式记录纳入同一恢复路径）。独立 carrier 同时满足两点：旧版本 zod 剥离未知顶层字段时不会把嵌入式行误当普通 tab 恢复；main-owned layout 路径把它作为 carried session field 透传，不需要绕过布局所有权。
 2. **生命周期重键**：嵌入式记录的归属从 `embeddedOwnerTabId`（chat tab id，重开即变）升级为归属会话身份（owner session key）。会话删除时其嵌入式记录与进程一并销毁；会话 tab 关闭但会话未删除时按进程活跃度区分：**有活跃子进程（非 shell 子孙）的终端 PTY 存活**、输出持续累积，重开会话原样接上；**空闲 shell 则终止 PTY 只留记录**，重开时按持久化记录重新拉起——避免闲置 shell 在后台无限累积。
-3. **认领**：恢复时按 owner session key 把嵌入式记录重新关联到 dock 状态；孤儿记录（owner 会话已删除）在加载时清理。
+3. **认领**：恢复时按 owner session key 把嵌入式记录重新关联到 dock 状态；孤儿记录只能在 owner host 权威证明会话不存在时清理（`agentSession.sessionPresence` 的确定缺席或 `agentSession.subscribeStatus` 的删除 tombstone）。布局缺失/损坏、host 离线/睡眠、旧 host 不支持查询、网络失败都**不是删除证据**，一律保留 backing。
 
 ### 2.3 组件边界
 
@@ -77,7 +77,7 @@ chatDockLayoutBySessionId: Record<sessionKey, {
 ```
 
 - 写路径：dock 状态变更经 renderer store slice 进入既有 session 持久化队列（与 `tabsByWorktree` 同一负载通道），失败降级见第 5 节。
-- 读路径：加载时 hydrate store slice；`sessionKey` 对应的会话不存在时该条目随会话删除而清除。
+- 读路径：加载时 hydrate store slice；`sessionKey` 对应的会话被 owner host 权威证明不存在时该条目随会话删除而清除，证明不足时保留。
 - 嵌入式 backing 记录的持久化按 2.2-1 改造现有负载构建器。
 - 版本字段 `version` 用于未来结构演进；无法解析的条目整体丢弃并降级为空布局。
 
@@ -143,7 +143,7 @@ setDockOpen(sessionKey, open)              // 面板整体显隐
 
 - dock 状态持久化读写失败：降级为该会话空布局（panel 关闭态），会话本身不受影响；错误进现有日志通道，不弹窗。
 - backing 记录恢复失败（如远程 host 离线）：tab 条目保留并显示离线/重连态，沿用终端现有重连 UX；浏览器 URL 恢复失败显示错误页。
-- 孤儿嵌入式记录（owner 会话已不存在）：加载时静默清理，终止残留 PTY。
+- 孤儿嵌入式记录（owner host 权威证明会话已不存在）：加载/重连时静默清理，终止残留 PTY；无法证明时保留，不提示用户。
 - 渲染容器迁移异常（如 WebGL 上下文丢失）：终端组件已有 hidden/reattach 路径，zone 迁移复用之；浏览器 WebContents 不销毁，仅迁移挂载。
 
 ## 6. 验收标准与测试

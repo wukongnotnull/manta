@@ -93,6 +93,9 @@ export const CLAUDE_STRUCTURED_AGENT_SESSION_RUNTIME_CAPABILITY =
 // Probe additive conversationOutline before calling; older hosts keep loaded-message rails instead of method_not_found.
 export const AGENT_SESSION_CONVERSATION_OUTLINE_RUNTIME_CAPABILITY =
   'agent-session.conversation-outline.v1' as const
+// Probe exact session-record existence without opening journals or starting agents.
+export const AGENT_SESSION_SESSION_PRESENCE_RUNTIME_CAPABILITY =
+  'agent-session.session-presence.v1' as const
 export const AGENT_SESSION_CONTINUATION_CONTEXT_RUNTIME_CAPABILITY =
   'agent-session.continuation-context.v1' as const
 // Probe additive item reads before offering full output; older hosts retain only heads.
@@ -237,6 +240,7 @@ export const AGENT_SESSION_RUNTIME_CAPABILITIES = /* @__PURE__ */ (() =>
     AGENT_SESSION_PHONE_REWIND_RUNTIME_CAPABILITY,
     AGENT_SESSION_PHONE_RESTART_RESUME_RUNTIME_CAPABILITY,
     AGENT_SESSION_CONVERSATION_OUTLINE_RUNTIME_CAPABILITY,
+    AGENT_SESSION_SESSION_PRESENCE_RUNTIME_CAPABILITY,
     AGENT_SESSION_CONTINUATION_CONTEXT_RUNTIME_CAPABILITY,
     AGENT_SESSION_ITEM_DETAIL_RUNTIME_CAPABILITY,
     AGENT_SESSION_SEND_RECORDED_RUNTIME_CAPABILITY,

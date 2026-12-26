@@ -129,6 +129,11 @@ export const AcknowledgeAttentionParams = lazyZodSchema(() =>
   OptionsParams.extend({ observedCursor: JournalCursor })
 )
 
+/** Bounded exact-id presence reads; the host answers only which requested records exist. */
+export const SessionPresenceParams = lazyZodSchema(() =>
+  z.object({ sessionIds: z.array(SessionId).min(1).max(512) }).strict()
+)
+
 export const AgentsParams = lazyZodSchema(() => z.object({}).strict())
 
 export const AvailabilityParams = lazyZodSchema(() => z.strictObject({}))

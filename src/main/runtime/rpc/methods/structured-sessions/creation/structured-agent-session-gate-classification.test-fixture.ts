@@ -101,6 +101,7 @@ export const WORK_METHODS = [
   { method: 'agentSession.history', params: { sessionId: SESSION, direction: 'tail' } },
   { method: 'agentSession.find', params: { sessionId: SESSION, query: 'needle' } },
   { method: 'agentSession.conversationOutline', params: { sessionId: SESSION } },
+  { method: 'agentSession.sessionPresence', params: { sessionIds: [SESSION] } },
   { method: 'agentSession.item', params: { sessionId: SESSION, itemId: 'item-1' } },
   {
     method: 'agentSession.backgroundCommand',

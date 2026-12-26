@@ -7,7 +7,10 @@ import { setRelayedWslHosts } from '../../../../../shared/remote-runtime/relay/r
 import type { RelayedWslHostView } from '../../../../../shared/remote-runtime/relay/relayed-wsl-host-view'
 
 const mocks = vi.hoisted(() => ({
-  opened: new Array<{ onError: (error: unknown) => void }>()
+  opened: new Array<{
+    onEvent: (event: unknown) => void
+    onError: (error: unknown) => void
+  }>()
 }))
 vi.mock('../../rpc/compatibility/runtime-capability-proof', () => ({
   runtimeEnvironmentSupportsCapability: async () => true
@@ -15,10 +18,10 @@ vi.mock('../../rpc/compatibility/runtime-capability-proof', () => ({
 vi.mock('../requests/structured-agent-session-subscriptions', () => ({
   subscribeStructuredAgentSessionStatus: async (
     _target: unknown,
-    _onEvent: unknown,
+    onEvent: (event: unknown) => void,
     onError: (error: unknown) => void
   ) => {
-    mocks.opened.push({ onError })
+    mocks.opened.push({ onEvent, onError })
     return { unsubscribe: () => {} }
   }
 }))
@@ -73,4 +76,24 @@ it('never opens a feed for a host already listed asleep', async () => {
   getStructuredAgentSessionStatusFeed({ kind: 'environment', environmentId: RELAYED }).activate()
   await vi.advanceTimersByTimeAsync(60_000)
   expect(mocks.opened).toHaveLength(0)
+})
+
+it('forwards deletion tombstones and snapshot boundaries to lifecycle listeners', async () => {
+  vi.useFakeTimers()
+  setRelayedWslHosts([listed(false)])
+  const feed = getStructuredAgentSessionStatusFeed({ kind: 'environment', environmentId: RELAYED })
+  const removals: string[][] = []
+  let snapshots = 0
+  feed.subscribeRemovals((sessionIds) => removals.push([...sessionIds]))
+  feed.subscribeSnapshots(() => {
+    snapshots += 1
+  })
+  feed.activate()
+  await flush()
+
+  mocks.opened[0].onEvent({ type: 'removed', sessionIds: ['hidden-session'] })
+  mocks.opened[0].onEvent({ type: 'snapshot', sessions: [] })
+
+  expect(removals).toEqual([['hidden-session']])
+  expect(snapshots).toBe(1)
 })

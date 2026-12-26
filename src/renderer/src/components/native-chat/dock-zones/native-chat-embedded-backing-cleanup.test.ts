@@ -3,7 +3,11 @@ import type { BrowserWorkspace } from '../../../../../shared/browser/workspaces/
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
 import { createTestStore } from '@/store/testing/app-store-test-fixture'
 import type { ChatDockLayout } from './chat-dock-layout-state'
-import { orphanedNativeChatEmbeddedBacking } from './native-chat-embedded-backing-cleanup'
+import {
+  orphanedNativeChatEmbeddedBacking,
+  persistedNativeChatEmbeddedOwnerSessions
+} from './native-chat-embedded-backing-cleanup'
+import { parseEmbeddedOwnerSessionKey } from '../../../../../shared/native-chat/embedded-owner-session-key'
 
 const OWNER = 'local:session-1'
 const OTHER_OWNER = 'local:session-2'
@@ -66,8 +70,8 @@ describe('orphanedNativeChatEmbeddedBacking', () => {
     expect(store.getState().chatDockLayoutBySessionId).toEqual({})
   })
 
-  it('keeps backing referenced by its owner dock layout and orphans only unreferenced durable backing', () => {
-    const orphans = orphanedNativeChatEmbeddedBacking({
+  it('orphans only durable backing whose owner deletion is authoritative', () => {
+    const state = {
       chatDockLayoutBySessionId: {
         [OWNER]: dockLayout(['terminal']),
         [OTHER_OWNER]: dockLayout(['terminal', 'browser'])
@@ -75,7 +79,7 @@ describe('orphanedNativeChatEmbeddedBacking', () => {
       tabsByWorktree: {
         wt: [
           terminal('kept-terminal', { embeddedOwnerSessionKey: OWNER }),
-          terminal('orphan-browser-owner-terminal', {
+          terminal('unreferenced-terminal', {
             embeddedOwnerSessionKey: 'local:session-without-terminal'
           }),
           terminal('orphan-no-layout-terminal', { embeddedOwnerSessionKey: 'local:deleted' }),
@@ -89,7 +93,8 @@ describe('orphanedNativeChatEmbeddedBacking', () => {
       },
       browserTabsByWorktree: {
         wt: [
-          browser('orphan-browser', { embeddedOwnerSessionKey: OWNER }),
+          browser('unreferenced-browser', { embeddedOwnerSessionKey: OWNER }),
+          browser('orphan-browser', { embeddedOwnerSessionKey: 'local:deleted' }),
           browser('other-owner-browser', { embeddedOwnerSessionKey: OTHER_OWNER }),
           browser('draft-browser', {
             embeddedOwnerSessionKey: 'new-session',
@@ -98,12 +103,71 @@ describe('orphanedNativeChatEmbeddedBacking', () => {
           browser('unowned-browser', {})
         ]
       }
+    }
+    const orphans = orphanedNativeChatEmbeddedBacking(state, new Set(['local:deleted']))
+
+    expect(orphans.terminalTabIds).toEqual(['orphan-no-layout-terminal'])
+    expect(orphans.browserWorkspaceIds).toEqual(['orphan-browser'])
+  })
+
+  it('collects durable owner sessions from layouts and backing without draft rows', () => {
+    const owners = persistedNativeChatEmbeddedOwnerSessions({
+      chatDockLayoutBySessionId: {
+        [OWNER]: dockLayout(['terminal']),
+        'runtime:wsl%3Aubuntu:session-remote': dockLayout([]),
+        'new-session': dockLayout(['terminal'])
+      },
+      tabsByWorktree: {
+        wt: [
+          terminal('terminal', { embeddedOwnerSessionKey: OTHER_OWNER }),
+          terminal('draft', {
+            embeddedOwnerSessionKey: 'new-session',
+            embeddedOwnerTabId: 'draft-tab'
+          })
+        ]
+      },
+      browserTabsByWorktree: {
+        wt: [browser('browser', { embeddedOwnerSessionKey: 'ssh:target%40host:session-ssh' })]
+      }
     })
 
-    expect(orphans.terminalTabIds).toEqual([
-      'orphan-browser-owner-terminal',
-      'orphan-no-layout-terminal'
+    expect([...owners.keys()].sort()).toEqual([
+      'local',
+      'runtime:wsl%3Aubuntu',
+      'ssh:target%40host'
     ])
-    expect(orphans.browserWorkspaceIds).toEqual(['orphan-browser'])
+    expect(owners.get('local')).toEqual(
+      new Map([
+        ['session-1', OWNER],
+        ['session-2', OTHER_OWNER]
+      ])
+    )
+    expect(owners.get('runtime:wsl%3Aubuntu')).toEqual(
+      new Map([['session-remote', 'runtime:wsl%3Aubuntu:session-remote']])
+    )
+    expect(owners.get('ssh:target%40host')).toEqual(
+      new Map([['session-ssh', 'ssh:target%40host:session-ssh']])
+    )
+  })
+
+  it('parses host-qualified owner keys without splitting encoded remote hosts', () => {
+    expect(parseEmbeddedOwnerSessionKey(OWNER)).toEqual({
+      hostId: 'local',
+      sessionId: 'session-1',
+      sessionKey: OWNER
+    })
+    expect(parseEmbeddedOwnerSessionKey('runtime:wsl%3Aubuntu:session-remote')).toEqual({
+      hostId: 'runtime:wsl%3Aubuntu',
+      sessionId: 'session-remote',
+      sessionKey: 'runtime:wsl%3Aubuntu:session-remote'
+    })
+    expect(parseEmbeddedOwnerSessionKey('ssh:target%40host:session-ssh')).toEqual({
+      hostId: 'ssh:target%40host',
+      sessionId: 'session-ssh',
+      sessionKey: 'ssh:target%40host:session-ssh'
+    })
+    expect(parseEmbeddedOwnerSessionKey('new-session')).toBeNull()
+    expect(parseEmbeddedOwnerSessionKey('runtime:no-delimiter')).toBeNull()
+    expect(parseEmbeddedOwnerSessionKey('local:not a session id')).toBeNull()
   })
 })
