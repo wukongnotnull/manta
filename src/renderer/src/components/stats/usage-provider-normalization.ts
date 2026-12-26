@@ -1,4 +1,5 @@
 import type { CodexUsageSummary } from '../../../../shared/agent-usage/analytics/codex-usage-types'
+import type { DevinUsageSummary } from '../../../../shared/agent-usage/analytics/devin-usage-types'
 import type { OpenCodeUsageSummary } from '../../../../shared/agent-usage/analytics/opencode-usage-types'
 import type { MuseUsageSummary } from '../../../../shared/agent-usage/analytics/muse-usage-types'
 import { countActiveDays, getClaudeDailyTotal } from './usage-overview-daily-series'
@@ -121,6 +122,40 @@ export function createOpenCodeProvider(
     cacheTokens: summary?.cachedInputTokens ?? 0,
     reasoningTokens: summary?.reasoningOutputTokens ?? 0,
     estimatedCostUsd: summary?.estimatedCostUsd ?? null,
+    hasPartialCost: false,
+    topModel: summary?.topModel ?? null,
+    topProject: summary?.topProject ?? null,
+    activeDays: countActiveDays(dailyActiveDays)
+  }
+}
+
+export function createDevinProvider(
+  input: UsageOverviewInput['devin'],
+  t: Translate = translate
+): UsageProviderOverview {
+  const summary: DevinUsageSummary | null = input.summary
+  const dailyActiveDays = input.daily
+    .filter((entry) => entry.totalTokens > 0)
+    .map((entry) => entry.day)
+  return {
+    id: 'devin',
+    label: t('auto.components.stats.usage.overview.model.devinLabel', 'Devin'),
+    enabled: input.scanState?.enabled ?? false,
+    isScanning: input.scanState?.isScanning ?? false,
+    hasData: summary?.hasAnyDevinData ?? input.scanState?.hasAnyDevinData ?? false,
+    lastScanCompletedAt: input.scanState?.lastScanCompletedAt ?? null,
+    lastScanError: input.scanState?.lastScanError ?? null,
+    sessions: summary?.sessions ?? 0,
+    activityLabel: 'events',
+    activityCount: summary?.events ?? 0,
+    totalTokens: summary?.totalTokens ?? 0,
+    // Devin input_tokens already exclude cache reads.
+    newInputTokens: summary?.inputTokens ?? 0,
+    outputTokens: summary?.outputTokens ?? 0,
+    cacheTokens: summary?.cachedInputTokens ?? 0,
+    reasoningTokens: summary?.reasoningOutputTokens ?? 0,
+    // Manta does not price Devin tokens locally.
+    estimatedCostUsd: null,
     hasPartialCost: false,
     topModel: summary?.topModel ?? null,
     topProject: summary?.topProject ?? null,

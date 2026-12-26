@@ -149,6 +149,7 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings' | 'plugins'
     aiVault: createWebAiVaultApi(),
     claudeUsage: createRuntimeUsageProviderApi(callRuntimeResult, 'claudeUsage'),
     codexUsage: createRuntimeUsageProviderApi(callRuntimeResult, 'codexUsage'),
+    devinUsage: createRuntimeUsageProviderApi(callRuntimeResult, 'devinUsage'),
     openCodeUsage: createRuntimeUsageProviderApi(callRuntimeResult, 'openCodeUsage'),
     museUsage: createRuntimeUsageProviderApi(callRuntimeResult, 'museUsage'),
     preflight: createPreflightApi(),

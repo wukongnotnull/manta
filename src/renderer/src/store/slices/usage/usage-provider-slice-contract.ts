@@ -13,6 +13,11 @@ import type {
   CodexUsageSnapshot
 } from '../../../../../shared/agent-usage/analytics/codex-usage-types'
 import type {
+  DevinUsageRange,
+  DevinUsageScope,
+  DevinUsageSnapshot
+} from '../../../../../shared/agent-usage/analytics/devin-usage-types'
+import type {
   OpenCodeUsageRange,
   OpenCodeUsageScope,
   OpenCodeUsageSnapshot
@@ -94,9 +99,16 @@ export type OpenCodeUsageTypes = UsageProviderTypes<
   OpenCodeUsageSnapshot
 >
 
+export type DevinUsageTypes = UsageProviderTypes<
+  DevinUsageScope,
+  DevinUsageRange,
+  DevinUsageSnapshot
+>
+
 export type MuseUsageTypes = UsageProviderTypes<MuseUsageScope, MuseUsageRange, MuseUsageSnapshot>
 
 export type ClaudeUsageSlice = ProviderUsageSlice<'claude', 'Claude', ClaudeUsageTypes>
 export type CodexUsageSlice = ProviderUsageSlice<'codex', 'Codex', CodexUsageTypes>
 export type OpenCodeUsageSlice = ProviderUsageSlice<'openCode', 'OpenCode', OpenCodeUsageTypes>
+export type DevinUsageSlice = ProviderUsageSlice<'devin', 'Devin', DevinUsageTypes>
 export type MuseUsageSlice = ProviderUsageSlice<'muse', 'Muse', MuseUsageTypes>

@@ -46,6 +46,10 @@ export function UsageOverviewPane(): React.JSX.Element {
   const codexScanState = useAppStoreKey('codexUsageScanState')
   const codexSummary = useAppStoreKey('codexUsageSummary')
   const codexDaily = useAppStoreKey('codexUsageDaily')
+  const devinFailure = useAppStoreKey('devinUsageFailure')
+  const devinScanState = useAppStoreKey('devinUsageScanState')
+  const devinSummary = useAppStoreKey('devinUsageSummary')
+  const devinDaily = useAppStoreKey('devinUsageDaily')
   const openCodeFailure = useAppStoreKey('openCodeUsageFailure')
   const openCodeScanState = useAppStoreKey('openCodeUsageScanState')
   const openCodeSummary = useAppStoreKey('openCodeUsageSummary')
@@ -56,20 +60,24 @@ export function UsageOverviewPane(): React.JSX.Element {
   const museDaily = useAppStoreKey('museUsageDaily')
   const observeClaudeUsage = appStoreActions.observeClaudeUsage
   const observeCodexUsage = appStoreActions.observeCodexUsage
+  const observeDevinUsage = appStoreActions.observeDevinUsage
   const observeOpenCodeUsage = appStoreActions.observeOpenCodeUsage
   const observeMuseUsage = appStoreActions.observeMuseUsage
   const refreshClaudeUsage = appStoreActions.refreshClaudeUsage
   const refreshCodexUsage = appStoreActions.refreshCodexUsage
+  const refreshDevinUsage = appStoreActions.refreshDevinUsage
   const refreshOpenCodeUsage = appStoreActions.refreshOpenCodeUsage
   const refreshMuseUsage = appStoreActions.refreshMuseUsage
   const enableClaudeUsage = appStoreActions.enableClaudeUsage
   const enableCodexUsage = appStoreActions.enableCodexUsage
+  const enableDevinUsage = appStoreActions.enableDevinUsage
   const enableOpenCodeUsage = appStoreActions.enableOpenCodeUsage
   const enableMuseUsage = appStoreActions.enableMuseUsage
   const recordFeatureInteraction = appStoreActions.recordFeatureInteraction
 
   useUsageObservation(observeClaudeUsage)
   useUsageObservation(observeCodexUsage)
+  useUsageObservation(observeDevinUsage)
   useUsageObservation(observeOpenCodeUsage)
   useUsageObservation(observeMuseUsage)
 
@@ -85,6 +93,11 @@ export function UsageOverviewPane(): React.JSX.Element {
           scanState: codexScanState,
           summary: codexSummary,
           daily: codexDaily
+        },
+        devin: {
+          scanState: devinScanState,
+          summary: devinSummary,
+          daily: devinDaily
         },
         opencode: {
           scanState: openCodeScanState,
@@ -104,6 +117,9 @@ export function UsageOverviewPane(): React.JSX.Element {
       codexDaily,
       codexScanState,
       codexSummary,
+      devinDaily,
+      devinScanState,
+      devinSummary,
       museDaily,
       museScanState,
       museSummary,
@@ -118,6 +134,7 @@ export function UsageOverviewPane(): React.JSX.Element {
   const failures = [
     { name: 'Claude', message: usageFailureMessage(claudeFailure, t) },
     { name: 'Codex', message: usageFailureMessage(codexFailure, t) },
+    { name: 'Devin', message: usageFailureMessage(devinFailure, t) },
     { name: 'OpenCode', message: usageFailureMessage(openCodeFailure, t) },
     { name: 'Muse', message: usageFailureMessage(museFailure, t) }
   ]
@@ -130,6 +147,7 @@ export function UsageOverviewPane(): React.JSX.Element {
   const knownProviders = {
     claude: claudeScanState,
     codex: codexScanState,
+    devin: devinScanState,
     opencode: openCodeScanState,
     muse: museScanState
   }
@@ -146,6 +164,9 @@ export function UsageOverviewPane(): React.JSX.Element {
         : Promise.resolve(),
       codexScanState?.enabled || codexFailure || !codexScanState
         ? refreshCodexUsage()
+        : Promise.resolve(),
+      devinScanState?.enabled || devinFailure || !devinScanState
+        ? refreshDevinUsage()
         : Promise.resolve(),
       openCodeScanState?.enabled || openCodeFailure || !openCodeScanState
         ? refreshOpenCodeUsage()
@@ -235,6 +256,17 @@ export function UsageOverviewPane(): React.JSX.Element {
                   disabled={!codexScanState}
                 >
                   {t('auto.components.stats.UsageOverviewPane.2f1ee2878b', 'Enable Codex')}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    recordFeatureInteraction('usage-tracking')
+                    void enableDevinUsage()
+                  }}
+                  disabled={!devinScanState}
+                >
+                  {t('auto.components.stats.UsageOverviewPane.enableDevin', 'Enable Devin')}
                 </Button>
                 <Button
                   variant="outline"
@@ -341,6 +373,8 @@ export function UsageOverviewPane(): React.JSX.Element {
                   void enableClaudeUsage()
                 } else if (provider.id === 'codex') {
                   void enableCodexUsage()
+                } else if (provider.id === 'devin') {
+                  void enableDevinUsage()
                 } else if (provider.id === 'opencode') {
                   void enableOpenCodeUsage()
                 } else {

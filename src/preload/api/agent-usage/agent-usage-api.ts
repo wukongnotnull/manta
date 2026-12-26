@@ -17,6 +17,10 @@ import type {
   OpenCodeUsageSnapshot
 } from '../../../shared/agent-usage/analytics/opencode-usage-types'
 import type {
+  DevinUsageBreakdownKind,
+  DevinUsageSnapshot
+} from '../../../shared/agent-usage/analytics/devin-usage-types'
+import type {
   MuseUsageBreakdownKind,
   MuseUsageSnapshot
 } from '../../../shared/agent-usage/analytics/muse-usage-types'
@@ -69,6 +73,8 @@ export type ClaudeUsageApi = UsageProviderApi<ClaudeUsageSnapshot, ClaudeUsageBr
 export type CodexUsageApi = UsageProviderApi<CodexUsageSnapshot, CodexUsageBreakdownKind>
 
 export type OpenCodeUsageApi = UsageProviderApi<OpenCodeUsageSnapshot, OpenCodeUsageBreakdownKind>
+
+export type DevinUsageApi = UsageProviderApi<DevinUsageSnapshot, DevinUsageBreakdownKind>
 
 export type MuseUsageApi = UsageProviderApi<MuseUsageSnapshot, MuseUsageBreakdownKind>
 
