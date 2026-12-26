@@ -80,8 +80,11 @@ export function NativeChatPaneHeader({
   )
   const [activityOpen, setActivityOpen] = useNativeChatActivityOpen()
   const dockSessionKey = useContext(NativeChatViewTabContext)?.conversation ?? null
-  const dockVisible =
-    useAppStoreEntry('chatDockLayoutBySessionId', dockSessionKey)?.visible ?? false
+  const dockLayout = useAppStoreEntry('chatDockLayoutBySessionId', dockSessionKey)
+  const dockVisible = dockLayout?.visible ?? false
+  const dockEmpty = !dockLayout?.zones || Object.keys(dockLayout.zones).length === 0
+  const dockBareLauncher = dockVisible && dockEmpty && dockLayout?.launcherSummoned === true
+  const dockToggleShown = dockSessionKey !== null && (!dockVisible || dockEmpty)
   const activityLabel = t('components.native-chat.activity.toggle', 'Activity panel')
   const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
   const documentDark = useDocumentDarkTheme()
@@ -151,7 +154,7 @@ export function NativeChatPaneHeader({
             {activityLabel}
           </TooltipContent>
         </Tooltip>
-        {dockSessionKey !== null && !dockVisible ? (
+        {dockToggleShown ? (
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -162,7 +165,7 @@ export function NativeChatPaneHeader({
                 aria-pressed={false}
                 onClick={(event) => {
                   event.stopPropagation()
-                  appStoreActions.setChatDockVisible(dockSessionKey, true)
+                  appStoreActions.setChatDockVisible(dockSessionKey, !dockBareLauncher)
                 }}
               >
                 <PanelRight className="size-3" />

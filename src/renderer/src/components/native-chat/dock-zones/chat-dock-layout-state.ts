@@ -22,13 +22,19 @@ export type ChatDockLayout = {
   expandedZone: DockZoneId | null
   /** Master visibility for every zone; hidden zones keep their state. */
   visible: boolean
+  /**
+   * Set when the user summons an empty dock; passive emptying clears it, so the launcher
+   * answers only the explicit summon and never reappears on its own.
+   */
+  launcherSummoned: boolean
 }
 
 export const EMPTY_CHAT_DOCK_LAYOUT: ChatDockLayout = {
   zones: {},
   sizes: {},
   expandedZone: null,
-  visible: false
+  visible: false,
+  launcherSummoned: false
 }
 
 function clampRatio(ratio: number): number {
@@ -97,6 +103,7 @@ export function openDockKind(
       return {
         ...layout,
         visible: true,
+        launcherSummoned: false,
         zones: { ...layout.zones, [existingZone]: { ...existing, activeTabId: tab.id } }
       }
     }
@@ -109,6 +116,7 @@ export function openDockKind(
       return {
         ...layout,
         visible: true,
+        launcherSummoned: false,
         zones: { ...layout.zones, [existingZone]: { ...existing, activeTabId: tab.id } }
       }
     }
@@ -118,10 +126,14 @@ export function openDockKind(
     const existing = layout.zones[existingZone]
     const tab = existing?.tabs.find((candidate) => candidate.kind === kind)
     if (tab) {
-      return { ...putTab(layout, zone, tab), visible: true }
+      return { ...putTab(layout, zone, tab), visible: true, launcherSummoned: false }
     }
   }
-  return { ...putTab(layout, zone ?? 'side', { id: id ?? kind, kind }), visible: true }
+  return {
+    ...putTab(layout, zone ?? 'side', { id: id ?? kind, kind }),
+    visible: true,
+    launcherSummoned: false
+  }
 }
 
 /** The side zone's only tab is not offered the right dock, which would render beside it identically. */
@@ -172,8 +184,9 @@ export function closeDockTab(layout: ChatDockLayout, tabId: string): ChatDockLay
   if (!state) {
     return layout
   }
-  const zones = { ...layout.zones, [source]: withoutTab(state, tabId) }
-  return { ...layout, zones: pruneEmptyZones(zones) }
+  const zones = pruneEmptyZones({ ...layout.zones, [source]: withoutTab(state, tabId) })
+  const emptied = !DOCK_ZONE_IDS.some((zone) => zones[zone])
+  return { ...layout, zones, launcherSummoned: emptied ? false : layout.launcherSummoned }
 }
 
 export function closeOtherDockTabs(layout: ChatDockLayout, tabId: string): ChatDockLayout {
@@ -195,7 +208,8 @@ export function closeAllDockTabs(layout: ChatDockLayout, zone: DockZoneId): Chat
   }
   const zones = { ...layout.zones }
   delete zones[zone]
-  return { ...layout, zones }
+  const emptied = !DOCK_ZONE_IDS.some((z) => zones[z])
+  return { ...layout, zones, launcherSummoned: emptied ? false : layout.launcherSummoned }
 }
 
 export function reorderDockTab(
@@ -255,14 +269,25 @@ export function setDockExpandedZone(
 }
 
 export function setDockVisible(layout: ChatDockLayout, visible: boolean): ChatDockLayout {
-  return layout.visible === visible ? layout : { ...layout, visible }
+  if (!visible) {
+    return layout.visible === visible && !layout.launcherSummoned
+      ? layout
+      : { ...layout, visible, launcherSummoned: false }
+  }
+  // Re-asserting visibility on an empty dock is a fresh summon, even when already visible:
+  // the passively emptied dock answers the user's explicit call again.
+  const launcherSummoned = dockTabCount(layout) === 0
+  if (layout.visible && layout.launcherSummoned === launcherSummoned) {
+    return layout
+  }
+  return { ...layout, visible, launcherSummoned }
 }
 
 export function dockTabCount(layout: ChatDockLayout): number {
   return DOCK_ZONE_IDS.reduce((count, zone) => count + (layout.zones[zone]?.tabs.length ?? 0), 0)
 }
 
-/** The launcher answers an explicit summon: master visibility on with no tab anywhere. */
+/** The launcher answers an explicit summon only; passive emptying never recalls it. */
 export function shouldShowDockLauncher(layout: ChatDockLayout): boolean {
-  return layout.visible && dockTabCount(layout) === 0
+  return layout.visible && layout.launcherSummoned && dockTabCount(layout) === 0
 }

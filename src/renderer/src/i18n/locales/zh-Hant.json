@@ -23118,6 +23118,20 @@
         "compareUnavailable": "無法將此分支與 {{base}} 比較。",
         "noChanges": "沒有變更"
       },
+      "dockZones": {
+        "controls": "停靠區控制",
+        "tabs": "停靠區標籤頁",
+        "moveTo": "移動到",
+        "noMoveTarget": "沒有可用的停靠區",
+        "resize": "調整{{zone}}與聊天的大小",
+        "zone": {
+          "left": "左側",
+          "right": "右側",
+          "top": "頂部",
+          "bottom": "底部",
+          "side": "側邊面板"
+        }
+      },
       "install": {
         "checking": "正在檢查 {{agent}} 是否已在此主機上準備就緒…",
         "cliInstall": "安裝",

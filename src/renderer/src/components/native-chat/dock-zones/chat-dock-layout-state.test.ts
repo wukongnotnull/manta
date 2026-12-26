@@ -126,12 +126,27 @@ describe('chat dock layout state machine', () => {
     expect(shown).toEqual(layout)
   })
 
-  it('shows the launcher only when visible with no tabs anywhere', () => {
+  it('shows the launcher only for an explicit summon with no tabs anywhere', () => {
     expect(shouldShowDockLauncher(EMPTY_CHAT_DOCK_LAYOUT)).toBe(false)
     const visibleEmpty = setDockVisible(EMPTY_CHAT_DOCK_LAYOUT, true)
     expect(shouldShowDockLauncher(visibleEmpty)).toBe(true)
     const withTab = openTerminalInSide()
     expect(shouldShowDockLauncher(setDockVisible(withTab, true))).toBe(false)
+  })
+
+  it('passive emptying dismisses the launcher until the next explicit summon', () => {
+    const summoned = setDockVisible(EMPTY_CHAT_DOCK_LAYOUT, true)
+    expect(shouldShowDockLauncher(summoned)).toBe(true)
+    const withTab = openDockKind(summoned, 'terminal')
+    expect(withTab.launcherSummoned).toBe(false)
+    const emptied = closeDockTab(withTab, 'terminal')
+    expect(dockTabCount(emptied)).toBe(0)
+    expect(emptied.visible).toBe(true)
+    expect(shouldShowDockLauncher(emptied)).toBe(false)
+    const resummoned = setDockVisible(setDockVisible(emptied, false), true)
+    expect(shouldShowDockLauncher(resummoned)).toBe(true)
+    // Re-asserting visibility without hiding first also answers as a fresh summon.
+    expect(shouldShowDockLauncher(setDockVisible(emptied, true))).toBe(true)
   })
 
   it('tracks sizes and expanded zone per zone', () => {

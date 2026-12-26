@@ -21953,6 +21953,20 @@
         "compareUnavailable": "无法将此分支与 {{base}} 比较。",
         "noChanges": "没有更改"
       },
+      "dockZones": {
+        "controls": "停靠区控制",
+        "tabs": "停靠区标签页",
+        "moveTo": "移动到",
+        "noMoveTarget": "没有可用的停靠区",
+        "resize": "调整{{zone}}与聊天的大小",
+        "zone": {
+          "left": "左侧",
+          "right": "右侧",
+          "top": "顶部",
+          "bottom": "底部",
+          "side": "侧边面板"
+        }
+      },
       "install": {
         "checking": "正在检查 {{agent}} 是否已在此主机上就绪…",
         "cliInstall": "安装",
