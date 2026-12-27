@@ -70,6 +70,7 @@ export function ActivityRow({
   onOpen?: () => void
 }): React.JSX.Element {
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       className="flex w-full min-w-0 items-start gap-2 rounded-sm px-2 py-1.5 text-left enabled:cursor-pointer hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus disabled:hover:bg-transparent"

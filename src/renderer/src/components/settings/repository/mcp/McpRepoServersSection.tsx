@@ -84,6 +84,7 @@ function ServerRow({
     <div data-settings-row="">
       <div className="flex min-h-[42px] items-center gap-3">
         {onOpen ? (
+          // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
           <button
             type="button"
             onClick={onOpen}

@@ -223,6 +223,7 @@ export function LinearIssueSubIssues({
 
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
+          {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
           <button
             type="button"
             className="flex h-9 items-center gap-2 rounded-md px-1 text-sm font-medium text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"

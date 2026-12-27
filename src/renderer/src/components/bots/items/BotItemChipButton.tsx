@@ -23,6 +23,7 @@ export function BotItemChipButton({
   const descriptionId = useId()
   const described = !tooltip && Boolean(tip)
   const chip = (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       {...buttonProps}

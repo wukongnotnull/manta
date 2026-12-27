@@ -31,6 +31,7 @@ export function AboutDisclosureRow({
     <>
       <div data-settings-row="" className="@container/about-row">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3">
+          {/* oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment. */}
           <button
             ref={toggleRef}
             type="button"

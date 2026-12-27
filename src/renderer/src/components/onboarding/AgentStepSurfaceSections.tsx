@@ -202,6 +202,7 @@ export function ChatModeTerminalTip() {
       {/* A tooltip, not a hover card, so keyboard focus opens it too. */}
       <Tooltip>
         <TooltipTrigger asChild>
+          {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
           <button
             type="button"
             aria-label={howLabel}
@@ -252,6 +253,7 @@ export function TerminalModeChatTip({ onUseChat }: { onUseChat: () => void }) {
           components={emphasis}
         />
       </span>
+      {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
       <button
         type="button"
         className="font-medium text-foreground underline underline-offset-2 outline-none focus-visible:shadow-control-focus"

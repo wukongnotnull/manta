@@ -88,6 +88,7 @@ export function ClientHostedBrowserUnavailableNotice({
               worktreeId={worktreeId}
               reopenUrl={reopenUrl}
             />
+            {/* oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment. */}
             <button
               type="button"
               className="mt-2 min-h-6 cursor-pointer rounded-sm px-2 text-xs leading-5 text-muted-foreground hover:text-foreground aria-expanded:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"

@@ -123,6 +123,7 @@ export function SkillSharedLinkRow({
     <li>
       <Collapsible className="group/link" onOpenChange={(open) => open && load()}>
         <div className="flex items-center gap-3 px-3 py-2">
+          {/* oxlint-disable-next-line shadcn/no-restyle -- flex-1 trigger sharing a padded row with trailing actions; variants are full-row chrome. */}
           <CollapsibleTrigger className="flex min-w-0 flex-1 items-center gap-3 text-left outline-none focus-visible:shadow-control-focus">
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-medium">{share.name}</span>

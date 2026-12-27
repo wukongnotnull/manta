@@ -166,6 +166,7 @@ export function AgentCatalogRow({
         <div className="min-w-32 flex-1 sm:min-w-48">
           {/* Badges overhang the name line so rows with one stay the same height; they truncate, never wrap. */}
           <div className="flex min-w-0 items-center gap-2">
+            {/* oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment. */}
             <button
               type="button"
               onClick={toggleOpen}
@@ -179,6 +180,7 @@ export function AgentCatalogRow({
               {label}
             </button>
             {permissionChoice?.source === 'agent' && (
+              // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
               <button
                 type="button"
                 onClick={openPermission}

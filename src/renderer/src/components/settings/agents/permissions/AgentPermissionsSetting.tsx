@@ -33,6 +33,7 @@ function SupportedAgentsTrigger({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
         <button
           type="button"
           className="cursor-help rounded-sm underline decoration-dotted underline-offset-2 outline-none focus-visible:shadow-control-focus"

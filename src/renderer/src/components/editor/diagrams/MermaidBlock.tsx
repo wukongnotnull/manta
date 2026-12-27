@@ -213,6 +213,7 @@ function ExpandableDiagram({
       }}
     >
       <DrawnDiagram svg={diagram.svg} />
+      {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
       <button
         ref={buttonRef}
         type="button"

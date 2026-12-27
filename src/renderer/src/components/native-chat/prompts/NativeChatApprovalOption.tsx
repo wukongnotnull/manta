@@ -30,6 +30,7 @@ export function NativeChatApprovalOption({
   onClick
 }: NativeChatApprovalOptionProps): React.JSX.Element {
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       data-native-chat-prompt-card-focus-target={primary || undefined}

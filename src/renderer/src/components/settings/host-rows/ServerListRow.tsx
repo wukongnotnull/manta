@@ -300,6 +300,7 @@ export function ServerRowDetailsToggle({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
+    // oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment.
     <button
       type="button"
       className="shrink-0 cursor-pointer rounded-sm text-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:shadow-control-focus"

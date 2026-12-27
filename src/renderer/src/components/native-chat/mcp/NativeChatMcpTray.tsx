@@ -283,6 +283,7 @@ export function NativeChatMcpTrayView(props: McpTrayViewProps): React.JSX.Elemen
         {listed ? <McpTrayList {...props} /> : null}
         {props.manageServers ? (
           <div className="flex h-8 items-center border-t border-border px-3">
+            {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
             <button
               type="button"
               className="inline-flex items-center gap-1 rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"

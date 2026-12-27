@@ -152,6 +152,7 @@ function ReplyStripRow({
           {snippet}
         </span>
       ) : available ? (
+        // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
         <button
           type="button"
           title={showOriginal}

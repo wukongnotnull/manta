@@ -84,6 +84,7 @@ export function WorkspaceSetupSection({
             </div>
             <div className="flex shrink-0 items-center gap-3">
               {setupConfig ? (
+                // oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment.
                 <button
                   type="button"
                   aria-expanded={detailsOpen}

@@ -72,6 +72,7 @@ export function FullDiskAccessNudgeToast({
         >
           {t('auto.hooks.useMacosTccPromptNotice.enable', 'Turn on Full Disk Access')}
         </Button>
+        {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
         <button
           type="button"
           className="rounded-sm text-xs text-muted-foreground underline underline-offset-2 outline-none hover:text-foreground focus-visible:shadow-control-focus"

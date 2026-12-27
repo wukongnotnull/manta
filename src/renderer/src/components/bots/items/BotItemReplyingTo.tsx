@@ -88,6 +88,7 @@ export function BotItemReplyingTo({ mark }: { mark: BotItemReplyMark }): React.J
     <div className="mb-1 flex h-[22px] max-w-full min-w-0 items-center gap-1 self-start rounded-md bg-foreground/[0.06] pr-[7px] text-xs text-muted-foreground">
       <Tooltip>
         <TooltipTrigger asChild>
+          {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
           <button
             type="button"
             aria-label={t(

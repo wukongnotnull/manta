@@ -101,6 +101,7 @@ export function LandingDefaultAgentItem({
       <span className="min-w-0 flex-1 truncate">{label}</span>
       <DropdownMenu open={pickerOpen} onOpenChange={onPickerOpenChange}>
         <DropdownMenuTrigger asChild>
+          {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
           <button
             type="button"
             aria-label={t('components.tabGroup.splitPaneLanding.chooseAgent', 'Choose agent')}

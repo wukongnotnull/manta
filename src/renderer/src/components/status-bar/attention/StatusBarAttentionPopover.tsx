@@ -245,6 +245,7 @@ export function StatusBarAttentionPopoverBody({
               icon={line.icon}
               name={
                 // Opens the host's resume list, where single agents can be picked.
+                // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
                 <button
                   type="button"
                   title={name}

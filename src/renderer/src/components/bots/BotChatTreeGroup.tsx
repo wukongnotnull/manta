@@ -258,6 +258,7 @@ export function BotChatTreeGroup({
         onOpen={() => openWorkspaceChatRow(bot, chat, workspaceId)}
       >
         <div className="group/bot-chat relative flex w-full min-w-0 items-start gap-1 rounded-md py-1.5 pr-2 pl-2 hover:bg-accent">
+          {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
           <button
             type="button"
             aria-label={[label, chat.unread ? t('bots.chats.unread', 'Unread') : null]

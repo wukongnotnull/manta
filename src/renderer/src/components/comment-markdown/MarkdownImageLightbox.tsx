@@ -55,6 +55,7 @@ export function ExpandableMarkdownImage({
 
   return (
     <>
+      {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
       <button
         ref={triggerRef}
         style={triggerStyle}

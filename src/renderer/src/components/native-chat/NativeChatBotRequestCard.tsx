@@ -160,6 +160,7 @@ function KnownBotRequestCard({
     >
       <span className="shrink-0">{view.heading}</span>
       {view.sent ? (
+        // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
         <button
           type="button"
           onClick={openChat}

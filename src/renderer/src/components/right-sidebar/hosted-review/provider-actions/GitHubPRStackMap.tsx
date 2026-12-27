@@ -68,6 +68,7 @@ export function GitHubPRStackMap({
       className="overflow-hidden rounded-md border border-border"
     >
       <CollapsibleTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
         <button
           type="button"
           className="flex w-full items-center gap-2 px-2 py-1.5 text-left text-[11px] hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus"
@@ -112,6 +113,7 @@ export function GitHubPRStackMap({
             {entries.map((entry) => {
               const current = entry.number === currentPRNumber
               return (
+                // oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment.
                 <button
                   key={entry.number}
                   type="button"

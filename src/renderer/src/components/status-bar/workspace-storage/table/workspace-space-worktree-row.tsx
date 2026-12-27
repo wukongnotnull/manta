@@ -89,6 +89,7 @@ export function WorkspaceSpaceWorktreeRow({
     onForceDelete()
   }
   const row = (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <div
       role="button"
       tabIndex={0}

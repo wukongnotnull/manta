@@ -69,6 +69,7 @@ function ChecklistRow({
             />
           ) : null}
           <CollapsibleTrigger
+            // oxlint-disable-next-line shadcn/no-restyle -- flex-1 trigger sharing a padded row with the checkbox; variants are full-row chrome.
             className="flex min-w-0 flex-1 items-center gap-3 text-left outline-none focus-visible:shadow-control-focus"
             aria-label={`${item.name}, ${summary.label}`}
           >

@@ -134,6 +134,7 @@ export function BrowserSignInImportBanner({
                 <span>{failure.summary}</span>
                 {failure.details ? (
                   <>
+                    {/* oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment. */}
                     <button
                       type="button"
                       aria-expanded={detailsOpen}

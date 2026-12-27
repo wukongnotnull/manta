@@ -266,6 +266,7 @@ export function AutomationRunDetailsPage({
             {workspaceName ? (
               <>
                 {workspaceActionLabel ? (
+                  // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
                   <span
                     role="button"
                     tabIndex={0}

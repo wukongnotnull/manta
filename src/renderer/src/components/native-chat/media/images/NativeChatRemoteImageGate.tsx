@@ -111,6 +111,7 @@ export function NativeChatRemoteImageGate({
       </span>
       <span className="inline-flex shrink-0 items-center gap-1">
         {remote.kind === 'https' ? (
+          // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
           <button
             type="button"
             onClick={handleLoad}
@@ -130,6 +131,7 @@ export function NativeChatRemoteImageGate({
             {t('components.native-chat.media.openRemoteImageInBrowser', 'Open in browser')}
           </a>
         )}
+        {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
         <button
           type="button"
           onClick={handleCopy}

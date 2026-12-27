@@ -132,6 +132,7 @@ export function NativeChatContextUsageRing({
     >
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
+          {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
           <button
             type="button"
             aria-label={label}

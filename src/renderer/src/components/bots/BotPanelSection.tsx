@@ -31,6 +31,7 @@ export function BotPanelSectionHeader({
   return (
     <div className="group/section relative flex h-7 min-w-0 items-center gap-1 pr-2 pl-2">
       {fold ? (
+        // oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment.
         <button
           type="button"
           // Its name is the header as shown, so a folded count is read with it ("Planned 3, collapsed").

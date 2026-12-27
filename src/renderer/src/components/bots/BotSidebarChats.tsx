@@ -364,6 +364,7 @@ function BotSidebarChat({
     >
       <BotChatContextMenu bot={bot} chat={chat} onOpen={() => pressRow({ detail: 1 })}>
         {/* Its label names the slot's kind and state; pr-0.5 puts the chevron on the bot chevron's edge. */}
+        {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
         <div
           role="button"
           data-bot-sidebar-chat={chat.chatId}

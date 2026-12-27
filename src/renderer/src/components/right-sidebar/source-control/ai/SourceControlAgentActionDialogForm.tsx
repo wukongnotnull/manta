@@ -214,7 +214,7 @@ export function SourceControlAgentActionDialogForm({
                   <Gear className="size-3.5" />
                   {t(
                     'auto.components.right.sidebar.SourceControlAgentActionDialogForm.b99c33cec5',
-                    'Gear'
+                    'Settings'
                   )}
                 </Button>
               ) : null}

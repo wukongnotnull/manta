@@ -22,6 +22,7 @@ function SavedInProjectSettingsToast({
         )}
         components={{
           settings: (
+            // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
             <button
               type="button"
               className="rounded-sm font-medium underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"

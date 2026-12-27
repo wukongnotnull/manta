@@ -189,6 +189,7 @@ export function ShortcutFilterRail({
         </p>
         <div className="grid gap-1 @min-[310px]/shortcuts:@max-[720px]/shortcuts:grid-cols-2">
           {filters.map((option) => (
+            // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
             <button
               key={option.id}
               type="button"

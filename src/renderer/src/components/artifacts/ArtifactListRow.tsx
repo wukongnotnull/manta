@@ -222,6 +222,7 @@ export function ArtifactListRow({
               </span>
             </span>
             {/* The keyboard path to open the row: Enter/Space click it and the click reaches the row. */}
+            {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
             <button
               type="button"
               className="min-w-0 scroll-mt-12 truncate rounded-sm text-left font-medium outline-none focus-visible:shadow-control-focus"

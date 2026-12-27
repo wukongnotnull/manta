@@ -16,6 +16,7 @@ function ActiveChip({
   return (
     <span className="inline-flex h-[22px] items-center gap-1 rounded-full border border-border bg-muted/55 pr-1 pl-2 text-[11px]">
       {label}
+      {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
       <button
         type="button"
         onClick={onRemove}

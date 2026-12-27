@@ -13,6 +13,7 @@ import type { BotAvatarIntakeLine } from './use-bot-avatar-intake'
 /** An inline underlined action in the line, such as Undo. */
 function LineAction({ className, ...props }: React.ComponentProps<'button'>): React.JSX.Element {
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       {...props}

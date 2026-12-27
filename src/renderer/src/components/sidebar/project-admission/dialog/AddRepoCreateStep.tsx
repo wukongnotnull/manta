@@ -202,6 +202,7 @@ export function CreateStep({
           </ToggleGroupItem>
         </ToggleGroup>
         <div className="min-w-0 rounded-md border border-border bg-muted/30">
+          {/* oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment. */}
           <button
             type="button"
             onClick={() => setAdvancedOpen((open) => !open)}

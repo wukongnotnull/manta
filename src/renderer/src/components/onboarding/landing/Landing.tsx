@@ -119,6 +119,7 @@ function GitHubStarButton({
       </Button>
       {state === 'starred' && menuOpen && (
         <div className={cn(MENU_SURFACE_CLASS, 'absolute right-0 bottom-full z-10 mb-1 min-w-24')}>
+          {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
           <button
             className="w-full rounded-md px-2 py-1.5 text-left text-footnote hover:bg-selected focus-visible:shadow-control-focus"
             onClick={() => {

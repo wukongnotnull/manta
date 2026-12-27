@@ -77,6 +77,7 @@ export function PluginScreenshots({
       <ul className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 scrollbar-sleek">
         {shots.map((shot, index) => (
           <li key={shot.url} className="w-60 shrink-0 snap-start">
+            {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
             <button
               ref={(node) => {
                 thumbs.current[index] = node

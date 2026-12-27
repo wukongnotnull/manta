@@ -307,6 +307,7 @@ export default function SparseCheckoutPresetSelect({
       >
         <PopoverTrigger asChild aria-haspopup="listbox">
           {compact ? (
+            // oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment.
             <button
               ref={triggerRef}
               type="button"

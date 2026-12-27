@@ -92,6 +92,7 @@ export function TaskPageLinearIssueTable({
           ? getWorktreeAttachmentLabel(attachedWorkspace)
           : null
         return (
+          // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
           <div
             key={issue.id}
             role="button"

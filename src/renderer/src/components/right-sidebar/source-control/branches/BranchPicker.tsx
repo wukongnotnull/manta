@@ -50,6 +50,7 @@ export function BranchPicker({
     <Popover open={picker.open} onOpenChange={picker.setOpen}>
       <PopoverTrigger asChild>
         {trigger ?? (
+          // oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment.
           <button
             type="button"
             aria-label={t('sourceControl.branchPicker.switch', 'Switch branch: {{branch}}', {

@@ -218,6 +218,7 @@ export function BotSlackPostAs({
 function PickerName({ children }: { children?: React.ReactNode }): React.JSX.Element {
   return (
     <PopoverTrigger asChild>
+      {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
       <button
         type="button"
         className="inline-flex items-baseline gap-1 rounded-sm text-foreground underline decoration-dotted underline-offset-2 outline-none focus-visible:shadow-control-focus"
@@ -242,6 +243,7 @@ function SlackPostPreview({
   const t = useTranslate()
   const time = SAMPLE_TIME.toLocaleTimeString(i18n.language, { hour: 'numeric', minute: '2-digit' })
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       role="radio"

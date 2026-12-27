@@ -69,6 +69,7 @@ export function NativeChatQueueHeader({
             <span className="truncate">{state}</span>
           </span>
         ) : (
+          // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
           <button
             ref={foldRef}
             type="button"

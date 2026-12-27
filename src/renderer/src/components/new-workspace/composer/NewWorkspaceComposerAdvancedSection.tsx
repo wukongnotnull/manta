@@ -362,6 +362,7 @@ export function NewWorkspaceComposerAdvancedSection({
 
           <div className="flex items-center justify-between gap-2 empty:hidden">
             {showMoreToggle ? (
+              // oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment.
               <button
                 type="button"
                 aria-expanded={moreOpen}

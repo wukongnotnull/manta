@@ -22,6 +22,7 @@ export function NativeChatForkAction({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
         <button
           type="button"
           className="flex size-6 shrink-0 items-center justify-center rounded-md text-chat-hint transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:shadow-control-focus aria-disabled:opacity-50"

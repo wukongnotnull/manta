@@ -59,6 +59,7 @@ export function LanguagePackRow({ row }: { row: LanguageRowModel }): React.JSX.E
   ].filter((part): part is { text: string; lang?: string } => part !== null)
   return (
     <li>
+      {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
       <button
         type="button"
         data-scroll-anchor={row.selected || row.failed ? '' : undefined}

@@ -62,6 +62,7 @@ export function McpTrayFailureStatus({
     return <span className="text-muted-foreground">{label}</span>
   }
   return (
+    // oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment.
     <button
       type="button"
       className="inline rounded-sm break-words text-left text-muted-foreground focus-visible:outline-none focus-visible:shadow-control-focus"

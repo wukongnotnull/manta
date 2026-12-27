@@ -163,6 +163,7 @@ export function SourceControlChangeScopeBar({
               <TooltipTrigger asChild>
                 <DropdownMenuTrigger asChild>
                   {/* Quiet text, not a padded Button: the label sits on the 12px edge and keeps its words at 240px. */}
+                  {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
                   <button
                     ref={scopeTriggerRef}
                     type="button"

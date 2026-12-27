@@ -142,6 +142,7 @@ export function NeedRow({
       {face ? <BotItemRowFace bot={face} /> : null}
       <BotRowHoverCard card={card}>
         {action ? (
+          // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
           <button
             type="button"
             aria-label={action.named ? action.label : actionFor(t, action.label, title)}

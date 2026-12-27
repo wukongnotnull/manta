@@ -103,6 +103,7 @@ export function NativeChatFileCard({
     )
   }
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       className={cn(

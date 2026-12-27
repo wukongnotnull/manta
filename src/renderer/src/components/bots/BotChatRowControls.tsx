@@ -123,6 +123,7 @@ export function BotChatPaging({
       {links.map((link, index) => (
         <Fragment key={link.label}>
           {index > 0 ? <span aria-hidden>·</span> : null}
+          {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
           <button
             type="button"
             className="cursor-pointer rounded-sm whitespace-nowrap outline-none hover:text-foreground focus-visible:shadow-control-focus"

@@ -51,6 +51,7 @@ export function BotItemAnswerLine({
   const lead = `${botItemQuestionLine(question)} → `
   const answerClass = 'text-foreground/72 [overflow-wrap:anywhere]'
   return onClick ? (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       className={cn(
@@ -314,6 +315,7 @@ export function BotItemQuestionStep({
           <div className={cn(BOT_ITEM_OPEN_QUESTION_TEXT, 'flex items-start gap-2')}>
             <BotItemMarkdown text={shownDecision.question} className="min-w-0 flex-1" />
             {steps.skip ? (
+              // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
               <button
                 type="button"
                 aria-label={t('bots.items.ask.skipQuestion', 'Skip this question')}

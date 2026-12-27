@@ -48,6 +48,7 @@ function FactSource({ source }: { source: string }): React.JSX.Element {
     return <span className="truncate">{label}</span>
   }
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       className="inline-flex min-w-0 items-center gap-0.5 truncate rounded-sm hover:text-foreground hover:underline focus-visible:outline-none focus-visible:shadow-control-focus"

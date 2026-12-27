@@ -130,6 +130,7 @@ export function DiffSectionHeader({
         >
           <ExternalLink className="size-3.5" />
         </button>
+        {/* oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment. */}
         <button
           // The header row toggles on click too; this is the control keyboard and screen-reader users reach.
           type="button"

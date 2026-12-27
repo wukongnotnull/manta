@@ -108,6 +108,7 @@ export function FeatureWallRail(props: {
           const showSubSteps = subSteps !== null && isSelected
           return (
             <div key={workflow.id}>
+              {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
               <button
                 ref={(node) => {
                   railRefs.current[index] = node
@@ -161,6 +162,7 @@ export function FeatureWallRail(props: {
                         const isStepDone = subSteps.done[step.id] === true
                         const label = SUB_STEP_LABELS[stepIdx] ?? String(stepIdx + 1)
                         return (
+                          // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
                           <button
                             key={step.id}
                             type="button"

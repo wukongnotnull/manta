@@ -104,6 +104,7 @@ function ConfirmWorkspaceRow({
             )}
           </span>
         ) : (
+          // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
           <button
             type="button"
             aria-pressed={pinned}

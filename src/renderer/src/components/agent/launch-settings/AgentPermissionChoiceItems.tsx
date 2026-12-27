@@ -112,6 +112,7 @@ export function PermissionDefaultBadge({
       ? 'inline-flex h-5 shrink-0 items-center rounded border border-input px-1.5 text-[11px] font-medium leading-4 text-muted-foreground'
       : 'inline-flex h-4 shrink-0 items-center rounded border border-input px-[5px] text-[10.5px] font-medium leading-4 text-muted-foreground'
   const badge = onClick ? (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       disabled={disabled}

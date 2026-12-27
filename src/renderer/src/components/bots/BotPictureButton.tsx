@@ -84,6 +84,7 @@ export function BotPictureButton({
       <Tooltip open={generating && tipOpen} onOpenChange={setTipOpen}>
         <TooltipTrigger asChild>
           <PopoverTrigger asChild>
+            {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
             <button
               type="button"
               className={cn(

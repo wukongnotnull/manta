@@ -13,6 +13,7 @@ export function TabBarQuickCommandAddActions({
   return (
     <div className="border-t border-border/50 p-1">
       {hosts.map((host) => (
+        // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
         <button
           key={host.hostId}
           type="button"

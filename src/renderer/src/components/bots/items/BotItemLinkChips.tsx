@@ -168,6 +168,7 @@ function WorkerChip({
     <HoverCard openDelay={400} closeDelay={100}>
       <div className="flex h-6 min-w-0 max-w-60 items-center rounded-md border border-border bg-background text-xs text-foreground">
         <HoverCardTrigger asChild>
+          {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
           <button
             type="button"
             disabled={!open}

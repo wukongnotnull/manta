@@ -46,6 +46,7 @@ export function BotNameInlineEdit({
 
   if (value === null) {
     return (
+      // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
       <button
         ref={(node) => {
           if (!node || !refocus.current) {

@@ -92,6 +92,7 @@ export function PluginDeclarativeLink({
 }): React.JSX.Element {
   const { href } = props
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       ref={trackRef}
       type="button"

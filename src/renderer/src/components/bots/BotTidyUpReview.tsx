@@ -94,6 +94,7 @@ function ReviewRow({
   onToggle: () => void
 }): React.JSX.Element {
   return (
+    // oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment.
     <button
       type="button"
       aria-expanded={expanded}
@@ -256,6 +257,7 @@ function BotTidyUpReviewBody({
         </ul>
       ) : null}
       {collapsed ? (
+        // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
         <button
           type="button"
           className="-mx-2 -my-1 w-fit cursor-pointer rounded-md px-2 py-1 text-[13px] text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"

@@ -58,6 +58,7 @@ export function ImportBotSourceTitle({
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
         <button
           type="button"
           className="-mx-1.5 inline-flex max-w-full items-center gap-1 rounded-md px-1.5 text-left outline-none hover:bg-accent focus-visible:shadow-control-focus aria-expanded:bg-accent"

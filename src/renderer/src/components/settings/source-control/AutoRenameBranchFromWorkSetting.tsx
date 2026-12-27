@@ -300,6 +300,7 @@ function BuiltInBranchNamePromptLink({
   return (
     <Popover>
       <PopoverTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
         <button
           type="button"
           className="inline rounded-sm font-medium text-foreground underline decoration-border underline-offset-2 hover:decoration-foreground focus-visible:outline-none focus-visible:shadow-control-focus"

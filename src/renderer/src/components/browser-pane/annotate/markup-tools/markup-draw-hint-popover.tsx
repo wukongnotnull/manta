@@ -91,6 +91,7 @@ export function MarkupDrawHintPopover({
               <PenTool className="size-3.5" />
               {t('auto.components.browser-pane.markup.drawHintTry', 'Try it')}
             </Button>
+            {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
             <button
               type="button"
               onClick={onDismiss}

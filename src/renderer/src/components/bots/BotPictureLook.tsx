@@ -45,6 +45,7 @@ function BotPictureColors({
       className="contents"
     >
       {BOT_AVATAR_COLORS.map((swatch) => (
+        // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
         <button
           key={swatch}
           type="button"
@@ -73,6 +74,7 @@ function BotPictureColors({
           selected={isCustom}
           trigger={
             <TooltipTrigger asChild>
+              {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
               <button
                 type="button"
                 aria-label={t('bots.new.pictureColorCustom', 'Custom color')}
@@ -113,6 +115,7 @@ function OutfitTile({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
         <button
           type="button"
           aria-label={label}
@@ -259,6 +262,7 @@ export function BotOutfitBadge({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
         <button
           type="button"
           aria-label={label}

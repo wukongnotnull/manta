@@ -75,6 +75,7 @@ function ActivePill({
         <Tooltip>
           <TooltipTrigger asChild>
             {/* Why: a bare title attribute reaches neither keyboard nor screen reader. */}
+            {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
             <button
               type="button"
               className="rounded-sm text-muted-foreground underline decoration-dotted underline-offset-2 outline-none focus-visible:shadow-control-focus"

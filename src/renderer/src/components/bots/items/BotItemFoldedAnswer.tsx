@@ -86,6 +86,7 @@ export function BotItemFoldedLine({
           <span className="text-muted-foreground">{label}:</span> {words}
         </span>
         {onOpen ? (
+          // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
           <button
             type="button"
             aria-label={t(

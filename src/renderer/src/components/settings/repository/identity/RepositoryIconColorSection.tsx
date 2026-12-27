@@ -69,6 +69,7 @@ export function RepositoryIconColorSection({
                 { value0: color }
               )
           return (
+            // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
             <button
               key={color}
               type="button"
@@ -115,6 +116,7 @@ export function RepositoryIconColorSection({
             label={customLabel}
             trigger={
               // Grid-sized trigger for the swatch row: the custom color when chosen, else an eyedropper.
+              // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
               <button
                 type="button"
                 aria-label={customLabel}

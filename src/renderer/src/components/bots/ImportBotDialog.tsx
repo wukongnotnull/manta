@@ -333,6 +333,7 @@ export function ImportBotDialog({
         />
       )}
       {picks.length > 0 ? (
+        // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
         <button
           type="button"
           className="-mt-1 self-start justify-self-start rounded-sm text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus disabled:pointer-events-none"

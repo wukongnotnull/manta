@@ -35,6 +35,7 @@ export function NativeChatForkedFromRow({
           )}
         </span>
       ) : openForkSource ? (
+        // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
         <button
           type="button"
           className="inline-flex min-w-0 max-w-[80%] items-center gap-1.5 rounded-full border border-border bg-foreground/5 px-2.5 py-1 text-xs hover:bg-foreground/10 focus-visible:outline-none focus-visible:shadow-control-focus"

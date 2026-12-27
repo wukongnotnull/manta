@@ -166,6 +166,7 @@ export function RuntimeInstallServerDialog({
                     'auto.components.settings.serverList.installHostHelp',
                     'Only hosts without an Orca server.'
                   )}{' '}
+              {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
               <button
                 type="button"
                 className="cursor-pointer text-foreground underline underline-offset-2 focus-visible:outline-none focus-visible:shadow-control-focus"

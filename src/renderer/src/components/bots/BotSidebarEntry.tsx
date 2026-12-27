@@ -271,6 +271,7 @@ export function BotSidebarList({
     <>
       {/* Names the lines as workspaces, so they don't read as the bot's chat threads; clicking folds them. */}
       {allowFold && onFoldBot ? (
+        // oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment.
         <button
           type="button"
           className="flex min-w-0 cursor-pointer items-center gap-1 self-start rounded-sm pt-0.5 pb-px pl-1 text-2xs text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"

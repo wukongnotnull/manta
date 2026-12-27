@@ -423,7 +423,24 @@
       "revealCurrentSession": "Reveal current session",
       "searchSessionsAndProjects": "Search sessions and projects…",
       "unread": "Unread",
-      "moreOptions": "More options"
+      "moreOptions": "More options",
+      "markRead": "Mark as read",
+      "markUnread": "Mark as unread",
+      "sessionIdCopied": "Session ID copied",
+      "openIn": "Open in",
+      "openInSplitView": "Split view",
+      "openInNewWindow": "New window",
+      "revealInFileManager": "Finder",
+      "unpinSession": "Unpin",
+      "pinSession": "Pin",
+      "moveToSection": "Move to section",
+      "newSection": "New section",
+      "forkSession": "Fork",
+      "moreActions": "More",
+      "copySessionId": "Copy session ID",
+      "nestUnder": "Nest under",
+      "keepAwake": "Keep awake for this session",
+      "archiveSession": "Archive"
     },
     "usage": {
       "title": "Agent usage",
@@ -23665,7 +23682,12 @@
         "sendTemporarilyBlocked": "Can't send right now — wait for the current action to finish",
         "uploadNotSent": "Not sent: can't reach {{host}}.",
         "uploadHostUnreachable": "Can't reach {{host}}.",
-        "uploadIncomplete": "{{name}} didn't finish uploading. {{reason}}"
+        "uploadIncomplete": "{{name}} didn't finish uploading. {{reason}}",
+        "attachMenu": "Add files, connectors, and more",
+        "addFilesOrPhotos": "Add files or photos",
+        "addFolder": "Add folder",
+        "slashCommands": "Slash commands",
+        "pluginsMenuItem": "Plugins"
       },
       "tool": {
         "exitCode": "exit {{value0}}",

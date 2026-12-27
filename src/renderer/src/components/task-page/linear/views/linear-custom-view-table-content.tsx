@@ -95,6 +95,7 @@ export function LinearCustomViewTableContent({
         const selected = view.id === selectedViewId
         const workspace = linearProjectWorkspaceLabel(workspaceSelection, view.workspaceName)
         return (
+          // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
           <div
             key={`${view.workspaceId ?? 'workspace'}-${view.id}`}
             role="button"

@@ -100,6 +100,7 @@ export function BotHoverNeedsYou({
   return (
     <div className="mt-2.5 flex flex-col gap-1.5 border-t border-border pt-2">
       {/* The heading is the way in: it opens the bot's Home, where Needs you leads. */}
+      {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
       <button
         type="button"
         className="group/needs -mx-1 flex min-w-0 cursor-pointer items-center gap-1 rounded-sm px-1 py-0.5 text-left text-xs font-medium text-foreground outline-none hover:bg-accent focus-visible:shadow-control-focus"

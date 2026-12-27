@@ -70,6 +70,7 @@ function SourceRow({
 }): React.JSX.Element {
   return (
     // Bleeds 8px past the content edge so the hover fill has room while thumbs stay on the edge.
+    // oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment.
     <button
       type="button"
       disabled={disabled}

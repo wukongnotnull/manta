@@ -186,6 +186,7 @@ export function CommentLocationLabel({
     )
   }
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       className={cn(
@@ -324,6 +325,7 @@ export function QueueForAgentButton({
     'Queue for agent'
   )
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       className={cn(

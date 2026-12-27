@@ -40,6 +40,7 @@ export function BotSidebarOlderToggle({
   }
   return (
     <div className="flex min-w-0 items-center pr-2 pl-1 text-2xs text-muted-foreground">
+      {/* oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment. */}
       <button
         ref={toggleRef}
         type="button"

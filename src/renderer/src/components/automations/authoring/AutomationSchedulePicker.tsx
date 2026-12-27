@@ -1,4 +1,3 @@
-import { cn } from '@/lib/class-names'
 import {
   Select,
   SelectContent,
@@ -18,7 +17,6 @@ import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { getUiWeekdayNames } from '@/i18n/weekday-names'
 
-const FIELD_CONTROL_CLASS = 'bg-control-field'
 const AUTOMATION_WEEKDAY_VALUES = ['0', '1', '2', '3', '4', '5', '6'] as const
 
 export const AUTOMATION_SCHEDULE_PRESET_OPTIONS = [
@@ -132,7 +130,7 @@ export function AutomationSchedulePicker({
             'auto.components.automations.AutomationSchedulePicker.233b8c94b6',
             'Cadence'
           )}
-          className={cn('w-full min-w-0', FIELD_CONTROL_CLASS)}
+          className="w-full min-w-0"
         >
           <SelectValue />
         </SelectTrigger>
@@ -174,10 +172,7 @@ export function AutomationSchedulePicker({
                   onDraftChange((current) => ({ ...current, dayOfWeek, scheduleWarning: null }))
                 }
               >
-                <SelectTrigger
-                  aria-label={dayLabel}
-                  className={cn('w-full min-w-0', FIELD_CONTROL_CLASS)}
-                >
+                <SelectTrigger aria-label={dayLabel} className="w-full min-w-0">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent position="popper">

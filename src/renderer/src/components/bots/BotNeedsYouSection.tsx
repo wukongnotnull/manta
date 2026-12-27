@@ -423,6 +423,7 @@ export function BotNeedsYouSection({
         </div>
       </NeedsYouRowCommit>
       {fold.hidden > 0 ? (
+        // oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment.
         <button
           type="button"
           aria-expanded={false}

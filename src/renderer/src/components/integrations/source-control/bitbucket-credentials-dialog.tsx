@@ -175,6 +175,7 @@ export function BitbucketCredentialsDialog({
   }
 
   const docsLink = (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       className="inline-flex items-center gap-1 rounded-sm text-xs font-normal text-muted-foreground underline-offset-2 outline-none hover:underline focus-visible:shadow-control-focus"

@@ -41,6 +41,7 @@ export function RailPageSortHeader<F extends string>({
           )
         : null
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       onClick={() => onSort(field)}

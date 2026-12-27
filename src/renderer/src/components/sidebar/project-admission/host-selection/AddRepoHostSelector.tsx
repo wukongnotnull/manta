@@ -181,6 +181,7 @@ export function AddRepoHostSelector({
                             'Connect to a machine over SSH.'
                           )}
                         >
+                          {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
                           <button
                             type="button"
                             className={cn(
@@ -209,6 +210,7 @@ export function AddRepoHostSelector({
                             'Orca on another computer, no SSH needed.'
                           )}
                         >
+                          {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
                           <button
                             type="button"
                             className={cn(
@@ -242,6 +244,7 @@ export function AddRepoHostSelector({
                             'Run an Orca server inside a WSL 2 distro.'
                           )}
                         >
+                          {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
                           <button
                             type="button"
                             className={cn(

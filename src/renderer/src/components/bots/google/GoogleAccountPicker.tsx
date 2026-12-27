@@ -69,6 +69,7 @@ export function GoogleAccountPicker({
           <GoogleSignInWaiting state={signIn.state} onCancel={signIn.cancel} />
         </div>
       ) : (
+        // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
         <button
           type="button"
           onClick={() => void signInAs()}

@@ -50,7 +50,8 @@ export function WorktreeTitleInlineRenameEditor({
   // Inline rows need text-only editing to avoid layout shifts; hovercards can afford the field style.
   const editingInputClassName =
     editingPresentation === 'field'
-      ? 'h-6 rounded-sm px-1.5 py-0 selection:bg-[Highlight] selection:text-[HighlightText]'
+      ? // oxlint-disable-next-line shadcn/no-restyle -- hovercard rename keeps a compact single-line field with selection tinting; no Input surface models it.
+        'h-6 rounded-sm px-1.5 py-0 selection:bg-[Highlight] selection:text-[HighlightText]'
       : 'h-[1lh] rounded-none border-0 !border-transparent !bg-transparent p-0 !shadow-none focus-visible:border-transparent focus-visible:ring-0 focus-visible:outline-none dark:!bg-transparent'
   const savingInputClassName = editingPresentation === 'field' ? 'pr-6' : 'pr-4'
   const savingSpinnerClassName = editingPresentation === 'field' ? 'right-1.5' : 'right-0'

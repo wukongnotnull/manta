@@ -185,6 +185,7 @@ function LineWords({
         <ItemChip key={item.uid} item={item} ownerBotId={ownerBotId} />
       ))}
       {hiddenChips > 0 ? (
+        // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
         <button
           type="button"
           className="shrink-0 text-xs text-chat-foreground hover:underline focus-visible:outline-none focus-visible:shadow-control-focus"

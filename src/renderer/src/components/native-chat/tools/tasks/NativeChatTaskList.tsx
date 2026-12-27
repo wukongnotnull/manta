@@ -136,6 +136,7 @@ export function NativeChatTaskList({
   if (presentation === 'composer') {
     return (
       <Collapsible className="rounded-md border border-border bg-muted/30">
+        {/* oxlint-disable-next-line shadcn/no-restyle -- compact tasks summary row (xs copy, inset padding inside the bordered card); no CollapsibleTrigger variant covers this treatment. */}
         <CollapsibleTrigger className="group flex w-full items-center gap-1.5 rounded-md px-3 py-2 text-left text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:shadow-control-focus">
           <ListChecks aria-hidden className="size-4 shrink-0" />
           <span className="flex-1 font-medium">
@@ -194,6 +195,7 @@ export function NativeChatTaskList({
           )}
           <Collapsible open={fullList.open} onOpenChange={fullList.setOpen}>
             <CollapsibleTrigger asChild>
+              {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
               <button
                 type="button"
                 className="group flex items-center gap-1 rounded py-0.5 text-xs text-chat-foreground-faint hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"

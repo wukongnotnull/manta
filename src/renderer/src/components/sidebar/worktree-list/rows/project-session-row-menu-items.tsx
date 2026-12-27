@@ -17,8 +17,10 @@ import {
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
-import { revealInFileManager } from '@/lib/files/os-open/reveal-in-file-manager'
-import { getWorkspaceFileRevealOwner } from '@/lib/files/os-open/reveal-in-file-manager'
+import {
+  getWorkspaceFileRevealOwner,
+  revealInFileManager
+} from '@/lib/files/os-open/reveal-in-file-manager'
 import { moveTabToNewWindow } from '@/lib/workspace/ownership/tab-window-moves'
 import { workspaceRefForRenderer } from '@/lib/workspace/ownership/window-ownership-client'
 import { getResolvedExecutionHostIdForWorktree } from '@/lib/workspace/ownership/resolved-worktree-execution-host'
@@ -192,11 +194,18 @@ const DROPDOWN_KIT: MenuKit = {
   SubContent: DropdownMenuSubContent
 }
 
+// Context-menu and dropdown-menu primitives share the same Radix item contract, so the kit
+// renders them through the dropdown component types interchangeably.
 const CONTEXT_KIT: MenuKit = {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: same Radix item contract as DropdownMenuItem.
   Item: ContextMenuItem as unknown as typeof DropdownMenuItem,
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: same Radix separator contract as DropdownMenuSeparator.
   Separator: ContextMenuSeparator as unknown as typeof DropdownMenuSeparator,
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: same Radix sub contract as DropdownMenuSub.
   Sub: ContextMenuSub as unknown as typeof DropdownMenuSub,
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: same Radix sub-trigger contract as DropdownMenuSubTrigger.
   SubTrigger: ContextMenuSubTrigger as unknown as typeof DropdownMenuSubTrigger,
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: same Radix sub-content contract as DropdownMenuSubContent.
   SubContent: ContextMenuSubContent as unknown as typeof DropdownMenuSubContent
 }
 

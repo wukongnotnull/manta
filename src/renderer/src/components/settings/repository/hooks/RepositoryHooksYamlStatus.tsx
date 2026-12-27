@@ -162,6 +162,7 @@ function YamlScriptsDisclosure({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <CollapsibleTrigger asChild>
+            {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
             <button
               type="button"
               className="flex items-center gap-1.5 rounded-md text-left text-sm font-medium outline-none focus-visible:shadow-control-focus"

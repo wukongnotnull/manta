@@ -131,6 +131,7 @@ export function TopActivityOverflowMenu({
       }}
     >
       <DropdownMenuTrigger asChild>
+        {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
         <button
           ref={triggerRef}
           type="button"
@@ -225,6 +226,7 @@ export function ActivityBarButton({
   const showLabel = isPill && (active || !compact)
 
   const button = (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       {...buttonProps}
       type="button"

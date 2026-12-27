@@ -133,6 +133,7 @@ function JiraIssueRow({
     // Why: the row contains action buttons, so a native button wrapper would
     // create invalid nested buttons; role + keyboard handling preserves access.
     <JiraIssueRowCopyMenu issue={issue}>
+      {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
       <div
         role="button"
         tabIndex={0}

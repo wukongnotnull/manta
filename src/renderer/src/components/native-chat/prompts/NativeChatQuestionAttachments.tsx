@@ -80,6 +80,7 @@ export function NativeChatQuestionAttachmentChips({
               <span className="truncate text-xs text-foreground">{shownName}</span>
             </div>
             {onRemove ? (
+              // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
               <button
                 type="button"
                 onClick={() => onRemove(id)}

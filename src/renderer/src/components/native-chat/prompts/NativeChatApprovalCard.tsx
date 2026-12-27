@@ -236,6 +236,7 @@ export function NativeChatApprovalCard({
                         })}
                       </span>
                       <span aria-hidden>·</span>
+                      {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
                       <button
                         type="button"
                         onClick={worker.onOpen}
@@ -250,6 +251,7 @@ export function NativeChatApprovalCard({
                   ) : null}
                 </div>
                 {onCancel ? (
+                  // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
                   <button
                     type="button"
                     onClick={onCancel}

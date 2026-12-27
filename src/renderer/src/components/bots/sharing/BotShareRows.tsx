@@ -95,6 +95,7 @@ export function BotShareItem({
       </div>
       {trailing ? <span onClick={(event) => event.stopPropagation()}>{trailing}</span> : null}
       {onOpen ? (
+        // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
         <button
           type="button"
           aria-label={title}
@@ -166,6 +167,7 @@ export function BotShareMemoryRow({
         </span>
       ) : null}
       <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{lines}</span>
+      {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
       <button
         type="button"
         aria-label={t('bots.share.previewFile', 'Preview {{name}}', { name })}
@@ -222,6 +224,7 @@ export function BotShareBack({
   onBack: () => void
 }): React.JSX.Element {
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       onClick={onBack}

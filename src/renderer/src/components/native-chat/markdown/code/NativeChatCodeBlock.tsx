@@ -159,6 +159,7 @@ function NativeChatCodeWrapButton({
     ? t('components.native-chat.disableLineWrap', 'Disable line wrap')
     : t('components.native-chat.wrapLines', 'Wrap lines')
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       onClick={onToggle}

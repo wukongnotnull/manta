@@ -235,6 +235,7 @@ export function LocationActionButton({
   onClick: () => void
 }): React.JSX.Element {
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       onClick={onClick}

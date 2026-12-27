@@ -221,6 +221,7 @@ export function TaskPageJiraBoard({
                     ? `${issue.siteName} / ${issue.project.key}`
                     : issue.project.key
                 return (
+                  // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
                   <div
                     key={refKey}
                     role="button"

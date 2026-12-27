@@ -125,6 +125,7 @@ export const ActivityThreadRow = React.memo(function ActivityThreadRow({
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <div className="flex min-w-0 items-start gap-2">
               {/* Keep the activation target separate from markdown links and row actions. */}
+              {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
               <button
                 type="button"
                 aria-label={taskTitle}
@@ -224,6 +225,7 @@ export const ActivityThreadRow = React.memo(function ActivityThreadRow({
                   {thread.unread ? (
                     <Tooltip>
                       <TooltipTrigger asChild>
+                        {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
                         <button
                           type="button"
                           onClick={(event) => {
@@ -254,6 +256,7 @@ export const ActivityThreadRow = React.memo(function ActivityThreadRow({
                   ) : (
                     <Tooltip>
                       <TooltipTrigger asChild>
+                        {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
                         <button
                           type="button"
                           disabled={disableMarkUnread}

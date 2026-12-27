@@ -126,6 +126,7 @@ export function BotPickRow({
     }
   }, [pop])
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       {...button}

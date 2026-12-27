@@ -114,6 +114,7 @@ function PreservedBranchBatchToastCard({
             {t('auto.components.sidebar.preserved.branch.batch.toast.review', 'Review')}
           </Button>
         ) : null}
+        {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
         <button
           type="button"
           data-close-button

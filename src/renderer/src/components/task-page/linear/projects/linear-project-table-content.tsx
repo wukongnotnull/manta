@@ -139,6 +139,7 @@ export function LinearProjectTableContent({
         const workspace = linearProjectWorkspaceLabel(workspaceSelection, project.workspaceName)
         const progress = linearProjectProgressPercent(presentation)
         return (
+          // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
           <div
             key={`${project.workspaceId ?? 'workspace'}-${project.id}`}
             role="button"

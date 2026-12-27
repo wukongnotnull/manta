@@ -17,6 +17,7 @@ export function AutoNameFailedIndicator({
   const t = useTranslate()
   // The mark sits inside the row's hover-card trigger, so hover and keyboard focus open that one card.
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       aria-label={

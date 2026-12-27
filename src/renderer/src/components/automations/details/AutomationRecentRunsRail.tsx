@@ -76,6 +76,7 @@ export function AutomationRecentRunsRail({
               const showStatus = run.status !== 'completed'
               return (
                 <li key={run.id} className="border-b border-border/50 last:border-b-0">
+                  {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
                   <button
                     type="button"
                     data-automation-run-id={run.id}
@@ -106,6 +107,7 @@ export function AutomationRecentRunsRail({
               )
             })}
           </ul>
+          {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
           <button
             type="button"
             data-automation-all-runs=""

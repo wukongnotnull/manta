@@ -52,6 +52,7 @@ export function CheckRunAnnotations({
             <div key={`${annotation.path ?? 'annotation'}-${index}`} className="px-3 py-3">
               <div className="flex min-w-0 flex-wrap items-center gap-2">
                 {openable ? (
+                  // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
                   <button
                     type="button"
                     onClick={() => openAnnotation(openable.path, openable.line)}

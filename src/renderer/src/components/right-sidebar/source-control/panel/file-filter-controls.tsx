@@ -61,6 +61,7 @@ export function SourceControlFilterToggle({
       })
     : t('auto.components.right.sidebar.SourceControl.b3c8f1a902', 'Filter files by name')
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       ref={ref}
       type="button"

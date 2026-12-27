@@ -165,6 +165,7 @@ function CommandRow({
               'Replaces your shortcut for {{value0}}',
               { value0: shadowed.join(', ') }
             )}
+            {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
             <button
               type="button"
               className="mt-0.5 rounded-sm text-xs text-foreground underline underline-offset-2 outline-none hover:text-foreground/80 focus-visible:shadow-control-focus"

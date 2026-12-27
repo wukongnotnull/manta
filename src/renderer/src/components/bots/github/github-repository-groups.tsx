@@ -70,6 +70,7 @@ function GitHubRepositoryGroup({
   }
   return (
     <li>
+      {/* oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment. */}
       <button
         type="button"
         aria-expanded={open}

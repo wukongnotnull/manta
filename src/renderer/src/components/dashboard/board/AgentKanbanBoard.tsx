@@ -241,6 +241,7 @@ export function AgentKanbanBoard({
             <div className="ml-auto flex items-center gap-1">
               {headerActions}
               {onClose ? (
+                // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
                 <button
                   type="button"
                   onClick={onClose}

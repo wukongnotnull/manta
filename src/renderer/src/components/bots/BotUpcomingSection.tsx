@@ -278,6 +278,7 @@ export function BotUpcomingSection({
       >
         {shown.map((row) => item(row, false))}
         {listed > AUTOMATION_CARD_CAP ? (
+          // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
           <button
             type="button"
             className="flex min-h-7 w-full items-center justify-between gap-2 rounded-sm pr-2 pl-8 text-left text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"

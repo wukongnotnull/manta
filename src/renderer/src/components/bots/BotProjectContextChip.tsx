@@ -88,6 +88,7 @@ export function BotProjectContextChip({
     <BotPanelSection title={t('bots.panel.projectSection', 'Project')}>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
+          {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
           <button
             type="button"
             className="flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus data-[state=open]:bg-accent"

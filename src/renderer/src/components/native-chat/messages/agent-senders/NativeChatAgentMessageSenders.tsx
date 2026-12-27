@@ -266,6 +266,7 @@ function RowSenderName({
     )
   }
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       aria-label={t('components.native-chat.agentMessage.open', 'Open {{name}}', {

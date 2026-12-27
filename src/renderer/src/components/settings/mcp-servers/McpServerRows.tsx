@@ -117,6 +117,7 @@ export function McpServerListRow({
           <Button variant="secondary" size="pill" className="shrink-0" onClick={action.onClick}>
             {action.label}
           </Button>
+          {/* oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment. */}
           <button
             type="button"
             onClick={onOpen}
@@ -184,6 +185,7 @@ export function McpAddServerRow({
   onOpen: () => void
 }): React.JSX.Element {
   return (
+    // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
     <button
       type="button"
       data-settings-row=""
