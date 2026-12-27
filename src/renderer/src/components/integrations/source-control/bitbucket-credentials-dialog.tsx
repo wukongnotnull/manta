@@ -177,7 +177,7 @@ export function BitbucketCredentialsDialog({
   const docsLink = (
     <button
       type="button"
-      className="inline-flex items-center gap-1 rounded-sm text-xs font-normal text-muted-foreground underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex items-center gap-1 rounded-sm text-xs font-normal text-muted-foreground underline-offset-2 outline-none hover:underline focus-visible:shadow-control-focus"
       onClick={() => window.api.shell.openUrl(API_TOKEN_DOCS_URL)}
     >
       {t('components.settings.bitbucket.credentials.dialog.createToken', 'Create one')}
