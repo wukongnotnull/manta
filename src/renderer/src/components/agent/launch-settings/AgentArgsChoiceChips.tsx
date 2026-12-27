@@ -60,7 +60,7 @@ function AgentArgsChoiceChip({
                     { flag, agent: label }
                   )
             }
-            className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+            className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus disabled:pointer-events-none disabled:opacity-50"
           >
             <X className="size-3" />
           </button>

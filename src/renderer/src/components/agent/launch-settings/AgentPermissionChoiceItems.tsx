@@ -119,7 +119,7 @@ export function PermissionDefaultBadge({
       aria-description={tooltip}
       className={cn(
         baseClass,
-        'transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none'
+        'transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus disabled:pointer-events-none'
       )}
     >
       {label}

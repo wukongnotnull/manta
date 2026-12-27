@@ -181,7 +181,7 @@ export function AgentDefaultArgsInput({
       )}
       <div className="flex min-w-0 items-center gap-2">
         <div
-          className="scrollbar-sleek relative max-h-42 min-h-7 min-w-0 flex-1 overflow-x-hidden overflow-y-auto rounded-md border border-input px-3 py-0.75 shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 dark:bg-input/30"
+          className="scrollbar-sleek relative max-h-42 min-h-7 min-w-0 flex-1 overflow-x-hidden overflow-y-auto rounded-lg border border-transparent bg-control-field has-[:focus-visible]:shadow-control-focus px-3 py-0.75 transition-shadow"
           onBlur={(event) => {
             if (
               !(containsFocus
