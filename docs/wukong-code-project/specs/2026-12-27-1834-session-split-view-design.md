@@ -16,7 +16,9 @@ Issue：<https://github.com/wukongnotnull/manta/issues/58>
 - 主区域只显示一个 workspace：`TerminalSplitWorkspaceSurfaces` 以 `workspace.id === renderedActiveWorktreeId` 判断可见，结构化聊天由 `NativeChatSurfaceHost` 按单个 `activeWorktreeId` 渲染。
 - 停驻（parking）、挂载淘汰、watcher、冷启动挂载都以单个 active workspace 作为「可见」依据。
 - `focusGroup` 对非 active workspace 只改分组焦点，不会激活该 workspace。
-- 外层顶边的分组不渲染标签条（`isShellTopStrip` 返回空），所以分屏窗格目前没有标题和关闭入口。
+- 外层顶边的分组不渲染标签条（`isShellTopStrip` 返回空），所以终端窗格没有标题，两类窗格都没有关闭入口。
+- 聊天窗格已有自己的标题栏 `NativeChatPaneHeader`（标题、活动面板和侧边面板按钮）。侧边面板布局按会话存储（`chatDockLayoutBySessionId`），由各聊天窗格自己的 `ChatDockSurface` 渲染；终端会话没有侧边面板。
+- 活动面板的开关是全局的（`useNativeChatActivityOpen`），所有聊天窗格会一起开关。
 
 ## 2. 架构与组件边界
 
@@ -54,7 +56,17 @@ workspaceSplit: {
 
 ### 2.4 窗格头部
 
-新增 `SessionSplitPaneHeader`，仅在分屏时显示在每个窗格顶部，结构对应原型 `manta-session-split-header`：会话标题、更多菜单（复用 `SessionRowMenuItems`）、关闭、展开/还原。终端会话和聊天会话共用。停靠面板开关沿用聊天自身的入口，不在头部重复。
+分屏时每个窗格顶部提供更多菜单（复用 `SessionRowMenuItems`）、关闭、展开/还原：
+
+- 聊天窗格：加进现有的 `NativeChatPaneHeader`，不叠加第二条标题栏。
+- 终端窗格：新增 `SessionSplitPaneHeader`，显示会话标题和上述操作。
+
+### 2.5 会话级面板
+
+- 每个聊天窗格各自打开、关闭和调整自己的侧边面板，互不影响；布局跟随会话，移出分屏后仍保留。
+- 侧边面板快捷键作用于聚焦窗格的会话。
+- 活动面板改为按会话开关，与原型一致。
+- 终端会话没有侧边面板，本次不新增；聚焦终端窗格时沿用窗口右侧栏。
 
 ## 3. 行为
 
@@ -105,9 +117,10 @@ workspaceSplit: {
 - AC-3：第 3 节表格逐条成立；关闭窗格后进程仍在运行。
 - AC-4：终端在加列、调宽、展开、还原后尺寸正确，且不重新挂载。
 - AC-5：输入和快捷键只作用于聚焦窗格。
-- AC-6：非聚焦列超过停驻时限后仍实时更新。
-- AC-7：无分屏时现有行为不变，既有相关测试通过。
-- AC-8：亮色、暗色，以及 1440px 和 900px 视口下截图与原型一致。
+- AC-6：两个聊天窗格的侧边面板和活动面板可分别开关，互不影响。
+- AC-7：非聚焦列超过停驻时限后仍实时更新。
+- AC-8：无分屏时现有行为不变，既有相关测试通过。
+- AC-9：亮色、暗色，以及 1440px 和 900px 视口下截图与原型一致。
 
 按仓库规则，只为列状态转移（去重、替换、移除、清理、比例之和为 1）和可见集合参与停驻判断提交测试；界面行为用后台启动加 CDP 截图验证，不提交界面单测。
 
@@ -117,4 +130,4 @@ workspaceSplit: {
 2. 可见性接入：渲染、聊天宿主、停驻、淘汰、watcher、冷启动。
 3. 菜单命令、点击替换、聚焦激活、失效清理。
 4. 窗格头部、调宽、展开、侧栏标记、快捷键、i18n。
-5. CDP 验证 AC-1 至 AC-8。
+5. CDP 验证 AC-1 至 AC-9。
