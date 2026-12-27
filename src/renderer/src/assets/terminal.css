@@ -596,6 +596,39 @@
   pointer-events: none;
 }
 
+/* The window title row is gone, so the chat pane header at the window top doubles as the drag handle. */
+.pane-title-bar[data-pane-window-header] {
+  pointer-events: auto;
+  -webkit-app-region: drag;
+}
+
+/* Split-pane headers at the window top double as the drag handle too. */
+[data-session-split-header] {
+  -webkit-app-region: drag;
+}
+
+/* Interactive controls inside window-chrome headers stay operable instead of moving the window. */
+:is(.pane-title-bar[data-pane-window-header], [data-session-split-header])
+  :is(
+    button,
+    input,
+    textarea,
+    select,
+    a,
+    [contenteditable],
+    [role='button'],
+    [role='checkbox'],
+    [role='radio'],
+    [role='switch'],
+    [role='textbox'],
+    [role='combobox'],
+    [role='menuitem'],
+    [role='tab'],
+    [data-radix-collection-item]
+  ) {
+  -webkit-app-region: no-drag;
+}
+
 .pane-title-bar[data-chromeless] :is(.pane-title-actions, .pane-title-recent-images) {
   pointer-events: auto;
 }
