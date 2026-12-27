@@ -63,6 +63,7 @@ export type NativeChatComposerActionsProps = {
   isDictating: boolean
   isDictationHoldMode: boolean
   onAttach: () => void
+  onInsertSlash?: () => void
   onDictationToggle: () => void
   onDictationHoldStart: () => void
   onDictationHoldEnd: () => void
@@ -106,6 +107,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
   isDictating,
   isDictationHoldMode,
   onAttach,
+  onInsertSlash,
   onDictationToggle,
   onDictationHoldStart,
   onDictationHoldEnd,
@@ -230,7 +232,13 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
     </NativeChatComposerPrimaryButton>
   )
 
-  const attach = <NativeChatAttachButton disabled={attachDisabled} onAttach={onAttach} />
+  const attach = (
+    <NativeChatAttachButton
+      disabled={attachDisabled}
+      onAttach={onAttach}
+      onInsertSlash={onInsertSlash}
+    />
+  )
   const dictation = (
     <NativeChatDictationButton
       disabled={dictationDisabled}

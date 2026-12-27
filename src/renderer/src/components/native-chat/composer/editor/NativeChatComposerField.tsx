@@ -1,6 +1,7 @@
 import { NativeChatPromptEditor } from './NativeChatPromptEditor'
 import { notifyNativeChatComposerState } from '../focus/native-chat-composer-mount'
 import type { NativeChatComposerInput } from './native-chat-composer-input'
+import { insertNativeChatSlashTrigger } from './native-chat-slash-trigger-insert'
 import { useCallback, useId, useLayoutEffect, useMemo, useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { cn } from '@/lib/class-names'
@@ -193,6 +194,7 @@ export function NativeChatComposerField({
   })
   const editorPaste = useLatestHandler(onPaste)
   const attach = useLatestHandler(onAttach)
+  const insertSlash = useLatestHandler(() => insertNativeChatSlashTrigger(textareaRef.current))
   const dictationToggle = useLatestHandler(onDictationToggle)
   const dictationHoldStart = useLatestHandler(onDictationHoldStart)
   const dictationHoldEnd = useLatestHandler(onDictationHoldEnd)
@@ -397,6 +399,7 @@ export function NativeChatComposerField({
                   }}
                   sendDisabled={sendButtonDisabled}
                   onAttach={attach}
+                  onInsertSlash={insertSlash}
                   onDictationToggle={dictationToggle}
                   onDictationHoldStart={dictationHoldStart}
                   onDictationHoldEnd={dictationHoldEnd}
