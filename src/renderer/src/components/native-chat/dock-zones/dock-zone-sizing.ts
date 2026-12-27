@@ -23,6 +23,10 @@ export function dockZoneDefaultBasis(zone: DockZoneId): string {
   return zone === 'side' ? '66%' : isBandZone(zone) ? '45%' : '34%'
 }
 
+export function dockZoneBasis(zone: DockZoneId, size: number | null | undefined): string {
+  return size != null ? `${Math.round(size * 1000) / 10}%` : dockZoneDefaultBasis(zone)
+}
+
 /** A zone's floor: lower than usual when that many zones cannot fit beside the reserved chat. */
 export function dockZoneMinSize(zone: DockZoneId, zoneCount: number): string {
   const [floor, reserved] = isBandZone(zone)

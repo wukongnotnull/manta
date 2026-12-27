@@ -10,7 +10,7 @@ import { DockZoneNewTabMenu, DockZoneWindowButtons } from './DockZoneHeaderContr
 import { DockZoneContent, type DockZoneFileCoordination } from './DockZoneContent'
 import { DockZoneResizer } from './DockZoneResizer'
 import { DockZoneTabButton, dockZoneLabel } from './DockZoneTabButton'
-import { dockZoneDefaultBasis } from './dock-zone-sizing'
+import { dockZoneBasis } from './dock-zone-sizing'
 
 export function useDockZoneCloseActions(
   sessionKey: string,
@@ -112,7 +112,7 @@ export function DockZone({
   const resizeFallback = t('components.native-chat.dockZones.resize', 'Resize {{zone}} and chat', {
     zone: dockZoneLabel(t, zone)
   })
-  const basis = size != null ? `${Math.round(size * 1000) / 10}%` : dockZoneDefaultBasis(zone)
+  const basis = dockZoneBasis(zone, size)
 
   return (
     <aside

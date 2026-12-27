@@ -30,12 +30,13 @@ import {
   type DockZoneId
 } from './chat-dock-layout-state'
 import { DockZone } from './DockZone'
+import { DockZoneResizer } from './DockZoneResizer'
 import { DockZoneNewTabMenu, DockZoneWindowButtons } from './DockZoneHeaderControls'
 import { dockZoneLabel } from './DockZoneTabButton'
 import {
   CHAT_RESERVED_MIN_HEIGHT,
   CHAT_RESERVED_MIN_WIDTH,
-  dockZoneDefaultBasis,
+  dockZoneBasis,
   dockZoneMinSize,
   isBandZone
 } from './dock-zone-sizing'
@@ -143,6 +144,7 @@ export function ChatDockSurface({
   const coordination = useDockZoneFileCoordination(worktreeId)
   const surfaceRef = useRef<HTMLDivElement | null>(null)
   const rowRef = useRef<HTMLDivElement | null>(null)
+  const launcherRef = useRef<HTMLElement | null>(null)
 
   const tabs = allDockTabs(layout)
   const browserOpen = tabs.some((tab) => tab.kind === 'browser')
@@ -215,6 +217,14 @@ export function ChatDockSurface({
   const openZones = DOCK_ZONE_IDS.filter((zone) => layout.zones[zone])
   const minSizeOf = (zone: DockZoneId): string =>
     dockZoneMinSize(zone, openZones.filter((open) => isBandZone(open) === isBandZone(zone)).length)
+  const launcherBasis = dockZoneBasis('side', layout.sizes.side)
+  const launcherResizeLabel = t(
+    'components.native-chat.dockZones.resize',
+    'Resize {{zone}} and chat',
+    {
+      zone: dockZoneLabel(t, 'side')
+    }
+  )
 
   const renderZone = (zone: DockZoneId): React.JSX.Element | null => {
     const zoneState = layout.zones[zone]
@@ -270,14 +280,24 @@ export function ChatDockSurface({
         </div>
         {launcher && layout.visible ? (
           <aside
+            ref={launcherRef}
             aria-label={dockZoneLabel(t, 'side')}
             data-chat-dock-zone="side"
-            className="flex min-h-0 min-w-0 flex-col border-l border-chat-composer-border bg-chat-canvas"
+            className="relative flex min-h-0 min-w-0 flex-col border-l border-chat-composer-border bg-chat-canvas"
             style={{
-              flex: launcherExpanded ? '1 1 100%' : `0 1 ${dockZoneDefaultBasis('side')}`,
+              flex: launcherExpanded ? '1 1 100%' : `0 1 ${launcherBasis}`,
               minWidth: launcherExpanded ? undefined : minSizeOf('side')
             }}
           >
+            {launcherExpanded ? null : (
+              <DockZoneResizer
+                zone="side"
+                zoneRef={launcherRef}
+                containerRef={rowRef}
+                setSize={(ratio) => appStoreActions.setChatDockZoneSize(sessionKey, 'side', ratio)}
+                label={launcherResizeLabel}
+              />
+            )}
             <div
               role="toolbar"
               aria-label={t('components.native-chat.dockZones.controls', 'Dock zone controls')}
