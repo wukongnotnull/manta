@@ -279,7 +279,7 @@ export function JiraIssueCommentComposer({
           placeholder={commentPlaceholder}
           rows={2}
           disabled={commentSubmitting}
-          className="min-h-10 flex-1 resize-none rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="min-h-10 flex-1 resize-none rounded-lg border border-transparent bg-control-field px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:shadow-control-focus"
         />
         <Button
           onClick={handleSubmitComment}

@@ -181,7 +181,7 @@ export function LinearIssueTextEditor({
             aria-label={t('auto.components.LinearIssueTextEditor.04d73b72dc', 'Issue title')}
             // CSS field sizing grows and rewraps titles without JS measurement.
             className={cn(
-              'aria-invalid:border-destructive aria-invalid:ring-destructive/20 peer scrollbar-sleek block w-full resize-none overflow-hidden rounded-md border border-transparent bg-transparent px-1 py-0 text-foreground outline-none transition hover:border-border/50 hover:bg-accent/40 focus-visible:border-border focus-visible:bg-background focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-80',
+              'aria-invalid:border-destructive aria-invalid:ring-destructive/20 peer scrollbar-sleek block w-full resize-none overflow-hidden rounded-md border border-transparent bg-transparent px-1 py-0 text-foreground outline-none transition hover:border-border/50 hover:bg-accent/40 focus-visible:border-border focus-visible:bg-background focus-visible:shadow-control-focus disabled:opacity-80',
               '[field-sizing:content]',
               titleClass
             )}

@@ -193,7 +193,7 @@ export function TaskPageJiraBoard({
                 event.preventDefault()
                 moveColumnBy(section.key, event.key === 'ArrowLeft' ? -1 : 1)
               }}
-              className="flex h-9 flex-none cursor-grab items-center justify-between border-b border-border/50 px-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring active:cursor-grabbing"
+              className="flex h-9 flex-none cursor-grab items-center justify-between border-b border-border/50 px-3 focus-visible:outline-none focus-visible:shadow-control-focus active:cursor-grabbing"
             >
               <Badge variant="secondary">
                 <span className="truncate">{section.label || '—'}</span>
@@ -241,7 +241,7 @@ export function TaskPageJiraBoard({
                       }
                     }}
                     className={cn(
-                      'group/card cursor-pointer rounded-md border border-border/50 bg-background px-3 py-2 text-left transition hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+                      'group/card cursor-pointer rounded-md border border-border/50 bg-background px-3 py-2 text-left transition hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus',
                       !updating && 'cursor-grab active:cursor-grabbing',
                       selected && 'bg-accent',
                       dragging && 'opacity-50',

@@ -225,7 +225,7 @@ export function LinearIssueSubIssues({
         <PopoverTrigger asChild>
           <button
             type="button"
-            className="flex h-9 items-center gap-2 rounded-md px-1 text-sm font-medium text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="flex h-9 items-center gap-2 rounded-md px-1 text-sm font-medium text-muted-foreground transition hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
           >
             <Plus className="size-4" />
             <span>{t('auto.components.LinearIssueWorkspace.8c55d6696a', 'Add sub-issues')}</span>
@@ -245,7 +245,7 @@ export function LinearIssueSubIssues({
                 }
               }}
               placeholder={t('auto.components.LinearIssueWorkspace.c182e02de5', 'Sub-issue title')}
-              className="aria-invalid:border-destructive aria-invalid:ring-destructive/20 h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="aria-invalid:border-destructive aria-invalid:ring-destructive/20 h-9 w-full rounded-lg border border-transparent bg-control-field px-3 text-sm outline-none focus-visible:shadow-control-focus"
             />
             {titleField.hint}
             <div className="flex justify-end">

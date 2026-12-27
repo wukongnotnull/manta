@@ -175,7 +175,7 @@ export function GitHubTypeSituation({
       {/* search: inline-token box, GitHub style */}
       <div className="mb-3 flex flex-wrap items-center gap-2.5">
         <div
-          className="flex min-w-[min(240px,100%)] flex-1 cursor-text flex-wrap items-center gap-1 rounded-lg border border-border/60 bg-muted/40 px-2 py-[3px] focus-within:border-transparent focus-within:ring-2 focus-within:ring-ring/50"
+          className="flex min-w-[min(240px,100%)] flex-1 cursor-text flex-wrap items-center gap-1 rounded-lg bg-control-field px-2 py-[3px] has-[:focus-visible]:shadow-control-focus"
           onClick={(e) => {
             if (e.target === e.currentTarget) {
               inputRef.current?.focus()

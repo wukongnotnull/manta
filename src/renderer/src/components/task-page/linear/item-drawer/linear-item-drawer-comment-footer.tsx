@@ -187,7 +187,7 @@ export function LinearIssueCommentFooter({
         onKeyDown={handleKeyDown}
         placeholder={t('auto.components.LinearItemDrawer.2fcff829a8', 'Add a comment…')}
         rows={1}
-        className="scrollbar-sleek min-h-[32px] max-h-[96px] flex-1 resize-none overflow-y-auto rounded-md border border-input bg-transparent px-3 py-2 text-[13px] placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="scrollbar-sleek min-h-[32px] max-h-[96px] flex-1 resize-none overflow-y-auto rounded-lg border border-transparent bg-control-field px-3 py-2 text-[13px] placeholder:text-muted-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
       />
       <Button
         size="icon"

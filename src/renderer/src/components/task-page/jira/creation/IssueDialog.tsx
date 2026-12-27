@@ -248,7 +248,7 @@ export function TaskPageJiraIssueDialog({
               placeholder={t('auto.components.TaskPage.34d97ca682', "What's going on?")}
               rows={6}
               disabled={newJiraIssueSubmitting}
-              className="w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 resize-none max-h-60 overflow-y-auto scrollbar-sleek"
+              className="w-full min-w-0 rounded-lg border border-transparent bg-control-field px-3 py-2 text-sm transition-shadow outline-none placeholder:text-muted-foreground focus-visible:shadow-control-focus resize-none max-h-60 overflow-y-auto scrollbar-sleek"
             />
           </div>
           <TaskPageJiraIssueAssigneeField model={model} />

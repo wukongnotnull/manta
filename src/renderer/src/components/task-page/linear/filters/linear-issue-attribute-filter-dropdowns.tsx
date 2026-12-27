@@ -77,7 +77,7 @@ function ActivePill({
             {/* Why: a bare title attribute reaches neither keyboard nor screen reader. */}
             <button
               type="button"
-              className="rounded-sm text-muted-foreground underline decoration-dotted underline-offset-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="rounded-sm text-muted-foreground underline decoration-dotted underline-offset-2 outline-none focus-visible:shadow-control-focus"
             >
               {t(
                 'auto.components.linear-issue-attribute-filter-dropdowns.partialCoverage',

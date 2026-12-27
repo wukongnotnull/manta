@@ -93,7 +93,7 @@ export function TaskPageSourceBar({
                   aria-label={sourceAvailabilityNotice?.label ?? source.label}
                   aria-pressed={active}
                   className={cn(
-                    'flex size-6 items-center justify-center rounded-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    'flex size-6 items-center justify-center rounded-sm transition focus-visible:outline-none focus-visible:shadow-control-focus',
                     active
                       ? 'bg-muted text-foreground'
                       : 'text-muted-foreground hover:bg-accent hover:text-foreground',

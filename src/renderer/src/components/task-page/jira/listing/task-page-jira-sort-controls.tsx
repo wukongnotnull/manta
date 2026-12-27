@@ -62,7 +62,7 @@ export function TaskPageJiraSortControls({
             aria-label={orderBy === column.id ? `${column.label}, ${directionLabel}` : column.label}
             aria-pressed={orderBy === column.id}
             className={cn(
-              'flex items-center gap-1 rounded-sm text-left text-[11px] font-semibold tracking-[0.08em] uppercase select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none',
+              'flex items-center gap-1 rounded-sm text-left text-[11px] font-semibold tracking-[0.08em] uppercase select-none hover:text-foreground focus-visible:shadow-control-focus focus-visible:outline-none',
               (column.id === 'storyPoints' ||
                 column.id === 'originalEstimate' ||
                 column.id === 'remainingEstimate') &&

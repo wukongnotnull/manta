@@ -78,7 +78,7 @@ export function TaskRowShell({
           }
         }}
         className={cn(
-          'flex w-full cursor-pointer items-center gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
+          'flex w-full cursor-pointer items-center gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:shadow-control-focus',
           dense ? 'px-3 py-1.5' : 'px-4 py-3'
         )}
       >
