@@ -87,7 +87,7 @@ export function GoogleSetupChoiceRow({
       disabled={locked}
       data-chosen={chosen}
       onClick={onChoose}
-      className="flex w-full items-center gap-3 rounded-md border border-border p-3 text-left outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent data-[chosen=true]:border-input data-[chosen=true]:disabled:opacity-100"
+      className="flex w-full items-center gap-3 rounded-md border border-border p-3 text-left outline-none hover:bg-accent focus-visible:shadow-control-focus disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent data-[chosen=true]:border-input data-[chosen=true]:disabled:opacity-100"
     >
       {leading}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">

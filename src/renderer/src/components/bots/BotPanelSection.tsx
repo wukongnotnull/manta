@@ -37,7 +37,7 @@ export function BotPanelSectionHeader({
           aria-labelledby={summary ? `${titleId} ${summaryId}` : titleId}
           aria-expanded={fold.open}
           aria-controls={bodyId}
-          className="peer absolute inset-0 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="peer absolute inset-0 rounded-sm focus-visible:outline-none focus-visible:shadow-control-focus"
           onClick={(event) => {
             fold.onOpenChange(!fold.open)
             // A clicked header must not keep focus (and its revealed actions) once the pointer leaves.

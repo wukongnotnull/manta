@@ -132,7 +132,7 @@ export function BotPickRow({
       data-worktree-card-surface={indicator === 'badge' ? '' : undefined}
       data-worktree-card-selected={indicator === 'badge' && on ? '' : undefined}
       className={cn(
-        'flex w-full items-center border border-transparent px-2 text-left outline-none transition-[background-color,border-color,box-shadow] duration-150 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50',
+        'flex w-full items-center border border-transparent px-2 text-left outline-none transition-[background-color,border-color,box-shadow] duration-150 focus-visible:shadow-control-focus disabled:opacity-50',
         indicator === 'checkbox'
           ? 'h-11 shrink-0 gap-2 rounded-md hover:bg-accent focus-visible:ring-inset aria-checked:bg-accent'
           : 'worktree-sidebar-card-hover gap-2.5 rounded-lg py-1.5'

@@ -87,7 +87,7 @@ export function BotPictureButton({
             <button
               type="button"
               className={cn(
-                'group/edit relative shrink-0 cursor-pointer rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default',
+                'group/edit relative shrink-0 cursor-pointer rounded-lg outline-none focus-visible:shadow-control-focus disabled:cursor-default',
                 className
               )}
               aria-label={t('settings.bots.editPicture', 'Edit bot picture')}

@@ -211,7 +211,7 @@ export function BotPanelRow({
           data-bot-row-open={onOpen ? '' : undefined}
           className={cn(
             'min-w-0 flex-1 truncate rounded-sm text-left text-[13px] leading-5 focus-visible:outline-none',
-            !hasContextMenu && 'focus-visible:ring-1 focus-visible:ring-ring',
+            !hasContextMenu && 'focus-visible:shadow-control-focus',
             onOpen ? 'cursor-pointer' : 'cursor-default',
             dimmed ? 'text-muted-foreground' : 'text-foreground'
           )}

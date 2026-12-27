@@ -245,7 +245,7 @@ export function BotPeopleChips({
               name: memberName(member)
             })}
             onClick={() => onRemove(member)}
-            className="flex size-5 shrink-0 items-center justify-center rounded-full text-muted-foreground opacity-55 transition-opacity outline-none group-hover/chip:opacity-100 hover:bg-accent hover:text-foreground hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="flex size-5 shrink-0 items-center justify-center rounded-full text-muted-foreground opacity-55 transition-opacity outline-none group-hover/chip:opacity-100 hover:bg-accent hover:text-foreground hover:opacity-100 focus-visible:opacity-100 focus-visible:shadow-control-focus"
           >
             <X className="size-3" />
           </button>

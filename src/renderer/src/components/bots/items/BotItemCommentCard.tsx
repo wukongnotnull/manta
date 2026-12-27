@@ -145,7 +145,7 @@ export function BotItemCommentCard({
   const name = showSender ? botItemActorName(event, item, t, bot, viewerAccountId) : undefined
   const fullTime = useNativeChatMessageTimeLabel(event.at)
   const jump =
-    'rounded-sm outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring/50'
+    'rounded-sm outline-none hover:text-foreground hover:underline focus-visible:shadow-control-focus'
   return (
     <BotItemActivityCard
       ref={article}
@@ -198,7 +198,7 @@ export function BotItemCommentCard({
           type="button"
           aria-expanded={false}
           title={total === 1 ? `${shape.decisions[0]!.question}: ${lineWords[0]}` : undefined}
-          className="group/fold -mx-1 flex w-[calc(100%+var(--spacing)*2)] min-w-0 items-center gap-1 rounded-sm px-1 text-left text-[13px] leading-[19px] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+          className="group/fold -mx-1 flex w-[calc(100%+var(--spacing)*2)] min-w-0 items-center gap-1 rounded-sm px-1 text-left text-[13px] leading-[19px] text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"
           ref={summary}
           onClick={() => {
             setUnfolded(true)

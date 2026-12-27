@@ -54,7 +54,7 @@ function BotPictureColors({
           style={{ backgroundColor: swatch }}
           onClick={() => onChange(swatch === DEFAULT_BOT_AVATAR_COLOR ? null : swatch)}
           className={cn(
-            'size-4 cursor-pointer rounded-full border border-black/10 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:border-white/15',
+            'size-4 cursor-pointer rounded-full border border-black/10 outline-none focus-visible:shadow-control-focus dark:border-white/15',
             swatch === current && 'ring-2 ring-foreground ring-offset-2 ring-offset-popover'
           )}
         />
@@ -77,7 +77,7 @@ function BotPictureColors({
               <button
                 type="button"
                 aria-label={t('bots.new.pictureColorCustom', 'Custom color')}
-                className="flex size-4 cursor-pointer items-center justify-center rounded-full border border-border bg-muted text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="flex size-4 cursor-pointer items-center justify-center rounded-full border border-border bg-muted text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"
               >
                 <Plus className="size-3" />
               </button>
@@ -120,7 +120,7 @@ function OutfitTile({
           aria-pressed={selected}
           onClick={onPick}
           className={cn(
-            'cursor-pointer rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+            'cursor-pointer rounded-md outline-none focus-visible:shadow-control-focus',
             selected && 'ring-2 ring-foreground ring-offset-2 ring-offset-popover'
           )}
         >
@@ -273,7 +273,7 @@ export function BotOutfitBadge({
             }
           }}
           className={cn(
-            'flex size-6 cursor-pointer items-center justify-center rounded-full border border-border bg-popover text-muted-foreground shadow-[0_0_0_2px_var(--floating-surface)] outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50',
+            'flex size-6 cursor-pointer items-center justify-center rounded-full border border-border bg-popover text-muted-foreground shadow-[0_0_0_2px_var(--floating-surface)] outline-none hover:text-foreground focus-visible:shadow-control-focus',
             open && 'border-foreground bg-foreground text-popover hover:text-popover'
           )}
         >

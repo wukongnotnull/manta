@@ -45,7 +45,7 @@ export function BotSidebarOlderToggle({
         type="button"
         data-bot-sidebar-older-toggle=""
         aria-expanded={open}
-        className="cursor-pointer rounded-sm whitespace-nowrap outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="cursor-pointer rounded-sm whitespace-nowrap outline-none hover:text-foreground focus-visible:shadow-control-focus"
         onClick={toggle}
       >
         {open

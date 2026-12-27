@@ -100,7 +100,7 @@ function ReviewRow({
       aria-controls={controlsId}
       title={expanded ? undefined : text}
       className={cn(
-        'group flex w-full cursor-pointer items-baseline gap-2 rounded-md px-2 py-1 text-left text-[13px] leading-normal outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        'group flex w-full cursor-pointer items-baseline gap-2 rounded-md px-2 py-1 text-left text-[13px] leading-normal outline-none hover:bg-accent hover:text-accent-foreground focus-visible:shadow-control-focus',
         muted ? 'text-muted-foreground' : 'text-foreground'
       )}
       onClick={onToggle}
@@ -258,7 +258,7 @@ function BotTidyUpReviewBody({
       {collapsed ? (
         <button
           type="button"
-          className="-mx-2 -my-1 w-fit cursor-pointer rounded-md px-2 py-1 text-[13px] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="-mx-2 -my-1 w-fit cursor-pointer rounded-md px-2 py-1 text-[13px] text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"
           onClick={() => {
             pendingFocusRef.current = 'revealed'
             setShowAll(true)

@@ -199,7 +199,7 @@ export function BotGroupPanelHeader({
               <button
                 type="button"
                 aria-label={membersLabel}
-                className="relative size-9 shrink-0 rounded-[9px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[state=open]:ring-1 data-[state=open]:ring-ring"
+                className="relative size-9 shrink-0 rounded-[9px] focus-visible:outline-none focus-visible:shadow-control-focus data-[state=open]:ring-1 data-[state=open]:ring-ring"
               >
                 {members.length > 0 ? (
                   <BotGroupFaces

@@ -60,7 +60,7 @@ export function ImportBotSourceTitle({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="-mx-1.5 inline-flex max-w-full items-center gap-1 rounded-md px-1.5 text-left outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-expanded:bg-accent"
+          className="-mx-1.5 inline-flex max-w-full items-center gap-1 rounded-md px-1.5 text-left outline-none hover:bg-accent focus-visible:shadow-control-focus aria-expanded:bg-accent"
         >
           <span className="truncate">{title}</span>
           <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden />

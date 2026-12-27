@@ -220,7 +220,7 @@ function PickerName({ children }: { children?: React.ReactNode }): React.JSX.Ele
     <PopoverTrigger asChild>
       <button
         type="button"
-        className="inline-flex items-baseline gap-1 rounded-sm text-foreground underline decoration-dotted underline-offset-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="inline-flex items-baseline gap-1 rounded-sm text-foreground underline decoration-dotted underline-offset-2 outline-none focus-visible:shadow-control-focus"
       >
         {children}
         <ChevronDown className="size-3 self-center text-muted-foreground" />
@@ -250,7 +250,7 @@ function SlackPostPreview({
       className={cn(
         SLACK_POST,
         'relative flex w-full items-start gap-2 rounded-lg border p-2 text-left outline-none',
-        'focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        'focus-visible:shadow-control-focus',
         checked ? 'border-foreground/70' : 'border-border hover:border-foreground/30'
       )}
     >

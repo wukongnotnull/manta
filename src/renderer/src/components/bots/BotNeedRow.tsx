@@ -141,7 +141,7 @@ export function NeedRow({
             type="button"
             aria-label={action.named ? action.label : actionFor(t, action.label, title)}
             aria-describedby={descriptionId}
-            className="min-w-0 flex-1 cursor-pointer rounded-sm text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="min-w-0 flex-1 cursor-pointer rounded-sm text-left focus-visible:outline-none focus-visible:shadow-control-focus"
             onClick={action.onOpen}
           >
             {body}

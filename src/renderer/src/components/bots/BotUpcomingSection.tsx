@@ -280,7 +280,7 @@ export function BotUpcomingSection({
         {listed > AUTOMATION_CARD_CAP ? (
           <button
             type="button"
-            className="flex min-h-7 w-full items-center justify-between gap-2 rounded-sm pr-2 pl-8 text-left text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="flex min-h-7 w-full items-center justify-between gap-2 rounded-sm pr-2 pl-8 text-left text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
             onClick={() =>
               openBotAutomations({
                 workspaceId: folderWorkspaceKey(bot.folderWorkspaceId),

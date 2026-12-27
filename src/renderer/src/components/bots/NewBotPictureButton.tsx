@@ -93,7 +93,7 @@ export function NewBotPictureButton({
               disabled={disabled}
               aria-label={t('bots.new.changePicture', 'Change picture')}
               aria-describedby={showReading ? readingId : undefined}
-              className="group/picture relative size-16 shrink-0 cursor-pointer rounded-[18px] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default"
+              className="group/picture relative size-16 shrink-0 cursor-pointer rounded-[18px] outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default"
             >
               <BotAvatarTile
                 src={picture.src}

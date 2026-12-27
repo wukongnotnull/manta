@@ -212,7 +212,7 @@ function BotItemRowView({
           tabIndex={tabbable ? undefined : -1}
           title={hasHoverCard ? undefined : item.title}
           aria-describedby={hasHoverCard ? questionId : undefined}
-          className="min-w-0 flex-1 cursor-pointer rounded-sm text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="min-w-0 flex-1 cursor-pointer rounded-sm text-left focus-visible:outline-none focus-visible:shadow-control-focus"
           onClick={() => onAction(item, { kind: 'open' })}
         >
           <span className="flex min-w-0 items-start">

@@ -76,7 +76,7 @@ export function TeamShareAddField({
     >
       {/* A drawn field: the chips sit inside it, so the input is the embedded text run. */}
       <div
-        className="scrollbar-sleek flex max-h-24 min-h-9 flex-wrap items-center gap-1 overflow-y-auto rounded-md border border-input px-3 py-1 shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 dark:bg-input/30"
+        className="scrollbar-sleek flex max-h-24 min-h-9 flex-wrap items-center gap-1 overflow-y-auto rounded-lg border border-transparent bg-control-field px-3 py-1 transition-shadow has-[:focus-visible]:shadow-control-focus"
         onMouseDown={(event) => {
           if (event.target === event.currentTarget) {
             event.preventDefault()

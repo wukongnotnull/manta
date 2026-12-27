@@ -251,7 +251,7 @@ export function BotWhoCanAskList({
                 <button
                   type="button"
                   aria-label={service.outsiders}
-                  className="flex size-5 items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="flex size-5 items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"
                 >
                   <Info className="size-3.5" aria-hidden />
                 </button>

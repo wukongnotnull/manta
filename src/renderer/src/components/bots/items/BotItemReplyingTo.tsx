@@ -97,7 +97,7 @@ export function BotItemReplyingTo({ mark }: { mark: BotItemReplyMark }): React.J
                 question
               }
             )}
-            className="flex h-full min-w-0 cursor-pointer items-center gap-2 rounded-md pl-[13px] pr-1 outline-none hover:bg-foreground/[0.06] focus-visible:ring-2 focus-visible:ring-ring/50"
+            className="flex h-full min-w-0 cursor-pointer items-center gap-2 rounded-md pl-[13px] pr-1 outline-none hover:bg-foreground/[0.06] focus-visible:shadow-control-focus"
             // A click leaves the caret where it was in the box.
             onMouseDown={(event) => event.preventDefault()}
             onClick={mark.reveal}

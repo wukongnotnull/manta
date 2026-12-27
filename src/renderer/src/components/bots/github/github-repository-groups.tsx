@@ -72,7 +72,7 @@ function GitHubRepositoryGroup({
         onClick={() => setOpen((was) => !was)}
         className={cn(
           ROW,
-          'w-full outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50'
+          'w-full outline-none hover:bg-accent focus-visible:shadow-control-focus'
         )}
       >
         {name}

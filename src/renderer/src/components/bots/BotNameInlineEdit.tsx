@@ -65,7 +65,7 @@ export function BotNameInlineEdit({
         }}
         aria-label={t('bots.settingsView.rename', 'Rename {{name}}', { name: bot.name })}
         className={cn(
-          'group/edit flex max-w-full min-w-0 cursor-text items-center gap-1.5 rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default',
+          'group/edit flex max-w-full min-w-0 cursor-text items-center gap-1.5 rounded-sm text-left outline-none focus-visible:shadow-control-focus disabled:cursor-default',
           className
         )}
       >

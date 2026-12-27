@@ -33,7 +33,7 @@ import {
 import { formatBotItemSnoozeTime } from './bot-item-snooze-time'
 
 const rowClass =
-  'flex h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-left text-sm outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50'
+  'flex h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-left text-sm outline-none hover:bg-accent hover:text-accent-foreground focus-visible:shadow-control-focus'
 
 export type SnoozePicker = { picking: boolean; day: Date; minutes: number }
 

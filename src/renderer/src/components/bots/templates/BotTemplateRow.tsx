@@ -31,7 +31,7 @@ export function BotTemplateRow({
       onClick={onSelect}
       onDoubleClick={onUse}
       className={cn(
-        'group -mx-2 flex cursor-default items-center gap-3 rounded-md px-2 py-2.5 outline-none hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring',
+        'group -mx-2 flex cursor-default items-center gap-3 rounded-md px-2 py-2.5 outline-none hover:bg-accent/50 focus-visible:shadow-control-focus',
         current && 'bg-accent hover:bg-accent'
       )}
     >

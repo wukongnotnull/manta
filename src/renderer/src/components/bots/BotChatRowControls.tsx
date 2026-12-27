@@ -32,7 +32,7 @@ export function useBotChatPress(
 
 /** A fold chevron's square, shared by chat rows and bot rows so their toggles match. */
 export const FOLD_TOGGLE_CLASS =
-  'flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50'
+  'flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus'
 
 /** Hides what a row's ⋯ replaces, on exactly the hover, focus and open that show the ⋯. The ⋯ and
  *  the hidden text sit in one `group/chat-end`. */
@@ -125,7 +125,7 @@ export function BotChatPaging({
           {index > 0 ? <span aria-hidden>·</span> : null}
           <button
             type="button"
-            className="cursor-pointer rounded-sm whitespace-nowrap outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="cursor-pointer rounded-sm whitespace-nowrap outline-none hover:text-foreground focus-visible:shadow-control-focus"
             onClick={link.onClick}
           >
             {link.label}

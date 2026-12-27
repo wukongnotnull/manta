@@ -33,7 +33,7 @@ export function BotShareRow({
       }}
       className={cn(
         'flex min-h-11 items-center gap-2 rounded-md px-2.5 text-sm outline-none',
-        onOpen && 'cursor-pointer hover:bg-accent/60 focus-visible:ring-1 focus-visible:ring-ring'
+        onOpen && 'cursor-pointer hover:bg-accent/60 focus-visible:shadow-control-focus'
       )}
     >
       <span className="min-w-0 flex-1 font-medium">{title}</span>
@@ -93,7 +93,7 @@ export function BotShareItem({
         <button
           type="button"
           aria-label={title}
-          className="rounded-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="rounded-sm outline-none focus-visible:shadow-control-focus"
         >
           <ChevronRight className="size-3.5 text-muted-foreground" />
         </button>
@@ -168,7 +168,7 @@ export function BotShareMemoryRow({
           event.stopPropagation()
           onPreview()
         }}
-        className="-mr-1 flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground opacity-0 outline-none group-hover/row:opacity-100 group-has-[:focus-visible]/row:opacity-100 hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-ring"
+        className="-mr-1 flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground opacity-0 outline-none group-hover/row:opacity-100 group-has-[:focus-visible]/row:opacity-100 hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:shadow-control-focus"
       >
         <Eye className="size-3.5" />
       </button>
@@ -220,7 +220,7 @@ export function BotShareBack({
     <button
       type="button"
       onClick={onBack}
-      className="flex items-center gap-1 rounded-sm text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+      className="flex items-center gap-1 rounded-sm text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"
     >
       <ChevronLeft className="size-3.5" />
       {label}

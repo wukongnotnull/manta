@@ -110,7 +110,7 @@ export function BotAvatarStatusBadge({
               role="img"
               tabIndex={0}
               aria-label={label}
-              className="flex size-4 shrink-0 items-center justify-center rounded-full bg-status-warning text-black outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex size-4 shrink-0 items-center justify-center rounded-full bg-status-warning text-black outline-none focus-visible:shadow-control-focus"
             >
               <GaugeMaxIcon className="size-[11px]" strokeWidth={2.5} />
             </span>

@@ -43,7 +43,7 @@ function PartsChip({
         <button
           type="button"
           className={cn(
-            'inline-flex h-[26px] shrink-0 items-center gap-1.5 rounded-[13px] border px-2.5 text-xs font-medium whitespace-nowrap transition-colors outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-3.5 [&_svg]:shrink-0',
+            'inline-flex h-[26px] shrink-0 items-center gap-1.5 rounded-[13px] border px-2.5 text-xs font-medium whitespace-nowrap transition-colors outline-none hover:bg-accent focus-visible:shadow-control-focus [&_svg]:size-3.5 [&_svg]:shrink-0',
             tone === 'needs'
               ? 'border-status-warning/45 text-status-warning-text'
               : 'border-border text-foreground',

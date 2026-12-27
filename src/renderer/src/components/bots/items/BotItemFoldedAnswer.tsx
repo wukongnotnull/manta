@@ -97,7 +97,7 @@ export function BotItemFoldedLine({
               }
             )}
             // Takes no room until hover or focus, so a short answer keeps one line; always shown on touch.
-            className="sr-only -mr-1 shrink-0 rounded-sm px-1 text-xs leading-[19px] text-muted-foreground outline-none group-focus-within/answer:not-sr-only group-hover/answer:not-sr-only hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 [@media(hover:none)]:not-sr-only"
+            className="sr-only -mr-1 shrink-0 rounded-sm px-1 text-xs leading-[19px] text-muted-foreground outline-none group-focus-within/answer:not-sr-only group-hover/answer:not-sr-only hover:text-foreground focus-visible:shadow-control-focus [@media(hover:none)]:not-sr-only"
             onClick={onOpen}
           >
             {t('bots.items.ask.change', 'Change')}

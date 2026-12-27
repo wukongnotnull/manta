@@ -90,7 +90,7 @@ export function BotProjectContextChip({
         <PopoverTrigger asChild>
           <button
             type="button"
-            className="flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[state=open]:bg-accent"
+            className="flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus data-[state=open]:bg-accent"
           >
             <span className="flex h-5 w-4 shrink-0 items-center justify-center">
               <BotProjectMark project={project} />

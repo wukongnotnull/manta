@@ -146,7 +146,7 @@ export function BotRunsOnPicker({
           aria-label={agentLabel}
           aria-invalid={agentInvalid || undefined}
           aria-describedby={agentInvalid ? agentErrorId : undefined}
-          className="group/agent rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:aria-invalid:ring-destructive/20 dark:focus-visible:aria-invalid:ring-destructive/40"
+          className="group/agent rounded-md outline-none focus-visible:shadow-control-focus focus-visible:aria-invalid:ring-destructive/20 dark:focus-visible:aria-invalid:ring-destructive/40"
         >
           {settingUp || noAgents || (hostWaking && wslDistro) ? (
             <div

@@ -55,7 +55,7 @@ export function BotItemAnswerLine({
       type="button"
       className={cn(
         line,
-        'rounded-sm outline-none hover:[&>span]:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50'
+        'rounded-sm outline-none hover:[&>span]:text-foreground focus-visible:shadow-control-focus'
       )}
       onClick={onClick}
     >
@@ -317,7 +317,7 @@ export function BotItemQuestionStep({
               <button
                 type="button"
                 aria-label={t('bots.items.ask.skipQuestion', 'Skip this question')}
-                className="-mr-1 shrink-0 rounded-sm px-1 text-xs font-normal leading-5 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="-mr-1 shrink-0 rounded-sm px-1 text-xs font-normal leading-5 text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"
                 onClick={() => skip(shown, true)}
               >
                 {t('bots.items.ask.skip', 'Skip')}

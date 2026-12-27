@@ -427,7 +427,7 @@ export function BotNeedsYouSection({
           type="button"
           aria-expanded={false}
           onClick={() => setExpanded(true)}
-          className="self-start py-0.5 pl-8 pr-2 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="self-start py-0.5 pl-8 pr-2 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
         >
           {t('bots.items.group.showMore', 'Show {{count}} more', { count: fold.hidden })}
         </button>

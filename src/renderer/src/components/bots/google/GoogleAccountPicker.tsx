@@ -72,7 +72,7 @@ export function GoogleAccountPicker({
         <button
           type="button"
           onClick={() => void signInAs()}
-          className="flex w-full items-center gap-3 rounded-lg p-2 text-left text-sm text-muted-foreground transition-colors outline-none hover:bg-accent/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="flex w-full items-center gap-3 rounded-lg p-2 text-left text-sm text-muted-foreground transition-colors outline-none hover:bg-accent/40 hover:text-foreground focus-visible:shadow-control-focus"
         >
           <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-dashed border-muted-foreground/50">
             <Plus className="size-3.5" />

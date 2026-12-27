@@ -72,7 +72,7 @@ export function ActivityRow({
   return (
     <button
       type="button"
-      className="flex w-full min-w-0 items-start gap-2 rounded-sm px-2 py-1.5 text-left enabled:cursor-pointer hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:hover:bg-transparent"
+      className="flex w-full min-w-0 items-start gap-2 rounded-sm px-2 py-1.5 text-left enabled:cursor-pointer hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus disabled:hover:bg-transparent"
       disabled={!onOpen}
       onClick={onOpen}
     >

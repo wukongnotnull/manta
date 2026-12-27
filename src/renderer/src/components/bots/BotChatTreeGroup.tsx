@@ -263,7 +263,7 @@ export function BotChatTreeGroup({
             aria-label={[label, chat.unread ? t('bots.chats.unread', 'Unread') : null]
               .filter(Boolean)
               .join(' · ')}
-            className="absolute inset-0 rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="absolute inset-0 rounded-md focus-visible:outline-none focus-visible:shadow-control-focus"
             onClick={pressRow}
             // A held key repeats its click; it must not open the chat again and again.
             onKeyDown={(event) => {

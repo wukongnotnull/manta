@@ -13,7 +13,7 @@ function LineAction({ className, ...props }: React.ComponentProps<'button'>): Re
       type="button"
       {...props}
       className={cn(
-        'rounded-sm underline decoration-current/40 underline-offset-2 outline-none hover:decoration-current focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        'rounded-sm underline decoration-current/40 underline-offset-2 outline-none hover:decoration-current focus-visible:shadow-control-focus',
         className
       )}
     />

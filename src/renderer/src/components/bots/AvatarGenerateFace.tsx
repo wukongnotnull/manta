@@ -96,7 +96,7 @@ function PromptTile({
 
 const HINT_BUTTON = cn(
   TILE,
-  'group/edit relative block overflow-hidden outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
+  'group/edit relative block overflow-hidden outline-none focus-visible:shadow-control-focus'
 )
 
 /** The current face while a picture is being made: progress, and Cancel on hover or focus. */
@@ -200,10 +200,8 @@ function DescriptionField({
   return (
     <div
       className={cn(
-        'flex items-end gap-1 rounded-md border border-input bg-background pr-1 dark:bg-input/30',
-        allSignedOut
-          ? 'bg-muted/40 dark:bg-input/15'
-          : 'focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50'
+        'flex items-end gap-1 rounded-lg border border-transparent bg-control-field pr-1',
+        allSignedOut ? 'opacity-60' : 'has-[:focus-visible]:shadow-control-focus'
       )}
     >
       <textarea
