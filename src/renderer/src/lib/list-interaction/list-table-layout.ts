@@ -18,7 +18,7 @@ export const LIST_TABLE_SCROLL_EDGE_SENTINEL_CLASS =
 
 // Why: keep keyboard-selected rows clear of the sticky table header.
 export const LIST_TABLE_ROW_CLASS =
-  'group/list-table-row w-full min-h-11 scroll-mt-8 cursor-pointer items-center gap-3 ps-[var(--list-table-gutter,0.75rem)] pe-[var(--list-table-gutter-end,var(--list-table-gutter,0.75rem))] py-3 text-left text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
+  'group/list-table-row w-full min-h-11 scroll-mt-8 cursor-pointer items-center gap-3 ps-[var(--list-table-gutter,0.75rem)] pe-[var(--list-table-gutter-end,var(--list-table-gutter,0.75rem))] py-3 text-left text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:shadow-control-focus'
 
 // Why: a table whose tracks outgrow a narrow pane must widen its rows/header too, or hover, dividers and header tint stop short when scrolled sideways.
 export const LIST_TABLE_SPAN_TRACKS_CLASS = 'w-fit min-w-full'
