@@ -316,7 +316,7 @@ export default function SparseCheckoutPresetSelect({
               aria-expanded={open}
               aria-busy={isLoadingPresets}
               disabled={disabled || isLoadingPresets}
-              className={`-ml-2 flex h-7 w-[calc(100%+0.5rem)] min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-md border border-transparent bg-transparent px-2 text-left text-[12.5px] font-normal outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35 disabled:pointer-events-none disabled:opacity-70 ${!selectedPreset || disabled ? 'text-muted-foreground' : 'text-foreground'}`}
+              className={`-ml-2 flex h-7 w-[calc(100%+0.5rem)] min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-md border border-transparent bg-transparent px-2 text-left text-[12.5px] font-normal outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:shadow-control-focus disabled:pointer-events-none disabled:opacity-70 ${!selectedPreset || disabled ? 'text-muted-foreground' : 'text-foreground'}`}
             >
               <span id={valueId} className="truncate">
                 {triggerLabel}
