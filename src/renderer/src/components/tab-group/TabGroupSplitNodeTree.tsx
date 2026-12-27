@@ -99,6 +99,9 @@ function SplitNode({
 
   const hidesFirst = expandedGroupId !== null && !layoutHasGroup(node.first, expandedGroupId)
   const hidesSecond = expandedGroupId !== null && !layoutHasGroup(node.second, expandedGroupId)
+  // A grow share below 1 leaves the hidden sibling's room empty, so the branch left takes the row.
+  const firstGrow = hidesSecond ? 1 : ratio
+  const secondGrow = hidesFirst ? 1 : 1 - ratio
 
   return (
     <div
@@ -107,7 +110,7 @@ function SplitNode({
     >
       <div
         className={cn('flex min-w-0 min-h-0 overflow-hidden', hidesFirst && 'hidden')}
-        style={{ flex: `${ratio} 1 0%` }}
+        style={{ flex: `${firstGrow} 1 0%` }}
       >
         <SplitNode
           node={node.first}
@@ -144,7 +147,7 @@ function SplitNode({
       <div
         className={cn('flex min-w-0 min-h-0 overflow-hidden', hidesSecond && 'hidden')}
         style={{
-          flex: `${1 - ratio} 1 0%`,
+          flex: `${secondGrow} 1 0%`,
           minWidth:
             secondPaneMinWidth === undefined
               ? undefined
