@@ -153,7 +153,7 @@ export function WorkspaceCleanupFailureToastBody({
               id={panelId}
               dir="ltr"
               tabIndex={0}
-              className="scrollbar-sleek mt-0.5 max-h-32 overflow-auto rounded-md border border-border/60 bg-muted px-2.5 py-2 font-mono text-xs text-muted-foreground whitespace-pre-wrap break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="scrollbar-sleek mt-0.5 max-h-32 overflow-auto rounded-md border border-border/60 bg-muted px-2.5 py-2 font-mono text-xs text-muted-foreground whitespace-pre-wrap break-words focus-visible:outline-none focus-visible:shadow-control-focus"
             >
               {detailsText}
             </pre>
