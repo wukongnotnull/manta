@@ -96,7 +96,7 @@ export function PluginDeclarativeLink({
       ref={trackRef}
       type="button"
       role="link"
-      className="cursor-pointer text-primary underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+      className="cursor-pointer text-primary underline-offset-4 hover:underline focus-visible:shadow-control-focus focus-visible:outline-none"
       onClick={(event) => {
         if (href) {
           onOpen?.(href, event)

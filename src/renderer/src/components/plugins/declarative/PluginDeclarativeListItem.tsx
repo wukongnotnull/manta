@@ -43,7 +43,7 @@ export function PluginDeclarativeListItem({
           aria-current={props.current ? 'true' : undefined}
           disabled={props.disabled}
           onClick={onPress}
-          className="flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-left outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-[current=true]:bg-accent"
+          className="flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-left outline-none hover:bg-accent focus-visible:shadow-control-focus disabled:cursor-not-allowed disabled:opacity-50 data-[current=true]:bg-accent"
         >
           {content}
         </button>

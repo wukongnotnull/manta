@@ -82,7 +82,7 @@ export function PluginScreenshots({
                 thumbs.current[index] = node
               }}
               type="button"
-              className="block w-full overflow-hidden rounded-lg border border-border/70 bg-muted/40 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="block w-full overflow-hidden rounded-lg border border-border/70 bg-muted/40 outline-none focus-visible:shadow-control-focus"
               aria-label={t(
                 'auto.components.settings.PluginPageHero.openScreenshot',
                 'Open screenshot: {{value0}}',

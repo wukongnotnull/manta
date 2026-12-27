@@ -167,7 +167,7 @@ function CommandRow({
             )}
             <button
               type="button"
-              className="mt-0.5 rounded-sm text-xs text-foreground underline underline-offset-2 outline-none hover:text-foreground/80 focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-0.5 rounded-sm text-xs text-foreground underline underline-offset-2 outline-none hover:text-foreground/80 focus-visible:shadow-control-focus"
               onClick={onOpenShortcuts}
             >
               {t(

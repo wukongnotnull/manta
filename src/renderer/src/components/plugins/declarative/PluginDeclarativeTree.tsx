@@ -141,7 +141,7 @@ export function PluginDeclarativeTree({
             aria-disabled={row.item.disabled || undefined}
             tabIndex={row === tabStop ? 0 : -1}
             data-current={selection.value === row.item.key}
-            className="flex h-7 min-w-0 cursor-pointer items-center gap-1 rounded-md pr-2 outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 data-[current=true]:bg-accent"
+            className="flex h-7 min-w-0 cursor-pointer items-center gap-1 rounded-md pr-2 outline-none hover:bg-accent focus-visible:shadow-control-focus aria-disabled:cursor-not-allowed aria-disabled:opacity-50 data-[current=true]:bg-accent"
             style={{ paddingLeft: `${(row.level - 1) * 12 + 4}px` }}
             onFocus={() => setFocused(row.item.key)}
             onKeyDown={(event) => onKeyDown(event, row)}
