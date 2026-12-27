@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CaretDown, FolderSimple, GitFork, Laptop, Sparkle } from '@phosphor-icons/react'
+import { CaretDown, FolderSimple, Laptop, Sparkle } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
@@ -28,6 +28,7 @@ import {
 import { NativeChatCompactWorktreePopoverBody } from './NativeChatCompactWorktreePopoverBody'
 import { NativeChatHeaderWorktreePopoverBody } from './NativeChatHeaderWorktreePopoverBody'
 import { useRepoHasNoCommits } from '@/components/new-session/use-repo-has-no-commits'
+import { WorktreeSplitIcon } from '@/components/icons/WorktreeSplitIcon'
 
 const EMPTY_WORKTREES: readonly Worktree[] = []
 
@@ -249,12 +250,9 @@ export function NativeChatComposerWorktreeMenu({
     if (target.id === worktreeId) {
       pendingDeletedActiveIdRef.current = target.id
     }
+    const expectedHostId = target.hostId || hostId
     runWorktreeDelete(target.id, {
-      ...(target.hostId
-        ? { expectedHostId: target.hostId }
-        : hostId
-          ? { expectedHostId: hostId }
-          : {}),
+      ...(expectedHostId ? { expectedHostId } : {}),
       ...(target.instanceId !== undefined ? { expectedInstanceId: target.instanceId } : {})
     })
   }
@@ -273,7 +271,7 @@ export function NativeChatComposerWorktreeMenu({
     >
       {spawnInWorktree ? (
         headerStyle ? (
-          <GitFork className="size-3.5 shrink-0" aria-hidden />
+          <WorktreeSplitIcon className="size-3.5 shrink-0" />
         ) : (
           <Sparkle className="size-3 shrink-0" aria-hidden />
         )
