@@ -100,7 +100,7 @@ export const WorktreeCardMetaBadges = React.forwardRef<
         'Linked Linear {{value0}}',
         { value0: identifier }
       )}
-      className="inline-flex rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex rounded-sm outline-none focus-visible:shadow-control-focus"
     >
       {badge}
     </span>
@@ -108,7 +108,7 @@ export const WorktreeCardMetaBadges = React.forwardRef<
   const taskStackTrigger = (badge: React.ReactNode) => (
     <span
       tabIndex={0}
-      className="inline-flex rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex rounded-sm outline-none focus-visible:shadow-control-focus"
     >
       {badge}
     </span>

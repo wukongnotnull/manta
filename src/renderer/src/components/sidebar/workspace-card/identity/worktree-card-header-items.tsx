@@ -60,7 +60,7 @@ export function WorktreeCardRepoChip({
           }
         }}
         onFocus={hover?.onFocus}
-        className="inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] outline-none focus-visible:shadow-control-focus"
       >
         <RepoMark repo={repo} />
       </button>
@@ -215,7 +215,7 @@ function renderIdentityIcon(
       tabIndex={0}
       data-worktree-card-identity-indicator=""
       {...identityIndicatorHoverHandlers(props)}
-      className="inline-flex size-4 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex size-4 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none focus-visible:shadow-control-focus"
     >
       {icon}
     </span>

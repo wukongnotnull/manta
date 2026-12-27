@@ -24,7 +24,7 @@ function SavedInProjectSettingsToast({
           settings: (
             <button
               type="button"
-              className="rounded-sm font-medium underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="rounded-sm font-medium underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
               onClick={onOpenSettings}
             />
           )

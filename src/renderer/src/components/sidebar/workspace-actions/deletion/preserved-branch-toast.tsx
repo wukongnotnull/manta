@@ -74,7 +74,7 @@ function PreservedBranchToastBody({
           <TooltipTrigger asChild>
             <code
               tabIndex={0}
-              className="inline-block max-w-full cursor-default truncate rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs leading-5 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-block max-w-full cursor-default truncate rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs leading-5 text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
             >
               {branch}
             </code>

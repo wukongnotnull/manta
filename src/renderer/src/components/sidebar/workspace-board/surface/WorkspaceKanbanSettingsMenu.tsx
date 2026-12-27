@@ -139,7 +139,7 @@ export default function WorkspaceKanbanSettingsMenu({
                         event.currentTarget.blur()
                       }
                     }}
-                    className="h-7 min-w-0 flex-1 rounded-md border border-input bg-background px-2 text-[12px] text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    className="h-7 min-w-0 flex-1 rounded-lg border border-transparent bg-control-field px-2 text-[12px] text-foreground outline-none focus-visible:shadow-control-focus"
                     aria-label={t(
                       'auto.components.sidebar.WorkspaceKanbanSettingsMenu.8ce44af9a8',
                       'Rename {{value0}}',

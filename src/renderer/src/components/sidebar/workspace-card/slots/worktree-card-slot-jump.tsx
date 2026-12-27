@@ -148,7 +148,7 @@ export function SlotJumpTrigger({
           type="button"
           aria-label={label}
           className={cn(
-            'cursor-pointer rounded-[5px] outline-none hover:bg-foreground/10 focus-visible:ring-1 focus-visible:ring-ring',
+            'cursor-pointer rounded-[5px] outline-none hover:bg-foreground/10 focus-visible:shadow-control-focus',
             className
           )}
           // The card treats presses as select/drag; this one only opens its target.

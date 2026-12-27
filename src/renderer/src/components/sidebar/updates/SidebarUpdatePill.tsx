@@ -13,7 +13,7 @@ import * as model from './sidebar-update-pill-model'
 const PILL =
   'mx-2 mb-1.5 flex min-h-8 items-center gap-1.5 rounded-lg px-2 py-1 text-xs transition-colors'
 const TRIG =
-  'flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 rounded-sm text-left outline-none focus-visible:ring-1 focus-visible:ring-ring'
+  'flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 rounded-sm text-left outline-none focus-visible:shadow-control-focus'
 
 export function SidebarUpdatePill() {
   const t = useTranslate()

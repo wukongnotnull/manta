@@ -90,7 +90,7 @@ function SuggestionToastConfirmedCard({
                 <button
                   type="button"
                   onClick={onOpenSettings}
-                  className="cursor-pointer rounded-sm text-[13px] text-[var(--notice-description)] underline underline-offset-2 hover:text-popover-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="cursor-pointer rounded-sm text-[13px] text-[var(--notice-description)] underline underline-offset-2 hover:text-popover-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
                 />
               )
             }}

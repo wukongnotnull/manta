@@ -41,7 +41,7 @@ function StateGlyph({
         <span
           tabIndex={0}
           aria-label={label}
-          className="inline-flex shrink-0 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex shrink-0 rounded-sm outline-none focus-visible:shadow-control-focus"
         >
           {children}
         </span>
@@ -115,7 +115,7 @@ export function WorktreeCardReferenceRow({
             href={url}
             target="_blank"
             rel="noreferrer"
-            className="block w-full rounded-sm text-xs font-medium leading-snug underline decoration-muted-foreground/50 underline-offset-2 outline-none hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="block w-full rounded-sm text-xs font-medium leading-snug underline decoration-muted-foreground/50 underline-offset-2 outline-none hover:decoration-foreground focus-visible:shadow-control-focus"
             aria-label={t('workspace.links.openItem', 'Open {{label}}', {
               label
             })}
@@ -191,7 +191,7 @@ function ReferenceLabels({ labels }: { labels: readonly string[] }): React.JSX.E
         <span
           tabIndex={0}
           aria-label={t('workspace.links.labels', 'Labels: {{labels}}', { labels: list })}
-          className="ml-1 flex min-w-0 shrink items-center gap-1 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="ml-1 flex min-w-0 shrink items-center gap-1 rounded-full outline-none focus-visible:shadow-control-focus"
         >
           <Badge
             variant="referenceLabel"

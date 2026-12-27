@@ -189,7 +189,7 @@ function CardTitlePrSlot({
           {...staleProps}
           tabIndex={0}
           data-worktree-title-pr-slot=""
-          className="inline-flex min-w-4 shrink-0 items-center justify-end rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex min-w-4 shrink-0 items-center justify-end rounded-sm outline-none focus-visible:shadow-control-focus"
         >
           <span className={cn('inline-flex items-center', reviewStale && STALE_REVIEW_SHIMMER)}>
             <WorktreeReferenceStack items={reviewItems} details={card.referenceDetails} />

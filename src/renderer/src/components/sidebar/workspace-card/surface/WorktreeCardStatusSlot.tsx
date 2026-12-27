@@ -314,7 +314,7 @@ export function WorktreeCardStatusSlot({
               'group/unread relative flex cursor-pointer items-center justify-center rounded transition-all',
               newCardStyle && showStatus ? 'size-5' : 'size-4',
               'hover:bg-accent/80 active:scale-95',
-              'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+              'focus-visible:outline-none focus-visible:shadow-control-focus',
               className
             )}
             aria-label={actionLabel}

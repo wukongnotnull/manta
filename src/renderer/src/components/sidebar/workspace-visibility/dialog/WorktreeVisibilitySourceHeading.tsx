@@ -84,7 +84,7 @@ export function WorktreeVisibilitySourceHeading({
     >
       <span
         role="gridcell"
-        className="flex h-8 min-w-0 items-center gap-2 rounded-md px-2 group-hover:bg-accent group-focus-visible:ring-2 group-focus-visible:ring-ring/50 group-focus-visible:ring-inset"
+        className="flex h-8 min-w-0 items-center gap-2 rounded-md px-2 group-hover:bg-accent group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-inset"
       >
         <span className="flex min-w-0 flex-1 items-center gap-2">
           {row.kind === 'custom' ? (

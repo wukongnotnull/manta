@@ -178,7 +178,7 @@ export function AddRepoHostSelector({
                             type="button"
                             className={cn(
                               COMBOBOX_MENU_ROW,
-                              'w-full text-left hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
+                              'w-full text-left hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:shadow-control-focus'
                             )}
                             onClick={() => {
                               setAddHostOpen(false)
@@ -206,7 +206,7 @@ export function AddRepoHostSelector({
                             type="button"
                             className={cn(
                               COMBOBOX_MENU_ROW,
-                              'w-full text-left hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
+                              'w-full text-left hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:shadow-control-focus'
                             )}
                             onClick={() => {
                               setAddHostOpen(false)
@@ -239,7 +239,7 @@ export function AddRepoHostSelector({
                             type="button"
                             className={cn(
                               COMBOBOX_MENU_ROW,
-                              'w-full text-left hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
+                              'w-full text-left hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:shadow-control-focus'
                             )}
                             onClick={() => {
                               setAddHostOpen(false)

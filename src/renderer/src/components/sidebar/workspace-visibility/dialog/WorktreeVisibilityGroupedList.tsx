@@ -280,7 +280,7 @@ function HiddenWorktreeRow({
           role="row"
           aria-label={accessibleLabel}
           // Why scroll-mt: keyboard focus must not park a row under the pinned source heading.
-          className="-mx-2 flex h-8 min-w-0 scroll-mt-10 items-center gap-2 rounded-md px-2 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset"
+          className="-mx-2 flex h-8 min-w-0 scroll-mt-10 items-center gap-2 rounded-md px-2 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
         >
           <span role="gridcell" className="flex min-w-0 flex-1 items-center gap-3">
             <span

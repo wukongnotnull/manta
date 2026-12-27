@@ -118,7 +118,7 @@ function PreservedBranchBatchToastCard({
           type="button"
           data-close-button
           aria-label={t('common.close', 'Close')}
-          className="grid size-[22px] shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="grid size-[22px] shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
           onClick={onDismiss}
         >
           <X className="size-3.5" aria-hidden="true" />

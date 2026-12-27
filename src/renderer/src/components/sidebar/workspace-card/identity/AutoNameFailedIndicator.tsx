@@ -30,7 +30,7 @@ export function AutoNameFailedIndicator({
         card.detailsHoverControl.handleHoverOpenChange(true)
       }}
       onDoubleClick={(event) => event.stopPropagation()}
-      className="inline-flex size-4 shrink-0 items-center justify-center rounded text-muted-foreground/70 outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex size-4 shrink-0 items-center justify-center rounded text-muted-foreground/70 outline-none hover:bg-accent hover:text-foreground focus-visible:shadow-control-focus"
     >
       {failure.retrying ? (
         <LoaderCircle className="size-3 animate-spin" aria-hidden />
