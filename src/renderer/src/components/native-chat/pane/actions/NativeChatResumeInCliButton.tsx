@@ -88,8 +88,8 @@ export function NativeChatResumeInCliButton({
       <TooltipTrigger asChild>
         <Button
           type="button"
-          variant="pane-title"
-          size="icon-xs"
+          variant="chat-tool"
+          size="icon-sm"
           aria-label={label}
           disabled={pending}
           aria-busy={pending || undefined}
@@ -104,7 +104,7 @@ export function NativeChatResumeInCliButton({
             }
           }}
         >
-          <SquareTerminal className="size-3" />
+          <SquareTerminal className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={4}>

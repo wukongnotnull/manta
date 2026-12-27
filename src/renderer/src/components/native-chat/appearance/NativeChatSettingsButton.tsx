@@ -127,9 +127,13 @@ function NativeChatSettingsMenuItems(): React.JSX.Element {
 }
 
 export function NativeChatSettingsButton({
-  align = 'end'
+  align = 'end',
+  variant = 'pane-title',
+  size = 'icon-xs'
 }: {
   align?: 'start' | 'end'
+  variant?: 'pane-title' | 'chat-tool'
+  size?: 'icon-xs' | 'icon-sm'
 } = {}): React.JSX.Element {
   const t = useTranslate()
   const label = t('components.native-chat.settings', 'Chat settings')
@@ -141,12 +145,12 @@ export function NativeChatSettingsButton({
           <DropdownMenuTrigger asChild>
             <Button
               type="button"
-              variant="pane-title"
-              size="icon-xs"
+              variant={variant}
+              size={size}
               aria-label={label}
               onClick={(event) => event.stopPropagation()}
             >
-              <Ellipsis className="size-3" />
+              <Ellipsis className={size === 'icon-sm' ? 'size-3.5' : 'size-3'} />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

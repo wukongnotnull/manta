@@ -120,7 +120,7 @@ export function NativeChatPaneHeader({
           </span>
         ) : null}
         <div className="pane-title-actions flex shrink-0 items-center">
-          <NativeChatSettingsButton align="start" />
+          <NativeChatSettingsButton align="start" variant="chat-tool" size="icon-sm" />
         </div>
       </div>
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
@@ -138,8 +138,8 @@ export function NativeChatPaneHeader({
           <TooltipTrigger asChild>
             <Button
               type="button"
-              variant="pane-title"
-              size="icon-xs"
+              variant="chat-tool"
+              size="icon-sm"
               aria-label={activityLabel}
               aria-pressed={activityOpen}
               data-native-chat-activity-toggle=""
@@ -148,7 +148,7 @@ export function NativeChatPaneHeader({
                 setActivityOpen((open) => !open)
               }}
             >
-              <LayoutList className="size-3" />
+              <LayoutList className="size-3.5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={4}>
@@ -160,8 +160,8 @@ export function NativeChatPaneHeader({
             <TooltipTrigger asChild>
               <Button
                 type="button"
-                variant="pane-title"
-                size="icon-xs"
+                variant="chat-tool"
+                size="icon-sm"
                 aria-label={sidePanelLabel}
                 aria-pressed={false}
                 onClick={(event) => {
@@ -169,7 +169,7 @@ export function NativeChatPaneHeader({
                   appStoreActions.setChatDockVisible(dockSessionKey, !dockBareLauncher)
                 }}
               >
-                <PanelRight className="size-3" />
+                <PanelRight className="size-4" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
