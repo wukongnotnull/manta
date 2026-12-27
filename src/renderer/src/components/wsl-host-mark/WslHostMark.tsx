@@ -84,7 +84,7 @@ export function WslHostMark({
           tabIndex={0}
           data-wsl-host-mark={distro}
           className={cn(
-            'inline-flex shrink-0 items-center rounded-sm text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+            'inline-flex shrink-0 items-center rounded-sm text-muted-foreground focus-visible:outline-none focus-visible:shadow-control-focus',
             className
           )}
         >
