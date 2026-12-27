@@ -32,6 +32,18 @@ import { editorArtifactSourceKey } from '../editor-artifact-upload'
 import { useEditorHeaderReloadControls } from '../../external-changes/reload-from-disk/EditorHeaderReloadControls'
 import type { EditorReloadUi } from '../../external-changes/reload-from-disk/editor-reload-from-disk-feedback'
 import { appStoreActions } from '@/store/actions'
+import { useAppStore } from '@/store'
+import { dispatchWorkspaceTabCommand } from '@/lib/workspace/tabs/workspace-tab-commands'
+
+function closeWorkspaceTabById(tabId: string): void {
+  // Why: an external file's tab can sit in a workspace other than the file's own.
+  const worktreeId = Object.entries(useAppStore.getState().unifiedTabsByWorktree).find(([, tabs]) =>
+    tabs.some((tab) => tab.id === tabId)
+  )?.[0]
+  if (worktreeId) {
+    dispatchWorkspaceTabCommand({ type: 'close', target: { kind: 'tab', worktreeId, tabId } })
+  }
+}
 
 const NO_CUSTOM_EDITOR_TITLES: Readonly<Record<CustomEditorToggleValue, string>> = {}
 
@@ -72,6 +84,8 @@ type EditorPanelHeaderProps = {
   createArtifactRequest?: ArtifactRequestSource
   /** Reload from Disk; absent where the panel can't reload (e.g. fixtures without a panel). */
   onReloadFromDisk?: (ui?: EditorReloadUi) => void
+  /** The workspace tab showing this panel; a top-edge group draws no tab strip to close it from. */
+  closeTabId?: string | null
 }
 
 export function EditorPanelHeader({
@@ -108,7 +122,8 @@ export function EditorPanelHeader({
   onToggleMarkdownFrontmatter,
   onExportMarkdownToPdf,
   createArtifactRequest,
-  onReloadFromDisk
+  onReloadFromDisk,
+  closeTabId = null
 }: EditorPanelHeaderProps): React.JSX.Element {
   const t = useTranslate()
   const sideBySideToggleLabel = sideBySide
@@ -373,6 +388,7 @@ export function EditorPanelHeader({
           ) : undefined
         }
         reloadAction={reloadControls.menuItem}
+        onClose={closeTabId ? () => closeWorkspaceTabById(closeTabId) : undefined}
         isDiffSurface={isDiffSurface}
         diffWordWrap={diffWordWrap}
         diffShowWhitespace={diffShowWhitespace}

@@ -1,11 +1,12 @@
 import { useContext, useRef } from 'react'
-import { FileDown, MoreHorizontal } from 'lucide-react'
+import { FileDown, MoreHorizontal, X } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
@@ -14,11 +15,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { EditableMonacoContext } from '../../monaco/editable-monaco-context'
 import { appStoreActions } from '@/store/actions'
+import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 
 type EditorPanelActionsMenuProps = {
   fileLocationActions?: React.ReactNode
   /** Reload from Disk, in its own group after the file-location items. */
   reloadAction?: React.ReactNode
+  onClose?: () => void
   isDiffSurface: boolean
   /** Diff-only wrap preference; ignored for normal file tabs. */
   diffWordWrap: boolean
@@ -39,6 +42,7 @@ type EditorPanelActionsMenuProps = {
 export function EditorPanelActionsMenu({
   fileLocationActions,
   reloadAction,
+  onClose,
   isDiffSurface,
   diffWordWrap,
   diffShowWhitespace,
@@ -58,6 +62,7 @@ export function EditorPanelActionsMenu({
   const restoreEditorFocus = useRef(false)
   const vimEnabled = useAppStoreKey('settings', (settings) => settings?.editorKeybindings === 'vim')
   const updateSettings = appStoreActions.updateSettings
+  const closeShortcut = useOptionalShortcutLabel('tab.close')
   const wordWrapChecked = isDiffSurface ? diffWordWrap : editorWordWrap
   const onToggleWordWrap = isDiffSurface ? onToggleDiffWordWrap : onToggleEditorWordWrap
   const menuLabel = fileLocationActions
@@ -149,6 +154,16 @@ export function EditorPanelActionsMenu({
             <FileDown />
             {t('auto.components.editor.EditorPanelMarkdownActionsMenu.3e0ce48c24', 'Export as PDF')}
           </DropdownMenuItem>
+        ) : null}
+        {onClose ? (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={onClose}>
+              <X />
+              {t('auto.components.tab.bar.EditorFileTabContextMenu.1ba8492c5b', 'Close')}
+              {closeShortcut ? <DropdownMenuShortcut>{closeShortcut}</DropdownMenuShortcut> : null}
+            </DropdownMenuItem>
+          </>
         ) : null}
       </DropdownMenuContent>
     </DropdownMenu>

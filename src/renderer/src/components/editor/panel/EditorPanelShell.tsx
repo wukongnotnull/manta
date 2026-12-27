@@ -22,6 +22,7 @@ type EditorPanelShellProps = {
   panelRef: Ref<HTMLDivElement>
   activeFile: OpenFile
   activeViewStateId: string | null | undefined
+  closeTabId?: string | null
   isVisible: boolean
   model: EditorPanelRenderModel
   copiedPathVisible: boolean
@@ -64,6 +65,7 @@ export function EditorPanelShell({
   panelRef,
   activeFile,
   activeViewStateId,
+  closeTabId = null,
   isVisible,
   model,
   copiedPathVisible,
@@ -139,6 +141,7 @@ export function EditorPanelShell({
           onExportMarkdownToPdf={onExportMarkdownToPdf}
           createArtifactRequest={createArtifactRequest}
           onReloadFromDisk={onReloadFromDisk}
+          closeTabId={closeTabId}
         />
       )}
       <Suspense fallback={<EditorLoadingFallback />}>

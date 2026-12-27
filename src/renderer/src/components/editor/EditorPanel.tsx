@@ -302,6 +302,7 @@ function EditorPanelInner({
             panelRef={setPanelRef}
             activeFile={viewedFile}
             activeViewStateId={activeViewStateId}
+            closeTabId={activeViewStateIdProp ?? null}
             isVisible={isVisible}
             model={model}
             copiedPathVisible={copiedPathVisible}
