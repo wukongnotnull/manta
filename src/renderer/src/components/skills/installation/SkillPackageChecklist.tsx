@@ -69,7 +69,7 @@ function ChecklistRow({
             />
           ) : null}
           <CollapsibleTrigger
-            className="flex min-w-0 flex-1 items-center gap-3 text-left outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="flex min-w-0 flex-1 items-center gap-3 text-left outline-none focus-visible:shadow-control-focus"
             aria-label={`${item.name}, ${summary.label}`}
           >
             <span className="min-w-0 flex-1">
