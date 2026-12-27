@@ -3,7 +3,12 @@ import { MountedTerminalWorktrees } from '../workspace-mounting/split-group-moun
 import { parseWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
 import { useAppStore } from '../../../store/index'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
+import { useShallow } from '@/store/shallow'
+import {
+  WORKSPACE_SPLIT_KEYS,
+  selectVisibleWorkspaceIds
+} from '@/lib/workspace/split-view/workspace-split-selectors'
 import { useWorktreeMap } from '../../../store/slices/worktrees/listing/use-worktree-catalog'
 import { getResolvedExecutionHostIdForWorktree } from '@/lib/workspace/ownership/resolved-worktree-execution-host'
 import type { WorktreeTabBucketProjection } from '@/lib/workspace/tabs/worktree-tab-bucket-projection'
@@ -25,11 +30,9 @@ import { selectKnownWorktreeById } from '@/store/workspaces/selection/known-work
 import { isFloatingWorkspaceId } from '../../../../../shared/workspace/identity/floating-workspace-worktree'
 import type { AppState } from '../../../store/types'
 
-/** Activation admits detected rows the sidebar hides; without a surface the active workspace renders blank. */
-function selectUnlistedActiveWorktreePath(state: AppState): string | null {
-  const worktreeId = state.activeWorktreeId
+/** Activation admits detected rows the sidebar hides; without a surface a shown workspace renders blank. */
+function selectUnlistedWorktreePath(state: AppState, worktreeId: string): string | null {
   if (
-    !worktreeId ||
     getIndexedWorktreeMap(selectWorktreesByRepo(state)).has(worktreeId) ||
     isFloatingWorkspaceId(worktreeId) ||
     parseWorkspaceKey(worktreeId)?.type === 'folder'
@@ -55,6 +58,11 @@ export function useTerminalWorkspaceFoundation() {
   const folderWorkspaces = useAppStore((state) => selectFolderWorkspaces(state))
   const activeWorktreeId = useAppStoreKey('activeWorktreeId')
   const renderedActiveWorktreeId = activeWorktreeId
+  /** Every workspace on screen: the active one, plus the other split view columns. */
+  const visibleWorktreeIds = useAppStoreFields(
+    WORKSPACE_SPLIT_KEYS,
+    useShallow(selectVisibleWorkspaceIds)
+  )
   const activeWorktreeDeferralHostId = useAppStore((state) =>
     getResolvedExecutionHostIdForWorktree(state, renderedActiveWorktreeId)
   )
@@ -66,9 +74,15 @@ export function useTerminalWorkspaceFoundation() {
   // Without a resolved host, active workspace cannot affect projection; omit it to avoid rebuilding every surface on switches.
   const activeFolderSurfaceId = activeFolderSurfaceHostId ? renderedActiveWorktreeId : null
   const wslMovedSurfacesKey = useAppStore(selectWslMovedSurfacesKey)
-  const unlistedActivePath = useAppStore(selectUnlistedActiveWorktreePath)
-  // Null while a listed workspace is active, so ordinary switches keep the projection.
-  const unlistedActiveId = unlistedActivePath ? renderedActiveWorktreeId : null
+  // Alternating ids and paths; empty while listed workspaces are shown, so ordinary switches keep the projection.
+  const unlistedShown = useAppStore(
+    useShallow((state) =>
+      selectVisibleWorkspaceIds(state).flatMap((id) => {
+        const path = selectUnlistedWorktreePath(state, id)
+        return path ? [id, path] : []
+      })
+    )
+  )
   const workspaceSurfaces = useMemo(() => {
     const surfaces = projectWorkspaceSurfaces({
       worktreesById,
@@ -78,12 +92,11 @@ export function useTerminalWorkspaceFoundation() {
     })
     // WSL-moved chats and a hidden active worktree mount beside the catalog, which lists neither.
     const unlisted = parseWslMovedSurfacesKey(wslMovedSurfacesKey)
-    if (
-      unlistedActiveId &&
-      unlistedActivePath &&
-      !unlisted.some((surface) => surface.id === unlistedActiveId)
-    ) {
-      unlisted.push({ id: unlistedActiveId, path: unlistedActivePath })
+    for (let index = 0; index < unlistedShown.length; index += 2) {
+      const [id, path] = [unlistedShown[index]!, unlistedShown[index + 1]!]
+      if (!unlisted.some((surface) => surface.id === id)) {
+        unlisted.push({ id, path })
+      }
     }
     return unlisted.length > 0 ? [...surfaces, ...unlisted] : surfaces
   }, [
@@ -92,8 +105,7 @@ export function useTerminalWorkspaceFoundation() {
     activeFolderSurfaceId,
     activeFolderSurfaceHostId,
     wslMovedSurfacesKey,
-    unlistedActiveId,
-    unlistedActivePath
+    unlistedShown
   ])
   // Reuse equal ID arrays across worktree row replacements to avoid restarting mount/park effects and rebuilding their Sets.
   const workspaceSurfaceIds = useReusedArrayIdentity(
@@ -142,6 +154,7 @@ export function useTerminalWorkspaceFoundation() {
     workspaceSurfaceIdSet,
     activeWorktreeId,
     renderedActiveWorktreeId,
+    visibleWorktreeIds,
     activeWorktreeDeferralHostId,
     activeView,
     tabsByWorktree,

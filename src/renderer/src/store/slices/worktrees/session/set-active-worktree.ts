@@ -42,6 +42,7 @@ import {
   shouldDeferActivationTerminalPrep
 } from './activation-terminal-prep'
 import type { WorktreeSlice } from '../worktree-slice-contract'
+import { isSplitColumn } from '@/lib/workspace/split-view/workspace-split-selectors'
 import type { WorktreeSliceGet, WorktreeSliceSet } from '../listing/worktree-slice-types'
 
 function isRemotePtyCurrentlySlept(ptyId: string | null | undefined): boolean {
@@ -122,7 +123,11 @@ export function createSetActiveWorktree(
       markInputQuietSchedulerInput()
     }
 
-    if (get().activeWorktreeId !== worktreeId) {
+    // Moving between split view columns hides nothing, and the press that moved may own the focused webview.
+    if (
+      get().activeWorktreeId !== worktreeId &&
+      !(worktreeId && isSplitColumn(get(), worktreeId))
+    ) {
       moveFocusToRendererBeforeFocusedWebviewHidden()
     }
     let shouldPrepareTerminalTabs = false

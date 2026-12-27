@@ -4,6 +4,7 @@ import { keybindingMatchesAction } from '../../../../../shared/keybindings/match
 import type { KeybindingActionId } from '../../../../../shared/keybindings/types'
 import { matchesRecentTabSwitcherChord } from '../../../../../shared/keybindings/window-shortcut-policy'
 import { useAppStore } from '../../../store/index'
+import { exitSplitView } from '@/lib/workspace/split-view/close-split-pane'
 import {
   handleEmptyFloatingWorkspacePanelCloseShortcut,
   isFloatingWorkspaceKeyTarget
@@ -200,6 +201,13 @@ export function handleTerminalWorkspaceKeyDown(
     if (dispatchWorkspaceTabCommand({ type: 'close', context })) {
       event.preventDefault()
       notifyTerminalCapture('tab.close')
+    }
+    return
+  }
+  if (!event.repeat && matchTabShortcut('tab.exitSplitView')) {
+    if (!floatingWorkspaceFocused && exitSplitView()) {
+      event.preventDefault()
+      notifyTerminalCapture('tab.exitSplitView')
     }
     return
   }

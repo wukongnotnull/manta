@@ -28,7 +28,15 @@ import { ClientHostedBrowserHostRowPane } from './client-hosted/client-hosted-br
 import { useViewedTeammateName } from '@/components/bots/people/use-viewed-teammate-name'
 import { useAnyBrowserPageMountAdmission } from '../host-guest/retention/browser-page-mount-admission'
 import { BrowserExtensionSidePanelDock } from '../extension-side-panel/BrowserExtensionSidePanelDock'
-import { appStoreActions } from '@/store/actions'
+import {
+  WORKSPACE_SPLIT_KEYS,
+  hasSplitPanes,
+  isUnfocusedSplitColumn,
+  selectExpandedGroupId,
+  selectFocusedGroupId,
+  shownGroups
+} from '@/lib/workspace/split-view/workspace-split-selectors'
+import { focusWorkspacePane } from '@/lib/workspace/split-view/focus-workspace-pane'
 
 // Why: Electron <webview> destroys its guest on DOM reparent, so BrowserPanes render at worktree level and moving a tab between groups only swaps the overlay's CSS position-anchor.
 
@@ -158,22 +166,39 @@ const BrowserPaneOverlayLayer = memo(function BrowserPaneOverlayLayer({
   worktreeId: string
   isWorktreeActive: boolean
 }): React.JSX.Element {
-  const { browserTabs, unifiedTabs, groups, focusedGroupId } = useAppStoreFields(
+  const {
+    browserTabs,
+    unifiedTabs,
+    groups: allGroups,
+    focusedGroupId,
+    unfocusedColumn,
+    splitPanes
+  } = useAppStoreFields(
     [
       'browserTabsByWorktree',
       'unifiedTabsByWorktree',
       'groupsByWorktree',
-      'activeGroupIdByWorktree'
+      'activeGroupIdByWorktree',
+      ...WORKSPACE_SPLIT_KEYS
     ],
     useShallow((state) => ({
       browserTabs: state.browserTabsByWorktree[worktreeId] ?? EMPTY_BROWSER_TABS,
       unifiedTabs: state.unifiedTabsByWorktree[worktreeId] ?? EMPTY_UNIFIED_TABS,
       groups: state.groupsByWorktree[worktreeId] ?? EMPTY_GROUPS,
       // Why: the focused split within this worktree; gates the browser Find shortcut so a focused terminal in the same split keeps Cmd/Ctrl+F (#11348).
-      focusedGroupId: state.activeGroupIdByWorktree[worktreeId]
+      focusedGroupId: selectFocusedGroupId(state, worktreeId),
+      unfocusedColumn: isUnfocusedSplitColumn(state, worktreeId),
+      splitPanes: hasSplitPanes(state, worktreeId)
     }))
   )
-  const focusGroup = appStoreActions.focusGroup
+  const expandedGroupId = useAppStoreFields(
+    ['groupsByWorktree', ...WORKSPACE_SPLIT_KEYS],
+    selectExpandedGroupId
+  )
+  const groups = useMemo(
+    () => shownGroups(allGroups, expandedGroupId),
+    [allGroups, expandedGroupId]
+  )
   const isFloatingWorkspace = isFloatingWorkspaceId(worktreeId)
   const knownFocusedGroupId = useMemo(
     () =>
@@ -185,8 +210,8 @@ const BrowserPaneOverlayLayer = memo(function BrowserPaneOverlayLayer({
 
   // Why: stable identity so BrowserOverlaySlot's memo holds; groupId is passed at call time so one callback serves every slot.
   const focusOwningGroup = useCallback(
-    (groupId: string) => focusGroup(worktreeId, groupId),
-    [focusGroup, worktreeId]
+    (groupId: string) => focusWorkspacePane(worktreeId, groupId),
+    [worktreeId]
   )
 
   const layoutBrowserTabs = useMemo(
@@ -245,18 +270,19 @@ const BrowserPaneOverlayLayer = memo(function BrowserPaneOverlayLayer({
         const isActive = Boolean(isWorktreeActive && assignment && assignment.isActiveInGroup)
         const inFocusedGroup =
           knownFocusedGroupId !== undefined && assignment?.groupId === knownFocusedGroupId
-        const chromeShortcutScope: BrowserChromeShortcutScope = !isActive
-          ? 'inactive'
-          : // Why: 'focused' means the main window's focused split, so a floating browser answers only its own chords.
-            isFloatingWorkspace
-            ? inFocusedGroup
-              ? 'owned-target-focused'
-              : 'owned-target'
-            : knownFocusedGroupId === undefined
-              ? 'owned-target'
-              : inFocusedGroup
-                ? 'focused'
-                : 'inactive'
+        const chromeShortcutScope: BrowserChromeShortcutScope =
+          !isActive || unfocusedColumn
+            ? 'inactive'
+            : // Why: 'focused' means the main window's focused split, so a floating browser answers only its own chords.
+              isFloatingWorkspace
+              ? inFocusedGroup
+                ? 'owned-target-focused'
+                : 'owned-target'
+              : knownFocusedGroupId === undefined
+                ? 'owned-target'
+                : inFocusedGroup
+                  ? 'focused'
+                  : 'inactive'
         return (
           <BrowserOverlaySlot
             key={browserTab.id}
@@ -265,7 +291,7 @@ const BrowserPaneOverlayLayer = memo(function BrowserPaneOverlayLayer({
             isWorktreeActive={isWorktreeActive}
             groupId={assignment?.groupId}
             isActive={isActive}
-            unfocusedSplitGroup={groups.length > 1 && !inFocusedGroup}
+            unfocusedSplitGroup={splitPanes && !inFocusedGroup}
             chromeShortcutScope={chromeShortcutScope}
             onFocusOwningGroup={focusOwningGroup}
           />

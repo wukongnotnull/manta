@@ -72,6 +72,7 @@ export type KeybindingActionId =
   | 'tab.openMarkdown'
   | 'tab.close'
   | 'tab.closeAll'
+  | 'tab.exitSplitView'
   | 'tab.rename'
   | 'tab.reopenClosed'
   | 'tab.moveLeft'

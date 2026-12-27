@@ -26113,6 +26113,12 @@
       "web": {
         "pairFromTerminal": "Para emparejar un teléfono con este servidor, abre una terminal y ejecuta `orca pair --mobile`."
       }
+    },
+    "sessionSplit": {
+      "close": "Cerrar vista dividida",
+      "expand": "Ampliar vista dividida",
+      "showAll": "Mostrar todas las vistas divididas",
+      "showHidden": "Mostrar {{hidden}} ocultas"
     }
   },
   "dashboardPopout": {
@@ -27959,6 +27965,10 @@
       "botRemoved": "Bot eliminado",
       "botUnavailable": "No se pudo cargar el bot",
       "workspaceRemoved": "Espacio de trabajo de origen eliminado"
+    },
+    "projectSessions": {
+      "openInSplitView": "Vista dividida",
+      "splitNeedsAnotherSession": "Elige otra sesión para la vista dividida"
     }
   },
   "rendererRecovery": {
@@ -29747,7 +29757,8 @@
       "pageSearch": "Buscar en esta página",
       "editorNavigateBack": "Navegar hacia atrás",
       "editorNavigateForward": "Navegar hacia adelante",
-      "editorGoToSymbolInWorkspace": "Ir al símbolo en el espacio de trabajo"
+      "editorGoToSymbolInWorkspace": "Ir al símbolo en el espacio de trabajo",
+      "tabExitSplitView": "Salir de la vista dividida"
     },
     "group": {
       "global": "Global",

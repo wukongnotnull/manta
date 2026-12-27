@@ -25660,6 +25660,12 @@
       "web": {
         "pairFromTerminal": "スマートフォンをこのサーバーとペアリングするには、ターミナルを開いて `orca pair --mobile` を実行してください。"
       }
+    },
+    "sessionSplit": {
+      "close": "分割表示を閉じる",
+      "expand": "分割表示を拡大",
+      "showAll": "すべての分割表示を表示",
+      "showHidden": "非表示の {{hidden}} 件を表示"
     }
   },
   "dashboardPopout": {
@@ -26726,6 +26732,10 @@
       "botRemoved": "ボットは削除されました",
       "botUnavailable": "ボットを読み込めません",
       "workspaceRemoved": "元のワークスペースは削除されました"
+    },
+    "projectSessions": {
+      "openInSplitView": "分割表示",
+      "splitNeedsAnotherSession": "分割表示するには別のセッションを選択してください"
     }
   },
   "editor": {
@@ -29195,7 +29205,8 @@
       "pageSearch": "このページを検索",
       "editorNavigateBack": "戻る",
       "editorNavigateForward": "進む",
-      "editorGoToSymbolInWorkspace": "ワークスペース内のシンボルへ移動"
+      "editorGoToSymbolInWorkspace": "ワークスペース内のシンボルへ移動",
+      "tabExitSplitView": "分割表示を終了"
     },
     "group": {
       "global": "グローバル",

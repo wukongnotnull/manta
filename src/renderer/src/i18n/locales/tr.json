@@ -383,6 +383,10 @@
       "botRemoved": "Bot silindi",
       "botUnavailable": "Bot yüklenemedi",
       "workspaceRemoved": "Kaynak çalışma alanı kaldırıldı"
+    },
+    "projectSessions": {
+      "openInSplitView": "Bölünmüş görünüm",
+      "splitNeedsAnotherSession": "Bölünmüş görünüm için başka bir oturum seçin"
     }
   },
   "app": {
@@ -26714,6 +26718,12 @@
       "web": {
         "pairFromTerminal": "Bu sunucuyla bir telefon eşleştirmek için bir terminal açın ve `orca pair --mobile` komutunu çalıştırın."
       }
+    },
+    "sessionSplit": {
+      "close": "Bölünmüş görünümü kapat",
+      "expand": "Bölünmüş görünümü genişlet",
+      "showAll": "Tüm bölünmüş görünümleri göster",
+      "showHidden": "Gizli {{hidden}} görünümü göster"
     }
   },
   "dashboardPopout": {
@@ -29283,7 +29293,8 @@
       "pageSearch": "Bu sayfada ara",
       "editorNavigateBack": "Geri git",
       "editorNavigateForward": "İleri git",
-      "editorGoToSymbolInWorkspace": "Çalışma alanında sembole git"
+      "editorGoToSymbolInWorkspace": "Çalışma alanında sembole git",
+      "tabExitSplitView": "Bölünmüş görünümden çık"
     },
     "group": {
       "global": "Genel",

@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
-import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreEntry, useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { agentForksConversations } from '../../../../../../shared/agent-launch/startup/agent-resume-argv'
 import type { NativeChatTabSession } from '../../../tab-bar/session-actions/tab-session-history-switch'
 import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
@@ -23,6 +23,14 @@ import { useBotHomeRuleApplies } from '@/lib/bot-host-status'
 import { NativeChatSettingsButton } from '../../appearance/NativeChatSettingsButton'
 import type { NativeChatStructuredViewProps } from '../../native-chat-view-types'
 import { aiVaultTitleOfSession } from '../../../../../../shared/ai-vault/contracts/ai-vault-session-title'
+import {
+  WORKSPACE_SPLIT_KEYS,
+  hasSplitPanes
+} from '@/lib/workspace/split-view/workspace-split-selectors'
+import {
+  SessionSplitPaneExpandButton,
+  SessionSplitPaneTitle
+} from '../../../tab-group/split-view/SessionSplitPaneControls'
 import { NativeChatStartedInStrip } from '../NativeChatStartedInStrip'
 
 const HEADER_STYLE: React.CSSProperties & Record<'--orca-pane-title-bg', string> = {
@@ -32,6 +40,7 @@ const HEADER_STYLE: React.CSSProperties & Record<'--orca-pane-title-bg', string>
 export function NativeChatPaneHeader({
   tabId,
   worktreeId,
+  groupId,
   nativeChat,
   focused,
   colorScheme
@@ -85,6 +94,9 @@ export function NativeChatPaneHeader({
   const dockEmpty = !dockLayout?.zones || Object.keys(dockLayout.zones).length === 0
   const dockBareLauncher = dockVisible && dockEmpty && dockLayout?.launcherSummoned === true
   const dockToggleShown = dockSessionKey !== null && (!dockVisible || dockEmpty)
+  const inSplit = useAppStoreFields(['groupsByWorktree', ...WORKSPACE_SPLIT_KEYS], (state) =>
+    hasSplitPanes(state, worktreeId)
+  )
   const activityLabel = t('components.native-chat.activity.toggle', 'Activity panel')
   const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
   const documentDark = useDocumentDarkTheme()
@@ -114,7 +126,14 @@ export function NativeChatPaneHeader({
         <BotHomeBanner bot={bot} note={homeNote} opensPage={sharedHost === null} />
       ) : null}
       <div className="flex min-w-0 flex-1 items-center gap-1">
-        {sessionTitle ? (
+        {inSplit && groupId ? (
+          <SessionSplitPaneTitle
+            worktreeId={worktreeId}
+            groupId={groupId}
+            tabId={tabId}
+            title={sessionTitle ?? ''}
+          />
+        ) : sessionTitle ? (
           <span className="min-w-0 truncate pl-2 text-sm font-medium text-chat-foreground-faint select-none">
             {sessionTitle}
           </span>
@@ -154,6 +173,9 @@ export function NativeChatPaneHeader({
             {activityLabel}
           </TooltipContent>
         </Tooltip>
+        {inSplit && groupId ? (
+          <SessionSplitPaneExpandButton worktreeId={worktreeId} groupId={groupId} />
+        ) : null}
         {dockToggleShown ? (
           <Tooltip>
             <TooltipTrigger asChild>

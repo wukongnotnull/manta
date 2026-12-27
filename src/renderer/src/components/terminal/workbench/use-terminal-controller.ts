@@ -16,10 +16,12 @@ import { useTerminalCloseActions } from '../tab-lifecycle/use-terminal-close-act
 import { useTerminalBulkCloseActions } from '../tab-lifecycle/use-terminal-bulk-close-actions'
 import { useTerminalActivationActions } from '../tab-lifecycle/use-terminal-activation-actions'
 import { useTerminalKeyboardShortcuts } from '../keyboard-shortcuts/use-terminal-keyboard-shortcuts'
+import { useWorkspaceSplitSync } from '@/lib/workspace/split-view/use-workspace-split-sync'
 import { useTerminalWindowLifecycle } from '../tab-lifecycle/use-terminal-window-lifecycle'
 
 export function useTerminalController() {
   const foundation = useTerminalWorkspaceFoundation()
+  useWorkspaceSplitSync(foundation.workspaceSurfaceIdSet)
   const store = Object.assign(foundation, useTerminalWorkspaceStoreBindings(foundation))
   const projection = Object.assign(store, useTerminalWorkspaceProjection(store))
   const closeFoundation = Object.assign(projection, useTerminalEditorCloseFoundation(projection))

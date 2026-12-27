@@ -1,13 +1,12 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { DotsThree as MoreHorizontal } from '@phosphor-icons/react'
 import { useAppStore } from '@/store/index'
-import { useAppStoreEntry } from '@/store/use-app-store-keys'
+import { useAppStoreEntry, useAppStoreFields } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'
 import type { DashboardAgentRow } from '@/components/dashboard/rows/dashboard-agent-row'
 import { useAgentRowConversationNaming } from '@/components/dashboard/rows/use-agent-row-conversation-name'
 import { useClaudeAgentRowView } from '@/components/dashboard/rows/use-claude-agent-row-view'
 import { ForkMarkedName } from '@/components/native-chat/fork/ForkMarkedName'
-import { closeTerminalTab } from '@/components/terminal/tab-lifecycle/terminal-tab-actions'
 import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
 import {
@@ -17,25 +16,23 @@ import {
 } from '@/components/ui/dropdown-menu'
 import {
   SessionRowContextMenuItems,
-  SessionRowDropdownMenuItems,
-  type SessionRowMenuActions
+  SessionRowDropdownMenuItems
 } from './project-session-row-menu-items'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { useDeleteOrcaChat } from '@/lib/agent-session/chat-deletion/orca-chat-delete'
 import { viewClaudeAgentFromRow } from '@/lib/agent-session/navigation/claude-agent-row-view'
-import {
-  workspaceTabById,
-  workspaceTabs
-} from '@/lib/agent-session/tab-identity/structured-chat-tab-index'
 import { cn } from '@/lib/class-names'
-import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
-import { structuredAgentSessionOwnerForTab } from '@/runtime/native-chat/session-ownership/structured-agent-session-owner'
+import {
+  WORKSPACE_SPLIT_KEYS,
+  isTabShownInSplit
+} from '@/lib/workspace/split-view/workspace-split-selectors'
 import { getAgentRowPrimaryText } from '../../../../../../shared/agent-status/presentation/agent-row-primary-text'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { useFocusedAgentPaneKey } from '../../workspace-card/activity/focused-agent-row-highlight'
 import { activateWorktreeAgentPane } from '../../workspace-card/activity/use-worktree-agent-activation'
 import { useProjectSessionRows } from './use-project-session-rows'
+import { useSessionRowMenuActions } from './use-session-row-menu-actions'
 
 const ProjectSessionRow = React.memo(function ProjectSessionRow({
   row,
@@ -55,10 +52,11 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
   const highlighted = view ? view.current && view.focused : row.paneKey === focusedPaneKey
   const acknowledgedAt = useAppStoreEntry('acknowledgedAgentsByPaneKey', row.paneKey) ?? 0
   const isUnvisited = row.rowSource === 'live' && acknowledgedAt < agentAttentionTurnAt(row.entry)
-  const structuredTab = useAppStoreEntry('unifiedTabsByWorktree', worktreeId, (tabs) => {
-    const tab = workspaceTabById(tabs, row.tab.id)
-    return tab?.contentType === 'agent-session' ? tab : undefined
-  })
+  // A split pane shows it beside the focused one.
+  const shownInSplit = useAppStoreFields(
+    ['unifiedTabsByWorktree', 'groupsByWorktree', ...WORKSPACE_SPLIT_KEYS],
+    (state) => isTabShownInSplit(state, worktreeId, row.tab.id)
+  )
   const { name: conversationName, forked } = useAgentRowConversationNaming(row)
   const promptText = getAgentRowPrimaryText(row.entry)
   const primaryTitle = conversationName ?? promptText
@@ -130,55 +128,16 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
     [activateSession]
   )
 
-  const handleCloseSession = useCallback(() => {
-    const state = useAppStore.getState()
-    if (structuredTab) {
-      state.closeUnifiedTab(structuredTab.id)
-      return
-    }
-    const matching = (workspaceTabs(state.unifiedTabsByWorktree, worktreeId) ?? []).find(
-      (tab) => tab.id === row.tab.id || tab.entityId === row.tab.id
-    )
-    if (matching?.contentType === 'agent-session') {
-      state.closeUnifiedTab(matching.id)
-      return
-    }
-    closeTerminalTab(matching?.entityId ?? row.tab.id, { reason: 'user' })
-  }, [row.tab.id, structuredTab, worktreeId])
-
-  const handleDeleteSession = useCallback(async () => {
-    if (!structuredTab) {
-      handleCloseSession()
-      return
-    }
-    const state = useAppStore.getState()
-    const hostId = structuredAgentSessionOwnerForTab(state, structuredTab) ?? 'local'
-    const deleted = await onDeleteChat({ hostId, sessionId: structuredTab.entityId })
-    if (deleted) {
-      useAppStore.getState().closeUnifiedTab(structuredTab.id)
-    }
-  }, [handleCloseSession, onDeleteChat, structuredTab])
-
-  const handleOpenTerminalInWorktree = useCallback(() => {
-    const state = useAppStore.getState()
-    state.setActiveView('terminal')
-    activateAndRevealWorktree(worktreeId, { providesInitialSurface: true })
-    state.createTab(worktreeId)
-  }, [worktreeId])
-
-  const menuActions: SessionRowMenuActions = {
+  const menuActions = useSessionRowMenuActions({
     worktreeId,
     worktreePath,
+    tabId: row.tab.id,
     paneKey: row.paneKey,
-    unifiedTabId: structuredTab?.id,
-    sessionEntityId: structuredTab?.entityId,
-    isPinned: structuredTab?.isPinned === true,
     isUnread: isUnvisited,
     onRename: () => setEditing(true),
-    onOpenTerminal: handleOpenTerminalInWorktree,
-    onClose: handleCloseSession,
-    onDelete: () => void handleDeleteSession()
-  }
+    onActivate: activateSession,
+    onDeleteChat
+  })
 
   if (editing) {
     return (
@@ -217,6 +176,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
           tabIndex={0}
           data-workspace-agent-row=""
           data-focused-agent-pane={highlighted ? 'true' : undefined}
+          data-split-open={shownInSplit && !highlighted ? 'true' : undefined}
           data-scroll-reveal-highlight={revealHighlight && highlighted ? 'true' : undefined}
           aria-current={highlighted ? 'true' : undefined}
           title={primaryTitle}
@@ -228,6 +188,10 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
             highlighted
               ? 'bg-worktree-sidebar-selected text-worktree-sidebar-foreground'
               : 'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-accent hover:text-worktree-sidebar-accent-foreground',
+            shownInSplit &&
+              (highlighted
+                ? 'shadow-[inset_1px_0_0_var(--primary)]'
+                : 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'),
             revealHighlight && highlighted && 'scroll-to-current-workspace-reveal-highlight'
           )}
         >

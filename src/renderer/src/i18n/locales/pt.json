@@ -946,6 +946,10 @@
       "botRemoved": "Bot excluído",
       "botUnavailable": "Não foi possível carregar o bot",
       "workspaceRemoved": "Espaço de trabalho de origem removido"
+    },
+    "projectSessions": {
+      "openInSplitView": "Visualização dividida",
+      "splitNeedsAnotherSession": "Escolha outra sessão para a visualização dividida"
     }
   },
   "tray": {
@@ -28082,6 +28086,12 @@
       "web": {
         "pairFromTerminal": "Para parear um telefone com este servidor, abra um terminal e execute `orca pair --mobile`."
       }
+    },
+    "sessionSplit": {
+      "close": "Fechar visualização dividida",
+      "expand": "Expandir visualização dividida",
+      "showAll": "Mostrar todas as visualizações divididas",
+      "showHidden": "Mostrar {{hidden}} ocultas"
     }
   },
   "csv": {
@@ -29754,7 +29764,8 @@
       "botItemBack": "Voltar aos itens",
       "editorNavigateBack": "Navegar para trás",
       "editorNavigateForward": "Navegar para frente",
-      "editorGoToSymbolInWorkspace": "Ir para símbolo no espaço de trabalho"
+      "editorGoToSymbolInWorkspace": "Ir para símbolo no espaço de trabalho",
+      "tabExitSplitView": "Sair da visualização dividida"
     },
     "group": {
       "global": "Global",

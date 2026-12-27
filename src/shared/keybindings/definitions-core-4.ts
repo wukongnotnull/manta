@@ -185,6 +185,19 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
     defaultBindings: platformBindings([])
   },
   {
+    id: 'tab.exitSplitView',
+    title: 'Exit split view',
+    group: 'Tabs',
+    scope: 'tabs',
+    searchKeywords: ['shortcut', 'split', 'view', 'exit', 'close', 'pane', 'session'],
+    // Why: macOS only — Windows/Linux have no Cmd+Ctrl, and Ctrl+Alt+W already closes all editor tabs.
+    defaultBindings: {
+      darwin: ['Mod+Ctrl+W'],
+      linux: [],
+      win32: []
+    }
+  },
+  {
     id: 'tab.moveRight',
     title: 'Move active tab right',
     group: 'Tabs',

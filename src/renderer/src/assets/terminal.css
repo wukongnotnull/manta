@@ -862,3 +862,13 @@
   color: #a1a1aa;
   background: rgba(24, 24, 27, 0.85);
 }
+
+/* Split view: chats that don't hold the focus recede; terminals keep their own inactive-pane dimming. */
+[data-structured-agent-session-overlay-tab-id][data-unfocused-split-group] .pane-title-bar ~ * {
+  opacity: 0.58;
+}
+
+[data-unfocused-split-group] > [data-session-split-header],
+[data-structured-agent-session-overlay-tab-id][data-unfocused-split-group] .pane-title-bar {
+  background-color: color-mix(in srgb, var(--sidebar) 42%, var(--background));
+}

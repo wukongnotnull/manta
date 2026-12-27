@@ -41,7 +41,7 @@ export function combineTerminalWorktreeParkIds(
 
 export function useManualTerminalWorktreeParking(args: {
   activeView: string
-  renderedActiveWorktreeId: string | null
+  visibleWorktreeIds: readonly string[]
 }): ReadonlySet<string> {
   const [manuallyParkedWorktreeIds, setManuallyParkedWorktreeIds] = useState<ReadonlySet<string>>(
     () => new Set()
@@ -91,12 +91,13 @@ export function useManualTerminalWorktreeParking(args: {
   }, [parkWorktree])
 
   useEffect(() => {
-    const revealedWorktreeId = args.renderedActiveWorktreeId
-    if (args.activeView !== 'terminal' || !revealedWorktreeId) {
+    if (args.activeView !== 'terminal') {
       return
     }
-    setManuallyParkedWorktreeIds((current) => removeWorktreeId(current, revealedWorktreeId))
-  }, [args.activeView, args.renderedActiveWorktreeId])
+    setManuallyParkedWorktreeIds((current) =>
+      args.visibleWorktreeIds.reduce(removeWorktreeId, current)
+    )
+  }, [args.activeView, args.visibleWorktreeIds])
 
   return manuallyParkedWorktreeIds
 }

@@ -18,7 +18,14 @@ import { NativeChatPaneLifetime } from '../ownership/native-chat-pane-lifetime'
 import { isStructuredTab } from '../../../../../../shared/agent-session/view/structured-agent-session-tab'
 import { NativeChatViewTabContext } from '../ownership/native-chat-view-memory'
 import { forgetChatLayer, reportChatLayerTabs } from './native-chat-closed-tab-release'
-import { appStoreActions } from '@/store/actions'
+import {
+  WORKSPACE_SPLIT_KEYS,
+  hasSplitPanes,
+  selectExpandedGroupId,
+  selectFocusedGroupId,
+  shownGroups
+} from '@/lib/workspace/split-view/workspace-split-selectors'
+import { focusWorkspacePane } from '@/lib/workspace/split-view/focus-workspace-pane'
 
 const NativeChatView = lazy(() => import('../../NativeChatView'))
 const BotGroupChat = lazy(() =>
@@ -160,19 +167,27 @@ const StructuredAgentSessionPaneOverlayLayer = memo(
     /** When true, window-level NativeChatSurfaceHost mounts structured chats; this layer only tracks closed tabs and rooms. */
     useWindowChatSurface?: boolean
   }): React.JSX.Element {
-    const { unifiedTabs, groups, activeGroupId, preparingHandoff } = useAppStoreFields(
+    const {
+      unifiedTabs,
+      groups: allGroups,
+      activeGroupId,
+      splitPanes,
+      preparingHandoff
+    } = useAppStoreFields(
       [
         'unifiedTabsByWorktree',
         'groupsByWorktree',
         'activeGroupIdByWorktree',
         'activeView',
         'activePendingCreationId',
-        'pendingWorktreeCreations'
+        'pendingWorktreeCreations',
+        ...WORKSPACE_SPLIT_KEYS
       ],
       useShallow((state) => ({
         unifiedTabs: state.unifiedTabsByWorktree[worktreeId] ?? EMPTY_UNIFIED_TABS,
         groups: state.groupsByWorktree[worktreeId] ?? EMPTY_GROUPS,
-        activeGroupId: state.activeGroupIdByWorktree[worktreeId],
+        activeGroupId: selectFocusedGroupId(state, worktreeId),
+        splitPanes: hasSplitPanes(state, worktreeId),
         preparingHandoff: Boolean(
           state.activeView === 'terminal' &&
           state.activePendingCreationId &&
@@ -182,10 +197,17 @@ const StructuredAgentSessionPaneOverlayLayer = memo(
         )
       }))
     )
-    const focusGroup = appStoreActions.focusGroup
+    const expandedGroupId = useAppStoreFields(
+      ['groupsByWorktree', ...WORKSPACE_SPLIT_KEYS],
+      selectExpandedGroupId
+    )
+    const groups = useMemo(
+      () => shownGroups(allGroups, expandedGroupId),
+      [allGroups, expandedGroupId]
+    )
     const focusOwningGroup = useCallback(
-      (groupId: string) => focusGroup(worktreeId, groupId),
-      [focusGroup, worktreeId]
+      (groupId: string) => focusWorkspacePane(worktreeId, groupId),
+      [worktreeId]
     )
     const groupActiveTabById = useMemo(
       () => new Map(groups.map((group) => [group.id, group.activeTabId] as const)),
@@ -239,7 +261,7 @@ const StructuredAgentSessionPaneOverlayLayer = memo(
               groupActiveTabById.get(tab.groupId) === tab.id &&
               tab.groupId === activeGroupId
             )}
-            hasSplitGroups={groups.length > 1}
+            hasSplitGroups={splitPanes}
             onFocusOwningGroup={focusOwningGroup}
           />
         ))}
@@ -249,7 +271,7 @@ const StructuredAgentSessionPaneOverlayLayer = memo(
             tab={tab}
             isActive={isActive(tab)}
             isFocusedGroup={isActive(tab) && tab.groupId === activeGroupId}
-            hasSplitGroups={groups.length > 1}
+            hasSplitGroups={splitPanes}
             onFocusOwningGroup={focusOwningGroup}
           />
         ))}

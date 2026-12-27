@@ -15,7 +15,7 @@ import {
   revealActivationDeferredTabs,
   shouldMountBackgroundWorktreeTab
 } from './background-terminal-worktree-mount'
-import { collectImmediateActivationTerminalTabIds } from './terminal-cold-activation'
+import { collectImmediateActivationTerminalTabIds } from './immediate-activation-tabs'
 import {
   isUnboundRestoredTerminalTab,
   type UnboundRestoredTabState

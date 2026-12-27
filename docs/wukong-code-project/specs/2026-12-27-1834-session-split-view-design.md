@@ -1,6 +1,6 @@
 # 会话 Split view（跨 worktree 并排）设计 Spec
 
-Status: 待用户审阅
+Status: Confirmed（用户于 2026-12-27 批准）
 Last updated: 2026-12-27
 Issue：<https://github.com/wukongnotnull/manta/issues/58>
 
@@ -18,7 +18,7 @@ Issue：<https://github.com/wukongnotnull/manta/issues/58>
 - `focusGroup` 对非 active workspace 只改分组焦点，不会激活该 workspace。
 - 外层顶边的分组不渲染标签条（`isShellTopStrip` 返回空），所以终端窗格没有标题，两类窗格都没有关闭入口。
 - 聊天窗格已有自己的标题栏 `NativeChatPaneHeader`（标题、活动面板和侧边面板按钮）。侧边面板布局按会话存储（`chatDockLayoutBySessionId`），由各聊天窗格自己的 `ChatDockSurface` 渲染；终端会话没有侧边面板。
-- 活动面板的开关是全局的（`useNativeChatActivityOpen`），所有聊天窗格会一起开关。
+- 活动面板的开关已按标签单独保存（`useNativeChatViewState`），各聊天窗格互不影响。
 
 ## 2. 架构与组件边界
 
@@ -65,7 +65,7 @@ workspaceSplit: {
 
 - 每个聊天窗格各自打开、关闭和调整自己的侧边面板，互不影响；布局跟随会话，移出分屏后仍保留。
 - 侧边面板快捷键作用于聚焦窗格的会话。
-- 活动面板改为按会话开关，与原型一致。
+- 活动面板沿用现有的按标签开关，已与原型一致，无需改动。
 - 终端会话没有侧边面板，本次不新增；聚焦终端窗格时沿用窗口右侧栏。
 
 ## 3. 行为
@@ -86,7 +86,7 @@ workspaceSplit: {
 | 展开                                              | 该窗格占满，其余隐藏但保持运行；按钮显示「显示其余 N 个」                          |
 | 退出分屏                                          | 保留聚焦窗格                                                                       |
 
-- 列宽：最小 320px，放不下时横向滚动；拖拽有 4px 死区；左右方向键每次 16px；双击或 Enter 恢复均分；窗口缩放时保持比例。
+- 列宽：按窗格数均分，每个并排窗格最小 320px，放不下时横向滚动；拖拽有 4px 死区；左右方向键每次 16px；双击或 Enter 恢复均分；窗口缩放时保持比例。
 - 快捷键：新增可自定义的「退出分屏」，macOS 默认 `Cmd+Ctrl+W`；Windows/Linux 默认不绑定，因为 `Ctrl+Alt+W` 已被 `Mod+Alt+W` 占用。仅在有分屏时生效。
 - 侧栏：所有已分屏的会话行保持悬停填充色；聚焦行用选中色加左侧 1px clay 标线。
 - 非聚焦窗格：内容不透明度 0.58，头部底色按原型混合；终端沿用现有的非聚焦样式。

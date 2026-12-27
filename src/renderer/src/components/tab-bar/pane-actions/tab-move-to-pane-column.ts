@@ -53,6 +53,8 @@ export function moveTabToNewPaneColumn(args: {
   worktreeId?: string
   unifiedTabId: string
   groupId: string
+  /** The pane the new column opens beside; the tab's own pane by default. */
+  besideGroupId?: string
   direction: TabSplitDirection
   completion?: TabDropCompletion
 }): 'owner' | 'moved' | false {
@@ -70,13 +72,14 @@ export function moveTabToNewPaneColumn(args: {
   ) {
     return false
   }
+  const besideGroupId = args.besideGroupId ?? args.groupId
   if (
     dropTabThroughLayoutOwner(
       worktreeId,
       {
         kind: 'split',
         tabId: args.unifiedTabId,
-        groupId: args.groupId,
+        groupId: besideGroupId,
         direction: args.direction
       },
       args.completion
@@ -85,7 +88,7 @@ export function moveTabToNewPaneColumn(args: {
     return 'owner'
   }
   const moved = state.dropUnifiedTab(args.unifiedTabId, {
-    groupId: args.groupId,
+    groupId: besideGroupId,
     splitDirection: args.direction
   })
   if (moved) {
@@ -93,7 +96,7 @@ export function moveTabToNewPaneColumn(args: {
       kind: 'split',
       worktreeId,
       tabId: args.unifiedTabId,
-      targetGroupId: args.groupId,
+      targetGroupId: besideGroupId,
       splitDirection: args.direction
     })
   }

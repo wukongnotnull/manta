@@ -36,6 +36,7 @@ export type SessionRowMenuActions = {
   isPinned: boolean
   isUnread: boolean
   onRename: () => void
+  onOpenInSplit: () => void
   onOpenTerminal: () => void
   onClose: () => void
   onDelete: () => void
@@ -125,7 +126,9 @@ function SessionRowMenuItems({
       <Sub>
         <SubTrigger>{t('sidebar.projectSessions.openIn', 'Open in')}</SubTrigger>
         <SubContent>
-          <Item disabled>{t('sidebar.projectSessions.openInSplitView', 'Split view')}</Item>
+          <Item onSelect={actions.onOpenInSplit}>
+            {t('sidebar.projectSessions.openInSplitView', 'Split view')}
+          </Item>
           <Item disabled={!actions.unifiedTabId} onSelect={handleOpenInNewWindow}>
             {t('sidebar.projectSessions.openInNewWindow', 'New window')}
           </Item>

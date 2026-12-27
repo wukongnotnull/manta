@@ -24,6 +24,8 @@ import { useEditorGroupFileDropOwner } from '../editor/file-drop/use-editor-grou
 import { useBotForWorkspace } from '../bots/bot-workspace'
 import { BotPausedBanner } from '../bots/BotPausedBanner'
 import { useWindowBackdropActive } from '@/app-shell/appearance/window-backdrop'
+import { SessionSplitPaneHeader } from './split-view/SessionSplitPaneHeader'
+import { focusWorkspacePane } from '@/lib/workspace/split-view/focus-workspace-pane'
 import { SplitPaneLanding } from './landing/SplitPaneLanding'
 import {
   AllTabsElsewhereNotice,
@@ -169,7 +171,7 @@ export default function TabGroupPanel({
   const bot = useBotForWorkspace(reserveClosedExplorerToggleSpace ? worktreeId : null)
 
   const focusGroup = useCallback(() => {
-    useAppStore.getState().focusGroup(worktreeId, groupId)
+    focusWorkspacePane(worktreeId, groupId)
   }, [groupId, worktreeId])
 
   const closeGroup = useCallback(() => {
@@ -239,7 +241,12 @@ export default function TabGroupPanel({
       onFocusCapture={focusGroup}
     >
       {/* Each visible split needs its own strip; hidden workspaces keep only a height-preserving spacer so body overlay anchors stay exact with zero strip subscriptions. The shell-top strip is the removed window title row, so it renders nothing in either state. */}
-      {isShellTopStrip ? null : isVisible || quickCommandEditorOpen ? (
+      {isShellTopStrip ? (
+        // Chats carry the split controls in their own header.
+        isVisible && hasSplitGroups && !activeTabIsStructured ? (
+          <SessionSplitPaneHeader worktreeId={worktreeId} groupId={groupId} focused={isFocused} />
+        ) : null
+      ) : isVisible || quickCommandEditorOpen ? (
         <TabGroupHeaderStrip
           groupId={groupId}
           worktreeId={worktreeId}

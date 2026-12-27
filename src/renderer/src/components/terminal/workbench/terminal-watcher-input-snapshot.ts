@@ -11,5 +11,6 @@ export type TerminalWatcherInputSnapshot = Pick<
   | 'evictionExemptTerminalTabIds'
   | 'renderedActiveWorktreeId'
   | 'startupTerminalTabHold'
+  | 'visibleWorktreeIds'
   | 'workspaceSurfaceIds'
 >

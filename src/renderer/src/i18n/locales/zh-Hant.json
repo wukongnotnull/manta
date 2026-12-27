@@ -400,7 +400,9 @@
       "openTerminalInDir": "在終端機中開啟目錄",
       "renameSession": "重新命名對話",
       "revealCurrentSession": "定位目前對話",
-      "searchSessionsAndProjects": "搜尋對話與專案…"
+      "searchSessionsAndProjects": "搜尋對話與專案…",
+      "openInSplitView": "分割畫面",
+      "splitNeedsAnotherSession": "請選擇另一個工作階段進行分割"
     },
     "more": {
       "button": "更多",
@@ -26970,6 +26972,12 @@
       "web": {
         "pairFromTerminal": "若要將手機與此伺服器配對，請開啟終端機並執行 `orca pair --mobile`。"
       }
+    },
+    "sessionSplit": {
+      "close": "關閉分割畫面",
+      "expand": "展開分割畫面",
+      "showAll": "顯示所有分割畫面",
+      "showHidden": "顯示其餘 {{hidden}} 個"
     }
   },
   "dashboardPopout": {
@@ -29542,7 +29550,8 @@
       "pageSearch": "搜尋此頁面",
       "editorNavigateBack": "往回導覽",
       "editorNavigateForward": "往前導覽",
-      "editorGoToSymbolInWorkspace": "前往工作區中的符號"
+      "editorGoToSymbolInWorkspace": "前往工作區中的符號",
+      "tabExitSplitView": "結束分割畫面"
     },
     "group": {
       "global": "全域",

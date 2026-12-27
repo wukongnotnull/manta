@@ -34,7 +34,8 @@ export function useTerminalParkingFoundation(controller: TerminalEditorCloseCont
     renderedActiveWorktreeId,
     setActiveTab,
     tabs,
-    terminalWorktreeParkingTimersRef
+    terminalWorktreeParkingTimersRef,
+    visibleWorktreeIds
   } = controller
 
   useActiveTerminalRepair({
@@ -53,7 +54,7 @@ export function useTerminalParkingFoundation(controller: TerminalEditorCloseCont
   )
   const manuallyParkedTerminalWorktreeIds = useManualTerminalWorktreeParking({
     activeView,
-    renderedActiveWorktreeId
+    visibleWorktreeIds
   })
   const effectiveParkedTerminalWorktreeIds = useMemo(
     () =>

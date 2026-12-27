@@ -6,7 +6,14 @@ import EmulatorPane from './EmulatorPane'
 import { tabGroupBodyAnchorName } from '../tab-group/retained-pane/tab-group-body-anchor'
 import { useTabGroupOverlayFrame } from '../tab-group/retained-pane/use-tab-group-overlay-frame'
 import { PaneCard } from '../tab-group/panel/PaneCard'
-import { appStoreActions } from '@/store/actions'
+import {
+  WORKSPACE_SPLIT_KEYS,
+  hasSplitPanes,
+  selectExpandedGroupId,
+  selectFocusedGroupId,
+  shownGroups
+} from '@/lib/workspace/split-view/workspace-split-selectors'
+import { focusWorkspacePane } from '@/lib/workspace/split-view/focus-workspace-pane'
 
 const EMPTY_UNIFIED_TABS: readonly Tab[] = []
 const EMPTY_GROUPS: readonly TabGroup[] = []
@@ -72,18 +79,36 @@ const EmulatorPaneOverlayLayer = memo(function EmulatorPaneOverlayLayer({
   worktreeId: string
   isWorktreeActive: boolean
 }): React.JSX.Element {
-  const { unifiedTabs, groups, focusedGroupId } = useAppStoreFields(
-    ['unifiedTabsByWorktree', 'groupsByWorktree', 'activeGroupIdByWorktree'],
+  const {
+    unifiedTabs,
+    groups: allGroups,
+    focusedGroupId,
+    splitPanes
+  } = useAppStoreFields(
+    [
+      'unifiedTabsByWorktree',
+      'groupsByWorktree',
+      'activeGroupIdByWorktree',
+      ...WORKSPACE_SPLIT_KEYS
+    ],
     useShallow((state) => ({
       unifiedTabs: state.unifiedTabsByWorktree[worktreeId] ?? EMPTY_UNIFIED_TABS,
       groups: state.groupsByWorktree[worktreeId] ?? EMPTY_GROUPS,
-      focusedGroupId: state.activeGroupIdByWorktree[worktreeId]
+      focusedGroupId: selectFocusedGroupId(state, worktreeId),
+      splitPanes: hasSplitPanes(state, worktreeId)
     }))
   )
-  const focusGroup = appStoreActions.focusGroup
+  const expandedGroupId = useAppStoreFields(
+    ['groupsByWorktree', ...WORKSPACE_SPLIT_KEYS],
+    selectExpandedGroupId
+  )
+  const groups = useMemo(
+    () => shownGroups(allGroups, expandedGroupId),
+    [allGroups, expandedGroupId]
+  )
   const focusOwningGroup = useCallback(
-    (groupId: string) => focusGroup(worktreeId, groupId),
-    [focusGroup, worktreeId]
+    (groupId: string) => focusWorkspacePane(worktreeId, groupId),
+    [worktreeId]
   )
 
   const groupActiveTabById = useMemo(() => {
@@ -110,7 +135,7 @@ const EmulatorPaneOverlayLayer = memo(function EmulatorPaneOverlayLayer({
             tab={tab}
             groupId={tab.groupId}
             isActive={isActive}
-            unfocusedSplitGroup={groups.length > 1 && tab.groupId !== focusedGroupId}
+            unfocusedSplitGroup={splitPanes && tab.groupId !== focusedGroupId}
             onFocusOwningGroup={focusOwningGroup}
           />
         )

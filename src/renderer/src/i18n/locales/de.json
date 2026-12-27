@@ -383,6 +383,10 @@
       "botRemoved": "Bot gelöscht",
       "botUnavailable": "Bot konnte nicht geladen werden",
       "workspaceRemoved": "Quell-Arbeitsbereich entfernt"
+    },
+    "projectSessions": {
+      "openInSplitView": "Geteilte Ansicht",
+      "splitNeedsAnotherSession": "Wähle eine andere Sitzung für die geteilte Ansicht"
     }
   },
   "app": {
@@ -26728,6 +26732,12 @@
       "web": {
         "pairFromTerminal": "Um ein Smartphone mit diesem Server zu koppeln, öffne ein Terminal und führe `orca pair --mobile` aus."
       }
+    },
+    "sessionSplit": {
+      "close": "Geteilte Ansicht schließen",
+      "expand": "Geteilte Ansicht erweitern",
+      "showAll": "Alle geteilten Ansichten anzeigen",
+      "showHidden": "{{hidden}} ausgeblendete anzeigen"
     }
   },
   "dashboardPopout": {
@@ -29565,7 +29575,8 @@
       "pageSearch": "Diese Seite durchsuchen",
       "editorNavigateBack": "Zurück navigieren",
       "editorNavigateForward": "Vorwärts navigieren",
-      "editorGoToSymbolInWorkspace": "Zu Symbol im Arbeitsbereich wechseln"
+      "editorGoToSymbolInWorkspace": "Zu Symbol im Arbeitsbereich wechseln",
+      "tabExitSplitView": "Geteilte Ansicht beenden"
     },
     "group": {
       "global": "Global",

@@ -54,6 +54,7 @@ export function useTerminalWatcherEffects(controller: TerminalColdActivationCont
     terminalProviderSnapshotCapabilityRevision,
     terminalSshParkingEnabled,
     terminalTitleSnapshotAuthorityEnabled,
+    visibleWorktreeIds,
     workspaceSessionReady,
     workspaceSurfaceIdSet,
     workspaceSurfaceIds
@@ -74,6 +75,7 @@ export function useTerminalWatcherEffects(controller: TerminalColdActivationCont
       evictionExemptTerminalTabIds,
       renderedActiveWorktreeId,
       startupTerminalTabHold,
+      visibleWorktreeIds,
       workspaceSurfaceIds
     }
     const dirty = takeChangedWorkspaces()
@@ -102,13 +104,10 @@ export function useTerminalWatcherEffects(controller: TerminalColdActivationCont
       }
       if (
         previous.activeView !== activeView ||
-        previous.renderedActiveWorktreeId !== renderedActiveWorktreeId
+        previous.visibleWorktreeIds !== visibleWorktreeIds
       ) {
-        if (previous.renderedActiveWorktreeId) {
-          dirty.add(previous.renderedActiveWorktreeId)
-        }
-        if (renderedActiveWorktreeId) {
-          dirty.add(renderedActiveWorktreeId)
+        for (const id of [...previous.visibleWorktreeIds, ...visibleWorktreeIds]) {
+          dirty.add(id)
         }
       }
       if (previous.startupTerminalTabHold !== startupTerminalTabHold) {
@@ -182,7 +181,7 @@ export function useTerminalWatcherEffects(controller: TerminalColdActivationCont
       if (!anyMountedWorktreeHasLayout && mountedWorktreeIdsRef.current.has(workspaceId)) {
         const mountedParkedTabIds = new Set<string>()
         parkedTabIds = mountedParkedTabIds
-        const isVisible = activeView === 'terminal' && workspaceId === renderedActiveWorktreeId
+        const isVisible = activeView === 'terminal' && visibleWorktreeIds.includes(workspaceId)
         const shouldMeasureHiddenWorktree =
           !isVisible && measurableBackgroundWorktreeIdsRef.current.has(workspaceId)
         const parked =
@@ -274,6 +273,7 @@ export function useTerminalWatcherEffects(controller: TerminalColdActivationCont
     terminalProviderSnapshotCapabilityRevision,
     terminalSshParkingEnabled,
     terminalTitleSnapshotAuthorityEnabled,
+    visibleWorktreeIds,
     workspaceSessionReady,
     workspaceSurfaceIdSet,
     workspaceSurfaceIds

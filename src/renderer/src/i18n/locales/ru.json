@@ -437,6 +437,10 @@
       "botRemoved": "Бот удалён",
       "botUnavailable": "Не удалось загрузить бота",
       "workspaceRemoved": "Исходное рабочее пространство удалено"
+    },
+    "projectSessions": {
+      "openInSplitView": "Разделённый вид",
+      "splitNeedsAnotherSession": "Выберите другой сеанс для разделённого вида"
     }
   },
   "app": {
@@ -27704,6 +27708,12 @@
       "web": {
         "pairFromTerminal": "Чтобы связать телефон с этим сервером, откройте терминал и выполните `orca pair --mobile`."
       }
+    },
+    "sessionSplit": {
+      "close": "Закрыть разделённый вид",
+      "expand": "Развернуть разделённый вид",
+      "showAll": "Показать все панели",
+      "showHidden": "Показать скрытые: {{hidden}}"
     }
   },
   "dashboardPopout": {
@@ -30391,7 +30401,8 @@
       "pageSearch": "Поиск по этой странице",
       "editorNavigateBack": "Перейти назад",
       "editorNavigateForward": "Перейти вперёд",
-      "editorGoToSymbolInWorkspace": "Перейти к символу в рабочей области"
+      "editorGoToSymbolInWorkspace": "Перейти к символу в рабочей области",
+      "tabExitSplitView": "Выйти из разделённого вида"
     },
     "group": {
       "browser": "Браузер",

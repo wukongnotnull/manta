@@ -25936,6 +25936,12 @@
       "web": {
         "pairFromTerminal": "要将手机与此服务器配对，请打开终端并运行 `orca pair --mobile`。"
       }
+    },
+    "sessionSplit": {
+      "close": "关闭分屏",
+      "expand": "展开分屏",
+      "showAll": "显示所有分屏",
+      "showHidden": "显示其余 {{hidden}} 个"
     }
   },
   "dashboardPopout": {
@@ -27020,7 +27026,9 @@
       "openTerminalInDir": "在终端中打开目录",
       "renameSession": "重命名会话",
       "revealCurrentSession": "定位当前会话",
-      "searchSessionsAndProjects": "搜索会话与项目…"
+      "searchSessionsAndProjects": "搜索会话与项目…",
+      "openInSplitView": "分屏",
+      "splitNeedsAnotherSession": "请选择另一个会话进行分屏"
     },
     "more": {
       "button": "更多",
@@ -29629,7 +29637,8 @@
       "pageSearch": "在此页面中搜索",
       "editorNavigateBack": "后退导航",
       "editorNavigateForward": "前进导航",
-      "editorGoToSymbolInWorkspace": "转到工作区中的符号"
+      "editorGoToSymbolInWorkspace": "转到工作区中的符号",
+      "tabExitSplitView": "退出分屏"
     },
     "group": {
       "global": "全局",

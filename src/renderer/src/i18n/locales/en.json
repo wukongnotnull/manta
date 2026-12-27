@@ -440,7 +440,8 @@
       "copySessionId": "Copy session ID",
       "nestUnder": "Nest under",
       "keepAwake": "Keep awake for this session",
-      "archiveSession": "Archive"
+      "archiveSession": "Archive",
+      "splitNeedsAnotherSession": "Choose another session for split view"
     },
     "usage": {
       "title": "Agent usage",
@@ -27139,6 +27140,12 @@
       "web": {
         "pairFromTerminal": "To pair a phone with this server, open a terminal and run `orca pair --mobile`."
       }
+    },
+    "sessionSplit": {
+      "close": "Close split view",
+      "expand": "Expand split view",
+      "showAll": "Show all split views",
+      "showHidden": "Show {{hidden}} hidden"
     }
   },
   "dashboardPopout": {
@@ -30000,7 +30007,8 @@
       "pageSearch": "Search this page",
       "editorNavigateBack": "Navigate back",
       "editorNavigateForward": "Navigate forward",
-      "editorGoToSymbolInWorkspace": "Go to symbol in workspace"
+      "editorGoToSymbolInWorkspace": "Go to symbol in workspace",
+      "tabExitSplitView": "Exit split view"
     },
     "group": {
       "global": "Global",

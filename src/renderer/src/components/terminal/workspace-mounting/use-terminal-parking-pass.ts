@@ -35,7 +35,7 @@ export function useTerminalParkingPass(
     parkedCaptureDoneRef,
     pairedRuntimeParkingEnvironmentIds,
     pendingStartupByTabId,
-    renderedActiveWorktreeId,
+    visibleWorktreeIds,
     setEvictionExemptTerminalTabIds,
     setForceParkedTerminalWorktreeIds,
     setParkedTerminalWorktreeIds,
@@ -70,13 +70,10 @@ export function useTerminalParkingPass(
     if (previous) {
       if (
         previous.activeView !== activeView ||
-        previous.renderedActiveWorktreeId !== renderedActiveWorktreeId
+        previous.visibleWorktreeIds !== visibleWorktreeIds
       ) {
-        if (previous.renderedActiveWorktreeId) {
-          dirty.add(previous.renderedActiveWorktreeId)
-        }
-        if (renderedActiveWorktreeId) {
-          dirty.add(renderedActiveWorktreeId)
+        for (const id of [...previous.visibleWorktreeIds, ...visibleWorktreeIds]) {
+          dirty.add(id)
         }
       }
       if (previous.activityTerminalPortals !== activityTerminalPortals) {
@@ -292,7 +289,7 @@ export function useTerminalParkingPass(
     parkedCaptureDoneRef,
     pendingStartupByTabId,
     pairedRuntimeParkingEnvironmentIds,
-    renderedActiveWorktreeId,
+    visibleWorktreeIds,
     setEvictionExemptTerminalTabIds,
     setForceParkedTerminalWorktreeIds,
     setParkedTerminalWorktreeIds,

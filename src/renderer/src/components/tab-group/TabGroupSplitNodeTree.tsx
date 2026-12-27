@@ -1,4 +1,5 @@
 import type { TabGroupLayoutNode } from '../../../../shared/workspace-layout/tab-groups/tab-types'
+import { cn } from '@/lib/class-names'
 import TabGroupPanel from './TabGroupPanel'
 import {
   ALL_OUTER_EDGES,
@@ -12,9 +13,21 @@ import { isPersonWorkspaceKey } from '../../../../shared/workspace/identity/pers
 import { ResizeHandle } from '../pane-resize/PaneSplitResizeHandle'
 import { MIN_SPLIT_RATIO } from '../pane-resize/pane-split-drag-ratio'
 import { appStoreActions } from '@/store/actions'
+import { useAppStoreFields } from '@/store/use-app-store-keys'
+import {
+  WORKSPACE_SPLIT_KEYS,
+  isSplitColumn,
+  selectExpandedGroupId
+} from '@/lib/workspace/split-view/workspace-split-selectors'
 
 // A tab floor, both scroll buttons, + and pane actions.
 const STRIP_FLOOR_WIDTH = 160
+
+function layoutHasGroup(node: TabGroupLayoutNode, groupId: string | null): boolean {
+  return node.type === 'leaf'
+    ? node.groupId === groupId
+    : layoutHasGroup(node.first, groupId) || layoutHasGroup(node.second, groupId)
+}
 
 function SplitNode({
   node,
@@ -23,6 +36,7 @@ function SplitNode({
   focusedGroupId,
   isWorktreeActive,
   hasSplitGroups,
+  expandedGroupId,
   edgesByGroupId,
   reservedTopRightWidth,
   touchesTopRight,
@@ -36,6 +50,8 @@ function SplitNode({
   focusedGroupId?: string
   isWorktreeActive: boolean
   hasSplitGroups: boolean
+  /** The pane filling the row; branches without it stay mounted but take no room. */
+  expandedGroupId: string | null
   edgesByGroupId: ReadonlyMap<string, TabGroupEdgeTouch>
   reservedTopRightWidth: number | undefined
   touchesTopRight: boolean
@@ -81,12 +97,18 @@ function SplitNode({
       ? reservedTopRightWidth + STRIP_FLOOR_WIDTH
       : undefined
 
+  const hidesFirst = expandedGroupId !== null && !layoutHasGroup(node.first, expandedGroupId)
+  const hidesSecond = expandedGroupId !== null && !layoutHasGroup(node.second, expandedGroupId)
+
   return (
     <div
       className="flex flex-1 min-w-0 min-h-0 overflow-hidden"
       style={{ flexDirection: isHorizontal ? 'row' : 'column' }}
     >
-      <div className="flex min-w-0 min-h-0 overflow-hidden" style={{ flex: `${ratio} 1 0%` }}>
+      <div
+        className={cn('flex min-w-0 min-h-0 overflow-hidden', hidesFirst && 'hidden')}
+        style={{ flex: `${ratio} 1 0%` }}
+      >
         <SplitNode
           node={node.first}
           nodePath={nodePath.length > 0 ? `${nodePath}.first` : 'first'}
@@ -94,6 +116,7 @@ function SplitNode({
           focusedGroupId={focusedGroupId}
           isWorktreeActive={isWorktreeActive}
           hasSplitGroups={hasSplitGroups}
+          expandedGroupId={expandedGroupId}
           edgesByGroupId={edgesByGroupId}
           reservedTopRightWidth={reservedTopRightWidth}
           touchesTopRight={touchesTopRight && !isHorizontal}
@@ -102,22 +125,24 @@ function SplitNode({
           hoveredTabInsertion={hoveredTabInsertion}
         />
       </div>
-      <ResizeHandle
-        direction={node.direction}
-        ratio={ratio}
-        // Groups resize from a 1px seam whose grab area reaches past the line.
-        gutter
-        // Hidden strips unmount; re-arm tab-row measurement when the workspace reveals.
-        avoidTabRows={isHorizontal && isWorktreeActive}
-        secondPaneMinWidth={secondPaneMinWidth}
-        layoutKey={node.second}
-        onResizeStart={() => recordFeatureInteraction('terminal-panes')}
-        onRatioChange={(nextRatio) =>
-          setGroupRatioThroughLayoutOwner(worktreeId, nodePath, nextRatio)
-        }
-      />
+      {hidesFirst || hidesSecond ? null : (
+        <ResizeHandle
+          direction={node.direction}
+          ratio={ratio}
+          // Groups resize from a 1px seam whose grab area reaches past the line.
+          gutter
+          // Hidden strips unmount; re-arm tab-row measurement when the workspace reveals.
+          avoidTabRows={isHorizontal && isWorktreeActive}
+          secondPaneMinWidth={secondPaneMinWidth}
+          layoutKey={node.second}
+          onResizeStart={() => recordFeatureInteraction('terminal-panes')}
+          onRatioChange={(nextRatio) =>
+            setGroupRatioThroughLayoutOwner(worktreeId, nodePath, nextRatio)
+          }
+        />
+      )}
       <div
-        className="flex min-w-0 min-h-0 overflow-hidden"
+        className={cn('flex min-w-0 min-h-0 overflow-hidden', hidesSecond && 'hidden')}
         style={{
           flex: `${1 - ratio} 1 0%`,
           minWidth:
@@ -133,6 +158,7 @@ function SplitNode({
           focusedGroupId={focusedGroupId}
           isWorktreeActive={isWorktreeActive}
           hasSplitGroups={hasSplitGroups}
+          expandedGroupId={expandedGroupId}
           edgesByGroupId={edgesByGroupId}
           reservedTopRightWidth={reservedTopRightWidth}
           touchesTopRight={touchesTopRight && isHorizontal}
@@ -167,8 +193,16 @@ export function TabGroupSplitNodeTree({
   /** Off for scratch workspaces (the floating panel) whose markdown is not a review surface. */
   markdownAnnotationsEnabled?: boolean
 }): React.JSX.Element {
-  const hasSplitGroups = layout.type === 'split'
+  const inSplitColumn = useAppStoreFields(WORKSPACE_SPLIT_KEYS, (state) =>
+    isSplitColumn(state, worktreeId)
+  )
+  const expandedGroupId = useAppStoreFields(
+    ['groupsByWorktree', ...WORKSPACE_SPLIT_KEYS],
+    selectExpandedGroupId
+  )
+  const hasSplitGroups = layout.type === 'split' || inSplitColumn
   const edgesByGroupId = resolveTabGroupEdgesById(layout)
+  const hiddenBeside = layoutHasGroup(layout, expandedGroupId) ? expandedGroupId : null
   return (
     <SplitNode
       node={layout}
@@ -177,6 +211,7 @@ export function TabGroupSplitNodeTree({
       focusedGroupId={focusedGroupId}
       isWorktreeActive={isWorktreeActive}
       hasSplitGroups={hasSplitGroups}
+      expandedGroupId={hiddenBeside}
       edgesByGroupId={edgesByGroupId}
       reservedTopRightWidth={reservedTopRightWidth}
       touchesTopRight

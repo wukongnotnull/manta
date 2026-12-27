@@ -3,6 +3,7 @@ import type { AppState } from '../../types'
 import type { UISliceCore } from './ui-slice-contract-core'
 import type { UISliceContextual } from './ui-slice-contract-contextual'
 import type { ChatDockActions } from './ui-slice-dock-actions'
+import type { WorkspaceSplitActions } from './ui-slice-workspace-split-actions'
 import type {
   UISlicePersistence,
   UISlicePreferences,
@@ -12,6 +13,7 @@ import type {
 export type UISlice = UISliceCore &
   UISliceContextual &
   ChatDockActions &
+  WorkspaceSplitActions &
   UISlicePreferences &
   UISliceSurfaces &
   UISlicePersistence
