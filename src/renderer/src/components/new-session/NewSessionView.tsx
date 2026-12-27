@@ -285,7 +285,7 @@ export default function NewSessionView({
                 <div className="relative flex min-w-0 flex-1 flex-col">
                   <div
                     data-pane-window-header=""
-                    className="absolute inset-x-0 top-0 z-20 flex h-[var(--orca-pane-title-height)] items-center border-b border-chat-composer-border px-2"
+                    className="absolute inset-x-0 top-0 z-20 flex h-[var(--orca-pane-title-height)] items-center px-2"
                   >
                     {reserveHeaderSpace ? <CollapsedSidebarHeaderSpacer /> : null}
                     {!dockVisible ? (
