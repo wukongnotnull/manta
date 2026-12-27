@@ -18,7 +18,6 @@ import {
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { useDeleteOrcaChat } from '@/lib/agent-session/chat-deletion/orca-chat-delete'
-import { cn } from '@/lib/class-names'
 import { isImeCompositionKeyDown } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { closeSplitPane, toggleExpandedPane } from '@/lib/workspace/split-view/close-split-pane'
 import { focusWorkspacePane } from '@/lib/workspace/split-view/focus-workspace-pane'
@@ -192,9 +191,14 @@ export function SessionSplitPaneExpandButton({
   groupId
 }: PaneProps): React.JSX.Element {
   const t = useTranslate()
-  const keys = ['groupsByWorktree', ...WORKSPACE_SPLIT_KEYS] as const
-  const expanded = useAppStoreFields(keys, (state) => selectExpandedGroupId(state) === groupId)
-  const paneCount = useAppStoreFields(keys, countSplitPanes)
+  const expanded = useAppStoreFields(
+    ['groupsByWorktree', ...WORKSPACE_SPLIT_KEYS],
+    (state) => selectExpandedGroupId(state) === groupId
+  )
+  const paneCount = useAppStoreFields(
+    ['groupsByWorktree', ...WORKSPACE_SPLIT_KEYS],
+    countSplitPanes
+  )
   const showHidden = t('components.sessionSplit.showHidden', 'Show {{hidden}} hidden', {
     hidden: paneCount - 1
   })
@@ -206,7 +210,6 @@ export function SessionSplitPaneExpandButton({
       type="button"
       variant="ghost-muted"
       size={expanded ? 'xs' : 'icon-xs'}
-      className={cn(expanded && 'gap-1')}
       aria-label={expanded ? showHidden : label}
       title={label}
       onPointerDown={(event) => event.stopPropagation()}

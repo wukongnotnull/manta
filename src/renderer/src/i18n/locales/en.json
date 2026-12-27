@@ -7287,8 +7287,6 @@
             "3da7445c84": "Rename file {{value0}}"
           },
           "EditorFileTabContextMenu": {
-            "52ce4f4605": "Copy Relative Path",
-            "5b85754786": "Copy Path",
             "bfd5797ef4": "Open Markdown Preview",
             "ba1369dd24": "Close All Editor Tabs",
             "1ba8492c5b": "Close",

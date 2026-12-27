@@ -6109,8 +6109,6 @@
             "3da7445c84": "Cambiar el nombre del archivo {{value0}}"
           },
           "EditorFileTabContextMenu": {
-            "52ce4f4605": "Copiar ruta relativa",
-            "5b85754786": "Copiar ruta",
             "bfd5797ef4": "Abrir vista previa de Markdown",
             "ba1369dd24": "Cerrar todas las pestañas del editor",
             "1ba8492c5b": "Cerrar",

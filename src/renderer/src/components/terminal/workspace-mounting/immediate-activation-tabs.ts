@@ -12,9 +12,9 @@ export function collectImmediateActivationTerminalTabIds(args: {
   worktreeTabs: readonly Pick<TerminalTab, 'id'>[]
   worktreeGroups: readonly Pick<TabGroup, 'activeTabId'>[]
   unifiedTabs: readonly Pick<Tab, 'id' | 'contentType' | 'entityId'>[]
-  activeTabId: string | null
+  currentActiveTabId: string | null
   rememberedActiveTabId: string | null | undefined
-  activeTabType: string | undefined
+  currentActiveTabType: string | undefined
   activityTerminalPortals: readonly Pick<ActivityTerminalPortalTarget, 'worktreeId' | 'tabId'>[]
   pendingStartupByTabId: Readonly<Record<string, unknown>>
 }): Set<string> {
@@ -33,9 +33,9 @@ export function collectImmediateActivationTerminalTabIds(args: {
         immediateTabIds.add(activeUnifiedTab.entityId)
       }
     }
-  } else if (args.activeTabType === 'terminal') {
-    if (args.activeTabId) {
-      immediateTabIds.add(args.activeTabId)
+  } else if (args.currentActiveTabType === 'terminal') {
+    if (args.currentActiveTabId) {
+      immediateTabIds.add(args.currentActiveTabId)
     }
     if (args.rememberedActiveTabId) {
       immediateTabIds.add(args.rememberedActiveTabId)
@@ -72,9 +72,9 @@ export function revealSplitColumnTabs(controller: TerminalParkingFoundation): vo
         worktreeTabs,
         worktreeGroups: controller.groupsByWorktree[worktreeId] ?? [],
         unifiedTabs: useAppStore.getState().unifiedTabsByWorktree[worktreeId] ?? [],
-        activeTabId: null,
+        currentActiveTabId: null,
         rememberedActiveTabId: controller.activeTabIdByWorktree[worktreeId],
-        activeTabType: 'terminal',
+        currentActiveTabType: 'terminal',
         activityTerminalPortals: controller.activityTerminalPortals,
         pendingStartupByTabId: controller.pendingStartupByTabId
       })

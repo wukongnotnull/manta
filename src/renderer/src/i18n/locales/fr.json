@@ -6738,8 +6738,6 @@
             "3da7445c84": "Renommer le fichier {{value0}}"
           },
           "EditorFileTabContextMenu": {
-            "52ce4f4605": "Copier le chemin relatif",
-            "5b85754786": "Copier le chemin",
             "bfd5797ef4": "Ouvrir l'aperçu Markdown",
             "ba1369dd24": "Fermer tous les onglets de l'éditeur",
             "1ba8492c5b": "Fermer",

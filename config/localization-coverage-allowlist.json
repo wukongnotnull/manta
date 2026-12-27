@@ -315,6 +315,34 @@
     "count": 1
   },
   {
+    "filePath": "src/renderer/src/components/sidebar/worktree-list/controls/SidebarGroupAndSortMenu.tsx",
+    "kind": "object-property:label",
+    "text": "1d",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/sidebar/worktree-list/controls/SidebarGroupAndSortMenu.tsx",
+    "kind": "object-property:label",
+    "text": "3d",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/sidebar/worktree-list/controls/SidebarGroupAndSortMenu.tsx",
+    "kind": "object-property:label",
+    "text": "7d",
+    "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/sidebar/worktree-list/controls/SidebarGroupAndSortMenu.tsx",
+    "kind": "object-property:label",
+    "text": "30d",
+    "dynamic": false,
+    "count": 1
+  },
+  {
     "filePath": "src/shared/bots/bot-create-offer-view.ts",
     "kind": "object-property:label",
     "text": "watches",

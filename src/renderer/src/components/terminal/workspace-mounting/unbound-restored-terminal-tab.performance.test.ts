@@ -134,9 +134,9 @@ it('defers never-viewed restored tabs with gone PTYs and skips unchanged retaine
           { id: `chat-tab-${i}`, contentType: 'agent-session', entityId: `session-${i}` },
           { id: `term-unified-${i}`, contentType: 'terminal', entityId: tabId }
         ],
-        activeTabId: tabId,
+        currentActiveTabId: tabId,
         rememberedActiveTabId: tabId,
-        activeTabType: 'agent-session',
+        currentActiveTabType: 'agent-session',
         activityTerminalPortals: [],
         pendingStartupByTabId: state.pendingStartupByTabId
       })
@@ -199,9 +199,9 @@ it('defers never-viewed restored tabs with gone PTYs and skips unchanged retaine
         unifiedTabs: [
           { id: `chat-${emptyWorktreeId}`, contentType: 'agent-session', entityId: emptyWorktreeId }
         ],
-        activeTabId: null,
+        currentActiveTabId: null,
         rememberedActiveTabId: null,
-        activeTabType: 'agent-session',
+        currentActiveTabType: 'agent-session',
         activityTerminalPortals: [],
         pendingStartupByTabId: state.pendingStartupByTabId
       })
@@ -290,9 +290,9 @@ it('defers never-viewed restored tabs with gone PTYs and skips unchanged retaine
         { id: 'chat-tab-0', contentType: 'agent-session', entityId: 'session-0' },
         { id: 'term-unified-0', contentType: 'terminal', entityId: 'tab-0' }
       ],
-      activeTabId: 'tab-0',
+      currentActiveTabId: 'tab-0',
       rememberedActiveTabId: 'tab-0',
-      activeTabType: 'terminal',
+      currentActiveTabType: 'terminal',
       activityTerminalPortals: [],
       pendingStartupByTabId: state.pendingStartupByTabId
     })

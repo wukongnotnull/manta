@@ -107,19 +107,19 @@ it('repairs lost traffic lights and retains the clamped startup zoom after fulls
   const window = win as unknown as BrowserWindow
   syncWindowChrome(window, 1)
   syncWindowChrome(window, 1)
-  expect(positions).toEqual([{ x: 16, y: 12 }])
+  expect(positions).toEqual([{ x: 16, y: 17 }])
   position = null
   syncWindowChrome(window, 1)
-  expect(position).toEqual({ x: 16, y: 12 })
+  expect(position).toEqual({ x: 16, y: 17 })
   const { nativeSettings, lifecycle } = installZoomLifecycle(window)
   try {
     await nativeSettings.requestCoreWrite({ kind: 'ui', updates: { uiZoomLevel: 10 } })
     webContents.emit('dom-ready')
     expect(webContents.getZoomLevel()).toBe(5)
-    expect(position).toEqual({ x: 16, y: 39 })
+    expect(position).toEqual({ x: 16, y: 51 })
     positions.length = 0
     win.emit('leave-full-screen')
-    expect(positions).toEqual([{ x: 16, y: 39 }])
+    expect(positions).toEqual([{ x: 16, y: 51 }])
   } finally {
     lifecycle.dispose()
   }

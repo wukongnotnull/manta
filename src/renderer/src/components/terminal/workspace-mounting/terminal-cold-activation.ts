@@ -90,9 +90,9 @@ export function applyTerminalColdActivation(controller: TerminalParkingFoundatio
       worktreeTabs,
       worktreeGroups: groupsByWorktree[renderedActiveWorktreeId] ?? [],
       unifiedTabs: storeState.unifiedTabsByWorktree[renderedActiveWorktreeId] ?? [],
-      activeTabId,
+      currentActiveTabId: activeTabId,
       rememberedActiveTabId: activeTabIdByWorktree[renderedActiveWorktreeId],
-      activeTabType: storeState.activeTabType,
+      currentActiveTabType: storeState.activeTabType,
       activityTerminalPortals,
       pendingStartupByTabId
     })

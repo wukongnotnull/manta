@@ -1263,14 +1263,6 @@
           }
         }
       },
-      "tab": {
-        "bar": {
-          "EditorFileTabContextMenu": {
-            "52ce4f4605": "Copy Relative Path",
-            "5b85754786": "Copy Path"
-          }
-        }
-      },
       "task": {
         "project": {
           "source": {

@@ -180,7 +180,6 @@
 1 src/renderer/src/components/native-chat/messages/agent-senders/use-cross-host-sender-bot.ts:wildcard
 1 src/renderer/src/components/native-chat/messages/notices/use-native-chat-structured-pane-notices.ts:wildcard
 1 src/renderer/src/components/native-chat/pane/actions/NativeChatPaneHeader.tsx:wildcard
-1 src/renderer/src/components/native-chat/pane/actions/NativeChatResumeInCliButton.tsx:wildcard
 1 src/renderer/src/components/native-chat/pane/ownership/use-native-chat-tab-owner.ts:wildcard
 2 src/renderer/src/components/native-chat/pane/ownership/use-structured-agent-session-host-label.ts:wildcard
 1 src/renderer/src/components/native-chat/pane/routing/NativeChatSurfaceHost.tsx:wildcard
