@@ -77,7 +77,7 @@ function checkChrome({ drawn, zoom }) {
       document.querySelectorAll('.titlebar-icon-button,.sidebar-toggle').length >= 3,
     'Missing title bar actions'
   )
-  // Drawn buttons span --app-header-height (40px here, 36px upstream); the overlay
+  // Drawn buttons span --app-header-height (45px here, 36px upstream); the overlay
   // stops above the header's 1px bottom line.
   const headerHeight = Number.parseFloat(
     getComputedStyle(document.documentElement).getPropertyValue('--app-header-height')

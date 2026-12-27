@@ -665,7 +665,7 @@
   /* How far a split divider's invisible grab area reaches past its visible line. */
   --divider-grab-reach: 7px;
   --divider-hover-delay: 200ms;
-  --app-header-height: 40px;
+  --app-header-height: 45px;
   /* The app-rail shell: header row, rail, list, right sidebar, gutter and status bar share the sidebar color. */
   --shell-frame: var(--worktree-sidebar);
   --shell-card-radius: var(--radius-xl);
@@ -2954,12 +2954,14 @@ html.native-shell .app-layout {
   -webkit-app-region: drag;
 }
 
-/* Reserve the same 36px header height for macOS traffic lights and sidebar chrome. */
+/* Reserve the header row for macOS traffic lights and sidebar chrome. The extra top 1px mirrors the pane card's
+   transparent border, so these controls share the window-top pane header's center line. */
 .titlebar-left {
   position: relative;
   z-index: 31;
-  height: var(--app-header-height);
-  min-height: var(--app-header-height);
+  height: calc(var(--app-header-height) + 1px);
+  min-height: calc(var(--app-header-height) + 1px);
+  padding-top: 1px;
   display: flex;
   flex-direction: row;
   align-items: center;
