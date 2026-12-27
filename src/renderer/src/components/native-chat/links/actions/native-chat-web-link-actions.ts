@@ -14,6 +14,7 @@ import {
 } from '@/lib/browser/navigation/http-link-destinations'
 import type { HttpLinkSourceOwner } from '@/lib/browser/navigation/http-link-routing'
 import { beginLinkOpenRequest } from '@/lib/links/link-open-request'
+import { openUrlInChatDock } from '../../dock-zones/chat-dock-web-open'
 import type { NativeChatFileLinkContext } from './native-chat-file-link-context'
 
 export type NativeChatWebLinkDeps = {
@@ -45,17 +46,25 @@ export function openNativeChatWebLink(
     NativeChatWebLinkDeps,
     'worktreeId' | 'sourceOwner' | 'sourceTabId' | 'openWebInOwnerWindow'
   >,
-  destination: HttpLinkDestination | undefined,
-  openInSourceGroup = false
+  destination: HttpLinkDestination | undefined
 ): void {
-  if (destination === 'orca' && !openInSourceGroup && deps.openWebInOwnerWindow?.(url)) {
-    beginLinkOpenRequest()
-    return
+  if (destination === 'orca') {
+    if (deps.openWebInOwnerWindow?.(url)) {
+      beginLinkOpenRequest()
+      return
+    }
+    if (
+      deps.sourceOwner.kind === 'local' &&
+      deps.sourceTabId &&
+      openUrlInChatDock(deps.sourceTabId, url, deps.worktreeId)
+    ) {
+      beginLinkOpenRequest()
+      return
+    }
   }
   openRoutedHttpLink(url, {
     worktreeId: deps.worktreeId,
     ...(deps.sourceTabId ? { sourceTabId: deps.sourceTabId } : {}),
-    ...(openInSourceGroup ? { openInSourceGroup: true } : {}),
     sourceOwner: deps.sourceOwner,
     modifierHeld: false,
     ...(destination ? { forceDestination: destination } : {})
@@ -96,11 +105,7 @@ export function handleNativeChatWebLink(
     destination: url,
     kind: 'url',
     restoreFocus: deps.restoreFocus,
-    ...buildHttpLinkActions(deps.destinations, open, {
-      ...deps,
-      url,
-      openInSourceGroup: () => openNativeChatWebLink(url, deps, 'orca', true)
-    })
+    ...buildHttpLinkActions(deps.destinations, open)
   })
   return true
 }

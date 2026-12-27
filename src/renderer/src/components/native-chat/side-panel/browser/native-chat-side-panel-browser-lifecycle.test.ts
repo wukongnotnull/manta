@@ -1,8 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store'
 import { markHydratedBrowserPageHandles } from '@/store/slices/browser/hosts/browser-initialization-presentation-ownership'
 import type { BrowserWorkspace } from '../../../../../../shared/browser/workspaces/browser-workspace-types'
-import { closeNativeChatSidePanelBrowsers } from './native-chat-side-panel-browser'
+import {
+  closeNativeChatSidePanelBrowsers,
+  navigateNativeChatSidePanelBrowser
+} from './native-chat-side-panel-browser'
 
 const WORKSPACE = 'wt-1'
 const OWNER = 'local:session-1'
@@ -39,6 +42,7 @@ function resetStore(): void {
 }
 
 afterEach(() => {
+  vi.unstubAllGlobals()
   resetStore()
 })
 
@@ -62,5 +66,33 @@ describe('embedded browser close ownership', () => {
     const rows = useAppStore.getState().browserTabsByWorktree[WORKSPACE] ?? []
     expect(rows.some((workspace) => workspace.id === 'browser-1')).toBe(false)
     expect(rows.some((workspace) => workspace.id === 'browser-2')).toBe(true)
+  })
+
+  it('navigates the session backing instead of creating another browser', () => {
+    resetStore()
+    vi.stubGlobal('window', { dispatchEvent: vi.fn() })
+
+    expect(
+      navigateNativeChatSidePanelBrowser(
+        WORKSPACE,
+        { ownerSessionKey: OWNER, ownerTabId: 'chat-tab' },
+        'https://example.com/docs'
+      )
+    ).toBe(true)
+    const created = useAppStore.getState().browserTabsByWorktree[WORKSPACE]?.[0]
+    expect(created?.embeddedOwnerSessionKey).toBe(OWNER)
+    expect(created?.url).toBe('https://example.com/docs')
+
+    expect(
+      navigateNativeChatSidePanelBrowser(
+        WORKSPACE,
+        { ownerSessionKey: OWNER, ownerTabId: 'chat-tab' },
+        'https://example.com/other'
+      )
+    ).toBe(true)
+    const rows = useAppStore.getState().browserTabsByWorktree[WORKSPACE] ?? []
+    expect(rows).toHaveLength(1)
+    expect(rows[0]?.id).toBe(created?.id)
+    expect(rows[0]?.url).toBe('https://example.com/other')
   })
 })

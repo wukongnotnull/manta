@@ -2,6 +2,7 @@ import { ownWorkspaceValues } from '@/lib/workspace/ownership/own-workspace-entr
 import { ORCA_BROWSER_BLANK_URL } from '../../../../../../shared/browser/browser-blank-page'
 import type { BrowserWorkspace } from '../../../../../../shared/browser/workspaces/browser-workspace-types'
 import { DRAFT_EMBEDDED_OWNER_SESSION_KEY } from '../../../../../../shared/native-chat/embedded-owner-session-key'
+import { requestBrowserFocus } from '@/components/browser-pane/host-guest/input/browser-focus'
 import { appStoreActions } from '@/store/actions'
 import { useAppStore } from '@/store/index'
 
@@ -87,6 +88,21 @@ function embeddedBrowserRows(owner?: NativeChatEmbeddedBrowserOwner): BrowserWor
     const row = selectNativeChatSidePanelBrowser(workspaces, owner)
     return row ? [row] : []
   })
+}
+
+export function navigateNativeChatSidePanelBrowser(
+  worktreeId: string,
+  owner: NativeChatEmbeddedBrowserOwner,
+  url: string
+): boolean {
+  const browser = ensureNativeChatSidePanelBrowser(worktreeId, owner)
+  const pageId = browser.activePageId ?? browser.pageIds?.[0]
+  if (!pageId) {
+    return false
+  }
+  appStoreActions.setBrowserPageUrl(pageId, url)
+  requestBrowserFocus({ pageId, target: 'webview' })
+  return true
 }
 
 export function closeNativeChatSidePanelBrowsers(owner?: NativeChatEmbeddedBrowserOwner): void {

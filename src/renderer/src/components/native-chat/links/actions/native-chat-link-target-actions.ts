@@ -109,11 +109,7 @@ export function nativeChatLinkActions(
     ...buildHttpLinkActions(
       destinations,
       (destination) => openNativeChatWebLink(route.url, source, destination),
-      {
-        ...source,
-        url: route.url,
-        openInSourceGroup: () => openNativeChatWebLink(route.url, source, 'orca', true)
-      },
+      undefined,
       t
     )
   }

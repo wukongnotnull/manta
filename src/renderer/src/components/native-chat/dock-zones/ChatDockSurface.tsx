@@ -15,7 +15,10 @@ import {
   NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS,
   type NativeChatSidePanelKind
 } from '../side-panel/native-chat-side-panel-kinds'
-import { closeNativeChatSidePanelBrowsers } from '../side-panel/browser/native-chat-side-panel-browser'
+import {
+  closeNativeChatSidePanelBrowsers,
+  navigateNativeChatSidePanelBrowser
+} from '../side-panel/browser/native-chat-side-panel-browser'
 import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
 import { SidePanelLauncher } from '../side-panel/NativeChatSidePanelLauncher'
 import { appStoreActions } from '@/store/actions'
@@ -39,6 +42,7 @@ import {
 import { useTranslate } from '@/i18n/use-translate'
 import { useDockZoneFileCoordination } from './DockZoneContent'
 import { registerChatDockFileOpener } from './chat-dock-file-open'
+import { registerChatDockWebOpener } from './chat-dock-web-open'
 
 function useAvailableDockKinds(worktreeId: string | null): readonly NativeChatSidePanelKind[] {
   const mobileEmulatorEnabled = useAppStoreKey(
@@ -171,6 +175,32 @@ export function ChatDockSurface({
       return true
     })
   }, [canPreviewFiles, ownerTabId, sessionKey, setFilePreview, worktreeId])
+
+  useEffect(() => {
+    if (!ownerTabId || !worktreeId) {
+      return
+    }
+    return registerChatDockWebOpener(ownerTabId, (url, linkWorktreeId) => {
+      if (linkWorktreeId !== worktreeId) {
+        return false
+      }
+      try {
+        if (
+          !navigateNativeChatSidePanelBrowser(
+            worktreeId,
+            { ownerTabId, ownerSessionKey: sessionKey },
+            url
+          )
+        ) {
+          return false
+        }
+      } catch {
+        return false
+      }
+      appStoreActions.openChatDockKind(sessionKey, 'browser')
+      return true
+    })
+  }, [ownerTabId, sessionKey, worktreeId])
 
   const corner = cornerZone(layout)
   const launcher = shouldShowDockLauncher(layout)
