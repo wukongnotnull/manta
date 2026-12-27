@@ -51,7 +51,7 @@ export function ArtifactCard({
           data-current={selected ? 'true' : undefined}
           aria-busy={deleting || undefined}
           className={cn(
-            'group w-full rounded-xl border border-border/70 bg-card p-4 text-left transition-colors hover:border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
+            'group w-full rounded-xl border border-border/70 bg-card p-4 text-left transition-colors hover:border-input focus-visible:outline-none focus-visible:shadow-control-focus',
             selected && 'border-ring/60'
           )}
           onClick={() => onOpen(item.artifact.slug)}

@@ -224,7 +224,7 @@ export function ArtifactListRow({
             {/* The keyboard path to open the row: Enter/Space click it and the click reaches the row. */}
             <button
               type="button"
-              className="min-w-0 scroll-mt-12 truncate rounded-sm text-left font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="min-w-0 scroll-mt-12 truncate rounded-sm text-left font-medium outline-none focus-visible:shadow-control-focus"
               title={name}
             >
               {name}
