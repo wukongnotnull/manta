@@ -6,13 +6,6 @@ import {
   ContextMenuItem,
   ContextMenuShortcut
 } from '@/components/ui/context-menu'
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  Columns as Columns2
-} from '@phosphor-icons/react'
 import type { TabSplitDirection } from '../../../store/slices/tabs/tabs-slice-contract'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -21,19 +14,6 @@ import { TabWindowMenuItems } from './TabWindowMenuItems'
 import { useTabWindowMenuModel } from './tab-window-menu-model'
 
 const PANE_COLUMN_DIRECTIONS: TabSplitDirection[] = ['right', 'left', 'down', 'up']
-
-function paneColumnDirectionIcon(direction: TabSplitDirection): React.JSX.Element {
-  switch (direction) {
-    case 'right':
-      return <ArrowRight className="size-3.5 shrink-0" />
-    case 'left':
-      return <ArrowLeft className="size-3.5 shrink-0" />
-    case 'down':
-      return <ArrowDown className="size-3.5 shrink-0" />
-    case 'up':
-      return <ArrowUp className="size-3.5 shrink-0" />
-  }
-}
 
 function paneColumnDirectionLabel(direction: TabSplitDirection, t: Translate = translate): string {
   switch (direction) {
@@ -82,7 +62,6 @@ export function TabWorkspaceLayoutMenuSection({
       {canMoveToSplit ? (
         <ContextMenuSub>
           <ContextMenuSubTrigger className="[&>svg:last-child]:size-3.5">
-            <Columns2 className="size-3.5 shrink-0" />
             {moveToSplitLabel ??
               t(
                 'auto.components.tab.bar.TabWorkspaceLayoutMenuSection.moveToPaneColumn',
@@ -100,7 +79,6 @@ export function TabWorkspaceLayoutMenuSection({
                   moveTabToNewPaneColumn({ unifiedTabId, groupId, direction })
                 }}
               >
-                {paneColumnDirectionIcon(direction)}
                 {paneColumnDirectionLabel(direction, t)}
                 {shortcutLabels?.[direction] ? (
                   <ContextMenuShortcut>{shortcutLabels[direction]}</ContextMenuShortcut>

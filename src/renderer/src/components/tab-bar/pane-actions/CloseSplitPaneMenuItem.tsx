@@ -1,4 +1,3 @@
-import { X } from '@phosphor-icons/react'
 import { ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
@@ -20,7 +19,6 @@ export function CloseSplitPaneMenuItem({
     <>
       <Separator />
       <Item variant="destructive" onSelect={() => onCloseSplitPane()}>
-        <X className="size-3.5" />
         {t('auto.components.tab.group.TabGroupPanel.closePaneColumn', 'Close split pane')}
       </Item>
     </>

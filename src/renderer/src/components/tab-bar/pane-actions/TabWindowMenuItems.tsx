@@ -1,4 +1,3 @@
-import { AppWindow, ArrowSquareOut as SquareArrowOutUpRight } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   ContextMenuItem,
@@ -110,7 +109,6 @@ export function TabWindowMenuItems({
             )
           }
         >
-          <SquareArrowOutUpRight className="size-3.5 shrink-0" />
           {isGroup
             ? t('tabWindow.moveGroupToNewWindow', 'Move Group to New Window')
             : t('tabWindow.moveToNewWindow', 'Move to New Window')}
@@ -119,7 +117,6 @@ export function TabWindowMenuItems({
       {model.destinations.length > 0 ? (
         <Sub>
           <SubTrigger className="[&>svg:last-child]:size-3.5">
-            <AppWindow className="size-3.5 shrink-0" />
             {isGroup
               ? t('tabWindow.moveGroupToWindow', 'Move Group to Window')
               : t('tabWindow.moveToWindow', 'Move to Window')}
