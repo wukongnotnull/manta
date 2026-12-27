@@ -4767,6 +4767,52 @@ details[open]::details-content {
   overflow: hidden;
 }
 
+@keyframes sidebar-hover-reveal-in {
+  from {
+    transform: translateX(-12px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+[data-sidebar-content-shell][data-sidebar-hover-reveal] {
+  position: fixed;
+  top: var(--app-header-height);
+  bottom: var(--shell-card-inset);
+  left: var(--shell-card-inset);
+  z-index: 42;
+  max-width: calc(100vw - var(--shell-card-inset) - var(--shell-card-inset));
+  border: 1px solid var(--worktree-sidebar-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-floating);
+  transition:
+    transform 220ms var(--ease-swift),
+    opacity 180ms ease;
+}
+
+[data-sidebar-content-shell][data-sidebar-hover-reveal='open'] {
+  transform: translateX(0);
+  opacity: 1;
+  animation: sidebar-hover-reveal-in 220ms var(--ease-swift);
+}
+
+[data-sidebar-content-shell][data-sidebar-hover-reveal='closing'] {
+  transform: translateX(calc(-100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sidebar-content-shell][data-sidebar-hover-reveal] {
+    animation: none;
+    transition: none;
+  }
+}
+
 /* Offset boards reveal from the sidebar boundary; full-width Sheet translation would fly in from offscreen. */
 .workspace-kanban-sheet-content[data-state='open'] {
   animation-name: workspace-kanban-sheet-in;

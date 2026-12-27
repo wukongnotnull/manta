@@ -16,6 +16,7 @@ import {
   useCurrentWindowProjectClaim
 } from '@/lib/workspace/ownership/window-ownership-client'
 import { setSidebarLiveWidth } from './chrome/sidebar-live-width'
+import { useSidebarHoverReveal } from './chrome/use-sidebar-hover-reveal'
 import { LazySetupScriptPromptCard } from './setup-script-prompts/LazySetupScriptPromptCard'
 import { SidebarUpdatePillGate } from './updates/SidebarUpdatePillGate'
 import { WorktreeListGate } from './worktree-list/listing/WorktreeListGate'
@@ -81,6 +82,9 @@ function Sidebar({
 }: SidebarProps): React.JSX.Element {
   const sidebarOpen = useAppStoreKey('sidebarOpen')
   const sidebarWidth = useAppStoreKey('sidebarWidth')
+  const hoverRevealTargetRef = React.useRef<HTMLDivElement | null>(null)
+  const hoverReveal = useSidebarHoverReveal({ sidebarOpen, targetRef: hoverRevealTargetRef })
+  const sidebarRenderedOpen = sidebarOpen || hoverReveal.state !== 'closed'
   const { setSidebarWidth, setAgentDashboardDrawerOpen, fetchAllWorktrees } = appStoreActions
   const repoCount = useAppStoreKey('repos', (s) => s.length)
   const startupWorktreeRefreshCompleted = useAppStoreKey('startupWorktreeRefreshCompleted')
@@ -168,7 +172,7 @@ function Sidebar({
   }, [agentDashboardDrawerOpen, setAgentDashboardDrawerOpen, showAgentDashboard])
 
   const { containerRef, onResizeStart } = useSidebarResize<HTMLDivElement>({
-    isOpen: sidebarOpen,
+    isOpen: sidebarRenderedOpen,
     width: sidebarWidth,
     minWidth: MIN_WIDTH,
     maxWidth: MAX_WIDTH,
@@ -192,13 +196,14 @@ function Sidebar({
   const sidebarRef = React.useCallback(
     (node: HTMLDivElement | null) => {
       containerRef.current = node
-      dropOwnerRef(!setScoped && sidebarOpen ? node : null)
+      hoverRevealTargetRef.current = node
+      dropOwnerRef(!setScoped && sidebarRenderedOpen ? node : null)
     },
-    [containerRef, dropOwnerRef, setScoped, sidebarOpen]
+    [containerRef, dropOwnerRef, hoverRevealTargetRef, setScoped, sidebarRenderedOpen]
   )
 
   const botsSection =
-    botsShown && (sidebarOpen || MainSidebarBotsSection.isLoaded()) ? (
+    botsShown && (sidebarRenderedOpen || MainSidebarBotsSection.isLoaded()) ? (
       <SidebarBotsSplit
         key="bots"
         projectsCollapsed={projectsCollapsed}
@@ -206,9 +211,9 @@ function Sidebar({
       >
         <SidebarLoadingBoundary section="bots">
           <MainSidebarBotsSection.WithFallback
-            recoveryEnabled={sidebarOpen}
-            sidebarOpen={sidebarOpen}
-            fallback={<LoadingMarker active={sidebarOpen} />}
+            recoveryEnabled={sidebarRenderedOpen}
+            sidebarOpen={sidebarRenderedOpen}
+            fallback={<LoadingMarker active={sidebarRenderedOpen} />}
             onOpenBot={closeWorkspaceBoard}
             reorderable
           />
@@ -260,7 +265,7 @@ function Sidebar({
           )}
           <SidebarProjectsListSlot botsShown={botsShown} collapsed={projectsCollapsed}>
             <WorktreeListGate
-              visible={sidebarOpen && !projectsCollapsed}
+              visible={sidebarRenderedOpen && !projectsCollapsed}
               scrollOffsetRef={worktreeScrollOffsetRef}
               scrollAnchorRef={worktreeScrollAnchorRef}
               workspaceBoardOpen={workspaceBoardOpen}
@@ -292,11 +297,24 @@ function Sidebar({
           ref={sidebarRef}
           data-sidebar-content-shell=""
           data-sidebar-tinted={leftSidebarStyle ? '' : undefined}
+          data-sidebar-hover-reveal={
+            !sidebarOpen && hoverReveal.state !== 'closed' ? hoverReveal.state : undefined
+          }
           className="relative min-h-0 flex-shrink-0 bg-worktree-sidebar flex flex-col overflow-hidden"
           style={leftSidebarStyle}
           {...(setScoped ? {} : dropHandlers)}
+          onMouseEnter={() => {
+            if (!sidebarOpen) {
+              hoverReveal.open()
+            }
+          }}
+          onMouseLeave={() => {
+            if (!sidebarOpen) {
+              hoverReveal.scheduleClose()
+            }
+          }}
         >
-          {sidebarOpen && (
+          {sidebarRenderedOpen && (
             <>
               <DndContext
                 sensors={sidebarSectionDragSensors}
@@ -317,7 +335,7 @@ function Sidebar({
                     />
                   ) : workspaceScoped || projectScoped ? (
                     <ScopedWindowSidebarHost
-                      visible={sidebarOpen}
+                      visible={sidebarRenderedOpen}
                       isTab={tabWindow}
                       projectRepoId={projectClaim?.repoId}
                       onOpenBot={closeWorkspaceBoard}
@@ -360,7 +378,7 @@ function Sidebar({
             </>
           )}
 
-          {!setScoped && sidebarOpen && affordance.visible ? (
+          {!setScoped && sidebarRenderedOpen && affordance.visible ? (
             <SidebarProjectDropOverlay affordance={affordance} />
           ) : null}
         </div>
