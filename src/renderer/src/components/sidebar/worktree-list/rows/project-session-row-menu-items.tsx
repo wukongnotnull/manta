@@ -1,27 +1,6 @@
 // The session row's "more" menu, shaped after the prototype's session menu: real Manta
 // features wired in, unimplemented slots kept visible but disabled.
 import type React from 'react'
-import {
-  AppWindow,
-  Archive,
-  ArrowSquareOut,
-  Bell,
-  BellSlash,
-  Coffee,
-  Copy,
-  DotsThree,
-  FolderOpen,
-  GitFork,
-  Pencil,
-  PushPin,
-  PushPinSlash,
-  Rows,
-  SplitHorizontal,
-  Terminal as SquareTerminal,
-  TreeStructure,
-  Trash as Trash2,
-  X
-} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   ContextMenuItem,
@@ -68,22 +47,10 @@ type MenuKit = {
   SubContent: typeof DropdownMenuSubContent
 }
 
-function markUnreadCopy(
-  actions: SessionRowMenuActions,
-  t: Translate
-): {
-  label: string
-  icon: React.JSX.Element
-} {
+function markUnreadCopy(actions: SessionRowMenuActions, t: Translate): { label: string } {
   return actions.isUnread
-    ? {
-        label: t('sidebar.projectSessions.markRead', 'Mark as read'),
-        icon: <BellSlash className="size-3.5" />
-      }
-    : {
-        label: t('sidebar.projectSessions.markUnread', 'Mark as unread'),
-        icon: <Bell className="size-3.5" />
-      }
+    ? { label: t('sidebar.projectSessions.markRead', 'Mark as read') }
+    : { label: t('sidebar.projectSessions.markUnread', 'Mark as unread') }
 }
 
 function SessionRowMenuItems({
@@ -154,53 +121,34 @@ function SessionRowMenuItems({
   return (
     <>
       <Sub>
-        <SubTrigger>
-          <ArrowSquareOut className="size-3.5" />
-          {t('sidebar.projectSessions.openIn', 'Open in')}
-        </SubTrigger>
+        <SubTrigger>{t('sidebar.projectSessions.openIn', 'Open in')}</SubTrigger>
         <SubContent>
-          <Item disabled>
-            <SplitHorizontal className="size-3.5" />
-            {t('sidebar.projectSessions.openInSplitView', 'Split view')}
-          </Item>
+          <Item disabled>{t('sidebar.projectSessions.openInSplitView', 'Split view')}</Item>
           <Item disabled={!actions.unifiedTabId} onSelect={handleOpenInNewWindow}>
-            <AppWindow className="size-3.5" />
             {t('sidebar.projectSessions.openInNewWindow', 'New window')}
           </Item>
           <Separator />
           <Item disabled={!actions.worktreePath} onSelect={handleRevealInFileManager}>
-            <FolderOpen className="size-3.5" />
             {t('sidebar.projectSessions.revealInFileManager', 'Finder')}
           </Item>
           <Item onSelect={actions.onOpenTerminal}>
-            <SquareTerminal className="size-3.5" />
             {t('sidebar.projectSessions.openTerminalInDir', 'Open terminal in directory')}
           </Item>
         </SubContent>
       </Sub>
       <Separator />
       <Item disabled={!actions.unifiedTabId} onSelect={handleTogglePin}>
-        {actions.isPinned ? (
-          <PushPinSlash className="size-3.5" />
-        ) : (
-          <PushPin className="size-3.5" />
-        )}
         {actions.isPinned
           ? t('sidebar.projectSessions.unpinSession', 'Unpin')
           : t('sidebar.projectSessions.pinSession', 'Pin')}
       </Item>
-      <Item onSelect={handleToggleUnread}>
-        {unread.icon}
-        {unread.label}
-      </Item>
+      <Item onSelect={handleToggleUnread}>{unread.label}</Item>
       <Item onSelect={actions.onRename}>
-        <Pencil className="size-3.5" />
         {t('sidebar.projectSessions.renameSession', 'Rename session')}
       </Item>
       <Separator />
       <Sub>
         <SubTrigger disabled>
-          <Rows className="size-3.5" />
           {t('sidebar.projectSessions.moveToSection', 'Move to section')}
         </SubTrigger>
         <SubContent>
@@ -208,43 +156,27 @@ function SessionRowMenuItems({
         </SubContent>
       </Sub>
       <Separator />
-      <Item disabled>
-        <GitFork className="size-3.5" />
-        {t('sidebar.projectSessions.forkSession', 'Fork')}
-      </Item>
+      <Item disabled>{t('sidebar.projectSessions.forkSession', 'Fork')}</Item>
       <Sub>
-        <SubTrigger>
-          <DotsThree className="size-3.5" />
-          {t('sidebar.projectSessions.moreActions', 'More')}
-        </SubTrigger>
+        <SubTrigger>{t('sidebar.projectSessions.moreActions', 'More')}</SubTrigger>
         <SubContent>
           <Item onSelect={handleCopySessionId}>
-            <Copy className="size-3.5" />
             {t('sidebar.projectSessions.copySessionId', 'Copy session ID')}
           </Item>
-          <Item disabled>
-            <TreeStructure className="size-3.5" />
-            {t('sidebar.projectSessions.nestUnder', 'Nest under')}
-          </Item>
+          <Item disabled>{t('sidebar.projectSessions.nestUnder', 'Nest under')}</Item>
           <Separator />
           <Item disabled>
-            <Coffee className="size-3.5" />
             {t('sidebar.projectSessions.keepAwake', 'Keep awake for this session')}
           </Item>
         </SubContent>
       </Sub>
       <Separator />
       <Item onSelect={actions.onClose}>
-        <X className="size-3.5" />
         {t('sidebar.projectSessions.closeSession', 'Close session')}
       </Item>
-      <Item disabled>
-        <Archive className="size-3.5" />
-        {t('sidebar.projectSessions.archiveSession', 'Archive')}
-      </Item>
+      <Item disabled>{t('sidebar.projectSessions.archiveSession', 'Archive')}</Item>
       {actions.sessionEntityId ? (
         <Item variant="destructive" onSelect={actions.onDelete}>
-          <Trash2 className="size-3.5" />
           {t('sidebar.projectSessions.deleteSession', 'Delete session')}
         </Item>
       ) : null}
