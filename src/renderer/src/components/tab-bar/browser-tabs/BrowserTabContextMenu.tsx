@@ -1,13 +1,4 @@
 import {
-  Copy as CopyX,
-  Files,
-  PushPin as Pin,
-  PushPinSlash as PinOff,
-  SpeakerHigh as Volume2,
-  SpeakerX as VolumeX,
-  X
-} from '@phosphor-icons/react'
-import {
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuSeparator
@@ -24,7 +15,6 @@ export function BrowserTabContextMenu({
   isPinned,
   tabCount,
   showAudioControl,
-  audioMuted,
   toggleAudioMutedLabel,
   onToggleAudioMuted,
   onDuplicate,
@@ -39,7 +29,6 @@ export function BrowserTabContextMenu({
   isPinned: boolean
   tabCount: number
   showAudioControl: boolean
-  audioMuted: boolean
   toggleAudioMutedLabel: string
   onToggleAudioMuted: () => void
   onDuplicate?: () => void
@@ -60,31 +49,24 @@ export function BrowserTabContextMenu({
         moveToSplitLabel={t('components.tab.bar.BrowserTab.moveToSplit', 'Move to split')}
       />
       <ContextMenuItem onSelect={onTogglePin}>
-        {isPinned ? <PinOff className="size-3.5" /> : <Pin className="size-3.5" />}
         {isPinned
           ? t('auto.components.tab.bar.BrowserTab.c5aaee8c39', 'Unpin')
           : t('auto.components.tab.bar.BrowserTab.911542656f', 'Pin')}
       </ContextMenuItem>
       {showAudioControl ? (
-        <ContextMenuItem onSelect={onToggleAudioMuted}>
-          {audioMuted ? <Volume2 className="size-3.5" /> : <VolumeX className="size-3.5" />}
-          {toggleAudioMutedLabel}
-        </ContextMenuItem>
+        <ContextMenuItem onSelect={onToggleAudioMuted}>{toggleAudioMutedLabel}</ContextMenuItem>
       ) : null}
       {onDuplicate ? (
         <ContextMenuItem onSelect={onDuplicate}>
-          <Files className="size-3.5" />
           {t('auto.components.tab.bar.BrowserTab.5d6e89891f', 'Duplicate')}
         </ContextMenuItem>
       ) : null}
       <BrowserTabOpenExternallyItem tab={tab} onOpen={onOpenExternally} />
       <ContextMenuSeparator />
       <ContextMenuItem onSelect={onClose}>
-        <X className="size-3.5" />
         {t('auto.components.tab.bar.BrowserTab.1611a1324b', 'Close')}
       </ContextMenuItem>
       <ContextMenuItem onSelect={onCloseOthers} disabled={tabCount <= 1}>
-        <CopyX className="size-3.5" />
         {t('components.tab.bar.BrowserTab.closeOthers', 'Close others')}
       </ContextMenuItem>
     </ContextMenuContent>

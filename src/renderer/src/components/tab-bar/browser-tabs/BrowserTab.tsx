@@ -263,7 +263,6 @@ export default function BrowserTab({
             isPinned={isPinned}
             tabCount={tabCount}
             showAudioControl={showAudioControl}
-            audioMuted={audioMuted}
             toggleAudioMutedLabel={toggleAudioMutedLabel}
             onToggleAudioMuted={() => setBrowserTabAudioMuted(tab.id, !audioMuted)}
             onDuplicate={onDuplicate}

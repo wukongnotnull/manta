@@ -1,13 +1,4 @@
 import {
-  Copy as CopyX,
-  Pencil,
-  PushPin as Pin,
-  PushPinSlash as PinOff,
-  Terminal as SquareTerminal,
-  Timer,
-  X
-} from '@phosphor-icons/react'
-import {
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuShortcut,
@@ -121,7 +112,7 @@ export function SortableTabContextMenu({
         <>
           <ContextMenuSeparator />
           <ContextMenuItem onSelect={onToggleViewMode}>
-            <SquareTerminal className="size-3.5 shrink-0" />
+            {' '}
             {t(
               'components.tab.bar.SortableTabContextMenu.switchToTerminalView',
               'Continue in terminal'
@@ -142,11 +133,6 @@ export function SortableTabContextMenu({
       <ContextMenuSeparator />
       {closable && (canPin || isPinned) ? (
         <ContextMenuItem onSelect={onTogglePin}>
-          {isPinned ? (
-            <PinOff className="size-3.5 shrink-0" />
-          ) : (
-            <Pin className="size-3.5 shrink-0" />
-          )}
           {isPinned
             ? t('auto.components.tab.bar.SortableTabContextMenu.417722e9c2', 'Unpin Tab')
             : t('auto.components.tab.bar.SortableTabContextMenu.60f958ec75', 'Pin Tab')}
@@ -154,7 +140,6 @@ export function SortableTabContextMenu({
       ) : null}
       {onAllowAutoClose ? (
         <ContextMenuItem onSelect={onAllowAutoClose}>
-          <Timer className="size-3.5 shrink-0" />
           {t('components.tab.bar.SortableTabContextMenu.allowAutoClose', 'Allow Auto-Close')}
         </ContextMenuItem>
       ) : null}
@@ -169,19 +154,16 @@ export function SortableTabContextMenu({
       />
       <ContextMenuSeparator />
       <ContextMenuItem onSelect={() => closable && onClose(tab.id)} disabled={!closable}>
-        <X className="size-3.5" />
         {t('auto.components.tab.bar.SortableTabContextMenu.89359a36f7', 'Close')}
         {closeShortcut ? <ContextMenuShortcut>{closeShortcut}</ContextMenuShortcut> : null}
       </ContextMenuItem>
       <ContextMenuItem onSelect={() => onCloseOthers(tab.id)} disabled={tabCount <= 1}>
-        <CopyX className="size-3.5" />
         {t('auto.components.tab.bar.SortableTabContextMenu.8d16f9cd30', 'Close Others')}
       </ContextMenuItem>
       <CloseSplitPaneMenuItem menuKind="context" onCloseSplitPane={onCloseSplitPane} />
       <ContextMenuSeparator />
       {closable ? (
         <ContextMenuItem onSelect={onRenameOpen}>
-          <Pencil className="size-3.5" />
           {t('auto.components.tab.bar.SortableTabContextMenu.2f697b3c31', 'Change Title')}
           {renameShortcut ? <ContextMenuShortcut>{renameShortcut}</ContextMenuShortcut> : null}
         </ContextMenuItem>
