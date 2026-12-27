@@ -179,7 +179,7 @@ export function AccountDirectory({
       )}
       {!searchingSettings && (
         <div className="flex items-center gap-2">
-          <div className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md border border-border bg-input/30 pl-2.5 pr-1 text-muted-foreground focus-within:ring-2 focus-within:ring-ring/50">
+          <div className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg bg-control-field pl-2.5 pr-1 text-muted-foreground has-[:focus-visible]:shadow-control-focus">
             <Search className="size-3.5 shrink-0" />
             <ImeInput
               ref={input}
