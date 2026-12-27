@@ -21776,7 +21776,7 @@
       },
       "worktree": {
         "localCheckout": "本地检出",
-        "newWorktree": "新建工作区树",
+        "newWorktree": "新建工作树",
         "ariaLabel": "工作区树",
         "gitOnlyHint": "工作区树仅适用于 Git 仓库",
         "noCommitsHint": "请先创建初始提交后再使用工作区树",
