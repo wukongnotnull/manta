@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import {
   Check,
   CaretDown as ChevronDown,
-  FolderSimple as FolderGit2,
   Laptop,
   MagnifyingGlass as Search
 } from '@phosphor-icons/react'
@@ -116,10 +115,8 @@ export function NewSessionWorktreePicker({
           data-new-session-worktree-trigger=""
           className={TRIGGER_LAYOUT_CLASS}
         >
-          {isNewWorktree ? (
+          {isNewWorktree || isExistingWorktree ? (
             <WorktreeSplitIcon className="size-3.5 shrink-0" />
-          ) : isExistingWorktree ? (
-            <FolderGit2 className="size-3.5 shrink-0" aria-hidden />
           ) : (
             <Laptop className="size-3.5 shrink-0" aria-hidden />
           )}
@@ -264,10 +261,7 @@ export function NewSessionWorktreePicker({
                           setOpen(false)
                         }}
                       >
-                        <FolderGit2
-                          className="size-3.5 shrink-0 text-muted-foreground"
-                          aria-hidden
-                        />
+                        <WorktreeSplitIcon className="size-3.5 shrink-0 text-muted-foreground" />
                         <span className="min-w-0 flex-1 truncate">
                           {worktree.displayName}
                           {branchLabel ? (
