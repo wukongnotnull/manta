@@ -74,7 +74,7 @@ export function FullDiskAccessNudgeToast({
         </Button>
         <button
           type="button"
-          className="rounded-sm text-xs text-muted-foreground underline underline-offset-2 outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="rounded-sm text-xs text-muted-foreground underline underline-offset-2 outline-none hover:text-foreground focus-visible:shadow-control-focus"
           onClick={onDontShowAgain}
         >
           {t('auto.hooks.useMacosTccPromptNotice.dismiss', "Don't show again")}
