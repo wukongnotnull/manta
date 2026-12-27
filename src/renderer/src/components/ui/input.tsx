@@ -71,7 +71,7 @@ const inputVariants = cva('', {
       variant: 'default',
       surface: 'default',
       density: 'default',
-      className: `${CONTROL_FIELD_CLASS} h-9 placeholder:text-control-placeholder md:text-xs`
+      className: `${CONTROL_FIELD_CLASS} md:text-footnote`
     },
     {
       variant: 'default',
@@ -105,7 +105,7 @@ const Input = React.forwardRef<
         data-slot="input"
         className={cn(
           FIELD_SURFACE_CLASS,
-          'h-8 w-full min-w-0 appearance-none py-1 text-base selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground disabled:pointer-events-none md:text-sm',
+          'h-8 w-full min-w-0 appearance-none py-1 text-base file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground disabled:pointer-events-none md:text-sm',
           inputVariants({
             variant,
             surface: surface ?? undefined,

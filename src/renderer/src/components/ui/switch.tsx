@@ -5,11 +5,11 @@ import { Loader2 } from 'lucide-react'
 import { cn } from '@/lib/class-names'
 
 const trackClassName =
-  'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 ease-in-out motion-reduce:transition-none data-[state=checked]:bg-control-fill data-[state=unchecked]:bg-control-track'
+  'relative box-border inline-flex h-5 w-9 shrink-0 items-center rounded-full border-[0.5px] border-border p-0.5 transition-colors duration-[120ms] ease-in-out motion-reduce:transition-none data-[state=checked]:bg-control-fill data-[state=unchecked]:bg-(--cds-segmented-track)'
 const thumbClassName =
-  'pointer-events-none block size-5 translate-x-0 rounded-full bg-white shadow-control-thumb transition-transform duration-200 ease-in-out motion-reduce:transition-none data-[state=checked]:translate-x-5'
-const compactTrackClassName = 'h-3.5 w-6'
-const compactThumbClassName = 'size-2.5 data-[state=checked]:translate-x-2.5'
+  'pointer-events-none block size-3.5 translate-x-0 rounded-full bg-card shadow-xs transition-transform duration-[120ms] ease-swift motion-reduce:transition-none data-[state=checked]:translate-x-4 data-[state=checked]:bg-white'
+const compactTrackClassName = 'h-4 w-7 border-0 data-[state=unchecked]:bg-input'
+const compactThumbClassName = 'size-3 data-[state=checked]:translate-x-3'
 
 type SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
   size?: 'default' | 'compact'

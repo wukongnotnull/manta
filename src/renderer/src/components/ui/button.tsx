@@ -5,9 +5,9 @@ import * as Slot from 'radix-ui/slot'
 import { cn } from '@/lib/class-names'
 import { SELECT_FIELD_CLASS } from './field-surface'
 
-const primaryButtonClasses = 'bg-control-fill text-control-ink shadow-2xs hover:bg-control-hover'
+const primaryButtonClasses = 'bg-control-fill text-control-ink hover:bg-control-hover'
 const secondaryButtonClasses =
-  'bg-control-secondary text-control-secondary-ink font-normal shadow-xs hover:bg-control-secondary-hover'
+  'bg-control-secondary text-control-secondary-ink hover:bg-control-secondary-hover'
 
 const outlineButtonClasses =
   'border border-input bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground'
@@ -23,10 +23,10 @@ const composerDisabledButtonClasses =
 
 // A focus ring drawn inside the button, for controls at the edge of a clipped list or pane.
 const insetFocusRingClasses =
-  'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
+  'focus-visible:shadow-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
 
 const buttonVariants = cva(
-  "cds-button inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg cursor-pointer text-sm font-medium whitespace-nowrap select-none motion-reduce:transition-none outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-35 aria-disabled:opacity-35 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "cds-button inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg cursor-pointer text-footnote font-medium whitespace-nowrap select-none motion-reduce:transition-none outline-none focus-visible:shadow-focus-glow focus-visible:ring-[1.5px] focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35 aria-disabled:opacity-35 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -36,8 +36,7 @@ const buttonVariants = cva(
           'w-full min-w-0 justify-start text-left font-normal whitespace-normal wrap-anywhere hover:bg-accent data-[picker-highlighted=true]:bg-accent aria-pressed:bg-selected aria-pressed:font-medium focus-visible:ring-inset',
         'composer-primary': `${primaryButtonClasses} ${composerDisabledButtonClasses}`,
         'composer-secondary': `${secondaryButtonClasses} ${composerDisabledButtonClasses}`,
-        destructive:
-          'bg-control-danger text-control-danger-ink shadow-2xs hover:bg-control-danger-hover',
+        destructive: 'bg-control-danger text-control-danger-ink hover:bg-control-danger-hover',
         outline:
           'bg-transparent font-normal text-control-outline inset-ring inset-ring-control-outline-edge hover:bg-control-outline-hover',
         // Toggle tabs in the worktree-jump palette: ghost-muted rows whose selected fill comes from aria-selected.
@@ -57,7 +56,8 @@ const buttonVariants = cva(
         'theme-accent':
           'bg-theme-accent-fill text-theme-accent-foreground hover:bg-theme-accent-fill-hover',
         'notice-primary': 'bg-popover-foreground text-popover transition-none hover:underline',
-        ghost: 'bg-transparent font-normal text-control-ghost hover:bg-control-ghost-hover',
+        ghost:
+          'bg-transparent text-control-ghost hover:bg-control-ghost-hover hover:text-foreground aria-pressed:bg-selected aria-pressed:text-foreground',
         // A quiet secondary action under a title, such as a toast's "Show list": muted until hovered.
         'ghost-muted': mutedGhostButtonClasses,
         // `ghost-muted` at the edge of a clipped pane, where an outset focus ring would lose a side.
@@ -156,11 +156,11 @@ const buttonVariants = cva(
         'hit-zone': 'font-normal whitespace-normal focus-visible:ring-inset'
       },
       size: {
-        default: 'h-8 px-2',
+        default: 'h-8 px-3',
         'picker-item': 'h-auto min-h-7 gap-2 rounded-lg px-2.5 py-1.5 text-xs',
         'picker-field': 'h-auto min-h-9 gap-2 px-3 py-2',
         xxs: 'h-5 gap-1 rounded-sm px-1.5 text-2xs',
-        xs: "h-6 gap-1 rounded-md px-1.5 text-control-xs [&_svg:not([class*='size-'])]:size-3",
+        xs: "h-6 gap-1 rounded-md px-2 text-control-xs [&_svg:not([class*='size-'])]:size-3",
         // `xs` at 11px with tighter horizontal padding for equal-width paired buttons in narrow sidebars.
         'xs-tight': "h-6 gap-1 rounded-md px-1 text-2xs [&_svg:not([class*='size-'])]:size-3",
         // `xs` at 13px with a 6px radius, for the one action in a 36px browser notice bar.
@@ -179,7 +179,7 @@ const buttonVariants = cva(
         inline: 'h-6 gap-1 px-0 has-[>svg]:px-0',
         // A ghost name inside a row label: `inline`'s height, padded so its hover fill clears the text.
         inlineChip: 'h-6 gap-1 px-1.5',
-        sm: 'h-7 px-2 text-xs',
+        sm: 'h-7 px-2.5 text-xs',
         // A rail page's header and toolbar bands: every control there is 28px.
         toolbar: 'h-7 gap-1.5 rounded-md px-2.5 text-xs has-[>svg]:px-2',
         // `toolbar` that collapses to a 28px square icon button below 480px.
@@ -197,7 +197,7 @@ const buttonVariants = cva(
         // A sidebar navigation row with a trailing icon action.
         'sidebar-nav-action':
           'h-9 w-full justify-start gap-[9px] rounded-lg px-2.5 pr-9 text-[13.5px] leading-5',
-        lg: 'h-10 gap-2 rounded-xl px-3 text-heading',
+        lg: 'h-10 gap-2 rounded-xl px-[18px] text-sm',
         icon: 'size-8',
         'icon-xs': "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         // The dictation pill's round finish button.

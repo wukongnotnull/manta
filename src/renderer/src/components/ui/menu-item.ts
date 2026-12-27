@@ -19,20 +19,20 @@ export function useMenuDensity(density: MenuDensity | undefined): MenuDensity {
 }
 
 const ROW_DENSITY = {
-  default: 'px-2.5 py-[5px]',
-  compact: 'px-2.5 py-1',
+  default: 'px-2 py-1.5',
+  compact: 'px-2 py-1',
   comfortable: 'h-[30px] px-2 py-0'
 } as const
 
 const INDICATOR_ROW_DENSITY = {
-  default: 'pr-2.5 pl-8 py-[5px]',
-  compact: 'pr-2.5 pl-8 py-1',
+  default: 'pr-2 pl-8 py-1.5',
+  compact: 'pr-2 pl-8 py-1',
   comfortable: 'h-[30px] pr-2 pl-8 py-0'
 } as const
 
 const ROW_BASE =
   'flex cursor-default items-center gap-2 rounded-md text-footnote leading-4 font-normal outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0'
-const ROW_FOCUS = 'focus:bg-selected'
+const ROW_FOCUS = 'focus:bg-control-ghost-hover'
 const ROW_DISABLED = 'data-[disabled]:pointer-events-none data-[disabled]:opacity-40'
 const ROW_ICON =
   "[&_svg:not([class*='size-'])]:size-[15px] [&_svg:not([class*='text-'])]:text-muted-foreground [&_svg]:stroke-[1.5]"
@@ -55,7 +55,7 @@ export const menuItemVariants = cva(
         // Dropdown rows carry the extra states its consumers set: search default, nested context
         // menu, aria-disabled, current, and the shared agent menu's 36px `launch` row.
         dropdown:
-          'data-[search-default]:bg-selected data-[context-menu-open]:bg-selected aria-disabled:opacity-40 data-[current=true]:bg-accent data-[current=true]:data-[disabled]:opacity-100 data-[variant=launch]:min-h-9 data-[variant=launch]:rounded-lg data-[variant=launch]:px-2 data-[variant=launch]:py-1.5 data-[variant=launch]:text-footnote data-[variant=launch]:leading-4 data-[variant=launch]:font-medium data-[variant=sortable]:gap-2 data-[variant=sortable]:py-[3px] data-[variant=sortable]:pr-1.5 data-[variant=sortable]:pl-1 data-[variant=sortable]:data-[dragging]:relative data-[variant=sortable]:data-[dragging]:z-10 data-[variant=sortable]:data-[dragging]:bg-popover data-[variant=sortable]:data-[dragging]:shadow-floating',
+          'data-[search-default]:bg-control-ghost-hover data-[context-menu-open]:bg-control-ghost-hover aria-disabled:opacity-40 data-[current=true]:bg-accent data-[current=true]:data-[disabled]:opacity-100 data-[variant=launch]:min-h-9 data-[variant=launch]:rounded-lg data-[variant=launch]:px-2 data-[variant=launch]:py-1.5 data-[variant=launch]:text-footnote data-[variant=launch]:leading-4 data-[variant=launch]:font-medium data-[variant=sortable]:gap-2 data-[variant=sortable]:py-[3px] data-[variant=sortable]:pr-1.5 data-[variant=sortable]:pl-1 data-[variant=sortable]:data-[dragging]:relative data-[variant=sortable]:data-[dragging]:z-10 data-[variant=sortable]:data-[dragging]:bg-popover data-[variant=sortable]:data-[dragging]:shadow-floating',
         context: ''
       }
     },
@@ -73,14 +73,14 @@ export const menuIndicatorItemVariants = cva(
 )
 
 export const MENU_ITEM_INDICATOR_CLASS =
-  'pointer-events-none absolute left-2.5 flex size-3.5 items-center justify-center'
+  'pointer-events-none absolute left-2 flex size-3.5 items-center justify-center'
 
 export const menuSubTriggerVariants = cva([ROW_BASE, 'data-[inset]:pl-8', ROW_ICON], {
   variants: {
     // Density precedes variant so the chip and launch rows' own padding wins the merge.
     density: ROW_DENSITY,
     variant: {
-      default: `${ROW_FOCUS} data-[state=open]:bg-selected`,
+      default: `${ROW_FOCUS} data-[state=open]:bg-control-ghost-hover`,
       'launch-row':
         'gap-0 rounded-lg p-0 text-xs leading-5 font-medium focus:bg-accent focus:text-accent-foreground focus-within:bg-accent focus-within:text-accent-foreground data-[search-default]:bg-accent data-[search-default]:text-accent-foreground has-[[data-context-menu-open]]:bg-accent has-[[data-context-menu-open]]:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
       // A row of icon buttons that opens its submenu on hover; the active icon carries the highlight.
@@ -102,13 +102,13 @@ export const menuSubTriggerVariants = cva([ROW_BASE, 'data-[inset]:pl-8', ROW_IC
 })
 
 export const MENU_LABEL_CLASS =
-  'px-2.5 pt-[5px] pb-[3px] text-2xs font-semibold text-muted-foreground data-[inset]:pl-8'
+  'px-2 pt-1.5 pb-0.5 text-2xs font-medium text-muted-foreground data-[inset]:pl-8'
 
 export const menuSeparatorVariants = cva('h-px bg-menu-separator', {
   variants: {
     density: {
-      default: '-mx-[6px] my-[6px]',
-      compact: '-mx-[6px] my-[5px]',
+      default: 'mx-1 my-[3px]',
+      compact: 'mx-1 my-[3px]',
       comfortable: '-mx-2 my-2'
     }
   },

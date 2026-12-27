@@ -28,7 +28,7 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: 'cds-segments relative isolate rounded-full bg-(--cds-segmented-track) p-px',
+        default: 'cds-segments relative isolate rounded-full bg-(--cds-segmented-track) p-0.5',
         line: 'gap-1 bg-transparent'
       },
       size: {
@@ -97,7 +97,7 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
       data-slot="tabs-trigger"
       className={cn(
         "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors motion-reduce:transition-none group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        'group-data-[variant=default]/tabs-list:h-full group-data-[variant=default]/tabs-list:min-w-0 group-data-[variant=default]/tabs-list:rounded-full group-data-[variant=default]/tabs-list:border-0 group-data-[variant=default]/tabs-list:px-3 group-data-[variant=default]/tabs-list:text-xs group-data-[variant=default]/tabs-list:font-normal group-data-[variant=default]/tabs-list:data-[state=active]:font-medium',
+        'group-data-[variant=default]/tabs-list:h-full group-data-[variant=default]/tabs-list:min-w-0 group-data-[variant=default]/tabs-list:rounded-full group-data-[variant=default]/tabs-list:border-0 group-data-[variant=default]/tabs-list:px-3 group-data-[variant=default]/tabs-list:text-xs group-data-[variant=default]/tabs-list:font-medium',
         'group-data-[variant=default]/tabs-list:truncate group-data-[variant=default]/tabs-list:text-(--cds-segmented-label) group-data-[variant=default]/tabs-list:hover:text-(--cds-segmented-hover) group-data-[variant=default]/tabs-list:data-[state=active]:text-(--cds-segmented-ink)',
         'group-data-[variant=line]/tabs-list:data-[state=active]:border-transparent group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-[state=active]:bg-transparent dark:group-data-[variant=line]/tabs-list:data-[state=active]:border-transparent dark:group-data-[variant=line]/tabs-list:data-[state=active]:bg-transparent',
         'group-data-[size=sm]/tabs-list:gap-1 group-data-[size=sm]/tabs-list:text-xs',

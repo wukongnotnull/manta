@@ -15,15 +15,15 @@ The shadcn-style wrappers in `src/renderer/src/components/ui/` follow a consiste
 
 Follow the [manta-ui](https://github.com/wukongnotnull/manta-ui) skill; these are the values the shared controls ship. Inspect `ui/controls:reference` in both themes.
 
-| Control          | Spec and scope                                                                                                                                              |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Switch           | 44 x 24, 2px inset, 20px white thumb and travel, Clay on, neutral 300/700 off, 200ms ease-in-out. Compact and pending are local extensions.                 |
-| Checkbox         | 14px, Clay, 40% focus ring, 5px radius and 60ms feedback. The indeterminate mark is local.                                                                  |
-| Button           | 20/24/28/32/40px, 60ms press at 0.975 scale, 450ms spring return. `default` is the primary action. Secondary uses `shadow-xs`.                              |
-| Input            | 36px default, 32px search, 8px corners, 12px desktop text. Focus shows the focus glow, not the resting shadow. Preserve embedded and mobile sizes.          |
-| Tabs             | Horizontal pill 32/28px with a 1px inset, equal segments and 120ms snap. Keep Manta line and vertical layouts.                                              |
-| Radio and Slider | Clay selection fill, track, thumb and fast feedback. Keep Manta's 16px radio and thumb and 6px range track.                                                 |
-| Select           | Input paint with menu spacing of 8px inset, 8px item corners, 10px label inset, 12px text, and 150ms opening. Keep Radix sizing, focus and portal behavior. |
+| Control          | Spec and scope                                                                                                                                               |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Switch           | 36 x 20, 2px inset, hairline border, 14px thumb with 16px travel, brand fill on, segmented track off, 120ms. Compact (menus) is 28 x 16 with a 12px thumb.   |
+| Checkbox         | 14px, Clay, 40% focus ring, 5px radius and 60ms feedback. The indeterminate mark is local.                                                                   |
+| Button           | 20/24/28/32/40px, 13px medium label, 12px side padding, 60ms press at 0.975 scale, 450ms spring return. Filled and borderless, no resting shadow.            |
+| Input            | 32px, filled and borderless (`--cds-fill-secondary`), 8px corners, 13px desktop text. Focus shows the clay focus shadow. Preserve embedded and mobile sizes. |
+| Tabs             | Horizontal pill 32/28px with a 2px inset, equal segments, medium labels and 120ms snap. Keep Manta line and vertical layouts.                                |
+| Radio and Slider | Clay selection fill, track, thumb and fast feedback. Keep Manta's 16px radio and thumb and 6px range track.                                                  |
+| Select           | Input paint with menu spacing of 8px inset, 8px item corners, 10px label inset, 12px text, and 150ms opening. Keep Radix sizing, focus and portal behavior.  |
 
 Use `SegmentedControl` for a single setting, not a tab list. It keeps radio semantics, disabled-option hints and wrapping. Use `Tabs` for switching panels, `ToggleGroup` for optional or multiple choices, and `Switch` for a boolean. A row that already owns the switch role can render `SwitchIndicator` rather than nesting buttons.
 
@@ -56,8 +56,8 @@ Use the action scale in `button.tsx`. Match the control to its row. Preserve the
 | --------- | --------------- | ------ | ------ | ----------------- |
 | `xs`      | `icon-xs`       | 24px   | 6px    | `text-control-xs` |
 | `sm`      | `icon-sm`       | 28px   | 8px    | `text-xs`         |
-| `default` | `icon`          | 32px   | 8px    | `text-sm`         |
-| `lg`      | `icon-lg`       | 40px   | 12px   | `text-heading`    |
+| `default` | `icon`          | 32px   | 8px    | `text-footnote`   |
+| `lg`      | `icon-lg`       | 40px   | 12px   | `text-sm`         |
 
 Buttons inside `DialogFooter` get an outline on hover, a solid `ring` outline on keyboard focus (`:focus-visible`, so an auto-focused action usually shows no ring when the dialog opens from a click; Chromium may still show it after keyboard input), and a closer outline while pressed (see `main.css`). Disabled and `aria-disabled` buttons skip these cues; a focusable `aria-disabled` button keeps the default `focus-visible` ring. Keep these cues scoped to dialog actions; elsewhere buttons use the default `focus-visible` ring only — toolbar and icon buttons should not get hover outlines.
 

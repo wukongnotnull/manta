@@ -1,5 +1,5 @@
-/** Canonical flat scrim shared by Settings, Dialog, CommandDialog, Sheet, and Onboarding. */
-export const MODAL_SCRIM_CLASS = 'bg-black/45'
+/** Canonical faint manta-ui backdrop shared by Settings, Dialog, CommandDialog, Sheet, and Onboarding. */
+export const MODAL_SCRIM_CLASS = 'bg-(--cds-backdrop)'
 
 /** Full-window media scrim where controls sit directly over dark media. */
 export const MODAL_MEDIA_SCRIM_CLASS = 'bg-black/80'
