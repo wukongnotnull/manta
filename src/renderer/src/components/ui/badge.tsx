@@ -5,7 +5,7 @@ import * as Slot from 'radix-ui/slot'
 import { cn } from '@/lib/class-names'
 
 const badgeVariants = cva(
-  'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3',
+  'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:shadow-control-focus aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3',
   {
     variants: {
       variant: {
@@ -63,7 +63,7 @@ const badgeVariants = cva(
         comingSoon: 'border-border font-normal text-muted-foreground',
         /** Who sent a chat message from another app, over its bubble; a button when it opens. */
         chatSender:
-          'h-5 max-w-full border-chat-user-border px-2 text-2xs font-normal text-chat-foreground-faint focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [button&]:cursor-pointer [button&]:hover:bg-accent',
+          'h-5 max-w-full border-chat-user-border px-2 text-2xs font-normal text-chat-foreground-faint focus-visible:shadow-control-focus focus-visible:outline-none [button&]:cursor-pointer [button&]:hover:bg-accent',
         /** Someone whose words a chat message carries as context only, such as a person without access. */
         chatContextSender:
           'h-5 max-w-full border-dashed border-chat-user-border px-2 text-2xs font-normal text-chat-foreground-faint'

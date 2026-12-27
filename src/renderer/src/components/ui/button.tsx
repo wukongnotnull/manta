@@ -146,10 +146,10 @@ const buttonVariants = cva(
           'border border-worktree-sidebar-foreground/8 bg-worktree-sidebar-foreground/8 text-worktree-sidebar-foreground hover:bg-worktree-sidebar-foreground/14 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring dark:border-worktree-sidebar-foreground/10 dark:bg-worktree-sidebar-foreground/10 dark:hover:bg-worktree-sidebar-foreground/16',
         // Borderless tab-strip pill action (e.g. Move back in popped-out window headers).
         'strip-pill':
-          '[-webkit-app-region:no-drag] border border-transparent bg-pill-hover-bg text-tab-inactive-foreground hover:bg-pill-active-bg hover:text-tab-active-foreground focus-visible:ring-1 focus-visible:ring-ring dark:hover:bg-pill-active-bg forced-colors:border-[ButtonText]',
+          '[-webkit-app-region:no-drag] border border-transparent bg-pill-hover-bg text-tab-inactive-foreground hover:bg-pill-active-bg hover:text-tab-active-foreground focus-visible:shadow-control-focus dark:hover:bg-pill-active-bg forced-colors:border-[ButtonText]',
         // Borderless tab-strip icon trigger matching the strip's + button.
         'strip-icon':
-          '[-webkit-app-region:no-drag] text-tab-inactive-foreground hover:bg-pill-hover-bg hover:text-tab-active-foreground focus-visible:ring-1 focus-visible:ring-ring dark:hover:bg-pill-hover-bg',
+          '[-webkit-app-region:no-drag] text-tab-inactive-foreground hover:bg-pill-hover-bg hover:text-tab-active-foreground focus-visible:shadow-control-focus dark:hover:bg-pill-hover-bg',
         // An invisible hit layer over a host that paints its own state (a timeline row, a card's
         // stretched link, a rail edge grab): no fill, color or shape of its own, only the focus ring.
         // Pair with size `inlineInherit` so the layer takes the host's type and never imposes a box.

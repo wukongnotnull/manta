@@ -8,7 +8,7 @@ function BreadcrumbButton({ className, ...props }: React.ComponentProps<'button'
       type="button"
       data-slot="breadcrumb-button"
       className={cn(
-        'min-w-0 truncate rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        'min-w-0 truncate rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus',
         className
       )}
       {...props}

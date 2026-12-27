@@ -34,7 +34,7 @@ function Switch({
       className={cn(
         trackClassName,
         size === 'compact' && compactTrackClassName,
-        'cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed',
+        'cursor-pointer outline-none focus-visible:shadow-control-focus disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed',
         // A pending switch is unavailable but stays at full strength; its spinner says why.
         !pending && 'aria-disabled:opacity-50',
         pending === 'turning-on' && 'data-[state=checked]:bg-control-fill/45',

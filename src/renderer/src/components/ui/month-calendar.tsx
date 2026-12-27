@@ -187,7 +187,7 @@ export function MonthCalendar({
                       onFocus={() => setFocused(day)}
                       onClick={() => onSelect(day)}
                       className={cn(
-                        'flex size-8 cursor-pointer items-center justify-center rounded-md text-sm tabular-nums outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:text-muted-foreground disabled:opacity-50',
+                        'flex size-8 cursor-pointer items-center justify-center rounded-md text-sm tabular-nums outline-none hover:bg-accent hover:text-accent-foreground focus-visible:shadow-control-focus disabled:pointer-events-none disabled:text-muted-foreground disabled:opacity-50',
                         isToday && !isSelected && 'ring-1 ring-muted-foreground/50 ring-inset',
                         isSelected &&
                           'bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground'

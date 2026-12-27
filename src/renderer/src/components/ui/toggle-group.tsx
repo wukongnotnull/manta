@@ -97,7 +97,7 @@ function ToggleGroupItem({
       data-spacing={context.spacing}
       className={cn(
         segmented
-          ? 'cds-choice inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50'
+          ? 'cds-choice inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-xs outline-none focus-visible:shadow-control-focus disabled:pointer-events-none disabled:opacity-50'
           : toggleVariants({
               variant: selectedVariant === 'underline' ? 'default' : selectedVariant,
               size: context.size || size

@@ -133,7 +133,7 @@ export function SegmentedControl<T extends string | number>({
               }
             }}
             className={cn(
-              'cds-choice text-center text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              'cds-choice text-center text-xs outline-none focus-visible:shadow-control-focus',
               size === 'icon'
                 ? 'grid h-6.5 w-7 place-items-center'
                 : size === 'sm'

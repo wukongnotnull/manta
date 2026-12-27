@@ -55,7 +55,7 @@ function DialogError({
       {onRetry ? (
         <button
           type="button"
-          className="rounded-sm font-medium underline underline-offset-2 outline-none hover:no-underline focus-visible:ring-2 focus-visible:ring-ring"
+          className="rounded-sm font-medium underline underline-offset-2 outline-none hover:no-underline focus-visible:shadow-control-focus"
           onClick={onRetry}
         >
           {retryLabel ?? t('components.ui.dialog.tryAgain', 'Try again')}

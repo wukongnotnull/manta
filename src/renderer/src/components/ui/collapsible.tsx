@@ -19,13 +19,13 @@ const collapsibleTriggerVariants = cva('', {
     variant: {
       default: '',
       chat: 'group flex max-w-full items-start gap-1 rounded-md py-0.5 text-left text-sm text-chat-foreground-faint hover:text-chat-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-      row: `${collapsibleRowClass} rounded-md focus-visible:ring-2 focus-visible:ring-ring`,
+      row: `${collapsibleRowClass} rounded-md focus-visible:shadow-control-focus`,
       details:
-        'flex w-fit items-center gap-1 rounded-sm text-footnote text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[status]:h-5 data-[status]:max-w-full data-[status]:min-w-0 data-[status]:gap-1.5 data-[status]:leading-5 data-[status=warning]:text-status-warning-text data-[status=warning]:hover:text-status-warning-text',
+        'flex w-fit items-center gap-1 rounded-sm text-footnote text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus data-[status]:h-5 data-[status]:max-w-full data-[status]:min-w-0 data-[status]:gap-1.5 data-[status]:leading-5 data-[status=warning]:text-status-warning-text data-[status=warning]:hover:text-status-warning-text',
       'full-bleed-row': `${collapsibleRowClass} focus-visible:bg-accent focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring`,
       // A one-line summary of settings inside a bordered box, opening to edit them.
       summary:
-        'group flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm text-muted-foreground outline-none hover:bg-accent/50 focus-visible:ring-[3px] focus-visible:ring-ring/50'
+        'group flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm text-muted-foreground outline-none hover:bg-accent/50 focus-visible:shadow-control-focus'
     }
   },
   defaultVariants: { variant: 'default' }
