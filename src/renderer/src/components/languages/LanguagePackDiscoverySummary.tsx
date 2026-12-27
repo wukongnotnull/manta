@@ -15,7 +15,7 @@ export type LanguageSettingHint =
   | { kind: 'community'; publisher: string | null; previousName: string }
 
 const linkClassName =
-  'rounded-sm font-medium whitespace-nowrap text-foreground underline decoration-muted-foreground/40 underline-offset-2 outline-none hover:decoration-foreground focus-visible:decoration-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50'
+  'rounded-sm font-medium whitespace-nowrap text-foreground underline decoration-muted-foreground/40 underline-offset-2 outline-none hover:decoration-foreground focus-visible:decoration-foreground focus-visible:shadow-control-focus disabled:pointer-events-none disabled:opacity-50'
 
 /** The offer's action, naming the language in its own script. */
 function LanguageOfferActionLabel({ offer }: { offer: LanguageOfferSummary }) {

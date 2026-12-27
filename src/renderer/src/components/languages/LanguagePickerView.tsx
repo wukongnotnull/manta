@@ -96,7 +96,7 @@ export function LanguagePickerView(props: LanguagePickerViewProps): React.JSX.El
         <>
           <div className="flex flex-col gap-3 px-5 pb-2">
             {/* Why a drawn field: the leading icon sits inside the field, so the input is the embedded text run. */}
-            <div className="flex h-9 items-center gap-2 rounded-md border border-input bg-background/60 px-3 shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30 dark:bg-input/30">
+            <div className="flex h-9 items-center gap-2 rounded-lg border border-transparent bg-control-field has-[:focus-visible]:shadow-control-focus px-3 transition-shadow">
               <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
               <Input
                 surface="embedded"

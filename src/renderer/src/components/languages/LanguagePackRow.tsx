@@ -70,7 +70,7 @@ export function LanguagePackRow({ row }: { row: LanguageRowModel }): React.JSX.E
         onClick={blocked ? undefined : row.onSelect}
         className={cn(
           'flex min-h-9 w-full items-center gap-3 rounded-md px-3 py-1.5 text-left outline-none transition-colors',
-          'focus-visible:ring-[3px] focus-visible:ring-ring/50',
+          'focus-visible:shadow-control-focus',
           row.selected ? 'bg-accent/50' : blocked ? 'cursor-default' : 'hover:bg-accent/60'
         )}
       >
