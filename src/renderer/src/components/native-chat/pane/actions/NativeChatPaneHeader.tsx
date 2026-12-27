@@ -204,7 +204,7 @@ export function NativeChatPaneHeader({
                   appStoreActions.setChatDockVisible(dockSessionKey, !dockBareLauncher)
                 }}
               >
-                <PanelRight className="size-4" />
+                <PanelRight className="size-4 -scale-x-100" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
