@@ -666,8 +666,7 @@
   --divider-grab-reach: 7px;
   --divider-hover-delay: 200ms;
   --app-header-height: 40px;
-  /* The app-rail shell: header row, rail, list, right sidebar, gutter and status bar share the sidebar color;
-     the workspace panel floats on it as a rounded card. */
+  /* The app-rail shell: header row, rail, list, right sidebar, gutter and status bar share the sidebar color. */
   --shell-frame: var(--worktree-sidebar);
   --shell-card-radius: var(--radius-xl);
   --shell-card-inset: 6px;
@@ -2127,7 +2126,7 @@ body[data-modal-overlay-open]
 }
 
 /* App-rail shell (AppWorkspaceShell [data-shell-card]): rail, header row, list, right sidebar and status bar share
-   the frame color; the workspace content sits inside it as a rounded card flush at the top edge. */
+   the frame color; pages sit inside it as a rounded card while the terminal workbench sits flush. */
 .app-shell-frame[data-shell-card] {
   padding-right: var(--shell-card-inset);
   background-color: var(--shell-frame);
@@ -2154,6 +2153,24 @@ body[data-modal-overlay-open]
 
 [data-shell-card] [data-workspace-shell-content][data-shell-card-inset-left] {
   margin-left: var(--shell-card-inset);
+}
+
+/* The conversation workbench follows manta-ui's flush main canvas instead of the floating page card. */
+.app-shell-frame[data-shell-card][data-shell-workspace-flat] {
+  padding-right: 0;
+}
+
+.app-shell-frame[data-shell-card][data-shell-workspace-flat] [data-workspace-shell-content] {
+  border-radius: 0;
+}
+
+.app-shell-frame[data-shell-card][data-shell-workspace-flat]
+  [data-workspace-shell-content][data-shell-card-inset-left] {
+  margin-left: 0;
+}
+
+.app-shell-frame[data-shell-card][data-shell-workspace-flat] [data-right-sidebar-open] {
+  margin-right: 0;
 }
 
 /* Connected directly to the open right sidebar's 1px left seam: no gap, right border, or right corner radius. */
@@ -2269,6 +2286,11 @@ body[data-modal-overlay-open]
 .app-shell-frame[data-shell-card][data-shell-card-no-status-bar]
   :is([data-workspace-shell-content]:not([data-shell-card-settings]), [data-settings-card]) {
   margin-bottom: var(--shell-card-inset);
+}
+
+.app-shell-frame[data-shell-card][data-shell-workspace-flat][data-shell-card-no-status-bar]
+  [data-workspace-shell-content] {
+  margin-bottom: 0;
 }
 
 /* Restore hit testing on client-hosted browser overlays inside their pointer-events-none isolation layer; utility overrides still win. */
@@ -2400,6 +2422,11 @@ body[data-modal-overlay-open]
 :root:is([data-window-material], [data-theme-background]) .app-shell-frame[data-shell-card] {
   background-color: transparent;
   box-shadow: inset calc(-1 * var(--shell-card-inset)) 0 0 var(--shell-frame);
+}
+
+:root:is([data-window-material], [data-theme-background])
+  .app-shell-frame[data-shell-card][data-shell-workspace-flat] {
+  box-shadow: none;
 }
 
 :root:is([data-window-material], [data-theme-background])
