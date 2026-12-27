@@ -10,5 +10,8 @@ export function CollapsedSidebarHeaderSpacer({
   className?: string
 }): React.JSX.Element {
   const width = useContext(CollapsedSidebarHeaderWidthContext)
-  return <div className={cn('shrink-0', className)} style={{ width }} />
+  // Drag regions apply in DOM order, so a later draggable header would swallow the floating sidebar controls here.
+  return (
+    <div className={cn('shrink-0 [-webkit-app-region:no-drag]', className)} style={{ width }} />
+  )
 }

@@ -54,9 +54,7 @@ export function TeammateViewingRow({
       className="flex h-(--app-header-height) shrink-0 items-center gap-2.5 bg-app-canvas pr-1.5 pl-3 text-xs [-webkit-app-region:drag]"
     >
       {/* Same spacers the top strip keeps: the floating sidebar toggles stay clickable. */}
-      {sidebarOpen ? null : (
-        <CollapsedSidebarHeaderSpacer className="-ml-3 [-webkit-app-region:no-drag]" />
-      )}
+      {sidebarOpen ? null : <CollapsedSidebarHeaderSpacer className="-ml-3" />}
       <ConnectorAvatar avatarUrl={null} name={name} className="size-4" />
       <p className="m-0 min-w-0 flex-1 truncate font-medium text-foreground">
         {t('bots.people.viewing', 'Viewing {{name}}’s workspace', { name })}
