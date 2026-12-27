@@ -11,6 +11,7 @@ import {
   openWorkspaceWindowCreateComposer
 } from '@/lib/workspace/creation/project-window-create-target'
 import SidebarWorkspaceOptionsMenu from '../worktree-list/controls/SidebarWorkspaceOptionsMenu'
+import { SidebarGroupAndSortMenu } from '../worktree-list/controls/SidebarGroupAndSortMenu'
 
 function NewWorkspaceButton({
   preserveWorkspaceBoardOpen,
@@ -41,10 +42,9 @@ function NewWorkspaceButton({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button
-          variant="ghost"
+          variant="ghost-muted"
           size="icon-xs"
           type="button"
-          className="text-muted-foreground"
           aria-label={label}
           data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
           data-contextual-tour-target="workspace-create-control"
@@ -79,6 +79,12 @@ export function SidebarHeaderActions({
 }): React.JSX.Element {
   return (
     <div className="flex shrink-0 items-center gap-1" data-sidebar-header-actions="">
+      {agentsViewActive ? null : (
+        <SidebarGroupAndSortMenu
+          preserveWorkspaceBoardOpen
+          onMenuOpenChange={onWorkspaceBoardMenuOpenChange}
+        />
+      )}
       <div ref={activityOptionsTarget} className="flex size-6 shrink-0 items-center">
         {agentsViewActive ? null : (
           <SidebarWorkspaceOptionsMenu
