@@ -4,7 +4,7 @@ import { cn } from '@/lib/class-names'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
 import type { TerminalAgent } from '../../../../../shared/agent-status/identity/terminal-agent'
 import '../../sidebar/workspace-card/activity/worktree-card-empty-inputs'
-import { FilledBellIcon } from '../../sidebar/workspace-card/identity/worktree-card-glyphs'
+import { Bell } from '@phosphor-icons/react'
 import { ShellIcon } from '../../terminal/shells/ShellIcon'
 import {
   terminalTabActivityToAgentDotState,
@@ -73,7 +73,7 @@ export function TerminalTabLeadingIcon({
         )}
         className="mr-1 inline-flex shrink-0 items-center gap-1"
       >
-        <FilledBellIcon className="size-3 text-amber-500 drop-shadow-sm" />
+        <Bell weight="fill" className="size-3 text-amber-500 drop-shadow-sm" />
         {identityIcon}
       </span>
     )

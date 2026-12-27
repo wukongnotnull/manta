@@ -11,7 +11,7 @@ import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { StateIndicatorTooltip } from '@/components/agent/status/StateIndicatorTooltip'
 import StatusIndicator from '@/components/sidebar/workspace-card/surface/StatusIndicator'
 import '@/components/sidebar/workspace-card/activity/worktree-card-empty-inputs'
-import { FilledBellIcon } from '@/components/sidebar/workspace-card/identity/worktree-card-glyphs'
+import { Bell } from '@phosphor-icons/react'
 import {
   buildExplicitEntriesByTabId,
   type TabPaneInputSources
@@ -317,7 +317,7 @@ function RecentTabAttentionBadgeGlyph({
   badge: TerminalTabAttentionBadge
 }): React.JSX.Element {
   if (badge === 'unread') {
-    return <FilledBellIcon className="size-2.5 text-amber-500 drop-shadow-sm" />
+    return <Bell weight="fill" className="size-2.5 text-amber-500 drop-shadow-sm" />
   }
   return <AgentStateDot state={badge} size="sm" title={null} />
 }

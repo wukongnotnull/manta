@@ -3,9 +3,9 @@ import {
   ArrowLeft,
   ArrowRight,
   SignIn as LogIn,
-  DotsThree as MoreHorizontal
+  DotsThree as MoreHorizontal,
+  SidebarSimple
 } from '@phosphor-icons/react'
-import { SidebarToggleIcon } from '@/components/icons/SidebarToggleIcon'
 import logo from '../../../../../resources/logo.svg'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
@@ -119,7 +119,7 @@ export function TitlebarLeftControls({ layout }: { layout: AppChromeLayout }): R
                 aria-label={t('auto.App.e4b9e7dff7', 'Toggle sidebar')}
               >
                 <span className="sidebar-toggle">
-                  <SidebarToggleIcon side="left" size={16} className="size-4" />
+                  <SidebarSimple size={16} className="size-4" />
                 </span>
               </Button>
             </TooltipTrigger>

@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { ShellIcon } from '@/components/terminal/shells/ShellIcon'
-import { FilledBellIcon } from '@/components/sidebar/workspace-card/identity/worktree-card-glyphs'
+import { Bell } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { usePaneHeaderTitle, type PaneHeaderTabSources } from './use-pane-header-title'
 
@@ -81,7 +81,7 @@ export const PaneHeaderTitle = memo(function PaneHeaderTitle({
       >
         {unread ? (
           <span role="img" aria-label={unreadLabel} className="inline-flex">
-            <FilledBellIcon className="size-3 text-unread-bell" />
+            <Bell weight="fill" className="size-3 text-unread-bell" />
           </span>
         ) : leadDotState ? (
           <AgentStateDot state={leadDotState} size="md" title={null} progress={progress} />

@@ -8,7 +8,6 @@ import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import '../../sidebar/workspace-card/activity/worktree-card-empty-inputs'
-import { FilledBellIcon } from '../../sidebar/workspace-card/identity/worktree-card-glyphs'
 import CommentMarkdown from '../../comment-markdown/CommentMarkdown'
 import { EventTime, ThreadAgentStateIndicator } from './activity-thread-controls'
 import { ActivityThreadHoverCard } from '../thread-preview/activity-thread-hover-card'
@@ -238,7 +237,8 @@ export const ActivityThreadRow = React.memo(function ActivityThreadRow({
                             'Mark thread as read'
                           )}
                         >
-                          <FilledBellIcon
+                          <Bell
+                            weight="fill"
                             className="size-3 shrink-0 text-amber-500 drop-shadow-sm"
                             aria-hidden="true"
                           />

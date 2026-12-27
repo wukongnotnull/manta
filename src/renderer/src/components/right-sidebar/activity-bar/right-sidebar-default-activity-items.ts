@@ -7,10 +7,10 @@ import {
   Chats as MessagesSquare,
   Plug,
   Users,
-  FlowArrow as Workflow
+  FlowArrow as Workflow,
+  Shapes
 } from '@phosphor-icons/react'
 import type { Translate } from '@/i18n/use-translate'
-import { AgentSessionHistoryIcon } from './agent-session-history-icon'
 import type { ActivityBarItem } from './activity-bar-buttons'
 
 export function getDefaultRightSidebarActivityItems({
@@ -104,7 +104,7 @@ export function getDefaultRightSidebarActivityItems({
       : []),
     {
       id: 'vault',
-      icon: AgentSessionHistoryIcon,
+      icon: Shapes,
       title: t('auto.components.right.sidebar.index.aiVaultSessionHistory', 'Agents'),
       shortcut: ''
     },

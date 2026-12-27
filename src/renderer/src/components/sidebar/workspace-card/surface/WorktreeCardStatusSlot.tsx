@@ -8,7 +8,6 @@ import { observeOffscreenAnimation } from '@/lib/window-activity/offscreen-anima
 import { getWorktreeStatusLabel } from '@/lib/workspace/activity/worktree-status'
 import type { WorktreeStatus } from '../../../../../../shared/worktree/row-display/worktree-status-rollup'
 import '../activity/worktree-card-empty-inputs'
-import { FilledBellIcon } from '../identity/worktree-card-glyphs'
 import StatusIndicator from './StatusIndicator'
 import { useWorktreeActivityStatus } from '../activity/use-worktree-activity-status'
 import { laneStatusWithLineage } from './worktree-card-lineage-lane-status'
@@ -342,7 +341,8 @@ export function WorktreeCardStatusSlot({
               )
             ) : showsUnreadBell ? (
               <>
-                <FilledBellIcon
+                <Bell
+                  weight="fill"
                   className="size-[13px] text-unread-bell drop-shadow-sm"
                   data-status-glyph-ink="bell"
                 />
@@ -364,7 +364,10 @@ export function WorktreeCardStatusSlot({
                 )}
                 {isUnread ? (
                   <>
-                    <FilledBellIcon className="absolute size-[13px] text-unread-bell opacity-0 drop-shadow-sm transition-opacity group-hover/unread:opacity-100 group-focus-within/unread:opacity-100" />
+                    <Bell
+                      weight="fill"
+                      className="absolute size-[13px] text-unread-bell opacity-0 drop-shadow-sm transition-opacity group-hover/unread:opacity-100 group-focus-within/unread:opacity-100"
+                    />
                     {classicAlertDot}
                   </>
                 ) : (

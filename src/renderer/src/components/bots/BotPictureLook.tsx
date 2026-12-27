@@ -1,6 +1,5 @@
 // A mascot's look under the picture carousel: its tile color and what it wears.
-import { Plus } from '@phosphor-icons/react'
-import { HangerIcon } from '@/components/icons/HangerIcon'
+import { CoatHanger, Plus } from '@phosphor-icons/react'
 import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible'
 import { ColorPicker } from '@/components/ui/color-picker'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -277,7 +276,7 @@ export function BotOutfitBadge({
             open && 'border-foreground bg-foreground text-popover hover:text-popover'
           )}
         >
-          <HangerIcon className="size-3.5" />
+          <CoatHanger className="size-3.5" />
         </button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={4}>

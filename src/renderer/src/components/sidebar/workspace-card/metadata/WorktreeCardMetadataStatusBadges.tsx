@@ -8,11 +8,11 @@ import {
   Circle as CircleDot,
   XCircle as CircleX,
   Clock,
-  GitMerge
+  GitMerge,
+  GitPullRequest
 } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import '../activity/worktree-card-empty-inputs'
-import { PullRequestIcon } from '../identity/worktree-card-glyphs'
 import { checksLabel } from '../review/workspace-review-check-label'
 import type { WorktreeCardPrDisplay } from '../review/worktree-card-pr-display'
 import { translate } from '@/i18n/i18n'
@@ -91,7 +91,7 @@ export function ReviewStateBadge({
       label={reviewStateLabel(state, label, t)}
       className="border-emerald-500/25 bg-emerald-500/5 text-emerald-600 dark:text-emerald-300"
     >
-      {label === 'MR' ? <GitMerge /> : <PullRequestIcon />}
+      {label === 'MR' ? <GitMerge /> : <GitPullRequest />}
     </MetadataStatusBadge>
   )
 }

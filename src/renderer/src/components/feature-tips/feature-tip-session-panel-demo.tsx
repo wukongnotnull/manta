@@ -1,5 +1,11 @@
 import type { JSX, ReactNode } from 'react'
-import { Files, GitBranch, ListChecks, SidebarSimple as PanelRight } from '@phosphor-icons/react'
+import {
+  Files,
+  GitBranch,
+  ListChecks,
+  SidebarSimple as PanelRight,
+  Shapes
+} from '@phosphor-icons/react'
 import {
   AI_VAULT_AGENT_LABELS,
   AI_VAULT_AGENTS
@@ -8,7 +14,6 @@ import {
   getLocalExecutionHostLabel,
   LOCAL_EXECUTION_HOST_ID
 } from '../../../../shared/execution-host/execution-host'
-import { AgentSessionHistoryIcon } from '@/components/right-sidebar/activity-bar/agent-session-history-icon'
 import { AiVaultPanelHeader } from '@/components/right-sidebar/ai-vault/panel/AiVaultPanelHeader'
 import { highlightedSearchSnippet } from '@/components/right-sidebar/ai-vault/search/AiVaultSearchEvidence'
 import { DEFAULT_AI_VAULT_SESSION_LIMIT } from '@/components/right-sidebar/ai-vault/session-list/ai-vault-session-limit'
@@ -72,7 +77,7 @@ function DemoActivityStrip(): JSX.Element {
         <Files className="size-4" />
       </DemoActivityTab>
       <DemoActivityTab active>
-        <AgentSessionHistoryIcon size={16} />
+        <Shapes size={16} />
       </DemoActivityTab>
       <DemoActivityTab>
         <GitBranch className="size-4" />
