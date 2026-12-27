@@ -27,6 +27,7 @@ import {
   type DockZoneId
 } from './chat-dock-layout-state'
 import { DockZone } from './DockZone'
+import { DockZoneNewTabMenu, DockZoneWindowButtons } from './DockZoneHeaderControls'
 import { dockZoneLabel } from './DockZoneTabButton'
 import {
   CHAT_RESERVED_MIN_HEIGHT,
@@ -37,6 +38,7 @@ import {
 } from './dock-zone-sizing'
 import { useTranslate } from '@/i18n/use-translate'
 import { useDockZoneFileCoordination } from './DockZoneContent'
+import { registerChatDockFileOpener } from './chat-dock-file-open'
 
 function useAvailableDockKinds(worktreeId: string | null): readonly NativeChatSidePanelKind[] {
   const mobileEmulatorEnabled = useAppStoreKey(
@@ -155,9 +157,31 @@ export function ChatDockSurface({
     resetForClosedTabs(filesOpen, markdownOpen)
   }, [filesOpen, markdownOpen, resetForClosedTabs])
 
-  const expandedZone = layout.expandedZone
+  const { canPreviewFiles, setFilePreview } = coordination
+  useEffect(() => {
+    if (!ownerTabId || !canPreviewFiles) {
+      return
+    }
+    return registerChatDockFileOpener(ownerTabId, (filePath, fileWorktreeId) => {
+      if (fileWorktreeId !== worktreeId) {
+        return false
+      }
+      setFilePreview({ path: filePath, kept: false })
+      appStoreActions.openChatDockKind(sessionKey, 'files')
+      return true
+    })
+  }, [canPreviewFiles, ownerTabId, sessionKey, setFilePreview, worktreeId])
+
   const corner = cornerZone(layout)
   const launcher = shouldShowDockLauncher(layout)
+  // Why: an expanded zone hides the chat, so one that draws nothing must not count.
+  const expandedZone =
+    layout.visible &&
+    layout.expandedZone !== null &&
+    (layout.zones[layout.expandedZone] || (launcher && layout.expandedZone === 'side'))
+      ? layout.expandedZone
+      : null
+  const launcherExpanded = expandedZone === 'side'
   const openZones = DOCK_ZONE_IDS.filter((zone) => layout.zones[zone])
   const minSizeOf = (zone: DockZoneId): string =>
     dockZoneMinSize(zone, openZones.filter((open) => isBandZone(open) === isBandZone(zone)).length)
@@ -219,8 +243,31 @@ export function ChatDockSurface({
             aria-label={dockZoneLabel(t, 'side')}
             data-chat-dock-zone="side"
             className="flex min-h-0 min-w-0 flex-col border-l border-chat-composer-border bg-chat-canvas"
-            style={{ flex: `0 1 ${dockZoneDefaultBasis('side')}`, minWidth: minSizeOf('side') }}
+            style={{
+              flex: launcherExpanded ? '1 1 100%' : `0 1 ${dockZoneDefaultBasis('side')}`,
+              minWidth: launcherExpanded ? undefined : minSizeOf('side')
+            }}
           >
+            <div
+              role="toolbar"
+              aria-label={t('components.native-chat.dockZones.controls', 'Dock zone controls')}
+              className="flex h-[var(--orca-pane-title-height)] shrink-0 items-center justify-between gap-2 border-b border-chat-composer-border px-2.5"
+            >
+              <DockZoneNewTabMenu
+                availableKinds={availableKinds}
+                onOpenKind={(kind) => appStoreActions.openChatDockKind(sessionKey, kind, 'side')}
+              />
+              <DockZoneWindowButtons
+                expanded={launcherExpanded}
+                onToggleExpanded={() =>
+                  appStoreActions.setChatDockExpandedZone(
+                    sessionKey,
+                    launcherExpanded ? null : 'side'
+                  )
+                }
+                onHide={() => appStoreActions.setChatDockVisible(sessionKey, false)}
+              />
+            </div>
             <SidePanelLauncher
               worktreeId={worktreeId}
               availableKinds={availableKinds}

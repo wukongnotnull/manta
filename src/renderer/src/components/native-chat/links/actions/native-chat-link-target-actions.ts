@@ -19,6 +19,7 @@ import { canOpenRemoteLinkInWorkspaceBrowser } from '@/lib/browser/workspace/wor
 import { openNativeChatWebLink } from './native-chat-web-link-actions'
 import { showFileLinkOpenFailureToast } from '@/lib/files/open/file-link-open-failure-toast'
 import type { Translate } from '@/i18n/use-translate'
+import { openFileInChatDock } from '../../dock-zones/chat-dock-file-open'
 
 export function resolveNativeChatHttpLinkRouting(
   state: AppState,
@@ -43,6 +44,7 @@ export function nativeChatFileOpenDeps(
   target: NativeChatResolvedFileLink,
   context: NativeChatFileLinkContext
 ): TerminalFileLinkActionDeps {
+  const { sourceTabId } = context
   return {
     worktreeId: context.worktreeId,
     worktreePath: context.worktreePath,
@@ -50,6 +52,12 @@ export function nativeChatFileOpenDeps(
     hostFileOnly: true,
     sourceTabId: context.sourceTabId,
     onOpenFailure: (failure) => showFileLinkOpenFailureToast(target.absolutePath, failure),
+    ...(sourceTabId
+      ? {
+          openInSourcePanel: (filePath: string) =>
+            openFileInChatDock(sourceTabId, filePath, context.worktreeId)
+        }
+      : {}),
     ...(context.openInOwnerWindow ? { openInOwnerWindow: context.openInOwnerWindow } : {})
   }
 }

@@ -265,6 +265,18 @@ export function openDetectedFilePath(
       return
     }
 
+    // The panel reads through the source workspace's own route: no grants, no other workspace's files.
+    if (
+      !explicitGroupRequest &&
+      worktreeId === deps.worktreeId &&
+      !clientLocal &&
+      hostGrant === null &&
+      (!statResult.escapesWorktree || canOpenWithSystemDefault) &&
+      deps.openInSourcePanel?.(mappedFilePath)
+    ) {
+      return
+    }
+
     const {
       worktreeId: targetWorktreeId,
       executionHostId: targetExecutionHostId,

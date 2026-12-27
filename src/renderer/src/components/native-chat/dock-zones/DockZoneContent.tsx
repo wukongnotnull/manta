@@ -25,6 +25,7 @@ export type DockZoneFileCoordination = {
   filePreview: SidePanelFilePreview | null
   fileDirty: boolean
   markdownTabMeta: SidePanelMarkdownTabMeta | null
+  canPreviewFiles: boolean
   fileForTab: (tab: ChatDockTab) => NativeChatSidePanelTabFile | null
   keepFileOpen: () => void
   setFilePreview: (preview: SidePanelFilePreview | null) => void
@@ -82,6 +83,7 @@ export function useDockZoneFileCoordination(worktreeId: string | null): DockZone
     filePreview,
     fileDirty,
     markdownTabMeta,
+    canPreviewFiles: Boolean(worktreeId && fileRoot),
     fileForTab,
     keepFileOpen,
     setFilePreview,

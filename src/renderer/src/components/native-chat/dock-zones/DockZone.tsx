@@ -1,25 +1,12 @@
 import { useContext, useEffect, useMemo, useRef } from 'react'
-import { Maximize2, Minimize2, PanelRight, Plus } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
-import {
-  NATIVE_CHAT_SIDE_PANEL_KIND_ICONS,
-  nativeChatSidePanelKindLabel,
-  type NativeChatSidePanelKind
-} from '../side-panel/native-chat-side-panel-kinds'
+import type { NativeChatSidePanelKind } from '../side-panel/native-chat-side-panel-kinds'
 import { closeNativeChatSidePanelTerminals } from '../side-panel/terminal/native-chat-side-panel-terminal'
 import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
 import type { ChatDockLayout, DockZoneState, DockZoneId } from './chat-dock-layout-state'
+import { DockZoneNewTabMenu, DockZoneWindowButtons } from './DockZoneHeaderControls'
 import { DockZoneContent, type DockZoneFileCoordination } from './DockZoneContent'
 import { DockZoneResizer } from './DockZoneResizer'
 import { DockZoneTabButton, dockZoneLabel } from './DockZoneTabButton'
@@ -122,13 +109,9 @@ export function DockZone({
       ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }, [zoneState.activeTabId, zoneState.tabs])
 
-  const expandLabel = expanded
-    ? t('components.native-chat.sidePanel.restore', 'Restore side panel')
-    : t('components.native-chat.sidePanel.expand', 'Expand side panel')
   const resizeFallback = t('components.native-chat.dockZones.resize', 'Resize {{zone}} and chat', {
     zone: dockZoneLabel(t, zone)
   })
-  const newTabLabel = t('components.native-chat.sidePanel.newTab', 'New tab')
   const basis = size != null ? `${Math.round(size * 1000) / 10}%` : dockZoneDefaultBasis(zone)
 
   return (
@@ -209,75 +192,20 @@ export function DockZone({
               />
             ))}
           </div>
-          <DropdownMenu>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <DropdownMenuTrigger asChild>
-                  <Button type="button" variant="chat-tool" size="icon-sm" aria-label={newTabLabel}>
-                    <Plus className="size-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-              </TooltipTrigger>
-              <TooltipContent side="bottom" sideOffset={4}>
-                {newTabLabel}
-              </TooltipContent>
-            </Tooltip>
-            <DropdownMenuContent align="start" sideOffset={4} className="min-w-[240px]">
-              {availableKinds.map((kind) => {
-                const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
-                return [
-                  kind === 'side-chat' ? <DropdownMenuSeparator key={`${kind}-separator`} /> : null,
-                  <DropdownMenuItem
-                    key={kind}
-                    onSelect={() => appStoreActions.openChatDockKind(sessionKey, kind, zone)}
-                  >
-                    <Icon className="size-3.5" />
-                    {nativeChatSidePanelKindLabel(t, kind)}
-                  </DropdownMenuItem>
-                ]
-              })}
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <DockZoneNewTabMenu
+            availableKinds={availableKinds}
+            onOpenKind={(kind) => appStoreActions.openChatDockKind(sessionKey, kind, zone)}
+          />
         </div>
-        <div className="flex shrink-0 items-center gap-0.5">
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                variant="chat-tool"
-                size="icon-sm"
-                aria-label={expandLabel}
-                aria-pressed={expanded}
-                onClick={() =>
-                  appStoreActions.setChatDockExpandedZone(sessionKey, expanded ? null : zone)
-                }
-              >
-                {expanded ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={4}>
-              {expandLabel}
-            </TooltipContent>
-          </Tooltip>
-          {showHideButton ? (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  variant="chat-tool"
-                  size="icon-sm"
-                  aria-label={t('components.native-chat.sidePanel.hide', 'Hide side panel')}
-                  onClick={() => appStoreActions.setChatDockVisible(sessionKey, false)}
-                >
-                  <PanelRight className="size-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom" sideOffset={4}>
-                {t('components.native-chat.sidePanel.hide', 'Hide side panel')}
-              </TooltipContent>
-            </Tooltip>
-          ) : null}
-        </div>
+        <DockZoneWindowButtons
+          expanded={expanded}
+          onToggleExpanded={() =>
+            appStoreActions.setChatDockExpandedZone(sessionKey, expanded ? null : zone)
+          }
+          onHide={
+            showHideButton ? () => appStoreActions.setChatDockVisible(sessionKey, false) : undefined
+          }
+        />
       </div>
       {zoneState.tabs.map((tab) => (
         <DockZoneContent
