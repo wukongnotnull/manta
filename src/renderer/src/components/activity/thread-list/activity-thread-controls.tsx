@@ -35,7 +35,7 @@ export function EventTime({
         <button
           type="button"
           className={cn(
-            'rounded text-muted-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
+            'rounded text-muted-foreground hover:text-foreground focus-visible:shadow-control-focus focus-visible:outline-none',
             compact ? 'px-0 py-0 text-2xs tabular-nums' : 'px-1 py-0.5 text-xs',
             className
           )}
@@ -107,7 +107,7 @@ export function ActivityStatusGroupHeader({
       className={cn(
         'group flex h-7 select-none items-center gap-1.5 rounded-md bg-muted px-2 py-1 text-muted-foreground transition-colors',
         isInteractive &&
-          'cursor-pointer hover:bg-secondary-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+          'cursor-pointer hover:bg-secondary-hover hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus',
         className
       )}
     >
