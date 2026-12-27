@@ -225,7 +225,7 @@ export function CrashReportDialogSurface({
             maxLength={MAX_USER_NOTES_LENGTH}
             aria-label={getNotesPlaceholder(report, t)}
             placeholder={getNotesPlaceholder(report, t)}
-            className="min-h-16 w-full rounded-md border border-input bg-background px-3 py-2 text-[13px] outline-none ring-offset-background placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="min-h-16 w-full rounded-lg border border-transparent bg-control-field focus-visible:shadow-control-focus px-3 py-2 text-[13px] outline-none placeholder:text-muted-foreground"
           />
           {/* Why only near the limit: the count matters once typing can be cut off. */}
           {notes.length > MAX_USER_NOTES_LENGTH * 0.8 ? (
