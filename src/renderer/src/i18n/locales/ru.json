@@ -26614,8 +26614,6 @@
         "claudeArtifactToolSearchPublish": "публикация",
         "claudeArtifactToolSearchTokens": "токены",
         "claudeArtifactToolTitle": "Артефакты Claude",
-        "continueInTerminalButtonTitle": "Показывать кнопку «Продолжить в терминале»",
-        "continueInTerminalButtonSearchCli": "CLI",
         "backgroundCompactionToggleLabel": "Включить или отключить фоновое сжатие контекста",
         "backgroundCompactionTitle": "Фоновое сжатие контекста",
         "backgroundCompactionCopy": "Пока агент работает в Codex, Claude, Pi или OpenCode версии 2.3.1 и новее, заранее создаются краткие сводки контекста. Их создание учитывается в расходе даже в том случае, если чат завершится до сжатия контекста.",

@@ -24618,8 +24618,6 @@
         "claudeArtifactToolSearchPublish": "게시",
         "claudeArtifactToolSearchTokens": "토큰",
         "claudeArtifactToolTitle": "Claude 아티팩트",
-        "continueInTerminalButtonTitle": "‘터미널에서 계속’ 버튼 표시",
-        "continueInTerminalButtonSearchCli": "CLI",
         "backgroundCompactionToggleLabel": "백그라운드 압축 전환",
         "backgroundCompactionTitle": "백그라운드 압축",
         "backgroundCompactionCopy": "Codex, Claude, Pi 및 OpenCode 2.3.1+에서 에이전트가 작업하는 동안 컨텍스트 요약을 미리 준비합니다. 미리 계산된 요약은 압축 전에 채팅이 끝나더라도 사용량에 포함됩니다.",

@@ -24875,8 +24875,6 @@
         "claudeArtifactToolSearchPublish": "发布",
         "claudeArtifactToolSearchTokens": "令牌",
         "claudeArtifactToolTitle": "Claude Artifacts",
-        "continueInTerminalButtonTitle": "显示“在终端中继续”按钮",
-        "continueInTerminalButtonSearchCli": "CLI",
         "backgroundCompactionToggleLabel": "切换后台压缩",
         "backgroundCompactionTitle": "后台压缩",
         "backgroundCompactionCopy": "在 Codex、Claude、Pi 和 OpenCode 2.3.1+ 中，智能体工作时会预先生成上下文摘要。即使聊天在压缩前结束，生成摘要也会计入用量。",

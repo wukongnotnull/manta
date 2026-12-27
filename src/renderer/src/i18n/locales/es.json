@@ -24839,8 +24839,6 @@
         "claudeArtifactToolSearchPublish": "publicar",
         "claudeArtifactToolSearchTokens": "tokens",
         "claudeArtifactToolTitle": "Claude Artifacts",
-        "continueInTerminalButtonTitle": "Mostrar el botón «Continuar en terminal»",
-        "continueInTerminalButtonSearchCli": "CLI",
         "backgroundCompactionToggleLabel": "Activar o desactivar la compactación en segundo plano",
         "backgroundCompactionTitle": "Compactación en segundo plano",
         "backgroundCompactionCopy": "Prepara resúmenes del contexto mientras el agente trabaja en Codex, Claude, Pi y OpenCode 2.3.1 o posterior. Los resúmenes preparados de antemano cuentan para el límite de uso aunque el chat termine antes de que se compacte el contexto.",

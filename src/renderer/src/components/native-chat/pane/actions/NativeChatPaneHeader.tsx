@@ -4,11 +4,9 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
-import { useAppStoreEntry, useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
-import { agentForksConversations } from '../../../../../../shared/agent-launch/startup/agent-resume-argv'
+import { useAppStoreEntry, useAppStoreFields } from '@/store/use-app-store-keys'
 import type { NativeChatTabSession } from '../../../tab-bar/session-actions/tab-session-history-switch'
 import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
-import { NativeChatResumeInCliButton } from './NativeChatResumeInCliButton'
 import { useNativeChatActivityOpen } from '../../activity/native-chat-activity-open'
 import { NativeChatViewTabContext } from '../ownership/native-chat-view-memory'
 import { appStoreActions } from '@/store/actions'
@@ -59,8 +57,6 @@ export function NativeChatPaneHeader({
     (value) => value?.find((entry) => entry.id === tabId)?.executionHostId
   )
   const bot = useBotForChatTab(worktreeId, tabHostId)
-  // A bot's chats stay native chats.
-  const onBotPage = bot !== null
   const homeRule = useBotHomeRuleApplies(bot)
   const sessionTitle = useAppStoreEntry('unifiedTabsByWorktree', worktreeId, (tabs) => {
     const tab = tabs?.find((entry) => entry.id === tabId)
@@ -83,10 +79,6 @@ export function NativeChatPaneHeader({
       isHostedBotChatTab(tab, bot, hostlessChatsAreLocal(state, worktreeId))
     )
   })
-  const continueInTerminalShown = useAppStoreKey(
-    'settings',
-    (settings) => settings?.nativeChatContinueInTerminalButton !== false
-  )
   const [activityOpen, setActivityOpen] = useNativeChatActivityOpen()
   const dockSessionKey = useContext(NativeChatViewTabContext)?.conversation ?? null
   const dockLayout = useAppStoreEntry('chatDockLayoutBySessionId', dockSessionKey)
@@ -143,16 +135,6 @@ export function NativeChatPaneHeader({
         </div>
       </div>
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
-        {continueInTerminalShown &&
-        !onBotPage &&
-        nativeChat.agent &&
-        agentForksConversations(nativeChat.agent) ? (
-          <NativeChatResumeInCliButton
-            tabId={tabId}
-            worktreeId={worktreeId}
-            nativeChat={nativeChat}
-          />
-        ) : null}
         <Tooltip>
           <TooltipTrigger asChild>
             <Button

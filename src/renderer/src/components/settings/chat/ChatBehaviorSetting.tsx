@@ -73,7 +73,6 @@ export function ChatBehaviorSetting({
     entries.linkPreviews,
     entries.composerSpellcheck,
     entries.composerMarkdown,
-    entries.continueInTerminalButton,
     entries.promptSuggestions,
     entries.shellEnvironment
   ]
@@ -87,7 +86,6 @@ export function ChatBehaviorSetting({
   const linkPreviewsEnabled = settings.nativeChatLinkPreviews !== false
   const composerSpellcheckEnabled = settings.nativeChatComposerSpellcheck !== false
   const composerMarkdownEnabled = settings.nativeChatComposerMarkdown !== false
-  const continueInTerminalButtonShown = settings.nativeChatContinueInTerminalButton !== false
   const promptSuggestions = nativeChatShowsPromptSuggestions(settings)
   return (
     <SettingsGroup id="chat-behavior" title={getChatBehaviorTitle(t)}>
@@ -303,20 +301,6 @@ export function ChatBehaviorSetting({
           checked={composerMarkdownEnabled}
           ariaLabel={entries.composerMarkdown.title}
           onChange={() => updateSettings({ nativeChatComposerMarkdown: !composerMarkdownEnabled })}
-        />
-      </SearchableSetting>
-      <SearchableSetting
-        {...entries.continueInTerminalButton}
-        id={entries.continueInTerminalButton.targetSectionId}
-        forceVisible={forceVisible}
-        className="max-w-none"
-      >
-        <SettingsSwitchRow
-          label={entries.continueInTerminalButton.title}
-          checked={continueInTerminalButtonShown}
-          onChange={() =>
-            updateSettings({ nativeChatContinueInTerminalButton: !continueInTerminalButtonShown })
-          }
         />
       </SearchableSetting>
       <SearchableSetting

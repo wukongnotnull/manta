@@ -24601,8 +24601,6 @@
         "claudeArtifactToolSearchPublish": "公開",
         "claudeArtifactToolSearchTokens": "トークン",
         "claudeArtifactToolTitle": "Claude Artifacts",
-        "continueInTerminalButtonTitle": "「ターミナルで続行」ボタンを表示",
-        "continueInTerminalButtonSearchCli": "CLI",
         "backgroundCompactionToggleLabel": "バックグラウンド圧縮のオンとオフを切り替える",
         "backgroundCompactionTitle": "バックグラウンド圧縮",
         "backgroundCompactionCopy": "Codex、Claude、Pi、OpenCode 2.3.1+ で Agent が作業している間に、コンテキストの要約をあらかじめ作成します。圧縮前にチャットが終了しても、要約の作成分は使用量に含まれます。",
