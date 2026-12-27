@@ -68,7 +68,7 @@ export function NativeChatMemoryUpdatedRow({
           <button
             type="button"
             onClick={() => openBotSettings(note.botId, 'memory')}
-            className="rounded-md text-xs text-chat-foreground-faint underline underline-offset-2 hover:text-chat-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-md text-xs text-chat-foreground-faint underline underline-offset-2 hover:text-chat-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
           >
             {t('components.native-chat.memoryUpdated.openMemory', COPY.openMemory)}
           </button>

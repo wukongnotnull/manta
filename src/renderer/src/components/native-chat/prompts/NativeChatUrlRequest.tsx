@@ -63,7 +63,7 @@ export function NativeChatUrlRequestReceipt({
     return (
       <div
         data-native-chat-receipt="url-finished"
-        className="truncate rounded-lg border border-input bg-card px-3 py-2 text-xs text-muted-foreground"
+        className="truncate rounded-lg border border-border bg-card px-3 py-2 text-xs text-muted-foreground"
       >
         {body.description
           ? t('components.native-chat.urlRequest.finishedWith', 'Sign-in finished · {{message}}', {
@@ -77,7 +77,7 @@ export function NativeChatUrlRequestReceipt({
   return (
     <div
       data-native-chat-receipt="url-opened"
-      className="space-y-1 rounded-lg border border-input bg-card px-4 py-3"
+      className="space-y-1 rounded-lg border border-border bg-card px-4 py-3"
     >
       <p className="text-sm font-semibold text-foreground">
         {t('components.native-chat.urlRequest.title', 'Sign-in requested')}

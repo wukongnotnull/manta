@@ -36,7 +36,7 @@ function ToolChip({ children }: { children?: React.ReactNode }): React.JSX.Eleme
 }
 
 const OPEN_WORKER_CLASS =
-  'rounded-sm font-medium text-chat-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+  'rounded-sm font-medium text-chat-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:shadow-control-focus'
 
 /** A worker's task, opening that worker. */
 function TaskButton({
@@ -98,7 +98,7 @@ export function NativeChatApprovalRecord({
                 : t('components.native-chat.approval.record.showMore', 'Show more')
             }
             onClick={() => setOpen(!open)}
-            className="mt-[3px] rounded-sm hover:text-chat-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-[3px] rounded-sm hover:text-chat-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
           >
             <ChevronRight
               aria-hidden

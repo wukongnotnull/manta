@@ -306,7 +306,7 @@ function FoldedMailMessageRow({
           <button
             type="button"
             aria-expanded={bodyShown}
-            className="absolute inset-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute inset-0 rounded-md focus-visible:outline-none focus-visible:shadow-control-focus"
             onClick={() => setOpen((current) => !current)}
           >
             <span className="sr-only">
@@ -339,7 +339,7 @@ function FoldedMailMessageRow({
               name: label
             })}
             title={label}
-            className="relative shrink-0 rounded-sm font-medium whitespace-nowrap text-chat-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative shrink-0 rounded-sm font-medium whitespace-nowrap text-chat-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:shadow-control-focus"
             onClick={() =>
               void openAgentMessageSender(
                 from,

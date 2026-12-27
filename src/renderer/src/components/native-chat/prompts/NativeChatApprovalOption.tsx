@@ -37,7 +37,7 @@ export function NativeChatApprovalOption({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
+        'rounded-md transition-colors focus-visible:outline-none focus-visible:shadow-control-focus disabled:pointer-events-none disabled:opacity-50',
         quiet ? 'h-6 px-2.5 text-xs font-medium' : 'px-4 py-1.5 text-sm font-semibold',
         primary
           ? 'bg-primary text-primary-foreground hover:bg-primary/90'

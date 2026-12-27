@@ -1015,9 +1015,9 @@
 
 .dark,
 .native-chat-appearance[data-native-chat-scheme='dark'] {
-  --chat-composer-shadow: 0 4px 20px rgb(0 0 0 / 0.2);
-  --chat-composer-hover-shadow: 0 4px 24px rgb(0 0 0 / 0.24);
-  --chat-composer-focus-shadow: 0 4px 24px rgb(0 0 0 / 0.32);
+  --chat-composer-shadow: 0 4px 20px rgb(0 0 0 / 0.35);
+  --chat-composer-hover-shadow: 0 4px 24px rgb(0 0 0 / 0.48);
+  --chat-composer-focus-shadow: 0 4px 24px rgb(0 0 0 / 0.55);
   color-scheme: dark;
   --chat-sheet-mix: 3%;
   --destructive: #f87171;

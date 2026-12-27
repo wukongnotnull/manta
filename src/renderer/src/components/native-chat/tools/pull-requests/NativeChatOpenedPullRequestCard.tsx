@@ -246,7 +246,7 @@ function OneOpenedPullRequest({
         <a
           href={pullRequest.url}
           onClick={(event) => onLinkClick?.(event, pullRequest.url)}
-          className="shrink-0 rounded-sm underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="shrink-0 rounded-sm underline-offset-2 hover:underline focus-visible:outline-none focus-visible:shadow-control-focus"
         >
           {t('components.native-chat.openedPullRequests.one', 'Opened {{name}}', {
             name: pullRequestName(pullRequest, githubRepo)

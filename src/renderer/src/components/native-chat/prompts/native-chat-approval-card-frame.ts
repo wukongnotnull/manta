@@ -47,7 +47,7 @@ export function approvalCardFrameClasses({
       fill
     ),
     card: cn(
-      'flex min-h-0 w-full flex-1 flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+      'flex min-h-0 w-full flex-1 flex-col overflow-hidden focus-visible:outline-none focus-visible:shadow-control-focus',
       joined
         ? 'gap-2 px-4 py-3 focus-visible:ring-inset'
         : quiet

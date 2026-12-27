@@ -166,7 +166,7 @@ function KnownBotRequestCard({
           title={bot.name}
           className={cn(
             NATIVE_CHAT_INLINE_NAME,
-            'rounded-sm underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+            'rounded-sm underline-offset-2 hover:underline focus-visible:outline-none focus-visible:shadow-control-focus'
           )}
         >
           {bot.name}

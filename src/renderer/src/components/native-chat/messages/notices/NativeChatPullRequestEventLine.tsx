@@ -28,7 +28,7 @@ function LineLink({
       href={href}
       onClick={(event) => onLinkClick?.(event, href)}
       className={cn(
-        'rounded-sm text-chat-foreground-faint underline-offset-2 hover:text-chat-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+        'rounded-sm text-chat-foreground-faint underline-offset-2 hover:text-chat-foreground hover:underline focus-visible:outline-none focus-visible:shadow-control-focus',
         className
       )}
     >

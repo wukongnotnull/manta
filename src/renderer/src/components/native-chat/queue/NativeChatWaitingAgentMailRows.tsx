@@ -72,7 +72,7 @@ const NativeChatWaitingAgentMailRow = memo(function NativeChatWaitingAgentMailRo
       ref={setElement}
       data-native-chat-message-id={message.id}
       // A held row is empty, so in a flex column (setup mail block) it would shrink to nothing.
-      className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="shrink-0 rounded-md focus-visible:outline-none focus-visible:shadow-control-focus"
       style={held ? { height } : undefined}
       // -1 once drawn: focus that drew the card stays here until Tab moves into its controls.
       tabIndex={held ? 0 : -1}

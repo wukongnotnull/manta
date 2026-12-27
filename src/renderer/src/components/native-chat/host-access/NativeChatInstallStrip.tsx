@@ -26,7 +26,7 @@ export function NativeChatInstallStrip(props: {
   return (
     <div
       data-native-chat-install="strip"
-      className="flex items-center gap-3 rounded-xl border border-input bg-card px-3.5 py-3 text-sm shadow-xs"
+      className="flex items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-3 text-sm shadow-xs"
     >
       <NativeChatInstallTile
         agent={slot.observation.subject.agent}

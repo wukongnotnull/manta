@@ -109,7 +109,7 @@ export function WorkerDockCommandBlock({
           title={label}
           className={cn(
             // Centred on the block's right edge, the same column as the dialog's Close.
-            'absolute top-1.5 -right-3 flex size-6 items-center justify-center rounded-md bg-background/80 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            'absolute top-1.5 -right-3 flex size-6 items-center justify-center rounded-md bg-background/80 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:shadow-control-focus',
             copied && 'text-status-success'
           )}
         >

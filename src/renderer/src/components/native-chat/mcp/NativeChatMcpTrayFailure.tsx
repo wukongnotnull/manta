@@ -64,7 +64,7 @@ export function McpTrayFailureStatus({
   return (
     <button
       type="button"
-      className="inline rounded-sm break-words text-left text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline rounded-sm break-words text-left text-muted-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
       aria-expanded={open}
       aria-controls={detailsId}
       onClick={onToggle}

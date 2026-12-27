@@ -102,7 +102,7 @@ export function NativeChatApprovalReplyFooter({
             aria-label={t('components.native-chat.approval.cancelWordsLabel', 'Cancel note')}
             onClick={clear}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
+              'inline-flex items-center gap-1.5 rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:shadow-control-focus disabled:pointer-events-none disabled:opacity-50',
               compact ? 'h-6 px-2 text-xs font-medium' : 'px-3 py-1.5 text-sm font-semibold'
             )}
           >

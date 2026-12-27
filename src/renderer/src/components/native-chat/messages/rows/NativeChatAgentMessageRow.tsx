@@ -215,7 +215,7 @@ export function NativeChatAgentMessageRow({
             type="button"
             aria-expanded={shown}
             aria-controls={shown ? detailsId : undefined}
-            className="absolute inset-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute inset-0 rounded-md focus-visible:outline-none focus-visible:shadow-control-focus"
             onClick={() => {
               disclosure.setOpen(!open)
               onOpenChange?.(!open)

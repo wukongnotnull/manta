@@ -285,7 +285,7 @@ export function NativeChatMcpTrayView(props: McpTrayViewProps): React.JSX.Elemen
           <div className="flex h-8 items-center border-t border-border px-3">
             <button
               type="button"
-              className="inline-flex items-center gap-1 rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center gap-1 rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"
               onClick={props.manageServers}
             >
               {t('components.native-chat.mcp.manage', 'Manage MCP servers')}

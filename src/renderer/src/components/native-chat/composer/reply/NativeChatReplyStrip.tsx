@@ -170,7 +170,7 @@ function ReplyStripRow({
           }}
           className={cn(
             'group/snip flex min-w-0 flex-1 items-center gap-1 rounded-sm text-left text-muted-foreground',
-            'hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+            'hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus'
           )}
         >
           <span className="truncate group-hover/snip:underline group-focus-visible/snip:underline">

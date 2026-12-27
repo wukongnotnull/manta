@@ -136,7 +136,7 @@ export function NativeChatTaskList({
   if (presentation === 'composer') {
     return (
       <Collapsible className="rounded-md border border-border bg-muted/30">
-        <CollapsibleTrigger className="group flex w-full items-center gap-1.5 rounded-md px-3 py-2 text-left text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <CollapsibleTrigger className="group flex w-full items-center gap-1.5 rounded-md px-3 py-2 text-left text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:shadow-control-focus">
           <ListChecks aria-hidden className="size-4 shrink-0" />
           <span className="flex-1 font-medium">
             {t('components.native-chat.taskList.title', 'Tasks')}
@@ -196,7 +196,7 @@ export function NativeChatTaskList({
             <CollapsibleTrigger asChild>
               <button
                 type="button"
-                className="group flex items-center gap-1 rounded py-0.5 text-xs text-chat-foreground-faint hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex items-center gap-1 rounded py-0.5 text-xs text-chat-foreground-faint hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
               >
                 {t('components.native-chat.taskList.showAll', 'Full task list')}
                 <ChevronRight

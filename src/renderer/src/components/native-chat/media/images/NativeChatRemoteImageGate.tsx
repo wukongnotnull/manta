@@ -109,7 +109,7 @@ export function NativeChatRemoteImageGate({
           <button
             type="button"
             onClick={handleLoad}
-            className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-0.5 text-xs font-medium text-chat-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-0.5 text-xs font-medium text-chat-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus"
           >
             {t('components.native-chat.media.loadRemoteImage', 'Load image')}
           </button>
@@ -119,7 +119,7 @@ export function NativeChatRemoteImageGate({
             target="_blank"
             rel="noreferrer"
             onClick={handleOpenExternal}
-            className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-0.5 text-xs font-medium text-chat-foreground no-underline transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-0.5 text-xs font-medium text-chat-foreground no-underline transition-colors hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus"
           >
             <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
             {t('components.native-chat.media.openRemoteImageInBrowser', 'Open in browser')}
@@ -130,7 +130,7 @@ export function NativeChatRemoteImageGate({
           onClick={handleCopy}
           aria-label={copyLabel}
           title={copyLabel}
-          className="inline-flex size-6 items-center justify-center rounded-md text-chat-foreground-faint transition-colors hover:bg-accent hover:text-chat-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex size-6 items-center justify-center rounded-md text-chat-foreground-faint transition-colors hover:bg-accent hover:text-chat-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
         >
           {copied ? (
             <Check className="size-3.5" aria-hidden="true" />

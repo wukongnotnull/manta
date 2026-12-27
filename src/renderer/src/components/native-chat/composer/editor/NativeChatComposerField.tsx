@@ -276,7 +276,7 @@ export function NativeChatComposerField({
                       launch ? 'rounded-xl' : editSession ? 'rounded-lg' : 'rounded-[20px]',
                       joinedCard !== null && 'rounded-t-none',
                       launch
-                        ? 'border-input bg-field shadow-xs focus-within:border-ring focus-within:ring-1 focus-within:ring-ring'
+                        ? 'border-border bg-field shadow-xs focus-within:border-input'
                         : 'native-chat-composer-card border-chat-composer-border bg-chat-composer-surface'
                     ],
                 '[contain:paint]',

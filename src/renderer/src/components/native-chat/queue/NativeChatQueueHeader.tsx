@@ -66,7 +66,7 @@ export function NativeChatQueueHeader({
             ref={foldRef}
             type="button"
             className={cn(
-              'group/queue-header flex h-6 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md px-1.5 text-left outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring',
+              'group/queue-header flex h-6 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md px-1.5 text-left outline-none hover:bg-accent hover:text-accent-foreground focus-visible:shadow-control-focus',
               hasBatchAndPause && 'max-w-full min-w-36 @max-xs:basis-full'
             )}
             aria-expanded={expanded}

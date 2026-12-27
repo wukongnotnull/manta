@@ -277,7 +277,7 @@ export const NativeChatMessageRail = memo(function NativeChatMessageRail({
                   }}
                   onClick={() => onSelect(item)}
                   // Padding, not a gap, so the pointer never falls between two ticks; 4.5px + 2px tick keeps the 11px hit height.
-                  className="flex w-full shrink-0 cursor-pointer items-center justify-center rounded-sm py-[4.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex w-full shrink-0 cursor-pointer items-center justify-center rounded-sm py-[4.5px] focus-visible:outline-none focus-visible:shadow-control-focus"
                 >
                   <span
                     aria-hidden

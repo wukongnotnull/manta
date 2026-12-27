@@ -95,7 +95,7 @@ export function NativeChatDetailsDisclosure({
     >
       <summary
         className={cn(
-          'flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1 font-mono hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden',
+          'flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1 font-mono hover:bg-accent/20 focus-visible:outline-none focus-visible:shadow-control-focus [&::-webkit-details-marker]:hidden',
           summaryClassName
         )}
       >

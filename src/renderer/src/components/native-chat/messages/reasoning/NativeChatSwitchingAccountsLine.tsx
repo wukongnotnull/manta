@@ -59,7 +59,7 @@ export function NativeChatSwitchingAccountsLine({ agent }: { agent: string }) {
             <TooltipTrigger asChild>
               <span
                 tabIndex={0}
-                className="inline-flex min-w-0 items-center gap-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-w-0 items-center gap-1 rounded-sm outline-none focus-visible:shadow-control-focus"
               >
                 {content}
               </span>

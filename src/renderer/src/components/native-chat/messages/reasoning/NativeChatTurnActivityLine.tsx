@@ -164,7 +164,7 @@ export function NativeChatTurnActivityLine({
             <TooltipTrigger asChild>
               <span
                 tabIndex={0}
-                className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-sm outline-none focus-visible:shadow-control-focus"
               >
                 <LoadingSpinner className="size-4 shrink-0" />
                 <span id={labelId} className={labelClassName}>

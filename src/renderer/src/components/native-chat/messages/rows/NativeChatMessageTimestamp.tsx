@@ -52,7 +52,7 @@ export function NativeChatMessageTimestamp({
           aria-label={fullLabel}
           tabIndex={focusable ? 0 : undefined}
           className={cn(
-            'rounded-md text-xs whitespace-nowrap text-chat-foreground-faint tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            'rounded-md text-xs whitespace-nowrap text-chat-foreground-faint tabular-nums focus-visible:outline-none focus-visible:shadow-control-focus',
             className
           )}
         >

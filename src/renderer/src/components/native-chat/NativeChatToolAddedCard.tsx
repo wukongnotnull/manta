@@ -71,7 +71,7 @@ export function NativeChatToolAddedCard({
   )
   const title = botToolTitle(tool.name)
   const actionClass =
-    'rounded-sm text-xs font-medium text-chat-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50'
+    'rounded-sm text-xs font-medium text-chat-foreground hover:underline focus-visible:outline-none focus-visible:shadow-control-focus disabled:opacity-50'
   return (
     <div>
       <NativeChatEventRow

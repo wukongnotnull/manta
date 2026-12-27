@@ -187,7 +187,7 @@ function LineWords({
       {hiddenChips > 0 ? (
         <button
           type="button"
-          className="shrink-0 text-xs text-chat-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="shrink-0 text-xs text-chat-foreground hover:underline focus-visible:outline-none focus-visible:shadow-control-focus"
           onClick={onAllChips}
         >
           {t('bots.items.chat.moreItems', '+{{count}} more', { count: hiddenChips })}

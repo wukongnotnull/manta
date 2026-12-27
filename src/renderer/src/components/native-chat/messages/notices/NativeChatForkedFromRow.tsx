@@ -37,7 +37,7 @@ export function NativeChatForkedFromRow({
       ) : openForkSource ? (
         <button
           type="button"
-          className="inline-flex min-w-0 max-w-[80%] items-center gap-1.5 rounded-full border border-border bg-foreground/5 px-2.5 py-1 text-xs hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex min-w-0 max-w-[80%] items-center gap-1.5 rounded-full border border-border bg-foreground/5 px-2.5 py-1 text-xs hover:bg-foreground/10 focus-visible:outline-none focus-visible:shadow-control-focus"
           onClick={() => openForkSource(look.sourceSessionId)}
         >
           <GitFork aria-hidden className="size-3.5 shrink-0" />

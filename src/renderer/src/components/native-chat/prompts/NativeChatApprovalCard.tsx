@@ -240,7 +240,7 @@ export function NativeChatApprovalCard({
                         type="button"
                         onClick={worker.onOpen}
                         className={cn(
-                          'shrink-0 rounded-sm font-medium underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                          'shrink-0 rounded-sm font-medium underline-offset-2 hover:underline focus-visible:outline-none focus-visible:shadow-control-focus',
                           quiet ? 'text-chat-foreground' : 'text-foreground'
                         )}
                       >
@@ -255,7 +255,7 @@ export function NativeChatApprovalCard({
                     onClick={onCancel}
                     aria-label={t('components.native-chat.approval.cancel', 'Cancel')}
                     className={cn(
-                      'flex size-6 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                      'flex size-6 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:shadow-control-focus',
                       quiet
                         ? 'text-chat-foreground-faint hover:bg-chat-foreground/5 hover:text-chat-foreground'
                         : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'

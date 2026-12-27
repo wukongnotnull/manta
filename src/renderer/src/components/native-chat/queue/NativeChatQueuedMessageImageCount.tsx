@@ -26,7 +26,7 @@ export function QueuedMessageImageCount({
           tabIndex={0}
           aria-label={nativeChatImageLabelCopy(t).imageCount(images.length)}
           className={cn(
-            'flex shrink-0 items-center gap-0.5 text-xs text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            'flex shrink-0 items-center gap-0.5 text-xs text-muted-foreground focus-visible:outline-none focus-visible:shadow-control-focus',
             className
           )}
         >

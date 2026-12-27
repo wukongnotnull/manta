@@ -10,7 +10,7 @@ export const NATIVE_CHAT_READABLE_SHARE = `${NATIVE_CHAT_READABLE_MIN} max-w-fit
 
 /** A name in a transcript line that opens what it names; item, chat and worker chips share this look.
  *  Chips keep their full width while the row's shares give way, then cut short, never below a few letters. */
-export const NATIVE_CHAT_INLINE_CHIP = `inline-flex ${NATIVE_CHAT_READABLE_MIN} items-center gap-1 rounded-md bg-chat-foreground/[0.07] px-1.5 align-middle text-xs leading-5 text-chat-foreground hover:bg-chat-foreground/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`
+export const NATIVE_CHAT_INLINE_CHIP = `inline-flex ${NATIVE_CHAT_READABLE_MIN} items-center gap-1 rounded-md bg-chat-foreground/[0.07] px-1.5 align-middle text-xs leading-5 text-chat-foreground hover:bg-chat-foreground/[0.12] focus-visible:outline-none focus-visible:shadow-control-focus`
 
 /** A name in a transcript line that opens nothing; it fits and cuts short as a chip does. */
 export const NATIVE_CHAT_INLINE_NAME = `${NATIVE_CHAT_ROW_SHARE} text-chat-foreground`

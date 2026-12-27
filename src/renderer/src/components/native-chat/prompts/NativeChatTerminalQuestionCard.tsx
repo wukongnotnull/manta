@@ -35,7 +35,7 @@ export function NativeChatTerminalQuestionCard({
       <div className={cn(column, 'flex min-h-0 flex-col')}>
         <div
           data-native-chat-dock-clip
-          className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-input bg-card p-3 shadow-xs"
+          className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-border bg-card p-3 shadow-xs"
         >
           {hasQuestions ? (
             /* Bounded by both pane height and viewport so the terminal action always stays in view. */

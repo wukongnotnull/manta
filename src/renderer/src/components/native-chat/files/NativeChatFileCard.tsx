@@ -107,7 +107,7 @@ export function NativeChatFileCard({
       type="button"
       className={cn(
         className,
-        'cursor-pointer hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+        'cursor-pointer hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:shadow-control-focus'
       )}
       title={action.tooltip}
       onClick={action.onOpen}
