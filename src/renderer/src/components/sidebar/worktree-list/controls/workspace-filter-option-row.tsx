@@ -1,6 +1,6 @@
 import type React from 'react'
 import {
-  CalendarBlank as CalendarClock,
+  Clock,
   GitBranch,
   GitCommit as GitCommitHorizontal,
   Devices as MonitorSmartphone,
@@ -77,7 +77,7 @@ const FILTER_ROWS: Record<WorkspaceFilterOptionKey, FilterRow> = {
     set: (next) => useAppStore.getState().setHideDefaultBranchWorkspace(next)
   },
   hideAutomationGeneratedWorkspaces: {
-    icon: <CalendarClock className="size-3.5" />,
+    icon: <Clock className="size-3.5" />,
     label: () =>
       translate(
         'auto.components.sidebar.SidebarWorkspaceFilterSection.automationCreated',

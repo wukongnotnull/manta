@@ -1,6 +1,6 @@
 import React from 'react'
 import {
-  CalendarBlank as CalendarClock,
+  Clock,
   Circle as CircleDot,
   Link as Link2,
   Terminal as SquareTerminal,
@@ -166,7 +166,7 @@ export const WorktreeCardMetaBadges = React.forwardRef<
             'Created by automation'
           )}
         >
-          <CalendarClock className="text-muted-foreground" />
+          <Clock className="text-muted-foreground" />
         </MetaIconBadge>
       )}
       {bot && (

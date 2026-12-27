@@ -1,5 +1,5 @@
 import React from 'react'
-import { CalendarBlank as CalendarClock, PlayCircle } from '@phosphor-icons/react'
+import { Clock, PlayCircle } from '@phosphor-icons/react'
 import type { AutomationWorkspaceProvenance } from '../../../../../../shared/worktree/types'
 import {
   WorktreeCardDetailSection,
@@ -82,7 +82,7 @@ export function WorktreeCardAutomationDetailSection({
   return (
     <WorktreeCardDetailSection>
       <DetailHeader
-        icon={<CalendarClock className="size-3 text-muted-foreground" />}
+        icon={<Clock className="size-3 text-muted-foreground" />}
         label={t('auto.components.sidebar.WorktreeCardMeta.automationHeader', 'Automation')}
         actions={
           <>
@@ -94,7 +94,7 @@ export function WorktreeCardAutomationDetailSection({
                 )}
                 onClick={onOpenAutomation}
               >
-                <CalendarClock className="size-3" />
+                <Clock className="size-3" />
               </MetadataActionIcon>
             )}
             {onOpenAutomationRun && canOpenAutomationRun && (

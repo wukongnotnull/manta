@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react'
 import {
-  CalendarBlank as CalendarClock,
+  Clock,
   Check,
   FolderPlus,
   GitBranch,
@@ -215,7 +215,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
           onChange={setHideDefaultBranchWorkspace}
         />
         <FilterToggleRow
-          icon={<CalendarClock className="size-3.5" />}
+          icon={<Clock className="size-3.5" />}
           label={t(
             'auto.components.sidebar.SidebarFilter.automationCreated',
             'Hide automation-created'

@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarBlank as CalendarClock } from '@phosphor-icons/react'
+import { ArrowRight, Clock } from '@phosphor-icons/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { Button } from '@/components/ui/button'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
@@ -100,7 +100,7 @@ export function AutomationsSettingsPane({
             onClick={openAutomationsPage}
           >
             <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
-              <CalendarClock className="size-4" />
+              <Clock className="size-4" />
             </span>
             <span className="min-w-0 flex-1 space-y-0.5">
               <span className="block text-sm font-medium text-foreground">

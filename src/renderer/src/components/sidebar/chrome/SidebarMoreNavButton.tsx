@@ -3,7 +3,7 @@ import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import {
   SquaresFour as Blocks,
   BookOpen,
-  CalendarBlank as CalendarClock,
+  Clock,
   Files,
   List,
   DotsThree as MoreHorizontal,
@@ -119,7 +119,7 @@ export function SidebarMoreNavButton({
     {
       id: 'automations',
       label: t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations'),
-      icon: CalendarClock,
+      icon: Clock,
       visible: showAutomationsButton,
       active: activeView === 'automations',
       onSelect: openAutomationsPage,

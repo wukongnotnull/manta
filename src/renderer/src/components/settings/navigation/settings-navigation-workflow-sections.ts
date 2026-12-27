@@ -14,7 +14,7 @@ import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import {
   BookOpen,
-  CalendarBlank as CalendarClock,
+  Clock,
   Files,
   ClockCounterClockwise as History,
   GitBranch,
@@ -42,7 +42,7 @@ export function buildWorkflowSettingsSections(
         'auto.hooks.useSettingsNavigationMetadata.automationsDescription',
         'Schedule agent work and choose whether Automations appears in the sidebar.'
       ),
-      icon: CalendarClock,
+      icon: Clock,
       searchEntries: getAutomationsSettingsSearchEntries(),
       group: 'workflows'
     },

@@ -5,7 +5,7 @@ import { useLayoutEffect, useState } from 'react'
 import { botTarget } from '@/lib/bot-hosts'
 import {
   ArrowUpRight,
-  CalendarBlank as CalendarClock,
+  Clock,
   PlayCircle as CirclePlay,
   Hourglass,
   Moon,
@@ -200,7 +200,7 @@ function AutomationRow({
       }
     : null
   const kind = hasAutomationSchedule(automation) ? (
-    <CalendarClock className={ICON} />
+    <Clock className={ICON} />
   ) : (
     <Zap className={ICON} />
   )

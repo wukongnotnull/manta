@@ -3,7 +3,7 @@ import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import {
   SquaresFour as Blocks,
   BookOpen,
-  CalendarBlank as CalendarClock,
+  Clock,
   Files,
   Plus,
   MagnifyingGlass as Search
@@ -307,7 +307,7 @@ const SidebarNav = React.memo(function SidebarNav({
                   aria-current={automationsActive ? 'page' : undefined}
                   className={sidebarNavigation({ active: automationsActive })}
                 >
-                  <CalendarClock
+                  <Clock
                     className={cn(
                       'size-4 shrink-0',
                       !automationsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
