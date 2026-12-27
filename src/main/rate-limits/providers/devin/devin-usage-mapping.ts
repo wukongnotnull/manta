@@ -111,11 +111,12 @@ function buildRemainingQuotaWindow(
   if (hidden) {
     return null
   }
-  const remaining = parseUsageNumber(remainingRaw)
+  const resetsAt = parseDevinTimestampMs(resetRaw)
+  const parsedRemaining = parseUsageNumber(remainingRaw)
+  const remaining = parsedRemaining ?? (remainingRaw === undefined && resetsAt !== null ? 0 : null)
   if (remaining === null) {
     return null
   }
-  const resetsAt = parseDevinTimestampMs(resetRaw)
   return {
     usedPercent: clampPercent(100 - remaining),
     windowMinutes,
