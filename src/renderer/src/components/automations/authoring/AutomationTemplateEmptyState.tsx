@@ -26,7 +26,7 @@ export function AutomationTemplateEmptyState({
           onPointerEnter={preloadAutomationsEditorDialog}
           onFocus={preloadAutomationsEditorDialog}
           onClick={() => onOpenCreate(template)}
-          className="rounded-[10px] border border-border bg-card px-3.5 py-3 text-left transition-colors hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="rounded-[10px] border border-border bg-card px-3.5 py-3 text-left transition-colors hover:border-foreground/20 focus-visible:outline-none focus-visible:shadow-control-focus"
         >
           <div className="text-[11px] font-medium uppercase text-muted-foreground">
             {template.category}

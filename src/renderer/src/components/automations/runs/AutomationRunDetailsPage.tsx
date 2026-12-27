@@ -274,7 +274,7 @@ export function AutomationRunDetailsPage({
                         ? workspaceActionLabel
                         : `${workspaceName}, ${workspaceActionLabel}`
                     }
-                    className="cursor-pointer rounded-sm box-decoration-clone wrap-anywhere text-foreground outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="cursor-pointer rounded-sm box-decoration-clone wrap-anywhere text-foreground outline-none hover:underline focus-visible:shadow-control-focus"
                     onClick={onOpenWorkspace}
                     onKeyDown={(event) => {
                       if (isRowActivationKey(event)) {

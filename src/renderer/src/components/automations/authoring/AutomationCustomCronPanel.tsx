@@ -10,7 +10,7 @@ import { Field } from '../automation-page-parts'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 
-const FIELD_CONTROL_CLASS = 'border-input bg-input/30 shadow-xs dark:bg-input/30'
+const FIELD_CONTROL_CLASS = 'bg-control-field'
 
 // Key chips by cron position; translated labels can collide or change with language.
 const AUTOMATION_CRON_FIELD_IDS = ['minute', 'hour', 'day', 'month', 'weekday'] as const

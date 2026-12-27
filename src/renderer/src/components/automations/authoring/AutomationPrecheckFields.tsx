@@ -89,7 +89,7 @@ export function AutomationPrecheckFields({
             precheckCommand: event.target.value
           }))
         }
-        className="min-h-[56px] w-full resize-none rounded-md border border-input bg-transparent px-3 py-2 font-mono text-xs shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
+        className="min-h-[56px] w-full resize-none rounded-lg border border-transparent bg-control-field px-3 py-2 font-mono text-xs outline-none placeholder:text-muted-foreground focus-visible:shadow-control-focus disabled:cursor-not-allowed disabled:opacity-50"
       />
     </Field>
   )

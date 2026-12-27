@@ -257,7 +257,7 @@ export function AutomationRunHistory({
                     data-current={selectedRun?.id === run.id}
                     aria-current={selectedRun?.id === run.id || undefined}
                     className={cn(
-                      'flex w-full min-w-0 items-center gap-3 rounded-[10px] border border-border bg-card px-3.5 py-3 text-left transition-colors hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                      'flex w-full min-w-0 items-center gap-3 rounded-[10px] border border-border bg-card px-3.5 py-3 text-left transition-colors hover:border-foreground/20 focus-visible:outline-none focus-visible:shadow-control-focus',
                       selectedRun?.id === run.id && 'border-foreground/30'
                     )}
                     onClick={() => {

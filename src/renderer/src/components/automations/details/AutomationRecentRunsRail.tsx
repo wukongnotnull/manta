@@ -80,7 +80,7 @@ export function AutomationRecentRunsRail({
                     type="button"
                     data-automation-run-id={run.id}
                     onClick={() => onOpenRun(run)}
-                    className="flex w-full min-w-0 items-center gap-2 px-4 py-2 text-left text-[13px] transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
+                    className="flex w-full min-w-0 items-center gap-2 px-4 py-2 text-left text-[13px] transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
                   >
                     <AutomationRunStatusDot status={run.status} />
                     <span className="min-w-0 flex-1 truncate">
@@ -110,7 +110,7 @@ export function AutomationRecentRunsRail({
             type="button"
             data-automation-all-runs=""
             onClick={onShowAllRuns}
-            className="flex w-full items-center gap-1 border-t border-border/50 px-4 py-2 text-left text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
+            className="flex w-full items-center gap-1 border-t border-border/50 px-4 py-2 text-left text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
           >
             {t('auto.components.automations.recentRuns.allRuns', 'All {{count}} runs', {
               count: runs.length,

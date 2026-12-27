@@ -45,7 +45,7 @@ function AutomationRunCard({
       data-testid="automation-runs-row"
       data-automation-run-id={entry.run.id}
       data-automation-run-key={automationRunFocusKey(entry.row.key, entry.run.id)}
-      className="flex w-full min-w-0 items-center gap-3 rounded-[10px] border border-border bg-card px-3.5 py-3 text-left transition-colors hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className="flex w-full min-w-0 items-center gap-3 rounded-[10px] border border-border bg-card px-3.5 py-3 text-left transition-colors hover:border-foreground/20 focus-visible:outline-none focus-visible:shadow-control-focus"
       onClick={() => onOpenRun(entry)}
     >
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">

@@ -56,7 +56,7 @@ export function AutomationsPageBreadcrumb({
                     <button
                       type="button"
                       onClick={item.onSelect}
-                      className="min-w-0 max-w-[40ch] truncate rounded-sm px-1 py-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                      className="min-w-0 max-w-[40ch] truncate rounded-sm px-1 py-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
                     >
                       {item.label}
                     </button>

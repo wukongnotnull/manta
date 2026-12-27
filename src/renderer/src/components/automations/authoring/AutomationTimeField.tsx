@@ -5,7 +5,7 @@ import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 
 const TIME_SHELL_CLASS =
-  'flex h-9 w-full items-center gap-2 rounded-md border border-input bg-input/30 px-3 shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 dark:bg-input/30'
+  'flex h-9 w-full items-center gap-2 rounded-lg border border-transparent bg-control-field has-[:focus-visible]:shadow-control-focus px-3 transition-shadow'
 
 export type AutomationClockParts = {
   hour12: number
