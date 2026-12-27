@@ -102,7 +102,7 @@ export function renderSmartWorkspaceNameInput(
           event.preventDefault()
           onPlainEnter?.()
         }}
-        className="flex h-9 w-full min-w-0 items-center gap-2 rounded-md border border-input bg-background px-2.5 text-sm shadow-xs outline-none focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 dark:bg-input/30"
+        className="flex h-9 w-full min-w-0 items-center gap-2 rounded-lg border border-transparent bg-control-field has-[:focus-visible]:shadow-control-focus px-2.5 text-sm outline-none"
       >
         <SelectionIcon kind={selectedSource.kind} />
         <span className="min-w-0 flex-1 truncate font-medium leading-none text-foreground">

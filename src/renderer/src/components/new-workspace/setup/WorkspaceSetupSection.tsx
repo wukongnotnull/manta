@@ -88,7 +88,7 @@ export function WorkspaceSetupSection({
                   type="button"
                   aria-expanded={detailsOpen}
                   onClick={() => setDetailsOpen((open) => !open)}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded px-1 py-0.5 text-[11.5px] font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:bg-foreground/[0.04] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded px-1 py-0.5 text-[11.5px] font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:bg-foreground/[0.04] hover:text-foreground focus-visible:shadow-control-focus"
                 >
                   <span>
                     {detailsOpen
