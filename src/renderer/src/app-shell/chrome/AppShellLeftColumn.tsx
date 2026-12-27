@@ -28,6 +28,7 @@ export function AppShellLeftColumn({
   const header = listInColumn ? (
     <div
       key="titlebar-left"
+      data-sidebar-hover-hold={isFloating ? '' : undefined}
       className={`titlebar-left${
         isFloating
           ? ' titlebar-left-floating absolute top-0 left-0 w-max rounded-br-lg border-r border-b border-border/60'
