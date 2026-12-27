@@ -1,5 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { AlertCircle, CheckCircle2, Download, Loader2, RotateCcw } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  CheckCircle as CheckCircle2,
+  Download,
+  Spinner as Loader2,
+  ArrowCounterClockwise as RotateCcw
+} from '@phosphor-icons/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate, type Translate } from '@/i18n/use-translate'

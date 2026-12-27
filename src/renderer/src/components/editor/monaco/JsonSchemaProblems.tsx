@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AlertCircle, AlertTriangle } from 'lucide-react'
+import { WarningCircle as AlertCircle, Warning as AlertTriangle } from '@phosphor-icons/react'
 import type { editor } from 'monaco-editor'
 import { monaco } from '@/lib/editor/monaco/monaco-setup'
 import { Button } from '../../ui/button'

@@ -1,5 +1,13 @@
 import { pluginBlockCopy } from '../presentation/plugin-block-copy'
-import { ArrowUpCircle, Copy, FileText, Hash, Loader2, RotateCcw, Trash2 } from 'lucide-react'
+import {
+  ArrowCircleUp as ArrowUpCircle,
+  Copy,
+  FileText,
+  Hash,
+  Spinner as Loader2,
+  ArrowCounterClockwise as RotateCcw,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'

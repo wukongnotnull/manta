@@ -1,4 +1,4 @@
-import { ArchiveRestore, LoaderCircle } from 'lucide-react'
+import { Archive as ArchiveRestore, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 
 export function SessionLoadingState({

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentProps, type Ref
 import { useAppStore } from '@/store/index'
 import { agentPickerDraftTargetAlive } from './agent-picker-draft-liveness'
 import { Input } from '@/components/ui/input'
-import { Terminal } from 'lucide-react'
+import { Terminal } from '@phosphor-icons/react'
 import { agentPickerBlankTerminalMatches } from '@/lib/agent-catalog/agent-picker-search'
 import { useOpeningFocusRing } from '@/lib/keyboard/use-opening-focus-ring'
 import { AgentDefaultContextMenu } from './agent-combobox-items'

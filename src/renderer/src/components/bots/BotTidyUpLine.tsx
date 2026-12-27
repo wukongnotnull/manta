@@ -1,7 +1,7 @@
 // The quiet Home Chat line a tidy-up that changed something leaves; clicking opens the review.
 import { useCardBot } from '@/lib/bot-catalog'
 import { useState } from 'react'
-import { Brain } from 'lucide-react'
+import { Brain } from '@phosphor-icons/react'
 import { BotTidyUpReview } from '@/components/bots/BotTidyUpReview'
 import { useBotTidyUp } from '@/components/bots/use-bot-tidy-up'
 import { useTranslate } from '@/i18n/use-translate'

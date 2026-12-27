@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useCopyFeedbackState } from '@/components/right-sidebar/source-control/notes/copy-feedback'
 import { copySignInLink } from './copy-sign-in-link'
-import { Check, Copy, Loader2 } from 'lucide-react'
+import { Check, Copy, Spinner as Loader2 } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { DropdownMenuItem } from '../../../ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../ui/tooltip'
@@ -80,7 +80,7 @@ export function SignInMenuRow({
               }}
             >
               {copied ? (
-                <Check className="text-status-success" strokeWidth={2.5} />
+                <Check className="text-status-success" />
               ) : pending && !url ? (
                 <Loader2 className="motion-safe:animate-spin" />
               ) : (

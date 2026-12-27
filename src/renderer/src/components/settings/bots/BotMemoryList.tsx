@@ -1,6 +1,12 @@
 import { useFieldError } from '@/components/ui/field-error'
 import { useState } from 'react'
-import { ArrowUpRight, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react'
+import {
+  ArrowUpRight,
+  ArrowSquareOut as ExternalLink,
+  Pencil,
+  Plus,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

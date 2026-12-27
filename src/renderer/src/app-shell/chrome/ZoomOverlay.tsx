@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Search } from 'lucide-react'
+import { MagnifyingGlass as Search } from '@phosphor-icons/react'
 import {
   ZOOM_LEVEL_CHANGED_EVENT,
   type ZoomLevelChangedEventDetail

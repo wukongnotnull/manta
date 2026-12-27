@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { Copy, Check } from 'lucide-react'
+import { Copy, Check } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { toCodeClipboardText } from '@/lib/clipboard/clipboard-line-endings'
 

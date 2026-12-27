@@ -1,5 +1,5 @@
 // A mascot's look under the picture carousel: its tile color and what it wears.
-import { Plus } from 'lucide-react'
+import { Plus } from '@phosphor-icons/react'
 import { HangerIcon } from '@/components/icons/HangerIcon'
 import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible'
 import { ColorPicker } from '@/components/ui/color-picker'

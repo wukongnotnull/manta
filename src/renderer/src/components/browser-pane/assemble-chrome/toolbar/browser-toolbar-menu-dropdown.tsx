@@ -1,13 +1,13 @@
 import {
-  Ellipsis,
-  ExternalLink,
-  History,
+  DotsThree as Ellipsis,
+  ArrowSquareOut as ExternalLink,
+  ClockCounterClockwise as History,
   Monitor,
-  RotateCcw,
-  Search,
-  Settings,
-  SquareCode
-} from 'lucide-react'
+  ArrowCounterClockwise as RotateCcw,
+  MagnifyingGlass as Search,
+  Gear as Settings,
+  Code as SquareCode
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

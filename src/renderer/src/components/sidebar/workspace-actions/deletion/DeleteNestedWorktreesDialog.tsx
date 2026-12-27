@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {

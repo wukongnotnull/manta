@@ -1,4 +1,4 @@
-import { ServerOff } from 'lucide-react'
+import { HardDrives as ServerOff } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { openWslHostsSetting } from '../../../../../runtime/hosts/wsl/use-wsl-hosts-enabled'
 import {

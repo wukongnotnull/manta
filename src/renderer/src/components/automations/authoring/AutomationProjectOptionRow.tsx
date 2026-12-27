@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { FilePathCursorTooltip } from '@/components/file-actions/file-path-cursor-tooltip'
 import { COMBOBOX_MENU_ROW } from '@/components/new-workspace/type-ahead/type-ahead-combobox-styles'
 import RepoBadgeLabel from '@/components/repo/RepoBadgeLabel'

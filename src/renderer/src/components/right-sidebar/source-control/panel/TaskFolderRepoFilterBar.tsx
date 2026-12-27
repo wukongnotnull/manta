@@ -1,4 +1,4 @@
-import { Check, ChevronDown, RefreshCw } from 'lucide-react'
+import { Check, CaretDown as ChevronDown, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import type { MultiRepoRepositoryStatus } from '../../../../../../shared/project/source-control/multi-repo-source-control-types'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

@@ -1,4 +1,4 @@
-import { UserPlus } from 'lucide-react'
+import { UserPlus } from '@phosphor-icons/react'
 import React from 'react'
 import {
   DropdownMenuItem,

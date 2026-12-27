@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react'
-import { Plus, Search } from 'lucide-react'
+import { Plus, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { Button } from '../../ui/button'

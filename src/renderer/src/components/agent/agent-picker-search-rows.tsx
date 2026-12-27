@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode, type Ref } from 'react'
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
 import { CommandEmpty, CommandItem } from '@/components/ui/command'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'

@@ -1,4 +1,4 @@
-import { Check, ChevronRight } from 'lucide-react'
+import { Check, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { FilePathCursorTooltip } from '@/components/file-actions/file-path-cursor-tooltip'
 import { COMBOBOX_MENU_ROW } from '@/components/new-workspace/type-ahead/type-ahead-combobox-styles'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'

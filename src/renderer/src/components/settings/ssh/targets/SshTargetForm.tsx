@@ -1,7 +1,7 @@
 import { buildSshTargetSavePayload, type SshTargetSavePayload } from './ssh-target-save-payload'
 import { useFieldError, useSubmitAttempt } from '@/components/ui/field-error'
 import { useEffect, useRef, useState } from 'react'
-import { FileKey } from 'lucide-react'
+import { FileLock as FileKey } from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 import {
   Dialog,

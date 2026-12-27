@@ -1,5 +1,5 @@
 import { useSubmitAttempt, useFieldError } from '@/components/ui/field-error'
-import { Loader2, Lock } from 'lucide-react'
+import { Spinner as Loader2, Lock } from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
 import {
   Dialog,

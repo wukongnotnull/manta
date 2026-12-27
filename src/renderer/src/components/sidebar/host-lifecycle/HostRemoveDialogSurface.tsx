@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react'
-import { ChevronDown, Loader2 } from 'lucide-react'
+import { CaretDown as ChevronDown, Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/class-names'
 import {

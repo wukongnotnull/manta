@@ -1,6 +1,6 @@
 import React from 'react'
 import { toast } from 'sonner'
-import { CircleAlert, Info } from 'lucide-react'
+import { WarningCircle as CircleAlert, Info } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'

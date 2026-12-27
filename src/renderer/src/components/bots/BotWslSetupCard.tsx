@@ -1,6 +1,11 @@
 // New bot's compact card while a picked WSL distro is set up as a host, and when that fails.
 import React, { useState } from 'react'
-import { AlertCircle, Check, ChevronRight, Circle } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  Check,
+  CaretRight as ChevronRight,
+  Circle
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'

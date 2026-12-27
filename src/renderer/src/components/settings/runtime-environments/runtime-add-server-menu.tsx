@@ -1,4 +1,10 @@
-import { ArrowUpRight, Cloud, Link2, Plus, TerminalSquare } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Cloud,
+  Link as Link2,
+  Plus,
+  Terminal as TerminalSquare
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import {

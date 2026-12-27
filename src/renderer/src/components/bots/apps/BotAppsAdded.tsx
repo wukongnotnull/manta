@@ -1,7 +1,7 @@
 // What the bot already has, in Add apps: the header's "N added" toggle with a few of their logos,
 // and the Added list it shows. Both read one list, so the faces are the list's first rows.
 import React from 'react'
-import { ChevronRight, Globe, Webhook } from 'lucide-react'
+import { CaretRight as ChevronRight, Globe, WebhooksLogo as Webhook } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { botToolSubtitle, botToolTitle } from '../../../../../shared/bots/bot-tool-labels'

@@ -1,4 +1,4 @@
-import { TerminalSquare } from 'lucide-react'
+import { Terminal as TerminalSquare } from '@phosphor-icons/react'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { TooltipProvider } from '../../../ui/tooltip'
 import { ServerListRow, ServerRowChip } from '../../host-rows/ServerListRow'

@@ -1,5 +1,5 @@
 import React, { useId } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { cn } from '@/lib/class-names'

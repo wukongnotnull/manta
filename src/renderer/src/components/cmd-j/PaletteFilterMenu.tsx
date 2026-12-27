@@ -1,6 +1,6 @@
 import { handlePaletteButtonKeyDown } from '@/components/cmd-j/palette-button-keydown'
 import React, { useCallback, useImperativeHandle, useMemo, useState } from 'react'
-import { ChevronRight, ListFilter, X } from 'lucide-react'
+import { CaretRight as ChevronRight, FunnelSimple as ListFilter, X } from '@phosphor-icons/react'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
 import { Command, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

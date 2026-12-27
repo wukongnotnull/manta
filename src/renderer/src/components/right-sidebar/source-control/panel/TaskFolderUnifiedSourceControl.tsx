@@ -1,6 +1,11 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useStore } from 'zustand'
-import { AlertTriangle, GitCommitHorizontal, GitPullRequest, Loader2 } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  GitCommit as GitCommitHorizontal,
+  GitPullRequest,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import type { TaskFolderMemberCheckout } from '../../../../../../shared/project/task-folder/task-folder-types'
 import type { MultiRepoRepositoryStatus } from '../../../../../../shared/project/source-control/multi-repo-source-control-types'

@@ -1,5 +1,5 @@
 import { STRIP_TINTED_TOOLBAR_CLASS } from '@/components/tab-group/panel/tab-group-frame'
-import { ArrowLeft, ArrowRight, RefreshCw, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowClockwise as RefreshCw, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

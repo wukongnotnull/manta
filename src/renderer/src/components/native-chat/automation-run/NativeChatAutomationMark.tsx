@@ -1,4 +1,11 @@
-import { Clock, Hourglass, Play, Webhook, Zap, type LucideIcon } from 'lucide-react'
+import {
+  Clock,
+  Hourglass,
+  Play,
+  WebhooksLogo as Webhook,
+  Lightning as Zap,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { BotAppBrandMark } from '@/components/bots/apps/BotAppBrandLogo'
 import type { AutomationRowMark } from '../../../../../shared/automations/automation-chat-row'
 

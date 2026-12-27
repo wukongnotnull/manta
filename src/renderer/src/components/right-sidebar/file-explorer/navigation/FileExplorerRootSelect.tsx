@@ -1,4 +1,8 @@
-import { ChevronDown, ChevronRight, FolderTree } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  FolderSimple as FolderTree
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

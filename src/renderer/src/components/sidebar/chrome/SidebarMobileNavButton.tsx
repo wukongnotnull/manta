@@ -1,6 +1,6 @@
 import React from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
-import { EyeOff, Smartphone } from 'lucide-react'
+import { EyeSlash as EyeOff, DeviceMobile as Smartphone } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { useMobileSidebarOnboardingBadge } from './mobile-sidebar-onboarding-badge'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
@@ -36,7 +36,6 @@ export function SidebarMobileNavButton({ active }: { active: boolean }): React.J
           >
             <Smartphone
               className={cn('size-4 shrink-0', !active && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
-              strokeWidth={active ? 2.25 : 1.75}
             />
             <span className="min-w-0 flex-1 truncate">
               {t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Manta Mobile')}

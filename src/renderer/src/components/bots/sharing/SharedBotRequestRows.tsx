@@ -2,7 +2,7 @@
 // accepted, dimmed, with an invite mark on its picture. Its dialog explains it and answers it; nothing
 // of it is paired before then.
 import { useState } from 'react'
-import { Mail } from 'lucide-react'
+import { Envelope as Mail } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

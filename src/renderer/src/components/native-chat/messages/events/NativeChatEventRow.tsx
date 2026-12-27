@@ -1,6 +1,6 @@
 import { Children, useContext, useId, useLayoutEffect, useRef, useState, type Ref } from 'react'
 import { Button } from '@/components/ui/button'
-import { Check, ChevronRight, X } from 'lucide-react'
+import { Check, CaretRight as ChevronRight, X } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { observeElementsResize } from '@/lib/dom/shared-resize-observer'
@@ -69,11 +69,11 @@ export function NativeChatEventIcon({
             )
           ) : badge === 'failed' ? (
             <span className="flex size-2 items-center justify-center rounded-full bg-destructive text-chat-pane">
-              <X className="size-1.5" strokeWidth={4} aria-hidden />
+              <X className="size-1.5" aria-hidden />
             </span>
           ) : badge === 'passed' ? (
             <span className="flex size-2 items-center justify-center rounded-full bg-status-success text-chat-pane">
-              <Check className="size-1.5" strokeWidth={4} aria-hidden />
+              <Check className="size-1.5" aria-hidden />
             </span>
           ) : badge === 'needs-input' ? (
             <AgentQuestionIcon className="size-2" />

@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react'
-import { Smile } from 'lucide-react'
+import { Smiley as Smile } from '@phosphor-icons/react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'

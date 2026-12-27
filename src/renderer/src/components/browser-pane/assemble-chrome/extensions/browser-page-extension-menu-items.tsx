@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, ChevronRight } from 'lucide-react'
+import { Check, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import type {
   BrowserExtensionContextMenuItem,

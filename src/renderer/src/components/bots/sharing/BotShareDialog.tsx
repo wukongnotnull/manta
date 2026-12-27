@@ -1,6 +1,10 @@
 // The Share dialog's parts: the bot as the link shows it, the live link, the secret notice and a
 // drill-in page. BotShareFlow decides which show, from the bot's link and the candidate.
-import { CloudOff, Link2, TriangleAlert } from 'lucide-react'
+import {
+  CloudSlash as CloudOff,
+  Link as Link2,
+  Warning as TriangleAlert
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'

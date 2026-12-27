@@ -3,7 +3,7 @@ import {
   rememberBrowserCookieImportPageSiteScope,
   type BrowserCookieImportSiteScopeState
 } from './browser-cookie-import-site-scope'
-import { Loader2, Search } from 'lucide-react'
+import { Spinner as Loader2, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'

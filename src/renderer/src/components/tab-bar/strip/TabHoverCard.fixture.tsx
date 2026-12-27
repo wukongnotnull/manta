@@ -1,4 +1,4 @@
-import { Terminal } from 'lucide-react'
+import { Terminal } from '@phosphor-icons/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { TabHoverCard } from './TabHoverCard'
 import { TabStripTooltipProvider } from './TabStripTooltipProvider'

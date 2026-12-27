@@ -1,6 +1,11 @@
 // New bot on a WSL host with no Linux agent: how to install one there, re-checked on return or request.
 import React, { useEffect } from 'react'
-import { AlertCircle, Check, Copy, RefreshCw } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  Check,
+  Copy,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'

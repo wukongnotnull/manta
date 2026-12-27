@@ -1,7 +1,7 @@
 import { taskProviderErrorText } from '@/lib/work-items/task-provider-error-copy'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import React, { useCallback, useRef, useState } from 'react'
-import { LoaderCircle, Send } from 'lucide-react'
+import { SpinnerGap as LoaderCircle, PaperPlaneTilt as Send } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'

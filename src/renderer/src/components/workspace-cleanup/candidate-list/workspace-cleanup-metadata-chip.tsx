@@ -1,5 +1,5 @@
 import React from 'react'
-import type { LucideIcon } from 'lucide-react'
+import type { Icon as LucideIcon } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 

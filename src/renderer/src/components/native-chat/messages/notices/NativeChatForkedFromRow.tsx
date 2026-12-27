@@ -1,4 +1,4 @@
-import { GitFork } from 'lucide-react'
+import { GitFork } from '@phosphor-icons/react'
 import { useContext } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { NativeChatForkedFromContext } from '../actions/native-chat-fork-context'

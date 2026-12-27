@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import React, { useCallback, useState } from 'react'
-import { Trash2 } from 'lucide-react'
+import { Trash as Trash2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/class-names'
 import { useMountedRef } from '@/hooks/useMountedRef'

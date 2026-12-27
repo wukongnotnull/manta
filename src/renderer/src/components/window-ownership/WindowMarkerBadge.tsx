@@ -1,5 +1,5 @@
 import React from 'react'
-import { SquareArrowOutUpRight } from 'lucide-react'
+import { ArrowSquareOut as SquareArrowOutUpRight } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

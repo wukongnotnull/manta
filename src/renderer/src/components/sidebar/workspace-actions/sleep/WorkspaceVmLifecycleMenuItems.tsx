@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2, Moon, Play } from 'lucide-react'
+import { Spinner as Loader2, Moon, Play } from '@phosphor-icons/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate, type Translate } from '@/i18n/use-translate'

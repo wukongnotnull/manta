@@ -1,5 +1,11 @@
 import { useEffect, useEffectEvent, useMemo, useRef } from 'react'
-import { Check, Copy, ExternalLink, Globe, Settings } from 'lucide-react'
+import {
+  Check,
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  Globe,
+  Gear as Settings
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'

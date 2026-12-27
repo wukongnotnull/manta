@@ -1,4 +1,4 @@
-import { LoaderCircle, SlidersHorizontal, X } from 'lucide-react'
+import { SpinnerGap as LoaderCircle, SlidersHorizontal, X } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

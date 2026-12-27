@@ -1,6 +1,6 @@
 import { UnsealedCredentialNotice } from '../../provider-accounts/UnsealedCredentialNotice'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ExternalLink, LoaderCircle, Unlink } from 'lucide-react'
+import { ArrowSquareOut, SpinnerGap, LinkBreak } from '@phosphor-icons/react'
 import { BitbucketIcon } from '../../icons/BitbucketIcon'
 import type {
   BitbucketConnectArgs,
@@ -356,9 +356,9 @@ function BitbucketHostIntegrationCard({
                   className="rounded-md p-1 text-muted-foreground/50 transition-colors hover:text-destructive"
                 >
                   {disconnecting ? (
-                    <LoaderCircle className="size-3.5 animate-spin" />
+                    <SpinnerGap className="size-3.5 animate-spin" />
                   ) : (
-                    <Unlink className="size-3.5" />
+                    <LinkBreak className="size-3.5" />
                   )}
                 </button>
               ) : null}
@@ -383,7 +383,7 @@ function BitbucketHostIntegrationCard({
                 size="sm"
                 onClick={() => window.api.shell.openUrl(API_TOKEN_DOCS_URL)}
               >
-                <ExternalLink className="size-3.5 mr-1.5" />
+                <ArrowSquareOut className="size-3.5 mr-1.5" />
                 {t(
                   'auto.components.settings.token.source.control.integration.cards.1a9475dace',
                   'Learn more'

@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React, { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus } from '@phosphor-icons/react'
 import { Input } from '@/components/ui/input'
 import type {
   GitHubProjectLabel,

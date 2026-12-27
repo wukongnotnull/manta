@@ -1,5 +1,5 @@
 import React from 'react'
-import { PenTool } from 'lucide-react'
+import { PenNib as PenTool } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'

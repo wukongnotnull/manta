@@ -1,5 +1,5 @@
 import React from 'react'
-import { Activity, Moon } from 'lucide-react'
+import { Pulse as Activity, Moon } from '@phosphor-icons/react'
 import { useNow } from '@/lib/window-activity/use-now'
 import { AgentQuestionIcon } from '@/components/agent/status/AgentQuestionIcon'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
@@ -129,11 +129,7 @@ export function WorktreeCardTitleStatus(): React.JSX.Element | null {
           {status.liveWork === 'working' ? (
             <AgentWorkingSpinner size={12} />
           ) : (
-            <Activity
-              className="size-3 text-agent-working-text"
-              strokeWidth={2.4}
-              aria-hidden="true"
-            />
+            <Activity className="size-3 text-agent-working-text" aria-hidden="true" />
           )}
         </span>
       ) : null}

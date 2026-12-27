@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { Collapse } from '@/components/ui/collapse'
 import { useSettingsTargetReveal } from '../section-layout/settings-target-highlight'

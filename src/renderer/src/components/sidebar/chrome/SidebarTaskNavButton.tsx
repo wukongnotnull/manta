@@ -1,6 +1,11 @@
 import React from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
-import { EyeOff, Github, Gitlab, List } from 'lucide-react'
+import {
+  EyeSlash as EyeOff,
+  GithubLogo as Github,
+  GitlabLogo as Gitlab,
+  List
+} from '@phosphor-icons/react'
 import { JiraIcon } from '@/components/icons/JiraIcon'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import {
@@ -186,7 +191,6 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
           >
             <List
               className={cn('size-4 shrink-0', !tasksActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
-              strokeWidth={tasksActive ? 2.25 : 1.75}
             />
             <span className="flex-1">
               {t('auto.components.sidebar.SidebarNav.fee535205b', 'Tasks')}

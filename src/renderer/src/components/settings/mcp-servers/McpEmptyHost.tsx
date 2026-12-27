@@ -1,7 +1,7 @@
 // A host with no servers anywhere: Add a server, or, on another host, copy this computer's list.
 // Copying adds each URL and command again on that host; saved values and sign-ins stay behind.
 import React, { useEffect, useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { translateLocalExecutionHostLabel } from '@/runtime/hosts/display/execution-host-label'

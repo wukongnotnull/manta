@@ -1,15 +1,15 @@
 import { Fragment, useState } from 'react'
 import {
   Copy,
-  ExternalLink,
+  ArrowSquareOut as ExternalLink,
   File,
   FileText,
   Image as ImageIcon,
-  Loader2,
-  MoreHorizontal,
-  Trash2
-} from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+  Spinner as Loader2,
+  DotsThree as MoreHorizontal,
+  Trash as Trash2
+} from '@phosphor-icons/react'
+import type { Icon as LucideIcon } from '@phosphor-icons/react'
 import type { ArtifactListItem } from '../../../../shared/artifacts/artifacts'
 import { formatBytesOneDecimal } from '../../../../shared/text/format-bytes'
 import { Button } from '@/components/ui/button'

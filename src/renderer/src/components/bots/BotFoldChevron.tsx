@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 
 /** The bots UI's fold arrow, before the title as the sidebar's sections draw it: right while folded, down while open. */

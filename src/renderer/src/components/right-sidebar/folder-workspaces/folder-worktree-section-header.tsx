@@ -1,4 +1,11 @@
-import { ArrowDown, ArrowUp, ArrowUpRight, ChevronRight, FolderGit2, GitBranch } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  CaretRight as ChevronRight,
+  FolderSimple as FolderGit2,
+  GitBranch
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

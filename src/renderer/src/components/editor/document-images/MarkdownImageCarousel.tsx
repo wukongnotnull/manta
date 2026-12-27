@@ -1,6 +1,12 @@
 import { Fragment, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { ChevronLeft, ChevronRight, ImageOff, Loader2, Maximize2 } from 'lucide-react'
+import {
+  CaretLeft as ChevronLeft,
+  CaretRight as ChevronRight,
+  ImageBroken as ImageOff,
+  Spinner as Loader2,
+  ArrowsOutSimple as Maximize2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { documentResourceAccess } from '@/lib/files/access/local-file-access'

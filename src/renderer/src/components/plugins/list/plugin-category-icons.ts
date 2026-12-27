@@ -1,19 +1,19 @@
 import {
-  Server,
-  Bot,
+  HardDrives as Server,
+  Robot as Bot,
   Code,
-  FilePen,
-  Gamepad2,
+  NotePencil as FilePen,
+  GameController as Gamepad2,
   Keyboard,
-  Languages,
+  Translate as Languages,
   Palette,
-  PanelRight,
+  SidebarSimple as PanelRight,
   Plug,
-  Puzzle,
+  PuzzlePiece as Puzzle,
   Shapes,
   Terminal,
-  type LucideIcon
-} from 'lucide-react'
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import type { PluginCatalogType } from '../../../../../shared/plugins/catalog/plugin-catalog-types'
 import type { PluginListEntry } from './plugin-list-entries'
 import { pluginFilterKinds } from './plugin-list-filter'

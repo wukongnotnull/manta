@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderKanban } from 'lucide-react'
+import { Kanban as FolderKanban } from '@phosphor-icons/react'
 import type { GitHubAssignableUser } from '../../../../../shared/github/pull-requests/pull-request-types'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
 import type { TaskPageGitHubCloseAction } from '@/components/task-page/github/issue-status/task-page-github-status-actions'

@@ -1,7 +1,7 @@
 // The run's progress on the carousel's current face, and the description field that takes the
 // swatch row's place under it.
 import React, { useEffect, useRef, useState } from 'react'
-import { ArrowUp, X } from 'lucide-react'
+import { ArrowUp, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
@@ -117,7 +117,7 @@ export function GenerateFaceTile({ face }: { face: GenerateFace }): React.JSX.El
         <PromptTile role="status">
           <span className="flex size-6 items-center justify-center">
             <LoadingSpinner className={cn('size-6', AT_REST)} />
-            <X className={cn('size-6', ON_HOVER)} strokeWidth={1.75} />
+            <X className={cn('size-6', ON_HOVER)} />
           </span>
           <span className={AT_REST}>{t('bots.avatar.generate.generating', 'Generating…')}</span>
           <span className={ON_HOVER}>{t('bots.avatar.generate.cancel', 'Cancel')}</span>

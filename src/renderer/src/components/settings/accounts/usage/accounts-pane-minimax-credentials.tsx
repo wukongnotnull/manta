@@ -1,5 +1,5 @@
 import { useRequiredField } from '@/components/ui/field-error'
-import { HelpCircle, Loader2, Lock, LockOpen } from 'lucide-react'
+import { Question as HelpCircle, Spinner as Loader2, Lock, LockOpen } from '@phosphor-icons/react'
 import { useNow } from '../../../../lib/window-activity/use-now'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'

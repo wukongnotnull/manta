@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'

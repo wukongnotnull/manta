@@ -1,4 +1,4 @@
-import { AppWindow, SquareArrowOutUpRight } from 'lucide-react'
+import { AppWindow, ArrowSquareOut as SquareArrowOutUpRight } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   ContextMenuItem,

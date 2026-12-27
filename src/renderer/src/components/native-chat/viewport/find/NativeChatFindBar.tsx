@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import './native-chat-find.css'
-import { ChevronDown, ChevronUp, X } from 'lucide-react'
+import { CaretDown as ChevronDown, CaretUp as ChevronUp, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import { useTranslate } from '@/i18n/use-translate'

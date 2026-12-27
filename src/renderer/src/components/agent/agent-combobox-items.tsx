@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, Star } from 'lucide-react'
+import { Check, Star } from '@phosphor-icons/react'
 import { CommandItem } from '@/components/ui/command'
 import {
   ContextMenu,

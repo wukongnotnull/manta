@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { Settings as SettingsIcon } from 'lucide-react'
+import { Gear as SettingsIcon } from '@phosphor-icons/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 

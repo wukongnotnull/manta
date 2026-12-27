@@ -1,5 +1,9 @@
 import { useAgentStatus } from '@/runtime/agent-status/use-agent-status'
-import { PanelBottomClose, PanelRightClose, X } from 'lucide-react'
+import {
+  CaretDown as PanelBottomClose,
+  SidebarSimple as PanelRightClose,
+  X
+} from '@phosphor-icons/react'
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,

@@ -4,7 +4,13 @@ import { useCallback, useState } from 'react'
 import { OrchestrationSkillPromptDialog } from './OrchestrationSkillPromptDialog'
 import { buildSkillCommandForRuntime } from '../../../lib/skills/runtime/skill-runtime-command'
 import { ORCHESTRATION_SKILL_INSTALL_COMMAND } from '@/lib/skills/installation/agent-feature-install-commands'
-import { ArrowRightLeft, GitBranch, ListChecks, Workflow, type LucideIcon } from 'lucide-react'
+import {
+  ArrowsLeftRight as ArrowRightLeft,
+  GitBranch,
+  ListChecks,
+  FlowArrow as Workflow,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { ORCHESTRATION_SKILL_NAME } from '@/lib/skills/installation/agent-feature-skill-names'
 import type { SkillUsageExample } from '@/lib/skills/examples/skill-usage-example'
 import { getOrchestrationUsageExamples } from '@/components/orchestration/setup/orchestration-usage-examples'

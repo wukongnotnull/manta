@@ -1,4 +1,9 @@
-import { ChevronDown, Filter, Search, X } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Funnel as Filter,
+  MagnifyingGlass as Search,
+  X
+} from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import { Button } from '@/components/ui/button'
 import {

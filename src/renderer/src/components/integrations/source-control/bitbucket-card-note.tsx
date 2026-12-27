@@ -1,4 +1,4 @@
-import { CircleHelp } from 'lucide-react'
+import { Question as CircleHelp } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import type { BitbucketStatus } from './integrations-pane-status'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '../../ui/hover-card'

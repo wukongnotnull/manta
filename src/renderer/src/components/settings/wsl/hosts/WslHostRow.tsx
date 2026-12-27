@@ -1,4 +1,8 @@
-import { FolderInput, TerminalSquare, Trash2 } from 'lucide-react'
+import {
+  Folder as FolderInput,
+  Terminal as TerminalSquare,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import {
   ORCAD_HOST_NEWER_DEFERRAL_CODE,
   ORCAD_NOT_WSL_HOST_LAUNCH_DEFERRAL_CODE,

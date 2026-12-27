@@ -1,4 +1,4 @@
-import { GitBranch, Plus, Trash2 } from 'lucide-react'
+import { GitBranch, Plus, Trash as Trash2 } from '@phosphor-icons/react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { Button } from './button'
 

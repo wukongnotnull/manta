@@ -1,5 +1,5 @@
 import React from 'react'
-import { Hourglass, Loader2 } from 'lucide-react'
+import { Hourglass, Spinner as Loader2 } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { observeOffscreenAnimation } from '@/lib/window-activity/offscreen-animation-pause'
 import { handleSpinnerAnimationStart } from '@/components/ui/shared-animation-clock'

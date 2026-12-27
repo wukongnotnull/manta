@@ -1,5 +1,10 @@
 import React from 'react'
-import { ArrowRight, ChevronDown, FolderKanban, Plus } from 'lucide-react'
+import {
+  ArrowRight,
+  CaretDown as ChevronDown,
+  Kanban as FolderKanban,
+  Plus
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import {

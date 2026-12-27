@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import type { RuntimeAccessGrant } from '../../../../../../shared/remote-runtime/host-catalog/runtime-access-grants'
 import { Button } from '../../../ui/button'
 import { cn } from '@/lib/class-names'

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Minus, Plus, Undo2 } from 'lucide-react'
+import { Minus, Plus, ArrowUUpLeft as Undo2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { GitStatusEntry } from '../../../../../../shared/git/status/git-status-types'

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Import, Loader2 } from 'lucide-react'
+import { DownloadSimple as Import, Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '../../../ui/button'
 import { SearchableSetting } from '../../section-layout/SearchableSetting'

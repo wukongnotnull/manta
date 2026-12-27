@@ -1,6 +1,13 @@
 import { useRef } from 'react'
 import { toast } from 'sonner'
-import { ChevronLeft, ChevronRight, MessageSquare, X, ZoomIn, ZoomOut } from 'lucide-react'
+import {
+  CaretLeft as ChevronLeft,
+  CaretRight as ChevronRight,
+  Chat as MessageSquare,
+  X,
+  MagnifyingGlassPlus as ZoomIn,
+  MagnifyingGlassMinus as ZoomOut
+} from '@phosphor-icons/react'
 import { hasCustomTitleBar, hasMacTrafficLights } from '@/app-shell/chrome/app-window-chrome'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'

@@ -1,5 +1,11 @@
 import React from 'react'
-import { AlertTriangle, ChevronDown, Loader2, Server, ServerOff } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  CaretDown as ChevronDown,
+  Spinner as Loader2,
+  HardDrives as Server,
+  HardDrives as ServerOff
+} from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'

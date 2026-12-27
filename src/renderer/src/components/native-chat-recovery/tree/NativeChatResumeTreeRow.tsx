@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Checkbox } from '../../ui/checkbox'
 import { ResumeTreeSelectingContext } from './native-chat-resume-tree-state'

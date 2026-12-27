@@ -1,5 +1,5 @@
 import type { JSX, MouseEventHandler, Ref } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import type {
   FeatureTip,
   FeatureTipAction

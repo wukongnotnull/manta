@@ -1,7 +1,7 @@
 import type { DiffCommentOwner } from '@/store/slices/diff-comments/diff-comment-owner'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { CornerDownLeft } from 'lucide-react'
+import { ArrowBendDownLeft as CornerDownLeft } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'

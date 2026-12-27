@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link2, Plus, X } from 'lucide-react'
+import { Link as Link2, Plus, X } from '@phosphor-icons/react'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { Button } from '../../../ui/button'
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '../../../ui/command'

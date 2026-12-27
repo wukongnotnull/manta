@@ -1,6 +1,6 @@
 // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
 import { useMemo } from 'react'
-import { Copy, RefreshCw } from 'lucide-react'
+import { Copy, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { IntegrationStatusPill } from '@/components/integrations/presentation/integration-status-pill'
 import { Button } from '@/components/ui/button'

@@ -1,10 +1,10 @@
 import {
-  CircleCheckIcon,
-  InfoIcon,
-  Loader2Icon,
-  OctagonXIcon,
-  TriangleAlertIcon
-} from 'lucide-react'
+  CheckCircle as CircleCheckIcon,
+  Info as InfoIcon,
+  Spinner as Loader2Icon,
+  WarningOctagon as OctagonXIcon,
+  Warning as TriangleAlertIcon
+} from '@phosphor-icons/react'
 import { useRef, type SyntheticEvent } from 'react'
 import { Toaster as Sonner, type ToasterProps } from 'sonner'
 import { useAppStoreKey } from '@/store/use-app-store-keys'

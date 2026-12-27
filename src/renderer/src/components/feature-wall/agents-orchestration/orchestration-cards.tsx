@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { CircleCheck } from 'lucide-react'
+import { CheckCircle as CircleCheck } from '@phosphor-icons/react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { cn } from '@/lib/class-names'
 import type { AgentKey, AgentRowState } from './orchestration-types'

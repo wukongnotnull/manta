@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react'
-import { RefreshCw, X } from 'lucide-react'
+import { ArrowClockwise as RefreshCw, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

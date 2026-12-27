@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useNativeChatViewGuard } from './pane/ownership/native-chat-view-memory'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'

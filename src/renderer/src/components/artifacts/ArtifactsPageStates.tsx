@@ -1,4 +1,4 @@
-import { ArrowRight, Files, Folder, Loader2 } from 'lucide-react'
+import { ArrowRight, Files, Folder, Spinner as Loader2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { OrcaSignInButton, OrcaSignInWaitNotice } from '../orca-profiles/OrcaSignInProgress'
@@ -108,7 +108,7 @@ export function ArtifactsPageEmptyState({
   const t = useTranslate()
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 py-20 text-center md:px-8">
-      <Folder className="mb-2 size-14 text-foreground" strokeWidth={1.5} />
+      <Folder className="mb-2 size-14 text-foreground" />
       <h2 className="text-sm font-medium">
         {hasMore
           ? t(

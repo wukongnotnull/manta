@@ -1,4 +1,11 @@
-import { Download, History, Link2, Share2, Trash2, X } from 'lucide-react'
+import {
+  Download,
+  ClockCounterClockwise as History,
+  Link as Link2,
+  ShareNetwork as Share2,
+  Trash as Trash2,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

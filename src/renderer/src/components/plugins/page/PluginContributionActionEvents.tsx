@@ -1,6 +1,6 @@
 // @protected-copy scope=file
 // Why: when a plugin's background code runs.
-import { Zap } from 'lucide-react'
+import { Lightning as Zap } from '@phosphor-icons/react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import type { PluginEventName } from '../../../../../shared/plugins/contributions/plugin-event-contribution'
 import { translate } from '@/i18n/i18n'

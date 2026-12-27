@@ -1,5 +1,5 @@
 import type React from 'react'
-import { FolderTree } from 'lucide-react'
+import { FolderSimple as FolderTree } from '@phosphor-icons/react'
 import { CommandItem } from '@/components/ui/command'
 import { RepoMark } from '@/components/repo/RepoMark'
 import { getPaletteHostBadge } from '@/components/cmd-j/palette-host-badge'

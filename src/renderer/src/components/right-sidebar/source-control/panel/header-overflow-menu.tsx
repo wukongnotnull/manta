@@ -1,5 +1,12 @@
 import React from 'react'
-import { GitGraph, MessageSquare, MoreHorizontal, RefreshCw, Settings2, Unlink } from 'lucide-react'
+import {
+  GitBranch as GitGraph,
+  Chat as MessageSquare,
+  DotsThree as MoreHorizontal,
+  ArrowClockwise as RefreshCw,
+  SlidersHorizontal as Settings2,
+  LinkBreak as Unlink
+} from '@phosphor-icons/react'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import type { SourceControlViewMode } from '../../../../../../shared/ui-chrome/ui-chrome-types'
 import { Button } from '@/components/ui/button'

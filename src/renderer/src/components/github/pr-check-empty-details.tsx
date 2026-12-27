@@ -1,5 +1,5 @@
 import type React from 'react'
-import { CircleDashed } from 'lucide-react'
+import { CircleDashed } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { isCompletePRCheckOwner } from '../../../../shared/github/checks/complete-pr-check-owner'

@@ -1,5 +1,5 @@
 import type { CSSProperties, JSX, ReactNode } from 'react'
-import { ArrowUp, ChevronDown, Hand, Plus, Square, X } from 'lucide-react'
+import { ArrowUp, CaretDown as ChevronDown, Hand, Plus, Square, X } from '@phosphor-icons/react'
 import { nativeChatPermissionModeLabel } from '@/components/native-chat/session/options/controls/native-chat-permission-mode-labels'
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'

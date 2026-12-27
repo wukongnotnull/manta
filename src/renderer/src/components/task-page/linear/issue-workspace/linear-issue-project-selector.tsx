@@ -6,7 +6,12 @@ import {
   taskProviderErrorText
 } from '@/lib/work-items/task-provider-error-copy'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Check, ChevronDown, FolderKanban, LoaderCircle } from 'lucide-react'
+import {
+  Check,
+  CaretDown as ChevronDown,
+  Kanban as FolderKanban,
+  SpinnerGap as LoaderCircle
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'

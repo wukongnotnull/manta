@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useState } from 'react'
-import { MoreHorizontal, Sparkles } from 'lucide-react'
+import { DotsThree as MoreHorizontal, Sparkle as Sparkles } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import {

@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { useEffect, useRef } from 'react'
-import { LoaderCircle, RefreshCw } from 'lucide-react'
+import { SpinnerGap as LoaderCircle, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { useEditorReloadInFlight } from './editor-reload-in-flight'

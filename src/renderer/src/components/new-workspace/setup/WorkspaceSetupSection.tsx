@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import type { SetupConfig } from '../../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
 import type { SetupDecision } from '../../../../../shared/worktree/create-types'
 import type { SetupAgentStartupPolicy } from '../../../../../shared/workspace-setup/orca-yaml-hook-types'

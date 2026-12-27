@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { ChevronDown, X } from 'lucide-react'
+import { CaretDown as ChevronDown, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

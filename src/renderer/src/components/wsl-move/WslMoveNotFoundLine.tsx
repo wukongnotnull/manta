@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { CircleAlert } from 'lucide-react'
+import { WarningCircle as CircleAlert } from '@phosphor-icons/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import {

@@ -1,5 +1,5 @@
 import type React from 'react'
-import { UserRound } from 'lucide-react'
+import { User as UserRound } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { SessionReceiptSection } from '../session-list/AiVaultSessionReceiptSection'

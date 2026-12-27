@@ -1,5 +1,5 @@
 // @protected-copy
-import { ExternalLink, TriangleAlert } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, Warning as TriangleAlert } from '@phosphor-icons/react'
 import type { PluginMarketplaceHostInstallPreview } from '../../../../../preload/api/plugins/plugin-host-api'
 import { pluginExecutionProfile } from '../../../../../shared/plugins/contributions/plugin-execution-profile'
 import { splitQualifiedPluginKey } from '../../../../../shared/plugins/catalog/plugin-marketplace'

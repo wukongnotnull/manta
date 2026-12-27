@@ -1,4 +1,9 @@
-import { CircleAlert, CircleCheck, Download, Loader2 } from 'lucide-react'
+import {
+  WarningCircle as CircleAlert,
+  CheckCircle as CircleCheck,
+  Download,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'

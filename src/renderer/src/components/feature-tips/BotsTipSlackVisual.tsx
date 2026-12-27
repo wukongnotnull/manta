@@ -1,5 +1,5 @@
 import { memo, type JSX } from 'react'
-import { Bookmark, Check, UserRound } from 'lucide-react'
+import { Bookmark, Check, User as UserRound } from '@phosphor-icons/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import { BotItemStatusIcon } from '@/components/bots/items/BotItemStatusIcon'
@@ -218,7 +218,7 @@ export const BotsTipSlackVisual = memo(function BotsTipSlackVisual({
                           <span className="bt-sl-removed">−41</span>
                         </span>
                         <span className="bt-sl-ok">
-                          <Check strokeWidth={2.4} />
+                          <Check />
                           {t('featureTips.botsTeammate.checksPassed', 'Checks passed')}
                         </span>
                       </div>

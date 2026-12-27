@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { FilePlus, FileText, FolderOpen, LoaderCircle } from 'lucide-react'
+import { FilePlus, FileText, FolderOpen, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'

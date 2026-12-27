@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Check, ChevronDown, Plus, X } from 'lucide-react'
+import { Check, CaretDown as ChevronDown, Plus, X } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { Button } from '../ui/button'
 import { Command, CommandGroup, CommandItem, CommandList } from '../ui/command'

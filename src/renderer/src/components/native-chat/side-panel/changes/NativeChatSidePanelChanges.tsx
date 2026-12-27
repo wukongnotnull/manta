@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Check, ChevronDown, GitCompare, LoaderCircle, MoreHorizontal } from 'lucide-react'
+import {
+  Check,
+  CaretDown as ChevronDown,
+  GitDiff as GitCompare,
+  SpinnerGap as LoaderCircle,
+  DotsThree as MoreHorizontal
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

@@ -1,5 +1,5 @@
 import React, { useId } from 'react'
-import { AlertTriangle } from 'lucide-react'
+import { Warning as AlertTriangle } from '@phosphor-icons/react'
 import SmartWorkspaceNameField from '@/components/new-workspace/SmartWorkspaceNameField'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'

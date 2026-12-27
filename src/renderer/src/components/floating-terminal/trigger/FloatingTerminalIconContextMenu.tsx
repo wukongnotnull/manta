@@ -1,5 +1,10 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { EyeOff, PanelBottom, PanelTop, RotateCcw } from 'lucide-react'
+import {
+  EyeSlash as EyeOff,
+  Layout as PanelBottom,
+  Layout as PanelTop,
+  ArrowCounterClockwise as RotateCcw
+} from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuContent,

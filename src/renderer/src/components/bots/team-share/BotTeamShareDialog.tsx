@@ -2,7 +2,7 @@
 // owns the people, the picks and the search (useBotTeamShareList); this draws them. Share and a
 // person's remove confirm in place: the same box swaps its content, its top edge held still.
 import { useEffect, useRef, useState } from 'react'
-import { ShieldAlert } from 'lucide-react'
+import { ShieldWarning as ShieldAlert } from '@phosphor-icons/react'
 import { ConfirmationDontAskAgain } from '@/components/dismiss/confirmation/ConfirmationDialogSurface'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'

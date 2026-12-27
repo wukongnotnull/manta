@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react'
-import { ImageOff } from 'lucide-react'
+import { ImageBroken as ImageOff } from '@phosphor-icons/react'
 import type { PluginDeclarativeProps } from '../../../../../shared/plugins/declarative/plugin-declarative-catalog'
 import { isPluginDeclarativeImagePath } from '../../../../../shared/plugins/declarative/plugin-declarative-content-props'
 import { PluginDeclarativeHostServicesContext } from './plugin-declarative-assets'

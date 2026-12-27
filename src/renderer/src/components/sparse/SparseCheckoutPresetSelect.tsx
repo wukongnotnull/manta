@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { ChevronsUpDown, LoaderCircle, RefreshCcw } from 'lucide-react'
+import { CaretUpDown, SpinnerGap, ArrowCounterClockwise } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { SparsePresetChooser } from './SparsePresetChooser'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -282,11 +282,11 @@ export default function SparseCheckoutPresetSelect({
                 : t('sparsePreset.fullCheckout', 'Full checkout')
 
   const triggerIcon = isLoadingPresets ? (
-    <LoaderCircle className="size-3.5 shrink-0 animate-spin opacity-60" />
+    <SpinnerGap className="size-3.5 shrink-0 animate-spin opacity-60" />
   ) : hasPresetLoadError || !presetsLoaded ? (
-    <RefreshCcw className="size-3.5 shrink-0 opacity-60" />
+    <ArrowCounterClockwise className="size-3.5 shrink-0 opacity-60" />
   ) : (
-    <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />
+    <CaretUpDown className="size-3.5 shrink-0 opacity-50" />
   )
 
   return (
@@ -382,7 +382,7 @@ export default function SparseCheckoutPresetSelect({
                 className="h-9"
                 onClick={handleRetryLoadPresets}
               >
-                <RefreshCcw className="size-3.5 text-muted-foreground" />
+                <ArrowCounterClockwise className="size-3.5 text-muted-foreground" />
                 <span className="truncate">{triggerLabel}</span>
               </Button>
             </div>

@@ -1,4 +1,4 @@
-import { Server } from 'lucide-react'
+import { HardDrives as Server } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { WorktreeHostContextBadge } from '@/components/sidebar/workspace-card/host/WorktreeHostContextBadge'
 

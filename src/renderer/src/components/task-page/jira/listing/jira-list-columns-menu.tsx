@@ -1,4 +1,4 @@
-import { Columns3 } from 'lucide-react'
+import { Columns as Columns3 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from 'react'
-import { ExternalLink, Star } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, Star } from '@phosphor-icons/react'
 import { Card } from '../ui/card'
 import { Button } from '../ui/button'
 import { NoticeCloseButton } from '../ui/notice-close-button'

@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react'
-import { FolderOpen, Puzzle, RotateCw, Settings2, Trash2 } from 'lucide-react'
+import {
+  FolderOpen,
+  PuzzlePiece as Puzzle,
+  ArrowClockwise as RotateCw,
+  SlidersHorizontal as Settings2,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type {

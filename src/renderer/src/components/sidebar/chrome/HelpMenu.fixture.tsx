@@ -1,5 +1,5 @@
 import type React from 'react'
-import { CircleHelp } from 'lucide-react'
+import { Question as CircleHelp } from '@phosphor-icons/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import { setRendererUiLanguage } from '@/i18n/i18n'

@@ -1,6 +1,11 @@
 import React, { useCallback, useState } from 'react'
 import { useShallow } from '@/store/shallow'
-import { CircleDot, GitPullRequest, GitPullRequestClosed, LoaderCircle } from 'lucide-react'
+import {
+  Circle as CircleDot,
+  GitPullRequest,
+  GitPullRequest as GitPullRequestClosed,
+  SpinnerGap as LoaderCircle
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'

@@ -4,7 +4,7 @@
 // it in Slack, and the line keeps the old choice until then.
 import React, { useState } from 'react'
 import { Trans } from 'react-i18next'
-import { Check, ChevronDown, Laptop } from 'lucide-react'
+import { Check, CaretDown as ChevronDown, Laptop } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -278,7 +278,7 @@ function SlackPostPreview({
             : 'border-[var(--slack-muted)]/40'
         )}
       >
-        {checked ? <Check className="size-2.5" strokeWidth={3} /> : null}
+        {checked ? <Check className="size-2.5" /> : null}
       </span>
     </button>
   )

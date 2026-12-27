@@ -1,6 +1,6 @@
 import { inlineDiffText } from './task-folder-inline-diff-text'
 import { memo, useCallback, useEffect, useState } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'

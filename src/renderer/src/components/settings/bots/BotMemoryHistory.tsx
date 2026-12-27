@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react'
-import { ChevronRight, Minus, Pencil, Plus, RotateCcw, Sparkles, Undo2 } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  Minus,
+  Pencil,
+  Plus,
+  ArrowCounterClockwise as RotateCcw,
+  Sparkle as Sparkles,
+  ArrowUUpLeft as Undo2
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { SettingsInsetGroup } from '@/components/bots/settings-view/BotSettingsRows'

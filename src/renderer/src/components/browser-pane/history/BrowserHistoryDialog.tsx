@@ -1,6 +1,6 @@
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useDeferredValue, useMemo, useRef, useState } from 'react'
-import { FileText, Trash2 } from 'lucide-react'
+import { FileText, Trash as Trash2 } from '@phosphor-icons/react'
 import { BrowserFavicon } from '@/components/browser-pane/describe-page/browser-favicon'
 import { Button } from '@/components/ui/button'
 import {

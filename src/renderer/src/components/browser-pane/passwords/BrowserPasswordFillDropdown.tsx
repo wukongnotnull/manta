@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type MutableRefObject, type RefObject } from 'react'
-import { KeyRound } from 'lucide-react'
+import { Key as KeyRound } from '@phosphor-icons/react'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import {
   Command,

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { Warning as TriangleAlert } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import type { PtyManagementSession } from '../../../../../../preload/api/terminal/pty-management-api'
 import { SearchableSetting } from '../../section-layout/SearchableSetting'

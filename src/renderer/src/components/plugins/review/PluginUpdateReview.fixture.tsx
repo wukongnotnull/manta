@@ -1,4 +1,4 @@
-import { XIcon } from 'lucide-react'
+import { X as XIcon } from '@phosphor-icons/react'
 import type { PluginMarketplaceHostInstallPreview } from '../../../../../preload/api/plugins/plugin-host-api'
 import type { PluginUpdateAccessGrowth } from '../../../../../shared/plugins/approval/plugin-update-access-growth'
 import {

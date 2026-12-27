@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { AlertCircle, Check } from 'lucide-react'
+import { WarningCircle as AlertCircle, Check } from '@phosphor-icons/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

@@ -4,19 +4,19 @@ import React, { useCallback } from 'react'
 import {
   Copy,
   Download,
-  ExternalLink,
+  ArrowSquareOut as ExternalLink,
   Eye,
   File,
   FilePlus,
   Files,
   FolderPlus,
   Globe,
-  ListCollapse,
+  Rows as ListCollapse,
   Pencil,
-  Search,
-  SquareTerminal,
-  Trash2
-} from 'lucide-react'
+  MagnifyingGlass as Search,
+  Terminal as SquareTerminal,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   ContextMenuContent,

@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronRight, Loader2 } from 'lucide-react'
+import { CaretRight as ChevronRight, Spinner as Loader2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'

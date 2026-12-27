@@ -1,5 +1,11 @@
 import type React from 'react'
-import { CheckCircle2, ChevronLeft, CircleDot, Copy, Search } from 'lucide-react'
+import {
+  CheckCircle as CheckCircle2,
+  CaretLeft as ChevronLeft,
+  Circle as CircleDot,
+  Copy,
+  MagnifyingGlass as Search
+} from '@phosphor-icons/react'
 
 import { useTranslate } from '@/i18n/use-translate'
 import type { GitHubWorkItem } from '../../../../../../shared/github/work-items/work-item-types'

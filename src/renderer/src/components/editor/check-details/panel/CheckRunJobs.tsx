@@ -1,12 +1,12 @@
 import React from 'react'
 import {
-  AlertTriangle,
-  CheckCircle2,
-  ChevronDown,
+  Warning as AlertTriangle,
+  CheckCircle as CheckCircle2,
+  CaretDown as ChevronDown,
   CircleDashed,
   MinusCircle,
   XCircle
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { isGitLabAllowedFailureJob } from '@/components/github/pr-check-presentation'
 import { CHECK_COLOR } from '@/components/right-sidebar/checks-panel/presentation/check-presentation'
 import { CheckJobLogTail } from '@/components/right-sidebar/checks-panel/logs/check-job-log-tail'

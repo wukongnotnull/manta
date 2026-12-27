@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { CaretLeft as ChevronLeft, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { BOTS_TIP_PAGE_COUNT } from './bots-tip-timeline'
 

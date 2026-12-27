@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { LucideIcon } from 'lucide-react'
+import type { Icon as LucideIcon } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 
 export function NativeChatPromptPill({

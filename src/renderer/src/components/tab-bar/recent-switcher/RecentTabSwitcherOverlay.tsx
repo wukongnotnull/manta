@@ -1,5 +1,12 @@
 import { createPortal } from 'react-dom'
-import { FileText, GitCompare, GitGraph, Globe2, MessageSquare, TerminalSquare } from 'lucide-react'
+import {
+  FileText,
+  GitDiff as GitCompare,
+  GitBranch as GitGraph,
+  Globe as Globe2,
+  Chat as MessageSquare,
+  Terminal as TerminalSquare
+} from '@phosphor-icons/react'
 import { WindowMarkerBadge } from '@/components/window-ownership/WindowMarkerBadge'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

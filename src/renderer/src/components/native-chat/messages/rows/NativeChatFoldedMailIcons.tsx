@@ -1,5 +1,5 @@
 import { senderBotMark } from '../../../../../../shared/agent-session/view/messages/agent-message-sender-bot'
-import { Terminal } from 'lucide-react'
+import { Terminal } from '@phosphor-icons/react'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { BotAvatar, CarriedBotAvatar } from '@/components/bots/BotAvatar'
 import { overlapCutoutMask } from '@/lib/overlap-cutout-mask'

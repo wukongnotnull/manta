@@ -1,5 +1,11 @@
 import React from 'react'
-import { Ellipsis, ListCollapse, Loader2, RefreshCw, Search } from 'lucide-react'
+import {
+  DotsThree as Ellipsis,
+  Rows as ListCollapse,
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw,
+  MagnifyingGlass as Search
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

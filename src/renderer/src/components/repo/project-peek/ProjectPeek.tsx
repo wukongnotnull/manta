@@ -1,5 +1,12 @@
 import React from 'react'
-import { GitFork, Github, Gitlab, Globe, RotateCcw, Settings } from 'lucide-react'
+import {
+  GitFork,
+  GithubLogo as Github,
+  GitlabLogo as Gitlab,
+  Globe,
+  ArrowCounterClockwise as RotateCcw,
+  Gear as Settings
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { Button } from '@/components/ui/button'

@@ -1,6 +1,6 @@
 import { useFieldError, useSubmitAttempt } from '@/components/ui/field-error'
 import React, { useRef, useState } from 'react'
-import { ExternalLink, Github } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, GithubLogo as Github } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'

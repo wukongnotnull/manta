@@ -1,5 +1,5 @@
 import React from 'react'
-import { EyeOff } from 'lucide-react'
+import { EyeSlash as EyeOff } from '@phosphor-icons/react'
 import { ContextMenuContent, ContextMenuItem } from '@/components/ui/context-menu'
 import { useTranslate } from '@/i18n/use-translate'
 

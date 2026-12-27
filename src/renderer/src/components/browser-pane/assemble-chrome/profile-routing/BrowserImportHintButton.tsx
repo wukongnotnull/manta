@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { Import, X } from 'lucide-react'
+import { DownloadSimple as Import, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useAppStoreKey } from '@/store/use-app-store-keys'

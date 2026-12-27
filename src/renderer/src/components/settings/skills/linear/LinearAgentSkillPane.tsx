@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import {
-  ArrowRightCircle,
+  ArrowCircleRight as ArrowRightCircle,
   BookOpen,
-  Link2,
-  ListTodo,
-  MessageSquarePlus,
-  type LucideIcon
-} from 'lucide-react'
+  Link as Link2,
+  ListChecks as ListTodo,
+  Chat as MessageSquarePlus,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 
 import { LinearApiKeyDialog } from '@/components/integrations/task-trackers/linear-api-key-dialog'
 import { LinearIcon } from '@/components/icons/LinearIcon'

@@ -1,4 +1,4 @@
-import { Copy, Download, ExternalLink } from 'lucide-react'
+import { Copy, Download, ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'

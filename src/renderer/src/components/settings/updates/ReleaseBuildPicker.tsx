@@ -1,5 +1,10 @@
 import { useMemo, useState } from 'react'
-import { Check, ChevronDown, Loader2, RefreshCw } from 'lucide-react'
+import {
+  Check,
+  CaretDown as ChevronDown,
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
 import {
   Command,

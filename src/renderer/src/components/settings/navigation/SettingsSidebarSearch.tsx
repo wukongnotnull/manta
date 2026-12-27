@@ -6,7 +6,7 @@ import {
   type KeyboardEvent,
   type RefObject
 } from 'react'
-import { Search, SearchX, X } from 'lucide-react'
+import { MagnifyingGlass as Search, MagnifyingGlass as SearchX, X } from '@phosphor-icons/react'
 import type { RepoIcon } from '../../../../../shared/repository/appearance/repo-icon'
 import { ellipsizeCodeUnits } from '../../../../../shared/text/surrogate-safe-text-slice'
 import { ShortcutKeyCombo } from '../../ui/ShortcutKeyCombo'

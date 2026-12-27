@@ -6,7 +6,15 @@ import { linearLabelCountLabel, linearMemberCountLabel } from './linear-attribut
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { LinearPriorityIcon } from '@/components/task-page/linear/issues/linear-priority-icon'
 import { getLinearPriorityLabel } from '@/components/task-page/task-page-localized-options'
-import { ChevronDown, Check, UserRound, LoaderCircle, Users, Tag, Clock3 } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Check,
+  User as UserRound,
+  SpinnerGap as LoaderCircle,
+  Users,
+  Tag,
+  Clock as Clock3
+} from '@phosphor-icons/react'
 export function TaskPageLinearProjectFields({
   model
 }: {

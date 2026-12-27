@@ -7,7 +7,7 @@ import {
   verticalListSortingStrategy
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { GripVertical } from 'lucide-react'
+import { DotsSixVertical as GripVertical } from '@phosphor-icons/react'
 import type { Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../ui/button'

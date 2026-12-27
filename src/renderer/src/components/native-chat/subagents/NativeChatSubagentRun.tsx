@@ -1,4 +1,4 @@
-import { Bot } from 'lucide-react'
+import { Robot as Bot } from '@phosphor-icons/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { useNow } from '@/lib/window-activity/use-now'
 import { nativeChatSubagentGroupHeader } from '../../../../../shared/native-chat/transcript/subagents/native-chat-subagent-group-header'

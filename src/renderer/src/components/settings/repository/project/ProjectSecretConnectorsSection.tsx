@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Shield } from 'lucide-react'
+import { Shield } from '@phosphor-icons/react'
 import type {
   Project,
   ProjectAwsSecretsManagerConnector,

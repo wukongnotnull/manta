@@ -1,5 +1,12 @@
 import { memo, useRef, type JSX } from 'react'
-import { ChevronDown, ListTodo, MessagesSquare, Plug, Plus, Square } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  ListChecks as ListTodo,
+  Chats as MessagesSquare,
+  Plug,
+  Plus,
+  Square
+} from '@phosphor-icons/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { BOT_MASCOT_URLS } from '@/components/bots/bot-mascots'
 import { BotItemStatusIcon } from '@/components/bots/items/BotItemStatusIcon'

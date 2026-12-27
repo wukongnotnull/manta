@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { Trash as Trash2 } from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { PairedMobileDevice } from '../../../mobile/paired-mobile-devices'

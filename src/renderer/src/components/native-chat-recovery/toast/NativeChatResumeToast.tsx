@@ -1,5 +1,10 @@
 import { useId, useState } from 'react'
-import { AlertCircle, CheckCircle2, Loader2, RotateCcw } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  CheckCircle as CheckCircle2,
+  Spinner as Loader2,
+  ArrowCounterClockwise as RotateCcw
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'

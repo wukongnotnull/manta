@@ -1,6 +1,6 @@
 import type { TaskPageComposerActionsModel } from './use-task-page-composer-actions'
 import { TaskPageSourceBar } from './SourceBar'
-import { AlertCircle } from 'lucide-react'
+import { WarningCircle as AlertCircle } from '@phosphor-icons/react'
 import { RailPageHeader } from '@/components/rail-page/RailPageHeader'
 import { RailPageToolbar } from '@/components/rail-page/RailPageToolbar'
 import { RailPageNotice } from '@/components/rail-page/RailPage'

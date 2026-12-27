@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react'
-import { ChevronDown, UsersRound } from 'lucide-react'
+import { CaretDown as ChevronDown, Users as UsersRound } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Collapse } from '../../ui/collapse'
 import { Collapsible, CollapsibleTrigger } from '../../ui/collapsible'

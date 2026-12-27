@@ -1,6 +1,6 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { useEffect, useLayoutEffect, type KeyboardEvent, type RefObject } from 'react'
-import { ChevronUp } from 'lucide-react'
+import { CaretUp as ChevronUp } from '@phosphor-icons/react'
 import { useLatestHandler } from '@/lib/use-latest-handler'
 import { cn } from '@/lib/class-names'
 import { WorkerDockGlyph } from './WorkerDockGlyph'

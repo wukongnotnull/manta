@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Loader2 } from 'lucide-react'
+import { Check, Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Trans } from 'react-i18next'
 import type { DesktopPairingNotification } from '../../../../../shared/remote-runtime/pairing/desktop-pairing-notification'

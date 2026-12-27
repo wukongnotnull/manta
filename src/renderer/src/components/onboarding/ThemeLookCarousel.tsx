@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Check, CaretLeft as ChevronLeft, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { motionSafeScrollBehavior } from '@/hooks/theme/usePrefersReducedMotion'
 import { useTranslate } from '@/i18n/use-translate'
@@ -177,7 +177,7 @@ export function ThemeLookCarousel({
                   <span className="truncate text-xs font-medium text-foreground">{look.label}</span>
                   {selected && (
                     <span className="grid size-4 shrink-0 place-items-center rounded-full bg-foreground text-background">
-                      <Check className="size-2.5" strokeWidth={3} />
+                      <Check className="size-2.5" />
                     </span>
                   )}
                 </span>

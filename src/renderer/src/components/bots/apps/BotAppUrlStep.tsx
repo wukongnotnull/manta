@@ -1,7 +1,7 @@
 // Add by URL and the catalog's MCP apps: the bot's Tools editor (or the app's own URL), then the
 // server's browser sign-in, waited for here.
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Link2 } from 'lucide-react'
+import { Link as Link2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { ConnectorBrowser } from '@/lib/connector-page-browser-policy'

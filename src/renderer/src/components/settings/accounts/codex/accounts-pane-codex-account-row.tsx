@@ -1,4 +1,4 @@
-import { LogIn } from 'lucide-react'
+import { SignIn as LogIn } from '@phosphor-icons/react'
 import { LoadingSpinner } from '../../../ui/LoadingSpinner'
 import type { CodexRateLimitAccountsState } from '../../../../../../shared/agent-accounts/managed-account-types'
 import { translate } from '@/i18n/i18n'

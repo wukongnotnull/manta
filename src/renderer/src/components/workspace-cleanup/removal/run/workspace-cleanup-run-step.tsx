@@ -1,5 +1,5 @@
 import React, { memo, useMemo, useState } from 'react'
-import { Check, Loader2 } from 'lucide-react'
+import { Check, Spinner as Loader2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
 import { Progress } from '@/components/ui/progress'

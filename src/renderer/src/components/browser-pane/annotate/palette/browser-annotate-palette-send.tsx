@@ -1,4 +1,4 @@
-import { ChevronDown, Send } from 'lucide-react'
+import { CaretDown as ChevronDown, PaperPlaneTilt as Send } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

@@ -1,4 +1,12 @@
-import { ArrowRight, Bot, Check, Copy, Loader2, RefreshCw, Server } from 'lucide-react'
+import {
+  ArrowRight,
+  Robot as Bot,
+  Check,
+  Copy,
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw,
+  HardDrives as Server
+} from '@phosphor-icons/react'
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
 import type React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'

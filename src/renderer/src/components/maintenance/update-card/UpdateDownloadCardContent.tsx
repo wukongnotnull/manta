@@ -1,4 +1,4 @@
-import { Minus } from 'lucide-react'
+import { Minus } from '@phosphor-icons/react'
 import type { ChangelogData } from '../../../../../shared/updater/update-status-types'
 import { getReleaseNotesUrlForVersion } from '../../../../../shared/updater/release-channel'
 import { UPDATER_FAILURE_COPY } from '../../../../../shared/updater/updater-failure-copy'

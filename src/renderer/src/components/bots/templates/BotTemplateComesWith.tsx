@@ -1,6 +1,6 @@
 // What a template's bot comes with, as the template page lists it: its skills, schedules made turned off,
 // automations offered in its first chat, and connectors.
-import { BookOpen, Clock, Info, Plug, Zap } from 'lucide-react'
+import { BookOpen, Clock, Info, Plug, Lightning as Zap } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'

@@ -2,7 +2,7 @@
 // owner presses Create bot (or creates it from Edit); the card then reads Created, from the bots there are.
 import { Suspense, useRef } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
-import { ArrowUpRight, ChevronRight, Pencil } from 'lucide-react'
+import { ArrowUpRight, CaretRight as ChevronRight, Pencil } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

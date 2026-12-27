@@ -7,7 +7,7 @@ import {
 } from '@/lib/work-items/task-provider-error-copy'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, LoaderCircle, Plus } from 'lucide-react'
+import { ArrowRight, SpinnerGap as LoaderCircle, Plus } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'

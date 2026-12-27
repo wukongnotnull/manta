@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderKanban, MessageSquare } from 'lucide-react'
+import { Kanban as FolderKanban, Chat as MessageSquare } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import {
   getPRCommentAudienceEmptyLabel,

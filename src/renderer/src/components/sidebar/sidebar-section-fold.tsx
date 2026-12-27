@@ -1,6 +1,6 @@
 import React from 'react'
 import { flushSync } from 'react-dom'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { readPrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { SIDEBAR_HEADER_FOLD_REVEAL_CLASS } from './sidebar-header-reveal'

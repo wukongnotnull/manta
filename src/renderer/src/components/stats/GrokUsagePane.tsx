@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import { CalendarClock, ExternalLink, RefreshCw, Sparkles } from 'lucide-react'
+import {
+  CalendarBlank as CalendarClock,
+  ArrowSquareOut as ExternalLink,
+  ArrowClockwise as RefreshCw,
+  Sparkle as Sparkles
+} from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { Button } from '../ui/button'

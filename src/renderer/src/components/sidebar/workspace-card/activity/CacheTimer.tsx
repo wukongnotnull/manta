@@ -1,7 +1,7 @@
 import { useAppStoreFieldsWhen } from '@/store/use-app-store-keys'
 import { SEAM_TAB_MAP_FIELDS } from '@/store/workspace-layout/seam-record-fields'
 import { cn } from '@/lib/class-names'
-import { Timer } from 'lucide-react'
+import { Timer } from '@phosphor-icons/react'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { useShallow } from '@/store/shallow'
 import { usePromptCacheCountdownNow } from './prompt-cache-countdown-clock'

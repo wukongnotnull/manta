@@ -1,4 +1,4 @@
-import { Info, Laptop, Server } from 'lucide-react'
+import { Info, Laptop, HardDrives as Server } from '@phosphor-icons/react'
 import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { SettingsInsetRow } from '@/components/bots/settings-view/BotSettingsRows'

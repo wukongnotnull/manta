@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useRef, useState } from 'react'
-import { Check, ChevronsUpDown } from 'lucide-react'
+import { Check, CaretUpDown as ChevronsUpDown } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { composedCommandFilter } from '../../ui/command-composed-filter'
 import { Button } from '../../ui/button'

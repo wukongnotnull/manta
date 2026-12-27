@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { VirtualizedList } from '../../../ui/virtualized-list'
 import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
 import { useTranslate } from '@/i18n/use-translate'

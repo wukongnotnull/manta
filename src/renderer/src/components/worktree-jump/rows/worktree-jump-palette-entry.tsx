@@ -1,7 +1,7 @@
 import { WorktreeJumpPaletteTaskRow } from '../tasks/worktree-jump-palette-task-row'
 import { memo } from 'react'
 import type React from 'react'
-import { LayoutTemplate, Search } from 'lucide-react'
+import { Layout as LayoutTemplate, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { flushSync } from 'react-dom'
 import { CommandItem, CommandList } from '@/components/ui/command'
 import { cn } from '@/lib/class-names'

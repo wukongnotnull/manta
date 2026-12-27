@@ -10,7 +10,12 @@ import { isScreenSubmitShortcut } from '@/lib/keyboard/screen-submit-shortcut'
 import { useTranslate } from '@/i18n/use-translate'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
-import { ChevronDown, Check, X, LoaderCircle } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Check,
+  X,
+  SpinnerGap as LoaderCircle
+} from '@phosphor-icons/react'
 import { TaskPageLinearProjectFields } from './ProjectFields'
 export function TaskPageLinearProjectDialog({
   model

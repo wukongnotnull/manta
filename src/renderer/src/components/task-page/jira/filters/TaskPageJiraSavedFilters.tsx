@@ -1,7 +1,13 @@
 import { useFieldError, useSubmitAttempt } from '@/components/ui/field-error'
 import { isUtf8ByteLengthWithinLimit } from '../../../../../../shared/text/utf8-byte-limits'
 import { useState } from 'react'
-import { Check, ListFilter, Pencil, Plus, Trash2 } from 'lucide-react'
+import {
+  Check,
+  FunnelSimple as ListFilter,
+  Pencil,
+  Plus,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import {
   MAX_JIRA_SAVED_FILTER_JQL_LENGTH,
   MAX_JIRA_SAVED_FILTER_NAME_LENGTH,

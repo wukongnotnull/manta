@@ -1,5 +1,11 @@
 import React from 'react'
-import { ExternalLink, GitPullRequest, Terminal, Ticket, X } from 'lucide-react'
+import {
+  ArrowSquareOut as ExternalLink,
+  GitPullRequest,
+  Terminal,
+  Ticket,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

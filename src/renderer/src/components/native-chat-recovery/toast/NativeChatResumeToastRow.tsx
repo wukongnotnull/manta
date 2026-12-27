@@ -1,4 +1,8 @@
-import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  CheckCircle as CheckCircle2,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import { BotAvatar } from '@/components/bots/BotAvatar'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'

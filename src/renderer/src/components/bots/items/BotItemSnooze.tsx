@@ -1,7 +1,11 @@
 // Snoozing items from a menu: a Snooze submenu with Later today, Tomorrow, Monday and Pick a time…,
 // Unsnooze while snoozed, and the Snooze until dialog. The item keeps its status; the bot isn't mailed.
 import { createContext, useContext, useMemo, useState } from 'react'
-import { AlarmClock, AlarmClockOff, CalendarDays } from 'lucide-react'
+import {
+  Alarm as AlarmClock,
+  Alarm as AlarmClockOff,
+  CalendarBlank as CalendarDays
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   DropdownMenuItem,

@@ -1,5 +1,11 @@
 // Where the bot runs, read-only: its computer, the Orca account that computer runs as, and its folder.
-import { Copy, Folder, Laptop, Server, UserRound } from 'lucide-react'
+import {
+  Copy,
+  Folder,
+  Laptop,
+  HardDrives as Server,
+  User as UserRound
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBotHostOrcaAccount, useBotHostOrcaAccountSettled } from '@/lib/bot-host-orca-account'

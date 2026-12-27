@@ -1,5 +1,9 @@
 import { useState } from 'react'
-import { Ellipsis, FolderSearch, Trash2 } from 'lucide-react'
+import {
+  DotsThree as Ellipsis,
+  FolderSimple as FolderSearch,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import type { WorkspaceSpaceWorktree } from '../../../../../../shared/workspace-disk-space/workspace-space-types'
 import { useTranslate } from '@/i18n/use-translate'
 import {

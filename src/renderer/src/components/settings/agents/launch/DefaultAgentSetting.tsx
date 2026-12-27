@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Sparkles, Terminal } from 'lucide-react'
+import { Sparkle as Sparkles, Terminal } from '@phosphor-icons/react'
 import type { AgentCatalogEntry } from '@/lib/agent-catalog/agent-catalog'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
 import { useTranslate } from '@/i18n/use-translate'

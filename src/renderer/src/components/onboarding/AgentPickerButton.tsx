@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import type { AgentCatalogEntry } from '@/lib/agent-catalog/agent-catalog'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { cn } from '@/lib/class-names'
@@ -63,7 +63,7 @@ export function AgentPickerButton({
       </span>
       {selected ? (
         <span className="grid size-4 shrink-0 place-items-center rounded-full bg-foreground text-background">
-          <Check className="size-2.5" strokeWidth={3} />
+          <Check className="size-2.5" />
         </span>
       ) : null}
     </button>

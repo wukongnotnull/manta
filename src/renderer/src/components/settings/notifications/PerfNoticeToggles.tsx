@@ -1,4 +1,4 @@
-import { Globe, HardDrive, History } from 'lucide-react'
+import { Globe, HardDrive, ClockCounterClockwise as History } from '@phosphor-icons/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import {
   isPerfNoticeOff,

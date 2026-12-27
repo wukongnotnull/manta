@@ -1,4 +1,14 @@
-import { Copy, CopyX, ExternalLink, Eye, ListX, Pencil, Pin, PinOff, X } from 'lucide-react'
+import {
+  Copy,
+  Copy as CopyX,
+  ArrowSquareOut as ExternalLink,
+  Eye,
+  List as ListX,
+  Pencil,
+  PushPin as Pin,
+  PushPinSlash as PinOff,
+  X
+} from '@phosphor-icons/react'
 import {
   ContextMenuItem,
   ContextMenuSeparator,

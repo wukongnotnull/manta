@@ -1,5 +1,5 @@
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { RotateCcw } from 'lucide-react'
+import { ArrowCounterClockwise as RotateCcw } from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
 import { Label } from '../../ui/label'
 import { ScrollSpeedSlider } from './TerminalScrollSpeedSlider'

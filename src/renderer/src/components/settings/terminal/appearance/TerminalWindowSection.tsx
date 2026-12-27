@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ITheme } from '@xterm/xterm'
-import { ChevronRight } from 'lucide-react'
+import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 import {
   TERMINAL_COLOR_OVERRIDES_SETTING,
   terminalColorOverridesForSlot,

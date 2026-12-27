@@ -1,4 +1,4 @@
-import { LogIn } from 'lucide-react'
+import { SignIn as LogIn } from '@phosphor-icons/react'
 import { LoadingSpinner } from '../../../ui/LoadingSpinner'
 import type { ClaudeRateLimitAccountsState } from '../../../../../../shared/agent-accounts/managed-account-types'
 import { getManagedAccountPrimaryLabel } from '../../../../../../shared/agent-accounts/managed-account-display-names'

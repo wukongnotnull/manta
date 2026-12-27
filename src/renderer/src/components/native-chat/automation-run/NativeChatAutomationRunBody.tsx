@@ -2,7 +2,7 @@ import {
   KEPT_PROMPT_VIEWS,
   useNativeChatViewGuard
 } from '../pane/ownership/native-chat-view-memory'
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/class-names'
 import { callBotRpc } from '@/lib/bot-hosts'

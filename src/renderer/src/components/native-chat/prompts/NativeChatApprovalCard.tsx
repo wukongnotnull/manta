@@ -1,6 +1,6 @@
 import { SecuritySurface } from '@/components/ui/security-surface'
 import { useId, useRef } from 'react'
-import { ShieldQuestion, X } from 'lucide-react'
+import { ShieldWarning as ShieldQuestion, X } from '@phosphor-icons/react'
 import { NativeChatApprovalDetail } from './NativeChatApprovalDetail'
 import { NativeChatApprovalOption } from './NativeChatApprovalOption'
 import { cn } from '@/lib/class-names'

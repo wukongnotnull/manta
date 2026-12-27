@@ -1,6 +1,6 @@
 // Hover or keyboard focus swaps the age for Done, Snooze, and Cancel on open items.
 import { memo, useId } from 'react'
-import { Check, Clock, X } from 'lucide-react'
+import { Check, Clock, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {

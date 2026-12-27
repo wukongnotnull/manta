@@ -1,4 +1,8 @@
-import { Import, Loader2, RefreshCw } from 'lucide-react'
+import {
+  DownloadSimple as Import,
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { formatCookieRefreshSourceLabel } from '@/lib/browser/cookies/browser-cookie-refresh'

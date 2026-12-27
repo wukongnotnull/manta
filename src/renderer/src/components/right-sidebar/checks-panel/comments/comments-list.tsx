@@ -1,5 +1,11 @@
 import React from 'react'
-import { MessageSquare, Plus, SlidersHorizontal, Sparkles, X } from 'lucide-react'
+import {
+  Chat as MessageSquare,
+  Plus,
+  SlidersHorizontal,
+  Sparkle as Sparkles,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {

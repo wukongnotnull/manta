@@ -1,4 +1,11 @@
-import { ArrowUpCircle, RefreshCw, RotateCcw, ServerOff, Trash2, Wrench } from 'lucide-react'
+import {
+  ArrowCircleUp as ArrowUpCircle,
+  ArrowClockwise as RefreshCw,
+  ArrowCounterClockwise as RotateCcw,
+  HardDrives as ServerOff,
+  Trash as Trash2,
+  Wrench
+} from '@phosphor-icons/react'
 import {
   orcadManagedStatusOffersUpdate,
   type OrcadManagedRuntimeStatus

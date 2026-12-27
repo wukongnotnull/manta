@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import {
-  ChevronDown,
+  CaretDown as ChevronDown,
   GitPullRequest,
   Laptop,
-  Mail,
-  MessageSquare,
-  SquarePen,
+  Envelope as Mail,
+  Chat as MessageSquare,
+  NotePencil as SquarePen,
   ShieldCheck
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import {

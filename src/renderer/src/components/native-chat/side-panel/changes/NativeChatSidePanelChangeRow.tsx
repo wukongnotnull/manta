@@ -1,12 +1,12 @@
 import { Suspense, useEffect, useState } from 'react'
 import {
   ArrowUpRight,
-  ChevronDown,
-  ChevronRight,
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
   FileText,
-  LoaderCircle,
-  MoreHorizontal
-} from 'lucide-react'
+  SpinnerGap as LoaderCircle,
+  DotsThree as MoreHorizontal
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

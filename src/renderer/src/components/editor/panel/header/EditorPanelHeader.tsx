@@ -2,11 +2,17 @@ import { Button } from '@/components/ui/button'
 import { pathSpellingMatcher } from '../../../../../../shared/git/status/git-path-decoration'
 import { lazyWorktreeHostFoldsUnicodeSpellings } from '@/runtime/hosts/platform/worktree-host-folds-unicode-spellings'
 import { useMemo, useRef } from 'react'
-import type { ArtifactRequestSource } from '@/components/artifacts/artifact-publish-flow'
-import { ArrowDown, ArrowUp, Columns2, Eye, FileText, ListTree, Rows2 } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowUp,
+  Columns,
+  Eye,
+  FileText,
+  TreeStructure,
+  Rows
+} from '@phosphor-icons/react'
 import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
 import { useVisibleWorktreeDiffComments } from '../../../diff-comments/use-visible-worktree-diff-comments'
-import type { OpenFile } from '@/store/slices/editor/types/open-file'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import EditorViewToggle, {
   CSV_VIEW_MODE_METADATA,
@@ -14,9 +20,12 @@ import EditorViewToggle, {
   NOTEBOOK_VIEW_MODE_METADATA,
   SVG_VIEW_MODE_METADATA
 } from '../../view-mode/EditorViewToggle'
-import type { CustomEditorToggleValue, EditorToggleValue } from '../../view-mode/EditorViewToggle'
 import { MarkdownDefaultViewContextMenu } from '../../view-mode/MarkdownDefaultViewContextMenu'
-import type { EditorHeaderOpenFileState } from './editor-header'
+import {
+  closeWorkspaceTabById,
+  NO_CUSTOM_EDITOR_TITLES,
+  type EditorPanelHeaderProps
+} from './editor-panel-header-props'
 import { DiffNotesSendMenu } from '../../diff/review/DiffNotesSendMenu'
 import { SendNotesSlot } from '../../review-note-delivery/SendNotesButton'
 import { useClearNotesConfirm } from '../../review-note-delivery/notes-copy-clear'
@@ -30,64 +39,7 @@ import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { ArtifactPublishButton } from '@/components/artifacts/ArtifactPublishButton'
 import { editorArtifactSourceKey } from '../editor-artifact-upload'
 import { useEditorHeaderReloadControls } from '../../external-changes/reload-from-disk/EditorHeaderReloadControls'
-import type { EditorReloadUi } from '../../external-changes/reload-from-disk/editor-reload-from-disk-feedback'
 import { appStoreActions } from '@/store/actions'
-import { useAppStore } from '@/store'
-import { dispatchWorkspaceTabCommand } from '@/lib/workspace/tabs/workspace-tab-commands'
-import { ownWorkspaceEntries } from '@/lib/workspace/ownership/own-workspace-entries'
-
-function closeWorkspaceTabById(tabId: string): void {
-  // Why: an external file's tab can sit in a workspace other than the file's own.
-  const worktreeId = ownWorkspaceEntries(useAppStore.getState().unifiedTabsByWorktree).find(
-    ([, tabs]) => tabs.some((tab) => tab.id === tabId)
-  )?.[0]
-  if (worktreeId) {
-    dispatchWorkspaceTabCommand({ type: 'close', target: { kind: 'tab', worktreeId, tabId } })
-  }
-}
-
-const NO_CUSTOM_EDITOR_TITLES: Readonly<Record<CustomEditorToggleValue, string>> = {}
-
-type EditorPanelHeaderProps = {
-  activeFile: OpenFile
-  copiedPathVisible: boolean
-  isSingleDiff: boolean
-  isDiffSurface: boolean
-  isMarkdown: boolean
-  isCsv: boolean
-  isNotebook: boolean
-  isSvg?: boolean
-  /** Titles of the file's plugin editors, by toggle value; empty when none apply. */
-  customEditorTitles?: Readonly<Record<CustomEditorToggleValue, string>>
-  hasEditorToggle: boolean
-  availableEditorToggleModes: readonly EditorToggleValue[]
-  effectiveToggleValue: EditorToggleValue
-  canOpenPreview: boolean
-  canShowMarkdownPreview: boolean
-  canShowMarkdownTableOfContents: boolean
-  isMarkdownTableOfContentsDisabled: boolean
-  shouldShowMarkdownExportAction: boolean
-  canExportMarkdownToPdf: boolean
-  showMarkdownTableOfContents: boolean
-  canShowMarkdownFrontmatterToggle: boolean
-  markdownFrontmatterVisible: boolean
-  sideBySide: boolean
-  openFileState: EditorHeaderOpenFileState
-  onCopyPath: () => void
-  onOpenDiffTargetFile: (preferredMarkdownViewMode?: 'rich') => void
-  onOpenPreview: () => void
-  onOpenMarkdownPreview: () => void
-  onToggleSideBySide: () => void
-  onEditorToggleChange: (next: EditorToggleValue) => void
-  onToggleMarkdownTableOfContents: () => void
-  onToggleMarkdownFrontmatter: () => void
-  onExportMarkdownToPdf: () => void
-  createArtifactRequest?: ArtifactRequestSource
-  /** Reload from Disk; absent where the panel can't reload (e.g. fixtures without a panel). */
-  onReloadFromDisk?: (ui?: EditorReloadUi) => void
-  /** The workspace tab showing this panel; a top-edge group draws no tab strip to close it from. */
-  closeTabId?: string | null
-}
 
 export function EditorPanelHeader({
   activeFile,
@@ -273,7 +225,7 @@ export function EditorPanelHeader({
                 onClick={onToggleSideBySide}
                 aria-label={sideBySideToggleLabel}
               >
-                {sideBySide ? <Rows2 size={14} /> : <Columns2 size={14} />}
+                {sideBySide ? <Rows size={14} /> : <Columns size={14} />}
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
@@ -359,7 +311,7 @@ export function EditorPanelHeader({
                 )}
                 aria-pressed={showMarkdownTableOfContents}
               >
-                <ListTree size={14} />
+                <TreeStructure size={14} />
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>

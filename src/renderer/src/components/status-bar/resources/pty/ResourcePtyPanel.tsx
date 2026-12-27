@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import type React from 'react'
-import { AlertCircle } from 'lucide-react'
+import { WarningCircle as AlertCircle } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useLatestHandler } from '@/lib/use-latest-handler'
 import { useListMultiSelection } from '@/lib/list-interaction/use-list-multi-selection'

@@ -9,7 +9,7 @@ import {
   useSensors,
   type Modifier
 } from '@dnd-kit/core'
-import { ArrowDownUp } from 'lucide-react'
+import { ArrowsDownUp as ArrowDownUp } from '@phosphor-icons/react'
 import { cloneSidebarDragSource } from './worktree-list/drag/worktree-sidebar-pointer-drag-dom'
 
 const HEADER_PREVIEW_Z_INDEX = 999

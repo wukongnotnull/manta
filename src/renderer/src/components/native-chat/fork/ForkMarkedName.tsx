@@ -1,4 +1,4 @@
-import { GitFork } from 'lucide-react'
+import { GitFork } from '@phosphor-icons/react'
 import { Fragment } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import {

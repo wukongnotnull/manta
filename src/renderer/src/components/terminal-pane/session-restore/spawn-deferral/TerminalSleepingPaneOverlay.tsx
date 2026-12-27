@@ -1,4 +1,4 @@
-import { Moon, Play } from 'lucide-react'
+import { Moon, Play } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'

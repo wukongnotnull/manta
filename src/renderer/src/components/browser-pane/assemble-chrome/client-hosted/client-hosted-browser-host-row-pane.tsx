@@ -1,4 +1,4 @@
-import { Laptop } from 'lucide-react'
+import { Laptop } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { ConnectorAvatar } from '@/components/ConnectorAvatar'
 import type { ClientHostedBrowserRow } from '../../../../../../shared/browser/client-hosting/client-hosted-browser-rows'

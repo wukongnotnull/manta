@@ -1,4 +1,4 @@
-import { Columns3, List } from 'lucide-react'
+import { Columns as Columns3, List } from '@phosphor-icons/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'

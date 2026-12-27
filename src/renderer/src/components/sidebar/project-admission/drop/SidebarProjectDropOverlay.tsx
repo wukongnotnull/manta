@@ -1,4 +1,4 @@
-import { FolderPlus, Loader2 } from 'lucide-react'
+import { FolderPlus, Spinner as Loader2 } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 
 type DropAffordance = {

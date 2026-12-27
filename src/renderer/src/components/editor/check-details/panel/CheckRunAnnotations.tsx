@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { PRCheckAnnotation } from '../../../../../../shared/github/checks/check-types'
 import { openAnnotationLocation } from '../actions/check-annotation-open'

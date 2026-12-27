@@ -4,7 +4,7 @@ import { signInToClaudeAccount } from '@/lib/provider-accounts/claude-account-si
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { ProviderRateLimits } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
 import { InlineUsageSignInAction } from '../usage/InlineProviderUsage'
-import { TriangleAlert } from 'lucide-react'
+import { Warning as TriangleAlert } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 import { toast } from 'sonner'

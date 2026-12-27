@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { copyClipboardText } from '@/lib/clipboard/copy-clipboard-text'
-import { Info } from 'lucide-react'
+import { Info } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'

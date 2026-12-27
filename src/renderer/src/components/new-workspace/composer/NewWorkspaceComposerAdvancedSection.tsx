@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { WorkspaceSetupSection } from '../setup/WorkspaceSetupSection'

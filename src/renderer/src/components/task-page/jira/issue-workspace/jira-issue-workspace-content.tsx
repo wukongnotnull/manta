@@ -1,6 +1,12 @@
 import { useId } from 'react'
-import type { LucideIcon } from 'lucide-react'
-import { ArrowRight, LoaderCircle, RefreshCw, Save, Send } from 'lucide-react'
+import type { Icon as LucideIcon } from '@phosphor-icons/react'
+import {
+  ArrowRight,
+  SpinnerGap as LoaderCircle,
+  ArrowClockwise as RefreshCw,
+  FloppyDisk as Save,
+  PaperPlaneTilt as Send
+} from '@phosphor-icons/react'
 import { JiraIssueMarkdown } from './jira-issue-markdown'
 import type { RuntimeClientTarget } from '../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { JiraIcon } from '@/components/icons/JiraIcon'

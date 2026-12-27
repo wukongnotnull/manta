@@ -1,5 +1,5 @@
 import React, { useDeferredValue, useMemo, useRef, useState } from 'react'
-import { AlertCircle, Search } from 'lucide-react'
+import { WarningCircle as AlertCircle, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,

@@ -1,4 +1,10 @@
-import { Check, ChevronLeft, ChevronRight, MessageCircleQuestionMark, X } from 'lucide-react'
+import {
+  Check,
+  CaretLeft as ChevronLeft,
+  CaretRight as ChevronRight,
+  Question as MessageCircleQuestionMark,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { AskPrompt } from '../../../../../shared/native-chat/input/questions/native-chat-ask-types'
@@ -72,7 +78,6 @@ export function NativeChatQuestionCardHeader({
           <Check
             aria-label={t('components.native-chat.question.answered', 'Answered')}
             className="size-3 shrink-0 text-status-success"
-            strokeWidth={3}
           />
         ) : null}
         {total > 1 ? (

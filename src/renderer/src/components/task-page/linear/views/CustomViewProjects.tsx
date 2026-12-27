@@ -1,7 +1,7 @@
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { ChevronLeft, ExternalLink } from 'lucide-react'
+import { CaretLeft as ChevronLeft, ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import {
   LinearProjectTable,
   LinearCollectionNotice

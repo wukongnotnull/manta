@@ -1,12 +1,12 @@
 import {
-  ChevronDown,
-  CircleDot,
+  CaretDown as ChevronDown,
+  Circle as CircleDot,
   GitMerge,
-  GitPullRequestArrow,
-  GitPullRequestClosed,
-  LoaderCircle,
-  Trash2
-} from 'lucide-react'
+  GitPullRequest as GitPullRequestArrow,
+  GitPullRequest as GitPullRequestClosed,
+  SpinnerGap as LoaderCircle,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import {

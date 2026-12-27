@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Info, Loader2, RotateCw } from 'lucide-react'
+import { Info, Spinner as Loader2, ArrowClockwise as RotateCw } from '@phosphor-icons/react'
 import { isOrcaAccountSelfDeleteAvailable } from '../../../../../shared/orca-profiles/account-deletion'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'

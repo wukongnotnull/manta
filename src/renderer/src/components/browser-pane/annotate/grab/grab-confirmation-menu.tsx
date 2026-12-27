@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState, type MutableRefObject, type RefObject } from 'react'
-import { Copy, Image } from 'lucide-react'
+import { Copy, Image } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuContent,

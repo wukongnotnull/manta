@@ -1,4 +1,4 @@
-import { Pin, X } from 'lucide-react'
+import { PushPin as Pin, X } from '@phosphor-icons/react'
 
 // Why the close button's own focus, not the tab's: focusing a pinned tab must not hide its pin.
 const SHOW_CLOSE = 'group-hover:block group-has-[[data-tab-close-button]:focus-visible]:block'

@@ -1,7 +1,7 @@
 // The Connect card for an app Composio has no sign-in of its own for: the owner's one-time setup in
 // Composio, then Check again, which turns the card into the app's Connect once Composio has it.
 import React from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { COMPOSIO_PAGES, composioAppGuideUrl } from '../../../../../shared/composio/composio-apps'

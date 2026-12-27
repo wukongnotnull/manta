@@ -1,25 +1,25 @@
 import {
   Database,
   FileArchive,
-  FileAxis3D,
-  FileBraces,
-  FileChartColumn,
+  FileText as FileAxis3D,
+  FileCode as FileBraces,
+  FileText as FileChartColumn,
   FileCode,
-  FileCog,
-  FileDiff,
+  File as FileCog,
+  GitDiff as FileDiff,
   FileImage,
-  FileJson,
-  FileKey,
+  FileJs as FileJson,
+  FileLock as FileKey,
   FileLock,
-  FileMusic,
-  FileSliders,
-  FileSpreadsheet,
-  FileTerminal,
+  FileAudio as FileMusic,
+  File as FileSliders,
+  FileXls as FileSpreadsheet,
+  FileCode as FileTerminal,
   FileText,
-  FileType,
+  FileText as FileType,
   FileVideo,
-  type LucideIcon
-} from 'lucide-react'
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 
 export const FILE_ICON_BY_EXTENSION: Record<string, LucideIcon> = {
   '7z': FileArchive,

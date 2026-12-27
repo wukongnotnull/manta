@@ -1,4 +1,4 @@
-import { TriangleAlert } from 'lucide-react'
+import { Warning as TriangleAlert } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { SecretAtRestProtection } from '../../../../shared/secure-storage/secret-at-rest-protection'
 

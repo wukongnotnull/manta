@@ -1,4 +1,11 @@
-import { CircleCheck, Download, ExternalLink, FolderOpen, OctagonX, X } from 'lucide-react'
+import {
+  CheckCircle as CircleCheck,
+  Download,
+  ArrowSquareOut as ExternalLink,
+  FolderOpen,
+  Prohibit as OctagonX,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import {

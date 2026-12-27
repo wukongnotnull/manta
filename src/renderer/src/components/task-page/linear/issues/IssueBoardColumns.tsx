@@ -6,7 +6,7 @@ import { LinearPriorityIcon } from '@/components/task-page/linear/issues/linear-
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { FolderOpen, ArrowRight, ExternalLink } from 'lucide-react'
+import { FolderOpen, ArrowRight, ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { LinearStateCell } from './task-page-linear-state-cell'
 import { LinearIssueDueDate } from './linear-issue-due-date'
 import { formatRelativeTime } from '../../task-page-source-context'

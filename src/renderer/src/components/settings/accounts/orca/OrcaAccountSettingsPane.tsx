@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { BookOpen, CircleUserRound, Files, Info, Smartphone } from 'lucide-react'
+import {
+  BookOpen,
+  UserCircle as CircleUserRound,
+  Files,
+  Info,
+  DeviceMobile as Smartphone
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'

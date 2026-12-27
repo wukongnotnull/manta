@@ -1,4 +1,4 @@
-import { ArrowRight, Clock } from 'lucide-react'
+import { ArrowRight, Clock } from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import { toast } from 'sonner'
 import { i18n, translate } from '@/i18n/i18n'

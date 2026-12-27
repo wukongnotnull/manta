@@ -1,4 +1,10 @@
-import { ChevronRight, Loader2, MonitorUp, RotateCcw, Trash2 } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  Spinner as Loader2,
+  MonitorArrowUp as MonitorUp,
+  ArrowCounterClockwise as RotateCcw,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import {

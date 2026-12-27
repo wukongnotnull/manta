@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Folder, SquareArrowOutUpRight } from 'lucide-react'
+import { Folder, ArrowSquareOut as SquareArrowOutUpRight } from '@phosphor-icons/react'
 import {
   DropdownMenuContent,
   DropdownMenuItem,

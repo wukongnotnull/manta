@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { Plus } from '@phosphor-icons/react'
 import { formatMarkdownReviewCardQuote } from '@/lib/editor/markdown/review-notes/markdown-review-notes'
 import { DiffCommentPopover } from '../../../diff-comments/DiffCommentPopover'
 import type { RichMarkdownAnnotationTarget } from './rich-markdown-review-annotations'
@@ -48,7 +48,7 @@ export function RichMarkdownAnnotationOverlay({
             onOpenPopover()
           }}
         >
-          <Plus className="size-3.5" strokeWidth={2.5} />
+          <Plus className="size-3.5" />
         </button>
       ) : null}
       {popover ? (

@@ -1,13 +1,13 @@
 import React from 'react'
 import {
-  ChevronDown,
-  ChevronRight,
-  CircleCheck,
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  CheckCircle as CircleCheck,
   CircleDashed,
-  CircleX,
-  ExternalLink,
-  LoaderCircle
-} from 'lucide-react'
+  XCircle as CircleX,
+  ArrowSquareOut as ExternalLink,
+  SpinnerGap as LoaderCircle
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'

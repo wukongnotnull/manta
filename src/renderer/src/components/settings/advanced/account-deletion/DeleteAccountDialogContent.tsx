@@ -1,5 +1,10 @@
 import type React from 'react'
-import { ExternalLink, Loader2, Mail, Users } from 'lucide-react'
+import {
+  ArrowSquareOut as ExternalLink,
+  Spinner as Loader2,
+  Envelope as Mail,
+  Users
+} from '@phosphor-icons/react'
 import type { AccountDeletionTeamBlocker } from '../../../../../../shared/orca-profiles/account-deletion'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

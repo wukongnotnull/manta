@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { Plus } from '@phosphor-icons/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { stubBots } from '../../../component-fixtures/fixture-bots'
 import { RailPage } from '@/components/rail-page/RailPage'

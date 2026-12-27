@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import { CheckCircle2, EyeOff, Info } from 'lucide-react'
+import { CheckCircle as CheckCircle2, EyeSlash as EyeOff, Info } from '@phosphor-icons/react'
 import { IntegrationStatusPill } from '@/components/integrations/presentation/integration-status-pill'
 import { AgentSkillSetupPanel } from '@/components/skills/setup/AgentSkillSetupPanel'
 import { Button } from '@/components/ui/button'

@@ -2,7 +2,7 @@
 // agents and workspaces get it, and Remove. A plugin's server keeps its details and stays; its switches still work.
 import { SettingsBackButton, SettingsSubpageHeading } from '../navigation/SettingsBackButton'
 import React, { useEffect, useRef, useState } from 'react'
-import { Ellipsis, Loader2, LogOut, RefreshCw, Trash2 } from 'lucide-react'
+import { DotsThree, Spinner, SignOut, ArrowClockwise, Trash } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { Button } from '@/components/ui/button'
@@ -97,12 +97,12 @@ function SignInRow({
                 size="icon-sm"
                 aria-label={t('settings.mcpServers.signInActions', 'Sign-in actions')}
               >
-                <Ellipsis className="size-4" />
+                <DotsThree className="size-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={onSignIn}>
-                <RefreshCw />
+                <ArrowClockwise />
                 {t('settings.mcpServers.signInAgain', 'Sign in again')}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -121,7 +121,7 @@ function SignInRow({
                   )
                 }
               >
-                <LogOut />
+                <SignOut />
                 {t('settings.mcpServers.signOut', 'Sign out')}
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -155,7 +155,7 @@ function ConnectionCheckRow({
         <span className="min-w-0 flex-1 text-sm">
           {checking ? (
             <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-              <Loader2 className="size-3.5 animate-spin" />
+              <Spinner className="size-3.5 animate-spin" />
               {t('settings.mcpServers.checkingConnection', 'Checking connection…')}
             </span>
           ) : status ? (
@@ -171,7 +171,7 @@ function ConnectionCheckRow({
           )}
         </span>
         <Button variant="outline" size="sm" disabled={checking} onClick={onCheck}>
-          <RefreshCw className={checking ? 'animate-spin' : undefined} />
+          <ArrowClockwise className={checking ? 'animate-spin' : undefined} />
           {t('settings.mcpServers.checkConnection', 'Check connection')}
         </Button>
       </div>
@@ -243,14 +243,14 @@ export function McpServerPage({
             <p className="text-sm text-destructive">{error}</p>
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm" onClick={retryPage}>
-                <RefreshCw />
+                <ArrowClockwise />
                 {t('settings.mcpServers.retry', 'Retry')}
               </Button>
             </div>
           </>
         ) : (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="size-4 animate-spin" />
+            <Spinner className="size-4 animate-spin" />
             <span>{t('settings.mcpServers.loading', 'Reading MCP servers…')}</span>
           </div>
         )}
@@ -308,7 +308,7 @@ export function McpServerPage({
         >
           <p className="min-w-0 flex-1 text-sm text-destructive">{error}</p>
           <Button variant="outline" size="sm" onClick={retryPage}>
-            <RefreshCw />
+            <ArrowClockwise />
             {t('settings.mcpServers.retry', 'Retry')}
           </Button>
         </div>
@@ -389,7 +389,7 @@ export function McpServerPage({
             disabled={removing}
             onClick={() => void remove()}
           >
-            <Trash2 />
+            <Trash />
             {removing
               ? t('settings.mcpServers.remove.removing', 'Removing…')
               : t('settings.mcpServers.remove.button', 'Remove server')}

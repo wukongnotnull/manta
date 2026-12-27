@@ -1,15 +1,15 @@
 import { useRef, useState } from 'react'
 import {
-  Loader2,
-  MoreHorizontal,
-  PlugZap,
+  Spinner as Loader2,
+  DotsThree as MoreHorizontal,
+  PlugsConnected as PlugZap,
   Plus,
-  RefreshCw,
-  RotateCcw,
-  Search,
-  Trash2,
+  ArrowClockwise as RefreshCw,
+  ArrowCounterClockwise as RotateCcw,
+  MagnifyingGlass as Search,
+  Trash as Trash2,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import { Button } from '../../ui/button'

@@ -7,7 +7,7 @@ import {
   BOTS_AVATAR_OUTFIT_RUNTIME_CAPABILITY,
   BOTS_SLACK_ICON_RUNTIME_CAPABILITY
 } from '../../../../shared/bot-runtime-capabilities'
-import { Pencil } from 'lucide-react'
+import { Pencil } from '@phosphor-icons/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

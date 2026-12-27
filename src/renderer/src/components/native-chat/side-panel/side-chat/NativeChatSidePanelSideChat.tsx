@@ -1,5 +1,10 @@
 import { Activity, Suspense, useContext, useMemo, useState } from 'react'
-import { ArrowUp, Loader2, MessageCircle, SquarePen } from 'lucide-react'
+import {
+  ArrowUp,
+  Spinner as Loader2,
+  ChatCircle as MessageCircle,
+  NotePencil as SquarePen
+} from '@phosphor-icons/react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

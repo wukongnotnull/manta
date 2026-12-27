@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { GitBranch } from 'lucide-react'
+import { GitBranch } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ChoiceSelect } from '@/components/ui/choice-select'
 import { Input } from '@/components/ui/input'

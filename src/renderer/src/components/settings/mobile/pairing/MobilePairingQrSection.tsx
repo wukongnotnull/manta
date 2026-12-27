@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { Check, CircleAlert, Copy, Maximize2 } from 'lucide-react'
+import {
+  Check,
+  WarningCircle as CircleAlert,
+  Copy,
+  ArrowsOutSimple as Maximize2
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '../../../ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../../../ui/dialog'

@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react'
-import { ChevronsUpDown, GitGraph } from 'lucide-react'
+import { CaretUpDown as ChevronsUpDown, GitBranch as GitGraph } from '@phosphor-icons/react'
 import {
   DropdownMenuContent,
   DropdownMenuItem,

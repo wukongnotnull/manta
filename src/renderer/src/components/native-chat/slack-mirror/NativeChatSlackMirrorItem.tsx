@@ -1,7 +1,7 @@
 // The composer under-row's Slack item: whether this chat's messages also post to its Slack thread,
 // with the switch, who sees them, and Open in Slack in its menu.
 import { useState } from 'react'
-import { ChevronDown, ExternalLink } from 'lucide-react'
+import { CaretDown as ChevronDown, ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

@@ -1,6 +1,6 @@
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { withShortcutHint } from '@/lib/keyboard/with-shortcut-hint'
-import { PanelsTopLeft } from 'lucide-react'
+import { Layout as PanelsTopLeft } from '@phosphor-icons/react'
 import React, { useState } from 'react'
 import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

@@ -1,6 +1,11 @@
 // What Give access says before anyone is shared with: one title, warning and three rows, drawn in
 // place by the Share dialog and in the app's confirm by Settings › Sharing.
-import { KeyRound, Laptop, MessageSquare, ShieldAlert } from 'lucide-react'
+import {
+  Key as KeyRound,
+  Laptop,
+  Chat as MessageSquare,
+  ShieldWarning as ShieldAlert
+} from '@phosphor-icons/react'
 import { DialogDescription } from '@/components/ui/dialog'
 import type { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

@@ -1,6 +1,11 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { PanelBottom, PanelRight, SquareArrowOutUpRight, X } from 'lucide-react'
+import {
+  Layout as PanelBottom,
+  SidebarSimple as PanelRight,
+  ArrowSquareOut as SquareArrowOutUpRight,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, Loader2, Moon } from 'lucide-react'
+import { Warning as AlertTriangle, Spinner as Loader2, Moon } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'

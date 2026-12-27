@@ -1,4 +1,4 @@
-import { Pause } from 'lucide-react'
+import { Pause } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Badge } from '../../ui/badge'

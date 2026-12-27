@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ChevronRight, Globe } from 'lucide-react'
+import { CaretRight as ChevronRight, Globe } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'

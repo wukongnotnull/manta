@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { Popover, PopoverContent } from '@/components/ui/popover'
 import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
 import { RecoverableRenderErrorBoundary } from '@/components/error-boundaries/RecoverableRenderErrorBoundary'

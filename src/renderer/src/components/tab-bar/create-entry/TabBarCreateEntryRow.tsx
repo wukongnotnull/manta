@@ -4,14 +4,14 @@ import React, { useEffect, useRef, useState } from 'react'
 import {
   FilePlus,
   FileText,
-  GitCompare,
+  GitDiff as GitCompare,
   Globe,
-  Loader2,
-  MessageSquare,
-  Search,
-  Smartphone,
-  TerminalSquare
-} from 'lucide-react'
+  Spinner as Loader2,
+  Chat as MessageSquare,
+  MagnifyingGlass as Search,
+  DeviceMobile as Smartphone,
+  Terminal as TerminalSquare
+} from '@phosphor-icons/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { PluginContributionIcon } from '../../plugins/PluginContributionIcon'
 import { cn } from '@/lib/class-names'

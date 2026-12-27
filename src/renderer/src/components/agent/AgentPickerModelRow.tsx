@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { CommandItem } from '@/components/ui/command'
 import { useTranslate } from '@/i18n/use-translate'
 

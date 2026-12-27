@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react'
+import { Download } from '@phosphor-icons/react'
 import { useManagedRuntimeInstallCard } from '@/components/managed-runtime/use-managed-runtime-install-card'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'

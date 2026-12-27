@@ -1,7 +1,7 @@
 import { useFieldError } from '@/components/ui/field-error'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import React from 'react'
-import { Pencil } from 'lucide-react'
+import { Pencil } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

@@ -1,5 +1,5 @@
 import React from 'react'
-import { GitFork } from 'lucide-react'
+import { GitFork } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { GitPushTarget } from '../../../../../../shared/worktree/types'
 import { describeForkPushTarget } from './fork-push-target-label'

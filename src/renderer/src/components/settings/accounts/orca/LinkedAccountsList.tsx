@@ -1,7 +1,7 @@
 // Settings › Orca Account › Linked accounts: the Slack, GitHub and Linear people linked to the account,
 // several per service. Presentational; LinkedAccountsSettings feeds it the host's state.
 import { useMemo, useState, type ComponentType } from 'react'
-import { Loader2, Plus } from 'lucide-react'
+import { Spinner as Loader2, Plus } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

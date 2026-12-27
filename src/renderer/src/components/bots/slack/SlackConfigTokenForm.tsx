@@ -1,6 +1,6 @@
 import { useSubmitAttempt, useFieldError } from '@/components/ui/field-error'
 import React, { useEffect, useId, useRef, useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'

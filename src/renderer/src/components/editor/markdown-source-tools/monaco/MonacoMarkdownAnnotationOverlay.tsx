@@ -1,5 +1,5 @@
 import React, { type Dispatch, type SetStateAction } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus } from '@phosphor-icons/react'
 import { DiffCommentPopover } from '../../../diff-comments/DiffCommentPopover'
 import { useTranslate } from '@/i18n/use-translate'
 import type { MonacoMarkdownSelectionAnnotationTarget } from './monaco-markdown-selection-annotation'

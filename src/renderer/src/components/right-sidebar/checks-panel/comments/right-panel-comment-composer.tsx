@@ -5,7 +5,13 @@ import {
 } from '@/components/github/use-github-image-uploads'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Bold, Code2, Italic, List, Quote } from 'lucide-react'
+import {
+  TextB as Bold,
+  Code as Code2,
+  TextItalic as Italic,
+  List,
+  Quotes as Quote
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'

@@ -1,5 +1,5 @@
 import { useSubmitAttempt, useFieldError } from '@/components/ui/field-error'
-import { ArrowLeft, FolderOpen, LoaderCircle } from 'lucide-react'
+import { ArrowLeft, FolderOpen, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { CloneFolderNameField } from '../../sidebar/project-admission/clone-folder/CloneFolderNameField'
 import type { CloneFolderOverride } from '../../sidebar/project-admission/clone-folder/use-clone-folder-override'
 import { Button } from '@/components/ui/button'

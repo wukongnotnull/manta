@@ -1,5 +1,11 @@
 import React from 'react'
-import { GitBranch, Moon, Pause, SquareArrowOutUpRight, Users } from 'lucide-react'
+import {
+  GitBranch,
+  Moon,
+  Pause,
+  ArrowSquareOut as SquareArrowOutUpRight,
+  Users
+} from '@phosphor-icons/react'
 import { canHidePoppedOut } from '@/lib/workspace/ownership/window-ownership-client'
 import { DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { FilterToggleRow } from '@/components/sidebar/worktree-list/controls/FilterToggleRow'

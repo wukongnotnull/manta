@@ -2,7 +2,7 @@
 // entry's button; the filter chips; then the list they filter. Add apps (bots) and Add an MCP server
 // (Settings) both draw it.
 import React, { useDeferredValue } from 'react'
-import { Search, X } from 'lucide-react'
+import { MagnifyingGlass as Search, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'

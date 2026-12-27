@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Layers } from 'lucide-react'
+import { Stack as Layers } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import type { ProjectGroup } from '../../../../../../shared/project/groups/project-group-types'

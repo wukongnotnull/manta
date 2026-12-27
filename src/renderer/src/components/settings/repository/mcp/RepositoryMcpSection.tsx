@@ -1,7 +1,7 @@
 // Repository settings' MCP block: the host's MCP servers for this repo where the repo's host serves
 // them (`mcp-servers.v1`), else the read-only MCP configs it shows today.
 import React from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { Spinner as Loader2, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { ipcOrRuntimeTargetForHostId } from '@/runtime/rpc/targets/runtime-client-target'

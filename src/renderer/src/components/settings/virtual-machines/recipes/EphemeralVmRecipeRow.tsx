@@ -1,4 +1,4 @@
-import { KeyRound, Play } from 'lucide-react'
+import { Key as KeyRound, Play } from '@phosphor-icons/react'
 import type React from 'react'
 import type { OrcaHooks } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
 import { isRecipeEnvNamePassed } from '../../../../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-env'

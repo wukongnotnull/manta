@@ -1,7 +1,7 @@
 import { CheckboxIndicator } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
 import React from 'react'
-import { ChevronDown, LoaderCircle, Pencil } from 'lucide-react'
+import { CaretDown as ChevronDown, SpinnerGap as LoaderCircle, Pencil } from '@phosphor-icons/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
 import { GitHubLabelsSettingsLink } from './github-labels-settings-link'

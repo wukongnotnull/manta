@@ -1,15 +1,15 @@
 // The pieces a connector row's header is made of, shared by the row in a list and its own page.
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import {
-  CircleStop,
-  Ellipsis,
-  ExternalLink,
-  LoaderCircle,
+  StopCircle as CircleStop,
+  DotsThree as Ellipsis,
+  ArrowSquareOut as ExternalLink,
+  SpinnerGap as LoaderCircle,
   Plus,
-  RefreshCw,
-  Unplug,
-  UserRoundCheck
-} from 'lucide-react'
+  ArrowClockwise as RefreshCw,
+  Plug as Unplug,
+  UserCheck as UserRoundCheck
+} from '@phosphor-icons/react'
 import type { IntegrationCardStatusTone } from '@/components/integrations/presentation/integration-card-shell'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor } from '@/components/ui/popover'

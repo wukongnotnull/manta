@@ -1,5 +1,5 @@
 import { useTranslate } from '@/i18n/use-translate'
-import { Brain } from 'lucide-react'
+import { Brain } from '@phosphor-icons/react'
 import { openBotSettings } from '@/components/bots/bot-settings-open'
 import {
   BOT_MEMORY_UPDATED_COPY as COPY,

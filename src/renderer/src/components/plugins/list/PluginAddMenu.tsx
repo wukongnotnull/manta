@@ -1,4 +1,4 @@
-import { ChevronDown, Folder, GitBranch, Plus } from 'lucide-react'
+import { CaretDown as ChevronDown, Folder, GitBranch, Plus } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import { RAIL_PAGE_HIDE_NARROW } from '@/components/rail-page/RailPageHeader'

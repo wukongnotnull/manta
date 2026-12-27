@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { Unlink } from 'lucide-react'
+import { LinkBreak as Unlink } from '@phosphor-icons/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

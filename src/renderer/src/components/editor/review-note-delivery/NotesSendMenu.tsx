@@ -5,7 +5,7 @@ import {
   type DiffCommentOwner
 } from '@/store/slices/diff-comments/diff-comment-owner'
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
-import { Send } from 'lucide-react'
+import { PaperPlaneTilt as Send } from '@phosphor-icons/react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import type { AgentSendPopoverTargetMode } from '@/store/slices/ui/ui-slice-contract-core'

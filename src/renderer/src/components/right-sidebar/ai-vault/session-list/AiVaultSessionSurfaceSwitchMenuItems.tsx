@@ -1,4 +1,4 @@
-import { MessagesSquare, SquareTerminal } from 'lucide-react'
+import { Chats as MessagesSquare, Terminal as SquareTerminal } from '@phosphor-icons/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { ContextMenuItem } from '@/components/ui/context-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

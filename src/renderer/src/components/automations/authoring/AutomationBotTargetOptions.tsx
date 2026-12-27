@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { BotAvatar } from '@/components/bots/BotAvatar'
 import { BotMentionHostBadge } from '@/components/bots/BotMentionHostBadge'
 import { useBotHostLabels } from '@/components/bots/use-bot-host-label'

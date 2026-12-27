@@ -1,5 +1,12 @@
 import { useState } from 'react'
-import { ChevronRight, Clipboard, Link2Off, Loader2, MoreHorizontal, Trash2 } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  Clipboard,
+  LinkBreak as Link2Off,
+  Spinner as Loader2,
+  DotsThree as MoreHorizontal,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'

@@ -1,6 +1,6 @@
 import { textGenerationErrorText } from '@/lib/text-generation/text-generation-error-copy'
 import React, { useMemo } from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { Warning as TriangleAlert } from '@phosphor-icons/react'
 import {
   Dialog,
   DialogContent,

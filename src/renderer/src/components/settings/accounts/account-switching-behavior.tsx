@@ -3,7 +3,7 @@ import { useSettingsTargetReveal } from '../section-layout/settings-target-highl
 import { getCodexAccountDisplayDetail } from '../../../../../shared/agent-accounts/codex-account-display-label'
 import { getClaudeAccountOrganizationLabel } from '@/lib/provider-accounts/claude-account-label'
 import { joinAccountDetails } from './scope/accounts-pane-runtime'
-import { SlidersHorizontal } from 'lucide-react'
+import { SlidersHorizontal } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { getProviderAccountRuntime } from '../../provider-accounts/provider-account-visibility'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'

@@ -1,12 +1,12 @@
 import {
-  Bot,
-  ExternalLink,
-  FileWarning,
+  Robot as Bot,
+  ArrowSquareOut as ExternalLink,
+  File as FileWarning,
   GitBranch,
   GitPullRequest,
   Terminal,
-  Trash2
-} from 'lucide-react'
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import type { WorkspaceSpaceWorktree } from '../../../../../../shared/workspace-disk-space/workspace-space-types'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../../ui/button'

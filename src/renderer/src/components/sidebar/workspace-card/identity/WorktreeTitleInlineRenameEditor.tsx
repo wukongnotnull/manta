@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
 import { WorkspaceEmojiSuggestionPopover } from '@/components/workspace-emoji/WorkspaceEmojiSuggestionPopover'

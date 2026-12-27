@@ -1,4 +1,4 @@
-import { ChevronDown, SlidersHorizontal } from 'lucide-react'
+import { CaretDown as ChevronDown, SlidersHorizontal } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { PopoverTrigger } from '@/components/ui/popover'
 import { DropdownMenuTrigger } from '@/components/ui/dropdown-menu'

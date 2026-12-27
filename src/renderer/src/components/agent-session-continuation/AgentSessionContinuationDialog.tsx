@@ -2,7 +2,7 @@ import { useAgentPickerDraftScope } from '../agent/AgentLaunchSetupButton'
 import { agentsOfferedForLaunch } from '@/lib/agent-session/launch/inventory/host-chat-program'
 import { worktreeLaunchWorkspace } from '@/lib/agent-session/launch/routing/agent-launch-route-input'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
 import {
   agentPickerFreshLaunchInputs,

@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ChevronRight, ChevronsUpDown, LoaderCircle, Plus } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  CaretUpDown as ChevronsUpDown,
+  SpinnerGap as LoaderCircle,
+  Plus
+} from '@phosphor-icons/react'
 import { FolderIcon } from '@/components/icons/FileTypeIcon'
 import { Button } from '@/components/ui/button'
 import {

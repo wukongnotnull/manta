@@ -1,4 +1,4 @@
-import { Check, ChevronDown } from 'lucide-react'
+import { Check, CaretDown as ChevronDown } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuTrigger,

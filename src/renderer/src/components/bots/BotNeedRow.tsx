@@ -2,7 +2,12 @@
 // title on one line; what it asks in the hover card. The row body opens where it was asked; hover or focus shows the same action
 // named. Asks have no checkbox, age or status menu: answering happens where they were asked.
 import { createContext, memo, useContext, useId } from 'react'
-import { CircleAlert, CircleHelp, Shield, UserPlus } from 'lucide-react'
+import {
+  WarningCircle as CircleAlert,
+  Question as CircleHelp,
+  Shield,
+  UserPlus
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

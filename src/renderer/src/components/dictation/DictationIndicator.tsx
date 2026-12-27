@@ -7,7 +7,12 @@ import { useTranslate } from '@/i18n/use-translate'
 import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { cn } from '@/lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { ArrowUp, Check, CornerDownLeft, Loader2 } from 'lucide-react'
+import {
+  ArrowUp,
+  Check,
+  ArrowBendDownLeft as CornerDownLeft,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import { isDictationPillShown } from './dictation-session-machine'
 import { dictationSeparators } from '../../../../shared/speech/dictation/dictation-transcript-spacing'
 import { CLOUD_DICTATION_MAX_SECONDS } from '../../../../shared/rpc-contract/speech/speech-params'
@@ -231,7 +236,7 @@ export function DictationPillFinishButton({
           aria-label={label}
           onClick={() => dispatchDictationControl('stop')}
         >
-          <Check className="size-3.5" strokeWidth={2.5} />
+          <Check className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>
@@ -335,7 +340,7 @@ function DictationPill({ captureLive, anchor, failure, queued, cleanup }: Dictat
               {showSpinner ? (
                 <Loader2 className="size-3.5 animate-spin" />
               ) : (
-                <Check className="size-3.5" strokeWidth={2.5} />
+                <Check className="size-3.5" />
               )}
             </span>
           ) : (

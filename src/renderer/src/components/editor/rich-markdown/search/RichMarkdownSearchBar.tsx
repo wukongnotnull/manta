@@ -1,14 +1,14 @@
 import React from 'react'
 import {
-  CaseSensitive,
-  ChevronDown,
-  ChevronRight,
-  ChevronUp,
-  Replace,
-  ReplaceAll,
-  WholeWord,
+  TextAa as CaseSensitive,
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  CaretUp as ChevronUp,
+  Swap as Replace,
+  Swap as ReplaceAll,
+  TextAa as WholeWord,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'

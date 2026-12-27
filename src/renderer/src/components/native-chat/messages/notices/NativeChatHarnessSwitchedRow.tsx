@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight } from '@phosphor-icons/react'
 import { BotChatSwitchScopeContext } from '@/components/bots/bot-chat-switch'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'

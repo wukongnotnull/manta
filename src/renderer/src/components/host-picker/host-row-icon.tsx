@@ -1,5 +1,5 @@
 import React from 'react'
-import { Monitor, Server } from 'lucide-react'
+import { Monitor, HardDrives as Server } from '@phosphor-icons/react'
 
 import {
   LOCAL_EXECUTION_HOST_ID,

@@ -1,6 +1,6 @@
 import { useFieldError, useSubmitAttempt } from '@/components/ui/field-error'
 import { useId } from 'react'
-import { Check, LoaderCircle, Pencil, X } from 'lucide-react'
+import { Check, SpinnerGap as LoaderCircle, Pencil, X } from '@phosphor-icons/react'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'
 import { Button } from '@/components/ui/button'
 import { ChoiceSelect } from '@/components/ui/choice-select'

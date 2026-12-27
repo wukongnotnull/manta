@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react'
-import { Clipboard, ExternalLink, GitBranch } from 'lucide-react'
+import { Clipboard, ArrowSquareOut as ExternalLink, GitBranch } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'

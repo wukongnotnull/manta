@@ -1,15 +1,14 @@
 import React from 'react'
 import {
-  CircleX,
-  EyeOff,
-  FolderInput,
-  FolderTree,
-  // `Shapes` is lucide-react's own export name; exempted in config/oxlint-anti-slop.json.
+  XCircle as CircleX,
+  EyeSlash as EyeOff,
+  Folder as FolderInput,
+  FolderSimple as FolderTree,
   Shapes,
   SlidersHorizontal,
-  SquareTerminal,
-  Trash2
-} from 'lucide-react'
+  Terminal as SquareTerminal,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import {
   DropdownMenuContent,
   DropdownMenuItem,

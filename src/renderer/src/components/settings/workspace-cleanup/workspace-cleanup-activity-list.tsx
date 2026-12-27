@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react'
-import { ChevronRight, TriangleAlert } from 'lucide-react'
+import { CaretRight as ChevronRight, Warning as TriangleAlert } from '@phosphor-icons/react'
 import { Collapse } from '@/components/ui/collapse'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

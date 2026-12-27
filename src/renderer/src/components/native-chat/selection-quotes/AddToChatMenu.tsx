@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { EyeOff, Quote } from 'lucide-react'
+import { EyeSlash as EyeOff, Quotes as Quote } from '@phosphor-icons/react'
 import {
   hiddenCharacterRemovalNotice,
   stripHiddenPromptCharacters

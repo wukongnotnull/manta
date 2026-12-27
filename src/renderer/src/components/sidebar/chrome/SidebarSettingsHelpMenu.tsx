@@ -1,5 +1,5 @@
 import React from 'react'
-import { CircleHelp, Settings } from 'lucide-react'
+import { Question as CircleHelp, Gear as Settings } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useShortcutKeyDetails } from '@/lib/keyboard/useShortcutLabel'

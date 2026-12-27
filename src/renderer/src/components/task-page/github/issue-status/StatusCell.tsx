@@ -28,7 +28,14 @@ import { githubProjectHost } from '../../../../../../shared/github/projects/proj
 import { TaskPageGitHubWorkItemStateBadge } from '@/components/task-page/github/listing/task-page-github-work-item-status-badge'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
-import { CircleDot, ChevronDown, Copy, CheckCircle2, Ban, ChevronRight } from 'lucide-react'
+import {
+  Circle as CircleDot,
+  CaretDown as ChevronDown,
+  Copy,
+  CheckCircle as CheckCircle2,
+  Prohibit as Ban,
+  CaretRight as ChevronRight
+} from '@phosphor-icons/react'
 import type { TaskPageGitHubWorkItemMutationRunner } from '../mutations/task-page-github-work-item-mutation-types'
 import { TaskPageGitHubDuplicatePicker } from './DuplicatePicker'
 import { useGitHubDuplicateIssueCandidates } from '@/components/github/github-duplicate-issue-candidates'

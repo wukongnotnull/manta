@@ -1,6 +1,6 @@
 import { revealInstalledAgentChoice } from './installed-agent-choice-reveal'
 import { useEffect, useId, type JSX, type ReactNode } from 'react'
-import { Check, ChevronRight } from 'lucide-react'
+import { Check, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { AgentDefaultSurface } from '../../../../../../shared/native-chat/settings/native-chat-appearance-settings'
@@ -108,7 +108,7 @@ function SurfaceTile({
           {pending ? (
             <LoadingSpinner className="size-3" />
           ) : checked ? (
-            <Check className="size-3" strokeWidth={3} />
+            <Check className="size-3" />
           ) : null}
         </span>
         <span className="text-[15px] font-semibold">{title}</span>

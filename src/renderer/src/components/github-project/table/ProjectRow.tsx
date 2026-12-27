@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React from 'react'
-import { ExternalLink, Play } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, Play } from '@phosphor-icons/react'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'

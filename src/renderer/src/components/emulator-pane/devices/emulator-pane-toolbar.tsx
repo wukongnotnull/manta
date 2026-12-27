@@ -1,5 +1,10 @@
 import { STRIP_TINTED_TOOLBAR_CLASS } from '@/components/tab-group/panel/tab-group-frame'
-import { Home, Power, RotateCw, Smartphone } from 'lucide-react'
+import {
+  House as Home,
+  Power,
+  ArrowClockwise as RotateCw,
+  DeviceMobile as Smartphone
+} from '@phosphor-icons/react'
 import { EmulatorDevicePicker } from './emulator-device-picker'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

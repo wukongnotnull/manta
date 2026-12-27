@@ -1,6 +1,6 @@
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import React, { useCallback, useMemo, useRef, useState } from 'react'
-import { Server } from 'lucide-react'
+import { HardDrives as Server } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   DropdownMenu,

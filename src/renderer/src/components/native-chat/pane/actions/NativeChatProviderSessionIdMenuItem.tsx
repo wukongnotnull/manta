@@ -1,4 +1,4 @@
-import { Copy } from 'lucide-react'
+import { Copy } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'

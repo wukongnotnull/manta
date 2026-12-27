@@ -5,13 +5,13 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
-  Columns3,
-  GripHorizontal,
-  GripVertical,
+  Columns as Columns3,
+  DotsSix as GripHorizontal,
+  DotsSixVertical as GripVertical,
   Plus,
-  Rows3,
-  Trash2
-} from 'lucide-react'
+  Rows as Rows3,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { Check, CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { Progress } from '@/components/ui/progress'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'

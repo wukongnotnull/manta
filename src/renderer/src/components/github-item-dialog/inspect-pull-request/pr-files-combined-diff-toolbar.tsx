@@ -1,5 +1,5 @@
 import React from 'react'
-import { PanelLeftOpen } from 'lucide-react'
+import { SidebarSimple as PanelLeftOpen } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

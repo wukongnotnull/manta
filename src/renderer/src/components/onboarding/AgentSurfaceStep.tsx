@@ -1,12 +1,12 @@
 import {
-  ArrowLeftRight,
+  ArrowsLeftRight as ArrowLeftRight,
   ArrowUp,
   Check,
-  FilePen,
-  MessagesSquare,
-  SquareTerminal,
-  type LucideIcon
-} from 'lucide-react'
+  NotePencil as FilePen,
+  Chats as MessagesSquare,
+  Terminal as SquareTerminal,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import { cn } from '@/lib/class-names'
 import { Badge } from '@/components/ui/badge'
@@ -138,7 +138,7 @@ function SurfaceOption({
               selected ? 'border-foreground bg-foreground text-background' : 'border-input'
             )}
           >
-            {selected ? <Check className="size-2.5" strokeWidth={3.5} /> : null}
+            {selected ? <Check className="size-2.5" /> : null}
           </span>
         </div>
         <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
@@ -230,7 +230,7 @@ function ChatPreview() {
             )}
           </span>
           <span className="ml-auto grid size-[18px] shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
-            <ArrowUp className="size-2.5" strokeWidth={2.5} />
+            <ArrowUp className="size-2.5" />
           </span>
         </div>
       </div>

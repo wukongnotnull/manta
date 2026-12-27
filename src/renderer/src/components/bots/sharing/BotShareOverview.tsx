@@ -5,13 +5,13 @@ import {
   Check,
   Clock,
   Minus,
-  NotebookPen,
+  Notebook as NotebookPen,
   Shield,
-  Smile,
-  ChevronRight,
-  TriangleAlert,
+  Smiley as Smile,
+  CaretRight as ChevronRight,
+  Warning as TriangleAlert,
   Wrench
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { Switch } from '@/components/ui/switch'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

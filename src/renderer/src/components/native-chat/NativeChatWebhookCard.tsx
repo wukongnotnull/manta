@@ -1,6 +1,6 @@
 // The ::orca-webhook{hook="…"} card: a hook's URL and key controls, read from the bot's execution host.
 import React, { useState } from 'react'
-import { Webhook } from 'lucide-react'
+import { WebhooksLogo as Webhook } from '@phosphor-icons/react'
 import { ConnectorStatus } from '@/components/bots/BotConnectorRow'
 import { useBotForChat } from '@/components/bots/bot-workspace'
 import { useWebhookActions } from '@/components/bots/webhooks/use-webhook-actions'

@@ -1,12 +1,12 @@
 import React from 'react'
 import {
-  CircleCheck,
-  CircleDot,
-  CircleSlash,
+  CheckCircle as CircleCheck,
+  Circle as CircleDot,
+  Prohibit as CircleSlash,
   Copy,
   GitPullRequest,
-  type LucideIcon
-} from 'lucide-react'
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { getStateLabel } from '@/components/github/work-item-state-presentation'
 import {

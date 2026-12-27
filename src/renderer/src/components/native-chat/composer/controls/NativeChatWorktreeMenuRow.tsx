@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState } from 'react'
-import { Check, Copy, GitBranch, Pencil, Trash2 } from 'lucide-react'
+import { Check, Copy, GitBranch, Pencil, Trash as Trash2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'

@@ -1,6 +1,12 @@
 import React from 'react'
 import { ChecksPanelLoadingAnnouncement } from '@/components/right-sidebar/checks-panel/presentation/checks-panel-loading-announcement'
-import { FileText, ListChecks, LoaderCircle, MessageSquare, RefreshCw } from 'lucide-react'
+import {
+  FileText,
+  ListChecks,
+  SpinnerGap as LoaderCircle,
+  Chat as MessageSquare,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {

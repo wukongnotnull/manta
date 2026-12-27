@@ -2,7 +2,11 @@ import React from 'react'
 import { getPageNumbers } from '@/components/task-page/task-page-pagination-page-numbers'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
-import { ChevronLeft, LoaderCircle, ChevronRight } from 'lucide-react'
+import {
+  CaretLeft as ChevronLeft,
+  SpinnerGap as LoaderCircle,
+  CaretRight as ChevronRight
+} from '@phosphor-icons/react'
 export function PaginationBar({
   currentPage,
   totalPages,

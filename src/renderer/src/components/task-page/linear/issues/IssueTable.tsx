@@ -1,6 +1,11 @@
 import { useState } from 'react'
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
-import { ChevronDown, FolderOpen, ArrowRight, ExternalLink } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  FolderOpen,
+  ArrowRight,
+  ArrowSquareOut as ExternalLink
+} from '@phosphor-icons/react'
 import { findLinearIssueWorkspaceAttachmentInIndex } from '@/lib/work-items/linear/linear-issue-workspace-attachment'
 import { getWorktreeAttachmentLabel } from '@/lib/workspace/display/worktree-attachment-label'
 import { cn } from '@/lib/class-names'

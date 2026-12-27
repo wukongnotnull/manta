@@ -6,7 +6,7 @@ import {
 import { nativeChatReplyQuoteOf } from '../composer/reply/native-chat-reply-quote'
 import type { QueuedMessageDragPresentation } from '@/components/native-chat/queue/NativeChatQueuedMessageRows'
 import { useId, useState } from 'react'
-import { AlertCircle, ListEnd, Pencil, Trash2 } from 'lucide-react'
+import { WarningCircle, ListBullets, Pencil, Trash } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
@@ -262,9 +262,9 @@ export function NativeChatQueuedMessageCard({
       <div className={cn('flex gap-1', expanded ? 'items-start' : 'items-center')}>
         <span className="relative flex size-3.5 shrink-0 items-center justify-center">
           {attention && !drag?.grip ? (
-            <AlertCircle className="size-3.5 text-destructive" aria-hidden />
+            <WarningCircle className="size-3.5 text-destructive" aria-hidden />
           ) : (
-            <ListEnd
+            <ListBullets
               className={cn(
                 'size-3.5 text-muted-foreground',
                 drag?.grip &&
@@ -318,7 +318,7 @@ export function NativeChatQueuedMessageCard({
               )}
             >
               {attention && drag?.grip ? (
-                <AlertCircle
+                <WarningCircle
                   className="mr-1 inline size-3.5 align-text-bottom text-destructive"
                   aria-hidden
                 />
@@ -355,7 +355,7 @@ export function NativeChatQueuedMessageCard({
                 onClick={onDelete}
               >
                 <NativeChatPendingIcon pending={pending === 'delete'} className="size-3.5">
-                  <Trash2 className="size-3.5" />
+                  <Trash className="size-3.5" />
                 </NativeChatPendingIcon>
               </QueuedMessageRowTool>
             </div>
@@ -395,7 +395,7 @@ export function NativeChatQueuedMessageCard({
                 >
                   <NativeChatPendingIcon pending={pending === 'send'} className={STEER_GLYPH}>
                     {retries && drag?.grip ? (
-                      <AlertCircle className={cn(STEER_GLYPH, 'text-destructive')} />
+                      <WarningCircle className={cn(STEER_GLYPH, 'text-destructive')} />
                     ) : (
                       <QueuedMessageSendNowIcon action={sendNow.action} className={STEER_GLYPH} />
                     )}

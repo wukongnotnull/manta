@@ -1,7 +1,7 @@
 // A received link's review: who shared it, the safety check, and one line per part, every line
 // drilling in to the exact text Create writes. Nothing is created until Create bot….
 import { useMemo, useState } from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { Warning as TriangleAlert } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,

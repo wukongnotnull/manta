@@ -1,5 +1,10 @@
 import { useState, type ReactNode } from 'react'
-import { ChevronDown, Loader2, QrCode, RefreshCw } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Spinner as Loader2,
+  QrCode,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../../ui/collapsible'
 import { useSettingsTargetReveal } from '../../section-layout/settings-target-highlight'

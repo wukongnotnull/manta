@@ -1,6 +1,6 @@
 import type { AutomationPageBack } from '../AutomationsPageFrame'
 import React, { useEffect, useMemo, useRef, type CSSProperties } from 'react'
-import { ArrowUpRight, ChevronLeft, ChevronRight, KeyRound, Monitor } from 'lucide-react'
+import { ArrowUpRight, CaretLeft, CaretRight, Key, Monitor } from '@phosphor-icons/react'
 import { useShallow } from '@/store/shallow'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { resolveNativeChatFontSizes } from '../../../../../shared/native-chat/settings/native-chat-appearance-settings'
@@ -194,7 +194,7 @@ export function AutomationRunDetailsPage({
             {/* Why: left reads as back in time, so Older sits left and Newer right. */}
             {(['older', 'newer'] as const).map((step) => {
               const target = step === 'newer' ? newer : older
-              const Icon = step === 'newer' ? ChevronRight : ChevronLeft
+              const Icon = step === 'newer' ? CaretRight : CaretLeft
               return (
                 <Tooltip key={step}>
                   <TooltipTrigger asChild>
@@ -352,7 +352,7 @@ export function AutomationRunDetailsPage({
             </span>
             {onSignIn ? (
               <Button type="button" variant="outline" size="xs" onClick={onSignIn}>
-                <KeyRound className="size-3.5" />
+                <Key className="size-3.5" />
                 {t('auto.components.automations.runIdentity.signIn', 'Sign in to {{host}}', {
                   host: hostLabel
                 })}

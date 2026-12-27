@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react'
-import { RefreshCw, Server } from 'lucide-react'
+import { ArrowClockwise as RefreshCw, HardDrives as Server } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'

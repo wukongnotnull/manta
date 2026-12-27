@@ -1,5 +1,5 @@
 import React from 'react'
-import { Search, X } from 'lucide-react'
+import { MagnifyingGlass as Search, X } from '@phosphor-icons/react'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'
 import { useShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'

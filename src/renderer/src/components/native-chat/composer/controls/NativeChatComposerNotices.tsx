@@ -1,4 +1,11 @@
-import { AlertCircle, EyeOff, Paperclip, ServerOff, Smartphone, X } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  EyeSlash as EyeOff,
+  Paperclip,
+  HardDrives as ServerOff,
+  DeviceMobile as Smartphone,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

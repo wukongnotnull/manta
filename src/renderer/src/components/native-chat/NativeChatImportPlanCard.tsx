@@ -1,7 +1,7 @@
 // The plan a bot shows with `orca bot import plan`: what comes over from the old bot, what changes, and what
 // stays behind, one checkbox per item that comes. The owner's answer goes back as an ordinary message.
 import { useNativeChatViewState } from './pane/ownership/native-chat-view-memory'
-import { Check, Download } from 'lucide-react'
+import { Check, Download } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { translate } from '@/i18n/i18n'

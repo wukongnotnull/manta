@@ -1,5 +1,10 @@
 import { useCallback, useRef } from 'react'
-import { ArrowLeft, ArrowRight, LogIn, MoreHorizontal } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  SignIn as LogIn,
+  DotsThree as MoreHorizontal
+} from '@phosphor-icons/react'
 import { SidebarToggleIcon } from '@/components/icons/SidebarToggleIcon'
 import logo from '../../../../../resources/logo.svg'
 import { useTranslate } from '@/i18n/use-translate'

@@ -2,12 +2,12 @@ import { useMemo } from 'react'
 import {
   Folder,
   GitBranch,
-  GitCommitHorizontal,
+  GitCommit as GitCommitHorizontal,
   GitFork,
   Laptop,
   Monitor,
-  Server
-} from 'lucide-react'
+  HardDrives as Server
+} from '@phosphor-icons/react'
 import { useShallow } from '@/store/shallow'
 import { toast } from 'sonner'
 import { useAppStoreEntry, useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'

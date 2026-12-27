@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { RefreshCw, SlidersHorizontal } from 'lucide-react'
+import { ArrowClockwise as RefreshCw, SlidersHorizontal } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

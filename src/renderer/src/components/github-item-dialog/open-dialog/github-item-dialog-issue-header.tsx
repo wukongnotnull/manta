@@ -2,16 +2,16 @@ import React from 'react'
 import {
   ArrowRight,
   Check,
-  ChevronDown,
-  ChevronLeft,
+  CaretDown as ChevronDown,
+  CaretLeft as ChevronLeft,
   CircleDashed,
-  CircleDot,
+  Circle as CircleDot,
   Copy,
-  ExternalLink,
-  FolderKanban,
+  ArrowSquareOut as ExternalLink,
+  Kanban as FolderKanban,
   Plus,
-  RefreshCw
-} from 'lucide-react'
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import {

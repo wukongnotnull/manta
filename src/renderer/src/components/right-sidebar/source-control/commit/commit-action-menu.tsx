@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, Loader2 } from 'lucide-react'
+import { CaretDown as ChevronDown, Spinner as Loader2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

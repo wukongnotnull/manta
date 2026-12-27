@@ -8,7 +8,7 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { IntegrationStatusPill } from '@/components/integrations/presentation/integration-status-pill'
 import { cn } from '@/lib/class-names'
-import { AlertTriangle, ChevronRight } from 'lucide-react'
+import { Warning as AlertTriangle, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import {
   getSkillFreshnessDisplayStatus,
   hasSkillCopyNeedingAttention,

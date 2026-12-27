@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import React, { useId } from 'react'
-import { LoaderCircle, Pencil } from 'lucide-react'
+import { SpinnerGap as LoaderCircle, Pencil } from '@phosphor-icons/react'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'

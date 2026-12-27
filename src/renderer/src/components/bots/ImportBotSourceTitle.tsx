@@ -1,6 +1,6 @@
 // Import's title names where the bot comes from; with several bots found, it is the switcher between them.
 import React from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuContent,

@@ -1,5 +1,9 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronRight, GitPullRequest } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  GitPullRequest
+} from '@phosphor-icons/react'
 import type { MultiRepoRepositoryStatus } from '../../../../../../shared/project/source-control/multi-repo-source-control-types'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { useTranslate } from '@/i18n/use-translate'

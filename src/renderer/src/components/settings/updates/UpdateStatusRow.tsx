@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useState } from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { Spinner as Loader2, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 import { uiNumberFormat } from '@/i18n/ui-intl-formatters'

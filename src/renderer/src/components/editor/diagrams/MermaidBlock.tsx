@@ -7,7 +7,7 @@ import React, {
   useRef,
   useState
 } from 'react'
-import { Maximize2 } from 'lucide-react'
+import { ArrowsOutSimple as Maximize2 } from '@phosphor-icons/react'
 import '@/assets/mermaid-diagrams.css'
 import {
   mermaidSvgHasAuthoredLabelColors,

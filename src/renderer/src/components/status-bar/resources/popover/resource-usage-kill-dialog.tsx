@@ -1,5 +1,5 @@
 import React, { type Dispatch, type SetStateAction } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Play } from 'lucide-react'
+import { Play } from '@phosphor-icons/react'
 import { ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu'
 
 export function MenuRunItem({

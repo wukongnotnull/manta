@@ -1,5 +1,5 @@
 import { useCallback, useId, useRef, useState } from 'react'
-import { BellRing, Upload } from 'lucide-react'
+import { BellRinging as BellRing, Upload } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { usesCustomNotificationSound } from '../../../../shared/notifications/notification-settings-types'

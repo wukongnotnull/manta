@@ -1,4 +1,10 @@
-import { AlertTriangle, HardDrive, Loader2, RefreshCw, X } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  HardDrive,
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '../../../ui/popover'
 import { getWorkspaceSpaceScanningFallbackLabel } from '../workspace-space-format'

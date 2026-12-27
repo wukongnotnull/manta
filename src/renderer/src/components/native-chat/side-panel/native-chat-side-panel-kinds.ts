@@ -1,13 +1,13 @@
 import {
-  Diff,
+  GitDiff as Diff,
   FileText,
   Folder,
   Globe,
   ListChecks,
-  MessageCircle,
-  Smartphone,
+  ChatCircle as MessageCircle,
+  DeviceMobile as Smartphone,
   Terminal
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import type { useTranslate } from '@/i18n/use-translate'
 import {
   NATIVE_CHAT_SIDE_PANEL_KINDS,

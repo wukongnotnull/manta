@@ -1,5 +1,5 @@
 import React from 'react'
-import { ListEnd, Trash2 } from 'lucide-react'
+import { ListBullets as ListEnd, Trash as Trash2 } from '@phosphor-icons/react'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'

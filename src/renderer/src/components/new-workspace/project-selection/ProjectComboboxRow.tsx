@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderOpen } from 'lucide-react'
+import { FolderOpen } from '@phosphor-icons/react'
 import { FilePathCursorTooltip } from '@/components/file-actions/file-path-cursor-tooltip'
 import { RepoBadgeMark } from '@/components/repo/RepoBadgeLabel'
 import { RepoMark } from '@/components/repo/RepoMark'

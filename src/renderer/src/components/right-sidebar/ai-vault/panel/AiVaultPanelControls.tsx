@@ -1,13 +1,13 @@
 import type React from 'react'
 import { refreshRuntimeEnvironmentCatalog } from '@/runtime/rpc/environment-revisions/runtime-environment-pairing-refresh'
 import {
-  ArchiveRestore,
-  ChevronRight,
+  Archive as ArchiveRestore,
+  CaretRight as ChevronRight,
   FolderOpen,
-  ListFilter,
-  PanelsTopLeft,
-  Server
-} from 'lucide-react'
+  FunnelSimple as ListFilter,
+  Layout as PanelsTopLeft,
+  HardDrives as Server
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

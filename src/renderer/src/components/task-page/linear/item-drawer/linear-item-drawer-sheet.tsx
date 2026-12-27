@@ -1,13 +1,13 @@
 import React from 'react'
 import {
   ArrowRight,
-  ChevronDown,
-  ExternalLink,
+  CaretDown as ChevronDown,
+  ArrowSquareOut as ExternalLink,
   FolderOpen,
-  LoaderCircle,
+  SpinnerGap as LoaderCircle,
   Plus,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import * as VisuallyHidden from 'radix-ui/visually-hidden'
 
 import { Button } from '@/components/ui/button'

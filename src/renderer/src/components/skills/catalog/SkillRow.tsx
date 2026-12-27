@@ -1,13 +1,13 @@
 import { useId, useRef } from 'react'
 import {
   BookOpen,
-  ClipboardCopy,
+  Clipboard as ClipboardCopy,
   FolderOpen,
   Info,
-  MoreHorizontal,
-  Share2,
-  Trash2
-} from 'lucide-react'
+  DotsThree as MoreHorizontal,
+  ShareNetwork as Share2,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'

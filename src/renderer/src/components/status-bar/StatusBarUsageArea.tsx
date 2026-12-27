@@ -1,6 +1,6 @@
 import React, { useId, useRef } from 'react'
 import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { Spinner as Loader2, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { RecoverableRenderErrorBoundary } from '@/components/error-boundaries/RecoverableRenderErrorBoundary'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'

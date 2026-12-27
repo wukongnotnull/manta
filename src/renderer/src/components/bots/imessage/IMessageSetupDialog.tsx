@@ -1,7 +1,7 @@
 // @protected-copy: Messages identity and owner pairing
 import './imessage-setup.css'
 import { useState } from 'react'
-import { MessageCircle } from 'lucide-react'
+import { ChatCircle as MessageCircle } from '@phosphor-icons/react'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'

@@ -1,4 +1,4 @@
-import { Copy } from 'lucide-react'
+import { Copy } from '@phosphor-icons/react'
 import type { BundledSkillRefusalNotice } from '../../../../../shared/skills/bundled/bundled-skill-backup-refusal'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'

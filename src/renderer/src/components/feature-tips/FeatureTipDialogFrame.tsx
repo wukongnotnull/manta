@@ -1,5 +1,5 @@
 import type { ComponentProps, JSX, ReactNode } from 'react'
-import { Lightbulb } from 'lucide-react'
+import { Lightbulb } from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'

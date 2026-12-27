@@ -1,5 +1,14 @@
 import { useRef, useState } from 'react'
-import { Link, LogIn, MoreHorizontal, RotateCw, Pause, Pencil, Play, Trash2 } from 'lucide-react'
+import {
+  Link,
+  SignIn as LogIn,
+  DotsThree as MoreHorizontal,
+  ArrowClockwise as RotateCw,
+  Pause,
+  Pencil,
+  Play,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'

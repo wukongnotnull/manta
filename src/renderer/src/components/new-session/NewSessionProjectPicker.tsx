@@ -1,5 +1,13 @@
 import { useMemo, useState } from 'react'
-import { Check, ChevronDown, Folder, FolderOpen, Globe, Plus, Search } from 'lucide-react'
+import {
+  Check,
+  CaretDown as ChevronDown,
+  Folder,
+  FolderOpen,
+  Globe,
+  Plus,
+  MagnifyingGlass as Search
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'

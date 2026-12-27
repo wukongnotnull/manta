@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { FolderOpen, Plus } from 'lucide-react'
+import { FolderOpen, Plus } from '@phosphor-icons/react'
 import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'

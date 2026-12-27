@@ -1,5 +1,5 @@
 import { useTranslate } from '@/i18n/use-translate'
-import { Info } from 'lucide-react'
+import { Info } from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 import { Label } from '../../../ui/label'
 import { Switch } from '../../../ui/switch'

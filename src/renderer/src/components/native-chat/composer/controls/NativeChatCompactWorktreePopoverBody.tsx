@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Check, Plus, Search, Sparkles } from 'lucide-react'
+import { Check, Plus, MagnifyingGlass as Search, Sparkle as Sparkles } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'

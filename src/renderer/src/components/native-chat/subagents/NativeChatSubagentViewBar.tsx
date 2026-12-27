@@ -1,5 +1,5 @@
 import { Fragment, useMemo } from 'react'
-import { ChevronDown, ChevronLeft } from 'lucide-react'
+import { CaretDown as ChevronDown, CaretLeft as ChevronLeft } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

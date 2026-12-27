@@ -1,5 +1,12 @@
 import React from 'react'
-import { Bell, BellOff, Copy, ExternalLink, PanelRight, X } from 'lucide-react'
+import {
+  Bell,
+  BellSlash as BellOff,
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  SidebarSimple as PanelRight,
+  X
+} from '@phosphor-icons/react'
 import {
   ContextMenu,
   ContextMenuContent,

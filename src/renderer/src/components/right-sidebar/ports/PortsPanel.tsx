@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { Server } from 'lucide-react'
+import { HardDrives as Server } from '@phosphor-icons/react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'

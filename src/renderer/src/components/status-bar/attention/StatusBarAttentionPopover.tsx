@@ -1,5 +1,10 @@
 import React, { useId } from 'react'
-import { AlertCircle, CheckCircle2, Loader2, RotateCcw } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  CheckCircle as CheckCircle2,
+  Spinner as Loader2,
+  ArrowCounterClockwise as RotateCcw
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { MiddleEllipsisLabel } from '../../new-workspace/run-target/MiddleEllipsisLabel'

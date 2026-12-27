@@ -1,5 +1,5 @@
 import React from 'react'
-import { SquareTerminal } from 'lucide-react'
+import { Terminal as SquareTerminal } from '@phosphor-icons/react'
 import type { CliWorkspaceProvenance } from '../../../../../../shared/worktree/types'
 import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
 import {

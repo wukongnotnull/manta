@@ -1,6 +1,6 @@
 import { useTranslate } from '../../../../i18n/use-translate'
 import type { AgentPermissionChoice } from '../../../../../../shared/agent-launch/permissions/tui-agent-permission-choice'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 import {
   DropdownMenu,

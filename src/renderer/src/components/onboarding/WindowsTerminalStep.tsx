@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import type { BuiltInWindowsTerminalShell } from '../../../../shared/shell/launch/windows-terminal-shell'
 import { WINDOWS_GIT_BASH_SHELL } from '../../../../shared/shell/launch/windows-terminal-shell'
@@ -339,7 +339,7 @@ function PreferenceCard({
     >
       {selected ? (
         <span className="absolute right-3 top-3 grid size-5 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm">
-          <Check className="size-3" strokeWidth={3} />
+          <Check className="size-3" />
         </span>
       ) : null}
       <span className="flex min-w-0 items-start gap-3 pr-7">

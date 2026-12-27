@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { Users } from 'lucide-react'
+import { Users } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useLatestHandler } from '@/lib/use-latest-handler'
 import { botRefKey, botTarget } from '@/lib/bot-hosts'

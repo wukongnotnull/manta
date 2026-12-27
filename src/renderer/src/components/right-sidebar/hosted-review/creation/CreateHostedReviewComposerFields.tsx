@@ -1,6 +1,9 @@
 import { GitHubImageTextarea } from '@/components/github/GitHubImageTextarea'
 import type { GitHubImageIntake } from '@/components/github/use-github-image-uploads'
-import { CornerDownRight, GitPullRequestArrow } from 'lucide-react'
+import {
+  ArrowBendDownRight as CornerDownRight,
+  GitPullRequest as GitPullRequestArrow
+} from '@phosphor-icons/react'
 import { useId, useState } from 'react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'

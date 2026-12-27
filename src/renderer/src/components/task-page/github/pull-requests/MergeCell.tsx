@@ -24,7 +24,12 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
-import { LoaderCircle, GitMerge, ChevronDown, ExternalLink } from 'lucide-react'
+import {
+  SpinnerGap as LoaderCircle,
+  GitMerge,
+  CaretDown as ChevronDown,
+  ArrowSquareOut as ExternalLink
+} from '@phosphor-icons/react'
 import type { TaskPageGitHubWorkItemMutationRunner } from '../mutations/task-page-github-work-item-mutation-types'
 import { resolveTaskPullRequestRepo } from './task-page-github-review-model'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'

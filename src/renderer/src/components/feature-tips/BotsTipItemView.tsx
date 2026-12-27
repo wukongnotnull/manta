@@ -1,5 +1,12 @@
 import type { JSX, RefObject } from 'react'
-import { ArrowUp, ChevronDown, ChevronLeft, CornerDownRight, Play, Plus } from 'lucide-react'
+import {
+  ArrowUp,
+  CaretDown as ChevronDown,
+  CaretLeft as ChevronLeft,
+  ArrowBendDownRight as CornerDownRight,
+  Play,
+  Plus
+} from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import { BotItemCommentCard } from '@/components/bots/items/BotItemCommentCard'
 import { BotItemStatusIcon } from '@/components/bots/items/BotItemStatusIcon'

@@ -1,6 +1,6 @@
 import { runWithFinally } from '@/lib/run-with-finally'
 import { useCallback, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { toastSshConnectFailure } from '@/ssh/ssh-connect-failure-toast'
 import { translate } from '@/i18n/i18n'

@@ -1,7 +1,7 @@
 // What accepting an agent shared with this account means, in plain lines, with Accept and Decline: the
 // only place a share is answered on this computer.
-import { Eye, Laptop, Moon, Users } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import { Eye, Laptop, Moon, Users } from '@phosphor-icons/react'
+import type { Icon as LucideIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,

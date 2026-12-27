@@ -1,7 +1,11 @@
 // @protected-copy scope=file
 // The pill names the policy the agent runs under: a language pack must not reword what it says.
 import { memo } from 'react'
-import { ChevronDown, PencilRuler, Settings2 } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  PencilRuler,
+  SlidersHorizontal as Settings2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -14,6 +18,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import {
+  AGENT_CHAT_PERMISSION_MODE_ICON_NAMES,
   AGENT_CHAT_PERMISSION_MODE_OPTION_ID,
   isAgentChatPermissionChoice,
   isAgentChatPermissionMode,
@@ -191,6 +196,11 @@ function NativeChatPermissionModePickerInner({
   const TriggerIcon = isAgentChatPermissionMode(shown)
     ? NATIVE_CHAT_PERMISSION_MODE_ICONS[shown]
     : Icon
+  const triggerGlyph = ownPlan
+    ? 'PencilRuler'
+    : isAgentChatPermissionMode(shown)
+      ? AGENT_CHAT_PERMISSION_MODE_ICON_NAMES[shown]
+      : 'Settings2'
   return (
     <DropdownMenu>
       <Tooltip>
@@ -222,7 +232,11 @@ function NativeChatPermissionModePickerInner({
               }
             >
               {iconOnly ? (
-                <TriggerIcon className="size-3.5 shrink-0" aria-hidden />
+                <TriggerIcon
+                  data-permission-glyph={triggerGlyph}
+                  className="size-3.5 shrink-0"
+                  aria-hidden
+                />
               ) : isAgentChatPermissionMode(shown) ? (
                 <NativeChatPermissionModeName mode={shown} label={label} truncate />
               ) : (

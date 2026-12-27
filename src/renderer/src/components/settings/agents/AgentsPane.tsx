@@ -1,6 +1,6 @@
 import { useConsentFleet } from './agent-cli-consent-fleet'
 import { BulkCliConsent } from './BulkCliConsent'
-import { CircleHelp, Info, Lock } from 'lucide-react'
+import { Question as CircleHelp, Info, Lock } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

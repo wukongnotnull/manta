@@ -1,4 +1,9 @@
-import { GitMerge, GitPullRequestClosed, GitPullRequestDraft, type LucideIcon } from 'lucide-react'
+import {
+  GitMerge,
+  GitPullRequest as GitPullRequestClosed,
+  GitPullRequest as GitPullRequestDraft,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import type {
   CheckStatus,
   ProviderCheckSummary

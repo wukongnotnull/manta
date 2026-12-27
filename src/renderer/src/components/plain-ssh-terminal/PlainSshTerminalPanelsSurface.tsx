@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Minus, SquareTerminal, X } from 'lucide-react'
+import { Minus, Terminal as SquareTerminal, X } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

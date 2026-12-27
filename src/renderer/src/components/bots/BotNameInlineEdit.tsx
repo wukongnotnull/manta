@@ -1,6 +1,6 @@
 // A bot's name, edited where it shows: a click turns it into a field in place; Enter or leaving saves, Escape cancels.
 import { useRef, useState } from 'react'
-import { Pencil } from 'lucide-react'
+import { Pencil } from '@phosphor-icons/react'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

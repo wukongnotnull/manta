@@ -1,5 +1,5 @@
 import { useContext, useLayoutEffect, useRef, type Ref } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { CaretDown as ChevronDown, CaretUp as ChevronUp } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'

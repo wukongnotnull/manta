@@ -1,4 +1,4 @@
-import { Check, Pencil, Plus } from 'lucide-react'
+import { Check, Pencil, Plus } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Command,

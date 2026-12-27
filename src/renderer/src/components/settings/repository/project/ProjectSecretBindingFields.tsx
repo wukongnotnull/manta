@@ -1,5 +1,5 @@
 import { useFieldError } from '@/components/ui/field-error'
-import { Eye, EyeOff } from 'lucide-react'
+import { Eye, EyeSlash as EyeOff } from '@phosphor-icons/react'
 import type { ProjectSecretConnectorsConfig } from '../../../../../../shared/project/project-types'
 import type { ProjectSecretProviderKind } from '../../../../../../shared/project/secrets/project-secret-types'
 import { useTranslate } from '@/i18n/use-translate'

@@ -4,19 +4,19 @@
 // before its Create.
 import { useEffect, useRef, useState } from 'react'
 import {
-  ChevronLeft,
-  CodeXml,
+  CaretLeft as ChevronLeft,
+  Code as CodeXml,
   FileText,
-  LayoutGrid,
-  Link2,
-  MessagesSquare,
+  SquaresFour as LayoutGrid,
+  Link as Link2,
+  Chats as MessagesSquare,
   Plus,
   Rocket,
-  Search,
-  UserRoundCheck,
+  MagnifyingGlass as Search,
+  UserCheck as UserRoundCheck,
   Wrench,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'

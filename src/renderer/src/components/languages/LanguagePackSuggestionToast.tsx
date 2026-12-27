@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { Trans } from 'react-i18next'
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'
 import { i18n } from '@/i18n/i18n'

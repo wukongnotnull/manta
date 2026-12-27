@@ -4,13 +4,13 @@ import {
   Code,
   Eye,
   FileText,
-  GitCompareArrows,
-  NotebookText,
+  GitDiff as GitCompareArrows,
+  Notebook as NotebookText,
   Pencil,
-  PenTool,
+  PenNib as PenTool,
   Table as TableIcon,
-  type LucideIcon
-} from 'lucide-react'
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import type { MarkdownViewMode } from '@/store/slices/editor/types/open-file'

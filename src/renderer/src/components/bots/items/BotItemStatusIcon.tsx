@@ -2,14 +2,14 @@
 // filled (still, so a list of open items does not spin; the worker chip keeps the spinner), Waiting a
 // grey ring with its lower half filled, Needs you an orange dot (grey once stale), Done a check,
 // Canceled a slashed circle.
-import { CircleCheck, CircleSlash } from 'lucide-react'
+import { CheckCircle as CircleCheck, Prohibit as CircleSlash } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import type { BotItemStatus } from '../../../../../shared/bots/bot-items'
 
 // Every glyph shares one 10 px box and 2 px stroke, so a group's rows read at one weight.
 const BOX = 'size-2.5 shrink-0'
 const RING = `${BOX} rounded-full border-2`
-const LUCIDE = { size: 10, strokeWidth: 2, absoluteStrokeWidth: true } as const
+const LUCIDE = { size: 10 } as const
 
 export function BotItemStatusIcon({
   status,

@@ -1,4 +1,4 @@
-import { File, X } from 'lucide-react'
+import { File, X } from '@phosphor-icons/react'
 import {
   ContextMenu,
   ContextMenuContent,

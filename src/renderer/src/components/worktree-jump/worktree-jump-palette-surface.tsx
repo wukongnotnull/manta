@@ -3,7 +3,7 @@ import { WorktreeJumpPaletteTaskSearchStatus } from './tasks/worktree-jump-palet
 import { useRef } from 'react'
 import { flushSync } from 'react-dom'
 import type React from 'react'
-import { X } from 'lucide-react'
+import { X } from '@phosphor-icons/react'
 import { CommandDialog, CommandEmpty, CommandInput } from '@/components/ui/command'
 import { Button } from '@/components/ui/button'
 import { TooltipProvider } from '@/components/ui/tooltip'

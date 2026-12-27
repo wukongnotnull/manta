@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Globe, X } from 'lucide-react'
+import { Globe, X } from '@phosphor-icons/react'
 import type { ArtifactListItem } from '../../../../shared/artifacts/artifacts'
 import { formatBytesOneDecimal } from '../../../../shared/text/format-bytes'
 import { Button } from '@/components/ui/button'

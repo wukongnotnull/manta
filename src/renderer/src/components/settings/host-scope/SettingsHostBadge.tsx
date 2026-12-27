@@ -1,4 +1,4 @@
-import { Server } from 'lucide-react'
+import { HardDrives as Server } from '@phosphor-icons/react'
 import type { Translate } from '@/i18n/use-translate'
 import { useTranslate } from '@/i18n/use-translate'
 import { Badge } from '../../ui/badge'

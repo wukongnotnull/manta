@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { FileUp, Loader2 } from 'lucide-react'
+import { FileArrowUp as FileUp, Spinner as Loader2 } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import {

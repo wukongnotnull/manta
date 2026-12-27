@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Plus, Search } from 'lucide-react'
+import { Plus, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'

@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Check, ChevronDown, KeyRound } from 'lucide-react'
+import { Check, CaretDown as ChevronDown, Key as KeyRound } from '@phosphor-icons/react'
 import type {
   LinearTeam,
   LinearWorkspace,

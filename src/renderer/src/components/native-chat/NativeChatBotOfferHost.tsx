@@ -1,4 +1,4 @@
-import { Server, ServerOff } from 'lucide-react'
+import { HardDrives as Server, HardDrives as ServerOff } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
 /** Where an offer's bot runs, as a bot's header says it; red and slashed, saying why, when it can't. */

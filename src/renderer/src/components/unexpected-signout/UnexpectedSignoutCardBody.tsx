@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { BookOpen, ChevronDown, CircleUserRound, Files, Smartphone } from 'lucide-react'
+import {
+  BookOpen,
+  CaretDown as ChevronDown,
+  UserCircle as CircleUserRound,
+  Files,
+  DeviceMobile as Smartphone
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '../ui/button'

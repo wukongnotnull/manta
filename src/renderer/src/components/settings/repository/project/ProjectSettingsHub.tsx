@@ -1,14 +1,14 @@
 import {
-  FolderGit2,
+  FolderSimple as FolderGit2,
   GitBranch,
   GitFork,
-  KeyRound,
+  Key as KeyRound,
   Laptop,
   Plug,
-  Settings2,
+  SlidersHorizontal as Settings2,
   ShieldCheck,
   Terminal
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import type { Project } from '../../../../../../shared/project/project-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { OrcaHooks } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'

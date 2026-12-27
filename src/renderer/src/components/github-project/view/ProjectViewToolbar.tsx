@@ -1,5 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ExternalLink, RefreshCw, Search, X } from 'lucide-react'
+import {
+  ArrowSquareOut as ExternalLink,
+  ArrowClockwise as RefreshCw,
+  MagnifyingGlass as Search,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/class-names'

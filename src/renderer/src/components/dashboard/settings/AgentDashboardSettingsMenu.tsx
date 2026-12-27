@@ -1,4 +1,4 @@
-import { Settings } from 'lucide-react'
+import { Gear as Settings } from '@phosphor-icons/react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'
 import {

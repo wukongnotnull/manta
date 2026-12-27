@@ -1,6 +1,10 @@
 /** Diagnose gh auth failures because environment tokens override keyring credentials and make auth refresh ineffective. */
 import { useEffect, useState } from 'react'
-import { Copy, ExternalLink, RotateCw } from 'lucide-react'
+import {
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  ArrowClockwise as RotateCw
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import type { GitHubProjectViewError } from '../../../../../shared/github/projects/project-result-types'

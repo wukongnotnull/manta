@@ -3,7 +3,7 @@
 import * as React from 'react'
 import type { VariantProps } from 'class-variance-authority'
 import { Command as CommandPrimitive } from 'cmdk'
-import { SearchIcon } from 'lucide-react'
+import { MagnifyingGlass as SearchIcon } from '@phosphor-icons/react'
 import * as DialogPrimitive from 'radix-ui/dialog'
 
 import { usePortalContainer } from './portal-container-context'

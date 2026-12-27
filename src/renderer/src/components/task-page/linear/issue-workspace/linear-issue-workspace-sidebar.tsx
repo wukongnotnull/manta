@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import React from 'react'
-import { ChevronDown, Clipboard, FolderOpen, GitBranch } from 'lucide-react'
+import { CaretDown as ChevronDown, Clipboard, FolderOpen, GitBranch } from '@phosphor-icons/react'
 
 import '@/components/task-page/linear/item-drawer/LinearItemDrawer'
 import { LinearIssueEditSection } from '@/components/task-page/linear/item-drawer/linear-item-drawer-edit-section'

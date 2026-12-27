@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AlertTriangle, ChevronRight, Plus } from 'lucide-react'
+import { Warning as AlertTriangle, CaretRight as ChevronRight, Plus } from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 import { Collapse } from '@/components/ui/collapse'
 import { translate } from '@/i18n/i18n'

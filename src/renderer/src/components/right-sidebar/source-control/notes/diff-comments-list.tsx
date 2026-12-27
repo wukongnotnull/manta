@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from 'react'
-import { Check, Copy, Trash, Trash2 } from 'lucide-react'
+import { Check, Copy, Trash, Trash as Trash2 } from '@phosphor-icons/react'
 import {
   getDiffCommentLineLabel,
   getDiffCommentSource

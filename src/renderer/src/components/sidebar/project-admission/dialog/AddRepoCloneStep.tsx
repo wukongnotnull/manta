@@ -1,6 +1,6 @@
 import { useSubmitAttempt, useFieldError } from '@/components/ui/field-error'
 import React, { useId, useState } from 'react'
-import { Folder } from 'lucide-react'
+import { Folder } from '@phosphor-icons/react'
 import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'

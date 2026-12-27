@@ -1,5 +1,9 @@
 import { useCallback, useId, type MouseEventHandler } from 'react'
-import { ChevronDown, ChevronRight, Workflow } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  FlowArrow as Workflow
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

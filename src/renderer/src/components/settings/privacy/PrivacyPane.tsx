@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { useEffect, useState } from 'react'
-import { ShieldCheck } from 'lucide-react'
+import { ShieldCheck } from '@phosphor-icons/react'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { TelemetryConsentState } from '../../../../../shared/telemetry/telemetry-consent-types'

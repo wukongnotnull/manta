@@ -1,13 +1,13 @@
 import type React from 'react'
 import {
-  CalendarClock,
+  CalendarBlank as CalendarClock,
   GitBranch,
-  GitCommitHorizontal,
-  MonitorSmartphone,
+  GitCommit as GitCommitHorizontal,
+  Devices as MonitorSmartphone,
   Moon,
-  SquareArrowOutUpRight,
-  SquareTerminal
-} from 'lucide-react'
+  ArrowSquareOut as SquareArrowOutUpRight,
+  Terminal as SquareTerminal
+} from '@phosphor-icons/react'
 import { canHidePoppedOut } from '@/lib/workspace/ownership/window-ownership-client'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'

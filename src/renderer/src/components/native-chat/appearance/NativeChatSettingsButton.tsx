@@ -1,4 +1,9 @@
-import { Ellipsis, Minus, Plus, RotateCcw } from 'lucide-react'
+import {
+  DotsThree as Ellipsis,
+  Minus,
+  Plus,
+  ArrowCounterClockwise as RotateCcw
+} from '@phosphor-icons/react'
 import { useShallow } from '@/store/shallow'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { formatPrimaryShortcutLabel } from '@/lib/keyboard/useShortcutLabel'

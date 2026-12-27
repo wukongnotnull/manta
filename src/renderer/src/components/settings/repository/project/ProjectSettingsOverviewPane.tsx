@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { SlidersHorizontal } from 'lucide-react'
+import { SlidersHorizontal } from '@phosphor-icons/react'
 import {
   getRepoExecutionHostId,
   LOCAL_EXECUTION_HOST_ID

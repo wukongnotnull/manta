@@ -2,7 +2,11 @@ import { useTranslate } from '../../../../i18n/use-translate'
 import type { TaskPageJiraLoadError } from './task-page-jira-load-state'
 import React from 'react'
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '../../../ui/collapsible'
-import { AlertCircle, ChevronDown, ChevronRight } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight
+} from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 
 export function TaskPageJiraErrorBanner({

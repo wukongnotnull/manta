@@ -1,6 +1,6 @@
 // A bot chat row's fold and paging controls, the same in the sidebar and the Activity panel.
 import { Fragment } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'

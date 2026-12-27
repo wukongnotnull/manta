@@ -1,7 +1,7 @@
 // Add an MCP server: the catalog bots use for apps, filtered by the same chips, then the step an Add
 // opens (a site to pick, Custom server). A server that needs a sign-in goes on to its browser sign-in.
 import React, { useRef, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'

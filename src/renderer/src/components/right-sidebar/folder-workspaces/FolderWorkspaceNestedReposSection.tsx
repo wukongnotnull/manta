@@ -1,6 +1,10 @@
 import { Button } from '@/components/ui/button'
 import { useEffect, useState } from 'react'
-import { ChevronDown, ChevronRight, GitBranch } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  GitBranch
+} from '@phosphor-icons/react'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import type { FolderWorkspace } from '../../../../../shared/folder-workspaces/folder-workspace-types'
 import type { MultiRepoWorkspaceStatusSnapshot } from '../../../../../shared/project/source-control/multi-repo-source-control-types'

@@ -1,7 +1,13 @@
 import { CheckboxIndicator } from '@/components/ui/checkbox'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useShallow } from '@/store/shallow'
-import { ArrowRight, ChevronDown, CircleDashed, CircleDot, LoaderCircle } from 'lucide-react'
+import {
+  ArrowRight,
+  CaretDown as ChevronDown,
+  CircleDashed,
+  Circle as CircleDot,
+  SpinnerGap as LoaderCircle
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'

@@ -12,7 +12,7 @@ import {
   subscribeLocalRuntimeCapabilityObservation
 } from '@/runtime/hosts/capabilities/local-runtime-capabilities'
 import { IMESSAGE_HOST_CAPABILITY } from '../../../../shared/connector-imessage-contract'
-import { MessageCircle, Webhook } from 'lucide-react'
+import { ChatCircle as MessageCircle, WebhooksLogo as Webhook } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import { useBotDiscord } from '@/lib/bot-discord-state'
 import { useBotGitHub } from '@/lib/bot-github-state'

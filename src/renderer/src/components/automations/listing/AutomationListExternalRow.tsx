@@ -1,5 +1,5 @@
 import React from 'react'
-import { MoreHorizontal, Pause, Play, Trash2 } from 'lucide-react'
+import { DotsThree as MoreHorizontal, Pause, Play, Trash as Trash2 } from '@phosphor-icons/react'
 import { ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu'
 import {
   DropdownMenu,

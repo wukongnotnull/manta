@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { JSX } from 'react'
-import { ChevronDown, Workflow } from 'lucide-react'
+import { CaretDown as ChevronDown, FlowArrow as Workflow } from '@phosphor-icons/react'
 import { ClaudeIcon, OpenAIIcon } from '../../status-bar/accounts/provider-icons'
 import {
   BUBBLE_FLIGHT_MS,

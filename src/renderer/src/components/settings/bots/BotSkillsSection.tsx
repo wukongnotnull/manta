@@ -1,6 +1,13 @@
 import React, { useMemo, useState } from 'react'
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
-import { Folder, Info, LoaderCircle, Plus, Server, Trash2 } from 'lucide-react'
+import {
+  Folder,
+  Info,
+  SpinnerGap as LoaderCircle,
+  Plus,
+  HardDrives as Server,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {

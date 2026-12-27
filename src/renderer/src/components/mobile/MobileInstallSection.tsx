@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Copy } from 'lucide-react'
+import { CaretDown as ChevronDown, Copy } from '@phosphor-icons/react'
 import { cn } from '../../lib/class-names'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible'
 import { AndroidLogo, IosBrandIcon } from './MobileBrandIcons'

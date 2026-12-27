@@ -1,5 +1,5 @@
 import React, { useCallback, useSyncExternalStore } from 'react'
-import { Loader2, Unplug } from 'lucide-react'
+import { Spinner as Loader2, Plug as Unplug } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   readBotHostListed,

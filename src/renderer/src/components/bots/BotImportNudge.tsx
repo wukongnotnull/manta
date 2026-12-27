@@ -1,6 +1,6 @@
 // New bot's line for a first bot when another app's bots are on this computer: "We found 2 bots in OpenClaw."
 import React, { useState } from 'react'
-import { X } from 'lucide-react'
+import { X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

@@ -1,5 +1,13 @@
 import { useContext, useState } from 'react'
-import { Brain, ChevronRight, FileText, Folder, GitBranch, Laptop, Shapes } from 'lucide-react'
+import {
+  Brain,
+  CaretRight as ChevronRight,
+  FileText,
+  Folder,
+  GitBranch,
+  Laptop,
+  Shapes
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Check, LoaderCircle, X } from 'lucide-react'
+import { Check, SpinnerGap as LoaderCircle, X } from '@phosphor-icons/react'
 import { botTarget, type BotOnHost } from '@/lib/bot-hosts'
 import { translate } from '@/i18n/i18n'
 import { cn } from '@/lib/class-names'

@@ -1,5 +1,11 @@
 import { Button } from '@/components/ui/button'
-import { Image as ImageIcon, Maximize2, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
+import {
+  Image as ImageIcon,
+  ArrowsOutSimple as Maximize2,
+  ArrowCounterClockwise as RotateCcw,
+  MagnifyingGlassPlus as ZoomIn,
+  MagnifyingGlassMinus as ZoomOut
+} from '@phosphor-icons/react'
 import { type JSX, Suspense, type SyntheticEvent, useMemo, useState } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { cn } from '@/lib/class-names'

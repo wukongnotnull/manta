@@ -1,13 +1,13 @@
 import {
   Copy,
-  FileJson,
+  FileJs as FileJson,
   FolderOpen,
-  LocateFixed,
-  MessageSquarePlus,
-  PanelTopOpen,
+  GpsFix as LocateFixed,
+  Chat as MessageSquarePlus,
+  CaretDown as PanelTopOpen,
   Play,
-  Trash2
-} from 'lucide-react'
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu'
 import { MenuItemBlockedReason } from '@/components/ui/menu-item-blocked-reason'

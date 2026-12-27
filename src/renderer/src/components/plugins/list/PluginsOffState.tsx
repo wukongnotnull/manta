@@ -1,5 +1,5 @@
 // @protected-copy: what turning plugins off does to their automations is not a language pack's to reword.
-import { Puzzle } from 'lucide-react'
+import { PuzzlePiece as Puzzle } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 
 /** Plugins are on by default; off only comes from a deliberate saved choice such as policy. */

@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderInput } from 'lucide-react'
+import { Folder as FolderInput } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'

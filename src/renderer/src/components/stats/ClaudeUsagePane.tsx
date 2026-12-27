@@ -1,14 +1,14 @@
 import { usageFailureMessage } from './usage-failure-message'
 import { useUsageObservation } from '../../store/slices/usage/use-usage-observation'
 import {
-  Activity,
+  Pulse as Activity,
   Coins,
-  DatabaseZap,
-  FolderKanban,
+  Database as DatabaseZap,
+  Kanban as FolderKanban,
   Gauge,
-  Sparkles,
-  Waypoints
-} from 'lucide-react'
+  Sparkle as Sparkles,
+  ShareNetwork as Waypoints
+} from '@phosphor-icons/react'
 import type {
   ClaudeUsageRange,
   ClaudeUsageScope

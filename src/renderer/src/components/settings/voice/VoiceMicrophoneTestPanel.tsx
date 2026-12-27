@@ -1,4 +1,10 @@
-import { Check, CircleAlert, Loader2, Play, Square } from 'lucide-react'
+import {
+  Check,
+  WarningCircle as CircleAlert,
+  Spinner as Loader2,
+  Play,
+  Square
+} from '@phosphor-icons/react'
 import { DictationGrapes } from '@/components/dictation/DictationGrapes'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'

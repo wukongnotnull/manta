@@ -1,5 +1,5 @@
 import React from 'react'
-import { RefreshCcw, X } from 'lucide-react'
+import { ArrowCounterClockwise as RefreshCcw, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

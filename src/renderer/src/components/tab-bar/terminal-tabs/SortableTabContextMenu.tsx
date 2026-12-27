@@ -1,4 +1,12 @@
-import { CopyX, Pencil, Pin, PinOff, SquareTerminal, Timer, X } from 'lucide-react'
+import {
+  Copy as CopyX,
+  Pencil,
+  PushPin as Pin,
+  PushPinSlash as PinOff,
+  Terminal as SquareTerminal,
+  Timer,
+  X
+} from '@phosphor-icons/react'
 import {
   ContextMenuItem,
   ContextMenuSeparator,

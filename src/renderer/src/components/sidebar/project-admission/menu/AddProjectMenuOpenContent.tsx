@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { FolderOpen, Globe, Plus, type LucideIcon } from 'lucide-react'
+import { FolderOpen, Globe, Plus, type Icon as LucideIcon } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   DropdownMenuContent,

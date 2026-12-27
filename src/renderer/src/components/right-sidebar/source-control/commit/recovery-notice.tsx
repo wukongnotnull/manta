@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react'
-import { TriangleAlert, X } from 'lucide-react'
+import { Warning as TriangleAlert, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,

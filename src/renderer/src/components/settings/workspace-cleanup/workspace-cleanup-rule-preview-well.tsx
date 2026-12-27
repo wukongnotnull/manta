@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronRight, Eye, Loader2, Pin } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  Eye,
+  Spinner as Loader2,
+  PushPin as Pin
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { formatBytes } from '../../../../../shared/text/format-bytes'

@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import { LoaderCircle, Send } from 'lucide-react'
+import { SpinnerGap as LoaderCircle, PaperPlaneTilt as Send } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useMountedRef } from '@/hooks/useMountedRef'

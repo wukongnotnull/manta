@@ -1,7 +1,7 @@
 // Unified one-line timeline row primitives: full-row hit area, shared hover fill, 16px left icon
 // slot, and a fixed 20px right affordance slot (`>` or `↗`) aligned across folds, standalone rows,
 // notices, item status lines, and Needs you rows.
-import { ArrowUpRight, ChevronRight } from 'lucide-react'
+import { ArrowUpRight, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 
 /** Shared row surface: full-width clickable hit box with matching height and hover fill. */

@@ -1,6 +1,6 @@
 // @protected-copy scope=file
 import { useEffect, useId, useState } from 'react'
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {

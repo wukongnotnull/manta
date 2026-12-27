@@ -1,5 +1,5 @@
 import { Fragment, memo, useContext, useState } from 'react'
-import { ChevronRight, ListTodo } from 'lucide-react'
+import { CaretRight as ChevronRight, ListChecks as ListTodo } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { openAgentMessageSender } from '@/lib/agent-session/open/open-agent-message-sender'

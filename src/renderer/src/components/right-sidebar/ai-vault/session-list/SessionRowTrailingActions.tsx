@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import type React from 'react'
 import {
-  ChevronDown,
-  LocateFixed,
-  MessageSquarePlus,
-  MoreHorizontal,
-  PanelTopOpen,
+  CaretDown as ChevronDown,
+  GpsFix as LocateFixed,
+  Chat as MessageSquarePlus,
+  DotsThree as MoreHorizontal,
+  CaretDown as PanelTopOpen,
   Play
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {

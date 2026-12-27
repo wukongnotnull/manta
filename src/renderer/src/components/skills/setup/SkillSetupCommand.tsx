@@ -1,4 +1,4 @@
-import { Copy } from 'lucide-react'
+import { Copy } from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

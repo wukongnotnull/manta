@@ -1,5 +1,5 @@
 import React from 'react'
-import { Bot } from 'lucide-react'
+import { Robot as Bot } from '@phosphor-icons/react'
 import { FilterToggleRow } from '@/components/sidebar/worktree-list/controls/FilterToggleRow'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBots, useBotsEnabled } from '@/lib/bot-catalog'

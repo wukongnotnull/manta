@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { AzureDevOpsIcon } from '../../icons/AzureDevOpsIcon'
 import { GiteaIcon } from '../../icons/GiteaIcon'
 import { Trans } from 'react-i18next'

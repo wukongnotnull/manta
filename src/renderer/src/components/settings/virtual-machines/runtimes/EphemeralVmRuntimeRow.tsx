@@ -1,4 +1,11 @@
-import { AlertTriangle, Copy, Loader2, Square, Trash2, X } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  Copy,
+  Spinner as Loader2,
+  Square,
+  Trash as Trash2,
+  X
+} from '@phosphor-icons/react'
 import type { EphemeralVmRuntimeRecord } from '../../../../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
 import { getEphemeralVmRecipeResultProjectRoot } from '../../../../../../shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipes'
 import { useTranslate } from '@/i18n/use-translate'

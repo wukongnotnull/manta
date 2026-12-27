@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { handleRepoHeaderCollapseAffordancePointerDown } from './header-event-guards'
 

@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { useRef } from 'react'
-import { Search, X } from 'lucide-react'
+import { MagnifyingGlass as Search, X } from '@phosphor-icons/react'
 import type { TaskPageComposerActionsModel } from '../use-task-page-composer-actions'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'

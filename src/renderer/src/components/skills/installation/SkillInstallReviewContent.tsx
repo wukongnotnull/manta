@@ -1,6 +1,6 @@
 // @protected-copy: skill install trust review.
 import type { ReactNode } from 'react'
-import { AlertTriangle, Check } from 'lucide-react'
+import { Warning as AlertTriangle, Check } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'

@@ -1,6 +1,6 @@
 // A live automation linked to an item, by its label; its card says what it waits for, until when, and
 // cancels a wait still waiting, as the chat's and panel's wait rows do.
-import { Hourglass } from 'lucide-react'
+import { Hourglass } from '@phosphor-icons/react'
 import { useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'

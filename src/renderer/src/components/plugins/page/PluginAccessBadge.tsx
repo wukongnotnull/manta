@@ -1,4 +1,4 @@
-import { AlertTriangle, ChevronDown } from 'lucide-react'
+import { Warning as AlertTriangle, CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { motionSafeScrollBehavior } from '@/hooks/theme/usePrefersReducedMotion'
 import { Badge } from '../../ui/badge'

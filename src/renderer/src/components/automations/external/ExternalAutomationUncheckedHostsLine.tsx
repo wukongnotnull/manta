@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { MoreHorizontal } from 'lucide-react'
+import { DotsThree as MoreHorizontal } from '@phosphor-icons/react'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
 import { Button } from '@/components/ui/button'
 import {

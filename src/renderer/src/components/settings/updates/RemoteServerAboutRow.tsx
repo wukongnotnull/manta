@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useId } from 'react'
-import { Check, CircleAlert, Loader2 } from 'lucide-react'
+import { Check, WarningCircle as CircleAlert, Spinner as Loader2 } from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { uiNumberFormat } from '@/i18n/ui-intl-formatters'
 import { cn } from '@/lib/class-names'
@@ -54,7 +54,7 @@ function StatusGlyph({ entry }: { entry: RemoteServerUpdateEntry }): React.JSX.E
     return <Loader2 className="size-3.5 animate-spin text-muted-foreground" />
   }
   if (entry.phase === 'updated') {
-    return <Check className="size-3.5 text-status-success" strokeWidth={2.5} />
+    return <Check className="size-3.5 text-status-success" />
   }
   if (entry.phase === 'failed') {
     return <CircleAlert className="size-3.5 text-destructive" />

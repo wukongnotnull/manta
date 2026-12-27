@@ -1,5 +1,13 @@
 import React from 'react'
-import { Check, LoaderCircle, PackageCheck, RefreshCw, ScrollText, Settings, X } from 'lucide-react'
+import {
+  Check,
+  SpinnerGap as LoaderCircle,
+  Package as PackageCheck,
+  ArrowClockwise as RefreshCw,
+  Scroll as ScrollText,
+  Gear as Settings,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'

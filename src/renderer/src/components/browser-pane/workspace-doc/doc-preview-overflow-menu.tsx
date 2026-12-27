@@ -1,4 +1,11 @@
-import { Copy, ExternalLink, FileCode2, MoreHorizontal, RefreshCw, RotateCcw } from 'lucide-react'
+import {
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  FileCode as FileCode2,
+  DotsThree as MoreHorizontal,
+  ArrowClockwise as RefreshCw,
+  ArrowCounterClockwise as RotateCcw
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

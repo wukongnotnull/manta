@@ -1,4 +1,8 @@
-import { AlertTriangle, CheckCircle2, Loader2 } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  CheckCircle as CheckCircle2,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import type { BundledSkillPlan } from '../../../../../shared/skills/bundled/bundled-skill-plan'
 import { summarizeBundledSkillPlan } from '../../../../../shared/skills/bundled/bundled-skill-summary'
 import { useTranslate } from '@/i18n/use-translate'

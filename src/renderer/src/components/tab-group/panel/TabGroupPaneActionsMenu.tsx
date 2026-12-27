@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { Ellipsis, X } from 'lucide-react'
+import { DotsThree as Ellipsis, X } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuContent,

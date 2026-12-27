@@ -2,7 +2,12 @@
 // trouble, Look now on hover or focus, and its settings in the ⋯ menu.
 import { botCodedText } from '../../../../shared/bots/bot-failure-copy'
 import { useMemo } from 'react'
-import { LoaderCircle, RefreshCw, Settings, Eye } from 'lucide-react'
+import {
+  SpinnerGap as LoaderCircle,
+  ArrowClockwise as RefreshCw,
+  Gear as Settings,
+  Eye
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../shared/bot-types'
 import { botLookAround, type UpNextState } from '../../../../shared/bots/bot-look-around'

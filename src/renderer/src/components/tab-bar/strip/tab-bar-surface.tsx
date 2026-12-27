@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import { CaretLeft as ChevronLeft, CaretRight as ChevronRight, Plus } from '@phosphor-icons/react'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'

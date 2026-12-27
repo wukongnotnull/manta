@@ -1,4 +1,4 @@
-import { ArrowRight, Loader2, Share2 } from 'lucide-react'
+import { ArrowRight, Spinner as Loader2, ShareNetwork as Share2 } from '@phosphor-icons/react'
 import type { OrcaProfileAuthStatus } from '../../../../shared/orca-profiles/orca-profiles'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

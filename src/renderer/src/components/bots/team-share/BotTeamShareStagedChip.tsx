@@ -1,5 +1,5 @@
 // A person picked in the Share dialog's Add field: a chip in the field until Share saves them.
-import { Mail, X } from 'lucide-react'
+import { Envelope as Mail, X } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

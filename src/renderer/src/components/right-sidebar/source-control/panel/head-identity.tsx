@@ -1,5 +1,5 @@
 import React from 'react'
-import { GitCommitHorizontal } from 'lucide-react'
+import { GitCommit as GitCommitHorizontal } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import type { WorktreeGitIdentityDisplay } from '../../../../../../shared/worktree/row-display/git-identity-display'

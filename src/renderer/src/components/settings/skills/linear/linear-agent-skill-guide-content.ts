@@ -1,4 +1,10 @@
-import { GitBranch, KeyRound, EyeOff, Slash, type LucideIcon } from 'lucide-react'
+import {
+  GitBranch,
+  Key as KeyRound,
+  EyeSlash as EyeOff,
+  Terminal as Slash,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 

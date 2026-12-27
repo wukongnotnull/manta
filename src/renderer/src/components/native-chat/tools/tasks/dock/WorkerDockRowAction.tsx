@@ -1,7 +1,7 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { workerDockSpokenTitle, workerDockStateLabel } from './worker-dock-labels'
 import { useContext, useEffect, useRef, useState } from 'react'
-import { Square, X } from 'lucide-react'
+import { Square, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import type { WorkerDockRowView } from './WorkerDockRow'

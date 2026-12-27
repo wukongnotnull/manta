@@ -1,5 +1,5 @@
 import { memo, useMemo, useSyncExternalStore } from 'react'
-import { FolderGit2, LoaderCircle } from 'lucide-react'
+import { FolderSimple as FolderGit2, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'

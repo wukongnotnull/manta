@@ -1,6 +1,10 @@
 // The Memory page's topic files and archive: each opens as a file on the bot's page.
 import { useEffect, useState } from 'react'
-import { ExternalLink, FileText, History } from 'lucide-react'
+import {
+  ArrowSquareOut as ExternalLink,
+  FileText,
+  ClockCounterClockwise as History
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../../shared/bot-types'
 import { type BotHome, readBotHomeFile } from '../../settings/bots/bot-home-files'

@@ -3,7 +3,7 @@
 // opens the Automations page filtered to this bot. Folded, the rows
 // in trouble stay listed under the header. An automation's Delete confirms here and keeps focus near it.
 import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { ChevronRight, Plus } from 'lucide-react'
+import { CaretRight as ChevronRight, Plus } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

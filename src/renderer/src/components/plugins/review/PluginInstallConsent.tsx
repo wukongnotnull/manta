@@ -6,14 +6,14 @@ import {
 import { isPluginReplacedActionDisclosed } from '@/lib/plugins/commands/plugin-command-floating-workspace'
 import { useId, useState } from 'react'
 import {
-  AlertTriangle,
+  Warning as AlertTriangle,
   Check,
-  ChevronDown,
-  ChevronRight,
-  Loader2,
-  ShieldAlert,
-  type LucideIcon
-} from 'lucide-react'
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  Spinner as Loader2,
+  ShieldWarning as ShieldAlert,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import { getIntlLocaleForCopy } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import type { GhAccountBinding } from '../../../../../../shared/github/accounts/account-binding'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { GhAccountBindingInventory } from '../../../../../../shared/github/accounts/auth-types'

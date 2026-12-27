@@ -1,5 +1,5 @@
 import React from 'react'
-import { Activity, AlertTriangle } from 'lucide-react'
+import { Pulse as Activity, Warning as AlertTriangle } from '@phosphor-icons/react'
 import { PopoverTrigger } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

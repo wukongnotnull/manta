@@ -1,5 +1,10 @@
 import React from 'react'
-import { CircleAlert, LoaderCircle, RotateCw, X } from 'lucide-react'
+import {
+  WarningCircle as CircleAlert,
+  SpinnerGap as LoaderCircle,
+  ArrowClockwise as RotateCw,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

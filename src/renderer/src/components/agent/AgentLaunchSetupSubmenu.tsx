@@ -7,7 +7,7 @@ import {
   type ReactNode
 } from 'react'
 import { submenuArrowLeftOwnedByTarget } from './agent-launch-submenu-keys'
-import { ChevronRight } from 'lucide-react'
+import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { autoUpdate } from '@floating-ui/dom'
 import { Button } from '@/components/ui/button'
 import {

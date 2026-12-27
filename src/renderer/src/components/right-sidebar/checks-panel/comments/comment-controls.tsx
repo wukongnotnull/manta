@@ -1,16 +1,16 @@
 import { Button } from '@/components/ui/button'
 import React, { useCallback, useRef, useState } from 'react'
 import {
-  Bot,
+  Robot as Bot,
   Check,
   Copy,
-  ExternalLink,
-  MoreHorizontal,
-  LoaderCircle,
+  ArrowSquareOut as ExternalLink,
+  DotsThree as MoreHorizontal,
+  SpinnerGap as LoaderCircle,
   Pencil,
-  Sparkles,
+  Sparkle as Sparkles,
   Trash
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuContent,

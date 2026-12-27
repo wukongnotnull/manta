@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { X } from '@phosphor-icons/react'
 import { RailPageFilterButton } from '@/components/rail-page/RailPageToolbar'
 import {
   DropdownMenu,

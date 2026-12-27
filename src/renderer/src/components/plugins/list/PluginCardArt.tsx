@@ -1,4 +1,13 @@
-import { Cpu, File, FileCode, FileJson, FileText, Folder, Image, Puzzle } from 'lucide-react'
+import {
+  Cpu,
+  File,
+  FileCode,
+  FileJs as FileJson,
+  FileText,
+  Folder,
+  Image,
+  PuzzlePiece as Puzzle
+} from '@phosphor-icons/react'
 import type { PluginCatalogType } from '../../../../../shared/plugins/catalog/plugin-catalog-release'
 import { formatKeybinding } from '../../../../../shared/keybindings/formatting'
 import { paintableThemeColorOr } from '../../../../../shared/theme/theme-color-value-policy'

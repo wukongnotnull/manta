@@ -1,5 +1,5 @@
 import React, { useId, useMemo, useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { useShallow } from '@/store/shallow'
 import { useAppStore } from '@/store'
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'

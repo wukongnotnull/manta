@@ -1,5 +1,5 @@
 import { useContext, useRef } from 'react'
-import { FileDown, MoreHorizontal, X } from 'lucide-react'
+import { FileArrowDown as FileDown, DotsThree as MoreHorizontal, X } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,

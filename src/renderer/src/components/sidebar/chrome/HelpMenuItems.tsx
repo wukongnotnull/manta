@@ -1,16 +1,16 @@
 import React from 'react'
 import {
   BookOpen,
-  ExternalLink,
-  Github,
+  ArrowSquareOut as ExternalLink,
+  GithubLogo as Github,
   Keyboard,
-  Languages,
-  Loader2,
-  MessageSquareText,
-  RefreshCw,
-  RotateCw,
-  ScrollText
-} from 'lucide-react'
+  Translate as Languages,
+  Spinner as Loader2,
+  ChatCenteredText as MessageSquareText,
+  ArrowClockwise as RefreshCw,
+  ArrowClockwise as RotateCw,
+  Scroll as ScrollText
+} from '@phosphor-icons/react'
 import { DiscordIcon } from '../../icons/DiscordIcon'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {

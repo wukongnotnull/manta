@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { Bot, ChevronDown } from 'lucide-react'
+import { Robot as Bot, CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'

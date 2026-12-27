@@ -1,4 +1,4 @@
-import { Reply } from 'lucide-react'
+import { ArrowBendUpLeft as Reply } from '@phosphor-icons/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { nativeChatReplyQuoteOf } from './native-chat-reply-quote'

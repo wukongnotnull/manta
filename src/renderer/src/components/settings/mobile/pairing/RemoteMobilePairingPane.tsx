@@ -1,5 +1,10 @@
 import { useCallback, useRef, useState } from 'react'
-import { CircleAlert, Loader2, QrCode, RefreshCw } from 'lucide-react'
+import {
+  WarningCircle as CircleAlert,
+  Spinner as Loader2,
+  QrCode,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'

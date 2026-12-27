@@ -1,29 +1,28 @@
 import React from 'react'
 import {
-  Bot,
-  Box,
-  Braces,
+  Robot as Bot,
+  Package as Box,
+  BracketsCurly as Braces,
   Briefcase,
-  Building2,
-  Code2,
+  Buildings as Building2,
+  Code as Code2,
   Cpu,
   Database,
   Folder,
   Gauge,
   Globe,
   House,
-  Layers,
+  Stack as Layers,
   Package,
   Palette,
   Rocket,
-  Server,
-  // `Shapes` is lucide-react's own export name; exempted in config/oxlint-anti-slop.json.
+  HardDrives as Server,
   Shapes,
-  Sparkles,
-  SquareTerminal,
+  Sparkle as Sparkles,
+  Terminal as SquareTerminal,
   Wrench,
-  type LucideIcon
-} from 'lucide-react'
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import type { RepoIcon } from '../../../../shared/repository/appearance/repo-icon'
 import { cn } from '@/lib/class-names'
 import { softMarkColors } from '../../../../shared/repository/appearance/repo-badge-color'

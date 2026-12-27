@@ -3,17 +3,17 @@
 // copy icon and ⋯ (Update link in place, Change what's included… in the copy dialog, Stop sharing…).
 import { useState } from 'react'
 import {
-  ExternalLink,
-  Link2,
-  Loader2,
-  MoreHorizontal,
+  ArrowSquareOut as ExternalLink,
+  Link as Link2,
+  Spinner as Loader2,
+  DotsThree as MoreHorizontal,
   Pencil,
-  RefreshCw,
-  Share2,
-  Trash2,
+  ArrowClockwise as RefreshCw,
+  ShareNetwork as Share2,
+  Trash as Trash2,
   UserPlus,
   Users
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {

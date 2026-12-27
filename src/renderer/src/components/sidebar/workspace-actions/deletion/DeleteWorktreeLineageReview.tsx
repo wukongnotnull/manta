@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { ChevronRight, Folder } from 'lucide-react'
+import { CaretRight as ChevronRight, Folder } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'

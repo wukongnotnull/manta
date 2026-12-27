@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import { toast } from 'sonner'
 import type { AccountDeletionPreview } from '../../../../../../shared/orca-profiles/account-deletion'

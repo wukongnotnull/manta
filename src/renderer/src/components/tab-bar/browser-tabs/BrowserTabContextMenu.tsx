@@ -1,4 +1,12 @@
-import { CopyX, Files, Pin, PinOff, Volume2, VolumeX, X } from 'lucide-react'
+import {
+  Copy as CopyX,
+  Files,
+  PushPin as Pin,
+  PushPinSlash as PinOff,
+  SpeakerHigh as Volume2,
+  SpeakerX as VolumeX,
+  X
+} from '@phosphor-icons/react'
 import {
   ContextMenuContent,
   ContextMenuItem,

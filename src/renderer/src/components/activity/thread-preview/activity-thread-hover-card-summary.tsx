@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from 'react'
-import { LocateFixed } from 'lucide-react'
+import { GpsFix as LocateFixed } from '@phosphor-icons/react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'

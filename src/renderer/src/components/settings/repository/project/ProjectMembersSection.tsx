@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react'
 import {
-  ChevronDown,
+  CaretDown as ChevronDown,
   Cloud,
   Folder,
   FolderPlus,
   GitBranch,
-  Link2,
+  Link as Link2,
   Plus,
-  RefreshCw
-} from 'lucide-react'
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   getRepoExecutionHostId,

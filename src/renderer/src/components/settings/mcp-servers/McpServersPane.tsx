@@ -1,7 +1,7 @@
 // Settings › MCP servers: the picked host's servers by where they come from. Yours (added in Orca),
 // From plugins, and In your agents (set up inside an agent, with Move to Orca).
 import React, { useRef, useState } from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { Spinner as Loader2, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'

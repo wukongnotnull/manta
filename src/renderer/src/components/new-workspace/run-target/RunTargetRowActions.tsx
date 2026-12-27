@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, LoaderCircle } from 'lucide-react'
+import { Warning as AlertTriangle, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'

@@ -5,14 +5,14 @@ import { useLayoutEffect, useState } from 'react'
 import { botTarget } from '@/lib/bot-hosts'
 import {
   ArrowUpRight,
-  CalendarClock,
-  CirclePlay,
+  CalendarBlank as CalendarClock,
+  PlayCircle as CirclePlay,
   Hourglass,
   Moon,
-  Settings,
-  Trash2,
-  Zap
-} from 'lucide-react'
+  Gear as Settings,
+  Trash as Trash2,
+  Lightning as Zap
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'

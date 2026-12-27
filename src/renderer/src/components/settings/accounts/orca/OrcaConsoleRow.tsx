@@ -1,6 +1,6 @@
 // Settings › Orca account › "Team & admin": opens the web console signed in with a single-use ticket.
 import { useState } from 'react'
-import { ExternalLink, Users } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, Users } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'

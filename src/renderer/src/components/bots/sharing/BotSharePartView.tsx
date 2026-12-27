@@ -1,7 +1,7 @@
 // One part's exact text, as it goes out, with its flagged lines marked.
 import { useEffect, useState } from 'react'
 import { type BotRef, useStableBotRef } from '@/lib/bot-hosts'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { BotSharePartFile } from '../../../../../shared/bots/bot-package'

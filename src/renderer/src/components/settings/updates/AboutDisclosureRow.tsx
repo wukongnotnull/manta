@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useId } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { SettingsGroupNestedRows } from '../section-layout/SettingsGroup'
 

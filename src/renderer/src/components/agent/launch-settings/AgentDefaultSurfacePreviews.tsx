@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { CSSProperties, JSX, ReactNode } from 'react'
-import { ArrowUp, ChevronDown, Eye, Hand, Plus, X } from 'lucide-react'
+import { ArrowUp, CaretDown as ChevronDown, Eye, Hand, Plus, X } from '@phosphor-icons/react'
 import { FlowDiagram } from '@/components/feature-tips/ChatUiHereFeatureTipVisual'
 import {
   CHAT_DEMO_FILE,

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Settings } from 'lucide-react'
+import { Gear as Settings } from '@phosphor-icons/react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'

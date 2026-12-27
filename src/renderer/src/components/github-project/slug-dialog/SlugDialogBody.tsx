@@ -1,6 +1,12 @@
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { CircleDot, ExternalLink, GitPullRequest, LoaderCircle, X } from 'lucide-react'
+import {
+  Circle as CircleDot,
+  ArrowSquareOut as ExternalLink,
+  GitPullRequest,
+  SpinnerGap as LoaderCircle,
+  X
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'

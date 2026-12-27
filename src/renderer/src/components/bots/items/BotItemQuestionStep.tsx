@@ -5,7 +5,7 @@
 // sent and on its way, folds the same and stays. The comment box below still types: its Enter holds
 // the words, with their images, files and skills, as the answer of the line its "Replying to" names,
 // like a pick.
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useEffect, useEffectEvent, useLayoutEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'

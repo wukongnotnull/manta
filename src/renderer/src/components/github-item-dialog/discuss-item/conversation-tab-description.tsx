@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import type { GitHubImageUploadAddress } from '@/components/github/github-image-upload'
-import { Check, LoaderCircle, Pencil, X } from 'lucide-react'
+import { Check, SpinnerGap as LoaderCircle, Pencil, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'

@@ -1,6 +1,12 @@
 import { Button } from '@/components/ui/button'
 import { type JSX, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { Image as ImageIcon, RotateCcw, Search, ZoomIn, ZoomOut } from 'lucide-react'
+import {
+  Image as ImageIcon,
+  ArrowCounterClockwise as RotateCcw,
+  MagnifyingGlass as Search,
+  MagnifyingGlassPlus as ZoomIn,
+  MagnifyingGlassMinus as ZoomOut
+} from '@phosphor-icons/react'
 import * as pdfjsLib from 'pdfjs-dist'
 import type {
   EventBus,

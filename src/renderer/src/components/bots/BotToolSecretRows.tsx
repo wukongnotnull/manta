@@ -5,7 +5,7 @@ import {
   BOT_TOOL_HEADER_NAME_PATTERN
 } from '../../../../shared/bot-tools'
 import { createNonSecureContextUuid as createBrowserUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
-import { Eye, EyeOff, Lock } from 'lucide-react'
+import { Eye, EyeSlash as EyeOff, Lock } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/class-names'

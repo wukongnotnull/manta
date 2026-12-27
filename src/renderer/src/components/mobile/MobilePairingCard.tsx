@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, CircleAlert, Copy, RefreshCw } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  WarningCircle as CircleAlert,
+  Copy,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { cn } from '../../lib/class-names'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible'
 import type { PairingNetworkInterface } from '../../../../shared/remote-runtime/pairing/pairing-address-auto-selection'

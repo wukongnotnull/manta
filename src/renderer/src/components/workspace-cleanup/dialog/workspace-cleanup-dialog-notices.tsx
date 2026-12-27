@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, Loader2 } from 'lucide-react'
+import { Warning as AlertTriangle, Spinner as Loader2 } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { WorkspaceCleanupScanProgress } from '../../../../../shared/workspace-cleanup/workspace-cleanup'
 

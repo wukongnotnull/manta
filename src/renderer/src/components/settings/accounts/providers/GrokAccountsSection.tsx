@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ExternalLink, Loader2, RefreshCw, ShieldCheck } from 'lucide-react'
+import {
+  ArrowSquareOut as ExternalLink,
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw,
+  ShieldCheck
+} from '@phosphor-icons/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

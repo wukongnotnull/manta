@@ -1,5 +1,10 @@
 import React from 'react'
-import { ExternalLink, KanbanSquare, Map as MapIcon, Table as TableIcon } from 'lucide-react'
+import {
+  ArrowSquareOut as ExternalLink,
+  Kanban as KanbanSquare,
+  MapTrifold as MapIcon,
+  Table as TableIcon
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { cn } from '@/lib/class-names'

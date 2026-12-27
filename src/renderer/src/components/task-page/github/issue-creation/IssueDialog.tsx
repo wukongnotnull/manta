@@ -28,7 +28,7 @@ import { Input } from '@/components/ui/input'
 import { GitHubMarkdownComposer } from '@/components/github/GitHubMarkdownComposer'
 import { GitHubIssueLabelSelector, GitHubIssueAssigneeSelector } from './IssueSelectors'
 import { Button } from '@/components/ui/button'
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 export function TaskPageGitHubIssueDialog({
   model
 }: {

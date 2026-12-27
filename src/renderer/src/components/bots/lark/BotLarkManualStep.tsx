@@ -1,7 +1,7 @@
 // @protected-copy: drawn inside the security-surface setup dialog
 import { useSubmitAttempt, useFieldError } from '@/components/ui/field-error'
 import React, { useId, useState } from 'react'
-import { ExternalLink, Loader2 } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, Spinner as Loader2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'

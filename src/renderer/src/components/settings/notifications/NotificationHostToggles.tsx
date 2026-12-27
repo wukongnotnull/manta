@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { ChevronDown, Server } from 'lucide-react'
+import { CaretDown as ChevronDown, HardDrives as Server } from '@phosphor-icons/react'
 import type { NotificationSourceId } from '../../../../../shared/notifications/notification-source'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../ui/collapsible'
 import { NotificationSettingToggle } from './NotificationSettingToggle'

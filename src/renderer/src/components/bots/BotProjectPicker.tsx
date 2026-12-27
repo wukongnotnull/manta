@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { Suspense, useCallback, useMemo, useState, type RefObject } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
-import { Check, Plus, Settings, X } from 'lucide-react'
+import { Check, Plus, Gear as Settings, X } from '@phosphor-icons/react'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { BOTS_PROJECT_BINDING_RUNTIME_CAPABILITY } from '../../../../shared/bot-runtime-capabilities'
 import type { Project } from '../../../../shared/project/project-types'

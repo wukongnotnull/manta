@@ -1,6 +1,6 @@
 import { Label } from '../../ui/label'
 import { useId } from 'react'
-import { Smartphone } from 'lucide-react'
+import { DeviceMobile as Smartphone } from '@phosphor-icons/react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select'
 import { AUTO_RESTORE_FIT_OPTIONS, autoRestoreValueFromMs } from './mobile-auto-restore-options'
 import { useTranslate } from '@/i18n/use-translate'

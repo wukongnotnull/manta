@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ExternalLink, KeyRound, X } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, Key as KeyRound, X } from '@phosphor-icons/react'
 import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

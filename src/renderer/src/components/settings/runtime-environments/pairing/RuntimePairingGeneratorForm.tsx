@@ -1,4 +1,8 @@
-import { Link2, Loader2, RefreshCw } from 'lucide-react'
+import {
+  Link as Link2,
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 import { Input } from '../../../ui/input'
 import { Label } from '../../../ui/label'

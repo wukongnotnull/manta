@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AlertCircle } from 'lucide-react'
+import { WarningCircle as AlertCircle } from '@phosphor-icons/react'
 import { SpinnerFrame } from '@/components/ui/LoadingSpinner'
 import { cn } from '@/lib/class-names'
 import {

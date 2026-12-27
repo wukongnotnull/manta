@@ -5,7 +5,7 @@ import {
   taskProviderErrorText
 } from '@/lib/work-items/task-provider-error-copy'
 import { useId, useState } from 'react'
-import { LoaderCircle, Lock } from 'lucide-react'
+import { SpinnerGap as LoaderCircle, Lock } from '@phosphor-icons/react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { Button } from '@/components/ui/button'

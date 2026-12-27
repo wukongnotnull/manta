@@ -1,5 +1,9 @@
 import React from 'react'
-import { ExternalLink, LoaderCircle, RefreshCw } from 'lucide-react'
+import {
+  ArrowSquareOut as ExternalLink,
+  SpinnerGap as LoaderCircle,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'

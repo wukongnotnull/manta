@@ -1,5 +1,10 @@
 import { useEffect } from 'react'
-import { Pin, Puzzle, Settings2, Store } from 'lucide-react'
+import {
+  PushPin as Pin,
+  PuzzlePiece as Puzzle,
+  SlidersHorizontal as Settings2,
+  Storefront as Store
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'

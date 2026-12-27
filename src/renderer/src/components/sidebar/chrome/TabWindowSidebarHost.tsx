@@ -6,7 +6,7 @@ import React, {
   useState,
   useSyncExternalStore
 } from 'react'
-import { Archive, Bot as BotIcon, FolderX, Terminal } from 'lucide-react'
+import { Archive, Robot as BotIcon, FolderMinus as FolderX, Terminal } from '@phosphor-icons/react'
 import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBots, useBotsEnabled } from '@/lib/bot-catalog'

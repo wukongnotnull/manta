@@ -1,7 +1,11 @@
 // The live step list, and the card for a step the person does. Neither posts a chat message: Done,
 // "Take over from here" and "Let me do this one" are card answers the bot reads.
 import React, { useCallback } from 'react'
-import { Check, ExternalLink, LoaderCircle } from 'lucide-react'
+import {
+  Check,
+  ArrowSquareOut as ExternalLink,
+  SpinnerGap as LoaderCircle
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

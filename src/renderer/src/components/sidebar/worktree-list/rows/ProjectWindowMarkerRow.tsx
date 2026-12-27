@@ -1,6 +1,12 @@
 import React, { useMemo } from 'react'
 import type { VirtualItem } from '@tanstack/react-virtual'
-import { AlertCircle, ArrowUpRight, CheckCircle2, FolderTree, LogIn } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  ArrowUpRight,
+  CheckCircle as CheckCircle2,
+  FolderSimple as FolderTree,
+  SignIn as LogIn
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { AgentQuestionIcon } from '@/components/agent/status/AgentQuestionIcon'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'

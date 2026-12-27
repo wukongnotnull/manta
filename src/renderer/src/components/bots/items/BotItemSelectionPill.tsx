@@ -1,6 +1,6 @@
 // The pill that floats at the list's foot while rows are checked: "N selected · Move to · ×". A move
 // is one write: one mail, one turn for the bot. Move to also snoozes the open ones, which mails nobody.
-import { ChevronUp, X } from 'lucide-react'
+import { CaretUp as ChevronUp, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

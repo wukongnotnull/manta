@@ -7,7 +7,7 @@ import {
   useRef,
   useState
 } from 'react'
-import { Paperclip } from 'lucide-react'
+import { Paperclip } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { toast } from 'sonner'
 import {

@@ -1,7 +1,7 @@
 import { createContext, useContext, useId } from 'react'
 import { Collapse } from '../../ui/collapse'
 import { CollapsibleTrigger } from '../../ui/collapsible'
-import { ChevronDown, LoaderCircle } from 'lucide-react'
+import { CaretDown as ChevronDown, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { useIntegrationCardShellClass } from './integration-card-presentation'
 

@@ -1,4 +1,4 @@
-import { ArrowRight, LoaderCircle, X } from 'lucide-react'
+import { ArrowRight, SpinnerGap as LoaderCircle, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

@@ -1,4 +1,10 @@
-import { Ellipsis, Redo2, Trash2, Type, Undo2 } from 'lucide-react'
+import {
+  DotsThree as Ellipsis,
+  ArrowUUpRight as Redo2,
+  Trash as Trash2,
+  TextT as Type,
+  ArrowUUpLeft as Undo2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

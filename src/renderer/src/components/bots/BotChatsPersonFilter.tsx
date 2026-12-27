@@ -1,5 +1,5 @@
 // The Chats tab's person filter, at the search field's end: everyone, the viewer's own chats, or another person's.
-import { ListFilter } from 'lucide-react'
+import { FunnelSimple as ListFilter } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

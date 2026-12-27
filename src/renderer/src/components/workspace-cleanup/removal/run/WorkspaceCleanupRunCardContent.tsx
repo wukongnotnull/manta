@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2, Minus } from 'lucide-react'
+import { Spinner as Loader2, Minus } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'

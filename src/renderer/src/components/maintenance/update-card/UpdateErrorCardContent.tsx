@@ -1,15 +1,15 @@
 import { useId, useState } from 'react'
 import {
-  AlertCircle,
-  ChevronRight,
-  Clock3,
-  Loader2,
+  WarningCircle as AlertCircle,
+  CaretRight as ChevronRight,
+  Clock as Clock3,
+  Spinner as Loader2,
   Minus,
   Network,
-  RotateCw,
-  ShieldAlert,
+  ArrowClockwise as RotateCw,
+  ShieldWarning as ShieldAlert,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import type { UpdateInstallBlocker } from '../../../../../shared/updater/update-status-types'
 import { Button } from '../../ui/button'
 import { useTranslate } from '@/i18n/use-translate'

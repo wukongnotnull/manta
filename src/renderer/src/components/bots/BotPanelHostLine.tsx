@@ -1,5 +1,5 @@
 // A bot or group header's second line: on a paired server it starts with that server, then the status.
-import { Server } from 'lucide-react'
+import { HardDrives as Server } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBotHostDown } from '@/lib/bot-host-views'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'

@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { ExternalLink, House, MessageSquare } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, House, Chat as MessageSquare } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../../shared/bot-types'
 import { openBotSession } from '../bot-session-open'

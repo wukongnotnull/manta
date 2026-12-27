@@ -1,4 +1,4 @@
-import { Eye } from 'lucide-react'
+import { Eye } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
 import { AccountCard } from '../account-card'

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, ChevronsUpDown, GitBranch, Star } from 'lucide-react'
+import { Check, CaretUpDown as ChevronsUpDown, GitBranch, Star } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Command,

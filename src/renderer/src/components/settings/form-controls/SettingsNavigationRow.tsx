@@ -1,6 +1,6 @@
 import { cn } from '@/lib/class-names'
 import type React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 
 export function SettingsNavigationRow({
   icon,

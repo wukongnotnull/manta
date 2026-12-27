@@ -1,6 +1,6 @@
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { useCallback, useMemo, useState } from 'react'
-import { AlertCircle, Save } from 'lucide-react'
+import { WarningCircle as AlertCircle, FloppyDisk as Save } from '@phosphor-icons/react'
 import { computeEditorFontSize } from '../../../../../../shared/editor/editor-font-zoom'
 import { NEW_IPYNB_CONTENT } from '../../../../../../shared/editor/notebooks/new-ipynb-content'
 import { useAppStore } from '@/store/index'

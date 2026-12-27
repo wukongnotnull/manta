@@ -3,7 +3,7 @@
 // The bot's agent with its model, effort and permissions: the agent picker, chat only, keeping a setup.
 import { useCallback, useEffect, useMemo, useState, type ComponentProps } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
 import type { AgentPickerRailVariant } from '@/components/agent/AgentPickerAgentRail'

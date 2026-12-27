@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { XIcon } from 'lucide-react'
+import { X as XIcon } from '@phosphor-icons/react'
 import {
   DASHBOARD_BUCKET_ORDER,
   type DashboardBucket,

@@ -1,4 +1,4 @@
-import { PanelRight, X } from 'lucide-react'
+import { SidebarSimple as PanelRight, X } from '@phosphor-icons/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import type { TerminalQuickCommand } from '../../../../../shared/terminal/quick-commands/terminal-quick-command-types'

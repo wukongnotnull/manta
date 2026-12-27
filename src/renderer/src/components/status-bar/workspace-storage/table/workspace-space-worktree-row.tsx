@@ -1,4 +1,9 @@
-import { AlertTriangle, GitBranch, Server, Trash2 } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  GitBranch,
+  HardDrives as Server,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { useState } from 'react'
 import type { WorkspaceSpaceWorktree } from '../../../../../../shared/workspace-disk-space/workspace-space-types'
 import type { GitStatusEntry } from '../../../../../../shared/git/status/git-status-types'

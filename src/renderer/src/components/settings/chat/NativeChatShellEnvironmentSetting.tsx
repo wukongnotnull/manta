@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Plus, X } from 'lucide-react'
+import { Plus, X } from '@phosphor-icons/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { isNativeChatShellEnvironmentName } from '../../../../../shared/native-chat/settings/native-chat-shell-environment'
 import { useTranslate } from '@/i18n/use-translate'

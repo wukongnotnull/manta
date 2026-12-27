@@ -1,5 +1,10 @@
 import React from 'react'
-import { ChevronDown, ChevronRight, RefreshCw, Settings2 } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  ArrowClockwise as RefreshCw,
+  SlidersHorizontal as Settings2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'

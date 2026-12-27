@@ -3,7 +3,7 @@
 import { SettingsSubpageHeading } from '@/components/settings/navigation/SettingsBackButton'
 import { useResetOtherBotConnectorPage } from '../bot-connector-page'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef } from 'react'
-import { ChevronLeft, CloudOff } from 'lucide-react'
+import { CaretLeft as ChevronLeft, CloudSlash as CloudOff } from '@phosphor-icons/react'
 import { BreadcrumbButton } from '@/components/ui/breadcrumb-button'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

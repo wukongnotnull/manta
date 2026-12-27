@@ -1,7 +1,12 @@
 // Settings › Bots below the switches: each Orca account's Slack, Linear and GitHub once, then each
 // computer's own group (its Enable switch, connectors, Google and Composio key).
 import React, { useSyncExternalStore } from 'react'
-import { ChevronRight, Laptop, Server, UserRound } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  Laptop,
+  HardDrives as Server,
+  User as UserRound
+} from '@phosphor-icons/react'
 import {
   ACCOUNT_CONNECTORS,
   type BotConnector,

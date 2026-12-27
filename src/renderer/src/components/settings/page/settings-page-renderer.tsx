@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom'
-import { PanelLeft } from 'lucide-react'
+import { SidebarSimple as PanelLeft } from '@phosphor-icons/react'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
 import { useAppStore } from '@/store'
 import { Sheet, SheetContent, SheetTitle } from '../../ui/sheet'

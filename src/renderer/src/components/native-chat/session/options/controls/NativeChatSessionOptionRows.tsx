@@ -1,5 +1,5 @@
 import { Fragment, useId, useLayoutEffect, useRef } from 'react'
-import { Zap } from 'lucide-react'
+import { Lightning as Zap } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'

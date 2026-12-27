@@ -1,5 +1,5 @@
 import React from 'react'
-import { LoaderCircle, X } from 'lucide-react'
+import { SpinnerGap as LoaderCircle, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ReviewerAvatar } from '@/components/github/work-item-state-presentation'

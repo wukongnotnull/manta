@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { useCloneFolderOverride } from '../../sidebar/project-admission/clone-folder/use-clone-folder-override'
 import { getProjectCloneCheckTarget } from '../../../store/projects/project-host-routing'
-import { Download, FolderOpen } from 'lucide-react'
+import { Download, FolderOpen } from '@phosphor-icons/react'
 import {
   Dialog,
   DialogContent,

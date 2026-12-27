@@ -1,5 +1,5 @@
 import React, { useId, useRef } from 'react'
-import { BookMarked, Check, Loader2 } from 'lucide-react'
+import { BookmarkSimple as BookMarked, Check, Spinner as Loader2 } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { awaitGitHubChange, useGitHubAwait } from '@/lib/bot-github-state'
 import type { BotRef } from '@/lib/bot-hosts'

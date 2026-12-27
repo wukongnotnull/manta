@@ -1,7 +1,14 @@
 import { usageFailureMessage } from './usage-failure-message'
 import { useUsageObservation } from '../../store/slices/usage/use-usage-observation'
 import { useMemo } from 'react'
-import { Activity, CalendarDays, Coins, DatabaseZap, RefreshCw, Sparkles } from 'lucide-react'
+import {
+  Pulse as Activity,
+  CalendarBlank as CalendarDays,
+  Coins,
+  Database as DatabaseZap,
+  ArrowClockwise as RefreshCw,
+  Sparkle as Sparkles
+} from '@phosphor-icons/react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'

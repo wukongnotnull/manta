@@ -1,5 +1,9 @@
 import type React from 'react'
-import { PanelLeftOpen, Space, WrapText } from 'lucide-react'
+import {
+  SidebarSimple as PanelLeftOpen,
+  Minus as Space,
+  TextT as WrapText
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store'
 import { editorViewTab } from '@/store/slices/editor/tabs/editor-view-placement'

@@ -1,4 +1,4 @@
-import { ArrowUp, Mic } from 'lucide-react'
+import { ArrowUp, Microphone as Mic } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { NativeChatComposerGoalChip } from './NativeChatComposerGoalChip'

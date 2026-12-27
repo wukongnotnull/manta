@@ -1,5 +1,9 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
-import { ChevronRight, ExternalLink, Minus } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  ArrowSquareOut as ExternalLink,
+  Minus
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import type {
   LinuxPackageInstallInstructions,

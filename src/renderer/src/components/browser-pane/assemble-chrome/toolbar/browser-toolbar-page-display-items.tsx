@@ -1,4 +1,12 @@
-import { Check, Minus, MoveHorizontal, Plus, RotateCcw, SunMoon, ZoomIn } from 'lucide-react'
+import {
+  Check,
+  Minus,
+  ArrowsHorizontal as MoveHorizontal,
+  Plus,
+  ArrowCounterClockwise as RotateCcw,
+  SunDim as SunMoon,
+  MagnifyingGlassPlus as ZoomIn
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenuItem,

@@ -1,4 +1,10 @@
-import { File, FileCog, FileLock, FileTerminal, type LucideIcon } from 'lucide-react'
+import {
+  File,
+  File as FileCog,
+  FileLock,
+  FileCode as FileTerminal,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { COMPOUND_EXTENSIONS, FILE_ICON_BY_EXTENSION } from './file-type-icon-extension-table'
 import { FILE_ICON_BY_NAME } from './file-type-icon-name-table'
 import type { ActivePluginIconTheme } from '../../store/plugins/appearance/plugin-icon-themes'

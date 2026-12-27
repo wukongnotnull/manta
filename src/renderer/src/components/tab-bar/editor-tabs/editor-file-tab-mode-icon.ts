@@ -1,13 +1,13 @@
 import {
   Eye,
-  GitCompareArrows,
-  GitGraph,
+  GitDiff as GitCompareArrows,
+  GitBranch as GitGraph,
   GitPullRequest,
   ListChecks,
-  ShieldAlert,
-  Smartphone,
-  type LucideIcon
-} from 'lucide-react'
+  ShieldWarning as ShieldAlert,
+  DeviceMobile as Smartphone,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import type { EditorFileTabProps } from './editor-file-tab-props'
 
 // Why: simulator tabs reuse this chrome with a synthetic path an icon theme would map to its file icon.

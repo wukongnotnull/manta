@@ -1,5 +1,12 @@
 import React, { useId, useMemo, useRef, useState } from 'react'
-import { Check, ChevronDown, Laptop, LocateFixed, Search, Server } from 'lucide-react'
+import {
+  Check,
+  CaretDown as ChevronDown,
+  Laptop,
+  GpsFix as LocateFixed,
+  MagnifyingGlass as Search,
+  HardDrives as Server
+} from '@phosphor-icons/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'

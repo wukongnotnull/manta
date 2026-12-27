@@ -1,4 +1,10 @@
-import { AppWindow, CircleX, FolderTree, List, Pin } from 'lucide-react'
+import {
+  AppWindow,
+  XCircle as CircleX,
+  FolderSimple as FolderTree,
+  List,
+  PushPin as Pin
+} from '@phosphor-icons/react'
 import type React from 'react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'

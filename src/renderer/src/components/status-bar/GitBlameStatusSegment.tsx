@@ -1,4 +1,4 @@
-import { GitCommitHorizontal } from 'lucide-react'
+import { GitCommit as GitCommitHorizontal } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store/index'

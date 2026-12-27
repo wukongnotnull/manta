@@ -1,5 +1,13 @@
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
-import { CircleDot, ExternalLink, GitMerge, LoaderCircle, RefreshCw, Send, X } from 'lucide-react'
+import {
+  Circle as CircleDot,
+  ArrowSquareOut as ExternalLink,
+  GitMerge,
+  SpinnerGap as LoaderCircle,
+  ArrowClockwise as RefreshCw,
+  PaperPlaneTilt as Send,
+  X
+} from '@phosphor-icons/react'
 import * as VisuallyHidden from 'radix-ui/visually-hidden'
 import { Button } from '@/components/ui/button'
 import {

@@ -1,6 +1,6 @@
 import React from 'react'
 import { finishGoogleSignInWithAddress, openGoogleSignInAgain } from './google-connect-client'
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { ConnectWaiting } from '../connector-connect-parts'

@@ -2,7 +2,12 @@ import { taskProviderErrorMessage } from '@/lib/work-items/task-provider-error-c
 import { UnsealedCredentialNotice } from '../../provider-accounts/UnsealedCredentialNotice'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { AlertCircle, CheckCircle2, LoaderCircle, Unlink } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  CheckCircle as CheckCircle2,
+  SpinnerGap as LoaderCircle,
+  LinkBreak as Unlink
+} from '@phosphor-icons/react'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import {
   LinearApiKeyDialog,

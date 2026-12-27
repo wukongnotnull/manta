@@ -1,5 +1,5 @@
 import type { GitStatusEntry } from '../../../../../../shared/git/status/git-status-types'
-import { Check, FileCheck, FileX, type LucideIcon } from 'lucide-react'
+import { Check, File as FileCheck, FileX, type Icon as LucideIcon } from '@phosphor-icons/react'
 import type { ConflictResolution } from '../../../../../../shared/source-control/listing/source-control-entry-actions'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'

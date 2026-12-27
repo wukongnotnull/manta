@@ -1,5 +1,10 @@
 import React from 'react'
-import { Bot, Pencil, RotateCcw, SquareArrowOutUpRight } from 'lucide-react'
+import {
+  Robot as Bot,
+  Pencil,
+  ArrowCounterClockwise as RotateCcw,
+  ArrowSquareOut as SquareArrowOutUpRight
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'

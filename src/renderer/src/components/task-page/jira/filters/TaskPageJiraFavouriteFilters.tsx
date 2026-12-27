@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Star } from 'lucide-react'
+import { Check, Star } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { composedCommandFilter } from '@/components/ui/command-composed-filter'
 import { Button } from '@/components/ui/button'

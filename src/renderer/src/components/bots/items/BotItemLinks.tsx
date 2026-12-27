@@ -3,14 +3,14 @@
 // link setting's popover or direct open, with files confined to the bot's folder.
 import {
   Check,
-  CircleCheck,
-  CircleDot,
+  CheckCircle as CircleCheck,
+  Circle as CircleDot,
   FileText,
   GitPullRequest,
   Hourglass,
-  Link2,
+  Link as Link2,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { useContext, useMemo, useState, type ReactNode, type Ref } from 'react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -184,7 +184,6 @@ function ciGlyph(t: Translate, row: BotItemGitHubRow): React.JSX.Element | null 
     <Icon
       role="img"
       aria-label={checksLabel(t, row.checks) ?? undefined}
-      strokeWidth={2.5}
       className={cn('size-3', ok ? 'text-status-success' : 'text-destructive')}
     />
   )

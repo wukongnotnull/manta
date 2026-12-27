@@ -4,7 +4,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
-import { CodeXml, SquareParking } from 'lucide-react'
+import { Code as CodeXml, SquareLogo as SquareParking } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { requestManualTerminalWorktreePark } from '@/components/terminal-pane/parking/lifecycle/manual-terminal-worktree-parking'
 

@@ -2,7 +2,7 @@ import { SettingsBackButton } from '@/components/settings/navigation/SettingsBac
 import { pluginBlockCopy } from '../presentation/plugin-block-copy'
 import { pluginDisplayText } from '../../../../../shared/plugins/plugin-display-text'
 import { Fragment, useEffect, useMemo, useRef } from 'react'
-import { BadgeCheck } from 'lucide-react'
+import { SealCheck as BadgeCheck } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { pluginOfficialLabel } from '../presentation/plugin-official-label'

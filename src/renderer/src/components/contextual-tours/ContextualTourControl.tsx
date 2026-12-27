@@ -1,5 +1,13 @@
 import type { JSX } from 'react'
-import { Code2, Highlighter, KeyRound, Languages, Pipette, Puzzle, ShieldCheck } from 'lucide-react'
+import {
+  Code as Code2,
+  Highlighter,
+  Key as KeyRound,
+  Translate as Languages,
+  Eyedropper as Pipette,
+  PuzzlePiece as Puzzle,
+  ShieldCheck
+} from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { Switch } from '@/components/ui/switch'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -97,7 +105,7 @@ function BrowserExtensionIcons({ colored }: { colored: boolean }): JSX.Element {
               colored ? `${tile} text-white` : 'bg-muted text-muted-foreground'
             )}
           >
-            <Icon className="size-3.5" strokeWidth={2.25} />
+            <Icon className="size-3.5" />
           </span>
         ))}
         <span className="mx-0.5 h-5 w-px bg-border" />

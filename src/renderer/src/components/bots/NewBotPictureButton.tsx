@@ -3,7 +3,7 @@
 // picker shares: a decode outlives the popover, and the newest picture wins across both. The dialog's
 // Generate face is shared the same way: a run goes on with the popover closed, a spinner in the badge.
 import React, { useEffect, useId, useRef, useState } from 'react'
-import { CircleAlert, Pencil } from 'lucide-react'
+import { WarningCircle as CircleAlert, Pencil } from '@phosphor-icons/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'

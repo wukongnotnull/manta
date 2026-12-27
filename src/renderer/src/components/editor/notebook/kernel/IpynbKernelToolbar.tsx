@@ -1,15 +1,15 @@
 // @protected-copy
 import { useEffect, useState } from 'react'
 import {
-  ChevronDown,
+  CaretDown as ChevronDown,
   Eraser,
   FastForward,
   FolderOpen,
-  Loader2,
+  Spinner as Loader2,
   Plus,
-  RotateCcw,
+  ArrowCounterClockwise as RotateCcw,
   Square
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {

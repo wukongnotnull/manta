@@ -1,6 +1,13 @@
 import { usageFailureMessage } from './usage-failure-message'
 import { useUsageObservation } from '../../store/slices/usage/use-usage-observation'
-import { Activity, CalendarDays, DatabaseZap, FolderKanban, Sigma, Sparkles } from 'lucide-react'
+import {
+  Pulse as Activity,
+  CalendarBlank as CalendarDays,
+  Database as DatabaseZap,
+  Kanban as FolderKanban,
+  Sigma,
+  Sparkle as Sparkles
+} from '@phosphor-icons/react'
 import type {
   DevinUsageRange,
   DevinUsageScope

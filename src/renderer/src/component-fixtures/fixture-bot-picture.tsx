@@ -235,8 +235,8 @@ export function shownField(): HTMLTextAreaElement | null {
 
 /** Presses the action row's Generate; the rows cross-fade over 300 ms. */
 export async function pressGenerate(): Promise<void> {
-  document
-    .querySelector<HTMLButtonElement>('button[aria-pressed="false"]:has(.lucide-sparkles)')
+  Array.from(document.querySelectorAll<HTMLButtonElement>('button[aria-pressed="false"]'))
+    .find((button) => button.textContent?.includes('Generate'))
     ?.click()
   await settle(400)
 }

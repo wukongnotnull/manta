@@ -1,6 +1,13 @@
 // @protected-copy: used in security-surface setup dialogs
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ChevronDown, Copy, ExternalLink, Globe, Monitor, Server } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  Globe,
+  Monitor,
+  HardDrives as Server
+} from '@phosphor-icons/react'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'

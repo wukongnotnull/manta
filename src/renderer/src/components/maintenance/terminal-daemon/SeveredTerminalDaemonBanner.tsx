@@ -1,5 +1,10 @@
 import React from 'react'
-import { LoaderCircle, RotateCw, TriangleAlert, X } from 'lucide-react'
+import {
+  SpinnerGap as LoaderCircle,
+  ArrowClockwise as RotateCw,
+  Warning as TriangleAlert,
+  X
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {

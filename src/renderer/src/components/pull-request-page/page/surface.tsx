@@ -1,12 +1,12 @@
 import { getTaskSourceCacheScope } from '../../../../../shared/work-items/task-source-context'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import {
-  CircleDot,
+  Circle as CircleDot,
   GitMerge,
   GitPullRequest,
-  GitPullRequestClosed,
-  GitPullRequestDraft
-} from 'lucide-react'
+  GitPullRequest as GitPullRequestClosed,
+  GitPullRequest as GitPullRequestDraft
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store/index'
 import { useAllWorktrees } from '@/store/slices/worktrees/listing/use-worktree-catalog'

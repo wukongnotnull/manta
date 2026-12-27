@@ -1,7 +1,7 @@
 import type { AutomationPageBack } from '../AutomationsPageFrame'
 import { AutomationWontFireNote } from './AutomationWontFireNote'
 import React from 'react'
-import { MessageSquare } from 'lucide-react'
+import { Chat as MessageSquare } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'

@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { ArrowLeft, ArrowRight, RefreshCw, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowClockwise as RefreshCw, X } from '@phosphor-icons/react'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'

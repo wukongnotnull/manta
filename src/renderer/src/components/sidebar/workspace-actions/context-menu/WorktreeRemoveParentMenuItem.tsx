@@ -1,6 +1,6 @@
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import React from 'react'
-import { FolderInput, Unlink } from 'lucide-react'
+import { Folder as FolderInput, LinkBreak as Unlink } from '@phosphor-icons/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import {
   botOfFolders,

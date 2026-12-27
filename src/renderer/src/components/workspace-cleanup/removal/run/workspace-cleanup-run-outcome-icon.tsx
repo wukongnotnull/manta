@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, InfoIcon, TriangleAlert } from 'lucide-react'
+import { Check, Info as InfoIcon, Warning as TriangleAlert } from '@phosphor-icons/react'
 
 export function WorkspaceCleanupRunOutcomeIcon({
   hasFailures,

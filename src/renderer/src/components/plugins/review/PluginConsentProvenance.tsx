@@ -1,4 +1,4 @@
-import { BadgeCheck, Info } from 'lucide-react'
+import { SealCheck as BadgeCheck, Info } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { Badge } from '../../ui/badge'

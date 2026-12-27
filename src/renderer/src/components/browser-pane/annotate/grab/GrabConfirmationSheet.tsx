@@ -1,4 +1,4 @@
-import { Copy, Image, MessageSquarePlus, X } from 'lucide-react'
+import { Copy, Image, Chat as MessageSquarePlus, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import type { BrowserGrabPayload } from '../../../../../../shared/browser/element-grab/browser-grab-types'

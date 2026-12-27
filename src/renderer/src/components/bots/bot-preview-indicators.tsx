@@ -1,4 +1,8 @@
-import { ChevronLeft, ChevronRight, CircleDashed } from 'lucide-react'
+import {
+  CaretLeft as ChevronLeft,
+  CaretRight as ChevronRight,
+  CircleDashed
+} from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import { useTranslate } from '@/i18n/use-translate'

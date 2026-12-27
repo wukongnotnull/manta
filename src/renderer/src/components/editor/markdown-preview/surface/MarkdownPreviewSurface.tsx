@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import 'katex/dist/katex.min.css'
 import '@/assets/markdown-preview.css'
 import { useCallback, useMemo, useState, type RefObject } from 'react'

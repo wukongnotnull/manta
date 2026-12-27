@@ -1,5 +1,5 @@
 import React from 'react'
-import { MessageSquare } from 'lucide-react'
+import { Chat as MessageSquare } from '@phosphor-icons/react'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { basename, dirname, joinGitFilePath } from '@/lib/path'
 import { cn } from '@/lib/class-names'

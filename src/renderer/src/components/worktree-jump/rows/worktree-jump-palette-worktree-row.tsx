@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Server, ServerOff } from 'lucide-react'
+import { HardDrives as Server, HardDrives as ServerOff } from '@phosphor-icons/react'
 import { CommandItem } from '@/components/ui/command'
 import { PaletteWorktreeStatusDot } from '@/components/cmd-j/palette-live-status'
 import { RepoBadgeMark } from '@/components/repo/RepoBadgeLabel'

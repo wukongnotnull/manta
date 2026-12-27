@@ -1,4 +1,4 @@
-import { RotateCw, X } from 'lucide-react'
+import { ArrowClockwise as RotateCw, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { PaneProcessExit } from './pane-process-exit'

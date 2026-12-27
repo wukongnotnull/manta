@@ -2,7 +2,14 @@
 // faces) opening its member list, its name, a counts-only line, then the filter, gear and more.
 import { Suspense, useState } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
-import { ChevronDown, MessageSquare, MoreHorizontal, Settings, Trash2, Users } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Chat as MessageSquare,
+  DotsThree as MoreHorizontal,
+  Gear as Settings,
+  Trash as Trash2,
+  Users
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {

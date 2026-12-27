@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import type { ProjectOnePasswordConnector } from '../../../../../../shared/project/project-types'
 import { openSystemHttpLink } from '@/lib/browser/navigation/http-link-routing'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'

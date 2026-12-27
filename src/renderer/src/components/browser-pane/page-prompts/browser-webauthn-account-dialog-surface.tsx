@@ -1,4 +1,4 @@
-import { KeyRound } from 'lucide-react'
+import { Key as KeyRound } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/button'

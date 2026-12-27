@@ -1,4 +1,4 @@
-import { Mic, Square } from 'lucide-react'
+import { Microphone as Mic, Square } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

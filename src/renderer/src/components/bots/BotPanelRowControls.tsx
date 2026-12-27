@@ -1,5 +1,10 @@
 import { createContext, Fragment, useContext } from 'react'
-import { CircleAlert, CircleX, MoreHorizontal, Pause } from 'lucide-react'
+import {
+  WarningCircle as CircleAlert,
+  XCircle as CircleX,
+  DotsThree as MoreHorizontal,
+  Pause
+} from '@phosphor-icons/react'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import { Button } from '@/components/ui/button'
 import {

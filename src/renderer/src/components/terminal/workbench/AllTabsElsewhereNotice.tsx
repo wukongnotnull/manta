@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useMoveBackAction } from '@/app-shell/chrome/window-move-back-action'

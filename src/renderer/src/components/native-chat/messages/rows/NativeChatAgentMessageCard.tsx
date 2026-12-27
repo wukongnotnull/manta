@@ -1,6 +1,6 @@
 import { useContext, useMemo } from 'react'
 import { NativeChatBotFindUnfoldedContext } from '../../viewport/find/native-chat-find-query'
-import { ListTodo, SquareTerminal } from 'lucide-react'
+import { ListChecks as ListTodo, Terminal as SquareTerminal } from '@phosphor-icons/react'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { useBotItemOwnerName } from '@/lib/bot-item-owner-name'

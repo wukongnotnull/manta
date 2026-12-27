@@ -2,15 +2,15 @@ import React, { useMemo } from 'react'
 import {
   AppWindow,
   Bell,
-  BellMinus,
-  BellOff,
-  BellRing,
-  LogIn,
+  Bell as BellMinus,
+  BellSlash as BellOff,
+  BellRinging as BellRing,
+  SignIn as LogIn,
   Pause,
   Play,
-  SquareArrowOutUpRight,
-  Trash2
-} from 'lucide-react'
+  ArrowSquareOut as SquareArrowOutUpRight,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import {

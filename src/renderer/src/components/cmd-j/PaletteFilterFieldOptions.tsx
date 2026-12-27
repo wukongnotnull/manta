@@ -2,7 +2,11 @@ import { Button } from '@/components/ui/button'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { Check, ChevronLeft, SearchIcon } from 'lucide-react'
+import {
+  Check,
+  CaretLeft as ChevronLeft,
+  MagnifyingGlass as SearchIcon
+} from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type { PaletteFilterOption } from './palette-filter-options'

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Power } from 'lucide-react'
+import { Power } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import type { ActivityBarPosition } from '../../../../../shared/ui-chrome/ui-chrome-types'
 import {

@@ -7,7 +7,13 @@ import { BotTurnedOffLine } from '@/components/bots/BotTurnedOffLine'
 import { nativeChatBotCard } from '../../native-chat-bot-cards'
 import { nativeChatSwitchNoticeText } from './native-chat-switch-notice-text'
 import { NativeChatPermissionNextMessageRow } from './NativeChatPermissionNextMessageRow'
-import { AlertCircle, AlertTriangle, Globe, Info, Notebook } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  Warning as AlertTriangle,
+  Globe,
+  Info,
+  Notebook
+} from '@phosphor-icons/react'
 import { NativeChatForkedFromRow } from './NativeChatForkedFromRow'
 import { NativeChatHarnessSwitchedRow } from './NativeChatHarnessSwitchedRow'
 import { NativeChatAutomaticSwitchRow } from '../reasoning/NativeChatSwitchingAccountsLine'

@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { CircleAlert, CircleCheck, Clock3, Download, Loader2 } from 'lucide-react'
+import {
+  WarningCircle as CircleAlert,
+  CheckCircle as CircleCheck,
+  Clock as Clock3,
+  Download,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { appUpdateNotice } from '@/components/status-bar/attention/attention-update-notices'

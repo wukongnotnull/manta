@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Globe } from 'lucide-react'
+import { Globe } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'

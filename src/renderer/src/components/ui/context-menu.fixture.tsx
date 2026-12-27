@@ -1,4 +1,4 @@
-import { Copy, FolderOpen, Pencil, Trash2 } from 'lucide-react'
+import { Copy, FolderOpen, Pencil, Trash as Trash2 } from '@phosphor-icons/react'
 import { FixtureCodeBackdrop } from '../../component-fixtures/FixtureCodeBackdrop'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import {

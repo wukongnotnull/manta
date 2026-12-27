@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react'
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react'
-import { Bot, BotOff } from 'lucide-react'
+import { Robot as Bot, Robot as BotOff } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { botChatIdLabel, botMentionTokens } from '../../../../../../shared/bots/bot-mention-context'
 import {

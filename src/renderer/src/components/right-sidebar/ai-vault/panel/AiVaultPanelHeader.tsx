@@ -1,6 +1,11 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import type { KeyboardEvent, ReactNode, Ref } from 'react'
-import { LoaderCircle, RefreshCw, Search, X } from 'lucide-react'
+import {
+  SpinnerGap as LoaderCircle,
+  ArrowClockwise as RefreshCw,
+  MagnifyingGlass as Search,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type {

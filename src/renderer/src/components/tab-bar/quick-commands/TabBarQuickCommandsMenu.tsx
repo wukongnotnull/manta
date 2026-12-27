@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { ChevronDown, Play } from 'lucide-react'
+import { CaretDown as ChevronDown, Play } from '@phosphor-icons/react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -135,7 +135,7 @@ export function TabBarQuickCommandsMenu({
                   )
             }
           >
-            <Play className="size-3 shrink-0" fill="currentColor" strokeWidth={0} />
+            <Play className="size-3 shrink-0" fill="currentColor" />
             {/* Why: keyed to the strip's width, not focus, so narrow split groups stay icon-only without reflowing. */}
             <span className="max-w-[160px] truncate text-[12px] font-medium @max-[480px]/tab-strip:hidden">
               {mostRecent?.command.label ??
@@ -181,7 +181,7 @@ export function TabBarQuickCommandsMenu({
                 onPointerEnter={allowMoreCommandsTooltip}
                 onBlur={allowMoreCommandsTooltip}
               >
-                <ChevronDown className="size-3" strokeWidth={2.5} />
+                <ChevronDown className="size-3" />
               </button>
             </DropdownMenuTrigger>
           </TooltipTrigger>

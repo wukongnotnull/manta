@@ -1,6 +1,13 @@
 import { usageFailureMessage } from './usage-failure-message'
 import { useUsageObservation } from '../../store/slices/usage/use-usage-observation'
-import { Activity, Brain, Coins, DatabaseZap, FolderKanban, Sparkles } from 'lucide-react'
+import {
+  Pulse as Activity,
+  Brain,
+  Coins,
+  Database as DatabaseZap,
+  Kanban as FolderKanban,
+  Sparkle as Sparkles
+} from '@phosphor-icons/react'
 import type {
   CodexUsageRange,
   CodexUsageScope

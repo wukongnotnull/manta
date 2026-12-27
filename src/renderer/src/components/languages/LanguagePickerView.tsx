@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef } from 'react'
 import {
-  AlertCircle,
+  WarningCircle as AlertCircle,
   ArrowLeft,
   Info,
-  MessageSquarePlus,
-  Puzzle,
-  RotateCw,
-  Search
-} from 'lucide-react'
+  Chat as MessageSquarePlus,
+  PuzzlePiece as Puzzle,
+  ArrowClockwise as RotateCw,
+  MagnifyingGlass as Search
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'

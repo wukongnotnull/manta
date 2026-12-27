@@ -1,4 +1,4 @@
-import { Smartphone } from 'lucide-react'
+import { DeviceMobile as Smartphone } from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { PairedMobileDevice } from './paired-mobile-devices'
 import { LegacyEncryptionNotice } from '../settings/legacy-encryption-notice'

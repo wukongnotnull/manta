@@ -1,4 +1,4 @@
-import { Check, FileCode2 } from 'lucide-react'
+import { Check, FileCode as FileCode2 } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useClipboardTextCopyFeedback } from '@/hooks/clipboard/use-clipboard-text-copy-feedback'

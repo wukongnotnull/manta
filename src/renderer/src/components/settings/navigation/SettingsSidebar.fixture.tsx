@@ -1,26 +1,26 @@
 import {
   Bell,
-  Bot,
+  Robot as Bot,
   Cpu,
-  FolderTree,
+  FolderSimple as FolderTree,
   GitBranch,
   Globe,
-  KeyRound,
+  Key as KeyRound,
   Keyboard,
-  MessageSquare,
+  Chat as MessageSquare,
   Network,
   Palette,
   Plug,
-  Puzzle,
-  Server,
-  Settings,
-  Share2,
+  PuzzlePiece as Puzzle,
+  HardDrives as Server,
+  Gear as Settings,
+  ShareNetwork as Share2,
   Shield,
-  Smartphone,
-  Sparkles,
+  DeviceMobile as Smartphone,
+  Sparkle as Sparkles,
   Terminal,
   Wrench
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { useTranslate } from '@/i18n/use-translate'

@@ -2,8 +2,14 @@ import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
 import { shallow } from '@/store/shallow'
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useCallback, useRef, useState } from 'react'
-import { FilePlus, Globe, Smartphone, TerminalSquare, X } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import {
+  FilePlus,
+  Globe,
+  DeviceMobile as Smartphone,
+  Terminal as TerminalSquare,
+  X
+} from '@phosphor-icons/react'
+import type { Icon as LucideIcon } from '@phosphor-icons/react'
 import { useAppStore } from '../../../store/index'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { isImeCompositionKeyDown } from '@/lib/text-input/ime/ime-composition-keyboard-event'

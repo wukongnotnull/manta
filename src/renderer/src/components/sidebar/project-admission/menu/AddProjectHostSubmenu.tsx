@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { ChevronRight, Circle, Loader2, Plus } from 'lucide-react'
+import { CaretRight as ChevronRight, Circle, Spinner as Loader2, Plus } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenuItem,

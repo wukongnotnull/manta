@@ -5,7 +5,7 @@ import {
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import type React from 'react'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { LoaderCircle, Search } from 'lucide-react'
+import { SpinnerGap as LoaderCircle, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { filterEntries, type DirEntry } from './remote-file-browser-entry-actions'

@@ -1,13 +1,13 @@
 import {
   Copy,
-  Maximize2,
-  Minimize2,
-  PanelBottomClose,
-  PanelsTopLeft,
-  PanelRightClose,
+  ArrowsOutSimple as Maximize2,
+  ArrowsInSimple as Minimize2,
+  CaretDown as PanelBottomClose,
+  Layout as PanelsTopLeft,
+  SidebarSimple as PanelRightClose,
   Pencil,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,

@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import React, { useCallback, useMemo, useState } from 'react'
-import { ChevronRight, Plus, Unplug } from 'lucide-react'
+import { CaretRight as ChevronRight, Plus, Plug as Unplug } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'

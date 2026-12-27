@@ -5,7 +5,7 @@ import type { PublicKnownRuntimeEnvironment } from '../../../../../../shared/rem
 import type { NewWorkspaceProjectOption } from '@/lib/workspace/creation/new-workspace-project-options'
 import type { ProjectHostSetupOption } from '@/lib/workspace/creation/project-host-setup-options'
 import { NewWorkspaceComposerProjectSection } from '@/components/new-workspace/composer/NewWorkspaceComposerProjectSection'
-import { FolderPlus } from 'lucide-react'
+import { FolderPlus } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { AddProjectMenu } from './AddProjectMenu'
 
@@ -121,7 +121,7 @@ function SidebarHeaderFrame(): React.JSX.Element {
           onOpenEntryRequest={() => {}}
         >
           <Button variant="ghost-muted" size="icon-xs" type="button" aria-label="Add project">
-            <FolderPlus className="size-3.5" strokeWidth={2.25} />
+            <FolderPlus className="size-3.5" />
           </Button>
         </AddProjectMenu>
       </div>

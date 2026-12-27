@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderX } from 'lucide-react'
+import { FolderMinus as FolderX } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import {

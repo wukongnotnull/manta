@@ -1,5 +1,5 @@
 import { shallow } from '@/store/shallow'
-import { MessagesSquare } from 'lucide-react'
+import { Chats as MessagesSquare } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

@@ -2,7 +2,7 @@
 // The expired-token step: this desktop's own working sign-in first when it has one, else a short paste.
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Info } from 'lucide-react'
+import { Info } from '@phosphor-icons/react'
 import { isMac } from '@/app-shell/chrome/app-window-chrome'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'

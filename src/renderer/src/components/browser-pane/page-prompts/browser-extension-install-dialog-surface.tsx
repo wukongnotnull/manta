@@ -1,4 +1,4 @@
-import { Puzzle } from 'lucide-react'
+import { PuzzlePiece as Puzzle } from '@phosphor-icons/react'
 import { useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/button'

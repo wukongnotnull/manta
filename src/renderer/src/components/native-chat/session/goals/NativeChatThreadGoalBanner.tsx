@@ -1,5 +1,12 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, Goal, Pause, Play, Trash2 } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  CaretUp as ChevronUp,
+  Target as Goal,
+  Pause,
+  Play,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useNow } from '@/lib/window-activity/use-now'

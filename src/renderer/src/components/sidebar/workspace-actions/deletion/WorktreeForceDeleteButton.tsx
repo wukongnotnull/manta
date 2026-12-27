@@ -1,6 +1,6 @@
 // @protected-copy scope=file
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'

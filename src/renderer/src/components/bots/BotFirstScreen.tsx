@@ -1,5 +1,10 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Check, LoaderCircle, RotateCcw, X } from 'lucide-react'
+import {
+  Check,
+  SpinnerGap as LoaderCircle,
+  ArrowCounterClockwise as RotateCcw,
+  X
+} from '@phosphor-icons/react'
 import { botTarget } from '@/lib/bot-hosts'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'

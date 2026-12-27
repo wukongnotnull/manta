@@ -1,5 +1,11 @@
 import React from 'react'
-import { Check, ChevronDown, ChevronUp, Copy, TriangleAlert } from 'lucide-react'
+import {
+  Check,
+  CaretDown as ChevronDown,
+  CaretUp as ChevronUp,
+  Copy,
+  Warning as TriangleAlert
+} from '@phosphor-icons/react'
 import { useCopyFeedbackState } from '@/components/right-sidebar/source-control/notes/copy-feedback'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'

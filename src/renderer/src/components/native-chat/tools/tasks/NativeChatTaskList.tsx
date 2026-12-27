@@ -1,12 +1,12 @@
 import {
   Circle,
-  CircleCheck,
-  CircleDot,
-  CircleMinus,
-  CircleX,
-  ChevronRight,
+  CheckCircle as CircleCheck,
+  Circle as CircleDot,
+  MinusCircle as CircleMinus,
+  XCircle as CircleX,
+  CaretRight as ChevronRight,
   ListChecks
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'

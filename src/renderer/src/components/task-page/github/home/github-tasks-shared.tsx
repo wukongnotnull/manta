@@ -3,7 +3,7 @@ import { formatRelativeTime } from '../../task-page-source-context'
 import { cn } from '@/lib/class-names'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from '@phosphor-icons/react'
 
 export { formatRelativeTime }
 

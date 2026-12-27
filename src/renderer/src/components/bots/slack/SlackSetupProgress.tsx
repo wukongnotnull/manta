@@ -1,5 +1,5 @@
 // @protected-copy: drawn inside the security-surface setup dialog
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { SlackHandOffConfirm } from './slack-hand-off-parts'
 

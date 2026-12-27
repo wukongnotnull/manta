@@ -1,5 +1,10 @@
 import React, { useCallback, useMemo } from 'react'
-import { LoaderCircle, GitMerge, ChevronDown, GitPullRequestClosed } from 'lucide-react'
+import {
+  SpinnerGap as LoaderCircle,
+  GitMerge,
+  CaretDown as ChevronDown,
+  GitPullRequest as GitPullRequestClosed
+} from '@phosphor-icons/react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'

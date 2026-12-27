@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Copy } from 'lucide-react'
+import { Copy } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { classifyRemotePairingHostname } from '../../../../../../shared/remote-runtime/pairing/remote-pairing-address'
 import { joinSentences } from '../../../../../../shared/text/sentence-joining'

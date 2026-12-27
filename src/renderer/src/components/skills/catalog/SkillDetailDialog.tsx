@@ -1,4 +1,9 @@
-import { ClipboardCopy, FolderOpen, Share2, Trash2 } from 'lucide-react'
+import {
+  Clipboard as ClipboardCopy,
+  FolderOpen,
+  ShareNetwork as Share2,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {

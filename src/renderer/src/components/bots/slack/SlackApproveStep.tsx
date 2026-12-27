@@ -2,7 +2,7 @@
 // A paired computer's app is made: open Slack's approval page in a browser, or copy its link for
 // another device. Slack returns to Orca Cloud, never to a computer, so either way finishes it.
 import React from 'react'
-import { Check, Copy, Loader2 } from 'lucide-react'
+import { Check, Copy, Spinner as Loader2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'

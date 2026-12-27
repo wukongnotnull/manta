@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { CheckIcon, MinusIcon } from 'lucide-react'
+import { Check as CheckIcon, Minus as MinusIcon } from '@phosphor-icons/react'
 import * as CheckboxPrimitive from 'radix-ui/checkbox'
 
 import { cn } from '@/lib/class-names'

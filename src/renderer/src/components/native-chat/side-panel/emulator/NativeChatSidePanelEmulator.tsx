@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Smartphone } from 'lucide-react'
+import { DeviceMobile as Smartphone } from '@phosphor-icons/react'
 import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
 import { useTranslate } from '@/i18n/use-translate'
 

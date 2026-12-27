@@ -1,5 +1,11 @@
 import React, { useCallback, useId, useLayoutEffect, useRef, useState } from 'react'
-import { ChevronDown, Plus, Puzzle, Trash2, Wrench } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Plus,
+  PuzzlePiece as Puzzle,
+  Trash as Trash2,
+  Wrench
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

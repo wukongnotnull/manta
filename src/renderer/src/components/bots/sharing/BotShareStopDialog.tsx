@@ -1,6 +1,6 @@
 // Stop sharing a link whose bot isn't on this computer, confirmed: the link stops working.
 import { useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {

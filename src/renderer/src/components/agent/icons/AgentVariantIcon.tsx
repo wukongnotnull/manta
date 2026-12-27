@@ -1,4 +1,4 @@
-import { Users } from 'lucide-react'
+import { Users } from '@phosphor-icons/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 

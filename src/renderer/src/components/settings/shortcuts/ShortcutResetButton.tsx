@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { RotateCcw } from 'lucide-react'
+import { ArrowCounterClockwise as RotateCcw } from '@phosphor-icons/react'
 import type { KeybindingActionId } from '../../../../../shared/keybindings/types'
 import { Button } from '../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'

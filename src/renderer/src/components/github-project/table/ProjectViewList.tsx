@@ -1,6 +1,11 @@
 import { Button } from '@/components/ui/button'
 import React, { useCallback, useMemo, useState } from 'react'
-import { ArrowDown, ArrowUp, ArrowUpDown, Columns3 } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowsDownUp as ArrowUpDown,
+  Columns as Columns3
+} from '@phosphor-icons/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Checkbox } from '@/components/ui/checkbox'
 import { cn } from '@/lib/class-names'

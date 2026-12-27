@@ -1,6 +1,6 @@
 // @protected-copy: iMessage account, access and actions
 import { useEffect, useState } from 'react'
-import { MessageCircle } from 'lucide-react'
+import { ChatCircle as MessageCircle } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'

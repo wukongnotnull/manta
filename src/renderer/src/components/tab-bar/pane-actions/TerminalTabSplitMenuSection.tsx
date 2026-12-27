@@ -6,7 +6,11 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger
 } from '@/components/ui/context-menu'
-import { PanelBottomClose, PanelRightClose, SquareTerminal } from 'lucide-react'
+import {
+  CaretDown as PanelBottomClose,
+  SidebarSimple as PanelRightClose,
+  Terminal as SquareTerminal
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { TabWorkspaceLayoutMenuSection } from './TabWorkspaceLayoutMenuSection'
 import { requestActiveTerminalPaneSplit } from './request-active-terminal-pane-split'

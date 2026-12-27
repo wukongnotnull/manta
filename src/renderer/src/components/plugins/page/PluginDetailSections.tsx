@@ -1,4 +1,9 @@
-import { AlertTriangle, Check, Loader2, ShieldCheck } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  Check,
+  Spinner as Loader2,
+  ShieldCheck
+} from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { copyClipboardText } from '@/lib/clipboard/copy-clipboard-text'
 import type { PluginTrust } from '../presentation/plugin-access-profile'

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Copy, Search } from 'lucide-react'
+import { Copy, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { basename, dirname } from '@/lib/path'
 import { cn } from '@/lib/class-names'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'

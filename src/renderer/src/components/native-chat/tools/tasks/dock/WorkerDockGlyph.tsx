@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { SquareTerminal } from 'lucide-react'
+import { Terminal as SquareTerminal } from '@phosphor-icons/react'
 import { AgentQuestionIcon } from '@/components/agent/status/AgentQuestionIcon'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import { handleDotWaveAnimationStart } from '@/components/ui/shared-animation-clock'

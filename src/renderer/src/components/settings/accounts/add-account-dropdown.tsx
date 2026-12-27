@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Loader2, Plus } from 'lucide-react'
+import { Spinner as Loader2, Plus } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '../../ui/dropdown-menu'

@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useCallback, useRef, useState } from 'react'
-import { AlertTriangle, Check, Copy } from 'lucide-react'
+import { Warning as AlertTriangle, Check, Copy } from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'

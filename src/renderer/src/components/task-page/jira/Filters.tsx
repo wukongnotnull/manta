@@ -12,7 +12,12 @@ import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store/index'
 import { getJiraProjectSelectionKey } from '@/components/task-page/jira/task-page-jira-project-selection'
 import { useTranslate } from '@/i18n/use-translate'
-import { LoaderCircle, Plus, Search, X } from 'lucide-react'
+import {
+  SpinnerGap as LoaderCircle,
+  Plus,
+  MagnifyingGlass as Search,
+  X
+} from '@phosphor-icons/react'
 import { Input } from '@/components/ui/input'
 import { shouldSuppressEnterSubmit } from '@/lib/workspace/creation/new-workspace-enter-guard'
 import { JiraProjectPicker } from '@/components/task-page/jira/project-selection/jira-project-picker'

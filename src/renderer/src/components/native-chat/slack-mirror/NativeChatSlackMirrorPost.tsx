@@ -1,6 +1,6 @@
 // An Orca-typed message's post to its chat's Slack thread: the "You · Slack" tag once posted (just
 // "Slack" beside another person's sender tag), a muted line while posting, Retry or Dismiss on failure.
-import { AlertCircle } from 'lucide-react'
+import { WarningCircle as AlertCircle } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { SlackIcon } from '@/components/icons/SlackIcon'
 import { useTranslate } from '@/i18n/use-translate'

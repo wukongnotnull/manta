@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { SquareTerminal } from 'lucide-react'
+import { Terminal as SquareTerminal } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store'

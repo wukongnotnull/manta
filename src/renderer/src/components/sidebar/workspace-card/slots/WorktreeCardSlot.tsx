@@ -1,5 +1,5 @@
 import React from 'react'
-import { CircleX } from 'lucide-react'
+import { XCircle as CircleX } from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
 import { cn } from '@/lib/class-names'

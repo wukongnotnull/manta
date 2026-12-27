@@ -1,7 +1,7 @@
 // A template's detail: what it is, what its bot posts, what it does first, and what it comes with. Its
 // header (picture, name, line, Use template…) stays pinned; the rest scrolls under it.
 import { useState } from 'react'
-import { BadgeCheck } from 'lucide-react'
+import { SealCheck as BadgeCheck } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'

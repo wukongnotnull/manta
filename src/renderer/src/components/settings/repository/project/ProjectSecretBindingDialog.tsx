@@ -1,6 +1,6 @@
 import { useSubmitAttempt } from '@/components/ui/field-error'
 import { useRef, useState } from 'react'
-import { Lock } from 'lucide-react'
+import { Lock } from '@phosphor-icons/react'
 import type { ProjectSecretConnectorsConfig } from '../../../../../../shared/project/project-types'
 import type { ProjectSecretProviderKind } from '../../../../../../shared/project/secrets/project-secret-types'
 import { useTranslate } from '@/i18n/use-translate'

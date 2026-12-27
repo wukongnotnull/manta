@@ -1,5 +1,5 @@
 import { Fragment, type ReactElement, type ReactNode } from 'react'
-import { RefreshCw, SlidersHorizontal } from 'lucide-react'
+import { ArrowClockwise as RefreshCw, SlidersHorizontal } from '@phosphor-icons/react'
 import { Button } from '../ui/button'
 import {
   DropdownMenu,

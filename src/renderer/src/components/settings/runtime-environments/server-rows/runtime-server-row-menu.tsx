@@ -1,14 +1,14 @@
 import {
-  ArrowUpCircle,
+  ArrowCircleUp as ArrowUpCircle,
   Info,
   Monitor,
-  RefreshCw,
-  Server,
-  ServerOff,
+  ArrowClockwise as RefreshCw,
+  HardDrives as Server,
+  HardDrives as ServerOff,
   Star,
-  Trash2,
-  Waypoints
-} from 'lucide-react'
+  Trash as Trash2,
+  ShareNetwork as Waypoints
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   getUpdateCheckClickOptions,

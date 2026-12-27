@@ -1,14 +1,14 @@
 import { WorktreeRemoveParentMenuItem } from './WorktreeRemoveParentMenuItem'
 import {
-  CircleX,
+  XCircle as CircleX,
   Copy,
   FolderPlus,
-  FolderTree,
+  FolderSimple as FolderTree,
   Folders,
-  GitBranchPlus,
+  GitBranch as GitBranchPlus,
   GitFork,
-  Workflow
-} from 'lucide-react'
+  FlowArrow as Workflow
+} from '@phosphor-icons/react'
 import {
   DropdownMenuItem,
   DropdownMenuLabel,

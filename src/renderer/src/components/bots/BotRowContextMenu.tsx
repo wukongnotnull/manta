@@ -2,20 +2,20 @@ import React from 'react'
 import {
   AppWindow,
   Bell,
-  BellMinus,
-  BellOff,
-  BellRing,
+  Bell as BellMinus,
+  BellSlash as BellOff,
+  BellRinging as BellRing,
   Copy,
-  LogIn,
+  SignIn as LogIn,
   Pause,
   Pencil,
   Play,
-  Settings,
-  SquareArrowOutUpRight,
-  Trash2,
+  Gear as Settings,
+  ArrowSquareOut as SquareArrowOutUpRight,
+  Trash as Trash2,
   UserPlus,
   Users
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   ContextMenuContent,

@@ -1,5 +1,5 @@
 import type { RefObject } from 'react'
-import { ImageIcon } from 'lucide-react'
+import { Image as ImageIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { isScreenSubmitShortcut } from '@/lib/keyboard/screen-submit-shortcut'

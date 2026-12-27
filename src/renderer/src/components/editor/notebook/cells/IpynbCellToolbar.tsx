@@ -1,16 +1,16 @@
 // @protected-copy
 import type { ReactNode } from 'react'
 import {
-  ArrowDownToLine,
-  ArrowUpToLine,
+  ArrowLineDown as ArrowDownToLine,
+  ArrowLineUp as ArrowUpToLine,
   Clock,
-  Ellipsis,
-  Loader2,
-  MoveDown,
-  MoveUp,
+  DotsThree as Ellipsis,
+  Spinner as Loader2,
+  ArrowLineDown as MoveDown,
+  ArrowLineUp as MoveUp,
   Play,
-  Trash2
-} from 'lucide-react'
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

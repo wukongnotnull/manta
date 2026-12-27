@@ -1,4 +1,4 @@
-import { EyeOff } from 'lucide-react'
+import { EyeSlash as EyeOff } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

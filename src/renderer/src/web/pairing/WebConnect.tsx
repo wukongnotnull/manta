@@ -1,6 +1,12 @@
 import { pairedRuntimeConnectionFromOffer } from '../../../../shared/remote-runtime/pairing/paired-runtime-connection'
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
-import { Cable, Loader2, Server, ShieldAlert, Trash2 } from 'lucide-react'
+import {
+  CableCar as Cable,
+  Spinner as Loader2,
+  HardDrives as Server,
+  ShieldWarning as ShieldAlert,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'

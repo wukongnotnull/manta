@@ -6,7 +6,7 @@ import { buildAgentFeatureSkillInstallCommand } from '@/lib/skills/installation/
 import { buildSkillCommandForRuntime } from '../../../lib/skills/runtime/skill-runtime-command'
 import { WslAgentSkillSetupPanel } from './WslAgentSkillSetupPanel'
 import { useCallback } from 'react'
-import { Download, Loader2, RefreshCw } from 'lucide-react'
+import { Download, Spinner as Loader2, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { IntegrationStatusPill } from '../../integrations/presentation/integration-status-pill'
 import {
   SkillPlanStatusPill,

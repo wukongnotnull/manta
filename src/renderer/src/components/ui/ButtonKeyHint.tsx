@@ -1,5 +1,5 @@
 import React from 'react'
-import { CornerDownLeft } from 'lucide-react'
+import { ArrowBendDownLeft as CornerDownLeft } from '@phosphor-icons/react'
 
 /** Decorative submit-key badge; keep glyphs out of the button’s accessible name. */
 export function ButtonKeyHint({

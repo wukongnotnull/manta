@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cva } from 'class-variance-authority'
-import { CheckIcon, ChevronRightIcon, CircleIcon, MinusIcon } from 'lucide-react'
+import { Check, CaretRight, Circle, Minus } from '@phosphor-icons/react'
 import * as DropdownMenuPrimitive from 'radix-ui/dropdown-menu'
 import { useControllableState } from 'radix-ui/internal'
 
@@ -192,9 +192,9 @@ function DropdownMenuCheckboxItem({
       <span className={MENU_ITEM_INDICATOR_CLASS}>
         <DropdownMenuPrimitive.ItemIndicator>
           {checked === 'indeterminate' ? (
-            <MinusIcon className="size-3.5" />
+            <Minus className="size-3.5" />
           ) : (
-            <CheckIcon className="size-3.5" />
+            <Check className="size-3.5" />
           )}
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
@@ -229,9 +229,9 @@ function DropdownMenuRadioItem({
       <span className={MENU_ITEM_INDICATOR_CLASS}>
         <DropdownMenuPrimitive.ItemIndicator>
           {indicator === 'check' ? (
-            <CheckIcon className="size-3.5" />
+            <Check className="size-3.5" />
           ) : (
-            <CircleIcon className="size-2 fill-current" />
+            <Circle className="size-2 fill-current" />
           )}
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
@@ -338,7 +338,7 @@ function DropdownMenuSubTrigger({
       ) : (
         <>
           {children}
-          <ChevronRightIcon className={MENU_SUB_TRIGGER_CHEVRON_CLASS} />
+          <CaretRight className={MENU_SUB_TRIGGER_CHEVRON_CLASS} />
         </>
       )}
     </DropdownMenuPrimitive.SubTrigger>

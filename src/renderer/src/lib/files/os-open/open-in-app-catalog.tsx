@@ -1,5 +1,5 @@
 import type React from 'react'
-import { AppWindow } from 'lucide-react'
+import { AppWindow } from '@phosphor-icons/react'
 import type { OpenInApplication } from '../../../../../shared/ui-chrome/ui-chrome-types'
 import antigravityIconUrl from '../../../../../shared/agent-icons/antigravity.png?url'
 import cursorIconUrl from '../../../../../shared/agent-icons/cursor.png?url'

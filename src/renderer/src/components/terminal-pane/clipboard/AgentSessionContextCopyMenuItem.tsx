@@ -1,4 +1,4 @@
-import { ClipboardCopy } from 'lucide-react'
+import { Clipboard as ClipboardCopy } from '@phosphor-icons/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 

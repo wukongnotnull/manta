@@ -1,16 +1,16 @@
 import {
   Check,
-  ChevronDown,
+  CaretDown as ChevronDown,
   Code,
   Copy,
   Eye,
   FilePlus,
   FileText,
   FolderOpen,
-  LayoutList,
-  LoaderCircle,
-  Save
-} from 'lucide-react'
+  ListBullets as LayoutList,
+  SpinnerGap as LoaderCircle,
+  FloppyDisk as Save
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

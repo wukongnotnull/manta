@@ -1,5 +1,12 @@
 import React from 'react'
-import { ChevronDown, MessageSquare, Minus, Plus, Trash, Undo2 } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Chat as MessageSquare,
+  Minus,
+  Plus,
+  Trash,
+  ArrowUUpLeft as Undo2
+} from '@phosphor-icons/react'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { basename, dirname, joinGitFilePath } from '@/lib/path'
 import { cn } from '@/lib/class-names'

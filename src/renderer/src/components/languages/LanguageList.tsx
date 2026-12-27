@@ -1,5 +1,9 @@
 import { useId } from 'react'
-import { MessageSquarePlus, Puzzle, RotateCw } from 'lucide-react'
+import {
+  Chat as MessageSquarePlus,
+  PuzzlePiece as Puzzle,
+  ArrowClockwise as RotateCw
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'

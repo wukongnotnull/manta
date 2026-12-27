@@ -1,5 +1,10 @@
 import React from 'react'
-import { ChevronDown, ExternalLink, GitMerge, LoaderCircle } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  ArrowSquareOut as ExternalLink,
+  GitMerge,
+  SpinnerGap as LoaderCircle
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {

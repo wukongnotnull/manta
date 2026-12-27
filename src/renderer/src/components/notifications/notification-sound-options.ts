@@ -1,18 +1,18 @@
 import {
-  Activity,
-  AudioWaveform,
+  Pulse as Activity,
+  Waveform as AudioWaveform,
   Bell,
-  CircleDot,
+  Circle as CircleDot,
   FileAudio,
   Keyboard,
-  MousePointer2,
+  Cursor as MousePointer2,
   Radio,
-  Radar,
-  Volume1,
-  VolumeX,
-  Zap,
-  type LucideIcon
-} from 'lucide-react'
+  Scan as Radar,
+  SpeakerLow as Volume1,
+  SpeakerX as VolumeX,
+  Lightning as Zap,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { basename } from '@/lib/path'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { translate } from '@/i18n/i18n'

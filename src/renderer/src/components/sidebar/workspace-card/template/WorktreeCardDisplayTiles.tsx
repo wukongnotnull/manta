@@ -1,14 +1,14 @@
 import { useCallback } from 'react'
 import {
-  Bot,
+  Robot as Bot,
   Check,
-  CircleDot,
+  Circle as CircleDot,
   Folder,
   GitBranch,
   GitPullRequest,
   Radio,
-  StickyNote
-} from 'lucide-react'
+  Note as StickyNote
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'
@@ -155,7 +155,6 @@ export function WorktreeCardDisplayTiles({
               </span>
               <Check
                 aria-hidden="true"
-                strokeWidth={2.5}
                 className={cn(
                   'size-3 shrink-0 transition-[opacity,transform] duration-150 motion-reduce:transition-none',
                   checked ? 'scale-100 opacity-85' : 'scale-75 opacity-0'

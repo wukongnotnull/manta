@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Languages } from 'lucide-react'
+import { Translate as Languages } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { LanguagePickerDialog } from '@/components/languages/LanguagePickerDialog'
 import { currentFocusTarget, firstConnected } from '@/components/languages/focus-return'

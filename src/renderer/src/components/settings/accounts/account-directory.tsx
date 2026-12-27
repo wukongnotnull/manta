@@ -1,5 +1,10 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { ChevronDown, RefreshCw, Search, X } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  ArrowClockwise as RefreshCw,
+  MagnifyingGlass as Search,
+  X
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import { Button } from '../../ui/button'

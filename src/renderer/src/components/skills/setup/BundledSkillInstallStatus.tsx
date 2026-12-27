@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react'
+import { ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import type { BundledSkillUnsupportedReason } from '@/runtime/skills/bundled/runtime-bundled-skills-client'
 import { Button } from '../../ui/button'
 import { skillInstallResultLine } from './bundled-skill-setup-result-copy'

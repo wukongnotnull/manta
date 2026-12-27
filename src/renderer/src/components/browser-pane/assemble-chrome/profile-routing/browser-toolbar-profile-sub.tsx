@@ -1,4 +1,4 @@
-import { Check, Plus, UserRound } from 'lucide-react'
+import { Check, Plus, User as UserRound } from '@phosphor-icons/react'
 import {
   DropdownMenuItem,
   DropdownMenuPortal,

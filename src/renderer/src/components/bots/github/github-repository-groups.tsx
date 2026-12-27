@@ -1,6 +1,10 @@
 // @protected-copy: the repositories a bot can work in, shown in the GitHub setup's trust decision.
 import React, { useState } from 'react'
-import { BookMarked, Building2, ChevronRight } from 'lucide-react'
+import {
+  BookmarkSimple as BookMarked,
+  Buildings as Building2,
+  CaretRight as ChevronRight
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { ConnectorGitHubInstallation } from '../../../../../shared/connector-bot-github-contract'

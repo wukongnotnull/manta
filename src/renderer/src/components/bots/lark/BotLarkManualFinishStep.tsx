@@ -1,6 +1,6 @@
 // @protected-copy: drawn inside the security-surface setup dialog
 import React from 'react'
-import { ExternalLink, Loader2 } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, Spinner as Loader2 } from '@phosphor-icons/react'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'

@@ -3,15 +3,15 @@
 // Orca's own events stay one muted line on the rail, with no card.
 import { useContext, useState } from 'react'
 import {
-  AlarmClock,
-  AlarmClockOff,
-  ChevronRight,
+  Alarm as AlarmClock,
+  Alarm as AlarmClockOff,
+  CaretRight as ChevronRight,
   Hourglass,
   Link,
   Pencil,
   Plus,
-  UserRoundPen
-} from 'lucide-react'
+  User as UserRoundPen
+} from '@phosphor-icons/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'

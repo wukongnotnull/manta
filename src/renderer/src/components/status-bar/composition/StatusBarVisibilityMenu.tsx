@@ -1,4 +1,10 @@
-import { Activity, Blocks, GitCommitHorizontal, Plug, Server } from 'lucide-react'
+import {
+  Pulse as Activity,
+  SquaresFour as Blocks,
+  GitCommit as GitCommitHorizontal,
+  Plug,
+  HardDrives as Server
+} from '@phosphor-icons/react'
 import React from 'react'
 import {
   DropdownMenu,

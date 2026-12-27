@@ -1,6 +1,10 @@
 // The one line under the picture carousel: the upload hint, or the intake's result or error.
 import React from 'react'
-import { ArrowDownToLine, Check, CircleAlert } from 'lucide-react'
+import {
+  ArrowLineDown as ArrowDownToLine,
+  Check,
+  WarningCircle as CircleAlert
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { BotAvatarIntakeError } from './bot-avatar-intake'

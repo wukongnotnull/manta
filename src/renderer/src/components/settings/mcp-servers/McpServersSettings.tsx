@@ -2,7 +2,7 @@
 // MCP servers (an older Orca, or one with them off) or is offline says so instead.
 import { SettingsSubpageHeading } from '@/components/settings/navigation/SettingsBackButton'
 import React, { useCallback } from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { Spinner as Loader2, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'

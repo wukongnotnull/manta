@@ -8,21 +8,21 @@ import {
 import { Fragment } from 'react'
 import { isWorkspaceScopedPluginContext } from '../../../../../shared/plugins/contributions/plugin-command-contribution'
 import {
-  Blocks,
+  SquaresFour as Blocks,
   Command,
   FileCode,
   FilePlus,
   Highlighter,
-  Languages,
+  Translate as Languages,
   Palette,
-  PanelBottom,
-  PanelRight,
-  PenTool,
+  Layout as PanelBottom,
+  SidebarSimple as PanelRight,
+  PenNib as PenTool,
   Plug,
-  Server,
-  SquareTerminal,
-  Type
-} from 'lucide-react'
+  HardDrives as Server,
+  Terminal as SquareTerminal,
+  TextT as Type
+} from '@phosphor-icons/react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import type { PluginMarketplaceHostInstallPreview } from '../../../../../preload/api/plugins/plugin-host-api'
 import { formatKeybinding } from '../../../../../shared/keybindings/formatting'

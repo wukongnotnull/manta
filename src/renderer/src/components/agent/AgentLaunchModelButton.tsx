@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ChevronDown, Zap } from 'lucide-react'
+import { CaretDown as ChevronDown, Lightning as Zap } from '@phosphor-icons/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'

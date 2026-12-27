@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import React from 'react'
-import { ChevronRight, ArrowUp, Home } from 'lucide-react'
+import { CaretRight as ChevronRight, ArrowUp, House as Home } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import {

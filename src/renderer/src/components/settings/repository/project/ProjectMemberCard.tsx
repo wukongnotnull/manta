@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { ExternalLink, Folder, GitBranch, Globe, Trash2 } from 'lucide-react'
+import {
+  ArrowSquareOut as ExternalLink,
+  Folder,
+  GitBranch,
+  Globe,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import type { ProjectMember } from '../../../../../../shared/project/project-types'
 import { openSystemHttpLink } from '@/lib/browser/navigation/http-link-routing'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'

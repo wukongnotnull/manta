@@ -1,5 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FolderPlus, Loader2, PanelRight } from 'lucide-react'
+import { FolderPlus, Spinner as Loader2, SidebarSimple as PanelRight } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'

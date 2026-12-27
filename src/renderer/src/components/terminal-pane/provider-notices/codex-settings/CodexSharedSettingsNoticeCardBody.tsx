@@ -1,4 +1,4 @@
-import { Info } from 'lucide-react'
+import { Info } from '@phosphor-icons/react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../ui/card'
 import { NoticeCloseButton } from '../../../ui/notice-close-button'
 import { useTranslate } from '@/i18n/use-translate'

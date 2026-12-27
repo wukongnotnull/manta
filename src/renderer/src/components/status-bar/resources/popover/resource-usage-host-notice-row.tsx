@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Download, ServerOff } from 'lucide-react'
+import { Download, HardDrives as ServerOff } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'

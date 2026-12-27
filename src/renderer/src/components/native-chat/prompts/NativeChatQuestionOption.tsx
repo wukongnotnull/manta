@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -81,7 +81,7 @@ export function NativeChatQuestionOption({
                 : 'bg-chat-composer-surface ring-1 ring-inset ring-question-option-border'
             )}
           >
-            {selected ? <Check className="size-3.5" strokeWidth={3} /> : badge}
+            {selected ? <Check className="size-3.5" /> : badge}
           </span>
           <span className="min-w-0">
             <span className="block break-words text-sm font-medium">

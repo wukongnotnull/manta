@@ -1,4 +1,4 @@
-import { MessageSquare, SquareTerminal } from 'lucide-react'
+import { Chat as MessageSquare, Terminal as SquareTerminal } from '@phosphor-icons/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useTranslate } from '@/i18n/use-translate'
 import { chatUnavailableLabel, entrySetupLabel } from './launch-menu/agent-menu-row-presentation'

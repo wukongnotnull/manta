@@ -1,6 +1,6 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import { useEffect, useRef, useState } from 'react'
-import { Eye, Pencil } from 'lucide-react'
+import { Eye, Pencil } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuContent,

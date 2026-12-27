@@ -1,5 +1,11 @@
 import React from 'react'
-import { AlertTriangle, Ellipsis, RefreshCw, RotateCw, Trash2 } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  DotsThree as Ellipsis,
+  ArrowClockwise as RefreshCw,
+  ArrowClockwise as RotateCw,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

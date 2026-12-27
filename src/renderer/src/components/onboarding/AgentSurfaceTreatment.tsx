@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import * as RadioGroupPrimitive from 'radix-ui/radio-group'
 import { RadioGroupItemSlot } from '@/components/ui/radio-group'
@@ -81,7 +81,7 @@ export function AgentSurfaceTreatment({
                   aria-hidden="true"
                   className="grid size-4 place-items-center rounded-full border border-input group-aria-checked:border-foreground group-aria-checked:bg-foreground group-aria-checked:text-background"
                 >
-                  {agentSurface === value && <Check className="size-2.5" strokeWidth={3.5} />}
+                  {agentSurface === value && <Check className="size-2.5" />}
                 </span>
                 <span className="col-span-full text-xs leading-relaxed font-normal text-muted-foreground">
                   {description}

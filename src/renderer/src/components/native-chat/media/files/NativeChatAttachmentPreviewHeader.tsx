@@ -3,12 +3,12 @@ import {
   Check,
   Copy,
   Download,
-  ExternalLink,
-  FileCode2,
+  ArrowSquareOut as ExternalLink,
+  FileCode as FileCode2,
   Globe,
-  MoreHorizontal,
+  DotsThree as MoreHorizontal,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { Button } from '@/components/ui/button'
 import { DialogClose, DialogTitle } from '@/components/ui/dialog'

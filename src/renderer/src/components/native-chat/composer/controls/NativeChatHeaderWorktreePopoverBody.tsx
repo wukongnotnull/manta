@@ -1,5 +1,11 @@
 import { useId } from 'react'
-import { Check, FolderGit2, GitFork, Laptop, Search } from 'lucide-react'
+import {
+  Check,
+  FolderSimple as FolderGit2,
+  GitFork,
+  Laptop,
+  MagnifyingGlass as Search
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'

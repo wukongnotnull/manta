@@ -1,5 +1,12 @@
 import type React from 'react'
-import { AlertCircle, CheckCircle2, Clock3, Download, Loader2, RefreshCw } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  CheckCircle as CheckCircle2,
+  Clock as Clock3,
+  Download,
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import type { Translate } from '@/i18n/use-translate'
 import type { AppState } from '@/store/types'
 import { getUpdateInstallBlockGuidance } from '../../maintenance/update-card/update-install-block-guidance'

@@ -1,5 +1,10 @@
 import React from 'react'
-import { Ellipsis, GitMerge, Link, RefreshCw } from 'lucide-react'
+import {
+  DotsThree as Ellipsis,
+  GitMerge,
+  Link,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

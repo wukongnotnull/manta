@@ -1,5 +1,11 @@
 // Main-branch Settings › Sharing view when team sharing is off: Share bot… or the live copy link.
-import { Copy, ExternalLink, Link2, Loader2, Share2 } from 'lucide-react'
+import {
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  Link as Link2,
+  Spinner as Loader2,
+  ShareNetwork as Share2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../../shared/bot-types'

@@ -1,5 +1,10 @@
 import React from 'react'
-import { ChevronDown, LoaderCircle, RefreshCw, Wrench } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  SpinnerGap as LoaderCircle,
+  ArrowClockwise as RefreshCw,
+  Wrench
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {

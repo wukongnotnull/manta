@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Ellipsis, Plus } from 'lucide-react'
+import { DotsThree as Ellipsis, Plus } from '@phosphor-icons/react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { Button } from '@/components/ui/button'

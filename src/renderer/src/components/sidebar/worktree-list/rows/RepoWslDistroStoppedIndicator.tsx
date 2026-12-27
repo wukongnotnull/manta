@@ -1,5 +1,5 @@
 import React from 'react'
-import { PowerOff } from 'lucide-react'
+import { Power as PowerOff } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'

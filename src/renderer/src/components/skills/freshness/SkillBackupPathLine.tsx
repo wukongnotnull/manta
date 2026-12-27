@@ -1,4 +1,4 @@
-import { Copy, FolderOpen } from 'lucide-react'
+import { Copy, FolderOpen } from '@phosphor-icons/react'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import { revealInFileManager } from '@/lib/files/os-open/reveal-in-file-manager'
 import { copyPathText } from '@/lib/clipboard/copy-path-text'

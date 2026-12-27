@@ -1,7 +1,7 @@
 // A bot pill's ⌄: the bot's chats in a list at the pill, the current one checked. Picking one changes
 // the pill (Home Chat makes it the bot alone); Esc or a click elsewhere changes nothing.
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import type {

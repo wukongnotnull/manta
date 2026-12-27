@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Check, Code, Copy, Eye, FolderOpen, ListTree, LoaderCircle, Save } from 'lucide-react'
+import {
+  Check,
+  Code,
+  Copy,
+  Eye,
+  FolderOpen,
+  TreeStructure as ListTree,
+  SpinnerGap as LoaderCircle,
+  FloppyDisk as Save
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

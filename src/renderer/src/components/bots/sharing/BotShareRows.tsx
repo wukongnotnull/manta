@@ -1,6 +1,11 @@
 // The Share dialog's building blocks: one line per part that drills in, and the items on its page.
 import { useId } from 'react'
-import { ChevronLeft, ChevronRight, Eye, TriangleAlert } from 'lucide-react'
+import {
+  CaretLeft as ChevronLeft,
+  CaretRight as ChevronRight,
+  Eye,
+  Warning as TriangleAlert
+} from '@phosphor-icons/react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

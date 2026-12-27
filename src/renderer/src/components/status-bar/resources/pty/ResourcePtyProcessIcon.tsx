@@ -1,4 +1,4 @@
-import { SquareTerminal } from 'lucide-react'
+import { Terminal as SquareTerminal } from '@phosphor-icons/react'
 import { ClaudeIcon, OpenAIIcon } from '@/components/status-bar/accounts/provider-icons'
 import { resourcePtyProcessBaseName } from './resource-pty-view-model'
 

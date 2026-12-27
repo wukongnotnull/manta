@@ -1,5 +1,5 @@
 import type { Ref } from 'react'
-import { X } from 'lucide-react'
+import { X } from '@phosphor-icons/react'
 import { CommandInput } from '@/components/ui/command'
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentPickerRefreshModelsButton } from './AgentPickerRefreshModelsButton'

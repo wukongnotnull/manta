@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useMemo } from 'react'
-import { CircleX, Plus } from 'lucide-react'
+import { XCircle as CircleX, Plus } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import {

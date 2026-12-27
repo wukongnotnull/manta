@@ -1,4 +1,8 @@
-import { Loader2, RefreshCw, Share2 } from 'lucide-react'
+import {
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw,
+  ShareNetwork as Share2
+} from '@phosphor-icons/react'
 import { OrcaSignInWaitNotice } from '@/components/orca-profiles/OrcaSignInProgress'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

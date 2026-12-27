@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react'
+import { ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { SwitchIndicator } from '../ui/switch'
 import { useTranslate } from '@/i18n/use-translate'
 

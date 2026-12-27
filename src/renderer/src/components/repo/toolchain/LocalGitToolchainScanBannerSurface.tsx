@@ -1,5 +1,5 @@
 import React from 'react'
-import { Copy, RefreshCw, TriangleAlert } from 'lucide-react'
+import { Copy, ArrowClockwise as RefreshCw, Warning as TriangleAlert } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'

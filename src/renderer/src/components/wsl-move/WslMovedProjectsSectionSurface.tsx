@@ -1,6 +1,6 @@
 import React, { useId } from 'react'
 import { toast } from 'sonner'
-import { ChevronRight, MessageSquare, X } from 'lucide-react'
+import { CaretRight as ChevronRight, Chat as MessageSquare, X } from '@phosphor-icons/react'
 import { useShallow } from '@/store/shallow'
 import { useAppStore } from '@/store'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'

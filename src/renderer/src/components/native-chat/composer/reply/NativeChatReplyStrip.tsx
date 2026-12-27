@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Reply, X } from 'lucide-react'
+import { ArrowUpRight, ArrowBendUpLeft as Reply, X } from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { cn } from '@/lib/class-names'

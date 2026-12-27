@@ -2,7 +2,7 @@ import { diffCommentOwnerKey } from '@/store/slices/diff-comments/diff-comment-o
 import { Button } from '@/components/ui/button'
 import { cloneElement, isValidElement, useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
-import { Check, Copy, Plus } from 'lucide-react'
+import { Check, Copy, Plus } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import { cn } from '@/lib/class-names'
 import {

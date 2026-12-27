@@ -1,6 +1,6 @@
 // @protected-copy: drawn inside the security-surface setup dialog
 import { useCallback, useEffect, useRef, useState, type MutableRefObject } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { DiscordIcon } from '@/components/icons/DiscordIcon'
 import { Button } from '@/components/ui/button'

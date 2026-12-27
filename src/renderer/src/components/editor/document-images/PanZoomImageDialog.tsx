@@ -1,6 +1,14 @@
 import React, { useRef, useState } from 'react'
 import { useComposedRefs } from 'radix-ui/internal'
-import { ChevronLeft, ChevronRight, Copy, Maximize, X, ZoomIn, ZoomOut } from 'lucide-react'
+import {
+  CaretLeft as ChevronLeft,
+  CaretRight as ChevronRight,
+  Copy,
+  CornersOut as Maximize,
+  X,
+  MagnifyingGlassPlus as ZoomIn,
+  MagnifyingGlassMinus as ZoomOut
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'

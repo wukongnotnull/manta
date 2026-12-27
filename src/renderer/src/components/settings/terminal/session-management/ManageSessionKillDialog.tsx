@@ -1,4 +1,4 @@
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import type { PtyManagementSession } from '../../../../../../preload/api/terminal/pty-management-api'
 import { Button } from '../../../ui/button'
 import {

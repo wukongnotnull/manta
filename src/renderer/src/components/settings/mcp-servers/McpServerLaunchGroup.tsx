@@ -2,7 +2,7 @@
 // server, Connection (name, URL and headers) for an HTTP server. Edits stay unsaved until saved
 // explicitly or submitted with Enter, and never get clobbered by background refreshes while dirty.
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
+import { Spinner as Loader2, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'

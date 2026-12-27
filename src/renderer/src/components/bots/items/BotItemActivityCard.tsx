@@ -2,7 +2,7 @@
 // whose header is a 20 px avatar, the author's name (or an event's sentence, which starts with it) and
 // the time, and whose body starts flush at the card's padding, in the avatar's column.
 import { createContext, forwardRef, useContext, useMemo } from 'react'
-import { UserRound } from 'lucide-react'
+import { User as UserRound } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import type { Bot } from '../../../../../shared/bot-types'
 import type { BotItemActor } from '../../../../../shared/bots/bot-items'

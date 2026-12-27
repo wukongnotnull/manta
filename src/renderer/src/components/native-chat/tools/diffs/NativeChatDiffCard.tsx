@@ -1,7 +1,12 @@
 import { NativeChatExpandable } from '../../messages/disclosure/NativeChatExpandable'
 import { Suspense, useLayoutEffect, useMemo, useRef } from 'react'
 import { useNativeChatDisclosure } from '../../messages/disclosure/native-chat-disclosure-store'
-import { ChevronRight, FilePlus2, FileMinus2, FilePen } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  FilePlus as FilePlus2,
+  FileMinus as FileMinus2,
+  NotePencil as FilePen
+} from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { DiffLineCounts } from '../../../right-sidebar/source-control/listing/diff-line-counts'

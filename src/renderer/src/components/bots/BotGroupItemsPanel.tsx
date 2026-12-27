@@ -1,5 +1,5 @@
 import React, { useEffect, useEffectEvent, useMemo, useState } from 'react'
-import { ListChecks } from 'lucide-react'
+import { ListChecks } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { botRefKey, callBotRpc, isSameBot } from '@/lib/bot-hosts'

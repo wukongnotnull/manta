@@ -1,5 +1,5 @@
 import { useRef, type JSX, type MouseEvent } from 'react'
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, CaretDown as ChevronDown } from '@phosphor-icons/react'
 import {
   isVenturaRequirement,
   type MacosUpgradeSupport

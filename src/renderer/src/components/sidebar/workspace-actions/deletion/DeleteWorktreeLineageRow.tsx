@@ -1,6 +1,6 @@
 // @protected-copy
 import { Fragment, useId } from 'react'
-import { ChevronRight, Folder, Workflow } from 'lucide-react'
+import { CaretRight as ChevronRight, Folder, FlowArrow as Workflow } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'

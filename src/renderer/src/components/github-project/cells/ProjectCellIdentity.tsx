@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import React from 'react'
-import { FileText, GitPullRequest, Lock } from 'lucide-react'
+import { FileText, GitPullRequest, Lock } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type {
   GitHubIssueType,

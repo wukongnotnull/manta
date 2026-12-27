@@ -13,7 +13,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
 import { getJiraProjectPickerDisplayLabel as getJiraProjectDisplayLabel } from '@/components/task-page/jira/project-selection/jira-project-picker-filter'
-import { ChevronDown, Check, LoaderCircle } from 'lucide-react'
+import { CaretDown as ChevronDown, Check, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { TaskPageJiraIssueTitleField } from './IssueTitleField'
 import {
   Command,

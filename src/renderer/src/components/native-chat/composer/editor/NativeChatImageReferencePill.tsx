@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react'
-import { ImageIcon, ImageOff } from 'lucide-react'
+import { Image as ImageIcon, ImageBroken as ImageOff } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { NativeChatPromptPill } from './NativeChatPromptPill'

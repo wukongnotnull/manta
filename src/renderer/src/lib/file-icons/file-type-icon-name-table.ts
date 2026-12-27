@@ -1,14 +1,14 @@
 import {
-  FileBox,
-  FileCog,
-  FileJson,
-  FileKey,
+  FileText as FileBox,
+  File as FileCog,
+  FileJs as FileJson,
+  FileLock as FileKey,
   FileLock,
-  FileSliders,
-  FileTerminal,
+  File as FileSliders,
+  FileCode as FileTerminal,
   FileText,
-  type LucideIcon
-} from 'lucide-react'
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 
 export const FILE_ICON_BY_NAME: Record<string, LucideIcon> = {
   '.babelrc': FileSliders,

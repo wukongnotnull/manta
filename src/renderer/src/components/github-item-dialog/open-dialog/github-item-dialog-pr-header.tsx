@@ -2,13 +2,13 @@ import React from 'react'
 import {
   ArrowRight,
   Check,
-  ChevronLeft,
-  CircleDot,
+  CaretLeft as ChevronLeft,
+  Circle as CircleDot,
   Copy,
-  ExternalLink,
-  FolderKanban,
+  ArrowSquareOut as ExternalLink,
+  Kanban as FolderKanban,
   GitPullRequest
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { formatRelativeTime } from '@/components/github/work-item-state-presentation'

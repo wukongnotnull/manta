@@ -7,7 +7,7 @@ import {
   primeTerminalLigaturesAddon
 } from '@/lib/pane-manager/terminal-rendering/terminal-ligatures-addon-loader'
 import { activateOrcaTerminalUnicodeProvider } from '../../../../../../shared/terminal/appearance/terminal-unicode-provider'
-import { Moon, Sun } from 'lucide-react'
+import { Moon, Sun } from '@phosphor-icons/react'
 import '@/components/terminal-pane/terminal-styles'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { buildDefaultTerminalOptions } from '@/lib/pane-manager/pane-terminal-options'

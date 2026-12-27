@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type React from 'react'
-import { RotateCw } from 'lucide-react'
+import { ArrowClockwise as RotateCw } from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'

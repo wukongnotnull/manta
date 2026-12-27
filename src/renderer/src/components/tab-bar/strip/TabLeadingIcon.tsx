@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Eye, ShieldAlert } from 'lucide-react'
+import { Eye, ShieldWarning as ShieldAlert } from '@phosphor-icons/react'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import { BrowserFavicon } from '@/components/browser-pane/describe-page/browser-favicon'
 import { AgentCursorGlyph } from '../../browser-pane/agent-cursor/agent-cursor-glyph'

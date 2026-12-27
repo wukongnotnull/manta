@@ -1,4 +1,4 @@
-import { BellOff } from 'lucide-react'
+import { BellSlash as BellOff } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 

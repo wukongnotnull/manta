@@ -1,7 +1,7 @@
 import { isPluginReplacedActionDisclosed } from '@/lib/plugins/commands/plugin-command-floating-workspace'
 import { pluginBlockCopy } from '../presentation/plugin-block-copy'
 // @protected-copy
-import { Check, ChevronDown } from 'lucide-react'
+import { Check, CaretDown as ChevronDown } from '@phosphor-icons/react'
 import type { PluginMarketplaceHostInstallPreview } from '../../../../../preload/api/plugins/plugin-host-api'
 import type { PluginManifest } from '../../../../../shared/plugins/manifest/plugin-manifest'
 import type { pluginExecutionProfile } from '../../../../../shared/plugins/contributions/plugin-execution-profile'

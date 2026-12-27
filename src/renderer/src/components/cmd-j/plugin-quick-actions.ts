@@ -1,5 +1,5 @@
 import { isPluginCommandInactiveFloatingWorkspaceAlias } from '@/lib/plugins/commands/plugin-command-floating-workspace'
-import { Blocks, FilePlus } from 'lucide-react'
+import { SquaresFour as Blocks, FilePlus } from '@phosphor-icons/react'
 import { isWorkspaceScopedPluginContext } from '../../../../shared/plugins/contributions/plugin-command-contribution'
 import type { ActivePluginCommand } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { executePluginCommand } from '@/lib/plugins/commands/plugin-command-execution'

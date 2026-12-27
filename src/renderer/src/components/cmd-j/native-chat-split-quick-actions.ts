@@ -1,4 +1,7 @@
-import { PanelBottomClose, PanelRightClose } from 'lucide-react'
+import {
+  CaretDown as PanelBottomClose,
+  SidebarSimple as PanelRightClose
+} from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import type { CmdJQuickAction } from './quick-actions'
 import type { CmdJQuickActionContext } from './quick-action-context'

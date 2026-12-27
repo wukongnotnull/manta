@@ -1,7 +1,7 @@
 // A bot's settings view with real-shaped data: the root and every subpage in the panel host, the root at page width.
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Copy } from 'lucide-react'
+import { Copy } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { stampBotHost } from '@/lib/bot-catalog-snapshot'

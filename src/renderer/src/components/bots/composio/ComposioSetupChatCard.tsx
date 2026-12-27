@@ -3,7 +3,7 @@
 import type { Bot } from '../../../../../shared/bot-types'
 import { type BotRef, useStableBotRef } from '@/lib/bot-hosts'
 import React, { useCallback, useEffect, useState } from 'react'
-import { Check, KeyRound } from 'lucide-react'
+import { Check, Key as KeyRound } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { Button } from '@/components/ui/button'

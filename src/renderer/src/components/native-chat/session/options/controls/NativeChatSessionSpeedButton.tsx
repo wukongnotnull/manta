@@ -1,5 +1,5 @@
 import { cn } from '@/lib/class-names'
-import { ChevronDown, Zap } from 'lucide-react'
+import { CaretDown as ChevronDown, Lightning as Zap } from '@phosphor-icons/react'
 import { Toggle, toggleVariants } from '@/components/ui/toggle'
 import {
   DropdownMenu,

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { CaretDown as ChevronDown, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { isSidebarLabelTruncated } from '@/components/ui/truncated-sidebar-label'

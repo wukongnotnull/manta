@@ -1,4 +1,4 @@
-import { Globe } from 'lucide-react'
+import { Globe } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { loadWebLinkPreview, readCachedWebLinkPreview } from './native-chat-web-link-preview'
 import { useNativeChatHoverPreview } from './use-native-chat-hover-preview'

@@ -1,5 +1,11 @@
 import React from 'react'
-import { Activity, Check, CircleCheck, CircleDashed, CircleStop } from 'lucide-react'
+import {
+  Pulse as Activity,
+  Check,
+  CheckCircle as CircleCheck,
+  CircleDashed,
+  StopCircle as CircleStop
+} from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -141,11 +147,7 @@ export const AgentStateDot = React.memo(function AgentStateDot({
         className={cn('inline-flex shrink-0 items-center justify-center', box, className)}
         aria-label={stateLabel}
       >
-        <Activity
-          className={cn('text-agent-working-text', icon)}
-          strokeWidth={2.4}
-          aria-hidden="true"
-        />
+        <Activity className={cn('text-agent-working-text', icon)} aria-hidden="true" />
       </span>
     )
   } else if (state === 'done') {

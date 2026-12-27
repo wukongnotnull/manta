@@ -1,4 +1,12 @@
-import { AlertCircle, CheckCircle2, Cookie, History, KeyRound, Puzzle, XCircle } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  CheckCircle as CheckCircle2,
+  Cookie,
+  ClockCounterClockwise as History,
+  Key as KeyRound,
+  PuzzlePiece as Puzzle,
+  XCircle
+} from '@phosphor-icons/react'
 import type {
   BrowserDataImportCategoryResults,
   BrowserImportCategory,

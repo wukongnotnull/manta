@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Ellipsis, Plus, Unplug } from 'lucide-react'
+import { DotsThree as Ellipsis, Plus, Plug as Unplug } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { SettingsBadge } from '@/components/settings/form-controls/SettingsFormControls'

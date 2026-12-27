@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, Loader, Pin } from 'lucide-react'
+import { Warning as AlertTriangle, Spinner as Loader, PushPin as Pin } from '@phosphor-icons/react'
 import { GhAuthErrorHelp } from '../auth-errors/GhAuthErrorHelp'
 import { projectViewErrorMessage } from '../auth-errors/project-view-error-copy'
 import { cn } from '@/lib/class-names'

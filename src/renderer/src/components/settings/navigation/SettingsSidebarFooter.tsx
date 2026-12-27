@@ -1,4 +1,4 @@
-import { Folders } from 'lucide-react'
+import { Folders } from '@phosphor-icons/react'
 import { PROJECT_SETTINGS_SECTION_ID } from './settings-navigation-types'
 import { useTranslate } from '@/i18n/use-translate'
 

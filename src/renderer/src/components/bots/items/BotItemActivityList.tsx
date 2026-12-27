@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { Play } from 'lucide-react'
+import { Play } from '@phosphor-icons/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { useTranslate } from '@/i18n/use-translate'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'

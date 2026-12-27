@@ -1,5 +1,10 @@
 import React from 'react'
-import { Check, Filter, PanelLeftClose, Search } from 'lucide-react'
+import {
+  Check,
+  Funnel as Filter,
+  SidebarSimple as PanelLeftClose,
+  MagnifyingGlass as Search
+} from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'
 import { HorizontalCollapse } from '@/components/ui/collapse'

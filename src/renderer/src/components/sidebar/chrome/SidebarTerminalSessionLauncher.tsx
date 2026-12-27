@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { SquareTerminal } from 'lucide-react'
+import { Terminal as SquareTerminal } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -34,7 +34,7 @@ export function SidebarTerminalSessionLauncher(): React.JSX.Element {
             aria-pressed={terminalModeActive}
             onClick={handleClick}
           >
-            <SquareTerminal className="size-3.5" strokeWidth={2} />
+            <SquareTerminal className="size-3.5" />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="right" sideOffset={8}>

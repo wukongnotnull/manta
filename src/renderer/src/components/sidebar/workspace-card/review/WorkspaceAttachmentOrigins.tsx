@@ -1,5 +1,5 @@
 import React from 'react'
-import { Terminal } from 'lucide-react'
+import { Terminal } from '@phosphor-icons/react'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'

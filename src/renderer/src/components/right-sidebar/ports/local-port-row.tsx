@@ -1,5 +1,13 @@
 import React, { useCallback } from 'react'
-import { Box, Copy, ExternalLink, Info, Plug, Server, Trash2 } from 'lucide-react'
+import {
+  Package as Box,
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  Info,
+  Plug,
+  HardDrives as Server,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { getPortOpenBrowserTooltipLabel } from '@/lib/workspace-ports/workspace-port-browser-open'
 import { addressForPort } from '@/lib/workspace-ports/workspace-port-urls'
 import { Button } from '@/components/ui/button'

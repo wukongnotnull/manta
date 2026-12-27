@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { LucideProps } from 'lucide-react'
+import type { IconProps as LucideProps } from '@phosphor-icons/react'
 import type { SettingsSearchEntry } from '@/components/settings/search/settings-search'
 import {
   parseExecutionHostId,

@@ -1,5 +1,5 @@
 import { cn } from '@/lib/class-names'
-import { Crosshair } from 'lucide-react'
+import { Crosshair } from '@phosphor-icons/react'
 import { SendNotesSlot } from '@/components/editor/review-note-delivery/SendNotesButton'
 import { useTranslate } from '@/i18n/use-translate'
 import { BrowserAnnotationSendMenu } from './delivery/BrowserAnnotationSendMenu'

@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 import type { OrcaUninstallStep } from '../../../../../../shared/uninstall/orca-uninstall-types'
 import { cn } from '@/lib/class-names'
 import { getOrcaUninstallStepStates } from '../../../../../../shared/uninstall/orca-uninstall-steps'

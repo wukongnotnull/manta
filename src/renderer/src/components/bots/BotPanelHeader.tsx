@@ -1,7 +1,15 @@
 // The top of a bot's Activity tab: its picture (edited in place), name, what it is doing now or does next,
 // and its settings.
 import { useMemo } from 'react'
-import { Copy, MoreHorizontal, Pause, Play, Settings, Share2, UserPlus } from 'lucide-react'
+import {
+  Copy,
+  DotsThree as MoreHorizontal,
+  Pause,
+  Play,
+  Gear as Settings,
+  ShareNetwork as Share2,
+  UserPlus
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { Button } from '@/components/ui/button'

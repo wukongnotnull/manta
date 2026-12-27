@@ -1,5 +1,5 @@
 import React from 'react'
-import { CalendarClock, PlayCircle } from 'lucide-react'
+import { CalendarBlank as CalendarClock, PlayCircle } from '@phosphor-icons/react'
 import type { AutomationWorkspaceProvenance } from '../../../../../../shared/worktree/types'
 import {
   WorktreeCardDetailSection,

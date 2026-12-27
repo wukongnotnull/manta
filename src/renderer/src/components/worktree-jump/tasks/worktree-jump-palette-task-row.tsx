@@ -1,4 +1,4 @@
-import { CircleDot } from 'lucide-react'
+import { Circle as CircleDot } from '@phosphor-icons/react'
 import { CommandItem } from '@/components/ui/command'
 import type { TaskPaletteItem } from '../worktree-jump-palette-model'
 import type { WorktreeJumpPaletteController } from '../use-worktree-jump-palette-controller'

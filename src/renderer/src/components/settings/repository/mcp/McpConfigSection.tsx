@@ -1,4 +1,10 @@
-import { AlertCircle, FileCode2, LoaderCircle, Plus, RefreshCw } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  FileCode as FileCode2,
+  SpinnerGap as LoaderCircle,
+  Plus,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 import { McpConfigFileRow } from './McpConfigFileRow'
 import { McpMissingConfigList } from './McpMissingConfigList'

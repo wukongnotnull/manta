@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { pluginBlockCopy } from '../presentation/plugin-block-copy'
-import { AlertTriangle, CircleAlert } from 'lucide-react'
+import { Warning as AlertTriangle, WarningCircle as CircleAlert } from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
 import { Button } from '../../ui/button'

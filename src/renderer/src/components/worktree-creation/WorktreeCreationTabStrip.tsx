@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import React from 'react'
-import { AlertTriangle, GitBranch, X } from 'lucide-react'
+import { Warning as AlertTriangle, GitBranch, X } from '@phosphor-icons/react'
 import { CollapsedSidebarHeaderSpacer } from '@/app-shell/chrome/CollapsedSidebarHeaderSpacer'
 import { useTranslate } from '@/i18n/use-translate'
 

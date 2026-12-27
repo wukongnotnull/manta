@@ -1,4 +1,10 @@
-import { Files, GitBranch, House, LayoutGrid, MessagesSquare } from 'lucide-react'
+import {
+  Files,
+  GitBranch,
+  House,
+  SquaresFour as LayoutGrid,
+  Chats as MessagesSquare
+} from '@phosphor-icons/react'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import {
   makeRepo,

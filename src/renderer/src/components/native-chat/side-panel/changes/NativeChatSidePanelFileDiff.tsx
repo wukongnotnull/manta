@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { parseDiffFromFile, type FileDiffMetadata, type PostRenderPhase } from '@pierre/diffs'
 import { FileDiff, WorkerPoolContext } from '@pierre/diffs/react'
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   NATIVE_CHAT_DIFF_BASE_OPTIONS,

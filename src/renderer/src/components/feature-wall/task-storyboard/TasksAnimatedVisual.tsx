@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { JSX } from 'react'
-import { ArrowRight, CircleDot } from 'lucide-react'
+import { ArrowRight, Circle as CircleDot } from '@phosphor-icons/react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import { ClaudeIcon } from '../../status-bar/accounts/provider-icons'
 import { FeatureWallClickRing } from '../storyboard-interaction/FeatureWallClickRing'

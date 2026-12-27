@@ -1,6 +1,6 @@
 // The Generate description field's agent switcher and error note, with Sign in shortcuts.
 import React from 'react'
-import { ChevronDown, CircleAlert } from 'lucide-react'
+import { CaretDown as ChevronDown, WarningCircle as CircleAlert } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

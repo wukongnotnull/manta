@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { Check, CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Command,

@@ -1,4 +1,9 @@
-import { FileCode2, Monitor, MoveHorizontal, ZoomIn } from 'lucide-react'
+import {
+  FileCode as FileCode2,
+  Monitor,
+  ArrowsHorizontal as MoveHorizontal,
+  MagnifyingGlassPlus as ZoomIn
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

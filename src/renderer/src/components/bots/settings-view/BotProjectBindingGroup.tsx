@@ -1,4 +1,4 @@
-import { FolderKanban, KeyRound } from 'lucide-react'
+import { Kanban as FolderKanban, Key as KeyRound } from '@phosphor-icons/react'
 import type { Bot } from '../../../../../shared/bot-types'
 import type { BotUpdateParams } from '../../../../../shared/rpc-contract/bots-params'
 import { useAppStoreKey } from '@/store/use-app-store-keys'

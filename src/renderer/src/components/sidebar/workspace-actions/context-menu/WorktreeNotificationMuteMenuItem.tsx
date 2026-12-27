@@ -1,4 +1,4 @@
-import { BellMinus, BellRing } from 'lucide-react'
+import { Bell as BellMinus, BellRinging as BellRing } from '@phosphor-icons/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'

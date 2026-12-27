@@ -1,4 +1,4 @@
-import { Folder, Pin } from 'lucide-react'
+import { Folder, PushPin as Pin } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'

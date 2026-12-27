@@ -1,5 +1,5 @@
 import React, { useMemo, useRef } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus } from '@phosphor-icons/react'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type {
   WorkspaceStatus,

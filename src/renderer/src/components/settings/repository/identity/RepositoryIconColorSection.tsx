@@ -1,4 +1,4 @@
-import { Pipette, Sparkles } from 'lucide-react'
+import { Eyedropper as Pipette, Sparkle as Sparkles } from '@phosphor-icons/react'
 import {
   AUTO_REPO_COLORS,
   DEFAULT_REPO_BADGE_COLOR,

@@ -1,5 +1,9 @@
 import React from 'react'
-import { AppWindow, ArrowUpRight, SquareArrowOutUpRight } from 'lucide-react'
+import {
+  AppWindow,
+  ArrowUpRight,
+  ArrowSquareOut as SquareArrowOutUpRight
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   DropdownMenuItem,

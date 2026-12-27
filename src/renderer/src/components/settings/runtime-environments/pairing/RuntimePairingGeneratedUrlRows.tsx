@@ -1,4 +1,4 @@
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy } from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 import { Label } from '../../../ui/label'
 import { useTranslate } from '@/i18n/use-translate'

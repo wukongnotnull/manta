@@ -1,7 +1,7 @@
 // Add an MCP server's list: the catalog in one grid (the chips filter it), the host's own servers
 // under "N added", and Custom server for anything else.
 import React from 'react'
-import { Link2 } from 'lucide-react'
+import { Link as Link2 } from '@phosphor-icons/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { BotAppBrandLogo } from '@/components/bots/apps/BotAppBrandLogo'
 import {

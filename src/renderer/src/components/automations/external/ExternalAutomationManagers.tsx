@@ -1,5 +1,5 @@
 import React from 'react'
-import { Play, RefreshCw, Trash2 } from 'lucide-react'
+import { Play, ArrowClockwise as RefreshCw, Trash as Trash2 } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'

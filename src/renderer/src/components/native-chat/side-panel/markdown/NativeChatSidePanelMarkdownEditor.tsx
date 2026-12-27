@@ -1,5 +1,5 @@
 import { Suspense, useMemo } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { NativeChatMarkdown } from '@/components/native-chat/markdown/NativeChatMarkdown'
 import { RichMarkdownEditor } from '@/components/editor/editor-lazy-views'

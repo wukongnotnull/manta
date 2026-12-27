@@ -1,5 +1,5 @@
 import { memo, useRef, useState, type RefObject } from 'react'
-import { Smile } from 'lucide-react'
+import { Smiley as Smile } from '@phosphor-icons/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

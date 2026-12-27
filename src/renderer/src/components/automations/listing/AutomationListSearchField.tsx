@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { Search, X } from 'lucide-react'
+import { MagnifyingGlass as Search, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { RailPageSearch } from '@/components/rail-page/RailPageSearch'
 import { Input } from '@/components/ui/input'

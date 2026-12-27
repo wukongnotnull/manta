@@ -1,5 +1,5 @@
 import React from 'react'
-import { GitBranch, Server } from 'lucide-react'
+import { GitBranch, HardDrives as Server } from '@phosphor-icons/react'
 import { RepoBadgeMark } from '@/components/repo/RepoBadgeLabel'
 import { getWorktreeStatusLabel } from '@/lib/workspace/activity/worktree-status'
 import type { WorktreeStatus } from '../../../../../../shared/worktree/row-display/worktree-status-rollup'

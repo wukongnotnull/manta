@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, CircleDashed } from 'lucide-react'
+import { CaretDown as ChevronDown, CircleDashed } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { SpinnerFrame } from '@/components/ui/LoadingSpinner'
 import {

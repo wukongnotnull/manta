@@ -1,5 +1,5 @@
 import React from 'react'
-import { Minus, X } from 'lucide-react'
+import { Minus, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { minimizeGitHubInstall } from '@/lib/bot-github-install-record'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

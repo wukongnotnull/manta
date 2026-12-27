@@ -1,5 +1,11 @@
 import { useCallback, useRef, useState } from 'react'
-import { Loader2, MoreHorizontal, Pencil, PlugZap, Trash2 } from 'lucide-react'
+import {
+  Spinner as Loader2,
+  DotsThree as MoreHorizontal,
+  Pencil,
+  PlugsConnected as PlugZap,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import type {
   SshConnectionState,
   SshConnectionStatus,

@@ -1,7 +1,7 @@
 // The long-chat list beside the rail: inline (no portal, no global Escape) so hover mode never owns focus or keys.
 
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Search } from 'lucide-react'
+import { MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { Input } from '@/components/ui/input'
 import { MENU_SURFACE_CLASS } from '@/components/ui/menu-surface'
 import { cn } from '@/lib/class-names'

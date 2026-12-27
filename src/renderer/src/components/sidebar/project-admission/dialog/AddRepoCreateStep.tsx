@@ -1,6 +1,11 @@
 import { useSubmitAttempt, useFieldError } from '@/components/ui/field-error'
 import React, { useMemo, useState, type ReactNode } from 'react'
-import { ChevronDown, Folder, GitBranch, Loader2 } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Folder,
+  GitBranch,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Collapse } from '@/components/ui/collapse'
 import { Button } from '@/components/ui/button'

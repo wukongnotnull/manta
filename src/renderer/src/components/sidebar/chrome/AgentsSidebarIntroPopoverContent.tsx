@@ -1,5 +1,5 @@
 import React from 'react'
-import { Sparkles } from 'lucide-react'
+import { Sparkle as Sparkles } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { PopoverArrow, PopoverContent } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'

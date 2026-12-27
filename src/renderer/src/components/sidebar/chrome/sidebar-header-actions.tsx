@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus } from '@phosphor-icons/react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -50,7 +50,7 @@ function NewWorkspaceButton({
           data-contextual-tour-target="workspace-create-control"
           onClick={handleCreateWorkspace}
         >
-          <Plus className="size-3.5" strokeWidth={2.25} />
+          <Plus className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={6}>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { MessageSquare, SquareTerminal } from 'lucide-react'
+import { Chat as MessageSquare, Terminal as SquareTerminal } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 
 type AgentSurfaceLaunchButtonProps = Omit<React.ComponentProps<'button'>, 'children' | 'title'> & {

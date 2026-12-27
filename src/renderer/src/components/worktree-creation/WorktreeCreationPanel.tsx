@@ -1,6 +1,10 @@
 import { Button } from '@/components/ui/button'
 import React from 'react'
-import { Link2, Loader2, RotateCcw } from 'lucide-react'
+import {
+  Link as Link2,
+  Spinner as Loader2,
+  ArrowCounterClockwise as RotateCcw
+} from '@phosphor-icons/react'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { retryBackgroundWorktreeCreation } from '@/lib/workspace/creation/worktree-creation-flow'

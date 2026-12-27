@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Circle } from 'lucide-react'
+import { ArrowDown, ArrowUp, Circle } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { CheckboxIndicator } from '@/components/ui/checkbox'
 import type {

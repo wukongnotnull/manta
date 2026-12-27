@@ -2,7 +2,7 @@
 // with its own Connect, and the bot's sign-ins first. Read by the bots' host with the owner's key.
 import React, { useEffect, useRef, useState } from 'react'
 import { type BotRef, useStableBotRef } from '@/lib/bot-hosts'
-import { ExternalLink, Search } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'

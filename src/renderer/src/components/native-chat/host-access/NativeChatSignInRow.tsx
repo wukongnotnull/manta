@@ -1,4 +1,4 @@
-import { AlertCircle, CircleCheck } from 'lucide-react'
+import { WarningCircle as AlertCircle, CheckCircle as CircleCheck } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

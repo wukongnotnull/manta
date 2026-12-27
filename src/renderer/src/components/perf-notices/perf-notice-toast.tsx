@@ -1,5 +1,5 @@
 import { toast } from 'sonner'
-import { Lightbulb } from 'lucide-react'
+import { Lightbulb } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import { useAppStore } from '@/store/index'
 import { TRAILING_ACTIONS_CLASS_NAMES } from '@/components/ui/sonner'

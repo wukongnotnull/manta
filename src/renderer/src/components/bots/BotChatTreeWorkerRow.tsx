@@ -1,5 +1,5 @@
 // One worker under its chat in the Chats tab, one line; or a search's worker hit, its chat on line 2.
-import { CircleX } from 'lucide-react'
+import { XCircle as CircleX } from '@phosphor-icons/react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
 import StatusIndicator from '@/components/sidebar/workspace-card/surface/StatusIndicator'
 import { useAppStore } from '@/store'

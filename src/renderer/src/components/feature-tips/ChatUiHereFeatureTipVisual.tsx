@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type JSX, type ReactNode } from 'react'
-import { ChevronRight, Eye } from 'lucide-react'
+import { CaretRight as ChevronRight, Eye } from '@phosphor-icons/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { nativeChatToolRowVerb } from '@/components/native-chat/tools/lines/native-chat-tool-line-label'

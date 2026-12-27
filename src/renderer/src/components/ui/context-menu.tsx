@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { ChevronRightIcon, CircleIcon } from 'lucide-react'
+import { CaretRight as ChevronRightIcon, Circle as CircleIcon } from '@phosphor-icons/react'
 import * as ContextMenuPrimitive from 'radix-ui/context-menu'
 
 import { usePortalContainer } from './portal-container-context'

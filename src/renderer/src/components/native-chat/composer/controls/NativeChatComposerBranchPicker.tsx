@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { ChevronDown, GitBranch } from 'lucide-react'
+import { CaretDown as ChevronDown, GitBranch } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useWorktreeGitOwnerTarget } from '@/components/right-sidebar/source-control/sync/worktree-git-owner-target'

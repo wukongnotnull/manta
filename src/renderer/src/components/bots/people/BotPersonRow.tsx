@@ -1,6 +1,11 @@
 // A person on an agent's People tab, drawn on the connector row: the same actions on right-click and ⋯.
 import { Fragment, useState } from 'react'
-import { Ellipsis, Mail, Trash2, UserPlus } from 'lucide-react'
+import {
+  DotsThree as Ellipsis,
+  Envelope as Mail,
+  Trash as Trash2,
+  UserPlus
+} from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import {

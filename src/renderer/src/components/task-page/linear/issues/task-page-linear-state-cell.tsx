@@ -15,7 +15,7 @@ import { useTranslate } from '../../../../i18n/use-translate'
 import { Popover, PopoverTrigger, PopoverContent } from '../../../ui/popover'
 import { cn } from '../../../../lib/class-names'
 import { getLinearStatePillStyle, getLinearStateMarkerStyle } from './linear-state-pill-style'
-import { LoaderCircle, ChevronDown } from 'lucide-react'
+import { SpinnerGap as LoaderCircle, CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { defaultScopeSource } from '../../../../runtime/hosts/selection/default-creation-host'
 
 export function LinearStateCell({

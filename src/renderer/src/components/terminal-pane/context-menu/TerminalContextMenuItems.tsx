@@ -10,19 +10,19 @@ import {
   Copy,
   Eraser,
   GitFork,
-  Maximize2,
-  MessageSquare,
-  Minimize2,
-  PanelBottomClose,
-  PanelsTopLeft,
-  Quote,
-  PanelRightClose,
+  ArrowsOutSimple as Maximize2,
+  Chat as MessageSquare,
+  ArrowsInSimple as Minimize2,
+  CaretDown as PanelBottomClose,
+  Layout as PanelsTopLeft,
+  Quotes as Quote,
+  SidebarSimple as PanelRightClose,
   Pencil,
-  RotateCcw,
-  SquareTerminal,
-  TextSelect,
+  ArrowCounterClockwise as RotateCcw,
+  Terminal as SquareTerminal,
+  CursorText as TextSelect,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import {
   formatOptionalPrimaryShortcutLabel,
   formatPrimaryShortcutLabel

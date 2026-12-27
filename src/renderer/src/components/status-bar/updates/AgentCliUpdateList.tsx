@@ -1,5 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Check, ChevronRight, ExternalLink, Loader2, X } from 'lucide-react'
+import {
+  Check,
+  CaretRight as ChevronRight,
+  ArrowSquareOut as ExternalLink,
+  Spinner as Loader2,
+  X
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { Button } from '@/components/ui/button'

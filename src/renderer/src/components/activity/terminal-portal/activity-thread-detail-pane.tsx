@@ -1,5 +1,8 @@
 import React from 'react'
-import { MessageSquareText, TerminalSquare } from 'lucide-react'
+import {
+  ChatCenteredText as MessageSquareText,
+  Terminal as TerminalSquare
+} from '@phosphor-icons/react'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'

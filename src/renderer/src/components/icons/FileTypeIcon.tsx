@@ -1,5 +1,5 @@
 import { createElement, type CSSProperties } from 'react'
-import { Folder, FolderOpen } from 'lucide-react'
+import { Folder, FolderOpen } from '@phosphor-icons/react'
 import {
   getFileTypeIcon,
   getPluginFileTypeIconIndex,

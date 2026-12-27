@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
-import { SquareArrowOutUpRight, XIcon } from 'lucide-react'
+import { ArrowSquareOut as SquareArrowOutUpRight, X as XIcon } from '@phosphor-icons/react'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { formatAgentTypeLabel } from '../../../../../shared/agent-status/presentation/agent-type-label'
 import { agentStateLabel } from '@/components/agent/status/AgentStateDot'

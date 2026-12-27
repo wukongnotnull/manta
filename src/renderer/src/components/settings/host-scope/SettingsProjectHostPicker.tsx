@@ -1,4 +1,4 @@
-import { Laptop, Server, Terminal } from 'lucide-react'
+import { Laptop, HardDrives as Server, Terminal } from '@phosphor-icons/react'
 import { useShallow } from '@/store/shallow'
 import {
   parseExecutionHostId,

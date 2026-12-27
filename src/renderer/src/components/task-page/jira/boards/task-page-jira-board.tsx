@@ -1,5 +1,9 @@
 import React, { useMemo, useState } from 'react'
-import { ArrowRight, ExternalLink, MoveRight } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowSquareOut as ExternalLink,
+  ArrowLineRight as MoveRight
+} from '@phosphor-icons/react'
 
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

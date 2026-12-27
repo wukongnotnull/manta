@@ -1,6 +1,6 @@
 import { BotIMessageCard } from '@/components/bots/imessage/BotIMessageCard'
 import React from 'react'
-import { Plus } from 'lucide-react'
+import { Plus } from '@phosphor-icons/react'
 import { AddConnectorButton } from '@/components/bots/AddConnectorButton'
 import { BotAppBrandLogo } from '@/components/bots/apps/BotAppBrandLogo'
 import { BotToolAppRow } from '@/components/bots/apps/BotToolAppRow'

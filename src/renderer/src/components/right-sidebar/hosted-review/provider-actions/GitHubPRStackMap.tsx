@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ChevronDown, GitBranch, GitPullRequest } from 'lucide-react'
+import { CaretDown as ChevronDown, GitBranch, GitPullRequest } from '@phosphor-icons/react'
 import type {
   GitHubPRStack,
   GitHubPRStackEntry

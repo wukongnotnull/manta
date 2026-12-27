@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import { AlertCircle, ChevronRight } from 'lucide-react'
+import { WarningCircle as AlertCircle, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useToastHeightChange } from '@/components/ui/toast-height-change'

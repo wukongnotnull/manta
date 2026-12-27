@@ -1,5 +1,10 @@
 import React from 'react'
-import { LoaderCircle, MoreHorizontal, RefreshCw, X } from 'lucide-react'
+import {
+  SpinnerGap as LoaderCircle,
+  DotsThree as MoreHorizontal,
+  ArrowClockwise as RefreshCw,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

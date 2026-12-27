@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Languages } from 'lucide-react'
+import { Translate as Languages } from '@phosphor-icons/react'
 import {
   LanguagePackDiscoverySummary,
   type LanguageSettingHint

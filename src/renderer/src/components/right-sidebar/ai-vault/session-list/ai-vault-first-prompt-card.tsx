@@ -1,6 +1,11 @@
 import type React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Check, Copy, LoaderCircle, TextCursorInput } from 'lucide-react'
+import {
+  Check,
+  Copy,
+  SpinnerGap as LoaderCircle,
+  CursorText as TextCursorInput
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'

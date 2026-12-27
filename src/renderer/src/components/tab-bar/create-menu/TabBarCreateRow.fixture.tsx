@@ -6,14 +6,14 @@ import {
   Image,
   Kanban,
   Network,
-  PenTool,
+  PenNib as PenTool,
   Presentation,
-  Sheet,
-  Smartphone,
-  TerminalSquare,
-  Workflow,
-  type LucideIcon
-} from 'lucide-react'
+  Table as Sheet,
+  DeviceMobile as Smartphone,
+  Terminal as TerminalSquare,
+  FlowArrow as Workflow,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { cn } from '@/lib/class-names'
 import {

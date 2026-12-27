@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import { ChevronRight, Laptop, Server, Terminal } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  Laptop,
+  HardDrives as Server,
+  Terminal
+} from '@phosphor-icons/react'
 import type { ProjectHostSetup } from '../../../../../shared/project/project-types'
 import { parseExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { GitHubRepositoryIdentity } from '../../../../../shared/github/repositories/repository-identity'

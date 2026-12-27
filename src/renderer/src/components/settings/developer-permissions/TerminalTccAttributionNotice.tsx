@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { Warning as TriangleAlert } from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { openTerminalManageSessions } from '../terminal/session-management/open-terminal-manage-sessions'

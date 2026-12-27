@@ -1,5 +1,5 @@
 import { useContext, useEffect, useMemo, useState } from 'react'
-import { Terminal as TerminalIcon } from 'lucide-react'
+import { Terminal as TerminalIcon } from '@phosphor-icons/react'
 import TerminalPane from '@/components/terminal-pane/TerminalPane'
 import { closeTerminalTab } from '@/components/terminal/tab-lifecycle/terminal-tab-actions'
 import { Button } from '@/components/ui/button'

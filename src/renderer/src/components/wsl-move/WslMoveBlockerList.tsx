@@ -1,5 +1,5 @@
 import React from 'react'
-import { CircleAlert } from 'lucide-react'
+import { WarningCircle as CircleAlert } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import type {

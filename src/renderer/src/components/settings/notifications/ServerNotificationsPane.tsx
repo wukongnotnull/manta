@@ -1,4 +1,4 @@
-import { Bot, MessageCircleQuestion, Siren } from 'lucide-react'
+import { Robot as Bot, Question as MessageCircleQuestion, Siren } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStateValue } from '@/store/retained-views/app-state-view'
 import type { HostNotificationSettings } from '../../../../../shared/notifications/notification-settings-types'

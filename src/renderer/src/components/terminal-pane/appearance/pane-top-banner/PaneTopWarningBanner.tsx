@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { TriangleAlert, type LucideIcon } from 'lucide-react'
+import { Warning as TriangleAlert, type Icon as LucideIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'

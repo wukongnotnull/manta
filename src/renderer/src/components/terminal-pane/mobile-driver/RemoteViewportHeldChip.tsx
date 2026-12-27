@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type ReactElement } from 'react'
-import { Monitor } from 'lucide-react'
+import { Monitor } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { FitHoldMode } from '@/lib/pane-manager/terminal-fit/mobile-fit-overrides'

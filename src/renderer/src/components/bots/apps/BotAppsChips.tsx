@@ -2,7 +2,7 @@
 // don't fit fold, from the end, into More; Composio and Custom always show. Add an MCP server uses
 // them too, with its own categories and no Composio.
 import React, { useLayoutEffect, useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuContent,

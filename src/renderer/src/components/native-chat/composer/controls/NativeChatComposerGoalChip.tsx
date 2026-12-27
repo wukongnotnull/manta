@@ -1,4 +1,4 @@
-import { Goal } from 'lucide-react'
+import { Target as Goal } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { NativeChatComposerModeChip } from './NativeChatComposerModeChip'
 

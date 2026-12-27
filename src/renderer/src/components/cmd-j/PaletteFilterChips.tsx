@@ -1,6 +1,6 @@
 import { handlePaletteButtonKeyDown } from '@/components/cmd-j/palette-button-keydown'
 import React, { useMemo } from 'react'
-import { ListFilter, X } from 'lucide-react'
+import { FunnelSimple as ListFilter, X } from '@phosphor-icons/react'
 import { syncCommandPaletteGutterTarget } from '@/components/ui/command-palette-gutter'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

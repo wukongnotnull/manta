@@ -1,4 +1,4 @@
-import { BookOpen, Download, RefreshCw } from 'lucide-react'
+import { BookOpen, Download, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'

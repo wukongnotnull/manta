@@ -1,4 +1,8 @@
-import { ChevronRight, ExternalLink, GitMerge } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  ArrowSquareOut as ExternalLink,
+  GitMerge
+} from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'

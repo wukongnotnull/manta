@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { AppWindow, ArrowUpRight, Undo2 } from 'lucide-react'
+import { AppWindow, ArrowUpRight, ArrowUUpLeft as Undo2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   ContextMenu,

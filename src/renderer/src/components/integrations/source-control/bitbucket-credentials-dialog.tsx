@@ -1,6 +1,6 @@
 import { useSubmitAttempt, useFieldError } from '@/components/ui/field-error'
 import { useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import type {
   BitbucketAuthMode,
   BitbucketConnectArgs,

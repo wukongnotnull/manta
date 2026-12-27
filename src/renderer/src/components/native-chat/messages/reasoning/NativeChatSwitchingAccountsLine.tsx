@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react'
-import { ArrowLeftRight } from 'lucide-react'
+import { ArrowsLeftRight as ArrowLeftRight } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { NativeChatDividerRow } from '../../NativeChatDividerRow'
 import type { NativeChatNoticeLook } from '../../../../../../shared/native-chat/transcript/notices/native-chat-notice'

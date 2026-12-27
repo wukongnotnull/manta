@@ -1,7 +1,12 @@
 // @protected-copy scope=file
 // A permission's name and description: a language pack must never make Full access read as Ask.
-import type { LucideIcon } from 'lucide-react'
-import { FilePenLine, Hand, ShieldAlert, ShieldCheck } from 'lucide-react'
+import type { Icon as LucideIcon } from '@phosphor-icons/react'
+import {
+  NotePencil as FilePenLine,
+  Hand,
+  ShieldWarning as ShieldAlert,
+  ShieldCheck
+} from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import {

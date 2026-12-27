@@ -1,5 +1,5 @@
 import type React from 'react'
-import type { LucideProps } from 'lucide-react'
+import type { IconProps as LucideProps } from '@phosphor-icons/react'
 
 export function GeneralHomeIcon({
   className,
@@ -8,7 +8,7 @@ export function GeneralHomeIcon({
   strokeWidth = 2,
   absoluteStrokeWidth,
   ...props
-}: LucideProps): React.JSX.Element {
+}: LucideProps & { absoluteStrokeWidth?: boolean }): React.JSX.Element {
   const numericSize = Number(size ?? 24)
   const numericStrokeWidth = Number(strokeWidth)
   const resolvedStrokeWidth =

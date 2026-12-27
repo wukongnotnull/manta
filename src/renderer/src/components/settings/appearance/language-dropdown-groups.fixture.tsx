@@ -1,4 +1,4 @@
-import { Languages } from 'lucide-react'
+import { Translate as Languages } from '@phosphor-icons/react'
 import type { PluginLanguagePackRegistration } from '../../../../../shared/plugins/artifacts/plugin-language-pack-artifact'
 import type { CatalogLanguagePack } from '@/components/languages/language-pack-options'
 import { defineFixture } from '../../../component-fixtures/component-fixture'

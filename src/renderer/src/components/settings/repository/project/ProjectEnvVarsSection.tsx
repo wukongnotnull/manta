@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Plus, Upload, Variable } from 'lucide-react'
+import { Plus, Upload, TextT as Variable } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import type { Project, ProjectUpdateArgs } from '../../../../../../shared/project/project-types'
 import { useTranslate } from '@/i18n/use-translate'

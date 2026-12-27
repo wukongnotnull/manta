@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { ButtonKeyHint } from '@/components/ui/ButtonKeyHint'
 

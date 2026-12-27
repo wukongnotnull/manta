@@ -1,4 +1,10 @@
-import { CheckCircle2, Lock, MoreHorizontal, ShieldAlert, Terminal } from 'lucide-react'
+import {
+  CheckCircle as CheckCircle2,
+  Lock,
+  DotsThree as MoreHorizontal,
+  ShieldWarning as ShieldAlert,
+  Terminal
+} from '@phosphor-icons/react'
 import type { ProjectSecretConnectorsConfig } from '../../../../../../shared/project/project-config-types'
 import type {
   ProjectSecretBindingSummary,

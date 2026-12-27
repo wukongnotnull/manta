@@ -2,13 +2,18 @@ import { ZCODE_SEARCH_KEYWORDS } from '../accounts-zcode-plan-search'
 import { useRequiredField } from '@/components/ui/field-error'
 import { useState } from 'react'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
-import { ExternalLink, Loader2, Lock, LockOpen, RefreshCw, ShieldCheck } from 'lucide-react'
-import { AgentIcon } from '@/components/agent/icons/AgentIcon'
-import { useTranslate, type Translate } from '@/i18n/use-translate'
 import {
-  ZCODE_PLAN_SITE_CONSOLE_URLS,
-  type ZcodePlanSite
-} from '../../../../../../shared/agent-accounts/usage-credentials/zcode-plan-sites'
+  ArrowSquareOut,
+  Spinner,
+  Lock,
+  LockOpen,
+  ArrowClockwise,
+  ShieldCheck
+} from '@phosphor-icons/react'
+import { AgentIcon } from '@/components/agent/icons/AgentIcon'
+import { useTranslate } from '@/i18n/use-translate'
+import { ZCODE_PLAN_SITE_CONSOLE_URLS } from '../../../../../../shared/agent-accounts/usage-credentials/zcode-plan-sites'
+import { siteLabel } from './zcode-plan-site-label'
 import { cn } from '@/lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useNow } from '../../../../lib/window-activity/use-now'
@@ -33,16 +38,6 @@ import type { UsageHostSettingsModel } from './use-usage-host-settings'
 import { ACCOUNTS_SECTION_IDS } from '../accounts-search'
 import { AccountProvider } from '../account-provider'
 import { appStoreActions } from '@/store/actions'
-
-function siteLabel(site: ZcodePlanSite, t: Translate): string {
-  if (site === 'bigmodel') {
-    return t(
-      'auto.components.settings.ZcodePlanAccountsSection.site.bigmodel',
-      'Zhipu · BigModel (open.bigmodel.cn)'
-    )
-  }
-  return t('auto.components.settings.ZcodePlanAccountsSection.site.zai', 'Z.AI (z.ai)')
-}
 
 export function ZcodePlanAccountsSection({
   host,
@@ -131,7 +126,7 @@ export function ZcodePlanAccountsSection({
             className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
           >
             {t('auto.components.settings.ZcodePlanAccountsSection.consoleLink', 'Get API key')}
-            <ExternalLink className="size-3" />
+            <ArrowSquareOut className="size-3" />
           </a>
         ) : null
       }
@@ -244,9 +239,9 @@ export function ZcodePlanAccountsSection({
             className="shrink-0"
           >
             {refreshing ? (
-              <Loader2 className="size-3 animate-spin" />
+              <Spinner className="size-3 animate-spin" />
             ) : (
-              <RefreshCw className="size-3" />
+              <ArrowClockwise className="size-3" />
             )}
             {t('auto.components.settings.ZcodePlanAccountsSection.refreshUsage', 'Refresh usage')}
           </Button>
@@ -353,7 +348,7 @@ export function ZcodePlanAccountsSection({
             disabled={credentialBusy || !keyEditable}
             className="shrink-0"
           >
-            {credentialBusy ? <Loader2 className="size-3 animate-spin" /> : null}
+            {credentialBusy ? <Spinner className="size-3 animate-spin" /> : null}
             {apiKeyConfigured
               ? t('auto.components.settings.ZcodePlanAccountsSection.replace', 'Replace')
               : t('auto.components.settings.ZcodePlanAccountsSection.save', 'Save')}

@@ -1,5 +1,11 @@
 import React from 'react'
-import { CalendarDays, FileText, FolderKanban, RefreshCw, UserRound } from 'lucide-react'
+import {
+  CalendarBlank as CalendarDays,
+  FileText,
+  Kanban as FolderKanban,
+  ArrowClockwise as RefreshCw,
+  User as UserRound
+} from '@phosphor-icons/react'
 
 import { Progress } from '@/components/ui/progress'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'

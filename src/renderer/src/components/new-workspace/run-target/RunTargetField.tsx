@@ -1,6 +1,6 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React, { useId, useState } from 'react'
-import { ChevronDown, Cloud } from 'lucide-react'
+import { CaretDown as ChevronDown, Cloud } from '@phosphor-icons/react'
 import { PopoverAnchor } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

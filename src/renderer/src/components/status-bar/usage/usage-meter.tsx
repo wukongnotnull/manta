@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowUpDown } from 'lucide-react'
+import { ArrowsDownUp as ArrowUpDown } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'

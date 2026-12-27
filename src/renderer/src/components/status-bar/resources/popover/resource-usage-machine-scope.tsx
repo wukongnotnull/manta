@@ -1,5 +1,5 @@
 import React from 'react'
-import { Laptop, Sparkles, Terminal } from 'lucide-react'
+import { Laptop, Sparkle as Sparkles, Terminal } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { HOST_MARK, noWrapHost } from './resource-usage-host-notice-row'

@@ -1,7 +1,7 @@
 // An app whose URL has a blank: its site picked from a list, or its host typed behind Advanced,
 // before the app is added.
 import React, { useId, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'

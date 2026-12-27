@@ -3,7 +3,12 @@ import {
   type CheckPresentationOutcome
 } from '../../../../../shared/source-control/checks/provider-check-summary'
 import { useState } from 'react'
-import { ChevronRight, CircleDot, GitMerge, GitPullRequest } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  Circle as CircleDot,
+  GitMerge,
+  GitPullRequest
+} from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

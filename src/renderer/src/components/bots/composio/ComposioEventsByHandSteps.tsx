@@ -2,7 +2,7 @@
 // with its button, then Done, which checks the address, turns the trigger on and saves Composio's
 // own secret on the hook.
 import React from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { botTarget, type BotOnHost } from '@/lib/bot-hosts'

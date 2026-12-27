@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Check, ChevronDown, GitBranch, Search } from 'lucide-react'
+import {
+  Check,
+  CaretDown as ChevronDown,
+  GitBranch,
+  MagnifyingGlass as Search
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'

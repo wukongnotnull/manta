@@ -8,7 +8,7 @@ import {
   type RefObject
 } from 'react'
 import { flushSync } from 'react-dom'
-import { Minimize2 } from 'lucide-react'
+import { ArrowsInSimple as Minimize2 } from '@phosphor-icons/react'
 import { hasCustomTitleBar, hasMacTrafficLights } from '@/app-shell/chrome/app-window-chrome'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'

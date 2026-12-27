@@ -1,4 +1,10 @@
-import { Copy, ExternalLink, Loader2, Shapes, Trash2 } from 'lucide-react'
+import {
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  Spinner as Loader2,
+  Shapes,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import type { ArtifactListItem } from '../../../../shared/artifacts/artifacts'
 import { formatBytesOneDecimal } from '../../../../shared/text/format-bytes'
 import {

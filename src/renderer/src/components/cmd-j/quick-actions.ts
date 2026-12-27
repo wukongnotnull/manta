@@ -4,17 +4,17 @@ import {
   pullRequestTabScope
 } from '@/lib/source-control/review/pull-request-tab'
 import {
-  GitGraph,
+  GitBranch as GitGraph,
   GitPullRequest,
   FileText,
   FolderPlus,
   Globe,
-  PanelRightClose,
+  SidebarSimple as PanelRightClose,
   Play,
-  SquareTerminal,
-  Trash2
-} from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+  Terminal as SquareTerminal,
+  Trash as Trash2
+} from '@phosphor-icons/react'
+import type { Icon as LucideIcon } from '@phosphor-icons/react'
 import type { CmdJQuickActionAvailability, CmdJQuickActionContext } from './quick-action-context'
 import {
   getCurrentWorkspaceActionAvailability,

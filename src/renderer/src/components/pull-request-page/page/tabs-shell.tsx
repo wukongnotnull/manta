@@ -1,5 +1,10 @@
 import React from 'react'
-import { FileText, ListChecks, MessageSquare, RefreshCw } from 'lucide-react'
+import {
+  FileText,
+  ListChecks,
+  Chat as MessageSquare,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {

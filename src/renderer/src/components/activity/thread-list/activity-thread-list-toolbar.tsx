@@ -1,5 +1,11 @@
 import React from 'react'
-import { CheckCheck, ListChecks, Search, Trash2, X } from 'lucide-react'
+import {
+  Checks as CheckCheck,
+  ListChecks,
+  MagnifyingGlass as Search,
+  Trash as Trash2,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -160,7 +166,7 @@ export function ActivityThreadListToolbar({
                     'Show unread threads only'
                   )}
                 >
-                  <ListChecks className="size-3.5" strokeWidth={2.25} />
+                  <ListChecks className="size-3.5" />
                 </Toggle>
               </TooltipTrigger>
               <TooltipContent side="bottom" sideOffset={6}>

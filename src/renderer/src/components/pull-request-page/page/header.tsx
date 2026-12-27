@@ -2,15 +2,15 @@ import React from 'react'
 import {
   ArrowLeft,
   ArrowRight,
-  ChevronLeft,
+  CaretLeft as ChevronLeft,
   Copy,
-  ExternalLink,
-  FolderKanban,
-  GitPullRequestClosed,
-  MessageSquareText,
-  MoreHorizontal,
+  ArrowSquareOut as ExternalLink,
+  Kanban as FolderKanban,
+  GitPullRequest as GitPullRequestClosed,
+  ChatCenteredText as MessageSquareText,
+  DotsThree as MoreHorizontal,
   Plus
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {

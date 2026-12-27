@@ -3,7 +3,14 @@ import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
 import { linearLabelCountLabel } from './linear-attribute-count-labels'
-import { ChevronDown, LoaderCircle, Check, UserRound, FolderKanban, Tag } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  SpinnerGap as LoaderCircle,
+  Check,
+  User as UserRound,
+  Kanban as FolderKanban,
+  Tag
+} from '@phosphor-icons/react'
 import { LinearPriorityIcon } from '@/components/task-page/linear/issues/linear-priority-icon'
 export function TaskPageLinearIssueAttributes({
   model

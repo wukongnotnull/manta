@@ -6,7 +6,7 @@ import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
-import { ArrowRight, ExternalLink } from 'lucide-react'
+import { ArrowRight, ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import {
   GITLAB_ISSUE_SEARCH_UPDATE_REQUIRED_MESSAGE,

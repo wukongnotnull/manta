@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react'
-import { InfoIcon, X } from 'lucide-react'
+import { Info as InfoIcon, X } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'

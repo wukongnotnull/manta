@@ -1,5 +1,9 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
-import { MoreHorizontal, PanelLeft, Pilcrow } from 'lucide-react'
+import {
+  DotsThree as MoreHorizontal,
+  SidebarSimple as PanelLeft,
+  Paragraph as Pilcrow
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

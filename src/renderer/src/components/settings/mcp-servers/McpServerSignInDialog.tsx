@@ -3,7 +3,7 @@
 // loopback listener catches the return and relays the query; on a paired web client (or if binding
 // fails), its address is pasted back.
 import React, { useEffect, useRef, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'

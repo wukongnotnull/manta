@@ -1,4 +1,12 @@
-import { Circle, House, Laptop, Loader2, Pause, Server, Unplug } from 'lucide-react'
+import {
+  Circle,
+  House,
+  Laptop,
+  Spinner as Loader2,
+  Pause,
+  HardDrives as Server,
+  Plug as Unplug
+} from '@phosphor-icons/react'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

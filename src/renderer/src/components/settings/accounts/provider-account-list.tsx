@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 import { ProviderName, useAccountFilter } from './account-filter'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

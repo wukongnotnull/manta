@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink, X } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

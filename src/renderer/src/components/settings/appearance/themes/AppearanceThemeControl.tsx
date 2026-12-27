@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Loader2, Store, Zap } from 'lucide-react'
+import { Spinner as Loader2, Storefront as Store, Lightning as Zap } from '@phosphor-icons/react'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { PluginThemeRegistration } from '../../../../../../shared/plugins/artifacts/plugin-theme-artifact'
 import {

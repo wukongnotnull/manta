@@ -1,6 +1,6 @@
 // A bot chat's row glyphs, the same in the Activity panel and the sidebar; never the bot's picture.
 import type { ComponentType } from 'react'
-import { CalendarClock, House, MessageSquare } from 'lucide-react'
+import { CalendarBlank as CalendarClock, House, Chat as MessageSquare } from '@phosphor-icons/react'
 import { GaugeMaxIcon } from '@/components/icons/GaugeMaxIcon'
 import { AgentWorkingSpinner } from '@/components/agent/status/AgentWorkingSpinner'
 import { StateIndicatorTooltip } from '@/components/agent/status/StateIndicatorTooltip'

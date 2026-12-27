@@ -1,4 +1,4 @@
-import { MessageSquare } from 'lucide-react'
+import { Chat as MessageSquare } from '@phosphor-icons/react'
 import { SendNotesSlot } from '../../review-note-delivery/SendNotesButton'
 import { useTranslate } from '@/i18n/use-translate'
 import { NotesSendMenu } from '../../review-note-delivery/NotesSendMenu'

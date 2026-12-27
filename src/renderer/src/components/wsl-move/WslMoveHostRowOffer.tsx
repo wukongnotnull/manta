@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderInput } from 'lucide-react'
+import { Folder as FolderInput } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { openWslMoveDialogFor, useWslMoveMovableCount } from './wsl-move-entry'

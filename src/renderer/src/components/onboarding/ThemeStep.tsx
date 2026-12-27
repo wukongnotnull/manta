@@ -1,6 +1,10 @@
 import { Button } from '@/components/ui/button'
 import { useEffect, useState } from 'react'
-import { ExternalLink, Puzzle, Settings2 } from 'lucide-react'
+import {
+  ArrowSquareOut as ExternalLink,
+  PuzzlePiece as Puzzle,
+  SlidersHorizontal as Settings2
+} from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import { toast } from 'sonner'
 import { track } from '@/diagnostics/telemetry/telemetry'

@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import { SlidersHorizontal } from 'lucide-react'
+import { SlidersHorizontal } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -69,7 +69,7 @@ export function SidebarOptionsPopover({
                   aria-label={ariaLabel}
                   data-workspace-board-preserve-open={preserveOpen}
                 >
-                  <SlidersHorizontal className="size-3.5" strokeWidth={2.25} />
+                  <SlidersHorizontal className="size-3.5" />
                 </Button>
               </PopoverAnchor>
             </DropdownMenuTrigger>

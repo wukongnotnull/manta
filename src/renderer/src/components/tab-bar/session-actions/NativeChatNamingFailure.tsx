@@ -1,5 +1,9 @@
 import { useRef } from 'react'
-import { AlertCircle, RefreshCw, Settings } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  ArrowClockwise as RefreshCw,
+  Gear as Settings
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store/index'
 import { AgentCommandFailedDialog } from '@/components/agent-command-failure/AgentCommandFailedDialog'

@@ -1,6 +1,13 @@
 import React from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
-import { Blocks, BookOpen, CalendarClock, Files, Plus, Search } from 'lucide-react'
+import {
+  SquaresFour as Blocks,
+  BookOpen,
+  CalendarBlank as CalendarClock,
+  Files,
+  Plus,
+  MagnifyingGlass as Search
+} from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
@@ -178,7 +185,6 @@ const SidebarNav = React.memo(function SidebarNav({
               'size-4 shrink-0',
               !newSessionActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
             )}
-            strokeWidth={newSessionActive ? 2.25 : 1.75}
           />
           <span className="flex-1 truncate">
             {t('sidebar.projectSessions.newSession', 'New session')}
@@ -207,10 +213,7 @@ const SidebarNav = React.memo(function SidebarNav({
         className="w-full"
       >
         <span className={cn(sidebarNavigation({ active: false }), 'group/nav-row')}>
-          <Search
-            className={cn('size-4 shrink-0', SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
-            strokeWidth={1.75}
-          />
+          <Search className={cn('size-4 shrink-0', SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)} />
           <span className="flex-1 truncate">
             {projectName
               ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
@@ -240,7 +243,6 @@ const SidebarNav = React.memo(function SidebarNav({
                       'size-4 shrink-0',
                       !artifactsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
                     )}
-                    strokeWidth={artifactsActive ? 2.25 : 1.75}
                   />
                   <span className="flex-1">
                     {t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts')}
@@ -264,7 +266,6 @@ const SidebarNav = React.memo(function SidebarNav({
                       'size-4 shrink-0',
                       !skillsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
                     )}
-                    strokeWidth={skillsActive ? 2.25 : 1.75}
                   />
                   <span className="flex-1">
                     {t('auto.components.sidebar.SidebarNav.skills', 'Skills & Plugins')}
@@ -288,7 +289,6 @@ const SidebarNav = React.memo(function SidebarNav({
                       'size-4 shrink-0',
                       !pluginsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
                     )}
-                    strokeWidth={pluginsActive ? 2.25 : 1.75}
                   />
                   <span className="flex-1">
                     {t('auto.components.sidebar.SidebarNav.extensions', 'Extensions')}
@@ -312,7 +312,6 @@ const SidebarNav = React.memo(function SidebarNav({
                       'size-4 shrink-0',
                       !automationsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
                     )}
-                    strokeWidth={automationsActive ? 2.25 : 1.75}
                   />
                   <span className="flex-1">
                     {t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations')}

@@ -1,4 +1,4 @@
-import { Check, SquareTerminal } from 'lucide-react'
+import { Check, Terminal as SquareTerminal } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useTranslate } from '@/i18n/use-translate'
 import { usePluginIconThemes } from '@/store/plugins/appearance/plugin-icon-themes'

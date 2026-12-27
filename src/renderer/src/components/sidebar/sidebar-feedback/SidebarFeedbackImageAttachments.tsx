@@ -1,5 +1,5 @@
 import React from 'react'
-import { ImagePlus, X } from 'lucide-react'
+import { Image as ImagePlus, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'

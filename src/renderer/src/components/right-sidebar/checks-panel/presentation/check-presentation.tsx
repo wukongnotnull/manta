@@ -1,14 +1,14 @@
 import React from 'react'
 import { getCheckConclusion } from '@/components/github/pr-check-counts'
 import {
-  AlertTriangle,
-  CircleCheck,
-  CircleX,
-  LoaderCircle,
+  Warning as AlertTriangle,
+  CheckCircle as CircleCheck,
+  XCircle as CircleX,
+  SpinnerGap as LoaderCircle,
   CircleDashed,
-  CircleMinus,
+  MinusCircle as CircleMinus,
   GitPullRequest
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import type { PRInfo } from '../../../../../../shared/github/pull-requests/pull-request-types'
 import type { PRCheckDetail } from '../../../../../../shared/github/checks/check-types'
 

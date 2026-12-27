@@ -20,17 +20,17 @@ import {
 import { getRepoKindLabel } from '../../../../../shared/repository/repo-kind'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import {
-  Blocks,
+  SquaresFour as Blocks,
   Bug,
-  Cable,
-  FlaskConical,
+  CableCar as Cable,
+  Flask as FlaskConical,
   Folders,
   Lock,
-  Server,
+  HardDrives as Server,
   ShieldCheck,
   SlidersHorizontal,
   Wrench
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
 
 export function buildRemoteSettingsSections(

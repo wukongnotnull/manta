@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { useTranslate } from '@/i18n/use-translate'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 type Props = { model: TaskPageComposerActionsModel }
 

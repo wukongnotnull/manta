@@ -1,4 +1,4 @@
-import { Send } from 'lucide-react'
+import { PaperPlaneTilt as Send } from '@phosphor-icons/react'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { translate } from '@/i18n/i18n'
 import {

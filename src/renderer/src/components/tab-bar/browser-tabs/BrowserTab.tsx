@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useSortable } from '@dnd-kit/sortable'
-import { Volume2, VolumeX } from 'lucide-react'
+import { SpeakerHigh as Volume2, SpeakerX as VolumeX } from '@phosphor-icons/react'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { Button } from '@/components/ui/button'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'

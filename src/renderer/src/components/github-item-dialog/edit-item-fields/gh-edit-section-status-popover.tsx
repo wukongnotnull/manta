@@ -1,15 +1,15 @@
 import React from 'react'
 import {
-  Ban,
+  Prohibit as Ban,
   Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
+  CaretDown as ChevronDown,
+  CaretLeft as ChevronLeft,
+  CaretRight as ChevronRight,
   CircleDashed,
-  CircleDot,
+  Circle as CircleDot,
   Copy,
-  Search
-} from 'lucide-react'
+  MagnifyingGlass as Search
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'

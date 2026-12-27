@@ -1,4 +1,4 @@
-import { AlertCircle, Minimize2 } from 'lucide-react'
+import { WarningCircle as AlertCircle, ArrowsInSimple as Minimize2 } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 
 export type NativeChatCompactionRowState = 'running' | 'compacted' | 'failed'

@@ -1,6 +1,13 @@
 import { useState } from 'react'
-import { Check, Copy, Crosshair, PenTool, SquareMousePointer, Trash2 } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import {
+  Check,
+  Copy,
+  Crosshair,
+  PenNib as PenTool,
+  CursorClick as SquareMousePointer,
+  Trash as Trash2
+} from '@phosphor-icons/react'
+import type { Icon as LucideIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

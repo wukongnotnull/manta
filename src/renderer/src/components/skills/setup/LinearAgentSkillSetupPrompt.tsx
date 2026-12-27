@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
-import { RefreshCw, TicketCheck, X } from 'lucide-react'
+import { ArrowClockwise as RefreshCw, Ticket as TicketCheck, X } from '@phosphor-icons/react'
 import type { ProjectExecutionRuntimeResolution } from '../../../../../shared/execution-host/project-execution-runtime'
 import { Button } from '@/components/ui/button'
 import {

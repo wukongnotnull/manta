@@ -1,5 +1,5 @@
 import React from 'react'
-import { CheckCheck, SlidersHorizontal, Trash2 } from 'lucide-react'
+import { Checks as CheckCheck, SlidersHorizontal, Trash as Trash2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -100,7 +100,7 @@ export function ActivityThreadOptionsMenu({
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
             <Button type="button" variant="ghost-muted" size="icon-xs" aria-label={optionsLabel}>
-              <SlidersHorizontal className="size-3.5" strokeWidth={2.25} />
+              <SlidersHorizontal className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

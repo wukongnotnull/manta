@@ -1,11 +1,11 @@
 import {
-  CircleCheck,
+  CheckCircle as CircleCheck,
   CircleDashed,
-  CircleDot,
-  CircleX,
-  Contrast,
-  type LucideIcon
-} from 'lucide-react'
+  Circle as CircleDot,
+  XCircle as CircleX,
+  CircleHalfTilt as Contrast,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { IssueInfo } from '../../../../../../shared/github/pull-requests/pull-request-types'

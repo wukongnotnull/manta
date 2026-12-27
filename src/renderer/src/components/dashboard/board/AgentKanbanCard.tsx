@@ -1,12 +1,12 @@
 import { Button } from '@/components/ui/button'
 import { memo } from 'react'
 import {
-  ChevronRight,
+  CaretRight as ChevronRight,
   GitMerge,
   GitPullRequest,
-  GitPullRequestClosed,
-  GitPullRequestDraft
-} from 'lucide-react'
+  GitPullRequest as GitPullRequestClosed,
+  GitPullRequest as GitPullRequestDraft
+} from '@phosphor-icons/react'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { AgentQuestionIcon } from '@/components/agent/status/AgentQuestionIcon'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'

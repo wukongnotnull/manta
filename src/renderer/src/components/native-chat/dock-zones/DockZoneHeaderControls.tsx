@@ -1,4 +1,9 @@
-import { Maximize2, Minimize2, PanelRight, Plus } from 'lucide-react'
+import {
+  ArrowsOutSimple as Maximize2,
+  ArrowsInSimple as Minimize2,
+  SidebarSimple as PanelRight,
+  Plus
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

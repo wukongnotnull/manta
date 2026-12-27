@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { Clock, Zap, type LucideIcon } from 'lucide-react'
+import { Clock, Lightning as Zap, type Icon as LucideIcon } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {

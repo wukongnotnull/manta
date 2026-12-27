@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef } from 'react'
-import { Plus, Terminal } from 'lucide-react'
+import { Plus, Terminal } from '@phosphor-icons/react'
 import { isDigitIndexActionId } from '../../../../../shared/keybindings/definitions'
 import { formatKeybinding } from '../../../../../shared/keybindings/formatting'
 import { isDoubleTapBinding } from '../../../../../shared/keybindings/normalization'

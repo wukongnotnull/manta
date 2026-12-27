@@ -1,4 +1,4 @@
-import { ServerCog } from 'lucide-react'
+import { HardDrives as ServerCog } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import type { ProviderHostScope } from './provider-account-scope'
 import { useTranslate } from '@/i18n/use-translate'

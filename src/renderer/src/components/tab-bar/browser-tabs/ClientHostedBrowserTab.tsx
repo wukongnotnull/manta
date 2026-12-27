@@ -1,4 +1,4 @@
-import { Laptop, Loader2, X } from 'lucide-react'
+import { Laptop, Spinner as Loader2, X } from '@phosphor-icons/react'
 import { TabHoverCard } from '../strip/TabHoverCard'
 import { useTranslate } from '@/i18n/use-translate'
 import type { ClientHostedBrowserRow } from '../../../../../shared/browser/client-hosting/client-hosted-browser-rows'

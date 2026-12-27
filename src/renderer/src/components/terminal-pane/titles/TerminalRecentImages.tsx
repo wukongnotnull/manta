@@ -8,7 +8,13 @@ import {
   useSyncExternalStore
 } from 'react'
 import type { Terminal } from '@xterm/xterm'
-import { Check, Copy, FolderOpen, Image as ImageIcon, Maximize2 } from 'lucide-react'
+import {
+  Check,
+  Copy,
+  FolderOpen,
+  Image as ImageIcon,
+  ArrowsOutSimple as Maximize2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

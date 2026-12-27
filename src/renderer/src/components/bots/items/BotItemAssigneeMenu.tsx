@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState, useSyncExternalStore } from 'react'
-import { Check, ChevronDown, UserRound } from 'lucide-react'
+import { Check, CaretDown as ChevronDown, User as UserRound } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {

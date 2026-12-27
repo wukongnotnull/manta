@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { Button } from '../../ui/button'
-import { Minus, Plus, RotateCcw } from 'lucide-react'
+import { Minus, Plus, ArrowCounterClockwise as RotateCcw } from '@phosphor-icons/react'
 import { applyUIZoom } from '@/app-shell/chrome/ui-zoom'
 import { subscribeTerminalZoom } from '@/app-shell/chrome/zoom-dispatch'
 import {

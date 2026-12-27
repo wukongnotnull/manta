@@ -1,4 +1,4 @@
-import { TriangleAlert, X } from 'lucide-react'
+import { Warning as TriangleAlert, X } from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
 
 /** The amber plugin notice: a bold lead word, then the body. Without onDismiss it cannot close. */

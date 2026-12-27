@@ -1,6 +1,6 @@
 import React from 'react'
 import { copyClipboardText } from '@/lib/clipboard/copy-clipboard-text'
-import { Unplug } from 'lucide-react'
+import { Plug as Unplug } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuContent,

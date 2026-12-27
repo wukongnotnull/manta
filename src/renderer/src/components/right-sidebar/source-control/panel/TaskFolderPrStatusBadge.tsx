@@ -1,15 +1,15 @@
 import { canPublishMember } from './task-folder-review-session'
 import { useEffect, useEffectEvent, useMemo, useState } from 'react'
 import {
-  AlertCircle,
-  CheckCircle2,
+  WarningCircle as AlertCircle,
+  CheckCircle as CheckCircle2,
   Clock,
-  ExternalLink,
+  ArrowSquareOut as ExternalLink,
   GitPullRequest,
-  Loader2,
-  RefreshCw,
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw,
   XCircle
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import type { TaskFolderSourceControlRoute } from '@/runtime/source-control/git/runtime-task-folder-client'
 import type { TaskFolderMemberCheckout } from '../../../../../../shared/project/task-folder/task-folder-types'
 import type { MultiRepoRepositoryStatus } from '../../../../../../shared/project/source-control/multi-repo-source-control-types'

@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { ContextMenuItem } from '@/components/ui/context-menu'
 import { useAppStore } from '@/store'
 import { useTranslate } from '@/i18n/use-translate'

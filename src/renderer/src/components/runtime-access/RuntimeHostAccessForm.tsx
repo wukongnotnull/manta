@@ -1,4 +1,4 @@
-import { Loader2, Plus } from 'lucide-react'
+import { Spinner as Loader2, Plus } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { parseHostAccessLink } from '../../../../shared/remote-runtime/pairing/remote-pairing-address'
 import { Badge } from '../ui/badge'

@@ -1,5 +1,5 @@
 import React from 'react'
-import { GitPullRequest, Link2, ListTodo } from 'lucide-react'
+import { GitPullRequest, Link as Link2, ListChecks as ListTodo } from '@phosphor-icons/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { WorkspaceAttachment, Worktree } from '../../../../../../shared/worktree/types'
 import {

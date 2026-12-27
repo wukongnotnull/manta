@@ -1,5 +1,5 @@
 import { createElement, memo } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { STATUS_COLORS } from '@/lib/source-control/paths/git-path-decoration'
 import { STATUS_LABELS } from '../../../../../../shared/git/status/git-status-labels'
 import type { SourceControlTreeNode } from '../../../../../../shared/source-control/listing/source-control-tree'

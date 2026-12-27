@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Check, Copy, Loader2 } from 'lucide-react'
+import { Check, Copy, Spinner as Loader2 } from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import type { OrcaUninstallPlan } from '../../../../../../shared/uninstall/orca-uninstall-types'
 import { joinSentences } from '../../../../../../shared/text/sentence-joining'

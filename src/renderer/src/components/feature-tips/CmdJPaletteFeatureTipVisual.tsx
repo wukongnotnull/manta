@@ -1,5 +1,5 @@
 import { useEffect, useState, type JSX } from 'react'
-import { Plus, Search } from 'lucide-react'
+import { Plus, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { useTranslate } from '@/i18n/use-translate'
 import { FeatureTipKeycaps, useFeatureTipShortcut } from './FeatureTipKeycaps'

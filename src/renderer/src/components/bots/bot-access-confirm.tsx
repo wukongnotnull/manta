@@ -2,13 +2,13 @@ import React, { useCallback } from 'react'
 import {
   GitPullRequest,
   Laptop,
-  Mail,
-  MessageSquare,
-  ShieldAlert,
-  ShieldOff,
-  SquarePen,
+  Envelope as Mail,
+  Chat as MessageSquare,
+  ShieldWarning as ShieldAlert,
+  ShieldSlash as ShieldOff,
+  NotePencil as SquarePen,
   Users
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { DialogDescription } from '@/components/ui/dialog'
 import { translate } from '@/i18n/i18n'
@@ -280,7 +280,10 @@ function AccessFacts({ grant }: { grant: BotAccessConfirm }): React.JSX.Element 
         })}
       </ul>
       {scopeNote ? (
-        <p className="mt-3 flex items-start gap-2.5 border-t border-border pt-2.5 text-[13px] leading-[18px] text-muted-foreground">
+        <p
+          data-scope-note
+          className="mt-3 flex items-start gap-2.5 border-t border-border pt-2.5 text-[13px] leading-[18px] text-muted-foreground"
+        >
           <Users className="mt-px size-4 shrink-0" aria-hidden />
           <span className="min-w-0 [overflow-wrap:anywhere]">{scopeNote}</span>
         </p>

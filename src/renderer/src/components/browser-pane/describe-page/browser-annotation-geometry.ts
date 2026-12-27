@@ -1,4 +1,4 @@
-import { MessageCircleQuestionMark, PencilLine } from 'lucide-react'
+import { Question as MessageCircleQuestionMark, PencilLine } from '@phosphor-icons/react'
 import type {
   BrowserAnnotationPayload,
   BrowserAnnotationPriority,

@@ -1,7 +1,7 @@
 // The open item's place and ↑ ↓ to the previous and next item, in the comment box's tool row. An item with
 // no box (deleted, or not read yet) gets a row of the box's shape at the bottom, so the arrows stay put.
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { CaretDown as ChevronDown, CaretUp as ChevronUp } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'

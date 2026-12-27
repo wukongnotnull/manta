@@ -1,13 +1,13 @@
 import {
-  ChevronRight,
-  ImageIcon,
+  CaretRight as ChevronRight,
+  Image as ImageIcon,
   List,
-  ListOrdered,
-  Quote,
+  ListNumbers as ListOrdered,
+  Quotes as Quote,
   Sigma,
-  Table2,
-  Workflow
-} from 'lucide-react'
+  Table as Table2,
+  FlowArrow as Workflow
+} from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 
 import {

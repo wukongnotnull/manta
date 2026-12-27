@@ -1,4 +1,4 @@
-import { Info, Loader2 } from 'lucide-react'
+import { Info, Spinner as Loader2 } from '@phosphor-icons/react'
 import { Button } from '../../../ui/button'
 import {
   Dialog,

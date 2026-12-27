@@ -4,7 +4,7 @@ import { SECURITY_SURFACE_CLASS } from './security-surface'
 import { MODAL_MEDIA_SCRIM_CLASS, MODAL_SCRIM_CLASS, MODAL_SURFACE_CLASS } from './modal-surface'
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { Minus, XIcon } from 'lucide-react'
+import { Minus, X as XIcon } from '@phosphor-icons/react'
 import * as DialogPrimitive from 'radix-ui/dialog'
 import { useComposedRefs } from 'radix-ui/internal'
 

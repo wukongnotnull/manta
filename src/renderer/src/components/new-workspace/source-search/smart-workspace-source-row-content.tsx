@@ -1,12 +1,12 @@
 import React from 'react'
 import {
-  CaseSensitive,
-  CircleDot,
+  TextAa as CaseSensitive,
+  Circle as CircleDot,
   GitBranch,
-  GitBranchPlus,
+  GitBranch as GitBranchPlus,
   GitMerge,
   GitPullRequest
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { JiraIcon } from '@/components/icons/JiraIcon'
 import { Trans } from 'react-i18next'

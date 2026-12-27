@@ -6,7 +6,7 @@ import { useOnboardingSkillRuntime } from '@/hooks/skills/runtime/use-onboarding
 import { FeatureSetupInlineTerminal } from '../../../onboarding/FeatureSetupInlineTerminal'
 import { copyWslCapabilitySkillCommand } from '../agent-capabilities/copy-wsl-capability-skill-command'
 import { useCallback, useState } from 'react'
-import { ArrowUpRight, Download, Loader2 } from 'lucide-react'
+import { ArrowUpRight, Download, Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'

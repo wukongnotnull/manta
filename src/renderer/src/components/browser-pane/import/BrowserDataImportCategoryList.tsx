@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronRight, Loader2 } from 'lucide-react'
+import { CaretRight as ChevronRight, Spinner as Loader2 } from '@phosphor-icons/react'
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

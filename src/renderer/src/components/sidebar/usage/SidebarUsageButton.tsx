@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Gauge } from 'lucide-react'
+import { Gauge } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

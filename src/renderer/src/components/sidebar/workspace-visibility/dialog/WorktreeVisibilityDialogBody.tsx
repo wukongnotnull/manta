@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react'
-import { Search } from 'lucide-react'
+import { MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { DialogDescription, DialogTitle } from '@/components/ui/dialog'

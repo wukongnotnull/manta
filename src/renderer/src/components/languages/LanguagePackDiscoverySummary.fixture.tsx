@@ -1,4 +1,4 @@
-import { Languages } from 'lucide-react'
+import { Translate as Languages } from '@phosphor-icons/react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { SettingsGroup } from '../settings/section-layout/SettingsGroup'
 import { SettingsRow } from '../settings/form-controls/SettingsFormControls'

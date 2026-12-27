@@ -18,7 +18,7 @@ import {
   getGitHubPRReviewLabel
 } from '../../../../../../shared/github/pull-requests/pr-reviewer-display'
 import { cn } from '@/lib/class-names'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { Popover, PopoverTrigger } from '@/components/ui/popover'
 import type { TaskPageGitHubWorkItemMutationRunner } from '../mutations/task-page-github-work-item-mutation-types'
 import {

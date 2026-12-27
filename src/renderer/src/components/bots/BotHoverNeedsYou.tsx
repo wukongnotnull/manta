@@ -1,7 +1,14 @@
 // The bot row hover card's Needs you part: what each ask is, in a line, and one way to answer them.
 // A bare "4 need you" says neither what nor where, so the card names them and opens the bot's Needs you.
 import React from 'react'
-import { ArrowRight, CircleAlert, CircleHelp, Inbox, Shield, UserPlus } from 'lucide-react'
+import {
+  ArrowRight,
+  WarningCircle as CircleAlert,
+  Question as CircleHelp,
+  Tray as Inbox,
+  Shield,
+  UserPlus
+} from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { useListedBotItemsNeedingOwner } from '@/lib/bot-catalog'

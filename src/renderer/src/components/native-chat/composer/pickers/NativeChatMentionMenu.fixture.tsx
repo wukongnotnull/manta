@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Users } from 'lucide-react'
+import { Users } from '@phosphor-icons/react'
 import { BotMentionHostText } from '@/components/bots/BotMentionHostBadge'
 import type { NativeChatRoomMention } from '../native-chat-composer-types'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'

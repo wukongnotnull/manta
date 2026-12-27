@@ -1,5 +1,11 @@
 import React from 'react'
-import { CalendarClock, CircleDot, Link2, SquareTerminal, StickyNote } from 'lucide-react'
+import {
+  CalendarBlank as CalendarClock,
+  Circle as CircleDot,
+  Link as Link2,
+  Terminal as SquareTerminal,
+  Note as StickyNote
+} from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { JiraIcon } from '@/components/icons/JiraIcon'

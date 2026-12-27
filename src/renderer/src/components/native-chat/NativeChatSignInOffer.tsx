@@ -1,7 +1,7 @@
 // The Sign in card a bot asks for with `orca bot connectors --offer <source> --sign-in` (and a webhook
 // offer): this computer's own sign-in, or a paired server's, and Continue once the bot's events can
 // reach it.
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store'
 import { translate } from '@/i18n/i18n'

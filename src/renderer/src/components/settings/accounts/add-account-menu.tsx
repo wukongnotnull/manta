@@ -1,5 +1,5 @@
 import { isWindowsUserAgent } from '@/app-shell/platform/user-agent-platform'
-import { X } from 'lucide-react'
+import { X } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { AccountRowActionButton } from './provider-account-list'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'

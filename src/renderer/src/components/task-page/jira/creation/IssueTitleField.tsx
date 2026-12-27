@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/input'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
-import { Sparkles, Square } from 'lucide-react'
+import { Sparkle as Sparkles, Square } from '@phosphor-icons/react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 
 export function TaskPageJiraIssueTitleField({

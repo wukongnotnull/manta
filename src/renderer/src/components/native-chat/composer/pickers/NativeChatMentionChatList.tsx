@@ -1,6 +1,10 @@
 // A bot's chats inside the `@` list (or a pill's list): "‹ Bot" on top, then its chats as its
 // Activity panel rows show them, or why there are none.
-import { Check, ChevronLeft, RotateCcw } from 'lucide-react'
+import {
+  Check,
+  CaretLeft as ChevronLeft,
+  ArrowCounterClockwise as RotateCcw
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { botMentionChatsMatching } from '../../../../../../shared/bots/bot-mention-context'

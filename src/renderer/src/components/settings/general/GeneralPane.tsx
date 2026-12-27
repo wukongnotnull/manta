@@ -1,5 +1,5 @@
 import type React from 'react'
-import { AppWindow, Folder, GitFork } from 'lucide-react'
+import { AppWindow, Folder, GitFork } from '@phosphor-icons/react'
 import { useEffect, useRef } from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { useAppStore } from '../../../store/index'

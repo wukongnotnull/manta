@@ -1,15 +1,15 @@
 import React, { useCallback, useState } from 'react'
 import {
-  AlertTriangle,
-  Link2,
+  Warning as AlertTriangle,
+  Link as Link2,
   Pencil,
   Plug,
   Play,
-  PlugZap,
-  RefreshCw,
-  Settings2,
-  Trash2
-} from 'lucide-react'
+  PlugsConnected as PlugZap,
+  ArrowClockwise as RefreshCw,
+  SlidersHorizontal as Settings2,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   DropdownMenuContent,

@@ -1,4 +1,8 @@
-import { AlertTriangle, CircleCheck, Loader2 } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  CheckCircle as CircleCheck,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import {
   AGENT_SESSION_HOST_STATUS_COPY as HOST_STATUS_COPY,
   type AgentSessionHostStatusPresentation

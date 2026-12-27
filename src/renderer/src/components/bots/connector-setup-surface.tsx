@@ -2,7 +2,7 @@
 // the way, and a pill at the bottom of the window stands in until Expand, ✕, or the setup comes back.
 import React, { useCallback, useId, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { X } from 'lucide-react'
+import { X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'

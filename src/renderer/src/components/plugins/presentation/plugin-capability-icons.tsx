@@ -1,25 +1,25 @@
 // @protected-copy: the consent's access areas are not a language pack's to reword.
 import {
-  Activity,
+  Pulse as Activity,
   Bell,
-  Bot,
-  CirclePlay,
+  Robot as Bot,
+  PlayCircle as CirclePlay,
   Database,
   Eye,
-  FilePen,
+  NotePencil as FilePen,
   FolderOpen,
   GitBranch,
-  GitBranchPlus,
-  History,
-  KeyRound,
+  GitBranch as GitBranchPlus,
+  ClockCounterClockwise as History,
+  Key as KeyRound,
   Palette,
-  ScrollText,
-  Settings2,
+  Scroll as ScrollText,
+  SlidersHorizontal as Settings2,
   ShieldCheck,
-  SquareTerminal,
-  Workflow,
-  type LucideIcon
-} from 'lucide-react'
+  Terminal as SquareTerminal,
+  FlowArrow as Workflow,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 

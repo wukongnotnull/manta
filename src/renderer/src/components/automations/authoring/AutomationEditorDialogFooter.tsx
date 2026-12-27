@@ -1,4 +1,4 @@
-import { Sparkles } from 'lucide-react'
+import { Sparkle as Sparkles } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 

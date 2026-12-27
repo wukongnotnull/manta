@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, Globe, ImageUp } from 'lucide-react'
+import { Check, Globe, Image as ImageUp } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'

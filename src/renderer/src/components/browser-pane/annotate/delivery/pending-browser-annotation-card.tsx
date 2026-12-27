@@ -4,12 +4,12 @@ import {
   ArrowDown,
   ArrowUp,
   Copy,
-  CornerDownLeft,
-  MessageSquarePlus,
+  ArrowBendDownLeft as CornerDownLeft,
+  Chat as MessageSquarePlus,
   Plus,
   Scissors,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Label } from '@/components/ui/label'

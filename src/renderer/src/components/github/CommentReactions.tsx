@@ -1,5 +1,5 @@
 import React from 'react'
-import { SmilePlus } from 'lucide-react'
+import { Smiley as SmilePlus } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { Clipboard, FileText } from 'lucide-react'
+import { Clipboard, FileText } from '@phosphor-icons/react'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
 import { Button } from '@/components/ui/button'
 import {

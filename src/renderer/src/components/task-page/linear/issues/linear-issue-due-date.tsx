@@ -1,4 +1,7 @@
-import { CalendarClock, CalendarDays } from 'lucide-react'
+import {
+  CalendarBlank as CalendarClock,
+  CalendarBlank as CalendarDays
+} from '@phosphor-icons/react'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

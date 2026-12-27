@@ -3,7 +3,7 @@ import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views
 // workspace moves under the bot's home and its agents keep running as the bot's workers.
 import { botRefKey, isSameBot } from '@/lib/bot-hosts'
 import React, { useMemo, useRef, useState } from 'react'
-import { ChevronRight, Plus } from 'lucide-react'
+import { CaretRight as ChevronRight, Plus } from '@phosphor-icons/react'
 import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {

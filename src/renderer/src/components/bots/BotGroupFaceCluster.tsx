@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Users } from 'lucide-react'
+import { Users } from '@phosphor-icons/react'
 import {
   readPrefersReducedMotion,
   usePrefersReducedMotion
@@ -140,7 +140,7 @@ function ClusterFace({
               : 'flex size-full items-center justify-center rounded-full border border-dashed border-input text-muted-foreground'
           }
         >
-          <Users className={compact ? 'size-4.5' : 'size-8'} strokeWidth={1.5} />
+          <Users className={compact ? 'size-4.5' : 'size-8'} />
         </span>
       ) : 'member' in face.face ? (
         <BotAvatar

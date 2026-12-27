@@ -1,7 +1,14 @@
 // An agent's people list (the Share dialog's and Settings › Sharing's): a row per person with access,
 // and the Add field's suggestions.
 import { createContext, useContext } from 'react'
-import { Ellipsis, Mail, Search, Trash2, UserPlus, X } from 'lucide-react'
+import {
+  DotsThree as Ellipsis,
+  Envelope as Mail,
+  MagnifyingGlass as Search,
+  Trash as Trash2,
+  UserPlus,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

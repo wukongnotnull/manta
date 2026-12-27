@@ -1,5 +1,10 @@
 import { useId, useRef, useState } from 'react'
-import { CheckIcon, ChevronRight, OctagonXIcon, TriangleAlertIcon } from 'lucide-react'
+import {
+  Check as CheckIcon,
+  CaretRight as ChevronRight,
+  WarningOctagon as OctagonXIcon,
+  Warning as TriangleAlertIcon
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'
 import { useToastHeightChange } from '@/components/ui/toast-height-change'

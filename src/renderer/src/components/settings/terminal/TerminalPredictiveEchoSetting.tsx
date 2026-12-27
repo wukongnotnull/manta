@@ -1,6 +1,6 @@
 import React, { useId, useMemo, useRef, useState } from 'react'
 import { Label } from '../../ui/label'
-import { RotateCcw } from 'lucide-react'
+import { ArrowCounterClockwise as RotateCcw } from '@phosphor-icons/react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
   isOwnedSshTargetId,

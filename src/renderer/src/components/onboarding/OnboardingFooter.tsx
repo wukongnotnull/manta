@@ -1,5 +1,9 @@
 import { Button } from '@/components/ui/button'
-import { ChevronLeft, CornerDownLeft, Loader2 } from 'lucide-react'
+import {
+  CaretLeft as ChevronLeft,
+  ArrowBendDownLeft as CornerDownLeft,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 
 type OnboardingFooterProps = {

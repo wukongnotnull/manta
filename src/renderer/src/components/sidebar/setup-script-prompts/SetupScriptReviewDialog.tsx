@@ -1,5 +1,5 @@
 import React from 'react'
-import { Download, LoaderCircle } from 'lucide-react'
+import { Download, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import {
   Dialog,

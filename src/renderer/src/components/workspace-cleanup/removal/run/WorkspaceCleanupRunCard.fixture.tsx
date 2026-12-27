@@ -1,4 +1,4 @@
-import { ChevronDown, Home } from 'lucide-react'
+import { CaretDown as ChevronDown, House as Home } from '@phosphor-icons/react'
 import { defineFixture } from '@/component-fixtures/component-fixture'
 import '@/components/native-chat/appearance/native-chat-appearance.css'
 import { NativeChatComposerField } from '@/components/native-chat/composer/editor/NativeChatComposerField'

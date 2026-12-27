@@ -1,5 +1,12 @@
 import { useId, useMemo, useState } from 'react'
-import { Check, ChevronRight, ChevronsUpDown, Loader2, Plus, Settings } from 'lucide-react'
+import {
+  Check,
+  CaretRight as ChevronRight,
+  CaretUpDown as ChevronsUpDown,
+  Spinner as Loader2,
+  Plus,
+  Gear as Settings
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Command, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { FilePathCursorTooltip } from '@/components/file-actions/file-path-cursor-tooltip'

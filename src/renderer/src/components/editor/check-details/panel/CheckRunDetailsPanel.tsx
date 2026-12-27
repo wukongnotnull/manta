@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink, RefreshCw } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'

@@ -1,5 +1,5 @@
 import { SettingsSubpageHeading } from '@/components/settings/navigation/SettingsBackButton'
-import { Loader2, SearchX } from 'lucide-react'
+import { Spinner as Loader2, MagnifyingGlass as SearchX } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import { PluginCatalogEmptyState } from './PluginCatalogEmptyState'

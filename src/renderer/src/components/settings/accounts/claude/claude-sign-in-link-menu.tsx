@@ -1,5 +1,5 @@
 import { copySignInLink } from '../sign-in/copy-sign-in-link'
-import { ChevronDown, Link } from 'lucide-react'
+import { CaretDown as ChevronDown, Link } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'

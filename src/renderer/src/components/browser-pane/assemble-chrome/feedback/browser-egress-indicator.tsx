@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Globe, Monitor, Server } from 'lucide-react'
+import { Globe, Monitor, HardDrives as Server } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'

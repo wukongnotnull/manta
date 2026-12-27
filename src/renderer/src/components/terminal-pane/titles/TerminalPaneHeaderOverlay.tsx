@@ -3,7 +3,12 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { PaneTitleOverlayRect } from './pane-title-overlay-rects'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import type { CSSProperties, RefObject } from 'react'
-import { MessageSquarePlus, SquareSplitVertical, SquareTerminal, X } from 'lucide-react'
+import {
+  Chat as MessageSquarePlus,
+  SquareSplitVertical,
+  Terminal as SquareTerminal,
+  X
+} from '@phosphor-icons/react'
 import type { ManagedPane } from '@/lib/pane-manager/pane-manager-types'
 import type { PaneManager } from '@/lib/pane-manager/pane-manager'
 import { Button } from '@/components/ui/button'
@@ -21,21 +26,8 @@ import { makePaneKey } from '../../../../../shared/workspace-layout/stable-pane-
 import { NativeChatSettingsButton } from '../../native-chat/appearance/NativeChatSettingsButton'
 import { PaneHeaderTitle } from './PaneHeaderTitle'
 import { usePaneHeaderTabSources } from './use-pane-header-title'
-import {
-  SESSION_RESTORED_BANNER_TEXT,
-  SESSION_RESUME_UNAVAILABLE_BANNER_TEXT
-} from '../session-restore/SessionRestoredBanner'
 import type { SessionRestoredBannerPaneReasons } from '../session-restore/session-restored-banner-pane-state'
-
-function restoredNotice(reasons: SessionRestoredBannerPaneReasons, paneId: number): string | null {
-  const reason = reasons.get(paneId)
-  if (!reason) {
-    return null
-  }
-  return reason === 'resume-unavailable'
-    ? SESSION_RESUME_UNAVAILABLE_BANNER_TEXT
-    : SESSION_RESTORED_BANNER_TEXT
-}
+import { restoredNotice } from './restored-notice'
 
 type TerminalPaneHeaderOverlayProps = {
   tabId: string

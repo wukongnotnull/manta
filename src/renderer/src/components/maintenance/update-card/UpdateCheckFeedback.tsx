@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { AlertCircle, Check, Loader2 } from 'lucide-react'
+import { WarningCircle as AlertCircle, Check, Spinner as Loader2 } from '@phosphor-icons/react'
 import { NoticeCloseButton } from '../../ui/notice-close-button'
 import { useTranslate } from '@/i18n/use-translate'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'

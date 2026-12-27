@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Server, X } from 'lucide-react'
+import { HardDrives as Server, X } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -235,7 +235,7 @@ function SelectedProjectPills({
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => onRemoveProject(repo.id)}
           >
-            <X className="size-2.5" strokeWidth={2.5} />
+            <X className="size-2.5" />
           </Button>
         </Badge>
       ))}

@@ -1,7 +1,7 @@
 // @protected-copy: drawn inside the security-surface setup dialog
 // Slack's page is open: wait for its approval, with the link to copy and Install again.
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
 import { useTranslate } from '@/i18n/use-translate'

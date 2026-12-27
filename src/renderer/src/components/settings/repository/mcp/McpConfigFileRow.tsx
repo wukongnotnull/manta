@@ -1,6 +1,6 @@
 import type { LoadedMcpConfigInspection } from '../../../../runtime/mcp/configuration/mcp-config-inspection'
 import { formatMcpConfigError, formatMcpServerIssue } from './mcp-inspection-error-copy'
-import { AlertCircle, CheckCircle2 } from 'lucide-react'
+import { WarningCircle as AlertCircle, CheckCircle as CheckCircle2 } from '@phosphor-icons/react'
 
 import { Button } from '../../../ui/button'
 import { translate } from '@/i18n/i18n'

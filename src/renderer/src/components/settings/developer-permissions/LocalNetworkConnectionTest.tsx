@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { CheckCircle2, ChevronDown } from 'lucide-react'
+import { CheckCircle as CheckCircle2, CaretDown as ChevronDown } from '@phosphor-icons/react'
 import type {
   LocalNetworkConnectionTestFailure,
   LocalNetworkConnectionTestResult

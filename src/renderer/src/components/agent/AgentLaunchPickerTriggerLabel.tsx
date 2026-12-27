@@ -1,5 +1,9 @@
 import type { ReactNode, Ref } from 'react'
-import { ChevronDown, MessageSquare, SquareTerminal } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Chat as MessageSquare,
+  Terminal as SquareTerminal
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { AgentDefaultContextMenu } from './agent-combobox-items'

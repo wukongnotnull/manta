@@ -9,7 +9,7 @@ import {
   humanizeTerminalError
 } from './terminal-error-display'
 import { useEffect, useState } from 'react'
-import { AlertTriangle, X } from 'lucide-react'
+import { Warning as AlertTriangle, X } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { CopyTextButton } from '@/components/clipboard/CopyTextButton'

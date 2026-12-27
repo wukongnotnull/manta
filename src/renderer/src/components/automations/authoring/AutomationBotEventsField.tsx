@@ -1,4 +1,4 @@
-import { MessageSquare, Zap } from 'lucide-react'
+import { Chat as MessageSquare, Lightning as Zap } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'

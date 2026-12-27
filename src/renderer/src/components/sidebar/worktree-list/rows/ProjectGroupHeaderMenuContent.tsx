@@ -1,5 +1,5 @@
 import React from 'react'
-import { Layers, RefreshCw } from 'lucide-react'
+import { Stack as Layers, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { applyMultiRepoProjectUpgradeResult } from '@/lib/workspace/project-group-upgrade'

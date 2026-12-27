@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { ChevronRight, Loader2 } from 'lucide-react'
+import { CaretRight as ChevronRight, Spinner as Loader2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'

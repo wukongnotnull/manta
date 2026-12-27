@@ -1,6 +1,13 @@
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import React from 'react'
-import { ChevronDown, Code2, ExternalLink, FileText, FolderOpen, RefreshCw } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Code as Code2,
+  ArrowSquareOut as ExternalLink,
+  FileText,
+  FolderOpen,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { useAppStore } from '../../../store/index'

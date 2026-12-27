@@ -1,5 +1,5 @@
 import { useDeferredValue, useMemo } from 'react'
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { uiNumberFormat } from '@/i18n/ui-intl-formatters'
 import { appStoreActions } from '@/store/actions'

@@ -1,5 +1,14 @@
 import React from 'react'
-import { Copy, Link, Loader2, MoreHorizontal, Pause, Pencil, Play, Trash2 } from 'lucide-react'
+import {
+  Copy,
+  Link,
+  Spinner as Loader2,
+  DotsThree as MoreHorizontal,
+  Pause,
+  Pencil,
+  Play,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

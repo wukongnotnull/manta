@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Ellipsis, Loader2 } from 'lucide-react'
+import { DotsThree as Ellipsis, Spinner as Loader2 } from '@phosphor-icons/react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'

@@ -1,5 +1,5 @@
 import React, { useCallback, useId, useMemo, useState } from 'react'
-import { ChevronDown, Loader2, Plus, X } from 'lucide-react'
+import { CaretDown as ChevronDown, Spinner as Loader2, Plus, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Command, CommandInput, CommandItem } from '@/components/ui/command'
 import {

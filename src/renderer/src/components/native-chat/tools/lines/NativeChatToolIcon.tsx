@@ -1,19 +1,19 @@
 import {
-  Bot,
+  Robot as Bot,
   Brain,
   Eye,
   Folder,
   Globe,
   ListChecks,
-  MessageSquareMore,
+  ChatDots as MessageSquareMore,
   Pencil,
   Plug,
-  Search,
-  SquareTerminal,
+  MagnifyingGlass as Search,
+  Terminal as SquareTerminal,
   Wrench
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import type { NativeChatMcpIdentity } from '../../../../../../shared/native-chat/tools/native-chat-tool-identity'
-import type { LucideIcon } from 'lucide-react'
+import type { Icon as LucideIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import {
   nativeChatToolIconName,

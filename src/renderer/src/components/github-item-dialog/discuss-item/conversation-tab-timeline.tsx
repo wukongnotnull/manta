@@ -1,5 +1,12 @@
 import React from 'react'
-import { CheckCircle2, CircleDot, Link2, MoveRight, UserMinus, UserPlus } from 'lucide-react'
+import {
+  CheckCircle as CheckCircle2,
+  Circle as CircleDot,
+  Link as Link2,
+  ArrowLineRight as MoveRight,
+  UserMinus,
+  UserPlus
+} from '@phosphor-icons/react'
 import { formatRelativeTime } from '@/components/github/work-item-state-presentation'
 import type {
   GitHubIssueTimelineItem,

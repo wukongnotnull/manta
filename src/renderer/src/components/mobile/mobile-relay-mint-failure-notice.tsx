@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CircleAlert, Loader2 } from 'lucide-react'
+import { WarningCircle as CircleAlert, Spinner as Loader2 } from '@phosphor-icons/react'
 import { Button } from '../ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { MobileRelayMintFailure } from '../../../../shared/remote-runtime/relay/mobile-relay-mint-failure'

@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import { AlertTriangle, Loader2, RefreshCw, ShieldCheck } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw,
+  ShieldCheck
+} from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { SecuritySurface } from '@/components/ui/security-surface'

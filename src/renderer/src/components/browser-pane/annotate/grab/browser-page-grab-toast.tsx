@@ -1,5 +1,10 @@
 import type { Dispatch, MutableRefObject, SetStateAction } from 'react'
-import { CircleCheck, Image, MoreHorizontal, OctagonX } from 'lucide-react'
+import {
+  CheckCircle as CircleCheck,
+  Image,
+  DotsThree as MoreHorizontal,
+  Prohibit as OctagonX
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

@@ -5,7 +5,7 @@ import {
   useNativeChatViewGuard,
   useNativeChatViewRef
 } from '../pane/ownership/native-chat-view-memory'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { translate } from '@/i18n/i18n'

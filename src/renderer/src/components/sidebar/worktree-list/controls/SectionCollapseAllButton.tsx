@@ -1,5 +1,8 @@
 import React from 'react'
-import { ChevronsDownUp, ChevronsUpDown } from 'lucide-react'
+import {
+  ArrowsInLineVertical as ChevronsDownUp,
+  CaretUpDown as ChevronsUpDown
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import type { ShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'

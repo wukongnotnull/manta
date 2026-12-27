@@ -1,5 +1,10 @@
 import { useMemo, useRef, useState } from 'react'
-import { ExternalLink, KeyRound, Plus, RefreshCw } from 'lucide-react'
+import {
+  ArrowSquareOut as ExternalLink,
+  Key as KeyRound,
+  Plus,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import type {
   Project,

@@ -1,4 +1,4 @@
-import { Eye, FileText, Globe } from 'lucide-react'
+import { Eye, FileText, Globe } from '@phosphor-icons/react'
 import type { ChangedFileOpenTarget } from './changed-file-view'
 
 export function ChangedFileOpenIcon({

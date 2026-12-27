@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ChevronRight, Plus } from 'lucide-react'
+import { CaretRight as ChevronRight, Plus } from '@phosphor-icons/react'
 import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { Button } from '@/components/ui/button'

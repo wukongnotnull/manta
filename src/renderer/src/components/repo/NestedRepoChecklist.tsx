@@ -1,6 +1,6 @@
 import { useMemo, type Dispatch, type SetStateAction } from 'react'
 import { Checkbox } from '@/components/ui/checkbox'
-import { GitBranch } from 'lucide-react'
+import { GitBranch } from '@phosphor-icons/react'
 import type { NestedRepoScanResult } from '../../../../shared/project/groups/project-group-types'
 import { cn } from '@/lib/class-names'
 import {

@@ -1,4 +1,4 @@
-import { MessageSquarePlus } from 'lucide-react'
+import { Chat as MessageSquarePlus } from '@phosphor-icons/react'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 

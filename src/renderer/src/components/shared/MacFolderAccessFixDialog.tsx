@@ -1,5 +1,9 @@
 import React, { useCallback, useState } from 'react'
-import { CircleCheck, CircleDashed, LoaderCircle } from 'lucide-react'
+import {
+  CheckCircle as CircleCheck,
+  CircleDashed,
+  SpinnerGap as LoaderCircle
+} from '@phosphor-icons/react'
 import type { PtyManagementFolderAccessMismatch } from '../../../../preload/api/terminal/pty-management-api'
 import { isMacTccFolderClass } from '../../../../shared/telemetry/daemon-adoption-telemetry'
 import { useMountedRef } from '@/hooks/useMountedRef'

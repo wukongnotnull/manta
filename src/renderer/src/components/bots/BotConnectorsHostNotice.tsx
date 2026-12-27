@@ -1,7 +1,7 @@
 // The one notice above a server bot's connectors: why Slack, Linear and GitHub aren't reaching it
 // and how to fix that from here. A bot on this computer keeps its own sign-in notice.
 import React from 'react'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

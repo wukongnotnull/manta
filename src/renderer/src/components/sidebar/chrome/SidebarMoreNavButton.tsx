@@ -1,15 +1,15 @@
 import React, { useState } from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import {
-  Blocks,
+  SquaresFour as Blocks,
   BookOpen,
-  CalendarClock,
+  CalendarBlank as CalendarClock,
   Files,
   List,
-  MoreHorizontal,
-  Smartphone,
-  type LucideIcon
-} from 'lucide-react'
+  DotsThree as MoreHorizontal,
+  DeviceMobile as Smartphone,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
@@ -154,7 +154,6 @@ export function SidebarMoreNavButton({
                 'size-4 shrink-0',
                 !isHighlighted && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
               )}
-              strokeWidth={isHighlighted ? 2.25 : 1.75}
             />
             <span className="flex-1 truncate">{t('sidebar.more.button', 'More')}</span>
           </button>
@@ -168,7 +167,7 @@ export function SidebarMoreNavButton({
                 onSelect={item.onSelect}
                 data-current={item.active || undefined}
               >
-                <Icon className="size-4 shrink-0" strokeWidth={1.75} />
+                <Icon className="size-4 shrink-0" />
                 <span className="flex-1 truncate">{item.label}</span>
               </DropdownMenuItem>
             )
@@ -209,7 +208,7 @@ export function SidebarMoreNavButton({
                     checked={item.visible}
                     onCheckedChange={(checked) => item.onToggle(checked === true)}
                   />
-                  <Icon className="size-4 shrink-0 text-foreground/80" strokeWidth={1.75} />
+                  <Icon className="size-4 shrink-0 text-foreground/80" />
                   <span className="truncate">{item.label}</span>
                 </label>
               )

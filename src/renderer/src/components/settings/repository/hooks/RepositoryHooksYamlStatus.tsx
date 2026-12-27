@@ -1,4 +1,4 @@
-import { AlertTriangle, ChevronRight } from 'lucide-react'
+import { Warning as AlertTriangle, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import type { OrcaHooks } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
 import { Button } from '../../../ui/button'

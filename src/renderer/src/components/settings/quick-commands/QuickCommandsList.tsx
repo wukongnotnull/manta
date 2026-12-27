@@ -1,4 +1,10 @@
-import { Check, Copy, Pencil, TerminalSquare, Trash2 } from 'lucide-react'
+import {
+  Check,
+  Copy,
+  Pencil,
+  Terminal as TerminalSquare,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type {
   TerminalQuickCommand,

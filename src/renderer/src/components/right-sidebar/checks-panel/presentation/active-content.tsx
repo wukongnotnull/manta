@@ -4,7 +4,7 @@ import {
 } from '@/runtime/source-control/forge/forge-credential-target'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React from 'react'
-import { Check, LoaderCircle, Pencil, X } from 'lucide-react'
+import { Check, SpinnerGap as LoaderCircle, Pencil, X } from '@phosphor-icons/react'
 import { DetachedHeadBadge } from '@/components/source-control/DetachedHeadBadge'
 import HostedReviewActions from '../../hosted-review/provider-actions/HostedReviewActions'
 import { GitHubPRStackMap } from '../../hosted-review/provider-actions/GitHubPRStackMap'

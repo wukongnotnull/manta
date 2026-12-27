@@ -3,13 +3,13 @@ import {
   Cpu,
   FileCode,
   Highlighter,
-  Languages,
+  Translate as Languages,
   Palette,
-  PanelRight,
-  PenTool,
-  Puzzle,
-  SquareTerminal
-} from 'lucide-react'
+  SidebarSimple as PanelRight,
+  PenNib as PenTool,
+  PuzzlePiece as Puzzle,
+  Terminal as SquareTerminal
+} from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import type { PluginCatalogType } from '../../../../../shared/plugins/catalog/plugin-catalog-release'
 import type { PluginListEntry } from './plugin-list-entries'

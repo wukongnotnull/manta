@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ChevronRight } from 'lucide-react'
+import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 import * as DialogPrimitive from 'radix-ui/dialog'
 
 import { cn } from '@/lib/class-names'

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Coffee } from 'lucide-react'
+import { Coffee } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuContent,

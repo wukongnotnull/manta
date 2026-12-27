@@ -1,4 +1,8 @@
-import { AlertTriangle, FolderSearch, Loader2 } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  FolderSimple as FolderSearch,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import type {
   WorkspaceSpaceItem,
   WorkspaceSpaceWorktree

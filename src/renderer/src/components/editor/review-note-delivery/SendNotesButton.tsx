@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, Send } from 'lucide-react'
+import { CaretDown as ChevronDown, PaperPlaneTilt as Send } from '@phosphor-icons/react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'

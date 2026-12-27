@@ -2,23 +2,23 @@ import { useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import {
   Archive,
-  ArrowUpFromLine,
-  Bot,
-  ChevronDown,
-  ChevronUp,
-  CircleHelp,
-  CircleMinus,
+  ArrowLineUp as ArrowUpFromLine,
+  Robot as Bot,
+  CaretDown as ChevronDown,
+  CaretUp as ChevronUp,
+  Question as CircleHelp,
+  MinusCircle as CircleMinus,
   Clock,
   Eye,
-  FileDiff,
+  GitDiff as FileDiff,
   FileLock,
-  FilePen,
+  NotePencil as FilePen,
   GitPullRequest,
-  Loader,
-  Pin,
-  SquareTerminal,
-  type LucideIcon
-} from 'lucide-react'
+  Spinner as Loader,
+  PushPin as Pin,
+  Terminal as SquareTerminal,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { WorkspaceCleanupRunRow } from '../../../../../shared/workspace-cleanup/workspace-cleanup-run'
 import type { WorkspaceCleanupKeepCause } from '../../../../../shared/workspace-cleanup/workspace-cleanup-evaluation'

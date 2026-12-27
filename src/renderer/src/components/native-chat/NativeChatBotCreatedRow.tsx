@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { ArrowRightLeft } from 'lucide-react'
+import { ArrowsLeftRight as ArrowRightLeft } from '@phosphor-icons/react'
 import type { TookOverNotice } from '../../../../shared/native-chat/took-over-notice'
 import { useBotForChat } from '@/components/bots/bot-workspace'
 import { useTranslate } from '@/i18n/use-translate'

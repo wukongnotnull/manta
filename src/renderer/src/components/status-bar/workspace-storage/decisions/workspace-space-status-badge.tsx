@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import type { WorkspaceSpaceWorktree } from '../../../../../../shared/workspace-disk-space/workspace-space-types'
 import { Badge } from '../../../ui/badge'
 import { getWorkspaceSpaceStatusLabel } from '../workspace-space-format'

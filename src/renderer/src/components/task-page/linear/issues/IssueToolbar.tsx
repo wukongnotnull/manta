@@ -1,7 +1,13 @@
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { ChevronLeft, SlidersHorizontal, List, ArrowDownUp, Eye } from 'lucide-react'
+import {
+  CaretLeft as ChevronLeft,
+  SlidersHorizontal,
+  List,
+  ArrowsDownUp as ArrowDownUp,
+  Eye
+} from '@phosphor-icons/react'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import {

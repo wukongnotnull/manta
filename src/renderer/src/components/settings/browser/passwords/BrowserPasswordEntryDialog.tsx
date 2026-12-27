@@ -1,6 +1,6 @@
 import { useFieldError } from '@/components/ui/field-error'
 import { useState } from 'react'
-import { Eye, EyeOff, Plus } from 'lucide-react'
+import { Eye, EyeSlash as EyeOff, Plus } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,

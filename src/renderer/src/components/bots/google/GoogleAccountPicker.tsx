@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, Plus } from 'lucide-react'
+import { Check, Plus } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { botTarget, type BotOnHost } from '@/lib/bot-hosts'

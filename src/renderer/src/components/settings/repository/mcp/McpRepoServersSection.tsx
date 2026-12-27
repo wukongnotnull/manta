@@ -1,7 +1,11 @@
 // Repository settings › MCP servers, on a host that serves them: which of the host's servers are on in
 // this repo/folder (the same Workspaces choice a server's page edits), then the servers its own files define.
 import React, { useState } from 'react'
-import { ExternalLink, Loader2, RefreshCw } from 'lucide-react'
+import {
+  ArrowSquareOut as ExternalLink,
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'

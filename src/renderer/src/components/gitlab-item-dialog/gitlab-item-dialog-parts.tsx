@@ -1,5 +1,9 @@
 import React from 'react'
-import { AlertTriangle, ExternalLink, LoaderCircle } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  ArrowSquareOut as ExternalLink,
+  SpinnerGap as LoaderCircle
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'

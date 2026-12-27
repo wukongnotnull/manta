@@ -1,6 +1,6 @@
 import type React from 'react'
 import { createElement } from 'react'
-import { GitMerge } from 'lucide-react'
+import { GitMerge } from '@phosphor-icons/react'
 import type { HostedReviewProvider } from '../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import { cn } from '@/lib/class-names'
 import { PullRequestIcon } from '@/components/sidebar/workspace-card/identity/worktree-card-glyphs'

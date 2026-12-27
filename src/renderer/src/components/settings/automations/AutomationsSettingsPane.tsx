@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarClock } from 'lucide-react'
+import { ArrowRight, CalendarBlank as CalendarClock } from '@phosphor-icons/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { Button } from '@/components/ui/button'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'

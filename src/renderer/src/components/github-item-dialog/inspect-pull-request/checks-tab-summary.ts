@@ -1,4 +1,4 @@
-import { CircleDashed } from 'lucide-react'
+import { CircleDashed } from '@phosphor-icons/react'
 import {
   CHECK_COLOR,
   CHECK_ICON

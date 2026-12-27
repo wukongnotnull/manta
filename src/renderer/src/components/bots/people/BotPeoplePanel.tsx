@@ -3,7 +3,12 @@
 // A teammate sees the same people by name and opens their workspaces as the owner does; asking and
 // removing people is the owner's alone.
 import { useMemo, useState } from 'react'
-import { ArrowRight, Search, Share2, Trash2 } from 'lucide-react'
+import {
+  ArrowRight,
+  MagnifyingGlass as Search,
+  ShareNetwork as Share2,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'

@@ -2,7 +2,7 @@ import {
   diffCommentOwnerKey,
   type DiffCommentOwner
 } from '@/store/slices/diff-comments/diff-comment-owner'
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy } from '@phosphor-icons/react'
 import type { DiffComment } from '../../../../../../shared/file-review/diff-comment-types'
 import { DiffCommentCard } from '../../../diff-comments/DiffCommentCard'
 import { NotesSendMenu } from '../../review-note-delivery/NotesSendMenu'

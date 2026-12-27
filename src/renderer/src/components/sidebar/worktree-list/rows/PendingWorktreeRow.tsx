@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, Loader2, X } from 'lucide-react'
+import { Warning as AlertTriangle, Spinner as Loader2, X } from '@phosphor-icons/react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'

@@ -1,4 +1,4 @@
-import { Image as ImageIcon } from 'lucide-react'
+import { Image as ImageIcon } from '@phosphor-icons/react'
 import type { NativeChatBlock } from '../../../../../../shared/native-chat/native-chat-types'
 import {
   getLocalImageCacheKey,

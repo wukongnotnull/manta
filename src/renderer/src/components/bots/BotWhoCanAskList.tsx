@@ -1,5 +1,11 @@
 import React, { useState } from 'react'
-import { Info, Loader2, Plus, TriangleAlert, Undo2 } from 'lucide-react'
+import {
+  Info,
+  Spinner as Loader2,
+  Plus,
+  Warning as TriangleAlert,
+  ArrowUUpLeft as Undo2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

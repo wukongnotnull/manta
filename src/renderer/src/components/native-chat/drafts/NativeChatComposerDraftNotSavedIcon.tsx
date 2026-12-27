@@ -1,4 +1,4 @@
-import { CircleAlert } from 'lucide-react'
+import { WarningCircle as CircleAlert } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 

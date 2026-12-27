@@ -1,4 +1,4 @@
-import { AlertTriangle } from 'lucide-react'
+import { Warning as AlertTriangle } from '@phosphor-icons/react'
 
 /** Shown under a paired device whose last sign-in used the older E2EE framing. */
 export function LegacyEncryptionNotice({ message }: { message: string }): React.JSX.Element {

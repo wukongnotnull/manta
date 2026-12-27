@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { XIcon } from 'lucide-react'
+import { X as XIcon } from '@phosphor-icons/react'
 import { Dialog } from '@/components/ui/dialog'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { SUPPORTED_UI_LOCALES } from '../../../../shared/i18n/ui-locale'

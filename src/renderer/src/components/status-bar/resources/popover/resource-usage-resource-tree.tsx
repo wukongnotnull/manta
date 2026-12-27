@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { ChevronDown, ChevronRight, Users } from 'lucide-react'
+import { CaretDown as ChevronDown, CaretRight as ChevronRight, Users } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useWorktreeMap } from '../../../../store/slices/worktrees/listing/use-worktree-catalog'
 import type {

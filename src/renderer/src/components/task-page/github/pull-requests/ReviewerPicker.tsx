@@ -1,5 +1,5 @@
 import type { Dispatch, RefCallback, SetStateAction } from 'react'
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

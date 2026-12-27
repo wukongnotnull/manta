@@ -1,5 +1,9 @@
 import React, { useCallback, useMemo } from 'react'
-import { Activity, ChevronDown, MoreHorizontal } from 'lucide-react'
+import {
+  Pulse as Activity,
+  CaretDown as ChevronDown,
+  DotsThree as MoreHorizontal
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { useTranslate } from '@/i18n/use-translate'
@@ -241,7 +245,6 @@ function MarkBadgeGlyph({ badge }: { badge: Exclude<MarkBadgeKind, null> }): Rea
       <Activity
         aria-hidden="true"
         data-agent-mark-badge="monitoring"
-        strokeWidth={2.4}
         className="size-3 shrink-0 text-agent-working-text"
       />
     )

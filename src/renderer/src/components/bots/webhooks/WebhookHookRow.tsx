@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react'
-import { ChevronDown, Trash2 } from 'lucide-react'
+import { CaretDown as ChevronDown, Trash as Trash2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'

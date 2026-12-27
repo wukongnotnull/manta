@@ -1,5 +1,5 @@
 import { useNativeChatRewindConfirm } from '../../slack-mirror/native-chat-slack-mirror'
-import { History } from 'lucide-react'
+import { ClockCounterClockwise as History } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import type { NativeChatRewindSurface } from './use-native-chat-rewind-host'

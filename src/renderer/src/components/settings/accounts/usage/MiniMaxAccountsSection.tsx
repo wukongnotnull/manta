@@ -1,5 +1,5 @@
 import { getAccountsMiniMaxRowKeywords } from '../accounts-minimax-search'
-import { ExternalLink, ShieldCheck } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, ShieldCheck } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { FeatureInteractionId } from '../../../../../../shared/feature-education/interactions/feature-interaction-catalog'

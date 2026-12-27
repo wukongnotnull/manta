@@ -1,6 +1,6 @@
 // @protected-copy
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type JSX } from 'react'
-import { Check, Folder } from 'lucide-react'
+import { Check, Folder } from '@phosphor-icons/react'
 import { DialogDisclosure } from '@/components/ui/dialog-parts'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'

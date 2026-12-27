@@ -1,5 +1,5 @@
 import React from 'react'
-import { List, ListTree } from 'lucide-react'
+import { List, TreeStructure as ListTree } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { SourceControlHeaderIconButton } from './header-icon-button'
 import type { SourceControlPanelActions } from './header-overflow-menu'

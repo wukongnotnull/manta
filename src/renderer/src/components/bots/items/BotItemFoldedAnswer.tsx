@@ -2,7 +2,7 @@
 // held answer carries besides its words: its images as the comment box's thumbnails, numbered as in
 // the box, and its files as the comment card's file links.
 import { useContext } from 'react'
-import { Check, Minus } from 'lucide-react'
+import { Check, Minus } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { basename } from '@/lib/path'

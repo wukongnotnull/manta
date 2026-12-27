@@ -1,4 +1,4 @@
-import { CircleCheck, X } from 'lucide-react'
+import { CheckCircle as CircleCheck, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { uiNumberFormat } from '@/i18n/ui-intl-formatters'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'

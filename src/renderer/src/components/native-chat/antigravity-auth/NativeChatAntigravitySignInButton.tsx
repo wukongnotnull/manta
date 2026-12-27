@@ -1,4 +1,11 @@
-import { ChevronDown, Cloud, Globe, KeyRound, LogIn, SlidersHorizontal } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Cloud,
+  Globe,
+  Key as KeyRound,
+  SignIn as LogIn,
+  SlidersHorizontal
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

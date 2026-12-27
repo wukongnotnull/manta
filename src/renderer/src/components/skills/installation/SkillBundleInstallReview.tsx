@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { AlertTriangle } from 'lucide-react'
+import { Warning as AlertTriangle } from '@phosphor-icons/react'
 import { Checkbox } from '@/components/ui/checkbox'
 import type { SkillCloudVersion } from '../../../../../shared/skills/sharing/skill-cloud-contract'
 import type { SkillBundleInstallPreview } from '../../../../../shared/skills/installation/skill-bundle-install-contract'

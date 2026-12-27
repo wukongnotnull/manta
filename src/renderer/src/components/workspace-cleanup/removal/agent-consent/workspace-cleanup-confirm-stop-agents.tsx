@@ -1,5 +1,5 @@
 import React from 'react'
-import { Bot, Monitor, Trash2 } from 'lucide-react'
+import { Robot as Bot, Monitor, Trash as Trash2 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { ScrollArea } from '@/components/ui/scroll-area'

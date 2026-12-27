@@ -1,14 +1,14 @@
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { useState } from 'react'
 import {
-  ChevronDown,
-  ChevronRight,
-  CircleCheck,
+  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
+  CheckCircle as CircleCheck,
   Copy,
   Image as ImageIcon,
   Pencil,
-  Trash2
-} from 'lucide-react'
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

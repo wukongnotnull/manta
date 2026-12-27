@@ -1,6 +1,11 @@
 import { useId } from 'react'
 import type React from 'react'
-import { Bot, ChevronRight, FileJson, Play } from 'lucide-react'
+import {
+  Robot as Bot,
+  CaretRight as ChevronRight,
+  FileJs as FileJson,
+  Play
+} from '@phosphor-icons/react'
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'

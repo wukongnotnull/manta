@@ -1,7 +1,7 @@
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { withWorkspaceActivityStamps } from '@/store/slices/worktrees/session/workspace-activity-stamps'
 import { composeWorktreeHostIdentity } from '../../../../../../shared/worktree/host-qualified-identity'
-import { ArrowRight, Layers } from 'lucide-react'
+import { ArrowRight, Stack as Layers } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

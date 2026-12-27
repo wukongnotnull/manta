@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Zap } from 'lucide-react'
+import { Lightning as Zap } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
 import { Toggle } from '@/components/ui/toggle'

@@ -1,4 +1,4 @@
-import { Play, Plus } from 'lucide-react'
+import { Play, Plus } from '@phosphor-icons/react'
 import {
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -122,11 +122,7 @@ export function TerminalQuickCommandsSubmenu({
           <AgentIcon agent={command.agent} size={14} />
         </span>
       ) : (
-        <Play
-          className="size-3.5 shrink-0 text-muted-foreground"
-          fill="currentColor"
-          strokeWidth={0}
-        />
+        <Play className="size-3.5 shrink-0 text-muted-foreground" fill="currentColor" />
       )}
       <span className="min-w-0 flex-1 truncate">{command.label}</span>
       {showInsertHint && !isTerminalAgentQuickCommand(command) && !command.appendEnter ? (
@@ -140,7 +136,7 @@ export function TerminalQuickCommandsSubmenu({
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger>
-        <Play fill="currentColor" strokeWidth={0} />
+        <Play fill="currentColor" />
         {t('auto.components.terminal.pane.TerminalContextMenu.ec85df5914', 'Quick Commands')}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent className="w-60">

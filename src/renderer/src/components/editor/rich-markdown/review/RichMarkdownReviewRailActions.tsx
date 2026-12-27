@@ -1,5 +1,5 @@
 import type { DiffCommentOwner } from '@/store/slices/diff-comments/diff-comment-owner'
-import { MessageSquare } from 'lucide-react'
+import { Chat as MessageSquare } from '@phosphor-icons/react'
 import { NotesSendMenu, type NotesSendMenuScope } from '../../review-note-delivery/NotesSendMenu'
 import {
   diffNotesClearRequest,

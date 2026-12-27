@@ -1,5 +1,5 @@
 import React, { Suspense, useRef, useState } from 'react'
-import { MoreHorizontal } from 'lucide-react'
+import { DotsThree as MoreHorizontal } from '@phosphor-icons/react'
 import type {
   ActivityBarPosition,
   ActiveRightSidebarTab

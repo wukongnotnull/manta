@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useRef, type Ref } from 'react'
-import { CornerDownLeft } from 'lucide-react'
+import { ArrowBendDownLeft as CornerDownLeft } from '@phosphor-icons/react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { Button } from '@/components/ui/button'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'

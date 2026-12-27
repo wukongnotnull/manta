@@ -3,14 +3,14 @@ import { NativeChatRoomContext } from '../../native-chat-room-context'
 import { memo, useContext } from 'react'
 import {
   ArrowUp,
-  CircleStop,
-  CornerDownRight,
-  ListEnd,
-  Loader2,
-  Save,
+  StopCircle as CircleStop,
+  ArrowBendDownRight as CornerDownRight,
+  ListBullets as ListEnd,
+  Spinner as Loader2,
+  FloppyDisk as Save,
   Square,
-  SquareTerminal
-} from 'lucide-react'
+  Terminal as SquareTerminal
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

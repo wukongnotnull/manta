@@ -1,4 +1,4 @@
-import { CircleAlert, Info, TriangleAlert } from 'lucide-react'
+import { WarningCircle as CircleAlert, Info, Warning as TriangleAlert } from '@phosphor-icons/react'
 
 /** A persistent notice on a plugin's page; errors stay here until acted on. */
 export function PluginDetailAlert({

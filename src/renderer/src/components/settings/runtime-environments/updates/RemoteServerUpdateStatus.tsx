@@ -1,5 +1,13 @@
 import type React from 'react'
-import { AlertCircle, CheckCircle2, Download, Info, Loader2, ServerOff, Wrench } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  CheckCircle as CheckCircle2,
+  Download,
+  Info,
+  Spinner as Loader2,
+  HardDrives as ServerOff,
+  Wrench
+} from '@phosphor-icons/react'
 import type {
   RemoteServerUpdateEntry,
   RemoteServerUpdatePhase

@@ -1,5 +1,5 @@
 import { useId, type MouseEvent, type PointerEvent } from 'react'
-import { Check, Copy, Pencil, Play, Trash2 } from 'lucide-react'
+import { Check, Copy, Pencil, Play, Trash as Trash2 } from '@phosphor-icons/react'
 import {
   getTerminalQuickCommandBody,
   isTerminalAgentQuickCommand
@@ -78,11 +78,7 @@ export function TabBarQuickCommandItem({
           <AgentIcon agent={command.agent} size={12} />
         </span>
       ) : (
-        <Play
-          className="size-3 shrink-0 text-muted-foreground"
-          fill="currentColor"
-          strokeWidth={0}
-        />
+        <Play className="size-3 shrink-0 text-muted-foreground" fill="currentColor" />
       )}
       <span className="min-w-0 flex-1">
         <span className="flex min-w-0 items-center gap-2">

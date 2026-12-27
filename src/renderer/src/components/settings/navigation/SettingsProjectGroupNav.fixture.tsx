@@ -1,4 +1,4 @@
-import { SlidersHorizontal, Terminal } from 'lucide-react'
+import { SlidersHorizontal, Terminal } from '@phosphor-icons/react'
 import type { ProjectGroup } from '../../../../../shared/project/groups/project-group-types'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import { projectGroupHookOwner } from '../../../../../shared/workspace-setup/hooks/workspace-hook-owner'

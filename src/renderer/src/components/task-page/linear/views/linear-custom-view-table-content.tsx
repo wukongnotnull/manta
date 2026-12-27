@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink, Layers3 } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, Stack as Layers3 } from '@phosphor-icons/react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'

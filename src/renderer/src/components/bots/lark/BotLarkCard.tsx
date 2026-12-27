@@ -1,5 +1,9 @@
 import React, { Suspense, useState } from 'react'
-import { Copy, ExternalLink, RefreshCw } from 'lucide-react'
+import {
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'

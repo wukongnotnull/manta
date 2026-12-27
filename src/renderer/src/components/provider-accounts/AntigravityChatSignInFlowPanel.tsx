@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { X } from 'lucide-react'
+import { X } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { LoadingSpinner } from '../ui/LoadingSpinner'
 import { Button } from '../ui/button'

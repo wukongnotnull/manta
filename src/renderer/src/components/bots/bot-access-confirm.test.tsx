@@ -107,7 +107,7 @@ describe('bot access confirm dialog (Variant C) and shared inset list', () => {
     expect(dialog.textContent).toContain(
       'Everyone in Release Ops can ask by @mentioning Scout in that group, not in DMs.'
     )
-    expect(dialog.querySelector('svg.lucide-users')).not.toBeNull()
+    expect(dialog.querySelector('[data-scope-note]')).not.toBeNull()
   })
 
   it('renders person-only confirm unchanged with no scope divider or Users note', async () => {
@@ -123,7 +123,7 @@ describe('bot access confirm dialog (Variant C) and shared inset list', () => {
     expect(dialog.textContent).toContain('Derek Lin')
     expect(dialog.textContent).toContain('Feishu (Northstar Labs)')
     expect(dialog.textContent).toContain('Derek can approve its prompts')
-    expect(dialog.querySelector('svg.lucide-users')).toBeNull()
+    expect(dialog.querySelector('[data-scope-note]')).toBeNull()
   })
 
   it('renders mixed person + group confirm accurately for both', async () => {
@@ -216,7 +216,7 @@ describe('bot access confirm dialog (Variant C) and shared inset list', () => {
       'Anyone with @Release Crew in Northstar HQ — including people added later — can ask Scout.'
     )
     expect(dialog.textContent).not.toContain('Approvals still require you')
-    expect(dialog.querySelector('svg.lucide-users')).not.toBeNull()
+    expect(dialog.querySelector('[data-scope-note]')).not.toBeNull()
   })
 
   it('keeps Discord role rows unchanged (role tag, deleted role, roleNote) with aligned inset rows', async () => {

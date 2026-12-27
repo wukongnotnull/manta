@@ -1,14 +1,14 @@
 import { isCompletePRCheckOwner } from '../../../../../../shared/github/checks/complete-pr-check-owner'
 import React from 'react'
 import {
-  AlertTriangle,
-  CircleCheck,
+  Warning as AlertTriangle,
+  CheckCircle as CircleCheck,
   CircleDashed,
-  CircleX,
-  LoaderCircle,
-  RefreshCw,
-  Sparkles
-} from 'lucide-react'
+  XCircle as CircleX,
+  SpinnerGap as LoaderCircle,
+  ArrowClockwise as RefreshCw,
+  Sparkle as Sparkles
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import type { PRCheckDetail } from '../../../../../../shared/github/checks/check-types'
 import type { ConflictReview } from './conflict-summary'

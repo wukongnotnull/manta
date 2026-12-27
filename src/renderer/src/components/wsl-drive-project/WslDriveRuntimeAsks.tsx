@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { MonitorCog } from 'lucide-react'
+import { Monitor as MonitorCog } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'

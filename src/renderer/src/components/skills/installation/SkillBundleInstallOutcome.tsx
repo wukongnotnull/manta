@@ -1,4 +1,4 @@
-import { AlertTriangle, Check } from 'lucide-react'
+import { Warning as AlertTriangle, Check } from '@phosphor-icons/react'
 import type { SkillBundleInstallResult } from '../../../../../shared/skills/installation/skill-bundle-install-contract'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'

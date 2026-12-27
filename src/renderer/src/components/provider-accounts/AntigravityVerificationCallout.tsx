@@ -1,5 +1,12 @@
 import { useState } from 'react'
-import { Check, Copy, ExternalLink, RefreshCw, ShieldAlert, X } from 'lucide-react'
+import {
+  Check,
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  ArrowClockwise as RefreshCw,
+  ShieldWarning as ShieldAlert,
+  X
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useClipboardTextCopyFeedback } from '@/hooks/clipboard/use-clipboard-text-copy-feedback'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'

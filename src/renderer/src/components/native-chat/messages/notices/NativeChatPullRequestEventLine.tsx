@@ -1,4 +1,4 @@
-import { GitPullRequest } from 'lucide-react'
+import { GitPullRequest } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { NativeChatTextBlock } from '../../../../../../shared/native-chat/native-chat-types'

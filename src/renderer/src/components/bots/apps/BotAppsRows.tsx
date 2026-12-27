@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link2, Plus, Webhook } from 'lucide-react'
+import { Link as Link2, Plus, WebhooksLogo as Webhook } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

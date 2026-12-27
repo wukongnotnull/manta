@@ -3,7 +3,13 @@ import React from 'react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { getReviewChecksTone } from '@/components/github/review-state-presentation'
 import { Badge } from '@/components/ui/badge'
-import { CircleCheck, CircleDot, CircleX, Clock, GitMerge } from 'lucide-react'
+import {
+  CheckCircle as CircleCheck,
+  Circle as CircleDot,
+  XCircle as CircleX,
+  Clock,
+  GitMerge
+} from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import '../activity/worktree-card-empty-inputs'
 import { PullRequestIcon } from '../identity/worktree-card-glyphs'

@@ -86,7 +86,7 @@ describe('the Who can ask picker', () => {
     expect(rows.some((row) => row.textContent?.includes('Dana'))).toBe(true)
     expect(app).toBeDefined()
     // Drawn as an app, not by initials.
-    expect(app?.querySelector('svg.lucide-bot')).not.toBeNull()
+    expect(app?.querySelector('svg')).not.toBeNull()
 
     act(() => app?.click())
     const add = [...container.querySelectorAll('button')].find((button) =>
@@ -141,7 +141,7 @@ describe('the Who can ask picker', () => {
     const nora = rows.find((row) => row.textContent?.includes('Nora Reyes'))
     expect(releaseOps).toBeDefined()
     expect(releaseOps?.textContent).toContain('Group')
-    expect(releaseOps?.querySelector('svg.lucide-users')).not.toBeNull()
+    expect(releaseOps?.querySelector('svg')).not.toBeNull()
 
     act(() => releaseOps?.click())
     const addButton = () =>

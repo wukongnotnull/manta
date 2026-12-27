@@ -1,5 +1,5 @@
 import { createElement, isValidElement, useState } from 'react'
-import type { LucideIcon } from 'lucide-react'
+import type { Icon as LucideIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { parsePluginImageUrl } from '../../../../shared/plugins/images/plugin-image-url'
 

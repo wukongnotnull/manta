@@ -30,10 +30,7 @@ it('renders a single Activity icon with count and preserves pressure tone and st
   const { container, rerender } = render(wrap(BASE_PROPS))
   const trigger = container.querySelector('[data-resource-manager-trigger]')!
   expect(trigger.querySelectorAll('svg')).toHaveLength(1)
-  expect(trigger.querySelector('.lucide-activity')?.getAttribute('class')).toContain(
-    'text-muted-foreground'
-  )
-  expect(trigger.querySelector('.lucide-memory-stick, .lucide-terminal')).toBeNull()
+  expect(trigger.querySelector('svg')?.getAttribute('class')).toContain('text-muted-foreground')
   expect(trigger.textContent).toBe('45')
 
   rerender(
@@ -45,10 +42,8 @@ it('renders a single Activity icon with count and preserves pressure tone and st
       orphanCount: 3
     })
   )
-  expect(trigger.querySelector('.lucide-activity')?.getAttribute('class')).toContain(
-    'text-status-warning-text'
-  )
-  expect(trigger.querySelector('.lucide-triangle-alert')).not.toBeNull()
+  expect(trigger.querySelector('svg')?.getAttribute('class')).toContain('text-status-warning-text')
+  expect(trigger.querySelector('svg.text-yellow-500')).not.toBeNull()
   expect(trigger.querySelector('.rounded-full.bg-primary')).not.toBeNull()
   expect(trigger.textContent).toBe('45(3)')
   expect(trigger.getAttribute('aria-label')).toBe(

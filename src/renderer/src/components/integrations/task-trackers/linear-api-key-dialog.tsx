@@ -3,7 +3,11 @@ import {
   taskProviderErrorText
 } from '@/lib/work-items/task-provider-error-copy'
 import { useId, useMemo, useState } from 'react'
-import { ExternalLink, LoaderCircle, Lock } from 'lucide-react'
+import {
+  ArrowSquareOut as ExternalLink,
+  SpinnerGap as LoaderCircle,
+  Lock
+} from '@phosphor-icons/react'
 import type { LinearWorkspace } from '../../../../../shared/linear/workspace-types'
 import {
   buildLinearPersonalApiKeySettingsUrl,

@@ -1,6 +1,6 @@
 // @protected-copy
 import type { JSX } from 'react'
-import { AlertTriangle, ChevronRight } from 'lucide-react'
+import { Warning as AlertTriangle, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { useTranslate } from '@/i18n/use-translate'
 import { STATUS_COLORS } from '../../../../lib/source-control/paths/git-path-decoration'

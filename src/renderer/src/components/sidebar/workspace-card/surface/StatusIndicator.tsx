@@ -1,5 +1,5 @@
 import React from 'react'
-import { Activity } from 'lucide-react'
+import { Pulse as Activity } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { AgentQuestionIcon } from '@/components/agent/status/AgentQuestionIcon'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
@@ -67,7 +67,7 @@ const StatusIndicator = React.memo(function StatusIndicator({
         data-status-glyph-ink={glyphInk}
         {...rest}
       >
-        <Activity className="size-3 text-agent-working-text" strokeWidth={2.4} aria-hidden="true" />
+        <Activity className="size-3 text-agent-working-text" aria-hidden="true" />
       </span>
     )
   } else if (status === 'failed') {

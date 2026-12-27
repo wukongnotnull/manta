@@ -1,4 +1,4 @@
-import { Folder } from 'lucide-react'
+import { Folder } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import type { WorkspaceCleanupWorkspaceRef } from '../../../../../shared/workspace-cleanup/workspace-cleanup-run'
 

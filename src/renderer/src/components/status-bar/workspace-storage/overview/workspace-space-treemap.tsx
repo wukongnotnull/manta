@@ -1,5 +1,9 @@
 import { useMemo } from 'react'
-import { Loader2, ZoomIn, ZoomOut } from 'lucide-react'
+import {
+  Spinner as Loader2,
+  MagnifyingGlassPlus as ZoomIn,
+  MagnifyingGlassMinus as ZoomOut
+} from '@phosphor-icons/react'
 import type { WorkspaceSpaceWorktree } from '../../../../../../shared/workspace-disk-space/workspace-space-types'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../../ui/button'

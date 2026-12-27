@@ -1,7 +1,7 @@
 // The card that sends a Composio trigger's events to one of the bot's webhooks: one click when the
 // project sends its events nowhere yet, a question first when they go somewhere else, or by-hand steps.
 import React, { useEffect, useState } from 'react'
-import { Webhook } from 'lucide-react'
+import { WebhooksLogo as Webhook } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {

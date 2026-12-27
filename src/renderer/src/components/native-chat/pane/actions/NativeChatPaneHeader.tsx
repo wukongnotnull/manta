@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { LayoutList, PanelRight } from 'lucide-react'
+import { ListBullets as LayoutList, SidebarSimple as PanelRight } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

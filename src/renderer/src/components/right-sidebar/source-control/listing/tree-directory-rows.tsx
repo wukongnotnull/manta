@@ -1,5 +1,11 @@
 import React from 'react'
-import { ChevronDown, Minus, Plus, Trash, Undo2 } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Minus,
+  Plus,
+  Trash,
+  ArrowUUpLeft as Undo2
+} from '@phosphor-icons/react'
 import { FolderIcon } from '@/components/icons/FileTypeIcon'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'

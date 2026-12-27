@@ -1,5 +1,12 @@
 import { useId, type Ref } from 'react'
-import { AlertCircle, ChevronDown, ChevronUp, Play, Send, Trash2 } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  CaretDown as ChevronDown,
+  CaretUp as ChevronUp,
+  Play,
+  PaperPlaneTilt as Send,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

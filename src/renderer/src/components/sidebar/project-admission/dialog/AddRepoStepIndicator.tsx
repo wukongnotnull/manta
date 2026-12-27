@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft } from '@phosphor-icons/react'
 import type { AddRepoDialogStep } from './add-repo-dialog-types'
 import { useTranslate } from '@/i18n/use-translate'
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { LucideIcon } from 'lucide-react'
+import type { Icon as LucideIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import type { SkillUsageExample } from '@/lib/skills/examples/skill-usage-example'
 import { SkillUsageExampleDialog } from './SkillUsageExampleDialog'

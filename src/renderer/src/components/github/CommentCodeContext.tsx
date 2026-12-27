@@ -1,6 +1,12 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
-import { ArrowDown, ArrowUp, Braces, LoaderCircle, UndoDot } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowUp,
+  BracketsCurly as Braces,
+  SpinnerGap as LoaderCircle,
+  ArrowUUpLeft as UndoDot
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

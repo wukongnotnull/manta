@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { ExternalLink, MoreHorizontal } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, DotsThree as MoreHorizontal } from '@phosphor-icons/react'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { cn } from '@/lib/class-names'

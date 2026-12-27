@@ -1,6 +1,6 @@
 import { useAppStoreFieldsWhen } from '@/store/use-app-store-keys'
 import React from 'react'
-import { Server, ServerOff } from 'lucide-react'
+import { HardDrives as Server, HardDrives as ServerOff } from '@phosphor-icons/react'
 
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

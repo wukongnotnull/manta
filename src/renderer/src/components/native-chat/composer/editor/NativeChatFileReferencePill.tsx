@@ -16,7 +16,7 @@ import {
   useNativeChatPastedTextState
 } from './native-chat-pasted-text-state'
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react'
-import { AlertCircle, FileX, Hourglass } from 'lucide-react'
+import { WarningCircle as AlertCircle, FileX, Hourglass } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { basename } from '@/lib/path'
 import { getFileTypeIcon } from '@/lib/file-icons/file-type-icons'

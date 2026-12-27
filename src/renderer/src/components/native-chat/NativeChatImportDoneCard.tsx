@@ -1,6 +1,6 @@
 // What an import brought over (`orca bot import done`): each thing created, with a way to open it, what stayed
 // in the old app, and when to turn the paused automations on.
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'

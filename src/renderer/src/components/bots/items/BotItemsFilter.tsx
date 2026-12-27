@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ListFilter, X } from 'lucide-react'
+import { FunnelSimple as ListFilter, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

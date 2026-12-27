@@ -1,4 +1,4 @@
-import { CircleDashed } from 'lucide-react'
+import { CircleDashed } from '@phosphor-icons/react'
 import { createElement } from 'react'
 import { resolvePluginIconGlyph } from '../plugin-icon-glyphs'
 

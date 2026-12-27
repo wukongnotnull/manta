@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { toast } from 'sonner'
-import { Mic } from 'lucide-react'
+import { Microphone as Mic } from '@phosphor-icons/react'
 import type { SpeechModelManifest, VoiceSettings } from '../../../../../shared/speech/speech-types'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useVoiceMicrophoneTest } from './use-voice-microphone-test'

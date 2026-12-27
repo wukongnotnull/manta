@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useNativeChatMcpAppAsksShown } from '../mcp-apps/native-chat-mcp-app-chat'
-import { Server } from 'lucide-react'
+import { HardDrives as Server } from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'

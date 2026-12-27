@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Pause, Play } from 'lucide-react'
+import { Pause, Play } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { formatNativeChatNoteTime } from '../native-chat-media-notes'

@@ -1,6 +1,6 @@
 import { handlePaletteButtonKeyDown } from '@/components/cmd-j/palette-button-keydown'
 import React from 'react'
-import { Search } from 'lucide-react'
+import { MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { translate } from '@/i18n/i18n'
@@ -291,7 +291,7 @@ export function PaletteState({
 }): React.JSX.Element {
   return (
     <div className="flex flex-col items-center justify-center gap-1.5 px-4 py-7 text-center">
-      <Search className="size-6 text-muted-foreground" strokeWidth={1.75} aria-hidden="true" />
+      <Search className="size-6 text-muted-foreground" aria-hidden="true" />
       <p className="text-sm font-medium leading-5 text-muted-foreground">{title}</p>
       {subtitle ? <p className="text-xs text-muted-foreground">{subtitle}</p> : null}
     </div>

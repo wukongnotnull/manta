@@ -1,4 +1,9 @@
-import { AlertCircle, LogIn, RefreshCw, Save } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  SignIn as LogIn,
+  ArrowClockwise as RefreshCw,
+  FloppyDisk as Save
+} from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { AntigravityAccountState } from '../../../../../../shared/agent-accounts/antigravity/antigravity-account-types'
 import { agyAccountSearchText, agyAccountView } from './antigravity-account-view'

@@ -1,5 +1,9 @@
 import { useState } from 'react'
-import { AlertCircle, MoreHorizontal, RefreshCw } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  DotsThree as MoreHorizontal,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../ui/button'
 import {

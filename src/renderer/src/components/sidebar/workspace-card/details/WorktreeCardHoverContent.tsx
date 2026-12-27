@@ -1,5 +1,5 @@
 import React from 'react'
-import { Pencil, StickyNote } from 'lucide-react'
+import { Pencil, Note as StickyNote } from '@phosphor-icons/react'
 import { HoverCardContent } from '@/components/ui/hover-card'
 import { LinkActionPopover } from '@/components/link-actions/LinkActionPopover'
 import { SelectedTextCopyMenu } from '@/components/clipboard/SelectedTextCopyMenu'

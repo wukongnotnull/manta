@@ -1,5 +1,5 @@
 import React from 'react'
-import { FolderMinus, House, Star, Trash2 } from 'lucide-react'
+import { FolderMinus, House, Star, Trash as Trash2 } from '@phosphor-icons/react'
 
 import { ProjectPeekPopover } from '@/components/repo/project-peek/ProjectPeekPopover'
 import { RepoMark } from '@/components/repo/RepoMark'

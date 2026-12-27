@@ -2,11 +2,11 @@ import type React from 'react'
 import {
   Info,
   Lightbulb,
-  MessageSquareWarning,
-  OctagonAlert,
-  TriangleAlert,
-  type LucideIcon
-} from 'lucide-react'
+  Chat as MessageSquareWarning,
+  WarningOctagon as OctagonAlert,
+  Warning as TriangleAlert,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import { cn } from '@/lib/class-names'
 import type { GitHubCalloutKind } from '../../../../shared/github/markdown/github-callouts'

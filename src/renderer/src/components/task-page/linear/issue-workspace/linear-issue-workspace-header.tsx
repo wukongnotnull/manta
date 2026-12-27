@@ -1,16 +1,16 @@
 import React from 'react'
 import {
   ArrowRight,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
+  CaretDown as ChevronDown,
+  CaretLeft as ChevronLeft,
+  CaretRight as ChevronRight,
   Copy,
-  ExternalLink,
+  ArrowSquareOut as ExternalLink,
   FolderOpen,
-  LoaderCircle,
+  SpinnerGap as LoaderCircle,
   Plus,
   X
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { Button } from '@/components/ui/button'

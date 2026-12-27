@@ -1,5 +1,10 @@
 import { useState, useSyncExternalStore } from 'react'
-import { AlertTriangle, CheckCircle2, Loader2, RefreshCw } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  CheckCircle as CheckCircle2,
+  Spinner as Loader2,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import type {
   BundledSkillOutcome,
   BundledSkillPlan

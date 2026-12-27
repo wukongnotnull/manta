@@ -1,5 +1,12 @@
 import React from 'react'
-import { Bot as BotIcon, Download, LayoutTemplate, Link2, Plus, Users } from 'lucide-react'
+import {
+  Robot as BotIcon,
+  Download,
+  Layout as LayoutTemplate,
+  Link as Link2,
+  Plus,
+  Users
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

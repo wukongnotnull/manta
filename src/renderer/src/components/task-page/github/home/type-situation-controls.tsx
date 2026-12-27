@@ -1,6 +1,6 @@
 import { cn } from '@/lib/class-names'
 import { useIntlLocale } from '@/i18n/use-translate'
-import { Check, ChevronDown } from 'lucide-react'
+import { Check, CaretDown as ChevronDown } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuTrigger,

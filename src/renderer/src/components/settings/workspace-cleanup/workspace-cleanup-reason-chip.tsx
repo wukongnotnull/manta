@@ -1,12 +1,12 @@
 import {
-  Bot,
-  CalendarClock,
+  Robot as Bot,
+  CalendarBlank as CalendarClock,
   Clock,
-  GitCommitHorizontal,
+  GitCommit as GitCommitHorizontal,
   GitMerge,
   Network,
-  type LucideIcon
-} from 'lucide-react'
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { getReviewStateTone } from '@/components/github/review-state-presentation'
 import {

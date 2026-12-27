@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react'
-import { GitPullRequest } from 'lucide-react'
+import { GitPullRequest } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { WorktreeCardDetailSection } from '../details/WorktreeCardDetailSection'
 import { DetailHeader } from '../metadata/WorktreeCardMetadataControls'

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Info } from 'lucide-react'
+import { Info } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { refreshWslMoveUnfinished, useWslMoveDialogStore } from './wsl-move-dialog-store'
 

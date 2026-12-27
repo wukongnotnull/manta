@@ -4,7 +4,14 @@ import {
   canonicalSourceControlActionSelection,
   type SelectedSourceControlActionRecipe
 } from '../../../../../../shared/source-control/ai/recipes/source-control-action-selection'
-import { Info, RefreshCw, RotateCcw, Settings, Sparkles, TriangleAlert } from 'lucide-react'
+import {
+  Info,
+  ArrowClockwise,
+  ArrowCounterClockwise,
+  Gear,
+  Sparkle,
+  Warning
+} from '@phosphor-icons/react'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
 import { sourceControlPickerDraft } from '../../../../lib/source-control/ai/source-control-agent-launch-picker'
 import { Button } from '@/components/ui/button'
@@ -21,7 +28,6 @@ import {
 import type { AgentCatalogEntry } from '@/lib/agent-catalog/agent-catalog'
 import { cn } from '@/lib/class-names'
 import type { SourceControlLaunchActionId } from '../../../../../../shared/source-control/ai/recipes/source-control-ai-actions'
-import type { SourceControlAiWriteTarget } from '../../../../../../shared/source-control/ai/settings/source-control-ai-recipe-save'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
@@ -32,6 +38,7 @@ import type {
   UseSourceControlAgentActionDialogResult
 } from './source-control-agent-action-dialog-result'
 import { useTranslate } from '@/i18n/use-translate'
+import { sourceControlLaunchSaveTargetFromValue } from './source-control-launch-save-target'
 
 /** Expose only delivery errors the user can fix before launch. */
 export type SourceControlAgentActionDeliveryPlanState =
@@ -73,19 +80,6 @@ type SourceControlAgentActionDialogFormProps = {
   onOpenSettings?: () => void
   onCancel: () => void
   onStart: () => void
-}
-
-function sourceControlLaunchSaveTargetFromValue(
-  value: string,
-  repo: Pick<Repo, 'id'> | null
-): SourceControlAiWriteTarget | null {
-  if (value === 'repo' && repo?.id) {
-    return { type: 'repo', repoId: repo.id }
-  }
-  if (value === 'global') {
-    return { type: 'global' }
-  }
-  return null
 }
 
 export function SourceControlAgentActionDialogForm({
@@ -217,10 +211,10 @@ export function SourceControlAgentActionDialogForm({
               </span>
               {onOpenSettings ? (
                 <Button type="button" variant="ghost" size="xs" onClick={onOpenSettings}>
-                  <Settings className="size-3.5" />
+                  <Gear className="size-3.5" />
                   {t(
                     'auto.components.right.sidebar.SourceControlAgentActionDialogForm.b99c33cec5',
-                    'Settings'
+                    'Gear'
                   )}
                 </Button>
               ) : null}
@@ -228,7 +222,7 @@ export function SourceControlAgentActionDialogForm({
           )}
           {statusCopy ? (
             <p className="flex items-start gap-1.5 text-[11px] text-destructive">
-              <TriangleAlert className="mt-px size-3 shrink-0" />
+              <Warning className="mt-px size-3 shrink-0" />
               <span>{statusCopy}</span>
             </p>
           ) : null}
@@ -257,7 +251,7 @@ export function SourceControlAgentActionDialogForm({
               disabled={commandTemplate === defaultCommandTemplate}
               onClick={() => onCommandTemplateChange(defaultCommandTemplate)}
             >
-              <RotateCcw className="size-3.5" />
+              <ArrowCounterClockwise className="size-3.5" />
               {t(
                 'auto.components.right.sidebar.SourceControlAgentActionDialogForm.7ec6abbf2a',
                 'Reset'
@@ -283,7 +277,7 @@ export function SourceControlAgentActionDialogForm({
           />
           {!commandTemplateIncludesBasePrompt ? (
             <p className="flex items-start gap-1.5 rounded-md border border-destructive/30 bg-destructive/5 px-2.5 py-2 text-[11px] leading-4 text-destructive">
-              <TriangleAlert className="mt-px size-3 shrink-0" />
+              <Warning className="mt-px size-3 shrink-0" />
               <span>
                 {t(
                   'auto.components.right.sidebar.SourceControlAgentActionDialogForm.23280cbab1',
@@ -376,7 +370,7 @@ export function SourceControlAgentActionDialogForm({
         {deliveryPlan.status === 'error' ? (
           <div className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
             <span className="inline-flex items-start gap-2">
-              <TriangleAlert className="mt-px size-3.5 shrink-0" />
+              <Warning className="mt-px size-3.5 shrink-0" />
               {deliveryPlan.error}
             </span>
           </div>
@@ -398,9 +392,9 @@ export function SourceControlAgentActionDialogForm({
         </Button>
         <Button type="button" size="sm" disabled={!canStart} onClick={onStart}>
           {isStarting ? (
-            <RefreshCw className="size-4 animate-spin" />
+            <ArrowClockwise className="size-4 animate-spin" />
           ) : (
-            <Sparkles className="size-4" />
+            <Sparkle className="size-4" />
           )}
           {effectiveStartLabel}
         </Button>

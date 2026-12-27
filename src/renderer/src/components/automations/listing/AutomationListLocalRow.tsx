@@ -13,14 +13,14 @@ import type { RuntimeEnvironmentSshBucket } from '../../../store/slices/ssh/runt
 import React from 'react'
 import {
   Link,
-  MessageSquare,
-  MoreHorizontal,
+  Chat as MessageSquare,
+  DotsThree as MoreHorizontal,
   Pause,
   Pencil,
   Play,
   ShieldCheck,
-  Trash2
-} from 'lucide-react'
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { MenuItem, MenuRunItem, MenuSeparator } from './AutomationListRowContextMenuItems'
 import { pendingAutomationSetupReviewFromSummary } from '../authoring/automation-setup-review'
 import type { SetupTrustMismatch } from '../../../../../shared/worktree/create-types'

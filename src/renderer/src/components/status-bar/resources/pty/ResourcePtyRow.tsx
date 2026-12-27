@@ -1,6 +1,10 @@
 import { memo, useCallback, useSyncExternalStore } from 'react'
 import type React from 'react'
-import { AlertCircle, ArrowUpRight, Loader2 } from 'lucide-react'
+import {
+  WarningCircle as AlertCircle,
+  ArrowUpRight,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

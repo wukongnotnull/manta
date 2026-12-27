@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type RefObject } from 'react'
-import { AlertCircle, Loader2 } from 'lucide-react'
+import { WarningCircle as AlertCircle, Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import type { DocPreviewFileFailure } from '../../../../../shared/document-preview/doc-preview-scheme'
 import { Button } from '@/components/ui/button'

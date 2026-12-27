@@ -1,4 +1,4 @@
-import { Download, ExternalLink } from 'lucide-react'
+import { Download, ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import type { PluginLanguagePackRegistration } from '../../../../../shared/plugins/artifacts/plugin-language-pack-artifact'
 import {

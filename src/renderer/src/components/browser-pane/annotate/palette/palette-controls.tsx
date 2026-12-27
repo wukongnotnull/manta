@@ -1,4 +1,12 @@
-import { Camera, Check, Copy, GripVertical, Hourglass, X, type LucideIcon } from 'lucide-react'
+import {
+  Camera,
+  Check,
+  Copy,
+  DotsSixVertical as GripVertical,
+  Hourglass,
+  X,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import type { CSSProperties, RefObject } from 'react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

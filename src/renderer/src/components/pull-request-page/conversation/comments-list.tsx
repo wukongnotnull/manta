@@ -1,5 +1,5 @@
 import React from 'react'
-import { MessageSquare } from 'lucide-react'
+import { Chat as MessageSquare } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import {
   getPRCommentAudienceEmptyLabel,

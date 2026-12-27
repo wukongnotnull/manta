@@ -1,13 +1,13 @@
 import React, { useMemo } from 'react'
 import {
-  ArrowDownUp,
+  ArrowsDownUp as ArrowDownUp,
   ArrowUp,
   Check,
-  CloudUpload,
-  GitPullRequestArrow,
+  CloudArrowUp as CloudUpload,
+  GitPullRequest as GitPullRequestArrow,
   Plus,
-  TriangleAlert
-} from 'lucide-react'
+  Warning as TriangleAlert
+} from '@phosphor-icons/react'
 import {
   DropdownMenuContent,
   DropdownMenuItem,

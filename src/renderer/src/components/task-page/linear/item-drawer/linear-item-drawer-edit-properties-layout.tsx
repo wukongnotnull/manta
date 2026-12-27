@@ -1,6 +1,12 @@
 import { CheckboxIndicator } from '@/components/ui/checkbox'
 import React from 'react'
-import { ChevronDown, Gauge, LoaderCircle, Tag, UserRound } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  Gauge,
+  SpinnerGap as LoaderCircle,
+  Tag,
+  User as UserRound
+} from '@phosphor-icons/react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'

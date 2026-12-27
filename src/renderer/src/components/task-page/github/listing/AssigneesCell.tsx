@@ -16,7 +16,7 @@ import { gitHubSlugApiForTarget } from '@/runtime/repository-github/github-slug-
 import { githubProjectHost } from '../../../../../../shared/github/projects/project-identity'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'
-import { LoaderCircle, ChevronDown } from 'lucide-react'
+import { SpinnerGap as LoaderCircle, CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { CheckboxIndicator } from '@/components/ui/checkbox'
 import type { TaskPageGitHubWorkItemMutationRunner } from '../mutations/task-page-github-work-item-mutation-types'
 import { GitHubAssigneeAvatar } from './Avatars'

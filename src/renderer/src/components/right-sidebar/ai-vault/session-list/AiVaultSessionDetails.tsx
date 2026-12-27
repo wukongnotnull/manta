@@ -2,14 +2,14 @@ import { isAntigravityReferenceSession } from '../../../../../../shared/agent-se
 
 import type React from 'react'
 import {
-  FileJson,
+  FileJs as FileJson,
   Folder,
-  FolderGit2,
-  MessageSquare,
-  MessageSquarePlus,
+  FolderSimple as FolderGit2,
+  Chat as MessageSquare,
+  Chat as MessageSquarePlus,
   Play,
-  SquareTerminal
-} from 'lucide-react'
+  Terminal as SquareTerminal
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'

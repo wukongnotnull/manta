@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Check, Circle, TriangleAlert } from 'lucide-react'
+import { Check, Circle, Warning as TriangleAlert } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   IntegrationStatusPill,

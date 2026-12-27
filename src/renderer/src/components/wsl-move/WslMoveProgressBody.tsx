@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, Circle } from 'lucide-react'
+import { Check, Circle } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'

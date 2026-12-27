@@ -1,5 +1,10 @@
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Check, Copy, ExternalLink, Image as ImageIcon } from 'lucide-react'
+import {
+  Check,
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  Image as ImageIcon
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   approveRemoteChatImageUrl,

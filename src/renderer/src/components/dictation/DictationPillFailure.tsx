@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
-import { CircleAlert, X } from 'lucide-react'
+import { WarningCircle as CircleAlert, X } from '@phosphor-icons/react'
 import { dispatchDictationControl } from './dictation-control-events'
 import { openVoiceSettings, type DictationFailureKind } from './dictation-toasts'
 

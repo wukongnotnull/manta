@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { Check, Copy, Files } from 'lucide-react'
+import { Check, Copy, Files } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import type {
   PRConflictSummary,

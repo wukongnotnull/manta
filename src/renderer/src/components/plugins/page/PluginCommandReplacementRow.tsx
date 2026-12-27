@@ -1,6 +1,6 @@
 import { isFloatingWorkspaceInSettings } from '../../../../../shared/settings/floating-workspace-cohort'
 import { isPluginReplacedActionDisclosed } from '@/lib/plugins/commands/plugin-command-floating-workspace'
-import { Replace } from 'lucide-react'
+import { Swap as Replace } from '@phosphor-icons/react'
 import {
   getKeybindingDefinition,
   isKeybindingActionId

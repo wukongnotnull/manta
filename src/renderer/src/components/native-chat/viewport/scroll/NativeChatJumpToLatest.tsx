@@ -3,7 +3,7 @@
 // Over a worker pill or its open card it rides 8px above them (--native-chat-worker-jump-lift);
 // in a pane too short for both it steps aside while the card is open.
 
-import { ArrowDown } from 'lucide-react'
+import { ArrowDown } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

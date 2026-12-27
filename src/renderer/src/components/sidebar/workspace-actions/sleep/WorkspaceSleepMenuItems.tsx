@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import { Moon, Network } from 'lucide-react'
+import { Moon, Network } from '@phosphor-icons/react'
 import {
   DropdownMenuItem,
   DropdownMenuSub,

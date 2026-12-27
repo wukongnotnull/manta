@@ -1,6 +1,11 @@
 import { Button } from '@/components/ui/button'
 import React, { useCallback, useState } from 'react'
-import { Copy, ExternalLink, Pencil, Trash2 } from 'lucide-react'
+import {
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  Pencil,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { getPortOpenBrowserTooltipLabel } from '@/lib/workspace-ports/workspace-port-browser-open'

@@ -1,6 +1,6 @@
 import { Suspense, useEffect } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
-import { Check } from 'lucide-react'
+import { Check } from '@phosphor-icons/react'
 import { PopoverArrow, PopoverContent } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'

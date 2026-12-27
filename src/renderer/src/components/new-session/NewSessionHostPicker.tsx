@@ -1,5 +1,12 @@
 import { useState } from 'react'
-import { Check, ChevronDown, Loader2, Monitor, Plus, Server } from 'lucide-react'
+import {
+  Check,
+  CaretDown as ChevronDown,
+  Spinner as Loader2,
+  Monitor,
+  Plus,
+  HardDrives as Server
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/class-names'

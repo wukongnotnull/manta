@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Search } from 'lucide-react'
+import { MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { getStandardEmojiShortcodeEntries } from '../../../../shared/text/emoji-shortcode-catalog'
 import '@/lib/workspace/display/workspace-emoji-shortcode-dataset-eager'
 import { cn } from '@/lib/class-names'

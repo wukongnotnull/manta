@@ -1,4 +1,4 @@
-import { GitFork, Loader2 } from 'lucide-react'
+import { GitFork, Spinner as Loader2 } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import type { NativeChatForkRowAction } from './use-native-chat-fork'

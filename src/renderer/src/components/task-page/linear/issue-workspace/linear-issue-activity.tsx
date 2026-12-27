@@ -1,5 +1,5 @@
 import React from 'react'
-import { LoaderCircle, RefreshCw } from 'lucide-react'
+import { SpinnerGap as LoaderCircle, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 
 import '@/components/task-page/linear/item-drawer/LinearItemDrawer'
 import { LinearIssueCommentFooter } from '@/components/task-page/linear/item-drawer/linear-item-drawer-comment-footer'

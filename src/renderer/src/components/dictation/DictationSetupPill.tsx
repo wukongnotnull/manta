@@ -1,5 +1,10 @@
 import { useEffect } from 'react'
-import { Check, CircleAlert, Download, Mic } from 'lucide-react'
+import {
+  Check,
+  WarningCircle as CircleAlert,
+  Download,
+  Microphone as Mic
+} from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'
@@ -99,7 +104,7 @@ export function DictationSetupPill({
       </Tooltip>
     )
   } else if (phase === 'done') {
-    icon = <Check className="size-4 shrink-0 text-status-success" strokeWidth={2.5} />
+    icon = <Check className="size-4 shrink-0 text-status-success" />
     announced = t('speechModelUpdate.pill.readyNoShortcut', 'Dictation is ready.')
     message =
       shortcut.keys.length > 0 ? (

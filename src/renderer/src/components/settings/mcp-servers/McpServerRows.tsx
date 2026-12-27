@@ -1,6 +1,12 @@
 // The MCP servers page's rows: a server (opens its page), Add a server, and a server found in an agent.
 import React from 'react'
-import { ChevronRight, Copy, Ellipsis, FileText, Plus } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  Copy,
+  DotsThree as Ellipsis,
+  FileText,
+  Plus
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,

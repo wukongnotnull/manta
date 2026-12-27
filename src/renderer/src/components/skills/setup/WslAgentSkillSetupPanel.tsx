@@ -2,7 +2,7 @@ import { SkillSetupCommand } from './SkillSetupCommand'
 import { SkillSetupRow } from './SkillSetupRow'
 // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Loader2, RefreshCw, Terminal } from 'lucide-react'
+import { Spinner as Loader2, ArrowClockwise as RefreshCw, Terminal } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { IntegrationStatusPill } from '../../integrations/presentation/integration-status-pill'
 import { SkillFreshnessStatusPill } from '../freshness/SkillFreshnessStatusPill'

@@ -1,5 +1,5 @@
 import { useCardBot } from '@/lib/bot-catalog'
-import { Wrench } from 'lucide-react'
+import { Wrench } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { botToolSubtitle, botToolTitle } from '../../../../shared/bots/bot-tool-labels'

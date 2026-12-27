@@ -1,16 +1,16 @@
 import React, { useCallback, useMemo, useState } from 'react'
 import {
-  CalendarClock,
+  CalendarBlank as CalendarClock,
   Check,
   FolderPlus,
   GitBranch,
-  GitCommitHorizontal,
-  ListFilter,
+  GitCommit as GitCommitHorizontal,
+  FunnelSimple as ListFilter,
   Moon,
-  Server,
-  SquareArrowOutUpRight,
-  SquareTerminal
-} from 'lucide-react'
+  HardDrives as Server,
+  ArrowSquareOut as SquareArrowOutUpRight,
+  Terminal as SquareTerminal
+} from '@phosphor-icons/react'
 import { canHidePoppedOut } from '@/lib/workspace/ownership/window-ownership-client'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -167,7 +167,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
               }
               data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
             >
-              <ListFilter className="size-3.5" strokeWidth={2.25} />
+              <ListFilter className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -328,9 +328,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
                           </span>
                         )}
                       </span>
-                      {checked && (
-                        <Check className="size-3 shrink-0 text-primary" strokeWidth={3} />
-                      )}
+                      {checked && <Check className="size-3 shrink-0 text-primary" />}
                     </CommandItem>
                   )
                 })}

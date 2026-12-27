@@ -1,6 +1,6 @@
 import type React from 'react'
 import { Fragment, useCallback, useRef, useState } from 'react'
-import { Check, ChevronsUpDown } from 'lucide-react'
+import { Check, CaretUpDown as ChevronsUpDown } from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
 import {
   Command,

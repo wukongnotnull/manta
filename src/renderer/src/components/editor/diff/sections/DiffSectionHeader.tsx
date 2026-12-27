@@ -1,5 +1,5 @@
 import { combinedDiffHeaderAttributes } from '../../combined-diff/scroll-viewport/combined-diff-viewport'
-import { ChevronDown, ExternalLink } from 'lucide-react'
+import { CaretDown as ChevronDown, ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import {
   changedFileOpenLabel,

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, FolderGit2, GitFork, Laptop, Sparkles } from 'lucide-react'
+import { CaretDown, FolderSimple, GitFork, Laptop, Sparkle } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
@@ -275,17 +275,20 @@ export function NativeChatComposerWorktreeMenu({
         headerStyle ? (
           <GitFork className="size-3.5 shrink-0" aria-hidden />
         ) : (
-          <Sparkles className="size-3 shrink-0" aria-hidden />
+          <Sparkle className="size-3 shrink-0" aria-hidden />
         )
       ) : headerStyle && kind === 'main' ? (
         <Laptop className="size-3.5 shrink-0" aria-hidden />
       ) : (
-        <FolderGit2 className={headerStyle ? 'size-3.5 shrink-0' : 'size-3 shrink-0'} aria-hidden />
+        <FolderSimple
+          className={headerStyle ? 'size-3.5 shrink-0' : 'size-3 shrink-0'}
+          aria-hidden
+        />
       )}
       <span className={cn('min-w-0 truncate', headerStyle ? undefined : 'text-xs', textClassName)}>
         {triggerLabel}
       </span>
-      <ChevronDown
+      <CaretDown
         className={headerStyle ? 'size-3 shrink-0 opacity-60' : 'size-3 shrink-0 opacity-65'}
         aria-hidden
       />

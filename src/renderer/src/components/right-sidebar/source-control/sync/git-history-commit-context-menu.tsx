@@ -1,6 +1,6 @@
 import { useAppStateValueWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useSourceControlScope } from '../panel/worktree-scope'
-import { Copy, Globe, Hash, Sparkles } from 'lucide-react'
+import { Copy, Globe, Hash, Sparkle as Sparkles } from '@phosphor-icons/react'
 import {
   ContextMenuContent,
   ContextMenuItem,

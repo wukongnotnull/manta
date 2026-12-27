@@ -6,7 +6,7 @@ import { TaskRowShell, formatRelativeTime } from './github-tasks-shared'
 import { workItemRepoFullName } from './GitHubInbox'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-import { Check, GitMerge } from 'lucide-react'
+import { Check, GitMerge } from '@phosphor-icons/react'
 
 export function TypeRow({
   item,

@@ -1,5 +1,12 @@
 import React, { useMemo, useState } from 'react'
-import { BarChart3, Gauge, LayoutList, List, RefreshCw, Users } from 'lucide-react'
+import {
+  ChartBar as BarChart3,
+  Gauge,
+  ListBullets as LayoutList,
+  List,
+  ArrowClockwise as RefreshCw,
+  Users
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'

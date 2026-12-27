@@ -13,7 +13,7 @@ import {
   shadowTreeSelection
 } from '../../../../../../shared/native-chat/input/quotes/native-chat-quote-selection'
 import { readNativeChatTranscriptSelection } from '../../selection-quotes/native-chat-transcript-selection'
-import { Clipboard, Copy, Image as ImageIcon, SquareTerminal } from 'lucide-react'
+import { Clipboard, Copy, Image, Terminal } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -288,7 +288,7 @@ export function useNativeChatContextMenu({
         >
           {image ? (
             <DropdownMenuItem onSelect={() => void copyNativeChatImage(image)}>
-              <ImageIcon />
+              <Image />
               {t('components.native-chat.composer.copyImage', 'Copy image')}
             </DropdownMenuItem>
           ) : null}
@@ -326,7 +326,7 @@ export function useNativeChatContextMenu({
             <>
               {onSwitchToTerminal ? (
                 <DropdownMenuItem onSelect={onSwitchToTerminal}>
-                  <SquareTerminal />
+                  <Terminal />
                   {t(
                     'components.tab.bar.SortableTabContextMenu.switchToTerminalView',
                     'Continue in terminal'

@@ -1,4 +1,9 @@
-import { Bookmark, LoaderCircle, Pencil, Trash2 } from 'lucide-react'
+import {
+  Bookmark,
+  SpinnerGap as LoaderCircle,
+  Pencil,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import type { SparsePreset } from '../../../../../../shared/worktree/create-types'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../../ui/button'

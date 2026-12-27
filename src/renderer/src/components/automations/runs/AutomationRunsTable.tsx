@@ -1,7 +1,7 @@
 import { RailPageScroll } from '@/components/rail-page/RailPage'
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { Worktree } from '../../../../../shared/worktree/types'
 import { getAutomationRunListedAt } from '../../../../../shared/automations/history/automation-run'

@@ -1,4 +1,4 @@
-import { PanelLeftClose } from 'lucide-react'
+import { SidebarSimple as PanelLeftClose } from '@phosphor-icons/react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'

@@ -1,5 +1,11 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { MoreHorizontal, Pencil, SquareTerminal, Trash2, X } from 'lucide-react'
+import {
+  DotsThree as MoreHorizontal,
+  Pencil,
+  Terminal as SquareTerminal,
+  Trash as Trash2,
+  X
+} from '@phosphor-icons/react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'

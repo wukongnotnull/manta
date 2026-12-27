@@ -1,5 +1,5 @@
 import React from 'react'
-import { ExternalLink, MessageSquarePlus } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, Chat as MessageSquarePlus } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'

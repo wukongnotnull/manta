@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import * as AccordionPrimitive from 'radix-ui/accordion'
 
 import { cn } from '@/lib/class-names'

@@ -1,5 +1,10 @@
 import type React from 'react'
-import { Check, CircleAlert, CircleMinus, Loader2 } from 'lucide-react'
+import {
+  Check,
+  WarningCircle as CircleAlert,
+  MinusCircle as CircleMinus,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import type { OrcaUninstallEntryState } from '../../../../../../shared/uninstall/orca-uninstall-types'
 import { useTranslate } from '@/i18n/use-translate'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../ui/tooltip'

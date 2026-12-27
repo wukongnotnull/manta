@@ -9,14 +9,14 @@ import {
 import { CSS } from '@dnd-kit/utilities'
 import {
   Eye,
-  EyeOff,
-  GripVertical,
+  EyeSlash as EyeOff,
+  DotsSixVertical as GripVertical,
   Info,
   Keyboard,
   Lock,
-  MoreVertical,
-  RotateCcw
-} from 'lucide-react'
+  DotsThreeVertical as MoreVertical,
+  ArrowCounterClockwise as RotateCcw
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import {

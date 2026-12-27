@@ -1,5 +1,5 @@
 import React, { useCallback, useRef } from 'react'
-import { File } from 'lucide-react'
+import { File } from '@phosphor-icons/react'
 import { FolderIcon } from '@/components/icons/FileTypeIcon'
 import {
   isImeCompositionKeyDown,

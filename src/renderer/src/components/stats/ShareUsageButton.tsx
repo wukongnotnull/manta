@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { Check, Copy, Share2 } from 'lucide-react'
+import { Check, Copy, ShareNetwork as Share2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '../ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../ui/dialog'

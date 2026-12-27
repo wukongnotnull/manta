@@ -1,6 +1,12 @@
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import React from 'react'
-import { ChevronRight, CircleAlert, CircleSlash, Link, Loader2 } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  WarningCircle as CircleAlert,
+  Prohibit as CircleSlash,
+  Link,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'

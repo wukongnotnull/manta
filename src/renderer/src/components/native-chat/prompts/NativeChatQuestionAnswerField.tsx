@@ -1,6 +1,6 @@
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { useId, type RefObject } from 'react'
-import { Check, Pencil } from 'lucide-react'
+import { Check, Pencil } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { NativeChatQuestionAttachButton } from './NativeChatQuestionAttachments'
 import type { NativeChatQuestionAttachments } from './use-native-chat-question-attachments'
@@ -76,11 +76,7 @@ export function NativeChatQuestionAnswerField({
             chosen ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'
           )}
         >
-          {chosen ? (
-            <Check className="size-3.5" strokeWidth={3} />
-          ) : (
-            <Pencil className="size-3.5" />
-          )}
+          {chosen ? <Check className="size-3.5" /> : <Pencil className="size-3.5" />}
         </span>
         {/* Deliver free text verbatim as a tool result; composer slash commands and autocomplete do not apply. */}
         {multiline ? (

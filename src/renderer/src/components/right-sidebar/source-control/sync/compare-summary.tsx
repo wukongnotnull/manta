@@ -1,5 +1,10 @@
 import React from 'react'
-import { ArrowUp, RefreshCw, Settings2, type LucideIcon } from 'lucide-react'
+import {
+  ArrowUp,
+  ArrowClockwise as RefreshCw,
+  SlidersHorizontal as Settings2,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

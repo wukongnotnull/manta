@@ -14,7 +14,7 @@ import { publishBotGroups, readBotGroups } from '@/lib/bot-group-catalog-snapsho
 import { ConfirmationDialogProvider } from '../dismiss/confirmation/confirmation-dialog'
 import { BotGroupPanelHeader } from './BotGroupPanelHeader'
 import { BotPanelHeader, type BotQuietFacts } from './BotPanelHeader'
-import { ListFilter } from 'lucide-react'
+import { FunnelSimple as ListFilter } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 
 // A bot's panel header on this computer and on paired servers, at the panel's widths.

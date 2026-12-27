@@ -1,7 +1,7 @@
 // @protected-copy scope=file
 // New bot's footer: Template, share-back and Create.
 import React from 'react'
-import { LayoutTemplate } from 'lucide-react'
+import { Layout as LayoutTemplate } from '@phosphor-icons/react'
 import { DEFAULT_BOT_AVATAR_COLOR } from '../../../../shared/bots/bot-avatar-color'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'

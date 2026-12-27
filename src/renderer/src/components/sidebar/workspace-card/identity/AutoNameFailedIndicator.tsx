@@ -1,5 +1,5 @@
 import React from 'react'
-import { CircleAlert, LoaderCircle } from 'lucide-react'
+import { WarningCircle as CircleAlert, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import type { WorktreeCardController } from '../controller/use-worktree-card-controller'
 import type { AutoNameFailure } from './use-auto-name-failure'

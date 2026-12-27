@@ -1,4 +1,4 @@
-import { Share2, Trash2 } from 'lucide-react'
+import { ShareNetwork as Share2, Trash as Trash2 } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { RailPageRefreshButton } from '@/components/rail-page/RailPageHeader'
 import { SkillsSelectionHeader } from './catalog/SkillsSelectionHeader'

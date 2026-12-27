@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import type React from 'react'
-import { GitPullRequestArrow } from 'lucide-react'
+import { GitPullRequest as GitPullRequestArrow } from '@phosphor-icons/react'
 import type { HostedReviewInfo } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import type { PrimaryAction } from '../review/source-control-primary-action-types'
 import { Button } from '@/components/ui/button'

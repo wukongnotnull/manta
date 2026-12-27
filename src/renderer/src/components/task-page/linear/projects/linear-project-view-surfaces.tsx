@@ -1,7 +1,14 @@
 import { linearIssueReadError } from '@/lib/work-items/linear/linear-read-error'
 import { taskProviderErrorText } from '@/lib/work-items/task-provider-error-copy'
 import React from 'react'
-import { ArrowLeft, ArrowRight, ExternalLink, Layers3, LoaderCircle, RefreshCw } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowSquareOut as ExternalLink,
+  Stack as Layers3,
+  SpinnerGap as LoaderCircle,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'

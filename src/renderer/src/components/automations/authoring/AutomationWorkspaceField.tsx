@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { Info } from 'lucide-react'
+import { Info } from '@phosphor-icons/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { CreateFromPicker } from '@/components/repo/CreateFromPicker'

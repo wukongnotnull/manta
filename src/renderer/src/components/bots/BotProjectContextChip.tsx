@@ -2,13 +2,13 @@ import { Button } from '@/components/ui/button'
 import { useMemo, useState } from 'react'
 import {
   FileText,
-  FolderGit2,
-  KeyRound,
+  FolderSimple as FolderGit2,
+  Key as KeyRound,
   Plug,
-  Settings,
+  Gear as Settings,
   SlidersHorizontal,
-  Sparkles
-} from 'lucide-react'
+  Sparkle as Sparkles
+} from '@phosphor-icons/react'
 import type { Bot } from '../../../../shared/bot-types'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'

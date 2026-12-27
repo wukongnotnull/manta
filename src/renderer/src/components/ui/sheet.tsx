@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { XIcon } from 'lucide-react'
+import { X as XIcon } from '@phosphor-icons/react'
 import * as SheetPrimitive from 'radix-ui/dialog'
 import { useComposedRefs } from 'radix-ui/internal'
 import { cva, type VariantProps } from 'class-variance-authority'

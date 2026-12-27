@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type JSX } from 'react'
-import { Import, MoreHorizontal } from 'lucide-react'
+import { DownloadSimple as Import, DotsThree as MoreHorizontal } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { getContextualTour } from '../../../../shared/feature-education/contextual-tours/contextual-tours'

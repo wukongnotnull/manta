@@ -3,13 +3,13 @@
 import { useState } from 'react'
 import { Trans } from 'react-i18next'
 import {
-  ChevronRight,
+  CaretRight as ChevronRight,
   ShieldCheck,
-  ShieldMinus,
-  ShieldQuestion,
-  ShieldX,
-  SquareTerminal
-} from 'lucide-react'
+  Shield as ShieldMinus,
+  ShieldWarning as ShieldQuestion,
+  ShieldWarning as ShieldX,
+  Terminal as SquareTerminal
+} from '@phosphor-icons/react'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

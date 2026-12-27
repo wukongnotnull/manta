@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, PanelLeftClose } from 'lucide-react'
+import { CaretDown as ChevronDown, SidebarSimple as PanelLeftClose } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { FileTypeIcon, FolderIcon } from '@/components/icons/FileTypeIcon'
 import { cn } from '@/lib/class-names'

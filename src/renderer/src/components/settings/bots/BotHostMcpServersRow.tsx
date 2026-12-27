@@ -1,7 +1,7 @@
 // Bot settings › Tools: whether the bot's sessions also take its host's MCP servers (Settings › MCP
 // servers), above the tools only it has. Shown only by a host that serves them.
 import React, { useState } from 'react'
-import { Plug } from 'lucide-react'
+import { Plug } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Plus, RefreshCcw } from 'lucide-react'
+import { Plus, ArrowCounterClockwise as RefreshCcw } from '@phosphor-icons/react'
 import type { SparsePreset } from '../../../../../../shared/worktree/create-types'
 import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
 import {

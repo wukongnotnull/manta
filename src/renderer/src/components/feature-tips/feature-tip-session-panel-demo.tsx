@@ -1,5 +1,5 @@
 import type { JSX, ReactNode } from 'react'
-import { Files, GitBranch, ListChecks, PanelRight } from 'lucide-react'
+import { Files, GitBranch, ListChecks, SidebarSimple as PanelRight } from '@phosphor-icons/react'
 import {
   AI_VAULT_AGENT_LABELS,
   AI_VAULT_AGENTS

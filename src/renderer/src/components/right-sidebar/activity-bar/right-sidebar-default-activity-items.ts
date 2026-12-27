@@ -1,14 +1,14 @@
 import {
-  Activity,
+  Pulse as Activity,
   Files,
   GitBranch,
   House,
   ListChecks,
-  MessagesSquare,
+  Chats as MessagesSquare,
   Plug,
   Users,
-  Workflow
-} from 'lucide-react'
+  FlowArrow as Workflow
+} from '@phosphor-icons/react'
 import type { Translate } from '@/i18n/use-translate'
 import { AgentSessionHistoryIcon } from './agent-session-history-icon'
 import type { ActivityBarItem } from './activity-bar-buttons'

@@ -1,4 +1,4 @@
-import { Wrench } from 'lucide-react'
+import { Wrench } from '@phosphor-icons/react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { Button } from '@/components/ui/button'
 import './appearance/native-chat-appearance.css'

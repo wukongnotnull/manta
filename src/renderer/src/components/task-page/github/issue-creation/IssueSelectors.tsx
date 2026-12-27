@@ -3,7 +3,7 @@ import React, { useMemo, useCallback } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { Button } from '@/components/ui/button'
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import type { GitHubAssignableUser } from '../../../../../../shared/github/pull-requests/pull-request-types'
 import { GitHubAssigneeAvatar } from '../listing/Avatars'
 export function GitHubIssueLabelSelector({

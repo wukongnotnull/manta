@@ -1,4 +1,4 @@
-import { MessageSquare, TriangleAlert } from 'lucide-react'
+import { Chat as MessageSquare, Warning as TriangleAlert } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

@@ -1,5 +1,9 @@
 import React, { useMemo } from 'react'
-import { FolderPlus, LoaderCircle, PlugZap } from 'lucide-react'
+import {
+  FolderPlus,
+  SpinnerGap as LoaderCircle,
+  PlugsConnected as PlugZap
+} from '@phosphor-icons/react'
 import type { AddRemoteHostMode } from '@/components/sidebar/host-admission/ssh/AddRemoteHostDialog'
 import type { AddRepoDialogEntryRequest } from '@/components/sidebar/project-admission/dialog/add-repo-dialog-types'
 import { AddProjectMenu } from '@/components/sidebar/project-admission/menu/AddProjectMenu'

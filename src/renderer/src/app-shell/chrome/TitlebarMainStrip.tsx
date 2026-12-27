@@ -1,4 +1,4 @@
-import { Minimize2 } from 'lucide-react'
+import { ArrowsInSimple as Minimize2 } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TOGGLE_TERMINAL_PANE_EXPAND_EVENT } from '@/constants/terminal'

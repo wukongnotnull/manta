@@ -1,5 +1,9 @@
 import { useEffect, useMemo } from 'react'
-import { CaseSensitive, LoaderCircle, Search } from 'lucide-react'
+import {
+  TextAa as CaseSensitive,
+  SpinnerGap as LoaderCircle,
+  MagnifyingGlass as Search
+} from '@phosphor-icons/react'
 import { parseGitHubIssueOrPRLink } from '../../../../../shared/github/repositories/links'
 import { parseGitLabIssueOrMRLink } from '../../../../../shared/new-workspace/gitlab-links'
 import {

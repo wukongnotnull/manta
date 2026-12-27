@@ -1,6 +1,6 @@
 // New bot's Computer field: ready computers first, then the rest with their fix (Reconnect, Update).
 import React, { useEffect, useState } from 'react'
-import { ServerOff } from 'lucide-react'
+import { HardDrives as ServerOff } from '@phosphor-icons/react'
 import { noHostsMatchLabel } from '@/components/host-picker/host-picker-copy'
 import RunTargetCombobox from '@/components/new-workspace/run-target/RunTargetCombobox'
 import { openManageHostsSettings } from '@/components/new-workspace/type-ahead/manage-settings-navigation'

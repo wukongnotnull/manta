@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { Globe } from 'lucide-react'
+import { Globe } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useRuntimeHostStatusSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { readRuntimeHostStatusEntry } from '@/store/slices/runtime-status/views/runtime-status-owner'

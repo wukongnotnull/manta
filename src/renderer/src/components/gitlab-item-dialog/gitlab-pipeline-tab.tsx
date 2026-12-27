@@ -1,4 +1,8 @@
-import { CircleDashed, ExternalLink, LoaderCircle } from 'lucide-react'
+import {
+  CircleDashed,
+  ArrowSquareOut as ExternalLink,
+  SpinnerGap as LoaderCircle
+} from '@phosphor-icons/react'
 import { TabsContent } from '@/components/ui/tabs'
 import { useTranslate } from '@/i18n/use-translate'
 import type { GitLabWorkItem } from '../../../../shared/gitlab/gitlab-types'

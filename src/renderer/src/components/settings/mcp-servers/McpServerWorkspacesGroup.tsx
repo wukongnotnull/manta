@@ -1,7 +1,11 @@
 // A server page's Workspaces: one checklist of the host's repos and folders, then the ones added
 // later. Everything checked reads "All workspaces", one unchecked "All but …", later off "Only …".
 import React, { useRef, useState } from 'react'
-import { Folder, FolderGit2, RefreshCw } from 'lucide-react'
+import {
+  Folder,
+  FolderSimple as FolderGit2,
+  ArrowClockwise as RefreshCw
+} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'

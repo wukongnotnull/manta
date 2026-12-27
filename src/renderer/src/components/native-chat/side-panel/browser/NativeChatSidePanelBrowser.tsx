@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { Globe } from 'lucide-react'
+import { Globe } from '@phosphor-icons/react'
 import BrowserPane from '@/components/browser-pane/assemble-chrome/browser-workspace-pane'
 import { BrowserExtensionSidePanelDock } from '@/components/browser-pane/extension-side-panel/BrowserExtensionSidePanelDock'
 import { replacePersistentWebview } from '@/components/browser-pane/host-guest/browser-webview-disposal'

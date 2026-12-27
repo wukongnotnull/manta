@@ -1,7 +1,7 @@
 // @protected-copy scope=file
 // Why: the install and enable buttons and their failure copy.
 import { useState } from 'react'
-import { AlertTriangle, Loader2, ShieldCheck } from 'lucide-react'
+import { Warning as AlertTriangle, Spinner as Loader2, ShieldCheck } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import type { PluginListEntry } from '../list/plugin-list-entries'

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { ListChecks } from 'lucide-react'
+import { ListChecks } from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useNow } from '@/lib/window-activity/use-now'
 import { useWorktreeAgentRows } from '@/components/sidebar/workspace-card/activity/useWorktreeAgentRows'

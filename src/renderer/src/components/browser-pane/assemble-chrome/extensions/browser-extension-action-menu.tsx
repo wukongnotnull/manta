@@ -1,4 +1,11 @@
-import { Check, Pin, PinOff, Settings2, Trash2, type LucideIcon } from 'lucide-react'
+import {
+  Check,
+  PushPin as Pin,
+  PushPinSlash as PinOff,
+  SlidersHorizontal as Settings2,
+  Trash as Trash2,
+  type Icon as LucideIcon
+} from '@phosphor-icons/react'
 
 import { toast } from 'sonner'
 import {

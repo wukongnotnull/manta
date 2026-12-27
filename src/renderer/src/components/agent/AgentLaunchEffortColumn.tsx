@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Workflow, Zap } from 'lucide-react'
+import { Check, FlowArrow as Workflow, Lightning as Zap } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { Switch } from '@/components/ui/switch'
 import { useScrollRevealScrollbar } from './agent-picker-rail-scroll'

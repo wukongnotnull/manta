@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import React, { useState } from 'react'
-import { Bot, UserRound, Users, X } from 'lucide-react'
+import { Robot as Bot, User as UserRound, Users, X } from '@phosphor-icons/react'
 import { ConnectorAvatar } from '@/components/ConnectorAvatar'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBotConnectorPaged } from './bot-connector-page'

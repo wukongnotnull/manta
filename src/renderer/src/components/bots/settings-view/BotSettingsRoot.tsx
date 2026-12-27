@@ -1,22 +1,22 @@
 // The settings view's root: the bot's card, then Agent, Schedule, Soul and memory, Access and Notifications, then Delete.
 import { useContext, useState } from 'react'
 import {
-  Activity,
+  Pulse as Activity,
   BookOpen,
-  Bot as BotIcon,
+  Robot as BotIcon,
   Brain,
   Eye,
   Laptop,
   Moon,
   Plug,
-  Server,
-  Share2,
+  HardDrives as Server,
+  ShareNetwork as Share2,
   Shield,
-  Smile,
-  Trash2,
+  Smiley as Smile,
+  Trash as Trash2,
   Users,
   Wrench
-} from 'lucide-react'
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

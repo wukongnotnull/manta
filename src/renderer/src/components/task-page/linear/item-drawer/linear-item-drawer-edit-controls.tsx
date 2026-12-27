@@ -1,5 +1,5 @@
 import React from 'react'
-import { ChevronDown, LoaderCircle } from 'lucide-react'
+import { CaretDown as ChevronDown, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 

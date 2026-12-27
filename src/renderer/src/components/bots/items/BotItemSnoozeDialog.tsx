@@ -1,6 +1,6 @@
 // The Snooze until dialog: presets first, then a month grid and a quarter-hour time for a custom wake.
 import { useId } from 'react'
-import { CalendarDays, ChevronRight } from 'lucide-react'
+import { CalendarBlank as CalendarDays, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,

@@ -2,7 +2,7 @@
 // card, Settings), straight to the bots' host; bots never see it. Saving checks it with Composio first.
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import React, { useId, useState } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'

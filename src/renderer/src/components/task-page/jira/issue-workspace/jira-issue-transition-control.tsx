@@ -3,7 +3,12 @@ import {
   taskProviderErrorText
 } from '@/lib/work-items/task-provider-error-copy'
 import { useState } from 'react'
-import { ChevronDown, CircleAlert, ExternalLink, Loader2 } from 'lucide-react'
+import {
+  CaretDown as ChevronDown,
+  WarningCircle as CircleAlert,
+  ArrowSquareOut as ExternalLink,
+  Spinner as Loader2
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'

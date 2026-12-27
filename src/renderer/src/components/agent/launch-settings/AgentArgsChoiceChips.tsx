@@ -1,5 +1,5 @@
 import type { Ref } from 'react'
-import { X } from 'lucide-react'
+import { X } from '@phosphor-icons/react'
 import { useTranslate } from '../../../i18n/use-translate'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 import type { AgentArgsChoice } from './agent-args-choice'

@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
-import { LayoutGrid, List, Search } from 'lucide-react'
+import { SquaresFour as LayoutGrid, List, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { RailPageRefreshButton } from '@/components/rail-page/RailPageHeader'

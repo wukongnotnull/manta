@@ -1,4 +1,10 @@
-import { Copy, ExternalLink, Loader2, MoreHorizontal, Trash2 } from 'lucide-react'
+import {
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  Spinner as Loader2,
+  DotsThree as MoreHorizontal,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import type { ArtifactListItem } from '../../../../shared/artifacts/artifacts'
 import { Button } from '@/components/ui/button'
 import {

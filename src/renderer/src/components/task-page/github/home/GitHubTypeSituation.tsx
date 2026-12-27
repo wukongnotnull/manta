@@ -9,7 +9,7 @@ import {
 import { workItemRepoFullName } from './GitHubInbox'
 import { PaginationBar } from '../../PaginationBar'
 import { useTranslate } from '@/i18n/use-translate'
-import { Search, X, CircleDot } from 'lucide-react'
+import { MagnifyingGlass as Search, X, Circle as CircleDot } from '@phosphor-icons/react'
 import { Pill, PillRow, FacetSelect } from './type-situation-controls'
 import { TypeRow } from './TypeRow'
 import { SortMenu } from './SortMenu'

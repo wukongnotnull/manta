@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react'
-import { BellRing, Check, Settings, TriangleAlert } from 'lucide-react'
+import {
+  BellRinging as BellRing,
+  Check,
+  Gear as Settings,
+  Warning as TriangleAlert
+} from '@phosphor-icons/react'
 import type { NotificationDeliveryProbeResult } from '../../../../shared/notifications/notification-settings-types'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

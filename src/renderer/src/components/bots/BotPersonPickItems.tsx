@@ -1,6 +1,6 @@
 // The person pick both Chats' and Items' filters open with: everyone, the viewer's own, or another person's.
 import { useTeamSharingOffered } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
-import { Check, Users } from 'lucide-react'
+import { Check, Users } from '@phosphor-icons/react'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBotHostOrcaAccount } from '@/lib/bot-host-orca-account'

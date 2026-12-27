@@ -2,7 +2,7 @@
 // the full catalog behind Browse all (read with the owner's key), and the With Composio search group.
 import React from 'react'
 import type { BotRef } from '@/lib/bot-hosts'
-import { ArrowRight, LoaderCircle } from 'lucide-react'
+import { ArrowRight, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import type { ComposioApp } from '../../../../../shared/composio/composio-apps'

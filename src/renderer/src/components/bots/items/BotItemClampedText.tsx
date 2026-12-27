@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 // Markdown cut at a height with Show more: the item's description and plain comments.
 import { useId, useLayoutEffect, useRef, useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { BotItemMarkdown } from './BotItemMarkdown'

@@ -1,7 +1,7 @@
 // Who can ask, as one list of real people: requests waiting first (their actions under the full
 // name), the owner, the people added (✕ on hover), and Add people last.
 import React from 'react'
-import { Loader2, Plus, TriangleAlert, X } from 'lucide-react'
+import { Spinner as Loader2, Plus, Warning as TriangleAlert, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'

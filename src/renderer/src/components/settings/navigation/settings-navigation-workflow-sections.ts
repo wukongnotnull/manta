@@ -14,18 +14,18 @@ import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import {
   BookOpen,
-  CalendarClock,
+  CalendarBlank as CalendarClock,
   Files,
-  History,
+  ClockCounterClockwise as History,
   GitBranch,
   Globe,
   Link,
   ListChecks,
-  PanelsTopLeft,
+  Layout as PanelsTopLeft,
   Play,
-  SquareTerminal,
-  TabletSmartphone
-} from 'lucide-react'
+  Terminal as SquareTerminal,
+  Devices as TabletSmartphone
+} from '@phosphor-icons/react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
 
 export function buildWorkflowSettingsSections(

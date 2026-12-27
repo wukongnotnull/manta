@@ -4,7 +4,14 @@
 // arrives, and changes calmly: at most once every 1.5s, latest wins, its number fading up and its
 // line crossfading, with no movement.
 import { memo, useCallback, useContext, useId, useLayoutEffect, useMemo, useState } from 'react'
-import { Brain, ListTodo, Notebook, Send, Wrench, Zap } from 'lucide-react'
+import {
+  Brain,
+  ListChecks as ListTodo,
+  Notebook,
+  PaperPlaneTilt as Send,
+  Wrench,
+  Lightning as Zap
+} from '@phosphor-icons/react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
 import { useNativeChatDisclosure } from '../disclosure/native-chat-disclosure-store'

@@ -1,6 +1,11 @@
 // @protected-copy
 import type { JSX } from 'react'
-import { AlertTriangle, ChevronRight, File, Folder } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  CaretRight as ChevronRight,
+  File,
+  Folder
+} from '@phosphor-icons/react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { WorktreeAtRiskLocalFiles } from '../../../../../../shared/worktree/removal/at-risk-local-files'

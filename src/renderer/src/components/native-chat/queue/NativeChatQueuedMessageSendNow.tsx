@@ -1,4 +1,8 @@
-import { CircleStop, CornerDownRight, Send } from 'lucide-react'
+import {
+  StopCircle as CircleStop,
+  ArrowBendDownRight as CornerDownRight,
+  PaperPlaneTilt as Send
+} from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import {

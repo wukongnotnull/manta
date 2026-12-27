@@ -1,4 +1,4 @@
-import { Globe } from 'lucide-react'
+import { Globe } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import arcIcon from '@/assets/browser-brands/arc.svg'
 import braveIcon from '@/assets/browser-brands/brave.svg'

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ShieldAlert, X } from 'lucide-react'
+import { ShieldWarning as ShieldAlert, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { readWebDeviceKeySupport } from '../runtime/security/web-device-key-support'

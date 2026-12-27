@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useEffect, useRef, type RefObject } from 'react'
-import { ChevronRight, LoaderCircle } from 'lucide-react'
+import { CaretRight as ChevronRight, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { FileTypeIcon, FolderIcon } from '@/components/icons/FileTypeIcon'
 import './remote-file-browser-entry-actions'

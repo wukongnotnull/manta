@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import type { MouseEvent, ReactNode } from 'react'
-import { Circle, GitMerge, GitPullRequest } from 'lucide-react'
+import { Circle, GitMerge, GitPullRequest } from '@phosphor-icons/react'
 import { Badge } from '@/components/ui/badge'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { GitHubIcon } from '@/components/icons/GitHubIcon'

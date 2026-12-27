@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ExternalLink, SquareTerminal } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, Terminal as SquareTerminal } from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import { getAgentCatalog, type AgentCatalogEntry } from '@/lib/agent-catalog/agent-catalog'
 import { Button } from '@/components/ui/button'

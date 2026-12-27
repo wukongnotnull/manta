@@ -1,5 +1,5 @@
 import { memo, useMemo, type ReactNode } from 'react'
-import { Check, ChevronDown, Copy, GitBranch, Info } from 'lucide-react'
+import { Check, CaretDown as ChevronDown, Copy, GitBranch, Info } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Command, CommandInput, CommandItem, CommandList } from '@/components/ui/command'

@@ -1,5 +1,5 @@
 import type { JSX, ReactNode } from 'react'
-import { PanelLeft } from 'lucide-react'
+import { SidebarSimple as PanelLeft } from '@phosphor-icons/react'
 
 /** The miniature window's tab row, sidebar hidden: traffic lights, then the one open tab. */
 export function BotsTipWindowTabs({ children }: { children: ReactNode }): JSX.Element {

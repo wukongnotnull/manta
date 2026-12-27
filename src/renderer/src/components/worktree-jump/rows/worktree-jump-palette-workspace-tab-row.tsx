@@ -1,5 +1,5 @@
 import type React from 'react'
-import { FileText, MessageSquare, SquareTerminal } from 'lucide-react'
+import { FileText, Chat as MessageSquare, Terminal as SquareTerminal } from '@phosphor-icons/react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { CommandItem } from '@/components/ui/command'
 import { PaletteRecentTabStatusDot } from '@/components/cmd-j/palette-live-status'

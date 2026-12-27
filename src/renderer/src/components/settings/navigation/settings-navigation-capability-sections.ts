@@ -16,17 +16,17 @@ import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import {
-  Blocks,
-  Bot,
-  BrushCleaning,
-  CircleUserRound,
-  Mic,
-  MousePointerClick,
+  SquaresFour as Blocks,
+  Robot as Bot,
+  Broom as BrushCleaning,
+  UserCircle as CircleUserRound,
+  Microphone as Mic,
+  CursorClick as MousePointerClick,
   Network,
   Plug,
-  Smartphone,
-  UserCog
-} from 'lucide-react'
+  DeviceMobile as Smartphone,
+  UserGear as UserCog
+} from '@phosphor-icons/react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
 
 export function buildCapabilitySettingsSections(

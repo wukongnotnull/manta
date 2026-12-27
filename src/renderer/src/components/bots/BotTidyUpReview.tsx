@@ -1,6 +1,6 @@
 // "Last tidy-up": summary title + expandable one-line rows, with quiet Undo confirmation and Done.
 import { useId, useRef, useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { formatAutomationDateTime } from '@/components/automations/automation-page-parts'
 import { Button } from '@/components/ui/button'
 import {

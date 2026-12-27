@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
-import { ExternalLink } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,

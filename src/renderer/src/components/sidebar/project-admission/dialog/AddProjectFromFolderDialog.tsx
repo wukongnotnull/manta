@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { FolderPlus, Loader2 } from 'lucide-react'
+import { FolderPlus, Spinner as Loader2 } from '@phosphor-icons/react'
 import {
   Dialog,
   DialogContent,

@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import { Check, ExternalLink, Loader2, Plus } from 'lucide-react'
+import {
+  Check,
+  ArrowSquareOut as ExternalLink,
+  Spinner as Loader2,
+  Plus
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { translate } from '@/i18n/i18n'

@@ -1,14 +1,14 @@
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import React from 'react'
 import {
-  Search as SearchIcon,
-  CaseSensitive,
-  WholeWord,
-  Regex,
+  MagnifyingGlass as SearchIcon,
+  TextAa as CaseSensitive,
+  TextAa as WholeWord,
+  Asterisk as Regex,
   X,
-  Loader2,
-  ListFilter
-} from 'lucide-react'
+  Spinner as Loader2,
+  FunnelSimple as ListFilter
+} from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { ToggleButton } from './SearchResultItems'
 import { useTranslate } from '@/i18n/use-translate'

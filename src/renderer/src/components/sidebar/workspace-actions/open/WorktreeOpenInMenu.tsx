@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
 import { useShallow } from '@/store/shallow'
-import { ExternalLink, FolderOpen } from 'lucide-react'
+import { ArrowSquareOut as ExternalLink, FolderOpen } from '@phosphor-icons/react'
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,

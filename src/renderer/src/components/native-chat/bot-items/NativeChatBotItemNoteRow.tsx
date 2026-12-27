@@ -4,7 +4,7 @@
 // folds into one row that opens into each change; a line stays on one line (chips and a worker's name
 // cut short, a cut-short note opens whole), and a bulk line shows a few chips then "+N more".
 import { useEffect, useRef, useState } from 'react'
-import { ListTodo, MessageSquare } from 'lucide-react'
+import { ListChecks as ListTodo, Chat as MessageSquare } from '@phosphor-icons/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'

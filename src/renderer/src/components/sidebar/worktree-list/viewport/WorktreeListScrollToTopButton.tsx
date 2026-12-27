@@ -1,4 +1,4 @@
-import { ChevronsUp } from 'lucide-react'
+import { CaretDoubleUp as ChevronsUp } from '@phosphor-icons/react'
 import React from 'react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

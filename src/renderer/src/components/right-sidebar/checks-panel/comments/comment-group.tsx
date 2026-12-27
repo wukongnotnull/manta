@@ -1,6 +1,6 @@
 import type { GitHubImageIntake } from '@/components/github/use-github-image-uploads'
 import React from 'react'
-import { Sparkles } from 'lucide-react'
+import { Sparkle as Sparkles } from '@phosphor-icons/react'
 import {
   Accordion,
   AccordionContent,

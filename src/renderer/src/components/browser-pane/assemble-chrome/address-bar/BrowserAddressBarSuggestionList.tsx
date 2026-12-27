@@ -1,4 +1,4 @@
-import { FileText, Search } from 'lucide-react'
+import { FileText, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { BrowserFavicon } from '@/components/browser-pane/describe-page/browser-favicon'
 import { Button } from '@/components/ui/button'
 import { Command, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'

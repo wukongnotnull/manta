@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { Check, ChevronsUpDown, CircleX } from 'lucide-react'
+import { Check, CaretUpDown as ChevronsUpDown, XCircle as CircleX } from '@phosphor-icons/react'
 import { Input } from '../../../ui/input'
 import { Button } from '../../../ui/button'
 import { Popover, PopoverAnchor, PopoverContent } from '../../../ui/popover'

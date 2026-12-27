@@ -1,4 +1,4 @@
-import { Bot as BotIcon } from 'lucide-react'
+import { Robot as BotIcon } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import { botAgentLabel } from '@/components/bots/bot-presentation'

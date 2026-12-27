@@ -1,7 +1,13 @@
 // The pieces every Add to <bot> step is drawn from: its header, a form's heading, and the centred
 // outcome screens (finish in your browser, couldn't sign in, added).
 import React from 'react'
-import { Check, ChevronLeft, ExternalLink, LoaderCircle, X } from 'lucide-react'
+import {
+  Check,
+  CaretLeft as ChevronLeft,
+  ArrowSquareOut as ExternalLink,
+  SpinnerGap as LoaderCircle,
+  X
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -92,9 +98,9 @@ export function BotAppLogoBadge({
           )}
         >
           {kind === 'done' || kind === 'added' ? (
-            <Check className={sm ? 'size-2.25' : 'size-2.5'} strokeWidth={3} />
+            <Check className={sm ? 'size-2.25' : 'size-2.5'} />
           ) : (
-            <X className={sm ? 'size-2.25' : 'size-2.5'} strokeWidth={3} />
+            <X className={sm ? 'size-2.25' : 'size-2.5'} />
           )}
         </span>
       )}

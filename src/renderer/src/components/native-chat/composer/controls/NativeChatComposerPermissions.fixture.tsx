@@ -18,22 +18,22 @@ type PermissionState = {
   reported?: string
   /** The English name the tooltip and accessible name must carry. */
   name: string
-  /** The lucide icon the pill shows: the mode's menu icon, or the settings icon. */
+  /** The glyph the pill shows: the mode's menu icon, or the settings icon. */
   icon: string
   /** The English hint the tooltip adds under the name. */
   hint?: string
 }
 
 const STATES = {
-  ask: { current: 'ask', name: 'Ask for approval', icon: 'hand' },
-  acceptEdits: { current: 'accept-edits', name: 'Accept edits', icon: 'file-pen-line' },
-  auto: { current: 'auto', name: 'Approve for me', icon: 'shield-check' },
-  fullAccess: { current: 'full-access', name: 'Full access', icon: 'shield-alert' },
+  ask: { current: 'ask', name: 'Ask for approval', icon: 'Hand' },
+  acceptEdits: { current: 'accept-edits', name: 'Accept edits', icon: 'FilePenLine' },
+  auto: { current: 'auto', name: 'Approve for me', icon: 'ShieldCheck' },
+  fullAccess: { current: 'full-access', name: 'Full access', icon: 'ShieldAlert' },
   // Own settings before the agent reports a mode.
   fallback: {
     current: 'own',
     name: 'Claude Code settings',
-    icon: 'settings-2',
+    icon: 'Settings2',
     hint: 'Uses your Claude Code permission settings.'
   },
   // Own settings with a reported mode Orca has no name for.
@@ -41,11 +41,11 @@ const STATES = {
     current: 'own',
     reported: 'read-only',
     name: 'Claude Code settings',
-    icon: 'settings-2',
+    icon: 'Settings2',
     hint: "Orca can't show this mode."
   },
   // A saved value this build doesn't recognize.
-  unknown: { current: 'legacy-mode', name: 'Permissions', icon: 'settings-2' }
+  unknown: { current: 'legacy-mode', name: 'Permissions', icon: 'Settings2' }
 } satisfies Record<string, PermissionState>
 
 function permissionFixture({
@@ -180,7 +180,7 @@ function permissionFixture({
       ) {
         throw new Error('The permission icon must sit centered in its pill, in line with Attach')
       }
-      if (!glyphs[0].classList.contains(`lucide-${state.icon}`)) {
+      if (glyphs[0].getAttribute('data-permission-glyph') !== state.icon) {
         throw new Error(`The permission pill must show the ${state.icon} icon`)
       }
       // Every mode, Full access included, shares Attach's neutral colour on the closed pill.

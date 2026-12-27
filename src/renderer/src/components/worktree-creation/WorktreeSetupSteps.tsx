@@ -1,5 +1,12 @@
 import React from 'react'
-import { Circle, CircleCheck, CircleX, Link2, Loader2, RotateCcw } from 'lucide-react'
+import {
+  Circle,
+  CheckCircle as CircleCheck,
+  XCircle as CircleX,
+  Link as Link2,
+  Spinner as Loader2,
+  ArrowCounterClockwise as RotateCcw
+} from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { cn } from '@/lib/class-names'

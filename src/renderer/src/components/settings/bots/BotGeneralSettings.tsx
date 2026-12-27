@@ -1,6 +1,6 @@
 // A bot's general settings, one subpage each: its agent and model, and its permissions.
 import { useContext } from 'react'
-import { Check, Settings } from 'lucide-react'
+import { Check, Gear as Settings } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { PermissionDefaultBadge } from '@/components/agent/launch-settings/AgentPermissionChoiceItems'
 import { useConfirmBotAgentSwitch } from '@/components/bots/bot-home-chat-confirm'

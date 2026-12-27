@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react'
-import { AlertTriangle, CheckCircle2, Download, RotateCw } from 'lucide-react'
+import {
+  Warning as AlertTriangle,
+  CheckCircle as CheckCircle2,
+  Download,
+  ArrowClockwise as RotateCw
+} from '@phosphor-icons/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { BunAotRuntimeStatus } from '../../../../../shared/runtime/bun-aot-runtime-contract'
 import { Button } from '../../ui/button'

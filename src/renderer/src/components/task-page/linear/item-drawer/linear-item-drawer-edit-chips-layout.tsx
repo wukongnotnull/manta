@@ -1,6 +1,6 @@
 import { CheckboxIndicator } from '@/components/ui/checkbox'
 import React from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'

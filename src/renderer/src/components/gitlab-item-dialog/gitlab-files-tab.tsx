@@ -1,4 +1,4 @@
-import { LoaderCircle, Send } from 'lucide-react'
+import { SpinnerGap as LoaderCircle, PaperPlaneTilt as Send } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { ChoiceSelect } from '@/components/ui/choice-select'
 import { Input } from '@/components/ui/input'

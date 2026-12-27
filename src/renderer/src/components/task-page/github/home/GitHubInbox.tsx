@@ -8,7 +8,7 @@ import {
   formatRelativeTime
 } from './github-tasks-shared'
 import { useTranslate } from '@/i18n/use-translate'
-import { Bell, GitPullRequest, CircleDot, User, Check, Plug } from 'lucide-react'
+import { Bell, GitPullRequest, Circle as CircleDot, User, Check, Plug } from '@phosphor-icons/react'
 
 export function workItemRepoFullName(item: GitHubWorkItem): string {
   const match = item.url.match(/^[a-z]+:\/\/[^/]+\/([^/]+\/[^/]+)\//i)

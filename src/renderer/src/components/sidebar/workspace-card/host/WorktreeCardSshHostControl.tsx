@@ -1,5 +1,9 @@
 import { useCallback } from 'react'
-import { Loader2, Server, ServerOff } from 'lucide-react'
+import {
+  Spinner as Loader2,
+  HardDrives as Server,
+  HardDrives as ServerOff
+} from '@phosphor-icons/react'
 import { toastSshConnectFailure } from '@/ssh/ssh-connect-failure-toast'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'

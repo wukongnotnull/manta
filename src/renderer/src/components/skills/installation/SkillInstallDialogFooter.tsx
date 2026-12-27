@@ -1,4 +1,4 @@
-import { Download, Loader2, ShieldCheck } from 'lucide-react'
+import { Download, Spinner as Loader2, ShieldCheck } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
 import type { SkillInstallResult } from '../../../../../shared/skills/installation/skill-install-contract'

@@ -1,14 +1,14 @@
 import {
   Copy,
-  ExternalLink,
+  ArrowSquareOut as ExternalLink,
   FileText,
   Globe,
-  History,
-  Quote,
-  Reply,
-  Search,
-  Trash2
-} from 'lucide-react'
+  ClockCounterClockwise as History,
+  Quotes as Quote,
+  ArrowBendUpLeft as Reply,
+  MagnifyingGlass as Search,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import {
   useNativeChatRewindConfirm,
   useNativeChatSlackMirrorContext

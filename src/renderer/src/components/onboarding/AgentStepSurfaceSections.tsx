@@ -1,4 +1,4 @@
-import { Info, MessagesSquare, SquareTerminal } from 'lucide-react'
+import { Info, Chats as MessagesSquare, Terminal as SquareTerminal } from '@phosphor-icons/react'
 import { Trans } from 'react-i18next'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Button } from '@/components/ui/button'

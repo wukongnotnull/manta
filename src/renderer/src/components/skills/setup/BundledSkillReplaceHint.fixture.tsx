@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react'
+import { Download } from '@phosphor-icons/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import type {
   BundledSkillInstallResult,

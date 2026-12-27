@@ -2,7 +2,14 @@ import { Button } from '@/components/ui/button'
 import { useDiffCommentView } from '@/components/diff-comments/use-diff-comment-owner'
 import type { AppState } from '@/store/types'
 import React from 'react'
-import { Check, ChevronDown, Copy, MessageSquare, MoreHorizontal, Trash2 } from 'lucide-react'
+import {
+  Check,
+  CaretDown as ChevronDown,
+  Copy,
+  Chat as MessageSquare,
+  DotsThree as MoreHorizontal,
+  Trash as Trash2
+} from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuContent,

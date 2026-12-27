@@ -1,4 +1,4 @@
-import { Ellipsis, FolderCog, Globe } from 'lucide-react'
+import { DotsThree as Ellipsis, Folder as FolderCog, Globe } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
 import {

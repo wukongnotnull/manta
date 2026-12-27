@@ -1,5 +1,12 @@
 import { useMemo, useState } from 'react'
-import { Check, ChevronDown, FolderGit2, GitFork, Laptop, Search } from 'lucide-react'
+import {
+  Check,
+  CaretDown as ChevronDown,
+  FolderSimple as FolderGit2,
+  GitFork,
+  Laptop,
+  MagnifyingGlass as Search
+} from '@phosphor-icons/react'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'

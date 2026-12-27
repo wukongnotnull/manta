@@ -1,5 +1,9 @@
 import { memo, useContext, useEffect, useRef, useState } from 'react'
-import { ChevronRight, Package, RotateCcw } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  Package,
+  ArrowCounterClockwise as RotateCcw
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import {

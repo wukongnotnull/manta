@@ -146,7 +146,7 @@ it('keeps a paired bot connector tab on the desktop profile inside its bot works
     name: 'Browsing from this device, not Build Server'
   })
   expect(indicator.getAttribute('data-egress')).toBe('local')
-  expect(indicator.querySelector('svg.lucide-monitor')).not.toBeNull()
+  expect(indicator.querySelector('svg')).not.toBeNull()
 
   await openWorkspaceBrowserTab({ workspaceId, url, intent: { kind: 'url' } })
   expect(createWebRuntimeSessionBrowserTab).toHaveBeenCalledExactlyOnceWith(

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader, Search } from 'lucide-react'
+import { Spinner as Loader, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'

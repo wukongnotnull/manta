@@ -1,5 +1,5 @@
 // A bot's SOUL.md editor and MEMORY.md panel, read from its home on the computer that runs it.
-import { Loader2 } from 'lucide-react'
+import { Spinner as Loader2 } from '@phosphor-icons/react'
 import type { BotRef } from '@/lib/bot-hosts'
 import { Button } from '@/components/ui/button'
 import { useBotHostOffline } from '@/lib/bot-host-views'

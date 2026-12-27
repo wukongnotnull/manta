@@ -1,5 +1,5 @@
 // @protected-copy: notebook trust and kernel setup copy.
-import { Copy, Loader2 } from 'lucide-react'
+import { Copy, Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {

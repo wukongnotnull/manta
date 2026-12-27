@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertCircle, AlertTriangle } from 'lucide-react'
+import { WarningCircle as AlertCircle, Warning as AlertTriangle } from '@phosphor-icons/react'
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'

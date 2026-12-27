@@ -1,5 +1,5 @@
 // Bot settings: how long an untouched item waits before the Items tab moves it to Stale.
-import { Hourglass } from 'lucide-react'
+import { Hourglass } from '@phosphor-icons/react'
 import {
   Select,
   SelectContent,

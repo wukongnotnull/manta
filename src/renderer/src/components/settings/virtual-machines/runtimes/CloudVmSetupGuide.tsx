@@ -1,5 +1,5 @@
 import type React from 'react'
-import { ArrowUpRight, Cloud } from 'lucide-react'
+import { ArrowUpRight, Cloud } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
 import { appStoreActions } from '@/store/actions'

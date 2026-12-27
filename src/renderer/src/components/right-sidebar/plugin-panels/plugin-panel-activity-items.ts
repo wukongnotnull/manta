@@ -1,5 +1,5 @@
 import { createElement } from 'react'
-import { Puzzle } from 'lucide-react'
+import { PuzzlePiece as Puzzle } from '@phosphor-icons/react'
 import {
   resolvePluginPanelPathIcon,
   type ResolvedPluginPanelPathIcon

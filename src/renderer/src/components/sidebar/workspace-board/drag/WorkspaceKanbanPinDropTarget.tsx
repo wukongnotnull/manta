@@ -1,5 +1,5 @@
 import React from 'react'
-import { Pin } from 'lucide-react'
+import { PushPin as Pin } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 

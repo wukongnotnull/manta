@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useId } from 'react'
-import { Timer } from 'lucide-react'
+import { Timer } from '@phosphor-icons/react'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import { useAppStore } from '../../../../store/index'
 import { Label } from '../../../ui/label'

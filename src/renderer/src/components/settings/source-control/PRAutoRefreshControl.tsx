@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Info } from 'lucide-react'
+import { Info } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import type { PRAutoRefreshCadence } from '../../../../../shared/source-control/hosted-review/review-refresh-policy'
 import { useTranslate } from '@/i18n/use-translate'

@@ -1,6 +1,6 @@
 import React from 'react'
 import { botTarget } from '@/lib/bot-hosts'
-import { Plus, Webhook } from 'lucide-react'
+import { Plus, WebhooksLogo as Webhook } from '@phosphor-icons/react'
 import type { IntegrationCardStatusTone } from '@/components/integrations/presentation/integration-card-shell'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'

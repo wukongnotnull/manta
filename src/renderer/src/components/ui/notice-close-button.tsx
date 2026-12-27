@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { X } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 
 /** Shared circular corner dismiss button for toasts and corner notification cards. */

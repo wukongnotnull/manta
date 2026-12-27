@@ -1,6 +1,6 @@
 import { createElement, useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { BadgeCheck, Check } from 'lucide-react'
+import { SealCheck as BadgeCheck, Check } from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { pluginOfficialLabel } from '../presentation/plugin-official-label'
 import { pluginDisplayPublisher } from '../presentation/plugin-author'

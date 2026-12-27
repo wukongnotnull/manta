@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ChevronRight, File, Folder, LoaderCircle } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  File,
+  Folder,
+  SpinnerGap as LoaderCircle
+} from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'

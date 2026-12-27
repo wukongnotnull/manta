@@ -1,6 +1,6 @@
 // The settings view's inset groups and rows: a muted card of rows under a small heading, with an optional foot line.
 import { createContext, useContext } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import type { BotSettingsPage } from './bot-settings-place'
 

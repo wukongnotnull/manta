@@ -23,7 +23,7 @@ export type NativeChatToolCategory =
   /** Outside this vocabulary; distinct from unknown, which specifically means an unclassified shell command. */
   | 'other'
 
-/** Shared lucide ids resolve in lucide-react and lucide-react-native. */
+/** Shared glyph ids resolve in @phosphor-icons/react on desktop and lucide-react-native on mobile. */
 export type NativeChatToolIconName =
   | 'eye'
   | 'search'

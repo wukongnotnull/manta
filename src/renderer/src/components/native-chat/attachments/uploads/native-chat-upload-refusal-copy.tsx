@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from 'react'
-import { RotateCw } from 'lucide-react'
+import { ArrowClockwise as RotateCw } from '@phosphor-icons/react'
 import * as Att from '../../../../../../shared/agent-session/agent-session-attachments'
 import { nativeChatTextAttachmentParts } from '../../../../../../shared/native-chat/attachments/native-chat-text-attachment-references'
 import { toRuntimeExecutionHostId } from '../../../../../../shared/execution-host/execution-host'

@@ -1,5 +1,9 @@
 import { useMemo, useState } from 'react'
-import { ChevronRight, FolderTree, SlidersHorizontal } from 'lucide-react'
+import {
+  CaretRight as ChevronRight,
+  FolderSimple as FolderTree,
+  SlidersHorizontal
+} from '@phosphor-icons/react'
 import { useShallow } from '@/store/shallow'
 import {
   getRepoExecutionHostId,

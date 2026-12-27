@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Github, Gitlab, Plus } from 'lucide-react'
+import { GithubLogo as Github, GitlabLogo as Gitlab, Plus } from '@phosphor-icons/react'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { JiraIcon } from '@/components/icons/JiraIcon'
 import { CommandItem } from '@/components/ui/command'
