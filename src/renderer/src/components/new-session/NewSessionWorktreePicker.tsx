@@ -3,7 +3,6 @@ import {
   Check,
   CaretDown as ChevronDown,
   FolderSimple as FolderGit2,
-  GitFork,
   Laptop,
   MagnifyingGlass as Search
 } from '@phosphor-icons/react'
@@ -13,6 +12,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
+import { WorktreeSplitIcon } from '@/components/icons/WorktreeSplitIcon'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import type { Worktree } from '../../../../shared/worktree/types'
 import { buildNativeChatWorktreeMenuItems } from '../native-chat/composer/controls/native-chat-worktree-menu-items'
@@ -117,7 +117,7 @@ export function NewSessionWorktreePicker({
           className={TRIGGER_LAYOUT_CLASS}
         >
           {isNewWorktree ? (
-            <GitFork className="size-3.5 shrink-0" aria-hidden />
+            <WorktreeSplitIcon className="size-3.5 shrink-0" />
           ) : isExistingWorktree ? (
             <FolderGit2 className="size-3.5 shrink-0" aria-hidden />
           ) : (
@@ -177,7 +177,7 @@ export function NewSessionWorktreePicker({
                 setOpen(false)
               }}
             >
-              <GitFork className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+              <WorktreeSplitIcon className="size-3.5 shrink-0 text-muted-foreground" />
               <span className="min-w-0 flex-1 truncate">
                 {t('components.newSession.worktree.newWorktree', 'New worktree')}
               </span>

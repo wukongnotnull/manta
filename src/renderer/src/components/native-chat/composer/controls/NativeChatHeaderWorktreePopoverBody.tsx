@@ -2,7 +2,6 @@ import { useId } from 'react'
 import {
   Check,
   FolderSimple as FolderGit2,
-  GitFork,
   Laptop,
   MagnifyingGlass as Search
 } from '@phosphor-icons/react'
@@ -10,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
+import { WorktreeSplitIcon } from '@/components/icons/WorktreeSplitIcon'
 import { usePickerListboxNavigation } from '@/components/new-session/use-picker-listbox-navigation'
 import type { NativeChatWorktreeMenuItem } from './native-chat-worktree-menu-items'
 
@@ -92,7 +92,7 @@ export function NativeChatHeaderWorktreePopoverBody({
           aria-pressed={spawnInWorktree}
           onClick={onToggleNewWorktree}
         >
-          <GitFork className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+          <WorktreeSplitIcon className="size-3.5 shrink-0 text-muted-foreground" />
           <span className="min-w-0 flex-1 truncate">
             {t('components.newSession.worktree.newWorktree', 'New worktree')}
           </span>

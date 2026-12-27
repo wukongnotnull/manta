@@ -3,7 +3,6 @@ import {
   Folder,
   GitBranch,
   GitCommit as GitCommitHorizontal,
-  GitFork,
   Laptop,
   Monitor,
   HardDrives as Server
@@ -14,6 +13,7 @@ import { useAppStoreEntry, useAppStoreFields, useAppStoreKey } from '@/store/use
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
+import { WorktreeSplitIcon } from '@/components/icons/WorktreeSplitIcon'
 import { usePublishedMachineName } from '@/components/machine-identity/use-published-machine-name'
 import { useRuntimeHostStatusSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { getWorktreeGitIdentityDisplay } from '../../../../../../shared/worktree/row-display/git-identity-display'
@@ -230,7 +230,7 @@ export function NativeChatComposerWorkspace({
           className={READONLY_CHIP}
           title={pendingWorktreeLabel}
         >
-          <GitFork className="size-3.5 shrink-0" aria-hidden />
+          <WorktreeSplitIcon className="size-3.5 shrink-0" />
           <span className="truncate">{pendingWorktreeLabel}</span>
         </span>
       ) : kind === 'main' || kind === 'worktree' ? (
