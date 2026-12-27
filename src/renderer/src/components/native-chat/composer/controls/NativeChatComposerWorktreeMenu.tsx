@@ -193,7 +193,7 @@ export function NativeChatComposerWorktreeMenu({
       : t('components.native-chat.worktreeMenu.spawnOnSendTrigger', 'New worktree on send')
     : kind === 'main'
       ? headerStyle
-        ? t('components.newSession.worktree.localCheckout', 'Local checkout')
+        ? t('components.newSession.worktree.mainWorktree', 'Main worktree')
         : checkout
           ? `${checkout} · ${t('components.native-chat.composerWorkspace.mainCheckout', 'Main checkout')}`
           : t('components.native-chat.composerWorkspace.mainCheckout', 'Main checkout')

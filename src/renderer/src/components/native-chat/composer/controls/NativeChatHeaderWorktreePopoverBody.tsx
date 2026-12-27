@@ -70,7 +70,7 @@ export function NativeChatHeaderWorktreePopoverBody({
         >
           <Laptop className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
           <span className="min-w-0 flex-1 truncate">
-            {t('components.newSession.worktree.localCheckout', 'Local checkout')}
+            {t('components.newSession.worktree.mainWorktree', 'Main worktree')}
           </span>
           {isLocalSelected ? (
             <Check className="size-3.5 shrink-0 text-foreground" aria-hidden />

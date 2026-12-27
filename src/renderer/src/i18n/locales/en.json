@@ -23012,6 +23012,7 @@
       },
       "worktree": {
         "localCheckout": "Local checkout",
+        "mainWorktree": "Main worktree",
         "newWorktree": "New worktree",
         "ariaLabel": "Worktree",
         "gitOnlyHint": "Worktrees are only available for Git repositories",

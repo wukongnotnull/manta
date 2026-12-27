@@ -22813,6 +22813,7 @@
       },
       "worktree": {
         "localCheckout": "本機檢出",
+        "mainWorktree": "主工作樹",
         "newWorktree": "新增工作區樹",
         "ariaLabel": "工作區樹",
         "gitOnlyHint": "工作區樹僅適用於 Git 存放庫",

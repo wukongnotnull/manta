@@ -84,13 +84,16 @@ export function NewSessionWorktreePicker({
 
   const isNewWorktree = isGitProject && worktreeMode.kind === 'new-worktree'
   const isExistingWorktree = isGitProject && worktreeMode.kind === 'existing-worktree'
+  // A plain folder is only ever a local checkout; a Git project's own checkout is its main worktree.
+  const checkoutLabel = isGitProject
+    ? t('components.newSession.worktree.mainWorktree', 'Main worktree')
+    : t('components.newSession.worktree.localCheckout', 'Local checkout')
   const triggerLabel =
     !isGitProject || worktreeMode.kind === 'local-checkout'
-      ? t('components.newSession.worktree.localCheckout', 'Local checkout')
+      ? checkoutLabel
       : isNewWorktree
         ? t('components.newSession.worktree.newWorktree', 'New worktree')
-        : (selectedExisting?.displayName ??
-          t('components.newSession.worktree.localCheckout', 'Local checkout'))
+        : (selectedExisting?.displayName ?? checkoutLabel)
 
   const handleOpenChange = (next: boolean): void => {
     setOpen(next)
@@ -150,9 +153,7 @@ export function NewSessionWorktreePicker({
               }}
             >
               <Laptop className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
-              <span className="min-w-0 flex-1 truncate">
-                {t('components.newSession.worktree.localCheckout', 'Local checkout')}
-              </span>
+              <span className="min-w-0 flex-1 truncate">{checkoutLabel}</span>
               {!isGitProject || worktreeMode.kind === 'local-checkout' ? (
                 <Check className="size-3.5 shrink-0 text-foreground" aria-hidden />
               ) : null}
