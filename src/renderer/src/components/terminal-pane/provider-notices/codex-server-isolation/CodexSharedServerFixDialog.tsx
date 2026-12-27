@@ -38,7 +38,7 @@ function CopyCommandButton({ command }: { command: string }): React.JSX.Element 
   return (
     <button
       type="button"
-      className="inline-flex items-center gap-1 rounded-sm font-medium underline underline-offset-2 outline-none hover:no-underline focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex items-center gap-1 rounded-sm font-medium underline underline-offset-2 outline-none hover:no-underline focus-visible:shadow-control-focus"
       onClick={() =>
         void window.api.ui
           .writeClipboardText(command)

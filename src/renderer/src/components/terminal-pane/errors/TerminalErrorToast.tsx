@@ -153,7 +153,7 @@ export function TerminalErrorToast({
               : 'error'
       }
       role="alert"
-      className={`scrollbar-sleek pointer-events-auto absolute inset-x-3 bottom-[min(0.75rem,10%)] z-50 flex max-h-[calc(100%-min(1.5rem,20%))] flex-col overflow-y-auto rounded-xl border bg-card text-card-foreground shadow-floating outline-none focus-visible:ring-2 focus-visible:ring-ring ${paneOwnerUnverified || hostState ? 'border-border' : 'border-destructive/50'}`}
+      className={`scrollbar-sleek pointer-events-auto absolute inset-x-3 bottom-[min(0.75rem,10%)] z-50 flex max-h-[calc(100%-min(1.5rem,20%))] flex-col overflow-y-auto rounded-xl border bg-card text-card-foreground shadow-floating outline-none focus-visible:shadow-control-focus ${paneOwnerUnverified || hostState ? 'border-border' : 'border-destructive/50'}`}
     >
       <div className="flex shrink-0 items-start gap-3 p-4">
         <span
