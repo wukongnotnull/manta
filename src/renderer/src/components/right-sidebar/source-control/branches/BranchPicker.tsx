@@ -55,7 +55,7 @@ export function BranchPicker({
             aria-label={t('sourceControl.branchPicker.switch', 'Switch branch: {{branch}}', {
               branch
             })}
-            className="flex min-w-0 items-center gap-1 rounded-sm font-mono text-[10.5px] font-medium text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="flex min-w-0 items-center gap-1 rounded-sm font-mono text-[10.5px] font-medium text-foreground outline-none focus-visible:shadow-control-focus"
           >
             <GitBranch className="size-3 shrink-0" />
             <span className="truncate">{branch}</span>

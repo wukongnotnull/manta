@@ -21,7 +21,7 @@ function ContextStat({ stat }: { stat: SourceControlBranchContextStat }): React.
     <Tooltip>
       <TooltipTrigger asChild>
         <span
-          className="shrink-0 rounded-sm tabular-nums outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="shrink-0 rounded-sm tabular-nums outline-none focus-visible:shadow-control-focus"
           tabIndex={0}
           aria-label={stat.title}
           data-testid={`source-control-${stat.key}`}

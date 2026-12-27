@@ -70,7 +70,7 @@ export function GitHubPRStackMap({
       <CollapsibleTrigger asChild>
         <button
           type="button"
-          className="flex w-full items-center gap-2 px-2 py-1.5 text-left text-[11px] hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="flex w-full items-center gap-2 px-2 py-1.5 text-left text-[11px] hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus"
           aria-label={
             open
               ? t(
@@ -118,7 +118,7 @@ export function GitHubPRStackMap({
                   data-stack-pr-number={entry.number}
                   data-current={current ? 'true' : undefined}
                   className={cn(
-                    'flex w-full min-w-0 items-center gap-2 px-2 py-1.5 text-left text-[11px] hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+                    'flex w-full min-w-0 items-center gap-2 px-2 py-1.5 text-left text-[11px] hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus',
                     current && 'bg-accent'
                   )}
                   onClick={(event) =>

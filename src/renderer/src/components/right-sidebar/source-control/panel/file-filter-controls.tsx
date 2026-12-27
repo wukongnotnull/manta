@@ -66,7 +66,7 @@ export function SourceControlFilterToggle({
       type="button"
       data-testid="source-control-filter-toggle"
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        'relative inline-flex shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:shadow-control-focus',
         className ?? (embedded ? 'size-6' : 'size-7'),
         (normalizedFilter || (embedded && filterExpanded)) && 'bg-muted text-foreground'
       )}

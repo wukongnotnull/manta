@@ -120,7 +120,7 @@ export function LocalPortRow({
       <div className="group flex items-center gap-2 py-1 px-1 -mx-1 rounded hover:bg-accent/50 transition-colors">
         <ContextMenuTrigger asChild>
           <div
-            className="flex min-w-0 flex-1 items-center gap-2 rounded focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="flex min-w-0 flex-1 items-center gap-2 rounded focus:outline-none focus-visible:shadow-control-focus"
             tabIndex={0}
             aria-label={t(
               'auto.components.right.sidebar.PortsPanel.5be4f7f727',

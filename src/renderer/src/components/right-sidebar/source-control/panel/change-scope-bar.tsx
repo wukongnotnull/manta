@@ -166,7 +166,7 @@ export function SourceControlChangeScopeBar({
                   <button
                     ref={scopeTriggerRef}
                     type="button"
-                    className="-ml-0.5 inline-flex h-6 min-w-0 shrink items-center rounded-md px-0.5 text-xs font-medium text-foreground outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="-ml-0.5 inline-flex h-6 min-w-0 shrink items-center rounded-md px-0.5 text-xs font-medium text-foreground outline-none transition-colors hover:bg-accent focus-visible:shadow-control-focus"
                     data-testid="source-control-change-scope-trigger"
                   >
                     <span className="min-w-0 truncate">{scopeLabel}</span>

@@ -138,7 +138,7 @@ export function TopActivityOverflowMenu({
           data-activity-overflow-trigger=""
           data-holds-active-tab={holdsActiveTab ? '' : undefined}
           className={cn(
-            'relative flex h-[36px] w-8 shrink-0 items-center justify-center transition-colors hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+            'relative flex h-[36px] w-8 shrink-0 items-center justify-center transition-colors hover:text-muted-foreground focus-visible:outline-none focus-visible:shadow-control-focus',
             holdsActiveTab ? 'text-foreground' : 'text-muted-foreground/60',
             RIGHT_SIDEBAR_HEADER_NO_DRAG_CLASS_NAME
           )}
@@ -237,7 +237,7 @@ export function ActivityBarButton({
         RIGHT_SIDEBAR_HEADER_NO_DRAG_CLASS_NAME,
         isPill
           ? cn(
-              'h-7 rounded-md text-xs font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring forced-colors:focus-visible:outline-solid! forced-colors:focus-visible:outline-2! forced-colors:focus-visible:outline-offset-1! forced-colors:focus-visible:outline-[Highlight]!',
+              'h-7 rounded-md text-xs font-medium focus-visible:outline-none focus-visible:shadow-control-focus forced-colors:focus-visible:outline-solid! forced-colors:focus-visible:outline-2! forced-colors:focus-visible:outline-offset-1! forced-colors:focus-visible:outline-[Highlight]!',
               showLabel ? 'min-w-0 shrink gap-1.5 px-2' : 'w-7 shrink-0',
               active
                 ? 'bg-pill-active-bg text-tab-active-foreground forced-colors:outline-solid forced-colors:outline-2 forced-colors:-outline-offset-2 forced-colors:outline-[Highlight]'

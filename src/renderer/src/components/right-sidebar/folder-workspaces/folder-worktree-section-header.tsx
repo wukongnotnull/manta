@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 
 // Each attached worktree is an embedded card so its groups and COMMITS dock never read as another repo's.
 export const FOLDER_WORKTREE_CARD_CLASS =
-  '@container/worktree-card overflow-clip rounded-xl border border-input bg-card shadow-xs'
+  '@container/worktree-card overflow-clip rounded-xl border border-border bg-card shadow-xs'
 
 type FolderWorktreeSectionHeaderProps = {
   repoName: string
@@ -67,7 +67,7 @@ export function FolderWorktreeSectionHeader({
   return (
     // Pinned within its own card, above the panel's sticky COMMITS dock.
     <div
-      className={`group/card-header sticky top-0 z-20 flex flex-col gap-0.5 bg-card py-1.5 pl-2 pr-1 text-xs hover:bg-accent ${expanded ? 'border-b border-input' : ''}`}
+      className={`group/card-header sticky top-0 z-20 flex flex-col gap-0.5 bg-card py-1.5 pl-2 pr-1 text-xs hover:bg-accent ${expanded ? 'border-b border-border' : ''}`}
     >
       <span className="flex min-h-5 w-full min-w-0 items-center gap-1.5">
         {/* Its ::after covers the header so any empty space toggles; the other controls sit above it. */}

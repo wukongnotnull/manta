@@ -213,7 +213,7 @@ export function SourceControlChangeScopeMenuContent({
                 'auto.components.right.sidebar.SourceControl.scopeFilterCommits',
                 'Filter commits'
               )}
-              className="h-6 w-full rounded-md border border-input bg-transparent px-2 text-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring"
+              className="h-6 w-full rounded-lg border border-transparent bg-control-field focus-visible:shadow-control-focus px-2 text-xs outline-none placeholder:text-muted-foreground"
             />
           </div>
         ) : null}

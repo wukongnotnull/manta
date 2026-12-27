@@ -17,7 +17,7 @@ export function HeadIdentity({
       <Tooltip>
         <TooltipTrigger asChild>
           <span
-            className="flex min-w-0 max-w-full items-center gap-1 rounded-sm text-3xs leading-none font-medium text-[color:var(--git-decoration-modified)] outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="flex min-w-0 max-w-full items-center gap-1 rounded-sm text-3xs leading-none font-medium text-[color:var(--git-decoration-modified)] outline-none focus-visible:shadow-control-focus"
             // Why: the tooltip carries the full detached explanation; keep it keyboard-reachable.
             tabIndex={0}
             data-testid="source-control-head-identity"
@@ -47,7 +47,7 @@ export function HeadIdentity({
     <Tooltip>
       <TooltipTrigger asChild>
         <span
-          className="block min-w-0 max-w-full truncate rounded-sm font-mono text-[10.5px] font-medium text-foreground/90 outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="block min-w-0 max-w-full truncate rounded-sm font-mono text-[10.5px] font-medium text-foreground/90 outline-none focus-visible:shadow-control-focus"
           tabIndex={0}
           aria-label={branchAriaLabel}
           data-testid="source-control-head-identity"

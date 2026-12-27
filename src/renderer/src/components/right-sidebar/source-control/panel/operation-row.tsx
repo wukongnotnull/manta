@@ -316,7 +316,7 @@ export function OperationRow({
         <TooltipTrigger asChild>
           <span
             tabIndex={0}
-            className="flex min-w-0 flex-1 items-center rounded-sm outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="flex min-w-0 flex-1 items-center rounded-sm outline-none focus-visible:shadow-control-focus"
           >
             <OperationLabel verb={copy.verb} branch={branch} detail={detail} />
             {/* The row's one live copy, named by the status alone: the tooltip already describes the

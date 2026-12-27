@@ -190,7 +190,7 @@ export function CommentLocationLabel({
       type="button"
       className={cn(
         className,
-        'cursor-pointer rounded text-left hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50'
+        'cursor-pointer rounded text-left hover:text-foreground hover:underline focus-visible:outline-none focus-visible:shadow-control-focus'
       )}
       title={path}
       onClick={(event) => {
@@ -327,7 +327,7 @@ export function QueueForAgentButton({
     <button
       type="button"
       className={cn(
-        'inline-flex shrink-0 items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] text-muted-foreground transition-[background-color,color,opacity] hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
+        'inline-flex shrink-0 items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] text-muted-foreground transition-[background-color,color,opacity] hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus',
         className
       )}
       aria-label={label}
