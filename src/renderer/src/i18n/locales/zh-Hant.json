@@ -402,7 +402,8 @@
       "revealCurrentSession": "定位目前對話",
       "searchSessionsAndProjects": "搜尋對話與專案…",
       "openInSplitView": "分割畫面",
-      "splitNeedsAnotherSession": "請選擇另一個工作階段進行分割"
+      "splitNeedsAnotherSession": "請選擇另一個工作階段進行分割",
+      "running": "正在執行"
     },
     "more": {
       "button": "更多",

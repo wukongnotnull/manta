@@ -52,6 +52,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
   const highlighted = view ? view.current && view.focused : row.paneKey === focusedPaneKey
   const acknowledgedAt = useAppStoreEntry('acknowledgedAgentsByPaneKey', row.paneKey) ?? 0
   const isUnvisited = row.rowSource === 'live' && acknowledgedAt < agentAttentionTurnAt(row.entry)
+  const isRunning = row.rowSource === 'live' && row.state === 'working'
   // A split pane shows it beside the focused one.
   const shownInSplit = useAppStoreFields(
     ['unifiedTabsByWorktree', 'groupsByWorktree', ...WORKSPACE_SPLIT_KEYS],
@@ -209,7 +210,15 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
               <span className="min-w-0 truncate text-xs text-muted-foreground">{summary}</span>
             ) : null}
           </div>
-          {isUnvisited ? (
+          {isRunning ? (
+            <span
+              className="status-dot mt-1.5 shrink-0 can-hover:group-hover/session-row:hidden can-hover:group-focus-within/session-row:hidden"
+              data-kind="clay"
+              role="img"
+              aria-label={t('sidebar.projectSessions.running', 'Running')}
+              title={t('sidebar.projectSessions.running', 'Running')}
+            />
+          ) : isUnvisited ? (
             <span
               className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary can-hover:group-hover/session-row:hidden can-hover:group-focus-within/session-row:hidden"
               role="img"

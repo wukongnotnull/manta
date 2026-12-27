@@ -3972,6 +3972,31 @@ html.native-shell .app-layout {
   grid-template-rows: 1fr;
 }
 
+/* manta-ui clay primitive; 6fps steps avoid continuous compositing. */
+@keyframes status-dot-clay-breathe {
+  0%,
+  100% {
+    opacity: 0.64;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-dot[data-kind='clay'] {
+  background: var(--cds-clay);
+  animation: status-dot-clay-breathe 3s steps(9, end) infinite;
+}
+
 /* Keep rotation on the compositor: JS style writes caused typing stalls (#12359). */
 /* One day per iteration avoids per-second React animation events; still 12 steps/second. */
 @keyframes agent-spinner-rotate {
@@ -4142,6 +4167,7 @@ html.native-shell .app-layout {
 /* Virtual-list rows outside the viewport (overscan included) pause only endless loops; finite animations still finish. */
 [data-row-offscreen] .animate-spin,
 [data-row-offscreen] .animate-pulse,
+[data-row-offscreen] .status-dot,
 [data-row-offscreen] .shimmer:not(.shimmer-once) {
   animation-play-state: paused;
 }
@@ -4153,6 +4179,7 @@ html.native-shell .app-layout {
   .loading-spinner,
   .animate-spin,
   .animate-pulse,
+  .status-dot,
   .worker-dock-dot-grid > * {
     animation: none;
   }

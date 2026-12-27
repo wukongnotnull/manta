@@ -441,7 +441,8 @@
       "nestUnder": "Nest under",
       "keepAwake": "Keep awake for this session",
       "archiveSession": "Archive",
-      "splitNeedsAnotherSession": "Choose another session for split view"
+      "splitNeedsAnotherSession": "Choose another session for split view",
+      "running": "Running"
     },
     "usage": {
       "title": "Agent usage",
