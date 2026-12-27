@@ -1,18 +1,10 @@
 import {
-  Copy,
-  Copy as CopyX,
-  ArrowSquareOut as ExternalLink,
-  Eye,
-  List as ListX,
-  Pencil,
-  PushPin as Pin,
-  PushPinSlash as PinOff,
-  X
-} from '@phosphor-icons/react'
-import {
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuShortcut,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
   ContextMenuContent
 } from '@/components/ui/context-menu'
 import { useAppStore } from '@/store/index'
@@ -32,6 +24,7 @@ import { TabWorkspaceLayoutMenuSection } from '../pane-actions/TabWorkspaceLayou
 import { CopyTabIdMenuItem } from '../pane-actions/CopyTabIdMenuItem'
 import { isVirtualEditorFile } from '@/store/slices/editor/tabs/editor-tab-content-type'
 import { CloseSplitPaneMenuItem } from '../pane-actions/CloseSplitPaneMenuItem'
+import { OpenInContextSubmenu } from '@/components/file-actions/OpenInContextSubmenu'
 
 type EditorFileTabContextMenuProps = {
   file: OpenFile & { tabId?: string }
@@ -100,6 +93,7 @@ export function EditorFileTabContextMenu({
     })
   )
   const revealBlocked = isRevealOrEditorOpenBlocked(revealOwner)
+  const fileName = file.relativePath.split('/').pop() ?? file.relativePath
 
   return (
     <ContextMenuContent
@@ -116,28 +110,131 @@ export function EditorFileTabContextMenu({
         })
       }}
     >
-      <TabWorkspaceLayoutMenuSection
-        unifiedTabId={unifiedTabId}
-        groupId={groupId}
-        trailingSeparator
-      />
+      <ContextMenuItem onSelect={onClose}>
+        {t('auto.components.tab.bar.EditorFileTabContextMenu.1ba8492c5b', 'Close')}
+        {closeShortcut ? <ContextMenuShortcut>{closeShortcut}</ContextMenuShortcut> : null}
+      </ContextMenuItem>
+      <ContextMenuItem onSelect={onCloseOthers} disabled={tabCount <= 1}>
+        {t('components.tab.bar.EditorFileTabContextMenu.closeOthers', 'Close Others')}
+      </ContextMenuItem>
+      <ContextMenuItem onSelect={onCloseAll}>
+        {t('auto.components.tab.bar.EditorFileTabContextMenu.ba1369dd24', 'Close All Editor Tabs')}
+        {closeAllShortcut ? <ContextMenuShortcut>{closeAllShortcut}</ContextMenuShortcut> : null}
+      </ContextMenuItem>
+      <CloseSplitPaneMenuItem menuKind="context" onCloseSplitPane={onCloseSplitPane} />
+      <ContextMenuSeparator />
       <ContextMenuItem
         disabled={!canRename || isRenaming}
         onSelect={() => {
           skipMenuFocusRestoreRef.current = true
         }}
       >
-        <Pencil className="size-3.5" />
         {t('auto.components.tab.bar.EditorFileTabContextMenu.68cc610e7f', 'Rename')}
         {renameShortcut ? <ContextMenuShortcut>{renameShortcut}</ContextMenuShortcut> : null}
       </ContextMenuItem>
-      <ContextMenuSeparator />
       <ContextMenuItem onSelect={onTogglePin}>
-        {isPinned ? <PinOff className="size-3.5" /> : <Pin className="size-3.5" />}
         {isPinned
           ? t('auto.components.tab.bar.EditorFileTabContextMenu.8e9d603a09', 'Unpin Tab')
           : t('auto.components.tab.bar.EditorFileTabContextMenu.fdd29eb669', 'Pin Tab')}
       </ContextMenuItem>
+      {canShowMarkdownPreview ? (
+        <ContextMenuItem
+          onSelect={() => {
+            onActivate()
+            onOpenMarkdownPreview(
+              {
+                filePath: file.filePath,
+                relativePath: file.relativePath,
+                worktreeId: file.worktreeId,
+                runtimeEnvironmentId: file.runtimeEnvironmentId,
+                language: resolvedLanguage
+              },
+              { sourceFileId: file.id }
+            )
+          }}
+        >
+          {t(
+            'auto.components.tab.bar.EditorFileTabContextMenu.bfd5797ef4',
+            'Open Markdown Preview'
+          )}
+        </ContextMenuItem>
+      ) : null}
+      {!isVirtualEditorFile(file) && (
+        <>
+          <ContextMenuSeparator />
+          <ContextMenuItem disabled>
+            {t('components.tab.bar.EditorFileTabContextMenu.attachAsContext', 'Attach as context')}
+          </ContextMenuItem>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger>
+              {t('components.tab.bar.EditorFileTabContextMenu.copySubmenu', 'Copy')}
+            </ContextMenuSubTrigger>
+            <ContextMenuSubContent className="w-52">
+              <ContextMenuItem
+                onSelect={() => {
+                  void window.api.ui.writeClipboardText(
+                    formatClipboardFilePath(file.filePath, revealOwner)
+                  )
+                }}
+              >
+                {t('components.tab.bar.EditorFileTabContextMenu.copyAbsolutePath', 'Absolute path')}
+              </ContextMenuItem>
+              <ContextMenuItem
+                onSelect={() => {
+                  void window.api.ui.writeClipboardText(file.relativePath)
+                }}
+              >
+                {t('components.tab.bar.EditorFileTabContextMenu.copyRelativePath', 'Relative path')}
+              </ContextMenuItem>
+              <ContextMenuItem
+                onSelect={() => {
+                  void window.api.ui.writeClipboardText(fileName)
+                }}
+              >
+                {t('components.tab.bar.EditorFileTabContextMenu.copyFilename', 'Filename')}
+              </ContextMenuItem>
+              <ContextMenuItem disabled>
+                {t('components.tab.bar.EditorFileTabContextMenu.copyFileContents', 'File contents')}
+              </ContextMenuItem>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
+          <OpenInContextSubmenu
+            path={file.filePath}
+            workspaceId={file.worktreeId}
+            owner={revealOwner}
+          />
+          <ContextMenuItem
+            disabled={revealBlocked}
+            onSelect={() => void revealInFileManager(file.filePath, revealOwner)}
+          >
+            {getRevealInFileManagerLabel(t)}
+            {revealBlocked ? <LocalOnlyMenuHint /> : null}
+          </ContextMenuItem>
+          <ContextMenuItem disabled>
+            {t('components.tab.bar.EditorFileTabContextMenu.showInFileTree', 'Show in file tree')}
+          </ContextMenuItem>
+          <ContextMenuItem disabled>
+            {t('components.tab.bar.EditorFileTabContextMenu.findInFile', 'Find in file')}
+          </ContextMenuItem>
+          <ContextMenuItem disabled>
+            {t('components.tab.bar.EditorFileTabContextMenu.reloadFile', 'Reload file')}
+          </ContextMenuItem>
+        </>
+      )}
+      <ContextMenuSeparator />
+      <ContextMenuSub>
+        <ContextMenuSubTrigger disabled>
+          {t('components.tab.bar.EditorFileTabContextMenu.reorderSubmenu', 'Reorder')}
+        </ContextMenuSubTrigger>
+        <ContextMenuSubContent className="w-52">
+          <ContextMenuItem disabled>
+            {t('components.tab.bar.EditorFileTabContextMenu.moveLeft', 'Move left')}
+          </ContextMenuItem>
+          <ContextMenuItem disabled>
+            {t('components.tab.bar.EditorFileTabContextMenu.moveRight', 'Move right')}
+          </ContextMenuItem>
+        </ContextMenuSubContent>
+      </ContextMenuSub>
       <CopyTabIdMenuItem
         menuKind="context"
         reference={{
@@ -150,80 +247,11 @@ export function EditorFileTabContextMenu({
         }}
       />
       <ContextMenuSeparator />
-      <ContextMenuItem onSelect={onClose}>
-        <X className="size-3.5" />
-        {t('auto.components.tab.bar.EditorFileTabContextMenu.1ba8492c5b', 'Close')}
-        {closeShortcut ? <ContextMenuShortcut>{closeShortcut}</ContextMenuShortcut> : null}
-      </ContextMenuItem>
-      <ContextMenuItem onSelect={onCloseOthers} disabled={tabCount <= 1}>
-        <CopyX className="size-3.5" />
-        {t('components.tab.bar.EditorFileTabContextMenu.closeOthers', 'Close Others')}
-      </ContextMenuItem>
-      <ContextMenuItem onSelect={onCloseAll}>
-        <ListX className="size-3.5" />
-        {t('auto.components.tab.bar.EditorFileTabContextMenu.ba1369dd24', 'Close All Editor Tabs')}
-        {closeAllShortcut ? <ContextMenuShortcut>{closeAllShortcut}</ContextMenuShortcut> : null}
-      </ContextMenuItem>
-      <CloseSplitPaneMenuItem menuKind="context" onCloseSplitPane={onCloseSplitPane} />
-      {isVirtualEditorFile(file) ? null : <ContextMenuSeparator />}
-      {canShowMarkdownPreview ? (
-        <>
-          <ContextMenuItem
-            onSelect={() => {
-              onActivate()
-              onOpenMarkdownPreview(
-                {
-                  filePath: file.filePath,
-                  relativePath: file.relativePath,
-                  worktreeId: file.worktreeId,
-                  runtimeEnvironmentId: file.runtimeEnvironmentId,
-                  language: resolvedLanguage
-                },
-                { sourceFileId: file.id }
-              )
-            }}
-          >
-            <Eye className="size-3.5" />
-            {t(
-              'auto.components.tab.bar.EditorFileTabContextMenu.bfd5797ef4',
-              'Open Markdown Preview'
-            )}
-          </ContextMenuItem>
-          <ContextMenuSeparator />
-        </>
-      ) : null}
-      {/* Why: virtual editor tabs use synthetic ids instead of on-disk paths. */}
-      {!isVirtualEditorFile(file) && (
-        <>
-          <ContextMenuItem
-            onSelect={() => {
-              void window.api.ui.writeClipboardText(
-                formatClipboardFilePath(file.filePath, revealOwner)
-              )
-            }}
-          >
-            <Copy className="size-3.5" />
-            {t('auto.components.tab.bar.EditorFileTabContextMenu.5b85754786', 'Copy Path')}
-          </ContextMenuItem>
-          <ContextMenuItem
-            onSelect={() => {
-              void window.api.ui.writeClipboardText(file.relativePath)
-            }}
-          >
-            <Copy className="size-3.5" />
-            {t('auto.components.tab.bar.EditorFileTabContextMenu.52ce4f4605', 'Copy Relative Path')}
-          </ContextMenuItem>
-          <ContextMenuSeparator />
-          <ContextMenuItem
-            disabled={revealBlocked}
-            onSelect={() => void revealInFileManager(file.filePath, revealOwner)}
-          >
-            <ExternalLink className="size-3.5" />
-            {getRevealInFileManagerLabel(t)}
-            {revealBlocked ? <LocalOnlyMenuHint /> : null}
-          </ContextMenuItem>
-        </>
-      )}
+      <TabWorkspaceLayoutMenuSection
+        unifiedTabId={unifiedTabId}
+        groupId={groupId}
+        trailingSeparator={false}
+      />
     </ContextMenuContent>
   )
 }
