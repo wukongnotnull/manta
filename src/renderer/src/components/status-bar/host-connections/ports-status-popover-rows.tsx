@@ -220,7 +220,7 @@ export function PortRow({
             <TooltipTrigger asChild>
               <span
                 tabIndex={0}
-                className="block min-w-0 select-text truncate text-2xs text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="block min-w-0 select-text truncate text-2xs text-muted-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
               >
                 {processLabel}
               </span>

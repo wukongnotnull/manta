@@ -127,7 +127,7 @@ export const ResourcePtyRow = memo(function ResourcePtyRow({
                   <TooltipTrigger asChild>
                     <span
                       tabIndex={0}
-                      className="flex min-w-0 items-center gap-1 rounded-sm text-2xs text-destructive outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="flex min-w-0 items-center gap-1 rounded-sm text-2xs text-destructive outline-none focus-visible:shadow-control-focus"
                     >
                       <AlertCircle aria-hidden className="size-3 shrink-0" />
                       <span className="truncate group-has-[:focus-visible]/row:sr-only group-hover/row:sr-only">

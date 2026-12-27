@@ -248,7 +248,7 @@ export function StatusBarAttentionPopoverBody({
                     name,
                     t
                   )}
-                  className="-mx-1 flex min-w-0 flex-1 cursor-pointer items-center rounded px-1 text-start text-[13px] hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  className="-mx-1 flex min-w-0 flex-1 cursor-pointer items-center rounded px-1 text-start text-[13px] hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus"
                   onClick={() => actions.onShowHost(host.key)}
                 >
                   <MiddleEllipsisLabel text={name} />

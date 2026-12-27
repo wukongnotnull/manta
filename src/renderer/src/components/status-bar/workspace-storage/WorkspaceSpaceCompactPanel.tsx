@@ -109,7 +109,7 @@ export function WorkspaceSpaceCompactPanel({
           <TooltipTrigger asChild>
             <span
               tabIndex={0}
-              className="min-w-0 truncate rounded-sm text-2xs text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="min-w-0 truncate rounded-sm text-2xs text-muted-foreground outline-none focus-visible:shadow-control-focus"
             >
               {scanError && !isScanning ? shortStatus : status}
             </span>

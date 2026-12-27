@@ -106,7 +106,7 @@ export function MetricPair({
 
 /** The kill/delete icon button shown over a row's CPU cell. */
 export const ROW_ACTION_BUTTON_CLS =
-  'inline-flex size-5 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-muted-foreground'
+  'inline-flex size-5 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background hover:text-destructive focus-visible:outline-none focus-visible:shadow-control-focus disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-muted-foreground'
 
 function AppSubRow({ label, values }: { label: string; values: UsageValues }): React.JSX.Element {
   return (

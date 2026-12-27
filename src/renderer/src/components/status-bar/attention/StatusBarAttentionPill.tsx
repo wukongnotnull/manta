@@ -272,7 +272,7 @@ function OpenablePill({
               data-status-bar-attention=""
               {...STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS}
               // Why -ms-1: keeps the strip's 12px item gap rather than the bar's 16px.
-              className="-ms-1 inline-flex h-[18px] shrink-0 cursor-pointer items-center gap-1 rounded-full bg-foreground/[0.06] px-1.5 text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[state=open]:bg-foreground/10"
+              className="-ms-1 inline-flex h-[18px] shrink-0 cursor-pointer items-center gap-1 rounded-full bg-foreground/[0.06] px-1.5 text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus data-[state=open]:bg-foreground/10"
               aria-label={aria}
             >
               <span className="relative inline-flex">

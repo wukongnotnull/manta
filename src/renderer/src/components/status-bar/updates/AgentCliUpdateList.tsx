@@ -20,7 +20,7 @@ import { AgentCliUpdateFooter } from './AgentCliUpdateFooter'
 
 const COPIED_RESET_MS = 2400
 const ICON_BTN =
-  'inline-flex shrink-0 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none'
+  'inline-flex shrink-0 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:shadow-control-focus focus-visible:outline-none'
 
 export type AgentCliUpdateRow = AgentCliUpdateHostRow & { hostKey: string }
 
@@ -205,7 +205,7 @@ function AgentCliUpdateListRow({
                 aria-controls={drawerId}
                 aria-label={named(failedLabel)}
                 title={t('agentCliUpdate.showErrorDetails', 'Show error details')}
-                className="cursor-pointer rounded text-2xs whitespace-nowrap text-destructive hover:underline focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
+                className="cursor-pointer rounded text-2xs whitespace-nowrap text-destructive hover:underline focus-visible:shadow-control-focus focus-visible:outline-none"
                 onClick={() => setExpanded((prev) => !prev)}
               >
                 {failedLabel}

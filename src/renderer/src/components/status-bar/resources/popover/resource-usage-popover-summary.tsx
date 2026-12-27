@@ -48,7 +48,7 @@ export function renderResourceUsagePopoverHeaderActions(
             <span
               role="status"
               tabIndex={0}
-              className="mr-1.5 inline-flex items-center gap-1.5 rounded-sm text-2xs text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mr-1.5 inline-flex items-center gap-1.5 rounded-sm text-2xs text-muted-foreground outline-none focus-visible:shadow-control-focus"
             >
               <span className="size-1.5 shrink-0 rounded-full bg-status-warning" aria-hidden />
               {t('resourceManager.stale', 'Stale')}
