@@ -98,7 +98,7 @@ function ColorStripEdgeButton({
       tabIndex={-1}
       aria-label={label}
       className={cn(
-        'pointer-events-auto absolute inset-y-0 z-10 grid w-5 cursor-pointer place-items-center text-popover-foreground/75 outline-none transition-opacity hover:text-popover-foreground focus-visible:rounded focus-visible:ring-1 focus-visible:ring-ring',
+        'pointer-events-auto absolute inset-y-0 z-10 grid w-5 cursor-pointer place-items-center text-popover-foreground/75 outline-none transition-opacity hover:text-popover-foreground focus-visible:rounded focus-visible:shadow-control-focus',
         direction === -1 ? 'left-0 justify-items-start pl-0.5' : 'right-0 justify-items-end pr-0.5'
       )}
       onPointerDown={(event) => {

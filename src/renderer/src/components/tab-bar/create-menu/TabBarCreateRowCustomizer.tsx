@@ -218,7 +218,7 @@ function HiddenDivider({ empty }: { empty: boolean }): React.JSX.Element {
               <button
                 type="button"
                 aria-label={hiddenHint}
-                className="inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground/70 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground/70 outline-none hover:text-foreground focus-visible:shadow-control-focus"
               >
                 <Info className="size-3" />
               </button>
