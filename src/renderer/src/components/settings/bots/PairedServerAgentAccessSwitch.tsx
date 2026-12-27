@@ -93,7 +93,7 @@ export function PairedServerAgentAccessSection({
                 <button
                   type="button"
                   aria-label={tooltip}
-                  className="grid size-4 place-items-center rounded text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="grid size-4 place-items-center rounded text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:shadow-control-focus"
                 >
                   <Info className="size-3" />
                 </button>

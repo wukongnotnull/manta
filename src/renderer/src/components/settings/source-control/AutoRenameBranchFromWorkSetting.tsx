@@ -226,7 +226,7 @@ export function AutoRenameBranchFromWorkSetting({
                   'auto.components.settings.AutoRenameBranchFromWorkSetting.c71770c455',
                   '{basePrompt}'
                 )}
-                className="w-full resize-y rounded-md border border-border bg-background px-2 py-1.5 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring"
+                className="w-full resize-y rounded-lg bg-control-field px-2 py-1.5 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground focus-visible:shadow-control-focus"
               />
               <SourceControlActionVariableChips
                 actionId="branchName"
@@ -302,7 +302,7 @@ function BuiltInBranchNamePromptLink({
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="inline rounded-sm font-medium text-foreground underline decoration-border underline-offset-2 hover:decoration-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="inline rounded-sm font-medium text-foreground underline decoration-border underline-offset-2 hover:decoration-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
         >
           {children}
         </button>

@@ -116,7 +116,7 @@ function ConfirmWorkspaceRow({
             disabled={confirming}
             onClick={onToggleKeep}
             className={cn(
-              'inline-flex min-w-24 items-center justify-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:pointer-events-none disabled:opacity-50',
+              'inline-flex min-w-24 items-center justify-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:shadow-control-focus disabled:pointer-events-none disabled:opacity-50',
               pinned
                 ? 'border-status-success-border bg-status-success-background text-status-success hover:bg-status-success-background/80'
                 : 'border-border bg-background/70 text-foreground hover:bg-accent hover:text-accent-foreground'

@@ -35,7 +35,7 @@ function SupportedAgentsTrigger({
       <TooltipTrigger asChild>
         <button
           type="button"
-          className="cursor-help rounded-sm underline decoration-dotted underline-offset-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="cursor-help rounded-sm underline decoration-dotted underline-offset-2 outline-none focus-visible:shadow-control-focus"
         >
           {children}
         </button>

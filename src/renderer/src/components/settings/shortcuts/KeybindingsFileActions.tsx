@@ -175,7 +175,7 @@ export function KeybindingsFileActions(): React.JSX.Element {
   return (
     <div
       ref={setActionsRootNode}
-      className="inline-flex shrink-0 overflow-hidden rounded-md border border-border bg-background shadow-xs"
+      className="inline-flex shrink-0 overflow-hidden rounded-md bg-control-secondary"
     >
       <Button
         type="button"

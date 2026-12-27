@@ -67,7 +67,7 @@ function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
               {/* Focusable so keyboard users reach the explanation too. */}
               <span
                 tabIndex={0}
-                className="ml-2 inline-flex rounded-full align-middle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="ml-2 inline-flex rounded-full align-middle focus-visible:outline-none focus-visible:shadow-control-focus"
               >
                 <SettingsBadge tone="muted" className="wrap-anywhere">
                   {t(
@@ -124,7 +124,7 @@ function DeleteCliHistorySwitch(props: HistorySettingProps): React.JSX.Element {
               {/* Focusable so keyboard users reach the explanation too. */}
               <span
                 tabIndex={0}
-                className="ml-2 inline-flex rounded-full align-middle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="ml-2 inline-flex rounded-full align-middle focus-visible:outline-none focus-visible:shadow-control-focus"
               >
                 <SettingsBadge tone="muted" className="wrap-anywhere">
                   {diskUsage.complete

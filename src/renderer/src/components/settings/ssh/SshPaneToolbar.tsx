@@ -216,9 +216,9 @@ function SshHostFilterField({
   const t = useTranslate()
   const inputRef = useRef<HTMLInputElement>(null)
   const label = t('auto.components.settings.SshPaneToolbar.filter', 'Filter hosts')
-  // Wrap icon/input/clear together because Input’s fixed padding cannot host them; mirror its border/focus tokens.
+  // Wrap icon/input/clear together because Input’s fixed padding cannot host them; mirror its fill/focus tokens.
   return (
-    <div className="flex h-8 max-w-64 items-center gap-2 rounded-md border border-input px-2.5 shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 dark:bg-input/30">
+    <div className="flex h-8 max-w-64 items-center gap-2 rounded-lg bg-control-field px-2.5 transition-shadow has-[input:focus-visible]:shadow-control-focus">
       <Search className="size-3.5 shrink-0 text-muted-foreground" />
       <ImeInput
         ref={inputRef}

@@ -168,7 +168,7 @@ export function RuntimeInstallServerDialog({
                   )}{' '}
               <button
                 type="button"
-                className="cursor-pointer text-foreground underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="cursor-pointer text-foreground underline underline-offset-2 focus-visible:outline-none focus-visible:shadow-control-focus"
                 onClick={() => {
                   onOpenChange(false)
                   openSettingsTarget({ pane: 'ssh', repoId: null })

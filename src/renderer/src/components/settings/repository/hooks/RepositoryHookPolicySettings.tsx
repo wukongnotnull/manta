@@ -259,7 +259,7 @@ export function RepositoryHookCommandSourceSetting({
       }}
     >
       <summary
-        className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
+        className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md outline-none focus-visible:shadow-control-focus [&::-webkit-details-marker]:hidden"
         onClick={(event) => {
           if (advancedMatchesSearch) {
             event.preventDefault()

@@ -79,7 +79,7 @@ export function ExpandableRow({
       onClick={onToggle}
       className={cn(
         ROW_CLASS,
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50'
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
       )}
     >
       <span className="col-span-2 flex min-w-0 flex-wrap items-center gap-1.5">

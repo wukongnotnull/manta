@@ -64,7 +64,7 @@ function Row({
       <button
         type="button"
         aria-expanded={open}
-        className="flex w-full items-start gap-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex w-full items-start gap-2.5 text-left outline-none focus-visible:shadow-control-focus"
         onClick={onToggle}
       >
         <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded bg-foreground/[0.07] text-muted-foreground">

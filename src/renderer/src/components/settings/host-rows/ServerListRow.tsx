@@ -302,7 +302,7 @@ export function ServerRowDetailsToggle({
   return (
     <button
       type="button"
-      className="shrink-0 cursor-pointer rounded-sm text-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="shrink-0 cursor-pointer rounded-sm text-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:shadow-control-focus"
       aria-expanded={expanded}
       onClick={onToggle}
     >

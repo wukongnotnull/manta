@@ -242,7 +242,7 @@ export function ColorField({
             type="color"
             value={normalized}
             onChange={(e) => onChange(e.target.value)}
-            className="h-8 w-10 rounded-lg border border-input bg-field p-1 focus-visible:outline-hidden forced-colors:focus-visible:outline-[Highlight] focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-8 w-10 rounded-lg bg-control-field p-1 focus-visible:outline-hidden forced-colors:focus-visible:outline-[Highlight] focus-visible:shadow-control-focus"
           />
           <Input
             id={fieldId}

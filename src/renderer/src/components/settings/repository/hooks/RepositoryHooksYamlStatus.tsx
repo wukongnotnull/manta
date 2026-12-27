@@ -164,7 +164,7 @@ function YamlScriptsDisclosure({
           <CollapsibleTrigger asChild>
             <button
               type="button"
-              className="flex items-center gap-1.5 rounded-md text-left text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="flex items-center gap-1.5 rounded-md text-left text-sm font-medium outline-none focus-visible:shadow-control-focus"
             >
               <span>
                 <Trans

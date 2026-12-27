@@ -172,7 +172,7 @@ export function AgentCatalogRow({
               aria-expanded={cmdOpen}
               aria-controls={panelId}
               className={cn(
-                'shrink-0 rounded-sm text-sm leading-none font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                'shrink-0 rounded-sm text-sm leading-none font-medium outline-none focus-visible:shadow-control-focus',
                 !isEnabled && 'opacity-45'
               )}
             >
@@ -182,7 +182,7 @@ export function AgentCatalogRow({
               <button
                 type="button"
                 onClick={openPermission}
-                className="-my-1 flex min-w-0 rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="-my-1 flex min-w-0 rounded-full outline-none focus-visible:shadow-control-focus"
               >
                 <SettingsBadge tone="accent" className="max-w-full">
                   <span className="truncate">

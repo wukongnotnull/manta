@@ -38,7 +38,7 @@ export function AboutDisclosureRow({
             aria-describedby={summary ? summaryId : undefined}
             onClick={() => onOpenChange(!open)}
             // Hugs the label and chevron, with an inset ring, so its focus ring never reaches the summary.
-            className="col-start-1 row-start-1 -mx-1 -my-0.5 flex min-w-0 items-center gap-1.5 justify-self-start rounded-sm px-1 py-0.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset"
+            className="col-start-1 row-start-1 -mx-1 -my-0.5 flex min-w-0 items-center gap-1.5 justify-self-start rounded-sm px-1 py-0.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
             <span className="min-w-0 truncate text-sm font-medium">{label}</span>
             <ChevronRight

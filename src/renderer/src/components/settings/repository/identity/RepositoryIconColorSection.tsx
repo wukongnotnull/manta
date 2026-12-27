@@ -77,7 +77,7 @@ export function RepositoryIconColorSection({
               title={isAuto ? autoLabel : undefined}
               aria-pressed={selectedBadgeColor === color}
               className={cn(
-                'inline-flex items-center justify-center outline-none transition-all focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                'inline-flex items-center justify-center outline-none transition-all focus-visible:shadow-control-focus',
                 compact ? 'size-6 rounded-md' : 'size-7 rounded-[4px]',
                 isAuto &&
                   (compact
@@ -121,7 +121,7 @@ export function RepositoryIconColorSection({
                 aria-pressed={!isPresetBadgeColor}
                 title={customLabel}
                 className={cn(
-                  'inline-flex size-6 items-center justify-center rounded-md outline-none transition-all focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                  'inline-flex size-6 items-center justify-center rounded-md outline-none transition-all focus-visible:shadow-control-focus',
                   isPresetBadgeColor
                     ? 'border border-dashed border-muted-foreground/60 text-muted-foreground hover:border-foreground/60 hover:text-foreground'
                     : 'ring-2 ring-foreground/80 ring-offset-1 ring-offset-transparent'

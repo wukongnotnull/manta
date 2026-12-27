@@ -76,7 +76,7 @@ export function OrcaUninstallStatusIcon({
         <TooltipTrigger asChild>
           <span
             tabIndex={0}
-            className="inline-flex rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            className="inline-flex rounded-sm outline-none focus-visible:shadow-control-focus"
           >
             {icon}
           </span>

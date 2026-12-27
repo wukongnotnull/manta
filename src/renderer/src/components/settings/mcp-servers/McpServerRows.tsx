@@ -22,7 +22,7 @@ import { SettingsGroup } from '../section-layout/SettingsGroup'
 
 // The settings shell pads every row 9px; 42px inside makes the 60px row of a tool list.
 const ROW_BODY = 'flex min-h-[42px] w-full items-center gap-3'
-const ROW = `${ROW_BODY} text-left outline-none focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-ring/50`
+const ROW = `${ROW_BODY} text-left outline-none focus-visible:rounded-md focus-visible:shadow-control-focus`
 
 export const MCP_STATUS_DOT: Record<McpRowStatus['tone'], string | null> = {
   success: null,
@@ -115,7 +115,7 @@ export function McpServerListRow({
             type="button"
             onClick={onOpen}
             aria-label={t('settings.mcpServers.openServer', 'Open {{name}}', { name: title })}
-            className="flex size-6 items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+            className="flex size-6 items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"
           >
             <ChevronRight className="size-4 shrink-0" />
           </button>
@@ -183,7 +183,7 @@ export function McpAddServerRow({
       data-settings-row=""
       disabled={disabled}
       onClick={onOpen}
-      className="block w-full text-left outline-none focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+      className="block w-full text-left outline-none focus-visible:rounded-md focus-visible:shadow-control-focus disabled:pointer-events-none disabled:opacity-50"
     >
       <span className={ROW_BODY}>
         <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-dashed border-muted-foreground/50 text-muted-foreground">

@@ -44,7 +44,7 @@ function FactSource({ source }: { source: string }): React.JSX.Element {
   return (
     <button
       type="button"
-      className="inline-flex min-w-0 items-center gap-0.5 truncate rounded-sm hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex min-w-0 items-center gap-0.5 truncate rounded-sm hover:text-foreground hover:underline focus-visible:outline-none focus-visible:shadow-control-focus"
       onClick={(event) => openAppHttpLink(url, { event })}
     >
       <span className="truncate">{label}</span>
@@ -193,7 +193,7 @@ export function BotMemoryList({
 
   return (
     <div className="flex flex-col gap-3.5">
-      <div className="flex h-9 items-center gap-2 rounded-lg border border-border bg-background px-3 shadow-xs transition-colors focus-within:border-ring has-aria-invalid:border-destructive dark:bg-input/50">
+      <div className="flex h-8 items-center gap-2 rounded-lg border border-transparent bg-control-field px-2.5 transition-shadow has-[input:focus-visible]:shadow-control-focus has-aria-invalid:border-destructive">
         <Plus className="size-3.5 shrink-0 text-muted-foreground" />
         <input
           type="text"
