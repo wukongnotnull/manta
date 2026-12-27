@@ -363,7 +363,7 @@ function CombinedDiffFileTreePanel({
         aria-valuemin={Math.round(minWidth)}
         aria-valuenow={Math.round(width)}
         tabIndex={0}
-        className="group absolute inset-y-0 right-0 z-30 w-1 cursor-col-resize outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="group absolute inset-y-0 right-0 z-30 w-1 cursor-col-resize outline-none focus-visible:shadow-control-focus"
         onMouseDown={handleResizeStart}
         onKeyDown={handleResizeKeyDown}
       >

@@ -47,7 +47,7 @@ export function CsvColumnResizeHandle({
       aria-valuemin={CSV_MIN_COLUMN_WIDTH}
       aria-valuemax={CSV_MAX_COLUMN_WIDTH}
       aria-valuenow={width}
-      className="absolute inset-y-0 right-0 w-2 cursor-col-resize touch-none select-none hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+      className="absolute inset-y-0 right-0 w-2 cursor-col-resize touch-none select-none hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus"
       onPointerDown={(event) => {
         if (event.button !== 0) {
           return

@@ -352,7 +352,7 @@ function IntrinsicImage({
         aria-label={label}
         title={label}
         onClick={() => setExpanded(true)}
-        className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-md bg-background/80 text-muted-foreground transition-opacity hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none can-hover:opacity-0 can-hover:group-hover/image:opacity-100 can-hover:focus-visible:opacity-100"
+        className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-md bg-background/80 text-muted-foreground transition-opacity hover:bg-accent hover:text-accent-foreground focus-visible:shadow-control-focus focus-visible:outline-none can-hover:opacity-0 can-hover:group-hover/image:opacity-100 can-hover:focus-visible:opacity-100"
       >
         <Maximize2 className="size-3.5" />
       </button>

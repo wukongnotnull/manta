@@ -168,7 +168,7 @@ export function GitGraphTab({ worktreeId, tabId }: { worktreeId: string; tabId: 
                 aria-valuemin={44}
                 aria-valuemax={maxGraphWidth}
                 aria-valuenow={draftGraphWidth}
-                className="absolute inset-y-0 right-0 w-2 cursor-col-resize hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                className="absolute inset-y-0 right-0 w-2 cursor-col-resize hover:bg-accent focus-visible:outline-none focus-visible:shadow-control-focus"
                 onMouseDown={onResizeStart}
                 onDoubleClick={() => commitGraphWidth(132)}
                 onKeyDown={(event) => {

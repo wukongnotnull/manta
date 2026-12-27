@@ -133,7 +133,7 @@ export function DiffSectionHeader({
         <button
           // The header row toggles on click too; this is the control keyboard and screen-reader users reach.
           type="button"
-          className="p-0.5 rounded text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="p-0.5 rounded text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:shadow-control-focus"
           aria-expanded={!collapsed}
           aria-label={sectionToggleLabel}
           title={sectionToggleLabel}

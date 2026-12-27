@@ -89,7 +89,7 @@ export function MarkdownImageCarousel({
         step(event.key === 'ArrowLeft' ? -1 : 1)
       }}
       className={cn(
-        'group/carousel relative my-3 flex min-w-0 flex-col items-center gap-2 rounded-md border border-border bg-background/60 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        'group/carousel relative my-3 flex min-w-0 flex-col items-center gap-2 rounded-md border border-border bg-background/60 p-3 focus-visible:outline-none focus-visible:shadow-control-focus',
         className
       )}
     >

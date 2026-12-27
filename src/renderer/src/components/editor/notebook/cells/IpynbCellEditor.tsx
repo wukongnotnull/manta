@@ -84,7 +84,7 @@ export function IpynbCellSource(props: IpynbCellSourceProps): React.JSX.Element 
       <div
         role="button"
         tabIndex={0}
-        className="min-h-8 cursor-text rounded-md px-3 py-1 outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="min-h-8 cursor-text rounded-md px-3 py-1 outline-none focus-visible:shadow-control-focus"
         onDoubleClick={() => activate(null)}
         onKeyDown={activateOnKeyDown}
       >

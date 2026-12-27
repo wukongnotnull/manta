@@ -19,7 +19,7 @@ export function CsvCellValue({
   return href ? (
     <a
       href={href}
-      className="truncate rounded text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="truncate rounded text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:shadow-control-focus"
       onClick={(event) => {
         event.preventDefault()
         onOpenUrl?.(href, event)
