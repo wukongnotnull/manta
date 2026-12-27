@@ -236,7 +236,7 @@ export function TerminalQuickCommandContentSection({
       {/* Why: the textarea drops its own ring, so the frame carries the focus state. */}
       <div
         className={cn(
-          'overflow-hidden rounded-md border border-border bg-[var(--editor-surface)] transition-[color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50',
+          'overflow-hidden rounded-md border border-border bg-[var(--editor-surface)] transition-shadow has-[:focus-visible]:shadow-control-focus',
           (bodyTooLong || empty) &&
             'border-destructive ring-destructive/20 focus-within:border-destructive focus-within:ring-destructive/20 dark:ring-destructive/40 dark:focus-within:ring-destructive/40'
         )}
