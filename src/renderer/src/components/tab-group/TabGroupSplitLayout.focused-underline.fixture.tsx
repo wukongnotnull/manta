@@ -2,7 +2,11 @@
 // pill on a full-strength strip, while unfocused groups use a dimmed strip and borderless active pill.
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { useAppStore } from '@/store/index'
-import { useAppStoreEntry } from '@/store/use-app-store-keys'
+import { useAppStoreEntry, useAppStoreFields } from '@/store/use-app-store-keys'
+import {
+  WORKSPACE_SPLIT_KEYS,
+  countSplitPanes
+} from '@/lib/workspace/split-view/workspace-split-selectors'
 import { ConfirmationDialogProvider } from '../dismiss/confirmation/confirmation-dialog'
 import TabGroupSplitLayout from './TabGroupSplitLayout'
 
@@ -65,9 +69,18 @@ function Workspace({ style }: { style?: React.CSSProperties }): React.JSX.Elemen
   const layout = useAppStoreEntry('layoutByWorktree', WT)
   // Same source the workspace surface uses: the last focused group, not DOM focus.
   const focusedGroupId = useAppStoreEntry('activeGroupIdByWorktree', WT)
+  const showsSplitPanes = useAppStoreFields(
+    ['groupsByWorktree', ...WORKSPACE_SPLIT_KEYS],
+    (state) => countSplitPanes(state) > 1
+  )
   return (
     <ConfirmationDialogProvider>
-      <div className="relative flex h-[120px] border border-border bg-background" style={style}>
+      <div
+        // The workbench row's marker (TerminalSplitWorkspaceSurfaces), so split panes draw as cards.
+        data-split-view-row={showsSplitPanes ? 'split' : ''}
+        className="relative flex h-[120px] border border-border bg-background"
+        style={style}
+      >
         {layout ? (
           <TabGroupSplitLayout
             layout={layout}
@@ -123,6 +136,20 @@ export const focusRightGroup = defineFixture({
     const left = seedLeftGroup()
     const right = seedRightGroup(left)
     useAppStore.getState().focusGroup(WT, right)
+  },
+  render: () => <Workspace />
+})
+
+// Expanding one pane hides its siblings; the pane left must fill the row, not keep its split share.
+export const expandedRightGroup = defineFixture({
+  width: 1280,
+  store,
+  setup: () => {
+    const left = seedLeftGroup()
+    const right = seedRightGroup(left)
+    const state = useAppStore.getState()
+    state.focusGroup(WT, right)
+    state.updateWorkspaceSplit((split) => ({ ...split, expandedGroupId: right }))
   },
   render: () => <Workspace />
 })

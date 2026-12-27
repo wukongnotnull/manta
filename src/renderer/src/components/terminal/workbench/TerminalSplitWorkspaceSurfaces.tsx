@@ -16,6 +16,7 @@ import { useShallow } from '@/store/shallow'
 import {
   WORKSPACE_SPLIT_KEYS,
   countPanesAcross,
+  countSplitPanes,
   selectExpandedGroupId,
   selectSplitColumns
 } from '@/lib/workspace/split-view/workspace-split-selectors'
@@ -60,6 +61,10 @@ export function TerminalSplitWorkspaceSurfaces({
     ['groupsByWorktree', ...WORKSPACE_SPLIT_KEYS],
     selectExpandedGroupId
   )
+  const showsSplitPanes = useAppStoreFields(
+    ['groupsByWorktree', ...WORKSPACE_SPLIT_KEYS],
+    (state) => countSplitPanes(state) > 1
+  )
   const focusedGroupId = renderedActiveWorktreeId
     ? activeGroupIdByWorktree[renderedActiveWorktreeId]
     : undefined
@@ -96,6 +101,8 @@ export function TerminalSplitWorkspaceSurfaces({
       }`}
     >
       <div
+        // Split panes are cards on a tinted row (main.css).
+        data-split-view-row={showsSplitPanes ? 'split' : ''}
         className="relative flex min-h-0 flex-1"
         style={{
           minWidth: isSplit

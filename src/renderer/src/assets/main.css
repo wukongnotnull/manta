@@ -348,6 +348,7 @@
   --cds-text-primary: #141413;
   --cds-text-secondary: #5e5d59;
   --cds-fill-neutral: #f0eee6;
+  --cds-alpha-1: rgb(31 30 29 / 0.05);
   --cds-alpha-2: rgb(31 30 29 / 0.12);
   --cds-alpha-3: rgb(31 30 29 / 0.22);
   /* White on unmodified Clay falls below 4.5:1 for small labels. */
@@ -366,6 +367,7 @@
   --cds-text-primary: #f0efec;
   --cds-text-secondary: #c2c0b6;
   --cds-fill-neutral: var(--cds-surface-3);
+  --cds-alpha-1: rgb(255 255 255 / 0.06);
   --cds-alpha-2: rgb(255 255 255 / 0.1);
   --cds-alpha-3: rgb(255 255 255 / 0.18);
   --primary: var(--cds-clay);
@@ -2907,6 +2909,103 @@ html.native-shell .app-layout {
   .tab-group-split-resize-handle.is-gutter:hover > .panel-drag-handle-band::before {
     transition: none;
     transition-delay: 0s;
+  }
+}
+
+/* Split view (manta-ui session split): each pane is a hairline card, 2px from its neighbors on a tinted row.
+   Cards keep their size whether or not the row shows a split, so a workspace fitted while hidden fits once shown. */
+[data-split-view-row='split'] {
+  background-color: var(--cds-alpha-1);
+}
+
+[data-split-view-row='split'] .tab-group-canvas {
+  background-color: transparent;
+}
+
+[data-split-view-row] .tab-group-canvas [data-split-group] {
+  margin: 2px 1px;
+  border: 1px solid var(--panel-border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--background);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Terminal and chat bodies stay see-through over a window material or theme image. */
+:root:is([data-window-material], [data-theme-background])
+  [data-split-view-row]
+  .tab-group-canvas
+  [data-split-group] {
+  background-color: transparent;
+}
+
+/* Pane overlays are drawn outside their card, so they take its inner corners themselves. */
+[data-split-view-row] [data-split-pane-overlay] {
+  border-bottom-right-radius: calc(var(--radius-md) - 1px);
+  border-bottom-left-radius: calc(var(--radius-md) - 1px);
+}
+
+/* A chat or room draws its own header, so it starts at the card's top edge. */
+[data-split-view-row]
+  [data-split-pane-overlay][data-edge-top]:is(
+    [data-structured-agent-session-overlay-tab-id],
+    [data-room-overlay-tab-id]
+  ) {
+  border-top-left-radius: calc(var(--radius-md) - 1px);
+  border-top-right-radius: calc(var(--radius-md) - 1px);
+}
+
+/* The seam takes no room: the gap between two cards is their margins. */
+[data-split-view-row] .tab-group-split-resize-handle.is-gutter.is-vertical {
+  width: 0;
+}
+
+[data-split-view-row] .tab-group-split-resize-handle.is-gutter.is-horizontal {
+  height: 0;
+}
+
+/* Card edges separate the panes, so the seam shows nothing at rest and a short clay handle in use.
+   Forced colors keep the full line above. */
+@media (forced-colors: none) {
+  [data-split-view-row] .panel-drag-handle.is-gutter > .panel-drag-handle-band,
+  [data-split-view-row]
+    .panel-drag-handle.is-gutter:is(:hover, :focus-visible, .is-dragging)
+    > .panel-drag-handle-band {
+    background-color: transparent;
+  }
+
+  [data-split-view-row] .panel-drag-handle.is-gutter > .panel-drag-handle-band::before {
+    border-radius: 9999px;
+    opacity: 0;
+  }
+
+  [data-split-view-row] .panel-drag-handle.is-gutter.is-vertical > .panel-drag-handle-band::before {
+    top: 50%;
+    bottom: auto;
+    width: 2px;
+    height: 36px;
+    transform: translate(-50%, -50%);
+  }
+
+  [data-split-view-row]
+    .panel-drag-handle.is-gutter.is-horizontal
+    > .panel-drag-handle-band::before {
+    right: auto;
+    left: 50%;
+    width: 36px;
+    height: 2px;
+    transform: translate(-50%, -50%);
+  }
+
+  [data-split-view-row]
+    .panel-drag-handle.is-gutter:is(:hover, :focus-visible, .is-dragging)
+    > .panel-drag-handle-band::before {
+    opacity: 1;
+  }
+
+  [data-split-view-row]
+    .panel-drag-handle.is-gutter:is(:hover, .is-dragging)
+    > .panel-drag-handle-band::before {
+    background-color: var(--split-divider-setting, var(--cds-clay));
   }
 }
 
