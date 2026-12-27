@@ -61,7 +61,7 @@ export const WindowMarkerBadge = React.memo(function WindowMarkerBadge({
             aria-label={label}
             tabIndex={focusable ? 0 : undefined}
             className={cn(
-              'inline-flex size-4 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              'inline-flex size-4 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none focus-visible:shadow-control-focus',
               className
             )}
           >
