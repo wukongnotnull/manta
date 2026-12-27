@@ -27221,7 +27221,7 @@
       "dashboardLabel": "Agent Dashboard",
       "openActivity": "View activity",
       "closeActivity": "Turn off activity view",
-      "projects": "Projects",
+      "sessions": "Sessions",
       "workspaces": "Workspaces"
     }
   },

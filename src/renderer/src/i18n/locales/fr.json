@@ -26825,7 +26825,7 @@
       "dashboardLabel": "Tableau de bord des agents",
       "openActivity": "Afficher l'activité",
       "closeActivity": "Désactiver la vue des activités",
-      "projects": "Projets",
+      "sessions": "Sessions",
       "workspaces": "Espaces de travail"
     }
   },
