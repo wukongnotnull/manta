@@ -110,6 +110,7 @@ export function NativeChatPaneHeader({
     <div
       className="pane-title-bar z-20 border-b border-chat-composer-border"
       data-chromeless=""
+      data-pane-window-header=""
       data-active-pane={focused ? '' : undefined}
       data-pane-title-surface={light ? 'light' : 'dark'}
       style={HEADER_STYLE}

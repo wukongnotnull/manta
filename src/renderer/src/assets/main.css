@@ -3031,7 +3031,9 @@ html.native-shell .app-layout {
     .titlebar,
     .titlebar-left,
     .right-sidebar-header-drag,
-    [data-terminal-focus-release-surface='true']
+    [data-terminal-focus-release-surface='true'],
+    .pane-title-bar[data-pane-window-header],
+    [data-session-split-header]
   ) {
   -webkit-app-region: no-drag;
 }
