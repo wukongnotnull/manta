@@ -116,7 +116,7 @@ export function ResumeTreeRow({
               const next = box ?? row?.closest<HTMLElement>('[role="tree"]')
               next?.focus()
             }}
-            className="group/disclosure absolute top-1/2 flex size-4.5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/8 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group/disclosure absolute top-1/2 flex size-4.5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground hover:bg-foreground/8 outline-none focus-visible:shadow-control-focus"
             style={{ left: column + indent }}
           >
             <ChevronRight className="size-3 transition-transform group-aria-expanded/disclosure:rotate-90 motion-reduce:transition-none" />
