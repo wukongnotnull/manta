@@ -212,7 +212,7 @@ export function GitLabItemDialogView({
                   )}
                   rows={2}
                   disabled={commentSubmitting}
-                  className="min-h-9 w-full resize-none rounded-md border border-input bg-transparent px-2.5 py-1.5 text-sm shadow-xs focus:border-ring focus:outline-none focus:ring-[3px] focus:ring-ring/50"
+                  className="min-h-9 w-full resize-none rounded-lg border border-transparent bg-control-field focus-visible:shadow-control-focus px-2.5 py-1.5 text-sm focus:outline-none"
                   onKeyDown={(event) => {
                     // Textarea submit is local behavior rather than a configurable app command.
                     if (isScreenSubmitShortcut(event) && canSubmitComment && !commentSubmitting) {

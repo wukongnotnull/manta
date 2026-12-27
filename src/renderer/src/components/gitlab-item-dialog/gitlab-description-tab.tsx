@@ -226,7 +226,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
               value={titleDraft}
               onChange={(event) => setTitleDraft(event.target.value)}
               disabled={detailsSaving}
-              className="h-9 w-full rounded-md border border-input bg-transparent px-2.5 text-sm shadow-xs focus:border-ring focus:outline-none focus:ring-[3px] focus:ring-ring/50 aria-invalid:border-destructive aria-invalid:focus:ring-destructive/20"
+              className="h-9 w-full rounded-lg border border-transparent bg-control-field focus-visible:shadow-control-focus px-2.5 text-sm focus:outline-none aria-invalid:border-destructive aria-invalid:focus:ring-destructive/20"
             />
             {titleField.hint}
           </div>
@@ -243,7 +243,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
               onChange={(event) => setBodyDraft(event.target.value)}
               rows={8}
               disabled={detailsSaving}
-              className="min-h-40 w-full resize-y rounded-md border border-input bg-transparent px-2.5 py-2 text-sm shadow-xs focus:border-ring focus:outline-none focus:ring-[3px] focus:ring-ring/50"
+              className="min-h-40 w-full resize-y rounded-lg border border-transparent bg-control-field focus-visible:shadow-control-focus px-2.5 py-2 text-sm focus:outline-none"
             />
           </div>
           <div>
@@ -259,7 +259,7 @@ export function GitLabDescriptionTab({ item, state, detailsEditing, reviewAction
               onChange={(event) => setLabelDraft(event.target.value)}
               disabled={detailsSaving}
               placeholder={t('auto.components.GitLabItemDialog.3c0b6ccca7', 'bug, backend')}
-              className="h-9 w-full rounded-md border border-input bg-transparent px-2.5 text-sm shadow-xs focus:border-ring focus:outline-none focus:ring-[3px] focus:ring-ring/50"
+              className="h-9 w-full rounded-lg border border-transparent bg-control-field focus-visible:shadow-control-focus px-2.5 text-sm focus:outline-none"
             />
             {labelOptionsLoading || labelSuggestionOptions.length > 0 ? (
               <div className="mt-2 flex flex-wrap gap-1.5">
