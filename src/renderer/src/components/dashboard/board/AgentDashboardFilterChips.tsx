@@ -22,7 +22,7 @@ function ActiveChip({
         aria-label={t('dashboardPopout.filters.remove', 'Remove {{label}} filter', {
           label
         })}
-        className="rounded-full text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        className="rounded-full text-muted-foreground hover:text-foreground focus-visible:shadow-control-focus focus-visible:outline-none"
       >
         <X className="size-3" />
       </button>

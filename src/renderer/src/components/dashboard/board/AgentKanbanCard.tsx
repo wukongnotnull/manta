@@ -279,7 +279,7 @@ export const AgentKanbanCard = memo(
               type="button"
               aria-expanded={subagentsOpen}
               onClick={() => onToggleSubagents(card.paneKey)}
-              className="flex items-center gap-1 text-[10.5px] text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              className="flex items-center gap-1 text-[10.5px] text-muted-foreground hover:text-foreground focus-visible:shadow-control-focus focus-visible:outline-none"
             >
               {formatSubagentCount(card.subagents.length, t)}
               <ChevronRight
@@ -305,7 +305,7 @@ export const AgentKanbanCard = memo(
         <button
           type="button"
           onClick={() => onOpenTerminal(card)}
-          className="flex w-full items-center gap-2 rounded-md text-left text-[11px] text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="flex w-full items-center gap-2 rounded-md text-left text-[11px] text-muted-foreground focus-visible:shadow-control-focus focus-visible:outline-none"
         >
           <Tooltip>
             <TooltipTrigger asChild>

@@ -71,7 +71,7 @@ export function DashboardHostBadge({
           className={cn(
             'inline-flex shrink-0 items-center justify-center text-muted-foreground',
             keyboardFocusable &&
-              'pointer-events-auto focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+              'pointer-events-auto focus-visible:rounded-sm focus-visible:shadow-control-focus focus-visible:outline-none',
             className
           )}
           data-dashboard-host-badge={hostKind}
