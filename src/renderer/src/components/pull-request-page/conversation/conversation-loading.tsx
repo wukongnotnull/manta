@@ -81,7 +81,7 @@ export function CommentComposerLoading({ className }: { className?: string }): R
           tabIndex={-1}
           rows={4}
           placeholder={t('auto.components.PullRequestPage.d2030fc8cd', 'Add a comment…')}
-          className="block h-20 min-h-20 w-full resize-none overflow-hidden rounded-md border border-input bg-card px-3 py-2 pr-12 pb-12 text-[13px] leading-5 placeholder:text-muted-foreground disabled:cursor-default"
+          className="block h-20 min-h-20 w-full resize-none overflow-hidden rounded-lg border border-transparent bg-control-field px-3 py-2 pr-12 pb-12 text-[13px] leading-5 placeholder:text-muted-foreground disabled:cursor-default"
         />
       </div>
       <Button

@@ -151,7 +151,7 @@ export function ConversationDescription({
             rows={12}
             mentionOptions={mentionOptions}
             wrapperClassName="flex min-h-64 w-full items-stretch"
-            className="scrollbar-sleek block min-h-64 w-full resize-y rounded-md border border-input bg-background px-3 py-2 font-mono text-[13px] leading-5 placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="scrollbar-sleek block min-h-64 w-full resize-y rounded-lg border border-transparent bg-control-field px-3 py-2 font-mono text-[13px] leading-5 placeholder:text-muted-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
           />
         ) : !detailsLoaded ? (
           // Why: no read is running or owed (e.g. no repo route), so nothing confirms the description is empty.
