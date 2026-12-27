@@ -56,7 +56,7 @@ export function IconTile({
       aria-expanded={active || undefined}
       title={label}
       className={cn(
-        'inline-flex size-6 items-center justify-center rounded-md text-foreground outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50',
+        'inline-flex size-6 items-center justify-center rounded-md text-foreground outline-none transition-colors hover:bg-accent focus-visible:shadow-control-focus disabled:opacity-50',
         // Same selection ring as the color swatches; a transparent offset shows the real card behind.
         active && 'bg-accent',
         selected && 'bg-accent ring-2 ring-foreground/80 ring-offset-1 ring-offset-transparent'

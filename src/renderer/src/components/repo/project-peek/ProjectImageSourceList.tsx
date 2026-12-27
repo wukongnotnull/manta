@@ -77,7 +77,7 @@ function SourceRow({
       aria-expanded={expanded}
       onClick={onClick}
       className={cn(
-        '-mx-2 flex h-[30px] w-[calc(100%+1rem)] items-center gap-2.5 rounded-md px-2 text-start text-settings-detail text-foreground outline-none transition-colors hover:bg-accent/70 focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50',
+        '-mx-2 flex h-[30px] w-[calc(100%+1rem)] items-center gap-2.5 rounded-md px-2 text-start text-settings-detail text-foreground outline-none transition-colors hover:bg-accent/70 focus-visible:shadow-control-focus disabled:opacity-50',
         active && 'bg-accent hover:bg-accent'
       )}
     >
@@ -224,7 +224,7 @@ export function ProjectImageSourceList({
               It bleeds like the rows, so its icon sits in the thumb column and its text in the label column. */}
           <div
             className={cn(
-              '-mx-2 flex h-[30px] w-[calc(100%+1rem)] items-center gap-2.5 rounded-md border border-input bg-background/60 px-[7px] transition-[color,box-shadow] focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30 dark:bg-input/30',
+              '-mx-2 flex h-[30px] w-[calc(100%+1rem)] items-center gap-2.5 rounded-lg border border-transparent bg-control-field has-[:focus-visible]:shadow-control-focus px-[7px] transition-shadow',
               fieldError && 'border-destructive focus-within:border-destructive'
             )}
           >

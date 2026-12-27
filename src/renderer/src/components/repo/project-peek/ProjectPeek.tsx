@@ -59,7 +59,7 @@ function ExternalLinkLine({
         openAppHttpLink(url, { event, destination: 'system' })
       }}
       aria-label={label}
-      className="flex w-fit max-w-full min-w-0 items-center gap-1 rounded-sm text-muted-foreground underline-offset-2 outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex w-fit max-w-full min-w-0 items-center gap-1 rounded-sm text-muted-foreground underline-offset-2 outline-none hover:text-foreground hover:underline focus-visible:shadow-control-focus"
     >
       {content}
     </a>
