@@ -62,6 +62,29 @@ describe('mapDevinUserStatus', () => {
     expect(mapped.hasUsage).toBe(true)
   })
 
+  it('treats an omitted weekly remaining percent with a reset timestamp as exhausted proto3 zero', () => {
+    const mapped = mapDevinUserStatus({
+      userStatus: {
+        planStatus: {
+          weeklyQuotaResetAtUnix: '1798358400',
+          planInfo: {
+            planName: 'Max',
+            billingStrategy: 'BILLING_STRATEGY_QUOTA',
+            hideDailyQuota: true
+          }
+        }
+      }
+    })
+
+    expect(mapped.weekly).toEqual({
+      usedPercent: 100,
+      windowMinutes: 10_080,
+      resetsAt: 1_798_358_400_000,
+      resetDescription: expect.any(String)
+    })
+    expect(mapped.hasUsage).toBe(true)
+  })
+
   it('falls back to ACU billing period usage when quota windows are absent, and never fabricates 0% when limits are missing', () => {
     const acuMapped = mapDevinUserStatus({
       userStatus: {
