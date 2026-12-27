@@ -104,7 +104,7 @@ export function LandingDefaultAgentItem({
           <button
             type="button"
             aria-label={t('components.tabGroup.splitPaneLanding.chooseAgent', 'Choose agent')}
-            className="flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-foreground/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-foreground/10 data-[state=open]:text-foreground"
+            className="flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-foreground/10 hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus data-[state=open]:bg-foreground/10 data-[state=open]:text-foreground"
             // Why: the row's own click launches the default agent; the chevron only opens the list.
             onClick={(event) => event.stopPropagation()}
           >
