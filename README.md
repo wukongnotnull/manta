@@ -23,7 +23,7 @@
 
 <br>
 
-基于 [Orca](https://github.com/stablyai/orca) 深度打磨，视觉吸收 [open-claude-ui](https://github.com/Caho1/open-claude-ui) 的温润人文色系。<br>
+基于 [Orca](https://github.com/stablyai/orca) 深度打磨，视觉遵循 [manta-ui](https://github.com/wukongnotnull/manta-ui) 设计系统的温润人文色系。<br>
 **Manta** 把 Codex、Claude Code、OpenCode、Pi 并排开进各自的 git worktree，在一个窗口里统一跟踪。
 
 ---

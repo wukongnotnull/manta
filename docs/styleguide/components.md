@@ -13,17 +13,17 @@ The shadcn-style wrappers in `src/renderer/src/components/ui/` follow a consiste
 
 ## Control reference
 
-Pinned to [open-claude-ui c89e1b38](https://github.com/Caho1/open-claude-ui/tree/c89e1b38). Prefer standalone components over demos when they disagree. Inspect `ui/controls:reference` in both themes.
+Follow the [manta-ui](https://github.com/wukongnotnull/manta-ui) skill; these are the values the shared controls ship. Inspect `ui/controls:reference` in both themes.
 
-| Control          | Source and scope                                                                                                                                                                                                                                                   |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Switch           | [Storybook](https://github.com/Caho1/open-claude-ui/blob/c89e1b38/docs/claude-components-storybook.html#L2226-L2237): 44 x 24, 2px inset, 20px white thumb and travel, Clay on, neutral 300/700 off, 200ms ease-in-out. Compact and pending are local extensions.  |
-| Checkbox         | Storybook lines 3168-3181: 14px, Clay, 40% focus ring. Use `cds-theme.css`'s explicit 5px checkbox radius and 60ms feedback. The indeterminate mark is local.                                                                                                      |
-| Button           | `code-examples/CdsButton.tsx` and `cds-theme.css`: 20/24/28/32/40px, 60ms press at 0.975 scale, 450ms spring return. Map Manta `default` to CDS primary, not the reference's implicit secondary. `shadow-field` has no exported value; secondary uses `shadow-xs`. |
-| Input            | Storybook lines 1361-1370 and 1473-1481: 36px default, 32px search, 8px corners, 12px desktop text. Use the demo focus glow instead of its inline resting shadow on focus. Preserve embedded and mobile sizes.                                                     |
-| Tabs             | `code-examples/SegmentedControl.tsx`: horizontal pill 32/28px with a 1px inset, equal segments and 120ms snap. The separate 36px Storybook demo is not the source. Keep Manta line and vertical layouts.                                                           |
-| Radio and Slider | No standalone radio or continuous range example. Use the CDS selection fill, track, thumb and fast feedback. Keep Manta's 16px radio and thumb and 6px range track.                                                                                                |
-| Select           | No generic select example. Compose the input paint with `ModelSelectorEffort.tsx` menu spacing (8px inset, 8px item corners, 10px label inset, 12px text) and 150ms opening. Keep Radix sizing, focus and portal behavior.                                         |
+| Control          | Spec and scope                                                                                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Switch           | 44 x 24, 2px inset, 20px white thumb and travel, Clay on, neutral 300/700 off, 200ms ease-in-out. Compact and pending are local extensions.                 |
+| Checkbox         | 14px, Clay, 40% focus ring, 5px radius and 60ms feedback. The indeterminate mark is local.                                                                  |
+| Button           | 20/24/28/32/40px, 60ms press at 0.975 scale, 450ms spring return. `default` is the primary action. Secondary uses `shadow-xs`.                              |
+| Input            | 36px default, 32px search, 8px corners, 12px desktop text. Focus shows the focus glow, not the resting shadow. Preserve embedded and mobile sizes.          |
+| Tabs             | Horizontal pill 32/28px with a 1px inset, equal segments and 120ms snap. Keep Manta line and vertical layouts.                                              |
+| Radio and Slider | Clay selection fill, track, thumb and fast feedback. Keep Manta's 16px radio and thumb and 6px range track.                                                 |
+| Select           | Input paint with menu spacing of 8px inset, 8px item corners, 10px label inset, 12px text, and 150ms opening. Keep Radix sizing, focus and portal behavior. |
 
 Use `SegmentedControl` for a single setting, not a tab list. It keeps radio semantics, disabled-option hints and wrapping. Use `Tabs` for switching panels, `ToggleGroup` for optional or multiple choices, and `Switch` for a boolean. A row that already owns the switch role can render `SwitchIndicator` rather than nesting buttons.
 
@@ -50,7 +50,7 @@ Variants in priority order:
 | `link`        | Inline text actions inside paragraphs.                             |
 | `destructive` | Delete, discard, irreversible. Never for Cancel.                   |
 
-Use the [open-claude-ui action scale](https://github.com/Caho1/open-claude-ui/blob/c89e1b38/code-examples/CdsButton.tsx) in `button.tsx`. Match the control to its row. Preserve the named toolbar, pane and compact variants where the host owns the geometry.
+Use the action scale in `button.tsx`. Match the control to its row. Preserve the named toolbar, pane and compact variants where the host owns the geometry.
 
 | Size      | Icon equivalent | Height | Corner | Type              |
 | --------- | --------------- | ------ | ------ | ----------------- |
