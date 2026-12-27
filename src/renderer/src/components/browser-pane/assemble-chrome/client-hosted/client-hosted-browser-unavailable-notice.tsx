@@ -90,7 +90,7 @@ export function ClientHostedBrowserUnavailableNotice({
             />
             <button
               type="button"
-              className="mt-2 min-h-6 cursor-pointer rounded-sm px-2 text-xs leading-5 text-muted-foreground hover:text-foreground aria-expanded:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-2 min-h-6 cursor-pointer rounded-sm px-2 text-xs leading-5 text-muted-foreground hover:text-foreground aria-expanded:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
               aria-expanded={detailsOpen}
               aria-controls={detailsId}
               onClick={() => setDetailsOpen((open) => !open)}

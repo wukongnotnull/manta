@@ -126,7 +126,7 @@ export function BrowserPageAnnotationTray({
                 <button
                   ref={headerRef}
                   type="button"
-                  className="flex min-h-6 min-w-0 cursor-pointer items-center gap-1.5 rounded-sm text-left text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="flex min-h-6 min-w-0 cursor-pointer items-center gap-1.5 rounded-sm text-left text-sm font-medium outline-none focus-visible:shadow-control-focus"
                 >
                   <span className="truncate">
                     {t('auto.components.right.sidebar.SourceControl.cc474e0b8c', 'Notes')}
@@ -241,7 +241,7 @@ export function BrowserPageAnnotationTray({
                         onChange={(event) => setEditComment(event.target.value)}
                         onPaste={editImages.handlePaste}
                         maxLength={GRAB_BUDGET.annotationCommentMaxLength}
-                        className="h-16 w-full resize-none rounded-md border border-input bg-background px-2 py-1.5 text-xs outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
+                        className="h-16 w-full resize-none rounded-lg border border-transparent bg-control-field focus-visible:shadow-control-focus px-2 py-1.5 text-xs outline-none"
                         autoFocus
                         aria-label={t(
                           'auto.components.browser.pane.BrowserPane.d2a7092e6e',

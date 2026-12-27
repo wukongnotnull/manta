@@ -68,7 +68,7 @@ export function BrowserNewTabWorkspaceCard({
             type="button"
             aria-expanded={othersOpen}
             onClick={() => setOthersOpen((open) => !open)}
-            className="flex w-fit items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex w-fit items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"
           >
             {t('browser.newTab.runningElsewhere', '{{count}} running in other workspaces', {
               count: others.length

@@ -94,7 +94,7 @@ export function MarkupDrawHintPopover({
             <button
               type="button"
               onClick={onDismiss}
-              className="rounded-sm text-xs text-muted-foreground hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
+              className="rounded-sm text-xs text-muted-foreground hover:text-foreground focus-visible:shadow-control-focus focus-visible:outline-none"
             >
               {t('auto.components.browser-pane.markup.drawHintDismiss', 'Got it')}
             </button>

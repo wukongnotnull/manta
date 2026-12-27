@@ -167,7 +167,7 @@ export function PaletteGrip({
             { side: sideLabel, percent, vertical, verticalPercent }
           )}
           className={cn(
-            'order-0 flex h-6.5 w-6 shrink-0 touch-none items-center justify-center rounded-md text-popover-foreground/60 hover:text-popover-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+            'order-0 flex h-6.5 w-6 shrink-0 touch-none items-center justify-center rounded-md text-popover-foreground/60 hover:text-popover-foreground focus-visible:shadow-control-focus focus-visible:outline-none',
             dragging ? 'cursor-grabbing' : 'cursor-grab'
           )}
           {...gripProps}

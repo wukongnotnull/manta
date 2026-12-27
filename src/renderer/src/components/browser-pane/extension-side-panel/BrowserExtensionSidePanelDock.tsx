@@ -157,7 +157,7 @@ function SidePanelResizeHandle({
       aria-valuemax={maxWidth}
       aria-valuenow={maxWidth === undefined ? width : Math.min(width, maxWidth)}
       tabIndex={0}
-      className="absolute top-0 bottom-0 -left-1 z-10 w-2 cursor-col-resize outline-none focus-visible:ring-1 focus-visible:ring-ring"
+      className="absolute top-0 bottom-0 -left-1 z-10 w-2 cursor-col-resize outline-none focus-visible:shadow-control-focus"
       onFocus={() => setMaxWidth(readMaxWidth())}
       onKeyDown={onKeyDown}
       onPointerDown={onPointerDown}

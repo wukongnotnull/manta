@@ -294,7 +294,7 @@ export function PendingBrowserAnnotationCard({
                 )
           }
           maxLength={GRAB_BUDGET.annotationCommentMaxLength}
-          className="h-24 w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-sm outline-none ring-offset-background placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-24 w-full resize-none rounded-lg border border-transparent bg-control-field focus-visible:shadow-control-focus px-3 py-2 text-sm outline-none placeholder:text-muted-foreground"
           autoFocus
           onKeyDown={(event) => {
             // Esc during IME composition only ends the composition.

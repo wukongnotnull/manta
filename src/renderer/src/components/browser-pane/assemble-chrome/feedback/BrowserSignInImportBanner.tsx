@@ -138,7 +138,7 @@ export function BrowserSignInImportBanner({
                       type="button"
                       aria-expanded={detailsOpen}
                       aria-controls={detailsId}
-                      className="ml-1.5 cursor-pointer whitespace-nowrap rounded-xs text-[11.5px] text-muted-foreground underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                      className="ml-1.5 cursor-pointer whitespace-nowrap rounded-xs text-[11.5px] text-muted-foreground underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
                       onClick={() =>
                         setExpandedReason((current) =>
                           current === phase.reason ? null : phase.reason
