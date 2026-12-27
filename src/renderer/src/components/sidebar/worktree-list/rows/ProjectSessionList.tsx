@@ -1,11 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import {
-  DotsThree as MoreHorizontal,
-  Pencil,
-  Terminal as SquareTerminal,
-  Trash as Trash2,
-  X
-} from '@phosphor-icons/react'
+import { DotsThree as MoreHorizontal } from '@phosphor-icons/react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'
@@ -15,20 +9,17 @@ import { useClaudeAgentRowView } from '@/components/dashboard/rows/use-claude-ag
 import { ForkMarkedName } from '@/components/native-chat/fork/ForkMarkedName'
 import { closeTerminalTab } from '@/components/terminal/tab-lifecycle/terminal-tab-actions'
 import { Button } from '@/components/ui/button'
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSeparator,
-  ContextMenuTrigger
-} from '@/components/ui/context-menu'
+import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
+import {
+  SessionRowContextMenuItems,
+  SessionRowDropdownMenuItems,
+  type SessionRowMenuActions
+} from './project-session-row-menu-items'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { useDeleteOrcaChat } from '@/lib/agent-session/chat-deletion/orca-chat-delete'
@@ -49,10 +40,12 @@ import { useProjectSessionRows } from './use-project-session-rows'
 const ProjectSessionRow = React.memo(function ProjectSessionRow({
   row,
   revealHighlight,
+  worktreePath,
   onDeleteChat
 }: {
   row: DashboardAgentRow
   revealHighlight: boolean
+  worktreePath: string | undefined
   onDeleteChat: ReturnType<typeof useDeleteOrcaChat>
 }) {
   const t = useTranslate()
@@ -173,6 +166,20 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
     state.createTab(worktreeId)
   }, [worktreeId])
 
+  const menuActions: SessionRowMenuActions = {
+    worktreeId,
+    worktreePath,
+    paneKey: row.paneKey,
+    unifiedTabId: structuredTab?.id,
+    sessionEntityId: structuredTab?.entityId,
+    isPinned: structuredTab?.isPinned === true,
+    isUnread: isUnvisited,
+    onRename: () => setEditing(true),
+    onOpenTerminal: handleOpenTerminalInWorktree,
+    onClose: handleCloseSession,
+    onDelete: () => void handleDeleteSession()
+  }
+
   if (editing) {
     return (
       <div
@@ -260,50 +267,14 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
                 <MoreHorizontal className="size-3.5" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-48" align="end" side="bottom">
-              <DropdownMenuItem onSelect={() => setEditing(true)}>
-                <Pencil className="size-3.5" />
-                {t('sidebar.projectSessions.renameSession', 'Rename session')}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={handleOpenTerminalInWorktree}>
-                <SquareTerminal className="size-3.5" />
-                {t('sidebar.projectSessions.openTerminalInDir', 'Open terminal in directory')}
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onSelect={handleCloseSession}>
-                <X className="size-3.5" />
-                {t('sidebar.projectSessions.closeSession', 'Close session')}
-              </DropdownMenuItem>
-              {structuredTab ? (
-                <DropdownMenuItem variant="destructive" onSelect={() => void handleDeleteSession()}>
-                  <Trash2 className="size-3.5" />
-                  {t('sidebar.projectSessions.deleteSession', 'Delete session')}
-                </DropdownMenuItem>
-              ) : null}
+            <DropdownMenuContent className="w-52" align="end" side="bottom">
+              <SessionRowDropdownMenuItems actions={menuActions} />
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
       </ContextMenuTrigger>
-      <ContextMenuContent className="w-48">
-        <ContextMenuItem onSelect={() => setEditing(true)}>
-          <Pencil className="size-3.5" />
-          {t('sidebar.projectSessions.renameSession', 'Rename session')}
-        </ContextMenuItem>
-        <ContextMenuItem onSelect={handleOpenTerminalInWorktree}>
-          <SquareTerminal className="size-3.5" />
-          {t('sidebar.projectSessions.openTerminalInDir', 'Open terminal in directory')}
-        </ContextMenuItem>
-        <ContextMenuSeparator />
-        <ContextMenuItem onSelect={handleCloseSession}>
-          <X className="size-3.5" />
-          {t('sidebar.projectSessions.closeSession', 'Close session')}
-        </ContextMenuItem>
-        {structuredTab ? (
-          <ContextMenuItem variant="destructive" onSelect={() => void handleDeleteSession()}>
-            <Trash2 className="size-3.5" />
-            {t('sidebar.projectSessions.deleteSession', 'Delete session')}
-          </ContextMenuItem>
-        ) : null}
+      <ContextMenuContent className="w-52">
+        <SessionRowContextMenuItems actions={menuActions} />
       </ContextMenuContent>
     </ContextMenu>
   )
@@ -318,6 +289,7 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
 }) {
   const t = useTranslate()
   const rows = useProjectSessionRows(worktrees)
+  const pathByWorktreeId = new Map(worktrees.map((worktree) => [worktree.id, worktree.path]))
   const deleteOrcaChat = useDeleteOrcaChat()
   const listRef = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -356,6 +328,7 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
           key={row.paneKey}
           row={row}
           revealHighlight={revealHighlight}
+          worktreePath={pathByWorktreeId.get(row.tab.worktreeId)}
           onDeleteChat={deleteOrcaChat}
         />
       ))}
