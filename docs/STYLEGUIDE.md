@@ -1,6 +1,6 @@
 # Manta UI Style Guide
 
-Manta follows [open-claude-ui](https://github.com/Caho1/open-claude-ui). The implementation baseline is [cds-theme.css and the component examples at c89e1b38](https://github.com/Caho1/open-claude-ui/tree/c89e1b38cfe49412964b567f762ced95b82ab3a7/code-examples). Use this reference for the design, not the application UI from `upstream`. Ship local styles and system font fallbacks; never fetch the reference at runtime.
+Manta follows the [manta-ui](https://github.com/wukongnotnull/manta-ui) design system skill. Use it for the design, not the application UI from `upstream`. Ship local styles and system font fallbacks; never fetch the reference at runtime.
 
 The shell frames the work. Separate the sidebar, document and controls with warm neutral surfaces. Use Clay to identify the main action and keyboard focus. A selected row is a neutral highlight, not another primary button. Status colors describe actual state.
 
@@ -122,4 +122,4 @@ Render seeded [component fixtures](./agents-md-refs/component-fixtures.md) with 
 
 ## When this guide is silent
 
-Check the pinned reference first, then the closest Manta primitive and its callers. Resolve conflicting guidance in favor of open-claude-ui. Keep any accessibility adjustment in the shared recipe and document the reason here.
+Check manta-ui first, then the closest Manta primitive and its callers. Resolve conflicting guidance in favor of manta-ui. Keep any accessibility adjustment in the shared recipe and document the reason here.

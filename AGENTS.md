@@ -37,8 +37,8 @@ Use `useAppStoreKey`, `useAppStoreEntry` or `useAppStoreFields` from `@/store/us
 
 # Design System
 
-- **All UI and UX work must follow [open-claude-ui](https://github.com/Caho1/open-claude-ui)**, including layout, color, typography, spacing, component selection, and interaction behavior.
-- If [`docs/STYLEGUIDE.md`](./docs/STYLEGUIDE.md) or existing Manta styles conflict with open-claude-ui, **open-claude-ui takes precedence**.
+- **All UI and UX work must follow the [`manta-ui`](https://github.com/wukongnotnull/manta-ui) skill**, including layout, color, typography, spacing, component selection, and interaction behavior. Invoke it before creating or changing UI; it is installed per machine at `.agents/skills/manta-ui/`.
+- If [`docs/STYLEGUIDE.md`](./docs/STYLEGUIDE.md) or existing Manta styles conflict with manta-ui, **manta-ui takes precedence**.
 - Reuse compatible tokens from `src/renderer/src/assets/main.css` and shadcn primitives from `src/renderer/src/components/ui/`. Don't invent new color values, font sizes, or shadow tiers when a documented one already covers the role.
 
 # Electron UI Validation
