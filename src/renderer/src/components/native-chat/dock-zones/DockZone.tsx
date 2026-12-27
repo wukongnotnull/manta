@@ -11,6 +11,7 @@ import { DockZoneContent, type DockZoneFileCoordination } from './DockZoneConten
 import { DockZoneResizer } from './DockZoneResizer'
 import { DockZoneTabButton, dockZoneLabel } from './DockZoneTabButton'
 import { dockZoneBasis } from './dock-zone-sizing'
+import { CollapsedSidebarHeaderSpacer } from '@/app-shell/chrome/CollapsedSidebarHeaderSpacer'
 
 export function useDockZoneCloseActions(
   sessionKey: string,
@@ -78,7 +79,8 @@ export function DockZone({
   zoneVisible,
   expanded,
   showHideButton,
-  minSize
+  minSize,
+  reserveLeadingSpace
 }: {
   zone: DockZoneId
   zoneState: DockZoneState
@@ -94,6 +96,8 @@ export function DockZone({
   expanded: boolean
   showHideButton: boolean
   minSize: string
+  /** This zone's toolbar starts under the collapsed sidebar's floating controls. */
+  reserveLeadingSpace: boolean
 }): React.JSX.Element {
   const t = useTranslate()
   const zoneRef = useRef<HTMLElement | null>(null)
@@ -149,6 +153,7 @@ export function DockZone({
         className="flex h-[var(--orca-pane-title-height)] shrink-0 items-center justify-between gap-2 border-b border-chat-composer-border px-2.5"
       >
         <div className="flex min-w-0 items-center gap-1">
+          {reserveLeadingSpace ? <CollapsedSidebarHeaderSpacer className="-ml-2.5" /> : null}
           <div
             ref={tablistRef}
             role="tablist"

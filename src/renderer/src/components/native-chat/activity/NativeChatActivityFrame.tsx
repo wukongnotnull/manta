@@ -9,6 +9,7 @@ import { useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } f
 import { NativeChatActivityPanel } from './NativeChatActivityPanel'
 import { useNativeChatActivityOpen } from './native-chat-activity-open'
 import { ChatDockSurface } from '../dock-zones/ChatDockSurface'
+import { useReserveCollapsedSidebarHeaderSpace } from '../pane/actions/use-reserve-collapsed-sidebar-header-space'
 import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
 import {
   NativeChatEmbeddedSideChatContext,
@@ -59,6 +60,9 @@ export function NativeChatActivityFrame({
   // A side chat drawn in the side panel must not draw that panel again inside itself.
   const embedded = useContext(NativeChatEmbeddedSideChatContext)
   const viewTab = useContext(NativeChatViewTabContext)
+  const reserveCollapsedSidebarHeaderSpace = useReserveCollapsedSidebarHeaderSpace(worktreeId, {
+    tabId: viewTab?.tabId
+  })
   const reported = useNativeChatSideChatSourceForTab(viewTab?.tabId ?? null)
   const source = useMemo(
     () => (reported ? { ...reported, worktreeId } : null),
@@ -94,6 +98,7 @@ export function NativeChatActivityFrame({
         worktreeId={worktreeId}
         paneKey={controller.paneKey}
         backgroundTaskInventory={controller.backgroundTaskInventory}
+        reserveCollapsedSidebarHeaderSpace={reserveCollapsedSidebarHeaderSpace}
       >
         {center}
       </ChatDockSurface>

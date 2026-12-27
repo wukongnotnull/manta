@@ -30,6 +30,11 @@ import {
   type DockZoneId
 } from './chat-dock-layout-state'
 import { DockZone } from './DockZone'
+import { CollapsedSidebarHeaderSpacer } from '@/app-shell/chrome/CollapsedSidebarHeaderSpacer'
+import {
+  ChatDockCoversLeadingCornerContext,
+  dockLeadingCornerZone
+} from './chat-dock-leading-corner'
 import { DockZoneResizer } from './DockZoneResizer'
 import { DockZoneNewTabMenu, DockZoneWindowButtons } from './DockZoneHeaderControls'
 import { dockZoneLabel } from './DockZoneTabButton'
@@ -129,12 +134,15 @@ export function ChatDockSurface({
   worktreeId,
   paneKey,
   backgroundTaskInventory,
+  reserveCollapsedSidebarHeaderSpace = false,
   children
 }: {
   sessionKey: string
   worktreeId: string | null
   paneKey?: string | null
   backgroundTaskInventory?: AgentSessionBackgroundTaskState | null
+  /** The surface's top-left corner lies under the collapsed sidebar's floating controls. */
+  reserveCollapsedSidebarHeaderSpace?: boolean
   children: React.ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
@@ -214,6 +222,7 @@ export function ChatDockSurface({
       ? layout.expandedZone
       : null
   const launcherExpanded = expandedZone === 'side'
+  const leadingZone = dockLeadingCornerZone(layout, expandedZone)
   const openZones = DOCK_ZONE_IDS.filter((zone) => layout.zones[zone])
   const minSizeOf = (zone: DockZoneId): string =>
     dockZoneMinSize(zone, openZones.filter((open) => isBandZone(open) === isBandZone(zone)).length)
@@ -250,6 +259,7 @@ export function ChatDockSurface({
           expanded={expanded}
           showHideButton={corner === zone}
           minSize={minSizeOf(zone)}
+          reserveLeadingSpace={reserveCollapsedSidebarHeaderSpace && leadingZone === zone}
         />
       </div>
     )
@@ -276,7 +286,9 @@ export function ChatDockSurface({
           }
           style={{ minWidth: CHAT_RESERVED_MIN_WIDTH }}
         >
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
+          <ChatDockCoversLeadingCornerContext value={leadingZone !== null}>
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
+          </ChatDockCoversLeadingCornerContext>
         </div>
         {launcher && layout.visible ? (
           <aside
@@ -303,10 +315,15 @@ export function ChatDockSurface({
               aria-label={t('components.native-chat.dockZones.controls', 'Dock zone controls')}
               className="flex h-[var(--orca-pane-title-height)] shrink-0 items-center justify-between gap-2 border-b border-chat-composer-border px-2.5"
             >
-              <DockZoneNewTabMenu
-                availableKinds={availableKinds}
-                onOpenKind={(kind) => appStoreActions.openChatDockKind(sessionKey, kind, 'side')}
-              />
+              <div className="flex min-w-0 items-center gap-1">
+                {reserveCollapsedSidebarHeaderSpace && launcherExpanded ? (
+                  <CollapsedSidebarHeaderSpacer className="-ml-2.5" />
+                ) : null}
+                <DockZoneNewTabMenu
+                  availableKinds={availableKinds}
+                  onOpenKind={(kind) => appStoreActions.openChatDockKind(sessionKey, kind, 'side')}
+                />
+              </div>
               <DockZoneWindowButtons
                 expanded={launcherExpanded}
                 onToggleExpanded={() =>

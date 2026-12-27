@@ -5,7 +5,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry, useAppStoreFields } from '@/store/use-app-store-keys'
-import { useShallow } from '@/store/shallow'
 import type { NativeChatTabSession } from '../../../tab-bar/session-actions/tab-session-history-switch'
 import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
 import { useNativeChatActivityOpen } from '../../activity/native-chat-activity-open'
@@ -24,19 +23,15 @@ import type { NativeChatStructuredViewProps } from '../../native-chat-view-types
 import { aiVaultTitleOfSession } from '../../../../../../shared/ai-vault/contracts/ai-vault-session-title'
 import {
   WORKSPACE_SPLIT_KEYS,
-  hasSplitPanes,
-  selectExpandedGroupId,
-  selectSplitColumns
+  hasSplitPanes
 } from '@/lib/workspace/split-view/workspace-split-selectors'
 import {
   SessionSplitPaneExpandButton,
   SessionSplitPaneTitle
 } from '../../../tab-group/split-view/SessionSplitPaneControls'
 import { NativeChatStartedInStrip } from '../NativeChatStartedInStrip'
-import { CollapsedSidebarHeaderSpacer } from '@/app-shell/chrome/CollapsedSidebarHeaderSpacer'
-import { resolveTabGroupEdgesById } from '../../../tab-group/panel/tab-group-frame'
-import { isPersonWorkspaceKey } from '../../../../../../shared/workspace/identity/person-workspace-key'
-import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../../shared/workspace/identity/floating-workspace-id'
+import { ChatHeaderSidebarSpacer } from '../../dock-zones/chat-dock-leading-corner'
+import { useReserveCollapsedSidebarHeaderSpace } from './use-reserve-collapsed-sidebar-header-space'
 
 const HEADER_STYLE: React.CSSProperties & Record<'--orca-pane-title-bg', string> = {
   '--orca-pane-title-bg': 'var(--chat-canvas)'
@@ -93,29 +88,13 @@ export function NativeChatPaneHeader({
   const dockEmpty = !dockLayout?.zones || Object.keys(dockLayout.zones).length === 0
   const dockBareLauncher = dockVisible && dockEmpty && dockLayout?.launcherSummoned === true
   const dockToggleShown = dockSessionKey !== null && (!dockVisible || dockEmpty)
-  const { inSplit, reserveCollapsedSidebarHeaderSpace } = useAppStoreFields(
-    ['groupsByWorktree', 'layoutByWorktree', 'sidebarOpen', ...WORKSPACE_SPLIT_KEYS],
-    useShallow((state) => {
-      const columns = selectSplitColumns(state)
-      const leadingWorkspaceId =
-        columns.length > 0 && selectExpandedGroupId(state) === null
-          ? columns[0]?.workspaceId
-          : state.activeWorktreeId
-      const edges = groupId
-        ? resolveTabGroupEdgesById(state.layoutByWorktree[worktreeId]).get(groupId)
-        : undefined
-      return {
-        inSplit: hasSplitPanes(state, worktreeId),
-        reserveCollapsedSidebarHeaderSpace:
-          !state.sidebarOpen &&
-          !isPersonWorkspaceKey(worktreeId) &&
-          worktreeId !== FLOATING_TERMINAL_WORKTREE_ID &&
-          leadingWorkspaceId === worktreeId &&
-          edges?.top === true &&
-          edges?.left === true
-      }
-    })
+  const inSplit = useAppStoreFields(
+    ['groupsByWorktree', 'layoutByWorktree', ...WORKSPACE_SPLIT_KEYS],
+    (state) => hasSplitPanes(state, worktreeId)
   )
+  const reserveCollapsedSidebarHeaderSpace = useReserveCollapsedSidebarHeaderSpace(worktreeId, {
+    groupId
+  })
   const activityLabel = t('components.native-chat.activity.toggle', 'Activity panel')
   const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
   const documentDark = useDocumentDarkTheme()
@@ -146,9 +125,7 @@ export function NativeChatPaneHeader({
         <BotHomeBanner bot={bot} note={homeNote} opensPage={sharedHost === null} />
       ) : null}
       <div className="flex min-w-0 flex-1 items-center gap-1">
-        {reserveCollapsedSidebarHeaderSpace ? (
-          <CollapsedSidebarHeaderSpacer className="-ml-0.5" />
-        ) : null}
+        <ChatHeaderSidebarSpacer reserve={reserveCollapsedSidebarHeaderSpace} className="-ml-0.5" />
         {inSplit && groupId ? (
           <SessionSplitPaneTitle
             worktreeId={worktreeId}

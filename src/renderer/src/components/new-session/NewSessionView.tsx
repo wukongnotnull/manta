@@ -33,7 +33,7 @@ import { useNativeChatStoreAppearanceStyle } from '@/components/native-chat/appe
 import { ChatDockSurface } from '@/components/native-chat/dock-zones/ChatDockSurface'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
-import { CollapsedSidebarHeaderSpacer } from '@/app-shell/chrome/CollapsedSidebarHeaderSpacer'
+import { ChatHeaderSidebarSpacer } from '@/components/native-chat/dock-zones/chat-dock-leading-corner'
 import { NEW_SESSION_DRAFT_SCOPE_KEY, setNewSessionDraftProject } from './new-session-draft-store'
 import { NewSessionSelectorBar } from './NewSessionSelectorBar'
 import { useNewSessionComposerOptions } from './use-new-session-composer-options'
@@ -281,13 +281,14 @@ export default function NewSessionView({
               <ChatDockSurface
                 sessionKey={draftDockSessionKey}
                 worktreeId={contextWorktreeId ?? null}
+                reserveCollapsedSidebarHeaderSpace={reserveHeaderSpace}
               >
                 <div className="relative flex min-w-0 flex-1 flex-col">
                   <div
                     data-pane-window-header=""
                     className="absolute inset-x-0 top-0 z-20 flex h-[var(--orca-pane-title-height)] items-center px-2"
                   >
-                    {reserveHeaderSpace ? <CollapsedSidebarHeaderSpacer /> : null}
+                    <ChatHeaderSidebarSpacer reserve={reserveHeaderSpace} />
                     {!dockVisible ? (
                       <div className="ml-auto flex shrink-0 items-center">
                         <Tooltip>
