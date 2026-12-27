@@ -20,7 +20,7 @@ export function isBandZone(zone: DockZoneId): boolean {
 
 /** A zone's share of its container until the user resizes it. */
 export function dockZoneDefaultBasis(zone: DockZoneId): string {
-  return zone === 'side' ? '66%' : isBandZone(zone) ? '45%' : '34%'
+  return isBandZone(zone) ? '45%' : '34%'
 }
 
 export function dockZoneBasis(zone: DockZoneId, size: number | null | undefined): string {
