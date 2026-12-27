@@ -354,7 +354,7 @@ export function AgentStep({
             )}
             {moreFolds && (
               <Collapsible open={openState} onOpenChange={handleDisclosureOpenChange}>
-                <CollapsibleTrigger className="cursor-pointer text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 data-[state=open]:mb-3">
+                <CollapsibleTrigger className="cursor-pointer text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:shadow-control-focus data-[state=open]:mb-3">
                   {fallbackRestLabel}
                 </CollapsibleTrigger>
                 <CollapsibleContent className="collapsible-height-content">

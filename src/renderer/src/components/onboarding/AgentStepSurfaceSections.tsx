@@ -205,7 +205,7 @@ export function ChatModeTerminalTip() {
           <button
             type="button"
             aria-label={howLabel}
-            className="grid size-5 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="grid size-5 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"
           >
             <Info className="size-3.5" />
           </button>
@@ -254,7 +254,7 @@ export function TerminalModeChatTip({ onUseChat }: { onUseChat: () => void }) {
       </span>
       <button
         type="button"
-        className="font-medium text-foreground underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="font-medium text-foreground underline underline-offset-2 outline-none focus-visible:shadow-control-focus"
         onClick={onUseChat}
       >
         {t('components.onboarding.agentStep.turnOnChat', 'Turn on now')}
