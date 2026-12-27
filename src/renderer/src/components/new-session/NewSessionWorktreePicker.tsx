@@ -13,9 +13,11 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { useTranslate } from '@/i18n/use-translate'
 import { WorktreeSplitIcon } from '@/components/icons/WorktreeSplitIcon'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
+import type { Repo } from '../../../../shared/repository/repo-types'
 import type { Worktree } from '../../../../shared/worktree/types'
 import { buildNativeChatWorktreeMenuItems } from '../native-chat/composer/controls/native-chat-worktree-menu-items'
 import type { NewSessionWorktreeMode } from './new-session-selector-types'
+import { NewSessionNewWorktreeOption } from './NewSessionNewWorktreeOption'
 import { usePickerListboxNavigation } from './use-picker-listbox-navigation'
 
 const EMPTY_WORKTREES: readonly Worktree[] = []
@@ -26,20 +28,27 @@ function shortBranchName(branch: string): string {
 }
 
 export function NewSessionWorktreePicker({
-  repoId,
+  repo,
   hostId,
   isGitProject,
   repoHasNoCommits = false,
+  worktrees,
   worktreeMode,
-  onSelectMode
+  baseBranch,
+  onSelectMode,
+  onSelectBaseBranch
 }: {
-  repoId: string | null
+  repo: Repo | null
   hostId: ExecutionHostId
   isGitProject: boolean
   repoHasNoCommits?: boolean
+  worktrees: readonly Worktree[]
   worktreeMode: NewSessionWorktreeMode
+  baseBranch: string | null
   onSelectMode: (mode: NewSessionWorktreeMode) => void
+  onSelectBaseBranch: (branch: string) => void
 }): React.JSX.Element {
+  const repoId = repo?.id ?? null
   const t = useTranslate()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -163,30 +172,31 @@ export function NewSessionWorktreePicker({
               ) : null}
             </Button>
 
-            <Button
-              type="button"
-              variant="picker-item"
-              size="picker-item"
-              role="option"
-              disabled={!isGitProject || repoHasNoCommits}
-              aria-selected={isNewWorktree}
-              aria-pressed={isNewWorktree}
-              onClick={() => {
-                if (!isGitProject || repoHasNoCommits) {
-                  return
-                }
-                onSelectMode({ kind: 'new-worktree' })
-                setOpen(false)
-              }}
-            >
-              <WorktreeSplitIcon className="size-3.5 shrink-0 text-muted-foreground" />
-              <span className="min-w-0 flex-1 truncate">
-                {t('components.newSession.worktree.newWorktree', 'New worktree')}
-              </span>
-              {isNewWorktree ? (
-                <Check className="size-3.5 shrink-0 text-foreground" aria-hidden />
-              ) : null}
-            </Button>
+            {isGitProject && repo && !repoHasNoCommits ? (
+              <NewSessionNewWorktreeOption
+                repo={repo}
+                hostId={hostId}
+                worktrees={worktrees}
+                baseBranch={baseBranch}
+                selected={isNewWorktree}
+                onSelectDefaultBase={() => {
+                  onSelectMode({ kind: 'new-worktree' })
+                  setOpen(false)
+                }}
+                onSelectBaseBranch={(branch) => {
+                  onSelectMode({ kind: 'new-worktree' })
+                  onSelectBaseBranch(branch)
+                  setOpen(false)
+                }}
+              />
+            ) : (
+              <Button type="button" variant="picker-item" size="picker-item" role="option" disabled>
+                <WorktreeSplitIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                <span className="min-w-0 flex-1 truncate">
+                  {t('components.newSession.worktree.newWorktree', 'New worktree')}
+                </span>
+              </Button>
+            )}
 
             {!isGitProject ? (
               <p className="px-2.5 pt-1 pb-1.5 text-xs text-muted-foreground">

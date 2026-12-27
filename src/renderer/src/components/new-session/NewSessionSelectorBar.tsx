@@ -79,12 +79,15 @@ export function NewSessionSelectorBar({
       />
       {selectedProjectOption ? (
         <NewSessionWorktreePicker
-          repoId={selectedRepo?.id ?? null}
+          repo={selectedRepo}
           hostId={selectedHostId}
           isGitProject={isGitProject}
           repoHasNoCommits={repoHasNoCommits}
+          worktrees={worktrees}
           worktreeMode={worktreeMode}
+          baseBranch={baseBranch}
           onSelectMode={onSelectWorktreeMode}
+          onSelectBaseBranch={onSelectBaseBranch}
         />
       ) : null}
       {isGitProject && selectedRepo ? (
