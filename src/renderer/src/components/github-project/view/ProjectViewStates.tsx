@@ -110,7 +110,7 @@ function ProjectViewTab({
             '{{value0}}. {{value1}} File a feature request at {{value2}}.',
             { value0: view.name, value1: message, value2: ORCA_FEATURE_REQUEST_URL }
           )}
-          className="inline-flex shrink-0 cursor-not-allowed rounded-t-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="inline-flex shrink-0 cursor-not-allowed rounded-t-md outline-none focus-visible:shadow-control-focus"
         >
           {tab}
         </span>

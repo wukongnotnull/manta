@@ -109,7 +109,7 @@ export default function ColumnResizeHandle(props: Props): React.JSX.Element {
           : t('auto.components.github.project.ColumnResizeHandle.1304289353', 'Resize column')
       }
       tabIndex={header ? 0 : undefined}
-      className="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+      className="focus-visible:outline-none focus-visible:shadow-control-focus"
       onKeyDown={(e) => {
         if (!header || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) {
           return
