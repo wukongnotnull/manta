@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import {
   Brain,
   CaretRight as ChevronRight,
@@ -9,6 +9,7 @@ import {
   Shapes
 } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
+import { cn } from '@/lib/class-names'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
@@ -249,19 +250,69 @@ export function NativeChatActivityPanel({
   journalItems,
   journalSubmissions,
   latestTurn,
-  worktreeId
+  worktreeId,
+  floating = false,
+  onDismiss
 }: {
   messages: readonly NativeChatMessage[]
   journalItems: readonly AgentJournalRenderItem[] | undefined
   journalSubmissions: readonly AgentJournalSubmission[] | undefined
   latestTurn: AgentSessionLatestTurn | null | undefined
   worktreeId: string | null
+  floating?: boolean
+  onDismiss?: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const asideRef = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    if (!floating || !onDismiss) {
+      return
+    }
+    const onPointerDown = (event: PointerEvent): void => {
+      if (!(event.target instanceof Element)) {
+        return
+      }
+      if (
+        asideRef.current?.contains(event.target) ||
+        event.target.closest(
+          '[data-native-chat-activity-toggle], [role="menu"], [role="dialog"], [role="alertdialog"]'
+        )
+      ) {
+        return
+      }
+      onDismiss()
+    }
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key !== 'Escape') {
+        return
+      }
+      if (document.querySelector('[role="menu"], [role="dialog"], [role="alertdialog"]')) {
+        return
+      }
+      event.preventDefault()
+      onDismiss()
+      requestAnimationFrame(() =>
+        document.querySelector<HTMLElement>('[data-native-chat-activity-toggle]')?.focus()
+      )
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [floating, onDismiss])
   return (
     <aside
+      ref={asideRef}
       aria-label={t('components.native-chat.activity.panel', 'Session activity')}
-      className="scrollbar-sleek flex w-[290px] shrink-0 flex-col gap-1 overflow-y-auto border-l border-chat-composer-border bg-chat-canvas px-4 pt-[calc(var(--orca-pane-title-height)+var(--spacing)*3)] pb-3"
+      data-floating={floating ? 'true' : undefined}
+      className={cn(
+        'scrollbar-sleek flex flex-col overflow-y-auto border-chat-composer-border bg-chat-canvas',
+        floating
+          ? 'absolute top-[calc(var(--orca-pane-title-height)+var(--spacing)*1.5)] right-1.5 z-40 w-fit max-w-[calc(100%-var(--spacing)*3)] max-h-[calc(100%-var(--orca-pane-title-height)-var(--spacing)*4)] gap-3 rounded-xl border p-4 shadow-floating'
+          : 'w-[290px] shrink-0 gap-1 border-l px-4 pt-[calc(var(--orca-pane-title-height)+var(--spacing)*3)] pb-3'
+      )}
     >
       {worktreeId ? <EnvironmentSection worktreeId={worktreeId} /> : null}
       <OutputsSection

@@ -5,7 +5,7 @@ import type {
 } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import type { AgentSessionLatestTurn } from '../../../../../shared/agent-session/agent-session-wire'
 import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
-import { useContext, useMemo } from 'react'
+import { useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { NativeChatActivityPanel } from './NativeChatActivityPanel'
 import { useNativeChatActivityOpen } from './native-chat-activity-open'
 import { ChatDockSurface } from '../dock-zones/ChatDockSurface'
@@ -26,6 +26,8 @@ export type NativeChatActivityController = {
   backgroundTaskInventory?: AgentSessionBackgroundTaskState | null
 }
 
+const ACTIVITY_PANEL_FLOATING_WIDTH = 760
+
 /** Splits the chat surface into the conversation column and the toggleable activity column. */
 export function NativeChatActivityFrame({
   controller,
@@ -36,7 +38,24 @@ export function NativeChatActivityFrame({
   worktreeId: string | null
   children: React.ReactNode
 }): React.JSX.Element {
-  const [open] = useNativeChatActivityOpen()
+  const [open, setOpen] = useNativeChatActivityOpen()
+  const frameRef = useRef<HTMLDivElement | null>(null)
+  const [frameWidth, setFrameWidth] = useState(Number.POSITIVE_INFINITY)
+  useLayoutEffect(() => {
+    const frame = frameRef.current
+    if (!frame || typeof ResizeObserver === 'undefined') {
+      return
+    }
+    setFrameWidth(frame.getBoundingClientRect().width)
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) {
+        setFrameWidth(entry.contentRect.width)
+      }
+    })
+    observer.observe(frame)
+    return () => observer.disconnect()
+  }, [])
+  const dismissActivity = useCallback(() => setOpen(false), [setOpen])
   // A side chat drawn in the side panel must not draw that panel again inside itself.
   const embedded = useContext(NativeChatEmbeddedSideChatContext)
   const viewTab = useContext(NativeChatViewTabContext)
@@ -48,8 +67,9 @@ export function NativeChatActivityFrame({
   if (embedded) {
     return <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
   }
+  const floating = frameWidth < ACTIVITY_PANEL_FLOATING_WIDTH
   const center = (
-    <div className="relative flex min-h-0 min-w-0 flex-1 flex-row">
+    <div ref={frameRef} className="relative flex min-h-0 min-w-0 flex-1 flex-row">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
       {open ? (
         <NativeChatActivityPanel
@@ -58,6 +78,8 @@ export function NativeChatActivityFrame({
           journalSubmissions={controller.submissions}
           latestTurn={controller.latestTurn}
           worktreeId={worktreeId}
+          floating={floating}
+          onDismiss={dismissActivity}
         />
       ) : null}
     </div>

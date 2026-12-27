@@ -142,6 +142,7 @@ export function NativeChatPaneHeader({
               size="icon-xs"
               aria-label={activityLabel}
               aria-pressed={activityOpen}
+              data-native-chat-activity-toggle=""
               onClick={(event) => {
                 event.stopPropagation()
                 setActivityOpen((open) => !open)
