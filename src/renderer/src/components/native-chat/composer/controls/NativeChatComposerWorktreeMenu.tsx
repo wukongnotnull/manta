@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CaretDown, Laptop, Sparkle } from '@phosphor-icons/react'
+import { CaretDown, Sparkle } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
@@ -275,8 +275,6 @@ export function NativeChatComposerWorktreeMenu({
         ) : (
           <Sparkle className="size-3 shrink-0" aria-hidden />
         )
-      ) : headerStyle && kind === 'main' ? (
-        <Laptop className="size-3.5 shrink-0" aria-hidden />
       ) : (
         <WorktreeSplitIcon className={headerStyle ? 'size-3.5 shrink-0' : 'size-3 shrink-0'} />
       )}

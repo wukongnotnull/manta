@@ -118,7 +118,7 @@ export function NewSessionWorktreePicker({
           data-new-session-worktree-trigger=""
           className={TRIGGER_LAYOUT_CLASS}
         >
-          {isNewWorktree || isExistingWorktree ? (
+          {isGitProject ? (
             <WorktreeSplitIcon className="size-3.5 shrink-0" />
           ) : (
             <Laptop className="size-3.5 shrink-0" aria-hidden />
@@ -152,7 +152,11 @@ export function NewSessionWorktreePicker({
                 setOpen(false)
               }}
             >
-              <Laptop className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+              {isGitProject ? (
+                <WorktreeSplitIcon className="size-3.5 shrink-0 text-muted-foreground" />
+              ) : (
+                <Laptop className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+              )}
               <span className="min-w-0 flex-1 truncate">{checkoutLabel}</span>
               {!isGitProject || worktreeMode.kind === 'local-checkout' ? (
                 <Check className="size-3.5 shrink-0 text-foreground" aria-hidden />

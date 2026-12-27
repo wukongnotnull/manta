@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Check, Laptop, MagnifyingGlass as Search } from '@phosphor-icons/react'
+import { Check, MagnifyingGlass as Search } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -68,7 +68,7 @@ export function NativeChatHeaderWorktreePopoverBody({
           aria-pressed={isLocalSelected}
           onClick={onSelectLocalCheckout}
         >
-          <Laptop className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+          <WorktreeSplitIcon className="size-3.5 shrink-0 text-muted-foreground" />
           <span className="min-w-0 flex-1 truncate">
             {t('components.newSession.worktree.mainWorktree', 'Main worktree')}
           </span>
