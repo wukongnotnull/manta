@@ -34,11 +34,12 @@ import type { EditorReloadUi } from '../../external-changes/reload-from-disk/edi
 import { appStoreActions } from '@/store/actions'
 import { useAppStore } from '@/store'
 import { dispatchWorkspaceTabCommand } from '@/lib/workspace/tabs/workspace-tab-commands'
+import { ownWorkspaceEntries } from '@/lib/workspace/ownership/own-workspace-entries'
 
 function closeWorkspaceTabById(tabId: string): void {
   // Why: an external file's tab can sit in a workspace other than the file's own.
-  const worktreeId = Object.entries(useAppStore.getState().unifiedTabsByWorktree).find(([, tabs]) =>
-    tabs.some((tab) => tab.id === tabId)
+  const worktreeId = ownWorkspaceEntries(useAppStore.getState().unifiedTabsByWorktree).find(
+    ([, tabs]) => tabs.some((tab) => tab.id === tabId)
   )?.[0]
   if (worktreeId) {
     dispatchWorkspaceTabCommand({ type: 'close', target: { kind: 'tab', worktreeId, tabId } })
