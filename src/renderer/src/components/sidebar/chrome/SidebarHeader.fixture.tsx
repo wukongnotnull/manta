@@ -52,3 +52,20 @@ function projectsHeader(folded: boolean) {
 /** Hover or tab into a heading to reveal the overlaid controls. */
 export const folded = projectsHeader(true)
 export const open = projectsHeader(false)
+
+export const groupAndSortMenuOpen = defineFixture({
+  width: 540,
+  store: {
+    groupBy: 'repo',
+    sidebarBody: 'workspaces'
+  },
+  render: () => <Header width={280} />,
+  interact: async (frame) => {
+    const trigger = frame.querySelector<HTMLButtonElement>('button[aria-label="Group and sort"]')
+    if (!trigger) {
+      throw new Error('Group and sort trigger missing')
+    }
+    trigger.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))
+    await new Promise((resolve) => setTimeout(resolve, 120))
+  }
+})

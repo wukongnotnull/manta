@@ -9,6 +9,7 @@ import {
 import { Popover, PopoverAnchor } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { cn } from '@/lib/class-names'
 
 /** A one-off note anchored to the options button; opening the menu dismisses it. */
 export type SidebarOptionsHint = {
@@ -24,10 +25,14 @@ export function SidebarOptionsPopover({
   preserveWorkspaceBoardOpen = false,
   onMenuOpenChange,
   hint,
+  icon,
+  contentClassName,
   children
 }: {
   ariaLabel: string
   tooltip: string
+  icon?: React.ReactNode
+  contentClassName?: string
   preserveWorkspaceBoardOpen?: boolean
   onMenuOpenChange?: (open: boolean) => void
   hint?: SidebarOptionsHint
@@ -69,7 +74,7 @@ export function SidebarOptionsPopover({
                   aria-label={ariaLabel}
                   data-workspace-board-preserve-open={preserveOpen}
                 >
-                  <SlidersHorizontal className="size-3.5" />
+                  {icon ?? <SlidersHorizontal className="size-3.5" />}
                 </Button>
               </PopoverAnchor>
             </DropdownMenuTrigger>
@@ -83,7 +88,7 @@ export function SidebarOptionsPopover({
             side="right"
             align="start"
             sideOffset={8}
-            className="w-72 pb-2"
+            className={cn('w-72', contentClassName)}
             data-workspace-board-preserve-open={preserveOpen}
           >
             {children}
