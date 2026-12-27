@@ -33,6 +33,7 @@ import { useNativeChatStoreAppearanceStyle } from '@/components/native-chat/appe
 import { ChatDockSurface } from '@/components/native-chat/dock-zones/ChatDockSurface'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
+import { CollapsedSidebarHeaderSpacer } from '@/app-shell/chrome/CollapsedSidebarHeaderSpacer'
 import { NEW_SESSION_DRAFT_SCOPE_KEY, setNewSessionDraftProject } from './new-session-draft-store'
 import { NewSessionSelectorBar } from './NewSessionSelectorBar'
 import { useNewSessionComposerOptions } from './use-new-session-composer-options'
@@ -259,13 +260,7 @@ export default function NewSessionView({
   const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
 
   return (
-    <div
-      data-new-session-view=""
-      className={cn(
-        'absolute inset-0 flex min-h-0 flex-col bg-shell-frame',
-        reserveHeaderSpace && 'pt-9'
-      )}
-    >
+    <div data-new-session-view="" className="absolute inset-0 flex min-h-0 flex-col bg-shell-frame">
       <PaneCard>
         <NativeChatPaneFileDropSurface className="relative flex min-h-0 w-full flex-1 flex-col">
           <div
@@ -288,27 +283,33 @@ export default function NewSessionView({
                 worktreeId={contextWorktreeId ?? null}
               >
                 <div className="relative flex min-w-0 flex-1 flex-col">
-                  <div className="absolute inset-x-0 top-0 z-20 flex h-[var(--orca-pane-title-height)] items-center justify-end border-b border-chat-composer-border px-2">
+                  <div
+                    data-pane-window-header=""
+                    className="absolute inset-x-0 top-0 z-20 flex h-[var(--orca-pane-title-height)] items-center border-b border-chat-composer-border px-2"
+                  >
+                    {reserveHeaderSpace ? <CollapsedSidebarHeaderSpacer /> : null}
                     {!dockVisible ? (
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            type="button"
-                            variant="chat-tool"
-                            size="icon-sm"
-                            aria-label={sidePanelLabel}
-                            aria-pressed={false}
-                            onClick={() =>
-                              appStoreActions.setChatDockVisible(draftDockSessionKey, true)
-                            }
-                          >
-                            <PanelRight className="size-3.5" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent side="bottom" sideOffset={4}>
-                          {sidePanelLabel}
-                        </TooltipContent>
-                      </Tooltip>
+                      <div className="ml-auto flex shrink-0 items-center">
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button
+                              type="button"
+                              variant="chat-tool"
+                              size="icon-sm"
+                              aria-label={sidePanelLabel}
+                              aria-pressed={false}
+                              onClick={() =>
+                                appStoreActions.setChatDockVisible(draftDockSessionKey, true)
+                              }
+                            >
+                              <PanelRight className="size-4" />
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent side="bottom" sideOffset={4}>
+                            {sidePanelLabel}
+                          </TooltipContent>
+                        </Tooltip>
+                      </div>
                     ) : null}
                   </div>
                   <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-y-auto px-3 py-6 sm:px-6">

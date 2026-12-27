@@ -2173,6 +2173,11 @@ body[data-modal-overlay-open]
   margin-right: 0;
 }
 
+.app-shell-frame[data-shell-card][data-shell-workspace-flat] .titlebar-left-floating {
+  border-bottom: none;
+  border-bottom-right-radius: 0;
+}
+
 /* Connected directly to the open right sidebar's 1px left seam: no gap, right border, or right corner radius. */
 [data-shell-card] [data-workspace-shell-content][data-shell-card-right-connected] {
   border-right: none;
@@ -2453,6 +2458,12 @@ body[data-modal-overlay-open]
     .side-activity-bar-windows-inset
   ) {
   background-color: var(--shell-frame);
+}
+
+:root:is([data-window-material], [data-theme-background])
+  .app-shell-frame[data-shell-card][data-shell-workspace-flat]
+  .titlebar-left-floating {
+  background-color: transparent;
 }
 
 :root:is([data-window-material], [data-theme-background])
@@ -3059,7 +3070,7 @@ html.native-shell .app-layout {
     .titlebar-left,
     .right-sidebar-header-drag,
     [data-terminal-focus-release-surface='true'],
-    .pane-title-bar[data-pane-window-header],
+    [data-pane-window-header],
     [data-session-split-header]
   ) {
   -webkit-app-region: no-drag;
