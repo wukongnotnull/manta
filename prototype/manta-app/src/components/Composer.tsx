@@ -382,12 +382,12 @@ export function Composer({
                       },
                       {
                         id: "new-worktree",
-                        label: ui("新建工作区树"),
+                        label: ui("新建工作树"),
                         icon: "git-branch",
-                        onSelect: () => onNotice?.(ui("原型中不支持新建工作区树")),
+                        onSelect: () => onNotice?.(ui("原型中不支持新建工作树")),
                       },
                       SEP,
-                      { type: "label", label: ui("已有工作区树") } as MenuNode,
+                      { type: "label", label: ui("已有工作树") } as MenuNode,
                       ...folderWorktrees.map<MenuNode>((w) => ({
                         id: w.id,
                         label: w.name,

@@ -22814,11 +22814,11 @@
       "worktree": {
         "localCheckout": "本機檢出",
         "mainWorktree": "主工作樹",
-        "newWorktree": "新增工作區樹",
-        "ariaLabel": "工作區樹",
-        "gitOnlyHint": "工作區樹僅適用於 Git 存放庫",
-        "noCommitsHint": "請先建立初始提交後再使用工作區樹",
-        "existingHeading": "現有工作區樹",
+        "newWorktree": "新增工作樹",
+        "ariaLabel": "工作樹",
+        "gitOnlyHint": "工作樹僅適用於 Git 存放庫",
+        "noCommitsHint": "請先建立初始提交後再使用工作樹",
+        "existingHeading": "現有工作樹",
         "externalBadge": "外部"
       },
       "branch": {

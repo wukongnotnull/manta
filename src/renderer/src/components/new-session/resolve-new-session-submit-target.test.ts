@@ -43,7 +43,7 @@ describe('resolveNewSessionWorktreeLaunchRoute', () => {
       agent: 'antigravity',
       repoId: 'repo-1',
       hostId: 'local',
-      prompt: '测试新建工作区树'
+      prompt: '测试新建工作树'
     })
 
     expect(route).toBe('structured-native-chat')

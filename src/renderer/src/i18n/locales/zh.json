@@ -21778,10 +21778,10 @@
         "localCheckout": "本地检出",
         "mainWorktree": "主工作树",
         "newWorktree": "新建工作树",
-        "ariaLabel": "工作区树",
-        "gitOnlyHint": "工作区树仅适用于 Git 仓库",
-        "noCommitsHint": "请先创建初始提交后再使用工作区树",
-        "existingHeading": "已有工作区树",
+        "ariaLabel": "工作树",
+        "gitOnlyHint": "工作树仅适用于 Git 仓库",
+        "noCommitsHint": "请先创建初始提交后再使用工作树",
+        "existingHeading": "已有工作树",
         "externalBadge": "外部"
       },
       "branch": {
