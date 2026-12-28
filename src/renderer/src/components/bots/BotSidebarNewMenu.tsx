@@ -56,12 +56,7 @@ export function BotSidebarNewMenu({
           {newLabel}
         </TooltipContent>
       </Tooltip>
-      <DropdownMenuContent
-        side="bottom"
-        align="start"
-        sideOffset={6}
-        className="min-w-[164px] rounded-[10px] p-1"
-      >
+      <DropdownMenuContent side="bottom" align="start" sideOffset={6} className="min-w-[164px]">
         {/* New bot opens its dialog on click or Enter; hover or › shows the other ways to add one. */}
         <DropdownMenuSub>
           <DropdownMenuSubTrigger
@@ -78,7 +73,7 @@ export function BotSidebarNewMenu({
           >
             {newBotLabel}
           </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent sideOffset={8} className="min-w-[176px] rounded-[10px] p-1">
+          <DropdownMenuSubContent sideOffset={8} className="min-w-[176px]">
             <DropdownMenuItem onSelect={onNewBot}>
               {t('bots.section.startFromScratch', 'Start from scratch')}
             </DropdownMenuItem>

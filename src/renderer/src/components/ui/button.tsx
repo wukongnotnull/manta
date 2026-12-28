@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import * as Slot from 'radix-ui/slot'
 
 import { cn } from '@/lib/class-names'
-import { SELECT_FIELD_CLASS } from './field-surface'
+import { FIELD_SURFACE_CLASS, SELECT_FIELD_CLASS } from './field-surface'
 
 const primaryButtonClasses = 'bg-control-fill text-control-ink hover:bg-control-hover'
 const secondaryButtonClasses =
@@ -32,6 +32,8 @@ const buttonVariants = cva(
       variant: {
         default: primaryButtonClasses,
         combobox: SELECT_FIELD_CLASS,
+        // Borderless filled value field, for selectors that read like an input.
+        field: `${FIELD_SURFACE_CLASS} justify-between font-normal hover:bg-control-field/85`,
         'picker-item':
           'w-full min-w-0 justify-start text-left font-normal whitespace-normal wrap-anywhere hover:bg-accent aria-expanded:bg-accent data-[picker-highlighted=true]:bg-accent aria-pressed:bg-selected aria-pressed:font-medium focus-visible:ring-inset',
         'composer-primary': `${primaryButtonClasses} ${composerDisabledButtonClasses}`,
@@ -159,6 +161,7 @@ const buttonVariants = cva(
       },
       size: {
         default: 'h-8 px-3',
+        field: 'h-8 px-2.5',
         'picker-item': 'h-auto min-h-7 gap-2 rounded-lg px-2.5 py-1.5 text-xs',
         'picker-field': 'h-auto min-h-9 gap-2 px-3 py-2',
         xxs: 'h-5 gap-1 rounded-sm px-1.5 text-2xs',
@@ -194,6 +197,8 @@ const buttonVariants = cva(
         'send-notes': 'h-7 gap-1.5 rounded-md px-2.5 text-xs font-medium has-[>svg]:px-2.5',
         'send-notes-sm': 'h-6 gap-1.5 rounded-md px-2.5 text-xs font-medium has-[>svg]:px-2.5',
         menu: 'h-8 gap-2 px-2 py-1.5 text-xs leading-5',
+        // Button row with the type and rhythm of a dropdown menu item.
+        'menu-item': 'h-8 gap-1.5 px-2 text-footnote leading-4 font-normal',
         // A launch-menu row's label segment, matching DropdownMenuItem's `launch` rows.
         'menu-launch': 'h-9 gap-2 px-2 text-footnote leading-4',
         // A sidebar navigation row with a trailing icon action.
@@ -201,6 +206,7 @@ const buttonVariants = cva(
           'h-9 w-full justify-start gap-[9px] rounded-lg px-2.5 pr-9 text-[13.5px] leading-5',
         lg: 'h-10 gap-2 rounded-xl px-[18px] text-sm',
         icon: 'size-8',
+        'icon-xxs': "size-5 rounded-md [&_svg:not([class*='size-'])]:size-3",
         'icon-xs': "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         // The dictation pill's round finish button.
         'icon-xs-round': "size-6 rounded-full [&_svg:not([class*='size-'])]:size-3",

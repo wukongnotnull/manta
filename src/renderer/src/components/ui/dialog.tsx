@@ -264,7 +264,11 @@ function DialogContent({
   )
 }
 
-function DialogHeader({ className, ...props }: React.ComponentProps<'div'>) {
+function DialogHeader({
+  className,
+  variant = 'default',
+  ...props
+}: React.ComponentProps<'div'> & { variant?: 'default' | 'edge' }) {
   const { unified, hasCloseButton } = useDialogLayout()
   return (
     <div
@@ -272,6 +276,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<'div'>) {
       className={cn(
         'flex flex-col gap-2 text-center sm:text-left',
         unified && 'gap-0.5 text-left',
+        variant === 'edge' && '-mx-5 border-b border-border px-5 pb-3.5',
         hasCloseButton && '[&>[data-slot=dialog-title]]:pr-8',
         className
       )}
@@ -298,8 +303,8 @@ function DialogFooter({
   showCloseButton?: boolean
   /** Unified layout only: one extra on the left (a link, a ghost action or "Don't ask again"). */
   start?: React.ReactNode
-  /** `bar`: a full-width footer strip with a top divider, for edge-to-edge dialogs (p-0). */
-  variant?: 'default' | 'bar'
+  /** `bar` strips a p-0 dialog; `edge` reaches a standard form dialog's edges. */
+  variant?: 'default' | 'bar' | 'edge'
 }) {
   const t = useTranslate()
   const { unified } = useDialogLayout()
@@ -319,6 +324,7 @@ function DialogFooter({
         className={cn(
           'mt-2 flex flex-wrap items-center gap-2',
           variant === 'bar' && 'mt-0 border-t border-border px-4 py-3',
+          variant === 'edge' && '-mx-5 mt-0 border-t border-border px-5 pt-3.5',
           className
         )}
         {...props}
@@ -354,6 +360,7 @@ function DialogFooter({
       className={cn(
         'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end',
         variant === 'bar' && 'border-t border-border px-4 py-3',
+        variant === 'edge' && '-mx-5 mt-0 border-t border-border px-5 pt-3.5',
         className
       )}
       {...props}

@@ -2,7 +2,6 @@ import React, { useId, useState } from 'react'
 import { CaretDown as ChevronDown, DotsThree as Ellipsis, Plus } from '@phosphor-icons/react'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import StatusIndicator from '@/components/sidebar/workspace-card/surface/StatusIndicator'
-import { REPO_HEADER_ACTION_BUTTON_CLASS } from '@/components/sidebar/worktree-list/rows/repo-header-action-button-class'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -48,9 +47,10 @@ export function BotRowFoldButton({
     : t('bots.chats.fold', 'Fold {{name}}', { name: botName })
   return (
     <span className="inline-flex shrink-0 items-center gap-1">
-      <button
+      <Button
         type="button"
-        className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground/80 outline-none transition-[color,background-color,opacity] hover:bg-accent/50 hover:text-foreground focus-visible:shadow-control-focus"
+        variant="ghost-muted"
+        size="icon-xxs"
         aria-label={label}
         aria-describedby={mark === 'working' ? statusId : undefined}
         aria-expanded={!folded}
@@ -67,7 +67,7 @@ export function BotRowFoldButton({
             folded && '-rotate-90'
           )}
         />
-      </button>
+      </Button>
       {mark === 'working' ? (
         <span id={statusId} className="sr-only">
           {getWorktreeStatusLabel(mark)}
@@ -134,9 +134,8 @@ export function BotRowHeaderActions({
             <DropdownMenuTrigger asChild>
               <Button
                 type="button"
-                variant="ghost"
-                size="icon-xs"
-                className={REPO_HEADER_ACTION_BUTTON_CLASS}
+                variant="ghost-muted"
+                size="icon-xxs"
                 data-bot-row-more-menu=""
                 aria-label={moreLabel}
                 onClick={(event) => event.stopPropagation()}
@@ -173,13 +172,8 @@ export function BotRowHeaderActions({
         <TooltipTrigger asChild>
           <Button
             type="button"
-            variant="ghost"
-            size="icon-xs"
-            className={cn(
-              REPO_HEADER_ACTION_BUTTON_CLASS,
-              offline &&
-                'cursor-not-allowed text-muted-foreground/60 hover:bg-transparent hover:text-muted-foreground/60'
-            )}
+            variant="ghost-muted"
+            size="icon-xxs"
             data-bot-row-new-chat=""
             aria-label={newChatLabel}
             aria-disabled={offline}

@@ -1986,7 +1986,21 @@
         "skillsKept_other": "{{kept}}/{{count}} skills",
         "skills_one": "{{count}} skill",
         "skills_other": "{{count}} skills"
-      }
+      },
+      "shapeArch": "House",
+      "shapeBean": "Bean",
+      "shapeCloud": "Cloud",
+      "shapeClover": "Clover",
+      "shapeDroplet": "Droplet",
+      "shapeFlower": "Flower",
+      "shapeHeart": "Heart",
+      "shapeHexagon": "Hexagon",
+      "shapeOrb": "Orb",
+      "shapeSnowflake": "Snowflake",
+      "shapeSparkle": "Sparkle",
+      "shapeSplash": "Splash",
+      "shapeSquare": "Square",
+      "shapeTriangle": "Triangle"
     },
     "notices": {
       "accessAsked": "{{person}} asked to use {{bot}}",
@@ -2031,6 +2045,9 @@
       "matchCount_other": "{{count}} matches",
       "pausedMatches_one": "{{count}} paused match",
       "pausedMatches_other": "{{count}} paused matches"
+    },
+    "section": {
+      "expand": "Expand Bots"
     },
     "settingsView": {
       "memoryFiles_one": "{{count}} file",
@@ -3273,12 +3290,6 @@
           "line_other": "Unsaved edits in {{count}} files will be discarded: {{files}}"
         }
       }
-    }
-  },
-  "dashboard": {
-    "sidebar": {
-      "closeActivity": "Turn off activity view",
-      "openActivity": "View activity"
     }
   },
   "dashboardPopout": {

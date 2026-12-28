@@ -3,7 +3,6 @@ import { DotsThree as Ellipsis } from '@phosphor-icons/react'
 import { callBotRpc } from '@/lib/bot-hosts'
 import { toast } from 'sonner'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
-import { REPO_HEADER_ACTION_BUTTON_CLASS } from '@/components/sidebar/worktree-list/rows/repo-header-action-button-class'
 import { Button } from '@/components/ui/button'
 import { ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu'
 import {
@@ -158,9 +157,8 @@ export function BotGroupRow({
                   <DropdownMenuTrigger asChild>
                     <Button
                       type="button"
-                      variant="ghost"
-                      size="icon-xs"
-                      className={REPO_HEADER_ACTION_BUTTON_CLASS}
+                      variant="ghost-muted"
+                      size="icon-xxs"
                       data-bot-row-more-menu=""
                       aria-label={moreLabel}
                       onClick={(event) => event.stopPropagation()}

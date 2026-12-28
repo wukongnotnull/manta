@@ -99,14 +99,9 @@ export function AgentLaunchPickerTrigger({
           data-agent-launch-picker-trigger="true"
           // Why: the name carries the shown choice, as screen readers and voice control read it.
           aria-label={inline ? undefined : triggerName}
-          variant={triggerStyle === 'filled' && !inline ? 'ghost' : 'outline'}
-          size={inline ? 'xs' : 'default'}
-          className={cn(
-            inline ? 'min-w-0 max-w-full' : 'w-full min-w-0',
-            triggerStyle === 'filled' &&
-              !inline &&
-              'h-9 justify-between gap-2 rounded-lg border border-transparent bg-control-field px-2.5 text-[13px] font-normal shadow-none hover:bg-control-field/85 focus-visible:shadow-control-focus'
-          )}
+          variant={triggerStyle === 'filled' && !inline ? 'field' : 'outline'}
+          size={inline ? 'xs' : triggerStyle === 'filled' ? 'field' : 'default'}
+          className={inline ? 'min-w-0 max-w-full' : 'w-full min-w-0'}
           disabled={disabled || !settled}
           onKeyDown={(event) => {
             if (open) {

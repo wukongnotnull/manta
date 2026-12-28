@@ -73,6 +73,7 @@ export function BotGroupPaneHeader({
       data-pane-window-header=""
       data-active-pane={focused ? '' : undefined}
       data-pane-title-surface={documentDark ? 'dark' : 'light'}
+      data-bot-home-banner-container={group ? '' : undefined}
       style={HEADER_STYLE}
     >
       <div className="flex min-w-0 flex-1 items-center gap-1">
@@ -87,6 +88,7 @@ export function BotGroupPaneHeader({
         </div>
       </div>
       {group ? (
+        // oxlint-disable-next-line manta/shared-controls -- the pill's fluid container-query layout is owned by data-bot-home-banner CSS, not Button chrome.
         <button
           type="button"
           data-bot-home-banner=""

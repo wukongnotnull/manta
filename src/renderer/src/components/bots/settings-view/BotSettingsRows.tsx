@@ -162,6 +162,7 @@ export function SettingsInsetRow({
   const controlsOff = useContext(SettingsControlsOffContext)
   if (onOpen && end === undefined) {
     return (
+      // oxlint-disable-next-line manta/shared-controls -- full-width settings row hit zone with icon, wrapped detail text and chevron; no Button variant models row chrome.
       <button
         type="button"
         data-inset-row=""
@@ -194,6 +195,7 @@ export function SettingsInsetRow({
     >
       {onOpen ? (
         // The text opens the subpage; the control at the end acts on its own.
+        // oxlint-disable-next-line manta/shared-controls -- stretched label hit zone sharing a row with an independent trailing control, not standalone Button chrome.
         <button
           type="button"
           data-settings-page={page}

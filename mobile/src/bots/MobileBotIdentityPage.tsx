@@ -163,7 +163,7 @@ export function MobileBotIdentityPage(props: {
     : [...BOT_AVATAR_COLORS, current]
   const locked = props.disabled || busy
   const colorNames: Record<string, string> = {
-    '#262624': t('bots.picture.colorInk', 'Charcoal'),
+    '#262624': t('bots.picture.colorInk', 'Ink'),
     '#9c6b49': t('bots.picture.colorWalnut', 'Walnut'),
     '#c2594a': t('bots.picture.colorCinnabar', 'Cinnabar'),
     '#c6613f': t('bots.picture.colorTerracotta', 'Terracotta'),

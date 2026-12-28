@@ -34,7 +34,8 @@ import { drawnHostBotSections } from '../../bots/host-bots-cap'
 import type { LastVisitedWorktreeOnHost } from '../../worktree/row-presentation/host-list-highlight'
 import { indexHiddenProjects } from '../../../../src/shared/project/catalog/hidden-projects'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../src/shared/execution-host/execution-host'
-import { useMobileTranslation } from '../../i18n/use-mobile-translation'
+import { useMobileTranslation, useMobileUiLocale } from '../../i18n/use-mobile-translation'
+import { intlLocaleFor } from '../../i18n/ui-intl-locale'
 
 export type HostListSectionsInputs = {
   client: RpcClient | null
@@ -165,6 +166,7 @@ function useFeedHostListSections({
   hidden = false
 }: BaseListInputs): HostListSections {
   const collapsedGroups = useCollapsedGroups(state)
+  const intlLocale = intlLocaleFor(useMobileUiLocale())
   const domains = feed?.kind === 'ready' ? feed.domains : null
   // The catalog installed with the rows; a desktop that predates it answers mobileRelay.projectSections.
   const served = domains?.projectCatalog ?? state.servedProjectSections
@@ -211,6 +213,7 @@ function useFeedHostListSections({
             hostContextOf,
             repoHostIdByRepoId: state.repoHostIdByRepoId,
             search: state.search,
+            intlLocale,
             projectGroups: catalog.projectGroups,
             repos: catalog.repos
           })
@@ -231,6 +234,7 @@ function useFeedHostListSections({
       catalog.projectGroups,
       catalog.repos,
       hiddenProjects,
+      intlLocale,
       displayWorktrees,
       hostContextOf,
       state.view,

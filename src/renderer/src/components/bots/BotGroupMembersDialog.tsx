@@ -224,8 +224,8 @@ export function BotGroupMembersDialog({
   useImperativeHandle(dismissRef, () => dismiss)
   const body = (
     <>
-      <DialogHeader className="-mx-5 shrink-0 border-b border-border px-5 pb-3.5 text-left">
-        <DialogTitle className="mr-6 text-[15px] font-semibold">
+      <DialogHeader variant="edge" className="shrink-0">
+        <DialogTitle>
           {group
             ? t('bots.groups.manageMembers', 'Manage members')
             : t('bots.groups.newGroup', 'New group')}
@@ -253,12 +253,8 @@ export function BotGroupMembersDialog({
           </Label>
           <Input
             id="bot-group-name"
-            variant={group ? 'heading' : 'default'}
-            className={
-              group
-                ? undefined
-                : 'h-9 rounded-lg border-transparent bg-control-field px-3 text-[13px] font-medium shadow-none placeholder:font-normal focus-visible:border-transparent focus-visible:shadow-control-focus focus-visible:ring-0'
-            }
+            variant={group ? 'heading' : 'name'}
+            surface={group ? undefined : 'filled'}
             ref={nameRef}
             data-bot-dialog-name=""
             autoFocus={!dismissRef && !group}
@@ -360,28 +356,26 @@ export function BotGroupMembersDialog({
         </p>
       ) : null}
       <DialogFooter
-        className={
-          group
-            ? '-mx-5 items-center border-t border-border px-5 pt-3.5'
-            : '-mx-5 shrink-0 flex-row flex-wrap items-center justify-end border-t border-border px-5 pt-3.5'
-        }
+        variant="edge"
+        className={group ? 'items-center' : 'shrink-0 flex-row flex-wrap items-center justify-end'}
       >
         {group ? (
-          <Button
-            variant="ghost-destructive"
-            size="sm"
-            className="mr-auto"
-            disabled={saving}
-            onClick={() =>
-              void deleteGroup(group).then((deleted) => {
-                if (deleted) {
-                  onClose()
-                }
-              })
-            }
-          >
-            {t('bots.groups.deleteGroup', 'Delete group')}
-          </Button>
+          <div className="mr-auto">
+            <Button
+              variant="ghost-destructive"
+              size="sm"
+              disabled={saving}
+              onClick={() =>
+                void deleteGroup(group).then((deleted) => {
+                  if (deleted) {
+                    onClose()
+                  }
+                })
+              }
+            >
+              {t('bots.groups.deleteGroup', 'Delete group')}
+            </Button>
+          </div>
         ) : null}
         {missing ? <span className="mr-auto text-xs text-muted-foreground">{missing}</span> : null}
         {group ? (

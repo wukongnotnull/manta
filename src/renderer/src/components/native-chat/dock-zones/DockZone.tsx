@@ -123,6 +123,7 @@ export function DockZone({
     return { tab, file, meta: resolveDockZoneTabMeta(tab, file, t) }
   })
   const iconKeys = tabItems.map(({ meta }) => meta.iconKey)
+  const iconKeysSignature = iconKeys.join('\u001f')
   const tabsSignature = tabItems
     .map(({ tab, meta }) => `${tab.id}:${meta.iconKey}:${meta.label}:${meta.preview}:${meta.dirty}`)
     .join('|')
@@ -143,7 +144,12 @@ export function DockZone({
       const tabWidths = Array.from(measureRow.children, (child) =>
         Math.ceil(child.getBoundingClientRect().width)
       )
-      const next = resolveDockZoneTabDisplayMode({ tabWidths, iconKeys, availableWidth })
+      const measuredIconKeys = iconKeysSignature === '' ? [] : iconKeysSignature.split('\u001f')
+      const next = resolveDockZoneTabDisplayMode({
+        tabWidths,
+        iconKeys: measuredIconKeys,
+        availableWidth
+      })
       setDisplayMode((prev) => (prev === next ? prev : next))
     }
 
@@ -154,9 +160,7 @@ export function DockZone({
     const observer = new ResizeObserver(recompute)
     observer.observe(area)
     return () => observer.disconnect()
-    // iconKeys is fully captured by tabsSignature.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tabsSignature, zoneVisible, reserveLeadingSpace])
+  }, [tabsSignature, iconKeysSignature, zoneVisible, reserveLeadingSpace])
 
   const resizeFallback = t('components.native-chat.dockZones.resize', 'Resize {{zone}} and chat', {
     zone: dockZoneLabel(t, zone)

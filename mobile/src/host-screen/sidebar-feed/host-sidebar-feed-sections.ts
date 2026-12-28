@@ -35,7 +35,6 @@ import { buildProjectGroupSearchScope } from '../../worktree/workspace-list/work
 import { narrowFeedSections } from './narrow-feed-sections'
 import { formatDateGroupLabel } from '../../../../src/shared/sidebar-list/sections/date-groups'
 import { SESSION_STATUS_GROUP_DEFAULT_LABELS } from '../../../../src/shared/sidebar-list/sections/session-status-groups'
-import { getUiIntlLocale } from '../../i18n/ui-intl-locale'
 
 export type HostFeedListSources = {
   rows: readonly HostSectionRow[]
@@ -45,12 +44,14 @@ export type HostFeedListSources = {
   hostContextOf: WorktreeHostContextOf
   repoHostIdByRepoId: ReadonlyMap<string, ExecutionHostId>
   search: string
+  /** The subscribed UI locale, passed in so this pure builder stays React Compiler safe. */
+  intlLocale: string
   projectGroups?: readonly ProjectGroup[]
   repos?: readonly SectionRepo[]
 }
 
 // Clients name Pinned/All/PR lanes themselves; the builder names data headers.
-function headerTitle(row: GroupHeaderRow): string {
+function headerTitle(row: GroupHeaderRow, intlLocale: string): string {
   switch (row.icon.kind) {
     case 'pinned':
       return row.label ?? 'Pinned'
@@ -61,7 +62,7 @@ function headerTitle(row: GroupHeaderRow): string {
     case 'pr-status':
       return row.label ?? PR_GROUP_LABELS[row.icon.prGroup]
     case 'date':
-      return formatDateGroupLabel(row.key, getUiIntlLocale())
+      return formatDateGroupLabel(row.key, intlLocale)
     case 'session-status':
       return row.label ?? SESSION_STATUS_GROUP_DEFAULT_LABELS[row.icon.status]
     case 'project':
@@ -178,7 +179,7 @@ export function buildHostFeedSections(sources: HostFeedListSources): Section[] {
         }
         push({
           ...hostSectionKeys(row.collapseKey ?? row.key, sectionHostId),
-          title: headerTitle(row),
+          title: headerTitle(row, sources.intlLocale),
           count: row.count,
           ...(row.icon.kind === 'pinned' ? { icon: 'pin' as const } : {}),
           ...(row.repo ? { repo: row.repo } : {}),

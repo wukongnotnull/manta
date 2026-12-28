@@ -324,6 +324,7 @@ export function BotPicturePicker({
           <div className="space-y-3 py-1">
             {custom && !custom.mascot ? (
               <div className="flex flex-col items-center gap-2.5 py-1">
+                {/* oxlint-disable-next-line manta/shared-controls -- selectable avatar artwork with a media-tile ring, not a button treatment. */}
                 <button
                   type="button"
                   onClick={() => {

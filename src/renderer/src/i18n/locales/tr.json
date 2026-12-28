@@ -26800,8 +26800,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "Ajan Panosu",
-      "openActivity": "Etkinliği görüntüle",
-      "closeActivity": "Etkinlik görünümünü kapat",
       "sessions": "Oturumlar",
       "workspaces": "Çalışma alanları"
     }
@@ -30996,17 +30994,8 @@
     "new": {
       "fromTemplate": "Şablon",
       "agent": "Ajan",
-      "colorButter": "Tereyağı sarısı",
-      "colorGraphite": "Grafit",
       "colorInk": "Mürekkep",
-      "colorLavender": "Lavanta",
-      "colorMint": "Nane yeşili",
-      "colorPeach": "Şeftali",
-      "colorPink": "Pembe",
-      "colorSage": "Adaçayı yeşili",
       "colorSky": "Gök Mavisi",
-      "colorSlate": "Arduvaz grisi",
-      "colorWhite": "Beyaz",
       "computer": "Bilgisayar",
       "computerAccountHint": "Botun çalıştığı yer; Orca oturumu {{account}} hesabıyla açık.",
       "hostNeedsServer": "Orca sunucusu gerekli",
@@ -31040,19 +31029,7 @@
       "picture": "Resim",
       "previousPicture": "Önceki resim",
       "nextPicture": "Sonraki resim",
-      "pictureMascot": "Maskot {{n}} / {{total}}",
       "pictureUpload": "Resminiz",
-      "pictureOutfit": "Kıyafet",
-      "outfitNone": "Kıyafet yok",
-      "outfitTie": "Kravat",
-      "outfitDetective": "Dedektif",
-      "outfitHardHat": "Baret",
-      "outfitReviewer": "İnceleyen",
-      "outfitNightShift": "Gece vardiyası",
-      "outfitArtist": "Sanatçı",
-      "outfitScientist": "Bilim insanı",
-      "outfitParty": "Parti",
-      "outfitSecurity": "Güvenlik",
       "usingChatDefault": "Sohbet varsayılanınız kullanılıyor. Arka plan çalıştırmaları Ajanlar ayarınızı kullanır.",
       "cancel": "İptal",
       "create": "Oluştur",
@@ -33330,7 +33307,6 @@
         "timedOut": "{{agent}} zamanında yanıt vermedi. Yeniden deneyin.",
         "unavailable": "Kurulu ajanların hiçbiri görsel oluşturamıyor.",
         "failed": "{{agent}} görsel oluşturamadı. Yeniden deneyin.",
-        "face": "Görsel oluştur",
         "agent": "{{agent}} ile oluştur",
         "needsAgent": "Codex veya Grok oturumu gerekir."
       }

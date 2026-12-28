@@ -11,8 +11,7 @@ import {
 } from '@/components/sidebar/host-admission/ssh/AddRemoteHostDialog'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
-import { cn } from '@/lib/class-names'
+import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { useHostBots } from '@/lib/bot-catalog'
 import { handleScreenFormSubmitKey } from '@/lib/keyboard/screen-submit-shortcut'
@@ -278,10 +277,8 @@ export function NewBotDialogBody({
   useImperativeHandle(dismissRef, () => () => handleOpenChange(false))
   const body = (
     <>
-      <DialogHeader className="-mx-5 border-b border-border px-5 pb-3.5">
-        <DialogTitle className="text-[15px] font-semibold">
-          {t('bots.new.title', 'New bot')}
-        </DialogTitle>
+      <DialogHeader variant="edge">
+        <DialogTitle>{t('bots.new.title', 'New bot')}</DialogTitle>
         {shownOrigin ? <DialogDescription>{shownOrigin}</DialogDescription> : null}
       </DialogHeader>
       <form
@@ -297,13 +294,11 @@ export function NewBotDialogBody({
           ) : null}
           <div className="space-y-3">
             <NewBotPictureButton {...pictureButton} onLeaveForSettings={leaveDialog}>
-              <ImeInput
+              <Input
                 ref={nameRef}
                 data-bot-dialog-name=""
-                className={cn(
-                  'h-9 w-full min-w-0 truncate rounded-lg border border-transparent bg-control-field px-3 text-[13px] font-medium text-foreground transition-shadow outline-none placeholder:font-normal placeholder:text-muted-foreground focus-visible:shadow-control-focus',
-                  'aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/30'
-                )}
+                variant="name"
+                surface="filled"
                 aria-label={t('bots.new.name', 'Name')}
                 {...nameField.props}
                 autoComplete="off"

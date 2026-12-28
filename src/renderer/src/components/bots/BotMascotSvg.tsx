@@ -123,9 +123,9 @@ export function BotMascotSvg({
       {shape.path ? (
         <defs>
           <linearGradient id={sheenId} x1="15%" y1="10%" x2="85%" y2="90%">
-            <stop offset="0%" stopColor="#fffaf0" stopOpacity="0.16" />
-            <stop offset="55%" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="100%" stopColor="#141413" stopOpacity="0.1" />
+            <stop offset="0%" stopColor="var(--color-tooltip-foreground)" stopOpacity="0.16" />
+            <stop offset="55%" stopColor="var(--cds-control-ink)" stopOpacity="0" />
+            <stop offset="100%" stopColor="var(--color-tooltip)" stopOpacity="0.1" />
           </linearGradient>
         </defs>
       ) : null}

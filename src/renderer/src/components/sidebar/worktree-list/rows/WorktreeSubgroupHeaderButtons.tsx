@@ -12,7 +12,6 @@ import {
   handleRepoHeaderActionPointerDown,
   stopRepoHeaderKeyboardToggle
 } from './header-event-guards'
-import { REPO_HEADER_ACTION_BUTTON_CLASS } from './repo-header-action-button-class'
 
 const LazyWorktreeSubgroupActionsMenuContent = lazyWithRetry(
   () =>
@@ -47,9 +46,8 @@ export const WorktreeSubgroupHeaderButtons = React.memo(function WorktreeSubgrou
             <DropdownMenuTrigger asChild>
               <Button
                 type="button"
-                variant="ghost"
-                size="icon-xs"
-                className={REPO_HEADER_ACTION_BUTTON_CLASS}
+                variant="ghost-muted"
+                size="icon-xxs"
                 data-repo-header-action=""
                 data-worktree-subgroup-actions-menu-trigger=""
                 aria-label={moreLabel}
@@ -75,9 +73,8 @@ export const WorktreeSubgroupHeaderButtons = React.memo(function WorktreeSubgrou
         <TooltipTrigger asChild>
           <Button
             type="button"
-            variant="ghost"
-            size="icon-xs"
-            className={REPO_HEADER_ACTION_BUTTON_CLASS}
+            variant="ghost-muted"
+            size="icon-xxs"
             data-repo-header-action=""
             data-worktree-subgroup-create-session=""
             aria-label={createLabel}

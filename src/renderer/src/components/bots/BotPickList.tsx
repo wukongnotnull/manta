@@ -2,6 +2,7 @@
 // check that pops in. A filter shows once the list no longer fits at a glance. New group and Import use it.
 import React, { useEffect, useRef } from 'react'
 import { Check, MagnifyingGlass as Search } from '@phosphor-icons/react'
+import { CheckboxIndicator } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { readPrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { useTranslate } from '@/i18n/use-translate'
@@ -41,13 +42,9 @@ export function BotPickFilter({
         )}
       />
       <Input
-        density="compact"
+        density={compact ? undefined : 'compact'}
+        surface={compact ? 'filled' : undefined}
         inset={compact ? 'wideLeadingIcon' : 'leadingIcon'}
-        className={
-          compact
-            ? 'h-8 rounded-lg border-transparent bg-control-field shadow-none focus-visible:border-transparent focus-visible:shadow-control-focus focus-visible:ring-0'
-            : undefined
-        }
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onFocus={onFocus}
@@ -167,20 +164,8 @@ export function BotPickRow({
       </span>
       {trailing}
       {indicator === 'checkbox' ? (
-        <span
-          aria-hidden
-          className={cn(
-            'flex size-4 shrink-0 items-center justify-center rounded-[5px] border transition-colors',
-            on
-              ? 'border-primary bg-primary text-primary-foreground'
-              : 'border-border-strong bg-background/80'
-          )}
-        >
-          {on ? (
-            <span ref={check}>
-              <Check className="size-3" />
-            </span>
-          ) : null}
+        <span ref={check} className="inline-flex shrink-0">
+          <CheckboxIndicator checked={on} />
         </span>
       ) : null}
     </button>

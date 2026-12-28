@@ -111,7 +111,7 @@ export function DockZoneTabCapsule({
         sideOffset={4}
         tone="menu"
         scrollable
-        className="w-[236px] max-w-[calc(100vw-24px)] p-1"
+        className="w-[236px] max-w-[calc(100vw-24px)]"
       >
         <div className="px-2 py-1 text-2xs font-medium text-chat-hint">
           {t('components.native-chat.dockZones.openTabsCount', 'Open tabs ({{count}})', {

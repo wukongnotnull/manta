@@ -23,6 +23,8 @@ const inputVariants = cva('', {
     },
     surface: {
       default: '',
+      // Selector-like controls use the filled field without a compound control edge.
+      filled: '',
       background:
         'bg-background text-foreground placeholder:text-muted-foreground dark:bg-background',
       // A bare text run inside a field that draws its own fill, border and focus ring.

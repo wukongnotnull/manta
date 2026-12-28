@@ -43,7 +43,8 @@ export function NewBotDialogFooter({
   const t = useTranslate()
   return (
     <DialogFooter
-      className="-mx-5 mt-0 shrink-0 border-t border-border px-5 pt-3.5"
+      variant="edge"
+      className="shrink-0"
       start={
         onTemplate ? (
           <Button type="button" variant="ghost" size="sm" disabled={creating} onClick={onTemplate}>

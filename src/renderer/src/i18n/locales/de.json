@@ -26814,8 +26814,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "Agenten-Dashboard",
-      "openActivity": "Aktivität anzeigen",
-      "closeActivity": "Aktivitätsansicht deaktivieren",
       "sessions": "Sitzungen",
       "workspaces": "Arbeitsbereiche"
     }
@@ -30701,7 +30699,6 @@
         "timedOut": "{{agent}} hat zu lange gebraucht. Versuche es erneut.",
         "unavailable": "Kein installierter Agent kann Bilder erzeugen.",
         "failed": "{{agent}} konnte kein Bild erzeugen. Versuche es erneut.",
-        "face": "Bild generieren",
         "agent": "Mit {{agent}} generieren",
         "needsAgent": "Erfordert Anmeldung bei Codex oder Grok."
       }
@@ -31490,27 +31487,7 @@
       "title": "Neuer Bot",
       "pictureColor": "Hintergrundfarbe",
       "pictureColorCustom": "Benutzerdefinierte Farbe",
-      "pictureOutfit": "Outfit",
-      "outfitNone": "Kein Outfit",
-      "outfitTie": "Krawatte",
-      "outfitDetective": "Detektiv",
-      "outfitHardHat": "Schutzhelm",
-      "outfitReviewer": "Reviewer",
-      "outfitNightShift": "Nachtschicht",
-      "outfitArtist": "Künstler",
-      "outfitScientist": "Wissenschaftler",
-      "outfitParty": "Party",
-      "outfitSecurity": "Security",
       "colorSky": "Himmelblau",
-      "colorWhite": "Weiß",
-      "colorLavender": "Lavendel",
-      "colorPink": "Rosa",
-      "colorPeach": "Pfirsich",
-      "colorButter": "Buttergelb",
-      "colorSage": "Salbeigrün",
-      "colorMint": "Mintgrün",
-      "colorSlate": "Schiefergrau",
-      "colorGraphite": "Graphit",
       "colorInk": "Tinte",
       "computer": "Computer",
       "computerAccountHint": "Wo der Bot läuft, bei Orca angemeldet als {{account}}.",
@@ -31531,7 +31508,6 @@
       "picture": "Bild",
       "previousPicture": "Vorheriges Bild",
       "nextPicture": "Nächstes Bild",
-      "pictureMascot": "Maskottchen {{n}} von {{total}}",
       "pictureUpload": "Dein Bild",
       "validation": {
         "addName": "Name eingeben",

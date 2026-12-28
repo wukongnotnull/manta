@@ -44,6 +44,7 @@ export function BotHomeBanner({
     return <div data-bot-home-banner="">{content}</div>
   }
   return (
+    // oxlint-disable-next-line manta/shared-controls -- the pill's fluid container-query layout is owned by data-bot-home-banner CSS, not Button chrome.
     <button
       type="button"
       data-bot-home-banner=""

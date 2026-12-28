@@ -27301,8 +27301,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "Agent Dashboard",
-      "openActivity": "View activity",
-      "closeActivity": "Turn off activity view",
       "sessions": "Sessions",
       "workspaces": "Workspaces"
     }
@@ -31199,7 +31197,6 @@
       "picture": "Picture",
       "previousPicture": "Previous picture",
       "nextPicture": "Next picture",
-      "pictureMascot": "Mascot {{n}} of {{total}}",
       "pictureUpload": "Your image",
       "pictureColor": "Avatar color",
       "pictureColorCustom": "Custom color",
@@ -31231,27 +31228,7 @@
       "colorCactus": "Cactus",
       "colorHeather": "Heather",
       "colorFig": "Fig",
-      "pictureOutfit": "Outfit",
-      "outfitNone": "No outfit",
-      "outfitTie": "Tie",
-      "outfitDetective": "Detective",
-      "outfitHardHat": "Hard hat",
-      "outfitReviewer": "Reviewer",
-      "outfitNightShift": "Night shift",
-      "outfitArtist": "Artist",
-      "outfitScientist": "Scientist",
-      "outfitParty": "Party",
-      "outfitSecurity": "Security",
       "colorSky": "Sky",
-      "colorWhite": "White",
-      "colorLavender": "Lavender",
-      "colorPink": "Pink",
-      "colorPeach": "Peach",
-      "colorButter": "Butter",
-      "colorSage": "Sage",
-      "colorMint": "Mint",
-      "colorSlate": "Slate",
-      "colorGraphite": "Graphite",
       "colorInk": "Ink",
       "computer": "Host",
       "computerAccountHint": "Where the bot runs, signed in to Orca as {{account}}.",
@@ -31728,7 +31705,6 @@
         "timedOut": "{{agent}} took too long. Try again.",
         "unavailable": "No installed agent can make images.",
         "failed": "{{agent}} couldn't make an image. Try again.",
-        "face": "Generate a picture",
         "agent": "Generate with {{agent}}",
         "needsAgent": "Needs Codex or Grok signed in."
       }

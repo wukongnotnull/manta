@@ -22,7 +22,7 @@ export function BotPictureColors({
   const current = (color ?? DEFAULT_BOT_AVATAR_COLOR).toLowerCase()
   const isCustom = !BOT_AVATAR_COLORS.some((swatch) => swatch === current)
   const names: Record<(typeof BOT_AVATAR_COLORS)[number], string> = {
-    '#262624': t('bots.new.colorInk', 'Charcoal'),
+    '#262624': t('bots.new.colorInk', 'Ink'),
     '#9c6b49': t('bots.new.colorWalnut', 'Walnut'),
     '#c2594a': t('bots.new.colorCinnabar', 'Cinnabar'),
     '#c6613f': t('bots.new.colorTerracotta', 'Terracotta'),

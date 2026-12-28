@@ -185,9 +185,9 @@ export function BotChatsTab({
               placeholder={searchLabel}
               aria-label={searchLabel}
               density="compact"
+              surface="filled"
               inset="leadingIcon"
               adornment={entries ? 'trailing' : 'none'}
-              className="border-transparent bg-control-field"
               disabled={offline}
             />
             {entries ? (

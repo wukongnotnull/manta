@@ -66,13 +66,12 @@ div[data-bot-home-banner] {
   text-overflow: ellipsis;
 }
 
-.native-chat-appearance:has(> .pane-title-bar > [data-bot-home-banner]),
-.native-chat-appearance :has(> .pane-title-bar > [data-bot-home-banner]) {
+.pane-title-bar[data-bot-home-banner-container] {
   container: bot-chat-pane / inline-size;
 }
 
 /* The title bar has 2px padding on either side of its 260px content cutoff. */
-@container bot-chat-pane (width > 264px) {
+@container bot-chat-pane (width > 260px) {
   [data-bot-home-banner] {
     display: flex;
   }

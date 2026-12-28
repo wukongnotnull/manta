@@ -25742,8 +25742,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "Agent ダッシュボード",
-      "openActivity": "アクティビティを表示",
-      "closeActivity": "アクティビティビューを閉じる",
       "sessions": "セッション",
       "workspaces": "ワークスペース"
     }
@@ -30892,7 +30890,6 @@
         "timedOut": "{{agent}} の処理に時間がかかりすぎました。もう一度お試しください。",
         "unavailable": "画像を作成できる Agent がインストールされていません。",
         "failed": "{{agent}} が画像を作成できませんでした。もう一度お試しください。",
-        "face": "画像を生成",
         "agent": "{{agent}} で生成",
         "needsAgent": "Codex または Grok へのサインインが必要です。"
       }
@@ -31680,27 +31677,7 @@
       "title": "新規ボット",
       "pictureColor": "背景色",
       "pictureColorCustom": "カスタムカラー",
-      "pictureOutfit": "衣装",
-      "outfitNone": "衣装なし",
-      "outfitTie": "ネクタイ",
-      "outfitDetective": "探偵",
-      "outfitHardHat": "ヘルメット",
-      "outfitReviewer": "レビュアー",
-      "outfitNightShift": "夜勤",
-      "outfitArtist": "アーティスト",
-      "outfitScientist": "科学者",
-      "outfitParty": "パーティー",
-      "outfitSecurity": "セキュリティ",
       "colorSky": "空色",
-      "colorWhite": "白",
-      "colorLavender": "ラベンダー",
-      "colorPink": "ピンク",
-      "colorPeach": "ピーチ",
-      "colorButter": "バター",
-      "colorSage": "セージ",
-      "colorMint": "ミント",
-      "colorSlate": "スレート",
-      "colorGraphite": "グラファイト",
       "colorInk": "インク",
       "computer": "コンピュータ",
       "computerAccountHint": "ボットの実行場所です。Orca には {{account}} としてサインインしています。",
@@ -31721,7 +31698,6 @@
       "picture": "画像",
       "previousPicture": "前の画像",
       "nextPicture": "次の画像",
-      "pictureMascot": "マスコット {{n}}/{{total}}",
       "pictureUpload": "自分の画像",
       "validation": {
         "addName": "名前を入力",

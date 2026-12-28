@@ -258,6 +258,7 @@ export function BotSidebarChatCard({
             </div>
           ) : null}
           {foldable ? (
+            // oxlint-disable-next-line manta/shared-controls -- absolute fold toggle layered over the chat row's own hit target; it shares the row-control treatment, not Button chrome.
             <button
               type="button"
               aria-expanded={open}

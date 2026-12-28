@@ -92,12 +92,23 @@ const CAPTURES_OF_ROLE: Readonly<Record<SyntaxRole, readonly string[]>> = {
     'emphasis.strong'
   ]
 }
+const SYNTAX_ROLES: readonly SyntaxRole[] = [
+  'plain',
+  'comment',
+  'keyword',
+  'string',
+  'number',
+  'func',
+  'type',
+  'attr',
+  'punct'
+]
 const ITALIC_CAPTURES = new Set(['comment', 'comment.doc', 'emphasis'])
 const BOLD_CAPTURES = new Set(['emphasis.strong', 'title'])
 
 function mantaSyntaxTheme(appearance: 'light' | 'dark', palette: SyntaxPalette): Theme {
   const syntax = Object.fromEntries(
-    (Object.keys(CAPTURES_OF_ROLE) as SyntaxRole[]).flatMap((role) =>
+    SYNTAX_ROLES.flatMap((role) =>
       CAPTURES_OF_ROLE[role].map((capture) => [
         capture,
         {

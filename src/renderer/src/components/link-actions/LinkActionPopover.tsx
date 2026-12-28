@@ -36,11 +36,7 @@ function ActionRow({
         : null
 
   return (
-    <Button
-      className="h-8 w-full justify-start gap-1.5 px-2 text-[13px] font-normal"
-      variant="ghost"
-      onClick={onRun}
-    >
+    <Button className="w-full justify-start" variant="ghost" size="menu-item" onClick={onRun}>
       <span className="min-w-0 flex-1 truncate text-left" title={action.label}>
         {action.label}
       </span>

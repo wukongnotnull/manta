@@ -227,13 +227,7 @@ export function BotProjectPicker({
           </span>
         ) : (
           <PopoverTrigger asChild>
-            <Button
-              type="button"
-              disabled={disabled}
-              variant="secondary"
-              size="xs"
-              className="h-7 rounded-lg bg-control-field px-2.5 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
-            >
+            <Button type="button" disabled={disabled} variant="secondary" size="sm">
               <Plus className="size-3.5" />
               <span>{t('bots.new.linkProject', 'Link to a project')}</span>
             </Button>

@@ -147,7 +147,7 @@ export function ComposerWorkspaceCompactPopover({
           side="top"
           sideOffset={6}
           data-composer-workspace-compact-popover=""
-          className="flex w-64 flex-col gap-0.5 p-1.5"
+          className="w-64"
           // Why: nested host/project/worktree/branch pickers portal to body; interacting inside them must keep this panel open.
           onInteractOutside={(event) => {
             const target = event.target
@@ -159,7 +159,7 @@ export function ComposerWorkspaceCompactPopover({
             }
           }}
         >
-          {renderContent()}
+          <div className="flex flex-col gap-0.5">{renderContent()}</div>
         </PopoverContent>
       ) : null}
     </Popover>

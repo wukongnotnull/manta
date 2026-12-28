@@ -120,6 +120,7 @@ export function NativeChatPaneHeader({
       data-pane-window-header=""
       data-active-pane={focused ? '' : undefined}
       data-pane-title-surface={light ? 'light' : 'dark'}
+      data-bot-home-banner-container={bot ? '' : undefined}
       style={HEADER_STYLE}
     >
       <div className="flex min-w-0 flex-1 items-center gap-1">

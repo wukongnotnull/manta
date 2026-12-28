@@ -228,7 +228,7 @@ function BotTemplatesDialogContent({ onClose }: { onClose: () => void }): React.
                     placeholder={t('bots.templates.search', 'Search templates')}
                     aria-label={t('bots.templates.search', 'Search templates')}
                     inset="leadingIcon"
-                    className="border-transparent bg-control-field"
+                    surface="filled"
                   />
                 </div>
                 <div

@@ -27050,8 +27050,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "代理程式儀表板",
-      "openActivity": "檢視活動",
-      "closeActivity": "關閉活動檢視",
       "sessions": "對話",
       "workspaces": "工作區"
     }
@@ -30997,7 +30995,6 @@
         "timedOut": "{{agent}} 耗時過久。請再試一次。",
         "unavailable": "已安裝的代理程式都無法產生圖片。",
         "failed": "{{agent}} 無法產生圖片。請再試一次。",
-        "face": "產生圖片",
         "agent": "使用 {{agent}} 產生",
         "needsAgent": "需要登入 Codex 或 Grok。"
       }
@@ -31786,27 +31783,7 @@
       "title": "新機器人",
       "pictureColor": "背景顏色",
       "pictureColorCustom": "自訂顏色",
-      "pictureOutfit": "服裝",
-      "outfitNone": "無服裝",
-      "outfitTie": "領帶",
-      "outfitDetective": "偵探",
-      "outfitHardHat": "安全帽",
-      "outfitReviewer": "審查員",
-      "outfitNightShift": "夜班",
-      "outfitArtist": "藝術家",
-      "outfitScientist": "科學家",
-      "outfitParty": "派對",
-      "outfitSecurity": "保全",
       "colorSky": "天藍",
-      "colorWhite": "白色",
-      "colorLavender": "薰衣草紫",
-      "colorPink": "粉紅色",
-      "colorPeach": "蜜桃色",
-      "colorButter": "奶油黃",
-      "colorSage": "鼠尾草綠",
-      "colorMint": "薄荷綠",
-      "colorSlate": "石板灰",
-      "colorGraphite": "石墨灰",
       "colorInk": "墨黑",
       "computer": "主機",
       "computerAccountHint": "機器人執行的位置，以 {{account}} 身分登入 Orca。",
@@ -31827,7 +31804,6 @@
       "picture": "圖片",
       "previousPicture": "上一張圖片",
       "nextPicture": "下一張圖片",
-      "pictureMascot": "吉祥物 {{n}}/{{total}}",
       "pictureUpload": "你的圖片",
       "validation": {
         "addName": "新增名稱",

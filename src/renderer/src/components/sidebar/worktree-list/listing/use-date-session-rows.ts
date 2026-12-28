@@ -100,13 +100,14 @@ export function useSidebarSessionDisplayRows(args: {
   sortBy: WorkspaceSortBy
   sortDirection: WorkspaceSortDirection
 }): { rows: RenderRow[]; collapseKeys: string[]; emptySessions: boolean } {
-  const { groupBy, repoMap, collapsedGroups, sortBy, sortDirection } = args
+  const { groupBy, repoMap, collapsedGroups, sortBy, sortDirection, worktrees, folderWorkspaces } =
+    args
   const isSessionGroupMode = groupBy === 'date' || groupBy === 'workspace-status'
   const projectSessionRows = useProjectSessionRows(args.markedSectionRows, groupBy, collapsedGroups)
   const { allWorktrees, sessionRows } = useVisibleRootSessionRows({
     active: isSessionGroupMode,
-    worktrees: args.worktrees,
-    folderWorkspaces: args.folderWorkspaces
+    worktrees,
+    folderWorkspaces
   })
   const groupedSessionRows = useMemo(() => {
     if (groupBy === 'date') {

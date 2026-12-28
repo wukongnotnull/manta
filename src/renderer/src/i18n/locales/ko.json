@@ -25759,8 +25759,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "에이전트 대시보드",
-      "openActivity": "활동 보기",
-      "closeActivity": "활동 보기 닫기",
       "sessions": "세션",
       "workspaces": "워크스페이스"
     }
@@ -30853,7 +30851,6 @@
         "timedOut": "{{agent}}이(가) 너무 오래 걸렸습니다. 다시 시도하세요.",
         "unavailable": "이미지를 만들 수 있는 설치된 에이전트가 없습니다.",
         "failed": "{{agent}}이(가) 이미지를 만들지 못했습니다. 다시 시도하세요.",
-        "face": "사진 생성",
         "agent": "{{agent}}(으)로 생성",
         "needsAgent": "Codex 또는 Grok 로그인이 필요합니다."
       }
@@ -31642,27 +31639,7 @@
       "title": "새 봇",
       "pictureColor": "배경색",
       "pictureColorCustom": "사용자 지정 색상",
-      "pictureOutfit": "의상",
-      "outfitNone": "의상 없음",
-      "outfitTie": "넥타이",
-      "outfitDetective": "탐정",
-      "outfitHardHat": "안전모",
-      "outfitReviewer": "리뷰어",
-      "outfitNightShift": "야간 근무",
-      "outfitArtist": "아티스트",
-      "outfitScientist": "과학자",
-      "outfitParty": "파티",
-      "outfitSecurity": "보안 요원",
       "colorSky": "하늘색",
-      "colorWhite": "흰색",
-      "colorLavender": "라벤더색",
-      "colorPink": "분홍색",
-      "colorPeach": "복숭아색",
-      "colorButter": "버터색",
-      "colorSage": "세이지색",
-      "colorMint": "민트색",
-      "colorSlate": "슬레이트색",
-      "colorGraphite": "흑연색",
       "colorInk": "잉크색",
       "computer": "호스트",
       "computerAccountHint": "Orca에 {{account}}(으)로 로그인한 상태에서 봇이 실행되는 위치입니다.",
@@ -31683,7 +31660,6 @@
       "picture": "사진",
       "previousPicture": "이전 사진",
       "nextPicture": "다음 사진",
-      "pictureMascot": "마스코트 {{total}}개 중 {{n}}",
       "pictureUpload": "내 이미지",
       "validation": {
         "addName": "이름을 입력하세요",

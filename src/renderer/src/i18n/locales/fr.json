@@ -26825,8 +26825,6 @@
   "dashboard": {
     "sidebar": {
       "dashboardLabel": "Tableau de bord des agents",
-      "openActivity": "Afficher l'activité",
-      "closeActivity": "Désactiver la vue des activités",
       "sessions": "Sessions",
       "workspaces": "Espaces de travail"
     }
@@ -31973,15 +31971,6 @@
       "pictureColor": "Couleur d’arrière-plan",
       "pictureColorCustom": "Couleur personnalisée",
       "colorSky": "Azur",
-      "colorWhite": "Blanc",
-      "colorLavender": "Lavande",
-      "colorPink": "Rose",
-      "colorPeach": "Pêche",
-      "colorButter": "Beurre",
-      "colorSage": "Sauge",
-      "colorMint": "Menthe",
-      "colorSlate": "Ardoise",
-      "colorGraphite": "Graphite",
       "colorInk": "Encre",
       "computer": "Ordinateur",
       "computerAccountHint": "Où le bot s’exécute, connecté à Orca en tant que {{account}}.",
@@ -32002,7 +31991,6 @@
       "picture": "Image",
       "previousPicture": "Image précédente",
       "nextPicture": "Image suivante",
-      "pictureMascot": "Mascotte {{n}} sur {{total}}",
       "pictureUpload": "Votre image",
       "validation": {
         "addName": "Ajoutez un nom",
@@ -32035,17 +32023,6 @@
         "needsApps_many": "Nécessite {{count}} apps",
         "setUpInFirstChat": "À configurer dans le premier chat"
       },
-      "pictureOutfit": "Tenue",
-      "outfitNone": "Aucune tenue",
-      "outfitTie": "Cravate",
-      "outfitDetective": "Détective",
-      "outfitHardHat": "Casque de chantier",
-      "outfitReviewer": "Relecteur",
-      "outfitNightShift": "Équipe de nuit",
-      "outfitArtist": "Artiste",
-      "outfitScientist": "Scientifique",
-      "outfitParty": "Fête",
-      "outfitSecurity": "Sécurité",
       "identityWatches": "Surveille {{what}}",
       "identityReports": "Rapporte {{what}}",
       "wslSetupFailedShort": "La configuration n’a pas abouti",
@@ -34138,7 +34115,6 @@
         "timedOut": "{{agent}} a mis trop de temps. Réessayez.",
         "unavailable": "Aucun agent installé ne peut créer d’images.",
         "failed": "{{agent}} n’a pas pu créer d’image. Réessayez.",
-        "face": "Générer une image",
         "agent": "Générer avec {{agent}}",
         "needsAgent": "Nécessite d’être connecté à Codex ou Grok."
       }
