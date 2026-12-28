@@ -23507,7 +23507,11 @@
         "detachedCommit": "提交 {{head}}（非分支）",
         "turnWorking": "请等待此聊天回合完成",
         "mainCheckout": "主工作树",
-        "worktree": "工作树"
+        "worktree": "工作树",
+        "host": "主机",
+        "folder": "文件夹",
+        "branch": "分支",
+        "compactTriggerLabel": "工作区环境"
       },
       "explicitChatWindows": "此智能体的聊天暂不支持 Windows。请改为在终端中打开",
       "fork": {

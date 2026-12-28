@@ -23,6 +23,7 @@ export function NewSessionHostPicker({
   selectedHostId,
   locked = false,
   connectingHostId = null,
+  labelClassName,
   onSelectHost,
   onConnectHost,
   onAddRemoteHost
@@ -31,6 +32,7 @@ export function NewSessionHostPicker({
   selectedHostId: ExecutionHostId
   locked?: boolean
   connectingHostId?: ExecutionHostId | null
+  labelClassName?: string
   onSelectHost: (hostId: ExecutionHostId) => void
   onConnectHost: (host: NewSessionHostOption) => void
   onAddRemoteHost: () => void
@@ -63,7 +65,7 @@ export function NewSessionHostPicker({
       ) : (
         <Server className="size-3.5 shrink-0" aria-hidden />
       )}
-      <span className="min-w-0 truncate">{selectedLabel}</span>
+      <span className={cn('min-w-0 truncate', labelClassName)}>{selectedLabel}</span>
       {selected && !selected.isConnected ? (
         <span
           className={cn(
