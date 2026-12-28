@@ -163,17 +163,17 @@ export function MobileBotIdentityPage(props: {
     : [...BOT_AVATAR_COLORS, current]
   const locked = props.disabled || busy
   const colorNames: Record<string, string> = {
-    '#b3dbf4': t('bots.picture.colorSky', 'Sky'),
-    '#ffffff': t('bots.picture.colorWhite', 'White'),
-    '#c9b8e8': t('bots.picture.colorLavender', 'Lavender'),
-    '#f4c4cf': t('bots.picture.colorPink', 'Pink'),
-    '#f8cfa8': t('bots.picture.colorPeach', 'Peach'),
-    '#f6e3a1': t('bots.picture.colorButter', 'Butter'),
-    '#c5dfb5': t('bots.picture.colorSage', 'Sage'),
-    '#b5e3d8': t('bots.picture.colorMint', 'Mint'),
-    '#8fa3b8': t('bots.picture.colorSlate', 'Slate'),
-    '#3a3f4b': t('bots.picture.colorGraphite', 'Graphite'),
-    '#1f2126': t('bots.picture.colorInk', 'Ink')
+    '#262624': t('bots.picture.colorInk', 'Charcoal'),
+    '#9c6b49': t('bots.picture.colorWalnut', 'Walnut'),
+    '#c2594a': t('bots.picture.colorCinnabar', 'Cinnabar'),
+    '#c6613f': t('bots.picture.colorTerracotta', 'Terracotta'),
+    '#d97757': t('bots.picture.colorClay', 'Clay'),
+    '#d19448': t('bots.picture.colorOchre', 'Ochre'),
+    '#788c5d': t('bots.picture.colorOlive', 'Olive'),
+    '#5f9489': t('bots.picture.colorCactus', 'Cactus'),
+    '#6a9bcc': t('bots.picture.colorSky', 'Sky'),
+    '#8b7fb5': t('bots.picture.colorHeather', 'Heather'),
+    '#c46686': t('bots.picture.colorFig', 'Fig')
   }
   const outfitNames: Record<BotAvatarOutfit, string> = {
     tie: t('bots.picture.outfitTie', 'Tie'),

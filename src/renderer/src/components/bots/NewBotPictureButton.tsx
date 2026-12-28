@@ -8,7 +8,9 @@ import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
+import { parseBotAvatar } from '../../../../shared/bot-avatar'
 import { BotAvatarTile } from './BotAvatar'
+import { BotMascotBitmapTile } from './BotMascotBitmapTile'
 import { BotPictureVeil, useIntakeErrorMessage } from './BotPictureIntakeLine'
 import { BOT_PICTURE_DROP_OUTLINE, BotPicturePicker } from './BotPicturePicker'
 import { useBotAvatarIntakeHost, type BotAvatarIntake } from './use-bot-avatar-intake'
@@ -75,6 +77,7 @@ export function NewBotPictureButton({
     '--new-bot-picture-width':
       dialogWidth === null ? '20rem' : `${dialogWidth - 2 * DIALOG_PADDING_PX}px`
   }
+  const parsedMascot = !picture.shownUpload ? parseBotAvatar(picture.avatar) : null
   return (
     <div ref={rootRef} className="flex flex-wrap items-center gap-x-3">
       {readOnly ?? (
@@ -96,12 +99,20 @@ export function NewBotPictureButton({
               aria-describedby={showReading ? readingId : undefined}
               className="group/picture relative size-16 shrink-0 cursor-pointer rounded-[18px] outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default"
             >
-              <BotAvatarTile
-                src={picture.src}
-                outfit={picture.outfitArt}
-                fallback=""
-                className="size-16 rounded-[inherit] shadow-[0_0_0_3px_var(--dialog-surface)] transition-[filter] group-hover/picture:brightness-95"
-              />
+              {parsedMascot?.kind === 'mascot' ? (
+                <BotMascotBitmapTile
+                  id={parsedMascot.id}
+                  color={picture.color}
+                  className="size-16 rounded-[inherit] shadow-[0_0_0_3px_var(--dialog-surface)] transition-[filter] group-hover/picture:brightness-95"
+                />
+              ) : (
+                <BotAvatarTile
+                  src={picture.src}
+                  outfit={picture.outfitArt}
+                  fallback=""
+                  className="size-16 rounded-[inherit] shadow-[0_0_0_3px_var(--dialog-surface)] transition-[filter] group-hover/picture:brightness-95"
+                />
+              )}
               {line.kind === 'drop' ? (
                 <span className="absolute inset-0 overflow-hidden rounded-[inherit] [&>span]:rounded-[inherit] [&>span]:text-[10px]">
                   <BotPictureVeil />

@@ -29,10 +29,10 @@ export const BOT_MASCOT_IDS = [
 
 export type BotMascotId = (typeof BOT_MASCOT_IDS)[number]
 
-// Retired from the picker; a bot that already has one keeps it.
-const RETIRED_BOT_MASCOT_IDS: readonly BotMascotId[] = ['S2']
+// Retired from the picker; a bot that already has one keeps it and maps to a matching shape.
+const RETIRED_BOT_MASCOT_IDS: readonly BotMascotId[] = ['O1', 'P3', 'Q1', 'R3', 'S2', 'T1']
 
-/** The mascots a new picture is picked from, in carousel order. */
+/** The 14 Grok-inspired bot shapes a new picture is picked from, in grid order. */
 export const PICKABLE_BOT_MASCOT_IDS = BOT_MASCOT_IDS.filter(
   (id) => !RETIRED_BOT_MASCOT_IDS.includes(id)
 )

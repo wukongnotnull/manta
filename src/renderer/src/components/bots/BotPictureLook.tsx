@@ -1,21 +1,17 @@
-// A mascot's look under the picture carousel: its tile color and what it wears.
-import { CoatHanger, Plus } from '@phosphor-icons/react'
-import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible'
+// Color swatches for the Grok-inspired bot avatar picker (6 + 5 centered rows plus custom color).
+import { Plus } from '@phosphor-icons/react'
 import { ColorPicker } from '@/components/ui/color-picker'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-import type { BotMascotId } from '../../../../shared/bot-avatar'
 import {
   BOT_AVATAR_COLORS,
   DEFAULT_BOT_AVATAR_COLOR
 } from '../../../../shared/bots/bot-avatar-color'
-import { BOT_AVATAR_OUTFITS, type BotAvatarOutfit } from '../../../../shared/bots/bot-avatar-outfit'
-import { useBotMascotTileLooks } from './bot-mascot-look'
-import { BotMascotBitmapTile } from './BotMascotBitmapTile'
 
-/** The mascot's tile color: the swatches, then any color. */
-function BotPictureColors({
+const FIRST_ROW_COUNT = 6
+
+export function BotPictureColors({
   color,
   onChange
 }: {
@@ -23,269 +19,90 @@ function BotPictureColors({
   onChange: (color: string | null) => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const current = color ?? DEFAULT_BOT_AVATAR_COLOR
+  const current = (color ?? DEFAULT_BOT_AVATAR_COLOR).toLowerCase()
   const isCustom = !BOT_AVATAR_COLORS.some((swatch) => swatch === current)
   const names: Record<(typeof BOT_AVATAR_COLORS)[number], string> = {
-    '#b3dbf4': t('bots.new.colorSky', 'Sky'),
-    '#ffffff': t('bots.new.colorWhite', 'White'),
-    '#c9b8e8': t('bots.new.colorLavender', 'Lavender'),
-    '#f4c4cf': t('bots.new.colorPink', 'Pink'),
-    '#f8cfa8': t('bots.new.colorPeach', 'Peach'),
-    '#f6e3a1': t('bots.new.colorButter', 'Butter'),
-    '#c5dfb5': t('bots.new.colorSage', 'Sage'),
-    '#b5e3d8': t('bots.new.colorMint', 'Mint'),
-    '#8fa3b8': t('bots.new.colorSlate', 'Slate'),
-    '#3a3f4b': t('bots.new.colorGraphite', 'Graphite'),
-    '#1f2126': t('bots.new.colorInk', 'Ink')
+    '#262624': t('bots.new.colorInk', 'Charcoal'),
+    '#9c6b49': t('bots.new.colorWalnut', 'Walnut'),
+    '#c2594a': t('bots.new.colorCinnabar', 'Cinnabar'),
+    '#c6613f': t('bots.new.colorTerracotta', 'Terracotta'),
+    '#d97757': t('bots.new.colorClay', 'Clay'),
+    '#d19448': t('bots.new.colorOchre', 'Ochre'),
+    '#788c5d': t('bots.new.colorOlive', 'Olive'),
+    '#5f9489': t('bots.new.colorCactus', 'Cactus'),
+    '#6a9bcc': t('bots.new.colorSky', 'Sky'),
+    '#8b7fb5': t('bots.new.colorHeather', 'Heather'),
+    '#c46686': t('bots.new.colorFig', 'Fig')
   }
-  return (
-    <div
-      role="group"
-      aria-label={t('bots.new.pictureColor', 'Background color')}
-      className="contents"
-    >
-      {BOT_AVATAR_COLORS.map((swatch) => (
-        // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
-        <button
-          key={swatch}
-          type="button"
-          aria-label={names[swatch]}
-          aria-pressed={swatch === current}
-          style={{ backgroundColor: swatch }}
-          onClick={() => onChange(swatch === DEFAULT_BOT_AVATAR_COLOR ? null : swatch)}
-          className={cn(
-            'size-4 cursor-pointer rounded-full border border-black/10 outline-none focus-visible:shadow-control-focus dark:border-white/15',
-            swatch === current && 'ring-2 ring-foreground ring-offset-2 ring-offset-popover'
-          )}
-        />
-      ))}
-      {isCustom ? (
-        <span
-          aria-hidden
-          style={{ backgroundColor: current }}
-          className="size-4 rounded-full border border-black/10 ring-2 ring-foreground ring-offset-2 ring-offset-popover dark:border-white/15"
-        />
-      ) : null}
-      <Tooltip>
-        <ColorPicker
-          value={current}
-          onChange={(next) => onChange(next.toLowerCase())}
-          label={t('bots.new.pictureColorCustom', 'Custom color')}
-          selected={isCustom}
-          trigger={
-            <TooltipTrigger asChild>
-              {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
-              <button
-                type="button"
-                aria-label={t('bots.new.pictureColorCustom', 'Custom color')}
-                className="flex size-4 cursor-pointer items-center justify-center rounded-full border border-border bg-muted text-muted-foreground outline-none hover:text-foreground focus-visible:shadow-control-focus"
-              >
-                <Plus className="size-3" />
-              </button>
-            </TooltipTrigger>
-          }
-        />
+
+  const firstRow = BOT_AVATAR_COLORS.slice(0, FIRST_ROW_COUNT)
+  const secondRow = BOT_AVATAR_COLORS.slice(FIRST_ROW_COUNT)
+
+  const renderSwatch = (swatch: (typeof BOT_AVATAR_COLORS)[number]): React.JSX.Element => {
+    const selected = swatch === current
+    return (
+      <Tooltip key={swatch}>
+        <TooltipTrigger asChild>
+          {/* oxlint-disable-next-line manta/shared-controls -- circular color swatch button inside palette grid. */}
+          <button
+            type="button"
+            aria-label={names[swatch]}
+            aria-pressed={selected}
+            style={{ backgroundColor: swatch }}
+            onClick={() => onChange(swatch === DEFAULT_BOT_AVATAR_COLOR ? null : swatch)}
+            className={cn(
+              'size-6 cursor-pointer rounded-full border border-black/10 transition-transform duration-150 outline-none hover:scale-110 active:scale-95 focus-visible:shadow-control-focus dark:border-white/15',
+              selected && 'ring-2 ring-foreground/30 ring-offset-2 ring-offset-popover'
+            )}
+          />
+        </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={4}>
-          {t('bots.new.pictureColorCustom', 'Custom color')}
+          {names[swatch]}
         </TooltipContent>
       </Tooltip>
-    </div>
-  )
-}
+    )
+  }
 
-function OutfitTile({
-  id,
-  color,
-  outfit,
-  label,
-  selected,
-  side,
-  onPick
-}: {
-  id: BotMascotId
-  color: string | null
-  outfit: BotAvatarOutfit | null
-  label: string
-  selected: boolean
-  /** Away from the other row, so the label never covers a tile. */
-  side: 'top' | 'bottom'
-  onPick: () => void
-}): React.JSX.Element {
-  const look = useBotMascotTileLooks(outfit)(id)
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
-        <button
-          type="button"
-          aria-label={label}
-          aria-pressed={selected}
-          onClick={onPick}
-          className={cn(
-            'cursor-pointer rounded-md outline-none focus-visible:shadow-control-focus',
-            selected && 'ring-2 ring-foreground ring-offset-2 ring-offset-popover'
-          )}
-        >
-          <BotMascotBitmapTile
-            id={id}
-            color={color}
-            face={look.face}
-            outfit={look.outfit}
-            className="size-9 rounded-md"
-          />
-        </button>
-      </TooltipTrigger>
-      <TooltipContent side={side} sideOffset={4}>
-        {label}
-      </TooltipContent>
-    </Tooltip>
-  )
-}
-
-const OUTFIT_GRID_COLUMNS = 5
-
-/** What the mascot wears: nothing, then each outfit, shown on the mascot itself. */
-function BotPictureOutfitGrid({
-  id,
-  color,
-  outfit,
-  names,
-  onChange
-}: {
-  id: BotMascotId
-  color: string | null
-  outfit: BotAvatarOutfit | null
-  names: Record<BotAvatarOutfit, string>
-  onChange: (outfit: BotAvatarOutfit | null) => void
-}): React.JSX.Element {
-  const t = useTranslate()
   return (
     <div
       role="group"
-      aria-label={t('bots.new.pictureOutfit', 'Outfit')}
-      className="mx-auto grid w-fit grid-cols-5 gap-2 p-1"
+      aria-label={t('bots.new.pictureColor', 'Avatar color')}
+      className="flex flex-col items-center gap-2.5"
     >
-      <OutfitTile
-        id={id}
-        color={color}
-        outfit={null}
-        label={t('bots.new.outfitNone', 'No outfit')}
-        selected={outfit === null}
-        side="top"
-        onPick={() => onChange(null)}
-      />
-      {BOT_AVATAR_OUTFITS.map((worn, index) => (
-        <OutfitTile
-          key={worn}
-          id={id}
-          color={color}
-          outfit={worn}
-          label={names[worn]}
-          selected={outfit === worn}
-          // "No outfit" fills the first row's first place.
-          side={index < OUTFIT_GRID_COLUMNS - 1 ? 'top' : 'bottom'}
-          onPick={() => onChange(worn)}
-        />
-      ))}
-    </div>
-  )
-}
-
-/** The mascot's look under the carousel: the color row, then the outfits while the avatar's outfit
- *  badge has them open. Either half is absent when the host can't store it. */
-export function BotPictureLook({
-  id,
-  color,
-  onColorChange,
-  outfit,
-  onOutfitChange,
-  outfitsOpen = false,
-  outfitsId
-}: {
-  id: BotMascotId
-  color: string | null
-  onColorChange?: (color: string | null) => void
-  outfit: BotAvatarOutfit | null
-  onOutfitChange?: (outfit: BotAvatarOutfit | null) => void
-  outfitsOpen?: boolean
-  /** The outfit grid's id, for the badge's aria-controls. */
-  outfitsId?: string
-}): React.JSX.Element {
-  const t = useTranslate()
-  const names: Record<BotAvatarOutfit, string> = {
-    tie: t('bots.new.outfitTie', 'Tie'),
-    detective: t('bots.new.outfitDetective', 'Detective'),
-    'hard-hat': t('bots.new.outfitHardHat', 'Hard hat'),
-    reviewer: t('bots.new.outfitReviewer', 'Reviewer'),
-    'night-shift': t('bots.new.outfitNightShift', 'Night shift'),
-    artist: t('bots.new.outfitArtist', 'Artist'),
-    scientist: t('bots.new.outfitScientist', 'Scientist'),
-    party: t('bots.new.outfitParty', 'Party'),
-    security: t('bots.new.outfitSecurity', 'Security')
-  }
-  return (
-    <Collapsible open={outfitsOpen} className="flex flex-col items-center">
-      {onColorChange ? (
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-1">
-          <BotPictureColors color={color} onChange={onColorChange} />
-        </div>
-      ) : null}
-      {onOutfitChange ? (
-        <CollapsibleContent id={outfitsId} animation="height">
-          <div className="pt-1">
-            <BotPictureOutfitGrid
-              id={id}
-              color={color}
-              outfit={outfit}
-              names={names}
-              onChange={onOutfitChange}
-            />
-          </div>
-        </CollapsibleContent>
-      ) : null}
-    </Collapsible>
-  )
-}
-
-/** The outfit badge on the carousel's current mascot: opens the outfits under the color row. */
-export function BotOutfitBadge({
-  open,
-  controls,
-  onOpenChange
-}: {
-  open: boolean
-  controls: string
-  onOpenChange: (open: boolean) => void
-}): React.JSX.Element {
-  const t = useTranslate()
-  const label = t('bots.new.pictureOutfit', 'Outfit')
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
-        <button
-          type="button"
-          aria-label={label}
-          aria-expanded={open}
-          aria-controls={controls}
-          onClick={() => onOpenChange(!open)}
-          // ←/→ would move the carousel, which can drop this badge while it holds focus.
-          onKeyDown={(event) => {
-            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-              event.stopPropagation()
+      <div className="flex items-center justify-center gap-3">{firstRow.map(renderSwatch)}</div>
+      <div className="flex items-center justify-center gap-3">
+        {secondRow.map(renderSwatch)}
+        {isCustom ? (
+          <span
+            aria-hidden
+            style={{ backgroundColor: current }}
+            className="size-6 rounded-full border border-black/10 ring-2 ring-foreground/30 ring-offset-2 ring-offset-popover dark:border-white/15"
+          />
+        ) : null}
+        <Tooltip>
+          <ColorPicker
+            value={current}
+            onChange={(next) => onChange(next.toLowerCase())}
+            label={t('bots.new.pictureColorCustom', 'Custom color')}
+            selected={isCustom}
+            trigger={
+              <TooltipTrigger asChild>
+                {/* oxlint-disable-next-line manta/shared-controls -- custom circular color-picker trigger matching swatch geometry. */}
+                <button
+                  type="button"
+                  aria-label={t('bots.new.pictureColorCustom', 'Custom color')}
+                  className="flex size-6 cursor-pointer items-center justify-center rounded-full border border-border bg-muted text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:shadow-control-focus"
+                >
+                  <Plus className="size-3.5" />
+                </button>
+              </TooltipTrigger>
             }
-          }}
-          className={cn(
-            'flex size-6 cursor-pointer items-center justify-center rounded-full border border-border bg-popover text-muted-foreground shadow-[0_0_0_2px_var(--floating-surface)] outline-none hover:text-foreground focus-visible:shadow-control-focus',
-            open && 'border-foreground bg-foreground text-popover hover:text-popover'
-          )}
-        >
-          <CoatHanger className="size-3.5" />
-        </button>
-      </TooltipTrigger>
-      <TooltipContent side="bottom" sideOffset={4}>
-        {label}
-      </TooltipContent>
-    </Tooltip>
+          />
+          <TooltipContent side="bottom" sideOffset={4}>
+            {t('bots.new.pictureColorCustom', 'Custom color')}
+          </TooltipContent>
+        </Tooltip>
+      </div>
+    </div>
   )
 }
