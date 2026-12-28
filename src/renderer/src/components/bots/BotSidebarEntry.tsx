@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { CaretDown as ChevronDown, GitBranch } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { AttachedWorktreeCards } from '@/components/sidebar/AttachedWorktreeCards'
@@ -101,6 +101,7 @@ export function BotSidebarEntry({
   )
   const entryKey = botSidebarEntryKey(bot)
   const listsUnderRow = !windowMarkerKey && botListsUnderRow({ folded, hostDown: offline })
+  const [hasActiveChatRow, setHasActiveChatRow] = useState(false)
   useBotEntryShortcutWorkersLifecycle(onShortcutWorkersChange, entryKey, listsUnderRow)
   useEffect(() => {
     setBotSidebarChildren(entryKey, {
@@ -136,7 +137,7 @@ export function BotSidebarEntry({
       <BotRow
         bot={bot}
         home={home}
-        isActive={isActive}
+        isActive={isActive && !(listsUnderRow && hasActiveChatRow)}
         onOpen={onOpen}
         windowMarkerKey={windowMarkerKey}
         dragHandle={drag !== undefined && !offline}
@@ -180,6 +181,7 @@ export function BotSidebarEntry({
             onFoldBot={alwaysExpanded ? undefined : () => toggleCollapsedGroup(groupKey)}
             onOpen={onOpen}
             onShortcutWorkersChange={onShortcutWorkersChange}
+            onActiveChatChange={setHasActiveChatRow}
           />
         </div>
       )}
@@ -199,7 +201,8 @@ export function BotSidebarList({
   onFoldBot,
   onOpen,
   allowFold = true,
-  onShortcutWorkersChange
+  onShortcutWorkersChange,
+  onActiveChatChange
 }: {
   bot: Bot
   workspaces: Worktree[]
@@ -212,6 +215,7 @@ export function BotSidebarList({
   onOpen: () => void
   allowFold?: boolean
   onShortcutWorkersChange?: BotWindowEntryWorkersHandler
+  onActiveChatChange?: (active: boolean) => void
 }): React.JSX.Element | null {
   const t = useTranslate()
   const chatTree = useBotOwnChatTree(bot)
@@ -261,6 +265,7 @@ export function BotSidebarList({
         onToggleOlder={toggleOlderChats}
         onOpen={onOpen}
         onShortcutWorkersChange={onShortcutWorkersChange}
+        onActiveChatChange={onActiveChatChange}
       />
     )
   }

@@ -55,7 +55,8 @@ export function BotSidebarChats({
   showOlder,
   onToggleOlder,
   onOpen,
-  onShortcutWorkersChange
+  onShortcutWorkersChange,
+  onActiveChatChange
 }: {
   bot: Bot
   tree: BotChatTree
@@ -73,6 +74,8 @@ export function BotSidebarChats({
   onToggleOlder: () => void
   onOpen: () => void
   onShortcutWorkersChange?: BotWindowEntryWorkersHandler
+  /** Reports whether a visible child chat row in this list is currently active. */
+  onActiveChatChange?: (active: boolean) => void
 }): React.JSX.Element | null {
   const t = useTranslate()
   const { chats, workspaceChats, workspaceChatsByHost: byHost } = tree
@@ -216,6 +219,15 @@ export function BotSidebarChats({
     visibleRootWorkers,
     lineageChildrenByParentIdentity
   )
+
+  const hasActiveChatRow =
+    front !== null &&
+    (recent.some((chatView) => chatView.chat.chatId === front.entityId) ||
+      (showOlder && older.some((chatView) => chatView.chat.chatId === front.entityId)))
+  useLayoutEffect(() => {
+    onActiveChatChange?.(hasActiveChatRow)
+    return () => onActiveChatChange?.(false)
+  }, [hasActiveChatRow, onActiveChatChange])
 
   const notes = useMemo(() => {
     const labels = new Map<string, string>()
