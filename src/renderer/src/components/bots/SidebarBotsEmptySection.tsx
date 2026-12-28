@@ -1,4 +1,5 @@
 import React from 'react'
+import { SidebarSectionExpandButton } from '@/components/sidebar/chrome/SidebarSectionExpandButton'
 import { SidebarSectionHeader } from '@/components/sidebar/SidebarSectionHeader'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -14,6 +15,8 @@ const noop = (): void => {}
  */
 export function SidebarBotsEmptySection({
   reorderable,
+  botsExpanded = false,
+  onToggleBotsExpanded,
   newMenuOpen,
   onNewMenuOpenChange,
   onToggleFold,
@@ -22,6 +25,8 @@ export function SidebarBotsEmptySection({
   onIntent
 }: {
   reorderable: boolean
+  botsExpanded?: boolean
+  onToggleBotsExpanded?: () => void
   newMenuOpen: boolean
   onNewMenuOpenChange: (open: boolean) => void
   onToggleFold: () => void
@@ -53,27 +58,46 @@ export function SidebarBotsEmptySection({
       <SidebarSectionHeader
         title={t('bots.section.title', 'Bots')}
         sectionId="bots"
-        reorderable={reorderable}
-        fold={{
-          collapsed: false,
-          label: t(
-            'bots.section.summary',
-            '{{action}}, {{total}} bots, {{attention}} need you, {{unread}} unread, {{working}} working',
-            { action: collapseLabel, total: 0, attention: 0, unread: 0, working: 0 }
-          ),
-          tooltip: collapseLabel,
-          onToggle: onToggleFold
-        }}
+        reorderable={reorderable && !botsExpanded}
+        flushTop={botsExpanded}
+        fold={
+          botsExpanded
+            ? undefined
+            : {
+                collapsed: false,
+                label: t(
+                  'bots.section.summary',
+                  '{{action}}, {{total}} bots, {{attention}} need you, {{unread}} unread, {{working}} working',
+                  { action: collapseLabel, total: 0, attention: 0, unread: 0, working: 0 }
+                ),
+                tooltip: collapseLabel,
+                onToggle: onToggleFold
+              }
+        }
         actions={
-          // A group needs two bots, so its menu row stays disabled here.
-          <BotSidebarNewMenu
-            open={newMenuOpen}
-            onOpenChange={onNewMenuOpenChange}
-            canCreateGroup={false}
-            onNewBot={openNewBot}
-            onImport={openImport}
-            onNewGroup={noop}
-          />
+          <>
+            {/* A group needs two bots, so its menu row stays disabled here. */}
+            <BotSidebarNewMenu
+              open={newMenuOpen}
+              onOpenChange={onNewMenuOpenChange}
+              canCreateGroup={false}
+              onNewBot={openNewBot}
+              onImport={openImport}
+              onNewGroup={noop}
+            />
+            {onToggleBotsExpanded ? (
+              <SidebarSectionExpandButton
+                expanded={botsExpanded}
+                onToggle={onToggleBotsExpanded}
+                label={
+                  botsExpanded
+                    ? t('sidebar.botsExpand.restore', 'Restore bots position')
+                    : t('sidebar.botsExpand.expand', 'Expand bots to fill sidebar')
+                }
+                dataAttribute="bots"
+              />
+            ) : null}
+          </>
         }
       />
       <div className={cn('flex min-h-0 flex-col')}>

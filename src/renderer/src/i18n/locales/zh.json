@@ -27190,6 +27190,10 @@
     "sessionsExpand": {
       "expand": "展开会话列表覆盖左侧栏",
       "restore": "恢复会话列表原位"
+    },
+    "botsExpand": {
+      "expand": "展开 Bots 列表覆盖左侧栏",
+      "restore": "恢复 Bots 列表原位"
     }
   },
   "editor": {

@@ -1,4 +1,5 @@
 import React from 'react'
+import { SidebarSectionExpandButton } from '@/components/sidebar/chrome/SidebarSectionExpandButton'
 import { SidebarSectionHeader } from '@/components/sidebar/SidebarSectionHeader'
 import { useTranslate } from '@/i18n/use-translate'
 import type { Bot } from '../../../../shared/bot-types'
@@ -14,6 +15,8 @@ import type { useBotCollapseAll } from './use-bot-collapse-all'
 export function BotSidebarSectionHeader({
   windowScoped,
   reorderable,
+  botsExpanded = false,
+  onToggleBotsExpanded,
   collapsed,
   collapseLabel,
   preview,
@@ -37,6 +40,8 @@ export function BotSidebarSectionHeader({
 }: {
   windowScoped: boolean
   reorderable: boolean
+  botsExpanded?: boolean
+  onToggleBotsExpanded?: () => void
   collapsed: boolean
   collapseLabel: string
   preview: { total: number; attention: number; unread: number; working: number }
@@ -59,28 +64,44 @@ export function BotSidebarSectionHeader({
   onNewGroup: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const expandButton = onToggleBotsExpanded ? (
+    <SidebarSectionExpandButton
+      expanded={botsExpanded}
+      onToggle={onToggleBotsExpanded}
+      label={
+        botsExpanded
+          ? t('sidebar.botsExpand.restore', 'Restore bots position')
+          : t('sidebar.botsExpand.expand', 'Expand bots to fill sidebar')
+      }
+      dataAttribute="bots"
+    />
+  ) : null
   return (
     <SidebarSectionHeader
       title={t('bots.section.title', 'Bots')}
       sectionId="bots"
-      reorderable={!windowScoped && reorderable}
-      flushTop={windowScoped}
-      fold={{
-        collapsed,
-        label: t(
-          'bots.section.summary',
-          '{{action}}, {{total}} bots, {{attention}} need you, {{unread}} unread, {{working}} working',
-          {
-            action: collapseLabel,
-            total: preview.total,
-            attention: preview.attention,
-            unread: preview.unread,
-            working: preview.working
-          }
-        ),
-        tooltip: collapseLabel,
-        onToggle: toggleBots
-      }}
+      reorderable={!windowScoped && reorderable && !botsExpanded}
+      flushTop={windowScoped || botsExpanded}
+      fold={
+        botsExpanded
+          ? undefined
+          : {
+              collapsed,
+              label: t(
+                'bots.section.summary',
+                '{{action}}, {{total}} bots, {{attention}} need you, {{unread}} unread, {{working}} working',
+                {
+                  action: collapseLabel,
+                  total: preview.total,
+                  attention: preview.attention,
+                  unread: preview.unread,
+                  working: preview.working
+                }
+              ),
+              tooltip: collapseLabel,
+              onToggle: toggleBots
+            }
+      }
       titleAccessory={
         !collapsed && collapseAll && !searchOpen ? (
           <BotsCollapseAllButton collapseAll={collapseAll} />
@@ -92,7 +113,9 @@ export function BotSidebarSectionHeader({
         ) : null
       }
       actions={
-        collapsed ? null : (
+        collapsed ? (
+          expandButton
+        ) : (
           <>
             {hasEntries || windowScoped ? (
               <BotSidebarHeaderTools
@@ -112,6 +135,7 @@ export function BotSidebarSectionHeader({
               onImport={onImport}
               onNewGroup={onNewGroup}
             />
+            {expandButton}
           </>
         )
       }

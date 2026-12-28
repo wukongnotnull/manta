@@ -227,6 +227,8 @@ export function SidebarBotsSectionGate({
   const empty = (
     <SidebarBotsEmptySection
       reorderable={props.reorderable ?? false}
+      botsExpanded={props.botsExpanded ?? false}
+      onToggleBotsExpanded={props.onToggleBotsExpanded}
       newMenuOpen={newMenuOpen}
       onNewMenuOpenChange={setNewMenuOpen}
       onToggleFold={toggleFold}

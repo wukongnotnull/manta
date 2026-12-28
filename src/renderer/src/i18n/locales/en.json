@@ -510,6 +510,10 @@
     "sessionsExpand": {
       "expand": "Expand sessions to fill sidebar",
       "restore": "Restore sessions position"
+    },
+    "botsExpand": {
+      "expand": "Expand bots to fill sidebar",
+      "restore": "Restore bots position"
     }
   },
   "app": {

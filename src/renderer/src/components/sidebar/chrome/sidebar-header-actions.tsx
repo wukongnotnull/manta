@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { ArrowsInSimple, ArrowsOutSimple, ListChecks, Plus } from '@phosphor-icons/react'
+import { ListChecks, Plus } from '@phosphor-icons/react'
 import { useAppStore } from '@/store'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -14,6 +14,7 @@ import {
   openWorkspaceWindowCreateComposer
 } from '@/lib/workspace/creation/project-window-create-target'
 import { SidebarGroupAndSortMenu } from '../worktree-list/controls/SidebarGroupAndSortMenu'
+import { SidebarSectionExpandButton } from './SidebarSectionExpandButton'
 
 function NewWorkspaceButton({
   preserveWorkspaceBoardOpen,
@@ -148,29 +149,13 @@ function SessionsExpandButton({
     ? t('sidebar.sessionsExpand.restore', 'Restore sessions position')
     : t('sidebar.sessionsExpand.expand', 'Expand sessions to fill sidebar')
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          variant={expanded ? 'muted-field-icon' : 'ghost-muted'}
-          size="icon-xs"
-          type="button"
-          aria-label={label}
-          aria-pressed={expanded}
-          data-sessions-expand-button=""
-          data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
-          onClick={onToggle}
-        >
-          {expanded ? (
-            <ArrowsInSimple className="size-3.5" />
-          ) : (
-            <ArrowsOutSimple className="size-3.5" />
-          )}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent side="bottom" sideOffset={6}>
-        {label}
-      </TooltipContent>
-    </Tooltip>
+    <SidebarSectionExpandButton
+      expanded={expanded}
+      onToggle={onToggle}
+      label={label}
+      dataAttribute="sessions"
+      preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
+    />
   )
 }
 

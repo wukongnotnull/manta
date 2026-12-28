@@ -105,10 +105,16 @@ function Sidebar({
   const agentReadFilter = useAppStoreKey('agentsReadFilter')
   const agentGroupBy = useAppStoreKey('agentsGroupBy')
   const [agentQuery, setAgentQuery] = React.useState('')
-  const [sessionsExpanded, setSessionsExpanded] = React.useState(false)
-  const effectiveSessionsExpanded = !setScoped && sessionsExpanded
+  const [expandedSection, setExpandedSection] = React.useState<'none' | 'sessions' | 'bots'>('none')
+  const effectiveSessionsExpanded = !setScoped && expandedSection === 'sessions'
+  const effectiveBotsExpanded = !setScoped && expandedSection === 'bots'
+  const anySectionExpanded = effectiveSessionsExpanded || effectiveBotsExpanded
   const handleToggleSessionsExpanded = React.useCallback(
-    () => setSessionsExpanded((prev) => !prev),
+    () => setExpandedSection((prev) => (prev === 'sessions' ? 'none' : 'sessions')),
+    []
+  )
+  const handleToggleBotsExpanded = React.useCallback(
+    () => setExpandedSection((prev) => (prev === 'bots' ? 'none' : 'bots')),
     []
   )
   const [agentOptionsTarget, setAgentOptionsTarget] = React.useState<HTMLDivElement | null>(null)
@@ -196,6 +202,7 @@ function Sidebar({
         key="bots"
         projectsCollapsed={effectiveProjectsCollapsed}
         projectsFirst={projectsFirst}
+        expanded={effectiveBotsExpanded}
       >
         <SidebarLoadingBoundary section="bots">
           <MainSidebarBotsSection.WithFallback
@@ -203,12 +210,14 @@ function Sidebar({
             sidebarOpen={sidebarRenderedOpen}
             fallback={<LoadingMarker active={sidebarRenderedOpen} />}
             onOpenBot={closeWorkspaceBoard}
-            reorderable
+            reorderable={!effectiveBotsExpanded}
+            botsExpanded={effectiveBotsExpanded}
+            onToggleBotsExpanded={setScoped ? undefined : handleToggleBotsExpanded}
           />
         </SidebarLoadingBoundary>
       </SidebarBotsSplit>
     ) : null
-  const projectsSection = (
+  const projectsSection = effectiveBotsExpanded ? null : (
     <React.Fragment key="projects">
       <SidebarHeader
         activityBadgeTarget={setAgentBadgeTarget}
@@ -290,6 +299,7 @@ function Sidebar({
           ref={sidebarRef}
           data-sidebar-content-shell=""
           data-sidebar-sessions-expanded={effectiveSessionsExpanded ? 'true' : undefined}
+          data-sidebar-bots-expanded={effectiveBotsExpanded ? 'true' : undefined}
           data-sidebar-tinted={leftSidebarStyle ? '' : undefined}
           data-sidebar-hover-reveal={
             !sidebarOpen && hoverReveal.state !== 'closed' ? hoverReveal.state : undefined
@@ -346,7 +356,7 @@ function Sidebar({
                     />
                   ) : (
                     <>
-                      {effectiveSessionsExpanded ? null : <SidebarNav projectScoped={false} />}
+                      {anySectionExpanded ? null : <SidebarNav projectScoped={false} />}
                       {sections}
                     </>
                   )}
@@ -355,7 +365,7 @@ function Sidebar({
               </DndContext>
 
               {/* Popped-out windows omit setup prompts, update pills, and the bottom settings/footer bar. */}
-              {setScoped || effectiveSessionsExpanded ? null : (
+              {setScoped || anySectionExpanded ? null : (
                 <div className="relative mt-auto shrink-0">
                   <LazySetupScriptPromptCard />
                   <SidebarUpdatePillGate />

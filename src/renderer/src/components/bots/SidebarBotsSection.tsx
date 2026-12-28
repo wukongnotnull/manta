@@ -5,6 +5,8 @@ import { SidebarBotsSectionContent } from './SidebarBotsSectionContent'
 export type SidebarBotsSectionProps = {
   onOpenBot: () => void
   reorderable?: boolean
+  botsExpanded?: boolean
+  onToggleBotsExpanded?: () => void
   /** True inside a popped-out bot or bot-tab window: scopes rows, search, options, and + to this window. */
   windowScoped?: boolean
   /** True inside a popped-out bot chat tab window: omits the Bots section header and ignores inherited filters. */

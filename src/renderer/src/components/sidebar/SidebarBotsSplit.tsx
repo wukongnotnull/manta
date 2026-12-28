@@ -82,11 +82,13 @@ export function SidebarProjectsListSlot({
 export function SidebarBotsSplit({
   projectsCollapsed = false,
   projectsFirst = false,
+  expanded = false,
   children
 }: {
   /** Folded Projects leaves Bots the whole height, with no seam to drag. */
   projectsCollapsed?: boolean
   projectsFirst?: boolean
+  expanded?: boolean
   children: React.ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
@@ -95,7 +97,7 @@ export function SidebarBotsSplit({
   const collapsed = useAppStoreKey('collapsedGroups', (collapsedGroups) =>
     collapsedGroups.has(BOTS_GROUP_KEY)
   )
-  const fillsSidebar = projectsCollapsed && !collapsed
+  const fillsSidebar = expanded || (projectsCollapsed && !collapsed)
   const resizeDirection = projectsFirst ? -1 : 1
   // Set from drag start until the drag ends: only then do applied sizes move the search hold.
   const dragRef = useRef<ResizeStart | null>(null)
@@ -175,7 +177,8 @@ export function SidebarBotsSplit({
       ref={containerRef}
       data-sidebar-bots-split=""
       className={cn(
-        'relative flex min-h-12 flex-col pb-2',
+        'relative flex min-h-12 flex-col',
+        expanded ? 'pb-0' : 'pb-2',
         projectsFirst ? 'scroll-mt-1' : 'scroll-mb-1',
         'has-[>:where([role=status]:not(:empty))]:min-h-22',
         'has-[[data-bot-sidebar-search=single-row]]:min-h-34 has-[[data-bot-sidebar-search=multiple-rows]]:min-h-47',
@@ -183,7 +186,7 @@ export function SidebarBotsSplit({
       )}
     >
       {children}
-      {collapsed || projectsCollapsed ? null : (
+      {expanded || collapsed || projectsCollapsed ? null : (
         <div
           role="separator"
           tabIndex={0}

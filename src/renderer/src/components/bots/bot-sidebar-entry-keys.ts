@@ -7,6 +7,11 @@ import {
 } from '../../../../shared/bots/bot-sidebar-entries'
 import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folder-workspace-types'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
+import { getFolderWorkspaceHostIdentity } from '../../../../shared/folder-workspaces/folder-workspace-worktree'
+import {
+  botPreviewSignal,
+  type BotPreviewFacts
+} from '../../../../shared/bots/bot-collapsed-preview'
 import type { WindowOwnershipLookup } from '../../../../shared/window-ownership/window-ownership-lookup'
 import { getSidebarWorkspaceMarkerWindowKey } from '@/lib/workspace/ownership/window-ownership-index'
 import { sharedBotHostOf } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
@@ -54,4 +59,29 @@ export function poppedOutBotEntryKeys(
         : []
     )
   )
+}
+
+export function collectAsleepBotIds(args: {
+  savedFacts: readonly (BotPreviewFacts & { bot: Bot; home: FolderWorkspace })[]
+  homeWorkersByHostIdentity: ReadonlyMap<string, { workers?: readonly { id: string }[] }>
+  poppedOutEntryKeys: ReadonlySet<string>
+  botWorkspaceId: string | null
+  activeWorkspaceId: string | null
+}): Set<string> {
+  const asleepIds = new Set<string>()
+  for (const fact of args.savedFacts) {
+    const key = botSidebarEntryKey(fact.bot)
+    const workers = args.homeWorkersByHostIdentity.get(
+      getFolderWorkspaceHostIdentity(fact.home)
+    )?.workers
+    if (
+      botPreviewSignal(fact) === null &&
+      !args.poppedOutEntryKeys.has(key) &&
+      args.botWorkspaceId !== folderWorkspaceKey(fact.home.id) &&
+      !workers?.some((w) => w.id === args.activeWorkspaceId)
+    ) {
+      asleepIds.add(key)
+    }
+  }
+  return asleepIds
 }
