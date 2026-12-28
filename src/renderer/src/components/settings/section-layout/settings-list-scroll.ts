@@ -113,6 +113,19 @@ export function scrollSettingsSectionToTarget(
   scroller.scrollTo({ top: scroller.scrollTop + delta, behavior })
 }
 
+export function syncSettingsScrollFade(scroller: HTMLElement): void {
+  const above = scroller.scrollTop > 1
+  const below = scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1
+  const fade = above && below ? 'both' : above ? 'top' : below ? 'bottom' : ''
+  if (scroller.dataset.scrollFade !== fade) {
+    if (fade) {
+      scroller.dataset.scrollFade = fade
+    } else {
+      delete scroller.dataset.scrollFade
+    }
+  }
+}
+
 export function scheduleSettingsListReveal(
   target: () => HTMLElement | null,
   onSettled?: () => void

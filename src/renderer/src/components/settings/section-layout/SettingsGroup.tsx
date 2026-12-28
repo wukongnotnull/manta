@@ -3,6 +3,8 @@ import { useComposedRefs } from 'radix-ui/internal'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/class-names'
 import { SettingsSubsectionHeader } from '../form-controls/SettingsFormControls'
+import { syncSettingsScrollFade } from './settings-list-scroll'
+import './settings-group-scroll-fade.css'
 
 // The card's side inset. Content that must span to the card edges cancels it with the bleed
 // class; a bleeding row restores the inset on its own content with the row bleed class.
@@ -241,6 +243,7 @@ function CappedSettingsRows({
     }
     if (!capped) {
       scroller.style.maxHeight = ''
+      delete scroller.dataset.scrollFade
       return
     }
     const leadingRows = (): HTMLElement[] => {
@@ -264,6 +267,7 @@ function CappedSettingsRows({
       const box = next?.getBoundingClientRect()
       const height = box ? box.top + box.height / 2 - rows.getBoundingClientRect().top : 0
       scroller.style.maxHeight = height > 0 ? `${height}px` : ''
+      syncSettingsScrollFade(scroller)
     }
     const readFocusable = (): void =>
       setScrollerFocusable(rows.querySelector(FOCUSABLE_SELECTOR) === null)
@@ -296,6 +300,8 @@ function CappedSettingsRows({
     const children = new MutationObserver(track)
     children.observe(rows, { childList: true })
     track()
+    const onScroll = (): void => syncSettingsScrollFade(scroller)
+    scroller.addEventListener('scroll', onScroll, { passive: true })
     const controls = new MutationObserver(readFocusable)
     controls.observe(rows, {
       childList: true,
@@ -305,6 +311,7 @@ function CappedSettingsRows({
     })
     readFocusable()
     return () => {
+      scroller.removeEventListener('scroll', onScroll)
       children.disconnect()
       controls.disconnect()
       resize.disconnect()

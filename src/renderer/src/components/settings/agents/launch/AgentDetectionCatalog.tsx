@@ -98,6 +98,7 @@ export function AgentDetectionCatalog({
           <SettingsGroup
             key={installed ? 'installed' : 'available'}
             className={agents.length === 0 ? 'hidden' : undefined}
+            bodyClassName="py-1.5"
             title={
               installed ? (
                 <span className="flex flex-wrap items-center gap-2">

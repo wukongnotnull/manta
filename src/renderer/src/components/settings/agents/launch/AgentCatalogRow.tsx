@@ -1,18 +1,10 @@
 import { useId } from 'react'
-import { ArrowSquareOut as ExternalLink, DotsThree as MoreHorizontal } from '@phosphor-icons/react'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
-import { Button } from '../../../ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../ui/tooltip'
 import { Switch } from '../../../ui/switch'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger
-} from '../../../ui/dropdown-menu'
 import { SettingsBadge } from '../../form-controls/SettingsFormControls'
 import {
   type AgentSessionSourceHomeControl,
@@ -32,10 +24,10 @@ import {
 import { agentPermissionChoiceLabel } from '../../../agent/launch-settings/agent-permission-choice-label'
 import { AgentPermissionMenu } from '../../../agent/launch-settings/AgentPermissionMenu'
 import type { AgentPermissionChoiceRow } from '../../../agent/launch-settings/agent-permission-choice-row'
-import { openAppHttpLinkFromAnchor } from '@/lib/browser/navigation/app-http-link-open'
 import type { AgentOpensAs } from '../../../../lib/agent-session/launch/native-chat-provider-choice'
 import { useAgentCatalogRowExpansion } from './agent-catalog-row-expansion'
 import { AgentOpensAsControl } from '../../../agent/launch-settings/AgentChatChoiceControls'
+import { AgentRowActionsMenu } from './AgentRowActionsMenu'
 import { AgentRowDetailsToggle } from './AgentRowDetailsToggle'
 import { acpChatCommandIgnoringTerminal } from '../../../../../../shared/agent-launch/catalog/acp-chat-command-display'
 
@@ -130,18 +122,16 @@ export function AgentCatalogRow({
         { agent: label, command: chatCommand }
       )
     : undefined
+  const mutedRow = !isEnabled || (!isDetected && !opensAs?.cliMissing)
   return (
     <div
       ref={rowRef}
       data-agent-opens-as={opensAs ? '' : undefined}
-      className={cn(
-        '@container/agent-row py-3',
-        !isDetected && !opensAs?.cliMissing && 'opacity-70'
-      )}
+      className="@container/agent-row py-1"
     >
       {/* Clicking the row's empty space expands it; its controls and the name button handle their own clicks. */}
       <div
-        className="-mx-2 flex cursor-pointer flex-wrap items-center gap-3 rounded-md px-2 py-1 transition-colors hover:bg-accent"
+        className="group/agent-row -mx-2 flex cursor-pointer flex-wrap items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-accent"
         onClick={(event) => {
           const target = event.target
           // React bubbles clicks from the portaled menu here too; only the row's own empty space toggles.
@@ -163,8 +153,8 @@ export function AgentCatalogRow({
           />
           <div
             className={cn(
-              'flex size-7 shrink-0 items-center justify-center rounded-md border border-border/50 bg-background/50',
-              !isEnabled && 'opacity-45'
+              'flex size-7 shrink-0 items-center justify-center rounded-md bg-foreground/[0.045]',
+              !isEnabled ? 'opacity-45' : mutedRow && 'opacity-75'
             )}
           >
             <AgentIcon agent={agentId} size={16} />
@@ -182,7 +172,9 @@ export function AgentCatalogRow({
               aria-controls={panelId}
               className={cn(
                 'shrink-0 rounded-sm text-sm leading-none font-medium outline-none focus-visible:shadow-control-focus',
-                !isEnabled && 'opacity-45'
+                !isEnabled
+                  ? 'text-muted-foreground opacity-75'
+                  : mutedRow && 'text-muted-foreground'
               )}
             >
               {label}
@@ -194,7 +186,7 @@ export function AgentCatalogRow({
                 onClick={openPermission}
                 className="-my-1 flex min-w-0 rounded-full outline-none focus-visible:shadow-control-focus"
               >
-                <SettingsBadge tone="accent" className="max-w-full">
+                <SettingsBadge tone="accent" borderless className="max-w-full">
                   <span className="truncate">
                     {agentPermissionChoiceLabel(permissionChoice.choice, label, t)}
                   </span>
@@ -220,7 +212,7 @@ export function AgentCatalogRow({
                 }}
                 className={cn(
                   'mt-1 cursor-text truncate font-mono text-2xs text-muted-foreground',
-                  !isEnabled && 'opacity-45'
+                  !isEnabled && 'opacity-60'
                 )}
               >
                 {!chatCommand && cmdOverride ? (
@@ -269,40 +261,15 @@ export function AgentCatalogRow({
               { value0: label }
             )}
           />
-          <DropdownMenu modal={false}>
-            <DropdownMenuTrigger asChild>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                aria-label={t('settings.agents.agentActions', '{{agent}} actions', {
-                  agent: label
-                })}
-                className="size-7 text-muted-foreground hover:text-foreground"
-              >
-                <MoreHorizontal className="size-3.5" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="min-w-44">
-              <DropdownMenuItem asChild>
-                <a
-                  href={homepageUrl}
-                  target="_blank"
-                  onClick={openAppHttpLinkFromAnchor}
-                  rel="noopener noreferrer"
-                >
-                  {isDetected
-                    ? t('auto.components.settings.AgentsPane.fe4d630c94', 'Docs')
-                    : t('auto.components.settings.AgentsPane.f95b5c79b8', 'Install')}
-                  <ExternalLink className="ml-auto size-3" />
-                </a>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <AgentRowActionsMenu label={label} homepageUrl={homepageUrl} isDetected={isDetected} />
         </div>
       </div>
       {cmdOpen && (
-        <div id={panelId} ref={panelRef} className="mt-3 space-y-3 @sm/agent-row:pl-18">
+        <div
+          id={panelId}
+          ref={panelRef}
+          className="mt-1.5 mb-2 space-y-3 rounded-lg bg-background/80 p-3 @sm/agent-row:ml-15"
+        >
           {chatRuntime}
           {!launchChoiceEditor && permissionChoice && (
             <div ref={permissionRef}>

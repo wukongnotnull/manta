@@ -43,7 +43,7 @@ export function AgentPermissionExceptionBadge({
       })}
       className={cn('flex rounded-full outline-none focus-visible:shadow-control-focus', className)}
     >
-      <SettingsBadge tone="accent" className="max-w-full">
+      <SettingsBadge tone="accent" borderless className="max-w-full">
         <span className="truncate">{text}</span>
       </SettingsBadge>
     </button>

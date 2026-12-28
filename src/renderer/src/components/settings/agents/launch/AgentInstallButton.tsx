@@ -41,7 +41,7 @@ export function AgentInstallButton({
   const button = (
     <Button
       type="button"
-      variant="outline"
+      variant="secondary"
       size="xs"
       disabled={!ready}
       onClick={() => {

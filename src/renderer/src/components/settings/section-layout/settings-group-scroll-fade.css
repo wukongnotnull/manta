@@ -1,0 +1,33 @@
+/* Vertically fade overflowing settings lists while keeping the 8px scrollbar column unmasked. */
+[data-settings-scroller][data-scroll-fade='top'],
+[data-settings-scroller][data-scroll-fade='bottom'],
+[data-settings-scroller][data-scroll-fade='both'] {
+  mask-position:
+    left top,
+    right top;
+  mask-size:
+    calc(100% - 8px) 100%,
+    8px 100%;
+  mask-repeat: no-repeat, no-repeat;
+}
+
+[data-settings-scroller][data-scroll-fade='bottom'] {
+  mask-image:
+    linear-gradient(to bottom, #000 calc(100% - 24px), transparent), linear-gradient(#000, #000);
+}
+
+[data-settings-scroller][data-scroll-fade='top'] {
+  mask-image: linear-gradient(to bottom, transparent, #000 24px), linear-gradient(#000, #000);
+}
+
+[data-settings-scroller][data-scroll-fade='both'] {
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 24px), transparent),
+    linear-gradient(#000, #000);
+}
+
+@media (forced-colors: active) {
+  [data-settings-scroller][data-scroll-fade] {
+    mask-image: none;
+  }
+}

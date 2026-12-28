@@ -136,24 +136,34 @@ export function SettingsSwitchRow({
 
 type SettingsBadgeProps = {
   tone?: 'neutral' | 'accent' | 'muted'
+  /** Removes the hairline border when placed inside an already-bordered card (single-stroke rule). */
+  borderless?: boolean
   children: React.ReactNode
   className?: string
 }
 
 export function SettingsBadge({
   tone = 'neutral',
+  borderless = false,
   children,
   className
 }: SettingsBadgeProps): React.JSX.Element {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-3xs font-medium',
+        'inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-3xs font-medium',
+        !borderless && 'border',
         tone === 'accent'
-          ? 'border-foreground/20 bg-foreground/10 text-foreground'
+          ? borderless
+            ? 'bg-foreground/[0.06] text-foreground/85'
+            : 'border-foreground/15 bg-foreground/[0.07] text-foreground'
           : tone === 'muted'
-            ? 'border-border/40 bg-muted/30 text-muted-foreground'
-            : 'border-border/50 bg-background/50 text-foreground/80',
+            ? borderless
+              ? 'bg-foreground/[0.04] text-muted-foreground'
+              : 'border-border/40 bg-muted/30 text-muted-foreground'
+            : borderless
+              ? 'bg-foreground/[0.05] text-foreground/80'
+              : 'border-border/50 bg-background/50 text-foreground/80',
         className
       )}
     >

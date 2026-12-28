@@ -288,7 +288,7 @@ export function AgentDefaultArgsInput({
           </Button>
         )}
       </div>
-      {note ? <p className="text-[11px] text-muted-foreground">{note}</p> : null}
+      {note ? <p className="text-2xs text-muted-foreground">{note}</p> : null}
     </div>
   )
 }
