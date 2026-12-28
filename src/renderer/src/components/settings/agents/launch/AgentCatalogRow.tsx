@@ -268,7 +268,7 @@ export function AgentCatalogRow({
         <div
           id={panelId}
           ref={panelRef}
-          className="mt-1.5 mb-2 space-y-3 rounded-lg bg-background/80 p-3 @sm/agent-row:ml-15"
+          className="mt-1.5 mb-3 ml-3 space-y-3 border-l border-border/75 py-0.5 pl-3.5 @sm/agent-row:ml-11.5 @sm/agent-row:pl-6.5"
         >
           {chatRuntime}
           {!launchChoiceEditor && permissionChoice && (
