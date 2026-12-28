@@ -29,7 +29,6 @@ export function AgentRowActionsMenu({
           aria-label={t('settings.agents.agentActions', '{{agent}} actions', {
             agent: label
           })}
-          className="opacity-0 transition-opacity group-hover/agent-row:opacity-100 group-focus-within/agent-row:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 [@media(hover:none)]:opacity-100"
         >
           <MoreHorizontal className="size-3.5" />
         </Button>

@@ -131,7 +131,7 @@ export function AgentCatalogRow({
     >
       {/* Clicking the row's empty space expands it; its controls and the name button handle their own clicks. */}
       <div
-        className="group/agent-row -mx-2 flex cursor-pointer flex-wrap items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-accent"
+        className="-mx-2 flex cursor-pointer flex-wrap items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-accent"
         onClick={(event) => {
           const target = event.target
           // React bubbles clicks from the portaled menu here too; only the row's own empty space toggles.
