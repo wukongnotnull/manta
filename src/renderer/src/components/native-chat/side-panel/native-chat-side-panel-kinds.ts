@@ -23,6 +23,12 @@ import {
 export type { BotChatSidePanelKind, NativeChatSidePanelKind }
 export { BOT_CHAT_SIDE_PANEL_KINDS }
 
+/** Default tabs opened when summoning a bot conversation's empty side panel. */
+export const BOT_CHAT_DEFAULT_SIDE_PANEL_KINDS: readonly NativeChatSidePanelKind[] = [
+  ...BOT_CHAT_SIDE_PANEL_KINDS,
+  'files'
+]
+
 export function isBotSidePanelKind(kind: NativeChatSidePanelKind): kind is BotChatSidePanelKind {
   return (
     kind === 'bot-home' ||
