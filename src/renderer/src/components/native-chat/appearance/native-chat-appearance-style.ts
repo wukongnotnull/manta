@@ -9,7 +9,6 @@ import {
   resolveNativeChatFontSizes,
   type NativeChatAppearanceSettings
 } from '../../../../../shared/native-chat/settings/native-chat-appearance-settings'
-import { DEFAULT_APP_FONT_FAMILY } from '../../../../../shared/app-lifecycle/appearance/app-font-family'
 import { resolveConfiguredTerminalColors } from '../../../../../shared/terminal-themes/terminal-theme-selection'
 import { MATCH_TERMINAL_APP_THEME } from '../../../../../shared/plugins/appearance/plugin-theme-settings'
 import { buildFontFamily } from '../../../../../shared/styles/monospace-font-family'
@@ -27,6 +26,12 @@ import {
 } from '@/app-shell/appearance/chat-hint-mix'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { appendWindowsCodeFallbacksBeforeMonospace } from './native-chat-code-font-fallbacks'
+import {
+  SERIF_PROSE_SIZE_RATIO,
+  nativeChatProseLineHeightDefault,
+  usesNativeChatSerifVoice,
+  usesNativeChatSystemFont
+} from './native-chat-prose-voice'
 
 export const NATIVE_CHAT_APPEARANCE_ROOT_CLASS = 'native-chat-appearance bg-chat-canvas'
 // One fixed 32px bottom gap under the last row; rail padding covers its 34px macOS overlay.
@@ -72,19 +77,11 @@ export function nativeChatColumnWidthBucket(width: number | null | undefined): n
 const NATIVE_CHAT_SYSTEM_FONT_FAMILY =
   '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Microsoft YaHei", sans-serif'
 
-/** manta-ui's default reply voice; a chosen chat font, interface font or matching terminal replaces it. */
-const NATIVE_CHAT_PROSE_FONT_FAMILY = 'var(--chat-serif-font-family)'
+const NATIVE_CHAT_SERIF_FONT_FAMILY = 'var(--chat-serif-font-family)'
 
 /** Labels, icons and spacing keep their 14px size at the default text size; elsewhere they stay in 12–20. */
 function nativeChatUiFontSize(fontSize: number): number {
   return fontSize === DEFAULT_NATIVE_CHAT_FONT_SIZE ? 14 : Math.max(12, Math.min(20, fontSize))
-}
-
-export function usesNativeChatSystemFont(
-  settings: Partial<GlobalSettings> | null | undefined
-): boolean {
-  const appFont = settings?.appFontFamily?.trim() ?? ''
-  return !appFont || appFont.toLowerCase() === DEFAULT_APP_FONT_FAMILY.toLowerCase()
 }
 
 export type NativeChatAppearanceStyleSettings = Partial<GlobalSettings> & {
@@ -226,10 +223,9 @@ export function nativeChatAppearanceStyle(
   )
   const appearance = resolveNativeChatAppearanceSettings(effectiveNativeChatAppearance)
   const { width } = appearance
-  const { fontSize, bodyFontSize, codeFontSize, lineHeightPx, matching } =
-    resolveNativeChatFontSizes(
-      settings ? { ...settings, nativeChatAppearance: effectiveNativeChatAppearance } : settings
-    )
+  const { fontSize, codeFontSize, lineHeightPx, matching } = resolveNativeChatFontSizes(
+    settings ? { ...settings, nativeChatAppearance: effectiveNativeChatAppearance } : settings
+  )
   // Message text can scale up to 28px; labels, controls and spacing stay in the chat's 12–20 range.
   const uiFontSize = matching
     ? Math.max(12, Math.min(20, fontSize))
@@ -238,44 +234,46 @@ export function nativeChatAppearanceStyle(
   const measuredWidth = nativeChatColumnWidthBucket(measuredColumnWidthPx)
   const columnWidthPx = Math.min(measuredWidth ?? (width === 'wide' ? 960 : 736), maxWidthPx)
   const customLineHeight = appearance.lineHeight !== DEFAULT_NATIVE_CHAT_LINE_HEIGHT
-  // Reply prose leads at Line height; other chat markdown keeps the row rhythm until that is changed.
-  const proseLineHeightPx =
-    matching && !customLineHeight ? lineHeightPx : Math.round(fontSize * appearance.lineHeight)
   const markdownLineHeightPx = customLineHeight
-    ? Math.round(bodyFontSize * appearance.lineHeight)
+    ? Math.round(fontSize * appearance.lineHeight)
     : lineHeightPx
+  // A serif reply sits a step above the chat's own text so the two read as one size.
+  const serifVoice = usesNativeChatSerifVoice(settings)
+  const proseFontSize = serifVoice ? fontSize * SERIF_PROSE_SIZE_RATIO : fontSize
+  const proseLineHeightPx = Math.round(
+    proseFontSize *
+      (customLineHeight ? appearance.lineHeight : nativeChatProseLineHeightDefault(settings))
+  )
   const font = buildFontFamily(settings?.terminalFontFamily ?? '')
   // Keep Windows CJK glyphs in chat code/command output off SimSun (Song serif) without changing xterm's canvas stack (#58476).
   const codeFont = appendWindowsCodeFallbacksBeforeMonospace(
     matching ? font : resolveEditorFontStack(settings)
   )
   const style: NativeChatAppearanceStyle = {
-    '--chat-font-size': `${bodyFontSize}px`,
-    '--chat-prose-font-size': `${fontSize}px`,
+    '--chat-font-size': `${fontSize}px`,
+    '--chat-prose-font-size': `${proseFontSize}px`,
     '--chat-ui-font-size': `${uiFontSize}px`,
     '--chat-line-height': `${lineHeightPx}px`,
     '--chat-markdown-line-height': `${markdownLineHeightPx}px`,
     '--chat-prose-line-height': `${proseLineHeightPx}px`,
     '--chat-code-font-size': `${codeFontSize}px`,
     '--chat-content-max-width': width === 'full' ? '100%' : width === 'wide' ? '60rem' : '46rem',
-    '--chat-inline-code-ratio': `${codeFontSize / bodyFontSize}em`,
-    '--chat-prose-inline-code-ratio': `${codeFontSize / fontSize}em`,
+    '--chat-inline-code-ratio': `${codeFontSize / fontSize}em`,
+    '--chat-prose-inline-code-ratio': `${codeFontSize / proseFontSize}em`,
     '--chat-estimated-line-height':
       ((22 * fontSize) / DEFAULT_NATIVE_CHAT_FONT_SIZE) * (proseLineHeightPx / lineHeightPx),
     '--chat-estimated-chars-per-line': Math.max(
       1,
-      Math.floor((((96 * columnWidthPx) / 736) * 14) / fontSize)
+      Math.floor((((96 * columnWidthPx) / 736) * 14) / proseFontSize)
     ),
     '--chat-estimated-spacing-scale': uiFontSize / 14,
     '--chat-code-font-family': codeFont,
     ...(appearance.fontFamily
       ? { '--chat-font-family': buildAppFontFamily(appearance.fontFamily) }
       : usesNativeChatSystemFont(settings)
-        ? {
-            '--chat-font-family': NATIVE_CHAT_SYSTEM_FONT_FAMILY,
-            ...(matching ? {} : { '--chat-prose-font-family': NATIVE_CHAT_PROSE_FONT_FAMILY })
-          }
-        : {})
+        ? { '--chat-font-family': NATIVE_CHAT_SYSTEM_FONT_FAMILY }
+        : {}),
+    ...(serifVoice ? { '--chat-prose-font-family': NATIVE_CHAT_SERIF_FONT_FAMILY } : {})
   }
   let light = settings?.theme === 'light' || (settings?.theme === 'system' && !systemPrefersDark)
   const appMatchesTerminal =

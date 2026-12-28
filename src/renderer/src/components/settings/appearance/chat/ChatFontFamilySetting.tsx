@@ -4,9 +4,9 @@ import { resolveNativeChatAppearanceSettings } from '../../../../../../shared/na
 import { useTranslate } from '@/i18n/use-translate'
 import {
   NATIVE_CHAT_APPEARANCE_ROOT_CLASS,
-  useNativeChatAppearanceStyle,
-  usesNativeChatSystemFont
+  useNativeChatAppearanceStyle
 } from '../../../native-chat/appearance/native-chat-appearance-style'
+import { usesNativeChatSystemFont } from '../../../native-chat/appearance/native-chat-prose-voice'
 import { FontAutocomplete } from '../fonts/FontAutocomplete'
 import { SettingsRow } from '../../form-controls/SettingsFormControls'
 import { SettingsDisabledControlTooltip } from '../../form-controls/SettingsDisabledControlTooltip'
@@ -76,16 +76,21 @@ export function ChatFontFamilySetting({
       />
       <p
         aria-label={t('settings.appearance.chat.fontPreviewLabel', 'Chat font preview')}
-        className={`${NATIVE_CHAT_APPEARANCE_ROOT_CLASS} native-chat-prose mb-3 rounded-md border border-border px-3 py-2 text-sm leading-(--chat-prose-line-height) text-chat-foreground`}
+        className={`${NATIVE_CHAT_APPEARANCE_ROOT_CLASS} mb-3 rounded-md border border-border px-3 py-2 text-sm leading-(--chat-prose-line-height) text-chat-foreground`}
         style={style}
       >
-        {t('settings.appearance.chat.fontPreview', 'The quick brown fox jumps over the lazy dog.')}{' '}
-        <code className="font-mono text-chat-code">fontFamily</code>
-        <br />
-        {t(
-          'settings.appearance.chat.fontPreviewLineSpacing',
-          'Longer replies wrap cleanly at your chosen line height.'
-        )}
+        <span className="native-chat-prose text-sm">
+          {t(
+            'settings.appearance.chat.fontPreview',
+            'The quick brown fox jumps over the lazy dog.'
+          )}{' '}
+          <code className="font-mono text-chat-code">fontFamily</code>
+          <br />
+          {t(
+            'settings.appearance.chat.fontPreviewLineSpacing',
+            'Longer replies wrap cleanly at your chosen line height.'
+          )}
+        </span>
       </p>
     </SearchableSetting>
   )

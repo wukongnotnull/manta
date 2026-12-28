@@ -32,6 +32,7 @@ import {
   getChatWidthOptions
 } from './chat-appearance-search'
 import { writeNativeChatAppearance } from '../../../native-chat/appearance/native-chat-appearance-write'
+import { nativeChatProseLineHeightDefault } from '../../../native-chat/appearance/native-chat-prose-voice'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 
 export type AppearanceChatSectionProps = {
@@ -52,6 +53,8 @@ export function AppearanceChatSection({
   const t = useTranslate()
   const appearance = resolveNativeChatAppearanceSettings(settings.nativeChatAppearance)
   const matching = appearance.matchTerminalInterface
+  // Unset, a reply leads at its voice's own value: 1.68 in serif, 1.62 otherwise.
+  const lineHeightDefault = nativeChatProseLineHeightDefault(settings)
   const keybindings = useAppStoreKey('keybindings')
   const increase = formatPrimaryShortcutLabel('zoom.in', keybindings)
   const decrease = formatPrimaryShortcutLabel('zoom.out', keybindings)
@@ -122,13 +125,22 @@ export function AppearanceChatSection({
         <NumberField
           label={entries.lineHeight.title}
           description={entries.lineHeight.description}
-          value={appearance.lineHeight}
-          defaultValue={DEFAULT_NATIVE_CHAT_LINE_HEIGHT}
+          value={
+            appearance.lineHeight === DEFAULT_NATIVE_CHAT_LINE_HEIGHT
+              ? lineHeightDefault
+              : appearance.lineHeight
+          }
+          defaultValue={lineHeightDefault}
           min={MIN_NATIVE_CHAT_LINE_HEIGHT}
           max={MAX_NATIVE_CHAT_LINE_HEIGHT}
           step={0.1}
           placeholder={`${MIN_NATIVE_CHAT_LINE_HEIGHT}-${MAX_NATIVE_CHAT_LINE_HEIGHT}`}
-          onChange={(lineHeight) => update({ lineHeight })}
+          onChange={(lineHeight) =>
+            update({
+              lineHeight:
+                lineHeight === lineHeightDefault ? DEFAULT_NATIVE_CHAT_LINE_HEIGHT : lineHeight
+            })
+          }
         />
       </SearchableSetting>
       <SearchableSetting

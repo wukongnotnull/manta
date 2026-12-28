@@ -25,17 +25,25 @@
 }
 
 /* manta-ui default voice: a reply reads as serif prose, a step above the chat's own text. */
-.native-chat-appearance .native-chat-prose.text-sm,
-.native-chat-appearance.native-chat-prose {
+.native-chat-appearance .native-chat-prose.text-sm {
   --chat-inline-code-ratio: var(--chat-prose-inline-code-ratio, 0.8125em);
-  font-family: var(--chat-prose-font-family, var(--chat-font-family, var(--font-sans)));
+  font-family: var(--chat-prose-font-family, inherit);
   font-size: var(--chat-prose-font-size, var(--text-sm));
   line-height: var(--chat-prose-line-height, var(--chat-line-height, calc(1.25 / 0.875)));
 }
 
-/* Controls and tables set inside a reply keep the chat's own face. */
-.native-chat-prose :is([data-native-chat-code-block], table, button) {
+/* Tables and code chrome inside a reply keep the chat's own face and size, as manta-ui's do. */
+.native-chat-appearance .native-chat-prose :is([data-native-chat-code-block], table) {
   font-family: var(--chat-font-family, var(--font-sans));
+}
+
+.native-chat-appearance .native-chat-prose table {
+  font-size: calc(var(--text-sm) * 13 / 14);
+  line-height: var(--chat-markdown-line-height, var(--chat-line-height));
+}
+
+.native-chat-appearance .native-chat-prose table code {
+  font-size: calc(var(--text-chat-code) * 13 / 14);
 }
 
 .native-chat-markdown pre {

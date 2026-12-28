@@ -3,11 +3,11 @@ import type { NativeChatProviderChoices } from './native-chat-providers'
 export type NativeChatAppearanceSettings = {
   /** Absent: the system UI font while the IDE font is the default, else the IDE font. */
   fontFamily?: string
-  /** Reply prose size in px, 12–28; absent = 16 (manta-ui default prose). Other chat text sits a step under it. */
+  /** Chat text size in px, 12–28; absent = 15 (manta-ui system prose default). */
   fontSize?: number
   /** Code text size in px, 10–24; absent = 13. */
   codeFontSize?: number
-  /** Body prose line-height multiplier, 1.2–2.2; absent = 1.68 (27px at 16px). */
+  /** Body prose line-height multiplier, 1.2–2.2; absent = 1.62 (24px at 15px). */
   lineHeight?: number
   /** Transcript and composer width; absent = comfortable (46rem). */
   width?: 'comfortable' | 'wide' | 'full'
@@ -80,14 +80,11 @@ export function nativeChatShowsCiResultLines(
 
 export const MIN_NATIVE_CHAT_FONT_SIZE = 12
 export const MAX_NATIVE_CHAT_FONT_SIZE = 28
-export const DEFAULT_NATIVE_CHAT_FONT_SIZE = 16
+export const DEFAULT_NATIVE_CHAT_FONT_SIZE = 15
 export const MIN_NATIVE_CHAT_CODE_FONT_SIZE = 10
 export const MAX_NATIVE_CHAT_CODE_FONT_SIZE = 24
 export const DEFAULT_NATIVE_CHAT_CODE_FONT_SIZE = 13
-export const DEFAULT_NATIVE_CHAT_LINE_HEIGHT = 1.68
-/** Your own messages, the message box and row text: 15px under 16px prose, as in manta-ui. */
-const NATIVE_CHAT_BODY_SIZE_RATIO = 15 / 16
-const NATIVE_CHAT_BODY_LINE_HEIGHT = 1.62
+export const DEFAULT_NATIVE_CHAT_LINE_HEIGHT = 1.62
 export const MIN_NATIVE_CHAT_LINE_HEIGHT = 1.2
 export const MAX_NATIVE_CHAT_LINE_HEIGHT = 2.2
 export const DEFAULT_NATIVE_CHAT_CONTRAST = 100
@@ -188,25 +185,16 @@ export function resolveNativeChatFontSizes(
       }
     | null
     | undefined
-): {
-  fontSize: number
-  bodyFontSize: number
-  codeFontSize: number
-  lineHeightPx: number
-  matching: boolean
-} {
+): { fontSize: number; codeFontSize: number; lineHeightPx: number; matching: boolean } {
   const appearance = resolveNativeChatAppearanceSettings(settings?.nativeChatAppearance)
   const matching = appearance.matchTerminalInterface
   const terminalFontSize = settings?.terminalFontSize ?? 14
   const fontSize = matching ? terminalFontSize : appearance.fontSize
   const codeFontSize = matching ? terminalFontSize : appearance.codeFontSize
-  // A matching chat is one size throughout, like the terminal it follows.
-  const bodyFontSize = matching ? fontSize : fontSize * NATIVE_CHAT_BODY_SIZE_RATIO
   return {
     fontSize,
-    bodyFontSize,
     codeFontSize,
-    lineHeightPx: Math.round(bodyFontSize * NATIVE_CHAT_BODY_LINE_HEIGHT),
+    lineHeightPx: Math.round(fontSize * DEFAULT_NATIVE_CHAT_LINE_HEIGHT),
     matching
   }
 }
