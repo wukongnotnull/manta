@@ -11,6 +11,8 @@ import { isWorkspaceItemRow } from '../listing/renderable-rows'
 import { folderWorkspaceToWorktree } from '../../../../../../shared/folder-workspaces/folder-workspace-worktree'
 import { isActiveSidebarWorkspace } from '../../../../../../shared/sidebar-list/selection/active-workspace'
 import type { WorktreeGroupBy } from '../../../../../../shared/sidebar-list/row-types'
+import { isWorktreeSubgroupKey } from '../../../../../../shared/sidebar-list/sections/group-keys'
+import { PROJECT_GROUP_HEADER_INDENT } from './indentation'
 import { getWorktreeHostIdentity } from '../../../../../../shared/worktree/host-qualified-identity'
 import {
   getStickyHeaderRowProps,
@@ -198,6 +200,9 @@ export function renderWorktreeVirtualRow(
 
   if (row.type === 'item' && row.projectSessionWorktrees) {
     const revealHighlight = ctx.item.highlightedRevealRowKey === row.rowKey
+    const subgroupIndent = isWorktreeSubgroupKey(row.sectionKey)
+      ? Math.max(0, row.groupDepth) * PROJECT_GROUP_HEADER_INDENT
+      : 0
     return (
       <div
         key={vItem.key}
@@ -215,6 +220,7 @@ export function renderWorktreeVirtualRow(
           data-worktree-row-key={row.rowKey}
           data-project-session-list=""
           data-scroll-reveal-highlight={revealHighlight ? 'true' : undefined}
+          style={subgroupIndent > 0 ? { paddingLeft: subgroupIndent } : undefined}
         >
           <ProjectSessionList
             worktrees={row.projectSessionWorktrees}

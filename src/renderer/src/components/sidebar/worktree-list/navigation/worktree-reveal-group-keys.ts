@@ -9,7 +9,10 @@ import type { WorktreeLineage } from '../../../../../../shared/worktree/lineage-
 import type { WorkspaceStatusDefinition, Worktree } from '../../../../../../shared/worktree/types'
 import { getHostSectionCollapseKey } from '../../../../../../shared/sidebar-list/hosts/host-section-collapse'
 import { getWorktreeHostIdentity } from '../../../../../../shared/worktree/host-qualified-identity'
-import { getWorktreeLineageGroupKey } from '../../../../../../shared/sidebar-list/sections/group-keys'
+import {
+  getWorktreeLineageGroupKey,
+  getWorktreeSubgroupKey
+} from '../../../../../../shared/sidebar-list/sections/group-keys'
 import type { ProjectGroupingModel } from '../../../../../../shared/sidebar-list/sections/project-section-grouping'
 import type { WorktreeOccurrencePlan } from '../../../../../../shared/sidebar-list/lineage/worktree-occurrence-plan'
 import type {
@@ -77,6 +80,9 @@ export function getWorktreeRevealCollapsedGroupKeys(args: {
     return []
   }
   const keys = [`host:${hostId}`]
+  if (args.groupBy === 'repo') {
+    keys.push(getWorktreeSubgroupKey(args.worktree))
+  }
   let ancestor = occurrence.parent
   while (ancestor) {
     keys.push(getWorktreeLineageGroupKey(ancestor.row))

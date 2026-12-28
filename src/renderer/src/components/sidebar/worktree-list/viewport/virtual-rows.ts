@@ -19,10 +19,15 @@ export function shouldUseHeaderTopSpacing(args: {
   index: number
   firstHeaderIndex: number
 }): boolean {
+  const row = args.rows[args.index]
+  if (row?.type === 'header' && row.icon.kind === 'worktree') {
+    return false
+  }
   const previousRenderRow = args.rows[args.index - 1]
-  const followsCollapsedPinnedHeader =
-    previousRenderRow?.type === 'header' && previousRenderRow.key === PINNED_GROUP_KEY
-  return args.index !== args.firstHeaderIndex && !followsCollapsedPinnedHeader
+  return (
+    args.index !== args.firstHeaderIndex &&
+    !(previousRenderRow?.type === 'header' && previousRenderRow.key === PINNED_GROUP_KEY)
+  )
 }
 
 export function estimateRenderRowSize(
@@ -32,31 +37,12 @@ export function estimateRenderRowSize(
   _activeStickyHeaderIndex: number | null
 ): number {
   const row = rows[index]
-  if (row?.type === 'host-header') {
-    return (
-      HOST_HEADER_ROW_HEIGHT +
-      6 +
-      (shouldUseHeaderTopSpacing({
-        rows,
-        index,
-        firstHeaderIndex
-      })
-        ? SECONDARY_GROUP_HEADER_TOP_MARGIN
-        : 0)
-    )
-  }
-  if (row?.type === 'header') {
-    return (
-      GROUP_HEADER_ROW_HEIGHT +
-      6 +
-      (shouldUseHeaderTopSpacing({
-        rows,
-        index,
-        firstHeaderIndex
-      })
-        ? SECONDARY_GROUP_HEADER_TOP_MARGIN
-        : 0)
-    )
+  if (row?.type === 'host-header' || row?.type === 'header') {
+    const base = row.type === 'host-header' ? HOST_HEADER_ROW_HEIGHT : GROUP_HEADER_ROW_HEIGHT
+    const margin = shouldUseHeaderTopSpacing({ rows, index, firstHeaderIndex })
+      ? SECONDARY_GROUP_HEADER_TOP_MARGIN
+      : 0
+    return base + 6 + margin
   }
   if (row?.type === 'imported-worktrees-card' || row?.type === 'new-external-worktrees-inbox') {
     return IMPORTED_WORKTREES_LINE_ROW_HEIGHT + 6

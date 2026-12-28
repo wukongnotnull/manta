@@ -27,6 +27,7 @@ export type SidebarHeaderIcon =
   | { kind: 'pinned' }
   | { kind: 'all' }
   | { kind: 'project' }
+  | { kind: 'worktree' }
   | { kind: 'pr-status'; prGroup: PRGroupKey }
   | { kind: 'workspace-status'; status: WorkspaceStatus }
   | { kind: 'session-status'; status: SessionStatusGroupId }

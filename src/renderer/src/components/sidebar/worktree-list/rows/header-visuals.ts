@@ -8,6 +8,7 @@ import {
 } from '@phosphor-icons/react'
 import type React from 'react'
 import { translate } from '@/i18n/i18n'
+import { WorktreeSplitIcon } from '@/components/icons/WorktreeSplitIcon'
 import type { Translate } from '@/i18n/use-translate'
 import type { PRGroupKey } from '../../../../../../shared/workspace-view/workspace-pr-groups'
 import type { SidebarHeaderIcon } from '../../../../../../shared/sidebar-list/row-types'
@@ -16,6 +17,7 @@ import {
   type SessionStatusGroupId
 } from '../../../../../../shared/sidebar-list/sections/session-status-groups'
 import {
+  isWorktreeSubgroupKey,
   OTHER_WINDOWS_GROUP_KEY,
   PINNED_GROUP_KEY
 } from '../../../../../../shared/sidebar-list/sections/group-keys'
@@ -68,6 +70,11 @@ const PR_GROUP_META: Record<
 const PROJECT_GROUP_META = {
   tone: 'text-foreground',
   icon: FolderTree
+} as const
+
+const WORKTREE_SUBGROUP_META = {
+  tone: 'text-muted-foreground',
+  icon: WorktreeSplitIcon
 } as const
 
 const PINNED_GROUP_META = {
@@ -141,6 +148,8 @@ export function getSidebarHeaderVisual(
       return OTHER_WINDOWS_GROUP_META
     case 'project':
       return PROJECT_GROUP_META
+    case 'worktree':
+      return WORKTREE_SUBGROUP_META
     case 'date':
       return DATE_GROUP_META
     case 'session-status':
@@ -177,6 +186,7 @@ export function canCollapseSectionHeader(
       hasWorkspaceStatus ||
       row.key.startsWith('date:') ||
       isSessionStatusGroupKey(row.key) ||
+      isWorktreeSubgroupKey(row.key) ||
       row.key === PINNED_GROUP_KEY ||
       row.key === OTHER_WINDOWS_GROUP_KEY)
   )

@@ -70,6 +70,7 @@ export function renderWorktreeSectionHeaderRow(
   const { headerDrag } = ctx
   const isRepoHeader = ctx.groupBy === 'repo' && row.repo !== undefined
   const isProjectGroupHeader = ctx.groupBy === 'repo' && row.projectGroup !== undefined
+  const isWorktreeSubgroupHeader = row.icon.kind === 'worktree'
   const usesRootProjectDrag = Boolean(
     headerDrag.rootProjectHeaderKeys && (row.projectGroupDepth ?? 0) === 0
   )
@@ -260,7 +261,7 @@ export function renderWorktreeSectionHeaderRow(
             style={{
               // Why: non-project headers like "All" are flat-list labels; don't reserve project hierarchy indent.
               paddingLeft:
-                isRepoHeader || isProjectGroupHeader
+                isRepoHeader || isProjectGroupHeader || isWorktreeSubgroupHeader
                   ? getProjectGroupHeaderPaddingLeft(row.projectGroupDepth ?? 0)
                   : sectionPaddingLeft
             }}

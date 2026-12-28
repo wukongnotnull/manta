@@ -43,3 +43,13 @@ export function getLineageGroupKey(worktreeId: string): string {
 export function getWorktreeLineageGroupKey(worktree: Pick<Worktree, 'id' | 'hostId'>): string {
   return getLineageGroupKey(worktree.hostId ? getWorktreeHostIdentity(worktree) : worktree.id)
 }
+
+const WORKTREE_SUBGROUP_KEY_PREFIX = 'worktree-subgroup:'
+
+export function getWorktreeSubgroupKey(worktree: Pick<Worktree, 'id' | 'hostId'>): string {
+  return `${WORKTREE_SUBGROUP_KEY_PREFIX}${getWorktreeHostIdentity(worktree)}`
+}
+
+export function isWorktreeSubgroupKey(key: string): boolean {
+  return key.startsWith(WORKTREE_SUBGROUP_KEY_PREFIX)
+}

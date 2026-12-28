@@ -65,6 +65,7 @@ function headerTitle(row: GroupHeaderRow): string {
     case 'session-status':
       return row.label ?? SESSION_STATUS_GROUP_DEFAULT_LABELS[row.icon.status]
     case 'project':
+    case 'worktree':
     case 'workspace-status':
       return row.label ?? ''
   }
