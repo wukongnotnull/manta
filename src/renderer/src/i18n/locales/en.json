@@ -494,7 +494,11 @@
       "newSection": "New section",
       "resetDefaults": "Reset to defaults",
       "viewAll": "View all",
-      "viewArchived": "View archived"
+      "viewArchived": "View archived",
+      "activity1d": "1d",
+      "activity3d": "3d",
+      "activity7d": "7d",
+      "activity30d": "30d"
     }
   },
   "app": {

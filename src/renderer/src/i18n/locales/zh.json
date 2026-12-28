@@ -4896,11 +4896,16 @@
           "authoringSection": "你的进行中",
           "assignedSection": "分配给你",
           "connectMore": "连接 Jira 等更多来源",
-          "needsYou": "需要你的"
+          "needsYou": "需要你的",
+          "merged": "已合并",
+          "closed": "已关闭"
         },
         "tab": {
           "needsYou": "需要你的",
-          "aria": "情境"
+          "aria": "情境",
+          "issues": "议题",
+          "pullRequests": "拉取请求",
+          "projects": "项目"
         },
         "typeSearch": {
           "placeholder": "搜索标题或编号",
@@ -4941,6 +4946,9 @@
           "mostCommented": "评论最多",
           "leastCommented": "评论最少",
           "by": "排序方式"
+        },
+        "search": {
+          "removeFilter": "移除 {{chip}}"
         }
       },
       "Terminal": {
@@ -7138,7 +7146,8 @@
           "85457c02fe": "Claude",
           "b2cf4310ce": "概览",
           "grokUsageTab": "Grok",
-          "trackingSince": "自 {{value0}} 起跟踪"
+          "trackingSince": "自 {{value0}} 起跟踪",
+          "devinUsageTab": "Devin"
         },
         "UsageOverviewPane": {
           "33f7b043d2": "供应商",
@@ -7159,7 +7168,8 @@
           "noLocalUsageYet": "尚未找到本地 Claude、Codex、OpenCode 或 Muse 使用情况，概览将在下一个智能体会话写入token日志后填充",
           "providersEnabledWithData": "{{enabled}} 个已启用 - {{withData}} 个有数据",
           "sessionCount_other": "{{formatted}} 个会话",
-          "sessionCount_one": "{{formatted}} 个会话"
+          "sessionCount_one": "{{formatted}} 个会话",
+          "enableDevin": "启用 Devin"
         },
         "share": {
           "card": {
@@ -7205,7 +7215,8 @@
             "model": {
               "bc474051e5": "OpenCode",
               "eb220d193b": "Codex",
-              "544d6d4c16": "Claude"
+              "544d6d4c16": "Claude",
+              "devinLabel": "Devin"
             },
             "sections": {
               "32330a6e66": "{{value0}}：{{value1}} Token",
@@ -7274,6 +7285,20 @@
           "remoteCaption": "统计和使用情况记录于 {{value0}}。“启用”和“刷新”将作用于 {{value0}}",
           "tooOldTitle": "{{value0}} 暂时无法报告用量",
           "tooOldBody": "它运行的是旧版 Orca。请在 {{value0}} 上更新 Orca，以便在此处查看其 Token 用量"
+        },
+        "DevinUsagePane": {
+          "title": "Devin 用量统计",
+          "enableLabel": "启用 Devin 用量分析",
+          "disabledDescription": "读取本地 Devin CLI 会话日志以展示 token、模型和会话统计。",
+          "scopeAll": "所有本地 Devin 用量",
+          "optionsLabel": "Devin 用量选项",
+          "refreshAriaLabel": "刷新 Devin 用量",
+          "emptyMessage": "当前范围内暂无本地 Devin 用量记录。",
+          "noCostNote": "Devin 会话日志仅记录 token 数而不含费用，因此不显示费用估算。",
+          "recentSessionsDescription": "当前范围内最近的本地 Devin 会话。",
+          "todayTokens": "今日",
+          "dimensionsTitle": "服务端上报用量",
+          "dimensionsDescription": "由 Devin 服务端上报的累计维度，按原始记录展示。"
         }
       },
       "sparse": {
@@ -20974,7 +20999,9 @@
           "installed": "已安装",
           "searchLabel": "搜索插件",
           "updates": "更新",
-          "clearSearch": "清除搜索"
+          "clearSearch": "清除搜索",
+          "searchPlaceholderDetailed": "搜索名称、发布者、描述或类型",
+          "clearFilters": "清除筛选"
         },
         "PluginListRow": {
           "official": "官方"
@@ -21080,7 +21107,8 @@
         },
         "ArtifactCollection": {
           "loadMore": "加载更多",
-          "noMatchingArtifacts": "没有匹配的产物"
+          "noMatchingArtifacts": "没有匹配的产物",
+          "clearSearch": "清除搜索"
         },
         "ArtifactDetailHeader": {
           "publicLink": "任何持有此链接的人都可以查看",
@@ -21132,6 +21160,12 @@
           "clear": "清除",
           "selected_other": "已选择 {{count}} 项",
           "selected_one": "已选择 {{count}} 项"
+        },
+        "ArtifactsPageControls": {
+          "listView": "列表视图",
+          "gridView": "网格视图",
+          "searchPlaceholder": "搜索产物…",
+          "searchArtifacts": "搜索你的产物"
         }
       },
       "ComposerParentWorktreePicker": {
@@ -21466,7 +21500,25 @@
           "sortPopular": "安装最多",
           "sortNewest": "最新",
           "sortName": "名称",
-          "showMore": "显示更多 · 还剩 {{value0}} 个"
+          "showMore": "显示更多 · 还剩 {{value0}} 个",
+          "noSources": "尚未配置任何插件目录。",
+          "noCatalogMatches": "没有与当前类型、来源或搜索匹配的目录插件。"
+        },
+        "PluginCompactCard": {
+          "updated": "更新于 {{value0}}"
+        },
+        "PluginFilterRows": {
+          "source": "来源",
+          "type": "类型",
+          "state": "状态"
+        },
+        "PluginManager": {
+          "noInstalledMatches": "没有与当前类型、来源或搜索匹配的已安装插件。",
+          "resultTally": "{{value0}} / {{value1}} 项结果",
+          "catalogSection": "目录",
+          "available": "可用",
+          "localSource": "本机",
+          "allTypes": "全部类型"
         }
       },
       "agent-workspace-trust-decision": {
@@ -21915,7 +21967,9 @@
         "hideWhitespace": "隐藏空白字符更改",
         "refresh": "刷新",
         "compareUnavailable": "无法将此分支与 {{base}} 比较。",
-        "noChanges": "没有更改"
+        "noChanges": "没有更改",
+        "terminalClosed": "终端已关闭",
+        "restartTerminal": "重启终端"
       },
       "dockZones": {
         "controls": "停靠区控制",
@@ -22373,7 +22427,12 @@
         "uploadMissing": "找不到 {{name}}",
         "uploadUnreadable": "无法读取 {{name}}",
         "uploadOldHost": "{{host}} 无法接收文件，请更新该主机上的 Orca。",
-        "uploadMoreNotAttached": "另有 {{count}} 个文件未附加"
+        "uploadMoreNotAttached": "另有 {{count}} 个文件未附加",
+        "attachMenu": "添加文件、连接器及更多",
+        "addFilesOrPhotos": "添加文件或照片",
+        "addFolder": "添加文件夹",
+        "slashCommands": "斜杠命令",
+        "pluginsMenuItem": "插件"
       },
       "tool": {
         "result": "结果",
@@ -24341,7 +24400,19 @@
           "moveToSplit": "移至拆分"
         },
         "EditorFileTabContextMenu": {
-          "closeOthers": "关闭其他"
+          "closeOthers": "关闭其他",
+          "attachAsContext": "作为上下文附加",
+          "copySubmenu": "复制",
+          "copyAbsolutePath": "绝对路径",
+          "copyRelativePath": "相对路径",
+          "copyFilename": "文件名",
+          "copyFileContents": "文件内容",
+          "showInFileTree": "在文件树中显示",
+          "findInFile": "在文件中查找",
+          "reloadFile": "重新加载文件",
+          "reorderSubmenu": "调整顺序",
+          "moveLeft": "向左移动",
+          "moveRight": "向右移动"
         },
         "CopyTabIdMenuItem": {
           "copied": "已复制标签页 ID",
@@ -27026,7 +27097,25 @@
       "searchSessionsAndProjects": "搜索会话与项目…",
       "openInSplitView": "分屏",
       "splitNeedsAnotherSession": "请选择另一个会话进行分屏",
-      "running": "正在运行"
+      "running": "正在运行",
+      "unread": "未读",
+      "moreOptions": "更多选项",
+      "markRead": "标为已读",
+      "markUnread": "标为未读",
+      "sessionIdCopied": "已复制会话 ID",
+      "openIn": "打开方式",
+      "openInNewWindow": "新窗口",
+      "revealInFileManager": "访达",
+      "unpinSession": "取消固定",
+      "pinSession": "固定",
+      "moveToSection": "移至分区",
+      "newSection": "新建分区",
+      "forkSession": "派生",
+      "moreActions": "更多",
+      "copySessionId": "复制会话 ID",
+      "nestUnder": "嵌套至",
+      "keepAwake": "此会话期间保持唤醒",
+      "archiveSession": "归档"
     },
     "more": {
       "button": "更多",
@@ -27048,6 +27137,48 @@
       "manageInSettings": "在设置中管理",
       "refreshData": "刷新用量数据",
       "refreshProvider": "刷新 {{name}}"
+    },
+    "groupAndSort": {
+      "showSleeping": "休眠工作区",
+      "metadata": "元数据",
+      "scheduled": "定时任务",
+      "sideChats": "侧边对话",
+      "emptyGroups": "空分组",
+      "listsInFull": "完整列表",
+      "title": "分组与排序",
+      "groupDate": "日期",
+      "groupStatus": "状态",
+      "groupPr": "PR",
+      "groupFolder": "文件夹",
+      "groupEnvironment": "环境",
+      "groupNone": "无",
+      "sortLastUpdated": "最近更新",
+      "sortName": "名称",
+      "sortAgentActivity": "智能体活动",
+      "sortAgentActivityDescription": "需要关注的智能体优先，其次按最近活动排序。",
+      "sortProject": "项目",
+      "sortManual": "手动",
+      "sortManualDescription": "拖动工作区以在每个分组内排序。",
+      "activity1d": "1 天",
+      "activity3d": "3 天",
+      "activity7d": "7 天",
+      "activity30d": "30 天",
+      "activityAll": "全部",
+      "groupBy": "分组依据",
+      "sortBy": "排序方式",
+      "lastActivity": "最近活动",
+      "show": "显示",
+      "showDefaultBranch": "默认分支",
+      "showAutomationCreated": "自动化创建的工作区",
+      "showCliCreated": "CLI 创建的工作区",
+      "showDetachedHead": "分离 HEAD 工作区",
+      "showOtherClients": "其他客户端工作区",
+      "collapseAll": "全部折叠",
+      "expandAll": "全部展开",
+      "newSection": "新建分区",
+      "resetDefaults": "恢复默认",
+      "viewAll": "查看全部",
+      "viewArchived": "查看已归档"
     }
   },
   "editor": {

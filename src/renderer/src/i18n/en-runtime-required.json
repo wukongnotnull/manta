@@ -993,6 +993,9 @@
           "selectedProjects_one": "{{count}} project",
           "selectedProjects_other": "{{count}} projects"
         },
+        "SidebarWorkspaceOptionsMenu": {
+          "09faabd875": "Project order"
+        },
         "WorkspaceKanbanDrawerHeader": {
           "selectedCount_one": "{{count}} selected",
           "selectedCount_other": "{{count}} selected"
@@ -3966,6 +3969,14 @@
         "targetNotEmpty": "\"{{name}}\" already exists at this location and is not empty.",
         "targetNotFolder": "\"{{name}}\" already exists at this location and is not a folder."
       }
+    },
+    "projectSessions": {
+      "agentMode": "Agent open mode",
+      "agentModeChat": "Chat mode",
+      "agentModeTerminal": "Terminal mode",
+      "listOptions": "List options",
+      "listOptionsActiveFilters": "List options ({{count}} filters active)",
+      "listOptionsFilterCount": "List options ({{count}} filters)"
     },
     "windowMenu": {
       "openCountInNewWindow_one": "Open {{count}} Workspace in New Window",

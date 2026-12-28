@@ -217,10 +217,30 @@ export function SidebarGroupAndSortMenu({
   ] as const
 
   const activityChoices = [
-    { id: '1d', label: '1d', description: null, disabled: true },
-    { id: '3d', label: '3d', description: null, disabled: true },
-    { id: '7d', label: '7d', description: null, disabled: true },
-    { id: '30d', label: '30d', description: null, disabled: true },
+    {
+      id: '1d',
+      label: t('sidebar.groupAndSort.activity1d', '1d'),
+      description: null,
+      disabled: true
+    },
+    {
+      id: '3d',
+      label: t('sidebar.groupAndSort.activity3d', '3d'),
+      description: null,
+      disabled: true
+    },
+    {
+      id: '7d',
+      label: t('sidebar.groupAndSort.activity7d', '7d'),
+      description: null,
+      disabled: true
+    },
+    {
+      id: '30d',
+      label: t('sidebar.groupAndSort.activity30d', '30d'),
+      description: null,
+      disabled: true
+    },
     {
       id: 'all',
       label: t('sidebar.groupAndSort.activityAll', 'All'),
