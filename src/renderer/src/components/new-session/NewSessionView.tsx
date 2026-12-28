@@ -313,10 +313,10 @@ export default function NewSessionView({
                       </div>
                     ) : null}
                   </div>
-                  <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-y-auto px-3 py-6 sm:px-6">
-                    <div className="w-full max-w-[680px]">
-                      <div className="mb-7 text-center">
-                        <h1 className="font-prose text-[34px] font-normal tracking-tight text-chat-foreground-strong">
+                  <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-3 pb-12 sm:px-6">
+                    <div className="mt-[calc(var(--orca-pane-title-height)+14vh)] w-full max-w-[680px]">
+                      <div className="mb-5 text-center">
+                        <h1 className="font-prose text-[38px] leading-[1.2] font-normal text-balance text-chat-foreground-strong">
                           {t('components.newSession.heading', 'What’s up next?')}
                         </h1>
                         {!hostConnected && selectedHostOption ? (
