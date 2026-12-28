@@ -15,8 +15,8 @@ export const GITHUB_CACHE_ROUTINE_BUSY_TIMEOUT_MS = 25
 /** Quit and explicit flushes may wait briefly (off main) so a transient lock does not drop the save. */
 export const GITHUB_CACHE_BARRIER_BUSY_TIMEOUT_MS = 500
 
-// 2: rows moved to the shared keyed row layout; a version-1 cache rebuilds empty once.
-const GITHUB_CACHE_SCHEMA_VERSION = 2
+// 3: row keys are JSON tuples; node:sqlite truncates TEXT at embedded NUL.
+const GITHUB_CACHE_SCHEMA_VERSION = 3
 const KINDS: readonly GitHubCacheKind[] = ['pr', 'issue']
 
 export function getGithubCacheDatabaseFile(dataFile: string): string {
@@ -60,12 +60,8 @@ export type StoredGitHubCache = {
 export function readGitHubCacheDatabase(dataFile: string): StoredGitHubCache {
   const cache: GitHubCache = { pr: {}, issue: {} }
   const loaded = openGitHubCacheRows(dataFile).loadStreamed(parseGitHubCacheSidecar, (row) => {
-    const separator = row.key.indexOf('\u0000')
-    if (separator === -1) {
-      return
-    }
-    const kind = KINDS.find((candidate) => candidate === row.key.slice(0, separator))
-    if (!kind) {
+    const rowKey = parseGitHubCacheRowKey(row.key)
+    if (!rowKey) {
       return
     }
     let value: unknown
@@ -74,7 +70,7 @@ export function readGitHubCacheDatabase(dataFile: string): StoredGitHubCache {
     } catch {
       return
     }
-    Object.assign(cache[kind], { [row.key.slice(separator + 1)]: value })
+    Object.assign(cache[rowKey.kind], { [rowKey.key]: value })
   })
   if (loaded.kind === 'unavailable') {
     return { cache: null, fromSidecar: false, sidecarHash: null, unavailable: true }
@@ -103,11 +99,30 @@ export function githubCacheRowsOf(cache: GitHubCache): KeyedJsonRow[] {
     for (const [key, entry] of Object.entries(cache[kind] ?? {})) {
       const json = JSON.stringify(entry)
       if (json !== undefined) {
-        rows.push({ key: `${kind}\u0000${key}`, json })
+        rows.push({ key: githubCacheRowKey(kind, key), json })
       }
     }
   }
   return rows
+}
+
+function githubCacheRowKey(kind: GitHubCacheKind, key: string): string {
+  return JSON.stringify([kind, key])
+}
+
+function parseGitHubCacheRowKey(rowKey: string): { kind: GitHubCacheKind; key: string } | null {
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(rowKey)
+  } catch {
+    return null
+  }
+  if (!Array.isArray(parsed) || parsed.length !== 2) {
+    return null
+  }
+  const [kind, key] = parsed
+  const cacheKind = KINDS.find((candidate) => candidate === kind)
+  return cacheKind && typeof key === 'string' ? { kind: cacheKind, key } : null
 }
 
 /** The shape check the sidecar reader always applied; unusable sidecars are rejected. */

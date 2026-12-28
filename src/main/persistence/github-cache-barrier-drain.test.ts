@@ -84,7 +84,7 @@ describe('GitHub cache barriers with an off-main save in flight', () => {
     await maintenance
     expect(saving.writer).toHaveBeenCalledTimes(2)
     expect(saving.writer.mock.lastCall?.[1]).toEqual([
-      { key: 'pr\u0000o/r#1', json: '{"fetchedAt":2}' }
+      { key: '["pr","o/r#1"]', json: '{"fetchedAt":2}' }
     ])
   })
 

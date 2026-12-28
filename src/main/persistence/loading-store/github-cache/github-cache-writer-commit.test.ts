@@ -34,7 +34,7 @@ describe('commitGitHubCacheRows', () => {
     const response = commitGitHubCacheRows({
       id: 7,
       dataFile: file,
-      rows: [{ key: 'pr\u0000o/r#1', json: '{"fetchedAt":1}' }],
+      rows: [{ key: '["pr","o/r#1"]', json: '{"fetchedAt":1}' }],
       busyTimeoutMs: 25,
       importedLegacyFileHash: null
     })
