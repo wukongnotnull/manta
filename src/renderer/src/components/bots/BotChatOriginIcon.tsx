@@ -23,6 +23,18 @@ function knownOrigin(origin: BotChatOrigin): BotChatOrigin {
   return Object.hasOwn(ORIGIN_ICONS, origin) ? origin : 'side'
 }
 
+/** Bare origin glyph for a bot chat (Home, connector, automation, or side chat). */
+export function BotChatOriginGlyph({
+  chat,
+  className
+}: {
+  chat: Pick<BotChatTreeChat, 'origin' | 'homeOf'>
+  className?: string
+}): React.JSX.Element {
+  const Icon = ORIGIN_ICONS[chat.homeOf ? 'home' : knownOrigin(chat.origin)]
+  return <Icon className={className} aria-hidden="true" />
+}
+
 type ChatKind = Pick<BotChatTreeChat, 'origin' | 'homeOf'>
 
 function useChatKindLabel({ origin, homeOf }: ChatKind): string {
