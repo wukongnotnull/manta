@@ -85,7 +85,7 @@ const SidebarHeader = React.memo(function SidebarHeader({
   )
   const toggleCollapsedGroup = appStoreActions.toggleCollapsedGroup
   const sidebarTitle =
-    groupBy === 'repo' || groupBy === 'date'
+    groupBy === 'repo' || groupBy === 'date' || groupBy === 'workspace-status'
       ? t('dashboard.sidebar.sessions', 'Sessions')
       : t('dashboard.sidebar.workspaces', 'Workspaces')
   const activityLabel = t(

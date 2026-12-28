@@ -34,6 +34,7 @@ import type { ProjectGroup } from '../../../../src/shared/project/groups/project
 import { buildProjectGroupSearchScope } from '../../worktree/workspace-list/workspace-list-search'
 import { narrowFeedSections } from './narrow-feed-sections'
 import { formatDateGroupLabel } from '../../../../src/shared/sidebar-list/sections/date-groups'
+import { SESSION_STATUS_GROUP_DEFAULT_LABELS } from '../../../../src/shared/sidebar-list/sections/session-status-groups'
 import { getUiIntlLocale } from '../../i18n/ui-intl-locale'
 
 export type HostFeedListSources = {
@@ -61,6 +62,8 @@ function headerTitle(row: GroupHeaderRow): string {
       return row.label ?? PR_GROUP_LABELS[row.icon.prGroup]
     case 'date':
       return formatDateGroupLabel(row.key, getUiIntlLocale())
+    case 'session-status':
+      return row.label ?? SESSION_STATUS_GROUP_DEFAULT_LABELS[row.icon.status]
     case 'project':
     case 'workspace-status':
       return row.label ?? ''

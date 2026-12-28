@@ -203,7 +203,7 @@ const WorktreeList = React.memo(function WorktreeList({
     hidePoppedOut: filterState.hidePoppedOutWorkspaces,
     projectWindowScope
   })
-  const { rows: renderedRows, collapseKeys } = useSidebarSessionDisplayRows({
+  const display = useSidebarSessionDisplayRows({
     groupBy,
     markedSectionRows,
     projectCollapseKeys,
@@ -224,7 +224,7 @@ const WorktreeList = React.memo(function WorktreeList({
     [rowModel.occurrencePlan, visibleScope.visibleProjectGroupsForRows]
   )
   const { allProjectsCollapsed, handleToggleAllProjects, recordSectionToggleScrollAnchorRef } =
-    useToggleAllProjects(collapseKeys, effectiveCollapsedGroups)
+    useToggleAllProjects(display.collapseKeys, effectiveCollapsedGroups)
   // Full-page Tasks/Activity views have no selected worktree card; the shortcut starts from the same one.
   const activeCardWorktreeId = useAppStore(selectSidebarCycleOrigin)
   const selection = useSidebarWorktreeSelection({
@@ -260,7 +260,7 @@ const WorktreeList = React.memo(function WorktreeList({
     importedWorktreeCardCount: externalWorktreeCards.importedWorktreesByRepo.size
   })
   useProjectsCollapseShortcut(
-    collapseKeys.length > 0 && !filtersHideAllRows,
+    display.collapseKeys.length > 0 && !filtersHideAllRows,
     handleToggleAllProjects
   )
   const announceProjectCollapse = useProjectsCollapseAllAnnouncement(
@@ -279,25 +279,25 @@ const WorktreeList = React.memo(function WorktreeList({
   // Clear Filters must outrank empty project headers when filtering hides every workspace.
   const showEmptyState =
     projectWindowScope?.kind === 'pending' || markedSectionRows.length === 0 || filtersHideAllRows
-  const showDateEmptySessions = !showEmptyState && groupBy === 'date' && renderedRows.length === 0
+  const showEmptySessions = !showEmptyState && display.emptySessions
   const viewportContentRef = useWorktreeViewportPending(
-    showEmptyState || showDateEmptySessions,
+    showEmptyState || showEmptySessions,
     onViewportPendingChange
   )
-  if (showEmptyState || showDateEmptySessions) {
+  if (showEmptyState || showEmptySessions) {
     return (
       <SidebarWorktreeListEmptyState
         hasFilters={hasFilters}
         onClearFilters={clearFilters}
         projectWindowScope={projectWindowScope}
-        emptySessions={showDateEmptySessions}
+        emptySessions={showEmptySessions}
       />
     )
   }
 
   return (
     <>
-      {projectsCollapseTarget && collapseKeys.length > 0
+      {projectsCollapseTarget && display.collapseKeys.length > 0
         ? createPortal(
             <ProjectsCollapseAllButton
               allCollapsed={allProjectsCollapsed}
@@ -330,7 +330,7 @@ const WorktreeList = React.memo(function WorktreeList({
         settings={settings}
         // Wake moves status headers; preserve viewport identity across those changes.
         key={`group:${groupBy}:host:${filterState.visibleWorkspaceHostIds?.join(',') ?? 'all'}:lineage`}
-        rows={renderedRows}
+        rows={display.rows}
 
         hostOptions={rowModel.hostOptions}
         occurrencePlan={rowModel.occurrencePlan}
@@ -342,7 +342,7 @@ const WorktreeList = React.memo(function WorktreeList({
         pinnedDisplayPolicy={pinnedDisplayPolicy}
         projectOrderBy={projectOrderBy}
         toggleGroup={handleToggleGroup}
-        onToggleAllProjects={collapseKeys.length > 0 ? handleToggleAllProjects : undefined}
+        onToggleAllProjects={display.collapseKeys.length > 0 ? handleToggleAllProjects : undefined}
         recordSectionToggleScrollAnchorRef={recordSectionToggleScrollAnchorRef}
         collapsedGroups={effectiveCollapsedGroups}
         handleCreateForRepo={openHeaderCreateComposer}

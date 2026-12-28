@@ -27176,6 +27176,14 @@
       "resetDefaults": "恢复默认",
       "viewAll": "查看全部",
       "viewArchived": "查看已归档"
+    },
+    "sessionStatus": {
+      "needsAttention": "需要关注",
+      "inProgress": "进行中",
+      "failed": "失败",
+      "interrupted": "已中断",
+      "done": "已完成",
+      "idle": "空闲"
     }
   },
   "editor": {

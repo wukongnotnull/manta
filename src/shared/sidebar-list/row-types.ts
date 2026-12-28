@@ -6,6 +6,7 @@ import type { Repo } from '../repository/repo-types'
 import type { DetectedWorktree, WorkspaceStatus, Worktree } from '../worktree/types'
 import type { ExecutionHostId } from '../execution-host/execution-host'
 import type { PRGroupKey } from '../workspace-view/workspace-pr-groups'
+import type { SessionStatusGroupId } from './sections/session-status-groups'
 
 /** A child workspace on its own host: worktree IDs can repeat across paired hosts. */
 export type LineageChildRef = { readonly id: string; readonly hostId: ExecutionHostId }
@@ -28,6 +29,7 @@ export type SidebarHeaderIcon =
   | { kind: 'project' }
   | { kind: 'pr-status'; prGroup: PRGroupKey }
   | { kind: 'workspace-status'; status: WorkspaceStatus }
+  | { kind: 'session-status'; status: SessionStatusGroupId }
   | { kind: 'date' }
   | { kind: 'other-windows' }
 

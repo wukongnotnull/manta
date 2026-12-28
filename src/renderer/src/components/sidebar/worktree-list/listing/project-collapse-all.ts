@@ -11,7 +11,7 @@ import {
   selectWorktreesByRepo
 } from '@/store/workspaces/catalog/workspace-record-fields'
 import { getIndexedAllWorktrees } from '@/store/slices/worktrees/listing/worktree-catalog-index'
-import { getSessionRowDateGroupKey } from './use-date-session-rows'
+import { getSessionRowDateGroupKey, getSessionRowStatusGroupKey } from './use-date-session-rows'
 import { computeUnmountedSidebarRows } from './visible-worktrees'
 
 export function getRenderedDateCollapseKeys(state: AppState): string[] {
@@ -29,6 +29,27 @@ export function getRenderedDateCollapseKeys(state: AppState): string[] {
     for (const row of projection.list(worktree.id)) {
       if ((row.lineage?.depth ?? 0) === 0) {
         keys.add(getSessionRowDateGroupKey(row, worktree))
+      }
+    }
+  }
+  return [...keys]
+}
+
+export function getRenderedStatusCollapseKeys(state: AppState): string[] {
+  const projection = state.agentStatusByPaneKey.projection
+  const worktrees = [
+    ...getIndexedAllWorktrees(selectWorktreesByRepo(state)).filter(
+      (worktree) => !worktree.isArchived
+    ),
+    ...selectFolderWorkspaces(state)
+      .filter((folder) => !folder.isArchived)
+      .map(folderWorkspaceToWorktree)
+  ]
+  const keys = new Set<string>()
+  for (const worktree of worktrees) {
+    for (const row of projection.list(worktree.id)) {
+      if ((row.lineage?.depth ?? 0) === 0) {
+        keys.add(getSessionRowStatusGroupKey(row))
       }
     }
   }

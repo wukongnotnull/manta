@@ -12,6 +12,10 @@ import type { Translate } from '@/i18n/use-translate'
 import type { PRGroupKey } from '../../../../../../shared/workspace-view/workspace-pr-groups'
 import type { SidebarHeaderIcon } from '../../../../../../shared/sidebar-list/row-types'
 import {
+  isSessionStatusGroupKey,
+  type SessionStatusGroupId
+} from '../../../../../../shared/sidebar-list/sections/session-status-groups'
+import {
   OTHER_WINDOWS_GROUP_KEY,
   PINNED_GROUP_KEY
 } from '../../../../../../shared/sidebar-list/sections/group-keys'
@@ -102,6 +106,26 @@ type SidebarHeaderVisual = {
   label?: string
 }
 
+function getSessionStatusGroupLabel(
+  status: SessionStatusGroupId,
+  t: Translate = translate
+): string {
+  switch (status) {
+    case 'needs-attention':
+      return t('sidebar.sessionStatus.needsAttention', 'Needs attention')
+    case 'in-progress':
+      return t('sidebar.sessionStatus.inProgress', 'In progress')
+    case 'failed':
+      return t('sidebar.sessionStatus.failed', 'Failed')
+    case 'interrupted':
+      return t('sidebar.sessionStatus.interrupted', 'Interrupted')
+    case 'done':
+      return t('sidebar.sessionStatus.done', 'Done')
+    case 'idle':
+      return t('sidebar.sessionStatus.idle', 'Idle')
+  }
+}
+
 /** What the window draws for a header's icon key; read at paint so labels follow the locale. */
 export function getSidebarHeaderVisual(
   icon: SidebarHeaderIcon,
@@ -119,6 +143,12 @@ export function getSidebarHeaderVisual(
       return PROJECT_GROUP_META
     case 'date':
       return DATE_GROUP_META
+    case 'session-status':
+      return {
+        tone: 'text-foreground',
+        icon: List,
+        label: getSessionStatusGroupLabel(icon.status, t)
+      }
     case 'pr-status':
       return PR_GROUP_META[icon.prGroup]
     case 'workspace-status': {
@@ -146,6 +176,7 @@ export function canCollapseSectionHeader(
       Boolean(row.projectGroup) ||
       hasWorkspaceStatus ||
       row.key.startsWith('date:') ||
+      isSessionStatusGroupKey(row.key) ||
       row.key === PINNED_GROUP_KEY ||
       row.key === OTHER_WINDOWS_GROUP_KEY)
   )

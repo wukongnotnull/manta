@@ -18,6 +18,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
   getRenderedDateCollapseKeys,
   getRenderedProjectCollapseKeys,
+  getRenderedStatusCollapseKeys,
   setAllProjectsCollapsed
 } from '../listing/project-collapse-all'
 import { computeUnmountedSidebarRows } from '../listing/visible-worktrees'
@@ -46,7 +47,9 @@ function setProjectsCollapsed(collapsed: boolean): void {
   const keys =
     state.groupBy === 'date'
       ? getRenderedDateCollapseKeys(state)
-      : getRenderedProjectCollapseKeys(computeUnmountedSidebarRows())
+      : state.groupBy === 'workspace-status'
+        ? getRenderedStatusCollapseKeys(state)
+        : getRenderedProjectCollapseKeys(computeUnmountedSidebarRows())
   if (keys.length === 0) {
     return
   }
@@ -162,7 +165,8 @@ export function SidebarGroupAndSortMenu({
   const label = t('sidebar.groupAndSort.title', 'Group and sort')
   const preserveOpen = preserveWorkspaceBoardOpen ? '' : undefined
   const projectScoped = Boolean(currentWindowProjectScope())
-  const collapseDisabled = (groupBy !== 'repo' && groupBy !== 'date') || projectScoped
+  const collapseDisabled =
+    (groupBy !== 'repo' && groupBy !== 'date' && groupBy !== 'workspace-status') || projectScoped
 
   const groupChoices = [
     {

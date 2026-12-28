@@ -14,6 +14,7 @@ export function isHostLaneSectionKey(key: string): boolean {
     key === ALL_GROUP_KEY ||
     key.startsWith('pr:') ||
     key.startsWith('workspace-status:') ||
+    key.startsWith('session-status:') ||
     key.startsWith('date:')
   )
 }

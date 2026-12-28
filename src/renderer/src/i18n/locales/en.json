@@ -496,6 +496,14 @@
       "activity3d": "3d",
       "activity7d": "7d",
       "activity30d": "30d"
+    },
+    "sessionStatus": {
+      "needsAttention": "Needs attention",
+      "inProgress": "In progress",
+      "failed": "Failed",
+      "interrupted": "Interrupted",
+      "done": "Done",
+      "idle": "Idle"
     }
   },
   "app": {
