@@ -201,7 +201,7 @@ function DialogContent({
         data-size={size}
         // Match dropdown surface/border/shadow tokens for dark-mode contrast; minmax(0,1fr) prevents long tokens from widening the grid and pushing footers outside.
         className={cn(
-          'fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] grid-cols-[minmax(0,1fr)] translate-x-[-50%] translate-y-[-50%] gap-4 p-6 duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:ease-[cubic-bezier(0.34,1.3,0.64,1)] data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-lg data-[size=compact]:sm:max-w-sm data-[size=flush]:gap-0 data-[size=flush]:p-0',
+          'fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] grid-cols-[minmax(0,1fr)] translate-x-[-50%] translate-y-[-50%] gap-4 p-5 duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:ease-[cubic-bezier(0.34,1.3,0.64,1)] data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-lg data-[size=compact]:sm:max-w-sm data-[size=flush]:gap-0 data-[size=flush]:p-0',
           MODAL_SURFACE_CLASS,
           insidePopover && 'z-[65]',
           unified &&
@@ -379,8 +379,8 @@ function DialogTitle({
       data-slot="dialog-title"
       data-size={size}
       className={cn(
-        'text-lg leading-snug font-semibold break-words data-[size=compact]:text-sm data-[size=display]:text-2xl data-[size=display]:leading-tight data-[size=display]:tracking-tight md:data-[size=display]:text-[1.75rem]',
-        unified && 'text-[15px] data-[size=compact]:text-[15px]',
+        'text-heading leading-snug font-semibold break-words data-[size=compact]:text-sm data-[size=display]:text-2xl data-[size=display]:leading-tight data-[size=display]:tracking-tight md:data-[size=display]:text-[1.75rem]',
+        unified && 'data-[size=compact]:text-heading',
         className
       )}
       {...props}
@@ -397,14 +397,12 @@ function DialogDescription({
    *  the 12px meta line under the title. */
   size?: 'default' | 'compact'
 }) {
-  const { unified } = useDialogLayout()
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
       data-size={size}
       className={cn(
-        'text-sm text-muted-foreground data-[size=compact]:text-xs',
-        unified && 'text-footnote leading-normal',
+        'text-footnote leading-normal text-muted-foreground data-[size=compact]:text-xs',
         className
       )}
       {...props}

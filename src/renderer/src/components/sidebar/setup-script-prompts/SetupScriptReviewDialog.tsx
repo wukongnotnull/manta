@@ -94,7 +94,7 @@ export function SetupScriptReviewDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="-mx-6 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto scrollbar-sleek px-6">
+        <div className="-mx-5 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto scrollbar-sleek px-5">
           <SetupScriptCodeBlock
             heading={t(
               'auto.components.sidebar.SetupScriptReviewDialog.setupScript',

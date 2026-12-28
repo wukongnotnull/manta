@@ -144,7 +144,7 @@ export function TerminalConfigImportModal({
         ) : null}
 
         {/* Long previews (many unsupported keys) scroll here so the header and actions stay on screen. */}
-        <div className="-mx-6 min-h-0 flex-1 overflow-y-auto px-6 scrollbar-sleek empty:hidden">
+        <div className="-mx-5 min-h-0 flex-1 overflow-y-auto px-5 scrollbar-sleek empty:hidden">
           {loading ? (
             <p className="text-xs text-muted-foreground">
               {t('auto.components.settings.GhosttyImportModal.023a52c1f7', 'Loading preview…')}
