@@ -52,7 +52,7 @@ export function SidebarUsageButton({
               size="icon-xs"
               data-testid="sidebar-usage-button"
               aria-label={warningHint ? `${label} (${warningHint})` : label}
-              className="relative"
+              className="group/usage relative"
             >
               <Gauge className="size-3.5" aria-hidden="true" />
               {controller.worstHealthTone ? (
@@ -60,8 +60,10 @@ export function SidebarUsageButton({
                   data-sidebar-usage-dot={controller.worstHealthTone}
                   aria-hidden="true"
                   className={cn(
-                    'pointer-events-none absolute top-0.5 right-0.5 size-1.5 rounded-full ring-1 ring-worktree-sidebar',
-                    controller.worstHealthTone === 'urgent' ? 'bg-destructive' : 'bg-status-warning'
+                    'pointer-events-none absolute top-[3.5px] right-[3px] size-1 rounded-full ring-1 ring-worktree-sidebar transition-shadow group-hover/usage:ring-accent group-aria-expanded/usage:ring-accent',
+                    controller.worstHealthTone === 'urgent'
+                      ? 'bg-destructive/85'
+                      : 'bg-status-warning'
                   )}
                 />
               ) : null}
