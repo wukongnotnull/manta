@@ -86,12 +86,7 @@ type BotChatSceneOptions = {
 function botChatScene(
   hostId: ExecutionHostId,
   width: number,
-  {
-    side = false,
-    older = false,
-    name = bot.name,
-    expect = side || older ? 'not rendered' : 'shown'
-  }: BotChatSceneOptions = {}
+  { side = false, older = false, name = bot.name, expect = 'shown' }: BotChatSceneOptions = {}
 ) {
   const ruled = hostId === 'local' || !older
   const sceneBot: Bot = { ...bot, name }

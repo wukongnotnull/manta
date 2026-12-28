@@ -1,26 +1,30 @@
 /* A bot chat’s identity pill: avatar + name, always both. Header containers at most 260 CSS px wide hide it. */
 [data-bot-home-banner] {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  translate: -50% 0;
   display: none;
   align-items: center;
-  gap: 8px;
-  max-width: calc(100% - 10rem);
-  height: 32px;
-  padding: 0 12px 0 4px;
+  gap: 6px;
+  min-width: 0;
+  max-width: min(260px, calc(100cqi - 10rem));
+  height: 30px;
+  padding: 0 12px 0 7px;
   border: 0;
   border-radius: 9999px;
   background: var(--notice-surface);
   color: var(--popover-foreground);
   box-shadow: var(--bot-home-banner-shadow);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 20px;
+  line-height: 18px;
   cursor: pointer;
   pointer-events: auto;
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+button[data-bot-home-banner]:hover {
+  background: var(--notice-accent);
 }
 
 div[data-bot-home-banner] {
@@ -40,14 +44,23 @@ div[data-bot-home-banner] {
   text-overflow: ellipsis;
 }
 
-.native-chat-appearance:has(> .pane-title-bar > [data-bot-home-banner]) {
+.native-chat-appearance:has(> .pane-title-bar > [data-bot-home-banner]),
+.native-chat-appearance :has(> .pane-title-bar > [data-bot-home-banner]) {
   container: bot-chat-pane / inline-size;
 }
 
 /* The title bar has 2px padding on either side of its 260px content cutoff. */
 @container bot-chat-pane (width > 264px) {
+  .pane-title-bar:has(> [data-bot-home-banner]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 8px;
+  }
+
   [data-bot-home-banner] {
     display: flex;
+    justify-self: center;
   }
 
   .native-chat-transcript-inset {

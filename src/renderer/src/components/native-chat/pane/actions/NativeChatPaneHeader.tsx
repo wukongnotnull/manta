@@ -104,16 +104,15 @@ export function NativeChatPaneHeader({
   // Whose Home this chat is: on a shared agent the Home slot is the viewer's own.
   const homeOf = hostedChat && homeRule && bot ? botHomeOfSession(bot, nativeChat.sessionId) : null
   const sharedHost = useSharedBotHostOf(bot?.hostId ?? LOCAL_EXECUTION_HOST_ID)
-  const homeNote =
-    homeOf === null || !bot
-      ? undefined
-      : homeOf !== 'owner'
-        ? t('bots.chats.personHome', '{{name}}’s Home', {
-            name: botSharePersonName(bot, homeOf.accountId)
-          })
-        : sharedHost
-          ? t('bots.share.sharedBy', 'Shared by {{name}}', { name: sharedHost.ownerName })
-          : undefined
+  const homeNote = !bot
+    ? undefined
+    : homeOf !== null && homeOf !== 'owner'
+      ? t('bots.chats.personHome', '{{name}}’s Home', {
+          name: botSharePersonName(bot, homeOf.accountId)
+        })
+      : sharedHost
+        ? t('bots.share.sharedBy', 'Shared by {{name}}', { name: sharedHost.ownerName })
+        : undefined
   return (
     <div
       className="pane-title-bar z-20 border-b border-chat-composer-border"
@@ -123,7 +122,25 @@ export function NativeChatPaneHeader({
       data-pane-title-surface={light ? 'light' : 'dark'}
       style={HEADER_STYLE}
     >
-      {homeOf !== null && bot ? (
+      <div className="flex min-w-0 flex-1 items-center gap-1">
+        <ChatHeaderSidebarSpacer reserve={reserveCollapsedSidebarHeaderSpace} className="-ml-0.5" />
+        {inSplit && groupId ? (
+          <SessionSplitPaneTitle
+            worktreeId={worktreeId}
+            groupId={groupId}
+            tabId={tabId}
+            title={sessionTitle ?? ''}
+          />
+        ) : sessionTitle ? (
+          <span className="min-w-0 truncate pl-2 text-sm font-medium text-chat-foreground-faint select-none">
+            {sessionTitle}
+          </span>
+        ) : null}
+        <div className="pane-title-actions flex shrink-0 items-center">
+          <NativeChatSettingsButton align="start" variant="chat-tool" size="icon-sm" />
+        </div>
+      </div>
+      {bot ? (
         <BotHomeBanner
           bot={bot}
           note={homeNote}
@@ -145,24 +162,6 @@ export function NativeChatPaneHeader({
           }
         />
       ) : null}
-      <div className="flex min-w-0 flex-1 items-center gap-1">
-        <ChatHeaderSidebarSpacer reserve={reserveCollapsedSidebarHeaderSpace} className="-ml-0.5" />
-        {inSplit && groupId ? (
-          <SessionSplitPaneTitle
-            worktreeId={worktreeId}
-            groupId={groupId}
-            tabId={tabId}
-            title={sessionTitle ?? ''}
-          />
-        ) : sessionTitle ? (
-          <span className="min-w-0 truncate pl-2 text-sm font-medium text-chat-foreground-faint select-none">
-            {sessionTitle}
-          </span>
-        ) : null}
-        <div className="pane-title-actions flex shrink-0 items-center">
-          <NativeChatSettingsButton align="start" variant="chat-tool" size="icon-sm" />
-        </div>
-      </div>
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
         <Tooltip>
           <TooltipTrigger asChild>
