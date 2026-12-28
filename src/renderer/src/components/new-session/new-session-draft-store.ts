@@ -1,9 +1,12 @@
 import { useSyncExternalStore } from 'react'
 import {
   getRepoExecutionHostId,
+  LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
+import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
 import type { Repo } from '../../../../shared/repository/repo-types'
+import type { Worktree } from '../../../../shared/worktree/types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import {
   EMPTY_NEW_SESSION_DRAFT_SELECTION,
@@ -134,6 +137,27 @@ export function seedNewSessionDraftForRepo(
     hostId: getRepoExecutionHostId(repo),
     project: { kind: 'repo', repoId: repo.id },
     worktreeMode: { kind: 'local-checkout' },
+    baseBranch: null,
+    launchSurface
+  })
+}
+
+export function seedNewSessionDraftForWorktree(
+  worktree: Worktree,
+  repo?: Repo,
+  launchSurface: NewSessionLaunchSurface = 'chat'
+): void {
+  const hostId = worktree.hostId ?? (repo ? getRepoExecutionHostId(repo) : LOCAL_EXECUTION_HOST_ID)
+  const isGit = repo ? isGitRepoKind(repo) : true
+  setSelectionState({
+    ...selectionState,
+    initialized: true,
+    hostId,
+    project: { kind: 'repo', repoId: worktree.repoId },
+    worktreeMode:
+      !isGit || worktree.isMainWorktree
+        ? { kind: 'local-checkout' }
+        : { kind: 'existing-worktree', worktreeId: worktree.id },
     baseBranch: null,
     launchSurface
   })

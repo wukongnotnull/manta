@@ -44,6 +44,7 @@ import {
   ProjectGroupHeaderMenu
 } from './project-group-header-actions'
 import { RepoHeaderMenuScope, RepoHeaderRepoButtons } from './repo-header-project-actions'
+import { WorktreeSubgroupHeaderButtons } from './WorktreeSubgroupHeaderButtons'
 import { shouldIgnoreRepoHeaderToggle, toggleSectionHeaderCollapse } from './header-event-guards'
 import { SectionHeaderCollapseAffordance } from './SectionHeaderCollapseAffordance'
 import { getWorktreeOptionId } from './option-dom'
@@ -256,7 +257,7 @@ export function renderWorktreeSectionHeaderRow(
               isPinnedHeader &&
                 ctx.pinDragOver &&
                 'rounded-md bg-worktree-sidebar-accent ring-1 ring-worktree-sidebar-ring/40',
-              row.repo && 'overflow-hidden'
+              (row.repo || isWorktreeSubgroupHeader) && 'overflow-hidden'
             )}
             style={{
               // Why: non-project headers like "All" are flat-list labels; don't reserve project hierarchy indent.
@@ -378,6 +379,10 @@ export function renderWorktreeSectionHeaderRow(
                     disabled={isFolderWorkspaceCreateDisabled(projectGroupPathStatus)}
                     onCreate={ctx.onCreateFolderWorkspace}
                   />
+                ) : null}
+
+                {isWorktreeSubgroupHeader && row.worktree ? (
+                  <WorktreeSubgroupHeaderButtons worktree={row.worktree} label={label} />
                 ) : null}
 
                 {row.repo && ctx.groupBy === 'repo' ? (

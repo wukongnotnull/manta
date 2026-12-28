@@ -63,6 +63,7 @@ export function mergeProjectSessionRows(
         label: resolveWorktreeDisplayName(worktree),
         count: 1,
         icon: { kind: 'worktree' },
+        worktree,
         projectGroupDepth: subgroupDepth,
         worktreeIds: [worktree.id]
       })

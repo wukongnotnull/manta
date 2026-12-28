@@ -3,6 +3,7 @@ import { normalizeDefaultWorktreeHostId } from '../../../../../../shared/executi
 import { getProjectIdentityKey } from '../../../../../../shared/project/host-setup/project-host-setup-projection'
 import type { ProjectHostSetup } from '../../../../../../shared/project/project-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
+import type { Worktree } from '../../../../../../shared/worktree/types'
 import {
   getRepoHostIdentity,
   getRepoRegistrationHostIds
@@ -13,7 +14,10 @@ import {
   getRepoWorkspaceCreationTargetHint,
   type WorkspaceCreationTargetHint
 } from '@/lib/workspace/creation/project-host-workspace-target'
-import { seedNewSessionDraftForRepo } from '@/components/new-session/new-session-draft-store'
+import {
+  seedNewSessionDraftForRepo,
+  seedNewSessionDraftForWorktree
+} from '@/components/new-session/new-session-draft-store'
 import type { NewSessionLaunchSurface } from '@/components/new-session/new-session-selector-model'
 
 export type HeaderCreateComposerOptions = {
@@ -79,5 +83,23 @@ export function openHeaderCreateComposer(
       )
     : undefined
   seedNewSessionDraftForRepo(preferredRepo ?? repo, launchSurface)
+  state.openNewSessionView()
+}
+
+/** A worktree subgroup header's Create: opens the new-session view pre-selected to this exact worktree. */
+export function openWorktreeCreateSessionComposer(
+  worktree: Worktree,
+  launchSurface: NewSessionLaunchSurface = 'chat'
+): void {
+  const state = useAppStore.getState()
+  const repo =
+    (worktree.hostId
+      ? state.repos.find(
+          (candidate) =>
+            candidate.id === worktree.repoId &&
+            getRepoExecutionHostId(candidate) === worktree.hostId
+        )
+      : undefined) ?? state.repos.find((candidate) => candidate.id === worktree.repoId)
+  seedNewSessionDraftForWorktree(worktree, repo, launchSurface)
   state.openNewSessionView()
 }
