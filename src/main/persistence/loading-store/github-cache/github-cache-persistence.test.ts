@@ -67,7 +67,7 @@ describe('persistGithubCache routine saves', () => {
 
     expect(writer).toHaveBeenCalledWith(
       '/profile/orca-data.json',
-      [{ key: 'pr\u0000o/r#1', json: '{"fetchedAt":1}' }],
+      [{ key: '["pr","o/r#1"]', json: '{"fetchedAt":1}' }],
       { busyTimeoutMs: 25, importedLegacyFileHash: 'legacy-hash' }
     )
     expect(r.githubCacheDirty).toBe(false)
