@@ -72,6 +72,8 @@ export type BotSidebarRowProps = {
   menuFooter: React.ReactNode
   /** Multi-selection state and handlers from the Bots sidebar list. */
   selection?: BotSidebarRowSelection
+  /** Suppresses the right-side hover preview card (e.g. while an inline action menu is open). */
+  suppressHoverCard?: boolean
 }
 
 /** Every Bots row's frame, so a row of any kind lines up with the rest. A two-line workspace card's
@@ -135,7 +137,8 @@ export function BotSidebarRow({
   menuHeader = null,
   menuItems,
   menuFooter,
-  selection
+  selection,
+  suppressHoverCard = false
 }: BotSidebarRowProps): React.JSX.Element {
   const [renameRequested, setRenameRequested] = useState(false)
   const [renaming, setRenaming] = useState(false)
@@ -225,8 +228,8 @@ export function BotSidebarRow({
               The trigger runs to the row's end, fold toggle included, so the card always opens past
               the sidebar's edge as a workspace row's does. */}
           <ActivityThreadHoverCardRoot
-            open={hoverOpen && !renaming}
-            enabled={!renaming}
+            open={hoverOpen && !renaming && !suppressHoverCard}
+            enabled={!renaming && !suppressHoverCard}
             onOpenChange={setHoverOpen}
             closeDelay={120}
             trigger={

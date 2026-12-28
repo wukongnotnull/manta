@@ -1,17 +1,14 @@
 import React from 'react'
 import {
-  AppWindow,
   Bell,
   Bell as BellMinus,
   BellSlash as BellOff,
   BellRinging as BellRing,
   Copy,
-  SignIn as LogIn,
   Pause,
   Pencil,
   Play,
   Gear as Settings,
-  ArrowSquareOut as SquareArrowOutUpRight,
   Trash as Trash2,
   UserPlus,
   Users
@@ -22,15 +19,10 @@ import {
   ContextMenuItem,
   ContextMenuSeparator
 } from '@/components/ui/context-menu'
+import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { updateBot } from '@/lib/bot-catalog'
 import { useBotHostOffline } from '@/lib/bot-host-views'
-import {
-  claimWindowItem,
-  focusWindowByKey,
-  isMainWindow,
-  releaseWindowItem
-} from '@/lib/workspace/ownership/window-ownership-client'
 import {
   getSidebarWorkspaceMarkerWindowKey,
   useWindowOwnershipIndex
@@ -44,106 +36,16 @@ import {
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
 import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folder-workspace-types'
-import type { BotWindowClaim } from '../../../../shared/window-ownership/window-claims'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
-import { formatBotClaimRefusal } from '@/runtime/window-ownership/window-ownership-toast-labels'
 import { copyPathText } from '@/lib/clipboard/copy-path-text'
 import { botErrorMessage } from './bot-presentation'
 import { openBotSettings } from './bot-settings-open'
+import { BotRowWindowMenuItems, type BotRowMenuKind } from './BotRowWindowMenuItems'
 import { useBotGroupDelete } from './use-bot-group-delete'
 import { useDeleteBot } from './use-delete-bot'
 import { appStoreActions } from '@/store/actions'
 
-export function BotRowWindowMenuItems({
-  bot,
-  home,
-  windowKey,
-  offline,
-  allowPopOut = true
-}: {
-  bot: Pick<Bot, 'id' | 'hostId'>
-  home: FolderWorkspace
-  windowKey: string | null
-  offline: boolean
-  allowPopOut?: boolean
-}): React.JSX.Element | null {
-  const t = useTranslate()
-  const supportsWindows =
-    typeof window !== 'undefined' &&
-    Boolean(window.api?.ownership) &&
-    typeof window.api?.runtime?.call === 'function'
-  if (!supportsWindows) {
-    return null
-  }
-  const homeWorkspaceKey = folderWorkspaceKey(home.id)
-
-  if (windowKey) {
-    const handleShowWindow = (): void => {
-      void focusWindowByKey(windowKey).catch((error: unknown) => {
-        console.warn('[ownership] Focus bot window failed:', error)
-      })
-    }
-    const handleMoveBack = (): void => {
-      void releaseWindowItem(windowKey).catch((error: unknown) => {
-        toast.error(
-          error instanceof Error
-            ? error.message
-            : t('bots.windowMenu.moveBackFailed', 'Could not move bot back to main window.')
-        )
-      })
-    }
-    return (
-      <>
-        <ContextMenuItem onSelect={handleShowWindow}>
-          <AppWindow className="size-3.5" />
-          {t('sidebar.windowMenu.showWindow', 'Show Window')}
-        </ContextMenuItem>
-        <ContextMenuItem onSelect={handleMoveBack}>
-          <LogIn className="size-3.5 rotate-180" />
-          {t('bots.windowMenu.moveBackToMainWindow', 'Move back to main window')}
-        </ContextMenuItem>
-        <ContextMenuSeparator />
-      </>
-    )
-  }
-
-  if (!allowPopOut || !isMainWindow()) {
-    return null
-  }
-
-  const handleOpenInNewWindow = (): void => {
-    const claim: BotWindowClaim = {
-      kind: 'bot',
-      hostId: bot.hostId,
-      homeWorkspaceKey,
-      botId: bot.id
-    }
-    void claimWindowItem(claim, 'new-window')
-      .then((result) => {
-        // commit_failed already raised ownership:moveFailed and its error toast.
-        if (!result.ok && result.code !== 'commit_failed') {
-          toast.error(formatBotClaimRefusal(result.code, t))
-        }
-      })
-      .catch((error: unknown) => {
-        toast.error(
-          error instanceof Error
-            ? error.message
-            : t('bots.windowMenu.failed', 'Could not open bot in a new window.')
-        )
-      })
-  }
-
-  return (
-    <>
-      <ContextMenuItem disabled={offline} onSelect={handleOpenInNewWindow}>
-        <SquareArrowOutUpRight className="size-3.5" />
-        {t('sidebar.windowMenu.openInNewWindow', 'Open in New Window')}
-      </ContextMenuItem>
-      <ContextMenuSeparator />
-    </>
-  )
-}
+export { BotRowWindowMenuItems, type BotRowMenuKind }
 
 function BotSidebarRowMenuItems({
   workspaceId,
@@ -153,7 +55,8 @@ function BotSidebarRowMenuItems({
   onRename,
   menuHeader = null,
   menuItems,
-  menuFooter
+  menuFooter,
+  kind = 'context'
 }: {
   workspaceId: string
   hostId: ExecutionHostId
@@ -163,23 +66,25 @@ function BotSidebarRowMenuItems({
   menuHeader?: React.ReactNode
   menuItems: React.ReactNode
   menuFooter: React.ReactNode
+  kind?: BotRowMenuKind
 }): React.JSX.Element {
   const t = useTranslate()
+  const Item = kind === 'dropdown' ? DropdownMenuItem : ContextMenuItem
   const setWorkspaceUnreadByUser = appStoreActions.setWorkspaceUnreadByUser
   const toggleUnread = (): void => setWorkspaceUnreadByUser(workspaceId, !isUnread, hostId)
   return (
     <>
       {menuHeader}
-      <ContextMenuItem disabled={actionsDisabled} onSelect={onRename}>
+      <Item disabled={actionsDisabled} onSelect={onRename}>
         <Pencil className="size-3.5" />
         {t('bots.row.rename', 'Rename')}
-      </ContextMenuItem>
+      </Item>
       {menuItems}
-      <ContextMenuItem disabled={actionsDisabled} onSelect={toggleUnread}>
+      <Item disabled={actionsDisabled} onSelect={toggleUnread}>
         {isUnread ? <BellOff className="size-3.5" /> : <Bell className="size-3.5" />}
         {isUnread ? t('bots.row.markRead', 'Mark Read') : t('bots.row.markUnread', 'Mark Unread')}
-      </ContextMenuItem>
-      <BotNotificationMuteMenuItem workspaceId={workspaceId} />
+      </Item>
+      <BotNotificationMuteMenuItem workspaceId={workspaceId} kind={kind} />
       {menuFooter}
     </>
   )
@@ -202,82 +107,85 @@ export function BotRowMenuItems({
   bot,
   home,
   offline,
-  onShare
+  onShare,
+  kind = 'context'
 }: {
   bot: Bot
   home: FolderWorkspace
   offline: boolean
   onShare?: () => void
+  kind?: BotRowMenuKind
 }): React.JSX.Element {
   const t = useTranslate()
+  const Item = kind === 'dropdown' ? DropdownMenuItem : ContextMenuItem
+  const Separator = kind === 'dropdown' ? DropdownMenuSeparator : ContextMenuSeparator
   const run = (work: Promise<unknown>): void => {
     work.catch((error: unknown) => toast.error(botErrorMessage(error)))
   }
   return (
     <>
-      <ContextMenuItem onSelect={() => openBotSettings(bot.id)}>
+      <Item onSelect={() => openBotSettings(bot.id)}>
         <Settings className="size-3.5" />
         {t('bots.row.settings', 'Bot settings…')}
-      </ContextMenuItem>
+      </Item>
       {onShare ? (
-        <ContextMenuItem disabled={offline} onSelect={onShare}>
+        <Item disabled={offline} onSelect={onShare}>
           <UserPlus className="size-3.5" />
           {t('bots.row.share', 'Share…')}
-        </ContextMenuItem>
+        </Item>
       ) : null}
-      <ContextMenuItem
-        disabled={offline}
-        onSelect={() => run(updateBot(bot, { paused: !bot.paused }))}
-      >
+      <Item disabled={offline} onSelect={() => run(updateBot(bot, { paused: !bot.paused }))}>
         {bot.paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
         {bot.paused ? t('bots.row.resume', 'Resume bot') : t('bots.row.pause', 'Pause bot')}
-      </ContextMenuItem>
-      <ContextMenuSeparator />
-      <ContextMenuItem onSelect={() => void copyPathText(home.folderPath)}>
+      </Item>
+      <Separator />
+      <Item onSelect={() => void copyPathText(home.folderPath)}>
         <Copy className="size-3.5" />
         {t('bots.row.copyPath', 'Copy Path')}
-      </ContextMenuItem>
+      </Item>
     </>
   )
 }
 
 export function BotRowMenuFooter({
   bot,
-  offline
+  offline,
+  kind = 'context'
 }: {
   bot: Bot
   offline: boolean
+  kind?: BotRowMenuKind
 }): React.JSX.Element {
   const t = useTranslate()
+  const Item = kind === 'dropdown' ? DropdownMenuItem : ContextMenuItem
+  const Separator = kind === 'dropdown' ? DropdownMenuSeparator : ContextMenuSeparator
   const handleDelete = useDeleteBot(bot)
   return (
     <>
-      <ContextMenuSeparator />
-      <ContextMenuItem
-        variant="destructive"
-        disabled={offline}
-        onSelect={() => void handleDelete()}
-      >
+      <Separator />
+      <Item variant="destructive" disabled={offline} onSelect={() => void handleDelete()}>
         <Trash2 className="size-3.5" />
         {t('bots.row.delete', 'Delete bot')}
-      </ContextMenuItem>
+      </Item>
     </>
   )
 }
 
-/** Mounted inside ContextMenuContent so closed rows hold zero menu subscriptions. */
+/** Mounted inside ContextMenuContent or DropdownMenuContent so closed rows hold zero menu subscriptions. */
 export function BotRowContextMenuBody({
   bot,
   home,
   windowKey,
   onRename,
-  onShare
+  onShare,
+  kind = 'context'
 }: {
   bot: Bot
   home: FolderWorkspace
   windowKey: string | null
   onRename: () => void
   onShare?: () => void
+  kind?: BotRowMenuKind
 }): React.JSX.Element {
   const offline = useBotHostOffline(bot.hostId)
   const shared = useSharedBotHostOf(bot.hostId) !== null
@@ -288,15 +196,22 @@ export function BotRowContextMenuBody({
       isUnread={home.isUnread && !offline}
       actionsDisabled={offline || shared}
       onRename={onRename}
+      kind={kind}
       menuHeader={
-        <BotRowWindowMenuItems bot={bot} home={home} windowKey={windowKey} offline={offline} />
+        <BotRowWindowMenuItems
+          bot={bot}
+          home={home}
+          windowKey={windowKey}
+          offline={offline}
+          kind={kind}
+        />
       }
       menuItems={
         shared ? null : (
-          <BotRowMenuItems bot={bot} home={home} offline={offline} onShare={onShare} />
+          <BotRowMenuItems bot={bot} home={home} offline={offline} onShare={onShare} kind={kind} />
         )
       }
-      menuFooter={shared ? null : <BotRowMenuFooter bot={bot} offline={offline} />}
+      menuFooter={shared ? null : <BotRowMenuFooter bot={bot} offline={offline} kind={kind} />}
     />
   )
 }
@@ -375,15 +290,22 @@ export function BotRowContextMenuContent({
 }
 
 /** Mounted only while the context menu is open, so closed rows never subscribe to the mute map. */
-function BotNotificationMuteMenuItem({ workspaceId }: { workspaceId: string }): React.JSX.Element {
+function BotNotificationMuteMenuItem({
+  workspaceId,
+  kind = 'context'
+}: {
+  workspaceId: string
+  kind?: BotRowMenuKind
+}): React.JSX.Element {
   const t = useTranslate()
+  const Item = kind === 'dropdown' ? DropdownMenuItem : ContextMenuItem
   const notificationsMuted = useAppStoreKey(
     'notificationsMutedByWorktree',
     (notificationsMutedByWorktree) => notificationsMutedByWorktree?.[workspaceId] === true
   )
   const toggleWorktreeNotificationsMuted = appStoreActions.toggleWorktreeNotificationsMuted
   return (
-    <ContextMenuItem onSelect={() => toggleWorktreeNotificationsMuted(workspaceId)}>
+    <Item onSelect={() => toggleWorktreeNotificationsMuted(workspaceId)}>
       {notificationsMuted ? <BellRing className="size-3.5" /> : <BellMinus className="size-3.5" />}
       {notificationsMuted
         ? t(
@@ -391,6 +313,6 @@ function BotNotificationMuteMenuItem({ workspaceId }: { workspaceId: string }): 
             'Unmute Notifications'
           )
         : t('auto.components.sidebar.WorktreeContextMenu.muteNotifications', 'Mute Notifications')}
-    </ContextMenuItem>
+    </Item>
   )
 }
