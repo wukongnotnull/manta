@@ -1,7 +1,7 @@
 import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { WorktreeCardsIntroNotice } from './WorktreeCardsIntroNotice'
-import SidebarWorkspaceOptionsMenu from '../../worktree-list/controls/SidebarWorkspaceOptionsMenu'
+import { SidebarGroupAndSortMenu } from '../../worktree-list/controls/SidebarGroupAndSortMenu'
 
 const settings = {
   ...getDefaultSettings('/home/fixture'),
@@ -129,7 +129,7 @@ export const keptHint = defineFixture({
   },
   render: () => (
     <div className="flex h-28 items-start justify-end bg-worktree-sidebar p-2">
-      <SidebarWorkspaceOptionsMenu />
+      <SidebarGroupAndSortMenu />
     </div>
   )
 })
@@ -143,7 +143,7 @@ export const keptHintNewUser = defineFixture({
   },
   render: () => (
     <div className="flex h-28 items-start justify-end bg-worktree-sidebar p-2">
-      <SidebarWorkspaceOptionsMenu />
+      <SidebarGroupAndSortMenu />
     </div>
   )
 })

@@ -10,7 +10,6 @@ import {
   openProjectWindowCreateComposer,
   openWorkspaceWindowCreateComposer
 } from '@/lib/workspace/creation/project-window-create-target'
-import SidebarWorkspaceOptionsMenu from '../worktree-list/controls/SidebarWorkspaceOptionsMenu'
 import { SidebarGroupAndSortMenu } from '../worktree-list/controls/SidebarGroupAndSortMenu'
 
 function NewWorkspaceButton({
@@ -85,14 +84,7 @@ export function SidebarHeaderActions({
           onMenuOpenChange={onWorkspaceBoardMenuOpenChange}
         />
       )}
-      <div ref={activityOptionsTarget} className="flex size-6 shrink-0 items-center">
-        {agentsViewActive ? null : (
-          <SidebarWorkspaceOptionsMenu
-            preserveWorkspaceBoardOpen
-            onMenuOpenChange={onWorkspaceBoardMenuOpenChange}
-          />
-        )}
-      </div>
+      <div ref={activityOptionsTarget} className="flex size-6 shrink-0 items-center empty:hidden" />
       {activityBell}
       {/* Scoped windows need their create affordance; the main sidebar keeps Manta's layout. */}
       {projectScoped || windowScoped ? (

@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import { FunnelSimple } from '@phosphor-icons/react'
+import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import {
   DropdownMenuCheckboxItem,
   DropdownMenuItem,
@@ -23,6 +24,22 @@ import { cancelPendingProjectsReveal } from '../navigation/pending-reveal-inputs
 import { OptionChoiceSubmenu } from './OptionChoiceSubmenu'
 import { setShowSleepingWorkspacesKeepingActiveRow } from './sleeping-workspaces-visibility'
 import { SidebarOptionsPopover } from './SidebarOptionsPopover'
+import { useWorkspaceOptionsFilterBadge } from './use-workspace-options-filter-badge'
+import {
+  ClearProjectFilterOptionItem,
+  ProjectOrderOptionItem,
+  WorkspaceScopeFilterItems
+} from './workspace-options-menu-items'
+
+const LazyWorktreeCardsKeptHintContent = lazy(
+  () =>
+    import('../../workspace-card/template/WorktreeCardsIntroNotice').then((module) => ({
+      default: module.WorktreeCardsKeptHintContent
+    })),
+  { reloadKey: 'worktree-cards-kept-hint-content' }
+)
+
+const dismissKeptHint = (): void => useAppStore.getState().setWorktreeCardsIntroKeptHintOpen(false)
 
 function setProjectsCollapsed(collapsed: boolean): void {
   const state = useAppStore.getState()
@@ -136,6 +153,8 @@ export function SidebarGroupAndSortMenu({
   useUiLanguageRevision()
   const groupBy = useAppStoreKey('groupBy')
   const sortBy = useAppStoreKey('sortBy')
+  const keptHintOpen = useAppStoreKey('worktreeCardsIntroKeptHintOpen')
+  const { showClearProjectFilter } = useWorkspaceOptionsFilterBadge()
   const label = t('sidebar.groupAndSort.title', 'Group and sort')
   const preserveOpen = preserveWorkspaceBoardOpen ? '' : undefined
   const projectScoped = Boolean(currentWindowProjectScope())
@@ -216,10 +235,20 @@ export function SidebarGroupAndSortMenu({
       ariaLabel={label}
       tooltip={label}
       icon={<FunnelSimple className="size-3.5" />}
-      contentClassName="w-52"
+      contentClassName="w-60"
       preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
       onMenuOpenChange={onMenuOpenChange}
+      hint={{
+        open: keptHintOpen,
+        onDismiss: dismissKeptHint,
+        content: keptHintOpen ? (
+          <Suspense fallback={null}>
+            <LazyWorktreeCardsKeptHintContent />
+          </Suspense>
+        ) : null
+      }}
     >
+      <ClearProjectFilterOptionItem showClearProjectFilter={showClearProjectFilter} />
       <OptionChoiceSubmenu
         label={t('sidebar.groupAndSort.groupBy', 'Group by')}
         choices={groupChoices}
@@ -238,6 +267,7 @@ export function SidebarGroupAndSortMenu({
         onChange={appStoreActions.setSortBy}
         preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
       />
+      <ProjectOrderOptionItem preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen} />
       <OptionChoiceSubmenu
         label={t('sidebar.groupAndSort.lastActivity', 'Last activity')}
         choices={activityChoices}
@@ -282,6 +312,7 @@ export function SidebarGroupAndSortMenu({
           />
         </DropdownMenuSubContent>
       </DropdownMenuSub>
+      <WorkspaceScopeFilterItems preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen} />
       <DropdownMenuSeparator />
       <DropdownMenuItem disabled={collapseDisabled} onSelect={() => setProjectsCollapsed(true)}>
         {t('sidebar.groupAndSort.collapseAll', 'Collapse all')}
