@@ -21974,6 +21974,8 @@
       "dockZones": {
         "controls": "停靠区控制",
         "tabs": "停靠区标签页",
+        "openTabsCount": "已打开的标签页（{{count}}）",
+        "switchTab": "{{name}} — 切换标签页（已打开 {{count}} 个）",
         "moveTo": "移动到",
         "noMoveTarget": "没有可用的停靠区",
         "resize": "调整{{zone}}与聊天的大小",

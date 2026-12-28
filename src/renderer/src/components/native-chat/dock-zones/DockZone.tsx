@@ -1,5 +1,6 @@
-import { useContext, useEffect, useMemo, useRef } from 'react'
+import { useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
+import { cn } from '@/lib/class-names'
 import { appStoreActions } from '@/store/actions'
 import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
 import type { NativeChatSidePanelKind } from '../side-panel/native-chat-side-panel-kinds'
@@ -10,6 +11,13 @@ import { DockZoneNewTabMenu, DockZoneWindowButtons } from './DockZoneHeaderContr
 import { DockZoneContent, type DockZoneFileCoordination } from './DockZoneContent'
 import { DockZoneResizer } from './DockZoneResizer'
 import { DockZoneTabButton, dockZoneLabel } from './DockZoneTabButton'
+import { DockZoneTabCapsule } from './DockZoneTabCapsule'
+import {
+  DOCK_ZONE_TAB_GAP,
+  resolveDockZoneTabDisplayMode,
+  resolveDockZoneTabMeta,
+  type DockZoneTabDisplayMode
+} from './dock-zone-tab-layout'
 import { dockZoneBasis } from './dock-zone-sizing'
 import { CollapsedSidebarHeaderSpacer } from '@/app-shell/chrome/CollapsedSidebarHeaderSpacer'
 
@@ -101,17 +109,54 @@ export function DockZone({
 }): React.JSX.Element {
   const t = useTranslate()
   const zoneRef = useRef<HTMLElement | null>(null)
-  const tablistRef = useRef<HTMLDivElement | null>(null)
+  const tabsAreaRef = useRef<HTMLDivElement | null>(null)
+  const measureRowRef = useRef<HTMLDivElement | null>(null)
+  const newTabTriggerRef = useRef<HTMLSpanElement | null>(null)
+  const [displayMode, setDisplayMode] = useState<DockZoneTabDisplayMode>('full')
   const horizontal = zone === 'top' || zone === 'bottom'
   const activeTab = zoneState.tabs.find((tab) => tab.id === zoneState.activeTabId) ?? null
   const closeActions = useDockZoneCloseActions(sessionKey, zone, zoneState)
   const size = layout.sizes[zone]
 
-  useEffect(() => {
-    tablistRef.current
-      ?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
-      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  }, [zoneState.activeTabId, zoneState.tabs])
+  const tabItems = zoneState.tabs.map((tab) => {
+    const file = coordination.fileForTab(tab)
+    return { tab, file, meta: resolveDockZoneTabMeta(tab, file, t) }
+  })
+  const iconKeys = tabItems.map(({ meta }) => meta.iconKey)
+  const tabsSignature = tabItems
+    .map(({ tab, meta }) => `${tab.id}:${meta.iconKey}:${meta.label}:${meta.preview}:${meta.dirty}`)
+    .join('|')
+
+  useLayoutEffect(() => {
+    const area = tabsAreaRef.current
+    const measureRow = measureRowRef.current
+    if (!area || !measureRow) {
+      return
+    }
+    const recompute = (): void => {
+      const areaWidth = area.clientWidth
+      if (areaWidth <= 0) {
+        return
+      }
+      const newTabWidth = newTabTriggerRef.current?.offsetWidth ?? 28
+      const availableWidth = Math.max(0, areaWidth - newTabWidth - DOCK_ZONE_TAB_GAP)
+      const tabWidths = Array.from(measureRow.children, (child) =>
+        Math.ceil(child.getBoundingClientRect().width)
+      )
+      const next = resolveDockZoneTabDisplayMode({ tabWidths, iconKeys, availableWidth })
+      setDisplayMode((prev) => (prev === next ? prev : next))
+    }
+
+    recompute()
+    if (typeof ResizeObserver === 'undefined') {
+      return
+    }
+    const observer = new ResizeObserver(recompute)
+    observer.observe(area)
+    return () => observer.disconnect()
+    // iconKeys is fully captured by tabsSignature.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tabsSignature, zoneVisible, reserveLeadingSpace])
 
   const resizeFallback = t('components.native-chat.dockZones.resize', 'Resize {{zone}} and chat', {
     zone: dockZoneLabel(t, zone)
@@ -152,55 +197,107 @@ export function DockZone({
         aria-label={t('components.native-chat.dockZones.controls', 'Dock zone controls')}
         className="flex h-[var(--orca-pane-title-height)] shrink-0 items-center justify-between gap-2 border-b border-chat-composer-border px-2.5"
       >
-        <div className="flex min-w-0 items-center gap-1">
+        <div className="flex min-w-0 flex-1 items-center gap-1">
           {reserveLeadingSpace ? <CollapsedSidebarHeaderSpacer className="-ml-2.5" /> : null}
           <div
-            ref={tablistRef}
-            role="tablist"
-            aria-label={t('components.native-chat.dockZones.tabs', 'Dock zone tabs')}
-            className="flex min-w-0 items-center gap-1 overflow-x-auto scrollbar-none"
-            onKeyDown={(event) => {
-              const target = event.target instanceof HTMLElement ? event.target : null
-              if (!target || target.getAttribute('role') !== 'tab' || !activeTab) {
-                return
-              }
-              const index = zoneState.tabs.findIndex((tab) => tab.id === activeTab.id)
-              if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-                event.preventDefault()
-                const step = event.key === 'ArrowRight' ? 1 : -1
-                const next =
-                  zoneState.tabs[(index + step + zoneState.tabs.length) % zoneState.tabs.length]
-                appStoreActions.setChatDockZoneActive(sessionKey, zone, next.id)
-                const list = event.currentTarget
-                requestAnimationFrame(() =>
-                  list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus()
-                )
-              } else if (event.key === 'Delete' || event.key === 'Backspace') {
-                event.preventDefault()
-                closeActions.closeTab(activeTab.id)
-              }
-            }}
+            ref={tabsAreaRef}
+            data-tab-display-mode={displayMode}
+            className="relative flex min-w-0 flex-1 items-center gap-1"
           >
-            {zoneState.tabs.map((tab, index) => (
-              <DockZoneTabButton
-                key={tab.id}
-                tab={tab}
+            {/* Hidden full-width mirror so mode switches never oscillate against rendered widths. */}
+            <div
+              ref={measureRowRef}
+              aria-hidden="true"
+              className="pointer-events-none invisible absolute top-0 left-0 flex h-0 items-center gap-1 overflow-hidden whitespace-nowrap"
+            >
+              {tabItems.map(({ tab, meta }) => {
+                const Icon = meta.icon
+                return (
+                  <span
+                    key={tab.id}
+                    className={cn(
+                      'inline-flex h-7 shrink-0 items-center gap-0.5 rounded-lg border pr-0.5 pl-2 text-sm',
+                      meta.preview && 'italic'
+                    )}
+                  >
+                    <span className="inline-flex items-center gap-1.5 px-0.5 whitespace-nowrap">
+                      <Icon className="size-3.5 shrink-0" />
+                      <span>{meta.label}</span>
+                      {meta.dirty ? <span className="size-1.5 shrink-0" /> : null}
+                    </span>
+                    <span className="inline-flex size-5 shrink-0" />
+                  </span>
+                )
+              })}
+            </div>
+
+            {displayMode === 'capsule' && activeTab ? (
+              <DockZoneTabCapsule
+                tabs={zoneState.tabs}
+                activeTab={activeTab}
                 zone={zone}
-                index={index}
-                count={zoneState.tabs.length}
-                active={tab.id === activeTab?.id}
                 layout={layout}
                 sessionKey={sessionKey}
-                file={coordination.fileForTab(tab)}
-                onKeepFileOpen={coordination.keepFileOpen}
+                coordination={coordination}
                 closeActions={closeActions}
               />
-            ))}
+            ) : (
+              <div
+                role="tablist"
+                aria-label={t('components.native-chat.dockZones.tabs', 'Dock zone tabs')}
+                className="flex min-w-0 items-center gap-1 overflow-hidden"
+                onKeyDown={(event) => {
+                  const target = event.target instanceof HTMLElement ? event.target : null
+                  if (!target || target.getAttribute('role') !== 'tab' || !activeTab) {
+                    return
+                  }
+                  const index = zoneState.tabs.findIndex((tab) => tab.id === activeTab.id)
+                  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                    event.preventDefault()
+                    const step = event.key === 'ArrowRight' ? 1 : -1
+                    const next =
+                      zoneState.tabs[(index + step + zoneState.tabs.length) % zoneState.tabs.length]
+                    appStoreActions.setChatDockZoneActive(sessionKey, zone, next.id)
+                    const list = event.currentTarget
+                    requestAnimationFrame(() =>
+                      list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus()
+                    )
+                  } else if (event.key === 'Delete' || event.key === 'Backspace') {
+                    event.preventDefault()
+                    closeActions.closeTab(activeTab.id)
+                  }
+                }}
+              >
+                {tabItems.map(({ tab, file }, index) => {
+                  const isActive = tab.id === activeTab?.id
+                  return (
+                    <DockZoneTabButton
+                      key={tab.id}
+                      tab={tab}
+                      zone={zone}
+                      index={index}
+                      count={zoneState.tabs.length}
+                      active={isActive}
+                      iconOnly={displayMode === 'icons' && !isActive}
+                      shrinkable={displayMode === 'icons' || zoneState.tabs.length === 1}
+                      layout={layout}
+                      sessionKey={sessionKey}
+                      file={file}
+                      onKeepFileOpen={coordination.keepFileOpen}
+                      closeActions={closeActions}
+                    />
+                  )
+                })}
+              </div>
+            )}
+
+            <span ref={newTabTriggerRef} className="inline-flex shrink-0">
+              <DockZoneNewTabMenu
+                availableKinds={availableKinds}
+                onOpenKind={(kind) => appStoreActions.openChatDockKind(sessionKey, kind, zone)}
+              />
+            </span>
           </div>
-          <DockZoneNewTabMenu
-            availableKinds={availableKinds}
-            onOpenKind={(kind) => appStoreActions.openChatDockKind(sessionKey, kind, zone)}
-          />
         </div>
         <DockZoneWindowButtons
           expanded={expanded}

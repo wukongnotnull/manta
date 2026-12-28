@@ -25712,6 +25712,8 @@
       "dockZones": {
         "controls": "Dock zone controls",
         "tabs": "Dock zone tabs",
+        "openTabsCount": "Open tabs ({{count}})",
+        "switchTab": "{{name}} — Switch tab ({{count}} open)",
         "moveTo": "Move to",
         "noMoveTarget": "No available zone",
         "resize": "Resize {{zone}} and chat",
