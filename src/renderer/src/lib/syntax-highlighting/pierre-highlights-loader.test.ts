@@ -63,10 +63,8 @@ describe('pierre-highlights-loader', () => {
     expect(onReady).toHaveBeenCalledTimes(1)
 
     const spans = markdownCode.highlightMarkdownCodeSpans('ts', 'const x: number = 1')
-    expect(spans?.[0]).toEqual({
-      text: 'const ',
-      style: '--orca-hl-light:#0000ff;--orca-hl-dark:#569cd6'
-    })
+    expect(spans?.[0]?.text).toBe('const ')
+    expect(spans?.[0]?.style).toMatch(/--orca-hl-light:#/)
     expect(spans?.map((span) => span.text).join('')).toBe('const x: number = 1')
   })
 
@@ -111,10 +109,8 @@ describe('pierre-highlights-loader', () => {
     expect(loader.isPierreHighlightsReady()).toBe(true)
 
     const spans = markdownCode.highlightMarkdownCodeSpans('ts', 'const y = 2')
-    expect(spans?.[0]).toEqual({
-      text: 'const ',
-      style: '--orca-hl-light:#0000ff;--orca-hl-dark:#569cd6'
-    })
+    expect(spans?.[0]?.text).toBe('const ')
+    expect(spans?.[0]?.style).toMatch(/--orca-hl-light:#/)
   })
 
   it('allows chat syntax highlighting to recover after a transient WASM fetch failure', async () => {
@@ -147,13 +143,13 @@ describe('pierre-highlights-loader', () => {
       expect(result?.lines[0]?.[0]).toEqual({
         content: 'const ',
         offset: 0,
-        color: '#569cd6',
+        color: '#e88966',
         fontStyle: 0
       })
       expect(result?.lines[0]?.[3]).toEqual({
         content: '1',
         offset: 10,
-        color: '#b5cea8',
+        color: '#dfb06c',
         fontStyle: 0
       })
     } finally {

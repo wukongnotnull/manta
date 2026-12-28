@@ -1,6 +1,8 @@
 import { codeToTokens, isSupportedLanguage } from '@pierre/highlights/core'
-import darkPlus from '@pierre/highlights/themes/dark-plus'
-import lightPlus from '@pierre/highlights/themes/light-plus'
+import {
+  MANTA_DARK_SYNTAX_THEME,
+  MANTA_LIGHT_SYNTAX_THEME
+} from '../syntax-highlighting/manta-syntax-themes'
 import type { Element, ElementContent, Root } from 'hast'
 import { BoundedMap } from '../../../../shared/collections/bounded-map'
 import { isMarkdownCarouselLanguage } from '../../../../shared/markdown/markdown-carousel'
@@ -22,7 +24,7 @@ const highlightCache = new BoundedMap<string, readonly MarkdownCodeSpan[]>({
   maxEntries: CACHE_MAX_ENTRIES
 })
 
-const DUAL_THEMES = { light: lightPlus, dark: darkPlus } as const
+const DUAL_THEMES = { light: MANTA_LIGHT_SYNTAX_THEME, dark: MANTA_DARK_SYNTAX_THEME } as const
 
 function buildTokenStyle(
   htmlStyle: Record<string, string> | undefined,

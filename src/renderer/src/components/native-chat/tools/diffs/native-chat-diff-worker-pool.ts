@@ -13,9 +13,13 @@ import {
   isPierreHighlightsReady,
   subscribePierreHighlightsReady
 } from '@/lib/syntax-highlighting/pierre-highlights-loader'
+import {
+  MANTA_DARK_SYNTAX_THEME,
+  MANTA_LIGHT_SYNTAX_THEME
+} from '@/lib/syntax-highlighting/manta-syntax-themes'
 
-const LIGHT_THEME = 'orca-chat-light-plus'
-const DARK_THEME = 'orca-chat-dark-plus'
+const LIGHT_THEME = 'manta-chat-light'
+const DARK_THEME = 'manta-chat-dark'
 
 /** Shared by the in-page renderer and the pool. */
 export const NATIVE_CHAT_DIFF_RENDER_OPTIONS = {
@@ -27,7 +31,7 @@ export const NATIVE_CHAT_DIFF_RENDER_OPTIONS = {
 
 const CHAT_FOREGROUND = 'var(--chat-foreground)'
 
-/** Light+/Dark+, as chat code blocks use, with default-colored text left to the chat's own foreground. */
+/** The theme chat code blocks use, with default-colored text left to the chat's own foreground. */
 function withChatForeground(theme: Theme): Theme {
   const text = theme.style.text
   const syntax = Object.fromEntries(
@@ -46,11 +50,11 @@ function withChatForeground(theme: Theme): Theme {
   }
 }
 
-for (const [name, load] of [
-  [LIGHT_THEME, () => import('@pierre/highlights/themes/light-plus')],
-  [DARK_THEME, () => import('@pierre/highlights/themes/dark-plus')]
+for (const [name, theme] of [
+  [LIGHT_THEME, MANTA_LIGHT_SYNTAX_THEME],
+  [DARK_THEME, MANTA_DARK_SYNTAX_THEME]
 ] as const) {
-  registerCustomTheme(name, async () => withChatForeground((await load()).default), 'zed')
+  registerCustomTheme(name, async () => withChatForeground(theme), 'zed')
 }
 
 type SharedPool = {
