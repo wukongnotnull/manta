@@ -1,6 +1,9 @@
 import type { Worktree } from './workspace-list-types'
 import type { WorktreeStatus } from '../../../../src/shared/worktree/row-display/worktree-status-rollup'
-import type { WorkspaceSortBy } from '../../../../src/shared/workspace-view/workspace-view-options'
+import type {
+  WorkspaceSortBy,
+  WorkspaceSortDirection
+} from '../../../../src/shared/workspace-view/workspace-view-options'
 import {
   buildWorkspaceRowComparator,
   recentActivityWithCreateGrace
@@ -18,7 +21,9 @@ import {
 } from '../../../../src/shared/sidebar-list/sections/date-groups'
 import { getUiIntlLocale } from '../../i18n/ui-intl-locale'
 import {
+  compareCreatedStamps,
   compareSmartStamps,
+  createdStamp,
   recentStamp,
   type StampOrderRow
 } from '../../../../src/shared/sidebar-list/sorting/stamp-order'
@@ -52,19 +57,26 @@ export function sortWorktrees(
   mode: WorkspaceSortBy,
   now = Date.now(),
   // Read from the unfiltered list, so a filter never switches the algorithm.
-  byStamps = hostSortsByStamps(worktrees)
+  byStamps = hostSortsByStamps(worktrees),
+  sortDirection?: WorkspaceSortDirection
 ): Worktree[] {
   // A stamping host decides the order; rows from an older one rest by Recent among them.
   if (byStamps) {
     return [...worktrees].sort(
-      buildWorkspaceRowComparator<Worktree>(mode, {
-        label: (w) => w.displayName,
-        identity: getWorktreeRowIdentity,
-        repoLabel: (w) => w.repo,
-        recentActivity: recentStamp,
-        manualRank: getManualSortRank,
-        compareSmart: (a, b) => compareSmartStamps(stampRow(a), stampRow(b))
-      })
+      buildWorkspaceRowComparator<Worktree>(
+        mode,
+        {
+          label: (w) => w.displayName,
+          identity: getWorktreeRowIdentity,
+          repoLabel: (w) => w.repo,
+          recentActivity: recentStamp,
+          createdAt: createdStamp,
+          compareCreated: compareCreatedStamps,
+          manualRank: getManualSortRank,
+          compareSmart: (a, b) => compareSmartStamps(stampRow(a), stampRow(b))
+        },
+        sortDirection
+      )
     )
   }
   // Match desktop's effectiveRecentActivity: terminal output never counts as activity.
@@ -75,28 +87,33 @@ export function sortWorktrees(
     compareSidebarText(a.displayName, b.displayName) ||
     compareCodePoints(getWorktreeRowIdentity(a), getWorktreeRowIdentity(b))
   return [...worktrees].sort(
-    buildWorkspaceRowComparator<Worktree>(mode, {
-      label: (w) => w.displayName,
-      identity: getWorktreeRowIdentity,
-      repoLabel: (w) => w.repo,
-      recentActivity,
-      manualRank: getManualSortRank,
-      compareSmart: (a, b) => {
-        const aRank = finiteOr(a.sortOrder, 0)
-        const bRank = finiteOr(b.sortOrder, 0)
-        if (aRank !== bRank) {
-          return bRank - aRank
+    buildWorkspaceRowComparator<Worktree>(
+      mode,
+      {
+        label: (w) => w.displayName,
+        identity: getWorktreeRowIdentity,
+        repoLabel: (w) => w.repo,
+        recentActivity,
+        createdAt: (w) => finiteOr(w.createdAt, 0),
+        manualRank: getManualSortRank,
+        compareSmart: (a, b) => {
+          const aRank = finiteOr(a.sortOrder, 0)
+          const bRank = finiteOr(b.sortOrder, 0)
+          if (aRank !== bRank) {
+            return bRank - aRank
+          }
+          if (aRank !== 0) {
+            return 0
+          }
+          // Headless hosts lack desktop smart ranks; fall back to attention then recency.
+          return (
+            AGENT_ATTENTION_STATUS_ORDER[getWorktreeStatus(a)] -
+              AGENT_ATTENTION_STATUS_ORDER[getWorktreeStatus(b)] || compareRecent(a, b)
+          )
         }
-        if (aRank !== 0) {
-          return 0
-        }
-        // Headless hosts lack desktop smart ranks; fall back to attention then recency.
-        return (
-          AGENT_ATTENTION_STATUS_ORDER[getWorktreeStatus(a)] -
-            AGENT_ATTENTION_STATUS_ORDER[getWorktreeStatus(b)] || compareRecent(a, b)
-        )
-      }
-    })
+      },
+      sortDirection
+    )
   )
 }
 

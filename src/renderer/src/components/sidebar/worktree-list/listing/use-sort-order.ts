@@ -8,7 +8,11 @@ import {
 } from '@/lib/workspace/persistence/worktree-sort-order-persistence'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { rankWorktreesForSort } from '../../../../../../shared/sidebar-list/sorting/smart-sort'
-import type { WorkspaceSortBy as SortBy } from '../../../../../../shared/workspace-view/workspace-row-sort'
+import {
+  DEFAULT_WORKSPACE_SORT_DIRECTION,
+  type WorkspaceSortBy as SortBy,
+  type WorkspaceSortDirection
+} from '../../../../../../shared/workspace-view/workspace-row-sort'
 import {
   ranksFollowPersistedOrder,
   smartSortPhase
@@ -35,8 +39,9 @@ const EMPTY_REPO_MAP = new Map<string, Repo>()
 function useSettledSidebarWorktreeSortOrder(args: {
   repoMap: Map<string, Repo>
   sortBy: SortBy
+  sortDirection?: WorkspaceSortDirection
 }): string[] {
-  const { repoMap, sortBy } = args
+  const { repoMap, sortBy, sortDirection = DEFAULT_WORKSPACE_SORT_DIRECTION } = args
   // repoMap is only consulted by the 'repo' comparator; gate it so unrelated repo updates do not re-sort.
   const sortRepoMap = sortBy === 'repo' ? repoMap : EMPTY_REPO_MAP
   // Coalesce sort bumps so bursts cannot make rows jump.
@@ -74,6 +79,7 @@ function useSettledSidebarWorktreeSortOrder(args: {
         state
       ),
       sortBy,
+      sortDirection,
       latched: sessionHasHadLiveSmartSignal.current,
       repoMap: sortRepoMap,
       // oxlint-disable-next-line react/purity -- smart-sort intentionally snapshots wall time on each recompute.
@@ -101,7 +107,7 @@ function useSettledSidebarWorktreeSortOrder(args: {
     }
     // settledSortEpoch is an intentional trigger not read in the memo; its change signals a recompute.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [settledSortEpoch, persistedRankTrigger, sortRepoMap, sortBy])
+  }, [settledSortEpoch, persistedRankTrigger, sortRepoMap, sortBy, sortDirection])
   // Why: stable ID order prevents rank-only refreshes from echoing an unchanged snapshot.
   const sortedIds = useReusedArrayIdentity(recomputedSort.sortedIds)
 
@@ -158,14 +164,15 @@ function useSettledSidebarWorktreeSortOrder(args: {
 function useStampSidebarWorktreeSortOrder(args: {
   repoMap: Map<string, Repo>
   sortBy: SortBy
+  sortDirection?: WorkspaceSortDirection
 }): string[] {
-  const { repoMap, sortBy } = args
+  const { repoMap, sortBy, sortDirection = DEFAULT_WORKSPACE_SORT_DIRECTION } = args
   const sortRepoMap = sortBy === 'repo' ? repoMap : EMPTY_REPO_MAP
   const worktreesByRepo = useAppStore((s) => selectWorktreesByRepo(s))
   const [sortTracker] = useState(createIncrementalStampSortTracker)
   const sortState = useMemo(
-    () => sortTracker.advance(worktreesByRepo, sortBy, sortRepoMap),
-    [sortTracker, worktreesByRepo, sortRepoMap, sortBy]
+    () => sortTracker.advance(worktreesByRepo, sortBy, sortRepoMap, sortDirection),
+    [sortTracker, worktreesByRepo, sortRepoMap, sortBy, sortDirection]
   )
   // Why effect: React can replay or discard render, so commit incremental state only after commit.
   useEffect(() => {

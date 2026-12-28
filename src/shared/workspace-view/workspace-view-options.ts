@@ -9,6 +9,7 @@ import type {
 
 export type WorkspaceGroupBy = PersistedUIState['groupBy']
 export type WorkspaceSortBy = PersistedUIState['sortBy']
+export type WorkspaceSortDirection = NonNullable<PersistedUIState['sortDirection']>
 
 export type WorkspaceViewChoice<Id extends string> = {
   id: Id
@@ -25,13 +26,14 @@ export const WORKSPACE_GROUP_BY_CHOICES = [
 ] as const satisfies readonly WorkspaceViewChoice<PersistedUIState['groupBy']>[]
 
 export const WORKSPACE_SORT_BY_CHOICES = [
+  { id: 'recent', label: 'Last updated' },
+  { id: 'created', label: 'Date created' },
   { id: 'name', label: 'Name' },
   {
     id: 'smart',
     label: 'Agent Activity',
     description: 'Agents that need attention, then most recent activity.'
   },
-  { id: 'recent', label: 'Recent' },
   { id: 'repo', label: 'Project' },
   {
     id: 'manual',
@@ -39,6 +41,11 @@ export const WORKSPACE_SORT_BY_CHOICES = [
     description: 'Drag workspaces to arrange them within each group.'
   }
 ] as const satisfies readonly WorkspaceViewChoice<PersistedUIState['sortBy']>[]
+
+export const WORKSPACE_SORT_DIRECTION_CHOICES = [
+  { id: 'desc', label: 'Descending' },
+  { id: 'asc', label: 'Ascending' }
+] as const satisfies readonly WorkspaceViewChoice<WorkspaceSortDirection>[]
 
 export const WORKSPACE_PROJECT_ORDER_CHOICES = [
   { id: 'manual', label: 'Manual', description: 'Drag projects to arrange them' },

@@ -1,6 +1,5 @@
-import { useCallback, useMemo, useState, useSyncExternalStore } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { appStoreActions } from '@/store/actions'
-import { useShallow } from '@/store/shallow'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
   canHidePoppedOut,
@@ -8,29 +7,13 @@ import {
 } from '@/lib/workspace/ownership/window-ownership-client'
 import { useWindowOwnershipIndex } from '@/lib/workspace/ownership/window-ownership-index'
 import { useBotListedWorktreeIdentities } from '@/components/bots/use-bot-listed-worktree-identities'
-import { useDesktopSidebarFeed } from '@/components/sidebar/sidebar-feed/desktop-sidebar-feed'
-import {
-  overlaySidebarPendingLayer,
-  readSidebarPendingLayer,
-  subscribeSidebarPendingLayer
-} from '@/components/sidebar/sidebar-feed/sidebar-pending-layer'
 import { useSidebarListSession } from '@/components/sidebar/sidebar-feed/sidebar-list-session'
-import {
-  readEndedCreations,
-  subscribeEndedCreations
-} from '@/components/sidebar/sidebar-feed/sidebar-ended-creations'
-import {
-  readHiddenVmCheckouts,
-  subscribeHiddenVmCheckouts,
-  withoutHiddenVmCheckouts
-} from '@/runtime/ephemeral-vm/vm-create-hidden-checkouts'
 import '../../../../../../shared/folder-workspaces/folder-workspace-execution-host'
 import {
   getLocalExecutionHostLabel,
   type ExecutionHostId
 } from '../../../../../../shared/execution-host/execution-host'
 import { getHostDisplayLabelOverrides } from '../../../../../../shared/execution-host/host-setting-overrides'
-import { EMPTY_SIDEBAR_FEED_DOMAINS } from '../../../../../../shared/sidebar-feed-client/sidebar-feed-snapshot'
 import {
   planSidebarFeedRows,
   renderSidebarFeedRows,
@@ -48,9 +31,8 @@ import { mergeDraggedHostSectionOrder } from '../../../../../../shared/sidebar-l
 import { withoutPoppedOutRepos } from '../../../../../../shared/sidebar-list/windows/popped-out-workspace-filter'
 import { sidebarWorkspaceRowFilters } from '../controls/sidebar-filter-actions'
 import type { SidebarListModel, SidebarListModelArgs } from './sidebar-list-model'
-import { withWindowCreations } from './window-worktree-creations'
 export { withWindowCreations } from './window-worktree-creations'
-import { selectPendingWorktreeCreationKeys as creationKeys } from './pending-worktree-creation-keys'
+import { useMainSidebarFeedDomains } from './use-main-sidebar-feed-domains'
 import { useEffectiveCollapsedGroups } from './use-collapsed-groups'
 import { useSidebarExternalWorktreeCards } from './use-external-worktree-cards'
 import { useOrderHeldWhileEngaged, useProjectRecencyHeldWhileEngaged } from './use-order-hold'
@@ -68,44 +50,11 @@ const PLANNED_UNCOLLAPSED: ReadonlySet<string> = new Set()
 
 /** Use the phone’s builder over main’s domains, adding desktop state and pending writes; cards read window records. */
 export function useMainSidebarListModel(args: SidebarListModelArgs): SidebarListModel {
-  const { filterState, sortBy, groupBy, repos, defaultHostId, settings } = args
+  const { filterState, sortBy, sortDirection, groupBy, repos, defaultHostId, settings } = args
   useSidebarListSession()
-  const feed = useDesktopSidebarFeed()
-  const pending = useSyncExternalStore(subscribeSidebarPendingLayer, readSidebarPendingLayer)
-  const endedCreationIds = useSyncExternalStore(subscribeEndedCreations, readEndedCreations)
-  const hiddenVmCheckouts = useSyncExternalStore(subscribeHiddenVmCheckouts, readHiddenVmCheckouts)
-  const pendingCreationKeys = useAppStoreKey('pendingWorktreeCreations', useShallow(creationKeys))
-  const hiddenCreationKeys = useAppStoreKey(
-    'pendingWorktreeCreations',
-    useShallow((s) => creationKeys(s, 'hidden'))
-  )
+  const domains = useMainSidebarFeedDomains(repos, args.worktreeLineageById)
   const workspaceHostOrder = useAppStoreKey('workspaceHostOrder')
   const { setWorkspaceHostOrder } = appStoreActions
-  const domains = useMemo(
-    () =>
-      withWindowCreations(
-        withoutHiddenVmCheckouts(
-          overlaySidebarPendingLayer(feed?.domains ?? EMPTY_SIDEBAR_FEED_DOMAINS, pending, {
-            repos,
-            lineageById: args.worktreeLineageById
-          }),
-          hiddenVmCheckouts
-        ),
-        pendingCreationKeys,
-        endedCreationIds,
-        hiddenCreationKeys
-      ),
-    [
-      feed,
-      pending,
-      pendingCreationKeys,
-      endedCreationIds,
-      hiddenCreationKeys,
-      hiddenVmCheckouts,
-      repos,
-      args.worktreeLineageById
-    ]
-  )
   const catalog = useMemo(
     () => ({ repos, projectGroups: args.projectGroups, projectGrouping: args.projectGrouping }),
     [repos, args.projectGroups, args.projectGrouping]
@@ -114,6 +63,7 @@ export function useMainSidebarListModel(args: SidebarListModelArgs): SidebarList
     () => ({
       groupBy,
       sortBy,
+      sortDirection,
       projectOrderBy: args.projectOrderBy,
       collapsedGroups: PLANNED_UNCOLLAPSED,
       filters: sidebarWorkspaceRowFilters(filterState),
@@ -129,6 +79,7 @@ export function useMainSidebarListModel(args: SidebarListModelArgs): SidebarList
     [
       groupBy,
       sortBy,
+      sortDirection,
       args.projectOrderBy,
       filterState,
       args.workspaceStatuses,
@@ -139,8 +90,16 @@ export function useMainSidebarListModel(args: SidebarListModelArgs): SidebarList
     ]
   )
   const liveIndex = useMemo(() => indexSidebarFeed(domains, repos), [domains, repos])
-  const ranked = useMemo(() => rankSidebarFeedWorktrees(liveIndex, sortBy), [liveIndex, sortBy])
-  const rankedIds = useOrderHeldWhileEngaged(useReusedArrayIdentity(ranked), sortBy)
+  const ranked = useMemo(
+    () => rankSidebarFeedWorktrees(liveIndex, sortBy, sortDirection),
+    [liveIndex, sortBy, sortDirection]
+  )
+  const rankedIds = useOrderHeldWhileEngaged(
+    useReusedArrayIdentity(ranked),
+    sortBy,
+    'projects',
+    sortDirection
+  )
   const index = useProjectRecencyHeldWhileEngaged(liveIndex, args.projectOrderBy)
 
   const ownershipIndex = useWindowOwnershipIndex()

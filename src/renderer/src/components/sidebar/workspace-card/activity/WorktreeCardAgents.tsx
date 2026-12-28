@@ -5,8 +5,11 @@ import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'
 import DashboardAgentRow from '@/components/dashboard/DashboardAgentRow'
 import { useNow } from '@/lib/window-activity/use-now'
-import { useAgentPresentation, useWorktreeAgentRow } from './useWorktreeAgentRows'
-import { useHostRootKeys } from './use-worktree-agent-host-roots'
+import {
+  useAgentPresentation,
+  useSortedWorktreeAgentRoots,
+  useWorktreeAgentRow
+} from './useWorktreeAgentRows'
 import { KeyedSummary } from './worktree-card-agent-keyed-summary'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import { useWorktreeAgentDisplay } from './use-worktree-agent-display'
@@ -43,18 +46,14 @@ export default React.memo(function WorktreeCardAgents({
   newCardStyle = false,
   className
 }: Props) {
-  const allRoots = useAgentPresentation(
-    `roots\0${worktreeId}`,
-    useCallback((p) => p.display.roots(worktreeId), [worktreeId])
-  )
-  const roots = useHostRootKeys(worktreeId, executionHostId, allRoots)
+  const { roots, hostFiltered } = useSortedWorktreeAgentRoots(worktreeId, executionHostId)
   return roots.length ? (
     <WorktreeCardAgentsGate
       worktreeId={worktreeId}
       executionHostId={executionHostId}
       newCardStyle={newCardStyle}
       roots={roots}
-      hostFiltered={roots !== allRoots}
+      hostFiltered={hostFiltered}
       className={className}
     />
   ) : null

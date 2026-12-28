@@ -35,6 +35,7 @@ export const WINDOW_CHROME_LAYOUT_KEYS = [
 export const WINDOW_SIDEBAR_VIEW_KEYS = [
   'groupBy',
   'sortBy',
+  'sortDirection',
   'projectOrderBy',
   'hideSleepingWorkspaces',
   'alwaysShowDefaultBranchWorkspace',
@@ -81,6 +82,7 @@ export function snapshotWindowChromeUIState(ui: PersistedUIState): WindowChromeU
     ...picked,
     groupBy: picked.groupBy ?? 'repo',
     sortBy: picked.sortBy ?? 'smart',
+    sortDirection: picked.sortDirection ?? 'desc',
     projectOrderBy: picked.projectOrderBy ?? 'manual',
     hideSleepingWorkspaces: picked.hideSleepingWorkspaces ?? DEFAULT_HIDE_SLEEPING_WORKSPACES,
     alwaysShowDefaultBranchWorkspace: picked.alwaysShowDefaultBranchWorkspace ?? true,

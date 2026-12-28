@@ -56,6 +56,8 @@ export function createUiPreferenceActions(set: UISliceSet, get: UISliceGet): Par
 
     sortBy: 'recent',
     setSortBy: (s) => set({ sortBy: s }),
+    sortDirection: 'desc',
+    setSortDirection: (d) => set({ sortDirection: d }),
 
     // Why: bare set — persists only via the debounced window.api.ui.set writer in App.tsx, not on its own.
     projectOrderBy: 'manual',

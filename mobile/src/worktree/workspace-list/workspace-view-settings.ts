@@ -113,6 +113,7 @@ export type WorkspaceViewSettings = {
 export type MobileViewState = {
   groupBy: PersistedUIState['groupBy']
   sortBy: PersistedUIState['sortBy']
+  sortDirection?: NonNullable<PersistedUIState['sortDirection']>
   filters: FilterState
   collapsedGroups: readonly string[]
   workspaceStatuses: readonly WorkspaceStatusDefinition[]
@@ -132,6 +133,7 @@ export type MobileViewState = {
 export const INITIAL_MOBILE_VIEW: MobileViewState = {
   groupBy: 'repo',
   sortBy: 'recent',
+  sortDirection: 'desc',
   filters: NO_WORKSPACE_ROW_FILTERS,
   collapsedGroups: [],
   workspaceStatuses: DEFAULT_WORKSPACE_STATUSES,
@@ -200,6 +202,9 @@ export function buildWorkspaceViewSettingsUpdate(
   if ('sortBy' in patch) {
     update.sortBy = next.sortBy
   }
+  if ('sortDirection' in patch && next.sortDirection) {
+    update.sortDirection = next.sortDirection
+  }
   for (const key of WORKSPACE_ROW_FILTER_KEYS) {
     if (patch.filters && key in patch.filters) {
       const value = next.filters[key]
@@ -259,6 +264,10 @@ export function applyDesktopViewSettings(
   return {
     groupBy: isGroupBy(settings.groupBy) ? settings.groupBy : current.groupBy,
     sortBy: isSortBy(settings.sortBy) ? settings.sortBy : current.sortBy,
+    sortDirection:
+      settings.sortDirection === 'asc' || settings.sortDirection === 'desc'
+        ? settings.sortDirection
+        : current.sortDirection,
     filters,
     collapsedGroups: settings.collapsedGroups
       ? normalizeCollapsedGroups(settings.collapsedGroups)

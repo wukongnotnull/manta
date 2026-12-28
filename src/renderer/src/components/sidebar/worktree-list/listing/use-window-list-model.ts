@@ -22,6 +22,7 @@ export function useWindowSidebarListModel(args: SidebarListModelArgs): SidebarLi
   const {
     filterState,
     sortBy,
+    sortDirection,
     repoMap,
     repos,
     defaultHostId,
@@ -34,8 +35,10 @@ export function useWindowSidebarListModel(args: SidebarListModelArgs): SidebarLi
     [filterState, projectWindowScope]
   )
   const sortedIds = useOrderHeldWhileEngaged(
-    useSidebarWorktreeSortOrder({ repoMap, sortBy }),
-    sortBy
+    useSidebarWorktreeSortOrder({ repoMap, sortBy, sortDirection }),
+    sortBy,
+    'projects',
+    sortDirection
   )
   const {
     visibleWorktrees: rawVisibleWorktrees,
@@ -113,6 +116,7 @@ export function useWindowSidebarListModel(args: SidebarListModelArgs): SidebarLi
   const rawRowModel = useSidebarSectionRows({
     groupBy: args.groupBy,
     sortBy: args.sortBy,
+    sortDirection: args.sortDirection,
     projectOrderBy: args.projectOrderBy,
     pinnedDisplayPolicy: args.pinnedDisplayPolicy,
     defaultHostId,

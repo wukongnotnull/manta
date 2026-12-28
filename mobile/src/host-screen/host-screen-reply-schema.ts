@@ -19,8 +19,15 @@ export const WORKSPACE_SORT_BY_ARMS = hostUnionArms<PersistedUIState['sortBy']>(
   name: true,
   smart: true,
   recent: true,
+  created: true,
   repo: true,
   manual: true
+})
+export const WORKSPACE_SORT_DIRECTION_ARMS = hostUnionArms<
+  NonNullable<PersistedUIState['sortDirection']>
+>({
+  asc: true,
+  desc: true
 })
 
 const WORKSPACE_PROJECT_ORDER_ARMS = hostUnionArms<PersistedUIState['projectOrderBy']>({
@@ -124,6 +131,7 @@ export const hostViewSettingsSchema = z
     ui: z.looseObject({
       groupBy: salvagedOptional('groupBy', z.enum(WORKSPACE_GROUP_BY_ARMS)),
       sortBy: salvagedOptional('sortBy', z.enum(WORKSPACE_SORT_BY_ARMS)),
+      sortDirection: salvagedOptional('sortDirection', z.enum(WORKSPACE_SORT_DIRECTION_ARMS)),
       hideSleepingWorkspaces: salvagedOptional('hideSleepingWorkspaces', z.boolean()),
       hideDefaultBranchWorkspace: salvagedOptional('hideDefaultBranchWorkspace', z.boolean()),
       hideAutomationGeneratedWorkspaces: salvagedOptional(

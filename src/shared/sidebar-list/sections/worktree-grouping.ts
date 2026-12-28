@@ -8,9 +8,14 @@ import {
 } from '../../workspace/status/workspace-statuses'
 import {
   compareFolderWorkspacesForDisplay,
+  compareFolderWorkspacesForSort,
   getFolderWorkspaceLaneKey,
   type RenderableFolderWorkspace
 } from '../folders/folder-workspace-lanes'
+import type {
+  WorkspaceSortBy,
+  WorkspaceSortDirection
+} from '../../workspace-view/workspace-row-sort'
 import './group-keys'
 import { compareDateGroupKeys, getDateGroupKeyForActivity } from './date-groups'
 import { PR_GROUP_ORDER, getPRLaneKey } from '../../workspace-view/workspace-pr-groups'
@@ -41,6 +46,8 @@ export function buildOrderedGroups(args: {
   pendingByRepo: ReadonlyMap<string, PendingCreationRef[]>
   repoOrder: Map<string, number> | undefined
   projectOrderBy: ProjectOrderBy
+  sortBy?: WorkspaceSortBy
+  sortDirection?: WorkspaceSortDirection
   folderWorkspaces?: readonly RenderableFolderWorkspace[]
 }): OrderedGroupEntry[] {
   const {
@@ -57,6 +64,8 @@ export function buildOrderedGroups(args: {
     pendingByRepo,
     repoOrder,
     projectOrderBy,
+    sortBy,
+    sortDirection,
     folderWorkspaces = []
   } = args
 
@@ -121,7 +130,14 @@ export function buildOrderedGroups(args: {
   }
   for (const group of grouped.values()) {
     group.folderWorkspaces?.sort((left, right) =>
-      compareFolderWorkspacesForDisplay(left.folderWorkspace, right.folderWorkspace)
+      groupBy === 'date'
+        ? compareFolderWorkspacesForSort(
+            left.folderWorkspace,
+            right.folderWorkspace,
+            sortBy,
+            sortDirection
+          )
+        : compareFolderWorkspacesForDisplay(left.folderWorkspace, right.folderWorkspace)
     )
   }
   const orderedGroups: OrderedGroupEntry[] = []

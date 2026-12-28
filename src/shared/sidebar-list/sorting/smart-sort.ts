@@ -9,7 +9,8 @@ import {
   buildWorkspaceRowComparator,
   compareRecentActivityWithCreateGrace,
   recentActivityWithCreateGrace,
-  type WorkspaceSortBy as SortBy
+  type WorkspaceSortBy as SortBy,
+  type WorkspaceSortDirection
 } from '../../workspace-view/workspace-row-sort'
 import { compareCodePoints, compareSidebarText } from './text-order'
 import { getWorktreeHostIdentity } from '../../worktree/host-qualified-identity'
@@ -22,7 +23,13 @@ import {
 import { EMPTY_ATTENTION_MAP, buildSparseAttentionByWorktree } from './smart-attention-scan'
 import { smartSortPhase } from './smart-sort-phase'
 import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../feed/sidebar-inputs-switch'
-import { compareRecentStamps, compareSmartStamps, recentStamp } from './stamp-order'
+import {
+  compareCreatedStamps,
+  compareRecentStamps,
+  compareSmartStamps,
+  createdStamp,
+  recentStamp
+} from './stamp-order'
 
 /** Recent-sort rank: `lastActivityAt`, floored at `createdAt + CREATE_GRACE_MS` while that window is open. */
 export function effectiveRecentActivity(worktree: Worktree, now: number): number {
@@ -110,23 +117,31 @@ function worktreeSortReads(
 function buildStampComparator(
   sortBy: SortBy,
   repoMap: Map<string, Pick<Repo, 'displayName'>>,
-  labels: WorktreeSortLabels | undefined
+  labels: WorktreeSortLabels | undefined,
+  sortDirection?: WorkspaceSortDirection
 ): (a: Worktree, b: Worktree) => number {
-  return buildWorkspaceRowComparator<Worktree>(sortBy, {
-    ...worktreeSortReads(repoMap, labels),
-    recentActivity: recentStamp,
-    compareRecent: compareRecentStamps,
-    compareSmart: compareSmartStamps
-  })
+  return buildWorkspaceRowComparator<Worktree>(
+    sortBy,
+    {
+      ...worktreeSortReads(repoMap, labels),
+      recentActivity: recentStamp,
+      createdAt: createdStamp,
+      compareRecent: compareRecentStamps,
+      compareCreated: compareCreatedStamps,
+      compareSmart: compareSmartStamps
+    },
+    sortDirection
+  )
 }
 
 /** Sorts in place by the owning hosts' stamps, reading no clock: the order every stamp reader shares. */
 export function sortWorktreesByStamps<W extends Worktree>(
   worktrees: W[],
   sortBy: SortBy,
-  repoMap: Map<string, Pick<Repo, 'displayName'>>
+  repoMap: Map<string, Pick<Repo, 'displayName'>>,
+  sortDirection?: WorkspaceSortDirection
 ): W[] {
-  return worktrees.sort(buildStampComparator(sortBy, repoMap, undefined))
+  return worktrees.sort(buildStampComparator(sortBy, repoMap, undefined, sortDirection))
 }
 
 /** Require the precomputed attention map: omission would silently reduce Smart to idle/recent ordering. */
@@ -135,47 +150,43 @@ export function buildWorktreeComparator(
   repoMap: Map<string, Pick<Repo, 'displayName'>>,
   now: number,
   attentionByWorktree: Map<string, WorktreeAttention>,
-  labels?: WorktreeSortLabels
+  labels?: WorktreeSortLabels,
+  sortDirection?: WorkspaceSortDirection
 ): (a: Worktree, b: Worktree) => number {
   // Switch point: Recent and Smart read the owning host's stamps, with no clock.
   if (ORCA_SIDEBAR_INPUTS_IS_MAIN) {
-    return buildStampComparator(sortBy, repoMap, labels)
+    return buildStampComparator(sortBy, repoMap, labels, sortDirection)
   }
-  return buildWorkspaceRowComparator<Worktree>(sortBy, {
-    ...worktreeSortReads(repoMap, labels),
-    recentActivity: (worktree) => effectiveRecentActivity(worktree, now),
-    compareRecent: (a, b) =>
-      compareRecentActivityWithCreateGrace(
-        a.lastActivityAt,
-        a.createdAt,
-        b.lastActivityAt,
-        b.createdAt,
-        now
-      ),
-    compareSmart: (a, b) => {
-      const aw = attentionByWorktree.get(a.id) ?? IDLE
-      const bw = attentionByWorktree.get(b.id) ?? IDLE
-      if (aw.cls !== bw.cls) {
-        // Lower class outranks higher.
-        return aw.cls - bw.cls
+  const compareRecent = (a: Worktree, b: Worktree): number =>
+    compareRecentActivityWithCreateGrace(
+      a.lastActivityAt,
+      a.createdAt,
+      b.lastActivityAt,
+      b.createdAt,
+      now
+    )
+  return buildWorkspaceRowComparator<Worktree>(
+    sortBy,
+    {
+      ...worktreeSortReads(repoMap, labels),
+      recentActivity: (worktree) => effectiveRecentActivity(worktree, now),
+      createdAt: createdStamp,
+      compareRecent,
+      compareCreated: compareCreatedStamps,
+      compareSmart: (a, b) => {
+        const aw = attentionByWorktree.get(a.id) ?? IDLE
+        const bw = attentionByWorktree.get(b.id) ?? IDLE
+        if (aw.cls !== bw.cls) {
+          return aw.cls - bw.cls
+        }
+        if (aw.attentionTimestamp !== bw.attentionTimestamp) {
+          return aw.attentionTimestamp > bw.attentionTimestamp ? -1 : 1
+        }
+        return compareRecent(a, b)
       }
-      if (aw.attentionTimestamp > bw.attentionTimestamp) {
-        // Latest attention wins within a class (Smi return avoids HeapNumber boxing).
-        return -1
-      }
-      if (aw.attentionTimestamp < bw.attentionTimestamp) {
-        return 1
-      }
-      // Idle falls back to recency/create grace before labels.
-      return compareRecentActivityWithCreateGrace(
-        a.lastActivityAt,
-        a.createdAt,
-        b.lastActivityAt,
-        b.createdAt,
-        now
-      )
-    }
-  })
+    },
+    sortDirection
+  )
 }
 
 /** Share palette/sidebar Smart ordering: class then attention time; without live evidence use saved sortOrder.
@@ -259,15 +270,16 @@ export function rankWorktreesForSort<W extends Worktree>(args: {
   /** Non-archived rows; sorted in place. */
   worktrees: W[]
   sortBy: SortBy
+  sortDirection?: WorkspaceSortDirection
   latched: boolean
   repoMap: Map<string, Pick<Repo, 'displayName'>>
   now: number
   sources: SmartSortSources
 }): WorktreeSortRanking<W> {
-  const { worktrees, sortBy, now, sources } = args
+  const { worktrees, sortBy, sortDirection, now, sources } = args
   // Switch point: stamps need no cold phase, latch or attention map.
   if (ORCA_SIDEBAR_INPUTS_IS_MAIN) {
-    worktrees.sort(buildStampComparator(sortBy, args.repoMap, undefined))
+    worktrees.sort(buildStampComparator(sortBy, args.repoMap, undefined, sortDirection))
     return { sorted: worktrees, detectedLiveSmartSignal: false }
   }
   let detectedLiveSmartSignal = false
@@ -307,6 +319,15 @@ export function rankWorktreesForSort<W extends Worktree>(args: {
     sortBy === 'smart'
       ? buildSparseAttentionByWorktree(worktrees, sources, now)
       : EMPTY_ATTENTION_MAP
-  worktrees.sort(buildWorktreeComparator(sortBy, args.repoMap, now, attentionByWorktree, undefined))
+  worktrees.sort(
+    buildWorktreeComparator(
+      sortBy,
+      args.repoMap,
+      now,
+      attentionByWorktree,
+      undefined,
+      sortDirection
+    )
+  )
   return { sorted: worktrees, detectedLiveSmartSignal }
 }

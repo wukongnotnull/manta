@@ -1191,6 +1191,7 @@
       "name": "Name",
       "agentActivitySort": "Agent Activity",
       "recent": "Recent",
+      "dateCreated": "Date created",
       "manual": "Manual",
       "agentActivitySortDescription": "Agents that need attention, then most recent activity.",
       "manualWorkspaceOrderDescription": "Drag workspaces to arrange them within each group.",

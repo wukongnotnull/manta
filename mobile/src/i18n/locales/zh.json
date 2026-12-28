@@ -3335,6 +3335,7 @@
       "branchName": "分支名称",
       "compact": "紧凑",
       "date": "日期",
+      "dateCreated": "创建时间",
       "detailed": "详细",
       "fullList": "完整列表",
       "githubIssues": "GitHub 议题",

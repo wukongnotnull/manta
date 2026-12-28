@@ -1,13 +1,8 @@
 import { getIndexedAllWorktrees } from '@/store/slices/worktrees/listing/worktree-catalog-index'
-import { getWorktreeSortLabel } from '../../../../../../shared/sidebar-list/sorting/smart-sort'
 import {
-  compareRecentStamps,
-  compareSmartStamps,
-  recentStamp
-} from '../../../../../../shared/sidebar-list/sorting/stamp-order'
-import {
-  buildWorkspaceRowComparator,
-  type WorkspaceSortBy as SortBy
+  resolveWorkspaceSortDirection,
+  type WorkspaceSortBy as SortBy,
+  type WorkspaceSortDirection
 } from '../../../../../../shared/workspace-view/workspace-row-sort'
 import { getWorktreeHostIdentity } from '../../../../../../shared/worktree/host-qualified-identity'
 import type { Worktree } from '../../../../../../shared/worktree/types'
@@ -18,6 +13,7 @@ import {
   type RepoDisplayNameMap,
   type WorktreesByRepo
 } from './incremental-stamp-sort-delta'
+import { binarySearchRange, buildStampSortComparator } from './stamp-sort-comparator'
 
 const MIN_LIST_SIZE_FOR_BATCH_MERGE = 64
 const EMPTY_ARCHIVED_SET: ReadonlySet<string> = new Set()
@@ -25,6 +21,7 @@ const EMPTY_ARCHIVED_SET: ReadonlySet<string> = new Set()
 export type IncrementalStampSortState = {
   readonly rowsByRepo: WorktreesByRepo
   readonly sortBy: SortBy
+  readonly sortDirection: WorkspaceSortDirection
   readonly repoMap: RepoDisplayNameMap
   readonly sortedWorktrees: Worktree[]
   readonly sortedIds: string[]
@@ -33,54 +30,11 @@ export type IncrementalStampSortState = {
   readonly hasSameHostDuplicates: boolean
 }
 
-function buildStampSortComparator(
-  sortBy: SortBy,
-  repoMap: RepoDisplayNameMap
-): (a: Worktree, b: Worktree) => number {
-  let lazyLabels: Map<Worktree, string> | undefined
-  const label = (worktree: Worktree): string => {
-    let cached = lazyLabels?.get(worktree)
-    if (cached === undefined) {
-      cached = getWorktreeSortLabel(worktree)
-      ;(lazyLabels ??= new Map()).set(worktree, cached)
-    }
-    return cached
-  }
-  return buildWorkspaceRowComparator<Worktree>(sortBy, {
-    label,
-    identity: getWorktreeHostIdentity,
-    repoLabel: (worktree) => repoMap.get(worktree.repoId)?.displayName ?? '',
-    manualRank: (worktree) => worktree.manualOrder ?? worktree.sortOrder,
-    recentActivity: recentStamp,
-    compareRecent: compareRecentStamps,
-    compareSmart: compareSmartStamps
-  })
-}
-
-function binarySearchRange(
-  sorted: readonly Worktree[],
-  target: Worktree,
-  lowStart: number,
-  highEnd: number,
-  cmp: (a: Worktree, b: Worktree) => number
-): number {
-  let low = lowStart
-  let high = highEnd
-  while (low < high) {
-    const mid = (low + high) >>> 1
-    if (cmp(sorted[mid], target) < 0) {
-      low = mid + 1
-    } else {
-      high = mid
-    }
-  }
-  return low
-}
-
 function fullStampSort(
   worktreesByRepo: WorktreesByRepo,
   sortBy: SortBy,
-  repoMap: RepoDisplayNameMap
+  repoMap: RepoDisplayNameMap,
+  sortDirection: WorkspaceSortDirection
 ): IncrementalStampSortState {
   const indexedAll = getIndexedAllWorktrees(worktreesByRepo)
   const { rawCount, repoKeyCount } = countRepoStats(worktreesByRepo)
@@ -94,10 +48,11 @@ function fullStampSort(
       sortedWorktrees.push(worktree)
     }
   }
-  sortedWorktrees.sort(buildStampSortComparator(sortBy, repoMap))
+  sortedWorktrees.sort(buildStampSortComparator(sortBy, repoMap, sortDirection))
   return {
     rowsByRepo: worktreesByRepo,
     sortBy,
+    sortDirection,
     repoMap,
     sortedWorktrees,
     sortedIds: sortedWorktrees.map(getWorktreeHostIdentity),
@@ -171,8 +126,12 @@ function relocateSingleWorktree(
 export function createIncrementalStampSortTracker() {
   let committed: IncrementalStampSortState | null = null
   return {
-    advance: (worktreesByRepo: WorktreesByRepo, sortBy: SortBy, repoMap: RepoDisplayNameMap) =>
-      advanceIncrementalStampSort(committed, worktreesByRepo, sortBy, repoMap),
+    advance: (
+      worktreesByRepo: WorktreesByRepo,
+      sortBy: SortBy,
+      repoMap: RepoDisplayNameMap,
+      sortDirection?: WorkspaceSortDirection
+    ) => advanceIncrementalStampSort(committed, worktreesByRepo, sortBy, repoMap, sortDirection),
     commit: (state: IncrementalStampSortState): void => {
       committed = state
     }
@@ -182,15 +141,18 @@ export function advanceIncrementalStampSort(
   prev: IncrementalStampSortState | null,
   worktreesByRepo: WorktreesByRepo,
   sortBy: SortBy,
-  repoMap: RepoDisplayNameMap
+  repoMap: RepoDisplayNameMap,
+  sortDirection?: WorkspaceSortDirection
 ): IncrementalStampSortState {
+  const effectiveDirection = resolveWorkspaceSortDirection(sortBy, sortDirection)
   if (
     !prev ||
     prev.sortBy !== sortBy ||
+    prev.sortDirection !== effectiveDirection ||
     prev.hasSameHostDuplicates ||
     (sortBy === 'repo' && !haveSameRepoDisplayNames(prev.repoMap, repoMap))
   ) {
-    return fullStampSort(worktreesByRepo, sortBy, repoMap)
+    return fullStampSort(worktreesByRepo, sortBy, repoMap, effectiveDirection)
   }
 
   if (prev.rowsByRepo === worktreesByRepo) {
@@ -202,7 +164,7 @@ export function advanceIncrementalStampSort(
     return { ...prev, rowsByRepo: worktreesByRepo, repoMap, repoKeyCount: delta.nextRepoKeyCount }
   }
   if (delta.kind === 'fallback') {
-    return fullStampSort(worktreesByRepo, sortBy, repoMap)
+    return fullStampSort(worktreesByRepo, sortBy, repoMap, effectiveDirection)
   }
 
   const nextArchivedIdentities = updateArchivedIdentities(
@@ -227,10 +189,10 @@ export function advanceIncrementalStampSort(
       prev,
       delta.updated[0].identity,
       delta.updated[0].worktree,
-      buildStampSortComparator(sortBy, repoMap)
+      buildStampSortComparator(sortBy, repoMap, effectiveDirection)
     )
     if (!relocated) {
-      return fullStampSort(worktreesByRepo, sortBy, repoMap)
+      return fullStampSort(worktreesByRepo, sortBy, repoMap, effectiveDirection)
     }
     return {
       ...prev,
@@ -244,7 +206,7 @@ export function advanceIncrementalStampSort(
   }
 
   if (prev.sortedWorktrees.length < MIN_LIST_SIZE_FOR_BATCH_MERGE) {
-    return fullStampSort(worktreesByRepo, sortBy, repoMap)
+    return fullStampSort(worktreesByRepo, sortBy, repoMap, effectiveDirection)
   }
 
   const removeSet = new Set<string>(delta.removed)
@@ -275,7 +237,7 @@ export function advanceIncrementalStampSort(
     }
   }
 
-  const cmp = buildStampSortComparator(sortBy, repoMap)
+  const cmp = buildStampSortComparator(sortBy, repoMap, effectiveDirection)
   if (toInsert.length > 1) {
     toInsert.sort((a, b) => cmp(a.worktree, b.worktree))
   }

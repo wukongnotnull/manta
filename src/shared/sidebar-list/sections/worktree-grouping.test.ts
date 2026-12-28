@@ -4,6 +4,7 @@ import type { ProjectGroup } from '../../project/groups/project-group-types'
 import type { Repo } from '../../repository/repo-types'
 import { cloneDefaultWorkspaceStatuses } from '../../workspace/status/workspace-statuses'
 import type { Worktree } from '../../worktree/types'
+import { sortWorktreesByStamps } from '../sorting/smart-sort'
 import { buildOrderedGroups } from './worktree-grouping'
 
 const repo: Repo = {
@@ -105,6 +106,57 @@ describe('buildOrderedGroups date grouping', () => {
     expect(groups[1]?.[1].items.map((row) => row.id)).toEqual(['yesterday', 'created-yesterday'])
     expect(groups[1]?.[1].folderWorkspaces?.map((row) => row.folderWorkspace.id)).toEqual([
       'folder-1'
+    ])
+  })
+
+  it('orders items inside each date group by createdAt or lastActivityAt in asc or desc direction', () => {
+    const day = localNoon(2026, 12, 28)
+    const rows = [
+      worktree('early-create-late-update', day + 300, day + 10),
+      worktree('mid-create-early-update', day + 100, day + 20),
+      worktree('late-create-mid-update', day + 200, day + 30)
+    ]
+    const repoMap = new Map([[repo.id, repo]])
+    const orderIds = (sortBy: 'recent' | 'created', sortDirection: 'asc' | 'desc'): string[] => {
+      const sorted = sortWorktreesByStamps([...rows], sortBy, repoMap, sortDirection)
+      const groups = buildOrderedGroups({
+        groupBy: 'date',
+        sortBy,
+        sortDirection,
+        naturalWorktrees: sorted,
+        repoMap,
+        prGroupOf: () => 'in-progress',
+        workspaceStatuses: cloneDefaultWorkspaceStatuses(),
+        projectIndex: null,
+        placeholderRepoIds: new Set(),
+        importedWorktreesByRepo: new Map(),
+        newExternalWorktreesInboxByRepo: new Map(),
+        pendingByRepo: new Map(),
+        repoOrder: undefined,
+        projectOrderBy: 'manual'
+      })
+      return groups[0]?.[1].items.map((row) => row.id) ?? []
+    }
+
+    expect(orderIds('recent', 'desc')).toEqual([
+      'early-create-late-update',
+      'late-create-mid-update',
+      'mid-create-early-update'
+    ])
+    expect(orderIds('recent', 'asc')).toEqual([
+      'mid-create-early-update',
+      'late-create-mid-update',
+      'early-create-late-update'
+    ])
+    expect(orderIds('created', 'desc')).toEqual([
+      'late-create-mid-update',
+      'mid-create-early-update',
+      'early-create-late-update'
+    ])
+    expect(orderIds('created', 'asc')).toEqual([
+      'early-create-late-update',
+      'mid-create-early-update',
+      'late-create-mid-update'
     ])
   })
 })

@@ -3,6 +3,7 @@ import { isSmartTier, type SmartTier } from './sort-stamps'
 /** The sort stamps a row carries, as its owning host wrote them. */
 export type StampOrderRow = {
   lastActivityAt?: number
+  createdAt?: number
   smartTier?: SmartTier
   smartAt?: number
   /** The workspace unread flag: an agent finished while you were not looking. */
@@ -21,6 +22,11 @@ export function recentStamp(row: StampOrderRow): number {
   return finiteOr0(row.lastActivityAt)
 }
 
+/** Creation timestamp by the host's stamp alone; 0 when absent. */
+export function createdStamp(row: StampOrderRow): number {
+  return finiteOr0(row.createdAt)
+}
+
 /** Direct Smi (-1 | 0 | 1) descending comparison of host recency stamps without HeapNumber return boxing. */
 export function compareRecentStamps(a: StampOrderRow, b: StampOrderRow): number {
   const rawA = a.lastActivityAt
@@ -28,6 +34,13 @@ export function compareRecentStamps(a: StampOrderRow, b: StampOrderRow): number 
   const recA = rawA !== undefined && Number.isFinite(rawA) ? rawA : 0
   const recB = rawB !== undefined && Number.isFinite(rawB) ? rawB : 0
   return recA > recB ? -1 : recA < recB ? 1 : 0
+}
+
+/** Direct Smi (-1 | 0 | 1) descending comparison of host creation stamps. */
+export function compareCreatedStamps(a: StampOrderRow, b: StampOrderRow): number {
+  const createdA = createdStamp(a)
+  const createdB = createdStamp(b)
+  return createdA > createdB ? -1 : createdA < createdB ? 1 : 0
 }
 
 // Unknown tiers read Rest. Done ranks only while unread; newer hosts retier seen Done beside Working,

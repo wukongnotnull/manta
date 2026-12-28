@@ -74,6 +74,8 @@ export function haveSameStampSortKeys(a: Worktree, b: Worktree, sortBy: SortBy):
       return true
     case 'recent':
       return Object.is(a.lastActivityAt, b.lastActivityAt)
+    case 'created':
+      return Object.is(a.createdAt, b.createdAt)
     case 'smart':
       return (
         a.smartTier === b.smartTier &&

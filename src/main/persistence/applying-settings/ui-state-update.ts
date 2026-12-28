@@ -39,7 +39,8 @@ import {
   normalizeRightSidebarExplorerView,
   normalizeRightSidebarTab,
   normalizeShowDotfilesByWorktree,
-  normalizeSortBy
+  normalizeSortBy,
+  normalizeSortDirection
 } from './ui-selection-normalization'
 import {
   mergeContextualTourSeenIds,
@@ -135,6 +136,9 @@ export function updatePersistedUI(
     sortBy: durableUpdates.sortBy
       ? normalizeSortBy(durableUpdates.sortBy)
       : normalizeSortBy(operations.state.ui?.sortBy),
+    sortDirection: durableUpdates.sortDirection
+      ? normalizeSortDirection(durableUpdates.sortDirection)
+      : normalizeSortDirection(operations.state.ui?.sortDirection),
     projectOrderBy: sanitizedUpdates.projectOrderBy
       ? normalizeProjectOrderBy(sanitizedUpdates.projectOrderBy)
       : normalizeProjectOrderBy(operations.state.ui?.projectOrderBy),

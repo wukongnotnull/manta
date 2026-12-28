@@ -18,7 +18,8 @@ import {
   normalizeRightSidebarExplorerView,
   normalizeRightSidebarTab,
   normalizeShowDotfilesByWorktree,
-  normalizeSortBy
+  normalizeSortBy,
+  normalizeSortDirection
 } from '../../applying-settings/ui-selection-normalization'
 import { stripMainOwnedTelemetryMarkerFromUI } from '../../applying-settings/ui-interaction-merge'
 import { readDeprecatedExperimentFlag } from '../../applying-settings/onboarding-normalization'
@@ -220,6 +221,7 @@ export function normalizeLoadedUiState(
     // Persist pending notices before windows exist so a crash cannot discard them.
     osc52ClipboardDefaultOnNoticePending: osc52ClipboardNoticePending,
     sortBy: migrate ? ('smart' as const) : sort,
+    sortDirection: normalizeSortDirection(parsed.ui?.sortDirection),
     _explorerDisplayRootMigrated: true,
     explorerDisplayRootByWorktree,
     gitGraphFiltersByWorktree: normalizeGitGraphFilters(parsed.ui?.gitGraphFiltersByWorktree),

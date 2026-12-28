@@ -73,10 +73,15 @@ function parseSortBy(value: unknown): PersistedUIState['sortBy'] | undefined {
   return value === 'name' ||
     value === 'smart' ||
     value === 'recent' ||
+    value === 'created' ||
     value === 'repo' ||
     value === 'manual'
     ? value
     : undefined
+}
+
+function parseSortDirection(value: unknown): PersistedUIState['sortDirection'] | undefined {
+  return value === 'asc' || value === 'desc' ? value : undefined
 }
 
 function parseProjectOrderBy(value: unknown): PersistedUIState['projectOrderBy'] | undefined {
@@ -157,6 +162,10 @@ export function parseWindowChromeUIState(raw: unknown): WindowChromeUIState | un
   const sortBy = parseSortBy(raw.sortBy)
   if (sortBy !== undefined) {
     out.sortBy = sortBy
+  }
+  const sortDirection = parseSortDirection(raw.sortDirection)
+  if (sortDirection !== undefined) {
+    out.sortDirection = sortDirection
   }
   const projectOrderBy = parseProjectOrderBy(raw.projectOrderBy)
   if (projectOrderBy !== undefined) {

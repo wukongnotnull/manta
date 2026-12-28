@@ -131,6 +131,7 @@ const WorktreeList = React.memo(function WorktreeList({
   const groupBy = useAppStoreKey('groupBy')
   const boardStatuses = useWorkspaceBoardStatuses()
   const sortBy = useAppStoreKey('sortBy')
+  const sortDirection = useAppStoreKey('sortDirection')
   const projectOrderBy = useAppStoreKey('projectOrderBy')
   const {
     clearPendingRevealWorktreeId,
@@ -167,6 +168,7 @@ const WorktreeList = React.memo(function WorktreeList({
   const { visibleWorktrees, visibleScope, externalWorktreeCards, rowModel } = useSidebarListModel({
     filterState,
     sortBy,
+    sortDirection,
     groupBy,
     projectOrderBy,
     pinnedDisplayPolicy,

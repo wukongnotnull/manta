@@ -63,7 +63,9 @@ export function installSettledSortEpoch(
           : null,
       settled: state.settledSortEpoch === state.sortEpoch,
       sortBy: state.sortBy,
-      previousSortBy: previous.sortBy
+      previousSortBy: previous.sortBy,
+      sortDirection: state.sortDirection,
+      previousSortDirection: previous.sortDirection
     })
   })
 }

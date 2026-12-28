@@ -66,6 +66,7 @@ export const SORT_OPTIONS = localizeChoices<ChoiceId<typeof WORKSPACE_SORT_BY_CH
     smart: () =>
       translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.503462f2b4', 'Agent Activity'),
     recent: recentLabel,
+    created: () => translate('sidebar.groupAndSort.sortDateCreated', 'Date created'),
     repo: projectLabel,
     manual: manualLabel
   },

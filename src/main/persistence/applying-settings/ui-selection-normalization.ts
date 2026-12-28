@@ -56,6 +56,7 @@ export function normalizeSortBy(sortBy: unknown): PersistedState['ui']['sortBy']
   if (
     sortBy === 'smart' ||
     sortBy === 'recent' ||
+    sortBy === 'created' ||
     sortBy === 'repo' ||
     sortBy === 'name' ||
     sortBy === 'manual'
@@ -63,6 +64,15 @@ export function normalizeSortBy(sortBy: unknown): PersistedState['ui']['sortBy']
     return sortBy
   }
   return getDefaultUIState().sortBy
+}
+
+export function normalizeSortDirection(
+  sortDirection: unknown
+): NonNullable<PersistedState['ui']['sortDirection']> {
+  if (sortDirection === 'asc' || sortDirection === 'desc') {
+    return sortDirection
+  }
+  return getDefaultUIState().sortDirection ?? 'desc'
 }
 
 export function normalizeProjectOrderBy(

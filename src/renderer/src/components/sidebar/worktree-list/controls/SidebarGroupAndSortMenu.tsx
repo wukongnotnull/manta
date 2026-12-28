@@ -152,6 +152,7 @@ export function SidebarGroupAndSortMenu({
   useUiLanguageRevision()
   const groupBy = useAppStoreKey('groupBy')
   const sortBy = useAppStoreKey('sortBy')
+  const sortDirection = useAppStoreKey('sortDirection')
   const keptHintOpen = useAppStoreKey('worktreeCardsIntroKeptHintOpen')
   const { showClearProjectFilter } = useWorkspaceOptionsFilterBadge()
   const label = t('sidebar.groupAndSort.title', 'Group and sort')
@@ -195,6 +196,11 @@ export function SidebarGroupAndSortMenu({
       label: t('sidebar.groupAndSort.sortLastUpdated', 'Last updated'),
       description: null
     },
+    {
+      id: 'created',
+      label: t('sidebar.groupAndSort.sortDateCreated', 'Date created'),
+      description: null
+    },
     { id: 'name', label: t('sidebar.groupAndSort.sortName', 'Name'), description: null },
     {
       id: 'smart',
@@ -212,6 +218,19 @@ export function SidebarGroupAndSortMenu({
         'sidebar.groupAndSort.sortManualDescription',
         'Drag workspaces to arrange them within each group.'
       )
+    }
+  ] as const
+
+  const sortDirectionChoices = [
+    {
+      id: 'desc',
+      label: t('sidebar.groupAndSort.sortDescending', 'Descending'),
+      description: null
+    },
+    {
+      id: 'asc',
+      label: t('sidebar.groupAndSort.sortAscending', 'Ascending'),
+      description: null
     }
   ] as const
 
@@ -283,6 +302,11 @@ export function SidebarGroupAndSortMenu({
         choices={sortChoices}
         value={sortBy}
         onChange={appStoreActions.setSortBy}
+        secondaryGroup={{
+          choices: sortDirectionChoices,
+          value: sortDirection,
+          onChange: appStoreActions.setSortDirection
+        }}
         preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
       />
       <OptionChoiceSubmenu

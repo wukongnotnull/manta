@@ -4,7 +4,11 @@ import {
   withHeldProjectRecency,
   type SidebarFeedIndex
 } from '../../../../../../shared/sidebar-list/feed/sidebar-feed-index'
-import type { WorkspaceSortBy as SortBy } from '../../../../../../shared/workspace-view/workspace-row-sort'
+import {
+  DEFAULT_WORKSPACE_SORT_DIRECTION,
+  type WorkspaceSortBy as SortBy,
+  type WorkspaceSortDirection
+} from '../../../../../../shared/workspace-view/workspace-row-sort'
 import type { ProjectOrderBy } from '../../../../../../shared/ui-chrome/ui-chrome-types'
 import { mergeHeldOrder } from './held-order'
 import { reuseArrayIfEqual } from '../../workspace-card/activity/worktree-agent-row-selectors'
@@ -111,18 +115,22 @@ function useListEngaged(list: OrderHoldList): boolean {
 export function useOrderHeldWhileEngaged(
   ids: string[],
   sortBy: SortBy,
-  list: OrderHoldList = 'projects'
+  list: OrderHoldList = 'projects',
+  sortDirection: WorkspaceSortDirection = DEFAULT_WORKSPACE_SORT_DIRECTION
 ): string[] {
   const engaged = useListEngaged(list)
-  const [shown, setShown] = useState({ ids, sortBy })
-  // Only Recent and Smart move on their own; a mode switch applies at once, like adds and removals.
+  const [shown, setShown] = useState({ ids, sortBy, sortDirection })
+  // Only Recent and Smart move on their own; a mode or direction switch applies at once, like adds and removals.
   const holds = engaged && (sortBy === 'recent' || sortBy === 'smart')
   // Reuse an equal order: the render-time setState below would loop on a fresh array each render.
   const next =
-    holds && shown.sortBy === sortBy
-      ? { ids: mergeHeldOrder(shown.ids, ids), sortBy }
-      : { ids: reuseArrayIfEqual(shown.ids, ids), sortBy }
-  const changed = next.ids !== shown.ids || next.sortBy !== shown.sortBy
+    holds && shown.sortBy === sortBy && shown.sortDirection === sortDirection
+      ? { ids: mergeHeldOrder(shown.ids, ids), sortBy, sortDirection }
+      : { ids: reuseArrayIfEqual(shown.ids, ids), sortBy, sortDirection }
+  const changed =
+    next.ids !== shown.ids ||
+    next.sortBy !== shown.sortBy ||
+    next.sortDirection !== shown.sortDirection
   const enabled = holdsInThisBuild(list)
   if (enabled && changed) {
     setShown(next)

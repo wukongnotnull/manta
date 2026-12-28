@@ -114,7 +114,14 @@ function computeUnmountedVisibleWorktrees(
   } else {
     // Non-smart comparators ignore attention; the required argument protects smart-mode callers.
     const sorted = [...allWorktrees].sort(
-      buildWorktreeComparator(state.sortBy, repoMap, Date.now(), new Map())
+      buildWorktreeComparator(
+        state.sortBy,
+        repoMap,
+        Date.now(),
+        new Map(),
+        undefined,
+        state.sortDirection
+      )
     )
     sortedKeys = sorted.map(getWorktreeHostIdentity)
   }

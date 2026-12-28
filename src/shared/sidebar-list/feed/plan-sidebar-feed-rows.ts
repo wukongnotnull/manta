@@ -11,7 +11,10 @@ import type { Repo } from '../../repository/repo-types'
 import type { ProjectOrderBy } from '../../ui-chrome/ui-chrome-types'
 import { isWorkspaceOwnedBySomeoneElse } from '../../workspace-view/workspace-creator-visibility'
 import type { WorkspaceRowFilters } from '../../workspace-view/workspace-row-filters'
-import type { WorkspaceSortBy as SortBy } from '../../workspace-view/workspace-row-sort'
+import type {
+  WorkspaceSortBy as SortBy,
+  WorkspaceSortDirection
+} from '../../workspace-view/workspace-row-sort'
 import { getWorktreeHostIdentity } from '../../worktree/host-qualified-identity'
 import {
   hiddenProjectRowFacts,
@@ -54,6 +57,7 @@ import { createPoppedOutOwnershipFilter } from '../windows/popped-out-workspace-
 export type SidebarFeedView = {
   groupBy: WorktreeGroupBy
   sortBy: SortBy
+  sortDirection?: WorkspaceSortDirection
   projectOrderBy: ProjectOrderBy
   collapsedGroups: ReadonlySet<string>
   filters: WorkspaceRowFilters
@@ -251,6 +255,7 @@ export function planSidebarFeedRows(
   const plan = planSidebarRows({
     groupBy,
     sortBy: view.sortBy,
+    sortDirection: view.sortDirection,
     worktrees: visibleWorktrees,
     repoMap,
     repos,

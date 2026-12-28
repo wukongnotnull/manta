@@ -23,7 +23,10 @@ import {
   type SidebarFeedWorkspace
 } from './sidebar-feed-worktrees'
 import { sortWorktreesByStamps } from '../sorting/smart-sort'
-import type { WorkspaceSortBy as SortBy } from '../../workspace-view/workspace-row-sort'
+import type {
+  WorkspaceSortBy as SortBy,
+  WorkspaceSortDirection
+} from '../../workspace-view/workspace-row-sort'
 import type { PairedServerWorkspaceRow } from '../feed-facts/paired-server-rows'
 import type { WorkspaceRow } from '../feed-facts/workspace-rows'
 import {
@@ -195,12 +198,14 @@ export function indexSidebarFeed(
 /** Host identities in the owning hosts' stamp order for the sort mode; reads no clock. */
 export function rankSidebarFeedWorktrees(
   index: SidebarFeedIndex,
-  sortBy: SortBy
+  sortBy: SortBy,
+  sortDirection?: WorkspaceSortDirection
 ): HostScopedWorktreeKey[] {
   return sortWorktreesByStamps(
     index.worktrees.filter((worktree) => !worktree.isArchived),
     sortBy,
-    index.repoMap
+    index.repoMap,
+    sortDirection
   ).map(getWorktreeHostIdentity)
 }
 

@@ -1,4 +1,7 @@
-import type { WorkspaceSortBy } from '../../workspace-view/workspace-row-sort'
+import type {
+  WorkspaceSortBy,
+  WorkspaceSortDirection
+} from '../../workspace-view/workspace-row-sort'
 
 // Why: time-decaying scores would make rows jump on every bump; coalesce a burst into one re-sort.
 export const SORT_SETTLE_MS = 3_000
@@ -19,6 +22,8 @@ export type SortSettleEvent =
       settled: boolean
       sortBy: WorkspaceSortBy
       previousSortBy: WorkspaceSortBy
+      sortDirection?: WorkspaceSortDirection
+      previousSortDirection?: WorkspaceSortDirection
     }
   | { kind: 'deadline' }
 
@@ -40,8 +45,13 @@ export function reduceSortSettle(
   if (event.settled) {
     return { state: { liveCountAtLastBump, deadline: null }, settle: false }
   }
-  // Why: adds/removes, Manual (direct manipulation), and a mode switch never wait out the window.
-  if (structuralChange || event.sortBy === 'manual' || event.sortBy !== event.previousSortBy) {
+  // Why: adds/removes, Manual (direct manipulation), and a mode or direction switch never wait out the window.
+  if (
+    structuralChange ||
+    event.sortBy === 'manual' ||
+    event.sortBy !== event.previousSortBy ||
+    event.sortDirection !== event.previousSortDirection
+  ) {
     return { state: { liveCountAtLastBump, deadline: null }, settle: true }
   }
   const deadline = change?.epochBumped ? now + SORT_SETTLE_MS : state.deadline

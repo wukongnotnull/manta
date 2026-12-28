@@ -5,6 +5,8 @@ import { agentRowFields } from './worktree-agent-host-ownership'
 import type { DashboardAgentRow } from '@/components/dashboard/rows/dashboard-agent-row'
 import type { AgentStatusProjection } from '@/store/slices/agent-status/projection/agent-status-projection'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
+import { useHostRootKeys } from './use-worktree-agent-host-roots'
+import { compareWorktreeAgentRowsForSort } from './worktree-agent-row-order'
 import {
   EMPTY_AGENT_ROWS,
   getSharedWorktreeAgentRowsSelector
@@ -56,4 +58,35 @@ export function useWorktreeAgentRow(paneKey: string): DashboardAgentRow | undefi
     `row\0${paneKey}`,
     useCallback((p) => p.row(paneKey), [paneKey])
   )
+}
+
+export function useSortedWorktreeAgentRoots(
+  worktreeId: string,
+  executionHostId?: ExecutionHostId
+): { roots: readonly string[]; hostFiltered: boolean } {
+  const sortBy = useAppStoreKey('sortBy')
+  const sortDirection = useAppStoreKey('sortDirection')
+  const sortAgentRows = sortBy === 'recent' || sortBy === 'created' || sortBy === 'name'
+  const allRoots = useAgentPresentation(
+    `roots\0${worktreeId}`,
+    useCallback((p) => p.display.roots(worktreeId), [worktreeId])
+  )
+  const listRows = useAgentPresentation(
+    `list\0${worktreeId}`,
+    useCallback((p) => p.list(worktreeId), [worktreeId]),
+    sortAgentRows && allRoots.length > 1
+  )
+  const hostRoots = useHostRootKeys(worktreeId, executionHostId, allRoots)
+  const roots = useMemo(() => {
+    if (!sortAgentRows || hostRoots.length <= 1) {
+      return hostRoots
+    }
+    const byKey = new Map(listRows.map((row) => [row.paneKey, row]))
+    return [...hostRoots].sort((leftKey, rightKey) => {
+      const left = byKey.get(leftKey)
+      const right = byKey.get(rightKey)
+      return left && right ? compareWorktreeAgentRowsForSort(left, right, sortBy, sortDirection) : 0
+    })
+  }, [hostRoots, listRows, sortAgentRows, sortBy, sortDirection])
+  return { roots, hostFiltered: hostRoots !== allRoots }
 }

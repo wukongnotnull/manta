@@ -191,7 +191,7 @@ describe('advanceIncrementalStampSort', () => {
       ['r1', makeRepo('r1', 'Alpha')],
       ['r2', makeRepo('r2', 'Beta')]
     ])
-    const modes: SortBy[] = ['recent', 'smart', 'name', 'repo', 'manual']
+    const modes: SortBy[] = ['recent', 'created', 'smart', 'name', 'repo', 'manual']
     for (const sortBy of modes) {
       const r1Rows = Array.from({ length: 70 }, (_, i) =>
         makeWorktree({

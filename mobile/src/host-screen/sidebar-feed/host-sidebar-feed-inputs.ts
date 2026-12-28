@@ -55,6 +55,7 @@ export function buildHostFeedView(args: {
   return {
     groupBy: view.groupBy,
     sortBy: view.sortBy,
+    sortDirection: view.sortDirection ?? 'desc',
     projectOrderBy: args.projectOrderBy,
     collapsedGroups: ignoreCollapsed ? EMPTY_COLLAPSED_GROUPS : new Set(view.collapsedGroups),
     filters: view.filters,

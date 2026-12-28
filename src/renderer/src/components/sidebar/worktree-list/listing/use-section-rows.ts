@@ -155,6 +155,7 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
       planSidebarRows({
         groupBy: args.groupBy,
         sortBy: args.sortBy,
+        sortDirection: args.sortDirection,
         worktrees,
         repoMap,
         repos,
@@ -185,6 +186,7 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
     [
       args.groupBy,
       args.sortBy,
+      args.sortDirection,
       worktrees,
       repos,
       repoMap,

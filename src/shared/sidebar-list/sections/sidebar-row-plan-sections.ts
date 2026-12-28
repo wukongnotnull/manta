@@ -1,6 +1,9 @@
 import type { Repo } from '../../repository/repo-types'
 import type { ProjectOrderBy } from '../../ui-chrome/ui-chrome-types'
-import type { WorkspaceSortBy } from '../../workspace-view/workspace-row-sort'
+import type {
+  WorkspaceSortBy,
+  WorkspaceSortDirection
+} from '../../workspace-view/workspace-row-sort'
 import type { WorkspaceStatusDefinition, Worktree } from '../../worktree/types'
 import type {
   ImportedWorktreesCardCandidate,
@@ -29,6 +32,7 @@ export type SidebarOccurrenceSection = WorktreeOccurrenceSection<Worktree> & {
 export function buildSidebarOccurrenceSections(args: {
   groupBy: WorktreeGroupBy
   sortBy: WorkspaceSortBy
+  sortDirection?: WorkspaceSortDirection
   pinned: readonly Worktree[]
   natural: readonly Worktree[]
   displayRootByIdentity: ReadonlyMap<string, Worktree>
@@ -50,6 +54,7 @@ export function buildSidebarOccurrenceSections(args: {
   const {
     groupBy,
     sortBy,
+    sortDirection,
     pinned,
     natural,
     displayRootByIdentity,
@@ -91,6 +96,8 @@ export function buildSidebarOccurrenceSections(args: {
           pendingByRepo,
           repoOrder,
           projectOrderBy,
+          sortBy,
+          sortDirection,
           folderWorkspaces: renderableFolderWorkspaces
         })
   if (pinned.length > 0) {

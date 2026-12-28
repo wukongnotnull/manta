@@ -11,6 +11,10 @@ import { ALL_GROUP_KEY } from '../sections/group-keys'
 import { getDateGroupKeyForActivity } from '../sections/date-groups'
 import { getPRLaneKey } from '../../workspace-view/workspace-pr-groups'
 import { compareCodePoints, compareSidebarText } from '../sorting/text-order'
+import type {
+  WorkspaceSortBy,
+  WorkspaceSortDirection
+} from '../../workspace-view/workspace-row-sort'
 import type { WorktreeGroupBy } from '../row-types'
 
 /** Carry the owning ProjectGroup through emission: FolderWorkspaceRow requires it and emitters cannot resolve owners. */
@@ -72,13 +76,17 @@ export function getFolderWorkspaceLaneKey(
 
 type FolderWorkspaceDisplayOrder = Pick<
   FolderWorkspace,
-  'id' | 'name' | 'sortOrder' | 'manualOrder' | 'executionHostId'
+  'id' | 'name' | 'sortOrder' | 'manualOrder' | 'executionHostId' | 'lastActivityAt' | 'createdAt'
 >
+
+function finiteOr0(value: number | undefined): number {
+  return value !== undefined && Number.isFinite(value) ? value : 0
+}
 
 /** Match project-group ordering: user rank, then name. */
 export function compareFolderWorkspacesForDisplay(
-  left: FolderWorkspaceDisplayOrder,
-  right: FolderWorkspaceDisplayOrder
+  left: Pick<FolderWorkspace, 'id' | 'name' | 'sortOrder' | 'manualOrder' | 'executionHostId'>,
+  right: Pick<FolderWorkspace, 'id' | 'name' | 'sortOrder' | 'manualOrder' | 'executionHostId'>
 ): number {
   const leftOrder = left.manualOrder ?? left.sortOrder
   const rightOrder = right.manualOrder ?? right.sortOrder
@@ -88,4 +96,43 @@ export function compareFolderWorkspacesForDisplay(
     compareCodePoints(left.executionHostId ?? '', right.executionHostId ?? '') ||
     compareCodePoints(left.id, right.id)
   )
+}
+
+export function compareFolderWorkspacesForSort(
+  left: FolderWorkspaceDisplayOrder,
+  right: FolderWorkspaceDisplayOrder,
+  sortBy?: WorkspaceSortBy,
+  sortDirection: WorkspaceSortDirection = 'desc'
+): number {
+  if (!sortBy || sortBy === 'manual') {
+    return compareFolderWorkspacesForDisplay(left, right)
+  }
+  const byIdentity = (): number =>
+    compareSidebarText(left.name, right.name) ||
+    compareCodePoints(left.executionHostId ?? '', right.executionHostId ?? '') ||
+    compareCodePoints(left.id, right.id)
+  const applyDirection = (descCmp: number): number =>
+    descCmp === 0 ? 0 : sortDirection === 'asc' ? -descCmp : descCmp
+  switch (sortBy) {
+    case 'recent':
+    case 'smart': {
+      const a = finiteOr0(left.lastActivityAt)
+      const b = finiteOr0(right.lastActivityAt)
+      return applyDirection(a > b ? -1 : a < b ? 1 : 0) || byIdentity()
+    }
+    case 'created': {
+      const a = finiteOr0(left.createdAt)
+      const b = finiteOr0(right.createdAt)
+      return applyDirection(a > b ? -1 : a < b ? 1 : 0) || byIdentity()
+    }
+    case 'name':
+    case 'repo':
+      return (
+        (sortDirection === 'asc'
+          ? compareSidebarText(left.name, right.name)
+          : compareSidebarText(right.name, left.name)) ||
+        compareCodePoints(left.executionHostId ?? '', right.executionHostId ?? '') ||
+        compareCodePoints(left.id, right.id)
+      )
+  }
 }

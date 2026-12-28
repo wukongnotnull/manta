@@ -9,8 +9,9 @@ export function getDateGroupKeyForActivity(
   lastActivityAt: number | undefined,
   createdAt?: number | undefined
 ): string {
-  const activityAt = Number.isFinite(lastActivityAt) ? (lastActivityAt as number) : 0
-  const created = Number.isFinite(createdAt) ? (createdAt as number) : 0
+  const activityAt =
+    typeof lastActivityAt === 'number' && Number.isFinite(lastActivityAt) ? lastActivityAt : 0
+  const created = typeof createdAt === 'number' && Number.isFinite(createdAt) ? createdAt : 0
   const timestamp = Math.max(activityAt, created)
   const date = new Date(timestamp)
   return `${DATE_GROUP_PREFIX}${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`

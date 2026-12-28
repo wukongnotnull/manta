@@ -11,7 +11,10 @@ import type {
   PinnedWorktreeDisplayPolicy,
   WorktreeGroupBy
 } from '../../../../../../shared/sidebar-list/row-types'
-import type { WorkspaceSortBy as SortBy } from '../../../../../../shared/workspace-view/workspace-row-sort'
+import type {
+  WorkspaceSortBy as SortBy,
+  WorkspaceSortDirection
+} from '../../../../../../shared/workspace-view/workspace-row-sort'
 import type { WorkspaceStatusDefinition, Worktree } from '../../../../../../shared/worktree/types'
 import type { WorktreeLineage } from '../../../../../../shared/worktree/lineage-types'
 import type { ProjectWindowScope } from '../../../../../../shared/sidebar-list/project-window-scope'
@@ -23,6 +26,7 @@ import type { useSidebarSectionRows } from './use-section-rows'
 export type SidebarListModelArgs = {
   filterState: SidebarWorktreeFilters['filterState']
   sortBy: SortBy
+  sortDirection: WorkspaceSortDirection
   groupBy: WorktreeGroupBy
   projectOrderBy: ProjectOrderBy
   pinnedDisplayPolicy: PinnedWorktreeDisplayPolicy
@@ -55,6 +59,7 @@ export type SectionRowsArgs = {
   agentSendTargetWorktreeId?: string | null
   groupBy: WorktreeGroupBy
   sortBy: SortBy
+  sortDirection?: WorkspaceSortDirection
   projectOrderBy: ProjectOrderBy
   pinnedDisplayPolicy: PinnedWorktreeDisplayPolicy
   defaultHostId: ExecutionHostId
