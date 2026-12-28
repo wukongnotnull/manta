@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { DotsThree as MoreHorizontal, GitBranch } from '@phosphor-icons/react'
+import { DotsThree as MoreHorizontal, Folder, GitBranch } from '@phosphor-icons/react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreEntry, useAppStoreFields } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'
@@ -222,22 +222,23 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
               {statusSummary}
             </span>
           ) : null}
-          <div className="flex min-w-0 items-center gap-1.5 pt-0.5 text-2xs leading-4 text-muted-foreground">
+          <div className="flex min-w-0 items-center gap-2 pt-0.5 text-2xs leading-4 text-muted-foreground">
             <span
               className="inline-flex shrink-0 items-center"
               title={agentLabel}
               aria-label={agentLabel}
             >
-              <AgentTypeIcon agentType={row.agentType} size={13} />
+              <AgentTypeIcon agentType={row.agentType} size={12} className="grayscale opacity-70" />
             </span>
             {worktreeName ? (
               <span
                 className={cn(
-                  'inline-flex h-4 min-w-0 shrink-0 items-center rounded-sm border border-worktree-sidebar-border bg-worktree-sidebar-accent/55 px-1 text-3xs leading-3.5 text-muted-foreground',
+                  'inline-flex min-w-0 shrink-0 items-center gap-0.5',
                   branchName ? 'max-w-[45%]' : 'max-w-full'
                 )}
                 title={worktreeName}
               >
+                <Folder className="size-3 shrink-0 opacity-75" aria-hidden="true" />
                 <span className="min-w-0 truncate">{worktreeName}</span>
               </span>
             ) : null}
