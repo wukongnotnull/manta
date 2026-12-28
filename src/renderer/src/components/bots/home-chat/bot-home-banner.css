@@ -37,6 +37,14 @@
   flex-shrink: 0;
 }
 
+[data-bot-home-banner-faces] {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  transform: scale(tan(atan2(var(--bot-banner-avatar), 32px)));
+  transform-origin: center;
+}
+
 button[data-bot-home-banner]:hover {
   background: var(--notice-accent);
 }
@@ -74,6 +82,10 @@ div[data-bot-home-banner] {
       calc(clamp(32px, calc(22px + 3.2cqi), 46px) + 24px),
       calc(14 * var(--spacing))
     );
+  }
+
+  [data-bot-group] [data-native-chat-transcript-column] {
+    padding-top: calc(45px + clamp(32px, calc(22px + 3.2cqi), 46px) + 24px);
   }
 
   /* While older history can load, its row (10 spacing tall) gets its own band and sits centered

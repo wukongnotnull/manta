@@ -252,6 +252,8 @@ export function BotGroupChat({
     <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
       {dockSessionKey ? (
         <BotGroupPaneHeader
+          group={group}
+          bots={bots}
           title={roomName ?? group?.name}
           dockSessionKey={dockSessionKey}
           focused={isFocusedGroup}
