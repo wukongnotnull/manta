@@ -58,7 +58,7 @@ const sessions = [
     id: 'session-running',
     worktreeId: brantWorktree.id,
     agentType: 'claude',
-    title: 'Add the running session indicator',
+    title: 'Add the running session indicator and verify long title overlap',
     state: 'working',
     toolName: 'Bash',
     toolInput: 'pnpm tc:web',

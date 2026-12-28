@@ -192,99 +192,102 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
           onKeyDown={handleKeyDown}
           onPointerDown={(event) => event.stopPropagation()}
           className={cn(
-            'group/session-row flex min-w-0 cursor-pointer items-start gap-1 rounded-lg px-2.5 py-2 text-[13px] transition-colors duration-150 ease-swift select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring motion-reduce:transition-none',
+            'group/session-row relative flex min-w-0 cursor-pointer flex-col gap-0.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors duration-150 ease-swift select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring motion-reduce:transition-none',
             highlighted
-              ? 'bg-worktree-sidebar-selected text-worktree-sidebar-foreground'
-              : 'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-accent hover:text-worktree-sidebar-accent-foreground',
-            shownInSplit &&
-              (highlighted
-                ? 'shadow-[inset_1px_0_0_var(--primary)]'
-                : 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'),
+              ? 'bg-worktree-sidebar-selected text-worktree-sidebar-foreground [--session-row-surface:var(--worktree-sidebar-active,color-mix(in_srgb,var(--worktree-sidebar-foreground)_var(--sidebar-selection-mix),var(--worktree-sidebar)))]'
+              : shownInSplit
+                ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground [--session-row-surface:var(--worktree-sidebar-accent)]'
+                : 'text-worktree-sidebar-foreground/80 [--session-row-surface:var(--worktree-sidebar)] hover:bg-worktree-sidebar-accent hover:text-worktree-sidebar-accent-foreground hover:[--session-row-surface:var(--worktree-sidebar-accent)]',
+            shownInSplit && highlighted && 'shadow-[inset_1px_0_0_var(--primary)]',
             revealHighlight && highlighted && 'scroll-to-current-workspace-reveal-highlight'
           )}
         >
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span
+            className={cn(
+              'min-w-0 truncate leading-5',
+              isUnvisited ? 'font-semibold text-foreground' : 'font-normal',
+              highlighted && 'font-medium text-foreground'
+            )}
+          >
+            {forked && conversationName ? <ForkMarkedName name={primaryTitle} /> : primaryTitle}
+          </span>
+          {statusSummary ? (
             <span
               className={cn(
-                'min-w-0 truncate leading-5',
-                isUnvisited ? 'font-semibold text-foreground' : 'font-normal',
-                highlighted && 'font-medium text-foreground'
+                'min-w-0 truncate text-xs leading-4',
+                needsAttention ? 'text-agent-question-text' : 'text-muted-foreground'
               )}
+              title={statusSummary}
             >
-              {forked && conversationName ? <ForkMarkedName name={primaryTitle} /> : primaryTitle}
+              {statusSummary}
             </span>
-            {statusSummary ? (
+          ) : null}
+          <div className="flex min-w-0 items-center gap-1.5 pt-0.5 text-2xs leading-4 text-muted-foreground">
+            <span
+              className="inline-flex shrink-0 items-center"
+              title={agentLabel}
+              aria-label={agentLabel}
+            >
+              <AgentTypeIcon agentType={row.agentType} size={13} />
+            </span>
+            {worktreeName ? (
               <span
                 className={cn(
-                  'min-w-0 truncate text-xs leading-4',
-                  needsAttention ? 'text-agent-question-text' : 'text-muted-foreground'
+                  'inline-flex h-4 min-w-0 shrink-0 items-center rounded-sm border border-worktree-sidebar-border bg-worktree-sidebar-accent/55 px-1 text-3xs leading-3.5 text-muted-foreground',
+                  branchName ? 'max-w-[45%]' : 'max-w-full'
                 )}
-                title={statusSummary}
+                title={worktreeName}
               >
-                {statusSummary}
+                <span className="min-w-0 truncate">{worktreeName}</span>
               </span>
             ) : null}
-            <div className="flex min-w-0 items-center gap-1.5 pt-0.5 text-2xs leading-4 text-muted-foreground">
-              <span
-                className="inline-flex shrink-0 items-center"
-                title={agentLabel}
-                aria-label={agentLabel}
-              >
-                <AgentTypeIcon agentType={row.agentType} size={13} />
+            {branchName ? (
+              <span className="flex min-w-0 flex-1 items-center gap-0.5" title={branchName}>
+                <GitBranch className="size-3 shrink-0 opacity-75" aria-hidden="true" />
+                <span className="min-w-0 truncate">{branchName}</span>
               </span>
-              {worktreeName ? (
-                <span
-                  className={cn(
-                    'inline-flex h-4 min-w-0 shrink-0 items-center rounded-sm border border-worktree-sidebar-border bg-worktree-sidebar-accent/55 px-1 text-3xs leading-3.5 text-muted-foreground',
-                    branchName ? 'max-w-[45%]' : 'max-w-full'
-                  )}
-                  title={worktreeName}
-                >
-                  <span className="min-w-0 truncate">{worktreeName}</span>
-                </span>
-              ) : null}
-              {branchName ? (
-                <span className="flex min-w-0 flex-1 items-center gap-0.5" title={branchName}>
-                  <GitBranch className="size-3 shrink-0 opacity-75" aria-hidden="true" />
-                  <span className="min-w-0 truncate">{branchName}</span>
-                </span>
-              ) : null}
-            </div>
+            ) : null}
           </div>
-          {isRunning ? (
-            <span
-              className="status-dot mt-1.5 shrink-0 can-hover:group-hover/session-row:hidden can-hover:group-focus-within/session-row:hidden"
-              data-kind="clay"
-              role="img"
-              aria-label={t('sidebar.projectSessions.running', 'Running')}
-              title={t('sidebar.projectSessions.running', 'Running')}
-            />
-          ) : isUnvisited ? (
-            <span
-              className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary can-hover:group-hover/session-row:hidden can-hover:group-focus-within/session-row:hidden"
-              role="img"
-              aria-label={t('sidebar.projectSessions.unread', 'Unread')}
-            />
+          {isRunning || isUnvisited ? (
+            <span className="pointer-events-none absolute top-1.5 right-1.5 z-10 flex h-6 items-center bg-linear-to-l from-[var(--session-row-surface)] via-[var(--session-row-surface)] via-60% to-transparent pl-3 pr-1 can-hover:group-hover/session-row:hidden can-hover:group-focus-within/session-row:hidden can-hover:group-has-[[data-state=open]]/session-row:hidden">
+              {isRunning ? (
+                <span
+                  className="status-dot shrink-0"
+                  data-kind="clay"
+                  role="img"
+                  aria-label={t('sidebar.projectSessions.running', 'Running')}
+                  title={t('sidebar.projectSessions.running', 'Running')}
+                />
+              ) : (
+                <span
+                  className="size-1.5 shrink-0 rounded-full bg-primary"
+                  role="img"
+                  aria-label={t('sidebar.projectSessions.unread', 'Unread')}
+                />
+              )}
+            </span>
           ) : null}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                type="button"
-                variant="ghost-muted"
-                size="icon-xs"
-                className="mt-0.5 hidden size-6 shrink-0 can-hover:group-hover/session-row:flex can-hover:group-focus-within/session-row:flex data-[state=open]:flex"
-                title={t('sidebar.projectSessions.moreOptions', 'More options')}
-                aria-label={t('sidebar.projectSessions.moreOptions', 'More options')}
-                onClick={(event) => event.stopPropagation()}
-                onPointerDown={(event) => event.stopPropagation()}
-              >
-                <MoreHorizontal className="size-3.5" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-52" align="end" side="bottom">
-              <SessionRowDropdownMenuItems actions={menuActions} />
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <div className="pointer-events-none absolute top-1.5 right-1.5 z-10 hidden h-6 items-center bg-linear-to-l from-[var(--session-row-surface)] via-[var(--session-row-surface)] via-70% to-transparent pl-4 can-hover:group-hover/session-row:flex can-hover:group-focus-within/session-row:flex has-[[data-state=open]]:flex">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost-muted"
+                  size="icon-xs"
+                  className="pointer-events-auto size-6 shrink-0"
+                  title={t('sidebar.projectSessions.moreOptions', 'More options')}
+                  aria-label={t('sidebar.projectSessions.moreOptions', 'More options')}
+                  onClick={(event) => event.stopPropagation()}
+                  onPointerDown={(event) => event.stopPropagation()}
+                >
+                  <MoreHorizontal className="size-3.5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-52" align="end" side="bottom">
+                <SessionRowDropdownMenuItems actions={menuActions} />
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </div>
       </ContextMenuTrigger>
       <ContextMenuContent className="w-52">
