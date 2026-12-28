@@ -448,6 +448,8 @@
   --cds-text-primary: #141413;
   --cds-text-secondary: #5e5d59;
   --cds-fill-neutral: #f0eee6;
+  --cds-user-message: #f0eee6;
+  --cds-code-block: #f5f4ed;
   --cds-alpha-1: rgb(31 30 29 / 0.05);
   --cds-alpha-2: rgb(31 30 29 / 0.12);
   --cds-alpha-3: rgb(31 30 29 / 0.22);
@@ -467,12 +469,30 @@
   --cds-text-primary: #f0efec;
   --cds-text-secondary: #c2c0b6;
   --cds-fill-neutral: var(--cds-surface-3);
+  --cds-user-message: #141413;
+  --cds-code-block: #141413;
   --cds-alpha-1: rgb(255 255 255 / 0.06);
   --cds-alpha-2: rgb(255 255 255 / 0.1);
   --cds-alpha-3: rgb(255 255 255 / 0.18);
   --primary: var(--cds-clay);
   --primary-foreground: #141413;
   --shadow-floating: 0 8px 28px rgb(0 0 0 / 0.65), 0 2px 8px rgb(0 0 0 / 0.45);
+}
+
+/* manta-ui's own palette paints your messages and code in set colors; a plugin or terminal palette keeps the mixes. */
+:root:not([data-plugin-app-theme]),
+:root:not([data-plugin-app-theme]) .dark {
+  --chat-user-message: var(--cds-user-message);
+  --chat-code-block: var(--cds-code-block);
+}
+
+/* Its dark chat sits on the app canvas. Upstream lifted it to the card color, which hid card fills and hovers. */
+:root:not([data-plugin-app-theme]).dark,
+:root:not([data-plugin-app-theme]) .dark {
+  --chat-canvas-mix: 0%;
+  /* 5% of the foreground over the canvas is the card color, with or without a window material. */
+  --chat-composer-mix: 5%;
+  --chat-composer-base: var(--chat-canvas);
 }
 
 /* manta-ui control paints are independent of the app's contrast-adjusted primary pair. */
