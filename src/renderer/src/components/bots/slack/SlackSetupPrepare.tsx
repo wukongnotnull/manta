@@ -25,7 +25,7 @@ export function SlackSetupPrepare({
         <Button variant="ghost" onClick={onClose}>
           {t('bots.slack.setup.close', 'Close')}
         </Button>
-        <Button autoFocus onClick={onContinue}>
+        <Button variant="strong" autoFocus onClick={onContinue}>
           {update
             ? t('bots.slack.connection.update', 'Update in Slack')
             : t('bots.slack.setup.continue', 'Continue setup')}

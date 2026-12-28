@@ -288,7 +288,13 @@ export function CrashReportDialogSurface({
           }
         >
           <DialogCancel>{t('crashReport.dontSend', 'Don’t send')}</DialogCancel>
-          <Button type="button" size="sm" onClick={handleSubmit} disabled={loading || submitting}>
+          <Button
+            variant="strong"
+            type="button"
+            size="sm"
+            onClick={handleSubmit}
+            disabled={loading || submitting}
+          >
             {submitting
               ? t('crashReport.sending', 'Sending…')
               : t('crashReport.sendReport', 'Send report')}

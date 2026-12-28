@@ -79,7 +79,7 @@ export function WorkspaceCleanupConfirmStep({
         ) : null}
       </ScrollArea>
       <DialogFooter variant="bar" className="flex-row flex-wrap justify-between sm:justify-between">
-        <Button ref={backButton} variant="outline" onClick={onBack}>
+        <Button ref={backButton} variant="secondary" onClick={onBack}>
           {t('components.workspace.cleanup.confirm.back', 'Back')}
         </Button>
         <Button variant="destructive" disabled={candidates.length === 0} onClick={onConfirm}>

@@ -213,14 +213,19 @@ export function SshPassphraseDialog(): React.JSX.Element | null {
         </div>
         <DialogFooter className="mt-1">
           <Button
-            variant="outline"
+            variant="secondary"
             size="sm"
             onClick={() => void handleCancel()}
             disabled={submitting}
           >
             {t('auto.components.settings.SshPassphraseDialog.d5a234456f', 'Cancel')}
           </Button>
-          <Button size="sm" onClick={() => void handleSubmit()} disabled={submitting}>
+          <Button
+            variant="strong"
+            size="sm"
+            onClick={() => void handleSubmit()}
+            disabled={submitting}
+          >
             {isKeyboardInteractive
               ? t('auto.components.settings.SshPassphraseDialog.c624f64b86', 'Continue')
               : isPassword

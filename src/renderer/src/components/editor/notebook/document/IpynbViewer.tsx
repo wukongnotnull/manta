@@ -321,10 +321,21 @@ export default function IpynbViewer({
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={execution.cancelPendingRun}>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={execution.cancelPendingRun}
+            >
               {t('auto.components.editor.IpynbViewer.7f0d7077c6', 'Cancel')}
             </Button>
-            <Button type="button" size="sm" autoFocus onClick={execution.confirmPendingRun}>
+            <Button
+              variant="strong"
+              type="button"
+              size="sm"
+              autoFocus
+              onClick={execution.confirmPendingRun}
+            >
               {t('auto.components.editor.IpynbViewer.859bf9fc21', 'Run cell')}
             </Button>
           </DialogFooter>

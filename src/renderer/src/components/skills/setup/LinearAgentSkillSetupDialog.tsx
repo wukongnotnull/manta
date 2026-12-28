@@ -75,7 +75,7 @@ export function LinearAgentSkillSetupDialog({
               </div>
             </div>
             <DialogFooter className="px-6 pt-5 pb-6">
-              <Button type="button" size="sm" onClick={onDone}>
+              <Button variant="strong" type="button" size="sm" onClick={onDone}>
                 {t('auto.components.sidebar.LinearAgentSkillSetupPrompt.done', 'Done')}
               </Button>
             </DialogFooter>

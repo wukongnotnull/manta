@@ -233,7 +233,7 @@ export function CodexSharedServerFixDialog({
           <Button
             type="button"
             size="sm"
-            variant={sharingOff || alsoStop ? 'destructive' : 'default'}
+            variant={sharingOff || alsoStop ? 'destructive' : 'strong'}
             disabled={busy}
             onClick={() => void run()}
           >

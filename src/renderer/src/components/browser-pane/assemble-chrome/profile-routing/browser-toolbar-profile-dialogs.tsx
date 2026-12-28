@@ -69,7 +69,7 @@ export function BrowserToolbarProfileDialogs({
             <Button variant="ghost" size="sm" onClick={() => onPendingSwitchChange(false)}>
               {t('auto.components.browser.pane.BrowserToolbarMenu.429ef481f9', 'Cancel')}
             </Button>
-            <Button size="sm" onClick={onConfirmSwitch}>
+            <Button variant="strong" size="sm" onClick={onConfirmSwitch}>
               {t('auto.components.browser.pane.BrowserToolbarMenu.58f2c81542', 'Switch')}
             </Button>
           </DialogFooter>
@@ -110,7 +110,7 @@ export function BrowserToolbarProfileDialogs({
               <Button type="button" variant="ghost" size="sm" onClick={onCancelNewProfile}>
                 {t('auto.components.browser.pane.BrowserToolbarMenu.429ef481f9', 'Cancel')}
               </Button>
-              <Button type="submit" size="sm" disabled={isCreatingProfile}>
+              <Button variant="strong" type="submit" size="sm" disabled={isCreatingProfile}>
                 {isCreatingProfile
                   ? t('auto.components.browser.pane.BrowserToolbarMenu.bf648471c5', 'Creating…')
                   : t('auto.components.browser.pane.BrowserToolbarMenu.569bce8eb1', 'Create')}

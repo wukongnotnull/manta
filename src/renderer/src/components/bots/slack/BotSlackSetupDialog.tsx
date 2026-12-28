@@ -163,6 +163,7 @@ function BotSlackSetupFlow({
   const reconnecting = step.kind === 'token' && step.reconnect
   const reconnectOffer = reconnecting ? slackReconnectOffer(offer, hostName) : null
   const intro = installed ? '' : connectorSetupFor(bot, hostName)
+  const setUpAgain = (teamId: string) => (): void => void setUp(teamId)
   // Never a raw Slack user ID: with no installer name, the header simply has no installed-by line.
   const installerName =
     installedState?.state === 'installed' ? installedState.installerName?.trim() : undefined
@@ -295,7 +296,7 @@ function BotSlackSetupFlow({
             copied={false}
             openAction={approve(step.link.authorizeUrl, true)}
             onCopy={copyLink}
-            onNewLink={() => void setUp(step.teamId)}
+            onNewLink={setUpAgain(step.teamId)}
           />
         )
       case 'waiting':
@@ -309,7 +310,7 @@ function BotSlackSetupFlow({
               copyFailed={copyFailed}
               openAction={approve(step.link.authorizeUrl, true)}
               onCopy={copyLink}
-              onNewLink={() => void setUp(step.teamId)}
+              onNewLink={setUpAgain(step.teamId)}
             />
           )
         }
@@ -322,7 +323,7 @@ function BotSlackSetupFlow({
             openAction={!aside.away && step.link ? approve(step.link.authorizeUrl) : undefined}
             onCopy={copyLink}
             onClose={onClose}
-            onInstallAgain={() => void setUp(step.teamId)}
+            onInstallAgain={setUpAgain(step.teamId)}
           />
         )
       case 'expired':
@@ -352,7 +353,7 @@ function BotSlackSetupFlow({
               </Label>
             </div>
             <DialogFooter>
-              <Button disabled={!checkedSlack} onClick={() => void setUp(step.teamId)}>
+              <Button variant="strong" disabled={!checkedSlack} onClick={setUpAgain(step.teamId)}>
                 {t('bots.slack.setup.again', 'Set up again')}
               </Button>
             </DialogFooter>
@@ -374,7 +375,7 @@ function BotSlackSetupFlow({
             ) : null}
             <DialogFooter>
               <SlackOpenAppButton bot={bot} slack={installedState} />
-              <Button autoFocus onClick={onClose}>
+              <Button variant="strong" autoFocus onClick={onClose}>
                 {t('bots.slack.setup.done', 'Done')}
               </Button>
             </DialogFooter>
@@ -395,7 +396,7 @@ function BotSlackSetupFlow({
               {step.code === BOT_SLACK_DESKTOP_ERRORS.signedOut ? (
                 <BotHostSignInButton bot={bot} onClose={onClose} />
               ) : (
-                <Button onClick={() => void retry()}>
+                <Button variant="strong" onClick={() => void retry()}>
                   {t('bots.slack.setup.retry', 'Try again')}
                 </Button>
               )}

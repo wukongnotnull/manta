@@ -140,7 +140,7 @@ export function WorkspaceCleanupRunStep({
       <DialogFooter variant="bar" className="flex-row justify-end">
         <Button
           data-workspace-cleanup-run-action
-          variant={running ? 'outline' : 'default'}
+          variant={running ? 'secondary' : 'strong'}
           onClick={running ? onClose : onDone}
         >
           {running

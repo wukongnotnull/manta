@@ -197,7 +197,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
           <DialogCancel>
             {t('auto.components.sidebar.ForgetSshWorkspaceDialog.cancel', 'Cancel')}
           </DialogCancel>
-          <Button size="sm" onClick={() => void handleForget()} disabled={busy}>
+          <Button variant="strong" size="sm" onClick={() => void handleForget()} disabled={busy}>
             {busy
               ? t('components.sidebar.ForgetSshWorkspaceDialog.removing', 'Removing…')
               : t('auto.components.sidebar.ForgetSshWorkspaceDialog.forget', 'Remove from Orca')}

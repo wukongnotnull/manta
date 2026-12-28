@@ -147,11 +147,11 @@ export function LarkConnectedStep(
       <p className="text-xs leading-relaxed text-muted-foreground">{awake}</p>
       <LarkErrorAlert error={p.error} service={p.service} />
       <DialogFooter>
-        <Button variant="outline" onClick={() => openAppHttpLink(larkOpenAppUrl(p.region))}>
+        <Button variant="secondary" onClick={() => openAppHttpLink(larkOpenAppUrl(p.region))}>
           {t('bots.lark.setup.openService', 'Open in {{service}}', { service: p.service })}
           <ExternalLink className="size-3.5" />
         </Button>
-        <Button autoFocus onClick={p.onClose}>
+        <Button variant="strong" autoFocus onClick={p.onClose}>
           {t('bots.discord.setup.done', 'Done')}
         </Button>
       </DialogFooter>
@@ -254,13 +254,13 @@ export function LarkManualFinishStep(
       </ol>
       <LarkErrorAlert error={p.step.error} service={p.service} />
       <DialogFooter>
-        <Button variant="outline" onClick={() => openAppHttpLink(consoleUrl)}>
+        <Button variant="secondary" onClick={() => openAppHttpLink(consoleUrl)}>
           {t('bots.lark.manualFinish.openConsole', 'Open {{service}} Console', {
             service: p.service
           })}
           <ExternalLink className="size-3.5" />
         </Button>
-        <Button autoFocus onClick={p.onClose}>
+        <Button variant="strong" autoFocus onClick={p.onClose}>
           {t('bots.discord.setup.done', 'Done')}
         </Button>
       </DialogFooter>

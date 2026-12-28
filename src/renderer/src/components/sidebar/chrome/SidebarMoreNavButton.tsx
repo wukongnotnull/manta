@@ -215,7 +215,12 @@ export function SidebarMoreNavButton({
             })}
           </div>
           <DialogFooter>
-            <Button type="button" size="sm" onClick={() => setEditDialogOpen(false)}>
+            <Button
+              variant="strong"
+              type="button"
+              size="sm"
+              onClick={() => setEditDialogOpen(false)}
+            >
               {t('sidebar.more.done', 'Done')}
             </Button>
           </DialogFooter>

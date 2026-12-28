@@ -44,7 +44,7 @@ export function SkillInstallDialogFooter({
         {t('auto.components.skills.SkillInstallDialog.d198ec91e5', 'Close')}
       </Button>
       {!hasPreview && !resolvingInitialLink ? (
-        <Button type="button" disabled={busy} onClick={onInspect}>
+        <Button variant="strong" type="button" disabled={busy} onClick={onInspect}>
           {busy ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
           {busy
             ? t('auto.components.skills.SkillInstallReviewContent.69236de8d6', 'Checking…')
@@ -59,6 +59,7 @@ export function SkillInstallDialogFooter({
       {hasPreview &&
       (!result || ['conflict', 'partial', 'failed', 'cancelled'].includes(result.status)) ? (
         <Button
+          variant="strong"
           type="button"
           disabled={busy || (scope === 'workspace' && !workspace)}
           onClick={() => onInstall()}

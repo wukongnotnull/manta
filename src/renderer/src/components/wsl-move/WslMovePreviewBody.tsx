@@ -137,7 +137,7 @@ export function WslMovePreviewBody(props: WslMovePreviewBodyProps): React.JSX.El
         {blockers.length > 0 || preview?.outcome === 'refused' || props.notMovingRefused ? (
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             className="sm:mr-auto"
             disabled={preview === null && selected.length > 0}
             onClick={props.onRecheck}
@@ -148,7 +148,7 @@ export function WslMovePreviewBody(props: WslMovePreviewBodyProps): React.JSX.El
         <Button type="button" variant="ghost" onClick={props.onClose}>
           {t('wslMove.cancel', 'Cancel')}
         </Button>
-        <Button type="button" disabled={!ready} onClick={props.onStart}>
+        <Button variant="strong" type="button" disabled={!ready} onClick={props.onStart}>
           {selected.length === 1
             ? t('wslMove.preview.moveOne', 'Move 1 project')
             : t('wslMove.preview.moveMany', 'Move {{n}} projects', {

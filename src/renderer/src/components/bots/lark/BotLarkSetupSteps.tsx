@@ -236,7 +236,11 @@ export function LarkRegionAndQrSteps(
         <Button variant="ghost" onClick={p.onClose}>
           {t('bots.discord.setup.close', 'Close')}
         </Button>
-        <Button disabled={canQr && p.busy} onClick={canQr ? p.onShowQr : p.onManual}>
+        <Button
+          variant="strong"
+          disabled={canQr && p.busy}
+          onClick={canQr ? p.onShowQr : p.onManual}
+        >
           <span className="inline-grid items-center justify-items-center">
             <span
               className={cn(
@@ -298,7 +302,7 @@ export function LarkPendingAdminStep(
           {p.busy && <Loader2 className="size-3.5 animate-spin" />}
           {t('bots.lark.setup.checkAgain', 'Check again')}
         </Button>
-        <Button autoFocus onClick={p.onClose}>
+        <Button variant="strong" autoFocus onClick={p.onClose}>
           {t('bots.discord.setup.done', 'Done')}
         </Button>
       </DialogFooter>
@@ -346,7 +350,7 @@ export function LarkPendingEnableStep(
         <Button variant="ghost" onClick={p.onClose}>
           {t('bots.discord.setup.close', 'Close')}
         </Button>
-        <Button autoFocus disabled={p.busy} onClick={p.onCheckAgain}>
+        <Button variant="strong" autoFocus disabled={p.busy} onClick={p.onCheckAgain}>
           {p.busy && <Loader2 className="size-3.5 animate-spin" />}
           {t('bots.lark.setup.checkAgain', 'Check again')}
         </Button>

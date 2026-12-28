@@ -71,10 +71,10 @@ export function SshManagedHostRemoveDialog({
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline" onClick={onClose}>
+          <Button variant="secondary" onClick={onClose}>
             {t('auto.components.settings.SshDestructiveActionDialog.895b216267', 'Cancel')}
           </Button>
-          <Button onClick={openManagedServers}>
+          <Button variant="strong" onClick={openManagedServers}>
             {t('auto.components.settings.sshManagedHostRemove.2ca95e9fd7', 'Manage remote servers')}
           </Button>
         </DialogFooter>

@@ -177,7 +177,7 @@ export function ProjectOnePasswordProviderDialog({
             }
           >
             <DialogCancel variant="ghost" />
-            <Button type="submit" size="sm" disabled={saving}>
+            <Button variant="strong" type="submit" size="sm" disabled={saving}>
               {t('common.save', 'Save')}
             </Button>
           </DialogFooter>

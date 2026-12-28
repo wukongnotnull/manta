@@ -47,10 +47,10 @@ export function OnboardingSkipConfirmationDialog(props: {
           <DialogDescription>{ONBOARDING_SKIP_CONFIRMATION_COPY.description}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={props.onSkip}>
+          <Button type="button" variant="secondary" onClick={props.onSkip}>
             {ONBOARDING_SKIP_CONFIRMATION_COPY.skipLabel}
           </Button>
-          <Button type="button" onClick={() => props.onOpenChange(false)}>
+          <Button variant="strong" type="button" onClick={() => props.onOpenChange(false)}>
             {ONBOARDING_SKIP_CONFIRMATION_COPY.keepGoingLabel}
           </Button>
         </DialogFooter>

@@ -92,7 +92,7 @@ export function WorkspaceCleanupConfirmStopAgents({
       <div className="border-t border-border px-5 py-3">
         <DialogFooter>
           <Button
-            variant="outline"
+            variant="secondary"
             onClick={() => {
               onBack()
               if (unverifiedCandidate) {

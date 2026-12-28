@@ -164,7 +164,7 @@ export function PluginInstallTrustDialog({
           <Button ref={cancelRef} variant="ghost" onClick={onCancel}>
             {t('auto.components.settings.PluginInstallTrustDialog.cancel', 'Cancel')}
           </Button>
-          <Button onClick={onConfirm}>
+          <Button variant="strong" onClick={onConfirm}>
             {current?.kind === 'dev-folder'
               ? t('auto.components.settings.PluginInstallTrustDialog.addFolder', 'Add folder')
               : t('auto.components.settings.PluginInstallTrustDialog.install', 'Install')}

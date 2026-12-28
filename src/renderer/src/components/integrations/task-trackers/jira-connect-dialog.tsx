@@ -400,7 +400,7 @@ export function JiraConnectDialog({
             >
               {t('auto.components.jira.connect.dialog.79e7aaed39', 'Cancel')}
             </Button>
-            <Button type="submit" disabled={connecting}>
+            <Button variant="strong" type="submit" disabled={connecting}>
               {connecting ? (
                 <>
                   <LoaderCircle className="size-4 animate-spin" />

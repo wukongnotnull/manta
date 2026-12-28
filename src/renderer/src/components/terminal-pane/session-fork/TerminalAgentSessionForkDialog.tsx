@@ -112,14 +112,14 @@ export function TerminalAgentSessionForkDialog({
         </div>
 
         <DialogFooter>
-          <Button variant="outline" disabled={busy} onClick={() => void handleCopyContext()}>
+          <Button variant="secondary" disabled={busy} onClick={() => void handleCopyContext()}>
             <Copy className="size-4" />
             {t(
               'auto.components.terminal.pane.TerminalAgentSessionForkDialog.17fc841e59',
               'Copy context'
             )}
           </Button>
-          <Button disabled={busy} onClick={() => void handleStartFork()}>
+          <Button variant="strong" disabled={busy} onClick={() => void handleStartFork()}>
             <GitFork className="size-4" />
             {busy
               ? t(

@@ -344,7 +344,7 @@ export function TaskPageJiraSavedFilters({
                 <Button type="button" variant="ghost" size="sm" onClick={() => setDraft(null)}>
                   {t('auto.components.TaskPageJiraSavedFilters.a62f9db53d', 'Cancel')}
                 </Button>
-                <Button type="submit" size="sm" disabled={disabled}>
+                <Button variant="strong" type="submit" size="sm" disabled={disabled}>
                   {draft?.mode === 'edit'
                     ? t('auto.components.TaskPageJiraSavedFilters.c77189bc0c', 'Update filter')
                     : t('auto.components.TaskPageJiraSavedFilters.19af906d12', 'Save filter')}

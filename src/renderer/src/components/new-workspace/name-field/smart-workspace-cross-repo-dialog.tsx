@@ -44,11 +44,11 @@ export function renderSmartWorkspaceCrossRepoDialog(
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="min-w-0 sm:flex-wrap">
-          <Button variant="outline" onClick={dismissCrossRepoPrompt}>
+          <Button variant="secondary" onClick={dismissCrossRepoPrompt}>
             {t('auto.components.new.workspace.SmartWorkspaceNameField.6859e2896c', 'Cancel')}
           </Button>
           <Button
-            variant="outline"
+            variant="secondary"
             className="min-w-0 max-w-full"
             onClick={() => void handleUseCurrentRepo()}
           >
@@ -62,6 +62,7 @@ export function renderSmartWorkspaceCrossRepoDialog(
           </Button>
           {crossRepoPrompt?.matchingRepo ? (
             <Button
+              variant="strong"
               className="min-w-0 max-w-full"
               onClick={() => void acceptGitHubLink(crossRepoPrompt.matchingRepo!)}
             >
@@ -74,7 +75,7 @@ export function renderSmartWorkspaceCrossRepoDialog(
               </span>
             </Button>
           ) : allowCrossRepoProjectAdd ? (
-            <Button onClick={() => void handleAddMatchingRepo()}>
+            <Button variant="strong" onClick={() => void handleAddMatchingRepo()}>
               {t(
                 'auto.components.new.workspace.SmartWorkspaceNameField.e57c53727c',
                 'Add project...'

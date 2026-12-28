@@ -71,13 +71,14 @@ export function CliRegistrationDialog({
         ) : null}
         <DialogFooter>
           <Button
-            variant="outline"
+            variant="secondary"
             onClick={() => onOpenChange(false)}
             disabled={busyAction !== null}
           >
             {t('auto.components.settings.CliSection.8671e406f0', 'Cancel')}
           </Button>
           <Button
+            variant="strong"
             onClick={() => void (isEnabled ? onRemove() : onInstall())}
             disabled={busyAction !== null || !isSupported}
           >

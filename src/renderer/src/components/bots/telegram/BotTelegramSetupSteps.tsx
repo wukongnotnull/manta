@@ -152,7 +152,7 @@ export function TelegramWebhookStep(p: {
         <Button type="button" variant="ghost" disabled={p.busy} onClick={p.onClose}>
           {t('bots.telegram.setup.cancel', 'Cancel')}
         </Button>
-        <Button type="button" disabled={p.busy} onClick={p.onConfirm}>
+        <Button variant="strong" type="button" disabled={p.busy} onClick={p.onConfirm}>
           {t('bots.telegram.setup.disconnectWebhook', 'Disconnect webhook & connect')}
         </Button>
       </DialogFooter>
@@ -199,7 +199,7 @@ export function TelegramConnectedStep(p: {
       <DialogFooter>
         <Button
           type="button"
-          variant="outline"
+          variant="secondary"
           onClick={() =>
             openAppHttpLink(telegramBotOpenUrl(p.status.botUsername), { destination: 'system' })
           }
@@ -207,7 +207,7 @@ export function TelegramConnectedStep(p: {
           {t('bots.telegram.setup.openTelegram', 'Open in Telegram')}
           <ExternalLink className="size-3.5" />
         </Button>
-        <Button type="button" autoFocus onClick={p.onClose}>
+        <Button variant="strong" type="button" autoFocus onClick={p.onClose}>
           {t('bots.telegram.setup.done', 'Done')}
         </Button>
       </DialogFooter>
@@ -318,7 +318,7 @@ export function TelegramTokenStep(p: {
           <Button type="button" variant="ghost" disabled={p.busy} onClick={p.onBack}>
             {t('bots.telegram.setup.back', 'Back')}
           </Button>
-          <Button type="submit" disabled={p.busy}>
+          <Button variant="strong" type="submit" disabled={p.busy}>
             {p.busy ? <Loader2 className="size-3.5 animate-spin" /> : null}
             {p.busy
               ? t('bots.telegram.setup.checking', 'Checking…')

@@ -192,10 +192,10 @@ function RuntimeRepairForm({
         />
       ) : null}
       <DialogFooter>
-        <Button type="button" variant="outline" disabled={busy} onClick={onClose}>
+        <Button type="button" variant="secondary" disabled={busy} onClick={onClose}>
           {t('auto.components.settings.RuntimeHostAccessForm.cancel', 'Cancel')}
         </Button>
-        <Button type="submit" disabled={busy}>
+        <Button variant="strong" type="submit" disabled={busy}>
           {busy ? <Loader2 className="animate-spin" /> : <Link2 />}
           {t('auto.components.settings.RuntimeRepairDialog.submit', 'Re-pair')}
         </Button>

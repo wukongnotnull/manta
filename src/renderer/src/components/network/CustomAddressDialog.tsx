@@ -140,10 +140,15 @@ export function CustomAddressDialog({
           ) : null}
         </div>
         <DialogFooter>
-          <Button type="button" variant="outline" disabled={submitting} onClick={close}>
+          <Button type="button" variant="secondary" disabled={submitting} onClick={close}>
             {copy.cancel}
           </Button>
-          <Button type="button" disabled={submitting} onClick={() => void submit()}>
+          <Button
+            variant="strong"
+            type="button"
+            disabled={submitting}
+            onClick={() => void submit()}
+          >
             {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
             {copy.confirm}
           </Button>

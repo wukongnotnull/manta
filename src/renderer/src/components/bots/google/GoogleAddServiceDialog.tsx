@@ -104,7 +104,11 @@ export function GoogleAddServiceDialog({
             {t('bots.google.add.notNow', 'Not now')}
           </Button>
           {offered.length > 0 ? (
-            <Button disabled={picked.length === 0} onClick={() => onSignIn([...have, ...picked])}>
+            <Button
+              variant="strong"
+              disabled={picked.length === 0}
+              onClick={() => onSignIn([...have, ...picked])}
+            >
               {t('bots.google.add.signInButton', 'Sign in again')}
             </Button>
           ) : null}

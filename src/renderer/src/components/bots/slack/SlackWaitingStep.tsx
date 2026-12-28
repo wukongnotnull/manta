@@ -65,7 +65,7 @@ export function SlackWaitingStep({
         <Button variant="ghost" onClick={onClose}>
           {t('bots.slack.setup.close', 'Close')}
         </Button>
-        <Button variant="outline" onClick={onInstallAgain}>
+        <Button variant="secondary" onClick={onInstallAgain}>
           {t('bots.slack.setup.installAgain', 'Install again')}
         </Button>
       </DialogFooter>

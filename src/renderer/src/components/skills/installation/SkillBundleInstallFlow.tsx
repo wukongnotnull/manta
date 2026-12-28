@@ -329,6 +329,7 @@ export function SkillBundleInstallFlow(props: {
         ) : null}
         {!result || retryIds.size ? (
           <Button
+            variant="strong"
             type="button"
             disabled={
               busy || (!result && (!selectedSkillIds.size || (scope === 'workspace' && !workspace)))

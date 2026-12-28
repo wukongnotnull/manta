@@ -109,7 +109,7 @@ export function CliSetupTipDialog({
 
           <DialogFooter className="mt-8 flex sm:justify-stretch">
             {skillTerminalOpen ? (
-              <Button className="w-full" onClick={onSkip}>
+              <Button variant="strong" className="w-full" onClick={onSkip}>
                 {t('auto.components.feature.tips.FeatureTipsModal.c169298e4d', 'Done')}
               </Button>
             ) : (

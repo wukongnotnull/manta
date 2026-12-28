@@ -136,6 +136,7 @@ function SecretForm({
             {t('bots.webhooks.secret.done', 'Done')}
           </Button>
           <Button
+            variant="strong"
             onClick={() =>
               void copyWebhookSecret(generated, t('bots.webhooks.secret.copied', 'Secret copied'))
             }
@@ -258,7 +259,7 @@ function SecretForm({
         <Button type="button" variant="ghost" onClick={onDone}>
           {t('bots.webhooks.cancel', 'Cancel')}
         </Button>
-        <Button type="submit" disabled={saving}>
+        <Button variant="strong" type="submit" disabled={saving}>
           {generates
             ? t('bots.webhooks.secret.generate', 'Generate secret')
             : t('bots.webhooks.secret.save', 'Save')}

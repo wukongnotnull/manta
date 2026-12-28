@@ -61,7 +61,7 @@ export function BotShareStopDialog({
               {error}
             </span>
           ) : null}
-          <Button type="button" variant="outline" onClick={onCancel}>
+          <Button type="button" variant="secondary" onClick={onCancel}>
             {t('bots.share.cancel', 'Cancel')}
           </Button>
           <Button

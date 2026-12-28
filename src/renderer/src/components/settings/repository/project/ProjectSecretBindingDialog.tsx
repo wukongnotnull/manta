@@ -322,7 +322,12 @@ export function ProjectSecretBindingDialog({
 
           <DialogFooter>
             <DialogCancel variant="ghost" />
-            <Button type="submit" size="sm" disabled={saving || providerNeedsSetup}>
+            <Button
+              variant="strong"
+              type="submit"
+              size="sm"
+              disabled={saving || providerNeedsSetup}
+            >
               {isCreate
                 ? t('settings.project.secrets.addSecret', 'Add secret')
                 : t('common.save', 'Save')}

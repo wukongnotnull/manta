@@ -379,7 +379,7 @@ export function SourceControlTextGenerationDialogForm({
         {selectedSaveTarget && !defaultsAlreadySaved ? (
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             size="sm"
             disabled={!canRunGeneration || saving}
             onClick={() => void handleSaveDefaults(selectedSaveTarget)}
@@ -396,6 +396,7 @@ export function SourceControlTextGenerationDialogForm({
           </Button>
         ) : null}
         <Button
+          variant="strong"
           type="button"
           size="sm"
           disabled={!canRunGeneration || saving}

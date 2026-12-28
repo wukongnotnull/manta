@@ -57,11 +57,12 @@ export function SlackHandOffOfferStep({
     <div className="space-y-4">
       <p className="text-sm">{device.firstQuestion}</p>
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onAnotherWay}>
+        <Button type="button" variant="secondary" onClick={onAnotherWay}>
           {t('bots.slack.handOff.anotherWay', 'Set up another way')}
         </Button>
         {/* Not focused first: a stray Enter would spend this computer's sign-in. */}
         <Button
+          variant="strong"
           type="button"
           className="min-w-0 shrink"
           title={device.use}

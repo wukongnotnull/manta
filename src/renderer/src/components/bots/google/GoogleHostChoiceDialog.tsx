@@ -124,7 +124,7 @@ export function GoogleHostChoiceDialog({
             <Button variant="ghost" size="responsive-sm" onClick={() => onOpenChange(false)}>
               {t('common.cancel', 'Cancel')}
             </Button>
-            <Button size="responsive-sm" onClick={() => start()}>
+            <Button variant="strong" size="responsive-sm" onClick={() => start()}>
               {t('bots.google.hostChoice.continue', 'Continue')}
             </Button>
           </div>

@@ -295,6 +295,7 @@ function BotTidyUpReviewBody({
             {t('common.cancel', 'Cancel')}
           </Button>
           <Button
+            variant="strong"
             type="button"
             size="sm"
             onClick={() => {
@@ -339,6 +340,7 @@ function BotTidyUpReviewBody({
             </Tooltip>
           ) : null}
           <Button
+            variant="strong"
             ref={(node) => {
               doneRef.current = node
               if (node && pendingFocusRef.current === 'done') {

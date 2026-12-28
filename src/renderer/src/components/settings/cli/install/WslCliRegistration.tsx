@@ -265,13 +265,14 @@ export function WslCliRegistration({
           ) : null}
           <DialogFooter>
             <Button
-              variant="outline"
+              variant="secondary"
               onClick={() => setDialogOpen(false)}
               disabled={busyAction !== null}
             >
               {t('auto.components.settings.WslCliRegistration.c6f6f89d7c', 'Cancel')}
             </Button>
             <Button
+              variant="strong"
               onClick={() => void (isEnabled ? handleRemove() : handleInstall())}
               disabled={busyAction !== null || !isSupported}
             >

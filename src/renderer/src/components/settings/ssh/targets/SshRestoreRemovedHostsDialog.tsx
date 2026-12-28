@@ -94,7 +94,7 @@ export function SshRestoreRemovedHostsDialog({
         )}
         <DialogFooter>
           <Button
-            variant="outline"
+            variant="secondary"
             onClick={() => {
               setRemoved({ status: 'loading' })
               onOpenChange(false)
@@ -104,6 +104,7 @@ export function SshRestoreRemovedHostsDialog({
             {t('auto.components.settings.SshDestructiveActionDialog.895b216267', 'Cancel')}
           </Button>
           <Button
+            variant="strong"
             onClick={() => void onConfirm()}
             disabled={
               busy ||

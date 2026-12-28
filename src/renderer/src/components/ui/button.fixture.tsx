@@ -2,7 +2,15 @@ import { GitBranch, Plus, Trash as Trash2 } from '@phosphor-icons/react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { Button } from './button'
 
-const VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'destructive', 'link'] as const
+const VARIANTS = [
+  'default',
+  'strong',
+  'secondary',
+  'outline',
+  'ghost',
+  'destructive',
+  'link'
+] as const
 const SIZES = ['xs', 'sm', 'default', 'lg'] as const
 
 export const variants = defineFixture({

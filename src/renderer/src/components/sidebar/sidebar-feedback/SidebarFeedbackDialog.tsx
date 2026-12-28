@@ -399,10 +399,11 @@ export function SidebarFeedbackDialog({
           )}
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isSubmitting}>
+          <Button variant="secondary" onClick={() => onOpenChange(false)} disabled={isSubmitting}>
             {t('auto.components.sidebar.SidebarFeedbackDialog.8bf619e4cf', 'Cancel')}
           </Button>
           <Button
+            variant="strong"
             onClick={() => void handleSubmit()}
             disabled={isSubmitting || pendingImageReadCount > 0}
           >

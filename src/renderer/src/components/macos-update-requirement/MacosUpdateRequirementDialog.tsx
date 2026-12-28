@@ -149,6 +149,7 @@ export function MacosUpdateRequirementDialog({
             {t('macosUpdateRequirement.dismiss', 'Got it')}
           </Button>
           <Button
+            variant="strong"
             ref={primaryButtonRef}
             disabled={checking}
             onClick={(event) => onOpenUrl(primaryUrl, event)}

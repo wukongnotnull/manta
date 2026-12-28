@@ -73,10 +73,10 @@ const SleepTwinWorkspaceDialog = React.memo(function SleepTwinWorkspaceDialog() 
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline" onClick={() => handleOpenChange(false)}>
+          <Button variant="secondary" onClick={() => handleOpenChange(false)}>
             {t('auto.components.sidebar.SleepTwinWorkspaceDialog.cancel', 'Cancel')}
           </Button>
-          <Button onClick={handleConfirm}>
+          <Button variant="strong" onClick={handleConfirm}>
             {t('auto.components.sidebar.SleepTwinWorkspaceDialog.confirm', 'Sleep')}
           </Button>
         </DialogFooter>

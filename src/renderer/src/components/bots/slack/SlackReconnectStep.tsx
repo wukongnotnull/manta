@@ -259,7 +259,7 @@ export function SlackReconnectStep({
           <Button
             ref={signInAgainRef}
             type="button"
-            variant="outline"
+            variant="secondary"
             onClick={() => {
               setClosedByUser(false)
               // Signing in again is pasting a new token: the field takes focus once it shows.
@@ -271,6 +271,7 @@ export function SlackReconnectStep({
           </Button>
           {/* Not focused first: a stray Enter would spend this computer's sign-in. */}
           <Button
+            variant="strong"
             type="button"
             className="min-w-0 shrink"
             title={device.use}

@@ -401,7 +401,12 @@ export function BitbucketCredentialsDialog({
               : t('auto.components.settings.bitbucket.credentials.dialog.cancel', 'Cancel')}
           </DialogCancel>
           {locked ? null : (
-            <Button size="sm" onClick={() => void handleConnect()} disabled={locked || connecting}>
+            <Button
+              variant="strong"
+              size="sm"
+              onClick={() => void handleConnect()}
+              disabled={locked || connecting}
+            >
               {connecting
                 ? t(
                     'components.settings.bitbucket.credentials.dialog.verifyingEllipsis',

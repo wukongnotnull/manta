@@ -305,7 +305,7 @@ function DialogFooter({
   const { unified } = useDialogLayout()
   const closeButton = showCloseButton && (
     <DialogPrimitive.Close asChild>
-      <Button variant="outline" size={unified ? 'sm' : 'default'}>
+      <Button variant="secondary" size={unified ? 'sm' : 'default'}>
         {t('auto.components.ui.dialog.f26c4baeda', 'Close')}
       </Button>
     </DialogPrimitive.Close>

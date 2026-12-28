@@ -134,13 +134,14 @@ export function BotItemSnoozeDialog({
             >
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 size="sm"
                 onClick={() => onChange({ ...picker, picking: false })}
               >
                 {t('bots.items.snooze.back', 'Back')}
               </Button>
               <Button
+                variant="strong"
                 type="submit"
                 size="sm"
                 disabled={until === null}

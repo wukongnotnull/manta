@@ -96,11 +96,11 @@ export function OpenAiTranscriptionKeyDialog({
         </p>
         <DialogFooter>
           {configured && (
-            <Button variant="outline" disabled={pending} onClick={onClear}>
+            <Button variant="secondary" disabled={pending} onClick={onClear}>
               {t('auto.components.settings.OpenAiTranscriptionKeyDialog.be6c3f2eba', 'Clear key')}
             </Button>
           )}
-          <Button disabled={pending} onClick={save}>
+          <Button variant="strong" disabled={pending} onClick={save}>
             {pending ? <Loader2 className="size-4 animate-spin" /> : null}
             {t('auto.components.settings.OpenAiTranscriptionKeyDialog.bce1b6d18a', 'Save key')}
           </Button>

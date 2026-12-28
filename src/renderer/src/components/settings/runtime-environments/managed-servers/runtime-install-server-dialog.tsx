@@ -213,7 +213,7 @@ export function RuntimeInstallServerDialog({
                 ? t('auto.components.settings.serverList.close', 'Close')
                 : t('auto.components.settings.serverList.cancel', 'Cancel')}
             </Button>
-            <Button type="submit" size="sm" disabled={!canSubmit}>
+            <Button variant="strong" type="submit" size="sm" disabled={!canSubmit}>
               {deploying ? <LoadingSpinner className="size-3.5" /> : null}
               {deploying
                 ? t(

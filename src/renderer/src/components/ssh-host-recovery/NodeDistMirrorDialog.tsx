@@ -140,7 +140,7 @@ export default function NodeDistMirrorDialog(): React.JSX.Element | null {
             <Button type="button" variant="ghost" onClick={closeModal} disabled={busy}>
               {t('auto.components.settings.nodeDistMirrorDialog.cancel', 'Cancel')}
             </Button>
-            <Button type="submit" disabled={busy}>
+            <Button variant="strong" type="submit" disabled={busy}>
               {t('auto.components.settings.nodeDistMirrorDialog.save', 'Save and retry')}
             </Button>
           </DialogFooter>

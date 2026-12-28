@@ -232,16 +232,16 @@ export function TerminalConfigImportModal({
 
         <DialogFooter>
           {applied ? (
-            <Button onClick={() => onOpenChange(false)}>
+            <Button variant="strong" onClick={() => onOpenChange(false)}>
               {t('auto.components.settings.GhosttyImportModal.b7ddae600c', 'Done')}
             </Button>
           ) : (
             <>
-              <Button variant="outline" onClick={() => onOpenChange(false)}>
+              <Button variant="secondary" onClick={() => onOpenChange(false)}>
                 {t('auto.components.settings.GhosttyImportModal.f96688b6bc', 'Cancel')}
               </Button>
               {hasChanges && (
-                <Button disabled={choosingFile} onClick={() => void onApply()}>
+                <Button variant="strong" disabled={choosingFile} onClick={() => void onApply()}>
                   {t('auto.components.settings.GhosttyImportModal.9759d2dfa2', 'Apply changes')}
                 </Button>
               )}

@@ -36,7 +36,7 @@ export function OldTerminalDialog({
         <p className="text-sm text-muted-foreground">{cause}</p>
         {/* Why no global fix: a new terminal already has the update. */}
         <DialogFooter>
-          <Button type="button" autoFocus onClick={onOpenNewTerminal}>
+          <Button variant="strong" type="button" autoFocus onClick={onOpenNewTerminal}>
             {t('terminal.paneTopBanner.openNewTerminal', 'Open new terminal')}
           </Button>
         </DialogFooter>

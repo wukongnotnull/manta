@@ -86,7 +86,7 @@ export function OrchestrationSkillPromptDialog(props: {
           <Button type="button" variant="ghost" size="sm" onClick={() => onOpenChange(false)}>
             {t('auto.components.settings.OrchestrationSkillPromptDialog.35550f3b3b', 'Done')}
           </Button>
-          <Button type="button" size="sm" onClick={() => void copyCommand()}>
+          <Button variant="strong" type="button" size="sm" onClick={() => void copyCommand()}>
             <Copy className="size-4" />
             {t(
               'auto.components.settings.OrchestrationSkillPromptDialog.f08d45293d',

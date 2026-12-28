@@ -206,7 +206,7 @@ export default function IMessageSetupDialog({ bot, close }: { bot: Bot; close: (
           {done && !connected && (
             <Button
               size="sm"
-              variant="outline"
+              variant="secondary"
               disabled={busy}
               onClick={() =>
                 void send({ action: 'disconnect' }).then((ok) => {
@@ -219,21 +219,22 @@ export default function IMessageSetupDialog({ bot, close }: { bot: Bot; close: (
               {t('bots.imessage.disconnect', 'Disconnect')}
             </Button>
           )}
-          <Button size="sm" variant={done ? 'default' : 'ghost'} onClick={close}>
+          <Button size="sm" variant={done ? 'strong' : 'ghost'} onClick={close}>
             {done ? t('bots.imessage.finish', 'Done') : t('bots.imessage.close', 'Close')}
           </Button>
           {!view && (
-            <Button size="sm" disabled={busy} onClick={check}>
+            <Button variant="strong" size="sm" disabled={busy} onClick={check}>
               {t('bots.imessage.continue', 'Continue')}
             </Button>
           )}
           {(view?.step === 'expired' || view?.step === 'missing-chat' || (error && view)) && (
-            <Button size="sm" disabled={busy} onClick={check}>
+            <Button variant="strong" size="sm" disabled={busy} onClick={check}>
               {t('bots.imessage.retry', 'Try again')}
             </Button>
           )}
           {access && !error && (
             <Button
+              variant="strong"
               size="sm"
               disabled={busy || !login || !access.readable || (separate && !!ownerError)}
               onClick={() => {

@@ -182,7 +182,7 @@ export function SkillDetailDialog({
               </TooltipContent>
             ) : null}
           </Tooltip>
-          <Button type="button" size="sm" disabled={!shareable} onClick={onShare}>
+          <Button variant="strong" type="button" size="sm" disabled={!shareable} onClick={onShare}>
             <Share2 className="size-3.5" />
             {t('auto.components.skills.SkillCard.d25a1b8ae6', 'Share skill')}
           </Button>

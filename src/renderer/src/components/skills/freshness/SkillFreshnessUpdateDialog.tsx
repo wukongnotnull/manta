@@ -193,18 +193,13 @@ function SkillUpdateFooter({
         </Button>
       )}
       <div className="flex items-center gap-2">
-        <Button
-          type="button"
-          variant={showResult ? 'default' : 'ghost'}
-          size="sm"
-          onClick={onClose}
-        >
+        <Button type="button" variant={showResult ? 'strong' : 'ghost'} size="sm" onClick={onClose}>
           {showResult
             ? t('auto.components.skills.SkillFreshnessUpdateDialog.done', 'Done')
             : t('auto.components.skills.SkillFreshnessUpdateDialog.close', 'Close')}
         </Button>
         {!showResult && updatePlan ? (
-          <Button type="button" size="sm" disabled={!canUpdate} onClick={onUpdate}>
+          <Button variant="strong" type="button" size="sm" disabled={!canUpdate} onClick={onUpdate}>
             {isRunning
               ? t('auto.components.skills.SkillFreshnessUpdateDialog.updating', 'Updating…')
               : updateActionLabel(updatePlan, t)}

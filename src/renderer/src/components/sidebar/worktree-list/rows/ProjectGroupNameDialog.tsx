@@ -116,10 +116,10 @@ export function ProjectGroupNameDialog({
             {nameError.hint}
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" size="sm" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="secondary" size="sm" onClick={() => onOpenChange(false)}>
               {t('auto.components.sidebar.ProjectGroupNameDialog.d99a034073', 'Cancel')}
             </Button>
-            <Button type="submit" size="sm" disabled={submitting}>
+            <Button variant="strong" type="submit" size="sm" disabled={submitting}>
               {submitting
                 ? t('auto.components.sidebar.ProjectGroupNameDialog.4a64e78822', 'Saving...')
                 : confirmLabel}

@@ -235,7 +235,7 @@ export function BotLinearSetupFlow({
               {step.code === BOT_SLACK_DESKTOP_ERRORS.signedOut ? (
                 <BotHostSignInButton bot={bot} onClose={onClose} />
               ) : step.code === 'linear_off' ? null : (
-                <Button onClick={() => void refreshBotLinear(bot.hostId)}>
+                <Button variant="strong" onClick={() => void refreshBotLinear(bot.hostId)}>
                   {t('bots.linear.setup.retry', 'Try again')}
                 </Button>
               )}
@@ -334,7 +334,7 @@ export function BotLinearSetupFlow({
             <DialogFooter>
               {closeButton}
               <Button
-                variant="outline"
+                variant="secondary"
                 onClick={async () => {
                   if (
                     await copyLinkText(
@@ -369,11 +369,16 @@ export function BotLinearSetupFlow({
             <DialogFooter>
               {on ? null : closeButton}
               {on ? (
-                <Button autoFocus onClick={onClose}>
+                <Button variant="strong" autoFocus onClick={onClose}>
                   {t('bots.linear.setup.finish', 'Done')}
                 </Button>
               ) : (
-                <Button autoFocus disabled={saving} onClick={() => void turnOn(step.workspace)}>
+                <Button
+                  variant="strong"
+                  autoFocus
+                  disabled={saving}
+                  onClick={() => void turnOn(step.workspace)}
+                >
                   {t('bots.linear.connect.turnOn', 'Turn on {{name}}', { name: bot.name })}
                 </Button>
               )}
@@ -398,7 +403,7 @@ export function BotLinearSetupFlow({
               note={linearActsAs(hostName)}
             />
             <DialogFooter>
-              <Button autoFocus onClick={onClose}>
+              <Button variant="strong" autoFocus onClick={onClose}>
                 {t('bots.linear.setup.finish', 'Done')}
               </Button>
             </DialogFooter>

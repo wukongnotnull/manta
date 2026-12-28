@@ -20,13 +20,14 @@ export function TerminalQuickCommandDialogFooter({
   const t = useTranslate()
   return (
     <DialogFooter className="border-t border-border px-6 py-4 sm:justify-end">
-      <Button type="button" variant="outline" disabled={saving} onClick={onCancel}>
+      <Button type="button" variant="secondary" disabled={saving} onClick={onCancel}>
         {t(
           'auto.components.terminal.quick.commands.TerminalQuickCommandDialogFooter.28370f16b9',
           'Cancel'
         )}
       </Button>
       <Button
+        variant="strong"
         type="button"
         onClick={onSave}
         disabled={!canSave}

@@ -101,10 +101,10 @@ export function VoiceCleanupConsentDialog({
           ))}
         </dl>
         <DialogFooter>
-          <Button variant="outline" onClick={onCancel}>
+          <Button variant="secondary" onClick={onCancel}>
             {t('components.settings.voice.cleanup.consent.cancel', 'Cancel')}
           </Button>
-          <Button onClick={onConfirm}>
+          <Button variant="strong" onClick={onConfirm}>
             {t('components.settings.voice.cleanup.consent.confirm', 'Turn on')}
           </Button>
         </DialogFooter>

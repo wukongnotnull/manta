@@ -105,7 +105,7 @@ function BrowserDataImportDialogOpen(props: BrowserDataImportDialogProps): React
                   {t('browser.import.retry', 'Retry')}
                 </Button>
               ) : null}
-              <Button type="button" size="sm" onClick={() => closeIfIdle(false)}>
+              <Button variant="strong" type="button" size="sm" onClick={() => closeIfIdle(false)}>
                 {t('browser.import.done', 'Done')}
               </Button>
             </DialogFooter>
@@ -189,6 +189,7 @@ function BrowserDataImportDialogOpen(props: BrowserDataImportDialogProps): React
                   {t('browser.import.cancel', 'Cancel')}
                 </Button>
                 <Button
+                  variant="strong"
                   type="button"
                   size="sm"
                   autoFocus

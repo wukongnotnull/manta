@@ -80,7 +80,7 @@ export function PluginCatalogLinkDialog({
           <Button ref={cancelRef} variant="ghost" disabled={busy} onClick={onCancel}>
             {t('auto.components.plugins.PluginCatalogLinkDialog.cancel', 'Cancel')}
           </Button>
-          <Button disabled={busy} onClick={() => void add()}>
+          <Button variant="strong" disabled={busy} onClick={() => void add()}>
             {busy ? <Loader2 className="animate-spin" /> : null}
             {t('auto.components.plugins.PluginCatalogLinkDialog.add', 'Add catalog')}
           </Button>

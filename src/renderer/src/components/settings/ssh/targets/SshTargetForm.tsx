@@ -252,10 +252,10 @@ export function SshTargetForm({
           </div>
 
           <DialogFooter className="shrink-0 gap-2 border-t border-border/60 bg-muted/10 px-6 py-4 sm:justify-end">
-            <Button type="button" variant="outline" size="sm" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="secondary" size="sm" onClick={() => onOpenChange(false)}>
               {t('auto.components.settings.SshTargetForm.fea9cb402e', 'Cancel')}
             </Button>
-            <Button type="submit" size="sm" disabled={saving}>
+            <Button variant="strong" type="submit" size="sm" disabled={saving}>
               {isEditing
                 ? t('auto.components.settings.SshTargetForm.92ea40234c', 'Save changes')
                 : t('auto.components.settings.SshTargetForm.addHost', 'Add host')}

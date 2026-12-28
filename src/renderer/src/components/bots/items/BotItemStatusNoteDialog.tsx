@@ -125,7 +125,7 @@ function BotItemStatusNoteDialog({
           <Button variant="ghost" size="sm" onClick={onClose}>
             {t('bots.items.wait.keep', 'Cancel')}
           </Button>
-          <Button size="sm" onClick={submit}>
+          <Button variant="strong" size="sm" onClick={submit}>
             {t('bots.items.wait.confirm', 'Set Waiting')}
           </Button>
         </DialogFooter>

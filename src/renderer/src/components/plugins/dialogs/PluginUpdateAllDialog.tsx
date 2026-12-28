@@ -266,7 +266,11 @@ export function PluginUpdateAllDialog({
               ? t('auto.components.settings.PluginUpdateAllDialog.close', 'Close')
               : t('auto.components.settings.PluginUpdateAllDialog.cancel', 'Cancel')}
           </Button>
-          <Button disabled={busy || chosen.length === 0} onClick={() => void update()}>
+          <Button
+            variant="strong"
+            disabled={busy || chosen.length === 0}
+            onClick={() => void update()}
+          >
             {busy ? <Loader2 className="animate-spin" /> : null}
             {failure
               ? t('auto.components.settings.PluginUpdateAllDialog.retry', 'Try again')

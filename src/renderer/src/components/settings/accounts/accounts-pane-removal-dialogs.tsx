@@ -63,7 +63,7 @@ export function renderAccountsRemovalDialogs(
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setRemoveCodexTarget(null)}>
+            <Button variant="secondary" onClick={() => setRemoveCodexTarget(null)}>
               {t('auto.components.settings.AccountsPane.dbb9626ed1', 'Cancel')}
             </Button>
             <Button
@@ -107,7 +107,7 @@ export function renderAccountsRemovalDialogs(
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setRemoveClaudeTarget(null)}>
+            <Button variant="secondary" onClick={() => setRemoveClaudeTarget(null)}>
               {t('auto.components.settings.AccountsPane.dbb9626ed1', 'Cancel')}
             </Button>
             <Button

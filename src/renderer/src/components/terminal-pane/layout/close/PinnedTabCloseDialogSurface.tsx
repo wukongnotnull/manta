@@ -97,7 +97,7 @@ export default function PinnedTabCloseDialogSurface(): React.JSX.Element {
           </div>
         )}
         <DialogFooter className="gap-2">
-          <Button type="button" variant="outline" size="sm" onClick={dismissPinnedTabClose}>
+          <Button type="button" variant="secondary" size="sm" onClick={dismissPinnedTabClose}>
             {t('auto.components.terminal.pane.PinnedTabCloseDialog.0b38ee2f86', 'Cancel')}
           </Button>
           <Button type="button" variant="destructive" size="sm" autoFocus onClick={handleConfirm}>

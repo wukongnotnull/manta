@@ -143,7 +143,7 @@ export function DiscordSetupDoneView({
         )}
       </p>
       <DialogFooter>
-        <Button autoFocus onClick={onClose}>
+        <Button variant="strong" autoFocus onClick={onClose}>
           {t('bots.discord.setup.finish', 'Done')}
         </Button>
       </DialogFooter>

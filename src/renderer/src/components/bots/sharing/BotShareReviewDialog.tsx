@@ -183,20 +183,20 @@ export function BotShareReviewDialog(
             </span>
           ) : null}
           {!choosing ? (
-            <Button type="button" onClick={onClose}>
+            <Button variant="strong" type="button" onClick={onClose}>
               {t('bots.share.receive.close', 'Close')}
             </Button>
           ) : (
             <>
-              <Button type="button" variant="outline" onClick={onClose}>
+              <Button type="button" variant="secondary" onClick={onClose}>
                 {t('bots.share.review.notNow', 'Not now')}
               </Button>
               {choosing.updated ? (
-                <Button type="button" onClick={choosing.onReviewAgain}>
+                <Button variant="strong" type="button" onClick={choosing.onReviewAgain}>
                   {t('bots.share.review.reviewAgain', 'Review again')}
                 </Button>
               ) : (
-                <Button type="button" onClick={choosing.onCreate}>
+                <Button variant="strong" type="button" onClick={choosing.onCreate}>
                   {t('bots.share.review.createBot', 'Create bot…')}
                 </Button>
               )}

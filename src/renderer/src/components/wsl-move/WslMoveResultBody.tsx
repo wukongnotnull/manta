@@ -168,7 +168,12 @@ export function WslMoveResultBody({
       </div>
       <DialogFooter>
         {needsReload ? (
-          <Button type="button" disabled={reload === 'reloading'} onClick={onReload}>
+          <Button
+            variant="strong"
+            type="button"
+            disabled={reload === 'reloading'}
+            onClick={onReload}
+          >
             {reload === 'reloading'
               ? t('wslMove.result.reloading', 'Reloading…')
               : t('wslMove.result.reload', 'Reload now')}
@@ -179,7 +184,7 @@ export function WslMoveResultBody({
               {t('wslMove.result.close', 'Close')}
             </Button>
             {result.outcome === 'refused' || result.outcome === 'reset' ? (
-              <Button type="button" variant="outline" onClick={onReview}>
+              <Button type="button" variant="secondary" onClick={onReview}>
                 {t('wslMove.result.review', 'Back to projects')}
               </Button>
             ) : null}

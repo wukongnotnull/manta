@@ -144,7 +144,7 @@ export function ConnectorQrStep({
         <ButtonGroup>
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             disabled={!activeLink}
             onClick={() => activeLink && onOpenLink(activeLink)}
           >

@@ -106,7 +106,7 @@ export function SshHostMoveAnywayDialog({
           <Button variant="ghost" onClick={() => setOpen(false)} disabled={busy}>
             {t('auto.components.settings.moveAnyway.cancel', 'Cancel')}
           </Button>
-          <Button onClick={() => void moveAnyway()} disabled={busy}>
+          <Button variant="strong" onClick={() => void moveAnyway()} disabled={busy}>
             {t('auto.components.settings.moveAnyway.confirm', 'Move anyway')}
           </Button>
         </DialogFooter>

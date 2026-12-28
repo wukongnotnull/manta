@@ -281,7 +281,7 @@ export function CodexResetConfirmation({
           <Button variant="ghost" data-dialog-cancel="" onClick={() => onOpenChange(false)}>
             {t('auto.components.status.bar.StatusBar.c0e972d726', 'Cancel')}
           </Button>
-          <Button onClick={() => void onConfirm()} disabled={isRedeemingReset}>
+          <Button variant="strong" onClick={() => void onConfirm()} disabled={isRedeemingReset}>
             {isRedeemingReset ? (
               <Loader2 className="size-4 animate-spin" />
             ) : (

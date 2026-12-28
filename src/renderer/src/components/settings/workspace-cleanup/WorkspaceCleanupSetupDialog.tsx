@@ -367,6 +367,7 @@ export default function WorkspaceCleanupSetupDialog(): React.JSX.Element {
             </Button>
           </DialogClose>
           <Button
+            variant="strong"
             onClick={apply}
             disabled={!dirty || preview.checkingFooter || preview.stagedRows === null || applying}
           >

@@ -109,7 +109,7 @@ export function PluginDetailDialog({
               >
                 {t('auto.components.skills.plugins.copyName', 'Copy name')}
               </Button>
-              <Button type="button" size="sm" onClick={onClose}>
+              <Button variant="strong" type="button" size="sm" onClick={onClose}>
                 {t('auto.components.skills.plugins.done', 'Done')}
               </Button>
             </DialogFooter>

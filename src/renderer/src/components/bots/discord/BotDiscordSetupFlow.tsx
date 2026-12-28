@@ -356,7 +356,7 @@ export function BotDiscordSetupFlow({
               <BotHostSignInButton bot={bot} onClose={onClose} />
             ) : (
               retryable && (
-                <Button onClick={() => void refreshBotDiscord(bot.hostId)}>
+                <Button variant="strong" onClick={() => void refreshBotDiscord(bot.hostId)}>
                   {t('bots.discord.setup.retry', 'Try again')}
                 </Button>
               )

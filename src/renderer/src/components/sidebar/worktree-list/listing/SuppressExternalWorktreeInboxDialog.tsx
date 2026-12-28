@@ -75,7 +75,7 @@ export default function SuppressExternalWorktreeInboxDialog({
           >
             {t('auto.components.sidebar.SuppressExternalWorktreeInboxDialog.5d1c9f0a82', 'Cancel')}
           </Button>
-          <Button type="button" disabled={pending} onClick={onConfirm}>
+          <Button variant="strong" type="button" disabled={pending} onClick={onConfirm}>
             {t(
               'auto.components.sidebar.SuppressExternalWorktreeInboxDialog.3b7e4a1c96',
               'Hide external worktrees'

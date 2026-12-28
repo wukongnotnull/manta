@@ -384,6 +384,7 @@ export function AgentSessionContinuationDialog({
         <DialogFooter>
           <DialogCancel>{t('components.native-chat.question.cancel', 'Cancel')}</DialogCancel>
           <Button
+            variant="strong"
             type="button"
             size="sm"
             disabled={startDisabled}

@@ -347,12 +347,12 @@ function DeleteAccountDialogSession({ onClose }: { onClose: () => void }): React
               : t('settings.deleteAccount.cancel', 'Cancel')}
           </DialogCancel>
           {phase.kind === 'blocked' || isUnknownOutcome ? (
-            <Button type="button" variant="outline" size="sm" onClick={() => void loadPreview()}>
+            <Button type="button" variant="secondary" size="sm" onClick={() => void loadPreview()}>
               {t('settings.deleteAccount.checkAgain', 'Check again')}
             </Button>
           ) : null}
           {phase.kind === 'preview-error' ? (
-            <Button type="button" variant="outline" size="sm" onClick={() => void loadPreview()}>
+            <Button type="button" variant="secondary" size="sm" onClick={() => void loadPreview()}>
               {t('settings.deleteAccount.tryAgain', 'Try again')}
             </Button>
           ) : null}

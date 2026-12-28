@@ -156,10 +156,10 @@ const AddProjectFromFolderDialog = React.memo(function AddProjectFromFolderDialo
         {error && <p className="text-xs text-destructive [overflow-wrap:anywhere]">{error}</p>}
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => handleOpenChange(false)} disabled={isAdding}>
+          <Button variant="secondary" onClick={() => handleOpenChange(false)} disabled={isAdding}>
             {t('auto.components.sidebar.AddProjectFromFolderDialog.7726a16374', 'Cancel')}
           </Button>
-          <Button onClick={handleConfirm} disabled={!folderPath || isAdding}>
+          <Button variant="strong" onClick={handleConfirm} disabled={!folderPath || isAdding}>
             {isAdding ? (
               <Loader2 className="size-4 animate-spin" />
             ) : (

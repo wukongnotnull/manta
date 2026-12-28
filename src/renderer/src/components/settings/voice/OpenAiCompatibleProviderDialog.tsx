@@ -167,7 +167,7 @@ export function OpenAiCompatibleProviderDialog({
             )}
           </p>
           <DialogFooter>
-            <Button type="submit" disabled={pending}>
+            <Button variant="strong" type="submit" disabled={pending}>
               {pending ? <Loader2 className="size-4 animate-spin" /> : null}
               {t('components.settings.voice.openAiCompatible.save', 'Save')}
             </Button>

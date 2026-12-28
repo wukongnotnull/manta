@@ -367,11 +367,23 @@ export function ImportBotDialog({
           {t('bots.new.cancel', 'Cancel')}
         </Button>
         {again ? (
-          <Button type="button" size="sm" disabled={!existing} onClick={() => void update()}>
+          <Button
+            variant="strong"
+            type="button"
+            size="sm"
+            disabled={!existing}
+            onClick={() => void update()}
+          >
             {t('bots.import.update', 'Update {{bot}}', { bot: again.name })}
           </Button>
         ) : (
-          <Button type="button" size="sm" disabled={!canCreate} onClick={() => void create()}>
+          <Button
+            variant="strong"
+            type="button"
+            size="sm"
+            disabled={!canCreate}
+            onClick={() => void create()}
+          >
             {creating
               ? t('bots.import.importing', 'Importing…')
               : t('bots.import.import', 'Import')}

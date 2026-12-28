@@ -207,7 +207,12 @@ export function RuntimeShareComputerSection({
           </div>
         )}
         <DialogFooter>
-          <Button type="button" variant="outline" size="sm" onClick={() => handleOpenChange(false)}>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => handleOpenChange(false)}
+          >
             {t('auto.components.settings.serverList.done', 'Done')}
           </Button>
         </DialogFooter>

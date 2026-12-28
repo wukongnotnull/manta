@@ -261,7 +261,7 @@ export function ConfirmationDialogSurface({
             ref={confirmButtonRef}
             type="button"
             size="sm"
-            variant={options?.confirmVariant ?? 'default'}
+            variant={options?.confirmVariant === 'destructive' ? 'destructive' : 'strong'}
             onKeyDown={ignoreRepeatedKey}
             onClick={(event) => {
               if (isFreshClick(event)) {

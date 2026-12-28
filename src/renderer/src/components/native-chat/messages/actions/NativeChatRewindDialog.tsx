@@ -205,7 +205,7 @@ function NativeChatRewindDialog({
           <Button
             type="button"
             size="sm"
-            variant={willRestoreFiles ? 'destructive' : 'default'}
+            variant={willRestoreFiles ? 'destructive' : 'strong'}
             disabled={isChecking}
             onClick={() =>
               controller.settle(prompt.id, { confirmed: true, restoreFiles: willRestoreFiles })

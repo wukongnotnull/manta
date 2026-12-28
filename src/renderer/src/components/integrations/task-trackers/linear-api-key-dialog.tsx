@@ -287,7 +287,11 @@ export function LinearApiKeyDialog({
           >
             {t('auto.components.linear.api.key.dialog.f8f704a019', 'Cancel')}
           </Button>
-          <Button onClick={() => void handleConnect()} disabled={connectState === 'connecting'}>
+          <Button
+            variant="strong"
+            onClick={() => void handleConnect()}
+            disabled={connectState === 'connecting'}
+          >
             {connectState === 'connecting' ? (
               <>
                 <LoaderCircle className="size-4 animate-spin" />

@@ -129,7 +129,7 @@ function RotateForm({
           {t('bots.webhooks.cancel', 'Cancel')}
         </Button>
         <Button
-          variant={oldKey === 'stop' ? 'destructive' : 'default'}
+          variant={oldKey === 'stop' ? 'destructive' : 'strong'}
           disabled={rotating}
           onClick={() => void rotate()}
         >

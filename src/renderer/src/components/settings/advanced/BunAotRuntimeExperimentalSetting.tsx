@@ -319,10 +319,14 @@ export function BunAotRuntimeExperimentalSetting({
           <DialogFooter className="sm:justify-end">
             {dialogMode === 'disable' || status?.state === 'ready' ? (
               <>
-                <Button variant="outline" onClick={() => setDialogOpen(false)}>
+                <Button variant="secondary" onClick={() => setDialogOpen(false)}>
                   {t('settings.experimental.bunAotRuntime.later', 'Restart later')}
                 </Button>
-                <Button disabled={relaunching} onClick={() => void handleRelaunch()}>
+                <Button
+                  variant="strong"
+                  disabled={relaunching}
+                  onClick={() => void handleRelaunch()}
+                >
                   <RotateCw className={`mr-1.5 size-3.5 ${relaunching ? 'animate-spin' : ''}`} />
                   {relaunching
                     ? t('settings.experimental.bunAotRuntime.restarting', 'Restarting…')
@@ -331,14 +335,14 @@ export function BunAotRuntimeExperimentalSetting({
               </>
             ) : (
               <>
-                <Button variant="outline" onClick={() => void handleEscapeHatchCancel()}>
+                <Button variant="secondary" onClick={() => void handleEscapeHatchCancel()}>
                   {t(
                     'settings.experimental.bunAotRuntime.escapeHatch',
                     'Cancel & use standard runtime'
                   )}
                 </Button>
                 {status?.state === 'stalled' || status?.state === 'error' ? (
-                  <Button onClick={() => void startDownloadAndEnable()}>
+                  <Button variant="strong" onClick={() => void startDownloadAndEnable()}>
                     {t('settings.experimental.bunAotRuntime.retry', 'Retry download')}
                   </Button>
                 ) : null}

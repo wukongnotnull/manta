@@ -93,10 +93,10 @@ export function HostRenameDialog({
             {t('auto.components.sidebar.HostRenameDialog.4d5e6f7a8b', 'Reset to default')}
           </Button>
           <div className="flex gap-2">
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
               {t('auto.components.sidebar.HostRenameDialog.5e6f7a8b9c', 'Cancel')}
             </Button>
-            <Button type="button" onClick={submit}>
+            <Button variant="strong" type="button" onClick={submit}>
               {t('auto.components.sidebar.HostRenameDialog.6f7a8b9c0d', 'Save')}
             </Button>
           </div>

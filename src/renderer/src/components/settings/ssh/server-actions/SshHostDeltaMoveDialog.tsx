@@ -152,6 +152,7 @@ export function SshHostDeltaMoveDialog({
             {t('auto.components.settings.deltaMove.cancel', 'Cancel')}
           </Button>
           <Button
+            variant="strong"
             onClick={() => void move()}
             disabled={running || !preview || preview.added.length === 0 || blocked}
           >

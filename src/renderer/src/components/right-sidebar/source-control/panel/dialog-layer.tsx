@@ -133,7 +133,7 @@ export function SourceControlDialogLayer({
           <DialogFooter>
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               onClick={onDismissClearNotes}
               disabled={isClearingNotes}
             >

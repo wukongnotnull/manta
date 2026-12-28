@@ -141,7 +141,7 @@ export function OrcaCloudSignInDialogBody({
       </DialogHeader>
       <OrcaSignInWaitNotice />
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onCancel}>
+        <Button type="button" variant="secondary" onClick={onCancel}>
           {t('bots.cloudSignIn.cancel', 'Cancel')}
         </Button>
         <SignInButton autoFocus busy={busy} onClick={start} />

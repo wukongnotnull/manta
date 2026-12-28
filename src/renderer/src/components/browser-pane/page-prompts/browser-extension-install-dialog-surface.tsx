@@ -286,7 +286,13 @@ export function BrowserExtensionInstallDialogSurface({
               : t('browserExtensions.install.cancel', 'Cancel')}
           </Button>
           {isInstall ? (
-            <Button ref={confirmRef} type="button" disabled={busy} onClick={() => respond(true)}>
+            <Button
+              variant="strong"
+              ref={confirmRef}
+              type="button"
+              disabled={busy}
+              onClick={() => respond(true)}
+            >
               {isPermissionRequest
                 ? t('browserExtensions.permissions.confirm', 'Allow')
                 : t('browserExtensions.install.add', 'Add')}

@@ -290,10 +290,11 @@ export function WarpThemeImportModal({
         </div>
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => handleOpenChange(false)}>
+          <Button variant="secondary" onClick={() => handleOpenChange(false)}>
             {t('auto.components.settings.WarpThemeImportModal.cancel', 'Cancel')}
           </Button>
           <Button
+            variant="strong"
             disabled={!preview?.found || selectedCount === 0 || loading}
             onClick={() => void handleApply()}
           >

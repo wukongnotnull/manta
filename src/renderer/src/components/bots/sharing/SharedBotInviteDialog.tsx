@@ -145,14 +145,14 @@ export function SharedBotInviteDialog({
         ) : null}
         <DialogFooter>
           <Button
-            variant="outline"
+            variant="secondary"
             size="sm"
             disabled={answering}
             onClick={() => void answer(false)}
           >
             {t('bots.share.decline', 'Decline')}
           </Button>
-          <Button size="sm" disabled={answering} onClick={() => void answer(true)}>
+          <Button variant="strong" size="sm" disabled={answering} onClick={() => void answer(true)}>
             {t('bots.share.accept', 'Accept')}
           </Button>
         </DialogFooter>

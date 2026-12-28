@@ -259,6 +259,7 @@ export function RemoteServerUpdateDialog(): React.JSX.Element {
         {showUpdateAll ? (
           <DialogFooter>
             <Button
+              variant="strong"
               type="button"
               size="sm"
               autoFocus={eligible.length > 0}

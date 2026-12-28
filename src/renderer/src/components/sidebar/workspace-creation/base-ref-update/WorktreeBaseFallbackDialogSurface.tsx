@@ -69,7 +69,13 @@ export default function WorktreeBaseFallbackDialogSurface(): React.JSX.Element {
           ) : null}
         </DialogHeader>
         <DialogFooter>
-          <Button type="button" size="sm" autoFocus onClick={dismissWorktreeBaseFallbackNotice}>
+          <Button
+            variant="strong"
+            type="button"
+            size="sm"
+            autoFocus
+            onClick={dismissWorktreeBaseFallbackNotice}
+          >
             {t('auto.components.WorktreeBaseFallbackDialog.dismiss', 'Got it')}
           </Button>
         </DialogFooter>

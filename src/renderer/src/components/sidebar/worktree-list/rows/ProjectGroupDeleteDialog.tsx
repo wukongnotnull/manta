@@ -195,7 +195,7 @@ export function ProjectGroupDeleteDialog({
         <DialogFooter>
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             size="sm"
             className="text-xs"
             disabled={deleting}

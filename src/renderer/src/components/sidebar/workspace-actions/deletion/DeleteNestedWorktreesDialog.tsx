@@ -241,7 +241,7 @@ export function DeleteNestedWorktreesDialog({
               {t('worktree.nestedRemoval.cancel', 'Cancel')}
             </DialogCancel>
             {error && !plan ? (
-              <Button variant="outline" onClick={() => void review()}>
+              <Button variant="secondary" onClick={() => void review()}>
                 {t('worktree.nestedRemoval.retry', 'Review again')}
               </Button>
             ) : (

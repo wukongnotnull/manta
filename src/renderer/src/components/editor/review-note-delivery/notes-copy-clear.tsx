@@ -116,7 +116,7 @@ export function ClearNotesDialog({
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={onDismiss} disabled={isClearing}>
+          <Button type="button" variant="secondary" onClick={onDismiss} disabled={isClearing}>
             {t('auto.components.editor.CombinedDiffViewer.0f806a2ab1', 'Cancel')}
           </Button>
           <Button type="button" variant="destructive" onClick={onConfirm} disabled={isClearing}>

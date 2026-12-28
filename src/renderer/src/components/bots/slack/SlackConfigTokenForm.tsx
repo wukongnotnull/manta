@@ -285,7 +285,7 @@ export function SlackConfigTokenForm({
           {onCancel ? (
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               onClick={() => {
                 cancelClipboardRead()
                 onCancel()

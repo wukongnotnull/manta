@@ -69,10 +69,10 @@ function PasteLink({ onLink }: { onLink: (shareId: string) => void }): React.JSX
             onChange={(event) => setValue(event.target.value)}
           />
           <DialogFooter>
-            <Button type="button" variant="outline" size="sm" onClick={closeBotShareLink}>
+            <Button type="button" variant="secondary" size="sm" onClick={closeBotShareLink}>
               {t('bots.new.cancel', 'Cancel')}
             </Button>
-            <Button type="submit" size="sm" disabled={!shareId}>
+            <Button variant="strong" type="submit" size="sm" disabled={!shareId}>
               {t('bots.share.receive.continue', 'Continue')}
             </Button>
           </DialogFooter>
@@ -114,10 +114,11 @@ function AlreadyHave({
           <Button type="button" variant="ghost" className="mr-auto" onClick={onReviewAgain}>
             {t('bots.share.review.reviewAgain', 'Review again')}
           </Button>
-          <Button type="button" variant="outline" onClick={closeBotShareLink}>
+          <Button type="button" variant="secondary" onClick={closeBotShareLink}>
             {t('bots.share.receive.close', 'Close')}
           </Button>
           <Button
+            variant="strong"
             type="button"
             onClick={() => {
               closeBotShareLink()
@@ -144,7 +145,7 @@ function Stopped(): React.JSX.Element {
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button type="button" onClick={closeBotShareLink}>
+          <Button variant="strong" type="button" onClick={closeBotShareLink}>
             {t('bots.share.receive.close', 'Close')}
           </Button>
         </DialogFooter>

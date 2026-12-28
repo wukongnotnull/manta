@@ -390,7 +390,7 @@ export function SourceControlAgentActionDialogForm({
             'Cancel'
           )}
         </Button>
-        <Button type="button" size="sm" disabled={!canStart} onClick={onStart}>
+        <Button variant="strong" type="button" size="sm" disabled={!canStart} onClick={onStart}>
           {isStarting ? (
             <ArrowClockwise className="size-4 animate-spin" />
           ) : (

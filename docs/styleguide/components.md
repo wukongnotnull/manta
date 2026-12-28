@@ -41,14 +41,15 @@ Use `ChoiceSelect` for a flat string list (including a clearable choice), `Selec
 
 Variants in priority order:
 
-| Variant       | Use case                                                           |
-| ------------- | ------------------------------------------------------------------ |
-| `default`     | The single affirmative action in a flow.                           |
-| `secondary`   | Lower-emphasis sibling next to a `default`.                        |
-| `outline`     | Toolbar / standalone actions where a filled button feels heavy.    |
-| `ghost`       | Icon buttons, list-row triggers, anywhere chrome should disappear. |
-| `link`        | Inline text actions inside paragraphs.                             |
-| `destructive` | Delete, discard, irreversible. Never for Cancel.                   |
+| Variant       | Use case                                                            |
+| ------------- | ------------------------------------------------------------------- |
+| `default`     | The flow's own action in Clay (send, start, pair). Use sparingly.   |
+| `strong`      | The neutral confirmation in a dialog: Save, Create, Done.           |
+| `secondary`   | The quiet sibling of a `default` or `strong`, such as Cancel.       |
+| `outline`     | Standalone actions on the open canvas, never in a bordered surface. |
+| `ghost`       | Icon buttons, list-row triggers, anywhere chrome should disappear.  |
+| `link`        | Inline text actions inside paragraphs.                              |
+| `destructive` | Delete, discard, irreversible. Never for Cancel.                    |
 
 Use the action scale in `button.tsx`. Match the control to its row. Preserve the named toolbar, pane and compact variants where the host owns the geometry.
 

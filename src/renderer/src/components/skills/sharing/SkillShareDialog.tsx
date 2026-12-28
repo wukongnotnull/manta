@@ -344,6 +344,7 @@ export function SkillShareDialog({
                 </Button>
               ) : (
                 <Button
+                  variant="strong"
                   ref={publishButtonRef}
                   type="button"
                   disabled={!preview || preparing}

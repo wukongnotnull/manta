@@ -198,7 +198,7 @@ export function LarkManualStep(
         <Button type="button" variant="ghost" onClick={p.onClose}>
           {isUpdate ? t('common.cancel', 'Cancel') : t('bots.discord.setup.close', 'Close')}
         </Button>
-        <Button type="submit" disabled={p.busy}>
+        <Button variant="strong" type="submit" disabled={p.busy}>
           {p.busy && <Loader2 className="size-3.5 animate-spin" />}
           {isUpdate
             ? t('bots.lark.manual.saveAndReconnect', 'Save & reconnect')

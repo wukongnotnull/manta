@@ -116,10 +116,10 @@ export function SetupScriptReviewDialog({
         </div>
 
         <DialogFooter className="shrink-0">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+          <Button variant="secondary" onClick={() => onOpenChange(false)}>
             {t('common.cancel', 'Cancel')}
           </Button>
-          <Button onClick={onSave} disabled={isSaving}>
+          <Button variant="strong" onClick={onSave} disabled={isSaving}>
             {isSaving ? (
               <LoaderCircle className="size-3.5 animate-spin" />
             ) : (

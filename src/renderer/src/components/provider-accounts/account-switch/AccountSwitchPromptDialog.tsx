@@ -117,13 +117,14 @@ export default function AccountSwitchPromptDialog({
         <DialogFooter className="sm:justify-between">
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             size="sm"
             onClick={() => onAnswer('keep', { dontAskAgain })}
           >
             {t('accounts.claude.switchSessions.keep', 'Keep as is')}
           </Button>
           <Button
+            variant="strong"
             type="button"
             size="sm"
             autoFocus

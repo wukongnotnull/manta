@@ -62,7 +62,9 @@ export function RequiredUpdateRestartContent({
             <RestartCountdown key={restart.countdownEndsAt} until={restart.countdownEndsAt} />
           </p>
           <DialogFooter>
-            <Button onClick={onRestart}>{restartNow}</Button>
+            <Button variant="strong" onClick={onRestart}>
+              {restartNow}
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

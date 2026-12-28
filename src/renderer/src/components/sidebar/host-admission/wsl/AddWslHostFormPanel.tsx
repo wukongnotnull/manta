@@ -212,10 +212,11 @@ export function AddWslHostFormPanel({
       <DialogFooter className="sm:justify-between">
         <span />
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <Button type="button" variant="outline" onClick={onCancel} disabled={adding}>
+          <Button type="button" variant="secondary" onClick={onCancel} disabled={adding}>
             {t('auto.components.sidebar.AddRemoteHostDialog.cancel', 'Cancel')}
           </Button>
           <Button
+            variant="strong"
             type="button"
             onClick={onSubmit}
             disabled={adding || serverFilesMissing || !canAddWslDistro(selected)}

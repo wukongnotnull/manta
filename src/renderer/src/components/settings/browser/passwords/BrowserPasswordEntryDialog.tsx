@@ -256,7 +256,7 @@ function BrowserPasswordEntryForm({
         <Button type="button" variant="ghost" size="sm" onClick={() => onDone(false)}>
           {t('settings.browser.passwords.form.cancel', 'Cancel')}
         </Button>
-        <Button type="submit" size="sm" disabled={saving}>
+        <Button variant="strong" type="submit" size="sm" disabled={saving}>
           {t('settings.browser.passwords.form.save', 'Save')}
         </Button>
       </DialogFooter>

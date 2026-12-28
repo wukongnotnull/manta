@@ -296,7 +296,7 @@ export function DaemonActionDialog({ api }: { api: DaemonActionsApi }): React.JS
                 size="sm"
                 variant={
                   typeof pending === 'object' && pending?.relay === 'review'
-                    ? 'default'
+                    ? 'strong'
                     : 'destructive'
                 }
                 onClick={runConfirmed}

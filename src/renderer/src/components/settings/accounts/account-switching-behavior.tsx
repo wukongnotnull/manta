@@ -211,7 +211,7 @@ export function ProviderSettings({
         </div>
         <DialogFooter>
           <DialogClose asChild>
-            <Button>{t('accounts.directory.done', 'Done')}</Button>
+            <Button variant="strong">{t('accounts.directory.done', 'Done')}</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

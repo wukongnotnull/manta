@@ -115,7 +115,7 @@ export function AutomationDeleteDialog({
           {t('auto.components.automations.AutomationsPage.1e2e41392f', "Don't ask again")}
         </label>
         <DialogFooter>
-          <Button variant="outline" onClick={onCancel}>
+          <Button variant="secondary" onClick={onCancel}>
             {t('auto.components.automations.AutomationsPage.73f630b49d', 'Cancel')}
           </Button>
           {confirmDisabledReason ? (
@@ -217,7 +217,7 @@ export function ExternalAutomationDeleteDialog({
           </div>
         ) : null}
         <DialogFooter>
-          <Button variant="outline" onClick={onCancel}>
+          <Button variant="secondary" onClick={onCancel}>
             {t('auto.components.automations.AutomationsPage.73f630b49d', 'Cancel')}
           </Button>
           <Button ref={confirmButtonRef} variant="destructive" onClick={onConfirm}>

@@ -58,13 +58,13 @@ export function TerminalWorkspaceDialogs({
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={handleSaveDialogCancel}>
+            <Button type="button" variant="secondary" size="sm" onClick={handleSaveDialogCancel}>
               {t('auto.components.Terminal.f82e9f02df', 'Cancel')}
             </Button>
-            <Button type="button" variant="outline" size="sm" onClick={handleSaveDialogDiscard}>
+            <Button type="button" variant="secondary" size="sm" onClick={handleSaveDialogDiscard}>
               {t('auto.components.Terminal.0037b21794', "Don't Save")}
             </Button>
-            <Button type="button" size="sm" onClick={handleSaveDialogSave}>
+            <Button variant="strong" type="button" size="sm" onClick={handleSaveDialogSave}>
               {t('auto.components.Terminal.cd51e28d8b', 'Save')}
             </Button>
           </DialogFooter>
@@ -97,7 +97,7 @@ export function TerminalWorkspaceDialogs({
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={cancelWindowClose}>
+            <Button type="button" variant="secondary" size="sm" onClick={cancelWindowClose}>
               {t('auto.components.Terminal.f82e9f02df', 'Cancel')}
             </Button>
             <Button

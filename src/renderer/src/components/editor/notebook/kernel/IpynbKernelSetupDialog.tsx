@@ -157,7 +157,7 @@ export function IpynbKernelSetupDialog({
           <div className="flex gap-2">
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="sm"
               disabled={working}
               onClick={() => cancelSetup(filePath)}
@@ -165,6 +165,7 @@ export function IpynbKernelSetupDialog({
               {t('auto.components.editor.IpynbViewer.7f0d7077c6', 'Cancel')}
             </Button>
             <Button
+              variant="strong"
               type="button"
               size="sm"
               autoFocus

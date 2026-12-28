@@ -231,7 +231,7 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
                   : t('settings.terminal.windows.restartOrca', 'Restart')}
               </Button>
             ) : (
-              <Button size="sm" onClick={openManageSessions}>
+              <Button variant="strong" size="sm" onClick={openManageSessions}>
                 {t('settings.terminal.windows.10aafff216', 'Open manage sessions')}
               </Button>
             )}

@@ -195,10 +195,10 @@ const NonGitFolderDialog = React.memo(function NonGitFolderDialog() {
         )}
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => handleOpenChange(false)}>
+          <Button variant="secondary" onClick={() => handleOpenChange(false)}>
             {t('auto.components.sidebar.NonGitFolderDialog.05b33a17a9', 'Cancel')}
           </Button>
-          <Button onClick={handleConfirm}>
+          <Button variant="strong" onClick={handleConfirm}>
             {t('auto.components.sidebar.NonGitFolderDialog.e52454b7f6', 'Open as Folder')}
           </Button>
         </DialogFooter>

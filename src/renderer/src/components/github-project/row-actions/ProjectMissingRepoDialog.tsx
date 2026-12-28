@@ -49,7 +49,7 @@ export function ProjectMissingRepoDialog({
           </Button>
           {missingRepo?.url ? (
             <Button
-              variant="outline"
+              variant="secondary"
               onClick={(event) => {
                 openAppHttpLink(missingRepo.url!, { event })
                 onClose()
@@ -59,6 +59,7 @@ export function ProjectMissingRepoDialog({
             </Button>
           ) : null}
           <Button
+            variant="strong"
             onClick={() => {
               onClose()
               void onAddRepo()

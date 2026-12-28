@@ -264,13 +264,14 @@ export function TaskPageGitHubIssueDialog({
         </div>
         <DialogFooter>
           <Button
-            variant="outline"
+            variant="secondary"
             onClick={() => setNewIssueOpen(false)}
             disabled={newIssueSubmitting}
           >
             {t('auto.components.TaskPage.ff69a30681', 'Cancel')}
           </Button>
           <Button
+            variant="strong"
             onClick={submit}
             disabled={
               !newIssueTargetRepo || !newIssueTitle.trim() || newIssueSubmitting || uploading

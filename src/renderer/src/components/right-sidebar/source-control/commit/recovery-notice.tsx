@@ -376,7 +376,7 @@ export function SourceControlErrorCard({
           <DialogFooter className="shrink-0">
             {dialogAction}
             <DialogClose asChild>
-              <Button type="button" variant="outline" size="sm">
+              <Button type="button" variant="secondary" size="sm">
                 {t('auto.components.right.sidebar.SourceControl.pushRecovery.783a808870', 'Close')}
               </Button>
             </DialogClose>

@@ -61,10 +61,10 @@ export function RuntimeEnvironmentSwitchDialog({
         ) : null}
         {switchError ? <p className="text-sm text-destructive">{switchError}</p> : null}
         <DialogFooter>
-          <Button variant="outline" onClick={onCancel} disabled={switchingValue !== null}>
+          <Button variant="secondary" onClick={onCancel} disabled={switchingValue !== null}>
             {t('auto.components.settings.RuntimeEnvironmentsPane.af53761f31', 'Cancel')}
           </Button>
-          <Button onClick={onConfirm} disabled={switchingValue !== null}>
+          <Button variant="strong" onClick={onConfirm} disabled={switchingValue !== null}>
             {switchingValue !== null ? <Loader2 className="animate-spin" /> : null}
             {t('auto.components.settings.RuntimeEnvironmentsPane.d2e00809e4', 'Switch')}
           </Button>
@@ -122,7 +122,7 @@ export function RuntimeEnvironmentRemoveDialog({
         ) : null}
         {removeError ? <p className="text-sm text-destructive">{removeError}</p> : null}
         <DialogFooter>
-          <Button variant="outline" onClick={onCancel} disabled={removingId !== null}>
+          <Button variant="secondary" onClick={onCancel} disabled={removingId !== null}>
             {t('auto.components.settings.RuntimeEnvironmentsPane.af53761f31', 'Cancel')}
           </Button>
           <Button variant="destructive" onClick={onConfirm} disabled={removingId !== null}>

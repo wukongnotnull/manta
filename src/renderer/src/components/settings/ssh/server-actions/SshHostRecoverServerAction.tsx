@@ -219,6 +219,7 @@ function OpenRecoverServerDialog({
           </DialogCancel>
           {eligible ? (
             <Button
+              variant="strong"
               size="sm"
               onClick={() => approvedNonce && void reclaim(approvedNonce)}
               disabled={busy || !confirmed || !approvedNonce}

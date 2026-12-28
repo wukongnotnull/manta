@@ -365,7 +365,12 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
             <Button variant="ghost" size="sm" disabled={saving} onClick={closeModal}>
               {t('auto.components.sidebar.WorktreeMetaDialog.3db0a2a593', 'Cancel')}
             </Button>
-            <Button size="sm" onClick={handleSave} disabled={!worktreeId || !worktree || saving}>
+            <Button
+              variant="strong"
+              size="sm"
+              onClick={handleSave}
+              disabled={!worktreeId || !worktree || saving}
+            >
               {saving
                 ? t('auto.components.sidebar.WorktreeMetaDialog.61d6f612cf', 'Saving...')
                 : t('auto.components.sidebar.WorktreeMetaDialog.2174f17011', 'Save')}

@@ -101,7 +101,7 @@ export function SourceControlDiscardDialog({
           </div>
         ) : null}
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={onCancel}>
+          <Button type="button" variant="secondary" onClick={onCancel}>
             {t('auto.components.right.sidebar.source.control.discard.dialog.3bc61dc989', 'Cancel')}
           </Button>
           <Button

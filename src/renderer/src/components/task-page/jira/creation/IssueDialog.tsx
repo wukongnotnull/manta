@@ -364,13 +364,14 @@ export function TaskPageJiraIssueDialog({
         </div>
         <DialogFooter>
           <Button
-            variant="outline"
+            variant="secondary"
             onClick={() => setNewJiraIssueOpen(false)}
             disabled={newJiraIssueSubmitting}
           >
             {t('auto.components.TaskPage.ff69a30681', 'Cancel')}
           </Button>
           <Button
+            variant="strong"
             onClick={() => void handleCreateNewJiraIssue()}
             disabled={
               !newJiraIssueTargetProject ||

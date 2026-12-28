@@ -221,7 +221,7 @@ function BotGitHubSetupFlow({
             </p>
             <DialogFooter>
               {step.code === 'github_off' ? (
-                <Button variant="outline" onClick={closeGitHubInstall}>
+                <Button variant="secondary" onClick={closeGitHubInstall}>
                   {t('bots.github.setup.close', 'Close')}
                 </Button>
               ) : (
@@ -230,7 +230,7 @@ function BotGitHubSetupFlow({
               {step.code === BOT_SLACK_DESKTOP_ERRORS.signedOut ? (
                 <BotHostSignInButton bot={bot} onClose={closeGitHubInstall} />
               ) : step.code === 'github_off' ? null : (
-                <Button onClick={() => void refreshBotGitHub(bot.hostId)}>
+                <Button variant="strong" onClick={() => void refreshBotGitHub(bot.hostId)}>
                   {t('bots.github.setup.retry', 'Try again')}
                 </Button>
               )}
@@ -318,7 +318,7 @@ function BotGitHubSetupFlow({
             </section>
             <DialogFooter>
               {cancelButton}
-              <Button disabled={saving} onClick={() => void turnOn()}>
+              <Button variant="strong" disabled={saving} onClick={() => void turnOn()}>
                 {t('bots.github.setup.add', 'Add')}
               </Button>
             </DialogFooter>
@@ -340,11 +340,13 @@ function BotGitHubSetupFlow({
             ) : null}
             <DialogFooter>
               {step.error ? (
-                <Button variant="outline" onClick={() => addGitHubAccount(bot)}>
+                <Button variant="secondary" onClick={() => addGitHubAccount(bot)}>
                   {t('bots.github.setup.retry', 'Try again')}
                 </Button>
               ) : null}
-              <Button onClick={closeGitHubInstall}>{t('bots.github.setup.finish', 'Done')}</Button>
+              <Button variant="strong" onClick={closeGitHubInstall}>
+                {t('bots.github.setup.finish', 'Done')}
+              </Button>
             </DialogFooter>
           </div>
         )

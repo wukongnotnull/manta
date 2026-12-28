@@ -194,7 +194,7 @@ export function WorkspaceCleanupRuleChangeDialog({
               {t('components.settings.workspaceCleanup.enable.cancel', 'Cancel')}
             </Button>
             <Button
-              variant={disablingProtection ? 'destructive' : 'default'}
+              variant={disablingProtection ? 'destructive' : 'strong'}
               onClick={confirm}
               disabled={confirming}
             >

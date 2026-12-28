@@ -114,7 +114,12 @@ export function SkillUsageExampleDialog(props: {
           <Button type="button" variant="ghost" size="sm" onClick={() => onOpenChange(false)}>
             {t('auto.components.settings.SkillUsageExampleDialog.done', 'Done')}
           </Button>
-          <Button type="button" size="sm" onClick={() => void copyPrompt(example.prompt)}>
+          <Button
+            variant="strong"
+            type="button"
+            size="sm"
+            onClick={() => void copyPrompt(example.prompt)}
+          >
             <Copy className="size-4" />
             {t('auto.components.settings.SkillUsageExampleDialog.copyPrompt', 'Copy prompt')}
           </Button>

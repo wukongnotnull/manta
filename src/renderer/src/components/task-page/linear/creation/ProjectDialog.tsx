@@ -129,13 +129,14 @@ export function TaskPageLinearProjectDialog({
 
         <DialogFooter className="border-t border-border/60 bg-muted/10 px-5 py-3">
           <Button
-            variant="outline"
+            variant="secondary"
             onClick={() => setNewLinearProjectOpen(false)}
             disabled={newLinearProjectSubmitting}
           >
             {t('auto.components.TaskPage.ff69a30681', 'Cancel')}
           </Button>
           <Button
+            variant="strong"
             onClick={() => void handleCreateNewLinearProject()}
             disabled={
               !newLinearProjectTargetTeam ||

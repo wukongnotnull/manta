@@ -183,7 +183,7 @@ export function ExternalFileChangeCompareDialog({
           <Button
             type="button"
             size="sm"
-            variant="outline"
+            variant="secondary"
             onClick={() => {
               onOpenChange(false)
               onReload()

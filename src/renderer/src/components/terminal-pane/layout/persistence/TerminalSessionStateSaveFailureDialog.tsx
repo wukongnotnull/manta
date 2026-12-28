@@ -66,14 +66,14 @@ export function TerminalSessionStateSaveFailureDialog({
         )}
 
         <DialogFooter className="gap-2">
-          <Button type="button" variant="outline" size="sm" onClick={onDismiss}>
+          <Button type="button" variant="secondary" size="sm" onClick={onDismiss}>
             {t(
               'auto.components.terminal.pane.TerminalSessionStateSaveFailureDialog.ae20d0ffc2',
               'Dismiss'
             )}
           </Button>
           {capacityFailure && (
-            <Button type="button" size="sm" onClick={onOpenSpaceAnalyzer}>
+            <Button variant="strong" type="button" size="sm" onClick={onOpenSpaceAnalyzer}>
               {t(
                 'auto.components.terminal.pane.TerminalSessionStateSaveFailureDialog.6bee0c8f17',
                 'Disk Space Analyzer'

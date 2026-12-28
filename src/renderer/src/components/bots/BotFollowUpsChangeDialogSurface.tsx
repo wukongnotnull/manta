@@ -112,10 +112,11 @@ export default function BotFollowUpsChangeDialogSurface(): React.JSX.Element {
           )}
         </p>
         <DialogFooter>
-          <Button type="button" variant="outline" size="sm" onClick={usePrevious}>
+          <Button type="button" variant="secondary" size="sm" onClick={usePrevious}>
             {t('bots.followUpsChangeDialog.usePrevious', 'Use previous')}
           </Button>
           <Button
+            variant="strong"
             type="button"
             size="sm"
             autoFocus

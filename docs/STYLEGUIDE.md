@@ -74,7 +74,7 @@ Keep Radix, cmdk and IME wrappers responsible for behavior. Preserve public vari
 
 | Family           | Recipe                                                | Rules                                                                                                                 |
 | ---------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Actions          | `button.tsx`                                          | One affirmative `default`; use `secondary`, `outline` or `ghost` for siblings. Match icon-only controls to their row. |
+| Actions          | `button.tsx`                                          | Clay `default` sparingly; `strong` confirms a dialog; no `outline` in bordered surfaces. Icon controls match the row. |
 | Fields           | `field-surface.ts`                                    | Share border, fill, focus and invalid states. Embedded fields defer the frame to their parent.                        |
 | Selection        | `checkbox`, `switch`, `radio-group`, `tabs`, `toggle` | Show a mark, position or active outline in addition to color. Keep the state visible during pending work.             |
 | Lists            | `menu-item.ts`, `command-list-variants.ts`            | Preserve keyboard highlighting, disabled items and current-row semantics.                                             |
