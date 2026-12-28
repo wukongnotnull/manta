@@ -49,12 +49,12 @@ export function UpdateAvailableRichContent({
   const showMedia =
     release.mediaUrl && !mediaFailed && !(prefersReducedMotion && isAnimatedGif(release.mediaUrl))
   return (
-    <div className="flex flex-col gap-3 p-4">
+    <div className="flex flex-col gap-2.5 px-3.5 py-3">
       <NoticeCloseButton
         label={t('auto.components.UpdateCard.318d3b4bc7', 'Dismiss update')}
         onClick={onClose}
       />
-      <h3 className="text-sm font-semibold">
+      <h3 className="text-footnote leading-snug font-semibold text-popover-foreground">
         {t('auto.components.UpdateCard.f58b5c57a6', 'New:')} {release.title}
       </h3>
       {showMedia && (
@@ -75,7 +75,7 @@ export function UpdateAvailableRichContent({
           />
         </div>
       )}
-      <p className="text-sm text-muted-foreground">
+      <p className="text-xs leading-relaxed text-muted-foreground">
         {release.description}
         {releasesBehind !== null && releasesBehind > 1 && (
           <>
@@ -132,15 +132,15 @@ export function UpdateAvailableSimpleContent({
   // The one-time tip carries the continuity note until seen; don't repeat it here.
   const reassuranceSeen = useAppStoreKey('updateReassuranceSeen')
   return (
-    <div className="flex flex-col gap-2.5 p-3.5">
+    <div className="flex flex-col gap-2 px-3.5 py-3">
       <NoticeCloseButton
         label={t('auto.components.UpdateCard.318d3b4bc7', 'Dismiss update')}
         onClick={onClose}
       />
-      <h3 className="text-sm font-semibold">
+      <h3 className="text-footnote leading-snug font-semibold text-popover-foreground">
         {t('auto.components.UpdateCard.9abc59f814', 'Update Available')}
       </h3>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-xs leading-relaxed text-muted-foreground">
         {t('auto.components.UpdateCard.05ad78a6d1', 'Orca v{{value0}} is ready.', {
           value0: version
         })}

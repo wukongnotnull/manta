@@ -59,15 +59,18 @@ export function UnexpectedSignoutCardBody({
           label={t('auto.components.UnexpectedSignoutCard.3e8f5c2a91', 'Dismiss')}
           onClick={onDismiss}
         />
-        <div className="flex flex-col gap-2.5 p-3.5">
+        <div className="flex flex-col gap-2 px-3.5 py-3">
           <div className="flex items-center gap-2">
-            <CircleUserRound className="size-4 text-muted-foreground" />
-            <h3 id="unexpected-signout-heading" className="text-sm font-semibold">
+            <CircleUserRound className="size-4 shrink-0 text-muted-foreground" />
+            <h3
+              id="unexpected-signout-heading"
+              className="text-footnote leading-snug font-semibold text-popover-foreground"
+            >
               {t('auto.components.UnexpectedSignoutCard.9f2c1a4b7d', "You've been signed out")}
             </h3>
           </div>
 
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs leading-relaxed text-muted-foreground">
             {email
               ? t(
                   'auto.components.UnexpectedSignoutCard.7b4d9e1f2a',

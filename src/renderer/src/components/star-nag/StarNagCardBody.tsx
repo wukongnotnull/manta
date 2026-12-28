@@ -56,9 +56,6 @@ export function StarNagCardBody({
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [handleClose])
 
-  const primaryActionClass =
-    'min-w-0 flex-1 gap-1.5 border-amber-400/60 bg-amber-400/15 text-amber-800 hover:bg-amber-400/25 dark:text-amber-100'
-
   const handleStar = async (): Promise<void> => {
     if (busy) {
       return
@@ -129,33 +126,36 @@ export function StarNagCardBody({
           disabled={busy}
           onClick={handleClose}
         />
-        <div className="flex flex-col gap-2.5 p-3.5">
+        <div className="flex flex-col gap-2 px-3.5 py-3">
           <div className="flex items-center gap-2">
-            <Star className="size-4 fill-amber-400/60 text-amber-400/80" />
-            <h3 id="star-nag-heading" className="text-sm font-semibold">
+            <Star className="size-4 shrink-0 text-brand-clay" aria-hidden="true" />
+            <h3
+              id="star-nag-heading"
+              className="text-footnote leading-snug font-semibold text-popover-foreground"
+            >
               {t('auto.components.StarNagCard.5f6df21046', 'Enjoying Orca?')}
             </h3>
           </div>
 
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs leading-relaxed text-muted-foreground">
             {t(
               'auto.components.StarNagCard.30c36231c1',
               'Orca is open source. If it helped today, a GitHub star helps other developers find it.'
             )}
           </p>
 
-          <div className="mt-0.5 flex gap-2">
+          <div className="mt-1 flex items-center gap-2">
             <Button
               variant="default"
               size="sm"
               onClick={() => void handleStar()}
               disabled={busy}
-              className={primaryActionClass}
+              className="min-w-0 flex-1"
             >
               {mode === 'web' ? (
-                <ExternalLink className="size-3.5" />
+                <ExternalLink className="size-3.5" aria-hidden="true" />
               ) : (
-                <Star className="size-3.5" />
+                <Star className="size-3.5" aria-hidden="true" />
               )}
               {busy
                 ? mode === 'web'

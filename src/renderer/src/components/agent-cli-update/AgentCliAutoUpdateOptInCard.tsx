@@ -127,9 +127,9 @@ export function AgentCliAutoUpdateOptInCard({
         onClick={onFinish}
         disabled={saving}
       />
-      <div className="overflow-hidden rounded-[inherit] p-4">
-        <p className="text-sm font-medium">{title}</p>
-        <p className="mt-1 text-xs text-[var(--notice-description)]">
+      <div className="overflow-hidden rounded-[inherit] px-3.5 py-3">
+        <p className="text-footnote leading-snug font-semibold text-popover-foreground">{title}</p>
+        <p className="mt-1 text-xs leading-relaxed text-[var(--notice-description)]">
           {t(
             'settings.agents.cliUpdateCheck.description',
             'Update supported local CLIs between sessions'

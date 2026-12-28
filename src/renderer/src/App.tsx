@@ -210,7 +210,7 @@ function App(): React.JSX.Element {
           </>
         )}
         {createPortal(
-          <Toaster closeButton toastOptions={{ className: 'font-sans text-sm' }} />,
+          <Toaster closeButton toastOptions={{ className: 'font-sans text-footnote' }} />,
           document.body
         )}
       </TooltipProvider>
