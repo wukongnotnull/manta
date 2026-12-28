@@ -314,7 +314,7 @@ export default function NewSessionView({
                     ) : null}
                   </div>
                   <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-3 pb-12 sm:px-6">
-                    <div className="mt-[calc(var(--orca-pane-title-height)+14vh)] w-full max-w-[680px]">
+                    <div className="mt-[calc(var(--orca-pane-title-height)+14cqh)] w-full max-w-[680px]">
                       <div className="mb-5 text-center">
                         <h1 className="font-prose text-[38px] leading-[1.2] font-normal text-balance text-chat-foreground-strong">
                           {t('components.newSession.heading', 'What’s up next?')}
