@@ -1,15 +1,5 @@
 import React from 'react'
 import {
-  XCircle as CircleX,
-  EyeSlash as EyeOff,
-  Folder as FolderInput,
-  FolderSimple as FolderTree,
-  Shapes,
-  SlidersHorizontal,
-  Terminal as SquareTerminal,
-  Trash as Trash2
-} from '@phosphor-icons/react'
-import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -81,29 +71,23 @@ export function RepoHeaderProjectActionsMenuContent({
           })
         }
       >
-        <SquareTerminal className="size-3.5" />
         {t('sidebar.projectSessions.newTerminalSession', 'New terminal session')}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={() => actions.onOpenRepoSettings(repo.id)}>
-        <SlidersHorizontal className="size-3.5" />
         {t('auto.components.sidebar.WorktreeList.2cdffbc728', 'Project Settings')}
       </DropdownMenuItem>
       <DropdownMenuItem
         onSelect={() => actions.onOpenRepoSettings(repo.id, getRepositoryIconSectionId(repo.id))}
       >
-        <Shapes className="size-3.5" />
         {t('auto.components.sidebar.WorktreeList.e82d3589a1', 'Change Project Icon')}
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={() => actions.onCreateGroupFromRepo(repo)}>
-        {/* Not FolderPlus: that now means "Add project" in the sidebar header above. */}
-        <FolderTree className="size-3.5" />
         {t('auto.components.sidebar.WorktreeList.cbfd565f83', 'New group from project')}
       </DropdownMenuItem>
       {projectGroups.length > 0 ? (
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
-            <FolderInput className="size-3.5" />
             {t('auto.components.sidebar.WorktreeList.4a08fb55f2', 'Move to group')}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
@@ -121,11 +105,10 @@ export function RepoHeaderProjectActionsMenuContent({
       ) : null}
       {repo.projectGroupId ? (
         <DropdownMenuItem onSelect={() => actions.onRemoveProjectFromGroup(repo)}>
-          <CircleX className="size-3.5" />
           {t('auto.components.sidebar.WorktreeList.64e55f7f01', 'Remove from group')}
         </DropdownMenuItem>
       ) : null}
-      <WslMoveProjectMenuItem repo={repo} />
+      <WslMoveProjectMenuItem repo={repo} showIcon={false} />
       <RepoHeaderWindowMenuItems resolvedEntries={resolvedWindowEntries} />
       <DropdownMenuSeparator />
       <DropdownMenuItem
@@ -133,11 +116,9 @@ export function RepoHeaderProjectActionsMenuContent({
           void setProjectHidden(hostRepos ? [...hostRepos.values()] : [repo], true, label)
         }
       >
-        <EyeOff className="size-3.5" />
         {t('sidebar.hiddenProjects.hideFromSidebar', 'Hide from Sidebar')}
       </DropdownMenuItem>
       <DropdownMenuItem variant="destructive" onSelect={() => actions.onRemoveProject(repo)}>
-        <Trash2 className="size-3.5" />
         {t('auto.components.sidebar.WorktreeList.c83968f87f', 'Remove Project')}
       </DropdownMenuItem>
     </DropdownMenuContent>

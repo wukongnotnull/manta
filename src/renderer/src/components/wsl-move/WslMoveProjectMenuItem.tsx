@@ -15,10 +15,12 @@ import {
 
 function MoveItem({
   target,
-  project
+  project,
+  showIcon = true
 }: {
   target: ReturnType<typeof useWslMoveTargetForRepo>
   project: WslMoveRowRef
+  showIcon?: boolean
 }): React.JSX.Element | null {
   const t = useTranslate()
   if (!target) {
@@ -26,16 +28,22 @@ function MoveItem({
   }
   return (
     <DropdownMenuItem onSelect={() => openWslMoveDialogFor(target.distro, project)}>
-      <FolderInput className="size-3.5" />
+      {showIcon ? <FolderInput className="size-3.5" /> : null}
       {t('wslMove.entry.projectMenu', 'Move to {{distro}} host…', { distro: target.distro })}
     </DropdownMenuItem>
   )
 }
 
 /** "Move to <distro> host…" for a local WSL project; nothing where no move is offered. */
-export function WslMoveProjectMenuItem({ repo }: { repo: Repo }): React.JSX.Element | null {
+export function WslMoveProjectMenuItem({
+  repo,
+  showIcon = true
+}: {
+  repo: Repo
+  showIcon?: boolean
+}): React.JSX.Element | null {
   const target = useWslMoveTargetForRepo(repo)
-  return <MoveItem target={target} project={{ kind: 'repo', id: repo.id }} />
+  return <MoveItem target={target} project={{ kind: 'repo', id: repo.id }} showIcon={showIcon} />
 }
 
 /** The same for a local folder workspace, from its row's menu. */
