@@ -202,6 +202,7 @@ type BotAgentLaunchPickerProps = {
   choices: readonly BotAgent[]
   value: BotAgentSetup
   variant?: AgentPickerRailVariant
+  triggerStyle?: 'outline' | 'filled'
   /** The bot's folder workspace, where agents such as OMP list their models; none before the bot exists. */
   worktreeId?: string
   defaultModelHint?: { model?: { id: string; label: string }; observeModel: (id: string) => void }
@@ -267,6 +268,7 @@ function BotAgentLaunchPickerInner({
   choices,
   value,
   variant,
+  triggerStyle,
   worktreeId,
   defaultModelHint,
   withPermission,
@@ -371,6 +373,7 @@ function BotAgentLaunchPickerInner({
       <AgentLaunchPicker
         model={model}
         variant={variant}
+        triggerStyle={triggerStyle}
         entries={entries}
         defaultModelLabel={hintedModel?.label}
         agent={inherit?.chosen ? (inherit.agent ?? null) : value.agent}

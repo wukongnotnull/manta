@@ -29,14 +29,14 @@ export function NewBotPurposeField({
   return (
     <div>
       {/* The field's frame holds the padding, so the scrolling text shows whole lines. */}
-      <div className="rounded-lg border border-transparent bg-control-field px-3 py-2 transition-shadow has-[:focus-visible]:shadow-control-focus has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40">
+      <div className="rounded-lg border border-transparent bg-control-field px-3 py-2.5 transition-shadow has-[:focus-visible]:shadow-control-focus has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40">
         <ImeTextarea
           className={cn(
-            'block w-full resize-none border-0 bg-transparent p-0 text-sm leading-5 outline-none scrollbar-sleek placeholder:text-muted-foreground',
+            'block w-full resize-none border-0 bg-transparent p-0 text-[13px] leading-5 outline-none scrollbar-sleek placeholder:text-muted-foreground',
             // A template's text shows whole, up to seven lines, before it scrolls.
-            prefilled === undefined ? 'h-[5lh]' : 'max-h-[7lh] min-h-[5lh] [field-sizing:content]'
+            prefilled === undefined ? 'h-[4lh]' : 'max-h-[7lh] min-h-[4lh] [field-sizing:content]'
           )}
-          rows={5}
+          rows={4}
           autoComplete="off"
           aria-label={t('bots.new.purposeLabel', 'Identity')}
           aria-invalid={tooLong || undefined}

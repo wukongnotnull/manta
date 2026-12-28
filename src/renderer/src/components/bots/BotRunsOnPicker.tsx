@@ -174,6 +174,7 @@ export function BotRunsOnPicker({
               key={host.hostId}
               hostId={host.hostId}
               model={model}
+              triggerStyle="filled"
               choices={choices.length ? choices : [chosen]}
               value={setup}
               onChange={onSetupChange}

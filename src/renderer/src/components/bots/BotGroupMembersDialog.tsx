@@ -1,5 +1,4 @@
 import { botErrorText } from './bot-presentation'
-import { translate } from '@/i18n/i18n'
 import { botRefKey } from '@/lib/bot-hosts'
 import { callBotGroupRpc } from '@/lib/bot-group-rpc'
 import { useTranslate } from '@/i18n/use-translate'
@@ -24,7 +23,6 @@ import { useBots } from '@/lib/bot-catalog'
 import { refreshBotGroups } from '@/lib/bot-group-list'
 import { openCreatedBotGroup } from './bot-create-open'
 import type { BotGroup } from '../../../../shared/bots/bot-group'
-import { sliceAtCodeUnitLimit } from '../../../../shared/text/surrogate-safe-text-slice'
 import type { Bot } from '../../../../shared/bot-types'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { BotGroupMemberHostGroup, BotGroupMemberRow } from './BotGroupMemberRow'
@@ -35,14 +33,15 @@ import { BotGroupFaceCluster } from './BotGroupFaceCluster'
 import {
   blocksPick,
   groupMemberKeys,
+  groupMissingText,
   isRelayedWslBotHost,
   remoteRoster,
+  suggestGroupName,
   withUnlistedMembers
 } from './bot-group-members-dialog-roster'
 import {
   BOT_GROUP_NAME_MAX_LENGTH,
   botGroupMissing,
-  botGroupNameSuggestion,
   botGroupPickOrder,
   botGroupUnchanged
 } from '../../../../shared/bots/bot-group-pick'
@@ -107,7 +106,7 @@ export function BotGroupMembersDialog({
     ? group
       ? t('bots.groups.needsLocalBot', 'This group needs at least one bot on this computer.')
       : t('bots.groups.pickLocalBot', 'Pick a bot on this computer')
-    : missingText(botGroupMissing(order.length, name, group !== undefined))
+    : groupMissingText(botGroupMissing(order.length, name, group !== undefined))
   // Editing saves only a real change: a new name, or other members or order.
   const unchanged =
     group !== undefined && botGroupUnchanged({ name: group.name, botIds: savedKeys }, name, order)
@@ -225,8 +224,8 @@ export function BotGroupMembersDialog({
   useImperativeHandle(dismissRef, () => dismiss)
   const body = (
     <>
-      <DialogHeader className={group ? undefined : 'shrink-0 text-left'}>
-        <DialogTitle size={group ? 'default' : 'compact'} className={group ? undefined : 'mr-6'}>
+      <DialogHeader className="-mx-5 shrink-0 border-b border-border px-5 pb-3.5 text-left">
+        <DialogTitle className="mr-6 text-[15px] font-semibold">
           {group
             ? t('bots.groups.manageMembers', 'Manage members')
             : t('bots.groups.newGroup', 'New group')}
@@ -242,10 +241,10 @@ export function BotGroupMembersDialog({
           <BotGroupFaceCluster members={picked} />
         </div>
       ) : null}
-      <div className={group ? undefined : '-mb-2.5 shrink-0'}>
-        <div className={group ? undefined : 'flex items-center gap-2'}>
+      <div className={group ? undefined : 'shrink-0'}>
+        <div className={group ? undefined : 'flex items-center gap-2.5'}>
           {!group ? (
-            <div className="grid size-9.5 shrink-0 place-items-center rounded-md border border-input bg-input/30">
+            <div className="grid size-9 shrink-0 place-items-center rounded-lg bg-control-field text-muted-foreground">
               <BotGroupFaceCluster members={picked} compact />
             </div>
           ) : null}
@@ -254,7 +253,12 @@ export function BotGroupMembersDialog({
           </Label>
           <Input
             id="bot-group-name"
-            variant={group ? 'heading' : 'name'}
+            variant={group ? 'heading' : 'default'}
+            className={
+              group
+                ? undefined
+                : 'h-9 rounded-lg border-transparent bg-control-field px-3 text-[13px] font-medium shadow-none placeholder:font-normal focus-visible:border-transparent focus-visible:shadow-control-focus focus-visible:ring-0'
+            }
             ref={nameRef}
             data-bot-dialog-name=""
             autoFocus={!dismissRef && !group}
@@ -275,7 +279,7 @@ export function BotGroupMembersDialog({
       </div>
       {/* Size the picker in the dialog grid so a wrapped error still leaves room to scroll it. */}
       <div className={group ? undefined : 'contents'}>
-        <div className={group ? undefined : '-mb-2 grid gap-1.5'}>
+        <div className={group ? undefined : '-mb-1.5 grid gap-1.5'}>
           <div
             className={
               group
@@ -283,7 +287,9 @@ export function BotGroupMembersDialog({
                 : 'flex items-center justify-between gap-2'
             }
           >
-            <Label id="bot-group-members">{t('bots.groups.members', 'Members')}</Label>
+            <Label id="bot-group-members" variant="settings">
+              {t('bots.groups.members', 'Members')}
+            </Label>
             <span className="text-xs text-muted-foreground tabular-nums">
               {selected.length > 0
                 ? t('bots.groups.picked', '{{count}} picked', { count: selected.length })
@@ -354,7 +360,11 @@ export function BotGroupMembersDialog({
         </p>
       ) : null}
       <DialogFooter
-        className={group ? 'items-center' : 'shrink-0 flex-row flex-wrap items-center justify-end'}
+        className={
+          group
+            ? '-mx-5 items-center border-t border-border px-5 pt-3.5'
+            : '-mx-5 shrink-0 flex-row flex-wrap items-center justify-end border-t border-border px-5 pt-3.5'
+        }
       >
         {group ? (
           <Button
@@ -392,27 +402,4 @@ export function BotGroupMembersDialog({
   )
 }
 
-/** The shared suggestion, in this client's words. */
-export function suggestGroupName(names: readonly string[]): string | null {
-  const suggestion = botGroupNameSuggestion(names)
-  if (!suggestion) {
-    return null
-  }
-  const text =
-    suggestion.key === 'suggestTwo'
-      ? translate('bots.groups.suggestTwo', '{{a}} & {{b}}', suggestion.values)
-      : suggestion.key === 'suggestThree'
-        ? translate('bots.groups.suggestThree', '{{a}}, {{b}} & {{c}}', suggestion.values)
-        : translate('bots.groups.suggestMore', '{{a}}, {{b}} & {{count}} more', suggestion.values)
-  return sliceAtCodeUnitLimit(text, BOT_GROUP_NAME_MAX_LENGTH)
-}
-
-function missingText(missing: ReturnType<typeof botGroupMissing>): string | null {
-  return missing === 'pickTwo'
-    ? translate('bots.groups.pickTwo', 'Pick 2 or more bots')
-    : missing === 'pickOne'
-      ? translate('bots.groups.pickOne', 'Pick a bot')
-      : missing === 'nameIt'
-        ? translate('bots.groups.nameIt', 'Name the group')
-        : null
-}
+export { suggestGroupName }

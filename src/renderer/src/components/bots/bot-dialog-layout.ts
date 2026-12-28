@@ -40,10 +40,10 @@ export function newBotDialogLayout(mode: 'sidebar' | 'wide' | 'default'): Conten
 export function groupDialogLayout(editing: boolean, sidebar = false): ContentProps {
   return {
     scrollable: true,
-    density: editing ? 'default' : 'compact',
+    density: 'default',
     className: cn(
-      'sm:max-w-md',
-      !editing && 'w-[calc(100%-2rem)] max-w-md grid-rows-[auto_auto_auto_minmax(3.5rem,1fr)]',
+      'gap-3.5 p-5 sm:max-w-[460px]',
+      !editing && 'w-[calc(100%-2rem)] grid-rows-[auto_auto_auto_minmax(3.5rem,1fr)]',
       sidebar &&
         (editing
           ? 'has-[>[data-bot-dialog-pending]]:h-160'

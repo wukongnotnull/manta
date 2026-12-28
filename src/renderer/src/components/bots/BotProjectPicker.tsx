@@ -202,8 +202,9 @@ export function BotProjectPicker({
     <div className="flex min-w-0 items-center">
       <Popover open={open} onOpenChange={setOpen}>
         {selectedProject ? (
-          <span className="inline-flex h-7 max-w-full items-center gap-1 rounded-full border border-border bg-muted/50 pr-1 pl-2.5 text-xs font-medium text-foreground">
+          <span className="inline-flex h-7 max-w-full items-center gap-1 rounded-lg bg-control-field pr-1 pl-2.5 text-xs font-medium text-foreground">
             <PopoverTrigger asChild>
+              {/* oxlint-disable-next-line manta/shared-controls -- composite chip trigger beside sibling remove button. */}
               <button
                 type="button"
                 disabled={disabled}
@@ -213,19 +214,26 @@ export function BotProjectPicker({
                 <span className="truncate">{selectedProject.displayName}</span>
               </button>
             </PopoverTrigger>
+            {/* oxlint-disable-next-line manta/shared-controls -- compact size-5 clear control inside project chip. */}
             <button
               type="button"
               disabled={disabled}
               aria-label={t('bots.new.removeProject', 'Remove project')}
               onClick={() => onChange(null)}
-              className="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+              className="inline-flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
             >
               <X className="size-3" />
             </button>
           </span>
         ) : (
           <PopoverTrigger asChild>
-            <Button type="button" disabled={disabled} variant="outline" size="pill">
+            <Button
+              type="button"
+              disabled={disabled}
+              variant="secondary"
+              size="xs"
+              className="h-7 rounded-lg bg-control-field px-2.5 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
               <Plus className="size-3.5" />
               <span>{t('bots.new.linkProject', 'Link to a project')}</span>
             </Button>

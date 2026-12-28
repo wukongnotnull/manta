@@ -42,13 +42,17 @@ export function NewBotDialogFooter({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <DialogFooter className="mt-0 shrink-0">
-      {onTemplate ? (
-        <Button type="button" variant="ghost" size="sm" disabled={creating} onClick={onTemplate}>
-          <LayoutTemplate aria-hidden />
-          {t('bots.new.fromTemplate', 'Template')}
-        </Button>
-      ) : null}
+    <DialogFooter
+      className="-mx-5 mt-0 shrink-0 border-t border-border px-5 pt-3.5"
+      start={
+        onTemplate ? (
+          <Button type="button" variant="ghost" size="sm" disabled={creating} onClick={onTemplate}>
+            <LayoutTemplate aria-hidden />
+            {t('bots.new.fromTemplate', 'Template')}
+          </Button>
+        ) : undefined
+      }
+    >
       {shareSource ? (
         <NewBotShareBack source={shareSource} onBack={onShareBack} disabled={creating} />
       ) : null}

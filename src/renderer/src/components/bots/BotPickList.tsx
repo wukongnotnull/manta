@@ -43,7 +43,11 @@ export function BotPickFilter({
       <Input
         density="compact"
         inset={compact ? 'wideLeadingIcon' : 'leadingIcon'}
-        className={compact ? 'h-8.5' : undefined}
+        className={
+          compact
+            ? 'h-8 rounded-lg border-transparent bg-control-field shadow-none focus-visible:border-transparent focus-visible:shadow-control-focus focus-visible:ring-0'
+            : undefined
+        }
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onFocus={onFocus}
@@ -75,7 +79,7 @@ export function BotPickRows({
       className={cn(
         'scrollbar-sleek flex flex-col overflow-y-auto',
         compact
-          ? 'min-h-0 max-h-58 rounded-md border border-border p-1'
+          ? 'min-h-0 max-h-58 gap-0.5 rounded-xl bg-control-field/55 p-1 ring-[0.5px] ring-border/70'
           : '-mx-1.5 max-h-75 gap-0.5 px-1.5 py-0.5'
       )}
     >
@@ -133,10 +137,10 @@ export function BotPickRow({
       data-worktree-card-surface={indicator === 'badge' ? '' : undefined}
       data-worktree-card-selected={indicator === 'badge' && on ? '' : undefined}
       className={cn(
-        'flex w-full items-center border border-transparent px-2 text-left outline-none transition-[background-color,border-color,box-shadow] duration-150 focus-visible:shadow-control-focus disabled:opacity-50',
+        'flex w-full items-center border border-transparent text-left outline-none transition-[background-color,border-color,box-shadow] duration-150 focus-visible:shadow-control-focus disabled:opacity-50',
         indicator === 'checkbox'
-          ? 'h-11 shrink-0 gap-2 rounded-md hover:bg-accent focus-visible:ring-inset aria-checked:bg-accent'
-          : 'worktree-sidebar-card-hover gap-2.5 rounded-lg py-1.5'
+          ? 'h-10 shrink-0 gap-2.5 rounded-lg px-2.5 hover:bg-accent/70 focus-visible:ring-inset aria-checked:bg-accent'
+          : 'worktree-sidebar-card-hover gap-2.5 rounded-lg px-2 py-1.5'
       )}
     >
       <span className="relative shrink-0">
@@ -166,8 +170,10 @@ export function BotPickRow({
         <span
           aria-hidden
           className={cn(
-            'flex size-4 shrink-0 items-center justify-center rounded-sm border',
-            on ? 'border-primary bg-primary text-primary-foreground' : 'border-muted-foreground'
+            'flex size-4 shrink-0 items-center justify-center rounded-[5px] border transition-colors',
+            on
+              ? 'border-primary bg-primary text-primary-foreground'
+              : 'border-border-strong bg-background/80'
           )}
         >
           {on ? (

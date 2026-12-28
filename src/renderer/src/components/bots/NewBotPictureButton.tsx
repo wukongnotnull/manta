@@ -97,20 +97,20 @@ export function NewBotPictureButton({
               disabled={disabled}
               aria-label={t('bots.new.changePicture', 'Change picture')}
               aria-describedby={showReading ? readingId : undefined}
-              className="group/picture relative size-16 shrink-0 cursor-pointer rounded-[18px] outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default"
+              className="group/picture relative size-14 shrink-0 cursor-pointer rounded-2xl outline-none focus-visible:shadow-control-focus disabled:cursor-default"
             >
               {parsedMascot?.kind === 'mascot' ? (
                 <BotMascotBitmapTile
                   id={parsedMascot.id}
                   color={picture.color}
-                  className="size-16 rounded-[inherit] shadow-[0_0_0_3px_var(--dialog-surface)] transition-[filter] group-hover/picture:brightness-95"
+                  className="size-14 rounded-[inherit] transition-[filter] group-hover/picture:brightness-95"
                 />
               ) : (
                 <BotAvatarTile
                   src={picture.src}
                   outfit={picture.outfitArt}
                   fallback=""
-                  className="size-16 rounded-[inherit] shadow-[0_0_0_3px_var(--dialog-surface)] transition-[filter] group-hover/picture:brightness-95"
+                  className="size-14 rounded-[inherit] transition-[filter] group-hover/picture:brightness-95"
                 />
               )}
               {line.kind === 'drop' ? (

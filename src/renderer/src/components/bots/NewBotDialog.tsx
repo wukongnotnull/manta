@@ -20,7 +20,7 @@ import { BOT_NAME_MAX_LENGTH, type Bot } from '../../../../shared/bot-types'
 import { botCreateErrorMessage } from './bot-presentation'
 import { useBotNameError } from './use-bot-name-error'
 import { BotRunsOnPicker } from './BotRunsOnPicker'
-import { NewBotDialogFooter, NewBotTopBand } from './NewBotDialogFooter'
+import { NewBotDialogFooter } from './NewBotDialogFooter'
 import { BotImportNudge } from './BotImportNudge'
 import { openCreatedBot } from './bot-create-open'
 import { NewBotPictureButton } from './NewBotPictureButton'
@@ -34,15 +34,12 @@ import { botAgentChoices } from '../../../../shared/bots/bot-agent-choices'
 import { proposalCreateParams } from '../../../../shared/bots/bot-proposal'
 import { BOTS_TEMPLATES_RUNTIME_CAPABILITY } from '../../../../shared/bot-runtime-capabilities'
 import { useBotHostHas } from '@/lib/bot-host-status'
-import { DEFAULT_BOT_AVATAR_COLOR } from '../../../../shared/bots/bot-avatar-color'
 import { botTemplate, type BotTemplateSkill } from '../../../../shared/bots/bot-templates'
 import { botTemplateWord } from '../../../../shared/bots/bot-template-text'
 import { NewBotTemplateParts } from './NewBotTemplateParts'
 import { NewBotProposalFields, NewBotTakesOver } from './NewBotProposalFields'
 import { NewBotPurposeField } from './NewBotPurposeField'
-import { BARE_HEADING_CLASS } from './new-bot-bare-fields'
 import { openBotTemplates } from './templates/bot-templates-open'
-import { pictureTintFor } from './avatar-picture-tint'
 import {
   canonicalDraft,
   draftOf,
@@ -277,16 +274,14 @@ export function NewBotDialogBody({
   const shownOrigin = useShareOrigin(fromShare) ?? origin
   const pictureButton = { picture, intake, submitted, generate: face, disabled: creating }
   const showTemplateLink = !proposal && !fromShare && !fromTemplates && !name && !draft.purpose
-  const band = picture.shownUpload
-    ? pictureTintFor(picture.shownUpload)
-    : (picture.color ?? DEFAULT_BOT_AVATAR_COLOR)
 
   useImperativeHandle(dismissRef, () => () => handleOpenChange(false))
   const body = (
     <>
-      <NewBotTopBand band={band} />
-      <DialogHeader>
-        <DialogTitle>{t('bots.new.title', 'New bot')}</DialogTitle>
+      <DialogHeader className="-mx-5 border-b border-border px-5 pb-3.5">
+        <DialogTitle className="text-[15px] font-semibold">
+          {t('bots.new.title', 'New bot')}
+        </DialogTitle>
         {shownOrigin ? <DialogDescription>{shownOrigin}</DialogDescription> : null}
       </DialogHeader>
       <form
@@ -296,18 +291,18 @@ export function NewBotDialogBody({
         onSubmit={(event) => void handleSubmit(event)}
         onKeyDown={handleScreenFormSubmitKey}
       >
-        <div className="-mx-5 -mt-1 min-h-0 space-y-4 overflow-x-hidden overflow-y-auto px-5 pt-1 scrollbar-sleek">
+        <div className="-mx-5 min-h-0 space-y-3.5 overflow-x-hidden overflow-y-auto px-5 pt-0.5 scrollbar-sleek">
           {onImport && hostId === LOCAL_EXECUTION_HOST_ID ? (
             <BotImportNudge open={open} onImport={() => leaveDialog(onImport)} />
           ) : null}
-          <div className="space-y-3 pt-1">
+          <div className="space-y-3">
             <NewBotPictureButton {...pictureButton} onLeaveForSettings={leaveDialog}>
               <ImeInput
                 ref={nameRef}
                 data-bot-dialog-name=""
                 className={cn(
-                  BARE_HEADING_CLASS,
-                  'aria-invalid:px-2 aria-invalid:ring-1 aria-invalid:ring-destructive aria-invalid:outline-destructive'
+                  'h-9 w-full min-w-0 truncate rounded-lg border border-transparent bg-control-field px-3 text-[13px] font-medium text-foreground transition-shadow outline-none placeholder:font-normal placeholder:text-muted-foreground focus-visible:shadow-control-focus',
+                  'aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/30'
                 )}
                 aria-label={t('bots.new.name', 'Name')}
                 {...nameField.props}

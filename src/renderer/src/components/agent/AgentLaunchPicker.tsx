@@ -74,6 +74,7 @@ export const AgentLaunchPicker = memo(
     setupDisabled: disableSetup,
     selectAgentOnTab,
     variant,
+    triggerStyle,
     portalContainer,
     emptyLabel,
     cli,
@@ -112,6 +113,7 @@ export const AgentLaunchPicker = memo(
     /** Apply agent tabs directly and omit the launch surface footer. */
     selectAgentOnTab?: boolean
     variant?: AgentPickerRailVariant
+    triggerStyle?: 'outline' | 'filled'
     portalContainer?: HTMLElement | null
     emptyLabel?: string
     /** True when this launch is the terminal, so the closed field says "(CLI)". */
@@ -298,6 +300,7 @@ export const AgentLaunchPicker = memo(
           <AgentLaunchPickerTrigger
             triggerRef={trigger}
             inline={inline}
+            triggerStyle={triggerStyle}
             triggerName={triggerName}
             disabled={disabled}
             open={open}
