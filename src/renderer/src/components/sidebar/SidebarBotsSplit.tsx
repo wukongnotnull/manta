@@ -194,10 +194,10 @@ export function SidebarBotsSplit({
           aria-valuenow={savedHeight ?? SIDEBAR_BOTS_MIN_HEIGHT}
           aria-label={t('sidebar.botsSplit.resize', 'Resize bots and projects')}
           data-sidebar-bots-resize-handle=""
+          data-resizing={isResizing ? 'true' : undefined}
           className={cn(
-            'group absolute inset-x-0 z-10 h-2 scroll-my-0.5 cursor-row-resize outline-none focus-visible:bg-ring/10',
-            projectsFirst ? '-top-1' : '-bottom-1',
-            isResizing && 'bg-ring/10'
+            'group absolute inset-x-0 z-10 h-2 scroll-my-0.5 cursor-row-resize outline-none',
+            projectsFirst ? '-top-1' : '-bottom-1'
           )}
           onMouseDown={startResize}
           onFocus={(event) => {
@@ -235,11 +235,15 @@ export function SidebarBotsSplit({
             event.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'instant' })
           }}
         >
-          {/* The seam line shows only on hover/focus, as the drag affordance. */}
+          {/* Matches split-view gutter handles: hidden at rest, short centered 36x2px clay pill on hover/drag. */}
           <div
+            aria-hidden="true"
             className={cn(
-              'absolute inset-x-0 h-px bg-transparent transition-colors group-hover:bg-worktree-sidebar-ring group-active:bg-worktree-sidebar-ring group-focus-visible:bg-worktree-sidebar-ring',
-              projectsFirst ? 'top-0.75' : 'bottom-0.75'
+              'pointer-events-none absolute top-1/2 left-1/2 h-0.5 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-120 ease-out motion-reduce:transition-none',
+              'group-focus-visible:bg-muted-foreground group-focus-visible:opacity-100',
+              'group-hover:bg-[var(--split-divider-setting,var(--cds-clay))] group-hover:opacity-100 group-active:bg-[var(--split-divider-setting,var(--cds-clay))] group-active:opacity-100',
+              isResizing &&
+                'bg-[var(--split-divider-setting,var(--cds-clay))] opacity-100 transition-none'
             )}
           />
         </div>
