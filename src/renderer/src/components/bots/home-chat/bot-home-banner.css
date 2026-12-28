@@ -2,20 +2,20 @@
 [data-bot-home-banner] {
   display: none;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
-  max-width: min(260px, calc(100cqi - 10rem));
-  height: 30px;
-  padding: 0 12px 0 7px;
+  max-width: min(280px, calc(100cqi - 10rem));
+  height: 36px;
+  padding: 0 15px 0 9px;
   border: 0;
   border-radius: 9999px;
   background: var(--notice-surface);
   color: var(--popover-foreground);
   box-shadow: var(--bot-home-banner-shadow);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
-  line-height: 18px;
+  line-height: 20px;
   cursor: pointer;
   pointer-events: auto;
   transition:

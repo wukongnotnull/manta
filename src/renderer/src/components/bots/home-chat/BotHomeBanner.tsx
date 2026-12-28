@@ -29,7 +29,7 @@ export function BotHomeBanner({
   const t = useTranslate()
   const content = (
     <>
-      <BotAvatar bot={bot} className="size-5 shrink-0 text-3xs" />
+      <BotAvatar bot={bot} className="size-6 shrink-0 text-xs" />
       <span data-bot-home-banner-name="">{bot.name}</span>
       {note ? (
         <span data-bot-home-banner-note="" className="shrink-0 font-normal text-muted-foreground">
