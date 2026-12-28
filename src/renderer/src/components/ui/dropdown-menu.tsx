@@ -13,13 +13,15 @@ import { useMenuPointerHighlight } from './menu-pointer-highlight'
 import { MENU_SURFACE_CLASS } from './menu-surface'
 import { SECURITY_SURFACE_CLASS } from './security-surface'
 import {
-  MENU_ITEM_INDICATOR_CLASS,
+  MENU_CHECKBOX_BOX_CLASS,
   MENU_LABEL_CLASS,
+  MENU_RADIO_INDICATOR_CLASS,
   MENU_SHORTCUT_CLASS,
   MENU_SUB_TRIGGER_CHEVRON_CLASS,
   MenuDensityProvider,
-  menuIndicatorItemVariants,
+  menuCheckboxItemVariants,
   menuItemVariants,
+  menuRadioItemVariants,
   menuSeparatorVariants,
   menuSubTriggerVariants,
   useMenuDensity,
@@ -185,16 +187,16 @@ function DropdownMenuCheckboxItem({
   return (
     <DropdownMenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
-      className={cn(menuIndicatorItemVariants({ density: rowDensity }), className)}
+      className={cn(menuCheckboxItemVariants({ density: rowDensity }), className)}
       checked={checked}
       {...props}
     >
-      <span className={MENU_ITEM_INDICATOR_CLASS}>
+      <span className={MENU_CHECKBOX_BOX_CLASS} aria-hidden="true">
         <DropdownMenuPrimitive.ItemIndicator>
           {checked === 'indeterminate' ? (
-            <Minus className="size-3.5" />
+            <Minus className="size-2.5" weight="bold" />
           ) : (
-            <Check className="size-3.5" />
+            <Check className="size-2.5" weight="bold" />
           )}
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
@@ -213,7 +215,7 @@ function DropdownMenuRadioItem({
   className,
   children,
   density,
-  indicator = 'dot',
+  indicator = 'check',
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem> & {
   density?: MenuDensity
@@ -223,19 +225,19 @@ function DropdownMenuRadioItem({
   return (
     <DropdownMenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
-      className={cn(menuIndicatorItemVariants({ density: rowDensity }), className)}
+      className={cn(menuRadioItemVariants({ density: rowDensity }), className)}
       {...props}
     >
-      <span className={MENU_ITEM_INDICATOR_CLASS}>
+      {children}
+      <span className={MENU_RADIO_INDICATOR_CLASS}>
         <DropdownMenuPrimitive.ItemIndicator>
-          {indicator === 'check' ? (
-            <Check className="size-3.5" />
-          ) : (
+          {indicator === 'dot' ? (
             <Circle className="size-2 fill-current" />
+          ) : (
+            <Check className="size-3.5" />
           )}
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
-      {children}
     </DropdownMenuPrimitive.RadioItem>
   )
 }

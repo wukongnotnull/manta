@@ -24,10 +24,10 @@ const ROW_DENSITY = {
   comfortable: 'h-[30px] px-2 py-0'
 } as const
 
-const INDICATOR_ROW_DENSITY = {
-  default: 'pr-2 pl-8 py-1.5',
-  compact: 'pr-2 pl-8 py-1',
-  comfortable: 'h-[30px] pr-2 pl-8 py-0'
+const RADIO_ROW_DENSITY = {
+  default: 'pr-7 pl-2 py-1.5',
+  compact: 'pr-7 pl-2 py-1',
+  comfortable: 'h-[30px] pr-7 pl-2 py-0'
 } as const
 
 const ROW_BASE =
@@ -63,17 +63,29 @@ export const menuItemVariants = cva(
   }
 )
 
-/** Checkbox and radio rows: inset to leave room for the indicator at the left edge. */
-export const menuIndicatorItemVariants = cva(
-  ['relative', ROW_BASE, ROW_FOCUS, ROW_DISABLED, "[&_svg:not([class*='size-'])]:size-3.5"],
+/** Checkbox rows: leading 14px box (manta-ui .manta-menu-checkbox) inline with the label. */
+export const menuCheckboxItemVariants = cva(
+  ['group/checkbox-item relative', ROW_BASE, ROW_FOCUS, ROW_DISABLED],
   {
-    variants: { density: INDICATOR_ROW_DENSITY },
+    variants: { density: ROW_DENSITY },
     defaultVariants: { density: 'default' }
   }
 )
 
-export const MENU_ITEM_INDICATOR_CLASS =
-  'pointer-events-none absolute left-2 flex size-3.5 items-center justify-center'
+export const MENU_CHECKBOX_BOX_CLASS =
+  'pointer-events-none my-px flex size-3.5 shrink-0 items-center justify-center rounded-[4px] border border-input bg-card text-background transition-colors duration-100 group-data-[state=checked]/checkbox-item:border-foreground group-data-[state=checked]/checkbox-item:bg-foreground group-data-[state=indeterminate]/checkbox-item:border-foreground group-data-[state=indeterminate]/checkbox-item:bg-foreground'
+
+/** Radio rows: label aligned on the left with a trailing check mark on the right (manta-ui). */
+export const menuRadioItemVariants = cva(
+  ['relative', ROW_BASE, ROW_FOCUS, ROW_DISABLED, "[&_svg:not([class*='size-'])]:size-3.5"],
+  {
+    variants: { density: RADIO_ROW_DENSITY },
+    defaultVariants: { density: 'default' }
+  }
+)
+
+export const MENU_RADIO_INDICATOR_CLASS =
+  'pointer-events-none absolute right-2 flex size-3.5 items-center justify-center text-foreground'
 
 export const menuSubTriggerVariants = cva([ROW_BASE, 'data-[inset]:pl-8', ROW_ICON], {
   variants: {
@@ -118,7 +130,7 @@ export const menuSeparatorVariants = cva('h-px bg-menu-separator', {
 export const MENU_SHORTCUT_CLASS =
   'ml-auto shrink-0 whitespace-nowrap pl-4 tracking-normal text-muted-foreground'
 
-export const MENU_SUB_TRIGGER_CHEVRON_CLASS = 'ml-auto size-3.5 text-current opacity-70'
+export const MENU_SUB_TRIGGER_CHEVRON_CLASS = 'ml-auto size-3 text-muted-foreground'
 
 export const MENU_SWATCH_ITEM_CLASS =
   'relative flex h-4 w-4 min-w-4 shrink-0 cursor-pointer items-center justify-center rounded-full border p-0 outline-hidden select-none transition-transform duration-150 hover:scale-110 focus:scale-110 focus-visible:ring-[1.5px] focus-visible:ring-ring focus-visible:ring-offset-[1.5px] focus-visible:ring-offset-popover motion-reduce:transition-none data-[selected=true]:ring-[1.5px] data-[selected=true]:ring-foreground/80 data-[selected=true]:ring-offset-[1.5px] data-[selected=true]:ring-offset-popover data-[empty=true]:border-muted-foreground/50 data-[empty=true]:bg-transparent data-[empty=false]:border-transparent'

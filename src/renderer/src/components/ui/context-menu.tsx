@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { CaretRight as ChevronRightIcon, Circle as CircleIcon } from '@phosphor-icons/react'
+import { Check, CaretRight as ChevronRightIcon } from '@phosphor-icons/react'
 import * as ContextMenuPrimitive from 'radix-ui/context-menu'
 
 import { usePortalContainer } from './portal-container-context'
@@ -12,14 +12,14 @@ import { keepItemFromStealingFocus } from './menu-item-focus-guard'
 import { useMenuPointerHighlight } from './menu-pointer-highlight'
 import { MENU_SURFACE_CLASS } from './menu-surface'
 import {
-  MENU_ITEM_INDICATOR_CLASS,
   MENU_LABEL_CLASS,
+  MENU_RADIO_INDICATOR_CLASS,
   MENU_SHORTCUT_CLASS,
   MENU_SUB_TRIGGER_CHEVRON_CLASS,
   MENU_SWATCH_ITEM_CLASS,
   MenuDensityProvider,
-  menuIndicatorItemVariants,
   menuItemVariants,
+  menuRadioItemVariants,
   menuSeparatorVariants,
   menuSubTriggerVariants,
   useMenuDensity,
@@ -210,15 +210,15 @@ function ContextMenuRadioItem({
   return (
     <ContextMenuPrimitive.RadioItem
       data-slot="context-menu-radio-item"
-      className={cn(menuIndicatorItemVariants({ density: rowDensity }), className)}
+      className={cn(menuRadioItemVariants({ density: rowDensity }), className)}
       {...props}
     >
-      <span className={MENU_ITEM_INDICATOR_CLASS}>
+      {children}
+      <span className={MENU_RADIO_INDICATOR_CLASS}>
         <ContextMenuPrimitive.ItemIndicator>
-          <CircleIcon className="size-2 fill-current" />
+          <Check className="size-3.5" />
         </ContextMenuPrimitive.ItemIndicator>
       </span>
-      {children}
     </ContextMenuPrimitive.RadioItem>
   )
 }

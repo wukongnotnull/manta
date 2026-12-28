@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import { redactKagiSessionToken } from '../../../../../shared/browser/navigation/browser-url'
 import type { BrowserPageContextMenuState } from '../describe-page/browser-page-types'
+import { cn } from '@/lib/class-names'
+import { MENU_SURFACE_CLASS } from '@/components/ui/menu-surface'
 import {
   BrowserPageContextMenuItems,
   type BrowserPageContextMenuActions
@@ -220,7 +222,7 @@ export function RemoteBrowserPageContextMenu({
         role="menu"
         data-testid="remote-browser-context-menu"
         style={{ left: contextMenu.x, top: contextMenu.y }}
-        className="fixed z-50 min-w-[13rem] overflow-hidden rounded-[11px] border border-floating-border bg-floating-surface p-1 text-popover-foreground shadow-[0_16px_36px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl dark:shadow-[0_20px_44px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.04)]"
+        className={cn('fixed z-50 min-w-[13rem] overflow-hidden', MENU_SURFACE_CLASS)}
       >
         <BrowserPageContextMenuItems
           menu={contextMenu}

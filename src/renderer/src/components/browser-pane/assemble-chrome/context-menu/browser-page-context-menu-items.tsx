@@ -17,7 +17,7 @@ import { BrowserPageExtensionMenuItems } from '../extensions/browser-page-extens
 
 // Programmatic menu focus represents keyboard navigation, so use focus rather than focus-visible.
 const MENU_ITEM_CLASS =
-  'relative flex w-full cursor-default items-center gap-2 rounded-[7px] px-2 py-0.5 text-[12px] leading-5 font-medium outline-none select-none hover:bg-black/8 focus:bg-black/8 disabled:pointer-events-none disabled:opacity-50 dark:hover:bg-white/14 dark:focus:bg-white/14'
+  'relative flex w-full cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-footnote leading-4 font-normal outline-none select-none hover:bg-control-ghost-hover focus:bg-control-ghost-hover disabled:pointer-events-none disabled:opacity-40'
 
 const SEARCH_LABEL_MAX_CHARS = 32
 
@@ -290,7 +290,9 @@ export function BrowserPageContextMenuItems(
     <>
       {sections.map((section, sectionIndex) => (
         <Fragment key={sectionIndex}>
-          {sectionIndex > 0 ? <hr className="my-1 h-px border-0 bg-border/70" /> : null}
+          {sectionIndex > 0 ? (
+            <hr className="mx-1 my-[3px] h-px border-0 bg-menu-separator" />
+          ) : null}
           {/* Why here: Chrome lists extension items last, just above Inspect. */}
           {extensionMenu && sectionIndex === sections.length - 1 ? (
             <>
@@ -301,7 +303,7 @@ export function BrowserPageContextMenuItems(
                 itemClassName={MENU_ITEM_CLASS}
                 onDone={props.onClose}
               />
-              <hr className="my-1 h-px border-0 bg-border/70" />
+              <hr className="mx-1 my-[3px] h-px border-0 bg-menu-separator" />
             </>
           ) : null}
           {section.map((menuItem, itemIndex) => (
