@@ -38,8 +38,8 @@ export function BotMascotSvg({
   const blush = resolveBotAvatarBlushStyle(fill)
   const lightFill = isLightBotAvatarColor(fill)
   const darkFill = isDarkBotAvatarColor(fill)
-  // Fill the tile generously so characters stay plump and legible even at 20px–36px sidebar sizes.
-  const contentScale = variant === 'tile' ? 0.98 : selected ? 0.96 : 1.03
+  // Fill the slot generously since characters now float transparently with no background box.
+  const contentScale = variant === 'tile' ? 1.06 : selected ? 0.96 : 1.04
 
   const renderShapeLayer = (stroke?: { color: string; widthAdd: number }): React.JSX.Element => {
     if (shape.path) {

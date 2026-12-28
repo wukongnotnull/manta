@@ -45,7 +45,7 @@ export async function readBotMascotSvg(
   color: string | null,
   _outfit?: BotOutfitLayer
 ): Promise<string | null> {
-  return buildBotAvatarSvgMarkup(id, color, { withBackdrop: true })
+  return buildBotAvatarSvgMarkup(id, color, { withBackdrop: false })
 }
 
 export type BotPictureSize = 'small' | 'large'
@@ -77,7 +77,7 @@ function cachedSvgDataUrl(id: BotMascotId, color: string | null | undefined): st
     return hit
   }
   const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
-    buildBotAvatarSvgMarkup(id, resolved, { withBackdrop: true })
+    buildBotAvatarSvgMarkup(id, resolved, { withBackdrop: false })
   )}`
   svgDataUrlCache.set(key, url)
   const oldest = svgDataUrlCache.keys().next()

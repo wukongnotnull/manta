@@ -1,4 +1,4 @@
-// Pure vector Grok-inspired mascot tile; renders instantaneously at any size without bitmap decode lag.
+// Pure vector Grok-inspired mascot tile; floats transparently at any size without bitmap decode lag.
 import type React from 'react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { cn } from '@/lib/class-names'
@@ -7,11 +7,7 @@ import type { MascotImageSlot } from './bot-mascot-look-stage-state'
 import type { BotOutfitSprite } from './bot-outfit-art'
 import type { BotMascotId } from '../../../../shared/bot-avatar'
 import type { BotAvatarOutfit } from '../../../../shared/bots/bot-avatar-outfit'
-import {
-  DEFAULT_BOT_AVATAR_COLOR,
-  isDarkBotAvatarColor,
-  isLightBotAvatarColor
-} from '../../../../shared/bots/bot-avatar-color'
+import { DEFAULT_BOT_AVATAR_COLOR } from '../../../../shared/bots/bot-avatar-color'
 import { BotMascotSvg } from './BotMascotSvg'
 
 /** Over a picture being replaced by one still being made. */
@@ -78,25 +74,6 @@ export function OutfitArt({
   )
 }
 
-function tileSurfaceStyle(fill: string): React.CSSProperties {
-  if (isLightBotAvatarColor(fill)) {
-    return {
-      backgroundColor: 'color-mix(in srgb, var(--foreground) 6%, var(--background))',
-      boxShadow: 'inset 0 0 0 0.5px color-mix(in srgb, var(--foreground) 12%, transparent)'
-    }
-  }
-  if (isDarkBotAvatarColor(fill)) {
-    return {
-      backgroundColor: 'color-mix(in srgb, var(--foreground) 8%, var(--background))',
-      boxShadow: 'inset 0 0 0 0.5px color-mix(in srgb, var(--foreground) 12%, transparent)'
-    }
-  }
-  return {
-    backgroundColor: `color-mix(in srgb, ${fill} 10%, var(--background))`,
-    boxShadow: `inset 0 0 0 0.5px color-mix(in srgb, ${fill} 20%, transparent)`
-  }
-}
-
 export function BotMascotBitmapTile({
   ref,
   id,
@@ -123,9 +100,9 @@ export function BotMascotBitmapTile({
     <span
       ref={ref}
       aria-hidden
-      style={{ ...tileSurfaceStyle(fill), ...style, forcedColorAdjust: 'none' }}
+      style={{ ...style, forcedColorAdjust: 'none' }}
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center overflow-hidden',
+        'relative inline-flex shrink-0 items-center justify-center bg-transparent',
         className
       )}
     >
