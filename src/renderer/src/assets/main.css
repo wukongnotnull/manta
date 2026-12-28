@@ -23,7 +23,7 @@
   font-display: swap;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    U+2000-2013, U+2016-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -34,7 +34,7 @@
   font-display: swap;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    U+2000-2013, U+2016-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -83,6 +83,25 @@
     U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
 
+/* The em dash is its own family so a Chinese or Japanese serif can draw it first (see --serif-tail). */
+@font-face {
+  font-family: 'Newsreader Dash';
+  src: url('./fonts/Newsreader-Variable-Latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2014-2015;
+}
+
+@font-face {
+  font-family: 'Newsreader Dash';
+  src: url('./fonts/Newsreader-Italic-Variable-Latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+2014-2015;
+}
+
 @font-face {
   font-family: 'Orca Nerd Font Symbols';
   src: url('./fonts/SymbolsNerdFontMono-Regular.woff2') format('woff2');
@@ -109,10 +128,8 @@
 
 /* Not inline: the chat root rescales these, so utilities must read the variables. */
 @theme {
-  /* Prototype serif face for page titles. Latin serifs precede the CJK ones, whose Cyrillic and Greek are poor. */
-  --font-prose:
-    'Anthropic Serif', 'Newsreader', 'Source Serif 4', ui-serif, Georgia, 'Times New Roman',
-    'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+  /* Prototype serif face for page titles; --serif-tail orders the system faces by the reader's language. */
+  --font-prose: var(--serif-latin), var(--serif-tail), serif;
   --font-serif: var(--font-prose);
   --text-control-xs: 0.71875rem;
   --text-footnote: 0.8125rem;
@@ -742,6 +759,47 @@
   --hairline: 1px;
 }
 
+/* The serif voice. Han, kana and hangul take the reader's own face: data-cjk-locale is the UI language's, else the system's. */
+:root {
+  --serif-latin: 'Anthropic Serif', 'Newsreader', 'Source Serif 4';
+  --serif-latin-rest: 'Newsreader Dash', ui-serif, Georgia, 'Times New Roman';
+  --serif-cjk-sc:
+    'Noto Serif SC', 'Source Han Serif SC', 'Noto Serif CJK SC', 'Songti SC', 'STSong';
+  --serif-cjk: var(--serif-cjk-sc);
+  --cjk-windows-sans: 'Microsoft YaHei';
+  /* Windows ships no outline Song, Mincho or Myeongjo face, so replies take its UI sans, not bitmap SimSun (#58476). */
+  --serif-cjk-body:
+    var(--serif-cjk), var(--cjk-windows-sans), 'Microsoft YaHei', 'Meiryo', 'Malgun Gothic';
+  /* Latin serifs lead: a CJK face's Cyrillic and Greek are poor. */
+  --serif-tail: var(--serif-latin-rest), var(--serif-cjk);
+  --chat-serif-tail: var(--serif-latin-rest), var(--serif-cjk-body);
+}
+
+:root[data-cjk-locale='zh-Hant'] {
+  --serif-cjk:
+    'Noto Serif TC', 'Source Han Serif TC', 'Noto Serif CJK TC', 'Songti TC', var(--serif-cjk-sc);
+  --cjk-windows-sans: 'Microsoft JhengHei';
+}
+
+:root[data-cjk-locale='ja'] {
+  --serif-cjk:
+    'Noto Serif JP', 'Source Han Serif JP', 'Noto Serif CJK JP', 'Hiragino Mincho ProN',
+    var(--serif-cjk-sc);
+  --cjk-windows-sans: 'Yu Gothic UI', 'Meiryo';
+}
+
+:root[data-cjk-locale='ko'] {
+  --serif-cjk:
+    'Noto Serif KR', 'Source Han Serif KR', 'Noto Serif CJK KR', 'AppleMyungjo', var(--serif-cjk-sc);
+  --cjk-windows-sans: 'Malgun Gothic';
+}
+
+/* Chinese and Japanese double the em dash, and only their own face draws the pair as one line. */
+:root:is([data-cjk-locale^='zh'], [data-cjk-locale='ja']) {
+  --serif-tail: var(--serif-cjk), var(--serif-latin-rest);
+  --chat-serif-tail: var(--serif-cjk-body), var(--serif-latin-rest);
+}
+
 @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
   :root {
     --hairline: 0.5px;
@@ -816,11 +874,7 @@
   --chat-composer-border-mix: 10%;
   --chat-selection-mix: 30%;
   --chat-content-max-width: 46rem;
-  /* --font-prose for replies, plus the Windows CJK faces so Han text never falls to bitmap SimSun (#58476). */
-  --chat-serif-font-family:
-    'Anthropic Serif', 'Newsreader', 'Source Serif 4', ui-serif, Georgia, 'Times New Roman',
-    'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'Microsoft YaHei', 'Meiryo',
-    'Malgun Gothic', serif;
+  --chat-serif-font-family: var(--serif-latin), var(--chat-serif-tail), serif;
   /* Why: unitless so each markdown surface multiplies it by its own font size; zoom keeps characters per line. */
   --markdown-reading-measure-em: 60;
   /* Why: another product's logo is drawn for a white backdrop in both themes. */

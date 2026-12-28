@@ -28,7 +28,7 @@ Idle rows are transparent. Use `bg-accent` for hover, `bg-selected` for a menu c
 
 ## Typography
 
-The default is `system-ui` with the reference's installed sans and CJK fallbacks. Keep user-selected fonts first. Use `font-mono` for code and literal paths; respect editor, terminal and [native chat](./styleguide/native-chat.md) overrides. The serif voice (`font-prose` titles and chat replies) is the bundled Newsreader (OFL); CJK text falls through to the system serif. Do not bundle proprietary typefaces.
+The default is `system-ui` with the reference's installed sans and CJK fallbacks. Keep user-selected fonts first. Use `font-mono` for code and literal paths; respect editor, terminal and [native chat](./styleguide/native-chat.md) overrides. The serif voice (`font-prose` titles and chat replies) is the bundled Newsreader (OFL). CJK text falls through to the system serif of the reader's language (`data-cjk-locale`: the UI language, else the system's), which also draws the em dash for Chinese and Japanese readers. Do not bundle proprietary typefaces.
 
 | Role                    | Utility                 | Size at a 16px root |
 | ----------------------- | ----------------------- | ------------------- |

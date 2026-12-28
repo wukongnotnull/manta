@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
+  getIntlLocale,
   i18n,
   setRendererPluginLanguagePacks,
   loadRendererUiLanguage,
@@ -10,6 +11,7 @@ import { usePluginLanguagePacks } from '../store/plugins/localization/plugin-lan
 import { isPluginUiLanguage } from '../../../shared/i18n/ui-language'
 import { initializeLanguageDetection, useLanguageReadiness } from './language-readiness'
 import { TranslationScopeProvider } from './translation-scope-provider'
+import { applyCjkTypographyLocale } from './cjk-typography-locale'
 
 export function I18nProvider({ children }: { children: ReactNode }): React.JSX.Element {
   const uiLanguage = useAppStoreKey('settings', (settings) => settings?.uiLanguage ?? null)
@@ -39,6 +41,10 @@ export function I18nProvider({ children }: { children: ReactNode }): React.JSX.E
         return
       }
       await i18n.changeLanguage(locale)
+      applyCjkTypographyLocale(
+        getIntlLocale(),
+        useLanguageReadiness.getState().detection?.detectedTag
+      )
       if (!cancelled && request === generation.current) {
         useLanguageReadiness.setState({ ready: true, error, loading: false })
       }
