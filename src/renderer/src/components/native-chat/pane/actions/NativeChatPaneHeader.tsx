@@ -87,7 +87,8 @@ export function NativeChatPaneHeader({
   const dockVisible = dockLayout?.visible ?? false
   const dockEmpty = !dockLayout?.zones || Object.keys(dockLayout.zones).length === 0
   const dockBareLauncher = dockVisible && dockEmpty && dockLayout?.launcherSummoned === true
-  const dockToggleShown = dockSessionKey !== null && (!dockVisible || dockEmpty)
+  const dockToggleShown =
+    dockSessionKey !== null && (!dockVisible || (dockEmpty && !dockBareLauncher))
   const inSplit = useAppStoreFields(
     ['groupsByWorktree', 'layoutByWorktree', ...WORKSPACE_SPLIT_KEYS],
     (state) => hasSplitPanes(state, worktreeId)
@@ -178,7 +179,7 @@ export function NativeChatPaneHeader({
                 aria-pressed={false}
                 onClick={(event) => {
                   event.stopPropagation()
-                  appStoreActions.setChatDockVisible(dockSessionKey, !dockBareLauncher)
+                  appStoreActions.setChatDockVisible(dockSessionKey, true)
                 }}
               >
                 <PanelRight className="size-4 -scale-x-100" />
