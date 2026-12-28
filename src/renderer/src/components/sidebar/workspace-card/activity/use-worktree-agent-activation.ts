@@ -61,8 +61,7 @@ export function activateWorktreeAgentPane(
       activateStructuredAgentSessionTab({
         worktreeId,
         tabId: nativeTab.id,
-        target,
-        flashPane: true
+        target
       })
     }
     return
@@ -101,11 +100,10 @@ export function activateWorktreeAgentPane(
   if (tabs.some((t) => t.id === tabId)) {
     activateTabAndFocusPane(tabId, parsed.leafId, {
       ackPaneKeyOnSuccess: paneKey,
-      flashFocusedPane: true,
       scrollToBottomIfOutputSinceLastView: true
     })
     activateTerminalTabOnOwner(worktreeId, tabId, parsed.leafId)
-  } else if (!activateStructuredAgentSessionTab({ worktreeId, tabId, flashPane: true })) {
+  } else if (!activateStructuredAgentSessionTab({ worktreeId, tabId })) {
     const liveEntry = useAppStore.getState().agentStatusByPaneKey.get(paneKey)
     if (liveEntry?.worktreeId === worktreeId) {
       // Live worker status can precede tab hydration; retain the row and activate its owning terminal.

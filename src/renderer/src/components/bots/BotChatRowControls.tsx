@@ -3,30 +3,19 @@ import { Fragment } from 'react'
 import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-import { useAppStore } from '@/store'
 import type { Bot } from '../../../../shared/bot-types'
-import { selectFrontTab } from '@/store/slices/tabs/active-tab-selection'
-import { flashChatPaneRim } from '@/components/terminal-pane/input/focus/focused-pane-rim-flash'
 import { appStoreActions } from '@/store/actions'
 
-/** A chat row's fold toggle, and a flash of its pane for a press on the row of the chat already in
- *  front. Whether the chat is in front comes from its list's one front-tab read, not from the row. */
+/** A chat row's fold toggle. */
 export function useBotChatPress(
   bot: Pick<Bot, 'hostId' | 'id'>,
   chatId: string
 ): {
   toggle: (open: boolean) => void
-  highlight: () => void
 } {
   const setBotChatFold = appStoreActions.setBotChatFold
   return {
-    toggle: (open) => setBotChatFold(bot.hostId, bot.id, chatId, open ? 'folded' : 'open'),
-    highlight: () => {
-      const tab = selectFrontTab(useAppStore.getState())
-      if (tab?.contentType === 'agent-session' && tab.entityId === chatId) {
-        flashChatPaneRim(tab.id)
-      }
-    }
+    toggle: (open) => setBotChatFold(bot.hostId, bot.id, chatId, open ? 'folded' : 'open')
   }
 }
 

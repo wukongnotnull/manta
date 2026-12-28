@@ -33,8 +33,7 @@ export function revealDashboardAgent(args: DashboardRevealAgentArgs): boolean {
     return activateStructuredAgentSessionTab({
       worktreeId: args.worktreeId,
       tabId: tab.id,
-      target,
-      flashPane: true
+      target
     })
   }
   return revealTerminalPane({

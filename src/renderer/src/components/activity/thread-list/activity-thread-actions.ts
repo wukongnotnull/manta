@@ -123,8 +123,7 @@ export function createActivityThreadActions({
     if (
       activateStructuredAgentSessionTab({
         worktreeId: thread.worktree.id,
-        tabId: thread.tab.id,
-        flashPane: true
+        tabId: thread.tab.id
       })
     ) {
       if (isFloatingTerminal) {
@@ -158,7 +157,7 @@ export function createActivityThreadActions({
     activateTabAndFocusPane(
       thread.tab.id,
       parsed && parsed.tabId === thread.tab.id ? parsed.leafId : null,
-      { flashFocusedPane: true, scrollToBottomIfOutputSinceLastView: true }
+      { scrollToBottomIfOutputSinceLastView: true }
     )
   }
 

@@ -243,7 +243,7 @@ function activateUnreadTab(
   if (activateAndRevealWorkspace(worktreeId, { executionHostId }) === false) {
     return
   }
-  if (activateStructuredAgentSessionTab({ worktreeId, tabId, flashPane: true })) {
+  if (activateStructuredAgentSessionTab({ worktreeId, tabId })) {
     return
   }
   const state = useAppStore.getState()
@@ -258,7 +258,6 @@ function activateUnreadTab(
             pane?.tabId === tabId && layout && collectLeafIds(layout.root).includes(pane.leafId)
         )?.leafId ?? null
     activateTabAndFocusPane(tabId, leafId, {
-      flashFocusedPane: true,
       scrollToBottomIfOutputSinceLastView: true
     })
   }
