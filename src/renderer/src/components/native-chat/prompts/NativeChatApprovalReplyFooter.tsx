@@ -54,7 +54,7 @@ export function NativeChatApprovalReplyFooter({
       data-native-chat-approval-actions="true"
       data-native-chat-dock-pinned=""
       className={cn(
-        'flex shrink-0 flex-wrap items-end gap-x-2 gap-y-1 border-t border-border transition-colors has-[textarea:focus-visible]:border-ring',
+        'flex shrink-0 flex-wrap items-end gap-x-2 gap-y-1 border-t-1 border-border transition-colors has-[textarea:focus-visible]:border-ring',
         compact ? '-mx-2.5 -mb-2 mt-0.5 py-1.5 pr-2 pl-[30px]' : '-mx-4 -mb-3 mt-1 px-4 py-2'
       )}
     >

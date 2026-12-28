@@ -63,6 +63,7 @@ Canonical token definitions live in `main.css` (app canvas, pills, and layout sp
 `rounded-xs`, `sm`, `md`, `lg`, `xl`, `2xl` and `3xl` map to 2, 4, 6, 8, 12, 16 and 24px at the default root. Use `rounded-full` only for pills and circles. Joined controls keep square interior corners.
 
 - Start with a single hairline. Fields and embedded cards may add `shadow-xs`.
+- Separators (`border-t/b/l/r/x/y`, `divide-*`, `Separator`, menu rules) are `--hairline` wide: one device pixel on 2x and 3x displays. `border` outlines a surface or control and stays 1px.
 - Use `shadow-floating` for popovers, menus, dialogs and sheets. Pair it with an opaque surface so text behind the overlay cannot show through. Do not add component-local dark shadows.
 - Use `shadow-notice` with the notice surface and border for notifications over arbitrary editor or terminal content. Never use elevation to signal keyboard focus.
 

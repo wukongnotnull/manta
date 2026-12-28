@@ -116,7 +116,7 @@ export const menuSubTriggerVariants = cva([ROW_BASE, 'data-[inset]:pl-8', ROW_IC
 export const MENU_LABEL_CLASS =
   'px-2 pt-1.5 pb-0.5 text-2xs font-medium text-muted-foreground data-[inset]:pl-8'
 
-export const menuSeparatorVariants = cva('h-px bg-menu-separator', {
+export const menuSeparatorVariants = cva('h-(--hairline) bg-menu-separator', {
   variants: {
     density: {
       default: 'mx-1 my-[3px]',

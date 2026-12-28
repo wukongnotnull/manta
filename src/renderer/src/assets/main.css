@@ -303,6 +303,8 @@
   --radius-2xl: calc(var(--radius) * 2);
   --radius-3xl: calc(var(--radius) * 3);
   --radius-4xl: calc(var(--radius) * 4);
+  /* Separators (border-t/b/l/r/x/y, divide-*) are hairlines; `border` outlines a box and stays 1px. */
+  --default-border-width: var(--box-border-width, var(--hairline, 1px));
   --spacing-card-gutter: var(--card-gutter);
   --spacing-pane-card-gap: var(--pane-card-gap);
   --spacing-tab-strip-gap: var(--tab-strip-gap);
@@ -315,6 +317,17 @@
 @property --removed-body-scroll-bar-size {
   syntax: '*';
   inherits: false;
+}
+
+/* Why not inherited: a box's own 1px outline must not thicken the hairline separators inside it. */
+@property --box-border-width {
+  syntax: '*';
+  inherits: false;
+}
+
+/* Tailwind merges this into its own `border` rule, including variants, ahead of the width it reads. */
+@utility border {
+  --box-border-width: 1px;
 }
 
 /* Only the list reads its measured height. Inheriting it restyles every result on resize. */
@@ -653,6 +666,23 @@
 .native-chat-appearance {
   --field: var(--background);
   --selected: var(--accent);
+}
+
+/* manta-ui hairline: one device pixel on 2x and 3x displays, 1px elsewhere. */
+:root {
+  --hairline: 1px;
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+  :root {
+    --hairline: 0.5px;
+  }
+}
+
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 3dppx) {
+  :root {
+    --hairline: calc(1px / 3);
+  }
 }
 
 :root {

@@ -46,7 +46,7 @@ export const commandItemVariants = cva('', {
 
 export const commandSeparatorVariants = cva('', {
   variants: {
-    variant: { default: '-mx-1 h-px bg-border', menu: menuSeparatorVariants() }
+    variant: { default: '-mx-1 h-(--hairline) bg-border', menu: menuSeparatorVariants() }
   },
   defaultVariants: { variant: 'default' }
 })
