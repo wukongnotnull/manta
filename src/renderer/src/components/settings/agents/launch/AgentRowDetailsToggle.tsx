@@ -3,7 +3,7 @@ import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
 
-/** The trailing chevron that shows an agent row opens; it points down while the details are open. */
+/** The leading chevron that shows an agent row opens; it points down while the details are open. */
 export function AgentRowDetailsToggle({
   open,
   panelId,

@@ -154,13 +154,21 @@ export function AgentCatalogRow({
           }
         }}
       >
-        <div
-          className={cn(
-            'flex size-7 shrink-0 items-center justify-center rounded-md border border-border/50 bg-background/50',
-            !isEnabled && 'opacity-45'
-          )}
-        >
-          <AgentIcon agent={agentId} size={16} />
+        <div className="flex shrink-0 items-center gap-2">
+          <AgentRowDetailsToggle
+            open={cmdOpen}
+            panelId={panelId}
+            agentLabel={label}
+            onToggle={toggleOpen}
+          />
+          <div
+            className={cn(
+              'flex size-7 shrink-0 items-center justify-center rounded-md border border-border/50 bg-background/50',
+              !isEnabled && 'opacity-45'
+            )}
+          >
+            <AgentIcon agent={agentId} size={16} />
+          </div>
         </div>
         {/* A narrow row moves its controls to a second line rather than squeezing the name and command. */}
         <div className="min-w-32 flex-1 sm:min-w-48">
@@ -258,9 +266,7 @@ export function AgentCatalogRow({
             aria-label={t(
               'auto.components.settings.AgentsPane.1c9a9679ec',
               '{{value0}} availability',
-              {
-                value0: label
-              }
+              { value0: label }
             )}
           />
           <DropdownMenu modal={false}>
@@ -293,16 +299,10 @@ export function AgentCatalogRow({
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <AgentRowDetailsToggle
-            open={cmdOpen}
-            panelId={panelId}
-            agentLabel={label}
-            onToggle={toggleOpen}
-          />
         </div>
       </div>
       {cmdOpen && (
-        <div id={panelId} ref={panelRef} className="mt-3 space-y-3 @sm/agent-row:pl-10">
+        <div id={panelId} ref={panelRef} className="mt-3 space-y-3 @sm/agent-row:pl-18">
           {chatRuntime}
           {!launchChoiceEditor && permissionChoice && (
             <div ref={permissionRef}>
