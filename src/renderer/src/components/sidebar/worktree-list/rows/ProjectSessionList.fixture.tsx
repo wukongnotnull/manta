@@ -40,6 +40,16 @@ const sameNameWorktree = makeWorktree({
   hostId: 'local'
 })
 
+const longBothWorktree = makeWorktree({
+  id: 'repo-manta::/Users/wukong/orca/workspaces/manta/image-1-emulator-changes-browser',
+  repoId: 'repo-manta',
+  path: '/Users/wukong/orca/workspaces/manta/image-1-emulator-changes-browser',
+  displayName: 'wukongnotnull/feat-sidebar-middle-truncate',
+  branch: 'refs/heads/wukongnotnull/feat-sidebar-middle-truncate',
+  isMainWorktree: false,
+  hostId: 'local'
+})
+
 const folderWorktree = makeWorktree({
   id: 'folder:notes',
   repoId: folderWorkspaceRepoId('group-notes'),
@@ -50,7 +60,13 @@ const folderWorktree = makeWorktree({
   hostId: 'local'
 })
 
-const worktrees = [brantWorktree, sameNameWorktree, mainWorktree, folderWorktree] as const
+const worktrees = [
+  brantWorktree,
+  longBothWorktree,
+  sameNameWorktree,
+  mainWorktree,
+  folderWorktree
+] as const
 
 const now = Date.now()
 const sessions = [
@@ -66,7 +82,7 @@ const sessions = [
   },
   {
     id: 'session-monitoring',
-    worktreeId: sameNameWorktree.id,
+    worktreeId: longBothWorktree.id,
     agentType: 'codex',
     title: 'Watch the fixture screenshot job',
     state: 'working',

@@ -4,6 +4,7 @@ import { useAppStore } from '@/store/index'
 import { useAppStoreEntry, useAppStoreFields } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
+import { WorktreeSplitIcon } from '@/components/icons/WorktreeSplitIcon'
 import type { DashboardAgentRow } from '@/components/dashboard/rows/dashboard-agent-row'
 import { useAgentRowConversationNaming } from '@/components/dashboard/rows/use-agent-row-conversation-name'
 import { useClaudeAgentRowView } from '@/components/dashboard/rows/use-claude-agent-row-view'
@@ -33,9 +34,25 @@ import { getAgentRowPrimaryText } from '../../../../../../shared/agent-status/pr
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { useFocusedAgentPaneKey } from '../../workspace-card/activity/focused-agent-row-highlight'
 import { activateWorktreeAgentPane } from '../../workspace-card/activity/use-worktree-agent-activation'
-import { resolveProjectSessionRowPresentation } from './project-session-row-presentation'
+import {
+  resolveProjectSessionRowPresentation,
+  splitMiddleTruncateLabel
+} from './project-session-row-presentation'
 import { useProjectSessionRows } from './use-project-session-rows'
 import { useSessionRowMenuActions } from './use-session-row-menu-actions'
+
+function MiddleTruncatedLabel({ text }: { text: string }): React.JSX.Element {
+  const { head, tail } = splitMiddleTruncateLabel(text)
+  if (!tail) {
+    return <span className="min-w-0 truncate">{head}</span>
+  }
+  return (
+    <span className="inline-flex min-w-0 max-w-full overflow-hidden whitespace-pre">
+      <span className="min-w-0 shrink truncate">{head}</span>
+      <span className="max-w-[60%] shrink-0 overflow-hidden">{tail}</span>
+    </span>
+  )
+}
 
 const ProjectSessionRow = React.memo(function ProjectSessionRow({
   row,
@@ -65,7 +82,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
   const { name: conversationName, forked } = useAgentRowConversationNaming(row)
   const promptText = getAgentRowPrimaryText(row.entry)
   const primaryTitle = conversationName ?? promptText
-  const { statusSummary, needsAttention, agentLabel, worktreeName, branchName } =
+  const { statusSummary, needsAttention, agentLabel, worktreeName, branchName, isFolderWorkspace } =
     resolveProjectSessionRowPresentation({
       row,
       worktree,
@@ -73,6 +90,8 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
       promptText,
       t
     })
+  const hasLongWorktree = Boolean(worktreeName && splitMiddleTruncateLabel(worktreeName).tail)
+  const hasLongBranch = Boolean(branchName && splitMiddleTruncateLabel(branchName).tail)
 
   const [editing, setEditing] = useState(false)
   const [draftTitle, setDraftTitle] = useState(primaryTitle)
@@ -233,19 +252,29 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
             {worktreeName ? (
               <span
                 className={cn(
-                  'inline-flex min-w-0 shrink-0 items-center gap-0.5',
-                  branchName ? 'max-w-[45%]' : 'max-w-full'
+                  'inline-flex min-w-0 items-center gap-0.5',
+                  hasLongWorktree ? (hasLongBranch ? 'max-w-[46%] shrink' : 'shrink') : 'shrink-0'
                 )}
                 title={worktreeName}
               >
-                <Folder className="size-3 shrink-0 opacity-75" aria-hidden="true" />
-                <span className="min-w-0 truncate">{worktreeName}</span>
+                {isFolderWorkspace ? (
+                  <Folder className="size-3 shrink-0 opacity-75" aria-hidden="true" />
+                ) : (
+                  <WorktreeSplitIcon className="size-3.5 shrink-0 opacity-75" />
+                )}
+                <MiddleTruncatedLabel text={worktreeName} />
               </span>
             ) : null}
             {branchName ? (
-              <span className="flex min-w-0 flex-1 items-center gap-0.5" title={branchName}>
+              <span
+                className={cn(
+                  'inline-flex min-w-0 items-center gap-0.5',
+                  hasLongBranch ? 'flex-1' : 'shrink-0'
+                )}
+                title={branchName}
+              >
                 <GitBranch className="size-3 shrink-0 opacity-75" aria-hidden="true" />
-                <span className="min-w-0 truncate">{branchName}</span>
+                <MiddleTruncatedLabel text={branchName} />
               </span>
             ) : null}
           </div>

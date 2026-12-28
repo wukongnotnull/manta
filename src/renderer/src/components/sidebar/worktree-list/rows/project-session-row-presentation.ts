@@ -16,6 +16,39 @@ export type ProjectSessionRowPresentation = {
   agentLabel: string
   worktreeName: string | null
   branchName: string | null
+  isFolderWorkspace: boolean
+}
+
+const MIDDLE_TRUNCATE_MIN_COLS = 12
+const MIDDLE_TRUNCATE_TAIL_COLS = 7
+
+function charDisplayColumns(char: string): number {
+  const codePoint = char.codePointAt(0) ?? 0
+  return codePoint > 0x2e7f ? 2 : 1
+}
+
+export function splitMiddleTruncateLabel(label: string): { head: string; tail: string } {
+  const chars = Array.from(label)
+  let totalCols = 0
+  for (const char of chars) {
+    totalCols += charDisplayColumns(char)
+  }
+  if (totalCols <= MIDDLE_TRUNCATE_MIN_COLS) {
+    return { head: label, tail: '' }
+  }
+  let tailCols = 0
+  let splitIndex = chars.length
+  while (splitIndex > 1 && tailCols < MIDDLE_TRUNCATE_TAIL_COLS) {
+    splitIndex -= 1
+    tailCols += charDisplayColumns(chars[splitIndex])
+  }
+  if (splitIndex <= 1) {
+    return { head: label, tail: '' }
+  }
+  return {
+    head: chars.slice(0, splitIndex).join(''),
+    tail: chars.slice(splitIndex).join('')
+  }
 }
 
 function collapseWhitespace(value: string): string {
@@ -78,9 +111,9 @@ function resolveStatusSummary({
 
 function resolveWorktreeSourceMeta(
   worktree: Pick<Worktree, 'repoId' | 'path' | 'displayName' | 'branch'> | undefined
-): { worktreeName: string | null; branchName: string | null } {
+): { worktreeName: string | null; branchName: string | null; isFolderWorkspace: boolean } {
   if (!worktree) {
-    return { worktreeName: null, branchName: null }
+    return { worktreeName: null, branchName: null, isFolderWorkspace: false }
   }
   const isFolderWorkspace = projectGroupIdFromRepoId(worktree.repoId) !== null
   const pathName = typeof worktree.path === 'string' ? basename(worktree.path).trim() : ''
@@ -88,13 +121,15 @@ function resolveWorktreeSourceMeta(
   if (isFolderWorkspace) {
     return {
       worktreeName: displayName || pathName || null,
-      branchName: null
+      branchName: null,
+      isFolderWorkspace: true
     }
   }
   const branchName = resolveWorktreeBranchLabel(worktree).trim() || null
   return {
     worktreeName: pathName || displayName || null,
-    branchName
+    branchName,
+    isFolderWorkspace: false
   }
 }
 
@@ -117,12 +152,13 @@ export function resolveProjectSessionRowPresentation({
     promptText,
     t
   })
-  const { worktreeName, branchName } = resolveWorktreeSourceMeta(worktree)
+  const { worktreeName, branchName, isFolderWorkspace } = resolveWorktreeSourceMeta(worktree)
   return {
     statusSummary,
     needsAttention,
     agentLabel: formatAgentTypeLabel(row.agentType),
     worktreeName,
-    branchName
+    branchName,
+    isFolderWorkspace
   }
 }

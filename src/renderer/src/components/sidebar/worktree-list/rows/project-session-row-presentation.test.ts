@@ -5,7 +5,10 @@ import { makeWorktree } from '@/store/slices/worktrees/worktree.test-fixture'
 import { folderWorkspaceRepoId } from '../../../../../../shared/folder-workspaces/folder-workspace-worktree'
 import type { AgentStatusEntry } from '../../../../../../shared/agent-status/contracts/agent-status-types'
 import type { TerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-types'
-import { resolveProjectSessionRowPresentation } from './project-session-row-presentation'
+import {
+  resolveProjectSessionRowPresentation,
+  splitMiddleTruncateLabel
+} from './project-session-row-presentation'
 
 const passthroughTranslate = ((_key: string, fallback?: string) => fallback ?? '') as Translate
 
@@ -165,6 +168,7 @@ describe('resolveProjectSessionRowPresentation', () => {
     })
     expect(distinct.worktreeName).toBe('brant')
     expect(distinct.branchName).toBe('wukongnotnull/fix-project-name-top')
+    expect(distinct.isFolderWorkspace).toBe(false)
 
     const sameName = resolveProjectSessionRowPresentation({
       row: makeRow(),
@@ -181,6 +185,7 @@ describe('resolveProjectSessionRowPresentation', () => {
     })
     expect(sameName.worktreeName).toBe('image-1-5')
     expect(sameName.branchName).toBe('image-1-5')
+    expect(sameName.isFolderWorkspace).toBe(false)
 
     const folderWorkspace = resolveProjectSessionRowPresentation({
       row: makeRow(),
@@ -197,5 +202,25 @@ describe('resolveProjectSessionRowPresentation', () => {
     })
     expect(folderWorkspace.worktreeName).toBe('My Notes')
     expect(folderWorkspace.branchName).toBeNull()
+    expect(folderWorkspace.isFolderWorkspace).toBe(true)
+  })
+})
+
+describe('splitMiddleTruncateLabel', () => {
+  it('keeps short labels whole and splits long labels preserving trailing characters', () => {
+    expect(splitMiddleTruncateLabel('main')).toEqual({ head: 'main', tail: '' })
+    expect(splitMiddleTruncateLabel('image-1-5')).toEqual({ head: 'image-1-5', tail: '' })
+    expect(splitMiddleTruncateLabel('wukongnotnull/fix-project-name-top')).toEqual({
+      head: 'wukongnotnull/fix-project-n',
+      tail: 'ame-top'
+    })
+    expect(splitMiddleTruncateLabel('image-1-emulator-changes-browser')).toEqual({
+      head: 'image-1-emulator-changes-',
+      tail: 'browser'
+    })
+    expect(splitMiddleTruncateLabel('功能分支🚀非常长的工作区名称测试')).toEqual({
+      head: '功能分支🚀非常长的工作区',
+      tail: '名称测试'
+    })
   })
 })
