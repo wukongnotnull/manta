@@ -30,6 +30,7 @@ import {
   WORKSPACE_SPLIT_KEYS,
   isTabShownInSplit
 } from '@/lib/workspace/split-view/workspace-split-selectors'
+import { openSessionInSplit } from '@/lib/workspace/split-view/open-session-in-split'
 import { getAgentRowPrimaryText } from '../../../../../../shared/agent-status/presentation/agent-row-primary-text'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { useFocusedAgentPaneKey } from '../../workspace-card/activity/focused-agent-row-highlight'
@@ -133,17 +134,37 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
     void viewClaudeAgentFromRow(row)
   }, [row, worktreeId])
 
+  const openInSplit = useCallback(() => {
+    openSessionInSplit({ worktreeId, tabId: row.tab.id, activate: activateSession })
+  }, [activateSession, row.tab.id, worktreeId])
+
   const handleActivate = useCallback(
     (event: React.MouseEvent) => {
       event.stopPropagation()
+      if (event.altKey && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+        openInSplit()
+        return
+      }
       activateSession()
     },
-    [activateSession]
+    [activateSession, openInSplit]
   )
 
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
       if (event.target !== event.currentTarget) {
+        return
+      }
+      if (
+        event.altKey &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.shiftKey &&
+        event.key === 'Enter'
+      ) {
+        event.preventDefault()
+        event.stopPropagation()
+        openInSplit()
         return
       }
       if (event.key === 'Enter' || event.key === ' ') {
@@ -152,7 +173,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
         activateSession()
       }
     },
-    [activateSession]
+    [activateSession, openInSplit]
   )
 
   const menuActions = useSessionRowMenuActions({

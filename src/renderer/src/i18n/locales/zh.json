@@ -27090,6 +27090,8 @@
       "revealCurrentSession": "定位当前会话",
       "searchSessionsAndProjects": "搜索会话与项目…",
       "openInSplitView": "分屏",
+      "openInSplitViewShortcutMac": "⌥ 点击",
+      "openInSplitViewShortcutOther": "Alt+点击",
       "splitNeedsAnotherSession": "请选择另一个会话进行分屏",
       "running": "正在运行",
       "unread": "未读",

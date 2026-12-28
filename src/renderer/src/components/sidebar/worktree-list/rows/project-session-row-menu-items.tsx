@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import {
   ContextMenuItem,
   ContextMenuSeparator,
+  ContextMenuShortcut,
   ContextMenuSub,
   ContextMenuSubContent,
   ContextMenuSubTrigger
@@ -12,10 +13,12 @@ import {
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,
+  DropdownMenuShortcut,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
+import { isMacPlatform } from '@/components/native-chat/pane/routing/native-chat-shortcut'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import {
   getWorkspaceFileRevealOwner,
@@ -45,6 +48,7 @@ export type SessionRowMenuActions = {
 type MenuKit = {
   Item: typeof DropdownMenuItem
   Separator: typeof DropdownMenuSeparator
+  Shortcut: typeof DropdownMenuShortcut
   Sub: typeof DropdownMenuSub
   SubTrigger: typeof DropdownMenuSubTrigger
   SubContent: typeof DropdownMenuSubContent
@@ -64,8 +68,11 @@ function SessionRowMenuItems({
   kit: MenuKit
 }): React.JSX.Element {
   const t = useTranslate()
-  const { Item, Separator, Sub, SubTrigger, SubContent } = kit
+  const { Item, Separator, Shortcut, Sub, SubTrigger, SubContent } = kit
   const unread = markUnreadCopy(actions, t)
+  const splitShortcutLabel = isMacPlatform()
+    ? t('sidebar.projectSessions.openInSplitViewShortcutMac', '⌥ Click')
+    : t('sidebar.projectSessions.openInSplitViewShortcutOther', 'Alt+Click')
 
   const handleRevealInFileManager = (): void => {
     if (!actions.worktreePath) {
@@ -128,6 +135,7 @@ function SessionRowMenuItems({
         <SubContent>
           <Item onSelect={actions.onOpenInSplit}>
             {t('sidebar.projectSessions.openInSplitView', 'Split view')}
+            <Shortcut>{splitShortcutLabel}</Shortcut>
           </Item>
           <Item disabled={!actions.unifiedTabId} onSelect={handleOpenInNewWindow}>
             {t('sidebar.projectSessions.openInNewWindow', 'New window')}
@@ -192,6 +200,7 @@ function SessionRowMenuItems({
 const DROPDOWN_KIT: MenuKit = {
   Item: DropdownMenuItem,
   Separator: DropdownMenuSeparator,
+  Shortcut: DropdownMenuShortcut,
   Sub: DropdownMenuSub,
   SubTrigger: DropdownMenuSubTrigger,
   SubContent: DropdownMenuSubContent
@@ -204,6 +213,8 @@ const CONTEXT_KIT: MenuKit = {
   Item: ContextMenuItem as unknown as typeof DropdownMenuItem,
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: same Radix separator contract as DropdownMenuSeparator.
   Separator: ContextMenuSeparator as unknown as typeof DropdownMenuSeparator,
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: same Radix shortcut contract as DropdownMenuShortcut.
+  Shortcut: ContextMenuShortcut as unknown as typeof DropdownMenuShortcut,
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: same Radix sub contract as DropdownMenuSub.
   Sub: ContextMenuSub as unknown as typeof DropdownMenuSub,
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: same Radix sub-trigger contract as DropdownMenuSubTrigger.

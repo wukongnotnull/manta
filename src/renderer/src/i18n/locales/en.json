@@ -423,6 +423,8 @@
       "sessionIdCopied": "Session ID copied",
       "openIn": "Open in",
       "openInSplitView": "Split view",
+      "openInSplitViewShortcutMac": "⌥ Click",
+      "openInSplitViewShortcutOther": "Alt+Click",
       "openInNewWindow": "New window",
       "revealInFileManager": "Finder",
       "unpinSession": "Unpin",
