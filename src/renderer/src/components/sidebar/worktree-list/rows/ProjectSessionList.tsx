@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { DotsThree as MoreHorizontal, Folder, GitBranch } from '@phosphor-icons/react'
 import { useAppStore } from '@/store/index'
-import { useAppStoreEntry, useAppStoreFields } from '@/store/use-app-store-keys'
+import { useAppStoreEntry, useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { WorktreeSplitIcon } from '@/components/icons/WorktreeSplitIcon'
@@ -32,9 +32,11 @@ import {
 } from '@/lib/workspace/split-view/workspace-split-selectors'
 import { openSessionInSplit } from '@/lib/workspace/split-view/open-session-in-split'
 import { getAgentRowPrimaryText } from '../../../../../../shared/agent-status/presentation/agent-row-primary-text'
+import { isFolderRepo } from '../../../../../../shared/repository/repo-kind'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { useFocusedAgentPaneKey } from '../../workspace-card/activity/focused-agent-row-highlight'
 import { activateWorktreeAgentPane } from '../../workspace-card/activity/use-worktree-agent-activation'
+import { MiddleTruncatedLabel } from './MiddleTruncatedLabel'
 import {
   resolveProjectSessionRowPresentation,
   splitMiddleTruncateLabel
@@ -42,28 +44,17 @@ import {
 import { useProjectSessionRows } from './use-project-session-rows'
 import { useSessionRowMenuActions } from './use-session-row-menu-actions'
 
-function MiddleTruncatedLabel({ text }: { text: string }): React.JSX.Element {
-  const { head, tail } = splitMiddleTruncateLabel(text)
-  if (!tail) {
-    return <span className="min-w-0 truncate">{head}</span>
-  }
-  return (
-    <span className="inline-flex min-w-0 max-w-full overflow-hidden whitespace-pre">
-      <span className="min-w-0 shrink truncate">{head}</span>
-      <span className="max-w-[60%] shrink-0 overflow-hidden">{tail}</span>
-    </span>
-  )
-}
-
 const ProjectSessionRow = React.memo(function ProjectSessionRow({
   row,
   revealHighlight,
   worktree,
+  isFolderRepo: isNonGitFolderRepo,
   onDeleteChat
 }: {
   row: DashboardAgentRow
   revealHighlight: boolean
   worktree: Worktree | undefined
+  isFolderRepo: boolean
   onDeleteChat: ReturnType<typeof useDeleteOrcaChat>
 }) {
   const t = useTranslate()
@@ -87,6 +78,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
     resolveProjectSessionRowPresentation({
       row,
       worktree,
+      isFolderRepo: isNonGitFolderRepo,
       primaryTitle,
       promptText,
       t
@@ -359,6 +351,11 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
 }) {
   const t = useTranslate()
   const rows = useProjectSessionRows(worktrees, paneKeys)
+  const repos = useAppStoreKey('repos')
+  const folderRepoIds = useMemo(
+    () => new Set(repos.filter(isFolderRepo).map((repo) => repo.id)),
+    [repos]
+  )
   const worktreeById = new Map(worktrees.map((worktree) => [worktree.id, worktree]))
   const deleteOrcaChat = useDeleteOrcaChat()
   const listRef = useRef<HTMLDivElement>(null)
@@ -393,15 +390,19 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
   }
   return (
     <div ref={listRef} className="flex flex-col gap-0.5 rounded-md py-0.5 pr-1.5 pl-1" role="list">
-      {rows.map((row) => (
-        <ProjectSessionRow
-          key={row.paneKey}
-          row={row}
-          revealHighlight={revealHighlight}
-          worktree={worktreeById.get(row.tab.worktreeId)}
-          onDeleteChat={deleteOrcaChat}
-        />
-      ))}
+      {rows.map((row) => {
+        const worktree = worktreeById.get(row.tab.worktreeId)
+        return (
+          <ProjectSessionRow
+            key={row.paneKey}
+            row={row}
+            revealHighlight={revealHighlight}
+            worktree={worktree}
+            isFolderRepo={Boolean(worktree && folderRepoIds.has(worktree.repoId))}
+            onDeleteChat={deleteOrcaChat}
+          />
+        )
+      })}
     </div>
   )
 })

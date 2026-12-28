@@ -208,6 +208,24 @@ describe('resolveProjectSessionRowPresentation', () => {
     expect(folderWorkspace.worktreeName).toBe('My Notes')
     expect(folderWorkspace.branchName).toBeNull()
     expect(folderWorkspace.isFolderWorkspace).toBe(true)
+
+    const folderRepo = resolveProjectSessionRowPresentation({
+      row: makeRow(),
+      worktree: makeWorktree({
+        id: 'repo-folder::/Users/wukong/wanka',
+        repoId: 'repo-folder',
+        path: '/Users/wukong/wanka',
+        displayName: '万卡',
+        branch: ''
+      }),
+      isFolderRepo: true,
+      primaryTitle: 'Antigravity Chat',
+      promptText: 'Antigravity Chat',
+      t: passthroughTranslate
+    })
+    expect(folderRepo.worktreeName).toBe('万卡')
+    expect(folderRepo.branchName).toBeNull()
+    expect(folderRepo.isFolderWorkspace).toBe(true)
   })
 })
 

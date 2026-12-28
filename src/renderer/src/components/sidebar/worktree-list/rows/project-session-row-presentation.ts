@@ -110,12 +110,13 @@ function resolveStatusSummary({
 }
 
 function resolveWorktreeSourceMeta(
-  worktree: Pick<Worktree, 'repoId' | 'path' | 'displayName' | 'branch'> | undefined
+  worktree: Pick<Worktree, 'repoId' | 'path' | 'displayName' | 'branch'> | undefined,
+  isFolderRepo = false
 ): { worktreeName: string | null; branchName: string | null; isFolderWorkspace: boolean } {
   if (!worktree) {
     return { worktreeName: null, branchName: null, isFolderWorkspace: false }
   }
-  const isFolderWorkspace = projectGroupIdFromRepoId(worktree.repoId) !== null
+  const isFolderWorkspace = isFolderRepo || projectGroupIdFromRepoId(worktree.repoId) !== null
   const pathName = typeof worktree.path === 'string' ? basename(worktree.path).trim() : ''
   const displayName = typeof worktree.displayName === 'string' ? worktree.displayName.trim() : ''
   if (isFolderWorkspace) {
@@ -136,12 +137,14 @@ function resolveWorktreeSourceMeta(
 export function resolveProjectSessionRowPresentation({
   row,
   worktree,
+  isFolderRepo = false,
   primaryTitle,
   promptText,
   t
 }: {
   row: DashboardAgentRow
   worktree: Pick<Worktree, 'repoId' | 'path' | 'displayName' | 'branch'> | undefined
+  isFolderRepo?: boolean
   primaryTitle: string
   promptText: string
   t: Translate
@@ -152,7 +155,10 @@ export function resolveProjectSessionRowPresentation({
     promptText,
     t
   })
-  const { worktreeName, branchName, isFolderWorkspace } = resolveWorktreeSourceMeta(worktree)
+  const { worktreeName, branchName, isFolderWorkspace } = resolveWorktreeSourceMeta(
+    worktree,
+    isFolderRepo
+  )
   return {
     statusSummary,
     needsAttention,
