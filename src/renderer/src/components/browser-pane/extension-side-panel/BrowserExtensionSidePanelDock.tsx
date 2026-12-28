@@ -11,6 +11,7 @@ import { createPortal } from 'react-dom'
 import { PuzzlePiece as Puzzle, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { ResizeHandlePill } from '@/components/pane-resize/ResizeHandlePill'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -157,11 +158,13 @@ function SidePanelResizeHandle({
       aria-valuemax={maxWidth}
       aria-valuenow={maxWidth === undefined ? width : Math.min(width, maxWidth)}
       tabIndex={0}
-      className="absolute top-0 bottom-0 -left-1 z-10 w-2 cursor-col-resize outline-none focus-visible:shadow-control-focus"
+      className="group absolute top-0 bottom-0 -left-1 z-10 w-2 cursor-col-resize outline-none"
       onFocus={() => setMaxWidth(readMaxWidth())}
       onKeyDown={onKeyDown}
       onPointerDown={onPointerDown}
-    />
+    >
+      <ResizeHandlePill orientation="vertical" />
+    </div>
   )
 }
 

@@ -10,6 +10,7 @@ import {
   computeSidebarBotsMaxHeight
 } from '../../../../shared/sidebar-bots-height'
 import { appStoreActions } from '@/store/actions'
+import { ResizeHandlePill } from '@/components/pane-resize/ResizeHandlePill'
 
 // The hook's numeric size; 0 renders the class's default 40% cap.
 const DEFAULT_CAP = 0
@@ -236,16 +237,7 @@ export function SidebarBotsSplit({
           }}
         >
           {/* Matches split-view gutter handles: hidden at rest, short centered 36x2px clay pill on hover/drag. */}
-          <div
-            aria-hidden="true"
-            className={cn(
-              'pointer-events-none absolute top-1/2 left-1/2 h-0.5 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-120 ease-out motion-reduce:transition-none',
-              'group-focus-visible:bg-muted-foreground group-focus-visible:opacity-100',
-              'group-hover:bg-[var(--split-divider-setting,var(--cds-clay))] group-hover:opacity-100 group-active:bg-[var(--split-divider-setting,var(--cds-clay))] group-active:opacity-100',
-              isResizing &&
-                'bg-[var(--split-divider-setting,var(--cds-clay))] opacity-100 transition-none'
-            )}
-          />
+          <ResizeHandlePill orientation="horizontal" active={isResizing} />
         </div>
       )}
     </div>

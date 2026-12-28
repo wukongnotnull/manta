@@ -22,6 +22,7 @@ import type {
 } from '../resolve-changes/combined-diff-section-identity'
 import { CombinedDiffFileTreeRows } from './combined-diff-file-tree-rows'
 import { useCombinedDiffFileTreeResize } from './use-combined-diff-file-tree-resize'
+import { ResizeHandlePill } from '@/components/pane-resize/ResizeHandlePill'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   buildCombinedDiffBranchTreeRoots,
@@ -368,12 +369,11 @@ function CombinedDiffFileTreePanel({
         aria-valuemin={Math.round(minWidth)}
         aria-valuenow={Math.round(width)}
         tabIndex={0}
-        className="group absolute inset-y-0 right-0 z-30 w-1 cursor-col-resize outline-none focus-visible:shadow-control-focus"
+        className="group absolute inset-y-0 right-0 z-30 w-1.5 cursor-col-resize outline-none"
         onMouseDown={handleResizeStart}
         onKeyDown={handleResizeKeyDown}
       >
-        {/* Why: the aside clips the focus ring, so the divider line carries the focus state too. */}
-        <div className="ml-auto h-full w-px bg-transparent transition-colors group-hover:bg-ring/50 group-active:bg-ring group-focus-visible:bg-ring" />
+        <ResizeHandlePill orientation="vertical" />
       </div>
     </aside>
   )

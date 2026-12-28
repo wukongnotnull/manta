@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { SpinnerFrame } from '@/components/ui/LoadingSpinner'
+import { ResizeHandlePill } from '@/components/pane-resize/ResizeHandlePill'
 import { useTranslate } from '@/i18n/use-translate'
 import { CHECK_COLOR, CHECK_ICON, checkPresentationKey } from './check-presentation'
 import { CheckRunDetails } from './check-run-details'
@@ -237,10 +238,10 @@ export function ChecksList(
                 'auto.components.right.sidebar.checks.panel.content.7f793b571d',
                 'Drag to resize checks'
               )}
-              className="group flex h-2 cursor-row-resize items-center border-b border-border"
+              className="group relative flex h-2 cursor-row-resize items-center border-b border-border"
               onMouseDown={handleResizeStart}
             >
-              <div className="h-px w-full bg-transparent transition-colors group-hover:bg-ring/40" />
+              <ResizeHandlePill orientation="horizontal" />
             </div>
           )}
           {checks.length >= 100 && (

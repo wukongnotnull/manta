@@ -12,6 +12,7 @@ import {
   toggleMarkdownTocCollapsedId
 } from './markdown-toc-collapse-state'
 import { useTranslate } from '@/i18n/use-translate'
+import { ResizeHandlePill } from '@/components/pane-resize/ResizeHandlePill'
 import { useSidebarResize } from '@/hooks/useSidebarResize'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { MARKDOWN_TOC_RESIZE_HANDLE_CLASS_NAME } from './markdown-toc-resize-handle'
@@ -50,7 +51,7 @@ export function MarkdownTableOfContentsPanel({
     markdownTocPanelWidth,
     layoutWidth ?? undefined
   )
-  const { containerRef, onResizeStart } = useSidebarResize<HTMLElement>({
+  const { containerRef, onResizeStart, isResizing } = useSidebarResize<HTMLElement>({
     isOpen: true,
     width: renderedPanelWidth,
     minWidth: MARKDOWN_TOC_PANEL_MIN_WIDTH,
@@ -230,6 +231,7 @@ export function MarkdownTableOfContentsPanel({
       )}
       <div
         data-markdown-toc-resize-handle=""
+        data-dragging={isResizing ? 'true' : undefined}
         className={MARKDOWN_TOC_RESIZE_HANDLE_CLASS_NAME}
         role="separator"
         aria-orientation="vertical"
@@ -238,7 +240,9 @@ export function MarkdownTableOfContentsPanel({
           'Resize table of contents'
         )}
         onMouseDown={onResizeStart}
-      />
+      >
+        <ResizeHandlePill orientation="vertical" active={isResizing} />
+      </div>
     </aside>
   )
 }

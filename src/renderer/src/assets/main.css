@@ -3031,7 +3031,7 @@ html.native-shell .app-layout {
   height: 2px;
 }
 
-/* Sidebar edges resize without a highlight; only the cursor changes. */
+/* Sidebar outer edge matches split-view gutters: hidden at rest, centered 2x36px clay pill on hover/drag. */
 .panel-drag-handle.is-edge-left > .panel-drag-handle-band,
 .panel-drag-handle.is-edge-left:is(
     :hover,
@@ -3044,7 +3044,16 @@ html.native-shell .app-layout {
   background-color: transparent;
 }
 
-.panel-drag-handle.is-edge-left > .panel-drag-handle-band::before,
+.panel-drag-handle.is-edge-left > .panel-drag-handle-band::before {
+  top: 50%;
+  bottom: auto;
+  width: 2px;
+  height: 36px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
 .panel-drag-handle.is-edge-left:is(
     :hover,
     :focus-visible,
@@ -3053,7 +3062,12 @@ html.native-shell .app-layout {
     [data-gutter-hover]
   )
   > .panel-drag-handle-band::before {
-  opacity: 0;
+  opacity: 1;
+}
+
+.panel-drag-handle.is-edge-left:is(:hover, .is-dragging, [data-seam-hover], [data-gutter-hover])
+  > .panel-drag-handle-band::before {
+  background-color: var(--split-divider-setting, var(--cds-clay));
 }
 
 /* Keyboard focus on a resize handle (role=separator) shows a 2px line on the seam, sidebar edges included. Muted

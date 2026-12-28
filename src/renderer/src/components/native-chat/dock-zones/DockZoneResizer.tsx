@@ -1,4 +1,5 @@
 import { useCallback } from 'react'
+import { ResizeHandlePill } from '@/components/pane-resize/ResizeHandlePill'
 import type { DockZoneId } from './chat-dock-layout-state'
 import { clampDockZoneResizePx, isBandZone } from './dock-zone-sizing'
 
@@ -149,11 +150,7 @@ export function DockZoneResizer({
         write(current + delta)
       }}
     >
-      <span
-        className={`${
-          horizontal ? 'h-9 w-0.5' : 'h-0.5 w-9'
-        } rounded-full bg-transparent transition-colors group-hover:bg-chat-focus-ring group-focus-visible:bg-chat-focus-ring group-data-[dragging=true]:bg-chat-focus-ring`}
-      />
+      <ResizeHandlePill orientation={horizontal ? 'vertical' : 'horizontal'} />
     </div>
   )
 }
