@@ -45,6 +45,8 @@ The first call starts a detached server: Vite (`config/vite.fixtures.config.ts`,
 
 Chromium resolution order: `ORCA_FIXTURES_BROWSER` (an executable path), then the Playwright-managed `chromium-headless-shell`, then an installed Chrome or Edge. Every option runs headless, so screenshots never open a window or take focus.
 
+`--scale` emulates the device pixel ratio, and under emulation Chromium snaps border widths to whole CSS pixels. `--hairline` separators therefore still render 1px wide at `--scale 2`. To check them, load the fixture URL in a Chromium started with `--force-device-scale-factor=2` and no viewport emulation.
+
 ## Browsing
 
 `pnpm dev:fixtures` serves the explorer for humans. Open `/fixtures` for the index, or `/fixtures?id=sidebar/DeleteWorktreeDirtyChangeHint:dirty&theme=light` for a single fixture.
