@@ -333,13 +333,20 @@ export function renderWorktreeSectionHeaderRow(
                     headerVisual.tone
                   )}
                 >
-                  <headerVisual.icon className="size-3" />
+                  <headerVisual.icon className={isWorktreeSubgroupHeader ? 'size-3.5' : 'size-3'} />
                 </div>
               )}
 
               <div className="min-w-0 flex-1">
                 <div className="flex min-w-0 items-center gap-1.5">
-                  <div className={cn('min-w-0 truncate text-[11.5px] leading-4', headerTitleTone)}>
+                  <div
+                    className={cn(
+                      'min-w-0 truncate',
+                      isWorktreeSubgroupHeader
+                        ? 'text-[12.5px] leading-4.5 font-medium text-worktree-sidebar-foreground/85'
+                        : cn('text-[11.5px] leading-4', headerTitleTone)
+                    )}
+                  >
                     {label}
                   </div>
                   {collapseAffordance}
