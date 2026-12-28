@@ -256,7 +256,7 @@ export function BotPicturePicker({
             <div
               role="radiogroup"
               aria-label={t('bots.new.pictureShape', 'Avatar shape')}
-              className="flex flex-col items-center gap-1.5"
+              className="flex flex-col items-center gap-2"
             >
               {SHAPE_ROWS.map((row, rowIndex) => (
                 <div key={rowIndex} className="flex items-center justify-center gap-1.5">
@@ -280,14 +280,14 @@ export function BotPicturePicker({
                               intake.dismiss()
                               onChange({ kind: 'mascot', index })
                             }}
-                            className="flex size-11 cursor-pointer items-center justify-center rounded-xl transition-transform duration-150 outline-none hover:scale-105 active:scale-95 focus-visible:shadow-control-focus"
+                            className="flex size-12 cursor-pointer items-center justify-center rounded-xl transition-transform duration-150 outline-none hover:scale-105 active:scale-95 focus-visible:shadow-control-focus"
                           >
                             <BotMascotSvg
                               id={id}
                               color={color}
                               variant="bare"
                               selected={selected}
-                              className="size-10"
+                              className="size-12"
                             />
                           </button>
                         </TooltipTrigger>

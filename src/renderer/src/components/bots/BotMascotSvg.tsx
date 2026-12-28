@@ -7,6 +7,7 @@ import {
   isLightBotAvatarColor
 } from '../../../../shared/bots/bot-avatar-color'
 import {
+  resolveBotAvatarBlushStyle,
   resolveBotAvatarEyeColor,
   resolveBotAvatarFill,
   resolveBotAvatarShape
@@ -34,9 +35,11 @@ export function BotMascotSvg({
   const shape = resolveBotAvatarShape(id)
   const fill = resolveBotAvatarFill(color)
   const eyeColor = resolveBotAvatarEyeColor(fill)
+  const blush = resolveBotAvatarBlushStyle(fill)
   const lightFill = isLightBotAvatarColor(fill)
   const darkFill = isDarkBotAvatarColor(fill)
-  const contentScale = variant === 'tile' ? 0.84 : selected ? 0.87 : 0.94
+  // Fill the tile generously so characters stay plump and legible even at 20px–36px sidebar sizes.
+  const contentScale = variant === 'tile' ? 0.98 : selected ? 0.96 : 1.03
 
   const renderShapeLayer = (stroke?: { color: string; widthAdd: number }): React.JSX.Element => {
     if (shape.path) {
@@ -67,7 +70,6 @@ export function BotMascotSvg({
             strokeWidth={lightFill || darkFill ? 2.2 : undefined}
             strokeLinejoin="round"
           />
-          {/* Subtle matte gouache paper sheen for Manta UI editorial depth. */}
           <path d={shape.path} fill={`url(#${sheenId})`} />
         </>
       )
@@ -85,6 +87,23 @@ export function BotMascotSvg({
             strokeLinejoin="round"
           />
         ))}
+        {shape.coreCircle ? (
+          stroke ? (
+            <circle
+              cx={shape.coreCircle.cx}
+              cy={shape.coreCircle.cy}
+              r={shape.coreCircle.r + stroke.widthAdd * 0.5}
+              fill={stroke.color}
+            />
+          ) : (
+            <circle
+              cx={shape.coreCircle.cx}
+              cy={shape.coreCircle.cy}
+              r={shape.coreCircle.r}
+              fill={fill}
+            />
+          )
+        ) : null}
       </>
     )
   }
@@ -104,7 +123,7 @@ export function BotMascotSvg({
       {shape.path ? (
         <defs>
           <linearGradient id={sheenId} x1="15%" y1="10%" x2="85%" y2="90%">
-            <stop offset="0%" stopColor="#fffaf0" stopOpacity="0.14" />
+            <stop offset="0%" stopColor="#fffaf0" stopOpacity="0.16" />
             <stop offset="55%" stopColor="#ffffff" stopOpacity="0" />
             <stop offset="100%" stopColor="#141413" stopOpacity="0.1" />
           </linearGradient>
@@ -114,22 +133,43 @@ export function BotMascotSvg({
         {selected && variant === 'bare' ? (
           <>
             <g transform={shape.transform}>
-              {renderShapeLayer({ color: 'var(--border)', widthAdd: 17 })}
+              {renderShapeLayer({ color: 'var(--border)', widthAdd: 16 })}
             </g>
             <g transform={shape.transform}>
-              {renderShapeLayer({ color: 'var(--popover)', widthAdd: 13.5 })}
+              {renderShapeLayer({ color: 'var(--popover)', widthAdd: 12.5 })}
             </g>
           </>
         ) : null}
         <g transform={shape.transform}>{renderShapeLayer()}</g>
-        {shape.eyes ? (
-          <g
-            transform={`translate(${shape.eyes.x} ${shape.eyes.y}) rotate(${shape.eyes.rotate}) scale(${shape.eyes.scale ?? 1})`}
-          >
-            <rect x="-14.5" y="-10.5" width="9.5" height="21" rx="4.75" fill={eyeColor} />
-            <rect x="5" y="-10.5" width="9.5" height="21" rx="4.75" fill={eyeColor} />
-          </g>
-        ) : null}
+        <g
+          transform={`translate(${shape.face.x} ${shape.face.y}) rotate(${shape.face.rotate}) scale(${shape.face.scale ?? 1})`}
+        >
+          <ellipse
+            cx="-16"
+            cy="9.5"
+            rx="5.2"
+            ry="3.1"
+            fill={blush.color}
+            fillOpacity={blush.opacity}
+          />
+          <ellipse
+            cx="16"
+            cy="9.5"
+            rx="5.2"
+            ry="3.1"
+            fill={blush.color}
+            fillOpacity={blush.opacity}
+          />
+          <rect x="-14" y="-11" width="11" height="19.5" rx="5.5" fill={eyeColor} />
+          <rect x="3" y="-11" width="11" height="19.5" rx="5.5" fill={eyeColor} />
+          <path
+            d="M -4.2 11.8 Q 0 16.2 4.2 11.8"
+            fill="none"
+            stroke={eyeColor}
+            strokeWidth="3.4"
+            strokeLinecap="round"
+          />
+        </g>
       </g>
     </svg>
   )
