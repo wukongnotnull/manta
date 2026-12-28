@@ -1,12 +1,17 @@
-/* A bot chat’s identity pill: avatar + name, always both. Header containers at most 260 CSS px wide hide it. */
+/* A bot chat’s identity pill: avatar + name, floating centered above the conversation body. */
 [data-bot-home-banner] {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1;
   display: none;
   align-items: center;
   gap: 8px;
   min-width: 0;
-  max-width: min(280px, calc(100cqi - 10rem));
-  height: 36px;
-  padding: 0 15px 0 9px;
+  max-width: min(280px, calc(100cqi - 3rem));
+  height: 38px;
+  padding: 0 16px 0 10px;
   border: 0;
   border-radius: 9999px;
   background: var(--notice-surface);
@@ -51,34 +56,26 @@ div[data-bot-home-banner] {
 
 /* The title bar has 2px padding on either side of its 260px content cutoff. */
 @container bot-chat-pane (width > 264px) {
-  .pane-title-bar:has(> [data-bot-home-banner]) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: 8px;
-  }
-
   [data-bot-home-banner] {
     display: flex;
-    justify-self: center;
   }
 
   .native-chat-transcript-inset {
-    padding-top: max(48px, calc(10 * var(--spacing)));
+    padding-top: max(68px, calc(17 * var(--spacing)));
   }
 
   /* While older history can load, its row (10 spacing tall) gets its own band and sits centered
-     between the pill's bottom (40px) and the first message, touching neither. */
+     between the pill's bottom and the first message, touching neither. */
   [data-native-chat-older-history] {
-    top: calc(20px + max(24px, calc(5 * var(--spacing))));
+    top: calc(58px + max(24px, calc(5 * var(--spacing))));
   }
 
   [data-native-chat-older-history] + .native-chat-transcript-inset {
-    padding-top: calc(max(48px, calc(10 * var(--spacing))) + 10 * var(--spacing));
+    padding-top: calc(max(68px, calc(17 * var(--spacing))) + 10 * var(--spacing));
   }
 
-  /* Open Find below the pill (8px + 32px) instead of over its lower edge. */
+  /* Open Find below the pill instead of over its lower edge. */
   [data-native-chat-find-bar] {
-    --native-chat-find-top-inset: 40px;
+    --native-chat-find-top-inset: 60px;
   }
 }
