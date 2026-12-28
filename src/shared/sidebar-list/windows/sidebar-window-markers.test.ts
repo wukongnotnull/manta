@@ -211,7 +211,7 @@ describe('applySidebarWindowMarkers', () => {
     ]
     const ownership = buildSnapshot(claims, worktrees)
 
-    for (const groupBy of ['none', 'workspace-status', 'pr-status'] as const) {
+    for (const groupBy of ['none', 'workspace-status', 'pr-status', 'date'] as const) {
       const { repoMap, rows } = planRows({ groupBy, worktrees, repos: [repoA, repoB] })
       const marked = applySidebarWindowMarkers({
         rows,

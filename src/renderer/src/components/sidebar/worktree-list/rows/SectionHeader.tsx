@@ -20,6 +20,8 @@ import '../../workspace-status/presentation/workspace-status'
 import { getWorkspaceStatusFromGroupKey } from '../../../../../../shared/workspace/status/workspace-statuses'
 import { translateWorkspaceStatusHeaderLabel } from '../../workspace-status/presentation/workspace-board-status-label'
 import { getStickyHeaderRowProps, type StickyPushRange } from '../viewport/virtual-rows'
+import { parseDateGroupKey } from '../../../../../../shared/sidebar-list/sections/date-groups'
+import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
 import { canCollapseSectionHeader, getSidebarHeaderVisual } from './header-visuals'
 import { ProjectHeaderActions } from './ProjectHeaderActions'
 import {
@@ -47,6 +49,8 @@ import { SectionHeaderCollapseAffordance } from './SectionHeaderCollapseAffordan
 import { getWorktreeOptionId } from './option-dom'
 import type { SectionHeaderRowContext } from './section-header-row-context'
 import type { Translate } from '@/i18n/use-translate'
+
+const DATE_GROUP_FORMAT: Intl.DateTimeFormatOptions = { dateStyle: 'medium', timeZone: 'UTC' }
 
 export function renderWorktreeSectionHeaderRow(
   args: {
@@ -140,10 +144,11 @@ export function renderWorktreeSectionHeaderRow(
     : WORKTREE_SECTION_HEADER_PADDING_LEFT
   const headerTitleTone = 'font-medium text-muted-foreground'
   const headerVisual = getSidebarHeaderVisual(row.icon, ctx.workspaceStatuses, t)
-  const label = translateWorkspaceStatusHeaderLabel(
-    headerWorkspaceStatus,
-    row.label ?? headerVisual.label ?? ''
-  )
+  const dateGroupDay = row.icon.kind === 'date' ? parseDateGroupKey(row.key) : null
+  const rawLabel = dateGroupDay
+    ? uiDateTimeFormat(DATE_GROUP_FORMAT).format(dateGroupDay)
+    : (row.label ?? headerVisual.label ?? '')
+  const label = translateWorkspaceStatusHeaderLabel(headerWorkspaceStatus, rawLabel)
   const hostContext =
     ctx.groupBy === 'repo' ? ctx.projectHeaderHostContexts?.get(row.key) : undefined
   const folderBackedProjectGroup = folderBackedProjectGroupOf(row, isProjectGroupHeader)

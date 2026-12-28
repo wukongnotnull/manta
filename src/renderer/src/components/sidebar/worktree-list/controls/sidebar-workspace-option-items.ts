@@ -50,6 +50,7 @@ export const GROUP_BY_OPTIONS = localizeChoices<ChoiceId<typeof WORKSPACE_GROUP_
   WORKSPACE_GROUP_BY_CHOICES,
   {
     none: () => translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.c2c7a45cda', 'None'),
+    date: () => translate('sidebar.groupAndSort.groupDate', 'Date'),
     'workspace-status': () =>
       translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.e029a2d775', 'Status'),
     'pr-status': () =>

@@ -145,6 +145,16 @@ export function appendOrderedGroups(
       } else if (isCollapsed) {
         header.worktreeIds = group.items.map((worktree) => worktree.id)
       }
+    } else if (groupBy === 'date') {
+      header = {
+        type: 'header',
+        key,
+        label: key.slice('date:'.length),
+        count: group.items.length + folderPairs.length,
+        icon: { kind: 'date' },
+        ...getLaneHostWorktreeScope(group.items, folderPairs, repoOf, defaultHostId),
+        worktreeIds: group.items.map((worktree) => worktree.id)
+      }
     } else if (groupBy === 'workspace-status') {
       const workspaceStatus =
         getWorkspaceStatusFromGroupKey(key, workspaceStatuses) ??

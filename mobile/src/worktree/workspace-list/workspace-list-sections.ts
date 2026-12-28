@@ -25,7 +25,7 @@ import type {
   WorkspaceGroupBy,
   WorkspaceSortBy
 } from '../../../../src/shared/workspace-view/workspace-view-options'
-import { hostSortsByStamps, sortWorktrees } from './workspace-list-ordering'
+import { dateWorktreeSections, hostSortsByStamps, sortWorktrees } from './workspace-list-ordering'
 import { getWorktreeRowIdentity } from '../row-presentation/worktree-host-row-identity'
 import { NO_WORKTREE_HOST_CONTEXT } from '../row-presentation/worktree-host-context-labels'
 import type { WorktreeHostContextOf } from '../row-presentation/worktree-host-context-labels'
@@ -178,6 +178,8 @@ export function buildMobileWorkspacePlan(
             makeSection('all', groupLabels.all, withFolderWorkspacesLast(canonicalGroupWorktrees))
           )
         }
+      } else if (groupMode === 'date') {
+        sections.push(...dateWorktreeSections(canonicalGroupWorktrees, makeSection))
       } else if (groupMode === 'repo') {
         const folderLane = bindGroupFolderRows(
           canonicalGroupWorktrees,

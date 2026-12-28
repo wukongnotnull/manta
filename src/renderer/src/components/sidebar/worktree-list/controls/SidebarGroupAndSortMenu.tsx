@@ -163,8 +163,7 @@ export function SidebarGroupAndSortMenu({
     {
       id: 'date',
       label: t('sidebar.groupAndSort.groupDate', 'Date'),
-      description: null,
-      disabled: true
+      description: null
     },
     {
       id: 'workspace-status',
@@ -273,7 +272,7 @@ export function SidebarGroupAndSortMenu({
         choices={groupChoices}
         value={groupBy}
         onChange={(next) => {
-          if (next !== 'date' && next !== 'environment') {
+          if (next !== 'environment') {
             appStoreActions.setGroupBy(next)
           }
         }}

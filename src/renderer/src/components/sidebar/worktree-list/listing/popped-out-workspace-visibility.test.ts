@@ -247,7 +247,7 @@ describe('popped-out workspace visibility and markers under hide-sleeping filter
       worktrees
     )
 
-    for (const groupBy of ['repo', 'workspace-status', 'pr-status', 'none'] as const) {
+    for (const groupBy of ['repo', 'workspace-status', 'pr-status', 'date', 'none'] as const) {
       const { visibleWorktrees, markedRows, state } = projectSidebar({
         repos: [repoA],
         worktrees,

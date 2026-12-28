@@ -63,7 +63,8 @@ function parseGroupBy(value: unknown): PersistedUIState['groupBy'] | undefined {
   return value === 'none' ||
     value === 'workspace-status' ||
     value === 'repo' ||
-    value === 'pr-status'
+    value === 'pr-status' ||
+    value === 'date'
     ? value
     : undefined
 }

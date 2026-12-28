@@ -8,6 +8,7 @@ import {
   getWorkspaceStatusGroupKey
 } from '../../workspace/status/workspace-statuses'
 import { ALL_GROUP_KEY } from '../sections/group-keys'
+import { getDateGroupKeyForActivity } from '../sections/date-groups'
 import { getPRLaneKey } from '../../workspace-view/workspace-pr-groups'
 import { compareCodePoints, compareSidebarText } from '../sorting/text-order'
 import type { WorktreeGroupBy } from '../row-types'
@@ -59,6 +60,11 @@ export function getFolderWorkspaceLaneKey(
     case 'pr-status':
       // Folders cannot resolve a PR; match worktrees without one in the in-progress lane.
       return getPRLaneKey('in-progress')
+    case 'date':
+      return getDateGroupKeyForActivity(
+        pair.folderWorkspace.lastActivityAt,
+        pair.folderWorkspace.createdAt
+      )
     case 'none':
       return ALL_GROUP_KEY
   }

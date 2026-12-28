@@ -10,6 +10,13 @@ import {
   compareSidebarText
 } from '../../../../src/shared/sidebar-list/sorting/text-order'
 import { getWorktreeRowIdentity } from '../row-presentation/worktree-host-row-identity'
+import { withFolderWorkspacesLast } from './folder-workspace-lane-order'
+import {
+  compareDateGroupKeys,
+  formatDateGroupLabel,
+  getDateGroupKeyForActivity
+} from '../../../../src/shared/sidebar-list/sections/date-groups'
+import { getUiIntlLocale } from '../../i18n/ui-intl-locale'
 import {
   compareSmartStamps,
   recentStamp,
@@ -91,6 +98,31 @@ export function sortWorktrees(
       }
     })
   )
+}
+
+export function dateWorktreeSections<Section>(
+  worktrees: readonly Worktree[],
+  makeSection: (key: string, title: string, items: readonly Worktree[]) => Section
+): Section[] {
+  const byDate = new Map<string, Worktree[]>()
+  for (const worktree of worktrees) {
+    const key = getDateGroupKeyForActivity(worktree.lastActivityAt, worktree.createdAt)
+    const list = byDate.get(key)
+    if (list) {
+      list.push(worktree)
+    } else {
+      byDate.set(key, [worktree])
+    }
+  }
+  return [...byDate.entries()]
+    .sort(([left], [right]) => compareDateGroupKeys(left, right))
+    .map(([key, items]) =>
+      makeSection(
+        key,
+        formatDateGroupLabel(key, getUiIntlLocale()),
+        withFolderWorkspacesLast(items)
+      )
+    )
 }
 
 type WorktreeStatusInputs = Pick<

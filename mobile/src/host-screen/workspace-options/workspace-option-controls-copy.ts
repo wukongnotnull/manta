@@ -20,6 +20,7 @@ function workspaceOptionChoices<Id extends string>(
 export const groupByChoices = (t: Translate) =>
   workspaceOptionChoices(viewOptions.WORKSPACE_GROUP_BY_CHOICES, {
     none: t('hostScreen.workspaceOptionControls.none', 'None'),
+    date: t('hostScreen.workspaceOptionControls.date', 'Date'),
     'workspace-status': t('hostScreen.workspaceOptionControls.status', 'Status'),
     'pr-status': t('hostScreen.workspaceOptionControls.pr', 'PR'),
     repo: t('hostScreen.workspaceOptionControls.project', 'Project')

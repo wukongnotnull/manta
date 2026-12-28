@@ -33,6 +33,8 @@ import type { HiddenProjects } from '../../../../src/shared/project/catalog/hidd
 import type { ProjectGroup } from '../../../../src/shared/project/groups/project-group-types'
 import { buildProjectGroupSearchScope } from '../../worktree/workspace-list/workspace-list-search'
 import { narrowFeedSections } from './narrow-feed-sections'
+import { formatDateGroupLabel } from '../../../../src/shared/sidebar-list/sections/date-groups'
+import { getUiIntlLocale } from '../../i18n/ui-intl-locale'
 
 export type HostFeedListSources = {
   rows: readonly HostSectionRow[]
@@ -57,6 +59,8 @@ function headerTitle(row: GroupHeaderRow): string {
       return row.label ?? 'In other windows'
     case 'pr-status':
       return row.label ?? PR_GROUP_LABELS[row.icon.prGroup]
+    case 'date':
+      return formatDateGroupLabel(row.key, getUiIntlLocale())
     case 'project':
     case 'workspace-status':
       return row.label ?? ''

@@ -7,6 +7,7 @@ import {
   getWorkspaceStatusGroupKey
 } from '../../workspace/status/workspace-statuses'
 import { ALL_GROUP_KEY, getProjectGroupHeaderKey } from './group-keys'
+import { getDateGroupKeyForActivity } from './date-groups'
 import { getPRLaneKey } from '../../workspace-view/workspace-pr-groups'
 import { buildProjectGroupingIndex, getProjectGroupingForRepo } from './project-section-grouping'
 import type { ProjectSectionModel } from './project-section-grouping'
@@ -33,6 +34,9 @@ export function getGroupKeyForWorktree(
       repoMap,
       buildProjectGroupingIndex(projectGrouping)
     ).key
+  }
+  if (groupBy === 'date') {
+    return getDateGroupKeyForActivity(worktree.lastActivityAt, worktree.createdAt)
   }
   return getPRLaneKey(prGroupOf?.(worktree) ?? 'in-progress')
 }

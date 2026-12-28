@@ -1,5 +1,6 @@
 import {
   AppWindow,
+  CalendarBlank,
   XCircle as CircleX,
   FolderSimple as FolderTree,
   List,
@@ -81,6 +82,11 @@ const ALL_GROUP_META = {
   icon: List
 } as const
 
+const DATE_GROUP_META = {
+  tone: 'text-foreground',
+  icon: CalendarBlank
+} as const
+
 const OTHER_WINDOWS_GROUP_META = {
   get label() {
     return translate('sidebar.windowMarker.inOtherWindows', 'In other windows')
@@ -111,6 +117,8 @@ export function getSidebarHeaderVisual(
       return OTHER_WINDOWS_GROUP_META
     case 'project':
       return PROJECT_GROUP_META
+    case 'date':
+      return DATE_GROUP_META
     case 'pr-status':
       return PR_GROUP_META[icon.prGroup]
     case 'workspace-status': {
@@ -137,6 +145,7 @@ export function canCollapseSectionHeader(
     (Boolean(row.repo) ||
       Boolean(row.projectGroup) ||
       hasWorkspaceStatus ||
+      row.key.startsWith('date:') ||
       row.key === PINNED_GROUP_KEY ||
       row.key === OTHER_WINDOWS_GROUP_KEY)
   )

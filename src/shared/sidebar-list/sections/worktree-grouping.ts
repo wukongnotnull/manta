@@ -12,6 +12,7 @@ import {
   type RenderableFolderWorkspace
 } from '../folders/folder-workspace-lanes'
 import './group-keys'
+import { compareDateGroupKeys, getDateGroupKeyForActivity } from './date-groups'
 import { PR_GROUP_ORDER, getPRLaneKey } from '../../workspace-view/workspace-pr-groups'
 import type { OrderedGroupEntry, WorktreeGroupEntry } from './worktree-group-entry'
 import { buildProjectSections, type ProjectGroupingIndex } from './project-section-grouping'
@@ -93,7 +94,9 @@ export function buildOrderedGroups(args: {
     const key =
       groupBy === 'workspace-status'
         ? getWorkspaceStatusGroupKey(getWorkspaceStatus(w, workspaceStatuses))
-        : getPRLaneKey(prGroupOf(w))
+        : groupBy === 'date'
+          ? getDateGroupKeyForActivity(w.lastActivityAt, w.createdAt)
+          : getPRLaneKey(prGroupOf(w))
     if (!grouped.has(key)) {
       grouped.set(key, { label: '', items: [], repo: undefined, repoIds: new Set() })
     }
@@ -138,6 +141,10 @@ export function buildOrderedGroups(args: {
       if (group) {
         orderedGroups.push([key, group])
       }
+    }
+  } else if (groupBy === 'date') {
+    for (const key of [...grouped.keys()].sort(compareDateGroupKeys)) {
+      orderedGroups.push([key, grouped.get(key)!])
     }
   } else {
     const entries = orderProjectSections(grouped, repoMap, repoOrder, projectOrderBy)
