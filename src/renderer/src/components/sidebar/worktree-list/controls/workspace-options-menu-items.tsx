@@ -12,7 +12,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator
 } from '@/components/ui/dropdown-menu'
-import { OptionChoiceSubmenu } from './OptionChoiceSubmenu'
 import SidebarRepositoryFilterSection from './SidebarRepositoryFilterSection'
 import {
   getSidebarHostVisibilityLabel,
@@ -21,7 +20,6 @@ import {
 } from './sidebar-host-options'
 import { useSidebarHostScopeOptions } from './use-sidebar-host-scope-options'
 import { SidebarHostScopeMenuSection } from './SidebarHostScopeMenuSection'
-import { PROJECT_ORDER_OPTIONS } from './sidebar-workspace-option-items'
 import type { WorkspaceViewSection } from '../../../../../../shared/workspace-view/workspace-view-options'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -69,28 +67,6 @@ export function ClearProjectFilterOptionItem({
       </DropdownMenuItem>
       <DropdownMenuSeparator />
     </>
-  )
-}
-
-export function ProjectOrderOptionItem({
-  preserveWorkspaceBoardOpen
-}: {
-  preserveWorkspaceBoardOpen: boolean
-}): JSX.Element | null {
-  const t = useTranslate()
-  const projectOrderBy = useAppStoreKey('projectOrderBy')
-  const { setProjectOrderBy } = getAppStoreState()
-  if (isProjectWindow() || isSingleWorkspaceWindow()) {
-    return null
-  }
-  return (
-    <OptionChoiceSubmenu
-      label={t('auto.components.sidebar.SidebarWorkspaceOptionsMenu.09faabd875', 'Project order')}
-      choices={PROJECT_ORDER_OPTIONS}
-      value={projectOrderBy}
-      onChange={setProjectOrderBy}
-      preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
-    />
   )
 }
 

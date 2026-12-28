@@ -27,7 +27,6 @@ import { SidebarOptionsPopover } from './SidebarOptionsPopover'
 import { useWorkspaceOptionsFilterBadge } from './use-workspace-options-filter-badge'
 import {
   ClearProjectFilterOptionItem,
-  ProjectOrderOptionItem,
   WorkspaceScopeFilterItems
 } from './workspace-options-menu-items'
 
@@ -267,7 +266,6 @@ export function SidebarGroupAndSortMenu({
         onChange={appStoreActions.setSortBy}
         preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
       />
-      <ProjectOrderOptionItem preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen} />
       <OptionChoiceSubmenu
         label={t('sidebar.groupAndSort.lastActivity', 'Last activity')}
         choices={activityChoices}
