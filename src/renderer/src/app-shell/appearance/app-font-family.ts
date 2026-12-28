@@ -11,6 +11,7 @@ const APP_FONT_FALLBACKS = [
   'PingFang TC',
   'Hiragino Sans',
   'Apple SD Gothic Neo',
+  'Microsoft YaHei',
   'sans-serif'
 ] as const
 

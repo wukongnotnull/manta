@@ -86,7 +86,7 @@ export function nativeChatColumnWidthBucket(width: number | null | undefined): n
 
 /** The chat's own default face; a chosen chat or IDE font replaces it. */
 const NATIVE_CHAT_SYSTEM_FONT_FAMILY =
-  '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif'
+  '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Microsoft YaHei", sans-serif'
 
 /** Labels, icons and spacing keep their 14px size at the 13px default; elsewhere they stay in 12–20. */
 function nativeChatUiFontSize(fontSize: number): number {

@@ -3,11 +3,11 @@ import type { NativeChatProviderChoices } from './native-chat-providers'
 export type NativeChatAppearanceSettings = {
   /** Absent: the system UI font while the IDE font is the default, else the IDE font. */
   fontFamily?: string
-  /** Chat text size in px, 12–28; absent = 13. Explicit 14 was stored as absent before 13. */
+  /** Chat text size in px, 12–28; absent = 15 (manta-ui system prose default). */
   fontSize?: number
-  /** Code text size in px, 10–24; absent = 12. */
+  /** Code text size in px, 10–24; absent = 13. */
   codeFontSize?: number
-  /** Body prose line-height multiplier, 1.2–2.2; absent = 1.5 (20px at 13px). */
+  /** Body prose line-height multiplier, 1.2–2.2; absent = 1.62 (24px at 15px). */
   lineHeight?: number
   /** Transcript and composer width; absent = comfortable (46rem). */
   width?: 'comfortable' | 'wide' | 'full'
@@ -80,11 +80,11 @@ export function nativeChatShowsCiResultLines(
 
 export const MIN_NATIVE_CHAT_FONT_SIZE = 12
 export const MAX_NATIVE_CHAT_FONT_SIZE = 28
-export const DEFAULT_NATIVE_CHAT_FONT_SIZE = 13
+export const DEFAULT_NATIVE_CHAT_FONT_SIZE = 15
 export const MIN_NATIVE_CHAT_CODE_FONT_SIZE = 10
 export const MAX_NATIVE_CHAT_CODE_FONT_SIZE = 24
-export const DEFAULT_NATIVE_CHAT_CODE_FONT_SIZE = 12
-export const DEFAULT_NATIVE_CHAT_LINE_HEIGHT = 1.5
+export const DEFAULT_NATIVE_CHAT_CODE_FONT_SIZE = 13
+export const DEFAULT_NATIVE_CHAT_LINE_HEIGHT = 1.62
 export const MIN_NATIVE_CHAT_LINE_HEIGHT = 1.2
 export const MAX_NATIVE_CHAT_LINE_HEIGHT = 2.2
 export const DEFAULT_NATIVE_CHAT_CONTRAST = 100
@@ -194,7 +194,7 @@ export function resolveNativeChatFontSizes(
   return {
     fontSize,
     codeFontSize,
-    lineHeightPx: Math.round((fontSize * 20) / DEFAULT_NATIVE_CHAT_FONT_SIZE),
+    lineHeightPx: Math.round(fontSize * DEFAULT_NATIVE_CHAT_LINE_HEIGHT),
     matching
   }
 }

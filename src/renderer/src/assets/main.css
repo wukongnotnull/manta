@@ -44,6 +44,7 @@
   --font-prose:
     'Anthropic Serif', 'Newsreader', 'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC',
     'Songti SC', 'STSong', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-serif: var(--font-prose);
   --text-control-xs: 0.71875rem;
   --text-footnote: 0.8125rem;
   --text-heading: 0.9375rem;
@@ -674,7 +675,7 @@
   --shell-card-inset: 6px;
   --app-font-family:
     system-ui, 'Segoe UI', Roboto, Helvetica, Arial, 'PingFang SC', 'PingFang TC', 'Hiragino Sans',
-    'Apple SD Gothic Neo', sans-serif;
+    'Apple SD Gothic Neo', 'Microsoft YaHei', sans-serif;
   --font-sans: var(--app-font-family);
   --font-mono:
     'SF Mono', SFMono-Regular, 'Cascadia Mono', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono',
@@ -1063,13 +1064,17 @@
   color: inherit;
 }
 
-/* CDS dark-mode optical font-weight compensation to counter light-on-dark halation. */
+/* CDS dark-mode optical font-weight compensation to counter light-on-dark halation (manta-ui 360/460/550). */
+.dark .font-normal {
+  font-variation-settings: 'wght' 360;
+}
+
 .dark .font-medium {
-  font-variation-settings: 'wght' 465;
+  font-variation-settings: 'wght' 460;
 }
 
 .dark .font-semibold {
-  font-variation-settings: 'wght' 560;
+  font-variation-settings: 'wght' 550;
 }
 
 .plugin-security-chrome {
@@ -1570,6 +1575,10 @@ body[data-modal-overlay-open]
   *::before,
   *::after {
     @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-feature-settings: 'dlig' 0;
   }
 
   body {
