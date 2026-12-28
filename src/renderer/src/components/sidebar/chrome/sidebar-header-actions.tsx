@@ -1,5 +1,6 @@
 import React, { useCallback } from 'react'
-import { Plus } from '@phosphor-icons/react'
+import { ListChecks, Plus } from '@phosphor-icons/react'
+import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -60,6 +61,50 @@ function NewWorkspaceButton({
   )
 }
 
+function QuickStatusSortButton({
+  preserveWorkspaceBoardOpen
+}: {
+  preserveWorkspaceBoardOpen: boolean
+}): React.JSX.Element {
+  const t = useTranslate()
+  const groupBy = useAppStoreKey('groupBy')
+  const sortBy = useAppStoreKey('sortBy')
+  const sortDirection = useAppStoreKey('sortDirection')
+  const active = groupBy === 'workspace-status' && sortBy === 'recent' && sortDirection === 'desc'
+  const label = t(
+    'sidebar.groupAndSort.quickStatusRecent',
+    'Group by status (Last updated, descending)'
+  )
+
+  const handleClick = useCallback(() => {
+    appStoreActions.setGroupBy('workspace-status')
+    appStoreActions.setSortBy('recent')
+    appStoreActions.setSortDirection('desc')
+  }, [])
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          variant={active ? 'muted-field-icon' : 'ghost-muted'}
+          size="icon-xs"
+          type="button"
+          aria-label={label}
+          aria-pressed={active}
+          data-quick-status-sort-button=""
+          data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
+          onClick={handleClick}
+        >
+          <ListChecks className="size-3.5" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" sideOffset={6}>
+        {label}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
 export function SidebarHeaderActions({
   onWorkspaceBoardMenuOpenChange,
   agentsViewActive = false,
@@ -79,10 +124,13 @@ export function SidebarHeaderActions({
   return (
     <div className="flex shrink-0 items-center gap-1" data-sidebar-header-actions="">
       {agentsViewActive ? null : (
-        <SidebarGroupAndSortMenu
-          preserveWorkspaceBoardOpen
-          onMenuOpenChange={onWorkspaceBoardMenuOpenChange}
-        />
+        <>
+          <QuickStatusSortButton preserveWorkspaceBoardOpen />
+          <SidebarGroupAndSortMenu
+            preserveWorkspaceBoardOpen
+            onMenuOpenChange={onWorkspaceBoardMenuOpenChange}
+          />
+        </>
       )}
       <div ref={activityOptionsTarget} className="flex size-6 shrink-0 items-center empty:hidden" />
       {activityBell}

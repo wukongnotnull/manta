@@ -460,6 +460,7 @@
       "emptyGroups": "Empty groups",
       "listsInFull": "Lists in full",
       "title": "Group and sort",
+      "quickStatusRecent": "Group by status (Last updated, descending)",
       "groupDate": "Date",
       "groupStatus": "Status",
       "groupPr": "PR",
