@@ -27141,6 +27141,7 @@
       "listsInFull": "完整列表",
       "title": "分组与排序",
       "quickStatusRecent": "按状态分组（最近更新时间降序）",
+      "restorePreviousView": "恢复之前的分组与排序",
       "groupDate": "日期",
       "groupStatus": "状态",
       "groupPr": "PR",

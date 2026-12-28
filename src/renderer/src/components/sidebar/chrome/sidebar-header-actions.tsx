@@ -1,7 +1,9 @@
 import React, { useCallback } from 'react'
 import { ListChecks, Plus } from '@phosphor-icons/react'
+import { useAppStore } from '@/store'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
+import type { UISlicePreferences } from '@/store/slices/ui/ui-slice-contract-preferences'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { formatOptionalPrimaryShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
@@ -61,6 +63,16 @@ function NewWorkspaceButton({
   )
 }
 
+type QuickStatusSortSnapshot = Pick<UISlicePreferences, 'groupBy' | 'sortBy' | 'sortDirection'>
+
+const DEFAULT_FALLBACK_VIEW: QuickStatusSortSnapshot = {
+  groupBy: 'repo',
+  sortBy: 'recent',
+  sortDirection: 'desc'
+}
+
+let previousViewBeforeQuickStatusSort: QuickStatusSortSnapshot | null = null
+
 function QuickStatusSortButton({
   preserveWorkspaceBoardOpen
 }: {
@@ -71,12 +83,29 @@ function QuickStatusSortButton({
   const sortBy = useAppStoreKey('sortBy')
   const sortDirection = useAppStoreKey('sortDirection')
   const active = groupBy === 'workspace-status' && sortBy === 'recent' && sortDirection === 'desc'
-  const label = t(
-    'sidebar.groupAndSort.quickStatusRecent',
-    'Group by status (Last updated, descending)'
-  )
+  const label = active
+    ? t('sidebar.groupAndSort.restorePreviousView', 'Restore previous grouping and sort')
+    : t('sidebar.groupAndSort.quickStatusRecent', 'Group by status (Last updated, descending)')
 
   const handleClick = useCallback(() => {
+    const state = useAppStore.getState()
+    const isCurrentlyActive =
+      state.groupBy === 'workspace-status' &&
+      state.sortBy === 'recent' &&
+      state.sortDirection === 'desc'
+    if (isCurrentlyActive) {
+      const target = previousViewBeforeQuickStatusSort ?? DEFAULT_FALLBACK_VIEW
+      previousViewBeforeQuickStatusSort = null
+      appStoreActions.setGroupBy(target.groupBy)
+      appStoreActions.setSortBy(target.sortBy)
+      appStoreActions.setSortDirection(target.sortDirection)
+      return
+    }
+    previousViewBeforeQuickStatusSort = {
+      groupBy: state.groupBy,
+      sortBy: state.sortBy,
+      sortDirection: state.sortDirection
+    }
     appStoreActions.setGroupBy('workspace-status')
     appStoreActions.setSortBy('recent')
     appStoreActions.setSortDirection('desc')

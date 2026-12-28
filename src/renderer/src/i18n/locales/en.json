@@ -461,6 +461,7 @@
       "listsInFull": "Lists in full",
       "title": "Group and sort",
       "quickStatusRecent": "Group by status (Last updated, descending)",
+      "restorePreviousView": "Restore previous grouping and sort",
       "groupDate": "Date",
       "groupStatus": "Status",
       "groupPr": "PR",
