@@ -1,31 +1,40 @@
-/* A bot chat’s identity pill: avatar + name, floating centered above the conversation body. */
+/* A bot chat’s identity pill: avatar + name, floating centered above the conversation body and scaling fluidly with pane width. */
 [data-bot-home-banner] {
+  --bot-banner-h: clamp(32px, calc(22px + 3.2cqi), 46px);
+  --bot-banner-avatar: clamp(20px, calc(12px + 2.6cqi), 32px);
+  --bot-banner-top: clamp(6px, 1.4cqi, 10px);
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + var(--bot-banner-top));
   left: 50%;
   translate: -50% 0;
   z-index: 1;
   display: none;
   align-items: center;
-  gap: 9px;
+  gap: clamp(6px, calc(4px + 0.75cqi), 10px);
   min-width: 0;
-  max-width: min(300px, calc(100cqi - 3rem));
-  height: 44px;
-  padding: 0 18px 0 10px;
+  max-width: min(clamp(180px, 52cqi, 340px), calc(100cqi - 3rem));
+  height: var(--bot-banner-h);
+  padding: 0 clamp(12px, calc(7px + 1.6cqi), 20px) 0 clamp(7px, calc(4px + 0.9cqi), 11px);
   border: 0;
   border-radius: 9999px;
   background: var(--notice-surface);
   color: var(--popover-foreground);
   box-shadow: var(--bot-home-banner-shadow);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: clamp(13px, calc(11.5px + 0.65cqi), 17px);
   font-weight: 500;
-  line-height: 22px;
+  line-height: 1.35;
   cursor: pointer;
   pointer-events: auto;
   transition:
     background-color 120ms ease,
     box-shadow 120ms ease;
+}
+
+[data-bot-home-banner-avatar] {
+  width: var(--bot-banner-avatar);
+  height: var(--bot-banner-avatar);
+  flex-shrink: 0;
 }
 
 button[data-bot-home-banner]:hover {
@@ -43,7 +52,7 @@ div[data-bot-home-banner] {
 
 [data-bot-home-banner-name] {
   min-width: 0;
-  max-width: 200px;
+  max-width: clamp(120px, 38cqi, 240px);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -61,21 +70,27 @@ div[data-bot-home-banner] {
   }
 
   .native-chat-transcript-inset {
-    padding-top: max(68px, calc(17 * var(--spacing)));
+    padding-top: max(
+      calc(clamp(32px, calc(22px + 3.2cqi), 46px) + 24px),
+      calc(14 * var(--spacing))
+    );
   }
 
   /* While older history can load, its row (10 spacing tall) gets its own band and sits centered
      between the pill's bottom and the first message, touching neither. */
   [data-native-chat-older-history] {
-    top: calc(58px + max(24px, calc(5 * var(--spacing))));
+    top: calc(clamp(32px, calc(22px + 3.2cqi), 46px) + 20px + max(20px, calc(4 * var(--spacing))));
   }
 
   [data-native-chat-older-history] + .native-chat-transcript-inset {
-    padding-top: calc(max(68px, calc(17 * var(--spacing))) + 10 * var(--spacing));
+    padding-top: calc(
+      max(calc(clamp(32px, calc(22px + 3.2cqi), 46px) + 24px), calc(14 * var(--spacing))) + 10 *
+        var(--spacing)
+    );
   }
 
   /* Open Find below the pill instead of over its lower edge. */
   [data-native-chat-find-bar] {
-    --native-chat-find-top-inset: 60px;
+    --native-chat-find-top-inset: calc(clamp(32px, calc(22px + 3.2cqi), 46px) + 18px);
   }
 }
