@@ -1,26 +1,26 @@
 /* A bot chat’s identity pill: avatar + name, floating centered above the conversation body. */
 [data-bot-home-banner] {
   position: absolute;
-  top: calc(100% + 16px);
+  top: calc(100% + 8px);
   left: 50%;
   translate: -50% 0;
   z-index: 1;
   display: none;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
-  max-width: min(280px, calc(100cqi - 3rem));
-  height: 38px;
-  padding: 0 16px 0 10px;
+  max-width: min(300px, calc(100cqi - 3rem));
+  height: 44px;
+  padding: 0 18px 0 10px;
   border: 0;
   border-radius: 9999px;
   background: var(--notice-surface);
   color: var(--popover-foreground);
   box-shadow: var(--bot-home-banner-shadow);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
-  line-height: 20px;
+  line-height: 22px;
   cursor: pointer;
   pointer-events: auto;
   transition:
