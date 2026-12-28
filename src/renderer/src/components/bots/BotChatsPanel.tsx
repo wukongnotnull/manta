@@ -72,8 +72,13 @@ function ChatsReadNote({ retry }: { retry: () => void }): React.JSX.Element {
   )
 }
 
-export default function BotChatsPanel(): React.JSX.Element | null {
-  const workspaceId = useAppStoreKey('activeWorktreeId')
+export default function BotChatsPanel({
+  workspaceId: scopedWorkspaceId
+}: {
+  workspaceId?: string | null
+} = {}): React.JSX.Element | null {
+  const activeWorkspaceId = useAppStoreKey('activeWorktreeId')
+  const workspaceId = scopedWorkspaceId !== undefined ? scopedWorkspaceId : activeWorkspaceId
   const bot = useBotForWorkspace(workspaceId)
   return bot ? <BotChatsTab key={bot.id} bot={bot} workspaceId={workspaceId ?? undefined} /> : null
 }

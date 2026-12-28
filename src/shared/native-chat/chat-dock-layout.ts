@@ -1,4 +1,14 @@
+export const BOT_CHAT_SIDE_PANEL_KINDS = [
+  'bot-home',
+  'bot-connectors',
+  'bot-chats',
+  'bot-people'
+] as const
+
+export type BotChatSidePanelKind = (typeof BOT_CHAT_SIDE_PANEL_KINDS)[number]
+
 export const NATIVE_CHAT_SIDE_PANEL_KINDS = [
+  ...BOT_CHAT_SIDE_PANEL_KINDS,
   'changes',
   'browser',
   'emulator',

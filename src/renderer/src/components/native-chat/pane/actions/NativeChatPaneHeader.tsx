@@ -10,6 +10,7 @@ import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
 import { useNativeChatActivityOpen } from '../../activity/native-chat-activity-open'
 import { NativeChatViewTabContext } from '../ownership/native-chat-view-memory'
 import { appStoreActions } from '@/store/actions'
+import { BOT_CHAT_SIDE_PANEL_KINDS } from '../../side-panel/native-chat-side-panel-kinds'
 import { useBotForChatTab } from '../../../bots/bot-workspace'
 import { BotHomeBanner } from '../../../bots/home-chat/BotHomeBanner'
 import { botHomeOfSession, botSharePersonName } from '../../../../../../shared/bots/bot-home-of'
@@ -123,7 +124,26 @@ export function NativeChatPaneHeader({
       style={HEADER_STYLE}
     >
       {homeOf !== null && bot ? (
-        <BotHomeBanner bot={bot} note={homeNote} opensPage={sharedHost === null} />
+        <BotHomeBanner
+          bot={bot}
+          note={homeNote}
+          opensPage={sharedHost === null}
+          onOpenPage={
+            dockSessionKey
+              ? () => {
+                  if (dockEmpty) {
+                    appStoreActions.openChatDockKinds(
+                      dockSessionKey,
+                      BOT_CHAT_SIDE_PANEL_KINDS,
+                      'bot-home'
+                    )
+                  } else {
+                    appStoreActions.openChatDockKind(dockSessionKey, 'bot-home')
+                  }
+                }
+              : undefined
+          }
+        />
       ) : null}
       <div className="flex min-w-0 flex-1 items-center gap-1">
         <ChatHeaderSidebarSpacer reserve={reserveCollapsedSidebarHeaderSpace} className="-ml-0.5" />
@@ -179,7 +199,15 @@ export function NativeChatPaneHeader({
                 aria-pressed={false}
                 onClick={(event) => {
                   event.stopPropagation()
-                  appStoreActions.setChatDockVisible(dockSessionKey, true)
+                  if (bot && dockEmpty) {
+                    appStoreActions.openChatDockKinds(
+                      dockSessionKey,
+                      BOT_CHAT_SIDE_PANEL_KINDS,
+                      'bot-home'
+                    )
+                  } else {
+                    appStoreActions.setChatDockVisible(dockSessionKey, true)
+                  }
                 }}
               >
                 <PanelRight className="size-4 -scale-x-100" />

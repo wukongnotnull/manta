@@ -72,8 +72,13 @@ function focusGearAfterClose(panel: HTMLElement | null): void {
 
 /** The right sidebar's Activity panel: a bot's header and Activity list or its settings, a group's
  *  members' items, or the focused chat's workers. */
-export default function BotActivityPanel(): React.JSX.Element | null {
-  const workspaceId = useAppStoreKey('activeWorktreeId')
+export default function BotActivityPanel({
+  workspaceId: scopedWorkspaceId
+}: {
+  workspaceId?: string | null
+} = {}): React.JSX.Element | null {
+  const activeWorkspaceId = useAppStoreKey('activeWorktreeId')
+  const workspaceId = scopedWorkspaceId !== undefined ? scopedWorkspaceId : activeWorkspaceId
   const bot = useBotForWorkspace(workspaceId)
   const group = useBotGroupForWorkspace(bot ? null : workspaceId)
   if (group) {

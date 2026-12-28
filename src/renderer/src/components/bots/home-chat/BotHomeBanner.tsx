@@ -18,11 +18,13 @@ function openBotActivityPanel(): void {
 export function BotHomeBanner({
   bot,
   note,
-  opensPage = true
+  opensPage = true,
+  onOpenPage
 }: {
   bot: Pick<Bot, 'id' | 'name' | 'avatar'> & BotOnHost
   note?: string
   opensPage?: boolean
+  onOpenPage?: () => void
 }): React.JSX.Element {
   const t = useTranslate()
   const content = (
@@ -46,7 +48,11 @@ export function BotHomeBanner({
       aria-label={t('bots.tabs.homeBanner', "Open {{name}}'s page", { name: bot.name })}
       onClick={(event) => {
         event.stopPropagation()
-        openBotActivityPanel()
+        if (onOpenPage) {
+          onOpenPage()
+        } else {
+          openBotActivityPanel()
+        }
       }}
     >
       {content}

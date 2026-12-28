@@ -5,6 +5,7 @@ import {
   closeOtherDockTabs,
   moveDockTab,
   openDockKind,
+  openDockKinds,
   reorderDockTab,
   setDockExpandedZone,
   setDockVisible,
@@ -25,6 +26,12 @@ export type ChatDockActions = {
     kind: NativeChatSidePanelKind,
     zone?: DockZoneId,
     id?: string
+  ) => void
+  openChatDockKinds: (
+    sessionKey: string,
+    kinds: readonly NativeChatSidePanelKind[],
+    activeKind: NativeChatSidePanelKind,
+    zone?: DockZoneId
   ) => void
   closeChatDockTab: (sessionKey: string, tabId: string) => void
   deleteChatDockLayout: (sessionKey: string) => void
@@ -65,6 +72,11 @@ export function createUiDockActions(set: UISliceSet, _get: UISliceGet): ChatDock
 
     openChatDockKind: (sessionKey, kind, zone, id) =>
       set(transitionDockLayout(sessionKey, (layout) => openDockKind(layout, kind, zone, id))),
+
+    openChatDockKinds: (sessionKey, kinds, activeKind, zone) =>
+      set(
+        transitionDockLayout(sessionKey, (layout) => openDockKinds(layout, kinds, activeKind, zone))
+      ),
 
     closeChatDockTab: (sessionKey, tabId) =>
       set(transitionDockLayout(sessionKey, (layout) => closeDockTab(layout, tabId))),

@@ -1,22 +1,38 @@
 import {
+  Chats,
   GitDiff as Diff,
   FileText,
   Folder,
   Globe,
+  House,
   ListChecks,
   ChatCircle as MessageCircle,
+  Plug,
   DeviceMobile as Smartphone,
-  Terminal
+  Terminal,
+  Users
 } from '@phosphor-icons/react'
 import type { useTranslate } from '@/i18n/use-translate'
 import {
+  BOT_CHAT_SIDE_PANEL_KINDS,
   NATIVE_CHAT_SIDE_PANEL_KINDS,
+  type BotChatSidePanelKind,
   type NativeChatSidePanelKind
 } from '../../../../../shared/native-chat/chat-dock-layout'
 
-export type { NativeChatSidePanelKind }
+export type { BotChatSidePanelKind, NativeChatSidePanelKind }
+export { BOT_CHAT_SIDE_PANEL_KINDS }
 
-/** The tools that work today, in launcher order; the rest stay out of menus until they land. */
+export function isBotSidePanelKind(kind: NativeChatSidePanelKind): kind is BotChatSidePanelKind {
+  return (
+    kind === 'bot-home' ||
+    kind === 'bot-connectors' ||
+    kind === 'bot-chats' ||
+    kind === 'bot-people'
+  )
+}
+
+/** The general session tools shown in every chat, in launcher order. */
 export const NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS: readonly NativeChatSidePanelKind[] =
   NATIVE_CHAT_SIDE_PANEL_KINDS.filter(
     (kind) =>
@@ -31,6 +47,10 @@ export const NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS: readonly NativeChatSidePane
   )
 
 export const NATIVE_CHAT_SIDE_PANEL_KIND_ICONS = {
+  'bot-home': House,
+  'bot-connectors': Plug,
+  'bot-chats': Chats,
+  'bot-people': Users,
   changes: Diff,
   browser: Globe,
   emulator: Smartphone,
@@ -46,6 +66,14 @@ export function nativeChatSidePanelKindLabel(
   kind: NativeChatSidePanelKind
 ): string {
   switch (kind) {
+    case 'bot-home':
+      return t('bots.items.tab', 'Home')
+    case 'bot-connectors':
+      return t('bots.connectors.tab', 'Connectors')
+    case 'bot-chats':
+      return t('bots.chats.title', 'Chats')
+    case 'bot-people':
+      return t('bots.people.tab', 'People')
     case 'changes':
       return t('components.native-chat.sidePanel.changes', 'Changes')
     case 'browser':

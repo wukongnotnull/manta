@@ -3,15 +3,9 @@
 // A teammate sees the same people by name and opens their workspaces as the owner does; asking and
 // removing people is the owner's alone.
 import { useMemo, useState } from 'react'
-import {
-  ArrowRight,
-  MagnifyingGlass as Search,
-  ShareNetwork as Share2,
-  Trash as Trash2
-} from '@phosphor-icons/react'
+import { ArrowRight, MagnifyingGlass as Search, Trash as Trash2 } from '@phosphor-icons/react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useBotHostOrcaAccount } from '@/lib/bot-host-orca-account'
 import { botTarget } from '@/lib/bot-hosts'
@@ -21,11 +15,10 @@ import { botChatPeople } from '../../../../../shared/bots/bot-chat-people'
 import { folderWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
 import {
   OWNER_VIEW_ACCOUNT,
-  personWorkspaceKey,
-  type PersonWorkspaceKey
+  personWorkspaceKey
 } from '../../../../../shared/workspace/identity/person-workspace-key'
 import { useBotForWorkspace } from '../bot-workspace'
-import { useBotOwnChatTree } from '../use-bot-chat-tree'
+import { NoPeople, teammateOf, useLastActive, type Teammate } from './bot-people-panel-parts'
 import { BotTeamShareDialogHost } from '../team-share/BotTeamShareDialogHost'
 import { useBotPanelSharing } from '../team-share/use-bot-panel-sharing'
 import { useBotTeamShareList, type BotTeamShareList } from '../team-share/use-bot-team-share-list'
@@ -47,62 +40,45 @@ import { useTeammateTabChanges } from '@/runtime/teammate-view/teammate-tab-chan
 /** Search shows once the list outgrows the panel's first screen. */
 const SEARCH_FROM = 9
 
-type Teammate = {
-  accountId: string
-  name: string
-  email: string
-  key: PersonWorkspaceKey
-  lastActiveAt: number
-}
-
-export default function BotPeoplePanel(): React.JSX.Element | null {
-  const workspaceId = useAppStoreKey('activeWorktreeId')
+export default function BotPeoplePanel({
+  workspaceId: scopedWorkspaceId,
+  alwaysRender = false,
+  embedded = false
+}: {
+  workspaceId?: string | null
+  alwaysRender?: boolean
+  embedded?: boolean
+} = {}): React.JSX.Element | null {
+  const activeWorkspaceId = useAppStoreKey('activeWorktreeId')
+  const workspaceId = scopedWorkspaceId !== undefined ? scopedWorkspaceId : activeWorkspaceId
   const bot = useBotForWorkspace(workspaceId)
   const canView = useCanViewTeammates(bot)
-  if (!bot || !canView) {
+  if (!bot || (!alwaysRender && !canView)) {
     return null
   }
   return bot.shareViewer ? (
-    <TeammatesPeople key={bot.id} bot={bot} viewer={bot.shareViewer} />
+    <TeammatesPeople
+      key={bot.id}
+      bot={bot}
+      viewer={bot.shareViewer}
+      workspaceId={workspaceId}
+      embedded={embedded}
+    />
   ) : (
-    <OwnersPeople key={bot.id} bot={bot} />
+    <OwnersPeople key={bot.id} bot={bot} workspaceId={workspaceId} embedded={embedded} />
   )
 }
 
-/** When each person's chats were last active, by account; the owner's (no person) by
- *  OWNER_VIEW_ACCOUNT. */
-function useLastActive(bot: Bot): ReadonlyMap<string, number> {
-  const tree = useBotOwnChatTree(bot)
-  return useMemo(() => {
-    const lastActive = new Map<string, number>()
-    for (const chat of tree.chats) {
-      const id = chat.person?.accountId ?? OWNER_VIEW_ACCOUNT
-      lastActive.set(id, Math.max(lastActive.get(id) ?? 0, chat.lastActiveAt))
-    }
-    return lastActive
-  }, [tree.chats])
-}
-
-function teammateOf(
-  bot: Bot,
-  person: { accountId: string; name: string },
-  email: string,
-  lastActive: ReadonlyMap<string, number>
-): Teammate {
-  return {
-    ...person,
-    email,
-    key: personWorkspaceKey({
-      folderWorkspaceId: bot.folderWorkspaceId,
-      botId: bot.id,
-      accountId: person.accountId
-    }),
-    lastActiveAt: lastActive.get(person.accountId) ?? 0
-  }
-}
-
 /** The owner's People: who has access, who was asked, and the Share dialog to add or remove them. */
-function OwnersPeople({ bot }: { bot: Bot }): React.JSX.Element {
+function OwnersPeople({
+  bot,
+  workspaceId,
+  embedded
+}: {
+  bot: Bot
+  workspaceId: string | null
+  embedded: boolean
+}): React.JSX.Element {
   const t = useTranslate()
   const { sharing, setSharing, sharingOffered } = useBotPanelSharing()
   const lastActive = useLastActive(bot)
@@ -125,6 +101,8 @@ function OwnersPeople({ bot }: { bot: Bot }): React.JSX.Element {
   return (
     <PeopleList
       bot={bot}
+      workspaceId={workspaceId}
+      embedded={embedded}
       teammates={teammates}
       you={{
         name: ownName || t('bots.teamShare.owner', 'Owner'),
@@ -149,10 +127,14 @@ function OwnersPeople({ bot }: { bot: Bot }): React.JSX.Element {
  *  or removes anyone, and only the owner sees emails and invites. */
 function TeammatesPeople({
   bot,
-  viewer
+  viewer,
+  workspaceId,
+  embedded
 }: {
   bot: Bot
   viewer: NonNullable<Bot['shareViewer']>
+  workspaceId: string | null
+  embedded: boolean
 }): React.JSX.Element {
   const t = useTranslate()
   const lastActive = useLastActive(bot)
@@ -178,6 +160,8 @@ function TeammatesPeople({
   return (
     <PeopleList
       bot={bot}
+      workspaceId={workspaceId}
+      embedded={embedded}
       teammates={teammates}
       you={{
         name: ownName ?? t('bots.chats.filter.you', 'You'),
@@ -202,12 +186,16 @@ type PeopleManage = {
 
 function PeopleList({
   bot,
+  workspaceId,
+  embedded,
   teammates,
   you,
   owner = null,
   manage
 }: {
   bot: Bot
+  workspaceId: string | null
+  embedded: boolean
   teammates: readonly (Teammate & { shareId?: string })[]
   you: { name: string; searchName: string; description: string }
   /** On a teammate's window: the owner, whose own workspace opens as anyone's does. */
@@ -217,7 +205,7 @@ function PeopleList({
 }): React.JSX.Element {
   const t = useTranslate()
   const [query, setQuery] = useState('')
-  const activeWorktreeId = useAppStoreKey('activeWorktreeId')
+  const activeWorktreeId = workspaceId
   const ownerKey = owner
     ? personWorkspaceKey({
         folderWorkspaceId: bot.folderWorkspaceId,
@@ -241,8 +229,14 @@ function PeopleList({
   const waiting = manage?.waiting ?? []
   if (teammates.length === 0 && waiting.length === 0 && !owner) {
     return (
-      <div className="@container/connectors-panel bg-sidebar px-2 py-3 text-sidebar-foreground">
-        <NoPeople bot={bot} onShare={manage?.onShare ?? null} />
+      <div
+        className={
+          embedded
+            ? '@container/connectors-panel flex min-h-0 flex-1 flex-col px-2 py-3 text-foreground'
+            : '@container/connectors-panel bg-sidebar px-2 py-3 text-sidebar-foreground'
+        }
+      >
+        <NoPeople bot={bot} onShare={manage?.onShare ?? null} embedded={embedded} />
         {manage?.dialog}
       </div>
     )
@@ -378,39 +372,5 @@ function PeopleList({
       </section>
       {manage?.dialog}
     </div>
-  )
-}
-
-/** Built like the Connectors tab's empty state: marks, one line, one button. */
-function NoPeople({ bot, onShare }: { bot: Bot; onShare: (() => void) | null }): React.JSX.Element {
-  const t = useTranslate()
-  return (
-    <section className="flex flex-col gap-0.5">
-      <div className="flex flex-col items-center gap-3 px-4 py-8 text-center">
-        <div aria-hidden className="flex -space-x-2">
-          {['PS', 'BC', 'AR'].map((initials) => (
-            <span
-              key={initials}
-              className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium text-muted-foreground ring-2 ring-sidebar"
-            >
-              {initials}
-            </span>
-          ))}
-        </div>
-        <p className="max-w-64 text-xs leading-5 text-muted-foreground">
-          {t(
-            'bots.people.emptyNote',
-            'Teammates get their own workspace with {{name}}, running on your computer. Their work stays visible to you.',
-            { name: bot.name }
-          )}
-        </p>
-        {onShare ? (
-          <Button size="sm" onClick={onShare}>
-            <Share2 />
-            {t('bots.people.shareButton', 'Share')}
-          </Button>
-        ) : null}
-      </div>
-    </section>
   )
 }

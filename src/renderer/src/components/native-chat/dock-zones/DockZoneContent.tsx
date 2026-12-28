@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { lazy, Suspense, useCallback, useState } from 'react'
 import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
 import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
 import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
@@ -18,6 +18,11 @@ import {
 } from '../side-panel/markdown/NativeChatSidePanelMarkdown'
 import type { ChatDockTab } from './chat-dock-layout-state'
 import type { NativeChatSidePanelTabFile } from './DockZoneTabButton'
+
+const BotActivityPanel = lazy(() => import('../../bots/BotActivityPanel'))
+const BotConnectorsPanel = lazy(() => import('../../bots/BotConnectorsPanel'))
+const BotChatsPanel = lazy(() => import('../../bots/BotChatsPanel'))
+const BotPeoplePanel = lazy(() => import('../../bots/people/BotPeoplePanel'))
 
 type SidePanelFilePreview = { path: string; kept: boolean }
 
@@ -117,7 +122,23 @@ export function DockZoneContent({
   const visible = zoneVisible && active
   return (
     <div role="tabpanel" hidden={!active} className="flex min-h-0 flex-1 flex-col">
-      {tab.kind === 'files' ? (
+      {tab.kind === 'bot-home' ? (
+        <Suspense fallback={null}>
+          <BotActivityPanel workspaceId={worktreeId} />
+        </Suspense>
+      ) : tab.kind === 'bot-connectors' ? (
+        <Suspense fallback={null}>
+          <BotConnectorsPanel workspaceId={worktreeId} />
+        </Suspense>
+      ) : tab.kind === 'bot-chats' ? (
+        <Suspense fallback={null}>
+          <BotChatsPanel workspaceId={worktreeId} />
+        </Suspense>
+      ) : tab.kind === 'bot-people' ? (
+        <Suspense fallback={null}>
+          <BotPeoplePanel workspaceId={worktreeId} alwaysRender embedded />
+        </Suspense>
+      ) : tab.kind === 'files' ? (
         <NativeChatSidePanelFiles
           worktreeId={worktreeId}
           previewPath={filePreview?.path ?? null}

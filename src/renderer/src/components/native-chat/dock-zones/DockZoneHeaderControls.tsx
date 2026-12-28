@@ -15,6 +15,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import {
+  isBotSidePanelKind,
   NATIVE_CHAT_SIDE_PANEL_KIND_ICONS,
   nativeChatSidePanelKindLabel,
   type NativeChatSidePanelKind
@@ -44,10 +45,14 @@ export function DockZoneNewTabMenu({
         </TooltipContent>
       </Tooltip>
       <DropdownMenuContent align="start" sideOffset={4} className="min-w-[240px]">
-        {availableKinds.map((kind) => {
+        {availableKinds.map((kind, index) => {
           const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
+          const prev = index > 0 ? availableKinds[index - 1] : null
+          const needsSeparator =
+            kind === 'side-chat' ||
+            (prev !== null && isBotSidePanelKind(prev) && !isBotSidePanelKind(kind))
           return [
-            kind === 'side-chat' ? <DropdownMenuSeparator key={`${kind}-separator`} /> : null,
+            needsSeparator ? <DropdownMenuSeparator key={`${kind}-separator`} /> : null,
             <DropdownMenuItem key={kind} onSelect={() => onOpenKind(kind)}>
               <Icon className="size-3.5" />
               {nativeChatSidePanelKindLabel(t, kind)}

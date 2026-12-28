@@ -117,6 +117,20 @@ export function openDockKind(
   }
 }
 
+/** Opens a group of singleton kinds in `zone` (default: side) and focuses `activeKind`. */
+export function openDockKinds(
+  layout: ChatDockLayout,
+  kinds: readonly NativeChatSidePanelKind[],
+  activeKind: NativeChatSidePanelKind,
+  zone?: DockZoneId
+): ChatDockLayout {
+  let next = layout
+  for (const kind of kinds) {
+    next = openDockKind(next, kind, zone)
+  }
+  return openDockKind(next, activeKind, zone)
+}
+
 /** The side zone's only tab is not offered the right dock, which would render beside it identically. */
 export function canMoveDockTabToZone(
   layout: ChatDockLayout,

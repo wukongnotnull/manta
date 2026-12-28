@@ -1,6 +1,7 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import {
+  isBotSidePanelKind,
   NATIVE_CHAT_SIDE_PANEL_KIND_ICONS,
   nativeChatSidePanelKindLabel,
   type NativeChatSidePanelKind
@@ -27,22 +28,27 @@ export function SidePanelLauncher({
         aria-label={t('components.native-chat.sidePanel.launcher', 'Open in side panel')}
         className="m-auto flex w-full max-w-[280px] flex-col gap-1 p-3"
       >
-        {availableKinds.map((kind) => {
+        {availableKinds.map((kind, index) => {
           const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
+          const prev = index > 0 ? availableKinds[index - 1] : null
+          const needsDivider =
+            prev !== null && isBotSidePanelKind(prev) && !isBotSidePanelKind(kind)
           return (
-            // oxlint-disable-next-line manta/shared-controls -- launcher rows are full-width menu-style list rows with a trailing diff counter, not shared button treatments.
-            <button
-              key={kind}
-              type="button"
-              className="flex h-[38px] w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-chat-foreground-strong transition-colors hover:bg-chat-composer-border/30 focus-visible:bg-chat-composer-border/30 focus-visible:outline-none"
-              onClick={() => onOpenKind(kind)}
-            >
-              <Icon className="size-4 shrink-0" />
-              <span className="truncate text-sm">{nativeChatSidePanelKindLabel(t, kind)}</span>
-              {kind === 'changes' && totals ? (
-                <NativeChatSidePanelDiffCount added={totals.added} removed={totals.removed} />
-              ) : null}
-            </button>
+            <div key={kind} className="contents">
+              {needsDivider ? <div className="my-1 h-px bg-chat-composer-border" /> : null}
+              {/* oxlint-disable-next-line manta/shared-controls -- launcher rows are full-width menu-style list rows with a trailing diff counter, not shared button treatments. */}
+              <button
+                type="button"
+                className="flex h-[38px] w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-chat-foreground-strong transition-colors hover:bg-chat-composer-border/30 focus-visible:bg-chat-composer-border/30 focus-visible:outline-none"
+                onClick={() => onOpenKind(kind)}
+              >
+                <Icon className="size-4 shrink-0" />
+                <span className="truncate text-sm">{nativeChatSidePanelKindLabel(t, kind)}</span>
+                {kind === 'changes' && totals ? (
+                  <NativeChatSidePanelDiffCount added={totals.added} removed={totals.removed} />
+                ) : null}
+              </button>
+            </div>
           )
         })}
       </div>
