@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { DotsThree as MoreHorizontal } from '@phosphor-icons/react'
+import { DotsThree as MoreHorizontal, GitBranch } from '@phosphor-icons/react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreEntry, useAppStoreFields } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'
+import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import type { DashboardAgentRow } from '@/components/dashboard/rows/dashboard-agent-row'
 import { useAgentRowConversationNaming } from '@/components/dashboard/rows/use-agent-row-conversation-name'
 import { useClaudeAgentRowView } from '@/components/dashboard/rows/use-claude-agent-row-view'
@@ -20,6 +21,7 @@ import {
 } from './project-session-row-menu-items'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
+import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { useDeleteOrcaChat } from '@/lib/agent-session/chat-deletion/orca-chat-delete'
 import { viewClaudeAgentFromRow } from '@/lib/agent-session/navigation/claude-agent-row-view'
 import { cn } from '@/lib/class-names'
@@ -31,21 +33,23 @@ import { getAgentRowPrimaryText } from '../../../../../../shared/agent-status/pr
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { useFocusedAgentPaneKey } from '../../workspace-card/activity/focused-agent-row-highlight'
 import { activateWorktreeAgentPane } from '../../workspace-card/activity/use-worktree-agent-activation'
+import { resolveProjectSessionRowPresentation } from './project-session-row-presentation'
 import { useProjectSessionRows } from './use-project-session-rows'
 import { useSessionRowMenuActions } from './use-session-row-menu-actions'
 
 const ProjectSessionRow = React.memo(function ProjectSessionRow({
   row,
   revealHighlight,
-  worktreePath,
+  worktree,
   onDeleteChat
 }: {
   row: DashboardAgentRow
   revealHighlight: boolean
-  worktreePath: string | undefined
+  worktree: Worktree | undefined
   onDeleteChat: ReturnType<typeof useDeleteOrcaChat>
 }) {
   const t = useTranslate()
+  useUiLanguageRevision()
   const worktreeId = row.tab.worktreeId
   const focusedPaneKey = useFocusedAgentPaneKey(worktreeId)
   const view = useClaudeAgentRowView(row)
@@ -61,11 +65,14 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
   const { name: conversationName, forked } = useAgentRowConversationNaming(row)
   const promptText = getAgentRowPrimaryText(row.entry)
   const primaryTitle = conversationName ?? promptText
-  // Prototype-style rows carry a muted snippet beneath the title: the prompt behind a generated name.
-  const summary =
-    conversationName && promptText && promptText !== conversationName
-      ? promptText.replace(/\s+/g, ' ').trim()
-      : null
+  const { statusSummary, needsAttention, agentLabel, worktreeName, branchName } =
+    resolveProjectSessionRowPresentation({
+      row,
+      worktree,
+      primaryTitle,
+      promptText,
+      t
+    })
 
   const [editing, setEditing] = useState(false)
   const [draftTitle, setDraftTitle] = useState(primaryTitle)
@@ -131,7 +138,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
 
   const menuActions = useSessionRowMenuActions({
     worktreeId,
-    worktreePath,
+    worktreePath: worktree?.path,
     tabId: row.tab.id,
     paneKey: row.paneKey,
     isUnread: isUnvisited,
@@ -199,16 +206,50 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span
               className={cn(
-                'min-w-0 truncate',
+                'min-w-0 truncate leading-5',
                 isUnvisited ? 'font-semibold text-foreground' : 'font-normal',
                 highlighted && 'font-medium text-foreground'
               )}
             >
               {forked && conversationName ? <ForkMarkedName name={primaryTitle} /> : primaryTitle}
             </span>
-            {summary ? (
-              <span className="min-w-0 truncate text-xs text-muted-foreground">{summary}</span>
+            {statusSummary ? (
+              <span
+                className={cn(
+                  'min-w-0 truncate text-xs leading-4',
+                  needsAttention ? 'text-agent-question-text' : 'text-muted-foreground'
+                )}
+                title={statusSummary}
+              >
+                {statusSummary}
+              </span>
             ) : null}
+            <div className="flex min-w-0 items-center gap-1.5 pt-0.5 text-2xs leading-4 text-muted-foreground">
+              <span
+                className="inline-flex shrink-0 items-center"
+                title={agentLabel}
+                aria-label={agentLabel}
+              >
+                <AgentTypeIcon agentType={row.agentType} size={13} />
+              </span>
+              {worktreeName ? (
+                <span
+                  className={cn(
+                    'inline-flex h-4 min-w-0 shrink-0 items-center rounded-sm border border-worktree-sidebar-border bg-worktree-sidebar-accent/55 px-1 text-3xs leading-3.5 text-muted-foreground',
+                    branchName ? 'max-w-[45%]' : 'max-w-full'
+                  )}
+                  title={worktreeName}
+                >
+                  <span className="min-w-0 truncate">{worktreeName}</span>
+                </span>
+              ) : null}
+              {branchName ? (
+                <span className="flex min-w-0 flex-1 items-center gap-0.5" title={branchName}>
+                  <GitBranch className="size-3 shrink-0 opacity-75" aria-hidden="true" />
+                  <span className="min-w-0 truncate">{branchName}</span>
+                </span>
+              ) : null}
+            </div>
           </div>
           {isRunning ? (
             <span
@@ -262,7 +303,7 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
 }) {
   const t = useTranslate()
   const rows = useProjectSessionRows(worktrees)
-  const pathByWorktreeId = new Map(worktrees.map((worktree) => [worktree.id, worktree.path]))
+  const worktreeById = new Map(worktrees.map((worktree) => [worktree.id, worktree]))
   const deleteOrcaChat = useDeleteOrcaChat()
   const listRef = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -301,7 +342,7 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
           key={row.paneKey}
           row={row}
           revealHighlight={revealHighlight}
-          worktreePath={pathByWorktreeId.get(row.tab.worktreeId)}
+          worktree={worktreeById.get(row.tab.worktreeId)}
           onDeleteChat={deleteOrcaChat}
         />
       ))}
