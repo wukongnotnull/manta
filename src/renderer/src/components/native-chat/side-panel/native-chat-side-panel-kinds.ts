@@ -38,6 +38,14 @@ export function isBotSidePanelKind(kind: NativeChatSidePanelKind): kind is BotCh
   )
 }
 
+/** True for items grouped in the bot's top side-panel menu section (Home, Connectors, Chats, People, Files). */
+export function isBotSidePanelPrimaryKind(
+  kind: NativeChatSidePanelKind,
+  hasBotTabs: boolean
+): boolean {
+  return isBotSidePanelKind(kind) || (hasBotTabs && kind === 'files')
+}
+
 /** The general session tools shown in every chat, in launcher order. */
 export const NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS: readonly NativeChatSidePanelKind[] =
   NATIVE_CHAT_SIDE_PANEL_KINDS.filter(

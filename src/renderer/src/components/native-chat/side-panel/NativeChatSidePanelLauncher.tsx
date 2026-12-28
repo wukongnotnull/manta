@@ -2,6 +2,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import {
   isBotSidePanelKind,
+  isBotSidePanelPrimaryKind,
   NATIVE_CHAT_SIDE_PANEL_KIND_ICONS,
   nativeChatSidePanelKindLabel,
   type NativeChatSidePanelKind
@@ -21,6 +22,7 @@ export function SidePanelLauncher({
   const t = useTranslate()
   const status = useAppStoreEntry('gitStatusByWorktree', worktreeId)
   const totals = status?.length ? sumChanges(mergeUncommittedChanges(status)) : null
+  const hasBotTabs = availableKinds.some(isBotSidePanelKind)
   return (
     <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col overflow-auto">
       <div
@@ -32,7 +34,9 @@ export function SidePanelLauncher({
           const Icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[kind]
           const prev = index > 0 ? availableKinds[index - 1] : null
           const needsDivider =
-            prev !== null && isBotSidePanelKind(prev) && !isBotSidePanelKind(kind)
+            prev !== null &&
+            isBotSidePanelPrimaryKind(prev, hasBotTabs) &&
+            !isBotSidePanelPrimaryKind(kind, hasBotTabs)
           return (
             <div key={kind} className="contents">
               {needsDivider ? <div className="my-1 h-px bg-chat-composer-border" /> : null}

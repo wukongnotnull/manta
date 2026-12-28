@@ -16,6 +16,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useTranslate } from '@/i18n/use-translate'
 import {
   isBotSidePanelKind,
+  isBotSidePanelPrimaryKind,
   NATIVE_CHAT_SIDE_PANEL_KIND_ICONS,
   nativeChatSidePanelKindLabel,
   type NativeChatSidePanelKind
@@ -30,6 +31,7 @@ export function DockZoneNewTabMenu({
 }): React.JSX.Element {
   const t = useTranslate()
   const newTabLabel = t('components.native-chat.sidePanel.newTab', 'New tab')
+  const hasBotTabs = availableKinds.some(isBotSidePanelKind)
   return (
     <DropdownMenu>
       <Tooltip>
@@ -50,7 +52,9 @@ export function DockZoneNewTabMenu({
           const prev = index > 0 ? availableKinds[index - 1] : null
           const needsSeparator =
             kind === 'side-chat' ||
-            (prev !== null && isBotSidePanelKind(prev) && !isBotSidePanelKind(kind))
+            (prev !== null &&
+              isBotSidePanelPrimaryKind(prev, hasBotTabs) &&
+              !isBotSidePanelPrimaryKind(kind, hasBotTabs))
           return [
             needsSeparator ? <DropdownMenuSeparator key={`${kind}-separator`} /> : null,
             <DropdownMenuItem key={kind} onSelect={() => onOpenKind(kind)}>

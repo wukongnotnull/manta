@@ -12,7 +12,7 @@ import { sharedBotHostFor } from '@/runtime/hosts/shared-bot-hosts/shared-bot-ho
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import {
-  BOT_CHAT_SIDE_PANEL_KINDS,
+  BOT_CHAT_DEFAULT_SIDE_PANEL_KINDS,
   NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS,
   type NativeChatSidePanelKind
 } from '../side-panel/native-chat-side-panel-kinds'
@@ -108,7 +108,9 @@ function useAvailableDockKinds(worktreeId: string | null): readonly NativeChatSi
     const standard = NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS.filter(
       (kind) => kind !== 'emulator' || (mobileEmulatorEnabled && mobileEmulatorCreationEnabled)
     )
-    return bot ? [...BOT_CHAT_SIDE_PANEL_KINDS, ...standard] : standard
+    return bot
+      ? [...BOT_CHAT_DEFAULT_SIDE_PANEL_KINDS, ...standard.filter((kind) => kind !== 'files')]
+      : standard
   }, [bot, mobileEmulatorCreationEnabled, mobileEmulatorEnabled])
 }
 
