@@ -329,13 +329,15 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
 
 export const ProjectSessionList = React.memo(function ProjectSessionList({
   worktrees,
+  paneKeys,
   revealHighlight = false
 }: {
   worktrees: readonly Worktree[]
+  paneKeys?: readonly string[]
   revealHighlight?: boolean
 }) {
   const t = useTranslate()
-  const rows = useProjectSessionRows(worktrees)
+  const rows = useProjectSessionRows(worktrees, paneKeys)
   const worktreeById = new Map(worktrees.map((worktree) => [worktree.id, worktree]))
   const deleteOrcaChat = useDeleteOrcaChat()
   const listRef = useRef<HTMLDivElement>(null)

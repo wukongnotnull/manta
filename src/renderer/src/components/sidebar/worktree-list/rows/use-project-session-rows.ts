@@ -13,20 +13,24 @@ import { compareWorktreeAgentRowsForSort } from '../../workspace-card/activity/w
 const EMPTY_ROWS: readonly DashboardAgentRow[] = []
 
 export function useProjectSessionRows(
-  worktrees: readonly Worktree[]
+  worktrees: readonly Worktree[],
+  paneKeys?: readonly string[]
 ): readonly DashboardAgentRow[] {
   const store = useAppStateView()
   const projection = useStore(store, (state) => state.agentStatusByPaneKey.projection)
   const sortBy = useAppStoreKey('sortBy')
   const sortDirection = useAppStoreKey('sortDirection')
   const ids = useMemo(() => worktrees.map((worktree) => worktree.id), [worktrees])
+  const allowedPaneKeys = useMemo(() => (paneKeys ? new Set(paneKeys) : null), [paneKeys])
   const cache = useRef<{
     lists: DashboardAgentRow[][]
+    allowedPaneKeys: ReadonlySet<string> | null
     sortBy: WorkspaceSortBy
     sortDirection: WorkspaceSortDirection
     rows: readonly DashboardAgentRow[]
   }>({
     lists: [],
+    allowedPaneKeys,
     sortBy,
     sortDirection,
     rows: EMPTY_ROWS
@@ -42,6 +46,7 @@ export function useProjectSessionRows(
     const lists = ids.map((id) => projection.list(id))
     const previous = cache.current
     if (
+      previous.allowedPaneKeys === allowedPaneKeys &&
       previous.sortBy === sortBy &&
       previous.sortDirection === sortDirection &&
       lists.length === previous.lists.length &&
@@ -51,10 +56,20 @@ export function useProjectSessionRows(
     }
     const rows = lists
       .flat()
-      .filter((row) => (row.lineage?.depth ?? 0) === 0)
+      .filter(
+        (row) =>
+          (row.lineage?.depth ?? 0) === 0 &&
+          (allowedPaneKeys === null || allowedPaneKeys.has(row.paneKey))
+      )
       .sort((left, right) => compareWorktreeAgentRowsForSort(left, right, sortBy, sortDirection))
-    cache.current = { lists, sortBy, sortDirection, rows: rows.length > 0 ? rows : EMPTY_ROWS }
+    cache.current = {
+      lists,
+      allowedPaneKeys,
+      sortBy,
+      sortDirection,
+      rows: rows.length > 0 ? rows : EMPTY_ROWS
+    }
     return cache.current.rows
-  }, [ids, projection, sortBy, sortDirection])
+  }, [ids, projection, allowedPaneKeys, sortBy, sortDirection])
   return useSyncExternalStore(subscribe, snapshot, snapshot)
 }

@@ -16,6 +16,7 @@ import { useAppStore } from '@/store'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
+  getRenderedDateCollapseKeys,
   getRenderedProjectCollapseKeys,
   setAllProjectsCollapsed
 } from '../listing/project-collapse-all'
@@ -42,7 +43,10 @@ const dismissKeptHint = (): void => useAppStore.getState().setWorktreeCardsIntro
 
 function setProjectsCollapsed(collapsed: boolean): void {
   const state = useAppStore.getState()
-  const keys = getRenderedProjectCollapseKeys(computeUnmountedSidebarRows())
+  const keys =
+    state.groupBy === 'date'
+      ? getRenderedDateCollapseKeys(state)
+      : getRenderedProjectCollapseKeys(computeUnmountedSidebarRows())
   if (keys.length === 0) {
     return
   }
@@ -158,7 +162,7 @@ export function SidebarGroupAndSortMenu({
   const label = t('sidebar.groupAndSort.title', 'Group and sort')
   const preserveOpen = preserveWorkspaceBoardOpen ? '' : undefined
   const projectScoped = Boolean(currentWindowProjectScope())
-  const collapseDisabled = groupBy !== 'repo' || projectScoped
+  const collapseDisabled = (groupBy !== 'repo' && groupBy !== 'date') || projectScoped
 
   const groupChoices = [
     {

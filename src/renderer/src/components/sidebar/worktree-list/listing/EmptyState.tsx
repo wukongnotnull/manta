@@ -15,11 +15,13 @@ import { watchHeldRename } from '../navigation/watch-pending-sidebar-rename'
 export function SidebarWorktreeListEmptyState({
   hasFilters,
   onClearFilters,
-  projectWindowScope
+  projectWindowScope,
+  emptySessions = false
 }: {
   hasFilters: boolean
   onClearFilters: () => void
   projectWindowScope?: ProjectWindowScope
+  emptySessions?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
   const discoveryCompleted = useAppStoreKey('startupWorktreeRefreshCompleted')
@@ -64,11 +66,13 @@ export function SidebarWorktreeListEmptyState({
         <div className="flex flex-col items-center gap-2 px-4 py-6 text-center text-[11px] text-muted-foreground">
           {discoveryCompleted && (
             <span>
-              {projectScope && !hasFilters && scopedRepo
-                ? t('sidebar.projectWindow.emptyWorkspaces', 'No workspaces in {{project}}', {
-                    project: scopedRepo.displayName
-                  })
-                : t('auto.components.sidebar.WorktreeList.b7acbf038b', 'No workspaces found')}
+              {emptySessions && !hasFilters
+                ? t('sidebar.projectSessions.empty', 'No sessions yet')
+                : projectScope && !hasFilters && scopedRepo
+                  ? t('sidebar.projectWindow.emptyWorkspaces', 'No workspaces in {{project}}', {
+                      project: scopedRepo.displayName
+                    })
+                  : t('auto.components.sidebar.WorktreeList.b7acbf038b', 'No workspaces found')}
             </span>
           )}
           {everyProjectHidden && (

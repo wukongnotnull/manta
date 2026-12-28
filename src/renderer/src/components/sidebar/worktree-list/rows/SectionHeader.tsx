@@ -321,7 +321,7 @@ export function renderWorktreeSectionHeaderRow(
                   'cursor-grab active:cursor-grabbing'
               )}
             >
-              {isPinnedHeader || row.repo ? null : (
+              {isPinnedHeader || row.repo || row.icon.kind === 'date' ? null : (
                 <div
                   className={cn(
                     'flex size-4 shrink-0 items-center justify-center rounded-[4px]',

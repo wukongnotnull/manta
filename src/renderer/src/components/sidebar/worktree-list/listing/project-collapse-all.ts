@@ -1,10 +1,39 @@
 import { recordCollapsedGroupChanges } from '@/store/slices/ui/collapsed-group-toggle'
+import type { AppState } from '@/store/types'
+import { folderWorkspaceToWorktree } from '../../../../../../shared/folder-workspaces/folder-workspace-worktree'
 import {
   isProjectGroupHeaderKey,
   isProjectOrPinnedSectionGroupKey
 } from '../../../../../../shared/sidebar-list/sections/group-keys'
 import type { HostSectionRow } from '../../../../../../shared/sidebar-list/hosts/host-section-rows'
+import {
+  selectFolderWorkspaces,
+  selectWorktreesByRepo
+} from '@/store/workspaces/catalog/workspace-record-fields'
+import { getIndexedAllWorktrees } from '@/store/slices/worktrees/listing/worktree-catalog-index'
+import { getSessionRowDateGroupKey } from './use-date-session-rows'
 import { computeUnmountedSidebarRows } from './visible-worktrees'
+
+export function getRenderedDateCollapseKeys(state: AppState): string[] {
+  const projection = state.agentStatusByPaneKey.projection
+  const worktrees = [
+    ...getIndexedAllWorktrees(selectWorktreesByRepo(state)).filter(
+      (worktree) => !worktree.isArchived
+    ),
+    ...selectFolderWorkspaces(state)
+      .filter((folder) => !folder.isArchived)
+      .map(folderWorkspaceToWorktree)
+  ]
+  const keys = new Set<string>()
+  for (const worktree of worktrees) {
+    for (const row of projection.list(worktree.id)) {
+      if ((row.lineage?.depth ?? 0) === 0) {
+        keys.add(getSessionRowDateGroupKey(row, worktree))
+      }
+    }
+  }
+  return [...keys]
+}
 
 export function getRenderedProjectCollapseKeys(
   rows: readonly HostSectionRow[],

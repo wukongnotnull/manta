@@ -218,6 +218,7 @@ export function renderWorktreeVirtualRow(
         >
           <ProjectSessionList
             worktrees={row.projectSessionWorktrees}
+            paneKeys={row.projectSessionPaneKeys}
             revealHighlight={revealHighlight}
           />
         </div>

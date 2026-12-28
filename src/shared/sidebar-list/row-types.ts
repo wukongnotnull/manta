@@ -75,8 +75,10 @@ export type WorktreeRow = {
   lineageDescendantIdentities?: WorktreeLineageSource
   hostContextLabel?: string
   showProjectName?: boolean
-  /** Set on the one row that renders every worktree's sessions of a project as a single list. */
+  /** Set on the one row that renders every worktree's sessions of a project or date group as a single list. */
   projectSessionWorktrees?: readonly Worktree[]
+  /** Optional subset of pane keys belonging to this group (used by date grouping). */
+  projectSessionPaneKeys?: readonly string[]
 }
 
 export type ImportedWorktreesCardCandidate = {

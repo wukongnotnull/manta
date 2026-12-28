@@ -28,7 +28,7 @@ import {
 } from '../../../../../../shared/sidebar-list/sections/group-keys'
 import { useMarkedSidebarRows } from './use-marked-sidebar-rows'
 import { selectWorktreeListReviewCacheInputs } from './review-cache-inputs'
-import { useProjectSessionRows } from './project-session-rows'
+import { useSidebarSessionDisplayRows } from './use-date-session-rows'
 import type { WorktreeListProps } from './WorktreeListGate'
 import { SidebarWorktreeListDialogs } from '../rows/ProjectGroupDialogs'
 import { SidebarWorktreeListEmptyState } from './EmptyState'
@@ -203,7 +203,17 @@ const WorktreeList = React.memo(function WorktreeList({
     hidePoppedOut: filterState.hidePoppedOutWorkspaces,
     projectWindowScope
   })
-  const projectSessionRows = useProjectSessionRows(markedSectionRows, groupBy)
+  const { rows: renderedRows, collapseKeys } = useSidebarSessionDisplayRows({
+    groupBy,
+    markedSectionRows,
+    projectCollapseKeys,
+    worktrees: visibleWorktrees,
+    folderWorkspaces: visibleScope.visibleFolderWorkspacesForRows,
+    repoMap,
+    collapsedGroups: effectiveCollapsedGroups,
+    sortBy,
+    sortDirection
+  })
 
   const projectSectionCount = useMemo(
     () =>
@@ -214,7 +224,7 @@ const WorktreeList = React.memo(function WorktreeList({
     [rowModel.occurrencePlan, visibleScope.visibleProjectGroupsForRows]
   )
   const { allProjectsCollapsed, handleToggleAllProjects, recordSectionToggleScrollAnchorRef } =
-    useToggleAllProjects(projectCollapseKeys, effectiveCollapsedGroups)
+    useToggleAllProjects(collapseKeys, effectiveCollapsedGroups)
   // Full-page Tasks/Activity views have no selected worktree card; the shortcut starts from the same one.
   const activeCardWorktreeId = useAppStore(selectSidebarCycleOrigin)
   const selection = useSidebarWorktreeSelection({
@@ -250,7 +260,7 @@ const WorktreeList = React.memo(function WorktreeList({
     importedWorktreeCardCount: externalWorktreeCards.importedWorktreesByRepo.size
   })
   useProjectsCollapseShortcut(
-    projectCollapseKeys.length > 0 && !filtersHideAllRows,
+    collapseKeys.length > 0 && !filtersHideAllRows,
     handleToggleAllProjects
   )
   const announceProjectCollapse = useProjectsCollapseAllAnnouncement(
@@ -269,20 +279,25 @@ const WorktreeList = React.memo(function WorktreeList({
   // Clear Filters must outrank empty project headers when filtering hides every workspace.
   const showEmptyState =
     projectWindowScope?.kind === 'pending' || markedSectionRows.length === 0 || filtersHideAllRows
-  const viewportContentRef = useWorktreeViewportPending(showEmptyState, onViewportPendingChange)
-  if (showEmptyState) {
+  const showDateEmptySessions = !showEmptyState && groupBy === 'date' && renderedRows.length === 0
+  const viewportContentRef = useWorktreeViewportPending(
+    showEmptyState || showDateEmptySessions,
+    onViewportPendingChange
+  )
+  if (showEmptyState || showDateEmptySessions) {
     return (
       <SidebarWorktreeListEmptyState
         hasFilters={hasFilters}
         onClearFilters={clearFilters}
         projectWindowScope={projectWindowScope}
+        emptySessions={showDateEmptySessions}
       />
     )
   }
 
   return (
     <>
-      {projectsCollapseTarget && projectCollapseKeys.length > 0
+      {projectsCollapseTarget && collapseKeys.length > 0
         ? createPortal(
             <ProjectsCollapseAllButton
               allCollapsed={allProjectsCollapsed}
@@ -315,7 +330,7 @@ const WorktreeList = React.memo(function WorktreeList({
         settings={settings}
         // Wake moves status headers; preserve viewport identity across those changes.
         key={`group:${groupBy}:host:${filterState.visibleWorkspaceHostIds?.join(',') ?? 'all'}:lineage`}
-        rows={projectSessionRows}
+        rows={renderedRows}
 
         hostOptions={rowModel.hostOptions}
         occurrencePlan={rowModel.occurrencePlan}
@@ -327,7 +342,7 @@ const WorktreeList = React.memo(function WorktreeList({
         pinnedDisplayPolicy={pinnedDisplayPolicy}
         projectOrderBy={projectOrderBy}
         toggleGroup={handleToggleGroup}
-        onToggleAllProjects={projectCollapseKeys.length > 0 ? handleToggleAllProjects : undefined}
+        onToggleAllProjects={collapseKeys.length > 0 ? handleToggleAllProjects : undefined}
         recordSectionToggleScrollAnchorRef={recordSectionToggleScrollAnchorRef}
         collapsedGroups={effectiveCollapsedGroups}
         handleCreateForRepo={openHeaderCreateComposer}
