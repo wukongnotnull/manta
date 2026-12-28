@@ -29,6 +29,12 @@ export const BOT_CHAT_DEFAULT_SIDE_PANEL_KINDS: readonly NativeChatSidePanelKind
   'files'
 ]
 
+/** Default tabs opened when summoning a bot group room's empty side panel. */
+export const BOT_GROUP_DEFAULT_SIDE_PANEL_KINDS: readonly NativeChatSidePanelKind[] = [
+  'bot-home',
+  'files'
+]
+
 export function isBotSidePanelKind(kind: NativeChatSidePanelKind): kind is BotChatSidePanelKind {
   return (
     kind === 'bot-home' ||

@@ -13,10 +13,11 @@ import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrom
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import {
   BOT_CHAT_DEFAULT_SIDE_PANEL_KINDS,
+  BOT_GROUP_DEFAULT_SIDE_PANEL_KINDS,
   NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS,
   type NativeChatSidePanelKind
 } from '../side-panel/native-chat-side-panel-kinds'
-import { useBotForWorkspace } from '../../bots/bot-workspace'
+import { useBotForWorkspace, useBotGroupForWorkspace } from '../../bots/bot-workspace'
 import {
   closeNativeChatSidePanelBrowsers,
   navigateNativeChatSidePanelBrowser
@@ -54,6 +55,7 @@ import { registerChatDockWebOpener } from './chat-dock-web-open'
 
 function useAvailableDockKinds(worktreeId: string | null): readonly NativeChatSidePanelKind[] {
   const bot = useBotForWorkspace(worktreeId)
+  const group = useBotGroupForWorkspace(bot ? null : worktreeId)
   const mobileEmulatorEnabled = useAppStoreKey(
     'settings',
     (settings) => settings?.mobileEmulatorEnabled !== false
@@ -108,10 +110,14 @@ function useAvailableDockKinds(worktreeId: string | null): readonly NativeChatSi
     const standard = NATIVE_CHAT_SIDE_PANEL_AVAILABLE_KINDS.filter(
       (kind) => kind !== 'emulator' || (mobileEmulatorEnabled && mobileEmulatorCreationEnabled)
     )
-    return bot
-      ? [...BOT_CHAT_DEFAULT_SIDE_PANEL_KINDS, ...standard.filter((kind) => kind !== 'files')]
-      : standard
-  }, [bot, mobileEmulatorCreationEnabled, mobileEmulatorEnabled])
+    if (bot) {
+      return [...BOT_CHAT_DEFAULT_SIDE_PANEL_KINDS, ...standard.filter((kind) => kind !== 'files')]
+    }
+    if (group) {
+      return [...BOT_GROUP_DEFAULT_SIDE_PANEL_KINDS, ...standard.filter((kind) => kind !== 'files')]
+    }
+    return standard
+  }, [bot, group, mobileEmulatorCreationEnabled, mobileEmulatorEnabled])
 }
 
 function allDockTabs(layout: ChatDockLayout): { kind: NativeChatSidePanelKind }[] {
