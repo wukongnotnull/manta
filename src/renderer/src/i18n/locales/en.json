@@ -406,15 +406,9 @@
       "done": "Done"
     },
     "projectSessions": {
-      "agentMode": "Agent open mode",
-      "agentModeChat": "Chat mode",
-      "agentModeTerminal": "Terminal mode",
       "closeSession": "Close session",
       "deleteSession": "Delete session",
       "empty": "No sessions yet",
-      "listOptions": "List options",
-      "listOptionsActiveFilters": "List options ({{count}} filters active)",
-      "listOptionsFilterCount": "List options ({{count}} filters)",
       "newSession": "New session",
       "newSessionForProject": "New session in {{value0}}",
       "newTerminalSession": "New terminal session",
@@ -9599,7 +9593,6 @@
           "newCardDisplay": {
             "title": "Card display"
           },
-          "09faabd875": "Project order",
           "dc0bb670bc": "Group by",
           "9919ae1082": "Workspace options",
           "af9249c505": "Most recent workspace activity",

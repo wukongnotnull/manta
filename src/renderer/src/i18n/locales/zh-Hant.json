@@ -385,15 +385,9 @@
       "workspaceRemoved": "來源工作區已移除"
     },
     "projectSessions": {
-      "agentMode": "代理程式開啟方式",
-      "agentModeChat": "聊天模式",
-      "agentModeTerminal": "終端機模式",
       "closeSession": "關閉對話",
       "deleteSession": "刪除對話",
       "empty": "尚無對話",
-      "listOptions": "清單選項",
-      "listOptionsActiveFilters": "清單選項（已啟用 {{count}} 個篩選）",
-      "listOptionsFilterCount": "清單選項（{{count}} 個篩選）",
       "newSession": "新對話",
       "newSessionForProject": "在 {{value0}} 中開始新對話",
       "newTerminalSession": "新終端機對話",
@@ -9424,7 +9418,6 @@
           "newCardDisplay": {
             "title": "卡片顯示"
           },
-          "09faabd875": "專案排序",
           "dc0bb670bc": "分組依據",
           "9919ae1082": "工作區選項",
           "af9249c505": "最近的工作區活動",

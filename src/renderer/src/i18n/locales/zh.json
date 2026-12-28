@@ -8343,7 +8343,6 @@
           "newCardDisplay": {
             "title": "卡片显示"
           },
-          "09faabd875": "项目排序",
           "dc0bb670bc": "分组依据",
           "9919ae1082": "工作区选项",
           "af9249c505": "最近的工作区活动",
@@ -27080,15 +27079,9 @@
       "workspaceRemoved": "源工作区已移除"
     },
     "projectSessions": {
-      "agentMode": "智能体打开方式",
-      "agentModeChat": "聊天模式",
-      "agentModeTerminal": "终端模式",
       "closeSession": "关闭会话",
       "deleteSession": "删除会话",
       "empty": "暂无会话",
-      "listOptions": "列表选项",
-      "listOptionsActiveFilters": "列表选项（{{count}} 个筛选已启用）",
-      "listOptionsFilterCount": "列表选项（{{count}} 个筛选）",
       "newSession": "新建会话",
       "newSessionForProject": "在 {{value0}} 中新建会话",
       "newTerminalSession": "新建终端会话",

@@ -10,7 +10,7 @@ import {
   splitMiddleTruncateLabel
 } from './project-session-row-presentation'
 
-const passthroughTranslate = ((_key: string, fallback?: string) => fallback ?? '') as Translate
+const passthroughTranslate: Translate = (_key, fallback) => fallback
 
 function makeRow(overrides?: {
   state?: DashboardAgentRow['state']
@@ -29,12 +29,17 @@ function makeRow(overrides?: {
     stateHistory: [],
     ...overrides?.entry
   }
-  const tab = {
+  const tab: TerminalTab = {
     id: 'tab-1',
-    worktreeId: entry.worktreeId,
+    ptyId: null,
+    worktreeId: entry.worktreeId ?? 'repo::/manta/image-1-5',
     title: 'Fix sidebar',
-    defaultTitle: 'Terminal'
-  } as TerminalTab
+    defaultTitle: 'Terminal',
+    customTitle: null,
+    color: null,
+    sortOrder: 0,
+    createdAt: 0
+  }
   return {
     paneKey: entry.paneKey,
     entry,
