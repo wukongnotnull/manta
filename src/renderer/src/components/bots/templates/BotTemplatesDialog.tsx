@@ -192,7 +192,7 @@ function BotTemplatesDialogContent({ onClose }: { onClose: () => void }): React.
             <Link2 className="size-4" />
             {t('bots.templates.fromLink', 'From a link')}
           </Button>
-          <Button variant="outline" size="sm" onClick={() => openNewBot({ template: null })}>
+          <Button variant="secondary" size="sm" onClick={() => openNewBot({ template: null })}>
             <Plus className="size-4" />
             {t('bots.templates.blank', 'Blank bot')}
           </Button>
@@ -228,6 +228,7 @@ function BotTemplatesDialogContent({ onClose }: { onClose: () => void }): React.
                     placeholder={t('bots.templates.search', 'Search templates')}
                     aria-label={t('bots.templates.search', 'Search templates')}
                     inset="leadingIcon"
+                    className="border-transparent bg-control-field"
                   />
                 </div>
                 <div

@@ -171,7 +171,7 @@ export function SettingsInsetRow({
         className={cn(
           ROW,
           text.detail ? ROW_WITH_DETAIL : null,
-          'transition-colors hover:bg-accent/60 focus-visible:bg-accent/60',
+          'transition-colors hover:bg-accent/60 focus-visible:bg-accent/60 focus-visible:shadow-control-focus',
           className
         )}
       >
@@ -199,7 +199,7 @@ export function SettingsInsetRow({
           data-settings-page={page}
           onClick={onOpen}
           className={cn(
-            '-my-2 -ml-3 flex min-w-0 flex-1 items-center gap-2.5 self-stretch py-2 pl-3 in-data-bot-settings-root:-my-1 in-data-bot-settings-root:py-1 text-left outline-none focus-visible:bg-accent/60',
+            '-my-2 -ml-3 flex min-w-0 flex-1 items-center gap-2.5 self-stretch py-2 pl-3 in-data-bot-settings-root:-my-1 in-data-bot-settings-root:py-1 text-left outline-none focus-visible:bg-accent/60 focus-visible:shadow-control-focus',
             text.detail ? 'in-data-bot-settings-root:-my-2 in-data-bot-settings-root:py-2' : null
           )}
         >

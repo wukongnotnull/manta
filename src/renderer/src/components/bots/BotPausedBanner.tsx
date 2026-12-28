@@ -31,7 +31,7 @@ export function BotPausedBanner({
       <p className="min-w-0 flex-1 font-medium text-foreground">
         {t('bots.paused.banner', 'Paused. Nothing runs for you until you turn it back on.')}
       </p>
-      <Button type="button" variant="outline" size="xs" disabled={resuming} onClick={resume}>
+      <Button type="button" variant="secondary" size="xs" disabled={resuming} onClick={resume}>
         {t('bots.paused.resume', 'Resume')}
       </Button>
     </div>

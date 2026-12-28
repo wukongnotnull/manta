@@ -296,7 +296,7 @@ export function BotGroupItemsPanel({ group }: { group: BotGroup }): React.JSX.El
                   : t('bots.items.empty.needsYou', 'Nothing needs you.')
                 : t('bots.items.empty.filtered', 'No items match.')}
           </b>
-          <Button variant="outline" size="xs" onClick={clearFilters}>
+          <Button variant="secondary" size="xs" onClick={clearFilters}>
             {t('bots.items.filter.clearAll', 'Clear filters')}
           </Button>
         </div>
@@ -308,7 +308,7 @@ export function BotGroupItemsPanel({ group }: { group: BotGroup }): React.JSX.El
         <b className="text-[13px] font-medium text-foreground">
           {t('bots.groups.items.emptyTitle', 'No items from this group yet')}
         </b>
-        <Button variant="outline" size="xs" onClick={() => setScope('all')}>
+        <Button variant="secondary" size="xs" onClick={() => setScope('all')}>
           {t('bots.groups.items.showEverywhere', 'Show everywhere')}
         </Button>
       </div>

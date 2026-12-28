@@ -3,14 +3,10 @@
 // copy icon and ⋯ (Update link in place, Change what's included… in the copy dialog, Stop sharing…).
 import { useState } from 'react'
 import {
-  ArrowSquareOut as ExternalLink,
   Link as Link2,
   Spinner as Loader2,
   DotsThree as MoreHorizontal,
-  Pencil,
-  ArrowClockwise as RefreshCw,
   ShareNetwork as Share2,
-  Trash as Trash2,
   UserPlus,
   Users
 } from '@phosphor-icons/react'
@@ -294,15 +290,12 @@ function BotShareLinkView({
           </Tooltip>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={onUpdate}>
-              <RefreshCw />
               {t('bots.share.updateLink', 'Update link')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={onChangeIncluded}>
-              <Pencil />
               {t('bots.sharingPage.changeIncluded', 'Change what’s included…')}
             </DropdownMenuItem>
             <DropdownMenuItem variant="destructive" onSelect={onStop}>
-              <Trash2 />
               {t('bots.sharingPage.stopSharing', 'Stop sharing…')}
             </DropdownMenuItem>
             {otherLinks ? (
@@ -314,7 +307,6 @@ function BotShareLinkView({
                     openSettingsPage()
                   }}
                 >
-                  <ExternalLink />
                   {t('bots.sharingPage.allYourLinks', 'All your links')}
                 </DropdownMenuItem>
               </>

@@ -1,25 +1,36 @@
 import React, { useState } from 'react'
+import { DotsThree as Ellipsis } from '@phosphor-icons/react'
 import { callBotRpc } from '@/lib/bot-hosts'
 import { toast } from 'sonner'
+import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { REPO_HEADER_ACTION_BUTTON_CLASS } from '@/components/sidebar/worktree-list/rows/repo-header-action-button-class'
+import { Button } from '@/components/ui/button'
 import { ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger
+} from '@/components/ui/dropdown-menu'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { createAgentStatusEpochSelector } from '@/lib/agent-status/evidence/agent-status-epoch-selector'
 import { useNow } from '@/lib/window-activity/use-now'
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
-import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
+import { useTranslate } from '@/i18n/use-translate'
 import { openBotGroup } from '@/lib/bot-group-catalog'
+import { cn } from '@/lib/class-names'
 import type { Bot } from '../../../../shared/bot-types'
 import type { BotGroup } from '../../../../shared/bots/bot-group'
 import type { FolderWorkspace } from '../../../../shared/folder-workspaces/folder-workspace-types'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import { BotAvatar } from './BotAvatar'
-import { botRowLineAge, BotHoverLatestLine, BotRowLineView } from './BotRowActivityLine'
+import { BotHoverLatestLine } from './BotRowActivityLine'
 import type { BotRowLine } from './bot-row-activity-line'
 import { botGroupStatus } from '../../../../shared/bots/bot-group-status'
 import { botGroupRowLine } from '../../../../shared/bots/bot-sidebar-entries'
 import { BotSidebarRow, type BotSidebarRowSelection } from './BotSidebarRow'
-import { BotRowWindowMenuItems } from './BotRowContextMenu'
+import { BotGroupContextMenuBody, BotRowWindowMenuItems } from './BotRowContextMenu'
 import { botErrorMessage, botErrorText } from './bot-presentation'
 import { botGroupFaces } from '../../../../shared/bots/bot-group-face-layout'
 import { BotGroupFaces } from './BotGroupFaces'
@@ -62,8 +73,10 @@ export function BotGroupRow({
   onBeginRenameConsumed?: () => void
   selection?: BotSidebarRowSelection
 }): React.JSX.Element {
-  const intlLocale = useIntlLocale()
   const t = useTranslate()
+  const [renameRequested, setRenameRequested] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const hasOpenedMenu = useLatchedOpen(menuOpen)
   const workspaceId = folderWorkspaceKey(home.id)
   const ownershipIndex = useWindowOwnershipIndex()
   const windowMarkerKey = getSidebarWorkspaceMarkerWindowKey(
@@ -80,13 +93,14 @@ export function BotGroupRow({
     place: null,
     ...botGroupRowLine(group, members, t('bots.groups.you', 'You'))
   }
+  const moreLabel = t('sidebar.projectSessions.moreOptions', 'More options')
   return (
     <BotSidebarRow
       avatar={
         <BotGroupFaces
           faces={botGroupFaces(members, (bot) => bot.id)}
-          className="size-8"
-          slot={32}
+          className="size-7"
+          slot={28}
         />
       }
       name={group.name}
@@ -100,8 +114,11 @@ export function BotGroupRow({
       isUnread={home.isUnread}
       isActive={isActive && !windowMarkerKey}
       dragHandle={dragHandle}
-      beginRename={beginRename}
-      onBeginRenameConsumed={onBeginRenameConsumed}
+      beginRename={beginRename || renameRequested}
+      onBeginRenameConsumed={() => {
+        setRenameRequested(false)
+        onBeginRenameConsumed?.()
+      }}
       onOpen={() => {
         if (windowMarkerKey) {
           void focusWindowByKey(windowMarkerKey).catch(() => {})
@@ -122,9 +139,63 @@ export function BotGroupRow({
           throw new Error(botErrorMessage(error))
         }
       }}
-      age={windowMarkerKey ? null : botRowLineAge(line, now, intlLocale)}
-      line={
-        windowMarkerKey ? null : <BotRowLineView line={line} unread={home.isUnread} now={now} />
+      age={null}
+      line={null}
+      suppressHoverCard={menuOpen}
+      trailing={
+        windowMarkerKey ? null : (
+          <div
+            className={cn(
+              'flex shrink-0 items-center gap-0.5 self-center transition-opacity',
+              'can-hover:opacity-0 group-hover/bot-row:opacity-100 group-focus-within/bot-row:opacity-100 has-[button[aria-expanded=true]]:opacity-100 has-[[data-state=open]]:opacity-100'
+            )}
+            onClick={(event) => event.stopPropagation()}
+            onPointerDown={(event) => event.stopPropagation()}
+          >
+            <DropdownMenu modal={false} open={menuOpen} onOpenChange={setMenuOpen}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-xs"
+                      className={REPO_HEADER_ACTION_BUTTON_CLASS}
+                      data-bot-row-more-menu=""
+                      aria-label={moreLabel}
+                      onClick={(event) => event.stopPropagation()}
+                      onKeyDown={(event) => event.stopPropagation()}
+                      onPointerDown={(event) => event.stopPropagation()}
+                    >
+                      <Ellipsis className="size-3.5" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                </TooltipTrigger>
+                <TooltipContent side="bottom" sideOffset={6}>
+                  {moreLabel}
+                </TooltipContent>
+              </Tooltip>
+              {hasOpenedMenu ? (
+                <DropdownMenuContent
+                  align="end"
+                  className="w-52"
+                  onClick={(event) => event.stopPropagation()}
+                  onKeyDown={(event) => event.stopPropagation()}
+                >
+                  <BotGroupContextMenuBody
+                    group={group}
+                    home={home}
+                    windowKey={windowMarkerKey}
+                    onRename={() => setRenameRequested(true)}
+                    onManageMembers={onManageMembers}
+                    onDelete={onDelete}
+                    kind="dropdown"
+                  />
+                </DropdownMenuContent>
+              ) : null}
+            </DropdownMenu>
+          </div>
+        )
       }
       hoverDetails={() => (
         <BotGroupHoverDetails

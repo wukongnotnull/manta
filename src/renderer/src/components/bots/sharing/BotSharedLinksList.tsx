@@ -1,11 +1,6 @@
 // Settings → Shared links → Bots: one row per live bot link, with the same actions as its dialog.
 import { useCallback, useEffect, useState } from 'react'
-import {
-  CaretRight as ChevronRight,
-  LinkBreak as Link2Off,
-  DotsThree as MoreHorizontal,
-  ArrowClockwise as RefreshCw
-} from '@phosphor-icons/react'
+import { CaretRight as ChevronRight, DotsThree as MoreHorizontal } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -75,12 +70,10 @@ function BotSharedLinkRow({
           {/* Update link rebuilds from the bot, so it needs the bot here; stopping needs only the link. */}
           {bot ? (
             <DropdownMenuItem onSelect={() => onAct('update')}>
-              <RefreshCw />
               {t('bots.share.updateLink', 'Update link')}
             </DropdownMenuItem>
           ) : null}
           <DropdownMenuItem variant="destructive" onSelect={() => onAct('stop')}>
-            <Link2Off />
             {t('bots.share.stopSharing', 'Stop sharing')}
           </DropdownMenuItem>
         </DropdownMenuContent>

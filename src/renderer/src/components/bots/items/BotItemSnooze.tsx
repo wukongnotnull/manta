@@ -1,11 +1,6 @@
 // Snoozing items from a menu: a Snooze submenu with Later today, Tomorrow, Monday and Pick a time…,
 // Unsnooze while snoozed, and the Snooze until dialog. The item keeps its status; the bot isn't mailed.
 import { createContext, useContext, useMemo, useState } from 'react'
-import {
-  Alarm as AlarmClock,
-  Alarm as AlarmClockOff,
-  CalendarBlank as CalendarDays
-} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   DropdownMenuItem,
@@ -113,7 +108,6 @@ export function BotItemSnoozeMenuItems({
       ))}
       <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={() => snoozing.pick(items)}>
-        <CalendarDays />
         {t('bots.items.snooze.pick', 'Pick a time…')}
       </DropdownMenuItem>
     </>
@@ -123,7 +117,6 @@ export function BotItemSnoozeMenuItems({
       {inSubmenu ? (
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
-            <AlarmClock />
             {snoozedUntil !== null
               ? t('bots.items.snooze.until', 'Snoozed until {{when}}', {
                   when: formatBotItemSnoozeTime(snoozedUntil, now)
@@ -137,7 +130,6 @@ export function BotItemSnoozeMenuItems({
       )}
       {anySnoozed ? (
         <DropdownMenuItem onSelect={() => snoozing.snooze(items, null)}>
-          <AlarmClockOff />
           {t('bots.items.snooze.unsnooze', 'Unsnooze')}
         </DropdownMenuItem>
       ) : null}

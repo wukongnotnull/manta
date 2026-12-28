@@ -4,10 +4,8 @@ import { Suspense, useState } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import {
   CaretDown as ChevronDown,
-  Chat as MessageSquare,
   DotsThree as MoreHorizontal,
   Gear as Settings,
-  Trash as Trash2,
   Users
 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
@@ -103,7 +101,6 @@ function GroupChats({ group, offline }: { group: BotGroup; offline: boolean }): 
       }
     >
       <DropdownMenuRadioItem value={group.id} indicator="check" disabled={offline}>
-        <Users />
         <span className="truncate">{group.name}</span>
       </DropdownMenuRadioItem>
       {group.threads?.map((thread) => (
@@ -113,7 +110,6 @@ function GroupChats({ group, offline }: { group: BotGroup; offline: boolean }): 
           indicator="check"
           disabled={offline}
         >
-          <MessageSquare />
           <span className="truncate">{botGroupRoomLabel(group, thread.id)}</span>
         </DropdownMenuRadioItem>
       ))}
@@ -311,11 +307,9 @@ export function BotGroupPanelHeader({
           </Tooltip>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={() => setManaging(true)}>
-              <Users />
               {t('bots.groups.manageMembersMenu', 'Manage members…')}
             </DropdownMenuItem>
             <DropdownMenuItem variant="destructive" onSelect={() => void deleteGroup(group)}>
-              <Trash2 />
               {t('bots.groups.deleteGroupMenu', 'Delete group…')}
             </DropdownMenuItem>
           </DropdownMenuContent>

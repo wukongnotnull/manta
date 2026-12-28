@@ -187,6 +187,7 @@ export function BotChatsTab({
               density="compact"
               inset="leadingIcon"
               adornment={entries ? 'trailing' : 'none'}
+              className="border-transparent bg-control-field"
               disabled={offline}
             />
             {entries ? (

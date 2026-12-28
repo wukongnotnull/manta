@@ -1,15 +1,6 @@
 // The pieces a connector row's header is made of, shared by the row in a list and its own page.
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
-import {
-  StopCircle as CircleStop,
-  DotsThree as Ellipsis,
-  ArrowSquareOut as ExternalLink,
-  SpinnerGap as LoaderCircle,
-  Plus,
-  ArrowClockwise as RefreshCw,
-  Plug as Unplug,
-  UserCheck as UserRoundCheck
-} from '@phosphor-icons/react'
+import { DotsThree as Ellipsis, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import type { IntegrationCardStatusTone } from '@/components/integrations/presentation/integration-card-shell'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor } from '@/components/ui/popover'
@@ -167,7 +158,6 @@ export function BotConnectorMenu({
           <>
             {extra!.map((item) => (
               <DropdownMenuItem key={item.key} disabled={item.disabled} onSelect={item.onClick}>
-                {item.icon}
                 {item.label}
               </DropdownMenuItem>
             ))}
@@ -183,40 +173,18 @@ export function BotConnectorMenu({
               accounts.onClick()
             }}
           >
-            <UserRoundCheck />
             {accounts.label}
           </DropdownMenuItem>
         ) : null}
-        {add ? (
-          <DropdownMenuItem onSelect={add.onClick}>
-            <Plus />
-            {add.label}
-          </DropdownMenuItem>
-        ) : null}
+        {add ? <DropdownMenuItem onSelect={add.onClick}>{add.label}</DropdownMenuItem> : null}
         {addAccount ? (
-          <DropdownMenuItem onSelect={addAccount.onClick}>
-            <Plus />
-            {addAccount.label}
-          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={addAccount.onClick}>{addAccount.label}</DropdownMenuItem>
         ) : null}
-        {link ? (
-          <DropdownMenuItem onSelect={link.onClick}>
-            <ExternalLink />
-            {link.label}
-          </DropdownMenuItem>
-        ) : null}
+        {link ? <DropdownMenuItem onSelect={link.onClick}>{link.label}</DropdownMenuItem> : null}
         {update ? (
-          <DropdownMenuItem onSelect={update.onClick}>
-            <RefreshCw />
-            {update.label}
-          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={update.onClick}>{update.label}</DropdownMenuItem>
         ) : null}
-        {stop ? (
-          <DropdownMenuItem onSelect={stop.onClick}>
-            <CircleStop />
-            {stop.label}
-          </DropdownMenuItem>
-        ) : null}
+        {stop ? <DropdownMenuItem onSelect={stop.onClick}>{stop.label}</DropdownMenuItem> : null}
         {(accounts || add || addAccount || hasExtra || link || update || stop) && remove ? (
           <DropdownMenuSeparator />
         ) : null}
@@ -226,7 +194,6 @@ export function BotConnectorMenu({
             disabled={remove.disabled}
             onSelect={remove.onSelect}
           >
-            <Unplug />
             {remove.label}
           </DropdownMenuItem>
         ) : null}

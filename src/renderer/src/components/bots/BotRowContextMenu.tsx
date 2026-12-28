@@ -200,22 +200,29 @@ export function BotGroupContextMenuBody({
   home,
   windowKey,
   onRename,
-  onManageMembers
+  onManageMembers,
+  onDelete,
+  kind = 'context'
 }: {
   group: BotGroup
   home: FolderWorkspace
   windowKey: string | null
   onRename: () => void
   onManageMembers: () => void
+  onDelete?: () => void
+  kind?: BotRowMenuKind
 }): React.JSX.Element {
   const t = useTranslate()
   const deleteGroup = useBotGroupDelete()
+  const Item = kind === 'dropdown' ? DropdownMenuItem : ContextMenuItem
+  const Separator = kind === 'dropdown' ? DropdownMenuSeparator : ContextMenuSeparator
   return (
     <BotSidebarRowMenuItems
       workspaceId={folderWorkspaceKey(home.id)}
       hostId={LOCAL_EXECUTION_HOST_ID}
       isUnread={home.isUnread}
       onRename={onRename}
+      kind={kind}
       menuHeader={
         windowKey ? (
           <BotRowWindowMenuItems
@@ -224,20 +231,30 @@ export function BotGroupContextMenuBody({
             windowKey={windowKey}
             offline={false}
             allowPopOut={false}
+            kind={kind}
           />
         ) : null
       }
       menuItems={
-        <ContextMenuItem onSelect={onManageMembers}>
+        <Item onSelect={onManageMembers}>
           {t('bots.groups.manageMembersMenu', 'Manage members…')}
-        </ContextMenuItem>
+        </Item>
       }
       menuFooter={
         <>
-          <ContextMenuSeparator />
-          <ContextMenuItem variant="destructive" onSelect={() => void deleteGroup(group)}>
+          <Separator />
+          <Item
+            variant="destructive"
+            onSelect={() => {
+              if (onDelete) {
+                onDelete()
+              } else {
+                void deleteGroup(group)
+              }
+            }}
+          >
             {t('bots.groups.deleteGroupMenu', 'Delete group…')}
-          </ContextMenuItem>
+          </Item>
         </>
       }
     />

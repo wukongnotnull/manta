@@ -5,8 +5,6 @@ import {
   DotsThree as Ellipsis,
   Envelope as Mail,
   MagnifyingGlass as Search,
-  Trash as Trash2,
-  UserPlus,
   X
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
@@ -141,12 +139,10 @@ export function TeamSharePersonRow({
         <DropdownMenuContent align="end">
           {answer === 'declined' && person.kind === 'account' && onShareAgain ? (
             <DropdownMenuItem onSelect={() => onShareAgain(person)}>
-              <UserPlus />
               {t('bots.teamShare.shareAgain', 'Share again')}
             </DropdownMenuItem>
           ) : null}
           <DropdownMenuItem variant="destructive" onSelect={() => onRemove(person)}>
-            <Trash2 />
             {removeLabel}
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -164,11 +160,9 @@ export function TeamSharePersonRow({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={() => onResend(person)}>
-            <Mail />
             {t('bots.teamShare.resendInvite', 'Resend invite')}
           </DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onSelect={() => onRemove(person)}>
-            <Trash2 />
             {removeLabel}
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -256,7 +250,7 @@ export function TeamShareSuggestionOption({
       onMouseMove={onHover}
       className={cn(
         'flex cursor-default items-center gap-2.5 rounded-md px-2 py-1.5',
-        active && 'bg-black/8 dark:bg-white/14'
+        active && 'bg-accent'
       )}
     >
       <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">

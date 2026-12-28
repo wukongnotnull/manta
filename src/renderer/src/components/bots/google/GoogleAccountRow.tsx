@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { DotsThree as Ellipsis, Plus, Plug as Unplug } from '@phosphor-icons/react'
+import { DotsThree as Ellipsis } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { SettingsBadge } from '@/components/settings/form-controls/SettingsFormControls'
@@ -182,7 +182,7 @@ export function GoogleAccountRow({
         </Button>
       ) : null}
       {canSetDefault && !isDefault ? (
-        <Button size="sm" variant="outline" onClick={makeDefault}>
+        <Button size="sm" variant="secondary" onClick={makeDefault}>
           {t('bots.google.setDefault', 'Set as default')}
         </Button>
       ) : null}
@@ -202,18 +202,15 @@ export function GoogleAccountRow({
           {connected && signIn ? (
             <>
               <DropdownMenuItem onSelect={() => setAdding(true)}>
-                <Plus />
                 {t('bots.google.addServiceMenu', 'Add a service…')}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
             </>
           ) : null}
           <DropdownMenuItem variant="destructive" onSelect={() => void disconnect(false)}>
-            <Unplug />
             {t('bots.google.disconnect.remove', 'Remove from this computer')}
           </DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onSelect={() => void disconnect(true)}>
-            <Unplug />
             {t('bots.google.disconnect.revoke', 'Remove and revoke at Google')}
           </DropdownMenuItem>
         </DropdownMenuContent>

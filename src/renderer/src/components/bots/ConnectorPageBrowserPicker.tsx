@@ -2,7 +2,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import {
   CaretDown as ChevronDown,
-  Copy,
   ArrowSquareOut as ExternalLink,
   Globe,
   Monitor,
@@ -256,10 +255,9 @@ export function ConnectorPageBrowserPicker({
         className="w-[min(28.875rem,calc(100vw-5.125rem))]"
       >
         {shown.map((destination) => {
-          const { label: browserLabel, description, Icon } = options[destination]
+          const { label: browserLabel, description } = options[destination]
           return (
             <DropdownMenuItem key={destination} onSelect={() => open(destination)}>
-              <Icon />
               <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                 <span className="block font-medium">{browserLabel}</span>
                 <span className="block text-xs text-muted-foreground">{description}</span>
@@ -271,7 +269,6 @@ export function ConnectorPageBrowserPicker({
           <>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={onCopyLink}>
-              <Copy />
               <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                 <span className="block font-medium">
                   {t('bots.connectorBrowser.copyLink', 'Copy link')}
