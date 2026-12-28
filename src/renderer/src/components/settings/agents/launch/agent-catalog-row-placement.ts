@@ -8,8 +8,9 @@ export function createAgentCatalogRowHost(): {
 } {
   const element = document.createElement('div')
   element.dataset.settingsRow = ''
-  // The retained host draws the divider; AgentCatalogRow already supplies the row's padding.
+  // AgentCatalogRow supplies its own padding and omits row dividers.
   element.style.paddingBlock = '0'
+  element.style.borderTopWidth = '0'
   let moving = false
   // Register before createPortal installs React's delegated blur handlers on this host.
   for (const name of ['blur', 'focusout', 'focusin']) {
