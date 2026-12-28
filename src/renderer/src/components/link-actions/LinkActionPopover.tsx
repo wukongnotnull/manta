@@ -1,11 +1,5 @@
 import { useEffect, useEffectEvent, useMemo, useRef } from 'react'
-import {
-  Check,
-  Copy,
-  ArrowSquareOut as ExternalLink,
-  Globe,
-  Gear as Settings
-} from '@phosphor-icons/react'
+import { Check, Copy, Gear as Settings } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'
@@ -43,12 +37,10 @@ function ActionRow({
 
   return (
     <Button
-      className="h-8 w-full justify-start gap-1.5 px-1.5 text-[13px] font-normal has-[>svg]:px-1.5"
+      className="h-8 w-full justify-start gap-1.5 px-2 text-[13px] font-normal"
       variant="ghost"
       onClick={onRun}
     >
-      {action.external === true ? <ExternalLink className="size-3.5" /> : null}
-      {action.external === false ? <Globe className="size-3.5" /> : null}
       <span className="min-w-0 flex-1 truncate text-left" title={action.label}>
         {action.label}
       </span>
@@ -229,18 +221,35 @@ export function LinkActionPopover<TRequest extends LinkActionRequest>({
               </Tooltip>
             ) : null}
           </div>
-          <ActionRow
-            action={request.primary}
-            shortcut="primary"
-            onRun={() => runAction(request.primary)}
-          />
-          {request.alternate ? (
-            <ActionRow
-              action={request.alternate}
-              shortcut="alternate"
-              onRun={() => runAction(request.alternate!)}
-            />
-          ) : null}
+          {request.primary.external === true && request.alternate?.external === false ? (
+            <>
+              <ActionRow
+                action={request.alternate}
+                shortcut="alternate"
+                onRun={() => runAction(request.alternate!)}
+              />
+              <ActionRow
+                action={request.primary}
+                shortcut="primary"
+                onRun={() => runAction(request.primary)}
+              />
+            </>
+          ) : (
+            <>
+              <ActionRow
+                action={request.primary}
+                shortcut="primary"
+                onRun={() => runAction(request.primary)}
+              />
+              {request.alternate ? (
+                <ActionRow
+                  action={request.alternate}
+                  shortcut="alternate"
+                  onRun={() => runAction(request.alternate!)}
+                />
+              ) : null}
+            </>
+          )}
           {request.secondaryActions?.map((action) => (
             <ActionRow
               key={action.label}
