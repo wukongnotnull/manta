@@ -241,7 +241,11 @@ export function MarkdownTableOfContentsPanel({
         )}
         onMouseDown={onResizeStart}
       >
-        <ResizeHandlePill orientation="vertical" active={isResizing} />
+        <ResizeHandlePill
+          orientation="vertical"
+          active={isResizing}
+          className="right-0 left-auto translate-x-0"
+        />
       </div>
     </aside>
   )

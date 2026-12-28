@@ -238,9 +238,10 @@ export function ChecksList(
                 'auto.components.right.sidebar.checks.panel.content.7f793b571d',
                 'Drag to resize checks'
               )}
-              className="group relative flex h-2 cursor-row-resize items-center border-b border-border"
+              className="group relative flex h-2 cursor-row-resize items-center"
               onMouseDown={handleResizeStart}
             >
+              <div className="h-px w-full bg-border" />
               <ResizeHandlePill orientation="horizontal" />
             </div>
           )}

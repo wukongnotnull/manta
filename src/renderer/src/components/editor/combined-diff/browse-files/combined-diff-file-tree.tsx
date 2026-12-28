@@ -373,7 +373,7 @@ function CombinedDiffFileTreePanel({
         onMouseDown={handleResizeStart}
         onKeyDown={handleResizeKeyDown}
       >
-        <ResizeHandlePill orientation="vertical" />
+        <ResizeHandlePill orientation="vertical" className="right-0 left-auto translate-x-0" />
       </div>
     </aside>
   )

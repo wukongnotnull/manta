@@ -30,7 +30,8 @@ export function SidebarResizeSeam({
       <ResizeHandlePill
         orientation="vertical"
         active={isResizing}
-        className={drawerCoversSeam ? undefined : 'left-0'}
+        // Center on the adjacent pane's 1px border-left (which occupies [0, 1px] from sidebarRight).
+        className={drawerCoversSeam ? 'left-[calc(50%+0.5px)]' : 'left-[0.5px]'}
       />
     </div>
   )
