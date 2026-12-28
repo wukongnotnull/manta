@@ -6,7 +6,6 @@ import React from 'react'
 import { ProjectHeaderHostLabel, ProjectHeaderHostTooltip } from './ProjectHeaderHostLabel'
 import type { VirtualItem } from '@tanstack/react-virtual'
 import { cn } from '@/lib/class-names'
-import { RepoForkIndicator } from '@/components/repo/repo-fork-indicator'
 
 import '@/store/project-groups/project-group-owner-routing'
 import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
@@ -351,7 +350,6 @@ export function renderWorktreeSectionHeaderRow(
                   </div>
                   {collapseAffordance}
                   {hostContext ? <ProjectHeaderHostLabel context={hostContext} /> : null}
-                  <RepoForkIndicator upstream={row.repo?.upstream} />
                   <FolderPathStatusIndicator status={projectGroupPathStatus} />
                   <FolderGroupWslBridgeOfflineIndicator
                     group={folderBackedProjectGroup}
