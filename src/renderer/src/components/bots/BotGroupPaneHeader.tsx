@@ -68,7 +68,7 @@ export function BotGroupPaneHeader({
 
   return (
     <div
-      className="pane-title-bar z-20 border-b border-chat-composer-border"
+      className="pane-title-bar z-20 border-b border-chat-composer-border bg-[var(--chat-canvas)]"
       data-chromeless=""
       data-pane-window-header=""
       data-active-pane={focused ? '' : undefined}
