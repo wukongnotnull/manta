@@ -384,6 +384,7 @@ function Sidebar({
           <SidebarResizeSeam
             drawerCoversSeam={drawerCoversSeam}
             isResizing={isResizing}
+            statusBarVisible={statusBarVisible}
             onResizeStart={onResizeStart}
           />
         )}

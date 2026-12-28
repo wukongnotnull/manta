@@ -11,10 +11,12 @@ const WORKTREE_SIDEBAR_RESIZE_HANDLE_UNDER_DRAWER_CLASS_NAME = '-right-1.5 w-3'
 export function SidebarResizeSeam({
   drawerCoversSeam,
   isResizing = false,
+  statusBarVisible = false,
   onResizeStart
 }: {
   drawerCoversSeam: boolean
   isResizing?: boolean
+  statusBarVisible?: boolean
   onResizeStart: (event: React.MouseEvent) => void
 }): React.JSX.Element {
   return (
@@ -30,8 +32,12 @@ export function SidebarResizeSeam({
       <ResizeHandlePill
         orientation="vertical"
         active={isResizing}
-        // Center on the adjacent pane's 1px border-left (which occupies [0, 1px] from sidebarRight).
-        className={drawerCoversSeam ? 'left-[calc(50%+0.5px)]' : 'left-[0.5px]'}
+        // Center horizontally on the adjacent pane's 1px border-left and vertically on the full window (50vh).
+        className={cn(
+          drawerCoversSeam ? 'left-[calc(50%+0.5px)]' : 'left-[0.5px]',
+          'top-auto translate-y-1/2',
+          statusBarVisible ? 'bottom-[calc(50vh-24px)]' : 'bottom-[50vh]'
+        )}
       />
     </div>
   )
