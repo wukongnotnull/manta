@@ -26,26 +26,7 @@ import {
   terminalChatHintMix
 } from '@/app-shell/appearance/chat-hint-mix'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-
-function appendWindowsCodeFallbacksBeforeMonospace(stack: string): string {
-  const lower = stack.toLowerCase()
-  const extra = [
-    !/cascadia mono|cascadia code|consolas/.test(lower) &&
-      '"Cascadia Mono", "Cascadia Code", Consolas',
-    !/microsoft yahei|meiryo|malgun gothic/.test(lower) &&
-      '"Microsoft YaHei", "Meiryo", "Malgun Gothic"'
-  ]
-    .filter(Boolean)
-    .join(', ')
-  return !extra
-    ? stack
-    : /(?:^|,\s*)monospace\s*$/i.test(stack)
-      ? stack.replace(
-          /(,\s*)?monospace\s*$/i,
-          (_, sep?: string) => `${sep ?? ''}${extra}, monospace`
-        )
-      : `${stack}, ${extra}, monospace`
-}
+import { appendWindowsCodeFallbacksBeforeMonospace } from './native-chat-code-font-fallbacks'
 
 export const NATIVE_CHAT_APPEARANCE_ROOT_CLASS = 'native-chat-appearance bg-chat-canvas'
 // One fixed 32px bottom gap under the last row; rail padding covers its 34px macOS overlay.
@@ -66,12 +47,15 @@ export const BOT_GROUP_TRANSCRIPT_COLUMN_CLASS =
 export type NativeChatAppearanceStyle = CSSProperties &
   Record<`--${string}`, string | number> & {
     '--chat-font-size': string
+    '--chat-prose-font-size': string
     '--chat-ui-font-size': string
     '--chat-line-height': string
+    '--chat-markdown-line-height': string
     '--chat-prose-line-height': string
     '--chat-code-font-size': string
     '--chat-content-max-width': string
     '--chat-inline-code-ratio': string
+    '--chat-prose-inline-code-ratio': string
     '--chat-estimated-line-height': number
     '--chat-estimated-chars-per-line': number
     '--chat-estimated-spacing-scale': number
@@ -88,7 +72,10 @@ export function nativeChatColumnWidthBucket(width: number | null | undefined): n
 const NATIVE_CHAT_SYSTEM_FONT_FAMILY =
   '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Microsoft YaHei", sans-serif'
 
-/** Labels, icons and spacing keep their 14px size at the 13px default; elsewhere they stay in 12–20. */
+/** manta-ui's default reply voice; a chosen chat font, interface font or matching terminal replaces it. */
+const NATIVE_CHAT_PROSE_FONT_FAMILY = 'var(--chat-serif-font-family)'
+
+/** Labels, icons and spacing keep their 14px size at the default text size; elsewhere they stay in 12–20. */
 function nativeChatUiFontSize(fontSize: number): number {
   return fontSize === DEFAULT_NATIVE_CHAT_FONT_SIZE ? 14 : Math.max(12, Math.min(20, fontSize))
 }
@@ -239,9 +226,10 @@ export function nativeChatAppearanceStyle(
   )
   const appearance = resolveNativeChatAppearanceSettings(effectiveNativeChatAppearance)
   const { width } = appearance
-  const { fontSize, codeFontSize, lineHeightPx, matching } = resolveNativeChatFontSizes(
-    settings ? { ...settings, nativeChatAppearance: effectiveNativeChatAppearance } : settings
-  )
+  const { fontSize, bodyFontSize, codeFontSize, lineHeightPx, matching } =
+    resolveNativeChatFontSizes(
+      settings ? { ...settings, nativeChatAppearance: effectiveNativeChatAppearance } : settings
+    )
   // Message text can scale up to 28px; labels, controls and spacing stay in the chat's 12–20 range.
   const uiFontSize = matching
     ? Math.max(12, Math.min(20, fontSize))
@@ -249,23 +237,29 @@ export function nativeChatAppearanceStyle(
   const maxWidthPx = width === 'wide' ? 960 : width === 'full' ? Number.POSITIVE_INFINITY : 736
   const measuredWidth = nativeChatColumnWidthBucket(measuredColumnWidthPx)
   const columnWidthPx = Math.min(measuredWidth ?? (width === 'wide' ? 960 : 736), maxWidthPx)
+  const customLineHeight = appearance.lineHeight !== DEFAULT_NATIVE_CHAT_LINE_HEIGHT
+  // Reply prose leads at Line height; other chat markdown keeps the row rhythm until that is changed.
   const proseLineHeightPx =
-    appearance.lineHeight === DEFAULT_NATIVE_CHAT_LINE_HEIGHT
-      ? lineHeightPx
-      : Math.round(fontSize * appearance.lineHeight)
+    matching && !customLineHeight ? lineHeightPx : Math.round(fontSize * appearance.lineHeight)
+  const markdownLineHeightPx = customLineHeight
+    ? Math.round(bodyFontSize * appearance.lineHeight)
+    : lineHeightPx
   const font = buildFontFamily(settings?.terminalFontFamily ?? '')
   // Keep Windows CJK glyphs in chat code/command output off SimSun (Song serif) without changing xterm's canvas stack (#58476).
   const codeFont = appendWindowsCodeFallbacksBeforeMonospace(
     matching ? font : resolveEditorFontStack(settings)
   )
   const style: NativeChatAppearanceStyle = {
-    '--chat-font-size': `${fontSize}px`,
+    '--chat-font-size': `${bodyFontSize}px`,
+    '--chat-prose-font-size': `${fontSize}px`,
     '--chat-ui-font-size': `${uiFontSize}px`,
     '--chat-line-height': `${lineHeightPx}px`,
+    '--chat-markdown-line-height': `${markdownLineHeightPx}px`,
     '--chat-prose-line-height': `${proseLineHeightPx}px`,
     '--chat-code-font-size': `${codeFontSize}px`,
     '--chat-content-max-width': width === 'full' ? '100%' : width === 'wide' ? '60rem' : '46rem',
-    '--chat-inline-code-ratio': `${codeFontSize / fontSize}em`,
+    '--chat-inline-code-ratio': `${codeFontSize / bodyFontSize}em`,
+    '--chat-prose-inline-code-ratio': `${codeFontSize / fontSize}em`,
     '--chat-estimated-line-height':
       ((22 * fontSize) / DEFAULT_NATIVE_CHAT_FONT_SIZE) * (proseLineHeightPx / lineHeightPx),
     '--chat-estimated-chars-per-line': Math.max(
@@ -277,7 +271,10 @@ export function nativeChatAppearanceStyle(
     ...(appearance.fontFamily
       ? { '--chat-font-family': buildAppFontFamily(appearance.fontFamily) }
       : usesNativeChatSystemFont(settings)
-        ? { '--chat-font-family': NATIVE_CHAT_SYSTEM_FONT_FAMILY }
+        ? {
+            '--chat-font-family': NATIVE_CHAT_SYSTEM_FONT_FAMILY,
+            ...(matching ? {} : { '--chat-prose-font-family': NATIVE_CHAT_PROSE_FONT_FAMILY })
+          }
         : {})
   }
   let light = settings?.theme === 'light' || (settings?.theme === 'system' && !systemPrefersDark)

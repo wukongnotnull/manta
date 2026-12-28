@@ -242,6 +242,7 @@
         "fontFamilyDescription": "Fuente de los mensajes, la actividad y el cuadro de mensaje.",
         "inheritFont": "Misma fuente que la interfaz",
         "systemFont": "Fuente del sistema",
+        "serifReplies": "Predeterminada (respuestas con serifa)",
         "fontPreviewLabel": "Vista previa de la fuente del chat",
         "fontPreview": "El veloz zorro marrón salta sobre el perro perezoso.",
         "fontPreviewLineSpacing": "Las respuestas largas se ajustan con la altura de línea elegida.",

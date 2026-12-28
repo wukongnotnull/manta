@@ -242,6 +242,7 @@
         "fontFamilyDescription": "メッセージ、アクティビティ、入力欄に使用するフォント。",
         "inheritFont": "インターフェースのフォントと同じ",
         "systemFont": "システムフォント",
+        "serifReplies": "デフォルト（返信はセリフ体）",
         "fontPreviewLabel": "チャットフォントのプレビュー",
         "fontPreview": "この文章でチャットのフォントを確認できます。",
         "fontPreviewLineSpacing": "長い返信は選択した行の高さで折り返されます。",

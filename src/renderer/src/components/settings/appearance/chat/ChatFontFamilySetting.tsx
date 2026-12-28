@@ -45,7 +45,9 @@ export function ChatFontFamilySetting({
     }
   })
   const defaultLabel = usesNativeChatSystemFont(settings)
-    ? t('settings.appearance.chat.systemFont', 'System font')
+    ? matching
+      ? t('settings.appearance.chat.systemFont', 'System font')
+      : t('settings.appearance.chat.serifReplies', 'Default (serif replies)')
     : t('settings.appearance.chat.inheritFont', 'Same as interface font')
 
   return (
@@ -74,7 +76,7 @@ export function ChatFontFamilySetting({
       />
       <p
         aria-label={t('settings.appearance.chat.fontPreviewLabel', 'Chat font preview')}
-        className={`${NATIVE_CHAT_APPEARANCE_ROOT_CLASS} mb-3 rounded-md border border-border px-3 py-2 text-sm leading-(--chat-prose-line-height) text-chat-foreground`}
+        className={`${NATIVE_CHAT_APPEARANCE_ROOT_CLASS} native-chat-prose mb-3 rounded-md border border-border px-3 py-2 text-sm leading-(--chat-prose-line-height) text-chat-foreground`}
         style={style}
       >
         {t('settings.appearance.chat.fontPreview', 'The quick brown fox jumps over the lazy dog.')}{' '}

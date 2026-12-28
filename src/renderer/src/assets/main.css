@@ -747,6 +747,8 @@
   --chat-composer-border-mix: 10%;
   --chat-selection-mix: 30%;
   --chat-content-max-width: 46rem;
+  /* The chat's default reply voice. Named here so the theme keeps emitting the serif stack. */
+  --chat-serif-font-family: var(--font-prose);
   /* Why: unitless so each markdown surface multiplies it by its own font size; zoom keeps characters per line. */
   --markdown-reading-measure-em: 60;
   /* Why: another product's logo is drawn for a white backdrop in both themes. */

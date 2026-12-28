@@ -1403,6 +1403,7 @@
         "fontKeywordTypography": "typography",
         "inheritFont": "Same as interface font",
         "systemFont": "System font",
+        "serifReplies": "Default (serif replies)",
         "fontPreviewLabel": "Chat font preview",
         "fontPreview": "The quick brown fox jumps over the lazy dog.",
         "fontPreviewLineSpacing": "Longer replies wrap cleanly at your chosen line height.",

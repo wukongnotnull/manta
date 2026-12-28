@@ -21,7 +21,21 @@
 
 /* Message prose (paragraphs, lists, quotes) follows Line height without stretching UI chrome. */
 .native-chat-appearance .native-chat-markdown.text-sm {
+  line-height: var(--chat-markdown-line-height, var(--chat-line-height, calc(1.25 / 0.875)));
+}
+
+/* manta-ui default voice: a reply reads as serif prose, a step above the chat's own text. */
+.native-chat-appearance .native-chat-prose.text-sm,
+.native-chat-appearance.native-chat-prose {
+  --chat-inline-code-ratio: var(--chat-prose-inline-code-ratio, 0.8125em);
+  font-family: var(--chat-prose-font-family, var(--chat-font-family, var(--font-sans)));
+  font-size: var(--chat-prose-font-size, var(--text-sm));
   line-height: var(--chat-prose-line-height, var(--chat-line-height, calc(1.25 / 0.875)));
+}
+
+/* Controls and tables set inside a reply keep the chat's own face. */
+.native-chat-prose :is([data-native-chat-code-block], table, button) {
+  font-family: var(--chat-font-family, var(--font-sans));
 }
 
 .native-chat-markdown pre {

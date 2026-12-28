@@ -7,8 +7,8 @@ import {
 
 describe('native chat appearance lineHeight persistence', () => {
   it('omits the default and clamps, rounds, and rejects invalid values', () => {
-    expect(normalizeNativeChatAppearanceSettings({ lineHeight: 1.62 })).toBeUndefined()
-    expect(normalizeNativeChatAppearanceSettings({ lineHeight: 1.624 })).toBeUndefined()
+    expect(normalizeNativeChatAppearanceSettings({ lineHeight: 1.68 })).toBeUndefined()
+    expect(normalizeNativeChatAppearanceSettings({ lineHeight: 1.684 })).toBeUndefined()
     expect(normalizeNativeChatAppearanceSettings({ lineHeight: Number.NaN })).toBeUndefined()
     expect(
       normalizeNativeChatAppearanceSettings({ lineHeight: Number.POSITIVE_INFINITY })
@@ -23,17 +23,17 @@ describe('native chat appearance lineHeight persistence', () => {
   })
 
   it('resolves defaults and resets lineHeight while keeping unknown future keys', () => {
-    expect(resolveNativeChatAppearanceSettings(undefined).lineHeight).toBe(1.62)
+    expect(resolveNativeChatAppearanceSettings(undefined).lineHeight).toBe(1.68)
     expect(resolveNativeChatAppearanceSettings({ lineHeight: 1.8 }).lineHeight).toBe(1.8)
 
     const withFutureKey = normalizeNativeChatAppearanceSettings({
       lineHeight: 1.8,
-      fontSize: 16,
+      fontSize: 18,
       futureSetting: 'keep'
     })
     expect(withFutureKey).toEqual({
       lineHeight: 1.8,
-      fontSize: 16,
+      fontSize: 18,
       futureSetting: 'keep'
     })
     expect(resetNativeChatAppearanceSettings(withFutureKey)).toEqual({

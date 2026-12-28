@@ -96,7 +96,7 @@ export function AutomationRunDetailsPage({
     }))
   )
   const outputTextStyle = useMemo<CSSProperties & Record<`--${string}`, string>>(() => {
-    const { fontSize, codeFontSize } = resolveNativeChatFontSizes({
+    const { bodyFontSize, codeFontSize } = resolveNativeChatFontSizes({
       nativeChatAppearance: withWindowNativeChatFontSize(
         nativeChatAppearance,
         windowNativeChatFontSize
@@ -104,9 +104,9 @@ export function AutomationRunDetailsPage({
       terminalFontSize
     })
     return {
-      '--text-sm': `${fontSize}px`,
+      '--text-sm': `${bodyFontSize}px`,
       '--text-chat-code': `${codeFontSize}px`,
-      '--chat-inline-code-ratio': `${codeFontSize / fontSize}em`
+      '--chat-inline-code-ratio': `${codeFontSize / bodyFontSize}em`
     }
   }, [nativeChatAppearance, windowNativeChatFontSize, terminalFontSize])
   const full = useFullAutomationRun(listedRun, history)

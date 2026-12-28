@@ -244,6 +244,7 @@
         "fontKeywordTypography": "排版",
         "inheritFont": "与界面字体相同",
         "systemFont": "系统字体",
+        "serifReplies": "默认（回复用衬线体）",
         "fontPreviewLabel": "聊天字体预览",
         "fontPreview": "这段文字用于预览聊天字体",
         "fontPreviewLineSpacing": "较长回复会按所选行高换行显示。",
