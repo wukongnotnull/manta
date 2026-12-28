@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { ListChecks, Plus } from '@phosphor-icons/react'
+import { ArrowsInSimple, ArrowsOutSimple, ListChecks, Plus } from '@phosphor-icons/react'
 import { useAppStore } from '@/store'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -134,13 +134,55 @@ function QuickStatusSortButton({
   )
 }
 
+function SessionsExpandButton({
+  expanded,
+  onToggle,
+  preserveWorkspaceBoardOpen
+}: {
+  expanded: boolean
+  onToggle: () => void
+  preserveWorkspaceBoardOpen: boolean
+}): React.JSX.Element {
+  const t = useTranslate()
+  const label = expanded
+    ? t('sidebar.sessionsExpand.restore', 'Restore sessions position')
+    : t('sidebar.sessionsExpand.expand', 'Expand sessions to fill sidebar')
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          variant={expanded ? 'muted-field-icon' : 'ghost-muted'}
+          size="icon-xs"
+          type="button"
+          aria-label={label}
+          aria-pressed={expanded}
+          data-sessions-expand-button=""
+          data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
+          onClick={onToggle}
+        >
+          {expanded ? (
+            <ArrowsInSimple className="size-3.5" />
+          ) : (
+            <ArrowsOutSimple className="size-3.5" />
+          )}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" sideOffset={6}>
+        {label}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
 export function SidebarHeaderActions({
   onWorkspaceBoardMenuOpenChange,
   agentsViewActive = false,
   activityOptionsTarget,
   projectScoped = false,
   windowScoped = false,
-  activityBell
+  activityBell,
+  sessionsExpanded = false,
+  onToggleSessionsExpanded
 }: {
   onWorkspaceBoardMenuOpenChange: (open: boolean) => void
   agentsViewActive?: boolean
@@ -149,6 +191,8 @@ export function SidebarHeaderActions({
   windowScoped?: boolean
   /** Always-visible activity bell, placed beside New workspace so hover-only controls leave no gap. */
   activityBell?: React.ReactNode
+  sessionsExpanded?: boolean
+  onToggleSessionsExpanded?: () => void
 }): React.JSX.Element {
   return (
     <div className="flex shrink-0 items-center gap-1" data-sidebar-header-actions="">
@@ -163,6 +207,13 @@ export function SidebarHeaderActions({
       )}
       <div ref={activityOptionsTarget} className="flex size-6 shrink-0 items-center empty:hidden" />
       {activityBell}
+      {onToggleSessionsExpanded ? (
+        <SessionsExpandButton
+          expanded={sessionsExpanded}
+          onToggle={onToggleSessionsExpanded}
+          preserveWorkspaceBoardOpen
+        />
+      ) : null}
       {/* Scoped windows need their create affordance; the main sidebar keeps Manta's layout. */}
       {projectScoped || windowScoped ? (
         <NewWorkspaceButton

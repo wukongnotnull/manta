@@ -506,6 +506,10 @@
       "interrupted": "Interrupted",
       "done": "Done",
       "idle": "Idle"
+    },
+    "sessionsExpand": {
+      "expand": "Expand sessions to fill sidebar",
+      "restore": "Restore sessions position"
     }
   },
   "app": {

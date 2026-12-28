@@ -25,7 +25,6 @@ import HiddenProjectsSection from './hidden-projects/HiddenProjectsSection'
 import SidebarToolbar from './chrome/SidebarToolbar'
 import WorkspaceKanbanDrawer from './workspace-board/surface/WorkspaceKanbanDrawer'
 import type { VirtualizedScrollAnchor } from '@/lib/list-interaction/virtualized-scrolling/useVirtualizedScrollAnchor'
-import { ActivityThreadCollapseContext } from '@/components/activity/thread-list/activity-thread-collapse-context'
 import { useSidebarProjectDrop } from './project-admission/drop/useSidebarProjectDrop'
 import { SidebarProjectDropOverlay } from './project-admission/drop/SidebarProjectDropOverlay'
 import { useWorkspaceBoardPanel } from './workspace-board/surface/useWorkspaceBoardPanel'
@@ -106,32 +105,18 @@ function Sidebar({
   const agentReadFilter = useAppStoreKey('agentsReadFilter')
   const agentGroupBy = useAppStoreKey('agentsGroupBy')
   const [agentQuery, setAgentQuery] = React.useState('')
+  const [sessionsExpanded, setSessionsExpanded] = React.useState(false)
+  const effectiveSessionsExpanded = !setScoped && sessionsExpanded
+  const handleToggleSessionsExpanded = React.useCallback(
+    () => setSessionsExpanded((prev) => !prev),
+    []
+  )
   const [agentOptionsTarget, setAgentOptionsTarget] = React.useState<HTMLDivElement | null>(null)
   const [collapseTarget, setCollapseTarget] = React.useState<HTMLDivElement | null>(null)
   const [agentBadgeTarget, setAgentBadgeTarget] = React.useState<HTMLSpanElement | null>(null)
   const [agentBadgeTooltipTarget, setAgentBadgeTooltipTarget] =
     React.useState<HTMLSpanElement | null>(null)
   const agentsScrollTopRef = React.useRef(0)
-  // Retain collapse state and scroll geometry across Agents-list unmounts.
-  const [agentsCollapsedGroupKeys, setAgentsCollapsedGroupKeys] = React.useState<
-    ReadonlySet<string>
-  >(() => new Set())
-  const agentsCollapseState = useMemo(
-    () => ({
-      collapsedGroupKeys: agentsCollapsedGroupKeys,
-      onToggleGroupCollapse: (groupKey: string) =>
-        setAgentsCollapsedGroupKeys((prev) => {
-          const next = new Set(prev)
-          if (next.has(groupKey)) {
-            next.delete(groupKey)
-          } else {
-            next.add(groupKey)
-          }
-          return next
-        })
-    }),
-    [agentsCollapsedGroupKeys]
-  )
   const statusBarVisible = useAppStoreKey('statusBarVisible')
   const leftSidebarStyle = useMemo(() => resolveLeftSidebarStyleVariables(settings), [settings])
   const { dropOwnerRef, dropHandlers, affordance } = useSidebarProjectDrop()
@@ -193,6 +178,7 @@ function Sidebar({
     'collapsedGroups',
     (collapsedGroups) => botsShown && collapsedGroups.has(PROJECTS_SECTION_GROUP_KEY)
   )
+  const effectiveProjectsCollapsed = projectsCollapsed && !effectiveSessionsExpanded
   const sidebarRef = React.useCallback(
     (node: HTMLDivElement | null) => {
       containerRef.current = node
@@ -203,10 +189,12 @@ function Sidebar({
   )
 
   const botsSection =
-    botsShown && (sidebarRenderedOpen || MainSidebarBotsSection.isLoaded()) ? (
+    !effectiveSessionsExpanded &&
+    botsShown &&
+    (sidebarRenderedOpen || MainSidebarBotsSection.isLoaded()) ? (
       <SidebarBotsSplit
         key="bots"
-        projectsCollapsed={projectsCollapsed}
+        projectsCollapsed={effectiveProjectsCollapsed}
         projectsFirst={projectsFirst}
       >
         <SidebarLoadingBoundary section="bots">
@@ -227,9 +215,13 @@ function Sidebar({
         activityTooltipTarget={setAgentBadgeTooltipTarget}
         onWorkspaceBoardMenuOpenChange={setWorkspaceBoardMenuOpen}
         activityOptionsTarget={setAgentOptionsTarget}
-        collapsible={botsShown}
+        collapsible={botsShown && !effectiveSessionsExpanded}
+        reorderable={botsShown && !effectiveSessionsExpanded}
+        flushTop={effectiveSessionsExpanded}
         projectsCollapseTarget={setCollapseTarget}
         projectScoped={projectScoped}
+        sessionsExpanded={effectiveSessionsExpanded}
+        onToggleSessionsExpanded={setScoped ? undefined : handleToggleSessionsExpanded}
       />
       {!isPairedWebClientWindow() && (
         <>
@@ -238,34 +230,35 @@ function Sidebar({
         </>
       )}
       {projectScoped ? null : (
-        <ActivityThreadCollapseContext.Provider value={agentsCollapseState}>
-          <SidebarActivityBody
-            active={sidebarBody === 'agents'}
-            readFilter={agentReadFilter}
-            setReadFilter={appStoreActions.setAgentsReadFilter}
-            groupBy={agentGroupBy}
-            setGroupBy={appStoreActions.setAgentsGroupBy}
-            query={agentQuery}
-            setQuery={setAgentQuery}
-            optionsTarget={agentOptionsTarget}
-            badgeTarget={agentBadgeTarget}
-            badgeTooltipTarget={agentBadgeTooltipTarget}
-            scrollTopRef={agentsScrollTopRef}
-          />
-        </ActivityThreadCollapseContext.Provider>
+        <SidebarActivityBody
+          active={sidebarBody === 'agents'}
+          readFilter={agentReadFilter}
+          setReadFilter={appStoreActions.setAgentsReadFilter}
+          groupBy={agentGroupBy}
+          setGroupBy={appStoreActions.setAgentsGroupBy}
+          query={agentQuery}
+          setQuery={setAgentQuery}
+          optionsTarget={agentOptionsTarget}
+          badgeTarget={agentBadgeTarget}
+          badgeTooltipTarget={agentBadgeTooltipTarget}
+          scrollTopRef={agentsScrollTopRef}
+        />
       )}
       {sidebarBody !== 'agents' && (
         <>
-          {projectsCollapsed ? null : (
+          {effectiveProjectsCollapsed ? null : (
             <>
               <LocalGitToolchainScanBanner />
               <WslSidebarAskSlot />
               <WorktreeCardsIntroNotice />
             </>
           )}
-          <SidebarProjectsListSlot botsShown={botsShown} collapsed={projectsCollapsed}>
+          <SidebarProjectsListSlot
+            botsShown={botsShown && !effectiveSessionsExpanded}
+            collapsed={effectiveProjectsCollapsed}
+          >
             <WorktreeListGate
-              visible={sidebarRenderedOpen && !projectsCollapsed}
+              visible={sidebarRenderedOpen && !effectiveProjectsCollapsed}
               scrollOffsetRef={worktreeScrollOffsetRef}
               scrollAnchorRef={worktreeScrollAnchorRef}
               workspaceBoardOpen={workspaceBoardOpen}
@@ -281,8 +274,8 @@ function Sidebar({
               projectsCollapseTarget={collapseTarget}
             />
           </SidebarProjectsListSlot>
-          {projectsCollapsed || projectScoped ? null : <WslMovedProjectsSection />}
-          {projectsCollapsed || projectScoped ? null : <HiddenProjectsSection />}
+          {effectiveProjectsCollapsed || projectScoped ? null : <WslMovedProjectsSection />}
+          {effectiveProjectsCollapsed || projectScoped ? null : <HiddenProjectsSection />}
         </>
       )}
     </React.Fragment>
@@ -296,6 +289,7 @@ function Sidebar({
         <div
           ref={sidebarRef}
           data-sidebar-content-shell=""
+          data-sidebar-sessions-expanded={effectiveSessionsExpanded ? 'true' : undefined}
           data-sidebar-tinted={leftSidebarStyle ? '' : undefined}
           data-sidebar-hover-reveal={
             !sidebarOpen && hoverReveal.state !== 'closed' ? hoverReveal.state : undefined
@@ -352,7 +346,7 @@ function Sidebar({
                     />
                   ) : (
                     <>
-                      <SidebarNav projectScoped={false} />
+                      {effectiveSessionsExpanded ? null : <SidebarNav projectScoped={false} />}
                       {sections}
                     </>
                   )}
@@ -361,7 +355,7 @@ function Sidebar({
               </DndContext>
 
               {/* Popped-out windows omit setup prompts, update pills, and the bottom settings/footer bar. */}
-              {setScoped ? null : (
+              {setScoped || effectiveSessionsExpanded ? null : (
                 <div className="relative mt-auto shrink-0">
                   <LazySetupScriptPromptCard />
                   <SidebarUpdatePillGate />

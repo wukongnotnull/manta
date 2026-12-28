@@ -39,6 +39,8 @@ type SidebarHeaderProps = {
   projectScoped?: boolean
   /** True inside a popped-out workspace or project window: hides app-wide controls (Activity bell, Add project). */
   windowScoped?: boolean
+  sessionsExpanded?: boolean
+  onToggleSessionsExpanded?: () => void
 }
 
 const SidebarHeader = React.memo(function SidebarHeader({
@@ -51,7 +53,9 @@ const SidebarHeader = React.memo(function SidebarHeader({
   flushTop = false,
   projectsCollapseTarget,
   projectScoped = false,
-  windowScoped = false
+  windowScoped = false,
+  sessionsExpanded = false,
+  onToggleSessionsExpanded
 }: SidebarHeaderProps) {
   const t = useTranslate()
   const scopedWindow = projectScoped || windowScoped
@@ -134,6 +138,8 @@ const SidebarHeader = React.memo(function SidebarHeader({
           activityOptionsTarget={activityOptionsTarget}
           projectScoped={projectScoped}
           windowScoped={scopedWindow}
+          sessionsExpanded={sessionsExpanded}
+          onToggleSessionsExpanded={onToggleSessionsExpanded}
           activityBell={
             scopedWindow ? null : (
               <Popover
