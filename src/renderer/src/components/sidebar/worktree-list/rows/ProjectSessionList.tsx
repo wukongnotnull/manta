@@ -247,7 +247,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
               title={agentLabel}
               aria-label={agentLabel}
             >
-              <AgentTypeIcon agentType={row.agentType} size={10} className="grayscale opacity-70" />
+              <AgentTypeIcon agentType={row.agentType} size={7} className="grayscale opacity-70" />
             </span>
             {worktreeName ? (
               <span
@@ -258,9 +258,9 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
                 title={worktreeName}
               >
                 {isFolderWorkspace ? (
-                  <Folder className="size-2.5 shrink-0 opacity-75" aria-hidden="true" />
+                  <Folder className="size-[7px] shrink-0 opacity-75" aria-hidden="true" />
                 ) : (
-                  <WorktreeSplitIcon className="size-2.5 shrink-0 opacity-75" />
+                  <WorktreeSplitIcon className="size-[7px] shrink-0 opacity-75" />
                 )}
                 <MiddleTruncatedLabel text={worktreeName} />
               </span>
@@ -273,7 +273,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
                 )}
                 title={branchName}
               >
-                <GitBranch className="size-2.5 shrink-0 opacity-75" aria-hidden="true" />
+                <GitBranch className="size-[7px] shrink-0 opacity-75" aria-hidden="true" />
                 <MiddleTruncatedLabel text={branchName} />
               </span>
             ) : null}
