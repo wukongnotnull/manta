@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { callBotRpc } from '@/lib/bot-hosts'
-import { Trash as Trash2, Users } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu'
 import { createAgentStatusEpochSelector } from '@/lib/agent-status/evidence/agent-status-epoch-selector'
@@ -147,7 +146,6 @@ export function BotGroupRow({
       }
       menuItems={
         <ContextMenuItem onSelect={onManageMembers}>
-          <Users className="size-3.5" />
           {t('bots.groups.manageMembersMenu', 'Manage members…')}
         </ContextMenuItem>
       }
@@ -155,7 +153,6 @@ export function BotGroupRow({
         <>
           <ContextMenuSeparator />
           <ContextMenuItem variant="destructive" onSelect={onDelete}>
-            <Trash2 className="size-3.5" />
             {t('bots.groups.deleteGroupMenu', 'Delete group…')}
           </ContextMenuItem>
         </>

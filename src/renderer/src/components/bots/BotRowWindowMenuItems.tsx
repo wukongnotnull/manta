@@ -1,9 +1,4 @@
 import React from 'react'
-import {
-  AppWindow,
-  SignIn as LogIn,
-  ArrowSquareOut as SquareArrowOutUpRight
-} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { ContextMenuItem, ContextMenuSeparator } from '@/components/ui/context-menu'
 import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
@@ -66,12 +61,8 @@ export function BotRowWindowMenuItems({
     }
     return (
       <>
-        <Item onSelect={handleShowWindow}>
-          <AppWindow className="size-3.5" />
-          {t('sidebar.windowMenu.showWindow', 'Show Window')}
-        </Item>
+        <Item onSelect={handleShowWindow}>{t('sidebar.windowMenu.showWindow', 'Show Window')}</Item>
         <Item onSelect={handleMoveBack}>
-          <LogIn className="size-3.5 rotate-180" />
           {t('bots.windowMenu.moveBackToMainWindow', 'Move back to main window')}
         </Item>
         <Separator />
@@ -109,7 +100,6 @@ export function BotRowWindowMenuItems({
   return (
     <>
       <Item disabled={offline} onSelect={handleOpenInNewWindow}>
-        <SquareArrowOutUpRight className="size-3.5" />
         {t('sidebar.windowMenu.openInNewWindow', 'Open in New Window')}
       </Item>
       <Separator />

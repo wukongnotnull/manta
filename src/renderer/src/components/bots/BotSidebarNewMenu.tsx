@@ -1,12 +1,5 @@
 import React from 'react'
-import {
-  Robot as BotIcon,
-  Download,
-  Layout as LayoutTemplate,
-  Link as Link2,
-  Plus,
-  Users
-} from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -83,25 +76,20 @@ export function BotSidebarNewMenu({
               }
             }}
           >
-            <BotIcon className="size-3.5" />
             {newBotLabel}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent sideOffset={8} className="min-w-[176px] rounded-[10px] p-1">
             <DropdownMenuItem onSelect={onNewBot}>
-              <Plus className="size-3.5" />
               {t('bots.section.startFromScratch', 'Start from scratch')}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => openBotTemplates()}>
-              <LayoutTemplate className="size-3.5" />
               {t('bots.templates.browse', 'Browse templates')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => openBotShareLink(null)}>
-              <Link2 className="size-3.5" />
               {t('bots.share.receive.fromLinkMenu', 'From a link…')}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={onImport}>
-              <Download className="size-3.5" />
               {t('bots.import.menu', 'Import from another app…')}
             </DropdownMenuItem>
           </DropdownMenuSubContent>
@@ -109,7 +97,6 @@ export function BotSidebarNewMenu({
         {/* A group needs two bots to talk to each other. */}
         {hideNewGroupWhenUnavailable && !canCreateGroup ? null : (
           <DropdownMenuItem disabled={!canCreateGroup} onSelect={onNewGroup}>
-            <Users className="size-3.5" />
             {t('bots.groups.newGroup', 'New group')}
           </DropdownMenuItem>
         )}

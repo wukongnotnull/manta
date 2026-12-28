@@ -1,16 +1,4 @@
 import React, { useMemo } from 'react'
-import {
-  AppWindow,
-  Bell,
-  Bell as BellMinus,
-  BellSlash as BellOff,
-  BellRinging as BellRing,
-  SignIn as LogIn,
-  Pause,
-  Play,
-  ArrowSquareOut as SquareArrowOutUpRight,
-  Trash as Trash2
-} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import {
@@ -240,11 +228,9 @@ export function BotBatchContextMenuContent({
           {soleTargetWindowKey ? (
             <>
               <ContextMenuItem onSelect={handleShowWindow}>
-                <AppWindow className="size-3.5" />
                 {t('sidebar.windowMenu.showWindow', 'Show Window')}
               </ContextMenuItem>
               <ContextMenuItem onSelect={handleMoveBack}>
-                <LogIn className="size-3.5 rotate-180" />
                 {t('sidebar.windowMenu.moveBackToMainWindow', 'Move Back to Main Window')}
               </ContextMenuItem>
             </>
@@ -254,14 +240,10 @@ export function BotBatchContextMenuContent({
                 disabled={eligibleBotClaims.length === 0}
                 onSelect={handleOpenInNewWindow}
               >
-                <SquareArrowOutUpRight className="size-3.5" />
                 {openLabel}
               </ContextMenuItem>
               {poppedDirectClaims.length > 0 ? (
-                <ContextMenuItem onSelect={handleMoveBack}>
-                  <LogIn className="size-3.5 rotate-180" />
-                  {moveBackLabel}
-                </ContextMenuItem>
+                <ContextMenuItem onSelect={handleMoveBack}>{moveBackLabel}</ContextMenuItem>
               ) : null}
             </>
           )}
@@ -271,14 +253,12 @@ export function BotBatchContextMenuContent({
 
       {pausableBots.length === 0 && resumableBots.length === 0 ? (
         <ContextMenuItem disabled>
-          <Pause className="size-3.5" />
           {t('bots.batchMenu.pauseDisabled', 'Pause Bots')}
         </ContextMenuItem>
       ) : (
         <>
           {pausableBots.length > 0 ? (
             <ContextMenuItem onSelect={() => handleSetPaused(pausableBots, true)}>
-              <Pause className="size-3.5" />
               {t('bots.batchMenu.pauseCount', 'Pause {{count}} Bots', {
                 count: pausableBots.length,
                 defaultValue_one: 'Pause {{count}} Bot'
@@ -287,7 +267,6 @@ export function BotBatchContextMenuContent({
           ) : null}
           {resumableBots.length > 0 ? (
             <ContextMenuItem onSelect={() => handleSetPaused(resumableBots, false)}>
-              <Play className="size-3.5" />
               {t('bots.batchMenu.resumeCount', 'Resume {{count}} Bots', {
                 count: resumableBots.length,
                 defaultValue_one: 'Resume {{count}} Bot'
@@ -300,13 +279,11 @@ export function BotBatchContextMenuContent({
       <ContextMenuSeparator />
 
       <ContextMenuItem disabled={readToggleTargets.length === 0} onSelect={handleMarkReadToggle}>
-        {isUnreadAction ? <BellOff className="size-3.5" /> : <Bell className="size-3.5" />}
         {isUnreadAction
           ? t('bots.batchMenu.markCountRead', 'Mark {{count}} Read', { count: readCount })
           : t('bots.batchMenu.markCountUnread', 'Mark {{count}} Unread', { count: readCount })}
       </ContextMenuItem>
       <ContextMenuItem onSelect={handleMuteToggle}>
-        {shouldMute ? <BellMinus className="size-3.5" /> : <BellRing className="size-3.5" />}
         {shouldMute
           ? t('auto.components.sidebar.WorktreeContextMenu.muteNotifications', 'Mute Notifications')
           : t(
@@ -322,7 +299,6 @@ export function BotBatchContextMenuContent({
         disabled={deletableBots.length === 0}
         onSelect={handleDeleteAll}
       >
-        <Trash2 className="size-3.5" />
         {deletableBots.length > 0
           ? t('bots.batchMenu.deleteCount', 'Delete {{count}} Bots…', {
               count: deletableBots.length,

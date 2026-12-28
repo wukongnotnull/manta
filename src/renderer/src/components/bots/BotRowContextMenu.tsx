@@ -1,18 +1,4 @@
 import React from 'react'
-import {
-  Bell,
-  Bell as BellMinus,
-  BellSlash as BellOff,
-  BellRinging as BellRing,
-  Copy,
-  Pause,
-  Pencil,
-  Play,
-  Gear as Settings,
-  Trash as Trash2,
-  UserPlus,
-  Users
-} from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import {
   ContextMenuContent,
@@ -76,12 +62,10 @@ function BotSidebarRowMenuItems({
     <>
       {menuHeader}
       <Item disabled={actionsDisabled} onSelect={onRename}>
-        <Pencil className="size-3.5" />
         {t('bots.row.rename', 'Rename')}
       </Item>
       {menuItems}
       <Item disabled={actionsDisabled} onSelect={toggleUnread}>
-        {isUnread ? <BellOff className="size-3.5" /> : <Bell className="size-3.5" />}
         {isUnread ? t('bots.row.markRead', 'Mark Read') : t('bots.row.markUnread', 'Mark Unread')}
       </Item>
       <BotNotificationMuteMenuItem workspaceId={workspaceId} kind={kind} />
@@ -125,22 +109,18 @@ export function BotRowMenuItems({
   return (
     <>
       <Item onSelect={() => openBotSettings(bot.id)}>
-        <Settings className="size-3.5" />
         {t('bots.row.settings', 'Bot settings…')}
       </Item>
       {onShare ? (
         <Item disabled={offline} onSelect={onShare}>
-          <UserPlus className="size-3.5" />
           {t('bots.row.share', 'Share…')}
         </Item>
       ) : null}
       <Item disabled={offline} onSelect={() => run(updateBot(bot, { paused: !bot.paused }))}>
-        {bot.paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
         {bot.paused ? t('bots.row.resume', 'Resume bot') : t('bots.row.pause', 'Pause bot')}
       </Item>
       <Separator />
       <Item onSelect={() => void copyPathText(home.folderPath)}>
-        <Copy className="size-3.5" />
         {t('bots.row.copyPath', 'Copy Path')}
       </Item>
     </>
@@ -164,7 +144,6 @@ export function BotRowMenuFooter({
     <>
       <Separator />
       <Item variant="destructive" disabled={offline} onSelect={() => void handleDelete()}>
-        <Trash2 className="size-3.5" />
         {t('bots.row.delete', 'Delete bot')}
       </Item>
     </>
@@ -250,7 +229,6 @@ export function BotGroupContextMenuBody({
       }
       menuItems={
         <ContextMenuItem onSelect={onManageMembers}>
-          <Users className="size-3.5" />
           {t('bots.groups.manageMembersMenu', 'Manage members…')}
         </ContextMenuItem>
       }
@@ -258,7 +236,6 @@ export function BotGroupContextMenuBody({
         <>
           <ContextMenuSeparator />
           <ContextMenuItem variant="destructive" onSelect={() => void deleteGroup(group)}>
-            <Trash2 className="size-3.5" />
             {t('bots.groups.deleteGroupMenu', 'Delete group…')}
           </ContextMenuItem>
         </>
@@ -306,7 +283,6 @@ function BotNotificationMuteMenuItem({
   const toggleWorktreeNotificationsMuted = appStoreActions.toggleWorktreeNotificationsMuted
   return (
     <Item onSelect={() => toggleWorktreeNotificationsMuted(workspaceId)}>
-      {notificationsMuted ? <BellRing className="size-3.5" /> : <BellMinus className="size-3.5" />}
       {notificationsMuted
         ? t(
             'auto.components.sidebar.WorktreeContextMenu.unmuteNotifications',

@@ -2,7 +2,7 @@
 // Open, then Delete chat (stopping it when it runs), off with the reason while it can't go. The live
 // Home, where the agent's mail and connectors land, has no Delete.
 import type React from 'react'
-import { ArrowUpRight, DotsThree as Ellipsis, Trash as Trash2 } from '@phosphor-icons/react'
+import { DotsThree as Ellipsis } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   ContextMenu,
@@ -49,10 +49,7 @@ function BotChatMenuItems({
   const label = t('bots.chats.delete', 'Delete chat')
   return (
     <>
-      <Item onSelect={onOpen}>
-        <ArrowUpRight className="size-3.5" />
-        {t('bots.chats.open', 'Open')}
-      </Item>
+      <Item onSelect={onOpen}>{t('bots.chats.open', 'Open')}</Item>
       {botChatOffersDelete(chat) ? (
         <>
           <Separator />
@@ -87,7 +84,6 @@ function DeleteItem({
       side={kind === 'context' ? 'right' : 'left'}
       render={(blocked) => (
         <Item variant="destructive" {...blocked} onSelect={reason ? undefined : onDelete}>
-          <Trash2 className="size-3.5" />
           {label}
         </Item>
       )}
