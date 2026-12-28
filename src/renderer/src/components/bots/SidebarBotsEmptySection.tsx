@@ -74,30 +74,30 @@ export function SidebarBotsEmptySection({
                 onToggle: onToggleFold
               }
         }
-        actions={
-          <>
-            {/* A group needs two bots, so its menu row stays disabled here. */}
-            <BotSidebarNewMenu
-              open={newMenuOpen}
-              onOpenChange={onNewMenuOpenChange}
-              canCreateGroup={false}
-              onNewBot={openNewBot}
-              onImport={openImport}
-              onNewGroup={noop}
+        titleAccessory={
+          onToggleBotsExpanded ? (
+            <SidebarSectionExpandButton
+              expanded={botsExpanded}
+              onToggle={onToggleBotsExpanded}
+              label={
+                botsExpanded
+                  ? t('sidebar.botsExpand.restore', 'Restore bots position')
+                  : t('sidebar.botsExpand.expand', 'Expand bots to fill sidebar')
+              }
+              dataAttribute="bots"
             />
-            {onToggleBotsExpanded ? (
-              <SidebarSectionExpandButton
-                expanded={botsExpanded}
-                onToggle={onToggleBotsExpanded}
-                label={
-                  botsExpanded
-                    ? t('sidebar.botsExpand.restore', 'Restore bots position')
-                    : t('sidebar.botsExpand.expand', 'Expand bots to fill sidebar')
-                }
-                dataAttribute="bots"
-              />
-            ) : null}
-          </>
+          ) : null
+        }
+        actions={
+          /* A group needs two bots, so its menu row stays disabled here. */
+          <BotSidebarNewMenu
+            open={newMenuOpen}
+            onOpenChange={onNewMenuOpenChange}
+            canCreateGroup={false}
+            onNewBot={openNewBot}
+            onImport={openImport}
+            onNewGroup={noop}
+          />
         }
       />
       <div className={cn('flex min-h-0 flex-col')}>

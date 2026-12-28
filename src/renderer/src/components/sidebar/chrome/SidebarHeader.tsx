@@ -2,6 +2,8 @@ import React, { useId } from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
 import { SidebarHeaderActions } from './sidebar-header-actions'
+import { SidebarSectionExpandButton } from './SidebarSectionExpandButton'
+import { cn } from '@/lib/class-names'
 import { cancelPendingProjectsReveal } from '../worktree-list/navigation/pending-reveal-inputs'
 import { SidebarSectionHeader } from '../SidebarSectionHeader'
 import { PROJECTS_SECTION_GROUP_KEY } from '../../../../../shared/sidebar-list/sections/group-keys'
@@ -125,10 +127,25 @@ const SidebarHeader = React.memo(function SidebarHeader({
       // Removing the portal target also dismisses the collapse-all tour when folded.
       titleAccessory={
         projectsCollapsed ? null : (
-          <div
-            ref={projectsCollapseTarget}
-            className="relative flex shrink-0 items-center empty:hidden"
-          />
+          <div className={cn('relative flex shrink-0 items-center', sessionsExpanded && 'ml-1.5')}>
+            {onToggleSessionsExpanded ? (
+              <SidebarSectionExpandButton
+                expanded={sessionsExpanded}
+                onToggle={onToggleSessionsExpanded}
+                label={
+                  sessionsExpanded
+                    ? t('sidebar.sessionsExpand.restore', 'Restore sessions position')
+                    : t('sidebar.sessionsExpand.expand', 'Expand sessions to fill sidebar')
+                }
+                dataAttribute="sessions"
+                preserveWorkspaceBoardOpen
+              />
+            ) : null}
+            <div
+              ref={projectsCollapseTarget}
+              className="relative flex shrink-0 items-center empty:hidden"
+            />
+          </div>
         )
       }
       actions={
@@ -138,8 +155,6 @@ const SidebarHeader = React.memo(function SidebarHeader({
           activityOptionsTarget={activityOptionsTarget}
           projectScoped={projectScoped}
           windowScoped={scopedWindow}
-          sessionsExpanded={sessionsExpanded}
-          onToggleSessionsExpanded={onToggleSessionsExpanded}
           activityBell={
             scopedWindow ? null : (
               <Popover

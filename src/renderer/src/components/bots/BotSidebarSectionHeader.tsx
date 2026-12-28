@@ -103,9 +103,14 @@ export function BotSidebarSectionHeader({
             }
       }
       titleAccessory={
-        !collapsed && collapseAll && !searchOpen ? (
-          <BotsCollapseAllButton collapseAll={collapseAll} />
-        ) : null
+        collapsed ? null : (
+          <div className="relative flex shrink-0 items-center">
+            {expandButton}
+            {collapseAll && !searchOpen ? (
+              <BotsCollapseAllButton collapseAll={collapseAll} />
+            ) : null}
+          </div>
+        )
       }
       summary={
         collapsed ? (
@@ -113,9 +118,7 @@ export function BotSidebarSectionHeader({
         ) : null
       }
       actions={
-        collapsed ? (
-          expandButton
-        ) : (
+        collapsed ? null : (
           <>
             {hasEntries || windowScoped ? (
               <BotSidebarHeaderTools
@@ -135,7 +138,6 @@ export function BotSidebarSectionHeader({
               onImport={onImport}
               onNewGroup={onNewGroup}
             />
-            {expandButton}
           </>
         )
       }
