@@ -139,16 +139,13 @@ export function SidebarHeaderActions({
   agentsViewActive = false,
   activityOptionsTarget,
   projectScoped = false,
-  windowScoped = false,
-  activityBell
+  windowScoped = false
 }: {
   onWorkspaceBoardMenuOpenChange: (open: boolean) => void
   agentsViewActive?: boolean
   activityOptionsTarget?: React.Ref<HTMLDivElement>
   projectScoped?: boolean
   windowScoped?: boolean
-  /** Always-visible activity bell, placed beside New workspace so hover-only controls leave no gap. */
-  activityBell?: React.ReactNode
 }): React.JSX.Element {
   return (
     <div className="flex shrink-0 items-center gap-1" data-sidebar-header-actions="">
@@ -162,7 +159,6 @@ export function SidebarHeaderActions({
         </>
       )}
       <div ref={activityOptionsTarget} className="flex size-6 shrink-0 items-center empty:hidden" />
-      {activityBell}
       {/* Scoped windows need their create affordance; the main sidebar keeps Manta's layout. */}
       {projectScoped || windowScoped ? (
         <NewWorkspaceButton

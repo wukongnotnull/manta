@@ -119,9 +119,6 @@ function Sidebar({
   )
   const [agentOptionsTarget, setAgentOptionsTarget] = React.useState<HTMLDivElement | null>(null)
   const [collapseTarget, setCollapseTarget] = React.useState<HTMLDivElement | null>(null)
-  const [agentBadgeTarget, setAgentBadgeTarget] = React.useState<HTMLSpanElement | null>(null)
-  const [agentBadgeTooltipTarget, setAgentBadgeTooltipTarget] =
-    React.useState<HTMLSpanElement | null>(null)
   const agentsScrollTopRef = React.useRef(0)
   const statusBarVisible = useAppStoreKey('statusBarVisible')
   const leftSidebarStyle = useMemo(() => resolveLeftSidebarStyleVariables(settings), [settings])
@@ -220,8 +217,6 @@ function Sidebar({
   const projectsSection = effectiveBotsExpanded ? null : (
     <React.Fragment key="projects">
       <SidebarHeader
-        activityBadgeTarget={setAgentBadgeTarget}
-        activityTooltipTarget={setAgentBadgeTooltipTarget}
         onWorkspaceBoardMenuOpenChange={setWorkspaceBoardMenuOpen}
         activityOptionsTarget={setAgentOptionsTarget}
         collapsible={botsShown && !effectiveSessionsExpanded}
@@ -248,8 +243,6 @@ function Sidebar({
           query={agentQuery}
           setQuery={setAgentQuery}
           optionsTarget={agentOptionsTarget}
-          badgeTarget={agentBadgeTarget}
-          badgeTooltipTarget={agentBadgeTooltipTarget}
           scrollTopRef={agentsScrollTopRef}
         />
       )}
