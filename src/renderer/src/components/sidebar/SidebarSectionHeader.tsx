@@ -108,20 +108,32 @@ export function SidebarSectionHeader({
             </TooltipContent>
           </Tooltip>
         ) : null}
-        <span
-          className={cn(
-            'min-w-0 truncate select-none pl-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground/80',
-            !projectHeader && 'pr-0.5',
-            fold && 'pointer-events-none'
-          )}
-          data-sidebar-section-title={sectionId}
-          title={projectHeader && !fold ? title : undefined}
-        >
-          {title}
-        </span>
         {showChevron ? (
-          <SidebarSectionFoldChevron collapsed={fold.collapsed} compact={projectHeader} />
-        ) : null}
+          <span className="flex min-w-0 items-center">
+            <span
+              className={cn(
+                'min-w-0 truncate select-none pl-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground/80',
+                'pointer-events-none'
+              )}
+              data-sidebar-section-title={sectionId}
+            >
+              {title}
+            </span>
+            <SidebarSectionFoldChevron collapsed={fold.collapsed} compact />
+          </span>
+        ) : (
+          <span
+            className={cn(
+              'min-w-0 truncate select-none pl-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground/80',
+              !projectHeader && 'pr-0.5',
+              fold && 'pointer-events-none'
+            )}
+            data-sidebar-section-title={sectionId}
+            title={projectHeader && !fold ? title : undefined}
+          >
+            {title}
+          </span>
+        )}
         {titleAccessory}
         {summary}
       </div>
