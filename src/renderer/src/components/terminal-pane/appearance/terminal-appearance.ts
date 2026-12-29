@@ -2,7 +2,6 @@ import type { ITheme } from '@xterm/xterm'
 import type { PaneManager } from '@/lib/pane-manager/pane-manager'
 import type { ManagedPane } from '@/lib/pane-manager/pane-manager-types'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { resolveTerminalFontWeights } from '../../../../../shared/terminal/appearance/terminal-fonts'
 import { resolveTerminalLigaturesEnabled } from '../../../../../shared/terminal/appearance/terminal-ligatures'
 import {
   resolveAppearanceMinimumContrastRatio,
@@ -33,7 +32,6 @@ import type { PtyTransport } from '../pty-transport/pty-transport-types'
 import type { EffectiveMacOptionAsAlt } from '@/lib/keyboard-layout/detect-option-as-alt'
 import { publishTerminalViewAttributes } from './terminal-view-attributes-publisher'
 import { publishTerminalPaneSurface } from './terminal-pane-surface'
-import { normalizeTerminalLineHeight } from '../../../../../shared/terminal/appearance/terminal-line-height-settings'
 import { maybePushMode2031Flip } from '../emulation/terminal-mode-2031-replies'
 import { resolveTerminalInlineImagesEnabled } from '../../../../../shared/terminal/images/terminal-inline-images-settings'
 import { windowBackdropActive } from '@/app-shell/appearance/window-backdrop'
@@ -45,6 +43,10 @@ import {
   publishTerminalViewAttributesAtAppStart
 } from './terminal-view-attributes-startup'
 import { matchSidePanelCanvasBackground } from './side-panel-canvas-background'
+import {
+  appendChatCjkFallbacks,
+  resolveChatMatchedTerminalMetrics
+} from './chat-matched-terminal-typography'
 
 export {
   composeActiveTerminalTheme,
@@ -105,13 +107,13 @@ export function applyTerminalAppearance(
     ? composeActiveTerminalTheme(matchedBaseTheme, { ...settings, terminalBackgroundOpacity: 0 })
     : theme
 
-  const terminalFontWeights = resolveTerminalFontWeights(
-    settings.terminalFontWeight,
-    settings.terminalFontWeightBold
-  )
   const ligaturesEnabled = resolveTerminalLigaturesEnabled(
     settings.terminalLigatures,
     settings.terminalFontFamily
+  )
+  const resolvedFontFamily = appendChatCjkFallbacks(
+    buildFontFamily(pluginFontFamilyWhenLoaded(settings.terminalFontFamily)),
+    settings
   )
 
   // Why first: the fits below measure the --pane-padding-x/y and divider sizes this sets.
@@ -150,12 +152,13 @@ export function applyTerminalAppearance(
     // Hidden panes defer cursor blink so settings changes cannot restart their blink timer.
     setTerminalCursorBlinkOption(pane.terminal, settings.terminalCursorBlink)
     const paneSize = getTerminalFontSizeOverride(pane.leafId)
+    const typography = resolveChatMatchedTerminalMetrics(settings, paneSize)
     const metricOptions = {
-      fontSize: paneSize ?? settings.terminalFontSize,
-      fontFamily: buildFontFamily(pluginFontFamilyWhenLoaded(settings.terminalFontFamily)),
-      fontWeight: terminalFontWeights.fontWeight,
-      fontWeightBold: terminalFontWeights.fontWeightBold,
-      lineHeight: normalizeTerminalLineHeight(settings.terminalLineHeight)
+      fontSize: typography.fontSize,
+      fontFamily: resolvedFontFamily,
+      fontWeight: typography.fontWeight,
+      fontWeightBold: typography.fontWeightBold,
+      lineHeight: typography.lineHeight
     }
     // Skip unchanged metrics: checking measurability forces layout and a no-op deferral needlessly schedules refit.
     // Defer metric-triggered clear/resize/refresh until the pane can measure and fit.

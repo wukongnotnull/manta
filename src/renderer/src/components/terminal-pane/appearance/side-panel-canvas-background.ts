@@ -10,12 +10,11 @@ function rgbToHex(r: number, g: number, b: number): string {
   return `#${hex(r)}${hex(g)}${hex(b)}`
 }
 
-/** Resolves the side panel's `--chat-canvas` token to an opaque `#rrggbb` hex color. */
-export function readSidePanelCanvasHex(): string | null {
+function readRootCssTokenHex(token: string): string | null {
   if (typeof document === 'undefined' || typeof getComputedStyle !== 'function') {
     return null
   }
-  const value = getComputedStyle(document.documentElement).getPropertyValue('--chat-canvas').trim()
+  const value = getComputedStyle(document.documentElement).getPropertyValue(token).trim()
   if (!value) {
     return null
   }
@@ -26,7 +25,12 @@ export function readSidePanelCanvasHex(): string | null {
   return rgbToHex(rgba[0], rgba[1], rgba[2])
 }
 
-/** Aligns a terminal theme's background with the side panel canvas when both share light/dark polarity. */
+/** Resolves the side panel's `--chat-canvas` token to an opaque `#rrggbb` hex color. */
+export function readSidePanelCanvasHex(): string | null {
+  return readRootCssTokenHex('--chat-canvas')
+}
+
+/** Aligns a terminal theme's background and ink with the chat/side-panel surface when both share light/dark polarity. */
 export function matchSidePanelCanvasBackground(
   theme: ITheme | null,
   forcedColors: boolean
@@ -41,14 +45,33 @@ export function matchSidePanelCanvasBackground(
   if (isTerminalBackgroundLight(theme.background) !== isTerminalBackgroundLight(canvasHex)) {
     return theme
   }
-  if (theme.background.toLowerCase() === canvasHex) {
+  const inkHex = readRootCssTokenHex('--chat-foreground')
+  const bgChanged = theme.background.toLowerCase() !== canvasHex
+  const fgChanged =
+    inkHex !== null &&
+    Boolean(theme.foreground) &&
+    theme.foreground!.toLowerCase() !== inkHex &&
+    isTerminalBackgroundLight(inkHex) !== isTerminalBackgroundLight(canvasHex)
+  if (!bgChanged && !fgChanged) {
     return theme
   }
   return {
     ...theme,
-    background: canvasHex,
-    ...(theme.cursorAccent?.toLowerCase() === theme.background.toLowerCase()
-      ? { cursorAccent: canvasHex }
+    ...(bgChanged
+      ? {
+          background: canvasHex,
+          ...(theme.cursorAccent?.toLowerCase() === theme.background.toLowerCase()
+            ? { cursorAccent: canvasHex }
+            : {})
+        }
+      : {}),
+    ...(fgChanged && inkHex
+      ? {
+          foreground: inkHex,
+          ...(theme.cursor?.toLowerCase() === theme.foreground?.toLowerCase()
+            ? { cursor: inkHex }
+            : {})
+        }
       : {})
   }
 }
