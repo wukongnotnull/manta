@@ -21867,7 +21867,9 @@
         "showLess": "收起",
         "deleted": "已删除",
         "emptyTitle": "这里还没有内容",
-        "emptyBody": "智能体产出的文件和使用的工具会显示在这里。"
+        "emptyBody": "智能体产出的文件和使用的工具会显示在这里。",
+        "sectionReordered": "{{section}}已移动到第 {{position}} 位，共 {{total}} 项",
+        "reorderSection": "重新排列{{section}}"
       },
       "sidePanel": {
         "toggle": "侧边面板",

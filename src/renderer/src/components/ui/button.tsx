@@ -102,6 +102,9 @@ const buttonVariants = cva(
         'menu-segment-flush': 'rounded-l-none',
         'pane-title': 'pane-title-split-trigger',
         'pane-title-close': 'pane-title-close',
+        // An auxiliary panel's compact section label or quiet row action.
+        'panel-section':
+          'bg-transparent font-normal text-muted-foreground hover:bg-accent hover:text-accent-foreground',
         // A quiet row's Remove: text only until hover, so it does not compete with the row's actions.
         'ghost-destructive':
           'text-destructive hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive/15',

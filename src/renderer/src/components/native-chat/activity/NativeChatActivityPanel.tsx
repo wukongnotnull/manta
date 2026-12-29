@@ -1,97 +1,27 @@
-import { useContext, useEffect, useRef, useState } from 'react'
-import {
-  Brain,
-  CaretRight as ChevronRight,
-  FileText,
-  Folder,
-  GitBranch,
-  Laptop,
-  Shapes
-} from '@phosphor-icons/react'
+import { useEffect, useRef, useState } from 'react'
+import { Shapes } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-import { appStoreActions } from '@/store/actions'
-import { useAppStoreEntry } from '@/store/use-app-store-keys'
-import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
+import { Button } from '@/components/ui/button'
 import type { NativeChatMessage } from '../../../../../shared/native-chat/native-chat-types'
 import type {
   AgentJournalRenderItem,
   AgentJournalSubmission
 } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import type { AgentSessionLatestTurn } from '../../../../../shared/agent-session/agent-session-wire'
-import { DiffLineCounts } from '../../right-sidebar/source-control/listing/diff-line-counts'
-import { useNativeChatChangedFileOpen } from '../files/use-native-chat-changed-file-open'
-import { getRelativePathInsideRoot } from '@/lib/path'
-import { useNativeChatFileOpen } from '../links/actions/native-chat-link-click-context'
-import { nativeChatEditFileBaseName } from '../../../../../shared/native-chat/tools/native-chat-edit-model'
-import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
+import { useNativeChatSessionOutputs } from './use-native-chat-session-outputs'
 import {
-  useNativeChatSessionOutputs,
-  type NativeChatSessionOutputFile
-} from './use-native-chat-session-outputs'
+  ACTIVITY_SECTIONS,
+  NativeChatActivitySection,
+  type ActivitySectionKey
+} from './NativeChatActivitySection'
+import { NativeChatActivityOutputFileRow } from './NativeChatActivityOutputFileRow'
+import { NativeChatActivityEnvironmentSection } from './NativeChatActivityEnvironmentSection'
+import { NativeChatActivityChangesSection } from './NativeChatActivityChangesSection'
 
 const OUTPUT_ROWS_COLLAPSED = 5
 
-function ActivitySection({
-  name,
-  children
-}: {
-  name: string
-  children: React.ReactNode
-}): React.JSX.Element {
-  const [open, setOpen] = useState(true)
-  return (
-    <section aria-label={name} className="flex flex-col gap-2 pt-2 first:pt-0">
-      {/* oxlint-disable-next-line manta/shared-controls -- disclosure header row on the chat surface uses chat tokens and composite chevron+label chrome no shared variant covers. */}
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-label={name}
-        onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 text-left text-sm font-medium text-chat-foreground-strong select-none"
-      >
-        <ChevronRight
-          className={`size-3 shrink-0 text-chat-hint transition-transform ${open ? 'rotate-90' : ''}`}
-        />
-        <span>{name}</span>
-      </button>
-      {open ? children : null}
-    </section>
-  )
-}
-
-function OutputFileRow({ file }: { file: NativeChatSessionOutputFile }): React.JSX.Element {
-  const t = useTranslate()
-  const openAction = useNativeChatChangedFileOpen(file.path, !file.deleted)
-  const worktreePath = useNativeChatFileOpen()?.worktreePath ?? null
-  const name = nativeChatEditFileBaseName(file.path)
-  const shownPath = getRelativePathInsideRoot(file.path, worktreePath) ?? file.path
-  const detail = shownPath.slice(0, -name.length)
-  return (
-    // oxlint-disable-next-line manta/shared-controls -- the output file row is a full-width composite list row (icon, name, truncated path) on chat tokens, not a shared button treatment.
-    <button
-      type="button"
-      disabled={!openAction}
-      title={openAction?.tooltip ?? file.path}
-      onClick={openAction?.onOpen}
-      className="flex min-w-0 items-center gap-2 text-left text-sm text-chat-foreground-strong hover:text-chat-foreground-faint disabled:cursor-default"
-    >
-      <FileText className="size-3.5 shrink-0 text-chat-hint" />
-      <span className="min-w-0 flex-1 truncate" title={shownPath}>
-        <span className="font-medium">{name}</span>
-        {detail ? <span className="text-chat-hint"> · {detail}</span> : null}
-      </span>
-      {file.deleted ? (
-        <span className="shrink-0 text-xs text-chat-hint">
-          {t('components.native-chat.activity.deleted', 'Deleted')}
-        </span>
-      ) : null}
-      <DiffLineCounts added={file.added} removed={file.removed} />
-    </button>
-  )
-}
-
-function OutputsSection({
+function OutputsSectionBody({
   messages,
   journalItems,
   journalSubmissions,
@@ -111,136 +41,35 @@ function OutputsSection({
   )
   const [showAll, setShowAll] = useState(false)
   const rows = showAll ? outputs : outputs.slice(0, OUTPUT_ROWS_COLLAPSED)
-  return (
-    <ActivitySection name={t('components.native-chat.activity.outputs', 'Outputs')}>
-      {outputs.length === 0 ? (
-        <p className="m-0 text-xs text-chat-hint">
-          {t(
-            'components.native-chat.activity.outputsEmpty',
-            'Files the agent makes will show up here.'
-          )}
-        </p>
-      ) : (
-        <div className="flex flex-col gap-1.5">
-          {rows.map((file) => (
-            <OutputFileRow key={file.path} file={file} />
-          ))}
-          {outputs.length > OUTPUT_ROWS_COLLAPSED ? (
-            // oxlint-disable-next-line manta/shared-controls -- chat-hint expander link uses chat-surface tokens shared link variants do not cover.
-            <button
-              type="button"
-              onClick={() => setShowAll((v) => !v)}
-              className="self-start text-xs text-chat-hint hover:text-chat-foreground-strong"
-            >
-              {showAll
-                ? t('components.native-chat.activity.showLess', 'Show less')
-                : t('components.native-chat.activity.showMore', 'Show more')}
-            </button>
-          ) : null}
-        </div>
-      )}
-    </ActivitySection>
-  )
-}
-
-function EnvironmentPlaceholderRow({
-  icon,
-  label,
-  detail
-}: {
-  icon: React.ReactNode
-  label: string
-  detail?: string
-}): React.JSX.Element {
-  return (
-    <div className="flex min-w-0 items-center gap-2 text-sm text-chat-foreground-strong">
-      {icon}
-      <span className="truncate font-medium">{label}</span>
-      {detail ? <span className="truncate text-xs text-chat-hint">· {detail}</span> : null}
-    </div>
-  )
-}
-
-/** Display-only stand-in for the prototype's Environment rows; actions land with the feature. */
-function EnvironmentSection({ worktreeId }: { worktreeId: string | null }): React.JSX.Element {
-  const t = useTranslate()
-  const worktree = useWorktreeById(worktreeId)
-  const branch =
-    typeof worktree?.branch === 'string' && worktree.branch
-      ? worktree.branch.replace(/^refs\/heads\//, '')
-      : null
-  return (
-    <ActivitySection name={t('components.native-chat.activity.environment', 'Environment')}>
-      <div className="flex flex-col gap-2">
-        <EnvironmentPlaceholderRow
-          icon={<Laptop className="size-3.5 shrink-0 text-chat-hint" />}
-          label={t('components.native-chat.activity.local', 'Local')}
-        />
-        {worktree ? (
-          <EnvironmentPlaceholderRow
-            icon={<Folder className="size-3.5 shrink-0 text-chat-hint" />}
-            label={worktree.displayName}
-          />
-        ) : null}
-        {branch ? (
-          <EnvironmentPlaceholderRow
-            icon={<GitBranch className="size-3.5 shrink-0 text-chat-hint" />}
-            label={branch}
-          />
-        ) : null}
-        <div className="flex min-w-0 items-center gap-2 text-sm text-chat-hint">
-          <FileText className="size-3.5 shrink-0" />
-          <span>{t('components.native-chat.activity.instructions', 'Instructions')}</span>
-        </div>
-        <div className="flex min-w-0 items-center gap-2 text-sm text-chat-hint">
-          <Brain className="size-3.5 shrink-0" />
-          <span>{t('components.native-chat.activity.memory', 'Memory')}</span>
-        </div>
-      </div>
-    </ActivitySection>
-  )
-}
-
-function ChangesSection({ worktreeId }: { worktreeId: string | null }): React.JSX.Element {
-  const t = useTranslate()
-  const status = useAppStoreEntry('gitStatusByWorktree', worktreeId)
-  const lineTotal = useAppStoreEntry('gitBranchLineTotalByWorktree', worktreeId)
-  const fileCount = status?.length ?? 0
-  const dockSessionKey = useContext(NativeChatViewTabContext)?.conversation ?? null
-  const openSourceControl = (): void => {
-    if (dockSessionKey) {
-      appStoreActions.openChatDockKind(dockSessionKey, 'changes')
-    }
+  if (outputs.length === 0) {
+    return (
+      <p className="m-0 pt-1 text-footnote text-chat-hint">
+        {t(
+          'components.native-chat.activity.outputsEmpty',
+          'Files the agent makes will show up here.'
+        )}
+      </p>
+    )
   }
   return (
-    <ActivitySection name={t('components.native-chat.activity.changes', 'Changes')}>
-      {fileCount === 0 ? (
-        <p className="m-0 text-xs text-chat-hint">
-          {t('components.native-chat.activity.noChanges', 'No uncommitted changes')}
-        </p>
-      ) : (
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-2 text-sm text-chat-foreground-strong">
-            {lineTotal ? (
-              <DiffLineCounts added={lineTotal.added} removed={lineTotal.removed} />
-            ) : null}
-            <span className="text-xs text-chat-hint">
-              {t('components.native-chat.activity.filesChanged', '{{count}} files', {
-                count: fileCount
-              })}
-            </span>
-          </div>
-          {/* oxlint-disable-next-line manta/shared-controls -- chat-surface underline link uses chat tokens shared link variants do not cover. */}
-          <button
-            type="button"
-            onClick={openSourceControl}
-            className="self-start text-xs text-chat-foreground-strong underline hover:text-chat-foreground-faint"
-          >
-            {t('components.native-chat.activity.openSourceControl', 'Open Source Control')}
-          </button>
-        </div>
-      )}
-    </ActivitySection>
+    <div className="flex flex-col gap-1.5 pt-1">
+      {rows.map((file) => (
+        <NativeChatActivityOutputFileRow key={file.path} file={file} />
+      ))}
+      {outputs.length > OUTPUT_ROWS_COLLAPSED ? (
+        <Button
+          type="button"
+          variant="panel-section"
+          size="xs-compact"
+          onClick={() => setShowAll((value) => !value)}
+          className="-ml-1 self-start"
+        >
+          {showAll
+            ? t('components.native-chat.activity.showLess', 'Show less')
+            : t('components.native-chat.activity.showMore', 'Show more')}
+        </Button>
+      ) : null}
+    </div>
   )
 }
 
@@ -264,6 +93,78 @@ export function NativeChatActivityPanel({
 }): React.JSX.Element {
   const t = useTranslate()
   const asideRef = useRef<HTMLElement | null>(null)
+  const sectionsRef = useRef<HTMLDivElement | null>(null)
+  const [order, setOrder] = useState<ActivitySectionKey[]>([...ACTIVITY_SECTIONS])
+  const [collapsed, setCollapsed] = useState<ActivitySectionKey[]>([])
+  const [liveStatus, setLiveStatus] = useState('')
+  const sectionNames: Record<ActivitySectionKey, string> = {
+    environment: t('components.native-chat.activity.environment', 'Environment'),
+    outputs: t('components.native-chat.activity.outputs', 'Outputs'),
+    changes: t('components.native-chat.activity.changes', 'Changes')
+  }
+
+  const announceMove = (section: ActivitySectionKey, index: number, total: number): void => {
+    setLiveStatus(
+      t(
+        'components.native-chat.activity.sectionReordered',
+        '{{section}} moved to position {{position}} of {{total}}',
+        { section: sectionNames[section], position: index + 1, total }
+      )
+    )
+  }
+
+  const moveSection = (section: ActivitySectionKey, delta: number): void => {
+    const from = order.indexOf(section)
+    const to = Math.max(0, Math.min(order.length - 1, from + delta))
+    if (from === to) {
+      return
+    }
+    const next = order.filter((entry) => entry !== section)
+    next.splice(to, 0, section)
+    setOrder(next)
+    announceMove(section, to, next.length)
+  }
+
+  const startDrag =
+    (section: ActivitySectionKey) =>
+    (event: React.PointerEvent<HTMLButtonElement>): void => {
+      if (event.button !== 0) {
+        return
+      }
+      event.preventDefault()
+      let lastIndex: number | null = null
+      const onMove = (moveEvent: PointerEvent): void => {
+        const others = Array.from(
+          sectionsRef.current?.querySelectorAll<HTMLElement>('[data-activity-section]') ?? []
+        ).filter((element) => element.dataset.activitySection !== section)
+        const index = others.filter((element) => {
+          const rect = element.getBoundingClientRect()
+          return moveEvent.clientY > rect.top + rect.height / 2
+        }).length
+        setOrder((previous) => {
+          const next = previous.filter((entry) => entry !== section)
+          next.splice(index, 0, section)
+          if (next.join() === previous.join()) {
+            return previous
+          }
+          lastIndex = index
+          return next
+        })
+      }
+      const onUp = (): void => {
+        window.removeEventListener('pointermove', onMove)
+        window.removeEventListener('pointerup', onUp)
+        if (lastIndex !== null) {
+          const total =
+            sectionsRef.current?.querySelectorAll<HTMLElement>('[data-activity-section]').length ??
+            ACTIVITY_SECTIONS.length
+          announceMove(section, lastIndex, total)
+        }
+      }
+      window.addEventListener('pointermove', onMove)
+      window.addEventListener('pointerup', onUp)
+    }
+
   useEffect(() => {
     if (!floating || !onDismiss) {
       return
@@ -302,26 +203,66 @@ export function NativeChatActivityPanel({
       document.removeEventListener('keydown', onKeyDown)
     }
   }, [floating, onDismiss])
+
+  const sectionBodies: Record<ActivitySectionKey, React.ReactNode> = {
+    environment: worktreeId ? (
+      <NativeChatActivityEnvironmentSection worktreeId={worktreeId} />
+    ) : null,
+    outputs: (
+      <OutputsSectionBody
+        messages={messages}
+        journalItems={journalItems}
+        journalSubmissions={journalSubmissions}
+        latestTurn={latestTurn}
+      />
+    ),
+    changes: worktreeId ? <NativeChatActivityChangesSection worktreeId={worktreeId} /> : null
+  }
+  const visibleSections = order.filter((section) => sectionBodies[section] !== null)
+
   return (
     <aside
       ref={asideRef}
       aria-label={t('components.native-chat.activity.panel', 'Session activity')}
       data-floating={floating ? 'true' : undefined}
       className={cn(
-        'scrollbar-sleek flex flex-col overflow-y-auto border-chat-composer-border bg-chat-canvas',
+        'scrollbar-sleek flex flex-col overflow-y-auto border-chat-composer-border',
         floating
-          ? 'absolute top-[calc(var(--orca-pane-title-height)+var(--spacing)*1.5)] right-1.5 z-40 w-fit max-w-[calc(100%-var(--spacing)*3)] max-h-[calc(100%-var(--orca-pane-title-height)-var(--spacing)*4)] gap-3 rounded-xl border p-4 shadow-floating'
-          : 'w-[290px] shrink-0 gap-1 border-l px-4 pt-[calc(var(--orca-pane-title-height)+var(--spacing)*3)] pb-3'
+          ? 'absolute top-[calc(var(--orca-pane-title-height)+var(--spacing)*1.5)] right-1.5 z-40 max-h-[calc(100%-var(--orca-pane-title-height)-var(--spacing)*4)] w-[340px] max-w-[calc(100%-var(--spacing)*3)] rounded-xl border bg-chat-sheet shadow-floating'
+          : 'w-80 shrink-0 border-l bg-chat-canvas'
       )}
     >
-      {worktreeId ? <EnvironmentSection worktreeId={worktreeId} /> : null}
-      <OutputsSection
-        messages={messages}
-        journalItems={journalItems}
-        journalSubmissions={journalSubmissions}
-        latestTurn={latestTurn}
-      />
-      {worktreeId ? <ChangesSection worktreeId={worktreeId} /> : null}
+      <div
+        ref={sectionsRef}
+        className={cn(
+          'flex flex-col gap-3 p-4',
+          !floating && 'pt-[calc(var(--orca-pane-title-height)+var(--spacing)*3)] pb-3'
+        )}
+      >
+        {visibleSections.map((section, index) => (
+          <NativeChatActivitySection
+            key={section}
+            section={section}
+            name={sectionNames[section]}
+            expanded={!collapsed.includes(section)}
+            separated={floating && index > 0}
+            onToggle={() =>
+              setCollapsed((previous) =>
+                previous.includes(section)
+                  ? previous.filter((entry) => entry !== section)
+                  : [...previous, section]
+              )
+            }
+            onMove={(delta) => moveSection(section, delta)}
+            onDragStart={startDrag(section)}
+          >
+            {sectionBodies[section]}
+          </NativeChatActivitySection>
+        ))}
+      </div>
+      <div className="sr-only" aria-live="polite">
+        {liveStatus}
+      </div>
     </aside>
   )
 }

@@ -23203,7 +23203,9 @@
         "showLess": "Show less",
         "deleted": "Deleted",
         "emptyTitle": "Nothing here yet",
-        "emptyBody": "Files agents make and tools they use will show up here."
+        "emptyBody": "Files agents make and tools they use will show up here.",
+        "sectionReordered": "{{section}} moved to position {{position}} of {{total}}",
+        "reorderSection": "Reorder {{section}}"
       },
       "install": {
         "checking": "Checking whether {{agent}} is ready on this host…",
