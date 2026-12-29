@@ -1,4 +1,5 @@
 import { useTranslate } from '@/i18n/use-translate'
+import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import {
   isBotSidePanelKind,
@@ -20,6 +21,19 @@ export function SidePanelLauncher({
   onOpenKind: (kind: NativeChatSidePanelKind) => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const changesShortcut = useOptionalShortcutLabel('sidebar.sourceControl.toggle')
+  const filesShortcut = useOptionalShortcutLabel('sidebar.explorer.toggle')
+  const sideChatShortcut = useOptionalShortcutLabel('chat.sideChat.toggle')
+  const shortcutByKind: Partial<Record<NativeChatSidePanelKind, string>> = {}
+  if (changesShortcut) {
+    shortcutByKind.changes = changesShortcut
+  }
+  if (filesShortcut) {
+    shortcutByKind.files = filesShortcut
+  }
+  if (sideChatShortcut) {
+    shortcutByKind['side-chat'] = sideChatShortcut
+  }
   const status = useAppStoreEntry('gitStatusByWorktree', worktreeId)
   const totals = status?.length ? sumChanges(mergeUncommittedChanges(status)) : null
   const hasBotTabs = availableKinds.some(isBotSidePanelKind)
@@ -48,9 +62,14 @@ export function SidePanelLauncher({
               >
                 <Icon className="size-4 shrink-0" />
                 <span className="truncate text-sm">{nativeChatSidePanelKindLabel(t, kind)}</span>
-                {kind === 'changes' && totals ? (
-                  <NativeChatSidePanelDiffCount added={totals.added} removed={totals.removed} />
-                ) : null}
+                <span className="ml-auto flex shrink-0 items-center gap-2">
+                  {kind === 'changes' && totals ? (
+                    <NativeChatSidePanelDiffCount added={totals.added} removed={totals.removed} />
+                  ) : null}
+                  {shortcutByKind[kind] ? (
+                    <kbd className="text-xs text-chat-hint">{shortcutByKind[kind]}</kbd>
+                  ) : null}
+                </span>
               </button>
             </div>
           )
