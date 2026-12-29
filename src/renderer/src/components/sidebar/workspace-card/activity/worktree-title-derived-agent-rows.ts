@@ -31,6 +31,7 @@ import type {
   TerminalLayoutSnapshot,
   TerminalTab
 } from '../../../../../../shared/workspace-layout/terminal-tab-types'
+import { isEmbeddedTerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-embedded'
 import {
   normalizeCompatibleAgentTitleForOwner,
   resolveCompatibleAgentTypeForOwner,
@@ -61,7 +62,7 @@ export function buildTitleDerivedAgentRows(args: TitleDerivedAgentRowsInput): Da
   const paneForegroundAgentByPaneKey = args.paneForegroundAgentByPaneKey ?? EMPTY_PANE_FOREGROUND
 
   for (const tab of args.tabs) {
-    if (!tabHasLivePty(ptyIdsByTabId, tab.id)) {
+    if (isEmbeddedTerminalTab(tab) || !tabHasLivePty(ptyIdsByTabId, tab.id)) {
       continue
     }
     const layout = terminalLayoutsByTabId[tab.id]

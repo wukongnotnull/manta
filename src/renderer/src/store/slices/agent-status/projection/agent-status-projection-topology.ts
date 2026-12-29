@@ -8,6 +8,7 @@ import type { AgentStatusEntry } from '../../../../../../shared/agent-status/con
 import type { AgentStatusChange } from '../contracts/agent-status-contract'
 import type { DashboardAgentRow } from '@/components/dashboard/rows/dashboard-agent-row'
 import type { TerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-types'
+import { isEmbeddedTerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-embedded'
 import { parseAgentStatusPaneIdentity } from '../../../../../../shared/agent-status/identity/agent-status-worktree-attribution'
 import { buildTitleDerivedAgentRows } from '@/components/sidebar/workspace-card/activity/worktree-title-derived-agent-rows'
 import { isStructuredTab } from '../../../../../../shared/agent-session/view/structured-agent-session-tab'
@@ -220,7 +221,7 @@ export function stageProjectionTopology(
     const tab = nextTabs.has(tabId) ? nextTabs.get(tabId) : data.tabs.get(tabId)
     const keys = new Set<string>()
     nextFallbackTabs.set(tabId, keys)
-    if (!tab) {
+    if (!tab || isEmbeddedTerminalTab(tab)) {
       continue
     }
     for (const row of buildTitleDerivedAgentRows({

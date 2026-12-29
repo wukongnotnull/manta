@@ -223,3 +223,89 @@ it('selects the first listed tab when a workspace prepends a duplicate structure
     .find((entry) => entry.paneKey === paneKey)
   expect(row?.tab.id).toBe('tab-a')
 })
+
+it('excludes agents launched in side-panel embedded terminals from the workspace projection list', () => {
+  const worktreeId = 'wt-embedded'
+  const embeddedTabId = 'tab-embedded-1'
+  const normalTabId = 'tab-normal-1'
+  const embeddedLeafId = '11111111-1111-4111-8111-111111111111'
+  const normalLeafId = '22222222-2222-4222-8222-222222222222'
+  const embeddedPaneKey = `${embeddedTabId}:${embeddedLeafId}`
+  const normalPaneKey = `${normalTabId}:${normalLeafId}`
+
+  useAppStore.setState({
+    tabsByWorktree: {
+      [worktreeId]: [
+        {
+          id: embeddedTabId,
+          ptyId: 'pty-embedded-1',
+          worktreeId,
+          title: 'Claude Code',
+          customTitle: null,
+          color: null,
+          sortOrder: 0,
+          createdAt: FIXED_UPDATED_AT,
+          embeddedIn: 'native-chat-side-panel'
+        },
+        {
+          id: normalTabId,
+          ptyId: 'pty-normal-1',
+          worktreeId,
+          title: 'Claude Code',
+          customTitle: null,
+          color: null,
+          sortOrder: 1,
+          createdAt: FIXED_UPDATED_AT
+        }
+      ]
+    },
+    ptyIdsByTabId: {
+      [embeddedTabId]: ['pty-embedded-1'],
+      [normalTabId]: ['pty-normal-1']
+    },
+    terminalLayoutsByTabId: {
+      [embeddedTabId]: {
+        root: { type: 'leaf', leafId: embeddedLeafId },
+        activeLeafId: embeddedLeafId,
+        expandedLeafId: null
+      },
+      [normalTabId]: {
+        root: { type: 'leaf', leafId: normalLeafId },
+        activeLeafId: normalLeafId,
+        expandedLeafId: null
+      }
+    },
+    runtimePaneTitlesByTabId: {
+      [embeddedTabId]: { 1: '✳ Claude Code' },
+      [normalTabId]: { 1: '✳ Claude Code' }
+    }
+  })
+
+  // Title-derived fallback rows include the normal terminal but exclude the embedded terminal.
+  expect(
+    useAppStore
+      .getState()
+      .agentStatusByPaneKey.projection.list(worktreeId)
+      .map((entry) => entry.paneKey)
+  ).toEqual([normalPaneKey])
+
+  // Explicit hook/status entries for the embedded terminal are excluded as well.
+  useAppStore.getState().transactAgentStatuses((transaction) => {
+    transaction.apply({
+      paneKey: embeddedPaneKey,
+      payload: {
+        state: 'working',
+        prompt: 'Run tests',
+        agentType: 'claude'
+      },
+      timing: { updatedAt: Date.now() }
+    })
+  })
+
+  expect(
+    useAppStore
+      .getState()
+      .agentStatusByPaneKey.projection.list(worktreeId)
+      .map((entry) => entry.paneKey)
+  ).toEqual([normalPaneKey])
+})

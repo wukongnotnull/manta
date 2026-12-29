@@ -22,6 +22,7 @@ import {
 } from '../live-status/agent-status-capacity-eviction'
 import { parsePaneKey } from '../../../../../../shared/workspace-layout/stable-pane-id'
 import { legacyStatusTitleRowKey } from '@/components/sidebar/workspace-card/activity/legacy-status-title-row-key'
+import { isEmbeddedTerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-embedded'
 import {
   FLAGS,
   emptySummary,
@@ -78,7 +79,12 @@ export function stageProjectionRows(
     const entry = sourceEntry(key),
       keys: string[] = []
     const identity = parseAgentStatusPaneIdentity(key, represented.get(key))
-    if (entry && identity) {
+    const sourceTab = identity
+      ? nextTabs.has(identity.tabId)
+        ? nextTabs.get(identity.tabId)
+        : data.tabs.get(identity.tabId)
+      : undefined
+    if (entry && identity && !isEmbeddedTerminalTab(sourceTab)) {
       keys.push(key)
       const titleRowKey = legacyStatusTitleRowKey(
         key,
@@ -121,6 +127,18 @@ export function stageProjectionRows(
         ? nextTabs.get(tabId)
         : data.tabs.get(tabId)
       : undefined
+    // Side-panel embedded terminals stay private to their host session and never list in the sidebar.
+    if (isEmbeddedTerminalTab(tab)) {
+      const candidate = accepted ? classifyEvictionCandidate(accepted, classifier(key)) : null
+      prepared.set(key, {
+        rows: EMPTY_ROWS,
+        worktreeId: undefined,
+        contribution: undefined,
+        tabId,
+        ...(candidate ? { candidate } : {})
+      })
+      continue
+    }
     const fallback = nextFallback.has(key) ? nextFallback.get(key) : data.fallbackRows.get(key)
     const displayTab = entry
       ? (tab ??
