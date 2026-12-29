@@ -228,17 +228,24 @@ export function NativeChatActivityPanel({
       aria-label={t('components.native-chat.activity.panel', 'Session activity')}
       data-floating={floating ? 'true' : undefined}
       className={cn(
-        'scrollbar-sleek flex flex-col overflow-y-auto border-chat-composer-border',
+        'flex flex-col border-chat-composer-border',
         floating
-          ? 'absolute top-[calc(var(--orca-pane-title-height)+var(--spacing)*1.5)] right-1.5 z-40 max-h-[calc(100%-var(--orca-pane-title-height)-var(--spacing)*4)] w-[340px] max-w-[calc(100%-var(--spacing)*3)] rounded-xl border bg-chat-sheet shadow-floating'
-          : 'w-80 shrink-0 border-l bg-chat-canvas'
+          ? 'scrollbar-sleek absolute top-[calc(var(--orca-pane-title-height)+var(--spacing)*1.5)] right-1.5 z-40 max-h-[calc(100%-var(--orca-pane-title-height)-var(--spacing)*4)] w-[340px] max-w-[calc(100%-var(--spacing)*3)] overflow-y-auto rounded-xl border bg-chat-sheet shadow-floating'
+          : 'relative w-80 shrink-0 bg-chat-canvas'
       )}
     >
+      {!floating ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-0 top-[var(--orca-pane-title-height)] z-10 w-px bg-chat-composer-border"
+        />
+      ) : null}
       <div
         ref={sectionsRef}
         className={cn(
           'flex flex-col gap-3 p-4',
-          !floating && 'pt-[calc(var(--orca-pane-title-height)+var(--spacing)*3)] pb-3'
+          !floating &&
+            'scrollbar-sleek min-h-0 flex-1 overflow-y-auto pt-[calc(var(--orca-pane-title-height)+var(--spacing)*3)] pb-3'
         )}
       >
         {visibleSections.map((section, index) => (
