@@ -3978,6 +3978,10 @@
         "targetNotFolder": "\"{{name}}\" already exists at this location and is not a folder."
       }
     },
+    "projectSessions": {
+      "newChatSessionForProject": "New chat session in {{value0}}",
+      "newTerminalSessionForProject": "New terminal session in {{value0}}"
+    },
     "windowMenu": {
       "openCountInNewWindow_one": "Open {{count}} Workspace in New Window",
       "openCountInNewWindow_other": "Open {{count}} Workspaces in New Window"

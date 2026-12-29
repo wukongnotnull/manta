@@ -409,7 +409,6 @@
       "closeSession": "Close session",
       "deleteSession": "Delete session",
       "empty": "No sessions yet",
-      "newSession": "New session",
       "newSessionForProject": "New session in {{value0}}",
       "newTerminalSessionForProject": "New terminal session in {{value0}}",
       "newChatSessionForProject": "New chat session in {{value0}}",

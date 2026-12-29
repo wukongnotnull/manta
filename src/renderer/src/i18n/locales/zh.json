@@ -27088,7 +27088,6 @@
       "closeSession": "关闭会话",
       "deleteSession": "删除会话",
       "empty": "暂无会话",
-      "newSession": "新建会话",
       "newSessionForProject": "在 {{value0}} 中新建会话",
       "newTerminalSessionForProject": "在 {{value0}} 中新建终端会话",
       "newChatSessionForProject": "在 {{value0}} 中新建聊天会话",

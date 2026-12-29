@@ -261,7 +261,7 @@ describe('new-session-selector-model', () => {
     expect(switchedWorktreeMode.launchSurface).toBe('terminal')
   })
 
-  it('seeds a repo draft in terminal or default chat launch surface', () => {
+  it('seeds a repo draft in terminal or default launch surface', () => {
     resetNewSessionDraftSelection()
 
     seedNewSessionDraftForRepo(remoteRepo, 'terminal')
@@ -279,7 +279,7 @@ describe('new-session-selector-model', () => {
       initialized: true,
       hostId: 'local',
       project: { kind: 'repo', repoId: 'repo-git' },
-      launchSurface: 'chat'
+      launchSurface: 'default'
     })
   })
 })

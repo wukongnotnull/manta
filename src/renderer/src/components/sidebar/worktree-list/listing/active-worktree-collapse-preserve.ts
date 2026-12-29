@@ -135,24 +135,33 @@ export function computeActiveWorktreeCollapsePreserve(args: {
   groupBy: WorktreeGroupBy
   collapsedGroups: ReadonlySet<string>
 }): ActiveWorktreeCollapsePreserve | null {
-  if (!args.activeWorktreeId) {
+  const {
+    activeWorktreeId,
+    worktreeMap,
+    folderWorkspaces: folderWorkspaceRecords,
+    worktrees,
+    occurrencePlan,
+    groupBy,
+    collapsedGroups
+  } = args
+  if (!activeWorktreeId) {
     return null
   }
   const worktree = getKnownSidebarWorktreeById(
-    args.activeWorktreeId,
-    args.worktreeMap,
-    args.folderWorkspaces,
-    args.worktrees
+    activeWorktreeId,
+    worktreeMap,
+    folderWorkspaceRecords,
+    worktrees
   )
   if (!worktree) {
     return null
   }
   const pathKeys = getActiveWorktreeCollapsePathKeys({
-    occurrencePlan: args.occurrencePlan,
+    occurrencePlan,
     worktree,
-    groupBy: args.groupBy
+    groupBy
   })
-  const hiddenKeys = pathKeys.filter((key) => args.collapsedGroups.has(key))
+  const hiddenKeys = pathKeys.filter((key) => collapsedGroups.has(key))
   if (hiddenKeys.length === 0) {
     return null
   }

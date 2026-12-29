@@ -1,6 +1,5 @@
 import React, { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import { DotsThree as MoreHorizontal, Folder, GitBranch } from '@phosphor-icons/react'
-import { useAppStore } from '@/store/index'
 import { useAppStoreEntry, useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
@@ -34,10 +33,7 @@ import { openSessionInSplit } from '@/lib/workspace/split-view/open-session-in-s
 import { getAgentRowPrimaryText } from '../../../../../../shared/agent-status/presentation/agent-row-primary-text'
 import { isFolderRepo } from '../../../../../../shared/repository/repo-kind'
 import type { Worktree } from '../../../../../../shared/worktree/types'
-import {
-  getFocusedAgentPaneKeyForWorktree,
-  useFocusedAgentPaneKey
-} from '../../workspace-card/activity/focused-agent-row-highlight'
+import { useFocusedAgentPaneKey } from '../../workspace-card/activity/focused-agent-row-highlight'
 import { activateWorktreeAgentPane } from '../../workspace-card/activity/use-worktree-agent-activation'
 import { MiddleTruncatedLabel } from './MiddleTruncatedLabel'
 import {
@@ -333,10 +329,8 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
   const t = useTranslate()
   const allRows = useProjectSessionRows(worktrees, paneKeys)
   // Why: inside a collapsed-but-preserved group only the open session card stays visible.
-  const focusedPaneKey = useAppStore((state) =>
-    preserveFocusedSessionOnly && worktrees.length > 0
-      ? getFocusedAgentPaneKeyForWorktree(state, worktrees[0].id)
-      : null
+  const focusedPaneKey = useFocusedAgentPaneKey(
+    preserveFocusedSessionOnly && worktrees.length > 0 ? worktrees[0].id : ''
   )
   const rows = useMemo(() => {
     if (!preserveFocusedSessionOnly || !focusedPaneKey) {

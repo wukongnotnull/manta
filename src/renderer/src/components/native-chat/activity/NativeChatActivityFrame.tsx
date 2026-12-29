@@ -68,21 +68,19 @@ export function NativeChatActivityFrame({
     () => (reported ? { ...reported, worktreeId } : null),
     [reported, worktreeId]
   )
+  const floating = frameWidth < ACTIVITY_PANEL_FLOATING_WIDTH
+  useLayoutEffect(() => {
+    // Half the docked panel width: recenters floating chrome (bot banner) over the conversation column.
+    frameRef.current?.style.setProperty(
+      '--activity-center-shift',
+      open && !floating ? '160px' : '0px'
+    )
+  }, [open, floating])
   if (embedded) {
     return <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
   }
-  const floating = frameWidth < ACTIVITY_PANEL_FLOATING_WIDTH
   const center = (
-    <div
-      ref={frameRef}
-      className="relative flex min-h-0 min-w-0 flex-1 flex-row"
-      style={
-        {
-          // Half the docked panel width: recenters floating chrome (bot banner) over the conversation column.
-          '--activity-center-shift': open && !floating ? '160px' : '0px'
-        } as React.CSSProperties
-      }
-    >
+    <div ref={frameRef} className="relative flex min-h-0 min-w-0 flex-1 flex-row">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
       {open ? (
         <NativeChatActivityPanel
