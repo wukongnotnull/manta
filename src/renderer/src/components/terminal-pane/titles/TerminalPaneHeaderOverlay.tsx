@@ -24,6 +24,7 @@ import { TerminalPaneHeaderDropSurface } from '../input/file-drop/TerminalPaneHe
 import { TerminalPaneResumeInChatButton } from '../chat/TerminalPaneResumeInChatButton'
 import { makePaneKey } from '../../../../../shared/workspace-layout/stable-pane-id'
 import { NativeChatSettingsButton } from '../../native-chat/appearance/NativeChatSettingsButton'
+import { TerminalPaneSidePanelToggle } from './TerminalPaneSidePanelToggle'
 import { PaneHeaderTitle } from './PaneHeaderTitle'
 import { usePaneHeaderTabSources } from './use-pane-header-title'
 import type { SessionRestoredBannerPaneReasons } from '../session-restore/session-restored-banner-pane-state'
@@ -372,6 +373,7 @@ export default function TerminalPaneHeaderOverlay({
                   </Tooltip>
                 ) : null}
                 {canShowTerminal && isActivePane ? <NativeChatSettingsButton /> : null}
+                {isActivePane ? <TerminalPaneSidePanelToggle worktreeId={worktreeId} /> : null}
               </div>
             ) : null}
           </>
