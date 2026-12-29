@@ -293,10 +293,10 @@ export function BotCollapsedPreview({
                         <Button
                           type="button"
                           variant="hit-zone"
-                          size="inlineInherit"
+                          size="icon-xxs-round"
                           aria-label={label(fact, t)}
                           aria-current={isCurrent || undefined}
-                          className="absolute top-1 rounded-full focus-visible:z-20 focus-visible:ring-0 focus-visible:shadow-control-focus"
+                          className="absolute top-1 focus-visible:z-20"
                           style={{ left: botPreviewFaceStart(index) }}
                           onFocus={(event) => {
                             const keyboard = event.currentTarget.matches(':focus-visible')

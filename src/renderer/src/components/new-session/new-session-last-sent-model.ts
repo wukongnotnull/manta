@@ -32,11 +32,15 @@ function readNonEmptyString(value: unknown): string | undefined {
   return trimmed.length > 0 ? trimmed : undefined
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
 export function parseLastSentNewSessionModel(raw: unknown): LastSentNewSessionModel | null {
-  if (!raw || typeof raw !== 'object') {
+  if (!isRecord(raw)) {
     return null
   }
-  const record = raw as Record<string, unknown>
+  const record = raw
   if (!isTuiAgent(record.agent)) {
     return null
   }
