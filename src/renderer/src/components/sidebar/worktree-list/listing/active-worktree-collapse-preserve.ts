@@ -83,8 +83,23 @@ export function preserveActiveWorktreeInCollapsedRows(args: {
       continue
     }
     if (row.type === 'item') {
-      if (!insideHidden() || getWorktreeHostIdentity(row.worktree) === activeIdentity) {
+      if (!insideHidden()) {
         out.push(row)
+        continue
+      }
+      // Why: one merged project-session row renders every session card in the group, so keeping
+      // the row wholesale would defeat the collapse; trim the card stack to the open session.
+      if (row.projectSessionWorktrees) {
+        const kept = row.projectSessionWorktrees.filter(
+          (worktree) => getWorktreeHostIdentity(worktree) === activeIdentity
+        )
+        if (kept.length > 0) {
+          out.push({ ...row, projectSessionWorktrees: kept, preserveFocusedSessionOnly: true })
+        }
+        continue
+      }
+      if (getWorktreeHostIdentity(row.worktree) === activeIdentity) {
+        out.push({ ...row, preserveFocusedSessionOnly: true })
       }
       continue
     }

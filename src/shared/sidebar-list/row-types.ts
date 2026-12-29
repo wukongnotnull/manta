@@ -83,6 +83,8 @@ export type WorktreeRow = {
   projectSessionWorktrees?: readonly Worktree[]
   /** Optional subset of pane keys belonging to this group (used by date grouping). */
   projectSessionPaneKeys?: readonly string[]
+  /** Inside a collapsed-but-preserved group: render only the focused session card of the stack. */
+  preserveFocusedSessionOnly?: boolean
 }
 
 export type ImportedWorktreesCardCandidate = {

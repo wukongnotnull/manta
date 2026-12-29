@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import { DotsThree as MoreHorizontal, Folder, GitBranch } from '@phosphor-icons/react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreEntry, useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
@@ -34,7 +34,10 @@ import { openSessionInSplit } from '@/lib/workspace/split-view/open-session-in-s
 import { getAgentRowPrimaryText } from '../../../../../../shared/agent-status/presentation/agent-row-primary-text'
 import { isFolderRepo } from '../../../../../../shared/repository/repo-kind'
 import type { Worktree } from '../../../../../../shared/worktree/types'
-import { useFocusedAgentPaneKey } from '../../workspace-card/activity/focused-agent-row-highlight'
+import {
+  getFocusedAgentPaneKeyForWorktree,
+  useFocusedAgentPaneKey
+} from '../../workspace-card/activity/focused-agent-row-highlight'
 import { activateWorktreeAgentPane } from '../../workspace-card/activity/use-worktree-agent-activation'
 import { MiddleTruncatedLabel } from './MiddleTruncatedLabel'
 import {
@@ -42,6 +45,7 @@ import {
   splitMiddleTruncateLabel
 } from './project-session-row-presentation'
 import { useProjectSessionRows } from './use-project-session-rows'
+import { useSessionRowRename } from './use-session-row-rename'
 import { useSessionRowMenuActions } from './use-session-row-menu-actions'
 
 const ProjectSessionRow = React.memo(function ProjectSessionRow({
@@ -86,32 +90,8 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
   const hasLongWorktree = Boolean(worktreeName && splitMiddleTruncateLabel(worktreeName).tail)
   const hasLongBranch = Boolean(branchName && splitMiddleTruncateLabel(branchName).tail)
 
-  const [editing, setEditing] = useState(false)
-  const [draftTitle, setDraftTitle] = useState(primaryTitle)
-  const inputRef = useRef<HTMLInputElement>(null)
-
-  useEffect(() => {
-    if (!editing) {
-      setDraftTitle(primaryTitle)
-    }
-  }, [editing, primaryTitle])
-
-  useEffect(() => {
-    if (editing) {
-      inputRef.current?.focus()
-      inputRef.current?.select()
-    }
-  }, [editing])
-
-  const commitRename = (): void => {
-    const trimmed = draftTitle.trim()
-    setEditing(false)
-    if (!trimmed || trimmed === primaryTitle) {
-      setDraftTitle(primaryTitle)
-      return
-    }
-    useAppStore.getState().setTabCustomTitle(row.tab.id, trimmed)
-  }
+  const { editing, setEditing, draftTitle, setDraftTitle, inputRef, commitRename, cancelRename } =
+    useSessionRowRename(primaryTitle, row.tab.id)
 
   const activateSession = useCallback(() => {
     activateWorktreeAgentPane(
@@ -197,8 +177,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
               commitRename()
             } else if (event.key === 'Escape') {
               event.preventDefault()
-              setEditing(false)
-              setDraftTitle(primaryTitle)
+              cancelRename()
             }
           }}
           onBlur={commitRename}
@@ -343,14 +322,29 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
 export const ProjectSessionList = React.memo(function ProjectSessionList({
   worktrees,
   paneKeys,
-  revealHighlight = false
+  revealHighlight = false,
+  preserveFocusedSessionOnly = false
 }: {
   worktrees: readonly Worktree[]
   paneKeys?: readonly string[]
   revealHighlight?: boolean
+  preserveFocusedSessionOnly?: boolean
 }) {
   const t = useTranslate()
-  const rows = useProjectSessionRows(worktrees, paneKeys)
+  const allRows = useProjectSessionRows(worktrees, paneKeys)
+  // Why: inside a collapsed-but-preserved group only the open session card stays visible.
+  const focusedPaneKey = useAppStore((state) =>
+    preserveFocusedSessionOnly && worktrees.length > 0
+      ? getFocusedAgentPaneKeyForWorktree(state, worktrees[0].id)
+      : null
+  )
+  const rows = useMemo(() => {
+    if (!preserveFocusedSessionOnly || !focusedPaneKey) {
+      return allRows
+    }
+    const focused = allRows.filter((row) => row.paneKey === focusedPaneKey)
+    return focused.length > 0 ? focused : allRows
+  }, [allRows, preserveFocusedSessionOnly, focusedPaneKey])
   const repos = useAppStoreKey('repos')
   const folderRepoIds = useMemo(
     () => new Set(repos.filter(isFolderRepo).map((repo) => repo.id)),

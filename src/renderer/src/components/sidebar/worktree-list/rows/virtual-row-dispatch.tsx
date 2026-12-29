@@ -226,6 +226,7 @@ export function renderWorktreeVirtualRow(
             worktrees={row.projectSessionWorktrees}
             paneKeys={row.projectSessionPaneKeys}
             revealHighlight={revealHighlight}
+            preserveFocusedSessionOnly={row.preserveFocusedSessionOnly}
           />
         </div>
       </div>
