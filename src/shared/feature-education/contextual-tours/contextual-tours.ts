@@ -111,7 +111,7 @@ export const CONTEXTUAL_TOURS = [
         title: 'Split a terminal pane',
         body: 'Open a second terminal pane with {terminal.splitRight}, or right-click the pane for split options.',
         targetSelector:
-          '[data-contextual-tour-target="terminal-pane-split-target"], [data-contextual-tour-target="workspace-agent-terminal-tip"][data-active-content-type="terminal"]',
+          '[data-contextual-tour-target="workspace-agent-terminal-tip"][data-active-content-type="terminal"]',
         requiredForStart: true,
         preferredPlacement: 'bottom',
         primaryAction: { kind: 'split-terminal-pane', label: 'Split terminal' },

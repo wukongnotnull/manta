@@ -100,7 +100,6 @@ export function TerminalPaneSurface({
     setContainerRef,
     setRenameValue,
     showSplitButton,
-    splitTerminalPaneFromHeader,
     tabId,
     terminalMountPhase,
     terminalManager,
@@ -288,8 +287,6 @@ export function TerminalPaneSurface({
           worktreeId={worktreeId}
           cwd={cwd ?? ''}
           showAlwaysOnHeaders={isActive && terminalContentVisible}
-          showSplitButton={showSplitButton}
-          isTabPinned={isTabPinned}
           paneCount={paneCount}
           hasPaneHeader={hasPaneHeader}
           activePaneId={activePane?.id}
@@ -314,7 +311,6 @@ export function TerminalPaneSurface({
           onContinueAgentSessionInNewSession={(pane) =>
             contextMenu.runForPane(pane.id, contextMenu.onContinueAgentSessionInNewSession)
           }
-          onSplitPane={splitTerminalPaneFromHeader}
           onBeginPaneDrag={beginPaneDragFromHeader}
           onActivatePaneTitleInteraction={activatePaneTitleInteraction}
           onPaneTitleContextMenu={contextMenu.onPaneTitleContextMenu}

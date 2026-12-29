@@ -1,9 +1,4 @@
-import {
-  Chat as MessageSquarePlus,
-  SquareSplitVertical,
-  Terminal as SquareTerminal,
-  X
-} from '@phosphor-icons/react'
+import { Chat as MessageSquarePlus, Terminal as SquareTerminal, X } from '@phosphor-icons/react'
 import type { ManagedPane } from '@/lib/pane-manager/pane-manager-types'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -24,16 +19,13 @@ export function TerminalPaneHeaderActions({
   hasSessionDock,
   splitGroupId,
   showPaneActions,
-  showSplitButton,
   showCloseButton,
   closeLabel,
-  splitRightLabel,
   canShowTerminal,
   onShowTerminal,
   canResumeInNewNativeChat,
   canContinueAgentSessionInNewSession,
   onContinueAgentSessionInNewSession,
-  onSplitPane,
   onRemoveTitle,
   onClosePane
 }: {
@@ -46,16 +38,13 @@ export function TerminalPaneHeaderActions({
   hasSessionDock: boolean
   splitGroupId?: string
   showPaneActions: boolean
-  showSplitButton: boolean
   showCloseButton: boolean
   closeLabel: string
-  splitRightLabel: string
   canShowTerminal?: boolean
   onShowTerminal?: () => void
   canResumeInNewNativeChat?: boolean
   canContinueAgentSessionInNewSession?: boolean
   onContinueAgentSessionInNewSession?: (pane: ManagedPane) => void
-  onSplitPane: (pane: ManagedPane, direction: 'vertical' | 'horizontal') => void
   onRemoveTitle: (paneId: number) => void
   onClosePane: (paneId: number) => void
 }): React.JSX.Element {
@@ -117,28 +106,6 @@ export function TerminalPaneHeaderActions({
           size={buttonSize}
           iconClassName={iconClass}
         />
-      ) : null}
-      {showPaneActions && showSplitButton ? (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="pane-title"
-              size={buttonSize}
-              data-contextual-tour-target={isActivePane ? 'terminal-pane-split-target' : undefined}
-              aria-label={splitRightLabel}
-              onClick={(event) => {
-                event.stopPropagation()
-                onSplitPane(pane, 'vertical')
-              }}
-            >
-              <SquareSplitVertical className={iconClass} />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={4}>
-            {splitRightLabel}
-          </TooltipContent>
-        </Tooltip>
       ) : null}
       {showPaneActions && title ? (
         <Tooltip>

@@ -5,18 +5,13 @@ import type { TerminalPaneContextController } from './use-terminal-pane-context-
 
 export function useTerminalPaneMobileActions(controller: TerminalPaneContextController) {
   const {
-    cwd,
-    expandedPaneIdRef,
     isVisibleRef,
     managerRef,
-    paneCwdRef,
     paneTransportsRef,
     refreshMobileOverlays,
     setTerminalError,
     settingsRef,
-    tabId,
-    toggleExpandPane,
-    worktreeId
+    tabId
   } = controller
   const { restorePaneTerminalFit, restoreAllTerminalFits } = useMobileTerminalFitActions({
     isVisibleRef,
@@ -36,17 +31,9 @@ export function useTerminalPaneMobileActions(controller: TerminalPaneContextCont
     settingsRef,
     tabId
   })
-  const { activatePaneTitleInteraction, splitTerminalPaneFromHeader, beginPaneDragFromHeader } =
-    useTerminalPaneHeaderActions({
-      managerRef,
-      paneTransportsRef,
-      paneCwdRef,
-      cwd,
-      worktreeId,
-      tabId,
-      expandedPaneIdRef,
-      toggleExpandPane
-    })
+  const { activatePaneTitleInteraction, beginPaneDragFromHeader } = useTerminalPaneHeaderActions({
+    managerRef
+  })
 
   return {
     restorePaneTerminalFit,
@@ -55,7 +42,6 @@ export function useTerminalPaneMobileActions(controller: TerminalPaneContextCont
     handlePrimarySelectionMiddleMouseDown,
     handlePrimarySelectionAuxClick,
     activatePaneTitleInteraction,
-    splitTerminalPaneFromHeader,
     beginPaneDragFromHeader
   }
 }

@@ -6,10 +6,7 @@ import type { CSSProperties, RefObject } from 'react'
 import type { ManagedPane } from '@/lib/pane-manager/pane-manager-types'
 import type { PaneManager } from '@/lib/pane-manager/pane-manager'
 import { useTranslate } from '@/i18n/use-translate'
-import {
-  canCloseTerminalPane,
-  terminalPaneCloseLabel
-} from '../layout/close/terminal-pane-close-affordance'
+import { terminalPaneCloseLabel } from '../layout/close/terminal-pane-close-affordance'
 import { isImeCompositionKeyDown } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import type { PtyTransport } from '../pty-transport/pty-transport-types'
 import { TerminalPaneHeaderDropSurface } from '../input/file-drop/TerminalPaneHeaderDropSurface'
@@ -27,9 +24,6 @@ type TerminalPaneHeaderOverlayProps = {
   worktreeId: string
   cwd: string
   showAlwaysOnHeaders: boolean
-  /** Used by ephemeral one-off command terminals that omit the header affordance. */
-  showSplitButton?: boolean
-  isTabPinned: boolean
   paneCount: number
   /** Reserved title row with derived title and actions, keeping controls clear of row-one TUI content. */
   hasPaneHeader: boolean
@@ -57,7 +51,6 @@ type TerminalPaneHeaderOverlayProps = {
   canResumeInNewNativeChat?: boolean
   canContinueAgentSessionInNewSession?: boolean
   onContinueAgentSessionInNewSession?: (pane: ManagedPane) => void
-  onSplitPane: (pane: ManagedPane, direction: 'vertical' | 'horizontal') => void
   onBeginPaneDrag: (paneId: number, handle: HTMLElement, event: PointerEvent) => void
   onActivatePaneTitleInteraction: (paneId: number) => void
   onPaneTitleContextMenu: (event: React.MouseEvent<HTMLElement>, paneId: number) => void
@@ -75,8 +68,6 @@ export default function TerminalPaneHeaderOverlay({
   worktreeId,
   cwd,
   showAlwaysOnHeaders,
-  showSplitButton = true,
-  isTabPinned,
   paneCount,
   hasPaneHeader,
   activePaneId,
@@ -99,7 +90,6 @@ export default function TerminalPaneHeaderOverlay({
   canResumeInNewNativeChat,
   canContinueAgentSessionInNewSession,
   onContinueAgentSessionInNewSession,
-  onSplitPane,
   onBeginPaneDrag,
   onActivatePaneTitleInteraction,
   onPaneTitleContextMenu,
@@ -116,11 +106,6 @@ export default function TerminalPaneHeaderOverlay({
   const recentImagesEnabled =
     useAppStoreKey('settings', (s) => s?.terminalDroppedImagesPreview) !== false
   const tabSources = usePaneHeaderTabSources(tabId, worktreeId)
-  const splitRightLabel = t(
-    'auto.components.terminal.pane.TerminalContextMenu.20e565d865',
-    'Split Terminal Right'
-  )
-
   const renderPaneHeader = (
     pane: ManagedPane,
     chips: React.JSX.Element | null
@@ -134,10 +119,7 @@ export default function TerminalPaneHeaderOverlay({
     const showHeader =
       overlayRect && (showAlwaysOnHeaders || hasPaneHeader || Boolean(title) || isEditing)
     const closeLabel = terminalPaneCloseLabel(paneCount, t)
-    // Titled split panes use X to clear titles; titled single panes still need a close control.
-    const showCloseButton =
-      showAlwaysOnHeaders &&
-      (paneCount > 1 ? !title : canCloseTerminalPane({ paneCount, showSplitButton, isTabPinned }))
+    const showCloseButton = showAlwaysOnHeaders && paneCount > 1 && !title
     if (!showHeader || !overlayRect) {
       return null
     }
@@ -146,8 +128,6 @@ export default function TerminalPaneHeaderOverlay({
     const isTopEdge = overlayRect.top < 2
     const isLeadingCorner = isTopEdge && overlayRect.left < 2
     const splitGroupId = isSessionHeader && sessionDock.inSplit ? sessionDock.groupId : undefined
-    // Single-pane split sessions close via SessionSplitPaneTitle's X, matching chat split headers.
-    const showPaneCloseButton = showCloseButton && !(splitGroupId && paneCount === 1)
     const showHeaderActions = showAlwaysOnHeaders || Boolean(splitGroupId && isActivePane)
 
     return (
@@ -269,16 +249,13 @@ export default function TerminalPaneHeaderOverlay({
                 hasSessionDock={sessionDock !== null}
                 splitGroupId={splitGroupId}
                 showPaneActions={showAlwaysOnHeaders}
-                showSplitButton={showSplitButton}
-                showCloseButton={showPaneCloseButton}
+                showCloseButton={showCloseButton}
                 closeLabel={closeLabel}
-                splitRightLabel={splitRightLabel}
                 canShowTerminal={canShowTerminal}
                 onShowTerminal={onShowTerminal}
                 canResumeInNewNativeChat={canResumeInNewNativeChat}
                 canContinueAgentSessionInNewSession={canContinueAgentSessionInNewSession}
                 onContinueAgentSessionInNewSession={onContinueAgentSessionInNewSession}
-                onSplitPane={onSplitPane}
                 onRemoveTitle={onRemoveTitle}
                 onClosePane={onClosePane}
               />
