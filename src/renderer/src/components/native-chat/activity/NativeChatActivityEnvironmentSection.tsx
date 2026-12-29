@@ -7,14 +7,12 @@ function EnvironmentPlaceholderRow({
   icon,
   label,
   detail,
-  emphasized = false,
   mono = false,
   muted = false
 }: {
   icon: React.ReactNode
   label: string
   detail?: string
-  emphasized?: boolean
   mono?: boolean
   muted?: boolean
 }): React.JSX.Element {
@@ -26,11 +24,7 @@ function EnvironmentPlaceholderRow({
       )}
     >
       {icon}
-      <span
-        className={cn('truncate', emphasized && 'font-medium', mono && 'font-mono text-control-xs')}
-      >
-        {label}
-      </span>
+      <span className={cn('truncate', mono && 'font-mono text-control-xs')}>{label}</span>
       {detail ? (
         <span className="min-w-0 flex-1 truncate text-control-xs text-chat-hint">· {detail}</span>
       ) : null}
@@ -61,7 +55,6 @@ export function NativeChatActivityEnvironmentSection({
           icon={<Folder className="size-3.5 shrink-0 text-chat-hint" />}
           label={worktree.displayName}
           detail={worktree.path}
-          emphasized
         />
       ) : null}
       {branch ? (
