@@ -30,7 +30,7 @@
 
 **快捷导航**
 
-[使用演示](#使用演示) | [快速开始](#快速开始) | [特性总览](#特性总览) | [技术架构](#技术架构) | [仓库结构](#仓库结构) | [关于我](#关于我)
+[使用演示](#使用演示) | [快速开始](#快速开始) | [特性总览](#特性总览) | [技术架构](#技术架构) | [仓库结构](#仓库结构) | [感谢与合规](#感谢与合规) | [关于我](#关于我)
 
 <br>
 
@@ -155,6 +155,57 @@ manta/
 ├── docs/                       # BRAND / STYLEGUIDE / development / reference
 └── tests/                      # 单测与 E2E（tests/e2e/golden-journeys）
 ```
+
+---
+
+## 感谢与合规
+
+Manta 站在开源社区的肩膀上。本项目合规引用、基于或依赖以下第三方资料与源码，在此一并致谢：
+
+### 上游源码
+
+| 项目                                              | 许可                        | 说明                                                                                         |
+| ------------------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------- |
+| [stablyai/orca](https://github.com/stablyai/orca) | MIT License © Lovecast Inc. | Manta 的上游基座，核心业务逻辑同步自 Orca，遵循其 MIT 许可并在发布包与源码中保留原始版权声明 |
+
+### 设计系统与 UI
+
+| 项目                                                  | 许可 | 说明                                               |
+| ----------------------------------------------------- | ---- | -------------------------------------------------- |
+| [manta-ui](https://github.com/wukongnotnull/manta-ui) | MIT  | 视觉设计系统：温润人文色系、排版与交互规范         |
+| [shadcn/ui](https://ui.shadcn.com)                    | MIT  | `src/renderer/src/components/ui/` 中的基础组件原语 |
+| [Radix UI](https://www.radix-ui.com)                  | MIT  | 无头组件原语                                       |
+| [Tailwind CSS](https://tailwindcss.com)               | MIT  | 原子化样式                                         |
+| [Phosphor Icons](https://phosphoricons.com)           | MIT  | 图标                                               |
+
+### 核心运行时与编辑器
+
+| 项目                                                                                           | 许可       | 说明                     |
+| ---------------------------------------------------------------------------------------------- | ---------- | ------------------------ |
+| [Electron](https://www.electronjs.org)                                                         | MIT        | 桌面端运行时             |
+| [React](https://react.dev)                                                                     | MIT        | 渲染层框架               |
+| [electron-vite](https://electron-vite.org) / [Vite](https://vite.dev)                          | MIT        | 构建工具链               |
+| [xterm.js](https://xtermjs.org)                                                                | MIT        | 终端仿真与 WebGL 渲染    |
+| [node-pty](https://github.com/microsoft/node-pty)                                              | MIT        | 伪终端                   |
+| [Monaco Editor](https://microsoft.github.io/monaco-editor/)                                    | MIT        | 代码编辑器               |
+| [Tiptap](https://tiptap.dev)                                                                   | MIT        | 富文本 / Markdown 编辑器 |
+| [Shiki](https://shiki.dev) / [vscode-oniguruma](https://github.com/microsoft/vscode-oniguruma) | MIT        | 语法高亮                 |
+| [KaTeX](https://katex.org)                                                                     | MIT        | 数学公式渲染             |
+| [pdf.js](https://github.com/mozilla/pdf.js)                                                    | Apache-2.0 | PDF 渲染                 |
+
+### 基础设施与其他依赖
+
+| 项目                                                               | 许可       | 说明               |
+| ------------------------------------------------------------------ | ---------- | ------------------ |
+| [Model Context Protocol SDK](https://modelcontextprotocol.io)      | MIT        | MCP 集成           |
+| [ssh2](https://github.com/mscdex/ssh2)                             | MIT        | SSH 远端能力       |
+| [Playwright](https://playwright.dev)                               | Apache-2.0 | E2E 测试           |
+| [Vitest](https://vitest.dev)                                       | MIT        | 单元测试           |
+| [oxlint](https://oxc.rs) / [ast-grep](https://ast-grep.github.io)  | MIT        | 静态检查与结构门   |
+| [React Native](https://reactnative.dev) / [Expo](https://expo.dev) | MIT        | 移动 Companion App |
+| [Zustand](https://zustand.docs.pmnd.rs)                            | MIT        | 状态管理           |
+
+完整依赖清单及各依赖的许可证见 [package.json](package.json)、`mobile/package.json` 与 `cloud/package.json`；`native/` 下 Rust / C++ 模块的第三方 crate 许可见各子目录清单。本项目自身以 [MIT License](LICENSE) 发布，遵循所有上游许可证条款，保留并传递相应的版权与许可声明。若发现任何遗漏或合规问题，欢迎提 Issue 指正。
 
 ---
 
