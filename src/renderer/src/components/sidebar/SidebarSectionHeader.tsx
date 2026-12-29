@@ -110,11 +110,7 @@ export function SidebarSectionHeader({
         ) : null}
         <span
           className={cn(
-            'min-w-0 truncate select-none pl-2 text-[11px] uppercase text-muted-foreground/80',
-            // Han glyphs fill the em square where latin caps sit at cap height; lighter weight and wider tracking keep CJK labels as airy as their latin neighbors.
-            /[\u3400-\u9fff\uf900-\ufaff]/.test(title)
-              ? 'font-medium tracking-[0.12em]'
-              : 'font-semibold tracking-[0.04em]',
+            'min-w-0 truncate select-none pl-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground/80',
             !projectHeader && 'pr-0.5',
             fold && 'pointer-events-none'
           )}
