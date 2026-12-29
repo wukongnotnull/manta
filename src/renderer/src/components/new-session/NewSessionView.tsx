@@ -107,7 +107,8 @@ export default function NewSessionView({
   const settingsDefaultSurface = useAppStoreKey('settings', (settings) =>
     resolveEffectiveAgentSurface(settings)
   )
-  const sendSurface = selection.launchSurface === 'terminal' ? 'terminal' : settingsDefaultSurface
+  const sendSurface =
+    selection.launchSurface !== 'default' ? selection.launchSurface : settingsDefaultSurface
 
   const selectAddedProjectRepo = useCallback((repoId: string): void => {
     const addedRepo = useAppStore.getState().repos.find((candidate) => candidate.id === repoId)
