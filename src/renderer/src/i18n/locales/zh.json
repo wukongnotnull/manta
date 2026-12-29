@@ -27200,8 +27200,8 @@
       "restore": "恢复会话列表原位"
     },
     "botsExpand": {
-      "expand": "展开 Bots 列表覆盖左侧栏",
-      "restore": "恢复 Bots 列表原位"
+      "expand": "展开助手列表覆盖左侧栏",
+      "restore": "恢复助手列表原位"
     }
   },
   "editor": {
@@ -33943,17 +33943,17 @@
     "section": {
       "scrollLeft": "向左滚动 · 隐藏 {{amount}} 个",
       "scrollRight": "向右滚动 · 隐藏 {{amount}} 个",
-      "title": "Bots",
-      "newBot": "新建 bot",
+      "title": "助手",
+      "newBot": "新建助手",
       "startFromScratch": "从空白开始",
-      "emptyCardTitle": "你的 AI 队友",
+      "emptyCardTitle": "你的 AI 助手",
       "emptySkip": "跳过",
-      "expand": "展开 Bots",
-      "collapse": "折叠 Bots",
-      "summary": "{{action}}，{{total}} 个 bot，{{attention}} 个需要你，{{unread}} 个未读，{{working}} 个工作中",
-      "new": "新建 bot 或群组",
-      "expandAll": "展开所有 bots",
-      "collapseAll": "折叠所有 bots"
+      "expand": "展开助手",
+      "collapse": "折叠助手",
+      "summary": "{{action}}，{{total}} 个助手，{{attention}} 个需要你，{{unread}} 个未读，{{working}} 个工作中",
+      "new": "新建助手或群组",
+      "expandAll": "展开所有助手",
+      "collapseAll": "折叠所有助手"
     },
     "agentSwitch": {
       "title": "将 {{name}} 切换到 {{agent}}？",
