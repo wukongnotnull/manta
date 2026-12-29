@@ -13,6 +13,7 @@ import { SidebarBotsSection } from '../bots/SidebarBotsSection'
 import { SidebarBotsSplit, SidebarProjectsListSlot } from './SidebarBotsSplit'
 import { SidebarContentViewport } from './SidebarContentViewport'
 import SidebarHeader from './chrome/SidebarHeader'
+import SidebarNav from './chrome/SidebarNav'
 import { BOTS_GROUP_KEY } from '../../../../shared/sidebar-list/sections/group-keys'
 import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
 import { useBotsEnabled } from '@/lib/bot-catalog'
@@ -114,6 +115,37 @@ export const draggedMid = splitAt(170)
 export const draggedMax = splitAt(4000)
 /** Folded: the header row is just the title and the faces, without its controls. */
 export const folded = splitAt(170, { folded: true })
+
+export const botsExpanded = defineFixture({
+  width: 300,
+  store: {
+    activeWorkspaceKey: folderWorkspaceKey('fw-builder'),
+    folderWorkspaces: BOTS.map((owner) =>
+      makeFolderWorkspace({
+        id: owner.folderWorkspaceId,
+        projectGroupId: 'bots',
+        name: owner.name,
+        folderPath: `/home/me/.orca/bots/${owner.folder}`
+      })
+    )
+  },
+  setup: () => stubBots(BOTS),
+  render: () => (
+    <ConfirmationDialogProvider>
+      <div
+        className="flex flex-col bg-worktree-sidebar text-worktree-sidebar-foreground"
+        style={{ height: 360 }}
+      >
+        <SidebarContentViewport>
+          <SidebarNav projectScoped={false} newSessionOnly />
+          <SidebarBotsSplit expanded>
+            <SidebarBotsSection botsExpanded onToggleBotsExpanded={() => {}} onOpenBot={() => {}} />
+          </SidebarBotsSplit>
+        </SidebarContentViewport>
+      </div>
+    </ConfirmationDialogProvider>
+  )
+})
 
 const MANY_BOTS = [
   ...BOTS,

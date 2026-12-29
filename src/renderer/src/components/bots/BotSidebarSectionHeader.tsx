@@ -81,7 +81,7 @@ export function BotSidebarSectionHeader({
       title={t('bots.section.title', 'Bots')}
       sectionId="bots"
       reorderable={!windowScoped && reorderable && !botsExpanded}
-      flushTop={windowScoped || botsExpanded}
+      flushTop={windowScoped}
       fold={
         botsExpanded
           ? undefined

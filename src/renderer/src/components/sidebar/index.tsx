@@ -108,6 +108,7 @@ function Sidebar({
   const [expandedSection, setExpandedSection] = React.useState<'none' | 'sessions' | 'bots'>('none')
   const effectiveSessionsExpanded = !setScoped && expandedSection === 'sessions'
   const effectiveBotsExpanded = !setScoped && expandedSection === 'bots'
+  const anySectionExpanded = effectiveSessionsExpanded || effectiveBotsExpanded
   const handleToggleSessionsExpanded = React.useCallback(
     () => setExpandedSection((prev) => (prev === 'sessions' ? 'none' : 'sessions')),
     []
@@ -347,12 +348,7 @@ function Sidebar({
                     />
                   ) : (
                     <>
-                      {effectiveBotsExpanded ? null : (
-                        <SidebarNav
-                          projectScoped={false}
-                          newSessionOnly={effectiveSessionsExpanded}
-                        />
-                      )}
+                      <SidebarNav projectScoped={false} newSessionOnly={anySectionExpanded} />
                       {sections}
                     </>
                   )}

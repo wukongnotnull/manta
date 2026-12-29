@@ -59,7 +59,6 @@ export function SidebarBotsEmptySection({
         title={t('bots.section.title', 'Bots')}
         sectionId="bots"
         reorderable={reorderable && !botsExpanded}
-        flushTop={botsExpanded}
         fold={
           botsExpanded
             ? undefined
