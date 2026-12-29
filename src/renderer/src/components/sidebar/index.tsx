@@ -108,7 +108,6 @@ function Sidebar({
   const [expandedSection, setExpandedSection] = React.useState<'none' | 'sessions' | 'bots'>('none')
   const effectiveSessionsExpanded = !setScoped && expandedSection === 'sessions'
   const effectiveBotsExpanded = !setScoped && expandedSection === 'bots'
-  const anySectionExpanded = effectiveSessionsExpanded || effectiveBotsExpanded
   const handleToggleSessionsExpanded = React.useCallback(
     () => setExpandedSection((prev) => (prev === 'sessions' ? 'none' : 'sessions')),
     []
@@ -221,7 +220,6 @@ function Sidebar({
         activityOptionsTarget={setAgentOptionsTarget}
         collapsible={botsShown && !effectiveSessionsExpanded}
         reorderable={botsShown && !effectiveSessionsExpanded}
-        flushTop={effectiveSessionsExpanded}
         projectsCollapseTarget={setCollapseTarget}
         projectScoped={projectScoped}
         sessionsExpanded={effectiveSessionsExpanded}
@@ -349,7 +347,12 @@ function Sidebar({
                     />
                   ) : (
                     <>
-                      {anySectionExpanded ? null : <SidebarNav projectScoped={false} />}
+                      {effectiveBotsExpanded ? null : (
+                        <SidebarNav
+                          projectScoped={false}
+                          newSessionOnly={effectiveSessionsExpanded}
+                        />
+                      )}
                       {sections}
                     </>
                   )}

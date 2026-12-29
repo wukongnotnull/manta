@@ -2,6 +2,7 @@ import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import SidebarNav from './SidebarNav'
+import SidebarHeader from './SidebarHeader'
 
 const allNavButtons = {
   ...getDefaultSettings('/home/me'),
@@ -118,6 +119,21 @@ export const navRowsMinimal = defineFixture({
   render: () => (
     <div className="w-[288px] bg-worktree-sidebar pb-4">
       <SidebarNav />
+    </div>
+  )
+})
+
+export const sessionsExpandedNewSessionRow = defineFixture({
+  width: 288,
+  store: { settings: allNavButtons, groupBy: 'repo', sidebarBody: 'workspaces' },
+  render: () => (
+    <div className="w-[288px] bg-worktree-sidebar pb-4">
+      <SidebarNav newSessionOnly />
+      <SidebarHeader
+        sessionsExpanded
+        onToggleSessionsExpanded={() => {}}
+        onWorkspaceBoardMenuOpenChange={() => {}}
+      />
     </div>
   )
 })

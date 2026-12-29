@@ -102,9 +102,11 @@ function NavShortcutHint({ binding, active }: { binding: string; active?: boolea
 }
 
 const SidebarNav = React.memo(function SidebarNav({
-  projectScoped = false
+  projectScoped = false,
+  newSessionOnly = false
 }: {
   projectScoped?: boolean
+  newSessionOnly?: boolean
 }) {
   const t = useTranslate()
   const pluginsAvailable = !isWebClientLocation()
@@ -173,7 +175,7 @@ const SidebarNav = React.memo(function SidebarNav({
       className="flex flex-col gap-0.5 px-2.5 pt-2.5 pb-1.5"
       data-contextual-tour-target="sidebar-navigation"
     >
-      <div className="relative mb-1">
+      <div className={cn('relative', !newSessionOnly && 'mb-1')}>
         {/* oxlint-disable-next-line manta/shared-controls -- sidebar nav rows are composite rows (icon, label, absolute trailing hover controls) using the sidebarNavigation row chrome, not shared button treatments. */}
         <button
           type="button"
@@ -197,149 +199,153 @@ const SidebarNav = React.memo(function SidebarNav({
         </button>
         <SidebarTerminalSessionLauncher />
       </div>
-      <Button
-        type="button"
-        variant="hit-zone"
-        size="inlineInherit"
-        onClick={() => openModal('worktree-palette')}
-        onPointerEnter={WorktreeJumpPalette.preload}
-        onFocus={WorktreeJumpPalette.preload}
-        aria-label={
-          projectName
-            ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
-                project: projectName
-              })
-            : t(
-                'sidebar.projectSessions.searchSessionsAndProjects',
-                'Search sessions and projects…'
-              )
-        }
-        className="w-full"
-      >
-        <span className={cn(sidebarNavigation({ active: false }), 'group/nav-row')}>
-          <Search className={cn('size-4 shrink-0', SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)} />
-          <span className="flex-1 truncate">
-            {projectName
-              ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
-                  project: projectName
-                })
-              : t('auto.components.sidebar.SidebarNav.80611a8b10', 'Search')}
-          </span>
-          <NavShortcutHint binding="Mod+K" />
-        </span>
-      </Button>
-      {projectScoped ? null : (
+      {newSessionOnly ? null : (
         <>
-          <React.Suspense fallback={null}>
-            <LazySidebarTaskNavButton />
-          </React.Suspense>
-          {showArtifactsButton ? (
-            <ContextMenu>
-              <ContextMenuTrigger asChild>
-                <button
-                  type="button"
-                  onClick={openArtifactsPage}
-                  aria-current={artifactsActive ? 'page' : undefined}
-                  className={sidebarNavigation({ active: artifactsActive })}
-                >
-                  <Files
-                    className={cn(
-                      'size-4 shrink-0',
-                      !artifactsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
-                    )}
-                  />
-                  <span className="flex-1">
-                    {t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts')}
-                  </span>
-                </button>
-              </ContextMenuTrigger>
-              <HideSidebarMenu onHide={hideArtifactsButton} />
-            </ContextMenu>
-          ) : null}
-          {showSkillsButton ? (
-            <ContextMenu>
-              <ContextMenuTrigger asChild>
-                <button
-                  type="button"
-                  onClick={openSkillsPage}
-                  aria-current={skillsActive ? 'page' : undefined}
-                  className={sidebarNavigation({ active: skillsActive })}
-                >
-                  <BookOpen
-                    className={cn(
-                      'size-4 shrink-0',
-                      !skillsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
-                    )}
-                  />
-                  <span className="flex-1">
-                    {t('auto.components.sidebar.SidebarNav.skills', 'Skills & Plugins')}
-                  </span>
-                </button>
-              </ContextMenuTrigger>
-              <HideSidebarMenu onHide={hideSkillsButton} />
-            </ContextMenu>
-          ) : null}
-          {showPluginsButton ? (
-            <ContextMenu>
-              <ContextMenuTrigger asChild>
-                <button
-                  type="button"
-                  onClick={openPluginsPage}
-                  aria-current={pluginsActive ? 'page' : undefined}
-                  className={sidebarNavigation({ active: pluginsActive })}
-                >
-                  <Blocks
-                    className={cn(
-                      'size-4 shrink-0',
-                      !pluginsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
-                    )}
-                  />
-                  <span className="flex-1">
-                    {t('auto.components.sidebar.SidebarNav.extensions', 'Extensions')}
-                  </span>
-                </button>
-              </ContextMenuTrigger>
-              <HideSidebarMenu onHide={hidePluginsButton} />
-            </ContextMenu>
-          ) : null}
-          {showAutomationsButton ? (
-            <ContextMenu>
-              <ContextMenuTrigger asChild>
-                <button
-                  type="button"
-                  onClick={openAutomationsPage}
-                  aria-current={automationsActive ? 'page' : undefined}
-                  className={sidebarNavigation({ active: automationsActive })}
-                >
-                  <Clock
-                    className={cn(
-                      'size-4 shrink-0',
-                      !automationsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
-                    )}
-                  />
-                  <span className="flex-1">
-                    {t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations')}
-                  </span>
-                </button>
-              </ContextMenuTrigger>
-              <HideSidebarMenu onHide={hideAutomationsButton} />
-            </ContextMenu>
-          ) : null}
-          {showAgentDashboardButton ? (
-            <React.Suspense fallback={null}>
-              <AgentDashboardSidebarEntry />
-            </React.Suspense>
-          ) : null}
-          {showMobileButton ? <SidebarMobileNavButton active={mobileActive} /> : null}
-          <SidebarMoreNavButton
-            pluginsAvailable={pluginsAvailable}
-            showTasksButton={showTasksButton}
-            showArtifactsButton={showArtifactsButton}
-            showSkillsButton={showSkillsButton}
-            showPluginsButton={showPluginsButton}
-            showAutomationsButton={showAutomationsButton}
-            showMobileButton={showMobileButton}
-          />
+          <Button
+            type="button"
+            variant="hit-zone"
+            size="inlineInherit"
+            onClick={() => openModal('worktree-palette')}
+            onPointerEnter={WorktreeJumpPalette.preload}
+            onFocus={WorktreeJumpPalette.preload}
+            aria-label={
+              projectName
+                ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
+                    project: projectName
+                  })
+                : t(
+                    'sidebar.projectSessions.searchSessionsAndProjects',
+                    'Search sessions and projects…'
+                  )
+            }
+            className="w-full"
+          >
+            <span className={cn(sidebarNavigation({ active: false }), 'group/nav-row')}>
+              <Search className={cn('size-4 shrink-0', SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)} />
+              <span className="flex-1 truncate">
+                {projectName
+                  ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
+                      project: projectName
+                    })
+                  : t('auto.components.sidebar.SidebarNav.80611a8b10', 'Search')}
+              </span>
+              <NavShortcutHint binding="Mod+K" />
+            </span>
+          </Button>
+          {projectScoped ? null : (
+            <>
+              <React.Suspense fallback={null}>
+                <LazySidebarTaskNavButton />
+              </React.Suspense>
+              {showArtifactsButton ? (
+                <ContextMenu>
+                  <ContextMenuTrigger asChild>
+                    <button
+                      type="button"
+                      onClick={openArtifactsPage}
+                      aria-current={artifactsActive ? 'page' : undefined}
+                      className={sidebarNavigation({ active: artifactsActive })}
+                    >
+                      <Files
+                        className={cn(
+                          'size-4 shrink-0',
+                          !artifactsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
+                        )}
+                      />
+                      <span className="flex-1">
+                        {t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts')}
+                      </span>
+                    </button>
+                  </ContextMenuTrigger>
+                  <HideSidebarMenu onHide={hideArtifactsButton} />
+                </ContextMenu>
+              ) : null}
+              {showSkillsButton ? (
+                <ContextMenu>
+                  <ContextMenuTrigger asChild>
+                    <button
+                      type="button"
+                      onClick={openSkillsPage}
+                      aria-current={skillsActive ? 'page' : undefined}
+                      className={sidebarNavigation({ active: skillsActive })}
+                    >
+                      <BookOpen
+                        className={cn(
+                          'size-4 shrink-0',
+                          !skillsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
+                        )}
+                      />
+                      <span className="flex-1">
+                        {t('auto.components.sidebar.SidebarNav.skills', 'Skills & Plugins')}
+                      </span>
+                    </button>
+                  </ContextMenuTrigger>
+                  <HideSidebarMenu onHide={hideSkillsButton} />
+                </ContextMenu>
+              ) : null}
+              {showPluginsButton ? (
+                <ContextMenu>
+                  <ContextMenuTrigger asChild>
+                    <button
+                      type="button"
+                      onClick={openPluginsPage}
+                      aria-current={pluginsActive ? 'page' : undefined}
+                      className={sidebarNavigation({ active: pluginsActive })}
+                    >
+                      <Blocks
+                        className={cn(
+                          'size-4 shrink-0',
+                          !pluginsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
+                        )}
+                      />
+                      <span className="flex-1">
+                        {t('auto.components.sidebar.SidebarNav.extensions', 'Extensions')}
+                      </span>
+                    </button>
+                  </ContextMenuTrigger>
+                  <HideSidebarMenu onHide={hidePluginsButton} />
+                </ContextMenu>
+              ) : null}
+              {showAutomationsButton ? (
+                <ContextMenu>
+                  <ContextMenuTrigger asChild>
+                    <button
+                      type="button"
+                      onClick={openAutomationsPage}
+                      aria-current={automationsActive ? 'page' : undefined}
+                      className={sidebarNavigation({ active: automationsActive })}
+                    >
+                      <Clock
+                        className={cn(
+                          'size-4 shrink-0',
+                          !automationsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
+                        )}
+                      />
+                      <span className="flex-1">
+                        {t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations')}
+                      </span>
+                    </button>
+                  </ContextMenuTrigger>
+                  <HideSidebarMenu onHide={hideAutomationsButton} />
+                </ContextMenu>
+              ) : null}
+              {showAgentDashboardButton ? (
+                <React.Suspense fallback={null}>
+                  <AgentDashboardSidebarEntry />
+                </React.Suspense>
+              ) : null}
+              {showMobileButton ? <SidebarMobileNavButton active={mobileActive} /> : null}
+              <SidebarMoreNavButton
+                pluginsAvailable={pluginsAvailable}
+                showTasksButton={showTasksButton}
+                showArtifactsButton={showArtifactsButton}
+                showSkillsButton={showSkillsButton}
+                showPluginsButton={showPluginsButton}
+                showAutomationsButton={showAutomationsButton}
+                showMobileButton={showMobileButton}
+              />
+            </>
+          )}
         </>
       )}
     </div>
