@@ -67,6 +67,7 @@ const SidebarHeader = React.memo(function SidebarHeader({
         onToggle: () => {
           if (!projectsCollapsed) {
             cancelPendingProjectsReveal()
+            onWorkspaceBoardMenuOpenChange(false)
           }
           toggleCollapsedGroup(PROJECTS_SECTION_GROUP_KEY)
         }
@@ -106,13 +107,15 @@ const SidebarHeader = React.memo(function SidebarHeader({
         )
       }
       actions={
-        <SidebarHeaderActions
-          onWorkspaceBoardMenuOpenChange={onWorkspaceBoardMenuOpenChange}
-          agentsViewActive={agentsViewActive}
-          activityOptionsTarget={activityOptionsTarget}
-          projectScoped={projectScoped}
-          windowScoped={scopedWindow}
-        />
+        projectsCollapsed ? null : (
+          <SidebarHeaderActions
+            onWorkspaceBoardMenuOpenChange={onWorkspaceBoardMenuOpenChange}
+            agentsViewActive={agentsViewActive}
+            activityOptionsTarget={activityOptionsTarget}
+            projectScoped={projectScoped}
+            windowScoped={scopedWindow}
+          />
+        )
       }
     />
   )
