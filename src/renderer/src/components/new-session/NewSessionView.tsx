@@ -183,7 +183,8 @@ export default function NewSessionView({
             baseBranch: selection.baseBranch,
             launchSurface: selection.launchSurface,
             agent: composerOptions.agent,
-            selectedOptions: selection.options,
+            selectedOptions: composerOptions.selectedOptions,
+            selectedModelLabel: composerOptions.selectedModelLabel,
             sessionOptionsSnapshot: composerOptions.snapshot
           })
         )
@@ -200,10 +201,7 @@ export default function NewSessionView({
       runtimeEnvironmentId
     }
   }, [
-    composerOptions.agent,
-    composerOptions.harnessSwitch,
-    composerOptions.snapshot,
-    composerOptions.surface,
+    composerOptions,
     contextWorktreeId,
     hostConnected,
     reportComposerError,
@@ -212,7 +210,6 @@ export default function NewSessionView({
     selection.baseBranch,
     selection.hostId,
     selection.launchSurface,
-    selection.options,
     selection.worktreeMode,
     sendBlockedReason,
     submitting

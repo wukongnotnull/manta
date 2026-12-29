@@ -1,8 +1,14 @@
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { translate } from '@/i18n/i18n'
+import { agentPickerLaunchInputs } from '../../../../shared/agent-launch/picker/agent-launch-picker'
+import {
+  AGENT_CHAT_PERMISSION_MODE_OPTION_ID,
+  isAgentChatPermissionMode
+} from '../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
+import type { SessionOptionDescriptor } from '../../../../shared/native-chat/input/native-chat-session-options'
 import type { Worktree } from '../../../../shared/worktree/types'
 import {
   selectDetectedWorktreesByRepo,
@@ -26,6 +32,43 @@ import type { Repo } from '../../../../shared/repository/repo-types'
 import type { WorktreeCreationRequest } from '@/lib/workspace/creation/pending-worktree-creation'
 
 const WORKTREE_ROUTE_HOST_ANSWER_WAIT_MS = 3_000
+
+function readSnapshotSelectOption(
+  snapshot: readonly SessionOptionDescriptor[],
+  id: string
+): string | undefined {
+  const entry = snapshot.find((item) => item.id === id)
+  return entry?.kind.type === 'select' ? entry.kind.currentValue : undefined
+}
+
+export function resolveNewSessionLaunchInputs(
+  agent: TuiAgent,
+  selectedOptions: Readonly<Record<string, string>>,
+  snapshot: readonly SessionOptionDescriptor[],
+  surface: 'chat' | 'terminal'
+) {
+  const model =
+    selectedOptions.model ??
+    readSnapshotSelectOption(snapshot, 'model') ??
+    snapshot.find((item) => item.category === 'model' && item.kind.type === 'select')?.kind
+      .currentValue
+  const effort = selectedOptions.effort ?? readSnapshotSelectOption(snapshot, 'effort')
+  const rawPermission =
+    selectedOptions[AGENT_CHAT_PERMISSION_MODE_OPTION_ID] ??
+    readSnapshotSelectOption(snapshot, AGENT_CHAT_PERMISSION_MODE_OPTION_ID)
+  const permissionMode =
+    rawPermission && isAgentChatPermissionMode(rawPermission) ? rawPermission : undefined
+
+  return agentPickerLaunchInputs({
+    agent,
+    surface,
+    choices: {
+      ...(model && typeof model === 'string' ? { model } : {}),
+      ...(permissionMode ? { permissionMode } : {}),
+      options: effort && typeof effort === 'string' ? { effort } : {}
+    }
+  })
+}
 
 export async function resolveNewSessionWorktreeLaunchRoute(args: {
   getStore: () => AgentLaunchRouteStore

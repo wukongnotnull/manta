@@ -1,11 +1,6 @@
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { translate } from '@/i18n/i18n'
-import { agentPickerLaunchInputs } from '../../../../shared/agent-launch/picker/agent-launch-picker'
-import {
-  AGENT_CHAT_PERMISSION_MODE_OPTION_ID,
-  isAgentChatPermissionMode
-} from '../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { createNonSecureContextUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
@@ -33,6 +28,7 @@ import { promptSkillRefs } from '../native-chat/composer/editor/native-chat-prom
 import {
   buildTerminalFallbackStartupForNewWorktree,
   resolveExistingWorktreeForNewSession,
+  resolveNewSessionLaunchInputs,
   resolveNewSessionWorktreeLaunchRoute,
   resolvePrimaryWorktreeForNewSession
 } from './resolve-new-session-submit-target'
@@ -41,50 +37,19 @@ import {
   NEW_SESSION_DRAFT_SCOPE_KEY,
   resetNewSessionDraftSelection
 } from './new-session-draft-store'
+import {
+  extractLastSentNewSessionModel,
+  recordLastSentNewSessionModel,
+  type LastSentNewSessionModel
+} from './new-session-last-sent-model'
 import type {
   NewSessionLaunchSurface,
   NewSessionProjectOption,
   NewSessionWorktreeMode
 } from './new-session-selector-types'
 
-function readSnapshotSelectOption(
-  snapshot: readonly SessionOptionDescriptor[],
-  id: string
-): string | undefined {
-  const entry = snapshot.find((item) => item.id === id)
-  return entry?.kind.type === 'select' ? entry.kind.currentValue : undefined
-}
-
-function resolveLaunchInputs(
-  agent: TuiAgent,
-  selectedOptions: Readonly<Record<string, string>>,
-  snapshot: readonly SessionOptionDescriptor[],
-  surface: 'chat' | 'terminal'
-) {
-  const model =
-    selectedOptions.model ??
-    readSnapshotSelectOption(snapshot, 'model') ??
-    snapshot.find((item) => item.category === 'model' && item.kind.type === 'select')?.kind
-      .currentValue
-  const effort = selectedOptions.effort ?? readSnapshotSelectOption(snapshot, 'effort')
-  const rawPermission =
-    selectedOptions[AGENT_CHAT_PERMISSION_MODE_OPTION_ID] ??
-    readSnapshotSelectOption(snapshot, AGENT_CHAT_PERMISSION_MODE_OPTION_ID)
-  const permissionMode =
-    rawPermission && isAgentChatPermissionMode(rawPermission) ? rawPermission : undefined
-
-  return agentPickerLaunchInputs({
-    agent,
-    surface,
-    choices: {
-      ...(model && typeof model === 'string' ? { model } : {}),
-      ...(permissionMode ? { permissionMode } : {}),
-      options: effort && typeof effort === 'string' ? { effort } : {}
-    }
-  })
-}
-
-function clearDraftAfterSubmit(): void {
+function finalizeSubmittedDraft(sentModel: LastSentNewSessionModel): void {
+  recordLastSentNewSessionModel(sentModel)
   updateNativeChatComposerDraft(
     NEW_SESSION_DRAFT_SCOPE_KEY,
     { text: '', document: undefined, images: [] },
@@ -108,7 +73,8 @@ function launchInExistingWorkspace(args: {
   worktreeId: string
   hostId: ExecutionHostId
   surface: ReturnType<typeof resolveEffectiveAgentSurface>
-  launchInputs: ReturnType<typeof resolveLaunchInputs>
+  launchInputs: ReturnType<typeof resolveNewSessionLaunchInputs>
+  sentModel: LastSentNewSessionModel
   prompt: string
   attachments?: StructuredAgentSessionAttachment[]
   skills: readonly AgentJournalSkillRef[]
@@ -140,7 +106,7 @@ function launchInExistingWorkspace(args: {
   if (args.surface === 'terminal' && outcome.surface.kind === 'local-terminal') {
     focusTerminalTabSurface(outcome.surface.tabId)
   }
-  clearDraftAfterSubmit()
+  finalizeSubmittedDraft(args.sentModel)
   return true
 }
 
@@ -155,6 +121,7 @@ export async function submitNewSessionDraft(args: {
   launchSurface?: NewSessionLaunchSurface
   agent: TuiAgent
   selectedOptions: Readonly<Record<string, string>>
+  selectedModelLabel?: string
   sessionOptionsSnapshot: readonly SessionOptionDescriptor[]
 }): Promise<boolean> {
   const {
@@ -168,6 +135,7 @@ export async function submitNewSessionDraft(args: {
     launchSurface = 'default',
     agent,
     selectedOptions,
+    selectedModelLabel,
     sessionOptionsSnapshot
   } = args
 
@@ -199,7 +167,18 @@ export async function submitNewSessionDraft(args: {
   const state = useAppStore.getState()
   const surface: 'chat' | 'terminal' =
     launchSurface !== 'default' ? launchSurface : resolveEffectiveAgentSurface(state.settings)
-  const launchInputs = resolveLaunchInputs(agent, selectedOptions, sessionOptionsSnapshot, surface)
+  const launchInputs = resolveNewSessionLaunchInputs(
+    agent,
+    selectedOptions,
+    sessionOptionsSnapshot,
+    surface
+  )
+  const sentModel = extractLastSentNewSessionModel({
+    agent,
+    selectedOptions,
+    sessionOptionsSnapshot,
+    selectedModelLabel
+  })
 
   if (projectOption.selection.kind === 'folder-workspace') {
     const folderWorkspaceId = projectOption.selection.folderWorkspaceId
@@ -211,6 +190,7 @@ export async function submitNewSessionDraft(args: {
       hostId,
       surface,
       launchInputs,
+      sentModel,
       prompt: projectedText,
       attachments: structuredAttachments,
       skills: skillRefs
@@ -272,7 +252,7 @@ export async function submitNewSessionDraft(args: {
       })
     }
 
-    clearDraftAfterSubmit()
+    finalizeSubmittedDraft(sentModel)
     return true
   }
 
@@ -302,6 +282,7 @@ export async function submitNewSessionDraft(args: {
     hostId,
     surface,
     launchInputs,
+    sentModel,
     prompt: projectedText,
     attachments: structuredAttachments,
     skills: skillRefs

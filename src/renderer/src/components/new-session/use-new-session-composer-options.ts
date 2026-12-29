@@ -13,7 +13,10 @@ import type {
   SessionOptionDescriptor,
   SessionOptionsSurface
 } from '../../../../shared/native-chat/input/native-chat-session-options'
-import { structuredLaunchSeedOptions } from '../../../../shared/native-chat/input/session-options/native-chat-session-option-defaults'
+import {
+  seededPermissionMode,
+  structuredLaunchSeedOptions
+} from '../../../../shared/native-chat/input/session-options/native-chat-session-option-defaults'
 import { structuredAgentSessionTargetForHost } from '@/runtime/native-chat/session-ownership/structured-agent-session-owner'
 import { toRuntimeWorktreeSelector } from '@/runtime/rpc/targets/runtime-worktree-selector'
 import { firstFrameOptionState } from '@/components/native-chat/session/options/structured/structured-agent-session-option-first-frame'
@@ -26,6 +29,10 @@ import {
 } from '@/lib/agent-session/launch/inventory/agent-detection-target-inventory'
 import { worktreeLaunchWorkspace } from '@/lib/agent-session/launch/routing/agent-launch-route-input'
 import { setNewSessionDraftOptionValue } from './new-session-draft-store'
+import {
+  resolveNewSessionModelDefaults,
+  useLastSentNewSessionModel
+} from './new-session-last-sent-model'
 import { useNewSessionHarnessSwitch } from './use-new-session-harness-switch'
 import { useNewSessionModelCatalog } from './use-new-session-model-catalog'
 
@@ -53,12 +60,15 @@ export function useNewSessionComposerOptions({
   hostConnected: boolean
 }): {
   agent: TuiAgent
+  selectedOptions: Readonly<Record<string, string>>
+  selectedModelLabel?: string
   surface: SessionOptionsSurface
   snapshot: SessionOptionDescriptor[]
   harnessSwitch: NativeChatHarnessSwitchControl | null
 } {
   const settings = useAppStoreKey('settings')
   const globalDetectedAgents = useAppStoreKey('detectedAgentIds')
+  const lastSentModel = useLastSentNewSessionModel()
   const [detectedForWorkspace, setDetectedForWorkspace] = useState<readonly TuiAgent[] | null>(null)
   const [demand, setDemand] = useState(0)
 
@@ -107,15 +117,27 @@ export function useNewSessionComposerOptions({
     [hostId, settings, worktreeId]
   )
 
-  const agent: TuiAgent = useMemo(() => {
-    if (
-      selectedAgent &&
-      (!offeredAgentIds || offeredAgentIds.size === 0 || offeredAgentIds.has(selectedAgent))
-    ) {
-      return selectedAgent
-    }
-    return fallbackAgent
-  }, [fallbackAgent, offeredAgentIds, selectedAgent])
+  const resolvedDefaults = useMemo(
+    () =>
+      resolveNewSessionModelDefaults({
+        selectedAgent,
+        selectedOptions,
+        selectedModelLabel,
+        lastSent: lastSentModel,
+        offeredAgentIds,
+        fallbackAgent
+      }),
+    [
+      fallbackAgent,
+      lastSentModel,
+      offeredAgentIds,
+      selectedAgent,
+      selectedModelLabel,
+      selectedOptions
+    ]
+  )
+  const agent = resolvedDefaults.agent
+  const effectiveSelectedOptions = resolvedDefaults.selectedOptions
 
   const target = useMemo(
     () => (hostConnected ? structuredAgentSessionTargetForHost(hostId) : null),
@@ -126,23 +148,35 @@ export function useNewSessionComposerOptions({
     () => (target?.kind === 'local' ? structuredLaunchSeedOptions(settings, agent) : undefined),
     [agent, settings, target?.kind]
   )
+  const effectiveLaunchSeed = useMemo(() => {
+    if (!launchSeed) {
+      return undefined
+    }
+    if (
+      effectiveSelectedOptions.model !== undefined &&
+      effectiveSelectedOptions.model !== launchSeed.model
+    ) {
+      return seededPermissionMode(launchSeed)
+    }
+    return launchSeed
+  }, [effectiveSelectedOptions.model, launchSeed])
   const seed = useMemo(
     () =>
       target
         ? firstFrameOptionState(agent, target, {
             newLaunch: true,
             ...(worktreeId ? { worktree: toRuntimeWorktreeSelector(worktreeId) } : {}),
-            seedsModel: launchSeed?.model !== undefined
+            seedsModel: (effectiveSelectedOptions.model ?? effectiveLaunchSeed?.model) !== undefined
           })
         : null,
-    [agent, launchSeed?.model, target, worktreeId]
+    [agent, effectiveLaunchSeed?.model, effectiveSelectedOptions.model, target, worktreeId]
   )
   const state = useNewSessionModelCatalog({
     agent,
     target,
     seed,
     worktreeId,
-    selectedModelOption: selectedOptions.model ?? launchSeed?.model,
+    selectedModelOption: effectiveSelectedOptions.model ?? effectiveLaunchSeed?.model,
     cacheKey,
     demand
   })
@@ -150,11 +184,28 @@ export function useNewSessionComposerOptions({
     () =>
       state
         ? structuredAgentSessionShownSnapshot(
-            structuredAgentSessionOptionView(state, launchSeed, selectedOptions)
+            structuredAgentSessionOptionView(state, effectiveLaunchSeed, effectiveSelectedOptions)
           )
         : [],
-    [launchSeed, selectedOptions, state]
+    [effectiveLaunchSeed, effectiveSelectedOptions, state]
   )
+  const snapshotHasSelectedModelLabel = useMemo(() => {
+    const modelId = effectiveSelectedOptions.model
+    if (!modelId) {
+      return false
+    }
+    const modelDescriptor = snapshot.find((item) => item.id === 'model')
+    return (
+      modelDescriptor?.kind.type === 'select' &&
+      modelDescriptor.kind.choices.some((choice) => choice.value === modelId)
+    )
+  }, [effectiveSelectedOptions.model, snapshot])
+  const effectiveModelLabel =
+    selectedAgent !== null
+      ? resolvedDefaults.modelLabel
+      : snapshotHasSelectedModelLabel
+        ? undefined
+        : resolvedDefaults.modelLabel
   const surface = useMemo<SessionOptionsSurface>(
     () => ({
       getSnapshot: () => snapshot,
@@ -175,8 +226,18 @@ export function useNewSessionComposerOptions({
     agent,
     target,
     worktreeId,
-    selectedModelLabel
+    selectedModelLabel: effectiveModelLabel
   })
 
-  return { agent, surface, snapshot, harnessSwitch }
+  return useMemo(
+    () => ({
+      agent,
+      selectedOptions: effectiveSelectedOptions,
+      selectedModelLabel: effectiveModelLabel,
+      surface,
+      snapshot,
+      harnessSwitch
+    }),
+    [agent, effectiveModelLabel, effectiveSelectedOptions, harnessSwitch, snapshot, surface]
+  )
 }
