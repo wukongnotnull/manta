@@ -40,6 +40,7 @@ import { NewSessionSelectorBar } from './NewSessionSelectorBar'
 import { useNewSessionComposerOptions } from './use-new-session-composer-options'
 import { useNewSessionViewState } from './use-new-session-view-state'
 import { submitNewSessionDraft } from './submit-new-session-draft'
+import { resolveEffectiveAgentSurface } from '@/lib/agent-session/launch/native-chat-provider-choice'
 
 async function runWithSubmittingFlag(
   setSubmitting: (next: boolean) => void,
@@ -100,6 +101,13 @@ export default function NewSessionView({
     selectedModelLabel: selection.modelLabel,
     hostConnected
   })
+
+  // The launch uses the draft's terminal override or falls back to the default surface setting;
+  // the Send button's icon previews that same destination.
+  const settingsDefaultSurface = useAppStoreKey('settings', (settings) =>
+    resolveEffectiveAgentSurface(settings)
+  )
+  const sendSurface = selection.launchSurface === 'terminal' ? 'terminal' : settingsDefaultSurface
 
   const selectAddedProjectRepo = useCallback((repoId: string): void => {
     const addedRepo = useAppStore.getState().repos.find((candidate) => candidate.id === repoId)
@@ -383,7 +391,7 @@ export default function NewSessionView({
                         notices={notices}
                         composerHeader={selectorBar}
                         hideWorkspaceFooter
-                        sendSurface={selection.launchSurface}
+                        sendSurface={sendSurface}
                       />
                     </div>
                   </div>
