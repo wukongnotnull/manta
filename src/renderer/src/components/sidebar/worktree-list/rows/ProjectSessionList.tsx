@@ -37,6 +37,7 @@ import { useFocusedAgentPaneKey } from '../../workspace-card/activity/focused-ag
 import { activateWorktreeAgentPane } from '../../workspace-card/activity/use-worktree-agent-activation'
 import { MiddleTruncatedLabel } from './MiddleTruncatedLabel'
 import {
+  resolveProjectSessionPrimaryTitle,
   resolveProjectSessionRowPresentation,
   splitMiddleTruncateLabel
 } from './project-session-row-presentation'
@@ -73,7 +74,11 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
   )
   const { name: conversationName, forked } = useAgentRowConversationNaming(row)
   const promptText = getAgentRowPrimaryText(row.entry)
-  const primaryTitle = conversationName ?? promptText
+  const primaryTitle = resolveProjectSessionPrimaryTitle({
+    conversationName,
+    promptText,
+    agentType: row.agentType
+  })
   const { statusSummary, needsAttention, agentLabel, worktreeName, branchName, isFolderWorkspace } =
     resolveProjectSessionRowPresentation({
       row,

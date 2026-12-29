@@ -6,6 +6,7 @@ import { folderWorkspaceRepoId } from '../../../../../../shared/folder-workspace
 import type { AgentStatusEntry } from '../../../../../../shared/agent-status/contracts/agent-status-types'
 import type { TerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-types'
 import {
+  resolveProjectSessionPrimaryTitle,
   resolveProjectSessionRowPresentation,
   splitMiddleTruncateLabel
 } from './project-session-row-presentation'
@@ -50,6 +51,46 @@ function makeRow(overrides?: {
     startedAt: entry.stateStartedAt
   }
 }
+
+describe('resolveProjectSessionPrimaryTitle', () => {
+  it('falls back to prompt or agent label when a terminal launch has no conversation name yet', () => {
+    expect(
+      resolveProjectSessionPrimaryTitle({
+        conversationName: null,
+        promptText: '',
+        agentType: 'claude'
+      })
+    ).toBe('Claude')
+    expect(
+      resolveProjectSessionPrimaryTitle({
+        conversationName: null,
+        promptText: '   ',
+        agentType: 'codex'
+      })
+    ).toBe('Codex')
+    expect(
+      resolveProjectSessionPrimaryTitle({
+        conversationName: '   ',
+        promptText: 'Fix the sidebar',
+        agentType: 'devin'
+      })
+    ).toBe('Fix the sidebar')
+    expect(
+      resolveProjectSessionPrimaryTitle({
+        conversationName: null,
+        promptText: '',
+        agentType: 'unknown'
+      })
+    ).toBe('Agent')
+    expect(
+      resolveProjectSessionPrimaryTitle({
+        conversationName: 'Fix the sidebar',
+        promptText: '',
+        agentType: 'claude'
+      })
+    ).toBe('Fix the sidebar')
+  })
+})
 
 describe('resolveProjectSessionRowPresentation', () => {
   it('prioritizes verdict, tool preview, assistant reply, active state, and fallback prompt', () => {
@@ -155,6 +196,42 @@ describe('resolveProjectSessionRowPresentation', () => {
       t: passthroughTranslate
     })
     expect(promptFallback.statusSummary).toBe('Count active worktrees')
+
+    const emptyLaunch = resolveProjectSessionRowPresentation({
+      row: makeRow({
+        state: 'idle',
+        entry: { state: 'working', prompt: '' }
+      }),
+      worktree,
+      primaryTitle: 'Claude',
+      promptText: '',
+      t: passthroughTranslate
+    })
+    expect(emptyLaunch.statusSummary).toBe('Idle')
+
+    const sessionBoundaryLaunch = resolveProjectSessionRowPresentation({
+      row: makeRow({
+        state: 'done',
+        entry: { state: 'done', prompt: '', sessionBoundary: true }
+      }),
+      worktree,
+      primaryTitle: 'Devin',
+      promptText: '',
+      t: passthroughTranslate
+    })
+    expect(sessionBoundaryLaunch.statusSummary).toBe('Idle')
+
+    const emptyDoneTurn = resolveProjectSessionRowPresentation({
+      row: makeRow({
+        state: 'done',
+        entry: { state: 'done', prompt: '' }
+      }),
+      worktree,
+      primaryTitle: 'Claude',
+      promptText: '',
+      t: passthroughTranslate
+    })
+    expect(emptyDoneTurn.statusSummary).toBe('Done')
   })
 
   it('extracts cross-platform worktree name and branch name, preserving both when identical', () => {

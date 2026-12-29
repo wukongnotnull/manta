@@ -22,6 +22,26 @@ export type ProjectSessionRowPresentation = {
 const MIDDLE_TRUNCATE_MIN_COLS = 12
 const MIDDLE_TRUNCATE_TAIL_COLS = 7
 
+export function resolveProjectSessionPrimaryTitle({
+  conversationName,
+  promptText,
+  agentType
+}: {
+  conversationName: string | null
+  promptText: string
+  agentType: Parameters<typeof formatAgentTypeLabel>[0]
+}): string {
+  const named = conversationName?.trim()
+  if (named) {
+    return named
+  }
+  const prompt = promptText.trim()
+  if (prompt) {
+    return prompt
+  }
+  return formatAgentTypeLabel(agentType)
+}
+
 function charDisplayColumns(char: string): number {
   const codePoint = char.codePointAt(0) ?? 0
   return codePoint > 0x2e7f ? 2 : 1
@@ -104,6 +124,12 @@ function resolveStatusSummary({
   const normalizedPrompt = collapseWhitespace(promptText)
   if (normalizedPrompt && normalizeComparable(normalizedPrompt) !== normalizedTitle) {
     return { statusSummary: normalizedPrompt, needsAttention }
+  }
+  if (!normalizedPrompt) {
+    // Session boundaries (start/resume/clear) are idle rather than completed turns.
+    const fallbackState =
+      dotState === 'done' && row.entry.sessionBoundary === true ? 'idle' : dotState
+    return { statusSummary: agentStateLabel(fallbackState, t), needsAttention }
   }
 
   return { statusSummary: null, needsAttention }

@@ -226,3 +226,148 @@ export const runningDots = defineFixture({
     </ConfirmationDialogProvider>
   )
 })
+
+const terminalLaunchTabId = 'terminal-launch-devin'
+const terminalLaunchLeafId = '11111111-1111-4111-8111-111111111111'
+const terminalLaunchPaneKey = `${terminalLaunchTabId}:${terminalLaunchLeafId}`
+const terminalWorkingTabId = 'terminal-launch-claude'
+const terminalWorkingLeafId = '22222222-2222-4222-8222-222222222222'
+const terminalWorkingPaneKey = `${terminalWorkingTabId}:${terminalWorkingLeafId}`
+
+const terminalLaunchStore: Partial<AppState> = {
+  activeView: 'terminal',
+  activeWorktreeId: mainWorktree.id,
+  activeWorkspaceKey: worktreeWorkspaceKey(mainWorktree.id),
+  activeTabType: 'terminal',
+  activeTabId: terminalLaunchTabId,
+  tabsByWorktree: {
+    [mainWorktree.id]: [
+      {
+        id: terminalLaunchTabId,
+        ptyId: 'pty-devin-1',
+        worktreeId: mainWorktree.id,
+        title: 'Devin',
+        defaultTitle: 'Terminal 1',
+        customTitle: null,
+        color: null,
+        sortOrder: 0,
+        createdAt: now - 5_000
+      },
+      {
+        id: terminalWorkingTabId,
+        ptyId: 'pty-claude-1',
+        worktreeId: mainWorktree.id,
+        title: 'Claude Code',
+        defaultTitle: 'Terminal 2',
+        customTitle: null,
+        color: null,
+        sortOrder: 1,
+        createdAt: now - 10_000
+      }
+    ]
+  },
+  ptyIdsByTabId: {
+    [terminalLaunchTabId]: ['pty-devin-1'],
+    [terminalWorkingTabId]: ['pty-claude-1']
+  },
+  terminalLayoutsByTabId: {
+    [terminalLaunchTabId]: {
+      root: { type: 'leaf', leafId: terminalLaunchLeafId },
+      activeLeafId: terminalLaunchLeafId,
+      expandedLeafId: null
+    },
+    [terminalWorkingTabId]: {
+      root: { type: 'leaf', leafId: terminalWorkingLeafId },
+      activeLeafId: terminalWorkingLeafId,
+      expandedLeafId: null
+    }
+  },
+  unifiedTabsByWorktree: {
+    [mainWorktree.id]: [
+      {
+        id: terminalLaunchTabId,
+        entityId: terminalLaunchTabId,
+        worktreeId: mainWorktree.id,
+        groupId: `group-${mainWorktree.id}`,
+        contentType: 'terminal',
+        label: 'Terminal 1',
+        customLabel: null,
+        color: null,
+        sortOrder: 0,
+        createdAt: now - 5_000
+      },
+      {
+        id: terminalWorkingTabId,
+        entityId: terminalWorkingTabId,
+        worktreeId: mainWorktree.id,
+        groupId: `group-${mainWorktree.id}`,
+        contentType: 'terminal',
+        label: 'Terminal 2',
+        customLabel: null,
+        color: null,
+        sortOrder: 1,
+        createdAt: now - 10_000
+      }
+    ]
+  },
+  groupsByWorktree: {
+    [mainWorktree.id]: [
+      makeTabGroup({
+        id: `group-${mainWorktree.id}`,
+        worktreeId: mainWorktree.id,
+        activeTabId: terminalLaunchTabId,
+        tabOrder: [terminalLaunchTabId, terminalWorkingTabId]
+      })
+    ]
+  },
+  activeGroupIdByWorktree: {
+    [mainWorktree.id]: `group-${mainWorktree.id}`
+  },
+  agentStatusByPaneKey: acceptedAgentStatuses([
+    [
+      terminalLaunchPaneKey,
+      {
+        state: 'done',
+        sessionBoundary: true,
+        prompt: '',
+        updatedAt: now - 2_000,
+        stateStartedAt: now - 5_000,
+        agentType: 'devin',
+        paneKey: terminalLaunchPaneKey,
+        tabId: terminalLaunchTabId,
+        worktreeId: mainWorktree.id,
+        stateHistory: []
+      }
+    ],
+    [
+      terminalWorkingPaneKey,
+      {
+        state: 'working',
+        prompt: '',
+        updatedAt: now - 1_000,
+        stateStartedAt: now - 10_000,
+        agentType: 'claude',
+        paneKey: terminalWorkingPaneKey,
+        tabId: terminalWorkingTabId,
+        worktreeId: mainWorktree.id,
+        stateHistory: []
+      }
+    ]
+  ]),
+  acknowledgedAgentsByPaneKey: {
+    [terminalLaunchPaneKey]: now,
+    [terminalWorkingPaneKey]: now
+  }
+}
+
+export const terminalLaunch = defineFixture({
+  width: 300,
+  store: terminalLaunchStore,
+  render: () => (
+    <ConfirmationDialogProvider>
+      <div className="bg-worktree-sidebar py-1 text-worktree-sidebar-foreground">
+        <ProjectSessionList worktrees={[mainWorktree]} />
+      </div>
+    </ConfirmationDialogProvider>
+  )
+})
