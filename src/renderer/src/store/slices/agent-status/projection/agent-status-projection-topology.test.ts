@@ -298,7 +298,7 @@ it('excludes agents launched in side-panel embedded terminals from the workspace
         prompt: 'Run tests',
         agentType: 'claude'
       },
-      timing: { updatedAt: Date.now() }
+      timing: { updatedAt: FIXED_UPDATED_AT }
     })
   })
 
