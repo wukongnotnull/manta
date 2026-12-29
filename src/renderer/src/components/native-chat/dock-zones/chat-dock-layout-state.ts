@@ -286,3 +286,11 @@ export function dockTabCount(layout: ChatDockLayout): number {
 export function shouldShowDockLauncher(layout: ChatDockLayout): boolean {
   return layout.visible && layout.launcherSummoned && dockTabCount(layout) === 0
 }
+
+/** Whether any dock zone or the summoned empty launcher is currently shown on screen. */
+export function isDockOnScreen(layout: ChatDockLayout | undefined): boolean {
+  if (!layout || !layout.visible) {
+    return false
+  }
+  return dockTabCount(layout) > 0 || layout.launcherSummoned
+}

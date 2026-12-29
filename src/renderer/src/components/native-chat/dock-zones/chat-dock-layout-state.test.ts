@@ -3,6 +3,7 @@ import {
   canMoveDockTabToZone,
   closeDockTab,
   dockTabCount,
+  isDockOnScreen,
   moveDockTab,
   openDockKind,
   reorderDockTab,
@@ -137,14 +138,19 @@ describe('chat dock layout state machine', () => {
   it('passive emptying dismisses the launcher until the next explicit summon', () => {
     const summoned = setDockVisible(EMPTY_CHAT_DOCK_LAYOUT, true)
     expect(shouldShowDockLauncher(summoned)).toBe(true)
+    expect(isDockOnScreen(summoned)).toBe(true)
     const withTab = openDockKind(summoned, 'terminal')
     expect(withTab.launcherSummoned).toBe(false)
+    expect(isDockOnScreen(withTab)).toBe(true)
+    expect(isDockOnScreen(setDockVisible(withTab, false))).toBe(false)
     const emptied = closeDockTab(withTab, 'terminal')
     expect(dockTabCount(emptied)).toBe(0)
     expect(emptied.visible).toBe(true)
     expect(shouldShowDockLauncher(emptied)).toBe(false)
+    expect(isDockOnScreen(emptied)).toBe(false)
     const resummoned = setDockVisible(setDockVisible(emptied, false), true)
     expect(shouldShowDockLauncher(resummoned)).toBe(true)
+    expect(isDockOnScreen(resummoned)).toBe(true)
     // Re-asserting visibility without hiding first also answers as a fresh summon.
     expect(shouldShowDockLauncher(setDockVisible(emptied, true))).toBe(true)
   })

@@ -11,6 +11,7 @@ import type { BotGroup } from '../../../../shared/bots/bot-group'
 import { botGroupFaces } from '../../../../shared/bots/bot-group-face-layout'
 import { NativeChatSettingsButton } from '../native-chat/appearance/NativeChatSettingsButton'
 import { ChatHeaderSidebarSpacer } from '../native-chat/dock-zones/chat-dock-leading-corner'
+import { isDockOnScreen } from '../native-chat/dock-zones/chat-dock-layout-state'
 import { BOT_GROUP_DEFAULT_SIDE_PANEL_KINDS } from '../native-chat/side-panel/native-chat-side-panel-kinds'
 import { BotGroupFaces } from './BotGroupFaces'
 import './home-chat/bot-home-banner.css'
@@ -48,10 +49,8 @@ export function BotGroupPaneHeader({
   }, [group, bots])
   const documentDark = useDocumentDarkTheme()
   const dockLayout = useAppStoreEntry('chatDockLayoutBySessionId', dockSessionKey)
-  const dockVisible = dockLayout?.visible ?? false
   const dockEmpty = !dockLayout?.zones || Object.keys(dockLayout.zones).length === 0
-  const dockBareLauncher = dockVisible && dockEmpty && dockLayout?.launcherSummoned === true
-  const dockToggleShown = !dockVisible || (dockEmpty && !dockBareLauncher)
+  const dockToggleShown = !isDockOnScreen(dockLayout)
   const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
 
   const openGroupHome = (): void => {

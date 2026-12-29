@@ -31,6 +31,7 @@ import { NativeChatPaneFileDropSurface } from '@/components/native-chat/attachme
 import { NATIVE_CHAT_APPEARANCE_ROOT_CLASS } from '@/components/native-chat/appearance/native-chat-appearance-style'
 import { useNativeChatStoreAppearanceStyle } from '@/components/native-chat/appearance/use-native-chat-store-appearance-style'
 import { ChatDockSurface } from '@/components/native-chat/dock-zones/ChatDockSurface'
+import { isDockOnScreen } from '@/components/native-chat/dock-zones/chat-dock-layout-state'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
 import { ChatHeaderSidebarSpacer } from '@/components/native-chat/dock-zones/chat-dock-leading-corner'
@@ -255,8 +256,8 @@ export default function NewSessionView({
     selectedHostOption !== null &&
     (selectedHostOption.isConnecting || connectingHostId === selectedHostOption.hostId)
   const draftDockSessionKey = 'new-session'
-  const dockVisible =
-    useAppStoreEntry('chatDockLayoutBySessionId', draftDockSessionKey)?.visible ?? false
+  const dockLayout = useAppStoreEntry('chatDockLayoutBySessionId', draftDockSessionKey)
+  const dockToggleShown = !isDockOnScreen(dockLayout)
   const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
 
   return (
@@ -283,13 +284,13 @@ export default function NewSessionView({
                 worktreeId={contextWorktreeId ?? null}
                 reserveCollapsedSidebarHeaderSpace={reserveHeaderSpace}
               >
-                <div className="relative flex min-w-0 flex-1 flex-col">
+                <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
                   <div
                     data-pane-window-header=""
                     className="absolute inset-x-0 top-0 z-20 flex h-[var(--orca-pane-title-height)] items-center px-2"
                   >
                     <ChatHeaderSidebarSpacer reserve={reserveHeaderSpace} />
-                    {!dockVisible ? (
+                    {dockToggleShown ? (
                       <div className="ml-auto flex shrink-0 items-center">
                         <Tooltip>
                           <TooltipTrigger asChild>
@@ -313,8 +314,8 @@ export default function NewSessionView({
                       </div>
                     ) : null}
                   </div>
-                  <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-3 pb-12 sm:px-6">
-                    <div className="mt-[calc(var(--orca-pane-title-height)+14cqh)] w-full max-w-[680px]">
+                  <div className="scrollbar-sleek flex min-h-0 flex-1 flex-col items-center justify-center-safe overflow-y-auto px-3 py-6 sm:px-6">
+                    <div className="w-full max-w-[680px]">
                       <div className="mb-5 text-center">
                         <h1 className="font-prose text-[38px] leading-[1.2] font-normal text-balance text-chat-foreground-strong">
                           {t('components.newSession.heading', 'What’s up next?')}

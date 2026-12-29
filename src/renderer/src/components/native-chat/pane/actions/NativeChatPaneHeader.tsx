@@ -32,6 +32,7 @@ import {
 } from '../../../tab-group/split-view/SessionSplitPaneControls'
 import { NativeChatStartedInStrip } from '../NativeChatStartedInStrip'
 import { ChatHeaderSidebarSpacer } from '../../dock-zones/chat-dock-leading-corner'
+import { isDockOnScreen } from '../../dock-zones/chat-dock-layout-state'
 import { useReserveCollapsedSidebarHeaderSpace } from './use-reserve-collapsed-sidebar-header-space'
 
 const HEADER_STYLE: React.CSSProperties & Record<'--orca-pane-title-bg', string> = {
@@ -85,11 +86,8 @@ export function NativeChatPaneHeader({
   const [activityOpen, setActivityOpen] = useNativeChatActivityOpen()
   const dockSessionKey = useContext(NativeChatViewTabContext)?.conversation ?? null
   const dockLayout = useAppStoreEntry('chatDockLayoutBySessionId', dockSessionKey)
-  const dockVisible = dockLayout?.visible ?? false
   const dockEmpty = !dockLayout?.zones || Object.keys(dockLayout.zones).length === 0
-  const dockBareLauncher = dockVisible && dockEmpty && dockLayout?.launcherSummoned === true
-  const dockToggleShown =
-    dockSessionKey !== null && (!dockVisible || (dockEmpty && !dockBareLauncher))
+  const dockToggleShown = dockSessionKey !== null && !isDockOnScreen(dockLayout)
   const inSplit = useAppStoreFields(
     ['groupsByWorktree', 'layoutByWorktree', ...WORKSPACE_SPLIT_KEYS],
     (state) => hasSplitPanes(state, worktreeId)

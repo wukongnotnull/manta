@@ -1,6 +1,7 @@
 import {
   DOCK_ZONE_IDS,
   EMPTY_CHAT_DOCK_LAYOUT,
+  isDockOnScreen,
   type NativeChatSidePanelKind
 } from '@/components/native-chat/dock-zones/chat-dock-layout-state'
 import { focusedChatDockSessionKey } from '@/components/native-chat/dock-zones/chat-dock-session-key'
@@ -22,13 +23,12 @@ function dockKindActive(sessionKey: string, kind: NativeChatSidePanelKind): bool
   })
 }
 
-function dockVisible(sessionKey: string): boolean {
-  return (useAppStore.getState().chatDockLayoutBySessionId[sessionKey] ?? EMPTY_CHAT_DOCK_LAYOUT)
-    .visible
+function dockShown(sessionKey: string): boolean {
+  return isDockOnScreen(useAppStore.getState().chatDockLayoutBySessionId[sessionKey])
 }
 
 function toggleDockKind(sessionKey: string, kind: NativeChatSidePanelKind): void {
-  if (dockVisible(sessionKey) && dockKindActive(sessionKey, kind)) {
+  if (dockShown(sessionKey) && dockKindActive(sessionKey, kind)) {
     appStoreActions.setChatDockVisible(sessionKey, false)
     return
   }
@@ -54,7 +54,7 @@ export function createNativeChatSidePanelShortcuts(
       () =>
         claim('sidebar.right.toggle', () =>
           withFocusedChat((sessionKey) =>
-            appStoreActions.setChatDockVisible(sessionKey, !dockVisible(sessionKey))
+            appStoreActions.setChatDockVisible(sessionKey, !dockShown(sessionKey))
           )
         )
     ],
