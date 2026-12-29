@@ -4293,29 +4293,62 @@ html.native-shell .app-layout {
   grid-template-rows: 1fr;
 }
 
-/* manta-ui clay primitive; 6fps steps avoid continuous compositing. */
+/* manta-ui clay breathing indicator: compact core + restrained concentric halo (compositor-only). */
 @keyframes status-dot-clay-breathe {
   0%,
   100% {
-    opacity: 0.64;
-    transform: scale(0.86);
+    opacity: 0.35;
+    transform: scale(0.72);
   }
-  50% {
+  45% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes status-dot-clay-halo {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  45% {
     opacity: 1;
     transform: scale(1);
   }
 }
 
 .status-dot {
+  position: relative;
   display: inline-block;
   width: 6px;
   height: 6px;
   border-radius: 50%;
 }
 
-.status-dot[data-kind='clay'] {
+.status-dot[data-kind='clay']::before,
+.status-dot[data-kind='clay']::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.status-dot[data-kind='clay']::before {
+  inset: -3.5px;
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--cds-clay) 42%, transparent) 0%,
+    color-mix(in srgb, var(--cds-clay) 24%, transparent) 58%,
+    transparent 100%
+  );
+  animation: status-dot-clay-halo 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) -1.68s infinite;
+}
+
+.status-dot[data-kind='clay']::after {
+  inset: 0;
   background: var(--cds-clay);
-  animation: status-dot-clay-breathe 3s steps(9, end) infinite;
+  animation: status-dot-clay-breathe 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
 /* Keep rotation on the compositor: JS style writes caused typing stalls (#12359). */
@@ -4450,7 +4483,9 @@ html.native-shell .app-layout {
 
 /* Offscreen subtrees pause their loops; spinners drop their animation instead so reveal re-anchors phase. */
 [data-animation-offscreen],
-[data-animation-offscreen] * {
+[data-animation-offscreen] *,
+[data-animation-offscreen] .status-dot::before,
+[data-animation-offscreen] .status-dot::after {
   animation-play-state: paused;
 }
 
@@ -4489,6 +4524,8 @@ html.native-shell .app-layout {
 [data-row-offscreen] .animate-spin,
 [data-row-offscreen] .animate-pulse,
 [data-row-offscreen] .status-dot,
+[data-row-offscreen] .status-dot::before,
+[data-row-offscreen] .status-dot::after,
 [data-row-offscreen] .shimmer:not(.shimmer-once) {
   animation-play-state: paused;
 }
@@ -4501,8 +4538,15 @@ html.native-shell .app-layout {
   .animate-spin,
   .animate-pulse,
   .status-dot,
+  .status-dot::before,
+  .status-dot::after,
   .worker-dock-dot-grid > * {
     animation: none;
+  }
+
+  .status-dot[data-kind='clay']::before {
+    opacity: 0.55;
+    transform: scale(0.85);
   }
 }
 
