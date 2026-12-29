@@ -41,6 +41,12 @@ function pruneEmptyZones(zones: ChatDockLayout['zones']): ChatDockLayout['zones'
   return next
 }
 
+function pruneExpandedZone(layout: ChatDockLayout): ChatDockLayout {
+  return layout.expandedZone !== null && !layout.zones[layout.expandedZone]
+    ? { ...layout, expandedZone: null }
+    : layout
+}
+
 function findTabZone(layout: ChatDockLayout, tabId: string): DockZoneId | undefined {
   return DOCK_ZONE_IDS.find((zone) => layout.zones[zone]?.tabs.some((tab) => tab.id === tabId))
 }
@@ -63,7 +69,7 @@ function putTab(layout: ChatDockLayout, zone: DockZoneId, tab: ChatDockTab): Cha
   const target = layout.zones[zone]
   const kept = target ? withoutTab(target, tab.id).tabs : []
   zones[zone] = { tabs: [...kept, tab], activeTabId: tab.id }
-  return { ...layout, zones: pruneEmptyZones(zones) }
+  return pruneExpandedZone({ ...layout, zones: pruneEmptyZones(zones) })
 }
 
 /**
@@ -181,7 +187,11 @@ export function closeDockTab(layout: ChatDockLayout, tabId: string): ChatDockLay
   }
   const zones = pruneEmptyZones({ ...layout.zones, [source]: withoutTab(state, tabId) })
   const emptied = !DOCK_ZONE_IDS.some((zone) => zones[zone])
-  return { ...layout, zones, launcherSummoned: emptied ? false : layout.launcherSummoned }
+  return pruneExpandedZone({
+    ...layout,
+    zones,
+    launcherSummoned: emptied ? false : layout.launcherSummoned
+  })
 }
 
 export function closeOtherDockTabs(layout: ChatDockLayout, tabId: string): ChatDockLayout {
@@ -204,7 +214,11 @@ export function closeAllDockTabs(layout: ChatDockLayout, zone: DockZoneId): Chat
   const zones = { ...layout.zones }
   delete zones[zone]
   const emptied = !DOCK_ZONE_IDS.some((z) => zones[z])
-  return { ...layout, zones, launcherSummoned: emptied ? false : layout.launcherSummoned }
+  return pruneExpandedZone({
+    ...layout,
+    zones,
+    launcherSummoned: emptied ? false : layout.launcherSummoned
+  })
 }
 
 export function reorderDockTab(

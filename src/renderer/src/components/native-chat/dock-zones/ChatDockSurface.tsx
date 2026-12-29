@@ -33,7 +33,6 @@ import {
   type DockZoneId
 } from './chat-dock-layout-state'
 import { DockZone } from './DockZone'
-import { CollapsedSidebarHeaderSpacer } from '@/app-shell/chrome/CollapsedSidebarHeaderSpacer'
 import {
   ChatDockCoversLeadingCornerContext,
   dockLeadingCornerZone
@@ -226,12 +225,9 @@ export function ChatDockSurface({
   const launcher = shouldShowDockLauncher(layout)
   // Why: an expanded zone hides the chat, so one that draws nothing must not count.
   const expandedZone =
-    layout.visible &&
-    layout.expandedZone !== null &&
-    (layout.zones[layout.expandedZone] || (launcher && layout.expandedZone === 'side'))
+    layout.visible && layout.expandedZone !== null && layout.zones[layout.expandedZone]
       ? layout.expandedZone
       : null
-  const launcherExpanded = expandedZone === 'side'
   const leadingZone = dockLeadingCornerZone(layout, expandedZone)
   const openZones = DOCK_ZONE_IDS.filter((zone) => layout.zones[zone])
   const minSizeOf = (zone: DockZoneId): string =>
@@ -307,41 +303,29 @@ export function ChatDockSurface({
             data-chat-dock-zone="side"
             className="relative flex min-h-0 min-w-0 flex-col border-l border-chat-composer-border bg-chat-canvas"
             style={{
-              flex: launcherExpanded ? '1 1 100%' : `0 1 ${launcherBasis}`,
-              minWidth: launcherExpanded ? undefined : minSizeOf('side')
+              flex: `0 1 ${launcherBasis}`,
+              minWidth: minSizeOf('side')
             }}
           >
-            {launcherExpanded ? null : (
-              <DockZoneResizer
-                zone="side"
-                zoneRef={launcherRef}
-                containerRef={rowRef}
-                setSize={(ratio) => appStoreActions.setChatDockZoneSize(sessionKey, 'side', ratio)}
-                label={launcherResizeLabel}
-              />
-            )}
+            <DockZoneResizer
+              zone="side"
+              zoneRef={launcherRef}
+              containerRef={rowRef}
+              setSize={(ratio) => appStoreActions.setChatDockZoneSize(sessionKey, 'side', ratio)}
+              label={launcherResizeLabel}
+            />
             <div
               role="toolbar"
               aria-label={t('components.native-chat.dockZones.controls', 'Dock zone controls')}
               className="flex h-[var(--orca-pane-title-height)] shrink-0 items-center justify-between gap-2 border-b border-chat-composer-border px-2.5"
             >
               <div className="flex min-w-0 items-center gap-1">
-                {reserveCollapsedSidebarHeaderSpace && launcherExpanded ? (
-                  <CollapsedSidebarHeaderSpacer className="-ml-2.5" />
-                ) : null}
                 <DockZoneNewTabMenu
                   availableKinds={availableKinds}
                   onOpenKind={(kind) => appStoreActions.openChatDockKind(sessionKey, kind, 'side')}
                 />
               </div>
               <DockZoneWindowButtons
-                expanded={launcherExpanded}
-                onToggleExpanded={() =>
-                  appStoreActions.setChatDockExpandedZone(
-                    sessionKey,
-                    launcherExpanded ? null : 'side'
-                  )
-                }
                 onHide={() => appStoreActions.setChatDockVisible(sessionKey, false)}
               />
             </div>

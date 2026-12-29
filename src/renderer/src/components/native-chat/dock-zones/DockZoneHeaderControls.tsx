@@ -68,14 +68,14 @@ export function DockZoneNewTabMenu({
   )
 }
 
-/** Expand/restore, plus the master hide switch on the zone that owns it. */
+/** Expand/restore where there are tabs to expand, plus the master hide switch on the zone that owns it. */
 export function DockZoneWindowButtons({
   expanded,
   onToggleExpanded,
   onHide
 }: {
-  expanded: boolean
-  onToggleExpanded: () => void
+  expanded?: boolean
+  onToggleExpanded?: () => void
   onHide?: () => void
 }): React.JSX.Element {
   const t = useTranslate()
@@ -85,23 +85,25 @@ export function DockZoneWindowButtons({
   const hideLabel = t('components.native-chat.sidePanel.hide', 'Hide side panel')
   return (
     <div className="flex shrink-0 items-center gap-0.5">
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            type="button"
-            variant="chat-tool"
-            size="icon-sm"
-            aria-label={expandLabel}
-            aria-pressed={expanded}
-            onClick={onToggleExpanded}
-          >
-            {expanded ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent side="bottom" sideOffset={4}>
-          {expandLabel}
-        </TooltipContent>
-      </Tooltip>
+      {onToggleExpanded ? (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="chat-tool"
+              size="icon-sm"
+              aria-label={expandLabel}
+              aria-pressed={expanded}
+              onClick={onToggleExpanded}
+            >
+              {expanded ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={4}>
+            {expandLabel}
+          </TooltipContent>
+        </Tooltip>
+      ) : null}
       {onHide ? (
         <Tooltip>
           <TooltipTrigger asChild>
