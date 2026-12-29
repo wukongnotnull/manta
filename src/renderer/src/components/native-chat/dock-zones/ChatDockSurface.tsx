@@ -144,6 +144,7 @@ export function ChatDockSurface({
   paneKey,
   backgroundTaskInventory,
   reserveCollapsedSidebarHeaderSpace = false,
+  suppressZones = false,
   children
 }: {
   sessionKey: string
@@ -152,6 +153,8 @@ export function ChatDockSurface({
   backgroundTaskInventory?: AgentSessionBackgroundTaskState | null
   /** The surface's top-left corner lies under the collapsed sidebar's floating controls. */
   reserveCollapsedSidebarHeaderSpace?: boolean
+  /** Renders no zones or launcher (an overlaid surface owns the chrome) while children stay mounted. */
+  suppressZones?: boolean
   children: React.ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
@@ -225,7 +228,10 @@ export function ChatDockSurface({
   const launcher = shouldShowDockLauncher(layout)
   // Why: an expanded zone hides the chat, so one that draws nothing must not count.
   const expandedZone =
-    layout.visible && layout.expandedZone !== null && layout.zones[layout.expandedZone]
+    !suppressZones &&
+    layout.visible &&
+    layout.expandedZone !== null &&
+    layout.zones[layout.expandedZone]
       ? layout.expandedZone
       : null
   const leadingZone = dockLeadingCornerZone(layout, expandedZone)
@@ -243,7 +249,7 @@ export function ChatDockSurface({
 
   const renderZone = (zone: DockZoneId): React.JSX.Element | null => {
     const zoneState = layout.zones[zone]
-    if (!zoneState) {
+    if (!zoneState || suppressZones) {
       return null
     }
     const expanded = expandedZone === zone
@@ -296,7 +302,7 @@ export function ChatDockSurface({
             <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
           </ChatDockCoversLeadingCornerContext>
         </div>
-        {launcher && layout.visible ? (
+        {launcher && layout.visible && !suppressZones ? (
           <aside
             ref={launcherRef}
             aria-label={dockZoneLabel(t, 'side')}

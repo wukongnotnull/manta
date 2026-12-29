@@ -12,7 +12,10 @@ export function focusedChatDockSessionKey(state: AppState): string | null {
   }
   const tab = selectFocusedChatTab(state, state.activeWorktreeId)
   if (!tab) {
-    return null
+    // Terminal workspaces host the same dock surface keyed by workspace.
+    return state.activeView === 'terminal' && state.activeWorktreeId
+      ? `terminal-workspace:${state.activeWorktreeId}`
+      : null
   }
   return `${structuredAgentSessionOwnerForTab(state, tab)}:${tab.entityId}`
 }

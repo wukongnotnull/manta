@@ -8,6 +8,8 @@ import { TerminalWorkspaceDialogs } from './TerminalWorkspaceDialogs'
 import { WslHostStoppedWorkspaceNotice } from '../../wsl-host-stopped/WslHostStoppedWorkspaceNotice'
 import { AllTabsElsewhereSurface } from './AllTabsElsewhereNotice'
 import type { TerminalController } from './use-terminal-controller'
+import { ChatDockSurface } from '../../native-chat/dock-zones/ChatDockSurface'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 
 const TerminalLegacyWorkspaceSurface = lazy(() =>
   import('./TerminalLegacyWorkspaceSurface').then((module) => ({
@@ -32,6 +34,8 @@ export function TerminalSurface({
   if (legacyActiveNow && !legacyEverActive) {
     setLegacyEverActive(true)
   }
+  // Chat tabs overlay their own dock chrome; suppress the workspace shell's while one is active.
+  const chatTabActive = useAppStoreKey('activeTabType') === 'agent-session'
   return (
     <div
       // The workbench already removes hidden content from flow; only keep this ancestor paintable.
@@ -45,19 +49,25 @@ export function TerminalSurface({
       data-rendered-active-worktree-id={renderedActiveWorktreeId ?? undefined}
     >
       <EditorAutosaveController />
-      <TerminalTitlebarTabs controller={controller} />
-      <TerminalSplitWorkspaceSurfaces controller={controller} />
-      {(legacyEverActive || legacyActiveNow) && legacyLayoutFree ? (
-        <Suspense fallback={null}>
-          <TerminalLegacyWorkspaceSurface controller={controller} />
-        </Suspense>
-      ) : null}
-      <WslHostStoppedWorkspaceNotice worktreeId={renderedActiveWorktreeId} />
-      <AllTabsElsewhereSurface
+      <ChatDockSurface
+        sessionKey={`terminal-workspace:${renderedActiveWorktreeId ?? 'none'}`}
         worktreeId={renderedActiveWorktreeId}
-        hasLayout={Boolean(controller.effectiveActiveLayout)}
-      />
-      <TerminalWorkspaceDialogs controller={controller} />
+        suppressZones={chatTabActive}
+      >
+        <TerminalTitlebarTabs controller={controller} />
+        <TerminalSplitWorkspaceSurfaces controller={controller} />
+        {(legacyEverActive || legacyActiveNow) && legacyLayoutFree ? (
+          <Suspense fallback={null}>
+            <TerminalLegacyWorkspaceSurface controller={controller} />
+          </Suspense>
+        ) : null}
+        <WslHostStoppedWorkspaceNotice worktreeId={renderedActiveWorktreeId} />
+        <AllTabsElsewhereSurface
+          worktreeId={renderedActiveWorktreeId}
+          hasLayout={Boolean(controller.effectiveActiveLayout)}
+        />
+        <TerminalWorkspaceDialogs controller={controller} />
+      </ChatDockSurface>
     </div>
   )
 }
