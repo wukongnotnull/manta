@@ -253,11 +253,11 @@
   inset: 1px;
   z-index: 30;
   pointer-events: none;
-  border: 1.5px solid color-mix(in srgb, var(--terminal-pane-locate) 68%, transparent);
+  border: 1.5px solid var(--terminal-pane-locate);
   border-radius: 2px;
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--terminal-pane-locate) 34%, transparent),
-    0 0 18px color-mix(in srgb, var(--terminal-pane-locate) 36%, transparent);
+    inset 0 0 8px color-mix(in srgb, var(--terminal-pane-locate) 24%, transparent),
+    0 0 6px 1px var(--cds-focus-glow);
   animation: pane-focus-rim-flash 1.5s ease-out forwards;
 }
 

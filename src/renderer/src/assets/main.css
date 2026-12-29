@@ -572,6 +572,7 @@
   --cds-control-hover: color-mix(in srgb, var(--primary) 95%, var(--foreground));
   --cds-control-track: color-mix(in srgb, var(--muted-foreground) 40%, transparent);
   --cds-control-focus: 0 0 0 2px var(--ring);
+  --cds-focus-glow: color-mix(in srgb, var(--ring) 25%, transparent);
   --cds-input-fill: var(--field);
   --cds-input-ink: var(--foreground);
   --cds-input-edge: var(--input);
@@ -904,7 +905,7 @@
   --discord-mention: rgb(88 101 242 / 0.12);
   --discord-mention-foreground: #4752c4;
   --quiet-banner-surface: color-mix(in srgb, var(--muted) 70%, transparent);
-  --terminal-pane-locate: var(--color-blue-600);
+  --terminal-pane-locate: var(--ring);
   --ai-action-accent: var(--color-violet-500);
   /* Use one question hue across surfaces, distinct from working-yellow. */
   --agent-question: var(--color-orange-600);
@@ -1063,7 +1064,7 @@
   --discord-mention: rgb(88 101 242 / 0.2);
   --discord-mention-foreground: #a5b0ff;
   --quiet-banner-surface: color-mix(in srgb, var(--muted) 36%, var(--background));
-  --terminal-pane-locate: var(--color-blue-400);
+  --terminal-pane-locate: var(--ring);
   --ai-action-accent: var(--color-violet-400);
   --agent-question: var(--color-orange-500);
   --agent-working-text: var(--color-yellow-400);
@@ -4680,40 +4681,34 @@ html.native-shell .app-layout {
   inset: 0;
   z-index: 30;
   pointer-events: none;
-  border: 1.5px solid color-mix(in srgb, var(--terminal-pane-locate) 68%, transparent);
   border-radius: inherit;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--terminal-pane-locate) 34%, transparent),
-    0 0 14px color-mix(in srgb, var(--terminal-pane-locate) 36%, transparent);
+    inset 0 0 0 1.5px var(--ring),
+    0 0 6px 1px var(--cds-focus-glow);
   animation: scroll-to-current-workspace-reveal-glow 1.5s ease-out forwards;
 }
 
 .scroll-to-current-workspace-reveal-highlight--ai::before {
-  border-color: color-mix(in srgb, var(--ai-action-accent) 68%, transparent);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--ai-action-accent) 34%, transparent),
-    0 0 14px color-mix(in srgb, var(--ai-action-accent) 36%, transparent);
+    inset 0 0 0 1.5px var(--ai-action-accent),
+    0 0 6px 1px color-mix(in srgb, var(--ai-action-accent) 28%, transparent);
 }
 
 @keyframes scroll-to-current-workspace-reveal-glow {
   0% {
     opacity: 1;
-    transform: scale(0.992);
   }
 
   24% {
-    opacity: 0.72;
-    transform: scale(1);
+    opacity: 0.8;
   }
 
   60% {
-    opacity: 0.28;
-    transform: scale(1.006);
+    opacity: 0.32;
   }
 
   100% {
     opacity: 0;
-    transform: scale(1.006);
   }
 }
 
@@ -4721,7 +4716,6 @@ html.native-shell .app-layout {
   .scroll-to-current-workspace-reveal-highlight::before {
     animation: none;
     opacity: 1;
-    transform: none;
   }
 }
 
