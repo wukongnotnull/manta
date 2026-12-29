@@ -13,11 +13,15 @@ import {
 export function TerminalPaneResumeInChatButton({
   tabId,
   worktreeId,
-  paneKey
+  paneKey,
+  size = 'icon-xs',
+  iconClassName = 'size-3'
 }: {
   tabId: string
   worktreeId: string
   paneKey: string
+  size?: 'icon-xs' | 'icon-sm'
+  iconClassName?: string
 }): React.JSX.Element {
   const t = useTranslate()
   const source = useAppStoreWithHostStatuses(
@@ -46,7 +50,7 @@ export function TerminalPaneResumeInChatButton({
           <Button
             type="button"
             variant="pane-title"
-            size="icon-xs"
+            size={size}
             // A disabled button's tooltip is unreachable by screen readers, so the label carries the reason.
             aria-label={updateRequired ? `${label}. ${tooltip}` : label}
             disabled={!source || pending || updateRequired}
@@ -58,7 +62,7 @@ export function TerminalPaneResumeInChatButton({
               }
             }}
           >
-            <MessagesSquare className="size-3" />
+            <MessagesSquare className={iconClassName} />
           </Button>
         </span>
       </TooltipTrigger>

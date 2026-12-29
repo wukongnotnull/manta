@@ -1,8 +1,13 @@
-import { memo, useState } from 'react'
+import { memo, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useAppStore } from '../../../store/index'
 import { isProvenProcessExit } from '../../../../../shared/terminal/pty/lifecycle/terminal-exit-cause'
 import { RetainedPaneHost } from '../../tab-group/retained-pane/RetainedPaneHost'
+import { PaneCard } from '../../tab-group/panel/PaneCard'
+import { ChatDockSurface } from '../../native-chat/dock-zones/ChatDockSurface'
+import { terminalSessionDockKey } from '../../native-chat/dock-zones/chat-dock-session-key'
+import { useReserveCollapsedSidebarHeaderSpace } from '../../native-chat/pane/actions/use-reserve-collapsed-sidebar-header-space'
+import { TerminalSessionDockContext } from '../titles/terminal-session-dock-context'
 import type { ActivityTerminalPortalTarget } from '../../activity/terminal-portal/activity-terminal-portal'
 import TerminalPane from '../TerminalPane'
 import type { SchedulePanePrewarm } from '@/lib/pane-manager/terminal-rendering/pane-webgl-prewarm'
@@ -21,6 +26,8 @@ type TerminalOverlaySlotProps = {
   isActive: boolean
   /** Hover prewarm of a hidden reveal target. */
   hiddenPrewarm?: 'layout' | SchedulePanePrewarm | null
+  /** Whether multiple split session groups are shown (SessionSplitPaneHeader owns the window top). */
+  hasSplitGroups?: boolean
   /** Its group is one of several and not the focused one. */
   unfocusedSplitGroup?: boolean
   activityTerminalPortal: ActivityTerminalPortalTarget | null
@@ -41,6 +48,7 @@ export const TerminalOverlaySlot = memo(function TerminalOverlaySlot({
   isVisible,
   isActive,
   hiddenPrewarm = null,
+  hasSplitGroups = false,
   unfocusedSplitGroup = false,
   activityTerminalPortal,
   onFocusOwningGroup,
@@ -49,6 +57,18 @@ export const TerminalOverlaySlot = memo(function TerminalOverlaySlot({
 }: TerminalOverlaySlotProps): React.JSX.Element {
   const [shouldMeasureHiddenStartup, setShouldMeasureHiddenStartup] = useState(
     () => useAppStore.getState().pendingStartupByTabId[terminalTabId] !== undefined
+  )
+  const dockSessionKey = terminalSessionDockKey(terminalTabId)
+  const reserveCollapsedSidebarHeaderSpace = useReserveCollapsedSidebarHeaderSpace(worktreeId, {
+    groupId
+  })
+  const sessionDock = useMemo(
+    () => ({
+      sessionKey: dockSessionKey,
+      reserveCollapsedSidebarHeaderSpace: !hasSplitGroups && reserveCollapsedSidebarHeaderSpace,
+      windowTopHeader: !hasSplitGroups
+    }),
+    [dockSessionKey, hasSplitGroups, reserveCollapsedSidebarHeaderSpace]
   )
   if (isVisible && shouldMeasureHiddenStartup) {
     setShouldMeasureHiddenStartup(false)
@@ -114,7 +134,22 @@ export const TerminalOverlaySlot = memo(function TerminalOverlaySlot({
       data-terminal-overlay-tab-id={terminalTabId}
       onFocusOwningGroup={onFocusOwningGroup}
     >
-      {terminalPane}
+      <PaneCard>
+        <TerminalSessionDockContext value={sessionDock}>
+          <ChatDockSurface
+            sessionKey={dockSessionKey}
+            worktreeId={worktreeId}
+            reserveCollapsedSidebarHeaderSpace={sessionDock.reserveCollapsedSidebarHeaderSpace}
+          >
+            <div
+              data-terminal-session-pane=""
+              className="relative flex min-h-0 min-w-0 flex-1 flex-col"
+            >
+              {terminalPane}
+            </div>
+          </ChatDockSurface>
+        </TerminalSessionDockContext>
+      </PaneCard>
     </RetainedPaneHost>
   )
 })

@@ -199,7 +199,7 @@ export function DockZone({
       <div
         role="toolbar"
         aria-label={t('components.native-chat.dockZones.controls', 'Dock zone controls')}
-        className="flex h-[var(--orca-pane-title-height)] shrink-0 items-center justify-between gap-2 border-b border-chat-composer-border px-2.5"
+        className="flex h-(--app-header-height) shrink-0 items-center justify-between gap-2 border-b border-chat-composer-border px-2.5"
       >
         <div className="flex min-w-0 flex-1 items-center gap-1">
           {reserveLeadingSpace ? <CollapsedSidebarHeaderSpacer className="-ml-2.5" /> : null}

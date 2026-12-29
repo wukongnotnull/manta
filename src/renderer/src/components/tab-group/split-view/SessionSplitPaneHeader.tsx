@@ -46,7 +46,7 @@ export function SessionSplitPaneHeader({
       // The chat header's height (native-chat-appearance.css), so neighboring panes line up.
       data-session-split-header=""
       data-focused={focused ? '' : undefined}
-      className="flex h-[45px] shrink-0 items-center gap-2 border-b border-border pr-2.5 pl-3"
+      className="flex h-(--app-header-height) shrink-0 items-center gap-2 border-b border-border pr-2.5 pl-3"
     >
       <div className="flex min-w-0 flex-1 items-center">
         <SessionSplitPaneTitle

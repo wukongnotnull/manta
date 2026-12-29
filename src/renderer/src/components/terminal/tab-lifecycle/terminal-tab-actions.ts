@@ -33,6 +33,8 @@ import {
   type TerminalTabCloseIntent
 } from './terminal-tab-close-intent'
 import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
+import { terminalSessionDockKey } from '@/components/native-chat/dock-zones/chat-dock-session-key'
+import { retireNativeChatSessionEmbeddedBacking } from '@/components/native-chat/dock-zones/native-chat-embedded-backing-cleanup'
 import {
   getWorktreeTerminalTabIds,
   resolveTerminalCloseTarget,
@@ -196,6 +198,9 @@ export function closeTerminalTab(tabId: string, options: CloseTerminalTabOptions
           ? { force: true }
           : {})
     })
+    if (!closingEmbeddedTerminal) {
+      retireNativeChatSessionEmbeddedBacking(terminalSessionDockKey(terminalTabId))
+    }
     options?.onClosed?.()
     return
   }
@@ -242,6 +247,9 @@ export function closeTerminalTab(tabId: string, options: CloseTerminalTabOptions
       ? { precomputedRetirementPlan: options.precomputedRetirementPlan }
       : {})
   })
+  if (!closingEmbeddedTerminal) {
+    retireNativeChatSessionEmbeddedBacking(terminalSessionDockKey(terminalTabId))
+  }
   if (exitedNotice) {
     retireTerminalNoticeLifetime(exitedNotice)
   }

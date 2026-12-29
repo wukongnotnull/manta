@@ -16,6 +16,7 @@ type PaneHeaderTitleProps = {
   tabSources: PaneHeaderTabSources
   /** Session-restore notice; takes the sub-label's place while the pane's banner would be covered. */
   notice: string | null
+  iconSize?: number
   onStartRename: (paneId: number, prefill: string) => void
 }
 
@@ -41,6 +42,7 @@ export const PaneHeaderTitle = memo(function PaneHeaderTitle({
   folderPath,
   tabSources,
   notice,
+  iconSize = 12,
   onStartRename
 }: PaneHeaderTitleProps): React.JSX.Element {
   const t = useTranslate()
@@ -88,9 +90,9 @@ export const PaneHeaderTitle = memo(function PaneHeaderTitle({
         ) : null}
         <span className="inline-flex" aria-hidden>
           {iconAgentType ? (
-            <AgentTypeIcon agentType={iconAgentType} size={12} />
+            <AgentTypeIcon agentType={iconAgentType} size={iconSize} />
           ) : (
-            <ShellIcon shell={tabSources.shell} size={12} />
+            <ShellIcon shell={tabSources.shell} size={iconSize} />
           )}
         </span>
       </span>

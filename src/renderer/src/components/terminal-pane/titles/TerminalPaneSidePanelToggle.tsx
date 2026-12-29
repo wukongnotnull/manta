@@ -5,17 +5,17 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
 import { isDockOnScreen } from '../../native-chat/dock-zones/chat-dock-layout-state'
+import { useTerminalSessionDock } from './terminal-session-dock-context'
 
-/** Workspace-level dock panel toggle for terminal panes, mirroring the chat pane header's. */
-export function TerminalPaneSidePanelToggle({
-  worktreeId
-}: {
-  worktreeId: string
-}): React.JSX.Element {
+/** Session-level dock panel toggle for terminal panes, mirroring the chat pane header's. */
+export function TerminalPaneSidePanelToggle(): React.JSX.Element | null {
   const t = useTranslate()
-  const sessionKey = `terminal-workspace:${worktreeId}`
+  const sessionDock = useTerminalSessionDock()
+  const sessionKey = sessionDock?.sessionKey ?? null
   const layout = useAppStoreEntry('chatDockLayoutBySessionId', sessionKey)
-  const shown = isDockOnScreen(layout)
+  if (!sessionKey || isDockOnScreen(layout)) {
+    return null
+  }
   const label = t('components.native-chat.sidePanel.toggle', 'Side panel')
   return (
     <Tooltip>
@@ -23,15 +23,15 @@ export function TerminalPaneSidePanelToggle({
         <Button
           type="button"
           variant="pane-title"
-          size="icon-xs"
+          size="icon-sm"
           aria-label={label}
-          aria-pressed={shown}
+          aria-pressed={false}
           onClick={(event) => {
             event.stopPropagation()
-            appStoreActions.setChatDockVisible(sessionKey, !shown)
+            appStoreActions.setChatDockVisible(sessionKey, true)
           }}
         >
-          <PanelRight className="size-3 -scale-x-100" />
+          <PanelRight className="size-4 -scale-x-100" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={4}>

@@ -19,7 +19,18 @@ export function selectFocusedChatTab(state: AppState, worktreeId: string | null)
   return tab && isStructuredTab(tab) ? tab : null
 }
 
-/** Session, terminal-workspace and new-session pages, where the dock panel replaces the right sidebar. */
+/** The terminal session in the workspace's focused tab group, if that group shows one. */
+export function selectFocusedTerminalTab(state: AppState, worktreeId: string | null): Tab | null {
+  const tab = selectFocusedTab(state, worktreeId)
+  return tab && tab.contentType === 'terminal' ? tab : null
+}
+
+/** Session and new-session pages (chat and terminal sessions), where the dock panel replaces the right sidebar. */
 export function isNativeChatSessionSurface(state: AppState): boolean {
-  return state.activeView === 'new-session' || state.activeView === 'terminal'
+  return (
+    state.activeView === 'new-session' ||
+    (state.activeView === 'terminal' &&
+      (selectFocusedChatTab(state, state.activeWorktreeId) !== null ||
+        selectFocusedTerminalTab(state, state.activeWorktreeId) !== null))
+  )
 }

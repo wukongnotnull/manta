@@ -276,6 +276,7 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
             isVisible={isVisible}
             isActive={isActive}
             hiddenPrewarm={prewarmTabIds?.has(terminalTab.id) ? prewarm : null}
+            hasSplitGroups={splitPanes}
             unfocusedSplitGroup={splitPanes && assignment?.groupId !== focusedGroupId}
             activityTerminalPortal={activityTerminalPortal}
             onFocusOwningGroup={focusOwningGroup}

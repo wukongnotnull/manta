@@ -200,6 +200,12 @@
   border-radius: 0;
 }
 
+/* Session-hosted terminals live inside PaneCard, which already owns the 1px frame and flush overhang. */
+.pane-card .terminal-pane-root:not([data-pane-zoomed]) {
+  border: 0;
+  margin: 0;
+}
+
 .pane-drag-handle {
   pointer-events: none;
   position: absolute;
@@ -310,6 +316,16 @@
 
 :root {
   --orca-pane-title-height: var(--pane-card-header-height);
+}
+
+/* Session-hosted terminal panes share the 45px window header height with chat headers and the left titlebar. */
+[data-terminal-session-pane] {
+  --orca-pane-title-height: var(--app-header-height);
+}
+
+[data-terminal-session-pane] .pane-title-bar[data-pane-header] {
+  padding: 0 10px 0 12px;
+  font-size: var(--text-footnote);
 }
 
 :root {
