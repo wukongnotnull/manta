@@ -258,13 +258,38 @@ async function assertWithinIosMinimum(bundleDir, manifest, entryStaticAssets) {
   }
 }
 
-async function buildIntoScratch() {
+async function buildIntoScratch({ keep = false } = {}) {
   const scratch = await mkdtemp(join(tmpdir(), 'orca-mobile-web-app-verify-'))
   try {
-    return await buildMobileWebAppBundle({ outDir: join(scratch, 'mobile-web') })
+    const built = await buildMobileWebAppBundle({ outDir: join(scratch, 'mobile-web') })
+    return { ...built, scratch }
   } finally {
-    await rm(scratch, { recursive: true, force: true })
+    if (!keep) {
+      await rm(scratch, { recursive: true, force: true })
+    }
   }
+}
+
+// Name the assets whose bytes differ so a rare mismatch points at the nondeterministic input.
+function diffManifestAssets(first, second) {
+  const byPath = new Map(second.manifest.assets.map((asset) => [asset.path, asset]))
+  const differing = []
+  for (const asset of first.manifest.assets) {
+    const other = byPath.get(asset.path)
+    if (!other) {
+      differing.push(`${asset.path}: missing from the second build`)
+    } else if (asset.sha256 !== other.sha256) {
+      differing.push(
+        `${asset.path}: sha256 ${asset.sha256.slice(0, 12)} then ${other.sha256.slice(0, 12)}`
+      )
+    }
+  }
+  for (const asset of second.manifest.assets) {
+    if (!first.manifest.assets.some((entry) => entry.path === asset.path)) {
+      differing.push(`${asset.path}: missing from the first build`)
+    }
+  }
+  return differing
 }
 
 // bundleDir is a seam for the tests, which verify a scratch build; the script always verifies out/.
@@ -275,11 +300,17 @@ export async function verifyMobileWebAppBundle({ bundleDir = defaultBundleDir } 
 
   const manifest = assertMobileWebBundleBuilt(bundleDir)
 
-  const first = await buildIntoScratch()
-  const second = await buildIntoScratch()
+  const first = await buildIntoScratch({ keep: true })
+  const second = await buildIntoScratch({ keep: true })
   if (first.manifest.buildId !== second.manifest.buildId) {
-    fail(`buildId is not reproducible: ${first.manifest.buildId} then ${second.manifest.buildId}`)
+    const differing = diffManifestAssets(first, second)
+    fail(
+      `buildId is not reproducible: ${first.manifest.buildId} then ${second.manifest.buildId}. ` +
+        `Build trees kept at ${first.scratch} and ${second.scratch}. Differing assets:\n${differing.map((line) => `  ${line}`).join('\n')}`
+    )
   }
+  await rm(first.scratch, { recursive: true, force: true })
+  await rm(second.scratch, { recursive: true, force: true })
   if (first.manifest.buildId !== manifest.buildId) {
     fail(
       `${bundleDir} is stale: it carries buildId ${manifest.buildId}, a fresh build produces ${first.manifest.buildId}`
