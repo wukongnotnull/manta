@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
 import { useTranslate } from '@/i18n/use-translate'
+import { useAppStore } from '@/store'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import type { Bot } from '../../../../shared/bot-types'
@@ -49,19 +50,22 @@ export function BotGroupPaneHeader({
   }, [group, bots])
   const documentDark = useDocumentDarkTheme()
   const dockLayout = useAppStoreEntry('chatDockLayoutBySessionId', dockSessionKey)
-  const dockEmpty = !dockLayout?.zones || Object.keys(dockLayout.zones).length === 0
-  const dockToggleShown = !isDockOnScreen(dockLayout)
+  const dockOpen = isDockOnScreen(dockLayout)
+  const dockToggleShown = !dockOpen
   const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
 
-  const openGroupHome = (): void => {
-    if (dockEmpty) {
+  const toggleGroupSidePanel = (): void => {
+    const currentLayout = useAppStore.getState().chatDockLayoutBySessionId[dockSessionKey]
+    if (isDockOnScreen(currentLayout)) {
+      appStoreActions.setChatDockVisible(dockSessionKey, false)
+    } else if (!currentLayout?.zones || Object.keys(currentLayout.zones).length === 0) {
       appStoreActions.openChatDockKinds(
         dockSessionKey,
         BOT_GROUP_DEFAULT_SIDE_PANEL_KINDS,
         'bot-home'
       )
     } else {
-      appStoreActions.openChatDockKind(dockSessionKey, 'bot-home')
+      appStoreActions.setChatDockVisible(dockSessionKey, true)
     }
   }
 
@@ -92,9 +96,10 @@ export function BotGroupPaneHeader({
           type="button"
           data-bot-home-banner=""
           aria-label={t('bots.tabs.homeBanner', "Open {{name}}'s page", { name: group.name })}
+          aria-expanded={dockOpen}
           onClick={(event) => {
             event.stopPropagation()
-            openGroupHome()
+            toggleGroupSidePanel()
           }}
         >
           <span data-bot-home-banner-avatar="" className="inline-flex items-center justify-center">
@@ -121,15 +126,7 @@ export function BotGroupPaneHeader({
                 aria-pressed={false}
                 onClick={(event) => {
                   event.stopPropagation()
-                  if (dockEmpty) {
-                    appStoreActions.openChatDockKinds(
-                      dockSessionKey,
-                      BOT_GROUP_DEFAULT_SIDE_PANEL_KINDS,
-                      'bot-home'
-                    )
-                  } else {
-                    appStoreActions.setChatDockVisible(dockSessionKey, true)
-                  }
+                  toggleGroupSidePanel()
                 }}
               >
                 <PanelRight className="size-4 -scale-x-100" />

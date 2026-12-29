@@ -86,8 +86,25 @@ export function NativeChatPaneHeader({
   const [activityOpen, setActivityOpen] = useNativeChatActivityOpen()
   const dockSessionKey = useContext(NativeChatViewTabContext)?.conversation ?? null
   const dockLayout = useAppStoreEntry('chatDockLayoutBySessionId', dockSessionKey)
-  const dockEmpty = !dockLayout?.zones || Object.keys(dockLayout.zones).length === 0
-  const dockToggleShown = dockSessionKey !== null && !isDockOnScreen(dockLayout)
+  const dockOpen = dockSessionKey !== null && isDockOnScreen(dockLayout)
+  const dockToggleShown = dockSessionKey !== null && !dockOpen
+  const toggleBotSidePanel = (): void => {
+    if (!dockSessionKey) {
+      return
+    }
+    const currentLayout = useAppStore.getState().chatDockLayoutBySessionId[dockSessionKey]
+    if (isDockOnScreen(currentLayout)) {
+      appStoreActions.setChatDockVisible(dockSessionKey, false)
+    } else if (!currentLayout?.zones || Object.keys(currentLayout.zones).length === 0) {
+      appStoreActions.openChatDockKinds(
+        dockSessionKey,
+        BOT_CHAT_DEFAULT_SIDE_PANEL_KINDS,
+        'bot-home'
+      )
+    } else {
+      appStoreActions.setChatDockVisible(dockSessionKey, true)
+    }
+  }
   const inSplit = useAppStoreFields(
     ['groupsByWorktree', 'layoutByWorktree', ...WORKSPACE_SPLIT_KEYS],
     (state) => hasSplitPanes(state, worktreeId)
@@ -144,21 +161,8 @@ export function NativeChatPaneHeader({
           bot={bot}
           note={homeNote}
           opensPage={sharedHost === null}
-          onOpenPage={
-            dockSessionKey
-              ? () => {
-                  if (dockEmpty) {
-                    appStoreActions.openChatDockKinds(
-                      dockSessionKey,
-                      BOT_CHAT_DEFAULT_SIDE_PANEL_KINDS,
-                      'bot-home'
-                    )
-                  } else {
-                    appStoreActions.openChatDockKind(dockSessionKey, 'bot-home')
-                  }
-                }
-              : undefined
-          }
+          panelOpen={dockSessionKey ? dockOpen : undefined}
+          onOpenPage={dockSessionKey ? toggleBotSidePanel : undefined}
         />
       ) : null}
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
@@ -197,12 +201,8 @@ export function NativeChatPaneHeader({
                 aria-pressed={false}
                 onClick={(event) => {
                   event.stopPropagation()
-                  if (bot && dockEmpty) {
-                    appStoreActions.openChatDockKinds(
-                      dockSessionKey,
-                      BOT_CHAT_DEFAULT_SIDE_PANEL_KINDS,
-                      'bot-home'
-                    )
+                  if (bot) {
+                    toggleBotSidePanel()
                   } else {
                     appStoreActions.setChatDockVisible(dockSessionKey, true)
                   }
