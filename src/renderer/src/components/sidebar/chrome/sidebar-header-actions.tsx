@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { Plus, Pulse } from '@phosphor-icons/react'
+import { Airplane, Plus } from '@phosphor-icons/react'
 import { useAppStore } from '@/store'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -124,7 +124,7 @@ function QuickStatusSortButton({
           data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
           onClick={handleClick}
         >
-          <Pulse className="size-3.5" />
+          <Airplane className="size-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={6}>
