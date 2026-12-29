@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { applyTerminalAppearance } from './terminal-appearance'
 import { useThemeBackgroundStore } from '@/store/appearance/theme-background'
 import { usePluginFontLoadKey } from '@/store/plugins/appearance/plugin-fonts'
@@ -28,6 +28,22 @@ export function useMountedTerminalAppearance(
   const terminalFontLoadKey = usePluginFontLoadKey(deps.settings?.terminalFontFamily)
   // Why: OS forced colors repaint every pane; the resolver reads the palette itself.
   const forcedColors = useForcedColorsPalette()
+  // Why: document theme mutations (.dark / plugin theme tokens) can settle after child effects,
+  // so observe root theme attributes to re-read `--chat-canvas`.
+  const [rootThemeRevision, setRootThemeRevision] = useState(0)
+  useEffect(() => {
+    if (typeof MutationObserver === 'undefined' || typeof document === 'undefined') {
+      return
+    }
+    const observer = new MutationObserver(() => {
+      setRootThemeRevision((revision) => revision + 1)
+    })
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'style', 'data-plugin-app-theme']
+    })
+    return () => observer.disconnect()
+  }, [])
   useEffect(() => {
     const manager = deps.managerRef.current
     const currentSettings = deps.settingsRef.current
@@ -54,6 +70,7 @@ export function useMountedTerminalAppearance(
     themeBackgroundActive,
     terminalFontLoadKey,
     forcedColors,
+    rootThemeRevision,
     deps.systemPrefersDark,
     deps.effectiveMacOptionAsAlt,
     deps.managerRef,

@@ -44,6 +44,7 @@ import {
   isHexColor,
   publishTerminalViewAttributesAtAppStart
 } from './terminal-view-attributes-startup'
+import { matchSidePanelCanvasBackground } from './side-panel-canvas-background'
 
 export {
   composeActiveTerminalTheme,
@@ -91,7 +92,8 @@ export function applyTerminalAppearance(
   const appearance = resolveEffectiveTerminalAppearance(configuredSettings, systemPrefersDark)
   const settings = terminalSettingsUnderForcedColors(configuredSettings, appearance)
   const paneStyles = resolvePaneStyleOptions(settings)
-  const theme = composeActiveTerminalTheme(appearance.theme, settings)
+  const matchedBaseTheme = matchSidePanelCanvasBackground(appearance.theme, appearance.forcedColors)
+  const theme = composeActiveTerminalTheme(matchedBaseTheme, settings)
   publishTerminalViewAttributes(theme, appearance.mode, settings)
   const paneBackground = theme?.background ?? '#000000'
   publishTerminalPaneSurface(paneBackground)
@@ -100,7 +102,7 @@ export function applyTerminalAppearance(
   // Why forced colors: the OS canvas must stay opaque over window material or a theme image.
   const backdropActive = !appearance.forcedColors && windowBackdropActive()
   const xtermTheme = backdropActive
-    ? composeActiveTerminalTheme(appearance.theme, { ...settings, terminalBackgroundOpacity: 0 })
+    ? composeActiveTerminalTheme(matchedBaseTheme, { ...settings, terminalBackgroundOpacity: 0 })
     : theme
 
   const terminalFontWeights = resolveTerminalFontWeights(

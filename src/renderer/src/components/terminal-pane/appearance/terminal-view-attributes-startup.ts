@@ -8,6 +8,7 @@ import { HEX_COLOR_RE } from '../../../../../shared/color/color-validation'
 import type { TerminalViewAttributes } from '../../../../../shared/terminal/protocol/queries/terminal-view-attributes'
 import { publishTerminalViewAttributes } from './terminal-view-attributes-publisher'
 import { contrastRatio, hexToRgb, over, type Rgba } from '../../../../../shared/color/rgba-contrast'
+import { matchSidePanelCanvasBackground } from './side-panel-canvas-background'
 
 export function hexToRgba(hex: string, alpha: number): string {
   const [r, g, b] = hexToRgb(hex)
@@ -90,7 +91,10 @@ export function publishTerminalViewAttributesAtAppStart(
   }
   const appearance = resolveEffectiveTerminalAppearance(configuredSettings, systemPrefersDark)
   const settings = terminalSettingsUnderForcedColors(configuredSettings, appearance)
-  const theme = composeActiveTerminalTheme(appearance.theme, settings)
+  const theme = composeActiveTerminalTheme(
+    matchSidePanelCanvasBackground(appearance.theme, appearance.forcedColors),
+    settings
+  )
   return send !== undefined
     ? publishTerminalViewAttributes(theme, appearance.mode, settings, send)
     : publishTerminalViewAttributes(theme, appearance.mode, settings)
