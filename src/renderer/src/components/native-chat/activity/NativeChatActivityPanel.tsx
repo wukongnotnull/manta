@@ -132,7 +132,10 @@ export function NativeChatActivityPanel({
         return
       }
       event.preventDefault()
-      let lastIndex: number | null = null
+      const initialIndex = Array.from(
+        sectionsRef.current?.querySelectorAll<HTMLElement>('[data-activity-section]') ?? []
+      ).findIndex((element) => element.dataset.activitySection === section)
+      let lastIndex = initialIndex
       const onMove = (moveEvent: PointerEvent): void => {
         const others = Array.from(
           sectionsRef.current?.querySelectorAll<HTMLElement>('[data-activity-section]') ?? []
@@ -141,20 +144,18 @@ export function NativeChatActivityPanel({
           const rect = element.getBoundingClientRect()
           return moveEvent.clientY > rect.top + rect.height / 2
         }).length
+        lastIndex = index
         setOrder((previous) => {
           const next = previous.filter((entry) => entry !== section)
           next.splice(index, 0, section)
-          if (next.join() === previous.join()) {
-            return previous
-          }
-          lastIndex = index
-          return next
+          return next.join() === previous.join() ? previous : next
         })
       }
       const onUp = (): void => {
         window.removeEventListener('pointermove', onMove)
         window.removeEventListener('pointerup', onUp)
-        if (lastIndex !== null) {
+        window.removeEventListener('pointercancel', onUp)
+        if (initialIndex !== -1 && lastIndex !== initialIndex) {
           const total =
             sectionsRef.current?.querySelectorAll<HTMLElement>('[data-activity-section]').length ??
             ACTIVITY_SECTIONS.length
@@ -163,6 +164,7 @@ export function NativeChatActivityPanel({
       }
       window.addEventListener('pointermove', onMove)
       window.addEventListener('pointerup', onUp)
+      window.addEventListener('pointercancel', onUp)
     }
 
   useEffect(() => {
