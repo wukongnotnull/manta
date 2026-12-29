@@ -913,7 +913,14 @@
   background: rgba(24, 24, 27, 0.85);
 }
 
-/* Split view: unfocused sessions of any type (including their side panels) recede consistently. */
+/* Split view: gently soften content in unfocused sessions (including their side panels) without darkening the canvas. */
+[data-split-view-row='split']
+  :is(
+    [data-structured-agent-session-overlay-tab-id],
+    [data-room-overlay-tab-id]
+  )[data-unfocused-split-group]
+  .pane-title-bar
+  > *,
 [data-split-view-row='split']
   :is(
     [data-structured-agent-session-overlay-tab-id],
@@ -924,31 +931,27 @@
 [data-split-view-row='split']
   [data-terminal-overlay-tab-id][data-unfocused-split-group]
   [data-terminal-session-pane]
+  .pane-title-bar
+  > *,
+[data-split-view-row='split']
+  [data-terminal-overlay-tab-id][data-unfocused-split-group]
+  [data-terminal-session-pane]
   .xterm-container,
+[data-split-view-row='split']
+  [data-split-pane-overlay][data-unfocused-split-group]
+  [data-chat-dock-zone]
+  > [role='toolbar']
+  > *,
 [data-split-view-row='split']
   [data-split-pane-overlay][data-unfocused-split-group]
   [data-chat-dock-zone]
   > :not([role='toolbar']),
 [data-split-view-row='split']
   [data-split-group][data-unfocused-split-group]
+  > [data-session-split-header]
+  > *,
+[data-split-view-row='split']
+  [data-split-group][data-unfocused-split-group]
   > [data-tab-group-body-id] {
-  opacity: 0.62;
-}
-
-[data-split-view-row='split'] [data-unfocused-split-group] > [data-session-split-header],
-[data-split-view-row='split']
-  :is(
-    [data-structured-agent-session-overlay-tab-id],
-    [data-room-overlay-tab-id]
-  )[data-unfocused-split-group]
-  .pane-title-bar,
-[data-split-view-row='split']
-  [data-terminal-overlay-tab-id][data-unfocused-split-group]
-  [data-terminal-session-pane]
-  .pane-title-bar,
-[data-split-view-row='split']
-  [data-split-pane-overlay][data-unfocused-split-group]
-  [data-chat-dock-zone]
-  > [role='toolbar'] {
-  background-color: color-mix(in srgb, var(--sidebar) 45%, var(--chat-canvas));
+  opacity: 0.68;
 }

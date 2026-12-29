@@ -477,7 +477,6 @@
   --primary: var(--cds-clay);
   --primary-foreground: #141413;
   --shadow-floating: 0 8px 28px rgb(0 0 0 / 0.65), 0 2px 8px rgb(0 0 0 / 0.45);
-  --split-pane-unfocused-veil: rgb(0 0 0 / 0.22);
 }
 
 /* manta-ui's own palette paints your messages and code in set colors; a plugin or terminal palette keeps the mixes. */
@@ -529,7 +528,6 @@
   --cds-selection: rgb(31 30 29 / 14%);
   --cds-tooltip-fill: #141413;
   --cds-tooltip-ink: #faf9f5;
-  --split-pane-unfocused-veil: rgb(20 20 19 / 0.045);
   --cds-segmented-track: rgb(31 30 29 / 6%);
   --cds-segmented-thumb: #fff;
   --cds-segmented-ink: #141413;
@@ -3137,24 +3135,6 @@ html.native-shell .app-layout {
   border-radius: var(--radius-md);
   background-color: var(--background);
   box-shadow: var(--shadow-xs);
-  transition:
-    border-color 120ms ease,
-    box-shadow 120ms ease;
-}
-
-/* Focused split card (main pane + its side panel) gets a restrained clay focus frame; unfocused cards recede. */
-[data-split-view-row='split']
-  .tab-group-canvas
-  [data-split-group]:not([data-unfocused-split-group]) {
-  border-color: color-mix(in srgb, var(--cds-clay) 48%, var(--panel-border-default));
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--cds-clay) 18%, transparent),
-    var(--shadow-sm);
-}
-
-[data-split-view-row='split'] .tab-group-canvas [data-split-group][data-unfocused-split-group] {
-  border-color: var(--border);
-  box-shadow: none;
 }
 
 /* Terminal and chat bodies stay see-through over a window material or theme image. */
@@ -3180,28 +3160,6 @@ html.native-shell .app-layout {
   ) {
   border-top-left-radius: calc(var(--radius-md) - 1px);
   border-top-right-radius: calc(var(--radius-md) - 1px);
-}
-
-@media (forced-colors: none) {
-  /* Uniform subtle dimming veil over every unfocused split session (stream, terminal, editor, browser, and side panel). */
-  [data-split-view-row='split'] [data-split-pane-overlay][data-unfocused-split-group]::after,
-  [data-split-view-row='split']
-    [data-split-group][data-unfocused-split-group]
-    > [data-tab-group-body-id]::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 30;
-    pointer-events: none;
-    border-radius: inherit;
-    background-color: var(--split-pane-unfocused-veil);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-split-view-row] .tab-group-canvas [data-split-group] {
-    transition: none;
-  }
 }
 
 /* The seam takes no room: the gap between two cards is their margins. */
