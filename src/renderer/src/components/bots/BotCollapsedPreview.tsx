@@ -111,13 +111,20 @@ function label(fact: Facts, t: Translate): string {
 
 // Each face is its own target, spread apart and still under the pointer; the header around them still folds.
 const FACE_CLASS_NAME =
-  'pointer-events-auto absolute top-1 size-5 shrink-0 cursor-pointer rounded-full ring-2 outline-none focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid'
+  'pointer-events-auto relative block size-5 shrink-0 cursor-pointer rounded-full outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:transition-shadow after:duration-150 motion-reduce:after:transition-none'
 
 // The gap sits inside the face so a 1.5px ring adds only 1.5px per side: neighbors 4px apart stay 1px clear.
-const RING_GAP_CLASS_NAME =
-  'ring-0 after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_0_0_1px_var(--gap)]'
+const IDLE_RING_CLASS_NAME =
+  'hover:after:shadow-[inset_0_0_0_1px_var(--color-worktree-sidebar),0_0_0_1.5px_color-mix(in_srgb,var(--color-worktree-sidebar-ring)_45%,transparent)]'
+const CURRENT_RING_CLASS_NAME =
+  'after:shadow-[inset_0_0_0_1px_var(--color-worktree-sidebar),0_0_0_1.5px_var(--color-worktree-sidebar-ring),0_0_4px_0.5px_var(--cds-focus-glow)]'
+const WORKING_RING_GAP_CLASS_NAME = 'after:shadow-[inset_0_0_0_1px_var(--color-worktree-sidebar)]'
+const WORKING_CURRENT_RING_GAP_CLASS_NAME =
+  'after:shadow-[inset_0_0_0_1px_var(--color-worktree-sidebar),0_0_4px_1px_var(--cds-focus-glow)]'
 const ATTENTION_RING_CLASS_NAME =
-  'ring-0 after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_0_0_1px_var(--gap),0_0_0_1.5px_var(--color-status-warning-text)]'
+  'after:shadow-[inset_0_0_0_1px_var(--color-worktree-sidebar),0_0_0_1.5px_var(--color-status-warning-text)]'
+const ATTENTION_CURRENT_RING_CLASS_NAME =
+  'after:shadow-[inset_0_0_0_1px_var(--color-worktree-sidebar),0_0_0_1.5px_var(--color-status-warning-text),0_0_4px_1px_var(--cds-focus-glow)]'
 
 export function BotCollapsedPreview({
   facts,
@@ -289,7 +296,7 @@ export function BotCollapsedPreview({
                           size="inlineInherit"
                           aria-label={label(fact, t)}
                           aria-current={isCurrent || undefined}
-                          className="absolute top-1 focus-visible:z-20"
+                          className="absolute top-1 rounded-full focus-visible:z-20 focus-visible:ring-0 focus-visible:shadow-control-focus"
                           style={{ left: botPreviewFaceStart(index) }}
                           onFocus={(event) => {
                             const keyboard = event.currentTarget.matches(':focus-visible')
@@ -305,19 +312,17 @@ export function BotCollapsedPreview({
                           <span
                             className={cn(
                               FACE_CLASS_NAME,
-                              'relative top-0',
-                              signal === 'attention' || signal === 'working'
-                                ? cn(
-                                    signal === 'attention'
-                                      ? ATTENTION_RING_CLASS_NAME
-                                      : RING_GAP_CLASS_NAME,
-                                    isCurrent
-                                      ? 'after:[--gap:var(--color-sidebar-foreground)]'
-                                      : 'after:[--gap:var(--color-worktree-sidebar)]'
-                                  )
-                                : isCurrent
-                                  ? 'ring-sidebar-foreground'
-                                  : 'ring-sidebar hover:ring-sidebar-ring'
+                              signal === 'attention'
+                                ? isCurrent
+                                  ? ATTENTION_CURRENT_RING_CLASS_NAME
+                                  : ATTENTION_RING_CLASS_NAME
+                                : signal === 'working'
+                                  ? isCurrent
+                                    ? WORKING_CURRENT_RING_GAP_CLASS_NAME
+                                    : WORKING_RING_GAP_CLASS_NAME
+                                  : isCurrent
+                                    ? CURRENT_RING_CLASS_NAME
+                                    : IDLE_RING_CLASS_NAME
                             )}
                           >
                             <BotAvatar bot={fact.bot} className="size-5 rounded-full text-2xs" />

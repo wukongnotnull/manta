@@ -178,6 +178,59 @@ export const foldedTwoBotsHeader = defineFixture({
   setup: () => stubBots(BOTS.slice(0, 2))
 })
 
+function activeBotTabStore(selected: Bot) {
+  const worktreeId = folderWorkspaceKey(selected.folderWorkspaceId)
+  const groupId = `group-${selected.id}`
+  const tabId = `tab-${selected.id}`
+  return {
+    activeView: 'terminal' as const,
+    activeWorkspaceKey: worktreeId,
+    activeWorktreeId: worktreeId,
+    activeGroupIdByWorktree: { [worktreeId]: groupId },
+    groupsByWorktree: {
+      [worktreeId]: [{ id: groupId, worktreeId, activeTabId: tabId, tabOrder: [tabId] }]
+    },
+    unifiedTabsByWorktree: {
+      [worktreeId]: [
+        {
+          id: tabId,
+          entityId: `chat-${selected.id}`,
+          groupId,
+          worktreeId,
+          executionHostId: 'local' as const,
+          contentType: 'agent-session' as const,
+          label: selected.name,
+          customLabel: null,
+          color: null,
+          sortOrder: 0,
+          createdAt: 1
+        }
+      ]
+    }
+  }
+}
+
+/** Three folded bots with the middle bot active (manta-ui clay selection ring). */
+export const foldedSelectedHeader = defineFixture({
+  ...foldedHeader,
+  width: 280,
+  store: {
+    collapsedGroups: new Set(['bots']),
+    folderWorkspaces: HOMES(BOTS.slice(0, 3)),
+    ...activeBotTabStore(BOTS[1]!)
+  },
+  setup: () => stubBots(BOTS.slice(0, 3))
+})
+
+/** Folded bots header with the working bot active. */
+export const foldedSelectedWorkingHeader = defineFixture({
+  ...foldedHeader,
+  store: {
+    ...foldedHeader.store,
+    ...activeBotTabStore(BOTS[2]!)
+  }
+})
+
 // Three bots a drag placed, then "New bot" and a group made after the drag.
 const PLACED_AND_NEW = [...BOTS.slice(0, 3), bot('fresh', 'New bot', 'A1', undefined, 2)]
 const NEW_GROUP: BotGroup = {
