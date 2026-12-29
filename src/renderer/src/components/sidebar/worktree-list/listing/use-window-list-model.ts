@@ -130,6 +130,7 @@ export function useWindowSidebarListModel(args: SidebarListModelArgs): SidebarLi
     workspaceStatuses: args.workspaceStatuses,
     effectiveCollapsedGroups,
     agentSendTargetWorktreeId: args.agentSendTargetWorktreeId,
+    activeWorktreeId: args.activeWorktreeId,
     projectGrouping: args.projectGrouping,
     visibleReposForRows: visibleScope.visibleReposForRows,
     visibleProjectGroupsForRows: visibleScope.visibleProjectGroupsForRows,

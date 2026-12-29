@@ -201,11 +201,16 @@ export function useMainSidebarListModel(args: SidebarListModelArgs): SidebarList
     )
   )
 
-  const effectiveCollapsedGroups = useEffectiveCollapsedGroups({
+  const {
+    groups: effectiveCollapsedGroups,
+    activePreserve,
+    chromeCollapsedGroups
+  } = useEffectiveCollapsedGroups({
     occurrencePlan: planned.plan.occurrencePlan,
     hostScopedGroups: planned.hostScoped,
     collapsedGroups: args.collapsedGroups,
     agentSendTargetWorktreeId: args.agentSendTargetWorktreeId,
+    activeWorktreeId: args.activeWorktreeId,
     groupBy,
     pinnedDisplayPolicy: args.pinnedDisplayPolicy,
     worktrees: planned.visibleWorktrees,
@@ -255,7 +260,9 @@ export function useMainSidebarListModel(args: SidebarListModelArgs): SidebarList
     rowModel: {
       occurrencePlan: planned.plan.occurrencePlan,
       hostOptions: planned.orderedHostOptions,
+      activePreserve,
       effectiveCollapsedGroups,
+      chromeCollapsedGroups,
       rows: rendered.rows,
       sectionRows,
       allRepoIds,

@@ -13,6 +13,7 @@ import type {
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import type { RenderRow } from './render-row'
 import { useProjectSessionRows } from './project-session-rows'
+import { preserveActiveWorktreeInCollapsedRows } from './active-worktree-collapse-preserve'
 import { buildDateSessionRows, buildStatusSessionRows } from './session-group-rows'
 
 export {
@@ -99,6 +100,11 @@ export function useSidebarSessionDisplayRows(args: {
   collapsedGroups: ReadonlySet<string>
   sortBy: WorkspaceSortBy
   sortDirection: WorkspaceSortDirection
+  activePreserve?: {
+    pathKeys: ReadonlySet<string>
+    hiddenKeys: ReadonlySet<string>
+    activeIdentity: string
+  } | null
 }): { rows: RenderRow[]; collapseKeys: string[]; emptySessions: boolean } {
   const { groupBy, repoMap, collapsedGroups, sortBy, sortDirection, worktrees, folderWorkspaces } =
     args
@@ -132,7 +138,19 @@ export function useSidebarSessionDisplayRows(args: {
     }
     return EMPTY_ROWS
   }, [groupBy, allWorktrees, sessionRows, repoMap, collapsedGroups, sortBy, sortDirection])
-  const rows = isSessionGroupMode ? groupedSessionRows : projectSessionRows
+  const baseRows = isSessionGroupMode ? groupedSessionRows : projectSessionRows
+  const rows = useMemo(() => {
+    const preserve = args.activePreserve
+    if (!preserve) {
+      return baseRows
+    }
+    return preserveActiveWorktreeInCollapsedRows({
+      rows: baseRows,
+      hiddenKeys: preserve.hiddenKeys,
+      pathKeys: preserve.pathKeys,
+      activeIdentity: preserve.activeIdentity
+    })
+  }, [baseRows, args.activePreserve])
   const collapseKeys = useMemo(
     () =>
       isSessionGroupMode

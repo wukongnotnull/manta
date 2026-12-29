@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { computeActiveWorktreeCollapsePreserve } from './active-worktree-collapse-preserve'
 import type { WorktreeOccurrencePlan } from '../../../../../../shared/sidebar-list/lineage/worktree-occurrence-plan'
 import { getWorktreeRevealCollapsedGroupKeys } from '../navigation/worktree-reveal-group-keys'
 import type { AppState } from '@/store/types'
@@ -21,6 +22,8 @@ export function useEffectiveCollapsedGroups(args: {
   hostScopedGroups?: boolean
   collapsedGroups: Set<string>
   agentSendTargetWorktreeId: string | null
+  /** The open workspace whose card stays visible inside collapsed ancestor groups. */
+  activeWorktreeId?: string | null
   groupBy: WorktreeGroupBy
   pinnedDisplayPolicy: PinnedWorktreeDisplayPolicy
   worktrees: readonly Worktree[]
@@ -35,7 +38,11 @@ export function useEffectiveCollapsedGroups(args: {
   projectGrouping: ProjectGroupingModel
   folderWorkspaces: readonly FolderWorkspace[]
   defaultHostId: ExecutionHostId
-}): Set<string> {
+}): {
+  groups: Set<string>
+  activePreserve: ReturnType<typeof computeActiveWorktreeCollapsePreserve>
+  chromeCollapsedGroups: Set<string>
+} {
   const {
     occurrencePlan,
     collapsedGroups,
@@ -56,7 +63,7 @@ export function useEffectiveCollapsedGroups(args: {
     folderWorkspaces,
     defaultHostId
   } = args
-  return useMemo(() => {
+  const groups = useMemo(() => {
     if (!agentSendTargetWorktreeId) {
       return collapsedGroups
     }
@@ -119,5 +126,38 @@ export function useEffectiveCollapsedGroups(args: {
     worktreeMap,
     folderWorkspaces,
     defaultHostId
+  ])
+  // Why: collapsed ancestor groups still render the open workspace's card; a downstream pass
+  // removes the siblings, so the group reads folded except for the focused session.
+  return useMemo(() => {
+    const activePreserve = computeActiveWorktreeCollapsePreserve({
+      activeWorktreeId: args.activeWorktreeId,
+      worktreeMap,
+      folderWorkspaces,
+      worktrees,
+      occurrencePlan,
+      groupBy,
+      collapsedGroups: groups
+    })
+    if (!activePreserve) {
+      return { groups, activePreserve: null, chromeCollapsedGroups: groups }
+    }
+    const next = new Set(groups)
+    for (const key of activePreserve.hiddenKeys) {
+      next.delete(key)
+    }
+    return {
+      groups: next,
+      activePreserve,
+      chromeCollapsedGroups: new Set([...next, ...activePreserve.hiddenKeys])
+    }
+  }, [
+    args.activeWorktreeId,
+    worktreeMap,
+    folderWorkspaces,
+    worktrees,
+    occurrencePlan,
+    groupBy,
+    groups
   ])
 }

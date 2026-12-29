@@ -45,6 +45,7 @@ export type SidebarListModelArgs = {
   detectedWorktreesByRepo: AppState['detectedWorktreesByRepo']
   prCache: AppState['prCache'] | null
   agentSendTargetWorktreeId: string | null
+  activeWorktreeId?: string | null
   projectWindowScope?: ProjectWindowScope
 }
 
@@ -57,6 +58,8 @@ export type SidebarListModel = {
 
 export type SectionRowsArgs = {
   agentSendTargetWorktreeId?: string | null
+  /** The open workspace whose card stays visible when its ancestor groups are collapsed. */
+  activeWorktreeId?: string | null
   groupBy: WorktreeGroupBy
   sortBy: SortBy
   sortDirection?: WorkspaceSortDirection

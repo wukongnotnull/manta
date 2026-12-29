@@ -22,13 +22,10 @@ import {
 } from '../../../../../../shared/execution-host/execution-host'
 import { getActiveSidebarWorkspaceId } from '../../../../../../shared/workspace/identity/workspace-scope'
 import { getPinnedWorktreeDisplayPolicy } from '../../../../../../shared/sidebar-list/row-types'
-import {
-  getProjectGroupHeaderKey,
-  isProjectSectionGroupKey
-} from '../../../../../../shared/sidebar-list/sections/group-keys'
 import { useMarkedSidebarRows } from './use-marked-sidebar-rows'
 import { selectWorktreeListReviewCacheInputs } from './review-cache-inputs'
 import { useSidebarSessionDisplayRows } from './use-date-session-rows'
+import { useProjectSectionCount } from './use-project-section-count'
 import type { WorktreeListProps } from './WorktreeListGate'
 import { SidebarWorktreeListDialogs } from '../rows/ProjectGroupDialogs'
 import { SidebarWorktreeListEmptyState } from './EmptyState'
@@ -176,6 +173,7 @@ const WorktreeList = React.memo(function WorktreeList({
     workspaceStatuses: boardStatuses,
     settings,
     collapsedGroups,
+    activeWorktreeId: currentSidebarWorktreeId,
     repos,
     repoMap,
     allWorktrees,
@@ -212,16 +210,14 @@ const WorktreeList = React.memo(function WorktreeList({
     repoMap,
     collapsedGroups: effectiveCollapsedGroups,
     sortBy,
-    sortDirection
+    sortDirection,
+    activePreserve: rowModel.activePreserve ?? null
   })
+  const displayRows = display.rows
 
-  const projectSectionCount = useMemo(
-    () =>
-      new Set([
-        ...rowModel.occurrencePlan.sections.map(({ key }) => key).filter(isProjectSectionGroupKey),
-        ...visibleScope.visibleProjectGroupsForRows.map(({ id }) => getProjectGroupHeaderKey(id))
-      ]).size,
-    [rowModel.occurrencePlan, visibleScope.visibleProjectGroupsForRows]
+  const projectSectionCount = useProjectSectionCount(
+    rowModel.occurrencePlan.sections,
+    visibleScope.visibleProjectGroupsForRows
   )
   const { allProjectsCollapsed, handleToggleAllProjects, recordSectionToggleScrollAnchorRef } =
     useToggleAllProjects(display.collapseKeys, effectiveCollapsedGroups)
@@ -330,7 +326,7 @@ const WorktreeList = React.memo(function WorktreeList({
         settings={settings}
         // Wake moves status headers; preserve viewport identity across those changes.
         key={`group:${groupBy}:host:${filterState.visibleWorkspaceHostIds?.join(',') ?? 'all'}:lineage`}
-        rows={display.rows}
+        rows={displayRows}
 
         hostOptions={rowModel.hostOptions}
         occurrencePlan={rowModel.occurrencePlan}
@@ -344,7 +340,7 @@ const WorktreeList = React.memo(function WorktreeList({
         toggleGroup={handleToggleGroup}
         onToggleAllProjects={display.collapseKeys.length > 0 ? handleToggleAllProjects : undefined}
         recordSectionToggleScrollAnchorRef={recordSectionToggleScrollAnchorRef}
-        collapsedGroups={effectiveCollapsedGroups}
+        collapsedGroups={rowModel.chromeCollapsedGroups}
         handleCreateForRepo={openHeaderCreateComposer}
         handleOpenRepoSettings={handleOpenRepoSettings}
         handleOpenWorktreeVisibility={handleOpenWorktreeVisibility}
