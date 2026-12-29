@@ -23,7 +23,7 @@ import {
 import { getDeleteStateForWorktreeHost } from '../../workspace-actions/deletion/worktree-delete-state-host-match'
 import { WorktreeRowOpenInSubMenu } from '../../workspace-actions/open/WorktreeRowOpenInSubMenu'
 import { openWorktreeCreateSessionComposer } from './header-create-workspace-target'
-import { useCounterLaunchSurface } from '@/components/new-session/counter-launch-surface'
+import { useCounterLaunchSurface } from '@/components/new-session/launch-surface-hooks'
 import { stopRepoHeaderMenuEvent } from './header-event-guards'
 
 export function WorktreeSubgroupActionsMenuContent({

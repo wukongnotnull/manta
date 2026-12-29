@@ -16,7 +16,10 @@ import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { setProjectHidden } from '../../hidden-projects/set-project-hidden'
 import { stopRepoHeaderMenuEvent } from './header-event-guards'
 import { getRepoHeaderCreateState } from './repo-header-create-state'
-import { useCounterLaunchSurface } from '@/components/new-session/counter-launch-surface'
+import {
+  useCounterLaunchSurface,
+  useEffectiveLaunchSurface
+} from '@/components/new-session/launch-surface-hooks'
 import type { RepoHeaderProjectActions } from './repo-header-project-actions'
 import {
   RepoHeaderWindowMenuItems,
@@ -48,8 +51,12 @@ export function RepoHeaderProjectActionsMenuContent({
 }): React.JSX.Element {
   const t = useTranslate()
   const sshGate = useRepoSshGate(repo)
-  const createState = getRepoHeaderCreateState({ repo, label, sshGate }, t)
   const counterSurface = useCounterLaunchSurface()
+  const effectiveSurface = useEffectiveLaunchSurface()
+  const createState = getRepoHeaderCreateState(
+    { repo, label, sshGate, surface: effectiveSurface },
+    t
+  )
   return (
     <DropdownMenuContent
       align={align}

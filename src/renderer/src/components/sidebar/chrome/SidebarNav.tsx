@@ -10,6 +10,7 @@ import {
 } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { useEffectiveLaunchSurface } from '@/components/new-session/launch-surface-hooks'
 import { cn } from '@/lib/class-names'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { Button } from '@/components/ui/button'
@@ -147,6 +148,7 @@ const SidebarNav = React.memo(function SidebarNav({
     shouldShowPluginsButton(settings)
   )
   const newSessionActive = activeView === 'new-session'
+  const agentSurface = useEffectiveLaunchSurface()
   const automationsActive = activeView === 'automations'
   const mobileActive = activeView === 'mobile'
   const artifactsActive = activeView === 'artifacts'
@@ -187,7 +189,9 @@ const SidebarNav = React.memo(function SidebarNav({
             )}
           />
           <span className="flex-1 truncate">
-            {t('sidebar.projectSessions.newSession', 'New session')}
+            {agentSurface === 'terminal'
+              ? t('sidebar.projectSessions.newTerminalSession', 'New terminal session')
+              : t('sidebar.projectSessions.newChatSession', 'New chat session')}
           </span>
           <NavShortcutHint binding="Mod+N" active={newSessionActive} />
         </button>

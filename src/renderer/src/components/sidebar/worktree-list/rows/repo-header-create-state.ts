@@ -18,14 +18,23 @@ export function getRepoHeaderCreateState(
     label: string
     /** From selectRepoSshGateInput, so a paired server's own target reads that server's state. */
     sshGate: { connectionId: string | null; status: SshConnectionStatus | null }
+    surface?: 'chat' | 'terminal'
   },
   t: Translate = translate
 ): RepoHeaderCreateState {
-  const newSessionLabel = t(
-    'sidebar.projectSessions.newSessionForProject',
-    'New session in {{value0}}',
-    { value0: input.label }
-  )
+  const key =
+    input.surface === 'terminal'
+      ? 'sidebar.projectSessions.newTerminalSessionForProject'
+      : input.surface === 'chat'
+        ? 'sidebar.projectSessions.newChatSessionForProject'
+        : 'sidebar.projectSessions.newSessionForProject'
+  const fallback =
+    input.surface === 'terminal'
+      ? 'New terminal session in {{value0}}'
+      : input.surface === 'chat'
+        ? 'New chat session in {{value0}}'
+        : 'New session in {{value0}}'
+  const newSessionLabel = t(key, fallback, { value0: input.label })
   if (!isGitRepoKind(input.repo)) {
     return {
       disabled: false,

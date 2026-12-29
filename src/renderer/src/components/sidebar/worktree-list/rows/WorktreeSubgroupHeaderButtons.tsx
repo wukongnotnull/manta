@@ -8,6 +8,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useTranslate } from '@/i18n/use-translate'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { openWorktreeCreateSessionComposer } from './header-create-workspace-target'
+import { useEffectiveLaunchSurface } from '@/components/new-session/launch-surface-hooks'
 import {
   handleRepoHeaderActionPointerDown,
   stopRepoHeaderKeyboardToggle
@@ -32,9 +33,14 @@ export const WorktreeSubgroupHeaderButtons = React.memo(function WorktreeSubgrou
   const [open, setOpen] = useState(false)
   const hasOpened = useLatchedOpen(open)
   const moreLabel = t('sidebar.projectSessions.moreOptions', 'More options')
+  const surface = useEffectiveLaunchSurface()
   const createLabel = t(
-    'sidebar.projectSessions.newSessionForProject',
-    'New session in {{value0}}',
+    surface === 'terminal'
+      ? 'sidebar.projectSessions.newTerminalSessionForProject'
+      : 'sidebar.projectSessions.newChatSessionForProject',
+    surface === 'terminal'
+      ? 'New terminal session in {{value0}}'
+      : 'New chat session in {{value0}}',
     { value0: label }
   )
 

@@ -9,7 +9,7 @@ import {
   setNewSessionDraftLaunchSurface,
   useNewSessionDraftSelection
 } from '@/components/new-session/new-session-draft-store'
-import { useCounterLaunchSurface } from '@/components/new-session/counter-launch-surface'
+import { useCounterLaunchSurface } from '@/components/new-session/launch-surface-hooks'
 
 /** Counter-mode quick launch: terminal when agents default to chat, chat when they default to terminal. */
 export function SidebarTerminalSessionLauncher(): React.JSX.Element {

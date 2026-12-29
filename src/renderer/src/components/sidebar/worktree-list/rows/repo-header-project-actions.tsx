@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
+import { useEffectiveLaunchSurface } from '@/components/new-session/launch-surface-hooks'
 import type { ProjectGroup } from '../../../../../../shared/project/groups/project-group-types'
 import type {
   Repo,
@@ -309,10 +310,15 @@ export const RepoHeaderCreateWorkspaceButton = React.memo(function RepoHeaderCre
 }): React.JSX.Element {
   const t = useTranslate()
   const sshGate = useRepoSshGate(repo)
-  const createState = getRepoHeaderCreateState({ repo, label, sshGate }, t)
+  const surface = useEffectiveLaunchSurface()
+  const createState = getRepoHeaderCreateState({ repo, label, sshGate, surface }, t)
   const fallbackLabel = t(
-    'sidebar.projectSessions.newSessionForProject',
-    'New session in {{value0}}',
+    surface === 'terminal'
+      ? 'sidebar.projectSessions.newTerminalSessionForProject'
+      : 'sidebar.projectSessions.newChatSessionForProject',
+    surface === 'terminal'
+      ? 'New terminal session in {{value0}}'
+      : 'New chat session in {{value0}}',
     { value0: label }
   )
   return (
