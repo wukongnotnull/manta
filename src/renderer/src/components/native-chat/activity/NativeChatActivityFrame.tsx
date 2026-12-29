@@ -73,7 +73,16 @@ export function NativeChatActivityFrame({
   }
   const floating = frameWidth < ACTIVITY_PANEL_FLOATING_WIDTH
   const center = (
-    <div ref={frameRef} className="relative flex min-h-0 min-w-0 flex-1 flex-row">
+    <div
+      ref={frameRef}
+      className="relative flex min-h-0 min-w-0 flex-1 flex-row"
+      style={
+        {
+          // Half the docked panel width: recenters floating chrome (bot banner) over the conversation column.
+          '--activity-center-shift': open && !floating ? '160px' : '0px'
+        } as React.CSSProperties
+      }
+    >
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
       {open ? (
         <NativeChatActivityPanel

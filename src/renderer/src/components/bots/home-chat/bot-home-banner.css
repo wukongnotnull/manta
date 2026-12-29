@@ -5,7 +5,7 @@
   --bot-banner-top: clamp(6px, 1.4cqi, 10px);
   position: absolute;
   top: calc(100% + var(--bot-banner-top));
-  left: 50%;
+  left: calc(50% - var(--activity-center-shift, 0px));
   translate: -50% 0;
   z-index: 1;
   display: none;
