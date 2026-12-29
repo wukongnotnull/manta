@@ -2,6 +2,8 @@ import { createContext, useContext } from 'react'
 
 export type TerminalSessionDockInfo = {
   sessionKey: string
+  groupId: string | undefined
+  inSplit: boolean
   reserveCollapsedSidebarHeaderSpace: boolean
   windowTopHeader: boolean
 }

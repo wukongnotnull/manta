@@ -242,8 +242,11 @@ export default function TabGroupPanel({
     >
       {/* Each visible split needs its own strip; hidden workspaces keep only a height-preserving spacer so body overlay anchors stay exact with zero strip subscriptions. The shell-top strip is the removed window title row, so it renders nothing in either state. */}
       {isShellTopStrip ? (
-        // Chats carry the split controls in their own header.
-        isVisible && hasSplitGroups && !activeTabIsStructured ? (
+        // Chats and terminal sessions carry the split controls in their own header.
+        isVisible &&
+        hasSplitGroups &&
+        !activeTabIsStructured &&
+        activeTabContentType !== 'terminal' ? (
           <SessionSplitPaneHeader worktreeId={worktreeId} groupId={groupId} focused={isFocused} />
         ) : null
       ) : isVisible || quickCommandEditorOpen ? (

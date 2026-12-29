@@ -65,10 +65,12 @@ export const TerminalOverlaySlot = memo(function TerminalOverlaySlot({
   const sessionDock = useMemo(
     () => ({
       sessionKey: dockSessionKey,
-      reserveCollapsedSidebarHeaderSpace: !hasSplitGroups && reserveCollapsedSidebarHeaderSpace,
-      windowTopHeader: !hasSplitGroups
+      groupId,
+      inSplit: hasSplitGroups,
+      reserveCollapsedSidebarHeaderSpace,
+      windowTopHeader: true
     }),
-    [dockSessionKey, hasSplitGroups, reserveCollapsedSidebarHeaderSpace]
+    [dockSessionKey, groupId, hasSplitGroups, reserveCollapsedSidebarHeaderSpace]
   )
   if (isVisible && shouldMeasureHiddenStartup) {
     setShouldMeasureHiddenStartup(false)

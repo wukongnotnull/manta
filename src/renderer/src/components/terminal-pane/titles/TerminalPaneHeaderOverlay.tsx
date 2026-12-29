@@ -145,6 +145,10 @@ export default function TerminalPaneHeaderOverlay({
     const isSessionHeader = sessionDock !== null && hasPaneHeader
     const isTopEdge = overlayRect.top < 2
     const isLeadingCorner = isTopEdge && overlayRect.left < 2
+    const splitGroupId = isSessionHeader && sessionDock.inSplit ? sessionDock.groupId : undefined
+    // Single-pane split sessions close via SessionSplitPaneTitle's X, matching chat split headers.
+    const showPaneCloseButton = showCloseButton && !(splitGroupId && paneCount === 1)
+    const showHeaderActions = showAlwaysOnHeaders || Boolean(splitGroupId && isActivePane)
 
     return (
       <TerminalPaneHeaderDropSurface
@@ -216,6 +220,7 @@ export default function TerminalPaneHeaderOverlay({
               {hasPaneHeader ? (
                 <PaneHeaderTitle
                   tabId={tabId}
+                  worktreeId={worktreeId}
                   leafId={pane.leafId}
                   paneId={pane.id}
                   isActivePane={isActivePane}
@@ -224,6 +229,7 @@ export default function TerminalPaneHeaderOverlay({
                   tabSources={tabSources}
                   notice={restoredNotice(sessionRestoredBannerPaneIds, pane.id)}
                   iconSize={isSessionHeader ? 14 : 12}
+                  splitGroupId={isLeadingCorner ? splitGroupId : undefined}
                   onStartRename={onStartRename}
                 />
               ) : title ? (
@@ -251,8 +257,8 @@ export default function TerminalPaneHeaderOverlay({
               )}
               {showAlwaysOnHeaders && !(isActivePane && canShowTerminal) && chips}
             </div>
-            {/* Actions belong to the active tab; visible inactive groups show titles only. */}
-            {showAlwaysOnHeaders ? (
+            {/* Actions belong to the active tab; split headers keep expand and dock controls visible while unfocused. */}
+            {showHeaderActions ? (
               <TerminalPaneHeaderActions
                 tabId={tabId}
                 worktreeId={worktreeId}
@@ -261,8 +267,10 @@ export default function TerminalPaneHeaderOverlay({
                 isActivePane={isActivePane}
                 isSessionHeader={isSessionHeader}
                 hasSessionDock={sessionDock !== null}
+                splitGroupId={splitGroupId}
+                showPaneActions={showAlwaysOnHeaders}
                 showSplitButton={showSplitButton}
-                showCloseButton={showCloseButton}
+                showCloseButton={showPaneCloseButton}
                 closeLabel={closeLabel}
                 splitRightLabel={splitRightLabel}
                 canShowTerminal={canShowTerminal}

@@ -919,6 +919,9 @@
 }
 
 [data-unfocused-split-group] > [data-session-split-header],
-[data-structured-agent-session-overlay-tab-id][data-unfocused-split-group] .pane-title-bar {
+[data-structured-agent-session-overlay-tab-id][data-unfocused-split-group] .pane-title-bar,
+[data-terminal-overlay-tab-id][data-unfocused-split-group]
+  [data-terminal-session-pane]
+  .pane-title-bar {
   background-color: color-mix(in srgb, var(--sidebar) 42%, var(--background));
 }

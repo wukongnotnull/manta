@@ -42,8 +42,9 @@ export function SessionSplitPaneTitle({
   worktreeId,
   groupId,
   tabId,
-  title
-}: PaneProps & { tabId: string; title: string }): React.JSX.Element {
+  title,
+  leading
+}: PaneProps & { tabId: string; title: string; leading?: React.ReactNode }): React.JSX.Element {
   const t = useTranslate()
   const [editing, setEditing] = useState(false)
   const paneKey = useAppStoreFields(
@@ -66,6 +67,7 @@ export function SessionSplitPaneTitle({
 
   return (
     <div className="pane-title-actions flex h-7 min-w-0 items-center gap-px rounded-lg bg-accent/60 pr-0.5 pl-2.5">
+      {leading ? <span className="mr-1.5 inline-flex shrink-0 items-center">{leading}</span> : null}
       {editing ? (
         <SplitPaneRenameInput
           title={title}

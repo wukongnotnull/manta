@@ -10,6 +10,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useTranslate } from '@/i18n/use-translate'
 import { makePaneKey } from '../../../../../shared/workspace-layout/stable-pane-id'
 import { NativeChatSettingsButton } from '../../native-chat/appearance/NativeChatSettingsButton'
+import { SessionSplitPaneExpandButton } from '../../tab-group/split-view/SessionSplitPaneControls'
 import { TerminalPaneResumeInChatButton } from '../chat/TerminalPaneResumeInChatButton'
 import { TerminalPaneSidePanelToggle } from './TerminalPaneSidePanelToggle'
 
@@ -21,6 +22,8 @@ export function TerminalPaneHeaderActions({
   isActivePane,
   isSessionHeader,
   hasSessionDock,
+  splitGroupId,
+  showPaneActions,
   showSplitButton,
   showCloseButton,
   closeLabel,
@@ -41,6 +44,8 @@ export function TerminalPaneHeaderActions({
   isActivePane: boolean
   isSessionHeader: boolean
   hasSessionDock: boolean
+  splitGroupId?: string
+  showPaneActions: boolean
   showSplitButton: boolean
   showCloseButton: boolean
   closeLabel: string
@@ -60,7 +65,7 @@ export function TerminalPaneHeaderActions({
 
   return (
     <div className="pane-title-actions flex shrink-0 items-center">
-      {canContinueAgentSessionInNewSession && isActivePane ? (
+      {showPaneActions && canContinueAgentSessionInNewSession && isActivePane ? (
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -84,7 +89,7 @@ export function TerminalPaneHeaderActions({
           </TooltipContent>
         </Tooltip>
       ) : null}
-      {canShowTerminal && isActivePane ? (
+      {showPaneActions && canShowTerminal && isActivePane ? (
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -104,7 +109,7 @@ export function TerminalPaneHeaderActions({
             {t('components.native-chat.toggle.showTerminal', 'Show terminal')}
           </TooltipContent>
         </Tooltip>
-      ) : canResumeInNewNativeChat && isActivePane ? (
+      ) : showPaneActions && canResumeInNewNativeChat && isActivePane ? (
         <TerminalPaneResumeInChatButton
           tabId={tabId}
           worktreeId={worktreeId}
@@ -113,7 +118,7 @@ export function TerminalPaneHeaderActions({
           iconClassName={iconClass}
         />
       ) : null}
-      {showSplitButton ? (
+      {showPaneActions && showSplitButton ? (
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -135,7 +140,7 @@ export function TerminalPaneHeaderActions({
           </TooltipContent>
         </Tooltip>
       ) : null}
-      {title ? (
+      {showPaneActions && title ? (
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -160,7 +165,7 @@ export function TerminalPaneHeaderActions({
           </TooltipContent>
         </Tooltip>
       ) : null}
-      {showCloseButton ? (
+      {showPaneActions && showCloseButton ? (
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -181,7 +186,10 @@ export function TerminalPaneHeaderActions({
           </TooltipContent>
         </Tooltip>
       ) : null}
-      {canShowTerminal && isActivePane ? <NativeChatSettingsButton /> : null}
+      {showPaneActions && canShowTerminal && isActivePane ? <NativeChatSettingsButton /> : null}
+      {splitGroupId && isActivePane ? (
+        <SessionSplitPaneExpandButton worktreeId={worktreeId} groupId={splitGroupId} />
+      ) : null}
       {isActivePane && hasSessionDock ? <TerminalPaneSidePanelToggle /> : null}
     </div>
   )
