@@ -117,16 +117,18 @@ export function BotRow({
       <BotSidebarRow
         avatar={<BotAvatar bot={bot} className="size-7 rounded-md text-sm" />}
         name={bot.name}
+        nameFold={
+          fold ? (
+            <BotRowFoldButton
+              botName={bot.name}
+              fold={fold}
+              working={!offline && status === 'working'}
+            />
+          ) : null
+        }
         nameMark={
-          fold || shareLine || hostPill ? (
+          shareLine || hostPill ? (
             <>
-              {fold ? (
-                <BotRowFoldButton
-                  botName={bot.name}
-                  fold={fold}
-                  working={!offline && status === 'working'}
-                />
-              ) : null}
               {shareLine ? <BotShareMark line={shareLine} /> : null}
               {hostPill}
             </>

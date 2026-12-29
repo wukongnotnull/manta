@@ -51,6 +51,7 @@ export function BotRowFoldButton({
         type="button"
         variant="ghost-muted"
         size="icon-xxs"
+        className="size-4"
         aria-label={label}
         aria-describedby={mark === 'working' ? statusId : undefined}
         aria-expanded={!folded}

@@ -32,6 +32,8 @@ export type BotSidebarRowProps = {
   name: string
   /** A mark right after the name, such as a shared agent's people icon. */
   nameMark?: React.ReactNode
+  /** The fold chevron: pairs tightly with the name, before the looser marks. */
+  nameFold?: React.ReactNode
   /** A window ownership icon rendered in the timestamp slot on popped-out bot marker rows. */
   windowBadge?: React.ReactNode
   /** Set when this row is a marker for a bot owned by another window. */
@@ -114,6 +116,7 @@ export function BotSidebarRow({
   avatar,
   name,
   nameMark = null,
+  nameFold = null,
   windowBadge = null,
   windowMarkerKey = null,
   workspaceId,
@@ -246,28 +249,31 @@ export function BotSidebarRow({
               >
                 <div className="flex min-w-0 flex-1 flex-col justify-center">
                   <div className="flex min-w-0 items-center gap-1.5">
-                    <WorktreeTitleInlineRename
-                      displayName={name}
-                      showUnreadEmphasis={!isWindowMarker && isUnread}
-                      dimReadTitle={!isWindowMarker}
-                      className="text-[13px] leading-5"
-                      editingClassName="flex-1"
-                      onEditingChange={(editing) => {
-                        setRenaming(editing)
-                        if (editing) {
-                          setHoverOpen(false)
-                        }
-                      }}
-                      onRename={onRename}
-                      disabled={actionsDisabled}
-                      // The hover card already shows the full name.
-                      titleWrapper={(title) => title}
-                      beginEditing={renameRequested || beginRename}
-                      onBeginEditingConsumed={() => {
-                        setRenameRequested(false)
-                        onBeginRenameConsumed?.()
-                      }}
-                    />
+                    <span className="flex min-w-0 items-center">
+                      <WorktreeTitleInlineRename
+                        displayName={name}
+                        showUnreadEmphasis={!isWindowMarker && isUnread}
+                        dimReadTitle={!isWindowMarker}
+                        className="text-[13px] leading-5"
+                        editingClassName="flex-1"
+                        onEditingChange={(editing) => {
+                          setRenaming(editing)
+                          if (editing) {
+                            setHoverOpen(false)
+                          }
+                        }}
+                        onRename={onRename}
+                        disabled={actionsDisabled}
+                        // The hover card already shows the full name.
+                        titleWrapper={(title) => title}
+                        beginEditing={renameRequested || beginRename}
+                        onBeginEditingConsumed={() => {
+                          setRenameRequested(false)
+                          onBeginRenameConsumed?.()
+                        }}
+                      />
+                      {nameFold}
+                    </span>
                     {nameMark}
                     <WorktreeCardNotificationsMutedBadge worktreeId={workspaceId} />
                     {windowBadge ? (
