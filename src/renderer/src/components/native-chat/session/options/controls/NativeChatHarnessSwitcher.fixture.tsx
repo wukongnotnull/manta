@@ -60,6 +60,35 @@ export const longNames = defineFixture({
   interact: () => openCascade('Codex', 'Orchestrator (Neon) extended')
 })
 
+export const manyModels = defineFixture({
+  width: 900,
+  render: () => (
+    <SwitcherFrame
+      harnessSwitch={{
+        activeAgent: 'claude',
+        pendingSwitch: null,
+        selectedAgent: 'claude',
+        switching: false,
+        entries: [
+          sampleEntries[0]!,
+          makeEntry(
+            'devin',
+            'Devin',
+            Array.from({ length: 23 }, (_, index) => ({
+              id: `model-${index + 1}`,
+              name: index === 0 ? 'Adaptive' : `SWE-2.${index} Model`
+            })),
+            'model-1'
+          ),
+          ...sampleEntries.slice(1)
+        ],
+        switchTo: noopSwitch
+      }}
+    />
+  ),
+  interact: () => openCascade('Devin', 'SWE-2.6 Model')
+})
+
 export const pendingNextTurn = defineFixture({
   width: 900,
   render: () => (

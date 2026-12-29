@@ -21,13 +21,13 @@ export function useMenuDensity(density: MenuDensity | undefined): MenuDensity {
 const ROW_DENSITY = {
   default: 'px-2 py-1.5',
   compact: 'px-2 py-1',
-  comfortable: 'h-[30px] px-2 py-0'
+  comfortable: 'h-[30px] min-h-[30px] px-2 py-0'
 } as const
 
 const RADIO_ROW_DENSITY = {
   default: 'pr-7 pl-2 py-1.5',
   compact: 'pr-7 pl-2 py-1',
-  comfortable: 'h-[30px] pr-7 pl-2 py-0'
+  comfortable: 'h-[30px] min-h-[30px] pr-7 pl-2 py-0'
 } as const
 
 const ROW_BASE =
@@ -116,7 +116,7 @@ export const menuSubTriggerVariants = cva([ROW_BASE, 'data-[inset]:pl-8', ROW_IC
 export const MENU_LABEL_CLASS =
   'px-2 pt-1.5 pb-0.5 text-2xs font-medium text-muted-foreground data-[inset]:pl-8'
 
-export const menuSeparatorVariants = cva('h-(--hairline) bg-menu-separator', {
+export const menuSeparatorVariants = cva('h-(--hairline) shrink-0 bg-menu-separator', {
   variants: {
     density: {
       default: 'mx-1 my-[3px]',
