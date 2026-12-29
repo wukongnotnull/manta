@@ -59,7 +59,7 @@ function resolveLaunchInputs(
   agent: TuiAgent,
   selectedOptions: Readonly<Record<string, string>>,
   snapshot: readonly SessionOptionDescriptor[],
-  surface: NewSessionLaunchSurface
+  surface: 'chat' | 'terminal'
 ) {
   const model =
     selectedOptions.model ??
@@ -165,7 +165,7 @@ export async function submitNewSessionDraft(args: {
     projectOption,
     worktreeMode,
     baseBranch,
-    launchSurface = 'chat',
+    launchSurface = 'default',
     agent,
     selectedOptions,
     sessionOptionsSnapshot
@@ -197,8 +197,8 @@ export async function submitNewSessionDraft(args: {
         ? [...storedDraft.images]
         : undefined
   const state = useAppStore.getState()
-  const surface: NewSessionLaunchSurface =
-    launchSurface === 'terminal' ? 'terminal' : resolveEffectiveAgentSurface(state.settings)
+  const surface: 'chat' | 'terminal' =
+    launchSurface !== 'default' ? launchSurface : resolveEffectiveAgentSurface(state.settings)
   const launchInputs = resolveLaunchInputs(agent, selectedOptions, sessionOptionsSnapshot, surface)
 
   if (projectOption.selection.kind === 'folder-workspace') {

@@ -14,7 +14,7 @@ export function openWorkspaceCreationComposerWithTourHandoff(): void {
       'agent-sessions-parallel'
 
   if (!shouldHandoffFromAgentSessionsTour) {
-    setNewSessionDraftLaunchSurface('chat')
+    setNewSessionDraftLaunchSurface('default')
     state.openNewSessionView()
     return
   }

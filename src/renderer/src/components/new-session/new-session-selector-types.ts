@@ -15,7 +15,8 @@ export type NewSessionWorktreeMode =
   | { kind: 'new-worktree' }
   | { kind: 'existing-worktree'; worktreeId: string }
 
-export type NewSessionLaunchSurface = 'chat' | 'terminal'
+/** 'default' follows the agent default surface setting; 'chat'/'terminal' are per-draft overrides. */
+export type NewSessionLaunchSurface = 'chat' | 'terminal' | 'default'
 
 export type NewSessionDraftSelection = {
   initialized: boolean

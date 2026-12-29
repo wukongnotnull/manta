@@ -1,5 +1,5 @@
 import React from 'react'
-import { Copy, Pencil, Terminal, Trash } from '@phosphor-icons/react'
+import { Copy, Pencil, Terminal, Trash, ChatCircle } from '@phosphor-icons/react'
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -23,6 +23,7 @@ import {
 import { getDeleteStateForWorktreeHost } from '../../workspace-actions/deletion/worktree-delete-state-host-match'
 import { WorktreeRowOpenInSubMenu } from '../../workspace-actions/open/WorktreeRowOpenInSubMenu'
 import { openWorktreeCreateSessionComposer } from './header-create-workspace-target'
+import { useCounterLaunchSurface } from '@/components/new-session/counter-launch-surface'
 import { stopRepoHeaderMenuEvent } from './header-event-guards'
 
 export function WorktreeSubgroupActionsMenuContent({
@@ -40,6 +41,7 @@ export function WorktreeSubgroupActionsMenuContent({
     getDeleteStateForWorktreeHost(worktree, states)
   )
   const isDeleting = deleteState?.isDeleting ?? false
+  const counterSurface = useCounterLaunchSurface()
 
   const handleCopyPath = (): void => {
     const owner = getWorktreeRowLocalPathOpenOwner(
@@ -95,10 +97,16 @@ export function WorktreeSubgroupActionsMenuContent({
     >
       <DropdownMenuItem
         disabled={isDeleting}
-        onSelect={() => openWorktreeCreateSessionComposer(worktree, 'terminal')}
+        onSelect={() => openWorktreeCreateSessionComposer(worktree, counterSurface)}
       >
-        <Terminal className="size-3.5" />
-        {t('sidebar.projectSessions.newTerminalSession', 'New terminal session')}
+        {counterSurface === 'terminal' ? (
+          <Terminal className="size-3.5" />
+        ) : (
+          <ChatCircle className="size-3.5" />
+        )}
+        {counterSurface === 'terminal'
+          ? t('sidebar.projectSessions.newTerminalSession', 'New terminal session')
+          : t('sidebar.projectSessions.newChatSession', 'New chat session')}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <WorktreeRowOpenInSubMenu

@@ -129,7 +129,7 @@ export function setNewSessionDraftOptionValue(optionId: string, value: string): 
 
 export function seedNewSessionDraftForRepo(
   repo: Repo,
-  launchSurface: NewSessionLaunchSurface = 'chat'
+  launchSurface: NewSessionLaunchSurface = 'default'
 ): void {
   setSelectionState({
     ...selectionState,
@@ -145,7 +145,7 @@ export function seedNewSessionDraftForRepo(
 export function seedNewSessionDraftForWorktree(
   worktree: Worktree,
   repo?: Repo,
-  launchSurface: NewSessionLaunchSurface = 'chat'
+  launchSurface: NewSessionLaunchSurface = 'default'
 ): void {
   const hostId = worktree.hostId ?? (repo ? getRepoExecutionHostId(repo) : LOCAL_EXECUTION_HOST_ID)
   const isGit = repo ? isGitRepoKind(repo) : true

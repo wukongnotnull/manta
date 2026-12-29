@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { Terminal as SquareTerminal } from '@phosphor-icons/react'
+import { Terminal as SquareTerminal, ChatCircle } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -9,18 +9,24 @@ import {
   setNewSessionDraftLaunchSurface,
   useNewSessionDraftSelection
 } from '@/components/new-session/new-session-draft-store'
+import { useCounterLaunchSurface } from '@/components/new-session/counter-launch-surface'
 
+/** Counter-mode quick launch: terminal when agents default to chat, chat when they default to terminal. */
 export function SidebarTerminalSessionLauncher(): React.JSX.Element {
   const t = useTranslate()
   const activeView = useAppStoreKey('activeView')
   const launchSurface = useNewSessionDraftSelection().launchSurface
-  const terminalModeActive = activeView === 'new-session' && launchSurface === 'terminal'
-  const label = t('sidebar.projectSessions.newTerminalSession', 'New terminal session')
+  const counterSurface = useCounterLaunchSurface()
+  const modeActive = activeView === 'new-session' && launchSurface === counterSurface
+  const label =
+    counterSurface === 'terminal'
+      ? t('sidebar.projectSessions.newTerminalSession', 'New terminal session')
+      : t('sidebar.projectSessions.newChatSession', 'New chat session')
 
   const handleClick = useCallback(() => {
-    setNewSessionDraftLaunchSurface('terminal')
+    setNewSessionDraftLaunchSurface(counterSurface)
     appStoreActions.openNewSessionView()
-  }, [])
+  }, [counterSurface])
 
   return (
     <span className="absolute right-1.5 top-1/2 inline-flex -translate-y-1/2">
@@ -31,10 +37,14 @@ export function SidebarTerminalSessionLauncher(): React.JSX.Element {
             size="icon-xs"
             type="button"
             aria-label={label}
-            aria-pressed={terminalModeActive}
+            aria-pressed={modeActive}
             onClick={handleClick}
           >
-            <SquareTerminal className="size-3.5" />
+            {counterSurface === 'terminal' ? (
+              <SquareTerminal className="size-3.5" />
+            ) : (
+              <ChatCircle className="size-3.5" />
+            )}
           </Button>
         </TooltipTrigger>
         <TooltipContent side="right" sideOffset={8}>

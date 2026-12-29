@@ -70,7 +70,7 @@ export function getHeaderCreateWorkspaceTarget(
 /** A project header's Create: opens the unpersisted new-session view pre-selected to this project and host. */
 export function openHeaderCreateComposer(
   repo: Repo,
-  { pinHost, launchSurface = 'chat' }: HeaderCreateComposerOptions
+  { pinHost, launchSurface = 'default' }: HeaderCreateComposerOptions
 ): void {
   const state = useAppStore.getState()
   const defaultHostId = pinHost
@@ -89,7 +89,7 @@ export function openHeaderCreateComposer(
 /** A worktree subgroup header's Create: opens the new-session view pre-selected to this exact worktree. */
 export function openWorktreeCreateSessionComposer(
   worktree: Worktree,
-  launchSurface: NewSessionLaunchSurface = 'chat'
+  launchSurface: NewSessionLaunchSurface = 'default'
 ): void {
   const state = useAppStore.getState()
   const repo =

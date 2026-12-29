@@ -27090,6 +27090,7 @@
       "empty": "暂无会话",
       "newSession": "新建会话",
       "newSessionForProject": "在 {{value0}} 中新建会话",
+      "newChatSession": "新建聊天会话",
       "newTerminalSession": "新建终端会话",
       "openTerminalInDir": "在终端中打开目录",
       "renameSession": "重命名会话",

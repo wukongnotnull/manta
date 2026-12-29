@@ -43,7 +43,7 @@ export const EMPTY_NEW_SESSION_DRAFT_SELECTION: NewSessionDraftSelection = {
   project: null,
   worktreeMode: { kind: 'local-checkout' },
   baseBranch: null,
-  launchSurface: 'chat',
+  launchSurface: 'default',
   agent: null,
   options: {}
 }

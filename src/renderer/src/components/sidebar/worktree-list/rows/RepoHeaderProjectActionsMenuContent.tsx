@@ -16,6 +16,7 @@ import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { setProjectHidden } from '../../hidden-projects/set-project-hidden'
 import { stopRepoHeaderMenuEvent } from './header-event-guards'
 import { getRepoHeaderCreateState } from './repo-header-create-state'
+import { useCounterLaunchSurface } from '@/components/new-session/counter-launch-surface'
 import type { RepoHeaderProjectActions } from './repo-header-project-actions'
 import {
   RepoHeaderWindowMenuItems,
@@ -48,6 +49,7 @@ export function RepoHeaderProjectActionsMenuContent({
   const t = useTranslate()
   const sshGate = useRepoSshGate(repo)
   const createState = getRepoHeaderCreateState({ repo, label, sshGate }, t)
+  const counterSurface = useCounterLaunchSurface()
   return (
     <DropdownMenuContent
       align={align}
@@ -67,11 +69,13 @@ export function RepoHeaderProjectActionsMenuContent({
           actions.onCreateForRepo(repo, {
             pinHost,
             hostLocalized,
-            launchSurface: 'terminal'
+            launchSurface: counterSurface
           })
         }
       >
-        {t('sidebar.projectSessions.newTerminalSession', 'New terminal session')}
+        {counterSurface === 'terminal'
+          ? t('sidebar.projectSessions.newTerminalSession', 'New terminal session')
+          : t('sidebar.projectSessions.newChatSession', 'New chat session')}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem onSelect={() => actions.onOpenRepoSettings(repo.id)}>

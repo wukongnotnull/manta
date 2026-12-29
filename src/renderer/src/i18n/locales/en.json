@@ -411,6 +411,7 @@
       "empty": "No sessions yet",
       "newSession": "New session",
       "newSessionForProject": "New session in {{value0}}",
+      "newChatSession": "New chat session",
       "newTerminalSession": "New terminal session",
       "openTerminalInDir": "Open terminal in directory",
       "renameSession": "Rename session",

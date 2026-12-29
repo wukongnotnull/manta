@@ -93,7 +93,7 @@ export function openNewWorkspaceFromShortcut(
   const linearIssue =
     state.activeView === 'tasks' ? (state.taskPageData.openLinearIssue ?? null) : null
   if (!linearIssue) {
-    setNewSessionDraftLaunchSurface('chat')
+    setNewSessionDraftLaunchSurface('default')
     state.openNewSessionView()
     return
   }
