@@ -3,6 +3,7 @@ import { NativeChatRoomContext } from '../../native-chat-room-context'
 import { memo, useContext } from 'react'
 import {
   ArrowUp,
+  ChatCircle,
   StopCircle as CircleStop,
   ArrowBendDownRight as CornerDownRight,
   ListBullets as ListEnd,
@@ -226,6 +227,8 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
         <Loader2 className="size-4 animate-spin" />
       ) : terminalSend ? (
         <SquareTerminal className="size-4" />
+      ) : sendSurface ? (
+        <ChatCircle className="size-4" />
       ) : (
         <ArrowUp className="size-4" />
       )}
