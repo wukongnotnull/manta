@@ -14,6 +14,7 @@ import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { pasteTextIntoTextControl } from '@/lib/text-input/paste/text-control-paste'
 import { TEXT_CONTROL_PASTE_MAX_BYTES } from '@/lib/text-input/paste/text-control-paste-model'
 import type { NativeChatComposerHandle } from '../composer/native-chat-composer-types'
+import { isTargetInNestedDockedSidePanel } from '../dock-zones/is-inside-docked-side-panel'
 import { pasteNativeChatPlainTextOnMacChord } from './native-chat-plain-text-paste-chord'
 
 type NativeChatPasteBridgeRefs = {
@@ -80,7 +81,7 @@ export function useNativeChatPasteBridge({
       return
     }
     const onPaste = (event: ClipboardEvent): void => {
-      if (event.defaultPrevented) {
+      if (event.defaultPrevented || isTargetInNestedDockedSidePanel(event.target, root)) {
         return
       }
       if (isEditableTarget(event.target)) {
@@ -117,6 +118,9 @@ export function useNativeChatPasteBridge({
     }
     // Chromium may target a stale selection in another pane or the body.
     const onOwnedPaste = (event: ClipboardEvent): void => {
+      if (isTargetInNestedDockedSidePanel(document.activeElement, root)) {
+        return
+      }
       const field = findNativeChatPasteField(document.activeElement, root)
       if (event.defaultPrevented || !field) {
         return
@@ -146,6 +150,7 @@ export function useNativeChatPasteBridge({
       if (
         !(activeElement instanceof Element) ||
         !root.contains(activeElement) ||
+        isTargetInNestedDockedSidePanel(activeElement, root) ||
         activeElement instanceof HTMLIFrameElement
       ) {
         return
@@ -184,7 +189,7 @@ export function useNativeChatPasteBridge({
     }
 
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (isEditableTarget(event.target)) {
+      if (!isTargetInNestedDockedSidePanel(event.target, root) && isEditableTarget(event.target)) {
         pasteNativeChatPlainTextOnMacChord(event)
       }
     }

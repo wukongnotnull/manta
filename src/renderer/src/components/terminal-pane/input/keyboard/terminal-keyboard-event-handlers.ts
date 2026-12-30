@@ -188,7 +188,7 @@ export function createTerminalKeyboardEventHandlers(context: EventContext) {
         }
       }
       // A chat cover's composer is editable, yet Focus next/previous pane must still leave it.
-      const inChatCoverInput = isInsideNativeChatCover(e.target) && !e.isComposing
+      const inChatCoverInput = isInsideNativeChatCover(e.target, keyboardScope) && !e.isComposing
       if (!inChatCoverInput || resolveShortcutEvent(e)?.type !== 'focusPane') {
         return
       }
@@ -223,7 +223,7 @@ export function createTerminalKeyboardEventHandlers(context: EventContext) {
     }
     // Covering chat owns find and selection; the hidden terminal buffer is not the visible surface.
     if (
-      isInsideNativeChatCover(e.target) &&
+      isInsideNativeChatCover(e.target, keyboardScope) &&
       (action.type === 'toggleSearch' ||
         action.type === 'selectAll' ||
         action.type === 'copySelection' ||

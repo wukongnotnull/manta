@@ -17,6 +17,7 @@ import {
 } from '@/lib/workspace/creation/surface-policy/client-creation-action-error'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { getKeybindingContext } from '../workbench/terminal-workspace-model'
+import { isSidePanelTerminalTarget } from '../../native-chat/dock-zones/is-inside-docked-side-panel'
 import { isAgentTerminalPreviewTarget } from '../../dashboard/terminal-preview/agent-terminal-preview-target'
 import { isModalBackdropShown } from '@/lib/overlay-interaction/visible-overlay'
 import { resolveTerminalAgentTabShortcut } from './terminal-agent-tab-shortcut'
@@ -183,8 +184,10 @@ export function handleTerminalWorkspaceKeyDown(
     return
   }
   const previewOwnsClose = isAgentTerminalPreviewTarget(event.target)
+  const sidePanelTerminalOwnsClose = isSidePanelTerminalTarget(event.target)
   if (
     !previewOwnsClose &&
+    !sidePanelTerminalOwnsClose &&
     handleEmptyFloatingWorkspacePanelCloseShortcut(
       useAppStore.getState(),
       event,
@@ -195,7 +198,7 @@ export function handleTerminalWorkspaceKeyDown(
     return
   }
   if (!event.repeat && matchTabShortcut('tab.close')) {
-    if (previewOwnsClose || floatingWorkspaceFocused) {
+    if (previewOwnsClose || sidePanelTerminalOwnsClose || floatingWorkspaceFocused) {
       return
     }
     if (dispatchWorkspaceTabCommand({ type: 'close', context })) {

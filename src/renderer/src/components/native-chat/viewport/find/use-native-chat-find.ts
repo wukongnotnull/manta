@@ -21,6 +21,7 @@ import {
 import type { NativeChatComposerHandle } from '../../composer/native-chat-composer-types'
 import type { NativeChatMessageListHandle } from '../../messages/actions/use-native-chat-reveal-latest'
 import { focusNativeChatPromptCard } from '../../prompts/use-native-chat-prompt-card-focus'
+import { isTargetInNestedDockedSidePanel } from '../../dock-zones/is-inside-docked-side-panel'
 import { addAppKeyListener, removeAppKeyListener } from '@/lib/keyboard/app-keyboard-router'
 
 // Keep open state/query with the retained chat so reopen preserves its last search.
@@ -173,7 +174,13 @@ export function useNativeChatFind(
     const platform = getShortcutPlatform()
     const onKeyDown = (e: KeyboardEvent): void => {
       const root = rootRef.current
-      if (e.defaultPrevented || !root || !(e.target instanceof Node) || !root.contains(e.target)) {
+      if (
+        e.defaultPrevented ||
+        !root ||
+        !(e.target instanceof Node) ||
+        !root.contains(e.target) ||
+        isTargetInNestedDockedSidePanel(e.target, root)
+      ) {
         return
       }
       if (!keybindingMatchesAction('chat.find', e, platform, useAppStore.getState().keybindings)) {

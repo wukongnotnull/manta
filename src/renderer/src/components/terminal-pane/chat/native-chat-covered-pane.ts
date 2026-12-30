@@ -27,9 +27,23 @@ export function focusNativeChatCover(pane: { container: Pick<Element, 'querySele
   return true
 }
 
-/** True for anything inside a chat cover, including the shell before a chat root mounts. */
-export function isInsideNativeChatCover(target: EventTarget | null): boolean {
-  return target instanceof Element && target.closest(NATIVE_CHAT_COVER_SELECTOR) !== null
+/** True when `target` is inside a chat cover that occludes `ownerContainer` (not an ancestor cover hosting an embedded side-panel terminal). */
+export function isInsideNativeChatCover(
+  target: EventTarget | null,
+  ownerContainer?: Element | null
+): boolean {
+  if (!(target instanceof Element)) {
+    return false
+  }
+  const cover = target.closest(NATIVE_CHAT_COVER_SELECTOR)
+  if (!cover) {
+    return false
+  }
+  if (ownerContainer) {
+    return ownerContainer.contains(cover)
+  }
+  const sidePanelTerminal = target.closest('[data-native-chat-side-panel-terminal]')
+  return !(sidePanelTerminal && cover.contains(sidePanelTerminal))
 }
 
 /** Mirrors focusActivePane's target so the guard tracks exactly the pane that would take focus. */

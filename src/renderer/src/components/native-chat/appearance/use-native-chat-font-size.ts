@@ -4,6 +4,7 @@ import { writeNativeChatFontSize } from './native-chat-font-size-write'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import { useAppStore } from '../../../store/index'
+import { isTargetInNestedDockedSidePanel } from '../dock-zones/is-inside-docked-side-panel'
 import { addAppKeyListener, removeAppKeyListener } from '@/lib/keyboard/app-keyboard-router'
 
 export function useNativeChatFontSize(
@@ -21,7 +22,9 @@ export function useNativeChatFontSize(
       }
       if (
         rootRef?.current &&
-        (!(e.target instanceof Node) || !rootRef.current.contains(e.target))
+        (!(e.target instanceof Node) ||
+          !rootRef.current.contains(e.target) ||
+          isTargetInNestedDockedSidePanel(e.target, rootRef.current))
       ) {
         return
       }

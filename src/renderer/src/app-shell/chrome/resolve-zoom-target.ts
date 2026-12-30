@@ -52,6 +52,9 @@ export function resolveZoomTarget(args: {
     (activeElement as { classList: { contains: (token: string) => boolean } }).classList.contains(
       'xterm-helper-textarea'
     )
+  const sidePanelTerminalFocused =
+    terminalInputFocused &&
+    Boolean(closestFocusedElement(activeElement, '[data-native-chat-side-panel-terminal]'))
   const chatFocused = Boolean(closestFocusedElement(activeElement, '[data-native-chat-root]'))
   const editorFocused = Boolean(
     closestFocusedElement(
@@ -63,6 +66,10 @@ export function resolveZoomTarget(args: {
   // Address-bar/toolbar focus zooms its page; floating browsers can own focus over Tasks/Settings.
   if (focusedBrowserPageId(activeElement)) {
     return 'browser'
+  }
+  // An embedded side-panel terminal lives inside [data-native-chat-root] (and can be open on new-session).
+  if (sidePanelTerminalFocused) {
+    return 'terminal'
   }
   if (activeView !== 'terminal') {
     return 'ui'
