@@ -8,6 +8,7 @@ import {
   FileText,
   FolderOpen,
   ListBullets as LayoutList,
+  ListDashes,
   SpinnerGap as LoaderCircle,
   FloppyDisk as Save,
   TreeStructure
@@ -81,9 +82,11 @@ export function NativeChatSidePanelMarkdownToolbar({
   viewMode,
   showTableOfContents,
   isTableOfContentsDisabled,
+  showFileTree = false,
   workspaceDocs,
   onViewModeChange,
   onToggleTableOfContents,
+  onToggleFileTree,
   onSave,
   onCopy,
   onNewDocument,
@@ -105,9 +108,11 @@ export function NativeChatSidePanelMarkdownToolbar({
   viewMode: SidePanelMarkdownViewMode
   showTableOfContents: boolean
   isTableOfContentsDisabled: boolean
+  showFileTree?: boolean
   workspaceDocs: readonly MarkdownDocument[]
   onViewModeChange: (mode: SidePanelMarkdownViewMode) => void
   onToggleTableOfContents: () => void
+  onToggleFileTree?: () => void
   onSave: () => void
   onCopy: () => void
   onNewDocument: () => void
@@ -133,6 +138,7 @@ export function NativeChatSidePanelMarkdownToolbar({
         'Table of Contents is available in rich or preview mode'
       )
     : t('auto.components.editor.EditorPanelHeader.5447c4f68f', 'Table of Contents')
+  const treeLabel = t('components.native-chat.sidePanel.showFileTree', 'Show file tree')
 
   return (
     <div
@@ -237,11 +243,16 @@ export function NativeChatSidePanelMarkdownToolbar({
           disabled={isTableOfContentsDisabled}
           onClick={onToggleTableOfContents}
         >
-          <TreeStructure className="size-3.5" />
+          <ListDashes className="size-3.5" />
         </ToolbarButton>
         <ToolbarButton label={copyLabel} onClick={onCopy}>
           {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
         </ToolbarButton>
+        {hasWorkspace && onToggleFileTree ? (
+          <ToolbarButton label={treeLabel} pressed={showFileTree} onClick={onToggleFileTree}>
+            <TreeStructure className="size-3.5" />
+          </ToolbarButton>
+        ) : null}
         {actionsMenu}
       </div>
     </div>

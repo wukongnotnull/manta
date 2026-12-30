@@ -173,6 +173,10 @@ export function DockZoneContent({
         <NativeChatSidePanelMarkdown
           worktreeId={worktreeId}
           onDocumentChange={setMarkdownTabMeta}
+          onOpenNonMarkdownFile={(path) => {
+            setFilePreview({ path, kept: false })
+            appStoreActions.openChatDockKind(sessionKey, 'files')
+          }}
         />
       ) : tab.kind === 'side-chat' ? (
         <NativeChatSidePanelSideChat visible={visible} />

@@ -19,7 +19,8 @@ export function NativeChatSidePanelFileTree({
   root,
   selectedPath,
   onOpenFile,
-  fill
+  fill,
+  refreshKey = 0
 }: {
   worktreeId: string
   root: string
@@ -27,6 +28,8 @@ export function NativeChatSidePanelFileTree({
   onOpenFile: (path: string) => void
   /** In a narrow panel the tree is shown alone and takes the whole width. */
   fill?: boolean
+  /** Increment to reload the root listing (e.g. after creating a new file). */
+  refreshKey?: number
 }): React.JSX.Element {
   const t = useTranslate()
   const showDotfiles = useAppStoreEntry('showDotfilesByWorktree', worktreeId) ?? true
@@ -57,7 +60,7 @@ export function NativeChatSidePanelFileTree({
     setListings({})
     setExpanded(new Set())
     load(root)
-  }, [load, root])
+  }, [load, refreshKey, root])
 
   const rows = useMemo(
     () => sidePanelFileRows(root, listings, expanded, filter, showDotfiles),
