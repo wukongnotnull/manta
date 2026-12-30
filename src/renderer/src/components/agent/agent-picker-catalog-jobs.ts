@@ -21,6 +21,25 @@ export type AgentPickerCatalogJob = {
   pendingModels?: string[]
   demandedModels?: Set<string>
 }
+export type AgentPickerReadKind = 'catalog' | 'refresh' | 'support'
+
+/** A visible effort demand outranks speculative catalog reads, even for a non-selected agent. */
+export function prioritizedAgentPickerReadIndex(
+  kind: AgentPickerReadKind,
+  usable: readonly number[],
+  priorities: readonly (AgentPickerEntry['agent'] | undefined)[],
+  entries: readonly AgentPickerEntry[],
+  jobs: readonly AgentPickerCatalogJob[]
+): number | undefined {
+  return usable.find((index) => {
+    if (kind === 'support') {
+      return priorities.includes(entries[index].agent)
+    }
+    const job = jobs[index]
+    return job.selectedModel !== undefined || priorities.includes(entries[job.index].agent)
+  })
+}
+
 export function resetAgentPickerJob(job: AgentPickerCatalogJob): AgentPickerCatalogJob {
   return { index: job.index, ...(job.relist ? { relist: job.relist } : {}) }
 }

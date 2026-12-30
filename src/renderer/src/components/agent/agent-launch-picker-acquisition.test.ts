@@ -108,6 +108,54 @@ it('demands efforts on selection sequentially without losing queued models', asy
   stop()
 })
 
+it('admits a hovered model effort probe while slow sibling catalog reads hold the queue', async () => {
+  const pickerEntry = (agent: AgentPickerEntry['agent']): AgentPickerEntry => ({
+    ...ENTRY,
+    agent,
+    label: agent
+  })
+  const entries = [pickerEntry('devin'), pickerEntry('claude'), pickerEntry('codex')]
+  const reads: string[] = []
+  const stop = observeAgentPickerAcquisition(
+    'hovered-effort-demand-priority',
+    entries,
+    {
+      canDiscoverEfforts: true,
+      catalog: (entry, _wait, _signal, _relist, selectedModel) => {
+        reads.push(`${entry.agent}:${selectedModel ?? 'catalog'}`)
+        if (entry.agent !== 'devin') {
+          return new Promise<AgentPickerEntry['catalog']>(() => {})
+        }
+        return Promise.resolve({
+          origin: 'probe' as const,
+          fetchedAt: selectedModel ? 2 : 1,
+          models: [
+            {
+              id: 'gemini-4-neon',
+              label: 'Gemini 4 Neon',
+              isDefault: false,
+              efforts: selectedModel ? [{ value: 'high', label: 'High' }] : [],
+              ...(selectedModel ? {} : { effortsKnown: false as const })
+            }
+          ]
+        })
+      },
+      support: async () => undefined
+    },
+    { publish: () => {}, selected: () => 'claude' }
+  )
+  for (let i = 0; i < 6; i++) {
+    await settle()
+  }
+  expect(reads).toEqual(['claude:catalog', 'devin:catalog', 'codex:catalog'])
+
+  demandAgentPickerModelEfforts('hovered-effort-demand-priority', 'devin', 'gemini-4-neon')
+  await settle()
+
+  expect(reads).toContain('devin:gemini-4-neon')
+  stop()
+})
+
 it('unlocks Pi model and effort selection once empty launch support settles without injecting defaults', async () => {
   const piCatalog = catalog('anthropic/claude-sonnet-4-5')
   const piEntry: AgentPickerEntry = {
