@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useTranslate } from '@/i18n/use-translate'
-import { basename, dirname } from '@/lib/path'
+import { basename } from '@/lib/path'
 import { cn } from '@/lib/class-names'
 import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -15,6 +15,7 @@ import type { MarkdownDocument } from '../../../../../../shared/file-listing/fil
 import type { DockZoneId } from '../../dock-zones/chat-dock-layout-state'
 import {
   createSidePanelMarkdownFile,
+  formatSidePanelRelativeDir,
   isMarkdownPath,
   resolveSidePanelFileTreePosition,
   resolveSidePanelFileTreeSide
@@ -277,9 +278,7 @@ export function NativeChatSidePanelMarkdown({
   }
 
   const relativeDir =
-    activeDoc.kind !== 'scratch' && activeDoc.relativePath.includes('/')
-      ? dirname(activeDoc.relativePath)
-      : ''
+    activeDoc.kind !== 'scratch' ? formatSidePanelRelativeDir(activeDoc.relativePath) : ''
   const editorWorktreeId =
     activeDoc.kind === 'workspace' ? activeDoc.worktreeId : FLOATING_TERMINAL_WORKTREE_ID
   const editorFilePath = activeDoc.kind === 'scratch' ? 'scratchpad.md' : activeDoc.filePath

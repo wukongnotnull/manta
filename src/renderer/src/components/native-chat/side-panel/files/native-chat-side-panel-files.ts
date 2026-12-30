@@ -218,6 +218,15 @@ export function isMarkdownPath(path: string): boolean {
   return MARKDOWN_EXTENSIONS.has(path.split('.').pop()?.toLowerCase() ?? '')
 }
 
+export function formatSidePanelRelativeDir(relativePath: string): string {
+  const normalized = relativePath.replace(/\\/g, '/')
+  const lastSlash = normalized.lastIndexOf('/')
+  if (lastSlash <= 0) {
+    return ''
+  }
+  return normalized.slice(0, lastSlash).split('/').filter(Boolean).join(' / ')
+}
+
 export function sidePanelInlineInputInsertIndex(
   rows: readonly SidePanelFileRow[],
   parentPath: string,

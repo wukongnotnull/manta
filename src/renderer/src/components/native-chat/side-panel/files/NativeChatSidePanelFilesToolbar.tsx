@@ -137,16 +137,26 @@ export function NativeChatSidePanelFilesToolbar({
       aria-label={t('components.native-chat.sidePanel.filesControls', 'File Explorer controls')}
       className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-chat-composer-border px-3"
     >
-      <div className="flex min-w-0 items-center gap-1.5 text-xs">
+      <div
+        className="flex min-w-0 items-center text-xs"
+        title={file?.relativePath ?? (previewPath ? basename(previewPath) : undefined)}
+      >
         {previewPath ? (
           <>
-            {fileDir ? <span className="truncate text-chat-hint">{fileDir}</span> : null}
-            <span className="truncate font-medium text-chat-foreground-strong">
+            {fileDir ? (
+              <>
+                <span className="path-display-prefix text-chat-hint">{fileDir}</span>
+                <span aria-hidden="true" className="shrink-0 px-1 text-chat-hint/60">
+                  /
+                </span>
+              </>
+            ) : null}
+            <span className="path-display-file font-medium text-chat-foreground-strong">
               {basename(previewPath)}
             </span>
             {isEditableMarkdown && isDirty ? (
               <span
-                className="size-1.5 shrink-0 rounded-full bg-primary"
+                className="ml-1.5 size-1.5 shrink-0 rounded-full bg-primary"
                 title={t('components.native-chat.sidePanel.unsavedChanges', 'Unsaved changes')}
                 aria-label={t('components.native-chat.sidePanel.unsavedChanges', 'Unsaved changes')}
               />

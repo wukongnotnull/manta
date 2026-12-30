@@ -159,8 +159,22 @@ export function NativeChatSidePanelMarkdownToolbar({
           <DropdownMenuTrigger asChild>
             <Button type="button" variant="ghost" size="sm" className="min-w-0 max-w-full">
               <FileText className="size-3.5 shrink-0 text-chat-hint" />
-              {relativeDir ? <span className="truncate text-chat-hint">{relativeDir}</span> : null}
-              <span className="truncate font-medium text-chat-foreground-strong">{title}</span>
+              <span
+                className="flex min-w-0 items-center"
+                title={relativeDir ? `${relativeDir} / ${title}` : title}
+              >
+                {relativeDir ? (
+                  <>
+                    <span className="path-display-prefix text-chat-hint">{relativeDir}</span>
+                    <span aria-hidden="true" className="shrink-0 px-1 text-chat-hint/60">
+                      /
+                    </span>
+                  </>
+                ) : null}
+                <span className="path-display-file font-medium text-chat-foreground-strong">
+                  {title}
+                </span>
+              </span>
               {isFileBacked && isDirty ? (
                 <span
                   className="size-1.5 shrink-0 rounded-full bg-primary"

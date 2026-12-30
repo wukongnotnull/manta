@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { FolderOpen, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
-import { dirname } from '@/lib/path'
 import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -17,6 +16,7 @@ import { NativeChatSidePanelFilesToolbar } from './NativeChatSidePanelFilesToolb
 import { useSidePanelFileTreeShortcut } from './use-side-panel-file-tree-shortcut'
 import { isPathEqualOrDescendant } from '@/components/right-sidebar/file-explorer/navigation/file-explorer-paths'
 import {
+  formatSidePanelRelativeDir,
   isMarkdownPath,
   readSidePanelFile,
   rebaseSidePanelPath,
@@ -200,7 +200,7 @@ export function NativeChatSidePanelFiles({
   }
 
   const relative = previewPath ? (relativePathInsideRoot(root, previewPath) ?? previewPath) : ''
-  const fileDir = relative.includes('/') ? dirname(relative) : ''
+  const fileDir = previewPath ? formatSidePanelRelativeDir(relative) : ''
   const textContent = isEditableMarkdown
     ? markdownDoc.content
     : loadedFile && !loadedFile.isBinary
