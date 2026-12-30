@@ -31,6 +31,22 @@ type CloneStepProps = {
   onClone: () => void
 }
 
+function getFolderDisplayName(pathValue: string): string {
+  const trimmed = pathValue.trim()
+  if (!trimmed) {
+    return ''
+  }
+  const withoutTrailing = trimmed.replace(/[\\/]+$/, '')
+  if (!withoutTrailing) {
+    return trimmed.startsWith('\\') ? '\\' : '/'
+  }
+  if (/^[A-Za-z]:$/.test(withoutTrailing)) {
+    return `${withoutTrailing}\\`
+  }
+  const lastSep = Math.max(withoutTrailing.lastIndexOf('/'), withoutTrailing.lastIndexOf('\\'))
+  return lastSep === -1 ? withoutTrailing : withoutTrailing.slice(lastSep + 1)
+}
+
 export function CloneStep({
   cloneUrl,
   cloneDestination,
@@ -50,12 +66,18 @@ export function CloneStep({
 }: CloneStepProps): React.JSX.Element {
   const t = useTranslate()
   const urlFieldId = useId()
-  const destinationFieldId = useId()
   const [browsingDestination, setBrowsingDestination] = useState(false)
   const canBrowseRemoteDestination = Boolean(runtimeEnvironmentId)
   const [attempted, setAttempted] = useSubmitAttempt()
   const urlError = useFieldError(attempted && !cloneUrl.trim())
-  const destError = useFieldError(attempted && !cloneDestination.trim())
+  const destError = useFieldError(
+    attempted && !cloneDestination.trim()
+      ? t(
+          'auto.components.sidebar.CreateProjectLocationField.95548e33bf',
+          'Choose parent folder...'
+        )
+      : null
+  )
   const canClone =
     !!cloneUrl.trim() &&
     !!cloneDestination.trim() &&
@@ -77,6 +99,14 @@ export function CloneStep({
   const destinationPickerLabel = canBrowseRemoteDestination
     ? t('auto.components.sidebar.AddRepoSteps.a93ef169b5', 'Browse host filesystem')
     : t('auto.components.sidebar.AddRepoSteps.569326d9cc', 'Choose folder')
+  const folderDisplayName = getFolderDisplayName(cloneDestination)
+  const openDestinationPicker = (): void => {
+    if (canBrowseRemoteDestination) {
+      setBrowsingDestination(true)
+      return
+    }
+    onPickDestination()
+  }
 
   if (browsingDestination && runtimeEnvironmentId) {
     return (
@@ -104,6 +134,26 @@ export function CloneStep({
       </>
     )
   }
+
+  const destinationButton = (
+    <Button
+      type="button"
+      variant="ghost"
+      size="sm"
+      {...destError.props}
+      className="min-w-0 max-w-full"
+      onClick={openDestinationPicker}
+      disabled={isCloning || (disableDestinationPicker && !canBrowseRemoteDestination)}
+      aria-label={
+        folderDisplayName
+          ? `${destinationPickerLabel}: ${cloneDestination.trim()}`
+          : destinationPickerLabel
+      }
+    >
+      <Folder className="size-4 shrink-0" />
+      <span className="truncate">{folderDisplayName || destinationPickerLabel}</span>
+    </Button>
+  )
 
   return (
     <>
@@ -148,58 +198,6 @@ export function CloneStep({
           {urlError.hint}
         </div>
 
-        <div className="space-y-1.5">
-          <Label htmlFor={destinationFieldId} variant="dialog-field">
-            {t('auto.components.sidebar.AddRepoSteps.cloneParentFolder', 'Parent folder')}
-          </Label>
-          <div className="flex items-center gap-2">
-            <Input
-              id={destinationFieldId}
-              {...destError.props}
-              value={cloneDestination}
-              onChange={(e) => onDestChange(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder={
-                runtimeEnvironmentId
-                  ? t(
-                      'auto.components.sidebar.AddRepoSteps.remoteCloneParentPlaceholder',
-                      '/home/user/projects'
-                    )
-                  : t('auto.components.sidebar.AddRepoSteps.2ce3f6edf8', '/path/to/destination')
-              }
-              className="min-w-0 flex-1"
-              autoComplete="off"
-              spellCheck={false}
-              disabled={isCloning}
-            />
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="icon"
-                  className="shrink-0"
-                  onClick={() => {
-                    if (canBrowseRemoteDestination) {
-                      setBrowsingDestination(true)
-                      return
-                    }
-                    onPickDestination()
-                  }}
-                  disabled={isCloning || (disableDestinationPicker && !canBrowseRemoteDestination)}
-                  aria-label={destinationPickerLabel}
-                >
-                  <Folder className="size-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="top" sideOffset={4}>
-                {destinationPickerLabel}
-              </TooltipContent>
-            </Tooltip>
-          </div>
-          {destError.hint}
-        </div>
-
         {cloneFolder && onFolderNameChange && (
           <CloneFolderNameField
             attempted={attempted}
@@ -209,6 +207,8 @@ export function CloneStep({
             onKeyDown={handleKeyDown}
           />
         )}
+
+        {destError.hint}
 
         {cloneError && <DialogError className="[overflow-wrap:anywhere]">{cloneError}</DialogError>}
 
@@ -235,21 +235,35 @@ export function CloneStep({
         )}
       </div>
 
-      <DialogFooter variant="edge">
-        <DialogCancel size="default" />
-        <Button
-          type="button"
-          variant="strong"
-          onClick={submit}
-          disabled={isCloning || submitDisabled}
-        >
-          {isCloning ? (
-            <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-none" />
-          ) : null}
-          {isCloning
-            ? t('auto.components.sidebar.AddRepoSteps.69f5b5380d', 'Cloning...')
-            : t('auto.components.sidebar.AddRepoSteps.32a7256d85', 'Clone')}
-        </Button>
+      <DialogFooter variant="edge" className="flex-row flex-wrap items-center justify-end">
+        <div className="mr-auto -ml-2.5 flex min-w-0 max-w-[60%] items-center">
+          {folderDisplayName ? (
+            <Tooltip>
+              <TooltipTrigger asChild>{destinationButton}</TooltipTrigger>
+              <TooltipContent side="top" sideOffset={4} className="max-w-xs">
+                <span className="break-all font-mono">{cloneDestination.trim()}</span>
+              </TooltipContent>
+            </Tooltip>
+          ) : (
+            destinationButton
+          )}
+        </div>
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <DialogCancel size="default" />
+          <Button
+            type="button"
+            variant="strong"
+            onClick={submit}
+            disabled={isCloning || submitDisabled}
+          >
+            {isCloning ? (
+              <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-none" />
+            ) : null}
+            {isCloning
+              ? t('auto.components.sidebar.AddRepoSteps.69f5b5380d', 'Cloning...')
+              : t('auto.components.sidebar.AddRepoSteps.32a7256d85', 'Clone')}
+          </Button>
+        </div>
       </DialogFooter>
     </>
   )
