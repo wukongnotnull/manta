@@ -24,6 +24,7 @@ import {
   SidePanelFileTreeBackgroundMenu,
   SidePanelFileTreeContextMenu
 } from './SidePanelFileTreeContextMenu'
+import { SidePanelFileTreeFrame } from './SidePanelFileTreeFrame'
 import {
   rebaseExpandedSet,
   removeSubtreeFromExpandedSet,
@@ -225,17 +226,7 @@ export function NativeChatSidePanelFileTree({
   }
 
   return (
-    <div
-      data-side-panel-file-tree-position={fill ? 'fill' : position}
-      className={cn(
-        'flex flex-col gap-1.5 border-chat-composer-border p-2',
-        fill
-          ? 'min-w-0 flex-1'
-          : position === 'left'
-            ? 'w-[220px] shrink-0 border-r'
-            : 'w-[220px] shrink-0 border-l'
-      )}
-    >
+    <SidePanelFileTreeFrame fill={fill} position={position}>
       <div className="relative flex shrink-0 items-center">
         <MagnifyingGlass
           aria-hidden="true"
@@ -389,6 +380,6 @@ export function NativeChatSidePanelFileTree({
         disabled={actions.writesBlocked}
         onStartNew={actions.startNew}
       />
-    </div>
+    </SidePanelFileTreeFrame>
   )
 }
