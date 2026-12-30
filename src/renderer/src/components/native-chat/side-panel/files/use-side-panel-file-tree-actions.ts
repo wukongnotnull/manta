@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useRef } from 'react'
-import { toast } from 'sonner'
 import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
 import { folderRelativePathToIncludeGlob } from '@/components/right-sidebar/file-explorer/content-search/file-search-include-pattern'
 import { useFileDeletion } from '@/components/right-sidebar/file-explorer/mutations/useFileDeletion'
@@ -15,10 +14,6 @@ import {
   type TreeNode
 } from '@/components/right-sidebar/file-explorer/tree/file-explorer-types'
 import { createNewTerminalTab } from '@/components/terminal/tab-lifecycle/terminal-tab-create'
-import {
-  openFileInBrowserTab,
-  useWorkspaceFileBrowserActionPredicate
-} from '@/lib/browser/documents/file-preview'
 import { getWorkspaceFileRevealOwner } from '@/lib/files/os-open/reveal-in-file-manager'
 import { useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { getConnectionIdFromState } from '@/lib/workspace/ownership/connection-owner-resolution'
@@ -88,7 +83,6 @@ export function useSidePanelFileTreeActions({
   const copyPathShortcutLabel = useShortcutLabel('fileExplorer.copyPath')
   const copyRelativePathShortcutLabel = useShortcutLabel('fileExplorer.copyRelativePath')
   const findInFolderShortcutLabel = useShortcutLabel('sidebar.search.toggle')
-  const canOpenInOrcaBrowser = useWorkspaceFileBrowserActionPredicate(worktreeId)
   const isWindows = getRendererAppPlatform() === 'win32'
 
   const inlineState = useSidePanelFileTreeInlineInput({
@@ -182,25 +176,6 @@ export function useSidePanelFileTreeActions({
     [worktreeId]
   )
 
-  const handleViewFile = useCallback(
-    (node: TreeNode) => {
-      if (!node.isDirectory) {
-        onOpenFile(node.path)
-      }
-    },
-    [onOpenFile]
-  )
-
-  const handleOpenInOrcaBrowser = useCallback(
-    (node: TreeNode) => {
-      const result = openFileInBrowserTab({ filePath: node.path, worktreeId })
-      if (result.status === 'unsupported') {
-        toast.error(result.message)
-      }
-    },
-    [worktreeId]
-  )
-
   const handleOpenMarkdownPreview = useCallback(
     (node: TreeNode) => {
       appStoreActions.openMarkdownPreview({
@@ -244,7 +219,6 @@ export function useSidePanelFileTreeActions({
     findInFolderShortcutLabel,
     deleteShortcutLabel,
     canAddAsProject,
-    canOpenInOrcaBrowser,
     ...inlineState,
     toTreeNode,
     handleCopyPath,
@@ -252,8 +226,6 @@ export function useSidePanelFileTreeActions({
     handleDuplicate,
     handleAddFolderAsProject,
     handleOpenInTerminal,
-    handleViewFile,
-    handleOpenInOrcaBrowser,
     handleOpenMarkdownPreview,
     handleCollapseFolderSubtree,
     handleFindInFolder,

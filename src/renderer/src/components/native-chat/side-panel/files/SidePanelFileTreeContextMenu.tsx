@@ -7,8 +7,7 @@ import {
   shouldShowCopyFileAction,
   shouldShowFindInFolderAction,
   shouldShowOpenInTerminalAction,
-  shouldShowRemoteDownloadAction,
-  shouldShowViewFileAction
+  shouldShowRemoteDownloadAction
 } from '@/components/right-sidebar/file-explorer/panel/file-explorer-row-action-visibility'
 import {
   copyFileToOsClipboard,
@@ -51,7 +50,6 @@ export type SidePanelFileTreeContextMenuProps = {
   connectionId: string | null
   runtimeDownloadContext: RuntimeFileOperationArgs | null
   canAddAsProject: boolean
-  canOpenInOrcaBrowser: boolean
   copyPathShortcutLabel: string
   copyRelativePathShortcutLabel: string
   findInFolderShortcutLabel: string
@@ -62,8 +60,6 @@ export type SidePanelFileTreeContextMenuProps = {
   onDuplicate: (node: TreeNode) => void
   onAddFolderAsProject: (node: TreeNode) => void
   onOpenInTerminal: (node: TreeNode) => void
-  onViewFile: (node: TreeNode) => void
-  onOpenInOrcaBrowser: (node: TreeNode) => void
   onOpenMarkdownPreview: (node: TreeNode) => void
   onCollapseFolderSubtree: (node: TreeNode) => void
   onFindInFolder: (node: TreeNode) => void
@@ -83,7 +79,6 @@ export function SidePanelFileTreeContextMenu({
   connectionId,
   runtimeDownloadContext,
   canAddAsProject,
-  canOpenInOrcaBrowser,
   copyPathShortcutLabel,
   copyRelativePathShortcutLabel,
   findInFolderShortcutLabel,
@@ -94,8 +89,6 @@ export function SidePanelFileTreeContextMenu({
   onDuplicate,
   onAddFolderAsProject,
   onOpenInTerminal,
-  onViewFile,
-  onOpenInOrcaBrowser,
   onOpenMarkdownPreview,
   onCollapseFolderSubtree,
   onFindInFolder,
@@ -161,16 +154,6 @@ export function SidePanelFileTreeContextMenu({
       {shouldShowOpenInTerminalAction(node) ? (
         <ContextMenuItem onSelect={() => onOpenInTerminal(node)}>
           {t('auto.components.right.sidebar.FileExplorerRow.e887fa4b2e', 'Open in Terminal')}
-        </ContextMenuItem>
-      ) : null}
-      {shouldShowViewFileAction(node) ? (
-        <ContextMenuItem onSelect={() => onViewFile(node)}>
-          {t('auto.components.right.sidebar.FileExplorerRow.1d8e182c32', 'View File')}
-        </ContextMenuItem>
-      ) : null}
-      {!node.isDirectory && canOpenInOrcaBrowser ? (
-        <ContextMenuItem onSelect={() => onOpenInOrcaBrowser(node)}>
-          {t('auto.components.right.sidebar.FileExplorerRow.dd112c81d2', 'Open in Orca Browser')}
         </ContextMenuItem>
       ) : null}
       {!node.isDirectory && detectLanguage(node.path) === 'markdown' ? (

@@ -341,7 +341,6 @@ export function NativeChatSidePanelFileTree({
                         connectionId={actions.connectionId}
                         runtimeDownloadContext={actions.runtimeDownloadContext}
                         canAddAsProject={actions.canAddAsProject(node)}
-                        canOpenInOrcaBrowser={actions.canOpenInOrcaBrowser(row.path)}
                         copyPathShortcutLabel={actions.copyPathShortcutLabel}
                         copyRelativePathShortcutLabel={actions.copyRelativePathShortcutLabel}
                         findInFolderShortcutLabel={actions.findInFolderShortcutLabel}
@@ -352,8 +351,6 @@ export function NativeChatSidePanelFileTree({
                         onDuplicate={actions.handleDuplicate}
                         onAddFolderAsProject={actions.handleAddFolderAsProject}
                         onOpenInTerminal={actions.handleOpenInTerminal}
-                        onViewFile={actions.handleViewFile}
-                        onOpenInOrcaBrowser={actions.handleOpenInOrcaBrowser}
                         onOpenMarkdownPreview={actions.handleOpenMarkdownPreview}
                         onCollapseFolderSubtree={actions.handleCollapseFolderSubtree}
                         onFindInFolder={actions.handleFindInFolder}
