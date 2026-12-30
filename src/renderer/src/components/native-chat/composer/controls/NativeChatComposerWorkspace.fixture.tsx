@@ -168,6 +168,11 @@ function workspaceFixture({
       if (!worktreeTrigger) {
         throw new Error('Git workspace must render the interactive worktree menu trigger')
       }
+      if (!isMainWorktree && worktreeTrigger.textContent?.trim() !== checkout) {
+        throw new Error(
+          `Worktree menu trigger must display worktree name "${checkout}", got "${worktreeTrigger.textContent?.trim() ?? ''}"`
+        )
+      }
       if (openWorktreeMenu) {
         worktreeTrigger.click()
         await new Promise((resolve) => setTimeout(resolve, 60))
@@ -241,7 +246,7 @@ function workspaceFixture({
 export const shortBranch = workspaceFixture()
 export const branchNamedWorktree = workspaceFixture({
   branch: 'worktree-branch-name',
-  checkout: 'worktree',
+  checkout: 'worktree-branch-name',
   isMainWorktree: false
 })
 export const branchNamedMainCheckout = workspaceFixture({
@@ -251,7 +256,7 @@ export const branchNamedMainCheckout = workspaceFixture({
 })
 export const branchNamedWorktreePicker = workspaceFixture({
   branch: 'worktree-branch-name',
-  checkout: 'worktree',
+  checkout: 'worktree-branch-name',
   isMainWorktree: false,
   openBranchPicker: true
 })
