@@ -21,12 +21,14 @@ export function useSidePanelMarkdownDocument({
   fileId,
   initialContent,
   canSave,
+  useMarkdownAutoSave = true,
   persist,
   onUserEdit
 }: {
   fileId: string | null
   initialContent: string | null
   canSave: boolean
+  useMarkdownAutoSave?: boolean
   persist: (content: string) => Promise<void>
   onUserEdit?: () => void
 }): SidePanelMarkdownDocumentController {
@@ -56,7 +58,7 @@ export function useSidePanelMarkdownDocument({
     'settings',
     (settings) => settings?.markdownAutoSave !== false
   )
-  const autoSaveEnabled = globalAutoSave || markdownAutoSave
+  const autoSaveEnabled = globalAutoSave || (useMarkdownAutoSave && markdownAutoSave)
 
   // Render-adjust on document change (react.dev pattern); refs and timers sync in the effect below.
   const [prevSession, setPrevSession] = useState({ fileId, initialContent })

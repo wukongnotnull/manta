@@ -8,8 +8,15 @@ import {
   ListBullets,
   ListDashes,
   SpinnerGap as LoaderCircle,
+  PenNib as PenTool,
   FloppyDisk as Save
 } from '@phosphor-icons/react'
+import type { CustomEditorToggleValue } from '@/components/editor/view-mode/EditorViewToggle'
+import {
+  customEditorKeyOfToggle,
+  customEditorToggleValue
+} from '@/components/editor/view-mode/custom-editor-toggle'
+import type { ActivePluginCustomEditor } from '@/store/plugins/file-editors/plugin-custom-editors'
 import { Button } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -20,6 +27,8 @@ import {
   type SidePanelFilesActionFile
 } from './SidePanelFilesActionsMenu'
 import type { SidePanelFileView } from './NativeChatSidePanelFiles'
+
+const NO_CUSTOM_EDITORS: readonly ActivePluginCustomEditor[] = []
 
 function ToolbarButton({
   label,
@@ -64,11 +73,15 @@ export function NativeChatSidePanelFilesToolbar({
   fileDir,
   file,
   isEditableMarkdown,
+  showSaveControl,
+  canCopy = true,
   isDirty,
   saving,
   justSaved,
   copied,
   view,
+  customEditors = NO_CUSTOM_EDITORS,
+  activeCustomEditor = null,
   showTableOfContents,
   isTableOfContentsDisabled,
   hasFrontMatter,
@@ -78,6 +91,7 @@ export function NativeChatSidePanelFilesToolbar({
   exportRootRef,
   onSave,
   onViewChange,
+  onSelectCustomEditor,
   onToggleTableOfContents,
   onCopy,
   onCollapseAll,
@@ -89,11 +103,15 @@ export function NativeChatSidePanelFilesToolbar({
   fileDir: string
   file: SidePanelFilesActionFile | null
   isEditableMarkdown: boolean
+  showSaveControl?: boolean
+  canCopy?: boolean
   isDirty: boolean
   saving: boolean
   justSaved: boolean
   copied: boolean
   view: SidePanelFileView
+  customEditors?: readonly ActivePluginCustomEditor[]
+  activeCustomEditor?: ActivePluginCustomEditor | null
   showTableOfContents: boolean
   isTableOfContentsDisabled: boolean
   hasFrontMatter: boolean
@@ -103,6 +121,7 @@ export function NativeChatSidePanelFilesToolbar({
   exportRootRef: React.RefObject<HTMLDivElement | null>
   onSave: () => void
   onViewChange: (view: SidePanelFileView) => void
+  onSelectCustomEditor?: (editorKey: string) => void
   onToggleTableOfContents: () => void
   onCopy: () => void
   onCollapseAll: () => void
@@ -111,6 +130,67 @@ export function NativeChatSidePanelFilesToolbar({
   onToggleFrontmatter: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const showSave = showSaveControl ?? isEditableMarkdown
+  const showMarkdownActions = isEditableMarkdown && activeCustomEditor === null
+  const hasCustomEditors = customEditors.length > 0
+  type ViewControlValue = SidePanelFileView | CustomEditorToggleValue
+  const activeViewValue: ViewControlValue = activeCustomEditor
+    ? customEditorToggleValue(activeCustomEditor)
+    : hasCustomEditors && !isEditableMarkdown
+      ? 'code'
+      : view
+  const viewOptions: {
+    value: ViewControlValue
+    label: React.ReactNode
+    ariaLabel: string
+    tooltip: string
+  }[] = hasCustomEditors
+    ? [
+        ...customEditors.map((editor) => ({
+          value: customEditorToggleValue(editor),
+          label: <PenTool className="size-3.5" />,
+          ariaLabel: editor.title,
+          tooltip: editor.title
+        })),
+        ...(isEditableMarkdown
+          ? [
+              {
+                value: 'preview' as const,
+                label: <Eye className="size-3.5" />,
+                ariaLabel: t('components.native-chat.sidePanel.markdownRichMode', 'Rich editor'),
+                tooltip: t('components.native-chat.sidePanel.markdownRichMode', 'Rich editor')
+              }
+            ]
+          : []),
+        {
+          value: 'code' as const,
+          label: <Code className="size-3.5" />,
+          ariaLabel: t('components.native-chat.sidePanel.markdownSourceMode', 'Source'),
+          tooltip: t('components.native-chat.sidePanel.markdownSourceMode', 'Source')
+        }
+      ]
+    : [
+        {
+          value: 'preview' as const,
+          label: <Eye className="size-3.5" />,
+          ariaLabel: isEditableMarkdown
+            ? t('components.native-chat.sidePanel.markdownRichMode', 'Rich editor')
+            : t('components.native-chat.sidePanel.filePreviewMode', 'Preview'),
+          tooltip: isEditableMarkdown
+            ? t('components.native-chat.sidePanel.markdownRichMode', 'Rich editor')
+            : t('components.native-chat.sidePanel.filePreviewMode', 'Preview')
+        },
+        {
+          value: 'code' as const,
+          label: <Code className="size-3.5" />,
+          ariaLabel: isEditableMarkdown
+            ? t('components.native-chat.sidePanel.markdownSourceMode', 'Source')
+            : t('components.native-chat.sidePanel.fileCodeMode', 'Code'),
+          tooltip: isEditableMarkdown
+            ? t('components.native-chat.sidePanel.markdownSourceMode', 'Source')
+            : t('components.native-chat.sidePanel.fileCodeMode', 'Code')
+        }
+      ]
   const copyLabel = copied
     ? t('components.native-chat.copyMessage.copied', 'Copied')
     : t('components.native-chat.sidePanel.copyFileContents', 'Copy file contents')
@@ -154,7 +234,7 @@ export function NativeChatSidePanelFilesToolbar({
             <span className="path-display-file font-medium text-chat-foreground-strong">
               {basename(previewPath)}
             </span>
-            {isEditableMarkdown && isDirty ? (
+            {showSave && isDirty ? (
               <span
                 className="ml-1.5 size-1.5 shrink-0 rounded-full bg-primary"
                 title={t('components.native-chat.sidePanel.unsavedChanges', 'Unsaved changes')}
@@ -167,7 +247,7 @@ export function NativeChatSidePanelFilesToolbar({
       <div className="flex shrink-0 items-center gap-0.5">
         {previewPath ? (
           <>
-            {isEditableMarkdown ? (
+            {showSave ? (
               <ToolbarButton label={saveLabel} disabled={saving || !isDirty} onClick={onSave}>
                 {saving ? (
                   <LoaderCircle className="size-3.5 animate-spin" />
@@ -178,35 +258,20 @@ export function NativeChatSidePanelFilesToolbar({
                 )}
               </ToolbarButton>
             ) : null}
-            <SegmentedControl<SidePanelFileView>
-              value={view}
-              onChange={onViewChange}
+            <SegmentedControl<ViewControlValue>
+              value={activeViewValue}
+              onChange={(next) => {
+                if (next === 'preview' || next === 'code') {
+                  onViewChange(next)
+                } else {
+                  onSelectCustomEditor?.(customEditorKeyOfToggle(next))
+                }
+              }}
               size="icon"
               ariaLabel={t('components.native-chat.sidePanel.fileViewMode', 'File view mode')}
-              options={[
-                {
-                  value: 'preview',
-                  label: <Eye className="size-3.5" />,
-                  ariaLabel: isEditableMarkdown
-                    ? t('components.native-chat.sidePanel.markdownRichMode', 'Rich editor')
-                    : t('components.native-chat.sidePanel.filePreviewMode', 'Preview'),
-                  tooltip: isEditableMarkdown
-                    ? t('components.native-chat.sidePanel.markdownRichMode', 'Rich editor')
-                    : t('components.native-chat.sidePanel.filePreviewMode', 'Preview')
-                },
-                {
-                  value: 'code',
-                  label: <Code className="size-3.5" />,
-                  ariaLabel: isEditableMarkdown
-                    ? t('components.native-chat.sidePanel.markdownSourceMode', 'Source')
-                    : t('components.native-chat.sidePanel.fileCodeMode', 'Code'),
-                  tooltip: isEditableMarkdown
-                    ? t('components.native-chat.sidePanel.markdownSourceMode', 'Source')
-                    : t('components.native-chat.sidePanel.fileCodeMode', 'Code')
-                }
-              ]}
+              options={viewOptions}
             />
-            {isEditableMarkdown ? (
+            {showMarkdownActions ? (
               <ToolbarButton
                 label={tocLabel}
                 pressed={showTableOfContents && !isTableOfContentsDisabled}
@@ -216,7 +281,7 @@ export function NativeChatSidePanelFilesToolbar({
                 <ListDashes className="size-3.5" />
               </ToolbarButton>
             ) : null}
-            <ToolbarButton label={copyLabel} onClick={onCopy}>
+            <ToolbarButton label={copyLabel} disabled={!canCopy} onClick={onCopy}>
               {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
             </ToolbarButton>
           </>
@@ -231,7 +296,7 @@ export function NativeChatSidePanelFilesToolbar({
           treeVisible={treeVisible}
           canCollapseAll={canCollapseAll}
           file={file}
-          isEditableMarkdown={isEditableMarkdown}
+          isEditableMarkdown={showMarkdownActions}
           exportRootRef={exportRootRef}
           canExportMarkdownToPdf={!isTableOfContentsDisabled}
           canShowFrontmatterToggle={hasFrontMatter}

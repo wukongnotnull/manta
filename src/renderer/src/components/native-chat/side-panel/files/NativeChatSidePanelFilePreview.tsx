@@ -1,4 +1,5 @@
 import { useTranslate } from '@/i18n/use-translate'
+import { PluginEditorSourceFallbackNotice } from '@/components/editor/plugin-editors/PluginEditorNeedsDesktopNotice'
 import { NativeChatMarkdown } from '@/components/native-chat/markdown/NativeChatMarkdown'
 import { NativeChatHighlightedCode } from '@/components/native-chat/markdown/code/NativeChatHighlightedCode'
 import { cn } from '@/lib/class-names'
@@ -16,11 +17,13 @@ const MAX_PREVIEW_CHARS = 400_000
 export function NativeChatSidePanelFilePreview({
   path,
   file,
-  view
+  view,
+  fileId
 }: {
   path: string
   file: RendererRuntimeFilePreviewResult
   view: SidePanelFileView
+  fileId?: string | null
 }): React.JSX.Element {
   const t = useTranslate()
   const editorWordWrap = useAppStoreKey(
@@ -43,9 +46,12 @@ export function NativeChatSidePanelFilePreview({
       )
     }
     return (
-      <p className="m-0 min-w-0 flex-1 p-4 text-xs text-chat-hint">
-        {t('components.native-chat.sidePanel.binaryFile', 'This file can’t be shown as text.')}
-      </p>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        {fileId ? <PluginEditorSourceFallbackNotice fileId={fileId} filePath={path} /> : null}
+        <p className="m-0 min-w-0 flex-1 p-4 text-xs text-chat-hint">
+          {t('components.native-chat.sidePanel.binaryFile', 'This file can’t be shown as text.')}
+        </p>
+      </div>
     )
   }
   const truncated = file.content.length > MAX_PREVIEW_CHARS

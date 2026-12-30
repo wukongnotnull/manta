@@ -10,25 +10,24 @@ import { cn } from '@/lib/class-names'
 import { relativePathInsideRoot } from '../../../../../../shared/file-access/cross-platform-path'
 import { extractFrontMatter } from '../../../../../../shared/markdown/markdown-front-matter'
 import type { DockZoneId } from '../../dock-zones/chat-dock-layout-state'
+import { NativeChatSidePanelCustomEditor } from './NativeChatSidePanelCustomEditor'
 import { NativeChatSidePanelFileTree } from './NativeChatSidePanelFileTree'
 import { NativeChatSidePanelFilePreview } from './NativeChatSidePanelFilePreview'
 import { NativeChatSidePanelFilesToolbar } from './NativeChatSidePanelFilesToolbar'
+import { useSidePanelCustomEditorSession } from './use-side-panel-custom-editor'
 import { useSidePanelFileTreeShortcut } from './use-side-panel-file-tree-shortcut'
 import { isPathEqualOrDescendant } from '@/components/right-sidebar/file-explorer/navigation/file-explorer-paths'
 import {
   formatSidePanelRelativeDir,
-  isMarkdownPath,
   readSidePanelFile,
   rebaseSidePanelPath,
   resolveSidePanelFileTreePosition,
-  resolveSidePanelFileTreeSide,
-  writeSidePanelFile
+  resolveSidePanelFileTreeSide
 } from './native-chat-side-panel-files'
 import {
   isSidePanelMarkdownTocSupported,
   NativeChatSidePanelMarkdownEditor
 } from '../markdown/NativeChatSidePanelMarkdownEditor'
-import { useSidePanelMarkdownDocument } from '../markdown/use-side-panel-markdown-document'
 import type { RendererRuntimeFilePreviewResult } from '@/runtime/files/reads/runtime-paged-file-read'
 
 export type SidePanelFileView = 'preview' | 'code'
@@ -147,40 +146,44 @@ export function NativeChatSidePanelFiles({
   )
 
   const loadedFile = load?.status === 'ready' && load.path === previewPath ? load.file : null
-  const isEditableMarkdown = Boolean(
-    worktreeId &&
-    root &&
-    previewPath &&
-    loadedFile &&
-    !loadedFile.isBinary &&
-    isMarkdownPath(previewPath)
-  )
-  const markdownFileId =
-    isEditableMarkdown && worktreeId && previewPath
-      ? `side-panel-files:${worktreeId}:${previewPath}`
-      : null
-
-  const persistMarkdown = useCallback(
-    async (nextContent: string) => {
-      if (!worktreeId || !root || !previewPath) {
-        return
-      }
-      await writeSidePanelFile(worktreeId, root, previewPath, nextContent)
-    },
-    [previewPath, root, worktreeId]
-  )
-
-  const markdownDoc = useSidePanelMarkdownDocument({
-    fileId: markdownFileId,
-    initialContent: isEditableMarkdown && loadedFile ? loadedFile.content : null,
-    canSave: isEditableMarkdown,
-    persist: persistMarkdown,
-    onUserEdit: onKeepFileOpen
+  const editorSession = useSidePanelCustomEditorSession({
+    worktreeId,
+    root,
+    previewPath,
+    loadedFile,
+    onKeepFileOpen
   })
+  const {
+    sidePanelFileId,
+    editableTextFileId,
+    eligibleCustomEditors,
+    activeCustomEditor,
+    isEditableMarkdown,
+    isEditableTextPluginFile,
+    isEditableTextDocument,
+    markdownDoc,
+    bytesDoc,
+    isDirty: activeIsDirty,
+    saving: activeSaving,
+    justSaved: activeJustSaved,
+    showSaveControl,
+    saveTextWithFrameFlush,
+    saveNow: handleToolbarSave,
+    selectCustomEditor: handleSelectCustomEditor,
+    selectSourceView
+  } = editorSession
 
   useEffect(() => {
-    onDirtyChange?.(isEditableMarkdown && markdownDoc.isDirty)
-  }, [isEditableMarkdown, markdownDoc.isDirty, onDirtyChange])
+    onDirtyChange?.(activeIsDirty)
+  }, [activeIsDirty, onDirtyChange])
+
+  const handleViewChange = useCallback(
+    (next: SidePanelFileView) => {
+      selectSourceView()
+      setView(next)
+    },
+    [selectSourceView]
+  )
 
   if (!worktreeId || !root) {
     return (
@@ -201,7 +204,7 @@ export function NativeChatSidePanelFiles({
 
   const relative = previewPath ? (relativePathInsideRoot(root, previewPath) ?? previewPath) : ''
   const fileDir = previewPath ? formatSidePanelRelativeDir(relative) : ''
-  const textContent = isEditableMarkdown
+  const textContent = isEditableTextDocument
     ? markdownDoc.content
     : loadedFile && !loadedFile.isBinary
       ? loadedFile.content
@@ -224,9 +227,12 @@ export function NativeChatSidePanelFiles({
   const canCollapseAll = treeVisible && expandedFolderCount > 0
   const markdownViewMode = view === 'preview' ? 'rich' : 'source'
   const isTableOfContentsDisabled =
-    !isEditableMarkdown || !isSidePanelMarkdownTocSupported(markdownDoc.content, markdownViewMode)
+    !isEditableMarkdown ||
+    activeCustomEditor !== null ||
+    !isSidePanelMarkdownTocSupported(markdownDoc.content, markdownViewMode)
   const hasFrontMatter =
     isEditableMarkdown &&
+    activeCustomEditor === null &&
     markdownViewMode === 'rich' &&
     extractFrontMatter(markdownDoc.content) !== null
 
@@ -245,11 +251,15 @@ export function NativeChatSidePanelFiles({
             : null
         }
         isEditableMarkdown={isEditableMarkdown}
-        isDirty={markdownDoc.isDirty}
-        saving={markdownDoc.saving}
-        justSaved={markdownDoc.justSaved}
+        showSaveControl={showSaveControl}
+        canCopy={textContent !== null}
+        isDirty={activeIsDirty}
+        saving={activeSaving}
+        justSaved={activeJustSaved}
         copied={copied}
         view={view}
+        customEditors={eligibleCustomEditors}
+        activeCustomEditor={activeCustomEditor}
         showTableOfContents={showTableOfContents}
         isTableOfContentsDisabled={isTableOfContentsDisabled}
         hasFrontMatter={hasFrontMatter}
@@ -257,8 +267,9 @@ export function NativeChatSidePanelFiles({
         treeVisible={treeVisible}
         canCollapseAll={canCollapseAll}
         exportRootRef={paneRef}
-        onSave={() => void markdownDoc.saveNow()}
-        onViewChange={setView}
+        onSave={handleToolbarSave}
+        onViewChange={handleViewChange}
+        onSelectCustomEditor={handleSelectCustomEditor}
         onToggleTableOfContents={() => setShowTableOfContents((open) => !open)}
         onCopy={() => void copyContents()}
         onCollapseAll={handleCollapseAllFolders}
@@ -272,10 +283,21 @@ export function NativeChatSidePanelFiles({
       >
         {previewPath ? (
           <div className={cn('min-h-0 min-w-0 flex-1', narrow && treeVisible ? 'hidden' : 'flex')}>
-            {isEditableMarkdown && markdownFileId ? (
+            {activeCustomEditor && sidePanelFileId && loadedFile ? (
+              <NativeChatSidePanelCustomEditor
+                editor={activeCustomEditor}
+                fileId={sidePanelFileId}
+                filePath={previewPath}
+                textContent={markdownDoc.content}
+                onTextChange={markdownDoc.handleContentChange}
+                onTextDirtyHint={markdownDoc.handleDirtyStateHint}
+                onTextSave={saveTextWithFrameFlush}
+                bytesDoc={bytesDoc}
+              />
+            ) : isEditableMarkdown && editableTextFileId ? (
               <NativeChatSidePanelMarkdownEditor
-                fileId={markdownFileId}
-                viewStateId={markdownFileId}
+                fileId={editableTextFileId}
+                viewStateId={editableTextFileId}
                 filePath={previewPath}
                 worktreeId={worktreeId}
                 content={markdownDoc.content}
@@ -291,7 +313,16 @@ export function NativeChatSidePanelFiles({
                 onSave={(next) => void markdownDoc.saveNow(next)}
               />
             ) : loadedFile ? (
-              <NativeChatSidePanelFilePreview path={previewPath} file={loadedFile} view={view} />
+              <NativeChatSidePanelFilePreview
+                path={previewPath}
+                file={
+                  isEditableTextPluginFile
+                    ? { ...loadedFile, content: markdownDoc.content }
+                    : loadedFile
+                }
+                view={view}
+                fileId={sidePanelFileId}
+              />
             ) : load?.status === 'error' && load.path === previewPath ? (
               <p className="m-0 flex-1 p-4 text-xs text-chat-hint">{load.message}</p>
             ) : (

@@ -35,7 +35,7 @@ export type SidePanelFileRow = {
   loading: boolean
 }
 
-function getSidePanelFileOperationContext(
+export function getSidePanelFileOperationContext(
   worktreeId: string,
   root: string
 ): RuntimeFileOperationArgs {

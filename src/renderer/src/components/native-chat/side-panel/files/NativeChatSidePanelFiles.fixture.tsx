@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { makeFolderWorkspace } from '@/store/folder-workspaces/folder-workspace.test-fixture'
+import { usePluginPanelsStore } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
+import type { PluginHostListEntry } from '../../../../../../shared/plugins/plugin-list-entry'
 import { folderWorkspaceKey } from '../../../../../../shared/workspace/identity/workspace-scope'
 import { NativeChatSidePanelFiles } from './NativeChatSidePanelFiles'
 
@@ -18,7 +20,8 @@ const DIR_ENTRIES: Record<string, { name: string; isDirectory: boolean; isSymlin
     { name: 'scripts', isDirectory: true, isSymlink: false },
     { name: '.gitignore', isDirectory: false, isSymlink: false },
     { name: 'LICENSE', isDirectory: false, isSymlink: false },
-    { name: 'README.md', isDirectory: false, isSymlink: false }
+    { name: 'README.md', isDirectory: false, isSymlink: false },
+    { name: 'proposal.docx', isDirectory: false, isSymlink: false }
   ],
   [`${FIXTURE_ROOT}/.github`]: [{ name: 'workflows', isDirectory: true, isSymlink: false }],
   [`${FIXTURE_ROOT}/.github/workflows`]: [
@@ -179,6 +182,80 @@ export const rowContextMenuOpen = defineFixture({
         clientY: rect ? rect.top + 14 : 200
       })
     )
+    await new Promise((resolve) => setTimeout(resolve, 250))
+  }
+})
+
+export const openDocxCustomEditor = defineFixture({
+  width: 780,
+  store: baseStore({ sidePanelFileTreePosition: 'left' }),
+  setup: () => {
+    setupFixtureFs()
+    window.api.fs.readFile = async ({ filePath }) =>
+      filePath.endsWith('.docx')
+        ? { content: '', isBinary: true, isImage: false }
+        : { content: SAMPLE_YAML, isBinary: false, isImage: false }
+    window.api.fs.stat = async () => ({
+      size: 4,
+      mtime: 1,
+      ctime: 1,
+      isDirectory: false
+    })
+    window.api.fs.readFileChunk = async () => ({
+      contentBase64: 'UEsDBA==',
+      bytesRead: 4,
+      eof: true
+    })
+    const docxPlugin: PluginHostListEntry = {
+      pluginKey: 'stablyai.orca-docx',
+      consentFingerprint: null,
+      name: 'Word Document Viewer',
+      publisher: 'stablyai',
+      official: true,
+      bundled: false,
+      isDev: false,
+      needsReconsent: false,
+      version: '2.0.1',
+      status: 'idle',
+      panels: [],
+      commands: [],
+      customEditors: [
+        {
+          id: 'docx',
+          title: 'Word Preview',
+          extensions: ['.docx'],
+          filenames: [],
+          priority: 'default',
+          contentKind: 'bytes',
+          frame: 'any'
+        }
+      ],
+      capabilities: [],
+      execution: 'sandboxed-ui',
+      hasWorker: false,
+      restarts: 0
+    }
+    window.api.plugins = {
+      ...window.api.plugins,
+      list: async () => [docxPlugin],
+      onChanged: () => () => {},
+      subscribePanelPush: () => () => {},
+      readCustomEditorEntry: async () => ({
+        html: `<!doctype html><html><body style="margin:0;padding:24px;font-family:system-ui,sans-serif;background:var(--manta-surface-1,#faf9f5);color:var(--manta-text-primary,#141413);"><article style="max-width:420px;margin:0 auto;padding:24px;background:var(--manta-surface-2,#fff);border:1px solid var(--manta-border,rgba(20,20,19,.1));border-radius:8px;"><h1 style="margin:0 0 8px;font-size:18px;">Project Proposal</h1><p style="margin:0;font-size:13px;line-height:1.6;color:var(--manta-text-secondary,#555);">Rendered inside Word Document Viewer custom editor frame.</p></article></body></html>`,
+        sessionToken: 'fixture-session'
+      })
+    }
+    usePluginPanelsStore.getState().setPlugins([docxPlugin])
+  },
+  render: () => (
+    <FilesTabHarness
+      initialPreviewPath={`${FIXTURE_ROOT}/proposal.docx`}
+      dockZone="side"
+      expanded
+    />
+  ),
+  interact: async (frame) => {
+    await waitForSelector(frame, 'iframe[title="Word Preview"]')
     await new Promise((resolve) => setTimeout(resolve, 250))
   }
 })
