@@ -95,12 +95,15 @@ function buildWslWorkspaceLayouts(
   if (!linuxHome) {
     return []
   }
-  const root = `//wsl.localhost/${parsed.distro}${linuxHome}/orca/workspaces`
+  const roots = [
+    `//wsl.localhost/${parsed.distro}${linuxHome}/manta/workspaces`,
+    `//wsl.localhost/${parsed.distro}${linuxHome}/orca/workspaces`
+  ]
   const historicalModes = (settings.workspaceDirHistory ?? []).map(
     (layout) => layout.nestWorkspaces
   )
-  const modes = [settings.nestWorkspaces, ...historicalModes]
-  return [...new Set(modes)].map((nestWorkspaces) => ({ path: root, nestWorkspaces }))
+  const modes = [...new Set([settings.nestWorkspaces, ...historicalModes])]
+  return roots.flatMap((path) => modes.map((nestWorkspaces) => ({ path, nestWorkspaces })))
 }
 
 export function classifyWorktreeOwnership(args: {

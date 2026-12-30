@@ -48,6 +48,8 @@ export type MiniMaxEndpoint = 'overseas' | 'cn'
 
 export type GlobalSettings = GlobalSettingsBase & {
   workspaceDir: string
+  /** One-shot migration guard for moving untouched <home>/orca/workspaces defaults to <home>/manta/workspaces. */
+  workspaceDirMigratedToManta?: boolean
   /** Host-owned defaults used when a repository has no explicit visibility override. */
   worktreeVisibilityDefaults?: WorktreeVisibilityDefaults
   /** Per-host value is host override ?? client default, keyed by ExecutionHostId. */

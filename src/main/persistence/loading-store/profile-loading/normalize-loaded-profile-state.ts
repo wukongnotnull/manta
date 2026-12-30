@@ -159,6 +159,10 @@ export function normalizeLoadedProfileState(
     ...restParsed
   } = parsed
 
+  if (parsed.settings?.workspaceDirMigratedToManta !== true) {
+    markNeedsSave()
+  }
+
   const state: PersistedState = {
     ...defaults,
     ...restParsed,

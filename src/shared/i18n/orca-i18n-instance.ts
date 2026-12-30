@@ -16,13 +16,17 @@ import { replacePluginLanguagePackResources } from '../plugins/plugin-language-p
 // sentence-final "Orca." still rebrands.
 const BRAND_ORCA_RE = /(?<![/@.A-Za-z0-9_-])Orca(?!\.[A-Za-z0-9_-]|[A-Za-z0-9_-])/g
 const BRAND_ORCA_UPPER_RE = /(?<![/@.A-Za-z0-9_-])ORCA(?!\.[A-Za-z0-9_-]|[A-Za-z0-9_-])/g
+const BRAND_ORCA_WORKTREES_RE = /(?<![/@A-Za-z0-9_-])\.orca\/worktrees(?![A-Za-z0-9_-])/g
 
 // Map upstream UI copy at render time so locale catalogs stay mergeable with upstream/main.
 function applyMantaBrandCopy(text: string): string {
-  if (!text.includes('Orca') && !text.includes('ORCA')) {
+  if (!text.includes('Orca') && !text.includes('ORCA') && !text.includes('.orca/worktrees')) {
     return text
   }
-  return text.replace(BRAND_ORCA_RE, 'Manta').replace(BRAND_ORCA_UPPER_RE, 'MANTA')
+  return text
+    .replace(BRAND_ORCA_RE, 'Manta')
+    .replace(BRAND_ORCA_UPPER_RE, 'MANTA')
+    .replace(BRAND_ORCA_WORKTREES_RE, '.manta/worktrees')
 }
 
 export type OrcaI18n = {
