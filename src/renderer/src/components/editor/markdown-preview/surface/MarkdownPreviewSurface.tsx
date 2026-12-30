@@ -22,6 +22,7 @@ import type { useMarkdownPreviewDocumentSearch } from '../search/use-markdown-pr
 import type { Components } from 'react-markdown'
 import { useTranslate } from '@/i18n/use-translate'
 import { MarkdownTableOfContentsPanel } from '../../markdown/navigation/MarkdownTableOfContentsPanel'
+import { useResolvedMarkdownTocSide } from '../../markdown/navigation/markdown-toc-position'
 import { MarkdownPreviewBody } from '../render-tree/MarkdownPreviewBody'
 import { MarkdownPreviewReviewToolbar } from '../review/MarkdownPreviewReviewToolbar'
 import { MarkdownPreviewSearchBar } from '../search/MarkdownPreviewSearchBar'
@@ -115,9 +116,10 @@ export function MarkdownPreviewSurface({
   const frontMatterInner = useMemo(() => markdownFrontMatterInner(frontMatter), [frontMatter])
 
   const { navigateToTableOfContentsItem, setRootRef } = viewport
+  const tocSide = useResolvedMarkdownTocSide()
 
   return (
-    <div className="markdown-preview-shell">
+    <div className="markdown-preview-shell" data-toc-position={tocSide}>
       <HorizontalCollapse
         open={showTableOfContents}
         className="min-h-0"
@@ -125,6 +127,7 @@ export function MarkdownPreviewSurface({
       >
         <MarkdownTableOfContentsPanel
           virtualized={largePreview}
+          position={tocSide}
           items={
             largePreview
               ? documentState.status === 'ready'

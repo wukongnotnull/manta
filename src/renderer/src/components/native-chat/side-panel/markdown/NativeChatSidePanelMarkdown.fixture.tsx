@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { makeFolderWorkspace } from '@/store/folder-workspaces/folder-workspace.test-fixture'
+import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../../shared/workspace/identity/floating-workspace-id'
 import { folderWorkspaceKey } from '../../../../../../shared/workspace/identity/workspace-scope'
 import { NativeChatSidePanelFileTree } from '../files/NativeChatSidePanelFileTree'
@@ -114,6 +115,9 @@ function MarkdownWithTocHarness({
             canCollapseAll={canCollapseAll}
             onToggleTree={() => setShowFileTree((open) => !open)}
             onCollapseAll={() => setCollapseKey((count) => count + 1)}
+            tocVisible={showToc}
+            tocDisabled={tocDisabled}
+            onToggleToc={() => setShowToc((open) => !open)}
           />
         }
       />
@@ -129,6 +133,8 @@ function MarkdownWithTocHarness({
             isDirty={false}
             viewMode={viewMode}
             showTableOfContents={showToc && !tocDisabled}
+            fileTreeVisible={showFileTree}
+            fileTreeSide="right"
             onCloseTableOfContents={() => setShowToc(false)}
             showFrontmatter={showFrontmatter}
             onContentChange={setContent}
@@ -173,6 +179,19 @@ async function waitForFileTree(frame: HTMLElement): Promise<void> {
 
 export const wideWithToc = defineFixture({
   width: 720,
+  render: () => <MarkdownWithTocHarness initialOpen />,
+  interact: waitForRichEditor
+})
+
+export const wideWithRightToc = defineFixture({
+  width: 720,
+  store: {
+    settings: {
+      ...getDefaultSettings('/tmp'),
+      uiLanguage: 'en' as const,
+      markdownTocPosition: 'right' as const
+    }
+  },
   render: () => <MarkdownWithTocHarness initialOpen />,
   interact: waitForRichEditor
 })

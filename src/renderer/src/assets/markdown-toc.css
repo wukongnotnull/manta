@@ -7,6 +7,11 @@
   background: color-mix(in srgb, var(--background) 88%, var(--editor-surface));
 }
 
+.markdown-toc-panel[data-position='right'] {
+  border-right: none;
+  border-left: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+}
+
 .markdown-toc-header {
   display: flex;
   min-height: 40px;
@@ -140,5 +145,11 @@
     bottom: 0;
     z-index: 30;
     box-shadow: 10px 0 24px rgb(0 0 0 / 0.14);
+  }
+
+  .markdown-toc-panel[data-position='right'] {
+    left: auto;
+    right: 0;
+    box-shadow: -10px 0 24px rgb(0 0 0 / 0.14);
   }
 }

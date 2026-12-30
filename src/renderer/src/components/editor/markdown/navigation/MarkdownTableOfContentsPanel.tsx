@@ -25,6 +25,7 @@ import { appStoreActions } from '@/store/actions'
 
 type MarkdownTableOfContentsPanelProps = {
   virtualized?: boolean
+  position?: 'left' | 'right'
   items: MarkdownTocItem[]
   onClose: () => void
   onNavigate: (id: string) => void
@@ -35,6 +36,7 @@ const TOC_EXPAND_ALL_LEVEL: MarkdownTocLevel = 5
 
 export function MarkdownTableOfContentsPanel({
   virtualized = false,
+  position = 'left',
   items,
   onClose,
   onNavigate
@@ -56,7 +58,7 @@ export function MarkdownTableOfContentsPanel({
     width: renderedPanelWidth,
     minWidth: MARKDOWN_TOC_PANEL_MIN_WIDTH,
     maxWidth: maxPanelWidth,
-    deltaSign: 1,
+    deltaSign: position === 'right' ? -1 : 1,
     setWidth: setMarkdownTocPanelWidth
   })
 
@@ -117,6 +119,7 @@ export function MarkdownTableOfContentsPanel({
   return (
     <aside
       ref={containerRef}
+      data-position={position}
       className="markdown-toc-panel"
       aria-label={t(
         'auto.components.editor.MarkdownTableOfContentsPanel.27d0a9c49a',
@@ -232,7 +235,11 @@ export function MarkdownTableOfContentsPanel({
       <div
         data-markdown-toc-resize-handle=""
         data-dragging={isResizing ? 'true' : undefined}
-        className={MARKDOWN_TOC_RESIZE_HANDLE_CLASS_NAME}
+        className={
+          position === 'right'
+            ? MARKDOWN_TOC_RESIZE_HANDLE_CLASS_NAME.replace('right-0', 'left-0')
+            : MARKDOWN_TOC_RESIZE_HANDLE_CLASS_NAME
+        }
         role="separator"
         aria-orientation="vertical"
         aria-label={t(
@@ -244,7 +251,11 @@ export function MarkdownTableOfContentsPanel({
         <ResizeHandlePill
           orientation="vertical"
           active={isResizing}
-          className="right-0 left-auto translate-x-0"
+          className={
+            position === 'right'
+              ? 'right-auto left-0 translate-x-0'
+              : 'right-0 left-auto translate-x-0'
+          }
         />
       </div>
     </aside>

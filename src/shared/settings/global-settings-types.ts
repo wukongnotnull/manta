@@ -87,6 +87,8 @@ export type GlobalSettings = GlobalSettingsBase & {
   editorTabSize?: 2 | 4 | 8
   /** Placement of the file tree inside the native-chat Files side panel tab. */
   sidePanelFileTreePosition?: 'auto' | 'left' | 'right'
+  /** Placement of the Markdown table-of-contents outline panel. */
+  markdownTocPosition?: 'auto' | 'left' | 'right'
   /** Fetch remote JSON schemas and SchemaStore filename mappings for JSON/JSONC validation. */
   editorRemoteJsonSchemas?: boolean
   /** Persisted opt-out for browser spellcheck noise in rich Markdown editing surfaces. */

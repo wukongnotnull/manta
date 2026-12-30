@@ -348,6 +348,9 @@ export function NativeChatSidePanelMarkdown({
             canCollapseAll={canCollapseAll}
             onToggleTree={toggleFileTree}
             onCollapseAll={handleCollapseAllFolders}
+            tocVisible={showTableOfContents}
+            tocDisabled={isTableOfContentsDisabled}
+            onToggleToc={() => setShowTableOfContents((open) => !open)}
           />
         }
       />
@@ -374,6 +377,8 @@ export function NativeChatSidePanelMarkdown({
               viewMode={viewMode}
               markdownDocuments={activeDoc.kind === 'workspace' ? workspaceDocs : undefined}
               showTableOfContents={showTableOfContents && !isTableOfContentsDisabled}
+              fileTreeVisible={treeVisible && !narrow}
+              fileTreeSide={treeSide}
               onCloseTableOfContents={() => setShowTableOfContents(false)}
               showFrontmatter={showFrontmatter}
               onContentChange={handleContentChange}

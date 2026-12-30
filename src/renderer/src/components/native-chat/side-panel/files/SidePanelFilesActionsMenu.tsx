@@ -42,6 +42,7 @@ import {
 } from '../../../../../../shared/editor/editor-typography'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
 import { SidePanelFileTreeMenuItems } from './SidePanelFileTreeMenuItems'
+import { SidePanelTocMenuItems } from '../markdown/SidePanelTocMenuItems'
 
 export type SidePanelFilesActionFile = {
   filePath: string
@@ -97,9 +98,12 @@ export function SidePanelFilesActionsMenu({
   canExportMarkdownToPdf,
   canShowFrontmatterToggle,
   frontmatterVisible,
+  showTableOfContents,
+  isTableOfContentsDisabled,
   onGoToFile,
   onToggleTree,
   onCollapseAll,
+  onToggleTableOfContents,
   onToggleFrontmatter
 }: {
   treeVisible: boolean
@@ -110,9 +114,12 @@ export function SidePanelFilesActionsMenu({
   canExportMarkdownToPdf: boolean
   canShowFrontmatterToggle: boolean
   frontmatterVisible: boolean
+  showTableOfContents: boolean
+  isTableOfContentsDisabled: boolean
   onGoToFile: () => void
   onToggleTree: () => void
   onCollapseAll: () => void
+  onToggleTableOfContents: () => void
   onToggleFrontmatter: () => void
 }): React.JSX.Element {
   const t = useTranslate()
@@ -183,6 +190,16 @@ export function SidePanelFilesActionsMenu({
           onToggleTree={onToggleTree}
           onCollapseAll={onCollapseAll}
         />
+        {isEditableMarkdown ? (
+          <>
+            <DropdownMenuSeparator />
+            <SidePanelTocMenuItems
+              tocVisible={showTableOfContents}
+              tocDisabled={isTableOfContentsDisabled}
+              onToggleToc={onToggleTableOfContents}
+            />
+          </>
+        ) : null}
         <DropdownMenuSeparator />
         <DropdownMenuCheckboxItem
           checked={editorWordWrap}

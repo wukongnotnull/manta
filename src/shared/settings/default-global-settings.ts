@@ -75,6 +75,7 @@ export function buildDefaultSettings(args: {
     editorWordWrap: true,
     editorTabSize: 2,
     sidePanelFileTreePosition: 'auto',
+    markdownTocPosition: 'auto',
     editorRemoteJsonSchemas: true,
     richMarkdownSpellcheckEnabled: true,
     markdownDefaultViewMode: 'rich',

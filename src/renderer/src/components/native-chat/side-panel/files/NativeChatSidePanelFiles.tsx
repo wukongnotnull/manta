@@ -278,6 +278,8 @@ export function NativeChatSidePanelFiles({
                 isDirty={markdownDoc.isDirty}
                 viewMode={markdownViewMode}
                 showTableOfContents={showTableOfContents && !isTableOfContentsDisabled}
+                fileTreeVisible={treeVisible && !narrow}
+                fileTreeSide={treeSide}
                 onCloseTableOfContents={() => setShowTableOfContents(false)}
                 showFrontmatter={showFrontmatter}
                 onContentChange={markdownDoc.handleContentChange}

@@ -25691,6 +25691,8 @@
         "fileTreePositionAuto": "Automatic",
         "fileTreePositionLeft": "Left",
         "fileTreePositionRight": "Right",
+        "showTableOfContents": "Show table of contents",
+        "tableOfContentsPosition": "Table of contents position",
         "collapseAllFolders": "Collapse all folders",
         "autoSave": "Auto save",
         "tabSize": "Tab size",

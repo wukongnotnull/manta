@@ -6,6 +6,12 @@ import { RichMarkdownEditor } from '@/components/editor/editor-lazy-views'
 import { RichMarkdownErrorBoundary } from '@/components/editor/rich-markdown/instance/RichMarkdownErrorBoundary'
 import { useRichMarkdownTableOfContents } from '@/components/editor/rich-markdown/viewport/use-rich-markdown-table-of-contents'
 import { MarkdownTableOfContentsPanel } from '@/components/editor/markdown/navigation/MarkdownTableOfContentsPanel'
+import {
+  MarkdownTocSideContext,
+  resolveMarkdownTocPosition,
+  resolveMarkdownTocSide,
+  type MarkdownTocSide
+} from '@/components/editor/markdown/navigation/markdown-toc-position'
 import { getMarkdownRenderMode } from '@/components/editor/markdown/render-mode/markdown-render-mode'
 import { getCachedMarkdownRichModeEligibility } from '@/components/editor/markdown/render-mode/markdown-rich-mode-eligibility-cache'
 import {
@@ -49,10 +55,12 @@ export function isSidePanelMarkdownTocSupported(
 function SidePanelMarkdownPreview({
   content,
   showTableOfContents,
+  tocSide,
   onCloseTableOfContents
 }: {
   content: string
   showTableOfContents: boolean
+  tocSide: MarkdownTocSide
   onCloseTableOfContents?: () => void
 }): React.JSX.Element {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null)
@@ -62,13 +70,19 @@ function SidePanelMarkdownPreview({
     scrollContainerRef
   )
   return (
-    <div className="relative flex min-h-0 min-w-0 flex-1 [container-type:inline-size]">
+    <div
+      className={cn(
+        'relative flex min-h-0 min-w-0 flex-1 [container-type:inline-size]',
+        tocSide === 'right' && 'flex-row-reverse'
+      )}
+    >
       <HorizontalCollapse
         open={showTableOfContents}
         className="min-h-0"
         innerClassName="flex min-h-0"
       >
         <MarkdownTableOfContentsPanel
+          position={tocSide}
           items={tableOfContentsItems}
           onClose={onCloseTableOfContents ?? (() => {})}
           onNavigate={navigateToTableOfContentsItem}
@@ -152,6 +166,8 @@ export function NativeChatSidePanelMarkdownEditor({
   viewMode,
   markdownDocuments,
   showTableOfContents = false,
+  fileTreeVisible = false,
+  fileTreeSide = 'left',
   onCloseTableOfContents,
   showFrontmatter = true,
   onContentChange,
@@ -170,6 +186,8 @@ export function NativeChatSidePanelMarkdownEditor({
   viewMode: SidePanelMarkdownViewMode
   markdownDocuments?: MarkdownDocument[]
   showTableOfContents?: boolean
+  fileTreeVisible?: boolean
+  fileTreeSide?: 'left' | 'right'
   onCloseTableOfContents?: () => void
   showFrontmatter?: boolean
   onContentChange: (next: string) => void
@@ -178,6 +196,10 @@ export function NativeChatSidePanelMarkdownEditor({
   onOpenDocLink?: (target: string) => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const tocPosition = useAppStoreKey('settings', (settings) =>
+    resolveMarkdownTocPosition(settings?.markdownTocPosition)
+  )
+  const tocSide = resolveMarkdownTocSide(tocPosition, { fileTreeVisible, fileTreeSide })
   const eligibility = useMemo(
     () =>
       viewMode === 'rich'
@@ -209,45 +231,47 @@ export function NativeChatSidePanelMarkdownEditor({
       : (body: string): void => onSave(body)
 
     return (
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <div className="flex min-h-0 flex-1 flex-col">
-          <RichMarkdownErrorBoundary key={viewStateId} fileId={fileId}>
-            <Suspense
-              fallback={
-                <div className="flex min-h-0 flex-1 items-center justify-center p-4">
-                  <LoaderCircle className="size-4 animate-spin text-chat-hint" />
-                </div>
-              }
-            >
-              <RichMarkdownEditor
-                fileId={fileId}
-                viewStateId={viewStateId}
-                content={editorContent}
-                filePath={filePath}
-                worktreeId={worktreeId}
-                runtimeEnvironmentId={runtimeEnvironmentId}
-                scrollCacheKey={`${viewStateId}:rich`}
-                onContentChange={handleRichChange}
-                onDirtyStateHint={onDirtyStateHint}
-                onSave={handleRichSave}
-                onOpenDocLink={onOpenDocLink}
-                markdownDocuments={markdownDocuments}
-                showTableOfContents={showTableOfContents}
-                onCloseTableOfContents={onCloseTableOfContents}
-                markdownAnnotationsEnabled={false}
-                headerSlot={
-                  <Collapse open={Boolean(frontMatter && showFrontmatter)} className="shrink-0">
-                    {frontMatter ? (
-                      <FrontMatterNotice inner={markdownFrontMatterInner(frontMatter)} />
-                    ) : null}
-                  </Collapse>
+      <MarkdownTocSideContext value={tocSide}>
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <div className="flex min-h-0 flex-1 flex-col">
+            <RichMarkdownErrorBoundary key={viewStateId} fileId={fileId}>
+              <Suspense
+                fallback={
+                  <div className="flex min-h-0 flex-1 items-center justify-center p-4">
+                    <LoaderCircle className="size-4 animate-spin text-chat-hint" />
+                  </div>
                 }
-              />
-            </Suspense>
-          </RichMarkdownErrorBoundary>
+              >
+                <RichMarkdownEditor
+                  fileId={fileId}
+                  viewStateId={viewStateId}
+                  content={editorContent}
+                  filePath={filePath}
+                  worktreeId={worktreeId}
+                  runtimeEnvironmentId={runtimeEnvironmentId}
+                  scrollCacheKey={`${viewStateId}:rich`}
+                  onContentChange={handleRichChange}
+                  onDirtyStateHint={onDirtyStateHint}
+                  onSave={handleRichSave}
+                  onOpenDocLink={onOpenDocLink}
+                  markdownDocuments={markdownDocuments}
+                  showTableOfContents={showTableOfContents}
+                  onCloseTableOfContents={onCloseTableOfContents}
+                  markdownAnnotationsEnabled={false}
+                  headerSlot={
+                    <Collapse open={Boolean(frontMatter && showFrontmatter)} className="shrink-0">
+                      {frontMatter ? (
+                        <FrontMatterNotice inner={markdownFrontMatterInner(frontMatter)} />
+                      ) : null}
+                    </Collapse>
+                  }
+                />
+              </Suspense>
+            </RichMarkdownErrorBoundary>
+          </div>
+          <MarkdownWordCountBar content={content} isDirty={isDirty} isUntitled={isUntitled} />
         </div>
-        <MarkdownWordCountBar content={content} isDirty={isDirty} isUntitled={isUntitled} />
-      </div>
+      </MarkdownTocSideContext>
     )
   }
 
@@ -262,6 +286,7 @@ export function NativeChatSidePanelMarkdownEditor({
         <SidePanelMarkdownPreview
           content={content}
           showTableOfContents={showTableOfContents}
+          tocSide={tocSide}
           onCloseTableOfContents={onCloseTableOfContents}
         />
         <MarkdownWordCountBar content={content} isDirty={isDirty} isUntitled={isUntitled} />

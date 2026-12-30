@@ -30,6 +30,7 @@ import { appStoreActions } from '@/store/actions'
 import { useAppStoreFieldsWhen, useAppStoreKey } from '@/store/use-app-store-keys'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
 import { SidePanelFileTreeMenuItems } from '../files/SidePanelFileTreeMenuItems'
+import { SidePanelTocMenuItems } from './SidePanelTocMenuItems'
 
 export type SidePanelMarkdownActionFile = {
   kind: 'workspace' | 'local'
@@ -90,7 +91,10 @@ export function SidePanelMarkdownActionsMenu({
   treeVisible = false,
   canCollapseAll = false,
   onToggleTree,
-  onCollapseAll
+  onCollapseAll,
+  tocVisible = false,
+  tocDisabled = false,
+  onToggleToc
 }: {
   file?: SidePanelMarkdownActionFile | null
   exportRootRef: React.RefObject<HTMLDivElement | null>
@@ -104,6 +108,9 @@ export function SidePanelMarkdownActionsMenu({
   canCollapseAll?: boolean
   onToggleTree?: () => void
   onCollapseAll?: () => void
+  tocVisible?: boolean
+  tocDisabled?: boolean
+  onToggleToc?: () => void
 }): React.JSX.Element {
   const t = useTranslate()
   const editorWordWrap = useAppStoreKey(
@@ -158,6 +165,16 @@ export function SidePanelMarkdownActionsMenu({
               canCollapseAll={canCollapseAll}
               onToggleTree={onToggleTree}
               onCollapseAll={onCollapseAll}
+            />
+            <DropdownMenuSeparator />
+          </>
+        ) : null}
+        {onToggleToc ? (
+          <>
+            <SidePanelTocMenuItems
+              tocVisible={tocVisible}
+              tocDisabled={tocDisabled}
+              onToggleToc={onToggleToc}
             />
             <DropdownMenuSeparator />
           </>

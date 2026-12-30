@@ -226,9 +226,12 @@ export function NativeChatSidePanelFilesToolbar({
           canExportMarkdownToPdf={!isTableOfContentsDisabled}
           canShowFrontmatterToggle={hasFrontMatter}
           frontmatterVisible={showFrontmatter}
+          showTableOfContents={showTableOfContents}
+          isTableOfContentsDisabled={isTableOfContentsDisabled}
           onGoToFile={onGoToFile}
           onToggleTree={onToggleTree}
           onCollapseAll={onCollapseAll}
+          onToggleTableOfContents={onToggleTableOfContents}
           onToggleFrontmatter={onToggleFrontmatter}
         />
       </div>

@@ -19,16 +19,26 @@
   container-type: inline-size;
 }
 
+.rich-markdown-editor-layout[data-toc-position='right'] {
+  flex-direction: row-reverse;
+}
+
 .rich-markdown-editor-toolbar {
   display: flex;
   align-items: center;
   gap: 6px;
   min-height: 40px;
   box-sizing: border-box;
+  overflow-x: auto;
+  scrollbar-width: none;
   padding: 6px 14px;
   border-bottom: none;
   box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--border) 72%, transparent);
   background: color-mix(in srgb, var(--background) 84%, transparent);
+}
+
+.rich-markdown-editor-toolbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Why: the TOC header uses the same 40px chrome row; swap its border for an inset shadow so both dividers align. */

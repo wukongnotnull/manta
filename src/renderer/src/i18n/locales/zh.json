@@ -21937,6 +21937,8 @@
         "fileTreePositionAuto": "自动",
         "fileTreePositionLeft": "左侧",
         "fileTreePositionRight": "右侧",
+        "showTableOfContents": "显示目录大纲",
+        "tableOfContentsPosition": "目录大纲位置",
         "collapseAllFolders": "折叠全部文件夹",
         "autoSave": "自动保存",
         "tabSize": "制表符大小",

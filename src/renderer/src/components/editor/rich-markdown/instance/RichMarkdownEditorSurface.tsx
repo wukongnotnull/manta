@@ -13,6 +13,7 @@ import { RichMarkdownDocLinkMenu } from '../doc-links/RichMarkdownDocLinkMenu'
 import { RichMarkdownEmojiMenu } from '../completion-popovers/RichMarkdownEmojiMenu'
 import { RichMarkdownLinkBubble, type LinkBubbleState } from '../links/RichMarkdownLinkBubble'
 import { MarkdownTableOfContentsPanel } from '../../markdown/navigation/MarkdownTableOfContentsPanel'
+import { useResolvedMarkdownTocSide } from '../../markdown/navigation/markdown-toc-position'
 import { RichMarkdownAnnotationOverlay } from '../review/RichMarkdownAnnotationOverlay'
 import { RichMarkdownReviewNoteLayer } from '../review/RichMarkdownReviewNoteLayer'
 import { RichMarkdownReviewRailActions } from '../review/RichMarkdownReviewRailActions'
@@ -200,14 +201,20 @@ export function RichMarkdownEditorSurface({
   onCloseTableOfContents
 }: RichMarkdownEditorSurfaceProps): React.JSX.Element {
   const wrapCode = useRichMarkdownCodeWrap(editor)
+  const tocSide = useResolvedMarkdownTocSide()
   return (
-    <div className="rich-markdown-editor-layout" data-wrap-code={wrapCode}>
+    <div
+      className="rich-markdown-editor-layout"
+      data-wrap-code={wrapCode}
+      data-toc-position={tocSide}
+    >
       <RichMarkdownTableOfContentsCollapse
         open={showTableOfContents}
         editor={editor}
         scrollContainerRef={scrollContainerRef}
       >
         <MarkdownTableOfContentsPanel
+          position={tocSide}
           items={tableOfContentsItems}
           onClose={onCloseTableOfContents ?? (() => {})}
           onNavigate={onNavigateTableOfContentsItem}

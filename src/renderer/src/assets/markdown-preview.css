@@ -18,6 +18,10 @@
   container-type: inline-size;
 }
 
+.markdown-preview-shell[data-toc-position='right'] {
+  flex-direction: row-reverse;
+}
+
 /* Why: padding, not max-width, keeps the body full width so annotated blocks can hang their rail into it. */
 .markdown-preview > .markdown-body {
   --md-measure: calc(var(--markdown-reading-measure-em) * 1em);
