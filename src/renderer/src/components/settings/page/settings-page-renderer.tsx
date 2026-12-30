@@ -31,6 +31,10 @@ import {
 import { botIdFromSettingsSectionId } from '../bots/bot-settings-section-ids'
 import { renderSettingsHeaderHostPicker } from './settings-header-host-picker'
 
+const SETTINGS_BACKDROP_STYLE: React.CSSProperties & { WebkitAppRegion: string } = {
+  WebkitAppRegion: 'no-drag'
+}
+
 export function renderSettingsLoading(
   interactions: SettingsInteractionController,
   t: Translate = translate
@@ -145,7 +149,7 @@ function SettingsBackdrop({
         'fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-8 motion-safe:animate-in motion-safe:fade-in-0 duration-150',
         MODAL_SCRIM_CLASS
       )}
-      style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
+      style={SETTINGS_BACKDROP_STYLE}
       onPointerDownCapture={(event) => {
         suppressNextClickRef.current =
           event.target !== event.currentTarget ||

@@ -10,6 +10,7 @@ export type ParsedHandoffContextBlock = HandoffContextBlock & {
 }
 
 export type HandoffExcerptEntry = {
+  readonly key: string
   readonly role: 'user' | 'assistant' | 'tool' | 'note'
   readonly label: string | null
   readonly text: string
@@ -107,23 +108,32 @@ export function parseHandoffContextBlock(text: string): ParsedHandoffContextBloc
 }
 
 export function parseHandoffExcerptEntries(excerpt: string): HandoffExcerptEntry[] {
-  return excerpt
-    .split(/\r?\n\r?\n/)
-    .map((chunk) => chunk.trim())
-    .filter(Boolean)
+  const chunks: { start: number; text: string }[] = []
+  let start = 0
+  const separator = /\r?\n\r?\n/g
+  for (let match = separator.exec(excerpt); match !== null; match = separator.exec(excerpt)) {
+    chunks.push({ start, text: excerpt.slice(start, match.index) })
+    start = match.index + match[0].length
+  }
+  chunks.push({ start, text: excerpt.slice(start) })
+
+  return chunks
+    .map((chunk) => ({ ...chunk, text: chunk.text.trim() }))
+    .filter((chunk) => chunk.text)
     .map((chunk) => {
-      const match = ROLE_PREFIX_RE.exec(chunk)
+      const key = `excerpt-${chunk.start}`
+      const match = ROLE_PREFIX_RE.exec(chunk.text)
       if (!match) {
-        return { role: 'note', label: null, text: chunk }
+        return { key, role: 'note', label: null, text: chunk.text }
       }
       const rawRole = match[1]
-      const body = chunk.slice(match[0].length).trim()
+      const body = chunk.text.slice(match[0].length).trim()
       if (rawRole === 'user') {
-        return { role: 'user', label: 'user', text: body }
+        return { key, role: 'user', label: 'user', text: body }
       }
       if (rawRole === 'assistant') {
-        return { role: 'assistant', label: 'assistant', text: body }
+        return { key, role: 'assistant', label: 'assistant', text: body }
       }
-      return { role: 'tool', label: 'tool', text: body }
+      return { key, role: 'tool', label: 'tool', text: body }
     })
 }

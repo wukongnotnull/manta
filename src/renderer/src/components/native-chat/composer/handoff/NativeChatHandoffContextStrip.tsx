@@ -90,12 +90,11 @@ function HandoffContextStripRow({
         <Button
           type="button"
           variant="ghost-muted"
-          size="xs"
+          size="xxs"
           aria-expanded={previewOpen}
           aria-controls={previewId}
           data-native-chat-handoff-preview-toggle=""
           onClick={() => setPreviewOpen((open) => !open)}
-          className="h-5.5 gap-1 px-1.5 text-2xs"
         >
           <span>
             {previewOpen

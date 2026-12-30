@@ -43,13 +43,13 @@ export function NativeChatHandoffContextQuote({
     >
       <Button
         type="button"
-        variant="ghost-muted"
-        size="xs"
+        variant="panel-section"
+        size="inlineChip"
         aria-expanded={open}
         aria-controls={bodyId}
         data-native-chat-handoff-quote-toggle=""
         onClick={() => setOpen(!open)}
-        className="-ml-1.5 h-6 w-fit max-w-full justify-start gap-1.5 px-1.5 text-xs font-normal"
+        className="-ml-1.5 w-fit max-w-full justify-start"
       >
         <ArrowElbowDownRight aria-hidden className="size-3 shrink-0" />
         <span className="flex min-w-0 items-center gap-1">

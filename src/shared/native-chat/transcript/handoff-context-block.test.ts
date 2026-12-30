@@ -43,16 +43,18 @@ describe('handoff-context-block', () => {
     ).toBe('')
   })
 
-  it('splits excerpt entries by role prefix', () => {
+  it('splits excerpt entries by role prefix with stable keys', () => {
+    const entries = parseHandoffExcerptEntries(
+      '[user] First\n\n[assistant] Second\n\n[tool read_file input preview] call=1 film.json\n\n[Orca: omitted]'
+    )
     expect(
-      parseHandoffExcerptEntries(
-        '[user] First\n\n[assistant] Second\n\n[tool read_file input preview] call=1 film.json\n\n[Orca: omitted]'
-      )
+      entries.map((entry) => ({ role: entry.role, label: entry.label, text: entry.text }))
     ).toEqual([
       { role: 'user', label: 'user', text: 'First' },
       { role: 'assistant', label: 'assistant', text: 'Second' },
       { role: 'tool', label: 'tool', text: 'call=1 film.json' },
       { role: 'note', label: null, text: '[Orca: omitted]' }
     ])
+    expect(new Set(entries.map((entry) => entry.key)).size).toBe(entries.length)
   })
 })

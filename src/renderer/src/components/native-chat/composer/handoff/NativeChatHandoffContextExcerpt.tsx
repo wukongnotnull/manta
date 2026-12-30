@@ -10,8 +10,8 @@ export function NativeChatHandoffContextExcerpt({
   const entries = useMemo(() => parseHandoffExcerptEntries(excerpt), [excerpt])
   return (
     <div className="space-y-1.5 text-xs leading-relaxed text-muted-foreground">
-      {entries.map((entry, index) => (
-        <p key={index} className="whitespace-pre-wrap break-words">
+      {entries.map((entry) => (
+        <p key={entry.key} className="whitespace-pre-wrap break-words">
           {entry.label ? (
             <span className="mr-1.5 inline-block rounded bg-foreground/8 px-1 py-0.25 font-mono text-3xs font-medium text-foreground">
               {entry.label}
