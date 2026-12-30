@@ -323,10 +323,7 @@ function ComputerUseSetup(): React.JSX.Element {
                 <ShieldCheck className="size-4" />
                 {summaryTitle}
                 {allGranted ? (
-                  <Badge
-                    variant="outline"
-                    className="border-status-success-border text-status-success"
-                  >
+                  <Badge variant="success">
                     {t('auto.components.settings.ComputerUsePane.0c29da5805', 'Ready')}
                   </Badge>
                 ) : null}
