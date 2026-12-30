@@ -89,6 +89,7 @@ export type KeybindingActionId =
   | 'browser.find'
   | 'chat.find'
   | 'chat.sideChat.toggle'
+  | 'chat.sideTerminal.toggle'
   | 'browser.back'
   | 'browser.forward'
   | 'browser.reload'

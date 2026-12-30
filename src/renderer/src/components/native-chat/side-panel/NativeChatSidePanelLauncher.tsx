@@ -24,6 +24,7 @@ export function SidePanelLauncher({
   const changesShortcut = useOptionalShortcutLabel('sidebar.sourceControl.toggle')
   const filesShortcut = useOptionalShortcutLabel('sidebar.explorer.toggle')
   const sideChatShortcut = useOptionalShortcutLabel('chat.sideChat.toggle')
+  const sideTerminalShortcut = useOptionalShortcutLabel('chat.sideTerminal.toggle')
   const shortcutByKind: Partial<Record<NativeChatSidePanelKind, string>> = {}
   if (changesShortcut) {
     shortcutByKind.changes = changesShortcut
@@ -33,6 +34,9 @@ export function SidePanelLauncher({
   }
   if (sideChatShortcut) {
     shortcutByKind['side-chat'] = sideChatShortcut
+  }
+  if (sideTerminalShortcut) {
+    shortcutByKind.terminal = sideTerminalShortcut
   }
   const status = useAppStoreEntry('gitStatusByWorktree', worktreeId)
   const totals = status?.length ? sumChanges(mergeUncommittedChanges(status)) : null

@@ -14,11 +14,13 @@ export const DEFERRED_APP_ACTIONS_WITH_PLUGINS: readonly KeybindingActionId[] = 
   'sidebar.childWorkspaces.toggle',
   'view.plugins',
   'chat.sideChat.toggle',
+  'chat.sideTerminal.toggle',
   ...PLUGIN_COMMAND_ALIAS_ACTION_IDS
 ]
 
 export const DEFERRED_APP_ACTIONS_NO_PLUGINS: readonly KeybindingActionId[] = [
   'sidebar.childWorkspaces.toggle',
+  'chat.sideTerminal.toggle',
   ...PLUGIN_COMMAND_ALIAS_ACTION_IDS
 ]
 

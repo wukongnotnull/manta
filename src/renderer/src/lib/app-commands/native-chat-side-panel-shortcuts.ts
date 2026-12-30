@@ -60,6 +60,7 @@ export function createNativeChatSidePanelShortcuts(
     ],
     ['sidebar.explorer.toggle', () => claimKind('sidebar.explorer.toggle', 'files')],
     ['chat.sideChat.toggle', () => claimKind('chat.sideChat.toggle', 'side-chat')],
+    ['chat.sideTerminal.toggle', () => claimKind('chat.sideTerminal.toggle', 'terminal')],
     [
       'sidebar.sourceControl.toggle',
       () =>

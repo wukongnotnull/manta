@@ -258,11 +258,9 @@ export function shouldBypassXtermKeyboardEvent(
   }
 
   const { isMac, hasSelection } = options
-  const platformModifierHeld = isMac
-    ? event.metaKey && !event.ctrlKey
-    : event.ctrlKey && !event.metaKey
+  const anyShortcutModifierHeld = event.metaKey || event.ctrlKey || event.altKey
 
-  if (event.defaultPrevented && platformModifierHeld) {
+  if (event.defaultPrevented && anyShortcutModifierHeld) {
     // Already-handled app shortcuts must not also reach the shell when propagation continues.
     return true
   }

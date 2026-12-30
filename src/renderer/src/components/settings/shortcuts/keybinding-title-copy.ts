@@ -154,6 +154,8 @@ const STATIC_TITLE_COPY = {
   'chat.find': () => translate('keybindings.title.chatFind', 'Find in chat'),
   'chat.sideChat.toggle': () =>
     translate('keybindings.title.chatSideChatToggle', 'Toggle side chat'),
+  'chat.sideTerminal.toggle': () =>
+    translate('keybindings.title.chatSideTerminalToggle', 'Toggle side panel terminal'),
   'botItem.back': () => translate('keybindings.title.botItemBack', 'Back to items'),
   'botItem.previous': () => translate('keybindings.title.botItemPrevious', 'Previous item'),
   'botItem.next': () => translate('keybindings.title.botItemNext', 'Next item'),

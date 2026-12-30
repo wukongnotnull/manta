@@ -29753,6 +29753,7 @@
       "terminalExpandPane": "展开/折叠窗格",
       "chatFind": "在聊天中查找",
       "chatSideChatToggle": "切换侧边对话",
+      "chatSideTerminalToggle": "切换侧边面板终端",
       "terminalToggleNativeChat": "在聊天界面和终端之间切换",
       "terminalClosePane": "关闭当前窗格",
       "terminalCopySessionId": "复制会话 ID",

@@ -29492,6 +29492,7 @@
       "terminalExpandPane": "展開／收合窗格",
       "chatFind": "在聊天中尋找",
       "chatSideChatToggle": "切換側邊對話",
+      "chatSideTerminalToggle": "切換側邊面板終端機",
       "terminalToggleNativeChat": "在聊天介面與終端機之間切換",
       "terminalClosePane": "關閉作用中的窗格",
       "terminalCopySessionId": "複製工作階段 ID",

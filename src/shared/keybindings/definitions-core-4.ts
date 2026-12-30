@@ -65,6 +65,15 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
     defaultBindings: platformBindings(['Mod+;'])
   },
   {
+    id: 'chat.sideTerminal.toggle',
+    title: 'Toggle side panel terminal',
+    group: 'Chat',
+    scope: 'global',
+    searchKeywords: ['shortcut', 'chat', 'side panel', 'terminal', 'shell', 'toggle'],
+    defaultBindings: platformBindings(['Ctrl+Backquote']),
+    allowInTerminal: true
+  },
+  {
     id: 'terminal.toggleNativeChat',
     title: 'Switch between Chat UI and terminal',
     group: 'Chat',
