@@ -270,6 +270,7 @@
 
 /* Why: centre with the editor's own padding so clicks in the side margin still land in ProseMirror. */
 .rich-markdown-editor-shell .rich-markdown-editor {
+  flex: 1;
   padding-left: var(--rich-md-pad-start);
   padding-right: max(
     var(--rich-md-pad-end),

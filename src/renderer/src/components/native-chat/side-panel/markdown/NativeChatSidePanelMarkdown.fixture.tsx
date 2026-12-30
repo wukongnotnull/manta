@@ -106,14 +106,26 @@ function MarkdownWithTocHarness({
   )
 }
 
+async function waitForRichEditor(frame: HTMLElement): Promise<void> {
+  const deadline = Date.now() + 3000
+  while (Date.now() < deadline) {
+    if (frame.querySelector('.rich-markdown-editor')) {
+      return
+    }
+    await new Promise((resolve) => setTimeout(resolve, 50))
+  }
+}
+
 export const wideWithToc = defineFixture({
   width: 720,
-  render: () => <MarkdownWithTocHarness initialOpen />
+  render: () => <MarkdownWithTocHarness initialOpen />,
+  interact: waitForRichEditor
 })
 
 export const narrowOverlayToc = defineFixture({
   width: 460,
-  render: () => <MarkdownWithTocHarness initialOpen />
+  render: () => <MarkdownWithTocHarness initialOpen />,
+  interact: waitForRichEditor
 })
 
 export const sourceModeDisabledToc = defineFixture({
@@ -125,6 +137,7 @@ export const moreActionsMenuOpen = defineFixture({
   width: 520,
   render: () => <MarkdownWithTocHarness initialOpen={false} />,
   interact: async (frame) => {
+    await waitForRichEditor(frame)
     frame
       .querySelector<HTMLButtonElement>('[data-editor-actions-trigger]')
       ?.dispatchEvent(

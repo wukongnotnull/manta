@@ -72,6 +72,12 @@ export type NativeChatSurfaceArgs = {
   sessionHistory?: NativeChatSessionHistoryScope
 }
 
+function isInsideDockedSidePanel(target: EventTarget | null): boolean {
+  const element =
+    target instanceof Element ? target : target instanceof Node ? target.parentElement : null
+  return element?.closest('[data-native-chat-side-panel], [data-chat-dock-zone]') != null
+}
+
 /** Everything a chat screen's root owns, identical for every chat: find, links, context menu,
  *  typing and paste into the composer, zoom keys, split keys, and the chat's appearance. */
 export function useNativeChatSurface({
@@ -143,9 +149,11 @@ export function useNativeChatSurface({
   )
   const rootProps = {
     onPointerDownCapture: (event: ReactPointerEvent<HTMLDivElement>) => {
-      contextMenu.onPointerDownCapture(event)
       screenPointerDownCapture?.(event)
-      rootInput.onPointerDownCapture(event)
+      if (!isInsideDockedSidePanel(event.target)) {
+        contextMenu.onPointerDownCapture(event)
+        rootInput.onPointerDownCapture(event)
+      }
     },
     onKeyDownCapture: (event: ReactKeyboardEvent<HTMLDivElement>) => {
       find.onKeyDownCapture(event)
@@ -155,10 +163,7 @@ export function useNativeChatSurface({
     onKeyDown,
     onContextMenuCapture: (event: ReactMouseEvent<HTMLDivElement>) => {
       // The side panel and dock zones dock inside the chat surface but own their menus.
-      if (!(
-        event.target instanceof Element &&
-        event.target.closest('[data-native-chat-side-panel], [data-chat-dock-zone]')
-      )) {
+      if (!isInsideDockedSidePanel(event.target)) {
         contextMenu.onContextMenuCapture(event)
       }
     }

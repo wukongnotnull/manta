@@ -22,6 +22,7 @@ import {
 import { sharedPreloadWindowArguments } from './shared-preload-window-arguments'
 import { isMacAppPasteInput } from './editing/mac-app-paste-input'
 import { sendAppMenuPasteRequest } from './editing/app-menu-paste-request'
+import { installLazyEditableContextMenu } from './editing/lazy-editable-context-menu'
 import { resolveWindowMaterial } from '../../shared/app-lifecycle/windows/window-material'
 import { shouldPumpHiddenWindowFrames } from '../../shared/app-lifecycle/windows/hidden-window-frame-pump'
 import {
@@ -260,6 +261,9 @@ export function openAppWindow(options: OpenAppWindowOptions): BrowserWindow {
     })
   }
   let disposeInputRouting: (() => void) | null = null
+  const editableContextMenu = companion
+    ? null
+    : installLazyEditableContextMenu(window, window.webContents)
   if (companion) {
     installCompanionWindowZoom(window, options.getKeybindings)
   } else {
@@ -296,6 +300,7 @@ export function openAppWindow(options: OpenAppWindowOptions): BrowserWindow {
 
   window.on('closed', () => {
     mainI18n.off('languageChanged', updateTitle)
+    editableContextMenu?.dispose()
     disposeInputRouting?.()
     options.onClosed?.(window)
   })
