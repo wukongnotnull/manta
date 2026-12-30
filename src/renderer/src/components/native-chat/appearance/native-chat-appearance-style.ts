@@ -13,7 +13,6 @@ import { resolveConfiguredTerminalColors } from '../../../../../shared/terminal-
 import { MATCH_TERMINAL_APP_THEME } from '../../../../../shared/plugins/appearance/plugin-theme-settings'
 import { buildFontFamily } from '../../../../../shared/styles/monospace-font-family'
 import { buildAppFontFamily } from '@/app-shell/appearance/app-font-family'
-import { resolveEditorFontStack } from '../../../../../shared/editor/editor-typography'
 import { getSystemPrefersDark } from '@/lib/terminal/appearance/terminal-theme'
 import { isTerminalBackgroundLight } from '../../../../../shared/terminal-themes/terminal-title-contrast'
 import { useSystemPrefersDark } from '../../../hooks/theme/use-system-prefers-dark'
@@ -25,7 +24,10 @@ import {
   terminalChatHintMix
 } from '@/app-shell/appearance/chat-hint-mix'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { appendWindowsCodeFallbacksBeforeMonospace } from './native-chat-code-font-fallbacks'
+import {
+  appendWindowsCodeFallbacksBeforeMonospace,
+  resolveNativeChatCodeFontStack
+} from './native-chat-code-font-fallbacks'
 import {
   SERIF_PROSE_SIZE_RATIO,
   nativeChatProseLineHeightDefault,
@@ -247,7 +249,7 @@ export function nativeChatAppearanceStyle(
   const font = buildFontFamily(settings?.terminalFontFamily ?? '')
   // Keep Windows CJK glyphs in chat code/command output off SimSun (Song serif) without changing xterm's canvas stack (#58476).
   const codeFont = appendWindowsCodeFallbacksBeforeMonospace(
-    matching ? font : resolveEditorFontStack(settings)
+    matching ? font : resolveNativeChatCodeFontStack(settings)
   )
   const style: NativeChatAppearanceStyle = {
     '--chat-font-size': `${fontSize}px`,
