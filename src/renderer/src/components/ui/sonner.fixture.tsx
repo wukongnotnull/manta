@@ -118,3 +118,56 @@ export const olderToastBehindModalSheet = defineFixture({
     assert(document.activeElement === draft(), 'focus should stay in the sheet draft')
   }
 })
+
+function MantaToastVariants(): React.JSX.Element {
+  useEffect(() => {
+    toast.success('Folder added', {
+      id: 'manta-toast-success',
+      description: 'd',
+      duration: Number.POSITIVE_INFINITY
+    })
+    toast.info('Branch up to date', {
+      id: 'manta-toast-info',
+      duration: Number.POSITIVE_INFINITY
+    })
+    toast.warning('Connection interrupted', {
+      id: 'manta-toast-warning',
+      description: 'Retrying automatically on the remote host.',
+      duration: Number.POSITIVE_INFINITY,
+      action: { label: 'Retry now', onClick: () => {} }
+    })
+    toast.error('Failed to add folder', {
+      id: 'manta-toast-error',
+      description: 'Permission denied for /restricted/path',
+      duration: Number.POSITIVE_INFINITY
+    })
+    return () => {
+      toast.dismiss('manta-toast-success')
+      toast.dismiss('manta-toast-info')
+      toast.dismiss('manta-toast-warning')
+      toast.dismiss('manta-toast-error')
+    }
+  }, [])
+  return (
+    <div className="relative h-[420px] bg-background [transform:translateZ(0)]">
+      <Toaster
+        closeButton
+        expand
+        visibleToasts={4}
+        toastOptions={{ className: 'font-sans text-footnote' }}
+      />
+    </div>
+  )
+}
+
+export const toastVariants = defineFixture({
+  width: 480,
+  render: () => <MantaToastVariants />,
+  interact: async () => {
+    await waitFor(
+      () => document.querySelectorAll('[data-sonner-toast][data-mounted="true"]').length === 4,
+      'all four toast variants'
+    )
+    await new Promise((resolve) => setTimeout(resolve, 250))
+  }
+})

@@ -513,6 +513,8 @@
   --cds-danger: #dc2626;
   --cds-danger-hover: #b91c1c;
   --cds-danger-ink: #fff;
+  --cds-success: #16a34a;
+  --cds-warning: #b45309;
   --cds-fill-secondary: rgb(31 30 29 / 6%);
   --cds-fill-secondary-hover: rgb(31 30 29 / 11%);
   --cds-secondary-ink: #141413;
@@ -546,6 +548,8 @@
   --cds-outline-ink: #d1cfc5;
   --cds-outline-edge: rgb(61 61 58 / 80%);
   --cds-outline-hover: rgb(48 48 46 / 60%);
+  --cds-success: #34d399;
+  --cds-warning: #fbbf24;
   --cds-fill-secondary: rgb(255 255 255 / 9%);
   --cds-fill-secondary-hover: rgb(255 255 255 / 14%);
   --cds-secondary-ink: #f0efec;
@@ -1382,22 +1386,52 @@ body[data-modal-overlay-open] [data-toasts-raised] [data-sonner-toaster] {
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-styled='true'] {
+  width: fit-content;
+  min-width: 14rem;
+  max-width: min(23rem, calc(100vw - 2rem));
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 12px 14px;
+  padding: 9px 14px 9px 12px;
   font-size: var(--text-footnote);
   box-shadow: var(--notice-shadow);
 }
 
+[data-sonner-toaster] [data-sonner-toast][data-styled='true']:has([data-close-button]) {
+  padding-right: 32px;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled='true']:has([data-button]) {
+  width: min(23rem, calc(100vw - 2rem));
+}
+
 [data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-icon] {
-  margin-top: 1px;
+  width: 15px;
+  height: 15px;
+  margin: 1px 0 0;
+  color: var(--notice-description);
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'][data-type='success'] [data-icon] {
+  color: var(--cds-success);
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'][data-type='warning'] [data-icon] {
+  color: var(--cds-warning);
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled='true'][data-type='error'] [data-icon] {
+  color: var(--destructive);
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-content] {
   min-width: 0;
+  flex: 1 1 auto;
+  gap: 2px;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled='true']:has([data-button]) [data-content] {
   flex: 1 1 calc(100% - 28px);
-  gap: 4px;
 }
 
 /* Why: sonner fades a folded toast's content only for styled toasts; a custom card is its own surface, so fade its rows. */
@@ -1441,7 +1475,7 @@ body[data-modal-overlay-open] [data-toasts-raised] [data-sonner-toaster] {
 
 /* A toast with an icon starts its copy after it, so its first action does too. */
 [data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-icon] ~ [data-button] {
-  margin-left: 24px;
+  margin-left: 23px;
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-styled='true'] [data-button] ~ [data-button] {
@@ -1517,30 +1551,42 @@ body[data-modal-overlay-open]
 [data-sonner-toaster][data-sonner-theme]
   [data-sonner-toast][data-styled='true']
   [data-close-button] {
-  /* Pin to the top-left corner and match NoticeCloseButton contrast in both themes. */
-  left: 0;
-  right: unset;
-  width: 24px;
-  height: 24px;
-  transform: translate(-42%, -42%);
+  /* Internal borderless ghost dismiss button matching manta-ui's 20px compact control scale. */
+  left: unset;
+  right: 8px;
+  top: 8px;
+  width: 20px;
+  height: 20px;
+  transform: none;
+  border: none;
+  border-radius: var(--radius-sm);
   color: var(--notice-description);
-  background: var(--notice-surface);
-  border-color: var(--notice-border);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  background: transparent;
+  box-shadow: none;
+  opacity: 0.65;
+  transition:
+    opacity 60ms ease-out,
+    color 60ms ease-out,
+    background-color 60ms ease-out;
 }
 
 [data-sonner-toaster][data-sonner-theme]
   [data-sonner-toast][data-styled='true']
+  [data-close-button]:hover,
+[data-sonner-toaster][data-sonner-theme]
+  [data-sonner-toast][data-styled='true']:hover
   [data-close-button]:hover {
+  opacity: 1;
   color: var(--notice-accent-foreground);
   background: var(--notice-accent);
-  border-color: var(--notice-border);
+  border: none;
 }
 
 [data-sonner-toaster][data-sonner-theme]
   [data-sonner-toast][data-styled='true']
   [data-close-button]:focus-visible {
   outline: none;
+  opacity: 1;
   box-shadow: var(--cds-control-focus);
 }
 

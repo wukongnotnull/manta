@@ -58,7 +58,7 @@ const TOASTER_STYLE: React.CSSProperties & Record<`--${string}`, string> = {
   '--normal-bg': 'var(--notice-surface)',
   '--normal-text': 'var(--popover-foreground)',
   '--normal-border': 'var(--notice-border)',
-  '--border-radius': 'var(--radius-xl)',
+  '--border-radius': 'var(--radius-lg)',
   '--width': 'min(26rem, calc(100vw - 2rem))'
 }
 
@@ -106,11 +106,11 @@ const Toaster = ({ toastOptions, ...props }: ToasterProps) => {
         mobileOffset={TOASTER_OFFSET}
         className="toaster group"
         icons={{
-          success: <CircleCheckIcon className="size-4" />,
-          info: <InfoIcon className="size-4" />,
-          warning: <TriangleAlertIcon className="size-4" />,
-          error: <OctagonXIcon className="size-4" />,
-          loading: <Loader2Icon className="size-4 animate-spin" />
+          success: <CircleCheckIcon className="size-[15px]" />,
+          info: <InfoIcon className="size-[15px]" />,
+          warning: <TriangleAlertIcon className="size-[15px]" />,
+          error: <OctagonXIcon className="size-[15px]" />,
+          loading: <Loader2Icon className="size-[15px] animate-spin" />
         }}
         style={TOASTER_STYLE}
         containerAriaLabel={t('auto.components.ui.sonner.notifications', 'Notifications')}
