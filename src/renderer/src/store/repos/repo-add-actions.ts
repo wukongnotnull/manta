@@ -89,7 +89,7 @@ export function createRepoAddActions(
             throw err
           }
           if (target.kind === 'local') {
-            return get().addNonGitFolder(path, options)
+            return await get().addNonGitFolder(path, options)
           }
           const status = await fetchRuntimeAddProjectPathStatus({ target, path })
           if (status?.exists !== true) {
