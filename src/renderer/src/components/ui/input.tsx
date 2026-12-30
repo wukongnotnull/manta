@@ -16,7 +16,7 @@ const inputVariants = cva('', {
       numeric: 'number-input-clean tabular-nums',
       // A large centered name with an underline, for a dialog whose first job is naming something.
       heading:
-        'h-auto rounded-none border-0 border-b-1 bg-transparent px-9 pt-1 pb-2 text-center text-2xl font-semibold shadow-none placeholder:font-medium hover:border-ring focus-visible:border-foreground focus-visible:ring-0 md:text-2xl dark:bg-transparent',
+        'h-auto rounded-none border-0 border-b-1 bg-transparent px-9 pt-1 pb-2 text-center text-2xl font-semibold shadow-none placeholder:font-medium hover:border-ring focus-visible:border-foreground focus-visible:shadow-none focus-visible:ring-0 md:text-2xl dark:bg-transparent',
       // Framed search field inside the Settings sidebar.
       sidebarSearch:
         'h-8 bg-control-search border-control-search-edge shadow-none not-focus:text-ellipsis md:text-xs'
@@ -29,10 +29,10 @@ const inputVariants = cva('', {
         'bg-background text-foreground placeholder:text-muted-foreground dark:bg-background',
       // A bare text run inside a field that draws its own fill, border and focus ring.
       embedded:
-        'h-auto border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent',
+        'h-auto border-0 bg-transparent px-0 text-sm shadow-none focus-visible:shadow-none focus-visible:ring-0 dark:bg-transparent',
       // Text edited in place, such as a name: one line of the surrounding type, no box, so nothing moves.
       inline:
-        'h-[1lh] rounded-none border-0 bg-transparent p-0 shadow-none focus-visible:ring-0 dark:bg-transparent',
+        'h-[1lh] rounded-none border-0 bg-transparent p-0 shadow-none focus-visible:shadow-none focus-visible:ring-0 dark:bg-transparent',
       // A bare compact search run inside a menu or popover; the caret alone carries focus.
       menuSearch:
         'h-9 rounded-none border-0 bg-transparent px-0 text-xs font-normal text-foreground shadow-none placeholder:font-normal placeholder:text-muted-foreground focus-visible:border-0 focus-visible:shadow-none focus-visible:ring-0 aria-invalid:border-0 aria-invalid:ring-0 md:text-xs dark:bg-transparent'
@@ -64,8 +64,8 @@ const inputVariants = cva('', {
     },
     focusFeedback: {
       default: '',
-      border: 'focus-visible:border-ring/70 focus-visible:ring-0',
-      quiet: 'focus-visible:border-border focus-visible:ring-0'
+      border: 'focus-visible:border-ring/70 focus-visible:shadow-none focus-visible:ring-0',
+      quiet: 'focus-visible:border-border focus-visible:shadow-none focus-visible:ring-0'
     }
   },
   compoundVariants: [
