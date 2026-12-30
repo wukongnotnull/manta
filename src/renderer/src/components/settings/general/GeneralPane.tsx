@@ -1,5 +1,4 @@
 import type React from 'react'
-import { AppWindow, Folder, GitFork } from '@phosphor-icons/react'
 import { useEffect, useRef } from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { useAppStore } from '../../../store/index'
@@ -150,7 +149,7 @@ function GeneralPaneView({
     title: t('auto.components.settings.Settings.7807c11c4d', 'General')
   })
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       <GeneralRootSettings
         {...props}
         query={query}
@@ -210,6 +209,18 @@ function GeneralRootSettings({
           ? t('settings.general.worktrees.shown', 'Shown by default')
           : t('settings.general.worktrees.hidden', 'All hidden')
   }
+  const folderModeLabel =
+    nestWorkspaces.setting.state !== 'ready'
+      ? undefined
+      : nestWorkspaces.setting.value
+        ? t('settings.general.folder.perProject', 'Folder per project')
+        : t('settings.general.folder.oneFolder', 'One folder')
+  const folderDescription = [
+    workspaceDir.setting.state === 'ready' ? workspaceDir.setting.value : undefined,
+    folderModeLabel
+  ]
+    .filter(Boolean)
+    .join(' · ')
   return (
     <>
       {showNavigation || showRuntime || showDefaultWorktreeHost ? (
@@ -217,32 +228,25 @@ function GeneralRootSettings({
           {showNavigation ? (
             <>
               <SettingsNavigationRow
-                icon={<Folder className="size-4" />}
                 title={getGeneralSubPageTitle('folder', t)}
-                path={
-                  workspaceDir.setting.state === 'ready' ? workspaceDir.setting.value : undefined
-                }
-                value={
-                  nestWorkspaces.setting.state !== 'ready'
-                    ? undefined
-                    : nestWorkspaces.setting.value
-                      ? t('settings.general.folder.perProject', 'Folder per project')
-                      : t('settings.general.folder.oneFolder', 'One folder')
-                }
+                description={folderDescription || undefined}
+                actionLabel={t(
+                  'auto.components.feature.wall.connect.integration.step.0f47ff17c6',
+                  'Change'
+                )}
                 onClick={() => onSelectSubPage('folder')}
               />
               <SettingsNavigationRow
-                icon={<GitFork className="size-4" />}
                 title={getGeneralSubPageTitle('worktrees', t)}
                 description={t(
                   'settings.general.worktrees.description',
                   'Claude Code, GSD and other locations'
                 )}
                 value={visibilitySummary}
+                showChevron={false}
                 onClick={() => onSelectSubPage('worktrees')}
               />
               <SettingsNavigationRow
-                icon={<AppWindow className="size-4" />}
                 title={getGeneralSubPageTitle('open-in', t)}
                 description={t(
                   'settings.general.openIn.description',
@@ -252,6 +256,7 @@ function GeneralRootSettings({
                   settings.openInApplications?.map((application) => application.label).join(', ') ||
                   t('settings.general.openIn.none', 'No apps added')
                 }
+                showChevron={false}
                 onClick={() => onSelectSubPage('open-in')}
               />
             </>

@@ -6,14 +6,13 @@ import { SettingsSubsectionHeader } from '../form-controls/SettingsFormControls'
 import { syncSettingsScrollFade } from './settings-list-scroll'
 import './settings-group-scroll-fade.css'
 
-// The card's side inset. Content that must span to the card edges cancels it with the bleed
-// class; a bleeding row restores the inset on its own content with the row bleed class.
-const SETTINGS_GROUP_INSET_CLASS = 'px-5'
-export const SETTINGS_GROUP_BLEED_CLASS = '-mx-5'
-export const SETTINGS_GROUP_ROW_BLEED_CLASS = '-mx-5 px-5'
+// Flat manta-ui settings groups sit directly on the dialog surface with no card inset.
+const SETTINGS_GROUP_INSET_CLASS = ''
+export const SETTINGS_GROUP_BLEED_CLASS = ''
+export const SETTINGS_GROUP_ROW_BLEED_CLASS = ''
 // The one indent step for rows that sit under another row or an Advanced disclosure.
 export const SETTINGS_GROUP_NESTED_INSET_CLASS = 'pl-5'
-// A titled block in a card of several blocks; the card clips the first block's rule.
+// A titled block in a group of several blocks; the group clips the first block's rule.
 export const SETTINGS_GROUP_BLOCK_CLASS = 'space-y-3 border-t border-border py-4'
 // A list of rows inside such a block.
 export const SETTINGS_GROUP_LIST_CLASS = 'divide-y divide-border rounded-lg border border-border'
@@ -84,8 +83,8 @@ export function SettingsGroup({
       id={id}
       data-settings-group-card=""
       className={cn(
-        // Search can filter out every row; hide the empty card but keep the header and its action.
-        'overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs has-[>[data-settings-group-body]:empty]:hidden',
+        // Search can filter out every row; hide the empty body but keep the header and its action.
+        'overflow-hidden has-[>[data-settings-group-body]:empty]:hidden',
         SETTINGS_GROUP_INSET_CLASS,
         bodyClassName
       )}
@@ -94,7 +93,7 @@ export function SettingsGroup({
     </div>
   )
   return (
-    <section data-settings-group="" className={cn('space-y-3', className)}>
+    <section data-settings-group="" className={cn('space-y-1', className)}>
       {title ? (
         <SettingsGroupHeader
           title={title}
@@ -130,7 +129,7 @@ export function SettingsGroupHeader({
       onClick={onClick}
     >
       <div className={cn('min-w-0 space-y-1', wrapAction && 'min-w-[min(15rem,100%)] flex-1')}>
-        <h3 data-settings-group-heading="" className="text-settings-heading font-semibold">
+        <h3 data-settings-group-heading="" className="text-[13px] font-semibold text-foreground">
           {title}
         </h3>
         {description ? (
@@ -347,7 +346,7 @@ function CappedSettingsRows({
           ref={setRows}
           className={cn(
             !capped && 'contents',
-            capped && !inset && 'ps-5 pe-[max(0px,calc(1.25rem_-_100cqi_+_100%))]',
+            capped && !inset && 'pe-[max(0px,calc(0.5rem_-_100cqi_+_100%))]',
             rowsClassName
           )}
         >
@@ -355,15 +354,10 @@ function CappedSettingsRows({
         </div>
       </div>
       {capped && scrollerFocusable ? (
-        // Why: the scroller's own ring would run to the card edges; this one stays put with 6px
-        // clear of the row column, ends at the scrollbar gutter and is inset so nothing clips it.
         // An outline, not a box-shadow ring, so forced-colors mode still draws it.
         <span
           aria-hidden
-          className={cn(
-            'pointer-events-none absolute inset-y-1 rounded-md peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-ring',
-            inset ? 'inset-x-1' : 'start-3 end-3'
-          )}
+          className="pointer-events-none absolute inset-x-1 inset-y-1 rounded-md peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-ring"
         />
       ) : null}
     </div>

@@ -308,11 +308,12 @@ export function ProjectSecretsSection({
                 )}
               </div>
             ) : (
+              // oxlint-disable-next-line manta/shared-controls -- custom settings group action row, not a shared Button treatment.
               <button
                 type="button"
                 data-settings-row=""
                 data-settings-row-hover=""
-                className={`${SETTINGS_GROUP_ROW_BLEED_CLASS} flex w-[calc(100%+2.5rem)] items-center gap-1.5 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground`}
+                className={`${SETTINGS_GROUP_ROW_BLEED_CLASS} flex w-full items-center gap-1.5 rounded-lg text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground`}
                 onClick={openCreateDialog}
               >
                 <Plus className="size-3.5" />

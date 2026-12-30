@@ -1,6 +1,6 @@
 import type React from 'react'
 import { Fragment, useCallback, useRef, useState } from 'react'
-import { Check, CaretUpDown as ChevronsUpDown } from '@phosphor-icons/react'
+import { CaretDown, Check, CaretUpDown as ChevronsUpDown } from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
 import {
   Command,
@@ -211,7 +211,11 @@ export function SettingsSearchableSelect({
             {selected?.icon}
             <span className="truncate">{selected?.label ?? value}</span>
           </span>
-          <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />
+          {compact ? (
+            <CaretDown className="size-3 shrink-0 text-muted-foreground" />
+          ) : (
+            <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />
+          )}
         </Button>
       </PopoverTrigger>
       <PopoverContent

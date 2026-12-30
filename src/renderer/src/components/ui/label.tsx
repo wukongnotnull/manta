@@ -11,6 +11,7 @@ const labelVariants = cva('', {
     variant: {
       default: '',
       settings: 'text-xs text-muted-foreground',
+      'settings-row': 'text-[13.5px] leading-snug font-normal',
       // Unified dialogs: a field label, a checkbox choice, and a quiet opt-out like "Don’t ask again".
       'dialog-field': 'text-footnote',
       dialog: 'text-footnote leading-snug font-normal',

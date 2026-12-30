@@ -20,6 +20,7 @@ export type SettingsSidebarPageGroup = {
 
 type RowNavProps = {
   activeSectionId: string
+  modal?: boolean
   navItemClassName: (isActive: boolean) => string
   onSelectSection: (sectionId: string) => void
   onPreloadSection?: (sectionId: string) => void
@@ -57,22 +58,36 @@ export function SettingsInstallStatusBadge({
 function SettingsSidebarRowContent({
   item,
   isActive,
+  modal = false,
   trailing
 }: {
   item: Pick<NavSection, 'icon' | 'title' | 'badge' | 'installStatus'>
   isActive: boolean
+  modal?: boolean
   trailing?: React.ReactNode
 }): React.JSX.Element {
   const Icon = item.icon
   return (
     <>
-      <Icon className={cn('size-4 shrink-0', !isActive && 'text-worktree-sidebar-foreground/65')} />
-      <span className="min-w-0 wrap-anywhere">{item.title}</span>
+      <Icon
+        className={cn(
+          modal ? 'size-[15px] shrink-0' : 'size-4 shrink-0',
+          !modal && !isActive && 'text-worktree-sidebar-foreground/65'
+        )}
+      />
+      <span className="min-w-0 truncate">{item.title}</span>
       {trailing}
       {isVisibleInstallStatus(item.installStatus) ? (
         <SettingsInstallStatusBadge status={item.installStatus} />
       ) : item.badge ? (
-        <span className="ml-auto shrink-0 rounded-md bg-worktree-sidebar-foreground/5 px-1.5 text-3xs font-medium leading-4 text-worktree-sidebar-foreground/70">
+        <span
+          className={cn(
+            'ml-auto shrink-0 rounded-md px-1.5 text-3xs font-medium leading-4',
+            modal
+              ? 'bg-foreground/[0.06] text-muted-foreground'
+              : 'bg-worktree-sidebar-foreground/5 text-worktree-sidebar-foreground/70'
+          )}
+        >
           {item.badge}
         </span>
       ) : null}
@@ -104,6 +119,7 @@ export function SettingsSidebarPageItem({
         <SettingsSidebarRowContent
           item={page}
           isActive={isActive}
+          modal={nav.modal}
           trailing={
             page.members.some((section) => section.id === 'workspace-cleanup') ? (
               <WorkspaceCleanupNavProgress />
@@ -121,10 +137,22 @@ export function SettingsSidebarPageGroups({
 }: RowNavProps & { groups: readonly SettingsSidebarPageGroup[] }): React.JSX.Element {
   return (
     <>
-      {groups.map((group) => (
-        <div key={group.id} className="space-y-1">
+      {groups.map((group, index) => (
+        <div
+          key={group.id}
+          className={cn(
+            nav.modal ? 'flex flex-col gap-0.5' : 'space-y-1',
+            nav.modal && index > 0 && 'border-t border-border pt-2.5'
+          )}
+        >
           {group.title ? (
-            <p className="px-3 text-xs font-medium text-worktree-sidebar-foreground/65">
+            <p
+              className={
+                nav.modal
+                  ? 'px-2 pt-1 pb-0.5 text-[11.5px] font-medium text-(--cds-text-muted)'
+                  : 'px-3 text-xs font-medium text-worktree-sidebar-foreground/65'
+              }
+            >
               {group.title}
             </p>
           ) : null}

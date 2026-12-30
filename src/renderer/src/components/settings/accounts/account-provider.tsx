@@ -120,8 +120,8 @@ export function AccountProvider({
       hidden={!visible}
       className="scroll-mt-6"
     >
-      <Collapse open={listed} keepMounted className="-mx-5">
-        <div className="px-5">
+      <Collapse open={listed} keepMounted>
+        <div>
           <div className="border-t border-border">
             <div className="group/provider relative">
               {searching ? (
@@ -133,7 +133,7 @@ export function AccountProvider({
                     aria-controls={panelId}
                     className="min-h-14"
                   >
-                    <span className="flex min-w-0 flex-1 px-5">{header}</span>
+                    <span className="flex min-w-0 flex-1">{header}</span>
                   </CollapsibleTrigger>
                 </div>
               )}

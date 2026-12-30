@@ -81,9 +81,8 @@ export function SettingsSection({
     <h2
       id={`settings-heading-${id}`}
       className={cn(
-        'flex min-w-0 flex-wrap items-center gap-2 text-2xl font-semibold leading-tight wrap-anywhere text-foreground',
-        fullWidthDescriptionOnNarrow &&
-          '@max-lg/settings-section:text-xl @max-xs/settings-section:text-settings-heading @max-[14rem]/settings-section:text-sm wrap-anywhere'
+        'flex min-w-0 flex-wrap items-center gap-2 text-sm font-semibold leading-snug wrap-anywhere text-foreground',
+        fullWidthDescriptionOnNarrow && '@max-[14rem]/settings-section:text-[13px] wrap-anywhere'
       )}
       onClick={onTitleClick}
     >
@@ -97,7 +96,7 @@ export function SettingsSection({
       id={id}
       data-settings-section={id}
       className={cn(
-        'scroll-mt-8 space-y-6',
+        'scroll-mt-8 space-y-5',
         fullWidthDescriptionOnNarrow && '@container/settings-section',
         className
       )}
@@ -152,7 +151,7 @@ export function SettingsSection({
           </div>
         ) : null}
       </div>
-      {/* Panes are built from SettingsGroup cards; the body draws no card of its own. */}
+      {/* Panes are built from flat SettingsGroup blocks separated by hairlines. */}
       <SettingsSectionBody
         headingId={`settings-heading-${id}`}
         eager={
@@ -160,7 +159,7 @@ export function SettingsSection({
           !pageSectionIds ||
           pageSectionIds.indexOf(id) <= pageSectionIds.indexOf(activeFromContext ?? id)
         }
-        className={cn('flex flex-col gap-10', bodyClassName)}
+        className={cn('flex flex-col gap-6', bodyClassName)}
       >
         <SettingsSectionSearchProvider entries={searchEntries}>
           {children}

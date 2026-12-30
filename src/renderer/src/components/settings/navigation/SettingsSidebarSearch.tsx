@@ -25,6 +25,7 @@ import {
 type SettingsSearchFieldProps = {
   searchInputRef?: RefObject<HTMLInputElement | null>
   searchAutoFocus?: boolean
+  modal?: boolean
   query: string
   listboxId: string
   expanded: boolean
@@ -36,6 +37,7 @@ type SettingsSearchFieldProps = {
 export function SettingsSearchField({
   searchInputRef,
   searchAutoFocus = false,
+  modal = false,
   query,
   listboxId,
   expanded,
@@ -48,18 +50,25 @@ export function SettingsSearchField({
   const [showFocusRing, setShowFocusRing] = useState(!searchAutoFocus)
 
   return (
-    <div className="px-3 pt-1 pb-3">
+    <div className={modal ? 'p-3' : 'px-3 pt-1 pb-3'}>
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Search
+          className={cn(
+            'pointer-events-none absolute top-1/2 -translate-y-1/2',
+            modal
+              ? 'left-2.5 size-[13px] text-control-placeholder'
+              : 'left-3 size-4 text-muted-foreground'
+          )}
+        />
         <Input
           ref={searchInputRef}
           autoFocus={searchAutoFocus}
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
           onKeyDown={onKeyDown}
-          variant="sidebarSearch"
-          className="h-8"
-          inset="sidebarSearchIcon"
+          variant={modal ? 'sidebarSearchModal' : 'sidebarSearch'}
+          className={modal ? undefined : 'h-8'}
+          inset={modal ? 'sidebarSearchModalIcon' : 'sidebarSearchIcon'}
           adornment={query === '' ? 'none' : 'clearButton'}
           focusFeedback={showFocusRing ? 'default' : 'border'}
           onPointerDown={() => setShowFocusRing(false)}

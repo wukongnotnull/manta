@@ -116,7 +116,7 @@ export function VoiceSpeechModelSection({
           <div
             aria-hidden="true"
             data-settings-row=""
-            className="col-span-full grid grid-cols-subgrid gap-x-3 px-5 py-2 text-xs text-muted-foreground"
+            className="col-span-full grid grid-cols-subgrid gap-x-3 px-2 py-2 text-xs text-muted-foreground"
           >
             <span>{t('components.settings.voice.models.columnModel', 'Model')}</span>
             <span className={SPEECH_MODEL_WIDE_ONLY}>

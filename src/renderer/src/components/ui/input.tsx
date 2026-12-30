@@ -19,7 +19,10 @@ const inputVariants = cva('', {
         'h-auto rounded-none border-0 border-b-1 bg-transparent px-9 pt-1 pb-2 text-center text-2xl font-semibold shadow-none placeholder:font-medium hover:border-ring focus-visible:border-foreground focus-visible:shadow-none focus-visible:ring-0 md:text-2xl dark:bg-transparent',
       // Framed search field inside the Settings sidebar.
       sidebarSearch:
-        'h-8 bg-control-search border-control-search-edge shadow-none not-focus:text-ellipsis md:text-xs'
+        'h-8 bg-control-search border-control-search-edge shadow-none not-focus:text-ellipsis md:text-xs',
+      // Compact borderless search field inside the Settings modal sidebar (manta-ui).
+      sidebarSearchModal:
+        'h-[30px] border-0 bg-control-search text-[12.5px] shadow-none not-focus:text-ellipsis md:text-[12.5px]'
     },
     surface: {
       default: '',
@@ -50,6 +53,8 @@ const inputVariants = cva('', {
       leadingIcon: 'pl-8',
       // Aligns input text to the 48px sidebar label rail (12px gutter + 1px border + 35px padding).
       sidebarSearchIcon: 'pl-[35px]',
+      // Matches manta-ui modal settings search icon (10px inset + 13px icon + 5px gap).
+      sidebarSearchModalIcon: 'pl-7',
       wideLeadingIcon: 'pl-11.25'
     },
     // Reserves room for an icon button absolutely positioned inside the field's right edge.

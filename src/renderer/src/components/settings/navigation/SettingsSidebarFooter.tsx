@@ -1,11 +1,13 @@
 import { Folders } from '@phosphor-icons/react'
 import { PROJECT_SETTINGS_SECTION_ID } from './settings-navigation-types'
 import { useTranslate } from '@/i18n/use-translate'
+import { cn } from '@/lib/class-names'
 
 export function SettingsSidebarFooter({
   pinnedPages,
   count,
   activeSectionId,
+  modal = false,
   onSelect,
   onPreload,
   navItemClassName
@@ -14,6 +16,7 @@ export function SettingsSidebarFooter({
   pinnedPages?: React.ReactNode
   count: number
   activeSectionId: string
+  modal?: boolean
   onSelect: (sectionId: string) => void
   onPreload?: (sectionId: string) => void
   navItemClassName: (active: boolean) => string
@@ -21,7 +24,12 @@ export function SettingsSidebarFooter({
   const t = useTranslate()
   const projectsActive = activeSectionId === PROJECT_SETTINGS_SECTION_ID
   return (
-    <div className="flex shrink-0 flex-col gap-0.5 border-t border-worktree-sidebar-border px-3 py-2">
+    <div
+      className={cn(
+        'flex shrink-0 flex-col gap-0.5 border-t px-3 py-2',
+        modal ? 'border-border' : 'border-worktree-sidebar-border'
+      )}
+    >
       {pinnedPages}
       <button
         type="button"
@@ -32,11 +40,16 @@ export function SettingsSidebarFooter({
         onClick={() => onSelect(PROJECT_SETTINGS_SECTION_ID)}
         className={navItemClassName(projectsActive)}
       >
-        <Folders className="size-4 shrink-0" />
-        <span className="wrap-anywhere">
+        <Folders className={modal ? 'size-[15px] shrink-0' : 'size-4 shrink-0'} />
+        <span className="truncate">
           {t('settings.breadcrumb.projectSettings', 'Project Settings')}
         </span>
-        <span className="ml-auto text-xs tabular-nums text-worktree-sidebar-foreground/65">
+        <span
+          className={cn(
+            'ml-auto text-xs tabular-nums',
+            modal ? 'text-(--cds-text-muted)' : 'text-worktree-sidebar-foreground/65'
+          )}
+        >
           {count}
         </span>
       </button>

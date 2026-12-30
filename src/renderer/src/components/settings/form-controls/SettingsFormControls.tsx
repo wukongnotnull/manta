@@ -44,7 +44,12 @@ export function SettingsRow({
   setting
 }: SettingsRowProps): React.JSX.Element {
   const labelElement = (
-    <Label id={labelId} htmlFor={htmlFor} className={cn('select-text', htmlFor && 'w-fit')}>
+    <Label
+      id={labelId}
+      htmlFor={htmlFor}
+      variant="settings-row"
+      className={cn('select-text', htmlFor && 'w-fit')}
+    >
       {label}
     </Label>
   )
@@ -54,13 +59,12 @@ export function SettingsRow({
       data-settings-row=""
       className={cn(
         // A narrow host (a bot's right panel) puts the control under the label.
-        'flex flex-wrap gap-x-4 gap-y-2',
-        description ? 'py-3' : 'py-2',
+        'flex flex-wrap gap-x-4 gap-y-2 py-[13px]',
         alignTop ? 'items-start' : 'items-center justify-between',
         className
       )}
     >
-      <div className={cn('min-w-0 grow basis-32', description ? 'space-y-1' : 'space-y-0.5')}>
+      <div className="min-w-0 grow basis-32 space-y-0.5">
         {labelAccessory || setting ? (
           <div className="flex flex-wrap items-center gap-1.5">
             {labelElement}
@@ -71,7 +75,10 @@ export function SettingsRow({
           labelElement
         )}
         {description ? (
-          <p id={descriptionId} className="select-text text-settings-detail text-muted-foreground">
+          <p
+            id={descriptionId}
+            className="select-text text-settings-detail leading-relaxed text-muted-foreground"
+          >
             {description}
           </p>
         ) : null}

@@ -243,6 +243,7 @@ export function DefaultWorktreeHostSetting({
             ariaLabel={title}
             value={selectedValue}
             groups={groups}
+            compact
             searchPlaceholder={t(
               'auto.components.settings.SettingsSearchableSelect.searchHosts',
               'Search hosts…'

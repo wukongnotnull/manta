@@ -9,6 +9,8 @@ export function SettingsNavigationRow({
   path,
   wrapPath,
   value,
+  actionLabel,
+  showChevron = true,
   onClick
 }: {
   icon?: React.ReactNode
@@ -17,26 +19,26 @@ export function SettingsNavigationRow({
   path?: string
   wrapPath?: boolean
   value?: string
+  /** Renders a compact secondary button label on the right instead of value + chevron. */
+  actionLabel?: string
+  showChevron?: boolean
   onClick: () => void
 }): React.JSX.Element {
   return (
+    // oxlint-disable-next-line manta/shared-controls -- custom settings navigation row, not a shared Button treatment.
     <button
       type="button"
       data-settings-row=""
       data-settings-row-hover=""
       onClick={onClick}
-      // The ::after bleeds over the card's px-5 inset as the hit area, fill and focus ring, so the
-      // edges stay clickable, the card's rounded clip shapes them, and the divider stays inset.
-      className="@container/nav-row relative isolate flex w-full items-center gap-3.5 py-3 text-left outline-none after:absolute after:-inset-x-5 after:-top-px after:bottom-0 after:-z-10 hover:after:bg-foreground/5 focus-visible:after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+      className="group/nav-row @container/nav-row relative isolate flex w-full cursor-pointer items-center gap-3 py-[13px] text-left outline-none after:absolute after:-inset-x-2 after:inset-y-0 after:-z-10 after:rounded-lg hover:after:bg-foreground/[0.04] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
     >
-      {icon ? (
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-muted/40 text-muted-foreground">
-          {icon}
-        </span>
-      ) : null}
-      <span className="flex min-w-0 flex-1 flex-col gap-1 @xs/nav-row:flex-row @xs/nav-row:items-center @xs/nav-row:gap-3.5">
+      {icon ? <span className="shrink-0 text-muted-foreground">{icon}</span> : null}
+      <span className="flex min-w-0 flex-1 flex-col gap-1 @xs/nav-row:flex-row @xs/nav-row:items-center @xs/nav-row:gap-4">
         <span className="min-w-0 flex-1">
-          <span className="block wrap-anywhere text-sm font-medium text-foreground">{title}</span>
+          <span className="block wrap-anywhere text-[13.5px] leading-snug font-normal text-foreground">
+            {title}
+          </span>
           {path ? (
             <span
               className={cn(
@@ -49,12 +51,16 @@ export function SettingsNavigationRow({
             </span>
           ) : null}
           {description ? (
-            <span className="mt-0.5 block wrap-anywhere text-settings-detail text-muted-foreground">
+            <span className="mt-0.5 block wrap-anywhere text-settings-detail leading-relaxed text-muted-foreground">
               {description}
             </span>
           ) : null}
         </span>
-        {value ? (
+        {actionLabel ? (
+          <span className="inline-flex h-6 shrink-0 items-center justify-center rounded-md bg-control-secondary px-2 text-control-xs font-medium text-control-secondary-ink transition-colors group-hover/nav-row:bg-control-secondary-hover">
+            {actionLabel}
+          </span>
+        ) : value ? (
           <span
             className="wrap-anywhere text-settings-detail text-muted-foreground @xs/nav-row:max-w-[45%] @xs/nav-row:truncate"
             title={value}
@@ -63,7 +69,9 @@ export function SettingsNavigationRow({
           </span>
         ) : null}
       </span>
-      <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+      {!actionLabel && showChevron ? (
+        <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
+      ) : null}
     </button>
   )
 }

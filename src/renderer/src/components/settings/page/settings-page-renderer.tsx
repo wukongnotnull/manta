@@ -39,16 +39,25 @@ export function renderSettingsLoading(
   interactions: SettingsInteractionController,
   t: Translate = translate
 ): React.JSX.Element {
-  return (
-    <div
-      ref={interactions.setSettingsRootNode}
-      className="settings-view-shell flex min-h-0 flex-1 overflow-hidden bg-background"
-    >
-      <div className="flex flex-1 items-center justify-center text-muted-foreground">
-        {t('auto.components.settings.Settings.c7ad095d96', 'Loading settings...')}
+  const modal = (
+    <SettingsBackdrop onClose={() => void interactions.closeSettingsPageWithPromptGuard()}>
+      <div
+        ref={interactions.setSettingsRootNode}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('settings.breadcrumb.settings', 'Settings')}
+        className={cn(
+          'settings-view-shell flex h-[min(696px,calc(100dvh-90px))] max-h-full w-full max-w-[1024px] flex-col overflow-hidden',
+          MODAL_SURFACE_CLASS
+        )}
+      >
+        <div className="flex flex-1 items-center justify-center text-muted-foreground">
+          {t('auto.components.settings.Settings.c7ad095d96', 'Loading settings...')}
+        </div>
       </div>
-    </div>
+    </SettingsBackdrop>
   )
+  return typeof document !== 'undefined' ? createPortal(modal, document.body) : modal
 }
 
 function SettingsNavigation({
@@ -146,7 +155,7 @@ function SettingsBackdrop({
     <div
       className={cn(
         // Match Dialog/Sheet (z-50) so Popover (z-[60]) and Select/Menu (z-[70]) stack above Settings.
-        'fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-8 motion-safe:animate-in motion-safe:fade-in-0 duration-150',
+        'fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 motion-safe:animate-in motion-safe:fade-in-0 duration-150',
         MODAL_SCRIM_CLASS
       )}
       style={SETTINGS_BACKDROP_STYLE}
@@ -183,7 +192,7 @@ export function renderSettingsPage(
         aria-modal="true"
         aria-label={t('settings.breadcrumb.settings', 'Settings')}
         className={cn(
-          'settings-view-shell flex h-[min(86dvh,780px)] max-h-full w-full max-w-[960px] flex-col overflow-hidden',
+          'settings-view-shell flex h-[min(696px,calc(100dvh-90px))] max-h-full w-full max-w-[1024px] flex-col overflow-hidden',
           MODAL_SURFACE_CLASS
         )}
       >
@@ -256,7 +265,7 @@ export function renderSettingsPage(
         <div className="flex min-h-0 flex-1 overflow-hidden">
           <SettingsNavigation context={context} browseLabel={browseLabel} />
 
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background text-foreground">
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-transparent text-foreground">
             <div
               ref={interactions.setContentScrollNode}
               data-settings-active-section={model.activeSectionId}
@@ -271,10 +280,10 @@ export function renderSettingsPage(
             >
               <div
                 className={cn(
-                  'mx-auto flex w-full flex-col px-4 pt-5 sm:px-8 sm:pt-6',
-                  navigation.activePageSectionIds.length > 1 ? 'gap-16' : 'gap-6',
-                  view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-24',
-                  view.isWidePluginsPane ? 'max-w-6xl' : 'max-w-[784px]'
+                  'mx-auto flex w-full flex-col px-5 py-5 sm:px-7',
+                  navigation.activePageSectionIds.length > 1 ? 'gap-10' : 'gap-6',
+                  view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-12',
+                  view.isWidePluginsPane ? 'max-w-6xl' : 'max-w-none'
                 )}
               >
                 {navigation.visibleNavSections.length === 0 ? (
