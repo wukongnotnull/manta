@@ -1,5 +1,5 @@
 import { withInvokedCliCommand } from '../orchestration/recovery/runtime-compatibility'
-import type { CommandSpec } from './command-spec'
+import { specPaths, type CommandSpec } from './command-spec'
 import {
   findCommandSpec,
   isCommandGroup,
@@ -73,15 +73,25 @@ export function formatCommandHelp(spec: CommandSpec): string {
 export function formatGroupHelp(specs: CommandSpec[], groupPath: string[]): string {
   const group = groupPath.join(' ')
   const lines = [`orca ${group}`, '', `Usage: orca ${group} <command> [options]`, '', 'Commands:']
-  const members = specs.filter(
-    (spec) =>
-      spec.path.length > groupPath.length &&
-      matches(spec.path.slice(0, groupPath.length), groupPath)
-  )
-  const visible = members.filter((spec) => spec.hidden !== true)
+  const members: { suffix: string; summary: string; hidden: boolean }[] = []
+  for (const spec of specs) {
+    const matched = specPaths(spec).find(
+      (candidate) =>
+        candidate.length > groupPath.length &&
+        matches(candidate.slice(0, groupPath.length), groupPath)
+    )
+    if (matched) {
+      members.push({
+        suffix: matched.slice(groupPath.length).join(' '),
+        summary: spec.summary,
+        hidden: spec.hidden === true
+      })
+    }
+  }
+  const visible = members.filter((member) => !member.hidden)
   // A group of only hidden commands was typed by name, so it lists them.
-  for (const spec of visible.length > 0 ? visible : members) {
-    lines.push(`  ${spec.path.slice(groupPath.length).join(' ').padEnd(18)} ${spec.summary}`)
+  for (const member of visible.length > 0 ? visible : members) {
+    lines.push(`  ${member.suffix.padEnd(18)} ${member.summary}`)
   }
   lines.push('', `Run \`orca ${group} <command> --help\` for command-specific usage.`)
   return lines.join('\n')

@@ -9,7 +9,7 @@ import { resolveRepoPathArgument } from '../projects/repo-path-arguments'
 import { withClientHostedPagesNote } from './browser-format'
 
 export const BROWSER_EXTENSION_HANDLERS: Record<string, CommandHandler> = {
-  'extension list': async ({ flags, client, json }) => {
+  'browser extension list': async ({ flags, client, json }) => {
     const profileId = getPresentStringFlag(flags, 'profile')
     const result = await client.call<BrowserExtensionSummaryListResult>(
       'browser.extensionList',
@@ -31,7 +31,7 @@ export const BROWSER_EXTENSION_HANDLERS: Record<string, CommandHandler> = {
       )
     )
   },
-  'extension reload': async ({ flags, client, cwd, json }) => {
+  'browser extension reload': async ({ flags, client, cwd, json }) => {
     const extensionId = getPresentStringFlag(flags, 'extension-id')
     const path = getPresentStringFlag(flags, 'path')
     const result = await client.call<BrowserExtensionReloadResult>('browser.extensionReload', {

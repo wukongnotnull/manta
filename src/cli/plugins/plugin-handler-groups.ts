@@ -1,7 +1,27 @@
+import type { CommandHandler } from '../dispatch/dispatch'
 import type { HandlerGroup } from '../dispatch/handler-group-manifest'
 
+function asExtensionKey(key: string): string {
+  return key.startsWith('plugin ') ? `extension ${key.slice('plugin '.length)}` : key
+}
+
+function asExtensionHandlerGroup(group: HandlerGroup): HandlerGroup {
+  return {
+    name: group.name,
+    keys: group.keys.map(asExtensionKey),
+    load: async () => {
+      const loaded = await group.load()
+      const remapped: Record<string, CommandHandler> = {}
+      for (const [key, handler] of Object.entries(loaded)) {
+        remapped[asExtensionKey(key)] = handler
+      }
+      return remapped
+    }
+  }
+}
+
 // Authoring runs offline; runtime commands reach the Orca host. Split so authoring never loads the RPC graph.
-export const PLUGIN_HANDLER_GROUPS: readonly HandlerGroup[] = [
+const RAW_PLUGIN_HANDLER_GROUPS: readonly HandlerGroup[] = [
   {
     name: 'plugin-authoring',
     keys: [
@@ -65,3 +85,6 @@ export const PLUGIN_HANDLER_GROUPS: readonly HandlerGroup[] = [
     load: async () => (await import('./plugin-install.js')).PLUGIN_INSTALL_HANDLERS
   }
 ]
+
+export const PLUGIN_HANDLER_GROUPS: readonly HandlerGroup[] =
+  RAW_PLUGIN_HANDLER_GROUPS.map(asExtensionHandlerGroup)

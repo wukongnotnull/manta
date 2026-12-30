@@ -54,7 +54,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
   'emulator gesture': {
     points: '--points <json>        Touch points JSON (see Notes); also accepted positionally'
   },
-  'extension reload': {
+  'browser extension reload': {
     'extension-id':
       '--extension-id <id>   Installed unpacked extension ID; also accepted positionally',
     path: '--path <folder>        Source folder of exactly one installed unpacked extension'
@@ -111,7 +111,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
     reference: '--reference <name>     Print one bundled reference by name',
     references: '--references           List the bundled reference names for a topic'
   },
-  'plugin create': {
+  'extension create': {
     template: '--template <name>      Template to scaffold from (see Usage)',
     publisher: '--publisher <name>     Repository owner; only for Orca older than 1.4.246',
     id: '--id <id>              Plugin id (default: the folder name)',

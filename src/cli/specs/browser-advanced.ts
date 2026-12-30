@@ -5,17 +5,17 @@ import { BROWSER_COOKIE_IMPORT_SPECS } from './browser-cookie-import'
 
 export const BROWSER_ADVANCED_COMMAND_SPECS: CommandSpec[] = withBrowserPageTarget([
   {
-    path: ['extension', 'list'],
+    path: ['browser', 'extension', 'list'],
     summary: 'List installed browser extensions and their enabled state',
-    usage: 'orca extension list [--profile <id>] [--json]',
+    usage: 'orca browser extension list [--profile <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'profile'],
     notes: ['Desktop only. Defaults to the default browser profile on this Orca host.']
   },
   {
-    path: ['extension', 'reload'],
+    path: ['browser', 'extension', 'reload'],
     summary: 'Reload an installed unpacked browser extension',
     usage:
-      'orca extension reload <extension-id> [--json] | orca extension reload --path <folder> [--json]',
+      'orca browser extension reload <extension-id> [--json] | orca browser extension reload --path <folder> [--json]',
     positionalArgs: ['extension-id'],
     allowedFlags: [...GLOBAL_FLAGS, 'extension-id', 'path'],
     notes: [

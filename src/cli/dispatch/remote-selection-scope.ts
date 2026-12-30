@@ -29,7 +29,7 @@ export function ignoresRemoteSelection(
     commandPath[0] === 'agent-context' ||
     commandPath[0] === 'profile' ||
     // Authoring works on local files; the handler refuses explicit remote flags.
-    (commandPath[0] === 'plugin' &&
+    ((commandPath[0] === 'extension' || commandPath[0] === 'plugin') &&
       ['create', 'validate', 'inspect'].includes(commandPath[1] ?? '')) ||
     // Skill installs write this machine's agent folders; the handler refuses explicit remote flags.
     (commandPath[0] === 'skills' && ['install', 'update'].includes(commandPath[1] ?? ''))
