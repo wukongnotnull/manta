@@ -88,26 +88,27 @@ export function createRepoAddActions(
           if (kind !== 'git' || !message.includes('Not a valid git repository')) {
             throw err
           }
-          if (target.kind !== 'local') {
-            const status = await fetchRuntimeAddProjectPathStatus({ target, path })
-            if (status?.exists !== true) {
-              const hostName = getRuntimeEnvironmentDisplayName(get(), target.environmentId)
-              toast.error(
-                translate(
-                  'auto.store.slices.repos.3be0f7df04',
-                  'Cannot open folder on selected runtime'
+          if (target.kind === 'local') {
+            return get().addNonGitFolder(path, options)
+          }
+          const status = await fetchRuntimeAddProjectPathStatus({ target, path })
+          if (status?.exists !== true) {
+            const hostName = getRuntimeEnvironmentDisplayName(get(), target.environmentId)
+            toast.error(
+              translate(
+                'auto.store.slices.repos.3be0f7df04',
+                'Cannot open folder on selected runtime'
+              ),
+              {
+                description: translate(
+                  'auto.store.slices.repos.15cf5319ec',
+                  '{{path}} was checked on {{hostName}}, but that host did not report a usable folder.',
+                  { path, hostName }
                 ),
-                {
-                  description: translate(
-                    'auto.store.slices.repos.15cf5319ec',
-                    '{{path}} was checked on {{hostName}}, but that host did not report a usable folder.',
-                    { path, hostName }
-                  ),
-                  duration: ERROR_TOAST_DURATION
-                }
-              )
-              return null
-            }
+                duration: ERROR_TOAST_DURATION
+              }
+            )
+            return null
           }
           // Why: folder mode is a capability downgrade (no worktrees/SCM/PRs/checks), so confirm via dialog rather than silently falling back.
           const { openModal } = get()

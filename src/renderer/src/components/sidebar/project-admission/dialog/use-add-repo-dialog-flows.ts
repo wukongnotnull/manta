@@ -28,14 +28,14 @@ export function useAddRepoDialogFlows({ hosted }: AddRepoDialogProps) {
   const modalPaths = useAddRepoDialogModalPaths(Boolean(hosted), hosted?.entryRequest)
   const addRepoPath = appStoreActions.addRepoPath
   const addNonGitFolder = appStoreActions.addNonGitFolder
-  const openModal = appStoreActions.openModal
   const scanNestedRepos = appStoreActions.scanNestedRepos
   const cancelNestedRepoScan = appStoreActions.cancelNestedRepoScan
   const importNestedRepos = appStoreActions.importNestedRepos
   const repos = useAppStoreKey('repos')
   const fetchWorktrees = appStoreActions.fetchWorktrees
   const settings = useAppStoreKey('settings')
-  const { closeModal, closeForFolderHandoff, finishProjectAdd } = useAddRepoHostedController(hosted)
+  const { closeModal, closeForFolderHandoff, finishProjectAdd, finishFolderAdd } =
+    useAddRepoHostedController(hosted)
   const [step, setStep] = useAddRepoEntryStepState(isOpen, modalPaths.entryRequest)
   const [isAdding, setIsAdding] = useState(false)
   const [addProjectBusyLabel, setAddProjectBusyLabel] = useState<string | null>(null)
@@ -111,7 +111,7 @@ export function useAddRepoDialogFlows({ hosted }: AddRepoDialogProps) {
     onPickedPathsUnsettled: closeModal,
     activeRuntimeEnvironmentId: selectedRuntimeEnvironmentId,
     addRepoPath,
-    openModal,
+    addNonGitFolder,
     closeModal: closeForFolderHandoff,
     fetchWorktrees,
     scanNestedRepos,
@@ -119,6 +119,7 @@ export function useAddRepoDialogFlows({ hosted }: AddRepoDialogProps) {
     setNestedScanInProgress: nested.setNestedScanInProgress,
     showNestedRepoReview: nested.showNestedRepoReview,
     onGitRepoReady: completeGitRepoAdd,
+    onFolderReady: finishFolderAdd,
     setIsAdding,
     setAddProjectBusyLabel,
     offerWslHost: wslHostOffer.offer

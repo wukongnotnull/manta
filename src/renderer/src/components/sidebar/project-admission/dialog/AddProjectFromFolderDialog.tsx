@@ -28,6 +28,7 @@ const AddProjectFromFolderDialog = React.memo(function AddProjectFromFolderDialo
   const closeModal = appStoreActions.closeModal
   const openModal = appStoreActions.openModal
   const addRepoPath = appStoreActions.addRepoPath
+  const addNonGitFolder = appStoreActions.addNonGitFolder
   const fetchWorktrees = appStoreActions.fetchWorktrees
 
   const [isAdding, setIsAdding] = useState(false)
@@ -79,7 +80,11 @@ const AddProjectFromFolderDialog = React.memo(function AddProjectFromFolderDialo
         return
       }
       if (!isGitRepoKind(repo)) {
-        openNonGitConfirmation()
+        if (!runtimeEnvironmentId) {
+          closeModal()
+        } else {
+          openNonGitConfirmation()
+        }
         return
       }
       // The repo is already persisted; a non-authoritative refresh must not strand the add dialog.
@@ -98,6 +103,13 @@ const AddProjectFromFolderDialog = React.memo(function AddProjectFromFolderDialo
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err)
       if (message.includes(NON_GIT_REPO_ERROR)) {
+        if (!runtimeEnvironmentId) {
+          const added = await addNonGitFolder(folderPath, { runtimeEnvironmentId: null })
+          if (mountedRef.current && gen === addGenRef.current && added) {
+            closeModal()
+          }
+          return
+        }
         if (mountedRef.current && gen === addGenRef.current) {
           openNonGitConfirmation()
         }
@@ -112,6 +124,7 @@ const AddProjectFromFolderDialog = React.memo(function AddProjectFromFolderDialo
       }
     }
   }, [
+    addNonGitFolder,
     addRepoPath,
     closeModal,
     fetchWorktrees,

@@ -31,7 +31,8 @@ export async function addLocalPathsForGeneration({
   isCurrentGen,
   activeRuntimeEnvironmentId,
   addLocalPathForGeneration,
-  onGitRepoReady
+  onGitRepoReady,
+  onFolderReady
 }: {
   paths: readonly string[]
   source: AddRepoExistingWorkspaceSource
@@ -49,8 +50,10 @@ export async function addLocalPathsForGeneration({
     source: AddRepoExistingWorkspaceSource,
     executionHostId?: ExecutionHostId
   ) => Promise<void>
+  onFolderReady?: (repoId: string) => Promise<void>
 }): Promise<LocalPathBatchOutcome> {
   const gitRepoIds: string[] = []
+  const folderRepoIds: string[] = []
   const shouldDeferGitRepoReady = paths.length > 1
   let skippedCount = 0
   let sawFailure = false
@@ -77,6 +80,8 @@ export async function addLocalPathsForGeneration({
     }
     if (isGitRepoKind(result.repo)) {
       gitRepoIds.push(result.repo.id)
+    } else {
+      folderRepoIds.push(result.repo.id)
     }
   }
   if (!isCurrentGen()) {
@@ -92,6 +97,13 @@ export async function addLocalPathsForGeneration({
       worktreeRefreshOptions(activeRuntimeEnvironmentId ?? null).executionHostId
     )
     return 'completed'
+  }
+  if (shouldDeferGitRepoReady && folderRepoIds.length > 0) {
+    if (onFolderReady) {
+      await onFolderReady(folderRepoIds[0])
+      return 'completed'
+    }
+    return 'unsettled'
   }
   return sawFailure || (shouldDeferGitRepoReady && gitRepoIds.length === 0)
     ? 'unsettled'

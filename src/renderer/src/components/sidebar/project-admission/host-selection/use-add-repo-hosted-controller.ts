@@ -31,6 +31,8 @@ export function useAddRepoHostedController(hosted: AddRepoDialogHostedController
   /** Close the composer too when folder/non-Git outcomes navigate outside project selection. */
   closeForFolderHandoff: () => void
   finishProjectAdd: CompleteGitRepoAdd | undefined
+  /** Select an added local folder project in the hosted surface instead of navigating away. */
+  finishFolderAdd: ((repoId: string) => Promise<void>) | undefined
 } {
   const storeCloseModal = appStoreActions.closeModal
   const hostedOnOpenChange = hosted?.onOpenChange
@@ -58,6 +60,17 @@ export function useAddRepoHostedController(hosted: AddRepoDialogHostedController
         : undefined,
     [hostedOnOpenChange, hostedOnProjectAdded, hostedOnProjectGroupImported]
   )
+  const finishFolderAdd = useMemo<((repoId: string) => Promise<void>) | undefined>(
+    () =>
+      hostedOnOpenChange && hostedOnProjectAdded
+        ? async (repoId): Promise<void> => {
+            await markOnboardingProjectAdded('addedFolder')
+            hostedOnOpenChange(false)
+            await hostedOnProjectAdded(repoId)
+          }
+        : undefined,
+    [hostedOnOpenChange, hostedOnProjectAdded]
+  )
   const closeForFolderHandoff = useMemo(
     () =>
       hostedOnOpenChange
@@ -68,5 +81,5 @@ export function useAddRepoHostedController(hosted: AddRepoDialogHostedController
         : storeCloseModal,
     [hostedOnOpenChange, storeCloseModal]
   )
-  return { closeModal, closeForFolderHandoff, finishProjectAdd }
+  return { closeModal, closeForFolderHandoff, finishProjectAdd, finishFolderAdd }
 }
