@@ -234,3 +234,4 @@ Manta v0.3.0 的对话级侧边面板把 8 种工具 tab（变更/浏览器/移�
 ## 10. 修订记录
 
 - 2026-12-26：根据用户「应用布局结构设计就是原型源码那样」的确认及四个语义决策（按会话记忆/重启恢复/8 种 tab 已接入/split view 按原型）创建初稿；证据来源 `prototype/manta-app/src/components/SidePanel.tsx`、`App.tsx`、`CodeSplitSessionPane.tsx` 与真实 manta 面板实机截图。同日经用户确认批准。
+- 2026-12-30：`prototype/manta-app` 已从仓库删除，原型改由 manta-ui 的 `examples/manta-desktop-prototype` 维护；本文引用的原版源码见提交 `da4aafd1795`。
