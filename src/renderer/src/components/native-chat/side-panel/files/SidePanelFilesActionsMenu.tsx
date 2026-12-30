@@ -186,13 +186,18 @@ export function SidePanelFilesActionsMenu({
         <DropdownMenuSeparator />
         <DropdownMenuCheckboxItem
           checked={editorWordWrap}
+          onSelect={(event) => event.preventDefault()}
           onCheckedChange={() =>
             void appStoreActions.updateSettings({ editorWordWrap: !editorWordWrap })
           }
         >
           {t('components.native-chat.sidePanel.wordWrap', 'Word wrap')}
         </DropdownMenuCheckboxItem>
-        <DropdownMenuCheckboxItem checked={editorAutoSave} onCheckedChange={handleToggleAutoSave}>
+        <DropdownMenuCheckboxItem
+          checked={editorAutoSave}
+          onSelect={(event) => event.preventDefault()}
+          onCheckedChange={handleToggleAutoSave}
+        >
           {t('components.native-chat.sidePanel.autoSave', 'Auto save')}
         </DropdownMenuCheckboxItem>
         <DropdownMenuSub>
@@ -232,6 +237,7 @@ export function SidePanelFilesActionsMenu({
             {isEditableMarkdown && canShowFrontmatterToggle ? (
               <DropdownMenuCheckboxItem
                 checked={frontmatterVisible}
+                onSelect={(event) => event.preventDefault()}
                 onCheckedChange={onToggleFrontmatter}
               >
                 {t('auto.components.editor.EditorContent.e4b074749d', 'Front Matter')}

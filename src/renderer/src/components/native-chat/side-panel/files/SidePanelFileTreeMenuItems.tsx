@@ -46,7 +46,11 @@ export function SidePanelFileTreeMenuItems({
 
   return (
     <>
-      <DropdownMenuCheckboxItem checked={treeVisible} onCheckedChange={onToggleTree}>
+      <DropdownMenuCheckboxItem
+        checked={treeVisible}
+        onSelect={(event) => event.preventDefault()}
+        onCheckedChange={onToggleTree}
+      >
         <span>{t('components.native-chat.sidePanel.showFileTree', 'Show file tree')}</span>
         <DropdownMenuShortcut>{toggleTreeShortcut}</DropdownMenuShortcut>
       </DropdownMenuCheckboxItem>

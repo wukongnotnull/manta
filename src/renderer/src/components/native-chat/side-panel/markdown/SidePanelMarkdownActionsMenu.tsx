@@ -154,6 +154,7 @@ export function SidePanelMarkdownActionsMenu({
         ) : null}
         <DropdownMenuCheckboxItem
           checked={editorWordWrap}
+          onSelect={(event) => event.preventDefault()}
           onCheckedChange={() =>
             void appStoreActions.updateSettings({ editorWordWrap: !editorWordWrap })
           }
@@ -163,6 +164,7 @@ export function SidePanelMarkdownActionsMenu({
         {canShowFrontmatterToggle ? (
           <DropdownMenuCheckboxItem
             checked={frontmatterVisible}
+            onSelect={(event) => event.preventDefault()}
             onCheckedChange={onToggleFrontmatter}
           >
             {t('auto.components.editor.EditorContent.e4b074749d', 'Front Matter')}
