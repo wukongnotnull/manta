@@ -146,7 +146,7 @@ export function GoogleAccountRow({
   }
 
   return (
-    <div className="flex items-center gap-3 px-3 py-2">
+    <div className="flex items-center gap-3 py-2">
       <div className="min-w-0 flex-1">
         <p className="flex min-w-0 items-center gap-2 text-sm font-medium">
           <span className="truncate">{account.email}</span>

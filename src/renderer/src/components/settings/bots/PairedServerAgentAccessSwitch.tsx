@@ -36,7 +36,7 @@ export function PairedServerAgentAccessSwitch({
   const Icon = platform && DESKTOP_PLATFORMS.has(platform) ? Laptop : Server
   return (
     <SettingsInsetRow
-      className="text-sm"
+      className="px-0 text-sm"
       icon={<Icon />}
       title={server}
       detail={

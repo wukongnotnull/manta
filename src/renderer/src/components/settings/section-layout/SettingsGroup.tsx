@@ -14,8 +14,8 @@ export const SETTINGS_GROUP_ROW_BLEED_CLASS = ''
 export const SETTINGS_GROUP_NESTED_INSET_CLASS = 'pl-5'
 // A titled block in a group of several blocks; the group clips the first block's rule.
 export const SETTINGS_GROUP_BLOCK_CLASS = 'space-y-3 border-t border-border py-4'
-// A list of rows inside such a block.
-export const SETTINGS_GROUP_LIST_CLASS = 'divide-y divide-border rounded-lg border border-border'
+// A flat list of rows inside such a block.
+export const SETTINGS_GROUP_LIST_CLASS = 'border-t border-border'
 
 export function SettingsGroupInsetList({
   rowCount,
@@ -32,6 +32,7 @@ export function SettingsGroupInsetList({
         rowCount={rowCount}
         label={label}
         inset
+        bleed
         rowsClassName="divide-y divide-border"
       >
         {children}
@@ -173,6 +174,7 @@ export function SettingsGroupScrollRows({
   rowsRef,
   preserveRowState = false,
   inset = false,
+  bleed = !inset,
   rowsClassName,
   children
 }: {
@@ -186,6 +188,8 @@ export function SettingsGroupScrollRows({
   /** Rows of a list with its own frame (an inset or bordered list), not a SettingsGroup card: the
    *  scroller keeps to the list's edges and every shown child is a row, marked or not. */
   inset?: boolean
+  /** Lets a capped list's hover fills reach past its rows; off for lists that draw their own frame. */
+  bleed?: boolean
   /** On the element capped rows sit in, for row rules that select direct children (divide-y). */
   rowsClassName?: string
   children?: React.ReactNode
@@ -200,6 +204,7 @@ export function SettingsGroupScrollRows({
       label={label}
       rowsRef={rowsRef}
       inset={inset}
+      bleed={bleed}
       rowsClassName={rowsClassName}
     >
       {children}
@@ -215,6 +220,7 @@ function CappedSettingsRows({
   label,
   rowsRef: externalRowsRef,
   inset,
+  bleed,
   rowsClassName,
   children
 }: {
@@ -222,6 +228,7 @@ function CappedSettingsRows({
   label: string
   rowsRef?: React.Ref<HTMLDivElement>
   inset: boolean
+  bleed: boolean
   rowsClassName?: string
   children?: React.ReactNode
 }): React.JSX.Element {
@@ -321,10 +328,10 @@ function CappedSettingsRows({
     // Why: the scroller bleeds 8px past the rows so their hover fills and the bar fit. The
     // container gives 100cqi = the scroller's full width while 100% = its width minus a classic
     // scrollbar, so the end padding shrinks by exactly the bar and rows keep the card's columns.
-    // An inset list has no card inset to bleed into; its rows carry their own padding.
+    // A framed list has nothing to bleed into; its rows carry their own padding.
     <div
       data-settings-scroll-rows={capped ? '' : undefined}
-      className={cn(!capped ? 'contents' : 'relative', capped && !inset && '-mx-2 @container')}
+      className={cn(!capped ? 'contents' : 'relative', capped && bleed && '-mx-2 @container')}
     >
       <div
         ref={scrollerRef}
@@ -344,7 +351,7 @@ function CappedSettingsRows({
           ref={setRows}
           className={cn(
             !capped && 'contents',
-            capped && !inset && 'ps-2 pe-[max(0px,calc(0.5rem_-_100cqi_+_100%))]',
+            capped && bleed && 'ps-2 pe-[max(0px,calc(0.5rem_-_100cqi_+_100%))]',
             rowsClassName
           )}
         >

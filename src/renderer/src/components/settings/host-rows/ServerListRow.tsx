@@ -150,7 +150,7 @@ function InlineStatusServerListRow({
   return (
     <div data-settings-section={sectionId} className="@container/server-row scroll-mt-8">
       {/* Narrow rows move the recovery action under the text so neither overlaps the other. */}
-      <div className="grid min-h-12 grid-cols-[auto_minmax(0,1fr)_auto_1.5rem] items-center gap-x-2 gap-y-1 px-4 py-2">
+      <div className="grid min-h-12 grid-cols-[auto_minmax(0,1fr)_auto_1.5rem] items-center gap-x-2 gap-y-1 py-2">
         <span className="col-start-1 row-start-1 shrink-0 text-muted-foreground">
           {icon ?? <Server className="size-4" />}
         </span>
@@ -212,7 +212,7 @@ function InlineStatusServerListRow({
           ) : null}
         </div>
       </div>
-      {footer ? <div className="space-y-2 px-4 pb-3 pl-10">{footer}</div> : null}
+      {footer ? <div className="space-y-2 pb-3 pl-6">{footer}</div> : null}
     </div>
   )
 }
@@ -234,7 +234,7 @@ function ColumnServerListRow({
 }: ServerListRowProps): React.JSX.Element {
   return (
     <div data-settings-section={sectionId} className="@container/server-row scroll-mt-8">
-      <div className="grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 px-4 py-2.5 @lg/server-row:grid-cols-[auto_minmax(0,1fr)_8rem_minmax(6rem,max-content)_1.5rem]">
+      <div className="grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 py-2.5 @lg/server-row:grid-cols-[auto_minmax(0,1fr)_8rem_minmax(6rem,max-content)_1.5rem]">
         <span className="shrink-0 text-muted-foreground">
           {icon ?? <Server className="size-4" />}
         </span>
@@ -286,7 +286,7 @@ function ColumnServerListRow({
           ) : null}
         </div>
       </div>
-      {footer ? <div className="space-y-2 px-4 pb-3 pl-11">{footer}</div> : null}
+      {footer ? <div className="space-y-2 pb-3 pl-6">{footer}</div> : null}
     </div>
   )
 }

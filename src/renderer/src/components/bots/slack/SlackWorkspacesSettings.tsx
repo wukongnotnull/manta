@@ -275,7 +275,7 @@ export function SlackWorkspacesSettings({
       />
       <SettingsGroupInsetList rowCount={workspaces.length} label={title}>
         {workspaces.map(({ teamId, bots: teamBots }) => (
-          <div key={teamId} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2">
+          <div key={teamId} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2">
             <div className="min-w-0 grow basis-40">
               <p className="truncate text-sm font-medium">
                 <SlackTeamLabel bot={teamBots[0]} teamId={teamId} />

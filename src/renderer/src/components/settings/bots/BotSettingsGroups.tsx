@@ -61,7 +61,6 @@ import { openBotSettingsPage } from '@/components/bots/bot-settings-open'
 import { SettingsInsetRow } from '@/components/bots/settings-view/BotSettingsRows'
 import {
   SETTINGS_GROUP_BLOCK_CLASS,
-  SETTINGS_GROUP_LIST_CLASS,
   SettingsGroup,
   SettingsGroupInsetList
 } from '../section-layout/SettingsGroup'
@@ -190,14 +189,14 @@ function ComputerConnectors({ computer }: { computer: BotSettingsComputer }): Re
       {computer.local ? null : (
         <BotHostSignInNotice hostId={computer.hostId} host={computer.name} />
       )}
-      <ul className={SETTINGS_GROUP_LIST_CLASS}>
+      <ul className="divide-y divide-border border-t border-border">
         {ACCOUNT_CONNECTORS.filter(
           (c) => (c.id !== 'telegram' && c.id !== 'lark') || available(c)
         ).map((connector) => (
           <li
             key={connector.id}
             aria-disabled={!available(connector)}
-            className="flex items-center gap-3 px-3 py-2.5 text-sm aria-disabled:text-muted-foreground"
+            className="flex items-center gap-3 py-2.5 text-sm aria-disabled:text-muted-foreground"
           >
             <connector.Icon className="size-4 shrink-0" />
             <span className="min-w-0 grow shrink-0 basis-20 wrap-anywhere">{connector.label}</span>
@@ -237,7 +236,7 @@ function ComputerBots({ computer }: { computer: BotSettingsComputer }): React.JS
                 : t('bots.settingsPage.active', 'Active')
             ].join(' · ')}
             onOpen={() => openBotSettingsPage(bot.id)}
-            className="text-sm"
+            className="relative isolate pr-0 pl-1 text-sm after:absolute after:-inset-x-2 after:inset-y-0 after:-z-10 after:rounded-lg hover:bg-transparent hover:after:bg-control-ghost-hover focus-visible:bg-transparent focus-visible:shadow-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
           />
         ))}
       </SettingsGroupInsetList>

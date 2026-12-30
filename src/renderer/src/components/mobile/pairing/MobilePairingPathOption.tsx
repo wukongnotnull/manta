@@ -47,11 +47,9 @@ export function MobilePairingPathOption({
         }
       }}
       className={cn(
-        'flex cursor-pointer items-start gap-3 px-3 py-2.5 outline-none transition-colors',
-        // Match SettingsFormControls focus styling over the selected accent background.
-        'focus-visible:bg-accent/50 focus-visible:shadow-control-focus',
-        disabled && 'cursor-not-allowed opacity-60',
-        selected ? 'bg-accent/40' : 'hover:bg-accent/20'
+        'relative isolate flex cursor-pointer items-start gap-3 py-2.5 outline-none after:absolute after:-inset-x-2 after:inset-y-0 after:-z-10 after:rounded-lg',
+        'focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset',
+        disabled ? 'cursor-not-allowed opacity-60' : 'hover:after:bg-control-ghost-hover'
       )}
     >
       <span

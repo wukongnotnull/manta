@@ -113,7 +113,7 @@ export function MobilePairingConnectionOptions({
           'How the phone reaches this computer'
         )}
         onKeyDown={handleArrowKeys}
-        className="overflow-hidden rounded-md border border-border"
+        className="border-t border-border"
       >
         <MobilePairingPathOption
           selected={value === 'automatic'}
@@ -160,15 +160,12 @@ export function MobilePairingConnectionOptions({
         value === 'automatic' &&
         !relayMintFailed &&
         relayStatus.clockOffsetMs !== undefined ? (
-          <p className="border-t border-border/60 px-3 py-2 text-xs text-destructive" role="alert">
+          <p className="pb-2.5 pl-6.5 text-xs text-destructive" role="alert">
             {relayClockSkewMessage(relayStatus.clockOffsetMs, t)}
           </p>
         ) : null}
         {value === 'automatic' && relayCell ? (
-          <p
-            className="border-t border-border/60 py-2 pl-10 pr-3 text-xs text-muted-foreground"
-            data-testid="relay-cell-line"
-          >
+          <p className="pb-2.5 pl-6.5 text-xs text-muted-foreground" data-testid="relay-cell-line">
             {t('auto.components.settings.MobilePairingConnectionOptions.relayCell', 'Relay cell')}
             {`: ${relayCell}`}
           </p>

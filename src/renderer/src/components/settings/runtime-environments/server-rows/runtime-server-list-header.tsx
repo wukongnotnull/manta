@@ -27,7 +27,7 @@ export function RuntimeServerListHeader(): React.JSX.Element {
   return (
     <div
       data-settings-section="remote-server-updates"
-      className="flex min-h-6 scroll-mt-8 items-center justify-between gap-2 border-x border-transparent px-4"
+      className="flex min-h-6 scroll-mt-8 items-center justify-between gap-2"
     >
       <div
         aria-live="polite"

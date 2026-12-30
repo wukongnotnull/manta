@@ -44,8 +44,8 @@ export function ManageSessionsTable({
 }: ManageSessionsTableProps): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border border-border/60">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border/60 px-3 py-2">
+    <div className="flex flex-col">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
         <div className="flex items-center gap-2">
           <span className="text-xs font-medium text-muted-foreground">
             {t('auto.components.settings.ManageSessionsSection.a795a9552a', 'Sessions')}
@@ -126,16 +126,16 @@ export function ManageSessionsTable({
       </div>
 
       {!hasLoadedOnce ? (
-        <div className="flex items-center justify-center px-3 py-8 text-xs text-muted-foreground">
+        <div className="flex items-center py-3 text-xs text-muted-foreground">
           {t('auto.components.settings.ManageSessionsSection.39c53d6d74', 'Loading…')}
         </div>
       ) : sessions.length === 0 ? (
-        <div className="flex items-center justify-center px-3 py-8 text-xs text-muted-foreground">
+        <div className="flex items-center py-3 text-xs text-muted-foreground">
           {t('auto.components.settings.ManageSessionsSection.e26a60d9eb', 'No sessions.')}
         </div>
       ) : (
         // Caps at about five and a half rows, like other Settings lists.
-        <div className="max-h-[12.75rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain">
+        <div className="-mx-2 max-h-[12.75rem] px-2 scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain">
           <table className="w-full table-fixed text-xs">
             <tbody>
               {sessions.map((session) => {
@@ -145,8 +145,8 @@ export function ManageSessionsTable({
                 return (
                   <tr
                     key={session.sessionId}
-                    className={`border-t border-border/50 first:border-t-0 ${
-                      rowClickable ? 'cursor-pointer hover:bg-control-ghost-hover' : ''
+                    className={`border-t border-border first:border-t-0 ${
+                      rowClickable ? 'group/session relative isolate cursor-pointer' : ''
                     }`}
                     onClick={rowClickable ? () => onNavigate(tabId) : undefined}
                     aria-label={
@@ -159,14 +159,21 @@ export function ManageSessionsTable({
                         : undefined
                     }
                   >
-                    <td className="w-8 px-3 py-1.5">
+                    {/* The hover fill hangs off a cell: a pseudo-element on the row would add a column. */}
+                    <td
+                      className={`w-5 py-1.5 ${
+                        rowClickable
+                          ? 'after:absolute after:-inset-x-2 after:inset-y-0 after:-z-10 after:rounded-lg group-hover/session:after:bg-control-ghost-hover'
+                          : ''
+                      }`}
+                    >
                       <span
                         className={`block size-1.5 rounded-full ${dotClass}`}
                         aria-label={formatState(session)}
                         title={formatState(session)}
                       />
                     </td>
-                    <td className="px-3 py-1.5">
+                    <td className="py-1.5 pr-3">
                       <span
                         className="block truncate font-mono font-medium"
                         title={formatWorkspace(session)}
@@ -175,12 +182,12 @@ export function ManageSessionsTable({
                       </span>
                     </td>
                     <td
-                      className="px-3 py-1.5 font-mono text-[11px] text-muted-foreground"
+                      className="py-1.5 pr-3 font-mono text-[11px] text-muted-foreground"
                       title={session.sessionId}
                     >
                       <span className="block truncate">{session.sessionId}</span>
                     </td>
-                    <td className="w-12 px-3 py-1.5 text-right">
+                    <td className="w-9 py-1.5 text-right">
                       <Button
                         variant="ghost"
                         size="icon-xs"

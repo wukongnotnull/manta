@@ -32,18 +32,16 @@ export function MobilePairedDevicesSection({
             : t('auto.components.settings.MobilePane.1b1b70279a', 'No devices paired yet.')}
         </p>
       ) : (
-        <div className="space-y-2">
+        <div className="border-t border-border">
           <SettingsGroupScrollRows
             rowCount={devices.length}
             label={title}
             inset
-            rowsClassName="space-y-2"
+            bleed
+            rowsClassName="divide-y divide-border"
           >
             {devices.map((device) => (
-              <div
-                key={device.deviceId}
-                className="flex items-center justify-between rounded-lg border border-border/60 px-3 py-2"
-              >
+              <div key={device.deviceId} className="flex items-center justify-between gap-3 py-2">
                 <div>
                   <div className="text-sm font-medium">{device.name}</div>
                   <div className="text-muted-foreground text-xs">

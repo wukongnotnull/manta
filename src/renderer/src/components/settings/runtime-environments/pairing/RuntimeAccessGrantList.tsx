@@ -42,7 +42,7 @@ function readScrollEdges(el: HTMLElement, current: ScrollEdges): ScrollEdges {
 }
 
 /**
- * Caps the rows at ~3.5 (56px row + 8px gap) and fades only the edges that hide rows.
+ * Caps the rows at ~3.5 (54px row + hairline) and fades only the edges that hide rows.
  * Why a separate component: edge state lives here, so a fade change re-renders only this
  * wrapper; the row elements arrive as the same `children` and React skips them.
  */
@@ -79,8 +79,8 @@ function ActiveLinksScroller({
         setEdges((current) => readScrollEdges(el, current))
       }}
       className={cn(
-        'space-y-2',
-        capped && 'scrollbar-sleek max-h-[13.75rem] scroll-py-4 overflow-y-auto',
+        'divide-y divide-border border-t border-border',
+        capped && 'scrollbar-sleek max-h-[12rem] scroll-py-4 overflow-y-auto',
         edges.above &&
           edges.below &&
           '[mask-image:linear-gradient(to_bottom,transparent,black_1rem,black_calc(100%-1rem),transparent)]',
@@ -138,7 +138,7 @@ export function RuntimeAccessGrantList({
             return (
               <div
                 key={grant.deviceId}
-                className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-border/60 px-3 py-2"
+                className="flex min-w-0 items-center justify-between gap-3 py-2"
               >
                 <div className="min-w-0 space-y-0.5">
                   <div className="flex min-w-0 items-center gap-2">

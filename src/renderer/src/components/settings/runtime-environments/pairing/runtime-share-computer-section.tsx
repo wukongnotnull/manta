@@ -98,10 +98,10 @@ export function RuntimeShareComputerSection({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <div data-settings-section="share-computer" className="scroll-mt-8 space-y-2">
-        <h3 className="border-x border-transparent px-4 text-xs font-medium text-muted-foreground">
+        <h3 className="text-xs font-medium text-muted-foreground">
           {t('auto.components.settings.serverList.thisComputer', 'This computer')}
         </h3>
-        <div className="flex min-h-12 items-center gap-2 rounded-lg border border-border bg-card px-4 py-2">
+        <div className="flex min-h-12 items-center gap-2 border-t border-border py-2">
           <Laptop aria-hidden className="size-4 shrink-0 text-muted-foreground" />
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-center gap-1.5">

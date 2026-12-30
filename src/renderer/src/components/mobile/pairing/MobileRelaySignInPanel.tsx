@@ -21,7 +21,7 @@ export function MobileRelaySignInPanel({
           event.stopPropagation()
         }
       }}
-      className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-accent/40 py-2.5 pl-10 pr-3"
+      className="flex flex-wrap items-center justify-between gap-2 pb-2.5 pl-6.5"
       data-testid="anywhere-sign-in-panel"
     >
       {browserWaiting ? (

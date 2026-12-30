@@ -104,12 +104,8 @@ export function SshTargetList({
         const ids = group.targets.map((target) => target.id)
         const checkState = sshTargetGroupCheckState(selection.selected, ids)
         return (
-          <section
-            key={group.id}
-            data-ssh-target-group={group.id}
-            className="overflow-hidden rounded-lg border border-border/60"
-          >
-            <div className="flex items-center gap-3 border-b border-border/60 bg-muted/30 px-3 py-2 has-[[data-slot=checkbox]:focus-visible]:ring-2 has-[[data-slot=checkbox]:focus-visible]:ring-ring/60 has-[[data-slot=checkbox]:focus-visible]:ring-inset">
+          <section key={group.id} data-ssh-target-group={group.id}>
+            <div className="-mx-3 flex items-center gap-3 rounded-lg px-3 py-2 has-[[data-slot=checkbox]:focus-visible]:ring-2 has-[[data-slot=checkbox]:focus-visible]:ring-ring/60 has-[[data-slot=checkbox]:focus-visible]:ring-inset">
               <Checkbox
                 checked={checkState}
                 aria-label={
@@ -146,11 +142,7 @@ export function SshTargetList({
               estimateRowHeightPx={SSH_TARGET_ROW_ESTIMATE_PX}
               renderRow={(target) => (
                 // Absolutely positioned virtual rows need individual borders; divide-y cannot reach them.
-                <div
-                  key={target.id}
-                  data-first-row={target === group.targets[0] ? 'true' : undefined}
-                  className="border-t border-border/40 data-[first-row=true]:border-t-0"
-                >
+                <div key={target.id} className="border-t border-border">
                   <SshTargetCard
                     target={target}
                     state={connectionStates.get(target.id)}

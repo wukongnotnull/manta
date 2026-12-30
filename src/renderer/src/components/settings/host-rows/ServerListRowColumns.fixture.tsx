@@ -50,7 +50,7 @@ function chippedRows(width: number): ReturnType<typeof defineFixture> {
     render: () => (
       <div className="space-y-4">
         <WslHostsSection onChanged={() => {}} />
-        <div className="rounded-lg border border-border bg-card">
+        <div className="border-t border-border">
           <ServerListRow
             name="dev-box"
             chips={<ServerRowChip>SSH tunnel</ServerRowChip>}

@@ -44,7 +44,7 @@ export const rowStates = defineFixture({
   render: () => (
     <TooltipProvider>
       <div className="p-4">
-        <div className="divide-y divide-border rounded-lg border border-border bg-card">
+        <div className="divide-y divide-border border-t border-border">
           {[
             { name: 'Ubuntu', account: SIGNED_OUT, signIn: IDLE },
             { name: 'Debian', account: SIGNED_OUT, signIn: WAITING },

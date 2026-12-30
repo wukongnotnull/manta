@@ -153,7 +153,7 @@ export function RemoteMobilePairingPane({
                     h
                   )}
                   onKeyDown={handleArrowKeys}
-                  className="overflow-hidden rounded-md border border-border"
+                  className="border-t border-border"
                 >
                   <MobilePairingPathOption
                     optionRef={(el) => {

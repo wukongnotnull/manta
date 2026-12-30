@@ -87,7 +87,7 @@ export function RuntimeServerList({
   if (environments.length === 0 && pending.length === 0) {
     // The Servers caption above already holds Add server, so the empty list is one quiet line.
     return (
-      <p className="border-x border-transparent px-4 text-xs text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         {t('auto.components.settings.serverList.noServers', 'No servers')}
       </p>
     )
@@ -98,10 +98,10 @@ export function RuntimeServerList({
     <div
       data-settings-section={firstManagedId ? undefined : 'managed-servers'}
       className={cn(
-        'divide-y divide-border rounded-lg border border-border bg-card',
-        // Past five servers the list scrolls in its card; the cap shows about five and a half rows.
+        'divide-y divide-border border-t border-border',
+        // Past five servers the list scrolls; the cap shows about five and a half rows.
         environments.length + pending.length > SETTINGS_GROUP_SCROLL_ROW_LIMIT &&
-          'max-h-[20rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain'
+          'max-h-[18.25rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain'
       )}
     >
       {environments.map((environment) => {
