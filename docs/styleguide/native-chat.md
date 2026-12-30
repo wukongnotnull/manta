@@ -19,10 +19,12 @@ The chat root (`.native-chat-appearance`) redefines these steps from the Text si
 
 - Use spacing-scale utilities (`size-3.5`, `min-h-6.5`, `pl-3.25`), not pixel lengths (`min-h-[26px]`), or the element stays fixed while the rest scales.
 - Size an element with one of these utilities only: a CSS rule that sets `font-size` outside a layer silently overrides them.
+- A reply spaces its blocks in `em` through `--chat-block-gap`, `--chat-list-gap` and `--chat-item-gap` (0.85em between paragraphs, 0.95em around lists, 0.32em between list items). Other chat markdown, such as user messages, cards and reasoning, keeps the tighter defaults in `native-chat-markdown.css`.
 
 ## Text colour, hover and focus
 
 - **Primary text on the chat canvas** uses `text-chat-foreground`, and `text-chat-foreground-strong` for titles, hover and emphasis; both follow the Contrast setting. Markdown bold and headings keep the surrounding text color and stand out by weight. Don't soften `text-foreground` by hand (`text-foreground/85`). `text-foreground` is for text on a lifted surface inside the chat.
+- **Reply links and list markers:** links in a reply take the surrounding text color and a 1px underline that darkens on hover and focus; other chat markdown keeps `--chat-link`. Bullets use `--chat-hint` and list numbers `--chat-foreground-faint`.
 - **Secondary text on the chat canvas** (transcript rows, notices, labels between messages) uses `text-chat-foreground-faint`. `text-muted-foreground` is for text on a lifted surface inside the chat: cards, menus, popovers and the docks above the composer.
 - **Row hover** in the transcript is `hover:bg-accent/20`. Buttons, menu items and card controls use `hover:bg-accent`.
 - **Focus rings:** full-width transcript rows use the inset ring (`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring`) so it isn't clipped by the scroll container; standalone controls use `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`. Inside the chat `--ring` is `--chat-focus-ring`, which clears 3:1 on the canvas; don't lower its opacity.

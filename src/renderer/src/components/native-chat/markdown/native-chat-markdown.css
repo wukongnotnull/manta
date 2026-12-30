@@ -3,6 +3,12 @@
    replies, the bubble's color in user messages); a theme may still color bold. :where keeps this
    below the link-label rule, so bold link text takes the link color. */
 .native-chat-markdown {
+  /* Replies loosen these in native-chat-appearance.css. */
+  --chat-block-gap: calc(var(--spacing) * 2.5);
+  --chat-list-gap: var(--chat-block-gap);
+  --chat-list-indent: calc(var(--spacing) * 5);
+  --chat-item-gap: calc(var(--spacing) * 0.75);
+  --chat-item-inset: 0px;
   text-wrap: pretty;
 }
 

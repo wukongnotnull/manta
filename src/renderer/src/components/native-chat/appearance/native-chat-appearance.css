@@ -37,9 +37,53 @@
 /* manta-ui default voice: a reply reads as serif prose, a step above the chat's own text. */
 .native-chat-appearance .native-chat-prose.text-sm {
   --chat-inline-code-ratio: var(--chat-prose-inline-code-ratio, 0.8125em);
+  --chat-block-gap: 0.85em;
+  --chat-list-gap: 0.95em;
+  --chat-list-indent: 1.5em;
+  --chat-item-gap: 0.32em;
+  --chat-item-inset: 0.2em;
   font-family: var(--chat-prose-font-family, inherit);
   font-size: var(--chat-prose-font-size, var(--text-sm));
   line-height: var(--chat-prose-line-height, var(--chat-line-height, calc(1.25 / 0.875)));
+}
+
+/* A nested list stays with its parent item. */
+.native-chat-appearance .native-chat-prose li {
+  --chat-list-gap: var(--chat-item-gap);
+}
+
+.native-chat-appearance .native-chat-prose ul > li::marker {
+  color: var(--chat-hint);
+}
+
+/* Numbers carry order, so they keep text contrast. */
+.native-chat-appearance .native-chat-prose ol > li::marker {
+  color: var(--chat-foreground-faint);
+}
+
+/* Reply links read in the text color; the underline alone marks them. */
+.native-chat-appearance .native-chat-prose a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+/* A firmer underline clear of the chip's border tells a linked path from plain code. */
+.native-chat-appearance .native-chat-prose a:has(code) {
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: 0.25em;
+}
+
+.native-chat-appearance .native-chat-prose a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .native-chat-appearance .native-chat-prose a {
+    transition: text-decoration-color 140ms ease;
+  }
 }
 
 /* Tables and code chrome inside a reply keep the chat's own face and size, as manta-ui's do. */
