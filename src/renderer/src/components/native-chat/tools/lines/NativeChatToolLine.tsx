@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { CaretRight as ChevronRight } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -110,81 +111,82 @@ export function NativeChatToolLine({
   const fullCommand = label?.commandDetail ?? null
   const commandAlone = label?.command === true && label.verb !== null && label.target.length > 0
 
+  const row = (
+    <span className="group/tool-line flex min-h-6.5 w-full min-w-0 items-center gap-1.5 text-left font-sans text-chat-activity">
+      {isCall ? (
+        <NativeChatToolIcon
+          mcpIdentity={block.mcpIdentity}
+          rowWord={name}
+          input={block.input}
+          className={failed ? 'text-destructive/70' : 'text-chat-foreground-faint'}
+        />
+      ) : (
+        /* Translated result labels identify no tool category; reserve an empty slot for alignment. */
+        <span aria-hidden className="size-3.5 shrink-0" />
+      )}
+      <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
+        {label?.verb && label.verb !== name ? <span className="sr-only">{name} </span> : null}
+        {commandAlone ? (
+          // The run's header already says these ran; the row is the command itself.
+          <span className="sr-only">{label?.verb} </span>
+        ) : (
+          <span
+            className={cn(
+              'text-chat-foreground-faint transition-colors group-hover/tool-line:text-chat-foreground',
+              label?.verb ? 'shrink-0' : 'min-w-0 truncate'
+            )}
+          >
+            {label?.verb ??
+              (isCall ? <NativeChatToolName name={name} mcpIdentity={block.mcpIdentity} /> : name)}
+          </span>
+        )}
+        {label?.filePath ? (
+          <NativeChatToolFileTarget
+            path={label.filePath}
+            label={label.target}
+            className={TARGET_CLASS}
+          />
+        ) : (label?.target ?? resultPreview) ? (
+          <span className={TARGET_CLASS} title={label?.title ?? resultPreview}>
+            {label?.target ?? resultPreview}
+          </span>
+        ) : null}
+        {isCall ? <NativeChatCommandMetadata block={block} /> : null}
+      </span>
+      {hasDetail ? (
+        <ChevronRight
+          className={cn(
+            'size-3.5 shrink-0 text-chat-foreground-faint transition-transform motion-reduce:transition-none',
+            expanded && 'rotate-90'
+          )}
+        />
+      ) : null}
+    </span>
+  )
+  if (!hasDetail) {
+    return <div>{row}</div>
+  }
   return (
     <div>
-      <button
+      <Button
         type="button"
-        onClick={() => hasDetail && setExpanded(!expanded)}
-        className={cn(
-          'group/tool-line flex min-h-6.5 w-full items-center gap-1.5 rounded-md text-left font-sans text-chat-activity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-          hasDetail ? 'cursor-pointer' : 'cursor-default'
-        )}
-        aria-expanded={hasDetail ? expanded : undefined}
+        variant="hit-zone"
+        size="inlineInherit"
+        className="flex w-full"
+        onClick={() => setExpanded(!expanded)}
+        aria-expanded={expanded}
       >
-        {isCall ? (
-          <NativeChatToolIcon
-            mcpIdentity={block.mcpIdentity}
-            rowWord={name}
-            input={block.input}
-            className={failed ? 'text-destructive/70' : 'text-chat-foreground-faint'}
-          />
-        ) : (
-          /* Translated result labels identify no tool category; reserve an empty slot for alignment. */
-          <span aria-hidden className="size-3.5 shrink-0" />
-        )}
-        <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
-          {label?.verb && label.verb !== name ? <span className="sr-only">{name} </span> : null}
-          {commandAlone ? (
-            // The run's header already says these ran; the row is the command itself.
-            <span className="sr-only">{label?.verb} </span>
-          ) : (
-            <span
-              className={cn(
-                'text-chat-foreground-faint transition-colors group-hover/tool-line:text-chat-foreground',
-                label?.verb ? 'shrink-0' : 'min-w-0 truncate'
-              )}
-            >
-              {label?.verb ??
-                (isCall ? (
-                  <NativeChatToolName name={name} mcpIdentity={block.mcpIdentity} />
-                ) : (
-                  name
-                ))}
-            </span>
-          )}
-          {label?.filePath ? (
-            <NativeChatToolFileTarget
-              path={label.filePath}
-              label={label.target}
-              className={TARGET_CLASS}
-            />
-          ) : (label?.target ?? resultPreview) ? (
-            <span className={TARGET_CLASS} title={label?.title ?? resultPreview}>
-              {label?.target ?? resultPreview}
-            </span>
-          ) : null}
-          {isCall ? <NativeChatCommandMetadata block={block} /> : null}
-        </span>
-        {hasDetail ? (
-          <ChevronRight
-            className={cn(
-              'size-3.5 shrink-0 text-chat-foreground-faint transition-transform motion-reduce:transition-none',
-              expanded && 'rotate-90'
-            )}
-          />
-        ) : null}
-      </button>
-      {hasDetail ? (
-        <NativeChatExpandable open={expanded}>
-          <ToolLineDetail
-            block={block}
-            body={body}
-            fullCommand={fullCommand}
-            commandLanguage={label?.commandLanguage ?? null}
-            results={results}
-          />
-        </NativeChatExpandable>
-      ) : null}
+        {row}
+      </Button>
+      <NativeChatExpandable open={expanded}>
+        <ToolLineDetail
+          block={block}
+          body={body}
+          fullCommand={fullCommand}
+          commandLanguage={label?.commandLanguage ?? null}
+          results={results}
+        />
+      </NativeChatExpandable>
     </div>
   )
 }

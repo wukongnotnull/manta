@@ -8,6 +8,7 @@ import {
   NotePencil as FilePen
 } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
+import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { DiffLineCounts } from '../../../right-sidebar/source-control/listing/diff-line-counts'
 import { NativeChatCopyButton } from '../../messages/actions/NativeChatCopyButton'
@@ -66,66 +67,79 @@ export function NativeChatDiffCard({
   }, [revealSignal, onReveal, setExpanded])
   const copyText = useMemo(() => nativeChatEditFilePatchText(file.lines), [file.lines])
   const hasBody = file.lines.length > 0
-  const warm = hasBody ? () => warmNativeChatDiffCard(file.path) : undefined
+  const warm = () => warmNativeChatDiffCard(file.path)
 
+  const header = (
+    <span
+      className={cn(
+        'flex min-h-6.5 min-w-0 flex-1 items-center gap-2 rounded-md text-left font-sans text-chat-activity',
+        hasBody && 'hover:bg-accent/20'
+      )}
+    >
+      <span aria-hidden className="flex size-4 shrink-0 items-center justify-center">
+        <VerbIcon kind={file.changeKind} />
+      </span>
+      <span className="-mr-[2px] flex min-w-0 items-baseline gap-2 overflow-x-clip pr-[2px]">
+        <span className="shrink-0 text-chat-foreground-faint">
+          {nativeChatToolRowVerb(file.changeKind, t)}
+        </span>
+        {file.oldPath ? (
+          <>
+            <span
+              className="min-w-0 truncate text-chat-foreground-faint line-through"
+              title={file.oldPath}
+              aria-hidden="true"
+            >
+              {nativeChatEditFileBaseName(file.oldPath)}
+            </span>
+            <span className="sr-only">{file.oldPath}</span>
+            <span className="shrink-0 text-chat-foreground-faint">→</span>
+          </>
+        ) : null}
+        <NativeChatToolFileTarget
+          path={file.path}
+          label={nativeChatEditFileBaseName(file.path)}
+          className="min-w-0 truncate text-chat-foreground"
+          // A deleted file has nothing left to open.
+          openable={file.changeKind !== 'deleted'}
+        />
+        <DiffLineCounts added={file.added} removed={file.removed} size="sm" />
+        {file.truncated ? (
+          <span className="shrink-0 text-xs text-chat-foreground-faint">
+            {t('components.native-chat.tool.diffTruncated', 'Diff truncated')}
+          </span>
+        ) : null}
+      </span>
+      {hasBody ? (
+        <ChevronRight
+          className={cn(
+            'size-3.5 shrink-0 text-chat-foreground-faint transition-transform motion-reduce:transition-none',
+            expanded && 'rotate-90'
+          )}
+        />
+      ) : null}
+    </span>
+  )
   return (
     <div ref={cardRef} className="my-1 min-w-0">
       <div className="flex min-w-0 items-center gap-2">
-        <button
-          type="button"
-          onClick={() => hasBody && setExpanded(!expanded)}
-          // Intent to open: load the grammar now so the rows draw on the opening frame.
-          onPointerEnter={warm}
-          onFocus={warm}
-          className={cn(
-            'flex min-h-6.5 min-w-0 flex-1 items-center gap-2 rounded-md text-left font-sans text-chat-activity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-            hasBody ? 'cursor-pointer hover:bg-accent/20' : 'cursor-default'
-          )}
-          aria-expanded={hasBody ? expanded : undefined}
-        >
-          <span aria-hidden className="flex size-4 shrink-0 items-center justify-center">
-            <VerbIcon kind={file.changeKind} />
-          </span>
-          <span className="-mr-[2px] flex min-w-0 items-baseline gap-2 overflow-x-clip pr-[2px]">
-            <span className="shrink-0 text-chat-foreground-faint">
-              {nativeChatToolRowVerb(file.changeKind, t)}
-            </span>
-            {file.oldPath ? (
-              <>
-                <span
-                  className="min-w-0 truncate text-chat-foreground-faint line-through"
-                  title={file.oldPath}
-                  aria-hidden="true"
-                >
-                  {nativeChatEditFileBaseName(file.oldPath)}
-                </span>
-                <span className="sr-only">{file.oldPath}</span>
-                <span className="shrink-0 text-chat-foreground-faint">→</span>
-              </>
-            ) : null}
-            <NativeChatToolFileTarget
-              path={file.path}
-              label={nativeChatEditFileBaseName(file.path)}
-              className="min-w-0 truncate text-chat-foreground"
-              // A deleted file has nothing left to open.
-              openable={file.changeKind !== 'deleted'}
-            />
-            <DiffLineCounts added={file.added} removed={file.removed} size="sm" />
-            {file.truncated ? (
-              <span className="shrink-0 text-xs text-chat-foreground-faint">
-                {t('components.native-chat.tool.diffTruncated', 'Diff truncated')}
-              </span>
-            ) : null}
-          </span>
-          {hasBody ? (
-            <ChevronRight
-              className={cn(
-                'size-3.5 shrink-0 text-chat-foreground-faint transition-transform motion-reduce:transition-none',
-                expanded && 'rotate-90'
-              )}
-            />
-          ) : null}
-        </button>
+        {hasBody ? (
+          <Button
+            type="button"
+            variant="hit-zone"
+            size="inlineInherit"
+            className="min-w-0 flex-1"
+            onClick={() => setExpanded(!expanded)}
+            // Intent to open: load the grammar now so the rows draw on the opening frame.
+            onPointerEnter={warm}
+            onFocus={warm}
+            aria-expanded={expanded}
+          >
+            {header}
+          </Button>
+        ) : (
+          header
+        )}
         <NativeChatCopyButton
           text={copyText}
           label={t('components.native-chat.tool.copyDiff', 'Copy diff')}
