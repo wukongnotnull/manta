@@ -23,6 +23,7 @@ const twMerge = extendTailwindMerge({
         'footnote',
         'heading',
         'title',
+        'chat-activity',
         'chat-code',
         'settings-detail',
         'settings-heading'

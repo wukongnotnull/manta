@@ -67,7 +67,7 @@ export function NativeChatAutomationResultRow({
           content={note.result}
           variant="document"
           renderCodeBlock={NativeChatCodeBlock}
-          className="text-sm text-card-foreground"
+          className="text-chat-activity text-card-foreground"
         />
         <p className={`${ROW_NOTE} mt-2`}>
           {note.readWith !== undefined

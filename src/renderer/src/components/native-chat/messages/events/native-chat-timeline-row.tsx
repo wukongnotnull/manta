@@ -6,7 +6,7 @@ import { cn } from '@/lib/class-names'
 
 /** Shared row surface: full-width clickable hit box with matching height and hover fill. */
 export const NATIVE_CHAT_TIMELINE_ROW_CLASS =
-  'group/timeline-row relative -mx-1.5 flex min-h-7 w-[calc(100%+0.75rem)] items-center gap-2 rounded-md px-1.5 font-sans text-sm leading-relaxed text-chat-foreground-faint transition-colors [[data-native-chat-bot-fold-member]_&]:min-h-6.5'
+  'group/timeline-row relative -mx-1.5 flex min-h-7 w-[calc(100%+0.75rem)] items-center gap-2 rounded-md px-1.5 font-sans text-chat-activity text-chat-foreground-faint transition-colors [[data-native-chat-bot-fold-member]_&]:min-h-6.5'
 
 export const NATIVE_CHAT_TIMELINE_ROW_INTERACTIVE_CLASS = 'hover:bg-accent/20'
 

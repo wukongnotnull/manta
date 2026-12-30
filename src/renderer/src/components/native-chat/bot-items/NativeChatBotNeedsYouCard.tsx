@@ -59,7 +59,7 @@ function NeedsYouRow({
       <span
         title={item.question}
         className={cn(
-          'min-w-0 grow basis-0 truncate text-sm',
+          'min-w-0 grow basis-0 truncate text-chat-activity',
           waiting ? 'font-medium text-chat-foreground-strong' : 'text-chat-foreground-faint'
         )}
       >

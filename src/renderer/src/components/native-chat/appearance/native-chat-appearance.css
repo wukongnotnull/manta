@@ -7,6 +7,8 @@
   --text-sm--line-height: var(--chat-line-height, calc(1.25 / 0.875));
   /* Labels and controls follow the chat's 12-20 range even when message text follows the terminal. */
   --chat-ui-size: var(--chat-ui-font-size, var(--text-sm));
+  /* Tool, reasoning, notice and activity rows sit a step under message text, as manta-ui's do. */
+  --text-chat-activity: min(var(--text-sm), calc(var(--chat-ui-size) * 13 / 14));
   --text-xs: min(var(--text-sm), calc(var(--chat-ui-size) * 12 / 14));
   --text-2xs: min(var(--text-sm), calc(var(--chat-ui-size) * 11 / 14));
   /* Floored so badges stay legible at the smallest setting. */
@@ -24,6 +26,14 @@
   line-height: var(--chat-markdown-line-height, var(--chat-line-height, calc(1.25 / 0.875)));
 }
 
+/* Activity markdown and tables keep their own leading and follow a custom Line height in proportion. */
+.native-chat-appearance .native-chat-markdown.text-chat-activity {
+  line-height: max(
+    1.2,
+    calc(var(--text-chat-activity--line-height) * var(--chat-line-height-scale, 1))
+  );
+}
+
 /* manta-ui default voice: a reply reads as serif prose, a step above the chat's own text. */
 .native-chat-appearance .native-chat-prose.text-sm {
   --chat-inline-code-ratio: var(--chat-prose-inline-code-ratio, 0.8125em);
@@ -39,7 +49,11 @@
 
 .native-chat-appearance .native-chat-prose table {
   font-size: calc(var(--text-sm) * 13 / 14);
-  line-height: var(--chat-markdown-line-height, var(--chat-line-height));
+}
+
+.native-chat-appearance .native-chat-markdown table {
+  line-height: max(1.2, calc(1.45 * var(--chat-line-height-scale, 1)));
+  font-variant-numeric: tabular-nums;
 }
 
 .native-chat-appearance .native-chat-prose table code {
@@ -49,6 +63,11 @@
 .native-chat-markdown pre {
   font-size: var(--text-chat-code);
   line-height: var(--text-chat-code--line-height);
+}
+
+/* manta-ui's code leading for code blocks, commands and tool output. */
+.native-chat-appearance :is(.native-chat-markdown pre, pre[data-native-chat-code-content]) {
+  line-height: 1.56;
 }
 
 /* On the root only: descendants inherit it as highlight styles, which costs no per-element style work. */

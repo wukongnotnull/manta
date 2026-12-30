@@ -41,7 +41,7 @@ export function BotTurnedOffLine({
 
 function TurnedOffText({ text }: { text: string }): React.JSX.Element {
   return (
-    <p className="min-w-0 max-w-full select-text text-sm text-chat-foreground-faint [overflow-wrap:anywhere]">
+    <p className="min-w-0 max-w-full select-text text-chat-activity text-chat-foreground-faint [overflow-wrap:anywhere]">
       {text}
     </p>
   )

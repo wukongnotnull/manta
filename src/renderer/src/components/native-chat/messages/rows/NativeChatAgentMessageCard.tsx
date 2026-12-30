@@ -302,7 +302,7 @@ function SingleAgentMessageCard({
                   data-native-chat-find-entry={message.id}
                   content={text}
                   variant="document"
-                  className="text-sm"
+                  className="text-chat-activity"
                   renderCodeBlock={NativeChatCodeBlock}
                 />
               )}
@@ -352,7 +352,7 @@ function MergedAgentMessage({
           data-native-chat-find-entry={message.id}
           content={text}
           variant="document"
-          className="text-sm"
+          className="text-chat-activity"
           renderCodeBlock={NativeChatCodeBlock}
         />
       ) : null}

@@ -184,7 +184,7 @@ export function NativeChatToolRun({
             aria-live="polite"
             data-native-chat-tool-run-state={live ? 'live' : 'settled'}
           >
-            <span className="flex min-h-6 w-full items-baseline gap-1.5 rounded-md py-0.5 text-left text-sm leading-relaxed">
+            <span className="flex min-h-6 w-full items-baseline gap-1.5 rounded-md py-0.5 text-left text-chat-activity">
               {settledHeaderIcon ? (
                 <span className="flex h-[1lh] shrink-0 items-center self-start">
                   <NativeChatToolRunIcon
@@ -196,7 +196,7 @@ export function NativeChatToolRun({
               {/* Keep the collapsed header bounded; the tool detail carries the full command. */}
               <span
                 className={cn(
-                  'min-w-0 line-clamp-2 whitespace-normal break-words text-sm leading-relaxed transition-colors',
+                  'min-w-0 line-clamp-2 whitespace-normal break-words text-chat-activity transition-colors',
                   live
                     ? 'max-w-[72%] shrink-0 animate-pulse text-chat-foreground motion-reduce:animate-none'
                     : 'min-w-0 text-chat-foreground-faint group-hover/tool-run:text-chat-foreground'

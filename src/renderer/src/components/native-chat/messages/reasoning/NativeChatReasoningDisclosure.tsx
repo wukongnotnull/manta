@@ -20,7 +20,7 @@ export function NativeChatReasoningBody({
 }): React.JSX.Element {
   const markdownProps = {
     variant: 'document' as const,
-    className: 'text-sm',
+    className: 'text-chat-activity',
     renderCodeBlock: NativeChatCodeBlock,
     linkifyFilePaths: true
   }

@@ -251,7 +251,7 @@ export function NativeChatConnectorOfferCard({
   // The bot on the host this chat runs on: ids are random per host, so another host's may match.
   const { bot } = useCardBot(offer.botId)
   if (!bot) {
-    return <p className="text-sm text-chat-foreground-faint">{fallback}</p>
+    return <p className="text-chat-activity text-chat-foreground-faint">{fallback}</p>
   }
   if (offer.signIn || offer.source === 'webhook') {
     // Sign in here signs in only this desktop; another host's bot keeps the host's own line.

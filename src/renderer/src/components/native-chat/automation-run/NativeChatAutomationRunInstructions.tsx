@@ -44,7 +44,7 @@ export function NativeChatAutomationRunInstructions({
           rowKey={`${messageId}:instructions`}
           content={instructions}
           variant="document"
-          className="text-sm"
+          className="text-chat-activity"
           renderCodeBlock={NativeChatCodeBlock}
         />
       </div>

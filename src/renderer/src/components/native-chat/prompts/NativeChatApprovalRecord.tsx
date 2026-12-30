@@ -67,8 +67,8 @@ export function NativeChatApprovalRecord({
   const opens = Boolean(line.detail || line.reason)
   return (
     <div data-native-chat-approval-record={line.tone} className="flex flex-col gap-0.5">
-      <div className="@container flex min-h-6 items-start gap-1.5 font-sans text-sm leading-relaxed text-chat-foreground-faint">
-        <Icon className="mt-[5px] size-3.5 shrink-0" aria-hidden />
+      <div className="@container flex min-h-6 items-start gap-1.5 font-sans text-chat-activity text-chat-foreground-faint">
+        <Icon className="mt-[calc((1lh-var(--spacing)*3.5)/2)] size-3.5 shrink-0" aria-hidden />
         <span className="line-clamp-2 min-w-0 flex-1">
           <Trans
             i18n={i18n}
@@ -99,7 +99,7 @@ export function NativeChatApprovalRecord({
                 : t('components.native-chat.approval.record.showMore', 'Show more')
             }
             onClick={() => setOpen(!open)}
-            className="mt-[3px] rounded-sm hover:text-chat-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
+            className="mt-[calc((1lh-var(--spacing)*3.5)/2)] rounded-sm hover:text-chat-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
           >
             <ChevronRight
               aria-hidden
@@ -107,12 +107,12 @@ export function NativeChatApprovalRecord({
             />
           </button>
         ) : null}
-        <span className="mt-[3px] shrink-0 text-xs @max-xs:hidden">
+        <span className="mt-0.5 shrink-0 text-xs @max-xs:hidden">
           <NativeChatMessageTimestamp timestamp={line.at} />
         </span>
       </div>
       {line.said ? (
-        <p className="scrollbar-sleek ml-5 max-h-40 overflow-auto whitespace-pre-wrap break-words border-l-2 border-chat-foreground/10 pl-2 text-sm text-chat-foreground">
+        <p className="scrollbar-sleek ml-5 max-h-40 overflow-auto whitespace-pre-wrap break-words border-l-2 border-chat-foreground/10 pl-2 text-chat-activity text-chat-foreground">
           {line.said}
         </p>
       ) : null}

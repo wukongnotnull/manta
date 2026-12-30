@@ -101,7 +101,7 @@ function NativeChatSubagentRow({
                 content={details.result}
                 variant="document"
                 renderCodeBlock={NativeChatCodeBlock}
-                className="text-sm"
+                className="text-chat-activity"
               />
             ) : null}
             {details.facts ? (

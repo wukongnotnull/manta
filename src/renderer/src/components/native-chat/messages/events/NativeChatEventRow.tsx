@@ -136,7 +136,7 @@ export function NativeChatEventDetails({
       <div
         ref={body}
         className={cn(
-          'flex flex-col gap-1.5 text-sm leading-5 text-chat-foreground [overflow-wrap:anywhere]',
+          'flex flex-col gap-1.5 text-chat-activity text-chat-foreground [overflow-wrap:anywhere]',
           !full && 'max-h-[86px] overflow-hidden',
           !full && cut && '[mask-image:linear-gradient(to_bottom,#000_calc(100%-44px),transparent)]'
         )}

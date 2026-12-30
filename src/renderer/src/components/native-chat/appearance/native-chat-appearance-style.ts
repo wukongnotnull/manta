@@ -268,6 +268,9 @@ export function nativeChatAppearanceStyle(
     ),
     '--chat-estimated-spacing-scale': uiFontSize / 14,
     '--chat-code-font-family': codeFont,
+    ...(customLineHeight
+      ? { '--chat-line-height-scale': appearance.lineHeight / DEFAULT_NATIVE_CHAT_LINE_HEIGHT }
+      : {}),
     ...(appearance.fontFamily
       ? { '--chat-font-family': buildAppFontFamily(appearance.fontFamily) }
       : usesNativeChatSystemFont(settings)

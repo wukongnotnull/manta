@@ -11,7 +11,7 @@ export function NativeChatGoalCheckNotice({ text }: { text: string }): React.JSX
         defaultValue_one: '{{count}} check'
       })}
     >
-      <p className="whitespace-pre-wrap break-words text-sm text-chat-foreground">
+      <p className="whitespace-pre-wrap break-words text-chat-activity text-chat-foreground">
         {text.slice(newline + 1)}
       </p>
     </NativeChatDetailsDisclosure>

@@ -175,7 +175,7 @@ export function NativeChatNoticeRow({
   }
   if (look.kind === 'account-switch' || look.kind === 'model-fallback') {
     return (
-      <p className="min-w-0 max-w-full select-text text-sm text-chat-foreground-faint [overflow-wrap:anywhere]">
+      <p className="min-w-0 max-w-full select-text text-chat-activity text-chat-foreground-faint [overflow-wrap:anywhere]">
         {nativeChatSwitchNoticeText(look, t)}
       </p>
     )
@@ -316,7 +316,7 @@ export function NativeChatNoticeRow({
         failure?.kind === 'usageLimitReached' && orcaStop === undefined ? messageId : undefined
       }
       className={cn(
-        'space-y-2 text-sm text-chat-foreground',
+        'space-y-2 text-chat-activity text-chat-foreground',
         Icon && !resolved && 'rounded-md border border-border bg-muted/20 p-3',
         tone && toneClass(resolved ? 'notice' : tone)
       )}

@@ -50,6 +50,7 @@ import { type BotGroupTranscriptRows, useBotGroupTranscriptRows } from './bot-gr
 import { botCodedText } from '../../../../shared/bots/bot-failure-copy'
 import { isQuietBotGroupWake } from '../../../../shared/bots/bot-group-quiet-wake'
 import { BotGroupPeerRequestLine } from './BotGroupPeerRequestLine'
+import { BotGroupTurnOutcomeLine } from './BotGroupTurnOutcomeLine'
 const noItems: never[] = []
 
 type BotGroupTurnProps = {
@@ -387,14 +388,7 @@ const BotGroupTurnContent = memo(function BotGroupTurnContent({
               </>
             }
           />
-          {rejection ? (
-            <p role="alert" className="text-sm text-chat-warning [overflow-wrap:anywhere]">
-              {rejection}
-            </p>
-          ) : null}
-          {noReplyLabel ? (
-            <p className="text-sm text-chat-foreground-faint">{noReplyLabel}</p>
-          ) : null}
+          <BotGroupTurnOutcomeLine rejection={rejection} noReplyLabel={noReplyLabel} />
           {scope.bar}
           {scope.lead}
           <NativeChatBotAnswerContext value>

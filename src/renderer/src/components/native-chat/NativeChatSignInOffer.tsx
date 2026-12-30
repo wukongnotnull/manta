@@ -219,5 +219,5 @@ export function ServerSignInOffer({
       </div>
     )
   }
-  return <p className="text-sm text-chat-foreground-faint">{fallback}</p>
+  return <p className="text-chat-activity text-chat-foreground-faint">{fallback}</p>
 }

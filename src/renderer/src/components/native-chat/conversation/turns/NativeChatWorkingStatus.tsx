@@ -97,7 +97,7 @@ export function NativeChatWorkingStatus({
   ) : null
   // `tabular-nums`: the live clock reflows its own label every second otherwise.
   const className = cn(
-    'flex min-h-6 items-center gap-1 text-sm text-chat-foreground-faint tabular-nums',
+    'flex min-h-6 items-center gap-1 text-chat-activity text-chat-foreground-faint tabular-nums',
     !actions && joinsBelow && '-mb-2'
   )
   const caret =

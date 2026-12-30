@@ -140,7 +140,7 @@ export function NativeChatBackgroundTaskRun({
     </>
   )
   return (
-    <div className="@container/task-row min-w-0 font-sans text-sm leading-relaxed text-chat-foreground-faint">
+    <div className="@container/task-row min-w-0 font-sans text-chat-activity text-chat-foreground-faint">
       {!discloses ? (
         <div className="flex min-h-6 min-w-0 items-center gap-1.5">{header}</div>
       ) : (

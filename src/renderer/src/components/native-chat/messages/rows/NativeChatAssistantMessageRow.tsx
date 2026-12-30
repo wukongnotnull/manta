@@ -97,7 +97,7 @@ export function NativeChatAssistantMessageRow({
       className={cn(
         'group relative max-w-full select-text text-sm leading-relaxed text-chat-foreground',
         NATIVE_CHAT_ROW_LANDING_RING,
-        isSystem && 'text-xs text-chat-foreground-faint'
+        isSystem && 'text-chat-foreground-faint'
       )}
     >
       <NativeChatImageAttachments
@@ -112,7 +112,7 @@ export function NativeChatAssistantMessageRow({
           savedRevision={message.journalRevision}
           content={shownWords}
           variant="document"
-          className={isSystem ? 'text-sm' : 'native-chat-prose text-sm'}
+          className={isSystem ? 'text-chat-activity' : 'native-chat-prose text-sm'}
           renderCodeBlock={isSystem ? NativeChatPlainCodeBlock : NativeChatCodeBlock}
           linkifyFilePaths
           {...(isSystem ? {} : NATIVE_CHAT_QUOTE_SOURCE_PROPS)}

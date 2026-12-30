@@ -56,7 +56,7 @@ export function NativeChatHostStatusLine({
   }
   // The look of any other host status line; only the words are the reader's.
   return (
-    <p className="min-w-0 max-w-full select-text text-sm text-chat-foreground-faint [overflow-wrap:anywhere]">
+    <p className="min-w-0 max-w-full select-text text-chat-activity text-chat-foreground-faint [overflow-wrap:anywhere]">
       {hostStatusText(presentation, t)}
     </p>
   )
@@ -90,7 +90,7 @@ function NativeChatWarningHostStatusCard({
   return (
     <div
       className={cn(
-        'space-y-2 text-sm text-chat-foreground',
+        'space-y-2 text-chat-activity text-chat-foreground',
         !updated && 'rounded-md border border-border bg-muted/20 p-3',
         updated ? 'text-chat-foreground-faint' : 'text-chat-warning'
       )}

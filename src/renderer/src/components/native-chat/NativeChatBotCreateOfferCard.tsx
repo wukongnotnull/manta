@@ -397,7 +397,7 @@ export function NativeChatBotCreateOfferCard({
   const { bot: proposer } = useCardBot(offer.botId)
   const sharedHost = useSharedBotHostOf(proposer?.hostId ?? LOCAL_EXECUTION_HOST_ID)
   if (!proposer) {
-    return <p className="text-sm text-chat-foreground-faint">{fallback}</p>
+    return <p className="text-chat-activity text-chat-foreground-faint">{fallback}</p>
   }
   const teammate = sharedHost !== null || proposer.shareViewer !== undefined
   const hostBots = bots.filter((bot) => bot.hostId === proposer.hostId)
