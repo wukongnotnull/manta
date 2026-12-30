@@ -80,10 +80,6 @@ export function AgentCliUpdateToast({
       onKeyDown={onKeyDown}
       className="relative"
     >
-      {view !== 'done' ? (
-        // While updating, closing hides the toast while updates keep running in the status bar.
-        <NoticeCloseButton label={t('agentCliUpdate.toastClose', 'Close')} onClick={onClose} />
-      ) : null}
       <p role="status" className="sr-only">
         {announcement}
       </p>
@@ -101,7 +97,7 @@ export function AgentCliUpdateToast({
             )}
           </span>
           <div className="flex min-w-0 flex-1 flex-col items-start">
-            <p className="w-full truncate text-[13px] font-semibold" aria-hidden>
+            <p className="w-full truncate text-footnote font-medium" aria-hidden>
               {title}
             </p>
             <Button
@@ -125,6 +121,15 @@ export function AgentCliUpdateToast({
             <Button type="button" size="sm" onClick={onRetry}>
               {t('agentCliUpdate.toastRetry', 'Retry {{failed}}', { failed: retryable })}
             </Button>
+          ) : null}
+          {view !== 'done' ? (
+            // While updating, closing hides the toast while updates keep running in the status bar.
+            <NoticeCloseButton
+              inline
+              className="-mr-1"
+              label={t('agentCliUpdate.toastClose', 'Close')}
+              onClick={onClose}
+            />
           ) : null}
         </div>
         <AgentCliUpdateToastList open={listOpen} items={items} />

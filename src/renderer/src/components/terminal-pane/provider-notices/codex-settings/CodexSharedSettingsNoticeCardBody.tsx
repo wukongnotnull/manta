@@ -20,7 +20,7 @@ export function CodexSharedSettingsNoticeCardBody({
         onClick={onDismiss}
       />
       <CardHeader>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 pr-4">
           <Info className="size-4 text-muted-foreground" />
           <CardTitle id="codex-shared-settings-notice-heading">
             {t('terminal.codexSharedSettingsNotice.title', 'Codex in Orca now uses ~/.codex')}

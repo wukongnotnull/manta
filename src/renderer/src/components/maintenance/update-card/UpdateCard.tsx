@@ -282,7 +282,7 @@ export function UpdateCard(): React.JSX.Element | null {
             label={t('auto.components.UpdateCard.7274ef6e59', 'Dismiss tip')}
             onClick={markReassuranceSeen}
           />
-          <div className="p-3">
+          <div className="p-3 pr-8">
             <p className="text-xs text-muted-foreground">
               {/* Chats are kept through an update only where the terminal host keeps their agents. */}
               {isWindowsUserAgent()

@@ -22,11 +22,11 @@ export function TerminalAttentionDeprecatedToast({
                 {t('terminal.attentionDeprecated.badge', 'Experimental')}
               </Badge>
             </span>
-            <p className="min-w-0 text-[13px] leading-snug font-semibold break-words">
+            <p className="min-w-0 text-footnote leading-snug font-medium break-words">
               {t('terminal.attentionDeprecated.title', 'Terminal attention deprecated')}
             </p>
           </div>
-          <p className="mt-0.5 text-[12.5px] leading-snug text-[var(--notice-description)] break-words">
+          <p className="mt-0.5 text-xs leading-snug text-[var(--notice-description)] break-words">
             {t('terminal.attentionDeprecated.body', 'Tab and notification alerts still work.')}
           </p>
         </div>

@@ -17,7 +17,7 @@ export function UpdateCheckFeedback({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="flex items-center gap-3 p-3">
+    <div className={`flex items-center gap-3 p-3 ${onClose ? 'pr-8' : ''}`}>
       {onClose && (
         <NoticeCloseButton
           label={t('auto.components.UpdateCard.a726967bd3', 'Dismiss')}

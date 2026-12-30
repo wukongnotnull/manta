@@ -64,20 +64,20 @@ function SuggestionToastConfirmedCard({
       ref={cardRef}
       tabIndex={-1}
       data-toast-card
-      className="relative flex w-full flex-col gap-3 rounded-xl border border-[var(--notice-border)] bg-[var(--notice-surface)] p-4 text-popover-foreground shadow-notice focus:outline-none"
+      className="relative flex w-full flex-col gap-2.5 rounded-lg border border-[var(--notice-border)] bg-[var(--notice-surface)] p-3.5 text-popover-foreground shadow-notice focus:outline-none"
     >
       <NoticeCloseButton
         label={t('auto.components.sidebar.local.base.ref.suggestion.toast.dismiss', 'Dismiss')}
         onClick={onDismiss}
       />
       <div className="min-w-0">
-        <p className="text-[15px] font-semibold leading-[1.3] tracking-[-0.005em] text-popover-foreground [overflow-wrap:anywhere]">
+        <p className="pr-6 text-footnote font-medium leading-[1.35] text-popover-foreground [overflow-wrap:anywhere]">
           {t(
             'auto.components.sidebar.local.base.ref.suggestion.toast.confirmedTitle',
             'Auto-sync is on'
           )}
         </p>
-        <p className="mt-0.5 text-[13px] leading-[1.45] text-[var(--notice-description)] [overflow-wrap:anywhere]">
+        <p className="mt-1 text-xs leading-relaxed text-[var(--notice-description)] [overflow-wrap:anywhere]">
           <Trans
             i18n={i18n}
             defaults={t(
@@ -91,7 +91,7 @@ function SuggestionToastConfirmedCard({
                 <button
                   type="button"
                   onClick={onOpenSettings}
-                  className="cursor-pointer rounded-sm text-[13px] text-[var(--notice-description)] underline underline-offset-2 hover:text-popover-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
+                  className="cursor-pointer rounded-sm text-xs text-[var(--notice-description)] underline underline-offset-2 hover:text-popover-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
                 />
               )
             }}
@@ -167,7 +167,7 @@ function SuggestionToastPromptCard({
   return (
     <div
       data-toast-card
-      className="relative flex w-full flex-col gap-3 rounded-xl border border-[var(--notice-border)] bg-[var(--notice-surface)] p-4 text-popover-foreground shadow-notice"
+      className="relative flex w-full flex-col gap-2.5 rounded-lg border border-[var(--notice-border)] bg-[var(--notice-surface)] p-3.5 text-popover-foreground shadow-notice"
     >
       <NoticeCloseButton
         label={t('auto.components.sidebar.local.base.ref.suggestion.toast.dismiss', 'Dismiss')}
@@ -175,14 +175,14 @@ function SuggestionToastPromptCard({
         onClick={onDismiss}
       />
       <div className="min-w-0">
-        <p className="text-[15px] font-semibold leading-[1.3] tracking-[-0.005em] text-popover-foreground [overflow-wrap:anywhere]">
+        <p className="pr-6 text-footnote font-medium leading-[1.35] text-popover-foreground [overflow-wrap:anywhere]">
           {t(
             'auto.components.sidebar.local.base.ref.suggestion.toast.promptTitle',
             'Keep {{branch}} up to date?',
             { branch: suggestion.localBranch }
           )}
         </p>
-        <p className="mt-0.5 text-[13px] leading-[1.45] text-[var(--notice-description)] [overflow-wrap:anywhere]">
+        <p className="mt-1 text-xs leading-relaxed text-[var(--notice-description)] [overflow-wrap:anywhere]">
           <Trans
             i18n={i18n}
             defaults={t(
@@ -196,22 +196,16 @@ function SuggestionToastPromptCard({
             )}
             values={{ branch: suggestion.localBranch }}
             components={{
-              count: <strong className="font-semibold tabular-nums text-popover-foreground" />
+              count: <strong className="font-medium tabular-nums text-popover-foreground" />
             }}
           />
         </p>
       </div>
       <div className="flex flex-wrap items-center justify-end gap-2">
-        <Button
-          type="button"
-          variant="ghost-muted"
-          size="sm-notice"
-          disabled={saving}
-          onClick={onNotNow}
-        >
+        <Button type="button" variant="ghost-muted" size="sm" disabled={saving} onClick={onNotNow}>
           {t('auto.components.sidebar.local.base.ref.suggestion.toast.notNow', 'Not now')}
         </Button>
-        <Button type="button" variant="default" size="sm-notice" disabled={saving} onClick={turnOn}>
+        <Button type="button" variant="default" size="sm" disabled={saving} onClick={turnOn}>
           {t(
             'auto.components.sidebar.local.base.ref.suggestion.toast.keepUpToDate',
             'Keep up to date'

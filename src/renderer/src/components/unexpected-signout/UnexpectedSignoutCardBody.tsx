@@ -60,11 +60,11 @@ export function UnexpectedSignoutCardBody({
           onClick={onDismiss}
         />
         <div className="flex flex-col gap-2 px-3.5 py-3">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 pr-6">
             <CircleUserRound className="size-4 shrink-0 text-muted-foreground" />
             <h3
               id="unexpected-signout-heading"
-              className="text-footnote leading-snug font-semibold text-popover-foreground"
+              className="text-footnote leading-snug font-medium text-popover-foreground"
             >
               {t('auto.components.UnexpectedSignoutCard.9f2c1a4b7d', "You've been signed out")}
             </h3>

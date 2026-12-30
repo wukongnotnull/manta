@@ -34,7 +34,7 @@ export function LanguagePackSuggestionToast({
       className="relative w-[26rem] max-w-full rounded-lg border border-border bg-popover px-3.5 py-3.5 text-popover-foreground shadow-floating"
     >
       <NoticeCloseButton label={t('languages.suggestionClose', 'Close')} onClick={onClose} />
-      <div id={titleId} className="text-[13.5px] leading-snug font-semibold">
+      <div id={titleId} className="pr-6 text-footnote leading-snug font-medium">
         <Trans
           i18n={i18n}
           defaults={t('languages.suggestionTitle', 'Orca in <lang>{{language}}</lang>')}

@@ -99,9 +99,11 @@ export function ChatUiHereCornerCard({ onClose }: { onClose: () => void }): JSX.
         onClick={handleDismiss}
       />
       <CardHeader>
-        <CardTitle id="chat-ui-here-corner-heading">
-          {t('featureTips.chatUiHere.title', 'Chat UI is here')}
-        </CardTitle>
+        <div className="pr-4">
+          <CardTitle id="chat-ui-here-corner-heading">
+            {t('featureTips.chatUiHere.title', 'Chat UI is here')}
+          </CardTitle>
+        </div>
       </CardHeader>
 
       <div

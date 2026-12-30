@@ -101,7 +101,7 @@ export function LocalBaseRefNotUpdatedCard({
       className="relative flex w-full flex-col gap-1 rounded-[var(--radius)] border border-[var(--notice-border)] bg-[var(--notice-surface)] p-3 text-[13px] leading-5 text-popover-foreground shadow-notice"
     >
       <NoticeCloseButton label={closeLabel} onClick={onClose} />
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 pr-6">
         <ToneIcon tone={tone} />
         {details ? (
           <button

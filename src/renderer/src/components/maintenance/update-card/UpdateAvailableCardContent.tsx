@@ -54,7 +54,7 @@ export function UpdateAvailableRichContent({
         label={t('auto.components.UpdateCard.318d3b4bc7', 'Dismiss update')}
         onClick={onClose}
       />
-      <h3 className="text-footnote leading-snug font-semibold text-popover-foreground">
+      <h3 className="pr-6 text-footnote leading-snug font-medium text-popover-foreground">
         {t('auto.components.UpdateCard.f58b5c57a6', 'New:')} {release.title}
       </h3>
       {showMedia && (
@@ -137,7 +137,7 @@ export function UpdateAvailableSimpleContent({
         label={t('auto.components.UpdateCard.318d3b4bc7', 'Dismiss update')}
         onClick={onClose}
       />
-      <h3 className="text-footnote leading-snug font-semibold text-popover-foreground">
+      <h3 className="pr-6 text-footnote leading-snug font-medium text-popover-foreground">
         {t('auto.components.UpdateCard.9abc59f814', 'Update Available')}
       </h3>
       <p className="text-xs leading-relaxed text-muted-foreground">

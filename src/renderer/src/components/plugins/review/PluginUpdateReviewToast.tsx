@@ -261,7 +261,7 @@ export function PluginUpdateReviewToast({
           disabled={busy}
           onClick={() => onResolved(notices)}
         />
-        <p className="text-sm font-semibold">{title}</p>
+        <p className="pr-6 text-footnote font-medium">{title}</p>
         <div className="space-y-3">
           {notices.slice(0, SHOWN_PLUGINS).map((notice) => (
             <ToastPlugin

@@ -134,16 +134,16 @@ export function StatusBarUsageChangeNoticeCard({
               onClick={dismiss}
             />
             <div className="min-w-0 space-y-1.5">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 pr-6">
                 <span
                   className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-foreground"
                   aria-hidden="true"
                 >
                   <BarChart3 className="size-3.5" />
                 </span>
-                <div className="text-sm font-semibold leading-snug">{title}</div>
+                <div className="text-footnote leading-snug font-medium">{title}</div>
               </div>
-              <p className="text-sm leading-5 text-muted-foreground">{description}</p>
+              <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
             </div>
             <div className="mt-3 flex justify-end gap-2">
               {action ? (

@@ -48,9 +48,9 @@ export function FullDiskAccessNudgeToast({
       />
       <div className="flex items-center gap-4">
         <StackedPromptsIllustration promptCount={promptCount} />
-        <div className="min-w-0 space-y-1">
-          <div className="text-[13.5px] leading-snug font-semibold">{title}</div>
-          <p className="text-[12.5px] leading-snug text-muted-foreground">
+        <div className="min-w-0 space-y-1 pr-6">
+          <div className="text-footnote leading-snug font-medium">{title}</div>
+          <p className="text-xs leading-snug text-muted-foreground">
             {t(
               'auto.hooks.useMacosTccPromptNotice.subtitle',
               'Full Disk Access stops these prompts.'

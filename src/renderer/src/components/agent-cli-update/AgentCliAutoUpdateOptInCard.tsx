@@ -128,7 +128,9 @@ export function AgentCliAutoUpdateOptInCard({
         disabled={saving}
       />
       <div className="overflow-hidden rounded-[inherit] px-3.5 py-3">
-        <p className="text-footnote leading-snug font-semibold text-popover-foreground">{title}</p>
+        <p className="pr-6 text-footnote leading-snug font-medium text-popover-foreground">
+          {title}
+        </p>
         <p className="mt-1 text-xs leading-relaxed text-[var(--notice-description)]">
           {t(
             'settings.agents.cliUpdateCheck.description',

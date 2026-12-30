@@ -127,11 +127,11 @@ export function StarNagCardBody({
           onClick={handleClose}
         />
         <div className="flex flex-col gap-2 px-3.5 py-3">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 pr-6">
             <Star className="size-4 shrink-0 text-brand-clay" aria-hidden="true" />
             <h3
               id="star-nag-heading"
-              className="text-footnote leading-snug font-semibold text-popover-foreground"
+              className="text-footnote leading-snug font-medium text-popover-foreground"
             >
               {t('auto.components.StarNagCard.5f6df21046', 'Enjoying Orca?')}
             </h3>

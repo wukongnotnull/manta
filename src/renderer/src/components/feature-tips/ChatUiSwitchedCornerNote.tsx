@@ -62,7 +62,7 @@ export function ChatUiSwitchedCornerNote({
     >
       <NoticeCloseButton label={t('featureTips.chatUiHere.dismiss', 'Dismiss')} onClick={onClose} />
       <CardHeader>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 pr-4">
           <span className="flex size-4.5 items-center justify-center rounded-full bg-status-success-background text-status-success">
             <Check className="size-3" />
           </span>

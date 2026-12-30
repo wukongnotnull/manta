@@ -43,7 +43,7 @@ export function ConnectorSetupPill({
       className={cn(
         'fixed bottom-9 left-1/2 flex -translate-x-1/2 items-center rounded-xl border text-[13px] text-popover-foreground',
         highlightResume
-          ? 'min-h-[44px] w-max max-w-[calc(100vw-32px)] gap-2.5 border-(--notice-border) bg-(--notice-surface) py-2 pr-4 pl-2.5 shadow-notice'
+          ? 'min-h-[44px] w-max max-w-[calc(100vw-32px)] gap-2.5 rounded-lg border-(--notice-border) bg-(--notice-surface) py-2 pr-2.5 pl-2.5 shadow-notice'
           : 'h-9 w-[min(372px,calc(100vw-24px))] gap-1.5 border-floating-border bg-popover pr-1 pl-0.5 shadow-floating',
         aboveWorkspace ? 'z-[47]' : 'z-40'
       )}
@@ -76,7 +76,7 @@ export function ConnectorSetupPill({
         </Button>
       </div>
       {highlightResume ? (
-        <NoticeCloseButton label={stopLabel} onClick={onStop} />
+        <NoticeCloseButton inline label={stopLabel} onClick={onStop} />
       ) : (
         <Tooltip>
           <TooltipTrigger asChild>
