@@ -382,7 +382,7 @@ export function PluginsSettingsSection({
         sourcesOpen={sourcesOpen}
         setSourcesOpen={setSourcesOpen}
         page={page}
-        onOpenShortcuts={() => openShortcutsSettingsFromPlugins(railPage !== undefined)}
+        onOpenShortcuts={openShortcutsSettingsFromPlugins}
         addAction={addAction}
       />
       <PluginInstallDialog

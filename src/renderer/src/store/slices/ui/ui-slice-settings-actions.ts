@@ -24,8 +24,12 @@ export function createUiSettingsActions(set: UISliceSet, get: UISliceGet): Parti
       set((state) => ({
         activeView: 'settings',
         // Why: preserve the originating view so Settings back returns there (e.g. in-progress draft), not always terminal.
+        // Why keep it from Plugins opened over Settings: the two pages would close into each other.
         previousViewBeforeSettings:
-          state.activeView === 'settings' ? state.previousViewBeforeSettings : state.activeView
+          state.activeView === 'settings' ||
+          (state.activeView === 'plugins' && state.previousViewBeforePlugins === 'settings')
+            ? state.previousViewBeforeSettings
+            : state.activeView
       }))
     },
     closeSettingsPage: () =>

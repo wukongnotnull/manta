@@ -7,6 +7,7 @@ import { useAppStore } from '@/store/index'
 import type { ActivePluginCommand } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { ellipsizeCodeUnits } from '../../../../../shared/text/surrogate-safe-text-slice'
 import { Button } from '../../ui/button'
+import { leavePluginsForWorkspace } from './plugin-contribution-action-availability'
 
 const RESULT_PREVIEW_LIMIT = 200
 
@@ -31,7 +32,7 @@ function resultPreview(result: unknown): string | null {
 }
 
 /** Runs one plugin command the same way the palette does, and says what happened. Built-in
- *  actions leave Settings first, since they act on the app behind it. */
+ *  actions leave Plugins first, since they act on the app behind it. */
 export function PluginContributionActionCommand({
   command,
   unavailableReason
@@ -46,8 +47,8 @@ export function PluginContributionActionCommand({
     setRunning(true)
     if (command.handler.type === 'built-in') {
       // Why sync: built-in actions act on the app view, and their dispatcher reads it only after
-      // the closed Settings page commits.
-      flushSync(() => useAppStore.getState().closeSettingsPage())
+      // the closed Plugins page commits.
+      flushSync(() => leavePluginsForWorkspace(useAppStore.getState()))
     }
     try {
       const result = await executePluginCommand(command, 'plugin-palette')

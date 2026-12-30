@@ -88,9 +88,7 @@ export function PluginFileTypeSuggestion({
           variant="outline"
           onClick={() => {
             requestPluginPreview(suggestion)
-            const state = useAppStore.getState()
-            state.openSettingsTarget({ pane: 'plugins', repoId: null })
-            state.openSettingsPage()
+            useAppStore.getState().openPluginsPage()
           }}
         >
           {t('auto.components.editor.PluginFileTypeSuggestion.view', 'View plugin')}

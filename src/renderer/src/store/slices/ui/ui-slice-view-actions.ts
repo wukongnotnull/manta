@@ -176,8 +176,12 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       }
       set((state) => ({
         activeView: 'plugins',
+        // Why: returning from Settings opened over Plugins must not make the two pages close into each other.
         previousViewBeforePlugins:
-          state.activeView === 'plugins' ? state.previousViewBeforePlugins : state.activeView
+          state.activeView === 'plugins' ||
+          (state.activeView === 'settings' && state.previousViewBeforeSettings === 'plugins')
+            ? state.previousViewBeforePlugins
+            : state.activeView
       }))
     },
     closePluginsPage: () =>

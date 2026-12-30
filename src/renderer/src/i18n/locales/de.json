@@ -1106,7 +1106,6 @@
         "app": "App"
       },
       "general": "Allgemein",
-      "plugins": "Plugins",
       "agents": "Agenten",
       "chatVoice": "Chat und Sprache",
       "bots": "Bots",
@@ -4835,8 +4834,6 @@
         "projectHostsSummary": "{{value0}} Hosts",
         "linearTitle": "Linear",
         "linearDescription": "Funktionsweise von Linear in Orca, Einrichtungscheckliste, Agenten-Skill und Beispiel-Prompts.",
-        "pluginsTitle": "Plugins",
-        "pluginsDescription": "Orca-Plugins installieren und verwalten.",
         "tasksDescription": "Anbieter verbinden, den Linear-Skill installieren und festlegen, was unter „Aufgaben“ angezeigt wird.",
         "artifactsTitle": "Artefakte",
         "artifactsDescription": "HTML- und Markdown-Dateien mit dem Team teilen und ihre öffentlichen Links verwalten.",
@@ -16484,7 +16481,7 @@
           "failed": "{{value0}} konnte nicht aktualisiert werden",
           "morePlugins": "und {{value0}} weitere Plugins",
           "uncompared": "Orca konnte es nicht mit der genehmigten Version vergleichen.",
-          "held": "{{value0}} hat sich nach deiner Prüfung geändert und wartet daher in Einstellungen → Plugins auf deine Prüfung."
+          "held": "{{value0}} hat sich nach deiner Prüfung geändert und wartet daher in Plugins auf deine Prüfung."
         },
         "PluginThemeUseNow": {
           "assignedLight": "{{value0}} als helles Design festgelegt",

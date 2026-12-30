@@ -11,6 +11,7 @@ import { detectLanguage } from '../../../../../shared/editor-language/editor-lan
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
 import { canShowRightSidebarForView } from '@/components/right-sidebar/visibility/right-sidebar-visibility'
 import { useAppStore } from '@/store/index'
+import { leavePluginsForWorkspace } from '../page/plugin-contribution-action-availability'
 import {
   selectFolderWorkspaces,
   selectWorktreesByRepo
@@ -57,11 +58,10 @@ const NO_WORKSPACE_MESSAGE =
 const NO_EDITOR_WORKSPACE_MESSAGE =
   'No workspace shows the file, and Orca could not open its folder as a folder workspace.'
 
-/** `open` may leave Settings for the workspace behind it; a capture never changes the view. */
+/** `open` may leave Settings or Plugins for the workspace behind it; a capture never changes the view. */
 function showWorkspace(requestId: string, leaveSettings: boolean): Failure | null {
-  const state = useAppStore.getState()
-  if (leaveSettings && state.activeView === 'settings') {
-    state.closeSettingsPage()
+  if (leaveSettings) {
+    leavePluginsForWorkspace(useAppStore.getState())
   }
   const shown = useAppStore.getState()
   const pick =
@@ -189,9 +189,7 @@ async function openEditor(
       `This window does not list ${pluginKey}/${editorId} yet.`
     )
   }
-  if (useAppStore.getState().activeView === 'settings') {
-    useAppStore.getState().closeSettingsPage()
-  }
+  leavePluginsForWorkspace(useAppStore.getState())
   const previousWorktreeId = useAppStore.getState().activeWorktreeId
   const paths = [filePath, ...(request.filePathAliases ?? [])]
   const workspace = await showWorkspaceForFile(paths, request.fallbackFolder)

@@ -8,7 +8,10 @@ import { useAppStore } from '@/store'
 import { usePluginLanguagePackStore } from '@/store/plugins/localization/plugin-language-packs'
 import { collectActivePluginNewFiles } from '@/store/plugins/file-creation/plugin-new-files'
 import { usePluginPanelsStore } from '@/store/plugins/catalog/plugin-contribution-catalog'
-import { pluginPanelUnavailableReason } from '../page/plugin-contribution-action-availability'
+import {
+  leavePluginsForWorkspace,
+  pluginPanelUnavailableReason
+} from '../page/plugin-contribution-action-availability'
 import {
   switchBackFromPluginLanguage,
   switchToPluginLanguage
@@ -18,7 +21,7 @@ import { openPluginPanelFromSettings } from '../page/PluginContributionActionPan
 import { languageDisplayName } from '@/i18n/ui-intl-formatters'
 import { PLUGIN_ACTION_TOAST_DURATION_MS } from './plugin-action-toast'
 
-/** Runs `act` over the workspace Settings came from, or says why it can't. */
+/** Runs `act` over the workspace behind Plugins, or says why it can't. */
 function fromSettingsToWorkspace(act: () => void): void {
   const reason = pluginPanelUnavailableReason(useAppStore.getState())
   if (reason) {
@@ -39,7 +42,7 @@ export function firstSyntaxExtension(
 export function openPluginBlankFileFromSettings(extension: string): void {
   fromSettingsToWorkspace(() => {
     const state = useAppStore.getState()
-    state.closeSettingsPage()
+    leavePluginsForWorkspace(state)
     void state.openBlankFileInActiveWorkspace(extension)
   })
 }
@@ -49,7 +52,7 @@ export function revealPluginIconTheme(apply: () => Promise<unknown>): void {
   fromSettingsToWorkspace(() => {
     void apply()
     const state = useAppStore.getState()
-    state.closeSettingsPage()
+    leavePluginsForWorkspace(state)
     state.showRightSidebarFiles()
   })
 }
@@ -123,7 +126,7 @@ export function pluginTryAction(
   if (contributes.commands.length > 0) {
     return () => {
       const state = useAppStore.getState()
-      state.closeSettingsPage()
+      leavePluginsForWorkspace(state)
       // Why the name: the palette matches plugin commands by their plugin's name.
       state.openModal('worktree-palette', { query: manifest.name })
     }

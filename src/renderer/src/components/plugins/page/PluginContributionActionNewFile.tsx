@@ -2,16 +2,19 @@ import type { ActivePluginNewFile } from '@/store/plugins/file-creation/plugin-n
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { Button } from '../../ui/button'
-import { pluginPanelUnavailableReason } from './plugin-contribution-action-availability'
+import {
+  leavePluginsForWorkspace,
+  pluginPanelUnavailableReason
+} from './plugin-contribution-action-availability'
 
-/** Leaves Settings for the workspace it came from and creates the file there, as the + menu does. */
+/** Leaves Plugins for the workspace it came from and creates the file there, as the + menu does. */
 export function openPluginNewFileFromSettings(newFile: ActivePluginNewFile): void {
   const state = useAppStore.getState()
-  // Why the panel rule: both need Settings to close onto an open workspace.
+  // Why the panel rule: both need Plugins to close onto an open workspace.
   if (pluginPanelUnavailableReason(state)) {
     return
   }
-  state.closeSettingsPage()
+  leavePluginsForWorkspace(state)
   void state.openNewPluginFileInActiveWorkspace(newFile)
 }
 

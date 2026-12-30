@@ -48,7 +48,6 @@
         "app": "앱"
       },
       "general": "일반",
-      "plugins": "플러그인",
       "agents": "에이전트",
       "chatVoice": "채팅 및 음성",
       "bots": "봇",
@@ -3777,8 +3776,6 @@
         "projectHostsSummary": "호스트 {{value0}}개",
         "linearTitle": "Linear",
         "linearDescription": "Orca에서 Linear가 작동하는 방식, 설정 체크리스트, 에이전트 스킬, 프롬프트 예시입니다.",
-        "pluginsTitle": "플러그인",
-        "pluginsDescription": "Orca 플러그인을 설치하고 관리합니다.",
         "tasksDescription": "공급자를 연결하고 Linear 스킬을 설치한 다음 작업에 표시할 항목을 선택하세요.",
         "automationsTitle": "자동화",
         "automationsDescription": "에이전트 작업을 예약하고 사이드바에 자동화 표시 여부를 선택합니다.",
@@ -15505,7 +15502,7 @@
           "failed": "{{value0}}을(를) 업데이트할 수 없습니다",
           "morePlugins": "외 플러그인 {{value0}}개",
           "uncompared": "Orca가 승인한 버전과 비교하지 못했습니다.",
-          "held": "{{value0}}이(가) 검토 후 변경되어 설정 → 플러그인에서 검토를 기다리고 있습니다."
+          "held": "{{value0}}이(가) 검토 후 변경되어 플러그인에서 검토를 기다리고 있습니다."
         },
         "PluginInstallTrustDialog": {
           "titleFolder": "이 폴더를 신뢰하는지 확인하세요",

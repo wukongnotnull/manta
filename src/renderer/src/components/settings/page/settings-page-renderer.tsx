@@ -280,10 +280,9 @@ export function renderSettingsPage(
             >
               <div
                 className={cn(
-                  'mx-auto flex w-full flex-col px-5 py-5 sm:px-7',
+                  'mx-auto flex w-full max-w-none flex-col px-5 py-5 sm:px-7',
                   navigation.activePageSectionIds.length > 1 ? 'gap-10' : 'gap-6',
-                  view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-12',
-                  view.isWidePluginsPane ? 'max-w-6xl' : 'max-w-none'
+                  view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-12'
                 )}
               >
                 {navigation.visibleNavSections.length === 0 ? (

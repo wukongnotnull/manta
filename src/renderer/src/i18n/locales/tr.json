@@ -1106,7 +1106,6 @@
         "app": "Uygulama"
       },
       "general": "Genel",
-      "plugins": "Eklentiler",
       "agents": "Ajanlar",
       "chatVoice": "Sohbet ve ses",
       "bots": "Botlar",
@@ -4835,8 +4834,6 @@
         "projectHostsSummary": "{{value0}} sunucu",
         "linearTitle": "Linear",
         "linearDescription": "Linear'ın Orca'da nasıl çalıştığı, kurulum kontrol listesi, ajan becerisi ve örnek istemler.",
-        "pluginsTitle": "Eklentiler",
-        "pluginsDescription": "Orca eklentilerini yükleyin ve yönetin.",
         "tasksDescription": "Sağlayıcıları bağlayın, Linear becerisini yükleyin ve Görevler bölümünde nelerin görüneceğini seçin.",
         "artifactsTitle": "Artifact'ler",
         "artifactsDescription": "HTML ve Markdown dosyalarını ekibinizle paylaşın ve genel bağlantılarını yönetin.",
@@ -16490,7 +16487,7 @@
           "failed": "{{value0}} güncellenemedi",
           "morePlugins": "ve {{value0}} eklenti daha",
           "uncompared": "Orca bunu onayladığınız sürümle karşılaştıramadı.",
-          "held": "{{value0}} incelemenizden sonra değişti, bu yüzden Ayarlar → Eklentiler bölümünde incelemenizi bekliyor."
+          "held": "{{value0}} incelemenizden sonra değişti, bu yüzden Eklentiler bölümünde incelemenizi bekliyor."
         },
         "PluginThemeUseNow": {
           "assignedLight": "{{value0}} açık temanız olarak ayarlandı",

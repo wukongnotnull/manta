@@ -677,7 +677,6 @@
         "app": "Application"
       },
       "general": "Général",
-      "plugins": "Plugins",
       "agents": "Agents",
       "chatVoice": "Chat et voix",
       "bots": "Bots",
@@ -4473,8 +4472,6 @@
         "projectHostsSummary": "{{value0}} hôtes",
         "linearTitle": "Linear",
         "linearDescription": "Fonctionnement de Linear dans Orca, checklist de configuration, skill d'agent et exemples de prompts.",
-        "pluginsTitle": "Plugins",
-        "pluginsDescription": "Installez et gérez les plugins Orca.",
         "tasksDescription": "Connectez des fournisseurs, installez le skill Linear et choisissez ce qui apparaît dans Tâches.",
         "artifactsTitle": "Artefacts",
         "artifactsDescription": "Partagez des fichiers HTML et Markdown avec votre équipe et gérez leurs liens publics.",
@@ -16364,7 +16361,7 @@
           "failed": "Impossible de mettre à jour {{value0}}",
           "morePlugins": "et {{value0}} autres plugins",
           "uncompared": "Orca n’a pas pu la comparer à la version que vous avez approuvée.",
-          "held": "{{value0}} a changé après votre examen ; il attend donc votre examen dans Réglages → Plugins."
+          "held": "{{value0}} a changé après votre examen ; il attend donc votre examen dans Plugins."
         },
         "PluginInstallTrustDialog": {
           "titleFolder": "Assurez-vous de faire confiance à ce dossier",

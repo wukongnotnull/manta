@@ -4,7 +4,6 @@ import { getAdvancedPaneSearchEntries } from '@/components/settings/advanced/adv
 import { getDeveloperPermissionsPaneSearchEntries } from '@/components/settings/developer-permissions/developer-permissions-search'
 import { getExperimentalPaneSearchEntries } from '@/components/settings/advanced/experimental-search'
 import { getWslHostsSearchEntries } from '@/components/settings/wsl/hosts/wsl-hosts-search'
-import { getPluginsPaneSearchEntries } from '@/components/settings/plugins/plugins-search'
 import { getPrivacyPaneSearchEntries } from '@/components/settings/privacy/privacy-search'
 import { getRepositoryPaneSearchEntries } from '@/components/settings/repository/repository-search'
 import { buildSettingsProjectList } from '@/components/settings/navigation/settings-project-list'
@@ -20,7 +19,6 @@ import {
 import { getRepoKindLabel } from '../../../../../shared/repository/repo-kind'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import {
-  SquaresFour as Blocks,
   Bug,
   CableCar as Cable,
   Flask as FlaskConical,
@@ -145,22 +143,7 @@ export function buildRemoteSettingsSections(
       icon: FlaskConical,
       searchEntries: getExperimentalPaneSearchEntries(optInOnlyExperiments),
       group: 'experimental'
-    },
-    ...(showDesktopOnlySettings
-      ? [
-          {
-            id: 'plugins',
-            title: t('auto.hooks.useSettingsNavigationMetadata.pluginsTitle', 'Plugins'),
-            description: t(
-              'auto.hooks.useSettingsNavigationMetadata.pluginsDescription',
-              'Install and manage Orca plugins.'
-            ),
-            icon: Blocks,
-            searchEntries: getPluginsPaneSearchEntries(),
-            group: 'experimental'
-          }
-        ]
-      : [])
+    }
   ]
 }
 

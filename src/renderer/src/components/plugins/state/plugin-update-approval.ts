@@ -119,7 +119,7 @@ function announceInstalled(
     toast.warning(
       translate(
         'auto.components.settings.PluginUpdateReviewToast.held',
-        '{{value0}} changed after you reviewed it, so it waits for your review in Settings → Plugins.',
+        '{{value0}} changed after you reviewed it, so it waits for your review in Plugins.',
         { value0: name }
       )
     )

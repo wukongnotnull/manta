@@ -48,7 +48,6 @@
         "app": "应用"
       },
       "general": "通用",
-      "plugins": "插件",
       "agents": "智能体",
       "chatVoice": "聊天与语音",
       "bots": "机器人",
@@ -3793,8 +3792,6 @@
         "projectHostsSummary": "{{value0}} 个主机",
         "linearTitle": "Linear",
         "linearDescription": "Linear 在 Orca 中的用法、设置清单、技能与提示示例",
-        "pluginsTitle": "插件",
-        "pluginsDescription": "安装和管理 Orca 插件",
         "tasksDescription": "连接提供商、安装 Linear 技能，并选择任务中显示的内容",
         "artifactsTitle": "产物",
         "artifactsDescription": "与团队分享 HTML 和 Markdown 文件，并管理其公开链接",
@@ -15579,7 +15576,7 @@
           "failed": "无法更新 {{value0}}",
           "morePlugins": "以及另外 {{value0}} 个插件",
           "uncompared": "Orca 无法将其与你批准的版本进行比较",
-          "held": "{{value0}} 在你审核后发生了变化，因此正在 设置 → 插件 中等待你审核"
+          "held": "{{value0}} 在你审核后发生了变化，因此正在 插件 中等待你审核"
         },
         "PluginInstallTrustDialog": {
           "titleFolder": "请确认你信任此文件夹",

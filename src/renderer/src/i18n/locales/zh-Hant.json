@@ -1154,7 +1154,6 @@
         "app": "應用程式"
       },
       "general": "一般",
-      "plugins": "外掛",
       "agents": "代理程式",
       "chatVoice": "聊天與語音",
       "bots": "機器人",
@@ -4883,8 +4882,6 @@
         "projectHostsSummary": "{{value0}} 個主機",
         "linearTitle": "Linear",
         "linearDescription": "Linear 在 Orca 中的工作方式、設定清單、代理程式技能和提示詞範例。",
-        "pluginsTitle": "外掛",
-        "pluginsDescription": "安裝和管理 Orca 外掛。",
         "tasksDescription": "連線供應商、安裝 Linear 技能並選擇要在任務中顯示的內容。",
         "artifactsTitle": "成品",
         "artifactsDescription": "與團隊分享 HTML 和 Markdown 檔案，並管理公開連結。",
@@ -16536,7 +16533,7 @@
           "failed": "無法更新 {{value0}}",
           "morePlugins": "以及另外 {{value0}} 個外掛程式",
           "uncompared": "Orca 無法將其與你核准的版本比較。",
-          "held": "{{value0}} 在你審查後有所變更，因此正在「設定 → 外掛」中等待你審查。"
+          "held": "{{value0}} 在你審查後有所變更，因此正在「外掛」中等待你審查。"
         },
         "PluginThemeUseNow": {
           "assignedLight": "已將 {{value0}} 設為淺色主題",

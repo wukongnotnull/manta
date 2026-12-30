@@ -11,7 +11,6 @@ import {
   Network,
   Palette,
   Plug,
-  PuzzlePiece as Puzzle,
   HardDrives as Server,
   Gear as Settings,
   ShareNetwork as Share2,
@@ -35,10 +34,7 @@ const MOCK_GROUPS = [
   {
     id: 'top',
     title: null,
-    sections: [
-      { id: 'general', title: 'General', icon: Settings },
-      { id: 'plugins', title: 'Plugins', icon: Puzzle, badge: 'Alpha' }
-    ]
+    sections: [{ id: 'general', title: 'General', icon: Settings }]
   },
   {
     id: 'agents',

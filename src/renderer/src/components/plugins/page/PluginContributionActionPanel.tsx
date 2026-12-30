@@ -2,16 +2,19 @@ import type { PluginHostPanel } from '../../../../../shared/plugins/plugin-list-
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { Button } from '../../ui/button'
-import { pluginPanelUnavailableReason } from './plugin-contribution-action-availability'
+import {
+  leavePluginsForWorkspace,
+  pluginPanelUnavailableReason
+} from './plugin-contribution-action-availability'
 
-/** Leaves Settings for the workspace it came from and reveals the panel there. */
+/** Leaves Plugins for the workspace it came from and reveals the panel there. */
 export function openPluginPanelFromSettings(panel: Pick<PluginHostPanel, 'tabKey'>): void {
   const state = useAppStore.getState()
   // Why re-check: the store may have moved on since this rendered.
   if (pluginPanelUnavailableReason(state)) {
     return
   }
-  state.closeSettingsPage()
+  leavePluginsForWorkspace(state)
   state.setRightSidebarTab(panel.tabKey)
   state.setRightSidebarOpen(true)
 }
