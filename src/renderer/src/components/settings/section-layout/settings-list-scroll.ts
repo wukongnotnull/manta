@@ -56,63 +56,6 @@ export function revealInSettingsList(target: HTMLElement, boundary?: HTMLElement
   }
 }
 
-/**
- * How far to scroll so a section's top sits at its scroll margin and the target is fully shown, with
- * the edge padding below the target when that still leaves the section's top on screen.
- * Positions are relative to the scroller's top edge.
- */
-export function settingsSectionRevealDelta({
-  sectionTop,
-  sectionMarginTop,
-  targetBottom,
-  viewHeight
-}: {
-  sectionTop: number
-  sectionMarginTop: number
-  targetBottom: number | null
-  viewHeight: number
-}): number {
-  const delta = sectionTop - sectionMarginTop
-  if (targetBottom === null) {
-    return delta
-  }
-  // Where the target's bottom lands once the section sits at its margin.
-  const bottom = targetBottom - delta
-  const padded = bottom - (viewHeight - SETTINGS_REVEAL_EDGE_PADDING)
-  if (padded <= 0) {
-    return delta
-  }
-  // The padding is preferred room, not worth losing the heading: stop once the section reaches the top,
-  // unless the target itself would still be cut off there.
-  const keepsHeading = sectionMarginTop
-  const showsTarget = bottom - viewHeight
-  return delta + (showsTarget <= keepsHeading ? Math.min(padded, keepsHeading) : padded)
-}
-
-// Brings a section's top into view, then scrolls further only if the target would still be hidden,
-// so the section heading stays on screen whenever both fit.
-export function scrollSettingsSectionToTarget(
-  section: HTMLElement,
-  target: HTMLElement | null,
-  behavior: ScrollBehavior
-): void {
-  if (target) {
-    revealInSettingsList(target, section)
-  }
-  const scroller = findVerticalScroller(section)
-  if (!scroller) {
-    return
-  }
-  const viewTop = scroller.getBoundingClientRect().top
-  const delta = settingsSectionRevealDelta({
-    sectionTop: section.getBoundingClientRect().top - viewTop,
-    sectionMarginTop: Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0,
-    targetBottom: target ? target.getBoundingClientRect().bottom - viewTop : null,
-    viewHeight: scroller.clientHeight
-  })
-  scroller.scrollTo({ top: scroller.scrollTop + delta, behavior })
-}
-
 export function syncSettingsScrollFade(scroller: HTMLElement): void {
   const above = scroller.scrollTop > 1
   const below = scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1
