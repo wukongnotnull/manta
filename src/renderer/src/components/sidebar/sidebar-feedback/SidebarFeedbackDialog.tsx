@@ -40,7 +40,7 @@ import { appStoreActions } from '@/store/actions'
 
 const GITHUB_ISSUES_URL = 'https://github.com/wukongnotnull/manta/issues/'
 const DISCORD_URL = 'https://discord.gg/fzjDKHxv8Q'
-const X_URL = 'https://x.com/orca_build'
+const X_URL = 'https://x.com/wukongnotnull'
 
 type SubmitIdentity = {
   githubLogin: string | null
