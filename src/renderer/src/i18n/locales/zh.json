@@ -651,7 +651,7 @@
       "chatRuntime": "聊天运行时",
       "chatChoiceTitle": "以聊天或 CLI 打开",
       "chatChoiceDescription": "选择每个智能体以聊天还是其 CLI 打开。",
-      "defaultSurfaceTitle": "智能体打开方式",
+      "defaultSurfaceTitle": "默认智能体打开方式",
       "defaultSurfaceDescription": "这台电脑上智能体的默认打开方式",
       "defaultSurfaceNowChat": "智能体现在以聊天方式打开",
       "defaultSurfaceNowTerminal": "智能体现在在终端中打开",

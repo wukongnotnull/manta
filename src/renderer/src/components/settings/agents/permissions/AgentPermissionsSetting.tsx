@@ -4,6 +4,8 @@ import { i18n } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../ui/tooltip'
+import { SettingsRow } from '../../form-controls/SettingsFormControls'
+import { AGENT_PERMISSIONS_SECTION_ID } from '../agents-search'
 import { AgentPermissionModeMenu } from './AgentPermissionModeMenu'
 import { agentPermissionModeLabel } from './agent-permission-mode-label'
 
@@ -90,68 +92,69 @@ export function AgentPermissionsSetting(props: AgentPermissionsSettingProps): Re
   const title = t('auto.components.settings.AgentsPane.9f30095d49', 'Agent permissions')
   const showOthers = mode === 'auto' && onChangeNonAuto !== undefined
   return (
-    <section className="flex items-start justify-between gap-3">
-      <div className="min-w-0 flex-1 space-y-1">
-        <h3 className="text-sm font-semibold">{title}</h3>
-        <p className="text-xs text-muted-foreground">
-          <AgentPermissionsDescription {...props} />
-        </p>
-        {!autoSupported ? (
-          <p className="text-xs text-muted-foreground">
+    <SettingsRow
+      id={AGENT_PERMISSIONS_SECTION_ID}
+      label={title}
+      description={<AgentPermissionsDescription {...props} />}
+      note={
+        autoSupported ? null : (
+          <p className="text-settings-detail leading-relaxed text-muted-foreground">
             {t(
               'settings.agents.autoUnsupported',
               'Approve for me needs a newer Orca on this host.'
             )}
           </p>
-        ) : null}
-      </div>
-      <div className="flex shrink-0 flex-col items-end">
-        <AgentPermissionModeMenu
-          mode={mode}
-          onChange={onChange}
-          label={title}
-          autoAvailable
-          autoDisabled={!autoSupported}
-        />
-        {/* Keep mounted for animation; inert excludes hidden controls from focus and accessibility. */}
-        <div
-          inert={!showOthers}
-          aria-hidden={!showOthers}
-          className={cn(
-            'grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none',
-            showOthers ? 'grid-rows-[1fr]' : 'grid-rows-[0fr] delay-100'
-          )}
-        >
-          <div className="min-h-0 overflow-hidden">
-            {/* Fade after opening and before closing so content never appears half-clipped. */}
-            <div
-              className={cn(
-                'flex items-center gap-2 whitespace-nowrap pt-1.5 transition-[opacity,translate] ease-out motion-reduce:transition-none',
-                showOthers
-                  ? 'translate-y-0 opacity-100 delay-100 duration-150'
-                  : '-translate-y-1 opacity-0 duration-100'
-              )}
-            >
-              <span className="text-xs text-muted-foreground">
-                {t('settings.agents.otherAgentsPermissions', 'Other agents')}
-              </span>
-              <AgentPermissionModeMenu
-                mode={nonAutoMode ?? 'mixed'}
-                onChange={(next) => {
-                  if ((next === 'manual' || next === 'yolo') && onChangeNonAuto) {
-                    onChangeNonAuto(next)
-                  }
-                }}
-                label={t(
-                  'settings.agents.otherAgentsPermissionsLabel',
-                  'Permissions for other agents'
+        )
+      }
+      control={
+        <div className="flex flex-col items-end">
+          <AgentPermissionModeMenu
+            mode={mode}
+            onChange={onChange}
+            label={title}
+            autoAvailable
+            autoDisabled={!autoSupported}
+          />
+          {/* Keep mounted for animation; inert excludes hidden controls from focus and accessibility. */}
+          <div
+            inert={!showOthers}
+            aria-hidden={!showOthers}
+            className={cn(
+              'grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none',
+              showOthers ? 'grid-rows-[1fr]' : 'grid-rows-[0fr] delay-100'
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              {/* Fade after opening and before closing so content never appears half-clipped. */}
+              <div
+                className={cn(
+                  'flex items-center gap-2 whitespace-nowrap pt-1.5 transition-[opacity,translate] ease-out motion-reduce:transition-none',
+                  showOthers
+                    ? 'translate-y-0 opacity-100 delay-100 duration-150'
+                    : '-translate-y-1 opacity-0 duration-100'
                 )}
-                autoAvailable={false}
-              />
+              >
+                <span className="text-xs text-muted-foreground">
+                  {t('settings.agents.otherAgentsPermissions', 'Other agents')}
+                </span>
+                <AgentPermissionModeMenu
+                  mode={nonAutoMode ?? 'mixed'}
+                  onChange={(next) => {
+                    if ((next === 'manual' || next === 'yolo') && onChangeNonAuto) {
+                      onChangeNonAuto(next)
+                    }
+                  }}
+                  label={t(
+                    'settings.agents.otherAgentsPermissionsLabel',
+                    'Permissions for other agents'
+                  )}
+                  autoAvailable={false}
+                />
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      }
+    />
   )
 }

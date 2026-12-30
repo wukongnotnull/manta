@@ -1843,7 +1843,7 @@
       "chatRuntime": "Chat runtime",
       "chatChoiceTitle": "Open as chat or CLI",
       "chatChoiceDescription": "Open each agent in chat or its CLI.",
-      "defaultSurfaceTitle": "Open agents as",
+      "defaultSurfaceTitle": "Default way to open agents",
       "defaultSurfaceDescription": "The default for agents on this computer.",
       "defaultSurfaceNowChat": "Agents now open as chats",
       "defaultSurfaceNowTerminal": "Agents now open in the terminal",

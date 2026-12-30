@@ -1808,7 +1808,7 @@
       "chatRuntime": "Среда чата",
       "chatChoiceTitle": "Открывать как чат или CLI",
       "chatChoiceDescription": "Открывайте каждого агента в чате или его CLI.",
-      "defaultSurfaceTitle": "Открывать агентов как",
+      "defaultSurfaceTitle": "Открывать агентов по умолчанию как",
       "defaultSurfaceDescription": "Вариант по умолчанию для агентов на этом компьютере.",
       "defaultSurfaceNowChat": "Агенты теперь открываются в виде чатов",
       "defaultSurfaceNowTerminal": "Агенты теперь открываются в терминале",

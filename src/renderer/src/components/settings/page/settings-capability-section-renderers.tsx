@@ -2,6 +2,7 @@ import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client
 import { AccountsPane } from '../accounts/AccountsPane'
 import { getProviderAccountsOwnerKey } from '@/runtime/provider-accounts/observations/runtime-provider-accounts-client'
 import { AgentsPane } from '../agents/AgentsPane'
+import { AgentLaunchDefaultsLeadingRowContext } from '../agents/launch/AgentLaunchDefaultsGroup'
 import { AgentDefaultSurfaceSection } from '../agents/surfaces/AgentDefaultSurfaceSection'
 import { ComputerUsePane } from '../computer-use/ComputerUsePane'
 import { LinearAgentSkillPane } from '../skills/linear/LinearAgentSkillPane'
@@ -34,23 +35,28 @@ export function renderAgentsSettingsSection(
       {view.isSectionMounted('agents') ? (
         <div className="space-y-10">
           {/* A web page's server is set from a desktop; its caption names "this computer". */}
-          {model.showDesktopOnlySettings || model.settingsHostScope.target.kind === 'local' ? (
-            <AgentDefaultSurfaceSection
-              key={runtimeTargetEnvironmentId(model.settingsHostScope.target) ?? 'local'}
+          <AgentLaunchDefaultsLeadingRowContext
+            value={
+              model.showDesktopOnlySettings || model.settingsHostScope.target.kind === 'local' ? (
+                <AgentDefaultSurfaceSection
+                  key={runtimeTargetEnvironmentId(model.settingsHostScope.target) ?? 'local'}
+                  settings={model.settings}
+                  hostScope={model.settingsHostScope}
+                />
+              ) : null
+            }
+          >
+            <AgentsPane
               settings={model.settings}
+              updateSettings={model.updateSettings}
               hostScope={model.settingsHostScope}
+              showDeleteAgentHistory
+              wslSupportedPlatform={terminal.localWslSupportedPlatform}
+              wslAvailable={terminal.localWindowsRuntimeCapabilities.wslAvailable}
+              wslDistros={terminal.localWindowsRuntimeCapabilities.wslDistros}
+              wslCapabilitiesLoading={terminal.localWindowsRuntimeCapabilities.isLoading}
             />
-          ) : null}
-          <AgentsPane
-            settings={model.settings}
-            updateSettings={model.updateSettings}
-            hostScope={model.settingsHostScope}
-            showDeleteAgentHistory
-            wslSupportedPlatform={terminal.localWslSupportedPlatform}
-            wslAvailable={terminal.localWindowsRuntimeCapabilities.wslAvailable}
-            wslDistros={terminal.localWindowsRuntimeCapabilities.wslDistros}
-            wslCapabilitiesLoading={terminal.localWindowsRuntimeCapabilities.isLoading}
-          />
+          </AgentLaunchDefaultsLeadingRowContext>
         </div>
       ) : null}
     </SettingsSection>

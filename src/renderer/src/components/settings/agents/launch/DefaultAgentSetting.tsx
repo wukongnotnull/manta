@@ -12,6 +12,8 @@ import {
   SelectTrigger,
   SelectValue
 } from '../../../ui/select'
+import { SettingsRow } from '../../form-controls/SettingsFormControls'
+import { AGENT_DEFAULT_SECTION_ID } from './default-agent-search'
 import {
   DEFAULT_AGENT_AUTO_VALUE,
   DEFAULT_AGENT_BLANK_VALUE,
@@ -67,42 +69,44 @@ export function DefaultAgentSetting({
   })
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <h3 id={labelId} className="text-sm font-semibold">
-        {title}
-      </h3>
-      <Select
-        value={loading ? '' : selectValue}
-        disabled={loading}
-        onValueChange={(next) => onChange(selectValueToDefaultTuiAgent(next))}
-      >
-        <SelectTrigger size="sm" aria-labelledby={labelId} className="w-52 max-w-full">
-          {loading ? <span className="h-4" /> : <SelectValue />}
-        </SelectTrigger>
-        <SelectContent position="popper" align="end">
-          <SelectItem value={DEFAULT_AGENT_AUTO_VALUE}>
-            <DefaultAgentOptionLabel
-              icon={<Sparkles className="size-3.5" />}
-              label={t('settings.agents.defaultAgentAuto', 'Auto')}
-            />
-          </SelectItem>
-          <SelectItem value={DEFAULT_AGENT_BLANK_VALUE}>
-            <DefaultAgentOptionLabel
-              icon={<Terminal className="size-3.5" />}
-              label={t('auto.components.agent.AgentCombobox.986f946354', 'Blank Terminal')}
-            />
-          </SelectItem>
-          {options.length > 0 ? <SelectSeparator /> : null}
-          {options.map((agent) => (
-            <SelectItem key={agent.id} value={agent.id}>
+    <SettingsRow
+      id={AGENT_DEFAULT_SECTION_ID}
+      labelId={labelId}
+      label={title}
+      control={
+        <Select
+          value={loading ? '' : selectValue}
+          disabled={loading}
+          onValueChange={(next) => onChange(selectValueToDefaultTuiAgent(next))}
+        >
+          <SelectTrigger size="sm" aria-labelledby={labelId} className="w-52 max-w-full">
+            {loading ? <span className="h-4" /> : <SelectValue />}
+          </SelectTrigger>
+          <SelectContent position="popper" align="end">
+            <SelectItem value={DEFAULT_AGENT_AUTO_VALUE}>
               <DefaultAgentOptionLabel
-                icon={<AgentVariantIcon agent={agent.id} size={14} />}
-                label={agent.label}
+                icon={<Sparkles className="size-3.5" />}
+                label={t('settings.agents.defaultAgentAuto', 'Auto')}
               />
             </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
+            <SelectItem value={DEFAULT_AGENT_BLANK_VALUE}>
+              <DefaultAgentOptionLabel
+                icon={<Terminal className="size-3.5" />}
+                label={t('auto.components.agent.AgentCombobox.986f946354', 'Blank Terminal')}
+              />
+            </SelectItem>
+            {options.length > 0 ? <SelectSeparator /> : null}
+            {options.map((agent) => (
+              <SelectItem key={agent.id} value={agent.id}>
+                <DefaultAgentOptionLabel
+                  icon={<AgentVariantIcon agent={agent.id} size={14} />}
+                  label={agent.label}
+                />
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      }
+    />
   )
 }

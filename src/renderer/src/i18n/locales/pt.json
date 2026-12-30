@@ -2754,7 +2754,7 @@
       "chatRuntime": "Runtime de chat",
       "chatChoiceTitle": "Abrir como chat ou CLI",
       "chatChoiceDescription": "Abra cada agente no chat ou na CLI dele.",
-      "defaultSurfaceTitle": "Abrir agentes como",
+      "defaultSurfaceTitle": "Abrir agentes por padrão como",
       "defaultSurfaceDescription": "O padrão para os agentes neste computador.",
       "defaultSurfaceNowChat": "Os agentes agora abrem como chats",
       "defaultSurfaceNowTerminal": "Os agentes agora abrem no terminal",

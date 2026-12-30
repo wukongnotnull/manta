@@ -16,6 +16,7 @@ import {
   AgentLaunchSettingsCatalog,
   type AgentPermissionsRenderer
 } from './AgentLaunchSettingsCatalog'
+import { AgentLaunchDefaultsUnavailable } from './AgentLaunchDefaultsGroup'
 import { AgentLaunchSettingsLoading } from './AgentLaunchSettingsLoading'
 import { HostAgentLaunchSettings } from './HostAgentLaunchSettings'
 import { SettingsHostScopeUnavailableNotice } from '../../host-scope/SettingsHostScopePicker'
@@ -61,7 +62,9 @@ export function AgentLaunchSettingsSection({
           renderPermissions={renderPermissions}
         />
       ) : !hostScope.available ? (
-        <SettingsHostScopeUnavailableNotice />
+        <AgentLaunchDefaultsUnavailable>
+          <SettingsHostScopeUnavailableNotice />
+        </AgentLaunchDefaultsUnavailable>
       ) : (
         <AgentLaunchSettingsLoading />
       )}

@@ -96,7 +96,7 @@ export function AgentDefaultSurfaceSection({
       onError: agentSettingsSaveFailed
     })
   }
-  const title = t('settings.agents.defaultSurfaceTitle', 'Open agents as')
+  const title = t('settings.agents.defaultSurfaceTitle', 'Default way to open agents')
   if (presentation === 'switch') {
     return (
       <SettingsGroup>
@@ -147,33 +147,33 @@ export function AgentDefaultSurfaceSection({
     choose(next)
   }
   return (
-    <div id={AGENT_DEFAULT_SURFACE_SECTION_ID} className="scroll-mt-8" aria-busy={pending}>
-      <SettingsGroup>
-        <SettingsRow
-          label={title}
-          description={description}
-          control={
-            <SettingsSegmentedControl<AgentDefaultSurface | ''>
-              size="sm"
-              value={surface ?? ''}
-              onChange={selectSurface}
-              ariaLabel={title}
-              options={[
-                {
-                  value: 'chat',
-                  label: t('settings.agents.defaultOpensAsChat', 'Chat'),
-                  disabled: pending
-                },
-                {
-                  value: 'terminal',
-                  label: t('settings.agents.defaultOpensAsCli', 'CLI'),
-                  disabled: pending
-                }
-              ]}
-            />
-          }
-        />
-      </SettingsGroup>
-    </div>
+    <SettingsRow
+      id={AGENT_DEFAULT_SURFACE_SECTION_ID}
+      className="scroll-mt-8"
+      label={title}
+      description={description}
+      control={
+        <div aria-busy={pending} className="flex">
+          <SettingsSegmentedControl<AgentDefaultSurface | ''>
+            size="sm"
+            value={surface ?? ''}
+            onChange={selectSurface}
+            ariaLabel={title}
+            options={[
+              {
+                value: 'chat',
+                label: t('settings.agents.defaultOpensAsChat', 'Chat'),
+                disabled: pending
+              },
+              {
+                value: 'terminal',
+                label: t('settings.agents.defaultOpensAsCli', 'CLI'),
+                disabled: pending
+              }
+            ]}
+          />
+        </div>
+      }
+    />
   )
 }

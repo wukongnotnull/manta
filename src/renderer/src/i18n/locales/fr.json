@@ -1289,7 +1289,7 @@
       "chatRuntime": "Environnement de chat",
       "chatChoiceTitle": "Ouvrir en chat ou en CLI",
       "chatChoiceDescription": "Ouvrez chaque agent en chat ou dans sa CLI.",
-      "defaultSurfaceTitle": "Ouvrir les agents en",
+      "defaultSurfaceTitle": "Ouvrir les agents par défaut en",
       "defaultSurfaceDescription": "Le choix par défaut pour les agents sur cet ordinateur.",
       "defaultSurfaceNowChat": "Les agents s'ouvrent désormais en chat",
       "defaultSurfaceNowTerminal": "Les agents s'ouvrent désormais dans le terminal",

@@ -1709,7 +1709,7 @@
       "chatRuntime": "Chat-Laufzeit",
       "chatChoiceTitle": "Als Chat oder CLI öffnen",
       "chatChoiceDescription": "Jeden Agenten im Chat oder in seiner CLI öffnen.",
-      "defaultSurfaceTitle": "Agenten öffnen als",
+      "defaultSurfaceTitle": "Agenten standardmäßig öffnen als",
       "defaultSurfaceDescription": "Die Standardeinstellung für Agenten auf diesem Computer.",
       "defaultSurfaceNowChat": "Agenten öffnen sich jetzt als Chats",
       "defaultSurfaceNowTerminal": "Agenten öffnen sich jetzt im Terminal",

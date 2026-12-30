@@ -1709,7 +1709,7 @@
       "chatRuntime": "Sohbet çalışma ortamı",
       "chatChoiceTitle": "Sohbet veya CLI olarak aç",
       "chatChoiceDescription": "Her ajanı sohbette veya kendi CLI'ında açın.",
-      "defaultSurfaceTitle": "Ajanları şu şekilde aç",
+      "defaultSurfaceTitle": "Ajanları varsayılan olarak şu şekilde aç",
       "defaultSurfaceDescription": "Bu bilgisayardaki ajanlar için varsayılan.",
       "defaultSurfaceNowChat": "Ajanlar artık sohbet olarak açılıyor",
       "defaultSurfaceNowTerminal": "Ajanlar artık terminalde açılıyor",

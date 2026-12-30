@@ -653,7 +653,7 @@
       "chatRuntime": "チャットランタイム",
       "chatChoiceTitle": "チャットまたは CLI で開く",
       "chatChoiceDescription": "各 Agent をチャットまたは CLI で開きます。",
-      "defaultSurfaceTitle": "Agent の開き方",
+      "defaultSurfaceTitle": "Agent のデフォルトの開き方",
       "defaultSurfaceDescription": "このコンピューター上の Agent の既定の開き方です。",
       "defaultSurfaceNowChat": "Agent はチャットとして開くようになりました",
       "defaultSurfaceNowTerminal": "Agent はターミナルで開くようになりました",

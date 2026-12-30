@@ -1760,7 +1760,7 @@
       "chatRuntime": "聊天執行環境",
       "chatChoiceTitle": "以聊天或 CLI 開啟",
       "chatChoiceDescription": "以聊天或 CLI 開啟各代理程式。",
-      "defaultSurfaceTitle": "代理程式開啟方式",
+      "defaultSurfaceTitle": "預設代理程式開啟方式",
       "defaultSurfaceDescription": "這台電腦上代理程式的預設開啟方式。",
       "defaultSurfaceNowChat": "代理程式現在會以聊天方式開啟",
       "defaultSurfaceNowTerminal": "代理程式現在會在終端機中開啟",

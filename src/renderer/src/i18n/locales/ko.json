@@ -654,7 +654,7 @@
       "chatRuntime": "채팅 런타임",
       "chatChoiceTitle": "채팅 또는 CLI로 열기",
       "chatChoiceDescription": "각 에이전트를 채팅 또는 CLI로 엽니다.",
-      "defaultSurfaceTitle": "에이전트 열기 방식",
+      "defaultSurfaceTitle": "기본 에이전트 열기 방식",
       "defaultSurfaceDescription": "이 컴퓨터에서 에이전트를 여는 기본 방식입니다.",
       "defaultSurfaceNowChat": "이제 에이전트가 채팅으로 열립니다",
       "defaultSurfaceNowTerminal": "이제 에이전트가 터미널에서 열립니다",

@@ -1,6 +1,8 @@
 import { useTranslate } from '../../../../i18n/use-translate'
 import type { AgentPermissionChoice } from '../../../../../../shared/agent-launch/permissions/tui-agent-permission-choice'
 import { CaretDown as ChevronDown } from '@phosphor-icons/react'
+import { SettingsRow } from '../../form-controls/SettingsFormControls'
+import { AGENT_PERMISSIONS_SECTION_ID } from '../agents-search'
 import { Button } from '../../../ui/button'
 import {
   DropdownMenu,
@@ -35,9 +37,64 @@ export function AllAgentsPermissionSetting({
     'Permissions for other agents'
   )
   return (
-    <section className="space-y-1">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h3 className="text-sm font-semibold">{title}</h3>
+    <SettingsRow
+      id={AGENT_PERMISSIONS_SECTION_ID}
+      label={title}
+      description={t(
+        'settings.agents.permissionsChoiceExplanation',
+        'Set what agents can do without asking. Override individual agents below.'
+      )}
+      note={
+        choice === 'auto' ? (
+          <div className="flex items-center gap-2 pt-2">
+            <span className="text-xs text-muted-foreground">
+              {t('settings.agents.permissionWithoutAuto', 'Agents without Approve for me')}
+            </span>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="xs"
+                  aria-label={withoutAutoTitle}
+                  className="min-w-0 max-w-full"
+                >
+                  {withoutAutoChoice === null ? (
+                    <span className="truncate">
+                      {t('settings.agents.permissionMixed', 'Mixed')}
+                    </span>
+                  ) : (
+                    <AgentPermissionChoiceName
+                      choice={withoutAutoChoice}
+                      ownLabel={ownLabel}
+                      truncate
+                    />
+                  )}
+                  <ChevronDown className="size-3 shrink-0" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                collisionPadding={8}
+                className="w-72 max-w-(--radix-dropdown-menu-content-available-width)"
+              >
+                <DropdownMenuRadioGroup
+                  aria-label={withoutAutoTitle}
+                  value={withoutAutoChoice ?? ''}
+                >
+                  <AgentPermissionChoiceItems
+                    choices={['full-access', 'own']}
+                    ownLabel={ownLabel}
+                    chatOwnSupported={chatOwnSupported}
+                    onSelect={onChangeWithoutAuto}
+                  />
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        ) : null
+      }
+      control={
         <DropdownMenu>
           <DropdownMenuTrigger asChild disabled={choice === null}>
             <Button
@@ -56,7 +113,7 @@ export function AllAgentsPermissionSetting({
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            align="start"
+            align="end"
             collisionPadding={8}
             className="w-72 max-w-(--radix-dropdown-menu-content-available-width)"
           >
@@ -70,56 +127,7 @@ export function AllAgentsPermissionSetting({
             </DropdownMenuRadioGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-      </div>
-      <p className="text-xs text-muted-foreground">
-        {t(
-          'settings.agents.permissionsChoiceExplanation',
-          'Set what agents can do without asking. Override individual agents below.'
-        )}
-      </p>
-      {choice === 'auto' ? (
-        <div className="flex items-center gap-2 pt-1">
-          <span className="text-xs text-muted-foreground">
-            {t('settings.agents.permissionWithoutAuto', 'Agents without Approve for me')}
-          </span>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                type="button"
-                variant="outline"
-                size="xs"
-                aria-label={withoutAutoTitle}
-                className="min-w-0 max-w-full"
-              >
-                {withoutAutoChoice === null ? (
-                  <span className="truncate">{t('settings.agents.permissionMixed', 'Mixed')}</span>
-                ) : (
-                  <AgentPermissionChoiceName
-                    choice={withoutAutoChoice}
-                    ownLabel={ownLabel}
-                    truncate
-                  />
-                )}
-                <ChevronDown className="size-3 shrink-0" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="start"
-              collisionPadding={8}
-              className="w-72 max-w-(--radix-dropdown-menu-content-available-width)"
-            >
-              <DropdownMenuRadioGroup aria-label={withoutAutoTitle} value={withoutAutoChoice ?? ''}>
-                <AgentPermissionChoiceItems
-                  choices={['full-access', 'own']}
-                  ownLabel={ownLabel}
-                  chatOwnSupported={chatOwnSupported}
-                  onSelect={onChangeWithoutAuto}
-                />
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      ) : null}
-    </section>
+      }
+    />
   )
 }

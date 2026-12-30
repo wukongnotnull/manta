@@ -169,7 +169,7 @@ const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
   },
   {
     targetSectionId: AGENT_DEFAULT_SURFACE_SECTION_ID,
-    title: translate('settings.agents.defaultSurfaceTitle', 'Open agents as'),
+    title: translate('settings.agents.defaultSurfaceTitle', 'Default way to open agents'),
     description: translate(
       'settings.agents.defaultSurfaceDescription',
       'The default for agents on this computer.'
