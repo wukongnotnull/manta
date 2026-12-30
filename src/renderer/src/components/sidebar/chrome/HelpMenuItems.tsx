@@ -29,7 +29,6 @@ import { openHelpLink } from './help-link-open'
 import type { HelpMenuDividers } from './help-menu-controller'
 import { appStoreActions } from '@/store/actions'
 
-const DOCS_URL = 'https://orca.dev/docs'
 const CHANGELOG_URL = 'https://github.com/wukongnotnull/manta/releases'
 const GITHUB_URL = 'https://github.com/wukongnotnull/manta'
 const X_URL = 'https://x.com/wukongnotnull'
@@ -121,11 +120,13 @@ export function HelpMenuItems({
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.4cf5b868d7', 'Send Feedback')}
         <ExternalLink className="ml-auto size-3 text-muted-foreground" />
       </DropdownMenuItem>
-      <ExternalMenuItem
-        label={t('auto.components.sidebar.SidebarSettingsHelpMenu.cdc87f897e', 'Docs')}
-        url={DOCS_URL}
-        icon={<BookOpen className="size-3.5" />}
-      />
+      <DropdownMenuItem disabled>
+        <BookOpen className="size-3.5" />
+        {t('auto.components.sidebar.SidebarSettingsHelpMenu.cdc87f897e', 'Docs')}
+        <DropdownMenuShortcut>
+          {t('auto.components.sidebar.SidebarSettingsHelpMenu.docsPlanned', 'Planned')}
+        </DropdownMenuShortcut>
+      </DropdownMenuItem>
       <ExternalMenuItem
         label={t('auto.components.sidebar.SidebarSettingsHelpMenu.5f83d86d92', 'Changelog')}
         url={CHANGELOG_URL}

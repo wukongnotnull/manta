@@ -15583,7 +15583,8 @@
           "2991a0106c": "Ajuda",
           "4e8f5710d3": "Não foi possível reiniciar o Orca.",
           "5161eef55d": "Reiniciando o Orca…",
-          "c4f8e1b72a": "X"
+          "c4f8e1b72a": "X",
+          "docsPlanned": "Planejado"
         },
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",

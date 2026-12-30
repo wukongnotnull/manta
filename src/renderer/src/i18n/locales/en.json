@@ -9577,7 +9577,8 @@
           "2991a0106c": "Help",
           "4e8f5710d3": "Couldn't restart Orca.",
           "5161eef55d": "Restarting Orca…",
-          "c4f8e1b72a": "X"
+          "c4f8e1b72a": "X",
+          "docsPlanned": "Planned"
         },
         "SidebarToolbar": {
           "87d0064026": "Workspace board moved to the bottom bar",
