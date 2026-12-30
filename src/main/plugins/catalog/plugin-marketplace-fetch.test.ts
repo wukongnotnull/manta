@@ -11,7 +11,7 @@ it('reads an orca-catalog.json saved with a UTF-8 BOM', () => {
     catalogVersion: PLUGIN_CATALOG_VERSION,
     name: 'Acme',
     owner: 'acme',
-    plugins: []
+    extensions: []
   }
   const bytes = Buffer.from(`\uFEFF${JSON.stringify(catalog)}`)
   expect(parsePluginMarketplaceIndex(PLUGIN_CATALOG_FILENAME, bytes)).toEqual({

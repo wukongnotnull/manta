@@ -1,10 +1,9 @@
 import { z } from 'zod'
-import { pluginManifestV2Object } from './plugin-manifest'
+import { MANTA_PLUGIN_MANIFEST_FILENAME, pluginManifestV2Object } from './plugin-manifest'
 import {
   MANTA_PLUGIN_CATALOG_FILENAME,
   pluginCatalogDocumentSchema
 } from '../catalog/plugin-catalog'
-import { MANTA_PLUGIN_MANIFEST_FILENAME } from './plugin-manifest'
 import { renderPluginSchemaReference } from './plugin-schema-reference-doc'
 import { renderPluginHostApiReference } from '../workers/plugin-host-api-reference-doc'
 import { renderPluginThemeTokenReference } from '../artifacts/plugin-theme-token-reference-doc'
@@ -70,14 +69,14 @@ export function pluginSchemaGeneratedFiles(): Record<string, string> {
       file: MANTA_PLUGIN_MANIFEST_FILENAME,
       schemaFile: PLUGIN_MANIFEST_SCHEMA_FILE,
       sinceNote:
-        '`Since` is the first release that reads the field; raise `engines.manta` when you target a newer Manta release.',
+        '`Since` records the upstream Orca release that first read the field. Every field works from `engines.manta` `>=0.3.15`.',
       appendix: PLUGIN_MANIFEST_POLICY_NOTES
     }),
     'docs/reference/plugin-catalog.md': renderPluginSchemaReference(catalog, {
       file: MANTA_PLUGIN_CATALOG_FILENAME,
       schemaFile: PLUGIN_CATALOG_SCHEMA_FILE,
       sinceNote:
-        '`Since` is the first release that reads the field. Older releases ignore fields they do not know.',
+        '`Since` records the upstream Orca release that first read the field. Older releases ignore fields they do not know.',
       appendix: PLUGIN_CATALOG_POLICY_NOTES
     }),
     'docs/reference/plugin-host-api.md': renderPluginHostApiReference(),

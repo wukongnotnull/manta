@@ -110,7 +110,7 @@ describe('plugin catalog re-registered under another URL spelling', () => {
           name: 'Demo',
           // Why a new version each pass: a same-byte reinstall keeps the prior lock provenance.
           version: `1.0.${version++}`,
-          engines: { orca: '>=1.0.0' },
+          engines: { manta: '>=1.0.0' },
           pluginApi: 1,
           contributes: { panels: [], commands: [], events: [] },
           capabilities: []
@@ -240,7 +240,7 @@ describe('plugin catalog re-registered under another URL spelling', () => {
           publisher: 'acme',
           name: 'Demo',
           version: '1.0.0',
-          engines: { orca: '>=1.0.0' },
+          engines: { manta: '>=1.0.0' },
           pluginApi: 1,
           contributes: { panels: [], commands: [], events: [] },
           capabilities: []
@@ -325,7 +325,7 @@ describe('plugin catalog re-registered under another URL spelling', () => {
           publisher: 'acme',
           name: 'Demo',
           version: '1.0.1',
-          engines: { orca: '>=1.0.0' },
+          engines: { manta: '>=1.0.0' },
           pluginApi: 1,
           contributes: { panels: [], commands: [], events: [] },
           capabilities: []
@@ -402,7 +402,7 @@ async function setUp(installed: typeof installedSource = installedSource): Promi
                       commit: 'c'.repeat(40),
                       contentHash: 'd'.repeat(64),
                       execution: 'data',
-                      minimumOrca: '1.0.0'
+                      minimumManta: '1.0.0'
                     }
                   ]
                 }

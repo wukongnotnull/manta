@@ -27,7 +27,6 @@ import {
   type PluginImageKind
 } from '../images/plugin-image-fields'
 import { formatPluginSchemaIssues } from '../manifest/plugin-schema-issues'
-import { PLUGIN_DERIVED_PUBLISHER_SINCE } from '../manifest/plugin-schema-field-docs'
 import {
   UNSAFE_PLUGIN_DISPLAY_TEXT_MESSAGE,
   unsafePluginDisplayTextPaths
@@ -89,7 +88,7 @@ export function pluginManifestWarnings(raw: unknown): string[] {
   }
   return [
     ...warnings,
-    `publisher is deprecated and ignored: Orca derives it from the repository owner, like a Go module path. Remove it once engines.orca is at least >=${PLUGIN_DERIVED_PUBLISHER_SINCE}; until then it must equal the repository owner`
+    'publisher is deprecated and ignored: Manta derives it from the repository owner, like a Go module path. Remove it'
   ]
 }
 

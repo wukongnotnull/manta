@@ -66,9 +66,9 @@ shows, then `orca.events.on(event, handler)` in `activate(orca)`. Fire one at th
 ## A status bar item a worker updates
 
 Declare it in `contributes.statusBarItems` (`{ "id", "text"?, "icon"?, "tone"?, "tooltip"?,
-"command"? }`, `engines.orca` `>=1.4.248`); a static item needs only `declarative`, and pressing it
+"command"? }`); a static item needs only `declarative`, and pressing it
 runs `command`, one of the plugin's own `contributes.commands`. Items sit on the right; add
-`"alignment": "left"` (`engines.orca` `>=1.4.300`) to put one at the left edge, before the usage
+`"alignment": "left"` to put one at the left edge, before the usage
 meters. From a worker, change it with
 `orca.host.call('statusBar.update', { id, text, tone, tooltip, visible })`; fields you leave out
 keep their value and `visible: false` hides it. Bind a key to the same command with
@@ -77,8 +77,8 @@ keep their value and `visible: false` hides it. Bind a key to the same command w
 
 ## Changing or refusing what Orca does (hooks)
 
-`trusted-worker` with `main`; list each hook in `contributes.hooks` (`{ "event": "terminal.send" }`)
-and set `engines.orca` to at least `>=1.4.248`. Events, results and what `next` may change are in
+`trusted-worker` with `main`; list each hook in `contributes.hooks` (`{ "event": "terminal.send" }`).
+Events, results and what `next` may change are in
 `references/host-api.md` (Hooks). Start from `ORCA plugin create <dir> --template hook`.
 
 ```ts
@@ -117,7 +117,7 @@ let the action through, so count blocks after deciding (`void orca.host.call(...
 
 A `sandboxed-ui` custom editor around a canvas or diagram library; start from
 `ORCA plugin create <dir> --template editor`. Set `"frame": "isolated"` on the editor
-(`engines.orca` `>=1.4.248`) so browser clients open the file in Source instead of a fallback.
+so browser clients open the file in Source instead of a fallback.
 There is no bundler or network: copy the library's ESM build into the plugin and map it,
 `<script type="importmap">{ "imports": { "lib": "./vendor/lib.js" } }</script>` (16 MiB a script,
 1 MiB a `.ts` file; no `eval`). For types, write a small declaration beside the copied file
@@ -174,8 +174,8 @@ replacement) need `workspace:write` and the desktop app. Panels get none.
 
 ## Replacing one of Orca's own actions
 
-Give a worker command `"replaces": "view.tasks"` (any action a declarative `action` may name;
-`engines.orca` `>=1.4.248`) and register it with `orca.commands.register`. Orca runs it when that
+Give a worker command `"replaces": "view.tasks"` (any action a declarative `action` may name)
+and register it with `orca.commands.register`. Orca runs it when that
 action fires from its shortcut, the palette or a menu, and its own action when the worker fails or
 takes over 2 s. To wrap Orca's own, call `orca.host.call('commands.run', { action: 'view.tasks' })`
 (`workspace:write`) from the command: it always runs the built-in. The person can switch the

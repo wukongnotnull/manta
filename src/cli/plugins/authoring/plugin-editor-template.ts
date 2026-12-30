@@ -1,4 +1,3 @@
-import { PLUGIN_EDITOR_FRAME_SINCE } from '../../../shared/plugins/manifest/plugin-schema-field-docs'
 import { PLUGIN_TYPES_DIR } from './plugin-type-files'
 import {
   COMMON_FILES,
@@ -76,26 +75,21 @@ export function editor(input: PluginTemplateInput): PluginTemplate {
     description:
       'Custom editor in TypeScript on the document session, with a Node test (needs --approve to load)',
     files: {
-      'orca-plugin.json': manifest(
-        input,
-        `Edits ${extension} files.`,
-        {
-          execution: 'sandboxed-ui',
-          pluginApi: 1,
-          contributes: {
-            customEditors: [
-              {
-                id: input.id,
-                title: input.name,
-                extensions: [extension],
-                entry: 'editor/main.ts',
-                frame: 'isolated'
-              }
-            ]
-          }
-        },
-        `>=${PLUGIN_EDITOR_FRAME_SINCE}`
-      ),
+      'orca-plugin.json': manifest(input, `Edits ${extension} files.`, {
+        execution: 'sandboxed-ui',
+        pluginApi: 1,
+        contributes: {
+          customEditors: [
+            {
+              id: input.id,
+              title: input.name,
+              extensions: [extension],
+              entry: 'editor/main.ts',
+              frame: 'isolated'
+            }
+          ]
+        }
+      }),
       'editor/main.ts': MAIN_TS,
       'editor/sync.ts': SYNC_TS,
       'editor/sync.test.ts': SYNC_TEST_TS,

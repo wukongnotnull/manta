@@ -18,7 +18,7 @@ const parsed = parsePluginManifest({
   id: 'entry-paths',
   name: 'Entry Paths',
   version: '1.0.0',
-  engines: { orca: '>=1.4.300' },
+  engines: { manta: '>=1.4.300' },
   pluginApi: 1,
   capabilities: [],
   contributes: {

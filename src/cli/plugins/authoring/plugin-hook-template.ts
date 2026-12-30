@@ -54,7 +54,6 @@ export function hook(input: PluginTemplateInput): PluginTemplate {
       'Worker-only hook that refuses dangerous terminal commands, with a test (needs --approve to load)',
     files: {
       'orca-plugin.json': manifest(input, 'Refuses dangerous commands sent to terminals.', {
-        engines: { manta: '>=0.3.15' },
         execution: 'trusted-worker',
         pluginApi: 1,
         main: 'src/worker.ts',

@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { pluginPanelContributionSchema } from './plugin-panel-contribution'
-import { PLUGIN_PANEL_WHEN_HIDDEN_SINCE } from '../manifest/plugin-schema-field-docs'
-import { PLUGIN_SCHEMA_NEWEST_SINCE } from '../installation/plugin-host-version'
-import { satisfiesOrcaEngineRange } from '../manifest/plugin-manifest-engine-range'
-import { pluginEngineFloor } from '../manifest/plugin-engine-floor'
 import { parsePluginManifest } from '../manifest/plugin-manifest'
 
 const panel = { id: 'player', title: 'Player', entry: 'dist/panel.html' }
@@ -16,7 +12,7 @@ function manifestWith(panels: unknown[]): Record<string, unknown> {
     id: 'player',
     name: 'Player',
     version: '1.0.0',
-    engines: { orca: `>=${PLUGIN_PANEL_WHEN_HIDDEN_SINCE}` },
+    engines: { manta: '>=0.3.15' },
     pluginApi: 1,
     contributes: { panels },
     capabilities: []
@@ -55,26 +51,5 @@ describe('panel whenHidden', () => {
       expect(parsed).toMatchObject({ ok: true })
       expect(parsed.ok && parsed.warnings).toBeUndefined()
     }
-  })
-
-  it('is read by this build', () => {
-    expect(
-      satisfiesOrcaEngineRange(PLUGIN_SCHEMA_NEWEST_SINCE, `>=${PLUGIN_PANEL_WHEN_HIDDEN_SINCE}`)
-    ).toBe(true)
-  })
-
-  it('needs the release after the published v1.4.290, which refuses the unknown key', () => {
-    expect(PLUGIN_PANEL_WHEN_HIDDEN_SINCE).toBe('1.4.291')
-    for (const whenHidden of ['keep', 'close']) {
-      expect(pluginEngineFloor(pluginPanelContributionSchema, { ...panel, whenHidden })).toEqual({
-        version: PLUGIN_PANEL_WHEN_HIDDEN_SINCE,
-        field: 'whenHidden'
-      })
-    }
-    const floorTooLow = parsePluginManifest({
-      ...manifestWith([{ ...panel, whenHidden: 'keep' }]),
-      engines: { orca: '>=1.4.290' }
-    })
-    expect(floorTooLow).toMatchObject({ ok: false })
   })
 })

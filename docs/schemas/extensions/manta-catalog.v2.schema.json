@@ -88,7 +88,7 @@
           }
         },
         "releases": {
-          "description": "Installable releases, newest first. Orca installs the first one whose `minimumOrca` it meets, so keep older releases listed when you raise `engines.orca`. At most 32.",
+          "description": "Installable releases, newest first. Manta installs the first one whose `minimumManta` it meets, so keep older releases listed when you raise `engines.manta`. At most 32.",
           "x-orca-since": "1.4.245",
           "minItems": 1,
           "maxItems": 32,

@@ -32,11 +32,8 @@ repository, lowercased (`acme` for `github.com/Acme/gleam-syntax`), so the plugi
 | A Git URL                         | the URL's owner (`.` and `_` become `-`)                     |
 | A local or development folder     | `local`                                                      |
 
-`publisher` is deprecated: Orca ignores it for catalog and Git installs. Leaving it out needs
-`engines.orca` of at least `>=1.4.246`, because older Orca requires the field and refuses a
-value that differs from the catalog's. To keep supporting older Orca, keep `publisher` and set it
-to the repository owner; `validate:plugin` warns about it either way. An install made before
-1.4.246 keeps its key, approvals and data. A local or development folder that still declares
+`publisher` is deprecated: Orca ignores it for catalog and Git installs. Leave it out;
+`validate:plugin` warns when it is present. A local or development folder that still declares
 `publisher` keeps using it until you remove it.
 
 When copying the Gleam example, also drop its `stablyai` publisher and `orca-` id prefix: both are
@@ -60,7 +57,8 @@ asked to approve:
   only after the user approves it on install. An enterprise policy to block full-access plugins
   may come later.
 
-Set `engines.orca` to the newest `Since` of any field you use, and `pluginApi` (currently `1`)
+Set `engines.manta` to the oldest Manta release you support, such as `>=0.3.15`. The `Since`
+values in the manifest reference are upstream Orca releases, so do not copy them. Set `pluginApi` (currently `1`)
 only when a panel or worker calls the host API.
 
 ### Frames: `window.orca`
@@ -114,8 +112,7 @@ Aborting the `signal` rejects the call with `cancelled`. Treat an error `code` y
 An html panel's page closes when another sidebar tab is picked or the sidebar is closed, and loads
 again when the panel is shown, so keep anything that must outlast it in storage or the worker. To
 keep the page running instead (a long form, a view that is slow to rebuild), set
-`"whenHidden": "keep"` on the panel (needs `engines.orca` `>=1.4.291`; older releases refuse the
-manifest, and a strict manifest has no fallback). A `components` panel ignores `"keep"`, with a
+`"whenHidden": "keep"` on the panel. A `components` panel ignores `"keep"`, with a
 warning. It is a hint, not a promise: Orca keeps only a few hidden pages and still closes one to make
 room for another, after it stays hidden for a long time, or when the plugin changes, is disabled or
 its page crashes.
@@ -141,7 +138,7 @@ before, the person's OK in an Orca prompt that shows the URL (they can always al
 With isolated frames, scripts may be TypeScript or JSX with no build step: `<script type="module"
 src="app.tsx">` loads `app.tsx` transpiled, with its relative imports resolved, as described in
 [No build step](plugin-declarative-ui.md#no-build-step). A panel or custom editor `entry` may itself
-be a `.ts` or `.tsx` module (needs `engines.orca` `>=1.4.246`); Orca then serves a page that loads
+be a `.ts` or `.tsx` module; Orca then serves a page that loads
 it, with an empty `<div id="root">`. Only components panels get JSX for `orca`; a frame that
 uses JSX must bring its own runtime as relative files.
 
@@ -181,8 +178,8 @@ host still checks each call. In `agent.status.changed`, `state` and `mainAgent.s
 and `done`. Every event's payload is in the [host API reference](plugin-host-api.md#events).
 
 A worker command can take over one of Orca's own actions with `"replaces": "<action>"` in
-`contributes.commands` (the same actions a declarative `action` may name; `engines.orca`
-`>=1.4.248`). When that action fires from its shortcut, the palette or a menu, Orca runs the
+`contributes.commands` (the same actions a declarative `action` may name).
+When that action fires from its shortcut, the palette or a menu, Orca runs the
 command instead; if the worker fails or has not answered within 2 seconds, Orca runs its own. To
 wrap Orca's own, the command calls `orca.host.call('commands.run', { action })`, which always
 runs the built-in, never a replacement. The
@@ -209,8 +206,8 @@ To call a worker's `orca.panels.handle(name, …)` handler without opening its p
 prints `{ pluginKey, name, result }`. A handler failure exits `1` with `plugin_request_failed` and
 the worker's code (`unknown_method`, `timeout`, ...) in `error.data.requestCode`.
 
-A worker's `main` is an ES module: `.js`/`.mjs`, or `.ts`/`.mts` with no build step (needs
-`engines.orca` `>=1.4.246`). Orca transpiles TypeScript files in your plugin folder as Node loads
+A worker's `main` is an ES module: `.js`/`.mjs`, or `.ts`/`.mts` with no build step.
+Orca transpiles TypeScript files in your plugin folder as Node loads
 them, keeping line numbers, so stack traces point at your `.ts` lines; enums and parameter
 properties work too. JSX does not (no `.tsx` worker files). Relative imports resolve as in frames:
 `./util`, `./util.js` and `./util.ts` all find `util.ts`, and `./store` finds `store/index.ts`.
@@ -358,7 +355,7 @@ the buffer, dirty state, saving, the external-change banner, read-only tabs and 
 paired host) files; the frame only gets the document, never a path. Editor and panel plugins are
 trusted code, and an editor can read every file it opens, so install ones you trust.
 
-Set `"frame": "isolated"` (needs `engines.orca` `>=1.4.248`) for an editor that needs the
+Set `"frame": "isolated"` for an editor that needs the
 desktop app's isolated frame, such as one that loads a large library. Browser clients, and the
 desktop app with isolated frames switched off, then never run it in the fallback frame: the file
 opens in Source with "This editor needs the Orca desktop app". The default, `any`, runs wherever
@@ -685,7 +682,7 @@ scaffolds a plugin that passes these checks, and `orca plugin inspect <dir>` sho
 allowed to do and its content hash.
 
 This runs the manifest checks Orca runs, strictly: unknown keys, limits, contributions beyond the
-execution profile, an `engines.orca` too low for the fields used, and that every file the
+execution profile, a malformed `engines.manta`, and that every file the
 manifest names (icon, panel and editor entries, themes, syntaxes, translations, templates)
 exists inside the plugin and fits its size limit. On a catalog it also
 checks that listed images exist and fit. It warns when the manifest still declares the deprecated
@@ -697,10 +694,9 @@ imports and `<script src>` files, literal `orca.host.call('name')` names only, a
 them; comments are ignored). A call fails the check when this Orca has no such method
 (unreleased or misspelled), unless the plugin calls `orca.host.has` anywhere, or when it is
 still proposed, unless the plugin checks that name with a literal `orca.host.has('name')`; then
-it is a warning. A method newer than your
-`engines.orca` or one that surface cannot call is a warning, because a text scan cannot see
-guards or which code a surface runs: raise `engines.orca` to the release it names, or guard the
-call with `orca.host.has(name)`. Guards count plugin-wide, not per call. A deprecated method is
+it is a warning. A method that
+surface cannot call is a warning, because a text scan cannot see
+guards or which code a surface runs. Guards count plugin-wide, not per call. A deprecated method is
 a warning starting `deprecated host method <name>`. The Orca plugin directory runs this
 against the latest Orca release, so a method that release does not have holds your listing
 until it ships, and it shows you the warnings. Each minor's first release is in the
@@ -753,8 +749,8 @@ for. Plugins in Orca's official and community catalogs must follow the
    repository owner, as the official and community catalogs do.
 
    `commit` must be a full 40-character SHA. A tag or branch name is refused by validation and
-   skipped by Orca. Keep the previous release listed when you raise `engines.orca`, so older
-   Orca still has something to install.
+   skipped by Orca. Keep the previous release listed when you raise `engines.manta`, so older
+   Manta still has something to install.
 
    **One repository can hold many plugins.** Put each in its own directory, such as
    `plugins/gleam-syntax/orca-plugin.json`, and add `"path": "plugins/gleam-syntax"` to its

@@ -9,7 +9,7 @@
   "license": "MIT",
   "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/vscode-default-themes",
   "engines": {
-    "orca": ">=1.4.245"
+    "manta": ">=0.3.15"
   },
   "contributes": {
     "themes": [

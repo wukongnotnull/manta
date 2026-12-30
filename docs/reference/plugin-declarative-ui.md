@@ -9,7 +9,7 @@ app in light and dark, follows its keyboard and focus rules, and needs no HTML o
 ```json
 {
   "execution": "sandboxed-ui",
-  "engines": { "orca": ">=1.4.246" },
+  "engines": { "manta": ">=0.3.15" },
   "contributes": {
     "panels": [{ "id": "todos", "title": "Todos", "entry": "src/panel.tsx", "ui": "components" }]
   }
@@ -17,9 +17,7 @@ app in light and dark, follows its keyboard and focus rules, and needs no HTML o
 ```
 
 `ui` defaults to `html` (a web page in an isolated frame). With `components`, `entry` is an ES module:
-`.tsx`, `.ts`, `.jsx` or `.mts` with no build step, or a bundled `.js`/`.mjs`. `ui` and build-less
-entries arrived in Orca 1.4.246, so declare at least that in `engines.orca`; an older Orca then says
-which release the plugin needs.
+`.tsx`, `.ts`, `.jsx` or `.mts` with no build step, or a bundled `.js`/`.mjs`.
 
 ## Writing a panel
 
@@ -371,8 +369,7 @@ vocabulary, `tone`: `neutral` `accent` `success` `warning` `danger`.
 
 ### Added in Orca 1.4.247 (`ui.catalog` 2)
 
-Check `ui.has('Table')` (or `ui.catalog >= 2`) when your `engines.orca` minimum is older; see
-forward compatibility below. The same release ships catalog 3, which adds `RelativeTime` and relative
+Manta includes these from `engines.manta` `>=0.3.15`; see forward compatibility below. The same release ships catalog 3, which adds `RelativeTime` and relative
 Table cells (`ui.has('RelativeTime')`).
 
 | Component      | Props                                                                                                                                                                                                                                                                                                                                                | Children   |
@@ -399,7 +396,7 @@ Table cells (`ui.has('RelativeTime')`).
 
 ### Added in Orca 1.4.248 (`ui.catalog` 4)
 
-Check `ui.has('Box')` (or `ui.catalog >= 4`) when your `engines.orca` minimum is older.
+Manta includes these from `engines.manta` `>=0.3.15`.
 
 | Component | Props                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Children |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |

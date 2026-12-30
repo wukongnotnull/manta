@@ -5,7 +5,7 @@
 The manta-catalog.json file that lists installable extensions and their releases.
 
 Add `"$schema": "https://raw.githubusercontent.com/wukongnotnull/manta/main/docs/schemas/extensions/manta-catalog.v2.schema.json"` to `manta-catalog.json` for completion and inline errors in your editor.
-`Since` is the first release that reads the field. Older releases ignore fields they do not know.
+`Since` records the upstream Orca release that first read the field. Older releases ignore fields they do not know.
 
 ## Fields
 
@@ -28,7 +28,7 @@ One installable plugin.
 | `ownerId` | integer | no | 1.4.246 | GitHub's numeric id of the repository owner, recorded the first time the plugin was listed. Names can be renamed or re-registered; this id cannot. Informational: Orca does not read it yet, and older Orca ignores it. Example: `1234567` |
 | `description` | string | no | 1.4.245 | Listing text shown in the catalog. |
 | `categories` | string[] | no | 1.4.245 | Lowercase slugs used to filter the catalog, each listed once. At most 16; extras are ignored. |
-| `releases` | [CatalogRelease](#catalogrelease)[] | yes | 1.4.245 | Installable releases, newest first. Orca installs the first one whose `minimumOrca` it meets, so keep older releases listed when you raise `engines.orca`. At most 32. |
+| `releases` | [CatalogRelease](#catalogrelease)[] | yes | 1.4.245 | Installable releases, newest first. Manta installs the first one whose `minimumManta` it meets, so keep older releases listed when you raise `engines.manta`. At most 32. |
 
 ## CatalogGitSource
 
@@ -116,7 +116,7 @@ One thing the release adds to Orca.
 
 - **What only lists is tolerant.** A catalog never decides what runs (installing re-checks the exact bytes), so Orca keeps whatever it can read: unknown keys are ignored at every level, an entry it cannot read is skipped, an invalid display-only field is dropped, a list over its limit is trimmed, and a repeated `id` keeps the first entry. Validation in CI is where these become errors.
 - **The file name never changes.** `catalogVersion` (now 2) rises only for a change older clients cannot ignore; an Orca that sees a higher number refuses the catalog with "update Orca to browse this catalog" rather than misreading it.
-- **Releases are a list, newest first.** Orca offers the first release whose `minimumOrca` it meets, so keep the previous release listed when a new one raises `engines.orca`; Orca shows "Needs Orca X" only when none fits.
+- **Releases are a list, newest first.** Manta offers the first release whose `minimumManta` it meets, so keep the previous release listed when a new one raises `engines.manta`; Manta shows "Needs Manta X" only when none fits.
 
 ## Publisher names and trust
 

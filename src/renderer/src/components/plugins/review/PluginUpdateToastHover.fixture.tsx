@@ -22,7 +22,7 @@ function manifest(version: string, extensions: string[][]): PluginManifest {
     execution: 'sandboxed-ui',
     description: 'Draw and edit .excalidraw diagrams.',
     license: 'MIT',
-    engines: { orca: '>=1.4.248' },
+    engines: { manta: '>=1.4.248' },
     capabilities: [],
     contributes: {
       customEditors: extensions.map((ext, index) => ({

@@ -83,7 +83,7 @@ function manifest(id: string, files: Record<string, string>): PluginManifest {
     publisher: 'samples',
     name: id,
     version: '1.0.0',
-    engines: { orca: '>=1.0.0' },
+    engines: { manta: '>=1.0.0' },
     pluginApi: 1,
     capabilities: [],
     contributes: {
