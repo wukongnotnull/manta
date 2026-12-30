@@ -211,14 +211,14 @@ export function BrowserSitePermissionsSetting(): React.JSX.Element {
       {entries && entries.length > 0 ? (
         <div
           className={cn(
-            'space-y-2',
-            // Past five sites the cards scroll under the header, at about five and a half cards.
+            'divide-y divide-border border-t border-border',
+            // Past five sites they scroll under the header, at about five and a half sites.
             entries.length > SETTINGS_GROUP_SCROLL_ROW_LIMIT &&
-              'max-h-[30rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain'
+              'max-h-[32rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain'
           )}
         >
           {entries.map((entry) => (
-            <div key={entry.origin} className="rounded-md border border-border/70 px-3 py-1">
+            <div key={entry.origin} className="py-1">
               <p className="truncate pt-2 text-sm font-medium" title={entry.origin}>
                 {browserSitePermissionSiteName(entry.origin, t)}
               </p>

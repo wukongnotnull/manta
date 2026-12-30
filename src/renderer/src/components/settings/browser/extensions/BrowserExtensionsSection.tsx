@@ -59,7 +59,7 @@ function ExtensionRow({
       ? t('settings.browser.extensions.sourceUnpacked', 'Unpacked')
       : t('settings.browser.extensions.sourceWebStore', 'Chrome Web Store')
   return (
-    <div className="flex w-full items-center gap-3 rounded-md border border-border/70 px-3 py-2.5">
+    <div className="flex w-full items-center gap-3 py-2.5">
       {extension.iconDataUrl ? (
         <img src={extension.iconDataUrl} alt="" className="size-6 shrink-0 rounded-sm" />
       ) : (
@@ -287,10 +287,10 @@ export function BrowserExtensionsSection({
       {enabled && active && result.extensions.length > 0 ? (
         <div
           className={cn(
-            'space-y-2',
+            'divide-y divide-border border-t border-border',
             // Past five extensions they scroll under the header, at about five and a half rows.
             result.extensions.length > SETTINGS_GROUP_SCROLL_ROW_LIMIT &&
-              'max-h-[22rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain'
+              'max-h-[19.5rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain'
           )}
         >
           {result.extensions.map((extension) => (

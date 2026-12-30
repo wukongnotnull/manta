@@ -114,7 +114,7 @@ export function MobileEmulatorAvailabilityDetails({
 
   return (
     <div className="mt-3">
-      <div className="divide-y divide-border/40 rounded-md border border-border/50 px-3">
+      <div className="divide-y divide-border border-t border-border">
         <ToolchainStatusRow
           ok={android.sdkFound}
           title={t('auto.components.settings.MobileEmulatorSdkStatus.027cbf668a', 'Android SDK')}

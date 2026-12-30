@@ -289,7 +289,7 @@ export function renderSettingsPage(
                 )}
               >
                 {navigation.visibleNavSections.length === 0 ? (
-                  <div className="flex min-h-48 items-center justify-center rounded-xl border border-dashed border-border bg-card p-6 text-center text-sm wrap-anywhere text-muted-foreground">
+                  <div className="flex min-h-48 items-center justify-center p-6 text-center text-sm wrap-anywhere text-muted-foreground">
                     {t(
                       'auto.components.settings.Settings.noSettingsFoundForQuery',
                       'No settings found for "{{value0}}"',

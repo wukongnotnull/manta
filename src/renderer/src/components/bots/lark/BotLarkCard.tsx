@@ -52,7 +52,7 @@ function LarkCardCallout(p: {
 }): React.JSX.Element {
   return (
     <div
-      className={`mb-3 ${p.spaced ? 'space-y-2' : 'space-y-1.5'} rounded-lg border border-border bg-card p-3`}
+      className={`mb-3 ${p.spaced ? 'space-y-2' : 'space-y-1.5'} rounded-[10px] bg-foreground/[0.035] p-3`}
     >
       <div className="flex items-center gap-2">
         <AttentionDot />

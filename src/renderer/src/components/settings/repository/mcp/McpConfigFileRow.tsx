@@ -97,12 +97,9 @@ export function McpConfigFileRow({ config, onOpen }: McpConfigFileRowProps): Rea
       {configError ? <p className="pl-5 text-xs text-destructive">{configError}</p> : null}
 
       {config.servers.length > 0 ? (
-        <div className="grid gap-1.5 pl-5">
+        <div className="ml-5 divide-y divide-border border-t border-border">
           {config.servers.map((server) => (
-            <div
-              key={server.name}
-              className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 rounded-md border border-border/40 bg-background/50 px-2.5 py-1.5"
-            >
+            <div key={server.name} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 py-1.5">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <span className="truncate text-xs font-medium">{server.name}</span>

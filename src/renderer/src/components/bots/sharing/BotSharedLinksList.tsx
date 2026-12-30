@@ -41,7 +41,7 @@ function BotSharedLinkRow({
   // A link whose bot isn't here goes by the name it was shared under.
   const name = bot?.name ?? share.displayName ?? share.name
   return (
-    <li className="flex items-center gap-3 px-3 py-2">
+    <li className="flex items-center gap-3 py-2">
       {bot ? <BotAvatar bot={bot} className="size-6 rounded-md" /> : null}
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium">{name}</span>
@@ -112,21 +112,21 @@ export function BotSharedLinksList(): React.JSX.Element {
 
   if (error) {
     return (
-      <p className="rounded-md border border-border p-3 text-xs text-destructive" role="alert">
+      <p className="border-t border-border py-3 text-xs text-destructive" role="alert">
         {error}
       </p>
     )
   }
   if (!shares) {
     return (
-      <p className="rounded-md border border-border p-3 text-xs text-muted-foreground">
+      <p className="border-t border-border py-3 text-xs text-muted-foreground">
         {t('bots.share.loadingLinks', 'Loading shared links…')}
       </p>
     )
   }
   if (shares.length === 0) {
     return (
-      <p className="rounded-md border border-border p-3 text-xs text-muted-foreground">
+      <p className="border-t border-border py-3 text-xs text-muted-foreground">
         {t('bots.share.noLinks', 'No bot links. Share a bot from its settings.')}
       </p>
     )
@@ -137,7 +137,7 @@ export function BotSharedLinksList(): React.JSX.Element {
     <>
       <ul
         className={cn(
-          'divide-y divide-border rounded-md border border-border',
+          'divide-y divide-border border-t border-border',
           // Rows are ~53px; past five the list scrolls with half the sixth in view.
           sorted.length > SETTINGS_GROUP_SCROLL_ROW_LIMIT &&
             'scrollbar-sleek scrollbar-sleek-persistent max-h-74 overflow-y-auto overscroll-contain'

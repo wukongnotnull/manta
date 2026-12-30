@@ -1,7 +1,7 @@
-import { ArrowRight, Files } from '@phosphor-icons/react'
+import { Files } from '@phosphor-icons/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { Button } from '@/components/ui/button'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
+import { SettingsNavigationRow } from '../form-controls/SettingsNavigationRow'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -240,28 +240,15 @@ export function ArtifactsSettingsPane({
             </ol>
           )}
 
-          <Button
-            type="button"
-            variant="ghost"
-            className="h-auto w-full justify-start whitespace-normal rounded-md border border-border/60 bg-muted/20 px-4 py-3 text-left hover:bg-muted/35 hover:text-foreground"
+          <SettingsNavigationRow
+            icon={<Files className="size-4" />}
+            title={t('auto.components.settings.artifacts.7b2b114099', 'Open artifacts')}
+            description={t(
+              'auto.components.settings.artifacts.openArtifactsDescriptionV2',
+              'Preview, copy, and manage links shared through your account.'
+            )}
             onClick={openArtifactsPage}
-          >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
-              <Files className="size-4" />
-            </span>
-            <span className="min-w-0 flex-1 space-y-0.5">
-              <span className="block text-sm font-medium text-foreground">
-                {t('auto.components.settings.artifacts.7b2b114099', 'Open artifacts')}
-              </span>
-              <span className="block text-xs font-normal text-muted-foreground">
-                {t(
-                  'auto.components.settings.artifacts.openArtifactsDescriptionV2',
-                  'Preview, copy, and manage links shared through your account.'
-                )}
-              </span>
-            </span>
-            <ArrowRight className="ml-auto size-4 shrink-0 text-muted-foreground" />
-          </Button>
+          />
         </div>
       </SettingsGroup>
     </div>

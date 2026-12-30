@@ -217,7 +217,7 @@ export function BotWhoCanAskInsetList({
 
 function AskSection({ children }: { children: React.ReactNode }) {
   const t = useTranslate()
-  // On the connector's own page the list is one of its cards.
+  // On the connector's own page the list is one of its groups.
   const paged = useBotConnectorPaged()
   return (
     <div className={paged ? 'mt-3.5' : undefined}>
@@ -228,12 +228,7 @@ function AskSection({ children }: { children: React.ReactNode }) {
 }
 
 function AskRows({ children }: { children: React.ReactNode }) {
-  const paged = useBotConnectorPaged()
-  return (
-    <SettingsInsetGroup className={paged ? '*:border *:border-border *:bg-card' : undefined}>
-      {children}
-    </SettingsInsetGroup>
-  )
+  return <SettingsInsetGroup>{children}</SettingsInsetGroup>
 }
 
 function OwnerRow({ owner }: { owner: string }) {

@@ -125,10 +125,7 @@ export function BrowserSessionCookiesSection({
       </div>
 
       {hostOptions.length > 1 ? (
-        <div
-          data-settings-row=""
-          className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-border/70 px-3 py-2"
-        >
+        <div data-settings-row="" className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2">
           <div className="min-w-0 grow basis-32 space-y-0.5">
             <Label htmlFor={hostId}>
               {t('auto.components.settings.BrowserPane.5e19a692f7', 'Host')}
@@ -165,43 +162,46 @@ export function BrowserSessionCookiesSection({
 
       <div
         className={cn(
-          'space-y-2',
+          // Bleeds sideways so the scroller does not clip the rows' hover fills.
+          '-mx-2 px-2',
           // The default profile plus the others; past five they scroll, at about five and a half rows.
           nonDefaultProfiles.length + 1 > SETTINGS_GROUP_SCROLL_ROW_LIMIT &&
-            'max-h-[22rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain'
+            'max-h-[19.5rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain'
         )}
       >
-        <BrowserProfileRow
-          profile={
-            defaultProfile ?? {
-              id: 'default',
-              scope: 'default',
-              partition: '',
-              label: t('auto.components.settings.BrowserPane.4399c77caa', 'Default'),
-              source: null
-            }
-          }
-          detectedBrowsers={detectedBrowsers}
-          importState={importState}
-          isActive={activeProfileId === 'default'}
-          onSelect={onSelectDefaultProfile}
-          sshRoute={sshRoute}
-          destinationRoute={importDestinationRoute}
-          clearingCookies={activeProfileId === 'default' && profileCookieClear.busy}
-        />
-        {nonDefaultProfiles.map((profile) => (
+        <div className="divide-y divide-border border-t border-border">
           <BrowserProfileRow
-            key={profile.id}
-            profile={profile}
+            profile={
+              defaultProfile ?? {
+                id: 'default',
+                scope: 'default',
+                partition: '',
+                label: t('auto.components.settings.BrowserPane.4399c77caa', 'Default'),
+                source: null
+              }
+            }
             detectedBrowsers={detectedBrowsers}
             importState={importState}
-            isActive={activeProfileId === profile.id}
-            onSelect={() => onSelectProfile(profile.id)}
+            isActive={activeProfileId === 'default'}
+            onSelect={onSelectDefaultProfile}
             sshRoute={sshRoute}
             destinationRoute={importDestinationRoute}
-            clearingCookies={activeProfileId === profile.id && profileCookieClear.busy}
+            clearingCookies={activeProfileId === 'default' && profileCookieClear.busy}
           />
-        ))}
+          {nonDefaultProfiles.map((profile) => (
+            <BrowserProfileRow
+              key={profile.id}
+              profile={profile}
+              detectedBrowsers={detectedBrowsers}
+              importState={importState}
+              isActive={activeProfileId === profile.id}
+              onSelect={() => onSelectProfile(profile.id)}
+              sshRoute={sshRoute}
+              destinationRoute={importDestinationRoute}
+              clearingCookies={activeProfileId === profile.id && profileCookieClear.busy}
+            />
+          ))}
+        </div>
       </div>
       <div className="flex items-center justify-between gap-3 pt-3">
         <div className="min-w-0 space-y-0.5">

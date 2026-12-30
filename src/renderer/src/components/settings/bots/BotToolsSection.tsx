@@ -322,7 +322,7 @@ export function BotToolsSection({ bot }: { bot: Bot }): React.JSX.Element {
             : toolsLine(tools, botAgentLabel(bot.agent), intlLocale)
         }
       />
-      <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+      <div className="divide-y divide-border overflow-hidden rounded-[10px] bg-foreground/[0.035]">
         <SettingsGroupScrollRows
           rowCount={rowCount}
           label={title}

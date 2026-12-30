@@ -168,7 +168,7 @@ export function VoiceMicrophoneTestPanel({
   }
 
   return (
-    <div className="space-y-2 rounded-md border border-border px-3 py-2.5">
+    <div className="space-y-2">
       {top}
       {phase.kind === 'playing' || phase.kind === 'done' ? heardLine : null}
       {phase.kind === 'done' ? cleanupLine : null}

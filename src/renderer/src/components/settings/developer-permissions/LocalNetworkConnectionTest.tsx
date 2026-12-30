@@ -146,7 +146,7 @@ export function LocalNetworkConnectionTest(): React.JSX.Element {
         </Button>
       </CollapsibleTrigger>
       <CollapsibleContent className="collapsible-height-content">
-        <div className="mt-2 rounded-lg border border-border/60 bg-muted/25 px-4 py-3 shadow-xs">
+        <div className="mt-2 border-t border-border pt-3">
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.settings.DeveloperPermissionsPane.connectionTestDescription',

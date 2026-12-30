@@ -104,7 +104,7 @@ export function RemoteMobilePairingPane({
           </div>
           {!connected ? (
             <div
-              className="flex items-start gap-2 rounded-lg border border-border/60 bg-muted/30 p-3 text-xs text-muted-foreground"
+              className="flex items-start gap-2 text-xs text-muted-foreground"
               data-testid="remote-mobile-offline-notice"
             >
               <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
@@ -118,7 +118,7 @@ export function RemoteMobilePairingPane({
             </div>
           ) : verified && !capable ? (
             <div
-              className="space-y-2 rounded-lg border border-border/60 bg-muted/30 p-3 text-xs text-muted-foreground"
+              className="space-y-2 text-xs text-muted-foreground"
               data-testid="remote-mobile-update-notice"
             >
               <p className="font-medium text-foreground">

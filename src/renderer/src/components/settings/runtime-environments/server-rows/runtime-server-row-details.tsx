@@ -60,7 +60,7 @@ export function RuntimeServerRowDetails({
       ? t('auto.components.settings.serverList.updateFailedLead', 'The last update didn’t finish.')
       : null
   return (
-    <div className="space-y-2 rounded-md border border-border bg-muted/30 px-3 py-2.5 text-xs">
+    <div className="space-y-2 text-xs">
       {lead ? <p className="text-foreground">{lead}</p> : null}
       {unreachable ? (
         <p className="text-muted-foreground">

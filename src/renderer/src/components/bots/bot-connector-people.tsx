@@ -55,10 +55,10 @@ export function BotConnectorSection(props: {
     )
   }
   return (
-    // A part with nothing to show (e.g. no picker yet) leaves no empty card.
+    // A part with nothing to show (e.g. no picker yet) leaves no empty group.
     <section className="mt-3.5 flex min-w-0 flex-col has-[>div:empty]:hidden">
       {caption}
-      <div className="min-w-0 rounded-[10px] border border-border bg-card p-3 *:last:mb-0">
+      <div className="min-w-0 rounded-[10px] bg-foreground/[0.035] p-3 *:last:mb-0">
         {props.children}
       </div>
     </section>

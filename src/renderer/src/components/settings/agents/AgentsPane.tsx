@@ -250,7 +250,7 @@ export function ClaudeSubagentNavigationSetting({
         policyBlocked ? (
           <div
             role="note"
-            className="mt-2.5 flex w-fit max-w-full items-start gap-2 rounded-md border border-border/70 bg-muted/35 px-3 py-2 text-xs text-muted-foreground"
+            className="mt-1.5 flex max-w-full items-start gap-2 text-xs text-muted-foreground"
           >
             <Info aria-hidden className="mt-0.5 size-3.5 shrink-0" />
             <span>

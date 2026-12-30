@@ -96,7 +96,7 @@ function PasswordRow({
           when: formatUiRelativeTime(entry.lastUsedAt - now, intlLocale)
         })
   return (
-    <div className="group/pw flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-control-ghost-hover focus-within:bg-control-ghost-hover">
+    <div className="group/pw -mx-2 flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-control-ghost-hover focus-within:bg-control-ghost-hover">
       {nested ? <span aria-hidden className="w-6 shrink-0" /> : <SiteTile host={group.host} />}
       <div className="min-w-0 flex-1">
         {nested ? null : <SiteName group={group} />}
@@ -171,43 +171,46 @@ export function BrowserPasswordList({
   const t = useTranslate()
   return (
     // Why a capped scroll box: a vault can hold hundreds of logins and must not push the rest of Settings away.
-    <div className="scrollbar-sleek max-h-[min(26rem,55vh)] divide-y divide-border/50 overflow-y-auto overscroll-contain rounded-md border border-border/50 p-1">
-      {groupBySite(entries).map((group) =>
-        group.entries.length === 1 ? (
-          <PasswordRow
-            key={group.origin}
-            entry={group.entries[0]}
-            group={group}
-            nested={false}
-            now={now}
-            actions={actions}
-          />
-        ) : (
-          <div key={group.origin}>
-            <div className="flex items-center gap-3 px-2 pt-2 pb-1">
-              <SiteTile host={group.host} />
-              <div className="min-w-0 flex-1">
-                <SiteName group={group} />
-                <div className="text-xs text-muted-foreground">
-                  {t('settings.browser.passwords.accountCount', '{{count}} accounts', {
-                    count: group.entries.length
-                  })}
-                </div>
-              </div>
-            </div>
-            {group.entries.map((entry) => (
+    <div className="-mx-2 scrollbar-sleek max-h-[min(26rem,55vh)] overflow-y-auto overscroll-contain px-2">
+      <div className="divide-y divide-border border-t border-border">
+        {groupBySite(entries).map((group) =>
+          group.entries.length === 1 ? (
+            <div key={group.origin}>
               <PasswordRow
-                key={entry.id}
-                entry={entry}
+                entry={group.entries[0]}
                 group={group}
-                nested
+                nested={false}
                 now={now}
                 actions={actions}
               />
-            ))}
-          </div>
-        )
-      )}
+            </div>
+          ) : (
+            <div key={group.origin}>
+              <div className="flex items-center gap-3 pt-2 pb-1">
+                <SiteTile host={group.host} />
+                <div className="min-w-0 flex-1">
+                  <SiteName group={group} />
+                  <div className="text-xs text-muted-foreground">
+                    {t('settings.browser.passwords.accountCount', '{{count}} accounts', {
+                      count: group.entries.length
+                    })}
+                  </div>
+                </div>
+              </div>
+              {group.entries.map((entry) => (
+                <PasswordRow
+                  key={entry.id}
+                  entry={entry}
+                  group={group}
+                  nested
+                  now={now}
+                  actions={actions}
+                />
+              ))}
+            </div>
+          )
+        )}
+      </div>
     </div>
   )
 }

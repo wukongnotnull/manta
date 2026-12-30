@@ -345,10 +345,10 @@ export function ProjectMembersSection({
 
         <div
           className={cn(
-            'space-y-2.5',
-            // Past five members the cards scroll under the header; the cap shows about five and a half.
+            'divide-y divide-border border-t border-border',
+            // Past five members they scroll under the header; the cap shows about five and a half.
             members.length > SETTINGS_GROUP_SCROLL_ROW_LIMIT &&
-              'max-h-[34rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain'
+              'max-h-[29rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain'
           )}
         >
           {members.map((member) => {

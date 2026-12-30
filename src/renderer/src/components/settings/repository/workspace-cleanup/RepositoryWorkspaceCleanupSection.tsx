@@ -286,7 +286,7 @@ export function RepositoryWorkspaceCleanupSection({
         </SearchableSetting>
       ) : (
         <SearchableSetting {...entry} className="py-3" forceVisible={forceVisible}>
-          <div className="rounded-lg bg-muted/35 px-3.5 py-2.5 text-xs text-muted-foreground ring-1 ring-border/60">
+          <div className="text-xs text-muted-foreground">
             {choice === 'off'
               ? t(
                   'components.settings.repository.workspaceCleanup.paused',

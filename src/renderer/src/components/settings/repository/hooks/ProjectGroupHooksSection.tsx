@@ -223,7 +223,7 @@ function GroupHooksEditor({
   return (
     <div className="min-w-0 space-y-5">
       {canUpgradeToMultiRepoProject ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border/70 bg-card/50 px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
           <div className="min-w-0 flex-1 space-y-0.5">
             <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
               <Layers className="size-3.5 text-muted-foreground" />

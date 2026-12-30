@@ -32,7 +32,7 @@ export function EphemeralVmRecipeRow({
       ? t('auto.components.NewWorkspaceComposerCard.destroyConfigured', 'destroy configured')
       : t('auto.components.NewWorkspaceComposerCard.noDestroyConfigured', 'no destroy')
   return (
-    <div className="flex items-center gap-3 px-4 py-3">
+    <div className="flex items-center gap-3 py-3">
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-center gap-2">
           <div className="truncate text-sm font-medium">{recipe.name}</div>

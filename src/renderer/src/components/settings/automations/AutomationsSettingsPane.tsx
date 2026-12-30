@@ -1,7 +1,7 @@
-import { ArrowRight, Clock } from '@phosphor-icons/react'
+import { Clock } from '@phosphor-icons/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { Button } from '@/components/ui/button'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
+import { SettingsNavigationRow } from '../form-controls/SettingsNavigationRow'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
@@ -93,28 +93,15 @@ export function AutomationsSettingsPane({
             </li>
           </ol>
 
-          <Button
-            type="button"
-            variant="ghost"
-            className="h-auto w-full justify-start whitespace-normal rounded-md border border-border/60 bg-muted/20 px-4 py-3 text-left hover:bg-muted/35 hover:text-foreground"
+          <SettingsNavigationRow
+            icon={<Clock className="size-4" />}
+            title={t('auto.components.settings.automations.9cb6e73d53', 'Open automations')}
+            description={t(
+              'auto.components.settings.automations.openAutomationsDescription',
+              'Create schedules and inspect recent runs.'
+            )}
             onClick={openAutomationsPage}
-          >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
-              <Clock className="size-4" />
-            </span>
-            <span className="min-w-0 flex-1 space-y-0.5">
-              <span className="block text-sm font-medium text-foreground">
-                {t('auto.components.settings.automations.9cb6e73d53', 'Open automations')}
-              </span>
-              <span className="block text-xs font-normal text-muted-foreground">
-                {t(
-                  'auto.components.settings.automations.openAutomationsDescription',
-                  'Create schedules and inspect recent runs.'
-                )}
-              </span>
-            </span>
-            <ArrowRight className="ml-auto size-4 shrink-0 text-muted-foreground" />
-          </Button>
+          />
         </div>
       </SettingsGroup>
     </div>

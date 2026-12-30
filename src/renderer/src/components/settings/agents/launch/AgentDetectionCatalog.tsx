@@ -75,7 +75,7 @@ export function AgentDetectionCatalog({
   return (
     <>
       {detectedAgents.length === 0 && !detectionPending && !detectionFailed && (
-        <div className="flex items-center justify-between gap-3 rounded-md border border-dashed border-border/50 px-3 py-3 text-sm text-muted-foreground">
+        <div className="flex items-center justify-between gap-3 border-y border-border py-3 text-sm text-muted-foreground">
           <span>
             {t(
               'auto.components.settings.AgentsPane.noAgentsDetected',
@@ -183,7 +183,7 @@ export function AgentDetectionCatalog({
       </section>
 
       {detectionPending && !detectionFailed && (
-        <div className="flex items-center justify-center rounded-md border border-dashed border-border/50 py-6 text-sm text-muted-foreground">
+        <div className="flex items-center justify-center py-6 text-sm text-muted-foreground">
           {t('auto.components.settings.AgentsPane.d83834f5e6', 'Detecting installed agents…')}
         </div>
       )}

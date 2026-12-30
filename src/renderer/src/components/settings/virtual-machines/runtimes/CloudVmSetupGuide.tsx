@@ -13,7 +13,7 @@ export function CloudVmSetupGuide({
   const openSettingsTarget = appStoreActions.openSettingsTarget
 
   return (
-    <div className="flex items-center gap-3 px-4 py-3" data-settings-section="cloud-vm-setup">
+    <div className="flex items-center gap-3 py-3" data-settings-section="cloud-vm-setup">
       <Cloud className="size-4 shrink-0 text-muted-foreground" />
       <div className="min-w-0 flex-1">
         <div className="text-sm font-medium">

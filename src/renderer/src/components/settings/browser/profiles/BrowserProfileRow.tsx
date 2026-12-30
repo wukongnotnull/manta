@@ -114,10 +114,8 @@ export function BrowserProfileRow({
             onSelect()
           }
         }}
-        className={`flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md border px-3 py-2.5 text-left transition-colors cursor-pointer ${
-          isActive
-            ? 'border-foreground/20 bg-accent/15'
-            : 'border-border/70 hover:border-border hover:bg-accent/8'
+        className={`flex w-full cursor-pointer flex-wrap items-center gap-x-3 gap-y-1.5 py-2.5 text-left relative isolate outline-none after:absolute after:-inset-x-2 after:inset-y-0 after:-z-10 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset ${
+          isActive ? 'after:bg-control-ghost-selected' : 'hover:after:bg-control-ghost-hover'
         }`}
       >
         <div className="min-w-0 grow basis-44">

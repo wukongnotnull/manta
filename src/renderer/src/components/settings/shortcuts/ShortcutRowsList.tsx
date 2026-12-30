@@ -47,12 +47,7 @@ export function ShortcutRowsList({
   const t = useTranslate()
   if (groups.length === 0) {
     return (
-      <div
-        className={cn(
-          'rounded-md border border-dashed border-border/70 px-4 py-8 text-center text-sm text-muted-foreground',
-          className
-        )}
-      >
+      <div className={cn('px-4 py-8 text-center text-sm text-muted-foreground', className)}>
         {t(
           'auto.components.settings.ShortcutRowsList.4ce3cd24d9',
           'No shortcuts match those filters.'

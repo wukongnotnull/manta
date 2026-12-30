@@ -273,7 +273,7 @@ export function AdvancedNetworkSettingsSection({
         </CollapsibleTrigger>
         {/* Mounted while closed so a settings jump can find and reveal the proxy fields. */}
         <Collapse open={proxyConfigExpanded} keepMounted>
-          <div className="mt-2 space-y-4 rounded-md border border-border/60 bg-muted/20 px-3 py-3">
+          <div className="mt-2 space-y-4">
             <div className="space-y-2">
               <Label htmlFor="settings-http-proxy-url">
                 {t(

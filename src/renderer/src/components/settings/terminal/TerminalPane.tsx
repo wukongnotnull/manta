@@ -198,7 +198,7 @@ export function TerminalPane({
                   </button>
                 </CollapsibleTrigger>
                 <CollapsibleContent id="default-shell-args-content">
-                  <div className="mt-1.5 space-y-2 rounded-md border border-border/60 bg-muted/20 px-3 py-3">
+                  <div className="mt-1.5 space-y-2">
                     <div className="space-y-1">
                       <label htmlFor="default-shell-args" className="text-xs font-medium">
                         {t('auto.components.settings.TerminalPane.01c600daff', 'Shell arguments')}

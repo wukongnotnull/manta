@@ -282,7 +282,7 @@ export function EphemeralVmRuntimesSection(): React.JSX.Element | null {
   }
   return (
     <section
-      className="scroll-mt-8 rounded-lg border border-border bg-card"
+      className="scroll-mt-8 border-t border-border"
       data-settings-section="temporary-vm-runtimes"
     >
       <CloudVmSetupGuide

@@ -248,7 +248,7 @@ export function ProjectSettingsOverviewPane({
 
   if (buckets.length === 0) {
     return (
-      <div className="flex min-h-40 items-center justify-center rounded-xl border border-dashed border-border/60 bg-card/30 px-6 py-10 text-center text-sm text-muted-foreground">
+      <div className="flex min-h-40 items-center justify-center px-6 py-10 text-center text-sm text-muted-foreground">
         {t('auto.components.settings.SettingsSidebar.df38d612b7', 'No projects added yet.')}
       </div>
     )

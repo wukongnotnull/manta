@@ -341,10 +341,7 @@ export function McpServersPane({
         </div>
       ) : null}
       {copyProgress ? (
-        <div
-          className="flex items-center gap-2 rounded-xl border border-border bg-card/50 px-4 py-3 text-sm text-muted-foreground"
-          role="status"
-        >
+        <div className="flex items-center gap-2 text-xs text-muted-foreground" role="status">
           <Loader2 className="size-4 shrink-0 animate-spin" />
           <span>
             {t(

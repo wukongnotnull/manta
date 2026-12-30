@@ -31,7 +31,7 @@ async function handleCopyText(text: string, label: string): Promise<void> {
 export function BrowserUseExamples(): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="rounded-xl border border-border/60 bg-card/50 p-4">
+    <div className="border-t border-border pt-4">
       <div className="flex items-center gap-2">
         <Sparkles className="size-3.5 text-muted-foreground" />
         <p className="text-sm font-medium">
@@ -44,12 +44,9 @@ export function BrowserUseExamples(): React.JSX.Element {
           'Paste any of these into Claude Code, Codex, or another agent in a project where the skill is installed.'
         )}
       </p>
-      <ul className="mt-3 space-y-2">
+      <ul className="mt-3 divide-y divide-border border-t border-border">
         {EXAMPLE_PROMPTS.map((prompt) => (
-          <li
-            key={prompt}
-            className="flex items-start gap-2 rounded-lg border border-border/50 bg-background/60 px-3 py-2"
-          >
+          <li key={prompt} className="flex items-start gap-2 py-2">
             <p className="min-w-0 flex-1 wrap-anywhere text-[11px] leading-relaxed text-foreground/90">
               {t('auto.components.settings.BrowserUseExamples.59722f31b4', '"')}
               {prompt}

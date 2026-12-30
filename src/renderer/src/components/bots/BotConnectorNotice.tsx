@@ -13,7 +13,7 @@ export function BotConnectorNotice({
   children: React.ReactNode
 }): React.JSX.Element {
   return (
-    <div className="mb-3 flex items-start gap-2 rounded-[10px] border border-border bg-card px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
+    <div className="mb-3 flex items-start gap-2 rounded-[10px] bg-foreground/[0.035] px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
       <span className="mt-1.5 flex shrink-0">
         <AttentionDot />
       </span>

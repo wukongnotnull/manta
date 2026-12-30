@@ -45,7 +45,7 @@ export function EphemeralVmRuntimeRow({
   // Write-ahead rows never got a recipe result, so destroy only knows the instance id.
   const isUntracked = !runtime.recipeResult && !isProvisioning
   return (
-    <div className="flex items-center gap-3 px-4 py-3">
+    <div className="flex items-center gap-3 py-3">
       <div
         className={cn(
           'size-2 shrink-0 rounded-full',

@@ -150,8 +150,8 @@ export function BotConnectorList({
     <>
       {page === null ? (
         <>
-          {/* pl-3.25: the rows' logos sit 13 px in (the list's 1 px border, p-1 and a row's px-2). */}
-          <div className="flex items-center justify-between gap-2 pr-1 pb-1 pl-3.25">
+          {/* pl-3: the rows' logos sit 12 px in (the list's p-1 and a row's px-2). */}
+          <div className="flex items-center justify-between gap-2 pr-1 pb-1 pl-3">
             <h3 className="text-settings-heading font-semibold">{title}</h3>
             {onAdd ? (
               <Button variant="ghost" size="xs" onClick={onAdd}>
@@ -166,7 +166,7 @@ export function BotConnectorList({
       {/* The same rows either way, so a page and its dialogs keep their state. */}
       <div
         data-page={page !== null}
-        className="rounded-[10px] border border-border bg-card p-1 data-[page=true]:rounded-none data-[page=true]:border-0 data-[page=true]:bg-transparent data-[page=true]:p-0"
+        className="rounded-[10px] bg-foreground/[0.035] p-1 data-[page=true]:rounded-none data-[page=true]:bg-transparent data-[page=true]:p-0"
       >
         {children}
       </div>

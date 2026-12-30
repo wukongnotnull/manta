@@ -5,6 +5,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { SettingsSwitchRow } from '../../form-controls/SettingsFormControls'
+import { SettingsNavigationRow } from '../../form-controls/SettingsNavigationRow'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
 import { OrcaSignInButton, OrcaSignInWaitNotice } from '../../../orca-profiles/OrcaSignInProgress'
 import type { SettingsHostScope } from '../../host-scope/settings-host-scope'
@@ -233,28 +234,15 @@ export function ShareSkillsSettingsPane({
           </ol>
 
           {!isWebClient ? (
-            <Button
-              type="button"
-              variant="ghost"
-              className="h-auto w-full justify-start whitespace-normal rounded-md border border-border/60 bg-muted/20 px-4 py-3 text-left hover:bg-muted/35 hover:text-foreground"
+            <SettingsNavigationRow
+              icon={<BookOpen className="size-4" />}
+              title={t('auto.components.settings.shareSkills.c07ba8ab0b', 'Open skills')}
+              description={t(
+                'auto.components.settings.shareSkills.openSkillsDescription',
+                'Publish a bundle, install from a link, or manage installed and shared skills.'
+              )}
               onClick={openSkillsPage}
-            >
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
-                <BookOpen className="size-4" />
-              </span>
-              <span className="min-w-0 flex-1 space-y-0.5">
-                <span className="block text-sm font-medium text-foreground">
-                  {t('auto.components.settings.shareSkills.c07ba8ab0b', 'Open skills')}
-                </span>
-                <span className="block text-xs font-normal text-muted-foreground">
-                  {t(
-                    'auto.components.settings.shareSkills.openSkillsDescription',
-                    'Publish a bundle, install from a link, or manage installed and shared skills.'
-                  )}
-                </span>
-              </span>
-              <ArrowRight className="ml-auto size-4 shrink-0 text-muted-foreground" />
-            </Button>
+            />
           ) : null}
         </div>
       </SettingsGroup>

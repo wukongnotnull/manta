@@ -184,6 +184,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
   return (
     <div className="space-y-6" data-settings-section="ephemeral-vms">
       <AgentSkillSetupPanel
+        variant="inline"
         title={t(
           'auto.components.settings.EphemeralVmsPane.cloudVmSkillTitle',
           'Cloud VM setup skill'
@@ -204,7 +205,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
         }
       />
 
-      <div className="space-y-3 rounded-lg border border-border/60 bg-card/30 p-4">
+      <div className="space-y-3 border-t border-border pt-4">
         <div className="text-sm font-medium">
           {t(
             'auto.components.settings.EphemeralVmsPane.whatTitle',
@@ -261,7 +262,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
               'In any workspace, ask your agent:'
             )}
           </div>
-          <div className="flex items-center gap-2 rounded-md border border-border/60 bg-background/50 px-3 py-2">
+          <div className="flex items-center gap-2 rounded-lg bg-control-field py-1.5 pr-1.5 pl-2.5">
             <code className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
               {AGENT_PROMPT}
             </code>
@@ -314,9 +315,9 @@ export function EphemeralVmsPane(): React.JSX.Element {
           </Button>
         </div>
 
-        <div className="rounded-lg border border-border/50 bg-card/30">
+        <div className="border-t border-border">
           {recipes.length === 0 ? (
-            <div className="px-3 py-4 text-sm text-muted-foreground">
+            <div className="py-3 text-sm text-muted-foreground">
               {isLoading
                 ? t('auto.components.settings.EphemeralVmsPane.checking', 'Checking recipes...')
                 : t('auto.components.settings.EphemeralVmsPane.none', 'No recipes found yet.')}
@@ -324,8 +325,8 @@ export function EphemeralVmsPane(): React.JSX.Element {
           ) : (
             <div
               className={cn(
-                'divide-y divide-border/50',
-                // Past five recipes the list scrolls in its card; the cap shows about five and a half rows.
+                'divide-y divide-border',
+                // Past five recipes the list scrolls; the cap shows about five and a half rows.
                 recipes.length > SETTINGS_GROUP_SCROLL_ROW_LIMIT &&
                   'max-h-[21rem] scrollbar-sleek scrollbar-sleek-persistent overflow-y-auto overscroll-contain'
               )}

@@ -83,7 +83,7 @@ export function MobileEmulatorAgentControlRow(): React.JSX.Element {
           </div>
         </div>
 
-        <MobileEmulatorExamples variant="inline" />
+        <MobileEmulatorExamples />
       </div>
     </SettingsGroup>
   )

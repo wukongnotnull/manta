@@ -334,11 +334,7 @@ function DiagnosticsDisabledStateNote({
                 'Diagnostics are disabled by an environment variable.'
               )
 
-  return (
-    <div className="rounded border border-dashed border-border/60 bg-card/30 px-3 py-2 text-xs text-muted-foreground">
-      {message}
-    </div>
-  )
+  return <div className="text-xs text-muted-foreground">{message}</div>
 }
 
 function PrivacyDiagnosticsRow({

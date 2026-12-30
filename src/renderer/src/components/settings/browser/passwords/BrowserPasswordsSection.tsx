@@ -276,7 +276,7 @@ function BrowserPasswordsProfile({
       />
 
       {ready && view.entries.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border/60 bg-card/30 px-4 py-6 text-center">
+        <div className="flex items-center gap-3 border-t border-border py-3">
           <KeyRound className="size-5 text-muted-foreground/60" />
           <div className="space-y-1">
             <p className="text-sm">

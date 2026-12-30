@@ -224,10 +224,7 @@ function BrowserUseSetupContent({
             "Install the Browser Use skill so agents can operate Orca's browser."
           )}
           keywords={getBrowserUsePaneSearchEntries()[0].keywords}
-          className={cn(
-            'rounded-xl border border-border/60 bg-card/50 p-4',
-            skillDisabled && 'opacity-60'
-          )}
+          className={cn('border-t border-border pt-4', skillDisabled && 'opacity-60')}
         >
           <BrowserUseSkillStep
             skillDetected={skillDetected}

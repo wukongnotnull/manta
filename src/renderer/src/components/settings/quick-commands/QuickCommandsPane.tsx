@@ -307,7 +307,7 @@ export function QuickCommandsPane({
       />
 
       {selectedRuntimeCommandsAreCurrent && selectedRuntimeCommands?.supported === false ? (
-        <div className="px-3 py-6 text-sm text-muted-foreground">
+        <div className="py-3 text-sm text-muted-foreground">
           {t(
             'auto.components.settings.QuickCommandsPane.d59bd333c3',
             'Update this Orca server to manage its quick commands.'
@@ -316,7 +316,7 @@ export function QuickCommandsPane({
       ) : selectedRuntimeCommandsAreCurrent &&
         selectedRuntimeCommands?.error &&
         !selectedRuntimeCommands.ready ? (
-        <div className="flex items-center justify-between gap-3 rounded-md border border-border/60 px-3 py-3">
+        <div className="flex items-center justify-between gap-3 border-t border-border py-3">
           <span className="text-sm text-muted-foreground">
             {t(
               'auto.components.settings.QuickCommandsPane.f2bf411640',
@@ -338,7 +338,7 @@ export function QuickCommandsPane({
       ) : selectedEnvironmentId &&
         (!selectedRuntimeCommandsAreCurrent ||
           (selectedRuntimeCommands?.loading && !selectedRuntimeCommands.ready)) ? (
-        <div className="px-3 py-6 text-sm text-muted-foreground">
+        <div className="py-3 text-sm text-muted-foreground">
           {t('auto.components.settings.QuickCommandsPane.601d6af51f', 'Loading commands…')}
         </div>
       ) : (
@@ -347,7 +347,7 @@ export function QuickCommandsPane({
             selectedRuntimeCommandsAreCurrent,
             selectedRuntimeCommands
           ) ? (
-            <div className="flex items-center justify-between gap-3 rounded-md border border-border/60 px-3 py-3">
+            <div className="flex items-center justify-between gap-3 border-t border-border py-3">
               <span className="text-sm text-muted-foreground">
                 {t(
                   'auto.components.settings.QuickCommandsPane.923ba89646',

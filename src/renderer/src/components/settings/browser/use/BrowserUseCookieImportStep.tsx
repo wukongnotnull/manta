@@ -93,7 +93,7 @@ export function BrowserUseCookieImportStep({
         'Import cookies from Chrome, Edge, or other browsers so agents can reuse your logins.'
       )}
       keywords={getBrowserUsePaneSearchEntries()[1].keywords}
-      className="rounded-xl border border-border/60 bg-card/50 p-4"
+      className="border-t border-border pt-4"
     >
       <div className="flex flex-wrap items-start gap-3">
         <StepBadge index={2} state={cookiesImported ? 'done' : busy ? 'in-progress' : 'pending'} />
@@ -117,6 +117,7 @@ export function BrowserUseCookieImportStep({
               onClick={onConfigureMoreBrowsers}
               variant="link-underlined"
               size="inlineInherit"
+              className="text-xs"
             >
               {t('auto.components.settings.BrowserUsePane.67d9a53f47', 'Manage profiles')}
             </Button>

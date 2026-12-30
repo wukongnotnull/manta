@@ -23,8 +23,8 @@ export function SharedLinksSettingsPane(): React.JSX.Element {
         {botsEnabled ? (
           <BotSharedLinksList />
         ) : (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border px-4 py-3">
-            <p className="text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border py-3">
+            <p className="text-xs text-muted-foreground">
               {teamBlocked
                 ? t('settings.bots.teamDisabled', 'Bots are turned off by your team.')
                 : t(

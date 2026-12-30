@@ -9,7 +9,7 @@ export function BrowserUseComputerUseNotice({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="rounded-xl border border-border/60 bg-card/50 p-4">
+    <div className="border-t border-border pt-4">
       <div className="flex flex-wrap items-start gap-3">
         <div className="min-w-0 grow basis-56 space-y-1">
           <p className="text-sm font-medium">

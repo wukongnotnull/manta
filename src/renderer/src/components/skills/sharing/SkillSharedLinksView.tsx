@@ -27,7 +27,7 @@ export function SkillSharedLinksView({
 
   if (error) {
     return (
-      <p className="rounded-md border border-border p-3 text-xs text-destructive" role="alert">
+      <p className="border-t border-border py-3 text-xs text-destructive" role="alert">
         {error}
       </p>
     )
@@ -35,7 +35,7 @@ export function SkillSharedLinksView({
 
   if (loading && shares.length === 0) {
     return (
-      <p className="rounded-md border border-border p-3 text-xs text-muted-foreground">
+      <p className="border-t border-border py-3 text-xs text-muted-foreground">
         {t('auto.components.skills.SkillSharedLinksView.loading', 'Loading shared links…')}
       </p>
     )
@@ -43,7 +43,7 @@ export function SkillSharedLinksView({
 
   if (shares.length === 0) {
     return (
-      <p className="rounded-md border border-border p-3 text-xs text-muted-foreground">
+      <p className="border-t border-border py-3 text-xs text-muted-foreground">
         {t(
           'auto.components.settings.shareSkills.noActiveLinks',
           'No active links. Publish a skill bundle from Skills to create one.'
@@ -54,7 +54,7 @@ export function SkillSharedLinksView({
 
   if (visible.length === 0) {
     return (
-      <p className="rounded-md border border-border p-3 text-xs text-muted-foreground">
+      <p className="border-t border-border py-3 text-xs text-muted-foreground">
         {t('auto.components.skills.SkillSharedLinksView.noMatches', 'No links match this search.')}
       </p>
     )
@@ -70,7 +70,7 @@ export function SkillSharedLinksView({
       </p>
       <ul
         className={cn(
-          'divide-y divide-border rounded-md border border-border',
+          'divide-y divide-border border-t border-border',
           // Collapsed rows are ~53px; the cap shows five and half the sixth.
           bounded &&
             visible.length > SETTINGS_GROUP_SCROLL_ROW_LIMIT &&

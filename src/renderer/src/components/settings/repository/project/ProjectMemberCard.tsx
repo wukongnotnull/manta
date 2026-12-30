@@ -123,7 +123,7 @@ export function ProjectMemberCard({
       )
 
   return (
-    <div className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card/60 px-4 py-3.5 transition-colors hover:border-border/80">
+    <div className="flex items-center justify-between gap-4 py-3">
       <div className="flex min-w-0 items-center gap-3.5">
         <span
           className={
