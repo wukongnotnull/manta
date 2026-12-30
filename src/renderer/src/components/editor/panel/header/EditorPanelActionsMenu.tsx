@@ -37,6 +37,8 @@ type EditorPanelActionsMenuProps = {
   onToggleEditorWordWrap: () => void
   onToggleMarkdownFrontmatter: () => void
   onExportMarkdownToPdf: () => void
+  triggerVariant?: 'ghost' | 'chat-tool'
+  triggerSize?: 'icon-xs' | 'icon-sm'
 }
 
 export function EditorPanelActionsMenu({
@@ -55,7 +57,9 @@ export function EditorPanelActionsMenu({
   onToggleDiffWhitespace,
   onToggleEditorWordWrap,
   onToggleMarkdownFrontmatter,
-  onExportMarkdownToPdf
+  onExportMarkdownToPdf,
+  triggerVariant = 'ghost',
+  triggerSize = 'icon-xs'
 }: EditorPanelActionsMenuProps): React.JSX.Element {
   const t = useTranslate()
   const editor = useContext(EditableMonacoContext)?.editor
@@ -75,12 +79,12 @@ export function EditorPanelActionsMenu({
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
             <Button
-              variant="ghost"
-              size="icon-xs"
+              variant={triggerVariant}
+              size={triggerSize}
               aria-label={menuLabel}
               data-editor-actions-trigger
             >
-              <MoreHorizontal />
+              <MoreHorizontal className={triggerSize === 'icon-sm' ? 'size-3.5' : undefined} />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

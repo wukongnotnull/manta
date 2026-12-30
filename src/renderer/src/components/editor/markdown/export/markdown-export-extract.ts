@@ -11,7 +11,7 @@ export type MarkdownExportPayload = {
 }
 
 // Select only document DOM, excluding preview search and rich-editor toolbars, menus and bubbles.
-const DOCUMENT_SUBTREE_SELECTOR = '.ProseMirror, .markdown-body'
+const DOCUMENT_SUBTREE_SELECTOR = '.ProseMirror, .markdown-body, .native-chat-markdown'
 
 // Remove in-document controls and transient highlights from the cloned export subtree.
 const UI_ONLY_SELECTORS = [
@@ -33,27 +33,14 @@ function findDocumentSubtree(root: ParentNode): Element | null {
   return root.querySelector(DOCUMENT_SUBTREE_SELECTOR)
 }
 
-/** Clone the panel’s rendered document without UI; return null for stale files or source-only views. */
-export async function getActiveMarkdownExportPayload({
-  fileId,
-  root
-}: {
-  fileId: string
-  root: ParentNode | null
-}): Promise<MarkdownExportPayload | null> {
+/** Clone a rendered Markdown document DOM without UI chrome; returns null when no rendered document exists. */
+export async function buildMarkdownExportPayloadFromRoot(
+  root: ParentNode | null,
+  filePath: string
+): Promise<MarkdownExportPayload | null> {
   if (!root) {
     return null
   }
-  const state = useAppStore.getState()
-  const activeFile = state.openFiles.find((f) => f.id === fileId)
-  if (!activeFile || (activeFile.mode !== 'edit' && activeFile.mode !== 'markdown-preview')) {
-    return null
-  }
-  const language = detectLanguage(activeFile.filePath)
-  if (language !== 'markdown') {
-    return null
-  }
-
   const subtree = findDocumentSubtree(root)
   if (!subtree || subtree.hasAttribute('data-markdown-preview-incomplete')) {
     return null
@@ -78,9 +65,33 @@ export async function getActiveMarkdownExportPayload({
     return null
   }
 
-  const title = basenameWithoutExt(activeFile.relativePath || activeFile.filePath)
+  const title = basenameWithoutExt(filePath)
   const html = buildMarkdownExportHtml({ title, renderedHtml })
   return { title, html }
+}
+
+/** Clone the panel’s rendered document without UI; return null for stale files or source-only views. */
+export async function getActiveMarkdownExportPayload({
+  fileId,
+  root
+}: {
+  fileId: string
+  root: ParentNode | null
+}): Promise<MarkdownExportPayload | null> {
+  if (!root) {
+    return null
+  }
+  const state = useAppStore.getState()
+  const activeFile = state.openFiles.find((f) => f.id === fileId)
+  if (!activeFile || (activeFile.mode !== 'edit' && activeFile.mode !== 'markdown-preview')) {
+    return null
+  }
+  const language = detectLanguage(activeFile.filePath)
+  if (language !== 'markdown') {
+    return null
+  }
+
+  return buildMarkdownExportPayloadFromRoot(root, activeFile.relativePath || activeFile.filePath)
 }
 
 async function inlineBlobImageSources(root: Element): Promise<void> {

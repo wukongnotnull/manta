@@ -6,6 +6,7 @@ import { basename, dirname } from '@/lib/path'
 import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
 import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../../shared/workspace/identity/floating-workspace-id'
+import { extractFrontMatter } from '../../../../../../shared/markdown/markdown-front-matter'
 import type { MarkdownDocument } from '../../../../../../shared/file-listing/file-document'
 import {
   createSidePanelMarkdownFile,
@@ -16,11 +17,13 @@ import {
   writeSidePanelFile
 } from '../files/native-chat-side-panel-files'
 import {
+  isSidePanelMarkdownTocSupported,
   NativeChatSidePanelMarkdownEditor,
   type SidePanelMarkdownViewMode
 } from './NativeChatSidePanelMarkdownEditor'
 import { NativeChatSidePanelMarkdownLanding } from './NativeChatSidePanelMarkdownLanding'
 import { NativeChatSidePanelMarkdownToolbar } from './NativeChatSidePanelMarkdownToolbar'
+import { SidePanelMarkdownActionsMenu } from './SidePanelMarkdownActionsMenu'
 import { useSidePanelMarkdownDocument } from './use-side-panel-markdown-document'
 
 const SCRATCHPAD_STORAGE_KEY = 'manta.nativeChat.sidePanel.markdownScratchpad.v1'
@@ -88,11 +91,14 @@ export function NativeChatSidePanelMarkdown({
       : activeDocState
   const [load, setLoad] = useState<DocumentLoadState | null>(null)
   const [viewMode, setViewMode] = useState<SidePanelMarkdownViewMode>('rich')
+  const [showTableOfContents, setShowTableOfContents] = useState(false)
+  const [showFrontmatter, setShowFrontmatter] = useState(true)
   const [workspaceDocs, setWorkspaceDocs] = useState<MarkdownDocument[]>([])
   const [docsLoading, setDocsLoading] = useState(false)
   const [creating, setCreating] = useState(false)
   const [copied, setCopied] = useState(false)
   const copiedTimer = useRef<number | null>(null)
+  const panelRef = useRef<HTMLDivElement | null>(null)
 
   const refreshWorkspaceDocs = useCallback(async () => {
     if (!worktreeId || !root) {
@@ -338,9 +344,24 @@ export function NativeChatSidePanelMarkdown({
     activeDoc.kind === 'workspace' ? activeDoc.worktreeId : FLOATING_TERMINAL_WORKTREE_ID
   const editorFilePath = activeDoc.kind === 'scratch' ? 'scratchpad.md' : activeDoc.filePath
   const editorRuntimeEnvironmentId = activeDoc.kind === 'workspace' ? undefined : null
+  const isTableOfContentsDisabled =
+    loadedContent === null || !isSidePanelMarkdownTocSupported(markdownDoc.content, viewMode)
+  const hasFrontMatter =
+    loadedContent !== null &&
+    viewMode === 'rich' &&
+    extractFrontMatter(markdownDoc.content) !== null
+  const actionFile =
+    activeDoc.kind === 'scratch'
+      ? null
+      : {
+          kind: activeDoc.kind,
+          filePath: activeDoc.filePath,
+          relativePath: activeDoc.relativePath,
+          worktreeId: activeDoc.kind === 'workspace' ? activeDoc.worktreeId : null
+        }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div ref={panelRef} className="flex min-h-0 flex-1 flex-col">
       <NativeChatSidePanelMarkdownToolbar
         title={activeTitle}
         relativeDir={relativeDir}
@@ -353,14 +374,28 @@ export function NativeChatSidePanelMarkdown({
         creating={creating}
         copied={copied}
         viewMode={viewMode}
+        showTableOfContents={showTableOfContents}
+        isTableOfContentsDisabled={isTableOfContentsDisabled}
         workspaceDocs={workspaceDocs}
         onViewModeChange={setViewMode}
+        onToggleTableOfContents={() => setShowTableOfContents((open) => !open)}
         onSave={() => void markdownDoc.saveNow()}
         onCopy={() => void copyContents()}
         onNewDocument={() => void handleNewDocument()}
         onOpenLocalFile={() => void handleOpenLocalFile()}
         onShowAllDocuments={() => setActiveDoc(null)}
         onOpenWorkspaceDoc={handleOpenWorkspaceDoc}
+        actionsMenu={
+          <SidePanelMarkdownActionsMenu
+            file={actionFile}
+            exportRootRef={panelRef}
+            exportFilePath={editorFilePath}
+            canExportMarkdownToPdf={!isTableOfContentsDisabled}
+            canShowFrontmatterToggle={hasFrontMatter}
+            frontmatterVisible={showFrontmatter}
+            onToggleFrontmatter={() => setShowFrontmatter((open) => !open)}
+          />
+        }
       />
       {loadedContent !== null && editorFileId ? (
         <NativeChatSidePanelMarkdownEditor
@@ -374,6 +409,9 @@ export function NativeChatSidePanelMarkdown({
           isUntitled={activeDoc.kind === 'scratch'}
           viewMode={viewMode}
           markdownDocuments={activeDoc.kind === 'workspace' ? workspaceDocs : undefined}
+          showTableOfContents={showTableOfContents && !isTableOfContentsDisabled}
+          onCloseTableOfContents={() => setShowTableOfContents(false)}
+          showFrontmatter={showFrontmatter}
           onContentChange={handleContentChange}
           onDirtyStateHint={markdownDoc.handleDirtyStateHint}
           onSave={(next) => void markdownDoc.saveNow(next)}

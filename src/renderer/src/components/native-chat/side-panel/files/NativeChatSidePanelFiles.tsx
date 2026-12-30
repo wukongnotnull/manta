@@ -5,6 +5,7 @@ import {
   Copy,
   Eye,
   FolderOpen,
+  ListDashes,
   TreeStructure as ListTree,
   SpinnerGap as LoaderCircle,
   FloppyDisk as Save
@@ -19,6 +20,7 @@ import { useWorktreeById } from '@/store/workspaces/selection/use-selected-workt
 import { useIsNarrowerThan } from '@/components/rail-page/use-is-narrower-than'
 import { cn } from '@/lib/class-names'
 import { relativePathInsideRoot } from '../../../../../../shared/file-access/cross-platform-path'
+import { extractFrontMatter } from '../../../../../../shared/markdown/markdown-front-matter'
 import { NativeChatSidePanelFileTree } from './NativeChatSidePanelFileTree'
 import { NativeChatSidePanelFilePreview } from './NativeChatSidePanelFilePreview'
 import {
@@ -26,7 +28,11 @@ import {
   readSidePanelFile,
   writeSidePanelFile
 } from './native-chat-side-panel-files'
-import { NativeChatSidePanelMarkdownEditor } from '../markdown/NativeChatSidePanelMarkdownEditor'
+import {
+  isSidePanelMarkdownTocSupported,
+  NativeChatSidePanelMarkdownEditor
+} from '../markdown/NativeChatSidePanelMarkdownEditor'
+import { SidePanelMarkdownActionsMenu } from '../markdown/SidePanelMarkdownActionsMenu'
 import { useSidePanelMarkdownDocument } from '../markdown/use-side-panel-markdown-document'
 import type { RendererRuntimeFilePreviewResult } from '@/runtime/files/reads/runtime-paged-file-read'
 
@@ -50,20 +56,23 @@ function ToolbarButton({
   onClick: () => void
   children: React.ReactNode
 }): React.JSX.Element {
+  const button = (
+    <Button
+      type="button"
+      variant="chat-tool"
+      size="icon-sm"
+      aria-label={label}
+      aria-pressed={pressed}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      {children}
+    </Button>
+  )
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button
-          type="button"
-          variant="chat-tool"
-          size="icon-sm"
-          aria-label={label}
-          aria-pressed={pressed}
-          disabled={disabled}
-          onClick={onClick}
-        >
-          {children}
-        </Button>
+        {disabled ? <span className="inline-flex">{button}</span> : button}
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={4}>
         {label}
@@ -93,6 +102,8 @@ export function NativeChatSidePanelFiles({
   const worktree = useWorktreeById(worktreeId)
   const root = workspaceFileRoot(worktree)
   const [view, setView] = useState<SidePanelFileView>('preview')
+  const [showTableOfContents, setShowTableOfContents] = useState(false)
+  const [showFrontmatter, setShowFrontmatter] = useState(true)
   const [showTree, setShowTree] = useState(true)
   const paneRef = useRef<HTMLDivElement | null>(null)
   const narrow = useIsNarrowerThan(paneRef, NARROW_PANEL_PX)
@@ -217,6 +228,19 @@ export function NativeChatSidePanelFiles({
       ? t('components.native-chat.sidePanel.savedFile', 'Saved')
       : t('components.native-chat.sidePanel.saveFile', 'Save file')
   const treeLabel = t('components.native-chat.sidePanel.showFileTree', 'Show file tree')
+  const markdownViewMode = view === 'preview' ? 'rich' : 'source'
+  const isTableOfContentsDisabled =
+    !isEditableMarkdown || !isSidePanelMarkdownTocSupported(markdownDoc.content, markdownViewMode)
+  const tocLabel = isTableOfContentsDisabled
+    ? t(
+        'auto.components.editor.EditorPanelHeader.146cb5473c',
+        'Table of Contents is available in rich or preview mode'
+      )
+    : t('auto.components.editor.EditorPanelHeader.5447c4f68f', 'Table of Contents')
+  const hasFrontMatter =
+    isEditableMarkdown &&
+    markdownViewMode === 'rich' &&
+    extractFrontMatter(markdownDoc.content) !== null
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -283,6 +307,16 @@ export function NativeChatSidePanelFiles({
                 }
               ]}
             />
+            {isEditableMarkdown ? (
+              <ToolbarButton
+                label={tocLabel}
+                pressed={showTableOfContents && !isTableOfContentsDisabled}
+                disabled={isTableOfContentsDisabled}
+                onClick={() => setShowTableOfContents((open) => !open)}
+              >
+                <ListDashes className="size-3.5" />
+              </ToolbarButton>
+            ) : null}
             <ToolbarButton label={copyLabel} onClick={() => void copyContents()}>
               {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
             </ToolbarButton>
@@ -297,6 +331,22 @@ export function NativeChatSidePanelFiles({
             >
               <ListTree className="size-3.5" />
             </ToolbarButton>
+            {isEditableMarkdown && previewPath ? (
+              <SidePanelMarkdownActionsMenu
+                file={{
+                  kind: 'workspace',
+                  filePath: previewPath,
+                  relativePath: relative,
+                  worktreeId
+                }}
+                exportRootRef={paneRef}
+                exportFilePath={previewPath}
+                canExportMarkdownToPdf={!isTableOfContentsDisabled}
+                canShowFrontmatterToggle={hasFrontMatter}
+                frontmatterVisible={showFrontmatter}
+                onToggleFrontmatter={() => setShowFrontmatter((open) => !open)}
+              />
+            ) : null}
           </div>
         </div>
       ) : null}
@@ -311,7 +361,10 @@ export function NativeChatSidePanelFiles({
                 worktreeId={worktreeId}
                 content={markdownDoc.content}
                 isDirty={markdownDoc.isDirty}
-                viewMode={view === 'preview' ? 'rich' : 'source'}
+                viewMode={markdownViewMode}
+                showTableOfContents={showTableOfContents && !isTableOfContentsDisabled}
+                onCloseTableOfContents={() => setShowTableOfContents(false)}
+                showFrontmatter={showFrontmatter}
                 onContentChange={markdownDoc.handleContentChange}
                 onDirtyStateHint={markdownDoc.handleDirtyStateHint}
                 onSave={(next) => void markdownDoc.saveNow(next)}

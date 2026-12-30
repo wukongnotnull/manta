@@ -1,18 +1,20 @@
 import { toast } from 'sonner'
-import { getActiveMarkdownExportPayload } from './markdown-export-extract'
+import {
+  buildMarkdownExportPayloadFromRoot,
+  getActiveMarkdownExportPayload,
+  type MarkdownExportPayload
+} from './markdown-export-extract'
 import { translate } from '@/i18n/i18n'
 import { pdfExportErrorText } from './pdf-export-error-copy'
 
-/** Export the panel’s rendered Markdown through the PDF bridge; stale or source-only panels no-op. */
-export async function exportActiveMarkdownToPdf(options: {
-  fileId: string
-  root: ParentNode | null
-}): Promise<void> {
+async function runMarkdownPdfExport(
+  loadPayload: () => Promise<MarkdownExportPayload | null>
+): Promise<void> {
   const toastId = toast.loading(
     translate('auto.components.editor.export.active.markdown.d4a901e0ad', 'Exporting PDF...')
   )
   try {
-    const payload = await getActiveMarkdownExportPayload(options)
+    const payload = await loadPayload()
     if (!payload) {
       // Dropdown clicks can outlive the rendered panel.
       toast.dismiss(toastId)
@@ -49,4 +51,22 @@ export async function exportActiveMarkdownToPdf(options: {
           )
     toast.error(message, { id: toastId })
   }
+}
+
+/** Export the panel’s rendered Markdown through the PDF bridge; stale or source-only panels no-op. */
+export async function exportActiveMarkdownToPdf(options: {
+  fileId: string
+  root: ParentNode | null
+}): Promise<void> {
+  return runMarkdownPdfExport(() => getActiveMarkdownExportPayload(options))
+}
+
+/** Export a rendered Markdown surface that is not backed by an editor `openFiles` tab (e.g. side panel). */
+export async function exportRenderedMarkdownToPdf(options: {
+  filePath: string
+  root: ParentNode | null
+}): Promise<void> {
+  return runMarkdownPdfExport(() =>
+    buildMarkdownExportPayloadFromRoot(options.root, options.filePath)
+  )
 }

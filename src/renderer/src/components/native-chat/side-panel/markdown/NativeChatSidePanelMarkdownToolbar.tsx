@@ -9,7 +9,8 @@ import {
   FolderOpen,
   ListBullets as LayoutList,
   SpinnerGap as LoaderCircle,
-  FloppyDisk as Save
+  FloppyDisk as Save,
+  TreeStructure
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
@@ -30,28 +31,34 @@ const MAX_DROPDOWN_DOCS = 30
 
 function ToolbarButton({
   label,
+  pressed,
   disabled,
   onClick,
   children
 }: {
   label: string
+  pressed?: boolean
   disabled?: boolean
   onClick: () => void
   children: React.ReactNode
 }): React.JSX.Element {
+  const button = (
+    <Button
+      type="button"
+      variant="chat-tool"
+      size="icon-sm"
+      aria-label={label}
+      aria-pressed={pressed}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      {children}
+    </Button>
+  )
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button
-          type="button"
-          variant="chat-tool"
-          size="icon-sm"
-          aria-label={label}
-          disabled={disabled}
-          onClick={onClick}
-        >
-          {children}
-        </Button>
+        {disabled ? <span className="inline-flex">{button}</span> : button}
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={4}>
         {label}
@@ -72,14 +79,18 @@ export function NativeChatSidePanelMarkdownToolbar({
   creating,
   copied,
   viewMode,
+  showTableOfContents,
+  isTableOfContentsDisabled,
   workspaceDocs,
   onViewModeChange,
+  onToggleTableOfContents,
   onSave,
   onCopy,
   onNewDocument,
   onOpenLocalFile,
   onShowAllDocuments,
-  onOpenWorkspaceDoc
+  onOpenWorkspaceDoc,
+  actionsMenu
 }: {
   title: string
   relativeDir: string
@@ -92,14 +103,18 @@ export function NativeChatSidePanelMarkdownToolbar({
   creating: boolean
   copied: boolean
   viewMode: SidePanelMarkdownViewMode
+  showTableOfContents: boolean
+  isTableOfContentsDisabled: boolean
   workspaceDocs: readonly MarkdownDocument[]
   onViewModeChange: (mode: SidePanelMarkdownViewMode) => void
+  onToggleTableOfContents: () => void
   onSave: () => void
   onCopy: () => void
   onNewDocument: () => void
   onOpenLocalFile: () => void
   onShowAllDocuments: () => void
   onOpenWorkspaceDoc: (doc: MarkdownDocument) => void
+  actionsMenu?: React.ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
   const copyLabel = copied
@@ -112,6 +127,12 @@ export function NativeChatSidePanelMarkdownToolbar({
       : t('components.native-chat.sidePanel.saveFile', 'Save file')
   const richLabel = t('components.native-chat.sidePanel.markdownRichMode', 'Rich editor')
   const sourceLabel = t('components.native-chat.sidePanel.markdownSourceMode', 'Source')
+  const tocLabel = isTableOfContentsDisabled
+    ? t(
+        'auto.components.editor.EditorPanelHeader.146cb5473c',
+        'Table of Contents is available in rich or preview mode'
+      )
+    : t('auto.components.editor.EditorPanelHeader.5447c4f68f', 'Table of Contents')
 
   return (
     <div
@@ -210,9 +231,18 @@ export function NativeChatSidePanelMarkdownToolbar({
             }
           ]}
         />
+        <ToolbarButton
+          label={tocLabel}
+          pressed={showTableOfContents && !isTableOfContentsDisabled}
+          disabled={isTableOfContentsDisabled}
+          onClick={onToggleTableOfContents}
+        >
+          <TreeStructure className="size-3.5" />
+        </ToolbarButton>
         <ToolbarButton label={copyLabel} onClick={onCopy}>
           {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
         </ToolbarButton>
+        {actionsMenu}
       </div>
     </div>
   )

@@ -1,9 +1,11 @@
-import { Suspense, useMemo } from 'react'
+import { Suspense, useMemo, useRef } from 'react'
 import { SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { NativeChatMarkdown } from '@/components/native-chat/markdown/NativeChatMarkdown'
 import { RichMarkdownEditor } from '@/components/editor/editor-lazy-views'
 import { RichMarkdownErrorBoundary } from '@/components/editor/rich-markdown/instance/RichMarkdownErrorBoundary'
+import { useRichMarkdownTableOfContents } from '@/components/editor/rich-markdown/viewport/use-rich-markdown-table-of-contents'
+import { MarkdownTableOfContentsPanel } from '@/components/editor/markdown/navigation/MarkdownTableOfContentsPanel'
 import { getMarkdownRenderMode } from '@/components/editor/markdown/render-mode/markdown-render-mode'
 import { getCachedMarkdownRichModeEligibility } from '@/components/editor/markdown/render-mode/markdown-rich-mode-eligibility-cache'
 import {
@@ -12,13 +14,74 @@ import {
   markdownFrontMatterInner
 } from '@/components/editor/markdown/source-scanning/markdown-frontmatter'
 import { MarkdownWordCountBar } from '@/components/editor/markdown/statistics/MarkdownWordCountBar'
+import { Collapse, HorizontalCollapse } from '@/components/ui/collapse'
 import { Textarea } from '@/components/ui/textarea'
+import { cn } from '@/lib/class-names'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { extractFrontMatter } from '../../../../../../shared/markdown/markdown-front-matter'
 import { RICH_MARKDOWN_MAX_SIZE_BYTES } from '../../../../../../shared/editor/markdown/rich-markdown-size-limit'
 import { formatBytes } from '../../../../../../shared/text/format-bytes'
 import type { MarkdownDocument } from '../../../../../../shared/file-listing/file-document'
 
 export type SidePanelMarkdownViewMode = 'rich' | 'source'
+
+export function isSidePanelMarkdownTocSupported(
+  content: string,
+  viewMode: SidePanelMarkdownViewMode
+): boolean {
+  if (viewMode === 'source') {
+    return false
+  }
+  const eligibility = getCachedMarkdownRichModeEligibility({
+    content,
+    sizeOverridden: false
+  })
+  return (
+    getMarkdownRenderMode({
+      exceedsRichModeSizeLimit: eligibility.exceedsSizeLimit,
+      hasRichModeUnsupportedContent: eligibility.unsupportedMessage !== null,
+      viewMode
+    }) !== 'source'
+  )
+}
+
+function SidePanelMarkdownPreview({
+  content,
+  showTableOfContents,
+  onCloseTableOfContents
+}: {
+  content: string
+  showTableOfContents: boolean
+  onCloseTableOfContents?: () => void
+}): React.JSX.Element {
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null)
+  const { tableOfContentsItems, navigateToTableOfContentsItem } = useRichMarkdownTableOfContents(
+    showTableOfContents,
+    content,
+    scrollContainerRef
+  )
+  return (
+    <div className="relative flex min-h-0 min-w-0 flex-1 [container-type:inline-size]">
+      <HorizontalCollapse
+        open={showTableOfContents}
+        className="min-h-0"
+        innerClassName="flex min-h-0"
+      >
+        <MarkdownTableOfContentsPanel
+          items={tableOfContentsItems}
+          onClose={onCloseTableOfContents ?? (() => {})}
+          onNavigate={navigateToTableOfContentsItem}
+        />
+      </HorizontalCollapse>
+      <div
+        ref={scrollContainerRef}
+        className="scrollbar-sleek min-h-0 min-w-0 flex-1 overflow-auto p-4"
+      >
+        <NativeChatMarkdown content={content} variant="document" />
+      </div>
+    </div>
+  )
+}
 
 function MarkdownSourceEditor({
   content,
@@ -30,6 +93,10 @@ function MarkdownSourceEditor({
   onSave: (contentOverride?: string) => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const editorWordWrap = useAppStoreKey(
+    'settings',
+    (settings) => settings?.editorWordWrap !== false
+  )
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-chat-canvas p-4">
       <Textarea
@@ -37,6 +104,7 @@ function MarkdownSourceEditor({
         value={content}
         aria-label={t('components.native-chat.sidePanel.markdownSourceLabel', 'Markdown source')}
         spellCheck={false}
+        wrap={editorWordWrap ? 'soft' : 'off'}
         onChange={(event) => onContentChange(event.target.value)}
         onKeyDown={(event) => {
           if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
@@ -44,7 +112,7 @@ function MarkdownSourceEditor({
             onSave(event.currentTarget.value)
           }
         }}
-        className="min-h-0 flex-1"
+        className={cn('min-h-0 flex-1', !editorWordWrap && 'overflow-x-auto whitespace-pre')}
       />
     </div>
   )
@@ -78,6 +146,9 @@ export function NativeChatSidePanelMarkdownEditor({
   isUntitled = false,
   viewMode,
   markdownDocuments,
+  showTableOfContents = false,
+  onCloseTableOfContents,
+  showFrontmatter = true,
   onContentChange,
   onDirtyStateHint,
   onSave,
@@ -93,6 +164,9 @@ export function NativeChatSidePanelMarkdownEditor({
   isUntitled?: boolean
   viewMode: SidePanelMarkdownViewMode
   markdownDocuments?: MarkdownDocument[]
+  showTableOfContents?: boolean
+  onCloseTableOfContents?: () => void
+  showFrontmatter?: boolean
   onContentChange: (next: string) => void
   onDirtyStateHint: (dirty: boolean) => void
   onSave: (contentOverride?: string) => void
@@ -153,11 +227,15 @@ export function NativeChatSidePanelMarkdownEditor({
                 onSave={handleRichSave}
                 onOpenDocLink={onOpenDocLink}
                 markdownDocuments={markdownDocuments}
+                showTableOfContents={showTableOfContents}
+                onCloseTableOfContents={onCloseTableOfContents}
                 markdownAnnotationsEnabled={false}
                 headerSlot={
-                  frontMatter ? (
-                    <FrontMatterNotice inner={markdownFrontMatterInner(frontMatter)} />
-                  ) : undefined
+                  <Collapse open={Boolean(frontMatter && showFrontmatter)} className="shrink-0">
+                    {frontMatter ? (
+                      <FrontMatterNotice inner={markdownFrontMatterInner(frontMatter)} />
+                    ) : null}
+                  </Collapse>
                 }
               />
             </Suspense>
@@ -176,9 +254,11 @@ export function NativeChatSidePanelMarkdownEditor({
             {eligibility.unsupportedMessage}
           </div>
         ) : null}
-        <div className="scrollbar-sleek min-h-0 min-w-0 flex-1 overflow-auto p-4">
-          <NativeChatMarkdown content={content} variant="document" />
-        </div>
+        <SidePanelMarkdownPreview
+          content={content}
+          showTableOfContents={showTableOfContents}
+          onCloseTableOfContents={onCloseTableOfContents}
+        />
         <MarkdownWordCountBar content={content} isDirty={isDirty} isUntitled={isUntitled} />
       </div>
     )
