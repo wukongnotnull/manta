@@ -17,16 +17,60 @@ import { replacePluginLanguagePackResources } from '../plugins/plugin-language-p
 const BRAND_ORCA_RE = /(?<![/@.A-Za-z0-9_-])Orca(?!\.[A-Za-z0-9_-]|[A-Za-z0-9_-])/g
 const BRAND_ORCA_UPPER_RE = /(?<![/@.A-Za-z0-9_-])ORCA(?!\.[A-Za-z0-9_-]|[A-Za-z0-9_-])/g
 const BRAND_ORCA_WORKTREES_RE = /(?<![/@A-Za-z0-9_-])\.orca\/worktrees(?![A-Za-z0-9_-])/g
+const BRAND_ORCA_PLUGIN_FILE_RE = /(?<![/@A-Za-z0-9_-])orca-plugin\.json(?![A-Za-z0-9_-])/g
+const BRAND_AN_ORCA_CATALOG_FILE_RE = /\b([Aa])n orca-catalog\.json(?![A-Za-z0-9_-])/g
+const BRAND_ORCA_CATALOG_FILE_RE = /(?<![/@A-Za-z0-9_-])orca-catalog\.json(?![A-Za-z0-9_-])/g
+const BRAND_A_PLUGIN_EN_RE = /\b([Aa]) plugin(?!\.[A-Za-z0-9_-]|[A-Za-z0-9_-])/g
+const BRAND_PLUGIN_EN_RE =
+  /(?<![/@.A-Za-z0-9_-])(Plugin|plugin)(s?)(?!\.[A-Za-z0-9_-]|[A-Za-z0-9_-])/g
+
+// Third-party AI tool plugins (Claude/Codex/Antigravity) and search aliases keep "plugin" copy.
+const PRESERVED_THIRD_PARTY_PLUGIN_KEY_PREFIXES = [
+  'auto.components.skills.',
+  'auto.components.sidebar.SidebarNav.skills',
+  'auto.lib.claudeAgentRowView.',
+  'auto.components.settings.claudeSubagentNavigation.',
+  'components.native-chat.',
+  'hostCopy.skillSource',
+  'auto.components.settings.plugins.search.aliases'
+] as const
+
+function shouldRenamePluginTerminology(key: string): boolean {
+  return !PRESERVED_THIRD_PARTY_PLUGIN_KEY_PREFIXES.some((prefix) => key.startsWith(prefix))
+}
 
 // Map upstream UI copy at render time so locale catalogs stay mergeable with upstream/main.
-function applyMantaBrandCopy(text: string): string {
-  if (!text.includes('Orca') && !text.includes('ORCA') && !text.includes('.orca/worktrees')) {
-    return text
+function applyMantaBrandCopy(text: string, key: string): string {
+  let result = text
+  if (result.includes('Orca') || result.includes('ORCA') || result.includes('.orca/worktrees')) {
+    result = result
+      .replace(BRAND_ORCA_RE, 'Manta')
+      .replace(BRAND_ORCA_UPPER_RE, 'MANTA')
+      .replace(BRAND_ORCA_WORKTREES_RE, '.manta/worktrees')
   }
-  return text
-    .replace(BRAND_ORCA_RE, 'Manta')
-    .replace(BRAND_ORCA_UPPER_RE, 'MANTA')
-    .replace(BRAND_ORCA_WORKTREES_RE, '.manta/worktrees')
+  if (!shouldRenamePluginTerminology(key)) {
+    return result
+  }
+  if (result.includes('orca-plugin.json') || result.includes('orca-catalog.json')) {
+    result = result
+      .replace(BRAND_ORCA_PLUGIN_FILE_RE, 'manta-extension.json')
+      .replace(BRAND_AN_ORCA_CATALOG_FILE_RE, '$1 manta-catalog.json')
+      .replace(BRAND_ORCA_CATALOG_FILE_RE, 'manta-catalog.json')
+  }
+  if (result.includes('插件')) {
+    result = result.replaceAll('插件', '扩展')
+  }
+  if (result.includes('外掛')) {
+    result = result.replaceAll('外掛', '擴充功能')
+  }
+  if (result.includes('plugin') || result.includes('Plugin')) {
+    result = result
+      .replace(BRAND_A_PLUGIN_EN_RE, '$1n extension')
+      .replace(BRAND_PLUGIN_EN_RE, (_match, word: string, plural: string) =>
+        word === 'Plugin' ? `Extension${plural}` : `extension${plural}`
+      )
+  }
+  return result
 }
 
 export type OrcaI18n = {
@@ -89,7 +133,8 @@ export function createOrcaI18n(options: {
     i18n,
     translate: (key, fallback, translateOptions) => {
       const value = applyMantaBrandCopy(
-        i18n.t(key, withEnglishPluralDefault(fallback, translateOptions))
+        i18n.t(key, withEnglishPluralDefault(fallback, translateOptions)),
+        key
       )
       return isPseudoLocalizationLocale(i18n.language) ? pseudoLocalizeString(value) : value
     },
