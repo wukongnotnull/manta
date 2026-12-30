@@ -104,7 +104,8 @@ const baseStore = (overrides?: Partial<GlobalSettings>) => ({
   folderWorkspaces: [
     makeFolderWorkspace({
       id: FIXTURE_FOLDER_ID,
-      folderPath: FIXTURE_ROOT
+      folderPath: FIXTURE_ROOT,
+      executionHostId: 'local'
     })
   ],
   settings: {
@@ -157,5 +158,27 @@ export const openCodeFileRightTree = defineFixture({
   ),
   interact: async (frame) => {
     await expandGithubWorkflows(frame)
+  }
+})
+
+export const rowContextMenuOpen = defineFixture({
+  width: 780,
+  store: baseStore({ sidePanelFileTreePosition: 'left', uiLanguage: 'zh' }),
+  setup: setupFixtureFs,
+  render: () => <FilesTabHarness />,
+  interact: async (frame) => {
+    await waitForSelector(frame, '[title="README.md"]')
+    const row = frame.querySelector<HTMLButtonElement>('[title="README.md"]')
+    const rect = row?.getBoundingClientRect()
+    row?.dispatchEvent(
+      new MouseEvent('contextmenu', {
+        bubbles: true,
+        cancelable: true,
+        button: 2,
+        clientX: rect ? rect.left + 80 : 120,
+        clientY: rect ? rect.top + 14 : 200
+      })
+    )
+    await new Promise((resolve) => setTimeout(resolve, 250))
   }
 })

@@ -15,9 +15,11 @@ import { NativeChatSidePanelFileTree } from './NativeChatSidePanelFileTree'
 import { NativeChatSidePanelFilePreview } from './NativeChatSidePanelFilePreview'
 import { NativeChatSidePanelFilesToolbar } from './NativeChatSidePanelFilesToolbar'
 import { useSidePanelFileTreeShortcut } from './use-side-panel-file-tree-shortcut'
+import { isPathEqualOrDescendant } from '@/components/right-sidebar/file-explorer/navigation/file-explorer-paths'
 import {
   isMarkdownPath,
   readSidePanelFile,
+  rebaseSidePanelPath,
   resolveSidePanelFileTreePosition,
   resolveSidePanelFileTreeSide,
   writeSidePanelFile
@@ -48,6 +50,7 @@ export function NativeChatSidePanelFiles({
   visible = true,
   dockFileOpenerKey,
   onOpenFile,
+  onClosePreview,
   onKeepFileOpen,
   onDirtyChange
 }: {
@@ -58,6 +61,7 @@ export function NativeChatSidePanelFiles({
   visible?: boolean
   dockFileOpenerKey?: string | null
   onOpenFile: (path: string) => void
+  onClosePreview?: () => void
   onKeepFileOpen?: () => void
   onDirtyChange?: (dirty: boolean) => void
 }): React.JSX.Element {
@@ -321,6 +325,20 @@ export function NativeChatSidePanelFiles({
             onOpenFile={(path) => {
               setTreeOverPath(null)
               onOpenFile(path)
+            }}
+            onPathRenamed={(oldPath, newPath) => {
+              if (!previewPath) {
+                return
+              }
+              const rebased = rebaseSidePanelPath(previewPath, oldPath, newPath)
+              if (rebased !== previewPath) {
+                onOpenFile(rebased)
+              }
+            }}
+            onPathDeleted={(deletedPath) => {
+              if (previewPath && isPathEqualOrDescendant(previewPath, deletedPath)) {
+                onClosePreview?.()
+              }
             }}
             fill={narrow}
           />

@@ -26,12 +26,14 @@ type OpenInContextSubmenuProps = {
   path?: string
   workspaceId: string | null
   owner: ExecutionHostId | 'unresolved'
+  hideIcons?: boolean
 }
 
 export function OpenInContextSubmenu({
   path,
   workspaceId,
-  owner
+  owner,
+  hideIcons = false
 }: OpenInContextSubmenuProps): React.JSX.Element {
   const t = useTranslate()
   const openInApplications = useAppStateValue(
@@ -64,7 +66,7 @@ export function OpenInContextSubmenu({
   return (
     <ContextMenuSub>
       <ContextMenuSubTrigger disabled={!path}>
-        <FolderOpen className="size-3.5" />
+        {hideIcons ? null : <FolderOpen className="size-3.5" />}
         {t('auto.components.sidebar.WorktreeOpenInMenu.8009ab69a6', 'Open in')}
       </ContextMenuSubTrigger>
       <ContextMenuSubContent className="w-52">
@@ -83,7 +85,7 @@ export function OpenInContextSubmenu({
               onSelect={() => handleOpen(application)}
               disabled={!path || availability.disabled}
             >
-              {application.command ? (
+              {hideIcons ? null : application.command ? (
                 <OpenInApplicationIcon application={application} size={14} />
               ) : (
                 <ExternalLink className="size-3.5" />

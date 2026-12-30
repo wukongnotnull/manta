@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { ConfirmationDialogProvider } from '@/components/dismiss/confirmation/confirmation-dialog'
 import { RecoverableRenderErrorBoundary } from '@/components/error-boundaries/RecoverableRenderErrorBoundary'
 import { I18nProvider } from '../i18n/I18nProvider'
 import type { ComponentFixture } from './component-fixture'
@@ -123,23 +124,25 @@ export function ComponentFixtureFrame({
 }): React.JSX.Element {
   return (
     <I18nProvider>
-      <TooltipProvider>
-        <div
-          id={FRAME_ID}
-          className="inline-block bg-background p-4 text-foreground"
-          style={fixture.width ? { width: fixture.width } : undefined}
-        >
-          <RecoverableRenderErrorBoundary
-            boundaryId="component-fixture"
-            surface="app-root"
-            reportAsCrash={false}
-            fallback={renderFixtureError}
+      <ConfirmationDialogProvider>
+        <TooltipProvider>
+          <div
+            id={FRAME_ID}
+            className="inline-block bg-background p-4 text-foreground"
+            style={fixture.width ? { width: fixture.width } : undefined}
           >
-            {children}
-            <FixtureReadySignal interact={fixture.interact} />
-          </RecoverableRenderErrorBoundary>
-        </div>
-      </TooltipProvider>
+            <RecoverableRenderErrorBoundary
+              boundaryId="component-fixture"
+              surface="app-root"
+              reportAsCrash={false}
+              fallback={renderFixtureError}
+            >
+              {children}
+              <FixtureReadySignal interact={fixture.interact} />
+            </RecoverableRenderErrorBoundary>
+          </div>
+        </TooltipProvider>
+      </ConfirmationDialogProvider>
     </I18nProvider>
   )
 }

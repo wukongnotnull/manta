@@ -153,6 +153,7 @@ export function DockZoneContent({
           visible={visible}
           dockFileOpenerKey={ownerTabId ?? sessionKey}
           onOpenFile={(path) => setFilePreview({ path, kept: false })}
+          onClosePreview={() => setFilePreview(null)}
           onKeepFileOpen={keepFileOpen}
           onDirtyChange={setFileDirty}
         />

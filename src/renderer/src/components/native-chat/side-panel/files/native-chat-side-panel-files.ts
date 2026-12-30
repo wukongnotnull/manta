@@ -30,6 +30,7 @@ export type SidePanelFileRow = {
   name: string
   depth: number
   isDirectory: boolean
+  isSymlink?: boolean
   expanded: boolean
   loading: boolean
 }
@@ -150,6 +151,7 @@ export function sidePanelFileRows(
         name: entry.name,
         depth,
         isDirectory: entry.isDirectory,
+        isSymlink: entry.isSymlink,
         expanded: false,
         loading: false
       }
@@ -214,4 +216,39 @@ const MARKDOWN_EXTENSIONS = new Set(['md', 'markdown', 'mdx', 'mdown'])
 
 export function isMarkdownPath(path: string): boolean {
   return MARKDOWN_EXTENSIONS.has(path.split('.').pop()?.toLowerCase() ?? '')
+}
+
+export function sidePanelInlineInputInsertIndex(
+  rows: readonly SidePanelFileRow[],
+  parentPath: string,
+  root: string
+): number {
+  if (parentPath === root) {
+    return rows.length
+  }
+  const parentIndex = rows.findIndex((row) => row.path === parentPath)
+  if (parentIndex === -1) {
+    return rows.length
+  }
+  const parentDepth = rows[parentIndex].depth
+  let index = parentIndex + 1
+  while (index < rows.length && rows[index].depth > parentDepth) {
+    index += 1
+  }
+  return index
+}
+
+export function rebaseSidePanelPath(currentPath: string, oldPath: string, newPath: string): string {
+  if (currentPath === oldPath) {
+    return newPath
+  }
+  const prefix = oldPath.endsWith('/') || oldPath.endsWith('\\') ? oldPath : `${oldPath}/`
+  const winPrefix = oldPath.endsWith('\\') ? oldPath : `${oldPath}\\`
+  if (currentPath.startsWith(prefix)) {
+    return `${newPath}${currentPath.slice(oldPath.length)}`
+  }
+  if (currentPath.startsWith(winPrefix)) {
+    return `${newPath}${currentPath.slice(oldPath.length)}`
+  }
+  return currentPath
 }
