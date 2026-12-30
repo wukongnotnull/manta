@@ -2,6 +2,10 @@ import {
   isSameGitRepository,
   type PluginMarketplaceEntry
 } from '../../../shared/plugins/catalog/plugin-marketplace'
+import {
+  MANTA_PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAME
+} from '../../../shared/plugins/manifest/plugin-manifest'
 import { catalogImagesFromManifest } from '../../../shared/plugins/images/plugin-manifest-catalog-images'
 import { parseJsonWithoutByteOrderMark } from '../../../shared/text/byte-order-mark'
 import {
@@ -36,9 +40,11 @@ export async function fillMonorepoReleaseImages(
   ) {
     return { entry, readBlob }
   }
-  const manifestBytes = await readBlob(`${prefix}/orca-plugin.json`, MANIFEST_MAX_BYTES).catch(
-    () => null
-  )
+  const manifestBytes =
+    (await readBlob(`${prefix}/${MANTA_PLUGIN_MANIFEST_FILENAME}`, MANIFEST_MAX_BYTES).catch(
+      () => null
+    )) ??
+    (await readBlob(`${prefix}/${PLUGIN_MANIFEST_FILENAME}`, MANIFEST_MAX_BYTES).catch(() => null))
   const manifest = manifestBytes ? parseManifest(manifestBytes, memo?.manifests) : null
   const read = new Map<string, Buffer>()
   const images = await catalogImagesFromManifest({

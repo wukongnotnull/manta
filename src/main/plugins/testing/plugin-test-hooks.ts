@@ -60,10 +60,11 @@ const isFile = (path: string): boolean => existsSync(path) && statSync(path).isF
 
 /** The manifest's worker `main`, as a file URL; null when the plugin has none. */
 function workerEntryUrl(): string | null {
+  const manifestPath = existsSync(`${pluginRoot}${sep}manta-extension.json`)
+    ? `${pluginRoot}${sep}manta-extension.json`
+    : `${pluginRoot}${sep}orca-plugin.json`
   try {
-    const manifest = parseJsonWithoutByteOrderMark(
-      readFileSync(`${pluginRoot}${sep}orca-plugin.json`, 'utf8')
-    )
+    const manifest = parseJsonWithoutByteOrderMark(readFileSync(manifestPath, 'utf8'))
     const main =
       typeof manifest === 'object' && manifest !== null && 'main' in manifest ? manifest.main : null
     return typeof main === 'string'

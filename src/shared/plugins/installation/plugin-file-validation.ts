@@ -7,7 +7,12 @@ import {
   pluginCatalogSchema,
   pluginCatalogVersionError
 } from '../catalog/plugin-catalog'
-import { PLUGIN_MANIFEST_FILENAME, parsePluginManifest } from '../manifest/plugin-manifest'
+import {
+  isPluginManifestFilename,
+  MANTA_PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAME,
+  parsePluginManifest
+} from '../manifest/plugin-manifest'
 import { pluginCatalogReleaseSchema } from '../catalog/plugin-catalog-release'
 import {
   OFFICIAL_PLUGIN_PUBLISHER,
@@ -42,7 +47,7 @@ export function validatePluginFile(
   raw: unknown,
   readCatalogFile?: PluginCatalogFileReader
 ): string[] {
-  if (fileName === PLUGIN_MANIFEST_FILENAME) {
+  if (isPluginManifestFilename(fileName)) {
     const parsed = parsePluginManifest(raw)
     if (!parsed.ok) {
       return [parsed.error]
@@ -57,7 +62,7 @@ export function validatePluginFile(
     return validatePluginCatalog(raw, readCatalogFile)
   }
   return [
-    `unknown plugin file ${fileName}; expected ${PLUGIN_MANIFEST_FILENAME}, ${MANTA_PLUGIN_CATALOG_FILENAME} or ${PLUGIN_CATALOG_FILENAME}`
+    `unknown plugin file ${fileName}; expected ${MANTA_PLUGIN_MANIFEST_FILENAME}, ${PLUGIN_MANIFEST_FILENAME}, ${MANTA_PLUGIN_CATALOG_FILENAME} or ${PLUGIN_CATALOG_FILENAME}`
   ]
 }
 

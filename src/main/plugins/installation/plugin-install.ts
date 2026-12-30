@@ -1,12 +1,13 @@
 import { mkdtemp, rm } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
+  MANTA_PLUGIN_MANIFEST_FILENAME,
   PLUGIN_MANIFEST_FILENAME,
   isQualifiedPluginKey,
   type PluginManifest
 } from '../../../shared/plugins/manifest/plugin-manifest'
+import { hasPluginManifestFile } from '../artifacts/plugin-manifest-file'
 import {
   isAllowedPluginGitUrl,
   PLUGIN_COMMIT_PATTERN,
@@ -54,8 +55,11 @@ export async function installPluginFromLocalPath(input: {
   blockedPluginReason?: (pluginKey: string) => string | null
 }): Promise<PluginInstallResult> {
   return serializePluginMutation(input.pluginsDir, async () => {
-    if (!existsSync(join(input.sourcePath, PLUGIN_MANIFEST_FILENAME))) {
-      return { ok: false, error: `no ${PLUGIN_MANIFEST_FILENAME} found in ${input.sourcePath}` }
+    if (!hasPluginManifestFile(input.sourcePath)) {
+      return {
+        ok: false,
+        error: `no ${MANTA_PLUGIN_MANIFEST_FILENAME} or ${PLUGIN_MANIFEST_FILENAME} found in ${input.sourcePath}`
+      }
     }
     const reinstall = await installedPublisherFor(
       input.pluginsDir,

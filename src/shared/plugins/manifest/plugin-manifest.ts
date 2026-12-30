@@ -253,7 +253,16 @@ export {
   pluginCommandIdSchema
 } from './plugin-manifest-fields'
 
+export const MANTA_PLUGIN_MANIFEST_FILENAME = 'manta-extension.json'
 export const PLUGIN_MANIFEST_FILENAME = 'orca-plugin.json'
+export const PLUGIN_MANIFEST_FILENAMES = [
+  MANTA_PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAME
+] as const
+
+export function isPluginManifestFilename(fileName: string): boolean {
+  return fileName === MANTA_PLUGIN_MANIFEST_FILENAME || fileName === PLUGIN_MANIFEST_FILENAME
+}
 
 /** Canonical install identity: `<publisher>.<id>` (also the install dir name). The publisher
  *  must be the derived one, never the file's own. */

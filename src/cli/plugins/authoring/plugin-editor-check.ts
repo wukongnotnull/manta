@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -5,7 +6,11 @@ import type {
   PluginEditorCheckIssue,
   PluginEditorStaticCheck
 } from '../../../main/plugins/testing/plugin-editor-static-check'
-import { parsePluginManifest } from '../../../shared/plugins/manifest/plugin-manifest'
+import {
+  MANTA_PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAMES,
+  parsePluginManifest
+} from '../../../shared/plugins/manifest/plugin-manifest'
 import { pluginTestingFiles } from './plugin-test-runner'
 
 export type PluginEditorCheck = {
@@ -27,9 +32,10 @@ export async function checkPluginEditors(
   dir: string,
   appRoot?: string
 ): Promise<PluginEditorCheck[]> {
-  const parsed = parsePluginManifest(
-    JSON.parse(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
-  )
+  const manifestFile =
+    PLUGIN_MANIFEST_FILENAMES.find((name) => existsSync(join(dir, name))) ??
+    MANTA_PLUGIN_MANIFEST_FILENAME
+  const parsed = parsePluginManifest(JSON.parse(await readFile(join(dir, manifestFile), 'utf8')))
   const editors = parsed.ok ? parsed.manifest.contributes.customEditors : []
   if (editors.length === 0) {
     return []

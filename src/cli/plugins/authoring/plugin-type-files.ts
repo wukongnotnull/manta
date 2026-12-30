@@ -2,7 +2,11 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
 import { isPluginSourceModulePath } from '../../../shared/plugins/frames/plugin-frame-source-modules'
-import { parsePluginManifest } from '../../../shared/plugins/manifest/plugin-manifest'
+import {
+  MANTA_PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAMES,
+  parsePluginManifest
+} from '../../../shared/plugins/manifest/plugin-manifest'
 import { parseJsonWithoutByteOrderMark } from '../../../shared/text/byte-order-mark'
 import { pluginAppRoot } from './plugin-test-runner'
 
@@ -103,7 +107,10 @@ export async function pluginFolderWantsTypes(pluginDir: string): Promise<boolean
   if (tsconfig.includes(PLUGIN_TYPES_DIR)) {
     return true
   }
-  const raw = await readFile(join(pluginDir, 'orca-plugin.json'), 'utf8').catch(() => null)
+  const manifestFile =
+    PLUGIN_MANIFEST_FILENAMES.find((name) => existsSync(join(pluginDir, name))) ??
+    MANTA_PLUGIN_MANIFEST_FILENAME
+  const raw = await readFile(join(pluginDir, manifestFile), 'utf8').catch(() => null)
   let parsed: unknown = null
   try {
     parsed = raw === null ? null : parseJsonWithoutByteOrderMark(raw)

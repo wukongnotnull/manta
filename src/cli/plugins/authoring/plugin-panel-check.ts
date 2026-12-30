@@ -8,7 +8,11 @@ import { pathInsidePluginRoot } from '../../../shared/plugins/artifacts/plugin-r
 import type { PluginDeclarativeNode } from '../../../shared/plugins/declarative/plugin-declarative-catalog'
 import { parsePluginDeclarativeTree } from '../../../shared/plugins/declarative/plugin-declarative-tree'
 import { normalizePluginManifestEntryPath } from '../../../shared/plugins/installation/plugin-path-safety'
-import { parsePluginManifest } from '../../../shared/plugins/manifest/plugin-manifest'
+import {
+  MANTA_PLUGIN_MANIFEST_FILENAME,
+  PLUGIN_MANIFEST_FILENAMES,
+  parsePluginManifest
+} from '../../../shared/plugins/manifest/plugin-manifest'
 import { parseJsonWithoutByteOrderMark } from '../../../shared/text/byte-order-mark'
 import { sliceAtCodeUnitLimit } from '../../../shared/text/surrogate-safe-text-slice'
 import { PLUGIN_PANEL_CHECK_SCRIPT } from './plugin-panel-check-script'
@@ -136,8 +140,11 @@ async function checkTargets(
   dir: string,
   panelId?: string
 ): Promise<{ panels: CheckTarget[]; main: { path: string; url: string } | null }> {
+  const manifestFile =
+    PLUGIN_MANIFEST_FILENAMES.find((name) => existsSync(join(dir, name))) ??
+    MANTA_PLUGIN_MANIFEST_FILENAME
   const parsed = parsePluginManifest(
-    parseJsonWithoutByteOrderMark(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
+    parseJsonWithoutByteOrderMark(await readFile(join(dir, manifestFile), 'utf8'))
   )
   if (!parsed.ok) {
     return { panels: [], main: null }

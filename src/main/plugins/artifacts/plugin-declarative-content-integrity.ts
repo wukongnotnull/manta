@@ -1,8 +1,6 @@
 import { hasDeclarativePluginContributions } from '../../../shared/plugins/approval/plugin-consent-fingerprint'
-import {
-  PLUGIN_MANIFEST_FILENAME,
-  type PluginManifest
-} from '../../../shared/plugins/manifest/plugin-manifest'
+import type { PluginManifest } from '../../../shared/plugins/manifest/plugin-manifest'
+import { resolvePluginManifestFilename } from './plugin-manifest-file'
 import { hashPluginTree, type PluginTreeHashResult } from './plugin-content-hash'
 import { pluginTreeHashMatches } from './plugin-content-integrity'
 import type { ValidDiscoveredPlugin } from '../discovery/plugin-discovery'
@@ -19,7 +17,7 @@ export function hashDeclarativePluginContent(
     return hashPluginTree(rootDir)
   }
   const bound = [
-    PLUGIN_MANIFEST_FILENAME,
+    resolvePluginManifestFilename(rootDir),
     ...manifest.contributes.vmRecipes.map(({ path }) => path)
   ]
   return hashPluginTree(rootDir, {

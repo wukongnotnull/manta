@@ -30,6 +30,7 @@ import {
   withPluginPublisher
 } from '../../../shared/plugins/installation/plugin-publisher-derivation'
 import {
+  MANTA_PLUGIN_MANIFEST_FILENAME,
   PLUGIN_MANIFEST_FILENAME,
   parsePluginManifest,
   qualifiedPluginKey,
@@ -82,12 +83,17 @@ function resolveTargetFile(target: string): string {
   if (!statSync(target).isDirectory()) {
     return target
   }
-  const found = [PLUGIN_MANIFEST_FILENAME, MANTA_PLUGIN_CATALOG_FILENAME, PLUGIN_CATALOG_FILENAME]
+  const found = [
+    MANTA_PLUGIN_MANIFEST_FILENAME,
+    PLUGIN_MANIFEST_FILENAME,
+    MANTA_PLUGIN_CATALOG_FILENAME,
+    PLUGIN_CATALOG_FILENAME
+  ]
     .map((name) => join(target, name))
     .find((file) => existsSync(file))
   if (!found) {
     throw new Error(
-      `${target} has no ${PLUGIN_MANIFEST_FILENAME}, ${MANTA_PLUGIN_CATALOG_FILENAME} or ${PLUGIN_CATALOG_FILENAME}`
+      `${target} has no ${MANTA_PLUGIN_MANIFEST_FILENAME}, ${PLUGIN_MANIFEST_FILENAME}, ${MANTA_PLUGIN_CATALOG_FILENAME} or ${PLUGIN_CATALOG_FILENAME}`
     )
   }
   return found
