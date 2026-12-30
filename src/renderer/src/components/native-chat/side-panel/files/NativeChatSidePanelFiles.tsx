@@ -3,7 +3,6 @@ import { FolderOpen, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { dirname } from '@/lib/path'
 import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
-import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
@@ -15,6 +14,7 @@ import type { DockZoneId } from '../../dock-zones/chat-dock-layout-state'
 import { NativeChatSidePanelFileTree } from './NativeChatSidePanelFileTree'
 import { NativeChatSidePanelFilePreview } from './NativeChatSidePanelFilePreview'
 import { NativeChatSidePanelFilesToolbar } from './NativeChatSidePanelFilesToolbar'
+import { useSidePanelFileTreeShortcut } from './use-side-panel-file-tree-shortcut'
 import {
   isMarkdownPath,
   readSidePanelFile,
@@ -67,7 +67,6 @@ export function NativeChatSidePanelFiles({
   const fileTreePosition = useAppStoreKey('settings', (settings) =>
     resolveSidePanelFileTreePosition(settings?.sidePanelFileTreePosition)
   )
-  const activeModal = useAppStoreKey('activeModal')
   const [view, setView] = useState<SidePanelFileView>('preview')
   const [showTableOfContents, setShowTableOfContents] = useState(false)
   const [showFrontmatter, setShowFrontmatter] = useState(true)
@@ -106,29 +105,11 @@ export function NativeChatSidePanelFiles({
     })
   }, [dockFileOpenerKey, worktreeId])
 
-  useEffect(() => {
-    if (!visible || !worktreeId || !root) {
-      return
-    }
-    const isMac = getShortcutPlatform() === 'darwin'
-    const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.defaultPrevented || activeModal !== null) {
-        return
-      }
-      const modMatch = isMac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey
-      if (!modMatch || !event.shiftKey || event.altKey || event.key.toLowerCase() !== 'y') {
-        return
-      }
-      // On Linux/Windows Mod+Shift+Y is bound to view.plugins globally; only intercept when this panel has focus.
-      if (!isMac && !panelRef.current?.contains(document.activeElement)) {
-        return
-      }
-      event.preventDefault()
-      toggleFileTree()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [activeModal, root, toggleFileTree, visible, worktreeId])
+  useSidePanelFileTreeShortcut({
+    enabled: Boolean(visible && worktreeId && root),
+    panelRef,
+    onToggle: toggleFileTree
+  })
 
   useEffect(() => {
     if (!worktreeId || !root || !previewPath) {

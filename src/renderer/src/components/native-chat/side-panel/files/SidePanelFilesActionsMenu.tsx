@@ -31,7 +31,6 @@ import {
   getWorkspaceFileRevealOwner,
   revealInFileManager
 } from '@/lib/files/os-open/reveal-in-file-manager'
-import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { getConnectionIdFromState } from '@/lib/workspace/ownership/connection-owner-resolution'
 import { workspaceOwnerKeys } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
@@ -42,11 +41,7 @@ import {
   resolveEditorTabSize
 } from '../../../../../../shared/editor/editor-typography'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
-import { formatKeybindingList } from '../../../../../../shared/keybindings/formatting'
-import {
-  resolveSidePanelFileTreePosition,
-  type SidePanelFileTreePosition
-} from './native-chat-side-panel-files'
+import { SidePanelFileTreeMenuItems } from './SidePanelFileTreeMenuItems'
 
 export type SidePanelFilesActionFile = {
   filePath: string
@@ -129,23 +124,13 @@ export function SidePanelFilesActionsMenu({
   const editorTabSize = useAppStoreKey('settings', (settings) =>
     resolveEditorTabSize(settings?.editorTabSize)
   )
-  const fileTreePosition = useAppStoreKey('settings', (settings) =>
-    resolveSidePanelFileTreePosition(settings?.sidePanelFileTreePosition)
-  )
 
   const quickOpenShortcut = useOptionalShortcutLabel('worktree.quickOpen')
-  const toggleTreeShortcut = formatKeybindingList(['Mod+Shift+Y'], getShortcutPlatform())
 
   const moreActionsLabel = t(
     'auto.components.editor.EditorPanelMarkdownActionsMenu.561251019a',
     'More actions'
   )
-
-  const positionLabels: Record<SidePanelFileTreePosition, string> = {
-    auto: t('components.native-chat.sidePanel.fileTreePositionAuto', 'Automatic'),
-    left: t('components.native-chat.sidePanel.fileTreePositionLeft', 'Left'),
-    right: t('components.native-chat.sidePanel.fileTreePositionRight', 'Right')
-  }
 
   const handleToggleAutoSave = (): void => {
     const next = !editorAutoSave
@@ -192,39 +177,12 @@ export function SidePanelFilesActionsMenu({
           ) : null}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuCheckboxItem checked={treeVisible} onCheckedChange={onToggleTree}>
-          <span>{t('components.native-chat.sidePanel.showFileTree', 'Show file tree')}</span>
-          <DropdownMenuShortcut>{toggleTreeShortcut}</DropdownMenuShortcut>
-        </DropdownMenuCheckboxItem>
-        <DropdownMenuSub>
-          <DropdownMenuSubTrigger hideChevron>
-            <span>
-              {t('components.native-chat.sidePanel.fileTreePosition', 'File tree position')}
-            </span>
-            <span className="ml-auto flex shrink-0 items-center gap-1.5 pl-4 text-muted-foreground">
-              <span>{positionLabels[fileTreePosition]}</span>
-              <CaretRight className="size-3" />
-            </span>
-          </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent>
-            <DropdownMenuRadioGroup
-              value={fileTreePosition}
-              onValueChange={(value) => {
-                if (value === 'auto' || value === 'left' || value === 'right') {
-                  void appStoreActions.updateSettings({ sidePanelFileTreePosition: value })
-                }
-              }}
-            >
-              <DropdownMenuRadioItem value="auto">{positionLabels.auto}</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="left">{positionLabels.left}</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="right">{positionLabels.right}</DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
-          </DropdownMenuSubContent>
-        </DropdownMenuSub>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem disabled={!canCollapseAll} onSelect={onCollapseAll}>
-          {t('components.native-chat.sidePanel.collapseAllFolders', 'Collapse all folders')}
-        </DropdownMenuItem>
+        <SidePanelFileTreeMenuItems
+          treeVisible={treeVisible}
+          canCollapseAll={canCollapseAll}
+          onToggleTree={onToggleTree}
+          onCollapseAll={onCollapseAll}
+        />
         <DropdownMenuSeparator />
         <DropdownMenuCheckboxItem
           checked={editorWordWrap}

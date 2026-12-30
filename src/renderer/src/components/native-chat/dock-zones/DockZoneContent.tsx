@@ -182,6 +182,9 @@ export function DockZoneContent({
       ) : tab.kind === 'markdown' ? (
         <NativeChatSidePanelMarkdown
           worktreeId={worktreeId}
+          dockZone={zone}
+          expanded={expanded}
+          visible={visible}
           onDocumentChange={setMarkdownTabMeta}
           onOpenNonMarkdownFile={(path) => {
             setFilePreview({ path, kept: false })

@@ -1,8 +1,21 @@
 import type React from 'react'
-import { Copy, ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
-import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
+import {
+  Copy,
+  ArrowSquareOut as ExternalLink,
+  FileArrowDown as FileDown,
+  DotsThree as MoreHorizontal
+} from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
+} from '@/components/ui/dropdown-menu'
 import { LocalOnlyMenuHint } from '@/components/ui/local-only-menu-hint'
-import { EditorPanelActionsMenu } from '@/components/editor/panel/header/EditorPanelActionsMenu'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { exportRenderedMarkdownToPdf } from '@/components/editor/markdown/export/export-active-markdown'
 import { useTranslate } from '@/i18n/use-translate'
 import { isRevealOrEditorOpenBlocked } from '@/lib/files/os-open/local-path-open-guard'
@@ -16,6 +29,7 @@ import { workspaceOwnerKeys } from '@/lib/workspace/ownership/worktree-runtime-o
 import { appStoreActions } from '@/store/actions'
 import { useAppStoreFieldsWhen, useAppStoreKey } from '@/store/use-app-store-keys'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
+import { SidePanelFileTreeMenuItems } from '../files/SidePanelFileTreeMenuItems'
 
 export type SidePanelMarkdownActionFile = {
   kind: 'workspace' | 'local'
@@ -71,7 +85,12 @@ export function SidePanelMarkdownActionsMenu({
   canExportMarkdownToPdf,
   canShowFrontmatterToggle,
   frontmatterVisible,
-  onToggleFrontmatter
+  onToggleFrontmatter,
+  hasWorkspace = false,
+  treeVisible = false,
+  canCollapseAll = false,
+  onToggleTree,
+  onCollapseAll
 }: {
   file?: SidePanelMarkdownActionFile | null
   exportRootRef: React.RefObject<HTMLDivElement | null>
@@ -80,37 +99,89 @@ export function SidePanelMarkdownActionsMenu({
   canShowFrontmatterToggle: boolean
   frontmatterVisible: boolean
   onToggleFrontmatter: () => void
+  hasWorkspace?: boolean
+  treeVisible?: boolean
+  canCollapseAll?: boolean
+  onToggleTree?: () => void
+  onCollapseAll?: () => void
 }): React.JSX.Element {
+  const t = useTranslate()
   const editorWordWrap = useAppStoreKey(
     'settings',
     (settings) => settings?.editorWordWrap !== false
   )
+  const menuLabel = file
+    ? t('auto.components.editor.EditorPanelActionsMenu.fileActions', 'File actions')
+    : t('auto.components.editor.EditorPanelMarkdownActionsMenu.561251019a', 'More actions')
 
   return (
-    <EditorPanelActionsMenu
-      triggerVariant="chat-tool"
-      triggerSize="icon-sm"
-      fileLocationActions={file ? <SidePanelFileLocationMenuItems file={file} /> : undefined}
-      isDiffSurface={false}
-      diffWordWrap={false}
-      diffShowWhitespace={false}
-      editorWordWrap={editorWordWrap}
-      shouldShowMarkdownExportAction
-      canExportMarkdownToPdf={canExportMarkdownToPdf}
-      canShowMarkdownFrontmatterToggle={canShowFrontmatterToggle}
-      markdownFrontmatterVisible={frontmatterVisible}
-      onToggleDiffWordWrap={() => {}}
-      onToggleDiffWhitespace={() => {}}
-      onToggleEditorWordWrap={() =>
-        void appStoreActions.updateSettings({ editorWordWrap: !editorWordWrap })
-      }
-      onToggleMarkdownFrontmatter={onToggleFrontmatter}
-      onExportMarkdownToPdf={() =>
-        void exportRenderedMarkdownToPdf({
-          filePath: exportFilePath,
-          root: exportRootRef.current
-        })
-      }
-    />
+    <DropdownMenu modal={false}>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DropdownMenuTrigger asChild>
+            <Button
+              type="button"
+              variant="chat-tool"
+              size="icon-sm"
+              aria-label={menuLabel}
+              data-editor-actions-trigger
+            >
+              <MoreHorizontal className="size-3.5" />
+            </Button>
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent side="bottom" sideOffset={4}>
+          {menuLabel}
+        </TooltipContent>
+      </Tooltip>
+      <DropdownMenuContent align="end" sideOffset={4} className="min-w-56">
+        {hasWorkspace && onToggleTree && onCollapseAll ? (
+          <>
+            <SidePanelFileTreeMenuItems
+              treeVisible={treeVisible}
+              canCollapseAll={canCollapseAll}
+              onToggleTree={onToggleTree}
+              onCollapseAll={onCollapseAll}
+            />
+            <DropdownMenuSeparator />
+          </>
+        ) : null}
+        {file ? (
+          <>
+            <SidePanelFileLocationMenuItems file={file} />
+            <DropdownMenuSeparator />
+          </>
+        ) : null}
+        <DropdownMenuCheckboxItem
+          checked={editorWordWrap}
+          onCheckedChange={() =>
+            void appStoreActions.updateSettings({ editorWordWrap: !editorWordWrap })
+          }
+        >
+          {t('auto.components.editor.EditorPanelMarkdownActionsMenu.1eef809708', 'Word Wrap')}
+        </DropdownMenuCheckboxItem>
+        {canShowFrontmatterToggle ? (
+          <DropdownMenuCheckboxItem
+            checked={frontmatterVisible}
+            onCheckedChange={onToggleFrontmatter}
+          >
+            {t('auto.components.editor.EditorContent.e4b074749d', 'Front Matter')}
+          </DropdownMenuCheckboxItem>
+        ) : null}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          disabled={!canExportMarkdownToPdf}
+          onSelect={() =>
+            void exportRenderedMarkdownToPdf({
+              filePath: exportFilePath,
+              root: exportRootRef.current
+            })
+          }
+        >
+          <FileDown />
+          {t('auto.components.editor.EditorPanelMarkdownActionsMenu.3e0ce48c24', 'Export as PDF')}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }

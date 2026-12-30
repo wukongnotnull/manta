@@ -5,14 +5,22 @@ import { useTranslate } from '@/i18n/use-translate'
 import { basename, dirname } from '@/lib/path'
 import { cn } from '@/lib/class-names'
 import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
 import { useIsNarrowerThan } from '@/components/rail-page/use-is-narrower-than'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../../shared/workspace/identity/floating-workspace-id'
 import { relativePathInsideRoot } from '../../../../../../shared/file-access/cross-platform-path'
 import { extractFrontMatter } from '../../../../../../shared/markdown/markdown-front-matter'
 import type { MarkdownDocument } from '../../../../../../shared/file-listing/file-document'
-import { createSidePanelMarkdownFile, isMarkdownPath } from '../files/native-chat-side-panel-files'
+import type { DockZoneId } from '../../dock-zones/chat-dock-layout-state'
+import {
+  createSidePanelMarkdownFile,
+  isMarkdownPath,
+  resolveSidePanelFileTreePosition,
+  resolveSidePanelFileTreeSide
+} from '../files/native-chat-side-panel-files'
 import { NativeChatSidePanelFileTree } from '../files/NativeChatSidePanelFileTree'
+import { useSidePanelFileTreeShortcut } from '../files/use-side-panel-file-tree-shortcut'
 import {
   isSidePanelMarkdownTocSupported,
   NativeChatSidePanelMarkdownEditor,
@@ -37,16 +45,25 @@ const NARROW_PANEL_PX = 448
 
 export function NativeChatSidePanelMarkdown({
   worktreeId,
+  dockZone,
+  expanded = false,
+  visible = true,
   onDocumentChange,
   onOpenNonMarkdownFile
 }: {
   worktreeId: string | null
+  dockZone?: DockZoneId
+  expanded?: boolean
+  visible?: boolean
   onDocumentChange?: (meta: SidePanelMarkdownTabMeta | null) => void
   onOpenNonMarkdownFile?: (filePath: string) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const worktree = useWorktreeById(worktreeId)
   const root = workspaceFileRoot(worktree)
+  const fileTreePosition = useAppStoreKey('settings', (settings) =>
+    resolveSidePanelFileTreePosition(settings?.sidePanelFileTreePosition)
+  )
 
   const [activeDocState, setActiveDoc] = useState<ActiveMarkdownDocument | null>(null)
   // A workspace-scoped document is only valid inside its own workspace.
@@ -60,6 +77,8 @@ export function NativeChatSidePanelMarkdown({
   const [showFileTree, setShowFileTree] = useState(false)
   const [treeOverKey, setTreeOverKey] = useState<string | null>(null)
   const [treeRefreshKey, setTreeRefreshKey] = useState(0)
+  const [treeCollapseKey, setTreeCollapseKey] = useState(0)
+  const [expandedFolderCount, setExpandedFolderCount] = useState(0)
   const [creating, setCreating] = useState(false)
   const [copied, setCopied] = useState(false)
   const copiedTimer = useRef<number | null>(null)
@@ -77,6 +96,19 @@ export function NativeChatSidePanelMarkdown({
   )
 
   const activeKey = activeDoc ? activeMarkdownDocumentKey(activeDoc) : null
+  const toggleFileTree = useCallback(() => {
+    if (narrow) {
+      setTreeOverKey((current) => (current === activeKey ? null : activeKey))
+      return
+    }
+    setShowFileTree((open) => !open)
+  }, [activeKey, narrow])
+  const handleCollapseAllFolders = useCallback(() => setTreeCollapseKey((count) => count + 1), [])
+  useSidePanelFileTreeShortcut({
+    enabled: Boolean(visible && activeDoc && worktreeId && root),
+    panelRef,
+    onToggle: toggleFileTree
+  })
   const { load, workspaceDocs, docsLoading, refreshWorkspaceDocs, persistDocument } =
     useSidePanelMarkdownLoader({ worktreeId, root, activeDoc, activeKey })
 
@@ -270,6 +302,8 @@ export function NativeChatSidePanelMarkdown({
 
   const hasWorkspace = Boolean(worktreeId && root)
   const treeVisible = hasWorkspace && (narrow ? treeOverKey === activeKey : showFileTree)
+  const treeSide = resolveSidePanelFileTreeSide(fileTreePosition, { dockZone, expanded })
+  const canCollapseAll = treeVisible && expandedFolderCount > 0
 
   return (
     <div ref={panelRef} className="flex min-h-0 flex-1 flex-col">
@@ -288,14 +322,12 @@ export function NativeChatSidePanelMarkdown({
         showTableOfContents={showTableOfContents}
         isTableOfContentsDisabled={isTableOfContentsDisabled}
         showFileTree={treeVisible}
+        canCollapseAllFolders={canCollapseAll}
         workspaceDocs={workspaceDocs}
         onViewModeChange={setViewMode}
         onToggleTableOfContents={() => setShowTableOfContents((open) => !open)}
-        onToggleFileTree={() =>
-          narrow
-            ? setTreeOverKey((current) => (current === activeKey ? null : activeKey))
-            : setShowFileTree((open) => !open)
-        }
+        onToggleFileTree={toggleFileTree}
+        onCollapseAllFolders={handleCollapseAllFolders}
         onSave={() => void markdownDoc.saveNow()}
         onCopy={() => void copyContents()}
         onNewDocument={() => void handleNewDocument()}
@@ -311,10 +343,18 @@ export function NativeChatSidePanelMarkdown({
             canShowFrontmatterToggle={hasFrontMatter}
             frontmatterVisible={showFrontmatter}
             onToggleFrontmatter={() => setShowFrontmatter((open) => !open)}
+            hasWorkspace={hasWorkspace}
+            treeVisible={treeVisible}
+            canCollapseAll={canCollapseAll}
+            onToggleTree={toggleFileTree}
+            onCollapseAll={handleCollapseAllFolders}
           />
         }
       />
-      <div ref={paneRef} className="flex min-h-0 flex-1">
+      <div
+        ref={paneRef}
+        className={cn('flex min-h-0 flex-1', !narrow && treeSide === 'left' && 'flex-row-reverse')}
+      >
         <div
           className={cn(
             'min-h-0 min-w-0 flex-1 flex-col',
@@ -354,6 +394,9 @@ export function NativeChatSidePanelMarkdown({
             worktreeId={worktreeId}
             root={root}
             selectedPath={activeDoc.kind === 'workspace' ? activeDoc.filePath : null}
+            position={treeSide}
+            collapseKey={treeCollapseKey}
+            onExpandedCountChange={setExpandedFolderCount}
             onOpenFile={handleOpenTreeFile}
             fill={narrow}
             refreshKey={treeRefreshKey}

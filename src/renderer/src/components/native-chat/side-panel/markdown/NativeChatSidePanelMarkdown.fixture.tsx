@@ -61,8 +61,11 @@ function MarkdownWithTocHarness({
   const [showToc, setShowToc] = useState(initialOpen)
   const [showFrontmatter, setShowFrontmatter] = useState(true)
   const [showFileTree, setShowFileTree] = useState(initialShowFileTree)
+  const [collapseKey, setCollapseKey] = useState(0)
+  const [expandedFolderCount, setExpandedFolderCount] = useState(0)
   const panelRef = useRef<HTMLDivElement | null>(null)
   const tocDisabled = !isSidePanelMarkdownTocSupported(content, viewMode)
+  const canCollapseAll = showFileTree && expandedFolderCount > 0
 
   return (
     <div ref={panelRef} className="flex h-[460px] flex-col bg-chat-canvas">
@@ -81,10 +84,12 @@ function MarkdownWithTocHarness({
         showTableOfContents={showToc}
         isTableOfContentsDisabled={tocDisabled}
         showFileTree={showFileTree}
+        canCollapseAllFolders={canCollapseAll}
         workspaceDocs={[]}
         onViewModeChange={setViewMode}
         onToggleTableOfContents={() => setShowToc((open) => !open)}
         onToggleFileTree={() => setShowFileTree((open) => !open)}
+        onCollapseAllFolders={() => setCollapseKey((count) => count + 1)}
         onSave={() => {}}
         onCopy={() => {}}
         onNewDocument={() => {}}
@@ -104,6 +109,11 @@ function MarkdownWithTocHarness({
             canShowFrontmatterToggle={false}
             frontmatterVisible={showFrontmatter}
             onToggleFrontmatter={() => setShowFrontmatter((open) => !open)}
+            hasWorkspace
+            treeVisible={showFileTree}
+            canCollapseAll={canCollapseAll}
+            onToggleTree={() => setShowFileTree((open) => !open)}
+            onCollapseAll={() => setCollapseKey((count) => count + 1)}
           />
         }
       />
@@ -131,6 +141,8 @@ function MarkdownWithTocHarness({
             worktreeId={FIXTURE_WORKTREE_ID}
             root={FIXTURE_ROOT}
             selectedPath={FIXTURE_SELECTED_FILE}
+            collapseKey={collapseKey}
+            onExpandedCountChange={setExpandedFolderCount}
             onOpenFile={() => {}}
           />
         ) : null}

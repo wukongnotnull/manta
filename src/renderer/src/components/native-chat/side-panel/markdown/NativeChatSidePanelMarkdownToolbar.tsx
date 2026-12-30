@@ -1,4 +1,5 @@
 import {
+  ArrowsInLineVertical,
   Check,
   CaretDown as ChevronDown,
   Code,
@@ -10,8 +11,7 @@ import {
   ListBullets as LayoutList,
   ListDashes,
   SpinnerGap as LoaderCircle,
-  FloppyDisk as Save,
-  TreeStructure
+  FloppyDisk as Save
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
@@ -83,10 +83,12 @@ export function NativeChatSidePanelMarkdownToolbar({
   showTableOfContents,
   isTableOfContentsDisabled,
   showFileTree = false,
+  canCollapseAllFolders = false,
   workspaceDocs,
   onViewModeChange,
   onToggleTableOfContents,
   onToggleFileTree,
+  onCollapseAllFolders,
   onSave,
   onCopy,
   onNewDocument,
@@ -109,10 +111,12 @@ export function NativeChatSidePanelMarkdownToolbar({
   showTableOfContents: boolean
   isTableOfContentsDisabled: boolean
   showFileTree?: boolean
+  canCollapseAllFolders?: boolean
   workspaceDocs: readonly MarkdownDocument[]
   onViewModeChange: (mode: SidePanelMarkdownViewMode) => void
   onToggleTableOfContents: () => void
   onToggleFileTree?: () => void
+  onCollapseAllFolders?: () => void
   onSave: () => void
   onCopy: () => void
   onNewDocument: () => void
@@ -139,6 +143,10 @@ export function NativeChatSidePanelMarkdownToolbar({
       )
     : t('auto.components.editor.EditorPanelHeader.5447c4f68f', 'Table of Contents')
   const treeLabel = t('components.native-chat.sidePanel.showFileTree', 'Show file tree')
+  const collapseAllLabel = t(
+    'components.native-chat.sidePanel.collapseAllFolders',
+    'Collapse all folders'
+  )
 
   return (
     <div
@@ -248,9 +256,18 @@ export function NativeChatSidePanelMarkdownToolbar({
         <ToolbarButton label={copyLabel} onClick={onCopy}>
           {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
         </ToolbarButton>
+        {hasWorkspace && onCollapseAllFolders ? (
+          <ToolbarButton
+            label={collapseAllLabel}
+            disabled={!canCollapseAllFolders}
+            onClick={onCollapseAllFolders}
+          >
+            <ArrowsInLineVertical className="size-3.5" />
+          </ToolbarButton>
+        ) : null}
         {hasWorkspace && onToggleFileTree ? (
           <ToolbarButton label={treeLabel} pressed={showFileTree} onClick={onToggleFileTree}>
-            <TreeStructure className="size-3.5" />
+            <LayoutList className="size-3.5" />
           </ToolbarButton>
         ) : null}
         {actionsMenu}
