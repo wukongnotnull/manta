@@ -7,9 +7,12 @@ import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import { trackAgentDefaultSurfaceChanged } from '../../../feature-tips/feature-tip-telemetry'
 import { AGENT_DEFAULT_SURFACE_SECTION_ID } from '../agents-search'
-import { SettingsRow, SettingsSegmentedControl } from '../../form-controls/SettingsFormControls'
+import {
+  SettingsRow,
+  SettingsSegmentedControl,
+  SettingsSwitchRow
+} from '../../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
-import { Button } from '../../../ui/button'
 import {
   resolveEffectiveAgentSurface,
   saveAgentDefaultSurface
@@ -100,31 +103,20 @@ export function AgentDefaultSurfaceSection({
   if (presentation === 'switch') {
     return (
       <SettingsGroup>
-        <SettingsRow
+        <SettingsSwitchRow
           label={
-            <span className="text-sm font-semibold">
-              {surface === 'chat'
-                ? t('settings.chat.launch.on', 'Chat UI is on')
-                : t('settings.chat.launch.off', 'Chat UI is off')}
-            </span>
+            surface === 'chat'
+              ? t('settings.chat.launch.on', 'Chat UI is on')
+              : t('settings.chat.launch.off', 'Chat UI is off')
           }
           description={
             surface === 'chat'
               ? t('settings.chat.launch.chatDescription', 'New agents open in chat by default.')
               : t('settings.chat.launch.cliDescription', 'New agents open in the CLI by default.')
           }
-          control={
-            <Button
-              variant={surface === 'chat' ? 'outline' : 'default'}
-              size="xs"
-              disabled={pending}
-              onClick={() => choose(surface === 'chat' ? 'terminal' : 'chat')}
-            >
-              {surface === 'chat'
-                ? t('settings.chat.launch.turnOff', 'Turn off')
-                : t('settings.chat.launch.turnOn', 'Turn on')}
-            </Button>
-          }
+          checked={surface === 'chat'}
+          disabled={pending}
+          onChange={(chatOn) => choose(chatOn ? 'chat' : 'terminal')}
         />
       </SettingsGroup>
     )

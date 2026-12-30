@@ -150,7 +150,7 @@ export function GeneralEditorSettingsSection({
                 }
               }}
               variant="numeric"
-              className="w-28 text-right"
+              className="w-20 text-right"
             />
             <span className="text-xs text-muted-foreground">
               {t('auto.components.settings.GeneralEditorSettingsSection.a5db1d3975', 'ms')}

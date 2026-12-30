@@ -5137,6 +5137,20 @@ html.native-shell .app-layout {
     line-height: var(--text-settings-heading--line-height);
   }
 
+  & .cds-button[data-variant='link'] {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--cds-alpha-3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+
+    &:hover:not(:disabled) {
+      color: inherit;
+      text-decoration-color: currentColor;
+    }
+  }
+
   /* Default-size outline buttons are cards or form submits, so they keep their look. */
   &
     .cds-button[data-variant='outline']:not(
@@ -5731,7 +5745,9 @@ details[open]::details-content {
 }
 
 .number-input-clean {
+  height: 30px;
   appearance: textfield;
+  font-size: 12.5px;
 }
 
 .number-input-clean::-webkit-outer-spin-button,

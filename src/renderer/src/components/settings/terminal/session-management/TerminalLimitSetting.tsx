@@ -269,7 +269,7 @@ function TerminalLimitField({ scope }: { scope: SettingsHostScope }): React.JSX.
                 }
               }}
               variant="numeric"
-              className="w-24"
+              className="w-20"
             />
             <span className="text-xs text-muted-foreground">
               {t('settings.terminal.limit.unit', 'terminals')}

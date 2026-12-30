@@ -190,7 +190,7 @@ export function TerminalAdvancedSection({
                       }
                     }}
                     variant="numeric"
-                    className="w-24"
+                    className="w-20"
                   />
                   <span className="text-xs text-muted-foreground">
                     {t('auto.components.settings.TerminalPane.12e06178fa', 'rows')}

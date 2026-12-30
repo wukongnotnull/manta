@@ -370,7 +370,7 @@ export function NumberField({
                 }
               }}
               variant="numeric"
-              className="w-24"
+              className="w-20"
             />
           </SettingsDisabledControlTooltip>
           {suffix ? <span className="shrink-0 text-xs text-muted-foreground">{suffix}</span> : null}
