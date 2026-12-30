@@ -9,6 +9,34 @@ const LONG_PATH =
 
 const noop = (): void => {}
 
+// Direct-entry clone dialog without back affordance, matching the sidebar action.
+export const cloneDirectEntry = defineFixture({
+  width: 560,
+  render: () => (
+    <AddRepoDialogChrome
+      isOpen
+      hideBack
+      step="clone"
+      isAdding={false}
+      isCloning={false}
+      onBack={noop}
+      onOpenChange={noop}
+    >
+      <CloneStep
+        cloneUrl="https://github.com/acme/manta-extensions"
+        cloneDestination="/Users/dev/manta"
+        cloneError={null}
+        cloneProgress={null}
+        isCloning={false}
+        onUrlChange={noop}
+        onDestChange={noop}
+        onPickDestination={noop}
+        onClone={noop}
+      />
+    </AddRepoDialogChrome>
+  )
+})
+
 // Long paths in clone, SSH add and create errors wrap inside the dialog instead of being clipped.
 export const cloneLongPathError = defineFixture({
   width: 560,

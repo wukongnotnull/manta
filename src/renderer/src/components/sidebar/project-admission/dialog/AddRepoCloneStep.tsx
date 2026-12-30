@@ -1,9 +1,12 @@
 import { useSubmitAttempt, useFieldError } from '@/components/ui/field-error'
 import React, { useId, useState } from 'react'
-import { Folder } from '@phosphor-icons/react'
-import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Folder, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
+import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { DialogCancel, DialogError } from '@/components/ui/dialog-parts'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { RemoteFileBrowser } from '../../host-path-browser/RemoteFileBrowser'
 import type { CloneFolderOverride } from '../clone-folder/use-clone-folder-override'
@@ -71,10 +74,14 @@ export function CloneStep({
     }
   }
 
+  const destinationPickerLabel = canBrowseRemoteDestination
+    ? t('auto.components.sidebar.AddRepoSteps.a93ef169b5', 'Browse host filesystem')
+    : t('auto.components.sidebar.AddRepoSteps.569326d9cc', 'Choose folder')
+
   if (browsingDestination && runtimeEnvironmentId) {
     return (
       <>
-        <DialogHeader>
+        <DialogHeader variant="edge" className="text-left">
           <DialogTitle>
             {t('auto.components.sidebar.AddRepoSteps.a93ef169b5', 'Browse host filesystem')}
           </DialogTitle>
@@ -100,7 +107,7 @@ export function CloneStep({
 
   return (
     <>
-      <DialogHeader>
+      <DialogHeader variant="edge" className="text-left">
         <DialogTitle>
           {t('auto.components.sidebar.AddRepoSteps.c05f88a31f', 'Clone from URL')}
         </DialogTitle>
@@ -118,11 +125,11 @@ export function CloneStep({
         </DialogDescription>
       </DialogHeader>
 
-      <div className="space-y-3 pt-1">
-        <div className="space-y-1">
-          <label htmlFor={urlFieldId} className="text-[11px] font-medium text-muted-foreground">
+      <div className="space-y-3.5">
+        <div className="space-y-1.5">
+          <Label htmlFor={urlFieldId} variant="dialog-field">
             {t('auto.components.sidebar.AddRepoSteps.3d4acbe693', 'Git URL')}
-          </label>
+          </Label>
           <Input
             id={urlFieldId}
             {...urlError.props}
@@ -133,21 +140,19 @@ export function CloneStep({
               'auto.components.sidebar.AddRepoSteps.b698a4a29d',
               'https://github.com/user/repo.git'
             )}
-            className="h-8 text-xs"
+            autoComplete="off"
+            spellCheck={false}
             disabled={isCloning}
             autoFocus
           />
           {urlError.hint}
         </div>
 
-        <div className="space-y-1">
-          <label
-            htmlFor={destinationFieldId}
-            className="text-[11px] font-medium text-muted-foreground"
-          >
+        <div className="space-y-1.5">
+          <Label htmlFor={destinationFieldId} variant="dialog-field">
             {t('auto.components.sidebar.AddRepoSteps.cloneParentFolder', 'Parent folder')}
-          </label>
-          <div className="flex gap-2">
+          </Label>
+          <div className="flex items-center gap-2">
             <Input
               id={destinationFieldId}
               {...destError.props}
@@ -162,34 +167,35 @@ export function CloneStep({
                     )
                   : t('auto.components.sidebar.AddRepoSteps.2ce3f6edf8', '/path/to/destination')
               }
-              className="h-8 text-xs flex-1"
+              className="min-w-0 flex-1"
+              autoComplete="off"
+              spellCheck={false}
               disabled={isCloning}
             />
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-8 px-2 shrink-0"
-              onClick={() => {
-                if (canBrowseRemoteDestination) {
-                  setBrowsingDestination(true)
-                  return
-                }
-                onPickDestination()
-              }}
-              disabled={isCloning || (disableDestinationPicker && !canBrowseRemoteDestination)}
-              title={
-                canBrowseRemoteDestination
-                  ? t('auto.components.sidebar.AddRepoSteps.a93ef169b5', 'Browse host filesystem')
-                  : t('auto.components.sidebar.AddRepoSteps.569326d9cc', 'Choose folder')
-              }
-              aria-label={
-                canBrowseRemoteDestination
-                  ? t('auto.components.sidebar.AddRepoSteps.a93ef169b5', 'Browse host filesystem')
-                  : t('auto.components.sidebar.AddRepoSteps.569326d9cc', 'Choose folder')
-              }
-            >
-              <Folder className="size-3.5" />
-            </Button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="icon"
+                  className="shrink-0"
+                  onClick={() => {
+                    if (canBrowseRemoteDestination) {
+                      setBrowsingDestination(true)
+                      return
+                    }
+                    onPickDestination()
+                  }}
+                  disabled={isCloning || (disableDestinationPicker && !canBrowseRemoteDestination)}
+                  aria-label={destinationPickerLabel}
+                >
+                  <Folder className="size-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side="top" sideOffset={4}>
+                {destinationPickerLabel}
+              </TooltipContent>
+            </Tooltip>
           </div>
           {destError.hint}
         </div>
@@ -204,32 +210,47 @@ export function CloneStep({
           />
         )}
 
-        {cloneError && (
-          <p className="text-[11px] text-destructive [overflow-wrap:anywhere]">{cloneError}</p>
-        )}
+        {cloneError && <DialogError className="[overflow-wrap:anywhere]">{cloneError}</DialogError>}
 
-        <Button onClick={submit} disabled={isCloning || submitDisabled} className="w-full">
-          {isCloning
-            ? t('auto.components.sidebar.AddRepoSteps.69f5b5380d', 'Cloning...')
-            : t('auto.components.sidebar.AddRepoSteps.32a7256d85', 'Clone')}
-        </Button>
-
-        {/* Place progress below the button so its appearance cannot shift the target. */}
         {isCloning && cloneProgress && (
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-              <span>{cloneProgress.phase}</span>
-              <span>{cloneProgress.percent}%</span>
+            <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+              <span className="truncate">{cloneProgress.phase}</span>
+              <span className="shrink-0 tabular-nums">{cloneProgress.percent}%</span>
             </div>
-            <div className="h-1.5 w-full rounded-full bg-secondary overflow-hidden">
+            <div
+              role="progressbar"
+              aria-label={cloneProgress.phase}
+              aria-valuenow={cloneProgress.percent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              className="h-1.5 w-full overflow-hidden rounded-full bg-control-secondary"
+            >
               <div
-                className="h-full rounded-full bg-foreground transition-[width] duration-300 ease-out"
+                className="h-full rounded-full bg-foreground transition-[width] duration-300 ease-swift motion-reduce:transition-none"
                 style={{ width: `${cloneProgress.percent}%` }}
               />
             </div>
           </div>
         )}
       </div>
+
+      <DialogFooter variant="edge">
+        <DialogCancel size="default" />
+        <Button
+          type="button"
+          variant="strong"
+          onClick={submit}
+          disabled={isCloning || submitDisabled}
+        >
+          {isCloning ? (
+            <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-none" />
+          ) : null}
+          {isCloning
+            ? t('auto.components.sidebar.AddRepoSteps.69f5b5380d', 'Cloning...')
+            : t('auto.components.sidebar.AddRepoSteps.32a7256d85', 'Clone')}
+        </Button>
+      </DialogFooter>
     </>
   )
 }

@@ -1,6 +1,7 @@
 import { useFieldError } from '@/components/ui/field-error'
 import React, { useId } from 'react'
 import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { useTranslate } from '@/i18n/use-translate'
 import type { CloneFolderOverride } from './use-clone-folder-override'
 
@@ -21,22 +22,23 @@ export function CloneFolderNameField({
   const error = useFieldError(attempted && !cloneFolder.name.trim())
   const folderNameFieldId = useId()
   return (
-    <div className="space-y-1">
-      <label htmlFor={folderNameFieldId} className="text-[11px] font-medium text-muted-foreground">
+    <div className="space-y-1.5">
+      <Label htmlFor={folderNameFieldId} variant="dialog-field">
         {t('auto.components.sidebar.AddRepoSteps.cloneFolderName', 'Folder name')}
-      </label>
+      </Label>
       <Input
         id={folderNameFieldId}
         {...error.props}
         value={cloneFolder.name}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={onKeyDown}
+        autoComplete="off"
         spellCheck={false}
         disabled={disabled}
         autoFocus
       />
       {error.hint}
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-xs leading-normal text-muted-foreground">
         {cloneFolder.taken.reason === 'other-repository'
           ? t(
               'auto.components.sidebar.AddRepoSteps.cloneFolderTakenByRepo',
