@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 export const sidebarNavigation = cva(
-  'flex w-full gap-2 rounded-lg text-left text-[13.5px] leading-5 transition-colors duration-150 ease-swift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring motion-reduce:transition-none',
+  'flex w-full gap-2 rounded-lg text-left text-[13.5px] leading-5 transition-colors duration-150 ease-swift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset motion-reduce:transition-none',
   {
     variants: {
       layout: {
@@ -11,26 +11,38 @@ export const sidebarNavigation = cva(
         settingsModal: 'min-h-8 items-center gap-2.5 px-2.5 py-1 text-[13px]',
         result: 'items-start px-3 py-1.5'
       },
+      surface: {
+        sidebar: 'focus-visible:ring-worktree-sidebar-ring',
+        dialog: 'focus-visible:ring-ring'
+      },
       active: {
-        true: 'bg-worktree-sidebar-selected font-medium text-worktree-sidebar-foreground',
-        false:
-          'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-accent hover:text-worktree-sidebar-accent-foreground'
+        true: '',
+        false: ''
       }
     },
     compoundVariants: [
       {
-        layout: 'settingsModal',
+        surface: 'sidebar',
         active: true,
-        className:
-          'bg-foreground/[0.09] font-medium text-foreground dark:bg-foreground/[0.11] focus-visible:ring-ring'
+        className: 'bg-worktree-sidebar-selected font-medium text-worktree-sidebar-foreground'
       },
       {
-        layout: 'settingsModal',
+        surface: 'sidebar',
         active: false,
         className:
-          'text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground dark:hover:bg-foreground/[0.06] focus-visible:ring-ring'
+          'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-accent hover:text-worktree-sidebar-accent-foreground'
+      },
+      {
+        surface: 'dialog',
+        active: true,
+        className: 'bg-foreground/[0.09] font-medium text-foreground dark:bg-foreground/[0.11]'
+      },
+      {
+        surface: 'dialog',
+        active: false,
+        className: 'text-muted-foreground hover:bg-control-ghost-hover hover:text-foreground'
       }
     ],
-    defaultVariants: { layout: 'page', active: false }
+    defaultVariants: { layout: 'page', surface: 'sidebar', active: false }
   }
 )

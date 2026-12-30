@@ -109,6 +109,7 @@ export function SettingsSearchField({
 }
 
 type SettingsSearchResultsListProps = {
+  modal?: boolean
   results: readonly SettingsSearchResult[]
   selectedIndex: number
   query: string
@@ -124,6 +125,7 @@ type SettingsSearchResultsListProps = {
 }
 
 export function SettingsSearchResultsList({
+  modal = false,
   results: searchResults,
   selectedIndex: selectedResultIndex,
   query: searchQuery,
@@ -181,6 +183,7 @@ export function SettingsSearchResultsList({
             const showContext = contextLabel !== result.entry.title && !(result.isPane && suffix)
             const Icon = result.section.icon
             return (
+              // oxlint-disable-next-line manta/shared-controls -- listbox option row styled by sidebarNavigation, not a shared Button treatment.
               <button
                 key={result.key}
                 ref={isSelected ? selectedRef : undefined}
@@ -196,8 +199,13 @@ export function SettingsSearchResultsList({
                 onClick={() => onSelect(result)}
                 className={sidebarNavigation({
                   layout: 'result',
+                  surface: modal ? 'dialog' : 'sidebar',
                   active: isSelected,
-                  className: isSelected && 'inset-ring inset-ring-worktree-sidebar-ring'
+                  className:
+                    isSelected &&
+                    (modal
+                      ? 'inset-ring inset-ring-ring'
+                      : 'inset-ring inset-ring-worktree-sidebar-ring')
                 })}
               >
                 {repoSection ? (

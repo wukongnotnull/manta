@@ -31,7 +31,7 @@ export function SettingsNavigationRow({
       data-settings-row=""
       data-settings-row-hover=""
       onClick={onClick}
-      className="group/nav-row @container/nav-row relative isolate flex w-full cursor-pointer items-center gap-3 py-[13px] text-left outline-none after:absolute after:-inset-x-2 after:inset-y-0 after:-z-10 after:rounded-lg hover:after:bg-foreground/[0.04] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+      className="group/nav-row @container/nav-row relative isolate flex w-full cursor-pointer items-center gap-3 py-[13px] text-left outline-none after:absolute after:-inset-x-2 after:inset-y-0 after:-z-10 after:rounded-lg hover:after:bg-control-ghost-hover focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
     >
       {icon ? <span className="shrink-0 text-muted-foreground">{icon}</span> : null}
       <span className="flex min-w-0 flex-1 flex-col gap-1 @xs/nav-row:flex-row @xs/nav-row:items-center @xs/nav-row:gap-4">

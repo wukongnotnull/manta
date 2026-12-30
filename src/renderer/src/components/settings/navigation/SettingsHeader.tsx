@@ -100,7 +100,7 @@ export function SettingsHeader({
       <div className="ml-auto flex min-w-0 items-center gap-2">{hostPicker}</div>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant="ghost-muted" size="icon-sm" onClick={onClose} aria-label={closeLabel}>
+          <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={closeLabel}>
             <X className="size-4" />
           </Button>
         </TooltipTrigger>

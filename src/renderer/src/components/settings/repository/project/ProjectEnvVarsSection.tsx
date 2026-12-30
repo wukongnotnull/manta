@@ -318,7 +318,7 @@ export function ProjectEnvVarsSection({
                 type="button"
                 data-settings-row=""
                 data-settings-row-hover=""
-                className={`${SETTINGS_GROUP_ROW_BLEED_CLASS} flex w-full items-center gap-1.5 rounded-lg text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground`}
+                className={`${SETTINGS_GROUP_ROW_BLEED_CLASS} flex w-full items-center gap-1.5 rounded-lg text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-control-ghost-hover hover:text-foreground`}
                 onClick={() => {
                   setAdding(true)
                   setFieldError(null)

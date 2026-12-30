@@ -195,7 +195,11 @@ export function SettingsSidebar({
     projectTree.length
   ])
   const navItemClassName = (active: boolean): string =>
-    sidebarNavigation({ layout: modal ? 'settingsModal' : 'settings', active })
+    sidebarNavigation({
+      layout: modal ? 'settingsModal' : 'settings',
+      surface: modal ? 'dialog' : 'sidebar',
+      active
+    })
   const pageNav = {
     activeSectionId,
     modal,
@@ -249,6 +253,7 @@ export function SettingsSidebar({
 
       {isSearching ? (
         <SettingsSearchResultsList
+          modal={modal}
           results={searchResults}
           selectedIndex={selectedResultIndex}
           query={deferredSearchQuery}
