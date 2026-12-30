@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { SidebarSimple as PanelLeft } from '@phosphor-icons/react'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
@@ -129,6 +130,40 @@ function SettingsNavigation({
   )
 }
 
+function SettingsBackdrop({
+  onClose,
+  children
+}: {
+  onClose: () => void
+  children: React.ReactNode
+}): React.JSX.Element {
+  const suppressNextClickRef = useRef(false)
+  return (
+    <div
+      className={cn(
+        // Match Dialog/Sheet (z-50) so Popover (z-[60]) and Select/Menu (z-[70]) stack above Settings.
+        'fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-8 motion-safe:animate-in motion-safe:fade-in-0 duration-150',
+        MODAL_SCRIM_CLASS
+      )}
+      style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
+      onPointerDownCapture={(event) => {
+        suppressNextClickRef.current =
+          event.target !== event.currentTarget ||
+          document.querySelector('[data-slot="popover-content"][data-state="open"]') !== null
+      }}
+      onClick={(event) => {
+        const suppressed = suppressNextClickRef.current
+        suppressNextClickRef.current = false
+        if (!suppressed && event.target === event.currentTarget) {
+          onClose()
+        }
+      }}
+    >
+      {children}
+    </div>
+  )
+}
+
 export function renderSettingsPage(
   context: SettingsRenderContext,
   t: Translate = translate
@@ -137,17 +172,7 @@ export function renderSettingsPage(
   const { compact, navigationOpen, setNavigationOpen, browseButtonRef } = interactions
   const browseLabel = t('settings.navigation.browse', 'Browse settings')
   const modal = (
-    <div
-      className={cn(
-        'fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-8 motion-safe:animate-in motion-safe:fade-in-0 duration-150',
-        MODAL_SCRIM_CLASS
-      )}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          void interactions.closeSettingsPageWithPromptGuard()
-        }
-      }}
-    >
+    <SettingsBackdrop onClose={() => void interactions.closeSettingsPageWithPromptGuard()}>
       <div
         ref={interactions.setSettingsRootNode}
         role="dialog"
@@ -274,7 +299,7 @@ export function renderSettingsPage(
           </div>
         </div>
       </div>
-    </div>
+    </SettingsBackdrop>
   )
   return typeof document !== 'undefined' ? createPortal(modal, document.body) : modal
 }
