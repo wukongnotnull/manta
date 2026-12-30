@@ -59,7 +59,6 @@ export function LanguageGridDialog({
 }): React.JSX.Element {
   const t = useTranslate()
   const [query, setQuery] = useState('')
-  const searchRef = useRef<HTMLInputElement | null>(null)
   const optionRefs = useRef<(HTMLButtonElement | null)[]>([])
   const current = useAppStoreKey('settings', (settings) => settings?.uiLanguage ?? null)
   const systemName = useSystemLanguageNativeName()
@@ -144,7 +143,10 @@ export function LanguageGridDialog({
         className="flex max-h-[calc(100dvh-3rem)] flex-col overflow-hidden sm:max-w-[640px]"
         onOpenAutoFocus={(event) => {
           event.preventDefault()
-          searchRef.current?.focus({ preventScroll: true })
+          // Match the prototype's focusDialogOnOpen so the search box isn't highlighted on open.
+          if (event.currentTarget instanceof HTMLElement) {
+            event.currentTarget.focus({ preventScroll: true })
+          }
         }}
         onCloseAutoFocus={(event) => {
           const target = returnFocus?.()
@@ -162,7 +164,6 @@ export function LanguageGridDialog({
           <div className="flex h-9 items-center gap-2 rounded-lg border border-transparent bg-control-field has-[:focus-visible]:shadow-control-focus px-3 transition-shadow">
             <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
             <Input
-              ref={searchRef}
               surface="embedded"
               type="search"
               value={query}
