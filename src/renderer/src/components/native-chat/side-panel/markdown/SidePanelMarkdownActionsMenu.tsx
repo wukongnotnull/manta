@@ -110,6 +110,22 @@ export function SidePanelMarkdownActionsMenu({
     'settings',
     (settings) => settings?.editorWordWrap !== false
   )
+  const globalAutoSave = useAppStoreKey('settings', (settings) => settings?.editorAutoSave === true)
+  const markdownAutoSave = useAppStoreKey(
+    'settings',
+    (settings) => settings?.markdownAutoSave !== false
+  )
+  const autoSaveEnabled = globalAutoSave || markdownAutoSave
+  const handleToggleAutoSave = (): void => {
+    if (autoSaveEnabled) {
+      void appStoreActions.updateSettings({
+        markdownAutoSave: false,
+        ...(globalAutoSave ? { editorAutoSave: false } : {})
+      })
+      return
+    }
+    void appStoreActions.updateSettings({ markdownAutoSave: true })
+  }
   const menuLabel = file
     ? t('auto.components.editor.EditorPanelActionsMenu.fileActions', 'File actions')
     : t('auto.components.editor.EditorPanelMarkdownActionsMenu.561251019a', 'More actions')
@@ -160,6 +176,13 @@ export function SidePanelMarkdownActionsMenu({
           }
         >
           {t('auto.components.editor.EditorPanelMarkdownActionsMenu.1eef809708', 'Word Wrap')}
+        </DropdownMenuCheckboxItem>
+        <DropdownMenuCheckboxItem
+          checked={autoSaveEnabled}
+          onSelect={(event) => event.preventDefault()}
+          onCheckedChange={handleToggleAutoSave}
+        >
+          {t('components.native-chat.sidePanel.autoSave', 'Auto save')}
         </DropdownMenuCheckboxItem>
         {canShowFrontmatterToggle ? (
           <DropdownMenuCheckboxItem
