@@ -1,11 +1,5 @@
 import { serializeNativeChatAgentReferences } from '../pickers/native-chat-agent-reference-send'
-import {
-  readNativeChatReplyTarget,
-  nativeChatReplyCustody,
-  restoreNativeChatReplyTarget,
-  settleNativeChatReplySend
-} from '../reply/native-chat-reply-target'
-import { withNativeChatReplyContext } from '../reply/native-chat-reply-quote'
+import { prepareStructuredSendContext } from '../handoff/native-chat-handoff-draft-transfer'
 import type { NativeChatPickerState } from '../pickers/use-native-chat-picker-state'
 import {
   hasNativeChatStagedFiles,
@@ -13,7 +7,6 @@ import {
   captureNativeChatStagedInput
 } from '../../drafts/native-chat-draft-attachment-staging'
 import { mayHoldAgentReferences } from '../../../../../../shared/orchestration/mailbox/orchestration-agent-reference'
-import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
 import {
   promptHasInteractionModeSkill,
   promptSkillRefs
@@ -150,24 +143,21 @@ export function useNativeChatStructuredComposerSend({
       if (interactionPrefix) {
         text = parseAgentSessionInteractionCommand(agent, text)?.prompt ?? interactionPrefix.prompt
       }
-      // A reply is part of the message, quoted once here. Only a listed command (the chat's own or
-      // the agent's, such as /review) and a picked mode skill go without it, keeping it for the next
-      // message: words that merely start like one, such as a path or $HOME, are a message.
-      const reply =
-        !hostCommand && !pickedModeSkill && classifySend(text) !== 'command'
-          ? readNativeChatReplyTarget(draftScopeKey)
-          : null
-      if (reply) {
-        const body = structuredTransport.addressReply?.(text, reply.groupBotId) ?? { text }
-        if ('error' in body) {
-          structuredTransport.onError(body.error)
-          return false
-        }
-        text = withNativeChatReplyContext(body.text, reply, formatAgentTypeLabel(agent))
+      // A reply or carried handoff context is quoted once here; commands and picked mode skills skip it.
+      const context = prepareStructuredSendContext({
+        draftScopeKey,
+        agent,
+        text,
+        carriesContext: !hostCommand && !pickedModeSkill && classifySend(text) !== 'command',
+        transport: structuredTransport
+      })
+      if ('error' in context) {
+        structuredTransport.onError(context.error)
+        return false
       }
+      text = context.text
       const submission = captureNativeChatComposerSubmission(draftScopeKey)
       let consumed = false
-      let replyTakenAt: number | undefined
       let completeAddition = false
       submission.stopObserving = subscribeToNativeChatComposerDraftAppend(
         draftScopeKey,
@@ -193,11 +183,8 @@ export function useNativeChatStructuredComposerSend({
           return
         }
         consumed = true
-        // Only the reply this send captured; a newer Reply picked meanwhile stays.
-        // Custody only if this send really took its reply; one picked meanwhile stays the user's.
-        if (settleNativeChatReplySend(draftScopeKey, reply?.id) && reply) {
-          replyTakenAt = nativeChatReplyCustody(draftScopeKey)
-        }
+        // Only the reply/handoff this send captured; a newer one picked meanwhile stays.
+        context.consume()
         const left = nativeChatComposerDraftLeftAfterSend(
           readNativeChatComposerDraft(draftScopeKey),
           submitted
@@ -237,12 +224,8 @@ export function useNativeChatStructuredComposerSend({
           (!hostCommand || (current.text.trim() === '' && (current.images?.length ?? 0) === 0))
         )
       }
-      // A refusal after the pending hand-off restores the draft; the reply it carried comes back with it.
-      const returnReply = () => {
-        if (reply && replyTakenAt !== undefined) {
-          restoreNativeChatReplyTarget(draftScopeKey, reply, replyTakenAt)
-        }
-      }
+      // A refusal after the pending hand-off restores the draft; any carried reply/handoff comes back with it.
+      const returnReply = () => context.restore()
       const targetSelection = structuredTransport.harnessSwitch?.targetSelection
       if (interactionPrefix) {
         pendingModeScopeRef.current = draftScopeKey
@@ -262,7 +245,7 @@ export function useNativeChatStructuredComposerSend({
             onSettled: () => stagedInput.release()
           }),
           // Read if the message comes back: only a reply this send took, still undecided since, returns.
-          ...(reply ? { replyCustody: () => replyTakenAt ?? null } : {})
+          ...(context.hasReply ? { replyCustody: context.replyCustody } : {})
         },
         consume
       )

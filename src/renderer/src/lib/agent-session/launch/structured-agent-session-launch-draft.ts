@@ -8,6 +8,12 @@ import { structuredAgentSessionDraftScopeKey } from '@/components/native-chat/dr
 import { moveNativeChatComposerDraft } from '@/components/native-chat/drafts/native-chat-composer-draft-move'
 import type { NativeChatComposerDraftChange } from '@/components/native-chat/drafts/native-chat-composer-draft-storage'
 import { promptTextContent } from '@/components/native-chat/composer/editor/native-chat-prompt-document-text'
+import { parseHandoffContextBlock } from '../../../../../shared/native-chat/transcript/handoff-context-block'
+import {
+  createNativeChatHandoffContext,
+  moveNativeChatHandoffContext,
+  setNativeChatHandoffContext
+} from '@/components/native-chat/composer/handoff/native-chat-handoff-context-store'
 import type { StructuredAgentLaunchOptions } from './structured-agent-session-launch-callers'
 import type { StructuredLaunchState } from './structured-agent-session-launch-state-store'
 
@@ -22,6 +28,7 @@ export function moveStructuredAgentLaunchDraft(
   selection?: { from: number; to: number }
 ): void {
   const scopeKey = structuredAgentSessionDraftScopeKey(destination.sessionId)
+  moveNativeChatHandoffContext(sourceScope, scopeKey)
   const source = readNativeChatComposerDraft(sourceScope)
   moveNativeChatComposerDraft(
     sourceScope,
@@ -51,6 +58,18 @@ export function seedStructuredAgentLaunchDraft(
     moveStructuredAgentLaunchDraft(state.intent, options.draftFromScope)
   }
   if (options.promptDelivery !== 'draft' || !options.prompt) {
+    return
+  }
+  const handoff = parseHandoffContextBlock(options.prompt)
+  if (handoff) {
+    const scopeKey = structuredAgentSessionDraftScopeKey(state.intent.sessionId)
+    setNativeChatHandoffContext(scopeKey, createNativeChatHandoffContext(handoff))
+    if (handoff.rest) {
+      seedEmptyLaunchDraft(state.intent, {
+        text: handoff.rest,
+        document: promptTextContent(handoff.rest)
+      })
+    }
     return
   }
   seedEmptyLaunchDraft(state.intent, {

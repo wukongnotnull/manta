@@ -25587,6 +25587,20 @@
         "minutesSeconds": "{{minutes}}m {{seconds}}s",
         "hoursMinutesSeconds": "{{hours}}h {{minutes}}m {{seconds}}s"
       },
+      "handoffContext": {
+        "hidePreview": "Hide",
+        "messageCount": "{{count}} messages",
+        "preview": "Preview",
+        "previewCaption": "Attached automatically when you send your next message",
+        "remove": "Remove carried context",
+        "sentHeading": "Carried previous chat context",
+        "sentHeadingWithSource": "Carried context from <source>{{source}}</source>",
+        "sentMessageCount": "({{count}} messages)",
+        "stripAria": "Carrying previous chat context",
+        "stripAriaWithSource": "Carrying chat context from {{source}}",
+        "stripHeading": "Carrying previous chat context",
+        "stripHeadingWithSource": "Carrying chat context from <source>{{source}}</source>"
+      },
       "worktreeMenu": {
         "baseBranchLabel": "Base branch",
         "cancel": "Cancel",

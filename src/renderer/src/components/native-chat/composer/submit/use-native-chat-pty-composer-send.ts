@@ -11,6 +11,7 @@ import {
   nativeChatSendCarriesReply,
   withNativeChatReplyContext
 } from '../reply/native-chat-reply-quote'
+import { captureNativeChatHandoffForSend } from '../handoff/native-chat-handoff-context-store'
 import {
   admitNativeChatPastedText,
   resolveNativeChatPastedText
@@ -110,12 +111,14 @@ export function useNativeChatPtyComposerSend(args: {
       // Quoted once into the sent text; a retry resends that text and never reads the current reply.
       const route = nativeChatPtySendRoute(classification, imagePaths.length)
       // Only a message carries the reply; a real command keeps it for the next message.
-      const reply =
-        !retry && nativeChatSendCarriesReply(classification, imagePaths.length)
-          ? readNativeChatReplyTarget(args.draftScopeKey)
-          : null
+      const carriesContext = !retry && nativeChatSendCarriesReply(classification, imagePaths.length)
+      const reply = carriesContext ? readNativeChatReplyTarget(args.draftScopeKey) : null
+      const handoff = carriesContext ? captureNativeChatHandoffForSend(args.draftScopeKey) : null
       if (reply) {
         text = withNativeChatReplyContext(text, reply, formatAgentTypeLabel(args.agent))
+      }
+      if (handoff) {
+        text = handoff.apply(text)
       }
       const { sendOptions: launchSendOptions } = resolveNativeChatLaunchDraftSend({
         launchDraft: args.launchDraft,
@@ -206,6 +209,16 @@ export function useNativeChatPtyComposerSend(args: {
               restoreNativeChatReplyTarget(args.draftScopeKey, reply, takenAt)
             }
           })
+        }
+        if (handoff) {
+          handoff.consume()
+          if (!pendingId) {
+            void pendingHandle?.outcome?.then((outcome) => {
+              if (outcome === 'not-submitted') {
+                handoff.restore()
+              }
+            })
+          }
         }
         args.setDraft('')
         args.setCaret(0)

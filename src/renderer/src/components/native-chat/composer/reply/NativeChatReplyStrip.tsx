@@ -16,6 +16,7 @@ import {
   NATIVE_CHAT_MESSAGES_CHANGED_EVENT,
   requestNativeChatMessageReveal
 } from './native-chat-reply-context'
+import { NativeChatHandoffContextStrip } from '../handoff/NativeChatHandoffContextStrip'
 
 const ANNOUNCE_DELAY_MS = 100
 
@@ -82,6 +83,7 @@ export function NativeChatReplyStrip({
   }, [announcement, targetId])
   return (
     <>
+      <NativeChatHandoffContextStrip scopeKey={scopeKey} onDone={onDone} />
       {/* Always mounted, so screen readers hear each change rather than a region appearing. */}
       <span ref={liveRef} className="sr-only" role="status" aria-live="polite" />
       {target && words ? (

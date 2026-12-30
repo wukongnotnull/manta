@@ -12,6 +12,11 @@ import {
   isNativeChatTranscriptUnsettled,
   type ReadState
 } from '../session/terminal/read/native-chat-live-session-contract'
+import { parseHandoffContextBlock } from '../../../../../shared/native-chat/transcript/handoff-context-block'
+import {
+  createNativeChatHandoffContext,
+  setNativeChatHandoffContext
+} from '../composer/handoff/native-chat-handoff-context-store'
 import type { NativeChatLaunchSeed } from './native-chat-launch-seed'
 import {
   composerDraftWithTerminalSeed,
@@ -78,13 +83,14 @@ export function useNativeChatLaunchDraftSignal(args: {
 /** Only the owning pane adopts a seed: into an empty composer, or under the composer's own text for a terminal seed. Resolution clears untouched copies even after ownership ends. */
 export function useNativeChatLaunchDraftAdoption(args: {
   terminalTabId: string
+  draftScopeKey?: string
   agent: string
   launchSeed: NativeChatLaunchSeed | undefined
   draft: string
   setDraft: (next: string, options?: { unsaved?: boolean }) => void
   setCaret: (next: number) => void
 }): void {
-  const { terminalTabId, agent, launchSeed, draft, setDraft, setCaret } = args
+  const { terminalTabId, draftScopeKey, agent, launchSeed, draft, setDraft, setCaret } = args
   const launchDraft = launchSeed?.launchDraft
   const launchDraftResolved = launchSeed?.launchDraftResolved === true
   const ownsTabWideLaunchDraft = launchSeed?.ownsTabWideLaunchDraft === true
@@ -123,6 +129,15 @@ export function useNativeChatLaunchDraftAdoption(args: {
     // Mark before copying so composer text that declined an Orca seed keeps declining it after clearing.
     useAppStore.getState().markNativeChatLaunchDraftAdopted(terminalTabId)
     if (draft === '' || draft === launchDraft.replacesText) {
+      const handoff = !launchDraft.fromTerminal ? parseHandoffContextBlock(launchDraft.text) : null
+      if (handoff && draftScopeKey) {
+        setNativeChatHandoffContext(draftScopeKey, createNativeChatHandoffContext(handoff))
+        if (handoff.rest) {
+          setDraft(handoff.rest, { unsaved: true })
+          setCaret(handoff.rest.length)
+        }
+        return
+      }
       // Do not persist the untouched copy; after reload its seed can no longer replace the TUI input.
       setDraft(launchDraft.text, { unsaved: true })
       setCaret(launchDraft.text.length)
@@ -138,6 +153,7 @@ export function useNativeChatLaunchDraftAdoption(args: {
   }, [
     agent,
     draft,
+    draftScopeKey,
     launchDraft,
     launchDraftResolved,
     ownsTabWideLaunchDraft,

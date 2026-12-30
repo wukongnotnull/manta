@@ -8,11 +8,11 @@ import {
 import type { SessionOptionDescriptor } from '../../../../../../shared/native-chat/input/native-chat-session-options'
 import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
-import { buildAgentSessionHandoffContext } from '../../../../../../shared/native-chat/transcript/agent-session-handoff-context'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import { createNonSecureContextUuid } from '../../../../../../shared/identifiers/non-secure-context-uuid'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
+import { buildWorktreeHandoffDraftText } from '../handoff/native-chat-handoff-draft-transfer'
 import { workspaceTabs } from '@/lib/agent-session/tab-identity/structured-chat-tab-index'
 import { resolveEffectiveAgentSurface } from '@/lib/agent-session/launch/native-chat-provider-choice'
 import { launchAgentInNewTabWithOutcome } from '@/lib/agent-session/launch/new-tab/launch-agent-in-new-tab'
@@ -88,6 +88,7 @@ function resolveComposerLaunchConfig(
 
 function composeTransferredDraft(args: {
   draftScopeKey: string
+  sourceWorktreeId: string | undefined
   hasHistory: boolean
   carryContext: boolean
   messages: readonly NativeChatMessage[]
@@ -99,16 +100,7 @@ function composeTransferredDraft(args: {
 } {
   const storedDraft = readNativeChatComposerDraft(args.draftScopeKey)
   const rawDraft = projectNativeChatPastedText(storedDraft.text, storedDraft.pastedTextFiles).trim()
-  const contextExcerpt =
-    args.hasHistory && args.carryContext
-      ? buildAgentSessionHandoffContext(args.messages).trim()
-      : ''
-  const combinedText =
-    contextExcerpt && rawDraft
-      ? `<previous_session_context>\n${contextExcerpt}\n</previous_session_context>\n\n${rawDraft}`
-      : contextExcerpt
-        ? `<previous_session_context>\n${contextExcerpt}\n</previous_session_context>\n\n`
-        : rawDraft
+  const combinedText = buildWorktreeHandoffDraftText({ ...args, rawDraft })
   return {
     combinedText,
     draftImages: [...storedDraft.images],
@@ -179,6 +171,7 @@ export function switchChatSessionToWorktree(args: {
   const { targetAgent, launchInputs } = resolveComposerLaunchConfig(bridge, targetWorktree.id)
   const { combinedText, hadLocalDraft } = composeTransferredDraft({
     draftScopeKey,
+    sourceWorktreeId,
     hasHistory,
     carryContext,
     messages: bridge?.messages ?? []
@@ -252,6 +245,7 @@ export function createWorktreeAndSwitchSession(args: {
   const { targetAgent, launchInputs } = resolveComposerLaunchConfig(bridge, sourceWorktreeId)
   const { combinedText, draftImages, skillRefs, hadLocalDraft } = composeTransferredDraft({
     draftScopeKey,
+    sourceWorktreeId,
     hasHistory,
     carryContext,
     messages: bridge?.messages ?? []

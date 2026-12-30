@@ -17,6 +17,8 @@ import { NativeChatCopyButton } from '../actions/NativeChatCopyButton'
 import { NativeChatReplyAction } from '../actions/NativeChatReplyAction'
 import { NativeChatReplyQuoteChip } from '../../composer/reply/NativeChatReplyQuoteChip'
 import { nativeChatReplyQuoteOf } from '../../composer/reply/native-chat-reply-quote'
+import { NativeChatHandoffContextQuote } from '../../composer/handoff/NativeChatHandoffContextQuote'
+import { parseHandoffContextBlock } from '../../../../../../shared/native-chat/transcript/handoff-context-block'
 import { NativeChatMessageTimestamp } from './NativeChatMessageTimestamp'
 import { useFoldedIntoBotRequest } from '../../bot-request-folded-mail'
 import { NATIVE_CHAT_ROW_LANDING_RING } from './native-chat-row-landing-ring'
@@ -78,6 +80,7 @@ function PendingUserBubbleContent({
   markdown,
   shownMarkdown,
   drawn,
+  handoffContext,
   replyQuote,
   structuredAttachments,
   runtimeContext,
@@ -88,6 +91,7 @@ function PendingUserBubbleContent({
   markdown: string
   shownMarkdown: string
   drawn?: string
+  handoffContext: ReturnType<typeof parseHandoffContextBlock>
   replyQuote: ReturnType<typeof nativeChatReplyQuoteOf>
   structuredAttachments: boolean
   runtimeContext?: RuntimeFileOperationArgs | null
@@ -103,16 +107,21 @@ function PendingUserBubbleContent({
         stagedScope={stagedScope}
         enablePreview={runtimeContext !== undefined}
       />
+      {handoffContext ? (
+        <NativeChatHandoffContextQuote messageId={messageId} handoff={handoffContext} />
+      ) : null}
       {replyQuote ? <NativeChatReplyQuoteChip quote={replyQuote} /> : null}
-      <NativeChatUserMessageBody
-        messageId={messageId}
-        markdown={shownMarkdown}
-        drawnMarkdown={drawn}
-        structuredAttachments={structuredAttachments}
-        runtimeContext={runtimeContext}
-        stagedScope={stagedScope}
-        onRefolded={onRefolded}
-      />
+      {shownMarkdown ? (
+        <NativeChatUserMessageBody
+          messageId={messageId}
+          markdown={shownMarkdown}
+          drawnMarkdown={drawn}
+          structuredAttachments={structuredAttachments}
+          runtimeContext={runtimeContext}
+          stagedScope={stagedScope}
+          onRefolded={onRefolded}
+        />
+      ) : null}
     </>
   ) : (
     <NativeChatImageAttachments
@@ -165,8 +174,10 @@ export function NativeChatUserMessageRow({
   }
   // The quote a reply carries is for the agent; the user sees it as one compact line. Orca never
   // writes one into a connector asker's words, so text shaped like it there shows as typed.
-  const replyQuote = from || message.asker ? null : nativeChatReplyQuoteOf(markdown)
-  const shownMarkdown = replyQuote?.rest ?? markdown
+  const handoffContext = from || message.asker ? null : parseHandoffContextBlock(markdown)
+  const afterHandoff = handoffContext?.rest ?? markdown
+  const replyQuote = from || message.asker ? null : nativeChatReplyQuoteOf(afterHandoff)
+  const shownMarkdown = replyQuote?.rest ?? afterHandoff
   const rewindAction = rewind && !sending ? { itemId: message.id, surface: rewind } : undefined
   const showsMeta =
     !from &&
@@ -225,6 +236,7 @@ export function NativeChatUserMessageRow({
               markdown={markdown}
               shownMarkdown={shownMarkdown}
               drawn={drawn}
+              handoffContext={handoffContext}
               replyQuote={replyQuote}
               structuredAttachments={structuredAttachments}
               runtimeContext={runtimeContext}
@@ -237,15 +249,20 @@ export function NativeChatUserMessageRow({
                 runtimeContext={runtimeContext}
                 enablePreview={runtimeContext !== undefined}
               />
+              {handoffContext ? (
+                <NativeChatHandoffContextQuote messageId={message.id} handoff={handoffContext} />
+              ) : null}
               {replyQuote ? <NativeChatReplyQuoteChip quote={replyQuote} /> : null}
-              <NativeChatUserMessageBody
-                messageId={message.id}
-                markdown={shownMarkdown}
-                drawnMarkdown={drawn}
-                structuredAttachments={structuredAttachments}
-                runtimeContext={runtimeContext}
-                onRefolded={onRefolded}
-              />
+              {shownMarkdown ? (
+                <NativeChatUserMessageBody
+                  messageId={message.id}
+                  markdown={shownMarkdown}
+                  drawnMarkdown={drawn}
+                  structuredAttachments={structuredAttachments}
+                  runtimeContext={runtimeContext}
+                  onRefolded={onRefolded}
+                />
+              ) : null}
             </>
           ) : (
             <NativeChatImageAttachments

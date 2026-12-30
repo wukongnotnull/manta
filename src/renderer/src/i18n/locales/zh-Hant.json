@@ -25463,6 +25463,20 @@
         "minutesSeconds": "{{minutes}} 分 {{seconds}} 秒",
         "hoursMinutesSeconds": "{{hours}} 小時 {{minutes}} 分 {{seconds}} 秒"
       },
+      "handoffContext": {
+        "hidePreview": "收合",
+        "messageCount": "{{count}} 則訊息",
+        "preview": "預覽",
+        "previewCaption": "將在傳送下一則訊息時自動附帶給模型",
+        "remove": "移除攜帶的上下文",
+        "sentHeading": "已攜帶上一會話的歷史上下文",
+        "sentHeadingWithSource": "已攜帶來自 <source>{{source}}</source> 的歷史上下文",
+        "sentMessageCount": "（{{count}} 則訊息）",
+        "stripAria": "攜帶上一會話的對話上下文",
+        "stripAriaWithSource": "攜帶自 {{source}} 的對話上下文",
+        "stripHeading": "攜帶上一會話的對話上下文",
+        "stripHeadingWithSource": "攜帶自 <source>{{source}}</source> 的對話上下文"
+      },
       "worktreeMenu": {
         "baseBranchLabel": "基準分支",
         "cancel": "取消",

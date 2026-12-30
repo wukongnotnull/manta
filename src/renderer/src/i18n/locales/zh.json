@@ -24367,6 +24367,20 @@
         "minutesSeconds": "{{minutes}} 分 {{seconds}} 秒",
         "seconds": "{{seconds}} 秒"
       },
+      "handoffContext": {
+        "hidePreview": "收起",
+        "messageCount": "{{count}} 条消息",
+        "preview": "预览",
+        "previewCaption": "将在发送下一条消息时自动附带给模型",
+        "remove": "移除携带的上下文",
+        "sentHeading": "已携带上一会话的历史上下文",
+        "sentHeadingWithSource": "已携带来自 <source>{{source}}</source> 的历史上下文",
+        "sentMessageCount": "（{{count}} 条消息）",
+        "stripAria": "携带上一会话的对话上下文",
+        "stripAriaWithSource": "携带自 {{source}} 的对话上下文",
+        "stripHeading": "携带上一会话的对话上下文",
+        "stripHeadingWithSource": "携带自 <source>{{source}}</source> 的对话上下文"
+      },
       "worktreeMenu": {
         "baseBranchLabel": "基准分支",
         "cancel": "取消",
