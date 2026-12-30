@@ -11,6 +11,20 @@ import { CUSTOM_EDITOR_DOCUMENT_MAX_BYTES } from '../../../../../../shared/plugi
 
 const AUTO_SAVE_DELAY_MS = 800
 
+async function runBytesDocumentSave(
+  work: () => Promise<boolean>,
+  onFinish: () => void
+): Promise<boolean> {
+  try {
+    return await work()
+  } catch (error) {
+    toast.error(error instanceof Error ? error.message : String(error))
+    return false
+  } finally {
+    onFinish()
+  }
+}
+
 export type SidePanelBytesLoadState =
   | { status: 'ok' }
   | { status: 'too_large'; size: number }
@@ -180,41 +194,41 @@ export function useSidePanelBytesDocument({
     }
     savingRef.current = true
     setSaving(true)
-    try {
-      const flushed = await flushEditorFrames(EMPTY_EDITOR_BUFFER_VIEW_INDEX, capturedFileId)
-      if (!flushed) {
-        return false
-      }
-      const target = draftRef.current
-      if (!target) {
+    return runBytesDocumentSave(
+      async () => {
+        const flushed = await flushEditorFrames(EMPTY_EDITOR_BUFFER_VIEW_INDEX, capturedFileId)
+        if (!flushed) {
+          return false
+        }
+        const target = draftRef.current
+        if (!target) {
+          return true
+        }
+        await persistRef.current(target.bytes, savedSha256Ref.current)
+        const nextSha = await sha256Hex(target.bytes)
+        if (activeFileIdRef.current === capturedFileId) {
+          savedSha256Ref.current = nextSha
+          setSaved(target)
+          if (draftRef.current === target) {
+            draftRef.current = null
+            setDraft(null)
+            setDirtyHint(false)
+          }
+          setJustSaved(true)
+          if (justSavedTimerRef.current !== null) {
+            window.clearTimeout(justSavedTimerRef.current)
+          }
+          justSavedTimerRef.current = window.setTimeout(() => setJustSaved(false), 1500)
+        }
         return true
-      }
-      await persistRef.current(target.bytes, savedSha256Ref.current)
-      const nextSha = await sha256Hex(target.bytes)
-      if (activeFileIdRef.current === capturedFileId) {
-        savedSha256Ref.current = nextSha
-        setSaved(target)
-        if (draftRef.current === target) {
-          draftRef.current = null
-          setDraft(null)
-          setDirtyHint(false)
+      },
+      () => {
+        if (activeFileIdRef.current === capturedFileId) {
+          setSaving(false)
         }
-        setJustSaved(true)
-        if (justSavedTimerRef.current !== null) {
-          window.clearTimeout(justSavedTimerRef.current)
-        }
-        justSavedTimerRef.current = window.setTimeout(() => setJustSaved(false), 1500)
+        savingRef.current = false
       }
-      return true
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : String(error))
-      return false
-    } finally {
-      if (activeFileIdRef.current === capturedFileId) {
-        setSaving(false)
-      }
-      savingRef.current = false
-    }
+    )
   }, [enabled])
 
   const isDirty = enabled && (draft !== null || dirtyHint)

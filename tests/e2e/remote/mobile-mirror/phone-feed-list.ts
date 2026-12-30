@@ -169,7 +169,8 @@ export async function openPhoneFeedList(
       liveRows: [],
       hostContextOf: NO_WORKTREE_HOST_CONTEXT,
       repoHostIdByRepoId: new Map(),
-      search: ''
+      search: '',
+      intlLocale: 'en'
     })
   }
 
