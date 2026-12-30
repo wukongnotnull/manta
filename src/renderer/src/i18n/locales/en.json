@@ -25590,7 +25590,7 @@
       "worktreeMenu": {
         "baseBranchLabel": "Base branch",
         "cancel": "Cancel",
-        "carryContext": "Carry current chat context when switching",
+        "carryContext": "Carry current chat context when switching worktrees",
         "copyPath": "Copy path",
         "createAndSwitch": "Create & switch",
         "createImmediate": "New worktree now…",

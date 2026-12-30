@@ -122,9 +122,9 @@ function readCarryContext(): boolean {
   }
   try {
     const stored = globalThis.localStorage?.getItem(CARRY_CONTEXT_STORAGE_KEY)
-    carryContextValue = stored === null ? true : stored !== '0'
+    carryContextValue = stored === '1'
   } catch {
-    carryContextValue = true
+    carryContextValue = false
   }
   return carryContextValue
 }
@@ -152,6 +152,6 @@ function subscribeCarryContext(listener: () => void): () => void {
 }
 
 export function useNativeChatWorktreeCarryContext(): [boolean, (enabled: boolean) => void] {
-  const enabled = useSyncExternalStore(subscribeCarryContext, readCarryContext, () => true)
+  const enabled = useSyncExternalStore(subscribeCarryContext, readCarryContext, () => false)
   return [enabled, writeCarryContext]
 }

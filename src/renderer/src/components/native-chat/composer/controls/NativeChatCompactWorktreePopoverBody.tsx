@@ -170,7 +170,7 @@ export function NativeChatCompactWorktreePopoverBody({
             <span className="truncate">
               {t(
                 'components.native-chat.worktreeMenu.carryContext',
-                'Carry current chat context when switching'
+                'Carry current chat context when switching worktrees'
               )}
             </span>
           </label>
