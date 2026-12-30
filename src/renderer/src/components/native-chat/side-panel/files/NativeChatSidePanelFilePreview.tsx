@@ -1,9 +1,12 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { NativeChatMarkdown } from '@/components/native-chat/markdown/NativeChatMarkdown'
 import { NativeChatHighlightedCode } from '@/components/native-chat/markdown/code/NativeChatHighlightedCode'
+import { cn } from '@/lib/class-names'
 import { basename } from '@/lib/path'
 import type { RendererRuntimeFilePreviewResult } from '@/runtime/files/reads/runtime-paged-file-read'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { detectLanguage } from '../../../../../../shared/editor-language/editor-language-detect'
+import { resolveEditorTabSize } from '../../../../../../shared/editor/editor-typography'
 import { isMarkdownPath } from './native-chat-side-panel-files'
 import type { SidePanelFileView } from './NativeChatSidePanelFiles'
 
@@ -20,6 +23,13 @@ export function NativeChatSidePanelFilePreview({
   view: SidePanelFileView
 }): React.JSX.Element {
   const t = useTranslate()
+  const editorWordWrap = useAppStoreKey(
+    'settings',
+    (settings) => settings?.editorWordWrap !== false
+  )
+  const editorTabSize = useAppStoreKey('settings', (settings) =>
+    resolveEditorTabSize(settings?.editorTabSize)
+  )
   if (file.isBinary) {
     if (file.isImage && file.content) {
       return (
@@ -53,7 +63,13 @@ export function NativeChatSidePanelFilePreview({
       {view === 'preview' && isMarkdownPath(path) ? (
         <NativeChatMarkdown content={content} variant="document" />
       ) : (
-        <pre className="m-0 font-mono text-chat-code leading-relaxed text-chat-foreground">
+        <pre
+          className={cn(
+            'm-0 font-mono text-chat-code leading-relaxed text-chat-foreground',
+            editorWordWrap && 'whitespace-pre-wrap break-words'
+          )}
+          style={{ tabSize: editorTabSize }}
+        >
           <code>
             <NativeChatHighlightedCode code={content} language={detectLanguage(path, content)} />
           </code>

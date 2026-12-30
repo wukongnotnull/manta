@@ -83,6 +83,10 @@ export type GlobalSettings = GlobalSettingsBase & {
   editorInlineBlame: boolean
   /** Defaults on for profiles saved before file-editor wrapping became configurable. */
   editorWordWrap?: boolean
+  /** Indentation width (2, 4, or 8 spaces) for file previews and code editors. */
+  editorTabSize?: 2 | 4 | 8
+  /** Placement of the file tree inside the native-chat Files side panel tab. */
+  sidePanelFileTreePosition?: 'auto' | 'left' | 'right'
   /** Fetch remote JSON schemas and SchemaStore filename mappings for JSON/JSONC validation. */
   editorRemoteJsonSchemas?: boolean
   /** Persisted opt-out for browser spellcheck noise in rich Markdown editing surfaces. */

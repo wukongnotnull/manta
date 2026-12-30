@@ -1,8 +1,15 @@
 import type { editor } from 'monaco-editor'
-import { resolveFileEditorWordWrap } from '../../../../../shared/editor/editor-typography'
+import {
+  resolveEditorTabSize,
+  resolveFileEditorWordWrap
+} from '../../../../../shared/editor/editor-typography'
 
 export function buildFileEditorWordWrapOptions(
-  editorWordWrap: boolean | undefined
-): Pick<editor.IStandaloneEditorConstructionOptions, 'wordWrap'> {
-  return { wordWrap: resolveFileEditorWordWrap(editorWordWrap) }
+  editorWordWrap: boolean | undefined,
+  editorTabSize?: number | undefined
+): Pick<editor.IStandaloneEditorConstructionOptions, 'wordWrap' | 'tabSize'> {
+  return {
+    wordWrap: resolveFileEditorWordWrap(editorWordWrap),
+    tabSize: resolveEditorTabSize(editorTabSize)
+  }
 }

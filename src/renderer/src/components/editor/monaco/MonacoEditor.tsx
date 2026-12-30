@@ -123,6 +123,7 @@ export default function MonacoEditor({
   const contentSyncModeRef = useRef<MonacoContentSyncMode>(contentSyncMode)
 
   const editorWordWrap = useAppStoreKey('settings', (s) => s?.editorWordWrap)
+  const editorTabSize = useAppStoreKey('settings', (s) => s?.editorTabSize)
   const minimapEnabled = useAppStoreKey('settings', resolveFileEditorMinimapEnabled)
   const inlineBlameEnabled = useAppStoreKey('settings', (s) => s?.editorInlineBlame === true)
   const selectionClipboard = useAppStoreKey(
@@ -335,13 +336,12 @@ export default function MonacoEditor({
       minimap: { enabled: minimapEnabled },
       scrollBeyondLastLine: false,
       ...PLUGIN_SYNTAX_EDITOR_OPTIONS,
-      ...buildFileEditorWordWrapOptions(editorWordWrap),
+      ...buildFileEditorWordWrapOptions(editorWordWrap, editorTabSize),
       ...typographyOptions,
       lineNumbers: 'on' as const,
       renderLineHighlight: 'line' as const,
       automaticLayout: true,
       unicodeHighlight: buildEditorUnicodeHighlightOptions(language),
-      tabSize: 2,
       readOnly,
       linkedEditing: !readOnly,
       scrollbar: autoHeight
@@ -360,6 +360,7 @@ export default function MonacoEditor({
     [
       autoHeight,
       autoHeightUsesInternalScroll,
+      editorTabSize,
       editorWordWrap,
       language,
       minimapEnabled,

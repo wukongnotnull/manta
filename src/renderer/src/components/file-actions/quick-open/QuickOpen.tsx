@@ -2,7 +2,9 @@ import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
 import { useQuickOpenInteraction } from './use-quick-open-interaction'
 import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'
+import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
+import { joinPath } from '@/lib/path'
+import { openFileInChatDock } from '@/components/native-chat/dock-zones/chat-dock-file-open'
 import { FileTypeIcon } from '@/components/icons/FileTypeIcon'
 import {
   CommandDialog,
@@ -75,7 +77,16 @@ function QuickOpenContent({ visible }: { visible: boolean }): React.JSX.Element 
   const closeModal = appStoreActions.closeModal
   const modalData = useAppStoreKey('modalData')
   const activeWorktreeId = useAppStoreKey('activeWorktreeId')
-  const activeWorktree = useActiveWorktree()
+  const dockFilesOwnerTabId =
+    typeof modalData?.chatDockFilesOwnerTabId === 'string'
+      ? modalData.chatDockFilesOwnerTabId
+      : null
+  const dockFilesWorktreeId =
+    typeof modalData?.chatDockFilesWorktreeId === 'string'
+      ? modalData.chatDockFilesWorktreeId
+      : null
+  const targetWorktreeId = dockFilesWorktreeId ?? activeWorktreeId
+  const targetWorktree = useWorktreeById(targetWorktreeId)
 
   const inputRef = useRef<HTMLInputElement>(null)
   const initialModalQuery =
@@ -88,19 +99,19 @@ function QuickOpenContent({ visible }: { visible: boolean }): React.JSX.Element 
   const parsedTarget = useMemo(() => parseQuickOpenQueryTarget(deferredQuery), [deferredQuery])
   const absoluteQuery = isQuickOpenAbsolutePath(parsedTarget.pathQuery)
   const [openError, setOpenError] = useState<string | null>(null)
-  const { opening, invalidate, begin } = useQuickOpenInteraction(activeWorktreeId)
+  const { opening, invalidate, begin } = useQuickOpenInteraction(targetWorktreeId)
   const [selectedPath, setSelectedPath] = useState('')
-  const worktreePath = workspaceFileRoot(activeWorktree)
-  const history = useQuickOpenHistory(activeWorktreeId, worktreePath)
+  const worktreePath = workspaceFileRoot(targetWorktree)
+  const history = useQuickOpenHistory(targetWorktreeId, worktreePath)
   const { files, loading, loadError, truncated, recentError } = useRuntimeFileListForWorktree({
     enabled: visible && !absoluteQuery && !isSymbolMode && !isDeferredSymbolMode,
-    worktreeId: activeWorktreeId,
+    worktreeId: targetWorktreeId,
     query: parsedTarget.pathQuery,
     recentPaths: history
   })
   const workspaceSymbols = useQuickOpenWorkspaceSymbols({
     enabled: visible && isSymbolMode,
-    worktreeId: activeWorktreeId,
+    worktreeId: targetWorktreeId,
     worktreePath,
     query: symbolQuery
   })
@@ -136,7 +147,7 @@ function QuickOpenContent({ visible }: { visible: boolean }): React.JSX.Element 
       return [{ path: parsedTarget.pathQuery, score: 0 }]
     }
     return rankQuickOpenFilesWithHistory(effectiveTarget.pathQuery, files, history, () =>
-      worktreeHostFoldsUnicodeSpellings(activeWorktreeId, worktreePath)
+      worktreeHostFoldsUnicodeSpellings(targetWorktreeId, worktreePath)
     )
   }, [
     isSymbolMode,
@@ -145,21 +156,31 @@ function QuickOpenContent({ visible }: { visible: boolean }): React.JSX.Element 
     effectiveTarget.pathQuery,
     files,
     history,
-    activeWorktreeId,
+    targetWorktreeId,
     worktreePath
   ])
 
   const handleSelect = useCallback(
     async (selectedPath: string) => {
-      if (!activeWorktreeId || !worktreePath || opening) {
+      if (!targetWorktreeId || !worktreePath || opening) {
         return
+      }
+      if (dockFilesOwnerTabId) {
+        const resolvedPath = isQuickOpenAbsolutePath(selectedPath)
+          ? selectedPath
+          : joinPath(worktreePath, selectedPath)
+        if (openFileInChatDock(dockFilesOwnerTabId, resolvedPath, targetWorktreeId)) {
+          skipReturnFocus()
+          closeModal()
+          return
+        }
       }
       const interaction = begin()
       setOpenError(null)
       try {
         await openQuickOpenFile(
           selectedPath,
-          activeWorktreeId,
+          targetWorktreeId,
           worktreePath,
           effectiveTarget,
           deferredQuery,
@@ -177,8 +198,9 @@ function QuickOpenContent({ visible }: { visible: boolean }): React.JSX.Element 
       }
     },
     [
-      activeWorktreeId,
+      targetWorktreeId,
       worktreePath,
+      dockFilesOwnerTabId,
       effectiveTarget,
       deferredQuery,
       opening,
@@ -190,14 +212,14 @@ function QuickOpenContent({ visible }: { visible: boolean }): React.JSX.Element 
 
   const handleSelectSymbol = useCallback(
     (hit: WorkspaceSymbolHit) => {
-      if (!activeWorktreeId) {
+      if (!targetWorktreeId) {
         return
       }
-      openWorkspaceSymbolHit(hit, activeWorktreeId, workspaceSymbols.runtimeEnvironmentId)
+      openWorkspaceSymbolHit(hit, targetWorktreeId, workspaceSymbols.runtimeEnvironmentId)
       skipReturnFocus()
       closeModal()
     },
-    [activeWorktreeId, closeModal, skipReturnFocus, workspaceSymbols.runtimeEnvironmentId]
+    [targetWorktreeId, closeModal, skipReturnFocus, workspaceSymbols.runtimeEnvironmentId]
   )
 
   const handleOpenChange = useCallback(

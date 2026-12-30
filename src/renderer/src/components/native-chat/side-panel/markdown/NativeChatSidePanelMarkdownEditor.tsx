@@ -19,6 +19,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/class-names'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { extractFrontMatter } from '../../../../../../shared/markdown/markdown-front-matter'
+import { resolveEditorTabSize } from '../../../../../../shared/editor/editor-typography'
 import { RICH_MARKDOWN_MAX_SIZE_BYTES } from '../../../../../../shared/editor/markdown/rich-markdown-size-limit'
 import { formatBytes } from '../../../../../../shared/text/format-bytes'
 import type { MarkdownDocument } from '../../../../../../shared/file-listing/file-document'
@@ -97,6 +98,9 @@ function MarkdownSourceEditor({
     'settings',
     (settings) => settings?.editorWordWrap !== false
   )
+  const editorTabSize = useAppStoreKey('settings', (settings) =>
+    resolveEditorTabSize(settings?.editorTabSize)
+  )
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-chat-canvas p-4">
       <Textarea
@@ -105,6 +109,7 @@ function MarkdownSourceEditor({
         aria-label={t('components.native-chat.sidePanel.markdownSourceLabel', 'Markdown source')}
         spellCheck={false}
         wrap={editorWordWrap ? 'soft' : 'off'}
+        style={{ tabSize: editorTabSize }}
         onChange={(event) => onContentChange(event.target.value)}
         onKeyDown={(event) => {
           if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {

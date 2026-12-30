@@ -1,9 +1,10 @@
-import { lazy, Suspense, useCallback, useState } from 'react'
+import { lazy, Suspense, useCallback, useContext, useState } from 'react'
 import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
 import { useWorktreeById } from '@/store/workspaces/selection/use-selected-worktree'
 import { workspaceFileRoot } from '@/lib/files/search/workspace-file-root'
 import { relativePathInsideRoot } from '../../../../../shared/file-access/cross-platform-path'
 import { appStoreActions } from '@/store/actions'
+import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
 import { NativeChatSidePanelFiles } from '../side-panel/files/NativeChatSidePanelFiles'
 import { NativeChatSidePanelChanges } from '../side-panel/changes/NativeChatSidePanelChanges'
 import { NativeChatSidePanelBrowser } from '../side-panel/browser/NativeChatSidePanelBrowser'
@@ -16,7 +17,7 @@ import {
   NativeChatSidePanelMarkdown,
   type SidePanelMarkdownTabMeta
 } from '../side-panel/markdown/NativeChatSidePanelMarkdown'
-import type { ChatDockTab } from './chat-dock-layout-state'
+import type { ChatDockTab, DockZoneId } from './chat-dock-layout-state'
 import type { NativeChatSidePanelTabFile } from './DockZoneTabButton'
 
 const BotActivityPanel = lazy(() => import('../../bots/BotActivityPanel'))
@@ -100,6 +101,8 @@ export function useDockZoneFileCoordination(worktreeId: string | null): DockZone
 
 export function DockZoneContent({
   tab,
+  zone,
+  expanded,
   active,
   zoneVisible,
   sessionKey,
@@ -109,6 +112,8 @@ export function DockZoneContent({
   coordination
 }: {
   tab: ChatDockTab
+  zone: DockZoneId
+  expanded: boolean
   active: boolean
   zoneVisible: boolean
   sessionKey: string
@@ -119,6 +124,7 @@ export function DockZoneContent({
 }): React.JSX.Element {
   const { filePreview, setFilePreview, setFileDirty, keepFileOpen, setMarkdownTabMeta } =
     coordination
+  const ownerTabId = useContext(NativeChatViewTabContext)?.tabId ?? null
   const visible = zoneVisible && active
   return (
     <div role="tabpanel" hidden={!active} className="flex min-h-0 flex-1 flex-col">
@@ -142,6 +148,10 @@ export function DockZoneContent({
         <NativeChatSidePanelFiles
           worktreeId={worktreeId}
           previewPath={filePreview?.path ?? null}
+          dockZone={zone}
+          expanded={expanded}
+          visible={visible}
+          dockFileOpenerKey={ownerTabId ?? sessionKey}
           onOpenFile={(path) => setFilePreview({ path, kept: false })}
           onKeepFileOpen={keepFileOpen}
           onDirtyChange={setFileDirty}

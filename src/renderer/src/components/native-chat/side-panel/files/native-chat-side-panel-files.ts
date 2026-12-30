@@ -181,6 +181,35 @@ export function sidePanelFileRows(
   return rows
 }
 
+import type { DockZoneId } from '../../dock-zones/chat-dock-layout-state'
+
+export type SidePanelFileTreePosition = 'auto' | 'left' | 'right'
+
+export function resolveSidePanelFileTreePosition(
+  position: string | undefined
+): SidePanelFileTreePosition {
+  return position === 'left' || position === 'right' ? position : 'auto'
+}
+
+export function resolveSidePanelFileTreeSide(
+  position: SidePanelFileTreePosition | undefined,
+  context?: { dockZone?: DockZoneId; expanded?: boolean }
+): 'left' | 'right' {
+  if (position === 'left' || position === 'right') {
+    return position
+  }
+  if (
+    context?.expanded ||
+    !context?.dockZone ||
+    context.dockZone === 'left' ||
+    context.dockZone === 'top' ||
+    context.dockZone === 'bottom'
+  ) {
+    return 'left'
+  }
+  return 'right'
+}
+
 const MARKDOWN_EXTENSIONS = new Set(['md', 'markdown', 'mdx', 'mdown'])
 
 export function isMarkdownPath(path: string): boolean {

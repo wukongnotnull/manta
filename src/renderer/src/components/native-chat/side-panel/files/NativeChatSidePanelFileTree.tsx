@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   CaretRight as ChevronRight,
   File,
   Folder,
+  MagnifyingGlass,
   SpinnerGap as LoaderCircle
 } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
@@ -20,7 +21,10 @@ export function NativeChatSidePanelFileTree({
   selectedPath,
   onOpenFile,
   fill,
-  refreshKey = 0
+  position = 'right',
+  refreshKey = 0,
+  collapseKey = 0,
+  onExpandedCountChange
 }: {
   worktreeId: string
   root: string
@@ -28,14 +32,21 @@ export function NativeChatSidePanelFileTree({
   onOpenFile: (path: string) => void
   /** In a narrow panel the tree is shown alone and takes the whole width. */
   fill?: boolean
+  /** Side of the split pane where the tree sits when not filling the panel. */
+  position?: 'left' | 'right'
   /** Increment to reload the root listing (e.g. after creating a new file). */
   refreshKey?: number
+  /** Increment to collapse all expanded folders without reloading the tree. */
+  collapseKey?: number
+  /** Reports how many folders are currently expanded so toolbar actions can reflect it. */
+  onExpandedCountChange?: (count: number) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const showDotfiles = useAppStoreEntry('showDotfilesByWorktree', worktreeId) ?? true
   const [listings, setListings] = useState<Record<string, SidePanelDirListing>>({})
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set())
   const [filter, setFilter] = useState('')
+  const prevCollapseKeyRef = useRef(collapseKey)
 
   const load = useCallback(
     (dirPath: string) => {
@@ -62,6 +73,17 @@ export function NativeChatSidePanelFileTree({
     load(root)
   }, [load, refreshKey, root])
 
+  useEffect(() => {
+    if (prevCollapseKeyRef.current !== collapseKey) {
+      prevCollapseKeyRef.current = collapseKey
+      setExpanded(new Set())
+    }
+  }, [collapseKey])
+
+  useEffect(() => {
+    onExpandedCountChange?.(expanded.size)
+  }, [expanded.size, onExpandedCountChange])
+
   const rows = useMemo(
     () => sidePanelFileRows(root, listings, expanded, filter, showDotfiles),
     [expanded, filter, listings, root, showDotfiles]
@@ -86,19 +108,30 @@ export function NativeChatSidePanelFileTree({
 
   return (
     <div
+      data-side-panel-file-tree-position={fill ? 'fill' : position}
       className={cn(
         'flex flex-col gap-1.5 border-chat-composer-border p-2',
-        fill ? 'min-w-0 flex-1' : 'w-[220px] shrink-0 border-l'
+        fill
+          ? 'min-w-0 flex-1'
+          : position === 'left'
+            ? 'w-[220px] shrink-0 border-r'
+            : 'w-[220px] shrink-0 border-l'
       )}
     >
-      <input
-        type="text"
-        value={filter}
-        onChange={(event) => setFilter(event.target.value)}
-        placeholder={t('components.native-chat.sidePanel.filterFiles', 'Filter files')}
-        aria-label={t('components.native-chat.sidePanel.filterFiles', 'Filter files')}
-        className="h-7 w-full shrink-0 rounded-lg border border-chat-composer-border bg-chat-composer-surface px-2 text-xs text-chat-foreground-strong outline-none placeholder:text-chat-hint focus-visible:border-chat-foreground-faint"
-      />
+      <div className="relative flex shrink-0 items-center">
+        <MagnifyingGlass
+          aria-hidden="true"
+          className="pointer-events-none absolute left-2 size-3.5 text-chat-hint"
+        />
+        <input
+          type="text"
+          value={filter}
+          onChange={(event) => setFilter(event.target.value)}
+          placeholder={t('components.native-chat.sidePanel.filterFiles', 'Filter files')}
+          aria-label={t('components.native-chat.sidePanel.filterFiles', 'Filter files')}
+          className="h-7 w-full rounded-lg border border-chat-composer-border bg-chat-composer-surface pr-2 pl-7 text-xs text-chat-foreground-strong outline-none placeholder:text-chat-hint focus-visible:border-chat-foreground-faint"
+        />
+      </div>
       <div
         role="tree"
         aria-label={t('components.native-chat.sidePanel.projectFiles', 'Project files')}

@@ -126,6 +126,14 @@ export function resolveFileEditorWordWrap(editorWordWrap: boolean | undefined): 
   return editorWordWrap === false ? 'off' : 'on'
 }
 
+export const EDITOR_TAB_SIZE_OPTIONS = [2, 4, 8] as const
+export type EditorTabSize = (typeof EDITOR_TAB_SIZE_OPTIONS)[number]
+export const DEFAULT_EDITOR_TAB_SIZE: EditorTabSize = 2
+
+export function resolveEditorTabSize(tabSize: number | undefined): EditorTabSize {
+  return tabSize === 2 || tabSize === 4 || tabSize === 8 ? tabSize : DEFAULT_EDITOR_TAB_SIZE
+}
+
 /** Only file editors honor this; diff and notebook cells always hide the minimap. */
 export function resolveFileEditorMinimapEnabled(
   settings?: Pick<Partial<GlobalSettings>, 'editorMinimapEnabled'> | null

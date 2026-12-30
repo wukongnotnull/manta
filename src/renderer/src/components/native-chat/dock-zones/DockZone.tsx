@@ -317,6 +317,8 @@ export function DockZone({
         <DockZoneContent
           key={tab.id}
           tab={tab}
+          zone={zone}
+          expanded={expanded}
           active={tab.id === activeTab?.id}
           zoneVisible={zoneVisible}
           sessionKey={sessionKey}

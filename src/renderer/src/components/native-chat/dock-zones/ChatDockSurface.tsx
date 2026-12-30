@@ -181,11 +181,12 @@ export function ChatDockSurface({
   }, [filesOpen, markdownOpen, resetForClosedTabs])
 
   const { canPreviewFiles, setFilePreview } = coordination
+  const fileOpenerKey = ownerTabId ?? sessionKey
   useEffect(() => {
-    if (!ownerTabId || !canPreviewFiles) {
+    if (!fileOpenerKey || !canPreviewFiles) {
       return
     }
-    return registerChatDockFileOpener(ownerTabId, (filePath, fileWorktreeId) => {
+    return registerChatDockFileOpener(fileOpenerKey, (filePath, fileWorktreeId) => {
       if (fileWorktreeId !== worktreeId) {
         return false
       }
@@ -193,7 +194,7 @@ export function ChatDockSurface({
       appStoreActions.openChatDockKind(sessionKey, 'files')
       return true
     })
-  }, [canPreviewFiles, ownerTabId, sessionKey, setFilePreview, worktreeId])
+  }, [canPreviewFiles, fileOpenerKey, sessionKey, setFilePreview, worktreeId])
 
   useEffect(() => {
     if (!ownerTabId || !worktreeId) {
