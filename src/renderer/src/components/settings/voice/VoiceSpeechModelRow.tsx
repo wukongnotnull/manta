@@ -145,7 +145,7 @@ export function VoiceSpeechModelRow({
       data-current={active ? 'true' : undefined}
       className={cn(
         'group/model col-span-full grid grid-cols-subgrid items-center gap-x-3 rounded-lg px-2 py-2.5',
-        active && 'bg-accent',
+        active && 'bg-control-ghost-selected',
         quality?.kind === 'unsupported' && 'opacity-60'
       )}
     >

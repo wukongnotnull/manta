@@ -108,7 +108,7 @@ export function RepositoryWorktreeDefaultsSection({
             <SelectTrigger
               id={selectId}
               size="sm"
-              className="h-auto! min-h-8 max-w-full text-left whitespace-normal min-w-[132px]"
+              className="h-auto! max-w-full text-left whitespace-normal"
             >
               <SelectValue />
             </SelectTrigger>

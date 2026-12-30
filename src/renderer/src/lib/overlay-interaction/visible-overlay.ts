@@ -45,6 +45,11 @@ export function hasVisibleOverlay(options?: VisibleOverlayOptions): boolean {
   )
 }
 
+/** The Settings modal is page content to its own handlers; only layers above it count. */
+export function hasVisibleOverlayAboveSettings(options?: VisibleOverlayOptions): boolean {
+  return hasVisibleOverlay({ ...options, ignoreMatches: '[data-settings-modal]' })
+}
+
 export function getVisibleOverlays(options?: VisibleOverlayOptions): HTMLElement[] {
   return Array.from(document.querySelectorAll<HTMLElement>(OVERLAY_SELECTOR)).filter((element) =>
     isVisibleOverlay(element, options)

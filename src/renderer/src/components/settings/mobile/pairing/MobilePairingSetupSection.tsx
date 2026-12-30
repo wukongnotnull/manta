@@ -87,7 +87,6 @@ export function MobilePairingSetupSection({
           onSelectedAddressChange={onSelectedAddressChange}
           onCustomAddressSelect={onCustomAddressSelect}
           onCustomAddressRemove={onCustomAddressRemove}
-          className="min-w-[220px] justify-between font-normal"
         />
         <Tooltip>
           <TooltipTrigger asChild>
@@ -137,7 +136,7 @@ export function MobilePairingSetupSection({
   return (
     <section className="space-y-5">
       <div className="space-y-1">
-        <h3 className="text-sm font-medium">
+        <h3 className="text-settings-heading font-semibold">
           {t('auto.components.settings.MobilePairingSetupSection.title', 'Pair a phone')}
         </h3>
         <p className="text-xs text-muted-foreground">

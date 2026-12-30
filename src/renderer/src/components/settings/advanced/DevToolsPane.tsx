@@ -36,6 +36,7 @@ function DevToastActionButton({ action }: { action: DevToastAction }): React.JSX
       type="button"
       variant="outline"
       size="sm"
+      data-settings-keep-style=""
       onClick={action.onClick}
       className="h-auto min-h-9 justify-start gap-2 whitespace-normal px-3 py-2 text-left"
     >

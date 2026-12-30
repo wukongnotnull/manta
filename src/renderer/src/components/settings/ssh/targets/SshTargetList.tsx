@@ -45,7 +45,8 @@ function groupTitle(group: SshTargetGroup, t: Translate = translate): React.JSX.
 // Virtualize generated configs with over 10k hosts; rendering every card consumed gigabytes of DOM.
 const SSH_TARGET_ROW_ESTIMATE_PX = 52
 
-const NOT_LIST_CONTEXT = '[role="dialog"], [role="alertdialog"], [role="menu"], pre, textarea'
+const NOT_LIST_CONTEXT =
+  '[role="dialog"]:not([data-settings-modal]), [role="alertdialog"], [role="menu"], pre, textarea'
 
 /** Scope host select-all to list controls; React portal bubbling must not steal text selection in dialogs/menus/details. */
 export function isListOwnSelectAllTarget(list: Element, target: EventTarget | null): boolean {

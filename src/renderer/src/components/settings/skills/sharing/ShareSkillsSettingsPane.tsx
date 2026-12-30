@@ -159,7 +159,7 @@ export function ShareSkillsSettingsPane({
         {!signedIn ? (
           <section data-settings-row="" className="flex flex-wrap items-center gap-4 py-3">
             <div className="min-w-0 grow basis-48 space-y-1">
-              <h3 className="text-sm font-medium">
+              <h3 className="text-settings-heading font-semibold">
                 {t('auto.components.settings.shareSkills.signInTitle', 'Sign in to share skills')}
               </h3>
               <p className="text-xs leading-relaxed text-muted-foreground">
@@ -189,7 +189,7 @@ export function ShareSkillsSettingsPane({
         {signedIn && !isWebClient ? (
           <section data-settings-row="" className="flex flex-wrap items-center gap-4 py-3">
             <div className="min-w-0 flex-1 space-y-1">
-              <h3 className="text-sm font-medium">
+              <h3 className="text-settings-heading font-semibold">
                 {t('auto.components.settings.shareSkills.activeLinks', 'Active shared links')}
               </h3>
               <p className="text-xs leading-relaxed text-muted-foreground">

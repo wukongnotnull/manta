@@ -317,7 +317,7 @@ export function McpServerPage({
         <SettingsBackButton label={backLabel} onBack={onBack} />
         <BotToolLogo name={server.name} detail={server.detail} size="lg" />
         <div className="min-w-0 space-y-1">
-          <h2 className="truncate text-2xl leading-tight font-semibold" title={title ?? undefined}>
+          <h2 className="truncate text-sm leading-snug font-semibold" title={title ?? undefined}>
             {title}
           </h2>
           <p

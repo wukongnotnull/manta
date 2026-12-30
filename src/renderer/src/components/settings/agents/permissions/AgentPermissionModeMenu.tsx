@@ -36,8 +36,9 @@ export function AgentPermissionModeMenu({
       <DropdownMenuTrigger asChild>
         <Button
           type="button"
-          variant="outline"
-          size="xs"
+          variant="ghost"
+          size="sm"
+          data-settings-select=""
           aria-label={label}
           className="min-w-0 max-w-full"
         >
@@ -50,7 +51,7 @@ export function AgentPermissionModeMenu({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        align="start"
+        align="end"
         collisionPadding={8}
         className="w-72 max-w-(--radix-dropdown-menu-content-available-width)"
       >

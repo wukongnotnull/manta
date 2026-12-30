@@ -176,7 +176,7 @@ export function ProviderSettings({
           )}
           {rows.length > 0 && pausedAccounts && provider !== 'antigravity' && (
             <div className="pt-3 pb-1.5">
-              <h3 className="pb-1.5 text-sm font-medium">{includeTitle}</h3>
+              <h3 className="pb-1.5 text-settings-heading font-semibold">{includeTitle}</h3>
               <SettingsGroupScrollRows preserveRowState rowCount={rows.length} label={includeTitle}>
                 {rows.map(({ account, detail }) => {
                   const primary = getManagedAccountPrimaryLabel(account)

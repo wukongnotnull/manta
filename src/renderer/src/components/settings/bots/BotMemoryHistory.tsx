@@ -67,7 +67,7 @@ function Row({
     <div
       data-inset-row=""
       data-row-icon=""
-      className="px-3 py-2.5 transition-colors hover:bg-accent/40"
+      className="px-3 py-2.5 transition-colors hover:bg-control-ghost-hover"
     >
       {/* oxlint-disable-next-line manta/shared-controls -- custom disclosure header row, not a shared Button treatment. */}
       <button

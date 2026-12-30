@@ -219,7 +219,7 @@ export function WorktreeSymlinksSection({
               </div>
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <h4 className="text-sm font-medium">
+                  <h4 className="text-settings-heading font-semibold">
                     {t(
                       'auto.components.settings.WorktreeSymlinksSection.b814c618e2',
                       'Linked paths'

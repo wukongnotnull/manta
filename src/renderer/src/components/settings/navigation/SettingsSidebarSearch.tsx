@@ -26,6 +26,7 @@ type SettingsSearchFieldProps = {
   searchInputRef?: RefObject<HTMLInputElement | null>
   searchAutoFocus?: boolean
   modal?: boolean
+  inSheet?: boolean
   query: string
   listboxId: string
   expanded: boolean
@@ -38,6 +39,7 @@ export function SettingsSearchField({
   searchInputRef,
   searchAutoFocus = false,
   modal = false,
+  inSheet = false,
   query,
   listboxId,
   expanded,
@@ -50,7 +52,13 @@ export function SettingsSearchField({
   const [showFocusRing, setShowFocusRing] = useState(!searchAutoFocus)
 
   return (
-    <div className={modal ? 'p-3' : 'px-3 pt-1 pb-3'}>
+    <div
+      className={cn(
+        modal ? 'p-3' : 'px-3 pt-1 pb-3',
+        // Keep clear of the drawer's close button.
+        modal && inSheet && 'py-[9px] pr-11'
+      )}
+    >
       <div className="relative">
         <Search
           className={cn(

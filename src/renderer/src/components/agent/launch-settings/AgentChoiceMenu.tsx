@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { CaretDown as ChevronDown, CaretRight as ChevronRight } from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
-import { Select, SelectContent, SelectItem } from '../../ui/select'
+import { Select, SelectContent, SelectItem, useSelectDropDown } from '../../ui/select'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -44,6 +44,7 @@ export function AgentChoiceMenu({
   onOpenChange?: (open: boolean) => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const dropDown = useSelectDropDown()
   const [legacyExpanded, toggleLegacy, resetLegacy] = useLegacyModelsExpanded(
     choices.some((choice) => choice.value === value && choice.legacy)
   )
@@ -101,6 +102,7 @@ export function AgentChoiceMenu({
             <Button
               type="button"
               variant="outline"
+              data-settings-select=""
               size="xs"
               aria-label={`${label}: ${current}`}
               className="min-w-0 max-w-full"
@@ -109,7 +111,11 @@ export function AgentChoiceMenu({
               <ChevronDown className="size-3 shrink-0" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" collisionPadding={8} className="w-80">
+          <DropdownMenuContent
+            align={dropDown ? 'end' : 'start'}
+            collisionPadding={8}
+            className="w-80"
+          >
             <DropdownMenuRadioGroup value={value}>
               {mainChoices.map(radioItem)}
               {shownLegacy.map(radioItem)}

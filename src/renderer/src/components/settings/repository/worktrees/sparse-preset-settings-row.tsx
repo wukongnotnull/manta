@@ -44,7 +44,7 @@ export function SparsePresetSettingsRow({
         </div>
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <h4 className="min-w-0 truncate text-sm font-medium">{preset.name}</h4>
+            <h4 className="min-w-0 truncate text-settings-heading font-semibold">{preset.name}</h4>
             <span className="text-[11px] text-muted-foreground">
               {preset.directories.length === 1
                 ? t(

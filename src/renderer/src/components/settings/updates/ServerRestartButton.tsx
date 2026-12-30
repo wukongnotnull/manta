@@ -2,7 +2,7 @@ import type React from 'react'
 import { useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
+import { hasVisibleOverlayAboveSettings } from '@/lib/overlay-interaction/visible-overlay'
 
 type ServerRestartButtonProps = {
   /** Resting label, e.g. "Update all", "Update" or "Retry". */
@@ -62,7 +62,7 @@ export function ServerRestartButton({
     // Capture Esc to revert before bubbling can close Settings, as the SSH target list does. Esc
     // that ends an IME composition, or belongs to a menu or dialog on top, is left to that layer.
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key !== 'Escape' || event.isComposing || hasVisibleOverlay()) {
+      if (event.key !== 'Escape' || event.isComposing || hasVisibleOverlayAboveSettings()) {
         return
       }
       event.preventDefault()
@@ -104,7 +104,7 @@ export function ServerRestartButton({
           event.key === 'Escape' &&
           !event.nativeEvent.isComposing &&
           // Same guard as the capture handler: a menu or dialog on top owns Esc.
-          !hasVisibleOverlay()
+          !hasVisibleOverlayAboveSettings()
         ) {
           // Revert here only; Esc must not also leave Settings.
           event.preventDefault()

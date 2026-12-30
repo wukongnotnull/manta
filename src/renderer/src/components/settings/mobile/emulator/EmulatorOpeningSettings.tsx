@@ -43,11 +43,7 @@ export function EmulatorOpeningSettings({ settings, devices, enabled, updateSett
               }
             }}
           >
-            <SelectTrigger
-              size="sm"
-              aria-labelledby={modeLabelId}
-              className="min-w-[min(100%,14rem)] max-w-full"
-            >
+            <SelectTrigger size="sm" aria-labelledby={modeLabelId} className="max-w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper" align="end">
@@ -82,7 +78,7 @@ export function EmulatorOpeningSettings({ settings, devices, enabled, updateSett
               <SelectTrigger
                 size="sm"
                 aria-labelledby={deviceLabelId}
-                className="min-w-[min(100%,14rem)] max-w-full h-auto! text-left whitespace-normal wrap-anywhere"
+                className="max-w-full h-auto! text-left whitespace-normal wrap-anywhere"
               >
                 <SelectValue placeholder={t('emulator.opening.choose', 'Choose device')}>
                   {selected

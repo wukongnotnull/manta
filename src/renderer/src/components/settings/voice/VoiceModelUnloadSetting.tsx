@@ -75,7 +75,7 @@ export function VoiceModelUnloadSetting({
             })
           }
         >
-          <SelectTrigger size="sm" className="min-w-32" aria-labelledby={labelId}>
+          <SelectTrigger size="sm" className="max-w-full" aria-labelledby={labelId}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

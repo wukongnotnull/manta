@@ -59,7 +59,7 @@ export function RunningSessionSwitchSetting({
           }
         }}
       >
-        <SelectTrigger size="sm" className="min-w-52 max-w-full" aria-label={title}>
+        <SelectTrigger size="sm" className="max-w-full" aria-label={title}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

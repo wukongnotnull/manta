@@ -243,6 +243,7 @@ export function SettingsSidebar({
         searchInputRef={searchInputRef}
         searchAutoFocus={searchAutoFocus}
         modal={modal}
+        inSheet={inSheet}
         query={searchQuery}
         listboxId={listboxId}
         expanded={isSearching && searchResults.length > 0}

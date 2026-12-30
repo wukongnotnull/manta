@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { Input } from '../../ui/input'
 import { Label } from '../../ui/label'
+import { SettingsSegmentedControl } from '../form-controls/SettingsSegmentedControl'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { getGitPaneSearchEntries } from './git-search'
 import { BranchPrefixFeedback } from './BranchPrefixFeedback'
@@ -69,38 +70,44 @@ export function BranchPrefixSetting({
       keywords={getGitPaneSearchEntries()[0]?.keywords}
       className="space-y-3 py-3"
     >
-      <div className="space-y-0.5">
-        <Label htmlFor={inputId}>
-          {t('auto.components.settings.GitPane.7826f35f63', 'Branch prefix')}
-        </Label>
-        <p className="text-xs text-muted-foreground">
-          {unsupported
-            ? getHostSettingUnsupportedNote(hostLabel, t)
-            : t(
-                'auto.components.settings.GitPane.1ec5c91e1d',
-                'Use your Git username, a custom prefix or no prefix.'
-              )}
-        </p>
-      </div>
-      <div className="flex w-fit max-w-full flex-wrap gap-1 rounded-md border border-border/50 p-1">
-        {(['git-username', 'custom', 'none'] as const).map((option) => (
-          <button
-            key={option}
-            disabled={!ready}
-            onClick={() => void strategy.update(option)}
-            className={`grow rounded-sm px-3 py-1 text-sm transition-colors disabled:pointer-events-none disabled:opacity-50 ${
-              branchPrefix === option
-                ? 'bg-accent font-medium text-accent-foreground'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            {option === 'git-username'
-              ? t('auto.components.settings.GitPane.d12c81a103', 'Git username')
-              : option === 'custom'
-                ? t('auto.components.settings.GitPane.1f32ba27a6', 'Custom')
-                : t('auto.components.settings.GitPane.3d172725cc', 'None')}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="min-w-0 flex-1 basis-56 space-y-0.5">
+          <Label id={`${inputId}-label`} htmlFor={inputId}>
+            {t('auto.components.settings.GitPane.7826f35f63', 'Branch prefix')}
+          </Label>
+          <p className="text-xs text-muted-foreground">
+            {unsupported
+              ? getHostSettingUnsupportedNote(hostLabel, t)
+              : t(
+                  'auto.components.settings.GitPane.1ec5c91e1d',
+                  'Use your Git username, a custom prefix or no prefix.'
+                )}
+          </p>
+        </div>
+        <SettingsSegmentedControl<GlobalSettings['branchPrefix'] | ''>
+          ariaLabelledBy={`${inputId}-label`}
+          size="sm"
+          value={branchPrefix ?? ''}
+          onChange={(option) => {
+            if (option) {
+              void strategy.update(option)
+            }
+          }}
+          options={[
+            {
+              value: 'git-username' as const,
+              label: t('auto.components.settings.GitPane.d12c81a103', 'Git username')
+            },
+            {
+              value: 'custom' as const,
+              label: t('auto.components.settings.GitPane.1f32ba27a6', 'Custom')
+            },
+            {
+              value: 'none' as const,
+              label: t('auto.components.settings.GitPane.3d172725cc', 'None')
+            }
+          ].map((option) => ({ ...option, disabled: !ready }))}
+        />
       </div>
       {showInput && (
         <Input

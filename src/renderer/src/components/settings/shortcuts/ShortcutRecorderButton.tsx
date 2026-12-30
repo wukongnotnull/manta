@@ -220,7 +220,8 @@ export function ShortcutRecorderButton({
             compact
               ? 'h-5 min-w-9 shrink-0 px-1.5 text-2xs text-muted-foreground'
               : 'min-h-7 min-w-[5.5rem] max-w-[14rem] gap-1.5 px-2 py-1 @max-[416px]/shortcut-row:h-auto @max-[416px]/shortcut-row:min-w-0 @max-[416px]/shortcut-row:max-w-full',
-            recording && 'border-transparent bg-accent text-accent-foreground shadow-control-focus',
+            recording &&
+              'border-transparent bg-control-ghost-selected text-accent-foreground shadow-control-focus',
             !recording &&
               !compact &&
               'border-transparent hover:border-border/70 hover:bg-background',

@@ -4,6 +4,7 @@ import { useTranslate } from '../../../i18n/use-translate'
 import { cn } from '../../../lib/class-names'
 import { CaretDown as ChevronDown } from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
+import { useSelectDropDown } from '../../ui/select'
 import { Label } from '../../ui/label'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '../../ui/dropdown-menu'
 import { nativeChatPermissionModeLabel } from '../../native-chat/session/options/controls/native-chat-permission-mode-labels'
@@ -38,6 +39,7 @@ export function AgentPermissionMenu({
   rawValue?: string
 }): React.JSX.Element {
   const t = useTranslate()
+  const dropDown = useSelectDropDown()
   const followAll = t('settings.agents.permissionSameAsAll', 'Same as all agents')
   const ownLabel = agentPermissionChoiceLabel('own', label, t)
   const ownShortLabel = t('settings.agents.permissionOwnShort', 'Own settings')
@@ -72,6 +74,7 @@ export function AgentPermissionMenu({
           <Button
             type="button"
             variant="outline"
+            data-settings-select=""
             size={size}
             aria-label={t('settings.agents.rowPermissionsLabel', '{{agent}} permissions', {
               agent: label
@@ -130,7 +133,7 @@ export function AgentPermissionMenu({
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
-          align="start"
+          align={dropDown ? 'end' : 'start'}
           collisionPadding={8}
           className="w-80 max-w-(--radix-dropdown-menu-content-available-width)"
         >

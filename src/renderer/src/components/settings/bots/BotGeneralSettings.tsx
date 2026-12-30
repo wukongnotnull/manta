@@ -301,9 +301,10 @@ export function BotPermissionSettings({
               data-row-icon=""
               className={cn(
                 'flex min-h-11 w-full min-w-0 items-center gap-2.5 py-2 pr-2.5 pl-3 text-[13px] transition-colors',
-                !rowDisabled ? 'has-[>[role="radio"]:hover]:bg-accent/60' : null
+                !rowDisabled ? 'has-[>[role="radio"]:hover]:bg-control-ghost-hover' : null
               )}
             >
+              {/* oxlint-disable-next-line manta/shared-controls -- radio row with its own trailing actions, not a shared control treatment. */}
               <button
                 type="button"
                 role="radio"
@@ -312,7 +313,7 @@ export function BotPermissionSettings({
                 tabIndex={rowDisabled ? -1 : index === activeIndex ? 0 : -1}
                 onClick={item.select}
                 onKeyDown={(event) => moveRadio(event, index)}
-                className="-my-2 -ml-3 flex min-w-0 flex-1 items-center gap-2.5 self-stretch py-2 pl-3 text-left outline-none focus-visible:bg-accent/60 disabled:pointer-events-none"
+                className="-my-2 -ml-3 flex min-w-0 flex-1 items-center gap-2.5 self-stretch py-2 pl-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none"
               >
                 <span className="flex w-4 shrink-0 self-start justify-center pt-px text-muted-foreground [&_svg]:size-4">
                   {item.icon}

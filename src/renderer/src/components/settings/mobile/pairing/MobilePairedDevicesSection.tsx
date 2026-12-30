@@ -21,7 +21,7 @@ export function MobilePairedDevicesSection({
   const title = t('auto.components.settings.MobilePane.5f539ff331', 'Paired devices')
   return (
     <div>
-      <h3 className="mb-2 text-sm font-medium">{title}</h3>
+      <h3 className="mb-2 text-settings-heading font-semibold">{title}</h3>
       {devices.length === 0 ? (
         <p className="text-muted-foreground text-sm">
           {hasQrCode

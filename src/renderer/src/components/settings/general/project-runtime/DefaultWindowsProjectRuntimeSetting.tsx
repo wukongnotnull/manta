@@ -80,7 +80,7 @@ export function DefaultWindowsProjectRuntimeSetting({
           t
         )}
         control={
-          <div className="flex w-52 flex-col items-stretch gap-2">
+          <div className="flex w-52 flex-col items-end gap-2">
             <SettingsSegmentedControl<DefaultRuntimeSegment>
               ariaLabel={t(
                 'auto.components.settings.DefaultWindowsProjectRuntimeSetting.defaultRuntime',
@@ -119,7 +119,7 @@ export function DefaultWindowsProjectRuntimeSetting({
                 }}
                 disabled={wslCapabilitiesLoading || !wslAvailable}
               >
-                <SelectTrigger size="sm" className="w-full min-w-52">
+                <SelectTrigger size="sm" className="max-w-full">
                   <SelectValue
                     placeholder={t(
                       'auto.components.settings.DefaultWindowsProjectRuntimeSetting.selectDistro',

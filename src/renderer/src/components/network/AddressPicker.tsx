@@ -270,6 +270,7 @@ export function AddressPicker({
             id={id}
             type="button"
             variant="combobox"
+            data-settings-select=""
             size="sm"
             role="combobox"
             aria-controls={pickerOpen ? listId : undefined}

@@ -74,7 +74,7 @@ function SitePermissionRow({
       label={<span className="min-w-0 wrap-break-word">{label}</span>}
       control={
         <Select value={decision} onValueChange={(value) => onChange(permission, value)}>
-          <SelectTrigger size="sm" className="min-w-28 max-w-full" aria-label={label}>
+          <SelectTrigger size="sm" className="max-w-full" aria-label={label}>
             {selectedDecisionLabel ? (
               <SelectValue className="min-w-0">
                 <span className="min-w-0 truncate">{selectedDecisionLabel}</span>

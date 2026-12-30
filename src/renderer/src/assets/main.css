@@ -197,7 +197,7 @@
   --text-3xs--line-height: calc(0.875 / 0.625);
   --text-settings-detail: 0.78125rem;
   --text-settings-detail--line-height: 1.35;
-  --text-settings-heading: var(--text-heading);
+  --text-settings-heading: var(--text-footnote);
   --text-settings-heading--line-height: 1.4;
   --text-chat-activity: 0.8125rem;
   --text-chat-activity--line-height: 1.55;
@@ -266,6 +266,7 @@
   --color-control-secondary-ink: var(--cds-secondary-ink);
   --color-control-ghost: var(--cds-ghost-ink);
   --color-control-ghost-hover: var(--cds-fill-ghost-hover);
+  --color-control-ghost-selected: var(--cds-fill-ghost-selected);
   --color-control-field: var(--cds-input-fill);
   --color-control-copy: var(--cds-input-ink);
   --color-control-edge: var(--cds-input-edge);
@@ -575,6 +576,7 @@
   --cds-secondary-ink: #141413;
   --cds-ghost-ink: #5e5d59;
   --cds-fill-ghost-hover: rgb(31 30 29 / 5%);
+  --cds-fill-ghost-selected: rgb(31 30 29 / 9%);
   --cds-control-thumb-shadow: 0 2px 4px rgb(0 0 0 / 5%), 0 6px 16px rgb(0 0 0 / 8%);
   --cds-control-field-shadow: none;
   --cds-focus-glow: rgb(217 119 87 / 25%);
@@ -610,6 +612,7 @@
   --cds-secondary-ink: #f0efec;
   --cds-ghost-ink: #c2c0b6;
   --cds-fill-ghost-hover: rgb(255 255 255 / 6%);
+  --cds-fill-ghost-selected: rgb(255 255 255 / 11%);
   --cds-control-thumb-shadow: 0 2px 4px rgb(0 0 0 / 40%), 0 6px 16px rgb(0 0 0 / 40%);
   --cds-focus-glow: rgb(217 119 87 / 35%);
   --cds-control-focus:
@@ -648,6 +651,7 @@
   --cds-secondary-ink: var(--secondary-foreground);
   --cds-ghost-ink: var(--foreground);
   --cds-fill-ghost-hover: var(--accent);
+  --cds-fill-ghost-selected: var(--selected);
   --cds-segmented-track: var(--muted);
   --cds-segmented-thumb: var(--card);
   --cds-segmented-ink: var(--card-foreground);
@@ -5097,6 +5101,11 @@ html.native-shell .app-layout {
   margin-bottom: var(--radius-xl);
 }
 
+/* The app accent matches the dark dialog surface, so rebase it on that surface. */
+:root:not([data-plugin-app-theme]) [data-settings-modal] {
+  --accent: color-mix(in srgb, var(--foreground) 6%, var(--dialog-surface));
+}
+
 /* Shared row primitives also render outside Settings; their density stays local to this page. */
 :is(.settings-content-scroll, .settings-view-shell [data-settings-group]) [data-slot='label'],
 :is(.settings-content-scroll, .settings-view-shell [data-settings-group]) [data-source-title] {
@@ -5116,44 +5125,121 @@ html.native-shell .app-layout {
   line-height: 1.5;
 }
 
-/* Match manta-ui SelectControl: quiet ghost dropdown trigger in settings rows. */
-:is(.settings-content-scroll, .settings-view-shell [data-settings-group])
-  [data-slot='select-trigger'] {
-  min-height: 30px;
-  height: 30px;
-  background-color: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  color: var(--foreground);
-  font-size: var(--text-footnote);
-  font-weight: 400;
-  gap: 6px;
-}
+/* manta-ui settings controls: xs secondary actions, ghost value pickers, 26px segments. */
+:is(.settings-content-scroll, .settings-view-shell [data-settings-group]) {
+  & h2[class~='text-2xl'] {
+    font-size: var(--text-sm);
+    line-height: 1.375;
+  }
 
-:is(.settings-content-scroll, .settings-view-shell [data-settings-group])
-  [data-slot='select-trigger']
-  svg {
-  width: 12px;
-  height: 12px;
-  opacity: 0.7;
-}
+  & h3:is([class~='text-[15px]'], [class~='text-sm'][class~='font-semibold']) {
+    font-size: var(--text-settings-heading);
+    line-height: var(--text-settings-heading--line-height);
+  }
 
-:is(.settings-content-scroll, .settings-view-shell [data-settings-group])
-  [data-slot='select-trigger']:hover:not(:disabled) {
-  background-color: var(--cds-fill-ghost-hover);
-}
+  /* Default-size outline buttons are cards or form submits, so they keep their look. */
+  &
+    .cds-button[data-variant='outline']:not(
+      [data-size='default'],
+      [data-settings-select],
+      [data-settings-keep-style]
+    ) {
+    --tw-inset-ring-shadow: 0 0 #0000;
+    background-color: var(--cds-fill-secondary);
+    color: var(--cds-secondary-ink);
+    font-weight: 500;
 
-:is(.settings-content-scroll, .settings-view-shell [data-settings-group])
-  [data-slot='select-trigger']:focus-visible {
-  box-shadow: var(--cds-control-focus);
-}
+    &:hover:not(:disabled) {
+      background-color: var(--cds-fill-secondary-hover);
+    }
+  }
 
-:is(.settings-content-scroll, .settings-view-shell [data-settings-group]) button[role='combobox'] {
-  min-height: 30px;
-  height: 30px;
-  color: var(--foreground);
-  font-size: var(--text-footnote);
-  font-weight: 400;
+  &
+    .cds-button:is(
+      [data-variant='outline'],
+      [data-variant='secondary'],
+      [data-variant='default'],
+      [data-variant='strong'],
+      [data-variant='destructive']
+    ):is([data-size='sm'], [data-size='toolbar'], [data-size='pill']):not(
+      [data-settings-select],
+      [data-settings-keep-style]
+    ) {
+    height: auto;
+    min-height: 24px;
+    padding: 2px 8px;
+    gap: 4px;
+    border-radius: var(--radius-md);
+    font-size: var(--text-control-xs);
+    line-height: 16px;
+
+    & svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  & .cds-button[data-variant='outline'][data-size='icon-sm'] {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-md);
+  }
+
+  & .cds-button[data-variant='secondary'][aria-pressed='true'] {
+    background-color: var(--cds-fill-secondary-hover);
+  }
+
+  & .cds-choice[class~='min-h-7.5'] {
+    min-height: 26px;
+    padding-block: 2px;
+  }
+
+  &
+    :is(
+      [data-slot='select-trigger'],
+      [data-settings-select],
+      [data-agent-launch-picker-trigger],
+      button[role='combobox']:not([data-variant='combobox'])
+    ) {
+    max-width: 100%;
+    --tw-inset-ring-shadow: 0 0 #0000;
+    width: fit-content;
+    min-height: 30px;
+    height: auto;
+    padding: 4px 10px;
+    gap: 6px;
+    border-color: transparent;
+    border-radius: var(--radius-lg);
+    background-color: transparent;
+    color: var(--cds-ghost-ink);
+    font-size: var(--text-footnote);
+    font-weight: 500;
+    line-height: 20px;
+
+    &:not(:focus-visible) {
+      box-shadow: none;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: var(--cds-fill-ghost-hover);
+      color: var(--foreground);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--cds-control-focus);
+    }
+
+    & > span {
+      font-size: inherit;
+    }
+
+    & > svg:last-child {
+      width: 12px;
+      height: 12px;
+      color: var(--cds-text-muted);
+      opacity: 1;
+    }
+  }
 }
 
 :is(.settings-content-scroll, .settings-view-shell [data-settings-group])
@@ -5164,6 +5250,10 @@ html.native-shell .app-layout {
 
 .collapsible-height-content {
   overflow: hidden;
+}
+
+[data-settings-group-card] .collapsible-height-content {
+  overflow: visible clip;
 }
 
 .collapsible-height-content[data-state='open'] {

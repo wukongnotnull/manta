@@ -155,7 +155,7 @@ export function SourceControlActionRecipeRow<ActionId extends AiActionId>({
             </p>
           ) : null}
         </div>
-        <div className="w-full shrink-0 space-y-1 @min-[480px]/recipe:w-[220px]">
+        <div className="flex w-full shrink-0 flex-col items-start gap-1 @min-[480px]/recipe:w-[220px] @min-[480px]/recipe:items-end">
           {isLaunchAction ? (
             <SourceControlActionAgentPicker
               draftScope={draftScope}

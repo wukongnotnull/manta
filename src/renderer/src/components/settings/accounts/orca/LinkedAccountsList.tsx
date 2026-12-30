@@ -30,7 +30,7 @@ type Trips = Readonly<Partial<Record<ConnectorLinkSource, LinkedAccountsTrip>>>
 
 const ROW = 'group flex h-10 items-center gap-3 rounded-md px-2.5'
 const ROW_HOVER =
-  'hover:bg-accent/50 focus-within:bg-accent/50 has-[[data-state=open]]:bg-accent/50'
+  'hover:bg-control-ghost-hover focus-within:bg-control-ghost-hover has-[[data-state=open]]:bg-control-ghost-hover'
 // Kept focusable while hidden so keyboard users reach it; focus inside the row reveals it.
 const REVEAL =
   'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 has-[[data-state=open]]:opacity-100'

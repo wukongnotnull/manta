@@ -1,4 +1,4 @@
-import { Check, CaretUpDown as ChevronsUpDown } from '@phosphor-icons/react'
+import { Check, CaretDown } from '@phosphor-icons/react'
 import type { Dispatch, SetStateAction } from 'react'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import { Button } from '../../ui/button'
@@ -68,21 +68,21 @@ export function QuickCommandsScopeFilter({
         <PopoverTrigger asChild>
           <Button
             type="button"
-            variant="combobox"
+            variant="ghost"
             role="combobox"
             aria-expanded={scopePopoverOpen}
             aria-label={t(
               'auto.components.terminal.quick.commands.TerminalQuickCommandScopeField.c25cf350ef',
               'Scope'
             )}
-            className="min-w-52 max-w-full"
+            className="min-w-0 max-w-full"
           >
             <ScopeTriggerLabel
               showAll={showAll}
               effectiveSelection={effectiveSelection}
               repos={repos}
             />
-            <ChevronsUpDown className="size-3.5 opacity-50" />
+            <CaretDown className="size-3 shrink-0 text-muted-foreground" />
           </Button>
         </PopoverTrigger>
         <PopoverContent

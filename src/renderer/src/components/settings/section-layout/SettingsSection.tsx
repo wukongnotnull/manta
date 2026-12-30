@@ -130,9 +130,9 @@ export function SettingsSection({
           {description ? (
             <p
               className={cn(
-                'max-w-3xl text-sm leading-5 wrap-anywhere text-muted-foreground',
+                'max-w-3xl text-settings-detail leading-relaxed wrap-anywhere text-muted-foreground',
                 fullWidthDescriptionOnNarrow &&
-                  '@max-lg/settings-section:col-span-2 @max-lg/settings-section:row-start-2 @max-xs/settings-section:text-settings-detail'
+                  '@max-lg/settings-section:col-span-2 @max-lg/settings-section:row-start-2'
               )}
             >
               {description}

@@ -158,7 +158,7 @@ export function WindowMaterialSetting({
               }
             }}
           >
-            <SelectTrigger size="sm" className="min-w-[160px]" aria-label={label}>
+            <SelectTrigger size="sm" className="max-w-full" aria-label={label}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

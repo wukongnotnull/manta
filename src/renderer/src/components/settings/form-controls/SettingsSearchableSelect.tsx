@@ -1,6 +1,6 @@
 import type React from 'react'
 import { Fragment, useCallback, useRef, useState } from 'react'
-import { CaretDown, Check, CaretUpDown as ChevronsUpDown } from '@phosphor-icons/react'
+import { CaretDown, Check } from '@phosphor-icons/react'
 import { Button } from '../../ui/button'
 import {
   Command,
@@ -60,9 +60,6 @@ type SettingsSearchableSelectProps = {
   groups: readonly SettingsSearchableSelectGroup[]
   onValueChange: (value: string) => void
   searchPlaceholder: string
-  compact?: boolean
-  /** Size the trigger to its value like the plain settings selects, instead of a fixed 220px. */
-  fitValue?: boolean
   emptyText?: string
   open?: boolean
   disabled?: boolean
@@ -92,8 +89,6 @@ export function SettingsSearchableSelect({
   onValueChange,
   searchPlaceholder,
   emptyText,
-  compact = false,
-  fitValue = false,
   open: controlledOpen,
   disabled = false,
   onOpenChange,
@@ -192,30 +187,20 @@ export function SettingsSearchableSelect({
       <PopoverTrigger asChild>
         <Button
           type="button"
-          variant={compact ? 'ghost' : 'combobox'}
+          variant="ghost"
           size="sm"
           role="combobox"
           aria-expanded={open && !disabled}
           aria-label={ariaLabel}
           disabled={disabled}
           onKeyDown={handleTriggerKeyDown}
-          className={
-            compact
-              ? 'w-auto min-w-0 max-w-56 justify-between'
-              : fitValue
-                ? 'min-w-32 max-w-full'
-                : 'w-55 max-w-full'
-          }
+          className="w-auto min-w-0 max-w-[min(100%,14rem)] justify-between"
         >
           <span className="inline-flex min-w-0 flex-1 items-center gap-2">
             {selected?.icon}
             <span className="truncate">{selected?.label ?? value}</span>
           </span>
-          {compact ? (
-            <CaretDown className="size-3 shrink-0 text-muted-foreground" />
-          ) : (
-            <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />
-          )}
+          <CaretDown className="size-3 shrink-0 text-muted-foreground" />
         </Button>
       </PopoverTrigger>
       <PopoverContent

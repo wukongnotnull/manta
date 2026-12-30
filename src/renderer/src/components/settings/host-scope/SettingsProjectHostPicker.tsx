@@ -85,7 +85,6 @@ export function SettingsProjectHostPicker({
     <div className="flex min-w-0 items-center text-settings-detail">
       <span className="sr-only">{label}</span>
       <SettingsSearchableSelect
-        compact
         ariaLabel={label}
         value={value}
         groups={[{ key: 'project-hosts', options }]}

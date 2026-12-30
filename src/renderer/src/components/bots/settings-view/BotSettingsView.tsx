@@ -8,7 +8,7 @@ import { BreadcrumbButton } from '@/components/ui/breadcrumb-button'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { useBotHostOffline } from '@/lib/bot-host-views'
-import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
+import { hasVisibleOverlayAboveSettings } from '@/lib/overlay-interaction/visible-overlay'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { cn } from '@/lib/class-names'
 import type { Bot } from '../../../../../shared/bot-types'
@@ -228,7 +228,7 @@ export function BotSettingsView({
       if (event.key !== 'Escape' || event.defaultPrevented || isImeOwnedKeyboardEvent(event)) {
         return
       }
-      if (hasVisibleOverlay()) {
+      if (hasVisibleOverlayAboveSettings()) {
         return
       }
       event.preventDefault()

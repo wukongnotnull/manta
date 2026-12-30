@@ -21,7 +21,7 @@ export function HiddenExperimentalGroup(): React.JSX.Element {
   }
   return (
     <section className="space-y-3 rounded-lg border border-status-warning-border bg-status-warning-background p-3">
-      <h4 className="text-sm font-semibold text-status-warning-text">
+      <h4 className="text-settings-heading font-semibold text-status-warning-text">
         {t(
           'auto.components.settings.HiddenExperimentalGroup.f2c81d904a',
           'Hidden experimental settings'

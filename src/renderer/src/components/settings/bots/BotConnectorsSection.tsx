@@ -152,7 +152,7 @@ export function BotConnectorList({
         <>
           {/* pl-3.25: the rows' logos sit 13 px in (the list's 1 px border, p-1 and a row's px-2). */}
           <div className="flex items-center justify-between gap-2 pr-1 pb-1 pl-3.25">
-            <h3 className="text-sm font-semibold">{title}</h3>
+            <h3 className="text-settings-heading font-semibold">{title}</h3>
             {onAdd ? (
               <Button variant="ghost" size="xs" onClick={onAdd}>
                 <Plus />

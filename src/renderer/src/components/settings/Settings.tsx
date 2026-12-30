@@ -6,6 +6,7 @@ import { isHostsSubPageUnavailable } from './page/settings-project-subpage-avail
 import { useSettingsTerminalModel } from './page/use-settings-terminal-model'
 import { useSettingsRepoScrollEffects } from './navigation/use-settings-repo-scroll-effects'
 import { buildSettingsViewModel, useSettingsNavigationActions } from './page/settings-view-model'
+import { useSettingsModalFocus } from './navigation/use-settings-modal-focus'
 import { renderSettingsLoading, renderSettingsPage } from './page/settings-page-renderer'
 import type {
   LoadedSettingsStoreModel,
@@ -22,6 +23,17 @@ function Settings(): React.JSX.Element {
   const terminal = useSettingsTerminalModel(model, navigation)
   useSettingsRepoScrollEffects(model, interactions, navigation, terminal)
   const actions = useSettingsNavigationActions(model, interactions)
+  useSettingsModalFocus(
+    interactions.contentScrollRef,
+    model.activeSectionId,
+    model.activeSectionId === 'general'
+      ? model.generalSubPage
+      : model.activeSectionId === 'mcp-servers'
+        ? (model.mcpServerSubPage?.id ?? null)
+        : model.activeSectionId.startsWith('repo-')
+          ? model.projectSubPage
+          : null
+  )
 
   if (!model.settings) {
     return renderSettingsLoading(interactions, t)

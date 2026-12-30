@@ -75,7 +75,7 @@ export function NativeChatIdleStopSetting({
           disabled={minutes === null || !hostScope.available}
           onValueChange={(value) => void update(Number(value))}
         >
-          <SelectTrigger size="sm" className="min-w-32" aria-labelledby={labelId}>
+          <SelectTrigger size="sm" className="max-w-full" aria-labelledby={labelId}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

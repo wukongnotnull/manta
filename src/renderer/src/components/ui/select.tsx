@@ -80,16 +80,30 @@ function SelectTrigger({
   )
 }
 
+/** Inside this provider, Select menus open below their trigger, aligned to its end. */
+const SelectDropDownContext = React.createContext(false)
+
+function useSelectDropDown(): boolean {
+  return React.useContext(SelectDropDownContext)
+}
+
+function SelectDropDownProvider({ children }: { children: React.ReactNode }) {
+  return <SelectDropDownContext value>{children}</SelectDropDownContext>
+}
+
 function SelectContent({
   className,
   children,
-  position = 'item-aligned',
-  align = 'center',
+  position: positionProp,
+  align: alignProp,
   portalContainer,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content> & {
   portalContainer?: HTMLElement | null
 }) {
+  const dropDown = React.useContext(SelectDropDownContext)
+  const position = positionProp ?? (dropDown ? 'popper' : 'item-aligned')
+  const align = alignProp ?? (dropDown ? 'end' : 'center')
   const { ref: focusScopeRef, scope } = useOverlayFocusScope(props.ref)
   return (
     <SelectPrimitive.Portal container={usePortalContainer(portalContainer) ?? undefined}>
@@ -214,6 +228,7 @@ function SelectScrollDownButton({
 export {
   Select,
   SelectContent,
+  SelectDropDownProvider,
   SelectGroup,
   SelectItem,
   SelectLabel,
@@ -221,5 +236,6 @@ export {
   SelectScrollUpButton,
   SelectSeparator,
   SelectTrigger,
-  SelectValue
+  SelectValue,
+  useSelectDropDown
 }

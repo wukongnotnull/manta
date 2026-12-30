@@ -83,8 +83,9 @@ export function SettingsGroup({
       id={id}
       data-settings-group-card=""
       className={cn(
+        // Clip only vertically to hide the first rule; hover fills and focus rings bleed sideways.
         // Search can filter out every row; hide the empty body but keep the header and its action.
-        'overflow-hidden has-[>[data-settings-group-body]:empty]:hidden',
+        'flow-root overflow-y-clip has-[>[data-settings-group-body]:empty]:hidden',
         SETTINGS_GROUP_INSET_CLASS,
         bodyClassName
       )}
@@ -317,16 +318,13 @@ function CappedSettingsRows({
     }
   }, [capped, inset])
   return (
-    // Why: the scroller bleeds to the card edges so the bar sits in the card's right inset. The
+    // Why: the scroller bleeds 8px past the rows so their hover fills and the bar fit. The
     // container gives 100cqi = the scroller's full width while 100% = its width minus a classic
     // scrollbar, so the end padding shrinks by exactly the bar and rows keep the card's columns.
     // An inset list has no card inset to bleed into; its rows carry their own padding.
     <div
       data-settings-scroll-rows={capped ? '' : undefined}
-      className={cn(
-        !capped ? 'contents' : 'relative',
-        capped && !inset && `${SETTINGS_GROUP_BLEED_CLASS} @container`
-      )}
+      className={cn(!capped ? 'contents' : 'relative', capped && !inset && '-mx-2 @container')}
     >
       <div
         ref={scrollerRef}
@@ -346,7 +344,7 @@ function CappedSettingsRows({
           ref={setRows}
           className={cn(
             !capped && 'contents',
-            capped && !inset && 'pe-[max(0px,calc(0.5rem_-_100cqi_+_100%))]',
+            capped && !inset && 'ps-2 pe-[max(0px,calc(0.5rem_-_100cqi_+_100%))]',
             rowsClassName
           )}
         >

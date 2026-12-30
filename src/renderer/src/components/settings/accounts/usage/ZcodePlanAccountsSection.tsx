@@ -264,7 +264,7 @@ export function ZcodePlanAccountsSection({
           'Choose Z.AI for international plans or Zhipu BigModel for mainland China.'
         )}
         keywords={ZCODE_SEARCH_KEYWORDS}
-        className="space-y-2 py-3"
+        className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3"
       >
         <Label htmlFor="zcode-plan-site">
           {t('auto.components.settings.ZcodePlanAccountsSection.siteTitle', 'Plan site')}
@@ -274,7 +274,7 @@ export function ZcodePlanAccountsSection({
           onValueChange={handleSiteChange}
           disabled={credentialBusy || !siteEditable}
         >
-          <SelectTrigger id="zcode-plan-site" size="sm" className="w-full">
+          <SelectTrigger id="zcode-plan-site" size="sm" className="max-w-full">
             <SelectValue
               placeholder={t(
                 'auto.components.settings.ZcodePlanAccountsSection.siteUnavailable',

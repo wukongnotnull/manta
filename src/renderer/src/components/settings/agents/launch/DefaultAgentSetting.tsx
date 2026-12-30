@@ -79,7 +79,7 @@ export function DefaultAgentSetting({
           disabled={loading}
           onValueChange={(next) => onChange(selectValueToDefaultTuiAgent(next))}
         >
-          <SelectTrigger size="sm" aria-labelledby={labelId} className="w-52 max-w-full">
+          <SelectTrigger size="sm" aria-labelledby={labelId} className="max-w-full">
             {loading ? <span className="h-4" /> : <SelectValue />}
           </SelectTrigger>
           <SelectContent position="popper" align="end">

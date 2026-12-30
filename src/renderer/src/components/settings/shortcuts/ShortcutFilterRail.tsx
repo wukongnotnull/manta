@@ -197,8 +197,8 @@ export function ShortcutFilterRail({
               className={cn(
                 'flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs outline-none transition-colors focus-visible:shadow-control-focus',
                 filter === option.id
-                  ? 'bg-accent font-medium text-accent-foreground'
-                  : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'
+                  ? 'bg-control-ghost-selected font-medium text-accent-foreground'
+                  : 'text-muted-foreground hover:bg-control-ghost-hover hover:text-foreground'
               )}
             >
               <span className="truncate">{option.label}</span>

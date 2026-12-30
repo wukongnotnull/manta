@@ -264,7 +264,7 @@ export function ProjectMembersSection({
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-0.5">
-            <h3 className="text-sm font-semibold text-foreground">{sectionTitle}</h3>
+            <h3 className="text-settings-heading font-semibold text-foreground">{sectionTitle}</h3>
             <p className="text-xs text-muted-foreground">{sectionDescription}</p>
           </div>
           <DropdownMenu modal={false}>

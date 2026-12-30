@@ -119,7 +119,7 @@ export function RuntimeAccessGrantList({
   return (
     <div className={className}>
       <div className="mb-2 flex items-center justify-between gap-3">
-        <h3 className="text-sm font-medium">
+        <h3 className="text-settings-heading font-semibold">
           {t('auto.components.settings.RuntimeAccessGrantList.activeLinks', 'Active links')}
         </h3>
       </div>

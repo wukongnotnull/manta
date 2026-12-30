@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { toast } from 'sonner'
 import { keybindingMatchesAction } from '../../../../../shared/keybindings/matching'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
-import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
+import { hasVisibleOverlayAboveSettings } from '@/lib/overlay-interaction/visible-overlay'
 import { translate } from '@/i18n/i18n'
 import { useAppStore } from '@/store'
 import type { SettingsStoreModel } from '../page/use-settings-store-model'
@@ -33,7 +33,7 @@ export function useSettingsKeyboardNavigation(
       changed &&
       !settingsNavigationTarget &&
       document.activeElement === document.body &&
-      !hasVisibleOverlay({ ignoreDismissed: true })
+      !hasVisibleOverlayAboveSettings({ ignoreDismissed: true })
     ) {
       const target = compact ? browseButtonRef.current : searchInputRef.current
       target?.focus({ preventScroll: true })
@@ -47,7 +47,12 @@ export function useSettingsKeyboardNavigation(
       }
       const input = searchInputRef.current
       if (keybindingMatchesAction('settings.search', event, getShortcutPlatform(), keybindings)) {
-        if (hasVisibleOverlay({ ignoreContaining: input ?? undefined, ignoreDismissed: true })) {
+        if (
+          hasVisibleOverlayAboveSettings({
+            ignoreContaining: input ?? undefined,
+            ignoreDismissed: true
+          })
+        ) {
           return
         }
         if (compact && !navigationOpen) {
@@ -61,7 +66,7 @@ export function useSettingsKeyboardNavigation(
         }
         return
       }
-      if (event.key !== 'Escape' || hasVisibleOverlay()) {
+      if (event.key !== 'Escape' || hasVisibleOverlayAboveSettings()) {
         return
       }
       if (input?.value) {

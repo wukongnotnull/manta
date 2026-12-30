@@ -102,7 +102,7 @@ export function AgentDefaultSurfaceSection({
       <SettingsGroup>
         <SettingsRow
           label={
-            <span className="text-lg font-semibold">
+            <span className="text-sm font-semibold">
               {surface === 'chat'
                 ? t('settings.chat.launch.on', 'Chat UI is on')
                 : t('settings.chat.launch.off', 'Chat UI is off')}
@@ -116,6 +116,7 @@ export function AgentDefaultSurfaceSection({
           control={
             <Button
               variant={surface === 'chat' ? 'outline' : 'default'}
+              size="xs"
               disabled={pending}
               onClick={() => choose(surface === 'chat' ? 'terminal' : 'chat')}
             >

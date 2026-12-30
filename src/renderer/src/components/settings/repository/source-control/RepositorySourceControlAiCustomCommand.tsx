@@ -84,7 +84,7 @@ export function RepositorySourceControlAiCustomCommand({
           <SelectTrigger
             id={selectId}
             size="sm"
-            className="h-auto! min-h-8 max-w-full text-left whitespace-normal w-full sm:w-fit sm:min-w-[150px] sm:max-w-[45%]"
+            className="h-auto! max-w-full text-left whitespace-normal sm:max-w-[45%]"
           >
             <SelectValue />
           </SelectTrigger>

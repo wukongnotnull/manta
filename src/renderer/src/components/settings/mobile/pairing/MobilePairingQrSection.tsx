@@ -169,6 +169,7 @@ export function MobilePairingQrSection({
                 'auto.components.settings.MobilePane.copyPairingCode',
                 'Copy pairing code'
               )}
+              data-settings-keep-style=""
               className="font-mono text-[11px] leading-tight whitespace-normal break-all h-auto py-2 px-3"
             >
               <span className="flex-1 text-left">{pairingUrl}</span>

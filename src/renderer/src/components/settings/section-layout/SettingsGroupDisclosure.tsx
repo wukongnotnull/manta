@@ -55,8 +55,8 @@ export function SettingsGroupDisclosure({
         // Unsaved edits must remain reachable.
         disabled={forceOpen}
         className={cn(
-          'flex min-h-11 w-full items-center gap-2 text-left text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-default',
-          summary ? 'py-[9px]' : 'font-semibold'
+          'flex min-h-11 w-full items-center gap-2 text-left text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-default',
+          summary ? 'py-[9px] text-[13.5px]' : 'text-settings-heading font-semibold'
         )}
       >
         {summary ? (
@@ -98,7 +98,7 @@ export function SettingsGroupDisclosure({
         )}
       </button>
       {/* Stays mounted while collapsed so a settings jump can find and reveal its rows. */}
-      <Collapse open={expanded} keepMounted>
+      <Collapse open={expanded} keepMounted overflowVisibleWhenOpen>
         <div className={flush ? undefined : SETTINGS_GROUP_NESTED_INSET_CLASS}>{children}</div>
       </Collapse>
     </div>

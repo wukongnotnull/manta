@@ -170,7 +170,7 @@ export function ProjectWindowsRuntimeSetting({
                 onValueChange={handleDistroChange}
                 disabled={wslCapabilitiesLoading || !wslAvailable}
               >
-                <SelectTrigger size="sm" className="w-full min-w-52">
+                <SelectTrigger size="sm" className="max-w-full">
                   <SelectValue
                     placeholder={t(
                       'auto.components.settings.ProjectWindowsRuntimeSetting.selectDistro',

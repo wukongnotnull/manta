@@ -91,7 +91,7 @@ export function RemoteMobilePairingPane({
       <div id={MOBILE_SETTING_ANCHORS.pairing} data-settings-row="" className="space-y-6 py-4">
         <section className="space-y-5">
           <div className="space-y-1">
-            <h3 className="text-sm font-medium">
+            <h3 className="text-settings-heading font-semibold">
               {t('components.settings.mobile.remote.title', 'Pair a phone to {{host}}', h)}
             </h3>
             <p className="text-xs text-muted-foreground">

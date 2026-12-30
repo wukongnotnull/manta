@@ -97,7 +97,6 @@ export function VoiceDictationLanguageSetting({
       control={
         <SettingsSearchableSelect
           ariaLabel={label}
-          fitValue
           value={language}
           groups={[
             {

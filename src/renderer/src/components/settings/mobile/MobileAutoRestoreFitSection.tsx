@@ -46,7 +46,7 @@ export function MobileAutoRestoreFitSection({
         <SelectTrigger
           id={restoreId}
           size="sm"
-          className="max-w-full min-w-[min(220px,100%)] h-auto! text-left whitespace-normal"
+          className="max-w-full h-auto! text-left whitespace-normal"
         >
           <SelectValue />
         </SelectTrigger>

@@ -132,7 +132,7 @@ export function AccountDirectory({
       aria-label={t('accounts.directory.selected', 'Current accounts')}
     >
       <div className="flex flex-wrap items-center gap-3 pb-2">
-        <h2 className="mr-auto flex min-w-0 flex-wrap items-center gap-2 text-2xl font-semibold leading-tight">
+        <h2 className="mr-auto flex min-w-0 flex-wrap items-center gap-2 text-sm font-semibold leading-snug">
           {t('auto.components.settings.AccountsPane.94d351af4a', 'AI Accounts')}
           {model.isRemoteAccountScope && (
             <SettingsHostBadge

@@ -110,7 +110,7 @@ export function BotTidyUpSection({
                 >
                   <SelectTrigger
                     size="sm"
-                    className="min-w-[138px] max-w-full"
+                    className="max-w-full"
                     aria-label={t('settings.bots.tidyUp.repeat', 'Repeat')}
                   >
                     <SelectValue />
@@ -137,7 +137,7 @@ export function BotTidyUpSection({
                 >
                   <SelectTrigger
                     size="sm"
-                    className="min-w-[122px] max-w-full"
+                    className="max-w-full"
                     aria-label={t('settings.bots.tidyUp.runAfter', 'Run after')}
                   >
                     <SelectValue />

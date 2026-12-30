@@ -68,8 +68,10 @@ export function applySettingsTargetHighlightBleed(target: HTMLElement): void {
   const targetRect = target.getBoundingClientRect()
   const left = targetRect.left - cardRect.left - Number.parseFloat(cardStyle.borderLeftWidth)
   const right = cardRect.right - Number.parseFloat(cardStyle.borderRightWidth) - targetRect.right
-  target.style.setProperty('--settings-target-bleed-left', `${Math.max(0, left)}px`)
-  target.style.setProperty('--settings-target-bleed-right', `${Math.max(0, right)}px`)
+  // Flat groups have no inset, so the tint clears the text by the same 8px as row hover fills.
+  const gutter = card.matches(SETTINGS_GROUP_CARD_SELECTOR) ? 8 : 0
+  target.style.setProperty('--settings-target-bleed-left', `${Math.max(0, left + gutter)}px`)
+  target.style.setProperty('--settings-target-bleed-right', `${Math.max(0, right + gutter)}px`)
 }
 
 export function clearSettingsTargetHighlightBleed(target: HTMLElement): void {

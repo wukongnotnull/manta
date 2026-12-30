@@ -51,7 +51,7 @@ export function ShortcutTerminalPolicyControl({
               })
             }
           >
-            <SelectTrigger className="w-[180px]" aria-labelledby={labelId}>
+            <SelectTrigger className="max-w-full" aria-labelledby={labelId}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

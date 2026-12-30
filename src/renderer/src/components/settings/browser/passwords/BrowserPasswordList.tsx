@@ -96,7 +96,7 @@ function PasswordRow({
           when: formatUiRelativeTime(entry.lastUsedAt - now, intlLocale)
         })
   return (
-    <div className="group/pw flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-accent/60 focus-within:bg-accent/60">
+    <div className="group/pw flex items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-control-ghost-hover focus-within:bg-control-ghost-hover">
       {nested ? <span aria-hidden className="w-6 shrink-0" /> : <SiteTile host={group.host} />}
       <div className="min-w-0 flex-1">
         {nested ? null : <SiteName group={group} />}

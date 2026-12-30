@@ -43,7 +43,7 @@ export function RecentTabOrderControl({
             <SelectTrigger
               aria-labelledby={labelId}
               aria-describedby={descriptionId}
-              className="w-fit max-w-full"
+              className="max-w-full"
             >
               <SelectValue />
             </SelectTrigger>

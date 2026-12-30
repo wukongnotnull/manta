@@ -146,7 +146,7 @@ export function ManageSessionsTable({
                   <tr
                     key={session.sessionId}
                     className={`border-t border-border/50 first:border-t-0 ${
-                      rowClickable ? 'cursor-pointer hover:bg-accent/60' : ''
+                      rowClickable ? 'cursor-pointer hover:bg-control-ghost-hover' : ''
                     }`}
                     onClick={rowClickable ? () => onNavigate(tabId) : undefined}
                     aria-label={

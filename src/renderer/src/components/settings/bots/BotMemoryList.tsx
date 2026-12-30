@@ -295,7 +295,7 @@ export function BotMemoryList({
               <div
                 key={fact.line}
                 data-inset-row=""
-                className="group relative px-3 py-2 transition-colors hover:bg-accent/50"
+                className="group relative px-3 py-2 transition-colors hover:bg-control-ghost-hover"
               >
                 <button
                   type="button"

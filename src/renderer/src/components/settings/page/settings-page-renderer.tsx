@@ -5,6 +5,7 @@ import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-own
 import { useAppStore } from '@/store'
 import { Sheet, SheetContent, SheetTitle } from '../../ui/sheet'
 import { Button } from '../../ui/button'
+import { SelectDropDownProvider } from '../../ui/select'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 
 import { SettingsHeader } from '../navigation/SettingsHeader'
@@ -43,6 +44,7 @@ export function renderSettingsLoading(
     <SettingsBackdrop onClose={() => void interactions.closeSettingsPageWithPromptGuard()}>
       <div
         ref={interactions.setSettingsRootNode}
+        data-settings-modal=""
         role="dialog"
         aria-modal="true"
         aria-label={t('settings.breadcrumb.settings', 'Settings')}
@@ -188,6 +190,7 @@ export function renderSettingsPage(
     <SettingsBackdrop onClose={() => void interactions.closeSettingsPageWithPromptGuard()}>
       <div
         ref={interactions.setSettingsRootNode}
+        data-settings-modal=""
         role="dialog"
         aria-modal="true"
         aria-label={t('settings.breadcrumb.settings', 'Settings')}
@@ -300,7 +303,9 @@ export function renderSettingsPage(
                         <PickedSettingsHostProvider
                           value={model.isWebClient ? null : getSettingsHostServerName(model, t)}
                         >
-                          <LazyActiveSettingsSections context={context} t={t} />
+                          <SelectDropDownProvider>
+                            <LazyActiveSettingsSections context={context} t={t} />
+                          </SelectDropDownProvider>
                         </PickedSettingsHostProvider>
                       </ActiveSettingsPageSectionsProvider>
                     </ActiveSettingsSectionProvider>

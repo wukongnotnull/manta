@@ -175,7 +175,7 @@ export function OrchestrationSkillAgentCoverage(props: {
       )}
     >
       <div className="space-y-1">
-        <h3 className="text-sm font-medium text-foreground">
+        <h3 className="text-settings-heading font-semibold text-foreground">
           {t(
             'auto.components.settings.OrchestrationSkillAgentCoverage.6dec5ce2d2',
             'Agent coverage'

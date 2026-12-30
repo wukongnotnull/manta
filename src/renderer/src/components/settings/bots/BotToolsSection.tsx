@@ -204,12 +204,13 @@ function InheritedToolsRow(props: {
   const count = props.tools.length
   return (
     <div data-state={open ? 'open' : 'closed'} className="group">
+      {/* oxlint-disable-next-line manta/shared-controls -- full-width composite list row, not a shared Button treatment. */}
       <button
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors outline-none hover:bg-accent/40 focus-visible:bg-accent/40"
+        className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors outline-none hover:bg-control-ghost-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-muted">
           <Wrench className="size-4 text-muted-foreground" />
@@ -270,10 +271,11 @@ function InheritedToolsRow(props: {
 function AddToolRow({ onOpen }: { onOpen: () => void }): React.JSX.Element {
   const t = useTranslate()
   return (
+    // oxlint-disable-next-line manta/shared-controls -- full-width composite list row, not a shared Button treatment.
     <button
       type="button"
       onClick={onOpen}
-      className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors outline-none hover:bg-accent/40 focus-visible:bg-accent/40"
+      className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors outline-none hover:bg-control-ghost-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
     >
       <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-dashed border-muted-foreground/50 text-muted-foreground">
         <Plus className="size-4" />

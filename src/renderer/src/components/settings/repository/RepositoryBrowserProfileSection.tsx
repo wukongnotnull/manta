@@ -108,7 +108,7 @@ export function RepositoryBrowserProfileSection({
         <div className="text-sm font-semibold">{entry.title}</div>
         <p className="text-xs text-muted-foreground">{entry.description}</p>
       </div>
-      <div className="space-y-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <span id={selectLabelId} className="text-xs text-muted-foreground">
           {t('components.RepositoryBrowserProfileSection.selectLabel', 'Profile for new tabs')}
         </span>
@@ -132,7 +132,7 @@ export function RepositoryBrowserProfileSection({
         >
           <SelectTrigger
             size="sm"
-            className="h-auto! min-h-8 w-full text-left whitespace-normal wrap-anywhere"
+            className="max-w-full h-auto! text-left whitespace-normal wrap-anywhere"
             aria-labelledby={selectLabelId}
           >
             <SelectValue />

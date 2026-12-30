@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
+import { hasVisibleOverlayAboveSettings } from '@/lib/overlay-interaction/visible-overlay'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { applySshTargetSelectionClick } from './ssh-target-list-model'
 
@@ -69,7 +69,11 @@ export function useSshTargetSelection(visibleIds: readonly string[]): SshTargetS
     }
     // Capture Escape to clear selected rows before bubbling can close Settings.
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key !== 'Escape' || isImeOwnedKeyboardEvent(event) || hasVisibleOverlay()) {
+      if (
+        event.key !== 'Escape' ||
+        isImeOwnedKeyboardEvent(event) ||
+        hasVisibleOverlayAboveSettings()
+      ) {
         return
       }
       // A filter with text owns the first Escape (it clears the text).

@@ -182,7 +182,7 @@ export function ShortcutCommandBlock({
     >
       <div
         ref={rowSurfaceRef}
-        className="group/shortcut -mx-2 flex flex-col gap-1 rounded-md px-2 py-1 transition-colors hover:bg-accent/40 focus-within:bg-accent/40 has-[[data-state=open]]:bg-accent/40 @max-[416px]/shortcut-row:py-1.5"
+        className="group/shortcut -mx-2 flex flex-col gap-1 rounded-md px-2 py-1 transition-colors hover:bg-control-ghost-hover focus-within:bg-control-ghost-hover has-[[data-state=open]]:bg-control-ghost-hover @max-[416px]/shortcut-row:py-1.5"
       >
         <div className="flex min-h-7 items-center gap-3 @max-[416px]/shortcut-row:flex-col @max-[416px]/shortcut-row:items-stretch @max-[416px]/shortcut-row:gap-1.5">
           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">

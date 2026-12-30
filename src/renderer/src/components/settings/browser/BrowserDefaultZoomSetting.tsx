@@ -45,7 +45,7 @@ export function BrowserDefaultZoomSetting({
         </p>
       </div>
       <Select value={String(selectedZoomLevel)} onValueChange={(next) => onChange(Number(next))}>
-        <SelectTrigger id={zoomId} size="sm" className="w-28">
+        <SelectTrigger id={zoomId} size="sm" className="max-w-full">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

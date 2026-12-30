@@ -54,8 +54,9 @@ export function AllAgentsPermissionSetting({
               <DropdownMenuTrigger asChild>
                 <Button
                   type="button"
-                  variant="outline"
-                  size="xs"
+                  variant="ghost"
+                  size="sm"
+                  data-settings-select=""
                   aria-label={withoutAutoTitle}
                   className="min-w-0 max-w-full"
                 >
@@ -99,10 +100,11 @@ export function AllAgentsPermissionSetting({
           <DropdownMenuTrigger asChild disabled={choice === null}>
             <Button
               type="button"
-              variant="outline"
-              size="xs"
+              variant="ghost"
+              size="sm"
+              data-settings-select=""
               aria-label={title}
-              className="w-48 max-w-full justify-between"
+              className="min-w-0 max-w-full"
             >
               {choice === null ? (
                 <span className="h-4" />

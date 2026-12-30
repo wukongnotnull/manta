@@ -284,7 +284,7 @@ export function VoiceMicrophoneSetting({
           >
             <SelectTrigger
               size="xs"
-              className="max-w-full min-w-[min(100%,13rem)] h-auto! text-left whitespace-normal wrap-anywhere"
+              className="max-w-full h-auto! text-left whitespace-normal wrap-anywhere"
               aria-label={t('auto.components.settings.VoiceMicrophoneSetting.label', 'Microphone')}
             >
               <SelectValue />

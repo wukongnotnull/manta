@@ -97,7 +97,7 @@ export function RepositorySourceControlAiHostedReviewDefaults({
                 <SelectTrigger
                   aria-label={row.label}
                   size="sm"
-                  className="h-auto! min-h-8 max-w-full text-left whitespace-normal min-w-[120px]"
+                  className="h-auto! max-w-full text-left whitespace-normal"
                 >
                   <SelectValue />
                 </SelectTrigger>

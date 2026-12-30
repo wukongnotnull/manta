@@ -113,7 +113,7 @@ export function MiniMaxAccountsSection({
           'Choose your region. Both overseas (platform.minimax.io) and China (platform.minimaxi.com) accept cookies or API keys.'
         )}
         keywords={getAccountsMiniMaxRowKeywords().endpoint}
-        className="space-y-2 py-3"
+        className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3"
       >
         <Label htmlFor="minimax-endpoint">
           {t('auto.components.settings.AccountsPane.f8a4b9d210', 'MiniMax endpoint')}
@@ -123,7 +123,7 @@ export function MiniMaxAccountsSection({
           onValueChange={handleMiniMaxEndpointChange}
           disabled={miniMaxCredentialBusy || settingsUnavailable}
         >
-          <SelectTrigger id="minimax-endpoint" className="h-8 w-full text-xs">
+          <SelectTrigger id="minimax-endpoint" className="max-w-full">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

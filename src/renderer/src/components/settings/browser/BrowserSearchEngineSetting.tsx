@@ -47,7 +47,7 @@ export function BrowserSearchEngineSetting({
         >
           <SelectTrigger
             size="sm"
-            className="w-36"
+            className="max-w-full"
             aria-label={t(
               'auto.components.settings.BrowserPane.e25fd16b91',
               'Default search engine'
