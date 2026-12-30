@@ -27,7 +27,7 @@ async function writePlugin(root: string, publisher: string, id: string): Promise
       publisher,
       name: 'Plugin',
       version: '1.0.0',
-      engines: { orca: '>=1.0.0' },
+      engines: { manta: '>=0.3.15' },
       pluginApi: 1,
       capabilities: []
     })

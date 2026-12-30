@@ -1,7 +1,6 @@
 /** File helpers shared by the `orca plugin create` templates. */
 
 import { localPluginPublisher } from '../../../shared/plugins/installation/plugin-publisher-derivation'
-import { PLUGIN_DERIVED_PUBLISHER_SINCE } from '../../../shared/plugins/manifest/plugin-schema-field-docs'
 
 /** `publisher` is deprecated: set only for authors who still support Orca that requires it. */
 export type PluginTemplateInput = { publisher?: string; id: string; name: string }
@@ -12,8 +11,7 @@ export type PluginTemplate = {
   files: Record<string, string>
 }
 
-/** Every template targets the release that reads publisher-less manifests and TSX entries. */
-const ENGINE = `>=${PLUGIN_DERIVED_PUBLISHER_SINCE}`
+const ENGINE = '>=0.3.15'
 
 export function pluginTemplateKey(input: PluginTemplateInput): string {
   return `${localPluginPublisher(input.publisher)}.${input.id}`
@@ -37,7 +35,7 @@ export function manifest(
     name: input.name,
     version: '0.1.0',
     description,
-    engines: { orca: engine },
+    engines: { manta: engine },
     ...fields
   })
 }

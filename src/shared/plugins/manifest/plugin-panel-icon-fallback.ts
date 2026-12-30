@@ -8,9 +8,7 @@ import {
   resolvePluginPanelPathIcon
 } from '../contributions/plugin-panel-path-icon'
 import { stripUnsafeDisplayCharacters } from '../../text/display-text-safety'
-import { orcaEngineRangeSchema, satisfiesOrcaEngineRange } from './plugin-manifest-engine-range'
 import { isPluginJsonObject } from './plugin-json-object'
-import { PLUGIN_PANEL_PATH_ICON_SINCE } from './plugin-schema-field-docs'
 
 const BUILT_IN_ICONS: ReadonlySet<string> = new Set(PLUGIN_PANEL_ICONS)
 // Why: warnings quote manifest text into logs and terminals; one line, no control characters.
@@ -122,23 +120,7 @@ export function withDrawablePluginPanelIcons(raw: unknown): { raw: unknown; warn
     : { raw, warnings }
 }
 
-/** Why from the raw manifest: a dropped icon never reaches the engine-floor walk, yet Orca
- *  before the path icon release refuses any object or `.svg` icon, failing the whole plugin. */
-export function pluginPanelIconEngineFloorError(raw: unknown): string | null {
-  if (!isPluginJsonObject(raw) || raw.manifestVersion !== 2 || !isPluginJsonObject(raw.engines)) {
-    return null
-  }
-  const declared = raw.engines.orca
-  if (typeof declared !== 'string' || !orcaEngineRangeSchema.safeParse(declared).success) {
-    return null
-  }
-  if (satisfiesOrcaEngineRange(declared.slice(2), `>=${PLUGIN_PANEL_PATH_ICON_SINCE}`)) {
-    return null
-  }
-  const index = rawPanels(raw).findIndex(
-    (panel) => isPluginJsonObject(panel) && (isObjectIcon(panel.icon) || isFileIcon(panel.icon))
-  )
-  return index === -1
-    ? null
-    : `engines.orca: must be at least >=${PLUGIN_PANEL_PATH_ICON_SINCE}, because contributes.panels[${index}].icon needs Orca ${PLUGIN_PANEL_PATH_ICON_SINCE}`
+/** Manta natively supports inline SVG path icons across all versions. */
+export function pluginPanelIconEngineFloorError(_raw: unknown): string | null {
+  return null
 }

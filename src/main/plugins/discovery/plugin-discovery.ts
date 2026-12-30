@@ -130,11 +130,11 @@ async function readManifestDir(
   )
   const pluginKey = qualifiedPluginKey(manifest)
   logPluginManifestWarnings(rootDir, pluginKey, parsed.warnings ?? [])
-  if (!satisfiesOrcaEngineRange(hostVersion, manifest.engines.orca)) {
+  if (!satisfiesOrcaEngineRange(hostVersion, manifest.engines.manta)) {
     return {
       pluginKey,
       rootDir,
-      error: `requires Orca ${manifest.engines.orca} (this is ${hostVersion})`,
+      error: `requires Manta ${manifest.engines.manta} (this is ${hostVersion})`,
       isDev
     }
   }

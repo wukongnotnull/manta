@@ -78,7 +78,7 @@ it('parses manta-catalog.json as a v2 plugin catalog', () => {
         catalogVersion: 2,
         name: 'Manta Extensions',
         owner: 'wukongnotnull',
-        plugins: []
+        extensions: []
       })
     )
   )
@@ -95,7 +95,7 @@ it('validates, reads, and installs an extension using manta-extension.json', asy
     id: 'demo-ext',
     name: 'Demo Extension',
     version: '1.0.0',
-    engines: { orca: '>=1.4.246' }
+    engines: { manta: '>=0.3.15' }
   }
   try {
     expect(validatePluginFile('manta-extension.json', manifest)).toEqual([])

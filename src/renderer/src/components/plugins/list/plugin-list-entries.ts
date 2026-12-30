@@ -32,8 +32,8 @@ export type PluginListEntry = {
   categories: readonly string[]
   /** What the catalog says this release contributes; empty when unknown. */
   types: readonly PluginCatalogType[]
-  /** Oldest Orca the catalog release supports, e.g. "1.6.0". */
-  minimumOrca: string | null
+  /** Oldest Manta the catalog release supports, e.g. "0.3.15". */
+  minimumManta: string | null
   /** A newer catalog version than the installed one that this Orca can run, if any. */
   updateVersion: string | null
   /** Catalog release to reinstall over an installed copy that can't load: same version, other bytes. */
@@ -114,13 +114,13 @@ function catalogVersion(listing: PluginMarketplaceHostListing): string | null {
   return listing.version ?? listing.release?.version ?? null
 }
 
-/** The minimum Orca a release needs when this Orca is older; null when it runs or either is unknown. */
+/** The minimum Manta a release needs when this Manta is older; null when it runs or either is unknown. */
 export function needsNewerOrca(
-  minimumOrca: string | null | undefined,
+  minimumManta: string | null | undefined,
   orcaVersion: string | null
 ): string | null {
-  return minimumOrca && orcaVersion && !satisfiesOrcaEngineRange(orcaVersion, `>=${minimumOrca}`)
-    ? minimumOrca
+  return minimumManta && orcaVersion && !satisfiesOrcaEngineRange(orcaVersion, `>=${minimumManta}`)
+    ? minimumManta
     : null
 }
 
@@ -133,8 +133,8 @@ function newerCatalogVersion(
   if (!version || plugin.source?.kind !== 'marketplace') {
     return null
   }
-  // Why: an update this Orca can't run isn't one to offer; Orca itself needs updating first.
-  if (needsNewerOrca(listing?.release?.minimumOrca, orcaVersion)) {
+  // Why: an update this Manta can't run isn't one to offer; Manta itself needs updating first.
+  if (needsNewerOrca(listing?.release?.minimumManta, orcaVersion)) {
     return null
   }
   return compareAppVersions(version, plugin.version) > 0 ? version : null
@@ -150,7 +150,7 @@ function reinstallCatalogVersion(
     return null
   }
   // Why bytes, not version: reinstalling the same bytes would fail the same way.
-  return needsNewerOrca(release.minimumOrca, orcaVersion) ||
+  return needsNewerOrca(release.minimumManta, orcaVersion) ||
     release.contentHash === plugin.source.contentHash
     ? null
     : release.version
@@ -179,7 +179,7 @@ export function pluginListEntryFromInstalled(
     official: plugin.official,
     categories: listing?.categories ?? [],
     types: listing?.release ? pluginCatalogReleaseTypes(listing.release) : (plugin.types ?? []),
-    minimumOrca: listing?.release?.minimumOrca ?? null,
+    minimumManta: listing?.release?.minimumManta ?? null,
     updateVersion,
     reinstallVersion: updateVersion ? null : reinstallCatalogVersion(plugin, listing, orcaVersion),
     catalogIds,
@@ -211,7 +211,7 @@ export function pluginListEntryFromListing(
     official: listing.official,
     categories: listing.categories,
     types: listing.release ? pluginCatalogReleaseTypes(listing.release) : [],
-    minimumOrca: listing.release?.minimumOrca ?? null,
+    minimumManta: listing.release?.minimumManta ?? null,
     updateVersion: null,
     catalogIds,
     updatable: false,

@@ -119,7 +119,7 @@ it('keeps discovery and install lookups within every governing version range and
             commit: String(index + 1).repeat(40),
             contentHash: String(index + 1).repeat(64),
             execution: 'data',
-            minimumOrca: version === '1.5.0' ? '3.0.0' : '1.0.0'
+            minimumManta: version === '1.5.0' ? '3.0.0' : '1.0.0'
           }))
         }
       ]

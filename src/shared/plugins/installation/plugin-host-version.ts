@@ -55,15 +55,7 @@ export const PLUGIN_SCHEMA_NEWEST_SINCE = [
   PLUGIN_MCP_SERVERS_SINCE
 ].reduce((newest, version) => (satisfiesOrcaEngineRange(version, `>=${newest}`) ? version : newest))
 
-/**
- * The version plugins are gated against. Why not the app version alone: development and local
- * builds keep the package version of the last version bump while already reading every field
- * their schemas define, so a plugin correctly declaring `>=<newest since>` would be refused by
- * the build that introduced the field. Releases are at or past that version, so this changes
- * nothing for them.
- */
+/** Gates extensions directly against the running Manta version. */
 export function pluginHostVersion(appVersion: string): string {
-  return satisfiesOrcaEngineRange(appVersion, `>=${PLUGIN_SCHEMA_NEWEST_SINCE}`)
-    ? appVersion
-    : PLUGIN_SCHEMA_NEWEST_SINCE
+  return appVersion
 }

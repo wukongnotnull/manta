@@ -135,7 +135,7 @@ describe('CatalogImageLoader', () => {
                   commit: COMMIT,
                   contentHash: 'b'.repeat(64),
                   execution: 'data' as const,
-                  minimumOrca: '1.0.0',
+                  minimumManta: '0.3.15',
                   images: { cover: slot.image }
                 }
               ]

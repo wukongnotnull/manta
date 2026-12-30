@@ -113,15 +113,15 @@ function validatePluginCatalog(raw: unknown, readCatalogFile?: PluginCatalogFile
     (path) => `${path}: ${UNSAFE_PLUGIN_DISPLAY_TEXT_MESSAGE}`
   )
   const entries: unknown[] =
-    typeof raw === 'object' && raw !== null && 'plugins' in raw && Array.isArray(raw.plugins)
-      ? raw.plugins
+    typeof raw === 'object' && raw !== null && 'extensions' in raw && Array.isArray(raw.extensions)
+      ? raw.extensions
       : []
   if (entries.length > PLUGIN_MARKETPLACE_ENTRY_LIMIT) {
-    errors.push(`plugins: must be at most ${PLUGIN_MARKETPLACE_ENTRY_LIMIT} items`)
+    errors.push(`extensions: must be at most ${PLUGIN_MARKETPLACE_ENTRY_LIMIT} items`)
   }
   const seen = new Set<string>()
   for (const [index, entry] of entries.entries()) {
-    const at = `plugins[${index}]`
+    const at = `extensions[${index}]`
     const result = pluginCatalogEntrySchema.safeParse(entry)
     if (!result.success) {
       errors.push(`${at}: ${formatPluginSchemaIssues(result.error.issues, entry)}`)

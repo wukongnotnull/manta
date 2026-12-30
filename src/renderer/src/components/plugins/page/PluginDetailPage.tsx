@@ -109,7 +109,7 @@ export function PluginDetailPage({
   })
   const { entry, plugin, listing, preview, stale } = model
   const palettes = usePluginArtPalettes(entry.pluginKey, listing?.release?.themePreview)
-  const tooNew = needsNewerOrca(entry.minimumOrca, orcaVersion) !== null
+  const tooNew = needsNewerOrca(entry.minimumManta, orcaVersion) !== null
   // Why: a fetched manifest names the plugin exactly; older catalogs only give its key.
   const name = entry.nameShowsPublisher
     ? entry.name
@@ -241,7 +241,7 @@ export function PluginDetailPage({
           'auto.components.settings.PluginDetailPage.needsOrcaTitle',
           'Needs Orca {{value0}} or later',
           {
-            value0: entry.minimumOrca ?? ''
+            value0: entry.minimumManta ?? ''
           }
         )}
         body={t(

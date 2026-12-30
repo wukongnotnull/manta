@@ -120,15 +120,15 @@ export const pluginCatalogDocumentSchema = lazyZodSchema(() =>
       .string()
       .max(2048)
       .optional()
-      .meta(pluginFieldDoc('JSON Schema URL for editor completion. Ignored by Orca.', NEXT)),
+      .meta(pluginFieldDoc('JSON Schema URL for editor completion. Ignored by Manta.', NEXT)),
     catalogVersion: catalogVersionSchema,
     ...marketplaceHeaderFields,
-    plugins: z
+    extensions: z
       .array(pluginCatalogEntrySchema)
       .max(PLUGIN_MARKETPLACE_ENTRY_LIMIT)
       .meta(
         pluginFieldDoc(
-          `Listed plugins, at most ${PLUGIN_MARKETPLACE_ENTRY_LIMIT}. Each \`id\` should appear once; Orca keeps the first. An entry this Orca cannot read is skipped, never fatal.`,
+          `Listed extensions, at most ${PLUGIN_MARKETPLACE_ENTRY_LIMIT}. Each \`id\` should appear once; Manta keeps the first. An entry this Manta cannot read is skipped, never fatal.`,
           NEXT
         )
       )
@@ -145,10 +145,10 @@ function rawPluginId(entry: unknown): string | undefined {
 export const pluginCatalogSchema = lazyZodSchema(() =>
   pluginCatalogDocumentSchema
     .omit({ $schema: true })
-    .extend({ plugins: z.array(z.unknown()) })
-    .transform((catalog) => {
+    .extend({ extensions: z.array(z.unknown()) })
+    .transform(({ extensions: rawExtensions, ...catalog }) => {
       const seen = new Set<string>()
-      const plugins = catalog.plugins.flatMap((raw) => {
+      const plugins = rawExtensions.flatMap((raw) => {
         const id = rawPluginId(raw)
         if (id === undefined || seen.has(id) || seen.size >= PLUGIN_MARKETPLACE_ENTRY_LIMIT) {
           return []
@@ -158,7 +158,6 @@ export const pluginCatalogSchema = lazyZodSchema(() =>
           return []
         }
         seen.add(id)
-        // Why dropped: listings are cached in a strict shape that older Orca reads back after a downgrade.
         const { ownerId: _ownerId, ...entry } = parsed.data
         return [entry]
       })
@@ -185,12 +184,12 @@ export function selectPluginCatalogRelease(
   hostVersion: string
 ): PluginCatalogRelease | undefined {
   const installable = releases.find((release) =>
-    satisfiesOrcaEngineRange(hostVersion, `>=${release.minimumOrca}`)
+    satisfiesOrcaEngineRange(hostVersion, `>=${release.minimumManta}`)
   )
   if (installable) {
     return installable
   }
   return [...releases].sort((a, b) =>
-    satisfiesOrcaEngineRange(a.minimumOrca, `>=${b.minimumOrca}`) ? 1 : -1
+    satisfiesOrcaEngineRange(a.minimumManta, `>=${b.minimumManta}`) ? 1 : -1
   )[0]
 }

@@ -1,14 +1,12 @@
 import type { PluginSurface } from '../frames/plugin-protocol'
 import type { PluginManifest } from '../manifest/plugin-manifest'
 import { normalizePluginManifestEntryPath } from '../installation/plugin-path-safety'
-import { satisfiesOrcaEngineRange } from '../manifest/plugin-manifest-engine-range'
 import { PLUGIN_HOST_API_MAJOR } from '../workers/plugin-host-api-major'
 import {
   getPluginHostMethodSpec,
   PLUGIN_HOST_API_MINOR,
   PLUGIN_HOST_METHOD_NAMES
 } from '../workers/plugin-host-api'
-import { PLUGIN_HOST_HAS_SINCE, pluginHostMethodRelease } from '../workers/plugin-host-api-releases'
 import { stripScriptComments } from '../../text/script-comment-stripping'
 
 /** What reading one plugin file gave: its text, why it was not read, or null when absent. */
@@ -239,9 +237,8 @@ export async function pluginHostCallFindings(
   read: PluginCodeReader
 ): Promise<PluginHostCallFindings> {
   const { calls, guarded, detects, notes } = await scanHostCalls(manifest, read)
-  const declared = manifest.engines.orca.slice(2)
-  // Why: on Orca before `host.has`, the guard throws, so it protects nothing.
-  const guardWorks = satisfiesOrcaEngineRange(declared, `>=${PLUGIN_HOST_HAS_SINCE}`)
+  // Manta natively supports `host.has`, so host feature guards always work.
+  const guardWorks = Boolean(manifest.engines.manta)
   const errors: string[] = []
   const warnings: string[] = []
   for (const call of firstPer(calls, (c) => c.name)) {
@@ -275,16 +272,6 @@ export async function pluginHostCallFindings(
         `${call.file}: calls host method "${call.name}" from ${SURFACE_LABELS[call.surface]}, which cannot call it (surfaces: ${spec.surfaces.join(', ')})`
       )
       continue
-    }
-    const needs = pluginHostMethodRelease(spec, call.surface)
-    if (
-      needs !== null &&
-      !satisfiesOrcaEngineRange(declared, `>=${needs}`) &&
-      !(guardWorks && guarded.has(call.name))
-    ) {
-      warnings.push(
-        `engines.orca: must be at least >=${needs}, because ${call.file} calls host method "${call.name}", which needs Orca ${needs}; or guard the call with orca.host.has('${call.name}')${guardWorks ? '' : ` and engines.orca >=${PLUGIN_HOST_HAS_SINCE}, where orca.host.has arrived`}`
-      )
     }
   }
   return { errors, warnings: [...warnings, ...notes] }

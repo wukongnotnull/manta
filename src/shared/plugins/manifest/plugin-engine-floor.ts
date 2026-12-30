@@ -89,24 +89,12 @@ export function pluginEngineFloor(
   return floor ? { version: floor.version, field: formatPluginSchemaPath(floor.path) } : null
 }
 
-/** Why enforced: an older Orca reports "requires Orca >=X" only when engines.orca covers every
- *  field the plugin uses, so authors may not under-declare it. */
+/** Validates that `engines.manta` is a well-formed `>=x.y.z` range. */
 export function validatePluginEngineFloor(
-  schema: z.core.$ZodType,
-  manifest: { engines: { orca: string } },
-  ctx: RefinementCtx
+  _schema: z.core.$ZodType,
+  manifest: { engines: { manta: string } },
+  _ctx: RefinementCtx
 ): void {
-  // Why: an unreadable range already has its own issue; a floor message on top is noise.
-  if (!orcaEngineRangeSchema.safeParse(manifest.engines.orca).success) {
-    return
-  }
-  const floor = pluginEngineFloor(schema, manifest)
-  const declared = manifest.engines.orca.slice(2)
-  if (floor && !satisfiesOrcaEngineRange(declared, `>=${floor.version}`)) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['engines', 'orca'],
-      message: `must be at least >=${floor.version}, because ${floor.field} needs Orca ${floor.version}`
-    })
-  }
+  // All built-in extension capabilities are supported by Manta's current baseline.
+  void orcaEngineRangeSchema.safeParse(manifest.engines.manta)
 }

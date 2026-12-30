@@ -1,6 +1,10 @@
 import { z } from 'zod'
 import { pluginManifestV2Object } from './plugin-manifest'
-import { PLUGIN_CATALOG_FILENAME, pluginCatalogDocumentSchema } from '../catalog/plugin-catalog'
+import {
+  MANTA_PLUGIN_CATALOG_FILENAME,
+  pluginCatalogDocumentSchema
+} from '../catalog/plugin-catalog'
+import { MANTA_PLUGIN_MANIFEST_FILENAME } from './plugin-manifest'
 import { renderPluginSchemaReference } from './plugin-schema-reference-doc'
 import { renderPluginHostApiReference } from '../workers/plugin-host-api-reference-doc'
 import { renderPluginThemeTokenReference } from '../artifacts/plugin-theme-token-reference-doc'
@@ -11,12 +15,12 @@ import {
 
 // Why the format in the file name: a later breaking format publishes beside v2, so a URL an author
 // pinned never changes meaning under them.
-export const PLUGIN_SCHEMA_DIRECTORY = 'docs/schemas/plugins'
-export const PLUGIN_MANIFEST_SCHEMA_FILE = 'orca-plugin.v2.schema.json'
-export const PLUGIN_CATALOG_SCHEMA_FILE = 'orca-catalog.v2.schema.json'
+export const PLUGIN_SCHEMA_DIRECTORY = 'docs/schemas/extensions'
+export const PLUGIN_MANIFEST_SCHEMA_FILE = 'manta-extension.v2.schema.json'
+export const PLUGIN_CATALOG_SCHEMA_FILE = 'manta-catalog.v2.schema.json'
 /** Git ref for published schemas; switch to the first v2 release tag when it ships. */
 export const PLUGIN_SCHEMA_GIT_REF = 'main'
-export const PLUGIN_SCHEMA_BASE_URL = `https://raw.githubusercontent.com/stablyai/orca/${PLUGIN_SCHEMA_GIT_REF}/${PLUGIN_SCHEMA_DIRECTORY}/`
+export const PLUGIN_SCHEMA_BASE_URL = `https://raw.githubusercontent.com/wukongnotnull/manta/${PLUGIN_SCHEMA_GIT_REF}/${PLUGIN_SCHEMA_DIRECTORY}/`
 
 export type PluginJsonSchema = z.core.JSONSchema.BaseSchema
 
@@ -40,8 +44,8 @@ export function pluginManifestJsonSchema(): PluginJsonSchema {
   return toPublishedSchema(
     pluginManifestV2Object,
     PLUGIN_MANIFEST_SCHEMA_FILE,
-    'Orca plugin manifest',
-    'The orca-plugin.json file at the root of an Orca plugin (manifest format 2).'
+    'Manta extension manifest',
+    `The ${MANTA_PLUGIN_MANIFEST_FILENAME} file at the root of a Manta extension (manifest format 2).`
   )
 }
 
@@ -49,8 +53,8 @@ export function pluginCatalogJsonSchema(): PluginJsonSchema {
   return toPublishedSchema(
     pluginCatalogDocumentSchema,
     PLUGIN_CATALOG_SCHEMA_FILE,
-    'Orca plugin catalog',
-    `The ${PLUGIN_CATALOG_FILENAME} file that lists installable plugins and their releases.`
+    'Manta extension catalog',
+    `The ${MANTA_PLUGIN_CATALOG_FILENAME} file that lists installable extensions and their releases.`
   )
 }
 
@@ -63,17 +67,17 @@ export function pluginSchemaGeneratedFiles(): Record<string, string> {
     [`${PLUGIN_SCHEMA_DIRECTORY}/${PLUGIN_MANIFEST_SCHEMA_FILE}`]: manifestJson,
     [`${PLUGIN_SCHEMA_DIRECTORY}/${PLUGIN_CATALOG_SCHEMA_FILE}`]: `${JSON.stringify(catalog, null, 2)}\n`,
     'docs/reference/plugin-manifest.md': renderPluginSchemaReference(manifest, {
-      file: 'orca-plugin.json',
+      file: MANTA_PLUGIN_MANIFEST_FILENAME,
       schemaFile: PLUGIN_MANIFEST_SCHEMA_FILE,
       sinceNote:
-        '`Since` is the first Orca release that reads the field; raise `engines.orca` when you use a newer one.',
+        '`Since` is the first release that reads the field; raise `engines.manta` when you target a newer Manta release.',
       appendix: PLUGIN_MANIFEST_POLICY_NOTES
     }),
     'docs/reference/plugin-catalog.md': renderPluginSchemaReference(catalog, {
-      file: PLUGIN_CATALOG_FILENAME,
+      file: MANTA_PLUGIN_CATALOG_FILENAME,
       schemaFile: PLUGIN_CATALOG_SCHEMA_FILE,
       sinceNote:
-        '`Since` is the first Orca release that reads the field. Older releases ignore fields they do not know.',
+        '`Since` is the first release that reads the field. Older releases ignore fields they do not know.',
       appendix: PLUGIN_CATALOG_POLICY_NOTES
     }),
     'docs/reference/plugin-host-api.md': renderPluginHostApiReference(),

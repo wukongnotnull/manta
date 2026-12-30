@@ -40,7 +40,7 @@ function communityListing(
       commit: 'd'.repeat(40),
       contentHash: 'e'.repeat(64),
       execution: 'data',
-      minimumOrca: '1.4.245',
+      minimumManta: '0.3.15',
       types,
       repository: `https://github.com/octocat/${id}.git`
     }
@@ -199,7 +199,7 @@ const ticketBoardListing: PluginMarketplaceHostListing = {
     ...communityListing('ticket-board', '', ['worker', 'editor']).release!,
     version: '0.1.1',
     execution: 'trusted-worker',
-    minimumOrca: '1.9.0',
+    minimumManta: '1.9.0',
     capabilities: [...ticketBoardCapabilities],
     repository: 'https://github.com/dixitram/ticket-board.git'
   }

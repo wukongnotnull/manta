@@ -91,7 +91,7 @@ export function PluginCardAction({
   if (entry.listing?.blockedByKillList) {
     return <StatusWord kind="blocked" />
   }
-  const needsOrca = needsNewerOrca(entry.minimumOrca, orcaVersion)
+  const needsOrca = needsNewerOrca(entry.minimumManta, orcaVersion)
   if (needsOrca) {
     return (
       <span className="text-xs whitespace-nowrap text-status-warning-text">

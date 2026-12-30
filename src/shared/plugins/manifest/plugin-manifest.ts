@@ -70,12 +70,8 @@ const authorFields = {
 }
 const authorDoc = pluginFieldDoc('Who maintains the plugin.', V1)
 const enginesFields = {
-  orca: orcaEngineRangeSchema.meta(
-    pluginFieldDoc(
-      `Oldest Orca release this plugin runs on, as \`>=x.y.z\`. Raise it to the newest "Since" of any field you use; a format 2 manifest needs at least \`>=${NEXT}\`, because older Orca cannot read format 2.`,
-      V1,
-      [`>=${NEXT}`]
-    )
+  manta: orcaEngineRangeSchema.meta(
+    pluginFieldDoc('Oldest Manta release this extension runs on, as `>=x.y.z`.', V1, ['>=0.3.15'])
   )
 }
 const enginesDoc = pluginFieldDoc(

@@ -43,7 +43,7 @@ export function catalogAppThemes(
         listing.blockedByKillList ||
         // Why content only: anything that runs code is reviewed on its plugin page first.
         release.execution !== 'data' ||
-        needsNewerOrca(entry.minimumOrca, snapshot.orcaVersion)
+        needsNewerOrca(entry.minimumManta, snapshot.orcaVersion)
       ) {
         return []
       }
