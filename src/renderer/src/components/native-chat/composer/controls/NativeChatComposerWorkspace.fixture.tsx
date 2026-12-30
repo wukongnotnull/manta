@@ -15,6 +15,7 @@ function workspaceFixture({
   isMainWorktree = true,
   openBranchPicker = false,
   openWorktreeMenu = false,
+  openNewWorktreeSubmenu = false,
   folderName = 'notes',
   machineName = '',
   pending = false,
@@ -28,6 +29,7 @@ function workspaceFixture({
   isMainWorktree?: boolean
   openBranchPicker?: boolean
   openWorktreeMenu?: boolean
+  openNewWorktreeSubmenu?: boolean
   folderName?: string
   machineName?: string
   pending?: boolean
@@ -205,6 +207,23 @@ function workspaceFixture({
         if (document.activeElement !== options[0]) {
           throw new Error('Home must move focus back to the first option')
         }
+        if (openNewWorktreeSubmenu) {
+          const newWorktreeOption = document.querySelector<HTMLButtonElement>(
+            '[data-new-session-new-worktree-option]'
+          )
+          if (!newWorktreeOption) {
+            throw new Error('The New worktree row must expose the base-branch submenu option')
+          }
+          newWorktreeOption.focus()
+          newWorktreeOption.dispatchEvent(
+            new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true })
+          )
+          await new Promise((resolve) => setTimeout(resolve, 60))
+          const submenu = document.querySelector<HTMLElement>('[aria-label="Base branch"]')
+          if (!submenu) {
+            throw new Error('ArrowRight on New worktree must open the base-branch submenu')
+          }
+        }
         return
       }
       const branchButton =
@@ -294,4 +313,11 @@ export const worktreeMenuOpen = workspaceFixture({
   checkout: 'orca',
   isMainWorktree: true,
   openWorktreeMenu: true
+})
+export const worktreeMenuSubmenuOpen = workspaceFixture({
+  branch: 'main',
+  checkout: 'orca',
+  isMainWorktree: true,
+  openWorktreeMenu: true,
+  openNewWorktreeSubmenu: true
 })

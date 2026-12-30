@@ -13,7 +13,7 @@ import type { ExecutionHostId } from '../../../../../../shared/execution-host/ex
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import {
   buildNativeChatWorktreeMenuItems,
-  importExternalWorktreeForMenu,
+  importExternalWorktreeOnce,
   type NativeChatWorktreeMenuItem
 } from './native-chat-worktree-menu-items'
 import {
@@ -22,6 +22,7 @@ import {
   type NativeChatWorktreeSessionBridge
 } from './native-chat-worktree-session-actions'
 import {
+  setNativeChatWorktreeSpawnBaseBranch,
   useNativeChatWorktreeCarryContext,
   useNativeChatWorktreeSpawn
 } from './native-chat-worktree-spawn-store'
@@ -31,30 +32,6 @@ import { useRepoHasNoCommits } from '@/components/new-session/use-repo-has-no-co
 import { WorktreeSplitIcon } from '@/components/icons/WorktreeSplitIcon'
 
 const EMPTY_WORKTREES: readonly Worktree[] = []
-
-async function importExternalWorktreeOnce(args: {
-  inFlightRef: { current: string | null }
-  repoId: string
-  hostId?: ExecutionHostId
-  worktree: Worktree
-}): Promise<Worktree | 'skipped' | 'failed'> {
-  if (args.inFlightRef.current === args.worktree.id) {
-    return 'skipped'
-  }
-  args.inFlightRef.current = args.worktree.id
-  try {
-    const imported = await importExternalWorktreeForMenu({
-      repoId: args.repoId,
-      hostId: args.hostId,
-      worktree: args.worktree
-    })
-    return imported.ok ? imported.worktree : 'failed'
-  } finally {
-    if (args.inFlightRef.current === args.worktree.id) {
-      args.inFlightRef.current = null
-    }
-  }
-}
 
 export function NativeChatComposerWorktreeMenu({
   terminalTabId,
@@ -312,6 +289,10 @@ export function NativeChatComposerWorktreeMenu({
       >
         {headerStyle ? (
           <NativeChatHeaderWorktreePopoverBody
+            repoId={repoId}
+            hostId={hostId}
+            draftScopeKey={draftScopeKey}
+            worktrees={hostWorktreeEntries}
             worktreeId={worktreeId}
             kind={kind}
             isWorking={isWorking}
@@ -335,11 +316,14 @@ export function NativeChatComposerWorktreeMenu({
                 setOpen(false)
               }
             }}
-            onToggleNewWorktree={() => {
-              if (repoHasNoCommits) {
+            onSelectNewWorktree={(nextBranch) => {
+              if (isWorking || repoHasNoCommits) {
                 return
               }
-              setSpawnInWorktree(!spawnInWorktree)
+              setSpawnInWorktree(true)
+              if (nextBranch) {
+                setNativeChatWorktreeSpawnBaseBranch(draftScopeKey, nextBranch)
+              }
               setOpen(false)
             }}
             onSelectExistingWorktree={(item) => {

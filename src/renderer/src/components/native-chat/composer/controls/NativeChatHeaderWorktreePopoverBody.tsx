@@ -1,18 +1,27 @@
 import { useId } from 'react'
 import { Check, MagnifyingGlass as Search } from '@phosphor-icons/react'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { useTranslate } from '@/i18n/use-translate'
 import { WorktreeSplitIcon } from '@/components/icons/WorktreeSplitIcon'
+import { NewSessionNewWorktreeOption } from '@/components/new-session/NewSessionNewWorktreeOption'
 import { usePickerListboxNavigation } from '@/components/new-session/use-picker-listbox-navigation'
+import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
+import type { Worktree } from '../../../../../../shared/worktree/types'
 import type { NativeChatWorktreeMenuItem } from './native-chat-worktree-menu-items'
+import { useNativeChatWorktreeSpawnBaseBranch } from './native-chat-worktree-spawn-store'
 
 function shortBranchName(branch: string): string {
   return branch.replace(/^refs\/heads\//, '')
 }
 
 export function NativeChatHeaderWorktreePopoverBody({
+  repoId,
+  hostId,
+  draftScopeKey,
+  worktrees,
   worktreeId,
   kind,
   isWorking,
@@ -27,9 +36,13 @@ export function NativeChatHeaderWorktreePopoverBody({
   carryContext,
   onCarryContextChange,
   onSelectLocalCheckout,
-  onToggleNewWorktree,
+  onSelectNewWorktree,
   onSelectExistingWorktree
 }: {
+  repoId: string
+  hostId: ExecutionHostId | undefined
+  draftScopeKey: string
+  worktrees: readonly Worktree[]
   worktreeId: string | undefined
   kind: 'main' | 'worktree'
   isWorking: boolean
@@ -44,11 +57,16 @@ export function NativeChatHeaderWorktreePopoverBody({
   carryContext: boolean
   onCarryContextChange: (next: boolean) => void
   onSelectLocalCheckout: () => void
-  onToggleNewWorktree: () => void
+  onSelectNewWorktree: (baseBranch?: string) => void
   onSelectExistingWorktree: (item: NativeChatWorktreeMenuItem) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const carryCheckboxId = useId()
+  const repo = useAppStoreKey(
+    'repos',
+    (repos) => repos.find((candidate) => candidate.id === repoId) ?? null
+  )
+  const [spawnBaseBranch] = useNativeChatWorktreeSpawnBaseBranch(draftScopeKey)
   const isLocalSelected = !spawnInWorktree && kind === 'main'
   const { containerRef, onKeyDown, onPointerMove } = usePickerListboxNavigation({
     query: search,
@@ -77,24 +95,35 @@ export function NativeChatHeaderWorktreePopoverBody({
           ) : null}
         </Button>
 
-        <Button
-          type="button"
-          variant="picker-item"
-          size="picker-item"
-          role="option"
-          disabled={isWorking || repoHasNoCommits}
-          aria-selected={spawnInWorktree}
-          aria-pressed={spawnInWorktree}
-          onClick={onToggleNewWorktree}
-        >
-          <WorktreeSplitIcon className="size-3.5 shrink-0 text-muted-foreground" />
-          <span className="min-w-0 flex-1 truncate">
-            {t('components.newSession.worktree.newWorktree', 'New worktree')}
-          </span>
-          {spawnInWorktree ? (
-            <Check className="size-3.5 shrink-0 text-foreground" aria-hidden />
-          ) : null}
-        </Button>
+        {!isWorking && !repoHasNoCommits && repo && hostId ? (
+          <NewSessionNewWorktreeOption
+            repo={repo}
+            hostId={hostId}
+            worktrees={worktrees}
+            baseBranch={spawnBaseBranch}
+            selected={spawnInWorktree}
+            onSelectDefaultBase={() => onSelectNewWorktree()}
+            onSelectBaseBranch={onSelectNewWorktree}
+          />
+        ) : (
+          <Button
+            type="button"
+            variant="picker-item"
+            size="picker-item"
+            role="option"
+            disabled
+            aria-selected={spawnInWorktree}
+            aria-pressed={spawnInWorktree}
+          >
+            <WorktreeSplitIcon className="size-3.5 shrink-0 text-muted-foreground" />
+            <span className="min-w-0 flex-1 truncate">
+              {t('components.newSession.worktree.newWorktree', 'New worktree')}
+            </span>
+            {spawnInWorktree ? (
+              <Check className="size-3.5 shrink-0 text-foreground" aria-hidden />
+            ) : null}
+          </Button>
+        )}
 
         {repoHasNoCommits ? (
           <p className="px-2.5 pt-1 pb-1.5 text-xs text-muted-foreground">

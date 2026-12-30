@@ -163,3 +163,27 @@ export async function importExternalWorktreeForMenu({
   )
   return { ok: true, worktree: refreshed ?? worktree }
 }
+
+export async function importExternalWorktreeOnce(args: {
+  inFlightRef: { current: string | null }
+  repoId: string
+  hostId?: ExecutionHostId
+  worktree: Worktree
+}): Promise<Worktree | 'skipped' | 'failed'> {
+  if (args.inFlightRef.current === args.worktree.id) {
+    return 'skipped'
+  }
+  args.inFlightRef.current = args.worktree.id
+  try {
+    const imported = await importExternalWorktreeForMenu({
+      repoId: args.repoId,
+      hostId: args.hostId,
+      worktree: args.worktree
+    })
+    return imported.ok ? imported.worktree : 'failed'
+  } finally {
+    if (args.inFlightRef.current === args.worktree.id) {
+      args.inFlightRef.current = null
+    }
+  }
+}
