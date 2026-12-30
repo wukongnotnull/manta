@@ -121,6 +121,7 @@ export function HelpMenuItems({
       <DropdownMenuItem onSelect={onOpenFeedback}>
         <MessageSquareText className="size-3.5" />
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.4cf5b868d7', 'Send Feedback')}
+        <ExternalLink className="ml-auto size-3 text-muted-foreground" />
       </DropdownMenuItem>
       <ExternalMenuItem
         label={t('auto.components.sidebar.SidebarSettingsHelpMenu.cdc87f897e', 'Docs')}

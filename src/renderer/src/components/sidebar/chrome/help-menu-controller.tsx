@@ -4,20 +4,11 @@ import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
-import type * as SidebarFeedbackDialogModule from '../sidebar-feedback/SidebarFeedbackDialog'
 import type * as LanguageGridDialogModule from '@/components/languages/LanguageGridDialog'
-
-// Keep feedback off the boot graph; menu warming and selection share the same lazy module entry.
-const loadSidebarFeedbackDialog = (): Promise<typeof SidebarFeedbackDialogModule> =>
-  import('../sidebar-feedback/SidebarFeedbackDialog')
+import { openFeedbackIssue } from './help-link-open'
 
 const loadLanguageGridDialog = (): Promise<typeof LanguageGridDialogModule> =>
   import('@/components/languages/LanguageGridDialog')
-
-const SidebarFeedbackDialog = lazyWithRetry(
-  () => loadSidebarFeedbackDialog().then((module) => ({ default: module.SidebarFeedbackDialog })),
-  { reloadKey: 'sidebar-feedback-dialog' }
-)
 
 const LanguageGridDialog = lazyWithRetry(
   () => loadLanguageGridDialog().then((module) => ({ default: module.LanguageGridDialog })),
@@ -29,7 +20,7 @@ const LazyHelpMenuItems = lazyWithRetry(
   { reloadKey: 'help-menu-items' }
 )
 
-/** Help's menu rows and feedback dialog, so the same Help can open from its own button or as a More submenu. */
+/** Help's menu rows and dialogs, so the same Help can open from its own button or as a More submenu. */
 export type HelpMenuController = {
   items: React.ReactNode
   dialog: React.ReactNode
@@ -40,9 +31,6 @@ export type HelpMenuController = {
 export type HelpMenuDividers = 'default' | 'grouped'
 
 export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): HelpMenuController {
-  const [feedbackOpen, setFeedbackOpen] = useState(false)
-  // Retain the mounted dialog through its closing animation.
-  const [feedbackDialogMounted, setFeedbackDialogMounted] = useState(false)
   const [languageOpen, setLanguageOpen] = useState(false)
   const [languageDialogMounted, setLanguageDialogMounted] = useState(false)
   const t = useTranslate()
@@ -70,15 +58,12 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
 
   const handleMenuOpenChange = (open: boolean): void => {
     if (open) {
-      // Warm while users read the menu so feedback is loaded before selection.
-      void loadSidebarFeedbackDialog().catch(() => {})
       void loadLanguageGridDialog().catch(() => {})
     }
   }
 
   const handleOpenFeedback = (): void => {
-    setFeedbackDialogMounted(true)
-    setFeedbackOpen(true)
+    void openFeedbackIssue()
   }
 
   const handleOpenLanguage = (): void => {
@@ -98,20 +83,11 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
         />
       </React.Suspense>
     ),
-    dialog: (
-      <>
-        {feedbackDialogMounted ? (
-          <React.Suspense fallback={null}>
-            <SidebarFeedbackDialog open={feedbackOpen} onOpenChange={setFeedbackOpen} />
-          </React.Suspense>
-        ) : null}
-        {languageDialogMounted ? (
-          <React.Suspense fallback={null}>
-            <LanguageGridDialog open={languageOpen} onOpenChange={setLanguageOpen} />
-          </React.Suspense>
-        ) : null}
-      </>
-    ),
+    dialog: languageDialogMounted ? (
+      <React.Suspense fallback={null}>
+        <LanguageGridDialog open={languageOpen} onOpenChange={setLanguageOpen} />
+      </React.Suspense>
+    ) : null,
     handleMenuOpenChange
   }
 }
