@@ -5,7 +5,6 @@ import {
   Folder,
   FolderOpen,
   Globe,
-  Plus,
   MagnifyingGlass as Search
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
@@ -197,23 +196,6 @@ export function NewSessionProjectPicker({
               {t(
                 'auto.components.sidebar.add.repo.local.start.actions.7edb8ebe24',
                 'Clone from URL'
-              )}
-            </span>
-          </Button>
-          <Button
-            type="button"
-            variant="picker-item"
-            size="picker-item"
-            onClick={() => {
-              setOpen(false)
-              onAddProjectAction('create')
-            }}
-          >
-            <Plus className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
-            <span className="truncate text-muted-foreground">
-              {t(
-                'auto.components.sidebar.add.repo.local.start.actions.c709860596',
-                'Create new project'
               )}
             </span>
           </Button>
