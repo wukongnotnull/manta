@@ -134,7 +134,7 @@ export function NativeChatSidePanelFilesToolbar({
   return (
     <div
       role="toolbar"
-      aria-label={t('components.native-chat.sidePanel.filesControls', 'Files controls')}
+      aria-label={t('components.native-chat.sidePanel.filesControls', 'File Explorer controls')}
       className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-chat-composer-border px-3"
     >
       <div className="flex min-w-0 items-center gap-1.5 text-xs">

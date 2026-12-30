@@ -101,7 +101,7 @@ export function nativeChatSidePanelKindLabel(
     case 'emulator':
       return t('components.native-chat.sidePanel.emulator', 'Mobile emulator')
     case 'files':
-      return t('components.native-chat.sidePanel.files', 'Files')
+      return t('components.native-chat.sidePanel.files', 'File Explorer')
     case 'markdown':
       return t('components.native-chat.sidePanel.markdown', 'Markdown')
     case 'terminal':
