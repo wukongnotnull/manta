@@ -1,5 +1,7 @@
 export const DEFAULT_MAC_COMMAND_PATH = '/usr/local/bin/orca'
 export const DEV_COMMAND_NAME = 'orca-dev'
+export const MANTA_COMMAND_NAME = 'manta'
+export const MANTA_DEV_COMMAND_NAME = 'manta-dev'
 export const LEGACY_LINUX_COMMAND_NAME = 'orca'
 export const DEV_LAUNCHER_DIR = ['cli', 'bin'] as const
 // Cold PowerShell start plus the WM_SETTINGCHANGE broadcast exceeded 5 s on low-spec machines.

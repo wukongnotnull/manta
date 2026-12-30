@@ -1017,6 +1017,10 @@ module.exports = {
         to: 'bin/orca.cmd'
       },
       {
+        from: 'resources/win32/bin/manta.cmd',
+        to: 'bin/manta.cmd'
+      },
+      {
         from: 'native/windows-cli-launcher/.build/orca.exe',
         to: 'bin/orca.exe'
       },
@@ -1102,6 +1106,10 @@ module.exports = {
       {
         from: 'resources/darwin/bin/orca',
         to: 'bin/orca'
+      },
+      {
+        from: 'resources/darwin/bin/orca',
+        to: 'bin/manta'
       },
       {
         from: 'node_modules/@agent-browser/cli-darwin-${arch}/bin/agent-browser',
@@ -1201,6 +1209,10 @@ module.exports = {
         to: 'bin/orca-ide'
       },
       {
+        from: 'resources/linux/bin/orca-ide',
+        to: 'bin/manta'
+      },
+      {
         from: 'node_modules/@agent-browser/cli-linux-${arch}-gnu/bin/agent-browser',
         to: 'agent-browser-linux-${arch}'
       },
@@ -1295,7 +1307,7 @@ function chmodUnixCliLaunchers(resourcesDir, electronPlatformName) {
   if (electronPlatformName === 'win32') {
     return
   }
-  for (const launcherName of ['orca', 'orca-ide']) {
+  for (const launcherName of ['orca', 'orca-ide', 'manta']) {
     const launcherPath = join(resourcesDir, 'bin', launcherName)
     if (!existsSync(launcherPath)) {
       continue

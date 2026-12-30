@@ -14,6 +14,10 @@ import {
 } from './appimage/appimage-extracted-root'
 import { isAppImageStableLauncherReady } from './appimage/appimage-stable-launcher'
 import { CliPathRegistration } from './command-paths/cli-path-registration'
+import {
+  removeCompanionMantaAliasOnRemove,
+  syncCompanionMantaAliasOnInstall
+} from './installation/cli-manta-alias'
 import { removeLinuxBareOrcaDispatcher } from './launchers/linux-bare-orca-dispatcher'
 
 export class CliInstaller extends CliPathRegistration {
@@ -139,11 +143,15 @@ export class CliInstaller extends CliPathRegistration {
       await this.installSymlink(status)
       await this.removeLegacyLinuxCommandIfManaged(status.launcherPath)
     } else if (this.isWindowsPackagedBundledCommand(status.commandPath, status.launcherPath)) {
-      // Why: packaged Windows already ships resources/bin/orca.exe; registration only owns the PATH entry.
+      // Why: packaged Windows already ships resources/bin/orca.exe and manta.cmd; registration only owns the PATH entry.
     } else {
       await mkdir(dirname(status.commandPath), { recursive: true })
       await this.installWindowsWrapper(status.commandPath, status.launcherPath)
     }
+
+    await syncCompanionMantaAliasOnInstall(
+      this.companionMantaAliasContext(status.commandPath, status.launcherPath, status.installMethod)
+    )
 
     if (this.platform === 'win32') {
       await this.ensureWindowsPathEntry(dirname(status.commandPath))
@@ -172,6 +180,13 @@ export class CliInstaller extends CliPathRegistration {
       return status
     }
     if (status.state === 'not_installed') {
+      await removeCompanionMantaAliasOnRemove(
+        this.companionMantaAliasContext(
+          status.commandPath,
+          status.launcherPath,
+          status.installMethod
+        )
+      )
       await this.removeLegacyLinuxCommandIfManaged(status.launcherPath)
       if (this.platform === 'win32') {
         await this.removeWindowsPathEntry(dirname(status.commandPath))
@@ -201,6 +216,10 @@ export class CliInstaller extends CliPathRegistration {
       await unlink(status.commandPath)
       await this.removeWindowsPathEntry(dirname(status.commandPath))
     }
+
+    await removeCompanionMantaAliasOnRemove(
+      this.companionMantaAliasContext(status.commandPath, status.launcherPath, status.installMethod)
+    )
 
     await this.removeLinuxAppImagePayloads()
     return this.getStatus()
@@ -232,6 +251,29 @@ export class CliInstaller extends CliPathRegistration {
   private legacyAppImageNamespacePath(): string | null {
     const extractionOptions = this.appImageExtractionOptions()
     return extractionOptions ? resolveLegacyAppImageNamespacePath(extractionOptions) : null
+  }
+
+  private companionMantaAliasContext(
+    primaryCommandPath: string,
+    launcherPath: string,
+    installMethod: 'symlink' | 'wrapper'
+  ) {
+    return {
+      platform: this.platform,
+      isPackaged: this.isPackaged,
+      commandPathOverride: this.commandPathOverride,
+      primaryCommandPath,
+      launcherPath,
+      installMethod,
+      inspectSymlink: (commandPath: string, target: string) =>
+        this.inspectSymlink(commandPath, target),
+      installSymlink: (aliasStatus: CliInstallStatus) => this.installSymlink(aliasStatus),
+      removeSymlink: (commandPath: string) => this.removeSymlink(commandPath),
+      inspectWindowsWrapper: (commandPath: string, target: string) =>
+        this.inspectWindowsWrapper(commandPath, target),
+      installWindowsWrapper: (commandPath: string, target: string) =>
+        this.installWindowsWrapper(commandPath, target)
+    }
   }
 
   private runAppImageRegistrationOperation<T>(operation: () => Promise<T>): Promise<T> {

@@ -17,6 +17,7 @@ import {
   getBundledLauncherPath,
   LINUX_CLI_COMMAND_NAME
 } from '../packaged-assets/bundled-cli-launcher-path'
+import { MANTA_COMMAND_NAME } from '../installation/cli-install-constants'
 import { buildBareOrcaCliScript } from './linux-bare-orca-dispatcher'
 import { quotePosixShellDoubleQuotedApostrophe } from '../../../shared/shell/launch/shell-argument-quoting'
 
@@ -171,37 +172,39 @@ function ensureShimForLauncher(userDataPath: string, launcherPath: string): stri
   return ensureShimForScript(userDataPath, script)
 }
 
-// Delegating keeps the alias current even after a downgrade to a build that only rewrites `orca`.
+// Delegating keeps aliases current even after a downgrade to a build that only rewrites `orca`.
 const ALIAS_SCRIPT = '#!/usr/bin/env bash\nexec "${0%/*}/orca" "$@"\n'
 // Per-process memo keeps steady-state spawns at one read and one chmod.
-let verifiedAliasPath: string | null = null
+const verifiedAliasPaths = new Set<string>()
 
 function ensureShimForScript(userDataPath: string, script: string): string | null {
   const shimDir = join(userDataPath, SHIM_DIR_NAME)
   // Desktop launches advertise `orca-ide`; inside an AppImage that name is also the Electron binary.
-  const aliasPath = join(shimDir, LINUX_CLI_COMMAND_NAME)
+  const aliasPaths = [join(shimDir, LINUX_CLI_COMMAND_NAME), join(shimDir, MANTA_COMMAND_NAME)]
   const shims: [string, string][] = [
     [join(shimDir, 'orca'), script],
-    [aliasPath, ALIAS_SCRIPT]
+    ...aliasPaths.map((aliasPath): [string, string] => [aliasPath, ALIAS_SCRIPT])
   ]
   try {
     for (const [shimPath, content] of shims) {
-      if (shimPath === verifiedAliasPath) {
+      if (verifiedAliasPaths.has(shimPath)) {
         continue
       }
       if (readShim(shimPath) !== content) {
         mkdirSync(shimDir, { recursive: true })
         // Bash reads scripts incrementally; an in-place rewrite can run a half-old, half-new shim.
         writeFileAtomically(shimPath, content, { mode: 0o755 })
-        // A rewritten `orca` can mean the dir was recreated, so the alias needs a fresh check too.
-        verifiedAliasPath = null
+        // A rewritten `orca` can mean the dir was recreated, so aliases need a fresh check too.
+        verifiedAliasPaths.clear()
       }
       chmodSync(shimPath, 0o755)
     }
   } catch {
     return null
   }
-  verifiedAliasPath = aliasPath
+  for (const aliasPath of aliasPaths) {
+    verifiedAliasPaths.add(aliasPath)
+  }
   return shimDir
 }
 

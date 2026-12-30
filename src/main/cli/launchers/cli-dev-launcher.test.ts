@@ -39,6 +39,8 @@ describe.skipIf(process.platform === 'win32')('cli-dev-launcher POSIX shims', ()
     })
     const expectedDevShim = path.join(userDataPath, 'cli', 'bin', 'orca-dev')
     const expectedAliasShim = path.join(userDataPath, 'cli', 'bin', 'orca')
+    const expectedMantaDevShim = path.join(userDataPath, 'cli', 'bin', 'manta-dev')
+    const expectedMantaShim = path.join(userDataPath, 'cli', 'bin', 'manta')
     expect(devShimPath).toBe(expectedDevShim)
 
     const devBytes = readFileSync(expectedDevShim, 'utf8')
@@ -47,7 +49,12 @@ describe.skipIf(process.platform === 'win32')('cli-dev-launcher POSIX shims', ()
     expect(devBytes).not.toContain('$0')
     expect(aliasBytes).not.toContain('$0')
 
-    for (const shimPath of [expectedDevShim, expectedAliasShim]) {
+    for (const shimPath of [
+      expectedDevShim,
+      expectedAliasShim,
+      expectedMantaDevShim,
+      expectedMantaShim
+    ]) {
       const result = spawnSync('bash', [shimPath, 'status'], {
         env: {
           PATH: `${path.dirname(process.execPath)}${path.delimiter}/usr/bin${path.delimiter}/bin`,

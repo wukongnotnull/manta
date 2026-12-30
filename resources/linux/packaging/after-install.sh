@@ -7,16 +7,27 @@ set -e
 link="/usr/bin/orca-ide"
 
 is_owned_link() {
-  [ -L "$link" ] || return 1
+  local link_path="$1" bin_name="$2"
+  [ -L "$link_path" ] || return 1
   local link_target candidate candidate_target
-  link_target="$(readlink -f -- "$link" 2>/dev/null || true)"
-  for candidate in /opt/Manta/resources/bin/orca-ide /opt/Orca/resources/bin/orca-ide /opt/orca-ide/resources/bin/orca-ide /opt/orca/resources/bin/orca-ide; do
+  link_target="$(readlink -f -- "$link_path" 2>/dev/null || true)"
+  for candidate in "/opt/Manta/resources/bin/$bin_name" "/opt/Orca/resources/bin/$bin_name" "/opt/orca-ide/resources/bin/$bin_name" "/opt/orca/resources/bin/$bin_name"; do
     candidate_target="$(readlink -f -- "$candidate" 2>/dev/null || true)"
     if [ -n "$candidate_target" ] && [ "$link_target" = "$candidate_target" ]; then
       return 0
     fi
   done
   return 1
+}
+
+register_owned_link() {
+  local shim_path="$1" link_path="$2" bin_name="$3"
+  if [ -f "$shim_path" ] && [ ! -L "$shim_path" ] && [ -x "$shim_path" ]; then
+    # Only manage our own symlink; never clobber an unrelated command.
+    if { [ ! -e "$link_path" ] && [ ! -L "$link_path" ]; } || is_owned_link "$link_path" "$bin_name"; then
+      ln -sfn -- "$shim_path" "$link_path"
+    fi
+  fi
 }
 
 for dir in /opt/Manta /opt/Orca /opt/orca-ide /opt/orca; do
@@ -46,10 +57,8 @@ for dir in /opt/Manta /opt/Orca /opt/orca-ide /opt/orca; do
     if [ -d "$dir/resources" ] && [ ! -L "$dir/resources" ] &&
       [ -d "$dir/resources/bin" ] && [ ! -L "$dir/resources/bin" ] &&
       [ -f "$shim" ] && [ ! -L "$shim" ] && [ -x "$shim" ]; then
-      # Only manage our own symlink; never clobber an unrelated /usr/bin/orca-ide.
-      if { [ ! -e "$link" ] && [ ! -L "$link" ]; } || is_owned_link; then
-        ln -sfn -- "$shim" "$link"
-      fi
+      register_owned_link "$shim" "$link" "orca-ide"
+      register_owned_link "$dir/resources/bin/manta" "/usr/bin/manta" "manta"
       break
     fi
   elif [ -L "$dir" ]; then

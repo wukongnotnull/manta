@@ -45,20 +45,28 @@ export async function ensureDevLauncher(args: {
     encoding: 'utf8',
     mode: args.platform === 'win32' ? undefined : 0o755
   })
-  if (args.commandName === DEV_COMMAND_NAME && args.platform !== 'win32') {
-    const aliasPath = join(dirname(launcherPath), 'orca')
-    // Why: dev PTYs prepend this dir to PATH, so keep a local `orca` alias with its own pinned ORCA_CLI_COMMAND.
-    const aliasContent = buildUnixCliLauncher(
-      args.execPath,
-      args.cliEntryPath,
-      args.userDataPath,
-      'electron',
-      aliasPath
-    )
-    await writeFile(aliasPath, aliasContent, {
-      encoding: 'utf8',
-      mode: 0o755
-    })
+  if (args.commandName === DEV_COMMAND_NAME) {
+    if (args.platform === 'win32') {
+      for (const aliasName of ['manta-dev.cmd', 'manta.cmd']) {
+        await writeFile(join(dirname(launcherPath), aliasName), content, { encoding: 'utf8' })
+      }
+    } else {
+      // Why: dev PTYs prepend this dir to PATH, so keep local aliases with their own pinned ORCA_CLI_COMMAND.
+      for (const aliasName of ['orca', 'manta-dev', 'manta']) {
+        const aliasPath = join(dirname(launcherPath), aliasName)
+        const aliasContent = buildUnixCliLauncher(
+          args.execPath,
+          args.cliEntryPath,
+          args.userDataPath,
+          'electron',
+          aliasPath
+        )
+        await writeFile(aliasPath, aliasContent, {
+          encoding: 'utf8',
+          mode: 0o755
+        })
+      }
+    }
   }
   return launcherPath
 }

@@ -8,15 +8,15 @@ case "${1-}" in
   *) exit 0 ;;
 esac
 
-link="/usr/bin/orca-ide"
-
-if [ -L "$link" ]; then
-  target="$(readlink "$link" || true)"
-  case "$target" in
-    /opt/Manta/*|/opt/Orca/*|/opt/orca-ide/*|/opt/orca/*)
-      rm -f "$link"
-      ;;
-  esac
-fi
+for link in /usr/bin/orca-ide /usr/bin/manta; do
+  if [ -L "$link" ]; then
+    target="$(readlink "$link" || true)"
+    case "$target" in
+      /opt/Manta/*|/opt/Orca/*|/opt/orca-ide/*|/opt/orca/*)
+        rm -f "$link"
+        ;;
+    esac
+  fi
+done
 
 exit 0

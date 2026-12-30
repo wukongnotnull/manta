@@ -5,6 +5,8 @@
   "homepage": "https://github.com/wukongnotnull/manta",
   "author": "wukongnotnull",
   "bin": {
+    "manta": "./out/cli/index.js",
+    "manta-dev": "./config/scripts/development/launch/orca-dev.mjs",
     "orca": "./out/cli/index.js",
     "orca-dev": "./config/scripts/development/launch/orca-dev.mjs"
   },
