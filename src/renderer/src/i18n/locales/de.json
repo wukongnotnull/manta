@@ -8963,7 +8963,6 @@
         "AddRepoSteps": {
           "569326d9cc": "Ordner auswählen",
           "a93ef169b5": "Host-Dateisystem durchsuchen",
-          "2ce3f6edf8": "/path/to/destination",
           "b698a4a29d": "https://github.com/user/repo.git",
           "3d4acbe693": "Git-URL",
           "5b2ea674b1": "Die Git-URL eingeben und einen Speicherort zum Klonen auswählen.",
@@ -8975,7 +8974,6 @@
           "69f5b5380d": "Wird geklont…",
           "cloneOnHostDescription": "Die Git-URL eingeben und einen Speicherort zum Klonen auf {{value0}} auswählen.",
           "cloneParentFolder": "Übergeordneter Ordner",
-          "remoteCloneParentPlaceholder": "/home/user/projects",
           "cloneFolderName": "Ordnername",
           "cloneFolderTakenByRepo": "„{{value0}}“ in diesem Ordner ist bereits ein anderes Repository, daher braucht dieser Klon einen eigenen Ordner.",
           "cloneFolderNotEmpty": "„{{value0}}“ existiert in diesem Ordner bereits, daher braucht dieser Klon einen eigenen Ordner."

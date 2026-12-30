@@ -15552,7 +15552,6 @@
         "AddRepoSteps": {
           "569326d9cc": "Escolher pasta",
           "a93ef169b5": "Navegar pelo sistema de arquivos do host",
-          "2ce3f6edf8": "/caminho/para/destino",
           "b698a4a29d": "https://github.com/user/repo.git",
           "3d4acbe693": "URL do Git",
           "5b2ea674b1": "Digite a URL do Git e escolha onde cloná-lo.",
@@ -15564,7 +15563,6 @@
           "69f5b5380d": "Clonando...",
           "cloneOnHostDescription": "Digite a URL do Git e escolha onde cloná-lo em {{value0}}.",
           "cloneParentFolder": "Pasta pai",
-          "remoteCloneParentPlaceholder": "/home/user/projects",
           "cloneFolderName": "Nome da pasta",
           "cloneFolderTakenByRepo": "\"{{value0}}\" nesta pasta já é outro repositório, então este clone precisa da sua própria pasta.",
           "cloneFolderNotEmpty": "\"{{value0}}\" já existe nesta pasta, então este clone precisa da sua própria pasta."

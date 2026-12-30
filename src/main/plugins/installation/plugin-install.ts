@@ -55,7 +55,7 @@ export async function installPluginFromLocalPath(input: {
   blockedPluginReason?: (pluginKey: string) => string | null
 }): Promise<PluginInstallResult> {
   return serializePluginMutation(input.pluginsDir, async () => {
-    if (!hasPluginManifestFile(input.sourcePath)) {
+    if (!(await hasPluginManifestFile(input.sourcePath))) {
       return {
         ok: false,
         error: `no ${MANTA_PLUGIN_MANIFEST_FILENAME} or ${PLUGIN_MANIFEST_FILENAME} found in ${input.sourcePath}`

@@ -7858,7 +7858,6 @@
         "AddRepoSteps": {
           "569326d9cc": "フォルダーを選択",
           "a93ef169b5": "ホストのファイルシステムを参照する",
-          "2ce3f6edf8": "/path/to/destination",
           "b698a4a29d": "https://github.com/user/repo.git",
           "3d4acbe693": "Git URL",
           "5b2ea674b1": "Git URL を入力し、クローンを作成する場所を選択します。",
@@ -7870,7 +7869,6 @@
           "69f5b5380d": "クローン作成中…",
           "cloneOnHostDescription": "Git URL を入力し、{{value0}} 上のクローン先を選択してください。",
           "cloneParentFolder": "親フォルダー",
-          "remoteCloneParentPlaceholder": "/home/user/projects",
           "cloneFolderName": "フォルダー名",
           "cloneFolderTakenByRepo": "このフォルダー内の「{{value0}}」はすでに別のリポジトリのため、このクローンには専用のフォルダーが必要です。",
           "cloneFolderNotEmpty": "このフォルダーには「{{value0}}」がすでに存在するため、このクローンには専用のフォルダーが必要です。"

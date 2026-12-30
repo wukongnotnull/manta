@@ -9372,7 +9372,6 @@
         "AddRepoSteps": {
           "569326d9cc": "Выбрать папку",
           "a93ef169b5": "Открыть файловую систему сервера",
-          "2ce3f6edf8": "/path/to/destination",
           "b698a4a29d": "https://github.com/user/repo.git",
           "3d4acbe693": "URL Git",
           "5b2ea674b1": "Введите URL Git и выберите, куда клонировать репозиторий.",
@@ -9384,7 +9383,6 @@
           "69f5b5380d": "Клонирование…",
           "cloneOnHostDescription": "Введите URL Git и выберите, куда клонировать репозиторий на {{value0}}.",
           "cloneParentFolder": "Родительская папка",
-          "remoteCloneParentPlaceholder": "/home/user/projects",
           "cloneFolderName": "Имя папки",
           "cloneFolderTakenByRepo": "«{{value0}}» в этой папке уже является другим репозиторием, поэтому для этого клона нужна отдельная папка.",
           "cloneFolderNotEmpty": "«{{value0}}» уже существует в этой папке, поэтому для этого клона нужна отдельная папка."

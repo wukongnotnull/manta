@@ -8052,7 +8052,6 @@
         "AddRepoSteps": {
           "569326d9cc": "Elige carpeta",
           "a93ef169b5": "Explorar el sistema de archivos del host",
-          "2ce3f6edf8": "/ruta/al/destino",
           "b698a4a29d": "https://github.com/user/repo.git",
           "3d4acbe693": "URL de Git",
           "5b2ea674b1": "Introduce la URL de Git y elige dónde clonarla.",
@@ -8064,7 +8063,6 @@
           "69f5b5380d": "Clonando...",
           "cloneOnHostDescription": "Introduce la URL de Git y elige dónde clonarlo en {{value0}}.",
           "cloneParentFolder": "Carpeta padre",
-          "remoteCloneParentPlaceholder": "/home/user/projects",
           "cloneFolderName": "Nombre de la carpeta",
           "cloneFolderTakenByRepo": "\"{{value0}}\" en esta carpeta ya es otro repositorio, así que este clon necesita su propia carpeta.",
           "cloneFolderNotEmpty": "\"{{value0}}\" ya existe en esta carpeta, así que este clon necesita su propia carpeta."

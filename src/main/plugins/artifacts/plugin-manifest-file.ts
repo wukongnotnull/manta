@@ -1,4 +1,5 @@
-import { createReadStream, existsSync } from 'node:fs'
+import { createReadStream } from 'node:fs'
+import { access } from 'node:fs/promises'
 import { join } from 'node:path'
 import {
   MANTA_PLUGIN_MANIFEST_FILENAME,
@@ -10,22 +11,29 @@ import { withoutByteOrderMark } from '../../../shared/text/byte-order-mark'
 // Bound startup/preview metadata reads independently of artifact payload sizes.
 export const PLUGIN_MANIFEST_MAX_BYTES = 1024 * 1024
 
-export function resolvePluginManifestFilename(rootDir: string): string {
-  return (
-    PLUGIN_MANIFEST_FILENAMES.find((name) => existsSync(join(rootDir, name))) ??
-    MANTA_PLUGIN_MANIFEST_FILENAME
-  )
+async function findExistingPluginManifestFilename(rootDir: string): Promise<string | null> {
+  for (const name of PLUGIN_MANIFEST_FILENAMES) {
+    try {
+      await access(join(rootDir, name))
+      return name
+    } catch {
+      // Try next supported manifest filename.
+    }
+  }
+  return null
 }
 
-export function hasPluginManifestFile(rootDir: string): boolean {
-  return PLUGIN_MANIFEST_FILENAMES.some((name) => existsSync(join(rootDir, name)))
+export async function resolvePluginManifestFilename(rootDir: string): Promise<string> {
+  return (await findExistingPluginManifestFilename(rootDir)) ?? MANTA_PLUGIN_MANIFEST_FILENAME
+}
+
+export async function hasPluginManifestFile(rootDir: string): Promise<boolean> {
+  return (await findExistingPluginManifestFilename(rootDir)) !== null
 }
 
 /** The manifest text with any BOM kept, for strict checks that must reject what older Orca cannot read. */
 export async function readPluginManifestFileText(rootDir: string): Promise<string> {
-  const filename =
-    PLUGIN_MANIFEST_FILENAMES.find((name) => existsSync(join(rootDir, name))) ??
-    PLUGIN_MANIFEST_FILENAME
+  const filename = (await findExistingPluginManifestFilename(rootDir)) ?? PLUGIN_MANIFEST_FILENAME
   const chunks: Buffer[] = []
   let totalBytes = 0
   const stream = createReadStream(join(rootDir, filename))

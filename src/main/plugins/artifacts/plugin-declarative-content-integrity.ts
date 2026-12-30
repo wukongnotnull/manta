@@ -8,7 +8,7 @@ import type { ValidDiscoveredPlugin } from '../discovery/plugin-discovery'
 /** The bytes approval of declarative points names. A dev folder binds only the manifest (which holds
  *  shortcuts and MCP servers) and its recipe files: its worker and panels are the author's working
  *  copy, and binding them would ask for approval again on every save. */
-export function hashDeclarativePluginContent(
+export async function hashDeclarativePluginContent(
   rootDir: string,
   manifest: PluginManifest,
   isDev: boolean
@@ -17,7 +17,7 @@ export function hashDeclarativePluginContent(
     return hashPluginTree(rootDir)
   }
   const bound = [
-    resolvePluginManifestFilename(rootDir),
+    await resolvePluginManifestFilename(rootDir),
     ...manifest.contributes.vmRecipes.map(({ path }) => path)
   ]
   return hashPluginTree(rootDir, {
