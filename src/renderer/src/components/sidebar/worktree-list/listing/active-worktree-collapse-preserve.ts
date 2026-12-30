@@ -1,8 +1,10 @@
+import type { DashboardAgentRow } from '@/components/dashboard/rows/dashboard-agent-row'
 import {
   getWorktreeLineageGroupKey,
   getWorktreeSubgroupKey
 } from '../../../../../../shared/sidebar-list/sections/group-keys'
 import type { WorktreeGroupBy } from '../../../../../../shared/sidebar-list/row-types'
+import type { TopLevelView } from '../../../../../../shared/ui-chrome/ui-chrome-types'
 import type { WorktreeOccurrencePlan } from '../../../../../../shared/sidebar-list/lineage/worktree-occurrence-plan'
 import { getWorktreeHostIdentity } from '../../../../../../shared/worktree/host-qualified-identity'
 import type { Worktree } from '../../../../../../shared/worktree/types'
@@ -170,4 +172,50 @@ export function computeActiveWorktreeCollapsePreserve(args: {
     hiddenKeys: new Set(hiddenKeys),
     activeIdentity: getWorktreeHostIdentity(worktree)
   }
+}
+
+const EMPTY_SESSION_ROWS: readonly DashboardAgentRow[] = []
+
+export function hasVisibleRootSessionForPaneKey(
+  rows: readonly DashboardAgentRow[],
+  focusedPaneKey: string | null
+): boolean {
+  if (!focusedPaneKey) {
+    return false
+  }
+  return rows.some((row) => (row.lineage?.depth ?? 0) === 0 && row.paneKey === focusedPaneKey)
+}
+
+/**
+ * Only preserve an active workspace inside collapsed ancestor groups while a session/workspace view
+ * is actually in front (and in repo mode, while a root session card is focused to render).
+ */
+export function resolveCollapsePreserveWorktreeId(args: {
+  activeView: TopLevelView
+  worktreeId: string | null
+  groupBy: WorktreeGroupBy
+  hasFocusedProjectSession: boolean
+}): string | null {
+  if (args.activeView !== 'terminal' || !args.worktreeId) {
+    return null
+  }
+  if (args.groupBy === 'repo' && !args.hasFocusedProjectSession) {
+    return null
+  }
+  return args.worktreeId
+}
+
+/** Inside a collapsed-but-preserved group, show only the focused session card and never fall back to all rows. */
+export function selectVisibleProjectSessionRows(
+  allRows: readonly DashboardAgentRow[],
+  preserveFocusedSessionOnly: boolean,
+  focusedPaneKey: string | null
+): readonly DashboardAgentRow[] {
+  if (!preserveFocusedSessionOnly) {
+    return allRows
+  }
+  if (!focusedPaneKey) {
+    return EMPTY_SESSION_ROWS
+  }
+  return allRows.filter((row) => row.paneKey === focusedPaneKey)
 }

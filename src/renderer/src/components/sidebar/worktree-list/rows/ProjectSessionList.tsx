@@ -44,6 +44,7 @@ import {
 import { useProjectSessionRows } from './use-project-session-rows'
 import { useSessionRowRename } from './use-session-row-rename'
 import { useSessionRowMenuActions } from './use-session-row-menu-actions'
+import { selectVisibleProjectSessionRows } from '../listing/active-worktree-collapse-preserve'
 
 const ProjectSessionRow = React.memo(function ProjectSessionRow({
   row,
@@ -337,13 +338,10 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
   const focusedPaneKey = useFocusedAgentPaneKey(
     preserveFocusedSessionOnly && worktrees.length > 0 ? worktrees[0].id : ''
   )
-  const rows = useMemo(() => {
-    if (!preserveFocusedSessionOnly || !focusedPaneKey) {
-      return allRows
-    }
-    const focused = allRows.filter((row) => row.paneKey === focusedPaneKey)
-    return focused.length > 0 ? focused : allRows
-  }, [allRows, preserveFocusedSessionOnly, focusedPaneKey])
+  const rows = useMemo(
+    () => selectVisibleProjectSessionRows(allRows, preserveFocusedSessionOnly, focusedPaneKey),
+    [allRows, preserveFocusedSessionOnly, focusedPaneKey]
+  )
   const repos = useAppStoreKey('repos')
   const folderRepoIds = useMemo(
     () => new Set(repos.filter(isFolderRepo).map((repo) => repo.id)),
@@ -370,6 +368,9 @@ export const ProjectSessionList = React.memo(function ProjectSessionList({
     }
   }, [revealHighlight, rows])
   if (rows.length === 0) {
+    if (preserveFocusedSessionOnly) {
+      return null
+    }
     return (
       <div
         className={cn(

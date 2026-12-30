@@ -54,7 +54,7 @@ export function getFocusedAgentPaneKeyForWorktree(
   state: FocusedAgentRowHighlightState,
   worktreeId: string
 ): string | null {
-  if (state.activeView === 'new-session') {
+  if (state.activeView !== undefined && state.activeView !== 'terminal') {
     return null
   }
   if (state.activeWorktreeId !== worktreeId) {
