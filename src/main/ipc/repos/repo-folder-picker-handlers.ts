@@ -30,7 +30,10 @@ export function registerRepoFolderPickerHandlers(
   ipc: Pick<typeof ipcMain, 'handle'> = ipcMain
 ): void {
   let pickerInFlight = false
-  const pick = async (event: IpcMainInvokeEvent, multi: boolean) => {
+  const pick = async (
+    event: IpcMainInvokeEvent,
+    options: { multi?: boolean; allowCreateDirectory?: boolean }
+  ) => {
     if (pickerInFlight) {
       return []
     }
@@ -41,10 +44,12 @@ export function registerRepoFolderPickerHandlers(
         return []
       }
       const properties: OpenDialogOptions['properties'] = ['openDirectory']
-      if (multi) {
+      if (options.multi) {
         properties.push('multiSelections')
       }
-      // macOS creates typed partial paths with createDirectory enabled. Defer creation to submit.
+      if (options.allowCreateDirectory) {
+        properties.push('createDirectory')
+      }
       const result = await showSingleFlightOpenDialog(
         { defaultPath, properties },
         resolveSenderWindow(event.sender) ?? getMainWindow()
@@ -54,9 +59,15 @@ export function registerRepoFolderPickerHandlers(
       pickerInFlight = false
     }
   }
-  ipc.handle('repos:pickFolder', async (event) => (await pick(event, false))[0] ?? null)
-  ipc.handle('repos:pickFolders', (event) => pick(event, true))
-  ipc.handle('repos:pickDirectory', async (event) => (await pick(event, false))[0] ?? null)
+  ipc.handle(
+    'repos:pickFolder',
+    async (event) => (await pick(event, { allowCreateDirectory: true }))[0] ?? null
+  )
+  ipc.handle('repos:pickFolders', (event) =>
+    pick(event, { multi: true, allowCreateDirectory: true })
+  )
+  // macOS creates typed partial paths with createDirectory enabled. Defer creation to form submit.
+  ipc.handle('repos:pickDirectory', async (event) => (await pick(event, {}))[0] ?? null)
 }
 
 export function registerBackendRepoPickers(
