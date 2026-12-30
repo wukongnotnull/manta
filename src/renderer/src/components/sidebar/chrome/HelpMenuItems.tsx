@@ -10,7 +10,6 @@ import {
   ArrowClockwise as RefreshCw,
   ArrowClockwise as RotateCw,
   Scroll as ScrollText,
-  DiscordLogo,
   XLogo
 } from '@phosphor-icons/react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -33,7 +32,6 @@ import { appStoreActions } from '@/store/actions'
 const DOCS_URL = 'https://orca.dev/docs'
 const CHANGELOG_URL = 'https://github.com/wukongnotnull/manta/releases'
 const GITHUB_URL = 'https://github.com/wukongnotnull/manta'
-const DISCORD_URL = 'https://discord.gg/fzjDKHxv8Q'
 const X_URL = 'https://x.com/wukongnotnull'
 const NO_UPDATE_CHECK_MODIFIERS = {
   altKey: false,
@@ -139,11 +137,6 @@ export function HelpMenuItems({
         url={GITHUB_URL}
         icon={<Github className="size-3.5" />}
       />
-      <DropdownMenuItem onSelect={() => openHelpLink(DISCORD_URL)}>
-        <DiscordLogo className="size-3.5" />
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.eb9884e55b', 'Discord')}
-        <ExternalLink className="ml-auto size-3 text-muted-foreground" />
-      </DropdownMenuItem>
       <DropdownMenuItem onSelect={() => openHelpLink(X_URL)}>
         <XLogo className="size-3.5" />
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.c4f8e1b72a', 'X')}
