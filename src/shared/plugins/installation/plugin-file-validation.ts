@@ -1,4 +1,6 @@
 import {
+  isPluginCatalogFilename,
+  MANTA_PLUGIN_CATALOG_FILENAME,
   PLUGIN_CATALOG_FILENAME,
   PLUGIN_CATALOG_RELEASE_LIMIT,
   pluginCatalogEntrySchema,
@@ -51,11 +53,11 @@ export function validatePluginFile(
         : reservedPublisherError(parsed.manifest.publisher)
     return reserved ? [`publisher: ${reserved}`] : []
   }
-  if (fileName === PLUGIN_CATALOG_FILENAME) {
+  if (isPluginCatalogFilename(fileName)) {
     return validatePluginCatalog(raw, readCatalogFile)
   }
   return [
-    `unknown plugin file ${fileName}; expected ${PLUGIN_MANIFEST_FILENAME} or ${PLUGIN_CATALOG_FILENAME}`
+    `unknown plugin file ${fileName}; expected ${PLUGIN_MANIFEST_FILENAME}, ${MANTA_PLUGIN_CATALOG_FILENAME} or ${PLUGIN_CATALOG_FILENAME}`
   ]
 }
 

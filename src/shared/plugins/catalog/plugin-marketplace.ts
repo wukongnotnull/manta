@@ -21,8 +21,12 @@ export const PLUGIN_MARKETPLACE_CATEGORY_LIMIT = 16
 
 export const OFFICIAL_PLUGIN_PUBLISHER = 'stablyai'
 export const OFFICIAL_PLUGIN_ID_PREFIX = 'orca-'
-export const OFFICIAL_MARKETPLACE_OWNER = 'stablyai'
-export const OFFICIAL_MARKETPLACE_REPOSITORY = 'orca-plugins'
+export const OFFICIAL_MARKETPLACE_OWNER = 'wukongnotnull'
+export const OFFICIAL_MARKETPLACE_REPOSITORY = 'manta-extensions'
+export const LEGACY_UPSTREAM_MARKETPLACE_URLS: readonly string[] = [
+  'https://github.com/stablyai/orca-plugins.git',
+  'https://github.com/stablyai/orca-community-plugins.git'
+]
 
 // Why: skill contributions are not supported, so a plugin declaring one fails to install.
 // Shared catalogs this build does not control still list such packs; hide them so users never
@@ -226,7 +230,7 @@ export type PluginCatalogGitSource = z.infer<typeof catalogV2GitSourceSchema>
 
 export const OFFICIAL_MARKETPLACE_GIT_SOURCE: PluginMarketplaceGitSource = {
   kind: 'git',
-  url: 'https://github.com/stablyai/orca-plugins.git',
+  url: 'https://github.com/wukongnotnull/manta-extensions.git',
   ref: 'main'
 }
 
@@ -253,9 +257,10 @@ export function isReservedPluginIdentity(pluginKey: string): boolean {
   )
 }
 
-/** Orca's own publisher; reserved, so only the official catalog and bundled content carry it. */
+/** Official publisher for Manta extensions and bundled upstream themes. */
 export function hasOfficialPluginPublisher(pluginKey: string): boolean {
-  return splitQualifiedPluginKey(pluginKey)?.publisher === OFFICIAL_PLUGIN_PUBLISHER
+  const publisher = splitQualifiedPluginKey(pluginKey)?.publisher
+  return publisher === OFFICIAL_MARKETPLACE_OWNER || publisher === OFFICIAL_PLUGIN_PUBLISHER
 }
 
 export {
@@ -267,6 +272,11 @@ export {
 } from './plugin-git-repository-identity'
 
 export function isOfficialOrganizationGitSource(url: string): boolean {
+  const source = parseGitRepositoryIdentity(url)
+  return source?.host === 'github.com' && source.owner.toLowerCase() === OFFICIAL_MARKETPLACE_OWNER
+}
+
+export function isUpstreamOfficialOrganizationGitSource(url: string): boolean {
   const source = parseGitRepositoryIdentity(url)
   return source?.host === 'github.com' && source.owner.toLowerCase() === OFFICIAL_PLUGIN_PUBLISHER
 }

@@ -24,8 +24,7 @@ import {
   readMarketplaceSnapshots,
   saveMarketplaceSnapshot
 } from './plugin-marketplace-provenance'
-import { CommunityMarketplaceSeed } from './plugin-community-marketplace-seed'
-import { COMMUNITY_MARKETPLACE_GIT_SOURCE } from '../../../shared/plugins/catalog/plugin-install-link'
+import { pruneLegacyUpstreamSourcesOnce } from './plugin-legacy-upstream-prune'
 import type { OrcaCloudCapabilities } from '../../../shared/orca-profiles/orca-cloud-capabilities'
 import { PluginMarketplaceTeamPolicy } from './plugin-marketplace-team-policy'
 import { pluginMarketplaceErrorMessage } from './plugin-marketplace-error-message'
@@ -58,7 +57,6 @@ export class PluginMarketplaceService {
   private readonly sourceErrors = new Map<string, string>()
   private officialSeedPromise: Promise<PluginMarketplaceSourceState> | null = null
   private officialSeedRequested = false
-  private readonly communitySeed: CommunityMarketplaceSeed
   private readonly teamPolicy: PluginMarketplaceTeamPolicy
 
   constructor(options: {
@@ -83,9 +81,6 @@ export class PluginMarketplaceService {
         }))
     this.getKillListEntry = options.getKillListEntry ?? (() => null)
     this.teamPolicy = new PluginMarketplaceTeamPolicy(options.getTeamCapabilities)
-    this.communitySeed = new CommunityMarketplaceSeed(this.store, (source) =>
-      this.addSource(source)
-    )
   }
 
   async listSources(): Promise<PluginMarketplaceSourceState[]> {
@@ -147,7 +142,7 @@ export class PluginMarketplaceService {
     }
     const source = (await this.store.listSources()).find((candidate) => candidate.id === sourceId)
     if (source && isOfficialMarketplaceGitSource(source.source.url)) {
-      throw new Error('the official marketplace is managed by Orca and cannot be removed')
+      throw new Error('the official marketplace is managed by Manta and cannot be removed')
     }
     const removed = await this.store.removeSource(sourceId)
     if (removed) {
@@ -180,11 +175,9 @@ export class PluginMarketplaceService {
     return this.officialSeedPromise
   }
 
-  /** Adds the community catalog once by default; see CommunityMarketplaceSeed. */
-  seedCommunitySource(now?: number): Promise<void> {
-    return this.teamPolicy.allows(COMMUNITY_MARKETPLACE_GIT_SOURCE)
-      ? this.communitySeed.run(now)
-      : Promise.resolve()
+  /** Upstream Orca community catalog is not seeded by default in Manta. */
+  seedCommunitySource(): Promise<void> {
+    return Promise.resolve()
   }
 
   async refreshSource(sourceId: string): Promise<PluginMarketplaceSourceState> {
@@ -282,6 +275,13 @@ export class PluginMarketplaceService {
   }
 
   private async performOfficialSeed(): Promise<PluginMarketplaceSourceState> {
+    const pruned = await pruneLegacyUpstreamSourcesOnce(this.store, (sourceId) => {
+      this.sourceErrors.delete(sourceId)
+      this.refreshSourceShared.evict(sourceId)
+    })
+    if (pruned) {
+      void pruneMarketplaceImageCache(this.store, this.imageCache).catch(() => undefined)
+    }
     const sources = await this.store.listSources()
     const existing = sources.find(({ source }) => this.teamPolicy.isDefaultOfficialSource(source))
     const source =
@@ -302,7 +302,6 @@ export class PluginMarketplaceService {
 
   private async waitForOfficialSeed(): Promise<void> {
     await this.officialSeedPromise?.catch(() => undefined)
-    await this.communitySeed.settled()
   }
 
   private async fetchAndValidate(

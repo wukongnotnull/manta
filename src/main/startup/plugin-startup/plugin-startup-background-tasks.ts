@@ -30,11 +30,6 @@ export function createOfficialMarketplaceSeedRequester(input: {
           .catch((error) =>
             console.warn('[plugins] failed to configure the official marketplace:', error)
           )
-        void marketplace
-          .seedCommunitySource()
-          .catch((error) =>
-            console.warn('[plugins] failed to add the community marketplace:', error)
-          )
       })
       .catch((error) =>
         console.warn('[plugins] failed to load plugin marketplace services:', error)

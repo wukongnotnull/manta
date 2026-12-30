@@ -5,6 +5,8 @@ import {
   type PluginMarketplace
 } from '../../../shared/plugins/catalog/plugin-marketplace'
 import {
+  isPluginCatalogFilename,
+  MANTA_PLUGIN_CATALOG_FILENAME,
   PLUGIN_CATALOG_FILENAME,
   pluginCatalogSchema,
   pluginCatalogVersionError
@@ -54,7 +56,11 @@ import type {
 const MARKETPLACE_INDEX_MAX_BYTES = 16 * 1024 * 1024
 // Why its own cap: a catalog repository may hold far more than one plugin, and only its index is read.
 const MARKETPLACE_DOWNLOAD_MAX_BYTES = 512 * 1024 * 1024
-const CATALOG_INDEX_FILENAMES = [PLUGIN_CATALOG_FILENAME, PLUGIN_MARKETPLACE_FILENAME]
+const CATALOG_INDEX_FILENAMES = [
+  MANTA_PLUGIN_CATALOG_FILENAME,
+  PLUGIN_CATALOG_FILENAME,
+  PLUGIN_MARKETPLACE_FILENAME
+]
 
 export type PluginMarketplaceFetchResult = {
   marketplaceCommit: string
@@ -128,9 +134,8 @@ async function readMarketplaceAtCommit(
 ): Promise<{ marketplace: PluginMarketplace; images: Buffer[] }> {
   const options = catalogGitOptions(repository)
   const indexes = await listCatalogObjects(repository, commit, CATALOG_INDEX_FILENAMES)
-  const filename = indexes.get(PLUGIN_CATALOG_FILENAME)
-    ? PLUGIN_CATALOG_FILENAME
-    : PLUGIN_MARKETPLACE_FILENAME
+  const filename =
+    CATALOG_INDEX_FILENAMES.find((name) => indexes.has(name)) ?? PLUGIN_MARKETPLACE_FILENAME
   const object = indexes.get(filename)
   if (!object) {
     throw new Error(`${PLUGIN_MARKETPLACE_FILENAME} not found`)
@@ -302,7 +307,7 @@ export function parsePluginMarketplaceIndex(filename: string, bytes: Buffer): Pl
       `invalid ${filename}: ${error instanceof Error ? error.message : String(error)}`
     )
   }
-  if (filename === PLUGIN_CATALOG_FILENAME) {
+  if (isPluginCatalogFilename(filename)) {
     const tooNew = pluginCatalogVersionError(raw)
     if (tooNew) {
       throw new Error(`${filename} ${tooNew}`)

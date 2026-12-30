@@ -92,7 +92,6 @@ export function registerPluginMarketplaceHandlers(
       return
     }
     void services.marketplace.seedOfficialSource().catch(() => undefined)
-    void services.marketplace.seedCommunitySource().catch(() => undefined)
     // Why: browsing a catalog is what keeps it current when nothing is installed from one.
     const refresh = refreshStaleCatalogs(PLUGIN_AUTO_UPDATE_INTERVAL_MS).catch(() => undefined)
     // Why: theme and language reads must not wait on a refresh of some other stale source.

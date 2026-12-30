@@ -67,7 +67,7 @@ it('protects managed catalogs from both governing teams and blocks excluded sour
 
     capabilities = undefined
     expect((await marketplace.listSources()).map(({ source }) => source.url)).toEqual([
-      'https://github.com/stablyai/orca-plugins.git',
+      OFFICIAL_MARKETPLACE_GIT_SOURCE.url,
       community.url,
       member.url
     ])

@@ -1,6 +1,6 @@
 import {
-  isOfficialOrganizationGitSource,
   isSameGitRepository,
+  isUpstreamOfficialOrganizationGitSource,
   parseGitRepositoryIdentity,
   splitQualifiedPluginKey
 } from './plugin-marketplace'
@@ -118,7 +118,7 @@ export function pluginInstallTrustee(source: {
     publisher &&
     catalogUrl &&
     isSameGitRepository(catalogUrl, COMMUNITY_MARKETPLACE_GIT_SOURCE.url) &&
-    isOfficialOrganizationGitSource(url)
+    isUpstreamOfficialOrganizationGitSource(url)
   ) {
     return publisher
   }

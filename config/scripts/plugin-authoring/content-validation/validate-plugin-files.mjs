@@ -83,12 +83,12 @@ for (const target of targets) {
     continue
   }
   const files = statSync(target).isDirectory()
-    ? ['orca-plugin.json', 'orca-catalog.json']
+    ? ['orca-plugin.json', 'manta-catalog.json', 'orca-catalog.json']
         .map((name) => path.join(target, name))
         .filter((file) => existsSync(file))
     : [target]
   if (files.length === 0) {
-    console.error(`${target}: no orca-plugin.json or orca-catalog.json`)
+    console.error(`${target}: no orca-plugin.json, manta-catalog.json or orca-catalog.json`)
     failed = true
   }
   let manifestOk = false

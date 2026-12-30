@@ -66,7 +66,7 @@ const seededDefaultsSchema = lazyZodSchema(() =>
     seeded: z.array(z.string().max(64)).max(16)
   })
 )
-export type PluginMarketplaceDefaultSource = 'community'
+export type PluginMarketplaceDefaultSource = 'community' | 'prune-upstream-catalogs'
 
 const SOURCE_FILE_MAX_BYTES = 2 * 1024 * 1024
 const SNAPSHOT_FILE_MAX_BYTES = 16 * 1024 * 1024

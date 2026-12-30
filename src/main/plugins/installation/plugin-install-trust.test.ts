@@ -39,7 +39,7 @@ afterEach(async () => {
 })
 
 describe('plugin install trust', () => {
-  const official = 'https://github.com/stablyai/orca-plugins.git'
+  const official = 'https://github.com/wukongnotnull/manta-extensions.git'
   const marketplace = (url: string, plugin: string): PluginInstallSource => ({
     kind: 'marketplace',
     marketplace: { url, ref: 'main', resolvedCommit: 'a'.repeat(40) },
@@ -51,16 +51,16 @@ describe('plugin install trust', () => {
   it.each<[string, PluginInstallSource, boolean]>([
     [
       'stablyai.orca-secrets',
-      marketplace(official, 'git@github.com:stablyai/orca-secrets.git'),
+      marketplace(official, 'git@github.com:wukongnotnull/manta-extensions.git'),
       true
     ],
-    ['openai.tools', marketplace(official, 'https://github.com/stablyai/tools.git'), true],
+    ['openai.tools', marketplace(official, 'https://github.com/wukongnotnull/tools.git'), true],
     ['stablyai.orca-secrets', marketplace(official, 'https://github.com/attacker/x.git'), false],
     [
       'stablyai.orca-secrets',
       marketplace(
         'https://github.com/acme/plugins.git',
-        'https://github.com/stablyai/orca-secrets.git'
+        'https://github.com/wukongnotnull/manta-extensions.git'
       ),
       false
     ],

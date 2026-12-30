@@ -24,9 +24,18 @@ import {
  * whatever it can understand instead of losing the whole catalog. CI and `validate` are the
  * strict checks.
  */
+export const MANTA_PLUGIN_CATALOG_FILENAME = 'manta-catalog.json'
 export const PLUGIN_CATALOG_FILENAME = 'orca-catalog.json'
+export const PLUGIN_CATALOG_FILENAMES = [
+  MANTA_PLUGIN_CATALOG_FILENAME,
+  PLUGIN_CATALOG_FILENAME
+] as const
 export const PLUGIN_CATALOG_VERSION = 2
 export const PLUGIN_CATALOG_RELEASE_LIMIT = 32
+
+export function isPluginCatalogFilename(fileName: string): boolean {
+  return fileName === MANTA_PLUGIN_CATALOG_FILENAME || fileName === PLUGIN_CATALOG_FILENAME
+}
 
 const NEXT = PLUGIN_MANIFEST_V2_SINCE
 
