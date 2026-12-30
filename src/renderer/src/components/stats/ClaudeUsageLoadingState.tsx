@@ -15,7 +15,7 @@ export function ClaudeUsageLoadingState({
 }: ClaudeUsageLoadingStateProps): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="@container space-y-4 rounded-lg border border-border/60 bg-card/30 p-4">
+    <div className="@container space-y-4">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <h3 className="text-sm font-semibold text-foreground">
@@ -34,14 +34,14 @@ export function ClaudeUsageLoadingState({
 
       <div className={`grid gap-3 ${summaryGridClassName}`}>
         {Array.from({ length: summaryCardCount }, (_, index) => (
-          <div key={index} className="space-y-3 rounded-lg border border-border/60 bg-card/40 p-4">
+          <div key={index} className="space-y-3 py-1">
             <div className="h-3 w-24 animate-pulse rounded bg-muted/70" />
             <div className="h-7 w-20 animate-pulse rounded bg-muted/60" />
           </div>
         ))}
       </div>
 
-      <div className="rounded-lg border border-border/60 bg-card/40 p-4">
+      <div className="border-t border-border pt-4">
         <div className="mb-3 space-y-2">
           <div className="h-4 w-24 animate-pulse rounded bg-muted/70" />
           <div className="h-3 w-56 animate-pulse rounded bg-muted/60" />

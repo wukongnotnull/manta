@@ -106,12 +106,9 @@ export function HostedReviewCreationDefaults({
           )}
         </p>
       </div>
-      <div className="space-y-2">
+      <div className="divide-y divide-border border-t border-border">
         {getHostedReviewDefaultRows(t).map((row) => (
-          <label
-            key={row.key}
-            className="flex items-start justify-between gap-4 rounded-md border border-border px-3 py-2"
-          >
+          <label key={row.key} className="flex items-start justify-between gap-4 py-2.5">
             <span className="space-y-0.5">
               <span className="block text-xs font-medium text-foreground">{row.label}</span>
               <span className="block text-[11px] text-muted-foreground">{row.description}</span>

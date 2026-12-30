@@ -124,7 +124,7 @@ export function SourceControlActionRecipeRow<ActionId extends AiActionId>({
   const fieldIdPrefix = useId()
   const draftScope = useAgentPickerDraftScope(setupDiscardSignal)
   const isLaunchAction = !AI_TEXT_ACTION_ID_SET.has(actionId)
-  // The picker's Permissions and Arguments need the card's full width, under its header row.
+  // The picker's Permissions and Arguments need the row's full width, under its header row.
   const [launchFields, setLaunchFields] = useState<HTMLDivElement | null>(null)
   const templateDirty =
     hasUnsavedChanges ?? JSON.stringify(draftValue) !== JSON.stringify(baseValue)
@@ -139,7 +139,7 @@ export function SourceControlActionRecipeRow<ActionId extends AiActionId>({
     <div
       id={sectionId}
       data-settings-section={sectionId}
-      className="@container/recipe scroll-mt-8 rounded-md border border-border px-3 py-3"
+      className="@container/recipe scroll-mt-8 py-4"
     >
       <div className="flex flex-col gap-3 @min-[480px]/recipe:flex-row @min-[480px]/recipe:items-start @min-[480px]/recipe:justify-between">
         <div className="min-w-0 space-y-0.5">

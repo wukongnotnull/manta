@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Gauge, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
@@ -154,13 +155,13 @@ function GitHubRateLimitRows({
         const v = snapshot[b.key]
         const tone = toneForGitHubBucket(v.remaining, v.limit)
         return (
-          <div key={b.key} className="flex items-center justify-between gap-3">
+          <div key={b.key} className="flex flex-wrap items-center justify-between gap-x-3">
             <span className="text-muted-foreground">{b.description}</span>
             <span
               className={cn(
                 'tabular-nums text-foreground',
-                tone === 'crit' && 'text-red-600 dark:text-red-300',
-                tone === 'warn' && 'text-amber-700 dark:text-amber-300'
+                tone === 'crit' && 'text-destructive',
+                tone === 'warn' && 'text-status-warning-text'
               )}
             >
               {t(
@@ -192,7 +193,7 @@ export function GitHubRateLimitPanel({
   const { snapshot, hasError, isFetching, refresh } = useGitHubRateLimitSnapshot(target)
 
   return (
-    <div className={cn('space-y-3 rounded-md border border-border/60 p-3', className)}>
+    <div className={cn('space-y-3', className)}>
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-0.5">
           <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
@@ -206,18 +207,20 @@ export function GitHubRateLimitPanel({
             )}
           </p>
         </div>
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon-xs"
+          className="text-muted-foreground"
           onClick={() => void refresh(true)}
           disabled={isFetching}
-          className="inline-flex size-7 items-center justify-center rounded-md border border-border bg-secondary text-secondary-foreground transition hover:bg-accent disabled:opacity-50"
           aria-label={t(
             'auto.components.github.github.rate.limit.display.d12d3d6f33',
             'Refresh GitHub API budget'
           )}
         >
           <RefreshCw className={cn('size-3.5', isFetching && 'animate-spin')} />
-        </button>
+        </Button>
       </div>
       {hasError ? (
         <div className="text-xs text-muted-foreground">

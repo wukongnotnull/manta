@@ -53,10 +53,9 @@ export function PRAutoRefreshControl({
       title={title}
       description={description}
       keywords={PR_AUTO_REFRESH_KEYWORDS}
-      className="@container max-w-none"
+      className="max-w-none"
     >
       <SettingsRow
-        className="@max-sm:flex-col @max-sm:items-start"
         label={
           <>
             {title}

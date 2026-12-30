@@ -222,7 +222,7 @@ export function SourceControlAiActionRecipeDefaults({
           )}
         </p>
       </div>
-      <div className="space-y-3">
+      <div className="divide-y divide-border border-t border-border">
         {SOURCE_CONTROL_ACTION_IDS.map((actionId) => {
           const recipe = config.actions?.[actionId]
           const selectedAgent = recipe?.agentId ?? null

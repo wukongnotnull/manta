@@ -185,7 +185,7 @@ function StatsPaneContent({
       {summary ? (
         <div className="space-y-3">
           {summary.totalAgentsSpawned === 0 && summary.totalPRsCreated === 0 ? (
-            <div className="flex min-h-[8rem] items-center justify-center rounded-lg border border-dashed border-border/60 bg-card/30 text-sm text-muted-foreground">
+            <div className="border-t border-border py-3 text-xs text-muted-foreground">
               {t(
                 'auto.components.stats.StatsPane.73ed07859c',
                 'Start your first agent to begin tracking'
@@ -211,7 +211,7 @@ function StatsPaneContent({
                 />
               </div>
               {formatTrackingSince(summary.firstEventAt, t, intlLocale) && (
-                <p className="px-1 text-xs text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   {formatTrackingSince(summary.firstEventAt, t, intlLocale)}
                 </p>
               )}

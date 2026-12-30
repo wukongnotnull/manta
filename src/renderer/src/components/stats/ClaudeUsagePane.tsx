@@ -231,7 +231,7 @@ export function ClaudeUsagePane(): React.JSX.Element {
             icon={<Coins className="size-4" />}
           />
         </div>
-        <p className="px-1 text-xs text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           {t(
             'auto.components.stats.ClaudeUsagePane.51ae85fa00',
             'Cache reuse rate is calculated as cache read tokens / (input tokens + cache read tokens).'

@@ -58,7 +58,7 @@ export function UsageBreakdownSection({
   const t = useTranslate()
   const intlLocale = useIntlLocale()
   return (
-    <section className="rounded-lg border border-border/60 bg-card/40 p-4">
+    <section className="border-t border-border pt-4">
       <div className="mb-3">
         <h4 className="text-sm font-semibold text-foreground">{title}</h4>
         <p className="text-xs text-muted-foreground">

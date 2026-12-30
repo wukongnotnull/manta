@@ -63,7 +63,7 @@ export function RepositorySourceControlAiHostedReviewDefaults({
           'Hosted-review creation defaults'
         )}
       </Label>
-      <div className="space-y-2">
+      <div className="divide-y divide-border border-t border-border">
         {getHostedReviewDefaultRows(t).map((row) => {
           const inherited =
             source.prCreationDefaults?.[row.key] === true
@@ -78,7 +78,7 @@ export function RepositorySourceControlAiHostedReviewDefaults({
           return (
             <div
               key={row.key}
-              className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-md border border-border px-3 py-2"
+              className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5"
             >
               <span className="min-w-0 grow basis-36 space-y-0.5">
                 <span className="block text-xs text-foreground">{row.label}</span>

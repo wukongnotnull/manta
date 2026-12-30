@@ -105,7 +105,7 @@ export function TokenMixBar({ overview }: { overview: UsageOverviewModel }): Rea
   const mixTotal = segments.reduce((sum, segment) => sum + segment.value, 0)
 
   return (
-    <section className="rounded-lg border border-border/60 bg-card/40 p-4">
+    <section className="border-t border-border pt-4">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
           <h4 className="text-sm font-semibold text-foreground">
@@ -180,7 +180,7 @@ export function DailyIntensityGrid({
   const t = useTranslate()
   const intlLocale = useIntlLocale()
   return (
-    <section className="rounded-lg border border-border/60 bg-card/40 p-4">
+    <section className="@container border-t border-border pt-4">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
           <h4 className="text-sm font-semibold text-foreground">
@@ -202,7 +202,7 @@ export function DailyIntensityGrid({
       </div>
 
       <div
-        className="grid grid-cols-[repeat(14,minmax(0,1fr))] gap-1 sm:grid-cols-[repeat(21,minmax(0,1fr))]"
+        className="grid grid-cols-[repeat(14,minmax(0,1fr))] gap-1 @min-[360px]:grid-cols-[repeat(21,minmax(0,1fr))]"
         aria-label={t(
           'auto.components.stats.usage.overview.sections.52d9221dc0',
           'Recent token activity heatmap'
@@ -272,7 +272,7 @@ export function ProviderUsageRow({
   const statusVariant = provider.enabled ? 'secondary' : 'outline'
 
   return (
-    <div className="rounded-lg border border-border/60 bg-card/40 p-3">
+    <div className="border-t border-border py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-2">

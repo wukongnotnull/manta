@@ -33,7 +33,7 @@ export function DevinUsageDetails({
       <CodexUsageDailyChart daily={daily} />
 
       {dimensions.length > 0 ? (
-        <section className="rounded-lg border border-border/60 bg-card/30 p-4">
+        <section className="border-t border-border pt-4">
           <h4 className="text-sm font-semibold text-foreground">
             {t('auto.components.stats.DevinUsagePane.dimensionsTitle', 'Server-reported usage')}
           </h4>
@@ -47,7 +47,7 @@ export function DevinUsageDetails({
             {dimensions.map((dimension) => (
               <div
                 key={dimension.uid || `${dimension.groupTitle}:${dimension.label}`}
-                className="rounded-md border border-border/50 bg-card/40 px-3 py-2"
+                className="py-1"
               >
                 <p className="truncate text-xs text-muted-foreground">{dimension.label}</p>
                 <p className="mt-0.5 text-sm font-medium text-foreground">
@@ -61,7 +61,7 @@ export function DevinUsageDetails({
         </section>
       ) : null}
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-4 xl:grid-cols-2">
         <UsageBreakdownSection
           title={t('auto.components.stats.OpenCodeUsagePane.040c044d39', 'By model')}
           topLabel={t('auto.components.stats.OpenCodeUsagePane.a15206a63a', 'Top model:')}

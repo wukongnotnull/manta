@@ -185,8 +185,8 @@ export function UsageOverviewPane(): React.JSX.Element {
   }
 
   return (
-    <div className="space-y-4" data-testid="usage-overview-pane">
-      <section className="@container rounded-lg border border-border/60 bg-card/30 p-4">
+    <div className="space-y-6" data-testid="usage-overview-pane">
+      <section className="@container">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <h3 className="text-sm font-semibold text-foreground">
@@ -229,7 +229,7 @@ export function UsageOverviewPane(): React.JSX.Element {
         </div>
 
         {allProvidersKnown && !overview.hasAnyEnabledProvider ? (
-          <div className="mt-4 rounded-lg border border-dashed border-border/60 bg-card/30 px-4 py-5">
+          <div className="mt-4 border-t border-border pt-4">
             <div className="max-w-xl space-y-3">
               <div>
                 <h4 className="text-sm font-semibold text-foreground">
@@ -326,14 +326,14 @@ export function UsageOverviewPane(): React.JSX.Element {
             </div>
 
             {!overview.hasAnyData && allProvidersKnown ? (
-              <div className="mt-4 rounded-lg border border-dashed border-border/60 bg-card/30 px-4 py-5 text-sm text-muted-foreground">
+              <div className="mt-4 border-t border-border py-3 text-xs text-muted-foreground">
                 {t(
                   'auto.components.stats.UsageOverviewPane.noLocalUsageYet',
                   'No local Claude, Codex, Devin, OpenCode, or Muse usage found yet. The overview will populate after the next agent session writes token logs.'
                 )}
               </div>
             ) : overview.hasAnyData ? (
-              <div className="mt-4 grid gap-4 @min-[580px]:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+              <div className="mt-4 grid gap-x-6 gap-y-4 @min-[580px]:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
                 <DailyIntensityGrid days={recentDays} bestDay={overview.bestDay} />
                 <TokenMixBar overview={overview} />
               </div>
@@ -367,7 +367,7 @@ export function UsageOverviewPane(): React.JSX.Element {
             })}
           </Badge>
         </div>
-        <div className="grid gap-3 @min-[580px]:grid-cols-2">
+        <div className="grid gap-x-6 @min-[580px]:grid-cols-2">
           {overview.providers.map((provider) => (
             <ProviderUsageRow
               key={provider.id}

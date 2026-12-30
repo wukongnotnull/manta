@@ -126,241 +126,247 @@ const SelectedRepositoryActionRows = memo(
             'Action recipes'
           )}
         </Label>
-        {SOURCE_CONTROL_ACTION_IDS.map((actionId) => {
-          const hasOverride = hasOwnActionOverride(repoAi.actionOverrides, actionId)
-          const override = repoAi.actionOverrides?.[actionId]
-          const inheritedTemplate = resolveSourceControlActionCommandTemplate(
-            source.actions,
-            actionId
-          )
-          const inheritedAgentArgs = readInheritedAgentArgs(source, actionId)
-          const templateValue =
-            hasOverride && typeof override?.commandInputTemplate === 'string'
-              ? override.commandInputTemplate
-              : ''
-          const agentArgsValue =
-            hasOverride && typeof override?.agentArgs === 'string' ? override.agentArgs : ''
-          const recipe = recipes.get(actionId)!
-          const effectiveAgent = recipe.agentId
-          const selectedAgent =
-            effectiveAgent && !isCustomAgentId(effectiveAgent) ? effectiveAgent : null
-          const isLaunchAction = !SOURCE_CONTROL_TEXT_ACTION_ID_SET.has(actionId)
-          const actual = isLaunchAction
-            ? sourceControlActionAgentPreview(observation, selectedAgent)
-            : nativeDetectedAgents === null
-              ? { status: 'pending' as const }
-              : {
-                  status: 'ready' as const,
-                  agent: pickSourceControlLaunchAgent({
-                    savedAgent: selectedAgent,
-                    defaultAgent: defaultTuiAgent,
-                    detectedAgents: nativeDetectedAgents,
-                    disabledAgents
-                  })
-                }
-          const pickerAgent =
-            effectiveAgent || actual.status === 'pending'
-              ? resolveAgentArgsPlaceholderAgent(
-                  effectiveAgent,
-                  source,
-                  actionId,
-                  isLaunchAction ? observation.preferences.defaultTuiAgent : defaultTuiAgent
-                )
-              : actual.agent
-          const agentArgsPlaceholder =
-            hasOverride && agentArgsValue
-              ? ''
-              : (pickerAgent
-                  ? sourceControlActionExecutionArgs(recipe, pickerAgent)
-                  : inheritedAgentArgs) ||
-                (isLaunchAction ? '' : SOURCE_CONTROL_AGENT_ARGS_PLACEHOLDER)
-          const agentWarningText = getSourceControlActionAgentWarningText(
-            actionId,
-            effectiveAgent,
-            t
-          )
-          const agentSupportText = getSourceControlActionAgentSupportText(actionId, t)
-          const actionDirty = actionDirtyById[actionId]
-          const isSavingAction = savingActionIds[actionId] === true
-          const sectionId = getRepositorySourceControlAiActionRecipeSectionId(repoId, actionId)
-          return (
-            <div
-              key={actionId}
-              id={sectionId}
-              data-settings-section={sectionId}
-              className="scroll-mt-8 space-y-3 rounded-md border border-border px-3 py-3"
-            >
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div className="min-w-0 space-y-0.5">
-                  <p className="text-xs font-medium text-foreground">
-                    {getSourceControlActionLabel(actionId, t)}
-                  </p>
-                  <p className="text-[11px] text-muted-foreground">
-                    {getActionDescriptions()[actionId]}
-                  </p>
-                  <div className="flex flex-wrap gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
-                    <span>{actionScopeLabel(hasOverride, t)}</span>
-                    <span>
-                      {commandTemplateStateLabel({ hasOverride, inheritedTemplate, actionId }, t)}
-                    </span>
-                    <span>{agentArgsStateLabel({ recipe, agent: pickerAgent, override }, t)}</span>
+        <div className="divide-y divide-border border-t border-border">
+          {SOURCE_CONTROL_ACTION_IDS.map((actionId) => {
+            const hasOverride = hasOwnActionOverride(repoAi.actionOverrides, actionId)
+            const override = repoAi.actionOverrides?.[actionId]
+            const inheritedTemplate = resolveSourceControlActionCommandTemplate(
+              source.actions,
+              actionId
+            )
+            const inheritedAgentArgs = readInheritedAgentArgs(source, actionId)
+            const templateValue =
+              hasOverride && typeof override?.commandInputTemplate === 'string'
+                ? override.commandInputTemplate
+                : ''
+            const agentArgsValue =
+              hasOverride && typeof override?.agentArgs === 'string' ? override.agentArgs : ''
+            const recipe = recipes.get(actionId)!
+            const effectiveAgent = recipe.agentId
+            const selectedAgent =
+              effectiveAgent && !isCustomAgentId(effectiveAgent) ? effectiveAgent : null
+            const isLaunchAction = !SOURCE_CONTROL_TEXT_ACTION_ID_SET.has(actionId)
+            const actual = isLaunchAction
+              ? sourceControlActionAgentPreview(observation, selectedAgent)
+              : nativeDetectedAgents === null
+                ? { status: 'pending' as const }
+                : {
+                    status: 'ready' as const,
+                    agent: pickSourceControlLaunchAgent({
+                      savedAgent: selectedAgent,
+                      defaultAgent: defaultTuiAgent,
+                      detectedAgents: nativeDetectedAgents,
+                      disabledAgents
+                    })
+                  }
+            const pickerAgent =
+              effectiveAgent || actual.status === 'pending'
+                ? resolveAgentArgsPlaceholderAgent(
+                    effectiveAgent,
+                    source,
+                    actionId,
+                    isLaunchAction ? observation.preferences.defaultTuiAgent : defaultTuiAgent
+                  )
+                : actual.agent
+            const agentArgsPlaceholder =
+              hasOverride && agentArgsValue
+                ? ''
+                : (pickerAgent
+                    ? sourceControlActionExecutionArgs(recipe, pickerAgent)
+                    : inheritedAgentArgs) ||
+                  (isLaunchAction ? '' : SOURCE_CONTROL_AGENT_ARGS_PLACEHOLDER)
+            const agentWarningText = getSourceControlActionAgentWarningText(
+              actionId,
+              effectiveAgent,
+              t
+            )
+            const agentSupportText = getSourceControlActionAgentSupportText(actionId, t)
+            const actionDirty = actionDirtyById[actionId]
+            const isSavingAction = savingActionIds[actionId] === true
+            const sectionId = getRepositorySourceControlAiActionRecipeSectionId(repoId, actionId)
+            return (
+              <div
+                key={actionId}
+                id={sectionId}
+                data-settings-section={sectionId}
+                className="scroll-mt-8 space-y-3 py-4"
+              >
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="min-w-0 space-y-0.5">
+                    <p className="text-xs font-medium text-foreground">
+                      {getSourceControlActionLabel(actionId, t)}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">
+                      {getActionDescriptions()[actionId]}
+                    </p>
+                    <div className="flex flex-wrap gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
+                      <span>{actionScopeLabel(hasOverride, t)}</span>
+                      <span>
+                        {commandTemplateStateLabel({ hasOverride, inheritedTemplate, actionId }, t)}
+                      </span>
+                      <span>
+                        {agentArgsStateLabel({ recipe, agent: pickerAgent, override }, t)}
+                      </span>
+                    </div>
+                  </div>
+                  <Select
+                    value={hasOverride ? ACTION_MODE_OVERRIDE : ACTION_MODE_INHERIT}
+                    onValueChange={(value) => {
+                      const scope = draftScopes.get(actionId)
+                      if (scope) {
+                        invalidateAgentPickerDrafts(scope)
+                      }
+                      onActionModeChange(actionId, value)
+                    }}
+                  >
+                    <SelectTrigger
+                      aria-label={getSourceControlActionLabel(actionId, t)}
+                      size="sm"
+                      className="h-auto! max-w-full text-left whitespace-normal shrink-0 sm:max-w-[45%]"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value={ACTION_MODE_INHERIT}>
+                        {t(
+                          'auto.components.settings.RepositorySourceControlAiActionRows.403876bb48',
+                          'Use global'
+                        )}
+                      </SelectItem>
+                      <SelectItem value={ACTION_MODE_OVERRIDE}>
+                        {t(
+                          'auto.components.settings.RepositorySourceControlAiActionRows.1cd88d470a',
+                          'Customize'
+                        )}
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="grid min-w-0 grid-cols-1 items-start gap-3">
+                  <div className="space-y-2">
+                    <Label className="text-[11px] text-muted-foreground">
+                      {t(
+                        'auto.components.settings.RepositorySourceControlAiActionRows.f4310cf63f',
+                        'Agent'
+                      )}
+                    </Label>
+                    {isLaunchAction ? (
+                      <SourceControlActionAgentPickerView
+                        draftScope={draftScopes.get(actionId)}
+                        agent={selectedAgent}
+                        surface={recipe.surface}
+                        cli={observation.selectionFor(selectedAgent, recipe.surface).cli}
+                        observation={observation}
+                        canSaveSurface={canSaveSurface}
+                        disabled={!hasOverride || isSavingAction}
+                        selection={selections.get(actionId)}
+                        onSetupPick={(selection, previous, argumentsAuthored) =>
+                          onActionLaunchPreferencesChange(
+                            actionId,
+                            selection.source.authoredPreferences,
+                            argumentsAuthored ||
+                              selection.current.agentArgs !== previous.current.agentArgs
+                              ? selection.current.agentArgs
+                              : undefined,
+                            selection.current.argumentChoices !== previous.current.argumentChoices
+                              ? (selection.current.argumentChoices ?? null)
+                              : undefined
+                          )
+                        }
+                        onPick={(agent, choice) =>
+                          onActionAgentChange(actionId, agent ?? DEFAULT_AGENT_VALUE, choice)
+                        }
+                      />
+                    ) : (
+                      <SourceControlTextActionAgentPicker
+                        actionId={actionId}
+                        agent={effectiveAgent ?? null}
+                        source={source}
+                        repoId={repoId}
+                        repoAi={repoAi}
+                        draft={{
+                          ...readActionRecipeTextDraft(repoAi, actionId),
+                          modelEdits: actionTextDrafts?.[actionId]?.modelEdits,
+                          commandInputTemplate: templateValue,
+                          agentArgs: override?.agentArgs ?? recipe.agentArgs ?? ''
+                        }}
+                        draftScope={draftScopes.get(actionId)}
+                        disabled={!hasOverride || isSavingAction}
+                        onAgentChange={(value) => onActionAgentChange(actionId, value)}
+                        onChange={(choice, agentArgs, edits) =>
+                          onActionTextModelChoice?.(actionId, choice, agentArgs, edits)
+                        }
+                        writeSourceControlAiSettings={writeSourceControlAiSettings}
+                      />
+                    )}
+                    {agentWarningText ? (
+                      <p className="text-[11px] text-destructive">{agentWarningText}</p>
+                    ) : agentSupportText ? (
+                      <p className="text-[11px] text-muted-foreground">{agentSupportText}</p>
+                    ) : null}
+                  </div>
+                  <div className="flex min-w-0 flex-wrap items-start gap-3">
+                    {!isLaunchAction ? (
+                      <SourceControlActionOptionField
+                        label={t('auto.components.settings.AgentsPane.cfb3f35775', 'Arguments')}
+                        controlId={`${sectionId}-arguments`}
+                      >
+                        <Input
+                          id={`${sectionId}-arguments`}
+                          value={agentArgsValue}
+                          onChange={(event) =>
+                            onActionAgentArgsChange(actionId, event.target.value)
+                          }
+                          disabled={!hasOverride}
+                          placeholder={agentArgsPlaceholder}
+                          spellCheck={false}
+                          className="h-8 font-mono text-xs disabled:cursor-not-allowed disabled:bg-muted/40"
+                        />
+                      </SourceControlActionOptionField>
+                    ) : null}
+                  </div>
+                  <div className="space-y-2">
+                    <Label variant="settings" htmlFor={`${sectionId}-command-template`}>
+                      {t(
+                        'auto.components.settings.RepositorySourceControlAiActionRows.548a6e1281',
+                        'Command template'
+                      )}
+                    </Label>
+                    <textarea
+                      id={`${sectionId}-command-template`}
+                      rows={3}
+                      value={templateValue}
+                      onChange={(event) => onActionTemplateChange(actionId, event.target.value)}
+                      disabled={!hasOverride}
+                      placeholder={inheritedTemplate}
+                      spellCheck={false}
+                      className="w-full resize-y rounded-lg bg-control-field px-2.5 py-2 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground focus-visible:shadow-control-focus disabled:cursor-not-allowed disabled:bg-muted/40"
+                    />
+                    <SourceControlActionVariableChips
+                      actionId={actionId}
+                      disabled={!hasOverride}
+                      onInsert={(variable) => onAppendVariable(actionId, variable)}
+                    />
                   </div>
                 </div>
-                <Select
-                  value={hasOverride ? ACTION_MODE_OVERRIDE : ACTION_MODE_INHERIT}
-                  onValueChange={(value) => {
-                    const scope = draftScopes.get(actionId)
-                    if (scope) {
-                      invalidateAgentPickerDrafts(scope)
-                    }
-                    onActionModeChange(actionId, value)
-                  }}
-                >
-                  <SelectTrigger
-                    aria-label={getSourceControlActionLabel(actionId, t)}
-                    size="sm"
-                    className="h-auto! max-w-full text-left whitespace-normal shrink-0 sm:max-w-[45%]"
-                  >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={ACTION_MODE_INHERIT}>
-                      {t(
-                        'auto.components.settings.RepositorySourceControlAiActionRows.403876bb48',
-                        'Use global'
-                      )}
-                    </SelectItem>
-                    <SelectItem value={ACTION_MODE_OVERRIDE}>
-                      {t(
-                        'auto.components.settings.RepositorySourceControlAiActionRows.1cd88d470a',
-                        'Customize'
-                      )}
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="grid min-w-0 grid-cols-1 items-start gap-3">
-                <div className="space-y-2">
-                  <Label className="text-[11px] text-muted-foreground">
-                    {t(
-                      'auto.components.settings.RepositorySourceControlAiActionRows.f4310cf63f',
-                      'Agent'
-                    )}
-                  </Label>
-                  {isLaunchAction ? (
-                    <SourceControlActionAgentPickerView
-                      draftScope={draftScopes.get(actionId)}
-                      agent={selectedAgent}
-                      surface={recipe.surface}
-                      cli={observation.selectionFor(selectedAgent, recipe.surface).cli}
-                      observation={observation}
-                      canSaveSurface={canSaveSurface}
-                      disabled={!hasOverride || isSavingAction}
-                      selection={selections.get(actionId)}
-                      onSetupPick={(selection, previous, argumentsAuthored) =>
-                        onActionLaunchPreferencesChange(
-                          actionId,
-                          selection.source.authoredPreferences,
-                          argumentsAuthored ||
-                            selection.current.agentArgs !== previous.current.agentArgs
-                            ? selection.current.agentArgs
-                            : undefined,
-                          selection.current.argumentChoices !== previous.current.argumentChoices
-                            ? (selection.current.argumentChoices ?? null)
-                            : undefined
-                        )
+                {hasOverride ? (
+                  <RepositorySourceControlAiActionSaveControls
+                    actionDirty={actionDirty}
+                    isSavingAction={isSavingAction}
+                    onDiscard={() => {
+                      const scope = draftScopes.get(actionId)
+                      if (scope) {
+                        invalidateAgentPickerDrafts(scope)
                       }
-                      onPick={(agent, choice) =>
-                        onActionAgentChange(actionId, agent ?? DEFAULT_AGENT_VALUE, choice)
-                      }
-                    />
-                  ) : (
-                    <SourceControlTextActionAgentPicker
-                      actionId={actionId}
-                      agent={effectiveAgent ?? null}
-                      source={source}
-                      repoId={repoId}
-                      repoAi={repoAi}
-                      draft={{
-                        ...readActionRecipeTextDraft(repoAi, actionId),
-                        modelEdits: actionTextDrafts?.[actionId]?.modelEdits,
-                        commandInputTemplate: templateValue,
-                        agentArgs: override?.agentArgs ?? recipe.agentArgs ?? ''
-                      }}
-                      draftScope={draftScopes.get(actionId)}
-                      disabled={!hasOverride || isSavingAction}
-                      onAgentChange={(value) => onActionAgentChange(actionId, value)}
-                      onChange={(choice, agentArgs, edits) =>
-                        onActionTextModelChoice?.(actionId, choice, agentArgs, edits)
-                      }
-                      writeSourceControlAiSettings={writeSourceControlAiSettings}
-                    />
-                  )}
-                  {agentWarningText ? (
-                    <p className="text-[11px] text-destructive">{agentWarningText}</p>
-                  ) : agentSupportText ? (
-                    <p className="text-[11px] text-muted-foreground">{agentSupportText}</p>
-                  ) : null}
-                </div>
-                <div className="flex min-w-0 flex-wrap items-start gap-3">
-                  {!isLaunchAction ? (
-                    <SourceControlActionOptionField
-                      label={t('auto.components.settings.AgentsPane.cfb3f35775', 'Arguments')}
-                      controlId={`${sectionId}-arguments`}
-                    >
-                      <Input
-                        id={`${sectionId}-arguments`}
-                        value={agentArgsValue}
-                        onChange={(event) => onActionAgentArgsChange(actionId, event.target.value)}
-                        disabled={!hasOverride}
-                        placeholder={agentArgsPlaceholder}
-                        spellCheck={false}
-                        className="h-8 font-mono text-xs disabled:cursor-not-allowed disabled:bg-muted/40"
-                      />
-                    </SourceControlActionOptionField>
-                  ) : null}
-                </div>
-                <div className="space-y-2">
-                  <Label variant="settings" htmlFor={`${sectionId}-command-template`}>
-                    {t(
-                      'auto.components.settings.RepositorySourceControlAiActionRows.548a6e1281',
-                      'Command template'
-                    )}
-                  </Label>
-                  <textarea
-                    id={`${sectionId}-command-template`}
-                    rows={3}
-                    value={templateValue}
-                    onChange={(event) => onActionTemplateChange(actionId, event.target.value)}
-                    disabled={!hasOverride}
-                    placeholder={inheritedTemplate}
-                    spellCheck={false}
-                    className="w-full resize-y rounded-lg bg-control-field px-2.5 py-2 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground focus-visible:shadow-control-focus disabled:cursor-not-allowed disabled:bg-muted/40"
+                      onActionDiscard(actionId)
+                    }}
+                    onSave={() => onActionSave(actionId)}
                   />
-                  <SourceControlActionVariableChips
-                    actionId={actionId}
-                    disabled={!hasOverride}
-                    onInsert={(variable) => onAppendVariable(actionId, variable)}
-                  />
-                </div>
+                ) : null}
               </div>
-              {hasOverride ? (
-                <RepositorySourceControlAiActionSaveControls
-                  actionDirty={actionDirty}
-                  isSavingAction={isSavingAction}
-                  onDiscard={() => {
-                    const scope = draftScopes.get(actionId)
-                    if (scope) {
-                      invalidateAgentPickerDrafts(scope)
-                    }
-                    onActionDiscard(actionId)
-                  }}
-                  onSave={() => onActionSave(actionId)}
-                />
-              ) : null}
-            </div>
-          )
-        })}
+            )
+          })}
+        </div>
       </div>
     )
   },

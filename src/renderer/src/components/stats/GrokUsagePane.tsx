@@ -46,10 +46,7 @@ export function GrokUsagePane(): React.JSX.Element {
 
   if (!grokAuthConfigured) {
     return (
-      <div
-        className="rounded-lg border border-border/60 bg-card/40 p-4"
-        data-testid="grok-usage-pane"
-      >
+      <div data-testid="grok-usage-pane">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-2">
             <h3 className="text-sm font-semibold text-foreground">{paneTitle}</h3>
@@ -83,10 +80,7 @@ export function GrokUsagePane(): React.JSX.Element {
   const isFetching = isRefreshing || grok?.status === 'fetching'
 
   return (
-    <div
-      className="space-y-4 rounded-lg border border-border/60 bg-card/30 p-4"
-      data-testid="grok-usage-pane"
-    >
+    <div className="space-y-4" data-testid="grok-usage-pane">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <h3 className="text-sm font-semibold text-foreground">{paneTitle}</h3>
@@ -138,10 +132,10 @@ export function GrokUsagePane(): React.JSX.Element {
       </div>
 
       {grok?.usageMetadata?.authProvenance ? (
-        <p className="px-1 text-xs text-muted-foreground">{grok.usageMetadata.authProvenance}</p>
+        <p className="text-xs text-muted-foreground">{grok.usageMetadata.authProvenance}</p>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-2 px-1">
+      <div className="flex flex-wrap items-center gap-2">
         <Button
           variant="ghost"
           size="sm"

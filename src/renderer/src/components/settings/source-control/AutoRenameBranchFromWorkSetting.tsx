@@ -191,7 +191,7 @@ export function AutoRenameBranchFromWorkSetting({
         </CollapsibleTrigger>
         {/* Mounted while closed so a settings jump can find and reveal the template. */}
         <Collapse open={advancedOpen} keepMounted>
-          <div className="mt-2 space-y-3 rounded-md border border-border/60 bg-muted/20 px-3 py-3">
+          <div className="mt-2">
             <div id={AUTO_RENAME_BRANCH_TEMPLATE_SETTING_ID} className="space-y-2">
               <div className="space-y-0.5">
                 <Label htmlFor="git-auto-rename-branch-name-template">
@@ -314,7 +314,7 @@ function BuiltInBranchNamePromptLink({
         className="w-[520px] max-w-[calc(100vw-2rem)] p-3"
       >
         <div>
-          <pre className="scrollbar-sleek max-h-72 overflow-auto whitespace-pre-wrap rounded-md border border-border bg-background px-3 py-2 font-mono text-[11px] leading-relaxed text-muted-foreground">
+          <pre className="scrollbar-sleek max-h-72 overflow-auto whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-muted-foreground">
             {BUILT_IN_BRANCH_NAME_PROMPT}
           </pre>
         </div>

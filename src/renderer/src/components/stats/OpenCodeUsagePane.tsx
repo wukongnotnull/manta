@@ -213,7 +213,7 @@ export function OpenCodeUsagePane(): React.JSX.Element {
             icon={<Coins className="size-4" />}
           />
         </div>
-        <p className="px-1 text-xs text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           {t(
             'auto.components.stats.OpenCodeUsagePane.e5bb23d85e',
             'Cost comes from the local OpenCode database when the assistant message recorded one.'

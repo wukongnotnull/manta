@@ -215,7 +215,7 @@ export function DevinUsagePane(): React.JSX.Element {
             icon={<Sigma className="size-4" />}
           />
         </div>
-        <p className="px-1 text-xs text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           {t(
             'auto.components.stats.DevinUsagePane.noCostNote',
             'Devin session logs record tokens but not cost, so no cost estimate is shown.'
