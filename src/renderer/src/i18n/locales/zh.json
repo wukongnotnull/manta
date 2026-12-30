@@ -21947,7 +21947,6 @@
         "filesEmptyBody": "在文件树中选择一个文件，或点击对话中的文件路径。",
         "binaryFile": "此文件无法以文本形式显示。",
         "fileTruncated": "仅显示大文件的开头部分。",
-        "previewTabName": "{{name}}，预览",
         "keepOpen": "保持打开",
         "copy": "复制",
         "copyAbsolutePath": "绝对路径",

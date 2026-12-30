@@ -1,4 +1,3 @@
-import { File } from '@phosphor-icons/react'
 import type { ComponentType } from 'react'
 import { basename } from '@/lib/path'
 import type { useTranslate } from '@/i18n/use-translate'
@@ -29,18 +28,16 @@ export function resolveDockZoneTabMeta(
   file: NativeChatSidePanelTabFile | null,
   t: ReturnType<typeof useTranslate>
 ): DockZoneTabMeta {
-  const isOpenedFile = tab.kind === 'files' && file !== null
-  const icon = isOpenedFile ? File : NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[tab.kind]
-  const iconKey = isOpenedFile ? 'opened-file' : tab.kind
-  const label = file
-    ? (file.label ?? (file.path ? basename(file.path) : nativeChatSidePanelKindLabel(t, tab.kind)))
-    : nativeChatSidePanelKindLabel(t, tab.kind)
-  const preview = isOpenedFile && !file.kept
+  const icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[tab.kind]
+  const iconKey = tab.kind
+  const label =
+    tab.kind === 'files'
+      ? nativeChatSidePanelKindLabel(t, tab.kind)
+      : (file?.label ??
+        (file?.path ? basename(file.path) : nativeChatSidePanelKindLabel(t, tab.kind)))
+  const preview = false
   const dirty = file?.dirty === true
-  const name = preview
-    ? t('components.native-chat.sidePanel.previewTabName', '{{name}}, preview', { name: label })
-    : label
-  return { icon, iconKey, label, name, preview, dirty }
+  return { icon, iconKey, label, name: label, preview, dirty }
 }
 
 /**

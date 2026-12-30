@@ -23045,7 +23045,6 @@
         "filesEmptyBody": "在檔案樹中選擇一個檔案。",
         "binaryFile": "此檔案無法以文字形式顯示。",
         "fileTruncated": "僅顯示大型檔案的開頭部分。",
-        "previewTabName": "{{name}}，預覽",
         "keepOpen": "保持開啟",
         "copy": "複製",
         "copyAbsolutePath": "絕對路徑",

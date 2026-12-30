@@ -25701,7 +25701,6 @@
         "filesEmptyBody": "Pick a file in the tree, or click a file path in the conversation.",
         "binaryFile": "This file can’t be shown as text.",
         "fileTruncated": "Showing the start of a large file.",
-        "previewTabName": "{{name}}, preview",
         "keepOpen": "Keep open",
         "copy": "Copy",
         "copyAbsolutePath": "Absolute path",
