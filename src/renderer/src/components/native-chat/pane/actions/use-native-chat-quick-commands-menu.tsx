@@ -106,7 +106,7 @@ function NativeChatQuickCommandsMenuItems({
   }
   return (
     <TerminalQuickCommandsSubmenu
-      contentClassName={mode === 'chat-context' ? 'native-chat-action-menu' : undefined}
+      chatContext={mode === 'chat-context'}
       hosts={visibleHosts}
       hostLoadFailed={remoteHostLoadFailed}
       hostOwnershipPending={remoteHostPending}

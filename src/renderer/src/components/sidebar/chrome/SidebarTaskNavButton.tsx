@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import { EyeSlash as EyeOff, List } from '@phosphor-icons/react'
@@ -51,14 +52,15 @@ function TaskProviderShortcut({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <button
+        <Button
           type="button"
           onClick={onOpen}
-          className="grid size-5 place-items-center rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
+          variant="ghost-muted"
+          size="icon-xxs"
           aria-label={label}
         >
           {children}
-        </button>
+        </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>
         {label}

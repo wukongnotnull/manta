@@ -269,7 +269,8 @@ export function useNativeChatContextMenu({
         )}
         <DropdownMenuContent
           data-native-chat-context-menu=""
-          className="native-chat-action-menu min-w-[196px]"
+          data-native-chat-action-menu=""
+          className="min-w-[196px]"
           sideOffset={0}
           align="start"
           onCloseAutoFocus={(event) => {

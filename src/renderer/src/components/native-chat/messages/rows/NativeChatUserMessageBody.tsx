@@ -38,12 +38,15 @@ export function NativeChatUserMessageBody({
         structured={structuredAttachments}
         runtimeContext={runtimeContext}
         stagedScope={stagedScope}
-        renderText={(body) =>
-          splitQuotes(body).map((text, index) =>
-            typeof text !== 'string' ? (
-              <SelectionQuoteCard key={index} quote={text} />
+        renderText={(body) => {
+          let offset = 0
+          return splitQuotes(body).map((text) => {
+            const key = offset
+            offset += typeof text === 'string' ? text.length : text.token.length
+            return typeof text !== 'string' ? (
+              <SelectionQuoteCard key={key} quote={text} />
             ) : !text.trim() ? null : (
-              <div key={index} data-native-chat-quote-source="">
+              <div key={key} data-native-chat-quote-source="">
                 <NativeChatMarkdown
                   rowKey={messageId}
                   data-native-chat-find-entry={messageId}
@@ -55,8 +58,8 @@ export function NativeChatUserMessageBody({
                 />
               </div>
             )
-          )
-        }
+          })
+        }}
       />
     </NativeChatUserMessageFold>
   )

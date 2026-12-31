@@ -79,7 +79,7 @@ export function SidebarSettingsHelpMenu({
         align="start"
         trigger={
           <Button
-            variant="ghost"
+            variant="ghost-muted"
             size="icon-xs"
             type="button"
             aria-label={
@@ -91,7 +91,7 @@ export function SidebarSettingsHelpMenu({
                   ].join(' ')
                 : help
             }
-            className="relative text-muted-foreground"
+            className="relative"
           >
             <CircleHelp className="size-3.5" />
             {status.state === 'downloading' ? (

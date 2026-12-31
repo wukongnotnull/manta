@@ -202,9 +202,6 @@ export function HelpMenuItems({
             onPointerDown={handleCheckForUpdatesPointerDown}
             onSelect={handleCheckForUpdates}
             title={action === 'check' || action === 'retryCheck' ? getUpdateCheckHint() : hint}
-            className={
-              ready ? 'text-brand-clay focus:text-brand-clay' : 'data-[disabled]:opacity-100'
-            }
           >
             <Icon
               className={
@@ -213,9 +210,11 @@ export function HelpMenuItems({
                   : 'size-3.5'
               }
             />
-            <span aria-live="polite">{updateMenuLabel(action, t)}</span>
-            <DropdownMenuShortcut className="min-w-0 truncate tabular-nums" title={hint}>
-              {hint}
+            <span className={ready ? 'text-brand-clay' : undefined} aria-live="polite">
+              {updateMenuLabel(action, t)}
+            </span>
+            <DropdownMenuShortcut className="min-w-0" title={hint}>
+              <span className="block truncate tabular-nums">{hint}</span>
             </DropdownMenuShortcut>
           </DropdownMenuItem>
           {notes && (

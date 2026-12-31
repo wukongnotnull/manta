@@ -3052,7 +3052,6 @@
         "update": "Update",
         "retry": "Wiederholen",
         "skipDelay": "Verzögerung überspringen",
-        "restart": "Neu starten",
         "checkForUpdates": "Nach Updates suchen"
       },
       "channel": {
@@ -3564,7 +3563,6 @@
     }
   },
   "menu": {
-    "checkForUpdates": "Nach Updates suchen…",
     "settings": "Einstellungen",
     "exploreOrca": "Orca erkunden",
     "reportCrash": "Absturz melden…",
@@ -5290,7 +5288,6 @@
         "c996e2962c": "Unterhaltung",
         "b3c156dd51": "Aktualisieren",
         "9bfb4a24d7": "von",
-        "30c97083c2": "Details zum GitLab-Arbeitselement",
         "e089f62594": "MR !{{value0}} gemergt",
         "865ea2703e": "MR !{{value0}} erneut geöffnet",
         "9b11cd233f": "MR !{{value0}} geschlossen",
@@ -5308,7 +5305,6 @@
         "f23ea85341": "erledigt",
         "6de8ce0cc6": "{{value0}} erforderlich",
         "22511537d2": "Genehmigt",
-        "3a051b8ade": "Arbeitselement",
         "32f8bef818": "Keine Protokollausgabe.",
         "4168eb2c51": "Erledigen",
         "commentTooLarge": "Der Kommentar ist zu groß, um ihn sicher zu senden.",
@@ -5333,7 +5329,6 @@
         "51bed73f88": "Keine Priorität",
         "7a96985ca0": "Schließen",
         "76513c7898": "Vorschau des Jira-Issues schließen",
-        "857bd2f88f": "Das ausgewählte Issue in der Vorschau anzeigen, bearbeiten und die Arbeit daran starten.",
         "0cc62bd690": "Prompt kopieren",
         "80efa101c5": "Vorgeschlagenen Branch-Namen kopieren",
         "38839801e8": "Schlüssel kopieren",
@@ -5342,7 +5337,6 @@
         "fa132c8aed": "Der Kommentar konnte nicht hinzugefügt werden.",
         "ea21952aa3": "Das Jira-Issue konnte nicht aktualisiert werden.",
         "666cfdd835": "Unbekannt",
-        "ef21405c6d": "Jira-Issue",
         "commentTooLarge": "Der Kommentar ist zu groß, um ihn sicher zu senden."
       },
       "Landing": {
@@ -5881,7 +5875,6 @@
         "8aba10579d": "Zuständige Personen",
         "d4c2830063": "GitLab-Arbeitselemente aktualisieren",
         "c679af7ad9": "Meine To-dos aktualisieren",
-        "dfd72673e7": "Die Projektauswahl konnte nicht gespeichert werden.",
         "b797bdd7c3": "Suche leeren",
         "jiraTextMatchesNotice": "Texttreffer werden angezeigt. Jira konnte diese Suche nicht als JQL ausführen.",
         "99c2755218": "Issues suchen oder JQL eingeben, z. B. project = ABC",
@@ -5896,7 +5889,6 @@
         "jiraSiteLabel": "Jira-Website",
         "d09b7631b7": "Die Jira-Website konnte nicht gewechselt werden.",
         "8029e2bd4d": "Ein Linear-Team zum Öffnen in Linear auswählen",
-        "609532fae7": "Die Standard-Aufgabenquelle konnte nicht gespeichert werden.",
         "4826fd1ad8": "Schließen · Esc",
         "1a06219d5c": "Aufgaben schließen",
         "3f594861a5": "Teamauswahl konnte nicht gespeichert werden.",
@@ -6057,8 +6049,6 @@
         "gitlabInvolvementEveryone": "Alle Personen",
         "gitlabInvolvementReviewing": "Als Reviewer",
         "gitlabViewTodos": "Meine Aufgaben",
-        "startWorkspaceFromMr": "Arbeitsbereich aus MR {{number}} starten",
-        "startWorkspaceFromIssue": "Arbeitsbereich aus Issue {{number}} starten",
         "shownCount_one": "{{count}} angezeigt",
         "shownCount_other": "{{count}} angezeigt",
         "linearProjectPlaceholder": "Projekt",
@@ -9424,8 +9414,6 @@
           "c86d83b5c3": "Neu",
           "1b5c41caee": "Manta Mobile",
           "f323383e9a": "Automatisierungen",
-          "c39ab10000": "Linear-Aufgaben öffnen",
-          "196c1b5362": "GitLab-Aufgaben öffnen",
           "fee535205b": "Aufgaben",
           "d599269755": "Aus der Seitenleiste ausblenden",
           "artifacts": "Artefakte",
@@ -9446,7 +9434,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Orca neu starten",
-          "29c56f30ee": "Nach Updates suchen",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Änderungsprotokoll",
           "cdc87f897e": "Dokumentation",
@@ -9455,7 +9442,6 @@
           "a428c25998": "Einstellungen",
           "2991a0106c": "Hilfe",
           "4e8f5710d3": "Orca konnte nicht neu gestartet werden.",
-          "5161eef55d": "Orca wird neu gestartet…",
           "c4f8e1b72a": "X",
           "docsPlanned": "Geplant"
         },
@@ -28630,7 +28616,6 @@
       "serveUpdateIncomplete": "Das Server-Update wurde nicht abgeschlossen: {{reason}}"
     },
     "automatic": {
-      "downloading": "Orca {{version}} wird heruntergeladen…",
       "installing": "Orca {{version}} wird installiert…",
       "restarting": "Orca wird automatisch neu gestartet."
     },

@@ -48,16 +48,27 @@ export function NativeChatSelectionQuote({
   composerRef: RefObject<NativeChatQuoteTarget | null>
   enabled: boolean
 }): React.JSX.Element {
-  const [reply, setReply] = useState<QuoteRequest | null>(null)
+  const [reply, setReply] = useState<{ request: QuoteRequest; name: string } | null>(null)
   if (reply && chat) {
-    return <SelectionReply request={reply} composerRef={composerRef} close={() => setReply(null)} />
+    return (
+      <SelectionReply
+        request={reply.request}
+        name={reply.name}
+        composerRef={composerRef}
+        close={() => setReply(null)}
+      />
+    )
   }
   return (
     <SelectionAddToChatPopover
       renderActions={
         chat
           ? (request, close) => (
-              <SelectionActions request={request} close={close} reply={() => setReply(request)} />
+              <SelectionActions
+                request={request}
+                close={close}
+                reply={() => setReply({ request, name: composerRef.current?.agentLabel ?? '' })}
+              />
             )
           : undefined
       }

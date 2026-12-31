@@ -1,4 +1,4 @@
-.native-chat-action-menu {
+[data-native-chat-action-menu] {
   padding: 5px;
   border-radius: var(--radius-xl);
 

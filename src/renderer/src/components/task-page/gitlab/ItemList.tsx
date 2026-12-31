@@ -107,7 +107,7 @@ export function TaskPageGitLabItemList({
         ) : null}
         <div className="divide-y divide-border/50">
           {displayedGitLabItems.map((item) => (
-            // Why: div role="button" not a <button> — it nests an open-in-browser button, and button-in-button is invalid HTML.
+            // oxlint-disable-next-line manta/shared-controls -- This keyboard-accessible row contains independent workspace and browser buttons.
             <div
               role="button"
               tabIndex={0}

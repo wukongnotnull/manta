@@ -25,7 +25,13 @@ export function useGitHubNavigation() {
   const searches = useRef<Partial<Record<TabId, string>>>({})
   const scopes = useRef<Partial<Record<TabId, ReadonlySet<string>>>>({})
   const offsets = useRef<Partial<Record<TabId, number>>>({})
-  return { tab, setTab, searches, scopes, offsets }
+  function remember(search: string, scope: ReadonlySet<string>) {
+    if (tab === 'issues' || tab === 'prs') {
+      searches.current[tab] = search
+    }
+    scopes.current[tab] = scope
+  }
+  return { tab, setTab, searches, scopes, offsets, remember }
 }
 export function GitHubTasksHome({
   model,
@@ -58,10 +64,7 @@ export function GitHubTasksHome({
     if (next === tab) {
       return
     }
-    if (tab === 'issues' || tab === 'prs') {
-      searches.current[tab] = model.appliedTaskSearch
-    }
-    scopes.current[tab] = model.repoSelection
+    navigation.remember(model.appliedTaskSearch, model.repoSelection)
     setTab(next)
     model.setRepoSelection(scopes.current[next] ?? model.resolvedInitialSelection)
     if (next === 'boards') {

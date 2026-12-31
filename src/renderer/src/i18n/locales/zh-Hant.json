@@ -3104,7 +3104,6 @@
         "update": "更新",
         "retry": "重試",
         "skipDelay": "略過延遲",
-        "restart": "重新啟動",
         "checkForUpdates": "檢查更新"
       },
       "channel": {
@@ -3616,7 +3615,6 @@
     }
   },
   "menu": {
-    "checkForUpdates": "檢查更新...",
     "settings": "設定",
     "exploreOrca": "探索 Orca",
     "reportCrash": "傳送當機報告...",
@@ -5342,7 +5340,6 @@
         "c996e2962c": "對話",
         "b3c156dd51": "重新整理",
         "9bfb4a24d7": "由",
-        "30c97083c2": "GitLab 工作項詳細資訊",
         "e089f62594": "已合併 MR !{{value0}}",
         "865ea2703e": "已重新開啟 MR !{{value0}}",
         "9b11cd233f": "已關閉 MR !{{value0}}",
@@ -5360,7 +5357,6 @@
         "f23ea85341": "已解決",
         "6de8ce0cc6": "需要 {{value0}}",
         "22511537d2": "已核准",
-        "3a051b8ade": "工作項目",
         "32f8bef818": "無日誌輸出。",
         "4168eb2c51": "解決",
         "commentTooLarge": "留言過長，無法安全提交。",
@@ -5385,7 +5381,6 @@
         "51bed73f88": "無優先等級",
         "7a96985ca0": "關閉",
         "76513c7898": "關閉 Jira 議題預覽",
-        "857bd2f88f": "預覽、編輯並從選定的議題開始工作。",
         "0cc62bd690": "複製提示詞",
         "80efa101c5": "複製建議的分支名稱",
         "38839801e8": "複製議題代碼",
@@ -5394,7 +5389,6 @@
         "fa132c8aed": "新增留言失敗。",
         "ea21952aa3": "無法更新 Jira 議題。",
         "666cfdd835": "未知",
-        "ef21405c6d": "Jira 議題",
         "commentTooLarge": "留言過長，無法安全提交。"
       },
       "Landing": {
@@ -5933,7 +5927,6 @@
         "8aba10579d": "負責人",
         "d4c2830063": "重新整理 GitLab 工作項",
         "c679af7ad9": "重新整理我的待辦事項",
-        "dfd72673e7": "無法儲存專案選擇。",
         "b797bdd7c3": "清除搜尋",
         "jiraTextMatchesNotice": "正在顯示文字比對結果。Jira 無法將此搜尋作為 JQL 執行。",
         "99c2755218": "搜尋議題或輸入 JQL，例如 project = ABC",
@@ -5948,7 +5941,6 @@
         "jiraSiteLabel": "Jira 網站",
         "d09b7631b7": "切換 Jira 網站失敗。",
         "8029e2bd4d": "選擇一個 Linear 團隊以在 Linear 中開啟",
-        "609532fae7": "無法儲存預設任務來源。",
         "4826fd1ad8": "關閉 · Esc",
         "1a06219d5c": "關閉任務",
         "3f594861a5": "無法儲存團隊選擇。",
@@ -6109,8 +6101,6 @@
         "gitlabInvolvementEveryone": "所有人",
         "gitlabInvolvementReviewing": "審閱中",
         "gitlabViewTodos": "我的待辦事項",
-        "startWorkspaceFromMr": "從 MR {{number}} 啟動工作區",
-        "startWorkspaceFromIssue": "從議題 {{number}} 啟動工作區",
         "shownCount_other": "已顯示 {{count}} 項",
         "linearProjectPlaceholder": "專案",
         "labelCount_other": "{{count}} 個標籤",
@@ -9479,8 +9469,6 @@
           "c86d83b5c3": "新功能",
           "1b5c41caee": "Manta Mobile",
           "f323383e9a": "自動化",
-          "c39ab10000": "開啟 Linear 任務",
-          "196c1b5362": "開啟 GitLab 任務",
           "fee535205b": "任務",
           "d599269755": "從側邊欄隱藏",
           "artifacts": "成品",
@@ -9502,7 +9490,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "重新啟動 Orca",
-          "29c56f30ee": "檢查更新",
           "5687ab246a": "GitHub",
           "5f83d86d92": "變更日誌",
           "cdc87f897e": "文件",
@@ -9511,7 +9498,6 @@
           "a428c25998": "設定",
           "2991a0106c": "說明",
           "4e8f5710d3": "無法重新啟動 Orca。",
-          "5161eef55d": "正在重新啟動 Orca…",
           "c4f8e1b72a": "X",
           "docsPlanned": "計劃中"
         },
@@ -28881,7 +28867,6 @@
       "serveUpdateIncomplete": "伺服器更新未完成：{{reason}}"
     },
     "automatic": {
-      "downloading": "正在下載 Orca {{version}}…",
       "installing": "正在安裝 Orca {{version}}…",
       "restarting": "Orca 將自動重新啟動。"
     },

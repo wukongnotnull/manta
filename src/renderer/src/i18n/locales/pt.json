@@ -1295,7 +1295,6 @@
     }
   },
   "menu": {
-    "checkForUpdates": "Verificar Atualizações...",
     "settings": "Configurações",
     "exploreOrca": "Explorar o Orca",
     "reportCrash": "Relatar Falha...",
@@ -4138,7 +4137,6 @@
         "update": "Atualizar",
         "retry": "Repetir",
         "skipDelay": "Pular atraso",
-        "restart": "Reiniciar",
         "checkForUpdates": "Verificar atualizações"
       },
       "channel": {
@@ -15441,7 +15439,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Reiniciar o Orca",
-          "29c56f30ee": "Verificar Atualizações",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Changelog",
           "cdc87f897e": "Documentação",
@@ -15450,7 +15447,6 @@
           "a428c25998": "Configurações",
           "2991a0106c": "Ajuda",
           "4e8f5710d3": "Não foi possível reiniciar o Orca.",
-          "5161eef55d": "Reiniciando o Orca…",
           "c4f8e1b72a": "X",
           "docsPlanned": "Planejado"
         },
@@ -15472,8 +15468,6 @@
           "c86d83b5c3": "Novo",
           "1b5c41caee": "Manta Mobile",
           "f323383e9a": "Automações",
-          "c39ab10000": "Abrir tarefas do Linear",
-          "196c1b5362": "Abrir tarefas do GitLab",
           "fee535205b": "Tarefas",
           "d599269755": "Ocultar da barra lateral",
           "artifacts": "Artefatos",
@@ -18563,7 +18557,6 @@
         "8aba10579d": "Responsáveis",
         "d4c2830063": "Atualizar itens de trabalho do GitLab",
         "c679af7ad9": "Atualizar Meus Todos",
-        "dfd72673e7": "Falha ao salvar a seleção de projeto.",
         "b797bdd7c3": "Limpar busca",
         "99c2755218": "JQL do Jira, ex.: project = ABC AND statusCategory != Done",
         "2ff9fd71fd": "Atualizar issues do Jira",
@@ -18577,7 +18570,6 @@
         "jiraSiteLabel": "Site do Jira",
         "d09b7631b7": "Falha ao mudar de site do Jira.",
         "8029e2bd4d": "Selecione uma equipe do Linear para abrir no Linear",
-        "609532fae7": "Falha ao salvar a origem de tarefa padrão.",
         "4826fd1ad8": "Fechar · Esc",
         "1a06219d5c": "Fechar tarefas",
         "3f594861a5": "Falha ao salvar a seleção de equipe.",
@@ -18741,8 +18733,6 @@
         "gitlabInvolvementEveryone": "Todos",
         "gitlabInvolvementReviewing": "Revisando",
         "gitlabViewTodos": "Minhas tarefas",
-        "startWorkspaceFromMr": "Iniciar espaço de trabalho a partir da MR {{number}}",
-        "startWorkspaceFromIssue": "Iniciar espaço de trabalho a partir da issue {{number}}",
         "shownCount_one": "{{count}} exibido",
         "shownCount_other": "{{count}} exibidos",
         "shownCount_many": "{{count}} exibidos",
@@ -21681,7 +21671,6 @@
         "c996e2962c": "Conversa",
         "b3c156dd51": "Atualizar",
         "9bfb4a24d7": "por",
-        "30c97083c2": "Detalhe do item de trabalho do GitLab",
         "e089f62594": "MR !{{value0}} mergeado",
         "865ea2703e": "MR !{{value0}} reaberto",
         "9b11cd233f": "MR !{{value0}} fechado",
@@ -21699,7 +21688,6 @@
         "f23ea85341": "resolvido",
         "6de8ce0cc6": "{{value0}} necessário(s)",
         "22511537d2": "Aprovado",
-        "3a051b8ade": "Item de trabalho",
         "32f8bef818": "Nenhuma saída de log.",
         "4168eb2c51": "Resolver",
         "commentTooLarge": "O comentário é muito grande para ser enviado com segurança.",
@@ -22409,7 +22397,6 @@
         "51bed73f88": "Sem prioridade",
         "7a96985ca0": "Fechar",
         "76513c7898": "Fechar pré-visualização de issue do Jira",
-        "857bd2f88f": "Pré-visualize, edite e comece a trabalhar a partir da issue selecionada.",
         "0cc62bd690": "Copiar prompt",
         "80efa101c5": "Copiar nome de branch sugerido",
         "38839801e8": "Copiar chave",
@@ -22418,7 +22405,6 @@
         "fa132c8aed": "Falha ao adicionar o comentário.",
         "ea21952aa3": "Falha ao atualizar a issue do Jira.",
         "666cfdd835": "Desconhecido",
-        "ef21405c6d": "Issue do Jira",
         "commentTooLarge": "O comentário é muito grande para ser enviado com segurança."
       },
       "repo": {
@@ -29164,7 +29150,6 @@
       "rateLimitedInMinutesSignedOut_many": "Limite de taxa do GitHub atingido. Tente novamente em cerca de {{count}} minutos ou execute `gh auth login` para que o Orca possa usar o limite maior da sua conta."
     },
     "automatic": {
-      "downloading": "Baixando o Orca {{version}}…",
       "installing": "Instalando o Orca {{version}}…",
       "restarting": "O Orca vai reiniciar automaticamente."
     },

@@ -98,6 +98,11 @@ export async function runDesktopUpdate(
 ): Promise<void> {
   try {
     switch (action) {
+      case 'checking':
+      case 'downloading':
+      case 'installing':
+      case 'latest':
+        return
       case 'details':
         showUpdateDetails()
         break
