@@ -1,0 +1,22 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-syntaxes",
+  "name": "任务语法高亮",
+  "description": "让编辑器识别 .tasks 文件的状态词和注释。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "data",
+  "contributes": {
+    "syntaxes": [
+      {
+        "id": "daily-tasks",
+        "title": "日常任务",
+        "scopeName": "source.dailytasks",
+        "path": "grammar.json",
+        "extensions": [".tasks"]
+      }
+    ]
+  }
+}

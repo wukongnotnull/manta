@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-mcp-servers",
+  "name": "本地时钟服务",
+  "description": "用 Node 标准输入输出向 Agent 提供查询 UTC 时间的 MCP 工具。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "declarative",
+  "contributes": {
+    "mcpServers": [
+      {
+        "name": "demo-clock",
+        "command": "node",
+        "args": [
+          "-e",
+          "require('node:readline').createInterface({input:process.stdin}).on('line',line=>{let q;try{q=JSON.parse(line)}catch{return}if(q?.id==null)return;const reply={jsonrpc:'2.0',id:q.id};switch(q.method){case 'initialize':reply.result={protocolVersion:'2024-11-05',capabilities:{tools:{}},serverInfo:{name:'demo-clock',version:'1.0.0'}};break;case 'tools/list':reply.result={tools:[{name:'utc_now',description:'Read UTC time',inputSchema:{type:'object',properties:{}}}]};break;case 'tools/call':if(q.params?.name==='utc_now')reply.result={content:[{type:'text',text:new Date().toISOString()}]};else reply.error={code:-32602,message:'Unknown tool'};break;case 'ping':reply.result={};break;default:reply.error={code:-32601,message:'Unknown method'}}console.log(JSON.stringify(reply))})"
+        ]
+      }
+    ]
+  }
+}

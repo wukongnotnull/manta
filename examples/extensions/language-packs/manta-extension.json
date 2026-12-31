@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-language-packs",
+  "name": "巴西葡萄牙语入门",
+  "description": "翻译重试按钮，其他文案由宿主回退。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "data",
+  "contributes": {
+    "languagePacks": [
+      {
+        "locale": "pt-BR",
+        "displayName": "Português (Brasil) · Demo",
+        "path": "pt-BR.json"
+      }
+    ]
+  }
+}

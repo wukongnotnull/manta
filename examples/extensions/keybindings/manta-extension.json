@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-keybindings",
+  "name": "聚焦工作区",
+  "description": "用一个跨平台组合键切换左侧栏。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "declarative",
+  "contributes": {
+    "keybindings": [
+      {
+        "command": "focus",
+        "key": "Mod+Shift+J",
+        "when": "global"
+      }
+    ],
+    "commands": [
+      {
+        "id": "focus",
+        "title": "切换左侧栏",
+        "action": "sidebar.left.toggle",
+        "when": "global"
+      }
+    ]
+  }
+}

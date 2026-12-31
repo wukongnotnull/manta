@@ -1,0 +1,19 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-skills",
+  "name": "会议纪要助手",
+  "description": "把会议纪要整理成可跟踪的决定、负责人和待办事项。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "declarative",
+  "contributes": {
+    "skills": [
+      {
+        "name": "manta-meeting-notes",
+        "path": "skills/manta-meeting-notes"
+      }
+    ]
+  }
+}

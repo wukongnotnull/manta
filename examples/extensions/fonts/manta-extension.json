@@ -1,0 +1,24 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-fonts",
+  "name": "Geist Mono 拉丁字形",
+  "description": "让编辑器的字体选择器识别一套可变等宽字体。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "data",
+  "contributes": {
+    "fonts": [
+      {
+        "family": "Geist Mono Latin",
+        "faces": [
+          {
+            "path": "GeistMono-Latin.woff2",
+            "weight": "100 900"
+          }
+        ]
+      }
+    ]
+  }
+}

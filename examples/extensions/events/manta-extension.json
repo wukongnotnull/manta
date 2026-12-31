@@ -1,0 +1,19 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-events",
+  "name": "编辑器字号日志",
+  "description": "编辑器排版发生变化时，在扩展日志里记录最新字号。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "trusted-worker",
+  "contributes": {
+    "events": [
+      {
+        "on": "editor.typography.changed"
+      }
+    ]
+  },
+  "main": "worker.mjs"
+}

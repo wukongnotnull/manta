@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-hooks",
+  "name": "便签空白检查",
+  "description": "显式保存 .memo 便签时，提醒用户先填写正文。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "trusted-worker",
+  "contributes": {
+    "hooks": [
+      {
+        "event": "editor.save.before",
+        "onError": "pass"
+      }
+    ]
+  },
+  "main": "worker.mjs"
+}

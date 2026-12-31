@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-settings",
+  "name": "阅读偏好",
+  "description": "在扩展设置里提供可选择的默认字号。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "sandboxed-ui",
+  "contributes": {
+    "settings": [
+      {
+        "key": "fontSize",
+        "title": "阅读字号",
+        "type": "integer",
+        "default": 16,
+        "enum": [13, 16, 20],
+        "enumLabels": ["紧凑", "标准", "大号"]
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "settings:own"
+    }
+  ]
+}

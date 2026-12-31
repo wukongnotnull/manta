@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-status-bar-items",
+  "name": "快捷搜索入口",
+  "description": "点击状态栏中的搜索图标，打开或收起工作区搜索。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "declarative",
+  "contributes": {
+    "statusBarItems": [
+      {
+        "id": "search",
+        "text": "搜索",
+        "icon": "search",
+        "tooltip": "切换工作区搜索",
+        "command": "search",
+        "alignment": "right"
+      }
+    ],
+    "commands": [
+      {
+        "id": "search",
+        "title": "切换工作区搜索",
+        "action": "sidebar.search.toggle",
+        "when": "workspace"
+      }
+    ]
+  }
+}

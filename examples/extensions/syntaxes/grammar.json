@@ -1,0 +1,13 @@
+{
+  "scopeName": "source.dailytasks",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign",
+      "match": "#.*$"
+    },
+    {
+      "name": "keyword.control",
+      "match": "\\b(TODO|DONE)\\b"
+    }
+  ]
+}

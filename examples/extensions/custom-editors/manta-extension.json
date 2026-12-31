@@ -1,0 +1,22 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-custom-editors",
+  "name": "便签编辑器",
+  "description": "在 .memo 文本文件旁提供一个带字符计数的专用编辑视图。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "sandboxed-ui",
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "memo",
+        "title": "便签",
+        "extensions": [".memo"],
+        "entry": "editor.html",
+        "priority": "option"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-terminal-themes",
+  "name": "微光终端",
+  "description": "为终端的成功、错误与警告消息配置 ANSI 颜色。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "data",
+  "contributes": {
+    "terminalThemes": [
+      {
+        "id": "afterglow",
+        "title": "微光终端",
+        "path": "palette.json"
+      }
+    ]
+  }
+}

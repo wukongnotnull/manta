@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "icons": {
+    "folder": "folder.svg",
+    "folder-open": "folder.svg"
+  },
+  "fileExtensions": {
+    "md": "note.svg"
+  }
+}

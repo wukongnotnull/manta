@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 2,
+  "id": "demo-vm-recipes",
+  "name": "复用 SSH 测试机",
+  "description": "用 Node 返回现有开发机的连接参数，不创建付费实例。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "execution": "declarative",
+  "contributes": {
+    "vmRecipes": [
+      {
+        "path": "lab.json"
+      }
+    ]
+  }
+}
