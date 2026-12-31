@@ -1,4 +1,5 @@
 import { translate } from '@/i18n/i18n'
+import { GENERAL_SETTING_ANCHORS } from '../general/general-setting-anchors'
 import { AGENT_DEFAULT_SURFACE_SECTION_ID } from '../agents/agent-settings-navigation'
 import {
   getEditSidebarEntry,
@@ -13,6 +14,9 @@ export function resolveSettingsDisplayTarget(
   target: SettingsNavigationTarget
 ): SettingsNavigationTarget {
   const { pane, sectionId } = target
+  if (pane === 'input') {
+    return { ...target, pane: 'editor', sectionId: GENERAL_SETTING_ANCHORS.middleClickPaste }
+  }
   if (
     pane === 'chat' &&
     sectionId &&

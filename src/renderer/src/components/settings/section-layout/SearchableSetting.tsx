@@ -11,6 +11,7 @@ type SearchableSettingProps = SettingsSearchEntry & {
   children: React.ReactNode
   className?: string
   forceVisible?: boolean
+  fallbackFor?: readonly string[]
   id?: string
 }
 
@@ -18,6 +19,7 @@ export function SearchableSetting({
   title,
   description,
   forceVisible = false,
+  fallbackFor,
   keywords,
   children,
   className,
@@ -36,6 +38,7 @@ export function SearchableSetting({
     <div
       data-settings-row=""
       data-settings-search-title={title}
+      data-settings-fallback-for={fallbackFor?.join(' ')}
       className={cn('scroll-mt-6 w-full', className)}
       id={id}
     >

@@ -36,11 +36,32 @@ export function SessionLoadingState({
   )
 }
 
-export function EmptyState({ title }: { title: string }): React.JSX.Element {
+export function EmptyState({
+  title,
+  showSearchHint = false
+}: {
+  title?: string
+  showSearchHint?: boolean
+}): React.JSX.Element {
+  const t = useTranslate()
   return (
     <div className="flex h-full flex-col items-center justify-center px-4 text-center text-muted-foreground">
       <ArchiveRestore className="mb-3 size-7 opacity-50" />
-      <p className="text-sm font-medium">{title}</p>
+      <p className="text-sm font-medium">
+        {title ??
+          t(
+            'auto.components.right.sidebar.AiVaultPanel.noAgentSessionsFound',
+            'No agent sessions found'
+          )}
+      </p>
+      {showSearchHint ? (
+        <p className="mt-1 text-xs leading-relaxed text-balance">
+          {t(
+            'sessionHistory.settings.openInSidebarCopy',
+            'Type what you remember, or ask an agent: “find the session where we fixed the login timeout.”'
+          )}
+        </p>
+      ) : null}
     </div>
   )
 }

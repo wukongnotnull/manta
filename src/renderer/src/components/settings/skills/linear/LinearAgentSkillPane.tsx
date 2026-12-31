@@ -1,20 +1,7 @@
 import { useState } from 'react'
-import {
-  ArrowCircleRight as ArrowRightCircle,
-  BookOpen,
-  Link as Link2,
-  ListChecks as ListTodo,
-  Chat as MessageSquarePlus,
-  type Icon as LucideIcon
-} from '@phosphor-icons/react'
-
 import { LinearApiKeyDialog } from '@/components/integrations/task-trackers/linear-api-key-dialog'
-import { LinearIcon } from '@/components/icons/LinearIcon'
-import { Button } from '@/components/ui/button'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { ORCA_LINEAR_SKILL_NAME } from '@/lib/skills/installation/agent-feature-skill-names'
-import { getLinearUsageExamples } from '@/lib/work-items/linear/linear-usage-examples'
-import type { SkillUsageExample } from '@/lib/skills/examples/skill-usage-example'
 import { useLinearProviderConnected } from '@/lib/work-items/linear/useLinearProviderConnected'
 import { normalizeVisibleTaskProviders } from '../../../../../../shared/work-items/task-providers'
 import {
@@ -24,26 +11,12 @@ import {
 import { recomputeOn } from '@/lib/recompute-on'
 import { AgentSkillSetupPanel } from '../../../skills/setup/AgentSkillSetupPanel'
 import { LinearAgentSkillGuide } from './LinearAgentSkillGuide'
-import { LinearAgentSkillNotes } from './LinearAgentSkillNotes'
 import { getLinearAgentSkillPaneSearchEntries } from './linear-agent-skill-search'
 import { SearchableSetting } from '../../section-layout/SearchableSetting'
-import { SkillUsageExamplesSection } from '../../../skills/examples/SkillUsageExamplesSection'
 import { LINEAR_INTEGRATION_SECTION_ID } from '../../../integrations/task-trackers/task-provider-integration-section-ids'
 import { useLinearAgentSkillSetup } from '../../../../hooks/skills/installation/use-linear-agent-skill-setup'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
-
-const LINEAR_EXAMPLE_ICONS: Record<string, LucideIcon> = {
-  'read-ticket': BookOpen,
-  'post-update': MessageSquarePlus,
-  'move-state': ArrowRightCircle,
-  'attach-pr': Link2,
-  'triage-followups': ListTodo
-}
-
-function resolveLinearExampleIcon(example: SkillUsageExample): LucideIcon {
-  return LINEAR_EXAMPLE_ICONS[example.id] ?? LinearIcon
-}
 
 export function LinearAgentSkillPane(): React.JSX.Element {
   const t = useTranslate()
@@ -104,8 +77,10 @@ export function LinearAgentSkillPane(): React.JSX.Element {
         'auto.components.settings.LinearAgentSkillPane.description',
         'Browse issues, start linked workspaces and update tickets with /orca-linear.'
       )}
-      keywords={getLinearAgentSkillPaneSearchEntries()[0].keywords}
-      className="space-y-10"
+      keywords={getLinearAgentSkillPaneSearchEntries().flatMap((entry) => [
+        entry.title,
+        ...entry.keywords
+      ])}
     >
       <LinearAgentSkillGuide
         readiness={{
@@ -122,35 +97,6 @@ export function LinearAgentSkillPane(): React.JSX.Element {
         }
         renderSkillRow={renderSkillRow}
       />
-
-      <SkillUsageExamplesSection
-        heading={t('auto.components.settings.LinearAgentSkillPane.howToUse', 'Example prompts')}
-        description={t(
-          'auto.components.settings.LinearAgentSkillPane.howToUseDescription',
-          'Click to copy a prompt for a linked worktree with the Linear skill installed.'
-        )}
-        examples={getLinearUsageExamples()}
-        resolveIcon={resolveLinearExampleIcon}
-        slashCommand={`/${ORCA_LINEAR_SKILL_NAME}`}
-      />
-
-      <LinearAgentSkillNotes />
-
-      <p className="px-1 text-xs text-muted-foreground">
-        {t(
-          'auto.components.settings.LinearAgentSkillPane.manageConnectionHint',
-          'Review connected Linear workspaces and API keys in'
-        )}{' '}
-        <Button
-          type="button"
-          variant="link"
-          size="sm"
-          className="h-auto p-0 text-xs align-baseline"
-          onClick={openIntegrationSettings}
-        >
-          {t('auto.components.settings.LinearAgentSkillPane.manageConnectionLink', 'Integrations')}
-        </Button>
-      </p>
 
       <LinearApiKeyDialog
         open={linearKeyDialogOpen}

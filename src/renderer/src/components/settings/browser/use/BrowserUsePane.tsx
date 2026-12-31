@@ -20,7 +20,6 @@ import { SearchableSetting } from '../../section-layout/SearchableSetting'
 import { matchesSettingsSearch } from '../../search/settings-search'
 import {
   BROWSER_USE_SETTINGS_TARGET_ID,
-  BROWSER_USE_HELP_TARGET_ID,
   getBrowserUsePaneSearchEntries
 } from './browser-use-search'
 import { BrowserUseHelp } from './BrowserUseExamples'
@@ -155,7 +154,7 @@ function BrowserUseSetupContent({
     : null
 
   const heading = (
-    <div id={BROWSER_USE_HELP_TARGET_ID} className="flex items-center gap-1">
+    <div className="flex items-center gap-1">
       <p className="text-sm font-medium">
         {t('auto.components.settings.BrowserUsePane.507fdae102', 'Agent browser use')}
       </p>

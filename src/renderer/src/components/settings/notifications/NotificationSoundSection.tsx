@@ -31,7 +31,6 @@ function isNotificationSoundId(
 
 type NotificationSoundSectionProps = {
   notificationSettings: GlobalSettings['notifications']
-  notificationsEnabled: boolean
   volumeDraft: number
   onVolumeDraftChange: (value: number) => void
   onVolumeCommit: (value: number) => void
@@ -40,7 +39,6 @@ type NotificationSoundSectionProps = {
 
 export function NotificationSoundSection({
   notificationSettings,
-  notificationsEnabled,
   volumeDraft,
   onVolumeDraftChange,
   onVolumeCommit,
@@ -117,7 +115,7 @@ export function NotificationSoundSection({
         </div>
         <Select
           value={selectedSoundId}
-          disabled={!notificationsEnabled || isPickingSound}
+          disabled={isPickingSound}
           onValueChange={(value) => void handleSoundSelect(value as NotificationSoundSelectValue)}
         >
           <SelectTrigger
@@ -174,7 +172,6 @@ export function NotificationSoundSection({
             min={0}
             max={100}
             step={5}
-            disabled={!notificationsEnabled}
             onValueChange={([value]) => onVolumeDraftChange(value)}
             onValueCommit={([value]) => onVolumeCommit(value)}
             className="flex-1"

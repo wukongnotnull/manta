@@ -1171,7 +1171,6 @@
     },
     "chat": {
       "permissionsTitle": "Yeni sohbetlerin izinleri",
-      "permissionsAgentList": "Yeni sohbetlerin izinleri, ajana göre",
       "permissionsDescription": "Yalnızca yeni sohbetler için geçerlidir. Ajana özel varsayılanlar Ayarlar → Ajan kataloğu bölümündedir.",
       "description": "Sohbetlerin görünümünü ve davranışını seçin.",
       "names": {
@@ -1208,7 +1207,11 @@
         "agentsDescription": "Her ajanın Chat UI veya CLI içinde açılacağını seçin.",
         "toggle": "Varsayılan olarak Chat UI kullan"
       },
-      "localDefault": "Bu bilgisayardaki varsayılan"
+      "localDefault": "Bu bilgisayardaki varsayılan",
+      "permissionAll": "Tüm ajanlar · {{mode}}",
+      "permissionDefault": "Varsayılan · {{mode}}",
+      "permissionExceptions": "İstisnalar ({{count}})",
+      "permissionPending": "İzinler henüz yüklenmedi"
     },
     "terminal": {
       "optionLayoutAlt": "ABC veya U.S. — Option, Alt/Esc dizileri gönderir",
@@ -1792,7 +1795,9 @@
         "pullRequest": "Pull request ayrıntıları",
         "resolveComments": "İnceleme yorumlarını çözme",
         "resolveConflicts": "Çakışma çözme"
-      }
+      },
+      "customTemplate": "Özel şablon",
+      "enableToConfigure": "Ajan seçmek ve şablonları düzenlemek için Git AI eylemlerini açın."
     },
     "mcp": {
       "claudeWorkspace": "Claude çalışma alanı",
@@ -2105,7 +2110,8 @@
           "badge": "rozet",
           "unread": "okunmamış"
         }
-      }
+      },
+      "enableToConfigure": "Sesleri ve olayları seçmek için masaüstü bildirimlerini açın."
     },
     "cloudConsole": {
       "manageInBrowser": "Tarayıcıda yönet",
@@ -2227,7 +2233,8 @@
       },
       "autoSave": {
         "title": "Otomatik kaydetme",
-        "description": "Düzenlemeler kısa bir duraklamadan sonra kaydedilir."
+        "description": "Düzenlemeler kısa bir duraklamadan sonra kaydedilir.",
+        "enableToConfigure": "Yazmayı bıraktıktan sonraki bekleme süresini ayarlamak için otomatik kaydetmeyi açın."
       },
       "cli": {
         "otherTerminals": "Diğer terminallerde {{command}}",
@@ -3302,13 +3309,11 @@
         "none": "Yok",
         "generalDesc": "Görünen ad, simge, Jira projesi ve kenar çubuğu görünürlüğü",
         "contextGroup": "Proje bağlamı",
-        "contextGroupDesc": "Çalışma alanlarına, botlara ve yalıtılmış ortamlara sağlanan kod, gizli bilgiler, MCP sunucuları ve kurulum kancaları.",
         "membersDesc": "Bu projeye dahil edilen Git repository'leri ve Git dışı klasörler",
         "secretsDesc": "Tanımlı gizli bilgi adları ve ana makineye özel kasa bağlamaları",
         "mcpDesc": "Genel MCP sunucularını devralır; bu proje için geçersiz kılmaları açıp kapatın",
         "hooksDesc": "Kurulum ve arşivleme betikleri, orca.yaml ve çalışma alanı temizleme",
         "workspaceHostsGroup": "Çalışma alanı ve ana makineler",
-        "workspaceHostsGroupDesc": "Ana makineye özel checkout'lar, worktree varsayılanları ve yerel tercihler.",
         "worktreesDesc": "Paylaşılan yollar, sparse checkout ön ayarları ve biçimlendirici",
         "hostsDesc": "Ana makine kurulumları ve yerel çalışma zamanı tercihleri",
         "agentsDesc": "Klasör güven ilkesi ve paylaşılan tarayıcı profili",
@@ -3517,6 +3522,25 @@
       "title": "Görüntüleme ayarları",
       "providers": "Kenar çubuğundaki sağlayıcılar",
       "description": "Kenar çubuğunun kullanım panelinde gösterilecek sağlayıcıları seçin. Bazı sağlayıcıları gizlediğinizde kullanım güncellemeleri de duraklatılır."
+    },
+    "account": {
+      "signInBenefits": "Çıktıları ve becerileri paylaşmak ve telefonunuzu Manta Relay ile bağlamak için oturum açın."
+    },
+    "emulator": {
+      "enableToConfigure": "Cihaz seçmek, panoyu eşitlemek ve ajan denetimine izin vermek için emülatörü açın.",
+      "startupDevice": "Başlangıç cihazı"
+    },
+    "help": {
+      "copyCommand": "Komutu kopyala",
+      "emulator": "Mobil emülatör yardımı",
+      "orchestration": "Ajan orkestrasyonu yardımı",
+      "linear": "Linear yardımı",
+      "handoffIntro": "{{command}} kullan. Beceri eksikse “{{install}}” çalıştır.",
+      "handoffPrompt": "{{intro}} Faturalandırma ayarları görevini boşta olan Claude ajanına devret. Hedefi, mevcut bağlamı ve sonraki adımları ilet. Devri bildirip dur.",
+      "worktreePrompt": "{{intro}} Temizlik görevini settings-polish çalışma ağacındaki ajana devret. Hedefi, dosyaları ve beklenen sonucu ilet. Devri bildirip dur.",
+      "sequencePrompt": "{{command}} ile kimlik doğrulama kodunu plan, arka uç, arayüz ve test aşamalarıyla yeniden düzenle. Her alt ajanı önceki aşama bittikten sonra başlat.",
+      "parallelPrompt": "{{command}} ile kimlik doğrulama düzenlemesini paralel çalışan alt ajanlara böl. API sözleşmesini, arka uç çağrılarını, arayüz akışını ve eksik testleri paylaştır.",
+      "splitPrompt": "{{command}} ile ilk kullanım güncellemesini yapılandırma durumu, ayarlar arayüzü, metinler ve testler için küçük PR’lara böl. Her PR için ayrı bir alt çalışma ağacı kullan."
     }
   },
   "menu": {
@@ -4899,7 +4923,6 @@
         "94295ebfb3": "Kısayollar",
         "7682607591": "Ajan ve terminal olayları için yerel masaüstü bildirimleri.",
         "2eece16ad1": "Bildirimler",
-        "1f452cbd4c": "Seçim ve düzenleme davranışı.",
         "0c6ee88a5f": "Giriş ve Düzenleme",
         "93d88d20bf": "Görünüm",
         "2d0659f6f0": "Genel terminal, tarayıcı ve markdown sekmeleri.",
@@ -11297,10 +11320,6 @@
           "b09f24a51d": "Terminal render tanılaması",
           "f2c81d904a": "Gizli deneysel ayarlar"
         },
-        "InputPane": {
-          "db15068196": "Linux'ta seçim panosunu, diğer sistemlerde özel bir arabelleği kullanır. Linux ve macOS'ta varsayılan olarak açıktır.",
-          "dc26974909": "Orta Tıkla Seçimden Yapıştır"
-        },
         "IntegrationsPane": {
           "3ba07f933b": "Görevlere göz atın ve bağlantılı sorun ayrıntılarıyla çalışma alanları başlatın.",
           "70e885705b": "Görev sağlayıcıları",
@@ -11380,14 +11399,8 @@
           "10243e70ff": "Ajan Mobil Emülatör Kontrolü"
         },
         "MobileEmulatorExamples": {
-          "edf13dd03b": "Kopyala",
-          "c12b253997": "Örnek istemi kopyala",
-          "d151e25078": "\"",
-          "b525ff2b12": "\"",
           "4daa95f25a": "Orca CLI becerisinin yüklü olduğu bir projede bunlardan birini Claude Code, Codex veya başka bir ajana yapıştırın.",
-          "0820b3f84f": "Deneyin - örnek istemler",
-          "1f608e7d60": "İstem kopyalanamadı.",
-          "2b077b5544": "İstem kopyalandı."
+          "0820b3f84f": "Deneyin - örnek istemler"
         },
         "MobileEmulatorSettingsPane": {
           "19d39113b6": "Kodlama ajanlarının Orca CLI komutlarıyla etkin mobil emülatörü kontrol etmesine izin verin.",
@@ -11395,7 +11408,6 @@
           "ae1612c58c": "Kullanılabilirlik",
           "f9af91ea26": "Yeni Mobil Emülatör'ü gösterin ve ajanların etkin emülatöre bağlanmasına izin verin.",
           "bc39d0f115": "Orca ve kodlama ajanları için mobil emülatör desteğini yapılandırın.",
-          "a4f1c82d90": "Devre Dışı",
           "b5e2d93e01": "Kontrol ediliyor...",
           "c6f3ea4f12": "Hazır",
           "d704fb5023": "Kurulum gerekli",
@@ -11966,7 +11978,6 @@
           "23bf7a1ad4": "Kısayollar",
           "7210ac09c4": "Ajan etkinliği ve terminal olayları için yerel masaüstü bildirimleri.",
           "9907545fa3": "Bildirimler",
-          "d0b7021d64": "Seçim ve düzenleme davranışı.",
           "2b4474780a": "Görünüm",
           "3d9adfe6a5": "Genel terminal, tarayıcı ve markdown sekmeleri.",
           "01f9d36292": "Orca ve kodlama ajanları için mobil emülatör desteğini yapılandırın.",
@@ -12004,7 +12015,6 @@
           "084f34826d": "İstatistikler ve Kullanım",
           "742ca66ea6": "Gizlilik ve Telemetri",
           "c2bb9fc528": "Yüzen Çalışma Alanı",
-          "f1fddf7764": "Girdi ve Düzenleme",
           "d60b7f0e58": "Hızlı Komutlar"
         },
         "SettingsFormControls": {
@@ -12073,29 +12083,17 @@
           }
         },
         "SourceControlAiActionRecipeDefaults": {
-          "2576299196": "bağımsız değişkenler",
           "b3914ecbbc": "At",
           "fb09da4345": "Komut şablonu",
           "0740d30915": "Özel komut",
           "ee0e5c2a48": "Varsayılan ajanı kullan",
           "bf84dea6af": "Bağlam eklemek için değişkenleri kullanın. Varsayılan, tercih ettiğiniz ajanı izler.",
-          "a79c567194": "Eylem tarifleri",
           "cf01d41bce": "Her Kaynak Kontrolü AI düğmesi tarafından kullanılan ajan, CLI bağımsız değişkenleri ve komut şablonu.",
           "b5f46664d3": "Kaynak Kontrolü AI eylem varsayılanı kaydedilemedi: {{value0}}",
           "d18d665e12": "Kaydet",
           "4f549a5fa8": "Kaydediliyor...",
           "9d3cc627f8": "Kaydedildi",
-          "817128d94e": "Kaydedilmemiş değişiklikler",
-          "7ab1437a12": "pull request",
-          "e5b24893ba": "commit",
-          "06a9dab64d": "kontroller",
-          "cb67b938c5": "düzeltme",
-          "2037c78a6f": "şablon",
-          "eb7e8f3b39": "model",
-          "d74fdc776c": "komut",
-          "673369fe0c": "cli",
-          "db9bd75d10": "bağımsız değişkenler",
-          "926d58e87f": "ajan"
+          "817128d94e": "Kaydedilmemiş değişiklikler"
         },
         "SparsePresetSettingsSection": {
           "6fa754d20f": "Sil",
@@ -14867,20 +14865,11 @@
           "pending": "Diğer cihazlar ve ana makineler bu adı görür. Algılanan bilgisayar adını kullanmak için boş bırakın.",
           "placeholder": "Otomatik algılandı"
         },
-        "SkillUsageExampleDialog": {
-          "copiedPrompt": "Örnek istem kopyalandı.",
-          "copyFailed": "İstem kopyalanamadı.",
-          "copyExampleAria": "{{value0}} için örnek istemi kopyala",
-          "done": "Tamam",
-          "copyPrompt": "İstemi kopyala"
-        },
         "LinearAgentSkillPane": {
           "title": "Linear",
           "description": "Sorunlara göz atın, bağlantılı çalışma alanları başlatın ve /orca-linear ile biletleri güncelleyin.",
           "howToUse": "Örnek istemler",
-          "howToUseDescription": "Linear becerisi yüklü, bağlantılı bir worktree için istem kopyalamak üzere tıklayın.",
-          "manageConnectionHint": "Bağlı Linear çalışma alanlarını ve API anahtarlarını şurada gözden geçirin:",
-          "manageConnectionLink": "Entegrasyonlar"
+          "howToUseDescription": "Linear becerisi yüklü, bağlantılı bir worktree için istem kopyalamak üzere tıklayın."
         },
         "MobileRelayBetaNotice": {
           "notice": "Orca Relay beta aşamasındadır."
@@ -15192,26 +15181,19 @@
         },
         "LinearAgentSkillGuide": {
           "setupConnectTitle": "1. Linear'ı bağlayın",
-          "setupConnectBody": "Orca'nın sorunları listeleyebilmesi ve bağlı çalışma alanlarını açabilmesi için kişisel API anahtarı.",
           "manageKeys": "Anahtarları yönet",
           "addAccess": "Erişim ekle",
           "setupSkillTitle": "2. Ajan becerisini yükleyin",
           "setupSkillBody": "Ajanlar sorunları önceliklendirmek, güncelleme paylaşmak ve pull veya merge request bağlamak için /orca-linear kullanır.",
           "setupVisibleTitle": "3. Linear'ı Görevler'de gösterin",
-          "setupVisibleBody": "Linear'ı Görevler kaynak seçicisinde ve kenar çubuğu kısayollarında tutar.",
           "setupTitle": "Kurulum kontrol listesi",
           "setupBody": "Linear'ı Görevler'deki ajanlarla kullanmak için üç adımı da tamamlayın.",
           "setupReady": "Hepsi hazır",
           "setupProgress": "{{total}} adımdan {{done}} tanesi hazır",
-          "notesTitle": "Bilmekte fayda var",
-          "notesIntro": "Linear bağlandıktan ve beceri yüklendikten sonra hızlı hatırlatmalar.",
-          "noteLinkedTitle": "Bir Linear sorunundan başlayın",
           "noteLinkedBody": "Bilet işlemleri, sorunun bağlam olarak kalması için Görevler'den oluşturulan bir worktree'de en iyi şekilde çalışır.",
           "noteSlashTitle": "/orca-linear'ı belirtin",
           "noteSlashBody": "Sohbette /orca-linear kullanın (veya sade bir dille isteyin); böylece ajan o tur için beceriyi yükler.",
-          "noteKeysTitle": "Anahtarlar çalışma zamanını izler",
           "noteKeysBody": "API anahtarları ve çalışma alanları etkin çalışma zamanı için saklanır.",
-          "noteVisibilityTitle": "Gizlemek bağlantıyı kesmek değildir",
           "noteVisibilityBody": "Linear'ı Görev Kaynakları bölümünde gizlemek, onu yalnızca seçiciden kaldırır. Anahtarınızı veya becerinizi kaldırmaz.",
           "setupChecking": "Kontrol ediliyor…",
           "setupUnverified": "Doğrulanamıyor",
@@ -15349,7 +15331,6 @@
           "connected": "Bağlı",
           "reconnectRequired": "Oturumunuzun süresi doldu. Bulut özelliklerini kullanmak için tekrar oturum açın.",
           "unavailable": "Orca oturum açma bu sürümde kullanılamıyor.",
-          "signedOut": "Artifacts, Orca Relay ve diğer bulut özelliklerini kullanmak için oturum açın.",
           "checking": "Hesap durumu kontrol ediliyor…",
           "account": "Orca hesabı",
           "signOut": "Oturumu kapat",
@@ -15363,13 +15344,6 @@
           "deviceReportViewers": "Ekip sahipleri ve yöneticileri bu cihazdan gelen raporları görüntüleyebilir.",
           "reportingDetails": "Cihaz raporlama ayrıntıları",
           "reportingDisclosure": "Cihazlar görünümü; Orca sürümünüzü, yayın kanalını, cihaz adını, platformu, güncelleme durumunu, Orca'nın yükleyemediği gerekli eklentileri ve cihazın en son ne zaman rapor verdiğini gösterir.",
-          "benefitsTitle": "Hesabınıza dahil",
-          "artifactsTitle": "Artifact paylaşımı",
-          "artifactsDescription": "HTML ve Markdown dosyalarını yayınlayın, ardından paylaşılan her bağlantıyı Orca'dan yönetin.",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "Orca Mobile'ı mobil veri veya herhangi bir Wi-Fi üzerinden bu masaüstüne bağlayın.",
-          "skillsTitle": "Beceri paylaşımı",
-          "skillsDescription": "Becerileri listelenmeyen bir bağlantıyla paylaşın ve diğer cihazlara yükleyin.",
           "keywordAccount": "hesap",
           "keywordLogin": "giriş",
           "keywordLogout": "çıkış",

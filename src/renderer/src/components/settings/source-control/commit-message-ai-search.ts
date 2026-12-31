@@ -1,3 +1,10 @@
+import { SOURCE_CONTROL_ACTION_IDS } from '../../../../../shared/source-control/ai/recipes/source-control-ai-actions'
+import { getActionDescriptions, getSourceControlActionLabel } from './source-control-action-copy'
+import {
+  getSourceControlAiActionRecipeSectionId,
+  SOURCE_CONTROL_AI_CUSTOM_COMMAND_ID,
+  SOURCE_CONTROL_AI_RECIPES_SECTION_ID
+} from './source-control-ai-settings-targets'
 import { translate } from '@/i18n/i18n'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import type { SettingsSearchEntry } from '../search/settings-search'
@@ -57,6 +64,7 @@ export const getShowSourceControlAiActionsSearchEntry = createLocalizedCatalog(
 )
 
 export const getActionRecipesSearchEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
+  targetSectionId: SOURCE_CONTROL_AI_RECIPES_SECTION_ID,
   title: translate(
     'auto.components.settings.commit.message.ai.search.3c4e5e5938',
     'Action recipes'
@@ -179,6 +187,7 @@ export const getHostedReviewCreationDefaultsSearchEntry = createLocalizedCatalog
 )
 
 export const getCustomCommandSearchEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
+  targetSectionId: SOURCE_CONTROL_AI_CUSTOM_COMMAND_ID,
   title: translate('auto.components.settings.CommitMessageAiPane.47e45cbd5a', 'Custom command'),
   description: translate(
     'auto.components.settings.CommitMessageAiPane.1ef29f8c29',
@@ -201,6 +210,12 @@ export const getCommitMessageAiPaneSearchEntries = createLocalizedCatalog(
   (): SettingsSearchEntry[] => [
     getShowSourceControlAiActionsSearchEntry(),
     getActionRecipesSearchEntry(),
+    ...SOURCE_CONTROL_ACTION_IDS.map((actionId) => ({
+      title: getSourceControlActionLabel(actionId),
+      description: getActionDescriptions()[actionId],
+      targetSectionId: getSourceControlAiActionRecipeSectionId(actionId),
+      keywords: [getActionRecipesSearchEntry().title, 'Git AI']
+    })),
     getCustomCommandSearchEntry()
   ]
 )

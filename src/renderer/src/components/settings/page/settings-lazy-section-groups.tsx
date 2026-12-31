@@ -72,7 +72,6 @@ const INTERFACE_SECONDARY_SECTIONS = new Set([
   'chat-style',
   'terminal-appearance',
   'chat',
-  'input',
   'notifications',
   'shortcuts',
   'stats',
@@ -155,7 +154,6 @@ const LazyInterfaceSecondaryGroup = lazyWithPreload(() =>
         <>
           {m.renderAppearanceSettingsSection(context)}
           {m.renderChatSettingsSection(context)}
-          {m.renderInputSettingsSection(context, t)}
           {m.renderNotificationsSettingsSection(context, t)}
           {m.renderShortcutsSettingsSection(context, t)}
           {m.renderStatsSettingsSection(context, t)}

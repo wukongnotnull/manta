@@ -94,6 +94,19 @@ export function searchKeywords(terms: (string | SearchKeywordSpec)[], t?: Transl
   )
 }
 
+export function getUsageExampleSearchKeywords(): string[] {
+  return uniqueKeywords([
+    ...translateSearchKeyword(
+      'auto.components.settings.BrowserUseExamples.2a180694f7',
+      'Try it — example prompts'
+    ),
+    ...translateSearchKeyword(
+      'auto.components.settings.LinearAgentSkillPane.howToUse',
+      'Example prompts'
+    )
+  ])
+}
+
 export function uniqueKeywords(values: string[]): string[] {
   const seen = new Set<string>()
   const result: string[] = []

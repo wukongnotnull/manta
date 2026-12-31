@@ -110,7 +110,7 @@ export function GeneralPane({
       ) : null}
       {subPage !== 'confirmations' ? (
         <GeneralUpdateSettingsSection
-          headerAction={<GeneralSupportStarAction />}
+          headerAction={subPage === 'about' ? <GeneralSupportStarAction /> : undefined}
           about={subPage === 'about'}
           onAbout={() => onSelectSubPage('about')}
         />

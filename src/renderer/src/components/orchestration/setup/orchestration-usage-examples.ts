@@ -1,10 +1,24 @@
 import { translate } from '@/i18n/i18n'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
-import { ORCA_CLI_SKILL_NAME } from '@/lib/skills/installation/agent-feature-skill-names'
+import {
+  ORCA_CLI_SKILL_NAME,
+  ORCHESTRATION_SKILL_NAME
+} from '@/lib/skills/installation/agent-feature-skill-names'
 import type { SkillUsageExample } from '../../../lib/skills/examples/skill-usage-example'
 
 const HANDOFF_COMMAND = `/${ORCA_CLI_SKILL_NAME}`
-const HANDOFF_GUIDE = `Use ${HANDOFF_COMMAND}. If the skill is missing, run "orca skills get ${ORCA_CLI_SKILL_NAME}".`
+const ORCHESTRATION_COMMAND = `/${ORCHESTRATION_SKILL_NAME}`
+
+function handoffIntro(): string {
+  return translate(
+    'settings.help.handoffIntro',
+    'Use {{command}}. If the skill is missing, run "{{install}}".',
+    {
+      command: HANDOFF_COMMAND,
+      install: `orca skills get ${ORCA_CLI_SKILL_NAME}`
+    }
+  )
+}
 
 export const getOrchestrationUsageExamples = createLocalizedCatalog((): SkillUsageExample[] => [
   {
@@ -15,7 +29,11 @@ export const getOrchestrationUsageExamples = createLocalizedCatalog((): SkillUsa
       'Move ownership to another agent with enough context to continue.'
     ),
     slashCommand: HANDOFF_COMMAND,
-    prompt: `${HANDOFF_GUIDE} Hand off this billing settings task to the idle Claude agent. Include the goal, current context, and next steps. Report delivery, then stop.`
+    prompt: translate(
+      'settings.help.handoffPrompt',
+      '{{intro}} Hand off this billing settings task to the idle Claude agent. Include the goal, current context, and next steps. Report delivery, then stop.',
+      { intro: handoffIntro() }
+    )
   },
   {
     id: 'worktree-handoff',
@@ -28,7 +46,11 @@ export const getOrchestrationUsageExamples = createLocalizedCatalog((): SkillUsa
       'Move work to an agent that is already running in a different branch.'
     ),
     slashCommand: HANDOFF_COMMAND,
-    prompt: `${HANDOFF_GUIDE} Hand off the cleanup to the agent in the settings-polish worktree. Send the goal, files, and expected result. Report delivery, then stop.`
+    prompt: translate(
+      'settings.help.worktreePrompt',
+      '{{intro}} Hand off the cleanup to the agent in the settings-polish worktree. Send the goal, files, and expected result. Report delivery, then stop.',
+      { intro: handoffIntro() }
+    )
   },
   {
     id: 'child-sequence',
@@ -37,8 +59,11 @@ export const getOrchestrationUsageExamples = createLocalizedCatalog((): SkillUsa
       'auto.lib.orchestration.usage.examples.childSequenceSummary',
       'Use child agents one after another when each phase depends on the last.'
     ),
-    prompt:
-      'Use /orchestration to run this auth refactor in phases: plan, backend, UI, then tests. Start each child agent after the previous phase is done.'
+    prompt: translate(
+      'settings.help.sequencePrompt',
+      'Use {{command}} to run this auth refactor in phases: plan, backend, UI, then tests. Start each child agent after the previous phase is done.',
+      { command: ORCHESTRATION_COMMAND }
+    )
   },
   {
     id: 'child-parallel',
@@ -50,8 +75,11 @@ export const getOrchestrationUsageExamples = createLocalizedCatalog((): SkillUsa
       'auto.lib.orchestration.usage.examples.childParallelSummary',
       'Split non-overlapping investigation or implementation tasks across child agents.'
     ),
-    prompt:
-      'Use /orchestration to split this auth refactor across parallel child agents: API contract, backend call sites, UI flow, and test gaps.'
+    prompt: translate(
+      'settings.help.parallelPrompt',
+      'Use {{command}} to split this auth refactor across parallel child agents: API contract, backend call sites, UI flow, and test gaps.',
+      { command: ORCHESTRATION_COMMAND }
+    )
   },
   {
     id: 'child-worktrees',
@@ -63,7 +91,10 @@ export const getOrchestrationUsageExamples = createLocalizedCatalog((): SkillUsa
       'auto.lib.orchestration.usage.examples.prSplitSummary',
       'Give each child agent its own worktree so parallel implementation stays reviewable.'
     ),
-    prompt:
-      'Use /orchestration to split this onboarding update into smaller PRs, each in its own child worktree: setup state, settings UI, copy, and tests.'
+    prompt: translate(
+      'settings.help.splitPrompt',
+      'Use {{command}} to split this onboarding update into smaller PRs, each in its own child worktree: setup state, settings UI, copy, and tests.',
+      { command: ORCHESTRATION_COMMAND }
+    )
   }
 ])

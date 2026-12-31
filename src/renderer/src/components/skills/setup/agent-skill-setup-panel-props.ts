@@ -8,6 +8,7 @@ export type AgentSkillSetupPanelVariant = 'card' | 'inline' | 'row' | 'checklist
 
 export type AgentSkillSetupPanelProps = {
   title: string
+  titleAccessory?: ReactNode
   description: ReactNode
   skillNames: readonly string[]
   target?: BundledSkillTarget | null

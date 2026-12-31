@@ -1,5 +1,8 @@
 import { translate } from '@/i18n/i18n'
-import { translateSearchKeyword } from '../../search/settings-search-keywords'
+import {
+  getUsageExampleSearchKeywords,
+  translateSearchKeyword
+} from '../../search/settings-search-keywords'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 
 // The setup steps appear only when enabled. The help button is always beside the switch.
@@ -105,10 +108,7 @@ export const getBrowserUsePaneSearchEntries = createLocalizedCatalog(() => [
     targetSectionId: BROWSER_USE_HELP_TARGET_ID,
     title: translate('settings.browserUse.helpTitle', 'Browser use help'),
     keywords: [
-      ...translateSearchKeyword(
-        'auto.components.settings.BrowserUseExamples.2a180694f7',
-        'Try it — example prompts'
-      ),
+      ...getUsageExampleSearchKeywords(),
       ...translateSearchKeyword(
         'auto.components.settings.BrowserUsePane.507fdae102',
         'Agent browser use'

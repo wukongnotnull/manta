@@ -11,10 +11,9 @@ type Device = { name: string; udid: string; runtime?: string; isAvailable?: bool
 type Props = {
   settings: GlobalSettings
   devices: Device[]
-  enabled: boolean
   updateSettings: (updates: Partial<GlobalSettings>) => Promise<void>
 }
-export function EmulatorOpeningSettings({ settings, devices, enabled, updateSettings }: Props) {
+export function EmulatorOpeningSettings({ settings, devices, updateSettings }: Props) {
   const t = useTranslate()
   const modeLabelId = useId()
   const deviceLabelId = useId()
@@ -36,7 +35,6 @@ export function EmulatorOpeningSettings({ settings, devices, enabled, updateSett
         control={
           <Select
             value={mode}
-            disabled={!enabled}
             onValueChange={(value) => {
               if (value === 'last-used' || value === 'ask' || value === 'specific') {
                 void updateSettings({ mobileEmulatorOpeningMode: value })
@@ -70,7 +68,6 @@ export function EmulatorOpeningSettings({ settings, devices, enabled, updateSett
           control={
             <Select
               value={fixed}
-              disabled={!enabled}
               onValueChange={(value) =>
                 void updateSettings({ mobileEmulatorDefaultDeviceUdid: value })
               }

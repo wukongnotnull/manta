@@ -280,11 +280,7 @@ export const getGeneralUpdatesTitleSearchEntries = createLocalizedCatalog(() => 
 export const getGeneralUpdatesHeadingSearchEntries = createLocalizedCatalog(() =>
   getGeneralUpdatesTitleSearchEntries().map((entry) => ({
     ...entry,
-    targetSectionId: 'general-updates',
-    keywords: [
-      ...(entry.keywords ?? []),
-      ...translateSearchKeyword('settings.general.search.keywords.star', 'star')
-    ]
+    targetSectionId: 'general-updates'
   }))
 )
 

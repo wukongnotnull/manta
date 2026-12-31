@@ -2,17 +2,10 @@ import { isOrcaAccountSelfDeleteAvailable } from '../../../../../../shared/orca-
 import { DeleteAccountSection } from '../../advanced/account-deletion/DeleteAccountSection'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
 import { useState } from 'react'
-import {
-  BookOpen,
-  UserCircle as CircleUserRound,
-  Files,
-  Info,
-  DeviceMobile as Smartphone
-} from '@phosphor-icons/react'
+import { UserCircle as CircleUserRound, Info } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'
-import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -50,33 +43,11 @@ export function accountStatusCopy(
   }
   if (state === 'local') {
     return t(
-      'auto.components.settings.orcaAccount.signedOut',
-      'Sign in to use Artifacts, Orca Relay and other cloud features.'
+      'settings.account.signInBenefits',
+      'Sign in to share artifacts and skills and connect your phone with Manta Relay.'
     )
   }
   return t('auto.components.settings.orcaAccount.checking', 'Checking account status…')
-}
-
-function AccountBenefit({
-  icon: Icon,
-  title,
-  description,
-  className
-}: {
-  icon: typeof Files
-  title: string
-  description: string
-  className?: string
-}): React.JSX.Element {
-  return (
-    <div className={cn('flex items-start gap-3', className)}>
-      <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-      <div className="space-y-1">
-        <p className="text-sm font-medium">{title}</p>
-        <p className="text-xs leading-5 text-muted-foreground">{description}</p>
-      </div>
-    </div>
-  )
 }
 
 /** An Orca account's row: who it is, its status line, then the row's actions. */
@@ -233,43 +204,6 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
           <LinkedAccountsSettings hostId={LOCAL_EXECUTION_HOST_ID} hostName={null} />
         ) : null}
 
-        <div className="@container/benefits space-y-4 border-t border-border/60 pt-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
-            {t('auto.components.settings.orcaAccount.benefitsTitle', 'Included with your account')}
-          </p>
-          <div className="space-y-5">
-            <div className="grid gap-5 @min-[480px]/benefits:grid-cols-2 @min-[480px]/benefits:gap-0 @min-[480px]/benefits:divide-x @min-[480px]/benefits:divide-border/60">
-              <AccountBenefit
-                icon={Files}
-                className="@min-[480px]/benefits:pr-6"
-                title={t('auto.components.settings.orcaAccount.artifactsTitle', 'Artifact sharing')}
-                description={t(
-                  'auto.components.settings.orcaAccount.artifactsDescription',
-                  'Publish HTML and Markdown files, then manage every shared link from Orca.'
-                )}
-              />
-              <AccountBenefit
-                icon={Smartphone}
-                className="@min-[480px]/benefits:pl-6"
-                title={t('auto.components.settings.orcaAccount.relayTitle', 'Orca Relay')}
-                description={t(
-                  'auto.components.settings.orcaAccount.relayDescription',
-                  'Connect Orca Mobile to this desktop across cellular or any Wi-Fi.'
-                )}
-              />
-            </div>
-            {/* Put the third benefit below at full width so it cannot squeeze the existing pair. */}
-            <AccountBenefit
-              icon={BookOpen}
-              className="border-t border-border/60 pt-5"
-              title={t('auto.components.settings.orcaAccount.skillsTitle', 'Skill sharing')}
-              description={t(
-                'auto.components.settings.orcaAccount.skillsDescription',
-                'Share skills through an unlisted link and install them on other devices.'
-              )}
-            />
-          </div>
-        </div>
         {isOrcaAccountSelfDeleteAvailable(authStatus) ? (
           <SettingsGroup
             id="advanced-orca-account"

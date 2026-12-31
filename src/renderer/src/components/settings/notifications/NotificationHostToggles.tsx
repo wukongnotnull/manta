@@ -20,14 +20,12 @@ import {
 
 type NotificationHostTogglesProps = {
   mutedNotificationSourceIds: readonly NotificationSourceId[]
-  disabled: boolean
   /** Every id the toggled machine stands for: an SSH host and its managed server mute together. */
   onChange: (hostIds: readonly NotificationSourceId[], muted: boolean) => void
 }
 
 export function NotificationHostToggles({
   mutedNotificationSourceIds,
-  disabled,
   onChange
 }: NotificationHostTogglesProps): React.JSX.Element | null {
   const t = useTranslate()
@@ -93,7 +91,6 @@ export function NotificationHostToggles({
                   label={translateHostDisplayLabel(host, t)}
                   description={translateExecutionHostDetail(host.detail, t)}
                   checked={!isMuted(host)}
-                  disabled={disabled}
                   onToggle={() => onChange([host.id, ...(host.aliasHostIds ?? [])], !isMuted(host))}
                 />
               ))}

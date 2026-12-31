@@ -106,7 +106,6 @@
     },
     "chat": {
       "permissionsTitle": "새 채팅의 권한",
-      "permissionsAgentList": "새 채팅의 권한(에이전트별)",
       "permissionsDescription": "새 채팅에만 적용됩니다. 에이전트별 기본값은 설정 → 에이전트 목록에 있습니다.",
       "description": "채팅의 모양과 동작 방식을 선택하세요.",
       "names": {
@@ -143,7 +142,11 @@
         "agentsDescription": "각 에이전트를 채팅 UI와 CLI 중 어디에서 열지 선택합니다.",
         "toggle": "기본적으로 채팅 UI 사용"
       },
-      "localDefault": "이 컴퓨터의 기본값"
+      "localDefault": "이 컴퓨터의 기본값",
+      "permissionAll": "모든 에이전트 · {{mode}}",
+      "permissionDefault": "기본값 · {{mode}}",
+      "permissionExceptions": "예외 {{count}}개",
+      "permissionPending": "권한을 아직 불러오지 못함"
     },
     "terminal": {
       "optionLayoutAlt": "ABC 또는 U.S. — Option 키가 Alt/Esc 시퀀스를 전송합니다",
@@ -735,7 +738,9 @@
         "pullRequest": "PR 세부 정보",
         "resolveComments": "리뷰 댓글 해결",
         "resolveConflicts": "충돌 해결"
-      }
+      },
+      "customTemplate": "사용자 지정 템플릿",
+      "enableToConfigure": "Git AI 작업을 켜면 에이전트를 선택하고 템플릿을 편집할 수 있습니다."
     },
     "ssh": {
       "status": {
@@ -1058,7 +1063,8 @@
           "badge": "배지",
           "unread": "읽지 않음"
         }
-      }
+      },
+      "enableToConfigure": "데스크톱 알림을 켜면 알림음과 이벤트를 선택할 수 있습니다."
     },
     "bots": {
       "fileChangedOnDisk": "디스크에서 {{file}} 파일이 변경되었습니다.",
@@ -1586,7 +1592,8 @@
       },
       "autoSave": {
         "title": "자동 저장",
-        "description": "잠시 멈추면 편집 내용을 저장합니다."
+        "description": "잠시 멈추면 편집 내용을 저장합니다.",
+        "enableToConfigure": "자동 저장을 켜면 입력을 멈춘 후 저장하기까지의 시간을 설정할 수 있습니다."
       },
       "editorGroups": {
         "saving": "저장",
@@ -2237,13 +2244,11 @@
         "none": "없음",
         "generalDesc": "표시 이름, 아이콘, Jira 프로젝트 및 사이드바 표시 여부",
         "contextGroup": "프로젝트 컨텍스트",
-        "contextGroupDesc": "워크스페이스, 봇, 샌드박스에 제공되는 코드, 시크릿, MCP 서버 및 설정 훅입니다.",
         "membersDesc": "이 프로젝트에 포함된 Git 저장소 및 비-Git 폴더",
         "secretsDesc": "선언된 시크릿 이름과 호스트 로컬 보관함 바인딩",
         "mcpDesc": "전역 MCP 서버를 상속하며 이 프로젝트에서 재정의할 수 있습니다",
         "hooksDesc": "설정 및 아카이브 스크립트, orca.yaml 및 워크스페이스 정리",
         "workspaceHostsGroup": "워크스페이스 및 호스트",
-        "workspaceHostsGroupDesc": "호스트별 체크아웃, 워크트리 기본값 및 로컬 기본 설정입니다.",
         "worktreesDesc": "공유 경로, 스파스 체크아웃 사전 설정 및 포매터",
         "hostsDesc": "호스트 설정 및 로컬 런타임 기본 설정",
         "agentsDesc": "폴더 신뢰 정책 및 공유 브라우저 프로필",
@@ -2452,6 +2457,25 @@
       "title": "표시 설정",
       "providers": "사이드바 사용량",
       "description": "사이드바에서 사용량을 확인할 제공업체를 선택하세요. 일부 제공업체는 숨기면 사용량 업데이트도 일시 중지됩니다."
+    },
+    "account": {
+      "signInBenefits": "로그인하면 결과물과 스킬을 공유하고 Manta Relay로 휴대폰을 연결할 수 있습니다."
+    },
+    "emulator": {
+      "enableToConfigure": "에뮬레이터를 켜면 기기 선택과 클립보드 동기화가 가능하며 에이전트 제어를 허용할 수 있습니다.",
+      "startupDevice": "시작 기기"
+    },
+    "help": {
+      "copyCommand": "명령어 복사",
+      "emulator": "모바일 에뮬레이터 사용법",
+      "orchestration": "에이전트 오케스트레이션 사용법",
+      "linear": "Linear 사용법",
+      "handoffIntro": "{{command}}을 사용하세요. 스킬이 없으면 “{{install}}”을 실행하세요.",
+      "handoffPrompt": "{{intro}} 청구 설정 작업을 대기 중인 Claude 에이전트에게 넘겨주세요. 목표, 현재 상황, 다음 단계를 전달하고 인계를 보고한 뒤 중지하세요.",
+      "worktreePrompt": "{{intro}} 정리 작업을 settings-polish 워크트리의 에이전트에게 넘겨주세요. 목표, 파일, 예상 결과를 전달하고 인계를 보고한 뒤 중지하세요.",
+      "sequencePrompt": "{{command}}을 사용해 인증 리팩터링을 계획, 백엔드, UI, 테스트 순서로 진행하세요. 이전 단계가 끝나면 다음 하위 에이전트를 시작하세요.",
+      "parallelPrompt": "{{command}}을 사용해 인증 리팩터링을 여러 하위 에이전트에게 나눠 병렬로 진행하세요. API 계약, 백엔드 호출 지점, UI 흐름, 누락된 테스트를 각각 담당하게 하세요.",
+      "splitPrompt": "{{command}}을 사용해 온보딩 업데이트를 설정 상태, 설정 UI, 문구, 테스트별로 작은 PR로 나누세요. PR마다 별도의 하위 워크트리를 사용하세요."
     }
   },
   "menu": {
@@ -3834,7 +3858,6 @@
         "94295ebfb3": "단축키",
         "7682607591": "에이전트 및 터미널 이벤트에 대한 네이티브 데스크톱 알림입니다.",
         "2eece16ad1": "알림",
-        "1f452cbd4c": "선택 및 편집 동작.",
         "0c6ee88a5f": "입력 및 편집",
         "93d88d20bf": "모양",
         "2d0659f6f0": "전역 터미널, 브라우저 및 markdown 탭.",
@@ -10160,10 +10183,6 @@
           "b09f24a51d": "터미널 렌더링 진단",
           "f2c81d904a": "숨겨진 실험 설정"
         },
-        "InputPane": {
-          "db15068196": "Linux에서는 선택 클립보드를, 다른 환경에서는 전용 버퍼를 사용합니다. Linux와 macOS에서는 기본적으로 켜져 있습니다.",
-          "dc26974909": "가운데 클릭으로 선택 항목 붙여넣기"
-        },
         "IntegrationsPane": {
           "3ba07f933b": "작업을 탐색하고 연결된 이슈 세부 정보로 워크스페이스를 시작합니다.",
           "70e885705b": "작업 공급자",
@@ -10243,14 +10262,8 @@
           "10243e70ff": "에이전트 모바일 에뮬레이터 제어"
         },
         "MobileEmulatorExamples": {
-          "edf13dd03b": "복사",
-          "c12b253997": "예시 프롬프트 복사",
-          "d151e25078": "\"",
-          "b525ff2b12": "\"",
           "4daa95f25a": "Orca CLI 스킬이 설치된 프로젝트의 Claude Code, Codex 또는 다른 에이전트에 이들 중 하나를 붙여넣으세요.",
-          "0820b3f84f": "시도해 보세요 - 예시 프롬프트",
-          "1f608e7d60": "프롬프트를 복사하지 못했습니다.",
-          "2b077b5544": "프롬프트를 복사했습니다."
+          "0820b3f84f": "시도해 보세요 - 예시 프롬프트"
         },
         "MobileEmulatorSettingsPane": {
           "19d39113b6": "코딩 에이전트가 Orca CLI 명령을 사용하여 활성 모바일 에뮬레이터를 제어하도록 합니다.",
@@ -10258,7 +10271,6 @@
           "ae1612c58c": "가용성",
           "f9af91ea26": "새 모바일 에뮬레이터를 표시하고 에이전트가 활성 에뮬레이터에 연결하도록 허용합니다.",
           "bc39d0f115": "Orca 및 코딩 에이전트에 대한 모바일 에뮬레이터 지원을 구성합니다.",
-          "a4f1c82d90": "비활성화됨",
           "b5e2d93e01": "확인 중...",
           "c6f3ea4f12": "준비됨",
           "d704fb5023": "설정 필요",
@@ -10823,7 +10835,6 @@
           "23bf7a1ad4": "단축키",
           "7210ac09c4": "에이전트 활동과 터미널 이벤트에 대한 네이티브 데스크톱 알림입니다.",
           "9907545fa3": "알림",
-          "d0b7021d64": "선택 및 편집 동작.",
           "2b4474780a": "모양",
           "3d9adfe6a5": "전역 터미널, 브라우저, Markdown 탭.",
           "01f9d36292": "Orca 및 코딩 에이전트에 대한 모바일 에뮬레이터 지원을 구성합니다.",
@@ -10861,7 +10872,6 @@
           "084f34826d": "통계 및 사용량",
           "742ca66ea6": "개인정보 및 텔레메트리",
           "c2bb9fc528": "플로팅 워크스페이스",
-          "f1fddf7764": "입력 및 편집",
           "d60b7f0e58": "빠른 명령"
         },
         "SettingsFormControls": {
@@ -10930,29 +10940,17 @@
           }
         },
         "SourceControlAiActionRecipeDefaults": {
-          "2576299196": "인수",
           "b3914ecbbc": "버리기",
           "fb09da4345": "명령 템플릿",
           "0740d30915": "사용자 지정 명령",
           "ee0e5c2a48": "기본 에이전트 사용",
           "bf84dea6af": "변수를 사용해 문맥을 포함하세요. 기본값은 선호하는 에이전트를 따릅니다.",
-          "a79c567194": "액션 레시피",
           "cf01d41bce": "각 소스 제어 AI 버튼에서 사용되는 에이전트, CLI 인수 및 명령 템플릿입니다.",
           "b5f46664d3": "소스 제어 AI 작업 기본값을 저장하지 못했습니다: {{value0}}",
           "d18d665e12": "저장",
           "4f549a5fa8": "저장 중...",
           "9d3cc627f8": "저장됨",
-          "817128d94e": "저장되지 않은 변경사항",
-          "7ab1437a12": "PR",
-          "e5b24893ba": "커밋",
-          "06a9dab64d": "체크",
-          "cb67b938c5": "수정",
-          "2037c78a6f": "템플릿",
-          "eb7e8f3b39": "모델",
-          "d74fdc776c": "명령",
-          "673369fe0c": "CLI",
-          "db9bd75d10": "인수",
-          "926d58e87f": "에이전트"
+          "817128d94e": "저장되지 않은 변경사항"
         },
         "SparsePresetSettingsSection": {
           "6fa754d20f": "삭제",
@@ -13801,20 +13799,11 @@
           "pending": "다른 기기와 호스트에는 이 이름이 표시됩니다. 비워 두면 감지된 컴퓨터 이름을 사용합니다.",
           "placeholder": "자동으로 감지됨"
         },
-        "SkillUsageExampleDialog": {
-          "copiedPrompt": "예시 프롬프트를 복사했습니다.",
-          "copyFailed": "프롬프트를 복사하지 못했습니다.",
-          "copyExampleAria": "{{value0}} 예시 프롬프트 복사",
-          "done": "완료",
-          "copyPrompt": "프롬프트 복사"
-        },
         "LinearAgentSkillPane": {
           "title": "Linear",
           "description": "이슈를 탐색하고 연결된 워크스페이스를 시작하며 /orca-linear로 이슈를 업데이트합니다.",
           "howToUse": "프롬프트 예시",
-          "howToUseDescription": "클릭하면 Linear 스킬이 설치된 연결 워크트리용 프롬프트를 복사합니다.",
-          "manageConnectionHint": "연결된 Linear 워크스페이스와 API 키는 다음에서 확인할 수 있습니다.",
-          "manageConnectionLink": "연동"
+          "howToUseDescription": "클릭하면 Linear 스킬이 설치된 연결 워크트리용 프롬프트를 복사합니다."
         },
         "MobileRelayBetaNotice": {
           "notice": "Orca Relay는 베타 버전입니다."
@@ -14170,26 +14159,19 @@
         },
         "LinearAgentSkillGuide": {
           "setupConnectTitle": "1. Linear 연결",
-          "setupConnectBody": "Orca가 이슈를 나열하고 연결된 워크스페이스를 열 수 있도록 하는 개인 API 키입니다.",
           "manageKeys": "키 관리",
           "addAccess": "액세스 추가",
           "setupSkillTitle": "2. 에이전트 스킬 설치",
           "setupSkillBody": "에이전트가 /orca-linear로 이슈를 분류하고 업데이트를 게시하며 PR 또는 MR을 연결합니다.",
           "setupVisibleTitle": "3. 작업에 Linear 표시",
-          "setupVisibleBody": "작업 소스 선택기와 사이드바 바로 가기에 Linear를 표시합니다.",
           "setupTitle": "설정 체크리스트",
           "setupBody": "작업에서 에이전트와 Linear를 사용하려면 세 단계를 모두 완료하세요.",
           "setupReady": "설정 완료",
           "setupProgress": "{{total}}개 중 {{done}}개 완료",
-          "notesTitle": "알아두면 좋은 점",
-          "notesIntro": "Linear를 연결하고 스킬을 설치한 후 참고할 내용입니다.",
-          "noteLinkedTitle": "Linear 이슈에서 시작",
           "noteLinkedBody": "작업에서 만든 워크트리는 이슈가 컨텍스트로 연결되어 있어 이슈 작업이 가장 원활합니다.",
           "noteSlashTitle": "/orca-linear 언급",
           "noteSlashBody": "채팅에서 /orca-linear를 사용하거나 자연어로 요청하면 해당 턴에 에이전트가 스킬을 불러옵니다.",
-          "noteKeysTitle": "키는 런타임별로 저장",
           "noteKeysBody": "API 키와 워크스페이스는 활성 런타임에 저장됩니다.",
-          "noteVisibilityTitle": "숨겨도 연결은 유지",
           "noteVisibilityBody": "작업 소스에서 Linear를 숨기면 선택기에서만 제거됩니다. 키나 스킬은 삭제되지 않습니다.",
           "setupChecking": "확인 중…",
           "setupUnverified": "확인할 수 없습니다",
@@ -14277,7 +14259,6 @@
           "connected": "연결됨",
           "reconnectRequired": "세션이 만료되었습니다. 클라우드 기능을 사용하려면 다시 로그인하세요.",
           "unavailable": "이 빌드에서는 Orca 로그인을 사용할 수 없습니다.",
-          "signedOut": "로그인해 아티팩트, Orca Relay 및 기타 클라우드 기능을 사용하세요.",
           "checking": "계정 상태 확인 중…",
           "account": "Orca 계정",
           "signOut": "로그아웃",
@@ -14291,13 +14272,6 @@
           "deviceReportViewers": "팀 소유자와 관리자가 이 기기의 보고서를 볼 수 있습니다.",
           "reportingDetails": "기기 보고 세부 정보",
           "reportingDisclosure": "기기 화면에는 Orca 버전, 출시 채널, 기기 이름, 플랫폼, 업데이트 상태, Orca가 설치하지 못한 필수 플러그인, 기기가 마지막으로 보고한 시각이 표시됩니다.",
-          "benefitsTitle": "계정에 포함된 기능",
-          "artifactsTitle": "아티팩트 공유",
-          "artifactsDescription": "HTML 및 Markdown 파일을 게시하고 Orca에서 모든 공유 링크를 관리합니다.",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "셀룰러 또는 모든 Wi-Fi 네트워크를 통해 Orca Mobile을 이 데스크톱에 연결합니다.",
-          "skillsTitle": "스킬 공유",
-          "skillsDescription": "공개 목록에 표시되지 않는 링크로 스킬을 공유하고 다른 기기에 설치합니다.",
           "keywordAccount": "계정",
           "keywordLogin": "로그인",
           "keywordLogout": "로그아웃",

@@ -1,8 +1,13 @@
 import { translate } from '@/i18n/i18n'
-import { translateSearchKeyword } from '../../search/settings-search-keywords'
+import {
+  getUsageExampleSearchKeywords,
+  translateSearchKeyword
+} from '../../search/settings-search-keywords'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 
 export const MOBILE_EMULATOR_SETTING_ANCHORS = {
+  enabled: 'mobile-emulator-enabled',
+  help: 'mobile-emulator-help',
   availability: 'mobile-emulator-availability',
   opening: 'mobile-emulator-opening',
   agentControl: 'mobile-emulator-agent-control',
@@ -11,6 +16,7 @@ export const MOBILE_EMULATOR_SETTING_ANCHORS = {
 
 export const getMobileEmulatorSearchEntries = createLocalizedCatalog(() => [
   {
+    targetSectionId: MOBILE_EMULATOR_SETTING_ANCHORS.enabled,
     title: translate(
       'auto.components.settings.mobile.emulator.search.f8468700d1',
       'Mobile emulator'
@@ -85,6 +91,9 @@ export const getMobileEmulatorSearchEntries = createLocalizedCatalog(() => [
       'Choose which emulator device Orca opens by default.'
     ),
     keywords: [
+      ...translateSearchKeyword('settings.emulator.startupDevice', 'Startup device'),
+      ...translateSearchKeyword('emulator.opening.when', 'When opening'),
+      ...translateSearchKeyword('emulator.opening.specific', 'Specific device'),
       ...translateSearchKeyword(
         'auto.components.settings.mobile.emulator.search.ab4814f3c5',
         'default simulator'
@@ -185,5 +194,14 @@ export const getMobileEmulatorSearchEntries = createLocalizedCatalog(() => [
       ...translateSearchKeyword('emulator.clipboard.keywordCopy', 'copy'),
       ...translateSearchKeyword('emulator.clipboard.keywordAndroid', 'android')
     ]
+  },
+  {
+    targetSectionId: MOBILE_EMULATOR_SETTING_ANCHORS.help,
+    title: translate('settings.help.emulator', 'Mobile emulator help'),
+    description: translate(
+      'auto.components.settings.MobileEmulatorAgentControlRow.c7f3fe0a6e',
+      'Common emulator commands'
+    ),
+    keywords: [...getUsageExampleSearchKeywords(), 'emulator cli']
   }
 ])

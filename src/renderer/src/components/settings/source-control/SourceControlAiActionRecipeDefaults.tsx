@@ -33,7 +33,7 @@ import { getSourceControlAiActionRecipeSectionId } from './source-control-ai-set
 import { SourceControlActionRepoOverrideNote } from './SourceControlActionRepoOverrideNote'
 import { retireActionLaunchPreferences } from './source-control-ai-action-recipe-draft'
 import { useSourceControlActionRecipeDraftState } from './source-control-action-recipe-draft-state'
-import { translate } from '@/i18n/i18n'
+import { getActionRecipesSearchEntry } from './commit-message-ai-search'
 import { useTranslate } from '@/i18n/use-translate'
 import { useSourceControlActionAgentInventory } from './use-source-control-action-agent'
 import { appStoreActions } from '@/store/actions'
@@ -46,54 +46,6 @@ type SourceControlAiActionRecipeDefaultsProps = {
   writeConfig: (patch: SourceControlAiSettingsPatch) => Promise<void>
 }
 
-const ACTION_RECIPES_SEARCH_ENTRY = {
-  get title() {
-    return translate(
-      'auto.components.settings.SourceControlAiActionRecipeDefaults.a79c567194',
-      'Action recipes'
-    )
-  },
-  get description() {
-    return translate(
-      'auto.components.settings.SourceControlAiActionRecipeDefaults.cf01d41bce',
-      'Agent, CLI arguments, and command template used by each Source Control AI button.'
-    )
-  },
-  get keywords() {
-    return [
-      translate('auto.components.settings.SourceControlAiActionRecipeDefaults.926d58e87f', 'agent'),
-      translate(
-        'auto.components.settings.SourceControlAiActionRecipeDefaults.db9bd75d10',
-        'arguments'
-      ),
-      translate('auto.components.settings.SourceControlAiActionRecipeDefaults.2576299196', 'args'),
-      translate('auto.components.settings.SourceControlAiActionRecipeDefaults.673369fe0c', 'cli'),
-      translate(
-        'auto.components.settings.SourceControlAiActionRecipeDefaults.d74fdc776c',
-        'command'
-      ),
-      translate('auto.components.settings.SourceControlAiActionRecipeDefaults.eb7e8f3b39', 'model'),
-      translate(
-        'auto.components.settings.SourceControlAiActionRecipeDefaults.2037c78a6f',
-        'template'
-      ),
-      translate('auto.components.settings.SourceControlAiActionRecipeDefaults.cb67b938c5', 'fix'),
-      translate(
-        'auto.components.settings.SourceControlAiActionRecipeDefaults.06a9dab64d',
-        'checks'
-      ),
-      translate(
-        'auto.components.settings.SourceControlAiActionRecipeDefaults.e5b24893ba',
-        'commit'
-      ),
-      translate(
-        'auto.components.settings.SourceControlAiActionRecipeDefaults.7ab1437a12',
-        'pull request'
-      )
-    ]
-  }
-}
-
 export function SourceControlAiActionRecipeDefaults({
   config,
   customPromptDiscardSignal,
@@ -102,8 +54,9 @@ export function SourceControlAiActionRecipeDefaults({
   writeConfig
 }: SourceControlAiActionRecipeDefaultsProps): React.JSX.Element | null {
   const t = useTranslate()
+  const recipesEntry = getActionRecipesSearchEntry()
   useSourceControlActionAgentInventory(
-    config.enabled && matchesSettingsSearch(searchQuery, ACTION_RECIPES_SEARCH_ENTRY)
+    config.enabled && matchesSettingsSearch(searchQuery, recipesEntry)
   )
   const allRepos = useRepos()
   // Memoize the O(actions × repos) override scan so sibling recipe typing cannot repeat it.
@@ -202,19 +155,14 @@ export function SourceControlAiActionRecipeDefaults({
     openSettingsPage()
   }
 
-  if (!config.enabled || !matchesSettingsSearch(searchQuery, ACTION_RECIPES_SEARCH_ENTRY)) {
+  if (!config.enabled || !matchesSettingsSearch(searchQuery, recipesEntry)) {
     return null
   }
 
   return (
-    <SearchableSetting
-      title={ACTION_RECIPES_SEARCH_ENTRY.title}
-      description={ACTION_RECIPES_SEARCH_ENTRY.description}
-      keywords={ACTION_RECIPES_SEARCH_ENTRY.keywords}
-      className="space-y-3"
-    >
+    <SearchableSetting id={recipesEntry.targetSectionId} {...recipesEntry} className="space-y-3">
       <SettingsGroupHeader
-        title={ACTION_RECIPES_SEARCH_ENTRY.title}
+        title={recipesEntry.title}
         description={t(
           'auto.components.settings.SourceControlAiActionRecipeDefaults.bf84dea6af',
           'Use variables to include context. Default follows your preferred agent.'
@@ -227,6 +175,7 @@ export function SourceControlAiActionRecipeDefaults({
           const overrideSummary = overrideSummaries[actionId]
           return (
             <SourceControlActionRecipeRow
+              collapsible
               source={config}
               onTextModelChoiceChange={onTextModelChoiceChange}
               writeSourceControlAiSettings={writeConfig}

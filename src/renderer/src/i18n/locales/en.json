@@ -1327,7 +1327,6 @@
   "settings": {
     "chat": {
       "permissionsTitle": "Permissions for new chats",
-      "permissionsAgentList": "Permissions for new chats, by agent",
       "permissionsDescription": "New chats only. Agent-specific defaults are in Settings → Agent catalog.",
       "description": "Choose how chats look and behave.",
       "names": {
@@ -1364,7 +1363,11 @@
         "agentsDescription": "Choose whether each agent opens in Chat UI or its CLI.",
         "toggle": "Use Chat UI by default"
       },
-      "localDefault": "Default on this computer"
+      "localDefault": "Default on this computer",
+      "permissionAll": "All agents · {{mode}}",
+      "permissionDefault": "Default · {{mode}}",
+      "permissionExceptions": "Exceptions ({{count}})",
+      "permissionPending": "Permissions not loaded"
     },
     "terminal": {
       "optionLayoutAlt": "ABC or U.S. — Option sends Alt/Esc sequences",
@@ -1958,7 +1961,9 @@
         "pullRequest": "Pull request details",
         "resolveComments": "Review comment resolution",
         "resolveConflicts": "Conflict resolution"
-      }
+      },
+      "customTemplate": "Custom template",
+      "enableToConfigure": "Turn on Git AI actions to choose agents and edit templates."
     },
     "ssh": {
       "status": {
@@ -2153,7 +2158,8 @@
       },
       "autoSave": {
         "title": "Auto save",
-        "description": "Save edits after a short pause."
+        "description": "Save edits after a short pause.",
+        "enableToConfigure": "Turn on auto save to set the delay after you stop typing."
       },
       "editorGroups": {
         "saving": "Saving",
@@ -2827,7 +2833,8 @@
           "label": "Large chat history",
           "description": "Suggest deleting chats with their workspace when history takes up too much space."
         }
-      }
+      },
+      "enableToConfigure": "Turn on desktop notifications to choose sounds and events."
     },
     "automaticUpdates": {
       "saveFailed": "Could not save automatic updates.",
@@ -3460,13 +3467,11 @@
         "none": "None",
         "generalDesc": "Display name, icon, Jira project, and sidebar visibility",
         "contextGroup": "Project context",
-        "contextGroupDesc": "Code, secrets, MCP servers, and setup hooks provided to workspaces, bots, and sandboxes.",
         "membersDesc": "Git repositories and non-git folders included in this project",
         "secretsDesc": "Declared secret names and host-local vault bindings",
         "mcpDesc": "Inherits global MCP servers; toggle overrides for this project",
         "hooksDesc": "Setup and archive scripts, orca.yaml, and workspace cleanup",
         "workspaceHostsGroup": "Workspace & hosts",
-        "workspaceHostsGroupDesc": "Host-specific checkouts, worktree defaults, and local preferences.",
         "worktreesDesc": "Shared paths, sparse checkout presets, and formatter",
         "hostsDesc": "Host setups and local runtime preferences",
         "agentsDesc": "Folder trust policy and shared browser profile",
@@ -3723,6 +3728,25 @@
       "title": "Display settings",
       "providers": "Providers in the sidebar",
       "description": "Choose which providers appear in the sidebar usage panel. Hiding some providers also pauses usage updates."
+    },
+    "account": {
+      "signInBenefits": "Sign in to share artifacts and skills and connect your phone with Manta Relay."
+    },
+    "emulator": {
+      "enableToConfigure": "Turn on the emulator to choose a device, sync the clipboard and allow agent control.",
+      "startupDevice": "Startup device"
+    },
+    "help": {
+      "copyCommand": "Copy command",
+      "emulator": "Mobile emulator help",
+      "orchestration": "Agent orchestration help",
+      "linear": "Linear help",
+      "handoffIntro": "Use {{command}}. If the skill is missing, run \"{{install}}\".",
+      "handoffPrompt": "{{intro}} Hand off this billing settings task to the idle Claude agent. Include the goal, current context, and next steps. Report delivery, then stop.",
+      "worktreePrompt": "{{intro}} Hand off the cleanup to the agent in the settings-polish worktree. Send the goal, files, and expected result. Report delivery, then stop.",
+      "sequencePrompt": "Use {{command}} to run this auth refactor in phases: plan, backend, UI, then tests. Start each child agent after the previous phase is done.",
+      "parallelPrompt": "Use {{command}} to split this auth refactor across parallel child agents: API contract, backend call sites, UI flow, and test gaps.",
+      "splitPrompt": "Use {{command}} to split this onboarding update into smaller PRs, each in its own child worktree: setup state, settings UI, copy, and tests."
     }
   },
   "menu": {
@@ -5119,7 +5143,6 @@
         "94295ebfb3": "Shortcuts",
         "7682607591": "Native desktop notifications for agent and terminal events.",
         "2eece16ad1": "Notifications",
-        "1f452cbd4c": "Selection and editing behavior.",
         "0c6ee88a5f": "Input & Editing",
         "93d88d20bf": "Appearance",
         "2d0659f6f0": "Global terminal, browser, and markdown tabs.",
@@ -11599,10 +11622,6 @@
           "b09f24a51d": "Terminal render diagnostics",
           "f2c81d904a": "Hidden experimental settings"
         },
-        "InputPane": {
-          "db15068196": "Uses the Linux selection clipboard or a private buffer elsewhere. On by default on Linux and macOS.",
-          "dc26974909": "Middle-click paste from selection"
-        },
         "IntegrationsPane": {
           "3ba07f933b": "Browse tasks and start workspaces with linked issue details.",
           "70e885705b": "Task providers",
@@ -11682,14 +11701,8 @@
           "10243e70ff": "Agent mobile emulator control"
         },
         "MobileEmulatorExamples": {
-          "edf13dd03b": "Copy",
-          "c12b253997": "Copy example prompt",
-          "d151e25078": "\"",
-          "b525ff2b12": "\"",
           "4daa95f25a": "Paste any of these into Claude Code, Codex, or another agent in a project where the Orca CLI skill is installed.",
-          "0820b3f84f": "Try it — example prompts",
-          "1f608e7d60": "Failed to copy prompt.",
-          "2b077b5544": "Copied prompt."
+          "0820b3f84f": "Try it — example prompts"
         },
         "MobileEmulatorSettingsPane": {
           "19d39113b6": "Let coding agents control the active mobile emulator with Orca CLI commands.",
@@ -11697,7 +11710,6 @@
           "ae1612c58c": "Availability",
           "f9af91ea26": "Show New Mobile Emulator and let agents connect to the active emulator.",
           "bc39d0f115": "Configure mobile emulator support for Orca and coding agents.",
-          "a4f1c82d90": "Disabled",
           "b5e2d93e01": "Checking...",
           "c6f3ea4f12": "Ready",
           "d704fb5023": "Needs setup",
@@ -12268,7 +12280,6 @@
           "23bf7a1ad4": "Shortcuts",
           "7210ac09c4": "Native desktop notifications for agent activity and terminal events.",
           "9907545fa3": "Notifications",
-          "d0b7021d64": "Selection and editing behavior.",
           "2b4474780a": "Appearance",
           "3d9adfe6a5": "Global terminal, browser, and markdown tabs.",
           "01f9d36292": "Configure mobile emulator support for Orca and coding agents.",
@@ -12306,7 +12317,6 @@
           "084f34826d": "Stats & usage",
           "742ca66ea6": "Privacy & telemetry",
           "c2bb9fc528": "Floating workspace",
-          "f1fddf7764": "Input & editing",
           "d60b7f0e58": "Quick commands"
         },
         "SettingsFormControls": {
@@ -12375,29 +12385,17 @@
           }
         },
         "SourceControlAiActionRecipeDefaults": {
-          "2576299196": "args",
           "b3914ecbbc": "Discard",
           "fb09da4345": "Command template",
           "0740d30915": "Custom command",
           "ee0e5c2a48": "Use default agent",
           "bf84dea6af": "Use variables to include context. Default follows your preferred agent.",
-          "a79c567194": "Action recipes",
           "cf01d41bce": "Agent, CLI arguments, and command template used by each Source Control AI button.",
           "b5f46664d3": "Failed to save Source Control AI action default: {{value0}}",
           "d18d665e12": "Save",
           "4f549a5fa8": "Saving...",
           "9d3cc627f8": "Saved",
-          "817128d94e": "Unsaved changes",
-          "7ab1437a12": "pull request",
-          "e5b24893ba": "commit",
-          "06a9dab64d": "checks",
-          "cb67b938c5": "fix",
-          "2037c78a6f": "template",
-          "eb7e8f3b39": "model",
-          "d74fdc776c": "command",
-          "673369fe0c": "cli",
-          "db9bd75d10": "arguments",
-          "926d58e87f": "agent"
+          "817128d94e": "Unsaved changes"
         },
         "SparsePresetSettingsSection": {
           "6fa754d20f": "Delete",
@@ -15169,20 +15167,11 @@
           "pending": "Other devices and hosts see this name. Leave it blank to use the detected computer name.",
           "placeholder": "Detected automatically"
         },
-        "SkillUsageExampleDialog": {
-          "copiedPrompt": "Copied example prompt.",
-          "copyFailed": "Failed to copy prompt.",
-          "copyExampleAria": "Copy {{value0}} example prompt",
-          "done": "Done",
-          "copyPrompt": "Copy prompt"
-        },
         "LinearAgentSkillPane": {
           "title": "Linear",
           "description": "Browse issues, start linked workspaces and update tickets with /orca-linear.",
           "howToUse": "Example prompts",
-          "howToUseDescription": "Click to copy a prompt for a linked worktree with the Linear skill installed.",
-          "manageConnectionHint": "Review connected Linear workspaces and API keys in",
-          "manageConnectionLink": "Integrations"
+          "howToUseDescription": "Click to copy a prompt for a linked worktree with the Linear skill installed."
         },
         "MobileRelayBetaNotice": {
           "notice": "Orca Relay is in beta."
@@ -15494,26 +15483,19 @@
         },
         "LinearAgentSkillGuide": {
           "setupConnectTitle": "1. Connect Linear",
-          "setupConnectBody": "Personal API key so Orca can list issues and open linked workspaces.",
           "manageKeys": "Manage keys",
           "addAccess": "Add access",
           "setupSkillTitle": "2. Install the agent skill",
           "setupSkillBody": "Agents use /orca-linear to triage issues, post updates, and link pull or merge requests.",
           "setupVisibleTitle": "3. Show Linear in Tasks",
-          "setupVisibleBody": "Keeps Linear in the Tasks source picker and sidebar shortcuts.",
           "setupTitle": "Setup checklist",
           "setupBody": "Complete all three steps to use Linear with agents in Tasks.",
           "setupReady": "All set",
           "setupProgress": "{{done}} of {{total}} ready",
-          "notesTitle": "Good to know",
-          "notesIntro": "Quick reminders once Linear is connected and the skill is installed.",
-          "noteLinkedTitle": "Start from a Linear issue",
           "noteLinkedBody": "Ticket actions work best in a worktree created from Tasks so the issue stays linked as context.",
           "noteSlashTitle": "Mention /orca-linear",
           "noteSlashBody": "In chat, use /orca-linear (or ask in plain language) so the agent loads the skill for that turn.",
-          "noteKeysTitle": "Keys follow the runtime",
           "noteKeysBody": "API keys and workspaces are stored for the active runtime.",
-          "noteVisibilityTitle": "Hiding ≠ disconnect",
           "noteVisibilityBody": "Hiding Linear in Task Sources only removes it from the picker. It does not remove your key or skill.",
           "setupChecking": "Checking…",
           "setupUnverified": "Cannot verify",
@@ -15651,7 +15633,6 @@
           "connected": "Connected",
           "reconnectRequired": "Your session expired. Sign in again to use cloud features.",
           "unavailable": "Orca sign-in is unavailable in this build.",
-          "signedOut": "Sign in to use Artifacts, Orca Relay and other cloud features.",
           "checking": "Checking account status…",
           "account": "Orca account",
           "signOut": "Sign out",
@@ -15665,13 +15646,6 @@
           "deviceReportViewers": "Team owners and admins can view reports from this device.",
           "reportingDetails": "Device reporting details",
           "reportingDisclosure": "The Devices view shows your Orca version, release channel, device name, platform, update status, required plugins Orca couldn’t install, and when the device last reported.",
-          "benefitsTitle": "Included with your account",
-          "artifactsTitle": "Artifact sharing",
-          "artifactsDescription": "Publish HTML and Markdown files, then manage every shared link from Orca.",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "Connect Orca Mobile to this desktop across cellular or any Wi-Fi.",
-          "skillsTitle": "Skill sharing",
-          "skillsDescription": "Share skills through an unlisted link and install them on other devices.",
           "keywordAccount": "account",
           "keywordLogin": "login",
           "keywordLogout": "logout",

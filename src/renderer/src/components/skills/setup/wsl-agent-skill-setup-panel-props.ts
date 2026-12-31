@@ -8,6 +8,7 @@ type SkillPrerequisiteStatus = Awaited<ReturnType<typeof window.api.cli.getInsta
 
 export type WslAgentSkillSetupPanelProps = {
   title: string
+  titleAccessory?: ReactNode
   description: ReactNode
   command: string
   installedCommand?: string

@@ -1212,7 +1212,6 @@
     },
     "chat": {
       "permissionsTitle": "新聊天的權限",
-      "permissionsAgentList": "新聊天的權限（依代理程式）",
       "permissionsDescription": "僅適用於新聊天。各代理程式的預設設定位於「設定 → 代理程式管理」。",
       "description": "選擇聊天的外觀和行為方式。",
       "names": {
@@ -1249,7 +1248,11 @@
         "agentsDescription": "選擇各代理程式要在聊天介面或 CLI 中開啟。",
         "toggle": "預設使用聊天介面"
       },
-      "localDefault": "本機預設開啟方式"
+      "localDefault": "本機預設開啟方式",
+      "permissionAll": "{{mode}} · 全部相同",
+      "permissionDefault": "預設{{mode}}",
+      "permissionExceptions": "{{count}} 個例外",
+      "permissionPending": "尚未載入權限"
     },
     "terminal": {
       "optionLayoutAlt": "ABC 或 U.S. — Option 鍵傳送 Alt/Esc 序列",
@@ -1841,7 +1844,9 @@
         "pullRequest": "PR 詳細資訊",
         "resolveComments": "處理審查留言",
         "resolveConflicts": "解決衝突"
-      }
+      },
+      "customTemplate": "自訂範本",
+      "enableToConfigure": "開啟 Git AI 操作後，可選擇代理程式並編輯範本。"
     },
     "mcp": {
       "claudeWorkspace": "Claude 工作區",
@@ -2543,7 +2548,8 @@
           "badge": "標記",
           "unread": "未讀"
         }
-      }
+      },
+      "enableToConfigure": "開啟桌面通知後，可設定提示音和通知事件。"
     },
     "automaticUpdates": {
       "title": "更新方式",
@@ -2920,7 +2926,8 @@
       },
       "autoSave": {
         "title": "自動儲存",
-        "description": "停止編輯片刻後自動儲存。"
+        "description": "停止編輯片刻後自動儲存。",
+        "enableToConfigure": "開啟後可設定自動儲存的延遲時間。"
       },
       "editorGroups": {
         "saving": "儲存",
@@ -3343,13 +3350,11 @@
         "none": "無",
         "generalDesc": "顯示名稱、圖示、Jira 專案與側邊欄顯示狀態",
         "contextGroup": "專案上下文",
-        "contextGroupDesc": "提供給工作區、機器人與沙箱的程式碼、機密、MCP 伺服器與設定掛鉤。",
         "membersDesc": "此專案包含的 Git 存放庫與非 Git 資料夾",
         "secretsDesc": "已宣告的機密名稱與主機本機保險庫繫結",
         "mcpDesc": "繼承全域 MCP 伺服器；切換此專案的覆寫設定",
         "hooksDesc": "設定與封存指令碼、orca.yaml 與工作區清理",
         "workspaceHostsGroup": "工作區與主機",
-        "workspaceHostsGroupDesc": "各主機專屬的檢出、工作樹預設值與本機偏好設定。",
         "worktreesDesc": "共用路徑、稀疏檢出預設與格式化工具",
         "hostsDesc": "主機設定與本機執行環境偏好設定",
         "agentsDesc": "資料夾信任原則與共用瀏覽器設定檔",
@@ -3558,6 +3563,25 @@
       "title": "顯示設定",
       "providers": "側邊欄用量",
       "description": "選擇要在側邊欄顯示的供應商。隱藏部分供應商後，Manta 會暫停更新其用量。"
+    },
+    "account": {
+      "signInBenefits": "登入後可分享產物和技能，並透過 Manta Relay 連接手機。"
+    },
+    "emulator": {
+      "enableToConfigure": "開啟後可選擇啟動裝置、同步剪貼簿，並允許代理程式控制模擬器。",
+      "startupDevice": "啟動裝置"
+    },
+    "help": {
+      "copyCommand": "複製指令",
+      "emulator": "行動裝置模擬器使用說明",
+      "orchestration": "多代理程式協調使用說明",
+      "linear": "Linear 使用說明",
+      "handoffIntro": "使用 {{command}}。若尚未安裝此技能，請執行「{{install}}」。",
+      "handoffPrompt": "{{intro}} 將帳單設定任務交給閒置的 Claude 代理程式，說明目標、目前進度和後續步驟。確認交接後停止。",
+      "worktreePrompt": "{{intro}} 將清理任務交給 settings-polish 工作樹中的代理程式，說明目標、相關檔案和預期結果。確認交接後停止。",
+      "sequencePrompt": "用 {{command}} 分階段重構身分驗證流程，依序完成規劃、後端、介面和測試。上一階段結束後再啟動下一個子代理程式。",
+      "parallelPrompt": "用 {{command}} 讓多個子代理程式平行檢查身分驗證重構涉及的 API 約定、後端呼叫、介面流程和測試缺口。",
+      "splitPrompt": "用 {{command}} 將新手引導更新拆成 4 個小 PR，分別處理設定狀態、設定介面、文案和測試。每個 PR 使用獨立的子工作樹。"
     }
   },
   "menu": {
@@ -4940,7 +4964,6 @@
         "94295ebfb3": "快速鍵",
         "7682607591": "針對代理程式和終端機事件的原生桌面通知。",
         "2eece16ad1": "通知",
-        "1f452cbd4c": "選擇和編輯行為。",
         "0c6ee88a5f": "輸入與編輯",
         "93d88d20bf": "外觀",
         "2d0659f6f0": "全域終端機、瀏覽器和 Markdown 分頁。",
@@ -11336,10 +11359,6 @@
           "b09f24a51d": "終端機呈現診斷",
           "f2c81d904a": "隱藏的實驗設定"
         },
-        "InputPane": {
-          "db15068196": "使用 Linux 選取剪貼簿，其他平台則使用私有緩衝區。Linux 與 macOS 預設開啟。",
-          "dc26974909": "按一下滑鼠中鍵從所選內容貼上"
-        },
         "IntegrationsPane": {
           "3ba07f933b": "瀏覽任務，並使用關聯議題的詳細資訊啟動工作區。",
           "70e885705b": "任務供應商",
@@ -11419,14 +11438,8 @@
           "10243e70ff": "代理程式控制手機模擬器"
         },
         "MobileEmulatorExamples": {
-          "edf13dd03b": "複製",
-          "c12b253997": "複製範例提示詞",
-          "d151e25078": "」",
-          "b525ff2b12": "「",
           "4daa95f25a": "將其中任何內容貼上到安裝了 Orca CLI 技能的專案中的 Claude Code、Codex 或其他代理程式中。",
-          "0820b3f84f": "嘗試一下 — 範例提示詞",
-          "1f608e7d60": "複製提示詞失敗。",
-          "2b077b5544": "已複製提示詞。"
+          "0820b3f84f": "嘗試一下 — 範例提示詞"
         },
         "MobileEmulatorSettingsPane": {
           "19d39113b6": "讓程式開發代理程式使用 Orca CLI 命令控制使用中的手機模擬器。",
@@ -11434,7 +11447,6 @@
           "ae1612c58c": "可用性",
           "f9af91ea26": "顯示「新增行動裝置模擬器」，並允許代理程式連線至使用中的模擬器。",
           "bc39d0f115": "設定對 Orca 和程式開發代理程式的手機模擬器支援。",
-          "a4f1c82d90": "已停用",
           "b5e2d93e01": "檢查中...",
           "c6f3ea4f12": "就緒",
           "d704fb5023": "需要設定",
@@ -12005,7 +12017,6 @@
           "23bf7a1ad4": "快速鍵",
           "7210ac09c4": "針對代理程式活動和終端機事件的原生桌面通知。",
           "9907545fa3": "通知",
-          "d0b7021d64": "選擇和編輯行為。",
           "2b4474780a": "外觀",
           "3d9adfe6a5": "全域終端機、瀏覽器和 Markdown 分頁。",
           "01f9d36292": "設定 Orca 和程式開發代理程式的手機模擬器支援。",
@@ -12043,7 +12054,6 @@
           "084f34826d": "統計和用量",
           "742ca66ea6": "隱私與遙測",
           "c2bb9fc528": "浮動工作區",
-          "f1fddf7764": "輸入與編輯",
           "d60b7f0e58": "快速命令"
         },
         "SettingsFormControls": {
@@ -12112,29 +12122,17 @@
           }
         },
         "SourceControlAiActionRecipeDefaults": {
-          "2576299196": "參數",
           "b3914ecbbc": "放棄",
           "fb09da4345": "命令範本",
           "0740d30915": "自訂命令",
           "ee0e5c2a48": "使用預設代理程式",
           "bf84dea6af": "使用變數加入上下文。預設會依照你偏好的代理程式。",
-          "a79c567194": "操作方案",
           "cf01d41bce": "每個原始碼控制 AI 按鈕使用的代理程式、CLI 參數和命令範本。",
           "b5f46664d3": "無法儲存原始碼控制 AI 操作預設值：{{value0}}",
           "d18d665e12": "儲存",
           "4f549a5fa8": "儲存中...",
           "9d3cc627f8": "已儲存",
-          "817128d94e": "未儲存的變更",
-          "7ab1437a12": "PR",
-          "e5b24893ba": "提交",
-          "06a9dab64d": "檢查",
-          "cb67b938c5": "修復",
-          "2037c78a6f": "範本",
-          "eb7e8f3b39": "模型",
-          "d74fdc776c": "命令",
-          "673369fe0c": "命令列",
-          "db9bd75d10": "參數",
-          "926d58e87f": "代理程式"
+          "817128d94e": "未儲存的變更"
         },
         "SparsePresetSettingsSection": {
           "6fa754d20f": "刪除",
@@ -14906,20 +14904,11 @@
           "pending": "其他裝置和主機會看到此名稱。留空則使用偵測到的電腦名稱。",
           "placeholder": "自動偵測"
         },
-        "SkillUsageExampleDialog": {
-          "copiedPrompt": "已複製範例提示詞。",
-          "copyFailed": "複製提示詞失敗。",
-          "copyExampleAria": "複製 {{value0}} 範例提示詞",
-          "done": "完成",
-          "copyPrompt": "複製提示詞"
-        },
         "LinearAgentSkillPane": {
           "title": "Linear",
           "description": "瀏覽議題、啟動關聯工作區，並使用 /orca-linear 更新議題。",
           "howToUse": "提示詞範例",
-          "howToUseDescription": "點選以複製提示詞，供已安裝 Linear 技能的關聯工作樹使用。",
-          "manageConnectionHint": "檢視已連線的 Linear 工作區和 API 金鑰，請前往",
-          "manageConnectionLink": "整合"
+          "howToUseDescription": "點選以複製提示詞，供已安裝 Linear 技能的關聯工作樹使用。"
         },
         "MobileRelayBetaNotice": {
           "notice": "Orca Relay 目前處於測試階段。"
@@ -15231,26 +15220,19 @@
         },
         "LinearAgentSkillGuide": {
           "setupConnectTitle": "1. 連線 Linear",
-          "setupConnectBody": "用於讓 Orca 列出議題並開啟關聯工作區的個人 API 金鑰。",
           "manageKeys": "管理金鑰",
           "addAccess": "新增存取權限",
           "setupSkillTitle": "2. 安裝代理程式技能",
           "setupSkillBody": "代理程式會使用 /orca-linear 分類議題、張貼更新，並連結 PR 或合併要求。",
           "setupVisibleTitle": "3. 在任務中顯示 Linear",
-          "setupVisibleBody": "在任務來源選擇器和側邊欄捷徑中保留 Linear。",
           "setupTitle": "設定清單",
           "setupBody": "完成全部三個步驟，即可讓代理程式在「任務」中使用 Linear。",
           "setupReady": "全部就緒",
           "setupProgress": "已完成 {{done}}/{{total}}",
-          "notesTitle": "使用須知",
-          "notesIntro": "連線 Linear 並安裝技能後的一些快速提示。",
-          "noteLinkedTitle": "從 Linear 議題開始",
           "noteLinkedBody": "從任務建立的工作樹會將議題保留為關聯上下文，因此議題操作最順暢。",
           "noteSlashTitle": "提及 /orca-linear",
           "noteSlashBody": "在聊天中使用 /orca-linear（或用自然語言提出請求），代理程式會在該輪載入此技能。",
-          "noteKeysTitle": "金鑰按執行環境儲存",
           "noteKeysBody": "API 金鑰和工作區儲存在目前執行環境中。",
-          "noteVisibilityTitle": "隱藏不等於中斷連線",
           "noteVisibilityBody": "在任務來源中隱藏 Linear 只會將其從選擇器中移除，不會刪除金鑰或技能。",
           "setupChecking": "檢查中…",
           "setupUnverified": "無法驗證",
@@ -15388,7 +15370,6 @@
           "connected": "已連線",
           "reconnectRequired": "你的工作階段已過期。重新登入即可使用雲端功能。",
           "unavailable": "Orca 登入在此版本中不可用。",
-          "signedOut": "登入以使用成品、Orca Relay 與其他雲端功能。",
           "checking": "檢查帳戶狀態…",
           "account": "Orca 帳戶",
           "signOut": "登出",
@@ -15402,13 +15383,6 @@
           "deviceReportViewers": "團隊擁有者和管理員可以檢視此裝置的報告。",
           "reportingDetails": "裝置回報詳細資訊",
           "reportingDisclosure": "「裝置」檢視會顯示你的 Orca 版本、發布頻道、裝置名稱、平台、更新狀態、Orca 無法安裝的必要外掛，以及裝置上次回報的時間。",
-          "benefitsTitle": "包含在你的帳戶中",
-          "artifactsTitle": "成品分享",
-          "artifactsDescription": "發布 HTML 和 Markdown 檔案，並管理 Orca 中的共用連結。",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "透過行動網路或任何 Wi-Fi 將 Orca Mobile 連線到此桌面。",
-          "skillsTitle": "技能分享",
-          "skillsDescription": "透過未公開列出的連結分享技能，並安裝到其他裝置。",
           "keywordAccount": "帳戶",
           "keywordLogin": "登入",
           "keywordLogout": "登出",

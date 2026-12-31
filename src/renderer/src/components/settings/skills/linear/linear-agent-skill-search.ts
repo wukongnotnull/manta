@@ -1,6 +1,11 @@
 import { translate } from '@/i18n/i18n'
-import { translateSearchKeyword } from '../../search/settings-search-keywords'
+import {
+  getUsageExampleSearchKeywords,
+  translateSearchKeyword
+} from '../../search/settings-search-keywords'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
+
+export const LINEAR_HELP_ID = 'linear-help'
 
 export const getLinearAgentSkillPaneSearchEntries = createLocalizedCatalog(() => [
   {
@@ -29,6 +34,21 @@ export const getLinearAgentSkillPaneSearchEntries = createLocalizedCatalog(() =>
       ...translateSearchKeyword(
         'auto.components.settings.linear.agent.skill.search.orcaLinear',
         'orca-linear'
+      )
+    ]
+  },
+  {
+    targetSectionId: LINEAR_HELP_ID,
+    title: translate('settings.help.linear', 'Linear help'),
+    description: translate(
+      'auto.components.settings.LinearAgentSkillPane.howToUseDescription',
+      'Click to copy a prompt for a linked worktree with the Linear skill installed.'
+    ),
+    keywords: [
+      ...getUsageExampleSearchKeywords(),
+      ...translateSearchKeyword(
+        'auto.components.settings.LinearAgentSkillGuide.noteSlashTitle',
+        'Mention /orca-linear'
       )
     ]
   }

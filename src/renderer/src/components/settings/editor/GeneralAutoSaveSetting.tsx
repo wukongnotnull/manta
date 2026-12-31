@@ -2,6 +2,7 @@ import { translateSearchKeyword } from '../search/settings-search-keywords'
 import { GENERAL_SETTING_ANCHORS } from '../general/general-setting-anchors'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { translate } from '@/i18n/i18n'
+import { useTranslate } from '@/i18n/use-translate'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 
@@ -31,12 +32,24 @@ export function GeneralAutoSaveSetting({
   settings: GlobalSettings
   updateSettings: (updates: Partial<GlobalSettings>) => void
 }): React.JSX.Element {
+  const t = useTranslate()
   const entry = getAutoSaveSearchEntry()
   return (
-    <SearchableSetting id={GENERAL_SETTING_ANCHORS.autoSave} {...entry}>
+    <SearchableSetting
+      id={GENERAL_SETTING_ANCHORS.autoSave}
+      {...entry}
+      fallbackFor={settings.editorAutoSave ? undefined : [GENERAL_SETTING_ANCHORS.autoSaveDelay]}
+    >
       <SettingsSwitchRow
         label={entry.title}
-        description={entry.description}
+        description={
+          settings.editorAutoSave
+            ? entry.description
+            : t(
+                'settings.general.autoSave.enableToConfigure',
+                'Turn on auto save to set the delay after you stop typing.'
+              )
+        }
         checked={settings.editorAutoSave}
         onChange={() => updateSettings({ editorAutoSave: !settings.editorAutoSave })}
       />

@@ -13,6 +13,7 @@ import {
 } from '../../tasks/task-source-setup-state'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
+import { LinearUsageHelp } from './LinearUsageHelp'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
 
 /** The guide renders the skill row, so unlike other providers those facts are required. */
@@ -124,7 +125,12 @@ export function LinearAgentSkillGuide({
 
   return (
     <SettingsGroup
-      title={t('auto.components.settings.LinearAgentSkillGuide.setupTitle', 'Setup checklist')}
+      title={
+        <span className="inline-flex items-center gap-1">
+          {t('auto.components.settings.LinearAgentSkillGuide.setupTitle', 'Setup checklist')}
+          <LinearUsageHelp />
+        </span>
+      }
       description={t(
         'auto.components.settings.LinearAgentSkillGuide.setupBody',
         'Complete all three steps to use Linear with agents in Tasks.'
@@ -155,8 +161,8 @@ export function LinearAgentSkillGuide({
             </p>
             <p className="text-xs text-muted-foreground">
               {t(
-                'auto.components.settings.LinearAgentSkillGuide.setupConnectBody',
-                'Personal API key so Orca can list issues and open linked workspaces.'
+                'auto.components.settings.LinearAgentSkillGuide.noteKeysBody',
+                'API keys and workspaces are stored for the active runtime.'
               )}
             </p>
           </div>
@@ -208,8 +214,8 @@ export function LinearAgentSkillGuide({
             </p>
             <p className="text-xs text-muted-foreground">
               {t(
-                'auto.components.settings.LinearAgentSkillGuide.setupVisibleBody',
-                'Keeps Linear in the Tasks source picker and sidebar shortcuts.'
+                'auto.components.settings.LinearAgentSkillGuide.noteVisibilityBody',
+                'Hiding Linear in Task Sources only removes it from the picker. It does not remove your key or skill.'
               )}
             </p>
           </div>

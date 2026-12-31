@@ -1,5 +1,8 @@
 import { translate } from '@/i18n/i18n'
-import { translateSearchKeyword } from '../search/settings-search-keywords'
+import {
+  getUsageExampleSearchKeywords,
+  translateSearchKeyword
+} from '../search/settings-search-keywords'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import {
   getNestedWorkerDepthDescription,
@@ -21,6 +24,7 @@ type OrchestrationPaneSearchOptions = {
   includeLocalRuntimeSettings?: boolean
 }
 
+export const ORCHESTRATION_HELP_ID = 'orchestration-help'
 const NESTED_WORKER_DEPTH_SEARCH_ENTRY_ID = 'nested-worker-depth'
 const WORKER_AUTO_RELEASE_SEARCH_ENTRY_ID = 'worker-auto-release'
 const COORDINATOR_APPROVALS_SEARCH_ENTRY_ID = 'coordinator-approvals'
@@ -114,6 +118,21 @@ const getAllOrchestrationPaneSearchEntries = createLocalizedCatalog(() => [
     title: getCoordinatorApprovalsTitle(),
     description: getCoordinatorApprovalsDescription(),
     keywords: getCoordinatorApprovalsSearchKeywords()
+  },
+  {
+    targetSectionId: ORCHESTRATION_HELP_ID,
+    title: translate('settings.help.orchestration', 'Agent orchestration help'),
+    description: translate(
+      'auto.components.settings.OrchestrationPane.52e0634e2c',
+      'Ask a coordinator to hand off worktrees or assign agents in sequence or in parallel.'
+    ),
+    keywords: [
+      ...translateSearchKeyword(
+        'auto.components.settings.OrchestrationPane.ae79504732',
+        'How to use it'
+      ),
+      ...getUsageExampleSearchKeywords()
+    ]
   }
 ])
 

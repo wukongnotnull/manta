@@ -7,6 +7,7 @@ import { Badge } from '../../../ui/badge'
 import { Button } from '../../../ui/button'
 import { Label } from '../../../ui/label'
 import { EmulatorOpeningSettings } from './EmulatorOpeningSettings'
+import { MobileEmulatorHelp } from './MobileEmulatorExamples'
 import { MobileEmulatorAgentControlRow } from './MobileEmulatorAgentControlRow'
 import { MobileEmulatorAvailabilityDetails } from './MobileEmulatorAvailabilityDetails'
 import { SearchableSetting } from '../../section-layout/SearchableSetting'
@@ -46,14 +47,7 @@ type MobileEmulatorSettingsPaneProps = {
   updateSettings: (updates: Partial<GlobalSettings>) => Promise<void>
 }
 
-function statusText(
-  availability: EmulatorAvailability | null,
-  enabled: boolean,
-  t: Translate = translate
-): string {
-  if (!enabled) {
-    return t('auto.components.settings.MobileEmulatorSettingsPane.a4f1c82d90', 'Disabled')
-  }
+function statusText(availability: EmulatorAvailability | null, t: Translate = translate): string {
   if (!availability) {
     return t('auto.components.settings.MobileEmulatorSettingsPane.b5e2d93e01', 'Checking...')
   }
@@ -62,10 +56,7 @@ function statusText(
     : t('auto.components.settings.MobileEmulatorSettingsPane.d704fb5023', 'Needs setup')
 }
 
-function statusBadgeClassName(availability: EmulatorAvailability | null, enabled: boolean): string {
-  if (!enabled) {
-    return 'border-border/50 bg-muted/30 text-muted-foreground'
-  }
+function statusBadgeClassName(availability: EmulatorAvailability | null): string {
   if (!availability) {
     return 'border-border/50 bg-muted/30 text-muted-foreground'
   }
@@ -76,12 +67,8 @@ function statusBadgeClassName(availability: EmulatorAvailability | null, enabled
 
 function availabilityDetail(
   availability: EmulatorAvailability | null,
-  enabled: boolean,
   t: Translate = translate
 ): string {
-  if (!enabled) {
-    return emulatorMessageText({ messageCode: 'disabled' })
-  }
   if (!availability) {
     return t(
       'auto.components.settings.MobileEmulatorSettingsPane.06b06429c6',
@@ -156,6 +143,8 @@ export function MobileEmulatorSettingsPane({
     <div className="space-y-10">
       <SettingsGroup>
         <SearchableSetting
+          id={MOBILE_EMULATOR_SETTING_ANCHORS.enabled}
+          fallbackFor={enabled ? undefined : Object.values(MOBILE_EMULATOR_SETTING_ANCHORS)}
           title={t(
             'auto.components.settings.MobileEmulatorSettingsPane.d2d8632e0d',
             'Mobile emulator'
@@ -172,89 +161,97 @@ export function MobileEmulatorSettingsPane({
               'auto.components.settings.MobileEmulatorSettingsPane.b1e5af97e9',
               'Enable mobile emulator'
             )}
-            description={t(
-              'auto.components.settings.MobileEmulatorSettingsPane.f9af91ea26',
-              'Show New Mobile Emulator and let agents connect to the active emulator.'
-            )}
+            description={
+              enabled
+                ? t(
+                    'auto.components.settings.MobileEmulatorSettingsPane.f9af91ea26',
+                    'Show New Mobile Emulator and let agents connect to the active emulator.'
+                  )
+                : t(
+                    'settings.emulator.enableToConfigure',
+                    'Turn on the emulator to choose a device, sync the clipboard and allow agent control.'
+                  )
+            }
+            labelAccessory={<MobileEmulatorHelp />}
             checked={enabled}
             onChange={() => updateSettings({ mobileEmulatorEnabled: !enabled })}
           />
 
-          <div id={MOBILE_EMULATOR_SETTING_ANCHORS.availability} className="py-3">
-            <div className="flex items-start gap-4">
-              <div className="min-w-0 flex-1 space-y-0.5">
-                <Label>
-                  {t(
-                    'auto.components.settings.MobileEmulatorSettingsPane.ae1612c58c',
-                    'Availability'
-                  )}
-                </Label>
-                <p className="text-xs text-muted-foreground">
-                  {availabilityDetail(availability, enabled, t)}
-                </p>
-              </div>
-              <div className="flex shrink-0 items-center gap-2">
-                <Badge
-                  variant="outline"
-                  className={cn('text-[11px]', statusBadgeClassName(availability, enabled))}
-                >
-                  {refreshing ? <Loader2 className="size-3 animate-spin" /> : null}
-                  {statusText(availability, enabled, t)}
-                </Badge>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon-xs"
-                  aria-label={t(
-                    'auto.components.settings.MobileEmulatorSettingsPane.8aec2f99a0',
-                    'Refresh emulator availability'
-                  )}
-                  onClick={() => void refreshAvailability()}
-                  disabled={refreshing || !enabled}
-                >
-                  {refreshing ? (
-                    <Loader2 className="size-3.5 animate-spin" />
-                  ) : (
-                    <RefreshCw className="size-3.5" />
-                  )}
-                </Button>
-              </div>
-            </div>
+          {enabled ? (
+            <>
+              <div id={MOBILE_EMULATOR_SETTING_ANCHORS.availability} className="py-3">
+                <div className="flex items-start gap-4">
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <Label>
+                      {t(
+                        'auto.components.settings.MobileEmulatorSettingsPane.ae1612c58c',
+                        'Availability'
+                      )}
+                    </Label>
+                    <p className="text-xs text-muted-foreground">
+                      {availabilityDetail(availability, t)}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <Badge
+                      variant="outline"
+                      className={cn('text-[11px]', statusBadgeClassName(availability))}
+                    >
+                      {refreshing ? <Loader2 className="size-3 animate-spin" /> : null}
+                      {statusText(availability, t)}
+                    </Badge>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon-xs"
+                      aria-label={t(
+                        'auto.components.settings.MobileEmulatorSettingsPane.8aec2f99a0',
+                        'Refresh emulator availability'
+                      )}
+                      onClick={() => void refreshAvailability()}
+                      disabled={refreshing}
+                    >
+                      {refreshing ? (
+                        <Loader2 className="size-3.5 animate-spin" />
+                      ) : (
+                        <RefreshCw className="size-3.5" />
+                      )}
+                    </Button>
+                  </div>
+                </div>
 
-            {enabled ? (
-              <MobileEmulatorAvailabilityDetails
-                availability={availability}
-                configuredPath={settings.androidSdkPath ?? null}
-                onSetAndroidSdkPath={async (path) => {
-                  // Rejects so the Locate/Clear toast reports a failed save instead of passing silently.
-                  await appStoreActions.updateSettingsOrThrow({ androidSdkPath: path })
-                  await refreshAvailability()
-                }}
+                <MobileEmulatorAvailabilityDetails
+                  availability={availability}
+                  configuredPath={settings.androidSdkPath ?? null}
+                  onSetAndroidSdkPath={async (path) => {
+                    // Rejects so the Locate/Clear toast reports a failed save instead of passing silently.
+                    await appStoreActions.updateSettingsOrThrow({ androidSdkPath: path })
+                    await refreshAvailability()
+                  }}
+                />
+              </div>
+
+              <EmulatorOpeningSettings
+                settings={settings}
+                devices={devices}
+                updateSettings={updateSettings}
               />
-            ) : null}
-          </div>
 
-          <EmulatorOpeningSettings
-            settings={settings}
-            devices={devices}
-            enabled={enabled}
-            updateSettings={updateSettings}
-          />
-
-          <div id={MOBILE_EMULATOR_SETTING_ANCHORS.androidClipboard}>
-            <SettingsSwitchRow
-              label={t('emulator.clipboard.label', 'Copy from Android to this computer')}
-              description={t(
-                'emulator.clipboard.description',
-                'Sync copied Android text to this computer for newly opened devices. Android shows a notice for each copy.'
-              )}
-              checked={settings.mobileEmulatorAndroidClipboardSync !== false}
-              disabled={!enabled}
-              onChange={(checked) =>
-                void updateSettings({ mobileEmulatorAndroidClipboardSync: checked })
-              }
-            />
-          </div>
+              <div id={MOBILE_EMULATOR_SETTING_ANCHORS.androidClipboard}>
+                <SettingsSwitchRow
+                  label={t('emulator.clipboard.label', 'Copy from Android to this computer')}
+                  description={t(
+                    'emulator.clipboard.description',
+                    'Sync copied Android text to this computer for newly opened devices. Android shows a notice for each copy.'
+                  )}
+                  checked={settings.mobileEmulatorAndroidClipboardSync !== false}
+                  onChange={(checked) =>
+                    void updateSettings({ mobileEmulatorAndroidClipboardSync: checked })
+                  }
+                />
+              </div>
+            </>
+          ) : null}
         </SearchableSetting>
       </SettingsGroup>
 

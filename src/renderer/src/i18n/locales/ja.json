@@ -111,7 +111,6 @@
         "toggle": "デフォルトでチャット UI を使用"
       },
       "permissionsTitle": "新しいチャットの権限",
-      "permissionsAgentList": "新しいチャットの権限（Agent 別）",
       "permissionsDescription": "新規チャットにのみ適用されます。ターミナルで開く Agent には、設定 → Agent カタログ → Agent の権限が適用されます。",
       "description": "チャットの外観と動作を選びます。",
       "names": {
@@ -143,7 +142,11 @@
         "searchCli": "CLI"
       },
       "permissionsDescriptionOwnAgents": "新規チャットは、設定 → Agent カタログ にある各 Agent の権限に従います。",
-      "localDefault": "このコンピューターの既定値"
+      "localDefault": "このコンピューターの既定値",
+      "permissionAll": "全 Agent 共通 · {{mode}}",
+      "permissionDefault": "既定 · {{mode}}",
+      "permissionExceptions": "例外 {{count}} 件",
+      "permissionPending": "権限は未読み込みです"
     },
     "terminal": {
       "optionLayoutAlt": "ABCまたはU.S. — OptionはAlt/Escシーケンスを送信します",
@@ -735,7 +738,9 @@
         "pullRequest": "PR の詳細",
         "resolveComments": "レビューコメントへの対応",
         "resolveConflicts": "競合の解消"
-      }
+      },
+      "customTemplate": "カスタムテンプレート",
+      "enableToConfigure": "Git AI アクションをオンにすると、Agent の選択とテンプレートの編集ができます。"
     },
     "ssh": {
       "status": {
@@ -876,7 +881,8 @@
       },
       "autoSave": {
         "title": "自動保存",
-        "description": "入力が少し止まったら、編集内容を保存します。"
+        "description": "入力が少し止まったら、編集内容を保存します。",
+        "enableToConfigure": "自動保存をオンにすると、入力を止めてから保存するまでの時間を設定できます。"
       },
       "editorGroups": {
         "saving": "保存",
@@ -1257,7 +1263,8 @@
           "badge": "バッジ",
           "unread": "未読"
         }
-      }
+      },
+      "enableToConfigure": "デスクトップ通知をオンにすると、通知音と対象のイベントを選べます。"
     },
     "bots": {
       "fileChangedOnDisk": "{{file}} がディスク上で変更されました。",
@@ -2237,13 +2244,11 @@
         "none": "なし",
         "generalDesc": "表示名、アイコン、Jira プロジェクト、サイドバーの表示設定",
         "contextGroup": "プロジェクトコンテキスト",
-        "contextGroupDesc": "ワークスペース、ボット、サンドボックスに提供するコード、シークレット、MCP サーバー、セットアップフック。",
         "membersDesc": "このプロジェクトに含まれる Git リポジトリと非 Git フォルダー",
         "secretsDesc": "宣言されたシークレット名とホストローカルの保管庫バインディング",
         "mcpDesc": "グローバル MCP サーバーを継承し、このプロジェクト用の上書きを切り替え",
         "hooksDesc": "セットアップ・アーカイブスクリプト、orca.yaml、ワークスペースのクリーンアップ",
         "workspaceHostsGroup": "ワークスペースとホスト",
-        "workspaceHostsGroupDesc": "ホスト固有のチェックアウト、ワークツリーのデフォルト、ローカル設定。",
         "worktreesDesc": "共有パス、スパースチェックアウトのプリセット、フォーマッタ",
         "hostsDesc": "ホストのセットアップとローカルランタイムの設定",
         "agentsDesc": "フォルダーの信頼ポリシーと共有ブラウザープロファイル",
@@ -2452,6 +2457,25 @@
       "title": "表示設定",
       "providers": "サイドバーの使用量",
       "description": "使用量をサイドバーに表示するプロバイダーを選択します。一部のプロバイダーは非表示にすると使用量の更新も停止します。"
+    },
+    "account": {
+      "signInBenefits": "サインインすると、成果物やスキルを共有し、Manta Relay でスマートフォンを接続できます。"
+    },
+    "emulator": {
+      "enableToConfigure": "エミュレータをオンにすると、デバイスの選択、クリップボードの同期、Agent による操作の許可ができます。",
+      "startupDevice": "起動時のデバイス"
+    },
+    "help": {
+      "copyCommand": "コマンドをコピー",
+      "emulator": "モバイルエミュレータの使い方",
+      "orchestration": "Agent 連携の使い方",
+      "linear": "Linear の使い方",
+      "handoffIntro": "{{command}} を使ってください。スキルがない場合は「{{install}}」を実行してください。",
+      "handoffPrompt": "{{intro}} 請求設定の作業を待機中の Claude Agent に引き継ぎ、目標、現在の状況、次の手順を伝えてください。引き継ぎを報告したら停止してください。",
+      "worktreePrompt": "{{intro}} settings-polish ワークツリーの Agent に整理作業を引き継ぎ、目標、対象ファイル、期待する結果を伝えてください。引き継ぎを報告したら停止してください。",
+      "sequencePrompt": "{{command}} で認証処理を計画、バックエンド、UI、テストの順にリファクタリングしてください。各段階が終わってから次の子 Agent を起動してください。",
+      "parallelPrompt": "{{command}} で認証処理のリファクタリングを複数の子 Agent に分担させ、API 仕様、バックエンドの呼び出し箇所、UI の流れ、テストの不足を並行して確認してください。",
+      "splitPrompt": "{{command}} を使い、初期案内の変更を設定状態、設定 UI、文言、テストの小さな PR に分けてください。各 PR には別の子ワークツリーを使ってください。"
     }
   },
   "menu": {
@@ -3834,7 +3858,6 @@
         "94295ebfb3": "ショートカット",
         "7682607591": "Agent およびターミナルイベントのネイティブデスクトップ通知。",
         "2eece16ad1": "通知",
-        "1f452cbd4c": "選択と編集の動作。",
         "0c6ee88a5f": "入力と編集",
         "93d88d20bf": "外観",
         "2d0659f6f0": "グローバルターミナル、ブラウザ、および markdown タブ。",
@@ -10199,10 +10222,6 @@
           "b09f24a51d": "ターミナル描画診断",
           "f2c81d904a": "隠された実験的機能の設定"
         },
-        "InputPane": {
-          "db15068196": "Linux では選択クリップボード、それ以外では専用バッファーを使います。Linux と macOS ではデフォルトでオンです。",
-          "dc26974909": "中クリックして「選択範囲から貼り付け」"
-        },
         "IntegrationsPane": {
           "3ba07f933b": "タスクを参照し、Issue の詳細を引き継いだワークスペースを開始します。",
           "70e885705b": "タスクプロバイダー",
@@ -10282,14 +10301,8 @@
           "10243e70ff": "Agent モバイルエミュレータ制御"
         },
         "MobileEmulatorExamples": {
-          "edf13dd03b": "コピー",
-          "c12b253997": "プロンプトの例をコピーする",
-          "d151e25078": "」",
-          "b525ff2b12": "「",
           "4daa95f25a": "これらのいずれかを、Orca CLI スキルがインストールされているプロジェクトの Claude Code、Codex、または別の Agent に貼り付けます。",
-          "0820b3f84f": "試してみてください — プロンプトの例",
-          "1f608e7d60": "プロンプトのコピーに失敗しました。",
-          "2b077b5544": "プロンプトをコピーしました。"
+          "0820b3f84f": "試してみてください — プロンプトの例"
         },
         "MobileEmulatorSettingsPane": {
           "19d39113b6": "コーディング Agent が Orca CLI コマンドを使用してアクティブなモバイルエミュレータを制御できるようにします。",
@@ -10297,7 +10310,6 @@
           "ae1612c58c": "可用性",
           "f9af91ea26": "「新規モバイルエミュレータ」を表示し、Agent がアクティブなエミュレータに接続できるようにします。",
           "bc39d0f115": "Orca およびコーディング Agent のモバイルエミュレータのサポートを構成します。",
-          "a4f1c82d90": "無効",
           "b5e2d93e01": "確認中…",
           "c6f3ea4f12": "準備完了",
           "d704fb5023": "設定が必要",
@@ -10862,7 +10874,6 @@
           "23bf7a1ad4": "ショートカット",
           "7210ac09c4": "Agent のアクティビティとターミナルイベントに関するネイティブのデスクトップ通知。",
           "9907545fa3": "通知",
-          "d0b7021d64": "選択と編集の動作。",
           "2b4474780a": "外観",
           "3d9adfe6a5": "グローバルターミナル、ブラウザ、および markdown タブ。",
           "01f9d36292": "Orca およびコーディング Agent のモバイルエミュレータのサポートを構成します。",
@@ -10900,7 +10911,6 @@
           "084f34826d": "統計と使用状況",
           "742ca66ea6": "プライバシーとテレメトリ",
           "c2bb9fc528": "フローティングワークスペース",
-          "f1fddf7764": "入力と編集",
           "d60b7f0e58": "クイックコマンド"
         },
         "SettingsFormControls": {
@@ -10969,29 +10979,17 @@
           }
         },
         "SourceControlAiActionRecipeDefaults": {
-          "2576299196": "引数",
           "b3914ecbbc": "破棄",
           "fb09da4345": "コマンドテンプレート",
           "0740d30915": "カスタムコマンド",
           "ee0e5c2a48": "デフォルトの Agent を使用する",
           "bf84dea6af": "変数を使って文脈を含められます。デフォルトでは優先 Agent に従います。",
-          "a79c567194": "操作レシピ",
           "cf01d41bce": "各ソース管理 AI ボタンで使用される Agent、CLI 引数、およびコマンドテンプレート。",
           "b5f46664d3": "ソース管理 AI 操作のデフォルトを保存できませんでした: {{value0}}",
           "d18d665e12": "保存",
           "4f549a5fa8": "保存中…",
           "9d3cc627f8": "保存済み",
-          "817128d94e": "未保存の変更",
-          "7ab1437a12": "PR",
-          "e5b24893ba": "commit",
-          "06a9dab64d": "チェック",
-          "cb67b938c5": "修正",
-          "2037c78a6f": "テンプレート",
-          "eb7e8f3b39": "モデル",
-          "d74fdc776c": "コマンド",
-          "673369fe0c": "CLI",
-          "db9bd75d10": "引数",
-          "926d58e87f": "Agent"
+          "817128d94e": "未保存の変更"
         },
         "SparsePresetSettingsSection": {
           "6fa754d20f": "削除",
@@ -13801,20 +13799,11 @@
           "pending": "他のデバイスやホストにはこの名前が表示されます。空欄にすると検出されたコンピューター名を使います。",
           "placeholder": "自動検出"
         },
-        "SkillUsageExampleDialog": {
-          "copiedPrompt": "プロンプトの例をコピーしました。",
-          "copyFailed": "プロンプトのコピーに失敗しました。",
-          "copyExampleAria": "{{value0}} プロンプトの例をコピーします",
-          "done": "完了",
-          "copyPrompt": "プロンプトをコピー"
-        },
         "LinearAgentSkillPane": {
           "title": "Linear",
           "description": "Issue を参照し、リンクしたワークスペースを開始して、/orca-linear で Issue を更新します。",
           "howToUse": "プロンプト例",
-          "howToUseDescription": "クリックすると、Linear スキルをインストール済みの連携ワークツリー向けのプロンプトをコピーします。",
-          "manageConnectionHint": "接続済みの Linear ワークスペースと API キーは次の場所で確認できます：",
-          "manageConnectionLink": "連携"
+          "howToUseDescription": "クリックすると、Linear スキルをインストール済みの連携ワークツリー向けのプロンプトをコピーします。"
         },
         "MobileRelayBetaNotice": {
           "notice": "Orca Relay はベータ版です。"
@@ -14170,26 +14159,19 @@
         },
         "LinearAgentSkillGuide": {
           "setupConnectTitle": "1. Linear に接続",
-          "setupConnectBody": "Orca が Issue を一覧表示し、リンク済みワークスペースを開くための個人 API キー。",
           "manageKeys": "キーを管理",
           "addAccess": "アクセスを追加",
           "setupSkillTitle": "2. Agent スキルをインストール",
           "setupSkillBody": "Agent は /orca-linear を使って課題のトリアージ、更新の投稿、プルリクエストやマージリクエストのリンクを行います。",
           "setupVisibleTitle": "3. タスクに Linear を表示",
-          "setupVisibleBody": "Linear をタスクのソース選択とサイドバーのショートカットに表示します。",
           "setupTitle": "セットアップチェックリスト",
           "setupBody": "3 つの手順を完了すると、タスクで Agent が Linear を使えるようになります。",
           "setupReady": "設定完了",
           "setupProgress": "{{total}} 件中 {{done}} 件が完了",
-          "notesTitle": "知っておくと便利",
-          "notesIntro": "Linear の接続とスキルのインストール後に役立つポイントです。",
-          "noteLinkedTitle": "Linear の Issue から開始",
           "noteLinkedBody": "チケット操作は、タスクから作成したワークツリーで最も効果的です。Issue がコンテキストとしてリンクされたままになります。",
           "noteSlashTitle": "/orca-linear を指定",
           "noteSlashBody": "チャットで /orca-linear を使うか自然言語で依頼すると、そのターンで Agent がスキルを読み込みます。",
-          "noteKeysTitle": "キーは実行環境ごとに保存",
           "noteKeysBody": "API キーとワークスペースはアクティブな実行環境に保存されます。",
-          "noteVisibilityTitle": "非表示にしても接続は維持",
           "noteVisibilityBody": "タスクソースで Linear を非表示にしても、選択肢から外れるだけで、キーやスキルは削除されません。",
           "setupChecking": "確認中…",
           "setupUnverified": "確認できません",
@@ -14349,7 +14331,6 @@
           "connected": "接続済み",
           "reconnectRequired": "セッションの有効期限が切れました。クラウド機能を使用するには、再度サインインします。",
           "unavailable": "このビルドでは Orca サインインは利用できません。",
-          "signedOut": "ログインして、アーティファクト、Orca Relay などのクラウド機能を使います。",
           "checking": "アカウントのステータスを確認しています…",
           "account": "Orca アカウント",
           "signOut": "サインアウト",
@@ -14363,13 +14344,6 @@
           "deviceReportViewers": "チームのオーナーと管理者は、このデバイスからのレポートを表示できます。",
           "reportingDetails": "デバイスレポートの詳細",
           "reportingDisclosure": "「デバイス」ビューには、Orca のバージョン、リリースチャンネル、デバイス名、プラットフォーム、アップデートの状態、Orca がインストールできなかった必須プラグイン、デバイスが最後にレポートした日時が表示されます。",
-          "benefitsTitle": "アカウントに含まれています",
-          "artifactsTitle": "成果物の共有",
-          "artifactsDescription": "HTML ファイルと Markdown ファイルを公開し、Orca からのすべての共有リンクを管理します。",
-          "relayTitle": "Orca リレー",
-          "relayDescription": "Orca Mobile を携帯電話または Wi-Fi 経由でこのデスクトップに接続します。",
-          "skillsTitle": "スキルの共有",
-          "skillsDescription": "一覧に載らないリンクでスキルを共有し、他のデバイスにインストールします。",
           "keywordAccount": "アカウント",
           "keywordLogin": "ログイン",
           "keywordLogout": "ログアウト",

@@ -13,7 +13,6 @@ export const lastUsed = defineFixture({
       <EmulatorOpeningSettings
         settings={getDefaultSettings('/tmp')}
         devices={devices}
-        enabled
         updateSettings={async () => {}}
       />
     </div>
@@ -30,7 +29,6 @@ export const fixedDevice = defineFixture({
           mobileEmulatorDefaultDeviceUdid: 'Pixel9_API36'
         }}
         devices={devices}
-        enabled
         updateSettings={async () => {}}
       />
     </div>

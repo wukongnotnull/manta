@@ -99,8 +99,7 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
   settingsPage('workspace', 'editor', 'settings.pages.editor', 'Editor & input', [
     'editor',
     'editor-diff',
-    'editor-markdown',
-    'input'
+    'editor-markdown'
   ]),
   settingsPage('workspace', 'terminal', 'settings.pages.terminal', 'Terminal', [
     'terminal',

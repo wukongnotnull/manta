@@ -4,12 +4,15 @@ import { translateSearchKeyword } from '../search/settings-search-keywords'
 
 export const getGeneralSupportSearchEntries = createLocalizedCatalog(() => [
   {
-    title: translate('auto.components.settings.general.search.36a72f0d9e', 'Star Orca on GitHub'),
+    targetSectionId: 'general-about',
+    title: translate('auto.components.settings.GeneralSupportSection.964acc6bb4', 'Star'),
     description: translate(
       'auto.components.settings.general.search.e0b8c8bc25',
       'Support the project with a GitHub star via the gh CLI.'
     ),
     keywords: [
+      translate('auto.components.settings.general.search.36a72f0d9e', 'Star Orca on GitHub'),
+      ...translateSearchKeyword('settings.general.search.keywords.star', 'star'),
       ...translateSearchKeyword('auto.components.settings.general.search.e4fb4516d0', 'star'),
       ...translateSearchKeyword('auto.components.settings.general.search.06ea5a69a6', 'github'),
       ...translateSearchKeyword('auto.components.settings.general.search.b65665703a', 'support'),

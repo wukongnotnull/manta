@@ -735,7 +735,6 @@
     },
     "chat": {
       "permissionsTitle": "Autorisations pour les nouveaux chats",
-      "permissionsAgentList": "Autorisations pour les nouveaux chats, par agent",
       "permissionsDescription": "S’applique uniquement aux nouveaux chats. Les agents ouverts dans un terminal utilisent Paramètres → Catalogue d’agents → Autorisations des agents.",
       "description": "Choisissez l’apparence et le comportement des chats.",
       "names": {
@@ -772,7 +771,11 @@
         "agentsDescription": "Choisissez si chaque agent s’ouvre dans l’interface de chat ou dans son CLI.",
         "toggle": "Utiliser l’interface de chat par défaut"
       },
-      "localDefault": "Par défaut sur cet ordinateur"
+      "localDefault": "Par défaut sur cet ordinateur",
+      "permissionAll": "Tous les agents · {{mode}}",
+      "permissionDefault": "Par défaut · {{mode}}",
+      "permissionExceptions": "Exceptions ({{count}})",
+      "permissionPending": "Autorisations non chargées"
     },
     "terminal": {
       "optionLayoutAlt": "ABC ou U.S. — Option envoie des séquences Alt/Esc",
@@ -1372,7 +1375,9 @@
         "pullRequest": "Détails de la pull request",
         "resolveComments": "Résolution des commentaires de revue",
         "resolveConflicts": "Résolution des conflits"
-      }
+      },
+      "customTemplate": "Modèle personnalisé",
+      "enableToConfigure": "Activez les actions IA de Git pour choisir les agents et modifier les modèles."
     },
     "ssh": {
       "status": {
@@ -1726,7 +1731,8 @@
           "badge": "badge",
           "unread": "non lu"
         }
-      }
+      },
+      "enableToConfigure": "Activez les notifications de bureau pour choisir les sons et les événements."
     },
     "bots": {
       "fileChangedOnDisk": "{{file}} a été modifié sur le disque.",
@@ -2239,7 +2245,8 @@
       },
       "autoSave": {
         "title": "Enregistrement automatique",
-        "description": "Enregistrer les modifications après une courte pause."
+        "description": "Enregistrer les modifications après une courte pause.",
+        "enableToConfigure": "Activez l’enregistrement automatique pour définir le délai après la dernière saisie."
       },
       "editorGroups": {
         "saving": "Enregistrement",
@@ -2917,13 +2924,11 @@
         "none": "Aucun",
         "generalDesc": "Nom d’affichage, icône, projet Jira et visibilité dans la barre latérale",
         "contextGroup": "Contexte du projet",
-        "contextGroupDesc": "Code, secrets, serveurs MCP et hooks de configuration fournis aux espaces de travail, bots et sandboxes.",
         "membersDesc": "Dépôts Git et dossiers non-Git inclus dans ce projet",
         "secretsDesc": "Noms de secrets déclarés et liaisons de coffre locales à l’hôte",
         "mcpDesc": "Hérite des serveurs MCP globaux ; activez des remplacements pour ce projet",
         "hooksDesc": "Scripts de configuration et d’archivage, orca.yaml et nettoyage d’espace de travail",
         "workspaceHostsGroup": "Espace de travail et hôtes",
-        "workspaceHostsGroupDesc": "Checkouts propres à l’hôte, paramètres par défaut des worktrees et préférences locales.",
         "worktreesDesc": "Chemins partagés, préréglages de sparse checkout et formateur",
         "hostsDesc": "Configurations d’hôtes et préférences locales de runtime",
         "agentsDesc": "Politique de confiance des dossiers et profil de navigateur partagé",
@@ -3134,6 +3139,25 @@
       "title": "Paramètres d’affichage",
       "providers": "Fournisseurs dans la barre latérale",
       "description": "Choisissez les fournisseurs à afficher dans le panneau d’utilisation de la barre latérale. Masquer certains fournisseurs suspend aussi la mise à jour de leur utilisation."
+    },
+    "account": {
+      "signInBenefits": "Connectez-vous pour partager des artefacts et des compétences et connecter votre téléphone via Manta Relay."
+    },
+    "emulator": {
+      "enableToConfigure": "Activez l’émulateur pour choisir un appareil, synchroniser le presse-papiers et autoriser le contrôle par les agents.",
+      "startupDevice": "Appareil au démarrage"
+    },
+    "help": {
+      "copyCommand": "Copier la commande",
+      "emulator": "Aide de l’émulateur mobile",
+      "orchestration": "Aide sur l’orchestration des agents",
+      "linear": "Aide de Linear",
+      "handoffIntro": "Utilise {{command}}. Si la compétence manque, exécute « {{install}} ».",
+      "handoffPrompt": "{{intro}} Confie cette tâche de configuration de facturation à l’agent Claude disponible. Précise l’objectif, le contexte actuel et les prochaines étapes. Confirme le transfert puis arrête-toi.",
+      "worktreePrompt": "{{intro}} Confie le nettoyage à l’agent de l’arbre de travail settings-polish. Indique l’objectif, les fichiers et le résultat attendu. Confirme le transfert puis arrête-toi.",
+      "sequencePrompt": "Utilise {{command}} pour refactoriser l’authentification par étapes. Commence par le plan, puis traite le backend, l’interface et les tests. Lance chaque sous-agent une fois l’étape précédente terminée.",
+      "parallelPrompt": "Utilise {{command}} pour répartir la refactorisation de l’authentification entre des sous-agents en parallèle. Confie-leur le contrat de l’API, les appels du backend, le parcours utilisateur et les tests manquants.",
+      "splitPrompt": "Avec {{command}}, divise la mise à jour du parcours d’accueil en petites PR pour l’état de configuration, l’interface des réglages, les textes et les tests. Utilise un arbre de travail enfant par PR."
     }
   },
   "menu": {
@@ -4530,7 +4554,6 @@
         "94295ebfb3": "Raccourcis",
         "7682607591": "Notifications natives de bureau pour les événements d'agent et de terminal.",
         "2eece16ad1": "Notifications",
-        "1f452cbd4c": "Comportement de sélection et d'édition.",
         "0c6ee88a5f": "Saisie & édition",
         "93d88d20bf": "Apparence",
         "2d0659f6f0": "Onglets globaux de terminal, de navigateur et de markdown.",
@@ -11057,10 +11080,6 @@
           "prAutoRefreshUnsupportedHost": "Mettez à jour Orca sur {{host}} pour modifier ce réglage",
           "prAutoRefreshUnknownHost": "le serveur sélectionné"
         },
-        "InputPane": {
-          "db15068196": "Utilise le presse-papiers de sélection Linux ou un tampon privé ailleurs. Activé par défaut sous Linux et macOS.",
-          "dc26974909": "Collage de la sélection au clic milieu"
-        },
         "IntegrationsPane": {
           "3ba07f933b": "Parcourez les tâches et démarrez des espaces de travail avec les détails du ticket associé.",
           "70e885705b": "Fournisseurs de tâches",
@@ -11141,14 +11160,8 @@
           "10243e70ff": "Contrôle de l'émulateur mobile par les agents"
         },
         "MobileEmulatorExamples": {
-          "edf13dd03b": "Copier",
-          "c12b253997": "Copier l'exemple de prompt",
-          "d151e25078": "\"",
-          "b525ff2b12": "\"",
           "4daa95f25a": "Collez l'un de ces prompts dans Claude Code, Codex ou un autre agent, dans un projet où le skill CLI Orca est installé.",
-          "0820b3f84f": "Essayez — exemples de prompts",
-          "1f608e7d60": "Échec de la copie du prompt.",
-          "2b077b5544": "Prompt copié."
+          "0820b3f84f": "Essayez — exemples de prompts"
         },
         "MobileEmulatorSettingsPane": {
           "19d39113b6": "Laisser les agents de codage contrôler l'émulateur mobile actif avec des commandes CLI Orca.",
@@ -11156,7 +11169,6 @@
           "ae1612c58c": "Disponibilité",
           "f9af91ea26": "Affichez Nouvel émulateur mobile et autorisez les agents à se connecter à l’émulateur actif.",
           "bc39d0f115": "Configurez la prise en charge des émulateurs mobiles pour Orca et les agents de codage.",
-          "a4f1c82d90": "Désactivé",
           "b5e2d93e01": "Vérification...",
           "c6f3ea4f12": "Prêt",
           "d704fb5023": "Configuration requise",
@@ -11728,7 +11740,6 @@
           "23bf7a1ad4": "Raccourcis",
           "7210ac09c4": "Notifications natives du bureau pour l'activité des agents et les événements du terminal.",
           "9907545fa3": "Notifications",
-          "d0b7021d64": "Comportement de sélection et d'édition.",
           "2b4474780a": "Apparence",
           "3d9adfe6a5": "Onglets globaux de terminal, de navigateur et de markdown.",
           "01f9d36292": "Configurez la prise en charge des émulateurs mobiles pour Orca et les agents de codage.",
@@ -11766,7 +11777,6 @@
           "084f34826d": "Statistiques & usage",
           "742ca66ea6": "Confidentialité & télémétrie",
           "c2bb9fc528": "Espace de travail flottant",
-          "f1fddf7764": "Saisie & édition",
           "d60b7f0e58": "Commandes rapides"
         },
         "SettingsFormControls": {
@@ -11835,29 +11845,17 @@
           }
         },
         "SourceControlAiActionRecipeDefaults": {
-          "2576299196": "args",
           "b3914ecbbc": "Abandonner",
           "fb09da4345": "Modèle de commande",
           "0740d30915": "Commande personnalisée",
           "ee0e5c2a48": "Utiliser l'agent par défaut",
           "bf84dea6af": "Utilisez des variables pour inclure du contexte. Par défaut suit votre agent préféré.",
-          "a79c567194": "Recettes d'action",
           "cf01d41bce": "Agent, arguments CLI et modèle de commande utilisés par chaque bouton IA de contrôle de code source.",
           "b5f46664d3": "Échec de l'enregistrement de l'action IA par défaut du contrôle de code source : {{value0}}",
           "d18d665e12": "Enregistrer",
           "4f549a5fa8": "Enregistrement...",
           "9d3cc627f8": "Enregistré",
-          "817128d94e": "Modifications non enregistrées",
-          "7ab1437a12": "pull request",
-          "e5b24893ba": "commit",
-          "06a9dab64d": "checks",
-          "cb67b938c5": "fix",
-          "2037c78a6f": "template",
-          "eb7e8f3b39": "model",
-          "d74fdc776c": "command",
-          "673369fe0c": "cli",
-          "db9bd75d10": "arguments",
-          "926d58e87f": "agent"
+          "817128d94e": "Modifications non enregistrées"
         },
         "SparsePresetSettingsSection": {
           "6fa754d20f": "Supprimer",
@@ -14630,20 +14628,11 @@
           "pending": "Les autres appareils et hôtes voient ce nom. Laissez vide pour utiliser le nom d’ordinateur détecté.",
           "placeholder": "Détecté automatiquement"
         },
-        "SkillUsageExampleDialog": {
-          "copiedPrompt": "Prompt d'exemple copié.",
-          "copyFailed": "Échec de la copie du prompt.",
-          "copyExampleAria": "Copier le prompt d'exemple {{value0}}",
-          "done": "Terminé",
-          "copyPrompt": "Copier le prompt"
-        },
         "LinearAgentSkillPane": {
           "title": "Linear",
           "description": "Parcourez les tickets, démarrez des espaces de travail liés et mettez à jour les tickets avec /orca-linear.",
           "howToUse": "Prompts d'exemple",
-          "howToUseDescription": "Cliquez pour copier un prompt destiné à un worktree lié avec la compétence Linear installée.",
-          "manageConnectionHint": "Consultez les espaces de travail Linear connectés et les clés d'API dans",
-          "manageConnectionLink": "Intégrations"
+          "howToUseDescription": "Cliquez pour copier un prompt destiné à un worktree lié avec la compétence Linear installée."
         },
         "MobileRelayBetaNotice": {
           "notice": "Orca Relay est en bêta."
@@ -15012,26 +15001,19 @@
         },
         "LinearAgentSkillGuide": {
           "setupConnectTitle": "1. Connecter Linear",
-          "setupConnectBody": "Clé API personnelle pour qu'Orca liste les issues et ouvre les espaces de travail liés.",
           "manageKeys": "Gérer les clés",
           "addAccess": "Ajouter l'accès",
           "setupSkillTitle": "2. Installer la skill de l'agent",
           "setupSkillBody": "Les agents utilisent /orca-linear pour trier les tickets, publier des mises à jour et lier des pull requests ou merge requests.",
           "setupVisibleTitle": "3. Afficher Linear dans Tâches",
-          "setupVisibleBody": "Conserve Linear dans le sélecteur de sources Tâches et les raccourcis de la barre latérale.",
           "setupTitle": "Checklist de configuration",
           "setupBody": "Terminez les trois étapes pour utiliser Linear avec les agents dans Tâches.",
           "setupReady": "Tout est prêt",
           "setupProgress": "{{done}} sur {{total}} prêts",
-          "notesTitle": "Bon à savoir",
-          "notesIntro": "Quelques rappels une fois Linear connecté et la skill installée.",
-          "noteLinkedTitle": "Partir d'une issue Linear",
           "noteLinkedBody": "Les actions sur les tickets fonctionnent mieux dans un worktree créé depuis Tâches, pour que l'issue reste liée comme contexte.",
           "noteSlashTitle": "Mentionner /orca-linear",
           "noteSlashBody": "Dans le chat, utilisez /orca-linear (ou demandez en langage naturel) pour que l'agent charge la skill à ce tour.",
-          "noteKeysTitle": "Les clés suivent le runtime",
           "noteKeysBody": "Les clés API et les espaces de travail sont stockés pour le runtime actif.",
-          "noteVisibilityTitle": "Masquer ≠ déconnecter",
           "noteVisibilityBody": "Masquer Linear dans Sources de tâches le retire seulement du sélecteur. Cela ne supprime ni votre clé ni votre skill.",
           "setupChecking": "Vérification…",
           "setupUnverified": "Impossible de vérifier",
@@ -15163,7 +15145,6 @@
           "connected": "Connecté",
           "reconnectRequired": "Votre session a expiré. Reconnectez-vous pour utiliser les fonctions cloud.",
           "unavailable": "La connexion Orca n'est pas disponible dans ce build.",
-          "signedOut": "Connectez-vous pour utiliser Artifacts, Orca Relay et les autres fonctionnalités cloud.",
           "checking": "Vérification de l'état du compte…",
           "account": "Compte Orca",
           "signOut": "Se déconnecter",
@@ -15177,13 +15158,6 @@
           "deviceReportViewers": "Les propriétaires et administrateurs de l’équipe peuvent consulter les rapports de cet appareil.",
           "reportingDetails": "Détails des rapports de l’appareil",
           "reportingDisclosure": "La vue Appareils affiche la version d’Orca, le canal de publication, le nom de l’appareil, la plateforme, l’état de la mise à jour, les plugins requis qu’Orca n’a pas pu installer et la date du dernier rapport de l’appareil.",
-          "benefitsTitle": "Inclus avec votre compte",
-          "artifactsTitle": "Partage d'artifacts",
-          "artifactsDescription": "Publiez des fichiers HTML et Markdown, puis gérez chaque lien partagé depuis Orca.",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "Connectez Orca Mobile à ce poste via réseau mobile ou n'importe quel Wi-Fi.",
-          "skillsTitle": "Partage de skills",
-          "skillsDescription": "Partagez des compétences par un lien non répertorié et installez-les sur d’autres appareils.",
           "keywordAccount": "compte",
           "keywordLogin": "se connecter",
           "keywordLogout": "déconnexion",

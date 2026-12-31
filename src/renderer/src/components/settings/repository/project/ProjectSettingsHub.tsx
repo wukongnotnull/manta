@@ -139,13 +139,7 @@ export function ProjectSettingsHub({
       </SettingsGroup>
 
       {hasContextRows ? (
-        <SettingsGroup
-          title={t('settings.project.hub.contextGroup', 'Project context')}
-          description={t(
-            'settings.project.hub.contextGroupDesc',
-            'Code, secrets, MCP servers, and setup hooks provided to workspaces, bots, and sandboxes.'
-          )}
-        >
+        <SettingsGroup title={t('settings.project.hub.contextGroup', 'Project context')}>
           {project ? (
             <SettingsNavigationRow
               icon={<FolderGit2 className="size-4" />}
@@ -193,13 +187,7 @@ export function ProjectSettingsHub({
         </SettingsGroup>
       ) : null}
 
-      <SettingsGroup
-        title={t('settings.project.hub.workspaceHostsGroup', 'Workspace & hosts')}
-        description={t(
-          'settings.project.hub.workspaceHostsGroupDesc',
-          'Host-specific checkouts, worktree defaults, and local preferences.'
-        )}
-      >
+      <SettingsGroup title={t('settings.project.hub.workspaceHostsGroup', 'Workspace & hosts')}>
         <SettingsNavigationRow
           icon={<GitFork className="size-4" />}
           title={t('settings.project.hub.worktrees', 'Worktrees & files')}

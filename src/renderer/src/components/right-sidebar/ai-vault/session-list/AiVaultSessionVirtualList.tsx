@@ -336,12 +336,7 @@ export function AiVaultSessionVirtualList({
         ) : null}
 
         {!loading && sessionsCount === 0 && !error ? (
-          <EmptyState
-            title={t(
-              'auto.components.right.sidebar.AiVaultPanel.noAgentSessionsFound',
-              'No agent sessions found'
-            )}
-          />
+          <EmptyState showSearchHint={!query?.trim() && !noAgentsSelected} />
         ) : null}
 
         {sessionsCount > 0 && filteredSessionsCount === 0 && (!scopePending || noAgentsSelected) ? (

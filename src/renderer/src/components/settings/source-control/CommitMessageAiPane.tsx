@@ -13,7 +13,10 @@ import {
   selectSourceControlAiModelChoiceForHost,
   withDiscoveredModels
 } from '../../../../../shared/source-control/ai/settings/source-control-ai-model-selection'
-import { SOURCE_CONTROL_TEXT_ACTION_IDS } from '../../../../../shared/source-control/ai/recipes/source-control-ai-actions'
+import {
+  SOURCE_CONTROL_ACTION_IDS,
+  SOURCE_CONTROL_TEXT_ACTION_IDS
+} from '../../../../../shared/source-control/ai/recipes/source-control-ai-actions'
 
 import {
   CUSTOM_AGENT_ID,
@@ -30,7 +33,12 @@ import { Switch } from '../../ui/switch'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 
-import { SOURCE_CONTROL_AI_SETTINGS_SECTION_ID } from './source-control-ai-settings-targets'
+import {
+  getSourceControlAiActionRecipeSectionId,
+  SOURCE_CONTROL_AI_CUSTOM_COMMAND_ID,
+  SOURCE_CONTROL_AI_RECIPES_SECTION_ID,
+  SOURCE_CONTROL_AI_SETTINGS_SECTION_ID
+} from './source-control-ai-settings-targets'
 import { SourceControlAiActionRecipeDefaults } from './SourceControlAiActionRecipeDefaults'
 import { matchesSettingsSearch } from '../search/settings-search'
 import { getSettingOwnershipSummary } from '../page/setting-ownership'
@@ -173,6 +181,15 @@ export function CommitMessageAiPane({
               'Adds action recipes for Source Control commit, pull request, branch-name, and fix actions.'
             )}
             keywords={showSourceControlAiActionsSearchEntry.keywords}
+            fallbackFor={
+              config.enabled
+                ? undefined
+                : [
+                    SOURCE_CONTROL_AI_RECIPES_SECTION_ID,
+                    SOURCE_CONTROL_AI_CUSTOM_COMMAND_ID,
+                    ...SOURCE_CONTROL_ACTION_IDS.map(getSourceControlAiActionRecipeSectionId)
+                  ]
+            }
             className="flex items-center justify-between gap-4 py-3"
           >
             <div className="space-y-1">
@@ -183,10 +200,15 @@ export function CommitMessageAiPane({
                 )}
               </Label>
               <p className="text-xs text-muted-foreground">
-                {t(
-                  'auto.components.settings.CommitMessageAiPane.2339a89104',
-                  'Show buttons that run the selected agent with each action’s template.'
-                )}
+                {config.enabled
+                  ? t(
+                      'auto.components.settings.CommitMessageAiPane.2339a89104',
+                      'Show buttons that run the selected agent with each action’s template.'
+                    )
+                  : t(
+                      'settings.sourceControl.enableToConfigure',
+                      'Turn on Git AI actions to choose agents and edit templates.'
+                    )}
               </p>
             </div>
             <Switch
@@ -216,7 +238,7 @@ export function CommitMessageAiPane({
           className="border-t border-border pt-4"
         >
           <CustomAgentCommandField
-            id="source-control-ai-custom-command"
+            id={SOURCE_CONTROL_AI_CUSTOM_COMMAND_ID}
             value={config.customAgentCommand}
             onChange={onCustomCommandChange}
           />

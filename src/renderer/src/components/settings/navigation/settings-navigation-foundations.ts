@@ -163,12 +163,17 @@ export function getSettingsScrollTarget(
     }
     return (
       root.querySelector<HTMLElement>(`[data-settings-search-title="${CSS.escape(title)}"]`) ??
-      (root instanceof HTMLElement ? findSettingsRowByVisibleTitle(title, root) : null)
+      (root instanceof HTMLElement ? findSettingsRowByVisibleTitle(title, root) : null) ??
+      root.querySelector<HTMLElement>('[data-settings-title-fallback]')
     )
   }
   return (
     container?.querySelector<HTMLElement>(`[data-settings-section="${CSS.escape(sectionId)}"]`) ??
-    document.getElementById(sectionId)
+    document.getElementById(sectionId) ??
+    container?.querySelector<HTMLElement>(
+      `[data-settings-fallback-for~="${CSS.escape(sectionId)}"]`
+    ) ??
+    null
   )
 }
 

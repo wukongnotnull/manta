@@ -25,6 +25,7 @@ import { useTranslate } from '@/i18n/use-translate'
 
 export function WslAgentSkillSetupPanel({
   title,
+  titleAccessory,
   description,
   command,
   installedCommand,
@@ -343,9 +344,12 @@ export function WslAgentSkillSetupPanel({
                 ) : null}
                 <div className="min-w-0 flex-1 self-center">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <h3 className="text-[15px] font-semibold leading-tight text-foreground">
-                      {title}
-                    </h3>
+                    <div className="inline-flex min-w-0 items-center gap-1">
+                      <h3 className="text-[15px] font-semibold leading-tight text-foreground">
+                        {title}
+                      </h3>
+                      {titleAccessory}
+                    </div>
                     {statusPill}
                   </div>
                   {error ? (

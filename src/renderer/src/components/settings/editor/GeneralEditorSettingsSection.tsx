@@ -1,6 +1,7 @@
 import { GENERAL_SETTING_ANCHORS } from '../general/general-setting-anchors'
 import { getGeneralEditorSettingKeywords } from './general-editor-search'
 import { useState } from 'react'
+import { PrimarySelectionPasteSetting } from '../input/PrimarySelectionPasteSetting'
 import { GeneralAutoSaveSetting } from './GeneralAutoSaveSetting'
 import type React from 'react'
 import {
@@ -49,6 +50,10 @@ export function GeneralEditorSettingsSection({
   onRequestFontSuggestions
 }: GeneralEditorSettingsSectionProps): React.JSX.Element {
   const t = useTranslate()
+  const delayTitle = t(
+    'auto.components.settings.GeneralEditorSettingsSection.89ba15b474',
+    'Auto save delay'
+  )
   const [autoSaveDelayDraftState, setAutoSaveDelayDraftState] = useState(() =>
     createAutoSaveDelayDraftState(settings.editorAutoSaveDelayMs)
   )
@@ -101,61 +106,52 @@ export function GeneralEditorSettingsSection({
     >
       <SettingsGroup title={t('settings.general.editorGroups.saving', 'Saving')}>
         <GeneralAutoSaveSetting settings={settings} updateSettings={updateSettings} />
-        <SearchableSetting
-          id={GENERAL_SETTING_ANCHORS.autoSaveDelay}
-          title={t(
-            'auto.components.settings.GeneralEditorSettingsSection.89ba15b474',
-            'Auto save delay'
-          )}
-          description={t(
-            'auto.components.settings.GeneralEditorSettingsSection.1bec6d8318',
-            'How long Orca waits after your last edit before saving automatically.'
-          )}
-          keywords={getGeneralEditorSettingKeywords(GENERAL_SETTING_ANCHORS.autoSaveDelay)}
-          className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3"
-        >
-          <div className="min-w-0 grow basis-44 space-y-0.5">
-            <Label>
-              {t(
-                'auto.components.settings.GeneralEditorSettingsSection.89ba15b474',
-                'Auto save delay'
-              )}
-            </Label>
-            <p className="text-xs text-muted-foreground">
-              {t(
-                'auto.components.settings.GeneralEditorSettingsSection.8112cd6dcf',
-                'How long Orca waits after your last edit before saving automatically. First launch defaults to'
-              )}{' '}
-              {DEFAULT_EDITOR_AUTO_SAVE_DELAY_MS}{' '}
-              {t('auto.components.settings.GeneralEditorSettingsSection.fc5c5306ff', 'ms.')}
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <Input
-              type="number"
-              aria-label={t(
-                'auto.components.settings.GeneralEditorSettingsSection.89ba15b474',
-                'Auto save delay'
-              )}
-              min={MIN_EDITOR_AUTO_SAVE_DELAY_MS}
-              max={MAX_EDITOR_AUTO_SAVE_DELAY_MS}
-              step={250}
-              value={autoSaveDelayDraft}
-              onChange={(e) => updateAutoSaveDelayDraft(e.target.value)}
-              onBlur={commitAutoSaveDelay}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  commitAutoSaveDelay()
-                }
-              }}
-              variant="numeric"
-              className="w-20 text-right"
-            />
-            <span className="text-xs text-muted-foreground">
-              {t('auto.components.settings.GeneralEditorSettingsSection.a5db1d3975', 'ms')}
-            </span>
-          </div>
-        </SearchableSetting>
+        {settings.editorAutoSave ? (
+          <SearchableSetting
+            id={GENERAL_SETTING_ANCHORS.autoSaveDelay}
+            title={delayTitle}
+            description={t(
+              'auto.components.settings.GeneralEditorSettingsSection.1bec6d8318',
+              'How long Orca waits after your last edit before saving automatically.'
+            )}
+            keywords={getGeneralEditorSettingKeywords(GENERAL_SETTING_ANCHORS.autoSaveDelay)}
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3"
+          >
+            <div className="min-w-0 grow basis-44 space-y-0.5">
+              <Label>{delayTitle}</Label>
+              <p className="text-xs text-muted-foreground">
+                {t(
+                  'auto.components.settings.GeneralEditorSettingsSection.8112cd6dcf',
+                  'How long Orca waits after your last edit before saving automatically. First launch defaults to'
+                )}{' '}
+                {DEFAULT_EDITOR_AUTO_SAVE_DELAY_MS}{' '}
+                {t('auto.components.settings.GeneralEditorSettingsSection.fc5c5306ff', 'ms.')}
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <Input
+                type="number"
+                aria-label={delayTitle}
+                min={MIN_EDITOR_AUTO_SAVE_DELAY_MS}
+                max={MAX_EDITOR_AUTO_SAVE_DELAY_MS}
+                step={250}
+                value={autoSaveDelayDraft}
+                onChange={(e) => updateAutoSaveDelayDraft(e.target.value)}
+                onBlur={commitAutoSaveDelay}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    commitAutoSaveDelay()
+                  }
+                }}
+                variant="numeric"
+                className="w-20 text-right"
+              />
+              <span className="text-xs text-muted-foreground">
+                {t('auto.components.settings.GeneralEditorSettingsSection.a5db1d3975', 'ms')}
+              </span>
+            </div>
+          </SearchableSetting>
+        ) : null}
         <EditorFormatOnSaveSetting settings={settings} updateSettings={updateSettings} />
         <EditorInsertFinalNewlineSetting settings={settings} updateSettings={updateSettings} />
         <EditorEndOfLineSetting settings={settings} updateSettings={updateSettings} />
@@ -171,6 +167,7 @@ export function GeneralEditorSettingsSection({
       </SettingsGroup>
       <SettingsGroup title={t('settings.general.editorGroups.editor', 'Editor')}>
         <EditorKeybindingsSetting settings={settings} updateSettings={updateSettings} />
+        <PrimarySelectionPasteSetting settings={settings} updateSettings={updateSettings} />
         <EditorWordWrapSetting settings={settings} updateSettings={updateSettings} />
         <SearchableSetting
           id={GENERAL_SETTING_ANCHORS.minimap}

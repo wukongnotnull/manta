@@ -250,10 +250,6 @@ export function SessionHistorySettingsPane({
       {isWebClient ? null : (
         <SettingsRow
           label={t('sessionHistory.settings.openInSidebar', 'Open in the sidebar')}
-          description={t(
-            'sessionHistory.settings.openInSidebarCopy',
-            'Type what you remember, or ask an agent: “find the session where we fixed the login timeout.”'
-          )}
           control={
             <Button
               type="button"

@@ -12,7 +12,7 @@ import {
 } from '@phosphor-icons/react'
 import { isMac } from '@/app-shell/chrome/app-window-chrome'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
-import { useAppStore } from '@/store/index'
+import { appStoreActions } from '@/store/actions'
 import {
   MacNotificationPermissionCard,
   useMacNotificationPermissionState
@@ -105,7 +105,7 @@ export function NotificationsPane({
   }
 
   const handleSendTestNotification = async (): Promise<void> => {
-    useAppStore.getState().recordFeatureInteraction('notifications')
+    appStoreActions.recordFeatureInteraction('notifications')
     const showsMacPermissionCard = macPermissionState !== null
     const outcome = await sendNotificationSettingsTestNotification(
       notificationSettings,
@@ -131,124 +131,144 @@ export function NotificationsPane({
       <SettingsGroup title={t('settings.content.notificationDelivery', 'Desktop notifications')}>
         <NotificationSettingToggle
           label={t('auto.components.settings.NotificationsPane.9c41a0d367', 'Enable notifications')}
-          description={t(
-            'auto.components.settings.NotificationsPane.deff6d30da',
-            'Native system notifications for background events.'
-          )}
+          fallbackForHiddenSettings={!notificationSettings.enabled}
+          description={
+            notificationSettings.enabled
+              ? t(
+                  'auto.components.settings.NotificationsPane.deff6d30da',
+                  'Native system notifications for background events.'
+                )
+              : t(
+                  'settings.notifications.enableToConfigure',
+                  'Turn on desktop notifications to choose sounds and events.'
+                )
+          }
           checked={notificationSettings.enabled}
           onToggle={() => {
             if (!notificationSettings.enabled) {
-              useAppStore.getState().recordFeatureInteraction('notifications')
+              appStoreActions.recordFeatureInteraction('notifications')
             }
             void updateNotificationSettings({ enabled: !notificationSettings.enabled })
           }}
         />
 
-        <NotificationSoundSection
-          notificationSettings={notificationSettings}
-          notificationsEnabled={notificationSettings.enabled}
-          volumeDraft={volumeDraft}
-          onVolumeDraftChange={setVolumeDraft}
-          onVolumeCommit={handleVolumeCommit}
-          onUpdateNotificationSettings={updateNotificationSettings}
-        />
+        {notificationSettings.enabled ? (
+          <>
+            <NotificationSoundSection
+              notificationSettings={notificationSettings}
+              volumeDraft={volumeDraft}
+              onVolumeDraftChange={setVolumeDraft}
+              onVolumeCommit={handleVolumeCommit}
+              onUpdateNotificationSettings={updateNotificationSettings}
+            />
 
-        <NotificationSettingToggle
-          label={t('auto.components.settings.NotificationsPane.badd7ed4cf', 'Mute while focused')}
-          description={t(
-            'auto.components.settings.NotificationsPane.2772d2f257',
-            'Skip notifications when the triggering worktree is already visible.'
-          )}
-          checked={notificationSettings.suppressWhenFocused}
-          disabled={!notificationSettings.enabled}
-          onToggle={() =>
-            void updateNotificationSettings({
-              suppressWhenFocused: !notificationSettings.suppressWhenFocused
-            })
-          }
-        />
+            <NotificationSettingToggle
+              label={t(
+                'auto.components.settings.NotificationsPane.badd7ed4cf',
+                'Mute while focused'
+              )}
+              description={t(
+                'auto.components.settings.NotificationsPane.2772d2f257',
+                'Skip notifications when the triggering worktree is already visible.'
+              )}
+              checked={notificationSettings.suppressWhenFocused}
+              onToggle={() =>
+                void updateNotificationSettings({
+                  suppressWhenFocused: !notificationSettings.suppressWhenFocused
+                })
+              }
+            />
 
-        <div data-settings-row="" className="flex flex-wrap items-center gap-2 py-2">
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={!notificationSettings.enabled}
-            onClick={() => void handleSendTestNotification()}
-            className="h-auto min-h-8 max-w-full whitespace-normal"
-          >
-            <BellRing className="size-3.5" />
-            {t('auto.components.settings.NotificationsPane.f5b0498e1f', 'Send test notification')}
-          </Button>
-        </div>
+            <div data-settings-row="" className="flex flex-wrap items-center gap-2 py-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => void handleSendTestNotification()}
+                className="h-auto min-h-8 max-w-full whitespace-normal"
+              >
+                <BellRing className="size-3.5" />
+                {t(
+                  'auto.components.settings.NotificationsPane.f5b0498e1f',
+                  'Send test notification'
+                )}
+              </Button>
+            </div>
+          </>
+        ) : null}
       </SettingsGroup>
       <SettingsGroup title={t('settings.content.notificationEvents', 'Notification events')}>
-        <NotificationSettingToggle
-          icon={<Bot className="size-4" />}
-          label={t('auto.components.settings.NotificationsPane.0acae1066d', 'Agent task complete')}
-          description={t(
-            'auto.components.settings.NotificationsPane.55f901a59b',
-            'A coding agent finishes and becomes idle.'
-          )}
-          checked={notificationSettings.agentTaskComplete}
-          disabled={!notificationSettings.enabled}
-          onToggle={() =>
-            void updateNotificationSettings({
-              agentTaskComplete: !notificationSettings.agentTaskComplete
-            })
-          }
-        />
+        {notificationSettings.enabled ? (
+          <>
+            <NotificationSettingToggle
+              icon={<Bot className="size-4" />}
+              label={t(
+                'auto.components.settings.NotificationsPane.0acae1066d',
+                'Agent task complete'
+              )}
+              description={t(
+                'auto.components.settings.NotificationsPane.55f901a59b',
+                'A coding agent finishes and becomes idle.'
+              )}
+              checked={notificationSettings.agentTaskComplete}
+              onToggle={() =>
+                void updateNotificationSettings({
+                  agentTaskComplete: !notificationSettings.agentTaskComplete
+                })
+              }
+            />
 
-        <NotificationSettingToggle
-          icon={<MessageCircleQuestion className="size-4" />}
-          label={t('auto.components.settings.NotificationsPane.05f5c5ab50', 'Agent needs input')}
-          description={t(
-            'auto.components.settings.NotificationsPane.e1b1724793',
-            'A coding agent asks for permission or has a question.'
-          )}
-          checked={notificationSettings.agentNeedsInput}
-          disabled={!notificationSettings.enabled}
-          onToggle={() =>
-            void updateNotificationSettings({
-              agentNeedsInput: !notificationSettings.agentNeedsInput
-            })
-          }
-        />
+            <NotificationSettingToggle
+              icon={<MessageCircleQuestion className="size-4" />}
+              label={t(
+                'auto.components.settings.NotificationsPane.05f5c5ab50',
+                'Agent needs input'
+              )}
+              description={t(
+                'auto.components.settings.NotificationsPane.e1b1724793',
+                'A coding agent asks for permission or has a question.'
+              )}
+              checked={notificationSettings.agentNeedsInput}
+              onToggle={() =>
+                void updateNotificationSettings({
+                  agentNeedsInput: !notificationSettings.agentNeedsInput
+                })
+              }
+            />
 
-        <NotificationSettingToggle
-          icon={<Siren className="size-4" />}
-          label={t('auto.components.settings.NotificationsPane.6bc7bd7b6e', 'Terminal bell')}
-          description={t(
-            'auto.components.settings.NotificationsPane.b6fc369244',
-            'A background terminal emits a bell character.'
-          )}
-          checked={notificationSettings.terminalBell}
-          disabled={!notificationSettings.enabled}
-          onToggle={() =>
-            void updateNotificationSettings({
-              terminalBell: !notificationSettings.terminalBell
-            })
-          }
-        />
+            <NotificationSettingToggle
+              icon={<Siren className="size-4" />}
+              label={t('auto.components.settings.NotificationsPane.6bc7bd7b6e', 'Terminal bell')}
+              description={t(
+                'auto.components.settings.NotificationsPane.b6fc369244',
+                'A background terminal emits a bell character.'
+              )}
+              checked={notificationSettings.terminalBell}
+              onToggle={() =>
+                void updateNotificationSettings({
+                  terminalBell: !notificationSettings.terminalBell
+                })
+              }
+            />
 
-        <NotificationHostToggles
-          mutedNotificationSourceIds={notificationSettings.mutedNotificationSourceIds}
-          disabled={!notificationSettings.enabled}
-          onChange={(hostIds, muted) =>
-            void updateNotificationSettings({
-              mutedNotificationSourceIds: muted
-                ? [
-                    ...new Set([
-                      ...notificationSettingsRef.current.mutedNotificationSourceIds,
-                      ...hostIds
-                    ])
-                  ]
-                : notificationSettingsRef.current.mutedNotificationSourceIds.filter(
-                    (id) => !hostIds.includes(id)
-                  )
-            })
-          }
-        />
-
+            <NotificationHostToggles
+              mutedNotificationSourceIds={notificationSettings.mutedNotificationSourceIds}
+              onChange={(hostIds, muted) =>
+                void updateNotificationSettings({
+                  mutedNotificationSourceIds: muted
+                    ? [
+                        ...new Set([
+                          ...notificationSettingsRef.current.mutedNotificationSourceIds,
+                          ...hostIds
+                        ])
+                      ]
+                    : notificationSettingsRef.current.mutedNotificationSourceIds.filter(
+                        (id) => !hostIds.includes(id)
+                      )
+                })
+              }
+            />
+          </>
+        ) : null}
         <NotificationSettingToggle
           icon={<EyeOff className="size-4" />}
           label={t(
