@@ -217,7 +217,7 @@ export function ProjectSettingsHeader({
         </PopoverTrigger>
         <PopoverContent
           align={repo.repoIcon ? 'start' : 'end'}
-          className="w-56 max-w-[calc(100vw-2rem)]"
+          className="w-72 max-w-[calc(100vw-2rem)]"
           aria-label={entries.icon.title}
         >
           <div className="p-2">
