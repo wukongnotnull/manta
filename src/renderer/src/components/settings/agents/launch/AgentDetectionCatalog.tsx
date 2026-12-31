@@ -17,6 +17,7 @@ import { AGENTS_INSTALLED_SECTION_ID } from '../agent-settings-navigation'
 type AgentCatalogTab = 'installed' | 'available'
 
 export function AgentDetectionCatalog({
+  pageScroll = false,
   detectedAgents,
   undetectedAgents,
   detectionPending,
@@ -27,6 +28,7 @@ export function AgentDetectionCatalog({
   onRefresh,
   getRowProps
 }: {
+  pageScroll?: boolean
   detectedAgents: AgentCatalogEntry[]
   undetectedAgents: AgentCatalogEntry[]
   detectionPending: boolean
@@ -45,8 +47,8 @@ export function AgentDetectionCatalog({
   const [expandedByAgent, setExpandedByAgent] = useState<Partial<Record<TuiAgent, boolean>>>({})
   const [tab, setTab] = useState<AgentCatalogTab>('installed')
   const sections = [
-    { agents: detectedAgents, installed: true },
-    { agents: undetectedAgents, installed: false }
+    { agents: detectedAgents, installed: true, body: installedBody },
+    { agents: undetectedAgents, installed: false, body: availableBody }
   ]
   const rows = sections.flatMap(({ agents, installed }) =>
     agents.map((agent) => ({ agent, row: getRowProps(agent, installed) }))
@@ -61,8 +63,8 @@ export function AgentDetectionCatalog({
     })
   }
   useLayoutEffect(() => {
-    for (const { agents, installed } of sections) {
-      const parent = (installed ? installedBody : availableBody).current
+    for (const { agents, body } of sections) {
+      const parent = body.current
       if (!parent) {
         continue
       }
@@ -204,7 +206,7 @@ export function AgentDetectionCatalog({
             </Button>
           </div>
         </Tabs>
-        {sections.map(({ agents, installed }) => (
+        {sections.map(({ agents, installed, body }) => (
           <SettingsGroup
             key={installed ? 'installed' : 'available'}
             className={
@@ -213,16 +215,19 @@ export function AgentDetectionCatalog({
                 : undefined
             }
             bodyClassName="py-1.5"
+            bodyRef={pageScroll ? body : undefined}
           >
-            <SettingsGroupScrollRows
-              rowCount={agents.length}
-              label={
-                installed
-                  ? t('auto.components.settings.AgentsPane.02e0143be5', 'Installed')
-                  : t('auto.components.settings.AgentsPane.e8da2af684', 'Available to install')
-              }
-              rowsRef={installed ? installedBody : availableBody}
-            />
+            {!pageScroll && (
+              <SettingsGroupScrollRows
+                rowCount={agents.length}
+                label={
+                  installed
+                    ? t('auto.components.settings.AgentsPane.02e0143be5', 'Installed')
+                    : t('auto.components.settings.AgentsPane.e8da2af684', 'Available to install')
+                }
+                rowsRef={body}
+              />
+            )}
           </SettingsGroup>
         ))}
         {/* A stable portal target preserves drafts and pending writes when a row changes cards. */}
