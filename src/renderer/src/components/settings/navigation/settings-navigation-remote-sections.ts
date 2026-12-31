@@ -28,13 +28,7 @@ import {
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
 
 export function buildRemoteSettingsSections(
-  {
-    isMac,
-    isWebClient,
-    isDev,
-    optInOnlyExperiments,
-    accountSelfDeleteAvailable = false
-  }: SettingsNavigationBuildOptions,
+  { isMac, isWebClient, isDev, optInOnlyExperiments }: SettingsNavigationBuildOptions,
   runtimeEnvironmentsSearchEntry: SettingsNavSection['searchEntries'][number],
   t: Translate = translate
 ): SettingsNavSection[] {
@@ -57,6 +51,7 @@ export function buildRemoteSettingsSections(
       : []),
     {
       id: 'servers',
+      tabTitle: t('settings.tabs.servers', 'Manta servers'),
       title: t('auto.hooks.useSettingsNavigationMetadata.de0c2907a1', 'Remote Orca Servers'),
       description: isWebClient
         ? t('auto.components.settings.Settings.7686cb5c36', 'Connect to a saved Orca server.')
@@ -72,6 +67,7 @@ export function buildRemoteSettingsSections(
       ? [
           {
             id: 'developer-permissions',
+            tabTitle: t('settings.tabs.permissions', 'System permissions'),
             title: t('auto.hooks.useSettingsNavigationMetadata.d91ae31fbd', 'macOS Permissions'),
             description: t(
               'auto.hooks.useSettingsNavigationMetadata.65ec7d1968',
@@ -85,6 +81,7 @@ export function buildRemoteSettingsSections(
       : []),
     {
       id: 'privacy',
+      tabTitle: t('settings.tabs.privacy', 'Privacy'),
       title: t('auto.hooks.useSettingsNavigationMetadata.3618579df6', 'Privacy & Telemetry'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.8400cfe1c1',
@@ -104,9 +101,7 @@ export function buildRemoteSettingsSections(
               'Low-level compatibility settings for troubleshooting.'
             ),
             icon: Wrench,
-            searchEntries: getAdvancedPaneSearchEntries({
-              includeDeleteAccount: accountSelfDeleteAvailable
-            }),
+            searchEntries: getAdvancedPaneSearchEntries(),
             group: 'advanced'
           }
         ]
@@ -131,6 +126,7 @@ export function buildRemoteSettingsSections(
       : []),
     {
       id: 'experimental',
+      tabTitle: t('settings.pages.experimental', 'Experiments'),
       title: t('auto.hooks.useSettingsNavigationMetadata.225071c560', 'Experimental'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.4a728cd56b',

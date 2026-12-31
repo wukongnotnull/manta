@@ -78,7 +78,7 @@ export type SettingsSearchResult = {
 
 export function buildSettingsSearchResults(
   sections: readonly SettingsNavSection[],
-  resolveAnchorId: (section: SettingsNavSection, entry: SettingsSearchEntry) => string | undefined
+  resolveAnchorId?: (section: SettingsNavSection, entry: SettingsSearchEntry) => string | undefined
 ): SettingsSearchResult[] {
   const results: SettingsSearchResult[] = []
   for (const section of sections) {
@@ -97,7 +97,7 @@ export function buildSettingsSearchResults(
         targetId: isPane
           ? section.id
           : (entry.targetSectionId ??
-            resolveAnchorId(section, entry) ??
+            resolveAnchorId?.(section, entry) ??
             getSettingsTitleTargetId(entry.title))
       })
     })
@@ -109,12 +109,26 @@ export function rankSettingsSearchResults(
   query: string,
   results: readonly SettingsSearchResult[]
 ): SettingsSearchResult[] {
-  if (normalizeSettingsSearchQuery(query) === '') {
+  if (isSettingsSearchQueryTooLarge(query)) {
     return []
   }
+  const normalized = normalizeSettingsSearchQuery(query)
+  if (!normalized) {
+    return []
+  }
+  // An exact tab name should rank ahead of rows that merely mention it.
+  const candidates = results.map((result) => {
+    const tab = result.section.tabTitle
+    return result.isPane &&
+      tab &&
+      tab !== result.entry.title &&
+      normalizeSettingsSearchQuery(tab) === normalized
+      ? { ...result, entry: { ...result.entry, title: tab } }
+      : result
+  })
   return rankSettingsSearchItems(
     query,
-    results,
+    candidates,
     (result) => result.entry,
     (result) => ({ firstEntryIsPane: result.isPane })
   ).map(({ item }) => item)

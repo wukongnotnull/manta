@@ -131,7 +131,7 @@ export default function NodeDistMirrorDialog(): React.JSX.Element | null {
               <p id={HINT_ID} className="text-xs text-muted-foreground">
                 {t(
                   'auto.components.settings.nodeDistMirrorDialog.checksum',
-                  'Each download is still checked against the checksum Orca pins for this Node.js release. Saved to Settings > Advanced > Network.'
+                  'Each download is still checked against the checksum Orca pins for this Node.js release. Saved to Settings > Network & compatibility.'
                 )}
               </p>
             )}

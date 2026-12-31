@@ -287,7 +287,7 @@ function getProjectRuntimeDescription(
     return resolution.runtime.reason === 'global-default'
       ? t(
           'auto.components.settings.ProjectWindowsRuntimeSetting.inheritedWsl',
-          'No project override. General settings select {{value0}} via WSL.',
+          'No project override. Workspace settings select {{value0}} via WSL.',
           { value0: resolution.runtime.distro }
         )
       : t(
@@ -300,7 +300,7 @@ function getProjectRuntimeDescription(
   return resolution.runtime.reason === 'global-default'
     ? t(
         'auto.components.settings.ProjectWindowsRuntimeSetting.inheritedWindows',
-        'No project override. General settings select Windows.'
+        'No project override. Workspace settings select Windows.'
       )
     : t(
         'auto.components.settings.ProjectWindowsRuntimeSetting.projectWindows',

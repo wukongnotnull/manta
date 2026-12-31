@@ -11,33 +11,28 @@ import type { SettingsRenderContext } from './settings-render-context'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 
 export function renderTerminalSettingsSection(
-  context: SettingsRenderContext,
-  t: Translate = translate
-): React.JSX.Element {
-  const { model, navigation, terminal, view } = context
+  context: SettingsRenderContext
+): React.JSX.Element | null {
+  const { model, navigation, terminal } = context
+  const id = model.activeSectionId
+  if (id !== 'terminal' && id !== 'terminal-interaction' && id !== 'terminal-advanced') {
+    return null
+  }
+  const searchEntries = navigation.getSectionSearchEntries(id)
   return (
-    <SettingsSection
-      id="terminal"
-      title={t('auto.components.settings.Settings.3de4bbb841', 'Terminal')}
-      description={t(
-        'auto.components.settings.Settings.b79b5b31e9',
-        'Shells, renderer, sessions, and terminal behavior.'
-      )}
-      searchEntries={navigation.getSectionSearchEntries('terminal')}
-    >
-      {view.isSectionMounted('terminal') ? (
-        <TerminalPane
-          hostScope={model.settingsHostScope}
-          settings={model.settings}
-          updateSettings={model.updateSettings}
-          scrollbackMode={model.scrollbackMode}
-          setScrollbackMode={model.setScrollbackMode}
-          pwshAvailable={terminal.terminalWindowsShellCapabilities.pwshAvailable}
-          gitBashAvailable={terminal.terminalWindowsShellCapabilities.gitBashAvailable}
-          isLocalWindowsHost={terminal.localWslSupportedPlatform}
-          isWindowsTerminalHost={terminal.runtimeWslSupportedPlatform}
-        />
-      ) : null}
+    <SettingsSection id={id} title={searchEntries[0]?.title} searchEntries={searchEntries}>
+      <TerminalPane
+        section={id}
+        hostScope={model.settingsHostScope}
+        settings={model.settings}
+        updateSettings={model.updateSettings}
+        scrollbackMode={model.scrollbackMode}
+        setScrollbackMode={model.setScrollbackMode}
+        pwshAvailable={terminal.terminalWindowsShellCapabilities.pwshAvailable}
+        gitBashAvailable={terminal.terminalWindowsShellCapabilities.gitBashAvailable}
+        isLocalWindowsHost={terminal.localWslSupportedPlatform}
+        isWindowsTerminalHost={terminal.runtimeWslSupportedPlatform}
+      />
     </SettingsSection>
   )
 }

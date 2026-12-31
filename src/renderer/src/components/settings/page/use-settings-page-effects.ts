@@ -163,7 +163,7 @@ export function useSettingsPageEffects(
     }
     if (settingsNavigationTarget.pane === 'repo') {
       setProjectSubPage(resolveProjectSubPage(settingsNavigationTarget.sectionId))
-    } else if (settingsNavigationTarget.pane === 'general') {
+    } else if (paneSectionId === 'general') {
       setGeneralSubPage(resolveGeneralSubPage(settingsNavigationTarget.sectionId))
     } else if (settingsNavigationTarget.pane === 'mcp-servers') {
       setMcpServerSubPage(

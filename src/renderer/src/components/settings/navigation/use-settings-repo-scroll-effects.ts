@@ -50,7 +50,7 @@ export function useSettingsRepoScrollEffects(
     pendingFocusWatchRef,
     repoHooksRequestSeqRef
   } = interactions
-  const { activePageSectionIds, visibleNavSections, visibleSectionIds } = navigation
+  const { visibleNavSections, visibleSectionIds } = navigation
   const { neededRepos } = terminal
 
   useSettingsRepoHooksInspection({
@@ -64,7 +64,7 @@ export function useSettingsRepoScrollEffects(
   const previouslyShowingMcpDetail = useRef(false)
   const agentTargetDeadlineRef = useRef<{ id: string; expires: number } | null>(null)
   useEffect(() => {
-    // Back, deletion and a host change can all return to the list below Share Skills.
+    // Back, deletion and a host change can all return to the server list.
     if (
       previouslyShowingMcpDetail.current &&
       !showingMcpDetail &&
@@ -121,7 +121,7 @@ export function useSettingsRepoScrollEffects(
         container.scrollTo({ top: 0 })
       }
       const isSubsection = scrollTargetId !== pendingNavSectionId
-      if (isSubsection || activePageSectionIds.indexOf(pendingNavSectionId) > 0) {
+      if (isSubsection) {
         if (waitsForAgentsLayout) {
           pendingScrollTargetWatchRef.current = watchAgentsSettingsDeepLinkTarget({
             scrollTargetId,
@@ -153,14 +153,12 @@ export function useSettingsRepoScrollEffects(
           })
           return
         }
-        if (isSubsection) {
-          const revealTarget = getSettingsScrollTarget(scrollTargetId, container)
-          if (revealTarget) {
-            requestSettingsTargetReveal(revealTarget)
-          }
-          setHighlightedSettingsTarget({ id: scrollTargetId })
-          focusRevealedTarget(scrollTargetId)
+        const revealTarget = getSettingsScrollTarget(scrollTargetId, container)
+        if (revealTarget) {
+          requestSettingsTargetReveal(revealTarget)
         }
+        setHighlightedSettingsTarget({ id: scrollTargetId })
+        focusRevealedTarget(scrollTargetId)
         scheduleSettingsSubsectionScroll(pendingSubsectionScrollFrameRef, () =>
           scrollSubsectionIntoView(scrollTargetId, contentScrollRef.current, 'if-needed')
         )
@@ -175,7 +173,6 @@ export function useSettingsRepoScrollEffects(
       setActiveSectionId(getFallbackVisibleSection(visibleNavSections)?.id ?? activeSectionId)
     }
   }, [
-    activePageSectionIds,
     activeSectionId,
     showingMcpDetail,
     generalSubPage,

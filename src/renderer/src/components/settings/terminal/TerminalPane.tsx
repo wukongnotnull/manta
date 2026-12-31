@@ -36,6 +36,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 
 type TerminalPaneProps = {
+  section?: 'terminal' | 'terminal-interaction' | 'terminal-advanced'
   hostScope?: SettingsHostScope
   settings: GlobalSettings
   updateSettings: (updates: Partial<GlobalSettings>) => void
@@ -56,6 +57,7 @@ function parseShellArgLines(text: string): string[] {
 }
 
 export function TerminalPane({
+  section = 'terminal',
   hostScope,
   settings,
   updateSettings,
@@ -278,7 +280,7 @@ export function TerminalPane({
       </SettingsGroup>
     ) : null
 
-  const visibleSections = [
+  const basic = [
     defaultShellSection,
     isWindows &&
     matchesSettingsSearch(searchQuery, getTerminalWindowsAdministratorSearchEntry()) ? (
@@ -302,13 +304,11 @@ export function TerminalPane({
         gitBashAvailable={gitBashAvailable}
       />
     ) : null,
-    matchesSettingsSearch(searchQuery, getTerminalRenderingSearchEntries()) ? (
-      <TerminalRenderingSection
-        key="rendering"
-        settings={settings}
-        updateSettings={updateSettings}
-      />
-    ) : null,
+    matchesSettingsSearch(searchQuery, getManageSessionsSearchEntries()) ? (
+      <ManageSessionsSection key="manage-sessions" />
+    ) : null
+  ]
+  const interaction = [
     matchesSettingsSearch(searchQuery, getTerminalPaneInteractionSearchEntries()) ||
     matchesSettingsSearch(searchQuery, getTerminalRightClickToPasteSearchEntry()) ? (
       <TerminalInteractionSection
@@ -317,9 +317,15 @@ export function TerminalPane({
         updateSettings={updateSettings}
         searchQuery={searchQuery}
       />
-    ) : null,
-    matchesSettingsSearch(searchQuery, getManageSessionsSearchEntries()) ? (
-      <ManageSessionsSection key="manage-sessions" />
+    ) : null
+  ]
+  const advanced = [
+    matchesSettingsSearch(searchQuery, getTerminalRenderingSearchEntries()) ? (
+      <TerminalRenderingSection
+        key="rendering"
+        settings={settings}
+        updateSettings={updateSettings}
+      />
     ) : null,
     matchesSettingsSearch(searchQuery, getTerminalAdvancedSearchEntries()) ||
     (showWindowsPowerShellImplementation &&
@@ -347,7 +353,15 @@ export function TerminalPane({
 
   return (
     <div className="space-y-6">
-      <SettingsSectionStack sections={visibleSections} />
+      <SettingsSectionStack
+        sections={
+          section === 'terminal-interaction'
+            ? interaction
+            : section === 'terminal-advanced'
+              ? advanced
+              : basic
+        }
+      />
     </div>
   )
 }

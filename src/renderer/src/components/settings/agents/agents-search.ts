@@ -58,15 +58,12 @@ import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 
 type AgentsPaneSearchOptions = {
   includeAgentAwake?: boolean
-  includeDeleteAgentHistory?: boolean
   includeAgentRuntime?: boolean
   includeAgentWorkspaceTrust?: boolean
   includeCodexTerminalServerIsolation?: boolean
   includeAgentCacheTimerDuration?: boolean
 }
 
-const DELETE_AGENT_HISTORY_SEARCH_ENTRY_ID = 'delete-agent-history'
-const DELETE_ORCA_CHATS_SEARCH_ENTRY_ID = 'delete-orca-chats'
 const AGENT_WORKSPACE_TRUST_SEARCH_ENTRY_ID = 'agent-workspace-trust'
 const AGENT_RUNTIME_SEARCH_ENTRY_ID = 'agent-runtime'
 const CODEX_TERMINAL_SERVER_ISOLATION_SEARCH_ENTRY_ID = 'codex-terminal-server-isolation'
@@ -166,13 +163,6 @@ const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
     keywords: getAgentWorkspaceTrustSearchKeywords()
   },
   {
-    title: getCodexHistorySharingTitle(),
-    description: getCodexHistorySharingDescription(),
-    keywords: getCodexHistorySharingSearchKeywords()
-  },
-  { ...getDeleteOrcaChatsSearchEntry(), id: DELETE_ORCA_CHATS_SEARCH_ENTRY_ID },
-  { ...getDeleteAgentHistorySearchEntry(), id: DELETE_AGENT_HISTORY_SEARCH_ENTRY_ID },
-  {
     title: getCodexTerminalServerIsolationTitle(),
     id: CODEX_TERMINAL_SERVER_ISOLATION_SEARCH_ENTRY_ID,
     description: getCodexTerminalServerIsolationDescription(),
@@ -192,9 +182,21 @@ const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
   }
 ])
 
+export function getAgentHistorySearchEntries(includeDeletion: boolean) {
+  return [
+    {
+      title: getCodexHistorySharingTitle(),
+      description: getCodexHistorySharingDescription(),
+      keywords: getCodexHistorySharingSearchKeywords()
+    },
+    ...(includeDeletion
+      ? [getDeleteOrcaChatsSearchEntry(), getDeleteAgentHistorySearchEntry()]
+      : [])
+  ]
+}
+
 export function getAgentsPaneSearchEntries({
   includeAgentAwake = true,
-  includeDeleteAgentHistory = true,
   includeAgentRuntime = true,
   includeAgentWorkspaceTrust = true,
   includeCodexTerminalServerIsolation = true,
@@ -203,8 +205,6 @@ export function getAgentsPaneSearchEntries({
   const hiddenRules: readonly (readonly [boolean, string])[] = [
     [!includeAgentAwake, AGENT_AWAKE_SEARCH_ENTRY_ID],
     [!includeAgentAwake, KEEP_SCREEN_ON_SEARCH_ENTRY_ID],
-    [!includeDeleteAgentHistory, DELETE_AGENT_HISTORY_SEARCH_ENTRY_ID],
-    [!includeDeleteAgentHistory, DELETE_ORCA_CHATS_SEARCH_ENTRY_ID],
     [!includeAgentRuntime, AGENT_RUNTIME_SEARCH_ENTRY_ID],
     [!includeAgentWorkspaceTrust, AGENT_WORKSPACE_TRUST_SEARCH_ENTRY_ID],
     [!includeCodexTerminalServerIsolation, CODEX_TERMINAL_SERVER_ISOLATION_SEARCH_ENTRY_ID],

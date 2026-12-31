@@ -10,21 +10,54 @@ import type { GlobalSettings } from '../../../../../shared/settings/global-setti
 import type { SourceControlAiSettingsPatch } from '../../../../../shared/source-control/ai/settings/source-control-ai-settings-types'
 
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { getChatAppearanceSearchEntries } from '../appearance/chat/chat-appearance-search'
 import { ChatTurnActivitySetting } from './ChatTurnActivitySetting'
 import { getChatTurnActivityTitle } from './chat-turn-activity-search'
 import { getChatBehaviorTitle } from './chat-behavior-search'
-import { AgentDefaultSurfaceSection } from '../agents/surfaces/AgentDefaultSurfaceSection'
+import { SettingsNavigationRow } from '../form-controls/SettingsNavigationRow'
+import { resolveEffectiveAgentSurface } from '@/lib/agent-session/launch/native-chat-provider-choice'
 import { ChatAgentLaunchSettings } from './ChatAgentLaunchSettings'
 import { getChatLaunchEntriesByKey } from './chat-launch-search'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import type { SettingsHostScope } from '../host-scope/settings-host-scope'
 
-export function ChatSettingsSection({
+export function ChatAppearanceSettingsSection({
   settings,
   updateSettings,
   fontSuggestions,
   onRequestFontSuggestions,
+  searchEntries
+}: {
+  settings: GlobalSettings
+  updateSettings: (updates: Partial<GlobalSettings>) => void | Promise<void>
+  fontSuggestions: string[]
+  onRequestFontSuggestions: () => void
+  searchEntries: SettingsSearchEntry[]
+}): React.JSX.Element {
+  const t = useTranslate()
+  const query = useAppStoreKey('settingsSearchQuery')
+  return (
+    <SettingsSection
+      id="chat-style"
+      title={t('settings.tabs.chatStyle', 'Chat appearance')}
+      searchEntries={searchEntries}
+    >
+      <SettingsGroup id="chat-appearance">
+        <AppearanceChatSection
+          settings={settings}
+          updateSettings={updateSettings}
+          fontSuggestions={fontSuggestions}
+          onRequestFontSuggestions={onRequestFontSuggestions}
+          forceVisiblePrimary={query.trim() === ''}
+        />
+      </SettingsGroup>
+    </SettingsSection>
+  )
+}
+
+export function ChatSettingsSection({
+  settings,
+  updateSettings,
+  onOpenAgentDefaults,
   writeSourceControlAiSettings,
   onChatPromptDirtyChange,
   chatPromptDiscardSignal,
@@ -36,8 +69,7 @@ export function ChatSettingsSection({
 }: {
   settings: GlobalSettings
   updateSettings: (updates: Partial<GlobalSettings>) => void | Promise<void>
-  fontSuggestions?: string[]
-  onRequestFontSuggestions?: () => void
+  onOpenAgentDefaults: () => void
   writeSourceControlAiSettings: (patch: SourceControlAiSettingsPatch) => Promise<void>
   onChatPromptDirtyChange?: (dirty: boolean) => void
   chatPromptDiscardSignal?: number
@@ -49,8 +81,7 @@ export function ChatSettingsSection({
 }): React.JSX.Element {
   const t = useTranslate()
   const query = useAppStoreKey('settingsSearchQuery')
-  const title = t('settings.appearance.chat.title', 'Chat UI')
-  const appearanceTitle = t('auto.components.settings.Settings.2b4474780a', 'Appearance')
+  const title = t('settings.tabs.chatBehavior', 'Chat behavior')
   const launchEntries = getChatLaunchEntriesByKey(t)
   const showAllBehavior = matchesSettingsSearch(query, [
     { title },
@@ -74,7 +105,21 @@ export function ChatSettingsSection({
                 className="max-w-none"
                 forceVisible={matchesSettingsSearch(query, [{ title }])}
               >
-                <AgentDefaultSurfaceSection settings={settings} presentation="switch" />
+                <SettingsGroup>
+                  <SettingsNavigationRow
+                    title={launchEntries.default.title}
+                    description={t(
+                      'settings.chat.manageDefault',
+                      'Change the default for new agents in Agent catalog.'
+                    )}
+                    value={
+                      resolveEffectiveAgentSurface(settings) === 'chat'
+                        ? t('settings.agents.defaultOpensAsChat', 'Chat')
+                        : t('settings.agents.defaultOpensAsCli', 'CLI')
+                    }
+                    onClick={onOpenAgentDefaults}
+                  />
+                </SettingsGroup>
               </SearchableSetting>
               <SearchableSetting
                 {...launchEntries.agents}
@@ -85,20 +130,6 @@ export function ChatSettingsSection({
                 <ChatAgentLaunchSettings settings={settings} updateSettings={updateSettings} />
               </SearchableSetting>
             </>
-          ) : null}
-          {matchesSettingsSearch(query, [{ title }, ...getChatAppearanceSearchEntries(t)]) ? (
-            <SettingsGroup id="chat-appearance" title={appearanceTitle}>
-              <AppearanceChatSection
-                settings={settings}
-                updateSettings={updateSettings}
-                fontSuggestions={fontSuggestions}
-                onRequestFontSuggestions={onRequestFontSuggestions}
-                forceVisiblePrimary={matchesSettingsSearch(query, [
-                  { title },
-                  { title: appearanceTitle }
-                ])}
-              />
-            </SettingsGroup>
           ) : null}
           <ChatTurnActivitySetting
             settings={settings}

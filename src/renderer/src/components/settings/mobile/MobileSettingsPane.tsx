@@ -92,7 +92,7 @@ export function MobileSettingsPane({
           )}
           keywords={getMobileSidebarShortcutSearchEntry().keywords}
         >
-          {/* Why: the in-page removal toast points users to Settings > Mobile. */}
+          {/* Why: the in-page removal toast points users to Settings > Mobile connection. */}
           <SettingsSwitchRow
             label={t(
               'auto.components.settings.MobileSettingsPane.49089c92b3',

@@ -55,8 +55,9 @@ type DefaultWorktreeHostOption = {
   aliasHostIds?: readonly ExecutionHostId[]
 }
 
-/** Narrow scalar selector so GeneralRootSettings stays immune to fleet status/repo churn. */
-export function selectHasDefaultWorktreeHostChoice(state: AppState): boolean {
+export function selectHasDefaultWorktreeHostChoice(
+  state: Pick<AppState, 'runtimeEnvironments' | 'sshTargetLabels' | 'settings'>
+): boolean {
   return hasDefaultWorktreeHostChoice({
     runtimeEnvironments: state.runtimeEnvironments,
     sshTargetLabels: state.sshTargetLabels,

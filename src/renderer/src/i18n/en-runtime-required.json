@@ -3795,33 +3795,35 @@
       }
     },
     "pages": {
-      "account": "Account",
-      "appearance": "Appearance",
+      "account": "Manta account",
       "automations": "Automations",
       "bots": "Bots",
       "browser": "Browser",
-      "chatVoice": "Chat & voice",
-      "computerUse": "Computer use",
+      "chatVoice": "Chat & voice input",
+      "editor": "Editor & input",
       "general": "General",
-      "gitReview": "Git & review",
+      "gitReview": "Git & code review",
       "groups": {
         "agents": "Agents",
-        "app": "App",
-        "connections": "Connections",
-        "workspace": "Workspace"
+        "common": "Common",
+        "connections": "Connections & sharing",
+        "system": "System",
+        "workflows": "Workflows",
+        "workspace": "Workspace & development"
       },
-      "integrations": "Integrations",
+      "integrations": "Service integrations",
       "keyboardShortcuts": "Keyboard shortcuts",
-      "mobile": "Mobile",
+      "mobile": "Mobile connection",
+      "mobileEmulator": "Mobile device emulator",
+      "network": "Network & compatibility",
       "notifications": "Notifications",
-      "orchestration": "Orchestration",
-      "privacySecurity": "Privacy & security",
+      "orchestration": "Multi-agent orchestration",
+      "privacyPermissions": "Privacy & permissions",
+      "providerAccounts": "AI provider accounts",
       "remoteHosts": "Remote hosts",
-      "sharing": "Sharing",
-      "skillsMcp": "Skills & MCP",
+      "sharing": "Manage sharing",
       "terminal": "Terminal",
-      "usage": "Usage",
-      "workspacesInput": "Workspaces & input"
+      "usage": "Usage statistics"
     },
     "project": {
       "header": {

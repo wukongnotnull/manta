@@ -15,7 +15,8 @@ import {
   getTerminalLightThemeSearchEntries,
   getTerminalThemeTargetSearchEntries,
   getTerminalWarpImportSearchEntries,
-  getTerminalYamlImportSearchEntries
+  getTerminalYamlImportSearchEntries,
+  TERMINAL_THEME_MODE_SETTING_ID
 } from './themes/terminal-theme-search'
 import {
   getTerminalCursorSearchEntries,
@@ -44,6 +45,13 @@ const getTerminalAppearanceSearchEntriesWithoutImports = createLocalizedCatalog(
     ...getTerminalTypographySearchEntries(),
     ...getTerminalCursorSearchEntries(),
     ...getTerminalPaneAppearanceSearchEntries(),
+    {
+      title: translate(
+        'auto.components.settings.TerminalThemeSections.a39d64fe4a',
+        'Terminal themes'
+      ),
+      targetSectionId: TERMINAL_THEME_MODE_SETTING_ID
+    },
     ...getTerminalThemeTargetSearchEntries(),
     ...getTerminalDarkThemeSearchEntries(),
     ...getTerminalLightThemeSearchEntries(),
@@ -71,7 +79,7 @@ export function getTerminalAppearanceSearchEntries(
     : getTerminalAppearanceSearchEntriesWithoutImports()
 }
 
-export function getTerminalPaneSearchEntries(
+export function getTerminalSearchGroups(
   platform: {
     isWindows: boolean
     isLocalWindowsHost?: boolean
@@ -79,13 +87,11 @@ export function getTerminalPaneSearchEntries(
     isMac: boolean
   },
   t: Translate = translate
-): SettingsSearchEntry[] {
+) {
   const isLocalWindowsHost = platform.isLocalWindowsHost ?? platform.isWindows
   const showWindowsShellSettings = isLocalWindowsHost || platform.isWindowsTerminalHost === true
   // Mirror visible platform controls so search cannot link to hidden options.
-  return [
-    ...getTerminalRenderingSearchEntries(),
-    ...getTerminalPaneInteractionSearchEntries(),
+  const basic: SettingsSearchEntry[] = [
     ...(platform.isWindows ? getTerminalWindowsAdministratorSearchEntry() : []),
     ...(!isLocalWindowsHost
       ? [
@@ -166,17 +172,26 @@ export function getTerminalPaneSearchEntries(
           }
         ]
       : []),
-    ...(showWindowsShellSettings
-      ? [
-          ...getTerminalWindowsShellSearchEntry(),
-          ...getTerminalWindowsPowershellImplementationSearchEntry()
-        ]
-      : []),
-    ...getTerminalRightClickToPasteSearchEntry(),
-    ...getManageSessionsSearchEntries(),
+    ...(showWindowsShellSettings ? getTerminalWindowsShellSearchEntry() : []),
+    ...getManageSessionsSearchEntries()
+  ]
+  const interaction = [
+    ...getTerminalPaneInteractionSearchEntries(),
+    ...getTerminalRightClickToPasteSearchEntry()
+  ]
+  const advanced = [
+    ...getTerminalRenderingSearchEntries(),
+    ...(showWindowsShellSettings ? getTerminalWindowsPowershellImplementationSearchEntry() : []),
     ...getTerminalAdvancedSearchEntries(),
     ...(platform.isMac
       ? [...getTerminalMacOptionSearchEntries(), ...getTerminalMacYenSearchEntries()]
       : [])
   ]
+  return { basic, interaction, advanced }
+}
+
+export function getTerminalPaneSearchEntries(
+  ...args: Parameters<typeof getTerminalSearchGroups>
+): SettingsSearchEntry[] {
+  return Object.values(getTerminalSearchGroups(...args)).flat()
 }

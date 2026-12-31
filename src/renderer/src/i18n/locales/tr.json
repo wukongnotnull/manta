@@ -1117,24 +1117,26 @@
     "pages": {
       "groups": {
         "agents": "Ajanlar",
-        "connections": "Bağlantılar",
-        "workspace": "Çalışma alanı",
-        "app": "Uygulama"
+        "connections": "Bağlantılar ve paylaşım",
+        "workspace": "Çalışma alanı ve geliştirme",
+        "common": "Sık kullanılanlar",
+        "workflows": "İş akışları",
+        "system": "Sistem"
       },
       "general": "Genel",
       "agents": "Davranış ve geçmiş",
       "agentCatalog": "Ajan kataloğu",
-      "chatVoice": "Sohbet ve ses",
+      "chatVoice": "Sohbet ve ses girişi",
       "bots": "Botlar",
-      "orchestration": "Orkestrasyon",
+      "orchestration": "Çoklu ajan yönetimi",
       "automations": "Otomasyonlar",
       "browser": "Tarayıcı",
       "computerUse": "Bilgisayar kontrolü",
       "skillsMcp": "Beceriler ve MCP",
       "remoteHosts": "Uzak ana makineler",
-      "mobile": "Mobil",
-      "integrations": "Entegrasyonlar",
-      "sharing": "Paylaşım",
+      "mobile": "Mobil bağlantı",
+      "integrations": "Hizmet entegrasyonları",
+      "sharing": "Paylaşımı yönet",
       "workspacesInput": "Çalışma alanları ve giriş",
       "terminal": "Terminal",
       "gitReview": "Git ve inceleme",
@@ -1142,8 +1144,18 @@
       "notifications": "Bildirimler",
       "keyboardShortcuts": "Klavye kısayolları",
       "privacySecurity": "Gizlilik ve güvenlik",
-      "account": "Hesap",
-      "usage": "Kullanım"
+      "account": "Manta hesabı",
+      "usage": "Kullanım istatistikleri",
+      "providerAccounts": "AI Sağlayıcı Hesapları",
+      "computerMcp": "Bilgisayar kontrolü ve MCP",
+      "workspace": "Çalışma alanı",
+      "editor": "Düzenleyici ve giriş",
+      "mobileEmulator": "Mobil cihaz emülatörü",
+      "privacyPermissions": "Gizlilik ve izinler",
+      "network": "Ağ ve uyumluluk",
+      "cli": "Manta CLI",
+      "experimental": "Deneysel özellikler",
+      "chat": "Sohbet"
     },
     "agentCatalog": {
       "defaults": "Varsayılanlar",
@@ -1187,14 +1199,12 @@
       },
       "permissionsDescriptionOwnAgents": "Yeni sohbetlerde her ajanın Ayarlar → Ajan kataloğu bölümündeki izni geçerlidir.",
       "launch": {
-        "on": "Chat UI açık",
-        "off": "Chat UI kapalı",
         "agents": "Ajan başına varsayılan başlatma modu",
         "agentsDescription": "Her ajanın Chat UI veya CLI içinde açılacağını seçin.",
-        "chatDescription": "Yeni ajanlar varsayılan olarak sohbette açılır.",
-        "cliDescription": "Yeni ajanlar varsayılan olarak CLI'da açılır.",
         "toggle": "Varsayılan olarak Chat UI kullan"
-      }
+      },
+      "localDefault": "Bu bilgisayardaki varsayılan",
+      "manageDefault": "Yeni ajanların varsayılanını ajan kataloğunda değiştirin."
     },
     "terminal": {
       "optionLayoutAlt": "ABC veya U.S. — Option, Alt/Esc dizileri gönderir",
@@ -2191,36 +2201,24 @@
         }
       },
       "folder": {
-        "perProject": "Proje başına klasör",
-        "oneFolder": "Tek klasör"
+        "perProject": "Proje başına klasör"
       },
       "worktrees": {
         "addFolder": "Klasör ekle…",
-        "cancelAdd": "İptal",
-        "customRules": "Özel kurallar",
-        "shown": "Varsayılan olarak gösterilir",
-        "hidden": "Tümü gizli",
-        "description": "Claude Code, GSD ve diğer konumlar"
+        "cancelAdd": "İptal"
       },
       "tabs": {
-        "orderHelp": "Sekmeler arasında son kullanıma veya konuma göre geçiş yapın.",
-        "title": "Sekmeler"
+        "orderHelp": "Sekmeler arasında son kullanıma veya konuma göre geçiş yapın."
       },
       "previewTabs": {
         "title": "Önizleme sekmeleri",
         "description": "Düzenleyene veya sabitleyene kadar aynı önizleme sekmesini kullanmak için tek tıklayın."
       },
-      "workspaces": {
-        "title": "Çalışma alanları"
-      },
       "openIn": {
-        "description": "Çalışma alanının Şununla aç menüsündeki uygulamalar",
-        "none": "Uygulama eklenmedi"
+        "description": "Çalışma alanının Şununla aç menüsündeki uygulamalar"
       },
       "editor": {
-        "description": "Kaydetme, düzenleyici, diff ve Markdown seçenekleri",
-        "sideBySide": "Yan yana diff görünümü",
-        "inline": "Satır içi diff görünümü"
+        "description": "Kaydetme, düzenleyici, diff ve Markdown seçenekleri"
       },
       "confirmations": {
         "title": "Onaylar",
@@ -2293,7 +2291,18 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "interfaceTabs": "Arayüz ve sekmeler",
+      "manageConfirmations": "Onay istemlerini yönet",
+      "confirmationHelp": "Kapatma, silme veya zorla gönderme öncesinde ne zaman onay isteneceğini seçin.",
+      "enabledConfirmations": "{{value0}} etkin",
+      "aboutManta": "Manta hakkında",
+      "aboutHelp": "Sürümü görüntüleyin, güncellemeleri denetleyin veya Manta’yı kaldırın.",
+      "aboutWebHelp": "Sürümü görüntüleyin ve güncellemeleri denetleyin.",
+      "details": "Ayrıntıları görüntüle",
+      "manageAccount": "Hesabı yönet",
+      "worktreeDefaults": "Çalışma ağacı varsayılanları",
+      "summary": "Dil, sekmeler, onaylar ve uygulama güncellemeleri."
     },
     "updateDelay": {
       "keywordDelay": "gecikme",
@@ -3090,7 +3099,6 @@
       "unlinkTitleIn": "{{workspace}} içindeki {{name}} bağlantısı kesilsin mi?"
     },
     "deleteAccount": {
-      "groupTitle": "Orca hesabı",
       "error": {
         "rateLimitedTitle": "Çok fazla istek",
         "expiredTitle": "Oturumun süresi doldu",
@@ -3428,6 +3436,44 @@
         "readFailed": "Yapılandırma okunamadı: {{message}}",
         "readFileFallback": "Yapılandırma dosyası okunamadı"
       }
+    },
+    "searchAliases": {
+      "catalog": "Ajan kataloğu",
+      "behavior": "Davranış ve geçmiş",
+      "chat": "Sohbet ve ses",
+      "emulator": "Mobil emülatör",
+      "pair": "Telefon eşleştirme",
+      "links": "Paylaşım ve bağlantılar",
+      "tools": "Ajan araçları"
+    },
+    "tabs": {
+      "theme": "Arayüz teması",
+      "window": "Pencere",
+      "fonts": "Yazı tipi ve yakınlaştırma",
+      "chatStyle": "Sohbet görünümü",
+      "chatBehavior": "Sohbet davranışı",
+      "voice": "Ses girişi",
+      "runtime": "Çalışma davranışı",
+      "history": "Geçmiş ve temizlik",
+      "search": "Oturum arama",
+      "location": "Konum ve uygulamalar",
+      "worktrees": "Çalışma ağaçları",
+      "cleanup": "Temizlik",
+      "editing": "Düzenleme ve kayıt",
+      "diffs": "Fark görünümü",
+      "input": "Giriş davranışı",
+      "basic": "Temel ayarlar",
+      "interaction": "Etkileşim",
+      "services": "Hizmetler",
+      "servers": "Manta sunucuları",
+      "artifacts": "Çıktılar",
+      "skills": "Beceriler",
+      "links": "Yayımlanan bağlantılar",
+      "privacy": "Gizlilik",
+      "permissions": "Sistem izinleri",
+      "terminalAppearance": "Terminal görünümü",
+      "terminalLook": "Terminal temaları, yazı tipleri ve imleç.",
+      "terminalInput": "Kaydırma, fare ve pano davranışı."
     }
   },
   "menu": {
@@ -4814,7 +4860,6 @@
         "2eece16ad1": "Bildirimler",
         "1f452cbd4c": "Seçim ve düzenleme davranışı.",
         "0c6ee88a5f": "Giriş ve Düzenleme",
-        "b11a5a48a2": "Tema, yakınlaştırma, uygulama ve terminal görünümü, kenar çubukları ve durum çubuğu.",
         "93d88d20bf": "Görünüm",
         "2d0659f6f0": "Genel terminal, tarayıcı ve markdown sekmeleri.",
         "65b19f5bde": "Yüzen Çalışma Alanı",
@@ -4831,7 +4876,6 @@
         "09607cb0fe": "Git ve Kaynak Kontrolü",
         "33a5e1d597": "GitHub, GitLab, Linear ve kaynak barındırma hizmetlerini bağlayın.",
         "2b043783ef": "Entegrasyonlar",
-        "2cd4ea75da": "Çalışma alanı varsayılanları, uygulama kurulumu ve bakım.",
         "13241992bd": "Genel",
         "8ac3de82f5": "Cihaz üzerindeki modellerle yerel sesten metne dikte.",
         "6a50cdcd7c": "Ses",
@@ -10685,7 +10729,6 @@
             "tintOpacityRange": "0 ile {{max}} arası"
           },
           "interfaceTitle": "Arayüz",
-          "terminalTitle": "Terminal",
           "windowSidebarSummary": "Kenar çubuğu, durum çubuğu ve dosya gezgini",
           "gitIgnoredGlossary": ".gitignore ile eşleşen dosyalar.",
           "statusBarDescription": "Gösterilecek göstergeleri seçin.",
@@ -11060,7 +11103,6 @@
           "fc5c5306ff": "ms.",
           "8112cd6dcf": "Orca'nın otomatik kaydetmeden önce son düzenlemenizden sonra ne kadar bekleyeceği. İlk açılışta varsayılan",
           "1bec6d8318": "Orca'nın otomatik kaydetmeden önce son düzenlemenizden sonra ne kadar bekleyeceği.",
-          "45c6e85c4d": "Düzenleyici",
           "4aa4d9fb73": "Yatay kaydırmaya gerek kalmaması için diff düzenleyicilerinde uzun satırları alt satıra kaydırın.",
           "94a479cef3": "Diff'lerde baştaki ve sondaki boşluk farklarını gösterin.",
           "bf16ef0af2": "Kapalı",
@@ -11902,19 +11944,15 @@
           "7210ac09c4": "Ajan etkinliği ve terminal olayları için yerel masaüstü bildirimleri.",
           "9907545fa3": "Bildirimler",
           "d0b7021d64": "Seçim ve düzenleme davranışı.",
-          "6d1a27e193": "Tema, yakınlaştırma, uygulama ve terminal görünümü, kenar çubukları ve durum çubuğu.",
           "2b4474780a": "Görünüm",
           "3d9adfe6a5": "Genel terminal, tarayıcı ve markdown sekmeleri.",
           "01f9d36292": "Orca ve kodlama ajanları için mobil emülatör desteğini yapılandırın.",
           "ad9788036f": "Ana sayfa, bağlantı yönlendirmesi ve oturum çerezleri.",
           "c46215ea03": "Tarayıcı",
           "6742c7932c": "Genel olarak veya proje başına kapsamlandırılmış, kayıtlı terminal komutları.",
-          "b79b5b31e9": "Kabuklar, render motoru, oturumlar ve terminal davranışı.",
-          "3de4bbb841": "Terminal",
           "cfa34f4465": "Branch adlandırması, taban ref'leri ve Git AI Yazarı.",
           "b07041697f": "GitHub, GitLab, Linear ve kaynak barındırma hizmetlerine bağlanın.",
           "c9ca101a3b": "Entegrasyonlar",
-          "7807c11c4d": "Genel",
           "5063bb47a5": "Ses",
           "7118953f14": "Ajanların bilgisayarınızdaki herhangi bir uygulamayı kontrol etmesini sağlayın.",
           "475980f53d": "Orca üzerinden birden fazla kodlama ajanını koordine edin.",

@@ -4,6 +4,8 @@ import { toast } from 'sonner'
 import { useAppStore } from '../../../store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
+import { SettingsNavigationRow } from '../form-controls/SettingsNavigationRow'
+import { getGeneralSubPageTitle } from '../general/general-sub-pages'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { useTranslate } from '@/i18n/use-translate'
 import { GeneralRemoteServerUpdates } from './GeneralRemoteServerUpdates'
@@ -25,8 +27,14 @@ import { getGeneralUpdatesTitleSearchEntries } from '../general/general-search'
 import { getCheckForUpdatesSearchEntry } from './updates-search'
 
 export function GeneralUpdateSettingsSection({
-  headerAction
-}: { headerAction?: React.ReactNode } = {}): React.JSX.Element {
+  headerAction,
+  about = false,
+  onAbout
+}: {
+  headerAction?: React.ReactNode
+  about?: boolean
+  onAbout?: () => void
+} = {}): React.JSX.Element {
   const t = useTranslate()
   const updateStatus = useAppStoreKey('updateStatus')
   // Why: searching the card's name (or its old About name) means the whole card, not rows that also match.
@@ -132,8 +140,8 @@ export function GeneralUpdateSettingsSection({
 
   return (
     <SettingsGroup
-      key="updates"
-      title={t('settings.general.about.title', 'Orca Updates')}
+      id={about ? 'general-about' : 'general-updates'}
+      title={t('settings.general.about.title', 'App updates')}
       action={
         // The header sits 4px in; this lines a ghost action's text up with the rows' 20px right edge.
         headerAction ? <div className="pe-2">{headerAction}</div> : undefined
@@ -146,33 +154,54 @@ export function GeneralUpdateSettingsSection({
         }
       }}
     >
-      <SearchableSetting
-        title={t(
-          'auto.components.settings.GeneralUpdateSettingsSection.6d27bd46e3',
-          'Check for updates'
-        )}
-        description={t(
-          'auto.components.settings.GeneralUpdateSettingsSection.ceb579abaf',
-          'Check for app updates and install a newer Orca version.'
-        )}
-        keywords={getCheckForUpdatesSearchEntry().keywords}
-        forceVisible={showAllRows}
-      >
-        <UpdateStatusRow
-          model={model}
-          status={updateStatus}
-          appVersion={appVersion}
-          iconUrl={getBuiltInAppIconUrl(appIcon)}
-          onDownload={handleDownload}
-          onRestart={handleRestartToUpdate}
-        />
-      </SearchableSetting>
-      {isWebClientLocation() ? null : (
+      {about || !onAbout || !['idle', 'not-available'].includes(updateStatus.state) ? (
+        <SearchableSetting
+          id="general-check-for-updates"
+          title={t(
+            'auto.components.settings.GeneralUpdateSettingsSection.6d27bd46e3',
+            'Check for updates'
+          )}
+          description={t(
+            'auto.components.settings.GeneralUpdateSettingsSection.ceb579abaf',
+            'Check for app updates and install a newer Orca version.'
+          )}
+          keywords={getCheckForUpdatesSearchEntry().keywords}
+          forceVisible={showAllRows}
+        >
+          <UpdateStatusRow
+            model={model}
+            status={updateStatus}
+            appVersion={appVersion}
+            iconUrl={getBuiltInAppIconUrl(appIcon)}
+            onDownload={handleDownload}
+            onRestart={handleRestartToUpdate}
+          />
+        </SearchableSetting>
+      ) : null}
+      {about || isWebClientLocation() ? null : (
         <AutomaticUpdatesSetting appVersion={appVersion} forceVisible={showAllRows} />
       )}
-      {showUpdateDelay ? <UpdateDelaySetting forceVisible={showAllRows} /> : null}
+      {!about && showUpdateDelay ? <UpdateDelaySetting forceVisible={showAllRows} /> : null}
       {channelSwitcherRevealed ? <ReleaseChannelSection /> : null}
-      <GeneralRemoteServerUpdates forceVisible={showAllRows} />
+      {!about ? <GeneralRemoteServerUpdates forceVisible={showAllRows} /> : null}
+      {!about && onAbout ? (
+        <SettingsNavigationRow
+          title={getGeneralSubPageTitle('about', t)}
+          description={
+            isWebClientLocation()
+              ? t(
+                  'settings.general.aboutWebHelp',
+                  'View the current version and check for updates.'
+                )
+              : t(
+                  'settings.general.aboutHelp',
+                  'View the current version, check for updates or uninstall Manta.'
+                )
+          }
+          value={t('settings.general.details', 'View details')}
+          onClick={onAbout}
+        />
+      ) : null}
     </SettingsGroup>
   )
 }

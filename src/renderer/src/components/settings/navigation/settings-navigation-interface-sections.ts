@@ -1,4 +1,9 @@
-import { getAppearancePaneSearchEntries } from '@/components/settings/appearance/appearance-search'
+import {
+  getAppearancePaneSearchEntries,
+  getWindowSearchEntries,
+  getTypographyEntries,
+  getZoomEntries
+} from '@/components/settings/appearance/appearance-search'
 import { getWorktreeCardStyleEntry } from '@/components/settings/appearance/appearance-worktree-card-style-search'
 import { getChatAppearanceSearchEntries } from '@/components/settings/appearance/chat/chat-appearance-search'
 import { getChatBehaviorSearchEntries } from '@/components/settings/chat/chat-behavior-search'
@@ -25,7 +30,10 @@ import {
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
 
 export function buildInterfaceSettingsSections(
-  {
+  options: SettingsNavigationBuildOptions,
+  t: Translate = translate
+): SettingsNavSection[] {
+  const {
     isMac,
     isWindows,
     isWebClient,
@@ -34,46 +42,66 @@ export function buildInterfaceSettingsSections(
     managedBrowserCreationEnabled,
     mobileEmulatorCreationEnabled,
     showWorkspaceCardLayout,
-    showPluginIconTheme,
     worktreeCardStyleInSettings,
     floatingWorkspaceShortcutsActive,
     workspaceBoardAvailable = true,
     showLocalNotifications = !isWebClient
-  }: SettingsNavigationBuildOptions,
-  t: Translate = translate
-): SettingsNavSection[] {
+  } = options
   const showDesktopOnlySettings = !isWebClient
   return [
     {
       id: 'appearance',
       title: t('auto.hooks.useSettingsNavigationMetadata.93d88d20bf', 'Appearance'),
+      tabTitle: t('settings.tabs.theme', 'Interface theme'),
+      description: t('settings.tabs.theme', 'Interface theme'),
+      icon: Palette,
+      searchEntries: getAppearancePaneSearchEntries(options),
+      group: 'interface'
+    },
+    {
+      id: 'appearance-fonts',
+      title: t('settings.tabs.fonts', 'Font & zoom'),
+      description: t('auto.components.settings.AppearancePane.657a7230a2', 'Interface font'),
+      icon: Palette,
+      searchEntries: [...getTypographyEntries(), ...getZoomEntries()],
+      group: 'interface'
+    },
+    {
+      id: 'appearance-window',
+      title: t('auto.components.settings.AppearancePane.e90c5d745a', 'Window & sidebar'),
       description: t(
-        'auto.hooks.useSettingsNavigationMetadata.b11a5a48a2',
-        'Theme, zoom, app and terminal appearance, sidebars, and status bar.'
+        'auto.components.settings.AppearancePane.windowSidebarSummary',
+        'Sidebar, status bar, and file explorer'
       ),
       icon: Palette,
       searchEntries: [
-        ...getAppearancePaneSearchEntries({
-          showDesktopThemeImports: showDesktopOnlySettings,
+        ...getWindowSearchEntries({
           showSystemTray: showDesktopOnlySettings && !isMac,
           showMenuBarIcon: showDesktopOnlySettings && isMac,
           showTilingWindowMode: showDesktopOnlySettings && !isMac && !isWindows,
-          showWorkspaceCardLayout,
-          showPluginIconTheme
+          showWorkspaceCardLayout
         }),
         ...(worktreeCardStyleInSettings ? [getWorktreeCardStyleEntry()] : [])
       ],
       group: 'interface'
     },
     {
+      id: 'chat-style',
+      title: t('settings.tabs.chatStyle', 'Chat appearance'),
+      description: t('settings.chat.description', 'Choose how chats look and behave.'),
+      icon: MessageSquare,
+      searchKeywords: [t('settings.appearance.chat.title', 'Chat UI')],
+      searchEntries: getChatAppearanceSearchEntries(t),
+      group: 'interface'
+    },
+    {
       id: 'chat',
-      title: t('settings.appearance.chat.title', 'Chat UI'),
+      title: t('settings.tabs.chatBehavior', 'Chat behavior'),
       description: t('settings.chat.description', 'Choose how chats look and behave.'),
       icon: MessageSquare,
       searchEntries: [
         ...(showDesktopOnlySettings ? getChatLaunchSearchEntries(t) : []),
         getChatPermissionSearchEntry(typedChatPermissions),
-        ...getChatAppearanceSearchEntries(t),
         ...getChatTurnActivitySearchEntries(t),
         ...getChatBehaviorSearchEntries(t).filter(
           (entry) => hostQueuesMessages || entry.targetSectionId !== 'chat-queue-follow-ups'
@@ -86,6 +114,7 @@ export function buildInterfaceSettingsSections(
     },
     {
       id: 'input',
+      tabTitle: t('settings.tabs.input', 'Input behavior'),
       title: t('auto.hooks.useSettingsNavigationMetadata.0c6ee88a5f', 'Input & Editing'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.1f452cbd4c',

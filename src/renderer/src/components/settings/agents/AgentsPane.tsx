@@ -35,8 +35,7 @@ import { KeepScreenOnSetting } from './behavior/KeepScreenOnSetting'
 import { AgentCacheTimerSection } from './behavior/AgentCacheTimerSection'
 import { AgentRuntimeSetting } from './runtime/AgentRuntimeSetting'
 import { CodexTerminalServerIsolationSetting } from './runtime/CodexTerminalServerIsolationSetting'
-import { CodexHistorySharingSetting } from './behavior/CodexHistorySharingSetting'
-import { DeleteAgentHistoryWithWorkspaceSetting } from './behavior/DeleteAgentHistoryWithWorkspaceSetting'
+import { AgentHistorySettings } from './behavior/AgentHistorySettings'
 import {
   getAgentGeneratedTabTitlesDescription,
   getAgentGeneratedTabTitlesTitle
@@ -70,10 +69,8 @@ type AgentSettingProps = {
 type AgentsPaneProps = AgentSettingProps & {
   /** Host whose agent launch settings and detected agents the pane shows. */
   hostScope: SettingsHostScope
-  /** Settings > Agents only; the New Workspace composer's Agents dialog leaves out this destructive switch. */
-  showDeleteAgentHistory?: boolean
-  /** The workspace dialog also includes the launch settings and CLI updates. */
-  includeLaunchSettings?: boolean
+  /** The new workspace dialog also includes launch settings, CLI updates and history sharing. */
+  behaviorOnly?: boolean
   wslSupportedPlatform?: boolean
   wslAvailable?: boolean
   wslDistros?: string[]
@@ -84,44 +81,31 @@ export function AgentsPane({
   settings,
   updateSettings,
   hostScope,
-  showDeleteAgentHistory = false,
-  includeLaunchSettings = true,
+  behaviorOnly = false,
   wslSupportedPlatform,
   wslAvailable,
   wslDistros,
   wslCapabilitiesLoading
 }: AgentsPaneProps): React.JSX.Element {
+  const hostSettings = { settings, updateSettings, hostScope }
   return (
     <div className="space-y-10">
-      {includeLaunchSettings && (
+      {!behaviorOnly && (
         <>
-          <AgentLaunchSettingsSection
-            settings={settings}
-            updateSettings={updateSettings}
-            hostScope={hostScope}
-            view="both"
-          />
+          <AgentLaunchSettingsSection {...hostSettings} view="both" />
           <AgentCliUpdatesGroup settings={settings} hostScope={hostScope} />
+          <AgentHistorySettings {...hostSettings} />
         </>
       )}
-      <SettingsGroup>
-        <CodexHistorySharingSetting
-          settings={settings}
-          updateSettings={updateSettings}
-          hostScope={hostScope}
-        />
-        {showDeleteAgentHistory && !isPairedWebClientWindow() ? (
-          <DeleteAgentHistoryWithWorkspaceSetting settings={settings} hostScope={hostScope} />
-        ) : null}
-      </SettingsGroup>
       <SettingsGroup title={translateLocalExecutionHostLabel()}>
         <AgentRuntimeSetting
           settings={settings}
           updateSettings={updateSettings}
           refresh={() =>
-            useAppStore
-              .getState()
-              .refreshDetectedAgents(undefined, { wakeWslDistro: true, userInitiated: true })
+            appStoreActions.refreshDetectedAgents(undefined, {
+              wakeWslDistro: true,
+              userInitiated: true
+            })
           }
           wslSupportedPlatform={wslSupportedPlatform}
           wslAvailable={wslAvailable}
@@ -129,11 +113,7 @@ export function AgentsPane({
           wslCapabilitiesLoading={wslCapabilitiesLoading}
         />
         <AgentStatusHooksSetting settings={settings} updateSettings={updateSettings} />
-        <ClaudeSubagentNavigationSetting
-          settings={settings}
-          updateSettings={updateSettings}
-          hostScope={hostScope}
-        />
+        <ClaudeSubagentNavigationSetting {...hostSettings} />
         {!isPairedWebClientWindow() ? (
           <>
             <AgentWorkspaceTrustSetting settings={settings} updateSettings={updateSettings} />

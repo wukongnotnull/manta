@@ -89,7 +89,9 @@ export function useSettingsNavigationMetadata(
   const accountSelfDeleteAvailable = useAppStoreKey(
     'orcaProfileAuthStatus',
     (orcaProfileAuthStatus) =>
-      !isWebClient && isOrcaAccountSelfDeleteAvailable(orcaProfileAuthStatus)
+      !isWebClient &&
+      pickedHost?.kind !== 'environment' &&
+      isOrcaAccountSelfDeleteAvailable(orcaProfileAuthStatus)
   )
   const defaultWorktreeHostAvailable = useAppStoreFields(
     ['runtimeEnvironments', 'sshTargetLabels', 'settings'],

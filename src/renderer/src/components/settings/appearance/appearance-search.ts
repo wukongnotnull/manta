@@ -1,12 +1,10 @@
 import type { SettingsSearchEntry } from '../search/settings-search'
-import { getTerminalAppearanceSearchEntries } from '../terminal/terminal-search'
 import { getSidebarEntries, getWorkspaceCardLayoutEntry } from './appearance-sidebar-search'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { translateSearchKeyword } from '../search/settings-search-keywords'
-import { SHOW_UI_LANGUAGE_SETTING } from '@/i18n/supported-languages'
 import { getStatusBarToggles } from './appearance-status-bar-search'
 import { getUsagePercentageDisplayEntry } from './appearance-usage-percentage-search'
 import { getStatusBarUsageFormatEntry } from './appearance-status-bar-usage-format-search'
@@ -257,24 +255,7 @@ export const getStatusBarEntries = createLocalizedCatalog((): SettingsSearchEntr
   }))
 ])
 
-const getAppearanceSectionEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
-  {
-    title: translate('auto.components.settings.AppearancePane.interfaceTitle', 'Interface')
-  },
-  {
-    title: translate('auto.components.settings.AppearancePane.terminalTitle', 'Terminal')
-  },
-  {
-    title: translate('auto.components.settings.AppearancePane.e90c5d745a', 'Window & sidebar'),
-    description: translate(
-      'auto.components.settings.AppearancePane.windowSidebarSummary',
-      'Sidebar, status bar, and file explorer'
-    )
-  }
-])
-
 type AppearancePaneSearchOptions = {
-  showDesktopThemeImports?: boolean
   showSystemTray?: boolean
   showMenuBarIcon?: boolean
   showTilingWindowMode?: boolean
@@ -286,15 +267,19 @@ export function getAppearancePaneSearchEntries(
   options: AppearancePaneSearchOptions = {}
 ): SettingsSearchEntry[] {
   return [
-    ...getAppearanceSectionEntries(),
+    { title: translate('auto.components.settings.AppearancePane.interfaceTitle', 'Interface') },
     ...getThemeEntries(),
     ...Object.values(getThemeSlotSearchEntries()),
     ...(options.showPluginIconTheme ? [getPluginIconThemeSearchEntry()] : []),
     ...getCodeEditorThemeEntries(),
-    ...(SHOW_UI_LANGUAGE_SETTING ? getLanguageEntries() : []),
-    ...getTypographyEntries(),
-    ...getZoomEntries(),
-    ...getTerminalAppearanceSearchEntries(options),
+    ...getAppIconEntries()
+  ]
+}
+
+export function getWindowSearchEntries(
+  options: AppearancePaneSearchOptions
+): SettingsSearchEntry[] {
+  return [
     ...getLayoutEntries(),
     ...getTitlebarEntries(),
     ...(options.showTilingWindowMode ? [getTilingWindowModeEntry()] : []),
@@ -302,7 +287,6 @@ export function getAppearancePaneSearchEntries(
     ...getStatusBarEntries(),
     ...getSidebarEntries(),
     ...(options.showWorkspaceCardLayout ? [getWorkspaceCardLayoutEntry()] : []),
-    ...getAppIconEntries(),
     ...getSystemTrayEntries(options),
     ...getMenuBarIconEntries(options)
   ]

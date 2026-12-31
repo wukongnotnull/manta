@@ -179,10 +179,11 @@ export function SettingsSearchResultsList({
             const suffix = projectSuffixes.get(result.section.id)
             const pageTitle = pageTitleBySectionId.get(result.section.id)
             // Results name their page, and the section within it when the page merges several.
+            const sectionTitle = result.section.tabTitle ?? result.section.title
             const sectionLabel =
-              pageTitle && pageTitle !== result.section.title
-                ? `${pageTitle} › ${result.section.title}`
-                : result.section.title
+              pageTitle && pageTitle !== sectionTitle
+                ? `${pageTitle} › ${sectionTitle}`
+                : sectionTitle
             const contextLabel = result.isPane
               ? repoSection || result.section.group === 'repositories'
                 ? t('auto.components.settings.SettingsSidebar.5c9669ff9c', 'Projects')

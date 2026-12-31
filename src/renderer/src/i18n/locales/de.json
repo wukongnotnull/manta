@@ -1117,24 +1117,26 @@
     "pages": {
       "groups": {
         "agents": "Agenten",
-        "connections": "Verbindungen",
-        "workspace": "Arbeitsbereich",
-        "app": "App"
+        "connections": "Verbindungen und Freigaben",
+        "workspace": "Arbeitsbereich und Entwicklung",
+        "common": "Häufig verwendet",
+        "workflows": "Workflows",
+        "system": "System"
       },
       "general": "Allgemein",
       "agents": "Verhalten & Verlauf",
       "agentCatalog": "Agentenkatalog",
-      "chatVoice": "Chat und Sprache",
+      "chatVoice": "Chat und Spracheingabe",
       "bots": "Bots",
-      "orchestration": "Orchestrierung",
+      "orchestration": "Agenten koordinieren",
       "automations": "Automatisierungen",
       "browser": "Browser",
       "computerUse": "Computersteuerung",
       "skillsMcp": "Skills und MCP",
       "remoteHosts": "Remote-Hosts",
-      "mobile": "Mobilgeräte",
-      "integrations": "Integrationen",
-      "sharing": "Freigaben",
+      "mobile": "Mobilgerät verbinden",
+      "integrations": "Dienstintegrationen",
+      "sharing": "Freigaben verwalten",
       "workspacesInput": "Arbeitsbereiche und Eingabe",
       "terminal": "Terminal",
       "gitReview": "Git und Review",
@@ -1142,8 +1144,18 @@
       "notifications": "Benachrichtigungen",
       "keyboardShortcuts": "Tastenkürzel",
       "privacySecurity": "Datenschutz und Sicherheit",
-      "account": "Konto",
-      "usage": "Nutzung"
+      "account": "Manta-Konto",
+      "usage": "Nutzungsstatistik",
+      "providerAccounts": "Konten bei KI-Anbietern",
+      "computerMcp": "Computersteuerung und MCP",
+      "workspace": "Arbeitsbereich",
+      "editor": "Editor und Eingabe",
+      "mobileEmulator": "Mobilgeräte-Emulator",
+      "privacyPermissions": "Datenschutz und Rechte",
+      "network": "Netzwerk und Kompatibilität",
+      "cli": "Manta-CLI",
+      "experimental": "Experimente",
+      "chat": "Chat"
     },
     "agentCatalog": {
       "defaults": "Vorgaben",
@@ -1187,14 +1199,12 @@
       },
       "permissionsDescriptionOwnAgents": "Neue Chats verwenden die jeweilige Agentenberechtigung unter Einstellungen → Agentenkatalog.",
       "launch": {
-        "on": "Die Chat-Oberfläche ist aktiviert",
-        "off": "Die Chat-Oberfläche ist deaktiviert",
         "agents": "Standard-Startmodus pro Agent",
         "agentsDescription": "Wähle, ob jeder Agent in der Chat-Oberfläche oder seiner CLI geöffnet wird.",
-        "chatDescription": "Neue Agenten öffnen sich standardmäßig im Chat.",
-        "cliDescription": "Neue Agenten öffnen sich standardmäßig in der CLI.",
         "toggle": "Chat-Oberfläche standardmäßig verwenden"
-      }
+      },
+      "localDefault": "Standard auf diesem Computer",
+      "manageDefault": "Den Standard für neue Agenten im Agentenkatalog ändern."
     },
     "terminal": {
       "optionLayoutAlt": "ABC oder U.S. — Option sendet Alt/Esc-Sequenzen",
@@ -1845,7 +1855,6 @@
         "worktrees": "Worktrees aus anderen Tools"
       },
       "folder": {
-        "oneFolder": "Ein Ordner",
         "perProject": "Ordner pro Projekt"
       },
       "search": {
@@ -1911,28 +1920,17 @@
         "diffs": "Diffs"
       },
       "editor": {
-        "sideBySide": "Diffs nebeneinander",
-        "inline": "Inline-Diffs",
         "description": "Optionen für Speichern, Editor, Diffs und Markdown"
-      },
-      "workspaces": {
-        "title": "Arbeitsbereiche"
       },
       "worktrees": {
         "addFolder": "Ordner hinzufügen…",
-        "customRules": "Benutzerdefinierte Regeln",
-        "cancelAdd": "Abbrechen",
-        "hidden": "Alle ausgeblendet",
-        "description": "Claude Code, GSD und andere Speicherorte",
-        "shown": "Standardmäßig angezeigt"
+        "cancelAdd": "Abbrechen"
       },
       "openIn": {
-        "none": "Keine Apps hinzugefügt",
         "description": "Apps im Menü „Öffnen in“ eines Arbeitsbereichs"
       },
       "tabs": {
-        "orderHelp": "Tabs nach letzter Nutzung oder Position durchlaufen.",
-        "title": "Tabs"
+        "orderHelp": "Tabs nach letzter Nutzung oder Position durchlaufen."
       },
       "inlineBlameTitle": "Inline-Git-Blame",
       "diffFileEncoding": "Dateicodierung",
@@ -1960,7 +1958,18 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "interfaceTabs": "Oberfläche und Tabs",
+      "manageConfirmations": "Bestätigungen anpassen",
+      "confirmationHelp": "Vor dem Schließen, Löschen oder erzwungenen Push nachfragen.",
+      "enabledConfirmations": "{{value0}} aktiv",
+      "aboutManta": "Über Manta",
+      "aboutHelp": "Version anzeigen, nach Updates suchen oder Manta deinstallieren.",
+      "aboutWebHelp": "Version anzeigen und nach Updates suchen.",
+      "details": "Details anzeigen",
+      "manageAccount": "Konto verwalten",
+      "worktreeDefaults": "Worktree-Standardwerte",
+      "summary": "Sprache, Tabs, Bestätigungen und App-Updates."
     },
     "openInApp": {
       "preset": {
@@ -3090,7 +3099,6 @@
       "unlinkTitleIn": "Verknüpfung mit {{name}} in {{workspace}} aufheben?"
     },
     "deleteAccount": {
-      "groupTitle": "Orca-Konto",
       "error": {
         "rateLimitedTitle": "Zu viele Anfragen",
         "expiredTitle": "Sitzung abgelaufen",
@@ -3428,6 +3436,44 @@
         "readFailed": "Konfiguration konnte nicht gelesen werden: {{message}}",
         "readFileFallback": "Konfigurationsdatei konnte nicht gelesen werden"
       }
+    },
+    "searchAliases": {
+      "catalog": "Agentenkatalog",
+      "behavior": "Verhalten & Verlauf",
+      "chat": "Chat und Sprache",
+      "emulator": "Mobil-Emulator",
+      "pair": "Telefon koppeln",
+      "links": "Freigaben und Links",
+      "tools": "Agentenwerkzeuge"
+    },
+    "tabs": {
+      "theme": "Oberflächendesign",
+      "window": "Fenster",
+      "fonts": "Schrift und Zoom",
+      "chatStyle": "Chat-Design",
+      "chatBehavior": "Chat-Verhalten",
+      "voice": "Spracheingabe",
+      "runtime": "Verhalten",
+      "history": "Verlauf und Bereinigung",
+      "search": "Sitzungssuche",
+      "location": "Ort und Apps",
+      "worktrees": "Worktrees",
+      "cleanup": "Bereinigung",
+      "editing": "Bearbeiten und Speichern",
+      "diffs": "Diff-Ansicht",
+      "input": "Eingabeverhalten",
+      "basic": "Grundlagen",
+      "interaction": "Interaktion",
+      "services": "Dienste",
+      "servers": "Manta-Server",
+      "artifacts": "Artefakte",
+      "skills": "Skills",
+      "links": "Öffentliche Links",
+      "privacy": "Datenschutz",
+      "permissions": "Systemrechte",
+      "terminalAppearance": "Terminaldesign",
+      "terminalLook": "Terminaldesigns, Schriften und Cursor.",
+      "terminalInput": "Scrollen, Maus und Zwischenablage."
     }
   },
   "menu": {
@@ -4814,7 +4860,6 @@
         "2eece16ad1": "Benachrichtigungen",
         "1f452cbd4c": "Verhalten bei Auswahl und Bearbeitung.",
         "0c6ee88a5f": "Eingabe & Bearbeitung",
-        "b11a5a48a2": "Design, Zoom, Darstellung von App und Terminal, Seitenleisten und Statusleiste.",
         "93d88d20bf": "Darstellung",
         "2d0659f6f0": "Globale Terminal-, Browser- und Markdown-Tabs.",
         "65b19f5bde": "Schwebender Arbeitsbereich",
@@ -4831,7 +4876,6 @@
         "09607cb0fe": "Git & Quellcodeverwaltung",
         "33a5e1d597": "GitHub, GitLab, Linear und Dienste zum Hosten von Quellcode verbinden.",
         "2b043783ef": "Integrationen",
-        "2cd4ea75da": "Standardeinstellungen für Arbeitsbereiche, App-Einrichtung und Wartung.",
         "13241992bd": "Allgemein",
         "8ac3de82f5": "Lokales Diktieren mit Spracherkennungsmodellen auf dem Gerät.",
         "6a50cdcd7c": "Spracheingabe",
@@ -10679,7 +10723,6 @@
             "tintOpacityRange": "0 bis {{max}}"
           },
           "interfaceTitle": "Oberfläche",
-          "terminalTitle": "Terminal",
           "windowSidebarSummary": "Seitenleiste, Statusleiste und Datei-Explorer",
           "gitIgnoredGlossary": "Dateien, die von .gitignore erfasst werden.",
           "statusBarDescription": "Wähle, welche Indikatoren angezeigt werden.",
@@ -11054,7 +11097,6 @@
           "fc5c5306ff": "ms.",
           "8112cd6dcf": "Wartezeit nach der letzten Bearbeitung, bevor Orca automatisch speichert. Beim ersten Start beträgt der Standardwert",
           "1bec6d8318": "Wartezeit nach der letzten Bearbeitung, bevor Orca automatisch speichert.",
-          "45c6e85c4d": "Editor",
           "4aa4d9fb73": "Lange Zeilen in Diff-Editoren umbrechen, um horizontales Scrollen zu vermeiden.",
           "94a479cef3": "Unterschiede bei führenden und abschließenden Leerraumzeichen in Diffs anzeigen.",
           "bf16ef0af2": "Aus",
@@ -11896,19 +11938,15 @@
           "7210ac09c4": "Native Desktop-Benachrichtigungen für Agentenaktivitäten und Terminalereignisse.",
           "9907545fa3": "Benachrichtigungen",
           "d0b7021d64": "Verhalten bei Auswahl und Bearbeitung.",
-          "6d1a27e193": "Design, Zoom, Darstellung von App und Terminal, Seitenleisten und Statusleiste.",
           "2b4474780a": "Darstellung",
           "3d9adfe6a5": "Globale Terminal-, Browser- und Markdown-Tabs.",
           "01f9d36292": "Unterstützung für Mobilgeräte-Emulatoren in Orca und für Coding-Agenten konfigurieren.",
           "ad9788036f": "Startseite, Linkweiterleitung und Sitzungs-Cookies.",
           "c46215ea03": "Browser",
           "6742c7932c": "Gespeicherte Terminalbefehle, global oder pro Projekt.",
-          "b79b5b31e9": "Shells, Renderer, Sitzungen und Terminalverhalten.",
-          "3de4bbb841": "Terminal",
           "cfa34f4465": "Branch-Benennung, Basisreferenzen und Git AI Author.",
           "b07041697f": "GitHub, GitLab, Linear und Dienste zum Hosten von Quellcode verbinden.",
           "c9ca101a3b": "Integrationen",
-          "7807c11c4d": "Allgemein",
           "5063bb47a5": "Spracheingabe",
           "7118953f14": "Agenten die Steuerung beliebiger Apps auf dem Computer ermöglichen.",
           "475980f53d": "Mehrere Coding-Agenten über Orca koordinieren.",

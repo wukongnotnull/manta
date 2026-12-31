@@ -22,6 +22,7 @@ type SettingsSectionGroupId =
 
 const CAPABILITY_SECTIONS = new Set([
   'agents',
+  'agent-history',
   'agent-catalog',
   'mcp-servers',
   'accounts',
@@ -34,6 +35,12 @@ const CAPABILITY_SECTIONS = new Set([
 const SETUP_WORKFLOW_SECTIONS = new Set([
   'orca-account',
   'general',
+  'workspace',
+  'worktrees',
+  'editor',
+  'editor-diff',
+  'editor-markdown',
+  'cli',
   'integrations',
   'mobile',
   'automations',
@@ -48,6 +55,8 @@ const GIT_TASK_SECTIONS = new Set(['git', 'tasks'])
 
 const INTERFACE_PRIMARY_SECTIONS = new Set([
   'terminal',
+  'terminal-interaction',
+  'terminal-advanced',
   'quick-commands',
   'browser',
   'mobile-emulator',
@@ -56,6 +65,10 @@ const INTERFACE_PRIMARY_SECTIONS = new Set([
 
 const INTERFACE_SECONDARY_SECTIONS = new Set([
   'appearance',
+  'appearance-window',
+  'appearance-fonts',
+  'chat-style',
+  'terminal-appearance',
   'chat',
   'input',
   'notifications',
@@ -122,7 +135,7 @@ const LazyInterfacePrimaryGroup = lazyWithPreload(() =>
     default: function InterfacePrimarySettingsGroup({ context, t }: SectionGroupProps) {
       return (
         <>
-          {m.renderTerminalSettingsSection(context, t)}
+          {m.renderTerminalSettingsSection(context)}
           {m.renderQuickCommandsSettingsSection(context, t)}
           {m.renderBrowserSettingsSection(context, t)}
           {m.renderMobileEmulatorSettingsSection(context, t)}
@@ -138,7 +151,7 @@ const LazyInterfaceSecondaryGroup = lazyWithPreload(() =>
     default: function InterfaceSecondarySettingsGroup({ context, t }: SectionGroupProps) {
       return (
         <>
-          {m.renderAppearanceSettingsSection(context, t)}
+          {m.renderAppearanceSettingsSection(context)}
           {m.renderChatSettingsSection(context)}
           {m.renderInputSettingsSection(context, t)}
           {m.renderNotificationsSettingsSection(context, t)}
@@ -241,12 +254,11 @@ export function preloadSettingsSectionGroup(sectionId: string): void {
 
 export function LazyActiveSettingsSections({ context, t }: SectionGroupProps): React.JSX.Element {
   const { model } = context
-  const activeGroups = [
-    ...new Set(context.navigation.activePageSectionIds.map(resolveSettingsSectionGroup))
-  ]
-  const [mountedGroups, setMountedGroups] =
-    useState<readonly SettingsSectionGroupId[]>(activeGroups)
-  const requiredGroups: SettingsSectionGroupId[] = [...activeGroups]
+  const activeGroup = resolveSettingsSectionGroup(model.activeSectionId)
+  const [mountedGroups, setMountedGroups] = useState<readonly SettingsSectionGroupId[]>([
+    activeGroup
+  ])
+  const requiredGroups: SettingsSectionGroupId[] = [activeGroup]
   // Preserve forceVisible dirty-prompt sections so unsaved changes remain reachable across navigation.
   if (model.hasUnsavedCommitPromptChanges || model.hasUnsavedBranchPromptChanges) {
     requiredGroups.push('git-task')
@@ -254,7 +266,7 @@ export function LazyActiveSettingsSections({ context, t }: SectionGroupProps): R
   if (model.hasUnsavedChatPromptChanges) {
     requiredGroups.push('interface-secondary')
   }
-  // Latch visited groups for the Settings session so panes like Plugins retain in-flight/detail state across switches.
+  // Keep visited groups alive for the duration of this settings session.
   if (requiredGroups.some((groupId) => !mountedGroups.includes(groupId))) {
     setMountedGroups([...new Set([...mountedGroups, ...requiredGroups])])
   }

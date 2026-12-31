@@ -2,9 +2,9 @@ import {
   getRuntimeEnvironmentsSearchEntry,
   getWebRuntimeEnvironmentsSearchEntry
 } from '@/components/settings/runtime-environments/catalog/runtime-environments-search'
-import { getTerminalPaneSearchEntries } from '@/components/settings/terminal/terminal-search'
+import { getTerminalSearchGroups } from '@/components/settings/terminal/terminal-search'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
-import { getSettingsPageDefinition } from './settings-pages'
+import { orderSettingsSections } from './settings-pages'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { Repo } from '../../../../../shared/repository/repo-types'
@@ -13,10 +13,8 @@ import {
   buildBotsPageSettingsSections
 } from './settings-navigation-bots-sections'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
-import {
-  buildCapabilitySettingsSections,
-  buildSetupSettingsSections
-} from './settings-navigation-capability-sections'
+import { buildCapabilitySettingsSections } from './settings-navigation-capability-sections'
+import { buildSetupSettingsSections } from './settings-navigation-setup-sections'
 import { buildInterfaceSettingsSections } from './settings-navigation-interface-sections'
 import {
   buildProjectSettingsSections,
@@ -67,7 +65,7 @@ export function buildSettingsNavigationMetadata(
     },
   t: Translate = translate
 ): SettingsNavSection[] {
-  const terminalPaneSearchEntries = getTerminalPaneSearchEntries(
+  const terminalPaneSearchEntries = getTerminalSearchGroups(
     { isWindows, isLocalWindowsHost, isWindowsTerminalHost, isMac },
     t
   )
@@ -116,21 +114,18 @@ export function buildSettingsNavigationMetadata(
     projectGrouping
   }
 
-  return [
-    ...buildCapabilitySettingsSections(options, t),
-    ...buildSetupSettingsSections(options, t),
-    ...buildBotsPageSettingsSections(options),
-    ...buildWorkflowSettingsSections(options, terminalPaneSearchEntries, t),
-    ...buildInterfaceSettingsSections(options, t),
-    ...buildRemoteSettingsSections(options, runtimeEnvironmentsSearchEntry, t),
-    // Directly above Projects, as bots sit above the projects in the sidebar.
-    ...buildBotSettingsSections(options),
-    ...buildProjectSettingsSections(options, reposById, t)
-  ].map((section) => {
-    const page = getSettingsPageDefinition(section.id)
-    const pageTitle = page && t(page.titleKey, page.titleDefault)
-    return pageTitle && pageTitle !== section.title
-      ? { ...section, searchKeywords: [...(section.searchKeywords ?? []), pageTitle] }
-      : section
-  })
+  return orderSettingsSections(
+    [
+      ...buildCapabilitySettingsSections(options, t),
+      ...buildSetupSettingsSections(options, t),
+      ...buildBotsPageSettingsSections(options),
+      ...buildWorkflowSettingsSections(options, terminalPaneSearchEntries, t),
+      ...buildInterfaceSettingsSections(options, t),
+      ...buildRemoteSettingsSections(options, runtimeEnvironmentsSearchEntry, t),
+      // Directly above Projects, as bots sit above the projects in the sidebar.
+      ...buildBotSettingsSections(options),
+      ...buildProjectSettingsSections(options, reposById, t)
+    ],
+    t
+  )
 }

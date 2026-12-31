@@ -1,4 +1,3 @@
-import { SettingsSectionBody } from './SettingsSectionBody'
 import { SettingsBackButton } from '../navigation/SettingsBackButton'
 import type React from 'react'
 import { createContext, useContext } from 'react'
@@ -13,10 +12,8 @@ const ActiveSettingsSectionContext = createContext<string | null>(null)
 
 export const ActiveSettingsSectionProvider = ActiveSettingsSectionContext.Provider
 
-// Every section of the active page; the page shows them stacked.
-const ActiveSettingsPageSectionsContext = createContext<readonly string[] | null>(null)
-
-export const ActiveSettingsPageSectionsProvider = ActiveSettingsPageSectionsContext.Provider
+const SettingsPageContext = createContext(false)
+export const SettingsPageProvider = SettingsPageContext.Provider
 
 type SettingsSectionProps = {
   id: string
@@ -62,9 +59,8 @@ export function SettingsSection({
 }: SettingsSectionProps): React.JSX.Element | null {
   const query = useAppStoreKey('settingsSearchQuery')
   const activeFromContext = useContext(ActiveSettingsSectionContext)
-  const pageSectionIds = useContext(ActiveSettingsPageSectionsContext)
-  const sectionIsActive =
-    isActive ?? (pageSectionIds ? pageSectionIds.includes(id) : activeFromContext === id)
+  const sectionIsActive = isActive ?? activeFromContext === id
+  const hidePageTitle = useContext(SettingsPageContext)
   const hasQuery = query.trim() !== ''
   const matchesQuery = !searchEntries || matchesSettingsSearch(query, searchEntries)
   if (!forceVisible) {
@@ -77,8 +73,6 @@ export function SettingsSection({
     }
   }
 
-  // Settings pages already name the current section in the sidebar.
-  const hidePageTitle = pageSectionIds !== null
   const headingId = `settings-heading-${id}`
   const heading = (
     <h2
@@ -169,19 +163,11 @@ export function SettingsSection({
         <div hidden>{heading}</div>
       ) : null}
       {/* Panes are built from flat SettingsGroup blocks separated by hairlines. */}
-      <SettingsSectionBody
-        headingId={headingId}
-        eager={
-          forceVisible ||
-          !pageSectionIds ||
-          pageSectionIds.indexOf(id) <= pageSectionIds.indexOf(activeFromContext ?? id)
-        }
-        className={cn('flex flex-col gap-6', bodyClassName)}
-      >
+      <div className={cn('flex flex-col gap-6', bodyClassName)}>
         <SettingsSectionSearchProvider entries={searchEntries}>
           {children}
         </SettingsSectionSearchProvider>
-      </SettingsSectionBody>
+      </div>
     </section>
   )
 }

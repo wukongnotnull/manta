@@ -193,7 +193,7 @@ export function ChatModeTerminalTip() {
                 )
               : t(
                   'components.onboarding.agentStep.terminalTip',
-                  'Switch back any time in <em>Settings → Chat UI</em>. You can also start any agent in a terminal from the <em>+</em> menu.'
+                  'Switch back any time in <em>Settings → Agent catalog → Defaults</em>. You can also start any agent in a terminal from the <em>+</em> menu.'
                 )
           }
           components={emphasis}
@@ -248,7 +248,7 @@ export function TerminalModeChatTip({ onUseChat }: { onUseChat: () => void }) {
           i18n={i18n}
           defaults={t(
             'components.onboarding.agentStep.chatTip',
-            'Want chat too? Turn it on any time in <em>Settings → Chat UI</em>.'
+            'Want chat too? Turn it on any time in <em>Settings → Agent catalog → Defaults</em>.'
           )}
           components={emphasis}
         />

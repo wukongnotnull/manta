@@ -18,7 +18,6 @@ import {
 import { scrollActiveSettingsNavItemIntoView } from './settings-navigation-foundations'
 import { SettingsSearchField, SettingsSearchResultsList } from './SettingsSidebarSearch'
 import type { SettingsProjectNavSection } from './SettingsProjectNavRow'
-import { SettingsSidebarFooter } from './SettingsSidebarFooter'
 import {
   SettingsProjectGroupNav,
   useSettingsProjectGroupCollapse,
@@ -28,7 +27,6 @@ import type { SettingsProjectTreeNode } from './settings-project-tree'
 import type { SettingsProjectHostSelection } from './settings-project-list'
 import { appStoreActions } from '@/store/actions'
 import {
-  SettingsSidebarPageItem,
   SettingsSidebarPageGroups,
   type SettingsSidebarPage,
   type SettingsSidebarPageGroup
@@ -42,7 +40,7 @@ type SettingsSidebarProps = {
   revealRequestTick?: number
   settings: GlobalSettings | null
   pageGroups: readonly SettingsSidebarPageGroup[]
-  /** Every page, including pinned ones, for search breadcrumbs. */
+  /** All pages for search breadcrumbs. */
   pageRows: readonly SettingsSidebarPage[]
   repoSections: SettingsProjectNavSection[]
   projectTree: readonly SettingsProjectTreeNode[]
@@ -120,10 +118,6 @@ export function SettingsSidebar({
         ])
       ),
     [pageRows]
-  )
-  const pinnedPages = useMemo(
-    () => pageRows.filter((page) => !pageGroups.some((group) => group.pages.includes(page))),
-    [pageGroups, pageRows]
   )
   const { collapsedGroupIds, toggleGroup, revealSection } = useSettingsProjectGroupCollapse(
     projectTree,
@@ -302,6 +296,8 @@ export function SettingsSidebar({
             <SettingsSidebarPageGroups groups={pageGroups} {...pageNav} />
 
             <div
+              role="group"
+              aria-label={t('auto.components.settings.SettingsSidebar.5c9669ff9c', 'Projects')}
               className={cn(
                 modal ? 'flex flex-col gap-0.5 border-t border-border pt-2.5' : 'space-y-1'
               )}
@@ -340,14 +336,6 @@ export function SettingsSidebar({
             </div>
           </div>
         </div>
-      )}
-      {isSearching ? null : (
-        <SettingsSidebarFooter
-          modal={modal}
-          pinnedPages={pinnedPages.map((page) => (
-            <SettingsSidebarPageItem key={page.id} page={page} {...pageNav} />
-          ))}
-        />
       )}
     </aside>
   )

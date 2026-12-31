@@ -1,6 +1,7 @@
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
 import { AccountsPane } from '../accounts/AccountsPane'
 import { getProviderAccountsOwnerKey } from '@/runtime/provider-accounts/observations/runtime-provider-accounts-client'
+import { AgentHistorySettings } from '../agents/behavior/AgentHistorySettings'
 import { AgentCliUpdatesGroup, AgentsPane } from '../agents/AgentsPane'
 import { AgentLaunchSettingsSection } from '../agents/launch/AgentLaunchSettingsSection'
 import { AgentLaunchDefaultsLeadingRowContext } from '../agents/launch/AgentLaunchDefaultsGroup'
@@ -23,6 +24,22 @@ export function renderAgentsSettingsSection(
   t: Translate = translate
 ): React.JSX.Element {
   const { model, navigation, terminal, view } = context
+  if (model.activeSectionId === 'agent-history') {
+    return (
+      <SettingsSection
+        id="agent-history"
+        title={t('settings.tabs.history', 'History & cleanup')}
+        searchEntries={navigation.getSectionSearchEntries('agent-history')}
+      >
+        <AgentHistorySettings
+          includeDeletion
+          settings={model.settings}
+          updateSettings={model.updateSettings}
+          hostScope={model.settingsHostScope}
+        />
+      </SettingsSection>
+    )
+  }
   return (
     <SettingsSection
       id="agents"
@@ -38,8 +55,7 @@ export function renderAgentsSettingsSection(
           settings={model.settings}
           updateSettings={model.updateSettings}
           hostScope={model.settingsHostScope}
-          showDeleteAgentHistory
-          includeLaunchSettings={false}
+          behaviorOnly
           wslSupportedPlatform={terminal.localWslSupportedPlatform}
           wslAvailable={terminal.localWindowsRuntimeCapabilities.wslAvailable}
           wslDistros={terminal.localWindowsRuntimeCapabilities.wslDistros}

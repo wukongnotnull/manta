@@ -2157,24 +2157,26 @@
     "pages": {
       "groups": {
         "agents": "Agentes",
-        "connections": "Conexões",
-        "workspace": "Espaço de trabalho",
-        "app": "App"
+        "connections": "Conexões e compartilhamento",
+        "workspace": "Espaço de trabalho e desenvolvimento",
+        "common": "Mais usados",
+        "workflows": "Fluxos de trabalho",
+        "system": "Sistema"
       },
       "general": "Geral",
       "agents": "Comportamento e histórico",
       "agentCatalog": "Catálogo de agentes",
-      "chatVoice": "Chat e voz",
+      "chatVoice": "Chat e entrada de voz",
       "bots": "Bots",
-      "orchestration": "Orquestração",
+      "orchestration": "Orquestração de agentes",
       "automations": "Automações",
       "browser": "Navegador",
       "computerUse": "Controle do computador",
       "skillsMcp": "Skills e MCP",
       "remoteHosts": "Hosts remotos",
-      "mobile": "Celular",
-      "integrations": "Integrações",
-      "sharing": "Compartilhamento",
+      "mobile": "Conexão móvel",
+      "integrations": "Integrações de serviços",
+      "sharing": "Gerenciar compartilhamento",
       "workspacesInput": "Espaços de trabalho e entrada",
       "terminal": "Terminal",
       "gitReview": "Git e revisão",
@@ -2182,8 +2184,18 @@
       "notifications": "Notificações",
       "keyboardShortcuts": "Atalhos de teclado",
       "privacySecurity": "Privacidade e segurança",
-      "account": "Conta",
-      "usage": "Uso"
+      "account": "Conta Manta",
+      "usage": "Estatísticas de uso",
+      "providerAccounts": "Contas de Provedores de IA",
+      "computerMcp": "Controle do computador e MCP",
+      "workspace": "Espaço de trabalho",
+      "editor": "Editor e entrada",
+      "mobileEmulator": "Emulador de dispositivos móveis",
+      "privacyPermissions": "Privacidade e permissões",
+      "network": "Rede e compatibilidade",
+      "cli": "CLI do Manta",
+      "experimental": "Recursos experimentais",
+      "chat": "Chat"
     },
     "agentCatalog": {
       "defaults": "Padrões",
@@ -2618,14 +2630,12 @@
       },
       "permissionsDescriptionOwnAgents": "Novos chats seguem a permissão de cada agente em Configurações → Catálogo de agentes.",
       "launch": {
-        "on": "A interface de chat está ativada",
-        "off": "A interface de chat está desativada",
         "agents": "Modo de inicialização padrão por agente",
         "agentsDescription": "Escolha se cada agente abre na interface de chat ou em sua CLI.",
-        "chatDescription": "Novos agentes abrem no chat por padrão.",
-        "cliDescription": "Novos agentes abrem na CLI por padrão.",
         "toggle": "Usar a interface de chat por padrão"
-      }
+      },
+      "localDefault": "Padrão neste computador",
+      "manageDefault": "Altere o padrão para novos agentes no catálogo de agentes."
     },
     "terminal": {
       "optionLayoutAlt": "ABC ou U.S. — Option envia sequências Alt/Esc",
@@ -3111,7 +3121,6 @@
         "worktrees": "Worktrees de outras ferramentas"
       },
       "folder": {
-        "oneFolder": "Uma pasta",
         "perProject": "Pasta por projeto"
       },
       "search": {
@@ -3177,28 +3186,17 @@
         "diffs": "Diffs"
       },
       "editor": {
-        "sideBySide": "Diffs lado a lado",
-        "inline": "Diffs em linha",
         "description": "Opções de salvamento, editor, diff e Markdown"
-      },
-      "workspaces": {
-        "title": "Espaços de Trabalho"
       },
       "worktrees": {
         "addFolder": "Adicionar pasta…",
-        "customRules": "Regras personalizadas",
-        "cancelAdd": "Cancelar",
-        "hidden": "Todas ocultas",
-        "description": "Claude Code, GSD e outros locais",
-        "shown": "Exibidas por padrão"
+        "cancelAdd": "Cancelar"
       },
       "openIn": {
-        "none": "Nenhum app adicionado",
         "description": "Apps no menu Abrir em de um espaço de trabalho"
       },
       "tabs": {
-        "orderHelp": "Alterne entre abas por uso recente ou por posição.",
-        "title": "Abas"
+        "orderHelp": "Alterne entre abas por uso recente ou por posição."
       },
       "inlineBlameTitle": "Git blame na linha",
       "diffFileEncoding": "Codificação de arquivos",
@@ -3226,7 +3224,18 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "interfaceTabs": "Interface e abas",
+      "manageConfirmations": "Gerenciar confirmações",
+      "confirmationHelp": "Escolha quando pedir confirmação antes de fechar, excluir ou forçar um envio.",
+      "enabledConfirmations": "{{value0}} ativas",
+      "aboutManta": "Sobre o Manta",
+      "aboutHelp": "Veja a versão, verifique atualizações ou desinstale o Manta.",
+      "aboutWebHelp": "Veja a versão e verifique atualizações.",
+      "details": "Ver detalhes",
+      "manageAccount": "Gerenciar conta",
+      "worktreeDefaults": "Padrões de árvores de trabalho",
+      "summary": "Idioma, abas, confirmações e atualizações do app."
     },
     "openInApp": {
       "preset": {
@@ -4178,7 +4187,6 @@
       "unlinkTitleIn": "Desvincular {{name}} em {{workspace}}?"
     },
     "deleteAccount": {
-      "groupTitle": "Conta do Orca",
       "error": {
         "rateLimitedTitle": "Muitas solicitações",
         "expiredTitle": "Sessão expirada",
@@ -4521,6 +4529,44 @@
         "readFailed": "Não foi possível ler a configuração: {{message}}",
         "readFileFallback": "Não foi possível ler o arquivo de configuração"
       }
+    },
+    "searchAliases": {
+      "catalog": "Catálogo de agentes",
+      "behavior": "Comportamento e histórico",
+      "chat": "Chat e voz",
+      "emulator": "Emulador móvel",
+      "pair": "Parear celular",
+      "links": "Compartilhamento e links",
+      "tools": "Ferramentas de agentes"
+    },
+    "tabs": {
+      "theme": "Tema da interface",
+      "window": "Janela",
+      "fonts": "Fonte e zoom",
+      "chatStyle": "Aparência do chat",
+      "chatBehavior": "Comportamento",
+      "voice": "Entrada de voz",
+      "runtime": "Execução",
+      "history": "Histórico e limpeza",
+      "search": "Busca de sessões",
+      "location": "Local e apps",
+      "worktrees": "Árvores de trabalho",
+      "cleanup": "Limpeza",
+      "editing": "Edição e salvamento",
+      "diffs": "Diferenças",
+      "input": "Entrada",
+      "basic": "Básico",
+      "interaction": "Interação",
+      "services": "Serviços",
+      "servers": "Servidores Manta",
+      "artifacts": "Artefatos",
+      "skills": "Habilidades",
+      "links": "Links publicados",
+      "privacy": "Privacidade",
+      "permissions": "Permissões do sistema",
+      "terminalAppearance": "Aparência do terminal",
+      "terminalLook": "Temas, fontes e cursor do terminal.",
+      "terminalInput": "Rolagem, mouse e área de transferência."
     }
   },
   "auto": {
@@ -5096,7 +5142,6 @@
         "2eece16ad1": "Notificações",
         "1f452cbd4c": "Comportamento de seleção e edição.",
         "0c6ee88a5f": "Entrada e Edição",
-        "b11a5a48a2": "Tema, zoom, aparência do aplicativo e do terminal, barras laterais e barra de status.",
         "93d88d20bf": "Aparência",
         "2d0659f6f0": "Abas globais de terminal, navegador e markdown.",
         "65b19f5bde": "Espaço de Trabalho Flutuante",
@@ -5113,7 +5158,6 @@
         "09607cb0fe": "Git e Controle de Versão",
         "33a5e1d597": "Conecte GitHub, GitLab, Linear e serviços de hospedagem de código.",
         "2b043783ef": "Integrações",
-        "2cd4ea75da": "Padrões de espaço de trabalho, configuração do aplicativo e manutenção.",
         "13241992bd": "Geral",
         "8ac3de82f5": "Ditado de voz para texto local com modelos no dispositivo.",
         "6a50cdcd7c": "Voz",
@@ -8398,19 +8442,15 @@
           "7210ac09c4": "Notificações nativas do desktop para atividade de agente e eventos de terminal.",
           "9907545fa3": "Notificações",
           "d0b7021d64": "Comportamento de seleção e edição.",
-          "6d1a27e193": "Tema, zoom, aparência do aplicativo e do terminal, barras laterais e barra de status.",
           "2b4474780a": "Aparência",
           "3d9adfe6a5": "Abas globais de terminal, navegador e markdown.",
           "01f9d36292": "Configure o suporte a emulador mobile para o Orca e agentes de código.",
           "ad9788036f": "Página inicial, roteamento de links e cookies de sessão.",
           "c46215ea03": "Navegador",
           "6742c7932c": "Comandos de terminal salvos, com escopo global ou por projeto.",
-          "b79b5b31e9": "Shells, renderização, sessões e comportamento do terminal.",
-          "3de4bbb841": "Terminal",
           "cfa34f4465": "Nomenclatura de branch, refs base e Autor de IA do Git.",
           "b07041697f": "Conecte GitHub, GitLab, Linear e serviços de hospedagem de código.",
           "c9ca101a3b": "Integrações",
-          "7807c11c4d": "Geral",
           "5063bb47a5": "Voz",
           "7118953f14": "Permita que agentes controlem qualquer aplicativo no seu computador.",
           "475980f53d": "Coordene vários agentes de código através do Orca.",
@@ -8834,7 +8874,6 @@
             "tintOpacityRange": "0 a {{max}}"
           },
           "interfaceTitle": "Interface",
-          "terminalTitle": "Terminal",
           "windowSidebarSummary": "Barra lateral, barra de status e explorador de arquivos",
           "gitIgnoredGlossary": "Arquivos correspondentes ao .gitignore.",
           "statusBarDescription": "Escolha quais indicadores mostrar.",
@@ -9611,7 +9650,6 @@
           "fc5c5306ff": "ms.",
           "8112cd6dcf": "Quanto tempo o Orca espera após sua última edição antes de salvar automaticamente. O primeiro lançamento usa por padrão",
           "1bec6d8318": "Quanto tempo o Orca espera após sua última edição antes de salvar automaticamente.",
-          "45c6e85c4d": "Editor",
           "4aa4d9fb73": "Quebra linhas longas nos editores de diff em vez de exigir rolagem horizontal.",
           "94a479cef3": "Mostra diferenças de espaços em branco no início e no fim das linhas nos diffs.",
           "bf16ef0af2": "Desativado",

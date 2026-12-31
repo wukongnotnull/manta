@@ -59,45 +59,57 @@
     "pages": {
       "groups": {
         "agents": "智能体",
-        "connections": "连接",
-        "workspace": "工作区",
-        "app": "应用"
+        "connections": "连接与共享",
+        "workspace": "工作区与开发",
+        "common": "常用",
+        "workflows": "工作流",
+        "system": "系统"
       },
       "general": "通用",
-      "agents": "行为与历史",
-      "agentCatalog": "智能体目录",
-      "chatVoice": "聊天与语音",
+      "agents": "运行与历史记录",
+      "agentCatalog": "智能体管理",
+      "chatVoice": "聊天与语音输入",
       "bots": "机器人",
-      "orchestration": "编排",
+      "orchestration": "多智能体编排",
       "automations": "自动化",
       "browser": "浏览器",
       "computerUse": "电脑操控",
       "skillsMcp": "技能与 MCP",
       "remoteHosts": "远程主机",
-      "mobile": "移动端",
-      "integrations": "集成",
-      "sharing": "共享",
+      "mobile": "移动端连接",
+      "integrations": "服务集成",
+      "sharing": "分享管理",
       "workspacesInput": "工作区与输入",
       "terminal": "终端",
       "gitReview": "Git 与代码审查",
       "appearance": "外观",
       "notifications": "通知",
-      "keyboardShortcuts": "键盘快捷键",
+      "keyboardShortcuts": "快捷键",
       "privacySecurity": "隐私与安全",
-      "account": "账户",
-      "usage": "用量"
+      "account": "Manta 账户",
+      "usage": "用量统计",
+      "providerAccounts": "AI 提供商账户",
+      "computerMcp": "电脑操控与 MCP",
+      "workspace": "工作区",
+      "editor": "编辑器与输入",
+      "mobileEmulator": "移动设备模拟器",
+      "privacyPermissions": "隐私与权限",
+      "network": "网络与兼容性",
+      "cli": "Manta 命令行",
+      "experimental": "实验功能",
+      "chat": "聊天"
     },
     "agentCatalog": {
       "defaults": "默认设置",
       "behaviorSearchDescription": "管理智能体历史记录和本机行为。",
-      "settingsLink": "设置 → 智能体目录",
+      "settingsLink": "设置 → 智能体管理",
       "searchDescription": "设置智能体默认值和 CLI 更新，安装智能体并自定义启动命令。"
     },
     "chat": {
-      "permissionsAgentsLink": "设置 → 智能体目录",
+      "permissionsAgentsLink": "设置 → 智能体管理",
       "permissionsTitle": "新聊天的权限",
       "permissionsAgentList": "新聊天的权限（按智能体）",
-      "permissionsDescription": "仅适用于新聊天。各智能体的默认设置位于设置 → 智能体目录",
+      "permissionsDescription": "仅适用于新聊天。各智能体的默认设置位于设置 → 智能体管理",
       "description": "选择聊天的外观和行为方式",
       "names": {
         "title": "聊天名称",
@@ -127,16 +139,14 @@
         "searchTerminal": "终端",
         "searchCli": "CLI"
       },
-      "permissionsDescriptionOwnAgents": "新聊天遵循设置 → 智能体目录中各智能体的权限",
+      "permissionsDescriptionOwnAgents": "新聊天遵循设置 → 智能体管理中各智能体的权限",
       "launch": {
-        "on": "聊天界面已开启",
-        "off": "聊天界面已关闭",
         "agents": "每个智能体的默认启动模式",
         "agentsDescription": "选择每个智能体在聊天界面还是 CLI 中打开",
-        "chatDescription": "新智能体默认以聊天模式打开。",
-        "cliDescription": "新智能体默认以 CLI 打开。",
         "toggle": "默认使用聊天界面"
-      }
+      },
+      "localDefault": "本机默认打开方式",
+      "manageDefault": "前往「智能体管理」修改新智能体的默认打开方式。"
     },
     "terminal": {
       "optionLayoutAlt": "ABC 或 U.S. — Option 键发送 Alt/Esc 序列",
@@ -211,7 +221,7 @@
     },
     "appearance": {
       "language": {
-        "title": "语言",
+        "title": "界面语言",
         "description": "选择 Orca 界面使用的语言",
         "system": "系统",
         "english": "English",
@@ -599,7 +609,7 @@
     },
     "agents": {
       "permissionsTitle": "权限",
-      "permissionsChoiceExplanation": "设置智能体无需询问即可执行的操作。可在「智能体目录」中为单个智能体设置权限。",
+      "permissionsChoiceExplanation": "设置智能体无需询问即可执行的操作。可在「智能体管理」中为单个智能体设置权限。",
       "permissionEachOwn": "各智能体自己的设置",
       "codexTerminalServerIsolation": {
         "title": "每个 Codex 终端使用独立服务器",
@@ -987,7 +997,7 @@
         "appImage": "退出 Orca，然后删除 <path>{{path}}</path>"
       },
       "openUninstaller": "打开卸载程序",
-      "agentStatusOff": "智能体状态已关闭，除非你在“设置 → 行为与历史”中重新开启，否则 Orca 不会再添加钩子",
+      "agentStatusOff": "智能体状态已关闭，除非你在“设置 → 运行与历史记录”中重新开启，否则 Orca 不会再添加钩子",
       "loadFailed": "Orca 无法检查它安装了哪些内容",
       "tryAgain": "重试",
       "keeps": "项目、工作树和 Orca 设置会保留",
@@ -1119,7 +1129,6 @@
         "worktrees": "来自其他工具的工作树"
       },
       "folder": {
-        "oneFolder": "单一文件夹",
         "perProject": "按项目分文件夹"
       },
       "search": {
@@ -1172,7 +1181,7 @@
       },
       "previewTabs": {
         "title": "预览标签页",
-        "description": "单击时复用预览标签页，直到你编辑或固定它。"
+        "description": "单击文件时复用预览标签页，直到你编辑或固定它。"
       },
       "autoSave": {
         "title": "自动保存",
@@ -1185,31 +1194,20 @@
         "diffs": "差异"
       },
       "editor": {
-        "sideBySide": "并排差异",
-        "inline": "内联差异",
         "description": "保存、编辑器、差异与 Markdown 选项"
-      },
-      "workspaces": {
-        "title": "工作区"
       },
       "worktrees": {
         "addFolder": "添加文件夹…",
-        "customRules": "自定义规则",
-        "cancelAdd": "取消",
-        "hidden": "全部隐藏",
-        "description": "Claude Code、GSD 及其他位置",
-        "shown": "默认显示"
+        "cancelAdd": "取消"
       },
       "openIn": {
-        "none": "未添加应用",
         "description": "工作区“打开方式”菜单中的应用"
       },
       "tabs": {
-        "orderHelp": "按最近使用顺序或位置切换标签页。",
-        "title": "标签页"
+        "orderHelp": "按最近使用顺序或位置切换标签页。"
       },
       "about": {
-        "title": "Orca 更新",
+        "title": "应用更新",
         "version": "Orca {{version}}"
       },
       "inlineBlameTitle": "行内 Git blame",
@@ -1238,7 +1236,18 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "interfaceTabs": "界面与标签页",
+      "manageConfirmations": "管理确认提示",
+      "confirmationHelp": "选择关闭、删除或强制推送前是否询问。",
+      "enabledConfirmations": "{{value0}} 项已开启",
+      "aboutManta": "关于 Manta",
+      "aboutHelp": "查看版本、检查更新或卸载 Manta。",
+      "aboutWebHelp": "查看版本和检查更新。",
+      "details": "查看详情",
+      "manageAccount": "账户管理",
+      "worktreeDefaults": "工作树默认设置",
+      "summary": "界面语言、标签页、操作确认和应用更新。"
     },
     "openInApp": {
       "preset": {
@@ -1603,10 +1612,10 @@
       "askRemoveAccess": "移除访问权限前询问",
       "askRemoveAccessDescription": "在与你共享 bot 的人失去访问权限之前进行确认",
       "permissionDefaultShort": "默认",
-      "permissionDefaultTooltip": "来自「设置 → 智能体目录」",
-      "permissionDefaultTooltipOnHost": "来自 {{host}} 上的「设置 → 智能体目录」",
-      "permissionDefaultTooltipFallback": "来自「设置 → 智能体目录」。{{agent}} 不支持 {{configured}}，因此会以 {{mode}} 模式启动。",
-      "permissionDefaultTooltipFallbackOnHost": "来自 {{host}} 上的「设置 → 智能体目录」。{{agent}} 不支持 {{configured}}，因此会以 {{mode}} 模式启动。",
+      "permissionDefaultTooltip": "来自「设置 → 智能体管理」",
+      "permissionDefaultTooltipOnHost": "来自 {{host}} 上的「设置 → 智能体管理」",
+      "permissionDefaultTooltipFallback": "来自「设置 → 智能体管理」。{{agent}} 不支持 {{configured}}，因此会以 {{mode}} 模式启动。",
+      "permissionDefaultTooltipFallbackOnHost": "来自 {{host}} 上的「设置 → 智能体管理」。{{agent}} 不支持 {{configured}}，因此会以 {{mode}} 模式启动。",
       "permissionOwnDescription": "使用 {{agent}} 自身的权限设置",
       "permissionPinned": "{{name}} 始终以 {{mode}} 模式启动",
       "permissionReset": "重置为默认值",
@@ -2034,7 +2043,6 @@
       "unlinkTitleIn": "要解除与 {{workspace}} 中的账户 {{name}} 的关联吗？"
     },
     "deleteAccount": {
-      "groupTitle": "Orca 账户",
       "error": {
         "rateLimitedTitle": "请求过多",
         "expiredTitle": "会话已过期",
@@ -2372,6 +2380,44 @@
         "readFailed": "无法读取配置：{{message}}",
         "readFileFallback": "无法读取配置文件"
       }
+    },
+    "searchAliases": {
+      "catalog": "智能体目录",
+      "behavior": "行为与历史",
+      "chat": "聊天与语音",
+      "emulator": "移动模拟器",
+      "pair": "手机配对",
+      "links": "共享与链接",
+      "tools": "智能体工具"
+    },
+    "tabs": {
+      "theme": "界面主题",
+      "window": "窗口",
+      "fonts": "字体与缩放",
+      "chatStyle": "聊天外观",
+      "chatBehavior": "聊天行为",
+      "voice": "语音输入",
+      "runtime": "运行行为",
+      "history": "历史记录与清理",
+      "search": "会话搜索",
+      "location": "位置与打开方式",
+      "worktrees": "工作树",
+      "cleanup": "清理",
+      "editing": "编辑与保存",
+      "diffs": "差异视图",
+      "input": "输入行为",
+      "basic": "基础设置",
+      "interaction": "交互",
+      "services": "服务连接",
+      "servers": "Manta 服务器",
+      "artifacts": "产物分享",
+      "skills": "技能分享",
+      "links": "已发布链接",
+      "privacy": "隐私",
+      "permissions": "系统权限",
+      "terminalAppearance": "终端外观",
+      "terminalLook": "终端字体、主题和光标。",
+      "terminalInput": "滚动、鼠标和剪贴板行为。"
     }
   },
   "menu": {
@@ -3417,12 +3463,12 @@
         }
       },
       "claudeAgentRowView": {
-        "subagentNavigationSetup": "在“设置 → 行为与历史”中启用 Claude CLI 子智能体快捷键，然后在 Orca 中启动 Claude 2.1.300+。检查 keybindings.json 是否仍将 Ctrl+Alt+G、H 或 V 绑定到 command:orca-agent-view。",
+        "subagentNavigationSetup": "在“设置 → 运行与历史记录”中启用 Claude CLI 子智能体快捷键，然后在 Orca 中启动 Claude 2.1.300+。检查 keybindings.json 是否仍将 Ctrl+Alt+G、H 或 V 绑定到 command:orca-agent-view。",
         "permissionPrompt": "请先回应 Claude 的权限提示，再切换智能体",
         "openParentConversation": "打开父级对话",
         "parentViewFailed": "Claude 无法打开父级对话，请在 Claude 窗格中重试",
         "childViewFailed": "Claude 无法打开此智能体，请在 Claude 窗格中重试",
-        "parentNavigationSetup": "Claude 无法打开父级对话，请在“设置 → 行为与历史”中启用子智能体导航，然后在此窗格中重启 Claude",
+        "parentNavigationSetup": "Claude 无法打开父级对话，请在“设置 → 运行与历史记录”中启用子智能体导航，然后在此窗格中重启 Claude",
         "subagentNavigationPolicyBlocked": "你所在组织的 Claude 策略阻止了插件，因此 Orca 无法从侧边栏打开子智能体。"
       },
       "wslHostWindowsDriveRefusal": {
@@ -3574,9 +3620,9 @@
           "antigravityServerError": "目前无法获取 Antigravity 用量。Antigravity API 返回了服务器错误。",
           "antigravityUsageCommandUnsupported": "无法获取 Antigravity 用量。此版本的 Antigravity CLI 会将 `/usage` 当作提示词而非命令，因此 Orca 已停止查询以免消耗配额。请更新 `agy` 并重启 Orca。",
           "antigravityCliStartFailed": "无法获取 Antigravity 用量。无法启动 Antigravity CLI：{{error}}。",
-          "antigravityUnsupportedSystemProxy": "无法获取 Antigravity 用量。操作系统代理使用了 `agy` 不支持的协议（SOCKS4/QUIC）。请在“设置 → 高级 → 网络”中配置 HTTP、HTTPS 或 SOCKS5 代理。",
-          "antigravityConflictingSystemProxy": "无法获取 Antigravity 用量。操作系统的 PAC 代理将 Antigravity 的配额端点和 OAuth 端点路由到了不同的代理，`agy` 无法同时表示。请在“设置 → 高级 → 网络”中配置单个代理。",
-          "antigravityProxyAuthRequired": "无法获取 Antigravity 用量。网络代理需要身份验证（HTTP 407）。请在“设置 → 高级 → 网络”中配置代理凭据。",
+          "antigravityUnsupportedSystemProxy": "无法获取 Antigravity 用量。操作系统代理使用了 `agy` 不支持的协议（SOCKS4/QUIC）。请在“设置 → 网络与兼容性”中配置 HTTP、HTTPS 或 SOCKS5 代理。",
+          "antigravityConflictingSystemProxy": "无法获取 Antigravity 用量。操作系统的 PAC 代理将 Antigravity 的配额端点和 OAuth 端点路由到了不同的代理，`agy` 无法同时表示。请在“设置 → 网络与兼容性”中配置单个代理。",
+          "antigravityProxyAuthRequired": "无法获取 Antigravity 用量。网络代理需要身份验证（HTTP 407）。请在“设置 → 网络与兼容性”中配置代理凭据。",
           "antigravityQuotaUnreadable": "无法获取 Antigravity 用量。CLI 无法读取此账户的配额。",
           "antigravityAgyReported": "无法获取 Antigravity 用量。agy 返回：{{detail}}",
           "antigravityAgyReportedExit": "无法获取 Antigravity 用量。agy 返回（退出码 {{code}}）：{{detail}}",
@@ -3744,7 +3790,7 @@
         "f000b2ff76": "没有活动的工作树",
         "7a64b31991": "当远程运行时处于活动状态时，本地终端创建不可用",
         "ef223fbb6b": "有设备尝试连接但未配对",
-        "11992d0337": "如果这是你的手机或其他 Orca 客户端，请从设置 → 移动端重新配对",
+        "11992d0337": "如果这是你的手机或其他 Orca 客户端，请从设置 → 移动端连接重新配对",
         "6573cfe955": "打开移动端设置",
         "unresolvedTerminalWorktreeOwner": "由于无法解析工作树所有者，终端创建不可用",
         "unsent_notes_close_canceled": "浏览器标签页 {{value0}} 有未发送的注释，用户选择保持其打开"
@@ -3772,7 +3818,6 @@
         "2eece16ad1": "通知",
         "1f452cbd4c": "选择与编辑相关行为",
         "0c6ee88a5f": "输入与编辑",
-        "b11a5a48a2": "主题、缩放、应用与终端外观，以及侧边栏和状态栏",
         "93d88d20bf": "外观",
         "2d0659f6f0": "全局终端、浏览器和 Markdown 标签页",
         "65b19f5bde": "浮动工作区",
@@ -3789,7 +3834,6 @@
         "09607cb0fe": "Git 和源代码控制",
         "33a5e1d597": "连接 GitHub、GitLab、Linear 和代码托管服务",
         "2b043783ef": "集成",
-        "2cd4ea75da": "工作区默认值、应用设置与维护",
         "13241992bd": "通用",
         "8ac3de82f5": "设备端模型本地语音转文字",
         "6a50cdcd7c": "语音",
@@ -9695,7 +9739,6 @@
           },
           "b707773a0d": "关闭窗口后让 Orca 继续在托盘中运行。在未检测到托盘的 Linux 上，Orca 会最小化。",
           "interfaceTitle": "界面",
-          "terminalTitle": "终端",
           "windowSidebarSummary": "侧边栏、状态栏和文件浏览器",
           "gitIgnoredGlossary": "与 .gitignore 匹配的文件",
           "statusBarDescription": "选择要显示的指示器。",
@@ -9714,7 +9757,7 @@
           "d2b4ddbea0": "显示 Orca 手机端按钮",
           "657a7230a2": "界面字体",
           "95a5581f66": "关闭时最小化到托盘",
-          "e90c5d745a": "窗口和侧边栏"
+          "e90c5d745a": "窗口与侧边栏"
         },
         "AutoRenameBranchFromWorkSetting": {
           "1626524572": "Nautilus",
@@ -10070,7 +10113,6 @@
           "fc5c5306ff": "ms",
           "8112cd6dcf": "上次编辑后等待多久再自动保存，首次启动默认为",
           "1bec6d8318": "Orca 在你上次编辑后等待多长时间才会自动保存",
-          "45c6e85c4d": "编辑",
           "4aa4d9fb73": "在差异编辑器中换行显示长行，而不是要求水平滚动",
           "bf16ef0af2": "关闭",
           "3f6892f307": "开启",
@@ -10451,7 +10493,7 @@
           "ffe13e36fb": "缺失",
           "1e8f8d8fae": "就绪",
           "checking": "正在检查已安装的智能体和技能路径…",
-          "noAgents": "PATH 上未检测到智能体 CLI，请在 设置 → 智能体目录 中安装，然后重新检查",
+          "noAgents": "PATH 上未检测到智能体 CLI，请在 设置 → 智能体管理 中安装，然后重新检查",
           "fullCoverage_one": "检测到的 1 个智能体已具备该技能",
           "fullCoverage_other": "检测到的 {{value0}} 个智能体均已具备该技能",
           "noCoverage": "请先安装上方技能，然后重新检查",
@@ -10867,19 +10909,15 @@
           "7210ac09c4": "智能体与终端事件的桌面通知",
           "9907545fa3": "通知",
           "d0b7021d64": "选择与编辑相关行为",
-          "6d1a27e193": "主题、缩放、应用与终端外观，以及侧边栏和状态栏",
           "2b4474780a": "外观",
           "3d9adfe6a5": "全局终端、浏览器和 Markdown 标签页",
           "01f9d36292": "为 Orca 与编码智能体配置手机模拟器",
           "ad9788036f": "主页、链接路由和会话 cookie",
           "c46215ea03": "浏览器",
           "6742c7932c": "已保存的终端命令，可全局或按项目",
-          "b79b5b31e9": "Shell、渲染器、会话和终端行为",
-          "3de4bbb841": "终端",
           "cfa34f4465": "分支命名、基础引用和 Git AI Author",
           "b07041697f": "连接 GitHub、GitLab、Linear 和代码托管服务",
           "c9ca101a3b": "集成",
-          "7807c11c4d": "通用",
           "5063bb47a5": "语音",
           "7118953f14": "让智能体控制本机应用",
           "475980f53d": "通过 Orca 协调多个编码智能体",
@@ -13635,9 +13673,9 @@
           "wslUnavailable": "WSL 不可用，请将此项目切换到 Windows 或修复 WSL",
           "distroMissing": "WSL 中未安装 {{value0}}，请选择已安装的发行版，或将此项目切换到 Windows",
           "distroRequired": "选择一个 WSL 发行版，或将此项目切换到 Windows",
-          "inheritedWsl": "无项目覆盖，通用设置通过 WSL 选择 {{value0}}",
+          "inheritedWsl": "无项目覆盖，工作区的默认运行环境为 WSL 中的 {{value0}}",
           "projectWsl": "此项目通过 WSL 运行在 {{value0}} 中",
-          "inheritedWindows": "无项目覆盖，通用设置选择 Windows",
+          "inheritedWindows": "无项目覆盖，工作区的默认运行环境为 Windows",
           "projectWindows": "此项目运行在 Windows 上",
           "liveTerminalSingular": "{{count}} 个正在运行的终端",
           "liveTerminalPlural": "{{count}} 个正在运行的终端",
@@ -15042,7 +15080,7 @@
           "title": "使用 Node.js 镜像",
           "description": "Orca 服务器需要 Node.js，但这台电脑和这台主机都无法从 nodejs.org 下载，镜像是 nodejs.org/dist 的副本，Orca 会在两台机器上优先尝试镜像",
           "urlLabel": "镜像 URL",
-          "checksum": "每次下载仍会按 Orca 为此 Node.js 版本固定的校验和进行验证，保存在 设置 > 高级 > 网络 中",
+          "checksum": "每次下载仍会按 Orca 为此 Node.js 版本固定的校验和进行验证，保存在 设置 > 网络与兼容性 中",
           "cancel": "取消",
           "save": "保存并重试",
           "saveFailed": "Orca 无法保存镜像",
@@ -17536,7 +17574,7 @@
           "showMoreAgents_one": "再显示 {{count}} 个智能体 →"
         },
         "IntegrationsStep": {
-          "277f30eb34": "Linear、GitLab、Bitbucket、Azure DevOps、Gitea 和 Jira 位于“设置”>“集成”中",
+          "277f30eb34": "Linear、GitLab、Bitbucket、Azure DevOps、Gitea 和 Jira 位于“设置”>“服务集成”中",
           "3a3e360289": "更多任务来源",
           "80e3ce0bc9": "重新检查",
           "04ef416712": "添加 Linear 访问",
@@ -17835,7 +17873,7 @@
           "9883b58693": "关闭 Orca 手机",
           "fb5f28330e": "在侧边栏中显示",
           "c669abcf8f": "从侧边栏隐藏",
-          "e1c7b4a92d": "在设置 > 移动端中配置",
+          "e1c7b4a92d": "在设置 > 移动端连接中配置",
           "f3d8e5b71a": "将快捷方式添加回左侧边栏"
         },
         "PhoneCarousel": {
@@ -22030,7 +22068,7 @@
         "sendToTryAgain": "请发送你的消息以重试",
         "sendAgainToTryOnceMore": "请重新发送你的消息，再试一次",
         "couldNotStart": "{{agent}} 无法启动",
-        "editSavedArguments": "请在设置 > 智能体目录 > 参数中编辑",
+        "editSavedArguments": "请在设置 > 智能体管理 > 参数中编辑",
         "couldNotRestart": "{{agent}} 无法重新启动",
         "cliTooOld": "{{host}} 上的 {{agent}} CLI 版本为 {{installedVersion}}。聊天需要 {{minimumVersion}} 或更高版本",
         "startTimedOut": "{{agent}} 启动时间过长（{{seconds}} 秒后 {{method}} 仍无响应）",
@@ -22045,8 +22083,8 @@
         "antigravityCloudProjectMissing": "Google Agent Platform 需要一个 Google Cloud 项目。请运行 `gcloud config set project <id>`，或在设置中输入项目。",
         "antigravityApiKeyUnreadable": "无法在此计算机上读取为 Antigravity 保存的 Gemini API 密钥。请在设置 → 账户 → Antigravity 中重新保存。",
         "antigravityApiKeyMissing": "尚未为 Antigravity 保存 Gemini API 密钥，也未设置 GEMINI_API_KEY。请在设置 → 账户 → Antigravity 中添加密钥。",
-        "cliMissing": "在运行此聊天的计算机上找不到 {{agent}}，请安装它，或检查设置 → 智能体目录中的命令",
-        "cliMissingInWslDistro": "WSL 发行版 {{distro}} 中未安装 {{agent}}。请在 {{distro}} 中安装它，或检查设置 → 智能体目录中的命令",
+        "cliMissing": "在运行此聊天的计算机上找不到 {{agent}}，请安装它，或检查设置 → 智能体管理中的命令",
+        "cliMissingInWslDistro": "WSL 发行版 {{distro}} 中未安装 {{agent}}。请在 {{distro}} 中安装它，或检查设置 → 智能体管理中的命令",
         "signInFirst": "请先登录",
         "signInThenRunCommand": "请登录，然后重新运行 /{{command}}",
         "signInThenSend": "请登录，然后重新发送你的消息",
@@ -22058,11 +22096,11 @@
         "historyInOtherAccount": "此聊天的历史记录位于另一个 Claude 账户中，请切换回该账户以继续此聊天",
         "claudeAccountFolderMissing": "所选 Claude 账户的文件夹不存在，请重新登录该账户或选择其他账户",
         "claudeAccountSetupFailed": "无法设置所选 Claude 账户，请重试或选择其他账户",
-        "agentCommandNotRunnable": "设置 → 智能体目录中{{agent}}的“命令”必须以 Orca 能找到的程序开头。不支持变量、管道或其他 shell 语法；请在“环境”设置中配置变量。请修改或重置命令",
-        "agentCommandFailed": "设置 → 智能体目录中{{agent}}的“命令”未能启动 {{agent}}：{{detail}}。请修改或重置命令",
+        "agentCommandNotRunnable": "设置 → 智能体管理中{{agent}}的“命令”必须以 Orca 能找到的程序开头。不支持变量、管道或其他 shell 语法；请在“环境”设置中配置变量。请修改或重置命令",
+        "agentCommandFailed": "设置 → 智能体管理中{{agent}}的“命令”未能启动 {{agent}}：{{detail}}。请修改或重置命令",
         "runtimeNotInstalled": "运行此聊天的计算机上未安装 {{agent}}，请在最新版本的 Orca 中从聊天里安装",
-        "fullAccessAsRoot": "{{agent}} 以 root 身份运行时不会使用完全访问。请在运行此聊天的计算机的“设置”→“智能体目录”中为 {{agent}} 选择其他权限，然后开始新的聊天",
-        "botToolsNeedStatusHooks": "{{agent}} bots 需要智能体状态钩子：bot 的工具正是通过它们以 bot 身份运行。请在“设置 → 行为与历史”中为 {{agent}} 开启，然后开始新聊天。",
+        "fullAccessAsRoot": "{{agent}} 以 root 身份运行时不会使用完全访问。请在运行此聊天的计算机的“设置”→“智能体管理”中为 {{agent}} 选择其他权限，然后开始新的聊天",
+        "botToolsNeedStatusHooks": "{{agent}} bots 需要智能体状态钩子：bot 的工具正是通过它们以 bot 身份运行。请在“设置 → 运行与历史记录”中为 {{agent}} 开启，然后开始新聊天。",
         "botToolsGatewayOutdated": "{{agent}} 的网关仍在运行旧版 Orca 插件，因此此机器人的工具无法以机器人身份运行。请运行 `hermes gateway stop`，然后开始新的聊天",
         "launchPreparationFailed": "Orca 无法在运行此聊天的计算机上准备启动 {{agent}}",
         "conversationOpenInTerminal": "{{agent}} 已在另一个终端中运行此对话。请退出那里的 {{agent}} 或关闭该终端，然后在这里继续",
@@ -23618,8 +23656,8 @@
       },
       "cardKindHidden": {
         "description": "你可以随时在此处更改",
-        "settingsLink": "设置 > 聊天界面 > 回合活动",
-        "failed": "无法保存。你可以在“设置 > 聊天界面 > 回合活动”中将其关闭"
+        "settingsLink": "设置 > 聊天与语音输入 > 聊天行为 > 回合活动",
+        "failed": "无法保存。你可以在“设置 > 聊天与语音输入 > 聊天行为 > 回合活动”中将其关闭"
       },
       "openedPullRequests": {
         "one": "已创建 {{name}}",
@@ -24795,10 +24833,10 @@
         "opensInTerminalFit": "<em>{{agent}} 会在终端中打开</em>，因此更适合选择终端",
         "useTerminalInstead": "改用终端",
         "terminalTipHow": "查看如何在终端中启动智能体",
-        "terminalTip": "可随时在<em>设置 → 聊天界面</em>中切换回来，也可以通过 <em>+</em> 菜单在终端中启动任意智能体",
+        "terminalTip": "可随时在<em>设置 → 智能体管理 → 默认设置</em>中切换回来，也可以通过 <em>+</em> 菜单在终端中启动任意智能体",
         "terminalTipWeb": "可随时在<em>设置 → 入门清单</em>中切换回来，也可以通过 <em>+</em> 菜单在终端中启动任意智能体",
         "terminalTipCaption": "点击标签栏中的 <em>+</em>，然后选择标有 <em>(CLI)</em> 的智能体，如果已安装聊天智能体的 CLI，将鼠标悬停在其所在行上并点击终端图标即可使用 CLI",
-        "chatTip": "也想用聊天？可随时在<em>设置 → 聊天界面</em>中开启",
+        "chatTip": "也想用聊天？可随时在<em>设置 → 智能体管理 → 默认设置</em>中开启",
         "turnOnChat": "立即开启",
         "opensInTerminal": "在终端中打开",
         "notInstalled": "未安装"
@@ -24818,7 +24856,7 @@
           "label": "终端",
           "description": "使用各智能体原生的 CLI，与官方发布版本完全一致，支持所有 CLI 智能体"
         },
-        "switchNote": "这不是永久选择，可随时在<em>设置 → 聊天界面</em>中切换",
+        "switchNote": "这不是永久选择，可随时在<em>设置 → 智能体管理 → 默认设置</em>中切换",
         "preview": {
           "userMessage": "为 fetchUser 添加重试",
           "agentMessage": "失败的请求现在最多会重试 3 次",
@@ -25753,7 +25791,7 @@
       "heroBody": "一次性下载 {{size}} MB，由运行此聊天的电脑上的 {{agent}} 聊天共用",
       "heroBodyNoSize": "一次性下载，由运行此聊天的电脑上的 {{agent}} 聊天共用",
       "stripSize": "在运行此聊天的电脑上下载 {{size}} MB",
-      "settingsHint": "也可在 设置 › 智能体目录 中安装",
+      "settingsHint": "也可在 设置 › 智能体管理 中安装",
       "installShort": "安装",
       "tryAgain": "重试",
       "cancelShort": "取消",
@@ -27420,11 +27458,11 @@
       "switchedNoteTitle": "新智能体将在聊天界面中打开",
       "switchedNoteBody": "更喜欢终端？随时可以切换回来：在设置中搜索 <term>聊天界面</term>",
       "openSettings": "打开设置",
-      "changeInSettings": "随时可在<link>设置 → 聊天界面</link>中更改",
+      "changeInSettings": "随时可在<link>设置 → 智能体管理 → 默认设置</link>中更改",
       "switchToTerminal": "切换到终端",
-      "saveFailed": "无法开启聊天界面，请在设置 → 聊天界面中开启",
-      "terminalSaveFailed": "无法切换到终端，请在设置 → 聊天界面中关闭聊天界面",
-      "switched": "新智能体现在默认使用聊天界面，你可以随时在设置 → 聊天界面中切换回来",
+      "saveFailed": "无法开启聊天界面，请在设置 → 智能体管理 → 默认设置中开启",
+      "terminalSaveFailed": "无法切换到终端，请在设置 → 智能体管理 → 默认设置中关闭聊天界面",
+      "switched": "新智能体现在默认使用聊天界面，你可以随时在设置 → 智能体管理 → 默认设置中切换回来",
       "dismiss": "关闭"
     },
     "botsTeammate": {
@@ -27621,12 +27659,12 @@
     "createReviewFailure": {
       "authRequiredCommand": "{{providerName}} 未通过身份验证。下一步：在此环境中运行 {{command}}",
       "authRequiredVariable": "{{providerName}} 未通过身份验证。下一步：在此环境中设置 {{variable}}",
-      "authRequiredGitea": "Gitea 未通过身份验证。下一步：在此环境中设置 ORCA_GITEA_TOKEN，并在「设置 > 集成」中设置你的 Gitea 服务器 URL（或设置 ORCA_GITEA_API_BASE_URL）。",
-      "authRequiredBitbucket": "Bitbucket 未通过身份验证。下一步：在“设置 > 集成”中连接 Bitbucket，或在此环境中设置 ORCA_BITBUCKET_*",
+      "authRequiredGitea": "Gitea 未通过身份验证。下一步：在此环境中设置 ORCA_GITEA_TOKEN，并在「设置 > 服务集成」中设置你的 Gitea 服务器 URL（或设置 ORCA_GITEA_API_BASE_URL）。",
+      "authRequiredBitbucket": "Bitbucket 未通过身份验证。下一步：在“设置 > 服务集成”中连接 Bitbucket，或在此环境中设置 ORCA_BITBUCKET_*",
       "signInHintCommand": "在此环境中运行 {{command}}",
       "signInHintVariable": "在此环境中设置 {{variable}}",
-      "signInHintGitea": "在「设置 > 集成」中设置 ORCA_GITEA_TOKEN 和你的 Gitea 服务器 URL",
-      "signInHintBitbucket": "在“设置 > 集成”中连接 Bitbucket",
+      "signInHintGitea": "在「设置 > 服务集成」中设置 ORCA_GITEA_TOKEN 和你的 Gitea 服务器 URL",
+      "signInHintBitbucket": "在“设置 > 服务集成”中连接 Bitbucket",
       "dirty": "请在创建 {{reviewLabel}} 之前提交或放弃本地更改",
       "detachedHead": "请在创建 {{reviewLabel}} 之前切换到某个分支",
       "defaultBranch": "请在创建 {{reviewLabel}} 之前选择功能分支",
@@ -30889,7 +30927,7 @@
       "disabled": "手机模拟器已在设置中禁用",
       "notAvailable": "手机模拟器不可用",
       "noSession": "没有活动的模拟器会话",
-      "noDeviceSpecified": "未指定模拟器设备。请在设置 > 手机模拟器中选择默认设备，或传入设备",
+      "noDeviceSpecified": "未指定模拟器设备。请在设置 > 移动设备模拟器中选择默认设备，或传入设备",
       "workspaceChanged": "模拟器启动期间工作区已更改。请重新连接模拟器",
       "noIosSimulators": "未找到 iOS 模拟器。请在 Xcode Settings > Platforms 中添加一个",
       "simctlUnavailable": "xcrun simctl 不可用",
@@ -33855,7 +33893,7 @@
       "reachComputer": "你在 {{computer}} 上的文件、命令和账户",
       "reachComputerDetail": "以你的身份，在下方权限允许的范围内",
       "reachPermission": "新对话以“{{mode}}”模式开始",
-      "reachPermissionUnknown": "新对话按「设置 → 智能体目录」中的配置开始",
+      "reachPermissionUnknown": "新对话按「设置 → 智能体管理」中的配置开始",
       "permissionFellBack": "{{agent}} 没有“{{mode}}”模式，因此 {{name}} 使用“请求批准”模式",
       "codexAsk": "Codex 沙盒：请求获批前为只读",
       "codexOwnSandbox": "Codex 使用其已配置的沙盒",
@@ -35578,8 +35616,8 @@
       "deleted_one": "已删除 {{count, number}} 个旧聊天",
       "deleted_other": "已删除 {{count, number}} 个旧聊天",
       "confirmTitle": "释放 {{size}} 空间？",
-      "confirmDescription_one": "将删除你已移除工作区中的 {{count, number}} 个聊天。此后 Orca 也会自动清理这些聊天（可在 <settingsLink>设置 > 行为与历史</settingsLink> 中关闭）。当前工作区中的聊天会保留。",
-      "confirmDescription_other": "将删除你已移除工作区中的 {{count, number}} 个聊天。此后 Orca 也会自动清理这些聊天（可在 <settingsLink>设置 > 行为与历史</settingsLink> 中关闭）。当前工作区中的聊天会保留。",
+      "confirmDescription_one": "将删除你已移除工作区中的 {{count, number}} 个聊天。此后 Orca 也会自动清理这些聊天（可在 <settingsLink>设置 > 运行与历史记录 > 历史记录与清理</settingsLink> 中关闭）。当前工作区中的聊天会保留。",
+      "confirmDescription_other": "将删除你已移除工作区中的 {{count, number}} 个聊天。此后 Orca 也会自动清理这些聊天（可在 <settingsLink>设置 > 运行与历史记录 > 历史记录与清理</settingsLink> 中关闭）。当前工作区中的聊天会保留。",
       "freeUpSpace": "释放空间",
       "deletedWorkspacesTitle": "已删除的工作区中仍有约 {{size}} 的聊天记录",
       "deletedWorkspacesDescription": "移除它们以释放空间。"

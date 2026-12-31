@@ -1,3 +1,6 @@
+import { isOrcaAccountSelfDeleteAvailable } from '../../../../../../shared/orca-profiles/account-deletion'
+import { DeleteAccountSection } from '../../advanced/account-deletion/DeleteAccountSection'
+import { SettingsGroup } from '../../section-layout/SettingsGroup'
 import { useState } from 'react'
 import {
   BookOpen,
@@ -267,6 +270,14 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
             />
           </div>
         </div>
+        {isOrcaAccountSelfDeleteAvailable(authStatus) ? (
+          <SettingsGroup
+            id="advanced-orca-account"
+            title={t('settings.general.manageAccount', 'Manage account')}
+          >
+            <DeleteAccountSection />
+          </SettingsGroup>
+        ) : null}
       </div>
 
       <OrcaProfileSignOutConfirmDialog

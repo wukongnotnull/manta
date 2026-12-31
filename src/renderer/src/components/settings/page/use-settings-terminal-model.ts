@@ -44,18 +44,22 @@ export function useSettingsTerminalModel(
   const needsRepoWindowsRuntimeCapabilities = [...navigation.neededSectionIds].some((sectionId) =>
     sectionId.startsWith('repo-')
   )
+  const needsTerminalCapabilities =
+    navigation.neededSectionIds.has('terminal') ||
+    navigation.neededSectionIds.has('terminal-advanced')
   const needsLocalWindowsRuntimeCapabilities =
     (model.isWindows || model.isWebClient) &&
     (navigation.neededSectionIds.has('agents') ||
-      navigation.neededSectionIds.has('general') ||
-      navigation.neededSectionIds.has('terminal') ||
+      navigation.neededSectionIds.has('worktrees') ||
+      navigation.neededSectionIds.has('cli') ||
+      needsTerminalCapabilities ||
       needsRepoWindowsRuntimeCapabilities)
   // Removed servers have no capabilities to load; never probe a substitute host.
   const shouldLoadWindowsTerminalCapabilities =
     model.settingsHostScope.available &&
     (hasActiveRuntimeEnvironment ||
       ((model.isWindows || model.isWebClient) &&
-        (navigation.neededSectionIds.has('terminal') ||
+        (needsTerminalCapabilities ||
           navigation.neededSectionIds.has('accounts') ||
           needsRepoWindowsRuntimeCapabilities ||
           (runtimeTarget.kind === 'local' && needsLocalWindowsRuntimeCapabilities))))

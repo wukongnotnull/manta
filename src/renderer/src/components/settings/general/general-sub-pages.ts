@@ -1,21 +1,23 @@
-import { GENERAL_SETTING_OWNERS } from './general-setting-anchors'
 import type { Translate } from '@/i18n/use-translate'
 
-export type GeneralSubPage = 'folder' | 'worktrees' | 'open-in' | 'editor'
+export type GeneralSubPage = 'confirmations' | 'about'
 
 export function getGeneralSubPageTitle(page: GeneralSubPage, t: Translate): string {
-  switch (page) {
-    case 'folder':
-      return t('settings.general.pages.folder', 'Workspace folder')
-    case 'worktrees':
-      return t('settings.general.pages.worktrees', 'Worktrees from other tools')
-    case 'open-in':
-      return t('settings.general.pages.openIn', 'Open in')
-    case 'editor':
-      return t('settings.general.pages.editor', 'Editor and diffs')
-  }
+  return page === 'confirmations'
+    ? t('settings.general.confirmations.title', 'Confirmations')
+    : t('settings.general.aboutManta', 'About Manta')
 }
 
 export function resolveGeneralSubPage(sectionId?: string): GeneralSubPage | null {
-  return sectionId ? (GENERAL_SETTING_OWNERS[sectionId] ?? null) : null
+  if (sectionId === 'general-confirmations' || sectionId?.startsWith('general-skip-')) {
+    return 'confirmations'
+  }
+  if (
+    sectionId === 'general-about' ||
+    sectionId === 'general-check-for-updates' ||
+    sectionId === 'advanced-uninstall'
+  ) {
+    return 'about'
+  }
+  return null
 }

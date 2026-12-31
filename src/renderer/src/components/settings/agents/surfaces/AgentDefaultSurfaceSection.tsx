@@ -7,12 +7,7 @@ import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import { trackAgentDefaultSurfaceChanged } from '../../../feature-tips/feature-tip-telemetry'
 import { AGENT_DEFAULT_SURFACE_SECTION_ID } from '../agent-settings-navigation'
-import {
-  SettingsRow,
-  SettingsSegmentedControl,
-  SettingsSwitchRow
-} from '../../form-controls/SettingsFormControls'
-import { SettingsGroup } from '../../section-layout/SettingsGroup'
+import { SettingsRow, SettingsSegmentedControl } from '../../form-controls/SettingsFormControls'
 import {
   resolveEffectiveAgentSurface,
   saveAgentDefaultSurface
@@ -49,16 +44,14 @@ function useKeptSurfaceNotice(): (surface: AgentDefaultSurface, writer: KeptSurf
   }
 }
 
-/** The picked host's default surface; on This computer, agents set on their own Installed row keep their choice. */
+/** The chosen host's default. Local per-agent preferences still take precedence. */
 export function AgentDefaultSurfaceSection({
   settings,
-  hostScope = LOCAL_SETTINGS_HOST_SCOPE,
-  presentation = 'segmented'
+  hostScope = LOCAL_SETTINGS_HOST_SCOPE
 }: {
   settings: GlobalSettings
   /** A server's value only decides the agents that server starts itself. */
   hostScope?: SettingsHostScope
-  presentation?: 'segmented' | 'switch'
 }): JSX.Element {
   const t = useTranslate()
   const notify = useKeptSurfaceNotice()
@@ -100,27 +93,6 @@ export function AgentDefaultSurfaceSection({
     })
   }
   const title = t('settings.agents.defaultSurfaceTitle', 'Default way to open agents')
-  if (presentation === 'switch') {
-    return (
-      <SettingsGroup>
-        <SettingsSwitchRow
-          label={
-            surface === 'chat'
-              ? t('settings.chat.launch.on', 'Chat UI is on')
-              : t('settings.chat.launch.off', 'Chat UI is off')
-          }
-          description={
-            surface === 'chat'
-              ? t('settings.chat.launch.chatDescription', 'New agents open in chat by default.')
-              : t('settings.chat.launch.cliDescription', 'New agents open in the CLI by default.')
-          }
-          checked={surface === 'chat'}
-          disabled={pending}
-          onChange={(chatOn) => choose(chatOn ? 'chat' : 'terminal')}
-        />
-      </SettingsGroup>
-    )
-  }
   const description = !onServer
     ? t('settings.agents.defaultSurfaceDescription', 'The default for agents on this computer.')
     : hostSurface.setting.state === 'unsupported'

@@ -59,24 +59,26 @@
     "pages": {
       "groups": {
         "agents": "에이전트",
-        "connections": "연결",
-        "workspace": "워크스페이스",
-        "app": "앱"
+        "connections": "연결 및 공유",
+        "workspace": "워크스페이스 및 개발",
+        "common": "자주 쓰는 설정",
+        "workflows": "워크플로",
+        "system": "시스템"
       },
       "general": "일반",
       "agents": "동작 및 기록",
       "agentCatalog": "에이전트 목록",
-      "chatVoice": "채팅 및 음성",
+      "chatVoice": "채팅 및 음성 입력",
       "bots": "봇",
-      "orchestration": "오케스트레이션",
+      "orchestration": "다중 에이전트 조율",
       "automations": "자동화",
       "browser": "브라우저",
       "computerUse": "컴퓨터 제어",
       "skillsMcp": "스킬 및 MCP",
       "remoteHosts": "원격 호스트",
-      "mobile": "모바일",
-      "integrations": "연동",
-      "sharing": "공유",
+      "mobile": "모바일 연결",
+      "integrations": "서비스 연동",
+      "sharing": "공유 관리",
       "workspacesInput": "워크스페이스 및 입력",
       "terminal": "터미널",
       "gitReview": "Git 및 리뷰",
@@ -84,8 +86,18 @@
       "notifications": "알림",
       "keyboardShortcuts": "키보드 단축키",
       "privacySecurity": "개인정보 및 보안",
-      "account": "계정",
-      "usage": "사용량"
+      "account": "Manta 계정",
+      "usage": "사용량 통계",
+      "providerAccounts": "AI 공급자 계정",
+      "computerMcp": "컴퓨터 제어 및 MCP",
+      "workspace": "워크스페이스",
+      "editor": "편집기 및 입력",
+      "mobileEmulator": "모바일 기기 에뮬레이터",
+      "privacyPermissions": "개인정보 및 권한",
+      "network": "네트워크 및 호환성",
+      "cli": "Manta CLI",
+      "experimental": "실험 기능",
+      "chat": "채팅"
     },
     "agentCatalog": {
       "defaults": "기본 설정",
@@ -129,14 +141,12 @@
       },
       "permissionsDescriptionOwnAgents": "새 채팅은 설정 → 에이전트 목록에 있는 각 에이전트의 권한을 따릅니다.",
       "launch": {
-        "on": "채팅 UI 켜짐",
-        "off": "채팅 UI 꺼짐",
         "agents": "에이전트별 기본 실행 모드",
         "agentsDescription": "각 에이전트를 채팅 UI와 CLI 중 어디에서 열지 선택합니다.",
-        "chatDescription": "새 에이전트를 기본적으로 채팅으로 엽니다.",
-        "cliDescription": "새 에이전트를 기본적으로 CLI로 엽니다.",
         "toggle": "기본적으로 채팅 UI 사용"
-      }
+      },
+      "localDefault": "이 컴퓨터의 기본값",
+      "manageDefault": "에이전트 목록에서 새 에이전트의 기본값을 변경합니다."
     },
     "terminal": {
       "optionLayoutAlt": "ABC 또는 U.S. — Option 키가 Alt/Esc 시퀀스를 전송합니다",
@@ -1548,7 +1558,6 @@
         "worktrees": "다른 도구의 워크트리"
       },
       "folder": {
-        "oneFolder": "폴더 하나",
         "perProject": "프로젝트별 폴더"
       },
       "search": {
@@ -1614,28 +1623,17 @@
         "diffs": "Diff"
       },
       "editor": {
-        "sideBySide": "나란히 보기 Diff",
-        "inline": "인라인 Diff",
         "description": "저장, 편집기, Diff, Markdown 옵션"
-      },
-      "workspaces": {
-        "title": "워크스페이스"
       },
       "worktrees": {
         "addFolder": "폴더 추가…",
-        "customRules": "사용자 지정 규칙",
-        "cancelAdd": "취소",
-        "hidden": "모두 숨김",
-        "description": "Claude Code, GSD 및 기타 위치",
-        "shown": "기본적으로 표시"
+        "cancelAdd": "취소"
       },
       "openIn": {
-        "none": "추가된 앱 없음",
         "description": "워크스페이스의 '열기' 메뉴에 있는 앱"
       },
       "tabs": {
-        "orderHelp": "최근 사용 순서 또는 위치 순서로 탭을 전환합니다.",
-        "title": "탭"
+        "orderHelp": "최근 사용 순서 또는 위치 순서로 탭을 전환합니다."
       },
       "about": {
         "title": "Orca 업데이트",
@@ -1667,7 +1665,18 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "interfaceTabs": "인터페이스 및 탭",
+      "manageConfirmations": "확인 메시지 관리",
+      "confirmationHelp": "닫기, 삭제 또는 강제 푸시 전에 확인할지 선택합니다.",
+      "enabledConfirmations": "{{value0}}개 켜짐",
+      "aboutManta": "Manta 정보",
+      "aboutHelp": "버전 확인, 업데이트 확인 또는 Manta 제거를 진행합니다.",
+      "aboutWebHelp": "버전과 업데이트를 확인합니다.",
+      "details": "세부 정보",
+      "manageAccount": "계정 관리",
+      "worktreeDefaults": "워크트리 기본값",
+      "summary": "언어, 탭, 작업 확인 및 앱 업데이트."
     },
     "openInApp": {
       "preset": {
@@ -2032,7 +2041,6 @@
       "unlinkTitleIn": "{{workspace}}에서 {{name}} 연결을 해제할까요?"
     },
     "deleteAccount": {
-      "groupTitle": "Orca 계정",
       "error": {
         "rateLimitedTitle": "요청이 너무 많음",
         "expiredTitle": "세션 만료됨",
@@ -2370,6 +2378,44 @@
         "readFailed": "구성을 읽을 수 없습니다: {{message}}",
         "readFileFallback": "구성 파일을 읽을 수 없습니다"
       }
+    },
+    "searchAliases": {
+      "catalog": "에이전트 목록",
+      "behavior": "동작 및 기록",
+      "chat": "채팅 및 음성",
+      "emulator": "모바일 에뮬레이터",
+      "pair": "휴대폰 페어링",
+      "links": "공유 및 링크",
+      "tools": "에이전트 도구"
+    },
+    "tabs": {
+      "theme": "인터페이스 테마",
+      "window": "창",
+      "fonts": "글꼴 및 확대/축소",
+      "chatStyle": "채팅 모양",
+      "chatBehavior": "채팅 동작",
+      "voice": "음성 입력",
+      "runtime": "실행 동작",
+      "history": "기록 및 정리",
+      "search": "세션 검색",
+      "location": "위치 및 앱",
+      "worktrees": "워크트리",
+      "cleanup": "정리",
+      "editing": "편집 및 저장",
+      "diffs": "변경 사항 보기",
+      "input": "입력 동작",
+      "basic": "기본 설정",
+      "interaction": "상호작용",
+      "services": "서비스",
+      "servers": "Manta 서버",
+      "artifacts": "결과물",
+      "skills": "스킬",
+      "links": "게시된 링크",
+      "privacy": "개인정보",
+      "permissions": "시스템 권한",
+      "terminalAppearance": "터미널 모양",
+      "terminalLook": "터미널 테마, 글꼴 및 커서.",
+      "terminalInput": "스크롤, 마우스 및 클립보드 동작."
     }
   },
   "menu": {
@@ -3756,7 +3802,6 @@
         "2eece16ad1": "알림",
         "1f452cbd4c": "선택 및 편집 동작.",
         "0c6ee88a5f": "입력 및 편집",
-        "b11a5a48a2": "테마, 확대/축소, 앱 및 터미널 모양, 사이드바, 상태 표시줄.",
         "93d88d20bf": "모양",
         "2d0659f6f0": "전역 터미널, 브라우저 및 markdown 탭.",
         "65b19f5bde": "플로팅 워크스페이스",
@@ -3773,7 +3818,6 @@
         "09607cb0fe": "Git 및 소스 제어",
         "33a5e1d597": "GitHub, GitLab, Linear 및 소스 호스팅 서비스를 연결하세요.",
         "2b043783ef": "연동",
-        "2cd4ea75da": "워크스페이스 기본값, 앱 설정 및 유지 관리.",
         "13241992bd": "일반",
         "8ac3de82f5": "온디바이스 모델을 사용한 로컬 음성-텍스트 받아쓰기.",
         "6a50cdcd7c": "음성",
@@ -9594,7 +9638,6 @@
             "tintOpacityRange": "0 ~ {{max}}"
           },
           "interfaceTitle": "인터페이스",
-          "terminalTitle": "터미널",
           "windowSidebarSummary": "사이드바, 상태 표시줄 및 파일 탐색기",
           "gitIgnoredGlossary": ".gitignore와 일치하는 파일.",
           "statusBarDescription": "표시할 표시기를 선택하세요.",
@@ -9969,7 +10012,6 @@
           "fc5c5306ff": "ms.",
           "8112cd6dcf": "Orca가 마지막 편집 후 자동으로 저장되기까지 기다리는 시간입니다. 첫 번째 실행의 기본값은 다음과 같습니다.",
           "1bec6d8318": "Orca가 마지막 편집 후 자동으로 저장되기까지 기다리는 시간입니다.",
-          "45c6e85c4d": "편집기",
           "4aa4d9fb73": "가로 스크롤을 요구하는 대신 diff 편집기에서 긴 줄을 줄 바꿈합니다.",
           "bf16ef0af2": "사용 안 함",
           "3f6892f307": "사용",
@@ -10766,19 +10808,15 @@
           "7210ac09c4": "에이전트 활동과 터미널 이벤트에 대한 네이티브 데스크톱 알림입니다.",
           "9907545fa3": "알림",
           "d0b7021d64": "선택 및 편집 동작.",
-          "6d1a27e193": "테마, 확대/축소, 앱 및 터미널 모양, 사이드바, 상태 표시줄.",
           "2b4474780a": "모양",
           "3d9adfe6a5": "전역 터미널, 브라우저, Markdown 탭.",
           "01f9d36292": "Orca 및 코딩 에이전트에 대한 모바일 에뮬레이터 지원을 구성합니다.",
           "ad9788036f": "홈페이지, 링크 라우팅 및 세션 쿠키.",
           "c46215ea03": "브라우저",
           "6742c7932c": "전역 또는 프로젝트별로 적용되는 저장된 터미널 명령입니다.",
-          "b79b5b31e9": "셸, 렌더러, 세션, 터미널 동작.",
-          "3de4bbb841": "터미널",
           "cfa34f4465": "브랜치 이름 지정, 기준 참조 및 Git AI Author.",
           "b07041697f": "GitHub, GitLab, Linear 및 소스 호스팅 서비스를 연결하세요.",
           "c9ca101a3b": "연동",
-          "7807c11c4d": "일반",
           "5063bb47a5": "음성",
           "7118953f14": "에이전트가 컴퓨터의 모든 앱을 제어할 수 있도록 하세요.",
           "475980f53d": "Orca를 통해 여러 코딩 에이전트를 조율합니다.",

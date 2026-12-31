@@ -1,5 +1,11 @@
 import type { SettingsSearchEntry } from '../search/settings-search'
-import type { GeneralSubPage } from './general-sub-pages'
+export type GeneralSettingPane =
+  | 'workspace'
+  | 'worktrees'
+  | 'editor'
+  | 'editor-diff'
+  | 'editor-markdown'
+  | 'cli'
 
 export const GENERAL_SETTING_ANCHORS = {
   folder: 'general-workspace-folder',
@@ -36,24 +42,16 @@ export const GENERAL_SETTING_ANCHORS = {
   reviewNotes: 'general-editor-review-notes'
 } as const
 
-// A search result for a General sub-page opens that page at this row.
-export const GENERAL_SUB_PAGE_ENTRY_ANCHORS: readonly (readonly [GeneralSubPage, string])[] = [
-  ['folder', GENERAL_SETTING_ANCHORS.folder],
-  ['worktrees', GENERAL_SETTING_ANCHORS.worktrees],
-  ['open-in', GENERAL_SETTING_ANCHORS.openIn],
-  ['editor', GENERAL_SETTING_ANCHORS.autoSaveDelay]
-]
-
 type GeneralSettingAnchor = (typeof GENERAL_SETTING_ANCHORS)[keyof typeof GENERAL_SETTING_ANCHORS]
 
 const GENERAL_SETTING_OWNER_MAP = {
-  [GENERAL_SETTING_ANCHORS.folder]: 'folder',
-  [GENERAL_SETTING_ANCHORS.nesting]: 'folder',
+  [GENERAL_SETTING_ANCHORS.folder]: 'workspace',
+  [GENERAL_SETTING_ANCHORS.nesting]: 'workspace',
   [GENERAL_SETTING_ANCHORS.worktrees]: 'worktrees',
-  [GENERAL_SETTING_ANCHORS.defaultWorktreeHost]: null,
-  [GENERAL_SETTING_ANCHORS.openIn]: 'open-in',
-  [GENERAL_SETTING_ANCHORS.cliSkill]: null,
-  [GENERAL_SETTING_ANCHORS.autoSave]: null,
+  [GENERAL_SETTING_ANCHORS.defaultWorktreeHost]: 'worktrees',
+  [GENERAL_SETTING_ANCHORS.openIn]: 'workspace',
+  [GENERAL_SETTING_ANCHORS.cliSkill]: 'cli',
+  [GENERAL_SETTING_ANCHORS.autoSave]: 'editor',
   [GENERAL_SETTING_ANCHORS.autoSaveDelay]: 'editor',
   [GENERAL_SETTING_ANCHORS.formatOnSave]: 'editor',
   [GENERAL_SETTING_ANCHORS.finalNewline]: 'editor',
@@ -69,35 +67,36 @@ const GENERAL_SETTING_OWNER_MAP = {
   [GENERAL_SETTING_ANCHORS.minimap]: 'editor',
   [GENERAL_SETTING_ANCHORS.jsonSchemas]: 'editor',
   [GENERAL_SETTING_ANCHORS.inlineBlame]: 'editor',
-  [GENERAL_SETTING_ANCHORS.diffView]: 'editor',
-  [GENERAL_SETTING_ANCHORS.diffGuessFileEncoding]: 'editor',
-  [GENERAL_SETTING_ANCHORS.diffFileEncoding]: 'editor',
-  [GENERAL_SETTING_ANCHORS.diffWhitespace]: 'editor',
-  [GENERAL_SETTING_ANCHORS.collapseUnchanged]: 'editor',
-  [GENERAL_SETTING_ANCHORS.diffWrap]: 'editor',
-  [GENERAL_SETTING_ANCHORS.diffTree]: 'editor',
-  [GENERAL_SETTING_ANCHORS.markdownView]: 'editor',
-  [GENERAL_SETTING_ANCHORS.spellcheck]: 'editor',
-  [GENERAL_SETTING_ANCHORS.reviewNotes]: 'editor',
+  [GENERAL_SETTING_ANCHORS.diffView]: 'editor-diff',
+  [GENERAL_SETTING_ANCHORS.diffGuessFileEncoding]: 'editor-diff',
+  [GENERAL_SETTING_ANCHORS.diffFileEncoding]: 'editor-diff',
+  [GENERAL_SETTING_ANCHORS.diffWhitespace]: 'editor-diff',
+  [GENERAL_SETTING_ANCHORS.collapseUnchanged]: 'editor-diff',
+  [GENERAL_SETTING_ANCHORS.diffWrap]: 'editor-diff',
+  [GENERAL_SETTING_ANCHORS.diffTree]: 'editor-diff',
+  [GENERAL_SETTING_ANCHORS.markdownView]: 'editor-markdown',
+  [GENERAL_SETTING_ANCHORS.spellcheck]: 'editor-markdown',
+  [GENERAL_SETTING_ANCHORS.reviewNotes]: 'editor-markdown',
   'general-editor-settings': 'editor'
-} satisfies Record<GeneralSettingAnchor | 'general-editor-settings', GeneralSubPage | null>
+} satisfies Record<GeneralSettingAnchor | 'general-editor-settings', GeneralSettingPane>
 
-export const GENERAL_SETTING_OWNERS: Readonly<Record<string, GeneralSubPage | null>> =
-  GENERAL_SETTING_OWNER_MAP
+export const GENERAL_SETTING_OWNERS = new Map<string, GeneralSettingPane>(
+  Object.entries(GENERAL_SETTING_OWNER_MAP)
+)
 
 export type GeneralSearchDescriptor = {
   sectionId: string
-  page: GeneralSubPage | null
+  page: GeneralSettingPane
   entry: SettingsSearchEntry
 }
 
 export function generalSetting(
-  sectionId: string,
+  sectionId: GeneralSettingAnchor,
   entry: SettingsSearchEntry
 ): GeneralSearchDescriptor {
   return {
     sectionId,
-    page: GENERAL_SETTING_OWNERS[sectionId] ?? null,
+    page: GENERAL_SETTING_OWNER_MAP[sectionId],
     entry: entry.targetSectionId ? entry : { ...entry, targetSectionId: sectionId }
   }
 }

@@ -1,10 +1,12 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { SidebarSimple as PanelLeft } from '@phosphor-icons/react'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
 import { useAppStore } from '@/store'
 import { Sheet, SheetContent, SheetTitle } from '../../ui/sheet'
 import { Button } from '../../ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/tabs'
+import type { SettingsPageRow } from '../navigation/settings-pages'
 import { SelectDropDownProvider } from '../../ui/select'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 
@@ -12,7 +14,7 @@ import { SettingsHeader } from '../navigation/SettingsHeader'
 import { getGeneralSubPageTitle } from '../general/general-sub-pages'
 import { getProjectSubPageTitle } from '../repository/project/ProjectSettingsHub'
 import {
-  ActiveSettingsPageSectionsProvider,
+  SettingsPageProvider,
   ActiveSettingsSectionProvider
 } from '../section-layout/SettingsSection'
 import { SettingsContentScrollElementProvider } from './settings-content-scroll-element'
@@ -178,12 +180,73 @@ function SettingsBackdrop({
   )
 }
 
+function SettingsPageTabs({
+  page,
+  activeId
+}: {
+  page: SettingsPageRow
+  activeId: string
+}): React.JSX.Element {
+  const list = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const tabList = list.current
+    const viewport = tabList?.parentElement
+    if (!tabList || !viewport) {
+      return
+    }
+    const revealTab = (): void => {
+      if (viewport.scrollWidth > viewport.clientWidth) {
+        tabList
+          .querySelector('[aria-selected="true"]')
+          ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      }
+    }
+    revealTab()
+    const resize = new ResizeObserver(revealTab)
+    resize.observe(viewport)
+    resize.observe(tabList)
+    return () => resize.disconnect()
+  }, [activeId])
+
+  return (
+    <div className="mx-5 shrink-0 overflow-x-auto scrollbar-sleek pt-5 sm:mx-7">
+      <TabsList
+        ref={list}
+        aria-label={page.title}
+        size="sm"
+        className="grid w-max grid-flow-col auto-cols-fr"
+      >
+        {page.members.map(({ id, title, tabTitle }) => (
+          <TabsTrigger
+            key={id}
+            value={id}
+            className={
+              page.members.length > 4
+                ? 'max-sm:group-data-[variant=default]/tabs-list:px-1'
+                : 'max-sm:group-data-[variant=default]/tabs-list:px-1.5'
+            }
+            onPointerEnter={() => preloadSettingsSectionGroup(id)}
+          >
+            {tabTitle ?? title}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </div>
+  )
+}
+
 export function renderSettingsPage(
   context: SettingsRenderContext,
   t: Translate = translate
 ): React.JSX.Element {
   const { model, interactions, navigation, actions, view } = context
   const { compact, navigationOpen, setNavigationOpen, browseButtonRef } = interactions
+  const tabPage =
+    view.activePageRow &&
+    view.activePageRow.members.length > 1 &&
+    !(model.activeSectionId === 'mcp-servers' && model.mcpServerSubPage)
+      ? view.activePageRow
+      : null
   const browseLabel = t('settings.navigation.browse', 'Browse settings')
   const modal = (
     <SettingsBackdrop onClose={() => void interactions.closeSettingsPageWithPromptGuard()}>
@@ -251,14 +314,26 @@ export function renderSettingsPage(
                 : void actions.scrollToSection('general')
           }
           onClose={interactions.closeSettingsPageWithPromptGuard}
-          scrollElement={interactions.contentScrollElement}
           hostPicker={renderSettingsHeaderHostPicker(context)}
         />
         <div className="flex min-h-0 flex-1 overflow-hidden">
           <SettingsNavigation context={context} browseLabel={browseLabel} />
 
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-transparent text-foreground">
-            <div
+          <Tabs
+            value={model.activeSectionId}
+            onValueChange={(id) => void actions.scrollToSection(id)}
+            className="min-h-0 min-w-0 flex-1 gap-0 bg-transparent text-foreground"
+          >
+            {tabPage ? <SettingsPageTabs page={tabPage} activeId={model.activeSectionId} /> : null}
+            <TabsContent
+              value={model.activeSectionId}
+              {...(tabPage
+                ? {}
+                : {
+                    role: 'region',
+                    'aria-label': view.activePageRow?.title,
+                    'aria-labelledby': undefined
+                  })}
               ref={interactions.setContentScrollNode}
               data-settings-active-section={model.activeSectionId}
               tabIndex={-1}
@@ -273,7 +348,7 @@ export function renderSettingsPage(
               <div
                 className={cn(
                   'mx-auto flex w-full max-w-none flex-col px-5 py-5 sm:px-7',
-                  navigation.activePageSectionIds.length > 1 ? 'gap-10' : 'gap-6',
+                  'gap-6',
                   view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-12'
                 )}
               >
@@ -288,7 +363,7 @@ export function renderSettingsPage(
                 ) : (
                   <SettingsContentScrollElementProvider value={interactions.contentScrollElement}>
                     <ActiveSettingsSectionProvider value={model.activeSectionId}>
-                      <ActiveSettingsPageSectionsProvider value={navigation.activePageSectionIds}>
+                      <SettingsPageProvider value={true}>
                         <PickedSettingsHostProvider
                           value={model.isWebClient ? null : getSettingsHostServerName(model, t)}
                         >
@@ -296,13 +371,13 @@ export function renderSettingsPage(
                             <LazyActiveSettingsSections context={context} t={t} />
                           </SelectDropDownProvider>
                         </PickedSettingsHostProvider>
-                      </ActiveSettingsPageSectionsProvider>
+                      </SettingsPageProvider>
                     </ActiveSettingsSectionProvider>
                   </SettingsContentScrollElementProvider>
                 )}
               </div>
-            </div>
-          </div>
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
     </SettingsBackdrop>

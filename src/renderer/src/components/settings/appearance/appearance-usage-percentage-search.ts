@@ -19,6 +19,7 @@ export function resolveAppearanceAccordionDeepLink(
 }
 
 export const getUsagePercentageDisplayEntry = createLocalizedCatalog(() => ({
+  targetSectionId: USAGE_PERCENTAGE_DISPLAY_SETTING_ID,
   title: translate(
     'auto.components.settings.appearance.search.usagePercentageDisplayTitle',
     'Usage percentages'

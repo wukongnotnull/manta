@@ -1,6 +1,9 @@
 import { StatsPane } from '../../stats/StatsPane'
+import { TerminalAppearanceSection } from '../terminal/appearance/TerminalAppearanceSection'
 import { AppearancePane } from '../appearance/AppearancePane'
-import { ChatSettingsSection } from '../chat/ChatSettingsSection'
+import { appStoreActions } from '@/store/actions'
+import { AGENT_DEFAULT_SURFACE_SECTION_ID } from '../agents/agent-settings-navigation'
+import { ChatAppearanceSettingsSection, ChatSettingsSection } from '../chat/ChatSettingsSection'
 import { InputPane } from '../input/InputPane'
 import { NotificationsPane } from '../notifications/NotificationsPane'
 import { ServerNotificationsPane } from '../notifications/ServerNotificationsPane'
@@ -13,65 +16,75 @@ import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { SettingsHostScopeUnavailableNotice } from '../host-scope/SettingsHostScopePicker'
 
 export function renderAppearanceSettingsSection(
-  context: SettingsRenderContext,
-  t: Translate = translate
-): React.JSX.Element {
-  const { model, interactions, navigation, view } = context
+  context: SettingsRenderContext
+): React.JSX.Element | null {
+  const { model, interactions, navigation } = context
+  const id = model.activeSectionId
+  if (
+    id !== 'appearance' &&
+    id !== 'appearance-window' &&
+    id !== 'appearance-fonts' &&
+    id !== 'terminal-appearance'
+  ) {
+    return null
+  }
+  const searchEntries = navigation.getSectionSearchEntries(id)
   return (
-    <SettingsSection
-      id="appearance"
-      title={t('auto.components.settings.Settings.2b4474780a', 'Appearance')}
-      description={t(
-        'auto.components.settings.Settings.6d1a27e193',
-        'Theme, zoom, app and terminal appearance, sidebars, and status bar.'
-      )}
-      searchEntries={navigation.getSectionSearchEntries('appearance')}
-    >
-      {view.isSectionMounted('appearance') ? (
+    <SettingsSection id={id} title={searchEntries[0]?.title} searchEntries={searchEntries}>
+      {id === 'terminal-appearance' ? (
+        <SettingsGroup>
+          <TerminalAppearanceSection
+            settings={model.settings}
+            updateSettings={model.updateSettings}
+            systemPrefersDark={model.systemPrefersDark}
+            terminalFontSuggestions={model.terminalFontSuggestions}
+            onRequestFontSuggestions={interactions.requestFontSuggestions}
+            terminalConfigImport={model.terminalConfigImport}
+            warpThemes={model.warpThemes}
+            forceVisiblePrimary={model.settingsSearchQuery.trim() === ''}
+            hostScope={model.settingsHostScope}
+          />
+        </SettingsGroup>
+      ) : (
         <AppearancePane
+          section={id}
           settings={model.settings}
           updateSettings={model.updateSettings}
           applyTheme={navigation.applyTheme}
           fontSuggestions={model.fontSuggestions}
-          terminalFontSuggestions={model.terminalFontSuggestions}
           onRequestFontSuggestions={interactions.requestFontSuggestions}
-          systemPrefersDark={model.systemPrefersDark}
-          terminalConfigImport={model.terminalConfigImport}
-          warpThemes={model.warpThemes}
-          hostScope={model.settingsHostScope}
         />
-      ) : null}
+      )}
     </SettingsSection>
   )
 }
 
-export type ChatSettingsRenderContext = {
-  model: Pick<
-    SettingsRenderContext['model'],
-    | 'settings'
-    | 'fontSuggestions'
-    | 'updateSettings'
-    | 'setHasUnsavedChatPromptChanges'
-    | 'sourceControlAiPromptDiscardSignal'
-    | 'hasUnsavedChatPromptChanges'
-    | 'showDesktopOnlySettings'
-    | 'settingsHostScope'
-  >
-  interactions: Pick<
-    SettingsRenderContext['interactions'],
-    'writeSourceControlAiSettingsOrThrow' | 'requestFontSuggestions'
-  >
-  navigation: Pick<SettingsRenderContext['navigation'], 'getSectionSearchEntries'>
-  view: Pick<SettingsRenderContext['view'], 'isSectionMounted'>
-}
-
-export function renderChatSettingsSection(context: ChatSettingsRenderContext): React.JSX.Element {
+export function renderChatSettingsSection(context: SettingsRenderContext): React.JSX.Element {
   const { model, interactions, navigation, view } = context
+  if (model.activeSectionId === 'chat-style' && !model.hasUnsavedChatPromptChanges) {
+    return (
+      <ChatAppearanceSettingsSection
+        settings={model.settings}
+        updateSettings={model.updateSettings}
+        fontSuggestions={model.fontSuggestions}
+        onRequestFontSuggestions={interactions.requestFontSuggestions}
+        searchEntries={navigation.getSectionSearchEntries('chat-style')}
+      />
+    )
+  }
   return (
     <ChatSettingsSection
       settings={model.settings}
-      fontSuggestions={model.fontSuggestions}
-      onRequestFontSuggestions={interactions.requestFontSuggestions}
+      onOpenAgentDefaults={async () => {
+        if (await interactions.confirmDiscardSourceControlAiPromptChanges()) {
+          appStoreActions.openSettingsTarget({
+            pane: 'agent-catalog',
+            repoId: null,
+            hostScope: { kind: 'local' },
+            sectionId: AGENT_DEFAULT_SURFACE_SECTION_ID
+          })
+        }
+      }}
       updateSettings={model.updateSettings}
       writeSourceControlAiSettings={interactions.writeSourceControlAiSettingsOrThrow}
       onChatPromptDirtyChange={model.setHasUnsavedChatPromptChanges}

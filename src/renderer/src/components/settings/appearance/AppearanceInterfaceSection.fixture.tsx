@@ -1,7 +1,7 @@
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
-import { AppearanceInterfaceSection } from './AppearanceInterfaceSection'
+import { AppearanceLanguageSetting } from './AppearanceLanguageSetting'
 
 const settings = getDefaultSettings('/home/fixture')
 
@@ -9,14 +9,7 @@ export const languageMenu = defineFixture({
   width: 800,
   render: () => (
     <SettingsGroup>
-      <AppearanceInterfaceSection
-        settings={settings}
-        updateSettings={() => {}}
-        applyTheme={() => {}}
-        fontSuggestions={[]}
-        isDesktopMac={false}
-        supportsSystemTray={false}
-      />
+      <AppearanceLanguageSetting uiLanguage={settings.uiLanguage} forceVisible={false} />
     </SettingsGroup>
   ),
   interact: (frame) => {

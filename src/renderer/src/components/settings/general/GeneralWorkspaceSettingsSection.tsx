@@ -1,10 +1,15 @@
 import { GENERAL_SETTING_ANCHORS } from './general-setting-anchors'
 import { getGeneralWorkspaceSettingKeywords } from './general-search'
-import type { GeneralSubPage } from './general-sub-pages'
+import { useAppStoreFields } from '@/store/use-app-store-keys'
+import { DefaultWindowsProjectRuntimeSetting } from './project-runtime/DefaultWindowsProjectRuntimeSetting'
+import {
+  DefaultWorktreeHostSetting,
+  selectHasDefaultWorktreeHostChoice
+} from './DefaultWorktreeHostSetting'
 import type React from 'react'
 import { getRuntimeTargetHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { OpenInMenuEditor, type useOpenInMenuDraft } from './OpenInMenuSetting'
+import { OpenInMenuEditor, useOpenInMenuDraft } from './OpenInMenuSetting'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import { WorkspaceDirectorySetting } from './WorkspaceDirectorySetting'
@@ -22,8 +27,6 @@ import {
 } from '../host-scope/use-host-setting'
 
 type GeneralWorkspaceSettingsSectionProps = {
-  openInDraft: ReturnType<typeof useOpenInMenuDraft>
-  page: GeneralSubPage
   settings: GlobalSettings
   updateSettings: (updates: Partial<GlobalSettings>) => void
   /** The host whose workspace creates read Folder per project. */
@@ -31,7 +34,7 @@ type GeneralWorkspaceSettingsSectionProps = {
 }
 
 /** The host that creates a workspace decides its folder layout, so this reads and writes that host. */
-export function useNestWorkspacesSetting(
+function useNestWorkspacesSetting(
   hostScope: SettingsHostScope,
   settings: GlobalSettings,
   updateSettings: (updates: Partial<GlobalSettings>) => void | Promise<void>
@@ -48,51 +51,110 @@ export function useNestWorkspacesSetting(
 }
 
 export function GeneralWorkspaceSettingsSection({
-  page,
-  openInDraft,
   settings,
   updateSettings,
   hostScope = LOCAL_SETTINGS_HOST_SCOPE
 }: GeneralWorkspaceSettingsSectionProps): React.JSX.Element {
   const t = useTranslate()
   const hostLabel = useSettingsHostLabel(hostScope.target)
+  const openInDraft = useOpenInMenuDraft(settings.openInApplications)
   const nestWorkspaces = useNestWorkspacesSetting(hostScope, settings, updateSettings)
   const nested = nestWorkspaces.setting.state === 'ready' && nestWorkspaces.setting.value
   return (
-    <SettingsGroup>
-      {page === 'folder' ? (
-        <div>
-          <WorkspaceDirectorySetting
-            settings={settings}
-            updateSettings={updateSettings}
-            hostScope={hostScope}
+    <>
+      <SettingsGroup title={t('settings.general.pages.folder', 'Workspace folder')}>
+        <WorkspaceDirectorySetting
+          settings={settings}
+          updateSettings={updateSettings}
+          hostScope={hostScope}
+        />
+        <SearchableSetting
+          id={GENERAL_SETTING_ANCHORS.nesting}
+          title={t('settings.general.folder.perProject', 'Folder per project')}
+          description={t(
+            'auto.components.settings.GeneralWorkspaceSettingsSection.4fbf910ded',
+            'Create workspaces inside a repo-named subfolder.'
+          )}
+          keywords={getGeneralWorkspaceSettingKeywords(GENERAL_SETTING_ANCHORS.nesting)}
+        >
+          <SettingsSwitchRow
+            label={t('settings.general.folder.perProject', 'Folder per project')}
+            description={
+              nestWorkspaces.setting.state === 'unsupported'
+                ? getHostSettingUnsupportedNote(hostLabel, t)
+                : t(
+                    'auto.components.settings.GeneralWorkspaceSettingsSection.4fbf910ded',
+                    'Create workspaces inside a repo-named subfolder.'
+                  )
+            }
+            checked={nested}
+            disabled={nestWorkspaces.setting.state !== 'ready' || !hostScope.available}
+            onChange={() => void nestWorkspaces.update(!nested)}
           />
+        </SearchableSetting>
+      </SettingsGroup>
+      <SettingsGroup title={t('settings.general.pages.openIn', 'Open in')}>
+        <div data-settings-section="general-open-in-apps" className="scroll-mt-6">
           <SearchableSetting
-            id={GENERAL_SETTING_ANCHORS.nesting}
-            title={t('settings.general.folder.perProject', 'Folder per project')}
-            description={t(
-              'auto.components.settings.GeneralWorkspaceSettingsSection.4fbf910ded',
-              'Create workspaces inside a repo-named subfolder.'
+            id={GENERAL_SETTING_ANCHORS.openIn}
+            title={t(
+              'auto.components.settings.GeneralWorkspaceSettingsSection.ad65d146f6',
+              'Open in apps'
             )}
-            keywords={getGeneralWorkspaceSettingKeywords(GENERAL_SETTING_ANCHORS.nesting)}
+            description={t(
+              'auto.components.settings.GeneralWorkspaceSettingsSection.3d538a98f7',
+              'Choose apps for the workspace’s Open in menu.'
+            )}
+            keywords={getGeneralWorkspaceSettingKeywords(GENERAL_SETTING_ANCHORS.openIn)}
+            className="space-y-3 py-3"
           >
-            <SettingsSwitchRow
-              label={t('settings.general.folder.perProject', 'Folder per project')}
-              description={
-                nestWorkspaces.setting.state === 'unsupported'
-                  ? getHostSettingUnsupportedNote(hostLabel, t)
-                  : t(
-                      'auto.components.settings.GeneralWorkspaceSettingsSection.4fbf910ded',
-                      'Create workspaces inside a repo-named subfolder.'
-                    )
-              }
-              checked={nested}
-              disabled={nestWorkspaces.setting.state !== 'ready' || !hostScope.available}
-              onChange={() => void nestWorkspaces.update(!nested)}
+            <OpenInMenuEditor
+              draftOwner={openInDraft}
+              applications={settings.openInApplications}
+              updateSettings={updateSettings}
             />
           </SearchableSetting>
         </div>
-      ) : page === 'worktrees' ? (
+      </SettingsGroup>
+    </>
+  )
+}
+
+export function WorktreeSettingsSection({
+  settings,
+  updateSettings,
+  hostScope = LOCAL_SETTINGS_HOST_SCOPE,
+  wslSupportedPlatform,
+  wslCapabilities
+}: GeneralWorkspaceSettingsSectionProps & {
+  wslSupportedPlatform: boolean
+  wslCapabilities: { wslAvailable: boolean; wslDistros: string[]; isLoading: boolean }
+}): React.JSX.Element {
+  const t = useTranslate()
+  const showDefaultHost = useAppStoreFields(
+    ['runtimeEnvironments', 'sshTargetLabels', 'settings'],
+    selectHasDefaultWorktreeHostChoice
+  )
+  return (
+    <>
+      {showDefaultHost || wslSupportedPlatform ? (
+        <SettingsGroup title={t('settings.general.worktreeDefaults', 'Worktree defaults')}>
+          {showDefaultHost ? (
+            <DefaultWorktreeHostSetting settings={settings} updateSettings={updateSettings} />
+          ) : null}
+          {wslSupportedPlatform ? (
+            <DefaultWindowsProjectRuntimeSetting
+              settings={settings}
+              updateSettings={updateSettings}
+              wslSupportedPlatform={wslSupportedPlatform}
+              wslAvailable={wslCapabilities.wslAvailable}
+              wslDistros={wslCapabilities.wslDistros}
+              wslCapabilitiesLoading={wslCapabilities.isLoading}
+            />
+          ) : null}
+        </SettingsGroup>
+      ) : null}
+      <SettingsGroup title={t('settings.general.pages.worktrees', 'Worktrees from other tools')}>
         <div
           data-settings-section={GLOBAL_WORKTREE_VISIBILITY_SETTINGS_TARGET_ID}
           className="scroll-mt-6"
@@ -116,29 +178,7 @@ export function GeneralWorkspaceSettingsSection({
             />
           </SearchableSetting>
         </div>
-      ) : (
-        <div data-settings-section="general-open-in-apps" className="scroll-mt-6">
-          <SearchableSetting
-            id={GENERAL_SETTING_ANCHORS.openIn}
-            title={t(
-              'auto.components.settings.GeneralWorkspaceSettingsSection.ad65d146f6',
-              'Open in apps'
-            )}
-            description={t(
-              'auto.components.settings.GeneralWorkspaceSettingsSection.3d538a98f7',
-              'Choose apps for the workspace’s Open in menu.'
-            )}
-            keywords={getGeneralWorkspaceSettingKeywords(GENERAL_SETTING_ANCHORS.openIn)}
-            className="space-y-3 py-3"
-          >
-            <OpenInMenuEditor
-              draftOwner={openInDraft}
-              applications={settings.openInApplications}
-              updateSettings={updateSettings}
-            />
-          </SearchableSetting>
-        </div>
-      )}
-    </SettingsGroup>
+      </SettingsGroup>
+    </>
   )
 }

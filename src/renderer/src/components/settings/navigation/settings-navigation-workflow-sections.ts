@@ -8,6 +8,10 @@ import { getGitPaneSearchEntries } from '@/components/settings/source-control/gi
 import { getMobileEmulatorSearchEntries } from '@/components/settings/mobile/emulator/mobile-emulator-search'
 import { getQuickCommandsPaneSearchEntries } from '@/components/settings/quick-commands/quick-commands-search'
 import { getShareSkillsSettingsSearchEntries } from '@/components/settings/skills/sharing/share-skills-settings-search'
+import {
+  getTerminalAppearanceSearchEntries,
+  type getTerminalSearchGroups
+} from '../terminal/terminal-search'
 import { getTasksPaneSearchEntries } from '@/components/settings/tasks/tasks-search'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -30,7 +34,7 @@ import type { SettingsNavigationBuildOptions } from './settings-navigation-build
 
 export function buildWorkflowSettingsSections(
   { isWebClient, floatingWorkspaceInSettings }: SettingsNavigationBuildOptions,
-  terminalPaneSearchEntries: SettingsNavSection['searchEntries'],
+  terminalPaneSearchEntries: ReturnType<typeof getTerminalSearchGroups>,
   t: Translate = translate
 ): SettingsNavSection[] {
   const showDesktopOnlySettings = !isWebClient
@@ -48,6 +52,7 @@ export function buildWorkflowSettingsSections(
     },
     {
       id: 'artifacts',
+      tabTitle: t('settings.tabs.artifacts', 'Artifacts'),
       title: t('auto.hooks.useSettingsNavigationMetadata.artifactsTitle', 'Artifacts'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.artifactsDescription',
@@ -60,6 +65,7 @@ export function buildWorkflowSettingsSections(
     },
     {
       id: 'share-skills',
+      tabTitle: t('settings.tabs.skills', 'Skills'),
       title: t('auto.hooks.useSettingsNavigationMetadata.shareSkillsTitle', 'Share Skills'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.shareSkillsDescription',
@@ -77,6 +83,7 @@ export function buildWorkflowSettingsSections(
       ? [
           {
             id: 'shared-links',
+            tabTitle: t('settings.tabs.links', 'Published links'),
             title: t('settings.sharedLinks.title', 'Shared links'),
             description: t('settings.sharedLinks.description', "Links you've published."),
             icon: Link,
@@ -96,6 +103,7 @@ export function buildWorkflowSettingsSections(
       : []),
     {
       id: 'session-history',
+      tabTitle: t('settings.tabs.search', 'Session search'),
       title: t('sessionHistory.settings.title', 'Agent Session Search'),
       description: t(
         'sessionHistory.settings.description',
@@ -148,7 +156,39 @@ export function buildWorkflowSettingsSections(
         'Shells, renderer, sessions, and terminal behavior.'
       ),
       icon: SquareTerminal,
-      searchEntries: terminalPaneSearchEntries,
+      tabTitle: t('settings.tabs.basic', 'Basics'),
+      searchEntries: terminalPaneSearchEntries.basic,
+      group: 'workflows'
+    },
+    {
+      id: 'terminal-appearance',
+      title: t('settings.tabs.terminalAppearance', 'Terminal appearance'),
+      tabTitle: t('settings.pages.appearance', 'Appearance'),
+      description: t('settings.tabs.terminalLook', 'Terminal fonts, themes and cursor.'),
+      icon: SquareTerminal,
+      searchEntries: getTerminalAppearanceSearchEntries({
+        showDesktopThemeImports: showDesktopOnlySettings
+      }),
+      group: 'workflows'
+    },
+    {
+      id: 'terminal-interaction',
+      title: t('auto.components.settings.TerminalPane.82e19f00f0', 'Terminal interaction'),
+      tabTitle: t('settings.tabs.interaction', 'Interaction'),
+      description: t('settings.tabs.terminalInput', 'Scrolling, mouse and clipboard behavior.'),
+      icon: SquareTerminal,
+      searchEntries: terminalPaneSearchEntries.interaction,
+      group: 'workflows'
+    },
+    {
+      id: 'terminal-advanced',
+      title: t('auto.components.settings.TerminalPane.5e5f06c82c', 'Advanced'),
+      description: t(
+        'auto.components.settings.TerminalPane.72bc9334a0',
+        'Terminal renderer behavior for live panes and new panes.'
+      ),
+      icon: SquareTerminal,
+      searchEntries: terminalPaneSearchEntries.advanced,
       group: 'workflows'
     },
     {

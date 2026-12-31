@@ -3,7 +3,8 @@ import type { AgentDefaultSurface } from '../../../../shared/native-chat/setting
 import { normalizeAgentDefaultSurface } from '../../../../shared/native-chat/settings/native-chat-providers'
 import { translate } from '@/i18n/i18n'
 import { useAppStore } from '@/store'
-import { CHAT_LAUNCH_DEFAULT_SECTION_ID } from '../settings/chat/chat-launch-search'
+import { AGENT_DEFAULT_SURFACE_SECTION_ID } from '../settings/agents/agent-settings-navigation'
+import { appStoreActions } from '@/store/actions'
 import { showKeptSurfaceNotice } from '../settings/agents/surfaces/kept-surface-notice'
 import {
   trackAgentDefaultSurfaceChanged,
@@ -53,7 +54,7 @@ export async function setAgentDefaultSurfaceFromFeatureTip(
       toast.success(
         translate(
           'featureTips.chatUiHere.switched',
-          'Chat UI is now the default for new agents. You can switch back any time in Settings → Chat UI.'
+          'Chat UI is now the default for new agents. You can switch back any time in Settings → Agent catalog → Defaults.'
         )
       )
     }
@@ -63,11 +64,11 @@ export async function setAgentDefaultSurfaceFromFeatureTip(
       surface === 'chat'
         ? translate(
             'featureTips.chatUiHere.saveFailed',
-            'Could not turn on Chat UI. Turn it on in Settings → Chat UI.'
+            'Could not turn on Chat UI. Turn it on in Settings → Agent catalog → Defaults.'
           )
         : translate(
             'featureTips.chatUiHere.terminalSaveFailed',
-            'Could not switch to terminal. Turn off Chat UI in Settings → Chat UI.'
+            'Could not switch to terminal. Turn off Chat UI in Settings → Agent catalog → Defaults.'
           )
     )
     return 'failed'
@@ -75,7 +76,11 @@ export async function setAgentDefaultSurfaceFromFeatureTip(
 }
 
 export function openChatUiFeatureTipSettings(): void {
-  const { openSettingsTarget, openSettingsPage } = useAppStore.getState()
-  openSettingsTarget({ pane: 'chat', repoId: null, sectionId: CHAT_LAUNCH_DEFAULT_SECTION_ID })
-  openSettingsPage()
+  appStoreActions.openSettingsTarget({
+    pane: 'agent-catalog',
+    repoId: null,
+    hostScope: { kind: 'local' },
+    sectionId: AGENT_DEFAULT_SURFACE_SECTION_ID
+  })
+  appStoreActions.openSettingsPage()
 }

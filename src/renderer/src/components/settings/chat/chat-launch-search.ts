@@ -9,8 +9,10 @@ export function getChatLaunchEntriesByKey(t: Translate = translate) {
   return {
     default: {
       targetSectionId: CHAT_LAUNCH_DEFAULT_SECTION_ID,
-      title: t('settings.chat.launch.toggle', 'Use Chat UI by default'),
+      title: t('settings.chat.localDefault', 'Default on this computer'),
       keywords: [
+        t('settings.chat.launch.toggle', 'Use Chat UI by default'),
+        t('settings.agents.defaultSurfaceTitle', 'Default way to open agents'),
         ...translateSearchKeyword('settings.appearance.chat.title', 'Chat UI', undefined, t),
         ...translateSearchKeyword('settings.chat.providers.searchCli', 'CLI', undefined, t),
         ...translateSearchKeyword(

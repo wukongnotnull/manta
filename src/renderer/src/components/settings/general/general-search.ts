@@ -3,11 +3,12 @@ import { getGeneralConfirmationSearchEntries } from './general-confirmations-sea
 import { getGeneralSubPageTitle } from './general-sub-pages'
 import { GENERAL_SETTING_ANCHORS, generalSetting } from './general-setting-anchors'
 import type { SettingsSearchEntry } from '../search/settings-search'
-import { getGeneralEditorSearchEntries } from '../editor/general-editor-search'
+import { SHOW_UI_LANGUAGE_SETTING } from '@/i18n/supported-languages'
+import { getLanguageEntries } from '../appearance/appearance-search'
+import { getAdvancedSearchEntry } from '../advanced/advanced-search'
 import { translate } from '@/i18n/i18n'
 import { searchKeywords, translateSearchKeyword } from '../search/settings-search-keywords'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
-import { getGeneralProjectRuntimeSearchEntries } from './project-runtime/general-project-runtime-search'
 import { getGeneralSupportSearchEntries } from './general-support-search'
 import {
   getAutomaticUpdatesSearchEntry,
@@ -15,7 +16,6 @@ import {
   getRemoteServerUpdatesSearchEntry,
   getUpdateDelaySearchEntry
 } from '../updates/updates-search'
-import { getDefaultWorktreeHostSearchEntry } from './default-worktree-host-search'
 
 export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() => [
   generalSetting(GENERAL_SETTING_ANCHORS.folder, {
@@ -25,6 +25,7 @@ export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() =>
       'Where Orca creates workspace folders.'
     ),
     keywords: [
+      translate('settings.general.pages.folder', 'Workspace folder'),
       ...translateSearchKeyword('auto.components.settings.general.search.7baf524b04', 'workspace'),
       ...translateSearchKeyword('auto.components.settings.general.search.7887a2c262', 'folder'),
       ...translateSearchKeyword('auto.components.settings.general.search.fb4f338a3d', 'path'),
@@ -43,6 +44,7 @@ export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() =>
       'Choose whether worktrees created outside Orca appear by default.'
     ),
     keywords: [
+      translate('settings.general.pages.worktrees', 'Worktrees from other tools'),
       ...translateSearchKeyword('settings.general.search.keywords.source', 'source'),
       ...translateSearchKeyword('settings.general.search.keywords.root', 'root'),
       ...translateSearchKeyword('settings.general.search.keywords.custom', 'custom'),
@@ -85,6 +87,7 @@ export const getGeneralWorkspaceSearchDescriptors = createLocalizedCatalog(() =>
       'Choose apps for the workspace’s Open in menu.'
     ),
     keywords: [
+      translate('settings.general.pages.openIn', 'Open in'),
       ...translateSearchKeyword('auto.components.settings.general.search.b8093e9a93', 'open in'),
       ...translateSearchKeyword('auto.components.settings.general.search.5a9df5566f', 'open menu'),
       ...translateSearchKeyword('auto.components.settings.general.search.e1ee631696', 'editor'),
@@ -214,39 +217,38 @@ export function getGeneralUpdateSearchEntries(
   const includeRemoteServerUpdates = options.includeRemoteServerUpdates === true
   return [
     ...(includeAutomaticUpdates ? [getAutomaticUpdatesSearchEntry()] : []),
-    getCheckForUpdatesSearchEntry(),
+    { ...getCheckForUpdatesSearchEntry(), targetSectionId: 'general-check-for-updates' },
     ...(includeUpdateDelay ? [getUpdateDelaySearchEntry()] : []),
     ...(includeRemoteServerUpdates ? [getRemoteServerUpdatesSearchEntry()] : [])
   ]
 }
 
-type GeneralPaneSearchOptions = GeneralUpdateSearchOptions & {
-  includeProjectRuntime?: boolean
-  includeDefaultWorktreeHost?: boolean
-}
-
 export function getGeneralPaneSearchEntries(
-  options: GeneralPaneSearchOptions = {}
+  options: GeneralUpdateSearchOptions = {}
 ): SettingsSearchEntry[] {
+  const desktop = options.includeAutomaticUpdates ?? !isWebClientLocation()
   return [
-    ...getGeneralWorkspaceSearchEntries(),
-    ...(isWebClientLocation() || options.includeDefaultWorktreeHost === false
-      ? []
-      : [getDefaultWorktreeHostSearchEntry()]),
+    ...(SHOW_UI_LANGUAGE_SETTING
+      ? getLanguageEntries().map((entry) => ({
+          ...entry,
+          targetSectionId: 'appearance-language'
+        }))
+      : []),
     ...getGeneralNavigationSearchEntries(),
+    {
+      title: getGeneralSubPageTitle('confirmations', translate),
+      keywords: [translate('settings.general.manageConfirmations', 'Manage confirmation prompts')],
+      targetSectionId: 'general-confirmations'
+    },
     ...Object.values(getGeneralConfirmationSearchEntries()),
-    ...getGeneralDestinationSearchEntries(),
-    ...(options.includeProjectRuntime === false ? [] : getGeneralProjectRuntimeSearchEntries()),
-    ...getGeneralEditorSearchEntries(),
-    ...getGeneralCliSearchEntries(),
-    ...getGeneralUpdateSearchEntries(options),
-    ...getGeneralSupportSearchEntries()
+    ...getGeneralUpdatesCardSearchEntries(options),
+    {
+      title: getGeneralSubPageTitle('about', translate),
+      targetSectionId: 'general-about'
+    },
+    ...(desktop ? [getAdvancedSearchEntry().uninstall] : [])
   ]
 }
-
-export const getGeneralWorkspaceSearchEntries = createLocalizedCatalog(() =>
-  getGeneralWorkspaceSearchDescriptors().map(({ entry }) => entry)
-)
 
 const getGeneralWorkspaceSearchKeywordsByAnchor = createLocalizedCatalog(
   () =>
@@ -262,17 +264,10 @@ export function getGeneralWorkspaceSettingKeywords(sectionId: string): string[] 
   return getGeneralWorkspaceSearchKeywordsByAnchor().get(sectionId)
 }
 
-export const getGeneralDestinationSearchEntries = createLocalizedCatalog(() => [
-  ...(['folder', 'worktrees', 'open-in', 'editor'] as const).map((page) => ({
-    title: getGeneralSubPageTitle(page, translate)
-  })),
-  ...getGeneralUpdatesHeadingSearchEntries()
-])
-
 /** The card's own name and its old About name; a match on these shows every update row. */
 export const getGeneralUpdatesTitleSearchEntries = createLocalizedCatalog(() => [
   {
-    title: translate('settings.general.about.title', 'Orca Updates'),
+    title: translate('settings.general.about.title', 'App updates'),
     keywords: [
       ...translateSearchKeyword('settings.general.search.keywords.about', 'about'),
       ...translateSearchKeyword('settings.general.search.keywords.aboutTitle', 'About'),
@@ -285,6 +280,7 @@ export const getGeneralUpdatesTitleSearchEntries = createLocalizedCatalog(() => 
 export const getGeneralUpdatesHeadingSearchEntries = createLocalizedCatalog(() =>
   getGeneralUpdatesTitleSearchEntries().map((entry) => ({
     ...entry,
+    targetSectionId: 'general-updates',
     keywords: [
       ...(entry.keywords ?? []),
       ...translateSearchKeyword('settings.general.search.keywords.star', 'star')

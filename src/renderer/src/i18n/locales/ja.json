@@ -1,18 +1,18 @@
 {
   "extensionSkills": {
-    "category": "エージェントスキル",
+    "category": "Agent スキル",
     "added": "追加",
     "modified": "変更あり",
     "unchanged": "変更なし",
     "unknown": "比較できません",
-    "trust": "スキルの指示は複数のプロジェクトでエージェントの動作に影響することがあります。信頼できる提供元のスキルのみを使用してください。",
-    "adds": "エージェントスキルを追加",
-    "warning": "このホストにスキルをインストールします。指示はすべてのプロジェクトでエージェントの動作に影響する場合があります。スキルの追加や変更には承認が必要です。",
-    "label": "エージェントスキル",
+    "trust": "スキルの指示は複数のプロジェクトで Agent の動作に影響することがあります。信頼できる提供元のスキルのみを使用してください。",
+    "adds": "Agent スキルを追加",
+    "warning": "このホストにスキルをインストールします。指示はすべてのプロジェクトで Agent の動作に影響する場合があります。スキルの追加や変更には承認が必要です。",
+    "label": "Agent スキル",
     "edited": "ローカルの変更を保持しました",
     "claimed": "別の拡張機能がこのスキルを提供しています",
     "exists": "同名の既存スキルを保持しました",
-    "provider": "エージェントフォルダーの既存のコピーを保持しました",
+    "provider": "Agent フォルダーの既存のコピーを保持しました",
     "failed": "このスキルを同期できませんでした"
   },
   "agentLaunch": {
@@ -59,24 +59,26 @@
     "pages": {
       "groups": {
         "agents": "Agent",
-        "connections": "接続",
-        "workspace": "ワークスペース",
-        "app": "アプリ"
+        "connections": "接続と共有",
+        "workspace": "ワークスペースと開発",
+        "common": "よく使う設定",
+        "workflows": "ワークフロー",
+        "system": "システム"
       },
       "general": "一般",
       "agents": "動作と履歴",
-      "agentCatalog": "エージェントカタログ",
-      "chatVoice": "チャットと音声",
+      "agentCatalog": "Agent カタログ",
+      "chatVoice": "チャットと音声入力",
       "bots": "ボット",
-      "orchestration": "オーケストレーション",
+      "orchestration": "複数 Agent の連携",
       "automations": "オートメーション",
       "browser": "ブラウザ",
       "computerUse": "コンピューター操作",
       "skillsMcp": "スキルと MCP",
       "remoteHosts": "リモートホスト",
-      "mobile": "モバイル",
-      "integrations": "連携",
-      "sharing": "共有",
+      "mobile": "モバイル接続",
+      "integrations": "サービス連携",
+      "sharing": "共有の管理",
       "workspacesInput": "ワークスペースと入力",
       "terminal": "ターミナル",
       "gitReview": "Git とレビュー",
@@ -84,29 +86,35 @@
       "notifications": "通知",
       "keyboardShortcuts": "キーボードショートカット",
       "privacySecurity": "プライバシーとセキュリティ",
-      "account": "アカウント",
-      "usage": "使用状況"
+      "account": "Manta アカウント",
+      "usage": "使用状況の統計",
+      "providerAccounts": "AI プロバイダーアカウント",
+      "computerMcp": "コンピューター操作と MCP",
+      "workspace": "ワークスペース",
+      "editor": "エディターと入力",
+      "mobileEmulator": "モバイルエミュレーター",
+      "privacyPermissions": "プライバシーと権限",
+      "network": "ネットワークと互換性",
+      "cli": "Manta CLI",
+      "experimental": "実験的な機能",
+      "chat": "チャット"
     },
     "agentCatalog": {
       "defaults": "デフォルト設定",
       "behaviorSearchDescription": "Agent の履歴とローカルでの動作を管理します。",
-      "settingsLink": "設定 → エージェントカタログ",
-      "searchDescription": "デフォルトと CLI 更新の設定、エージェントのインストール、起動コマンドのカスタマイズを行います。"
+      "settingsLink": "設定 → Agent カタログ",
+      "searchDescription": "デフォルトと CLI 更新の設定、Agent のインストール、起動コマンドのカスタマイズを行います。"
     },
     "chat": {
       "launch": {
-        "on": "チャット UI はオンです",
-        "off": "チャット UI はオフです",
         "agents": "Agent ごとのデフォルト起動モード",
         "agentsDescription": "各 Agent をチャット UI と CLI のどちらで開くか選択します。",
-        "chatDescription": "新規 Agent はデフォルトでチャットで開きます。",
-        "cliDescription": "新規 Agent はデフォルトで CLI で開きます。",
         "toggle": "デフォルトでチャット UI を使用"
       },
-      "permissionsAgentsLink": "設定 → エージェントカタログ",
+      "permissionsAgentsLink": "設定 → Agent カタログ",
       "permissionsTitle": "新しいチャットの権限",
       "permissionsAgentList": "新しいチャットの権限（Agent 別）",
-      "permissionsDescription": "新しいチャットにのみ適用されます。ターミナルで開くAgentには、設定 → エージェントカタログ → Agentの権限が適用されます。",
+      "permissionsDescription": "新規チャットにのみ適用されます。ターミナルで開く Agent には、設定 → Agent カタログ → Agent の権限が適用されます。",
       "description": "チャットの外観と動作を選びます。",
       "names": {
         "title": "チャット名",
@@ -136,7 +144,9 @@
         "searchTerminal": "ターミナル",
         "searchCli": "CLI"
       },
-      "permissionsDescriptionOwnAgents": "新しいチャットは、設定 → エージェントカタログ にある各 Agent の権限に従います。"
+      "permissionsDescriptionOwnAgents": "新規チャットは、設定 → Agent カタログ にある各 Agent の権限に従います。",
+      "localDefault": "このコンピューターの既定値",
+      "manageDefault": "新規 Agent の既定値は Agent カタログで変更できます。"
     },
     "terminal": {
       "optionLayoutAlt": "ABCまたはU.S. — OptionはAlt/Escシーケンスを送信します",
@@ -637,7 +647,7 @@
       "customArgsTooltip": "独自の起動引数を使用します。",
       "editRowPermissions": "{{agent}} 権限: {{mode}}",
       "permissionsTitle": "権限",
-      "permissionsChoiceExplanation": "Agent が確認なしでできる操作を設定します。個別の権限はエージェントカタログで変更できます。",
+      "permissionsChoiceExplanation": "Agent が確認なしでできる操作を設定します。個別の権限は Agent カタログで変更できます。",
       "permissionEachOwn": "各 Agent 独自の設定",
       "permissionArgsTerminalOnly": "これらの引数で {{agent}} の権限を設定できるため、Orca は CLI フラグを追加しません。チャットには上の権限設定を使います。",
       "localSaveFailed": "Agent 設定を保存できませんでした。もう一度お試しください。",
@@ -837,7 +847,6 @@
         "worktrees": "他のツールのワークツリー"
       },
       "folder": {
-        "oneFolder": "1 つのフォルダー",
         "perProject": "プロジェクトごとのフォルダー"
       },
       "search": {
@@ -903,28 +912,17 @@
         "diffs": "差分"
       },
       "editor": {
-        "sideBySide": "左右に並べた差分",
-        "inline": "インライン差分",
         "description": "保存、エディター、差分、Markdown のオプション"
-      },
-      "workspaces": {
-        "title": "ワークスペース"
       },
       "worktrees": {
         "addFolder": "フォルダーを追加…",
-        "customRules": "カスタムルール",
-        "cancelAdd": "キャンセル",
-        "hidden": "すべて非表示",
-        "description": "Claude Code、GSD などの場所",
-        "shown": "デフォルトで表示"
+        "cancelAdd": "キャンセル"
       },
       "openIn": {
-        "none": "追加されたアプリはありません",
         "description": "ワークスペースの「アプリで開く」メニューに表示するアプリ"
       },
       "tabs": {
-        "orderHelp": "タブを最近使った順または並び順に切り替えます。",
-        "title": "タブ"
+        "orderHelp": "タブを最近使った順または並び順に切り替えます。"
       },
       "about": {
         "title": "Orca のアップデート",
@@ -956,7 +954,18 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "interfaceTabs": "インターフェースとタブ",
+      "manageConfirmations": "確認メッセージの管理",
+      "confirmationHelp": "閉じる、削除、強制プッシュの前に確認するかどうかを選択します。",
+      "enabledConfirmations": "{{value0}} 件が有効",
+      "aboutManta": "Manta について",
+      "aboutHelp": "バージョンの表示、更新の確認、Manta のアンインストールを行います。",
+      "aboutWebHelp": "バージョンを表示し、更新を確認します。",
+      "details": "詳細を表示",
+      "manageAccount": "アカウント管理",
+      "worktreeDefaults": "ワークツリーの既定値",
+      "summary": "言語、タブ、操作の確認、アプリの更新。"
     },
     "openInApp": {
       "preset": {
@@ -1587,10 +1596,10 @@
       "memoryAlreadySaved": "その内容はすでにメモリーにあります。",
       "memoryNoFact": "まず言葉を入力してください。",
       "permissionDefaultShort": "デフォルト",
-      "permissionDefaultTooltip": "「設定 → エージェントカタログ」の設定を使用",
-      "permissionDefaultTooltipOnHost": "{{host}} の「設定 → エージェントカタログ」の設定を使用",
-      "permissionDefaultTooltipFallback": "「設定 → エージェントカタログ」の設定を使用します。{{agent}} には {{configured}} がないため、{{mode}} で起動します。",
-      "permissionDefaultTooltipFallbackOnHost": "{{host}} の「設定 → エージェントカタログ」の設定を使用します。{{agent}} には {{configured}} がないため、{{mode}} で起動します。",
+      "permissionDefaultTooltip": "「設定 → Agent カタログ」の設定を使用",
+      "permissionDefaultTooltipOnHost": "{{host}} の「設定 → Agent カタログ」の設定を使用",
+      "permissionDefaultTooltipFallback": "「設定 → Agent カタログ」の設定を使用します。{{agent}} には {{configured}} がないため、{{mode}} で起動します。",
+      "permissionDefaultTooltipFallbackOnHost": "{{host}} の「設定 → Agent カタログ」の設定を使用します。{{agent}} には {{configured}} がないため、{{mode}} で起動します。",
       "permissionOwnDescription": "{{agent}} 独自の権限設定を使用します",
       "permissionPinned": "{{name}} は常に {{mode}} で起動します",
       "permissionReset": "デフォルトに戻す",
@@ -2032,7 +2041,6 @@
       "unlinkTitleIn": "{{workspace}} の {{name}} との連携を解除しますか？"
     },
     "deleteAccount": {
-      "groupTitle": "Orca アカウント",
       "error": {
         "rateLimitedTitle": "リクエストが多すぎます",
         "expiredTitle": "セッションの有効期限が切れました",
@@ -2370,6 +2378,44 @@
         "readFailed": "設定を読み取れませんでした: {{message}}",
         "readFileFallback": "設定ファイルを読み取れませんでした"
       }
+    },
+    "searchAliases": {
+      "catalog": "Agent カタログ",
+      "behavior": "動作と履歴",
+      "chat": "チャットと音声",
+      "emulator": "モバイルエミュレーター",
+      "pair": "スマートフォンのペアリング",
+      "links": "共有とリンク",
+      "tools": "Agent ツール"
+    },
+    "tabs": {
+      "theme": "テーマ",
+      "window": "ウィンドウ",
+      "fonts": "フォントと拡大率",
+      "chatStyle": "チャットの外観",
+      "chatBehavior": "チャットの動作",
+      "voice": "音声入力",
+      "runtime": "動作",
+      "history": "履歴と削除",
+      "search": "セッション検索",
+      "location": "場所とアプリ",
+      "worktrees": "ワークツリー",
+      "cleanup": "クリーンアップ",
+      "editing": "編集と保存",
+      "diffs": "差分表示",
+      "input": "入力動作",
+      "basic": "基本設定",
+      "interaction": "操作",
+      "services": "サービス",
+      "servers": "Manta サーバー",
+      "artifacts": "成果物",
+      "skills": "スキル",
+      "links": "公開リンク",
+      "privacy": "プライバシー",
+      "permissions": "システム権限",
+      "terminalAppearance": "ターミナルの外観",
+      "terminalLook": "ターミナルのテーマ、フォント、カーソル。",
+      "terminalInput": "スクロール、マウス、クリップボードの動作。"
     }
   },
   "menu": {
@@ -3756,7 +3802,6 @@
         "2eece16ad1": "通知",
         "1f452cbd4c": "選択と編集の動作。",
         "0c6ee88a5f": "入力と編集",
-        "b11a5a48a2": "テーマ、ズーム、アプリとターミナルの外観、サイドバー、ステータスバー。",
         "93d88d20bf": "外観",
         "2d0659f6f0": "グローバルターミナル、ブラウザ、および markdown タブ。",
         "65b19f5bde": "フローティングワークスペース",
@@ -3773,7 +3818,6 @@
         "09607cb0fe": "Git とソース管理",
         "33a5e1d597": "GitHub、GitLab、Linear、およびソースホスティングサービスを接続します。",
         "2b043783ef": "連携",
-        "2cd4ea75da": "ワークスペースのデフォルト、アプリのセットアップ、メンテナンス。",
         "13241992bd": "一般",
         "8ac3de82f5": "オンデバイスモデルを使用したローカルの音声からテキストへのディクテーション。",
         "6a50cdcd7c": "音声",
@@ -9594,7 +9638,6 @@
           },
           "b707773a0d": "ウィンドウを閉じても Orca はトレイで動作を続けます。Linux でトレイが検出されない場合は最小化します。",
           "interfaceTitle": "インターフェース",
-          "terminalTitle": "ターミナル",
           "windowSidebarSummary": "サイドバー、ステータスバー、ファイルエクスプローラー",
           "gitIgnoredGlossary": ".gitignore に一致するファイル。",
           "statusBarDescription": "表示するインジケーターを選択します。",
@@ -9969,7 +10012,6 @@
           "fc5c5306ff": "MS。",
           "8112cd6dcf": "最後の編集後、Orca が自動的に保存するまで待機する時間。初回起動のデフォルトは",
           "1bec6d8318": "最後の編集後、Orca が自動的に保存するまで待機する時間。",
-          "45c6e85c4d": "エディター",
           "4aa4d9fb73": "水平スクロールを必要とせずに、差分エディターで長い行を折り返します。",
           "bf16ef0af2": "オフ",
           "3f6892f307": "オン",
@@ -10389,7 +10431,7 @@
           "ffe13e36fb": "不足",
           "1e8f8d8fae": "準備完了",
           "checking": "インストールされている Agent とスキルパスを確認しています…",
-          "noAgents": "PATH 上に Agent CLI が検出されませんでした。 「設定」→「エージェントカタログ」で Agent をインストールし、再確認します。",
+          "noAgents": "PATH 上に Agent CLI が検出されませんでした。 「設定」→「Agent カタログ」で Agent をインストールし、再確認します。",
           "fullCoverage_one": "検出された 1 人の Agent 全員がスキルを持っています。",
           "fullCoverage_other": "検出されたすべての {{value0}} Agent がスキルを持っています。",
           "noCoverage": "上記スキルをインストールして再確認してください。",
@@ -10805,19 +10847,15 @@
           "7210ac09c4": "Agent のアクティビティとターミナルイベントに関するネイティブのデスクトップ通知。",
           "9907545fa3": "通知",
           "d0b7021d64": "選択と編集の動作。",
-          "6d1a27e193": "テーマ、ズーム、アプリとターミナルの外観、サイドバー、ステータスバー。",
           "2b4474780a": "外観",
           "3d9adfe6a5": "グローバルターミナル、ブラウザ、および markdown タブ。",
           "01f9d36292": "Orca およびコーディング Agent のモバイルエミュレータのサポートを構成します。",
           "ad9788036f": "ホームページ、リンクルーティング、およびセッション Cookie。",
           "c46215ea03": "ブラウザ",
           "6742c7932c": "グローバルまたはプロジェクトごとにスコープ設定された、保存されたターミナルコマンド。",
-          "b79b5b31e9": "シェル、レンダラー、セッション、およびターミナルの動作。",
-          "3de4bbb841": "ターミナル",
           "cfa34f4465": "ブランチの名前、基本参照、および Git AI 作成者。",
           "b07041697f": "GitHub、GitLab、Linear、およびソースホスティングサービスを接続します。",
           "c9ca101a3b": "連携",
-          "7807c11c4d": "一般",
           "5063bb47a5": "音声",
           "7118953f14": "Agent がコンピュータ上の任意のアプリを制御できるようにします。",
           "475980f53d": "Orca を通じて複数のコーディング Agent を調整します。",
@@ -21844,7 +21882,7 @@
         "sendToTryAgain": "もう一度試すには、メッセージを送信してください。",
         "sendAgainToTryOnceMore": "メッセージをもう一度送信して、再度お試しください。",
         "couldNotStart": "{{agent}} を起動できませんでした。",
-        "editSavedArguments": "設定 > エージェントカタログ > 引数で編集してください。",
+        "editSavedArguments": "設定 > Agent カタログ > 引数で編集してください。",
         "couldNotRestart": "{{agent}} を再起動できませんでした。",
         "cliTooOld": "{{host}} の {{agent}} CLI はバージョン {{installedVersion}} です。チャットには {{minimumVersion}} 以降が必要です。",
         "startTimedOut": "{{agent}} の起動に時間がかかりすぎました ({{seconds}} 秒経っても {{method}} に応答がありません)。",
@@ -21860,8 +21898,8 @@
         "antigravityCloudProjectMissing": "Google Agent Platform には Google Cloud プロジェクトが必要です。`gcloud config set project <id>` を実行するか、設定でプロジェクトを入力してください。",
         "antigravityApiKeyUnreadable": "Antigravity 用に保存した Gemini API キーをこのコンピュータで読み取れません。設定 → アカウント → Antigravity でもう一度保存してください。",
         "antigravityApiKeyMissing": "Antigravity 用の Gemini API キーが保存されておらず、GEMINI_API_KEY も設定されていません。設定 → アカウント → Antigravity でキーを追加してください。",
-        "cliMissing": "このチャットを実行しているコンピューターで {{agent}} が見つかりませんでした。インストールするか、[設定] → [エージェントカタログ] の [コマンド] を確認してください。",
-        "cliMissingInWslDistro": "WSL ディストリビューション {{distro}} に {{agent}} がインストールされていません。{{distro}} 内にインストールするか、[設定] → [エージェントカタログ] の [コマンド] を確認してください。",
+        "cliMissing": "このチャットを実行しているコンピュータで {{agent}} が見つかりませんでした。インストールするか、[設定] → [Agent カタログ] の [コマンド] を確認してください。",
+        "cliMissingInWslDistro": "WSL ディストリビューション {{distro}} に {{agent}} がインストールされていません。{{distro}} 内にインストールするか、[設定] → [Agent カタログ] の [コマンド] を確認してください。",
         "signInFirst": "先にサインインしてください。",
         "signInThenRunCommand": "サインインしてから、/{{command}} をもう一度実行してください。",
         "signInThenSend": "サインインしてから、メッセージをもう一度送信してください。",
@@ -21873,10 +21911,10 @@
         "historyInOtherAccount": "このチャットの履歴は別の Claude アカウントにあります。続けるには、そのアカウントに切り替えてください。",
         "claudeAccountFolderMissing": "選択した Claude アカウントのフォルダーが見つかりません。もう一度サインインするか、別のアカウントを選択してください。",
         "claudeAccountSetupFailed": "選択した Claude アカウントを設定できませんでした。もう一度試すか、別のアカウントを選択してください。",
-        "agentCommandNotRunnable": "設定 → エージェントカタログ にある {{agent}} の「コマンド」は、Orca が見つけられるプログラムで始める必要があります。変数、パイプなどのシェル構文には対応していません。変数には「環境」設定を使用してください。コマンドを変更するかリセットしてください。",
-        "agentCommandFailed": "設定 → エージェントカタログ にある {{agent}} の「コマンド」で {{agent}} を起動できませんでした: {{detail}}。コマンドを変更するかリセットしてください。",
+        "agentCommandNotRunnable": "設定 → Agent カタログ にある {{agent}} の「コマンド」は、Orca が見つけられるプログラムで始める必要があります。変数、パイプなどのシェル構文には対応していません。変数には「環境」設定を使用してください。コマンドを変更するかリセットしてください。",
+        "agentCommandFailed": "設定 → Agent カタログ にある {{agent}} の「コマンド」で {{agent}} を起動できませんでした: {{detail}}。コマンドを変更するかリセットしてください。",
         "runtimeNotInstalled": "{{agent}} はこのチャットを実行しているコンピューターにインストールされていません。最新バージョンの Orca でチャットからインストールしてください。",
-        "fullAccessAsRoot": "{{agent}} は root として実行されている間はフルアクセスを使用しません。このチャットを実行しているコンピューターの [設定 → エージェントカタログ] で {{agent}} に別の権限を選択してから、新しいチャットを開始してください。",
+        "fullAccessAsRoot": "{{agent}} は root として実行されている間はフルアクセスを使用しません。このチャットを実行しているコンピュータの [設定 → Agent カタログ] で {{agent}} に別の権限を選択してから、新規チャットを開始してください。",
         "botToolsNeedStatusHooks": "{{agent}} のボットにはAgent 状態フックが必要です。ボットのツールはこれによってボットとして動作します。[設定 → 動作と履歴] で {{agent}} のフックをオンにしてから、新しいチャットを開始してください。",
         "botToolsGatewayOutdated": "{{agent}} のゲートウェイがまだ古い Orca プラグインで動作しているため、このボットのツールはボットとして動作できません。`hermes gateway stop` を実行してから、新しいチャットを開始してください。",
         "launchPreparationFailed": "Orca は、このチャットを実行しているコンピューターで {{agent}} の起動を準備できませんでした。",
@@ -25373,7 +25411,7 @@
       "heroBody": "{{size}} MB の一度きりのダウンロードです。このチャットを実行するコンピューター上の {{agent}} チャットで共有されます。",
       "heroBodyNoSize": "一度きりのダウンロードです。このチャットを実行するコンピューター上の {{agent}} チャットで共有されます。",
       "stripSize": "このチャットを実行するコンピューターに {{size}} MB をダウンロード",
-      "settingsHint": "設定 › エージェントカタログ からも行えます",
+      "settingsHint": "設定 › Agent カタログ からも行えます",
       "installShort": "インストール",
       "tryAgain": "再試行",
       "cancelShort": "キャンセル",

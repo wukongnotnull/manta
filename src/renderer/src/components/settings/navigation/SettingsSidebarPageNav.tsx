@@ -14,7 +14,7 @@ export type SettingsSidebarPage = Pick<
 
 export type SettingsSidebarPageGroup = {
   id: string
-  title: string | null
+  title: string
   pages: SettingsSidebarPage[]
 }
 
@@ -75,7 +75,7 @@ function SettingsSidebarRowContent({
           !modal && !isActive && 'text-worktree-sidebar-foreground/65'
         )}
       />
-      <span className="min-w-0 truncate">{item.title}</span>
+      <span className="min-w-0 wrap-anywhere whitespace-normal">{item.title}</span>
       {trailing}
       {isVisibleInstallStatus(item.installStatus) ? (
         <SettingsInstallStatusBadge status={item.installStatus} />
@@ -95,7 +95,7 @@ function SettingsSidebarRowContent({
   )
 }
 
-export function SettingsSidebarPageItem({
+function SettingsSidebarPageItem({
   page,
   ...nav
 }: RowNavProps & { page: SettingsSidebarPage }): React.JSX.Element {
@@ -140,22 +140,22 @@ export function SettingsSidebarPageGroups({
       {groups.map((group, index) => (
         <div
           key={group.id}
+          role="group"
+          aria-label={group.title}
           className={cn(
             nav.modal ? 'flex flex-col gap-0.5' : 'space-y-1',
             nav.modal && index > 0 && 'border-t border-border pt-2.5'
           )}
         >
-          {group.title ? (
-            <p
-              className={
-                nav.modal
-                  ? 'px-2 pt-1 pb-0.5 text-[11.5px] font-medium text-(--cds-text-muted)'
-                  : 'px-3 text-xs font-medium text-worktree-sidebar-foreground/65'
-              }
-            >
-              {group.title}
-            </p>
-          ) : null}
+          <p
+            className={
+              nav.modal
+                ? 'px-2 pt-1 pb-0.5 text-[11.5px] font-medium text-(--cds-text-muted)'
+                : 'px-3 text-xs font-medium text-worktree-sidebar-foreground/65'
+            }
+          >
+            {group.title}
+          </p>
           <div className="flex flex-col gap-0.5">
             {group.pages.map((page) => (
               <SettingsSidebarPageItem key={page.id} page={page} {...nav} />

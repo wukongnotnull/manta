@@ -4,7 +4,13 @@ import type { SettingsNavInstallStatus, SettingsNavSection } from './settings-na
 import { isBotsSettingsSection } from '../bots/bot-settings-section-ids'
 
 // Sidebar pages group the existing sections; each section keeps its own id, visibility and deep links.
-export type SettingsPageGroupId = 'top' | 'agents' | 'connections' | 'workspace' | 'app' | 'pinned'
+export type SettingsPageGroupId =
+  | 'common'
+  | 'agents'
+  | 'workspace'
+  | 'workflows'
+  | 'connections'
+  | 'system'
 
 type SettingsPageDefinition = {
   id: string
@@ -17,193 +23,160 @@ type SettingsPageDefinition = {
 
 export const SETTINGS_PAGE_GROUPS: readonly {
   id: SettingsPageGroupId
-  titleKey: string | null
+  titleKey: string
   titleDefault: string
 }[] = [
-  { id: 'top', titleKey: null, titleDefault: '' },
+  { id: 'common', titleKey: 'settings.pages.groups.common', titleDefault: 'Common' },
   { id: 'agents', titleKey: 'settings.pages.groups.agents', titleDefault: 'Agents' },
-  { id: 'connections', titleKey: 'settings.pages.groups.connections', titleDefault: 'Connections' },
-  { id: 'workspace', titleKey: 'settings.pages.groups.workspace', titleDefault: 'Workspace' },
-  { id: 'app', titleKey: 'settings.pages.groups.app', titleDefault: 'App' }
+  {
+    id: 'workspace',
+    titleKey: 'settings.pages.groups.workspace',
+    titleDefault: 'Workspace & development'
+  },
+  { id: 'workflows', titleKey: 'settings.pages.groups.workflows', titleDefault: 'Workflows' },
+  {
+    id: 'connections',
+    titleKey: 'settings.pages.groups.connections',
+    titleDefault: 'Connections & sharing'
+  },
+  { id: 'system', titleKey: 'settings.pages.groups.system', titleDefault: 'System' }
 ]
+
+function settingsPage(
+  group: SettingsPageGroupId,
+  id: string,
+  titleKey: string,
+  titleDefault: string,
+  members: readonly string[] = [id]
+): SettingsPageDefinition {
+  return { group, id, titleKey: `settings.pages.${titleKey}`, titleDefault, members }
+}
 
 export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
-  {
-    id: 'general',
-    group: 'top',
-    titleKey: 'settings.pages.general',
-    titleDefault: 'General',
-    members: ['general', 'advanced', 'experimental', 'dev']
-  },
-  {
-    id: 'agent-catalog',
-    group: 'agents',
-    titleKey: 'settings.pages.agentCatalog',
-    titleDefault: 'Agent catalog',
-    members: ['agent-catalog']
-  },
-  {
-    id: 'agents',
-    group: 'agents',
-    titleKey: 'settings.pages.agents',
-    titleDefault: 'Behavior & history',
-    members: ['agents']
-  },
-  {
-    id: 'accounts',
-    group: 'agents',
-    titleKey: 'auto.hooks.useSettingsNavigationMetadata.f70ac54d38',
-    titleDefault: 'AI Provider Accounts',
-    members: ['accounts']
-  },
-  {
-    id: 'bots',
-    group: 'agents',
-    titleKey: 'settings.pages.bots',
-    titleDefault: 'Bots',
-    members: ['bots']
-  },
-  {
-    id: 'chat-voice',
-    group: 'agents',
-    titleKey: 'settings.pages.chatVoice',
-    titleDefault: 'Chat & voice',
-    members: ['chat', 'voice']
-  },
-  {
-    id: 'orchestration',
-    group: 'agents',
-    titleKey: 'settings.pages.orchestration',
-    titleDefault: 'Orchestration',
-    members: ['orchestration']
-  },
-  {
-    id: 'automations',
-    group: 'agents',
-    titleKey: 'settings.pages.automations',
-    titleDefault: 'Automations',
-    members: ['automations']
-  },
-  {
-    id: 'browser',
-    group: 'agents',
-    titleKey: 'settings.pages.browser',
-    titleDefault: 'Browser',
-    members: ['browser']
-  },
-  {
-    id: 'computer-use',
-    group: 'agents',
-    titleKey: 'settings.pages.computerUse',
-    titleDefault: 'Computer use',
-    members: ['computer-use']
-  },
-  {
-    id: 'skills-mcp',
-    group: 'agents',
-    titleKey: 'settings.pages.skillsMcp',
-    titleDefault: 'Skills & MCP',
-    members: ['share-skills', 'mcp-servers']
-  },
-  {
-    id: 'remote-hosts',
-    group: 'connections',
-    titleKey: 'settings.pages.remoteHosts',
-    titleDefault: 'Remote hosts',
-    members: ['servers', 'ssh']
-  },
-  {
-    id: 'mobile',
-    group: 'connections',
-    titleKey: 'settings.pages.mobile',
-    titleDefault: 'Mobile',
-    members: ['mobile', 'mobile-emulator']
-  },
-  {
-    id: 'integrations',
-    group: 'connections',
-    titleKey: 'settings.pages.integrations',
-    titleDefault: 'Integrations',
-    members: ['integrations', 'tasks', 'linear']
-  },
-  {
-    id: 'sharing',
-    group: 'connections',
-    titleKey: 'settings.pages.sharing',
-    titleDefault: 'Sharing',
-    members: ['artifacts', 'shared-links']
-  },
-  {
-    id: 'workspaces-input',
-    group: 'workspace',
-    titleKey: 'settings.pages.workspacesInput',
-    titleDefault: 'Workspaces & input',
-    members: ['workspace-cleanup', 'input', 'floating-workspace']
-  },
-  {
-    id: 'terminal',
-    group: 'workspace',
-    titleKey: 'settings.pages.terminal',
-    titleDefault: 'Terminal',
-    members: ['terminal', 'quick-commands']
-  },
-  {
-    id: 'git-review',
-    group: 'workspace',
-    titleKey: 'settings.pages.gitReview',
-    titleDefault: 'Git & review',
-    members: ['git']
-  },
-  {
-    id: 'appearance',
-    group: 'app',
-    titleKey: 'settings.pages.appearance',
-    titleDefault: 'Appearance',
-    members: ['appearance']
-  },
-  {
-    id: 'notifications',
-    group: 'app',
-    titleKey: 'settings.pages.notifications',
-    titleDefault: 'Notifications',
-    members: ['notifications']
-  },
-  {
-    id: 'keyboard-shortcuts',
-    group: 'app',
-    titleKey: 'settings.pages.keyboardShortcuts',
-    titleDefault: 'Keyboard shortcuts',
-    members: ['shortcuts']
-  },
-  {
-    id: 'privacy-security',
-    group: 'app',
-    titleKey: 'settings.pages.privacySecurity',
-    titleDefault: 'Privacy & security',
-    members: ['privacy', 'developer-permissions', 'session-history']
-  },
-  {
-    id: 'account',
-    group: 'pinned',
-    titleKey: 'settings.pages.account',
-    titleDefault: 'Account',
-    members: ['orca-account']
-  },
-  {
-    id: 'usage',
-    group: 'pinned',
-    titleKey: 'settings.pages.usage',
-    titleDefault: 'Usage',
-    members: ['stats']
-  }
+  settingsPage('common', 'general', 'general', 'General'),
+  settingsPage('common', 'appearance', 'appearance', 'Appearance', [
+    'appearance',
+    'appearance-fonts',
+    'appearance-window'
+  ]),
+  settingsPage('common', 'notifications', 'notifications', 'Notifications'),
+  settingsPage('common', 'keyboard-shortcuts', 'keyboardShortcuts', 'Keyboard shortcuts', [
+    'shortcuts'
+  ]),
+  settingsPage('common', 'account', 'account', 'Manta account', ['orca-account']),
+
+  settingsPage('agents', 'agent-catalog', 'agentCatalog', 'Agent catalog'),
+  settingsPage('agents', 'accounts', 'providerAccounts', 'AI provider accounts'),
+  settingsPage('agents', 'usage', 'usage', 'Usage statistics', ['stats']),
+  settingsPage('agents', 'chat-voice', 'chatVoice', 'Chat & voice input', [
+    'chat-style',
+    'chat',
+    'voice'
+  ]),
+  settingsPage('agents', 'agents', 'agents', 'Behavior & history', [
+    'agents',
+    'agent-history',
+    'session-history'
+  ]),
+  settingsPage('agents', 'computer-use', 'computerUse', 'Computer use', [
+    'computer-use',
+    'mcp-servers'
+  ]),
+
+  settingsPage('workspace', 'workspace', 'workspace', 'Workspace', [
+    'workspace',
+    'worktrees',
+    'workspace-cleanup',
+    'floating-workspace'
+  ]),
+  settingsPage('workspace', 'editor', 'editor', 'Editor & input', [
+    'editor',
+    'editor-diff',
+    'editor-markdown',
+    'input'
+  ]),
+  settingsPage('workspace', 'terminal', 'terminal', 'Terminal', [
+    'terminal',
+    'terminal-appearance',
+    'terminal-interaction',
+    'quick-commands',
+    'terminal-advanced'
+  ]),
+  settingsPage('workspace', 'git-review', 'gitReview', 'Git & code review', ['git']),
+  settingsPage('workspace', 'browser', 'browser', 'Browser'),
+  settingsPage('workspace', 'mobile-emulator', 'mobileEmulator', 'Mobile device emulator'),
+
+  settingsPage('workflows', 'bots', 'bots', 'Bots'),
+  settingsPage('workflows', 'automations', 'automations', 'Automations'),
+  settingsPage('workflows', 'orchestration', 'orchestration', 'Multi-agent orchestration'),
+
+  settingsPage('connections', 'integrations', 'integrations', 'Service integrations', [
+    'integrations',
+    'tasks',
+    'linear'
+  ]),
+  settingsPage('connections', 'remote-hosts', 'remoteHosts', 'Remote hosts', ['servers', 'ssh']),
+  settingsPage('connections', 'mobile', 'mobile', 'Mobile connection'),
+  settingsPage('connections', 'sharing', 'sharing', 'Manage sharing', [
+    'artifacts',
+    'share-skills',
+    'shared-links'
+  ]),
+
+  settingsPage('system', 'privacy-security', 'privacyPermissions', 'Privacy & permissions', [
+    'privacy',
+    'developer-permissions'
+  ]),
+  settingsPage('system', 'advanced', 'network', 'Network & compatibility'),
+  settingsPage('system', 'cli', 'cli', 'Manta CLI'),
+  settingsPage('system', 'experimental', 'experimental', 'Experiments', ['experimental', 'dev'])
 ]
 
-const PAGE_BY_MEMBER = new Map<string, SettingsPageDefinition>(
-  SETTINGS_PAGES.flatMap((page) => page.members.map((member) => [member, page] as const))
-)
+const PAGE_MEMBER_IDS = new Set(SETTINGS_PAGES.flatMap((page) => page.members))
 
-export function getSettingsPageDefinition(sectionId: string): SettingsPageDefinition | undefined {
-  return PAGE_BY_MEMBER.get(sectionId)
+// Keep previous destinations discoverable after renaming or splitting a page.
+function getSearchAliases(t: Translate): Partial<Record<string, string[]>> {
+  const workspaceInput = t('settings.pages.workspacesInput', 'Workspaces & input')
+  const skillsMcp = t('settings.pages.skillsMcp', 'Skills & MCP')
+  return {
+    'agent-catalog': [t('settings.searchAliases.catalog', 'Agent catalog')],
+    agents: [t('settings.searchAliases.behavior', 'Behavior & history')],
+    'chat-style': [t('settings.searchAliases.chat', 'Chat & voice')],
+    'computer-use': [t('settings.searchAliases.tools', 'Agent tools')],
+    'mcp-servers': [skillsMcp],
+    'share-skills': [skillsMcp],
+    workspace: [workspaceInput],
+    editor: [workspaceInput, t('settings.general.pages.editor', 'Editor and diffs')],
+    'mobile-emulator': [t('settings.searchAliases.emulator', 'Mobile emulator')],
+    mobile: [t('settings.searchAliases.pair', 'Phone pairing')],
+    artifacts: [t('settings.searchAliases.links', 'Sharing & links')],
+    privacy: [t('settings.pages.privacySecurity', 'Privacy & security')]
+  }
+}
+
+export function orderSettingsSections(
+  sections: SettingsNavSection[],
+  t: Translate
+): SettingsNavSection[] {
+  const aliases = getSearchAliases(t)
+  const pages = buildSettingsPageRows(sections, t)
+  return [
+    ...pages.flatMap((page) =>
+      page.members.map((section, index) => {
+        const title = index === 0 ? page.title : section.title
+        const tabTitle = page.members.length > 1 ? (section.tabTitle ?? section.title) : undefined
+        const keywords = new Set([
+          ...(section.searchKeywords ?? []),
+          ...(aliases[section.id] ?? []),
+          section.title,
+          ...(tabTitle ? [tabTitle] : [])
+        ])
+        keywords.delete(title)
+        return { ...section, title, tabTitle, searchKeywords: [...keywords] }
+      })
+    ),
+    ...sections.filter((section) => !PAGE_MEMBER_IDS.has(section.id))
+  ]
 }
 
 export type SettingsPageRow = {
@@ -221,7 +194,7 @@ export type SettingsPageRow = {
 
 export type SettingsPageNavGroup = {
   id: SettingsPageGroupId
-  title: string | null
+  title: string
   pages: SettingsPageRow[]
 }
 
@@ -258,16 +231,21 @@ export function buildSettingsPageRows(
       return []
     }
     const lead = members[0]
+    let title = t(page.titleKey, page.titleDefault)
+    if (page.id === 'computer-use') {
+      title =
+        members.length > 1
+          ? t('settings.pages.computerMcp', 'Computer use & MCP')
+          : (lead.tabTitle ?? lead.title)
+    } else if (page.id === 'chat-voice' && !sectionById.has('voice')) {
+      title = t('settings.pages.chat', 'Chat')
+    }
     return [
       {
         id: page.id,
         group: page.group,
-        title:
-          members.length === 1 && page.members.length > 1
-            ? lead.title
-            : t(page.titleKey, page.titleDefault),
+        title,
         icon: lead.icon,
-        // Only a single-section page inherits a badge (Plugins Alpha); individual sections keep their own badges.
         badge: members.length === 1 ? lead.badge : undefined,
         installStatus: pickInstallStatus(members),
         members,
@@ -289,7 +267,7 @@ export function buildSettingsPageNavGroups(
     return [
       {
         id: group.id,
-        title: group.titleKey ? t(group.titleKey, group.titleDefault) : null,
+        title: t(group.titleKey, group.titleDefault),
         pages
       }
     ]

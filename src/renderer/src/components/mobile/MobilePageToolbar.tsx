@@ -19,7 +19,10 @@ export function MobilePageToolbar({
     ? t('auto.components.mobile.MobilePageToolbar.c669abcf8f', 'Hide from sidebar')
     : t('auto.components.mobile.MobilePageToolbar.fb5f28330e', 'Show in sidebar')
   const sidebarToggleTooltip = showMobileButton
-    ? t('auto.components.mobile.MobilePageToolbar.e1c7b4a92d', 'Configure in Settings > Mobile.')
+    ? t(
+        'auto.components.mobile.MobilePageToolbar.e1c7b4a92d',
+        'Configure in Settings > Mobile connection.'
+      )
     : t(
         'auto.components.mobile.MobilePageToolbar.f3d8e5b71a',
         'Adds the shortcut back to the sidebar.'

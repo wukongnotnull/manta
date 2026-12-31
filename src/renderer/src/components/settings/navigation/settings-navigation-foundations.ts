@@ -9,6 +9,14 @@ import type {
   SettingsNavTarget
 } from '@/components/settings/navigation/settings-navigation-types'
 import type { SettingsDeepLinkTargetWatch } from './settings-deep-link-target-watcher'
+import { USAGE_PERCENTAGE_DISPLAY_SETTING_ID } from '../appearance/appearance-usage-percentage-search'
+import { WORKTREE_CARD_STYLE_SETTING_ID } from '../appearance/appearance-worktree-card-style-search'
+import { OSC52_CLIPBOARD_SETTING_ID } from '../../terminal-pane/clipboard/osc52-clipboard-setting-anchor'
+import { TERMINAL_THEME_MODE_SETTING_ID } from '../terminal/themes/terminal-theme-search'
+import { TERMINAL_MAC_YEN_SETTING_ID } from '../terminal/platform/terminal-advanced-platform-search'
+import { GENERAL_SETTING_OWNERS } from '../general/general-setting-anchors'
+import { getAgentHistorySearchEntries } from '../agents/agents-search'
+import { getChatAppearanceSearchEntries } from '../appearance/chat/chat-appearance-search'
 import { isAgentCatalogTarget } from '../agents/agent-settings-navigation'
 import { botSettingsSectionId } from '../bots/bot-settings-section-ids'
 import {
@@ -40,8 +48,49 @@ export function getSettingsSectionId(
       : repoIdToRepresentative.values().next().value
     return firstRepoId ? `repo-${firstRepoId}` : 'general'
   }
-  if (pane === 'agents' && sectionId && isAgentCatalogTarget(sectionId)) {
-    return 'agent-catalog'
+  if (
+    pane === 'chat' &&
+    sectionId &&
+    (sectionId === 'chat-appearance' ||
+      getChatAppearanceSearchEntries().some((entry) => entry.targetSectionId === sectionId))
+  ) {
+    return 'chat-style'
+  }
+  if (pane === 'agents' && sectionId) {
+    if (isAgentCatalogTarget(sectionId)) {
+      return 'agent-catalog'
+    }
+    const title = parseSettingsTitleTargetId(sectionId)
+    if (title && getAgentHistorySearchEntries(true).some((entry) => entry.title === title)) {
+      return 'agent-history'
+    }
+  }
+  if (pane === 'appearance') {
+    switch (sectionId) {
+      case 'appearance-language':
+      case 'appearance-language-row':
+        return 'general'
+      case USAGE_PERCENTAGE_DISPLAY_SETTING_ID:
+      case WORKTREE_CARD_STYLE_SETTING_ID:
+        return 'appearance-window'
+      case TERMINAL_THEME_MODE_SETTING_ID:
+        return 'terminal-appearance'
+    }
+  }
+  if (pane === 'terminal' && sectionId === OSC52_CLIPBOARD_SETTING_ID) {
+    return 'terminal-interaction'
+  }
+  if (pane === 'terminal' && sectionId === TERMINAL_MAC_YEN_SETTING_ID) {
+    return 'terminal-advanced'
+  }
+  if (pane === 'general' && sectionId) {
+    return sectionId === 'cli' ? 'cli' : (GENERAL_SETTING_OWNERS.get(sectionId) ?? pane)
+  }
+  if (pane === 'advanced' && sectionId === 'advanced-uninstall') {
+    return 'general'
+  }
+  if (pane === 'advanced' && sectionId === 'advanced-orca-account') {
+    return 'orca-account'
   }
   return pane
 }

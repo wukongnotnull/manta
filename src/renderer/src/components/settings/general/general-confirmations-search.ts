@@ -4,6 +4,7 @@ import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 
 export const getGeneralConfirmationSearchEntries = createLocalizedCatalog(() => ({
   pinned: {
+    targetSectionId: 'general-skip-close-pinned-confirm',
     title: translate('settings.general.confirmations.pinned', 'Closing a pinned tab'),
     keywords: [
       ...translateSearchKeyword('settings.general.search.keywords.confirmations', 'confirmations'),
@@ -20,6 +21,7 @@ export const getGeneralConfirmationSearchEntries = createLocalizedCatalog(() => 
     ]
   },
   running: {
+    targetSectionId: 'general-skip-close-running-confirm',
     title: translate(
       'settings.general.confirmations.running',
       'Closing a running chat or terminal'
@@ -49,7 +51,7 @@ export const getGeneralConfirmationSearchEntries = createLocalizedCatalog(() => 
     ]
   },
   workspace: {
-    id: 'general-skip-delete-worktree-confirm',
+    targetSectionId: 'general-skip-delete-worktree-confirm',
     title: translate('settings.general.confirmations.workspace', 'Deleting a workspace'),
     keywords: [
       ...translateSearchKeyword('settings.general.search.keywords.confirmations', 'confirmations'),
@@ -68,7 +70,7 @@ export const getGeneralConfirmationSearchEntries = createLocalizedCatalog(() => 
     ]
   },
   automation: {
-    id: 'general-skip-delete-automation-confirm',
+    targetSectionId: 'general-skip-delete-automation-confirm',
     title: translate('settings.general.confirmations.automation', 'Deleting an automation'),
     description: translate(
       'settings.general.confirmations.automationHelp',
@@ -90,7 +92,7 @@ export const getGeneralConfirmationSearchEntries = createLocalizedCatalog(() => 
     ]
   },
   chat: {
-    id: 'general-skip-delete-chat-confirm',
+    targetSectionId: 'general-skip-delete-chat-confirm',
     title: translate('settings.general.confirmations.chat', 'Deleting a chat'),
     keywords: [
       ...translateSearchKeyword('settings.general.search.keywords.confirmations', 'confirmations'),
@@ -104,7 +106,7 @@ export const getGeneralConfirmationSearchEntries = createLocalizedCatalog(() => 
     ]
   },
   artifact: {
-    id: 'general-skip-delete-artifact-confirm',
+    targetSectionId: 'general-skip-delete-artifact-confirm',
     title: translate('settings.general.confirmations.artifact', 'Deleting an artifact'),
     description: translate(
       'settings.general.confirmations.artifactHelp',
@@ -128,7 +130,7 @@ export const getGeneralConfirmationSearchEntries = createLocalizedCatalog(() => 
     ]
   },
   forcePush: {
-    id: 'general-skip-force-push-confirm',
+    targetSectionId: 'general-skip-force-push-confirm',
     title: translate('settings.general.confirmations.forcePush', 'Force pushing a branch'),
     keywords: [
       ...translateSearchKeyword('settings.general.search.keywords.confirmations', 'confirmations'),

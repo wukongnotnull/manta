@@ -39,6 +39,7 @@ function ChatSettingsPreview({
   return settings ? (
     <ActiveSettingsSectionProvider value="chat">
       <ChatSettingsSection
+        onOpenAgentDefaults={() => {}}
         settings={settings}
         updateSettings={updateSettings}
         writeSourceControlAiSettings={async () => {}}

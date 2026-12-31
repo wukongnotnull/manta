@@ -18,6 +18,12 @@ export type SettingsNavInstallStatus =
 
 const SETTINGS_NAV_TARGETS = [
   'general',
+  'workspace',
+  'worktrees',
+  'editor',
+  'editor-diff',
+  'editor-markdown',
+  'cli',
   'workspace-cleanup',
   'integrations',
   'accounts',
@@ -25,10 +31,16 @@ const SETTINGS_NAV_TARGETS = [
   'git',
   'tasks',
   'appearance',
+  'appearance-window',
+  'appearance-fonts',
+  'chat-style',
   'chat',
   'input',
   'floating-workspace',
   'terminal',
+  'terminal-appearance',
+  'terminal-interaction',
+  'terminal-advanced',
   'quick-commands',
   'notifications',
   'computer-use',
@@ -42,6 +54,7 @@ const SETTINGS_NAV_TARGETS = [
   'ssh',
   'experimental',
   'agents',
+  'agent-history',
   'agent-catalog',
   'mcp-servers',
   'orchestration',
@@ -130,6 +143,7 @@ export function isSettingsNavigationTarget(value: unknown): value is SettingsNav
 
 export type SettingsNavSection = {
   id: string
+  tabTitle?: string
   title: string
   description: string
   icon: SettingsNavIcon

@@ -65,6 +65,7 @@ export const getAdvancedSearchEntry = createLocalizedCatalog(
         ]
       },
       uninstall: {
+        targetSectionId: 'advanced-uninstall',
         title: translate('settings.uninstall.title', 'Uninstall Orca'),
         description: translate(
           'settings.uninstall.searchDescription',
@@ -79,6 +80,7 @@ export const getAdvancedSearchEntry = createLocalizedCatalog(
         ]
       },
       deleteAccount: {
+        targetSectionId: 'advanced-orca-account',
         title: translate('settings.deleteAccount.title', 'Delete Orca account'),
         description: translate(
           'settings.deleteAccount.description',
@@ -104,13 +106,6 @@ export const getAdvancedSearchEntry = createLocalizedCatalog(
     }) satisfies Record<string, SettingsSearchEntry>
 )
 
-export function getAdvancedPaneSearchEntries(
-  options: { includeDeleteAccount?: boolean } = {}
-): SettingsSearchEntry[] {
-  return [
-    ...getAdvancedNetworkSearchEntries(),
-    getAdvancedSearchEntry().http1Compatibility,
-    getAdvancedSearchEntry().uninstall,
-    ...(options.includeDeleteAccount ? [getAdvancedSearchEntry().deleteAccount] : [])
-  ]
+export function getAdvancedPaneSearchEntries(): SettingsSearchEntry[] {
+  return [...getAdvancedNetworkSearchEntries(), getAdvancedSearchEntry().http1Compatibility]
 }

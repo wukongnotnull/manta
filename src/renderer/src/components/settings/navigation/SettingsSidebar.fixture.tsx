@@ -1,25 +1,4 @@
-import {
-  Bell,
-  Robot as Bot,
-  Cpu,
-  FolderSimple as FolderTree,
-  GitBranch,
-  Globe,
-  Key as KeyRound,
-  Keyboard,
-  Chat as MessageSquare,
-  Network,
-  Palette,
-  Plug,
-  HardDrives as Server,
-  Gear as Settings,
-  ShareNetwork as Share2,
-  Shield,
-  DeviceMobile as Smartphone,
-  ListBullets,
-  Terminal,
-  Wrench
-} from '@phosphor-icons/react'
+import { Robot as Bot, Palette, Terminal } from '@phosphor-icons/react'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { useTranslate } from '@/i18n/use-translate'
@@ -28,59 +7,7 @@ import { buildSettingsNavigationMetadata } from './build-settings-navigation-met
 import { i18n } from '../../../i18n/i18n'
 import { SettingsHeader } from './SettingsHeader'
 import { SettingsSidebar } from './SettingsSidebar'
-import type { SettingsSearchResult } from './settings-search-results'
-
-const MOCK_GROUPS = [
-  {
-    id: 'top',
-    title: null,
-    sections: [{ id: 'general', title: 'General', icon: Settings }]
-  },
-  {
-    id: 'agents',
-    title: 'Agents',
-    sections: [
-      { id: 'agent-catalog', title: 'Agent catalog', icon: ListBullets },
-      { id: 'agents', title: 'Behavior & history', icon: Bot },
-      { id: 'accounts', title: 'AI Provider Accounts', icon: KeyRound },
-      { id: 'bots', title: 'Bots', icon: Bot },
-      { id: 'chat', title: 'Chat & voice', icon: MessageSquare },
-      { id: 'orchestration', title: 'Orchestration', icon: Network },
-      { id: 'automations', title: 'Automations', icon: Cpu },
-      { id: 'browser', title: 'Browser & computer use', icon: Globe },
-      { id: 'share-skills', title: 'Skills & MCP', icon: Wrench }
-    ]
-  },
-  {
-    id: 'connections',
-    title: 'Connections',
-    sections: [
-      { id: 'servers', title: 'Remote hosts', icon: Server },
-      { id: 'mobile', title: 'Mobile', icon: Smartphone },
-      { id: 'integrations', title: 'Integrations', icon: Plug },
-      { id: 'artifacts', title: 'Sharing', icon: Share2 }
-    ]
-  },
-  {
-    id: 'workspace',
-    title: 'Workspace',
-    sections: [
-      { id: 'workspace-cleanup', title: 'Workspaces & input', icon: FolderTree },
-      { id: 'terminal', title: 'Terminal', icon: Terminal },
-      { id: 'git', title: 'Git & review', icon: GitBranch }
-    ]
-  },
-  {
-    id: 'app',
-    title: 'App',
-    sections: [
-      { id: 'appearance', title: 'Appearance', icon: Palette },
-      { id: 'notifications', title: 'Notifications', icon: Bell },
-      { id: 'shortcuts', title: 'Keyboard shortcuts', icon: Keyboard },
-      { id: 'privacy', title: 'Privacy & security', icon: Shield }
-    ]
-  }
-]
+import { buildSettingsSearchResults, type SettingsSearchResult } from './settings-search-results'
 
 const MOCK_REPOS = Array.from({ length: 12 }, (_, index) => ({
   id: `repo-${index + 1}`,
@@ -97,22 +24,6 @@ const MOCK_BOT_SECTIONS = Array.from({ length: 25 }, (_, index) => ({
 }))
 
 const MOCK_SEARCH_CANDIDATES: SettingsSearchResult[] = [
-  ...MOCK_GROUPS.flatMap((group) =>
-    group.sections.map((section) => ({
-      key: `${section.id}\u0000${section.title}`,
-      section: {
-        id: section.id,
-        title: section.title,
-        description: '',
-        icon: section.icon,
-        group: 'general' as const,
-        searchEntries: []
-      },
-      entry: { title: section.title, keywords: ['setting', 'option', 'font', 'theme'] },
-      isPane: true,
-      targetId: section.id
-    }))
-  ),
   ...Array.from({ length: 24 }, (_, index) => ({
     key: `terminal\u0000Terminal option ${index + 1}`,
     section: {
@@ -183,7 +94,7 @@ function SidebarShell({
           projectTree={
             emptyProjects ? [] : MOCK_REPOS.map((section) => ({ kind: 'repo', section, depth: 0 }))
           }
-          searchCandidates={MOCK_SEARCH_CANDIDATES}
+          searchCandidates={[...buildSettingsSearchResults(sections), ...MOCK_SEARCH_CANDIDATES]}
           searchAutoFocus={false}
           onBack={() => {}}
           onSelectSection={() => {}}
@@ -191,7 +102,11 @@ function SidebarShell({
         />
       </div>
       <div className="flex min-w-0 flex-1 flex-col bg-background">
-        <SettingsHeader title="Agents" onParent={() => {}} onClose={() => {}} />
+        <SettingsHeader
+          title={sections.find(({ id }) => id === activeSectionId)?.title ?? 'Settings'}
+          onParent={() => {}}
+          onClose={() => {}}
+        />
         <div className="flex-1 p-5 text-xs text-muted-foreground">Sample settings pane content</div>
       </div>
     </div>

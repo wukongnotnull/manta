@@ -5,9 +5,7 @@ import { UIZoomControl } from './UIZoomControl'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { ReduceVisualEffectsSetting } from './ReduceVisualEffectsSetting'
 import { getReduceVisualEffectsEntries } from './appearance-reduce-visual-effects-search'
-import { SettingsGroupDisclosure } from '../section-layout/SettingsGroupDisclosure'
 import { SettingsSearchableSelect } from '../form-controls/SettingsSearchableSelect'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
 import { ShortcutHintList } from './AppearanceShortcutHintList'
 import { AppFontFamilyControl } from './fonts/AppFontFamilyControl'
@@ -21,9 +19,7 @@ import {
   getZoomEntries
 } from './appearance-search'
 import { getMenuBarIconEntries, getSystemTrayEntries } from './appearance-system-presence-search'
-import { SHOW_UI_LANGUAGE_SETTING } from '@/i18n/supported-languages'
 import { useTranslate } from '@/i18n/use-translate'
-import { matchesSettingsSearch, normalizeSettingsSearchQuery } from '../search/settings-search'
 import {
   getPluginIconThemeSearchEntry,
   getThemeSlotSearchEntries
@@ -34,7 +30,6 @@ import {
   CodeEditorThemeSelect
 } from './themes/AppearanceThemeControl'
 import { useIconThemePickerLabels } from './use-appearance-picker-labels'
-import { AppearanceLanguageSetting } from './AppearanceLanguageSetting'
 
 type AppearanceInterfaceSectionProps = {
   settings: GlobalSettings
@@ -51,14 +46,12 @@ export function AppearanceInterfaceSection({
   settings,
   updateSettings,
   applyTheme,
-  fontSuggestions,
-  isDesktopMac,
-  supportsSystemTray,
-  onRequestFontSuggestions,
   forceVisiblePrimary = false
-}: AppearanceInterfaceSectionProps): React.JSX.Element {
+}: Pick<
+  AppearanceInterfaceSectionProps,
+  'settings' | 'updateSettings' | 'applyTheme' | 'forceVisiblePrimary'
+>): React.JSX.Element {
   const t = useTranslate()
-  const searchQuery = useAppStoreKey('settingsSearchQuery')
   const iconThemes = useIconThemePickerLabels()
   const pluginIconThemes = iconThemes.themes
   const themeSlots = [
@@ -94,27 +87,10 @@ export function AppearanceInterfaceSection({
     'auto.components.settings.AppearanceInterfaceSection.pluginIconTheme.title',
     'Icon theme'
   )
-  const isSearching = normalizeSettingsSearchQuery(searchQuery).length > 0
-  const zoomInKeyCombos = useShortcutKeyComboDetails('zoom.in')
-  const zoomOutKeyCombos = useShortcutKeyComboDetails('zoom.out')
-  const menuBarIconEntry = getMenuBarIconEntries({ showMenuBarIcon: true })[0]
-  const systemTrayEntry = getSystemTrayEntries({ showSystemTray: true })[0]
   const themeEntry = getThemeEntries()[0]
   const themeSlotEntries = getThemeSlotSearchEntries()
   const pluginIconThemeEntry = getPluginIconThemeSearchEntry()
   const themeLabel = t('auto.components.settings.AppearancePane.932ff1fbff', 'Theme')
-  const titlebarEntry = getTitlebarEntries()[0]
-  const typographyEntry = getTypographyEntries()[0]
-  const zoomEntry = getZoomEntries()[0]
-  const reduceVisualEffectsEntry = getReduceVisualEffectsEntries()[0]
-  const advancedEntries = [
-    ...getTitlebarEntries(),
-    ...getReduceVisualEffectsEntries(),
-    ...getSystemTrayEntries({ showSystemTray: supportsSystemTray }),
-    ...getMenuBarIconEntries({ showMenuBarIcon: isDesktopMac })
-  ]
-  const showAdvanced = !isSearching || matchesSettingsSearch(searchQuery, advancedEntries)
-
   return (
     <>
       <SearchableSetting
@@ -232,14 +208,31 @@ export function AppearanceInterfaceSection({
           />
         </SearchableSetting>
       ) : null}
+    </>
+  )
+}
 
-      {SHOW_UI_LANGUAGE_SETTING ? (
-        <AppearanceLanguageSetting
-          uiLanguage={settings.uiLanguage}
-          forceVisible={forceVisiblePrimary}
-        />
-      ) : null}
-
+export function AppearanceFontsSection({
+  settings,
+  updateSettings,
+  fontSuggestions,
+  onRequestFontSuggestions,
+  forceVisiblePrimary
+}: Pick<
+  AppearanceInterfaceSectionProps,
+  | 'settings'
+  | 'updateSettings'
+  | 'fontSuggestions'
+  | 'onRequestFontSuggestions'
+  | 'forceVisiblePrimary'
+>): React.JSX.Element {
+  const t = useTranslate()
+  const zoomInKeyCombos = useShortcutKeyComboDetails('zoom.in')
+  const zoomOutKeyCombos = useShortcutKeyComboDetails('zoom.out')
+  const typographyEntry = getTypographyEntries()[0]
+  const zoomEntry = getZoomEntries()[0]
+  return (
+    <>
       {/* getZoomEntries is empty in paired browsers, where UI zoom is desktop-only. */}
       {zoomEntry ? (
         <SearchableSetting
@@ -284,80 +277,88 @@ export function AppearanceInterfaceSection({
           }
         />
       </SearchableSetting>
+    </>
+  )
+}
 
-      {showAdvanced ? (
-        <SettingsGroupDisclosure>
-          <SearchableSetting
-            title={t('auto.components.settings.AppearancePane.8063dd3b6b', 'App name in title bar')}
-            description={titlebarEntry?.description}
-            keywords={titlebarEntry?.keywords}
-          >
-            <SettingsSwitchRow
-              label={t(
-                'auto.components.settings.AppearancePane.8063dd3b6b',
-                'App name in title bar'
-              )}
-              checked={settings.showTitlebarAppName}
-              onChange={() =>
-                updateSettings({ showTitlebarAppName: !settings.showTitlebarAppName })
-              }
-            />
-          </SearchableSetting>
+export function AppearanceSystemSection({
+  settings,
+  updateSettings,
+  isDesktopMac,
+  supportsSystemTray
+}: Pick<
+  AppearanceInterfaceSectionProps,
+  'settings' | 'updateSettings' | 'isDesktopMac' | 'supportsSystemTray'
+>): React.JSX.Element {
+  const t = useTranslate()
+  const menuBarIconEntry = getMenuBarIconEntries({ showMenuBarIcon: true })[0]
+  const systemTrayEntry = getSystemTrayEntries({ showSystemTray: true })[0]
+  const titlebarEntry = getTitlebarEntries()[0]
+  const reduceVisualEffectsEntry = getReduceVisualEffectsEntries()[0]
+  return (
+    <>
+      <SearchableSetting
+        title={t('auto.components.settings.AppearancePane.8063dd3b6b', 'App name in title bar')}
+        description={titlebarEntry?.description}
+        keywords={titlebarEntry?.keywords}
+      >
+        <SettingsSwitchRow
+          label={t('auto.components.settings.AppearancePane.8063dd3b6b', 'App name in title bar')}
+          checked={settings.showTitlebarAppName}
+          onChange={() => updateSettings({ showTitlebarAppName: !settings.showTitlebarAppName })}
+        />
+      </SearchableSetting>
 
-          <ReduceVisualEffectsSetting
-            entry={reduceVisualEffectsEntry}
-            enabled={settings.reduceVisualEffects === true}
-            updateSettings={updateSettings}
+      <ReduceVisualEffectsSetting
+        entry={reduceVisualEffectsEntry}
+        enabled={settings.reduceVisualEffects === true}
+        updateSettings={updateSettings}
+      />
+
+      {supportsSystemTray ? (
+        <SearchableSetting
+          title={t(
+            'auto.components.settings.AppearancePane.95a5581f66',
+            'Minimize to tray on close'
+          )}
+          description={systemTrayEntry?.description}
+          keywords={systemTrayEntry?.keywords}
+        >
+          <SettingsSwitchRow
+            label={t(
+              'auto.components.settings.AppearancePane.95a5581f66',
+              'Minimize to tray on close'
+            )}
+            // Explain the non-obvious platform restriction and keep-running consequence.
+            description={t(
+              'auto.components.settings.AppearancePane.b707773a0d',
+              'Close the window to keep Orca running in the tray. On Linux without a detected tray, Orca minimizes.'
+            )}
+            checked={settings.minimizeToTrayOnClose === true}
+            onChange={() =>
+              updateSettings({ minimizeToTrayOnClose: !settings.minimizeToTrayOnClose })
+            }
           />
+        </SearchableSetting>
+      ) : null}
 
-          {supportsSystemTray ? (
-            <SearchableSetting
-              title={t(
-                'auto.components.settings.AppearancePane.95a5581f66',
-                'Minimize to tray on close'
-              )}
-              description={systemTrayEntry?.description}
-              keywords={systemTrayEntry?.keywords}
-            >
-              <SettingsSwitchRow
-                label={t(
-                  'auto.components.settings.AppearancePane.95a5581f66',
-                  'Minimize to tray on close'
-                )}
-                // Explain the non-obvious platform restriction and keep-running consequence.
-                description={t(
-                  'auto.components.settings.AppearancePane.b707773a0d',
-                  'Close the window to keep Orca running in the tray. On Linux without a detected tray, Orca minimizes.'
-                )}
-                checked={settings.minimizeToTrayOnClose === true}
-                onChange={() =>
-                  updateSettings({ minimizeToTrayOnClose: !settings.minimizeToTrayOnClose })
-                }
-              />
-            </SearchableSetting>
-          ) : null}
-
-          {isDesktopMac ? (
-            <SearchableSetting
-              title={t('settings.appearance.menuBarIcon.026624e2ec', 'Show menu bar icon')}
-              description={menuBarIconEntry?.description}
-              keywords={menuBarIconEntry?.keywords}
-            >
-              <SettingsSwitchRow
-                label={t('settings.appearance.menuBarIcon.026624e2ec', 'Show menu bar icon')}
-                // Hiding the status item preserves Dock activation and close-keeps-running behavior.
-                description={t(
-                  'settings.appearance.menuBarIcon.description',
-                  'Access Orca and check activity from the macOS menu bar.'
-                )}
-                checked={settings.showMenuBarIcon !== false}
-                onChange={() =>
-                  updateSettings({ showMenuBarIcon: settings.showMenuBarIcon === false })
-                }
-              />
-            </SearchableSetting>
-          ) : null}
-        </SettingsGroupDisclosure>
+      {isDesktopMac ? (
+        <SearchableSetting
+          title={t('settings.appearance.menuBarIcon.026624e2ec', 'Show menu bar icon')}
+          description={menuBarIconEntry?.description}
+          keywords={menuBarIconEntry?.keywords}
+        >
+          <SettingsSwitchRow
+            label={t('settings.appearance.menuBarIcon.026624e2ec', 'Show menu bar icon')}
+            // Hiding the status item preserves Dock activation and close-keeps-running behavior.
+            description={t(
+              'settings.appearance.menuBarIcon.description',
+              'Access Orca and check activity from the macOS menu bar.'
+            )}
+            checked={settings.showMenuBarIcon !== false}
+            onChange={() => updateSettings({ showMenuBarIcon: settings.showMenuBarIcon === false })}
+          />
+        </SearchableSetting>
       ) : null}
     </>
   )

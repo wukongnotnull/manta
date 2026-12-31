@@ -59,24 +59,26 @@
     "pages": {
       "groups": {
         "agents": "Agentes",
-        "connections": "Conexiones",
-        "workspace": "Espacio de trabajo",
-        "app": "Aplicación"
+        "connections": "Conexiones y uso compartido",
+        "workspace": "Espacio de trabajo y desarrollo",
+        "common": "Uso frecuente",
+        "workflows": "Flujos de trabajo",
+        "system": "Sistema"
       },
       "general": "General",
       "agents": "Comportamiento e historial",
       "agentCatalog": "Catálogo de agentes",
-      "chatVoice": "Chat y voz",
+      "chatVoice": "Chat y entrada de voz",
       "bots": "Bots",
-      "orchestration": "Orquestación",
+      "orchestration": "Orquestación de agentes",
       "automations": "Automatizaciones",
       "browser": "Navegador",
       "computerUse": "Control del equipo",
       "skillsMcp": "Habilidades y MCP",
       "remoteHosts": "Hosts remotos",
-      "mobile": "Móvil",
-      "integrations": "Integraciones",
-      "sharing": "Contenido compartido",
+      "mobile": "Conexión móvil",
+      "integrations": "Integraciones de servicios",
+      "sharing": "Gestionar enlaces",
       "workspacesInput": "Espacios de trabajo y entrada",
       "terminal": "Terminal",
       "gitReview": "Git y revisión",
@@ -84,8 +86,18 @@
       "notifications": "Notificaciones",
       "keyboardShortcuts": "Atajos de teclado",
       "privacySecurity": "Privacidad y seguridad",
-      "account": "Cuenta",
-      "usage": "Uso"
+      "account": "Cuenta de Manta",
+      "usage": "Estadísticas de uso",
+      "providerAccounts": "Cuentas de proveedores de IA",
+      "computerMcp": "Control del equipo y MCP",
+      "workspace": "Espacio de trabajo",
+      "editor": "Editor y entrada",
+      "mobileEmulator": "Emulador de móviles",
+      "privacyPermissions": "Privacidad y permisos",
+      "network": "Red y compatibilidad",
+      "cli": "CLI de Manta",
+      "experimental": "Funciones experimentales",
+      "chat": "Chat"
     },
     "agentCatalog": {
       "defaults": "Predeterminados",
@@ -129,14 +141,12 @@
       },
       "permissionsDescriptionOwnAgents": "Los chats nuevos siguen el permiso de cada agente en Configuración → Catálogo de agentes.",
       "launch": {
-        "on": "La interfaz de chat está activada",
-        "off": "La interfaz de chat está desactivada",
         "agents": "Modo de inicio predeterminado por agente",
         "agentsDescription": "Elige si cada agente se abre en la interfaz de chat o en su CLI.",
-        "chatDescription": "Los agentes nuevos se abren en chat de forma predeterminada.",
-        "cliDescription": "Los agentes nuevos se abren en la CLI de forma predeterminada.",
         "toggle": "Usar la interfaz de chat de forma predeterminada"
-      }
+      },
+      "localDefault": "Predeterminado en este equipo",
+      "manageDefault": "Cambia el valor predeterminado de los nuevos agentes en el catálogo de agentes."
     },
     "terminal": {
       "optionLayoutAlt": "ABC o EE. UU. — Option envía secuencias Alt/Esc",
@@ -1576,7 +1586,6 @@
         "worktrees": "Worktrees de otras herramientas"
       },
       "folder": {
-        "oneFolder": "Una carpeta",
         "perProject": "Una carpeta por proyecto"
       },
       "search": {
@@ -1642,28 +1651,17 @@
         "diffs": "Diffs"
       },
       "editor": {
-        "sideBySide": "Diffs lado a lado",
-        "inline": "Diffs en línea",
         "description": "Opciones de guardado, editor, diff y Markdown"
-      },
-      "workspaces": {
-        "title": "Espacios de trabajo"
       },
       "worktrees": {
         "addFolder": "Agregar carpeta…",
-        "customRules": "Reglas personalizadas",
-        "cancelAdd": "Cancelar",
-        "hidden": "Todos ocultos",
-        "description": "Claude Code, GSD y otras ubicaciones",
-        "shown": "Visibles de forma predeterminada"
+        "cancelAdd": "Cancelar"
       },
       "openIn": {
-        "none": "No hay apps agregadas",
         "description": "Apps del menú Abrir en de un espacio de trabajo"
       },
       "tabs": {
-        "orderHelp": "Recorre las pestañas por uso reciente o por posición.",
-        "title": "Pestañas"
+        "orderHelp": "Recorre las pestañas por uso reciente o por posición."
       },
       "inlineBlameTitle": "Git blame en línea",
       "diffFileEncoding": "Codificación de archivos",
@@ -1691,7 +1689,18 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "interfaceTabs": "Interfaz y pestañas",
+      "manageConfirmations": "Gestionar confirmaciones",
+      "confirmationHelp": "Elige cuándo pedir confirmación antes de cerrar, eliminar o forzar un envío.",
+      "enabledConfirmations": "{{value0}} activadas",
+      "aboutManta": "Acerca de Manta",
+      "aboutHelp": "Consulta la versión, busca actualizaciones o desinstala Manta.",
+      "aboutWebHelp": "Consulta la versión y busca actualizaciones.",
+      "details": "Ver detalles",
+      "manageAccount": "Gestionar cuenta",
+      "worktreeDefaults": "Valores de los árboles de trabajo",
+      "summary": "Idioma, pestañas, confirmaciones y actualizaciones de la aplicación."
     },
     "openInApp": {
       "preset": {
@@ -2080,7 +2089,6 @@
       "unlinkTitleIn": "¿Desvincular {{name}} en {{workspace}}?"
     },
     "deleteAccount": {
-      "groupTitle": "Cuenta de Orca",
       "error": {
         "rateLimitedTitle": "Demasiadas solicitudes",
         "expiredTitle": "Sesión expirada",
@@ -2423,6 +2431,44 @@
         "readFailed": "No se pudo leer la configuración: {{message}}",
         "readFileFallback": "No se pudo leer el archivo de configuración"
       }
+    },
+    "searchAliases": {
+      "catalog": "Catálogo de agentes",
+      "behavior": "Comportamiento e historial",
+      "chat": "Chat y voz",
+      "emulator": "Emulador móvil",
+      "pair": "Vincular teléfono",
+      "links": "Compartir y enlaces",
+      "tools": "Herramientas de agentes"
+    },
+    "tabs": {
+      "theme": "Tema de interfaz",
+      "window": "Ventana",
+      "fonts": "Fuente y zoom",
+      "chatStyle": "Aspecto del chat",
+      "chatBehavior": "Comportamiento",
+      "voice": "Entrada de voz",
+      "runtime": "Ejecución",
+      "history": "Historial y limpieza",
+      "search": "Buscar sesiones",
+      "location": "Ubicación y apps",
+      "worktrees": "Árboles de trabajo",
+      "cleanup": "Limpieza",
+      "editing": "Edición y guardado",
+      "diffs": "Diferencias",
+      "input": "Entrada",
+      "basic": "Ajustes básicos",
+      "interaction": "Interacción",
+      "services": "Servicios",
+      "servers": "Servidores Manta",
+      "artifacts": "Artefactos",
+      "skills": "Habilidades",
+      "links": "Enlaces publicados",
+      "privacy": "Privacidad",
+      "permissions": "Permisos del sistema",
+      "terminalAppearance": "Aspecto del terminal",
+      "terminalLook": "Temas, fuentes y cursor del terminal.",
+      "terminalInput": "Desplazamiento, ratón y portapapeles."
     }
   },
   "menu": {
@@ -3823,7 +3869,6 @@
         "2eece16ad1": "Notificaciones",
         "1f452cbd4c": "Comportamiento de selección y edición.",
         "0c6ee88a5f": "Entrada y edición",
-        "b11a5a48a2": "Tema, zoom, apariencia de la aplicación y del terminal, barras laterales y barra de estado.",
         "93d88d20bf": "Apariencia",
         "2d0659f6f0": "Terminal global, navegador y pestañas Markdown.",
         "65b19f5bde": "Espacio de trabajo flotante",
@@ -3840,7 +3885,6 @@
         "09607cb0fe": "Git y control de código fuente",
         "33a5e1d597": "Conecta GitHub, GitLab, Linear y servicios de hosting de código.",
         "2b043783ef": "Integraciones",
-        "2cd4ea75da": "Ajustes predeterminados del espacio de trabajo, configuración de la app y mantenimiento.",
         "13241992bd": "General",
         "8ac3de82f5": "Dictado local de voz a texto con modelos en el dispositivo.",
         "6a50cdcd7c": "Voz",
@@ -9824,7 +9868,6 @@
           },
           "b707773a0d": "Cierra la ventana para mantener Orca en la bandeja del sistema. En Linux sin bandeja detectada, Orca se minimiza.",
           "interfaceTitle": "Interfaz",
-          "terminalTitle": "Terminal",
           "windowSidebarSummary": "Barra lateral, barra de estado y explorador de archivos",
           "gitIgnoredGlossary": "Archivos que coinciden con .gitignore.",
           "statusBarDescription": "Elige qué indicadores mostrar.",
@@ -10199,7 +10242,6 @@
           "fc5c5306ff": "ms.",
           "8112cd6dcf": "Cuánto espera Orca después de tu última edición antes de guardar automáticamente. El valor predeterminado en el primer inicio es",
           "1bec6d8318": "Cuánto espera Orca después de tu última edición antes de guardar automáticamente.",
-          "45c6e85c4d": "Editor",
           "4aa4d9fb73": "Ajusta líneas largas en editores de diff en lugar de requerir desplazamiento horizontal.",
           "bf16ef0af2": "Desactivado",
           "3f6892f307": "Activado",
@@ -10998,19 +11040,15 @@
           "7210ac09c4": "Notificaciones de escritorio nativas para la actividad de los agentes y eventos de terminal.",
           "9907545fa3": "Notificaciones",
           "d0b7021d64": "Comportamiento de selección y edición.",
-          "6d1a27e193": "Tema, zoom, apariencia de la aplicación y del terminal, barras laterales y barra de estado.",
           "2b4474780a": "Apariencia",
           "3d9adfe6a5": "Pestañas globales de terminal, navegador y Markdown.",
           "01f9d36292": "Configura la compatibilidad con el emulador móvil para Orca y agentes de codificación.",
           "ad9788036f": "Página de inicio, enrutamiento de enlaces y cookies de sesión.",
           "c46215ea03": "Navegador",
           "6742c7932c": "Comandos de terminal guardados, con alcance global o por proyecto.",
-          "b79b5b31e9": "Shells, renderizador, sesiones y comportamiento del terminal.",
-          "3de4bbb841": "Terminal",
           "cfa34f4465": "Nombres de rama, refs base y Git AI Author.",
           "b07041697f": "Conecta GitHub, GitLab, Linear y servicios de alojamiento de código fuente.",
           "c9ca101a3b": "Integraciones",
-          "7807c11c4d": "General",
           "5063bb47a5": "Voz",
           "7118953f14": "Permite que los agentes controlen cualquier app en tu computadora.",
           "475980f53d": "Coordina varios agentes de codificación a través de Orca.",

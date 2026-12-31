@@ -1165,45 +1165,57 @@
     "pages": {
       "groups": {
         "agents": "代理程式",
-        "connections": "連線",
-        "workspace": "工作區",
-        "app": "應用程式"
+        "connections": "連線與分享",
+        "workspace": "工作區與開發",
+        "common": "常用",
+        "workflows": "工作流程",
+        "system": "系統"
       },
       "general": "一般",
-      "agents": "行為與歷史",
-      "agentCatalog": "代理程式目錄",
-      "chatVoice": "聊天與語音",
+      "agents": "執行與歷史記錄",
+      "agentCatalog": "代理程式管理",
+      "chatVoice": "聊天與語音輸入",
       "bots": "機器人",
-      "orchestration": "編排",
+      "orchestration": "多代理程式編排",
       "automations": "自動化",
       "browser": "瀏覽器",
       "computerUse": "電腦操控",
       "skillsMcp": "技能與 MCP",
       "remoteHosts": "遠端主機",
-      "mobile": "行動裝置",
-      "integrations": "整合",
-      "sharing": "分享",
+      "mobile": "行動裝置連線",
+      "integrations": "服務整合",
+      "sharing": "分享管理",
       "workspacesInput": "工作區與輸入",
       "terminal": "終端機",
-      "gitReview": "Git 與審查",
+      "gitReview": "Git 與程式碼審查",
       "appearance": "外觀",
       "notifications": "通知",
-      "keyboardShortcuts": "鍵盤快速鍵",
+      "keyboardShortcuts": "快速鍵",
       "privacySecurity": "隱私權與安全性",
-      "account": "帳戶",
-      "usage": "用量"
+      "account": "Manta 帳戶",
+      "usage": "用量統計",
+      "providerAccounts": "AI 供應商帳戶",
+      "computerMcp": "電腦操控與 MCP",
+      "workspace": "工作區",
+      "editor": "編輯器與輸入",
+      "mobileEmulator": "行動裝置模擬器",
+      "privacyPermissions": "隱私權與權限",
+      "network": "網路與相容性",
+      "cli": "Manta 命令列",
+      "experimental": "實驗功能",
+      "chat": "聊天"
     },
     "agentCatalog": {
       "defaults": "預設設定",
       "behaviorSearchDescription": "管理代理程式歷史記錄和本機行為。",
-      "settingsLink": "設定 → 代理程式目錄",
+      "settingsLink": "設定 → 代理程式管理",
       "searchDescription": "設定代理程式預設值和 CLI 更新，安裝代理程式並自訂啟動命令。"
     },
     "chat": {
-      "permissionsAgentsLink": "設定 → 代理程式目錄",
+      "permissionsAgentsLink": "設定 → 代理程式管理",
       "permissionsTitle": "新聊天的權限",
       "permissionsAgentList": "新聊天的權限（依代理程式）",
-      "permissionsDescription": "僅適用於新聊天。各代理程式的預設設定位於「設定 → 代理程式目錄」。",
+      "permissionsDescription": "僅適用於新聊天。各代理程式的預設設定位於「設定 → 代理程式管理」。",
       "description": "選擇聊天的外觀和行為方式。",
       "names": {
         "title": "聊天名稱",
@@ -1233,16 +1245,14 @@
         "searchCli": "CLI",
         "searchTerminal": "終端機"
       },
-      "permissionsDescriptionOwnAgents": "新聊天會採用「設定 → 代理程式目錄」中各代理程式的權限設定。",
+      "permissionsDescriptionOwnAgents": "新聊天會採用「設定 → 代理程式管理」中各代理程式的權限設定。",
       "launch": {
-        "on": "聊天介面已開啟",
-        "off": "聊天介面已關閉",
         "agents": "各代理程式的預設啟動模式",
         "agentsDescription": "選擇各代理程式要在聊天介面或 CLI 中開啟。",
-        "chatDescription": "新代理程式預設以聊天開啟。",
-        "cliDescription": "新代理程式預設以 CLI 開啟。",
         "toggle": "預設使用聊天介面"
-      }
+      },
+      "localDefault": "本機預設開啟方式",
+      "manageDefault": "前往「代理程式管理」修改新代理程式的預設開啟方式。"
     },
     "terminal": {
       "optionLayoutAlt": "ABC 或 U.S. — Option 鍵傳送 Alt/Esc 序列",
@@ -1317,7 +1327,7 @@
     },
     "appearance": {
       "language": {
-        "title": "語言",
+        "title": "介面語言",
         "description": "選擇 Orca 介面使用的語言。",
         "system": "系統",
         "english": "English",
@@ -1705,7 +1715,7 @@
     },
     "agents": {
       "permissionsTitle": "權限",
-      "permissionsChoiceExplanation": "設定代理程式無須詢問即可執行的操作。可在「代理程式目錄」中為個別代理程式設定權限。",
+      "permissionsChoiceExplanation": "設定代理程式無須詢問即可執行的操作。可在「代理程式管理」中為個別代理程式設定權限。",
       "permissionEachOwn": "各代理程式自身的設定",
       "codexTerminalServerIsolation": {
         "title": "每個 Codex 終端機使用獨立伺服器",
@@ -2358,10 +2368,10 @@
       "memoryAlreadySaved": "這條已經在記憶裡了",
       "memoryNoFact": "請先輸入一些文字",
       "permissionDefaultShort": "預設",
-      "permissionDefaultTooltip": "來自「設定 → 代理程式目錄」",
-      "permissionDefaultTooltipOnHost": "來自 {{host}} 上的「設定 → 代理程式目錄」",
-      "permissionDefaultTooltipFallback": "來自「設定 → 代理程式目錄」。{{agent}} 不支援 {{configured}}，因此會以 {{mode}} 模式啟動。",
-      "permissionDefaultTooltipFallbackOnHost": "來自 {{host}} 上的「設定 → 代理程式目錄」。{{agent}} 不支援 {{configured}}，因此會以 {{mode}} 模式啟動。",
+      "permissionDefaultTooltip": "來自「設定 → 代理程式管理」",
+      "permissionDefaultTooltipOnHost": "來自 {{host}} 上的「設定 → 代理程式管理」",
+      "permissionDefaultTooltipFallback": "來自「設定 → 代理程式管理」。{{agent}} 不支援 {{configured}}，因此會以 {{mode}} 模式啟動。",
+      "permissionDefaultTooltipFallbackOnHost": "來自 {{host}} 上的「設定 → 代理程式管理」。{{agent}} 不支援 {{configured}}，因此會以 {{mode}} 模式啟動。",
       "permissionOwnDescription": "使用 {{agent}} 自身的權限設定",
       "permissionPinned": "{{name}} 一律以 {{mode}} 模式啟動",
       "permissionReset": "重設為預設值",
@@ -2461,7 +2471,7 @@
         "appImage": "結束 Orca，然後刪除 <path>{{path}}</path>。"
       },
       "openUninstaller": "開啟解除安裝程式",
-      "agentStatusOff": "「代理程式狀態鉤子」已關閉。除非你到「設定 → 行為與歷史」重新開啟，否則 Orca 不會再加入鉤子。",
+      "agentStatusOff": "「代理程式狀態鉤子」已關閉。除非你到「設定 → 執行與歷史記錄」重新開啟，否則 Orca 不會再加入鉤子。",
       "loadFailed": "Orca 無法檢查它安裝了哪些項目。",
       "tryAgain": "再試一次",
       "keeps": "專案、工作樹和 Orca 設定會保留。",
@@ -2882,7 +2892,6 @@
         "worktrees": "來自其他工具的工作樹"
       },
       "folder": {
-        "oneFolder": "單一資料夾",
         "perProject": "每個專案一個資料夾"
       },
       "search": {
@@ -2948,31 +2957,20 @@
         "diffs": "差異"
       },
       "editor": {
-        "sideBySide": "並排差異",
-        "inline": "行內差異",
         "description": "儲存、編輯器、差異與 Markdown 選項"
-      },
-      "workspaces": {
-        "title": "工作區"
       },
       "worktrees": {
         "addFolder": "新增資料夾…",
-        "customRules": "自訂規則",
-        "cancelAdd": "取消",
-        "hidden": "全部隱藏",
-        "description": "Claude Code、GSD 與其他位置",
-        "shown": "預設顯示"
+        "cancelAdd": "取消"
       },
       "openIn": {
-        "none": "尚未新增應用程式",
         "description": "工作區「開啟於」選單中的應用程式"
       },
       "tabs": {
-        "orderHelp": "依最近使用順序或位置切換分頁。",
-        "title": "分頁"
+        "orderHelp": "依最近使用順序或位置切換分頁。"
       },
       "about": {
-        "title": "Orca 更新",
+        "title": "應用程式更新",
         "version": "Orca {{version}}"
       },
       "inlineBlameTitle": "行內 Git blame",
@@ -3001,7 +2999,18 @@
         "keywordSsh": "ssh"
       },
       "diffEncodingKeywordGbk": "GBK",
-      "diffEncodingKeywordGb18030": "GB18030"
+      "diffEncodingKeywordGb18030": "GB18030",
+      "interfaceTabs": "介面與分頁",
+      "manageConfirmations": "管理確認提示",
+      "confirmationHelp": "選擇關閉、刪除或強制推送前是否詢問。",
+      "enabledConfirmations": "已啟用 {{value0}} 項",
+      "aboutManta": "關於 Manta",
+      "aboutHelp": "查看版本、檢查更新或解除安裝 Manta。",
+      "aboutWebHelp": "查看版本與檢查更新。",
+      "details": "查看詳情",
+      "manageAccount": "帳戶管理",
+      "worktreeDefaults": "工作樹預設值",
+      "summary": "介面語言、分頁、操作確認和應用程式更新。"
     },
     "openInApp": {
       "preset": {
@@ -3138,7 +3147,6 @@
       "unlinkTitleIn": "要取消連結 {{workspace}} 中的 {{name}} 嗎？"
     },
     "deleteAccount": {
-      "groupTitle": "Orca 帳戶",
       "error": {
         "rateLimitedTitle": "要求次數過多",
         "expiredTitle": "工作階段已過期",
@@ -3476,6 +3484,44 @@
         "readFailed": "無法讀取設定：{{message}}",
         "readFileFallback": "無法讀取設定檔"
       }
+    },
+    "searchAliases": {
+      "catalog": "代理程式目錄",
+      "behavior": "行為與歷史",
+      "chat": "聊天與語音",
+      "emulator": "行動模擬器",
+      "pair": "手機配對",
+      "links": "分享與連結",
+      "tools": "代理程式工具"
+    },
+    "tabs": {
+      "theme": "介面佈景主題",
+      "window": "視窗",
+      "fonts": "字型與縮放",
+      "chatStyle": "聊天外觀",
+      "chatBehavior": "聊天行為",
+      "voice": "語音輸入",
+      "runtime": "執行行為",
+      "history": "歷史記錄與清理",
+      "search": "工作階段搜尋",
+      "location": "位置與開啟方式",
+      "worktrees": "工作樹",
+      "cleanup": "清理",
+      "editing": "編輯與儲存",
+      "diffs": "差異檢視",
+      "input": "輸入行為",
+      "basic": "基本設定",
+      "interaction": "互動",
+      "services": "服務連線",
+      "servers": "Manta 伺服器",
+      "artifacts": "成果分享",
+      "skills": "技能分享",
+      "links": "已發佈連結",
+      "privacy": "隱私權",
+      "permissions": "系統權限",
+      "terminalAppearance": "終端機外觀",
+      "terminalLook": "終端機字型、佈景主題和游標。",
+      "terminalInput": "捲動、滑鼠和剪貼簿行為。"
     }
   },
   "menu": {
@@ -4517,8 +4563,8 @@
         "openParentConversation": "開啟上層對話",
         "parentViewFailed": "Claude 無法開啟上層對話。請在 Claude 窗格中再試一次。",
         "childViewFailed": "Claude 無法開啟此代理程式。請在 Claude 窗格中再試一次。",
-        "parentNavigationSetup": "Claude 無法開啟上層對話。請在「設定 → 行為與歷史」中啟用子代理程式導覽，然後在此窗格中重新啟動 Claude。",
-        "subagentNavigationSetup": "請在「設定 → 行為與歷史」中啟用 Claude CLI 子代理程式快速鍵，再於 Orca 中啟動 Claude 2.1.300+。請確認 keybindings.json 仍將 Ctrl+Alt+G、H 或 V 繫結至 command:orca-agent-view。",
+        "parentNavigationSetup": "Claude 無法開啟上層對話。請在「設定 → 執行與歷史記錄」中啟用子代理程式導覽，然後在此窗格中重新啟動 Claude。",
+        "subagentNavigationSetup": "請在「設定 → 執行與歷史記錄」中啟用 Claude CLI 子代理程式快速鍵，再於 Orca 中啟動 Claude 2.1.300+。請確認 keybindings.json 仍將 Ctrl+Alt+G、H 或 V 繫結至 command:orca-agent-view。",
         "permissionPrompt": "切換代理程式前，請先回應 Claude 的權限提示。",
         "subagentNavigationPolicyBlocked": "你所屬組織的 Claude 原則封鎖了外掛程式，因此 Orca 無法從側邊欄開啟子代理程式。"
       },
@@ -4716,9 +4762,9 @@
           "antigravityServerError": "目前無法取得 Antigravity 用量。Antigravity API 傳回了伺服器錯誤。",
           "antigravityUsageCommandUnsupported": "無法取得 Antigravity 用量。這個版本的 Antigravity CLI 會把 `/usage` 當成提示詞而不是指令，因此 Orca 已停止查詢，以免耗用配額。請更新 `agy` 並重新啟動 Orca。",
           "antigravityCliStartFailed": "無法取得 Antigravity 用量。無法啟動 Antigravity CLI：{{error}}。",
-          "antigravityUnsupportedSystemProxy": "無法取得 Antigravity 用量。作業系統的代理伺服器使用了 `agy` 不支援的通訊協定（SOCKS4/QUIC）。請在「設定 → 進階 → 網路」中設定 HTTP、HTTPS 或 SOCKS5 代理伺服器。",
-          "antigravityConflictingSystemProxy": "無法取得 Antigravity 用量。作業系統的 PAC 代理設定讓 Antigravity 的配額端點與 OAuth 端點走不同的代理伺服器，而 `agy` 無法同時表示這兩者。請在「設定 → 進階 → 網路」中設定單一代理伺服器。",
-          "antigravityProxyAuthRequired": "無法取得 Antigravity 用量。網路代理伺服器需要驗證（HTTP 407）。請在「設定 → 進階 → 網路」中設定代理伺服器憑證。",
+          "antigravityUnsupportedSystemProxy": "無法取得 Antigravity 用量。作業系統的代理伺服器使用了 `agy` 不支援的通訊協定（SOCKS4/QUIC）。請在「設定 → 網路與相容性」中設定 HTTP、HTTPS 或 SOCKS5 代理伺服器。",
+          "antigravityConflictingSystemProxy": "無法取得 Antigravity 用量。作業系統的 PAC 代理設定讓 Antigravity 的配額端點與 OAuth 端點走不同的代理伺服器，而 `agy` 無法同時表示這兩者。請在「設定 → 網路與相容性」中設定單一代理伺服器。",
+          "antigravityProxyAuthRequired": "無法取得 Antigravity 用量。網路代理伺服器需要驗證（HTTP 407）。請在「設定 → 網路與相容性」中設定代理伺服器憑證。",
           "antigravityQuotaUnreadable": "無法取得 Antigravity 用量。CLI 無法讀取這個帳戶的配額。",
           "antigravityAgyReported": "無法取得 Antigravity 用量。agy 回報：{{detail}}",
           "antigravityAgyReportedExit": "無法取得 Antigravity 用量。agy 回報（結束代碼 {{code}}）：{{detail}}",
@@ -4862,7 +4908,6 @@
         "2eece16ad1": "通知",
         "1f452cbd4c": "選擇和編輯行為。",
         "0c6ee88a5f": "輸入與編輯",
-        "b11a5a48a2": "主題、縮放、應用程式和終端機外觀、側邊欄和狀態列。",
         "93d88d20bf": "外觀",
         "2d0659f6f0": "全域終端機、瀏覽器和 Markdown 分頁。",
         "65b19f5bde": "浮動工作區",
@@ -4879,7 +4924,6 @@
         "09607cb0fe": "Git 和原始碼控制",
         "33a5e1d597": "連線 GitHub、GitLab、Linear 和原始碼代管服務。",
         "2b043783ef": "整合",
-        "2cd4ea75da": "工作區預設值、應用程式設定和維護。",
         "13241992bd": "一般",
         "8ac3de82f5": "使用裝置端模型進行本機語音轉文字聽寫。",
         "6a50cdcd7c": "語音",
@@ -10731,7 +10775,6 @@
             "tintOpacityRange": "0 至 {{max}}"
           },
           "interfaceTitle": "介面",
-          "terminalTitle": "終端機",
           "windowSidebarSummary": "側邊欄、狀態列和檔案瀏覽器",
           "gitIgnoredGlossary": "與 .gitignore 符合的檔案。",
           "statusBarDescription": "選擇要顯示的指示器。",
@@ -10750,7 +10793,7 @@
           "d2b4ddbea0": "顯示 Orca Mobile 按鈕",
           "657a7230a2": "介面字型",
           "95a5581f66": "關閉時最小化到系統匣",
-          "e90c5d745a": "視窗和側邊欄"
+          "e90c5d745a": "視窗與側邊欄"
         },
         "AutoRenameBranchFromWorkSetting": {
           "1626524572": "Nautilus",
@@ -11106,7 +11149,6 @@
           "fc5c5306ff": "ms。",
           "8112cd6dcf": "Orca 在你上次編輯後等待多長時間才會自動儲存。首次啟動預設為",
           "1bec6d8318": "Orca 在你上次編輯後等待多長時間才會自動儲存。",
-          "45c6e85c4d": "編輯器",
           "4aa4d9fb73": "在差異編輯器中換行顯示長行，而不是要求水平捲動。",
           "94a479cef3": "顯示差異中前導和尾隨空白的差異。",
           "bf16ef0af2": "關閉",
@@ -11526,7 +11568,7 @@
           "ffe13e36fb": "缺失",
           "1e8f8d8fae": "就緒",
           "checking": "檢查已安裝的代理程式和技能路徑…",
-          "noAgents": "在 PATH 上未偵測到代理程式 CLI。在「設定 → 代理程式目錄」中安裝代理程式，然後重新檢查。",
+          "noAgents": "在 PATH 上未偵測到代理程式 CLI。在「設定 → 代理程式管理」中安裝代理程式，然後重新檢查。",
           "fullCoverage_one": "偵測到的 1 個代理程式已具備此技能。",
           "fullCoverage_other": "偵測到的 {{value0}} 個代理程式均具備此技能。",
           "noCoverage": "安裝上面的技能，然後重新檢查。",
@@ -11948,19 +11990,15 @@
           "7210ac09c4": "針對代理程式活動和終端機事件的原生桌面通知。",
           "9907545fa3": "通知",
           "d0b7021d64": "選擇和編輯行為。",
-          "6d1a27e193": "主題、縮放、應用程式和終端機外觀、側邊欄和狀態列。",
           "2b4474780a": "外觀",
           "3d9adfe6a5": "全域終端機、瀏覽器和 Markdown 分頁。",
           "01f9d36292": "設定 Orca 和程式開發代理程式的手機模擬器支援。",
           "ad9788036f": "首頁、連結路由和工作階段 Cookie。",
           "c46215ea03": "瀏覽器",
           "6742c7932c": "已儲存的終端機命令，可供全域或個別專案使用。",
-          "b79b5b31e9": "Shell、算繪器、工作階段和終端機行為。",
-          "3de4bbb841": "終端機",
           "cfa34f4465": "分支命名、基底參照和 Git AI Author。",
           "b07041697f": "連線 GitHub、GitLab、Linear 和原始碼代管服務。",
           "c9ca101a3b": "整合",
-          "7807c11c4d": "一般",
           "5063bb47a5": "語音",
           "7118953f14": "使代理程式能夠控制你電腦上的任何應用程式。",
           "475980f53d": "透過 Orca 協調多個程式開發代理程式。",
@@ -16048,7 +16086,7 @@
           "title": "使用 Node.js 鏡像站",
           "description": "Orca 伺服器需要 Node.js，但這台電腦與此主機都無法從 nodejs.org 下載。鏡像站提供 nodejs.org/dist 的副本，Orca 會在兩台電腦上優先嘗試從鏡像站下載。",
           "urlLabel": "鏡像站 URL",
-          "checksum": "每次下載仍會比對 Orca 為此 Node.js 版本固定的檢查碼。設定會儲存至「設定 > 進階 > 網路」。",
+          "checksum": "每次下載仍會比對 Orca 為此 Node.js 版本固定的檢查碼。設定會儲存至「設定 > 網路與相容性」。",
           "cancel": "取消",
           "save": "儲存並重試",
           "saveFailed": "Orca 無法儲存鏡像站設定。",
@@ -18557,7 +18595,7 @@
           "showMoreAgents_one": "再顯示 {{count}} 個代理程式 →"
         },
         "IntegrationsStep": {
-          "277f30eb34": "Linear、GitLab、Bitbucket、Azure DevOps、Gitea 和 Jira 位於「設定」>「整合」中。",
+          "277f30eb34": "Linear、GitLab、Bitbucket、Azure DevOps、Gitea 和 Jira 位於「設定」>「服務整合」中。",
           "3a3e360289": "更多任務來源",
           "80e3ce0bc9": "重新檢查",
           "04ef416712": "新增 Linear 存取",
@@ -22918,10 +22956,10 @@
         "opensInTerminalFit": "<em>{{agent}} 會在終端機中開啟</em>，因此終端機更適合。",
         "useTerminalInstead": "改用終端機",
         "terminalTipHow": "顯示如何在終端機中啟動代理程式",
-        "terminalTip": "隨時可在<em>設定 → 聊天介面</em>中切換回來。你也可以從 <em>+</em> 選單在終端機中啟動任何代理程式。",
+        "terminalTip": "隨時可在<em>設定 → 代理程式管理 → 預設設定</em>中切換回來。你也可以從 <em>+</em> 選單在終端機中啟動任何代理程式。",
         "terminalTipWeb": "隨時可在<em>設定 → 入門清單</em>中切換回來。你也可以從 <em>+</em> 選單在終端機中啟動任何代理程式。",
         "terminalTipCaption": "按一下分頁列中的 <em>+</em>，然後選擇標示 <em>(CLI)</em> 的代理程式。如果已安裝聊天代理程式的 CLI，將游標移到該列上，再按一下終端機圖示即可使用 CLI。",
-        "chatTip": "也想使用聊天？隨時可在<em>設定 → 聊天介面</em>中開啟。",
+        "chatTip": "也想使用聊天？隨時可在<em>設定 → 代理程式管理 → 預設設定</em>中開啟。",
         "turnOnChat": "立即開啟",
         "opensInTerminal": "在終端機中開啟",
         "notInstalled": "未安裝"
@@ -22941,7 +22979,7 @@
           "label": "終端機",
           "description": "各代理程式自己的 CLI，與原版完全相同。支援所有 CLI 代理程式。"
         },
-        "switchNote": "這不是永久的選擇。隨時可在<em>設定 → 聊天介面</em>中切換。",
+        "switchNote": "這不是永久的選擇。隨時可在<em>設定 → 代理程式管理 → 預設設定</em>中切換。",
         "preview": {
           "userMessage": "為 fetchUser 加入重試",
           "agentMessage": "失敗的要求現在最多會重試 3 次。",
@@ -23138,8 +23176,8 @@
         "antigravityCloudProjectMissing": "Google Agent Platform 需要 Google Cloud 專案。請執行 `gcloud config set project <id>`，或在「設定」中輸入專案。",
         "antigravityApiKeyUnreadable": "無法在這台電腦上讀取為 Antigravity 儲存的 Gemini API 金鑰。請在「設定 → 帳戶 → Antigravity」中重新儲存。",
         "antigravityApiKeyMissing": "尚未為 Antigravity 儲存 Gemini API 金鑰，也未設定 GEMINI_API_KEY。請在「設定 → 帳戶 → Antigravity」中新增金鑰。",
-        "cliMissing": "在執行此聊天的電腦上找不到 {{agent}}。請安裝它，或檢查「設定 → 代理程式目錄」中的命令。",
-        "cliMissingInWslDistro": "WSL 發行版 {{distro}} 中未安裝 {{agent}}。請在 {{distro}} 中安裝它，或檢查「設定 → 代理程式目錄」中的命令。",
+        "cliMissing": "在執行此聊天的電腦上找不到 {{agent}}。請安裝它，或檢查「設定 → 代理程式管理」中的命令。",
+        "cliMissingInWslDistro": "WSL 發行版 {{distro}} 中未安裝 {{agent}}。請在 {{distro}} 中安裝它，或檢查「設定 → 代理程式管理」中的命令。",
         "signInFirst": "請先登入。",
         "signInThenRunCommand": "請登入，然後重新執行 /{{command}}。",
         "signInThenSend": "請登入，然後重新傳送你的訊息。",
@@ -23151,11 +23189,11 @@
         "historyInOtherAccount": "此聊天的歷史記錄位於另一個 Claude 帳戶中。請切換回該帳戶以繼續此聊天。",
         "claudeAccountFolderMissing": "所選 Claude 帳戶的資料夾不存在。請重新登入該帳戶或選擇其他帳戶。",
         "claudeAccountSetupFailed": "無法設定所選 Claude 帳戶。請重試或選擇其他帳戶。",
-        "agentCommandNotRunnable": "{{agent}} 在「設定 → 代理程式目錄」中的命令必須以 Orca 能找到的程式開頭。不支援變數、管線和其他 shell 語法；變數請使用「環境」設定。請修改或重設。",
-        "agentCommandFailed": "{{agent}} 在「設定 → 代理程式目錄」中的命令未能啟動 {{agent}}：{{detail}}。請修改或重設。",
+        "agentCommandNotRunnable": "{{agent}} 在「設定 → 代理程式管理」中的命令必須以 Orca 能找到的程式開頭。不支援變數、管線和其他 shell 語法；變數請使用「環境」設定。請修改或重設。",
+        "agentCommandFailed": "{{agent}} 在「設定 → 代理程式管理」中的命令未能啟動 {{agent}}：{{detail}}。請修改或重設。",
         "runtimeNotInstalled": "執行此聊天的電腦上未安裝 {{agent}}。請在新版 Orca 中從聊天裡安裝。",
-        "fullAccessAsRoot": "{{agent}} 以 root 身分執行時不會使用「完整存取權」。請在執行此聊天的電腦上，前往「設定 → 代理程式目錄」為 {{agent}} 選擇其他權限，然後開始新的聊天。",
-        "botToolsNeedStatusHooks": "{{agent}} 機器人需要代理程式狀態鉤子：機器人的工具正是透過它們以機器人身分運作。請在「設定 → 行為與歷史」中為 {{agent}} 開啟，然後開始新的聊天。",
+        "fullAccessAsRoot": "{{agent}} 以 root 身分執行時不會使用「完整存取權」。請在執行此聊天的電腦上，前往「設定 → 代理程式管理」為 {{agent}} 選擇其他權限，然後開始新的聊天。",
+        "botToolsNeedStatusHooks": "{{agent}} 機器人需要代理程式狀態鉤子：機器人的工具正是透過它們以機器人身分運作。請在「設定 → 執行與歷史記錄」中為 {{agent}} 開啟，然後開始新的聊天。",
         "botToolsGatewayOutdated": "{{agent}} 的閘道仍在執行舊版 Orca 外掛，因此此機器人的工具無法以機器人身分運作。請執行 `hermes gateway stop`，然後開始新的聊天。",
         "launchPreparationFailed": "Orca 無法在執行此聊天的電腦上準備啟動 {{agent}}。",
         "conversationOpenInTerminal": "{{agent}} 已在另一個終端機中執行此對話。請在該處結束 {{agent}} 或關閉該終端機，以便在此繼續。",
@@ -23236,7 +23274,7 @@
         "argumentsMissingValue": "已儲存的引數需要為 {{option}} 指定一個值。",
         "argumentsMultipleValues": "已儲存的引數為 {{option}} 指定了多個值。",
         "argumentsPositionalPrompt": "已儲存的引數中包含提示詞。",
-        "editSavedArguments": "請在設定 > 代理程式目錄 > 引數中編輯。",
+        "editSavedArguments": "請在設定 > 代理程式管理 > 引數中編輯。",
         "agentCommandNotSignedIn": "請在執行此聊天的電腦上使用 `{{loginCommand}}` 登入 {{agent}}。",
         "interactiveAgentNotSignedIn": "請在執行此聊天的電腦上啟動 `{{loginCommand}}` 並使用 `{{slashCommand}}` 登入 {{agent}}。",
         "agentNotSignedIn": "請登入 {{agent}}。",
@@ -24708,8 +24746,8 @@
       },
       "cardKindHidden": {
         "description": "你可以隨時在此處變更",
-        "settingsLink": "設定 > 聊天介面 > 回合活動",
-        "failed": "無法儲存。你可以在「設定 > 聊天介面 > 回合活動」中將其關閉。"
+        "settingsLink": "設定 > 聊天與語音輸入 > 聊天行為 > 回合活動",
+        "failed": "無法儲存。你可以在「設定 > 聊天與語音輸入 > 聊天行為 > 回合活動」中將其關閉。"
       },
       "ciResultLine": {
         "failingLead": "CI 失敗於",
@@ -26695,7 +26733,7 @@
       "heroBody": "只需下載一次，共 {{size}} MB。執行此聊天的電腦上，所有 {{agent}} 聊天皆可共用。",
       "heroBodyNoSize": "只需下載一次。執行此聊天的電腦上，所有 {{agent}} 聊天皆可共用。",
       "stripSize": "在執行此聊天的電腦上下載 {{size}} MB",
-      "settingsHint": "也可在「設定 › 代理程式目錄」中找到",
+      "settingsHint": "也可在「設定 › 代理程式管理」中找到",
       "installShort": "安裝",
       "tryAgain": "再試一次",
       "cancelShort": "取消",
@@ -27172,13 +27210,13 @@
       "offTerminal": "比較喜歡終端機？終端機仍會獲得完整支援。在你選擇聊天之前，代理程式都會繼續在終端機中開啟。",
       "onIntro": "聊天介面已結束實驗階段，正式成為 Orca 的一部分。你的代理程式會繼續以聊天方式開啟，支援豐富訊息、視覺內容和圖片。",
       "onTerminal": "終端機同樣會獲得完整支援。你隨時可以把任何代理程式切換回終端機。",
-      "changeInSettings": "隨時可在<link>設定 → 聊天介面</link>中變更。",
+      "changeInSettings": "隨時可在<link>設定 → 代理程式管理 → 預設設定</link>中變更。",
       "stayInTerminal": "繼續使用終端機",
       "switchToTerminal": "切換到終端機",
       "cta": "使用聊天介面",
-      "saveFailed": "無法開啟聊天介面。請在「設定 → 聊天介面」中開啟。",
-      "terminalSaveFailed": "無法切換到終端機。請在「設定 → 聊天介面」中關閉聊天介面。",
-      "switched": "聊天介面現在是新代理程式的預設。你隨時可以在「設定 → 聊天介面」中切換回來。",
+      "saveFailed": "無法開啟聊天介面。請在「設定 → 代理程式管理 → 預設設定」中開啟。",
+      "terminalSaveFailed": "無法切換到終端機。請在「設定 → 代理程式管理 → 預設設定」中關閉聊天介面。",
+      "switched": "聊天介面現在是新代理程式的預設。你隨時可以在「設定 → 代理程式管理 → 預設設定」中切換回來。",
       "demoTabTitle": "說明登入流程",
       "demoPrompt": "說明登入是怎麼運作的",
       "demoReply": "登入從 {{file}} 開始：瀏覽器送出到 /login，伺服器檢查密碼並建立工作階段，然後將你重新導向到應用程式。流程如下：",
@@ -27386,10 +27424,10 @@
     "createReviewFailure": {
       "authRequiredCommand": "{{providerName}} 尚未通過身分驗證。下一步：在此環境中執行 {{command}}。",
       "authRequiredVariable": "{{providerName}} 尚未通過身分驗證。下一步：在此環境中設定 {{variable}}。",
-      "authRequiredBitbucket": "Bitbucket 尚未通過身分驗證。下一步：在「設定 > 整合」中連結 Bitbucket，或在此環境中設定 ORCA_BITBUCKET_*。",
+      "authRequiredBitbucket": "Bitbucket 尚未通過身分驗證。下一步：在「設定 > 服務整合」中連結 Bitbucket，或在此環境中設定 ORCA_BITBUCKET_*。",
       "signInHintCommand": "在此環境中執行 {{command}}",
       "signInHintVariable": "在此環境中設定 {{variable}}",
-      "signInHintBitbucket": "在「設定 > 整合」中連結 Bitbucket",
+      "signInHintBitbucket": "在「設定 > 服務整合」中連結 Bitbucket",
       "dirty": "請先提交或捨棄本機變更，再建立 {{reviewLabel}}。",
       "detachedHead": "請先切換至分支，再建立 {{reviewLabel}}。",
       "defaultBranch": "請先選擇功能分支，再建立 {{reviewLabel}}。",
@@ -27433,8 +27471,8 @@
         "stackRegistrationFailed": "PR 已建立，但 GitHub 無法將其加入堆疊。請重試以完成堆疊註冊。"
       },
       "baseHeadTitleRequired": "必須提供基底分支、來源分支和標題。",
-      "authRequiredGitea": "Gitea 尚未通過身分驗證。下一步：在此環境中，於「設定 > 整合」設定 ORCA_GITEA_TOKEN 和你的 Gitea 伺服器 URL（或 ORCA_GITEA_API_BASE_URL）。",
-      "signInHintGitea": "在「設定 > 整合」中設定 ORCA_GITEA_TOKEN 和你的 Gitea 伺服器 URL",
+      "authRequiredGitea": "Gitea 尚未通過身分驗證。下一步：在此環境中，於「設定 > 服務整合」設定 ORCA_GITEA_TOKEN 和你的 Gitea 伺服器 URL（或 ORCA_GITEA_API_BASE_URL）。",
+      "signInHintGitea": "在「設定 > 服務整合」中設定 ORCA_GITEA_TOKEN 和你的 Gitea 伺服器 URL",
       "baseAndTitleRequired": "必須提供基底分支和標題。"
     },
     "model": {
@@ -30654,7 +30692,7 @@
       "disabled": "手機模擬器已在設定中停用。",
       "notAvailable": "手機模擬器無法使用。",
       "noSession": "沒有作用中的模擬器工作階段",
-      "noDeviceSpecified": "未指定模擬器裝置。請在設定 > 手機模擬器中選擇預設裝置，或傳入裝置。",
+      "noDeviceSpecified": "未指定模擬器裝置。請在設定 > 行動裝置模擬器中選擇預設裝置，或傳入裝置。",
       "workspaceChanged": "模擬器啟動期間工作區已變更。請重新連接模擬器。",
       "noIosSimulators": "找不到 iOS 模擬器。請在 Xcode Settings > Platforms 中新增一個。",
       "simctlUnavailable": "無法使用 xcrun simctl。",
@@ -35312,8 +35350,8 @@
       "deleted_one": "已刪除 {{count, number}} 則舊聊天",
       "deleted_other": "已刪除 {{count, number}} 則舊聊天",
       "confirmTitle": "要釋放 {{size}} 空間嗎？",
-      "confirmDescription_one": "刪除來自你已刪除工作區的 {{count, number}} 則聊天。從現在起，Orca 也會自動刪除這些聊天（你可以在「<settingsLink>設定 > 行為與歷史</settingsLink>」中關閉）。目前工作區中的聊天會保留。",
-      "confirmDescription_other": "刪除來自你已刪除工作區的 {{count, number}} 則聊天。從現在起，Orca 也會自動刪除這些聊天（你可以在「<settingsLink>設定 > 行為與歷史</settingsLink>」中關閉）。目前工作區中的聊天會保留。",
+      "confirmDescription_one": "刪除來自你已刪除工作區的 {{count, number}} 則聊天。從現在起，Orca 也會自動刪除這些聊天（你可以在「<settingsLink>設定 > 執行與歷史記錄 > 歷史記錄與清理</settingsLink>」中關閉）。目前工作區中的聊天會保留。",
+      "confirmDescription_other": "刪除來自你已刪除工作區的 {{count, number}} 則聊天。從現在起，Orca 也會自動刪除這些聊天（你可以在「<settingsLink>設定 > 執行與歷史記錄 > 歷史記錄與清理</settingsLink>」中關閉）。目前工作區中的聊天會保留。",
       "freeUpSpace": "釋放空間",
       "deletedWorkspacesTitle": "已刪除的工作區中還有約 {{size}} 的聊天記錄",
       "deletedWorkspacesDescription": "移除這些記錄即可釋放空間。"

@@ -25,7 +25,6 @@ import {
 } from '../updates/updates-search'
 import {
   getGeneralNavigationSearchEntries,
-  getGeneralPaneSearchEntries,
   getGeneralPreviewTabsSearchEntry,
   getGeneralUpdatesCardSearchEntries,
   getGeneralWorkspaceSettingKeywords
@@ -76,8 +75,6 @@ describe('Remaining settings search keywords and gates across locales', () => {
   it('matches Japanese and Korean localized keywords while preserving English terms', async () => {
     await setRendererUiLanguage('ja')
 
-    expect(matchesSettingsSearch('ネスト', getGeneralPaneSearchEntries())).toBe(true)
-    expect(matchesSettingsSearch('Orca 以外', getGeneralPaneSearchEntries())).toBe(true)
     expect(matchesSettingsSearch('サプライチェーン', [getUpdateDelaySearchEntry()])).toBe(true)
     expect(matchesSettingsSearch('延期', [getUpdateDelaySearchEntry()])).toBe(true)
     expect(matchesSettingsSearch('すべて更新', [getRemoteServerUpdatesSearchEntry()])).toBe(true)

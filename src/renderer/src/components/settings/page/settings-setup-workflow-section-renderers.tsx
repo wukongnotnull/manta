@@ -1,10 +1,19 @@
-import { useAppStore } from '@/store'
+import { CliSection } from '../cli/install/CliSection'
+import {
+  GeneralWorkspaceSettingsSection,
+  WorktreeSettingsSection
+} from '../general/GeneralWorkspaceSettingsSection'
+import {
+  GeneralEditorSettingsSection,
+  EditorDiffSettings,
+  EditorMarkdownSettings
+} from '../editor/GeneralEditorSettingsSection'
 import { SharedLinksSettingsPane } from '../bots/SharedLinksSettingsPane'
 import { SessionHistorySettingsPane } from '../session-history/SessionHistorySettingsPane'
 import { ArtifactsSettingsPane } from '../artifacts/ArtifactsSettingsPane'
 import { AutomationsSettingsPane } from '../automations/AutomationsSettingsPane'
 import { getGeneralSubPageTitle } from '../general/general-sub-pages'
-import { GeneralPane } from '../general/GeneralPane'
+import { GeneralPane, getDesktopPlatformFromUserAgent } from '../general/GeneralPane'
 import { IntegrationsHostBadge, IntegrationsPane } from '../integrations/IntegrationsPane'
 import { MobileSettingsPane } from '../mobile/MobileSettingsPane'
 import { OrcaAccountSettingsPane } from '../accounts/orca/OrcaAccountSettingsPane'
@@ -61,51 +70,82 @@ export function renderOrcaAccountSettingsSection(
 export function renderGeneralSettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
-): React.JSX.Element {
-  const { model, interactions, navigation, terminal, view, actions } = context
-  const subPage = model.settingsSearchQuery.trim() ? null : model.generalSubPage
-  const general = t('auto.components.settings.Settings.7807c11c4d', 'General')
-  return (
-    <SettingsSection
-      id="general"
-      back={
-        subPage
-          ? {
-              label: t('settings.breadcrumb.back', 'Back to {{label}}', { label: general }),
-              onBack: () => void actions.scrollToSection('general')
-            }
-          : undefined
-      }
-      title={subPage ? getGeneralSubPageTitle(subPage, t) : general}
-      searchEntries={navigation.getSectionSearchEntries('general')}
-    >
-      {view.isSectionMounted('general') ? (
+): React.JSX.Element | null {
+  const { model, interactions, navigation, terminal } = context
+  const id = model.activeSectionId
+  const settingsProps = { settings: model.settings, updateSettings: model.updateSettings }
+  let content: React.ReactNode
+  switch (id) {
+    case 'general':
+      content = (
         <GeneralPane
+          {...settingsProps}
           subPage={model.generalSubPage}
-          onSelectSubPage={(page, sectionId) => {
-            if (sectionId) {
-              useAppStore
-                .getState()
-                .openSettingsTarget({ pane: 'general', repoId: null, sectionId })
-              return
-            }
-            model.setActiveSectionId('general')
+          onSelectSubPage={(page) => {
             model.setGeneralSubPage(page)
             model.setHighlightedSettingsTarget(null)
             model.setSettingsSearchQuery('')
             interactions.contentScrollRef.current?.scrollTo({ top: 0 })
           }}
-          settings={model.settings}
-          updateSettings={model.updateSettings}
+        />
+      )
+      break
+    case 'workspace':
+      content = (
+        <GeneralWorkspaceSettingsSection {...settingsProps} hostScope={model.settingsHostScope} />
+      )
+      break
+    case 'worktrees':
+      content = (
+        <WorktreeSettingsSection
+          {...settingsProps}
           hostScope={model.settingsHostScope}
+          wslSupportedPlatform={terminal.localWslSupportedPlatform}
+          wslCapabilities={terminal.localWindowsRuntimeCapabilities}
+        />
+      )
+      break
+    case 'editor':
+      content = (
+        <GeneralEditorSettingsSection
+          {...settingsProps}
           fontSuggestions={model.terminalFontSuggestions}
           onRequestFontSuggestions={interactions.requestFontSuggestions}
+        />
+      )
+      break
+    case 'editor-diff':
+      content = <EditorDiffSettings {...settingsProps} />
+      break
+    case 'editor-markdown':
+      content = <EditorMarkdownSettings {...settingsProps} />
+      break
+    case 'cli':
+      content = (
+        <CliSection
+          currentPlatform={getDesktopPlatformFromUserAgent(navigator.userAgent)}
+          settings={model.settings}
           wslSupportedPlatform={terminal.localWslSupportedPlatform}
           wslAvailable={terminal.localWindowsRuntimeCapabilities.wslAvailable}
-          wslDistros={terminal.localWindowsRuntimeCapabilities.wslDistros}
           wslCapabilitiesLoading={terminal.localWindowsRuntimeCapabilities.isLoading}
         />
-      ) : null}
+      )
+      break
+    default:
+      return null
+  }
+  const searchEntries = navigation.getSectionSearchEntries(id)
+  return (
+    <SettingsSection
+      id={id}
+      title={
+        id === 'general' && model.generalSubPage
+          ? getGeneralSubPageTitle(model.generalSubPage, t)
+          : searchEntries[0]?.title
+      }
+      searchEntries={searchEntries}
+    >
+      {content}
     </SettingsSection>
   )
 }
