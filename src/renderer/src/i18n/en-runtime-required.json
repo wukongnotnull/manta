@@ -3784,6 +3784,7 @@
       }
     },
     "pages": {
+      "account": "Account",
       "agents": "Agents",
       "appearance": "Appearance",
       "automations": "Automations",
@@ -3809,7 +3810,7 @@
       "sharing": "Sharing",
       "skillsMcp": "Skills & MCP",
       "terminal": "Terminal",
-      "usageAccounts": "Usage & accounts",
+      "usage": "Usage",
       "workspacesInput": "Workspaces & input"
     },
     "project": {

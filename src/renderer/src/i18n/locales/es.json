@@ -67,7 +67,8 @@
       "notifications": "Notificaciones",
       "keyboardShortcuts": "Atajos de teclado",
       "privacySecurity": "Privacidad y seguridad",
-      "usageAccounts": "Uso y cuentas"
+      "account": "Cuenta",
+      "usage": "Uso"
     },
     "chat": {
       "permissionsAgentsLink": "Configuración → Agentes",
@@ -943,8 +944,7 @@
       "back": "Volver a {{label}}",
       "settings": "Ajustes",
       "label": "Ruta de navegación de Ajustes",
-      "close": "Cerrar ajustes",
-      "projectSettings": "Configuración del proyecto"
+      "close": "Cerrar ajustes"
     },
     "search": {
       "clear": "Borrar búsqueda",
@@ -2120,8 +2120,7 @@
     },
     "projects": {
       "showCheckouts": "Mostrar checkouts de {{name}}",
-      "scripts": "Scripts",
-      "overviewDescription": "Elige un proyecto para editar repositorios, secretos, hooks y valores predeterminados de los espacios de trabajo."
+      "scripts": "Scripts"
     },
     "project": {
       "header": {

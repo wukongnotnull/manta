@@ -347,11 +347,6 @@ export function SettingsSidebar({
           pinnedPages={pinnedPages.map((page) => (
             <SettingsSidebarPageItem key={page.id} page={page} {...pageNav} />
           ))}
-          count={repoSections.length}
-          activeSectionId={activeSectionId}
-          onSelect={onSelectSection}
-          onPreload={onPreloadSection}
-          navItemClassName={navItemClassName}
         />
       )}
     </aside>

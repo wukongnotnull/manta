@@ -12,17 +12,13 @@ import { groupSettingsCheckoutsByHost } from './settings-checkout-list'
 import { getSshPaneSearchEntries } from '@/components/settings/ssh/ssh-search'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
-import {
-  PROJECT_SETTINGS_SECTION_ID,
-  type SettingsNavSection
-} from '@/components/settings/navigation/settings-navigation-types'
+import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import { getRepoKindLabel } from '../../../../../shared/repository/repo-kind'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import {
   Bug,
   CableCar as Cable,
   Flask as FlaskConical,
-  Folders,
   Lock,
   HardDrives as Server,
   ShieldCheck,
@@ -159,25 +155,7 @@ export function buildProjectSettingsSections(
   t: Translate = translate
 ): SettingsNavSection[] {
   // Collapse host-specific repo rows to one project entry using the same inputs as settings panes.
-  const projectSettingsTitle = t('settings.breadcrumb.projectSettings', 'Project Settings')
-  const projectSettingsDescription = t(
-    'settings.projects.overviewDescription',
-    'Choose a project to edit repositories, secrets, hooks and workspace defaults.'
-  )
   return [
-    {
-      id: PROJECT_SETTINGS_SECTION_ID,
-      title: projectSettingsTitle,
-      description: projectSettingsDescription,
-      icon: Folders,
-      searchEntries: [
-        {
-          title: projectSettingsTitle,
-          description: projectSettingsDescription
-        }
-      ],
-      group: 'repositories'
-    },
     ...projectGroups.flatMap((group) => {
       const owner = projectGroupHookOwner(group)
       return owner

@@ -9,7 +9,6 @@ import { SelectDropDownProvider } from '../../ui/select'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 
 import { SettingsHeader } from '../navigation/SettingsHeader'
-import { PROJECT_SETTINGS_SECTION_ID } from '../navigation/settings-navigation-types'
 import { getGeneralSubPageTitle } from '../general/general-sub-pages'
 import { getProjectSubPageTitle } from '../repository/project/ProjectSettingsHub'
 import {
@@ -219,16 +218,6 @@ export function renderSettingsPage(
                 <TooltipContent>{browseLabel}</TooltipContent>
               </Tooltip>
             ) : null
-          }
-          groupTitle={
-            model.activeSectionId.startsWith('repo-') || model.activeSectionId.startsWith('group-')
-              ? t('settings.breadcrumb.projectSettings', 'Project Settings')
-              : undefined
-          }
-          onGroup={
-            model.activeSectionId.startsWith('repo-') || model.activeSectionId.startsWith('group-')
-              ? () => void actions.scrollToSection(PROJECT_SETTINGS_SECTION_ID)
-              : undefined
           }
           title={
             // A bot's page is under Bots; its view draws its own crumb below.

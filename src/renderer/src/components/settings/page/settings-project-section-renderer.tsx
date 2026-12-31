@@ -7,12 +7,8 @@ import { showsProjectRuntimeSetting } from '../repository/runtime/project-runtim
 import { getRepoHostIdentity } from '../../../../../shared/repository/repo-host-identity'
 import { getProjectSubPageTitle } from '../repository/project/ProjectSettingsHub'
 import { RepositoryPane } from '../repository/RepositoryPane'
-import {
-  formatProjectHeaderSummary,
-  ProjectSettingsOverviewPane
-} from '../repository/project/ProjectSettingsOverviewPane'
+import { formatProjectHeaderSummary } from '../repository/project/project-header-summary'
 import { SettingsSection } from '../section-layout/SettingsSection'
-import { PROJECT_SETTINGS_SECTION_ID } from '../navigation/settings-navigation-types'
 import {
   getSettingsEntryHostSelection,
   getSettingsProjectHostRepo
@@ -26,36 +22,11 @@ export function renderProjectSettingsSections(
   context: SettingsRenderContext,
   t: Translate = translate
 ): React.ReactNode {
-  const { model, navigation, terminal, view, interactions, actions } = context
+  const { model, navigation, terminal, view, interactions } = context
   const subPage =
     model.projectSubPage && !model.settingsSearchQuery.trim() ? model.projectSubPage : null
-  const projectSettingsBack = {
-    label: t('settings.breadcrumb.back', 'Back to {{label}}', {
-      label: t('settings.breadcrumb.projectSettings', 'Project Settings')
-    }),
-    onBack: () => void actions.scrollToSection(PROJECT_SETTINGS_SECTION_ID)
-  }
   return (
     <>
-      <SettingsSection
-        id={PROJECT_SETTINGS_SECTION_ID}
-        title={t('settings.breadcrumb.projectSettings', 'Project Settings')}
-        description={t(
-          'settings.projects.overviewDescription',
-          'Choose a project to edit repositories, secrets, hooks and workspace defaults.'
-        )}
-        searchEntries={navigation.getSectionSearchEntries(PROJECT_SETTINGS_SECTION_ID)}
-      >
-        {view.isSectionMounted(PROJECT_SETTINGS_SECTION_ID) ? (
-          <ProjectSettingsOverviewPane
-            projectTree={view.projectTree}
-            repoSections={view.repoNavSections}
-            repos={model.repos}
-            projectByRepoId={navigation.projectByRepoId}
-            onSelectSection={(sectionId) => void actions.scrollToSection(sectionId)}
-          />
-        ) : null}
-      </SettingsSection>
       {model.hookSettingsGroups.map((group) => {
         const owner = projectGroupHookOwner(group)
         if (!owner) {
@@ -66,7 +37,6 @@ export function renderProjectSettingsSections(
           <SettingsSection
             key={id}
             id={id}
-            back={projectSettingsBack}
             title={group.settingsLabel ?? group.name}
             description={owner.path}
             searchEntries={navigation.getSectionSearchEntries(id)}
@@ -115,7 +85,7 @@ export function renderProjectSettingsSections(
                     }),
                     onBack: () => model.setProjectSubPage(null)
                   }
-                : projectSettingsBack
+                : undefined
             }
             title={
               subPage ? (

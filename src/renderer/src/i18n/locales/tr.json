@@ -1125,7 +1125,8 @@
       "notifications": "Bildirimler",
       "keyboardShortcuts": "Klavye kısayolları",
       "privacySecurity": "Gizlilik ve güvenlik",
-      "usageAccounts": "Kullanım ve hesaplar"
+      "account": "Hesap",
+      "usage": "Kullanım"
     },
     "chat": {
       "permissionsAgentsLink": "Ayarlar → Ajanlar",
@@ -2693,8 +2694,7 @@
       "back": "{{label}} sayfasına dön",
       "settings": "Ayarlar",
       "label": "Ayarlar gezinme yolu",
-      "close": "Ayarları kapat",
-      "projectSettings": "Proje Ayarları"
+      "close": "Ayarları kapat"
     },
     "search": {
       "clear": "Aramayı temizle",
@@ -3130,8 +3130,7 @@
     },
     "projects": {
       "showCheckouts": "{{name}} için checkout'ları göster",
-      "scripts": "Betikler",
-      "overviewDescription": "Repository'leri, gizli bilgileri, kancaları ve çalışma alanı varsayılanlarını düzenlemek için bir proje seçin."
+      "scripts": "Betikler"
     },
     "project": {
       "header": {

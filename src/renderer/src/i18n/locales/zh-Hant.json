@@ -1173,7 +1173,8 @@
       "notifications": "通知",
       "keyboardShortcuts": "鍵盤快速鍵",
       "privacySecurity": "隱私權與安全性",
-      "usageAccounts": "用量與帳戶"
+      "account": "帳戶",
+      "usage": "用量"
     },
     "chat": {
       "permissionsAgentsLink": "設定 → 代理程式",
@@ -2393,8 +2394,7 @@
       "back": "返回{{label}}",
       "settings": "設定",
       "label": "設定階層導覽",
-      "close": "關閉設定",
-      "projectSettings": "專案設定"
+      "close": "關閉設定"
     },
     "search": {
       "clear": "清除搜尋",
@@ -3178,8 +3178,7 @@
     },
     "projects": {
       "showCheckouts": "顯示 {{name}} 的檢出",
-      "scripts": "指令碼",
-      "overviewDescription": "選擇專案以編輯存放庫、機密、掛鉤與工作區預設值。"
+      "scripts": "指令碼"
     },
     "project": {
       "header": {

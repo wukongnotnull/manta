@@ -30,6 +30,12 @@ export function getSettingsSectionId(
     // Each project has one pane; map every host’s repo ID to its representative.
     return `repo-${repoIdToRepresentative.get(repoId) ?? repoId}`
   }
+  if (pane === 'project-settings') {
+    const firstRepoId = repoId
+      ? (repoIdToRepresentative.get(repoId) ?? repoId)
+      : repoIdToRepresentative.values().next().value
+    return firstRepoId ? `repo-${firstRepoId}` : 'general'
+  }
   return pane
 }
 

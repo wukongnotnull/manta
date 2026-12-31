@@ -1,7 +1,6 @@
 import React, { Suspense, useState } from 'react'
 import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
 import type { Translate } from '@/i18n/use-translate'
-import { PROJECT_SETTINGS_SECTION_ID } from '../navigation/settings-navigation-types'
 import { isBotsSettingsSection } from '../bots/bot-settings-section-ids'
 import type { SettingsRenderContext } from './settings-render-context'
 
@@ -225,11 +224,7 @@ export function resolveSettingsSectionGroup(sectionId: string): SettingsSectionG
   if (REMOTE_SECURITY_SECTIONS.has(sectionId)) {
     return 'remote-security'
   }
-  if (
-    sectionId === PROJECT_SETTINGS_SECTION_ID ||
-    sectionId.startsWith('repo-') ||
-    sectionId.startsWith('group-')
-  ) {
+  if (sectionId.startsWith('repo-') || sectionId.startsWith('group-')) {
     return 'project'
   }
   if (isBotsSettingsSection(sectionId)) {

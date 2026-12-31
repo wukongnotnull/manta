@@ -17,8 +17,7 @@ vi.mock('../repository/RepositoryPane', () => ({
 vi.mock('../section-layout/SettingsSection', () => ({
   SettingsSection: ({ children }: { children: React.ReactNode }) => <>{children}</>
 }))
-vi.mock('../repository/project/ProjectSettingsOverviewPane', () => ({
-  ProjectSettingsOverviewPane: () => null,
+vi.mock('../repository/project/project-header-summary', () => ({
   formatProjectHeaderSummary: () => ''
 }))
 vi.mock('../../repo/repo-icon', () => ({ RepoIconGlyph: () => null }))

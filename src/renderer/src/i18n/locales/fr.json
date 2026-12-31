@@ -696,7 +696,8 @@
       "notifications": "Notifications",
       "keyboardShortcuts": "Raccourcis clavier",
       "privacySecurity": "Confidentialité et sécurité",
-      "usageAccounts": "Utilisation et comptes"
+      "account": "Compte",
+      "usage": "Utilisation"
     },
     "chat": {
       "permissionsAgentsLink": "Paramètres → Agents",
@@ -1572,8 +1573,7 @@
       "back": "Retour à {{label}}",
       "settings": "Paramètres",
       "label": "Fil d'Ariane des paramètres",
-      "close": "Fermer les paramètres",
-      "projectSettings": "Paramètres du projet"
+      "close": "Fermer les paramètres"
     },
     "search": {
       "clear": "Effacer la recherche",
@@ -2749,8 +2749,7 @@
     },
     "projects": {
       "showCheckouts": "Afficher les checkouts pour {{name}}",
-      "scripts": "Scripts",
-      "overviewDescription": "Choisissez un projet pour modifier ses dépôts, secrets, hooks et réglages par défaut des espaces de travail."
+      "scripts": "Scripts"
     },
     "project": {
       "header": {

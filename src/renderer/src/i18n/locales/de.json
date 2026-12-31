@@ -1125,7 +1125,8 @@
       "notifications": "Benachrichtigungen",
       "keyboardShortcuts": "Tastenkürzel",
       "privacySecurity": "Datenschutz und Sicherheit",
-      "usageAccounts": "Nutzung und Konten"
+      "account": "Konto",
+      "usage": "Nutzung"
     },
     "chat": {
       "permissionsAgentsLink": "Einstellungen → Agenten",
@@ -2148,8 +2149,7 @@
       "back": "Zurück zu {{label}}",
       "settings": "Einstellungen",
       "label": "Breadcrumb der Einstellungen",
-      "close": "Einstellungen schließen",
-      "projectSettings": "Projekteinstellungen"
+      "close": "Einstellungen schließen"
     },
     "search": {
       "clear": "Suche leeren",
@@ -3130,8 +3130,7 @@
     },
     "projects": {
       "showCheckouts": "Checkouts für {{name}} anzeigen",
-      "scripts": "Skripte",
-      "overviewDescription": "Wähle ein Projekt, um Repositorys, Secrets, Hooks und Arbeitsbereich-Standards zu bearbeiten."
+      "scripts": "Skripte"
     },
     "project": {
       "header": {

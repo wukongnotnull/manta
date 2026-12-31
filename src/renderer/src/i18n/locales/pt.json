@@ -2165,7 +2165,8 @@
       "notifications": "Notificações",
       "keyboardShortcuts": "Atalhos de teclado",
       "privacySecurity": "Privacidade e segurança",
-      "usageAccounts": "Uso e contas"
+      "account": "Conta",
+      "usage": "Uso"
     },
     "appearance": {
       "language": {
@@ -3041,8 +3042,7 @@
       "back": "Voltar para {{label}}",
       "settings": "Configurações",
       "label": "Trilha de navegação das configurações",
-      "close": "Fechar configurações",
-      "projectSettings": "Configurações do projeto"
+      "close": "Fechar configurações"
     },
     "search": {
       "clear": "Limpar pesquisa",
@@ -4218,8 +4218,7 @@
     },
     "projects": {
       "showCheckouts": "Mostrar checkouts de {{name}}",
-      "scripts": "Scripts",
-      "overviewDescription": "Escolha um projeto para editar repositórios, segredos, hooks e padrões de espaços de trabalho."
+      "scripts": "Scripts"
     },
     "project": {
       "header": {

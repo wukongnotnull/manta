@@ -16,7 +16,7 @@ type SettingsHeaderProps = {
   scrollElement?: HTMLElement | null
   /** The root crumb: back to the top-level Settings overview. */
   onRoot?: () => void
-  /** The group crumb: back to the section group overview (e.g. Project Settings). */
+  /** The group crumb: back to the section group overview. */
   onGroup?: () => void
   /** The middle crumb: back from a sub-page to its section. */
   onParent: () => void

@@ -67,7 +67,8 @@
       "notifications": "通知",
       "keyboardShortcuts": "キーボードショートカット",
       "privacySecurity": "プライバシーとセキュリティ",
-      "usageAccounts": "使用状況とアカウント"
+      "account": "アカウント",
+      "usage": "使用状況"
     },
     "chat": {
       "launch": {
@@ -1107,8 +1108,7 @@
       "back": "{{label}}に戻る",
       "settings": "設定",
       "label": "設定のパンくずリスト",
-      "close": "設定を閉じる",
-      "projectSettings": "プロジェクト設定"
+      "close": "設定を閉じる"
     },
     "search": {
       "clear": "検索をクリア",
@@ -2072,8 +2072,7 @@
     },
     "projects": {
       "showCheckouts": "{{name}} のチェックアウトを表示",
-      "scripts": "スクリプト",
-      "overviewDescription": "プロジェクトを選択して、リポジトリ、シークレット、フック、ワークスペースの既定値を編集します。"
+      "scripts": "スクリプト"
     },
     "project": {
       "header": {

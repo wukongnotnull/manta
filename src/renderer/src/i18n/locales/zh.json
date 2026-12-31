@@ -67,7 +67,8 @@
       "notifications": "通知",
       "keyboardShortcuts": "键盘快捷键",
       "privacySecurity": "隐私与安全",
-      "usageAccounts": "用量与账户"
+      "account": "账户",
+      "usage": "用量"
     },
     "chat": {
       "permissionsAgentsLink": "设置 → 智能体",
@@ -1254,8 +1255,7 @@
       "back": "返回{{label}}",
       "settings": "设置",
       "label": "设置导航路径",
-      "close": "关闭设置",
-      "projectSettings": "项目设置"
+      "close": "关闭设置"
     },
     "search": {
       "clear": "清除搜索",
@@ -2074,8 +2074,7 @@
     },
     "projects": {
       "showCheckouts": "显示 {{name}} 的检出目录",
-      "scripts": "脚本",
-      "overviewDescription": "选择项目以编辑仓库、密钥、钩子和工作区默认值。"
+      "scripts": "脚本"
     },
     "project": {
       "header": {

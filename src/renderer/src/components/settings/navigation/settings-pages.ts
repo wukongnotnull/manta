@@ -176,11 +176,18 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     members: ['privacy', 'developer-permissions', 'session-history']
   },
   {
-    id: 'usage-accounts',
+    id: 'account',
     group: 'pinned',
-    titleKey: 'settings.pages.usageAccounts',
-    titleDefault: 'Usage & accounts',
-    members: ['orca-account', 'stats']
+    titleKey: 'settings.pages.account',
+    titleDefault: 'Account',
+    members: ['orca-account']
+  },
+  {
+    id: 'usage',
+    group: 'pinned',
+    titleKey: 'settings.pages.usage',
+    titleDefault: 'Usage',
+    members: ['stats']
   }
 ]
 

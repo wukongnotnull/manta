@@ -67,7 +67,8 @@
       "notifications": "알림",
       "keyboardShortcuts": "키보드 단축키",
       "privacySecurity": "개인정보 및 보안",
-      "usageAccounts": "사용량 및 계정"
+      "account": "계정",
+      "usage": "사용량"
     },
     "chat": {
       "permissionsAgentsLink": "설정 → 에이전트",
@@ -1421,8 +1422,7 @@
       "back": "{{label}}(으)로 돌아가기",
       "settings": "설정",
       "label": "설정 이동 경로",
-      "close": "설정 닫기",
-      "projectSettings": "프로젝트 설정"
+      "close": "설정 닫기"
     },
     "search": {
       "clear": "검색 지우기",
@@ -2072,8 +2072,7 @@
     },
     "projects": {
       "showCheckouts": "{{name}}의 체크아웃 표시",
-      "scripts": "스크립트",
-      "overviewDescription": "저장소, 시크릿, 훅, 워크스페이스 기본값을 수정할 프로젝트를 선택하세요."
+      "scripts": "스크립트"
     },
     "project": {
       "header": {

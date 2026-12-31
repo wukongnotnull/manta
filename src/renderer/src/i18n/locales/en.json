@@ -2635,8 +2635,7 @@
       "back": "Back to {{label}}",
       "settings": "Settings",
       "label": "Settings breadcrumb",
-      "close": "Close settings",
-      "projectSettings": "Project Settings"
+      "close": "Close settings"
     },
     "search": {
       "clear": "Clear search",
@@ -3252,8 +3251,7 @@
     },
     "projects": {
       "showCheckouts": "Show checkouts for {{name}}",
-      "scripts": "Scripts",
-      "overviewDescription": "Choose a project to edit repositories, secrets, hooks and workspace defaults."
+      "scripts": "Scripts"
     },
     "project": {
       "header": {
@@ -3556,7 +3554,8 @@
       "notifications": "Notifications",
       "keyboardShortcuts": "Keyboard shortcuts",
       "privacySecurity": "Privacy & security",
-      "usageAccounts": "Usage & accounts"
+      "account": "Account",
+      "usage": "Usage"
     }
   },
   "menu": {

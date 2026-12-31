@@ -1,5 +1,4 @@
 import type { SettingsRenderContext } from './settings-render-context'
-import { PROJECT_SETTINGS_SECTION_ID } from '../navigation/settings-navigation-types'
 import { isBotsSettingsSection } from '../bots/bot-settings-section-ids'
 import { getSettingsCheckoutHostId } from '../navigation/settings-checkout-list'
 import { getSettingsGroupSectionId } from '../navigation/settings-project-tree'
@@ -20,10 +19,7 @@ import {
 
 export function renderSettingsHeaderHostPicker(context: SettingsRenderContext): React.ReactNode {
   const { model, view } = context
-  if (
-    isBotsSettingsSection(model.activeSectionId) ||
-    model.activeSectionId === PROJECT_SETTINGS_SECTION_ID
-  ) {
+  if (isBotsSettingsSection(model.activeSectionId)) {
     return null
   }
   const showMultiHostContext =
