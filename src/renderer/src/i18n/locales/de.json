@@ -1169,8 +1169,6 @@
         "agentsDescription": "Wähle, ob jeder Agent in der Chat-Oberfläche oder seiner CLI geöffnet wird.",
         "chatDescription": "Neue Agenten öffnen sich standardmäßig im Chat.",
         "cliDescription": "Neue Agenten öffnen sich standardmäßig in der CLI.",
-        "turnOn": "Aktivieren",
-        "turnOff": "Deaktivieren",
         "toggle": "Chat-Oberfläche standardmäßig verwenden"
       }
     },

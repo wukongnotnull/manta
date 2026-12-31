@@ -111,8 +111,6 @@
         "agentsDescription": "각 에이전트를 채팅 UI와 CLI 중 어디에서 열지 선택합니다.",
         "chatDescription": "새 에이전트를 기본적으로 채팅으로 엽니다.",
         "cliDescription": "새 에이전트를 기본적으로 CLI로 엽니다.",
-        "turnOn": "켜기",
-        "turnOff": "끄기",
         "toggle": "기본적으로 채팅 UI 사용"
       }
     },

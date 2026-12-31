@@ -77,8 +77,6 @@
         "agentsDescription": "各 Agent をチャット UI と CLI のどちらで開くか選択します。",
         "chatDescription": "新規 Agent はデフォルトでチャットで開きます。",
         "cliDescription": "新規 Agent はデフォルトで CLI で開きます。",
-        "turnOn": "オンにする",
-        "turnOff": "オフにする",
         "toggle": "デフォルトでチャット UI を使用"
       },
       "permissionsAgentsLink": "設定 → Agent",

@@ -1289,8 +1289,6 @@
         "agentsDescription": "Choose whether each agent opens in Chat UI or its CLI.",
         "chatDescription": "New agents open in chat by default.",
         "cliDescription": "New agents open in the CLI by default.",
-        "turnOn": "Turn on",
-        "turnOff": "Turn off",
         "toggle": "Use Chat UI by default"
       }
     },

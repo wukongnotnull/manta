@@ -1217,8 +1217,6 @@
         "agentsDescription": "選擇各代理程式要在聊天介面或 CLI 中開啟。",
         "chatDescription": "新代理程式預設以聊天開啟。",
         "cliDescription": "新代理程式預設以 CLI 開啟。",
-        "turnOn": "開啟",
-        "turnOff": "關閉",
         "toggle": "預設使用聊天介面"
       }
     },

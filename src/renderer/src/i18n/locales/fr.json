@@ -740,8 +740,6 @@
         "agentsDescription": "Choisissez si chaque agent s’ouvre dans l’interface de chat ou dans son CLI.",
         "chatDescription": "Les nouveaux agents s’ouvrent en chat par défaut.",
         "cliDescription": "Les nouveaux agents s’ouvrent dans la CLI par défaut.",
-        "turnOn": "Activer",
-        "turnOff": "Désactiver",
         "toggle": "Utiliser l’interface de chat par défaut"
       }
     },

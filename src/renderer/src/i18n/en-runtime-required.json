@@ -3789,8 +3789,8 @@
       "automations": "Automations",
       "bots": "Bots",
       "browser": "Browser",
-      "computerUse": "Computer use",
       "chatVoice": "Chat & voice",
+      "computerUse": "Computer use",
       "general": "General",
       "gitReview": "Git & review",
       "groups": {

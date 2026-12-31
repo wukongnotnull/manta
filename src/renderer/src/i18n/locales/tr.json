@@ -1169,8 +1169,6 @@
         "agentsDescription": "Her ajanın Chat UI veya CLI içinde açılacağını seçin.",
         "chatDescription": "Yeni ajanlar varsayılan olarak sohbette açılır.",
         "cliDescription": "Yeni ajanlar varsayılan olarak CLI'da açılır.",
-        "turnOn": "Aç",
-        "turnOff": "Kapat",
         "toggle": "Varsayılan olarak Chat UI kullan"
       }
     },

@@ -97,9 +97,9 @@ export function BrowserProfileRow({
       : t('auto.components.settings.BrowserProfileRow.796d846483', 'No cookies imported')
   })()
 
-  // Use role=button because nested action buttons make a native button invalid and trigger hydration warnings.
   return (
     <>
+      {/* oxlint-disable-next-line manta/shared-controls -- nested action buttons make a native button invalid. */}
       <div
         role="button"
         aria-pressed={isActive}

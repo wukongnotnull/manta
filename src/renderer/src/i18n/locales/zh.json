@@ -111,8 +111,6 @@
         "agentsDescription": "选择每个智能体在聊天界面还是 CLI 中打开",
         "chatDescription": "新智能体默认以聊天模式打开。",
         "cliDescription": "新智能体默认以 CLI 打开。",
-        "turnOn": "开启",
-        "turnOff": "关闭",
         "toggle": "默认使用聊天界面"
       }
     },

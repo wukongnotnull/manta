@@ -2600,8 +2600,6 @@
         "agentsDescription": "Escolha se cada agente abre na interface de chat ou em sua CLI.",
         "chatDescription": "Novos agentes abrem no chat por padrão.",
         "cliDescription": "Novos agentes abrem na CLI por padrão.",
-        "turnOn": "Ativar",
-        "turnOff": "Desativar",
         "toggle": "Usar a interface de chat por padrão"
       }
     },

@@ -111,8 +111,6 @@
         "agentsDescription": "Elige si cada agente se abre en la interfaz de chat o en su CLI.",
         "chatDescription": "Los agentes nuevos se abren en chat de forma predeterminada.",
         "cliDescription": "Los agentes nuevos se abren en la CLI de forma predeterminada.",
-        "turnOn": "Activar",
-        "turnOff": "Desactivar",
         "toggle": "Usar la interfaz de chat de forma predeterminada"
       }
     },

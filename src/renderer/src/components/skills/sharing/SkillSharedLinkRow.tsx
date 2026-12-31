@@ -220,33 +220,35 @@ export function SkillSharedLinkRow({
             </>
           )}
         </div>
-        <CollapsibleContent className="collapsible-height-content pb-3">
-          {failed ? (
-            <p className="text-xs text-muted-foreground">
-              {t(
-                'auto.components.skills.SkillSharedLinkRow.contentsUnavailable',
-                'Could not load what this link contains.'
-              )}
-            </p>
-          ) : names ? (
-            <div className="rounded-md border border-border p-2">
-              <p className="pb-1 text-[11px] text-muted-foreground">
-                {skillCountLabel(names.length, t)}
+        <CollapsibleContent animation="height">
+          <div className="pb-3">
+            {failed ? (
+              <p className="text-xs text-muted-foreground">
+                {t(
+                  'auto.components.skills.SkillSharedLinkRow.contentsUnavailable',
+                  'Could not load what this link contains.'
+                )}
               </p>
-              <ul className="scrollbar-sleek max-h-48 space-y-0.5 overflow-y-auto">
-                {names.map((name) => (
-                  <li key={name} className="truncate text-xs">
-                    {name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : (
-            <p className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Loader2 className="size-3 animate-spin" />
-              {t('auto.components.skills.SkillSharedLinkRow.loading', 'Loading contents…')}
-            </p>
-          )}
+            ) : names ? (
+              <div className="rounded-md border border-border p-2">
+                <p className="pb-1 text-[11px] text-muted-foreground">
+                  {skillCountLabel(names.length, t)}
+                </p>
+                <ul className="scrollbar-sleek max-h-48 space-y-0.5 overflow-y-auto">
+                  {names.map((name) => (
+                    <li key={name} className="truncate text-xs">
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <p className="flex items-center gap-2 text-xs text-muted-foreground">
+                <Loader2 className="size-3 animate-spin" />
+                {t('auto.components.skills.SkillSharedLinkRow.loading', 'Loading contents…')}
+              </p>
+            )}
+          </div>
         </CollapsibleContent>
       </Collapsible>
     </li>
