@@ -102,6 +102,7 @@ docs/**
 /docs/developer/.astro/
 /docs/developer/dist/
 /docs/developer/.generated/
+/.generated-pages/
 !docs/site/
 !docs/site/**
 !docs/assets/

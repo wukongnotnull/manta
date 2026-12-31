@@ -1,0 +1,52 @@
+name: Restore Manta Developers
+on:
+  workflow_dispatch:
+    inputs:
+      verified_run:
+        description: Successful Manta Developers run ID from main
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  restore:
+    if: github.repository == 'wukongnotnull/manta' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a successful production build from this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.verified_run }}
+        run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" |
+            jq -e --arg repo "$GITHUB_REPOSITORY" '
+              .head_repository.full_name == $repo and .head_branch == "main" and
+              .path == ".github/workflows/developer-pages.yml" and
+              (.event == "push" or .event == "workflow_dispatch") and .conclusion == "success"'
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.verified_run }}
+          path: restore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: restore/artifact.tar
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: restore
+    runs-on: ubuntu-latest
+    environment: github-pages
+    concurrency:
+      group: developer-pages-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v4

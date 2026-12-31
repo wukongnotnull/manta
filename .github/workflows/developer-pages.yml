@@ -1,0 +1,103 @@
+name: Manta Developers
+on:
+  pull_request:
+    paths: &sources
+      - docs/developer/**
+      - docs/extensions/**
+      - docs/schemas/extensions/**
+      - docs/reference/**
+      - examples/extensions/**
+      - assets/manta-mark.svg
+      - src/shared/**/contributions/**
+      - src/shared/**/manifest/**
+      - src/shared/**/workers/**
+      - src/shared/**/declarative/**
+      - src/shared/**/capabilities/**
+      - src/cli/**/authoring/**
+      - src/cli/**/commands/**
+      - src/cli/specs/**
+      - src/main/**/contributions/**
+      - src/main/**/host-api/**
+      - .github/workflows/developer-pages.yml
+  push:
+    branches: [main]
+    paths: *sources
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish this verified Pages build
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  ORCA_BACKGROUND_LAUNCH: '1'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: docs/developer/package.json
+      - name: Verify the independent site
+        working-directory: docs/developer
+        env:
+          PUBLIC_REVISION: ${{ github.sha }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+          pnpm run verify
+      - uses: actions/upload-artifact@v4
+        id: preview
+        with:
+          name: developers-${{ github.sha }}
+          path: docs/developer/dist/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Add isolated preview artifact
+        run: echo '[Download website preview](${{ steps.preview.outputs.artifact-url }})' >> "$GITHUB_STEP_SUMMARY"
+      - name: Assemble verified channels
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        working-directory: docs/developer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if node -e "process.exit(require('./releases.json').length ? 0 : 1)"; then
+            git fetch --tags --unshallow origin
+          fi
+          node scripts/assemble.mjs
+          test "$(du -sb ../../.generated-pages | cut -f1)" -lt 1000000000
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: .generated-pages
+          retention-days: 14
+  deploy:
+    if: >-
+      github.repository == 'wukongnotnull/manta' && github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.publish) ||
+      (github.event_name == 'push' && vars.DEVELOPER_PAGES_ENABLED == 'true'))
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: developer-pages-production
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish
