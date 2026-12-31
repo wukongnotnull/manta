@@ -1,0 +1,34 @@
+---
+import { readFileSync, globSync } from 'node:fs'
+import { resolve } from 'node:path'
+import Layout from '../../layouts/Layout.astro'
+import Playground from '../../tools/Playground'
+import { scenes } from '../../tools/gallery'
+import { url } from '../../lib/url'
+import '../../tools/tools.css'
+
+const source = resolve(process.cwd(), '../../src/shared')
+const catalog = globSync('*/declarative/*-*.ts', { cwd: source }).flatMap((path) =>
+  [...readFileSync(resolve(source, path), 'utf8').matchAll(/\b([A-Z]\w*): component\(/g)].map(
+    (match) => match[1]
+  )
+)
+if (catalog.sort().join(',') !== Object.keys(scenes).sort().join(',')) {
+  throw new Error('组件预览与公开组件目录不一致')
+}
+---
+
+<Layout
+  title="组件预览"
+  description="在线调整 Manta 扩展公开组件的属性、模拟主题与标签页宽度，并复制 TSX。"
+>
+  <div class="wrap mt-lab">
+    <h1>组件预览</h1>
+    <p class="mt-intro">
+      查看 {catalog.length} 个公开组件，调整属性并复制 TSX。页面使用模拟数据，实际效果请在 Manta
+      中验证。
+    </p>
+    <Playground client:load image={url('text-count.png')} />
+    <noscript>请启用 JavaScript 后预览组件。</noscript>
+  </div>
+</Layout>

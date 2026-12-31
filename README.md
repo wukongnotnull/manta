@@ -68,6 +68,8 @@ Manta    ❯ 【并行编排中】
 
 从[中文开发指南](docs/extensions/README.md)开始，用[两个文件创建第一个扩展标签页](docs/extensions/quick-start.md)。已有扩展可直接查阅[能力与权限](docs/extensions/capabilities.md)和[分发与上架](docs/extensions/distribution.md)。
 
+[本地运行 Manta 开发者中心](docs/developer/README.md)，浏览可下载的示例、组件预览、清单校验工具和 AI 开发资料。
+
 ### 开发者（源码运行）
 
 需要 Node 24、`package.json` 中指定的 pnpm，以及 `config/.bun-version` 中指定的 Bun。`pnpm install` 会编译 node-pty 等原生模块：macOS 需 Xcode Command Line Tools，Windows 需 Visual Studio Build Tools（C++ 工作负载），Linux 需 C++ 工具链与 Electron 依赖。详见 [docs/development.md](docs/development.md)。

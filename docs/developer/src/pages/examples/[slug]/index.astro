@@ -1,0 +1,420 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import { url, repo, revision, edition } from '../../../lib/url'
+import { render } from '../../../lib/render'
+import { examples, type Example } from '../../../examples/data'
+import { archive } from '../../../examples/archive'
+import Demo from '../../../examples/Demo'
+import { ArrowLeft, Download, ExternalLink } from 'lucide-react'
+
+export function getStaticPaths() {
+  return examples.map((example) => ({ params: { slug: example.slug }, props: { example } }))
+}
+
+const { example }: { example: Example } = Astro.props
+const { title, description, manifest, folder, slug, instructions } = example
+const { files, sha256 } = archive(example)
+const src = `${repo}/tree/${revision}/examples/extensions/${folder}`
+const tab = slug === 'panels' ? 'json' : slug === 'commands' ? 'usage' : null
+const validation = [
+  `cd ${folder}`,
+  'manta extension validate .',
+  'manta extension inspect .',
+  ...(['commands', 'customEditors'].includes(slug) ? ['manta extension check .'] : [])
+].join('\n')
+const commands = [
+  'manta extension dev load .',
+  'manta extension list',
+  ...(tab ? [`manta extension open local.${manifest.id} --tab ${tab}`] : []),
+  ...(slug === 'events' ? [`manta extension logs local.${manifest.id}`] : [])
+].join('\n')
+const profiles: Record<string, string> = {
+  data: '只提供数据文件，不运行扩展脚本。',
+  declarative: '由宿主执行声明的操作，请检查清单中的所有贡献。',
+  'sandboxed-ui': '在隔离界面中运行代码。自定义编辑器可以读取正在打开的文档。',
+  'trusted-worker': '以当前用户身份执行后台代码，只在受信任的测试环境运行。'
+}
+const codeBlock = async (text: string, lang: string) =>
+  (await render([`~~~~${lang}`, text.trimEnd(), '~~~~'].join('\n'))).html
+const langs: Record<string, string> = {
+  json: 'json',
+  js: 'javascript',
+  mjs: 'javascript',
+  tsx: 'tsx',
+  ts: 'typescript',
+  html: 'html',
+  md: 'markdown',
+  svg: 'html'
+}
+const highlighted = await Promise.all(
+  files.map((f) => f.code && codeBlock(f.code, langs[f.path.split('.').pop()!] || 'text'))
+)
+const tabs = ['预览', '源码', '本地运行', '权限']
+const font = files.find((f) => f.path.endsWith('.woff2'))
+---
+
+<Layout title={title + ' · 示例中心'} description={description}>
+  <div class="wrap detail">
+    <a class="back" href={url('examples/')}>
+      <ArrowLeft size={15} /> 示例中心
+    </a>
+    <div class="heading">
+      <div>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </div>
+      <a
+        class="btn primary"
+        href={url('examples/' + slug + '/source.zip')}
+        download={folder + '.zip'}
+      >
+        <Download size={16} />
+        下载工程
+      </a>
+    </div>
+    <div class="tabs" aria-label="查看示例" role="tablist">
+      {tabs.map((label, i) => (
+        <button
+          id={'tab-' + i}
+          role="tab"
+          aria-controls={'panel-' + i}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+    <div class="content">
+      <div class="parts">
+        <section tabindex="0" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+          {font && (
+            <style
+              is:inline
+              set:html={
+                '@font-face{font-family:DemoGeist;src:url(data:font/woff2;base64,' +
+                font.bytes.toString('base64') +
+                ') format("woff2");font-weight:100 900}'
+              }
+            />
+          )}
+          <Demo
+            client:load
+            slug={slug}
+            template={files.find((f) => f.path === 'meeting.md')?.code}
+          />
+          <h2>在 Manta 中试用</h2>
+          <p>{instructions}</p>
+          <p class="note">
+            此处仅模拟核心交互，输入随页面关闭而清除。请用「本地运行」中的步骤复核当前桌面版本。
+          </p>
+        </section>
+        <section
+          tabindex="0"
+          role="tabpanel"
+          id="panel-1"
+          aria-labelledby="tab-1"
+          data-pagefind-ignore
+        >
+          <div class="tree" role="group" aria-label="源文件">
+            {files.map((file, i) => (
+              <button aria-pressed={i === 0 ? 'true' : 'false'} data-file={i}>
+                {file.path}
+              </button>
+            ))}
+          </div>
+          {files.map((file, i) => (
+            <div class="prose source" data-source={i}>
+              {highlighted[i] ? (
+                <div set:html={highlighted[i]} />
+              ) : (
+                <p>字体二进制文件 · {file.bytes.length} 字节。请在下载包中查看字体和许可。</p>
+              )}
+              <a
+                href={
+                  repo + '/blob/' + revision + '/examples/extensions/' + folder + '/' + file.path
+                }
+              >
+                在 GitHub 中查看 {file.path} ↗
+              </a>
+            </div>
+          ))}
+        </section>
+        <section class="prose" tabindex="0" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+          <h2>1. 检查下载的工程</h2>
+          <p>
+            解压后，在包含 <code>{folder}</code>{' '}
+            的上一级目录打开终端。先阅读源码，确认可信后再运行。<code>check</code> 可执行受检代码。
+          </p>
+          <div set:html={await codeBlock(validation, 'bash')} />
+          <h2>2. 加载到测试工作区</h2>
+          <p>
+            保持当前目录，启动 Manta
+            并启用扩展系统。逐条执行命令。若提示审批，请核对路径、权限与内容指纹后再按 CLI
+            指引确认。
+          </p>
+          <div set:html={await codeBlock(commands, 'bash')} />
+          <p>{instructions}</p>
+          {tab && <p>需要支持扩展标签页的版本。若目录已有同名扩展，请按 list 输出核对标识。</p>}
+          <p>
+            完成后，在扩展管理页移除此开发目录。<a href={url('docs/quick-start/')}>查看入门指南</a>
+          </p>
+        </section>
+        <section class="prose" tabindex="0" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+          <h2>执行级别</h2>
+          <p>
+            <code>{manifest.execution}</code> {profiles[manifest.execution]}
+          </p>
+          <h2>申请的宿主权限</h2>
+          {manifest.capabilities?.length ? (
+            <ul>
+              {manifest.capabilities.map((c) => (
+                <li>
+                  <code>{c.kind}</code>{' '}
+                  {{
+                    'agent:read': '读取 Agent 状态。',
+                    'workspace:read': '读取工作区及其终端信息。',
+                    'settings:own': '读取并修改本扩展的设置。'
+                  }[c.kind] || ''}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>未额外申请宿主 API 权限。加载时仍可能需要审批。</p>
+          )}
+          <p>
+            本工程包含 {Object.keys(manifest.contributes).join('、')}。请同时检查执行级别和贡献项。
+            <a href={url('api/permissions/')}>权限参考</a>
+          </p>
+        </section>
+      </div>
+      <aside>
+        <h2>工程信息</h2>
+        <dl>
+          <dt>贡献点</dt>
+          <dd>
+            <code>{slug}</code>
+          </dd>
+          <dt>版本</dt>
+          <dd>{manifest.version}</dd>
+          <dt>执行级别</dt>
+          <dd>
+            <code>{manifest.execution}</code>
+          </dd>
+          <dt>来源</dt>
+          <dd>
+            {edition} · {revision.slice(0, 10)}
+          </dd>
+        </dl>
+        <a href={url('docs/' + (slug === 'panels' ? 'extension-tabs' : slug) + '/')}>
+          阅读贡献点教程 →
+        </a>
+        <a href={src}>
+          查看完整工程 <ExternalLink size={14} />
+        </a>
+        <details>
+          <summary>ZIP 校验值 · SHA-256</summary>
+          <code>{sha256}</code>
+        </details>
+      </aside>
+    </div>
+  </div>
+</Layout>
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.detail [role=tab]'))
+  const panels = document.querySelectorAll<HTMLElement>('.detail [role=tabpanel]')
+  function selectTab(i: number) {
+    tabs.forEach((tab, j) => {
+      tab.setAttribute('aria-selected', String(i === j))
+      tab.tabIndex = i === j ? 0 : -1
+      panels[j].hidden = i !== j
+    })
+  }
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => selectTab(i)
+    tab.onkeydown = (event) => {
+      const index = {
+        ArrowRight: (i + 1) % tabs.length,
+        ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key]
+      if (index === undefined) {
+        return
+      }
+      event.preventDefault()
+      selectTab(index)
+      tabs[index].focus()
+    }
+  })
+  const sources = document.querySelectorAll<HTMLElement>('[data-source]')
+  const files = document.querySelectorAll<HTMLButtonElement>('[data-file]')
+  function selectFile(i: number) {
+    files.forEach((file, j) => {
+      file.setAttribute('aria-pressed', String(i === j))
+      sources[j].hidden = i !== j
+    })
+  }
+  files.forEach((file, i) => (file.onclick = () => selectFile(i)))
+  selectTab(0)
+  selectFile(0)
+</script>
+<style>
+  .detail {
+    padding-top: 36px;
+  }
+  .back,
+  .heading,
+  .tabs,
+  aside a,
+  .tree {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .back {
+    color: var(--muted);
+    width: fit-content;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .back:hover {
+    color: var(--accent);
+  }
+  .heading {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .heading p {
+    margin-top: 10px;
+    color: var(--muted);
+  }
+  .tabs {
+    border-bottom: 1px solid var(--line);
+    gap: 16px;
+    margin: 28px 0;
+    overflow: auto;
+  }
+  .tabs button {
+    padding: 10px 4px;
+    color: var(--muted);
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+  }
+  .tabs button:focus-visible {
+    outline-offset: -2px;
+  }
+  .tabs [aria-selected='true'] {
+    border-color: var(--ink);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 28%);
+    gap: 6%;
+  }
+  .parts,
+  aside,
+  section {
+    min-width: 0;
+  }
+  .parts h2,
+  aside h2 {
+    font-size: 18px;
+    margin: 24px 0 12px;
+  }
+  section h2:first-child,
+  aside h2:first-child {
+    margin-top: 0;
+  }
+  section p {
+    line-height: 1.85;
+  }
+  .note,
+  aside {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .note {
+    margin-top: 12px;
+  }
+  aside h2 {
+    color: var(--ink);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 20px;
+    font-size: 14px;
+    margin: 18px 0;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  dd {
+    margin: 0;
+    color: var(--ink);
+  }
+  aside code {
+    font-size: 13px;
+  }
+  aside a {
+    color: var(--accent);
+    margin: 10px 0;
+  }
+  details {
+    margin-top: 18px;
+  }
+  summary {
+    cursor: pointer;
+  }
+  .tree {
+    flex-wrap: wrap;
+  }
+  .tree button {
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--muted);
+    font: 13px/1.5 var(--mono);
+    text-align: left;
+  }
+  .tree [aria-pressed='true'],
+  .tree button:hover {
+    color: var(--ink);
+    background: var(--soft);
+  }
+  .source {
+    font-size: 14px;
+  }
+  .source :global(pre) {
+    max-height: 580px;
+  }
+  .source :global(.line)::before {
+    display: inline-block;
+    counter-increment: line;
+    content: counter(line);
+    width: 3em;
+    text-align: right;
+    color: var(--muted);
+    margin-right: 1.5em;
+    user-select: none;
+  }
+  .source :global(code) {
+    counter-reset: line;
+  }
+  @media (max-width: 800px) {
+    .detail {
+      padding-top: 24px;
+    }
+    .content {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    aside {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+  }
+</style>

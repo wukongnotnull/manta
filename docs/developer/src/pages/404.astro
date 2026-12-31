@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { url } from '../lib/url'
+---
+
+<Layout title="找不到页面">
+  <section class="wrap prose" style="padding:12vh 0">
+    <h1>找不到这个页面</h1>
+    <p>检查链接中的版本，或按下搜索按钮查找页面的新位置。</p>
+    <a class="btn primary" href={url()}>
+      回到开发者中心
+    </a>
+  </section>
+</Layout>

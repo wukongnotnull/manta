@@ -1,0 +1,209 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { examples } from '../../examples/data'
+import { url } from '../../lib/url'
+import {
+  Braces,
+  ChartColumn,
+  NotebookPen,
+  SlidersHorizontal,
+  Moon,
+  Terminal,
+  Folder,
+  Type,
+  Code,
+  Languages,
+  FilePlus,
+  Keyboard,
+  Search,
+  Server,
+  Clock,
+  Sparkles,
+  Activity,
+  ShieldCheck,
+  ArrowUpRight
+} from 'lucide-react'
+const icons = {
+  panels: Braces,
+  commands: ChartColumn,
+  customEditors: NotebookPen,
+  settings: SlidersHorizontal,
+  themes: Moon,
+  terminalThemes: Terminal,
+  iconThemes: Folder,
+  fonts: Type,
+  syntaxes: Code,
+  languagePacks: Languages,
+  newFiles: FilePlus,
+  keybindings: Keyboard,
+  statusBarItems: Search,
+  vmRecipes: Server,
+  mcpServers: Clock,
+  skills: Sparkles,
+  events: Activity,
+  hooks: ShieldCheck
+}
+const categories = ['全部', ...new Set(examples.map((e) => e.category))]
+---
+
+<Layout
+  title="示例中心"
+  description="按场景查找扩展，在线体验模拟交互，下载完整工程并在 Manta 中验证。"
+>
+  <div class="wrap gallery">
+    <h1>示例中心</h1>
+    <p>从一个可修改的工程开始。先体验模拟场景，再查看源码、权限和本地运行步骤。</p>
+    <div class="toolbar">
+      <div role="group" aria-label="按场景筛选">
+        {categories.map((category, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={category}>
+            {category}
+          </button>
+        ))}
+      </div>
+      <span role="status" id="total">
+        {examples.length} 个示例
+      </span>
+    </div>
+    <div class="cards">
+      {examples.map((item) => {
+        const Icon = icons[item.slug]
+        return (
+          <a
+            class="example"
+            data-category={item.category}
+            href={url('examples/' + item.slug + '/')}
+          >
+            <div class="row">
+              <Icon size={22} color="var(--accent)" aria-hidden="true" />
+              <code>{item.slug}</code>
+              <span>
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </span>
+            </div>
+            <h2>{item.title}</h2>
+            <p>{item.description}</p>
+            <small>
+              {item.manifest.execution} · {item.paths.length} 个文件
+            </small>
+          </a>
+        )
+      })}
+    </div>
+  </div>
+</Layout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]')
+  const cards = document.querySelectorAll<HTMLAnchorElement>('[data-category]')
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const item of buttons) {
+        item.setAttribute('aria-pressed', String(item === button))
+      }
+      let count = 0
+      for (const card of cards) {
+        card.hidden =
+          button.dataset.filter !== '全部' && card.dataset.category !== button.dataset.filter
+        if (!card.hidden) {
+          count++
+        }
+      }
+      document.getElementById('total')!.textContent = `${count} 个示例`
+    })
+  }
+</script>
+<style>
+  .gallery {
+    padding-top: 56px;
+  }
+  .gallery p {
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .toolbar,
+  .row,
+  .toolbar div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toolbar,
+  .toolbar div {
+    flex-wrap: wrap;
+  }
+  .toolbar {
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 36px 0 20px;
+  }
+  .toolbar div {
+    gap: 4px;
+  }
+  .toolbar button {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+  }
+  .toolbar button:hover,
+  .toolbar [aria-pressed='true'] {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .cards {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  }
+  .example:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+  .example {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    padding: 24px;
+  }
+  .example:hover {
+    border-color: var(--clay);
+    color: var(--ink);
+  }
+
+  .row code,
+  .example small,
+  .row span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .row span {
+    display: flex;
+    margin-left: auto;
+  }
+  .example:hover .row span {
+    color: var(--accent);
+  }
+  .example h2 {
+    font-size: 18px;
+    margin-top: 20px;
+  }
+  .example p {
+    font-size: 14px;
+    margin: 8px 0 20px;
+  }
+  .example small {
+    margin-top: auto;
+  }
+  @media (max-width: 600px) {
+    .gallery {
+      padding-top: 28px;
+    }
+    .toolbar {
+      margin: 18px 0;
+    }
+    .example {
+      padding: 18px;
+    }
+  }
+</style>

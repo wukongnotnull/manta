@@ -1,0 +1,96 @@
+.example-demo {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px;
+  font-size: 14px;
+}
+.example-demo .demo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+.example-demo .demo-heading button {
+  color: var(--accent);
+  padding: 4px 8px;
+}
+.example-demo :is(textarea, output, input, select, .mock-window, .palette, .ansi) {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--bg);
+  font: 13px/1.68 var(--mono);
+}
+.example-demo :is(output, .ansi) {
+  white-space: pre-wrap;
+  margin-top: 0;
+}
+.example-demo output {
+  max-height: 360px;
+  overflow: auto;
+}
+.example-demo textarea {
+  resize: vertical;
+}
+.example-demo b {
+  color: var(--accent);
+}
+.example-demo i {
+  color: var(--muted);
+}
+.example-demo .btn {
+  justify-self: start;
+}
+.example-demo .mock-window,
+.example-demo .palette {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.example-demo .mock-window span,
+.example-demo .palette span {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+.example-demo .palette.clay {
+  background: #262624;
+  color: #faf9f5;
+}
+.example-demo .palette.clay span {
+  background: #d97757;
+  color: #141413;
+}
+.example-demo .ansi {
+  background: #141413;
+}
+.example-demo .ansi code {
+  display: block;
+  color: #ff6b8b;
+}
+.example-demo .ansi code:nth-child(2) {
+  color: #a8e6a1;
+}
+.example-demo .ansi code:nth-child(3) {
+  color: #ffd479;
+}
+.example-demo .folder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.example-demo .folder.child {
+  padding-left: 24px;
+}
+.example-demo .folder svg {
+  width: 18px;
+  fill: var(--clay);
+}

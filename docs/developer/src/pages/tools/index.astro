@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { createProject } from '../../tools/project'
+import { issues } from '../../tools/schema'
+import { templateSources } from '../../tools/templates'
+import Tools from '../../tools/Tools'
+import '../../tools/tools.css'
+
+const templates = templateSources()
+for (const [name, source] of Object.entries(templates)) {
+  const files = createProject(source, 'my-tool', '我的工具')
+  const errors = issues(files['manta-extension.json'])
+  if (errors.length) {
+    throw new Error(`模板 ${name} 校验失败，${errors.join('，')}`)
+  }
+}
+---
+
+<Layout
+  title="开发工具"
+  description="从 Manta 模板生成扩展工程，在浏览器本地校验清单并查看 Schema 字段。"
+>
+  <div class="wrap mt-lab">
+    <h1>开发工具</h1>
+    <p class="mt-intro">
+      从 {Object.keys(templates).length}{' '}
+      套模板开始，或粘贴已有的扩展清单。所有输入仅在当前页面处理。
+    </p>
+    <Tools client:load templates={templates} />
+    <noscript>请启用 JavaScript 后使用开发工具。</noscript>
+  </div>
+</Layout>

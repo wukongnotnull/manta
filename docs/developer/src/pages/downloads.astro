@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { edition, revision, url } from '../lib/url'
+---
+
+<Layout title="下载中心">
+  <section class="wrap prose info">
+    <h1>下载中心</h1>
+    <p>
+      {edition} · 源码 <code>{revision}</code>。所有资料均由同一批公开文档生成。请根据本机{' '}
+      <code>manta --version</code> 确认适用范围。
+    </p>
+    {[
+      [
+        '离线开发资料',
+        'downloads/manta-developer.zip',
+        '中文指南、API 参考、Schema 与示例工程。解压后从 README.md 开始。'
+      ],
+      ['AI 开发 Skill', 'downloads/manta-extension-development.zip', '任务流程与分模块参考文档。'],
+      [
+        '扩展清单 Schema',
+        'schemas/manta-extension.v2.schema.json',
+        '校验 manta-extension.json 的结构和字段。'
+      ],
+      ['扩展目录 Schema', 'schemas/manta-catalog.v2.schema.json', '校验目录和固定发行条目。'],
+      [
+        'SHA-256 校验值',
+        'downloads/SHA256SUMS.txt',
+        '对照文件名核对下载内容，单独的示例包也在清单中。'
+      ]
+    ].map(([label, path, desc]) => (
+      <section>
+        <h2>
+          <a href={url(path)} download>
+            {label} ↓
+          </a>
+        </h2>
+        <p>{desc}</p>
+      </section>
+    ))}
+    <p>
+      按模块下载 AI 参考资料　
+      {[
+        ['docs', '开发指南'],
+        ['api', 'API'],
+        ['publish', '发布指南']
+      ].map(([slug, label]) => (
+        <a style="margin-right:12px" href={url('llms-' + slug + '.txt')} download>
+          {label}
+        </a>
+      ))}
+    </p>
+    <p>
+      需要单个项目时，前往<a href={url('examples/')}>示例中心</a>选择工程。
+    </p>
+  </section>
+</Layout>

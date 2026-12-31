@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { edition, revision, repo, stable, url } from '../lib/url'
+---
+
+<Layout title="文档版本">
+  <section class="wrap prose info">
+    <h1>文档版本</h1>
+    <p>
+      当前查阅的是 <strong>{edition}</strong>，对应{' '}
+      <a href={repo + '/tree/' + revision}>源码 {revision.slice(0, 12)}</a>。
+    </p>
+    {!stable && <blockquote>当前查阅开发分支。开发预览中的命令可能尚未随桌面端发行。</blockquote>}
+    {stable && <p>已验证平台 · {import.meta.env.PUBLIC_PLATFORMS}</p>}
+    <h2>确认本机支持范围</h2>
+    <p>
+      运行 <code>manta --version</code> 和 <code>manta extension --help</code>。应用发行号、Host API
+      版本、扩展清单格式与扩展自身版本分别演进。
+    </p>
+    <p>
+      首次使用前先<a href={url('docs/development/')}>验证工程</a>，再到目标平台的 Manta
+      桌面端中检查行为。下载平台以<a href={repo + '/releases'}>正式发行记录</a>为准。
+    </p>
+    <div id="editions"></div>
+  </section>
+</Layout>
+<script>
+  import { url } from '../lib/url'
+  fetch(url('editions.json'))
+    .then((r) => (r.ok ? r.json() : []))
+    .then((items) => {
+      for (const { title, href } of items) {
+        const address = new URL(href, location.origin)
+        if (address.origin !== location.origin) {
+          continue
+        }
+        const link = document.createElement('a')
+        link.href = address.href
+        link.textContent = title
+        const p = document.createElement('p')
+        p.append(link)
+        document.querySelector('#editions')?.append(p)
+      }
+    })
+    .catch(() => {})
+</script>

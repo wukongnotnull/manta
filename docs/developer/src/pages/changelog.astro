@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { edition, stable, url } from '../lib/url'
+---
+
+<Layout title="更新日志">
+  <section class="wrap prose info">
+    <h1>更新日志</h1>
+    <p class="chip">{edition}</p>
+    <h2>在会话中使用扩展标签页</h2>
+    <p>
+      清单通过 <code>contributes.panels</code>{' '}
+      注册入口，命令可以打开指定标签页。页面可以读取当前上下文、保存会话状态并标记未保存修改。
+    </p>
+    <p>
+      <a href={url('docs/extension-tabs/')}>开发教程</a> ·{' '}
+      <a href={url('examples/panels/')}>JSON 工具箱</a> ·{' '}
+      <a href={url('api/tabs.open/')}>tabs.open</a>
+    </p>
+    <h2>迁移旧工程</h2>
+    <p>
+      先检查目标 CLI 是否提供 <code>--tab</code>
+      。较早的客户端可能拒绝带新命令的清单，兼容旧版时保留基础页面入口，并用目标 CLI
+      重新校验。不要把 Host API 版本写入 <code>engines.manta</code>。
+    </p>
+    <h2>扩展可提供 Agent 技能</h2>
+    <p>
+      通过 <a href={url('docs/skills/')}>skills 贡献点</a>
+      声明技能目录。发布新内容时请核对审批范围及本地修改的处理方式。
+    </p>
+    {!stable && (
+      <p>
+        以上为源码开发预览。请在<a href={url('versions/')}>文档版本</a>中确认发行状态。
+      </p>
+    )}
+    <div id="diff"></div>
+  </section>
+</Layout>
+<script>
+  import { url } from '../lib/url'
+  fetch(url('changes.json'))
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data) {
+        return
+      }
+      const parent = document.querySelector('#diff')!
+      for (const [key, label] of [
+        ['added', '新增页面'],
+        ['changed', '已修订页面'],
+        ['removed', '已移除页面']
+      ]) {
+        if (!data[key]?.length) {
+          continue
+        }
+        const heading = document.createElement('h2')
+        heading.textContent = label
+        parent.append(heading)
+        const list = document.createElement('ul')
+        for (const slug of data[key]) {
+          const item = document.createElement('li')
+          if (key === 'removed') {
+            item.textContent = slug
+          } else {
+            const link = document.createElement('a')
+            link.href = url(`${slug}/`)
+            link.textContent = slug
+            item.append(link)
+          }
+          list.append(item)
+        }
+        parent.append(list)
+      }
+    })
+    .catch(() => {})
+</script>

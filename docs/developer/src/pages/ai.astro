@@ -1,0 +1,194 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { articles, docsLink } from '../lib/content'
+import { edition, url } from '../lib/url'
+const tasks = [
+  [
+    '创建扩展标签页',
+    '开发一个只在本地处理文本的 Manta 扩展标签页。先列出文件及权限，再给出完整文件和验证步骤。',
+    'docs/quick-start',
+    'docs/extension-tabs'
+  ],
+  [
+    '排查运行错误',
+    '按错误码检查运行位置、执行级别、授权与版本，给出最小可验证修复。',
+    'api/errors',
+    'api/permissions',
+    'docs/development'
+  ],
+  [
+    '准备分发',
+    '审核清单、最小权限和打包文件，检查版本兼容性并列出发布前的人工确认项。',
+    'api/manifest',
+    'publish'
+  ]
+]
+---
+
+<Layout title="AI 开发支持">
+  <section class="wrap prose info">
+    <h1>AI 开发支持</h1>
+    <p>选择任务和参考文档，生成一段可以直接交给编程助手的说明。内容仅在当前浏览器内组装。</p>
+    <div class="stack">
+      <a class="btn" href={url('llms.txt')}>
+        文档索引
+      </a>
+      <a class="btn" href={url('llms-full.txt')}>
+        完整 Markdown
+      </a>
+      <a class="btn" href={url('downloads/manta-extension-development.zip')} download>
+        下载开发 Skill
+      </a>
+    </div>
+    <h2>为任务准备上下文</h2>
+    <div class="stack">
+      {tasks.map(([title, body, ...slugs]) => (
+        <button class="btn" data-task={body} data-docs={slugs.join(',')}>
+          {title}
+        </button>
+      ))}
+    </div>
+    <label for="task">任务说明</label>
+    <textarea id="task" rows="4">{tasks[0][1]}</textarea>
+    <details>
+      <summary>
+        选择参考文档 <span id="total"></span>
+      </summary>
+      <div class="choose">
+        {articles.map((doc) => (
+          <label>
+            <input
+              type="checkbox"
+              checked={tasks[0].slice(2).includes(doc.slug)}
+              value={doc.slug}
+              data-raw={docsLink(doc.slug)}
+            />{' '}
+            {doc.title}
+          </label>
+        ))}
+      </div>
+    </details>
+    <div class="stack">
+      <button class="btn primary" id="assemble">
+        生成上下文
+      </button>
+      <button class="btn" id="copy-context" disabled>
+        复制结果
+      </button>
+      <span role="status" id="hint"></span>
+    </div>
+    <textarea
+      id="output"
+      rows="10"
+      aria-label="生成结果"
+      readonly
+      data-version={edition}
+      placeholder="生成后请先检查内容，再自行复制给编程助手。"
+    ></textarea>
+    <h2>使用开发 Skill</h2>
+    <p>
+      解压后先查看 <code>SKILL.md</code> 和 <code>references/</code>。将整个{' '}
+      <code>manta-extension-development</code>{' '}
+      文件夹放入你的助手支持的技能目录。切换宿主版本时重新核对接口。
+    </p>
+    <p>
+      不要粘贴密钥、私有仓库内容或真实用户数据。请逐项检查生成代码和权限，自行决定是否运行和发布。
+    </p>
+  </section>
+</Layout>
+<script>
+  const task = document.querySelector<HTMLTextAreaElement>('#task')!
+  const out = document.querySelector<HTMLTextAreaElement>('#output')!
+  const hint = document.querySelector('#hint')!
+  const copy = document.querySelector<HTMLButtonElement>('#copy-context')!
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('[data-raw]'))
+  const selected = () => boxes.filter((el) => el.checked)
+  let revision = 0
+  function update() {
+    revision++
+    document.querySelector('#total')!.textContent = `（已选 ${selected().length} 篇）`
+    copy.disabled = true
+    out.value = ''
+    hint.textContent = ''
+  }
+  boxes.forEach((box) => (box.onchange = update))
+  task.oninput = update
+  document.querySelectorAll<HTMLButtonElement>('[data-task]').forEach(
+    (button) =>
+      (button.onclick = () => {
+        task.value = button.dataset.task!
+        boxes.forEach((box) => (box.checked = button.dataset.docs!.split(',').includes(box.value)))
+        update()
+      })
+  )
+  update()
+  document.querySelector<HTMLButtonElement>('#assemble')!.onclick = async () => {
+    const run = ++revision
+    try {
+      const refs = await Promise.all(
+        selected().map(async (box) => {
+          const res = await fetch(box.dataset.raw!)
+          if (!res.ok) {
+            throw new Error('文档加载失败')
+          }
+          return res.text()
+        })
+      )
+      if (revision !== run) {
+        return
+      }
+      out.value = [
+        task.value,
+        `目标版本为 ${out.dataset.version}。只使用已公开且已验证的能力。不要自动批准权限、执行陌生代码、外发数据或发布。`,
+        ...refs
+      ].join('\n\n')
+      copy.disabled = false
+      hint.textContent = `${out.value.length.toLocaleString()} 字符`
+    } catch {
+      if (revision === run) {
+        hint.textContent = '参考资料未能加载，请重新生成。'
+      }
+    }
+  }
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(out.value)
+      hint.textContent = '已复制'
+    } catch {
+      out.select()
+      hint.textContent = '请手动复制选中的内容'
+    }
+  }
+</script>
+<style>
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 18px 0;
+  }
+  textarea,
+  .choose {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 12px;
+    resize: vertical;
+  }
+  .choose {
+    max-height: 290px;
+    overflow: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+    font-size: 14px;
+  }
+  summary,
+  label {
+    cursor: pointer;
+  }
+  input {
+    accent-color: var(--accent);
+  }
+</style>

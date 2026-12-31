@@ -1,0 +1,12 @@
+minimumReleaseAge: 4320
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+# Astro's prerender entry resolves these from the project, including in a parent workspace.
+publicHoistPattern:
+  - cookie
+  - clsx
+  - devalue
+  - entities
+  - picomatch
