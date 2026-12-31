@@ -74,7 +74,9 @@ describe('orca plugin update --all', () => {
         data: {
           updates: result.updates,
           failed: [FAILED],
-          nextSteps: ['To retry acme.bad and see how to fix it, run: orca plugin update acme.bad']
+          nextSteps: [
+            'To retry acme.bad and see how to fix it, run: manta extension update acme.bad'
+          ]
         }
       }
     })
@@ -110,9 +112,9 @@ describe('orca plugin update --all', () => {
       approvals,
       failed: [FAILED],
       nextSteps: [
-        'To retry acme.bad and see how to fix it, run: orca plugin update acme.bad',
+        'To retry acme.bad and see how to fix it, run: manta extension update acme.bad',
         'Confirm with your user first.',
-        'To approve acme.wants, run: orca plugin update acme.wants --approve ap1-x'
+        'To approve acme.wants, run: manta extension update acme.wants --approve ap1-x'
       ]
     })
   })

@@ -1,15 +1,12 @@
-export function resolveOrchestrationCliExecutable(
-  env: NodeJS.ProcessEnv = process.env,
-  platform: NodeJS.Platform = process.platform
-): string {
+export function resolveOrchestrationCliExecutable(env: NodeJS.ProcessEnv = process.env): string {
   const configured = env.ORCA_CLI_COMMAND?.trim()
-  if (configured) {
+  if (configured && !['orca', 'orca-ide', 'orca-dev'].includes(configured)) {
     return configured
   }
-  if (env.ORCA_DEV_REPO_ROOT) {
-    return 'orca-dev'
+  if (configured === 'orca-dev' || env.ORCA_DEV_REPO_ROOT || env.ORCA_DEV_CLI_INVOCATION === '1') {
+    return 'manta-dev'
   }
-  return platform === 'linux' ? 'orca-ide' : 'orca'
+  return 'manta'
 }
 
 export function buildOrchestrationRecoveryCommand(

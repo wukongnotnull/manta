@@ -2,6 +2,7 @@ import type { CliInstallStatus } from '../../../shared/cli/cli-install-types'
 import { getDefaultWslDistro } from '../../wsl/discovery/distro-catalog'
 import { runWslProcess } from '../../wsl/execution/wsl-runner'
 import { describeWslProcessFailure } from '../../wsl/execution/wsl-process-failure'
+import { LINUX_CLI_COMMAND_NAME } from '../packaged-assets/bundled-cli-launcher-path'
 import { CliInstaller } from '../cli-installer'
 import {
   buildManagedLegacyRemoveCommand,
@@ -85,7 +86,7 @@ export class WslCliInstaller {
         state: 'not_installed',
         currentTarget: null,
         pathConfigured: ready.pathConfigured,
-        detail: `Register ${ready.commandPath} to use Orca from WSL.`
+        detail: `Register ${ready.commandPath} to use Manta from WSL.`
       })
     }
 
@@ -97,7 +98,7 @@ export class WslCliInstaller {
         state: 'conflict',
         currentTarget: null,
         pathConfigured: ready.pathConfigured,
-        detail: `${ready.commandPath} exists but is not an Orca launcher script.`
+        detail: `${ready.commandPath} exists but is not a Manta launcher script.`
       })
     }
 
@@ -134,7 +135,7 @@ export class WslCliInstaller {
         detail:
           bridgeContent === null || bridgeManaged
             ? `${ready.commandPath} is missing its PowerShell bridge.`
-            : `${ready.bridgePath} exists but is not managed by Orca.`
+            : `${ready.bridgePath} exists but is not managed by Manta.`
       })
     }
 
@@ -148,10 +149,10 @@ export class WslCliInstaller {
       currentTarget,
       pathConfigured: ready.pathConfigured,
       detail: !managed
-        ? `${ready.commandPath} exists but is not managed by Orca.`
+        ? `${ready.commandPath} exists but is not managed by Manta.`
         : bridgeConflict
-          ? `${ready.bridgePath} exists but is not managed by Orca.`
-          : `${ready.commandPath} points to a different Orca launcher.`
+          ? `${ready.bridgePath} exists but is not managed by Manta.`
+          : `${ready.commandPath} points to a different Manta launcher.`
     })
   }
 
@@ -177,16 +178,23 @@ export class WslCliInstaller {
       return { changed: true, managed: true, status: await this.install(status) }
     }
 
-    const legacyCommandPath = status.commandPath
-      ? `${getPosixDirname(status.commandPath)}/${LEGACY_WSL_COMMAND_NAME}`
-      : null
-    if (!legacyCommandPath || !this.distro) {
+    if (!status.commandPath || !this.distro) {
       return { changed: false, managed: status.state === 'installed', status }
     }
 
-    const legacyContent = await this.readCommandFile(this.distro, legacyCommandPath)
-    const legacyManaged =
-      typeof legacyContent === 'string' && legacyContent.includes(MANAGED_MARKER)
+    const directory = getPosixDirname(status.commandPath)
+    const oldNames =
+      status.state === 'installed'
+        ? [LEGACY_WSL_COMMAND_NAME]
+        : [LINUX_CLI_COMMAND_NAME, LEGACY_WSL_COMMAND_NAME]
+    let legacyManaged = false
+    for (const name of oldNames) {
+      const content = await this.readCommandFile(this.distro, `${directory}/${name}`)
+      if (content?.includes(MANAGED_MARKER)) {
+        legacyManaged = true
+        break
+      }
+    }
     if (!legacyManaged) {
       return { changed: false, managed: status.state === 'installed', status }
     }
@@ -211,7 +219,7 @@ export class WslCliInstaller {
     }
     if (status.state === 'conflict') {
       throw new Error(
-        `Refusing to replace non-Orca command at ${status.commandPath}. Remove it and register again if it is no longer needed.`
+        `Refusing to replace non-Manta command at ${status.commandPath}. Remove it and register again if it is no longer needed.`
       )
     }
 
@@ -231,25 +239,31 @@ export class WslCliInstaller {
     if (!status.supported || !status.commandPath) {
       return status
     }
-    const legacyCommandPath = `${getPosixDirname(status.commandPath)}/${LEGACY_WSL_COMMAND_NAME}`
+    const directory = getPosixDirname(status.commandPath)
+    const legacyPaths = [
+      `${directory}/${LINUX_CLI_COMMAND_NAME}`,
+      `${directory}/${LEGACY_WSL_COMMAND_NAME}`
+    ]
     if (status.state === 'not_installed') {
       // A leftover managed legacy command would let startup reconciliation undo removal.
       await this.run(
         this.distro as string,
         [
           'set -eu',
-          buildManagedLegacyRemoveCommand(quotePosixShellDoubleQuotedApostrophe(legacyCommandPath))
+          ...legacyPaths.map((path) =>
+            buildManagedLegacyRemoveCommand(quotePosixShellDoubleQuotedApostrophe(path))
+          )
         ].join('\n')
       )
       return status
     }
     if (status.state === 'conflict') {
-      throw new Error(`Refusing to remove non-Orca command at ${status.commandPath}.`)
+      throw new Error(`Refusing to remove non-Manta command at ${status.commandPath}.`)
     }
 
     await this.run(
       this.distro as string,
-      buildSafeRemoveCommand(status.commandPath, legacyCommandPath)
+      buildSafeRemoveCommand(status.commandPath, ...legacyPaths)
     )
     return this.getStatus()
   }

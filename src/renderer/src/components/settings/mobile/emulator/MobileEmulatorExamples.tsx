@@ -1,5 +1,3 @@
-import { getOrcaCliCommandNameForPlatform } from '../../../../../../shared/cli/orca-cli-command-name'
-import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
 import { useTranslate } from '@/i18n/use-translate'
 import { SettingsExampleList, SettingsUsageHelp } from '../../section-layout/SettingsUsageHelp'
 import { MOBILE_EMULATOR_SETTING_ANCHORS } from './mobile-emulator-search'
@@ -13,7 +11,7 @@ const EMULATOR_CLI_COMMANDS = [
 
 export function MobileEmulatorHelp(): React.JSX.Element {
   const t = useTranslate()
-  const cli = getOrcaCliCommandNameForPlatform(getRendererAppPlatform())
+  const cli = 'manta'
   const examples = [
     t(
       'settings.content.emulatorExampleSetup',
@@ -38,7 +36,7 @@ export function MobileEmulatorHelp(): React.JSX.Element {
       title={t('settings.help.emulator', 'Mobile emulator help')}
       description={t(
         'auto.components.settings.MobileEmulatorExamples.4daa95f25a',
-        'Paste any of these into Claude Code, Codex, or another agent in a project where the Orca CLI skill is installed.'
+        'Paste any of these into Claude Code, Codex, or another agent in a project where the Manta CLI skill is installed.'
       )}
     >
       <section>

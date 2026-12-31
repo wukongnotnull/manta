@@ -17,5 +17,5 @@ export function skipsLinuxOrcaCliRename(isRemote: boolean | undefined): boolean 
   }
   // Only a headless server publishes its own launcher; Windows ones (WSL launches) keep the rename.
   const launcher = hasAppEnvironment() ? getAppEnvironment().getCliLauncherPath?.() : null
-  return launcher?.endsWith('/orca') ?? false
+  return Boolean(launcher?.endsWith('/orca') || launcher?.endsWith('/manta'))
 }

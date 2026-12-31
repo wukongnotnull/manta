@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 // Why `orca-ide` on Linux: GNOME Orca ships /usr/bin/orca, so the CLI never claims that name.
@@ -8,6 +9,12 @@ export function getBundledLauncherPath(
   platform: NodeJS.Platform,
   resourcesPath: string
 ): string | null {
+  if (platform === 'darwin' || platform === 'win32') {
+    const primary = join(resourcesPath, 'bin', platform === 'darwin' ? 'manta' : 'manta.exe')
+    if (existsSync(primary)) {
+      return primary
+    }
+  }
   if (platform === 'darwin') {
     return join(resourcesPath, 'bin', 'orca')
   }

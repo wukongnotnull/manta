@@ -49,7 +49,7 @@ export async function prepareOrcadCliLauncher(): Promise<void> {
   )
   await mkdir(binDir, { recursive: true })
   // Older clients type the Linux desktop `orca-ide claude-teams` into server terminals.
-  const names = process.platform === 'linux' ? ['orca', 'orca-ide'] : ['orca']
+  const names = process.platform === 'linux' ? ['manta', 'orca', 'orca-ide'] : ['manta', 'orca']
   for (const name of names) {
     const path = join(binDir, name)
     const current = await readFile(path, 'utf8').catch(() => null)
@@ -58,7 +58,7 @@ export async function prepareOrcadCliLauncher(): Promise<void> {
     }
     await chmod(path, 0o700)
   }
-  launcherPath = join(binDir, 'orca')
+  launcherPath = join(binDir, 'manta')
 }
 
 export function buildWindowsCliLauncherConfig(
@@ -87,17 +87,19 @@ async function prepareWindowsLauncher(
   if (!existsSync(source)) {
     return null
   }
-  const path = join(binDir, 'orca.exe')
   await mkdir(binDir, { recursive: true })
   await removeRetiredLaunchers(binDir)
   const binary = await readFile(source)
-  if (!(await nodeFileContentsEqual(path, binary).catch(() => false))) {
-    try {
-      writeFileAtomically(path, binary)
-    } catch {
-      // Windows locks running images against overwrite but allows retirement by rename.
-      await rename(path, `${path}.${randomUUID()}${RETIRED_LAUNCHER_SUFFIX}`)
-      writeFileAtomically(path, binary)
+  for (const name of ['manta.exe', 'orca.exe']) {
+    const path = join(binDir, name)
+    if (!(await nodeFileContentsEqual(path, binary).catch(() => false))) {
+      try {
+        writeFileAtomically(path, binary)
+      } catch {
+        // Windows locks running images against overwrite but allows retirement by rename.
+        await rename(path, `${path}.${randomUUID()}${RETIRED_LAUNCHER_SUFFIX}`)
+        writeFileAtomically(path, binary)
+      }
     }
   }
   const configPath = join(binDir, ORCAD_WINDOWS_CLI_LAUNCHER_CONFIG_FILENAME)
@@ -110,14 +112,18 @@ async function prepareWindowsLauncher(
   if ((await readFile(configPath, 'utf8').catch(() => null)) !== config) {
     writeFileAtomically(configPath, config)
   }
-  return path
+  return join(binDir, 'manta.exe')
 }
 
 async function removeRetiredLaunchers(binDir: string): Promise<void> {
   const names = await readdir(binDir).catch(() => [])
   await Promise.all(
     names
-      .filter((name) => name.startsWith('orca.exe.') && name.endsWith(RETIRED_LAUNCHER_SUFFIX))
+      .filter(
+        (name) =>
+          (name.startsWith('orca.exe.') || name.startsWith('manta.exe.')) &&
+          name.endsWith(RETIRED_LAUNCHER_SUFFIX)
+      )
       // Running retired images remain until a later cleanup.
       .map((name) => rm(join(binDir, name), { force: true }).catch(() => {}))
   )

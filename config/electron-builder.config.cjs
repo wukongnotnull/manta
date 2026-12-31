@@ -1016,6 +1016,10 @@ module.exports = {
         to: 'bin/manta.cmd'
       },
       {
+        from: 'native/windows-cli-launcher/.build/manta.exe',
+        to: 'bin/manta.exe'
+      },
+      {
         from: 'native/windows-cli-launcher/.build/orca.exe',
         to: 'bin/orca.exe'
       },

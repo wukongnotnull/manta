@@ -148,7 +148,7 @@ describe.skipIf(process.platform === 'win32')('reclaimStaleOrcadInstanceLock (#3
     }
     expect(result.message).toContain('nothing answers on this machine')
     expect(result.message).toContain('cannot rule out another machine with the same host name')
-    expect(result.message).toContain('no other machine sharing this home runs Orca')
+    expect(result.message).toContain('no other machine sharing this home')
     expect(readOrcadInstanceLockRecord(join(root, ORCAD_LOCK_FILE_NAME))?.nonce).toBe(
       'stale-holder'
     )
@@ -283,7 +283,7 @@ describe.skipIf(process.platform === 'win32')('reclaimStaleOrcadInstanceLock (#3
     expect(readOrcadInstanceLockRecord(lockPath)?.nonce).toBe('newer-holder')
     expect(result.message).not.toContain(process.execPath)
     if (process.platform === 'linux') {
-      expect(result.message).toContain(`orca serve --reclaim-stale-lock --data-root ${root}`)
+      expect(result.message).toContain(`manta serve --reclaim-stale-lock --data-root ${root}`)
     }
   })
 
@@ -328,9 +328,7 @@ describe.skipIf(process.platform === 'win32')('reclaim tool on a restarted WSL d
     )
     expect(result).toMatchObject({
       status: 'refused',
-      message: expect.stringContaining(
-        'Orca reclaims it when the Orca app next connects to this distro as a WSL host. A hand-started `orca serve` or an SSH connection into this distro does not'
-      )
+      message: expect.stringContaining('next connects to this distro as a WSL host')
     })
     expect(existsSync(lockPath)).toBe(true)
   })

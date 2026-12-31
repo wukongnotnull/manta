@@ -15,9 +15,9 @@ import {
 import { isAppImageStableLauncherReady } from './appimage/appimage-stable-launcher'
 import { CliPathRegistration } from './command-paths/cli-path-registration'
 import {
-  removeCompanionMantaAliasOnRemove,
-  syncCompanionMantaAliasOnInstall
-} from './installation/cli-manta-alias'
+  removeCompatibilityAliasOnRemove,
+  syncCompatibilityAliasOnInstall
+} from './installation/cli-compatibility-alias'
 import { removeLinuxBareOrcaDispatcher } from './launchers/linux-bare-orca-dispatcher'
 
 export class CliInstaller extends CliPathRegistration {
@@ -56,11 +56,11 @@ export class CliInstaller extends CliPathRegistration {
     const launcherPath = await this.resolveLauncherPath()
     if (!launcherPath) {
       const detail = this.hasUnverifiedAppImageRuntime
-        ? 'Orca could not verify the inherited AppImage runtime identity, so CLI registration is unavailable.'
+        ? 'Manta could not verify the inherited AppImage runtime identity, so CLI registration is unavailable.'
         : this.isLinuxAppImage() && this.appImagePath
           ? `The AppImage file at ${this.appImagePath} is missing. Move it back or re-run CLI registration from the current AppImage location.`
           : this.isPackaged
-            ? 'The bundled CLI launcher is missing from this Orca build.'
+            ? 'The bundled CLI launcher is missing from this Manta build.'
             : 'Development mode uses a generated launcher for validation only.'
       return {
         platform: this.platform,
@@ -99,7 +99,7 @@ export class CliInstaller extends CliPathRegistration {
         ? {
             ...inspectedStatus,
             state: 'stale' as const,
-            detail: `${spec.commandPath} does not point to the current Orca AppImage payload.`
+            detail: `${spec.commandPath} does not point to the current Manta AppImage payload.`
           }
         : inspectedStatus
     const pathDirectory = dirname(spec.commandPath)
@@ -123,7 +123,7 @@ export class CliInstaller extends CliPathRegistration {
     }
     if (initialStatus.state === 'conflict') {
       throw new Error(
-        `Refusing to replace non-Orca command at ${initialStatus.commandPath}. Remove it and register again if it is no longer needed.`
+        `Refusing to replace non-Manta command at ${initialStatus.commandPath}. Remove it and register again if it is no longer needed.`
       )
     }
     const extractedRoot = await this.ensureLinuxAppImagePayload()
@@ -135,7 +135,7 @@ export class CliInstaller extends CliPathRegistration {
     }
     if (status.state === 'conflict') {
       throw new Error(
-        `Refusing to replace non-Orca command at ${status.commandPath}. Remove it and register again if it is no longer needed.`
+        `Refusing to replace non-Manta command at ${status.commandPath}. Remove it and register again if it is no longer needed.`
       )
     }
 
@@ -143,14 +143,14 @@ export class CliInstaller extends CliPathRegistration {
       await this.installSymlink(status)
       await this.removeLegacyLinuxCommandIfManaged(status.launcherPath)
     } else if (this.isWindowsPackagedBundledCommand(status.commandPath, status.launcherPath)) {
-      // Why: packaged Windows already ships resources/bin/orca.exe and manta.cmd; registration only owns the PATH entry.
+      // Why: packaged Windows already ships both native launchers; registration only owns the PATH entry.
     } else {
       await mkdir(dirname(status.commandPath), { recursive: true })
       await this.installWindowsWrapper(status.commandPath, status.launcherPath)
     }
 
-    await syncCompanionMantaAliasOnInstall(
-      this.companionMantaAliasContext(status.commandPath, status.launcherPath, status.installMethod)
+    await syncCompatibilityAliasOnInstall(
+      this.compatibilityAliasContext(status.commandPath, status.launcherPath, status.installMethod)
     )
 
     if (this.platform === 'win32') {
@@ -180,8 +180,8 @@ export class CliInstaller extends CliPathRegistration {
       return status
     }
     if (status.state === 'not_installed') {
-      await removeCompanionMantaAliasOnRemove(
-        this.companionMantaAliasContext(
+      await removeCompatibilityAliasOnRemove(
+        this.compatibilityAliasContext(
           status.commandPath,
           status.launcherPath,
           status.installMethod
@@ -196,10 +196,10 @@ export class CliInstaller extends CliPathRegistration {
       return status
     }
     if (status.state === 'conflict') {
-      throw new Error(`Refusing to remove non-Orca command at ${status.commandPath}.`)
+      throw new Error(`Refusing to remove non-Manta command at ${status.commandPath}.`)
     }
     if (status.state === 'stale' && status.installMethod !== 'symlink') {
-      throw new Error(`Refusing to remove a command not owned by Orca at ${status.commandPath}.`)
+      throw new Error(`Refusing to remove a command not owned by Manta at ${status.commandPath}.`)
     }
 
     if (status.state === 'stale' && this.isAppImageRegistrationOwnedBySibling(status)) {
@@ -217,8 +217,8 @@ export class CliInstaller extends CliPathRegistration {
       await this.removeWindowsPathEntry(dirname(status.commandPath))
     }
 
-    await removeCompanionMantaAliasOnRemove(
-      this.companionMantaAliasContext(status.commandPath, status.launcherPath, status.installMethod)
+    await removeCompatibilityAliasOnRemove(
+      this.compatibilityAliasContext(status.commandPath, status.launcherPath, status.installMethod)
     )
 
     await this.removeLinuxAppImagePayloads()
@@ -253,7 +253,7 @@ export class CliInstaller extends CliPathRegistration {
     return extractionOptions ? resolveLegacyAppImageNamespacePath(extractionOptions) : null
   }
 
-  private companionMantaAliasContext(
+  private compatibilityAliasContext(
     primaryCommandPath: string,
     launcherPath: string,
     installMethod: 'symlink' | 'wrapper'

@@ -9,7 +9,7 @@ const FIND_INTEROP_POWERSHELL = `if command -v powershell.exe >/dev/null 2>&1; t
 elif [ -x /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe ]; then
   ORCA_POWERSHELL=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
 else
-  echo "Orca WSL CLI requires Windows interop and could not find powershell.exe." >&2
+  echo "Manta WSL CLI requires Windows interop and could not find powershell.exe." >&2
   exit 1
 fi`
 
@@ -58,7 +58,7 @@ export function buildColocatedWslLauncher(
     '"$(dirname -- "$0")/orca-wsl-bridge.ps1"',
     `ORCA_POWERSHELL=$(wslpath -u ${quotePosixShellDoubleQuotedApostrophe(windowsPowerShellPath)})
 if [ ! -x "$ORCA_POWERSHELL" ]; then
-  echo "Orca WSL CLI requires Windows interop and access to $ORCA_POWERSHELL." >&2
+  echo "Manta WSL CLI requires Windows interop and access to $ORCA_POWERSHELL." >&2
   exit 1
 fi`
   )
@@ -141,7 +141,7 @@ $exitCode = 0
 try {
   # Why: a param block prefix-binds forwarded flags such as --for in PowerShell 5.1.
   if ($args.Count -lt 1) {
-    throw 'Invalid Orca WSL CLI bridge invocation.'
+    throw 'Invalid Manta WSL CLI bridge invocation.'
   }
   [string]$OrcaLauncher = $args[0]
   [string]$WslCwd = ''
@@ -149,14 +149,14 @@ try {
   [int]$ForwardArgStart = 1
   if ($args.Count -ge 2 -and $args[1] -eq '-WslCwd') {
     if ($args.Count -lt 3) {
-      throw 'Invalid Orca WSL CLI bridge invocation.'
+      throw 'Invalid Manta WSL CLI bridge invocation.'
     }
     $WslCwd = $args[2]
     $ForwardArgStart = 3
   }
   if ($ForwardArgStart -eq 3 -and $args.Count -ge 4 -and $args[3] -eq '-WslDistro') {
     if ($args.Count -lt 5) {
-      throw 'Invalid Orca WSL CLI bridge invocation.'
+      throw 'Invalid Manta WSL CLI bridge invocation.'
     }
     $WslDistro = $args[4]
     $ForwardArgStart = 5
@@ -194,7 +194,7 @@ ${bridgeLines(setAppEnv)}  $StartInfo.Arguments = (($ForwardArgs | ForEach-Objec
   $StartInfo.WorkingDirectory = $LauncherDirectory
   $Process = [System.Diagnostics.Process]::Start($StartInfo)
   if ($null -eq $Process) {
-    throw 'Unable to start the Orca Windows CLI launcher.'
+    throw 'Unable to start the Manta Windows CLI launcher.'
   }
   $Process.WaitForExit()
   $exitCode = $Process.ExitCode
@@ -225,7 +225,7 @@ function bridgeLines(lines: readonly string[]): string {
 
 export function getBridgePathFromCommandPath(commandPath: string): string {
   // Current and legacy command names share one bridge under ~/.local/share/orca.
-  return `${commandPath.replace(/\/\.local\/bin\/(?:orca|orca-ide)$/, '/.local/share/orca')}/orca-wsl-bridge.ps1`
+  return `${commandPath.replace(/\/\.local\/bin\/(?:manta|orca|orca-ide)$/, '/.local/share/orca')}/orca-wsl-bridge.ps1`
 }
 
 export function buildSafeReplaceGuard(path: string, managedMarker: string): string {
@@ -258,7 +258,7 @@ export function buildManagedLegacyRemoveCommand(quotedLegacyCommandPath: string)
   return `if [ ! -L ${quotedLegacyCommandPath} ] && [ -f ${quotedLegacyCommandPath} ] && grep -Fq ${quotePosixShellDoubleQuotedApostrophe(MANAGED_MARKER)} ${quotedLegacyCommandPath}; then rm -f ${quotedLegacyCommandPath}; fi`
 }
 
-export function buildSafeRemoveCommand(commandPath: string, legacyCommandPath?: string): string {
+export function buildSafeRemoveCommand(commandPath: string, ...legacyPaths: string[]): string {
   const bridgePath = getBridgePathFromCommandPath(commandPath)
   return [
     // Runs under sh; Ubuntu 20.04 dash lacks pipefail, and no pipeline here needs it.
@@ -268,9 +268,9 @@ export function buildSafeRemoveCommand(commandPath: string, legacyCommandPath?: 
     buildSafeReplaceGuard(bridgePath, BRIDGE_MANAGED_MARKER),
     `rm -f ${quotePosixShellDoubleQuotedApostrophe(commandPath)} ${quotePosixShellDoubleQuotedApostrophe(bridgePath)}`,
     // A leftover managed legacy command would let startup reconciliation undo removal.
-    ...(legacyCommandPath
-      ? [buildManagedLegacyRemoveCommand(quotePosixShellDoubleQuotedApostrophe(legacyCommandPath))]
-      : [])
+    ...legacyPaths.map((path) =>
+      buildManagedLegacyRemoveCommand(quotePosixShellDoubleQuotedApostrophe(path))
+    )
   ].join('\n')
 }
 

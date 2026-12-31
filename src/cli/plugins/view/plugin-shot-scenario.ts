@@ -50,7 +50,7 @@ function requireLocal(ctx: HandlerContext): void {
   if (process.env.ORCA_CLI_CWD || ctx.client.isRemote) {
     throw refuse(
       'invalid_environment',
-      "shot --scenario runs the plugin's code on this machine and shows it in the Orca on this machine, so it does not reach another host. Run it where Orca and the plugin folder are, without --environment."
+      "shot --scenario runs the plugin's code on this machine and shows it in the Manta on this machine, so it does not reach another host. Run it where Manta and the plugin folder are, without --environment."
     )
   }
 }
@@ -71,7 +71,7 @@ async function readManifest(dir: string): Promise<PluginManifest> {
   const parsed = parsePluginManifest(raw)
   if (!parsed.ok) {
     throw refuse('plugin_invalid', `${dir}: ${parsed.error}`, [
-      `\`orca plugin validate ${quoteCliCommandArgument(dir)}\` lists every problem.`
+      `\`manta extension validate ${quoteCliCommandArgument(dir)}\` lists every problem.`
     ])
   }
   return parsed.manifest
@@ -102,15 +102,15 @@ async function resolveFolder(
   const plugins = await callPlugins<PluginHostListEntry[]>(ctx, 'plugins.list')
   const entry = plugins.find((plugin) => plugin.pluginKey === target)
   if (!entry) {
-    throw refuse('plugin_not_found', `Orca has no plugin ${target}.`, [
-      'Pass the plugin folder instead: `orca plugin shot <dir> --scenario <name>`.'
+    throw refuse('plugin_not_found', `Manta has no plugin ${target}.`, [
+      'Pass the plugin folder instead: `manta extension shot <dir> --scenario <name>`.'
     ])
   }
   if (!entry.isDev) {
     throw refuse(
       'invalid_argument',
       `${target} is installed, not a development folder; --scenario renders a plugin's own source folder.`,
-      ['Pass the plugin folder: `orca plugin shot <dir> --scenario <name>`.']
+      ['Pass the plugin folder: `manta extension shot <dir> --scenario <name>`.']
     )
   }
   const enclosing = enclosingPluginFolder(ctx.cwd)
@@ -118,8 +118,8 @@ async function resolveFolder(
   if (!enclosing || !manifest || folderKey(manifest) !== target) {
     throw refuse(
       'invalid_argument',
-      `Run this inside ${target}'s folder, or pass the folder; Orca does not share where a development folder is.`,
-      [`orca plugin shot <dir> --scenario <name>`]
+      `Run this inside ${target}'s folder, or pass the folder; Manta does not share where a development folder is.`,
+      [`manta extension shot <dir> --scenario <name>`]
     )
   }
   return { dir: enclosing, manifest, pluginKey: target }
@@ -216,7 +216,7 @@ export async function takePluginScenarioShot(
   if (reply.replay !== true) {
     throw refuse(
       'runtime_unsupported',
-      'This Orca does not draw shot --scenario previews; update Orca, then run it again.'
+      'This Manta does not draw shot --scenario previews; update Manta, then run it again.'
     )
   }
   const path =

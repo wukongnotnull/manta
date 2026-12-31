@@ -5,33 +5,33 @@ import { LOCAL_COMMAND_FLAGS } from '../arguments/args'
 export const AGENT_HOOK_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['agent', 'hooks', 'prepare-codex'],
-    summary: "Prepare a WSL pane's Orca-managed Codex home before a shell launch",
-    usage: 'orca agent hooks prepare-codex',
+    summary: "Prepare a WSL pane's Manta-managed Codex home before a shell launch",
+    usage: 'manta agent hooks prepare-codex',
     allowedFlags: [...LOCAL_COMMAND_FLAGS]
   },
   {
     path: ['agent', 'hooks', 'status'],
-    summary: 'Show whether Orca-managed agent status hooks are enabled locally and on SSH hosts',
-    usage: 'orca agent hooks status [--environment <name>] [--json]',
+    summary: 'Show whether Manta-managed agent status hooks are enabled locally and on SSH hosts',
+    usage: 'manta agent hooks status [--environment <name>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
     examples: [
-      'orca agent hooks status',
-      'orca agent hooks status --environment my-ssh-host',
-      'orca agent hooks status --json'
+      'manta agent hooks status',
+      'manta agent hooks status --environment my-ssh-host',
+      'manta agent hooks status --json'
     ]
   },
   {
     path: ['agent', 'hooks', 'off'],
-    summary: 'Disable Orca-managed agent status hooks and remove local hook entries',
-    usage: 'orca agent hooks off [--json]',
+    summary: 'Disable Manta-managed agent status hooks and remove local hook entries',
+    usage: 'manta agent hooks off [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS],
-    examples: ['orca agent hooks off']
+    examples: ['manta agent hooks off']
   },
   {
     path: ['agent', 'hooks', 'on'],
-    summary: 'Enable Orca-managed agent status hooks',
-    usage: 'orca agent hooks on [--json]',
+    summary: 'Enable Manta-managed agent status hooks',
+    usage: 'manta agent hooks on [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS],
-    examples: ['orca agent hooks on']
+    examples: ['manta agent hooks on']
   }
 ]

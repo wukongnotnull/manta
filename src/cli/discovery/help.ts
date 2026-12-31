@@ -38,7 +38,7 @@ function formatHelp(specs: CommandSpec[], commandPath: string[]): string {
 }
 
 export function formatCommandHelp(spec: CommandSpec): string {
-  const lines = [`orca ${spec.path.join(' ')}`, '', `Usage: ${spec.usage}`, '', spec.summary]
+  const lines = [`manta ${spec.path.join(' ')}`, '', `Usage: ${spec.usage}`, '', spec.summary]
   const displayedFlags =
     spec.argumentMode === 'passthrough'
       ? []
@@ -72,7 +72,7 @@ export function formatCommandHelp(spec: CommandSpec): string {
 
 export function formatGroupHelp(specs: CommandSpec[], groupPath: string[]): string {
   const group = groupPath.join(' ')
-  const lines = [`orca ${group}`, '', `Usage: orca ${group} <command> [options]`, '', 'Commands:']
+  const lines = [`manta ${group}`, '', `Usage: manta ${group} <command> [options]`, '', 'Commands:']
   const members: { suffix: string; summary: string; hidden: boolean }[] = []
   for (const spec of specs) {
     const matched = specPaths(spec).find(
@@ -93,7 +93,7 @@ export function formatGroupHelp(specs: CommandSpec[], groupPath: string[]): stri
   for (const member of visible.length > 0 ? visible : members) {
     lines.push(`  ${member.suffix.padEnd(18)} ${member.summary}`)
   }
-  lines.push('', `Run \`orca ${group} <command> --help\` for command-specific usage.`)
+  lines.push('', `Run \`manta ${group} <command> --help\` for command-specific usage.`)
   return lines.join('\n')
 }
 
@@ -146,7 +146,7 @@ function formatCommandFlagHelp(flag: string, commandPath: string[]): string {
     return '--terminal-state <state> Terminal accounting filter: active, reclaimable, retained, release_pending, release_unknown, or released'
   }
   if (command.startsWith('orchestration ') && flag === 'full') {
-    return '--full                 Print the full record Orca returned instead of the concise view'
+    return '--full                 Print the full record Manta returned instead of the concise view'
   }
   if (command.startsWith('orchestration ') && flag === 'from') {
     return '--from <handle>        Caller handle (optional; defaults to the current chat session or ORCA_TERMINAL_HANDLE)'
@@ -227,7 +227,7 @@ function formatCommandFlagHelp(flag: string, commandPath: string[]): string {
     return '--agent <id>           Account provider: claude, codex, opencode, or devin (default claude)'
   }
   if (command === 'agent models' && flag === 'agent') {
-    return '--agent <id>           Agent ID from orca agent installed (omit to list all installed agents)'
+    return '--agent <id>           Agent ID from manta agent installed (omit to list all installed agents)'
   }
   if (command.startsWith('account ') && flag === 'agent') {
     return '--agent <id>           Account provider: claude, codex, opencode, devin, or antigravity'

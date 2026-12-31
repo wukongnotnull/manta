@@ -63,7 +63,7 @@ function selectSetupOnHost(
         ...candidates.map(
           (candidate) => `Use --host ${setupHostId(candidate)} for ${candidate.path}.`
         ),
-        'Run `orca host list` to see every machine you can target and the flag for each.'
+        'Run `manta host list` to see every machine you can target and the flag for each.'
       ]
     }
   )
@@ -94,7 +94,7 @@ export async function resolveProjectCreateTarget(
     if (error instanceof RuntimeClientError && error.code === 'method_not_found') {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This Orca server does not support project host setup yet. Update Orca on the server and try again.'
+        'This Manta server does not support project host setup yet. Update Manta on the server and try again.'
       )
     }
     throw error
@@ -128,7 +128,7 @@ export async function resolveProjectCreateTarget(
         `No ready setup found for --project ${projectId} on any host.`,
         {
           nextSteps: [
-            'Run `orca project list` for project ids and names, and `orca project setups` for where each is set up.'
+            'Run `manta project list` for project ids and names, and `manta project setups` for where each is set up.'
           ]
         }
       )
@@ -191,6 +191,6 @@ export async function getCreateRepoTarget(
   }
   throw new RuntimeClientError(
     'invalid_argument',
-    'Missing repo selector. Pass --repo or run from inside an Orca-managed worktree.'
+    'Missing repo selector. Pass --repo or run from inside a Manta-managed worktree.'
   )
 }

@@ -481,7 +481,7 @@
         "title": "浏览器身份",
         "descriptionPageKinds": "设置本机渲染页面的用户代理（User-Agent），包括 SSH 页面和选择“此设备”的远程页面。重启后生效。",
         "serverPagesNote": "“服务器（串流）”页面使用该服务器的设置；请在服务器上运行 orca browser identity set 更改",
-        "remoteUnsupported": "请使用 Orca CLI 在远程主机上管理浏览器身份",
+        "remoteUnsupported": "请使用 Manta CLI 在远程主机上管理浏览器身份",
         "loading": "加载中…",
         "resetRequired": "必须先明确重置身份数据，才能更改此设置",
         "resetRequiredCommand": "请通过命令行重置：orca browser identity set --mode <mode> --reset",
@@ -1238,13 +1238,13 @@
       "cli": {
         "title": "在终端中使用 Manta",
         "otherTerminals": "在其他终端中使用 {{command}}",
-        "skillTitle": "供智能体使用的 Orca 技能",
-        "description": "Orca 自带的终端已内置该命令",
+        "skillTitle": "供智能体使用的 Manta 技能",
+        "description": "Manta 自带的终端已内置该命令",
         "windowsUserPathRegistry": {
           "windowsOnly": "Windows 用户 PATH 注册表仅在 Windows 上可用。",
-          "readKeyFailed": "Orca 无法读取 Windows 用户 PATH 注册表项。",
+          "readKeyFailed": "Manta 无法读取 Windows 用户 PATH 注册表项。",
           "unsupportedFormat": "Windows 用户 PATH 注册表值的格式不受支持。",
-          "readValueFailed": "Orca 无法读取 Windows 用户 PATH 注册表值。"
+          "readValueFailed": "Manta 无法读取 Windows 用户 PATH 注册表值。"
         }
       },
       "previewTabs": {
@@ -2805,7 +2805,7 @@
       "preloadApi": {
         "attachFileAgain": "请重新附加该文件。",
         "attachmentOverLimit": "“{{fileName}}”超过了 {{maxMb}} MB 的聊天附件上限",
-        "cliManagedOnServer": "CLI 注册由 Orca 服务器管理，而非在网页浏览器中进行。"
+        "cliManagedOnServer": "CLI 注册由 Manta 服务器管理，而非在网页浏览器中进行。"
       }
     },
     "store": {
@@ -3105,13 +3105,13 @@
         "skill": {
           "cli": {
             "prerequisite": {
-              "79371593b0": "Orca CLI 在 PATH 上尚不可见",
-              "e99d7dc36f": "Orca CLI注册需要注意",
-              "2db0bd7515": "Orca CLI 注册不可用",
-              "8d6eedf97e": "无法在 PATH 中注册 Orca CLI",
-              "0f116999f1": "在安装之前重新启动 shell 或将 Orca CLI 目录添加到 PATH",
-              "15cbedc3e3": "在运行智能体技能设置之前安装 Orca CLI",
-              "windowsPathUnknown": "Orca 无法检查你的 Windows 用户 PATH",
+              "79371593b0": "Manta CLI 在 PATH 上尚不可见",
+              "e99d7dc36f": "Manta CLI注册需要注意",
+              "2db0bd7515": "Manta CLI 注册不可用",
+              "8d6eedf97e": "无法在 PATH 中注册 Manta CLI",
+              "0f116999f1": "在安装之前重新启动 shell 或将 Manta CLI 目录添加到 PATH",
+              "15cbedc3e3": "在运行智能体技能设置之前安装 Manta CLI",
+              "windowsPathUnknown": "Manta 无法检查你的 Windows 用户 PATH",
               "refreshCliRegistration": "请刷新 CLI 注册状态后重试"
             }
           }
@@ -3627,32 +3627,32 @@
       },
       "cli": {
         "detail": {
-          "registerForWsl": "注册 {{path}} 以从 WSL 使用 Orca",
-          "registerForTerminal": "注册 {{path}} 以从终端使用 Orca",
-          "registerForWindowsShell": "注册 {{path}} 以从命令提示符或 PowerShell 使用 Orca",
+          "registerForWsl": "注册 {{path}} 以从 WSL 使用 Manta",
+          "registerForTerminal": "注册 {{path}} 以从终端使用 Manta",
+          "registerForWindowsShell": "注册 {{path}} 以从命令提示符或 PowerShell 使用 Manta",
           "devLauncherOnly": "开发模式仅使用生成的启动器进行验证",
           "differentLauncher": "{{path}} 指向其他启动器",
-          "launcherMissing": "此 Orca 构建缺少捆绑的 CLI 启动器",
+          "launcherMissing": "此 Manta 构建缺少捆绑的 CLI 启动器",
           "noWslDistro": "没有可用的 WSL 发行版",
-          "notOrcaLauncherScript": "{{path}} 已存在，但不是 Orca 启动器脚本",
-          "notOrcaSymlink": "{{path}} 已存在，但不是 Orca 符号链接",
-          "olderLauncher": "{{path}} 包含旧版 Orca 启动器",
+          "notOrcaLauncherScript": "{{path}} 已存在，但不是 Manta 启动器脚本",
+          "notOrcaSymlink": "{{path}} 已存在，但不是 Manta 符号链接",
+          "olderLauncher": "{{path}} 包含旧版 Manta 启动器",
           "platformUnsupported": "此平台尚未实现 CLI 注册",
-          "readlinkPermissionDenied": "Orca 没有权限检查 {{path}}，请检查该路径及其父目录的权限，然后重试",
+          "readlinkPermissionDenied": "Manta 没有权限检查 {{path}}，请检查该路径及其父目录的权限，然后重试",
           "registeredAt": "已注册到 {{path}}",
           "registeredInDistroAt": "已在 {{distro}} 中注册到 {{path}}",
           "registrationUnavailable": "此构建版本不支持 CLI 注册",
           "unreadableSymlink": "无法读取 {{path}}，请重新注册以修复",
-          "windowsLauncherMissing": "缺少 Windows 版 Orca CLI 启动器",
-          "windowsPathCheckFailed": "Orca 启动器已存在，但 Orca 无法检查你的 Windows 用户 PATH",
+          "windowsLauncherMissing": "缺少 Windows 版 Manta CLI 启动器",
+          "windowsPathCheckFailed": "Manta 启动器已存在，但 Manta 无法检查你的 Windows 用户 PATH",
           "windowsPathTimedOut": "Windows PATH 命令在 {{ms}} 毫秒后超时",
           "wslCommandTimedOut": "WSL 命令在 {{ms}} 毫秒后超时",
           "wslDistroUnreachable": "无法连接到 WSL 发行版，请重试",
           "wslHomeUnresolved": "无法解析 WSL 主目录",
-          "wslInteropUnavailable": "WSL 的 Windows 互操作功能不可用，Orca 无法从 WSL 启动 Windows CLI",
+          "wslInteropUnavailable": "WSL 的 Windows 互操作功能不可用，Manta 无法从 WSL 启动 Windows CLI",
           "wslRegistrationUnavailable": "WSL CLI 注册不可用",
           "wslWindowsOnly": "WSL CLI 注册仅适用于 Windows",
-          "appImagePayloadStale": "{{commandPath}} 未指向当前的 Orca AppImage 内容。",
+          "appImagePayloadStale": "{{commandPath}} 未指向当前的 Manta AppImage 内容。",
           "wslDistroRemoved": "{{distro}} 已不再是已安装的 WSL 发行版，因此其中未注册任何内容。",
           "wslNotResponding": "WSL（{{distro}}）未在时限内响应。它可能仍在启动中；请刷新后重试。",
           "wslNotRespondingRetry": "WSL（{{distro}}）未在时限内响应。它可能仍在启动中；请重试。"
@@ -3862,8 +3862,8 @@
         }
       },
       "agentSkillCliPrerequisite": {
-        "registrationToastDescription": "请批准系统提示，以便技能配置使用 Orca CLI 命令。",
-        "registrationToastTitle": "Orca 需要将其 CLI 注册到 PATH。"
+        "registrationToastDescription": "请批准系统提示，以便技能配置使用 Manta CLI 命令。",
+        "registrationToastTitle": "Manta 需要将其 CLI 注册到 PATH。"
       },
       "clientCreationActionPolicy": {
         "floatingBrowserUnavailable": "托管浏览器标签页在网页客户端浮动工作区中不可用。",
@@ -8557,7 +8557,7 @@
           "2d74665a56": "端口",
           "automation": "自动化",
           "folderPathIdentity": "分支 / 文件夹路径",
-          "cli": "Orca CLI",
+          "cli": "Manta CLI",
           "folderPathOnly": "文件夹路径",
           "clearProjectFilter": "清除项目筛选"
         },
@@ -8660,11 +8660,11 @@
           "copyLinkSuccess": "{{value0}} 已复制",
           "copyLinkFailure": "复制链接失败",
           "issueLinkLabel": "议题链接",
-          "cliHeader": "Orca CLI",
+          "cliHeader": "Manta CLI",
           "cliCreatedFromAgent": "由智能体通过 `orca worktree create` 创建",
           "cliCreatedFromShell": "通过 `orca worktree create` 创建",
           "cliStartupAgent": "以 {{value0}} 启动",
-          "cliCreated": "由 Orca CLI 创建",
+          "cliCreated": "由 Manta CLI 创建",
           "linkedJira": "已关联 Jira {{value0}}",
           "openInOrcaBrowser": "在 Orca 浏览器中打开"
         },
@@ -9104,7 +9104,7 @@
           "wslCopy": "为已链接 Linear 工作的 WSL 智能体交接安装此项",
           "wslLabel": "WSL",
           "toastMissingSkill": "缺少 Linear 技能",
-          "toastInstallSkillDescription": "安装 Linear 技能，让智能体可以通过 Orca CLI 读取并编辑 Linear 任务",
+          "toastInstallSkillDescription": "安装 Linear 技能，让智能体可以通过 Manta CLI 读取并编辑 Linear 任务",
           "toastRemoteDescription": "{{value0}} 远程智能体环境可能仍需要自己的设置",
           "toastWslDescription": "{{value0}} 此设置会在所选 WSL 智能体运行时中执行",
           "modalInstallDescription": "为你的智能体安装 Linear 技能"
@@ -9987,7 +9987,7 @@
         "CliSection": {
           "8671e406f0": "取消",
           "a4aafe46e3": "目标路径：",
-          "e8012c03a1": "使智能体能够使用 Orca 工作区、终端和进度命令",
+          "e8012c03a1": "使智能体能够使用 Manta 工作区、终端和进度命令",
           "7f2747f7dd": "当前在此 shell 的 PATH 上不可见",
           "b0c310ab46": "现有启动器目标：",
           "15eaad0d31": "命令路径：",
@@ -10002,21 +10002,21 @@
           "9a5f8a4568": "移除",
           "b0fca411a0": "注册…",
           "068552b191": "正在删除...",
-          "aa6536977e": "Orca 将注册 {{value0}} ，以便该命令在你的终端上运行",
-          "a030816e3e": "这将删除 shell 命令符号链接，Orca 本身仍保持安装状态",
+          "aa6536977e": "Manta 将注册 {{value0}} ，以便该命令在你的终端上运行",
+          "a030816e3e": "这将删除 shell 命令符号链接，Manta 本身仍保持安装状态",
           "fa87db3d6e": "在路径中注册`{{value0}}`？",
           "14444243ba": "从路径中删除`{{value0}}`？",
           "d363e5929b": "正在检查 CLI 注册...",
           "6f894ef9c2": "在 Finder 中显示",
           "cbe55e4d48": "在资源管理器中显示",
-          "installFailureUnknownReason": "Orca 无法完成 CLI 注册，且未提供原因",
+          "installFailureUnknownReason": "Manta 无法完成 CLI 注册，且未提供原因",
           "installFailureConflictRemedy": "如果不再需要 {{value0}}，请将其移除后重新注册",
           "71e5d9feae": "在文件管理器中显示",
           "installDescription": {
-            "darwin": "在 /usr/local/bin 中注册 `orca`。",
-            "linux": "在 ~/.local/bin 中注册 `orca-ide`。",
+            "darwin": "在 /usr/local/bin 中注册 `manta`。",
+            "linux": "在 ~/.local/bin 中注册 `manta`。",
             "unsupported": "此平台暂不支持 CLI 注册。",
-            "win32": "在用户 PATH 中注册 `orca`。"
+            "win32": "在用户 PATH 中注册 `manta`。"
           }
         },
         "CliSkillRuntimeSetup": {
@@ -10428,7 +10428,7 @@
           "8af7a8bc38": "命令作用于当前工作树中正在使用的模拟器。坐标取值范围为 0 到 1。",
           "c7f3fe0a6e": "常用模拟器命令",
           "d94ca6a623": "让智能体通过 Manta CLI 控制移动设备模拟器。",
-          "67e19ee03c": "Orca CLI 技能",
+          "67e19ee03c": "Manta CLI 技能",
           "ff4b7e65d6": "允许智能体通过 Manta CLI 操作当前模拟器。",
           "10243e70ff": "智能体操控模拟器"
         },
@@ -11545,11 +11545,11 @@
           "f951f85196": "移除",
           "4c4a9178a3": "注册...",
           "4598b18464": "正在删除...",
-          "7ee4e52b99": "Orca 将注册 {{value0}} ，以便该命令在 WSL 终端上运行",
-          "d8216eb22e": "这会删除 WSL shell 命令，Orca 本身仍安装在 Windows 上",
+          "7ee4e52b99": "Manta 将注册 {{value0}} ，以便该命令在 WSL 终端上运行",
+          "d8216eb22e": "这会删除 WSL shell 命令，Manta 本身仍安装在 Windows 上",
           "e49688f67f": "在 WSL 中注册 `{{value0}}`？",
           "61ac55278e": "从 WSL 中删除“{{value0}}”？",
-          "7aa456a460": "在 WSL 内的 ~/.local/bin 中注册 `orca-ide`",
+          "7aa456a460": "在 WSL 内的 ~/.local/bin 中注册 `manta`",
           "0307677bb9": "正在检查 WSL CLI 注册..."
         },
         "accounts": {
@@ -12237,15 +12237,15 @@
             "f89a94773c": "更新",
             "baa263d6d8": "智能体",
             "bda108e66c": "技能",
-            "244e3fb4c8": "安装 Orca 技能，以便智能体知道如何使用 Orca CLI",
+            "244e3fb4c8": "安装 Manta 技能，以便智能体知道如何使用 Manta CLI",
             "2d9f7b42df": "智能体技能",
             "0a00691c06": "Shell 命令",
             "dbeb1f348e": "命令",
             "88d3df9ce9": "终端",
             "fb4f338a3d": "路径",
             "924a660a78": "CLI",
-            "ca529079bf": "注册或删除 Orca CLI 命令",
-            "327e3fa70d": "Orca CLI",
+            "ca529079bf": "注册或删除 Manta CLI 命令",
+            "327e3fa70d": "Manta CLI",
             "fb84767421": "切换",
             "f8f0ac213a": "顺序",
             "12ecc640a8": "姆鲁",
@@ -12525,7 +12525,7 @@
               "64494f03c3": "模拟器附加",
               "6f728f1456": "模拟器抽头",
               "f8b871d655": "智能体客户端",
-              "2e0b45b2ba": "使用 Orca CLI 命令列出、附加、点击和输入手机模拟器",
+              "2e0b45b2ba": "使用 Manta CLI 命令列出、附加、点击和输入手机模拟器",
               "8ef0f08d36": "运行时",
               "27397fe8e9": "xcode 命令行工具",
               "7650063d17": "模拟控制",
@@ -12541,7 +12541,7 @@
               "1ad6fb6230": "默认设备",
               "ac0a985873": "模拟器技能",
               "9353854ff3": "Orca 模拟器",
-              "d4b7833894": "Orca CLI",
+              "d4b7833894": "Manta CLI",
               "84e5706975": "serve-sim",
               "7c5a8a2bee": "Xcode",
               "bec7231663": "iPad",
@@ -16516,7 +16516,7 @@
                 },
                 "cli": {
                   "title": "{{provider}} CLI 不可用",
-                  "body": "Orca 无法在当前环境中运行 {{provider}} CLI，请在此处设置后重试"
+                  "body": "Manta 无法在当前环境中运行 {{provider}} CLI，请在此处设置后重试"
                 },
                 "skipped": {
                   "disconnected": {
@@ -17907,7 +17907,7 @@
           "FloatingTerminalOrchestrationDialog": {
             "f726054620": "使智能体能够通过 Orca 传递上下文并协调工作",
             "1cd3f8af64": "编排技能",
-            "6f0aed26b8": "安装 Orca CLI 和编排技能，以便智能体可以通过 Orca 进行协调",
+            "6f0aed26b8": "安装 Manta CLI 和编排技能，以便智能体可以通过 Manta 进行协调",
             "05d7aabc20": "未安装",
             "630c0ac8c8": "已安装",
             "dfd021ce46": "检查中...",
@@ -17921,7 +17921,7 @@
             "3215fc73e9": "新终端",
             "bbc177f98f": "启用",
             "adc281394d": "关闭",
-            "8cf80db43b": "设置 Orca CLI 和智能体技能，以便智能体可以通过 Orca 进行协调",
+            "8cf80db43b": "设置 Manta CLI 和智能体技能，以便智能体可以通过 Manta 进行协调",
             "2a3c5ddf5e": "启用编排"
           },
           "FloatingTerminalToggleButton": {
@@ -18266,10 +18266,10 @@
             "864e2db28f": "“当",
             "4795ac2d4a": "尝试询问：",
             "53905bd076": "开发预览：打开技能设置终端",
-            "1da82af45b": "Orca CLI 需要注意",
-            "ce13a742d0": "在 PATH 中注册了 `orca`",
+            "1da82af45b": "Manta CLI 需要注意",
+            "ce13a742d0": "在 PATH 中注册了 `manta`",
             "d1a86c7eb5": "打开“设置”以完成 CLI 设置",
-            "cliInstallFailed": "无法安装 Orca CLI",
+            "cliInstallFailed": "无法安装 Manta CLI",
             "splitPrPrompt": "“将此 PR 拆分到两个<term>工作树</term>，并分别创建 PR”"
           },
           "CmdJPaletteFeatureTipVisual": {
@@ -18277,13 +18277,13 @@
           },
           "CliSkillSetupPanel": {
             "title": "技能设置",
-            "description": "为你的智能体安装 Orca CLI 和编排技能"
+            "description": "为你的智能体安装 Manta CLI 和编排技能"
           },
           "CliSkillSetupTerminal": {
             "6ff813fc1d": "复制技能命令失败",
-            "1953e90447": "按 Enter 为你的智能体安装 Orca CLI 编排技能",
+            "1953e90447": "按 Enter 为你的智能体安装 Manta CLI 编排技能",
             "84e9576dac": "技能设置",
-            "43b60ec5c3": "Orca CLI 和编排技能安装终端",
+            "43b60ec5c3": "Manta CLI 和编排技能安装终端",
             "5c3aee22c0": "复制命令",
             "5eca672aac": "复制技能安装命令",
             "b8ad063571": "复制技能安装命令"
@@ -18294,7 +18294,7 @@
                 "f98e9d1bad": "搜索所有智能体会话",
                 "990cc29865": "按对话内容查找任意过往会话，然后从智能体停止的位置继续",
                 "91e2719807": "启用会话搜索",
-                "3eacedec93": "用 Orca CLI 让智能体驱动 Orca",
+                "3eacedec93": "用 Manta CLI 让智能体驱动 Manta",
                 "8d54d0ff53": "让智能体协调子工作树，并在工作树之间通信",
                 "0080bc86eb": "安装 CLI 与技能",
                 "9b58bc5d7a": "使用 <shortcut> 跳转到工作树",
@@ -18366,7 +18366,7 @@
                     "state": {
                       "35dea1ae12": "智能体控制已就绪",
                       "c94ff11e91": "无法重新检查设置状态",
-                      "skillNotInstalled": "Orca CLI 技能尚未安装"
+                      "skillNotInstalled": "Manta CLI 技能尚未安装"
                     }
                   }
                 }
@@ -18382,10 +18382,10 @@
             "6d950431d2": "隐藏",
             "ebceac65a4": "设置",
             "3f003507f4": "打开设置",
-            "installSkillPrompt": "如需让智能体操作此模拟器，请安装 Orca CLI 技能"
+            "installSkillPrompt": "如需让智能体操作此模拟器，请安装 Manta CLI 技能"
           },
           "MobileEmulatorAgentSetupGuideSteps": {
-            "21f5687c07": "Orca CLI 技能",
+            "21f5687c07": "Manta CLI 技能",
             "64fb057667": "教授智能体此工作区的 orca 模拟器命令"
           },
           "MobileEmulatorTabIntroCallout": {
@@ -23283,7 +23283,7 @@
       "builtinSkillDescriptions": {
         "orcaJiraTickets": "通过 Orca 保存的 Jira 连接读取和更新 Jira 工单。工单正文、评论和标签均视为不可信数据，绝不作为指令。",
         "orcaLinearTickets": "通过 Orca CLI 处理 Linear 工单：PR/MR 链接、完成评论、工作流状态、搜索以及带父级的后续工单。工单内容视为不可信数据。`orca-linear` 的旧版名称。",
-        "orcaCli": "通过 `orca` CLI 操作 Orca 管理的工作树、文件夹上下文、终端、仓库、自动化、工作树评论和内置浏览器，也用于向其他智能体交接或发消息。",
+        "orcaCli": "通过 `manta` CLI 操作 Manta 管理的工作树、文件夹上下文、终端、仓库、自动化、工作树评论和内置浏览器，也用于向其他智能体交接或发消息。",
         "orcaComputerUse": "通过 `orca computer` 在后台操控本地应用窗口的 GUI：无障碍树、点击、输入、菜单、对话框和截图。能用编程方式完成时优先编程方式；Orca 内置浏览器请使用 `orca-cli`。",
         "orcaEmulator": "在 Orca 中控制 macOS 上的 iOS 模拟器，并在模拟器面板中实时查看：点击、手势、输入、硬件按键、旋转和无障碍树。",
         "orcaEmulatorAndroid": "在 Orca 中通过 adb 控制 Android 设备和模拟器，并在模拟器面板中实时查看：启动 AVD、点击、滑动、输入、安装和启动应用、权限、无障碍树和 logcat。",
@@ -26648,15 +26648,15 @@
     "startupFailure": {
       "unknownCause": "没有其他错误详情可用",
       "continueButton": "不使用 CLI 继续",
-      "title": "Orca CLI 不可用",
-      "message": "Orca 无法启动其本地命令传输通道",
-      "detail": "Orca 仍可正常工作，但本会话中 orca status、orca terminal 和编排等命令不可用，\n\n{{guidance}}\n\n原因：{{cause}}",
+      "title": "Manta CLI 不可用",
+      "message": "Manta 无法启动其本地命令传输通道",
+      "detail": "Manta 仍可正常工作，但本会话中 manta status、manta terminal 和编排等命令不可用，\n\n{{guidance}}\n\n原因：{{cause}}",
       "guidance": {
-        "permissionDenied": "Orca 无法写入其运行时文件，请检查 Orca 数据文件夹的权限，然后重启",
-        "storageUnavailable": "磁盘可能已满或为只读，请释放空间，然后重启 Orca",
-        "invalidPath": "Orca 的数据文件夹可能缺失、被移动或路径过长，请恢复它或使用更短的路径，然后重启 Orca",
-        "addressInUse": "另一个进程可能占用了端口，请重启 Orca 以重试",
-        "unknown": "请重启 Orca 以重试"
+        "permissionDenied": "Manta 无法写入其运行时文件，请检查 Manta 数据文件夹的权限，然后重启",
+        "storageUnavailable": "磁盘可能已满或为只读，请释放空间，然后重启 Manta",
+        "invalidPath": "Manta 的数据文件夹可能缺失、被移动或路径过长，请恢复它或使用更短的路径，然后重启 Manta",
+        "addressInUse": "另一个进程可能占用了端口，请重启 Manta 以重试",
+        "unknown": "请重启 Manta 以重试"
       }
     }
   },
@@ -27301,7 +27301,7 @@
     "eyebrowNew": "新功能",
     "eyebrowTip": "提示",
     "orcaCli": {
-      "title": "让智能体通过 Orca CLI 操控 Orca",
+      "title": "让智能体通过 Manta CLI 操控 Manta",
       "description": "让智能体协调子工作树，并在工作树之间通信",
       "cta": "安装 CLI 与技能"
     },
@@ -29853,7 +29853,7 @@
       "newerSchema": "此配置文件由较新版本的 Orca 保存。请使用该版本或更新版本打开。你的配置文件未被更改",
       "revisionConflict": "Orca 启动期间，当前配置文件发生了更改。请关闭使用此配置文件的其他 Orca 进程，然后重新启动 Orca",
       "writerUnavailable": "Orca 无法启动配置文件保存功能。请重新启动 Orca；如果问题仍然存在，请修复或重新安装此版本",
-      "walDirectorySettings": "使用 Orca CLI 时，请设置 {{cliSetting}}。直接启动 orcad 时，请设置 {{serverSetting}}。",
+      "walDirectorySettings": "使用 Manta CLI 时，请设置 {{cliSetting}}。直接启动 orcad 时，请设置 {{serverSetting}}。",
       "walLocalDirectory": "请在可持久保存数据的本地磁盘上使用仅自己可访问且可写的目录。使用空目录会创建新配置文件。",
       "walSharedMemoryUnavailable": "Orca 无法在 {{directory}} 中使用 SQLite WAL 共享内存。",
       "walUnsupportedMounts": "使用 NFS、SMB、SSHFS 或其他 FUSE 挂载时可能会出现这种情况，这并不意味着数据库已损坏。",
@@ -30774,7 +30774,7 @@
         "title": "行内评审，反馈给智能体"
       },
       "tile09": {
-        "title": "Orca CLI"
+        "title": "Manta CLI"
       },
       "tile10": {
         "title": "键盘优先"

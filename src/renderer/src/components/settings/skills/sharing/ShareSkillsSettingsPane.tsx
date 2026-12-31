@@ -89,7 +89,7 @@ export function ShareSkillsSettingsPane({
       <SettingsSwitchRow
         label={t(
           'auto.components.settings.shareSkills.allowAgentPublishing',
-          'Allow agents and the Orca CLI to publish skill links'
+          'Allow agents and the Manta CLI to publish skill links'
         )}
         description={agentSharingDescription()}
         checked={agentSharingEnabled}

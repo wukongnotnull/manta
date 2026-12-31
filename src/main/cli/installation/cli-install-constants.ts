@@ -1,4 +1,4 @@
-export const DEFAULT_MAC_COMMAND_PATH = '/usr/local/bin/orca'
+export const DEFAULT_MAC_COMMAND_PATH = '/usr/local/bin/manta'
 export const DEV_COMMAND_NAME = 'orca-dev'
 export const MANTA_COMMAND_NAME = 'manta'
 export const MANTA_DEV_COMMAND_NAME = 'manta-dev'

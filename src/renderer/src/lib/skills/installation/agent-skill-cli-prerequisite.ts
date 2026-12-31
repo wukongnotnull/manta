@@ -46,7 +46,7 @@ export async function ensureOrcaCliAvailableForAgentSkillTerminal({
         ? formatCliUserFacingDetail(error.message) || error.message
         : translate(
             'auto.lib.agent.skill.cli.prerequisite.8d6eedf97e',
-            'Failed to register the Orca CLI in PATH.'
+            'Failed to register the Manta CLI in PATH.'
           )
     )
     return null
@@ -57,12 +57,12 @@ async function showOrcaCliRegistrationPromptToast(delayMs = 700): Promise<void> 
   toast.message(
     translate(
       'auto.lib.agentSkillCliPrerequisite.registrationToastTitle',
-      'Orca needs to register its CLI on PATH.'
+      'Manta needs to register its CLI on PATH.'
     ),
     {
       description: translate(
         'auto.lib.agentSkillCliPrerequisite.registrationToastDescription',
-        'Approve the system prompt so skill setup can use the Orca CLI command.'
+        'Approve the system prompt so skill setup can use the Manta CLI command.'
       )
     }
   )
@@ -81,14 +81,14 @@ function showCliPrerequisiteWarning(status: CliInstallStatus): void {
     toast.warning(
       translate(
         'auto.lib.agent.skill.cli.prerequisite.2db0bd7515',
-        'Orca CLI registration is unavailable'
+        'Manta CLI registration is unavailable'
       ),
       {
         description:
           formatCliUserFacingDetail(status.detail) ||
           translate(
             'auto.lib.agent.skill.cli.prerequisite.15cbedc3e3',
-            'Install the Orca CLI before running agent skill setup.'
+            'Install the Manta CLI before running agent skill setup.'
           )
       }
     )
@@ -99,14 +99,14 @@ function showCliPrerequisiteWarning(status: CliInstallStatus): void {
     toast.warning(
       translate(
         'auto.lib.agent.skill.cli.prerequisite.e99d7dc36f',
-        'Orca CLI registration needs attention'
+        'Manta CLI registration needs attention'
       ),
       {
         description:
           formatCliUserFacingDetail(status.detail) ||
           translate(
             'auto.lib.agent.skill.cli.prerequisite.15cbedc3e3',
-            'Install the Orca CLI before running agent skill setup.'
+            'Install the Manta CLI before running agent skill setup.'
           )
       }
     )
@@ -136,14 +136,14 @@ function showCliPrerequisiteWarning(status: CliInstallStatus): void {
     toast.warning(
       translate(
         'auto.lib.agent.skill.cli.prerequisite.79371593b0',
-        'Orca CLI is not visible on PATH yet'
+        'Manta CLI is not visible on PATH yet'
       ),
       {
         description:
           formatCliUserFacingDetail(status.detail) ||
           translate(
             'auto.lib.agent.skill.cli.prerequisite.0f116999f1',
-            'Restart your shell or add the Orca CLI directory to PATH before setup.'
+            'Restart your shell or add the Manta CLI directory to PATH before setup.'
           )
       }
     )

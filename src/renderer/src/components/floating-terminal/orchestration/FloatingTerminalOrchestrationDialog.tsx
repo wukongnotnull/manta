@@ -100,7 +100,7 @@ export function FloatingTerminalOrchestrationDialog({
           <DialogDescription className="sr-only">
             {t(
               'auto.components.floating.terminal.FloatingTerminalOrchestrationDialog.6f0aed26b8',
-              'Install the Orca CLI and orchestration skill so agents can coordinate through Orca.'
+              'Install the Manta CLI and orchestration skill so agents can coordinate through Manta.'
             )}
           </DialogDescription>
         </DialogHeader>

@@ -31,8 +31,8 @@ describe('Gmail draft output', () => {
       '--environment build-server'
     )
     expect(text.split('\n').at(-1)).toBe(
-      'Send: orca gmail send gmail:draft:d1 --account ada+work@acme.dev --environment build-server   ' +
-        'Revise: orca gmail draft --draft gmail:draft:d1 --account ada+work@acme.dev --environment build-server …'
+      'Send: manta gmail send gmail:draft:d1 --account ada+work@acme.dev --environment build-server   ' +
+        'Revise: manta gmail draft --draft gmail:draft:d1 --account ada+work@acme.dev --environment build-server …'
     )
   })
 })

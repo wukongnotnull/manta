@@ -1,7 +1,11 @@
 import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join } from 'node:path'
-import { DEV_COMMAND_NAME, DEV_LAUNCHER_DIR } from '../installation/cli-install-constants'
+import {
+  DEV_COMMAND_NAME,
+  MANTA_DEV_COMMAND_NAME,
+  DEV_LAUNCHER_DIR
+} from '../installation/cli-install-constants'
 import {
   escapeWindowsBatchValue,
   isAbsoluteForPlatform
@@ -45,14 +49,16 @@ export async function ensureDevLauncher(args: {
     encoding: 'utf8',
     mode: args.platform === 'win32' ? undefined : 0o755
   })
-  if (args.commandName === DEV_COMMAND_NAME) {
+  if (args.commandName === DEV_COMMAND_NAME || args.commandName === MANTA_DEV_COMMAND_NAME) {
+    const otherDev =
+      args.commandName === DEV_COMMAND_NAME ? MANTA_DEV_COMMAND_NAME : DEV_COMMAND_NAME
     if (args.platform === 'win32') {
-      for (const aliasName of ['manta-dev.cmd', 'manta.cmd']) {
+      for (const aliasName of [`${otherDev}.cmd`, 'manta.cmd', 'orca.cmd']) {
         await writeFile(join(dirname(launcherPath), aliasName), content, { encoding: 'utf8' })
       }
     } else {
       // Why: dev PTYs prepend this dir to PATH, so keep local aliases with their own pinned ORCA_CLI_COMMAND.
-      for (const aliasName of ['orca', 'manta-dev', 'manta']) {
+      for (const aliasName of ['orca', otherDev, 'manta']) {
         const aliasPath = join(dirname(launcherPath), aliasName)
         const aliasContent = buildUnixCliLauncher(
           args.execPath,
@@ -127,6 +133,8 @@ export function buildWindowsDevLauncher(
 setlocal DisableDelayedExpansion
 set "ELECTRON=${escapeWindowsBatchValue(execPathValue)}"
 set "CLI=${escapeWindowsBatchValue(cliEntryPath)}"
+set "ORCA_DEV_CLI_INVOCATION=1"
+set "ORCA_CLI_COMMAND=%~f0"
 set "ORCA_USER_DATA_PATH=${escapeWindowsBatchValue(userDataPath)}"
 setlocal EnableDelayedExpansion
 if not defined ORCA_APP_EXECUTABLE (

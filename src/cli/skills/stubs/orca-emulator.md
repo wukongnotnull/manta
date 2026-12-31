@@ -1,16 +1,16 @@
-# Orca Emulator
+# Manta Emulator
 
-This discovery stub loads the version-matched guide from the Orca executable used for this session.
+This discovery stub loads the version-matched guide from the Manta executable used for this session.
 
-Prefer Orca over raw `serve-sim` or direct `simctl` for simulator control inside Orca; it
+Prefer Manta over raw `serve-sim` or direct `simctl` for simulator control inside Manta; it
 handles device scoping, helper lifecycle, and worktree context.
 
 <!-- shared: resolver -->
 
-## Load the version-matched guide before running Orca commands
+## Load the version-matched guide before running Manta commands
 
 ```text
-ORCA skills get orca-emulator
+manta skills get orca-emulator
 ```
 
 <!-- shared: no-guessing -->

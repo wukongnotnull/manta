@@ -18,10 +18,7 @@ function compatibilityCommand(raw: string | undefined): CompatibilityCliCommand 
 }
 
 export function resolveCompatibilityCliCommand(): CompatibilityCliCommand {
-  return (
-    compatibilityCommand(process.env.ORCA_CLI_COMMAND) ??
-    (process.platform === 'linux' ? 'orca-ide' : 'orca')
-  )
+  return compatibilityCommand(process.env.ORCA_CLI_COMMAND) ?? resolveInvokedCliCommand()
 }
 
 export function resolvePackagedWindowsCompatibilityCommand():
@@ -38,7 +35,7 @@ export function resolvePackagedWindowsCompatibilityCommand():
   }
   throw new RuntimeClientError(
     'invalid_argument',
-    'The packaged Orca launcher did not provide a valid resume command. No question was created.'
+    'The packaged Manta launcher did not provide a valid resume command. No question was created.'
   )
 }
 
@@ -63,51 +60,35 @@ export function isDevCliInvocation(): boolean {
   )
 }
 
-// Linux desktop installs the app CLI as `orca-ide` (GNOME's screen reader owns `orca`), while
-// Orca terminals advertise their shim via ORCA_CLI_COMMAND, dev launchers are `orca-dev`, and
-// SSH/headless Node CLIs stay `orca`. Explicit `manta` / `manta-dev` shims keep their invoked name.
-export function resolveInvokedCliCommand(): string {
-  const configured = process.env.ORCA_CLI_COMMAND?.trim()
-  if (configured) {
-    const configuredName = compatibilityCommand(configured)
-    if (configuredName === 'manta' || configuredName === 'manta-dev') {
-      return configuredName
-    }
-    if (process.platform === 'linux') {
-      return basename(configured)
-    }
+// The launcher path selects the runtime. Its legacy basename need not appear in help.
+export function resolveInvokedCliCommand(): 'manta' | 'manta-dev' {
+  const name = compatibilityCommand(process.env.ORCA_CLI_COMMAND)
+  if (name) {
+    return name === 'manta-dev' || name === 'orca-dev' ? 'manta-dev' : 'manta'
   }
-  if (process.platform !== 'linux') {
-    return 'orca'
-  }
-  if (isDevCliInvocation()) {
-    return 'orca-dev'
-  }
-  return process.env.ELECTRON_RUN_AS_NODE === '1' ? 'orca-ide' : 'orca'
+  return isDevCliInvocation() ? 'manta-dev' : 'manta'
 }
 
 // Command lines only: leaves `name:orca`, paths, `orca://`, `orca-ide` and quoted `orca` names intact.
-const CLI_COMMAND_WORD = /(^|[\s`(])orca(?=\s|$)/gm
+const CLI_COMMAND_WORD = /(^|[\s`(])manta(?=\s|$)/gm
 // Skip whole quoted flag values (e.g. `--environment 'run orca dev'`) so no alternative rewrites inside them.
 const NEXT_STEP_CLI_COMMAND_SEGMENT =
-  /((?:^|[\s(`])--?[a-zA-Z0-9][-\w]*[=\s](?:'(?:[^']|'\\'')*'|"(?:[^"\\]|\\.)*"))|(^|[`$']\s*|\b(?:Run|run)\s+)orca(?=\s|$)/gm
+  /((?:^|[\s(`])--?[a-zA-Z0-9][-\w]*[=\s](?:'(?:[^']|'\\'')*'|"(?:[^"\\]|\\.)*"))|(^|[`$']\s*|\b(?:Run|run)\s+)(?:orca(?:-ide)?|manta)(?=\s|$)/gm
 
 export function withInvokedCliCommand(text: string): string {
   const command = resolveInvokedCliCommand()
-  return command === 'orca'
+  return command === 'manta'
     ? text
     : text.replace(CLI_COMMAND_WORD, (_match, prefix: string) => `${prefix}${command}`)
 }
 
 export function withInvokedCliCommandInNextStep(text: string): string {
   const command = resolveInvokedCliCommand()
-  return command === 'orca'
-    ? text
-    : text.replace(
-        NEXT_STEP_CLI_COMMAND_SEGMENT,
-        (match, flagValue: string | undefined, prefix: string | undefined) =>
-          flagValue !== undefined ? match : `${prefix ?? ''}${command}`
-      )
+  return text.replace(
+    NEXT_STEP_CLI_COMMAND_SEGMENT,
+    (match, flagValue: string | undefined, prefix: string | undefined) =>
+      flagValue !== undefined ? match : `${prefix ?? ''}${command}`
+  )
 }
 
 export function withInvokedCliCommandInErrorData(data: unknown): unknown {

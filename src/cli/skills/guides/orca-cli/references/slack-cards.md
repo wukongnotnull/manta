@@ -12,8 +12,8 @@ Use plain text for routine replies, short status updates, simple lists and brief
 
 Generate a fresh UUID for each card you send and use it in the filename `slack-card-UUID.json`. Replace `UUID` with the value you generated before saving one JSON object with your file-writing tool. Threads share the bot's folder, so choose a new UUID if the path already exists.
 
-- In the Slack thread that woke you, run `ORCA bot reply --card-file '<your unique card path>'` on its own. Give the takeaway in your final message or use `NO_REPLY` if the card answers everything.
-- To send proactively to a Slack DM, channel or thread, run `ORCA slack post '<place|@person>' --card-file '<your unique card path>'`. Optional text becomes the first text block and counts toward the card limits. Send the card immediately because `--at` supports text only.
+- In the Slack thread that woke you, run `manta bot reply --card-file '<your unique card path>'` on its own. Give the takeaway in your final message or use `NO_REPLY` if the card answers everything.
+- To send proactively to a Slack DM, channel or thread, run `manta slack post '<place|@person>' --card-file '<your unique card path>'`. Optional text becomes the first text block and counts toward the card limits. Send the card immediately because `--at` supports text only.
 
 Validation reports up to 20 issues at a time. If it prints issues, shorten or downsample the data, keep the planned visuals, and retry with your draft. Remove your draft once the card posts.
 

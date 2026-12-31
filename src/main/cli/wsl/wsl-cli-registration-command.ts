@@ -1,3 +1,4 @@
+import { LINUX_CLI_COMMAND_NAME } from '../packaged-assets/bundled-cli-launcher-path'
 import type { CliInstallStatus } from '../../../shared/cli/cli-install-types'
 import {
   buildManagedLegacyRemoveCommand,
@@ -21,6 +22,9 @@ export function buildWslCliInstallCommand(
 ): string {
   const bridgePath = getBridgePathFromCommandPath(status.commandPath)
   const commandDirectory = getPosixDirname(status.commandPath)
+  const alias = quotePosixShellDoubleQuotedApostrophe(
+    `${commandDirectory}/${LINUX_CLI_COMMAND_NAME}`
+  )
   const legacyCommandPath = `${commandDirectory}/${LEGACY_WSL_COMMAND_NAME}`
   return [
     // Runs under sh; Ubuntu 20.04 dash lacks pipefail, and no pipeline here needs it.
@@ -65,6 +69,11 @@ export function buildWslCliInstallCommand(
     'committed=1',
     'rm -f "$bridge_backup"',
     buildManagedLegacyRemoveCommand('"$legacy_command_path"'),
+    // Publish the previous name only when it is absent or owned by our bridge.
+    buildManagedLegacyRemoveCommand(alias),
+    `if [ ! -e ${alias} ] && [ ! -L ${alias} ]; then`,
+    `  ln -T ${quotePosixShellDoubleQuotedApostrophe(status.commandPath)} ${alias} || echo 'Unable to update the compatibility command.' >&2`,
+    'fi',
     'trap - EXIT'
   ].join('\n')
 }

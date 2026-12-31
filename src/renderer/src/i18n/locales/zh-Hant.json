@@ -1539,7 +1539,7 @@
         "title": "瀏覽器識別設定",
         "descriptionPageKinds": "設定在此呈現之頁面的使用者代理程式，包括 SSH 頁面與設為「此裝置」的遠端頁面。重新啟動後生效。",
         "serverPagesNote": "「伺服器（串流）」頁面使用該伺服器的設定；請在伺服器上執行 orca browser identity set 變更。",
-        "remoteUnsupported": "使用 Orca CLI 管理遠端主機上的瀏覽器識別設定。",
+        "remoteUnsupported": "使用 Manta CLI 管理遠端主機上的瀏覽器識別設定。",
         "loading": "載入中…",
         "resetRequired": "變更瀏覽器識別設定前，必須先手動重設識別資料。",
         "resetRequiredCommand": "透過命令列重設：orca browser identity set --mode <mode> --reset",
@@ -2952,13 +2952,13 @@
       "cli": {
         "title": "命令列",
         "otherTerminals": "在其他終端機中使用 {{command}}",
-        "skillTitle": "給代理程式用的 Orca 技能",
-        "description": "Orca 內建的終端機已經可以使用。",
+        "skillTitle": "給代理程式用的 Manta 技能",
+        "description": "Manta 內建的終端機已經可以使用。",
         "windowsUserPathRegistry": {
           "windowsOnly": "Windows 使用者 PATH 登錄僅適用於 Windows。",
-          "readKeyFailed": "Orca 無法讀取 Windows 使用者 PATH 登錄機碼。",
+          "readKeyFailed": "Manta 無法讀取 Windows 使用者 PATH 登錄機碼。",
           "unsupportedFormat": "Windows 使用者 PATH 登錄值的格式不受支援。",
-          "readValueFailed": "Orca 無法讀取 Windows 使用者 PATH 登錄值。"
+          "readValueFailed": "Manta 無法讀取 Windows 使用者 PATH 登錄值。"
         }
       },
       "previewTabs": {
@@ -3847,7 +3847,7 @@
       "preloadApi": {
         "attachFileAgain": "請重新附加檔案。",
         "attachmentOverLimit": "「{{fileName}}」超過 {{maxMb}} MB 的聊天附件大小上限",
-        "cliManagedOnServer": "CLI 註冊由 Orca 伺服器管理，而非在網頁瀏覽器中進行。"
+        "cliManagedOnServer": "CLI 註冊由 Manta 伺服器管理，而非在網頁瀏覽器中進行。"
       }
     },
     "store": {
@@ -4147,13 +4147,13 @@
         "skill": {
           "cli": {
             "prerequisite": {
-              "79371593b0": "Orca CLI 在 PATH 上尚不可見",
-              "e99d7dc36f": "Orca CLI 註冊需要注意",
-              "2db0bd7515": "Orca CLI 註冊不可用",
-              "8d6eedf97e": "無法在 PATH 中註冊 Orca CLI。",
-              "0f116999f1": "設定前，請重新啟動 shell，或將 Orca CLI 目錄新增至 PATH。",
-              "15cbedc3e3": "在執行代理程式技能設定之前安裝 Orca CLI。",
-              "windowsPathUnknown": "Orca 無法檢查你的 Windows 使用者 PATH",
+              "79371593b0": "Manta CLI 在 PATH 上尚不可見",
+              "e99d7dc36f": "Manta CLI 註冊需要注意",
+              "2db0bd7515": "Manta CLI 註冊不可用",
+              "8d6eedf97e": "無法在 PATH 中註冊 Manta CLI。",
+              "0f116999f1": "設定前，請重新啟動 shell，或將 Manta CLI 目錄新增至 PATH。",
+              "15cbedc3e3": "在執行代理程式技能設定之前安裝 Manta CLI。",
+              "windowsPathUnknown": "Manta 無法檢查你的 Windows 使用者 PATH",
               "refreshCliRegistration": "請重新整理 CLI 註冊狀態後重試。"
             }
           }
@@ -4685,32 +4685,32 @@
       },
       "cli": {
         "detail": {
-          "registerForWsl": "註冊 {{path}} 以從 WSL 使用 Orca。",
-          "registerForTerminal": "註冊 {{path}} 以從終端機使用 Orca。",
-          "registerForWindowsShell": "註冊 {{path}} 以從命令提示字元或 PowerShell 使用 Orca。",
+          "registerForWsl": "註冊 {{path}} 以從 WSL 使用 Manta。",
+          "registerForTerminal": "註冊 {{path}} 以從終端機使用 Manta。",
+          "registerForWindowsShell": "註冊 {{path}} 以從命令提示字元或 PowerShell 使用 Manta。",
           "devLauncherOnly": "開發模式僅使用產生的啟動器進行驗證。",
           "differentLauncher": "{{path}} 指向其他啟動器。",
-          "launcherMissing": "此 Orca 版本缺少隨附的 CLI 啟動器。",
+          "launcherMissing": "此 Manta 版本缺少隨附的 CLI 啟動器。",
           "noWslDistro": "沒有可用的 WSL 發行版。",
-          "notOrcaLauncherScript": "{{path}} 已存在，但不是 Orca 啟動器指令碼。",
-          "notOrcaSymlink": "{{path}} 已存在，但不是 Orca 符號連結。",
-          "olderLauncher": "{{path}} 包含舊版 Orca 啟動器。",
+          "notOrcaLauncherScript": "{{path}} 已存在，但不是 Manta 啟動器指令碼。",
+          "notOrcaSymlink": "{{path}} 已存在，但不是 Manta 符號連結。",
+          "olderLauncher": "{{path}} 包含舊版 Manta 啟動器。",
           "platformUnsupported": "此平台尚未實作 CLI 註冊。",
-          "readlinkPermissionDenied": "Orca 沒有權限檢查 {{path}}。請檢查該路徑及其父目錄的權限，然後再試一次。",
+          "readlinkPermissionDenied": "Manta 沒有權限檢查 {{path}}。請檢查該路徑及其父目錄的權限，然後再試一次。",
           "registeredAt": "已註冊至 {{path}}。",
           "registeredInDistroAt": "已在 {{distro}} 中註冊至 {{path}}。",
           "registrationUnavailable": "此組建版本不支援 CLI 註冊。",
           "unreadableSymlink": "無法讀取 {{path}}。請重新註冊以修復。",
-          "windowsLauncherMissing": "缺少 Windows 版 Orca CLI 啟動器。",
-          "windowsPathCheckFailed": "Orca 啟動器已存在，但 Orca 無法檢查你的 Windows 使用者 PATH。",
+          "windowsLauncherMissing": "缺少 Windows 版 Manta CLI 啟動器。",
+          "windowsPathCheckFailed": "Manta 啟動器已存在，但 Manta 無法檢查你的 Windows 使用者 PATH。",
           "windowsPathTimedOut": "Windows PATH 命令在 {{ms}} 毫秒後逾時。",
           "wslCommandTimedOut": "WSL 命令在 {{ms}} 毫秒後逾時。",
           "wslDistroUnreachable": "無法連線到 WSL 發行版。請再試一次。",
           "wslHomeUnresolved": "無法解析 WSL 主目錄。",
-          "wslInteropUnavailable": "WSL 的 Windows 互通功能無法使用；Orca 無法從 WSL 啟動 Windows CLI。",
+          "wslInteropUnavailable": "WSL 的 Windows 互通功能無法使用；Manta 無法從 WSL 啟動 Windows CLI。",
           "wslRegistrationUnavailable": "WSL CLI 註冊無法使用。",
           "wslWindowsOnly": "WSL CLI 註冊僅適用於 Windows。",
-          "appImagePayloadStale": "{{commandPath}} 未指向目前的 Orca AppImage 內容。",
+          "appImagePayloadStale": "{{commandPath}} 未指向目前的 Manta AppImage 內容。",
           "wslDistroRemoved": "{{distro}} 已不再是已安裝的 WSL 發行版，因此其中沒有任何註冊項目。",
           "wslNotResponding": "WSL（{{distro}}）未在時限內回應。它可能仍在啟動中；請重新整理後再試一次。",
           "wslNotRespondingRetry": "WSL（{{distro}}）未在時限內回應。它可能仍在啟動中；請再試一次。"
@@ -4904,8 +4904,8 @@
         "localMacBuildHint": "按住 ⌥ 並點一下可選擇本機的 macOS 版本。"
       },
       "agentSkillCliPrerequisite": {
-        "registrationToastDescription": "請核准系統提示，以便技能設定使用 Orca CLI 命令。",
-        "registrationToastTitle": "Orca 需要將 CLI 註冊至 PATH。"
+        "registrationToastDescription": "請核准系統提示，以便技能設定使用 Manta CLI 命令。",
+        "registrationToastTitle": "Manta 需要將 CLI 註冊至 PATH。"
       },
       "clientCreationActionPolicy": {
         "floatingBrowserUnavailable": "網頁用戶端的浮動工作區無法使用受管理的瀏覽器分頁。",
@@ -9579,7 +9579,7 @@
           "8d62c68b35": "筆記",
           "2d74665a56": "連接埠",
           "folderPathIdentity": "分支 / 資料夾路徑",
-          "cli": "Orca CLI",
+          "cli": "Manta CLI",
           "folderPathOnly": "資料夾路徑",
           "clearProjectFilter": "清除專案篩選"
         },
@@ -9683,11 +9683,11 @@
           "automationMissing": "自動化已不可用。",
           "automationRunMissing": "執行歷史已不可用。",
           "automationAvailabilityUnavailable": "無法檢查自動化可用性。",
-          "cliHeader": "Orca CLI",
+          "cliHeader": "Manta CLI",
           "cliCreatedFromAgent": "由代理程式透過 `orca worktree create` 建立",
           "cliCreatedFromShell": "透過 `orca worktree create` 建立",
           "cliStartupAgent": "以 {{value0}} 啟動",
-          "cliCreated": "由 Orca CLI 建立",
+          "cliCreated": "由 Manta CLI 建立",
           "linkedJira": "已關聯 Jira {{value0}}"
         },
         "WorktreeCardMetadataStatusBadges": {
@@ -10124,7 +10124,7 @@
           "wslCopy": "安裝此技能，以便將已連結的 Linear 工作交接給 WSL 代理程式。",
           "wslLabel": "WSL 預設值",
           "toastMissingSkill": "缺少 Linear 技能",
-          "toastInstallSkillDescription": "安裝 Linear 技能，讓代理程式可以透過 Orca CLI 讀取並編輯 Linear 任務。",
+          "toastInstallSkillDescription": "安裝 Linear 技能，讓代理程式可以透過 Manta CLI 讀取並編輯 Linear 任務。",
           "toastRemoteDescription": "{{value0}} 遠端代理程式環境可能需要另外設定。",
           "toastWslDescription": "{{value0}} 此設定會在所選 WSL 代理程式執行環境中執行。",
           "modalInstallDescription": "為代理程式安裝 Linear 技能。"
@@ -10978,7 +10978,7 @@
         "CliSection": {
           "8671e406f0": "取消",
           "a4aafe46e3": "目標路徑：",
-          "e8012c03a1": "使代理程式能夠使用 Orca 工作區、終端機和進度命令。",
+          "e8012c03a1": "使代理程式能夠使用 Manta 工作區、終端機和進度命令。",
           "7f2747f7dd": "目前在此 shell 的 PATH 上不可見。",
           "b0c310ab46": "現有啟動器目標：",
           "15eaad0d31": "命令路徑：",
@@ -10993,21 +10993,21 @@
           "9a5f8a4568": "移除",
           "b0fca411a0": "註冊…",
           "068552b191": "正在刪除…",
-          "aa6536977e": "Orca 將註冊 {{value0}}，以便該命令在你的終端機上執行。",
-          "a030816e3e": "這將刪除 shell 命令符號連結。Orca 本身仍保持安裝狀態。",
+          "aa6536977e": "Manta 將註冊 {{value0}}，以便該命令在你的終端機上執行。",
+          "a030816e3e": "這將刪除 shell 命令符號連結。Manta 本身仍保持安裝狀態。",
           "fa87db3d6e": "在 PATH 中註冊 `{{value0}}`？",
           "14444243ba": "從 PATH 中刪除 `{{value0}}`？",
           "d363e5929b": "正在檢查 CLI 註冊…",
-          "installFailureUnknownReason": "Orca 無法完成 CLI 註冊，也沒有報告任何原因。",
+          "installFailureUnknownReason": "Manta 無法完成 CLI 註冊，也沒有報告任何原因。",
           "installFailureConflictRemedy": "如果不再需要，請刪除 {{value0}} 並重新註冊。",
           "6f894ef9c2": "在 Finder 中顯示",
           "cbe55e4d48": "在檔案總管中顯示",
           "71e5d9feae": "在檔案總管中顯示",
           "installDescription": {
-            "darwin": "在 /usr/local/bin 中註冊 `orca`。",
-            "linux": "在 ~/.local/bin 中註冊 `orca-ide`。",
+            "darwin": "在 /usr/local/bin 中註冊 `manta`。",
+            "linux": "在 ~/.local/bin 中註冊 `manta`。",
             "unsupported": "此平台尚未提供 CLI 註冊功能。",
-            "win32": "在你的使用者 PATH 中註冊 `orca`。"
+            "win32": "在你的使用者 PATH 中註冊 `manta`。"
           }
         },
         "CliSkillRuntimeSetup": {
@@ -11457,17 +11457,17 @@
         "MobileEmulatorAgentControlRow": {
           "8af7a8bc38": "命令會作用於目前工作樹中使用中的模擬器。座標會正規化至 0..1 範圍。",
           "c7f3fe0a6e": "常用模擬器命令",
-          "d94ca6a623": "使代理程式能夠使用 Orca CLI 命令，包括手機模擬器控制。",
-          "67e19ee03c": "Orca CLI 技能",
-          "ff4b7e65d6": "讓程式開發代理程式使用 Orca CLI 命令控制使用中的手機模擬器。",
+          "d94ca6a623": "使代理程式能夠使用 Manta CLI 命令，包括手機模擬器控制。",
+          "67e19ee03c": "Manta CLI 技能",
+          "ff4b7e65d6": "讓程式開發代理程式使用 Manta CLI 命令控制使用中的手機模擬器。",
           "10243e70ff": "代理程式控制手機模擬器"
         },
         "MobileEmulatorExamples": {
-          "4daa95f25a": "將其中任何內容貼上到安裝了 Orca CLI 技能的專案中的 Claude Code、Codex 或其他代理程式中。",
+          "4daa95f25a": "將其中任何內容貼上到安裝了 Manta CLI 技能的專案中的 Claude Code、Codex 或其他代理程式中。",
           "0820b3f84f": "嘗試一下 — 範例提示詞"
         },
         "MobileEmulatorSettingsPane": {
-          "19d39113b6": "讓程式開發代理程式使用 Orca CLI 命令控制使用中的手機模擬器。",
+          "19d39113b6": "讓程式開發代理程式使用 Manta CLI 命令控制使用中的手機模擬器。",
           "8aec2f99a0": "重新整理模擬器可用性",
           "ae1612c58c": "可用性",
           "f9af91ea26": "顯示「新增行動裝置模擬器」，並允許代理程式連線至使用中的模擬器。",
@@ -12585,11 +12585,11 @@
           "f951f85196": "移除",
           "4c4a9178a3": "註冊...",
           "4598b18464": "正在刪除...",
-          "7ee4e52b99": "Orca 將註冊 {{value0}}，以便該命令能從 WSL 終端機執行。",
-          "d8216eb22e": "這會刪除 WSL shell 命令。Orca 本身仍安裝在 Windows 上。",
+          "7ee4e52b99": "Manta 將註冊 {{value0}}，以便該命令能從 WSL 終端機執行。",
+          "d8216eb22e": "這會刪除 WSL shell 命令。Manta 本身仍安裝在 Windows 上。",
           "e49688f67f": "在 WSL 中註冊 `{{value0}}`？",
           "61ac55278e": "從 WSL 中刪除 `{{value0}}`？",
-          "7aa456a460": "在 WSL 內的 ~/.local/bin 中註冊 `orca-ide`。",
+          "7aa456a460": "在 WSL 內的 ~/.local/bin 中註冊 `manta`。",
           "0307677bb9": "正在檢查 WSL CLI 註冊..."
         },
         "accounts": {
@@ -13277,15 +13277,15 @@
             "f89a94773c": "更新",
             "baa263d6d8": "代理程式",
             "bda108e66c": "技能",
-            "244e3fb4c8": "安裝 Orca 技能，讓代理程式知道要使用 Orca CLI。",
+            "244e3fb4c8": "安裝 Manta 技能，讓代理程式知道要使用 Manta CLI。",
             "2d9f7b42df": "代理程式技能",
             "0a00691c06": "Shell 命令",
             "dbeb1f348e": "命令",
             "88d3df9ce9": "終端機",
             "fb4f338a3d": "路徑",
             "924a660a78": "CLI",
-            "ca529079bf": "註冊或刪除 Orca CLI 命令。",
-            "327e3fa70d": "Orca CLI",
+            "ca529079bf": "註冊或刪除 Manta CLI 命令。",
+            "327e3fa70d": "Manta CLI",
             "fb84767421": "切換",
             "f8f0ac213a": "順序的",
             "12ecc640a8": "MRU",
@@ -13565,7 +13565,7 @@
               "64494f03c3": "模擬器附加",
               "6f728f1456": "模擬器點按",
               "f8b871d655": "代理程式 CLI",
-              "2e0b45b2ba": "使用 Orca CLI 命令列出及附加手機模擬器，並在其中點按及輸入文字。",
+              "2e0b45b2ba": "使用 Manta CLI 命令列出及附加手機模擬器，並在其中點按及輸入文字。",
               "8ef0f08d36": "執行階段",
               "27397fe8e9": "xcode 命令列工具",
               "7650063d17": "simctl",
@@ -13581,7 +13581,7 @@
               "1ad6fb6230": "預設裝置",
               "ac0a985873": "模擬器技能",
               "9353854ff3": "Orca 模擬器",
-              "d4b7833894": "Orca CLI",
+              "d4b7833894": "Manta CLI",
               "84e5706975": "serve-sim",
               "7c5a8a2bee": "Xcode",
               "bec7231663": "iPad",
@@ -15403,7 +15403,7 @@
         },
         "shareSkills": {
           "description": "透過未列出的連結分享你的技能。任何擁有它的人都可以安裝它們。",
-          "allowAgentPublishing": "允許代理程式和 Orca CLI 發布技能連結",
+          "allowAgentPublishing": "允許代理程式和 Manta CLI 發布技能連結",
           "allowAgentPublishingDescription": "允許命令發布指定名稱的技能。資料夾可能含指令碼、設定或機密，因此預設關閉。",
           "allowAgentPublishingWebDescription": "請在主機的桌面版開啟「設定 → 分享管理 → 技能分享」來變更此設定。",
           "linkTitle": "未列出的技能連結",
@@ -17493,7 +17493,7 @@
                 },
                 "cli": {
                   "title": "{{provider}} CLI 不可用",
-                  "body": "Orca 無法在目前環境中執行 {{provider}} CLI。請在此處設定後重試。"
+                  "body": "Manta 無法在目前環境中執行 {{provider}} CLI。請在此處設定後重試。"
                 },
                 "skipped": {
                   "disconnected": {
@@ -18883,7 +18883,7 @@
           "FloatingTerminalOrchestrationDialog": {
             "f726054620": "使代理程式能夠透過 Orca 傳遞上下文並協調工作。",
             "1cd3f8af64": "編排技能",
-            "6f0aed26b8": "安裝 Orca CLI 和編排技能，以便代理程式可以透過 Orca 進行協調。",
+            "6f0aed26b8": "安裝 Manta CLI 和編排技能，以便代理程式可以透過 Manta 進行協調。",
             "05d7aabc20": "未安裝",
             "630c0ac8c8": "已安裝",
             "dfd021ce46": "檢查中...",
@@ -18897,7 +18897,7 @@
             "3215fc73e9": "新終端機",
             "bbc177f98f": "啟用",
             "adc281394d": "關閉",
-            "8cf80db43b": "設定 Orca CLI 和代理程式技能，以便代理程式可以透過 Orca 進行協調。",
+            "8cf80db43b": "設定 Manta CLI 和代理程式技能，以便代理程式可以透過 Manta 進行協調。",
             "2a3c5ddf5e": "啟用編排"
           },
           "FloatingTerminalToggleButton": {
@@ -19242,10 +19242,10 @@
             "864e2db28f": "「當",
             "4795ac2d4a": "嘗試詢問：",
             "53905bd076": "開發預覽：開啟技能設定終端機。",
-            "1da82af45b": "Orca CLI 需要注意",
-            "ce13a742d0": "在 PATH 中註冊了 `orca`。",
+            "1da82af45b": "Manta CLI 需要注意",
+            "ce13a742d0": "在 PATH 中註冊了 `manta`。",
             "d1a86c7eb5": "開啟「設定」以完成 CLI 設定。",
-            "cliInstallFailed": "Orca CLI 安裝失敗。",
+            "cliInstallFailed": "Manta CLI 安裝失敗。",
             "splitPrPrompt": "「將這個 PR 拆分到兩個<term>工作樹</term>，並各自建立 PR。」"
           },
           "CmdJPaletteFeatureTipVisual": {
@@ -19253,13 +19253,13 @@
           },
           "CliSkillSetupPanel": {
             "title": "技能設定",
-            "description": "為代理程式安裝 Orca CLI 和編排技能。"
+            "description": "為代理程式安裝 Manta CLI 和編排技能。"
           },
           "CliSkillSetupTerminal": {
             "6ff813fc1d": "複製技能命令失敗。",
-            "1953e90447": "按 Enter 為你的代理程式安裝 Orca CLI 編排技能。",
+            "1953e90447": "按 Enter 為你的代理程式安裝 Manta CLI 編排技能。",
             "84e9576dac": "技能設定",
-            "43b60ec5c3": "Orca CLI 和編排技能安裝終端機",
+            "43b60ec5c3": "Manta CLI 和編排技能安裝終端機",
             "5c3aee22c0": "複製命令",
             "5eca672aac": "複製技能安裝命令",
             "b8ad063571": "已複製技能安裝命令。"
@@ -19270,7 +19270,7 @@
                 "f98e9d1bad": "搜尋所有代理程式工作階段",
                 "990cc29865": "根據對話內容找出任何過往對話，再從代理程式上次停下的地方繼續。",
                 "91e2719807": "啟用工作階段搜尋",
-                "3eacedec93": "讓代理程式透過 Orca CLI 操控 Orca",
+                "3eacedec93": "讓代理程式透過 Manta CLI 操控 Manta",
                 "8d54d0ff53": "讓代理程式協調子工作樹，並在工作樹之間通訊。",
                 "0080bc86eb": "安裝 CLI 與技能",
                 "9b58bc5d7a": "使用 <shortcut> 跳至工作樹",
@@ -19341,7 +19341,7 @@
                   "setup": {
                     "state": {
                       "35dea1ae12": "代理程式控制已就緒。",
-                      "skillNotInstalled": "Orca CLI 技能尚未安裝。",
+                      "skillNotInstalled": "Manta CLI 技能尚未安裝。",
                       "c94ff11e91": "無法重新檢查設定狀態。"
                     }
                   }
@@ -19357,11 +19357,11 @@
             "3756cbeca7": "暫不",
             "6d950431d2": "隱藏",
             "ebceac65a4": "設定",
-            "installSkillPrompt": "如需讓代理程式操作此模擬器，請安裝 Orca CLI 技能。",
+            "installSkillPrompt": "如需讓代理程式操作此模擬器，請安裝 Manta CLI 技能。",
             "3f003507f4": "開啟設定"
           },
           "MobileEmulatorAgentSetupGuideSteps": {
-            "21f5687c07": "Orca CLI 技能",
+            "21f5687c07": "Manta CLI 技能",
             "64fb057667": "教導代理程式使用此工作樹的 orca emulator 命令。"
           },
           "MobileEmulatorTabIntroCallout": {
@@ -24341,7 +24341,7 @@
       "builtinSkillDescriptions": {
         "orcaJiraTickets": "透過 Orca 儲存的 Jira 連線讀取和更新 Jira 工單。工單內文、留言和標籤一律視為不可信資料，絕不作為指令。",
         "orcaLinearTickets": "透過 Orca CLI 處理 Linear 工單：PR/MR 連結、完成留言、工作流程狀態、搜尋以及帶上層的後續工單。工單內容視為不可信資料。`orca-linear` 的舊版名稱。",
-        "orcaCli": "透過 `orca` CLI 操作 Orca 管理的工作樹、資料夾上下文、終端機、儲存庫、自動化、工作樹留言和內建瀏覽器，也用於向其他代理程式交接或傳送訊息。",
+        "orcaCli": "透過 `manta` CLI 操作 Manta 管理的工作樹、資料夾上下文、終端機、儲存庫、自動化、工作樹留言和內建瀏覽器，也用於向其他代理程式交接或傳送訊息。",
         "orcaComputerUse": "透過 `orca computer` 在背景操控本機應用程式視窗的 GUI：無障礙樹、點擊、輸入、選單、對話框和螢幕截圖。能以程式方式完成時優先使用；Orca 內建瀏覽器請使用 `orca-cli`。",
         "orcaEmulator": "在 Orca 中控制 macOS 上的 iOS 模擬器，並在模擬器窗格中即時檢視：點按、手勢、輸入、硬體按鈕、旋轉和無障礙樹。",
         "orcaEmulatorAndroid": "在 Orca 中透過 adb 控制 Android 裝置和模擬器，並在模擬器窗格中即時檢視：啟動 AVD、點按、滑動、輸入、安裝和啟動應用程式、權限、無障礙樹和 logcat。",
@@ -26930,15 +26930,15 @@
     "startupFailure": {
       "unknownCause": "沒有其他錯誤詳情可用。",
       "continueButton": "不使用 CLI 繼續",
-      "title": "Orca CLI 不可用",
-      "message": "Orca 無法啟動其本機命令傳輸通道。",
-      "detail": "Orca 仍可正常運作，但在此工作階段中無法使用 orca status、orca terminal 和 orchestration 等命令。\n\n{{guidance}}\n\n原因：{{cause}}",
+      "title": "Manta CLI 不可用",
+      "message": "Manta 無法啟動其本機命令傳輸通道。",
+      "detail": "Manta 仍可正常運作，但在此工作階段中無法使用 manta status、manta terminal 和 orchestration 等命令。\n\n{{guidance}}\n\n原因：{{cause}}",
       "guidance": {
-        "permissionDenied": "Orca 無法寫入其執行階段檔案。請檢查 Orca 存放資料的資料夾權限，然後重新啟動。",
-        "storageUnavailable": "磁碟可能已滿或為唯讀。請釋放空間，然後重新啟動 Orca。",
-        "invalidPath": "Orca 存放資料的資料夾可能遺失、遭移動或路徑過長。請還原資料夾或使用較短的路徑，然後重新啟動 Orca。",
-        "addressInUse": "另一個行程可能佔用了連接埠。請重新啟動 Orca 以重試。",
-        "unknown": "請重新啟動 Orca 以重試。"
+        "permissionDenied": "Manta 無法寫入其執行階段檔案。請檢查 Manta 存放資料的資料夾權限，然後重新啟動。",
+        "storageUnavailable": "磁碟可能已滿或為唯讀。請釋放空間，然後重新啟動 Manta。",
+        "invalidPath": "Manta 存放資料的資料夾可能遺失、遭移動或路徑過長。請還原資料夾或使用較短的路徑，然後重新啟動 Manta。",
+        "addressInUse": "另一個行程可能佔用了連接埠。請重新啟動 Manta 以重試。",
+        "unknown": "請重新啟動 Manta 以重試。"
       }
     }
   },
@@ -27007,7 +27007,7 @@
     "eyebrowNew": "新功能",
     "eyebrowTip": "提示",
     "orcaCli": {
-      "title": "讓代理程式透過 Orca CLI 操控 Orca",
+      "title": "讓代理程式透過 Manta CLI 操控 Manta",
       "description": "讓代理程式協調子工作樹，並在工作樹之間通訊。",
       "cta": "安裝 CLI 與技能"
     },
@@ -29547,7 +29547,7 @@
       "newerSchema": "此設定檔是由較新版的 Orca 儲存。請使用該版本或更新版本開啟。設定檔未經變更。",
       "revisionConflict": "Orca 啟動期間，目前使用的設定檔發生變更。請關閉使用此設定檔的其他 Orca 行程，然後重新啟動 Orca。",
       "writerUnavailable": "Orca 無法啟動設定檔儲存功能。請重新啟動 Orca；若問題持續發生，請修復或重新安裝此版本。",
-      "walDirectorySettings": "使用 Orca CLI 時，請設定 {{cliSetting}}。直接啟動 orcad 時，請設定 {{serverSetting}}。",
+      "walDirectorySettings": "使用 Manta CLI 時，請設定 {{cliSetting}}。直接啟動 orcad 時，請設定 {{serverSetting}}。",
       "walLocalDirectory": "請在能永久保存資料的本機磁碟上使用只有自己能存取且可寫入的目錄。使用空目錄會建立新的設定檔。",
       "walSharedMemoryUnavailable": "Orca 無法在 {{directory}} 中使用 SQLite WAL 共用記憶體。",
       "walUnsupportedMounts": "使用 NFS、SMB、SSHFS 或其他 FUSE 掛載時，可能會發生這種情況。這並不表示資料庫已損毀。",
@@ -30480,7 +30480,7 @@
         "title": "行內審查，回傳給代理程式"
       },
       "tile09": {
-        "title": "Orca CLI"
+        "title": "Manta CLI"
       },
       "tile10": {
         "title": "以鍵盤操作為核心"

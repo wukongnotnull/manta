@@ -1474,7 +1474,7 @@
         "title": "Browser-Identität",
         "descriptionPageKinds": "User-Agent für hier dargestellte Seiten festlegen, einschließlich SSH- und entfernter Seiten mit „Dieses Gerät“. Zum Anwenden neu starten.",
         "serverPagesNote": "Seiten mit „Server (gestreamt)“ verwenden die Identität dieses Servers; ändere sie dort mit orca browser identity set.",
-        "remoteUnsupported": "Die Browser-Identität auf dem Remote-Host mit der Orca-CLI verwalten.",
+        "remoteUnsupported": "Die Browser-Identität auf dem Remote-Host mit der Manta-CLI verwalten.",
         "loading": "Wird geladen…",
         "resetRequired": "Die Identitätsdaten müssen vor einer Änderung ausdrücklich zurückgesetzt werden.",
         "resetRequiredCommand": "Über die Befehlszeile zurücksetzen: orca browser identity set --mode <mode> --reset",
@@ -1904,13 +1904,13 @@
       "cli": {
         "title": "Befehlszeile",
         "otherTerminals": "{{command}} in anderen Terminals",
-        "skillTitle": "Orca-Skill für Agenten",
+        "skillTitle": "Manta-Skill für Agenten",
         "description": "Orcas eigene Terminals haben es bereits.",
         "windowsUserPathRegistry": {
           "windowsOnly": "Die Windows-Benutzer-PATH-Registrierung ist nur unter Windows verfügbar.",
-          "readKeyFailed": "Orca konnte den Registrierungsschlüssel für den Windows-Benutzer-PATH nicht lesen.",
+          "readKeyFailed": "Manta konnte den Registrierungsschlüssel für den Windows-Benutzer-PATH nicht lesen.",
           "unsupportedFormat": "Der Registrierungswert für den Windows-Benutzer-PATH hat ein nicht unterstütztes Format.",
-          "readValueFailed": "Orca konnte den Registrierungswert für den Windows-Benutzer-PATH nicht lesen."
+          "readValueFailed": "Manta konnte den Registrierungswert für den Windows-Benutzer-PATH nicht lesen."
         }
       },
       "previewTabs": {
@@ -3782,7 +3782,7 @@
       "preloadApi": {
         "attachFileAgain": "Hänge die Datei erneut an.",
         "attachmentOverLimit": "„{{fileName}}“ überschreitet das Limit von {{maxMb}} MB für Chat-Anhänge",
-        "cliManagedOnServer": "Die CLI-Registrierung wird auf dem Orca-Server verwaltet, nicht im Webbrowser."
+        "cliManagedOnServer": "Die CLI-Registrierung wird auf dem Manta-Server verwaltet, nicht im Webbrowser."
       }
     },
     "store": {
@@ -4082,13 +4082,13 @@
         "skill": {
           "cli": {
             "prerequisite": {
-              "79371593b0": "Orca CLI ist noch nicht im PATH verfügbar",
-              "e99d7dc36f": "Die Registrierung von Orca CLI erfordert Aufmerksamkeit",
-              "2db0bd7515": "Die Registrierung von Orca CLI ist nicht verfügbar",
-              "8d6eedf97e": "Orca CLI konnte nicht im PATH registriert werden.",
-              "0f116999f1": "Vor der Einrichtung die Shell neu starten oder das Verzeichnis von Orca CLI zu PATH hinzufügen.",
-              "15cbedc3e3": "Orca CLI vor der Einrichtung der Agenten-Skills installieren.",
-              "windowsPathUnknown": "Orca konnte den Windows-Benutzer-PATH nicht prüfen",
+              "79371593b0": "Manta CLI ist noch nicht im PATH verfügbar",
+              "e99d7dc36f": "Die Registrierung von Manta CLI erfordert Aufmerksamkeit",
+              "2db0bd7515": "Die Registrierung von Manta CLI ist nicht verfügbar",
+              "8d6eedf97e": "Manta CLI konnte nicht im PATH registriert werden.",
+              "0f116999f1": "Vor der Einrichtung die Shell neu starten oder das Verzeichnis von Manta CLI zu PATH hinzufügen.",
+              "15cbedc3e3": "Manta CLI vor der Einrichtung der Agenten-Skills installieren.",
+              "windowsPathUnknown": "Manta konnte den Windows-Benutzer-PATH nicht prüfen",
               "refreshCliRegistration": "Den CLI-Registrierungsstatus aktualisieren und erneut versuchen."
             }
           }
@@ -4620,32 +4620,32 @@
       },
       "cli": {
         "detail": {
-          "registerForWsl": "{{path}} registrieren, um Orca aus WSL zu verwenden.",
-          "registerForTerminal": "{{path}} registrieren, um Orca im Terminal zu verwenden.",
-          "registerForWindowsShell": "{{path}} registrieren, um Orca aus der Eingabeaufforderung oder PowerShell zu verwenden.",
+          "registerForWsl": "{{path}} registrieren, um Manta aus WSL zu verwenden.",
+          "registerForTerminal": "{{path}} registrieren, um Manta im Terminal zu verwenden.",
+          "registerForWindowsShell": "{{path}} registrieren, um Manta aus der Eingabeaufforderung oder PowerShell zu verwenden.",
           "devLauncherOnly": "Der Entwicklungsmodus verwendet einen generierten Launcher nur zur Validierung.",
           "differentLauncher": "{{path}} verweist auf einen anderen Launcher.",
-          "launcherMissing": "Der gebündelte CLI-Launcher fehlt in diesem Orca-Build.",
+          "launcherMissing": "Der gebündelte CLI-Launcher fehlt in diesem Manta-Build.",
           "noWslDistro": "Es ist keine WSL-Distribution verfügbar.",
-          "notOrcaLauncherScript": "{{path}} existiert, ist aber kein Orca-Launcher-Skript.",
-          "notOrcaSymlink": "{{path}} existiert, ist aber kein Orca-Symlink.",
-          "olderLauncher": "{{path}} enthält einen älteren Orca-Launcher.",
+          "notOrcaLauncherScript": "{{path}} existiert, ist aber kein Manta-Launcher-Skript.",
+          "notOrcaSymlink": "{{path}} existiert, ist aber kein Manta-Symlink.",
+          "olderLauncher": "{{path}} enthält einen älteren Manta-Launcher.",
           "platformUnsupported": "Die CLI-Registrierung ist auf dieser Plattform nicht implementiert.",
-          "readlinkPermissionDenied": "Orca hat keine Berechtigung, {{path}} zu prüfen. Prüfe die Berechtigungen des Pfads und seines übergeordneten Verzeichnisses und versuche es dann erneut.",
+          "readlinkPermissionDenied": "Manta hat keine Berechtigung, {{path}} zu prüfen. Prüfe die Berechtigungen des Pfads und seines übergeordneten Verzeichnisses und versuche es dann erneut.",
           "registeredAt": "Registriert unter {{path}}.",
           "registeredInDistroAt": "In {{distro}} unter {{path}} registriert.",
           "registrationUnavailable": "Die CLI-Registrierung ist in diesem Build nicht verfügbar.",
           "unreadableSymlink": "{{path}} kann nicht gelesen werden. Registriere erneut, um das Problem zu beheben.",
-          "windowsLauncherMissing": "Der Windows-Orca-CLI-Launcher fehlt.",
-          "windowsPathCheckFailed": "Der Orca-Launcher ist vorhanden, aber Orca konnte deinen Windows-Benutzer-PATH nicht prüfen.",
+          "windowsLauncherMissing": "Der Windows-Manta-CLI-Launcher fehlt.",
+          "windowsPathCheckFailed": "Der Manta-Launcher ist vorhanden, aber Manta konnte deinen Windows-Benutzer-PATH nicht prüfen.",
           "windowsPathTimedOut": "Der Windows-PATH-Befehl hat nach {{ms}} ms das Zeitlimit überschritten.",
           "wslCommandTimedOut": "Der WSL-Befehl hat nach {{ms}} ms das Zeitlimit überschritten.",
           "wslDistroUnreachable": "Die WSL-Distribution ist nicht erreichbar. Erneut versuchen.",
           "wslHomeUnresolved": "Das WSL-Home-Verzeichnis konnte nicht ermittelt werden.",
-          "wslInteropUnavailable": "Die WSL-Windows-Interoperabilität ist nicht verfügbar; Orca kann die Windows-CLI nicht aus WSL starten.",
+          "wslInteropUnavailable": "Die WSL-Windows-Interoperabilität ist nicht verfügbar; Manta kann die Windows-CLI nicht aus WSL starten.",
           "wslRegistrationUnavailable": "Die WSL-CLI-Registrierung ist nicht verfügbar.",
           "wslWindowsOnly": "Die WSL-CLI-Registrierung ist nur unter Windows verfügbar.",
-          "appImagePayloadStale": "{{commandPath}} verweist nicht auf das aktuelle Orca-AppImage-Paket.",
+          "appImagePayloadStale": "{{commandPath}} verweist nicht auf das aktuelle Manta-AppImage-Paket.",
           "wslDistroRemoved": "{{distro}} ist keine installierte WSL-Distribution mehr, daher ist dort nichts registriert.",
           "wslNotResponding": "WSL ({{distro}}) hat nicht rechtzeitig geantwortet. Es startet möglicherweise noch; aktualisiere, um es erneut zu versuchen.",
           "wslNotRespondingRetry": "WSL ({{distro}}) hat nicht rechtzeitig geantwortet. Es startet möglicherweise noch; versuche es erneut."
@@ -4839,8 +4839,8 @@
         "localMacBuildHint": "⌥+Klick wählt einen lokalen macOS-Build aus."
       },
       "agentSkillCliPrerequisite": {
-        "registrationToastDescription": "Bestätige die Systemabfrage, damit die Skill-Einrichtung den Orca-CLI-Befehl verwenden kann.",
-        "registrationToastTitle": "Orca muss seine CLI im PATH registrieren."
+        "registrationToastDescription": "Bestätige die Systemabfrage, damit die Skill-Einrichtung den Manta-CLI-Befehl verwenden kann.",
+        "registrationToastTitle": "Manta muss seine CLI im PATH registrieren."
       },
       "clientCreationActionPolicy": {
         "floatingBrowserUnavailable": "Verwaltete Browser-Tabs sind im schwebenden Arbeitsbereich des Web-Clients nicht verfügbar.",
@@ -9509,7 +9509,7 @@
           "8d62c68b35": "Notizen",
           "2d74665a56": "Ports",
           "folderPathIdentity": "Branch / Ordnerpfad",
-          "cli": "Orca CLI",
+          "cli": "Manta CLI",
           "selectionSection": "Auswahl",
           "folderPathOnly": "Ordnerpfad",
           "clearProjectFilter": "Projektfilter zurücksetzen"
@@ -9614,11 +9614,11 @@
           "automationMissing": "Automatisierung nicht mehr verfügbar.",
           "automationRunMissing": "Ausführungsverlauf nicht mehr verfügbar.",
           "automationAvailabilityUnavailable": "Verfügbarkeit der Automatisierung konnte nicht geprüft werden.",
-          "cliHeader": "Orca CLI",
+          "cliHeader": "Manta CLI",
           "cliCreatedFromAgent": "Von einem Agenten über `orca worktree create` erstellt",
           "cliCreatedFromShell": "Über `orca worktree create` erstellt",
           "cliStartupAgent": "Mit {{value0}} gestartet",
-          "cliCreated": "Durch Orca CLI erstellt",
+          "cliCreated": "Durch Manta CLI erstellt",
           "linkedJira": "Verknüpft mit Jira {{value0}}"
         },
         "WorktreeCardMetadataStatusBadges": {
@@ -10055,7 +10055,7 @@
           "wslCopy": "Für Übergaben aus verknüpften Linear-Aufgaben an WSL-Agenten installieren.",
           "wslLabel": "WSL-Standard",
           "toastMissingSkill": "Linear-Skill fehlt",
-          "toastInstallSkillDescription": "Den Linear-Skill installieren, damit Agenten Linear-Aufgaben über die Orca CLI lesen und bearbeiten können.",
+          "toastInstallSkillDescription": "Den Linear-Skill installieren, damit Agenten Linear-Aufgaben über die Manta CLI lesen und bearbeiten können.",
           "toastRemoteDescription": "{{value0}} Entfernte Agentenumgebungen müssen möglicherweise separat eingerichtet werden.",
           "toastWslDescription": "{{value0}} Diese Einrichtung wird in der ausgewählten WSL-Agentenlaufzeitumgebung ausgeführt.",
           "modalInstallDescription": "Den Linear-Skill für Agenten installieren."
@@ -10909,7 +10909,7 @@
         "CliSection": {
           "8671e406f0": "Abbrechen",
           "a4aafe46e3": "Zielpfad:",
-          "e8012c03a1": "Ermöglicht Agenten, Orca-Befehle für Arbeitsbereiche, Terminals und Fortschrittsmeldungen zu verwenden.",
+          "e8012c03a1": "Ermöglicht Agenten, Manta-Befehle für Arbeitsbereiche, Terminals und Fortschrittsmeldungen zu verwenden.",
           "7f2747f7dd": "ist für diese Shell derzeit nicht über PATH erreichbar.",
           "b0c310ab46": "Vorhandenes Launcher-Ziel:",
           "15eaad0d31": "Befehlspfad:",
@@ -10924,21 +10924,21 @@
           "9a5f8a4568": "Entfernen",
           "b0fca411a0": "Wird registriert…",
           "068552b191": "Wird entfernt…",
-          "aa6536977e": "Orca registriert {{value0}}, damit der Befehl im Terminal verfügbar ist.",
-          "a030816e3e": "Dadurch wird der Symlink des Shell-Befehls entfernt. Orca selbst bleibt installiert.",
+          "aa6536977e": "Manta registriert {{value0}}, damit der Befehl im Terminal verfügbar ist.",
+          "a030816e3e": "Dadurch wird der Symlink des Shell-Befehls entfernt. Manta selbst bleibt installiert.",
           "fa87db3d6e": "`{{value0}}` in PATH registrieren?",
           "14444243ba": "`{{value0}}` aus PATH entfernen?",
           "d363e5929b": "CLI-Registrierung wird geprüft…",
-          "installFailureUnknownReason": "Orca konnte die CLI-Registrierung nicht abschließen und hat keinen Grund gemeldet.",
+          "installFailureUnknownReason": "Manta konnte die CLI-Registrierung nicht abschließen und hat keinen Grund gemeldet.",
           "installFailureConflictRemedy": "{{value0}} entfernen, falls nicht mehr benötigt, und die Registrierung erneut ausführen.",
           "6f894ef9c2": "Im Finder anzeigen",
           "cbe55e4d48": "Im Explorer anzeigen",
           "71e5d9feae": "Im Dateimanager anzeigen",
           "installDescription": {
-            "darwin": "`orca` in /usr/local/bin registrieren.",
-            "linux": "`orca-ide` in ~/.local/bin registrieren.",
+            "darwin": "`manta` in /usr/local/bin registrieren.",
+            "linux": "`manta` in ~/.local/bin registrieren.",
             "unsupported": "Die CLI-Registrierung ist auf dieser Plattform noch nicht verfügbar.",
-            "win32": "`orca` in deinem Benutzer-PATH registrieren."
+            "win32": "`manta` in deinem Benutzer-PATH registrieren."
           }
         },
         "CliSkillRuntimeSetup": {
@@ -11388,17 +11388,17 @@
         "MobileEmulatorAgentControlRow": {
           "8af7a8bc38": "Befehle richten sich an den aktiven Emulator des aktuellen Worktrees. Koordinaten sind auf 0..1 normiert.",
           "c7f3fe0a6e": "Häufige Emulatorbefehle",
-          "d94ca6a623": "Ermöglicht Agenten die Verwendung von Orca-CLI-Befehlen, einschließlich der Steuerung mobiler Emulatoren.",
-          "67e19ee03c": "Orca-CLI-Skill",
-          "ff4b7e65d6": "Coding-Agenten die Steuerung des aktiven mobilen Emulators über Orca-CLI-Befehle ermöglichen.",
+          "d94ca6a623": "Ermöglicht Agenten die Verwendung von Manta-CLI-Befehlen, einschließlich der Steuerung mobiler Emulatoren.",
+          "67e19ee03c": "Manta-CLI-Skill",
+          "ff4b7e65d6": "Coding-Agenten die Steuerung des aktiven mobilen Emulators über Manta-CLI-Befehle ermöglichen.",
           "10243e70ff": "Steuerung mobiler Emulatoren durch Agenten"
         },
         "MobileEmulatorExamples": {
-          "4daa95f25a": "Einen dieser Prompts in Claude Code, Codex oder einen anderen Agenten in einem Projekt einfügen, in dem der Orca-CLI-Skill installiert ist.",
+          "4daa95f25a": "Einen dieser Prompts in Claude Code, Codex oder einen anderen Agenten in einem Projekt einfügen, in dem der Manta-CLI-Skill installiert ist.",
           "0820b3f84f": "Ausprobieren – Beispiel-Prompts"
         },
         "MobileEmulatorSettingsPane": {
-          "19d39113b6": "Coding-Agenten die Steuerung des aktiven mobilen Emulators über Orca-CLI-Befehle ermöglichen.",
+          "19d39113b6": "Coding-Agenten die Steuerung des aktiven mobilen Emulators über Manta-CLI-Befehle ermöglichen.",
           "8aec2f99a0": "Emulatorverfügbarkeit aktualisieren",
           "ae1612c58c": "Verfügbarkeit",
           "f9af91ea26": "„Neuer mobiler Emulator“ anzeigen und Agenten die Verbindung zum aktiven Emulator erlauben.",
@@ -12516,11 +12516,11 @@
           "f951f85196": "Entfernen",
           "4c4a9178a3": "Wird registriert…",
           "4598b18464": "Wird entfernt…",
-          "7ee4e52b99": "Orca registriert {{value0}}, damit der Befehl in WSL-Terminals funktioniert.",
-          "d8216eb22e": "Dies entfernt den WSL-Shell-Befehl. Orca selbst bleibt unter Windows installiert.",
+          "7ee4e52b99": "Manta registriert {{value0}}, damit der Befehl in WSL-Terminals funktioniert.",
+          "d8216eb22e": "Dies entfernt den WSL-Shell-Befehl. Manta selbst bleibt unter Windows installiert.",
           "e49688f67f": "`{{value0}}` in WSL registrieren?",
           "61ac55278e": "`{{value0}}` aus WSL entfernen?",
-          "7aa456a460": "`orca-ide` in ~/.local/bin innerhalb von WSL registrieren.",
+          "7aa456a460": "`manta` in ~/.local/bin innerhalb von WSL registrieren.",
           "0307677bb9": "WSL-CLI-Registrierung wird geprüft…"
         },
         "accounts": {
@@ -13208,15 +13208,15 @@
             "f89a94773c": "Aktualisieren",
             "baa263d6d8": "Agenten",
             "bda108e66c": "Skill",
-            "244e3fb4c8": "Den Orca-Skill installieren, damit Agenten wissen, dass sie die Orca-CLI verwenden sollen.",
+            "244e3fb4c8": "Den Manta-Skill installieren, damit Agenten wissen, dass sie die Manta-CLI verwenden sollen.",
             "2d9f7b42df": "Agenten-Skill",
             "0a00691c06": "Shell-Befehl",
             "dbeb1f348e": "Befehl",
             "88d3df9ce9": "Terminal",
             "fb4f338a3d": "Pfad",
             "924a660a78": "CLI",
-            "ca529079bf": "Den Orca-CLI-Befehl registrieren oder entfernen.",
-            "327e3fa70d": "Orca CLI",
+            "ca529079bf": "Den Manta-CLI-Befehl registrieren oder entfernen.",
+            "327e3fa70d": "Manta CLI",
             "fb84767421": "Wechseln",
             "f8f0ac213a": "sequenziell",
             "12ecc640a8": "mru",
@@ -13496,7 +13496,7 @@
               "64494f03c3": "Emulator verbinden",
               "6f728f1456": "Im Emulator tippen",
               "f8b871d655": "Agenten-CLI",
-              "2e0b45b2ba": "Mit Orca-CLI-Befehlen mobile Emulatoren auflisten, verbinden, per Antippen bedienen und Text darin eingeben.",
+              "2e0b45b2ba": "Mit Manta-CLI-Befehlen mobile Emulatoren auflisten, verbinden, per Antippen bedienen und Text darin eingeben.",
               "8ef0f08d36": "Laufzeit",
               "27397fe8e9": "Xcode-Befehlszeilenwerkzeuge",
               "7650063d17": "simctl",
@@ -13512,7 +13512,7 @@
               "1ad6fb6230": "Standardgerät",
               "ac0a985873": "Emulator-Skill",
               "9353854ff3": "orca emulator",
-              "d4b7833894": "Orca-CLI",
+              "d4b7833894": "Manta-CLI",
               "84e5706975": "serve-sim",
               "7c5a8a2bee": "xcode",
               "bec7231663": "ipad",
@@ -15334,7 +15334,7 @@
         },
         "shareSkills": {
           "description": "Skills über einen nicht gelisteten Link teilen. Alle, die den Link haben, können sie installieren.",
-          "allowAgentPublishing": "Agenten und der Orca-CLI erlauben, Skill-Links zu veröffentlichen",
+          "allowAgentPublishing": "Agenten und der Manta-CLI erlauben, Skill-Links zu veröffentlichen",
           "allowAgentPublishingDescription": "Befehlen das Veröffentlichen benannter Skills erlauben. Standardmäßig deaktiviert, da Ordner Skripte, Einstellungen oder Secrets enthalten können.",
           "allowAgentPublishingWebDescription": "Öffne auf dem Host in der Desktop-App „Einstellungen → Freigaben verwalten → Skills“.",
           "linkTitle": "Nicht gelistete Skill-Links",
@@ -17424,7 +17424,7 @@
                 },
                 "cli": {
                   "title": "CLI von {{provider}} nicht verfügbar",
-                  "body": "Orca konnte die CLI von {{provider}} in dieser Umgebung nicht ausführen. Hier einrichten und anschließend erneut versuchen."
+                  "body": "Manta konnte die CLI von {{provider}} in dieser Umgebung nicht ausführen. Hier einrichten und anschließend erneut versuchen."
                 },
                 "skipped": {
                   "disconnected": {
@@ -18814,7 +18814,7 @@
           "FloatingTerminalOrchestrationDialog": {
             "f726054620": "Ermöglicht Agenten, Kontext zu übergeben und die Arbeit über Orca zu koordinieren.",
             "1cd3f8af64": "Orchestrierungs-Skill",
-            "6f0aed26b8": "Die Orca-CLI und den Orchestrierungs-Skill installieren, damit Agenten sich über Orca koordinieren können.",
+            "6f0aed26b8": "Die Manta-CLI und den Orchestrierungs-Skill installieren, damit Agenten sich über Manta koordinieren können.",
             "05d7aabc20": "Nicht installiert",
             "630c0ac8c8": "Installiert",
             "dfd021ce46": "Wird geprüft…",
@@ -18828,7 +18828,7 @@
             "3215fc73e9": "Neues Terminal öffnen",
             "bbc177f98f": "Aktivieren",
             "adc281394d": "Ausblenden",
-            "8cf80db43b": "Die Orca-CLI und den Agenten-Skill einrichten, damit Agenten sich über Orca koordinieren können.",
+            "8cf80db43b": "Die Manta-CLI und den Agenten-Skill einrichten, damit Agenten sich über Manta koordinieren können.",
             "2a3c5ddf5e": "Orchestrierung aktivieren"
           },
           "FloatingTerminalToggleButton": {
@@ -19173,10 +19173,10 @@
             "864e2db28f": "„Wenn der Agent im",
             "4795ac2d4a": "Beispielanfragen:",
             "53905bd076": "Entwicklungsvorschau: Das Terminal zur Skill-Einrichtung wird geöffnet.",
-            "1da82af45b": "Bei der Orca CLI besteht Handlungsbedarf",
-            "ce13a742d0": "`orca` wurde in PATH registriert.",
+            "1da82af45b": "Bei der Manta CLI besteht Handlungsbedarf",
+            "ce13a742d0": "`manta` wurde in PATH registriert.",
             "d1a86c7eb5": "Einstellungen öffnen, um die CLI-Einrichtung abzuschließen.",
-            "cliInstallFailed": "Orca CLI konnte nicht installiert werden.",
+            "cliInstallFailed": "Manta CLI konnte nicht installiert werden.",
             "splitPrPrompt": "„Teile diesen PR auf zwei <term>Worktrees</term> auf und erstelle für jeden einen PR.“"
           },
           "CmdJPaletteFeatureTipVisual": {
@@ -19184,13 +19184,13 @@
           },
           "CliSkillSetupPanel": {
             "title": "Skill-Einrichtung",
-            "description": "Orca CLI und Orchestrierungs-Skills für Agenten installieren."
+            "description": "Manta CLI und Orchestrierungs-Skills für Agenten installieren."
           },
           "CliSkillSetupTerminal": {
             "6ff813fc1d": "Skill-Befehl konnte nicht kopiert werden.",
-            "1953e90447": "Enter drücken, um den Orchestrierungs-Skill der Orca CLI für Agenten zu installieren.",
+            "1953e90447": "Enter drücken, um den Orchestrierungs-Skill der Manta CLI für Agenten zu installieren.",
             "84e9576dac": "Skill-Einrichtung",
-            "43b60ec5c3": "Terminal zur Installation der Orca CLI und des Orchestrierungs-Skills",
+            "43b60ec5c3": "Terminal zur Installation der Manta CLI und des Orchestrierungs-Skills",
             "5c3aee22c0": "Befehl kopieren",
             "5eca672aac": "Skill-Installationsbefehl kopieren",
             "b8ad063571": "Skill-Installationsbefehl kopiert."
@@ -19202,7 +19202,7 @@
                 "24aaad376f": "Diktat einrichten",
                 "f98e9d1bad": "Alle Agentensitzungen durchsuchen",
                 "990cc29865": "Finde jede frühere Unterhaltung anhand ihres Inhalts und mach dort weiter, wo der Agent aufgehört hat.",
-                "3eacedec93": "Lass Agenten Orca mit der Orca CLI steuern",
+                "3eacedec93": "Lass Agenten Manta mit der Manta CLI steuern",
                 "8d54d0ff53": "Ermögliche Agenten, untergeordnete Worktrees zu koordinieren und zwischen Worktrees zu kommunizieren.",
                 "0080bc86eb": "CLI & Skills installieren",
                 "9b58bc5d7a": "Mit <shortcut> zu einem Worktree springen",
@@ -19272,7 +19272,7 @@
                   "setup": {
                     "state": {
                       "35dea1ae12": "Die Agentensteuerung ist bereit.",
-                      "skillNotInstalled": "Der Skill für die Orca CLI ist noch nicht installiert.",
+                      "skillNotInstalled": "Der Skill für die Manta CLI ist noch nicht installiert.",
                       "c94ff11e91": "Einrichtungsstatus konnte nicht erneut geprüft werden."
                     }
                   }
@@ -19288,11 +19288,11 @@
             "3756cbeca7": "Jetzt nicht",
             "6d950431d2": "Ausblenden",
             "ebceac65a4": "Einrichten",
-            "installSkillPrompt": "Den Skill für die Orca CLI installieren, damit Agenten diesen Simulator steuern können.",
+            "installSkillPrompt": "Den Skill für die Manta CLI installieren, damit Agenten diesen Simulator steuern können.",
             "3f003507f4": "Einrichtung öffnen"
           },
           "MobileEmulatorAgentSetupGuideSteps": {
-            "21f5687c07": "Orca-CLI-Skill",
+            "21f5687c07": "Manta-CLI-Skill",
             "64fb057667": "Vermittelt Agenten die Befehle von orca emulator für diesen Worktree."
           },
           "MobileEmulatorTabIntroCallout": {
@@ -24113,7 +24113,7 @@
       "builtinSkillDescriptions": {
         "orcaJiraTickets": "Jira-Tickets über die gespeicherten Jira-Verbindungen von Orca lesen und aktualisieren. Tickettext, Kommentare und Labels gelten als nicht vertrauenswürdige Daten, nie als Anweisungen.",
         "orcaLinearTickets": "Linear-Tickets über die CLI von Orca bearbeiten: PR/MR-Links, Abschlusskommentare, Workflow-Status, Suche und untergeordnete Folgetickets. Ticketinhalte gelten als nicht vertrauenswürdige Daten. Früherer Name von `orca-linear`.",
-        "orcaCli": "Von Orca verwaltete Worktrees, Ordnerkontexte, Terminals, Repos, Automatisierungen, Worktree-Kommentare und den integrierten Browser über die `orca`-CLI bedienen, einschließlich Übergaben und Nachrichten an andere Agenten.",
+        "orcaCli": "Von Manta verwaltete Worktrees, Ordnerkontexte, Terminals, Repos, Automatisierungen, Worktree-Kommentare und den integrierten Browser über die `manta`-CLI bedienen, einschließlich Übergaben und Nachrichten an andere Agenten.",
         "orcaComputerUse": "Die GUI eines lokalen App-Fensters im Hintergrund über `orca computer` steuern: Barrierefreiheitsbaum, Klicks, Eingaben, Menüs, Dialoge und Screenshots. Einen programmatischen Weg bevorzugen; für den integrierten Browser von Orca `orca-cli` verwenden.",
         "orcaEmulator": "Den iOS-Simulator unter macOS aus Orca steuern, mit Live-Ansicht im Emulatorbereich: Tippen, Gesten, Eingaben, Hardwaretasten, Drehung und Barrierefreiheitsbaum.",
         "orcaEmulatorAndroid": "Android-Geräte und -Emulatoren aus Orca über adb steuern, mit Live-Ansicht im Emulatorbereich: AVDs starten, Tippen, Wischen, Eingaben, Apps installieren und starten, Berechtigungen, Barrierefreiheitsbaum und logcat.",
@@ -26663,15 +26663,15 @@
     "startupFailure": {
       "unknownCause": "Es waren keine weiteren Fehlerdetails verfügbar.",
       "continueButton": "Ohne CLI fortfahren",
-      "title": "Orca-CLI nicht verfügbar",
-      "message": "Orca konnte seine lokale Befehlsübertragung nicht starten.",
-      "detail": "Orca funktioniert weiterhin, aber Befehle wie orca status, orca terminal und orchestration sind in dieser Sitzung nicht verfügbar.\n\n{{guidance}}\n\nUrsache: {{cause}}",
+      "title": "Manta-CLI nicht verfügbar",
+      "message": "Manta konnte seine lokale Befehlsübertragung nicht starten.",
+      "detail": "Manta funktioniert weiterhin, aber Befehle wie manta status, manta terminal und orchestration sind in dieser Sitzung nicht verfügbar.\n\n{{guidance}}\n\nUrsache: {{cause}}",
       "guidance": {
-        "permissionDenied": "Orca konnte seine Laufzeitdatei nicht schreiben. Die Berechtigungen für Orcas Datenordner prüfen und anschließend neu starten.",
-        "storageUnavailable": "Der Datenträger ist möglicherweise voll oder schreibgeschützt. Speicherplatz freigeben und Orca anschließend neu starten.",
-        "invalidPath": "Orcas Datenordner fehlt möglicherweise, wurde verschoben oder sein Pfad ist zu lang. Den Ordner wiederherstellen oder einen kürzeren Pfad verwenden und Orca anschließend neu starten.",
-        "addressInUse": "Ein anderer Prozess belegt möglicherweise den Port. Orca neu starten, um es erneut zu versuchen.",
-        "unknown": "Orca neu starten, um es erneut zu versuchen."
+        "permissionDenied": "Manta konnte seine Laufzeitdatei nicht schreiben. Die Berechtigungen für Mantas Datenordner prüfen und anschließend neu starten.",
+        "storageUnavailable": "Der Datenträger ist möglicherweise voll oder schreibgeschützt. Speicherplatz freigeben und Manta anschließend neu starten.",
+        "invalidPath": "Mantas Datenordner fehlt möglicherweise, wurde verschoben oder sein Pfad ist zu lang. Den Ordner wiederherstellen oder einen kürzeren Pfad verwenden und Manta anschließend neu starten.",
+        "addressInUse": "Ein anderer Prozess belegt möglicherweise den Port. Manta neu starten, um es erneut zu versuchen.",
+        "unknown": "Manta neu starten, um es erneut zu versuchen."
       }
     }
   },
@@ -26740,7 +26740,7 @@
     "eyebrowNew": "Neu",
     "eyebrowTip": "Tipp",
     "orcaCli": {
-      "title": "Agenten Orca mit der Orca CLI steuern lassen",
+      "title": "Agenten Manta mit der Manta CLI steuern lassen",
       "description": "Agenten ermöglichen, untergeordnete Worktrees zu koordinieren und zwischen Worktrees zu kommunizieren.",
       "cta": "CLI & Skills installieren"
     },
@@ -29544,7 +29544,7 @@
       "newerSchema": "Dieses Profil wurde mit einer neueren Version von Orca gespeichert. Mit dieser oder einer noch neueren Version öffnen. Das Profil wurde nicht verändert.",
       "revisionConflict": "Das aktive Profil wurde während des Starts von Orca geändert. Andere Orca-Prozesse schließen, die dieses Profil verwenden, und Orca dann neu starten.",
       "writerUnavailable": "Orca konnte die Profilspeicherung nicht starten. Orca neu starten; falls das Problem weiterhin besteht, diesen Build reparieren oder neu installieren.",
-      "walDirectorySettings": "{{cliSetting}} für die Orca-CLI setzen oder {{serverSetting}}, wenn orcad direkt gestartet wird.",
+      "walDirectorySettings": "{{cliSetting}} für die Manta-CLI setzen oder {{serverSetting}}, wenn orcad direkt gestartet wird.",
       "walLocalDirectory": "Ein privates, beschreibbares Verzeichnis auf einem dauerhaften lokalen Datenträger verwenden. In einem leeren Verzeichnis wird ein neues Profil angelegt.",
       "walSharedMemoryUnavailable": "Orca konnte den gemeinsam genutzten Speicher für das SQLite-WAL in {{directory}} nicht verwenden.",
       "walUnsupportedMounts": "Dies kann bei NFS-, SMB-, SSHFS- oder anderen FUSE-Einhängepunkten vorkommen und bedeutet nicht zwangsläufig, dass die Datenbank beschädigt ist.",
@@ -30216,7 +30216,7 @@
         "title": "Inline-Review, zurück an den Agenten"
       },
       "tile09": {
-        "title": "Orca CLI"
+        "title": "Manta CLI"
       },
       "tile10": {
         "title": "Für die Tastatur gemacht"

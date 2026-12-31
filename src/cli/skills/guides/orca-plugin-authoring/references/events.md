@@ -23,7 +23,7 @@ List each in `contributes.events` (`{ "on": "<event>" }`), with `main`, the `tru
 - `'tabs.contextChanged': { id: string }`
 - `theme: FrameTheme`: The `--orca-*` variables and the `light`/`dark` class on `<html>` already changed.
 - `'editor.document': EditorDocument`: Custom editors: a new document; `orca.document.onDidChange` is the usual way to listen.
-- `'editor.flush': undefined`: Custom editors: post pending edits before a save; Orca waits for a returned promise.
+- `'editor.flush': undefined`: Custom editors: post pending edits before a save; Manta waits for a returned promise.
 
 ## Components panel events (`on(event, handler)` from `orca`)
 

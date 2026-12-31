@@ -12,21 +12,15 @@ export function canStartOrcaServer(env: NodeJS.ProcessEnv): boolean {
   )
 }
 
-/** Linux installs the app's CLI as `orca-ide`: a bare `orca` there is often the screen reader. */
-export function appCliName(platform: NodeJS.Platform): string {
-  return platform === 'linux' ? 'orca-ide' : 'orca'
-}
-
 const NOT_AN_APP_CLI =
-  "This `orca` command isn't running from an installed Orca app. On a host Orca reaches over SSH, it belongs to that connection's server and can't start one of its own."
+  "This `manta` command isn't running from an installed Manta app. On a host Manta reaches over SSH, it belongs to that connection's server and can't start one of its own."
 
-export function serverOnlyServeMessage(platform: NodeJS.Platform): string {
-  return `${NOT_AN_APP_CLI} Install the Orca app on this machine and run \`${appCliName(platform)} serve\` from a plain login shell, or set ORCA_APP_EXECUTABLE to the Orca app executable.`
+export function serverOnlyServeMessage(): string {
+  return `${NOT_AN_APP_CLI} Install the Manta app on this machine and run \`manta serve\` from a plain login shell, or set ORCA_APP_EXECUTABLE to the Manta app executable.`
 }
 
-function serverOnlyServiceInstallMessage(platform: NodeJS.Platform): string {
-  const name = appCliName(platform)
-  return `Could not find the installed Orca app's \`${name}\` command on PATH. ${NOT_AN_APP_CLI} Install the Orca app on this machine, then run \`${name} serve service install\` from a plain login shell so the service uses the app's own profile, or pass --command <absolute path to the app's ${name}>.`
+function serverOnlyServiceInstallMessage(): string {
+  return `Could not find the installed Manta app's \`manta\` command on PATH. ${NOT_AN_APP_CLI} Install the Manta app on this machine, then run \`manta serve service install\` from a plain login shell so the service uses the app's own profile, or pass --command <absolute path to the app's manta>.`
 }
 
 function isVersionScopedDir(dir: string, userData: string): boolean {
@@ -65,22 +59,27 @@ export function resolveServiceCommand(
     if (isVersionScopedDir(dirname(explicit), userData)) {
       throw new RuntimeClientError(
         'invalid_argument',
-        `--command points at a launcher tied to one Orca version, which the next update replaces: ${explicit}. Pass the installed Orca app's \`${appCliName(deps.platform)}\` instead.`
+        `--command points at a launcher tied to one Manta version, which the next update replaces: ${explicit}. Pass the installed Manta app's \`manta\` instead.`
       )
     }
     return explicit
   }
-  const name = appCliName(deps.platform)
-  for (const dir of (deps.env.PATH ?? '').split(delimiter).filter(isAbsolute)) {
-    // Profile and AppImage launchers point at files that disappear with an update.
-    if (!isVersionScopedDir(dir, userData) && isExecutable(join(dir, name))) {
-      return join(dir, name)
+  const directories = (deps.env.PATH ?? '')
+    .split(delimiter)
+    .filter((dir) => isAbsolute(dir) && !isVersionScopedDir(dir, userData))
+  // Older Linux installs use orca-ide. Never run the system screen reader.
+  for (const name of ['manta', deps.platform === 'linux' ? 'orca-ide' : 'orca']) {
+    for (const dir of directories) {
+      const candidate = join(dir, name)
+      if (isExecutable(candidate)) {
+        return candidate
+      }
     }
   }
   throw new RuntimeClientError(
     'cli_not_found',
     canStartOrcaServer(deps.env)
-      ? `Could not find the \`${name}\` command on PATH. Install it from Orca Settings, or pass --command <absolute path>.`
-      : serverOnlyServiceInstallMessage(deps.platform)
+      ? `Could not find the \`manta\` command on PATH. Install it from Manta Settings, or pass --command <absolute path>.`
+      : serverOnlyServiceInstallMessage()
   )
 }

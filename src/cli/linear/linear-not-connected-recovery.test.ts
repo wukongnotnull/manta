@@ -30,7 +30,7 @@ describe('linear_not_connected recovery', () => {
     )
     // Run on the server: `local` overrides a pairing its shell inherits, and no binary name is assumed.
     expect(text).toContain('`linear connect --environment local`')
-    expect(text).not.toMatch(/orca(-ide)? linear connect/)
+    expect(text).not.toMatch(/(?:manta|orca(?:-ide)?) linear connect/)
     // The server's shell may differ from this one's, so no pipeline is printed for it.
     expect(text).not.toMatch(/printf|\$env:/)
   })

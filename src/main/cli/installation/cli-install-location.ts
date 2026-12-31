@@ -13,11 +13,12 @@ import {
   type AppImageExtractionOptions
 } from '../appimage/appimage-extracted-root'
 import { resolveGenerationStableLauncherPath } from '../appimage/appimage-generation-stable-launcher'
+import { getBundledLauncherPath } from '../packaged-assets/bundled-cli-launcher-path'
 import {
-  getBundledLauncherPath,
-  LINUX_CLI_COMMAND_NAME
-} from '../packaged-assets/bundled-cli-launcher-path'
-import { DEFAULT_MAC_COMMAND_PATH, DEV_COMMAND_NAME } from './cli-install-constants'
+  DEFAULT_MAC_COMMAND_PATH,
+  MANTA_COMMAND_NAME,
+  MANTA_DEV_COMMAND_NAME
+} from './cli-install-constants'
 import { ensureDevLauncher } from '../launchers/cli-dev-launcher'
 import type { CliInstallerOptions, InstallSpec } from './cli-installer-contracts'
 import {
@@ -69,9 +70,9 @@ export abstract class CliInstallLocation {
   protected get commandName(): string {
     if (!this.isPackaged && !this.commandPathOverride) {
       // Why: development builds must not claim the production shell command.
-      return DEV_COMMAND_NAME
+      return MANTA_DEV_COMMAND_NAME
     }
-    return this.platform === 'linux' ? LINUX_CLI_COMMAND_NAME : 'orca'
+    return MANTA_COMMAND_NAME
   }
 
   constructor(options: CliInstallerOptions = {}) {
@@ -92,7 +93,7 @@ export abstract class CliInstallLocation {
     const candidateMacPath = options.defaultMacCommandPath ?? DEFAULT_MAC_COMMAND_PATH
     this.macCommandPath = existsSync(dirname(candidateMacPath))
       ? candidateMacPath
-      : join(this.homePath, '.local', 'bin', 'orca')
+      : join(this.homePath, '.local', 'bin', MANTA_COMMAND_NAME)
     this.privilegedRunner = options.privilegedRunner ?? runMacPrivilegedCommand
     this.userPathReader = options.userPathReader ?? readWindowsUserPathRegistry
     this.userPathMutationReader =
@@ -185,7 +186,7 @@ export abstract class CliInstallLocation {
       if (!(await isExecutableFile(commandPath))) {
         continue
       }
-      // Orca terminals put the launcher's own dir first on PATH.
+      // Manta terminals put the launcher's own dir first on PATH.
       if (await isSameDirectoryEntry(commandPath, launcherPath)) {
         continue
       }
@@ -196,7 +197,7 @@ export abstract class CliInstallLocation {
           // Installing in the empty default slot can shadow this command without replacing it.
           continue
         }
-        // Match shell PATH precedence, including conflicts that shadow Orca.
+        // Match shell PATH precedence, including conflicts that shadow Manta.
         return commandPath
       }
     }
@@ -218,13 +219,19 @@ export abstract class CliInstallLocation {
 
     if (!this.isPackaged) {
       if (this.platform === 'darwin') {
-        return `/usr/local/bin/${DEV_COMMAND_NAME}`
+        return `/usr/local/bin/${MANTA_DEV_COMMAND_NAME}`
       }
       if (this.platform === 'linux') {
-        return join(this.homePath, '.local', 'bin', DEV_COMMAND_NAME)
+        return join(this.homePath, '.local', 'bin', MANTA_DEV_COMMAND_NAME)
       }
       if (this.platform === 'win32') {
-        return join(this.localAppDataPath, 'Programs', 'Orca Dev', 'bin', `${DEV_COMMAND_NAME}.cmd`)
+        return join(
+          this.localAppDataPath,
+          'Programs',
+          'Orca Dev',
+          'bin',
+          `${MANTA_DEV_COMMAND_NAME}.cmd`
+        )
       }
     }
 
@@ -234,7 +241,7 @@ export abstract class CliInstallLocation {
 
     if (this.platform === 'linux') {
       // Linux registration stays user-scoped; it has no privileged global install flow.
-      return join(this.homePath, '.local', 'bin', LINUX_CLI_COMMAND_NAME)
+      return join(this.homePath, '.local', 'bin', MANTA_COMMAND_NAME)
     }
 
     if (this.platform === 'win32') {

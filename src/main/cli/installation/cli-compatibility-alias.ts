@@ -1,9 +1,10 @@
 import { unlink } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import type { CliInstallStatus } from '../../../shared/cli/cli-install-types'
-import { MANTA_COMMAND_NAME, MANTA_DEV_COMMAND_NAME } from './cli-install-constants'
+import { LINUX_CLI_COMMAND_NAME } from '../packaged-assets/bundled-cli-launcher-path'
+import { DEV_COMMAND_NAME } from './cli-install-constants'
 
-export type CompanionMantaAliasContext = {
+export type CompatibilityAliasContext = {
   platform: NodeJS.Platform
   isPackaged: boolean
   commandPathOverride: string | null
@@ -17,7 +18,7 @@ export type CompanionMantaAliasContext = {
   installWindowsWrapper: (commandPath: string, launcherPath: string) => Promise<void>
 }
 
-export function resolveCompanionMantaCommandPath(args: {
+export function resolveCompatibilityCommandPath(args: {
   platform: NodeJS.Platform
   isPackaged: boolean
   commandPathOverride: string | null
@@ -27,21 +28,25 @@ export function resolveCompanionMantaCommandPath(args: {
     return null
   }
   if (args.platform === 'darwin' || args.platform === 'linux') {
-    const aliasName = args.isPackaged ? MANTA_COMMAND_NAME : MANTA_DEV_COMMAND_NAME
+    const aliasName = !args.isPackaged
+      ? DEV_COMMAND_NAME
+      : args.platform === 'linux'
+        ? LINUX_CLI_COMMAND_NAME
+        : 'orca'
     const aliasPath = join(dirname(args.primaryCommandPath), aliasName)
     return aliasPath === args.primaryCommandPath ? null : aliasPath
   }
   if (args.platform === 'win32' && !args.isPackaged) {
-    const aliasPath = join(dirname(args.primaryCommandPath), `${MANTA_DEV_COMMAND_NAME}.cmd`)
+    const aliasPath = join(dirname(args.primaryCommandPath), `${DEV_COMMAND_NAME}.cmd`)
     return aliasPath === args.primaryCommandPath ? null : aliasPath
   }
   return null
 }
 
-export async function syncCompanionMantaAliasOnInstall(
-  context: CompanionMantaAliasContext
+export async function syncCompatibilityAliasOnInstall(
+  context: CompatibilityAliasContext
 ): Promise<void> {
-  const aliasPath = resolveCompanionMantaCommandPath(context)
+  const aliasPath = resolveCompatibilityCommandPath(context)
   if (!aliasPath) {
     return
   }
@@ -58,7 +63,7 @@ export async function syncCompanionMantaAliasOnInstall(
     }
 
     const aliasStatus = await context.inspectWindowsWrapper(aliasPath, context.launcherPath)
-    if (aliasStatus.state === 'installed' || aliasStatus.state === 'conflict') {
+    if (aliasStatus.state !== 'not_installed') {
       return
     }
     await context.installWindowsWrapper(aliasPath, context.launcherPath)
@@ -70,10 +75,10 @@ export async function syncCompanionMantaAliasOnInstall(
   }
 }
 
-export async function removeCompanionMantaAliasOnRemove(
-  context: CompanionMantaAliasContext
+export async function removeCompatibilityAliasOnRemove(
+  context: CompatibilityAliasContext
 ): Promise<void> {
-  const aliasPath = resolveCompanionMantaCommandPath(context)
+  const aliasPath = resolveCompatibilityCommandPath(context)
   if (!aliasPath) {
     return
   }

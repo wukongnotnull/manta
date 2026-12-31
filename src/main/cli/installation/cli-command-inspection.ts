@@ -3,7 +3,7 @@ import { lstat, readFile, readlink } from 'node:fs/promises'
 import { basename, dirname, resolve } from 'node:path'
 import type { CliInstallMethod, CliInstallStatus } from '../../../shared/cli/cli-install-types'
 import { isAppImageExtractedLauncherPath } from '../appimage/appimage-extracted-root'
-import { DEV_COMMAND_NAME, DEV_LAUNCHER_DIR } from './cli-install-constants'
+import { DEV_COMMAND_NAME, MANTA_DEV_COMMAND_NAME, DEV_LAUNCHER_DIR } from './cli-install-constants'
 import {
   buildWindowsForwarder,
   extractManagedUnixLauncherTarget
@@ -15,7 +15,12 @@ import { isPathInsideOrEqual, samePathEntry } from '../command-paths/cli-install
 import { extractLegacyAppImageCliWrapperTarget } from '../appimage/legacy-appimage-cli-wrapper'
 
 // Match after-install.sh's electron-builder name variants when reclaiming packaged launchers.
-const PACKAGED_LINUX_LAUNCHER_DIRECTORIES = ['/opt/Orca', '/opt/orca-ide', '/opt/orca']
+const PACKAGED_LINUX_LAUNCHER_DIRECTORIES = [
+  '/opt/Manta',
+  '/opt/Orca',
+  '/opt/orca-ide',
+  '/opt/orca'
+]
 
 export class CliCommandInspection extends CliInstallLocation {
   protected async inspectSymlink(
@@ -44,7 +49,7 @@ export class CliCommandInspection extends CliInstallLocation {
               supported: true,
               state: 'stale',
               currentTarget: managedTarget,
-              detail: `${commandPath} contains an older Orca launcher.`
+              detail: `${commandPath} contains an older Manta launcher.`
             })
           }
         }
@@ -56,7 +61,7 @@ export class CliCommandInspection extends CliInstallLocation {
           supported: true,
           state: 'conflict',
           currentTarget: null,
-          detail: `${commandPath} exists but is not an Orca symlink.`
+          detail: `${commandPath} exists but is not a Manta symlink.`
         })
       }
 
@@ -95,8 +100,8 @@ export class CliCommandInspection extends CliInstallLocation {
         detail: isInstalled
           ? `Registered at ${commandPath}.`
           : isManagedStaleTarget
-            ? `${commandPath} points to an older Orca launcher.`
-            : `${commandPath} points to a non-Orca launcher.`
+            ? `${commandPath} points to an older Manta launcher.`
+            : `${commandPath} points to a non-Manta launcher.`
       })
     } catch (error) {
       if (isMissingError(error)) {
@@ -107,7 +112,7 @@ export class CliCommandInspection extends CliInstallLocation {
           supported: true,
           state: 'not_installed',
           currentTarget: null,
-          detail: `Register ${commandPath} to use Orca from the terminal.`
+          detail: `Register ${commandPath} to use Manta from the terminal.`
         })
       }
       throw error
@@ -120,7 +125,12 @@ export class CliCommandInspection extends CliInstallLocation {
       return true
     }
 
-    if (basename(resolvedTarget) !== expectedName) {
+    // A previous registration may point both names at the original launcher.
+    const previous = expectedName === 'manta-dev' ? DEV_COMMAND_NAME : 'orca'
+    const isPreviousLauncher =
+      (expectedName === 'manta' || expectedName === MANTA_DEV_COMMAND_NAME) &&
+      basename(resolvedTarget) === previous
+    if (basename(resolvedTarget) !== expectedName && !isPreviousLauncher) {
       return false
     }
 
@@ -130,6 +140,9 @@ export class CliCommandInspection extends CliInstallLocation {
     }
 
     if (this.platform === 'darwin') {
+      if (isPreviousLauncher && dirname(resolvedTarget) !== dirname(launcherPath)) {
+        return false
+      }
       // Why: reclaim symlinks to an older Orca.app launcher, but never replace arbitrary user-owned symlinks.
       return /(?:^|[/\\])[^/\\]+\.app[/\\]Contents[/\\]Resources[/\\]bin[/\\][^/\\]+$/.test(
         resolvedTarget
@@ -159,7 +172,11 @@ export class CliCommandInspection extends CliInstallLocation {
     resolvedTarget: string,
     packagedLauncherName: string
   ): boolean {
-    if (![packagedLauncherName, DEV_COMMAND_NAME].includes(basename(resolvedTarget))) {
+    if (
+      ![packagedLauncherName, DEV_COMMAND_NAME, MANTA_DEV_COMMAND_NAME].includes(
+        basename(resolvedTarget)
+      )
+    ) {
       return false
     }
 
@@ -205,7 +222,7 @@ export class CliCommandInspection extends CliInstallLocation {
           supported: true,
           state: 'conflict',
           currentTarget: null,
-          detail: `${commandPath} exists but is not an Orca launcher script.`
+          detail: `${commandPath} exists but is not a Manta launcher script.`
         })
       }
 
@@ -244,7 +261,7 @@ export class CliCommandInspection extends CliInstallLocation {
           supported: true,
           state: 'not_installed',
           currentTarget: null,
-          detail: `Register ${commandPath} to use Orca from Command Prompt or PowerShell.`
+          detail: `Register ${commandPath} to use Manta from Command Prompt or PowerShell.`
         })
       }
       throw error
