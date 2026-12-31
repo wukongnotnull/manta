@@ -124,19 +124,27 @@ export function AgentCatalogRow({
   const mutedRow = !isEnabled || (!isDetected && !opensAs?.cliMissing)
   return (
     <div ref={rowRef} className="@container/agent-row py-1">
-      {/* Clicking the row's empty space expands it; its controls and the name button handle their own clicks. */}
       <div
         className="-mx-2 flex cursor-pointer flex-wrap items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-control-ghost-hover"
         onClick={(event) => {
           const target = event.target
-          // React bubbles clicks from the portaled menu here too; only the row's own empty space toggles.
+          // React also bubbles clicks from the portaled menu.
           if (
-            target instanceof Element &&
-            event.currentTarget.contains(target) &&
-            !target.closest('button, a, input, [data-agent-command]')
+            !(target instanceof Element) ||
+            !event.currentTarget.contains(target) ||
+            target.closest('button, a, input')
           ) {
-            toggleOpen()
+            return
           }
+          const selection = event.currentTarget.ownerDocument.getSelection()
+          if (
+            selection &&
+            !selection.isCollapsed &&
+            event.currentTarget.contains(selection.anchorNode)
+          ) {
+            return
+          }
+          toggleOpen()
         }}
       >
         <div className="flex shrink-0 items-center gap-2">
@@ -206,7 +214,7 @@ export function AgentCatalogRow({
                   event.clipboardData.setData('text/plain', command)
                 }}
                 className={cn(
-                  'mt-1 cursor-text truncate font-mono text-2xs text-muted-foreground',
+                  'mt-1 truncate font-mono text-2xs text-muted-foreground',
                   !isEnabled && 'opacity-60'
                 )}
               >
@@ -215,7 +223,7 @@ export function AgentCatalogRow({
                     {defaultCmd}
                   </span>
                 ) : null}
-                <span className="select-all">{command}</span>
+                <span className="select-text">{command}</span>
                 {envSummary && (
                   <span className="ml-1.5 text-foreground/60 select-none">{envSummary}</span>
                 )}
