@@ -119,6 +119,7 @@ export function PluginDetailPage({
     managedByTeams: pluginEntryManagingTeams(entry),
     execution: model.execution,
     manifest: model.manifest,
+    skillsOnly: plugin?.skillsOnly,
     // Why null without a release or host types: an empty list would read as "no translations".
     types: plugin ? (plugin.types ?? null) : listing?.release ? entry.types : null
   })
@@ -339,7 +340,7 @@ export function PluginDetailPage({
           {controls ? controls.more : null}
         </div>
       </div>
-      {publisherNotice !== 'none' && !(action.consent && publisherNotice === 'code') ? (
+      {publisherNotice !== 'none' && !(action.consent && publisherNotice !== 'translations') ? (
         // Why above the consent: it is part of the install decision, read before the access list.
         <div className="mt-4">
           <PluginNotOfficialWarning

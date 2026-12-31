@@ -124,6 +124,7 @@ export type PluginHostListEntry = {
   hasWorker: boolean
   /** The MCP servers its manifest adds, each with its URL or command line. Absent on older hosts. */
   skills?: readonly ExtensionSkillListing[]
+  skillsOnly?: boolean
   mcpServers?: { name: string; detail: string }[]
   vmRecipes?: {
     id: string

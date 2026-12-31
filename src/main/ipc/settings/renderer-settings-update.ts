@@ -19,6 +19,7 @@ export function sanitizeRendererSettingsUpdate(
   // Account configuration must stop old writers and commit through the host account operation.
   delete sanitizedArgs.antigravityChatAuth
   delete sanitizedArgs.pluginConsents
+  delete sanitizedArgs.extensionSkillApprovals
   delete sanitizedArgs.disabledPlugins
   delete sanitizedArgs.pluginExternalHostGrants
   // Main-owned: frozen rollout cohorts and one-shot stamps are written only on load.

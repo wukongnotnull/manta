@@ -24,6 +24,17 @@ type ExecutionSubject = {
   contributes: Partial<Record<PluginContributionPoint, readonly unknown[]>>
 }
 
+export function isSkillOnlyExtension(manifest: ExecutionSubject): boolean {
+  return (
+    manifest.main === undefined &&
+    manifest.capabilities.length === 0 &&
+    Boolean(manifest.contributes.skills?.length) &&
+    PLUGIN_CONTRIBUTION_POINTS.every(
+      (point) => point === 'skills' || !manifest.contributes[point]?.length
+    )
+  )
+}
+
 function rank(profile: PluginExecutionProfile): number {
   return PLUGIN_EXECUTION_PROFILES.indexOf(profile)
 }

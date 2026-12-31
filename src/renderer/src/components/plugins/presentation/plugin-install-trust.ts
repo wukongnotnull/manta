@@ -19,6 +19,7 @@ export type PluginInstallTrustKind =
   | 'theme'
   | 'content'
   | 'translations'
+  | 'skills'
   | 'code'
   | 'git'
   | 'local-folder'
@@ -64,14 +65,7 @@ export function catalogInstallTrustPrompt(
   // Why the listing id: catalog installs are keyed by it, so it is the publisher Orca installs as.
   const publisher = splitQualifiedPluginKey(listing.pluginKey)?.publisher ?? null
   const themed = THEME_POINTS.some((point) => manifest.contributes[point].length > 0)
-  const kind: PluginInstallTrustKind =
-    notice === 'code'
-      ? 'code'
-      : notice === 'translations'
-        ? 'translations'
-        : themed
-          ? 'theme'
-          : 'content'
+  const kind: PluginInstallTrustKind = notice !== 'none' ? notice : themed ? 'theme' : 'content'
   return {
     kind,
     trustee:

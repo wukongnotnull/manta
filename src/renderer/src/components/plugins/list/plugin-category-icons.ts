@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   HardDrives as Server,
   Robot as Bot,
   Code,
@@ -38,6 +39,7 @@ export const PLUGIN_CATEGORY_ICONS: Readonly<Record<string, LucideIcon>> = {
   'icon-themes': Shapes,
   editors: FilePen,
   'file-viewers': FilePen,
+  skills: BookOpen,
   commands: Terminal,
   keybindings: Keyboard,
   panels: PanelRight,

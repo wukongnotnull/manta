@@ -8,6 +8,7 @@ export type PluginListProjectionContext = Pick<
     options: Pick<
       PluginService['options'],
       | 'getPluginConsents'
+      | 'getExtensionSkillApprovals'
       | 'getDisabledPlugins'
       | 'getPluginKillListEntry'
       | 'getCatalogManagingTeams'

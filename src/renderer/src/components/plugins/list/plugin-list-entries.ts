@@ -1,3 +1,4 @@
+import { PLUGIN_CONTRIBUTION_SUMMARY_LIMIT } from '../../../../../shared/plugins/contributions/plugin-contribution-summary'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import type {
   PluginMarketplaceHostListing,
@@ -55,6 +56,21 @@ export type PluginListEntry = {
   /** Listed by (and if installed, installed from) the official or community catalog, so a public
    *  install count may show. Never for dev, local or Git installs. */
   installCountEligible?: boolean
+}
+
+export function isSkillsEntry(entry: Pick<PluginListEntry, 'installed' | 'listing'>): boolean {
+  if (entry.installed) {
+    return entry.installed.skillsOnly === true
+  }
+  const release = entry.listing?.release
+  const summary = release?.contributes
+  return (
+    release?.execution === 'declarative' &&
+    !release.capabilities?.length &&
+    !!summary?.length &&
+    summary.length < PLUGIN_CONTRIBUTION_SUMMARY_LIMIT &&
+    summary.every((item) => item.kind === 'skills')
+  )
 }
 
 export type PluginVerifiedSource =

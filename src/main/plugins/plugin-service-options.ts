@@ -1,3 +1,4 @@
+import type { PluginSystemSettings } from '../../shared/plugins/plugin-system-settings'
 import type { PluginWorkerFactory } from './workers/worker-supervision/plugin-worker-startup'
 import type { KeybindingOverrides } from '../../shared/keybindings/types'
 import type {
@@ -17,6 +18,7 @@ export type PluginServiceOptions = {
   getRequiredPlugins?: () => readonly string[] | undefined
   getCatalogManagingTeams?: (source: { url: string; ref: string }) => string[] | undefined
   getPluginConsents: () => Record<string, string>
+  getExtensionSkillApprovals?: () => PluginSystemSettings['extensionSkillApprovals']
   getDevPluginPaths: () => string[]
   getKeybindings?: () => KeybindingOverrides
   getFloatingWorkspaceShortcutsActive?: () => boolean

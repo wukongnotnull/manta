@@ -15,6 +15,8 @@ function kindLabel(kind: PluginFilterKind, t: Translate = translate): string {
       return t('auto.components.settings.PluginFilterPopover.icons', 'Icons')
     case 'editors':
       return t('auto.components.settings.PluginFilterPopover.editors', 'Editors')
+    case 'skills':
+      return t('extensionSkills.category', 'Agent skills')
     case 'commands':
       return t('auto.components.settings.PluginFilterPopover.commands', 'Commands & panels')
     case 'machines':

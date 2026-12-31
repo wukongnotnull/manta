@@ -10,6 +10,7 @@ import {
 import type { Store } from '../../persistence/loading-store/store'
 import type { PluginService } from '../plugin-service'
 import type { PluginConsentRequest } from '../../../shared/plugins/approval/plugin-consent-request'
+import { verifiedExtensionSkills } from '../contributions/extension-skill-sync-service'
 import { verifyDeclarativePluginContent } from '../artifacts/plugin-declarative-content-integrity'
 import { isRequiredTeamPluginInstall } from '../installation/plugin-team-install-policy'
 
@@ -38,10 +39,20 @@ export async function applyPluginConsent(input: PluginConsentInput): Promise<voi
   if (input.decision === 'approve' && plugin.consentFingerprint !== input.reviewedFingerprint) {
     throw new Error(`plugin ${pluginKey} changed since its permissions were reviewed`)
   }
+  let skillDigests: Record<string, string> | undefined
   if (input.decision === 'approve') {
     // Why: IPC and serve callers can bypass the renderer dialog, so main must
     // prove every declarative byte is still reviewable before enabling it.
-    await verifyDeclarativePluginContent(plugin)
+    if (plugin.manifest.contributes.skills.length) {
+      const identities = await verifiedExtensionSkills(plugin)
+      if (!identities) {
+        throw new Error('Could not verify extension skills')
+      }
+      skillDigests = Object.fromEntries(identities)
+    } else {
+      await verifyDeclarativePluginContent(plugin)
+      skillDigests = {}
+    }
   }
   const required = input.teamRequirementStillApplies
   if (required) {
@@ -61,19 +72,23 @@ export async function applyPluginConsent(input: PluginConsentInput): Promise<voi
       ) {
         return false
       }
-      writePluginConsent(input, plugin.consentFingerprint)
+      writePluginConsent(input, plugin.consentFingerprint, skillDigests)
       return true
     })
     if (!approved) {
       return
     }
   } else {
-    writePluginConsent(input, plugin.consentFingerprint)
+    writePluginConsent(input, plugin.consentFingerprint, skillDigests)
   }
   await pluginService.reconcileActivationState()
 }
 
-function writePluginConsent(input: PluginConsentInput, fingerprint: string): void {
+function writePluginConsent(
+  input: PluginConsentInput,
+  fingerprint: string,
+  skillDigests?: Record<string, string>
+): void {
   const { store, pluginKey } = input
   const settings = store.getSettings()
   const disabled = new Set(normalizePluginIdList(settings.disabledPlugins))
@@ -89,7 +104,18 @@ function writePluginConsent(input: PluginConsentInput, fingerprint: string): voi
   // Why every window, the clicking one too: its store never applied this write itself, and
   // theme resolution reads `disabledPlugins` from it.
   store.updateSettings(
-    { disabledPlugins: [...disabled], pluginConsents: consents },
+    {
+      disabledPlugins: [...disabled],
+      pluginConsents: consents,
+      ...(skillDigests
+        ? {
+            extensionSkillApprovals: {
+              ...settings.extensionSkillApprovals,
+              [pluginKey]: { fingerprint, digests: skillDigests }
+            }
+          }
+        : {})
+    },
     { notifyListeners: true }
   )
 }
@@ -119,7 +145,12 @@ export function revokePluginConsent(input: {
     return async () => undefined
   }
   delete consents[pluginKey]
-  store.updateSettings({ pluginConsents: consents }, { notifyListeners: true })
+  const extensionSkillApprovals = { ...store.getSettings().extensionSkillApprovals }
+  delete extensionSkillApprovals[pluginKey]
+  store.updateSettings(
+    { pluginConsents: consents, extensionSkillApprovals },
+    { notifyListeners: true }
+  )
   return () => pluginService.reconcileActivationState()
 }
 

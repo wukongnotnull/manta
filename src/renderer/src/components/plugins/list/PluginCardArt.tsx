@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   Cpu,
   File,
   FileCode,
@@ -260,6 +261,7 @@ export function PluginCardArt({
   fileType,
   palettes,
   tintKey,
+  skillsOnly = false,
   shortcut = null,
   fill = false
 }: {
@@ -267,6 +269,7 @@ export function PluginCardArt({
   fileType: string | null
   palettes: readonly PluginArtPalette[]
   /** The plugin's first shortcut, so keycap art shows its own keys. */
+  skillsOnly?: boolean
   shortcut?: string | null
   /** Fill a sized parent (the page hero) instead of setting its own 16:10 height. */
   fill?: boolean
@@ -283,18 +286,19 @@ export function PluginCardArt({
     art = <SyntaxArt fileType={fileType} />
   } else if (types.includes('icon-theme')) {
     art = <IconThemeArt />
-  } else if (types.includes('instructions')) {
+  } else if (types.includes('instructions') && !skillsOnly) {
     art = <KeycapArt shortcut={shortcut} />
   } else if (types.includes('interface-language')) {
     art = <LanguageArt />
   } else if (types.includes('app-theme') || types.includes('terminal-theme')) {
     art = <ThemeOutlineArt seed={seed} />
   } else {
+    const Icon = skillsOnly ? BookOpen : Puzzle
     // Why a glyph, not initials: letters on a blank tile read as an empty listing.
     art = (
       <div className="absolute inset-0 flex items-center justify-center">
         <span className="flex size-16 items-center justify-center rounded-2xl border border-border bg-background text-muted-foreground shadow-xs">
-          <Puzzle className="size-7" style={{ color: seed.ink }} />
+          <Icon className="size-7" style={{ color: seed.ink }} />
         </span>
       </div>
     )

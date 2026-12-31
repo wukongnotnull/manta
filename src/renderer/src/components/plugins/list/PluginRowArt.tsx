@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   Command,
   Cpu,
   FileCode,
@@ -12,7 +13,7 @@ import {
 } from '@phosphor-icons/react'
 import { cn } from '@/lib/class-names'
 import type { PluginCatalogType } from '../../../../../shared/plugins/catalog/plugin-catalog-release'
-import type { PluginListEntry } from './plugin-list-entries'
+import { isSkillsEntry, type PluginListEntry } from './plugin-list-entries'
 
 const TYPE_ICON: Record<PluginCatalogType, typeof Palette> = {
   'app-theme': Palette,
@@ -99,7 +100,7 @@ export function PluginRowArt({
   size?: 'row' | 'page'
 }): React.JSX.Element {
   const type = rowType(entry)
-  const Icon = type ? TYPE_ICON[type] : Puzzle
+  const Icon = isSkillsEntry(entry) ? BookOpen : type ? TYPE_ICON[type] : Puzzle
   return (
     <div
       aria-hidden="true"

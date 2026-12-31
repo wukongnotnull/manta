@@ -1,5 +1,11 @@
 {
   "extensionSkills": {
+    "category": "Habilidades de agentes",
+    "added": "Adicionada",
+    "modified": "Modificada",
+    "unchanged": "Sem alterações",
+    "unknown": "Comparação indisponível",
+    "trust": "As instruções das habilidades podem orientar ações dos agentes em vários projetos. Use apenas habilidades de fontes confiáveis.",
     "adds": "Adiciona habilidades de agente",
     "warning": "Instala habilidades neste host. As instruções podem orientar os agentes em todos os projetos. Habilidades novas ou alteradas exigem aprovação.",
     "label": "Habilidade de agente",

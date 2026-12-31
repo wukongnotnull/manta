@@ -1,5 +1,11 @@
 {
   "extensionSkills": {
+    "category": "Compétences des agents",
+    "added": "Ajoutée",
+    "modified": "Modifiée",
+    "unchanged": "Inchangée",
+    "unknown": "Comparaison indisponible",
+    "trust": "Les instructions des compétences peuvent guider les actions des agents dans plusieurs projets. Utilisez uniquement des compétences de sources fiables.",
     "adds": "Ajoute des compétences aux agents",
     "warning": "Installe des compétences sur cet hôte. Leurs instructions peuvent orienter les agents dans tous les projets. Toute compétence nouvelle ou modifiée nécessite une approbation.",
     "label": "Compétence d’agent",

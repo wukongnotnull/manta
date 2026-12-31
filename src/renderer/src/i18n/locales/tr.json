@@ -1,5 +1,11 @@
 {
   "extensionSkills": {
+    "category": "Ajan becerileri",
+    "added": "Eklendi",
+    "modified": "Değiştirildi",
+    "unchanged": "Değişmedi",
+    "unknown": "Karşılaştırma yapılamıyor",
+    "trust": "Beceri talimatları, ajanların farklı projelerdeki eylemlerini yönlendirebilir. Yalnızca güvendiğiniz kaynaklardan gelen becerileri kullanın.",
     "adds": "Aracı becerileri ekler",
     "warning": "Becerileri bu ana makineye yükler. Talimatları tüm projelerde aracı eylemlerini yönlendirebilir. Yeni veya değiştirilen beceriler için onay gerekir.",
     "label": "Aracı becerisi",

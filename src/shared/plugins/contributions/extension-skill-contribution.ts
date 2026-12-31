@@ -67,6 +67,7 @@ export type ExtensionSkillIssue =
 
 export type ExtensionSkillListing = {
   issue?: ExtensionSkillIssue
+  change?: 'added' | 'modified' | 'unchanged' | 'unknown'
   name: string
   path: string
   description?: string

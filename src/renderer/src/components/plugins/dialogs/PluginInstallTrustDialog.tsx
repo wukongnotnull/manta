@@ -47,6 +47,11 @@ function trustBody(prompt: PluginInstallTrustPrompt, t: Translate = translate): 
         'This translation is from {{value0}}, not Orca. Translations can change any text in Orca, so only install them from authors you trust.',
         { value0 }
       )
+    case 'skills':
+      return t(
+        'extensionSkills.trust',
+        'Skill instructions can guide agent actions across projects. Only use skills from sources you trust.'
+      )
     case 'code':
       return t(
         'auto.components.settings.PluginInstallTrustDialog.code',

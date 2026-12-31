@@ -1,5 +1,11 @@
 {
   "extensionSkills": {
+    "category": "Agent skills",
+    "added": "Added",
+    "modified": "Modified",
+    "unchanged": "Unchanged",
+    "unknown": "Comparison unavailable",
+    "trust": "Skill instructions can guide agent actions across projects. Only use skills from sources you trust.",
     "adds": "Adds agent skills",
     "warning": "Installs skills on this host. Their instructions can guide agent actions across projects. New or changed skills require approval.",
     "label": "Agent skill",

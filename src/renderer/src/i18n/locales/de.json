@@ -1,5 +1,11 @@
 {
   "extensionSkills": {
+    "category": "Agentenfähigkeiten",
+    "added": "Hinzugefügt",
+    "modified": "Geändert",
+    "unchanged": "Unverändert",
+    "unknown": "Kein Vergleich möglich",
+    "trust": "Anweisungen in Fähigkeiten können Aktionen von Agenten projektübergreifend beeinflussen. Verwende nur Fähigkeiten aus vertrauenswürdigen Quellen.",
     "adds": "Fügt Agentenfähigkeiten hinzu",
     "warning": "Installiert Fähigkeiten auf diesem Host. Ihre Anweisungen können Agenten in allen Projekten steuern. Neue oder geänderte Fähigkeiten erfordern eine Genehmigung.",
     "label": "Agentenfähigkeit",

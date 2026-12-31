@@ -14,6 +14,8 @@ export type PluginSystemSettings = {
    *  crossing either trust boundary re-prompts before code runs. Absent key =
    *  never consented. */
   pluginConsents: Record<string, string>
+  /** Display-only comparison against the last approval, including skills with local conflicts. */
+  extensionSkillApprovals?: Record<string, { fingerprint: string; digests: Record<string, string> }>
   /** Local directories loaded as dev-mode plugins (manifest hot-reload). */
   devPluginPaths: string[]
   /** Built-in action ids the person keeps for Orca: no plugin command runs in their place. */

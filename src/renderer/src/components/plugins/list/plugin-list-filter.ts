@@ -1,5 +1,5 @@
 import type { PluginCatalogType } from '../../../../../shared/plugins/catalog/plugin-catalog-types'
-import type { PluginListEntry } from './plugin-list-entries'
+import { isSkillsEntry, type PluginListEntry } from './plugin-list-entries'
 
 /** Narrowing the list by kind and by catalog; empty sets mean "any". */
 export type PluginListFilter = {
@@ -49,6 +49,7 @@ const PLUGIN_FILTER_KINDS = [
   'translations',
   'icons',
   'editors',
+  'skills',
   'commands',
   'machines',
   'games'
@@ -74,11 +75,22 @@ const KIND_BY_TYPE: Readonly<Record<PluginCatalogType, PluginFilterKind>> = {
 /** The filter kinds one plugin belongs to: known kinds, or the raw category when unmapped.
  *  Without catalog categories (local, dev, bundled) its contributed types decide. */
 export function pluginFilterKinds(
-  entry: Pick<PluginListEntry, 'categories'> & Partial<Pick<PluginListEntry, 'types'>>
+  entry: Pick<PluginListEntry, 'categories'> &
+    Partial<Pick<PluginListEntry, 'types' | 'installed' | 'listing'>>
 ): Set<string> {
   const kinds = new Set<string>()
+  const onlySkills = isSkillsEntry({
+    installed: entry.installed ?? null,
+    listing: entry.listing ?? null
+  })
+  if (onlySkills) {
+    kinds.add('skills')
+  }
   for (const category of entry.categories) {
-    if (!NON_KIND_CATEGORIES.has(category)) {
+    if (
+      !NON_KIND_CATEGORIES.has(category) &&
+      !(onlySkills && KIND_BY_CATEGORY[category] === 'commands')
+    ) {
       kinds.add(KIND_BY_CATEGORY[category] ?? category)
     }
   }
@@ -86,6 +98,12 @@ export function pluginFilterKinds(
     for (const type of entry.types ?? []) {
       kinds.add(KIND_BY_TYPE[type])
     }
+  }
+  if (
+    entry.installed?.skills?.length ||
+    entry.listing?.release?.contributes?.some((item) => item.kind === 'skills')
+  ) {
+    kinds.add('skills')
   }
   return kinds
 }

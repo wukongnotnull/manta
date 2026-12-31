@@ -15,6 +15,8 @@ export function clearRemovedPluginSettings(
   const settings = store.getSettings()
   const consents = { ...settings.pluginConsents }
   delete consents[pluginKey]
+  const extensionSkillApprovals = { ...settings.extensionSkillApprovals }
+  delete extensionSkillApprovals[pluginKey]
   const pluginExternalHostGrants = { ...settings.pluginExternalHostGrants }
   delete pluginExternalHostGrants[pluginKey]
   const disabledPlugins = [
@@ -24,6 +26,7 @@ export function clearRemovedPluginSettings(
   store.updateSettings(
     {
       pluginConsents: consents,
+      extensionSkillApprovals,
       disabledPlugins,
       pluginExternalHostGrants,
       ...pluginThemeSettingsAfterRemoval(settings, pluginKey),

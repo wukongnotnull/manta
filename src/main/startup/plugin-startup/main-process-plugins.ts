@@ -146,6 +146,7 @@ export async function initializeMainProcessPlugins(
       getRequiredPlugins: getRequiredTeamPlugins,
       getCatalogManagingTeams: (source) =>
         getCatalogManagingTeams(source, getActiveTeamCapabilities()),
+      getExtensionSkillApprovals: () => store.getSettings().extensionSkillApprovals,
       getPluginConsents: () => normalizePluginConsents(store.getSettings().pluginConsents),
       getDevPluginPaths: () => normalizePluginIdList(store.getSettings().devPluginPaths),
       getKeybindings: () => core.keybindings?.getOverrides() ?? {},

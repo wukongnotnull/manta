@@ -98,6 +98,7 @@ export async function listInstalledPluginsWhileDisabled(input: {
     activationError: () => null,
     captureLog: () => () => {},
     options: {
+      getExtensionSkillApprovals: () => input.settings.extensionSkillApprovals,
       getPluginConsents: () => normalizePluginConsents(input.settings.pluginConsents),
       getDisabledPlugins: () => normalizePluginIdList(input.settings.disabledPlugins),
       getPluginKillListEntry: (pluginKey) =>

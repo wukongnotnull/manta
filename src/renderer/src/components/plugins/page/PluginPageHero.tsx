@@ -4,7 +4,7 @@ import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-own
 import type { PluginHostImages } from '../../../../../shared/plugins/images/plugin-image-url'
 import { useTranslate } from '@/i18n/use-translate'
 import { PluginCardArt, type PluginArtPalette } from '../list/PluginCardArt'
-import type { PluginListEntry } from '../list/plugin-list-entries'
+import { isSkillsEntry, type PluginListEntry } from '../list/plugin-list-entries'
 import { pluginArtShortcut, pluginArtTypes } from '../list/PluginRowArt'
 import { Button } from '../../ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../../ui/dialog'
@@ -36,6 +36,7 @@ export function PluginPageHero({
       ) : (
         <PluginCardArt
           types={pluginArtTypes(entry)}
+          skillsOnly={isSkillsEntry(entry)}
           shortcut={pluginArtShortcut(entry)}
           fileType={entry.listing?.release?.fileTypes?.[0] ?? null}
           palettes={palettes}

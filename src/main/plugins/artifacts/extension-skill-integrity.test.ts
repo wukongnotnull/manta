@@ -1,3 +1,4 @@
+import { extensionSkillChanges } from '../contributions/extension-skill-listings'
 import { mkdtemp, mkdir, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -147,4 +148,40 @@ describe('extension skill artifact validation and declarative content binding', 
     const missing = await readExtensionSkillIdentities(rootDir, manifest)
     expect(missing).toBeNull()
   })
+})
+
+it('compares each verified skill with the approved files and never trusts an unrelated baseline', async () => {
+  const skills = ['review', 'notes', 'draft'].map((name) => ({ name, path: `skills/${name}` }))
+  const { rootDir, manifest } = await makeExtensionFixture(skills)
+  for (const { path } of skills) {
+    await mkdir(join(rootDir, path), { recursive: true })
+    await writeFile(join(rootDir, path, 'SKILL.md'), 'Use guide.md')
+    await writeFile(join(rootDir, path, 'guide.md'), 'original')
+  }
+  const before = await readExtensionSkillIdentities(rootDir, manifest)
+  if (!before) {
+    throw new Error('Missing skill identities')
+  }
+  const approval = {
+    fingerprint: 'old',
+    digests: Object.fromEntries([...before].filter(([key]) => key !== 'draft'))
+  }
+  await writeFile(join(rootDir, 'skills/review/guide.md'), 'updated')
+  const reviewed = await hashDeclarativePluginContent(rootDir, manifest, true)
+  if (!reviewed.ok) {
+    throw new Error(reviewed.error)
+  }
+  const extension = {
+    rootDir,
+    manifest,
+    pluginKey: 'local.acme-workflows',
+    isDev: true,
+    contentHash: null,
+    consentFingerprint: 'new',
+    consentContentHash: reviewed.hash
+  }
+  const compare = async (fingerprint: string) =>
+    Object.fromEntries(await extensionSkillChanges(extension, fingerprint, approval))
+  expect(await compare('old')).toEqual({ review: 'modified', notes: 'unchanged', draft: 'added' })
+  expect(await compare('other')).toEqual({ review: 'unknown', notes: 'unknown', draft: 'unknown' })
 })

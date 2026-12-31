@@ -1,6 +1,7 @@
 import type { PluginCatalogType } from '../../../../../shared/plugins/catalog/plugin-catalog-types'
 import {
   derivePluginExecutionProfile,
+  isSkillOnlyExtension,
   type PluginExecutionProfile
 } from '../../../../../shared/plugins/contributions/plugin-execution-profile'
 import type { PluginManifest } from '../../../../../shared/plugins/manifest/plugin-manifest'
@@ -25,11 +26,12 @@ export function isSafeContentOnlyPlugin({ execution, manifest }: PluginSafetySub
 }
 
 /** What a non-official plugin's page and approvals must say about trusting its publisher. */
-export type PluginPublisherNotice = 'none' | 'translations' | 'code'
+export type PluginPublisherNotice = 'none' | 'translations' | 'skills' | 'code'
 
 export function pluginPublisherNotice(
   subject: PluginSafetySubject & {
     official: boolean
+    skillsOnly?: boolean
     managedByTeams?: string[] | undefined
     /** Its catalog types; null when nothing verified says yet. */
     types: readonly PluginCatalogType[] | null
@@ -37,6 +39,12 @@ export function pluginPublisherNotice(
 ): PluginPublisherNotice {
   if (subject.official || subject.managedByTeams) {
     return 'none'
+  }
+  if (
+    subject.execution === 'declarative' &&
+    (subject.manifest ? isSkillOnlyExtension(subject.manifest) : subject.skillsOnly)
+  ) {
+    return 'skills'
   }
   if (!isSafeContentOnlyPlugin(subject)) {
     return 'code'
