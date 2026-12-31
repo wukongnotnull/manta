@@ -2432,7 +2432,7 @@ body[data-modal-overlay-open]
 }
 
 /* App-rail shell (AppWorkspaceShell [data-shell-card]): rail, header row, list, right sidebar and status bar share
-   the frame color; pages sit inside it as a rounded card while the terminal workbench sits flush. */
+   the frame color. Only landing and pending creation surfaces keep the inset frame. */
 .app-shell-frame[data-shell-card] {
   padding-right: var(--shell-card-inset);
   background-color: var(--shell-frame);
@@ -2461,13 +2461,17 @@ body[data-modal-overlay-open]
   margin-left: var(--shell-card-inset);
 }
 
-/* The conversation workbench follows manta-ui's flush main canvas instead of the floating page card. */
+/* Navigation pages and the workbench share a flush main canvas. */
 .app-shell-frame[data-shell-card][data-shell-workspace-flat] {
   padding-right: 0;
 }
 
 .app-shell-frame[data-shell-card][data-shell-workspace-flat] [data-workspace-shell-content] {
   border-radius: 0;
+}
+
+[data-shell-workspace-flat] [data-workspace-shell-content][data-shell-card-page] {
+  border: none;
 }
 
 .app-shell-frame[data-shell-card][data-shell-workspace-flat]

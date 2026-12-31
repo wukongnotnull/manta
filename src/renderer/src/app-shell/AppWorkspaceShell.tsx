@@ -163,12 +163,11 @@ export function AppWorkspaceShell(props: {
         'The app is still running. Retry the shell or use the menu to report the crash details.'
       )}
     >
-      {/* Pages draw as one shell card; conversation and workbench surfaces flatten it in main.css. */}
       <div
         className="app-shell-frame flex flex-row flex-1 min-h-0 overflow-hidden"
         data-shell-card=""
         data-shell-workspace-flat={
-          layout.terminalWorkbenchVisible || layout.activeView === 'new-session' ? '' : undefined
+          layout.terminalWorkbenchVisible || layout.activeView !== 'terminal' ? '' : undefined
         }
         data-shell-card-no-status-bar={layout.statusBarShown === false ? '' : undefined}
         data-workspace-window={layout.workspaceWindowMode ? '' : undefined}
