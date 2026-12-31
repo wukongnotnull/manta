@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="clay" gradientUnits="userSpaceOnUse" x2="0" y2="100">
+      <stop stop-color="#d97757"/><stop offset="1" stop-color="#ad4b2d"/>
+    </linearGradient>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x2="20" y2="100">
+      <stop stop-color="#549bff"/><stop offset=".53" stop-color="#2871fb"/><stop offset="1" stop-color="#1353e2"/>
+    </linearGradient>
+    <linearGradient id="sea" gradientUnits="userSpaceOnUse" x1="5" y1="0" x2="65" y2="100">
+      <stop stop-color="#b2dedc"/><stop offset=".26" stop-color="#4ba7bd"/>
+      <stop offset=".55" stop-color="#226a9b"/><stop offset="1" stop-color="#173363"/>
+    </linearGradient>
+    <filter id="wash" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .066" numOctaves="8" seed="42"/>
+      <feColorMatrix values="1.4 .55 0 0 -.51  .65 1.4 0 0 -.49  .3 .6 .9 0 -.33  0 0 0 0 1"/>
+      <feBlend in2="SourceGraphic" mode="overlay" result="pigment"/>
+      <feTurbulence baseFrequency="2.2" numOctaves="3" type="fractalNoise"/>
+      <feColorMatrix values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 .3" result="grain"/>
+      <feBlend in="grain" in2="pigment" mode="overlay"/>
+    </filter>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity=".42"/><stop offset=".4" stop-color="white" stop-opacity=".02"/>
+      <stop offset="1" stop-opacity=".21"/>
+    </linearGradient>
+    <linearGradient id="wing">
+      <stop stop-color="#fffef9"/><stop offset=".56" stop-color="#f8f6ed"/><stop offset="1" stop-color="#baa48c"/>
+    </linearGradient>
+    <linearGradient id="body" x2="0" y2="1">
+      <stop stop-color="#fffef9"/><stop offset=".37" stop-color="#f5f2e9"/><stop offset="1" stop-color="#d7c9b9"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".25" y1=".85" x2=".61" y2=".28">
+      <stop stop-color="#fdfbf4"/><stop offset="1" stop-color="#b09987"/>
+    </linearGradient>
+    <linearGradient id="curl" x2=".4" y2="1">
+      <stop stop-color="#fdfbf4"/><stop offset=".8" stop-color="#a18a79"/>
+    </linearGradient>
+    <filter id="lift" x="-25%" y="-25%" width="150%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5"/>
+      <feOffset dy="3.2"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".33"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="tile" d="M50 .4 C77 .4 86 .4 93 7 S99.6 23 99.6 50 99.6 86 93 93 77 99.6 50 99.6 14 99.6 7 93 .4 77 .4 50 .4 14 7 7 23 .4 50 .4Z"/>
+    <clipPath id="corners"><use xlink:href="#tile"/></clipPath>
+    <g id="fin">
+      <path fill="url(#curl)" d="M38.5 28.8 Q37.6 24.6 40.9 24 L40.9 28.8Z M44.9 17.6 Q46.2 19.6 44.5 21.4 Q42.9 23.2 43.6 24.5 L41.4 23.4Z"/>
+      <path fill="url(#fold)" d="M9.6 55.9 L26 44 47 52 49 70.5 C46 62.8 29.8 49.8 9.6 55.9Z"/>
+      <path fill="url(#wing)" d="M9.6 55.9 C15.4 41.8 33.6 37.4 39 28 L48.6 68 C45 60.2 28.1 47.4 26.3 47.6 Q24.6 47.6 9.6 55.9Z"/>
+    </g>
+  </defs>
+  <g id="background" clip-path="url(#corners)">
+    <rect id="paint" width="100" height="100" fill="url(#clay)"/>
+    <use id="rim" xlink:href="#tile" fill="none" stroke="url(#edge)" stroke-width="1.6"/>
+  </g>
+  <g filter="url(#lift)">
+    <use xlink:href="#fin"/>
+    <use xlink:href="#fin" transform="translate(100) scale(-1 1)"/>
+    <path fill="url(#body)" d="M50 25.5 H54 C59.2 25.5 56.9 19.4 55.1 17.6 C57.7 17.6 58.7 23.9 61.6 28.7 L52.2 68.5 50.6 86.7 Q50 89 49.4 86.7 L47.8 68.5 38.4 28.7 C41.3 23.9 42.3 17.6 44.9 17.6 C43.1 19.4 40.8 25.5 46 25.5Z"/>
+    <path fill="#67523e" opacity=".085" d="M50 25.5 H54 C59.2 25.5 56.9 19.4 55.1 17.6 C57.7 17.6 58.7 23.9 61.6 28.7 L52.2 68.5 50 87.8Z"/>
+    <path stroke="white" opacity=".78" stroke-width=".24" d="M50 25.5 V85"/>
+  </g>
+</svg>

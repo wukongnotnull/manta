@@ -3185,7 +3185,7 @@
       "title": "アップデート",
       "updateAll": "すべて更新",
       "doneNote": "更新済みの行は、次にこの画面を開いたときに一覧から消えます。",
-      "orca": "Orca",
+      "orca": "Manta",
       "updatingTo": "{{version}} に更新中…",
       "hide": "非表示",
       "version": "バージョン",

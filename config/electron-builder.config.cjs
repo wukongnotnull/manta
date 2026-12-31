@@ -770,17 +770,12 @@ module.exports = {
     minifyPackagedRuntimeNodeModules(resourcesDir)
     prunePackagedUnusedSharedFiles(resourcesDir)
     // Platform-specific app icons: macOS uses -mac variants; Windows/Linux use the standard tile.
-    if (context.electronPlatformName === 'darwin') {
-      rmSync(
-        join(resourcesDir, 'app.asar.unpacked', 'resources', 'app-icons/orca-watercolor.png'),
-        {
-          force: true
-        }
-      )
-    } else {
-      for (const macIcon of ['app-icons/orca-watercolor-mac.png', 'icon-dev-mac.png']) {
-        rmSync(join(resourcesDir, 'app.asar.unpacked', 'resources', macIcon), { force: true })
-      }
+    const unusedIcons =
+      context.electronPlatformName === 'darwin'
+        ? ['app-icons/manta-watercolor.png', 'app-icons/manta-blue.png']
+        : ['app-icons/manta-watercolor-mac.png', 'app-icons/manta-blue-mac.png', 'icon-mac.png']
+    for (const icon of unusedIcons) {
+      rmSync(join(resourcesDir, 'app.asar.unpacked', 'resources', icon), { force: true })
     }
     assertNoWindowsExecutablesInRuntimeNodeModules(resourcesDir, context.electronPlatformName)
     // Gate native glibc floor after pruning foreign CPU variants; GLIBC_2.34 once broke Ubuntu 20.04 startup (#9902).

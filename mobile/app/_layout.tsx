@@ -21,7 +21,7 @@ import { APPEARANCE_STORAGE_KEY, startMobileAppearance } from '../src/theme/mobi
 import { themedStyleSheet, useThemedStyles } from '../src/theme/themed-styles'
 import { useMobileColorScheme, useMobileColors } from '../src/theme/use-mobile-color-scheme'
 import { navigationThemeForScheme } from '../src/theme/navigation-theme'
-import { OrcaLogo } from '../src/components/icons/OrcaLogo'
+import { MantaLogo } from '../src/components/icons/MantaLogo'
 import { RpcClientProvider } from '../src/transport/connection/client-context'
 import { OrcaQueryProvider } from '../src/query/orca-query-provider'
 import { getNotificationNavigationTarget } from '../src/notifications/navigation/notification-routing'
@@ -263,7 +263,7 @@ export default function RootLayout() {
                       name="index"
                       options={{
                         headerShown: false,
-                        headerTitle: () => <OrcaLogo size={22} />
+                        headerTitle: () => <MantaLogo size={22} />
                       }}
                     />
                     <Stack.Screen name="pair-scan" options={{ headerShown: false }} />

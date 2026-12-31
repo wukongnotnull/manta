@@ -1,3 +1,4 @@
+import { MANTA_MARK_PATH } from '../../../../../shared/app-lifecycle/identity/manta-mark'
 import { cn } from '../../../lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -31,9 +32,9 @@ export function HomeSlide({ tapping }: { tapping: boolean }): React.JSX.Element 
     <div className="mp-device-screen">
       <div className="mp-app-topbar">
         <div className="mp-app-brand">
-          <OrcaLogo />
+          <MantaLogo />
           <span className="mp-app-brand-name">
-            {t('auto.components.mobile.slides.HomeSlide.5d94e8ddcc', 'Orca')}
+            {t('auto.components.mobile.slides.HomeSlide.5d94e8ddcc', 'Manta')}
           </span>
         </div>
         <button
@@ -196,10 +197,10 @@ function HomeSectionRow({
   )
 }
 
-function OrcaLogo(): React.JSX.Element {
+function MantaLogo(): React.JSX.Element {
   return (
-    <svg className="mp-orca-logo" viewBox="6 14 88 78" fill="currentColor" aria-hidden>
-      <path d="M 50 25.5 C 55.5 25.5 57.5 22 55.5 17.2 C 59.8 19.8 62.2 24.5 62.2 29.5 C 71.5 36.2 83.2 42.8 90.0 55.2 C 79.5 52.8 70.0 53.2 61.5 59.0 C 56.2 62.6 53.2 66.2 52.2 70.5 L 50.6 87.2 C 50.4 88.6 49.6 88.6 49.4 87.2 L 47.8 70.5 C 46.8 66.2 43.8 62.6 38.5 59.0 C 30.0 53.2 20.5 52.8 10.0 55.2 C 16.8 42.8 28.5 36.2 37.8 29.5 C 37.8 24.5 40.2 19.8 44.5 17.2 C 42.5 22 44.5 25.5 50 25.5 Z" />
+    <svg className="mp-manta-logo" viewBox="6 14 88 78" fill="currentColor" aria-hidden>
+      <path d={MANTA_MARK_PATH} />
     </svg>
   )
 }

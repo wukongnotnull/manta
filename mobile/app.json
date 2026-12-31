@@ -1,10 +1,13 @@
 {
   "expo": {
-    "name": "Orca",
+    "name": "Manta",
     "slug": "orca-mobile",
     "version": "0.0.78",
     "orientation": "default",
     "icon": "./assets/icon.png",
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
     "userInterfaceStyle": "automatic",
     "scheme": "orca",
     "newArchEnabled": true,
@@ -80,7 +83,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#111111"
+        "backgroundColor": "#c6613f"
       },
       "usesCleartextTraffic": true,
       "allowBackup": false,

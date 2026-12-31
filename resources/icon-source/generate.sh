@@ -1,79 +1,52 @@
 #!/bin/bash
-# Generate app icons from Icon Composer .icon project
-# Produces: resources/build/icon.icns (macOS), resources/build/icon.png (fallback), resources/icon.png (tray)
+# Requires librsvg (rsvg-convert) and ImageMagick with WebP support.
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROJECT_DIR="$(dirname "$(dirname "$SCRIPT_DIR")")"
-ICON_SOURCE="$SCRIPT_DIR/icon.icon"
-BUILD_DIR="$PROJECT_DIR/resources/build"
-RESOURCES_DIR="$PROJECT_DIR/resources"
-TMP_DIR=$(mktemp -d)
-
-trap 'rm -rf "$TMP_DIR"' EXIT
-
-MAGICK_BIN=$(command -v magick || true)
-if [ -z "$MAGICK_BIN" ]; then
-  echo "Error: ImageMagick is required to trim the small macOS icon slots." >&2
-  echo "Install with: brew install imagemagick" >&2
-  exit 1
-fi
-
-echo "Compiling icon from $ICON_SOURCE..."
-
-# Generate .icns using actool (requires Xcode)
-xcrun actool \
-  --compile "$TMP_DIR" \
-  --platform macosx \
-  --minimum-deployment-target 10.12 \
-  --app-icon icon \
-  --output-partial-info-plist "$TMP_DIR/partial.plist" \
-  "$ICON_SOURCE" >/dev/null
-
-if [ ! -f "$TMP_DIR/icon.icns" ]; then
-  echo "Error: actool failed to produce icon.icns" >&2
-  exit 1
-fi
-
-cp "$TMP_DIR/icon.icns" "$BUILD_DIR/icon.icns"
-
-# macOS list views use the small .icns slots directly. Icon Composer keeps the
-# safe-area inset there, so trim only those slots while preserving larger icons.
-ICONSET_DIR="$TMP_DIR/icon.iconset"
-iconutil -c iconset "$BUILD_DIR/icon.icns" -o "$ICONSET_DIR"
-for icon_file in \
-  icon_16x16.png \
-  icon_16x16@2x.png \
-  icon_32x32.png \
-  icon_32x32@2x.png; do
-  case "$icon_file" in
-    icon_16x16.png) icon_size=16 ;;
-    icon_16x16@2x.png | icon_32x32.png) icon_size=32 ;;
-    icon_32x32@2x.png) icon_size=64 ;;
-  esac
-  "$MAGICK_BIN" "$ICONSET_DIR/$icon_file" \
-    -trim +repage \
-    -resize "${icon_size}x${icon_size}" \
-    -background none \
-    -gravity center \
-    -extent "${icon_size}x${icon_size}" \
-    "$ICONSET_DIR/$icon_file"
+cd "$(dirname "$0")/../.."
+for tool in rsvg-convert magick; do
+  command -v "$tool" >/dev/null || { echo "Missing $tool" >&2; exit 1; }
 done
-iconutil -c icns "$ICONSET_DIR" -o "$BUILD_DIR/icon.icns"
-echo "  -> resources/build/icon.icns"
+tmp_dir=$(mktemp -d)
+trap 'rm -rf "$tmp_dir"' EXIT
 
-# Extract PNG fallbacks from the unmodified compiled icon; small-slot trimming is
-# only for the macOS .icns list representations.
-sips -s format png --resampleWidth 1024 "$TMP_DIR/icon.icns" --out "$BUILD_DIR/icon.png" >/dev/null 2>&1
-echo "  -> resources/build/icon.png (1024x1024)"
+# Keep the default icon in sync with the published brand exports.
+cp assets/icons/icon.icns resources/build/icon.icns
+cp assets/icons/icon.ico resources/build/icon.ico
+cp assets/icons/icon.png resources/icon-mac.png
+for target in resources/build/icon.png resources/icon.png; do
+  cp assets/icons/icon-fullbleed.png "$target"
+done
 
-sips -s format png --resampleWidth 256 "$TMP_DIR/icon.icns" --out "$RESOURCES_DIR/icon.png" >/dev/null 2>&1
-echo "  -> resources/icon.png (256x256)"
+# The menu item stays 22 pt wide with an 18 × 16 pt visible mark.
+rsvg-convert assets/manta-mark-mono.svg --page-width 22 --page-height 18 --width 19.8 \
+  --left 1.1 --top 0.28 -o resources/tray/orca-menu-barTemplate.png
+rsvg-convert assets/manta-mark-mono.svg --page-width 44 --page-height 36 --width 39.6 \
+  --left 2.2 --top 0.56 -o resources/tray/orca-menu-barTemplate@2x.png
 
-# #5357: Windows scales the safe-area-inset 1024px render into undersized taskbar/Open-with icons.
-# Use the repo’s pngjs trim script to remove the inset, re-square with 2% margin and emit multi-size ICO,
-# keeping committed output reproducible without ImageMagick.
-node "$PROJECT_DIR/config/scripts/desktop-distribution/windows/trim-windows-icon-source.mjs"
-echo "  -> resources/build/icon.ico (trimmed, filled multi-size ICO)"
+render_tile() {
+  rsvg-convert --stylesheet "$tmp_dir/tile.css" --page-width 1024 --page-height 1024 \
+    --width "$1" --left "$2" --top "$2" resources/icon-source/manta.svg
+}
 
-echo "Done! Icons generated in resources/build/ and resources/"
+for theme in blue watercolor; do
+  if [[ "$theme" == blue ]]; then
+    echo '#paint { fill: url(#blue) }' > "$tmp_dir/tile.css"
+  else
+    echo '#paint { fill: url(#sea); filter: url(#wash) }' > "$tmp_dir/tile.css"
+  fi
+  icon="resources/app-icons/manta-$theme"
+  render_tile 1024 0 > "$icon.png"
+  render_tile 824 100 > "$icon-mac.png"
+  magick "$icon.png" -resize 256x256 -strip -quality 94 \
+    "src/renderer/src/assets/app-icons/manta-$theme-preview.webp"
+done
+
+# iOS supplies the corner mask. Android adaptive icons need a separate safe foreground.
+echo '#background { clip-path: none } #rim { display: none }' > "$tmp_dir/tile.css"
+render_tile 1024 0 | magick png:- -alpha off -strip PNG24:mobile/assets/icon.png
+echo '#background { display: none }' > "$tmp_dir/tile.css"
+render_tile 720 152 > mobile/assets/adaptive-icon.png
+rsvg-convert -w 400 resources/logo.svg -o mobile/assets/splash-icon.png
+rsvg-convert -w 52 --page-width 56 --page-height 56 --left 2 --top 5 resources/logo.svg \
+  -o mobile/assets/notification-icon.png
+cp assets/icons/png/48x48.png mobile/assets/favicon.png
