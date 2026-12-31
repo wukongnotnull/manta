@@ -152,7 +152,6 @@
       "searchDescription": "设置智能体默认值和 CLI 更新，安装智能体并自定义启动命令。"
     },
     "chat": {
-      "permissionsAgentsLink": "设置 → 智能体管理",
       "permissionsTitle": "新聊天的权限",
       "permissionsAgentList": "新聊天的权限（按智能体）",
       "permissionsDescription": "只影响新建聊天。可在「智能体管理」中设置各智能体的默认权限。",
@@ -3924,7 +3923,6 @@
         "cd50cec5d7": "通过 Orca 协调多个编码智能体",
         "58a868e8e4": "编排",
         "f70ac54d38": "AI 提供商账户",
-        "b49abbd2f7": "智能体",
         "dev": "开发工具",
         "devDescription": "仅用于调试 UI 状态",
         "devBadge": "开发",
@@ -11699,7 +11697,6 @@
             "77c02fa3c3": "视窗",
             "d2952dfd74": "位置",
             "96ba2373b6": "智能体",
-            "bb9ad95777": "智能体",
             "d8f3a8b8a0": "默认",
             "167daeb5e9": "命令",
             "be59907510": "覆盖",
@@ -14260,8 +14257,6 @@
           "needsWorkspace": "需要打开工作区"
         },
         "PluginContributionActionPanel": {
-          "open": "打开面板",
-          "openName": "打开面板：{{value0}}",
           "needsWorkspace": "需要打开工作区"
         },
         "PluginContributionActionLanguage": {

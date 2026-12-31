@@ -5,6 +5,7 @@ import {
   extensionSkillNameSchema,
   type ExtensionSkillIssue
 } from '../../shared/plugins/contributions/extension-skill-contribution'
+import { errnoCodeOrUnknown } from '../../shared/errors/errno-code'
 import { nativeBundledSkillFilesystem as disk } from './bundled-skill-install/bundled-skill-filesystem'
 import {
   resolveBundledSkillTargets,
@@ -87,11 +88,7 @@ async function reconcileProvider(
     if ((await slotKind(path)) !== 'missing') {
       return 'conflict' as const
     }
-    if (
-      !['EPERM', 'EACCES', 'ENOTSUP', 'ENOSYS', 'EINVAL'].includes(
-        (error as NodeJS.ErrnoException).code ?? ''
-      )
-    ) {
+    if (!['EPERM', 'EACCES', 'ENOTSUP', 'ENOSYS', 'EINVAL'].includes(errnoCodeOrUnknown(error))) {
       throw error
     }
     await publishSkillCopy(path, undefined, desired)

@@ -12,17 +12,17 @@ function instance({ scope }: PluginHostMethodContext) {
   return { tab, ...tab, id: scope.panel.contributionId, send: scope.sendTabAction }
 }
 
-function storage<M extends Extract<keyof typeof api, `tabs.state.${string}`>>(
+async function storage<M extends Extract<keyof typeof api, `tabs.state.${string}`>>(
   method: M,
   params: unknown,
   ctx: PluginHostMethodContext
-): PluginHostResult<M> {
+): Promise<PluginHostResult<M>> {
   const { sessionKey, worktreeId, executionHostId, id } = instance(ctx)
   const dataDir = ctx.services.extensionDataDir
   if (!dataDir) {
     throw new PluginHostCallError('unavailable', 'session storage unavailable')
   }
-  const result = extensionTabStorage({
+  const result = await extensionTabStorage({
     method,
     params,
     dataDir,
@@ -35,7 +35,7 @@ function storage<M extends Extract<keyof typeof api, `tabs.state.${string}`>>(
   if (!result.ok) {
     throw new PluginHostCallError(result.code, result.error)
   }
-  return result.value as PluginHostResult<M>
+  return result.value
 }
 
 export const EXTENSION_TAB_HANDLERS = {

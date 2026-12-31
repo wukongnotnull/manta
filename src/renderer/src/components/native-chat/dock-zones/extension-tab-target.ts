@@ -4,15 +4,19 @@ import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
 import { useAppStoreFieldsWhen } from '@/store/use-app-store-keys'
 import { focusedChatDockSessionKey } from './chat-dock-session-key'
+import {
+  SEAM_TAB_MAP_FIELDS,
+  SEAM_WORKSPACE_RECORD_FIELDS
+} from '@/store/workspace-layout/seam-record-fields'
 
 const targetFields = [
   ...workspaceOwnerKeys,
   'activeView',
   'previousViewBeforePlugins',
   'previousViewBeforeSettings',
-  'groupsByWorktree',
-  'activeGroupIdByWorktree',
-  'unifiedTabsByWorktree'
+  SEAM_WORKSPACE_RECORD_FIELDS[0],
+  SEAM_WORKSPACE_RECORD_FIELDS[2],
+  SEAM_TAB_MAP_FIELDS[1]
 ] as const
 
 type TargetState = Pick<AppState, (typeof targetFields)[number]>

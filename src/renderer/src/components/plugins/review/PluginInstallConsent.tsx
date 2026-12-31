@@ -100,13 +100,14 @@ export function PluginInstallConsent({
   failed = false,
   onRetry,
   installed,
-  skills = installed?.skills,
+  skills: skillsOverride,
   official,
   publisher,
   managedByTeams,
   source,
   changed
 }: PluginInstallConsentProps): React.JSX.Element {
+  const skills = skillsOverride ?? installed?.skills
   const t = useTranslate()
   const headingId = useId()
   const listId = useId()

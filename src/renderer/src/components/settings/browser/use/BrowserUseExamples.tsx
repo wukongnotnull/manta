@@ -22,11 +22,11 @@ export function BrowserUseHelp(): React.JSX.Element {
         <TooltipTrigger asChild>
           <DialogTrigger asChild>
             <Button
-              variant="ghost"
+              variant="ghost-muted"
               type="button"
               size="icon-xs"
               aria-label={title}
-              className="shrink-0 text-muted-foreground"
+              className="shrink-0"
             >
               <Question className="size-3.5" />
             </Button>

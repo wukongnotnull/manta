@@ -49,95 +49,123 @@ function settingsPage(
   titleDefault: string,
   members: readonly string[] = [id]
 ): SettingsPageDefinition {
-  return { group, id, titleKey: `settings.pages.${titleKey}`, titleDefault, members }
+  return { group, id, titleKey, titleDefault, members }
 }
 
 export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
-  settingsPage('common', 'general', 'general', 'General'),
-  settingsPage('common', 'appearance', 'appearance', 'Appearance', [
+  settingsPage('common', 'general', 'settings.pages.general', 'General'),
+  settingsPage('common', 'appearance', 'settings.pages.appearance', 'Appearance', [
     'appearance',
     'appearance-fonts',
     'appearance-window'
   ]),
-  settingsPage('common', 'notifications', 'notifications', 'Notifications'),
-  settingsPage('common', 'keyboard-shortcuts', 'keyboardShortcuts', 'Keyboard shortcuts', [
-    'shortcuts'
-  ]),
-  settingsPage('common', 'account', 'account', 'Manta account', ['orca-account']),
+  settingsPage('common', 'notifications', 'settings.pages.notifications', 'Notifications'),
+  settingsPage(
+    'common',
+    'keyboard-shortcuts',
+    'settings.pages.keyboardShortcuts',
+    'Keyboard shortcuts',
+    ['shortcuts']
+  ),
+  settingsPage('common', 'account', 'settings.pages.account', 'Manta account', ['orca-account']),
 
-  settingsPage('agents', 'agent-catalog', 'agentCatalog', 'Agent catalog'),
-  settingsPage('agents', 'accounts', 'providerAccounts', 'AI provider accounts'),
-  settingsPage('agents', 'usage', 'usage', 'Usage statistics', ['stats', 'usage-display']),
-  settingsPage('agents', 'chat-voice', 'chatVoice', 'Chat & voice input', [
+  settingsPage('agents', 'agent-catalog', 'settings.pages.agentCatalog', 'Agent catalog'),
+  settingsPage('agents', 'accounts', 'settings.pages.providerAccounts', 'AI provider accounts'),
+  settingsPage('agents', 'usage', 'settings.pages.usage', 'Usage statistics', [
+    'stats',
+    'usage-display'
+  ]),
+  settingsPage('agents', 'chat-voice', 'settings.pages.chatVoice', 'Chat & voice input', [
     'chat-style',
     'chat',
     'voice'
   ]),
-  settingsPage('agents', 'agents', 'agents', 'Behavior & history', [
+  settingsPage('agents', 'agents', 'settings.pages.agents', 'Behavior & history', [
     'agents',
     'agent-history',
     'session-history'
   ]),
-  settingsPage('agents', 'computer-use', 'computerUse', 'Computer use', [
+  settingsPage('agents', 'computer-use', 'settings.pages.computerUse', 'Computer use', [
     'computer-use',
     'mcp-servers'
   ]),
 
-  settingsPage('workspace', 'workspace', 'workspace', 'Workspace', [
+  settingsPage('workspace', 'workspace', 'settings.pages.workspace', 'Workspace', [
     'workspace',
     'worktrees',
     'workspace-cleanup',
     'floating-workspace'
   ]),
-  settingsPage('workspace', 'editor', 'editor', 'Editor & input', [
+  settingsPage('workspace', 'editor', 'settings.pages.editor', 'Editor & input', [
     'editor',
     'editor-diff',
     'editor-markdown',
     'input'
   ]),
-  settingsPage('workspace', 'terminal', 'terminal', 'Terminal', [
+  settingsPage('workspace', 'terminal', 'settings.pages.terminal', 'Terminal', [
     'terminal',
     'terminal-appearance',
     'terminal-interaction',
     'quick-commands',
     'terminal-advanced'
   ]),
-  settingsPage('workspace', 'git-review', 'gitReview', 'Git & code review', [
+  settingsPage('workspace', 'git-review', 'settings.pages.gitReview', 'Git & code review', [
     'git',
     'git-reviews',
     'git-ai'
   ]),
-  settingsPage('workspace', 'browser', 'browser', 'Browser', [
+  settingsPage('workspace', 'browser', 'settings.pages.browser', 'Browser', [
     'browser',
     'browser-links',
     'browser-profiles',
     'browser-agent'
   ]),
-  settingsPage('workspace', 'mobile-emulator', 'mobileEmulator', 'Mobile device emulator'),
+  settingsPage(
+    'workspace',
+    'mobile-emulator',
+    'settings.pages.mobileEmulator',
+    'Mobile device emulator'
+  ),
 
-  settingsPage('workflows', 'bots', 'bots', 'Bots'),
-  settingsPage('workflows', 'orchestration', 'orchestration', 'Multi-agent orchestration'),
+  settingsPage('workflows', 'bots', 'settings.pages.bots', 'Bots'),
+  settingsPage(
+    'workflows',
+    'orchestration',
+    'settings.pages.orchestration',
+    'Multi-agent orchestration'
+  ),
 
-  settingsPage('connections', 'integrations', 'integrations', 'Service integrations', [
+  settingsPage(
+    'connections',
     'integrations',
-    'tasks',
-    'linear'
+    'settings.pages.integrations',
+    'Service integrations',
+    ['integrations', 'tasks', 'linear']
+  ),
+  settingsPage('connections', 'remote-hosts', 'settings.pages.remoteHosts', 'Remote hosts', [
+    'servers',
+    'ssh'
   ]),
-  settingsPage('connections', 'remote-hosts', 'remoteHosts', 'Remote hosts', ['servers', 'ssh']),
-  settingsPage('connections', 'mobile', 'mobile', 'Mobile connection'),
-  settingsPage('connections', 'sharing', 'sharing', 'Manage sharing', [
+  settingsPage('connections', 'mobile', 'settings.pages.mobile', 'Mobile connection'),
+  settingsPage('connections', 'sharing', 'settings.pages.sharing', 'Manage sharing', [
     'artifacts',
     'share-skills',
     'shared-links'
   ]),
 
-  settingsPage('system', 'privacy-security', 'privacyPermissions', 'Privacy & permissions', [
-    'privacy',
-    'developer-permissions'
-  ]),
-  settingsPage('system', 'advanced', 'network', 'Network & compatibility'),
-  settingsPage('system', 'cli', 'cli', 'Manta CLI'),
-  settingsPage('system', 'experimental', 'experimental', 'Experiments', ['experimental', 'dev'])
+  settingsPage(
+    'system',
+    'privacy-security',
+    'settings.pages.privacyPermissions',
+    'Privacy & permissions',
+    ['privacy', 'developer-permissions']
+  ),
+  settingsPage('system', 'advanced', 'settings.pages.network', 'Network & compatibility'),
+  settingsPage('system', 'cli', 'settings.pages.cli', 'Manta CLI'),
+  settingsPage('system', 'experimental', 'settings.pages.experimental', 'Experiments', [
+    'experimental',
+    'dev'
+  ])
 ]
 
 const PAGE_MEMBER_IDS = new Set(SETTINGS_PAGES.flatMap((page) => page.members))

@@ -188,18 +188,9 @@ function SettingsBackdrop({
 function SettingsPageTabs({ page }: { page: SettingsPageRow }): React.JSX.Element {
   return (
     <div className="mx-5 min-w-0 shrink-0 pt-5 sm:mx-7">
-      <TabsList
-        aria-label={page.title}
-        size="sm"
-        className="cds-choice-track max-w-full flex-wrap rounded-2xl before:hidden group-data-[orientation=horizontal]/tabs:h-auto"
-      >
+      <TabsList aria-label={page.title} variant="choice" size="sm">
         {page.members.map(({ id, title, tabTitle }) => (
-          <TabsTrigger
-            key={id}
-            value={id}
-            className="cds-choice max-w-full flex-auto shrink-0 group-data-[variant=default]/tabs-list:h-auto max-sm:group-data-[variant=default]/tabs-list:px-1.5"
-            onPointerEnter={() => preloadSettingsSectionGroup(id)}
-          >
+          <TabsTrigger key={id} value={id} onPointerEnter={() => preloadSettingsSectionGroup(id)}>
             <span className="text-balance wrap-anywhere whitespace-normal">
               {tabTitle ?? title}
             </span>
@@ -307,7 +298,8 @@ export function renderSettingsPage(
               interactions.hasUnsavedSourceControlAiPromptChanges ? 'manual' : 'automatic'
             }
             onValueChange={(id) => void actions.scrollToSection(id)}
-            className="min-h-0 min-w-0 flex-1 gap-0 bg-transparent text-foreground"
+            variant="flush"
+            className="min-h-0 min-w-0 flex-1"
           >
             {heading ? (
               <div className="shrink-0 px-5 pt-5 sm:px-7">
@@ -327,13 +319,9 @@ export function renderSettingsPage(
               ref={interactions.setContentScrollNode}
               data-settings-active-section={model.activeSectionId}
               tabIndex={-1}
-              className={cn(
-                'min-h-0 flex-1 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-                // Why a stable gutter: pages that start or stop scrolling must not shift sideways.
-                view.isFocusedShortcutsPane
-                  ? 'overflow-hidden'
-                  : 'settings-content-scroll overflow-y-auto scrollbar-sleek [scrollbar-gutter:stable]'
-              )}
+              // Why a stable gutter: pages that start or stop scrolling must not shift sideways.
+              variant={view.isFocusedShortcutsPane ? 'settings-fill' : 'settings-scroll'}
+              className="min-h-0 flex-1"
             >
               <div
                 className={cn(

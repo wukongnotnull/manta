@@ -11,6 +11,10 @@ export const labels = {
   'language-pack': '语言包'
 }
 export type Template = keyof typeof labels
+
+export function isTemplate(value: string): value is Template {
+  return Object.hasOwn(labels, value)
+}
 export type Files = Record<string, string>
 
 export function inputError(id: string, name: string) {

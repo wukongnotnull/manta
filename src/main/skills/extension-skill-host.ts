@@ -1,6 +1,7 @@
 import { stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+import { errnoCodeOrUnknown } from '../../shared/errors/errno-code'
 import type { ExtensionSkillSource } from './extension-skill-state'
 
 export function extensionSkillStatePath(directory: string) {
@@ -17,7 +18,7 @@ export async function syncHostExtensionSkills(
     try {
       await stat(extensionSkillStatePath(join(userDataPath, 'skill-installs')))
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+      if (errnoCodeOrUnknown(error) !== 'ENOENT') {
         throw error
       }
       return { settled: true, wrote: false, issues: [] }

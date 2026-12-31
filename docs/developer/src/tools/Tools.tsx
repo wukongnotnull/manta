@@ -8,7 +8,7 @@ import {
   ListTree,
   RotateCcw
 } from 'lucide-react'
-import { createProject, inputError, labels, type Files, type Template } from './project'
+import { createProject, inputError, isTemplate, labels, type Files, type Template } from './project'
 import { fields, issues } from './schema'
 import { url } from '../lib/url'
 
@@ -165,8 +165,10 @@ export default function Tools({ templates }: { templates: Record<Template, Files
                 className="mt-control"
                 value={template}
                 onChange={(e) => {
-                  choose(e.target.value as Template)
-                  show(filename)
+                  if (isTemplate(e.target.value)) {
+                    choose(e.target.value)
+                    show(filename)
+                  }
                 }}
               >
                 {Object.entries(labels).map(([key, title]) => (

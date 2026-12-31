@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 import { sliceAtCodeUnitLimit } from '../../text/surrogate-safe-text-slice'
 import { safePluginDisplayText } from '../manifest/plugin-display-text'
 import { pluginRelativePathSchema } from '../manifest/plugin-manifest-fields'
@@ -17,44 +18,48 @@ export const EXTENSION_SKILL_MARKDOWN_MAX_BYTES = 1024 * 1024
 const SKILL_NAME_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/
 const WINDOWS_RESERVED_SKILL_NAME = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/i
 
-export const extensionSkillNameSchema = z
-  .string()
-  .regex(SKILL_NAME_PATTERN, 'must be lowercase letters, digits and hyphens, 1-64 characters')
-  .refine((value) => !WINDOWS_RESERVED_SKILL_NAME.test(value), 'cannot use a Windows device name')
+export const extensionSkillNameSchema = lazyZodSchema(() =>
+  z
+    .string()
+    .regex(SKILL_NAME_PATTERN, 'must be lowercase letters, digits and hyphens, 1-64 characters')
+    .refine((value) => !WINDOWS_RESERVED_SKILL_NAME.test(value), 'cannot use a Windows device name')
+)
 
-export const extensionSkillContributionSchema = z
-  .object({
-    name: extensionSkillNameSchema.meta(
-      pluginFieldDoc(
-        'Skill folder name under `~/.agents/skills`, unique in this extension: lowercase letters, digits and `-`, 1–64 characters.',
-        SINCE,
-        ['acme-code-review']
-      )
-    ),
-    path: pluginRelativePathSchema
-      .refine((path) => !/^\.git(?:[\\/]|$)/i.test(path), 'cannot be inside repository metadata')
-      .meta(
-        pluginPathFieldDoc(
-          'Directory inside the extension containing `SKILL.md` and any supporting reference files.',
+export const extensionSkillContributionSchema = lazyZodSchema(() =>
+  z
+    .object({
+      name: extensionSkillNameSchema.meta(
+        pluginFieldDoc(
+          'Skill folder name under `~/.agents/skills`, unique in this extension: lowercase letters, digits and `-`, 1–64 characters.',
           SINCE,
-          ['skills/acme-code-review']
+          ['acme-code-review']
         )
       ),
-    description: safePluginDisplayText(z.string().min(1).max(256))
-      .optional()
-      .meta(
-        pluginFieldDoc(
-          'Short summary shown in extension details and approval dialogs; falls back to `SKILL.md` when omitted.',
-          SINCE,
-          ['Review pull requests against Acme engineering standards.']
+      path: pluginRelativePathSchema
+        .refine((path) => !/^\.git(?:[\\/]|$)/i.test(path), 'cannot be inside repository metadata')
+        .meta(
+          pluginPathFieldDoc(
+            'Directory inside the extension containing `SKILL.md` and any supporting reference files.',
+            SINCE,
+            ['skills/acme-code-review']
+          )
+        ),
+      description: safePluginDisplayText(z.string().min(1).max(256))
+        .optional()
+        .meta(
+          pluginFieldDoc(
+            'Short summary shown in extension details and approval dialogs; falls back to `SKILL.md` when omitted.',
+            SINCE,
+            ['Review pull requests against Acme engineering standards.']
+          )
         )
-      )
-  })
-  .strict()
-  .meta({
-    id: 'SkillContribution',
-    description: 'An agent skill folder Manta installs for the agents it launches on this host.'
-  })
+    })
+    .strict()
+    .meta({
+      id: 'SkillContribution',
+      description: 'An agent skill folder Manta installs for the agents it launches on this host.'
+    })
+)
 
 export type ExtensionSkillContribution = z.infer<typeof extensionSkillContributionSchema>
 

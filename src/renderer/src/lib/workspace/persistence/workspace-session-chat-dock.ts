@@ -5,6 +5,7 @@ import {
   type PersistedChatDockLayout
 } from '../../../../../shared/native-chat/chat-dock-layout'
 import { isPluginPanelTabKey } from '../../../../../shared/plugins/frames/plugin-tab-key'
+import { createDockZoneState } from '../../../components/native-chat/dock-zones/chat-dock-layout-state'
 
 // Old readers discard a whole layout if even one tab kind is unknown.
 export function persistChatDockLayout(layout: ChatDockLayout): PersistedChatDockLayout {
@@ -25,10 +26,10 @@ export function persistChatDockLayout(layout: ChatDockLayout): PersistedChatDock
     if (!tabs.length) {
       delete zones[zone]
     } else if (tabs.length !== state.tabs.length) {
-      zones[zone] = {
+      zones[zone] = createDockZoneState(
         tabs,
-        activeTabId: tabs.some((t) => t.id === state.activeTabId) ? state.activeTabId : tabs[0].id
-      }
+        tabs.some((t) => t.id === state.activeTabId) ? state.activeTabId : tabs[0].id
+      )
     }
   }
   return { ...layout, zones, version: 1, ...(extensionTabs.length ? { extensionTabs } : {}) }
@@ -52,7 +53,7 @@ export function restoreChatDockLayout({
     const state = zones[zone]
     const tabs: ChatDockTab[] = [...(state?.tabs ?? [])]
     tabs.splice(index, 0, { kind: 'extension', id })
-    zones[zone] = { tabs, activeTabId: active ? id : (state?.activeTabId ?? id) }
+    zones[zone] = createDockZoneState(tabs, active ? id : (state?.activeTabId ?? id))
   }
   return {
     ...layout,

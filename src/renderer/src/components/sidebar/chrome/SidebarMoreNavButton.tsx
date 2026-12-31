@@ -6,6 +6,7 @@ import type { SidebarButtonVisibility } from './sidebar-nav-visibility'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
+import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,20 +36,24 @@ export function SidebarMoreNavButton({
     <>
       <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
         <DropdownMenuTrigger asChild>
-          <button
+          <Button
             ref={triggerRef}
             type="button"
+            variant="hit-zone"
+            size="inlineInherit"
             aria-expanded={menuOpen}
-            className={sidebarNavigation({ active: isHighlighted })}
+            className="w-full"
           >
-            <MoreHorizontal
-              className={cn(
-                'size-4 shrink-0',
-                !isHighlighted && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
-              )}
-            />
-            <span className="flex-1 truncate">{t('sidebar.more.button', 'More')}</span>
-          </button>
+            <span className={sidebarNavigation({ active: isHighlighted })}>
+              <MoreHorizontal
+                className={cn(
+                  'size-4 shrink-0',
+                  !isHighlighted && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
+                )}
+              />
+              <span className="flex-1 truncate">{t('sidebar.more.button', 'More')}</span>
+            </span>
+          </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent side="right" align="start" sideOffset={8} className="min-w-[180px]">
           {hiddenItems.map((item) => {

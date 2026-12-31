@@ -159,6 +159,13 @@ function effectiveCommandKeybindings(
   return override.map((key) => ({ key, when: command.context }))
 }
 
+function builtInCommandAction(action: string): PluginCommandAliasActionId | 'tabs.open' {
+  if (action === 'tabs.open' || isPluginCommandAliasActionId(action)) {
+    return action
+  }
+  throw new Error(`unknown built-in extension command action: ${action}`)
+}
+
 function registrationsForManifest(
   pluginKey: string,
   manifest: PluginManifest
@@ -183,7 +190,7 @@ function registrationsForManifest(
         ? { type: 'worker' as const }
         : {
             type: 'built-in' as const,
-            action: command.action as PluginCommandAliasActionId | 'tabs.open',
+            action: builtInCommandAction(command.action),
             ...(command.tabId ? { tabId: command.tabId } : {})
           },
     keybindings: keybindingsForCommand(command, bindingsByCommand.get(command.id) ?? []),

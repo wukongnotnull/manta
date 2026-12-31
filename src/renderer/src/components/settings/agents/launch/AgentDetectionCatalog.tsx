@@ -20,6 +20,10 @@ import { AGENTS_INSTALLED_SECTION_ID } from '../agent-settings-navigation'
 
 type AgentCatalogTab = 'defaults' | 'installed' | 'available'
 
+function writeScrollPaddingTop(scrollElement: HTMLElement, value: string): void {
+  scrollElement.style.scrollPaddingTop = value
+}
+
 export function AgentDetectionCatalog({
   defaults,
   detectedAgents,
@@ -60,10 +64,10 @@ export function AgentDetectionCatalog({
   const [queries, setQueries] = useState({ installed: '', available: '' })
   const sections = (
     [
-      { key: 'installed', agents: detectedAgents, body: installedBody },
-      { key: 'available', agents: undetectedAgents, body: availableBody }
+      { key: 'installed', agents: detectedAgents },
+      { key: 'available', agents: undetectedAgents }
     ] as const
-  ).map(({ key, agents, body }) => {
+  ).map(({ key, agents }) => {
     const query = queries[key].trim()
     const rows = agents.map((agent) => {
       const row = getRowProps(agent, key === 'installed')
@@ -76,21 +80,26 @@ export function AgentDetectionCatalog({
         })
       return { agent, row, hidden }
     })
-    return { key, body, rows }
+    return { key, rows }
   })
   const rows = sections.flatMap((section) => section.rows)
   const noMatches = sections.some(
     ({ key, rows }) => key === tab && rows.length > 0 && rows.every(({ hidden }) => hidden)
   )
-  const arriving = rows.filter(({ agent }) => !Object.hasOwn(expandedByAgent, agent.id))
-  if (arriving.length > 0) {
-    setExpandedByAgent({
-      ...expandedByAgent,
-      ...Object.fromEntries(
-        arriving.map(({ agent, row }) => [agent.id, agentCatalogRowInitiallyExpanded(row)])
-      )
+  useLayoutEffect(() => {
+    setExpandedByAgent((previous) => {
+      const arriving = rows.filter(({ agent }) => !Object.hasOwn(previous, agent.id))
+      if (arriving.length === 0) {
+        return previous
+      }
+      return {
+        ...previous,
+        ...Object.fromEntries(
+          arriving.map(({ agent, row }) => [agent.id, agentCatalogRowInitiallyExpanded(row)])
+        )
+      }
     })
-  }
+  })
   useLayoutEffect(() => {
     const toolbar = toolbarRef.current
     if (!toolbar || !pageScroll) {
@@ -98,19 +107,19 @@ export function AgentDetectionCatalog({
     }
     const previous = pageScroll.style.scrollPaddingTop
     const measure = (): void => {
-      pageScroll.style.scrollPaddingTop = `${toolbar.offsetHeight}px`
+      writeScrollPaddingTop(pageScroll, `${toolbar.offsetHeight}px`)
     }
     const observer = new ResizeObserver(measure)
     observer.observe(toolbar)
     measure()
     return () => {
       observer.disconnect()
-      pageScroll.style.scrollPaddingTop = previous
+      writeScrollPaddingTop(pageScroll, previous)
     }
   }, [pageScroll])
   useLayoutEffect(() => {
-    for (const { rows, body } of sections) {
-      const parent = body.current
+    for (const { key, rows } of sections) {
+      const parent = (key === 'installed' ? installedBody : availableBody).current
       if (!parent) {
         continue
       }
@@ -174,12 +183,6 @@ export function AgentDetectionCatalog({
         className={cn('scroll-mt-8 outline-none', catalogPage ? '-mt-5' : 'space-y-3')}
       >
         <Tabs
-          ref={toolbarRef}
-          className={
-            catalogPage
-              ? 'sticky top-0 z-20 -mx-2 gap-3 bg-dialog-surface px-2 pt-5 pb-3'
-              : undefined
-          }
           value={tab}
           onValueChange={(value) => {
             if (value === 'defaults' || value === 'installed' || value === 'available') {
@@ -188,89 +191,98 @@ export function AgentDetectionCatalog({
             }
           }}
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div
-              ref={revealInstalled}
-              id={AGENTS_INSTALLED_SECTION_ID}
-              className="flex min-w-0 flex-wrap items-center gap-2"
-            >
-              <TabsList
-                size="sm"
-                className="max-w-full"
-                aria-label={t('auto.components.settings.Settings.8afa676615', 'Agents')}
+          <div
+            ref={toolbarRef}
+            className={
+              catalogPage
+                ? 'sticky top-0 z-20 -mx-2 flex flex-col gap-3 bg-dialog-surface px-2 pt-5 pb-3'
+                : undefined
+            }
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div
+                ref={revealInstalled}
+                id={AGENTS_INSTALLED_SECTION_ID}
+                className="flex min-w-0 flex-wrap items-center gap-2"
               >
-                {catalogPage && (
-                  <TabsTrigger value="defaults" data-agent-catalog-tab="defaults">
-                    {t('settings.agentCatalog.defaults', 'Defaults')}
+                <TabsList
+                  size="sm"
+                  className="max-w-full"
+                  aria-label={t('auto.components.settings.Settings.8afa676615', 'Agents')}
+                >
+                  {catalogPage && (
+                    <TabsTrigger value="defaults" data-agent-catalog-tab="defaults">
+                      {t('settings.agentCatalog.defaults', 'Defaults')}
+                    </TabsTrigger>
+                  )}
+                  <TabsTrigger
+                    value="installed"
+                    data-agent-catalog-tab="installed"
+                    className="overflow-visible"
+                  >
+                    {t('auto.components.settings.AgentsPane.02e0143be5', 'Installed')}
+                    <SettingsBadge tone="accent">
+                      {detectedAgents.length}{' '}
+                      {t('auto.components.settings.AgentsPane.ed3e110e61', 'detected')}
+                    </SettingsBadge>
                   </TabsTrigger>
-                )}
-                <TabsTrigger
-                  value="installed"
-                  data-agent-catalog-tab="installed"
-                  className="overflow-visible"
-                >
-                  {t('auto.components.settings.AgentsPane.02e0143be5', 'Installed')}
-                  <SettingsBadge tone="accent">
-                    {detectedAgents.length}{' '}
-                    {t('auto.components.settings.AgentsPane.ed3e110e61', 'detected')}
-                  </SettingsBadge>
-                </TabsTrigger>
-                <TabsTrigger
-                  value="available"
-                  data-agent-catalog-tab="available"
-                  className="overflow-visible"
-                >
-                  {t('auto.components.settings.AgentsPane.e8da2af684', 'Available to install')}
+                  <TabsTrigger
+                    value="available"
+                    data-agent-catalog-tab="available"
+                    className="overflow-visible"
+                  >
+                    {t('auto.components.settings.AgentsPane.e8da2af684', 'Available to install')}
+                    <SettingsBadge tone="muted">
+                      {undetectedAgents.length}{' '}
+                      {t('auto.components.settings.AgentsPane.024bd95089', 'agents')}
+                    </SettingsBadge>
+                  </TabsTrigger>
+                </TabsList>
+                {activeServerName ? (
                   <SettingsBadge tone="muted">
-                    {undetectedAgents.length}{' '}
-                    {t('auto.components.settings.AgentsPane.024bd95089', 'agents')}
+                    {t('auto.components.settings.AgentsPane.03e1a5081a', 'on {{value0}}', {
+                      value0: activeServerName
+                    })}
                   </SettingsBadge>
-                </TabsTrigger>
-              </TabsList>
-              {activeServerName ? (
-                <SettingsBadge tone="muted">
-                  {t('auto.components.settings.AgentsPane.03e1a5081a', 'on {{value0}}', {
-                    value0: activeServerName
-                  })}
-                </SettingsBadge>
-              ) : null}
+                ) : null}
+              </div>
+              {showingList && (
+                <Button
+                  type="button"
+                  variant="ghost-muted"
+                  size="toolbar"
+                  onClick={onRefresh}
+                  disabled={isRefreshing}
+                  title={
+                    activeServerEnvironmentId
+                      ? t(
+                          'auto.components.settings.AgentsPane.25a41a9aad',
+                          'Re-detect agents installed on this server'
+                        )
+                      : t(
+                          'auto.components.settings.AgentsPane.13647f9f80',
+                          'Re-read your shell PATH and re-detect installed agents'
+                        )
+                  }
+                  className="shrink-0"
+                >
+                  <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
+                  {isRefreshing
+                    ? t('auto.components.settings.AgentsPane.c9b33eb5c0', 'Refreshing…')
+                    : t('auto.components.settings.AgentsPane.0d9e293a02', 'Refresh')}
+                </Button>
+              )}
             </div>
-            {showingList && (
-              <Button
-                type="button"
-                variant="ghost-muted"
-                size="toolbar"
-                onClick={onRefresh}
-                disabled={isRefreshing}
-                title={
-                  activeServerEnvironmentId
-                    ? t(
-                        'auto.components.settings.AgentsPane.25a41a9aad',
-                        'Re-detect agents installed on this server'
-                      )
-                    : t(
-                        'auto.components.settings.AgentsPane.13647f9f80',
-                        'Re-read your shell PATH and re-detect installed agents'
-                      )
-                }
-                className="shrink-0"
-              >
-                <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
-                {isRefreshing
-                  ? t('auto.components.settings.AgentsPane.c9b33eb5c0', 'Refreshing…')
-                  : t('auto.components.settings.AgentsPane.0d9e293a02', 'Refresh')}
-              </Button>
+            {catalogPage && showingList && (
+              <AgentCatalogSearch
+                query={queries[tab]}
+                onChange={(query) => {
+                  pageScroll?.scrollTo({ top: 0 })
+                  setQueries((previous) => ({ ...previous, [tab]: query }))
+                }}
+              />
             )}
           </div>
-          {catalogPage && showingList && (
-            <AgentCatalogSearch
-              query={queries[tab]}
-              onChange={(query) => {
-                pageScroll?.scrollTo({ top: 0 })
-                setQueries((previous) => ({ ...previous, [tab]: query }))
-              }}
-            />
-          )}
         </Tabs>
         {catalogPage && (
           <div ref={revealDefaults} hidden={showingList} className="space-y-10 pt-3">
@@ -294,12 +306,14 @@ export function AgentDetectionCatalog({
             {t('auto.components.agent.AgentCombobox.579c768bde', 'No agents match your search.')}
           </div>
         )}
-        {sections.map(({ key, rows, body }) => (
+        {sections.map(({ key, rows }) => (
           <SettingsGroup
             key={key}
             className={rows.length === 0 || tab !== key || noMatches ? 'hidden' : undefined}
             bodyClassName="py-1.5"
-            bodyRef={catalogPage ? body : undefined}
+            bodyRef={
+              catalogPage ? (key === 'installed' ? installedBody : availableBody) : undefined
+            }
           >
             {!catalogPage && (
               <SettingsGroupScrollRows
@@ -309,7 +323,7 @@ export function AgentDetectionCatalog({
                     ? t('auto.components.settings.AgentsPane.02e0143be5', 'Installed')
                     : t('auto.components.settings.AgentsPane.e8da2af684', 'Available to install')
                 }
-                rowsRef={body}
+                rowsRef={key === 'installed' ? installedBody : availableBody}
               />
             )}
           </SettingsGroup>
@@ -349,10 +363,10 @@ export function AgentDetectionCatalog({
           </span>
           <Button
             type="button"
-            variant="ghost"
+            variant="ghost-destructive"
             size="xs"
             onClick={onRefresh}
-            className="h-6 shrink-0 gap-1.5 px-2 text-destructive hover:text-destructive"
+            className="shrink-0"
           >
             <RefreshCw className="size-3" />
             {t('auto.components.settings.AgentsPane.retryDetection', 'Retry')}

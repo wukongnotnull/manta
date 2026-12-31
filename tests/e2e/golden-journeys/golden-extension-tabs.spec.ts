@@ -11,6 +11,7 @@ test('keeps a draft while moving an extension tab and captures the requested ses
   electronApp,
   orcaPage: page
 }, info) => {
+  // Loading two extension guests, moving one across dock zones, and rendering a CLI screenshot is a multi-process journey.
   test.setTimeout(120_000)
   const { profile, home } = await electronApp.evaluate(({ app, BrowserWindow }) => {
     BrowserWindow.getAllWindows()[0].setContentSize(1280, 800)

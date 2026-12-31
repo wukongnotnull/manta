@@ -1,9 +1,10 @@
 import { z } from 'zod'
+import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 import { spec } from './plugin-host-method-spec'
 import * as stored from './plugin-host-api-storage-schemas'
 
 const base = { since: 11, scope: 'desktop', capability: null, surfaces: ['panel'] } as const
-const id = z.string().min(1).max(256)
+const id = lazyZodSchema(() => z.string().min(1).max(256))
 export const EXTENSION_TABS_API = {
   'tabs.open': spec({
     ...base,
@@ -12,22 +13,22 @@ export const EXTENSION_TABS_API = {
     mutation: true,
     summary:
       'Opens or focuses a declared tab of this extension in the originating session. Requires a click, key press or user command.',
-    params: z.strictObject({ id }),
-    result: z.object({ opened: z.literal(true) })
+    params: lazyZodSchema(() => z.strictObject({ id })),
+    result: lazyZodSchema(() => z.object({ opened: z.literal(true) }))
   }),
   'tabs.getContext': spec({
     ...base,
     mutation: false,
     summary:
       'The current extension tab id and visibility. No raw workspace or session identifier is exposed.',
-    params: z.strictObject({}).optional(),
-    result: z.object({ id, visible: z.boolean() })
+    params: lazyZodSchema(() => z.strictObject({}).optional()),
+    result: lazyZodSchema(() => z.object({ id, visible: z.boolean() }))
   }),
   'tabs.setDirty': spec({
     ...base,
     mutation: true,
     summary: 'Marks this tab as having unsaved edits. Save drafts independently of this flag.',
-    params: z.strictObject({ dirty: z.boolean() }),
+    params: lazyZodSchema(() => z.strictObject({ dirty: z.boolean() })),
     result: stored.storageSetResult
   }),
   'tabs.state.get': spec({

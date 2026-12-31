@@ -23,6 +23,10 @@ vi.mock('./hooks/app-commands/use-global-keybindings', () => ({
 vi.mock('./components/orca-profiles/ManagedSignInGate', () => ({
   ManagedSignInGate: () => <div data-testid="managed-signin-gate-stub" />
 }))
+vi.mock('./components/native-chat/dock-zones/extension-tab-actions', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  ExtensionTabServices: () => null
+}))
 vi.mock('./components/plugins/dialogs/PluginUpdateReviewHost', () => ({
   PluginUpdateReviewHost: () => null
 }))

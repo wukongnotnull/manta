@@ -1170,7 +1170,6 @@
       "searchDescription": "Varsayılanları ve CLI güncellemelerini ayarlayın, ajanları yükleyin ve başlatma komutlarını özelleştirin."
     },
     "chat": {
-      "permissionsAgentsLink": "Ayarlar → Ajan kataloğu",
       "permissionsTitle": "Yeni sohbetlerin izinleri",
       "permissionsAgentList": "Yeni sohbetlerin izinleri, ajana göre",
       "permissionsDescription": "Yalnızca yeni sohbetler için geçerlidir. Ajana özel varsayılanlar Ayarlar → Ajan kataloğu bölümündedir.",
@@ -4926,7 +4925,6 @@
         "cd50cec5d7": "Orca üzerinden birden fazla kodlama ajanını koordine edin.",
         "58a868e8e4": "Orkestrasyon",
         "f70ac54d38": "AI Sağlayıcı Hesapları",
-        "b49abbd2f7": "Ajanlar",
         "dev": "Geliştirici Araçları",
         "devDescription": "UI durumlarını denemek için yalnızca geliştiriciye yönelik araçlar.",
         "devBadge": "Dev",
@@ -12698,7 +12696,6 @@
             "77c02fa3c3": "windows",
             "d2952dfd74": "konum",
             "96ba2373b6": "ajan",
-            "bb9ad95777": "Ajanlar",
             "d8f3a8b8a0": "varsayılan",
             "167daeb5e9": "komut",
             "be59907510": "geçersiz kıl",
@@ -16219,8 +16216,6 @@
           "failed": "Dil değiştirilemedi"
         },
         "PluginContributionActionPanel": {
-          "open": "Paneli aç",
-          "openName": "Paneli aç: {{value0}}",
           "needsWorkspace": "Açık bir çalışma alanı gerekir"
         },
         "PluginContributionActionSyntax": {

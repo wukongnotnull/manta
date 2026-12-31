@@ -89,7 +89,8 @@ export function NativeChatSidePanelBackgroundTaskDetail({
           !event.defaultPrevented &&
           !isImeOwnedKeyboardEvent(event) &&
           !isEditableTarget(event.target) &&
-          event.currentTarget.contains(event.target as Node)
+          event.target instanceof Node &&
+          event.currentTarget.contains(event.target)
         ) {
           event.preventDefault()
           event.stopPropagation()

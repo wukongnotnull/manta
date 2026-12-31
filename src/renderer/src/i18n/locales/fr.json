@@ -734,7 +734,6 @@
       "searchDescription": "Configurer les valeurs par défaut et les mises à jour CLI, installer des agents et personnaliser leurs commandes de lancement."
     },
     "chat": {
-      "permissionsAgentsLink": "Paramètres → Catalogue d’agents",
       "permissionsTitle": "Autorisations pour les nouveaux chats",
       "permissionsAgentList": "Autorisations pour les nouveaux chats, par agent",
       "permissionsDescription": "S’applique uniquement aux nouveaux chats. Les agents ouverts dans un terminal utilisent Paramètres → Catalogue d’agents → Autorisations des agents.",
@@ -4557,7 +4556,6 @@
         "cd50cec5d7": "Coordonnez plusieurs agents de codage via Orca.",
         "58a868e8e4": "Orchestration",
         "f70ac54d38": "Comptes de fournisseurs d'IA",
-        "b49abbd2f7": "Agents",
         "dev": "Outils dev",
         "devDescription": "Outils réservés au développement pour exercer les états de l'UI.",
         "devBadge": "Dev",
@@ -12460,7 +12458,6 @@
             "77c02fa3c3": "windows",
             "d2952dfd74": "emplacement",
             "96ba2373b6": "agent",
-            "bb9ad95777": "Agents",
             "d8f3a8b8a0": "default",
             "167daeb5e9": "command",
             "be59907510": "remplacement",
@@ -14954,8 +14951,6 @@
           "needsWorkspace": "Nécessite un espace de travail ouvert"
         },
         "PluginContributionActionPanel": {
-          "open": "Ouvrir le panneau",
-          "openName": "Ouvrir le panneau : {{value0}}",
           "needsWorkspace": "Nécessite un espace de travail ouvert"
         },
         "PluginContributionActionLanguage": {

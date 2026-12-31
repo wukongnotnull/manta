@@ -119,6 +119,9 @@ const buttonVariants = cva(
         // A chat notice's quiet icon tool: faint until hovered or open; pressed fills with the theme accent.
         'chat-tool':
           'text-chat-foreground-faint hover:bg-accent hover:text-chat-foreground aria-expanded:bg-accent aria-expanded:text-chat-foreground aria-pressed:bg-theme-accent/16 aria-pressed:text-theme-accent aria-pressed:hover:bg-theme-accent/22 aria-pressed:hover:text-theme-accent',
+        // A full-width navigation row on a chat dock launcher surface.
+        'chat-nav':
+          'text-chat-foreground-strong hover:bg-chat-composer-border/30 focus-visible:bg-chat-composer-border/30',
         // The chat media viewer (theme-adaptive frosted chrome): active affirmative action in mark blue.
         'media-note':
           'bg-media-note text-media-note-foreground hover:bg-media-note-hover focus-visible:ring-media-note-ring',
@@ -207,6 +210,7 @@ const buttonVariants = cva(
         // A sidebar navigation row with a trailing icon action.
         'sidebar-nav-action':
           'h-9 w-full justify-start gap-[9px] rounded-lg px-2.5 pr-9 text-[13.5px] leading-5',
+        'chat-nav': 'h-[38px] w-full shrink-0 justify-start gap-2.5 rounded-lg px-2.5 text-sm',
         lg: 'h-10 gap-2 rounded-xl px-[18px] text-sm',
         icon: 'size-8',
         'icon-xxs': "size-5 rounded-md [&_svg:not([class*='size-'])]:size-3",

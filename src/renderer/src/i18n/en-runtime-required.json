@@ -758,10 +758,6 @@
             "workspaceCreate": "Create workspaces (new Git branches and worktrees) in your projects, local and SSH; a project's setup script runs as its settings say"
           }
         },
-        "PluginContributionActionPanel": {
-          "open": "Open panel",
-          "openName": "Open panel: {{value0}}"
-        },
         "PluginDevelopmentSection": {
           "title": "Development"
         },
@@ -856,11 +852,6 @@
         "agent-status-hooks-copy": {
           "7707c15abb": "Agent status hooks",
           "a68a642835": "Show when agents are working, waiting or done. Turning this off removes Orca’s hooks."
-        },
-        "agents": {
-          "search": {
-            "bb9ad95777": "Agents"
-          }
         },
         "computerUseSummary": {
           "permissionsRequired_one": "{{value0}} permission required before agents can operate app windows.",
@@ -1329,9 +1320,6 @@
         "nativeDropTempCopyFailed": "Orca couldn't copy {{count}} dropped files.",
         "nativeDropTempCopyFailed_one": "Orca couldn't copy {{count}} dropped file.",
         "nativeDropTempCopyFailed_other": "Orca couldn't copy {{count}} dropped files."
-      },
-      "useSettingsNavigationMetadata": {
-        "b49abbd2f7": "Agents"
       }
     },
     "lib": {
@@ -3689,9 +3677,6 @@
         "neverHeading_one": "Never saved for {{count}} site",
         "neverHeading_other": "Never saved for {{count}} sites"
       }
-    },
-    "chat": {
-      "permissionsAgentsLink": "Settings → Agent catalog"
     },
     "deleteAccount": {
       "confirmEmailLabel": "Type <email>{{email}}</email> to confirm",

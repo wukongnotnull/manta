@@ -30,6 +30,12 @@ export function tabEventPayload(channel: PushChannel, event: string, payload: un
   if (!channel.tab || event !== 'agent.status.changed' || !payload || typeof payload !== 'object') {
     return payload
   }
-  const { paneKey, terminalId, state, receivedAt, mainAgent } = payload as Record<string, unknown>
-  return { workspaceId: null, paneKey, terminalId, state, receivedAt, mainAgent }
+  return {
+    workspaceId: null,
+    paneKey: Reflect.get(payload, 'paneKey'),
+    terminalId: Reflect.get(payload, 'terminalId'),
+    state: Reflect.get(payload, 'state'),
+    receivedAt: Reflect.get(payload, 'receivedAt'),
+    mainAgent: Reflect.get(payload, 'mainAgent')
+  }
 }

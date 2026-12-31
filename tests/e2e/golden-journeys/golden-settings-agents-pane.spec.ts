@@ -6,6 +6,7 @@ import { dismissSetupScriptPrompts } from '../workspaces/sidebar/sidebar-setup-p
 test('opens agent defaults and switches between both agent catalog lists @golden', async ({
   orcaPage
 }) => {
+  // Agent detection launches real CLI probes whose slowest entries can take most of a minute.
   test.setTimeout(90_000)
   await orcaPage.setViewportSize({ width: 1280, height: 800 })
   await waitForSessionReady(orcaPage)
@@ -29,8 +30,9 @@ test('opens agent defaults and switches between both agent catalog lists @golden
   await expect(defaults).toBeHidden()
   await defaultsTab.click()
   await expect(defaults).toBeVisible()
-  // A selector that allocates a fresh snapshot without an equality arg loops
-  // useSyncExternalStore into React #185 — let detection churn settle before asserting.
-  await orcaPage.waitForTimeout(3_000)
+  await expect(orcaPage.locator('[data-agent-inventory-state]').first()).toHaveAttribute(
+    'data-agent-inventory-state',
+    'ready'
+  )
   await expect(orcaPage.locator('[role="alert"]')).toHaveCount(0)
 })

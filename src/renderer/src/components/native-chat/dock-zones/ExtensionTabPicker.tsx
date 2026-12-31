@@ -99,8 +99,6 @@ export function ExtensionTabLauncher({ sessionKey }: { sessionKey: string }) {
   if (!suggested.length) {
     return null
   }
-  const row =
-    'h-[38px] w-full shrink-0 justify-start gap-2.5 rounded-lg px-2.5 text-sm text-chat-foreground-strong hover:bg-chat-composer-border/30 focus-visible:bg-chat-composer-border/30'
   return (
     <>
       <div className="my-1 h-px bg-chat-composer-border" />
@@ -112,15 +110,15 @@ export function ExtensionTabLauncher({ sessionKey }: { sessionKey: string }) {
           key={item.tabKey}
           title={item.name}
           aria-label={item.name}
-          variant="ghost"
-          className={row}
+          variant="chat-nav"
+          size="chat-nav"
           onClick={() => openExtensionTab(item.tabKey, target)}
         >
           <TabTitle item={item} />
         </Button>
       ))}
       {more ? (
-        <Button variant="ghost" className={row} onClick={() => setOpen(true)}>
+        <Button variant="chat-nav" size="chat-nav" onClick={() => setOpen(true)}>
           <DotsThree className="size-4" />
           {t('extensionTabs.viewAll', 'View all…')}
         </Button>

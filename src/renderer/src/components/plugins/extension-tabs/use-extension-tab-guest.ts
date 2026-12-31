@@ -52,8 +52,7 @@ export function useExtensionTabGuest(
   useEffect(() => {
     const api = window.api?.plugins
     let disposed = false
-    let generation = 0
-    let revision = 0
+    const counters = { generation: 0, revision: 0 }
     let deferred = false
     let stopped = false
     let current: Entry | undefined
@@ -64,7 +63,7 @@ export function useExtensionTabGuest(
       }
     }
     function detach(): void {
-      generation += 1
+      counters.generation += 1
       release(current?.sessionToken)
       current = undefined
     }
@@ -90,7 +89,7 @@ export function useExtensionTabGuest(
         fail('TAB_ISOLATION_REQUIRED')
         return
       }
-      const request = ++generation
+      const request = ++counters.generation
       let readFailure: TabFailure = 'TAB_LOAD_ERROR'
       const result = await api
         .readPanelEntry({
@@ -106,7 +105,7 @@ export function useExtensionTabGuest(
           }
           return null
         })
-      if (disposed || request !== generation) {
+      if (disposed || request !== counters.generation) {
         if (current?.sessionToken !== result?.sessionToken) {
           release(result?.sessionToken)
         }
@@ -137,7 +136,7 @@ export function useExtensionTabGuest(
         return
       }
       current = {
-        revision: ++revision,
+        revision: ++counters.revision,
         guest,
         sessionToken: result.sessionToken,
         components: result.ui === 'components'

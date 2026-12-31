@@ -1326,7 +1326,6 @@
   },
   "settings": {
     "chat": {
-      "permissionsAgentsLink": "Settings → Agent catalog",
       "permissionsTitle": "Permissions for new chats",
       "permissionsAgentList": "Permissions for new chats, by agent",
       "permissionsDescription": "New chats only. Agent-specific defaults are in Settings → Agent catalog.",
@@ -5146,7 +5145,6 @@
         "cd50cec5d7": "Coordinate multiple coding agents through Orca.",
         "58a868e8e4": "Orchestration",
         "f70ac54d38": "AI Provider Accounts",
-        "b49abbd2f7": "Agents",
         "dev": "Dev Tools",
         "devDescription": "Dev-only tools for exercising UI states.",
         "devBadge": "Dev",
@@ -13000,7 +12998,6 @@
             "77c02fa3c3": "windows",
             "d2952dfd74": "location",
             "96ba2373b6": "agent",
-            "bb9ad95777": "Agents",
             "d8f3a8b8a0": "default",
             "167daeb5e9": "command",
             "be59907510": "override",
@@ -16723,8 +16720,6 @@
           "needsWorkspace": "Needs an open workspace"
         },
         "PluginContributionActionPanel": {
-          "open": "Open panel",
-          "openName": "Open panel: {{value0}}",
           "needsWorkspace": "Needs an open workspace"
         },
         "PluginContributionActionLanguage": {

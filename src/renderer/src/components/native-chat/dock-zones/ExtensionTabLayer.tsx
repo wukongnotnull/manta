@@ -15,6 +15,7 @@ import { openExtensionDetails } from '@/components/plugins/state/extension-detai
 import { DOCK_ZONE_IDS, type ChatDockLayout } from './chat-dock-layout-state'
 import { registerExtensionTab, reloadExtensionTab } from './extension-tab-actions'
 import { createNonSecureContextUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
+import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 const Frame = lazy(async () => ({
   default: (await import('../../plugins/extension-tabs/ExtensionTabFrame')).ExtensionTabFrame
 }))
@@ -26,7 +27,7 @@ type LayerProps = {
 }
 
 const hiddenPages = new Map<string, () => void>()
-let pressureMonitor: ReturnType<typeof setInterval> | undefined
+let stopPressureMonitor: (() => void) | undefined
 async function checkMemoryPressure(): Promise<void> {
   const oldest = hiddenPages.values().next().value
   if (
@@ -56,14 +57,20 @@ function useRetainedPage(id: string, visible: boolean, retain: boolean) {
     if (hiddenPages.size > 3) {
       hiddenPages.values().next().value?.()
     }
-    pressureMonitor ??= setInterval(() => void checkMemoryPressure(), 30_000)
+    if (!stopPressureMonitor) {
+      stopPressureMonitor = installWindowVisibilityInterval({
+        run: () => void checkMemoryPressure(),
+        intervalMs: 30_000,
+        slowWhileUnfocused: true
+      })
+    }
     const timer = setTimeout(release, 30 * 60_000)
     return () => {
       clearTimeout(timer)
       hiddenPages.delete(id)
       if (hiddenPages.size === 0) {
-        clearInterval(pressureMonitor)
-        pressureMonitor = undefined
+        stopPressureMonitor?.()
+        stopPressureMonitor = undefined
       }
     }
   }, [visible, retain, alive, id])

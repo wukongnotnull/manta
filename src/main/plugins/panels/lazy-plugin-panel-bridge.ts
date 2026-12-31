@@ -96,7 +96,7 @@ export class LazyPluginPanelBridge {
       if (!this.pendingPanelCalls.has(pending) || this.disposed) {
         throw new Error('extension tab closed')
       }
-      return bridge.request(request)
+      return await bridge.request(request)
     } finally {
       this.pendingPanelCalls.delete(pending)
     }

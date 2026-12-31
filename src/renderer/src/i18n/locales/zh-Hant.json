@@ -1211,7 +1211,6 @@
       "searchDescription": "設定代理程式預設值和 CLI 更新，安裝代理程式並自訂啟動命令。"
     },
     "chat": {
-      "permissionsAgentsLink": "設定 → 代理程式管理",
       "permissionsTitle": "新聊天的權限",
       "permissionsAgentList": "新聊天的權限（依代理程式）",
       "permissionsDescription": "僅適用於新聊天。各代理程式的預設設定位於「設定 → 代理程式管理」。",
@@ -4967,7 +4966,6 @@
         "cd50cec5d7": "透過 Orca 協調多個程式開發代理程式。",
         "58a868e8e4": "編排",
         "f70ac54d38": "AI 供應商帳戶",
-        "b49abbd2f7": "代理程式",
         "dev": "開發工具",
         "devDescription": "僅供開發使用的工具，用於測試 UI 狀態。",
         "devBadge": "Dev",
@@ -12737,7 +12735,6 @@
             "77c02fa3c3": "Windows",
             "d2952dfd74": "位置",
             "96ba2373b6": "代理程式",
-            "bb9ad95777": "代理程式",
             "d8f3a8b8a0": "預設",
             "167daeb5e9": "命令",
             "be59907510": "覆寫",
@@ -16258,8 +16255,6 @@
           "failed": "無法切換語言"
         },
         "PluginContributionActionPanel": {
-          "open": "開啟面板",
-          "openName": "開啟面板：{{value0}}",
           "needsWorkspace": "需要開啟的工作區"
         },
         "PluginContributionActionSyntax": {

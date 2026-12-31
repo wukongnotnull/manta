@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import { PLUGIN_HOST_API as api } from '../../../../shared/plugins/workers/plugin-host-api'
 import { bind } from './plugin-host-method-bind'
 import { PluginHostCallError } from './plugin-host-call-scope'
@@ -12,7 +13,7 @@ import {
   projectPluginWorkspaceContext
 } from './plugin-workspace-projection'
 
-const worktreeShowAnswer = z.object({ worktree: z.object({ id: z.string() }) })
+const worktreeShowAnswer = lazyZodSchema(() => z.object({ worktree: z.object({ id: z.string() }) }))
 export const EXTENSION_WORKSPACE_HANDLERS = {
   'workspace.readContext': bind(
     api['workspace.readContext'],

@@ -2575,7 +2575,6 @@
       }
     },
     "chat": {
-      "permissionsAgentsLink": "Configurações → Catálogo de agentes",
       "permissionsTitle": "Permissões para novos chats",
       "permissionsAgentList": "Permissões para novos chats, por agente",
       "permissionsDescription": "Somente novos chats. Os padrões de cada agente estão em Configurações → Catálogo de agentes.",
@@ -5208,7 +5207,6 @@
         "cd50cec5d7": "Coordene vários agentes de código através do Orca.",
         "58a868e8e4": "Orquestração",
         "f70ac54d38": "Contas de Provedores de IA",
-        "b49abbd2f7": "Agentes",
         "dev": "Ferramentas de Dev",
         "devDescription": "Ferramentas exclusivas para desenvolvedores testarem estados de UI.",
         "devBadge": "Dev",
@@ -8583,7 +8581,6 @@
             "77c02fa3c3": "windows",
             "d2952dfd74": "local",
             "96ba2373b6": "agente",
-            "bb9ad95777": "Agentes",
             "d8f3a8b8a0": "padrão",
             "167daeb5e9": "comando",
             "be59907510": "substituição",
@@ -12604,8 +12601,6 @@
           "failed": "{{value0}} falhou"
         },
         "PluginContributionActionPanel": {
-          "open": "Abrir painel",
-          "openName": "Abrir painel: {{value0}}",
           "needsWorkspace": "Requer um espaço de trabalho aberto"
         },
         "PluginDetailPage": {

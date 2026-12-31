@@ -1170,7 +1170,6 @@
       "searchDescription": "Vorgaben und CLI-Updates konfigurieren, Agenten installieren und Startbefehle anpassen."
     },
     "chat": {
-      "permissionsAgentsLink": "Einstellungen → Agentenkatalog",
       "permissionsTitle": "Berechtigungen für neue Chats",
       "permissionsAgentList": "Berechtigungen für neue Chats, nach Agent",
       "permissionsDescription": "Nur für neue Chats. Agentenspezifische Standardwerte befinden sich unter Einstellungen → Agentenkatalog.",
@@ -4926,7 +4925,6 @@
         "cd50cec5d7": "Mehrere Coding-Agenten über Orca koordinieren.",
         "58a868e8e4": "Orchestrierung",
         "f70ac54d38": "Konten bei KI-Anbietern",
-        "b49abbd2f7": "Agenten",
         "dev": "Entwicklerwerkzeuge",
         "devDescription": "Werkzeuge nur für die Entwicklung zum Testen von UI-Zuständen.",
         "devBadge": "Entwicklung",
@@ -12692,7 +12690,6 @@
             "77c02fa3c3": "windows",
             "d2952dfd74": "Speicherort",
             "96ba2373b6": "Agent",
-            "bb9ad95777": "Agenten",
             "d8f3a8b8a0": "Standard",
             "167daeb5e9": "Befehl",
             "be59907510": "Überschreiben",
@@ -16213,8 +16210,6 @@
           "failed": "Sprache konnte nicht gewechselt werden"
         },
         "PluginContributionActionPanel": {
-          "open": "Panel öffnen",
-          "openName": "Panel öffnen: {{value0}}",
           "needsWorkspace": "Benötigt einen geöffneten Arbeitsbereich"
         },
         "PluginContributionActionSyntax": {

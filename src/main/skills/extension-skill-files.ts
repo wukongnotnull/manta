@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
+import { errnoCodeOrUnknown } from '../../shared/errors/errno-code'
 import { extensionSkillNameSchema } from '../../shared/plugins/contributions/extension-skill-contribution'
 import { readBoundedFileBytes } from '../plugins/artifacts/plugin-contained-artifact'
 import {
@@ -27,7 +28,7 @@ export async function matchesCopy(path: string, digest: string): Promise<boolean
   try {
     return (await hashExtensionSkillDirectory(path)) === digest
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code) {
+    if (errnoCodeOrUnknown(error) !== 'unknown') {
       throw error
     }
     return false

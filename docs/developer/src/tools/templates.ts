@@ -1,9 +1,27 @@
 import { globSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import ts from 'typescript'
-import { labels, type Template } from './project'
+import { isTemplate, labels, type Template } from './project'
 
 // Only literal template data crosses into the website. Never run CLI modules in a visitor's browser.
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function isStringRecord(value: unknown): value is Record<string, string> {
+  return isPlainObject(value) && Object.values(value).every((entry) => typeof entry === 'string')
+}
+
+function isTemplateSources(
+  value: Record<string, Record<string, string>>
+): value is Record<Template, Record<string, string>> {
+  return (
+    Object.keys(labels).every((key) => Object.hasOwn(value, key)) &&
+    Object.keys(value).every((key) => isTemplate(key))
+  )
+}
+
 function readTemplates(root: string) {
   const files = globSync('src/cli/*/authoring/*template*.ts', { cwd: root })
   const templates = new Map<string, Record<string, string>>()
@@ -31,7 +49,7 @@ function readTemplates(root: string) {
         continue
       }
       const template = statement.name.text.replace(/[A-Z]/g, (s) => `-${s.toLowerCase()}`)
-      if (!Object.hasOwn(labels, template)) {
+      if (!isTemplate(template)) {
         continue
       }
       const values = new Map(variables)
@@ -39,6 +57,13 @@ function readTemplates(root: string) {
       values.set('input.name', '@@NAME@@')
       values.set('scopeName', 'source.@@SCOPE@@')
       values.set('extension', template === 'syntax' ? '.@@SUFFIX@@' : '.@@ID@@')
+      function literalString(expr: ts.Expression): string {
+        const value = literal(expr)
+        if (typeof value !== 'string') {
+          throw new Error(`模板 ${template} 的插值不是字符串`)
+        }
+        return value
+      }
       function literal(expr: ts.Expression): unknown {
         if (ts.isStringLiteralLike(expr)) {
           return expr.text
@@ -79,7 +104,7 @@ function readTemplates(root: string) {
                     ? '@@HTML@@'
                     : expression.getText().endsWith('_TYPES_DIR')
                       ? '.orca/types'
-                      : literal(expression)) + fragment.text
+                      : literalString(expression)) + fragment.text
               )
               .join('')
           )
@@ -91,16 +116,18 @@ function readTemplates(root: string) {
             case 'readme':
               return ''
             case 'manifest': {
-              const { execution, main, contributes, capabilities } = literal(
-                expr.arguments[2]
-              ) as Record<string, unknown>
+              const manifestFields = literal(expr.arguments[2])
+              if (!isPlainObject(manifestFields)) {
+                throw new Error(`模板 ${template} 的 manifest 字段不是对象`)
+              }
+              const { execution, main, contributes, capabilities } = manifestFields
               return `${JSON.stringify(
                 {
                   manifestVersion: 2,
                   id: '@@ID@@',
                   name: '@@NAME@@',
                   version: '0.1.0',
-                  description: labels[template as Template],
+                  description: labels[template],
                   engines: { manta: '>=0.3.15' },
                   execution,
                   main,
@@ -126,7 +153,11 @@ function readTemplates(root: string) {
         if (!ts.isPropertyAssignment(property) || property.name.getText() !== 'files') {
           continue
         }
-        const files = literal(property.initializer) as Record<string, string>
+        const extractedFiles = literal(property.initializer)
+        if (!isStringRecord(extractedFiles)) {
+          throw new Error(`模板 ${template} 的 files 字段不是字符串表`)
+        }
+        const files = extractedFiles
         const manifest = Object.keys(files).find(
           (key) => key.endsWith('.json') && files[key].includes('"manifestVersion"')
         )
@@ -150,5 +181,9 @@ export function templateSources(root = resolve(process.cwd(), '../..')) {
   if (ids.length !== templates.size || ids.some((id) => !templates.has(id))) {
     throw new Error('网站项目模板与 CLI 模板名称不一致')
   }
-  return Object.fromEntries(templates) as Record<Template, Record<string, string>>
+  const extracted = Object.fromEntries(templates)
+  if (!isTemplateSources(extracted)) {
+    throw new Error('网站项目模板与扩展模板类型不一致')
+  }
+  return extracted
 }

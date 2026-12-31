@@ -18,16 +18,23 @@ export const EMPTY_CHAT_DOCK_LAYOUT: ChatDockLayout = {
   launcherSummoned: false
 }
 
+export function createDockZoneState(
+  tabs: readonly ChatDockTab[],
+  activeTabId: string | null
+): DockZoneState {
+  return { tabs, activeTabId }
+}
+
 function clampRatio(ratio: number): number {
   return Math.min(1, Math.max(0, ratio))
 }
 
 function withoutTab(state: DockZoneState, tabId: string): DockZoneState {
   const tabs = state.tabs.filter((tab) => tab.id !== tabId)
-  return {
+  return createDockZoneState(
     tabs,
-    activeTabId: state.activeTabId === tabId ? (tabs.at(-1)?.id ?? null) : state.activeTabId
-  }
+    state.activeTabId === tabId ? (tabs.at(-1)?.id ?? null) : state.activeTabId
+  )
 }
 
 function pruneEmptyZones(zones: ChatDockLayout['zones']): ChatDockLayout['zones'] {
@@ -68,7 +75,7 @@ function putTab(layout: ChatDockLayout, zone: DockZoneId, tab: ChatDockTab): Cha
   }
   const target = layout.zones[zone]
   const kept = target ? withoutTab(target, tab.id).tabs : []
-  zones[zone] = { tabs: [...kept, tab], activeTabId: tab.id }
+  zones[zone] = createDockZoneState([...kept, tab], tab.id)
   return pruneExpandedZone({ ...layout, zones: pruneEmptyZones(zones) })
 }
 
@@ -91,7 +98,7 @@ export function openDockKind(
         ...layout,
         visible: true,
         launcherSummoned: false,
-        zones: { ...layout.zones, [existingZone]: { ...existing, activeTabId: tab.id } }
+        zones: { ...layout.zones, [existingZone]: createDockZoneState(existing.tabs, tab.id) }
       }
     }
     return layout
@@ -104,7 +111,7 @@ export function openDockKind(
         ...layout,
         visible: true,
         launcherSummoned: false,
-        zones: { ...layout.zones, [existingZone]: { ...existing, activeTabId: tab.id } }
+        zones: { ...layout.zones, [existingZone]: createDockZoneState(existing.tabs, tab.id) }
       }
     }
     return layout
@@ -185,7 +192,7 @@ export function moveDockTab(
     if (!state || state.activeTabId === tabId) {
       return layout
     }
-    return { ...layout, zones: { ...layout.zones, [zone]: { ...state, activeTabId: tabId } } }
+    return { ...layout, zones: { ...layout.zones, [zone]: createDockZoneState(state.tabs, tabId) } }
   }
   const tab = layout.zones[source]?.tabs.find((candidate) => candidate.id === tabId)
   if (!tab) {
@@ -221,7 +228,7 @@ export function closeOtherDockTabs(layout: ChatDockLayout, tabId: string): ChatD
   }
   return {
     ...layout,
-    zones: { ...layout.zones, [source]: { tabs: [tab], activeTabId: tab.id } }
+    zones: { ...layout.zones, [source]: createDockZoneState([tab], tab.id) }
   }
 }
 
@@ -268,7 +275,7 @@ export function setDockZoneActive(
   if (!state || state.activeTabId === tabId || !state.tabs.some((tab) => tab.id === tabId)) {
     return layout
   }
-  return { ...layout, zones: { ...layout.zones, [zone]: { ...state, activeTabId: tabId } } }
+  return { ...layout, zones: { ...layout.zones, [zone]: createDockZoneState(state.tabs, tabId) } }
 }
 
 export function setDockZoneSize(

@@ -105,7 +105,6 @@
       "searchDescription": "기본값과 CLI 업데이트를 설정하고 에이전트를 설치하거나 실행 명령을 변경합니다."
     },
     "chat": {
-      "permissionsAgentsLink": "설정 → 에이전트 목록",
       "permissionsTitle": "새 채팅의 권한",
       "permissionsAgentList": "새 채팅의 권한(에이전트별)",
       "permissionsDescription": "새 채팅에만 적용됩니다. 에이전트별 기본값은 설정 → 에이전트 목록에 있습니다.",
@@ -3861,7 +3860,6 @@
         "cd50cec5d7": "Orca를 통해 여러 코딩 에이전트를 조율합니다.",
         "58a868e8e4": "오케스트레이션",
         "f70ac54d38": "AI 공급자 계정",
-        "b49abbd2f7": "에이전트",
         "dev": "개발자 도구",
         "devDescription": "UI 상태를 테스트하기 위한 개발자 전용 도구.",
         "devBadge": "개발",
@@ -11551,7 +11549,6 @@
             "77c02fa3c3": "Windows",
             "d2952dfd74": "위치",
             "96ba2373b6": "에이전트",
-            "bb9ad95777": "에이전트",
             "d8f3a8b8a0": "기본값",
             "167daeb5e9": "명령",
             "be59907510": "재정의",
@@ -14112,8 +14109,6 @@
           "needsWorkspace": "열린 워크스페이스가 필요합니다"
         },
         "PluginContributionActionPanel": {
-          "open": "패널 열기",
-          "openName": "패널 열기: {{value0}}",
           "needsWorkspace": "열린 워크스페이스가 필요합니다"
         },
         "PluginContributionActionLanguage": {

@@ -68,7 +68,7 @@ function TaskRow({
         size="picker-item"
         data-side-panel-background-task={row.id}
         data-task-state={row.displayState}
-        className="flex items-start pr-3"
+        className="flex items-start"
         style={{ paddingLeft: inset }}
         title={taskTimes(row, hostClockOffsetMs, dateTime)}
         onClick={() => onOpen(row)}

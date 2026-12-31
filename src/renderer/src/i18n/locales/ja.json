@@ -110,7 +110,6 @@
         "agentsDescription": "各 Agent をチャット UI と CLI のどちらで開くか選択します。",
         "toggle": "デフォルトでチャット UI を使用"
       },
-      "permissionsAgentsLink": "設定 → Agent カタログ",
       "permissionsTitle": "新しいチャットの権限",
       "permissionsAgentList": "新しいチャットの権限（Agent 別）",
       "permissionsDescription": "新規チャットにのみ適用されます。ターミナルで開く Agent には、設定 → Agent カタログ → Agent の権限が適用されます。",
@@ -3861,7 +3860,6 @@
         "cd50cec5d7": "Orca を通じて複数のコーディング Agent を調整します。",
         "58a868e8e4": "オーケストレーション",
         "f70ac54d38": "AI プロバイダーアカウント",
-        "b49abbd2f7": "Agent",
         "dev": "開発者ツール",
         "devDescription": "UI の状態を確認するための開発者専用ツール。",
         "devBadge": "Dev",
@@ -11590,7 +11588,6 @@
             "77c02fa3c3": "Windows",
             "d2952dfd74": "場所",
             "96ba2373b6": "Agent",
-            "bb9ad95777": "Agent",
             "d8f3a8b8a0": "デフォルト",
             "167daeb5e9": "コマンド",
             "be59907510": "上書き",
@@ -14112,8 +14109,6 @@
           "needsWorkspace": "ワークスペースを開く必要があります"
         },
         "PluginContributionActionPanel": {
-          "open": "パネルを開く",
-          "openName": "パネルを開く: {{value0}}",
           "needsWorkspace": "ワークスペースを開く必要があります"
         },
         "PluginContributionActionLanguage": {

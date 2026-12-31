@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { it, expect } from 'vitest'
 import { extensionTabStorage, deleteExtensionTabSession } from './extension-tab-storage'
 
-it('keeps the previous tab snapshot on quota rejection and erases only the deleted session', () => {
+it('keeps the previous tab snapshot on quota rejection and erases only the deleted session', async () => {
   const dataDir = mkdtempSync(join(tmpdir(), 'manta-tabs-'))
   try {
     const request = {
@@ -14,7 +14,7 @@ it('keeps the previous tab snapshot on quota rejection and erases only the delet
       worktreeId: 'A',
       tabId: 'json',
       params: { key: 'draft' },
-      method: 'tabs.state.get'
+      method: 'tabs.state.get' as const
     }
     const store = (sessionKey: string, value: string) =>
       extensionTabStorage({
@@ -23,10 +23,13 @@ it('keeps the previous tab snapshot on quota rejection and erases only the delet
         method: 'tabs.state.set',
         params: { key: 'draft', value }
       })
-    expect(store('local:a', 'alpha')).toEqual({ ok: true, value: { ok: true } })
-    expect(store('local:b', 'beta')).toEqual({ ok: true, value: { ok: true } })
-    expect(store('local:a', '测'.repeat(12000))).toMatchObject({ ok: false, code: 'too_large' })
-    expect(extensionTabStorage(request)).toEqual({ ok: true, value: { value: 'alpha' } })
+    expect(await store('local:a', 'alpha')).toEqual({ ok: true, value: { ok: true } })
+    expect(await store('local:b', 'beta')).toEqual({ ok: true, value: { ok: true } })
+    expect(await store('local:a', '测'.repeat(12000))).toMatchObject({
+      ok: false,
+      code: 'too_large'
+    })
+    expect(await extensionTabStorage(request)).toEqual({ ok: true, value: { value: 'alpha' } })
     for (const other of [
       { tabId: 'other' },
       { worktreeId: 'B' },
@@ -34,14 +37,14 @@ it('keeps the previous tab snapshot on quota rejection and erases only the delet
       { sessionKey: 'remote:a' },
       { extensionKey: 'test.other' }
     ]) {
-      expect(extensionTabStorage({ ...request, ...other })).toEqual({
+      expect(await extensionTabStorage({ ...request, ...other })).toEqual({
         ok: true,
         value: { value: null }
       })
     }
-    deleteExtensionTabSession(dataDir, 'local:a')
-    expect(extensionTabStorage(request)).toEqual({ ok: true, value: { value: null } })
-    expect(extensionTabStorage({ ...request, sessionKey: 'local:b' })).toEqual({
+    await deleteExtensionTabSession(dataDir, 'local:a')
+    expect(await extensionTabStorage(request)).toEqual({ ok: true, value: { value: null } })
+    expect(await extensionTabStorage({ ...request, sessionKey: 'local:b' })).toEqual({
       ok: true,
       value: { value: 'beta' }
     })

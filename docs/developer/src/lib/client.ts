@@ -231,7 +231,7 @@ async function runSearch() {
   }
 }
 input.oninput = (e) => {
-  if (!(e as InputEvent).isComposing) {
+  if (!(e instanceof InputEvent) || !e.isComposing) {
     void runSearch()
   }
 }
@@ -274,13 +274,13 @@ document.addEventListener('keydown', (e) => {
   if (e.target !== input) {
     return
   }
-  const links = hits.querySelectorAll('a,button')
+  const links = hits.querySelectorAll<HTMLElement>('a,button')
   if (!links.length) {
     return
   }
   if (e.key === 'Enter') {
     e.preventDefault()
-    ;(links[Math.max(0, selected)] as HTMLElement).click()
+    links[Math.max(0, selected)].click()
   }
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault()

@@ -9,6 +9,7 @@ import type { ServerWorktreeRows, PairedWorkspaceContext } from './mobile-relay-
 import { AGENT_STATUS_STATES } from '../../../shared/agent-status/contracts/agent-status-types'
 import type { PairedExtensionAgent } from '../terminal/wait/active-worktree-context-fallback'
 import { z } from 'zod'
+import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import {
   parseExecutionHostId,
   type ExecutionHostId
@@ -23,19 +24,21 @@ import type {
 } from './mobile-desktop-relay-hosts'
 import { describeRelayHost, relayHostFence } from './mobile-relay-host-descriptions'
 
-const terminalRows = z.object({
-  terminals: z
-    .array(
-      z.object({
-        worktreeId: z.string(),
-        handle: z.string().min(1).max(PLUGIN_TERMINAL_ID_MAX_LENGTH),
-        title: z.string().nullish(),
-        paneTitle: z.string().nullish(),
-        verdict: z.string().optional()
-      })
-    )
-    .max(PLUGIN_WORKSPACE_TERMINAL_LIMIT)
-})
+const terminalRows = lazyZodSchema(() =>
+  z.object({
+    terminals: z
+      .array(
+        z.object({
+          worktreeId: z.string(),
+          handle: z.string().min(1).max(PLUGIN_TERMINAL_ID_MAX_LENGTH),
+          title: z.string().nullish(),
+          paneTitle: z.string().nullish(),
+          verdict: z.string().optional()
+        })
+      )
+      .max(PLUGIN_WORKSPACE_TERMINAL_LIMIT)
+  })
+)
 
 export async function readPairedExtensionTerminals(
   hosts: Pick<MobileDesktopRelayHosts, 'list' | 'call'>,
@@ -83,14 +86,16 @@ export async function readPairedExtensionTerminals(
     .map((row) => ({ handle: row.handle, title: row.paneTitle ?? row.title ?? null }))
 }
 
-const agentRow = z.object({
-  paneKey: z.string().min(1).max(2048),
-  address: z.string().max(PLUGIN_TERMINAL_ID_MAX_LENGTH).optional(),
-  state: z.enum(AGENT_STATUS_STATES),
-  stateStartedAt: z.number().finite(),
-  agentType: z.string().max(128).nullish(),
-  restoredUnconfirmed: z.boolean().optional()
-})
+const agentRow = lazyZodSchema(() =>
+  z.object({
+    paneKey: z.string().min(1).max(2048),
+    address: z.string().max(PLUGIN_TERMINAL_ID_MAX_LENGTH).optional(),
+    state: z.enum(AGENT_STATUS_STATES),
+    stateStartedAt: z.number().finite(),
+    agentType: z.string().max(128).nullish(),
+    restoredUnconfirmed: z.boolean().optional()
+  })
+)
 
 export function pairedExtensionAgents(rows: unknown): PairedExtensionAgent[] {
   if (!Array.isArray(rows)) {
