@@ -96,6 +96,12 @@ design-docs/
 # Planning docs stay local; allow durable documentation below.
 docs/**
 !docs/
+!docs/developer/
+!docs/developer/**
+/docs/developer/node_modules/
+/docs/developer/.astro/
+/docs/developer/dist/
+/docs/developer/.generated/
 !docs/site/
 !docs/site/**
 !docs/assets/
