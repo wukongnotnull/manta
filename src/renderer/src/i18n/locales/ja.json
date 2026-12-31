@@ -22848,7 +22848,7 @@
         "linkActions": "リンク操作"
       },
       "imageGallery": {
-        "scopeHelp": "プレビューを開いたときにチャットのこの付近にあった画像です。それより上や下の画像は含まれません。更新するには、閉じてからもう一度開いてください。",
+        "scopeHelp": "← または → で画像を循環して表示します。新しい画像を含めるには、プレビューを開き直してください。",
         "description": "このビューの画像: {{count}} 枚中 {{position}} 枚目。{{help}}",
         "stepAnnouncement": "このビューの {{count}} 枚中 {{position}} 枚目の画像: {{title}}。",
         "firstImage": "最初の画像です。",

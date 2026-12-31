@@ -9,12 +9,11 @@ import type {
 /** An attachment block, identified by the object itself so equal blocks stay distinct images. */
 export type NativeChatGalleryBlock = Extract<NativeChatBlock, { type: 'image-ref' }>
 
-/** The settled message an image belongs to. Null keeps pending, streaming and tool-run images out of
- *  a chat's image set: their ids or contents can still be replaced while a preview is open. */
+/** Default owner for inline images. Completed attachments can supply their own during a live turn. */
 export const NativeChatGalleryMessageContext = createContext<string | null>(null)
 
 /** Null for rows that can still be replaced under the same id: a send or launch the echo replaces,
- *  and the agent's rows while its turn works, whose words and images may still be rewritten. */
+ *  or streaming prose when the caller supplies the turn state. */
 export function nativeChatGalleryMessageId(
   message: NativeChatMessage,
   turnIsWorking?: boolean

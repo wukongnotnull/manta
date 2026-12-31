@@ -23949,7 +23949,7 @@
         "linkActions": "Link-Aktionen"
       },
       "imageGallery": {
-        "scopeHelp": "Bilder in der Nähe dieser Stelle im Chat beim Öffnen der Vorschau. Weiter oben oder unten liegende Bilder sind nicht enthalten. Zum Aktualisieren schließen und erneut öffnen.",
+        "scopeHelp": "Mit ← oder → durch die Bilder blättern. Öffne die Vorschau erneut, um neue Bilder einzubeziehen.",
         "description": "Bilder in dieser Ansicht: {{position}} von {{count}}. {{help}}",
         "stepAnnouncement": "Bild {{position}} von {{count}} in dieser Ansicht: {{title}}.",
         "firstImage": "Erstes Bild.",

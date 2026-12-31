@@ -60,6 +60,7 @@ export function NativeChatToolRun({
   trailing,
   disclosureId,
   asides,
+  galleryMessageId,
   runtimeContext
 }: {
   blocks: NativeChatBlock[]
@@ -84,6 +85,7 @@ export function NativeChatToolRun({
   /** Remember disclosure by message id outside the windowed row’s lifetime. */
   disclosureId?: string
   asides?: NativeChatToolRunAsides
+  galleryMessageId?: string | null
   runtimeContext?: RuntimeFileOperationArgs | null
 }): React.JSX.Element | null {
   const t = useTranslate()
@@ -227,6 +229,7 @@ export function NativeChatToolRun({
       {/* A read's result is the image the agent saw, so it shows without opening the run. */}
       <NativeChatImageAttachments
         blocks={viewedImages}
+        galleryMessageId={galleryMessageId}
         runtimeContext={runtimeContext}
         className="mb-0 mt-1"
       />

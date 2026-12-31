@@ -104,7 +104,7 @@ export type TilePreview = {
 type ImageTile = { key: string; block: ImageRef; eligible: boolean }
 
 /** Capture eligible identities in order. Only the selected original needs a viewer lease. */
-export function useNativeChatImagePreviews(tiles: readonly ImageTile[]) {
+export function useNativeChatImagePreviews(tiles: readonly ImageTile[], loop = false) {
   const [previews, setPreviews] = useState<ReadonlyMap<string, string | null>>(() => new Map())
   const register = useCallback((key: string, src: string | null) => {
     setPreviews((current) => new Map(current).set(key, src))
@@ -134,8 +134,8 @@ export function useNativeChatImagePreviews(tiles: readonly ImageTile[]) {
       )
     : []
   const index = selected ? steps.indexOf(selected) : null
-  const onIndexChange = (to: number | null): void => {
-    setDirection(to !== null && index !== null && to < index ? -1 : 1)
+  const onIndexChange = (to: number | null, by = 1): void => {
+    setDirection(by)
     setViewing(to === null ? null : tiles.indexOf(steps[to]))
   }
   return {
@@ -145,6 +145,7 @@ export function useNativeChatImagePreviews(tiles: readonly ImageTile[]) {
     selected,
     setViewing,
     viewer: {
+      loop,
       blocks: steps.map(({ block }) => block),
       index,
       validatedSrc: selected ? (previews.get(selected.key) ?? undefined) : undefined,
@@ -152,8 +153,17 @@ export function useNativeChatImagePreviews(tiles: readonly ImageTile[]) {
       onImageRejected: () => {
         if (selected && index !== null) {
           setSkipped((current) => new Set(current).add(selected.key))
-          const to = index + direction
-          onIndexChange(steps[to] ? to : steps[index - direction] ? index - direction : null)
+          const next = index + direction
+          if (steps.length < 2) {
+            onIndexChange(null)
+          } else if (loop) {
+            onIndexChange((next + steps.length) % steps.length, direction)
+          } else {
+            onIndexChange(
+              steps[next] ? next : index - direction,
+              steps[next] ? direction : -direction
+            )
+          }
         }
       }
     }

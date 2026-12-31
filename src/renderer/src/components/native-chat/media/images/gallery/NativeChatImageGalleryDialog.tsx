@@ -49,7 +49,6 @@ export function NativeChatImageGalleryDialog({
   count,
   announcement,
   fileLinkContext,
-  canStep,
   onStep,
   onBlocked,
   onClose,
@@ -63,7 +62,6 @@ export function NativeChatImageGalleryDialog({
   /** Said once per step; a count that later shrinks is not announced again. */
   announcement: string
   fileLinkContext: NativeChatFileLinkContext | null
-  canStep: Record<StepDirection, boolean>
   onStep: (direction: StepDirection) => void
   onBlocked: () => void
   onClose: (reason: NativeChatGalleryCloseReason) => void
@@ -165,7 +163,7 @@ export function NativeChatImageGalleryDialog({
   }
   const help = t(
     'components.native-chat.imageGallery.scopeHelp',
-    "Images near this part of the chat when you opened the preview. Images further up or down aren't included. Close and reopen to update."
+    'Use ← or → to cycle through images. Reopen the preview to include new images.'
   )
   const chip = (text: string, status: boolean): React.ReactNode => (
     <span
@@ -250,8 +248,8 @@ export function NativeChatImageGalleryDialog({
       loadingFallback={src && /^https?:/i.test(src) ? loading : undefined}
       data-native-chat-copy-image-src={copyableNativeChatImageSrc(loadedOriginal)}
       onInteractOutside={keepPreviewOpenForChatMenu}
-      onPrevious={canStep.previous ? () => step('previous') : null}
-      onNext={canStep.next ? () => step('next') : null}
+      onPrevious={count > 1 ? () => step('previous') : undefined}
+      onNext={count > 1 ? () => step('next') : undefined}
       onKeyDown={(event) => {
         if (
           annotate &&

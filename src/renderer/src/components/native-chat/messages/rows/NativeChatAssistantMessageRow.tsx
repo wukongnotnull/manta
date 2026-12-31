@@ -22,7 +22,10 @@ import { NativeChatImageAttachments } from '../../media/images/NativeChatImageAt
 import { NativeChatForkAction } from '../actions/NativeChatForkAction'
 import type { useNativeChatWorkRun } from '../../tools/runs/use-native-chat-work-run'
 import { useTranslate } from '@/i18n/use-translate'
-import { NativeChatGalleryMessageContext } from '../../media/images/gallery/native-chat-image-gallery-context'
+import {
+  NativeChatGalleryMessageContext,
+  nativeChatGalleryMessageId
+} from '../../media/images/gallery/native-chat-image-gallery-context'
 
 function messageIsStreaming(
   message: NativeChatMessage,
@@ -63,6 +66,8 @@ export function NativeChatAssistantMessageRow({
   } = props
   const { prose, hasImages } = content
   const toolRun = toolRunProps(props, content, run)
+  // Completed image results can be browsed while the rest of the reply is still streaming.
+  const galleryMessageId = nativeChatGalleryMessageId(message)
   const isSystem = message.role === 'system'
   // The same words slot construction chooses the turn's action holder by; Copy needs them.
   const words = nativeChatAgentRowWords(message, t)
@@ -102,6 +107,7 @@ export function NativeChatAssistantMessageRow({
     >
       <NativeChatImageAttachments
         blocks={prose}
+        galleryMessageId={galleryMessageId}
         runtimeContext={runtimeContext}
         enablePreview={runtimeContext !== undefined}
       />
@@ -126,10 +132,9 @@ export function NativeChatAssistantMessageRow({
           {t('bots.chat.nothingToReport', 'Nothing to report')}
         </p>
       ) : null}
-      {/* Tool runs rebuild and reorder their images as reads finish. */}
       {toolRun ? (
         <NativeChatGalleryMessageContext value={null}>
-          <NativeChatToolRun {...toolRun} />
+          <NativeChatToolRun {...toolRun} galleryMessageId={galleryMessageId} />
         </NativeChatGalleryMessageContext>
       ) : null}
       {showControls ? (

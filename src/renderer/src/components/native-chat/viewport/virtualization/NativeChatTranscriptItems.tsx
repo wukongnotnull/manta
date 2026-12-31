@@ -77,7 +77,7 @@ export function NativeChatTranscriptItems({
     <NativeChatReplyRevealsContext.Provider value={replyReveals}>
       <NativeChatHeldTextSessionContext.Provider value={context.heldTextSession}>
         <NativeChatSaveFallbackContext.Provider value={context.savesAsRepliesGrow ?? false}>
-          <NativeChatImageGallery loadedMessageIds={loadedMessageIds}>
+          <NativeChatImageGallery loadedMessageIds={loadedMessageIds} slots={slots}>
             <NativeChatFindLayoutAnchor
               unfolded={window.unfoldedForFind}
               transcript={transcript}

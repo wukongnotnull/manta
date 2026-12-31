@@ -133,41 +133,6 @@ it("steps on past a message's last image into the next message", () => {
   expect(shown()).toBe('c.png')
 })
 
-it('leaves out pending rows, skips unloaded messages and closes when the shown one goes', () => {
-  const messages: Message[] = [
-    { id: 'first', images: [image('a.png')] },
-    { id: null, images: [image('pending.png')] },
-    { id: 'second', images: [image('b.png')] },
-    { id: 'third', images: [image('c.png')] }
-  ]
-  const { rerender } = render(<Chat messages={messages} />)
-  open('a.png')
-  right()
-  expect(shown()).toBe('b.png')
-
-  rerender(<Chat messages={messages} loaded={['first', 'second']} />)
-  expect(screen.getByRole('button', { name: 'Next image' }).hasAttribute('disabled')).toBe(true)
-  rerender(<Chat messages={messages} loaded={['first']} />)
-  expect(screen.queryByRole('dialog')).toBeNull()
-})
-
-it('keeps focus on an arrow when stepping to the end', () => {
-  render(
-    <Chat
-      messages={[
-        { id: 'first', images: [image('a.png')] },
-        { id: 'second', images: [image('b.png')] }
-      ]}
-    />
-  )
-  open('a.png')
-  const next = screen.getByRole('button', { name: 'Next image' })
-  next.focus()
-  fireEvent.click(next)
-  expect(shown()).toBe('b.png')
-  expect(document.activeElement?.getAttribute('aria-label')).toBe('Previous image')
-})
-
 it('shows a repeated image afresh and keeps one live region across steps', () => {
   const same = 'https://example.invalid/same.png'
   render(

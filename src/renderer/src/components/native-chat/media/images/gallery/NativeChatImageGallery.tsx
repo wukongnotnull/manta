@@ -1,5 +1,6 @@
 import { useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import type { NativeChatTranscriptSlot } from '../../../conversation/slots/native-chat-transcript-slots'
 import { getLocalImageCacheKey } from '@/components/editor/document-images/useLocalImageSrc'
 import { chatImageAccess } from '@/lib/files/access/local-file-access'
 import { useTranslate } from '@/i18n/use-translate'
@@ -18,7 +19,7 @@ import {
 } from './native-chat-image-gallery-context'
 import {
   captureNativeChatGallery,
-  type NativeChatGalleryEntry
+  type NativeChatGalleryCapture
 } from './native-chat-image-gallery-capture'
 import { joinSentences } from '../../../../../../../shared/text/sentence-joining'
 import { NativeChatImageGalleryDialog } from './NativeChatImageGalleryDialog'
@@ -27,9 +28,7 @@ const FENCE_ACCESS = chatImageAccess()
 
 export type NativeChatGalleryCloseReason = 'user' | 'handoff' | 'hidden' | 'image' | 'chat'
 
-type GallerySession = {
-  entries: NativeChatGalleryEntry[]
-  index: number
+type GallerySession = NativeChatGalleryCapture & {
   announcement: string
   open: boolean
   opener: Element
@@ -56,12 +55,10 @@ function focusable(element: Element | null | undefined): HTMLElement | null {
 
 function stepAnnouncement(
   t: ReturnType<typeof useTranslate>,
-  live: boolean[],
-  index: number,
+  position: number,
+  count: number,
   title: string
 ): string {
-  const position = live.slice(0, index + 1).filter(Boolean).length
-  const count = live.filter(Boolean).length
   const step = t(
     'components.native-chat.imageGallery.stepAnnouncement',
     'Image {{position}} of {{count}} in this view: {{title}}.',
@@ -81,13 +78,14 @@ function shown(owner: NativeChatMarkdownImageOwner | null, root: Element | null)
   return owner?.isVisible !== false && root !== null && !root.closest('[inert]')
 }
 
-/** Steps a tab chat's settled images across messages; one message keeps its own viewer. The rows
- *  it wraps mark their root with `NATIVE_CHAT_GALLERY_ROOT_ATTRIBUTE`. */
+/** Captures the chat's image order on open. A single attachment group keeps its notes viewer. */
 export function NativeChatImageGallery({
   loadedMessageIds,
+  slots,
   children
 }: {
   loadedMessageIds: ReadonlySet<string>
+  slots?: readonly NativeChatTranscriptSlot[]
   children: React.ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
@@ -96,11 +94,11 @@ export function NativeChatImageGallery({
   const fence = owner ? galleryFence(owner) : null
   const [records] = useState(() => new WeakMap<Element, NativeChatGalleryRecord>())
   const [session, setSession] = useState<GallerySession | null>(null)
-  const latest = useRef({ fence, owner })
+  const latest = useRef({ fence, owner, slots })
   const notice = useRef<string | number | undefined>(undefined)
 
   useLayoutEffect(() => {
-    latest.current = { fence, owner }
+    latest.current = { fence, owner, slots }
   })
 
   const controller = useMemo<NativeChatGalleryController>(
@@ -112,7 +110,14 @@ export function NativeChatImageGallery({
         if (!root || !shown(currentOwner, root) || currentFence === null) {
           return false
         }
-        const capture = captureNativeChatGallery(root, records, element, block)
+        const capture = captureNativeChatGallery(
+          root,
+          records,
+          element,
+          block,
+          latest.current.slots,
+          currentOwner?.runtimeContext
+        )
         if (!capture) {
           return false
         }
@@ -149,16 +154,15 @@ export function NativeChatImageGallery({
     }
   }
 
-  const selected = session?.open ? session.entries[session.index] : undefined
   useLayoutEffect(() => {
-    if (!selected || !session) {
+    if (!session?.open) {
       return
     }
     if (!shown(owner, session.root)) {
       close('hidden')
     } else if (fence !== session.fence) {
       close('chat')
-    } else if (!loadedMessageIds.has(selected.messageId)) {
+    } else if (!loadedMessageIds.has(session.selected.messageId)) {
       close('image')
     }
   })
@@ -166,11 +170,36 @@ export function NativeChatImageGallery({
   // Liveness reads only the list's own message ids, never producer records, so it is current here.
   const entries = session?.entries
   const live = useMemo(
-    () => entries?.map((entry) => loadedMessageIds.has(entry.messageId)) ?? [],
+    () => entries?.filter((entry) => loadedMessageIds.has(entry.messageId)) ?? [],
     [entries, loadedMessageIds]
   )
-  const previous = session && session.index > 0 ? live.lastIndexOf(true, session.index - 1) : -1
-  const next = session ? live.indexOf(true, session.index + 1) : -1
+  const position = session ? live.indexOf(session.selected) : -1
+  const step = (direction: 'previous' | 'next', rejected = false): void => {
+    if (!session || position < 0 || live.length <= 1) {
+      if (rejected) {
+        close('image')
+      }
+      return
+    }
+    const delta = direction === 'previous' ? -1 : 1
+    const next = live[(position + delta + live.length) % live.length]
+    // A changed file can fail validation. Remove it and continue in the same direction.
+    const available = rejected ? live.filter((entry) => entry !== session.selected) : live
+    setSession({
+      ...session,
+      entries: rejected
+        ? session.entries.filter((entry) => entry !== session.selected)
+        : session.entries,
+      selected: next,
+      direction,
+      announcement: stepAnnouncement(
+        t,
+        available.indexOf(next) + 1,
+        available.length,
+        next.image.title
+      )
+    })
+  }
 
   const restoreFocus = (current: GallerySession): void => {
     if (current.closedBy === 'handoff') {
@@ -187,7 +216,7 @@ export function NativeChatImageGallery({
     if (useAppStore.getState().activeModal !== 'none') {
       return
     }
-    const openerAt = current.entries.findIndex(({ trigger }) => trigger.contains(current.opener))
+    const openerAt = current.entries.findIndex(({ trigger }) => trigger?.contains(current.opener))
     const nearest = current.entries
       .map((entry, at) => ({ entry, distance: Math.abs(at - Math.max(openerAt, 0)) }))
       .sort((a, b) => a.distance - b.distance)
@@ -206,45 +235,13 @@ export function NativeChatImageGallery({
       {session ? (
         <NativeChatImageGalleryDialog
           open={session.open}
-          entry={session.entries[session.index]}
-          position={live.slice(0, session.index + 1).filter(Boolean).length}
-          count={live.filter(Boolean).length}
+          entry={session.selected}
+          position={position + 1}
+          count={live.length}
           announcement={session.announcement}
           fileLinkContext={nativeChatImageFileLinkContext(owner)}
-          onStep={(direction) => {
-            const to = direction === 'previous' ? previous : next
-            if (to >= 0) {
-              setSession({
-                ...session,
-                index: to,
-                direction,
-                announcement: stepAnnouncement(t, live, to, session.entries[to].image.title)
-              })
-            }
-          }}
-          onBlocked={() => {
-            // A changed local file can fail validation after this gallery was captured.
-            const preferPrevious = session.direction === 'previous'
-            const to = preferPrevious && previous >= 0 ? previous : next >= 0 ? next : previous
-            if (to < 0) {
-              close('image')
-              return
-            }
-            const remaining = session.entries.filter((_, at) => at !== session.index)
-            const index = to > session.index ? to - 1 : to
-            setSession({
-              ...session,
-              entries: remaining,
-              index,
-              announcement: stepAnnouncement(
-                t,
-                live.filter((_, at) => at !== session.index),
-                index,
-                remaining[index].image.title
-              )
-            })
-          }}
-          canStep={{ previous: previous >= 0, next: next >= 0 }}
+          onStep={step}
+          onBlocked={() => step(session.direction ?? 'next', true)}
           onClose={close}
           onCloseAutoFocus={(event) => {
             if (!event.defaultPrevented) {

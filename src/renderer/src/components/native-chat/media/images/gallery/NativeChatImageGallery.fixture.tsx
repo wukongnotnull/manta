@@ -114,7 +114,7 @@ export const longTitle360 = opened(360, { messages: ACROSS, long: true }, 'step-
 export const longTitle640 = opened(640, { messages: ACROSS, long: true }, 'step-2.png')
 export const oneMessage640 = opened(640, { messages: [[0, 1, 2]] }, 'step-2.png')
 
-/** The last image, reached with the Next arrow: focus moves to Previous. */
+/** The last image, reached with the Next arrow, ready to wrap to the first. */
 export const lastImage640 = defineFixture({
   width: 640,
   render: () => <Chat messages={ACROSS} />,

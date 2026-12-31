@@ -25234,7 +25234,7 @@
         "linkActions": "Ações do link"
       },
       "imageGallery": {
-        "scopeHelp": "Imagens próximas a esta parte do chat quando você abriu a pré-visualização. Imagens mais acima ou mais abaixo não estão incluídas. Feche e abra novamente para atualizar.",
+        "scopeHelp": "Use ← ou → para percorrer as imagens. Reabra a pré-visualização para incluir novas imagens.",
         "description": "Imagens nesta visualização: {{position}} de {{count}}. {{help}}",
         "stepAnnouncement": "Imagem {{position}} de {{count}} nesta visualização: {{title}}.",
         "firstImage": "Primeira imagem.",

@@ -24357,7 +24357,7 @@
         "linkActions": "Link actions"
       },
       "imageGallery": {
-        "scopeHelp": "Images near this part of the chat when you opened the preview. Images further up or down aren't included. Close and reopen to update.",
+        "scopeHelp": "Use ← or → to cycle through images. Reopen the preview to include new images.",
         "description": "Images in this view: {{position}} of {{count}}. {{help}}",
         "stepAnnouncement": "Image {{position}} of {{count}} in this view: {{title}}.",
         "firstImage": "First image.",

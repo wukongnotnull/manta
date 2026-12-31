@@ -22863,7 +22863,7 @@
         "linkActions": "링크 작업"
       },
       "imageGallery": {
-        "scopeHelp": "미리보기를 열었을 때 채팅의 이 부분 근처에 있던 이미지입니다. 더 위나 아래에 있는 이미지는 포함되지 않습니다. 업데이트하려면 닫았다가 다시 여세요.",
+        "scopeHelp": "← 또는 → 키로 이미지를 순환하며 볼 수 있습니다. 새 이미지를 포함하려면 미리보기를 다시 여세요.",
         "description": "이 보기의 이미지 {{count}}개 중 {{position}}번째입니다. {{help}}",
         "stepAnnouncement": "이 보기의 이미지 {{count}}개 중 {{position}}번째: {{title}}.",
         "firstImage": "첫 번째 이미지입니다.",

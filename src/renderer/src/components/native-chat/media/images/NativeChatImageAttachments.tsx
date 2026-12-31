@@ -20,8 +20,7 @@ import { isNativeChatPastedImagePath } from '../../../../../../shared/native-cha
 import { nativeChatImageLabel } from './native-chat-image-label'
 import {
   NativeChatGalleryMessageContext,
-  useNativeChatGalleryRecord,
-  type NativeChatGalleryImage
+  useNativeChatGalleryRecord
 } from './gallery/native-chat-image-gallery-context'
 import { classifyRemoteImageRefBlock } from '../../../../../../shared/native-chat/media/remote-chat-image-url'
 import {
@@ -34,8 +33,7 @@ import {
   ImageLabelChip,
   isStagedTranscriptImage,
   LOCAL_STAGED_IMAGE_CONTEXT,
-  renderableImageSource,
-  TRANSCRIPT_IMAGE_ACCESS,
+  galleryAttachment,
   transcriptImageTiles,
   transcriptImageLocalRawSrc,
   useTranscriptImageSrc,
@@ -69,6 +67,7 @@ export function NativeChatImageViewer({
   validatedSrc,
   onImageRejected,
   onIndexChange,
+  loop = false,
   runtimeContext,
   stagedScope,
   opener,
@@ -80,7 +79,8 @@ export function NativeChatImageViewer({
   index: number | null
   validatedSrc?: string
   onImageRejected?: () => void
-  onIndexChange: (index: number | null) => void
+  onIndexChange: (index: number | null, direction?: number) => void
+  loop?: boolean
   runtimeContext: RuntimeFileOperationArgs | null | undefined
   stagedScope?: string | null
   /** An element inside the chat, used to find its message box for notes; without one, view only. */
@@ -126,7 +126,10 @@ export function NativeChatImageViewer({
       return undefined
     }
     const to = index + by
-    return to < 0 || to >= blocks.length ? null : () => onIndexChange(to)
+    if (!loop && (to < 0 || to >= blocks.length)) {
+      return null
+    }
+    return () => onIndexChange((to + blocks.length) % blocks.length, by)
   }
   return (
     <NativeChatMediaViewer
@@ -158,40 +161,6 @@ export function NativeChatImageViewer({
       fallback={<ImageLabelChip label={label} />}
     />
   )
-}
-
-/** An attachment the gallery can show again later, read the same way its tile reads it. */
-function galleryAttachment(
-  block: ImageRef,
-  runtimeContext: RuntimeFileOperationArgs | null | undefined
-): NativeChatGalleryImage | null {
-  const source = block.url?.trim() || block.path
-  const label = nativeChatImageLabel(block)
-  if (!source) {
-    return null
-  }
-  const remote = classifyRemoteImageRefBlock(block)
-  if (remote) {
-    return { title: label, label, source: { kind: 'url', url: remote.url } }
-  }
-  if (renderableImageSource(source)) {
-    return { title: label, label, source: { kind: 'url', url: source } }
-  }
-  const rawSrc = transcriptImageLocalRawSrc(block)
-  return runtimeContext && rawSrc
-    ? {
-        title: label,
-        label,
-        source: {
-          kind: 'local',
-          rawSrc,
-          filePath: block.path ?? source,
-          connectionId: runtimeContext.connectionId,
-          runtimeContext,
-          access: TRANSCRIPT_IMAGE_ACCESS
-        }
-      }
-    : null
 }
 
 /** Whether the path the tile reads, after URL parsing drops any query or fragment, is a stored chat file. */
@@ -255,12 +224,14 @@ export function NativeChatImageAttachments({
   blocks,
   runtimeContext,
   stagedScope,
+  galleryMessageId: imageMessageId,
   enablePreview: enablePreviewProp,
   className
 }: {
   blocks: NativeChatBlock[]
   runtimeContext?: RuntimeFileOperationArgs | null
   stagedScope?: string | null
+  galleryMessageId?: string | null
   /** Callers without an image owner get label-only chips. */
   enablePreview?: boolean
   className?: string
@@ -285,7 +256,7 @@ export function NativeChatImageAttachments({
   const contextOf = useStoredImageContexts(images, runtimeContext, stagedScope)
   const tiles = transcriptImageTiles(images, contextOf, loadedRemoteUrls)
   const { candidates, previews, register, selected, setViewing, viewer } =
-    useNativeChatImagePreviews(enablePreview ? tiles : [])
+    useNativeChatImagePreviews(enablePreview ? tiles : [], true)
   const viewableImages = candidates.map(({ block }) => block)
   if (!selected && annotateOnOpen) {
     setAnnotateOnOpen(false)
@@ -298,7 +269,8 @@ export function NativeChatImageAttachments({
     latestViewableImages.current = viewableImages
   })
   const group = useRef<HTMLDivElement>(null)
-  const galleryMessageId = useContext(NativeChatGalleryMessageContext)
+  const messageId = useContext(NativeChatGalleryMessageContext)
+  const galleryMessageId = imageMessageId ?? messageId
   // A near group contributes its pending siblings too. The gallery inspects each on selection.
   const shown =
     galleryMessageId && candidates.some(({ key }) => previews.get(key))

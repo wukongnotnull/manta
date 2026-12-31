@@ -1,3 +1,5 @@
+import type { NativeChatGalleryImage } from './gallery/native-chat-image-gallery-context'
+import { nativeChatImageLabel } from './native-chat-image-label'
 import { Image as ImageIcon } from '@phosphor-icons/react'
 import type { NativeChatBlock } from '../../../../../../shared/native-chat/native-chat-types'
 import {
@@ -79,6 +81,40 @@ export function transcriptImageLocalRawSrc(block: ImageRef | undefined): string 
     return renderableImageSource(url) ? undefined : url
   }
   return block?.path ? localImagePathToSrc(block.path) : undefined
+}
+
+/** An attachment the gallery can show again later, read the same way its tile reads it. */
+export function galleryAttachment(
+  block: ImageRef,
+  runtimeContext: RuntimeFileOperationArgs | null | undefined
+): NativeChatGalleryImage | null {
+  const source = block.url?.trim() || block.path
+  const label = nativeChatImageLabel(block)
+  if (!source) {
+    return null
+  }
+  const remote = classifyRemoteImageRefBlock(block)
+  if (remote) {
+    return { title: label, label, source: { kind: 'url', url: remote.url } }
+  }
+  if (renderableImageSource(source)) {
+    return { title: label, label, source: { kind: 'url', url: source } }
+  }
+  const rawSrc = transcriptImageLocalRawSrc(block)
+  return runtimeContext && rawSrc
+    ? {
+        title: label,
+        label,
+        source: {
+          kind: 'local',
+          rawSrc,
+          filePath: block.path ?? source,
+          connectionId: runtimeContext.connectionId,
+          runtimeContext,
+          access: TRANSCRIPT_IMAGE_ACCESS
+        }
+      }
+    : null
 }
 
 /** One image's bytes while `active`, read from its owner (a URL loads as itself). */
