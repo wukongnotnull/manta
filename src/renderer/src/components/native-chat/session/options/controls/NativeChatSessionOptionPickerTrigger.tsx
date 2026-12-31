@@ -15,6 +15,8 @@ export function NativeChatSessionOptionPickerTrigger({
   agentIcon?: string | null
   /** The logo that stands in for the whole label in a compact toolbar. */
   compactAgentIcon?: string | null
+  /** The selected agent name, shown beside the model when composer width allows. */
+  agentLabel?: string | null
   modelLabel: string
   /** The options' values, shown after the model; empty when there are none to show. */
   optionsLabel: string
@@ -39,7 +41,7 @@ export function NativeChatSessionOptionPickerTrigger({
       aria-label={props.accessibleName}
       aria-description={props.ariaDescription || undefined}
       aria-disabled={props.disabled || undefined}
-      className={props.agentIcon ? 'max-w-72' : 'max-w-64'}
+      className="max-w-full group-data-[detail=true]/toolbar:max-w-none group-data-[detail=false]/toolbar:max-w-64"
       onClick={(event) => {
         if (props.disabled) {
           event.preventDefault()
@@ -58,7 +60,22 @@ export function NativeChatSessionOptionPickerTrigger({
       {/* Why: -mx-0.5 keeps the px-1.5 inset a direct svg child used to give xs buttons. */}
       <span data-composer-label className="-mx-0.5 flex min-w-0 items-center gap-1">
         <span className="truncate text-chat-foreground">{props.modelLabel}</span>
-        {props.optionsLabel ? <span className="shrink-0">{props.optionsLabel}</span> : null}
+        {props.agentLabel ? (
+          <span data-composer-detail className="inline-flex shrink-0 items-center gap-1">
+            <span aria-hidden>·</span>
+            <span>{props.agentLabel}</span>
+          </span>
+        ) : null}
+        {props.optionsLabel ? (
+          <>
+            {props.agentLabel ? (
+              <span data-composer-detail aria-hidden className="shrink-0">
+                ·
+              </span>
+            ) : null}
+            <span className="shrink-0">{props.optionsLabel}</span>
+          </>
+        ) : null}
         <ChevronDown className="size-3 shrink-0" />
       </span>
       <span data-composer-compact-icon aria-hidden className="-mx-0.5 hidden size-3.5 shrink-0">

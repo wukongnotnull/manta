@@ -241,22 +241,27 @@ export function buildHarnessSwitcherChatEntries(
   })
 }
 
-/** The pill's options label; space-joined without dots, skipping a CLI-default pending effort. */
+/** The pill's options label; dot-joined, skipping CLI-default pending effort and speed. */
 export function harnessSwitchOptionsLabel(
   pendingSwitch: NativeChatComposerPickedSwitch | null,
   liveOptionsLabel: string,
   say: NativeChatSessionOptionSay
 ): string {
   if (!pendingSwitch) {
-    return liveOptionsLabel.replaceAll(' · ', ' ')
+    return liveOptionsLabel
   }
-  return pendingSwitch.effort && pendingSwitch.effort !== 'default'
-    ? nativeChatSessionChoiceLabel(
-        { value: pendingSwitch.effort, label: pendingSwitch.effort },
-        say,
-        'effort'
-      )
-    : ''
+  const { effort, fastMode, serviceTier } = pendingSwitch
+  const pick = (value: string | undefined, id: 'effort' | 'serviceTier'): string | null =>
+    value && value !== 'default'
+      ? nativeChatSessionChoiceLabel({ value, label: value }, say, id)
+      : null
+  return [
+    pick(effort, 'effort'),
+    fastMode === 'true' ? say('fast') : null,
+    pick(serviceTier, 'serviceTier')
+  ]
+    .filter(Boolean)
+    .join(' · ')
 }
 
 // Keep visible value text inside the accessible name for voice control (WCAG 2.5.3).
@@ -285,8 +290,8 @@ export function sessionOptionTriggerCopy(
   const fallback = t('components.native-chat.composer.modelAndEffort', 'Model and effort')
   if (!switching) {
     const tooltipLabel = knownModel
-      ? [modelLabel, effortLabel].filter(Boolean).join(' · ')
-      : fallback
+      ? [modelLabel, shownAgentLabel, effortLabel].filter(Boolean).join(' · ')
+      : (shownAgentLabel ?? fallback)
     const modelName = knownModel ? pillAccessibleName(modelTitle, tooltipLabel, t) : tooltipLabel
     return {
       accessibleName: optionsLabel
@@ -304,13 +309,12 @@ export function sessionOptionTriggerCopy(
         : nativeChatSessionChoiceLabel({ value: eff, label: eff }, say, 'effort')
       : null
     : effortLabel
-  const agentPart = shownAgentLabel && shownAgentLabel !== modelLabel ? shownAgentLabel : null
   const visible = optionsLabel ? `${modelLabel} ${optionsLabel}` : modelLabel
   return {
-    accessibleName: agentPart ? `${visible}, ${agentPart}` : visible,
+    accessibleName: shownAgentLabel ? `${visible}, ${shownAgentLabel}` : visible,
     tooltipLabel:
       pendingSwitch || knownModel
-        ? [modelLabel, agentPart, fullEffort].filter(Boolean).join(' · ')
+        ? [modelLabel, shownAgentLabel, fullEffort].filter(Boolean).join(' · ')
         : (shownAgentLabel ?? fallback),
     ariaDescription: fullEffort ?? undefined
   }

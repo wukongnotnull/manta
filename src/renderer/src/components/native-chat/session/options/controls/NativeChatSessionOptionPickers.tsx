@@ -28,6 +28,7 @@ import { useNativeChatPickerFocusReturn } from '../../../composer/focus/native-c
 import { NativeChatSessionOptionRows } from './NativeChatSessionOptionRows'
 import { NativeChatSessionOptionWriteGroup } from './NativeChatSessionOptionWriteGroup'
 import { NativeChatSessionOptionPickerTrigger } from './NativeChatSessionOptionPickerTrigger'
+import { getAgentCatalog } from '@/lib/agent-catalog/agent-catalog'
 import { structuredAgentLabel } from '@/lib/agent-session/launch/structured-agent-session-launch-label'
 import { NativeChatHarnessSwitcherPopover } from './NativeChatHarnessSwitcherPopover'
 import {
@@ -145,6 +146,11 @@ function SessionOptionPopover(props: {
   const targetSelection = harnessSwitch?.pickedTargetSelection
   const shownAgent = harnessSwitch ? harnessSwitch.selectedAgent : null
   const shownAgentLabel = shownAgent ? structuredAgentLabel(shownAgent) : null
+  const resolvedAgentLabel =
+    shownAgentLabel ??
+    (props.agent && props.agent !== 'unknown'
+      ? (getAgentCatalog().find((entry) => entry.id === props.agent)?.label ?? props.agent)
+      : null)
   const modelLabel =
     harnessSwitch?.targetModelLabel ??
     targetSelection?.options?.model ??
@@ -154,8 +160,15 @@ function SessionOptionPopover(props: {
     ? nativeChatSessionChoiceLabel(effortChoice, say, 'effort')
     : null
   const liveEffortLabel = effortLabel ?? ''
+  const liveExtraOptionsLabel = nativeChatOptionValuesLabel(
+    options.filter((option) => option.id !== 'effort'),
+    say
+  )
+  const liveHarnessOptionsLabel = [liveEffortLabel, liveExtraOptionsLabel]
+    .filter(Boolean)
+    .join(' · ')
   const optionsLabel = harnessSwitch
-    ? harnessSwitchOptionsLabel(pendingSwitch, liveEffortLabel, say)
+    ? harnessSwitchOptionsLabel(pendingSwitch, liveHarnessOptionsLabel, say)
     : liveOptionsLabel
   const {
     accessibleName,
@@ -165,7 +178,7 @@ function SessionOptionPopover(props: {
     Boolean(harnessSwitch),
     modelLabel,
     optionsLabel,
-    shownAgentLabel,
+    resolvedAgentLabel,
     Boolean(knownModel),
     pendingSwitch,
     effortLabel,
@@ -208,6 +221,7 @@ function SessionOptionPopover(props: {
     <NativeChatSessionOptionPickerTrigger
       agentIcon={shownAgent}
       compactAgentIcon={shownAgent ?? props.agent}
+      agentLabel={resolvedAgentLabel}
       modelLabel={modelLabel}
       optionsLabel={optionsLabel}
       tooltipLabel={baseTooltipLabel}
