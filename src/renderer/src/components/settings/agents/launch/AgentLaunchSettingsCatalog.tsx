@@ -383,7 +383,7 @@ export function AgentLaunchSettingsCatalog({
       ) : null}
       {view !== 'defaults' ? (
         <AgentDetectionCatalog
-          pageScroll={view === 'catalog'}
+          catalogPage={view === 'catalog'}
           detectedAgents={installedAgents}
           undetectedAgents={undetectedAgents}
           detectionPending={detectedIds === null}

@@ -75,6 +75,24 @@ export type AgentCatalogRowViewProps = AgentCatalogRowProps & {
   onExpandedChange: (expanded: boolean) => void
 }
 
+export function getAgentCatalogCommand({
+  agentId,
+  opensAs,
+  cmdOverride,
+  defaultCmd,
+  argsOverride,
+  launchArgs
+}: Pick<
+  AgentCatalogRowProps,
+  'agentId' | 'opensAs' | 'cmdOverride' | 'defaultCmd' | 'argsOverride' | 'launchArgs'
+>): { command: string; chatCommand: string | undefined } {
+  const chatCommand =
+    opensAs?.value === 'chat' ? acpChatCommandIgnoringTerminal(agentId) : undefined
+  const command =
+    chatCommand ?? [cmdOverride || defaultCmd, launchArgs ?? argsOverride].filter(Boolean).join(' ')
+  return { command, chatCommand }
+}
+
 export function AgentCatalogRow({
   agentId,
   label,
@@ -97,7 +115,7 @@ export function AgentCatalogRow({
   launchChoiceEditor,
   permission,
   permissionChoice,
-  launchArgs = argsOverride,
+  launchArgs,
   opensAs,
   showOpensAsControl = Boolean(opensAs),
   chatRuntime,
@@ -111,9 +129,14 @@ export function AgentCatalogRow({
   const { rowRef, panelRef, permissionRef, openPermission, toggleOpen } =
     useAgentCatalogRowExpansion(cmdOpen, setCmdOpen)
   const panelId = useId()
-  const chatCommand =
-    opensAs?.value === 'chat' ? acpChatCommandIgnoringTerminal(agentId) : undefined
-  const command = chatCommand ?? [cmdOverride || defaultCmd, launchArgs].filter(Boolean).join(' ')
+  const { chatCommand, command } = getAgentCatalogCommand({
+    agentId,
+    opensAs,
+    cmdOverride,
+    defaultCmd,
+    argsOverride,
+    launchArgs
+  })
   const chatCommandNote = chatCommand
     ? t(
         'settings.agents.chatCommandTerminalOnly',

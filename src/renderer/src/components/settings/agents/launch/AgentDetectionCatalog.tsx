@@ -5,7 +5,9 @@ import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
 import { Tabs, TabsList, TabsTrigger } from '../../../ui/tabs'
-import type { AgentCatalogRowProps } from './AgentCatalogRow'
+import { matchesSettingsSearch } from '../../search/settings-search'
+import { AgentCatalogSearch } from './AgentCatalogSearch'
+import { getAgentCatalogCommand, type AgentCatalogRowProps } from './AgentCatalogRow'
 import { agentCatalogRowInitiallyExpanded } from './agent-catalog-row-expansion'
 import { AgentCatalogRowHost } from './AgentCatalogRowHost'
 import type { AgentCatalogRowHost as RowHost } from './agent-catalog-row-placement'
@@ -17,7 +19,7 @@ import { AGENTS_INSTALLED_SECTION_ID } from '../agent-settings-navigation'
 type AgentCatalogTab = 'installed' | 'available'
 
 export function AgentDetectionCatalog({
-  pageScroll = false,
+  catalogPage = false,
   detectedAgents,
   undetectedAgents,
   detectionPending,
@@ -28,7 +30,7 @@ export function AgentDetectionCatalog({
   onRefresh,
   getRowProps
 }: {
-  pageScroll?: boolean
+  catalogPage?: boolean
   detectedAgents: AgentCatalogEntry[]
   undetectedAgents: AgentCatalogEntry[]
   detectionPending: boolean
@@ -46,12 +48,30 @@ export function AgentDetectionCatalog({
   const [hosts] = useState(() => new Map<TuiAgent, RowHost>())
   const [expandedByAgent, setExpandedByAgent] = useState<Partial<Record<TuiAgent, boolean>>>({})
   const [tab, setTab] = useState<AgentCatalogTab>('installed')
-  const sections = [
-    { agents: detectedAgents, installed: true, body: installedBody },
-    { agents: undetectedAgents, installed: false, body: availableBody }
-  ]
-  const rows = sections.flatMap(({ agents, installed }) =>
-    agents.map((agent) => ({ agent, row: getRowProps(agent, installed) }))
+  const [queries, setQueries] = useState({ installed: '', available: '' })
+  const sections = (
+    [
+      { key: 'installed', agents: detectedAgents, body: installedBody },
+      { key: 'available', agents: undetectedAgents, body: availableBody }
+    ] as const
+  ).map(({ key, agents, body }) => {
+    const query = queries[key].trim()
+    const rows = agents.map((agent) => {
+      const row = getRowProps(agent, key === 'installed')
+      const hidden =
+        !!query &&
+        !matchesSettingsSearch(query, {
+          title: agent.label,
+          description: getAgentCatalogCommand(row).command,
+          keywords: [agent.id, agent.cmd, ...(agent.searchAliases ?? [])]
+        })
+      return { agent, row, hidden }
+    })
+    return { key, body, rows }
+  })
+  const rows = sections.flatMap((section) => section.rows)
+  const noMatches = sections.some(
+    ({ key, rows }) => key === tab && rows.length > 0 && rows.every(({ hidden }) => hidden)
   )
   const arriving = rows.filter(({ agent }) => !Object.hasOwn(expandedByAgent, agent.id))
   if (arriving.length > 0) {
@@ -63,16 +83,19 @@ export function AgentDetectionCatalog({
     })
   }
   useLayoutEffect(() => {
-    for (const { agents, body } of sections) {
+    for (const { rows, body } of sections) {
       const parent = body.current
       if (!parent) {
         continue
       }
       let before: HTMLElement | null = null
-      for (const agent of agents.toReversed()) {
+      for (const { agent, hidden } of rows.toReversed()) {
         const host = hosts.get(agent.id)
         if (!host) {
           continue
+        }
+        if (host.element.hidden !== hidden) {
+          host.element.hidden = hidden
         }
         host.place(parent, before)
         before = host.element
@@ -90,14 +113,14 @@ export function AgentDetectionCatalog({
         return
       }
       const row = document.getElementById(targetId)
-      if (!row) {
+      if (!row || !section.contains(row)) {
         return
       }
-      if (availableBody.current?.contains(row)) {
-        setTab('available')
-      } else if (installedBody.current?.contains(row)) {
-        setTab('installed')
+      const targetTab = availableBody.current?.contains(row) ? 'available' : 'installed'
+      if (row.hidden) {
+        setQueries((previous) => ({ ...previous, [targetTab]: '' }))
       }
+      setTab(targetTab)
     }
     revealTarget()
     const observer = new MutationObserver(revealTarget)
@@ -206,22 +229,29 @@ export function AgentDetectionCatalog({
             </Button>
           </div>
         </Tabs>
-        {sections.map(({ agents, installed, body }) => (
+        {catalogPage && (
+          <AgentCatalogSearch
+            query={queries[tab]}
+            onChange={(query) => setQueries((previous) => ({ ...previous, [tab]: query }))}
+          />
+        )}
+        {noMatches && !detectionPending && !detectionFailed && (
+          <div role="status" className="py-6 text-center text-sm text-muted-foreground">
+            {t('auto.components.agent.AgentCombobox.579c768bde', 'No agents match your search.')}
+          </div>
+        )}
+        {sections.map(({ key, rows, body }) => (
           <SettingsGroup
-            key={installed ? 'installed' : 'available'}
-            className={
-              agents.length === 0 || tab !== (installed ? 'installed' : 'available')
-                ? 'hidden'
-                : undefined
-            }
+            key={key}
+            className={rows.length === 0 || tab !== key || noMatches ? 'hidden' : undefined}
             bodyClassName="py-1.5"
-            bodyRef={pageScroll ? body : undefined}
+            bodyRef={catalogPage ? body : undefined}
           >
-            {!pageScroll && (
+            {!catalogPage && (
               <SettingsGroupScrollRows
-                rowCount={agents.length}
+                rowCount={rows.length}
                 label={
-                  installed
+                  key === 'installed'
                     ? t('auto.components.settings.AgentsPane.02e0143be5', 'Installed')
                     : t('auto.components.settings.AgentsPane.e8da2af684', 'Available to install')
                 }
