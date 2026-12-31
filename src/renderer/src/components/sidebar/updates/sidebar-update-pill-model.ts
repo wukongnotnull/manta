@@ -26,7 +26,7 @@ export function classifyAppKind(s: UpdateStatus, dv: string | null, cyc: boolean
   const ver = appVerOf(s)
   const hide = !req && ver !== null && dv === ver && !cyc
   if (s.state === 'downloading') {
-    return s.automaticDownload ? null : ('dl' as const)
+    return null
   }
   if (s.state === 'available') {
     return s.automaticDownload || hide
@@ -65,7 +65,7 @@ export function deriveSidebarUpdatePillView(st: PillState, o: PillOpts = {}) {
     return null
   }
   const appVer = appVerOf(s)
-  const appUp = appKind === 'dl' || appKind === 'prep'
+  const appUp = appKind === 'prep'
   const dismissAppVer = !appUp && !s.requiredByTeam && !s.requiredByOrca ? appVer : null
 
   let phase: 'updating' | 'failed' | 'offer'
@@ -75,11 +75,7 @@ export function deriveSidebarUpdatePillView(st: PillState, o: PillOpts = {}) {
 
   if (appUp) {
     phase = 'updating'
-    const p = s.state === 'downloading' ? Math.max(0, Math.min(100, Math.round(s.percent))) : 0
-    label =
-      appKind === 'dl'
-        ? t('sidebarPill.dl', 'Downloading {{p}}%', { p })
-        : t('sidebarPill.prep', 'Preparing…')
+    label = t('sidebarPill.prep', 'Preparing…')
   } else if (appKind === 'fail') {
     phase = 'failed'
     label = t('sidebarPill.orcaFail', 'Orca failed')

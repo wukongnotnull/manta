@@ -40,7 +40,7 @@ export function UpdateDownloadingContent({
   const showMedia =
     release?.mediaUrl && !mediaFailed && !(prefersReducedMotion && isAnimatedGif(release.mediaUrl))
   return (
-    <div className="flex flex-col gap-3 p-4">
+    <div className="flex flex-col gap-2.5 p-4">
       <div className="flex items-start justify-between gap-2">
         {release ? (
           <h3 className="text-sm font-semibold">
@@ -54,7 +54,7 @@ export function UpdateDownloadingContent({
         <Button
           variant="ghost"
           size="icon"
-          className="size-7 shrink-0 min-w-[44px] min-h-[44px] -m-2"
+          className="size-6 shrink-0"
           onClick={onCollapse}
           aria-label={t('auto.components.UpdateCard.8acbdd3961', 'Minimize to status bar')}
         >
@@ -89,7 +89,7 @@ export function UpdateDownloadingContent({
       {showReleaseNotes && releaseNotesUrl && (
         <Button
           type="button"
-          variant="link-underlined"
+          variant="link-muted"
           size="inlineInherit"
           className="self-start"
           onClick={(event) => openAppHttpLink(releaseNotesUrl, { event })}
@@ -99,13 +99,12 @@ export function UpdateDownloadingContent({
             : t('auto.components.UpdateCard.44324ef542', 'Release notes')}
         </Button>
       )}
-      <div className="flex flex-col gap-2 mt-1">
+      <div className="flex flex-col gap-1.5">
         <Progress value={percent} className="h-1.5" />
-        <p className="text-xs text-muted-foreground">
-          {t('auto.components.UpdateCard.downloadingPercent', 'Downloading... {{percent}}%', {
-            percent
-          })}
-        </p>
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
+          <span>{t('auto.components.UpdateCard.downloadingStatus', 'Downloading...')}</span>
+          <span className="tabular-nums">{percent}%</span>
+        </div>
       </div>
     </div>
   )

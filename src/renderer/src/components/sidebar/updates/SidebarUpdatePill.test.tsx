@@ -72,7 +72,7 @@ describe('SidebarUpdatePill', () => {
     })
     chk(null, IDLE)
     chk({ label: 'Manta ready', title: 'Manta v1.5.0 ready' }, READY)
-    chk({ label: 'Downloading 43%' }, dl(42.6))
+    chk(null, dl(42.6))
     chk({ label: 'Preparing…' }, { ...READY, installing: true })
     chk({ phase: 'failed', label: 'Manta failed' }, err({ userInitiated: true }))
     chk(
