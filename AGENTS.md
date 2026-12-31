@@ -23,7 +23,7 @@ CI runs everything on every push, and this machine is shared with other agents. 
 # Terminology (hard rule)
 
 - The Manta **extension system** is upstream Orca's `plugins` system (`src/*/plugins`, `contributes`, host API). In all prose — docs, UI copy, reports, commit messages, replies — call it the "extension system" / 「扩展系统」 and its units "extensions" / 「扩展」. Never say "plugin system" / 「插件系统」 or 「插件」.
-- Code identifiers inherited from upstream (`plugins/`, `PluginManifest`, `orca plugin` CLI) stay as-is; the rule covers wording, not renames.
+- The rule covers code too: Manta uses `extension` everywhere (paths, identifiers, CLI, files) and never `plugin`. Remaining upstream `plugin` names are legacy awaiting rename; never add new ones.
 - The Manta extension system and the Chrome extension system (`src/*/browser/extensions`) are two independent systems with no relationship: no shared code, manifest, catalog, install flow or UI. Never merge, compare as one, or cross-reference them.
 - Chromium extensions in the built-in browser are 「浏览器扩展」 / "browser extensions", never bare 「扩展」.
 
