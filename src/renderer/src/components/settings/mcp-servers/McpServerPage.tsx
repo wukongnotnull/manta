@@ -237,7 +237,7 @@ export function McpServerPage({
   if (!server || !list) {
     return (
       <div className="space-y-3 px-1" role="status">
-        <SettingsSubpageHeading title={fallbackTitle} label={backLabel} onBack={onBack} />
+        <SettingsSubpageHeading label={backLabel} onBack={onBack} />
         {error ? (
           <>
             <p className="text-sm text-destructive">{error}</p>
@@ -316,17 +316,12 @@ export function McpServerPage({
       <div className="flex items-center gap-4 pb-2">
         <SettingsBackButton label={backLabel} onBack={onBack} />
         <BotToolLogo name={server.name} detail={server.detail} size="lg" />
-        <div className="min-w-0 space-y-1">
-          <h2 className="truncate text-sm leading-snug font-semibold" title={title ?? undefined}>
-            {title}
-          </h2>
-          <p
-            className="truncate font-mono text-xs text-muted-foreground"
-            title={plugin ? subtitle : server.detail}
-          >
-            {subtitle}
-          </p>
-        </div>
+        <p
+          className="min-w-0 truncate font-mono text-xs text-muted-foreground"
+          title={plugin ? subtitle : server.detail}
+        >
+          {subtitle}
+        </p>
       </div>
       {keyMissing ? (
         <McpKeyMissingRow

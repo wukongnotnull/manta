@@ -39,7 +39,7 @@ type SettingsSectionProps = {
   hideHeader?: boolean
   /** Click handler on the section title — the hook for hidden staff
    *  affordances (Option-click reveals), mirroring the Updates header. */
-  onTitleClick?: (event: React.MouseEvent<HTMLHeadingElement>) => void
+  onTitleClick?: (event: React.MouseEvent<HTMLElement>) => void
 }
 
 export function SettingsSection({
@@ -77,83 +77,100 @@ export function SettingsSection({
     }
   }
 
+  // Settings pages already name the current section in the sidebar.
+  const hidePageTitle = pageSectionIds !== null
+  const headingId = `settings-heading-${id}`
   const heading = (
     <h2
-      id={`settings-heading-${id}`}
+      id={headingId}
       className={cn(
-        'flex min-w-0 flex-wrap items-center gap-2 text-sm font-semibold leading-snug wrap-anywhere text-foreground',
-        fullWidthDescriptionOnNarrow && '@max-[14rem]/settings-section:text-[13px] wrap-anywhere'
+        hidePageTitle
+          ? 'sr-only'
+          : 'flex min-w-0 flex-wrap items-center gap-2 text-sm font-semibold leading-snug wrap-anywhere text-foreground',
+        !hidePageTitle &&
+          fullWidthDescriptionOnNarrow &&
+          '@max-[14rem]/settings-section:text-[13px] wrap-anywhere'
       )}
-      onClick={onTitleClick}
+      onClick={hidePageTitle ? undefined : onTitleClick}
     >
       {title}
       {badge ? <span className="text-2xs font-normal text-muted-foreground">{badge}</span> : null}
-      {badgeAccessory}
+      {hidePageTitle ? null : badgeAccessory}
     </h2>
   )
+  const showPageChrome =
+    !hideHeader && (!hidePageTitle || Boolean(back || headerAction || badgeAccessory))
   return (
     <section
       id={id}
       data-settings-section={id}
+      aria-labelledby={headingId}
+      onClick={hidePageTitle ? onTitleClick : undefined}
       className={cn(
-        'scroll-mt-8 space-y-5',
+        'scroll-mt-8',
+        (showPageChrome || !hidePageTitle) && 'space-y-5',
         fullWidthDescriptionOnNarrow && '@container/settings-section',
         className
       )}
     >
-      <div
-        hidden={hideHeader}
-        className={cn(
-          // Spacing alone sets the page header off; it sits farther from the body than groups sit apart.
-          'flex flex-wrap items-start justify-between gap-x-4 gap-y-3',
-          fullWidthDescriptionOnNarrow &&
-            '@max-lg/settings-section:grid @max-lg/settings-section:grid-cols-[minmax(0,1fr)_auto] @max-lg/settings-section:gap-2 @max-xs/settings-section:gap-x-1'
-        )}
-      >
+      {hidePageTitle ? heading : null}
+      {showPageChrome ? (
         <div
+          hidden={hideHeader}
           className={cn(
-            'min-w-0 flex-1',
-            headerAction && 'basis-56',
-            fullWidthDescriptionOnNarrow
-              ? '@max-lg/settings-section:contents @lg/settings-section:space-y-1'
-              : 'space-y-1'
+            // Spacing alone sets the page header off; it sits farther from the body than groups sit apart.
+            'flex flex-wrap items-start justify-between gap-x-4 gap-y-3',
+            fullWidthDescriptionOnNarrow &&
+              '@max-lg/settings-section:grid @max-lg/settings-section:grid-cols-[minmax(0,1fr)_auto] @max-lg/settings-section:gap-2 @max-xs/settings-section:gap-x-1'
           )}
         >
-          {back ? (
-            <div className="flex min-w-0 items-center gap-2">
-              <SettingsBackButton {...back} />
-              {heading}
-            </div>
-          ) : (
-            heading
-          )}
-          {description ? (
-            <p
-              className={cn(
-                'max-w-3xl text-settings-detail leading-relaxed wrap-anywhere text-muted-foreground',
-                fullWidthDescriptionOnNarrow &&
-                  '@max-lg/settings-section:col-span-2 @max-lg/settings-section:row-start-2'
-              )}
-            >
-              {description}
-            </p>
-          ) : null}
-        </div>
-        {headerAction ? (
           <div
             className={cn(
-              'max-w-full shrink-0',
-              fullWidthDescriptionOnNarrow &&
-                '@max-lg/settings-section:col-start-2 @max-lg/settings-section:row-start-1'
+              'min-w-0 flex-1',
+              headerAction && 'basis-56',
+              fullWidthDescriptionOnNarrow
+                ? '@max-lg/settings-section:contents @lg/settings-section:space-y-1'
+                : 'space-y-1'
             )}
           >
-            {headerAction}
+            {back || !hidePageTitle ? (
+              <div className="flex min-w-0 items-center gap-2">
+                {back ? <SettingsBackButton {...back} /> : null}
+                {hidePageTitle ? badgeAccessory : heading}
+              </div>
+            ) : (
+              badgeAccessory
+            )}
+            {!hidePageTitle && description ? (
+              <p
+                className={cn(
+                  'max-w-3xl text-settings-detail leading-relaxed wrap-anywhere text-muted-foreground',
+                  fullWidthDescriptionOnNarrow &&
+                    '@max-lg/settings-section:col-span-2 @max-lg/settings-section:row-start-2'
+                )}
+              >
+                {description}
+              </p>
+            ) : null}
           </div>
-        ) : null}
-      </div>
+          {headerAction ? (
+            <div
+              className={cn(
+                'max-w-full shrink-0',
+                fullWidthDescriptionOnNarrow &&
+                  '@max-lg/settings-section:col-start-2 @max-lg/settings-section:row-start-1'
+              )}
+            >
+              {headerAction}
+            </div>
+          ) : null}
+        </div>
+      ) : hideHeader && !hidePageTitle ? (
+        <div hidden>{heading}</div>
+      ) : null}
       {/* Panes are built from flat SettingsGroup blocks separated by hairlines. */}
       <SettingsSectionBody
-        headingId={`settings-heading-${id}`}
+        headingId={headingId}
         eager={
           forceVisible ||
           !pageSectionIds ||

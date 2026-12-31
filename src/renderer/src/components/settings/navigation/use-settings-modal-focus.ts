@@ -72,8 +72,8 @@ function controlLabel(element: Element): string {
 }
 
 function findHeading(content: HTMLElement): HTMLElement | undefined {
-  return Array.from(content.querySelectorAll<HTMLElement>('h2')).find((node) =>
-    node.checkVisibility()
+  return Array.from(content.querySelectorAll<HTMLElement>('h2')).find(
+    (node) => node.checkVisibility() && !node.classList.contains('sr-only')
   )
 }
 

@@ -40,7 +40,6 @@ export function McpServersSettings({
 
   const heading = subPage ? (
     <SettingsSubpageHeading
-      title={subPage.title}
       label={t('settings.mcpServers.backToList', 'Back to MCP servers')}
       onBack={back}
     />

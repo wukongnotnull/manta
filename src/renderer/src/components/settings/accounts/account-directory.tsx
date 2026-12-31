@@ -122,10 +122,9 @@ export function AccountDirectory({
       role="group"
       aria-label={t('accounts.directory.selected', 'Current accounts')}
     >
-      <div className="flex flex-wrap items-center gap-3 pb-2">
-        <h2 className="mr-auto flex min-w-0 flex-wrap items-center gap-2 text-sm font-semibold leading-snug">
-          {t('auto.components.settings.AccountsPane.94d351af4a', 'AI Accounts')}
-          {model.isRemoteAccountScope && (
+      {model.isRemoteAccountScope || model.accountRuntime.label ? (
+        <div className="flex flex-wrap items-center gap-3 pb-2">
+          {model.isRemoteAccountScope ? (
             <SettingsHostBadge
               hostName={model.remoteServerName}
               lines={[
@@ -147,14 +146,13 @@ export function AccountDirectory({
                     ])
               ]}
             />
+          ) : (
+            <span className="min-w-0 truncate text-settings-detail text-muted-foreground">
+              {model.accountRuntime.label}
+            </span>
           )}
-        </h2>
-        {!model.isRemoteAccountScope && (
-          <span className="min-w-0 truncate text-settings-detail text-muted-foreground">
-            {model.accountRuntime.label}
-          </span>
-        )}
-      </div>
+        </div>
+      ) : null}
       {location}
       <AccountSwitchingBehavior model={model} automaticSwitching={automaticSwitching} />
       {model.isRemoteAccountScope ? (

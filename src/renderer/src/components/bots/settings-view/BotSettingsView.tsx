@@ -106,11 +106,7 @@ function Crumb({
         )}
       </nav>
       {host === 'page' ? (
-        <SettingsSubpageHeading
-          label={back}
-          onBack={() => go(page ? 'root' : 'exit')}
-          title={page ? botSettingsPageTitle(page) : bot.name}
-        />
+        <SettingsSubpageHeading label={back} onBack={() => go(page ? 'root' : 'exit')} />
       ) : null}
     </>
   )
