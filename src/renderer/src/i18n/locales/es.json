@@ -144,8 +144,7 @@
         "agentsDescription": "Elige si cada agente se abre en la interfaz de chat o en su CLI.",
         "toggle": "Usar la interfaz de chat de forma predeterminada"
       },
-      "localDefault": "Predeterminado en este equipo",
-      "manageDefault": "Cambia el valor predeterminado de los nuevos agentes en el catálogo de agentes."
+      "localDefault": "Predeterminado en este equipo"
     },
     "terminal": {
       "optionLayoutAlt": "ABC o EE. UU. — Option envía secuencias Alt/Esc",
@@ -1500,7 +1499,8 @@
       "importIntoWorkspace": "Importa inicios de sesión a {{profile}} para que los agentes los usen en pestañas nuevas de este espacio de trabajo.",
       "importIntoNewTabs": "Importa inicios de sesión a {{profile}} para que los agentes los usen en pestañas nuevas.",
       "importIntoProfile": "Importa inicios de sesión a {{profile}} para que los agentes los usen.",
-      "importProfileFailed": "No se pudo crear {{profile}}. Inténtalo de nuevo."
+      "importProfileFailed": "No se pudo crear {{profile}}. Inténtalo de nuevo.",
+      "helpTitle": "Ayuda sobre el uso del navegador"
     },
     "keepAwake": {
       "teamDisabled": "Tu equipo desactivó «Mantener la computadora activa»."
@@ -2498,7 +2498,8 @@
       "systemAccess": "Acceso al sistema y automatización",
       "terminalLimits": "Historial y límites de sesión",
       "typography": "Tipografía",
-      "workers": "Comportamiento de los ejecutores"
+      "workers": "Comportamiento de los ejecutores",
+      "apiHostUnavailable": "El host seleccionado no está disponible."
     },
     "usageDisplay": {
       "overview": "Resumen de uso",
@@ -2518,7 +2519,7 @@
     "edit": "Editar",
     "appearance": "Apariencia",
     "toggleLeftSidebar": "Alternar barra lateral izquierda",
-    "toggleRightSidebar": "Alternar barra lateral derecha",
+    "toggleRightSidebar": "Alternar el panel lateral de la sesión",
     "showTasksButton": "Botón Mostrar tareas",
     "showAutomationsButton": "Botón Mostrar automatizaciones",
     "showMobileButton": "Mostrar botón móvil de Orca",
@@ -5465,7 +5466,6 @@
                 "34973d4695": "El presupuesto de la API de GitHub no está disponible.",
                 "d12d3d6f33": "Actualizar el presupuesto de la API de GitHub",
                 "d5e5de9070": "Orca usa REST, Search y GraphQL a través de la CLI de GitHub.",
-                "58c5f88216": "Presupuesto de la API de GitHub",
                 "01f7323e58": "API GraphQL",
                 "1daf0f22a9": "GraphQL",
                 "1f2f28a4de": "API de búsqueda",
@@ -10001,12 +10001,9 @@
         "BrowserUseExamples": {
           "1199258ace": "Copiar",
           "1188e56af4": "Copiar prompt de ejemplo",
-          "b84807f228": "\"",
-          "59722f31b4": "\"",
           "c5325e91f6": "Pega cualquiera de estos en Claude Code, Codex u otro agente en un proyecto donde el skill esté instalado.",
           "2a180694f7": "Pruébalo: prompts de ejemplo",
-          "5ec620ccc4": "No se pudo copiar.",
-          "a602d43069": "Copiado {{value0}}."
+          "5ec620ccc4": "No se pudo copiar."
         },
         "BrowserUsePane": {
           "67d9a53f47": "Gestionar perfiles",
@@ -10356,8 +10353,6 @@
           "808f9a726e": "No se aplicará ningún prefijo"
         },
         "GitPane": {
-          "c4f610d057": "Encabezados actuales de límite de tasa REST de GitLab CLI cuando estén disponibles.",
-          "aa204f185f": "Límites de velocidad actuales de GitHub CLI REST, Search y GraphQL.",
           "1ec5c91e1d": "Usa tu nombre de usuario de Git, un prefijo personalizado o ningún prefijo.",
           "1ffaadf0a0": "Prefijo que se añade a los nombres de rama al crear worktrees.",
           "b559bf9899": "p. ej. feature",
@@ -10377,9 +10372,7 @@
           "d12c81a103": "Usuario de Git",
           "53a0daed73": "Orden de grupos de control de código fuente",
           "7826f35f63": "Prefijo de rama",
-          "f2765fbbf6": "Presupuesto de la API de GitLab",
           "8cdbaf4b03": "Mayúsculas y minúsculas de la clave de incidencia de Jira",
-          "fdbcd676b0": "Presupuesto de la API de GitHub",
           "074f7aa0d6": "Base de comparación predeterminada",
           "prAutoRefreshUpdateFailed": "No se pudo actualizar la actualización automática de PR en este host.",
           "prAutoRefreshDefault": "Automática",
@@ -14585,32 +14578,18 @@
           "description": "Comparte archivos HTML y Markdown con tu equipo y gestiona sus enlaces públicos.",
           "keywordPermission": "permiso",
           "signIn": "Iniciar sesión en Orca",
-          "howToTitle": "Cómo utilizar artefactos",
-          "howToDescription": "Publique archivos HTML o Markdown como enlaces públicos y luego compártalos con su equipo.",
-          "shareStepTitle": "Elige un archivo para compartir",
-          "shareStepDescription": "Abra un archivo HTML o Markdown y seleccione Compartir como artefacto o pídale a un agente que lo comparta.",
-          "linkStepTitle": "Copia el enlace público",
-          "linkStepDescription": "Después de publicar, copie el enlace y envíelo a su equipo.",
-          "manageStepTitle": "Gestionarlo en Orca",
-          "manageStepDescription": "Abra Artefactos desde la barra lateral para obtener una vista previa o eliminar enlaces.",
           "signInTitle": "Inicia sesión para compartir artefactos",
           "signInAgain": "Iniciar sesión nuevamente",
-          "openArtifactsDescriptionV2": "Obtenga una vista previa, copie y administre enlaces compartidos a través de su cuenta.",
           "signInDescription": "Utilice su cuenta Orca para cargar artefactos y administrar sus enlaces públicos.",
-          "enableStepTitle": "Habilitar el intercambio de artefactos",
-          "enableStepWebDescription": "Abra Configuración → Artefactos en la aplicación de escritorio Orca en el dispositivo host y habilite la publicación.",
-          "enableStepDescription": "Active \"Permitir la publicación de enlaces de artefactos públicos\" arriba.",
           "allowPublishing": "Permitir la publicación de enlaces de artefactos públicos",
-          "allowPublishingWebDescription": "Solo escritorio. Abra Configuración → Artefactos en el dispositivo host para cambiar esta configuración.",
+          "allowPublishingWebDescription": "En el equipo anfitrión, abre «Ajustes → Gestionar enlaces → Artefactos» en la aplicación de escritorio.",
           "allowPublishingDescription": "Cualquiera con el enlace puede ver el HTML o Markdown publicado. Los enlaces siguen siendo públicos hasta que se eliminen en Artifacts.",
-          "howToDescriptionDisabled": "Habilite el uso compartido de artefactos arriba para publicar archivos HTML o Markdown como enlaces públicos.",
           "allowPublishingSearchDescription": "Permita que Orca publique archivos HTML y Markdown como enlaces públicos.",
           "keywordArtifacts": "artefactos",
           "keywordShare": "compartir",
           "keywordPublish": "publicar",
           "keywordPublic": "público",
-          "09f41ce46c": "Botón Mostrar artefactos",
-          "7b2b114099": "Artefactos abiertos"
+          "09f41ce46c": "Botón Mostrar artefactos"
         },
         "orcaAccount": {
           "keywordLogin": "acceso",
@@ -14658,28 +14637,16 @@
           "keywordShare": "compartir",
           "allowAgentPublishing": "Permitir que los agentes y la CLI de Orca publiquen enlaces de habilidades",
           "allowAgentPublishingDescription": "Permite que los comandos publiquen habilidades por nombre. Desactivado de forma predeterminada porque las carpetas pueden contener scripts, ajustes o secretos.",
-          "allowAgentPublishingWebDescription": "Solo escritorio. Abra Configuración → Compartir habilidades en el dispositivo host para cambiar esta configuración.",
-          "selectTitle": "Seleccione una o más habilidades",
-          "selectDescription": "Abra Habilidades, elija Compartir habilidades y seleccione las habilidades para agruparlas detrás de un enlace.",
-          "reviewTitle": "Revisar y publicar",
-          "reviewDescription": "Revise los archivos, scripts y ejecutables incluidos antes de cargar el paquete inmutable.",
-          "copyTitle": "Copia el enlace no listado",
-          "copyDescription": "Cualquiera que tenga el enlace puede inspeccionar e instalar todas las habilidades seleccionadas sin iniciar sesión.",
-          "manageTitle": "Administrar o revocar enlaces",
-          "manageDescription": "Revocar bloquea el acceso futuro. Las habilidades ya instaladas en otra máquina permanecen allí.",
+          "allowAgentPublishingWebDescription": "En el equipo anfitrión, abre «Ajustes → Gestionar enlaces → Habilidades» en la aplicación de escritorio.",
           "linkTitle": "Enlaces de habilidades no listados",
           "linkDescription": "Los paquetes no se listan públicamente. Cualquiera con el enlace tiene acceso, así que compártelo solo con personas de confianza.",
           "signInTitle": "Inicia sesión para compartir habilidades",
           "signInWebDescription": "La publicación y la gestión de enlaces están disponibles en la aplicación de escritorio de Orca.",
           "signInDescription": "Utilice su cuenta Orca para publicar paquetes y administrar sus enlaces. Los destinatarios no necesitan una cuenta.",
-          "howToTitle": "Cómo compartir habilidades",
-          "howToDescription": "Publique una habilidad o un paquete, como una colección de 30 habilidades, detrás de un enlace.",
-          "openSkillsDescription": "Publique un paquete, instálelo desde un enlace o administre habilidades instaladas y compartidas.",
           "linksReconnect": "Inicie sesión nuevamente para administrar enlaces compartidos.",
           "linksUnavailable": "Los enlaces compartidos no están disponibles en este momento.",
           "linkRevoked": "Enlace revocado",
           "revokeFailed": "Orca no pudo revocar este enlace.",
-          "activeLinks": "Enlaces compartidos activos",
           "activeLinksDescription": "Sólo las personas con un enlace pueden abrirlo. Dejar de compartir un enlace para bloquear futuras inspecciones e instalaciones.",
           "noActiveLinks": "No hay enlaces activos. Publica un paquete de habilidades desde Skills para crear uno.",
           "showButton": "Botón Mostrar habilidades",
@@ -14688,9 +14655,7 @@
           "keywordLink": "enlace",
           "keywordUnlisted": "no estante en la lista",
           "keywordRevoke": "revocar",
-          "ca754fefa1": "Compartir skills",
-          "57e360b791": "Gestionar en Habilidades",
-          "c07ba8ab0b": "Habilidades abiertas"
+          "ca754fefa1": "Compartir skills"
         },
         "bitbucket": {
           "credentials": {
@@ -18119,7 +18084,6 @@
                 "a2d3d1fdde": "La cuota de la API de GitLab no está disponible.",
                 "a2f68645ac": "Actualizar la cuota de la API de GitLab",
                 "2f9c16d6c3": "Orca usa REST a través de la CLI de GitLab.",
-                "14e144f7a7": "Cuota de la API de GitLab",
                 "0a891e8935": "API REST",
                 "953f7c6062": "Este host de GitLab no devolvió cabeceras de rate limit.",
                 "resetUnknown": "desconocido",
@@ -29704,7 +29668,8 @@
       "editorNavigateBack": "Navegar hacia atrás",
       "editorNavigateForward": "Navegar hacia adelante",
       "editorGoToSymbolInWorkspace": "Ir al símbolo en el espacio de trabajo",
-      "tabExitSplitView": "Salir de la vista dividida"
+      "tabExitSplitView": "Salir de la vista dividida",
+      "toggleSessionSidePanel": "Alternar el panel lateral de la sesión"
     },
     "group": {
       "global": "Global",

@@ -10,7 +10,7 @@ import { getChatBehaviorSearchEntries } from '@/components/settings/chat/chat-be
 import { getChatTurnActivitySearchEntries } from '@/components/settings/chat/chat-turn-activity-search'
 import { getChatNamingSearchEntry } from '@/components/settings/chat/chat-naming-search'
 import { getChatInlineVisualsSearchEntry } from '@/components/settings/chat/chat-inline-visuals-search'
-import { getChatLaunchSearchEntries } from '@/components/settings/chat/chat-launch-search'
+import { getChatAgentLaunchEntry } from '@/components/settings/chat/chat-launch-search'
 import { getChatPermissionSearchEntry } from '@/components/settings/chat/chat-permission-search'
 import { getInputPaneSearchEntries } from '@/components/settings/input/input-search'
 import { getNotificationsPaneSearchEntries } from '@/components/settings/notifications/notifications-search'
@@ -101,7 +101,7 @@ export function buildInterfaceSettingsSections(
       description: t('settings.chat.description', 'Choose how chats look and behave.'),
       icon: MessageSquare,
       searchEntries: [
-        ...(showDesktopOnlySettings ? getChatLaunchSearchEntries(t) : []),
+        ...(showDesktopOnlySettings ? [getChatAgentLaunchEntry(t)] : []),
         getChatPermissionSearchEntry(typedChatPermissions),
         ...getChatTurnActivitySearchEntries(t),
         ...getChatBehaviorSearchEntries(t).filter(

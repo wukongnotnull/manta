@@ -191,8 +191,7 @@
         "agentsDescription": "为每个智能体选择聊天界面或命令行（CLI）。",
         "toggle": "默认使用聊天界面"
       },
-      "localDefault": "本机默认打开方式",
-      "manageDefault": "在「智能体管理」中更改新智能体的默认打开方式。"
+      "localDefault": "本机默认打开方式"
     },
     "terminal": {
       "optionLayoutAlt": "ABC 或 U.S. — Option 键发送 Alt/Esc 序列",
@@ -1692,7 +1691,8 @@
       "importIntoWorkspace": "将登录信息导入 {{profile}}，供智能体在此工作区的新标签页中使用。",
       "importIntoNewTabs": "将登录信息导入 {{profile}}，供智能体在新标签页中使用。",
       "importIntoProfile": "将登录信息导入 {{profile}}，供智能体使用。",
-      "importProfileFailed": "无法创建 {{profile}}，请重试"
+      "importProfileFailed": "无法创建 {{profile}}，请重试",
+      "helpTitle": "浏览器使用帮助"
     },
     "artifacts": {
       "teamDisabled": "你的团队已关闭产物分享",
@@ -2494,7 +2494,8 @@
       "systemAccess": "系统访问与自动化",
       "terminalLimits": "回滚与会话上限",
       "typography": "字体与排版",
-      "workers": "执行智能体的规则"
+      "workers": "执行智能体的规则",
+      "apiHostUnavailable": "所选主机暂时不可用。"
     },
     "usageDisplay": {
       "overview": "用量概览",
@@ -2514,7 +2515,7 @@
     "edit": "编辑",
     "appearance": "外观",
     "toggleLeftSidebar": "显示/隐藏左侧边栏",
-    "toggleRightSidebar": "显示/隐藏右侧边栏",
+    "toggleRightSidebar": "切换会话侧面板",
     "showTasksButton": "显示任务按钮",
     "showAutomationsButton": "显示自动化按钮",
     "showMobileButton": "显示 Orca Mobile 按钮",
@@ -5498,7 +5499,6 @@
                 "34973d4695": "暂时无法获取 GitHub API 限额。",
                 "d12d3d6f33": "刷新 GitHub API 限额",
                 "d5e5de9070": "Orca 通过 GitHub CLI 使用 REST、搜索和 GraphQL",
-                "58c5f88216": "GitHub API 限额",
                 "01f7323e58": "GraphQL API",
                 "1daf0f22a9": "GraphQL",
                 "1f2f28a4de": "搜索 API",
@@ -9919,12 +9919,9 @@
         "BrowserUseExamples": {
           "1199258ace": "复制",
           "1188e56af4": "复制示例提示",
-          "b84807f228": "”",
-          "59722f31b4": "“",
           "c5325e91f6": "在已安装该技能的项目中，将示例发给 Claude Code、Codex 或其他智能体。",
           "2a180694f7": "示例提示词",
-          "5ec620ccc4": "复制失败",
-          "a602d43069": "复制{{value0}}"
+          "5ec620ccc4": "复制失败"
         },
         "BrowserUsePane": {
           "67d9a53f47": "管理配置文件",
@@ -10274,8 +10271,6 @@
           "808f9a726e": "不会应用前缀"
         },
         "GitPane": {
-          "c4f610d057": "当前 GitLab CLI REST 速率限制标头(如果可用)",
-          "aa204f185f": "当前 GitHub CLI REST、搜索和 GraphQL 速率限制",
           "1ec5c91e1d": "新建分支时，可用 Git 用户名或自定义文本作为前缀，也可以不加前缀。",
           "1ffaadf0a0": "创建工作树时添加到分支名称的前缀",
           "b559bf9899": "例如 feature",
@@ -10295,9 +10290,7 @@
           "d12c81a103": "Git 用户名",
           "53a0daed73": "更改列表顺序",
           "7826f35f63": "分支前缀",
-          "f2765fbbf6": "GitLab API 限额",
           "8cdbaf4b03": "Jira 议题编号格式",
-          "fdbcd676b0": "GitHub API 限额",
           "074f7aa0d6": "默认比较基准",
           "prAutoRefreshUpdateFailed": "无法在此主机上更新 PR 自动刷新设置",
           "prAutoRefreshDefault": "自动",
@@ -14491,33 +14484,19 @@
           "signIn": "登录 Orca",
           "title": "产物",
           "description": "与团队分享 HTML 和 Markdown 文件，并管理其公开链接",
-          "howToTitle": "如何分享产物",
-          "howToDescription": "将 HTML 或 Markdown 文件发布为公开链接，然后分享给团队",
-          "shareStepTitle": "选择要分享的文件",
-          "shareStepDescription": "打开 HTML 或 Markdown 文件，选择分享为产物，或让智能体代为分享。",
-          "linkStepTitle": "复制公开链接",
-          "linkStepDescription": "发布后，复制链接并发给需要查看的人。",
-          "manageStepTitle": "管理已发布的链接",
-          "manageStepDescription": "在“产物”中预览内容或移除链接。",
-          "openArtifactsDescriptionV2": "预览已发布的产物，复制或移除公开链接。",
           "signInTitle": "登录以分享产物",
           "signInDescription": "登录 Manta 后，可上传产物并管理公开链接。",
           "signInAgain": "重新登录",
-          "enableStepTitle": "启用产物分享",
-          "enableStepWebDescription": "在主机设备的 Orca 桌面应用中打开 设置 → 产物并启用发布",
-          "enableStepDescription": "开启上方的“允许发布产物链接”。",
           "allowPublishing": "允许发布产物链接",
-          "allowPublishingWebDescription": "仅桌面端，请在主机设备上打开 设置 → 产物以更改此设置",
+          "allowPublishingWebDescription": "请在主机的桌面端打开「设置 → 分享管理 → 产物分享」更改此设置。",
           "allowPublishingDescription": "任何获得链接的人都能查看已发布的 HTML 或 Markdown。关闭此项不会撤销现有链接，需在“产物”中删除。",
-          "howToDescriptionDisabled": "开启分享后，可为 HTML 或 Markdown 文件生成公开链接。",
           "allowPublishingSearchDescription": "允许 Orca 将 HTML 和 Markdown 文件发布为公开链接",
           "keywordArtifacts": "产物",
           "keywordShare": "分享",
           "keywordPublish": "发布",
           "keywordPublic": "公开",
           "keywordPermission": "权限",
-          "09f41ce46c": "显示产物按钮",
-          "7b2b114099": "打开产物"
+          "09f41ce46c": "显示产物按钮"
         },
         "orcaAccount": {
           "connected": "已连接",
@@ -14557,15 +14536,7 @@
           "description": "通过非公开链接分享技能，任何拥有链接的人都可以安装",
           "allowAgentPublishing": "允许智能体和 Manta CLI 发布技能链接",
           "allowAgentPublishingDescription": "开启后可通过命令发布指定技能。技能文件夹可能包含脚本、配置或密钥，此项默认关闭。",
-          "allowAgentPublishingWebDescription": "仅限桌面端，请在主机设备上打开“设置 → 分享技能”更改此设置",
-          "selectTitle": "选择一个或多个技能",
-          "selectDescription": "打开“技能”，选择“分享技能”，勾选要一起发布的技能。",
-          "reviewTitle": "检查并发布",
-          "reviewDescription": "发布后无法修改技能包。上传前请检查其中的文件、脚本和可执行程序。",
-          "copyTitle": "复制分享链接",
-          "copyDescription": "任何获得链接的人都能免登录查看技能，并安装全部或部分技能。",
-          "manageTitle": "管理或撤销链接",
-          "manageDescription": "撤销后无法再通过链接访问。其他设备上已安装的技能会保留。",
+          "allowAgentPublishingWebDescription": "请在主机的桌面端打开「设置 → 分享管理 → 技能分享」更改此设置。",
           "linkTitle": "凭链接访问",
           "linkDescription": "技能包不会公开列出，但任何获得链接的人都能查看和安装。请只发给你信任的人。",
           "signInTitle": "登录以分享技能",
@@ -14573,16 +14544,12 @@
           "signInDescription": "登录 Manta 后，可发布技能包并管理链接。接收者无需登录。",
           "signInAgain": "重新登录",
           "signIn": "登录 Orca",
-          "howToTitle": "如何分享技能",
-          "howToDescription": "一个链接可以分享单个技能或多个技能组成的技能包。",
-          "openSkillsDescription": "发布技能包、通过链接安装技能，或管理已安装和已分享的技能。",
           "searchDescription": "通过非公开链接分享技能，任何拥有链接的人都可以安装",
           "linksReconnect": "请重新登录以管理分享链接",
           "linksUnavailable": "分享链接当前不可用",
           "linkCopied": "分享链接已复制",
           "linkRevoked": "链接已撤销",
           "revokeFailed": "Orca 无法撤销此链接，",
-          "activeLinks": "有效的分享链接",
           "activeLinksDescription": "只有拥有链接的人才能打开，取消分享可阻止后续查看和安装",
           "noActiveLinks": "没有有效链接，请从“技能”中发布技能包以创建链接",
           "copyLink": "复制链接",
@@ -14595,9 +14562,7 @@
           "keywordLink": "链接",
           "keywordUnlisted": "非公开",
           "keywordRevoke": "撤销",
-          "ca754fefa1": "分享技能",
-          "57e360b791": "管理技能",
-          "c07ba8ab0b": "打开技能"
+          "ca754fefa1": "分享技能"
         },
         "bitbucket": {
           "credentials": {
@@ -17983,7 +17948,6 @@
                 "a2d3d1fdde": "暂时无法获取 GitLab API 限额。",
                 "a2f68645ac": "刷新 GitLab API 限额",
                 "2f9c16d6c3": "Orca 通过 GitLab CLI 使用 REST",
-                "14e144f7a7": "GitLab API 限额",
                 "0a891e8935": "REST API",
                 "953f7c6062": "此 GitLab 主机未返回速率限制标头",
                 "resetUnknown": "未知",
@@ -29809,7 +29773,8 @@
       "editorNavigateBack": "后退导航",
       "editorNavigateForward": "前进导航",
       "editorGoToSymbolInWorkspace": "转到工作区中的符号",
-      "tabExitSplitView": "退出分屏"
+      "tabExitSplitView": "退出分屏",
+      "toggleSessionSidePanel": "切换会话侧面板"
     },
     "group": {
       "global": "全局",

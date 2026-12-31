@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Gauge, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
+import { ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
@@ -194,19 +194,13 @@ export function GitHubRateLimitPanel({
 
   return (
     <div className={cn('space-y-3', className)}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="space-y-0.5">
-          <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
-            <Gauge className="size-4" />
-            {t('auto.components.github.github.rate.limit.display.58c5f88216', 'GitHub API Budget')}
-          </div>
-          <p className="text-xs text-muted-foreground">
-            {t(
-              'auto.components.github.github.rate.limit.display.d5e5de9070',
-              'Orca uses REST, Search, and GraphQL through the GitHub CLI.'
-            )}
-          </p>
-        </div>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-xs text-muted-foreground">
+          {t(
+            'auto.components.github.github.rate.limit.display.d5e5de9070',
+            'Orca uses REST, Search, and GraphQL through the GitHub CLI.'
+          )}
+        </p>
         <Button
           type="button"
           variant="ghost"

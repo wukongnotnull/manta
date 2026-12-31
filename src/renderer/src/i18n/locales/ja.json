@@ -144,8 +144,7 @@
         "searchCli": "CLI"
       },
       "permissionsDescriptionOwnAgents": "新規チャットは、設定 → Agent カタログ にある各 Agent の権限に従います。",
-      "localDefault": "このコンピューターの既定値",
-      "manageDefault": "新規 Agent の既定値は Agent カタログで変更できます。"
+      "localDefault": "このコンピューターの既定値"
     },
     "terminal": {
       "optionLayoutAlt": "ABCまたはU.S. — OptionはAlt/Escシーケンスを送信します",
@@ -1643,7 +1642,8 @@
       "importIntoWorkspace": "{{profile}} にログイン情報をインポートし、このワークスペースの新規タブで Agent が使えるようにします。",
       "importIntoNewTabs": "{{profile}} にログイン情報をインポートし、新規タブで Agent が使えるようにします。",
       "importIntoProfile": "{{profile}} にログイン情報をインポートし、Agent が使えるようにします。",
-      "importProfileFailed": "{{profile}} を作成できませんでした。もう一度お試しください。"
+      "importProfileFailed": "{{profile}} を作成できませんでした。もう一度お試しください。",
+      "helpTitle": "ブラウザ操作のヘルプ"
     },
     "keepAwake": {
       "teamDisabled": "「コンピュータをスリープさせない」はチームによってオフにされています。"
@@ -2445,7 +2445,8 @@
       "systemAccess": "システムへのアクセスと自動化",
       "terminalLimits": "スクロールバックとセッション上限",
       "typography": "フォントと組版",
-      "workers": "ワーカーの動作"
+      "workers": "ワーカーの動作",
+      "apiHostUnavailable": "選択したホストは利用できません。"
     },
     "usageDisplay": {
       "overview": "使用量の概要",
@@ -2465,7 +2466,7 @@
     "edit": "編集",
     "appearance": "外観",
     "toggleLeftSidebar": "左サイドバーの表示/非表示",
-    "toggleRightSidebar": "右サイドバーの表示/非表示",
+    "toggleRightSidebar": "セッションのサイドパネルを切り替え",
     "showTasksButton": "タスクボタンを表示",
     "showAutomationsButton": "オートメーションボタンを表示",
     "showMobileButton": "Orca Mobile ボタンを表示",
@@ -5368,7 +5369,6 @@
                 "34973d4695": "GitHub API の予算が利用できません。",
                 "d12d3d6f33": "GitHub API 予算を更新する",
                 "d5e5de9070": "Orca は、GitHub CLI を通じて REST、Search、GraphQL を使用します。",
-                "58c5f88216": "GitHub API の予算",
                 "01f7323e58": "GraphQL API",
                 "1daf0f22a9": "GraphQL",
                 "1f2f28a4de": "検索API",
@@ -9771,12 +9771,9 @@
         "BrowserUseExamples": {
           "1199258ace": "コピー",
           "1188e56af4": "プロンプトの例をコピーする",
-          "b84807f228": "」",
-          "59722f31b4": "「",
           "c5325e91f6": "これらのいずれかを、スキルがインストールされているプロジェクトの Claude Code、Codex、または別の Agent に貼り付けます。",
           "2a180694f7": "試してみてください — プロンプトの例",
-          "5ec620ccc4": "コピーに失敗しました。",
-          "a602d43069": "{{value0}} をコピーしました。"
+          "5ec620ccc4": "コピーに失敗しました。"
         },
         "BrowserUsePane": {
           "67d9a53f47": "プロファイルを管理",
@@ -10165,8 +10162,6 @@
           "808f9a726e": "プレフィックスは適用されません"
         },
         "GitPane": {
-          "c4f610d057": "現在の GitLab CLI REST レート制限ヘッダー (利用可能な場合)。",
-          "aa204f185f": "現在の GitHub CLI REST、Search、および GraphQL のレート制限。",
           "1ec5c91e1d": "Git のユーザー名、カスタムプレフィックス、プレフィックスなしから選択します。",
           "1ffaadf0a0": "ワークツリーの作成時にブランチ名に追加されるプレフィックス。",
           "b559bf9899": "例: feature",
@@ -10186,9 +10181,7 @@
           "d12c81a103": "Git のユーザー名",
           "53a0daed73": "ソース管理のグループ順序",
           "7826f35f63": "ブランチプレフィックス",
-          "f2765fbbf6": "GitLab API の予算",
           "8cdbaf4b03": "Jira Issue キーの大文字・小文字",
-          "fdbcd676b0": "GitHub API の予算",
           "074f7aa0d6": "デフォルトの比較ベース",
           "prAutoRefreshUpdateFailed": "このホストで PR の自動更新を変更できませんでした。",
           "prAutoRefreshDefault": "自動",
@@ -14343,33 +14336,19 @@
           "signIn": "Orca にサインインする",
           "title": "アーティファクト",
           "description": "HTML および Markdown ファイルをチームと共有し、パブリックリンクを管理します。",
-          "howToTitle": "アーティファクトの使用方法",
-          "howToDescription": "HTML または Markdown ファイルをパブリックリンクとして公開し、チームと共有します。",
-          "shareStepTitle": "共有するファイルを選択してください",
-          "shareStepDescription": "HTML または Markdown ファイルを開き、[成果物として共有] を選択するか、Agent に共有を依頼します。",
-          "linkStepTitle": "パブリックリンクをコピーする",
-          "linkStepDescription": "公開したら、リンクをコピーしてチームに送信します。",
-          "manageStepTitle": "Orca で管理する",
-          "manageStepDescription": "サイドバーからアーティファクトを開いて、リンクをプレビューまたは削除します。",
-          "openArtifactsDescriptionV2": "アカウントを通じて共有されたリンクをプレビュー、コピー、管理します。",
           "signInTitle": "サインインして成果物を共有する",
           "signInDescription": "Orca アカウントを使用して、アーティファクトをアップロードし、そのパブリックリンクを管理します。",
           "signInAgain": "再度サインインしてください",
-          "enableStepTitle": "アーティファクトの共有を有効にする",
-          "enableStepWebDescription": "ホストデバイスの Orca デスクトップアプリで [設定] → [アーティファクト] を開き、公開を有効にします。",
-          "enableStepDescription": "上の「パブリックアーティファクトリンクの公開を許可」をオンにします。",
           "allowPublishing": "パブリックアーティファクトリンクの公開を許可する",
-          "allowPublishingWebDescription": "デスクトップのみ。この設定を変更するには、ホストデバイスで「設定」→「アーティファクト」を開きます。",
+          "allowPublishingWebDescription": "ホストのデスクトップアプリで「設定 → 共有の管理 → 成果物」を開いて変更してください。",
           "allowPublishingDescription": "リンクを知っている人は誰でも、公開した HTML や Markdown を閲覧できます。アーティファクトで削除するまで、リンクは公開されたままです。",
-          "howToDescriptionDisabled": "上記のアーティファクト共有を有効にして、HTML または Markdown ファイルをパブリックリンクとして公開します。",
           "allowPublishingSearchDescription": "Orca が HTML および Markdown ファイルをパブリックリンクとして公開できるようにします。",
           "keywordArtifacts": "アーティファクト",
           "keywordShare": "共有",
           "keywordPublish": "公開",
           "keywordPublic": "公共",
           "keywordPermission": "許可",
-          "09f41ce46c": "「成果物を表示」ボタン",
-          "7b2b114099": "オープンアーティファクト"
+          "09f41ce46c": "「成果物を表示」ボタン"
         },
         "orcaAccount": {
           "connected": "接続済み",
@@ -14409,15 +14388,7 @@
           "description": "非公開リンクを使用してスキルを共有してください。持っている人なら誰でもインストールできます。",
           "allowAgentPublishing": "Agent と Orca CLI がスキルリンクを公開できるようにする",
           "allowAgentPublishingDescription": "コマンドから名前を指定したスキルを公開できるようにします。フォルダーにスクリプト、設定、シークレットが含まれる場合があるため、デフォルトではオフです。",
-          "allowAgentPublishingWebDescription": "デスクトップのみ。この設定を変更するには、ホストデバイスで [設定] → [スキルの共有] を開きます。",
-          "selectTitle": "1 つ以上のスキルを選択してください",
-          "selectDescription": "[スキル] を開き、[スキルの共有] を選択して、1 つのリンクにバンドルするスキルを選択します。",
-          "reviewTitle": "レビューして公開する",
-          "reviewDescription": "不変バンドルをアップロードする前に、含まれているファイル、スクリプト、および実行可能ファイルを確認してください。",
-          "copyTitle": "非公開リンクをコピーする",
-          "copyDescription": "リンクを知っている人は誰でも、サインインせずにすべてまたは選択したスキルを検査してインストールできます。",
-          "manageTitle": "リンクを管理または取り消す",
-          "manageDescription": "取り消すと、今後のアクセスがブロックされます。別のマシンにすでにインストールされているスキルはそこに残ります。",
+          "allowAgentPublishingWebDescription": "ホストのデスクトップアプリで「設定 → 共有の管理 → スキル」を開いて変更してください。",
           "linkTitle": "非公開スキルリンク",
           "linkDescription": "バンドルは一覧に載りません。リンクを知っている人は誰でもアクセスできるため、信頼できる相手にのみ共有してください。",
           "signInTitle": "サインインしてスキルを共有する",
@@ -14425,16 +14396,12 @@
           "signInDescription": "Orca アカウントを使用してバンドルを公開し、そのリンクを管理します。受信者にはアカウントは必要ありません。",
           "signInAgain": "再度サインインしてください",
           "signIn": "Orca にサインインする",
-          "howToTitle": "スキルを共有する方法",
-          "howToDescription": "1 つのスキル、または 30 個のスキルのコレクションなどのバンドルを 1 つのリンクで公開します。",
-          "openSkillsDescription": "バンドルを公開したり、リンクからインストールしたり、インストールおよび共有されたスキルを管理したりできます。",
           "searchDescription": "非公開リンクを使用してスキルを共有してください。持っている人なら誰でもインストールできます。",
           "linksReconnect": "共有リンクを管理するには、再度サインインしてください。",
           "linksUnavailable": "現在、共有リンクは利用できません。",
           "linkCopied": "共有リンクがコピーされました",
           "linkRevoked": "リンクが取り消されました",
           "revokeFailed": "Orca はこのリンクを取り消すことができませんでした。",
-          "activeLinks": "アクティブな共有リンク",
           "activeLinksDescription": "リンクを知っている人だけが開くことができます。リンクの共有を解除すると、今後の検査とインストールがブロックされます。",
           "noActiveLinks": "アクティブなリンクはありません。スキルバンドルを作成するには、[スキル] からスキルバンドルを公開します。",
           "copyLink": "リンクをコピー",
@@ -14447,9 +14414,7 @@
           "keywordLink": "リンク",
           "keywordUnlisted": "非上場",
           "keywordRevoke": "取り消す",
-          "ca754fefa1": "スキルを共有する",
-          "57e360b791": "スキルで管理",
-          "c07ba8ab0b": "オープンスキル"
+          "ca754fefa1": "スキルを共有する"
         },
         "bitbucket": {
           "credentials": {
@@ -17833,7 +17798,6 @@
                 "a2d3d1fdde": "GitLab API の予算は利用できません。",
                 "a2f68645ac": "GitLab API 予算を更新する",
                 "2f9c16d6c3": "Orca は GitLab CLI を通じて REST を使用します。",
-                "14e144f7a7": "GitLab API の予算",
                 "0a891e8935": "REST API",
                 "953f7c6062": "この GitLab ホストはレート制限ヘッダーを返しませんでした。",
                 "resetUnknown": "不明",
@@ -29152,7 +29116,8 @@
       "editorNavigateBack": "戻る",
       "editorNavigateForward": "進む",
       "editorGoToSymbolInWorkspace": "ワークスペース内のシンボルへ移動",
-      "tabExitSplitView": "分割表示を終了"
+      "tabExitSplitView": "分割表示を終了",
+      "toggleSessionSidePanel": "セッションのサイドパネルを切り替え"
     },
     "group": {
       "global": "グローバル",

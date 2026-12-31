@@ -1209,8 +1209,7 @@
         "agentsDescription": "Her ajanın Chat UI veya CLI içinde açılacağını seçin.",
         "toggle": "Varsayılan olarak Chat UI kullan"
       },
-      "localDefault": "Bu bilgisayardaki varsayılan",
-      "manageDefault": "Yeni ajanların varsayılanını ajan kataloğunda değiştirin."
+      "localDefault": "Bu bilgisayardaki varsayılan"
     },
     "terminal": {
       "optionLayoutAlt": "ABC veya U.S. — Option, Alt/Esc dizileri gönderir",
@@ -2720,7 +2719,8 @@
       "importIntoWorkspace": "Ajanların bu çalışma alanının yeni sekmelerinde kullanabilmesi için giriş bilgilerini {{profile}} profiline aktarın.",
       "importIntoNewTabs": "Ajanların yeni sekmelerde kullanabilmesi için giriş bilgilerini {{profile}} profiline aktarın.",
       "importIntoProfile": "Ajanların kullanabilmesi için giriş bilgilerini {{profile}} profiline aktarın.",
-      "importProfileFailed": "{{profile}} oluşturulamadı. Tekrar deneyin."
+      "importProfileFailed": "{{profile}} oluşturulamadı. Tekrar deneyin.",
+      "helpTitle": "Tarayıcı kullanım yardımı"
     },
     "keepAwake": {
       "teamDisabled": "“Bilgisayarı uyanık tut” ekibiniz tarafından kapatıldı."
@@ -3510,7 +3510,8 @@
       "systemAccess": "Sistem erişimi ve otomasyon",
       "terminalLimits": "Geri kaydırma ve oturum sınırları",
       "typography": "Yazı tipi ve düzen",
-      "workers": "Çalışan davranışı"
+      "workers": "Çalışan davranışı",
+      "apiHostUnavailable": "Seçilen ana makine kullanılamıyor."
     },
     "usageDisplay": {
       "overview": "Kullanıma genel bakış",
@@ -3530,7 +3531,7 @@
     "edit": "Düzenle",
     "appearance": "Görünüm",
     "toggleLeftSidebar": "Sol Kenar Çubuğunu Aç/Kapat",
-    "toggleRightSidebar": "Sağ Kenar Çubuğunu Aç/Kapat",
+    "toggleRightSidebar": "Oturum yan panelini aç/kapat",
     "showTasksButton": "Görevler Düğmesini Göster",
     "showAutomationsButton": "Otomasyonlar Düğmesini Göster",
     "showMobileButton": "Orca Mobil Düğmesini Göster",
@@ -6448,7 +6449,6 @@
                 "34973d4695": "GitHub API bütçesi kullanılamıyor.",
                 "d12d3d6f33": "GitHub API bütçesini yenile",
                 "d5e5de9070": "Orca, GitHub CLI üzerinden REST, Search ve GraphQL kullanır.",
-                "58c5f88216": "GitHub API Bütçesi",
                 "01f7323e58": "GraphQL API",
                 "1daf0f22a9": "GraphQL",
                 "1f2f28a4de": "Search API",
@@ -10869,12 +10869,9 @@
         "BrowserUseExamples": {
           "1199258ace": "Kopyala",
           "1188e56af4": "Örnek istemi kopyala",
-          "b84807f228": "\"",
-          "59722f31b4": "\"",
           "c5325e91f6": "Bunlardan herhangi birini, becerinin yüklü olduğu bir projede Claude Code, Codex veya başka bir ajana yapıştırın.",
           "2a180694f7": "Deneyin: örnek istemler",
-          "5ec620ccc4": "Kopyalanamadı.",
-          "a602d43069": "{{value0}} kopyalandı."
+          "5ec620ccc4": "Kopyalanamadı."
         },
         "BrowserUsePane": {
           "67d9a53f47": "Profilleri yönet",
@@ -11263,8 +11260,6 @@
           "808f9a726e": "Hiçbir önek uygulanmayacak"
         },
         "GitPane": {
-          "c4f610d057": "Mevcut olduğunda güncel GitLab CLI REST oran sınırı başlıkları.",
-          "aa204f185f": "Güncel GitHub CLI REST, Search ve GraphQL oran sınırları.",
           "1ec5c91e1d": "Git kullanıcı adınızı, özel bir ön eki kullanın veya ön ek kullanmayın.",
           "1ffaadf0a0": "Worktree oluşturulurken branch adlarına eklenen önek.",
           "b559bf9899": "e.g. feature",
@@ -11284,9 +11279,7 @@
           "d12c81a103": "Git Kullanıcı Adı",
           "53a0daed73": "Kaynak Kontrolü Grup Sırası",
           "7826f35f63": "Branch Öneki",
-          "f2765fbbf6": "GitLab API Bütçesi",
           "8cdbaf4b03": "Jira sorun anahtarının harf biçimi",
-          "fdbcd676b0": "GitHub API Bütçesi",
           "074f7aa0d6": "Varsayılan karşılaştırma tabanı",
           "prAutoRefreshUpdateFailed": "Bu cihazda PR’ların otomatik yenilenmesi ayarlanamadı.",
           "prAutoRefreshDefault": "Otomatik",
@@ -15341,33 +15334,19 @@
           "signIn": "Orca'da oturum aç",
           "title": "Artifact'ler",
           "description": "HTML ve Markdown dosyalarını ekibinizle paylaşın ve herkese açık bağlantılarını yönetin.",
-          "howToTitle": "Artifact'ler nasıl kullanılır",
-          "howToDescription": "HTML veya Markdown dosyalarını herkese açık bağlantılar olarak yayınlayıp ekibinizle paylaşın.",
-          "shareStepTitle": "Paylaşılacak bir dosya seçin",
-          "shareStepDescription": "Bir HTML veya Markdown dosyası açıp Artifact olarak paylaş'ı seçin ya da bir ajandan paylaşmasını isteyin.",
-          "linkStepTitle": "Herkese açık bağlantıyı kopyalayın",
-          "linkStepDescription": "Yayınladıktan sonra bağlantıyı kopyalayıp ekibinize gönderin.",
-          "manageStepTitle": "Orca'da yönetin",
-          "manageStepDescription": "Bağlantıları önizlemek veya kaldırmak için Artifact'leri kenar çubuğundan açın.",
-          "openArtifactsDescriptionV2": "Hesabınız üzerinden paylaşılan bağlantıları önizleyin, kopyalayın ve yönetin.",
           "signInTitle": "Artifact paylaşmak için oturum açın",
           "signInDescription": "Artifact yüklemek ve herkese açık bağlantılarını yönetmek için Orca hesabınızı kullanın.",
           "signInAgain": "Tekrar oturum aç",
-          "enableStepTitle": "Artifact paylaşımını etkinleştir",
-          "enableStepWebDescription": "Sunucu cihazdaki Orca masaüstü uygulamasında Ayarlar → Artifact'ler'i açıp yayınlamayı etkinleştirin.",
-          "enableStepDescription": "Yukarıdaki “Herkese açık artifact bağlantıları yayınlamaya izin ver”i açın.",
           "allowPublishing": "Herkese açık artifact bağlantıları yayınlamaya izin ver",
-          "allowPublishingWebDescription": "Yalnızca masaüstü. Bu ayarı değiştirmek için sunucu cihazda Ayarlar → Artifact'ler'i açın.",
+          "allowPublishingWebDescription": "Ana makinedeki masaüstü uygulamasında “Ayarlar → Paylaşımı yönet → Çıktılar” bölümünü açın.",
           "allowPublishingDescription": "Bağlantıya sahip herkes yayımlanan HTML veya Markdown'ı görebilir. Bağlantılar, Artifacts'ten silinene kadar herkese açık kalır.",
-          "howToDescriptionDisabled": "HTML veya Markdown dosyalarını herkese açık bağlantılar olarak yayınlamak için yukarıdan artifact paylaşımını etkinleştirin.",
           "allowPublishingSearchDescription": "Orca'nın HTML ve Markdown dosyalarını herkese açık bağlantılar olarak yayınlamasına izin verin.",
           "keywordArtifacts": "artifact'ler",
           "keywordShare": "paylaş",
           "keywordPublish": "yayınla",
           "keywordPublic": "herkese açık",
           "keywordPermission": "izin",
-          "09f41ce46c": "Artifact'ler düğmesini göster",
-          "7b2b114099": "Artifact'leri aç"
+          "09f41ce46c": "Artifact'ler düğmesini göster"
         },
         "orcaAccount": {
           "connected": "Bağlı",
@@ -15430,15 +15409,7 @@
           "description": "Becerilerinizi listelenmeyen bir bağlantıyla paylaşın. Bağlantıya sahip herkes bunları yükleyebilir.",
           "allowAgentPublishing": "Ajanların ve Orca CLI'nin beceri bağlantıları yayınlamasına izin ver",
           "allowAgentPublishingDescription": "Komutların adlandırılmış becerileri yayımlamasına izin verin. Klasörler betik, ayar veya gizli bilgi içerebileceğinden varsayılan olarak kapalıdır.",
-          "allowAgentPublishingWebDescription": "Yalnızca masaüstü. Bu ayarı değiştirmek için sunucu cihazda Ayarlar → Becerileri paylaş bölümünü açın.",
-          "selectTitle": "Bir veya daha fazla beceri seçin",
-          "selectDescription": "Beceriler bölümünü açın, Becerileri paylaş seçeneğini seçin ve tek bir bağlantı üzerinden paylaşılacak becerileri belirleyin.",
-          "reviewTitle": "İnceleyin ve yayınlayın",
-          "reviewDescription": "Değiştirilemez paketi yüklemeden önce dahil edilen dosyaları, betikleri ve yürütülebilir dosyaları inceleyin.",
-          "copyTitle": "Listelenmeyen bağlantıyı kopyalayın",
-          "copyDescription": "Bağlantıya sahip herkes oturum açmadan tüm becerileri veya seçilenleri inceleyip yükleyebilir.",
-          "manageTitle": "Bağlantıları yönetin veya iptal edin",
-          "manageDescription": "İptal etmek gelecekteki erişimi engeller. Başka bir makineye zaten yüklenmiş beceriler orada kalır.",
+          "allowAgentPublishingWebDescription": "Ana makinedeki masaüstü uygulamasında “Ayarlar → Paylaşımı yönet → Beceriler” bölümünü açın.",
           "linkTitle": "Listelenmeyen beceri bağlantıları",
           "linkDescription": "Paketler listelenmez. Bağlantıya sahip herkes erişebilir; bu yüzden yalnızca güvendiğiniz kişilerle paylaşın.",
           "signInTitle": "Beceri paylaşmak için oturum açın",
@@ -15446,16 +15417,12 @@
           "signInDescription": "Paketleri yayınlamak ve bağlantılarını yönetmek için Orca hesabınızı kullanın. Alıcıların hesaba ihtiyacı yoktur.",
           "signInAgain": "Tekrar oturum aç",
           "signIn": "Orca'da oturum aç",
-          "howToTitle": "Beceriler nasıl paylaşılır",
-          "howToDescription": "Tek bir beceriyi veya 30 becerilik bir koleksiyon gibi bir paketi tek bir bağlantı üzerinden yayınlayın.",
-          "openSkillsDescription": "Bir paket yayınlayın, bir bağlantıdan yükleyin veya yüklü ve paylaşılan becerileri yönetin.",
           "searchDescription": "Becerilerinizi listelenmeyen bir bağlantıyla paylaşın. Bağlantıya sahip herkes bunları yükleyebilir.",
           "linksReconnect": "Paylaşılan bağlantıları yönetmek için tekrar oturum açın.",
           "linksUnavailable": "Paylaşılan bağlantılar şu anda kullanılamıyor.",
           "linkCopied": "Paylaşım bağlantısı kopyalandı",
           "linkRevoked": "Bağlantı iptal edildi",
           "revokeFailed": "Orca bu bağlantıyı iptal edemedi.",
-          "activeLinks": "Etkin paylaşılan bağlantılar",
           "activeLinksDescription": "Yalnızca bağlantıya sahip kişiler onu açabilir. Gelecekteki incelemeyi ve yüklemeyi engellemek için bir bağlantıyı paylaşımdan kaldırın.",
           "noActiveLinks": "Etkin bağlantı yok. Bir tane oluşturmak için Beceriler bölümünden bir beceri paketi yayınlayın.",
           "copyLink": "Bağlantıyı kopyala",
@@ -15468,9 +15435,7 @@
           "keywordLink": "bağlantı",
           "keywordUnlisted": "listelenmeyen",
           "keywordRevoke": "iptal et",
-          "ca754fefa1": "Becerileri paylaş",
-          "57e360b791": "Beceriler bölümünde yönet",
-          "c07ba8ab0b": "Beceriler bölümünü aç"
+          "ca754fefa1": "Becerileri paylaş"
         },
         "bitbucket": {
           "credentials": {
@@ -18913,7 +18878,6 @@
                 "a2d3d1fdde": "GitLab API bütçesi kullanılamıyor.",
                 "a2f68645ac": "GitLab API bütçesini yenile",
                 "2f9c16d6c3": "Orca, GitLab CLI üzerinden REST kullanır.",
-                "14e144f7a7": "GitLab API Bütçesi",
                 "0a891e8935": "REST API",
                 "953f7c6062": "Bu GitLab sunucusu, hız sınırı üstbilgilerini döndürmedi.",
                 "resetUnknown": "bilinmiyor",
@@ -29240,7 +29204,8 @@
       "editorNavigateBack": "Geri git",
       "editorNavigateForward": "İleri git",
       "editorGoToSymbolInWorkspace": "Çalışma alanında sembole git",
-      "tabExitSplitView": "Bölünmüş görünümden çık"
+      "tabExitSplitView": "Bölünmüş görünümden çık",
+      "toggleSessionSidePanel": "Oturum yan panelini aç/kapat"
     },
     "group": {
       "global": "Genel",

@@ -2,8 +2,6 @@ import { UsageDisplaySettings } from '../usage/UsageDisplaySettings'
 import { StatsPane } from '../../stats/StatsPane'
 import { TerminalAppearanceSection } from '../terminal/appearance/TerminalAppearanceSection'
 import { AppearancePane } from '../appearance/AppearancePane'
-import { appStoreActions } from '@/store/actions'
-import { AGENT_DEFAULT_SURFACE_SECTION_ID } from '../agents/agent-settings-navigation'
 import { ChatAppearanceSettingsSection, ChatSettingsSection } from '../chat/ChatSettingsSection'
 import { InputPane } from '../input/InputPane'
 import { NotificationsPane } from '../notifications/NotificationsPane'
@@ -76,16 +74,6 @@ export function renderChatSettingsSection(context: SettingsRenderContext): React
   return (
     <ChatSettingsSection
       settings={model.settings}
-      onOpenAgentDefaults={async () => {
-        if (await interactions.confirmDiscardSourceControlAiPromptChanges()) {
-          appStoreActions.openSettingsTarget({
-            pane: 'agent-catalog',
-            repoId: null,
-            hostScope: { kind: 'local' },
-            sectionId: AGENT_DEFAULT_SURFACE_SECTION_ID
-          })
-        }
-      }}
       updateSettings={model.updateSettings}
       writeSourceControlAiSettings={interactions.writeSourceControlAiSettingsOrThrow}
       onChatPromptDirtyChange={model.setHasUnsavedChatPromptChanges}

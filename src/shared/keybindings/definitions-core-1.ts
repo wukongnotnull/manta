@@ -198,10 +198,10 @@ export const KEYBINDING_DEFINITION_CORE_1: readonly KeybindingDefinition[] = [
   },
   {
     id: 'sidebar.right.toggle',
-    title: 'Toggle Right Sidebar',
+    title: 'Toggle Session Side Panel',
     group: 'Global',
     scope: 'global',
-    searchKeywords: ['shortcut', 'sidebar', 'right'],
+    searchKeywords: ['shortcut', 'sidebar', 'right', 'session', 'side panel'],
     defaultBindings: platformBindings(['Mod+L'])
   },
   {

@@ -28,9 +28,9 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ja: '左サイドバーの表示/非表示'
   },
   'menu.toggleRightSidebar': {
-    ko: '오른쪽 사이드바 표시/숨기기',
-    zh: '显示/隐藏右侧边栏',
-    ja: '右サイドバーの表示/非表示'
+    ko: '세션 측면 패널 전환',
+    zh: '切换会话侧面板',
+    ja: 'セッションのサイドパネルを切り替え'
   },
   'menu.openWorktreePalette': {
     ko: '워크트리 팔레트 열기',

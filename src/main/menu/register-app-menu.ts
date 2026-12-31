@@ -190,7 +190,7 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
       },
       {
         ...shortcutHint(
-          translateMain('menu.toggleRightSidebar', 'Toggle Right Sidebar'),
+          translateMain('menu.toggleRightSidebar', 'Toggle Session Side Panel'),
           'sidebar.right.toggle'
         ),
         click: () => onToggleRightSidebar()

@@ -32,7 +32,7 @@ import {
 import { ManagedRuntimeInstallRow } from '../../managed-runtime/ManagedRuntimeInstallRow'
 import { managedRuntimeInstallPending } from '../../managed-runtime/managed-runtime-install-view'
 import { SettingsGroup, SettingsGroupScrollRows } from '../section-layout/SettingsGroup'
-import { getChatLaunchEntriesByKey } from './chat-launch-search'
+import { getChatAgentLaunchEntry } from './chat-launch-search'
 import { useTranslate } from '@/i18n/use-translate'
 
 const WORKSPACE = { kind: 'floating' } as const
@@ -66,7 +66,7 @@ export function ChatAgentLaunchSettings({
   const managedChatAgents = recomputeOn([hostAgentsVersion], () =>
     managedRuntimeChatAgents(LOCAL_EXECUTION_HOST_ID, undefined)
   )
-  const entry = getChatLaunchEntriesByKey(t).agents
+  const entry = getChatAgentLaunchEntry(t)
   const rows = getAgentCatalog().flatMap((agent) => {
     const opensAs = recomputeOn([hostAgentsVersion], () =>
       buildAgentOpensAs({

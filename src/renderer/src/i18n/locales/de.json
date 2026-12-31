@@ -1209,8 +1209,7 @@
         "agentsDescription": "Wähle, ob jeder Agent in der Chat-Oberfläche oder seiner CLI geöffnet wird.",
         "toggle": "Chat-Oberfläche standardmäßig verwenden"
       },
-      "localDefault": "Standard auf diesem Computer",
-      "manageDefault": "Den Standard für neue Agenten im Agentenkatalog ändern."
+      "localDefault": "Standard auf diesem Computer"
     },
     "terminal": {
       "optionLayoutAlt": "ABC oder U.S. — Option sendet Alt/Esc-Sequenzen",
@@ -2696,7 +2695,8 @@
       "importIntoWorkspace": "Anmeldedaten in {{profile}} importieren, damit Agenten sie in neuen Tabs dieses Arbeitsbereichs nutzen können.",
       "importIntoNewTabs": "Anmeldedaten in {{profile}} importieren, damit Agenten sie in neuen Tabs nutzen können.",
       "importIntoProfile": "Anmeldedaten in {{profile}} importieren, damit Agenten sie nutzen können.",
-      "importProfileFailed": "{{profile}} konnte nicht erstellt werden. Versuche es erneut."
+      "importProfileFailed": "{{profile}} konnte nicht erstellt werden. Versuche es erneut.",
+      "helpTitle": "Hilfe zur Browsernutzung"
     },
     "keepAwake": {
       "teamDisabled": "„Computer wach halten“ ist vom Team ausgeschaltet."
@@ -3510,7 +3510,8 @@
       "systemAccess": "Systemzugriff und Automatisierung",
       "terminalLimits": "Scrollback und Sitzungslimits",
       "typography": "Schrift und Satz",
-      "workers": "Worker-Verhalten"
+      "workers": "Worker-Verhalten",
+      "apiHostUnavailable": "Der ausgewählte Host ist nicht verfügbar."
     },
     "usageDisplay": {
       "overview": "Nutzungsübersicht",
@@ -3530,7 +3531,7 @@
     "edit": "Bearbeiten",
     "appearance": "Darstellung",
     "toggleLeftSidebar": "Linke Seitenleiste ein-/ausblenden",
-    "toggleRightSidebar": "Rechte Seitenleiste ein-/ausblenden",
+    "toggleRightSidebar": "Sitzungsseitenleiste ein-/ausblenden",
     "showTasksButton": "Schaltfläche „Aufgaben“ anzeigen",
     "showAutomationsButton": "Schaltfläche „Automatisierungen“ anzeigen",
     "showMobileButton": "Schaltfläche „Orca Mobile“ anzeigen",
@@ -6448,7 +6449,6 @@
                 "34973d4695": "Das GitHub-API-Kontingent ist nicht verfügbar.",
                 "d12d3d6f33": "GitHub-API-Kontingent aktualisieren",
                 "d5e5de9070": "Orca verwendet REST, Search und GraphQL über die GitHub CLI.",
-                "58c5f88216": "GitHub-API-Kontingent",
                 "01f7323e58": "GraphQL-API",
                 "1daf0f22a9": "GraphQL",
                 "1f2f28a4de": "Such-API",
@@ -10863,12 +10863,9 @@
         "BrowserUseExamples": {
           "1199258ace": "Kopieren",
           "1188e56af4": "Beispiel-Prompt kopieren",
-          "b84807f228": "„",
-          "59722f31b4": "“",
           "c5325e91f6": "Eines dieser Beispiele in Claude Code, Codex oder einen anderen Agenten in einem Projekt einfügen, in dem der Skill installiert ist.",
           "2a180694f7": "Ausprobieren – Beispiel-Prompts",
-          "5ec620ccc4": "Kopieren fehlgeschlagen.",
-          "a602d43069": "{{value0}} kopiert."
+          "5ec620ccc4": "Kopieren fehlgeschlagen."
         },
         "BrowserUsePane": {
           "67d9a53f47": "Profile verwalten",
@@ -11257,8 +11254,6 @@
           "808f9a726e": "Es wird kein Präfix verwendet"
         },
         "GitPane": {
-          "c4f610d057": "Aktuelle REST-Ratenlimit-Header der GitLab CLI, sofern verfügbar.",
-          "aa204f185f": "Aktuelle Ratenlimits der GitHub CLI für REST, Search und GraphQL.",
           "1ec5c91e1d": "Deinen Git-Benutzernamen, ein eigenes Präfix oder kein Präfix verwenden.",
           "1ffaadf0a0": "Präfix, das beim Erstellen von Worktrees den Branch-Namen vorangestellt wird.",
           "b559bf9899": "z. B. feature",
@@ -11278,9 +11273,7 @@
           "d12c81a103": "Git-Benutzername",
           "53a0daed73": "Gruppenreihenfolge in der Quellcodeverwaltung",
           "7826f35f63": "Branch-Präfix",
-          "f2765fbbf6": "GitLab-API-Kontingent",
           "8cdbaf4b03": "Groß-/Kleinschreibung von Jira-Issue-Schlüsseln",
-          "fdbcd676b0": "GitHub-API-Kontingent",
           "074f7aa0d6": "Standardvergleichsbasis",
           "prAutoRefreshUpdateFailed": "Die automatische PR-Aktualisierung konnte auf diesem Host nicht geändert werden.",
           "prAutoRefreshDefault": "Automatisch",
@@ -15335,33 +15328,19 @@
           "signIn": "Bei Orca anmelden",
           "title": "Artefakte",
           "description": "HTML- und Markdown-Dateien mit dem Team teilen und ihre öffentlichen Links verwalten.",
-          "howToTitle": "Artefakte verwenden",
-          "howToDescription": "HTML- oder Markdown-Dateien als öffentliche Links veröffentlichen und mit dem Team teilen.",
-          "shareStepTitle": "Datei zum Teilen auswählen",
-          "shareStepDescription": "Eine HTML- oder Markdown-Datei öffnen und „Als Artefakt teilen“ auswählen oder einen Agenten bitten, sie zu teilen.",
-          "linkStepTitle": "Öffentlichen Link kopieren",
-          "linkStepDescription": "Nach der Veröffentlichung den Link kopieren und an das Team senden.",
-          "manageStepTitle": "In Orca verwalten",
-          "manageStepDescription": "„Artefakte“ in der Seitenleiste öffnen, um Links in der Vorschau anzuzeigen oder zu entfernen.",
-          "openArtifactsDescriptionV2": "Über das Konto geteilte Links in der Vorschau anzeigen, kopieren und verwalten.",
           "signInTitle": "Zum Teilen von Artefakten anmelden",
           "signInDescription": "Mit dem Orca-Konto Artefakte hochladen und ihre öffentlichen Links verwalten.",
           "signInAgain": "Erneut anmelden",
-          "enableStepTitle": "Teilen von Artefakten aktivieren",
-          "enableStepWebDescription": "In der Orca-Desktop-App auf dem Host-Gerät „Einstellungen → Artefakte“ öffnen und die Veröffentlichung aktivieren.",
-          "enableStepDescription": "Oben „Veröffentlichung öffentlicher Artefakt-Links erlauben“ aktivieren.",
           "allowPublishing": "Veröffentlichung öffentlicher Artefakt-Links erlauben",
-          "allowPublishingWebDescription": "Nur in der Desktop-App verfügbar. Auf dem Host-Gerät „Einstellungen → Artefakte“ öffnen, um diese Einstellung zu ändern.",
+          "allowPublishingWebDescription": "Öffne auf dem Host in der Desktop-App „Einstellungen → Freigaben verwalten → Artefakte“.",
           "allowPublishingDescription": "Alle mit dem Link können veröffentlichtes HTML oder Markdown ansehen. Links bleiben öffentlich, bis sie unter „Artefakte“ gelöscht werden.",
-          "howToDescriptionDisabled": "Oben das Teilen von Artefakten aktivieren, um HTML- oder Markdown-Dateien als öffentliche Links zu veröffentlichen.",
           "allowPublishingSearchDescription": "Orca erlauben, HTML- und Markdown-Dateien als öffentliche Links zu veröffentlichen.",
           "keywordArtifacts": "Artefakte",
           "keywordShare": "teilen",
           "keywordPublish": "veröffentlichen",
           "keywordPublic": "öffentlich",
           "keywordPermission": "Berechtigung",
-          "09f41ce46c": "Artefakte-Schaltfläche anzeigen",
-          "7b2b114099": "Artefakte öffnen"
+          "09f41ce46c": "Artefakte-Schaltfläche anzeigen"
         },
         "orcaAccount": {
           "connected": "Verbunden",
@@ -15424,15 +15403,7 @@
           "description": "Skills über einen nicht gelisteten Link teilen. Alle, die den Link haben, können sie installieren.",
           "allowAgentPublishing": "Agenten und der Orca-CLI erlauben, Skill-Links zu veröffentlichen",
           "allowAgentPublishingDescription": "Befehlen das Veröffentlichen benannter Skills erlauben. Standardmäßig deaktiviert, da Ordner Skripte, Einstellungen oder Secrets enthalten können.",
-          "allowAgentPublishingWebDescription": "Nur in der Desktop-App verfügbar. Auf dem Host-Gerät „Einstellungen → Skills teilen“ öffnen, um diese Einstellung zu ändern.",
-          "selectTitle": "Einen oder mehrere Skills auswählen",
-          "selectDescription": "„Skills“ öffnen, „Skills teilen“ wählen und die Skills auswählen, die in einem Paket über einen Link geteilt werden sollen.",
-          "reviewTitle": "Prüfen und veröffentlichen",
-          "reviewDescription": "Enthaltene Dateien, Skripte und ausführbare Programme vor dem Hochladen des unveränderlichen Pakets prüfen.",
-          "copyTitle": "Nicht gelisteten Link kopieren",
-          "copyDescription": "Alle, die den Link haben, können ohne Anmeldung alle oder ausgewählte Skills prüfen und installieren.",
-          "manageTitle": "Links verwalten oder widerrufen",
-          "manageDescription": "Ein Widerruf verhindert künftige Zugriffe. Bereits auf einem anderen Computer installierte Skills bleiben dort erhalten.",
+          "allowAgentPublishingWebDescription": "Öffne auf dem Host in der Desktop-App „Einstellungen → Freigaben verwalten → Skills“.",
           "linkTitle": "Nicht gelistete Skill-Links",
           "linkDescription": "Pakete sind nicht gelistet. Alle mit dem Link haben Zugriff; teile ihn daher nur mit vertrauenswürdigen Personen.",
           "signInTitle": "Zum Teilen von Skills anmelden",
@@ -15440,16 +15411,12 @@
           "signInDescription": "Mit dem Orca-Konto Pakete veröffentlichen und ihre Links verwalten. Empfänger benötigen kein Konto.",
           "signInAgain": "Erneut anmelden",
           "signIn": "Bei Orca anmelden",
-          "howToTitle": "Skills teilen",
-          "howToDescription": "Einen Skill oder ein Paket, etwa eine Sammlung von 30 Skills, über einen Link veröffentlichen.",
-          "openSkillsDescription": "Ein Paket veröffentlichen, über einen Link installieren oder installierte und geteilte Skills verwalten.",
           "searchDescription": "Skills über einen nicht gelisteten Link teilen. Alle, die den Link haben, können sie installieren.",
           "linksReconnect": "Erneut anmelden, um geteilte Links zu verwalten.",
           "linksUnavailable": "Geteilte Links sind derzeit nicht verfügbar.",
           "linkCopied": "Freigabelink kopiert",
           "linkRevoked": "Link widerrufen",
           "revokeFailed": "Orca konnte diesen Link nicht widerrufen.",
-          "activeLinks": "Aktive Freigabelinks",
           "activeLinksDescription": "Nur Personen mit dem Link können ihn öffnen. Die Freigabe eines Links aufheben, um künftiges Einsehen und Installieren zu verhindern.",
           "noActiveLinks": "Keine aktiven Links. Unter „Skills“ ein Skill-Paket veröffentlichen, um einen Link zu erstellen.",
           "copyLink": "Link kopieren",
@@ -15462,9 +15429,7 @@
           "keywordLink": "Link",
           "keywordUnlisted": "nicht gelistet",
           "keywordRevoke": "widerrufen",
-          "ca754fefa1": "Skills teilen",
-          "57e360b791": "Unter „Skills“ verwalten",
-          "c07ba8ab0b": "Skills öffnen"
+          "ca754fefa1": "Skills teilen"
         },
         "bitbucket": {
           "credentials": {
@@ -18912,7 +18877,6 @@
                 "a2d3d1fdde": "Das GitLab-API-Kontingent ist nicht verfügbar.",
                 "a2f68645ac": "GitLab-API-Kontingent aktualisieren",
                 "2f9c16d6c3": "Orca nutzt REST über die GitLab-CLI.",
-                "14e144f7a7": "GitLab-API-Kontingent",
                 "0a891e8935": "REST-API",
                 "953f7c6062": "Dieser GitLab-Host hat keine Header zum Ratenlimit zurückgegeben.",
                 "resetUnknown": "unbekannt",
@@ -29522,7 +29486,8 @@
       "editorNavigateBack": "Zurück navigieren",
       "editorNavigateForward": "Vorwärts navigieren",
       "editorGoToSymbolInWorkspace": "Zu Symbol im Arbeitsbereich wechseln",
-      "tabExitSplitView": "Geteilte Ansicht beenden"
+      "tabExitSplitView": "Geteilte Ansicht beenden",
+      "toggleSessionSidePanel": "Sitzungsseitenleiste ein-/ausblenden"
     },
     "group": {
       "global": "Global",

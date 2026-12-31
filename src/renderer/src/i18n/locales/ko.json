@@ -144,8 +144,7 @@
         "agentsDescription": "각 에이전트를 채팅 UI와 CLI 중 어디에서 열지 선택합니다.",
         "toggle": "기본적으로 채팅 UI 사용"
       },
-      "localDefault": "이 컴퓨터의 기본값",
-      "manageDefault": "에이전트 목록에서 새 에이전트의 기본값을 변경합니다."
+      "localDefault": "이 컴퓨터의 기본값"
     },
     "terminal": {
       "optionLayoutAlt": "ABC 또는 U.S. — Option 키가 Alt/Esc 시퀀스를 전송합니다",
@@ -1476,7 +1475,8 @@
       "importIntoWorkspace": "{{profile}}(으)로 로그인 정보를 가져와 에이전트가 이 워크스페이스의 새 탭에서 사용하도록 합니다.",
       "importIntoNewTabs": "{{profile}}(으)로 로그인 정보를 가져와 에이전트가 새 탭에서 사용하도록 합니다.",
       "importIntoProfile": "{{profile}}(으)로 로그인 정보를 가져와 에이전트가 사용하도록 합니다.",
-      "importProfileFailed": "{{profile}}을(를) 만들 수 없습니다. 다시 시도하세요."
+      "importProfileFailed": "{{profile}}을(를) 만들 수 없습니다. 다시 시도하세요.",
+      "helpTitle": "브라우저 사용 도움말"
     },
     "keepAwake": {
       "teamDisabled": "팀에서 컴퓨터 절전 방지를 꺼 두었습니다."
@@ -2445,7 +2445,8 @@
       "systemAccess": "시스템 접근 및 자동화",
       "terminalLimits": "스크롤백 및 세션 한도",
       "typography": "글꼴 및 조판",
-      "workers": "작업자 동작"
+      "workers": "작업자 동작",
+      "apiHostUnavailable": "선택한 호스트를 사용할 수 없습니다."
     },
     "usageDisplay": {
       "overview": "사용량 개요",
@@ -2465,7 +2466,7 @@
     "edit": "편집",
     "appearance": "모양",
     "toggleLeftSidebar": "왼쪽 사이드바 표시/숨기기",
-    "toggleRightSidebar": "오른쪽 사이드바 표시/숨기기",
+    "toggleRightSidebar": "세션 측면 패널 전환",
     "showTasksButton": "작업 버튼 표시",
     "showAutomationsButton": "자동화 버튼 표시",
     "showMobileButton": "Orca 모바일 버튼 표시",
@@ -5368,7 +5369,6 @@
                 "34973d4695": "GitHub API 예산을 사용할 수 없습니다.",
                 "d12d3d6f33": "GitHub API 예산 새로고침",
                 "d5e5de9070": "Orca는 GitHub CLI를 통해 REST, 검색 및 GraphQL을 사용합니다.",
-                "58c5f88216": "GitHub API 예산",
                 "01f7323e58": "GraphQL API",
                 "1daf0f22a9": "GraphQL",
                 "1f2f28a4de": "검색 API",
@@ -9771,12 +9771,9 @@
         "BrowserUseExamples": {
           "1199258ace": "복사",
           "1188e56af4": "예시 프롬프트 복사",
-          "b84807f228": "\"",
-          "59722f31b4": "\"",
           "c5325e91f6": "이 중 하나를 Claude Code, Codex 또는 해당 스킬이 설치된 프로젝트의 다른 에이전트에 붙여넣으세요.",
           "2a180694f7": "시도해 보세요 - 예시 프롬프트",
-          "5ec620ccc4": "복사하지 못했습니다.",
-          "a602d43069": "{{value0}}을(를) 복사했습니다."
+          "5ec620ccc4": "복사하지 못했습니다."
         },
         "BrowserUsePane": {
           "67d9a53f47": "프로필 관리",
@@ -10126,8 +10123,6 @@
           "808f9a726e": "접두사가 적용되지 않습니다"
         },
         "GitPane": {
-          "c4f610d057": "사용 가능한 경우 현재 GitLab CLI REST 속도 제한 헤더입니다.",
-          "aa204f185f": "현재 GitHub CLI REST, 검색 및 GraphQL 속도 제한.",
           "1ec5c91e1d": "Git 사용자 이름, 사용자 지정 접두사 또는 접두사 없음을 사용합니다.",
           "1ffaadf0a0": "워크트리를 생성할 때 브랜치 이름에 접두사가 추가됩니다.",
           "b559bf9899": "예: feature",
@@ -10147,9 +10142,7 @@
           "d12c81a103": "Git 사용자 이름",
           "53a0daed73": "소스 제어 그룹 순서",
           "7826f35f63": "브랜치 접두사",
-          "f2765fbbf6": "GitLab API 예산",
           "8cdbaf4b03": "Jira 이슈 키 대소문자",
-          "fdbcd676b0": "GitHub API 예산",
           "074f7aa0d6": "기본 비교 기준",
           "prAutoRefreshUpdateFailed": "이 호스트의 PR 자동 새로고침을 업데이트하지 못했습니다.",
           "prAutoRefreshDefault": "자동",
@@ -14377,47 +14370,25 @@
           "signIn": "Orca에 로그인",
           "title": "아티팩트",
           "description": "팀과 HTML 및 Markdown 파일을 공유하고 공개 링크를 관리하세요.",
-          "howToTitle": "아티팩트 사용 방법",
-          "howToDescription": "HTML 또는 Markdown 파일을 공개 링크로 게시한 다음 팀과 공유하세요.",
-          "shareStepTitle": "공유할 파일을 선택하세요",
-          "shareStepDescription": "HTML 또는 Markdown 파일을 열고 아티팩트로 공유를 선택하거나 에이전트에게 공유를 요청하세요.",
-          "linkStepTitle": "공개 링크 복사",
-          "linkStepDescription": "게시 후 링크를 복사하여 팀에 보내세요.",
-          "manageStepTitle": "Orca에서 관리하세요",
-          "manageStepDescription": "사이드바에서 아티팩트를 열어 링크를 미리 보거나 제거하세요.",
-          "openArtifactsDescriptionV2": "계정을 통해 공유된 링크를 미리보기하고, 복사하고, 관리하세요.",
           "signInTitle": "아티팩트를 공유하려면 로그인하세요.",
           "signInDescription": "Orca 계정을 사용하여 아티팩트를 업로드하고 공개 링크를 관리하세요.",
           "signInAgain": "다시 로그인",
-          "enableStepTitle": "아티팩트 공유 활성화",
-          "enableStepWebDescription": "호스트 기기의 Orca 데스크톱 앱에서 설정 → 아티팩트를 열고 게시를 활성화합니다.",
-          "enableStepDescription": "위의 \"공개 아티팩트 링크 게시 허용\"을 켭니다.",
           "allowPublishing": "공개 아티팩트 링크 게시 허용",
-          "allowPublishingWebDescription": "데스크톱 전용. 이 설정을 변경하려면 호스트 기기에서 설정 → 아티팩트를 엽니다.",
+          "allowPublishingWebDescription": "호스트의 데스크톱 앱에서 설정 → 공유 관리 → 결과물 항목을 열어 설정을 변경하세요.",
           "allowPublishingDescription": "링크가 있는 사람은 누구나 게시된 HTML 또는 Markdown을 볼 수 있습니다. 아티팩트에서 삭제할 때까지 링크는 공개 상태로 유지됩니다.",
-          "howToDescriptionDisabled": "HTML 또는 Markdown 파일을 공개 링크로 게시하려면 위에서 아티팩트 공유를 활성화하세요.",
           "allowPublishingSearchDescription": "Orca가 HTML 및 Markdown 파일을 공개 링크로 게시하도록 허용합니다.",
           "keywordArtifacts": "아티팩트",
           "keywordShare": "공유",
           "keywordPublish": "게시",
           "keywordPublic": "공개",
           "keywordPermission": "권한",
-          "09f41ce46c": "아티팩트 버튼 표시",
-          "7b2b114099": "아티팩트 열기"
+          "09f41ce46c": "아티팩트 버튼 표시"
         },
         "shareSkills": {
           "description": "공개 목록에 표시되지 않는 링크로 스킬을 공유하세요. 링크가 있는 사람은 누구나 설치할 수 있습니다.",
           "allowAgentPublishing": "에이전트와 Orca CLI의 스킬 링크 게시 허용",
           "allowAgentPublishingDescription": "명령에서 이름을 지정한 스킬을 게시하도록 허용합니다. 폴더에 스크립트, 설정 또는 시크릿이 포함될 수 있어 기본적으로 꺼져 있습니다.",
-          "allowAgentPublishingWebDescription": "데스크톱 전용. 이 설정을 변경하려면 호스트 기기에서 설정 → 스킬 공유를 여세요.",
-          "selectTitle": "스킬을 하나 이상 선택하세요.",
-          "selectDescription": "스킬을 열고 스킬 공유를 선택한 후 하나의 링크 뒤에 묶을 스킬을 선택하세요.",
-          "reviewTitle": "검토 및 게시",
-          "reviewDescription": "변경할 수 없는 번들을 업로드하기 전에 포함된 파일, 스크립트 및 실행 파일을 검토하세요.",
-          "copyTitle": "공개 목록에 표시되지 않는 링크 복사",
-          "copyDescription": "링크가 있는 사람은 누구나 로그인하지 않고 전체 또는 선택한 스킬을 살펴보고 설치할 수 있습니다.",
-          "manageTitle": "링크 관리 또는 무효화",
-          "manageDescription": "링크를 무효화하면 이후 액세스가 차단됩니다. 다른 컴퓨터에 이미 설치된 스킬은 그대로 유지됩니다.",
+          "allowAgentPublishingWebDescription": "호스트의 데스크톱 앱에서 설정 → 공유 관리 → 스킬 항목을 열어 설정을 변경하세요.",
           "linkTitle": "공개 목록에 표시되지 않는 스킬 링크",
           "linkDescription": "번들은 공개 목록에 표시되지 않습니다. 링크가 있는 사람은 누구나 접근할 수 있으므로 신뢰하는 사람에게만 공유하세요.",
           "signInTitle": "스킬을 공유하려면 로그인하세요.",
@@ -14425,16 +14396,12 @@
           "signInDescription": "Orca 계정을 사용하여 번들을 게시하고 해당 링크를 관리하세요. 수신자에게는 계정이 필요하지 않습니다.",
           "signInAgain": "다시 로그인",
           "signIn": "Orca에 로그인",
-          "howToTitle": "스킬 공유 방법",
-          "howToDescription": "하나의 링크 뒤에 30개의 스킬 모음과 같은 하나의 스킬 또는 번들을 게시합니다.",
-          "openSkillsDescription": "번들을 게시하거나, 링크에서 설치하거나, 설치 및 공유된 스킬을 관리하세요.",
           "searchDescription": "공개 목록에 표시되지 않는 링크로 스킬을 공유하세요. 링크가 있는 사람은 누구나 설치할 수 있습니다.",
           "linksReconnect": "공유 링크를 관리하려면 다시 로그인하세요.",
           "linksUnavailable": "지금은 공유 링크를 사용할 수 없습니다.",
           "linkCopied": "공유 링크가 복사되었습니다.",
           "linkRevoked": "링크를 무효화했습니다.",
           "revokeFailed": "Orca가 이 링크를 무효화하지 못했습니다.",
-          "activeLinks": "활성 공유 링크",
           "activeLinksDescription": "링크가 있는 사람만 열 수 있습니다. 향후 검사 및 설치를 차단하려면 링크 공유를 해제하세요.",
           "noActiveLinks": "활성 링크가 없습니다. 스킬에서 스킬 번들을 게시하여 링크를 만드세요.",
           "copyLink": "링크 복사",
@@ -14447,9 +14414,7 @@
           "keywordLink": "링크",
           "keywordUnlisted": "비공개",
           "keywordRevoke": "무효화",
-          "ca754fefa1": "스킬 공유",
-          "57e360b791": "스킬에서 관리",
-          "c07ba8ab0b": "스킬 열기"
+          "ca754fefa1": "스킬 공유"
         },
         "bitbucket": {
           "credentials": {
@@ -17835,7 +17800,6 @@
                 "a2d3d1fdde": "GitLab API 예산을 사용할 수 없습니다.",
                 "a2f68645ac": "GitLab API 예산 새로고침",
                 "2f9c16d6c3": "Orca는 GitLab CLI를 통해 REST를 사용합니다.",
-                "14e144f7a7": "GitLab API 예산",
                 "0a891e8935": "REST API",
                 "953f7c6062": "이 GitLab 호스트는 속도 제한 헤더를 반환하지 않았습니다.",
                 "resetUnknown": "알 수 없음",
@@ -29171,7 +29135,8 @@
       "editorNavigateBack": "뒤로 이동",
       "editorNavigateForward": "앞으로 이동",
       "editorGoToSymbolInWorkspace": "워크스페이스에서 기호로 이동",
-      "tabExitSplitView": "분할 보기 종료"
+      "tabExitSplitView": "분할 보기 종료",
+      "toggleSessionSidePanel": "세션 측면 패널 전환"
     },
     "group": {
       "global": "글로벌",

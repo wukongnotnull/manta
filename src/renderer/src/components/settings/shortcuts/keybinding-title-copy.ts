@@ -40,7 +40,8 @@ const STATIC_TITLE_COPY = {
   'sidebar.left.toggle': () => translate('keybindings.title.196b416429', 'Toggle sidebar'),
   'sidebar.projects.toggleCollapse': () =>
     translate('keybindings.title.5468defe61', 'Collapse / expand all projects'),
-  'sidebar.right.toggle': () => translate('keybindings.title.e0d7e6b665', 'Toggle right sidebar'),
+  'sidebar.right.toggle': () =>
+    translate('keybindings.title.toggleSessionSidePanel', 'Toggle session side panel'),
   'sidebar.explorer.toggle': () =>
     translate('keybindings.title.sidebarExplorerToggle', 'Show Explorer'),
   'sidebar.search.toggle': () => translate('keybindings.title.da4e681113', 'Show search'),
@@ -208,6 +209,10 @@ const GROUP_COPY_BY_NAME = new Map<string, () => string>(Object.entries(GROUP_CO
 
 // Renamed rows keep their former localized title searchable for users who learned it.
 const FORMER_TITLE_KEYWORDS_BY_ID = new Map<string, () => string[]>([
+  [
+    'sidebar.right.toggle',
+    () => translateSearchKeyword('keybindings.title.e0d7e6b665', 'Toggle right sidebar')
+  ],
   [
     'worktree.palette',
     () =>

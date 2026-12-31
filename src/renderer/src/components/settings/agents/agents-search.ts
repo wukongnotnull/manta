@@ -78,6 +78,8 @@ export const getAgentDefaultsSearchEntries = createLocalizedCatalog(() => [
       'The default for agents on this computer.'
     ),
     keywords: [
+      ...translateSearchKeyword('settings.chat.localDefault', 'Default on this computer'),
+      ...translateSearchKeyword('settings.chat.launch.toggle', 'Use Chat UI by default'),
       ...translateSearchKeyword('settings.appearance.chat.title', 'Chat UI'),
       ...translateSearchKeyword('settings.chat.providers.searchTerminal', 'terminal'),
       ...translateSearchKeyword('settings.chat.providers.searchCli', 'CLI')

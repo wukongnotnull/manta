@@ -1281,7 +1281,7 @@
     "edit": "Editar",
     "appearance": "Aparência",
     "toggleLeftSidebar": "Alternar Barra Lateral Esquerda",
-    "toggleRightSidebar": "Alternar Barra Lateral Direita",
+    "toggleRightSidebar": "Alternar painel lateral da sessão",
     "showTasksButton": "Mostrar Botão de Tarefas",
     "showAutomationsButton": "Mostrar Botão de Automações",
     "showMobileButton": "Mostrar Botão do Orca Mobile",
@@ -2614,8 +2614,7 @@
         "agentsDescription": "Escolha se cada agente abre na interface de chat ou em sua CLI.",
         "toggle": "Usar a interface de chat por padrão"
       },
-      "localDefault": "Padrão neste computador",
-      "manageDefault": "Altere o padrão para novos agentes no catálogo de agentes."
+      "localDefault": "Padrão neste computador"
     },
     "terminal": {
       "optionLayoutAlt": "ABC ou U.S. — Option envia sequências Alt/Esc",
@@ -3770,7 +3769,8 @@
       "importIntoWorkspace": "Importe logins para {{profile}} para os agentes usarem nas novas abas deste espaço de trabalho.",
       "importIntoNewTabs": "Importe logins para {{profile}} para os agentes usarem em novas abas.",
       "importIntoProfile": "Importe logins para {{profile}} para os agentes usarem.",
-      "importProfileFailed": "Não foi possível criar {{profile}}. Tente novamente."
+      "importProfileFailed": "Não foi possível criar {{profile}}. Tente novamente.",
+      "helpTitle": "Ajuda para usar o navegador"
     },
     "keepAwake": {
       "teamDisabled": "“Manter o computador ativo” foi desativado pela sua equipe."
@@ -4601,7 +4601,8 @@
       "systemAccess": "Acesso ao sistema e automação",
       "terminalLimits": "Rolagem e limites de sessão",
       "typography": "Tipografia",
-      "workers": "Comportamento dos executores"
+      "workers": "Comportamento dos executores",
+      "apiHostUnavailable": "O host selecionado está indisponível."
     },
     "usageDisplay": {
       "overview": "Visão geral do uso",
@@ -9040,15 +9041,7 @@
           "description": "Compartilhe suas skills com um link não listado. Qualquer pessoa que o tiver pode instalá-las.",
           "allowAgentPublishing": "Permitir que agentes e a CLI do Orca publiquem links de skills",
           "allowAgentPublishingDescription": "Permita que comandos publiquem skills nomeadas. Desativado por padrão porque as pastas podem conter scripts, configurações ou segredos.",
-          "allowAgentPublishingWebDescription": "Somente desktop. Abra Configurações → Compartilhar Skills no dispositivo host para alterar esta configuração.",
-          "selectTitle": "Selecione uma ou mais skills",
-          "selectDescription": "Abra Skills, escolha Compartilhar skills e selecione as skills para agrupar em um único link.",
-          "reviewTitle": "Revisar e publicar",
-          "reviewDescription": "Revise os arquivos, scripts e executáveis incluídos antes de enviar o pacote imutável.",
-          "copyTitle": "Copiar o link não listado",
-          "copyDescription": "Qualquer pessoa com o link pode inspecionar e instalar todas ou algumas das skills sem entrar.",
-          "manageTitle": "Gerenciar ou revogar links",
-          "manageDescription": "Revogar bloqueia o acesso futuro. Skills já instaladas em outra máquina permanecem lá.",
+          "allowAgentPublishingWebDescription": "No computador host, abra “Configurações → Gerenciar compartilhamento → Habilidades” no aplicativo para desktop.",
           "linkTitle": "Links de skill não listados",
           "linkDescription": "Os pacotes não são listados. Qualquer pessoa com o link tem acesso, então compartilhe apenas com pessoas de confiança.",
           "signInTitle": "Entre para compartilhar skills",
@@ -9056,16 +9049,12 @@
           "signInDescription": "Use sua conta Orca para publicar pacotes e gerenciar seus links. Os destinatários não precisam de uma conta.",
           "signInAgain": "Entrar novamente",
           "signIn": "Entrar no Orca",
-          "howToTitle": "Como compartilhar skills",
-          "howToDescription": "Publique uma skill ou um pacote, como uma coleção de 30 skills, em um único link.",
-          "openSkillsDescription": "Publique um pacote, instale a partir de um link, ou gerencie skills instaladas e compartilhadas.",
           "searchDescription": "Compartilhe suas skills com um link não listado. Qualquer pessoa que o tiver pode instalá-las.",
           "linksReconnect": "Entre novamente para gerenciar links compartilhados.",
           "linksUnavailable": "Os links compartilhados estão indisponíveis agora.",
           "linkCopied": "Link de compartilhamento copiado",
           "linkRevoked": "Link revogado",
           "revokeFailed": "O Orca não conseguiu revogar este link.",
-          "activeLinks": "Links compartilhados ativos",
           "activeLinksDescription": "Somente pessoas com o link podem abri-lo. Descompartilhe um link para bloquear inspeções e instalações futuras.",
           "noActiveLinks": "Nenhum link ativo. Publique um pacote de skill em Skills para criar um.",
           "copyLink": "Copiar link",
@@ -9078,9 +9067,7 @@
           "keywordLink": "link",
           "keywordUnlisted": "não listado",
           "keywordRevoke": "revogar",
-          "ca754fefa1": "Compartilhar Skills",
-          "57e360b791": "Gerenciar em Skills",
-          "c07ba8ab0b": "Abrir Skills"
+          "ca754fefa1": "Compartilhar Skills"
         },
         "TerminalAppearanceSection": {
           "db632cb50e": "Escureça painéis sem foco.",
@@ -9254,33 +9241,19 @@
           "signIn": "Entrar no Orca",
           "title": "Artefatos",
           "description": "Compartilhe arquivos HTML e Markdown com sua equipe e gerencie seus links públicos.",
-          "howToTitle": "Como usar Artefatos",
-          "howToDescription": "Publique arquivos HTML ou Markdown como links públicos e depois compartilhe-os com sua equipe.",
-          "shareStepTitle": "Escolha um arquivo para compartilhar",
-          "shareStepDescription": "Abra um arquivo HTML ou Markdown e selecione Compartilhar como artefato, ou peça a um agente para compartilhá-lo.",
-          "linkStepTitle": "Copiar o link público",
-          "linkStepDescription": "Depois de publicar, copie o link e envie-o para sua equipe.",
-          "manageStepTitle": "Gerencie no Orca",
-          "manageStepDescription": "Abra Artefatos na barra lateral para pré-visualizar ou remover links.",
-          "openArtifactsDescriptionV2": "Pré-visualize, copie e gerencie links compartilhados através da sua conta.",
           "signInTitle": "Entre para compartilhar artefatos",
           "signInDescription": "Use sua conta Orca para enviar artefatos e gerenciar seus links públicos.",
           "signInAgain": "Entrar novamente",
-          "enableStepTitle": "Ativar compartilhamento de artefatos",
-          "enableStepWebDescription": "Abra Configurações → Artefatos no app desktop do Orca no dispositivo host e ative a publicação.",
-          "enableStepDescription": "Ative \"Permitir publicação de links públicos de artefato\" acima.",
           "allowPublishing": "Permitir publicação de links públicos de artefato",
-          "allowPublishingWebDescription": "Somente desktop. Abra Configurações → Artefatos no dispositivo host para alterar esta configuração.",
+          "allowPublishingWebDescription": "No computador host, abra “Configurações → Gerenciar compartilhamento → Artefatos” no aplicativo para desktop.",
           "allowPublishingDescription": "Qualquer pessoa com o link pode ver o HTML ou Markdown publicado. Os links ficam públicos até serem excluídos em Artefatos.",
-          "howToDescriptionDisabled": "Ative o compartilhamento de artefatos acima para publicar arquivos HTML ou Markdown como links públicos.",
           "allowPublishingSearchDescription": "Permite que o Orca publique arquivos HTML e Markdown como links públicos.",
           "keywordArtifacts": "artifacts",
           "keywordShare": "compartilhar",
           "keywordPublish": "publicar",
           "keywordPublic": "público",
           "keywordPermission": "permissão",
-          "09f41ce46c": "Mostrar Botão de Artefatos",
-          "7b2b114099": "Abrir Artefatos"
+          "09f41ce46c": "Mostrar Botão de Artefatos"
         },
         "CliSection": {
           "8671e406f0": "Cancelar",
@@ -9318,8 +9291,6 @@
           }
         },
         "GitPane": {
-          "c4f610d057": "Cabeçalhos atuais de limite de taxa REST da CLI do GitLab, quando disponíveis.",
-          "aa204f185f": "Limites de taxa atuais de REST, Search e GraphQL da CLI do GitHub.",
           "1ec5c91e1d": "Use seu nome de usuário do Git, um prefixo personalizado ou nenhum prefixo.",
           "1ffaadf0a0": "Prefixo adicionado aos nomes de branch ao criar worktrees.",
           "b559bf9899": "ex.: feature",
@@ -9339,9 +9310,7 @@
           "d12c81a103": "Nome de Usuário do Git",
           "53a0daed73": "Ordem dos Grupos de Controle de Versão",
           "7826f35f63": "Prefixo da Branch",
-          "f2765fbbf6": "Orçamento de API do GitLab",
           "8cdbaf4b03": "Maiúsculas e minúsculas na chave de issue do Jira",
-          "fdbcd676b0": "Orçamento de API do GitHub",
           "074f7aa0d6": "Base de comparação padrão",
           "prAutoRefreshUpdateFailed": "Não foi possível atualizar a atualização automática de PRs neste host.",
           "prAutoRefreshDefault": "Automática",
@@ -11488,12 +11457,9 @@
         "BrowserUseExamples": {
           "1199258ace": "Copiar",
           "1188e56af4": "Copiar prompt de exemplo",
-          "b84807f228": "\"",
-          "59722f31b4": "\"",
           "c5325e91f6": "Cole qualquer um destes no Claude Code, Codex, ou outro agente em um projeto onde a skill está instalada.",
           "2a180694f7": "Experimente — prompts de exemplo",
-          "5ec620ccc4": "Falha ao copiar.",
-          "a602d43069": "{{value0}} copiado."
+          "5ec620ccc4": "Falha ao copiar."
         },
         "KagiSessionLinkForm": {
           "92f0b4e472": "Limpar",
@@ -19778,7 +19744,6 @@
                 "34973d4695": "O orçamento da API do GitHub não está disponível.",
                 "d12d3d6f33": "Atualizar orçamento da API do GitHub",
                 "d5e5de9070": "O Orca usa REST, Search e GraphQL através da CLI do GitHub.",
-                "58c5f88216": "Orçamento da API do GitHub",
                 "01f7323e58": "API GraphQL",
                 "1daf0f22a9": "GraphQL",
                 "1f2f28a4de": "API Search",
@@ -23228,7 +23193,6 @@
                 "a2d3d1fdde": "O orçamento da API do GitLab não está disponível.",
                 "a2f68645ac": "Atualizar orçamento da API do GitLab",
                 "2f9c16d6c3": "O Orca usa REST através da CLI do GitLab.",
-                "14e144f7a7": "Orçamento da API do GitLab",
                 "0a891e8935": "API REST",
                 "953f7c6062": "Este host do GitLab não retornou cabeçalhos de limite de taxa.",
                 "resetUnknown": "desconhecido",
@@ -29711,7 +29675,8 @@
       "editorNavigateBack": "Navegar para trás",
       "editorNavigateForward": "Navegar para frente",
       "editorGoToSymbolInWorkspace": "Ir para símbolo no espaço de trabalho",
-      "tabExitSplitView": "Sair da visualização dividida"
+      "tabExitSplitView": "Sair da visualização dividida",
+      "toggleSessionSidePanel": "Alternar painel lateral da sessão"
     },
     "group": {
       "global": "Global",

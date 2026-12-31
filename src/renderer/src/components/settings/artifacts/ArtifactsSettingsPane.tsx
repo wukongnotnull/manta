@@ -1,8 +1,5 @@
-import { SettingsInstructions } from '../section-layout/SettingsInstructions'
-import { Files } from '@phosphor-icons/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
-import { SettingsNavigationRow } from '../form-controls/SettingsNavigationRow'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -20,9 +17,6 @@ import {
   type HostSettingsReply
 } from '../host-scope/use-host-setting'
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
-import { appStoreActions } from '@/store/actions'
-
-type HowToStep = { key: string; title: string; description: string }
 
 function readArtifactSharing(
   settings: HostSettingsReply & { artifactSharingBlockedByTeam?: boolean }
@@ -46,7 +40,6 @@ export function ArtifactsSettingsPane({
   updateSettings: (updates: Partial<GlobalSettings>) => Promise<void>
 }): React.JSX.Element {
   const t = useTranslate()
-  const openArtifactsPage = appStoreActions.openArtifactsPage
   const authStatus = useAppStoreKey('orcaProfileAuthStatus')
   const signedIn = authStatus?.state === 'connected'
   const isWebClient = isWebClientLocation()
@@ -66,7 +59,6 @@ export function ArtifactsSettingsPane({
   const teamBlocked = sharing?.blockedByTeam === true
   const sharingEnabled = !teamBlocked && sharing?.enabled === true
   const canChangeSharing = !isWebClient && hostScope.available && sharing?.blockedByTeam === false
-  const showEnableInstructions = !sharingEnabled && (canChangeSharing || isWebClient)
 
   useOrcaProfileAuthStatusRefresh()
 
@@ -77,7 +69,7 @@ export function ArtifactsSettingsPane({
     if (isWebClient) {
       return t(
         'auto.components.settings.artifacts.allowPublishingWebDescription',
-        'Desktop only. Open Settings → Artifacts on the host device to change this setting.'
+        'On the host, open Settings → Manage sharing → Artifacts in the desktop app.'
       )
     }
     if (!hostScope.available || setting.state === 'error') {
@@ -103,126 +95,47 @@ export function ArtifactsSettingsPane({
     )
   }
 
-  const howToSteps: HowToStep[] = [
-    ...(!showEnableInstructions
-      ? []
-      : [
-          {
-            key: 'enable',
-            title: t(
-              'auto.components.settings.artifacts.enableStepTitle',
-              'Enable artifact sharing'
-            ),
-            description: isWebClient
-              ? t(
-                  'auto.components.settings.artifacts.enableStepWebDescription',
-                  'Open Settings → Artifacts in the Orca desktop app on the host device and enable publishing.'
-                )
-              : t(
-                  'auto.components.settings.artifacts.enableStepDescription',
-                  'Turn on “Allow publishing public artifact links” above.'
-                )
-          }
-        ]),
-    {
-      key: 'share',
-      title: t('auto.components.settings.artifacts.shareStepTitle', 'Choose a file to share'),
-      description: t(
-        'auto.components.settings.artifacts.shareStepDescription',
-        'Open an HTML or Markdown file and select Share as artifact, or ask an agent to share it.'
-      )
-    },
-    {
-      key: 'link',
-      title: t('auto.components.settings.artifacts.linkStepTitle', 'Copy the public link'),
-      description: t(
-        'auto.components.settings.artifacts.linkStepDescription',
-        'After publishing, copy the link and send it to your team.'
-      )
-    },
-    {
-      key: 'manage',
-      title: t('auto.components.settings.artifacts.manageStepTitle', 'Manage it in Orca'),
-      description: t(
-        'auto.components.settings.artifacts.manageStepDescription',
-        'Open Artifacts from the sidebar to preview or remove links.'
-      )
-    }
-  ]
-
   return (
-    <div className="space-y-6">
-      <SettingsGroup title={t('settings.content.publicLinks', 'Public links')}>
-        <SettingsSwitchRow
-          label={t(
-            'auto.components.settings.artifacts.allowPublishing',
-            'Allow publishing public artifact links'
-          )}
-          description={publishingDescription()}
-          checked={sharingEnabled}
-          disabled={!canChangeSharing}
-          onChange={() => {
-            if (canChangeSharing) {
-              const enabled = !sharingEnabled
-              const patch = { artifactSharingEnabled: enabled }
-              void (environmentId
-                ? update(patch, { enabled, blockedByTeam: false })
-                : updateSettings(patch))
-            }
-          }}
-        />
-        {!signedIn && !localTeamBlocked ? (
-          <section data-settings-row="" className="flex flex-wrap items-center gap-4 py-3">
-            <div className="min-w-0 grow basis-48 space-y-1">
-              <h3 className="text-settings-heading font-semibold">
-                {t('auto.components.settings.artifacts.signInTitle', 'Sign in to share artifacts')}
-              </h3>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {t(
-                  'auto.components.settings.artifacts.signInDescription',
-                  'Use your Orca account to upload artifacts and manage their public links.'
-                )}
-              </p>
-            </div>
-            <OrcaSignInButton size="sm" disabled={authStatus?.configured !== true}>
-              {authStatus?.state === 'reconnect-required'
-                ? t('auto.components.settings.artifacts.signInAgain', 'Sign in again')
-                : t('auto.components.settings.artifacts.signIn', 'Sign in to Orca')}
-            </OrcaSignInButton>
-            <OrcaSignInWaitNotice className="basis-full" />
-          </section>
-        ) : null}
-        <SettingsNavigationRow
-          icon={<Files className="size-4" />}
-          title={t('auto.components.settings.artifacts.7b2b114099', 'Open artifacts')}
-          description={t(
-            'auto.components.settings.artifacts.openArtifactsDescriptionV2',
-            'Preview, copy, and manage links shared through your account.'
-          )}
-          onClick={openArtifactsPage}
-        />
-      </SettingsGroup>
-      {!teamBlocked ? (
-        <SettingsGroup
-          title={t('auto.components.settings.artifacts.howToTitle', 'How to use Artifacts')}
-          description={
-            !sharingEnabled && !showEnableInstructions
-              ? undefined
-              : sharingEnabled
-                ? t(
-                    'auto.components.settings.artifacts.howToDescription',
-                    'Publish HTML or Markdown files as public links, then share them with your team.'
-                  )
-                : t(
-                    'auto.components.settings.artifacts.howToDescriptionDisabled',
-                    'Enable artifact sharing above to publish HTML or Markdown files as public links.'
-                  )
+    <SettingsGroup title={t('settings.content.publicLinks', 'Public links')}>
+      <SettingsSwitchRow
+        label={t(
+          'auto.components.settings.artifacts.allowPublishing',
+          'Allow publishing public artifact links'
+        )}
+        description={publishingDescription()}
+        checked={sharingEnabled}
+        disabled={!canChangeSharing}
+        onChange={() => {
+          if (canChangeSharing) {
+            const enabled = !sharingEnabled
+            const patch = { artifactSharingEnabled: enabled }
+            void (environmentId
+              ? update(patch, { enabled, blockedByTeam: false })
+              : updateSettings(patch))
           }
-          bodyClassName="pt-3"
-        >
-          <SettingsInstructions steps={howToSteps} />
-        </SettingsGroup>
+        }}
+      />
+      {!signedIn && !localTeamBlocked ? (
+        <section data-settings-row="" className="flex flex-wrap items-center gap-4 py-3">
+          <div className="min-w-0 grow basis-48 space-y-1">
+            <h3 className="text-settings-heading font-semibold">
+              {t('auto.components.settings.artifacts.signInTitle', 'Sign in to share artifacts')}
+            </h3>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              {t(
+                'auto.components.settings.artifacts.signInDescription',
+                'Use your Orca account to upload artifacts and manage their public links.'
+              )}
+            </p>
+          </div>
+          <OrcaSignInButton size="sm" disabled={authStatus?.configured !== true}>
+            {authStatus?.state === 'reconnect-required'
+              ? t('auto.components.settings.artifacts.signInAgain', 'Sign in again')
+              : t('auto.components.settings.artifacts.signIn', 'Sign in to Orca')}
+          </OrcaSignInButton>
+          <OrcaSignInWaitNotice className="basis-full" />
+        </section>
       ) : null}
-    </div>
+    </SettingsGroup>
   )
 }

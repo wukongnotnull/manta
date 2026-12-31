@@ -1250,8 +1250,7 @@
         "agentsDescription": "選擇各代理程式要在聊天介面或 CLI 中開啟。",
         "toggle": "預設使用聊天介面"
       },
-      "localDefault": "本機預設開啟方式",
-      "manageDefault": "前往「代理程式管理」修改新代理程式的預設開啟方式。"
+      "localDefault": "本機預設開啟方式"
     },
     "terminal": {
       "optionLayoutAlt": "ABC 或 U.S. — Option 鍵傳送 Alt/Esc 序列",
@@ -2582,7 +2581,8 @@
       "importIntoWorkspace": "將登入資訊匯入 {{profile}}，讓代理程式可在此工作區的新分頁中使用。",
       "importIntoNewTabs": "將登入資訊匯入 {{profile}}，讓代理程式可在新分頁中使用。",
       "importIntoProfile": "將登入資訊匯入 {{profile}}，讓代理程式使用。",
-      "importProfileFailed": "無法建立 {{profile}}。請再試一次。"
+      "importProfileFailed": "無法建立 {{profile}}。請再試一次。",
+      "helpTitle": "瀏覽器使用說明"
     },
     "keepAwake": {
       "teamDisabled": "你的團隊已關閉「保持電腦處於喚醒狀態」。"
@@ -3551,7 +3551,8 @@
       "systemAccess": "系統存取與自動化",
       "terminalLimits": "回捲與工作階段上限",
       "typography": "字型與排版",
-      "workers": "執行代理程式的規則"
+      "workers": "執行代理程式的規則",
+      "apiHostUnavailable": "所選主機暫時無法使用。"
     },
     "usageDisplay": {
       "overview": "用量概覽",
@@ -3571,7 +3572,7 @@
     "edit": "編輯",
     "appearance": "外觀",
     "toggleLeftSidebar": "顯示/隱藏左側邊欄",
-    "toggleRightSidebar": "顯示/隱藏右側邊欄",
+    "toggleRightSidebar": "切換工作階段側面板",
     "showTasksButton": "顯示任務按鈕",
     "showAutomationsButton": "顯示自動化按鈕",
     "showMobileButton": "顯示 Orca Mobile 按鈕",
@@ -6489,7 +6490,6 @@
                 "34973d4695": "GitHub API 預算不可用。",
                 "d12d3d6f33": "重新整理 GitHub API 預算",
                 "d5e5de9070": "Orca 透過 GitHub CLI 使用 REST、搜尋和 GraphQL。",
-                "58c5f88216": "GitHub API 預算",
                 "01f7323e58": "GraphQL API",
                 "1daf0f22a9": "GraphQL",
                 "1f2f28a4de": "搜尋 API",
@@ -10908,12 +10908,9 @@
         "BrowserUseExamples": {
           "1199258ace": "複製",
           "1188e56af4": "複製提示詞範例",
-          "b84807f228": "」",
-          "59722f31b4": "「",
           "c5325e91f6": "在已安裝該技能的專案中，將任一範例貼到 Claude Code、Codex 或其他代理程式中。",
           "2a180694f7": "嘗試一下 — 提示詞範例",
-          "5ec620ccc4": "複製失敗。",
-          "a602d43069": "已複製 {{value0}}。"
+          "5ec620ccc4": "複製失敗。"
         },
         "BrowserUsePane": {
           "67d9a53f47": "管理設定檔",
@@ -11302,8 +11299,6 @@
           "808f9a726e": "不會套用前綴"
         },
         "GitPane": {
-          "c4f610d057": "目前 GitLab CLI REST 速率限制標頭（如果可用）。",
-          "aa204f185f": "目前 GitHub CLI REST、搜尋和 GraphQL 速率限制。",
           "1ec5c91e1d": "使用你的 Git 使用者名稱、自訂前綴或不使用前綴。",
           "1ffaadf0a0": "建立工作樹時新增到分支名稱的前綴。",
           "b559bf9899": "例如 feature",
@@ -11323,9 +11318,7 @@
           "d12c81a103": "Git 使用者名稱",
           "53a0daed73": "原始碼控制分組順序",
           "7826f35f63": "分支前綴",
-          "f2765fbbf6": "GitLab API 預算",
           "8cdbaf4b03": "Jira 議題鍵大小寫",
-          "fdbcd676b0": "GitHub API 預算",
           "074f7aa0d6": "預設比較基準",
           "prAutoRefreshUpdateFailed": "無法在此主機上更新 PR 自動重新整理設定。",
           "prAutoRefreshDefault": "自動",
@@ -15380,33 +15373,19 @@
           "signIn": "登入 Orca",
           "title": "成品",
           "description": "與團隊分享 HTML 和 Markdown 檔案，並管理公開連結。",
-          "howToTitle": "如何使用成品",
-          "howToDescription": "將 HTML 或 Markdown 檔案發布為公開連結，再與團隊分享。",
-          "shareStepTitle": "選擇要分享的檔案",
-          "shareStepDescription": "開啟 HTML 或 Markdown 檔案並選擇「分享為成品」，或請代理程式分享。",
-          "linkStepTitle": "複製公開連結",
-          "linkStepDescription": "發布後，複製連結並分享給團隊。",
-          "manageStepTitle": "在 Orca 中管理成品",
-          "manageStepDescription": "從側邊欄開啟成品以預覽或刪除連結。",
-          "openArtifactsDescriptionV2": "預覽、複製和管理透過你的帳戶分享的連結。",
           "signInTitle": "登入以分享成品",
           "signInDescription": "使用 Orca 帳戶上傳成品並管理公開連結。",
           "signInAgain": "重新登入",
-          "enableStepTitle": "啟用成品分享",
-          "enableStepWebDescription": "在主機裝置的 Orca 桌面應用程式中開啟「設定」→「成品」，並啟用發布。",
-          "enableStepDescription": "開啟上方的「允許發布公開成品連結」。",
           "allowPublishing": "允許發布公開成品連結",
-          "allowPublishingWebDescription": "此設定僅限桌面版。請在主機裝置開啟「設定」→「成品」以變更。",
+          "allowPublishingWebDescription": "請在主機的桌面版開啟「設定 → 分享管理 → 成果分享」來變更此設定。",
           "allowPublishingDescription": "任何持有連結的人都能查看已發布的 HTML 或 Markdown。從「成品」中刪除前，連結會持續公開。",
-          "howToDescriptionDisabled": "啟用上方的成品分享，便可將 HTML 或 Markdown 檔案發布為公開連結。",
           "allowPublishingSearchDescription": "允許 Orca 將 HTML 和 Markdown 檔案發布為公開連結。",
           "keywordArtifacts": "成品",
           "keywordShare": "分享",
           "keywordPublish": "發布",
           "keywordPublic": "公開",
           "keywordPermission": "權限",
-          "09f41ce46c": "顯示成品按鈕",
-          "7b2b114099": "開啟成品"
+          "09f41ce46c": "顯示成品按鈕"
         },
         "orcaAccount": {
           "connected": "已連線",
@@ -15469,15 +15448,7 @@
           "description": "透過未列出的連結分享你的技能。任何擁有它的人都可以安裝它們。",
           "allowAgentPublishing": "允許代理程式和 Orca CLI 發布技能連結",
           "allowAgentPublishingDescription": "允許命令發布指定名稱的技能。資料夾可能含指令碼、設定或機密，因此預設關閉。",
-          "allowAgentPublishingWebDescription": "僅限桌面。在主機裝置上開啟「設定」→「分享技能」以變更此設定。",
-          "selectTitle": "選擇一項或多項技能",
-          "selectDescription": "開啟「技能」，選擇「分享技能」，然後選擇要打包並透過同一個連結分享的技能。",
-          "reviewTitle": "審查並發布",
-          "reviewDescription": "上傳不可變更的套件前，請先審查其中的檔案、腳本和可執行檔。",
-          "copyTitle": "複製未列出的連結",
-          "copyDescription": "知道該連結的任何人都可以在不登入的情況下檢查並安裝所有或選定的技能。",
-          "manageTitle": "管理或撤銷連結",
-          "manageDescription": "撤銷會阻止將來的存取。已安裝在另一台機器上的技能仍保留在那裡。",
+          "allowAgentPublishingWebDescription": "請在主機的桌面版開啟「設定 → 分享管理 → 技能分享」來變更此設定。",
           "linkTitle": "未列出的技能連結",
           "linkDescription": "套件不會公開列出。任何持有連結的人都有存取權，請只與信任的人分享。",
           "signInTitle": "登入以分享技能",
@@ -15485,16 +15456,12 @@
           "signInDescription": "使用你的 Orca 帳戶發布套件並管理其連結。收件者不需要帳戶。",
           "signInAgain": "重新登入",
           "signIn": "登入 Orca",
-          "howToTitle": "如何分享技能",
-          "howToDescription": "透過同一個連結發布一項技能或一個套件，例如包含 30 項技能的集合。",
-          "openSkillsDescription": "發布套件、從連結安裝或管理已安裝和共享的技能。",
           "searchDescription": "透過未列出的連結分享你的技能。任何擁有它的人都可以安裝它們。",
           "linksReconnect": "再次登入以管理共用連結。",
           "linksUnavailable": "共用連結目前不可用。",
           "linkCopied": "分享連結已複製",
           "linkRevoked": "連結已撤銷",
           "revokeFailed": "Orca 無法撤銷此連結。",
-          "activeLinks": "啟用的共用連結",
           "activeLinksDescription": "只有持有連結的人才能開啟。取消分享連結後，便無法再透過該連結檢視或安裝技能。",
           "noActiveLinks": "目前沒有啟用中的連結。從「技能」發布技能套件即可建立連結。",
           "copyLink": "複製連結",
@@ -15507,9 +15474,7 @@
           "keywordLink": "連結",
           "keywordUnlisted": "未公開列出",
           "keywordRevoke": "撤銷",
-          "ca754fefa1": "分享技能",
-          "57e360b791": "在「技能」中管理",
-          "c07ba8ab0b": "開啟技能"
+          "ca754fefa1": "分享技能"
         },
         "bitbucket": {
           "credentials": {
@@ -18957,7 +18922,6 @@
                 "a2d3d1fdde": "GitLab API 預算不可用。",
                 "a2f68645ac": "重新整理 GitLab API 預算",
                 "2f9c16d6c3": "Orca 透過 GitLab CLI 使用 REST。",
-                "14e144f7a7": "GitLab API 預算",
                 "0a891e8935": "REST API",
                 "953f7c6062": "此 GitLab 主機未回傳速率限制標頭。",
                 "resetUnknown": "未知",
@@ -29501,7 +29465,8 @@
       "editorNavigateBack": "往回導覽",
       "editorNavigateForward": "往前導覽",
       "editorGoToSymbolInWorkspace": "前往工作區中的符號",
-      "tabExitSplitView": "結束分割畫面"
+      "tabExitSplitView": "結束分割畫面",
+      "toggleSessionSidePanel": "切換工作階段側面板"
     },
     "group": {
       "global": "全域",

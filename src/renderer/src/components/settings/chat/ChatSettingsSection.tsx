@@ -3,7 +3,6 @@ import { AppearanceChatSection } from '../appearance/chat/AppearanceChatSection'
 import { ChatBehaviorSetting } from './ChatBehaviorSetting'
 import { ChatNamingSetting } from './ChatNamingSetting'
 import { SettingsSection } from '../section-layout/SettingsSection'
-import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { matchesSettingsSearch, type SettingsSearchEntry } from '../search/settings-search'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { SourceControlAiSettingsPatch } from '../../../../../shared/source-control/ai/settings/source-control-ai-settings-types'
@@ -12,10 +11,8 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { ChatTurnActivitySetting } from './ChatTurnActivitySetting'
 import { getChatTurnActivityTitle } from './chat-turn-activity-search'
 import { getChatBehaviorTitle } from './chat-behavior-search'
-import { SettingsNavigationRow } from '../form-controls/SettingsNavigationRow'
-import { resolveEffectiveAgentSurface } from '@/lib/agent-session/launch/native-chat-provider-choice'
 import { ChatAgentLaunchSettings } from './ChatAgentLaunchSettings'
-import { getChatLaunchEntriesByKey } from './chat-launch-search'
+import { getChatAgentLaunchEntry } from './chat-launch-search'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import type { SettingsHostScope } from '../host-scope/settings-host-scope'
 
@@ -54,7 +51,6 @@ export function ChatAppearanceSettingsSection({
 export function ChatSettingsSection({
   settings,
   updateSettings,
-  onOpenAgentDefaults,
   writeSourceControlAiSettings,
   onChatPromptDirtyChange,
   chatPromptDiscardSignal,
@@ -66,7 +62,6 @@ export function ChatSettingsSection({
 }: {
   settings: GlobalSettings
   updateSettings: (updates: Partial<GlobalSettings>) => void | Promise<void>
-  onOpenAgentDefaults: () => void
   writeSourceControlAiSettings: (patch: SourceControlAiSettingsPatch) => Promise<void>
   onChatPromptDirtyChange?: (dirty: boolean) => void
   chatPromptDiscardSignal?: number
@@ -79,7 +74,7 @@ export function ChatSettingsSection({
   const t = useTranslate()
   const query = useAppStoreKey('settingsSearchQuery')
   const title = t('settings.tabs.chatBehavior', 'Chat behavior')
-  const launchEntries = getChatLaunchEntriesByKey(t)
+  const launchEntry = getChatAgentLaunchEntry(t)
   const showAllBehavior = matchesSettingsSearch(query, [
     { title },
     { title: getChatBehaviorTitle(t) }
@@ -95,38 +90,14 @@ export function ChatSettingsSection({
       {isMounted ? (
         <>
           {showDesktopOnlySettings ? (
-            <>
-              <SearchableSetting
-                {...launchEntries.default}
-                id={launchEntries.default.targetSectionId}
-                className="max-w-none"
-                forceVisible={matchesSettingsSearch(query, [{ title }])}
-              >
-                <SettingsGroup>
-                  <SettingsNavigationRow
-                    title={launchEntries.default.title}
-                    description={t(
-                      'settings.chat.manageDefault',
-                      'Change the default for new agents in Agent catalog.'
-                    )}
-                    value={
-                      resolveEffectiveAgentSurface(settings) === 'chat'
-                        ? t('settings.agents.defaultOpensAsChat', 'Chat')
-                        : t('settings.agents.defaultOpensAsCli', 'CLI')
-                    }
-                    onClick={onOpenAgentDefaults}
-                  />
-                </SettingsGroup>
-              </SearchableSetting>
-              <SearchableSetting
-                {...launchEntries.agents}
-                id={launchEntries.agents.targetSectionId}
-                className="max-w-none"
-                forceVisible={matchesSettingsSearch(query, [{ title }])}
-              >
-                <ChatAgentLaunchSettings settings={settings} updateSettings={updateSettings} />
-              </SearchableSetting>
-            </>
+            <SearchableSetting
+              {...launchEntry}
+              id={launchEntry.targetSectionId}
+              className="max-w-none"
+              forceVisible={matchesSettingsSearch(query, [{ title }])}
+            >
+              <ChatAgentLaunchSettings settings={settings} updateSettings={updateSettings} />
+            </SearchableSetting>
           ) : null}
           <ChatTurnActivitySetting
             settings={settings}

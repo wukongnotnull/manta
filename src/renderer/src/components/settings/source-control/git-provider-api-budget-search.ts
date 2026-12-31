@@ -9,6 +9,7 @@ import {
 } from './pr-auto-refresh-search'
 
 export const getGitHubApiBudgetSearchEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
+  targetSectionId: 'github-api-budget',
   title: translate('auto.components.settings.git.search.52d52b099d', 'GitHub API budget'),
   description: translate(
     'auto.components.settings.git.search.1139f61512',
@@ -24,6 +25,7 @@ export const getGitHubApiBudgetSearchEntry = createLocalizedCatalog((): Settings
 }))
 
 export const getGitLabApiBudgetSearchEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
+  targetSectionId: 'gitlab-api-budget',
   title: translate('auto.components.settings.git.search.b7562365cd', 'GitLab API budget'),
   description: translate(
     'auto.components.settings.git.search.2b4a72885d',

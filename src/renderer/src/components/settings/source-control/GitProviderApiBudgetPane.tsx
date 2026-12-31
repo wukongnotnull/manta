@@ -1,7 +1,8 @@
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { SearchableSetting } from '../section-layout/SearchableSetting'
+import { useState } from 'react'
+import { SettingsGroupDisclosure } from '../section-layout/SettingsGroupDisclosure'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
-import { matchesSettingsSearch } from '../search/settings-search'
+import { matchesSettingsSearch, type SettingsSearchEntry } from '../search/settings-search'
 import { GitHubRateLimitPanel } from '../../github/github-rate-limit-display'
 import { GitLabRateLimitPanel } from '../../gitlab/gitlab-rate-limit-display'
 import { useTranslate } from '@/i18n/use-translate'
@@ -29,58 +30,57 @@ export function GitProviderApiBudgetPane({
   updateSettings
 }: GitProviderApiBudgetPaneProps): React.JSX.Element | null {
   const t = useTranslate()
-  const target = hostScope.target
   const storeSearchQuery = useAppStoreKey('settingsSearchQuery')
   const searchQuery = settingsSearchQuery ?? storeSearchQuery
-  const githubApiBudgetSearchEntry = getGitHubApiBudgetSearchEntry()
-  const gitlabApiBudgetSearchEntry = getGitLabApiBudgetSearchEntry()
+  const { target, available } = hostScope
+  const owner = target.kind === 'local' ? 'local' : `host-${target.environmentId}`
+  const showRefresh = prAutoRefreshMatchesSearch(searchQuery, t)
+  const budgets = [
+    { entry: getGitHubApiBudgetSearchEntry(), Panel: GitHubRateLimitPanel },
+    { entry: getGitLabApiBudgetSearchEntry(), Panel: GitLabRateLimitPanel }
+  ].filter(({ entry }) => matchesSettingsSearch(searchQuery, entry))
 
-  const visibleSections = [
-    prAutoRefreshMatchesSearch(searchQuery, t) ? (
-      <PRAutoRefreshSetting
-        key="pr-auto-refresh"
-        hostScope={hostScope}
-        settings={settings}
-        updateSettings={updateSettings}
-      />
-    ) : null,
-    matchesSettingsSearch(searchQuery, githubApiBudgetSearchEntry) ? (
-      <SearchableSetting
-        key="github-api-budget"
-        title={t('auto.components.settings.GitPane.fdbcd676b0', 'GitHub API budget')}
-        description={t(
-          'auto.components.settings.GitPane.aa204f185f',
-          'Current GitHub CLI REST, Search, and GraphQL rate limits.'
-        )}
-        keywords={githubApiBudgetSearchEntry.keywords}
-        className="space-y-3 py-3"
-      >
-        <GitHubRateLimitPanel target={target} />
-      </SearchableSetting>
-    ) : null,
-    matchesSettingsSearch(searchQuery, gitlabApiBudgetSearchEntry) ? (
-      <SearchableSetting
-        key="gitlab-api-budget"
-        title={t('auto.components.settings.GitPane.f2765fbbf6', 'GitLab API budget')}
-        description={t(
-          'auto.components.settings.GitPane.c4f610d057',
-          'Current GitLab CLI REST rate-limit headers when available.'
-        )}
-        keywords={gitlabApiBudgetSearchEntry.keywords}
-        className="space-y-3 py-3"
-      >
-        <GitLabRateLimitPanel target={target} />
-      </SearchableSetting>
-    ) : null
-  ].filter(Boolean)
-
-  if (visibleSections.length === 0) {
+  if (!showRefresh && budgets.length === 0) {
     return null
   }
 
   return (
     <SettingsGroup title={t('settings.content.reviewUpdates', 'Updates & API limits')}>
-      {visibleSections}
+      {showRefresh ? (
+        <PRAutoRefreshSetting
+          hostScope={hostScope}
+          settings={settings}
+          updateSettings={updateSettings}
+        />
+      ) : null}
+      {budgets.map(({ entry, Panel }) => (
+        <ApiBudgetDisclosure key={`${owner}:${entry.targetSectionId}`} entry={entry}>
+          {available ? (
+            <Panel target={target} />
+          ) : (
+            <p className="text-settings-detail text-muted-foreground">
+              {t('settings.content.apiHostUnavailable', 'The selected host is unavailable.')}
+            </p>
+          )}
+        </ApiBudgetDisclosure>
+      ))}
     </SettingsGroup>
+  )
+}
+
+function ApiBudgetDisclosure({
+  entry,
+  children
+}: {
+  entry: SettingsSearchEntry
+  children: React.ReactNode
+}): React.JSX.Element {
+  const [open, setOpen] = useState(false)
+  return (
+    <div id={entry.targetSectionId} data-settings-search-title={entry.title}>
+      <SettingsGroupDisclosure label={entry.title} open={open} onOpenChange={setOpen}>
+        {open ? <div className="pb-3">{children}</div> : null}
+      </SettingsGroupDisclosure>
+    </div>
   )
 }

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Gauge, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
+import { ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
@@ -174,19 +174,13 @@ export function GitLabRateLimitPanel({
 
   return (
     <div className={cn('space-y-3', className)}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="space-y-0.5">
-          <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
-            <Gauge className="size-4" />
-            {t('auto.components.gitlab.gitlab.rate.limit.display.14e144f7a7', 'GitLab API Budget')}
-          </div>
-          <p className="text-xs text-muted-foreground">
-            {t(
-              'auto.components.gitlab.gitlab.rate.limit.display.2f9c16d6c3',
-              'Orca uses REST through the GitLab CLI.'
-            )}
-          </p>
-        </div>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-xs text-muted-foreground">
+          {t(
+            'auto.components.gitlab.gitlab.rate.limit.display.2f9c16d6c3',
+            'Orca uses REST through the GitLab CLI.'
+          )}
+        </p>
         <Button
           type="button"
           variant="ghost"

@@ -20,9 +20,10 @@ import { SearchableSetting } from '../../section-layout/SearchableSetting'
 import { matchesSettingsSearch } from '../../search/settings-search'
 import {
   BROWSER_USE_SETTINGS_TARGET_ID,
+  BROWSER_USE_HELP_TARGET_ID,
   getBrowserUsePaneSearchEntries
 } from './browser-use-search'
-import { BrowserUseExamples } from './BrowserUseExamples'
+import { BrowserUseHelp } from './BrowserUseExamples'
 import { BrowserUseComputerUseNotice } from './BrowserUseComputerUseNotice'
 import { BrowserUseEnableSwitch } from './BrowserUseEnableSwitch'
 import { BrowserUseSkillStep } from './BrowserUseSkillStep'
@@ -153,6 +154,14 @@ function BrowserUseSetupContent({
     ? `${BROWSER_FAMILY_LABELS[targetProfile.source.browserFamily] ?? targetProfile.source.browserFamily}${targetProfile.source.profileName ? ` (${targetProfile.source.profileName})` : ''}`
     : null
 
+  const heading = (
+    <div id={BROWSER_USE_HELP_TARGET_ID} className="flex items-center gap-1">
+      <p className="text-sm font-medium">
+        {t('auto.components.settings.BrowserUsePane.507fdae102', 'Agent browser use')}
+      </p>
+      <BrowserUseHelp />
+    </div>
+  )
   if (!browserUseEnabled) {
     return (
       <div
@@ -160,9 +169,7 @@ function BrowserUseSetupContent({
         className="flex items-center justify-between gap-4 py-3"
       >
         <div className="space-y-0.5">
-          <p className="text-sm font-medium">
-            {t('auto.components.settings.BrowserUsePane.507fdae102', 'Agent browser use')}
-          </p>
+          {heading}
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.settings.BrowserUsePane.96b91c6349',
@@ -182,9 +189,7 @@ function BrowserUseSetupContent({
     <div id={BROWSER_USE_SETTINGS_TARGET_ID} className="space-y-3 py-4">
       <div className="flex items-center justify-between gap-3">
         <div className="space-y-0.5">
-          <p className="text-sm font-semibold">
-            {t('auto.components.settings.BrowserUsePane.507fdae102', 'Agent browser use')}
-          </p>
+          {heading}
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.settings.BrowserUsePane.finishSteps',
@@ -255,8 +260,6 @@ function BrowserUseSetupContent({
           onConfigureMoreBrowsers={onConfigureMoreBrowsers}
         />
       ) : null}
-
-      <BrowserUseExamples />
     </div>
   )
 }

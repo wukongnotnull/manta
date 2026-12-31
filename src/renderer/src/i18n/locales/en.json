@@ -1350,8 +1350,7 @@
         "agentsDescription": "Choose whether each agent opens in Chat UI or its CLI.",
         "toggle": "Use Chat UI by default"
       },
-      "localDefault": "Default on this computer",
-      "manageDefault": "Change the default for new agents in Agent catalog."
+      "localDefault": "Default on this computer"
     },
     "terminal": {
       "optionLayoutAlt": "ABC or U.S. — Option sends Alt/Esc sequences",
@@ -2851,7 +2850,8 @@
       "importIntoWorkspace": "Import logins into {{profile}} so agents can use them in this workspace’s new tabs.",
       "importIntoNewTabs": "Import logins into {{profile}} so agents can use them in new tabs.",
       "importIntoProfile": "Import logins into {{profile}} so agents can use them.",
-      "importProfileFailed": "Couldn't create {{profile}}. Try again."
+      "importProfileFailed": "Couldn't create {{profile}}. Try again.",
+      "helpTitle": "Browser use help"
     },
     "keepAwake": {
       "teamDisabled": "Keep computer awake is turned off by your team."
@@ -3701,7 +3701,8 @@
       "systemAccess": "System access & automation",
       "terminalLimits": "Scrollback & session limits",
       "typography": "Typography",
-      "workers": "Worker behavior"
+      "workers": "Worker behavior",
+      "apiHostUnavailable": "The selected host is unavailable."
     },
     "usageDisplay": {
       "overview": "Usage overview",
@@ -3721,7 +3722,7 @@
     "edit": "Edit",
     "appearance": "Appearance",
     "toggleLeftSidebar": "Toggle Left Sidebar",
-    "toggleRightSidebar": "Toggle Right Sidebar",
+    "toggleRightSidebar": "Toggle Session Side Panel",
     "showTasksButton": "Show Tasks Button",
     "showAutomationsButton": "Show Automations Button",
     "showMobileButton": "Show Orca Mobile Button",
@@ -6720,7 +6721,6 @@
                 "34973d4695": "GitHub API budget is unavailable.",
                 "d12d3d6f33": "Refresh GitHub API budget",
                 "d5e5de9070": "Orca uses REST, Search, and GraphQL through the GitHub CLI.",
-                "58c5f88216": "GitHub API Budget",
                 "01f7323e58": "GraphQL API",
                 "1daf0f22a9": "GraphQL",
                 "1f2f28a4de": "Search API",
@@ -11156,12 +11156,9 @@
         "BrowserUseExamples": {
           "1199258ace": "Copy",
           "1188e56af4": "Copy example prompt",
-          "b84807f228": "\"",
-          "59722f31b4": "\"",
           "c5325e91f6": "Paste any of these into Claude Code, Codex, or another agent in a project where the skill is installed.",
           "2a180694f7": "Try it — example prompts",
-          "5ec620ccc4": "Failed to copy.",
-          "a602d43069": "Copied {{value0}}."
+          "5ec620ccc4": "Failed to copy."
         },
         "BrowserUsePane": {
           "67d9a53f47": "Manage profiles",
@@ -11550,8 +11547,6 @@
           "808f9a726e": "No prefix will be applied"
         },
         "GitPane": {
-          "c4f610d057": "Current GitLab CLI REST rate-limit headers when available.",
-          "aa204f185f": "Current GitHub CLI REST, Search, and GraphQL rate limits.",
           "1ec5c91e1d": "Use your Git username, a custom prefix or no prefix.",
           "1ffaadf0a0": "Prefix added to branch names when creating worktrees.",
           "b559bf9899": "e.g. feature",
@@ -11571,9 +11566,7 @@
           "d12c81a103": "Git username",
           "53a0daed73": "Source control group order",
           "7826f35f63": "Branch prefix",
-          "f2765fbbf6": "GitLab API budget",
           "8cdbaf4b03": "Jira issue key case",
-          "fdbcd676b0": "GitHub API budget",
           "074f7aa0d6": "Default comparison base",
           "prAutoRefreshUpdateFailed": "Could not update PR auto-refresh on this host.",
           "prAutoRefreshDefault": "Automatic",
@@ -15628,33 +15621,19 @@
           "signIn": "Sign in to Orca",
           "title": "Artifacts",
           "description": "Share HTML and Markdown files with your team and manage their public links.",
-          "howToTitle": "How to use Artifacts",
-          "howToDescription": "Publish HTML or Markdown files as public links, then share them with your team.",
-          "shareStepTitle": "Choose a file to share",
-          "shareStepDescription": "Open an HTML or Markdown file and select Share as artifact, or ask an agent to share it.",
-          "linkStepTitle": "Copy the public link",
-          "linkStepDescription": "After publishing, copy the link and send it to your team.",
-          "manageStepTitle": "Manage it in Orca",
-          "manageStepDescription": "Open Artifacts from the sidebar to preview or remove links.",
-          "openArtifactsDescriptionV2": "Preview, copy, and manage links shared through your account.",
           "signInTitle": "Sign in to share artifacts",
           "signInDescription": "Use your Orca account to upload artifacts and manage their public links.",
           "signInAgain": "Sign in again",
-          "enableStepTitle": "Enable artifact sharing",
-          "enableStepWebDescription": "Open Settings → Artifacts in the Orca desktop app on the host device and enable publishing.",
-          "enableStepDescription": "Turn on “Allow publishing public artifact links” above.",
           "allowPublishing": "Allow publishing public artifact links",
-          "allowPublishingWebDescription": "Desktop only. Open Settings → Artifacts on the host device to change this setting.",
+          "allowPublishingWebDescription": "On the host, open Settings → Manage sharing → Artifacts in the desktop app.",
           "allowPublishingDescription": "Anyone with the link can view published HTML or Markdown. Links stay public until deleted in Artifacts.",
-          "howToDescriptionDisabled": "Enable artifact sharing above to publish HTML or Markdown files as public links.",
           "allowPublishingSearchDescription": "Allow Orca to publish HTML and Markdown files as public links.",
           "keywordArtifacts": "artifacts",
           "keywordShare": "share",
           "keywordPublish": "publish",
           "keywordPublic": "public",
           "keywordPermission": "permission",
-          "09f41ce46c": "Show artifacts button",
-          "7b2b114099": "Open artifacts"
+          "09f41ce46c": "Show artifacts button"
         },
         "orcaAccount": {
           "connected": "Connected",
@@ -15717,15 +15696,7 @@
           "description": "Share your skills with an unlisted link. Anyone who has it can install them.",
           "allowAgentPublishing": "Allow agents and the Orca CLI to publish skill links",
           "allowAgentPublishingDescription": "Let commands publish named skills. Off by default because folders may contain scripts, settings or secrets.",
-          "allowAgentPublishingWebDescription": "Desktop only. Open Settings → Share Skills on the host device to change this setting.",
-          "selectTitle": "Select one or more skills",
-          "selectDescription": "Open Skills, choose Share skills, and select the skills to bundle behind one link.",
-          "reviewTitle": "Review and publish",
-          "reviewDescription": "Review included files, scripts, and executables before uploading the immutable bundle.",
-          "copyTitle": "Copy the unlisted link",
-          "copyDescription": "Anyone with the link can inspect and install all or selected skills without signing in.",
-          "manageTitle": "Manage or revoke links",
-          "manageDescription": "Revoking blocks future access. Skills already installed on another machine remain there.",
+          "allowAgentPublishingWebDescription": "On the host, open Settings → Manage sharing → Skills in the desktop app.",
           "linkTitle": "Unlisted skill links",
           "linkDescription": "Bundles are unlisted. Anyone with the link has access, so share it only with people you trust.",
           "signInTitle": "Sign in to share skills",
@@ -15733,16 +15704,12 @@
           "signInDescription": "Use your Orca account to publish bundles and manage their links. Recipients do not need an account.",
           "signInAgain": "Sign in again",
           "signIn": "Sign in to Orca",
-          "howToTitle": "How to share skills",
-          "howToDescription": "Publish one skill or a bundle such as a collection of 30 skills behind one link.",
-          "openSkillsDescription": "Publish a bundle, install from a link, or manage installed and shared skills.",
           "searchDescription": "Share your skills with an unlisted link. Anyone who has it can install them.",
           "linksReconnect": "Sign in again to manage shared links.",
           "linksUnavailable": "Shared links are unavailable right now.",
           "linkCopied": "Share link copied",
           "linkRevoked": "Link revoked",
           "revokeFailed": "Orca could not revoke this link.",
-          "activeLinks": "Active shared links",
           "activeLinksDescription": "Only people with a link can open it. Unshare a link to block future inspection and installs.",
           "noActiveLinks": "No active links. Publish a skill bundle from Skills to create one.",
           "copyLink": "Copy link",
@@ -15755,9 +15722,7 @@
           "keywordLink": "link",
           "keywordUnlisted": "unlisted",
           "keywordRevoke": "revoke",
-          "ca754fefa1": "Share skills",
-          "57e360b791": "Manage in skills",
-          "c07ba8ab0b": "Open skills"
+          "ca754fefa1": "Share skills"
         },
         "bitbucket": {
           "credentials": {
@@ -19205,7 +19170,6 @@
                 "a2d3d1fdde": "GitLab API budget is unavailable.",
                 "a2f68645ac": "Refresh GitLab API budget",
                 "2f9c16d6c3": "Orca uses REST through the GitLab CLI.",
-                "14e144f7a7": "GitLab API Budget",
                 "0a891e8935": "REST API",
                 "953f7c6062": "This GitLab host did not return rate-limit headers.",
                 "resetUnknown": "unknown",
@@ -30102,7 +30066,8 @@
       "editorNavigateBack": "Navigate back",
       "editorNavigateForward": "Navigate forward",
       "editorGoToSymbolInWorkspace": "Go to symbol in workspace",
-      "tabExitSplitView": "Exit split view"
+      "tabExitSplitView": "Exit split view",
+      "toggleSessionSidePanel": "Toggle session side panel"
     },
     "group": {
       "global": "Global",

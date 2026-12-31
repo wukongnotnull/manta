@@ -2,8 +2,9 @@ import { translate } from '@/i18n/i18n'
 import { translateSearchKeyword } from '../../search/settings-search-keywords'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 
-// The steps render only after Agent browser use is on, so both results land on its block.
+// The setup steps appear only when enabled. The help button is always beside the switch.
 export const BROWSER_USE_SETTINGS_TARGET_ID = 'browser-use'
+export const BROWSER_USE_HELP_TARGET_ID = 'browser-use-help'
 
 export const getBrowserUsePaneSearchEntries = createLocalizedCatalog(() => [
   {
@@ -97,6 +98,20 @@ export const getBrowserUsePaneSearchEntries = createLocalizedCatalog(() => [
       ...translateSearchKeyword(
         'auto.components.settings.browser.use.search.3f4c559deb',
         'arc profile'
+      )
+    ]
+  },
+  {
+    targetSectionId: BROWSER_USE_HELP_TARGET_ID,
+    title: translate('settings.browserUse.helpTitle', 'Browser use help'),
+    keywords: [
+      ...translateSearchKeyword(
+        'auto.components.settings.BrowserUseExamples.2a180694f7',
+        'Try it — example prompts'
+      ),
+      ...translateSearchKeyword(
+        'auto.components.settings.BrowserUsePane.507fdae102',
+        'Agent browser use'
       )
     ]
   }
