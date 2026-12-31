@@ -6006,6 +6006,7 @@
         "compatibilityModeFailed": "Kompatibilitätsmodus konnte nicht aktiviert werden. {{message}}",
         "moreSinceLastUpdate": "+{{count}} weitere seit der letzten Aktualisierung",
         "downloadingPercent": "Wird heruntergeladen… {{percent}}%",
+        "downloadingStatus": "Wird heruntergeladen…",
         "restartToInstallFailed": "Orca konnte zur Installation der Aktualisierung nicht neu gestartet werden.",
         "http1RetryAvailable": "Orca kann es im HTTP/1.1-Kompatibilitätsmodus erneut versuchen.",
         "restarting": "Neustart…",
@@ -10463,7 +10464,6 @@
           "b4c9450319": "{{value0}} verwendet seine standardmäßige Codex-Anmeldung, bis du hier ein Konto hinzufügst.",
           "93c47b333a": "Anmeldung erforderlich",
           "f2a265f8c7": "Systemstandard",
-          "94d351af4a": "KI-Konten",
           "ef91cfa06b": "Codex",
           "3fe7862418": "{{value0}} verwendet seine standardmäßige Claude-Anmeldung, bis du hier ein Konto hinzufügst.",
           "fcc4093fc1": "Die Codex-Anmeldung auf {{value0}} verwenden.",
@@ -35333,7 +35333,6 @@
   "sidebarPill": {
     "avail": "Orca-Update",
     "details": "Details",
-    "dl": "Download: {{p}} %",
     "orcaFail": "Orca-Update fehlgeschlagen",
     "prep": "Vorbereitung…",
     "ready": "Orca bereit",

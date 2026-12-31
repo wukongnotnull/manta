@@ -132,7 +132,14 @@ export function AgentDetectionCatalog({
         tabIndex={-1}
         className="space-y-3 scroll-mt-8 outline-none"
       >
-        <Tabs value={tab} onValueChange={(value) => setTab(value as AgentCatalogTab)}>
+        <Tabs
+          value={tab}
+          onValueChange={(value) => {
+            if (value === 'installed' || value === 'available') {
+              setTab(value)
+            }
+          }}
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
               <TabsList
@@ -173,8 +180,8 @@ export function AgentDetectionCatalog({
             </div>
             <Button
               type="button"
-              variant="ghost"
-              size="xs"
+              variant="ghost-muted"
+              size="toolbar"
               onClick={onRefresh}
               disabled={isRefreshing}
               title={
@@ -188,7 +195,7 @@ export function AgentDetectionCatalog({
                       'Re-read your shell PATH and re-detect installed agents'
                     )
               }
-              className="h-7 shrink-0 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+              className="shrink-0"
             >
               <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
               {isRefreshing

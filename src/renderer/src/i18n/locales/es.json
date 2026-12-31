@@ -5026,6 +5026,7 @@
         "compatibilityModeFailed": "No se pudo activar el modo de compatibilidad. {{message}}",
         "moreSinceLastUpdate": "+{{count}} más desde tu última actualización",
         "downloadingPercent": "Descargando... {{percent}}%",
+        "downloadingStatus": "Descargando...",
         "restartToInstallFailed": "No se pudo reiniciar para instalar la actualización.",
         "http1RetryAvailable": "Orca puede reintentarlo mediante el modo de compatibilidad HTTP/1.1.",
         "restarting": "Reiniciando...",
@@ -9604,7 +9605,6 @@
           "b4c9450319": "{{value0}} usa su inicio de sesión predeterminado de Codex hasta que añadas una cuenta aquí.",
           "93c47b333a": "Necesita iniciar sesión",
           "f2a265f8c7": "Predeterminado del sistema",
-          "94d351af4a": "Cuentas de IA",
           "ef91cfa06b": "Codex",
           "3fe7862418": "{{value0}} usa su inicio de sesión predeterminado de Claude hasta que añadas una cuenta aquí.",
           "fcc4093fc1": "Usar el inicio de sesión de Codex en {{value0}}.",
@@ -35959,7 +35959,6 @@
   "sidebarPill": {
     "avail": "Actualización de Orca",
     "details": "Detalles",
-    "dl": "Descargando {{p}} %",
     "orcaFail": "Error al actualizar Orca",
     "prep": "Preparando…",
     "ready": "Orca listo",

@@ -5016,6 +5016,7 @@
         "compatibilityModeFailed": "无法启用兼容模式。{{message}}",
         "moreSinceLastUpdate": "自上次更新以来另有 +{{count}} 个版本",
         "downloadingPercent": "下载中... {{percent}}%",
+        "downloadingStatus": "下载中...",
         "restartToInstallFailed": "无法重启以安装更新",
         "http1RetryAvailable": "Orca 可以通过 HTTP/1.1 兼容模式重试",
         "restarting": "正在重启...",
@@ -9475,7 +9476,6 @@
           "b4c9450319": "在此添加账户前，{{value0}} 使用其默认 Codex 登录。",
           "93c47b333a": "需要登录",
           "f2a265f8c7": "系统默认",
-          "94d351af4a": "AI 账户",
           "ef91cfa06b": "Codex",
           "3fe7862418": "在此添加账户前，{{value0}} 使用其默认 Claude 登录。",
           "fcc4093fc1": "使用 {{value0}} 上的 Codex 登录信息。",
@@ -35875,7 +35875,6 @@
   "sidebarPill": {
     "avail": "Orca 更新",
     "details": "详情",
-    "dl": "正在下载 {{p}}%",
     "orcaFail": "Orca 更新失败",
     "prep": "正在准备…",
     "ready": "Orca 已就绪",

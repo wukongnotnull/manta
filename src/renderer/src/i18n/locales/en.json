@@ -6238,6 +6238,7 @@
         "compatibilityModeFailed": "Could not enable compatibility mode. {{message}}",
         "moreSinceLastUpdate": "+{{count}} more since your last update",
         "downloadingPercent": "Downloading... {{percent}}%",
+        "downloadingStatus": "Downloading...",
         "restartToInstallFailed": "Could not restart to install the update.",
         "http1RetryAvailable": "Orca can retry through HTTP/1.1 compatibility mode.",
         "restarting": "Restarting...",
@@ -10716,7 +10717,6 @@
           "b4c9450319": "{{value0}} uses its default Codex login until you add an account here.",
           "93c47b333a": "Needs sign-in",
           "f2a265f8c7": "System default",
-          "94d351af4a": "AI Accounts",
           "ef91cfa06b": "Codex",
           "3fe7862418": "{{value0}} uses its default Claude login until you add an account here.",
           "fcc4093fc1": "Use the Codex login on {{value0}}.",
@@ -35935,7 +35935,6 @@
   "sidebarPill": {
     "avail": "Orca update",
     "details": "Details",
-    "dl": "Downloading {{p}}%",
     "orcaFail": "Orca failed",
     "prep": "Preparing…",
     "ready": "Orca ready",

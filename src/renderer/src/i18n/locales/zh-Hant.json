@@ -6054,6 +6054,7 @@
         "compatibilityModeFailed": "無法啟用相容模式。{{message}}",
         "moreSinceLastUpdate": "自上次更新以來另有 +{{count}} 個版本",
         "downloadingPercent": "下載中... {{percent}}%",
+        "downloadingStatus": "下載中...",
         "restartToInstallFailed": "無法重新啟動以安裝更新。",
         "http1RetryAvailable": "Orca 可以透過 HTTP/1.1 相容模式重試。",
         "restarting": "正在重新啟動...",
@@ -10515,7 +10516,6 @@
           "b4c9450319": "在你於此新增帳戶前，{{value0}} 會使用預設的 Codex 登入資訊。",
           "93c47b333a": "需要登入",
           "f2a265f8c7": "系統預設",
-          "94d351af4a": "AI 帳戶",
           "ef91cfa06b": "Codex",
           "3fe7862418": "在你於此新增帳戶前，{{value0}} 會使用預設的 Claude 登入資訊。",
           "fcc4093fc1": "使用 {{value0}} 上的 Codex 登入資訊。",
@@ -35645,7 +35645,6 @@
   "sidebarPill": {
     "avail": "Orca 更新",
     "details": "詳細資訊",
-    "dl": "正在下載 {{p}}%",
     "orcaFail": "Orca 更新失敗",
     "prep": "正在準備…",
     "ready": "Orca 已就緒",

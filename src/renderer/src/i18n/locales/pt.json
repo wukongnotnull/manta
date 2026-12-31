@@ -7371,7 +7371,6 @@
           "b4c9450319": "{{value0}} usa seu login padrão do Codex até você adicionar uma conta aqui.",
           "93c47b333a": "Precisa entrar",
           "f2a265f8c7": "Padrão do sistema",
-          "94d351af4a": "Contas de IA",
           "ef91cfa06b": "Codex",
           "3fe7862418": "{{value0}} usa seu login padrão do Claude até você adicionar uma conta aqui.",
           "fcc4093fc1": "Usar o login do Codex em {{value0}}.",
@@ -22315,6 +22314,7 @@
         "compatibilityModeFailed": "Não foi possível ativar o modo de compatibilidade. {{message}}",
         "moreSinceLastUpdate": "+{{count}} a mais desde sua última atualização",
         "downloadingPercent": "Baixando... {{percent}}%",
+        "downloadingStatus": "Baixando...",
         "restartToInstallFailed": "Não foi possível reiniciar para instalar a atualização.",
         "http1RetryAvailable": "O Orca pode tentar novamente no modo de compatibilidade HTTP/1.1.",
         "restarting": "Reiniciando...",
@@ -35966,7 +35966,6 @@
   "sidebarPill": {
     "avail": "Atualização do Orca",
     "details": "Detalhes",
-    "dl": "Baixando {{p}}%",
     "orcaFail": "Falha ao atualizar o Orca",
     "prep": "Preparando…",
     "ready": "Orca pronto",

@@ -5655,6 +5655,7 @@
         "compatibilityModeFailed": "Impossible d’activer le mode de compatibilité. {{message}}",
         "moreSinceLastUpdate": "+{{count}} de plus depuis votre dernière mise à jour",
         "downloadingPercent": "Téléchargement... {{percent}} %",
+        "downloadingStatus": "Téléchargement...",
         "restartToInstallFailed": "Impossible de redémarrer pour installer la mise à jour.",
         "http1RetryAvailable": "Orca peut réessayer en mode de compatibilité HTTP/1.1.",
         "restarting": "Redémarrage...",
@@ -10233,7 +10234,6 @@
           "b4c9450319": "{{value0}} utilise sa connexion Codex par défaut jusqu’à l’ajout d’un compte ici.",
           "93c47b333a": "Connexion requise",
           "f2a265f8c7": "Valeur par défaut du système",
-          "94d351af4a": "Comptes IA",
           "ef91cfa06b": "Codex",
           "3fe7862418": "{{value0}} utilise sa connexion Claude par défaut jusqu’à l’ajout d’un compte ici.",
           "fcc4093fc1": "Utiliser la connexion Codex sur {{value0}}.",
@@ -35959,7 +35959,6 @@
   "sidebarPill": {
     "avail": "Mise à jour d’Orca",
     "details": "Détails",
-    "dl": "Téléchargement à {{p}} %",
     "orcaFail": "Échec de la mise à jour d’Orca",
     "prep": "Préparation…",
     "ready": "Orca prêt",

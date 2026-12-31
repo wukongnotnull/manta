@@ -6006,6 +6006,7 @@
         "compatibilityModeFailed": "Uyumluluk modu etkinleştirilemedi. {{message}}",
         "moreSinceLastUpdate": "Son güncellemenizden bu yana +{{count}} daha",
         "downloadingPercent": "İndiriliyor… %{{percent}}",
+        "downloadingStatus": "İndiriliyor…",
         "restartToInstallFailed": "Güncellemeyi yüklemek için yeniden başlatılamadı.",
         "http1RetryAvailable": "Orca, HTTP/1.1 uyumluluk moduyla yeniden deneyebilir.",
         "restarting": "Yeniden başlatılıyor…",
@@ -10469,7 +10470,6 @@
           "b4c9450319": "Buraya bir hesap ekleyene kadar {{value0}}, varsayılan Codex oturumunu kullanır.",
           "93c47b333a": "Giriş gerekli",
           "f2a265f8c7": "Sistem varsayılanı",
-          "94d351af4a": "Yapay zekâ hesapları",
           "ef91cfa06b": "Codex",
           "3fe7862418": "Buraya bir hesap ekleyene kadar {{value0}}, varsayılan Claude oturumunu kullanır.",
           "fcc4093fc1": "{{value0}} üzerindeki Codex oturumunu kullanın.",
@@ -35317,7 +35317,6 @@
   "sidebarPill": {
     "avail": "Orca güncellemesi",
     "details": "Ayrıntılar",
-    "dl": "İndiriliyor %{{p}}",
     "orcaFail": "Orca güncellenemedi",
     "prep": "Hazırlanıyor…",
     "ready": "Orca hazır",

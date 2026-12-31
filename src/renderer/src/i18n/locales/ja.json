@@ -4933,6 +4933,7 @@
         "compatibilityModeFailed": "互換モードを有効にできませんでした。{{message}}",
         "moreSinceLastUpdate": "+{{count}} 件（前回の更新以降）",
         "downloadingPercent": "ダウンロード中… {{percent}}%",
+        "downloadingStatus": "ダウンロード中…",
         "restartToInstallFailed": "アップデートをインストールするために再起動できませんでした。",
         "http1RetryAvailable": "Orca は HTTP/1.1 互換モードで再試行できます。",
         "restarting": "再起動中…",
@@ -9374,7 +9375,6 @@
           "b4c9450319": "ここでアカウントを追加するまで、{{value0}} はデフォルトの Codex ログインを使います。",
           "93c47b333a": "サインインが必要です",
           "f2a265f8c7": "システムのデフォルト",
-          "94d351af4a": "AI アカウント",
           "ef91cfa06b": "Codex",
           "3fe7862418": "ここでアカウントを追加するまで、{{value0}} はデフォルトの Claude ログインを使います。",
           "fcc4093fc1": "{{value0}} の Codex ログインを使用します。",
@@ -35317,7 +35317,6 @@
   "sidebarPill": {
     "avail": "Orca の更新",
     "details": "詳細",
-    "dl": "ダウンロード中 {{p}}%",
     "orcaFail": "Orca の更新に失敗",
     "prep": "準備中…",
     "ready": "Orca の準備完了",

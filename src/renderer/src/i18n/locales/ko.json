@@ -4933,6 +4933,7 @@
         "compatibilityModeFailed": "호환 모드를 활성화할 수 없습니다. {{message}}",
         "moreSinceLastUpdate": "지난 업데이트 이후 +{{count}}개",
         "downloadingPercent": "다운로드 중... {{percent}}%",
+        "downloadingStatus": "다운로드 중...",
         "restartToInstallFailed": "업데이트 설치를 위해 다시 시작하지 못했습니다.",
         "http1RetryAvailable": "Orca가 HTTP/1.1 호환 모드로 다시 시도할 수 있습니다.",
         "restarting": "다시 시작 중...",
@@ -9374,7 +9375,6 @@
           "b4c9450319": "여기에 계정을 추가할 때까지 {{value0}}은(는) 기본 Codex 로그인을 사용합니다.",
           "93c47b333a": "로그인 필요",
           "f2a265f8c7": "시스템 기본값",
-          "94d351af4a": "AI 계정",
           "ef91cfa06b": "Codex",
           "3fe7862418": "여기에 계정을 추가할 때까지 {{value0}}은(는) 기본 Claude 로그인을 사용합니다.",
           "fcc4093fc1": "{{value0}}의 Codex 로그인을 사용합니다.",
@@ -35336,7 +35336,6 @@
   "sidebarPill": {
     "avail": "Orca 업데이트",
     "details": "세부 정보",
-    "dl": "다운로드 중 {{p}}%",
     "orcaFail": "Orca 업데이트 실패",
     "prep": "준비 중…",
     "ready": "Orca 준비 완료",
