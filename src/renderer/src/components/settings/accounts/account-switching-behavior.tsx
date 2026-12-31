@@ -111,8 +111,8 @@ export function ProviderSettings({
       <Tooltip>
         <TooltipTrigger asChild>
           <DialogTrigger asChild>
-            <Button size="icon-sm" variant="ghost-muted-inset" aria-label={label}>
-              <SlidersHorizontal />
+            <Button size="icon-xs" variant="muted-field-icon" aria-label={label}>
+              <SlidersHorizontal className="size-3.5" />
             </Button>
           </DialogTrigger>
         </TooltipTrigger>

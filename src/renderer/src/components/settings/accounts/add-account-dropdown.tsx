@@ -22,12 +22,16 @@ export function AddAccountDropdown({
   const label = t('accounts.directory.addProvider', 'Add {{provider}} account', { provider })
   const button = (
     <Button
-      size="icon-sm"
-      variant="ghost-muted-inset"
+      size="icon-xs"
+      variant="muted-field-icon"
       aria-label={label}
       aria-disabled={disabledReason ? true : undefined}
     >
-      {pending ? <Loader2 className="motion-safe:animate-spin" /> : <Plus />}
+      {pending ? (
+        <Loader2 className="size-3.5 motion-safe:animate-spin" />
+      ) : (
+        <Plus className="size-3.5" />
+      )}
     </Button>
   )
   const trigger = (

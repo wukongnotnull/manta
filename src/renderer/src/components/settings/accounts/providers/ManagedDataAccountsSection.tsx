@@ -133,12 +133,8 @@ export function ManagedDataAccountsSection({
   return (
     <AccountProvider
       id={`accounts-${provider}`}
-      title={
-        <span className="flex items-center gap-2">
-          <AgentIcon agent={provider} size={16} />
-          {name}
-        </span>
-      }
+      icon={<AgentIcon agent={provider} size={16} />}
+      title={name}
       name={name}
       count={state ? accounts.length : undefined}
       headerAction={

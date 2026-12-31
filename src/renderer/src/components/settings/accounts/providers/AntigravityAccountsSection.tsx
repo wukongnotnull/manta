@@ -289,12 +289,8 @@ export function AntigravityAccountsSection({
   return (
     <AccountProvider
       id={ACCOUNTS_SECTION_IDS.antigravity}
-      title={
-        <span className="flex items-center gap-2">
-          <AgentIcon agent="antigravity" size={16} />
-          {name}
-        </span>
-      }
+      icon={<AgentIcon agent="antigravity" size={16} />}
+      title={name}
       name={name}
       count={count}
       headerAction={

@@ -121,12 +121,8 @@ function ClaudeAccounts({
           ? visibleClaudeAccounts.filter((account) => match(searchText(account))).length
           : undefined
       }
-      title={
-        <span className="flex items-center gap-2">
-          <ClaudeIcon size={16} />
-          {t('auto.components.settings.AccountsPane.26ef4b55be', 'Claude')}
-        </span>
-      }
+      icon={<ClaudeIcon size={16} />}
+      title={t('auto.components.settings.AccountsPane.26ef4b55be', 'Claude')}
     >
       <div
         data-settings-search-title={t(

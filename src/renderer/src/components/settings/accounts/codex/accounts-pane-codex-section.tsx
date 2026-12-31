@@ -86,12 +86,8 @@ function CodexAccounts({
           ? visibleCodexAccounts.filter((account) => match(searchText(account))).length
           : undefined
       }
-      title={
-        <span className="flex items-center gap-2">
-          <OpenAIIcon size={16} />
-          {t('auto.components.settings.AccountsPane.ef91cfa06b', 'Codex')}
-        </span>
-      }
+      icon={<OpenAIIcon size={16} />}
+      title={t('auto.components.settings.AccountsPane.ef91cfa06b', 'Codex')}
     >
       <div
         data-settings-search-title={t(

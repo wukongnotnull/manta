@@ -60,12 +60,8 @@ export function MiniMaxAccountsSection({
       name="MiniMax"
       limits={miniMaxRateLimits}
       configured={configured}
-      title={
-        <span className="flex items-center gap-2">
-          <MiniMaxIcon size={16} />
-          {t('auto.components.settings.AccountsPane.5d63bbfbec', 'MiniMax')}
-        </span>
-      }
+      icon={<MiniMaxIcon size={16} />}
+      title={t('auto.components.settings.AccountsPane.5d63bbfbec', 'MiniMax')}
       description={t(
         'auto.components.settings.AccountsPane.usageTracking',
         'Configure MiniMax usage tracking for your account.'

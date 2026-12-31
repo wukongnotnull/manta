@@ -81,12 +81,8 @@ export function GrokAccountsSection(): React.JSX.Element {
       name="Grok (xAI)"
       limits={grokUsage}
       configured={signedIn}
-      title={
-        <span className="flex items-center gap-2">
-          <AgentIcon agent="grok" size={16} />
-          {t('auto.components.settings.GrokAccountsSection.a1b2c3d4e5', 'Grok (xAI)')}
-        </span>
-      }
+      icon={<AgentIcon agent="grok" size={16} />}
+      title={t('auto.components.settings.GrokAccountsSection.a1b2c3d4e5', 'Grok (xAI)')}
       description={t(
         'auto.components.settings.GrokAccountsSection.f6e5d4c3b2',
         'Shows weekly credit usage from your Grok CLI sign-in (session file ~/.grok/auth.json).'

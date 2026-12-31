@@ -125,12 +125,8 @@ export function CursorAccountsSection(): React.JSX.Element {
       name="Cursor"
       limits={cursorUsage}
       configured={signedIn}
-      title={
-        <span className="flex items-center gap-2">
-          <AgentIcon agent="cursor" size={16} />
-          {t('auto.components.settings.CursorAccountsSection.title', 'Cursor')}
-        </span>
-      }
+      icon={<AgentIcon agent="cursor" size={16} />}
+      title={t('auto.components.settings.CursorAccountsSection.title', 'Cursor')}
       description={t(
         'auto.components.settings.CursorAccountsSection.subtitle',
         'Orca reads plan usage from your local Cursor login without changing it.'

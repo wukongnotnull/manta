@@ -23,12 +23,8 @@ export function renderOpenCodeAccountsSection(
       name="OpenCode Go"
       limits={model.openCodeUsage}
       configured={Boolean(settings.opencodeSessionCookie || model.openCodeConfigured)}
-      title={
-        <span className="flex items-center gap-2">
-          <OpenCodeGoIcon size={16} />
-          {t('auto.components.settings.AccountsPane.4ac10b4d08', 'OpenCode Go')}
-        </span>
-      }
+      icon={<OpenCodeGoIcon size={16} />}
+      title={t('auto.components.settings.AccountsPane.4ac10b4d08', 'OpenCode Go')}
       description={t(
         'auto.components.settings.AccountsPane.ea631977b5',
         'Configure OpenCode Go provider settings.'

@@ -1,13 +1,15 @@
 import { useRef, useState, type ReactNode } from 'react'
 import {
-  CaretDown as ChevronDown,
+  CaretRight as ChevronRight,
   ArrowClockwise as RefreshCw,
   MagnifyingGlass as Search,
   X
 } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
+import { cn } from '@/lib/class-names'
 import { Button } from '../../ui/button'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { SettingsHostBadge, settingsHostSentenceName } from '../host-scope/SettingsHostBadge'
@@ -123,6 +125,8 @@ export function AccountDirectory({
     input.current?.focus()
   }
   const usage = model.usageActions
+  const refreshing = Boolean(usage?.refreshingClaude || usage?.refreshingCodex)
+  const refreshLabel = t('accounts.directory.refresh', 'Refresh Claude and Codex usage')
   const label = t('accounts.directory.search', 'Search all providers and accounts')
   return (
     <div
@@ -210,29 +214,48 @@ export function AccountDirectory({
             )}
           </div>
           {usage && (
-            <AccountRowActionButton
-              icon={<RefreshCw className="size-3.5" />}
-              label={t('accounts.directory.refresh', 'Refresh Claude and Codex usage')}
-              pending={usage.refreshingClaude || usage.refreshingCodex}
-              disabled={model.wslCapabilitiesLoading || model.accountRuntimeUnavailable}
-              onClick={() => {
-                usage.refreshCodex()
-                usage.refreshClaude()
-              }}
-            />
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="toolbar"
+                  aria-label={refreshLabel}
+                  disabled={
+                    refreshing || model.wslCapabilitiesLoading || model.accountRuntimeUnavailable
+                  }
+                  onClick={() => {
+                    usage.refreshCodex()
+                    usage.refreshClaude()
+                  }}
+                >
+                  <RefreshCw className={cn('size-3', refreshing && 'animate-spin')} />
+                  {refreshing
+                    ? t('auto.components.settings.AgentsPane.c9b33eb5c0', 'Refreshing…')
+                    : t('auto.components.settings.AgentsPane.0d9e293a02', 'Refresh')}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side="top" sideOffset={4}>
+                {refreshLabel}
+              </TooltipContent>
+            </Tooltip>
           )}
         </div>
       )}
       <AccountQuery value={filter}>
         <ProviderDirectory value={{ expanded, reveal, all, searchingSettings, controls }}>
-          <SettingsGroup bodyRef={body} className="not-has-[[data-provider-result]]:hidden">
+          <SettingsGroup
+            bodyRef={body}
+            bodyClassName="py-1.5"
+            className="not-has-[[data-provider-result]]:hidden"
+          >
             {children}
             {!filter && !searchingSettings && (
-              <div className="hidden border-t border-border [[data-settings-group-body]:has(>[data-provider-setup])>&]:block">
+              <div className="-mx-2 hidden py-1 [[data-settings-group-body]:has(>[data-provider-setup])>&]:block">
                 <Button
-                  variant="ghost-muted-inset"
-                  size="inline"
-                  className="h-11 w-full justify-between"
+                  variant="ghost"
+                  size="menu-item"
+                  className="h-10 w-full justify-start"
                   aria-expanded={all}
                   onClick={() => {
                     setAll(!all)
@@ -249,8 +272,17 @@ export function AccountDirectory({
                     }
                   }}
                 >
-                  <span className="ml-5">{t('accounts.directory.more', 'More providers')}</span>
-                  <ChevronDown className="mr-6.5 motion-safe:transition-transform motion-safe:duration-200 [[aria-expanded=true]>&]:rotate-180" />
+                  <span className="flex items-center gap-2">
+                    <span className="flex size-6 items-center justify-center">
+                      <ChevronRight
+                        className={cn(
+                          'size-4 transition-transform duration-150 motion-reduce:transition-none',
+                          all && 'rotate-90'
+                        )}
+                      />
+                    </span>
+                    {t('accounts.directory.more', 'More providers')}
+                  </span>
                 </Button>
               </div>
             )}

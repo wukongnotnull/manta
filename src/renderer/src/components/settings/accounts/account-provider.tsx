@@ -1,9 +1,11 @@
 import { createContext, useContext, type ReactNode } from 'react'
-import { CaretDown as ChevronDown, Users as UsersRound } from '@phosphor-icons/react'
+import { CaretRight as ChevronRight, Users as UsersRound } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
+import { cn } from '@/lib/class-names'
+import { Button } from '../../ui/button'
 import { Collapse } from '../../ui/collapse'
 import { Collapsible, CollapsibleTrigger } from '../../ui/collapsible'
-import { SettingsGroup, SETTINGS_GROUP_BLEED_CLASS } from '../section-layout/SettingsGroup'
+import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { useSettingsTargetReveal } from '../section-layout/settings-target-highlight'
 import type { ProviderRateLimits } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
 import { AccountUsageSummary } from './account-card-usage'
@@ -21,6 +23,7 @@ export const ProviderDirectory = createContext<{
 export function AccountProvider({
   id,
   name,
+  icon,
   title,
   current,
   count,
@@ -36,6 +39,7 @@ export function AccountProvider({
 }: {
   id: string
   name: string
+  icon: ReactNode
   title: ReactNode
   current?: string | null
   count?: number
@@ -55,7 +59,17 @@ export function AccountProvider({
   const t = useTranslate()
   if (!directory) {
     return (
-      <SettingsGroup id={id} title={title} description={description} action={action}>
+      <SettingsGroup
+        id={id}
+        title={
+          <span className="flex items-center gap-2">
+            {icon}
+            {title}
+          </span>
+        }
+        description={description}
+        action={action}
+      >
         {children}
       </SettingsGroup>
     )
@@ -67,48 +81,9 @@ export function AccountProvider({
   const listed = !setup || directory.all || open
   const panelId = `${id}-details`
   const summary = usageOnly ? t('accounts.directory.usageOnly', 'Usage only') : current
-  const header = (
-    <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,auto)] items-center gap-x-3 gap-y-1 @min-[596px]/providers:grid-cols-[minmax(10rem,1fr)_minmax(0,1fr)_12rem_6.25rem]">
-      <span className="col-span-2 col-start-1 row-start-1 mr-6 flex min-h-10 min-w-0 items-center gap-2 @max-[596px]/providers:group-has-[[data-provider-actions]_button]/provider:mr-15 @max-[596px]/providers:group-has-[[data-provider-actions]_button~button]/provider:mr-24 @max-[250px]/providers:group-has-[[data-provider-actions]_button~button]/provider:mr-20 @max-[250px]/providers:-ml-3 @max-[250px]/providers:gap-1 @min-[596px]/providers:col-span-1 @min-[596px]/providers:mr-0">
-        <span className="min-w-0 font-semibold text-settings-heading [overflow-wrap:anywhere]">
-          {title}
-        </span>
-        {count !== undefined && (
-          <span className="inline-flex shrink-0 items-center gap-1 text-xs font-normal text-muted-foreground tabular-nums">
-            <UsersRound
-              className={query ? 'size-3 @max-[250px]/providers:hidden' : 'size-3'}
-              aria-hidden="true"
-            />
-            <span aria-hidden={query ? true : undefined}>
-              {query && matchedCount !== undefined ? `${matchedCount}/${count}` : count}
-            </span>
-            <span role="status" aria-atomic="true" className="sr-only">
-              {query && matchedCount !== undefined
-                ? `${name} · ${t('accounts.search.resultsStatus', '{{value0}} of {{value1}} accounts', { value0: matchedCount, value1: count })}`
-                : null}
-            </span>
-          </span>
-        )}
-      </span>
-      {!open && summary && (
-        <span className="col-start-1 row-start-2 min-w-0 @max-[340px]/providers:col-span-2 line-clamp-2 wrap-anywhere text-settings-detail font-normal @min-[596px]/providers:col-start-2 @min-[596px]/providers:row-start-1">
-          <span className={usageOnly ? 'text-muted-foreground' : 'font-medium text-foreground'}>
-            {summary}
-          </span>
-        </span>
-      )}
-      {!open && limits && (
-        <span className="col-start-2 row-start-2 flex min-w-0 justify-end @max-[340px]/providers:col-span-2 @max-[340px]/providers:col-start-1 @max-[340px]/providers:row-start-3 @max-[340px]/providers:justify-start font-normal text-muted-foreground @min-[596px]/providers:col-start-3 @min-[596px]/providers:row-start-1">
-          <AccountUsageSummary limits={limits} />
-        </span>
-      )}
-      <span className="col-start-2 row-start-1 flex w-24 justify-end justify-self-end pr-1.5 @max-[250px]/providers:-mr-3 @min-[596px]/providers:col-start-4">
-        {!searching && (
-          <ChevronDown className="size-4 text-muted-foreground motion-safe:transition-transform motion-safe:duration-200 group-data-[state=open]:rotate-180" />
-        )}
-      </span>
-    </span>
-  )
+  const usage = open ? null : limits
+  const describedBy = [summary && `${id}-summary`, usage && `${id}-usage`].filter(Boolean).join(' ')
+  const NameTag = searching ? 'h3' : 'div'
   return (
     <Collapsible
       ref={reveal}
@@ -120,43 +95,122 @@ export function AccountProvider({
       hidden={!visible}
       className="scroll-mt-6"
     >
-      <Collapse open={listed} keepMounted>
-        <div>
-          <div className="border-t border-border">
-            <div className="group/provider relative">
-              {searching ? (
-                <h3 className="flex min-h-14 items-center gap-2 py-2">{header}</h3>
-              ) : (
-                <div className={SETTINGS_GROUP_BLEED_CLASS}>
-                  <CollapsibleTrigger
-                    variant="full-bleed-row"
-                    aria-controls={panelId}
-                    className="min-h-14"
+      <Collapse open={listed} keepMounted className="-mx-2">
+        <div className="px-2 py-1">
+          <div
+            className={cn(
+              '-mx-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg px-2 py-2',
+              !searching && 'cursor-pointer transition-colors hover:bg-control-ghost-hover'
+            )}
+            onClick={(event) => {
+              const target = event.target
+              // React bubbles clicks from portaled menus and dialogs here too.
+              if (
+                !searching &&
+                target instanceof Element &&
+                event.currentTarget.contains(target) &&
+                !target.closest('button, a, input')
+              ) {
+                directory.reveal(open ? null : id)
+              }
+            }}
+          >
+            <div className="flex shrink-0 items-center gap-2">
+              {!searching && (
+                <CollapsibleTrigger asChild aria-controls={panelId}>
+                  <Button
+                    type="button"
+                    variant="muted-field-icon"
+                    size="icon-xs"
+                    aria-labelledby={`${id}-name`}
+                    aria-describedby={describedBy || undefined}
                   >
-                    <span className="flex min-w-0 flex-1">{header}</span>
-                  </CollapsibleTrigger>
-                </div>
+                    <ChevronRight
+                      className={cn(
+                        'size-4 transition-transform duration-150 motion-reduce:transition-none',
+                        open && 'rotate-90'
+                      )}
+                    />
+                  </Button>
+                </CollapsibleTrigger>
               )}
-              <div
-                data-provider-actions
-                className="absolute right-8 top-3 flex items-center gap-1 @max-[250px]/providers:right-5 @max-[250px]/providers:gap-0 empty:hidden @min-[596px]/providers:top-1/2 @min-[596px]/providers:-translate-y-1/2"
-              >
-                {headerAction}
-                {directory.controls(id)}
+              <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-foreground/[0.045]">
+                {icon}
               </div>
             </div>
-            <Collapse id={panelId} open={open} keepMounted>
-              <div className="@min-[440px]/providers:pl-6">
+            <div className="min-w-24 flex-1 @min-[560px]/providers:min-w-40">
+              <NameTag id={`${id}-name`} className="flex min-w-0 items-center gap-2">
+                <span className="min-w-0 text-sm leading-none font-medium [overflow-wrap:anywhere]">
+                  {title}
+                </span>
+                {count !== undefined && (
+                  <span className="inline-flex shrink-0 items-center gap-1 text-xs font-normal text-muted-foreground tabular-nums">
+                    <UsersRound
+                      className={query ? 'size-3 @max-[250px]/providers:hidden' : 'size-3'}
+                      aria-hidden="true"
+                    />
+                    <span aria-hidden={query ? true : undefined}>
+                      {query && matchedCount !== undefined ? `${matchedCount}/${count}` : count}
+                    </span>
+                    <span role="status" aria-atomic="true" className="sr-only">
+                      {query && matchedCount !== undefined
+                        ? `${name} · ${t('accounts.search.resultsStatus', '{{value0}} of {{value1}} accounts', { value0: matchedCount, value1: count })}`
+                        : null}
+                    </span>
+                  </span>
+                )}
+              </NameTag>
+              {summary && (
+                <div
+                  id={`${id}-summary`}
+                  title={summary}
+                  className="mt-1 truncate text-2xs text-muted-foreground"
+                >
+                  {summary}
+                </div>
+              )}
+            </div>
+            {usage && (
+              <div
+                id={`${id}-usage`}
+                className="flex min-w-0 justify-end text-muted-foreground @max-[560px]/providers:order-last @max-[560px]/providers:basis-full @max-[560px]/providers:justify-start @max-[560px]/providers:pl-18 @max-[280px]/providers:pl-0"
+              >
+                <AccountUsageSummary limits={usage} />
+              </div>
+            )}
+            <div
+              className={cn(
+                'flex shrink-0 items-center justify-end gap-2 empty:hidden',
+                !searching && '@min-[560px]/providers:min-w-14 @min-[560px]/providers:empty:flex'
+              )}
+            >
+              {headerAction}
+              {directory.controls(id)}
+            </div>
+          </div>
+          <Collapse id={panelId} open={open} keepMounted className="-mx-2">
+            <div className="px-2 pt-1 pb-3">
+              <div
+                className={cn(
+                  'ml-3 border-l border-border/75 pl-3.5',
+                  !searching && '@sm/providers:ml-11.5 @sm/providers:pl-6.5'
+                )}
+              >
                 {(description || action) && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 text-settings-detail text-muted-foreground">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 pb-3 text-settings-detail text-muted-foreground">
                     {description && <div className="min-w-0 flex-1 basis-60">{description}</div>}
                     {action}
                   </div>
                 )}
-                <ProviderName value={name}>{children}</ProviderName>
+                {/* Clips the first row's rule, as SettingsGroup does for a whole group. */}
+                <div className="-mb-1 flow-root overflow-y-clip pb-1">
+                  <div className="-mt-(--hairline)">
+                    <ProviderName value={name}>{children}</ProviderName>
+                  </div>
+                </div>
               </div>
-            </Collapse>
-          </div>
+            </div>
+          </Collapse>
         </div>
       </Collapse>
     </Collapsible>

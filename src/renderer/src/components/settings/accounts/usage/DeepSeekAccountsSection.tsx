@@ -91,12 +91,8 @@ export function DeepSeekAccountsSection({
       name="DeepSeek API"
       limits={deepseekRateLimits}
       configured={apiKeyConfigured || envKeyConfigured}
-      title={
-        <span className="flex items-center gap-2">
-          <AgentIcon agent="dsh" size={16} />
-          {t('auto.components.settings.DeepSeekAccountsSection.title', 'DeepSeek API')}
-        </span>
-      }
+      icon={<AgentIcon agent="dsh" size={16} />}
+      title={t('auto.components.settings.DeepSeekAccountsSection.title', 'DeepSeek API')}
       description={t(
         'auto.components.settings.DeepSeekAccountsSection.subtitle',
         'Track your DeepSeek API prepaid balance in the status bar and on mobile.'

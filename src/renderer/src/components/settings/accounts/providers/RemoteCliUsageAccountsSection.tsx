@@ -173,12 +173,8 @@ export function RemoteCliUsageAccountsSection({
       name={header.title}
       limits={usage}
       configured={signedIn}
-      title={
-        <span className="flex items-center gap-2">
-          <AgentIcon agent={meta.agent} size={16} />
-          {header.title}
-        </span>
-      }
+      icon={<AgentIcon agent={meta.agent} size={16} />}
+      title={header.title}
       description={header.description}
       action={
         <a

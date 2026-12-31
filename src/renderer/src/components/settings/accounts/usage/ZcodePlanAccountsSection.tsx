@@ -107,12 +107,8 @@ export function ZcodePlanAccountsSection({
       name="GLM Coding Plan ZCode"
       limits={usage}
       configured={apiKeyConfigured}
-      title={
-        <span className="flex items-center gap-2">
-          <AgentIcon agent="zcode" size={16} />
-          {t('auto.components.settings.ZcodePlanAccountsSection.title', 'GLM Coding Plan')}
-        </span>
-      }
+      icon={<AgentIcon agent="zcode" size={16} />}
+      title={t('auto.components.settings.ZcodePlanAccountsSection.title', 'GLM Coding Plan')}
       description={t(
         'auto.components.settings.ZcodePlanAccountsSection.subtitle',
         'Show GLM Coding Plan usage in the status bar with a Z.AI or Zhipu API key. No ZCode CLI required.'

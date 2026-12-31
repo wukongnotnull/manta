@@ -157,12 +157,8 @@ export function CopilotAccountsSection(): React.JSX.Element {
       name="GitHub Copilot"
       limits={copilotUsage}
       configured={signedIn}
-      title={
-        <span className="flex items-center gap-2">
-          <AgentIcon agent="copilot" size={16} />
-          {t('auto.components.settings.CopilotAccountsSection.title', 'GitHub Copilot')}
-        </span>
-      }
+      icon={<AgentIcon agent="copilot" size={16} />}
+      title={t('auto.components.settings.CopilotAccountsSection.title', 'GitHub Copilot')}
       description={t(
         'auto.components.settings.CopilotAccountsSection.subtitle',
         'Read credits from your local Copilot CLI login. Orca never uses or stores your GitHub token.'

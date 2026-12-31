@@ -23,12 +23,8 @@ export function renderGeminiAccountsSection(
       name="Gemini CLI"
       limits={model.geminiUsage}
       configured={settings.geminiCliOAuthEnabled}
-      title={
-        <span className="flex items-center gap-2">
-          <AgentIcon agent="gemini" size={16} />
-          {t('auto.components.settings.AccountsPane.0c64dc2a64', 'Gemini CLI (legacy)')}
-        </span>
-      }
+      icon={<AgentIcon agent="gemini" size={16} />}
+      title={t('auto.components.settings.AccountsPane.0c64dc2a64', 'Gemini CLI (legacy)')}
       description={t(
         'auto.components.settings.AccountsPane.973741a871',
         'Keep existing Gemini CLI sessions available. Gemini credentials do not sign you into Antigravity.'
