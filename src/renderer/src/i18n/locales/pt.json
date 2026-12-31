@@ -25107,8 +25107,8 @@
       "dismissDeliveryNotice": "Dispensar",
       "selection": {
         "quote": "Citar",
-        "reply": "Responder a {{name}}",
-        "send": "Enviar resposta",
+        "note": "Nota opcional",
+        "addFailed": "O campo de texto não está disponível. Tente novamente.",
         "add": "Adicionar à mensagem",
         "remove": "Remover citação"
       },

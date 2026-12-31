@@ -22976,8 +22976,8 @@
       "dismissDeliveryNotice": "关闭",
       "selection": {
         "quote": "引用",
-        "reply": "回复 {{name}}",
-        "send": "发送回复",
+        "note": "补充说明（可选）",
+        "addFailed": "主输入框暂不可用，请稍后重试。",
         "add": "添加到输入框",
         "remove": "移除引用"
       },

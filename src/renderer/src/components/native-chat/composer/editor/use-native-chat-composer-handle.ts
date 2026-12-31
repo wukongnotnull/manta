@@ -1,7 +1,3 @@
-import { dispatchNativeChatStructuredComposerText } from '../submit/native-chat-structured-composer-dispatch'
-import { completeNativeChatStructuredUserAction } from '../submit/native-chat-structured-user-action'
-import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
-import type { NativeChatStructuredComposerTransport } from '../submit/native-chat-structured-composer-transport'
 import { useCallback, useImperativeHandle, type ForwardedRef } from 'react'
 import type { ClipboardEventLike } from '../../paste/native-chat-clipboard-payload'
 import type { NativeChatComposerHandle } from '../native-chat-composer-types'
@@ -16,7 +12,6 @@ import { stripNativeChatAddedText } from '../controls/native-chat-hidden-charact
 
 type UseNativeChatComposerHandleArgs = Parameters<typeof useNativeChatTypedInsertion>[0] &
   Omit<UseNativeChatComposerPasteArgs, 'insertTypedText'> & {
-    quoteTransport?: NativeChatStructuredComposerTransport | null
     resend?: NativeChatComposerHandle['resend']
     /** A structured chat's editor while it shows this scope, where a long paste saved as a file lands. */
     pastedTextEditor: (() => NativeChatComposerInput | null) | null
@@ -91,7 +86,7 @@ export function useNativeChatComposerHandle(
     editorInput
   )
 
-  const { resend, agent, disabled, quoteTransport } = args
+  const { resend } = args
   useImperativeHandle(
     ref,
     () => ({
@@ -106,26 +101,6 @@ export function useNativeChatComposerHandle(
       },
       isComposing,
       focus,
-      agentLabel: agent ? formatAgentTypeLabel(agent) : undefined,
-      sendQuote: async (text) => {
-        const transport = quoteTransport
-        if (disabled || transport === null || transport?.sendOut || transport?.sendBlockedReason) {
-          return false
-        }
-        if (!transport) {
-          return resend?.(text, []) ?? false
-        }
-        const reveal = transport.captureAdmittedReveal?.() ?? transport.onSubmitted
-        const result = await dispatchNativeChatStructuredComposerText(transport, text)
-        if (result.accepted && agent) {
-          completeNativeChatStructuredUserAction(
-            agent,
-            transport,
-            result.revealsTranscript ? reveal : undefined
-          )
-        }
-        return result.accepted
-      },
       resend,
       insertTypedText,
       insertPastedText: insertPastedTextOrFile,
@@ -140,9 +115,6 @@ export function useNativeChatComposerHandle(
       textareaRef,
       isComposing,
       focus,
-      quoteTransport,
-      disabled,
-      agent,
       resend,
       insertTypedText,
       insertPastedTextOrFile,

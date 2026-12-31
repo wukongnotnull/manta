@@ -24229,8 +24229,8 @@
       "editDeliveryNotice": "Edit",
       "selection": {
         "quote": "Quote",
-        "reply": "Reply to {{name}}",
-        "send": "Send reply",
+        "note": "Add a note (optional)",
+        "addFailed": "The input is unavailable. Try again.",
         "add": "Add to prompt",
         "remove": "Remove quote"
       },

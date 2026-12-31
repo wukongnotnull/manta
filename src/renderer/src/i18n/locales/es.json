@@ -22636,8 +22636,8 @@
       "editDeliveryNotice": "Editar",
       "selection": {
         "quote": "Citar",
-        "reply": "Responder a {{name}}",
-        "send": "Enviar respuesta",
+        "note": "Nota opcional",
+        "addFailed": "El campo de texto no está disponible. Inténtalo de nuevo.",
         "add": "Añadir al mensaje",
         "remove": "Quitar cita"
       },

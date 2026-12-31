@@ -22698,8 +22698,8 @@
       "editDeliveryNotice": "編集",
       "selection": {
         "quote": "引用",
-        "reply": "{{name}} に返信",
-        "send": "返信を送信",
+        "note": "補足を入力（任意）",
+        "addFailed": "入力欄を使用できません。もう一度お試しください。",
         "add": "入力欄に追加",
         "remove": "引用を削除"
       },

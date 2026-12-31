@@ -23821,8 +23821,8 @@
       "editDeliveryNotice": "Bearbeiten",
       "selection": {
         "quote": "Zitieren",
-        "reply": "Antwort an {{name}}",
-        "send": "Antwort senden",
+        "note": "Notiz (optional)",
+        "addFailed": "Das Eingabefeld ist derzeit nicht verfügbar. Bitte erneut versuchen.",
         "add": "Zur Eingabe hinzufügen",
         "remove": "Zitat entfernen"
       },

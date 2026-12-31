@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { ArrowUp } from '@phosphor-icons/react'
+import { ArrowElbowDownLeft, Quotes, X } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { getScreenSubmitShortcutLabel } from '@/lib/keyboard/screen-submit-shortcut'
+import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { useTranslate } from '@/i18n/use-translate'
 import type { NativeChatQuoteTarget } from './NativeChatSelectionQuote'
 import type { QuoteRequest } from './SelectionAddToChatPopover'
@@ -57,20 +56,17 @@ export function SelectionActions({
 
 export function SelectionReply({
   request,
-  name,
   composerRef,
   close
 }: {
   request: QuoteRequest
-  name: string
   composerRef: RefObject<NativeChatQuoteTarget | null>
   close: () => void
 }): React.JSX.Element {
   const t = useTranslate()
   const [value, setValue] = useState('')
   const [failed, setFailed] = useState(false)
-  const [sending, setSending] = useState(false)
-  const busy = useRef(false)
+  const added = useRef(false)
   const input = useRef<HTMLTextAreaElement>(null)
   const anchor = useRef(request.anchor)
   useLayoutEffect(() => {
@@ -88,41 +84,21 @@ export function SelectionReply({
       }
     }
   }, [request.range])
-  const placeholder = t('components.native-chat.selection.reply', 'Reply to {{name}}', {
-    name
-  })
-  const sendLabel = t('components.native-chat.selection.send', 'Send reply')
-  const payload = () => quoteToken(request.messageId, request.text) + value
+  const placeholder = t('components.native-chat.selection.note', 'Add a note (optional)')
   const add = () => {
-    if (busy.current) {
+    if (added.current) {
       return
     }
-    if (!composerRef.current?.acceptsText()) {
+    const composer = composerRef.current
+    if (!composer?.acceptsText()) {
       setFailed(true)
       return
     }
-    busy.current = true
-    composerRef.current.appendText(payload())
+    // Appending focuses the composer, which can trigger onInteractOutside again.
+    added.current = true
+    const note = value.trim() ? value : ''
+    composer.appendText(quoteToken(request.messageId, request.text) + note)
     close()
-  }
-  const send = async () => {
-    if (busy.current || !value.trim()) {
-      return
-    }
-    busy.current = true
-    setSending(true)
-    try {
-      if (await composerRef.current?.sendQuote?.(payload())) {
-        close()
-        return
-      }
-    } catch {
-      // Keep the unsent reply in this box.
-    }
-    busy.current = false
-    setSending(false)
-    setFailed(true)
-    input.current?.focus()
   }
   return (
     <Popover open>
@@ -132,7 +108,8 @@ export function SelectionReply({
         sideOffset={8}
         collisionPadding={8}
         data-focus-behavior="page"
-        className="w-80 max-w-[calc(100vw-1rem)]"
+        aria-label={t('components.native-chat.selection.quote', 'Quote')}
+        className="scrollbar-sleek flex w-80 max-w-[calc(100vw-1rem)] flex-col gap-2 overflow-y-auto p-2 focus-within:border-ring/50"
         onCloseAutoFocus={(event) => event.preventDefault()}
         onOpenAutoFocus={(event) => {
           event.preventDefault()
@@ -140,33 +117,40 @@ export function SelectionReply({
         }}
         onEscapeKeyDown={(event) => {
           event.preventDefault()
-          if (!busy.current) {
-            close()
-          }
+          close()
         }}
         onInteractOutside={(event) => {
           event.preventDefault()
-          if (!busy.current) {
-            if (value.trim()) {
-              add()
-            } else {
-              close()
-            }
+          if (value.trim()) {
+            add()
+          } else {
+            close()
           }
         }}
       >
-        <div
-          className="my-1 truncate border-l-2 border-border pl-2 text-xs text-muted-foreground"
-          title={request.text}
-        >
-          {request.text}
+        <div className="flex items-start gap-1.5 rounded-lg bg-control-ghost-hover py-1.5 pr-1.5 pl-2">
+          <Quotes aria-hidden weight="fill" className="mt-0.5 size-4 shrink-0 text-brand-clay" />
+          <div
+            className="line-clamp-2 min-w-0 flex-1 text-xs leading-5 wrap-anywhere text-muted-foreground"
+            title={request.text}
+          >
+            {request.text}
+          </div>
+          <Button
+            type="button"
+            variant="ghost-muted"
+            size="icon-xxs"
+            aria-label={t('common.cancel', 'Cancel')}
+            onClick={close}
+          >
+            <X aria-hidden />
+          </Button>
         </div>
-        <div className="flex items-end gap-2">
-          <textarea
+        <div className="flex min-h-7 items-end gap-2 pl-1">
+          <ImeTextarea
             ref={input}
             rows={1}
-            readOnly={sending}
-            className="field-sizing-content max-h-40 min-h-7 min-w-0 flex-1 resize-none bg-transparent py-1 text-sm outline-none placeholder:text-muted-foreground"
+            className="scrollbar-sleek field-sizing-content max-h-40 min-w-0 flex-1 resize-none self-stretch overscroll-contain bg-transparent py-1 text-sm leading-5 outline-none placeholder:text-control-placeholder"
             placeholder={placeholder}
             aria-label={placeholder}
             value={value}
@@ -176,49 +160,23 @@ export function SelectionReply({
             }}
             onKeyDown={(event) => {
               event.stopPropagation()
-              if (
-                event.key !== 'Enter' ||
-                event.shiftKey ||
-                event.nativeEvent.isComposing ||
-                event.keyCode === 229
-              ) {
-                return
-              }
-              event.preventDefault()
-              if (event.metaKey || event.ctrlKey) {
-                void send()
-              } else {
+              if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault()
                 add()
               }
             }}
           />
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <span>
-                <Button
-                  aria-label={sendLabel}
-                  variant="ghost"
-                  size="icon-sm"
-                  disabled={sending || !value.trim()}
-                  onClick={() => void send()}
-                >
-                  <ArrowUp className="size-4" />
-                </Button>
-              </span>
-            </TooltipTrigger>
-            <TooltipContent side="top">
-              <div className="grid grid-cols-[1fr_auto] gap-x-3">
-                <span>{t('components.native-chat.selection.add', 'Add to prompt')}</span>
-                <kbd>↵</kbd>
-                <span>{sendLabel}</span>
-                <kbd>{getScreenSubmitShortcutLabel()}</kbd>
-              </div>
-            </TooltipContent>
-          </Tooltip>
+          <Button type="button" variant="composer-primary" size="sm" onClick={add}>
+            {t('components.native-chat.selection.add', 'Add to prompt')}
+            <ArrowElbowDownLeft aria-hidden className="size-3.5" />
+          </Button>
         </div>
         {failed && (
-          <div role="alert" className="text-xs text-destructive">
-            {t('components.native-chat.messageNotSent', 'Message not sent')}
+          <div role="alert" className="px-1 text-xs text-destructive">
+            {t(
+              'components.native-chat.selection.addFailed',
+              'The input is unavailable. Try again.'
+            )}
           </div>
         )}
       </PopoverContent>

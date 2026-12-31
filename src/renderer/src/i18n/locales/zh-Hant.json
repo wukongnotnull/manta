@@ -24049,8 +24049,8 @@
       "editDeliveryNotice": "編輯",
       "selection": {
         "quote": "引用",
-        "reply": "回覆 {{name}}",
-        "send": "傳送回覆",
+        "note": "補充說明（選填）",
+        "addFailed": "主輸入框暫時無法使用，請稍後再試。",
         "add": "加入輸入框",
         "remove": "移除引用"
       },

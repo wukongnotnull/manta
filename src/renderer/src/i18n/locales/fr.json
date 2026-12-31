@@ -23614,8 +23614,8 @@
       "editDeliveryNotice": "Modifier",
       "selection": {
         "quote": "Citer",
-        "reply": "Répondre à {{name}}",
-        "send": "Envoyer la réponse",
+        "note": "Note facultative",
+        "addFailed": "Le champ de saisie est indisponible. Réessayez.",
         "add": "Ajouter au message",
         "remove": "Retirer la citation"
       },

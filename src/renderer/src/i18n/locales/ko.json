@@ -22713,8 +22713,8 @@
       "editDeliveryNotice": "편집",
       "selection": {
         "quote": "인용",
-        "reply": "{{name}}에게 답장",
-        "send": "답장 보내기",
+        "note": "메모 추가(선택 사항)",
+        "addFailed": "입력창을 사용할 수 없습니다. 다시 시도해 주세요.",
         "add": "입력창에 추가",
         "remove": "인용 삭제"
       },

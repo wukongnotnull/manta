@@ -23805,8 +23805,8 @@
       "dismissDeliveryNotice": "Kapat",
       "selection": {
         "quote": "Alıntıla",
-        "reply": "{{name}} için yanıt",
-        "send": "Yanıtı gönder",
+        "note": "Not ekle (isteğe bağlı)",
+        "addFailed": "Giriş alanı kullanılamıyor. Tekrar deneyin.",
         "add": "İsteme ekle",
         "remove": "Alıntıyı kaldır"
       },

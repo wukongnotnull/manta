@@ -22,10 +22,7 @@ function copyTranscriptSelectionOnSelect(root: HTMLElement): void {
 }
 
 /** A box a selection is quoted into: chat's composer, or an item's comment box. */
-export type NativeChatQuoteTarget = Pick<
-  NativeChatComposerHandle,
-  'acceptsText' | 'appendText' | 'agentLabel' | 'sendQuote'
->
+export type NativeChatQuoteTarget = Pick<NativeChatComposerHandle, 'acceptsText' | 'appendText'>
 
 /** The quote target of a box built on chat's composer. */
 export function composerQuoteTarget(
@@ -48,27 +45,16 @@ export function NativeChatSelectionQuote({
   composerRef: RefObject<NativeChatQuoteTarget | null>
   enabled: boolean
 }): React.JSX.Element {
-  const [reply, setReply] = useState<{ request: QuoteRequest; name: string } | null>(null)
+  const [reply, setReply] = useState<QuoteRequest | null>(null)
   if (reply && chat) {
-    return (
-      <SelectionReply
-        request={reply.request}
-        name={reply.name}
-        composerRef={composerRef}
-        close={() => setReply(null)}
-      />
-    )
+    return <SelectionReply request={reply} composerRef={composerRef} close={() => setReply(null)} />
   }
   return (
     <SelectionAddToChatPopover
       renderActions={
         chat
           ? (request, close) => (
-              <SelectionActions
-                request={request}
-                close={close}
-                reply={() => setReply({ request, name: composerRef.current?.agentLabel ?? '' })}
-              />
+              <SelectionActions request={request} close={close} reply={() => setReply(request)} />
             )
           : undefined
       }
