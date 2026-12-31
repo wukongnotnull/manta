@@ -1286,7 +1286,6 @@
     "breadcrumb": {
       "back": "返回{{label}}",
       "settings": "设置",
-      "label": "设置导航路径",
       "close": "关闭设置"
     },
     "search": {
@@ -1411,7 +1410,6 @@
       "connectorsDescription": "人们可以通过这些渠道联系你的 bots",
       "noSlackWorkspaces": "还没有 Slack 工作区",
       "comingSoon": "即将推出",
-      "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "无法保存文件",
       "title": "Bots",
       "description": "你的 AI 队友，拥有名字、记忆和自动化",

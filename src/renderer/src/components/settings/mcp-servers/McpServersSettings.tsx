@@ -1,6 +1,5 @@
 // Settings › MCP servers on the picked host: its list, or one server's page. A host that doesn't serve
 // MCP servers (an older Orca, or one with them off) or is offline says so instead.
-import { SettingsSubpageHeading } from '@/components/settings/navigation/SettingsBackButton'
 import React, { useCallback } from 'react'
 import { Spinner as Loader2, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
@@ -38,27 +37,17 @@ export function McpServersSettings({
   )
   const back = useCallback(() => onSubPage(null), [onSubPage])
 
-  const heading = subPage ? (
-    <SettingsSubpageHeading
-      label={t('settings.mcpServers.backToList', 'Back to MCP servers')}
-      onBack={back}
-    />
-  ) : null
   if (support === 'checking') {
     return (
-      <>
-        {heading}
-        <div className="flex items-center gap-2 px-1 text-sm text-muted-foreground" role="status">
-          <Loader2 className="size-4 animate-spin" />
-          <span>{t('settings.mcpServers.loading', 'Reading MCP servers…')}</span>
-        </div>
-      </>
+      <div className="flex items-center gap-2 px-1 text-sm text-muted-foreground" role="status">
+        <Loader2 className="size-4 animate-spin" />
+        <span>{t('settings.mcpServers.loading', 'Reading MCP servers…')}</span>
+      </div>
     )
   }
   if (support === 'unreachable') {
     return (
       <div className="space-y-3 px-1" role="status">
-        {heading}
         <p className="text-sm text-muted-foreground">
           {t(
             'settings.mcpServers.unreachable',
@@ -78,7 +67,6 @@ export function McpServersSettings({
   if (support !== 'supported') {
     return (
       <div className="space-y-3 px-1" role="status">
-        {heading}
         <p className="text-sm text-muted-foreground">
           {t('settings.mcpServers.unsupported', 'MCP servers aren’t available on {{host}}.', {
             host: hostName

@@ -976,7 +976,6 @@
     "breadcrumb": {
       "back": "Volver a {{label}}",
       "settings": "Ajustes",
-      "label": "Ruta de navegación de Ajustes",
       "close": "Cerrar ajustes"
     },
     "search": {
@@ -1189,7 +1188,6 @@
       "connectorsDescription": "Dónde pueden contactar con tus bots.",
       "noSlackWorkspaces": "Aún no hay espacios de trabajo de Slack",
       "comingSoon": "Próximamente",
-      "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "No se pudo guardar el archivo",
       "title": "Bots",
       "description": "Tu compañero de IA con nombre, memoria y automatizaciones.",

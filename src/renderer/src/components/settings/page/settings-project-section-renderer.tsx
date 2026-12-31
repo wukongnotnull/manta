@@ -77,16 +77,6 @@ export function renderProjectSettingsSections(
           <SettingsSection
             key={repoSectionId}
             id={repoSectionId}
-            back={
-              subPage
-                ? {
-                    label: t('settings.breadcrumb.back', 'Back to {{label}}', {
-                      label: projectTitle
-                    }),
-                    onBack: () => model.setProjectSubPage(null)
-                  }
-                : undefined
-            }
             title={
               subPage ? (
                 getProjectSubPageTitle(subPage, t)

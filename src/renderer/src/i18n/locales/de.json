@@ -2180,7 +2180,6 @@
     "breadcrumb": {
       "back": "Zurück zu {{label}}",
       "settings": "Einstellungen",
-      "label": "Breadcrumb der Einstellungen",
       "close": "Einstellungen schließen"
     },
     "search": {
@@ -2389,7 +2388,6 @@
       "connectorsDescription": "Wo Menschen deine Bots erreichen können.",
       "noSlackWorkspaces": "Noch keine Slack-Workspaces",
       "comingSoon": "Demnächst verfügbar",
-      "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "Die Datei konnte nicht gespeichert werden",
       "title": "Bots",
       "description": "Dein KI-Teammitglied mit Namen, Gedächtnis und Automatisierungen.",

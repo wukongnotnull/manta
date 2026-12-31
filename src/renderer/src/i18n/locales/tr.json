@@ -2473,7 +2473,6 @@
       "connectorsDescription": "İnsanların botlarınıza ulaşabileceği yerler.",
       "noSlackWorkspaces": "Henüz Slack çalışma alanı yok",
       "comingSoon": "Yakında",
-      "pageTitle": "Botlar > {{name}}",
       "fileSaveFailed": "Dosya kaydedilemedi",
       "title": "Botlar",
       "description": "Adı, hafızası ve otomasyonları olan yapay zekâ ekip arkadaşınız.",
@@ -2725,7 +2724,6 @@
     "breadcrumb": {
       "back": "{{label}} sayfasına dön",
       "settings": "Ayarlar",
-      "label": "Ayarlar gezinme yolu",
       "close": "Ayarları kapat"
     },
     "search": {

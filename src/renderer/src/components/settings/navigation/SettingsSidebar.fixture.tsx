@@ -104,7 +104,6 @@ function SidebarShell({
       <div className="flex min-w-0 flex-1 flex-col bg-background">
         <SettingsHeader
           title={sections.find(({ id }) => id === activeSectionId)?.title ?? 'Settings'}
-          onParent={() => {}}
           onClose={() => {}}
         />
         <div className="flex-1 p-5 text-xs text-muted-foreground">Sample settings pane content</div>

@@ -1,4 +1,3 @@
-import { SettingsBackButton } from '../navigation/SettingsBackButton'
 import type React from 'react'
 import { createContext, useContext } from 'react'
 import { cn } from '@/lib/class-names'
@@ -23,7 +22,6 @@ type SettingsSectionProps = {
   children?: React.ReactNode
   className?: string
   bodyClassName?: string
-  back?: React.ComponentProps<typeof SettingsBackButton>
   badge?: string
   badgeAccessory?: React.ReactNode
   forceVisible?: boolean
@@ -47,7 +45,6 @@ export function SettingsSection({
   children,
   className,
   bodyClassName,
-  back,
   badge,
   badgeAccessory,
   forceVisible = false,
@@ -92,8 +89,7 @@ export function SettingsSection({
       {hidePageTitle ? null : badgeAccessory}
     </h2>
   )
-  const showPageChrome =
-    !hideHeader && (!hidePageTitle || Boolean(back || headerAction || badgeAccessory))
+  const showPageChrome = !hideHeader && (!hidePageTitle || Boolean(headerAction || badgeAccessory))
   return (
     <section
       id={id}
@@ -127,14 +123,7 @@ export function SettingsSection({
                 : 'space-y-1'
             )}
           >
-            {back || !hidePageTitle ? (
-              <div className="flex min-w-0 items-center gap-2">
-                {back ? <SettingsBackButton {...back} /> : null}
-                {hidePageTitle ? badgeAccessory : heading}
-              </div>
-            ) : (
-              badgeAccessory
-            )}
+            {hidePageTitle ? badgeAccessory : heading}
             {!hidePageTitle && description ? (
               <p
                 className={cn(

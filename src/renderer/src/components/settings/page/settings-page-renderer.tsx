@@ -10,7 +10,7 @@ import type { SettingsPageRow } from '../navigation/settings-pages'
 import { SelectDropDownProvider } from '../../ui/select'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 
-import { SettingsHeader } from '../navigation/SettingsHeader'
+import { SettingsHeader, type SettingsSubPage } from '../navigation/SettingsHeader'
 import { getGeneralSubPageTitle } from '../general/general-sub-pages'
 import { getProjectSubPageTitle } from '../repository/project/ProjectSettingsHub'
 import {
@@ -235,6 +235,36 @@ function SettingsPageTabs({
   )
 }
 
+function getSettingsSubPage(
+  { model, actions }: SettingsRenderContext,
+  t: Translate
+): SettingsSubPage | undefined {
+  if (model.activeSectionId === 'general' && model.generalSubPage) {
+    return {
+      title: getGeneralSubPageTitle(model.generalSubPage, t),
+      onBack: () => void actions.scrollToSection('general')
+    }
+  }
+  if (model.activeSectionId === 'mcp-servers' && model.mcpServerSubPage) {
+    return {
+      title: model.mcpServerSubPage.title,
+      backLabel: t('settings.mcpServers.backToList', 'Back to MCP servers'),
+      onBack: () => model.setMcpServerSubPage(null)
+    }
+  }
+  if (
+    model.activeSectionId.startsWith('repo-') &&
+    model.projectSubPage &&
+    !model.settingsSearchQuery.trim()
+  ) {
+    return {
+      title: getProjectSubPageTitle(model.projectSubPage, t),
+      onBack: () => model.setProjectSubPage(null)
+    }
+  }
+  return undefined
+}
+
 export function renderSettingsPage(
   context: SettingsRenderContext,
   t: Translate = translate
@@ -283,36 +313,13 @@ export function renderSettingsPage(
             ) : null
           }
           title={
-            // A bot's page is under Bots; its view draws its own crumb below.
             (botIdFromSettingsSectionId(model.activeSectionId) !== null
               ? t('settings.bots.title', 'Bots')
               : (view.activePageRow?.title ??
                 navigation.navSections.find((section) => section.id === model.activeSectionId)
                   ?.title)) ?? t('settings.breadcrumb.settings', 'Settings')
           }
-          subPageTitle={
-            model.settingsSearchQuery.trim()
-              ? undefined
-              : model.activeSectionId === 'general' && model.generalSubPage
-                ? getGeneralSubPageTitle(model.generalSubPage, t)
-                : model.activeSectionId === 'mcp-servers' && model.mcpServerSubPage
-                  ? model.mcpServerSubPage.title
-                  : model.activeSectionId.startsWith('repo-') && model.projectSubPage
-                    ? getProjectSubPageTitle(model.projectSubPage, t)
-                    : undefined
-          }
-          onRoot={
-            model.activeSectionId !== 'general' || model.generalSubPage !== null
-              ? () => void actions.scrollToSection('general')
-              : undefined
-          }
-          onParent={() =>
-            model.activeSectionId === 'mcp-servers'
-              ? model.setMcpServerSubPage(null)
-              : model.activeSectionId.startsWith('repo-')
-                ? model.setProjectSubPage(null)
-                : void actions.scrollToSection('general')
-          }
+          subPage={getSettingsSubPage(context, t)}
           onClose={interactions.closeSettingsPageWithPromptGuard}
           hostPicker={renderSettingsHeaderHostPicker(context)}
         />

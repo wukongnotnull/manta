@@ -40,7 +40,7 @@ type SettingsSidebarProps = {
   revealRequestTick?: number
   settings: GlobalSettings | null
   pageGroups: readonly SettingsSidebarPageGroup[]
-  /** All pages for search breadcrumbs. */
+  /** Page names used in search results. */
   pageRows: readonly SettingsSidebarPage[]
   repoSections: SettingsProjectNavSection[]
   projectTree: readonly SettingsProjectTreeNode[]

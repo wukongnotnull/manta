@@ -3074,7 +3074,6 @@
     "breadcrumb": {
       "back": "Voltar para {{label}}",
       "settings": "Configurações",
-      "label": "Trilha de navegação das configurações",
       "close": "Fechar configurações"
     },
     "search": {
@@ -3654,7 +3653,6 @@
       "connectorsDescription": "Onde as pessoas podem falar com seus bots.",
       "noSlackWorkspaces": "Nenhum workspace do Slack ainda",
       "comingSoon": "Em breve",
-      "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "Não foi possível salvar o arquivo",
       "title": "Bots",
       "description": "Seu colega de equipe de IA, com nome, memória e automações.",

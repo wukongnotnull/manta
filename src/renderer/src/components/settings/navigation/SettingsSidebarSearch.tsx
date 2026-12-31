@@ -182,7 +182,7 @@ export function SettingsSearchResultsList({
             const sectionTitle = result.section.tabTitle ?? result.section.title
             const sectionLabel =
               pageTitle && pageTitle !== sectionTitle
-                ? `${pageTitle} › ${sectionTitle}`
+                ? `${pageTitle} · ${sectionTitle}`
                 : sectionTitle
             const contextLabel = result.isPane
               ? repoSection || result.section.group === 'repositories'

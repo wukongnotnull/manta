@@ -2291,7 +2291,6 @@
       "connectorsDescription": "Where people can reach your bots.",
       "noSlackWorkspaces": "No Slack workspaces yet",
       "comingSoon": "Coming soon",
-      "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "Couldn't save the file",
       "title": "Bots",
       "description": "Your AI teammate with a name, memory and automations.",
@@ -2647,7 +2646,6 @@
     "breadcrumb": {
       "back": "Back to {{label}}",
       "settings": "Settings",
-      "label": "Settings breadcrumb",
       "close": "Close settings"
     },
     "search": {

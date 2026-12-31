@@ -2120,7 +2120,6 @@
       "connectorsDescription": "大家可以透過哪些方式聯絡你的機器人。",
       "noSlackWorkspaces": "還沒有 Slack 工作區",
       "comingSoon": "即將推出",
-      "pageTitle": "機器人 > {{name}}",
       "fileSaveFailed": "無法儲存檔案",
       "title": "Bots",
       "description": "你的 AI 隊友，有名字、有記憶，也有自動化。",
@@ -2426,7 +2425,6 @@
     "breadcrumb": {
       "back": "返回{{label}}",
       "settings": "設定",
-      "label": "設定階層導覽",
       "close": "關閉設定"
     },
     "search": {

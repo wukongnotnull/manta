@@ -1139,7 +1139,6 @@
     "breadcrumb": {
       "back": "{{label}}に戻る",
       "settings": "設定",
-      "label": "設定のパンくずリスト",
       "close": "設定を閉じる"
     },
     "search": {
@@ -1348,7 +1347,6 @@
       "connectorsDescription": "ボットに連絡できる場所です。",
       "noSlackWorkspaces": "Slack ワークスペースはまだありません",
       "comingSoon": "近日公開",
-      "pageTitle": "ボット > {{name}}",
       "fileSaveFailed": "ファイルを保存できませんでした",
       "title": "Bots",
       "description": "名前、メモリー、オートメーションを持つ、あなたの AI チームメイトです。",

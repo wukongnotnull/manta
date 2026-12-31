@@ -1148,7 +1148,6 @@
       "connectorsDescription": "사람들이 내 봇에게 연락할 수 있는 곳입니다.",
       "noSlackWorkspaces": "아직 Slack 워크스페이스 없음",
       "comingSoon": "출시 예정",
-      "pageTitle": "봇 > {{name}}",
       "fileSaveFailed": "파일을 저장하지 못함",
       "title": "Bots",
       "description": "이름, 메모리, 자동화를 갖춘 나의 AI 팀원입니다.",
@@ -1454,7 +1453,6 @@
     "breadcrumb": {
       "back": "{{label}}(으)로 돌아가기",
       "settings": "설정",
-      "label": "설정 이동 경로",
       "close": "설정 닫기"
     },
     "search": {

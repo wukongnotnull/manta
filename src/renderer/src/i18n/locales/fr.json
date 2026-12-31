@@ -1605,7 +1605,6 @@
     "breadcrumb": {
       "back": "Retour à {{label}}",
       "settings": "Paramètres",
-      "label": "Fil d'Ariane des paramètres",
       "close": "Fermer les paramètres"
     },
     "search": {
@@ -1958,7 +1957,6 @@
       "connectorsDescription": "Où les gens peuvent joindre vos bots.",
       "noSlackWorkspaces": "Aucun espace de travail Slack pour l'instant",
       "comingSoon": "Bientôt disponible",
-      "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "Impossible d'enregistrer le fichier",
       "title": "Bots",
       "description": "Votre coéquipier IA avec un nom, une mémoire et des automatisations.",

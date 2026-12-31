@@ -37,10 +37,9 @@ import { SettingsControlsOffContext } from './BotSettingsRows'
 import { BotSettingsSubpage } from './BotSettingsSubpage'
 import { useBotPicturePaste } from './use-bot-picture-paste'
 
-/** Where a crumb goes: the settings root, or out of the view as Back from the root does. */
-type CrumbTarget = 'root' | 'exit'
+type BackTarget = 'root' | 'exit'
 
-function Crumb({
+function BotSettingsHeading({
   bot,
   page,
   host,
@@ -49,66 +48,59 @@ function Crumb({
   bot: Bot
   page: BotSettingsPage | null
   host: BotSettingsHost
-  go: (to: CrumbTarget) => void
+  go: (to: BackTarget) => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const settings = t('bots.panel.settings.title', 'Settings')
   const back = page
     ? t('bots.settingsView.backToSettings', 'Back to Settings')
     : host === 'panel'
       ? t('bots.settingsView.backToItems', 'Back to Home')
       : t('bots.settingsView.backToBots', 'Back to Bots')
+  const onBack = (): void => go(page ? 'root' : 'exit')
+  if (host === 'page') {
+    return (
+      <SettingsSubpageHeading
+        title={page ? botSettingsPageTitle(page) : bot.name}
+        label={back}
+        onBack={onBack}
+      />
+    )
+  }
+  const settings = t('bots.panel.settings.title', 'Settings')
   const sep = (
     <span aria-hidden className="shrink-0 text-muted-foreground">
       /
     </span>
   )
   return (
-    <>
-      {' '}
-      <nav
-        aria-label={t('bots.settingsView.crumb', 'Bot settings')}
-        className={cn(
-          'flex h-11 min-w-0 shrink-0 items-center gap-1 text-[13px]',
-          host === 'panel' ? 'border-b border-border pr-2.5 pl-1.5' : null
-        )}
-      >
-        {host === 'panel' ? (
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            aria-label={back}
-            title={back}
-            onClick={() => go(page ? 'root' : 'exit')}
+    <nav
+      aria-label={t('bots.settingsView.crumb', 'Bot settings')}
+      className="flex h-11 min-w-0 shrink-0 items-center gap-1 border-b border-border pr-2.5 pl-1.5 text-[13px]"
+    >
+      <Button variant="ghost" size="icon-sm" aria-label={back} title={back} onClick={onBack}>
+        <ChevronLeft />
+      </Button>
+      <BreadcrumbButton onClick={() => go('exit')}>{bot.name}</BreadcrumbButton>
+      {sep}
+      {page ? (
+        <>
+          <BreadcrumbButton
+            className="shrink-0 @max-[300px]/settings-view:hidden"
+            onClick={() => go('root')}
           >
-            <ChevronLeft />
-          </Button>
-        ) : null}
-        <BreadcrumbButton onClick={() => go('exit')}>{bot.name}</BreadcrumbButton>
-        {sep}
-        {page ? (
-          <>
-            <BreadcrumbButton
-              className="shrink-0 @max-[300px]/settings-view:hidden"
-              onClick={() => go('root')}
-            >
-              {settings}
-            </BreadcrumbButton>
-            <span className="contents @max-[300px]/settings-view:hidden">{sep}</span>
-            <span aria-current="page" className="shrink-0 font-semibold whitespace-nowrap">
-              {botSettingsPageTitle(page)}
-            </span>
-          </>
-        ) : (
-          <span aria-current="page" className="shrink-0 font-semibold">
             {settings}
+          </BreadcrumbButton>
+          <span className="contents @max-[300px]/settings-view:hidden">{sep}</span>
+          <span aria-current="page" className="shrink-0 font-semibold whitespace-nowrap">
+            {botSettingsPageTitle(page)}
           </span>
-        )}
-      </nav>
-      {host === 'page' ? (
-        <SettingsSubpageHeading label={back} onBack={() => go(page ? 'root' : 'exit')} />
-      ) : null}
-    </>
+        </>
+      ) : (
+        <span aria-current="page" className="shrink-0 font-semibold">
+          {settings}
+        </span>
+      )}
+    </nav>
   )
 }
 
@@ -185,7 +177,7 @@ export function BotSettingsView({
   }
   // Resolves false when the open subpage's guard kept the view where it is.
   const go = useCallback(
-    async (to: CrumbTarget): Promise<boolean> => {
+    async (to: BackTarget): Promise<boolean> => {
       if (page && !(await guards.ask())) {
         return false
       }
@@ -281,7 +273,7 @@ export function BotSettingsView({
           host === 'panel' ? 'min-h-0 flex-1' : 'mx-auto w-full max-w-[680px]'
         )}
       >
-        <Crumb bot={bot} page={page} host={host} go={(to) => void go(to)} />
+        <BotSettingsHeading bot={bot} page={page} host={host} go={(to) => void go(to)} />
         <div
           data-settings-screen=""
           role="region"

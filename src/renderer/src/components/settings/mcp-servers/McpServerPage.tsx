@@ -1,6 +1,5 @@
 // Settings › MCP servers › one server: its sign-in or connection status, its own details, which
 // agents and workspaces get it, and Remove. A plugin's server keeps its details and stays; its switches still work.
-import { SettingsBackButton, SettingsSubpageHeading } from '../navigation/SettingsBackButton'
 import React, { useEffect, useRef, useState } from 'react'
 import { DotsThree, Spinner, SignOut, ArrowClockwise, Trash } from '@phosphor-icons/react'
 import { toast } from 'sonner'
@@ -192,7 +191,7 @@ export function McpServerPage({
   serverId: string
   /** Opened from the list's Enter key action: go to Headers once the details load. */
   enterKey?: boolean
-  /** The breadcrumb's name once the server is read. */
+  /** The page title once the server is read. */
   onTitle: (title: string) => void
   /** Back to the list: the server is gone, or was removed here. */
   onBack: () => void
@@ -233,11 +232,9 @@ export function McpServerPage({
     }
   }, [gone, onBack])
 
-  const backLabel = t('settings.mcpServers.backToList', 'Back to MCP servers')
   if (!server || !list) {
     return (
       <div className="space-y-3 px-1" role="status">
-        <SettingsSubpageHeading label={backLabel} onBack={onBack} />
         {error ? (
           <>
             <p className="text-sm text-destructive">{error}</p>
@@ -314,7 +311,6 @@ export function McpServerPage({
         </div>
       ) : null}
       <div className="flex items-center gap-4 pb-2">
-        <SettingsBackButton label={backLabel} onBack={onBack} />
         <BotToolLogo name={server.name} detail={server.detail} size="lg" />
         <p
           className="min-w-0 truncate font-mono text-xs text-muted-foreground"
