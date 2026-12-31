@@ -269,7 +269,7 @@ export const CARD_IDENTITY_PARTS = {
     ) : null
   ),
   RepoChip: part(['hasHoverDetails'], (props, _children, card) =>
-    card.repo ? (
+    card.repo?.repoIcon ? (
       <WorktreeCardRepoChip
         repo={card.repo}
         card={card}
@@ -329,7 +329,7 @@ export const CARD_IDENTITY_PARTS = {
     />
   )),
   MetaRepoBadge: part(['hasHoverDetails'], (props, _children, card) =>
-    card.repo ? (
+    card.repo?.repoIcon ? (
       <WorktreeCardRepoChip
         repo={card.repo}
         card={card}

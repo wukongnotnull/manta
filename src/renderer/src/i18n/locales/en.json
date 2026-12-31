@@ -3505,6 +3505,8 @@
         "repositories": "repositories",
         "folders": "folders"
       },
+      "addIcon": "Add icon",
+      "noIcon": "No icon",
       "iconSaveFailed": "Could not save the project icon.",
       "renameFailed": "Could not rename the project.",
       "rename": "Rename {{name}}",

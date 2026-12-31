@@ -3388,6 +3388,8 @@
         "repositories": "存放庫",
         "folders": "資料夾"
       },
+      "addIcon": "新增圖示",
+      "noIcon": "無圖示",
       "iconSaveFailed": "無法儲存專案圖示",
       "renameFailed": "無法重新命名專案",
       "rename": "重新命名「{{name}}」",

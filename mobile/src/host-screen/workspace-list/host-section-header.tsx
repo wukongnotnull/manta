@@ -36,9 +36,9 @@ export const HostSectionHeader = memo(function HostSectionHeader(props: {
   const icon =
     props.icon === 'pin' ? (
       <Pin size={12} color={colors.textMuted} />
-    ) : props.groupByRepo && !props.isProjectGroup ? (
+    ) : props.groupByRepo && !props.isProjectGroup && props.repoLook?.icon ? (
       <MobileRepoIcon
-        repoIcon={props.repoLook?.icon ?? null}
+        repoIcon={props.repoLook.icon}
         size={14}
         color={props.repoLook?.color ?? colors.textSecondary}
       />

@@ -2284,6 +2284,8 @@
         "repositories": "저장소",
         "folders": "폴더"
       },
+      "addIcon": "아이콘 추가",
+      "noIcon": "아이콘 없음",
       "iconSaveFailed": "프로젝트 아이콘을 저장하지 못했습니다.",
       "renameFailed": "프로젝트 이름을 변경하지 못했습니다.",
       "rename": "{{name}} 이름 바꾸기",

@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { useMediaQuery } from '@/hooks/use-media-query'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 
 const ProjectPeek = lazy(() =>
@@ -59,6 +60,8 @@ export function ProjectPeekPopover({
   children: React.ReactElement
   onOpenChange?: (open: boolean) => void
 }): React.JSX.Element {
+  const narrow = useMediaQuery('(max-width: 639px)')
+  const short = useMediaQuery('(max-height: 560px)')
   const [open, setOpenState] = React.useState(false)
   const setOpen = React.useCallback(
     (next: boolean) => {
@@ -108,9 +111,10 @@ export function ProjectPeekPopover({
       </PopoverTrigger>
       <PopoverContent
         ref={contentRef}
-        side="right"
+        side={narrow ? 'bottom' : 'right'}
         align="start"
         sideOffset={8}
+        scrollable={short}
         className="w-[296px] max-w-[calc(100vw-2rem)]"
         // Why: marks the popover as a row control so a host card's details hover stands down while it's used.
         data-activity-thread-control=""

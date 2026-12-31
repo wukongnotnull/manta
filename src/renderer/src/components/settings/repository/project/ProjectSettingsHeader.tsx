@@ -183,31 +183,40 @@ export function ProjectSettingsHeader({
   const t = useTranslate()
   const [open, setOpen] = useState(false)
   const reveal = useSettingsTargetReveal<HTMLButtonElement>(() => setOpen(true))
-  const iconLabel = t('auto.components.sidebar.WorktreeList.e82d3589a1', 'Change Project Icon')
+  const iconLabel = repo.repoIcon
+    ? t('auto.components.sidebar.WorktreeList.e82d3589a1', 'Change Project Icon')
+    : t('settings.project.addIcon', 'Add icon')
+  const name = <ProjectName repo={repo} updateRepo={updateRepo} label={entries.displayName.title} />
   return (
-    <div className="-mx-2 flex min-w-0 items-center gap-1">
+    <div className="-mr-2 flex min-w-0 items-center gap-1">
+      {repo.repoIcon ? null : name}
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
             id={getRepositoryIconSectionId(repo.id)}
             ref={reveal}
             type="button"
-            variant="ghost"
-            size="icon"
+            variant={repo.repoIcon ? 'ghost' : 'ghost-muted'}
+            size={repo.repoIcon ? 'icon' : 'menu'}
+            className={repo.repoIcon ? '-ml-2' : undefined}
             data-settings-search-title={entries.icon.title}
             aria-label={iconLabel}
             title={iconLabel}
           >
-            <RepoIconGlyph
-              repoIcon={repo.repoIcon}
-              color={repo.badgeColor}
-              className="size-5"
-              iconClassName="size-5"
-            />
+            {repo.repoIcon ? (
+              <RepoIconGlyph
+                repoIcon={repo.repoIcon}
+                color={repo.badgeColor}
+                className="size-5"
+                iconClassName="size-5"
+              />
+            ) : (
+              iconLabel
+            )}
           </Button>
         </PopoverTrigger>
         <PopoverContent
-          align="start"
+          align={repo.repoIcon ? 'start' : 'end'}
           className="w-56 max-w-[calc(100vw-2rem)]"
           aria-label={entries.icon.title}
         >
@@ -220,7 +229,7 @@ export function ProjectSettingsHeader({
           </div>
         </PopoverContent>
       </Popover>
-      <ProjectName repo={repo} updateRepo={updateRepo} label={entries.displayName.title} />
+      {repo.repoIcon ? name : null}
       <ProjectVisibilityMenu repo={repo} entry={entries.sidebarVisibility} />
     </div>
   )

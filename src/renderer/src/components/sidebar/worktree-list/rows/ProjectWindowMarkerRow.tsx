@@ -288,22 +288,24 @@ export const ProjectWindowMarkerRowView = React.memo(function ProjectWindowMarke
           }}
         >
           <div className="flex min-w-0 items-center gap-1.5">
-            <div
-              data-window-marker-avatar=""
-              className="flex size-4 shrink-0 items-center justify-center rounded-[4px] text-muted-foreground"
-            >
-              {row.repo?.badgeColor ? (
-                <RepoMark repo={row.repo} size="md" />
-              ) : row.repo ? (
-                <RepoIconGlyph
-                  repoIcon={row.repo.repoIcon}
-                  className="size-4"
-                  iconClassName="size-3.5"
-                />
-              ) : (
-                <FolderTree className="size-3" aria-hidden="true" />
-              )}
-            </div>
+            {!row.repo || row.repo.repoIcon ? (
+              <div
+                data-window-marker-avatar=""
+                className="flex size-4 shrink-0 items-center justify-center rounded-[4px] text-muted-foreground"
+              >
+                {row.repo?.badgeColor ? (
+                  <RepoMark repo={row.repo} size="md" />
+                ) : row.repo ? (
+                  <RepoIconGlyph
+                    repoIcon={row.repo.repoIcon}
+                    className="size-4"
+                    iconClassName="size-3.5"
+                  />
+                ) : (
+                  <FolderTree className="size-3" aria-hidden="true" />
+                )}
+              </div>
+            ) : null}
             <div className="flex min-w-0 flex-1 items-center gap-1">
               <span className="truncate text-[13px] font-normal leading-4">{row.label}</span>
               {row.hostContextLabel ? (

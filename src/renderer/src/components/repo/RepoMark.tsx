@@ -30,13 +30,16 @@ function appearancesFor(repos: readonly Repo[]): Map<string, RepoMarkAppearance>
   return appearances
 }
 
-export function useRepoMarkAppearance(repo: RepoMarkRepo): RepoMarkAppearance {
+export function useRepoMarkAppearance(repo: RepoMarkRepo): RepoMarkAppearance | null {
   const repos = useAppStoreKey('repos')
+  if (!repo.repoIcon) {
+    return null
+  }
   return (
     appearancesFor(repos).get(repoMarkKey(repo)) ??
     // A repo not in the catalog yet (e.g. mid-add) resolves on its own.
     resolveRepoMarkAppearances([repo]).get(repoMarkKey(repo)) ?? {
-      icon: repo.repoIcon ?? { type: 'letters', text: '?' },
+      icon: repo.repoIcon,
       color: resolveRepoBadgeColor(repo.badgeColor)
     }
   )
@@ -145,7 +148,9 @@ export function RepoMark({
   repo: RepoMarkRepo
   size?: keyof typeof MARK_SIZES
   className?: string
-}): React.JSX.Element {
+}): React.JSX.Element | null {
   const appearance = useRepoMarkAppearance(repo)
-  return <RepoMarkView appearance={appearance} size={size} className={className} />
+  return appearance ? (
+    <RepoMarkView appearance={appearance} size={size} className={className} />
+  ) : null
 }

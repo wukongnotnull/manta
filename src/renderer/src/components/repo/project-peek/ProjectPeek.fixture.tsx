@@ -140,7 +140,7 @@ function Peek({ repo: seeded }: { repo: Repo }): React.JSX.Element {
     <div className="h-[640px] p-3">
       <ProjectPeekPopover repo={repo}>
         <button type="button" data-testid="mark" className="inline-flex">
-          <RepoMark repo={repo} />
+          {repo.repoIcon ? <RepoMark repo={repo} /> : repo.displayName}
         </button>
       </ProjectPeekPopover>
       <Toaster />

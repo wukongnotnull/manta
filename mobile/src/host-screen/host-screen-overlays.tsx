@@ -175,9 +175,9 @@ export function HostScreenOverlays({ controller }: { controller: HostScreenContr
               title={actionTarget ? actionTarget.displayName || actionTarget.repo : undefined}
               message={actionTarget ? workspaceSubjectLine(actionTarget) : undefined}
               headerIcon={
-                actionTarget ? (
+                actionTarget && repoLook?.icon ? (
                   <MobileRepoIcon
-                    repoIcon={repoLook?.icon ?? null}
+                    repoIcon={repoLook.icon}
                     size={17}
                     color={repoLook?.color ?? colors.textSecondary}
                   />

@@ -10,7 +10,7 @@ import {
 } from '../../../shared/execution-host/execution-host'
 import { findProjectAtSameRealPath } from '../../workspaces/catalog/project-realpath-identity'
 import { matchLinkedWorktreeMainCheckout } from '../../workspaces/catalog/linked-worktree-main-checkout'
-import { detectRepoLocalMetadata } from '../../repository-icons/repo-icon-autodetect'
+import { detectRepoLocalMetadata } from '../../workspaces/catalog/repo-registration-metadata'
 import { prepareLocalWorktreeRootForRepo } from '../../workspaces/creation/worktree-root-preparation'
 import { describeWslUncAccessDenied } from '../../wsl/filesystem/wsl-unc-access-denied'
 import { createLocalProjectRecord } from '../../workspaces/catalog/local-project-record'
@@ -88,7 +88,7 @@ export async function addLocalRepoFromPath(
     kind: repoKind,
     executionHostId: LOCAL_EXECUTION_HOST_ID
   })
-  // Another registration can finish while icon discovery is pending.
+  // Another registration can finish while the remote identity is resolving.
   const raceWinner = store.getRepos().find((repo) => {
     if (!isRepoOnCatalogHost(repo)) {
       return false

@@ -147,10 +147,14 @@ export function RepoIconGlyph({
   className?: string
   iconClassName?: string
   color?: string
-}): React.JSX.Element {
+}): React.JSX.Element | null {
   const imageSrc = repoIcon?.type === 'image' ? repoIcon.src : null
   // Private GHES avatars may require cookies; track failed URLs without hiding later replacement icons.
   const [failedImageSrc, setFailedImageSrc] = React.useState<string | null>(null)
+
+  if (!repoIcon) {
+    return null
+  }
 
   if (imageSrc !== null && failedImageSrc !== imageSrc) {
     return (

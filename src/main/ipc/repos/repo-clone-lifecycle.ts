@@ -28,7 +28,7 @@ import {
   getRepoExecutionHostId,
   LOCAL_EXECUTION_HOST_ID
 } from '../../../shared/execution-host/execution-host'
-import { detectRepoLocalMetadata } from '../../repository-icons/repo-icon-autodetect'
+import { detectRepoLocalMetadata } from '../../workspaces/catalog/repo-registration-metadata'
 import { prepareLocalWorktreeRootForRepo } from '../../workspaces/creation/worktree-root-preparation'
 import { invalidateAuthorizedRootsCache } from '../worktrees/removal/registered-worktree-roots-cache'
 import { emitRepoAdded } from './repo-added-telemetry'

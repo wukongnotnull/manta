@@ -77,6 +77,8 @@ function getRepositorySearchParts(
     title: t('auto.components.settings.repository.search.0fe07b9e90', 'Project icon'),
     keywords: [
       repo.displayName,
+      ...translateSearchKeyword('settings.project.addIcon', 'Add icon'),
+      ...translateSearchKeyword('settings.project.noIcon', 'No icon'),
       ...translateSearchKeyword(
         'auto.components.settings.repository.search.6438a94c63',
         'project icon'

@@ -26,7 +26,7 @@ const REPOS: Repo[] = [
   repo('site', 6, { repoIcon: { type: 'emoji', emoji: '🚀' } })
 ]
 
-/** Shared emoji gets colored boxes; default folders get distinct auto colors; unique marks stay plain. */
+/** Only projects with saved icons have marks. */
 export const disambiguated = defineFixture({
   width: 320,
   store: { repos: REPOS },
@@ -42,7 +42,7 @@ export const disambiguated = defineFixture({
   )
 })
 
-/** Clicking the mark opens the appearance editor. */
+/** Click a saved mark to change or clear it. */
 export const clickEditor = defineFixture({
   width: 360,
   store: { repos: REPOS },

@@ -120,7 +120,7 @@ export class RuntimeRepositoryForkBackfill {
   private admit(repo: Repo): MetadataJob | undefined {
     const store = this.getStore()
     const current = this.current(store, repo)
-    if (!store || !current || (current.upstream !== undefined && current.repoIcon !== undefined)) {
+    if (!store || !current || current.upstream !== undefined) {
       return undefined
     }
     let jobs = this.jobs.get(store)
@@ -220,14 +220,13 @@ export class RuntimeRepositoryForkBackfill {
       updates.upstream = result.upstream
     }
     if (
-      current.repoIcon === undefined ||
-      (current.repoIcon?.type === 'image' &&
-        current.repoIcon.source === 'github' &&
-        repo.repoIcon?.type === 'image' &&
-        repo.repoIcon.source === 'github' &&
-        JSON.stringify(current.repoIcon) === JSON.stringify(repo.repoIcon))
+      current.repoIcon?.type === 'image' &&
+      current.repoIcon.source === 'github' &&
+      repo.repoIcon?.type === 'image' &&
+      repo.repoIcon.source === 'github' &&
+      JSON.stringify(current.repoIcon) === JSON.stringify(repo.repoIcon)
     ) {
-      // Defined null is an explicit origin choice or a proved negative, never the late parent.
+      // Only refresh an existing GitHub avatar that was unchanged during the probe.
       const upstream = current.upstream === undefined ? result.upstream : current.upstream
       const slug = githubAvatarSlug(result.origin, upstream)
       const icon = slug ? githubAvatarIcon(slug) : undefined

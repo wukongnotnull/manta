@@ -72,7 +72,7 @@ export class RuntimeNestedRepoImport {
       import('../../project-groups/nested-repo-import'),
       import('../../project-groups/nested-repo-import-target'),
       import('../../git/repositories/discovery/repo-detection'),
-      import('../../repository-icons/repo-icon-autodetect')
+      import('../../workspaces/catalog/repo-registration-metadata')
     ])
     const scan = await scanNestedRepos({ path: args.parentPath, options: { timeoutMs: 15_000 } })
     const selection = resolveNestedRepoSelection({ scan, projectPaths: args.projectPaths })

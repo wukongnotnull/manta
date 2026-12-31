@@ -1,21 +1,19 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Repo } from '../../../shared/repository/repo-types'
-import { detectRepoLocalMetadata } from '../../repository-icons/repo-icon-autodetect'
-import type * as RepoIconAutodetect from '../../repository-icons/repo-icon-autodetect'
+import { detectRepoLocalMetadata } from '../../workspaces/catalog/repo-registration-metadata'
+import type * as RepoRegistrationMetadata from '../../workspaces/catalog/repo-registration-metadata'
 import type { RuntimeStore } from '../construction/runtime-store-contract'
 import { partialRuntimeStore } from '../construction/test-context/runtime-store-partial-fixture'
 import { RuntimeNestedRepoImport } from './runtime-nested-repo-import'
 
-vi.mock('../../repository-icons/repo-icon-autodetect', async (importOriginal) => {
-  const actual = await importOriginal<typeof RepoIconAutodetect>()
+vi.mock('../../workspaces/catalog/repo-registration-metadata', async (importOriginal) => {
+  const actual = await importOriginal<typeof RepoRegistrationMetadata>()
   return { ...actual, detectRepoLocalMetadata: vi.fn(actual.detectRepoLocalMetadata) }
 })
-
-const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0])
 
 function storeWithRows(): RuntimeStore {
   const repos: Repo[] = []
@@ -43,34 +41,11 @@ describe('RuntimeNestedRepoImport', () => {
 
   beforeEach(() => {
     parentPath = mkdtempSync(join(tmpdir(), 'runtime-nested-import-'))
-    for (const name of ['with-logo', 'plain']) {
-      execFileSync('git', ['init', '-q', join(parentPath, name)])
-    }
-    mkdirSync(join(parentPath, 'with-logo', 'public'))
-    writeFileSync(join(parentPath, 'with-logo', 'public', 'logo.png'), PNG)
+    execFileSync('git', ['init', '-q', join(parentPath, 'plain')])
   })
 
   afterEach(() => {
     rmSync(parentPath, { recursive: true, force: true })
-  })
-
-  it('detects repository logos like the other registration paths', async () => {
-    const store = storeWithRows()
-    const result = await importerFor(store).import({
-      parentPath,
-      groupName: 'nested',
-      projectPaths: [join(parentPath, 'with-logo'), join(parentPath, 'plain')],
-      mode: 'separate'
-    })
-
-    expect(result.importedCount).toBe(2)
-    const byName = new Map(store.getRepos().map((repo) => [repo.displayName, repo]))
-    expect(byName.get('with-logo')?.repoIcon).toMatchObject({
-      type: 'image',
-      source: 'file',
-      label: 'public/logo.png'
-    })
-    expect(byName.get('plain')?.repoIcon).toBeUndefined()
   })
 
   it('reuses a row added for the same folder while detection was pending', async () => {

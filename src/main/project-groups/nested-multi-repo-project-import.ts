@@ -18,7 +18,7 @@ import {
 import { awaitWindowsHostGitEnvironmentReady } from '../git/command-runner/host-routing/windows-host-git-environment'
 import { getRepoName } from '../git/repositories/repository-name'
 import { isFolderRepo } from '../../shared/repository/repo-kind'
-import { detectRepoLocalMetadata } from '../repository-icons/repo-icon-autodetect'
+import { detectRepoLocalMetadata } from '../workspaces/catalog/repo-registration-metadata'
 import { runTaskFolderGit } from '../runtime/workspaces/task-folder/task-folder-git'
 import { createNestedRepoImportTargetResolver } from './nested-repo-import-target'
 

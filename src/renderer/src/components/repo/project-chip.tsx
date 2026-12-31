@@ -18,15 +18,16 @@ export function ProjectChip({
         className
       )}
     >
-      {/* Why: emoji glyphs scale with font size (0.9em), so pin it to fit the 12px icon box. */}
-      <span className="inline-flex size-3 shrink-0 items-center justify-center text-2xs">
-        <RepoIconGlyph
-          repoIcon={appearance.icon}
-          color={appearance.color}
-          className="size-full"
-          iconClassName="size-3"
-        />
-      </span>
+      {appearance ? (
+        <span className="inline-flex size-3 shrink-0 items-center justify-center text-2xs">
+          <RepoIconGlyph
+            repoIcon={appearance.icon}
+            color={appearance.color}
+            className="size-full"
+            iconClassName="size-3"
+          />
+        </span>
+      ) : null}
       <span className="min-w-0 truncate text-3xs leading-3.5 text-muted-foreground lowercase">
         {repo.displayName}
       </span>

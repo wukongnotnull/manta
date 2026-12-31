@@ -309,19 +309,25 @@ export const AgentKanbanCard = memo(
           onClick={() => onOpenTerminal(card)}
           className="flex w-full items-center gap-2 rounded-md text-left text-[11px] text-muted-foreground focus-visible:shadow-control-focus focus-visible:outline-none"
         >
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <span
-                className="inline-flex size-[18px] shrink-0 items-center justify-center rounded-[5px] bg-muted-foreground/10 text-muted-foreground transition-colors group-hover:text-foreground"
-                aria-label={card.repoName}
-              >
-                <RepoIconGlyph repoIcon={repoIcon} className="size-3" iconClassName="size-3" />
-              </span>
-            </TooltipTrigger>
-            <TooltipContent side="top" sideOffset={4}>
+          {repoIcon ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <span
+                  className="inline-flex size-[18px] shrink-0 items-center justify-center rounded-[5px] bg-muted-foreground/10 text-muted-foreground transition-colors group-hover:text-foreground"
+                  aria-label={card.repoName}
+                >
+                  <RepoIconGlyph repoIcon={repoIcon} className="size-3" iconClassName="size-3" />
+                </span>
+              </TooltipTrigger>
+              <TooltipContent side="top" sideOffset={4}>
+                {card.repoName}
+              </TooltipContent>
+            </Tooltip>
+          ) : (
+            <span className="max-w-24 truncate" title={card.repoName}>
               {card.repoName}
-            </TooltipContent>
-          </Tooltip>
+            </span>
+          )}
           <DashboardHostBadge
             hostKind={card.hostKind}
             executionHostId={card.executionHostId}

@@ -2333,6 +2333,8 @@
         "repositories": "仓库",
         "folders": "文件夹"
       },
+      "addIcon": "添加图标",
+      "noIcon": "无图标",
       "iconSaveFailed": "无法保存项目图标",
       "renameFailed": "无法重命名项目",
       "rename": "重命名「{{name}}」",

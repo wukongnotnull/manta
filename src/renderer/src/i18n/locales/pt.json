@@ -4438,6 +4438,8 @@
         "repositories": "repositórios",
         "folders": "pastas"
       },
+      "addIcon": "Adicionar ícone",
+      "noIcon": "Sem ícone",
       "iconSaveFailed": "Não foi possível salvar o ícone do projeto.",
       "renameFailed": "Não foi possível renomear o projeto.",
       "rename": "Renomear {{name}}",

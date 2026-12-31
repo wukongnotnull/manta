@@ -17,7 +17,7 @@ vi.mock('node:fs/promises', async (importOriginal) => {
       : actual.readFile(...args)
   return { ...actual, default: { ...actual, readFile }, readFile }
 })
-vi.mock('../../repository-icons/repo-icon-autodetect', () => ({
+vi.mock('../../workspaces/catalog/repo-registration-metadata', () => ({
   detectRepoLocalMetadata: async () => ({})
 }))
 vi.mock('../../workspaces/creation/worktree-root-preparation', () => ({

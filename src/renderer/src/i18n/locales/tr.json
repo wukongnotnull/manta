@@ -3347,6 +3347,8 @@
         "repositories": "depolar",
         "folders": "klasörler"
       },
+      "addIcon": "Simge ekle",
+      "noIcon": "Simge yok",
       "iconSaveFailed": "Proje simgesi kaydedilemedi.",
       "renameFailed": "Proje yeniden adlandırılamadı.",
       "rename": "{{name}} projesini yeniden adlandır",

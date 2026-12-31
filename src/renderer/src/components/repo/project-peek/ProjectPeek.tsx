@@ -138,7 +138,7 @@ function ProjectPeekHeader({
   const settingsLabel = t('auto.components.repo.ProjectPeek.openSettings', 'Open Settings')
   return (
     <div className="flex items-center gap-3 px-3 pt-3 pb-2">
-      <RepoMarkTile appearance={appearance} />
+      {appearance ? <RepoMarkTile appearance={appearance} /> : null}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="min-w-0 truncate text-sm font-semibold leading-5 text-foreground">
           {repo.displayName}

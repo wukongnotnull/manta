@@ -3347,6 +3347,8 @@
         "repositories": "Repositorys",
         "folders": "Ordner"
       },
+      "addIcon": "Symbol hinzufügen",
+      "noIcon": "Kein Symbol",
       "iconSaveFailed": "Das Projektsymbol konnte nicht gespeichert werden.",
       "renameFailed": "Das Projekt konnte nicht umbenannt werden.",
       "rename": "{{name}} umbenennen",

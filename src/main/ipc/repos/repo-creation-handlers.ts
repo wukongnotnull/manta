@@ -19,7 +19,7 @@ import {
   getClonePathComparisonKey,
   getSavedProjectPathKeys
 } from '../../git/repositories/cloning/repo-clone-path'
-import { detectRepoLocalMetadata } from '../../repository-icons/repo-icon-autodetect'
+import { detectRepoLocalMetadata } from '../../workspaces/catalog/repo-registration-metadata'
 import { prepareLocalWorktreeRootForRepo } from '../../workspaces/creation/worktree-root-preparation'
 import { invalidateAuthorizedRootsCache } from '../worktrees/removal/registered-worktree-roots-cache'
 import {

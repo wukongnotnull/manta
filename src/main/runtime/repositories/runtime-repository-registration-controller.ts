@@ -92,7 +92,8 @@ export class RuntimeRepositoryRegistrationController {
       return this.reuseExisting(store, existing, reopen, executionHostId)
     }
     // This controller validated/read the path locally; runtime: is the paired-client address, not another machine.
-    const { detectRepoLocalMetadata } = await import('../../repository-icons/repo-icon-autodetect')
+    const { detectRepoLocalMetadata } =
+      await import('../../workspaces/catalog/repo-registration-metadata')
     const detected = await detectRepoLocalMetadata({
       repoPath,
       kind,
@@ -252,7 +253,7 @@ export class RuntimeRepositoryRegistrationController {
           ).rootPath
         : targetPath
     const [{ detectRepoLocalMetadata }, { prepareLocalWorktreeRootForRepo }] = await Promise.all([
-      import('../../repository-icons/repo-icon-autodetect'),
+      import('../../workspaces/catalog/repo-registration-metadata'),
       import('../../workspaces/creation/worktree-root-preparation')
     ])
     const detected = await detectRepoLocalMetadata({

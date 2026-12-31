@@ -117,8 +117,10 @@ function WorktreeListRowComponent({
   const indent = projectGroupRowIndent(item, view) + lineageDepth * 18
   const count = view.lineageChildCount ?? 0
   const shouldHideRepo = hideRepo && !view.showProjectName
-  const showRepoChip = cardDetails.repoInTitle && !shouldHideRepo && !isFolderWorkspace
-  const showRepoInMetaRow = !cardDetails.repoInTitle && !shouldHideRepo
+  const showRepoChip =
+    cardDetails.repoInTitle && !shouldHideRepo && !isFolderWorkspace && !!repoIcon
+  const showRepoInMetaRow =
+    !shouldHideRepo && (!cardDetails.repoInTitle || (!repoIcon && !isFolderWorkspace))
   const hostId = view.hostContextHostId ?? item.hostId
   const prState = item.linkedPR?.state ?? ''
   const prColor = prStateColor(prState, colors)
@@ -344,7 +346,6 @@ function WorktreeListRowComponent({
                     healthLabel={view.hostContextHealthLabel}
                   />
                 ) : null}
-                {/* Show repo identity only outside grouping/title-chip cases; Folder fallback matches desktop. */}
                 {showRepoInMetaRow && (
                   <>
                     <MobileRepoIcon repoIcon={repoIcon} size={11} color={repoColor} />

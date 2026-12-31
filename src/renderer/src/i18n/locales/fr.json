@@ -2966,6 +2966,8 @@
         "repositories": "dépôts",
         "folders": "dossiers"
       },
+      "addIcon": "Ajouter une icône",
+      "noIcon": "Aucune icône",
       "iconSaveFailed": "Impossible d’enregistrer l’icône du projet.",
       "renameFailed": "Impossible de renommer le projet.",
       "rename": "Renommer {{name}}",

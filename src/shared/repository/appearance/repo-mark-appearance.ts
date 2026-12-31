@@ -1,7 +1,6 @@
 import { getRepoExecutionHostId } from '../../execution-host/execution-host'
 import type { Repo } from '../repo-types'
 import type { RepoIcon } from './repo-icon'
-import { suggestRepoMonogram } from './repo-monogram'
 import {
   AUTO_REPO_COLORS,
   DEFAULT_REPO_BADGE_COLOR,
@@ -9,7 +8,6 @@ import {
 } from './repo-badge-color'
 
 export type RepoMarkAppearance = {
-  /** What the mark shows: the chosen icon, or default letters when none is set. */
   icon: RepoIcon
   /** Tint for lucide glyphs and the fill behind letters; images and emoji keep their own colors. */
   color: string
@@ -28,12 +26,6 @@ export function repoMarkKey(
 }
 
 const LETTERS_GROUP = '\0letters'
-const HOME_GROUP = '\0home'
-
-// The seeded home-folder project is named `~`, which has no letters and would show as `?`.
-const HOME_PROJECT_ICON: RepoIcon = { type: 'lucide', name: 'House' }
-const isHomeProjectName = (displayName: string): boolean => displayName.trim() === '~'
-
 function glyphKey(icon: RepoIcon): string | null {
   // Images and emoji render in their own colors, so only tintable glyphs join a color group.
   if (icon?.type === 'image' || icon?.type === 'emoji') {
@@ -47,30 +39,6 @@ function glyphKey(icon: RepoIcon): string | null {
 }
 
 type MarkEntry = { repo: RepoMarkInput; icon: RepoIcon }
-
-/**
- * Projects without a chosen icon show letters from their name, kept distinct from the letters
- * other projects show. Oldest first, so adding a project never relabels ones the user knows.
- */
-function withDefaultIcons(ordered: readonly RepoMarkInput[]): MarkEntry[] {
-  const taken = new Set<string>()
-  for (const repo of ordered) {
-    if (repo.repoIcon?.type === 'letters') {
-      taken.add(repo.repoIcon.text.toUpperCase())
-    }
-  }
-  return ordered.map((repo) => {
-    if (repo.repoIcon) {
-      return { repo, icon: repo.repoIcon }
-    }
-    if (isHomeProjectName(repo.displayName)) {
-      return { repo, icon: HOME_PROJECT_ICON }
-    }
-    const text = suggestRepoMonogram(repo.displayName, taken)
-    taken.add(text)
-    return { repo, icon: { type: 'letters', text } }
-  })
-}
 
 /** Neutral is the stored default, so it means "pick for me" rather than an explicit choice. */
 export function explicitRepoMarkColor(badgeColor: unknown): string | null {
@@ -94,23 +62,25 @@ export function resolveRepoMarkAppearances(
       a.id.localeCompare(b.id) ||
       repoMarkKey(a).localeCompare(repoMarkKey(b))
   )
-  for (const entry of withDefaultIcons(ordered)) {
-    const key = entry.icon === HOME_PROJECT_ICON ? HOME_GROUP : glyphKey(entry.icon)
+  for (const repo of ordered) {
+    const icon = repo.repoIcon
+    if (!icon) {
+      continue
+    }
+    const key = glyphKey(icon)
     if (key === null) {
-      result.set(repoMarkKey(entry.repo), {
-        icon: entry.icon,
-        color: explicitRepoMarkColor(entry.repo.badgeColor) ?? DEFAULT_REPO_BADGE_COLOR
+      result.set(repoMarkKey(repo), {
+        icon,
+        color: explicitRepoMarkColor(repo.badgeColor) ?? DEFAULT_REPO_BADGE_COLOR
       })
       continue
     }
-    groups.set(key, [...(groups.get(key) ?? []), entry])
+    groups.set(key, [...(groups.get(key) ?? []), { repo, icon }])
   }
 
-  for (const [key, members] of groups) {
+  for (const members of groups.values()) {
     const used = new Set(members.map(({ repo }) => explicitRepoMarkColor(repo.badgeColor)))
-    const autoColors = AUTO_REPO_COLORS.filter((color) => !used.has(color))
-    // The first home stays neutral so it reads as a place; extra homes (other hosts) still get colors.
-    const palette = key === HOME_GROUP ? [DEFAULT_REPO_BADGE_COLOR, ...autoColors] : autoColors
+    const palette = AUTO_REPO_COLORS.filter((color) => !used.has(color))
     let next = 0
     for (const { repo, icon } of members) {
       const color =

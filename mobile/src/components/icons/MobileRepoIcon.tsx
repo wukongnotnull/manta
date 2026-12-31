@@ -61,14 +61,16 @@ type Props = {
   color?: string
 }
 
-// Render desktop-style custom image/emoji/lucide with Folder fallback, never bare project dot.
 export function MobileRepoIcon({ repoIcon, size = 14, color: colorProp }: Props) {
   const scheme = useMobileColorScheme()
   const colors = useMobileColors()
   const color = colorProp ?? colors.textSecondary
   // Keyed by src so a changed icon gets a fresh try; the page shell refuses every https load.
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
-  if (repoIcon?.type === 'image' && repoIcon.src !== failedSrc) {
+  if (!repoIcon) {
+    return null
+  }
+  if (repoIcon.type === 'image' && repoIcon.src !== failedSrc) {
     const { src } = repoIcon
     return (
       <Image
@@ -79,7 +81,7 @@ export function MobileRepoIcon({ repoIcon, size = 14, color: colorProp }: Props)
       />
     )
   }
-  if (repoIcon?.type === 'letters') {
+  if (repoIcon.type === 'letters') {
     // Same soft tint as desktop: a wash of the color with same-hue letters.
     const soft = softMarkColors(color, scheme)
     return (
@@ -104,10 +106,10 @@ export function MobileRepoIcon({ repoIcon, size = 14, color: colorProp }: Props)
       </View>
     )
   }
-  if (repoIcon?.type === 'emoji') {
+  if (repoIcon.type === 'emoji') {
     return <Text style={[styles.emoji, { fontSize: size }]}>{repoIcon.emoji}</Text>
   }
-  const Icon = (repoIcon?.type === 'lucide' && REPO_LUCIDE_ICONS[repoIcon.name]) || Folder
+  const Icon = (repoIcon.type === 'lucide' && REPO_LUCIDE_ICONS[repoIcon.name]) || Folder
   return (
     <View style={styles.glyph}>
       <Icon size={size} color={color} strokeWidth={2} />

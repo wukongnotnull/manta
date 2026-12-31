@@ -175,7 +175,7 @@ export class RuntimeRepositoryCloneController {
       import('../../git/command-runner/git-exec-file'),
       import('../../workspaces/catalog/folder-repo-git-conversion'),
       import('../../git/repositories/discovery/repo-detection'),
-      import('../../repository-icons/repo-icon-autodetect')
+      import('../../workspaces/catalog/repo-registration-metadata')
     ])
     let savedPathKeys = await getSavedProjectPathKeys(typedClonePath)
     const findSaved = (): Repo | undefined =>

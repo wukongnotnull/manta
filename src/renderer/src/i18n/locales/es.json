@@ -2337,6 +2337,8 @@
         "repositories": "repositorios",
         "folders": "carpetas"
       },
+      "addIcon": "Añadir icono",
+      "noIcon": "Sin icono",
       "iconSaveFailed": "No se pudo guardar el icono del proyecto.",
       "renameFailed": "No se pudo cambiar el nombre del proyecto.",
       "rename": "Cambiar el nombre de {{name}}",
