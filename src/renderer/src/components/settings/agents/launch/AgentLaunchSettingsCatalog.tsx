@@ -32,7 +32,7 @@ import { liftAgentPermissionArgs } from '../../../../../../shared/agent-launch/p
 import { toastLiftedAgentPermission } from './agent-permission-lift-toast'
 import { AllAgentsPermissionSetting } from '../permissions/AllAgentsPermissionSetting'
 import type { AgentPermissionChoiceRow } from '../../../agent/launch-settings/agent-permission-choice-row'
-import type { AgentPermissionsSettingProps } from '@/components/settings/agents/permissions/AgentPermissionsSetting'
+import { AgentPermissionsSetting } from '@/components/settings/agents/permissions/AgentPermissionsSetting'
 import {
   buildAgentRowPermissions,
   sharedAgentPermissionChoice as sharedChoice
@@ -76,14 +76,14 @@ import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host
 import { useTranslate } from '@/i18n/use-translate'
 import { chatProgramInstalled } from '../../../../../../shared/agent-launch/picker/agent-launch-picker-rows'
 
-export type AgentPermissionsRenderer = (props: AgentPermissionsSettingProps) => React.ReactNode
+export type AgentLaunchSettingsView = 'defaults' | 'catalog' | 'both'
 
 export function AgentLaunchSettingsCatalog({
   settings,
   mutate,
   detectionTarget,
   hostName,
-  renderPermissions,
+  view,
   refreshSettings,
   autoSupported = true,
   choicesSupported = true,
@@ -95,7 +95,7 @@ export function AgentLaunchSettingsCatalog({
   mutate: (mutation: AgentLaunchSettingsMutation) => Promise<void>
   detectionTarget: AgentDetectionTarget
   hostName: string | null
-  renderPermissions: AgentPermissionsRenderer
+  view: AgentLaunchSettingsView
   refreshSettings?: () => void
   autoSupported?: boolean
   choicesSupported?: boolean
@@ -339,62 +339,66 @@ export function AgentLaunchSettingsCatalog({
   }
   return (
     <>
-      <AgentLaunchDefaultsGroup
-        defaultAgent={
-          <DefaultAgentSetting
-            value={chosen}
-            agents={installedAgents}
-            disabledTuiAgents={settings.disabledTuiAgents}
-            catalog={catalog}
-            onChange={(agent) => save({ type: 'default', agent })}
-          />
-        }
-        permissions={
-          permissionSettings ? (
-            <AllAgentsPermissionSetting
-              chatOwnSupported={chatOwnSupported}
-              choice={permissionSettings.agentPermissionDefault ?? 'own'}
-              withoutAutoChoice={sharedChoice(
-                PERMISSION_CHOICE_AGENTS.filter(
-                  (agent) => !agentPermissionChoices(agent).includes('auto')
-                ).map((agent) => resolveAgentPermission(agent, permissionSettings).choice)
-              )}
-              onChange={(choice) => save({ type: 'permission', choice })}
-              onChangeWithoutAuto={(choice) =>
-                save({ type: 'permission', choice, withoutAuto: true })
-              }
+      {view !== 'catalog' ? (
+        <AgentLaunchDefaultsGroup
+          defaultAgent={
+            <DefaultAgentSetting
+              value={chosen}
+              agents={installedAgents}
+              disabledTuiAgents={settings.disabledTuiAgents}
+              catalog={catalog}
+              onChange={(agent) => save({ type: 'default', agent })}
             />
-          ) : (
-            renderPermissions({
-              mode: permissions.globalMode,
-              nonAutoMode: settings.nonAutoPermissionMode,
-              majorityMode: permissions.majorityMode,
-              autoAgentLabels: catalog
-                .filter((agent) => agent.id in AUTO_TUI_AGENT_ARGS)
-                .map((agent) => agent.label),
-              onChange: (mode) => save({ type: 'permissions', mode }),
-              onChangeNonAuto: (mode) => save({ type: 'permissions', mode, exceptAuto: true }),
-              autoSupported
-            })
-          )
-        }
-      />
-      <AgentDetectionCatalog
-        detectedAgents={installedAgents}
-        undetectedAgents={undetectedAgents}
-        detectionPending={detectedIds === null}
-        detectionFailed={detectionFailed}
-        isRefreshing={isRefreshing}
-        activeServerEnvironmentId={
-          detectionTarget.kind === 'runtime' ? detectionTarget.environmentId : null
-        }
-        activeServerName={hostName}
-        onRefresh={() => {
-          void refresh()
-          refreshSettings?.()
-        }}
-        getRowProps={rowProps}
-      />
+          }
+          permissions={
+            permissionSettings ? (
+              <AllAgentsPermissionSetting
+                chatOwnSupported={chatOwnSupported}
+                choice={permissionSettings.agentPermissionDefault ?? 'own'}
+                withoutAutoChoice={sharedChoice(
+                  PERMISSION_CHOICE_AGENTS.filter(
+                    (agent) => !agentPermissionChoices(agent).includes('auto')
+                  ).map((agent) => resolveAgentPermission(agent, permissionSettings).choice)
+                )}
+                onChange={(choice) => save({ type: 'permission', choice })}
+                onChangeWithoutAuto={(choice) =>
+                  save({ type: 'permission', choice, withoutAuto: true })
+                }
+              />
+            ) : (
+              <AgentPermissionsSetting
+                mode={permissions.globalMode}
+                nonAutoMode={settings.nonAutoPermissionMode}
+                majorityMode={permissions.majorityMode}
+                autoAgentLabels={catalog
+                  .filter((agent) => agent.id in AUTO_TUI_AGENT_ARGS)
+                  .map((agent) => agent.label)}
+                onChange={(mode) => save({ type: 'permissions', mode })}
+                onChangeNonAuto={(mode) => save({ type: 'permissions', mode, exceptAuto: true })}
+                autoSupported={autoSupported}
+              />
+            )
+          }
+        />
+      ) : null}
+      {view !== 'defaults' ? (
+        <AgentDetectionCatalog
+          detectedAgents={installedAgents}
+          undetectedAgents={undetectedAgents}
+          detectionPending={detectedIds === null}
+          detectionFailed={detectionFailed}
+          isRefreshing={isRefreshing}
+          activeServerEnvironmentId={
+            detectionTarget.kind === 'runtime' ? detectionTarget.environmentId : null
+          }
+          activeServerName={hostName}
+          onRefresh={() => {
+            void refresh()
+            refreshSettings?.()
+          }}
+          getRowProps={rowProps}
+        />
+      ) : null}
     </>
   )
 }

@@ -1,5 +1,6 @@
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 
+export const AGENTS_INSTALLED_SECTION_ID = 'agents-installed'
 const AGENT_SETTINGS_ROW_PREFIX = 'settings-agent-'
 export const AGENT_SETTINGS_TARGET_WAIT_MS = 30_000
 

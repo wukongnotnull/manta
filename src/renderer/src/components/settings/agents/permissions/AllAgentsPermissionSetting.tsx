@@ -42,7 +42,7 @@ export function AllAgentsPermissionSetting({
       label={title}
       description={t(
         'settings.agents.permissionsChoiceExplanation',
-        'Set what agents can do without asking. Override individual agents below.'
+        'Set what agents can do without asking. Change individual permissions in Agent catalog.'
       )}
       note={
         choice === 'auto' ? (

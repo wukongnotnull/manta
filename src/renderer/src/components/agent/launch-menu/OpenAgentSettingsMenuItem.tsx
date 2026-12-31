@@ -2,7 +2,7 @@ import { AgentSettingsMenuItem } from '@/components/agent/AgentSettingsMenuItem'
 import { openAgentSettingsAction } from '@/components/settings/navigation/open-agent-settings'
 import { parseExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 
-/** Opens Settings › Agents; ends every agent list in the + menu. */
+/** Opens Settings › Agent catalog and ends every agent list in the + menu. */
 export function OpenAgentSettingsMenuItem({
   variant,
   executionHostId

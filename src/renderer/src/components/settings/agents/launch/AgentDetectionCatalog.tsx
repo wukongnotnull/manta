@@ -12,7 +12,7 @@ import type { AgentCatalogRowHost as RowHost } from './agent-catalog-row-placeme
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 import { SettingsBadge } from '../../form-controls/SettingsFormControls'
 import { SettingsGroup, SettingsGroupScrollRows } from '../../section-layout/SettingsGroup'
-import { AGENTS_INSTALLED_SECTION_ID } from '../agents-search'
+import { AGENTS_INSTALLED_SECTION_ID } from '../agent-settings-navigation'
 
 type AgentCatalogTab = 'installed' | 'available'
 

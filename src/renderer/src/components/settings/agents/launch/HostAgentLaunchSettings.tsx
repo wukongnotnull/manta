@@ -4,7 +4,7 @@ import type {
   AgentLaunchSettingsMutation
 } from '../../../../../../shared/agent-launch/choices/agent-launch-settings'
 import {
-  type AgentPermissionsRenderer,
+  type AgentLaunchSettingsView,
   AgentLaunchSettingsCatalog
 } from './AgentLaunchSettingsCatalog'
 import { AgentLaunchDefaultsUnavailable } from './AgentLaunchDefaultsGroup'
@@ -41,10 +41,10 @@ export function HostAgentLaunchSettings({
   environmentId,
   pairingRevision,
   hostName,
-  renderPermissions
+  view
 }: AgentLaunchSettingsOwner & {
   hostName: string
-  renderPermissions: AgentPermissionsRenderer
+  view: AgentLaunchSettingsView
 }): React.JSX.Element {
   const t = useTranslate()
   const owner = useMemo(
@@ -155,7 +155,7 @@ export function HostAgentLaunchSettings({
       )
     )
   if (read.kind === 'loading') {
-    return <AgentLaunchSettingsLoading />
+    return <AgentLaunchSettingsLoading view={view} />
   }
   if (read.kind !== 'ready') {
     return (
@@ -192,7 +192,7 @@ export function HostAgentLaunchSettings({
           mutate={mutate}
           detectionTarget={detectionTarget}
           hostName={hostName}
-          renderPermissions={renderPermissions}
+          view={view}
           autoSupported={read.autoSupported}
           choicesSupported={read.choicesSupported}
           nativeChatPermissionsSupported={read.nativeChatPermissionsSupported}

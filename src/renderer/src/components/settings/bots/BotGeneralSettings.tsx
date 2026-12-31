@@ -165,7 +165,7 @@ export function BotPermissionSettings({
   const fallbackComputer = useBotComputerName(bot)
   const computer = computerLabel ?? fallbackComputer
   const defaultPermission = useBotDefaultPermission(bot, { readWhenPinned: true })
-  const openAgents = openAgentSettingsAction(botTarget(bot), t).onClick
+  const openAgents = openAgentSettingsAction(botTarget(bot), t, 'agents').onClick
   const support = agentChatPermissionModes(bot.agent)
   const asksNoApprovals = chatAsksNoApprovals(bot.agent)
   const saved =

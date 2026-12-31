@@ -2,6 +2,7 @@ import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client
 import { AccountsPane } from '../accounts/AccountsPane'
 import { getProviderAccountsOwnerKey } from '@/runtime/provider-accounts/observations/runtime-provider-accounts-client'
 import { AgentsPane } from '../agents/AgentsPane'
+import { AgentLaunchSettingsSection } from '../agents/launch/AgentLaunchSettingsSection'
 import { AgentLaunchDefaultsLeadingRowContext } from '../agents/launch/AgentLaunchDefaultsGroup'
 import { AgentDefaultSurfaceSection } from '../agents/surfaces/AgentDefaultSurfaceSection'
 import { ComputerUsePane } from '../computer-use/ComputerUsePane'
@@ -27,8 +28,8 @@ export function renderAgentsSettingsSection(
       id="agents"
       title={t('auto.components.settings.Settings.8afa676615', 'Agents')}
       description={t(
-        'auto.components.settings.Settings.ec1ba547f7',
-        'Manage AI agents, set a default, and customize commands.'
+        'settings.agentCatalog.defaultsSearchDescription',
+        'Configure agent defaults, CLI updates, and local behavior.'
       )}
       searchEntries={navigation.getSectionSearchEntries('agents')}
     >
@@ -51,6 +52,7 @@ export function renderAgentsSettingsSection(
               updateSettings={model.updateSettings}
               hostScope={model.settingsHostScope}
               showDeleteAgentHistory
+              includeCatalog={false}
               wslSupportedPlatform={terminal.localWslSupportedPlatform}
               wslAvailable={terminal.localWindowsRuntimeCapabilities.wslAvailable}
               wslDistros={terminal.localWindowsRuntimeCapabilities.wslDistros}
@@ -58,6 +60,33 @@ export function renderAgentsSettingsSection(
             />
           </AgentLaunchDefaultsLeadingRowContext>
         </div>
+      ) : null}
+    </SettingsSection>
+  )
+}
+
+export function renderAgentCatalogSettingsSection(
+  context: SettingsRenderContext,
+  t: Translate = translate
+): React.JSX.Element {
+  const { model, navigation, view } = context
+  return (
+    <SettingsSection
+      id="agent-catalog"
+      title={t('settings.pages.agentCatalog', 'Agent catalog')}
+      description={t(
+        'settings.agentCatalog.searchDescription',
+        'Install agents and customize launch commands.'
+      )}
+      searchEntries={navigation.getSectionSearchEntries('agent-catalog')}
+    >
+      {view.isSectionMounted('agent-catalog') ? (
+        <AgentLaunchSettingsSection
+          view="catalog"
+          settings={model.settings}
+          updateSettings={model.updateSettings}
+          hostScope={model.settingsHostScope}
+        />
       ) : null}
     </SettingsSection>
   )

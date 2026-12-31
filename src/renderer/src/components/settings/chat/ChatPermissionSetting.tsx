@@ -53,9 +53,9 @@ export function ChatPermissionSetting({
               variant="link"
               size="xs"
               disabled={!supported}
-              onClick={() => openSettingsTarget({ pane: 'agents', repoId: null })}
+              onClick={() => openSettingsTarget({ pane: 'agent-catalog', repoId: null })}
             >
-              {t('settings.chat.permissionsAgentsLink', 'Settings → Agents')}
+              {t('settings.agentCatalog.settingsLink', 'Settings → Agent catalog')}
             </Button>
           ) : (
             <NativeChatPermissionModePicker

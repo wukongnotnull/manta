@@ -56,10 +56,6 @@ import {
 } from '../form-controls/SettingsFormControls'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { AgentLaunchSettingsSection } from './launch/AgentLaunchSettingsSection'
-import {
-  AgentPermissionsSetting,
-  type AgentPermissionsSettingProps
-} from './permissions/AgentPermissionsSetting'
 import type { SettingsHostScope } from '../host-scope/settings-host-scope'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { useTranslate } from '@/i18n/use-translate'
@@ -75,6 +71,8 @@ type AgentsPaneProps = AgentSettingProps & {
   hostScope: SettingsHostScope
   /** Settings > Agents only; the New Workspace composer's Agents dialog leaves out this destructive switch. */
   showDeleteAgentHistory?: boolean
+  /** Settings catalog page owns the installed/available lists; the composer dialog still shows them. */
+  includeCatalog?: boolean
   wslSupportedPlatform?: boolean
   wslAvailable?: boolean
   wslDistros?: string[]
@@ -86,6 +84,7 @@ export function AgentsPane({
   updateSettings,
   hostScope,
   showDeleteAgentHistory = false,
+  includeCatalog = true,
   wslSupportedPlatform,
   wslAvailable,
   wslDistros,
@@ -98,7 +97,7 @@ export function AgentsPane({
         settings={settings}
         updateSettings={updateSettings}
         hostScope={hostScope}
-        renderPermissions={renderAgentPermissions}
+        view={includeCatalog ? 'both' : 'defaults'}
       />
       <SettingsGroup>
         <SearchableSetting
@@ -164,10 +163,6 @@ export function AgentsPane({
       <AgentCacheTimerSection settings={settings} updateSettings={updateSettings} />
     </div>
   )
-}
-
-function renderAgentPermissions(props: AgentPermissionsSettingProps): React.ReactNode {
-  return <AgentPermissionsSetting {...props} />
 }
 
 function AgentStatusHooksSetting({ settings, updateSettings }: AgentSettingProps) {

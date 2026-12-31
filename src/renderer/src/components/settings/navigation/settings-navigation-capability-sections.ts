@@ -1,5 +1,9 @@
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { getAccountsPaneSearchEntries } from '@/components/settings/accounts/accounts-search'
+import {
+  getAgentCatalogSearchEntries,
+  getAgentCatalogKeywords
+} from '@/components/settings/agents/agent-catalog-search'
 import { getAgentsPaneSearchEntries } from '@/components/settings/agents/agents-search'
 import { getComputerUsePaneSearchEntries } from '@/components/settings/computer-use/computer-use-search'
 import { getGeneralPaneSearchEntries } from '@/components/settings/general/general-search'
@@ -25,6 +29,7 @@ import {
   Network,
   Plug,
   DeviceMobile as Smartphone,
+  ListBullets,
   UserGear as UserCog
 } from '@phosphor-icons/react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
@@ -46,18 +51,31 @@ export function buildCapabilitySettingsSections(
       id: 'agents',
       title: t('auto.hooks.useSettingsNavigationMetadata.b49abbd2f7', 'Agents'),
       description: t(
-        'auto.hooks.useSettingsNavigationMetadata.4121f7a0a2',
-        'Manage AI agents, set a default, and customize commands.'
+        'settings.agentCatalog.defaultsSearchDescription',
+        'Configure agent defaults, CLI updates, and local behavior.'
       ),
       icon: Bot,
       searchEntries: getAgentsPaneSearchEntries({
         includeAgentAwake: !isWebClient,
-        includeAgentChatChoice: !isWebClient,
         includeAgentRuntime: isLocalWindowsHost,
         includeAgentWorkspaceTrust: !isWebClient,
         includeDeleteAgentHistory: !isWebClient,
         includeCodexTerminalServerIsolation: !isWebClient,
         includeAgentCacheTimerDuration: promptCacheTimerEnabled
+      }),
+      group: 'capabilities'
+    },
+    {
+      id: 'agent-catalog',
+      title: t('settings.pages.agentCatalog', 'Agent catalog'),
+      description: t(
+        'settings.agentCatalog.searchDescription',
+        'Install agents and customize launch commands.'
+      ),
+      icon: ListBullets,
+      searchKeywords: getAgentCatalogKeywords(),
+      searchEntries: getAgentCatalogSearchEntries({
+        includeAgentChatChoice: !isWebClient
       }),
       group: 'capabilities'
     },

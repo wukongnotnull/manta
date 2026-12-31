@@ -14,7 +14,7 @@ import {
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import {
   AgentLaunchSettingsCatalog,
-  type AgentPermissionsRenderer
+  type AgentLaunchSettingsView
 } from './AgentLaunchSettingsCatalog'
 import { AgentLaunchDefaultsUnavailable } from './AgentLaunchDefaultsGroup'
 import { AgentLaunchSettingsLoading } from './AgentLaunchSettingsLoading'
@@ -33,13 +33,13 @@ export function AgentLaunchSettingsSection({
   settings,
   updateSettings,
   hostScope,
-  renderPermissions
+  view
 }: {
   settings: GlobalSettings
   updateSettings: (updates: Partial<GlobalSettings>) => void | Promise<void>
   /** Host chosen in the Settings host menu; launch settings are edited in that host's store. */
   hostScope: SettingsHostScope
-  renderPermissions: AgentPermissionsRenderer
+  view: AgentLaunchSettingsView
 }): React.JSX.Element {
   const environmentId = runtimeTargetEnvironmentId(hostScope.target)
   const environment = useAppStateValue((state) =>
@@ -48,25 +48,21 @@ export function AgentLaunchSettingsSection({
   return (
     <section className="space-y-10">
       {!environmentId ? (
-        <LocalAgentLaunchSettings
-          settings={settings}
-          updateSettings={updateSettings}
-          renderPermissions={renderPermissions}
-        />
+        <LocalAgentLaunchSettings settings={settings} updateSettings={updateSettings} view={view} />
       ) : environment ? (
         <HostAgentLaunchSettings
           key={`${environmentId}:${environment.pairingRevision ?? environment.createdAt}`}
           environmentId={environmentId}
           pairingRevision={environment.pairingRevision ?? environment.createdAt}
           hostName={environment.name}
-          renderPermissions={renderPermissions}
+          view={view}
         />
       ) : !hostScope.available ? (
         <AgentLaunchDefaultsUnavailable>
           <SettingsHostScopeUnavailableNotice />
         </AgentLaunchDefaultsUnavailable>
       ) : (
-        <AgentLaunchSettingsLoading />
+        <AgentLaunchSettingsLoading view={view} />
       )}
     </section>
   )
@@ -75,11 +71,11 @@ export function AgentLaunchSettingsSection({
 function LocalAgentLaunchSettings({
   settings,
   updateSettings,
-  renderPermissions
+  view
 }: {
   settings: GlobalSettings
   updateSettings: (updates: Partial<GlobalSettings>) => void | Promise<void>
-  renderPermissions: AgentPermissionsRenderer
+  view: AgentLaunchSettingsView
 }): React.JSX.Element {
   const t = useTranslate()
   const notify = useAgentPermissionOverrideNotice()
@@ -182,7 +178,7 @@ function LocalAgentLaunchSettings({
       mutate={mutate}
       detectionTarget={LOCAL_DETECTION_TARGET}
       hostName={null}
-      renderPermissions={renderPermissions}
+      view={view}
       nativeChatPermissionsSupported
       chatOwnSupported={chatOwnSupported}
       local={{ settings, updateSettings, saveEnvironment }}

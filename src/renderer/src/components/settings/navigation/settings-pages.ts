@@ -43,6 +43,13 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     members: ['agents']
   },
   {
+    id: 'agent-catalog',
+    group: 'agents',
+    titleKey: 'settings.pages.agentCatalog',
+    titleDefault: 'Agent catalog',
+    members: ['agent-catalog']
+  },
+  {
     id: 'accounts',
     group: 'agents',
     titleKey: 'auto.hooks.useSettingsNavigationMetadata.f70ac54d38',
