@@ -10,7 +10,11 @@ import type { SettingsPageRow } from '../navigation/settings-pages'
 import { SelectDropDownProvider } from '../../ui/select'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 
-import { SettingsHeader, type SettingsSubPage } from '../navigation/SettingsHeader'
+import {
+  SettingsHeader,
+  SettingsContentHeading,
+  type SettingsContentHeadingProps
+} from '../navigation/SettingsHeader'
 import { getGeneralSubPageTitle } from '../general/general-sub-pages'
 import { getProjectSubPageTitle } from '../repository/project/ProjectSettingsHub'
 import {
@@ -54,6 +58,7 @@ export function renderSettingsLoading(
           MODAL_SURFACE_CLASS
         )}
       >
+        <SettingsHeader onClose={interactions.closeSettingsPageWithPromptGuard} />
         <div className="flex flex-1 items-center justify-center text-muted-foreground">
           {t('auto.components.settings.Settings.c7ad095d96', 'Loading settings...')}
         </div>
@@ -235,34 +240,42 @@ function SettingsPageTabs({
   )
 }
 
-function getSettingsSubPage(
-  { model, actions }: SettingsRenderContext,
+function getSettingsContentHeading(
+  { model, actions, navigation, view, interactions }: SettingsRenderContext,
   t: Translate
-): SettingsSubPage | undefined {
-  if (model.activeSectionId === 'general' && model.generalSubPage) {
+): SettingsContentHeadingProps | undefined {
+  const id = model.activeSectionId
+  if (botIdFromSettingsSectionId(id) !== null) {
+    return undefined
+  }
+  const title =
+    view.activePageRow?.title ?? navigation.navSections.find((section) => section.id === id)?.title
+  const backToPage = () =>
+    t('settings.breadcrumb.back', 'Back to {{label}}', {
+      label: title ?? t('settings.breadcrumb.settings', 'Settings')
+    })
+  if (id === 'general' && model.generalSubPage) {
     return {
       title: getGeneralSubPageTitle(model.generalSubPage, t),
-      onBack: () => void actions.scrollToSection('general')
+      back: { label: backToPage(), onBack: () => void actions.scrollToSection('general') }
     }
   }
-  if (model.activeSectionId === 'mcp-servers' && model.mcpServerSubPage) {
+  if (id === 'mcp-servers' && model.mcpServerSubPage) {
     return {
       title: model.mcpServerSubPage.title,
-      backLabel: t('settings.mcpServers.backToList', 'Back to MCP servers'),
-      onBack: () => model.setMcpServerSubPage(null)
+      back: {
+        label: t('settings.mcpServers.backToList', 'Back to MCP servers'),
+        onBack: () => model.setMcpServerSubPage(null)
+      }
     }
   }
-  if (
-    model.activeSectionId.startsWith('repo-') &&
-    model.projectSubPage &&
-    !model.settingsSearchQuery.trim()
-  ) {
+  if (id.startsWith('repo-') && model.projectSubPage && !model.settingsSearchQuery.trim()) {
     return {
       title: getProjectSubPageTitle(model.projectSubPage, t),
-      onBack: () => model.setProjectSubPage(null)
+      back: { label: backToPage(), onBack: () => model.setProjectSubPage(null) }
     }
   }
-  return undefined
+  return interactions.compact && title ? { title } : undefined
 }
 
 export function renderSettingsPage(
@@ -271,10 +284,9 @@ export function renderSettingsPage(
 ): React.JSX.Element {
   const { model, interactions, navigation, actions, view } = context
   const { compact, navigationOpen, setNavigationOpen, browseButtonRef } = interactions
+  const heading = getSettingsContentHeading(context, t)
   const tabPage =
-    view.activePageRow &&
-    view.activePageRow.members.length > 1 &&
-    !(model.activeSectionId === 'mcp-servers' && model.mcpServerSubPage)
+    view.activePageRow && view.activePageRow.members.length > 1 && !heading?.back
       ? view.activePageRow
       : null
   const browseLabel = t('settings.navigation.browse', 'Browse settings')
@@ -312,14 +324,6 @@ export function renderSettingsPage(
               </Tooltip>
             ) : null
           }
-          title={
-            (botIdFromSettingsSectionId(model.activeSectionId) !== null
-              ? t('settings.bots.title', 'Bots')
-              : (view.activePageRow?.title ??
-                navigation.navSections.find((section) => section.id === model.activeSectionId)
-                  ?.title)) ?? t('settings.breadcrumb.settings', 'Settings')
-          }
-          subPage={getSettingsSubPage(context, t)}
           onClose={interactions.closeSettingsPageWithPromptGuard}
           hostPicker={renderSettingsHeaderHostPicker(context)}
         />
@@ -331,6 +335,11 @@ export function renderSettingsPage(
             onValueChange={(id) => void actions.scrollToSection(id)}
             className="min-h-0 min-w-0 flex-1 gap-0 bg-transparent text-foreground"
           >
+            {heading ? (
+              <div className="shrink-0 px-5 pt-5 sm:px-7">
+                <SettingsContentHeading {...heading} />
+              </div>
+            ) : null}
             {tabPage ? <SettingsPageTabs page={tabPage} activeId={model.activeSectionId} /> : null}
             <TabsContent
               value={model.activeSectionId}

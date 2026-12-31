@@ -1,6 +1,6 @@
 // A bot's settings: one view with a root and drill-in subpages, shown by two hosts, the bot's right panel
 // (its header gear) and Settings › Bots. Hosts differ only in width, scrolling and where Back goes from the root.
-import { SettingsSubpageHeading } from '@/components/settings/navigation/SettingsBackButton'
+import { SettingsContentHeading } from '@/components/settings/navigation/SettingsHeader'
 import { useResetOtherBotConnectorPage } from '../bot-connector-page'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef } from 'react'
 import { CaretLeft as ChevronLeft, CloudSlash as CloudOff } from '@phosphor-icons/react'
@@ -59,10 +59,9 @@ function BotSettingsHeading({
   const onBack = (): void => go(page ? 'root' : 'exit')
   if (host === 'page') {
     return (
-      <SettingsSubpageHeading
+      <SettingsContentHeading
         title={page ? botSettingsPageTitle(page) : bot.name}
-        label={back}
-        onBack={onBack}
+        back={{ label: back, onBack }}
       />
     )
   }
