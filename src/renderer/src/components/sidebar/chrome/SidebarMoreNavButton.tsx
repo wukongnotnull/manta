@@ -1,16 +1,8 @@
 import React, { useState } from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
-import {
-  SquaresFour as Blocks,
-  BookOpen,
-  Clock,
-  Files,
-  List,
-  DotsThree as MoreHorizontal,
-  DeviceMobile as Smartphone,
-  type Icon as LucideIcon
-} from '@phosphor-icons/react'
-import { appStoreActions } from '@/store/actions'
+import { DotsThree as MoreHorizontal } from '@phosphor-icons/react'
+import { EditSidebarDialog, getSidebarNavItems } from './EditSidebarDialog'
+import type { SidebarButtonVisibility } from './sidebar-nav-visibility'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -21,123 +13,22 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle
-} from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
 import { SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-nav-controls'
 
-type SidebarMoreNavButtonProps = {
-  pluginsAvailable: boolean
-  showTasksButton: boolean
-  showArtifactsButton: boolean
-  showSkillsButton: boolean
-  showPluginsButton: boolean
-  showAutomationsButton: boolean
-  showMobileButton: boolean
-}
-
-type SidebarNavItemEntry = {
-  id: string
-  label: string
-  icon: LucideIcon
-  visible: boolean
-  active: boolean
-  onSelect: () => void
-  onToggle: (checked: boolean) => void
-}
-
 export function SidebarMoreNavButton({
-  pluginsAvailable,
-  showTasksButton,
-  showArtifactsButton,
-  showSkillsButton,
-  showPluginsButton,
-  showAutomationsButton,
-  showMobileButton
-}: SidebarMoreNavButtonProps): React.JSX.Element {
+  visibility
+}: {
+  visibility: SidebarButtonVisibility
+}): React.JSX.Element {
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
   const t = useTranslate()
   const [menuOpen, setMenuOpen] = useState(false)
   const [editDialogOpen, setEditDialogOpen] = useState(false)
 
   const activeView = useAppStoreKey('activeView')
-  const openTaskPage = appStoreActions.openTaskPage
-  const openArtifactsPage = appStoreActions.openArtifactsPage
-  const openSkillsPage = appStoreActions.openSkillsPage
-  const openPluginsPage = appStoreActions.openPluginsPage
-  const openAutomationsPage = appStoreActions.openAutomationsPage
-  const openMobilePage = appStoreActions.openMobilePage
-  const updateSettings = appStoreActions.updateSettings
-
-  const navItems: SidebarNavItemEntry[] = [
-    {
-      id: 'tasks',
-      label: t('auto.components.sidebar.SidebarNav.fee535205b', 'Tasks'),
-      icon: List,
-      visible: showTasksButton,
-      active: activeView === 'tasks',
-      onSelect: () => openTaskPage(),
-      onToggle: (checked) => void updateSettings({ showTasksButton: checked })
-    },
-    {
-      id: 'artifacts',
-      label: t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts'),
-      icon: Files,
-      visible: showArtifactsButton,
-      active: activeView === 'artifacts',
-      onSelect: openArtifactsPage,
-      onToggle: (checked) => void updateSettings({ showArtifactsButton: checked })
-    },
-    {
-      id: 'skills',
-      label: t('auto.components.sidebar.SidebarNav.skills', 'Skills & Plugins'),
-      icon: BookOpen,
-      visible: showSkillsButton,
-      active: activeView === 'skills',
-      onSelect: openSkillsPage,
-      onToggle: (checked) => void updateSettings({ showSkillsButton: checked })
-    },
-    ...(pluginsAvailable
-      ? [
-          {
-            id: 'plugins',
-            label: t('auto.components.sidebar.SidebarNav.extensions', 'Extensions'),
-            icon: Blocks,
-            visible: showPluginsButton,
-            active: activeView === 'plugins',
-            onSelect: openPluginsPage,
-            onToggle: (checked: boolean) => void updateSettings({ showPluginsButton: checked })
-          }
-        ]
-      : []),
-    {
-      id: 'automations',
-      label: t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations'),
-      icon: Clock,
-      visible: showAutomationsButton,
-      active: activeView === 'automations',
-      onSelect: openAutomationsPage,
-      onToggle: (checked) => void updateSettings({ showAutomationsButton: checked })
-    },
-    {
-      id: 'mobile',
-      label: t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Manta Mobile'),
-      icon: Smartphone,
-      visible: showMobileButton,
-      active: activeView === 'mobile',
-      onSelect: openMobilePage,
-      onToggle: (checked) => void updateSettings({ showMobileButton: checked })
-    }
-  ]
-
+  const navItems = getSidebarNavItems(visibility, t)
   const hiddenItems = navItems.filter((item) => !item.visible)
-  const hasActiveHiddenItem = hiddenItems.some((item) => item.active)
+  const hasActiveHiddenItem = hiddenItems.some((item) => item.id === activeView)
   const isHighlighted = menuOpen || hasActiveHiddenItem
 
   return (
@@ -145,6 +36,7 @@ export function SidebarMoreNavButton({
       <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
         <DropdownMenuTrigger asChild>
           <button
+            ref={triggerRef}
             type="button"
             aria-expanded={menuOpen}
             className={sidebarNavigation({ active: isHighlighted })}
@@ -165,7 +57,7 @@ export function SidebarMoreNavButton({
               <DropdownMenuItem
                 key={item.id}
                 onSelect={item.onSelect}
-                data-current={item.active || undefined}
+                data-current={item.id === activeView || undefined}
               >
                 <Icon className="size-4 shrink-0" />
                 <span className="flex-1 truncate">{item.label}</span>
@@ -182,50 +74,12 @@ export function SidebarMoreNavButton({
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
-        <DialogContent className="sm:max-w-[360px]">
-          <DialogHeader>
-            <DialogTitle>{t('sidebar.more.editDialogTitle', 'Edit sidebar')}</DialogTitle>
-            <DialogDescription className="sr-only">
-              {t(
-                'sidebar.more.editDialogDescription',
-                'Choose which navigation items appear in the sidebar. Hidden items remain available under More.'
-              )}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex flex-col gap-3 py-1">
-            {navItems.map((item) => {
-              const Icon = item.icon
-              const checkboxId = `edit-sidebar-item-${item.id}`
-              return (
-                <label
-                  key={item.id}
-                  htmlFor={checkboxId}
-                  className="flex cursor-pointer items-center gap-3 text-sm text-foreground select-none"
-                >
-                  <Checkbox
-                    id={checkboxId}
-                    checked={item.visible}
-                    onCheckedChange={(checked) => item.onToggle(checked === true)}
-                  />
-                  <Icon className="size-4 shrink-0 text-foreground/80" />
-                  <span className="truncate">{item.label}</span>
-                </label>
-              )
-            })}
-          </div>
-          <DialogFooter>
-            <Button
-              variant="strong"
-              type="button"
-              size="sm"
-              onClick={() => setEditDialogOpen(false)}
-            >
-              {t('sidebar.more.done', 'Done')}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <EditSidebarDialog
+        open={editDialogOpen}
+        onOpenChange={setEditDialogOpen}
+        navItems={navItems}
+        returnFocusRef={triggerRef}
+      />
     </>
   )
 }

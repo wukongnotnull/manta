@@ -15,7 +15,6 @@ import {
   APPEARANCE_EDITOR_THEME_SETTING_ID,
   getCodeEditorThemeEntries,
   getThemeEntries,
-  getTitlebarEntries,
   getTypographyEntries,
   getZoomEntries
 } from './appearance-search'
@@ -296,22 +295,9 @@ export function AppearanceSystemSection({
   const t = useTranslate()
   const menuBarIconEntry = getMenuBarIconEntries({ showMenuBarIcon: true })[0]
   const systemTrayEntry = getSystemTrayEntries({ showSystemTray: true })[0]
-  const titlebarEntry = getTitlebarEntries()[0]
   const reduceVisualEffectsEntry = getReduceVisualEffectsEntries()[0]
   return (
     <>
-      <SearchableSetting
-        title={t('auto.components.settings.AppearancePane.8063dd3b6b', 'App name in title bar')}
-        description={titlebarEntry?.description}
-        keywords={titlebarEntry?.keywords}
-      >
-        <SettingsSwitchRow
-          label={t('auto.components.settings.AppearancePane.8063dd3b6b', 'App name in title bar')}
-          checked={settings.showTitlebarAppName}
-          onChange={() => updateSettings({ showTitlebarAppName: !settings.showTitlebarAppName })}
-        />
-      </SearchableSetting>
-
       <ReduceVisualEffectsSetting
         entry={reduceVisualEffectsEntry}
         enabled={settings.reduceVisualEffects === true}

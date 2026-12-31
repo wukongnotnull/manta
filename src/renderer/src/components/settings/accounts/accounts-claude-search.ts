@@ -19,10 +19,6 @@ export const getAccountsClaudeSearchEntries = createLocalizedCatalog(() => [
         'auto.components.settings.accounts.search.e949b08ffb',
         'rate limit'
       ),
-      ...translateSearchKeyword(
-        'auto.components.settings.accounts.search.86edc96bc9',
-        'status bar'
-      ),
       ...translateSearchKeyword('auto.components.settings.accounts.search.c759741d77', 'quota'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.f2d666a886', 'optional')
     ]
@@ -54,11 +50,7 @@ export const getAccountsClaudeSearchEntries = createLocalizedCatalog(() => [
         'auto.components.settings.accounts.search.7118d2f908',
         'credentials'
       ),
-      ...translateSearchKeyword(
-        'auto.components.settings.accounts.search.e949b08ffb',
-        'rate limit'
-      ),
-      ...translateSearchKeyword('auto.components.settings.accounts.search.86edc96bc9', 'status bar')
+      ...translateSearchKeyword('auto.components.settings.accounts.search.e949b08ffb', 'rate limit')
     ]
   }
 ])

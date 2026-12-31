@@ -19,7 +19,8 @@ import { WorktreeJumpPalette } from '@/components/worktree-jump/worktree-jump-pa
 import { useTranslate } from '@/i18n/use-translate'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
+import { useShallow } from '@/store/shallow'
+import { getSidebarButtonVisibility } from './sidebar-nav-visibility'
 import { openWorkspaceCreationComposerWithTourHandoff } from '../../contextual-tours/workspace-creation-tour-handoff'
 import { SidebarMobileNavButton } from './SidebarMobileNavButton'
 import { SidebarMoreNavButton } from './SidebarMoreNavButton'
@@ -30,37 +31,7 @@ import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-c
 import { appStoreActions } from '@/store/actions'
 import { SidebarTerminalSessionLauncher } from './SidebarTerminalSessionLauncher'
 
-export function shouldShowMobileButton(
-  settings: Partial<Pick<GlobalSettings, 'showMobileButton'>> | null | undefined
-): boolean {
-  // Default-off: existing profiles without a choice were migrated to an explicit true on load.
-  return settings?.showMobileButton === true
-}
-
-export function shouldShowPluginsButton(
-  settings: Partial<Pick<GlobalSettings, 'showPluginsButton'>> | null | undefined,
-  webClient = isWebClientLocation()
-): boolean {
-  return settings?.showPluginsButton === true && !webClient
-}
-
-export function shouldShowAutomationsButton(
-  settings: Partial<Pick<GlobalSettings, 'showAutomationsButton'>> | null | undefined
-): boolean {
-  return settings?.showAutomationsButton !== false
-}
-
-export function shouldShowArtifactsButton(
-  settings: Partial<Pick<GlobalSettings, 'showArtifactsButton'>> | null | undefined
-): boolean {
-  return settings?.showArtifactsButton === true
-}
-
-export function shouldShowSkillsButton(
-  settings: Partial<Pick<GlobalSettings, 'showSkillsButton'>> | null | undefined
-): boolean {
-  return settings?.showSkillsButton === true
-}
+export { shouldShowMobileButton } from './sidebar-nav-visibility'
 
 export function shouldShowAgentDashboardButton(
   settings: Partial<Pick<GlobalSettings, 'experimentalAgentDashboardPopout'>> | null | undefined
@@ -109,7 +80,6 @@ const SidebarNav = React.memo(function SidebarNav({
   newSessionOnly?: boolean
 }) {
   const t = useTranslate()
-  const pluginsAvailable = !isWebClientLocation()
   // Subscribe across this memo boundary; translate still handles pseudo-localization.
   useTranslation()
   const projectClaim = useCurrentWindowProjectClaim()
@@ -130,25 +100,7 @@ const SidebarNav = React.memo(function SidebarNav({
   const showAgentDashboardButton = useAppStoreKey('settings', (settings) =>
     shouldShowAgentDashboardButton(settings)
   )
-  const showTasksButton = useAppStoreKey(
-    'settings',
-    (settings) => settings?.showTasksButton !== false
-  )
-  const showAutomationsButton = useAppStoreKey('settings', (settings) =>
-    shouldShowAutomationsButton(settings)
-  )
-  const showMobileButton = useAppStoreKey('settings', (settings) =>
-    shouldShowMobileButton(settings)
-  )
-  const showArtifactsButton = useAppStoreKey('settings', (settings) =>
-    shouldShowArtifactsButton(settings)
-  )
-  const showSkillsButton = useAppStoreKey('settings', (settings) =>
-    shouldShowSkillsButton(settings)
-  )
-  const showPluginsButton = useAppStoreKey('settings', (settings) =>
-    shouldShowPluginsButton(settings)
-  )
+  const visibility = useAppStoreKey('settings', useShallow(getSidebarButtonVisibility))
   const newSessionActive = activeView === 'new-session'
   const agentSurface = useEffectiveLaunchSurface()
   const automationsActive = activeView === 'automations'
@@ -237,7 +189,7 @@ const SidebarNav = React.memo(function SidebarNav({
               <React.Suspense fallback={null}>
                 <LazySidebarTaskNavButton />
               </React.Suspense>
-              {showArtifactsButton ? (
+              {visibility.artifacts ? (
                 <ContextMenu>
                   <ContextMenuTrigger asChild>
                     <button
@@ -260,7 +212,7 @@ const SidebarNav = React.memo(function SidebarNav({
                   <HideSidebarMenu onHide={hideArtifactsButton} />
                 </ContextMenu>
               ) : null}
-              {showSkillsButton ? (
+              {visibility.skills ? (
                 <ContextMenu>
                   <ContextMenuTrigger asChild>
                     <button
@@ -276,14 +228,14 @@ const SidebarNav = React.memo(function SidebarNav({
                         )}
                       />
                       <span className="flex-1">
-                        {t('auto.components.sidebar.SidebarNav.skills', 'Skills & Plugins')}
+                        {t('auto.components.sidebar.SidebarNav.skills', 'Skills')}
                       </span>
                     </button>
                   </ContextMenuTrigger>
                   <HideSidebarMenu onHide={hideSkillsButton} />
                 </ContextMenu>
               ) : null}
-              {showPluginsButton ? (
+              {visibility.extensions ? (
                 <ContextMenu>
                   <ContextMenuTrigger asChild>
                     <button
@@ -306,7 +258,7 @@ const SidebarNav = React.memo(function SidebarNav({
                   <HideSidebarMenu onHide={hidePluginsButton} />
                 </ContextMenu>
               ) : null}
-              {showAutomationsButton ? (
+              {visibility.automations ? (
                 <ContextMenu>
                   <ContextMenuTrigger asChild>
                     <button
@@ -334,16 +286,8 @@ const SidebarNav = React.memo(function SidebarNav({
                   <AgentDashboardSidebarEntry />
                 </React.Suspense>
               ) : null}
-              {showMobileButton ? <SidebarMobileNavButton active={mobileActive} /> : null}
-              <SidebarMoreNavButton
-                pluginsAvailable={pluginsAvailable}
-                showTasksButton={showTasksButton}
-                showArtifactsButton={showArtifactsButton}
-                showSkillsButton={showSkillsButton}
-                showPluginsButton={showPluginsButton}
-                showAutomationsButton={showAutomationsButton}
-                showMobileButton={showMobileButton}
-              />
+              {visibility.mobile ? <SidebarMobileNavButton active={mobileActive} /> : null}
+              <SidebarMoreNavButton visibility={visibility} />
             </>
           )}
         </>

@@ -110,7 +110,7 @@ export function ZcodePlanAccountsSection({
       title={t('auto.components.settings.ZcodePlanAccountsSection.title', 'GLM Coding Plan')}
       description={t(
         'auto.components.settings.ZcodePlanAccountsSection.subtitle',
-        'Show GLM Coding Plan usage in the status bar with a Z.AI or Zhipu API key. No ZCode CLI required.'
+        'Show GLM Coding Plan usage in the sidebar with a Z.AI or Zhipu API key. No ZCode CLI required.'
       )}
       action={
         consoleUrl ? (
@@ -376,7 +376,7 @@ export function ZcodePlanAccountsSection({
           title={t('auto.components.settings.ZcodePlanAccountsSection.usageTitle', 'Plan usage')}
           description={t(
             'auto.components.settings.ZcodePlanAccountsSection.usageDescription',
-            'Live quota windows for the linked Coding Plan, refreshed with the status bar usage cycle.'
+            'Live quota windows for the linked Coding Plan, refreshed with other usage data.'
           )}
           keywords={ZCODE_SEARCH_KEYWORDS}
           className="py-3"

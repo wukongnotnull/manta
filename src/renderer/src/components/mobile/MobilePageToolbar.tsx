@@ -21,7 +21,7 @@ export function MobilePageToolbar({
   const sidebarToggleTooltip = showMobileButton
     ? t(
         'auto.components.mobile.MobilePageToolbar.e1c7b4a92d',
-        'Configure in Settings > Mobile connection.'
+        'To restore the shortcut, choose More → Edit sidebar.'
       )
     : t(
         'auto.components.mobile.MobilePageToolbar.f3d8e5b71a',

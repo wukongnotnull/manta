@@ -22,19 +22,5 @@ export const getArtifactsSettingsSearchEntries = createLocalizedCatalog(() => [
         'permission'
       )
     ]
-  },
-  {
-    title: translate('auto.components.settings.artifacts.09f41ce46c', 'Show artifacts button'),
-    description: translate(
-      'auto.components.settings.artifacts.showButtonDescription',
-      'Show the Artifacts shortcut in the sidebar.'
-    ),
-    keywords: [
-      ...translateSearchKeyword('auto.components.settings.artifacts.keywordArtifacts', 'artifacts'),
-      ...translateSearchKeyword('auto.components.settings.artifacts.keywordShare', 'share'),
-      ...translateSearchKeyword('auto.components.settings.artifacts.keywordHtml', 'HTML'),
-      ...translateSearchKeyword('auto.components.settings.artifacts.keywordMarkdown', 'Markdown'),
-      ...translateSearchKeyword('auto.components.settings.artifacts.keywordUpload', 'upload')
-    ]
   }
 ])

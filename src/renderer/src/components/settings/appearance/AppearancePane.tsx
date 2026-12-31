@@ -1,5 +1,4 @@
 import type React from 'react'
-import { useLayoutEffect } from 'react'
 
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 
@@ -10,7 +9,6 @@ import {
 } from './AppearanceInterfaceSection'
 import { AppearanceWindowSidebarSection } from './AppearanceWindowSidebarSection'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
-import { AppearanceStatusBarSection } from './AppearanceStatusBarSection'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { matchesSettingsSearch } from '../search/settings-search'
 import { useAppStore } from '../../../store/index'
@@ -20,7 +18,6 @@ import {
   selectDrawsNewWorktreeCards
 } from '@/store/appearance/worktree-card-style'
 import { getWorktreeCardStyleEntry } from './appearance-worktree-card-style-search'
-import { USAGE_PERCENTAGE_DISPLAY_SETTING_ID } from './appearance-usage-percentage-search'
 import { getAppIconEntries } from './appearance-app-icon-search'
 import { getTilingWindowModeEntry } from './appearance-search'
 import { getWorkspaceCardLayoutEntry } from './appearance-sidebar-search'
@@ -29,10 +26,9 @@ import { normalizeAppIconId } from '../../../../../shared/app-lifecycle/identity
 import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useTranslate } from '@/i18n/use-translate'
-import { appStoreActions } from '@/store/actions'
 
 type AppearancePaneProps = {
-  section: 'appearance' | 'appearance-fonts' | 'appearance-window' | 'appearance-status'
+  section: 'appearance' | 'appearance-fonts' | 'appearance-window'
   settings: GlobalSettings
   updateSettings: (updates: Partial<GlobalSettings>) => void
   applyTheme: (theme: 'system' | 'dark' | 'light') => void
@@ -50,8 +46,6 @@ export function AppearancePane({
 }: AppearancePaneProps): React.JSX.Element {
   const t = useTranslate()
   const searchQuery = useAppStoreKey('settingsSearchQuery')
-  const appearanceAccordionDeepLink = useAppStoreKey('appearanceAccordionDeepLink')
-  const clearAppearanceAccordionDeepLink = appStoreActions.clearAppearanceAccordionDeepLink
   const isWebClient = isWebClientLocation()
   // Web clients have no local system tray; require desktop Electron.
   const supportsSystemTray = ['win32', 'linux'].includes(getRendererAppPlatform()) && !isWebClient
@@ -65,20 +59,6 @@ export function AppearancePane({
     ? getWorktreeCardStyleEntry()
     : undefined
 
-  useLayoutEffect(() => {
-    if (!appearanceAccordionDeepLink || section !== 'appearance-status') {
-      return
-    }
-    clearAppearanceAccordionDeepLink()
-    const frameId = requestAnimationFrame(() => {
-      document
-        .getElementById(USAGE_PERCENTAGE_DISPLAY_SETTING_ID)
-        ?.scrollIntoView({ block: 'nearest' })
-    })
-    return () => {
-      cancelAnimationFrame(frameId)
-    }
-  }, [appearanceAccordionDeepLink, clearAppearanceAccordionDeepLink, section])
   const primary = { settings, updateSettings, forceVisiblePrimary: searchQuery.trim() === '' }
   if (section === 'appearance-fonts') {
     return (
@@ -90,9 +70,6 @@ export function AppearancePane({
         />
       </SettingsGroup>
     )
-  }
-  if (section === 'appearance-status') {
-    return <AppearanceStatusBarSection />
   }
   if (section === 'appearance-window') {
     return (

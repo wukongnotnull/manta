@@ -72,10 +72,6 @@ export const getAccountsCodexSearchEntries = createLocalizedCatalog(() => [
         'auto.components.settings.accounts.search.e949b08ffb',
         'rate limit'
       ),
-      ...translateSearchKeyword(
-        'auto.components.settings.accounts.search.86edc96bc9',
-        'status bar'
-      ),
       ...translateSearchKeyword('auto.components.settings.accounts.search.c759741d77', 'quota'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.f2d666a886', 'optional'),
       ...translateSearchKeyword(
@@ -101,10 +97,6 @@ export const getAccountsCodexSearchEntries = createLocalizedCatalog(() => [
       ...translateSearchKeyword('auto.components.settings.accounts.search.06662af91e', 'account'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.5b3f18ef4a', 'switch'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.8b06729e0f', 'active'),
-      ...translateSearchKeyword(
-        'auto.components.settings.accounts.search.86edc96bc9',
-        'status bar'
-      ),
       ...translateSearchKeyword('auto.components.settings.accounts.search.f2d666a886', 'optional'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.35b461d817', 'sign in')
     ]
@@ -126,11 +118,7 @@ export const getAccountsOpencodeSearchEntries = createLocalizedCatalog(() => [
       ...translateSearchKeyword('auto.components.settings.accounts.search.61f7d1fcbe', 'cookie'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.9c4e40cf6b', 'session'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.37020a02c2', 'console'),
-      ...translateSearchKeyword(
-        'auto.components.settings.accounts.search.e949b08ffb',
-        'rate limit'
-      ),
-      ...translateSearchKeyword('auto.components.settings.accounts.search.86edc96bc9', 'status bar')
+      ...translateSearchKeyword('auto.components.settings.accounts.search.e949b08ffb', 'rate limit')
     ]
   },
   {
@@ -147,11 +135,7 @@ export const getAccountsOpencodeSearchEntries = createLocalizedCatalog(() => [
       ...translateSearchKeyword('auto.components.settings.accounts.search.be8b621bdc', 'workspace'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.421c6be25e', 'id'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.7e67d7d1b6', 'wrk'),
-      ...translateSearchKeyword(
-        'auto.components.settings.accounts.search.e949b08ffb',
-        'rate limit'
-      ),
-      ...translateSearchKeyword('auto.components.settings.accounts.search.86edc96bc9', 'status bar')
+      ...translateSearchKeyword('auto.components.settings.accounts.search.e949b08ffb', 'rate limit')
     ]
   },
   {
@@ -174,11 +158,7 @@ export const getAccountsOpencodeSearchEntries = createLocalizedCatalog(() => [
         'auto.components.settings.integrations.search.3c3d3d8ffa',
         'connect'
       ),
-      ...translateSearchKeyword(
-        'auto.components.settings.accounts.search.e949b08ffb',
-        'rate limit'
-      ),
-      ...translateSearchKeyword('auto.components.settings.accounts.search.86edc96bc9', 'status bar')
+      ...translateSearchKeyword('auto.components.settings.accounts.search.e949b08ffb', 'rate limit')
     ]
   }
 ])
@@ -201,11 +181,7 @@ export const getAccountsGrokSearchEntries = createLocalizedCatalog(() => [
       ...translateSearchKeyword('auto.components.stats.stats.search.d6e9f0a1b2', 'credits'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.b0a4e8c6d9', 'oauth'),
       ...translateSearchKeyword('auto.components.settings.accounts.search.a9f3d7b5c8', 'login'),
-      ...translateSearchKeyword(
-        'auto.components.settings.accounts.search.e949b08ffb',
-        'rate limit'
-      ),
-      ...translateSearchKeyword('auto.components.settings.accounts.search.86edc96bc9', 'status bar')
+      ...translateSearchKeyword('auto.components.settings.accounts.search.e949b08ffb', 'rate limit')
     ]
   }
 ])
@@ -258,10 +234,6 @@ export const getAccountsCursorSearchEntries = createLocalizedCatalog(() => [
       ...translateSearchKeyword(
         'auto.components.settings.accounts.search.cursor.kw.rateLimit',
         'rate limit'
-      ),
-      ...translateSearchKeyword(
-        'auto.components.settings.accounts.search.cursor.kw.statusBar',
-        'status bar'
       )
     ]
   }

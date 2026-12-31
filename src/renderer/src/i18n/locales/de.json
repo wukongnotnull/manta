@@ -403,6 +403,13 @@
     "projectSessions": {
       "openInSplitView": "Geteilte Ansicht",
       "splitNeedsAnotherSession": "Wähle eine andere Sitzung für die geteilte Ansicht"
+    },
+    "more": {
+      "button": "Mehr",
+      "editSidebar": "Seitenleiste bearbeiten…",
+      "editDialogTitle": "Seitenleiste bearbeiten",
+      "editDialogDescription": "Wähle aus, was in der Seitenleiste erscheint. Ausgeblendete Einträge findest du unter „Mehr“.",
+      "done": "Fertig"
     }
   },
   "app": {
@@ -1129,7 +1136,6 @@
       "chatVoice": "Chat und Spracheingabe",
       "bots": "Bots",
       "orchestration": "Agenten koordinieren",
-      "automations": "Automatisierungen",
       "browser": "Browser",
       "computerUse": "Computersteuerung",
       "skillsMcp": "Skills und MCP",
@@ -1293,30 +1299,6 @@
         "russian": "Русский",
         "turkish": "Türkçe",
         "german": "Deutsch"
-      },
-      "statusBar": {
-        "claudeToggleDescription": "Tokens und Kosten für den aktiven Arbeitsbereich.",
-        "codexToggleDescription": "Tokens und Kosten für den aktiven Arbeitsbereich.",
-        "geminiToggleDescription": "Tokens und Kosten für den aktiven Arbeitsbereich.",
-        "opencodeGoToggleDescription": "Tokens und Kosten für den aktiven Arbeitsbereich.",
-        "kimiToggleDescription": "Abonnementnutzung für den aktiven Arbeitsbereich.",
-        "minimaxToggleDescription": "Abonnementnutzung für den aktiven Arbeitsbereich.",
-        "sshToggleDescription": "Verbindungsstatus von SSH- und entfernten Orca-Hosts.",
-        "resourceUsageToggleDescription": "Öffne die Ressourcenverwaltung für CPU, Arbeitsspeicher, Sitzungen, Daemon-Steuerung und Speicherplatzanalysen.",
-        "portsToggleDescription": "Ports des Arbeitsbereichs und externe lauschende Dienste anzeigen.",
-        "grokToggleDescription": "Wöchentlich verbrauchte Credits deines Grok-CLI-Kontos.",
-        "cursorToggleDescription": "Tarifnutzung aus deiner Anmeldung bei cursor-agent oder Cursor IDE.",
-        "zcodeToggleDescription": "Verbrauchtes Coding-Plan-Kontingent.",
-        "museToggleDescription": "Abonnementkontingent aus der Muse CLI.",
-        "gitBlameTitle": "Git Blame",
-        "gitBlameDescription": "Zeigt in der Statusleiste, wer die Zeile am Cursor zuletzt geändert hat.",
-        "gitBlameKeywordBlame": "blame",
-        "gitBlameKeywordAuthor": "Autor",
-        "gitBlameKeywordCommit": "Commit",
-        "gitBlameToggleDescription": "Zeigt, wer die aktuelle Zeile zuletzt geändert hat und wann. Klicken, um den Commit zu öffnen.",
-        "antigravityToggleDescription": "Abonnementnutzung für den aktiven Arbeitsbereich.",
-        "copilotToggleDescription": "Verbleibende KI-Credits deines Copilot-CLI-Kontos.",
-        "deepseekToggleDescription": "API-Prepaid-Guthaben."
       },
       "menuBarIcon": {
         "description": "Über die macOS-Menüleiste auf Orca zugreifen und Aktivitäten prüfen.",
@@ -3514,7 +3496,6 @@
       "openLinks": "Weblinks öffnen",
       "pageDefaults": "Seitenvorgaben",
       "profilesAndCookies": "Profile und Cookies",
-      "providerUsage": "Anbieternutzung",
       "publicLinks": "Öffentliche Links",
       "reading": "Nachrichten lesen",
       "remoteInput": "Remote-Eingabe",
@@ -3529,9 +3510,13 @@
       "systemAccess": "Systemzugriff und Automatisierung",
       "terminalLimits": "Scrollback und Sitzungslimits",
       "typography": "Schrift und Satz",
-      "usageFormat": "Nutzungsanzeige",
-      "workers": "Worker-Verhalten",
-      "workspaceIndicators": "Arbeitsbereichsanzeigen"
+      "workers": "Worker-Verhalten"
+    },
+    "usageDisplay": {
+      "overview": "Nutzungsübersicht",
+      "title": "Anzeigeeinstellungen",
+      "providers": "Anbieter in der Seitenleiste",
+      "description": "Wähle die Anbieter für die Nutzungsanzeige in der Seitenleiste aus. Bei manchen Anbietern pausieren die Aktualisierungen, wenn du sie ausblendest."
     }
   },
   "menu": {
@@ -3546,11 +3531,9 @@
     "appearance": "Darstellung",
     "toggleLeftSidebar": "Linke Seitenleiste ein-/ausblenden",
     "toggleRightSidebar": "Rechte Seitenleiste ein-/ausblenden",
-    "showStatusBar": "Statusleiste anzeigen",
     "showTasksButton": "Schaltfläche „Aufgaben“ anzeigen",
     "showAutomationsButton": "Schaltfläche „Automatisierungen“ anzeigen",
     "showMobileButton": "Schaltfläche „Orca Mobile“ anzeigen",
-    "showTitlebarAppName": "App-Namen in der Titelleiste anzeigen",
     "view": "Ansicht",
     "reload": "Neu laden",
     "forceReload": "Neuladen erzwingen",
@@ -4959,8 +4942,6 @@
         "tasksDescription": "Anbieter verbinden, den Linear-Skill installieren und festlegen, was unter „Aufgaben“ angezeigt wird.",
         "artifactsTitle": "Artefakte",
         "artifactsDescription": "HTML- und Markdown-Dateien mit dem Team teilen und ihre öffentlichen Links verwalten.",
-        "automationsTitle": "Automatisierungen",
-        "automationsDescription": "Agentenaufgaben planen und festlegen, ob Automatisierungen in der Seitenleiste angezeigt werden.",
         "shareSkillsTitle": "Skills teilen",
         "shareSkillsDescription": "Skills über einen nicht gelisteten Link teilen. Alle, die den Link haben, können sie installieren."
       },
@@ -8357,7 +8338,7 @@
         },
         "GrokUsagePane": {
           "g8h9i0j1k2": "Grok-Nutzung",
-          "b2d3e4f5c6": "Wöchentliche Abonnement-Credits aus Grok CLI OAuth (~/.grok/auth.json). Gleiche Quelle wie in der Statusleiste.",
+          "b2d3e4f5c6": "Melde dich bei Grok CLI an, um dein wöchentliches Abo-Guthaben zu sehen.",
           "c3e4f5a6b7": "Unter „Konten“ einrichten",
           "h9i0j1k2l3": " • {{value0}}",
           "i0j1k2l3m4": "Grok-Nutzungsdaten aktualisieren",
@@ -10676,7 +10657,7 @@
               "description": "Optionale Überschreibung. Orca prüft zuerst den mit /connect gespeicherten Schlüssel, dann OPENCODE_API_KEY.",
               "label": "API-Schlüssel für OpenCode Go",
               "placeholder": "Leer lassen, um den durch /connect gespeicherten Schlüssel oder OPENCODE_API_KEY zu verwenden",
-              "help": "OpenCode-Go-Nutzung in der Statusleiste anzeigen. Nur ältere OpenCode-Black-Konten benötigen ein Sitzungs-Cookie.",
+              "help": "OpenCode-Go-Nutzung in der Seitenleiste anzeigen. Nur ältere OpenCode-Black-Konten benötigen ein Sitzungs-Cookie.",
               "checking": "Wird geprüft…",
               "unavailable": "Status nicht verfügbar",
               "9447604f08": "API-Schlüssel für OpenCode Go"
@@ -10762,7 +10743,6 @@
         "AppearancePane": {
           "b707773a0d": "Beim Schließen des Fensters läuft Orca im Infobereich weiter. Unter Linux minimiert Orca sich, wenn kein Infobereich erkannt wird.",
           "0cd9b8228f": "Erscheint im Dock und im Fensterwechsler.",
-          "61d842eca0": "Orca Mobile bleibt im Werkzeugkasten verfügbar, wenn es in der Seitenleiste ausgeblendet ist.",
           "dc29f3cc0d": "Seitenleiste",
           "ef89200c1f": "außerhalb eines Terminal-Bereichs.",
           "fd89b5487c": "Hell",
@@ -10781,9 +10761,8 @@
             "tintOpacityRange": "0 bis {{max}}"
           },
           "interfaceTitle": "Oberfläche",
-          "windowSidebarSummary": "Seitenleiste, Statusleiste und Datei-Explorer",
+          "windowSidebarSummary": "Fenster, Seitenleiste und Datei-Explorer",
           "gitIgnoredGlossary": "Dateien, die von .gitignore erfasst werden.",
-          "statusBarDescription": "Wähle, welche Indikatoren angezeigt werden.",
           "showPinnedWorktreesInGroups": {
             "title": "Angeheftete Worktrees in ihren Listen behalten",
             "description": "Angeheftete Worktrees unter „Alle“, „Projekt“, „Status“ und „PR“ sowie „Angeheftet“ anzeigen."
@@ -10793,10 +10772,8 @@
           "173edfb768": "UI-Zoom",
           "907888cd09": "App-Symbol",
           "8e374ce9a3": "Datei-Explorer",
-          "3a5d06686d": "Statusleiste",
           "7be0027489": "Schaltfläche „Automatisierungen“ anzeigen",
-          "8063dd3b6b": "App-Name in der Titelleiste",
-          "d2b4ddbea0": "Schaltfläche „Orca Mobile“ anzeigen",
+          "d2b4ddbea0": "Schaltfläche „Manta Mobile“ anzeigen",
           "657a7230a2": "Oberflächenschrift",
           "95a5581f66": "Beim Schließen in den Infobereich minimieren",
           "e90c5d745a": "Fenster und Seitenleiste"
@@ -11471,10 +11448,7 @@
           "installOutro": ", dann kopple es unten.",
           "androidApkLabel": "Android-APK",
           "e7a3ae8c4e": "Mobil",
-          "174f4a3c6d": "Terminals und Agenten vom Smartphone aus steuern.",
-          "682293cadf": "Die Orca Mobile-Schaltfläche oben in der linken Seitenleiste anzeigen.",
-          "d4f2b65f30": "Die Orca Mobile-Verknüpfung in der Seitenleiste anzeigen.",
-          "49089c92b3": "Schaltfläche „Orca Mobile“ anzeigen"
+          "174f4a3c6d": "Terminals und Agenten vom Smartphone aus steuern."
         },
         "NotificationsPane": {
           "2772d2f257": "Benachrichtigungen überspringen, wenn der auslösende Worktree bereits sichtbar ist.",
@@ -12593,7 +12567,6 @@
         },
         "accounts": {
           "search": {
-            "86edc96bc9": "Statusleiste",
             "e949b08ffb": "Ratenlimit",
             "7e67d7d1b6": "wrk",
             "421c6be25e": "ID",
@@ -12650,8 +12623,7 @@
                 "cursor": "cursor",
                 "usage": "Nutzung",
                 "spend": "Ausgaben",
-                "rateLimit": "Ratenlimit",
-                "statusBar": "Statusleiste"
+                "rateLimit": "Ratenlimit"
               },
               "39bbdebe13": "Cursor-Nutzung"
             },
@@ -12686,7 +12658,7 @@
             },
             "deepseek": {
               "title": "DeepSeek-API",
-              "description": "Zeige dein DeepSeek-API-Prepaid-Guthaben in der Statusleiste und auf Mobilgeräten an.",
+              "description": "Zeige dein DeepSeek-API-Prepaid-Guthaben in der Seitenleiste und auf Mobilgeräten an.",
               "kw": {
                 "deepseek": "deepseek",
                 "dsh": "dsh",
@@ -12799,27 +12771,16 @@
             "1f2880a9d5": "orca",
             "2cfb3420c0": "App-Symbol",
             "e80c2af428": "Erscheint im Dock und im Fensterwechsler.",
-            "839fb1e3ed": "Werkzeugkasten",
             "ac79fe4a04": "Anzeigen",
             "648eeada79": "Ausblenden",
             "6cf5f54ce1": "Schaltfläche",
             "5bff6a2ef0": "Seitenleiste",
-            "5e5b8878bf": "Telefon",
             "74618577c7": "mobil",
-            "682293cadf": "Die Orca Mobile-Schaltfläche oben in der linken Seitenleiste anzeigen.",
-            "4c920ab2d1": "Zeitplan",
             "58f4e22fa2": "Automatisierung",
             "b186f3cefb": "Automatisierungen",
-            "ae13a0d340": "Die Schaltfläche „Automatisierungen“ oben in der linken Seitenleiste anzeigen.",
-            "6b846424cc": "linear",
-            "2ee4810f38": "github",
             "0d5a74b606": "Aufgaben",
-            "9a248333c7": "Die Schaltfläche „Aufgaben“ oben in der linken Seitenleiste anzeigen.",
-            "a895d0f938": "Marke",
-            "51f957ce39": "Name",
             "36e006efc1": "App",
             "bed343b03e": "Titelleiste",
-            "18b4c4c30b": "Orca in der Titelleiste anzeigen.",
             "c1bca1885a": "Datei-Explorer",
             "9f2df826ac": "ignoriert",
             "08c86bf58e": "gitignore",
@@ -12841,46 +12802,18 @@
             "262fe1d24f": "dunkel",
             "0709c794f7": "Das Erscheinungsbild von Orca im App-Fenster auswählen.",
             "71e06350b4": "Design",
-            "dc02c8759d": "Arbeitsbereich",
-            "43cfba3b95": "Server",
-            "46d21eef62": "localhost",
-            "006e67b279": "Ports",
-            "896eb53fd4": "Statusleiste",
-            "0ececfa190": "Aktive Ports der Arbeitsbereiche in der Statusleiste anzeigen.",
-            "cf409b6c4d": "Ports",
-            "cb1cc62cf8": "Speicherplatz",
-            "90bdc043ea": "Datenträger",
             "96b4fb0064": "Terminal",
-            "4ddbde4999": "CPU",
-            "4355f18ac6": "Arbeitsspeicher",
-            "9c4d5f0894": "Verwaltung",
-            "c690a15849": "Ressource",
-            "81ef5abc2f": "CPU, Arbeitsspeicher, Terminals und Speicherplatz der Arbeitsbereiche über die Statusleiste prüfen.",
             "fe192b060e": "Host",
-            "f4997e0f8a": "Verbindung",
-            "a278406ed5": "entfernt",
-            "6ecad74eb3": "ssh",
-            "f17d66d0d2": "Verbindungsstatus der Remote-Hosts in der Statusleiste anzeigen.",
             "35565867cb": "moonshot",
             "de586def95": "Abonnement",
             "00a028f25f": "Nutzung",
-            "40e5c3c285": "kimi",
-            "c927a155d5": "Nutzung des Kimi-Abonnements in der Statusleiste anzeigen.",
             "25e51b62ee": "Ratenlimit",
             "d9e7cef86f": "Cookie",
-            "d16378a88f": "minimax",
-            "e46178eb1b": "Nutzung des MiniMax-Abonnements in der Statusleiste anzeigen.",
             "edbf0f63a0": "Kosten",
             "afbb6a3767": "Token",
-            "d77537b580": "opencode-go",
             "a9d56852eb": "opencode",
-            "7f72de7cbe": "Token-Nutzung und Kosten von OpenCode Go in der Statusleiste anzeigen.",
             "97957e374e": "openai",
-            "8dfd676c28": "codex",
-            "e9e4412545": "Token-Nutzung und Kosten von Codex in der Statusleiste anzeigen.",
             "dea0a9a665": "anthropic",
-            "c9fe3a7876": "claude",
-            "de50c6f516": "Token-Nutzung und Kosten von Claude in der Statusleiste anzeigen.",
             "language": {
               "locale": "Gebietsschema",
               "i18n": "i18n",
@@ -12916,12 +12849,9 @@
               "pr": "PR",
               "duplicate": "Duplikat"
             },
-            "e7d1b0f3a5": "Wöchentliche Credit-Nutzung von Grok über OAuth von Grok CLI anzeigen.",
-            "d6c0a9e2f4": "grok",
             "c5b9f8d1e3": "xai",
             "usagePercentageDisplayTitle": "Nutzung in Prozent",
             "usagePercentageDisplayDescription": "Nutzung als verbrauchten oder verbleibenden Prozentsatz anzeigen.",
-            "zcodeUsageDescription": "Kontingentnutzung des ZCode Coding Plan in der Statusleiste anzeigen.",
             "zcode": "zcode",
             "zai": "zai",
             "glm": "glm",
@@ -12934,61 +12864,34 @@
               "background": "Hintergrund"
             },
             "cursor": {
-              "description": "Tarifnutzung aus der Cursor-Anmeldung auf diesem Computer anzeigen.",
-              "kw": {
-                "cursor": "cursor"
-              },
               "34f2b8c539": "Cursor-Nutzung"
             },
             "matchTerminal": "An Terminal anpassen",
-            "museUsageDescription": "Muse-Abonnementkontingent in der Statusleiste anzeigen.",
-            "muse": "muse",
             "meta": "meta",
-            "statusBarUsageFormat": {
-              "title": "Nutzungsformat",
-              "description": "Platzhalter verwenden, um die Nutzungsanzeige jedes Anbieters in der Statusleiste zu formatieren.",
-              "format": "Format",
-              "template": "Vorlage",
-              "placeholder": "Platzhalter"
-            },
             "37e6b58b0e": "Zoom der Benutzeroberfläche",
             "931c53cd16": "Claude-Nutzung",
-            "1b404ee6ad": "Schaltfläche „Orca Mobile“ anzeigen",
             "183e6b8ef9": "ZCode-Nutzung",
             "d408ece868": "Beim Schließen in den Infobereich minimieren",
             "585be839e9": "Gemini-Nutzung",
             "20e7d30150": "OpenCode Go-Nutzung",
             "ca64c95969": "Grok-Nutzung",
-            "7f5d534f81": "Schaltfläche „Automatisierungen“ anzeigen",
-            "fb2353b8dd": "App-Name in der Titelleiste",
             "4af9002a0c": "Von Git ignorierte Dateien anzeigen",
-            "b8dc238d07": "Ressourcenverwaltung",
-            "20b33a61c8": "Remote-Hosts",
             "40c10c4deb": "Codex-Nutzung",
             "19aa904233": "App-Symbol",
-            "9bc701a4d1": "Schaltfläche „Aufgaben“ anzeigen",
             "c29089716e": "Kimi-Nutzung",
             "96e32c1118": "MiniMax-Nutzung",
             "e8d2710689": "Muse-Nutzung",
             "aff6e6afdf": "Oberflächenschrift",
             "ba1f9d39a6": "Antigravity-Nutzung",
-            "antigravityUsageDescription": "Nutzung des Antigravity-Abonnements in der Statusleiste anzeigen.",
-            "antigravityKeyword": "antigravity",
             "51b0ccd6a2": "google",
-            "2804a920ad": "gemini",
-            "9660c5b2f1": "Token-Nutzung und Kosten von Gemini in der Statusleiste anzeigen.",
             "copilot": {
-              "description": "KI-Guthaben von GitHub Copilot CLI in der Statusleiste anzeigen.",
               "title": "Nutzung von GitHub Copilot",
               "kw": {
-                "copilot": "copilot",
                 "github": "github",
                 "aic": "KI-Credits"
               }
             },
             "deepseekTitle": "DeepSeek-Guthaben",
-            "deepseekDescription": "Zeige dein DeepSeek-API-Prepaid-Guthaben in der Statusleiste an.",
-            "deepseek": "deepseek",
             "balance": "Guthaben"
           }
         },
@@ -13725,16 +13628,8 @@
               "f213400800": "Mobil",
               "671eb4173c": "Terminals und Agenten vom Smartphone aus steuern.",
               "ffd52a96e4": "Mobil",
-              "682293cadf": "Die Orca Mobile-Schaltfläche oben in der linken Seitenleiste anzeigen.",
               "e4f4daea0e": "Relay",
-              "5d5af8e041": "iphone",
-              "74618577c7": "Mobil",
-              "5e5b8878bf": "Telefon",
-              "5bff6a2ef0": "Seitenleiste",
-              "6cf5f54ce1": "Schaltfläche",
-              "648eeada79": "Ausblenden",
-              "ac79fe4a04": "Anzeigen",
-              "b305668a18": "Schaltfläche „Orca Mobile“ anzeigen"
+              "5d5af8e041": "iphone"
             }
           }
         },
@@ -15448,7 +15343,6 @@
           "linkStepDescription": "Nach der Veröffentlichung den Link kopieren und an das Team senden.",
           "manageStepTitle": "In Orca verwalten",
           "manageStepDescription": "„Artefakte“ in der Seitenleiste öffnen, um Links in der Vorschau anzuzeigen oder zu entfernen.",
-          "showButtonDescription": "Die Verknüpfung zu Artefakten in der Seitenleiste anzeigen.",
           "openArtifactsDescriptionV2": "Über das Konto geteilte Links in der Vorschau anzeigen, kopieren und verwalten.",
           "signInTitle": "Zum Teilen von Artefakten anmelden",
           "signInDescription": "Mit dem Orca-Konto Artefakte hochladen und ihre öffentlichen Links verwalten.",
@@ -15466,9 +15360,6 @@
           "keywordPublish": "veröffentlichen",
           "keywordPublic": "öffentlich",
           "keywordPermission": "Berechtigung",
-          "keywordHtml": "HTML",
-          "keywordMarkdown": "Markdown",
-          "keywordUpload": "hochladen",
           "09f41ce46c": "Artefakte-Schaltfläche anzeigen",
           "7b2b114099": "Artefakte öffnen"
         },
@@ -15505,26 +15396,6 @@
           "keywordRelay": "Relay",
           "keywordCloud": "Cloud",
           "mdmManaged": "Deine Organisation verlangt auf diesem Gerät eine Anmeldung."
-        },
-        "automations": {
-          "showButtonDescription": "Die Verknüpfung zu Automatisierungen in der Seitenleiste anzeigen.",
-          "howItWorksTitle": "So funktionieren Automatisierungen",
-          "howItWorksDescription": "Agentenläufe planen und ihre Ergebnisse gemeinsam prüfen.",
-          "defineStepTitle": "Aufgabe beschreiben",
-          "defineStepDescription": "Ein Projekt, einen Agenten, einen Prompt und einen Zeitplan auswählen.",
-          "runStepTitle": "Orca startet jeden Durchlauf",
-          "runStepDescription": "Jeder Lauf startet in einem neuen Arbeitsbereich.",
-          "reviewStepTitle": "Ergebnisse prüfen",
-          "reviewStepDescription": "Die letzten Durchläufe prüfen und die Arbeit bei Bedarf fortsetzen.",
-          "openAutomationsDescription": "Zeitpläne erstellen und die letzten Durchläufe prüfen.",
-          "title": "Automatisierungen",
-          "description": "Agentenaufgaben planen und festlegen, ob Automatisierungen in der Seitenleiste angezeigt werden.",
-          "keywordAutomations": "Automatisierungen",
-          "keywordSchedule": "Zeitplan",
-          "keywordAgent": "Agent",
-          "keywordRuns": "Durchläufe",
-          "d92f253d2d": "Schaltfläche „Automatisierungen“ anzeigen",
-          "9cb6e73d53": "Automatisierungen öffnen"
         },
         "AgentAwakeSetting": {
           "on": "Ein",
@@ -15585,7 +15456,6 @@
           "confirmUnshare": "Aufheben der Freigabe bestätigen",
           "unshare": "Freigabe aufheben",
           "showButton": "Skills-Schaltfläche anzeigen",
-          "showButtonDescription": "Die Verknüpfung zu Skills in der Seitenleiste anzeigen.",
           "keywordSkills": "Skills",
           "keywordShare": "teilen",
           "keywordBundle": "Paket",
@@ -15678,7 +15548,7 @@
           "noAllowance": "Copilot hat für dieses Konto kein KI-Guthabenkontingent gemeldet.",
           "refreshUsage": "Nutzung aktualisieren",
           "resets": "Zurücksetzung: {{when}}",
-          "usageDescription": "Die Statusleiste zeigt dein verbleibendes KI-Guthaben. Chat und Completions findest du in den Nutzungsdetails.",
+          "usageDescription": "Die Seitenleiste zeigt dein verbleibendes KI-Guthaben. Chat und Completions findest du in den Nutzungsdetails.",
           "usageLabel": "Nutzung",
           "usageTitle": "KI-Guthaben",
           "ghMismatch": "GitHub CLI ist als @{{ghLogin}} angemeldet. Verwendet wird der Copilot-CLI-Cache für @{{copilotLogin}}.",
@@ -15933,7 +15803,7 @@
           "keySaved": "API-Schlüssel für GLM Coding Plan gespeichert.",
           "keySaveFailed": "Die Zugangsdaten für GLM Coding Plan konnten nicht aktualisiert werden.",
           "title": "GLM Coding Plan",
-          "subtitle": "GLM-Coding-Plan-Nutzung mit einem Z.AI- oder Zhipu-API-Schlüssel in der Statusleiste anzeigen. Keine ZCode CLI erforderlich.",
+          "subtitle": "GLM-Coding-Plan-Nutzung mit einem Z.AI- oder Zhipu-API-Schlüssel in der Seitenleiste anzeigen. Keine ZCode CLI erforderlich.",
           "consoleLink": "API-Schlüssel abrufen",
           "keyStored": "API-Schlüssel gespeichert · {{value0}}",
           "keyStoredHelp": "Lokal gespeichert und nur zur Aktualisierung der Nutzung an die ausgewählte Website gesendet. Hat Vorrang vor der ZCode-CLI-Anmeldung.",
@@ -15954,7 +15824,7 @@
           "forgetKey": "Schlüssel entfernen",
           "keyHelp": "Den Tarifschlüssel deines Coding-Tools verwenden. Ein Website-Wechsel ändert, wohin Orca ihn sendet.",
           "usageTitle": "Tarifnutzung",
-          "usageDescription": "Aktuelle Kontingent-Zeitfenster für den verknüpften Coding Plan, aktualisiert im selben Zyklus wie die Nutzungsanzeige in der Statusleiste.",
+          "usageDescription": "Aktuelle Kontingent-Zeitfenster für den verknüpften Coding Plan, aktualisiert im selben Zyklus wie die Nutzungsanzeige in der Seitenleiste.",
           "planLevel": "Tarif: {{value0}}",
           "hostOnly": "Tarif-Website und API-Schlüssel in der Desktop-App auf dem Computer ändern, auf dem Orca läuft.",
           "detailsUnavailable": "Details zu den Tarif-Zugangsdaten können nur auf dem Computer gelesen werden, auf dem Orca läuft.",
@@ -16772,20 +16642,6 @@
           "claudeSignInFailed": "Claude-Anmeldung fehlgeschlagen. Bitte versuche es erneut.",
           "claudeCliNotFound": "Claude-Code-CLI nicht gefunden. Installiere Claude Code, stelle sicher, dass `{{command}}` in deinem {{pathVariable}} liegt (starte Orca neu, falls du es gerade installiert hast), und versuche es erneut."
         },
-        "StatusBarUsageFormatSetting": {
-          "reset": "Zurücksetzen",
-          "previewLabel": "Vorschau",
-          "previewBuiltin": "Leer lassen, um Orcas integriertes Format zu verwenden.",
-          "placeholder": {
-            "provider": "Name des Anbieters",
-            "plan": "Tarif (Codex)",
-            "windows": "Prozentsatz des Fensters",
-            "reset": "Zeit bis zum Zurücksetzen, z. B. 3h 15m",
-            "resetAt": "Uhrzeit des Zurücksetzens, z. B. 20:50",
-            "optional": "entfällt, wenn ein Platzhalter darin leer ist",
-            "namedUsagePools": "benannte Nutzungspools, z. B. Antigravity- und Cursor-Tarifpools"
-          }
-        },
         "RepositoryRemoveProjectSection": {
           "filesNoteVmRecipe": "VM-Rezepte bestimmen, ob ihre Umgebungen und Dateien gelöscht werden.",
           "filesNote": "Die Dateien bleiben auf der Festplatte, sodass sich das Projekt später wieder hinzufügen lässt.",
@@ -16825,7 +16681,7 @@
           "notConfiguredHelp": "Speichere unten einen DeepSeek-API-Schlüssel oder setze DEEPSEEK_API_KEY in deiner Umgebung.",
           "usingEnvHelp": "Orca liest DEEPSEEK_API_KEY aus der Umgebung dieses Computers. Speichere unten einen Schlüssel, damit Orca diesen stattdessen verwendet.",
           "keySaveFailed": "Der DeepSeek-API-Schlüssel konnte nicht aktualisiert werden.",
-          "subtitle": "Das vorausbezahlte Guthaben für die DeepSeek API in der Statusleiste und auf Mobilgeräten im Blick behalten.",
+          "subtitle": "Das vorausbezahlte Guthaben für die DeepSeek API in der Seitenleiste und auf Mobilgeräten im Blick behalten.",
           "title": "DeepSeek-API",
           "consoleLink": "API-Schlüssel abrufen",
           "detailsUnavailable": "Details zum DeepSeek-API-Schlüssel können nur auf dem Computer gelesen werden, auf dem Orca läuft.",
@@ -18894,7 +18750,7 @@
           "9883b58693": "Orca Mobile schließen",
           "fb5f28330e": "In der Seitenleiste anzeigen",
           "c669abcf8f": "Aus der Seitenleiste ausblenden",
-          "e1c7b4a92d": "Unter Einstellungen > Mobil konfigurieren.",
+          "e1c7b4a92d": "Unter „Mehr“ → „Seitenleiste bearbeiten“ kannst du den Eintrag wieder einblenden.",
           "f3d8e5b71a": "Fügt die Verknüpfung wieder zur Seitenleiste hinzu."
         },
         "PhoneCarousel": {
@@ -21382,7 +21238,8 @@
           "hostEmpty": "Keine Automatisierungen auf {{hostLabel}}",
           "searchNoMatch": "Keine Automatisierungen entsprechen der Suche",
           "filtersNoMatch": "Keine Automatisierungen entsprechen den Filtern",
-          "allHostsEmpty": "Keine Automatisierungen auf den geladenen Hosts"
+          "allHostsEmpty": "Keine Automatisierungen auf den geladenen Hosts",
+          "getStarted": "Wähle ein Projekt und einen Agenten, beschreibe die Aufgabe und lege den Zeitplan fest. Öffne die Automatisierung, um die Ergebnisse der einzelnen Durchläufe anzusehen."
         },
         "hostNotice": {
           "loading": "Host wird geladen…",

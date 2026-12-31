@@ -18,8 +18,6 @@ export type AppearanceMenuState = {
   showTasksButton: boolean
   showAutomationsButton: boolean
   showMobileButton: boolean
-  showTitlebarAppName: boolean
-  statusBarVisible: boolean
 }
 
 export type AppearanceMenuKey = keyof AppearanceMenuState
@@ -197,12 +195,6 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
         ),
         click: () => onToggleRightSidebar()
       },
-      {
-        label: translateMain('menu.showStatusBar', 'Show Status Bar'),
-        type: 'checkbox',
-        checked: appearance.statusBarVisible,
-        click: () => onToggleAppearance('statusBarVisible')
-      },
       { type: 'separator' },
       {
         label: translateMain('menu.showTasksButton', 'Show Tasks Button'),
@@ -221,12 +213,6 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
         type: 'checkbox',
         checked: appearance.showMobileButton,
         click: () => onToggleAppearance('showMobileButton')
-      },
-      {
-        label: translateMain('menu.showTitlebarAppName', 'Show Titlebar App Name'),
-        type: 'checkbox',
-        checked: appearance.showTitlebarAppName,
-        click: () => onToggleAppearance('showTitlebarAppName')
       }
     ]
   }

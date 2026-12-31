@@ -418,7 +418,7 @@
       "button": "更多",
       "editSidebar": "編輯側邊欄…",
       "editDialogTitle": "編輯側邊欄",
-      "editDialogDescription": "選擇顯示在側邊欄中的導覽項目，隱藏的項目仍可在「更多」中存取。",
+      "editDialogDescription": "選擇要顯示的項目。隱藏的項目仍可從「更多」開啟。",
       "done": "完成"
     },
     "usage": {
@@ -1177,7 +1177,6 @@
       "chatVoice": "聊天與語音輸入",
       "bots": "機器人",
       "orchestration": "多代理程式編排",
-      "automations": "自動化",
       "browser": "瀏覽器",
       "computerUse": "電腦操控",
       "skillsMcp": "技能與 MCP",
@@ -1341,30 +1340,6 @@
         "russian": "Русский",
         "turkish": "Türkçe",
         "german": "Deutsch"
-      },
-      "statusBar": {
-        "claudeToggleDescription": "目前工作區的 token 用量與費用。",
-        "codexToggleDescription": "目前工作區的 token 用量與費用。",
-        "geminiToggleDescription": "目前工作區的 token 用量與費用。",
-        "opencodeGoToggleDescription": "目前工作區的 token 用量與費用。",
-        "kimiToggleDescription": "目前工作區的訂閱用量。",
-        "minimaxToggleDescription": "目前工作區的訂閱用量。",
-        "sshToggleDescription": "SSH 與遠端 Orca 主機的連線狀態。",
-        "resourceUsageToggleDescription": "開啟資源管理員，查看 CPU、記憶體、工作階段、常駐程式控制與磁碟掃描。",
-        "portsToggleDescription": "查看工作區連接埠與外部監聽器。",
-        "grokToggleDescription": "你的 Grok CLI 帳戶每週已用額度。",
-        "cursorToggleDescription": "cursor-agent 或 Cursor IDE 登入帳戶的方案用量。",
-        "zcodeToggleDescription": "Coding Plan 已用配額。",
-        "museToggleDescription": "Muse CLI 的訂閱配額。",
-        "gitBlameTitle": "Git blame",
-        "gitBlameDescription": "在狀態列中顯示最後修改游標所在行的人。",
-        "gitBlameKeywordBlame": "追溯",
-        "gitBlameKeywordAuthor": "作者",
-        "gitBlameKeywordCommit": "提交",
-        "gitBlameToggleDescription": "查看目前這一行最後由誰在何時變更。點選即可開啟提交。",
-        "antigravityToggleDescription": "目前工作區的訂閱用量。",
-        "deepseekToggleDescription": "預付 API 餘額。",
-        "copilotToggleDescription": "你的 Copilot CLI 帳戶剩餘的 AI 額度。"
       },
       "menuBarIcon": {
         "description": "從 macOS 選單列開啟 Orca 並查看活動。",
@@ -3562,7 +3537,6 @@
       "openLinks": "開啟網頁連結",
       "pageDefaults": "頁面預設值",
       "profilesAndCookies": "設定檔與 Cookie",
-      "providerUsage": "供應商用量",
       "publicLinks": "公開連結",
       "reading": "訊息閱讀與預覽",
       "remoteInput": "遠端輸入",
@@ -3577,9 +3551,13 @@
       "systemAccess": "系統存取與自動化",
       "terminalLimits": "回捲與工作階段上限",
       "typography": "字型與排版",
-      "usageFormat": "用量顯示方式",
-      "workers": "執行代理程式的規則",
-      "workspaceIndicators": "工作區指示器"
+      "workers": "執行代理程式的規則"
+    },
+    "usageDisplay": {
+      "overview": "用量概覽",
+      "title": "顯示設定",
+      "providers": "側邊欄用量",
+      "description": "選擇要在側邊欄顯示的供應商。隱藏部分供應商後，Manta 會暫停更新其用量。"
     }
   },
   "menu": {
@@ -3594,11 +3572,9 @@
     "appearance": "外觀",
     "toggleLeftSidebar": "顯示/隱藏左側邊欄",
     "toggleRightSidebar": "顯示/隱藏右側邊欄",
-    "showStatusBar": "顯示狀態列",
     "showTasksButton": "顯示任務按鈕",
     "showAutomationsButton": "顯示自動化按鈕",
     "showMobileButton": "顯示 Orca Mobile 按鈕",
-    "showTitlebarAppName": "顯示標題列應用程式名稱",
     "view": "檢視",
     "reload": "重新載入",
     "forceReload": "強制重新載入",
@@ -5007,8 +4983,6 @@
         "tasksDescription": "連線供應商、安裝 Linear 技能並選擇要在任務中顯示的內容。",
         "artifactsTitle": "成品",
         "artifactsDescription": "與團隊分享 HTML 和 Markdown 檔案，並管理公開連結。",
-        "automationsTitle": "自動化",
-        "automationsDescription": "設定代理程式工作的排程，並選擇是否在側邊欄顯示「自動化」。",
         "shareSkillsTitle": "分享技能",
         "shareSkillsDescription": "透過未公開列出的連結分享技能。任何取得連結的人都能安裝。"
       },
@@ -8408,7 +8382,7 @@
         },
         "GrokUsagePane": {
           "g8h9i0j1k2": "Grok 用量",
-          "b2d3e4f5c6": "來自 Grok CLI OAuth（~/.grok/auth.json）的每週訂閱額度。與狀態列使用同一來源。",
+          "b2d3e4f5c6": "登入 Grok CLI 後，即可查看每週訂閱額度。",
           "c3e4f5a6b7": "在帳戶中設定",
           "h9i0j1k2l3": " • {{value0}}",
           "i0j1k2l3m4": "重新整理 Grok 用量",
@@ -9460,7 +9434,7 @@
           "fee535205b": "任務",
           "d599269755": "從側邊欄隱藏",
           "artifacts": "成品",
-          "skills": "技能與外掛",
+          "skills": "技能",
           "extensions": "擴充功能"
         },
         "SidebarRepositoryFilterSection": {
@@ -10728,7 +10702,7 @@
               "description": "選用的覆寫設定。Orca 會先檢查 /connect 儲存的金鑰，再檢查 OPENCODE_API_KEY。",
               "label": "OpenCode Go API 金鑰",
               "placeholder": "留空以使用 /connect 儲存的金鑰或 OPENCODE_API_KEY",
-              "help": "在狀態列顯示 OpenCode Go 用量。只有舊版 OpenCode Black 帳戶需要工作階段 Cookie。",
+              "help": "在側邊欄顯示 OpenCode Go 用量。只有舊版 OpenCode Black 帳戶需要工作階段 Cookie。",
               "checking": "檢查中…",
               "unavailable": "無法取得狀態",
               "9447604f08": "OpenCode Go API 金鑰"
@@ -10814,7 +10788,6 @@
         "AppearancePane": {
           "b707773a0d": "關閉視窗後，Orca 會繼續在系統匣中執行。Linux 若未偵測到系統匣，則會將 Orca 最小化。",
           "0cd9b8228f": "顯示於 Dock 與視窗切換器。",
-          "61d842eca0": "從側邊欄隱藏後，Orca Mobile 仍會保留在工具箱中。",
           "dc29f3cc0d": "側邊欄",
           "ef89200c1f": "當不在終端機窗格中時。",
           "fd89b5487c": "淺色",
@@ -10833,9 +10806,8 @@
             "tintOpacityRange": "0 至 {{max}}"
           },
           "interfaceTitle": "介面",
-          "windowSidebarSummary": "側邊欄、狀態列和檔案瀏覽器",
+          "windowSidebarSummary": "視窗、側邊欄和檔案瀏覽器",
           "gitIgnoredGlossary": "與 .gitignore 符合的檔案。",
-          "statusBarDescription": "選擇要顯示的指示器。",
           "showPinnedWorktreesInGroups": {
             "title": "在原清單中保留已固定的工作樹",
             "description": "除了「已固定」，也在「全部」、「專案」、「狀態」與「PR」中顯示已固定的工作樹。"
@@ -10845,10 +10817,8 @@
           "173edfb768": "使用者介面縮放",
           "907888cd09": "應用程式圖示",
           "8e374ce9a3": "檔案瀏覽器",
-          "3a5d06686d": "狀態列",
           "7be0027489": "顯示自動化按鈕",
-          "8063dd3b6b": "標題列中的應用程式名稱",
-          "d2b4ddbea0": "顯示 Orca Mobile 按鈕",
+          "d2b4ddbea0": "顯示 Manta Mobile 按鈕",
           "657a7230a2": "介面字型",
           "95a5581f66": "關閉時最小化到系統匣",
           "e90c5d745a": "視窗與側邊欄"
@@ -11523,10 +11493,7 @@
           "installOutro": "，然後在下方配對。",
           "androidApkLabel": "Android APK",
           "e7a3ae8c4e": "行動版",
-          "174f4a3c6d": "透過手機控制終端機和代理程式。",
-          "682293cadf": "在左側邊欄頂部顯示 Orca Mobile 按鈕。",
-          "d4f2b65f30": "在側邊欄中顯示 Orca Mobile 按鈕。",
-          "49089c92b3": "顯示 Orca Mobile 按鈕"
+          "174f4a3c6d": "透過手機控制終端機和代理程式。"
         },
         "NotificationsPane": {
           "2772d2f257": "當觸發工作樹已經可見時跳過通知。",
@@ -12645,7 +12612,6 @@
         },
         "accounts": {
           "search": {
-            "86edc96bc9": "狀態列",
             "e949b08ffb": "速率限制",
             "7e67d7d1b6": "wrk",
             "421c6be25e": "ID",
@@ -12702,8 +12668,7 @@
                 "cursor": "cursor",
                 "usage": "用量",
                 "spend": "支出",
-                "rateLimit": "速率限制",
-                "statusBar": "狀態列"
+                "rateLimit": "速率限制"
               },
               "39bbdebe13": "Cursor 用量"
             },
@@ -12728,7 +12693,7 @@
             "9b6ce52c36": "MiniMax 用量",
             "deepseek": {
               "title": "DeepSeek API",
-              "description": "在狀態列和手機上追蹤你的 DeepSeek API 預付餘額。",
+              "description": "在側邊欄和手機上追蹤你的 DeepSeek API 預付餘額。",
               "kw": {
                 "deepseek": "deepseek",
                 "dsh": "dsh",
@@ -12851,27 +12816,16 @@
             "1f2880a9d5": "orca",
             "2cfb3420c0": "應用程式圖示",
             "e80c2af428": "顯示於 Dock 與視窗切換器。",
-            "839fb1e3ed": "工具箱",
             "ac79fe4a04": "顯示",
             "648eeada79": "隱藏",
             "6cf5f54ce1": "按鈕",
             "5bff6a2ef0": "側邊欄",
-            "5e5b8878bf": "手機",
             "74618577c7": "行動版",
-            "682293cadf": "在左側邊欄頂部顯示 Orca Mobile 按鈕。",
-            "4c920ab2d1": "排程",
             "58f4e22fa2": "自動化",
             "b186f3cefb": "自動化",
-            "ae13a0d340": "在左側邊欄頂部顯示「自動化」按鈕。",
-            "6b846424cc": "Linear",
-            "2ee4810f38": "GitHub",
             "0d5a74b606": "任務",
-            "9a248333c7": "在左側邊欄頂部顯示「任務」按鈕。",
-            "a895d0f938": "品牌",
-            "51f957ce39": "名稱",
             "36e006efc1": "應用程式",
             "bed343b03e": "標題列",
-            "18b4c4c30b": "在標題列中顯示 Orca。",
             "c1bca1885a": "檔案瀏覽器",
             "9f2df826ac": "被忽略",
             "08c86bf58e": "gitignore",
@@ -12893,46 +12847,18 @@
             "262fe1d24f": "深色",
             "0709c794f7": "選擇 Orca 在應用程式視窗中的外觀。",
             "71e06350b4": "主題",
-            "dc02c8759d": "工作區",
-            "43cfba3b95": "伺服器",
-            "46d21eef62": "localhost",
-            "006e67b279": "連接埠",
-            "896eb53fd4": "狀態列",
-            "0ececfa190": "在狀態列中顯示即時工作區連接埠。",
-            "cf409b6c4d": "連接埠",
-            "cb1cc62cf8": "空間",
-            "90bdc043ea": "磁碟",
             "96b4fb0064": "終端機",
-            "4ddbde4999": "CPU",
-            "4355f18ac6": "記憶體",
-            "9c4d5f0894": "管理員",
-            "c690a15849": "資源",
-            "81ef5abc2f": "從狀態列查看 CPU、記憶體、終端機與工作區磁碟用量。",
             "fe192b060e": "主機",
-            "f4997e0f8a": "連線",
-            "a278406ed5": "遠端",
-            "6ecad74eb3": "SSH",
-            "f17d66d0d2": "在狀態列顯示遠端主機連線狀態。",
             "35565867cb": "moonshot",
             "de586def95": "訂閱",
             "00a028f25f": "用量",
-            "40e5c3c285": "kimi",
-            "c927a155d5": "在狀態列中顯示 Kimi 訂閱用量。",
             "25e51b62ee": "速率限制",
             "d9e7cef86f": "Cookie",
-            "d16378a88f": "minimax",
-            "e46178eb1b": "在狀態列中顯示 MiniMax 訂閱用量。",
             "edbf0f63a0": "成本",
             "afbb6a3767": "Token",
-            "d77537b580": "opencode-go",
             "a9d56852eb": "opencode",
-            "7f72de7cbe": "在狀態列中顯示 OpenCode Go 的 token 用量和成本。",
             "97957e374e": "openai",
-            "8dfd676c28": "codex",
-            "e9e4412545": "在狀態列中顯示 Codex 的 token 用量和成本。",
             "dea0a9a665": "anthropic",
-            "c9fe3a7876": "claude",
-            "de50c6f516": "在狀態列中顯示 Claude 的 token 用量和成本。",
             "language": {
               "locale": "區域設定",
               "i18n": "國際化",
@@ -12968,12 +12894,9 @@
               "pr": "PR",
               "duplicate": "複製"
             },
-            "e7d1b0f3a5": "顯示透過 Grok CLI OAuth 取得的 Grok 每週額度用量。",
-            "d6c0a9e2f4": "grok",
             "c5b9f8d1e3": "xai",
             "usagePercentageDisplayTitle": "用量百分比",
             "usagePercentageDisplayDescription": "以已用或剩餘百分比顯示用量。",
-            "zcodeUsageDescription": "在狀態列中顯示 ZCode Coding Plan 的配額用量。",
             "zcode": "zcode",
             "zai": "zai",
             "glm": "glm",
@@ -12986,58 +12909,31 @@
               "background": "背景"
             },
             "cursor": {
-              "description": "顯示這臺電腦上已登入 Cursor 帳戶的方案用量。",
-              "kw": {
-                "cursor": "cursor"
-              },
               "34f2b8c539": "Cursor 用量"
             },
             "matchTerminal": "與終端機一致",
-            "museUsageDescription": "在狀態列中顯示 Muse 訂閱配額。",
-            "muse": "muse",
             "meta": "meta",
-            "statusBarUsageFormat": {
-              "title": "用量格式",
-              "description": "使用預留位置設定狀態列中各供應商的用量格式。",
-              "format": "格式",
-              "template": "範本",
-              "placeholder": "預留位置"
-            },
             "37e6b58b0e": "使用者介面縮放",
             "931c53cd16": "Claude 用量",
-            "1b404ee6ad": "顯示 Orca Mobile 按鈕",
             "183e6b8ef9": "ZCode 用量",
             "d408ece868": "關閉時最小化到系統匣",
             "585be839e9": "Gemini 用量",
             "20e7d30150": "OpenCode Go 用量",
             "ca64c95969": "Grok 用量",
-            "7f5d534f81": "顯示自動化按鈕",
-            "fb2353b8dd": "標題列中的應用程式名稱",
             "4af9002a0c": "顯示 Git 忽略的檔案",
-            "b8dc238d07": "資源管理員",
-            "20b33a61c8": "遠端主機",
             "40c10c4deb": "Codex 用量",
             "19aa904233": "應用程式圖示",
-            "9bc701a4d1": "顯示任務按鈕",
             "c29089716e": "Kimi 用量",
             "96e32c1118": "MiniMax 用量",
             "e8d2710689": "Muse 用量",
             "aff6e6afdf": "介面字型",
             "ba1f9d39a6": "Antigravity 用量",
-            "antigravityUsageDescription": "在狀態列中顯示 Antigravity 訂閱用量。",
-            "antigravityKeyword": "antigravity",
             "51b0ccd6a2": "google",
-            "2804a920ad": "gemini",
-            "9660c5b2f1": "在狀態列中顯示 Gemini 的 token 用量和成本。",
             "deepseekTitle": "DeepSeek 餘額",
-            "deepseekDescription": "在狀態列中顯示你的 DeepSeek API 預付餘額。",
-            "deepseek": "deepseek",
             "balance": "餘額",
             "copilot": {
               "title": "GitHub Copilot 用量",
-              "description": "在狀態列中顯示 GitHub Copilot CLI 的 AI 額度。",
               "kw": {
-                "copilot": "copilot",
                 "github": "github",
                 "aic": "AI 額度"
               }
@@ -13777,16 +13673,8 @@
               "f213400800": "行動版",
               "671eb4173c": "透過手機控制終端機和代理程式。",
               "ffd52a96e4": "行動版",
-              "682293cadf": "在左側邊欄頂部顯示 Orca Mobile 按鈕。",
               "e4f4daea0e": "中繼",
-              "5d5af8e041": "iPhone",
-              "74618577c7": "行動版",
-              "5e5b8878bf": "手機",
-              "5bff6a2ef0": "側邊欄",
-              "6cf5f54ce1": "按鈕",
-              "648eeada79": "隱藏",
-              "ac79fe4a04": "顯示",
-              "b305668a18": "顯示 Orca Mobile 按鈕"
+              "5d5af8e041": "iPhone"
             }
           }
         },
@@ -15500,7 +15388,6 @@
           "linkStepDescription": "發布後，複製連結並分享給團隊。",
           "manageStepTitle": "在 Orca 中管理成品",
           "manageStepDescription": "從側邊欄開啟成品以預覽或刪除連結。",
-          "showButtonDescription": "在側邊欄顯示「成品」捷徑。",
           "openArtifactsDescriptionV2": "預覽、複製和管理透過你的帳戶分享的連結。",
           "signInTitle": "登入以分享成品",
           "signInDescription": "使用 Orca 帳戶上傳成品並管理公開連結。",
@@ -15518,9 +15405,6 @@
           "keywordPublish": "發布",
           "keywordPublic": "公開",
           "keywordPermission": "權限",
-          "keywordHtml": "HTML",
-          "keywordMarkdown": "Markdown",
-          "keywordUpload": "上傳",
           "09f41ce46c": "顯示成品按鈕",
           "7b2b114099": "開啟成品"
         },
@@ -15557,26 +15441,6 @@
           "keywordRelay": "中繼",
           "keywordCloud": "雲",
           "mdmManaged": "你的組織要求在此裝置上登入。"
-        },
-        "automations": {
-          "showButtonDescription": "在側邊欄顯示自動化捷徑。",
-          "howItWorksTitle": "自動化如何運作",
-          "howItWorksDescription": "排程代理程式執行，並集中檢視結果。",
-          "defineStepTitle": "描述工作",
-          "defineStepDescription": "選擇專案、代理程式、提示詞和排程。",
-          "runStepTitle": "Orca 啟動每次執行作業",
-          "runStepDescription": "每次執行都會從全新工作區開始。",
-          "reviewStepTitle": "查看結果",
-          "reviewStepDescription": "檢查最近的執行並在需要時繼續工作。",
-          "openAutomationsDescription": "建立排程並檢查最近的執行。",
-          "title": "自動化",
-          "description": "安排代理程式工作並選擇自動化是否顯示在側邊欄中。",
-          "keywordAutomations": "自動化",
-          "keywordSchedule": "排程",
-          "keywordAgent": "代理程式",
-          "keywordRuns": "執行",
-          "d92f253d2d": "顯示自動化按鈕",
-          "9cb6e73d53": "開啟自動化"
         },
         "AgentAwakeSetting": {
           "on": "開啟",
@@ -15637,7 +15501,6 @@
           "confirmUnshare": "確認取消共享",
           "unshare": "取消分享",
           "showButton": "顯示技能按鈕",
-          "showButtonDescription": "在側邊欄顯示技能捷徑。",
           "keywordSkills": "技能",
           "keywordShare": "分享",
           "keywordBundle": "套件",
@@ -15742,7 +15605,7 @@
           "signedOutHelp": "請在終端機中執行 copilot login，然後點選此處的「重新整理用量」。",
           "refreshUsage": "重新整理用量",
           "usageTitle": "AI 額度",
-          "usageDescription": "狀態列會顯示你剩餘的 AI 額度。Chat 和 Completions 會顯示在用量詳細資訊中。",
+          "usageDescription": "側邊欄會顯示你剩餘的 AI 額度。Chat 和 Completions 會顯示在用量詳細資訊中。",
           "aicRemaining": "剩餘 AI 額度",
           "resets": "重設時間：{{when}}",
           "staleUsage": "上次已知用量 — 最近一次重新整理失敗：{{reason}}",
@@ -15985,7 +15848,7 @@
           "keySaved": "GLM Coding Plan API 金鑰已儲存。",
           "keySaveFailed": "GLM Coding Plan 憑證更新失敗。",
           "title": "GLM Coding Plan",
-          "subtitle": "使用 Z.AI 或 Zhipu API 金鑰在狀態列顯示 GLM Coding Plan 用量。無需 ZCode CLI。",
+          "subtitle": "使用 Z.AI 或 Zhipu API 金鑰在側邊欄顯示 GLM Coding Plan 用量。無需 ZCode CLI。",
           "consoleLink": "取得 API 金鑰",
           "keyStored": "API 金鑰已儲存 · {{value0}}",
           "keyStoredHelp": "僅儲存在本機，並只在重新整理用量時傳送到所選網站。優先順序高於 ZCode CLI 登入。",
@@ -16006,7 +15869,7 @@
           "forgetKey": "清除金鑰",
           "keyHelp": "使用程式設計工具的方案金鑰。變更網站會改變 Orca 傳送金鑰的目的地。",
           "usageTitle": "方案用量",
-          "usageDescription": "顯示已連結 Coding Plan 各配額週期的即時資訊，並隨狀態列用量週期重新整理。",
+          "usageDescription": "顯示已連結 Coding Plan 各配額週期的即時資訊，並隨側邊欄用量週期重新整理。",
           "planLevel": "方案：{{value0}}",
           "hostOnly": "請在執行 Orca 的電腦上的桌面應用程式中更改方案網站和 API 金鑰。",
           "detailsUnavailable": "方案憑證的詳細資訊只能在執行 Orca 的電腦上讀取。",
@@ -16824,20 +16687,6 @@
           "claudeSignInFailed": "Claude 登入失敗。請再試一次。",
           "claudeCliNotFound": "找不到 Claude Code CLI。請安裝 Claude Code，並確認 `{{command}}` 在你的 {{pathVariable}} 中（若剛安裝完畢，請重新啟動 Orca），然後再試一次。"
         },
-        "StatusBarUsageFormatSetting": {
-          "reset": "重設",
-          "previewLabel": "預覽",
-          "previewBuiltin": "留空以使用 Orca 的內建格式。",
-          "placeholder": {
-            "provider": "供應商名稱",
-            "plan": "方案（Codex）",
-            "windows": "用量週期百分比",
-            "reset": "距離重設的時間，例如 3h 15m",
-            "resetAt": "重設的時刻，例如 20:50",
-            "optional": "其中任一預留位置為空時，整段省略",
-            "namedUsagePools": "命名用量池，例如 Antigravity 與 Cursor 方案池"
-          }
-        },
         "RepositoryRemoveProjectSection": {
           "filesNoteVmRecipe": "虛擬機器環境範本決定是否刪除其環境與檔案。",
           "filesNote": "檔案會保留在磁碟上，之後可以重新新增。",
@@ -16873,7 +16722,7 @@
           "usingEnvOnHostHelpNoName": "Orca 會讀取遠端伺服器環境中的 DEEPSEEK_API_KEY。在下方儲存金鑰即可改用該金鑰。",
           "notConfiguredOnHostHelpNoName": "在下方儲存 DeepSeek API 金鑰，或在遠端伺服器上設定 DEEPSEEK_API_KEY。",
           "keySaveFailed": "DeepSeek API 金鑰更新失敗。",
-          "subtitle": "在狀態列與行動裝置上追蹤你的 DeepSeek API 預付餘額。",
+          "subtitle": "在側邊欄與行動裝置上追蹤你的 DeepSeek API 預付餘額。",
           "title": "DeepSeek API",
           "consoleLink": "取得 API 金鑰",
           "detailsUnavailable": "DeepSeek API 金鑰詳細資訊僅可在執行 Orca 的電腦上讀取。",
@@ -18946,7 +18795,7 @@
           "9883b58693": "關閉 Orca Mobile",
           "fb5f28330e": "在側邊欄中顯示",
           "c669abcf8f": "從側邊欄隱藏",
-          "e1c7b4a92d": "在設定 > 行動版中設定。",
+          "e1c7b4a92d": "可在「更多」中的「編輯側邊欄」恢復顯示。",
           "f3d8e5b71a": "將捷徑新增回左側邊欄。"
         },
         "PhoneCarousel": {
@@ -21434,7 +21283,8 @@
           "hostEmpty": "{{hostLabel}} 上沒有自動化",
           "searchNoMatch": "沒有與你的搜尋相符的自動化操作",
           "filtersNoMatch": "沒有符合你篩選條件的自動化",
-          "allHostsEmpty": "已載入的所有主機上都沒有自動化"
+          "allHostsEmpty": "已載入的所有主機上都沒有自動化",
+          "getStarted": "選取專案和智慧體，填寫任務並設定執行時間。建立後，開啟自動化即可查看每次執行的結果。"
         },
         "hostNotice": {
           "loading": "正在載入主機…",

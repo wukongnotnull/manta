@@ -37,7 +37,6 @@ const SETTINGS_NAV_TARGETS = [
   'tasks',
   'appearance',
   'appearance-window',
-  'appearance-status',
   'appearance-fonts',
   'chat-style',
   'chat',
@@ -57,6 +56,7 @@ const SETTINGS_NAV_TARGETS = [
   'voice',
   'shortcuts',
   'stats',
+  'usage-display',
   'ssh',
   'experimental',
   'agents',
@@ -68,7 +68,6 @@ const SETTINGS_NAV_TARGETS = [
   'session-history',
   'share-skills',
   'shared-links',
-  'automations',
   'bots',
   'orca-account',
   'linear',
@@ -76,7 +75,10 @@ const SETTINGS_NAV_TARGETS = [
   'mobile',
   'mobile-emulator',
   'project-settings',
-  'repo'
+  'repo',
+  // Accepted in saved links only. Redirected before opening a page.
+  'automations',
+  'appearance-status'
 ] as const
 
 const SETTINGS_NAV_INTENTS = [

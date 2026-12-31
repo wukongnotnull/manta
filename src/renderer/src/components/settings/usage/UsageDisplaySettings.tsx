@@ -3,39 +3,34 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
-import { SettingsRow, SettingsSegmentedControl } from '../form-controls/SettingsFormControls'
+import {
+  SettingsRow,
+  SettingsSegmentedControl,
+  SettingsSwitchRow
+} from '../form-controls/SettingsFormControls'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
-import { useAvailableStatusBarToggles } from '../../status-bar/composition/use-available-status-bar-toggles'
-import { getStatusBarToggles } from './appearance-status-bar-search'
+import type { SettingsSearchEntry } from '../search/settings-search'
 import {
   getUsagePercentageDisplayEntry,
+  getUsageProviderEntries,
   USAGE_PERCENTAGE_DISPLAY_SETTING_ID
-} from './appearance-usage-percentage-search'
-import { getStatusBarUsageFormatEntry } from './appearance-status-bar-usage-format-search'
-import { StatusBarUsageFormatSetting } from './StatusBarUsageFormatSetting'
-import { AppearanceStatusBarToggles } from './AppearanceStatusBarToggles'
+} from './usage-display-search'
 
-export function AppearanceStatusBarSection(): React.JSX.Element {
+export function UsageDisplaySettings({
+  entries
+}: {
+  entries: readonly SettingsSearchEntry[]
+}): React.JSX.Element {
   const t = useTranslate()
   const statusBarItems = useAppStoreKey('statusBarItems')
-  const toggleStatusBarItem = appStoreActions.toggleStatusBarItem
   const usagePercentageDisplay = useAppStoreKey('usagePercentageDisplay')
-  const setUsagePercentageDisplay = appStoreActions.setUsagePercentageDisplay
-  const recordFeatureInteraction = appStoreActions.recordFeatureInteraction
-  const visibleStatusBarToggles = useAvailableStatusBarToggles(getStatusBarToggles())
   const usagePercentageDisplayEntry = getUsagePercentageDisplayEntry()
-  const statusBarUsageFormatEntry = getStatusBarUsageFormatEntry()
-  const statusBarUsageFormat = useAppStoreKey('statusBarUsageFormat')
-  const setStatusBarUsageFormat = appStoreActions.setStatusBarUsageFormat
+  const providers = getUsageProviderEntries().filter((provider) =>
+    entries.some((entry) => entry.targetSectionId === provider.targetSectionId)
+  )
   return (
     <>
-      <AppearanceStatusBarToggles
-        toggles={visibleStatusBarToggles}
-        statusBarItems={statusBarItems}
-        toggleStatusBarItem={toggleStatusBarItem}
-        recordFeatureInteraction={recordFeatureInteraction}
-      />
-      <SettingsGroup title={t('settings.content.usageFormat', 'Usage display')}>
+      <SettingsGroup>
         <SearchableSetting
           id={USAGE_PERCENTAGE_DISPLAY_SETTING_ID}
           title={usagePercentageDisplayEntry.title}
@@ -49,7 +44,7 @@ export function AppearanceStatusBarSection(): React.JSX.Element {
               <SettingsSegmentedControl
                 ariaLabel={usagePercentageDisplayEntry.title}
                 value={usagePercentageDisplay}
-                onChange={setUsagePercentageDisplay}
+                onChange={appStoreActions.setUsagePercentageDisplay}
                 options={[
                   {
                     value: 'used',
@@ -70,18 +65,26 @@ export function AppearanceStatusBarSection(): React.JSX.Element {
             }
           />
         </SearchableSetting>
-
-        <SearchableSetting
-          title={statusBarUsageFormatEntry.title}
-          description={statusBarUsageFormatEntry.description}
-          keywords={statusBarUsageFormatEntry.keywords}
-          className="space-y-2"
-        >
-          <StatusBarUsageFormatSetting
-            format={statusBarUsageFormat}
-            onChange={setStatusBarUsageFormat}
-          />
-        </SearchableSetting>
+      </SettingsGroup>
+      <SettingsGroup
+        title={t('settings.usageDisplay.providers', 'Providers in the sidebar')}
+        description={t(
+          'settings.usageDisplay.description',
+          'Choose which providers appear in the sidebar usage panel. Hiding some providers also pauses usage updates.'
+        )}
+      >
+        {providers.map(({ id, title, targetSectionId, keywords }) => (
+          <SearchableSetting key={id} id={targetSectionId} title={title} keywords={keywords}>
+            <SettingsSwitchRow
+              label={title}
+              checked={statusBarItems.includes(id)}
+              onChange={() => {
+                appStoreActions.recordFeatureInteraction('usage-tracking')
+                appStoreActions.toggleStatusBarItem(id)
+              }}
+            />
+          </SearchableSetting>
+        ))}
       </SettingsGroup>
     </>
   )

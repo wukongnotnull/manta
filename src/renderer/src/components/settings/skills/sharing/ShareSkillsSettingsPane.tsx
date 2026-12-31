@@ -145,19 +145,6 @@ export function ShareSkillsSettingsPane({
           }}
         />
 
-        {!isWebClient ? (
-          <SettingsSwitchRow
-            label={t('auto.components.settings.shareSkills.showButton', 'Show Skills button')}
-            description={t(
-              'auto.components.settings.shareSkills.showButtonDescription',
-              'Show the Skills shortcut in the sidebar.'
-            )}
-            setting="showSkillsButton"
-            checked={settings?.showSkillsButton === true}
-            onChange={() => void updateSettings({ showSkillsButton: !settings?.showSkillsButton })}
-          />
-        ) : null}
-
         {!signedIn ? (
           <section data-settings-row="" className="flex flex-wrap items-center gap-4 py-3">
             <div className="min-w-0 grow basis-48 space-y-1">

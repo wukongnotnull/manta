@@ -24,11 +24,7 @@ export const getAccountsGeminiSearchEntries = createLocalizedCatalog(() => [
         'auto.components.settings.accounts.search.b7c2cee442',
         'experimental'
       ),
-      ...translateSearchKeyword(
-        'auto.components.settings.accounts.search.e949b08ffb',
-        'rate limit'
-      ),
-      ...translateSearchKeyword('auto.components.settings.accounts.search.86edc96bc9', 'status bar')
+      ...translateSearchKeyword('auto.components.settings.accounts.search.e949b08ffb', 'rate limit')
     ]
   }
 ])

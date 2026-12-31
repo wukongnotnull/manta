@@ -1,7 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
-import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import { MobilePane } from './MobilePane'
 import { RemoteMobilePairingPane } from './pairing/RemoteMobilePairingPane'
 import { SettingsHostScopeUnavailableNotice } from '../host-scope/SettingsHostScopePicker'
@@ -10,15 +9,10 @@ import {
   type SettingsHostScope
 } from '../host-scope/settings-host-scope'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
-import {
-  getMobileOverviewSearchEntry,
-  getMobileSidebarShortcutSearchEntry
-} from './mobile-settings-search'
+import { getMobileOverviewSearchEntry } from './mobile-settings-search'
 import { useTranslate } from '@/i18n/use-translate'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { MobileRelayBetaNotice } from '../../mobile/pairing/MobileRelayBetaNotice'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
-import { appStoreActions } from '@/store/actions'
 
 const ORCA_IOS_APP_STORE_URL = 'https://apps.apple.com/app/orca-ide/id6766130217'
 const ORCA_ANDROID_APK_URL = 'https://orca.dev/download/android'
@@ -29,11 +23,6 @@ export function MobileSettingsPane({
   hostScope?: SettingsHostScope
 }): React.JSX.Element {
   const t = useTranslate()
-  const showMobileButton = useAppStoreKey(
-    'settings',
-    (settings) => settings?.showMobileButton === true
-  )
-  const updateSettings = appStoreActions.updateSettings
   const remoteEnvironmentId =
     hostScope.target.kind === 'environment' && !isPairedWebClientWindow()
       ? hostScope.target.environmentId
@@ -97,33 +86,6 @@ export function MobileSettingsPane({
         ) : (
           <MobilePane />
         )}
-      </SettingsGroup>
-      <SettingsGroup title={t('auto.components.settings.AppearancePane.dc29f3cc0d', 'Sidebar')}>
-        <SearchableSetting
-          title={t(
-            'auto.components.settings.MobileSettingsPane.49089c92b3',
-            'Show Orca Mobile button'
-          )}
-          description={t(
-            'auto.components.settings.MobileSettingsPane.682293cadf',
-            'Show the Orca Mobile button at the top of the left sidebar.'
-          )}
-          keywords={getMobileSidebarShortcutSearchEntry().keywords}
-        >
-          {/* Why: the in-page removal toast points users to Settings > Mobile connection. */}
-          <SettingsSwitchRow
-            label={t(
-              'auto.components.settings.MobileSettingsPane.49089c92b3',
-              'Show Orca Mobile button'
-            )}
-            description={t(
-              'auto.components.settings.MobileSettingsPane.d4f2b65f30',
-              'Show the Orca Mobile shortcut in the sidebar.'
-            )}
-            checked={showMobileButton}
-            onChange={() => updateSettings({ showMobileButton: !showMobileButton })}
-          />
-        </SearchableSetting>
       </SettingsGroup>
     </div>
   )

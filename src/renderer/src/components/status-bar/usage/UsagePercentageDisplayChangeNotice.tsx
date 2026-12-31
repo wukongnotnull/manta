@@ -1,18 +1,15 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
-import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { shouldShowUsagePercentageDisplayChangeNotice } from '../../../../../shared/status-bar/usage-percentage-display-change-notice'
-import { USAGE_PERCENTAGE_DISPLAY_SETTING_ID } from '../../settings/appearance/appearance-usage-percentage-search'
+import { USAGE_PERCENTAGE_DISPLAY_SETTING_ID } from '../../settings/usage/usage-display-search'
 import { StatusBarUsageChangeNoticeCard } from './StatusBarUsageChangeNoticeCard'
 import { appStoreActions } from '@/store/actions'
 
 function openUsagePercentageSettings(): void {
-  const store = useAppStore.getState()
-  // Clear search and deep-link to the stable Appearance row so Window expands without stale filtering.
-  store.openSettingsPage()
-  store.openSettingsTarget({
-    pane: 'appearance',
+  appStoreActions.openSettingsPage()
+  appStoreActions.openSettingsTarget({
+    pane: 'usage-display',
     repoId: null,
     sectionId: USAGE_PERCENTAGE_DISPLAY_SETTING_ID
   })

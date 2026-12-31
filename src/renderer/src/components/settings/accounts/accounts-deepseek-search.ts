@@ -11,7 +11,7 @@ export const getAccountsDeepSeekSearchEntries = createLocalizedCatalog(() => [
     title: translate('auto.components.settings.accounts.search.deepseek.title', 'DeepSeek API'),
     description: translate(
       'auto.components.settings.accounts.search.deepseek.description',
-      'Track your DeepSeek API prepaid balance in the status bar and on mobile.'
+      'Track your DeepSeek API prepaid balance in the sidebar and on mobile.'
     ),
     keywords: [
       ...translateSearchKeyword(
@@ -24,10 +24,6 @@ export const getAccountsDeepSeekSearchEntries = createLocalizedCatalog(() => [
         'balance'
       ),
       ...translateSearchKeyword('auto.components.settings.accounts.search.3a9b6d2c4e', 'api key'),
-      ...translateSearchKeyword(
-        'auto.components.settings.accounts.search.86edc96bc9',
-        'status bar'
-      ),
       // The balance row has no global result of its own; its copy finds this provider entry.
       ...translateSearchKeyword(
         'auto.components.settings.DeepSeekAccountsSection.balanceTitle',
@@ -48,7 +44,7 @@ export const DEEPSEEK_ROW_SEARCH_KEYWORDS = [
   'balance',
   'credits',
   'usage',
-  'status bar'
+  'sidebar'
 ]
 
 /** Balance row filter; never add it to getAccountsPaneSearchEntries (duplicate global result). */

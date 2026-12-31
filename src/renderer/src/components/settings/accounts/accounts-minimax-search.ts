@@ -35,8 +35,7 @@ export const getAccountsMiniMaxRowKeywords = createLocalizedCatalog(() => ({
     ...translateSearchKeyword('auto.components.settings.accounts.search.d16378a88f', 'minimax'),
     ...translateSearchKeyword('auto.components.settings.accounts.search.61f7d1fcbe', 'cookie'),
     ...translateSearchKeyword('auto.components.settings.accounts.search.9c4e40cf6b', 'session'),
-    ...translateSearchKeyword('auto.components.settings.accounts.search.e949b08ffb', 'rate limit'),
-    ...translateSearchKeyword('auto.components.settings.accounts.search.86edc96bc9', 'status bar')
+    ...translateSearchKeyword('auto.components.settings.accounts.search.e949b08ffb', 'rate limit')
   ],
   apiKey: [
     ...translateSearchKeyword('auto.components.settings.accounts.search.d16378a88f', 'minimax'),

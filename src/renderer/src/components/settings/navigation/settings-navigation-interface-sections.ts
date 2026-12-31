@@ -1,7 +1,6 @@
 import {
   getAppearancePaneSearchEntries,
   getWindowSearchEntries,
-  getStatusBarEntries,
   getTypographyEntries,
   getZoomEntries
 } from '@/components/settings/appearance/appearance-search'
@@ -16,6 +15,7 @@ import { getChatPermissionSearchEntry } from '@/components/settings/chat/chat-pe
 import { getInputPaneSearchEntries } from '@/components/settings/input/input-search'
 import { getNotificationsPaneSearchEntries } from '@/components/settings/notifications/notifications-search'
 import { getShortcutsPaneSearchEntries } from '@/components/settings/shortcuts/shortcuts-search'
+import { getUsageDisplaySearchEntries } from '../usage/usage-display-search'
 import { getStatsPaneSearchEntries } from '@/components/stats/stats-search'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -72,7 +72,7 @@ export function buildInterfaceSettingsSections(
       title: t('auto.components.settings.AppearancePane.e90c5d745a', 'Window & sidebar'),
       description: t(
         'auto.components.settings.AppearancePane.windowSidebarSummary',
-        'Sidebar, status bar, and file explorer'
+        'Window, sidebar and file explorer'
       ),
       icon: Palette,
       searchEntries: [
@@ -84,17 +84,6 @@ export function buildInterfaceSettingsSections(
         }),
         ...(worktreeCardStyleInSettings ? [getWorktreeCardStyleEntry()] : [])
       ],
-      group: 'interface'
-    },
-    {
-      id: 'appearance-status',
-      title: t('auto.components.settings.AppearancePane.3a5d06686d', 'Status bar'),
-      description: t(
-        'auto.components.settings.AppearancePane.statusBarDescription',
-        'Choose which indicators to show.'
-      ),
-      icon: Palette,
-      searchEntries: getStatusBarEntries(),
       group: 'interface'
     },
     {
@@ -172,6 +161,7 @@ export function buildInterfaceSettingsSections(
     },
     {
       id: 'stats',
+      tabTitle: t('settings.usageDisplay.overview', 'Usage overview'),
       title: t('auto.hooks.useSettingsNavigationMetadata.d72a58b5b9', 'Stats & Usage'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.b351014180',
@@ -179,6 +169,17 @@ export function buildInterfaceSettingsSections(
       ),
       icon: BarChart3,
       searchEntries: getStatsPaneSearchEntries(),
+      group: 'interface'
+    },
+    {
+      id: 'usage-display',
+      title: t('settings.usageDisplay.title', 'Display settings'),
+      description: t(
+        'settings.usageDisplay.description',
+        'Choose which providers appear in the sidebar usage panel. Hiding some providers also pauses usage updates.'
+      ),
+      icon: BarChart3,
+      searchEntries: getUsageDisplaySearchEntries(options.usageProviderEntries),
       group: 'interface'
     }
   ]

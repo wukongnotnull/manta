@@ -261,7 +261,7 @@ export function CopilotAccountsSection(): React.JSX.Element {
           title={t('auto.components.settings.CopilotAccountsSection.usageTitle', 'AI credits')}
           description={t(
             'auto.components.settings.CopilotAccountsSection.usageDescription',
-            'The status bar shows your remaining AI credits. Chat and Completions appear in usage details.'
+            'The sidebar shows your remaining AI credits. Chat and Completions appear in usage details.'
           )}
           keywords={SEARCH_KEYWORDS}
           className="py-3"

@@ -32,7 +32,6 @@ import {
   sendToFocusedFullWindow,
   sendToSenderWindow
 } from '../../window/app-window-routing'
-import { isFocusedWindowStatusBarVisible } from '../../window/window-list/window-status-bar-visibility'
 import { recordCrashBreadcrumb } from '../../crash-reporting/breadcrumbs/crash-breadcrumb-store'
 import { mainProcessState as state } from '../main-process-state'
 import {
@@ -276,11 +275,6 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
       sendToFocusedFullWindow('ui:toggleRightSidebar')
     },
     onToggleAppearance: (key) => {
-      if (key === 'statusBarVisible') {
-        // Renderer owns this persisted UI-state toggle; forward it rather than write settings.
-        sendToFocusedFullWindow('ui:toggleStatusBar')
-        return
-      }
       if (!store) {
         return
       }
@@ -295,13 +289,10 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
     },
     getAppearanceState: () => {
       const settings = settingsSource.getSettings()
-      const ui = settingsSource.getUI()
       return {
         showTasksButton: settings.showTasksButton !== false,
         showAutomationsButton: settings.showAutomationsButton !== false,
-        showMobileButton: settings.showMobileButton === true,
-        showTitlebarAppName: settings.showTitlebarAppName !== false,
-        statusBarVisible: isFocusedWindowStatusBarVisible(ui.statusBarVisible !== false)
+        showMobileButton: settings.showMobileButton === true
       }
     },
     getWindowMenuState: buildWindowMenuState,

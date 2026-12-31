@@ -5,9 +5,6 @@ import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { translateSearchKeyword } from '../search/settings-search-keywords'
-import { getStatusBarToggles } from './appearance-status-bar-search'
-import { getUsagePercentageDisplayEntry } from './appearance-usage-percentage-search'
-import { getStatusBarUsageFormatEntry } from './appearance-status-bar-usage-format-search'
 import { getMenuBarIconEntries, getSystemTrayEntries } from './appearance-system-presence-search'
 import { getReduceVisualEffectsEntries } from './appearance-reduce-visual-effects-search'
 import { getAppIconEntries } from './appearance-app-icon-search'
@@ -203,29 +200,6 @@ export const getLayoutEntries = createLocalizedCatalog((): SettingsSearchEntry[]
   getFollowSymlinkedDirectoriesEntry()
 ])
 
-export const getTitlebarEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
-  {
-    title: translate(
-      'auto.components.settings.appearance.search.fb2353b8dd',
-      'App name in title bar'
-    ),
-    description: translate(
-      'auto.components.settings.appearance.search.18b4c4c30b',
-      'Show Orca in the titlebar.'
-    ),
-    keywords: [
-      ...translateSearchKeyword(
-        'auto.components.settings.appearance.search.bed343b03e',
-        'titlebar'
-      ),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.1f2880a9d5', 'orca'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.36e006efc1', 'app'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.51f957ce39', 'name'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.a895d0f938', 'brand')
-    ]
-  }
-])
-
 export function getTilingWindowModeEntry(t: Translate = translate): SettingsSearchEntry {
   return {
     title: t('settings.appearance.tilingWindowMode.title', 'Tiling window manager mode'),
@@ -243,17 +217,6 @@ export function getTilingWindowModeEntry(t: Translate = translate): SettingsSear
     ]
   }
 }
-
-/** Search entries for every Status Bar control, including the per-provider toggles. */
-export const getStatusBarEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
-  getUsagePercentageDisplayEntry(),
-  getStatusBarUsageFormatEntry(),
-  ...getStatusBarToggles().map(({ title, description, keywords }) => ({
-    title,
-    description,
-    keywords
-  }))
-])
 
 type AppearancePaneSearchOptions = {
   showSystemTray?: boolean
@@ -281,7 +244,6 @@ export function getWindowSearchEntries(
 ): SettingsSearchEntry[] {
   return [
     ...getLayoutEntries(),
-    ...getTitlebarEntries(),
     ...(options.showTilingWindowMode ? [getTilingWindowModeEntry()] : []),
     ...getReduceVisualEffectsEntries(),
     ...getSidebarEntries(),

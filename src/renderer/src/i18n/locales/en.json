@@ -1441,30 +1441,6 @@
         "turkish": "Türkçe",
         "german": "Deutsch"
       },
-      "statusBar": {
-        "claudeToggleDescription": "Tokens and cost for the active workspace.",
-        "codexToggleDescription": "Tokens and cost for the active workspace.",
-        "geminiToggleDescription": "Tokens and cost for the active workspace.",
-        "opencodeGoToggleDescription": "Tokens and cost for the active workspace.",
-        "kimiToggleDescription": "Subscription usage for the active workspace.",
-        "minimaxToggleDescription": "Subscription usage for the active workspace.",
-        "sshToggleDescription": "Connection status for SSH and remote Orca hosts.",
-        "resourceUsageToggleDescription": "Open Resource Manager for CPU, memory, sessions, daemon controls and disk scans.",
-        "portsToggleDescription": "See workspace ports and external listeners.",
-        "grokToggleDescription": "Weekly credits used through your Grok CLI account.",
-        "cursorToggleDescription": "Plan usage from your cursor-agent or Cursor IDE login.",
-        "zcodeToggleDescription": "Coding Plan quota used.",
-        "museToggleDescription": "Subscription quota from the Muse CLI.",
-        "gitBlameTitle": "Git blame",
-        "gitBlameDescription": "Show who last changed the cursor line in the status bar.",
-        "gitBlameKeywordBlame": "blame",
-        "gitBlameKeywordAuthor": "author",
-        "gitBlameKeywordCommit": "commit",
-        "gitBlameToggleDescription": "See who last changed the current line and when. Click to open the commit.",
-        "antigravityToggleDescription": "Subscription usage for the active workspace.",
-        "deepseekToggleDescription": "Prepaid API balance.",
-        "copilotToggleDescription": "AI credits remaining on your Copilot CLI account."
-      },
       "menuBarIcon": {
         "description": "Access Orca and check activity from the macOS menu bar.",
         "keyword": {
@@ -3599,7 +3575,6 @@
       "chatVoice": "Chat & voice input",
       "bots": "Bots",
       "orchestration": "Multi-agent orchestration",
-      "automations": "Automations",
       "browser": "Browser",
       "computerUse": "Computer use",
       "skillsMcp": "Skills & MCP",
@@ -3712,7 +3687,6 @@
       "openLinks": "Opening web links",
       "pageDefaults": "Page defaults",
       "profilesAndCookies": "Profiles & cookies",
-      "providerUsage": "Provider usage",
       "publicLinks": "Public links",
       "reading": "Reading messages",
       "remoteInput": "Remote input",
@@ -3727,9 +3701,13 @@
       "systemAccess": "System access & automation",
       "terminalLimits": "Scrollback & session limits",
       "typography": "Typography",
-      "usageFormat": "Usage display",
-      "workers": "Worker behavior",
-      "workspaceIndicators": "Workspace indicators"
+      "workers": "Worker behavior"
+    },
+    "usageDisplay": {
+      "overview": "Usage overview",
+      "title": "Display settings",
+      "providers": "Providers in the sidebar",
+      "description": "Choose which providers appear in the sidebar usage panel. Hiding some providers also pauses usage updates."
     }
   },
   "menu": {
@@ -3744,11 +3722,9 @@
     "appearance": "Appearance",
     "toggleLeftSidebar": "Toggle Left Sidebar",
     "toggleRightSidebar": "Toggle Right Sidebar",
-    "showStatusBar": "Show Status Bar",
     "showTasksButton": "Show Tasks Button",
     "showAutomationsButton": "Show Automations Button",
     "showMobileButton": "Show Orca Mobile Button",
-    "showTitlebarAppName": "Show Titlebar App Name",
     "view": "View",
     "reload": "Reload",
     "forceReload": "Force Reload",
@@ -5171,8 +5147,6 @@
         "tasksDescription": "Connect providers, install the Linear skill, and choose what appears in Tasks.",
         "artifactsTitle": "Artifacts",
         "artifactsDescription": "Share HTML and Markdown files with your team and manage their public links.",
-        "automationsTitle": "Automations",
-        "automationsDescription": "Schedule agent work and choose whether Automations appears in the sidebar.",
         "shareSkillsTitle": "Share Skills",
         "shareSkillsDescription": "Share your skills with an unlisted link. Anyone who has it can install them."
       },
@@ -8642,7 +8616,7 @@
         },
         "GrokUsagePane": {
           "g8h9i0j1k2": "Grok usage",
-          "b2d3e4f5c6": "Weekly subscription credits from Grok CLI OAuth (~/.grok/auth.json). Same source as the status bar.",
+          "b2d3e4f5c6": "Sign in to Grok CLI to see your weekly subscription credits.",
           "c3e4f5a6b7": "Set up in Accounts",
           "h9i0j1k2l3": " • {{value0}}",
           "i0j1k2l3m4": "Refresh Grok usage",
@@ -9708,7 +9682,7 @@
           "fee535205b": "Tasks",
           "d599269755": "Hide from sidebar",
           "artifacts": "Artifacts",
-          "skills": "Skills & Plugins",
+          "skills": "Skills",
           "extensions": "Extensions"
         },
         "SidebarRepositoryFilterSection": {
@@ -10976,7 +10950,7 @@
               "description": "Optional override. Orca checks the key saved by /connect first, then OPENCODE_API_KEY.",
               "label": "OpenCode Go API key",
               "placeholder": "Leave blank to use the key saved by /connect or OPENCODE_API_KEY",
-              "help": "Show OpenCode Go usage in the status bar. Only legacy OpenCode Black accounts need a session cookie.",
+              "help": "Show OpenCode Go usage in the sidebar. Only legacy OpenCode Black accounts need a session cookie.",
               "checking": "Checking…",
               "unavailable": "Status unavailable",
               "9447604f08": "OpenCode Go API key"
@@ -11062,7 +11036,6 @@
         "AppearancePane": {
           "b707773a0d": "Close the window to keep Orca running in the tray. On Linux without a detected tray, Orca minimizes.",
           "0cd9b8228f": "Appears in the Dock and window switcher.",
-          "61d842eca0": "Orca Mobile stays in Toolbox when hidden from the sidebar.",
           "dc29f3cc0d": "Sidebar",
           "ef89200c1f": "when not in a terminal pane.",
           "fd89b5487c": "Light",
@@ -11081,9 +11054,8 @@
             "tintOpacityRange": "0 to {{max}}"
           },
           "interfaceTitle": "Interface",
-          "windowSidebarSummary": "Sidebar, status bar, and file explorer",
+          "windowSidebarSummary": "Window, sidebar and file explorer",
           "gitIgnoredGlossary": "Files matched by .gitignore.",
-          "statusBarDescription": "Choose which indicators to show.",
           "showPinnedWorktreesInGroups": {
             "title": "Keep pinned worktrees in their lists",
             "description": "Show pinned worktrees in All, Project, Status and PR as well as Pinned."
@@ -11093,10 +11065,8 @@
           "173edfb768": "UI zoom",
           "907888cd09": "App icon",
           "8e374ce9a3": "File explorer",
-          "3a5d06686d": "Status bar",
           "7be0027489": "Show Automations button",
-          "8063dd3b6b": "App name in title bar",
-          "d2b4ddbea0": "Show Orca Mobile button",
+          "d2b4ddbea0": "Show Manta Mobile button",
           "657a7230a2": "Interface font",
           "95a5581f66": "Minimize to tray on close",
           "e90c5d745a": "Window & sidebar"
@@ -11771,10 +11741,7 @@
           "installOutro": ", then pair below.",
           "androidApkLabel": "Android APK",
           "e7a3ae8c4e": "Mobile",
-          "174f4a3c6d": "Control terminals and agents from your phone.",
-          "682293cadf": "Show the Orca Mobile button at the top of the left sidebar.",
-          "d4f2b65f30": "Show the Orca Mobile shortcut in the sidebar.",
-          "49089c92b3": "Show Orca Mobile button"
+          "174f4a3c6d": "Control terminals and agents from your phone."
         },
         "NotificationsPane": {
           "2772d2f257": "Skip notifications when the triggering worktree is already visible.",
@@ -12893,7 +12860,6 @@
         },
         "accounts": {
           "search": {
-            "86edc96bc9": "status bar",
             "e949b08ffb": "rate limit",
             "7e67d7d1b6": "wrk",
             "421c6be25e": "id",
@@ -12950,8 +12916,7 @@
                 "cursor": "cursor",
                 "usage": "usage",
                 "spend": "spend",
-                "rateLimit": "rate limit",
-                "statusBar": "status bar"
+                "rateLimit": "rate limit"
               },
               "39bbdebe13": "Cursor usage"
             },
@@ -12976,7 +12941,7 @@
             "9b6ce52c36": "MiniMax usage",
             "deepseek": {
               "title": "DeepSeek API",
-              "description": "Track your DeepSeek API prepaid balance in the status bar and on mobile.",
+              "description": "Track your DeepSeek API prepaid balance in the sidebar and on mobile.",
               "kw": {
                 "deepseek": "deepseek",
                 "dsh": "dsh",
@@ -13099,27 +13064,16 @@
             "1f2880a9d5": "orca",
             "2cfb3420c0": "app icon",
             "e80c2af428": "Appears in the Dock and window switcher.",
-            "839fb1e3ed": "toolbox",
             "ac79fe4a04": "show",
             "648eeada79": "hide",
             "6cf5f54ce1": "button",
             "5bff6a2ef0": "sidebar",
-            "5e5b8878bf": "phone",
             "74618577c7": "mobile",
-            "682293cadf": "Show the Orca Mobile button at the top of the left sidebar.",
-            "4c920ab2d1": "schedule",
             "58f4e22fa2": "automation",
             "b186f3cefb": "automations",
-            "ae13a0d340": "Show the Automations button at the top of the left sidebar.",
-            "6b846424cc": "linear",
-            "2ee4810f38": "github",
             "0d5a74b606": "tasks",
-            "9a248333c7": "Show the Tasks button at the top of the left sidebar.",
-            "a895d0f938": "brand",
-            "51f957ce39": "name",
             "36e006efc1": "app",
             "bed343b03e": "titlebar",
-            "18b4c4c30b": "Show Orca in the titlebar.",
             "c1bca1885a": "file explorer",
             "9f2df826ac": "ignored",
             "08c86bf58e": "gitignore",
@@ -13141,46 +13095,18 @@
             "262fe1d24f": "dark",
             "0709c794f7": "Choose how Orca looks in the app window.",
             "71e06350b4": "Theme",
-            "dc02c8759d": "workspace",
-            "43cfba3b95": "server",
-            "46d21eef62": "localhost",
-            "006e67b279": "ports",
-            "896eb53fd4": "status bar",
-            "0ececfa190": "Show live workspace ports in the status bar.",
-            "cf409b6c4d": "Ports",
-            "cb1cc62cf8": "space",
-            "90bdc043ea": "disk",
             "96b4fb0064": "terminal",
-            "4ddbde4999": "cpu",
-            "4355f18ac6": "memory",
-            "9c4d5f0894": "manager",
-            "c690a15849": "resource",
-            "81ef5abc2f": "Check CPU, memory, terminals and workspace disk usage from the status bar.",
             "fe192b060e": "host",
-            "f4997e0f8a": "connection",
-            "a278406ed5": "remote",
-            "6ecad74eb3": "ssh",
-            "f17d66d0d2": "Show remote host connection status in the status bar.",
             "35565867cb": "moonshot",
             "de586def95": "subscription",
             "00a028f25f": "usage",
-            "40e5c3c285": "kimi",
-            "c927a155d5": "Show Kimi subscription usage in the status bar.",
             "25e51b62ee": "rate limit",
             "d9e7cef86f": "cookie",
-            "d16378a88f": "minimax",
-            "e46178eb1b": "Show MiniMax subscription usage in the status bar.",
             "edbf0f63a0": "cost",
             "afbb6a3767": "tokens",
-            "d77537b580": "opencode-go",
             "a9d56852eb": "opencode",
-            "7f72de7cbe": "Show OpenCode Go token and cost usage in the status bar.",
             "97957e374e": "openai",
-            "8dfd676c28": "codex",
-            "e9e4412545": "Show Codex token and cost usage in the status bar.",
             "dea0a9a665": "anthropic",
-            "c9fe3a7876": "claude",
-            "de50c6f516": "Show Claude token and cost usage in the status bar.",
             "language": {
               "locale": "locale",
               "i18n": "i18n",
@@ -13216,12 +13142,9 @@
               "pr": "pr",
               "duplicate": "duplicate"
             },
-            "e7d1b0f3a5": "Show Grok weekly credit usage from Grok CLI OAuth.",
-            "d6c0a9e2f4": "grok",
             "c5b9f8d1e3": "xai",
             "usagePercentageDisplayTitle": "Usage percentages",
             "usagePercentageDisplayDescription": "Show usage as a percentage used or remaining.",
-            "zcodeUsageDescription": "Show ZCode Coding Plan quota usage in the status bar.",
             "zcode": "zcode",
             "zai": "zai",
             "glm": "glm",
@@ -13234,58 +13157,31 @@
               "background": "background"
             },
             "cursor": {
-              "description": "Show Cursor plan usage from the Cursor sign-in on this computer.",
-              "kw": {
-                "cursor": "cursor"
-              },
               "34f2b8c539": "Cursor usage"
             },
             "matchTerminal": "match terminal",
-            "museUsageDescription": "Show Muse subscription quota in the status bar.",
-            "muse": "muse",
             "meta": "meta",
-            "statusBarUsageFormat": {
-              "title": "Usage format",
-              "description": "Use placeholders to format each provider’s usage in the status bar.",
-              "format": "format",
-              "template": "template",
-              "placeholder": "placeholder"
-            },
             "37e6b58b0e": "UI zoom",
             "931c53cd16": "Claude usage",
-            "1b404ee6ad": "Show Orca Mobile button",
             "183e6b8ef9": "ZCode usage",
             "d408ece868": "Minimize to tray on close",
             "585be839e9": "Gemini usage",
             "20e7d30150": "OpenCode Go usage",
             "ca64c95969": "Grok usage",
-            "7f5d534f81": "Show Automations button",
-            "fb2353b8dd": "App name in title bar",
             "4af9002a0c": "Show Git-ignored files",
-            "b8dc238d07": "Resource manager",
-            "20b33a61c8": "Remote hosts",
             "40c10c4deb": "Codex usage",
             "19aa904233": "App icon",
-            "9bc701a4d1": "Show Tasks button",
             "c29089716e": "Kimi usage",
             "96e32c1118": "MiniMax usage",
             "e8d2710689": "Muse usage",
             "aff6e6afdf": "Interface font",
             "ba1f9d39a6": "Antigravity usage",
-            "antigravityUsageDescription": "Show Antigravity subscription usage in the status bar.",
-            "antigravityKeyword": "antigravity",
             "51b0ccd6a2": "google",
-            "2804a920ad": "gemini",
-            "9660c5b2f1": "Show Gemini token and cost usage in the status bar.",
             "deepseekTitle": "DeepSeek balance",
-            "deepseekDescription": "Show your DeepSeek API prepaid balance in the status bar.",
-            "deepseek": "deepseek",
             "balance": "balance",
             "copilot": {
               "title": "GitHub Copilot usage",
-              "description": "Show GitHub Copilot CLI AI credits in the status bar.",
               "kw": {
-                "copilot": "copilot",
                 "github": "github",
                 "aic": "ai credits"
               }
@@ -14025,16 +13921,8 @@
               "f213400800": "mobile",
               "671eb4173c": "Control terminals and agents from your phone.",
               "ffd52a96e4": "Mobile",
-              "682293cadf": "Show the Orca Mobile button at the top of the left sidebar.",
               "e4f4daea0e": "relay",
-              "5d5af8e041": "iphone",
-              "74618577c7": "mobile",
-              "5e5b8878bf": "phone",
-              "5bff6a2ef0": "sidebar",
-              "6cf5f54ce1": "button",
-              "648eeada79": "hide",
-              "ac79fe4a04": "show",
-              "b305668a18": "Show Orca Mobile button"
+              "5d5af8e041": "iphone"
             }
           }
         },
@@ -15748,7 +15636,6 @@
           "linkStepDescription": "After publishing, copy the link and send it to your team.",
           "manageStepTitle": "Manage it in Orca",
           "manageStepDescription": "Open Artifacts from the sidebar to preview or remove links.",
-          "showButtonDescription": "Show the Artifacts shortcut in the sidebar.",
           "openArtifactsDescriptionV2": "Preview, copy, and manage links shared through your account.",
           "signInTitle": "Sign in to share artifacts",
           "signInDescription": "Use your Orca account to upload artifacts and manage their public links.",
@@ -15766,9 +15653,6 @@
           "keywordPublish": "publish",
           "keywordPublic": "public",
           "keywordPermission": "permission",
-          "keywordHtml": "HTML",
-          "keywordMarkdown": "Markdown",
-          "keywordUpload": "upload",
           "09f41ce46c": "Show artifacts button",
           "7b2b114099": "Open artifacts"
         },
@@ -15805,26 +15689,6 @@
           "keywordRelay": "relay",
           "keywordCloud": "cloud",
           "mdmManaged": "Sign-in is required on this device by your organization."
-        },
-        "automations": {
-          "showButtonDescription": "Show the Automations shortcut in the sidebar.",
-          "howItWorksTitle": "How Automations work",
-          "howItWorksDescription": "Schedule agent runs and review their results together.",
-          "defineStepTitle": "Describe the work",
-          "defineStepDescription": "Choose a project, agent, prompt, and schedule.",
-          "runStepTitle": "Orca starts each run",
-          "runStepDescription": "Each run starts in a fresh workspace.",
-          "reviewStepTitle": "Review the results",
-          "reviewStepDescription": "Inspect recent runs and continue the work whenever you need to.",
-          "openAutomationsDescription": "Create schedules and inspect recent runs.",
-          "title": "Automations",
-          "description": "Schedule agent work and choose whether Automations appears in the sidebar.",
-          "keywordAutomations": "automations",
-          "keywordSchedule": "schedule",
-          "keywordAgent": "agent",
-          "keywordRuns": "runs",
-          "d92f253d2d": "Show Automations button",
-          "9cb6e73d53": "Open automations"
         },
         "AgentAwakeSetting": {
           "on": "On",
@@ -15885,7 +15749,6 @@
           "confirmUnshare": "Confirm unshare",
           "unshare": "Unshare",
           "showButton": "Show Skills button",
-          "showButtonDescription": "Show the Skills shortcut in the sidebar.",
           "keywordSkills": "skills",
           "keywordShare": "share",
           "keywordBundle": "bundle",
@@ -16206,7 +16069,7 @@
           "keySaved": "GLM Coding Plan API key saved.",
           "keySaveFailed": "GLM Coding Plan credential update failed.",
           "title": "GLM Coding Plan",
-          "subtitle": "Show GLM Coding Plan usage in the status bar with a Z.AI or Zhipu API key. No ZCode CLI required.",
+          "subtitle": "Show GLM Coding Plan usage in the sidebar with a Z.AI or Zhipu API key. No ZCode CLI required.",
           "consoleLink": "Get API key",
           "keyStored": "API key saved · {{value0}}",
           "keyStoredHelp": "Stored locally and sent only to the selected site for usage refreshes. It takes priority over the ZCode CLI sign-in.",
@@ -16227,7 +16090,7 @@
           "forgetKey": "Forget key",
           "keyHelp": "Use your coding tool’s plan key. Changing sites changes where Orca sends it.",
           "usageTitle": "Plan usage",
-          "usageDescription": "Live quota windows for the linked Coding Plan, refreshed with the status bar usage cycle.",
+          "usageDescription": "Live quota windows for the linked Coding Plan, refreshed with other usage data.",
           "planLevel": "Plan: {{value0}}",
           "hostOnly": "Change the plan site and API key in the desktop app on the computer running Orca.",
           "detailsUnavailable": "Plan credential details are only readable on the computer running Orca.",
@@ -17059,20 +16922,6 @@
           "claudeSignInFailed": "Claude sign-in failed. Please try again.",
           "claudeCliNotFound": "Claude Code CLI not found. Install Claude Code and make sure `{{command}}` is on your {{pathVariable}} (restart Orca if you just installed it), then try again."
         },
-        "StatusBarUsageFormatSetting": {
-          "reset": "Reset",
-          "previewLabel": "Preview",
-          "previewBuiltin": "Leave empty to use Orca’s built-in format.",
-          "placeholder": {
-            "provider": "provider name",
-            "plan": "plan (Codex)",
-            "windows": "window percentage",
-            "reset": "time until reset, e.g. 3h 15m",
-            "resetAt": "reset clock time, e.g. 20:50",
-            "optional": "dropped when a placeholder inside is empty",
-            "namedUsagePools": "named usage pools, e.g. Antigravity and Cursor plan pools"
-          }
-        },
         "RepositoryRemoveProjectSection": {
           "filesNoteVmRecipe": "VM recipes decide whether their environments and files are deleted.",
           "filesNote": "Files stay on disk, so you can add it again later.",
@@ -17090,7 +16939,7 @@
         },
         "DeepSeekAccountsSection": {
           "title": "DeepSeek API",
-          "subtitle": "Track your DeepSeek API prepaid balance in the status bar and on mobile.",
+          "subtitle": "Track your DeepSeek API prepaid balance in the sidebar and on mobile.",
           "consoleLink": "Get API key",
           "detailsUnavailable": "DeepSeek API key details are only readable on the computer running Orca.",
           "keyStored": "API key saved",
@@ -17141,7 +16990,7 @@
           "statusLoadFailed": "Unable to read Copilot CLI sign-in",
           "refreshUsage": "Refresh usage",
           "usageTitle": "AI credits",
-          "usageDescription": "The status bar shows your remaining AI credits. Chat and Completions appear in usage details.",
+          "usageDescription": "The sidebar shows your remaining AI credits. Chat and Completions appear in usage details.",
           "aicRemaining": "AI credits remaining",
           "resets": "Resets {{when}}",
           "staleUsage": "Last known usage — the latest refresh failed: {{reason}}",
@@ -19194,7 +19043,7 @@
           "9883b58693": "Close Orca Mobile",
           "fb5f28330e": "Show in sidebar",
           "c669abcf8f": "Hide from sidebar",
-          "e1c7b4a92d": "Configure in Settings > Mobile connection.",
+          "e1c7b4a92d": "To restore the shortcut, choose More → Edit sidebar.",
           "f3d8e5b71a": "Adds the shortcut back to the sidebar."
         },
         "PhoneCarousel": {
@@ -21683,7 +21532,8 @@
           "hostEmpty": "No automations on {{hostLabel}}",
           "searchNoMatch": "No automations match your search",
           "filtersNoMatch": "No automations match your filters",
-          "allHostsEmpty": "No automations across loaded hosts"
+          "allHostsEmpty": "No automations across loaded hosts",
+          "getStarted": "Choose a project and agent, describe the task and set a schedule. Open the automation to review each run."
         },
         "hostNotice": {
           "loading": "Loading host…",

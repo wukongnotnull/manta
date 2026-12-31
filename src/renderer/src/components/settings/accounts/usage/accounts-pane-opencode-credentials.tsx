@@ -134,7 +134,7 @@ export function OpenCodeGoCredentials({ onSaved }: { onSaved: () => void }): Rea
       <p className="text-xs text-muted-foreground">
         {t(
           'auto.components.settings.AccountsPane.opencodeGo.apiKey.help',
-          'Show OpenCode Go usage in the status bar. Only legacy OpenCode Black accounts need a session cookie.'
+          'Show OpenCode Go usage in the sidebar. Only legacy OpenCode Black accounts need a session cookie.'
         )}
       </p>
     </SearchableSetting>

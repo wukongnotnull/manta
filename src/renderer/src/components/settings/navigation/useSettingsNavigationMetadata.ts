@@ -42,6 +42,8 @@ import { selectFloatingWorkspaceShortcutsActive } from '../../../store/slices/ke
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { useTranslate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
+import { getUsageProviderEntries } from '../usage/usage-display-search'
+import { useAvailableStatusBarToggles } from '../../status-bar/composition/use-available-status-bar-toggles'
 import { buildSettingsNavigationMetadata } from './build-settings-navigation-metadata'
 
 export { buildSettingsNavigationMetadata }
@@ -58,6 +60,7 @@ export function useSettingsNavigationMetadata(
   const t = useTranslate()
   // The locale subscription must also invalidate the memo or labels retain the previous language.
   const languageRevision = useUiLanguageRevision()
+  const usageProviderEntries = useAvailableStatusBarToggles(getUsageProviderEntries())
   const projectGroups = useSupportedGroupHookSettings()
   const repos = useUserManagedRepos()
   const botsEnabled = useBotsEnabled()
@@ -176,6 +179,7 @@ export function useSettingsNavigationMetadata(
               showRemoteServerUpdates,
               repos,
               bots,
+              usageProviderEntries,
               projectGroups,
               projectGrouping: {
                 projects: projectHostSetupProjection.projects,
@@ -217,6 +221,7 @@ export function useSettingsNavigationMetadata(
       showRemoteServerUpdates,
       repos,
       bots,
+      usageProviderEntries,
       projectGroups,
       projectHostSetupProjection,
       groupingSettings,

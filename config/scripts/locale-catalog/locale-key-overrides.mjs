@@ -318,11 +318,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '立即重启',
     ja: '今すぐ再起動'
   },
-  'settings.appearance.statusBar.kimiToggleDescription': {
-    ko: '활성 워크스페이스의 구독 사용량입니다.',
-    zh: '当前工作区的订阅用量。',
-    ja: 'アクティブなワークスペースのサブスクリプション使用量。'
-  },
   'auto.components.mobile.MobileHero.cd4e5e816f': {
     ko: '주머니 속의 워크스페이스.',
     zh: '你的工作区就在你的口袋里',
@@ -422,11 +417,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ko: 'Linear에 연결해 이슈를 탐색하고 연결합니다.',
     zh: '连接 Linear 以浏览和链接议题',
     ja: 'Linear に接続してイシューを参照し、リンクします。'
-  },
-  'menu.showTitlebarAppName': {
-    ko: '제목 표시줄 앱 이름 표시',
-    zh: '显示标题栏应用名称',
-    ja: 'タイトルバーのアプリ名を表示'
   },
   'auto.App.e81217c1b7': {
     ko: '앱 이름 숨기기',

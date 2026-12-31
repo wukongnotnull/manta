@@ -43,7 +43,6 @@ const SETUP_WORKFLOW_SECTIONS = new Set([
   'cli',
   'integrations',
   'mobile',
-  'automations',
   'artifacts',
   'share-skills',
   'shared-links',
@@ -69,7 +68,6 @@ const INTERFACE_PRIMARY_SECTIONS = new Set([
 const INTERFACE_SECONDARY_SECTIONS = new Set([
   'appearance',
   'appearance-window',
-  'appearance-status',
   'appearance-fonts',
   'chat-style',
   'terminal-appearance',
@@ -77,7 +75,8 @@ const INTERFACE_SECONDARY_SECTIONS = new Set([
   'input',
   'notifications',
   'shortcuts',
-  'stats'
+  'stats',
+  'usage-display'
 ])
 
 const REMOTE_SECURITY_SECTIONS = new Set(['servers', 'ssh', 'developer-permissions', 'privacy'])
@@ -110,7 +109,6 @@ const LazySetupWorkflowGroup = lazyWithPreload(() =>
           {m.renderWorkspaceCleanupSettingsSection(context, t)}
           {m.renderIntegrationsSettingsSection(context, t)}
           {m.renderMobileSettingsSection(context, t)}
-          {m.renderAutomationsSettingsSection(context, t)}
           {m.renderArtifactsSettingsSection(context, t)}
           {m.renderShareSkillsSettingsSection(context, t)}
           {m.renderSharedLinksSettingsSection(context, t)}

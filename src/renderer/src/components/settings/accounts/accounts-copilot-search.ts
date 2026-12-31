@@ -33,10 +33,6 @@ export const getAccountsCopilotSearchEntries = createLocalizedCatalog(() => [
         'auto.components.settings.accounts.search.cursor.kw.usage',
         'usage'
       ),
-      ...translateSearchKeyword(
-        'auto.components.settings.accounts.search.cursor.kw.statusBar',
-        'status bar'
-      ),
       // Keeps the English title phrase findable after the title is translated.
       ...translateSearchKeyword(
         'auto.components.settings.accounts.search.copilot.title',

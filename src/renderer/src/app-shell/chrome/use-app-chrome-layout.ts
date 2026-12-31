@@ -35,20 +35,15 @@ export function useAppChromeLayout() {
   const rightSidebarExplorerView = useAppStore(getExplorerTreeView)
   const isFullScreen = useAppStoreKey('isFullScreen')
   const statusBarVisible = useAppStoreKey('statusBarVisible')
-  const {
-    showTitlebarAppNameSetting,
-    leftSidebarAppearanceMode,
-    leftSidebarTintColor,
-    leftSidebarTintOpacity
-  } = useAppStoreFields(
-    ['settings'],
-    useShallow((s) => ({
-      showTitlebarAppNameSetting: s.settings?.showTitlebarAppName,
-      leftSidebarAppearanceMode: s.settings?.leftSidebarAppearanceMode,
-      leftSidebarTintColor: s.settings?.leftSidebarTintColor,
-      leftSidebarTintOpacity: s.settings?.leftSidebarTintOpacity
-    }))
-  )
+  const { leftSidebarAppearanceMode, leftSidebarTintColor, leftSidebarTintOpacity } =
+    useAppStoreFields(
+      ['settings'],
+      useShallow((s) => ({
+        leftSidebarAppearanceMode: s.settings?.leftSidebarAppearanceMode,
+        leftSidebarTintColor: s.settings?.leftSidebarTintColor,
+        leftSidebarTintOpacity: s.settings?.leftSidebarTintOpacity
+      }))
+    )
   const activePendingCreationId = useAppStoreKey('activePendingCreationId')
   // Booleans only: App owns this hook, and raw active ids would re-render the whole app on every workspace switch.
   const { hasActiveWorktree, hasTabBar, activeTabCanExpand, effectiveActiveTabExpanded } =
@@ -144,15 +139,8 @@ export function useAppChromeLayout() {
     const observer = new ResizeObserver(updateWidth)
     observer.observe(controls)
     return () => observer.disconnect()
-  }, [
-    isFullScreen,
-    showTitlebarAppNameSetting,
-    showSidebar,
-    leftTitlebarChromeLayout.isFloating,
-    sidebarOpen
-  ])
+  }, [isFullScreen, showSidebar, leftTitlebarChromeLayout.isFloating, sidebarOpen])
 
-  const showTitlebarAppName = showTitlebarAppNameSetting !== false
   const effectiveCollapsedSidebarHeaderWidth = collapsedSidebarHeaderWidth
   const showRightSidebarControls = canShowRightSidebarForView(activeView) && !nativeChatSurface
   const showTitlebarExpandButton = workspaceChromeActive && !hasTabBar && effectiveActiveTabExpanded
@@ -177,7 +165,6 @@ export function useAppChromeLayout() {
       showSidebar,
       // Keep the pending composer in the same viewport as the workspace it hands off to.
       showRightSidebarControls,
-      showTitlebarAppName,
       showTitlebarExpandButton,
       sidebarOpen,
       savedSidebarOpen,
@@ -208,7 +195,6 @@ export function useAppChromeLayout() {
       shouldMountTerminalWorkbench,
       showRightSidebarControls,
       showSidebar,
-      showTitlebarAppName,
       showTitlebarExpandButton,
       sidebarOpen,
       sidebarWidth,

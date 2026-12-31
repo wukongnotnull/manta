@@ -130,7 +130,13 @@ export function rankSettingsSearchResults(
     query,
     candidates,
     (result) => result.entry,
-    (result) => ({ firstEntryIsPane: result.isPane })
+    // A partial tab name should not outrank its own or another page's title.
+    (result) => ({
+      firstEntryIsPane:
+        result.isPane &&
+        (result.section.tabTitle !== result.entry.title ||
+          normalizeSettingsSearchQuery(result.entry.title) === normalized)
+    })
   ).map(({ item }) => item)
 }
 

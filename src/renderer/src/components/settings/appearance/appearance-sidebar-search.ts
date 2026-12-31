@@ -119,70 +119,60 @@ export const getShowPinnedWorktreesInGroupsEntry = createLocalizedCatalog(
   })
 )
 
+export const getSidebarShortcutTitles = createLocalizedCatalog(() => [
+  ...translateSearchKeyword(
+    'auto.components.settings.AppearancePane.e0f9902e18',
+    'Show Tasks button'
+  ),
+  ...translateSearchKeyword(
+    'auto.components.settings.AppearancePane.7be0027489',
+    'Show Automations button'
+  ),
+  ...translateSearchKeyword(
+    'auto.components.settings.AppearancePane.d2b4ddbea0',
+    'Show Manta Mobile button',
+    { aliases: ['Show Mobile button'] }
+  ),
+  ...translateSearchKeyword(
+    'auto.components.settings.artifacts.09f41ce46c',
+    'Show artifacts button'
+  ),
+  ...translateSearchKeyword(
+    'auto.components.settings.shareSkills.showButton',
+    'Show Skills button'
+  ).flatMap((label) => (/[“”「」]/.test(label) ? [label, label.replace(/[“”「」]/g, '')] : [label]))
+])
+
+export const getEditSidebarEntry = createLocalizedCatalog(() => ({
+  targetSectionId: 'edit-sidebar',
+  title: translate('sidebar.more.editDialogTitle', 'Edit sidebar'),
+  description: translate(
+    'sidebar.more.editDialogDescription',
+    'Choose which navigation items appear in the sidebar. Hidden items remain available under More.'
+  ),
+  keywords: [
+    ...getSidebarShortcutTitles(),
+    ...translateSearchKeyword('auto.components.settings.appearance.search.5bff6a2ef0', 'sidebar'),
+    ...translateSearchKeyword('auto.components.settings.appearance.search.648eeada79', 'hide'),
+    ...translateSearchKeyword(
+      'auto.components.settings.appearance.search.58f4e22fa2',
+      'automation'
+    ),
+    ...translateSearchKeyword('auto.components.settings.appearance.search.6cf5f54ce1', 'button'),
+    ...translateSearchKeyword('auto.components.settings.appearance.search.ac79fe4a04', 'show'),
+    ...translateSearchKeyword('auto.components.settings.appearance.search.74618577c7', 'mobile'),
+    ...translateSearchKeyword('auto.components.settings.appearance.search.0d5a74b606', 'tasks'),
+    ...translateSearchKeyword(
+      'auto.components.settings.appearance.search.b186f3cefb',
+      'automations'
+    ),
+    ...translateSearchKeyword('auto.components.settings.artifacts.keywordArtifacts', 'artifacts'),
+    ...translateSearchKeyword('auto.components.settings.shareSkills.keywordSkills', 'skills')
+  ]
+}))
+
 export const getSidebarEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
-  {
-    title: translate('auto.components.settings.appearance.search.9bc701a4d1', 'Show Tasks button'),
-    description: translate(
-      'auto.components.settings.appearance.search.9a248333c7',
-      'Show the Tasks button at the top of the left sidebar.'
-    ),
-    keywords: [
-      ...translateSearchKeyword('auto.components.settings.appearance.search.0d5a74b606', 'tasks'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.5bff6a2ef0', 'sidebar'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.6cf5f54ce1', 'button'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.648eeada79', 'hide'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.ac79fe4a04', 'show'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.2ee4810f38', 'github'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.6b846424cc', 'linear')
-    ]
-  },
-  {
-    title: translate(
-      'auto.components.settings.appearance.search.7f5d534f81',
-      'Show Automations button'
-    ),
-    description: translate(
-      'auto.components.settings.appearance.search.ae13a0d340',
-      'Show the Automations button at the top of the left sidebar.'
-    ),
-    keywords: [
-      ...translateSearchKeyword(
-        'auto.components.settings.appearance.search.b186f3cefb',
-        'automations'
-      ),
-      ...translateSearchKeyword(
-        'auto.components.settings.appearance.search.58f4e22fa2',
-        'automation'
-      ),
-      ...translateSearchKeyword(
-        'auto.components.settings.appearance.search.4c920ab2d1',
-        'schedule'
-      ),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.5bff6a2ef0', 'sidebar'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.6cf5f54ce1', 'button'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.648eeada79', 'hide'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.ac79fe4a04', 'show')
-    ]
-  },
-  {
-    title: translate(
-      'auto.components.settings.appearance.search.1b404ee6ad',
-      'Show Orca Mobile button'
-    ),
-    description: translate(
-      'auto.components.settings.appearance.search.682293cadf',
-      'Show the Orca Mobile button at the top of the left sidebar.'
-    ),
-    keywords: [
-      ...translateSearchKeyword('auto.components.settings.appearance.search.74618577c7', 'mobile'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.5e5b8878bf', 'phone'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.5bff6a2ef0', 'sidebar'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.6cf5f54ce1', 'button'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.648eeada79', 'hide'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.ac79fe4a04', 'show'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.839fb1e3ed', 'toolbox')
-    ]
-  },
   getLeftSidebarAppearanceEntry(),
+  getEditSidebarEntry(),
   getShowPinnedWorktreesInGroupsEntry()
 ])

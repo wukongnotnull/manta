@@ -9,8 +9,6 @@ import type {
   SettingsNavTarget
 } from '@/components/settings/navigation/settings-navigation-types'
 import type { SettingsDeepLinkTargetWatch } from './settings-deep-link-target-watcher'
-import { getStatusBarEntries } from '../appearance/appearance-search'
-import { USAGE_PERCENTAGE_DISPLAY_SETTING_ID } from '../appearance/appearance-usage-percentage-search'
 import { WORKTREE_CARD_STYLE_SETTING_ID } from '../appearance/appearance-worktree-card-style-search'
 import { OSC52_CLIPBOARD_SETTING_ID } from '../../terminal-pane/clipboard/osc52-clipboard-setting-anchor'
 import { TERMINAL_THEME_MODE_SETTING_ID } from '../terminal/themes/terminal-theme-search'
@@ -102,13 +100,6 @@ export function getSettingsSectionId(
     }
   }
   if ((pane === 'appearance' || pane === 'appearance-window') && sectionId) {
-    const title = parseSettingsTitleTargetId(sectionId)
-    if (
-      sectionId === USAGE_PERCENTAGE_DISPLAY_SETTING_ID ||
-      (title && getStatusBarEntries().some((entry) => entry.title === title))
-    ) {
-      return 'appearance-status'
-    }
     switch (sectionId) {
       case 'appearance-language':
       case 'appearance-language-row':

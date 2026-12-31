@@ -71,7 +71,6 @@
       "chatVoice": "채팅 및 음성 입력",
       "bots": "봇",
       "orchestration": "다중 에이전트 조율",
-      "automations": "자동화",
       "browser": "브라우저",
       "computerUse": "컴퓨터 제어",
       "skillsMcp": "스킬 및 MCP",
@@ -235,30 +234,6 @@
         "russian": "Русский",
         "turkish": "Türkçe",
         "german": "Deutsch"
-      },
-      "statusBar": {
-        "claudeToggleDescription": "활성 워크스페이스의 토큰 및 비용입니다.",
-        "codexToggleDescription": "활성 워크스페이스의 토큰 및 비용입니다.",
-        "geminiToggleDescription": "활성 워크스페이스의 토큰 및 비용입니다.",
-        "opencodeGoToggleDescription": "활성 워크스페이스의 토큰 및 비용입니다.",
-        "kimiToggleDescription": "활성 워크스페이스의 구독 사용량입니다.",
-        "minimaxToggleDescription": "활성 워크스페이스의 구독 사용량입니다.",
-        "sshToggleDescription": "SSH 및 원격 Orca 호스트의 연결 상태입니다.",
-        "resourceUsageToggleDescription": "리소스 관리자에서 CPU, 메모리, 세션, 데몬 제어 및 디스크 스캔을 확인합니다.",
-        "portsToggleDescription": "워크스페이스 포트와 외부 리스너를 확인합니다.",
-        "grokToggleDescription": "Grok CLI 계정의 주간 크레딧 사용량입니다.",
-        "cursorToggleDescription": "cursor-agent 또는 Cursor IDE 로그인으로 확인한 플랜 사용량입니다.",
-        "zcodeToggleDescription": "Coding Plan 할당량 사용량입니다.",
-        "museToggleDescription": "Muse CLI의 구독 할당량입니다.",
-        "gitBlameTitle": "Git blame",
-        "gitBlameDescription": "커서가 있는 줄을 마지막으로 변경한 사람을 상태 표시줄에 표시합니다.",
-        "gitBlameKeywordBlame": "블레임",
-        "gitBlameKeywordAuthor": "작성자",
-        "gitBlameKeywordCommit": "커밋",
-        "gitBlameToggleDescription": "현재 줄을 마지막으로 수정한 사람과 시간을 표시합니다. 클릭하면 커밋을 엽니다.",
-        "antigravityToggleDescription": "활성 워크스페이스의 구독 사용량입니다.",
-        "deepseekToggleDescription": "선불 API 잔액입니다.",
-        "copilotToggleDescription": "Copilot CLI 계정의 남은 AI 크레딧입니다."
       },
       "menuBarIcon": {
         "description": "macOS 메뉴 바에서 Orca를 열고 활동을 확인합니다.",
@@ -2456,7 +2431,6 @@
       "openLinks": "웹 링크 열기",
       "pageDefaults": "페이지 기본값",
       "profilesAndCookies": "프로필 및 쿠키",
-      "providerUsage": "제공업체 사용량",
       "publicLinks": "공개 링크",
       "reading": "메시지 읽기",
       "remoteInput": "원격 입력",
@@ -2471,9 +2445,13 @@
       "systemAccess": "시스템 접근 및 자동화",
       "terminalLimits": "스크롤백 및 세션 한도",
       "typography": "글꼴 및 조판",
-      "usageFormat": "사용량 표시",
-      "workers": "작업자 동작",
-      "workspaceIndicators": "작업 공간 표시기"
+      "workers": "작업자 동작"
+    },
+    "usageDisplay": {
+      "overview": "사용량 개요",
+      "title": "표시 설정",
+      "providers": "사이드바 사용량",
+      "description": "사이드바에서 사용량을 확인할 제공업체를 선택하세요. 일부 제공업체는 숨기면 사용량 업데이트도 일시 중지됩니다."
     }
   },
   "menu": {
@@ -2488,11 +2466,9 @@
     "appearance": "모양",
     "toggleLeftSidebar": "왼쪽 사이드바 표시/숨기기",
     "toggleRightSidebar": "오른쪽 사이드바 표시/숨기기",
-    "showStatusBar": "상태 표시줄 표시",
     "showTasksButton": "작업 버튼 표시",
     "showAutomationsButton": "자동화 버튼 표시",
     "showMobileButton": "Orca 모바일 버튼 표시",
-    "showTitlebarAppName": "제목 표시줄 앱 이름 표시",
     "view": "보기",
     "reload": "새로고침",
     "forceReload": "강제 새로고침",
@@ -3899,8 +3875,6 @@
         "linearTitle": "Linear",
         "linearDescription": "Orca에서 Linear가 작동하는 방식, 설정 체크리스트, 에이전트 스킬, 프롬프트 예시입니다.",
         "tasksDescription": "공급자를 연결하고 Linear 스킬을 설치한 다음 작업에 표시할 항목을 선택하세요.",
-        "automationsTitle": "자동화",
-        "automationsDescription": "에이전트 작업을 예약하고 사이드바에 자동화 표시 여부를 선택합니다.",
         "artifactsTitle": "아티팩트",
         "artifactsDescription": "팀과 HTML 및 Markdown 파일을 공유하고 공개 링크를 관리하세요.",
         "shareSkillsTitle": "스킬 공유",
@@ -7287,7 +7261,7 @@
         },
         "GrokUsagePane": {
           "g8h9i0j1k2": "Grok 사용량",
-          "b2d3e4f5c6": "Grok CLI OAuth(~/.grok/auth.json)의 주간 구독 크레딧입니다. 상태 표시줄과 같은 출처입니다.",
+          "b2d3e4f5c6": "Grok CLI에 로그인하면 주간 구독 크레딧을 확인할 수 있습니다.",
           "c3e4f5a6b7": "계정에서 설정",
           "h9i0j1k2l3": " • {{value0}}",
           "i0j1k2l3m4": "Grok 사용량 새로고침",
@@ -9591,7 +9565,7 @@
               "description": "선택적 재정의입니다. Orca는 /connect로 저장한 키를 먼저 확인하고, 없으면 OPENCODE_API_KEY를 확인합니다.",
               "label": "OpenCode Go API 키",
               "placeholder": "/connect 또는 OPENCODE_API_KEY로 저장된 키를 사용하려면 비워 두세요",
-              "help": "상태 표시줄에 OpenCode Go 사용량을 표시합니다. 기존 OpenCode Black 계정에만 세션 쿠키가 필요합니다.",
+              "help": "사이드바에 OpenCode Go 사용량을 표시합니다. 기존 OpenCode Black 계정에만 세션 쿠키가 필요합니다.",
               "checking": "확인 중…",
               "unavailable": "상태를 사용할 수 없음",
               "9447604f08": "OpenCode Go API 키"
@@ -9677,7 +9651,6 @@
         "AppearancePane": {
           "b707773a0d": "창을 닫아도 Orca는 트레이에서 계속 실행됩니다. Linux에서 트레이가 감지되지 않으면 최소화됩니다.",
           "0cd9b8228f": "Dock 및 창 전환기에 표시됩니다.",
-          "61d842eca0": "사이드바에서 숨겨도 Orca Mobile은 도구 상자에 유지됩니다.",
           "dc29f3cc0d": "사이드바",
           "ef89200c1f": "터미널 창에 없을 때.",
           "fd89b5487c": "라이트",
@@ -9696,9 +9669,8 @@
             "tintOpacityRange": "0 ~ {{max}}"
           },
           "interfaceTitle": "인터페이스",
-          "windowSidebarSummary": "사이드바, 상태 표시줄 및 파일 탐색기",
+          "windowSidebarSummary": "창, 사이드바 및 파일 탐색기",
           "gitIgnoredGlossary": ".gitignore와 일치하는 파일.",
-          "statusBarDescription": "표시할 표시기를 선택하세요.",
           "showPinnedWorktreesInGroups": {
             "title": "고정된 워크트리를 기존 목록에도 유지",
             "description": "고정된 워크트리를 고정됨뿐 아니라 전체, 프로젝트, 상태 및 PR에도 표시합니다."
@@ -9708,10 +9680,8 @@
           "173edfb768": "UI 확대/축소",
           "907888cd09": "앱 아이콘",
           "8e374ce9a3": "파일 탐색기",
-          "3a5d06686d": "상태 표시줄",
           "7be0027489": "자동화 버튼 표시",
-          "8063dd3b6b": "제목 표시줄에 앱 이름 표시",
-          "d2b4ddbea0": "Orca 모바일 버튼 표시",
+          "d2b4ddbea0": "Manta 모바일 버튼 표시",
           "657a7230a2": "인터페이스 글꼴",
           "95a5581f66": "닫을 때 트레이로 최소화",
           "e90c5d745a": "창 및 사이드바"
@@ -10345,12 +10315,9 @@
           "b5a2ed83ff": "앱스토어",
           "e7a3ae8c4e": "모바일",
           "174f4a3c6d": "휴대폰에서 터미널과 에이전트를 제어하세요.",
-          "682293cadf": "왼쪽 사이드바 상단에 Orca Mobile 버튼을 표시합니다.",
-          "d4f2b65f30": "사이드바에 Orca Mobile 바로가기를 표시합니다.",
           "installIntro": "Orca Mobile은",
           "installOutro": "에서 설치한 뒤 아래에서 페어링하세요.",
-          "androidApkLabel": "Android APK",
-          "49089c92b3": "Orca Mobile 버튼 표시"
+          "androidApkLabel": "Android APK"
         },
         "NotificationsPane": {
           "2772d2f257": "알림을 발생시킨 워크트리가 이미 화면에 보이면 알림을 건너뜁니다.",
@@ -11459,7 +11426,6 @@
         },
         "accounts": {
           "search": {
-            "86edc96bc9": "상태 표시줄",
             "e949b08ffb": "속도 제한",
             "7e67d7d1b6": "wrk",
             "421c6be25e": "ID",
@@ -11516,7 +11482,6 @@
                 "cursor": "cursor",
                 "rateLimit": "속도 제한",
                 "spend": "지출",
-                "statusBar": "상태 표시줄",
                 "usage": "사용량"
               },
               "39bbdebe13": "Cursor 사용량"
@@ -11552,7 +11517,7 @@
             },
             "deepseek": {
               "title": "DeepSeek API",
-              "description": "상태 표시줄과 모바일에서 DeepSeek API 선불 잔액을 추적합니다.",
+              "description": "사이드바과 모바일에서 DeepSeek API 선불 잔액을 추적합니다.",
               "kw": {
                 "deepseek": "deepseek",
                 "dsh": "dsh",
@@ -11664,27 +11629,16 @@
             "1f2880a9d5": "orca",
             "2cfb3420c0": "앱 아이콘",
             "e80c2af428": "Dock 및 창 전환기에 표시됩니다.",
-            "839fb1e3ed": "도구 상자",
             "ac79fe4a04": "표시",
             "648eeada79": "숨기기",
             "6cf5f54ce1": "버튼",
             "5bff6a2ef0": "사이드바",
-            "5e5b8878bf": "핸드폰",
             "74618577c7": "모바일",
-            "682293cadf": "왼쪽 사이드바 상단에 Orca Mobile 버튼을 표시합니다.",
-            "4c920ab2d1": "일정",
             "58f4e22fa2": "오토메이션",
             "b186f3cefb": "자동화",
-            "ae13a0d340": "왼쪽 사이드바 상단에 자동화 버튼을 표시합니다.",
-            "6b846424cc": "Linear",
-            "2ee4810f38": "GitHub",
             "0d5a74b606": "작업",
-            "9a248333c7": "왼쪽 사이드바 상단에 작업 버튼을 표시합니다.",
-            "a895d0f938": "상표",
-            "51f957ce39": "이름",
             "36e006efc1": "앱",
             "bed343b03e": "제목 표시줄",
-            "18b4c4c30b": "제목 표시줄에 Orca를 표시합니다.",
             "c1bca1885a": "파일 탐색기",
             "9f2df826ac": "무시됨",
             "08c86bf58e": "gitignore",
@@ -11706,46 +11660,18 @@
             "262fe1d24f": "다크",
             "0709c794f7": "Orca가 앱 창에 표시되는 방식을 선택합니다.",
             "71e06350b4": "테마",
-            "dc02c8759d": "워크스페이스",
-            "43cfba3b95": "서버",
-            "46d21eef62": "로컬호스트",
-            "006e67b279": "포트",
-            "896eb53fd4": "상태 표시줄",
-            "0ececfa190": "상태 표시줄에 라이브 워크스페이스 포트를 표시합니다.",
-            "cf409b6c4d": "포트",
-            "cb1cc62cf8": "스페이스",
-            "90bdc043ea": "디스크",
             "96b4fb0064": "터미널",
-            "4ddbde4999": "CPU",
-            "4355f18ac6": "메모리",
-            "9c4d5f0894": "관리자",
-            "c690a15849": "리소스",
-            "81ef5abc2f": "상태 표시줄에서 CPU, 메모리, 터미널 및 워크스페이스 디스크 사용량을 확인합니다.",
             "fe192b060e": "호스트",
-            "f4997e0f8a": "연결",
-            "a278406ed5": "원격",
-            "6ecad74eb3": "SSH",
-            "f17d66d0d2": "상태 표시줄에 원격 호스트 연결 상태를 표시합니다.",
             "35565867cb": "Moonshot",
             "de586def95": "구독",
             "00a028f25f": "사용량",
-            "40e5c3c285": "kimi",
-            "c927a155d5": "상태 표시줄에 Kimi 구독 사용량을 표시합니다.",
             "25e51b62ee": "사용 한도",
             "d9e7cef86f": "쿠키",
-            "d16378a88f": "minimax",
-            "e46178eb1b": "상태 표시줄에 MiniMax 구독 사용량을 표시합니다.",
             "edbf0f63a0": "비용",
             "afbb6a3767": "토큰",
-            "d77537b580": "opencode-go",
             "a9d56852eb": "opencode",
-            "7f72de7cbe": "상태 표시줄에 OpenCode Go 토큰 및 비용 사용량을 표시합니다.",
             "97957e374e": "OpenAI",
-            "8dfd676c28": "codex",
-            "e9e4412545": "상태 표시줄에 Codex 토큰 및 비용 사용량을 표시합니다.",
             "dea0a9a665": "anthropic",
-            "c9fe3a7876": "claude",
-            "de50c6f516": "상태 표시줄에 Claude 토큰 및 비용 사용량을 표시합니다.",
             "language": {
               "locale": "로케일",
               "i18n": "i18n",
@@ -11782,8 +11708,6 @@
               "pr": "PR",
               "duplicate": "복제"
             },
-            "e7d1b0f3a5": "Grok CLI OAuth에서 Grok 주간 크레딧 사용량을 표시합니다.",
-            "d6c0a9e2f4": "grok",
             "c5b9f8d1e3": "xai",
             "usagePercentageDisplayTitle": "사용량 백분율",
             "usagePercentageDisplayDescription": "사용량을 사용한 비율 또는 남은 비율로 표시합니다.",
@@ -11796,65 +11720,37 @@
               "background": "백그라운드"
             },
             "cursor": {
-              "description": "이 컴퓨터의 Cursor 로그인에서 Cursor 플랜 사용량을 표시합니다.",
-              "kw": {
-                "cursor": "cursor"
-              },
               "34f2b8c539": "Cursor 사용량"
             },
-            "zcodeUsageDescription": "상태 표시줄에 ZCode Coding Plan 할당량 사용량을 표시합니다.",
             "zcode": "zcode",
             "zai": "zai",
             "glm": "glm",
             "matchTerminal": "터미널에 맞춤",
-            "museUsageDescription": "상태 표시줄에 Muse 구독 할당량을 표시합니다.",
-            "muse": "muse",
             "meta": "메타",
-            "statusBarUsageFormat": {
-              "title": "사용량 형식",
-              "description": "자리표시자로 상태 표시줄의 공급자별 사용량 형식을 지정합니다.",
-              "format": "형식",
-              "template": "템플릿",
-              "placeholder": "자리 표시자"
-            },
             "37e6b58b0e": "UI 확대/축소",
             "931c53cd16": "Claude 사용량",
-            "1b404ee6ad": "Orca 모바일 버튼 표시",
             "183e6b8ef9": "ZCode 사용량",
             "d408ece868": "닫을 때 트레이로 최소화",
             "585be839e9": "Gemini 사용량",
             "20e7d30150": "OpenCode Go 사용량",
             "ca64c95969": "Grok 사용량",
-            "7f5d534f81": "자동화 버튼 표시",
-            "fb2353b8dd": "제목 표시줄에 앱 이름 표시",
             "4af9002a0c": "Git이 무시한 파일 표시",
-            "b8dc238d07": "리소스 관리자",
-            "20b33a61c8": "원격 호스트",
             "40c10c4deb": "Codex 사용량",
             "19aa904233": "앱 아이콘",
-            "9bc701a4d1": "작업 버튼 표시",
             "c29089716e": "Kimi 사용량",
             "96e32c1118": "MiniMax 사용량",
             "e8d2710689": "Muse 사용량",
             "aff6e6afdf": "인터페이스 글꼴",
             "ba1f9d39a6": "Antigravity 사용량",
-            "antigravityUsageDescription": "상태 표시줄에 Antigravity 구독 사용량을 표시합니다.",
-            "antigravityKeyword": "antigravity",
             "51b0ccd6a2": "google",
-            "2804a920ad": "gemini",
-            "9660c5b2f1": "상태 표시줄에 Gemini 토큰과 비용 사용량을 표시합니다.",
             "copilot": {
-              "description": "상태 표시줄에 GitHub Copilot CLI의 AI 크레딧을 표시합니다.",
               "title": "GitHub Copilot 사용량",
               "kw": {
-                "copilot": "copilot",
                 "github": "github",
                 "aic": "ai 크레딧"
               }
             },
             "deepseekTitle": "DeepSeek 잔액",
-            "deepseekDescription": "상태 표시줄에 DeepSeek API 선불 잔액을 표시합니다.",
-            "deepseek": "deepseek",
             "balance": "잔액"
           }
         },
@@ -12591,16 +12487,8 @@
               "f213400800": "모바일",
               "671eb4173c": "휴대폰에서 터미널과 에이전트를 제어하세요.",
               "ffd52a96e4": "모바일",
-              "682293cadf": "왼쪽 사이드바 상단에 Orca Mobile 버튼을 표시합니다.",
               "e4f4daea0e": "릴레이",
-              "5d5af8e041": "iPhone",
-              "74618577c7": "모바일",
-              "5e5b8878bf": "핸드폰",
-              "5bff6a2ef0": "사이드바",
-              "6cf5f54ce1": "단추",
-              "648eeada79": "숨기기",
-              "ac79fe4a04": "표시",
-              "b305668a18": "Orca Mobile 버튼 표시"
+              "5d5af8e041": "iPhone"
             }
           }
         },
@@ -14431,26 +14319,6 @@
           "keywordCloud": "클라우드",
           "mdmManaged": "조직 정책에 따라 이 기기에서 로그인해야 합니다."
         },
-        "automations": {
-          "title": "자동화",
-          "description": "에이전트 작업을 예약하고 사이드바에 자동화 표시 여부를 선택합니다.",
-          "showButtonDescription": "사이드바에 자동화 바로 가기를 표시합니다.",
-          "howItWorksTitle": "자동화 작동 방식",
-          "howItWorksDescription": "에이전트 실행을 예약하고 결과를 한곳에서 리뷰합니다.",
-          "defineStepTitle": "작업 설명",
-          "defineStepDescription": "프로젝트, 에이전트, 프롬프트 및 일정을 선택합니다.",
-          "runStepTitle": "Orca가 각 실행 시작",
-          "runStepDescription": "각 실행은 새 워크스페이스에서 시작합니다.",
-          "reviewStepTitle": "결과 검토",
-          "reviewStepDescription": "최근 실행을 검토하고 필요할 때 언제든지 작업을 계속할 수 있습니다.",
-          "openAutomationsDescription": "일정을 생성하고 최근 실행을 확인합니다.",
-          "keywordAutomations": "자동화",
-          "keywordSchedule": "일정",
-          "keywordAgent": "에이전트",
-          "keywordRuns": "실행",
-          "d92f253d2d": "자동화 버튼 표시",
-          "9cb6e73d53": "자동화 열기"
-        },
         "QuickCommandsList": {
           "noSearchMatches": "이 검색과 일치하는 명령이 없습니다."
         },
@@ -14517,7 +14385,6 @@
           "linkStepDescription": "게시 후 링크를 복사하여 팀에 보내세요.",
           "manageStepTitle": "Orca에서 관리하세요",
           "manageStepDescription": "사이드바에서 아티팩트를 열어 링크를 미리 보거나 제거하세요.",
-          "showButtonDescription": "사이드바에 아티팩트 바로가기를 표시합니다.",
           "openArtifactsDescriptionV2": "계정을 통해 공유된 링크를 미리보기하고, 복사하고, 관리하세요.",
           "signInTitle": "아티팩트를 공유하려면 로그인하세요.",
           "signInDescription": "Orca 계정을 사용하여 아티팩트를 업로드하고 공개 링크를 관리하세요.",
@@ -14535,9 +14402,6 @@
           "keywordPublish": "게시",
           "keywordPublic": "공개",
           "keywordPermission": "권한",
-          "keywordHtml": "HTML",
-          "keywordMarkdown": "Markdown",
-          "keywordUpload": "업로드",
           "09f41ce46c": "아티팩트 버튼 표시",
           "7b2b114099": "아티팩트 열기"
         },
@@ -14577,7 +14441,6 @@
           "confirmUnshare": "공유 취소 확인",
           "unshare": "공유 취소",
           "showButton": "스킬 버튼 표시",
-          "showButtonDescription": "사이드바에 스킬 바로가기를 표시합니다.",
           "keywordSkills": "스킬",
           "keywordShare": "공유",
           "keywordBundle": "묶음",
@@ -14661,7 +14524,7 @@
           "noAllowance": "Copilot이 이 계정에 할당된 AI 크레딧이 없다고 보고했습니다.",
           "refreshUsage": "사용량 새로고침",
           "resets": "초기화: {{when}}",
-          "usageDescription": "상태 표시줄에 남은 AI 크레딧이 표시됩니다. 사용량 세부 정보에 Chat과 Completions가 표시됩니다.",
+          "usageDescription": "사이드바에 남은 AI 크레딧이 표시됩니다. 사용량 세부 정보에 Chat과 Completions가 표시됩니다.",
           "usageLabel": "사용량",
           "usageTitle": "AI 크레딧",
           "ghMismatch": "GitHub CLI에 @{{ghLogin}} 계정으로 로그인되어 있습니다. @{{copilotLogin}} 계정의 Copilot CLI 캐시를 사용합니다.",
@@ -14730,7 +14593,7 @@
           "keySaved": "GLM Coding Plan API 키를 저장했습니다.",
           "keySaveFailed": "GLM Coding Plan 자격 증명 업데이트에 실패했습니다.",
           "title": "GLM Coding Plan",
-          "subtitle": "Z.AI 또는 Zhipu API 키로 상태 표시줄에 GLM Coding Plan 사용량을 표시합니다. ZCode CLI는 필요하지 않습니다.",
+          "subtitle": "Z.AI 또는 Zhipu API 키로 사이드바에 GLM Coding Plan 사용량을 표시합니다. ZCode CLI는 필요하지 않습니다.",
           "consoleLink": "API 키 받기",
           "keyStored": "API 키 저장 완료 · {{value0}}",
           "keyStoredHelp": "로컬로 저장되고 사용량 갱신을 위해 선택한 사이트로만 전송됩니다. ZCode CLI 로그인보다 우선합니다.",
@@ -14751,7 +14614,7 @@
           "forgetKey": "저장된 키 삭제",
           "keyHelp": "코딩 도구의 플랜 키를 사용하세요. 사이트를 바꾸면 Orca가 키를 전송하는 위치도 바뀝니다.",
           "usageTitle": "요금제 사용량",
-          "usageDescription": "연결된 Coding Plan의 실시간 할당량 구간입니다. 상태 표시줄의 사용량 갱신 주기에 맞춰 새로고침됩니다.",
+          "usageDescription": "연결된 Coding Plan의 실시간 할당량 구간입니다. 사이드바의 사용량 갱신 주기에 맞춰 새로고침됩니다.",
           "planLevel": "요금제: {{value0}}",
           "hostOnly": "요금제 사이트와 API 키는 Orca를 실행 중인 컴퓨터의 데스크톱 앱에서 변경하세요.",
           "detailsUnavailable": "요금제 자격 증명 세부 정보는 Orca를 실행 중인 컴퓨터에서만 볼 수 있습니다.",
@@ -15702,20 +15565,6 @@
           "claudeSignInFailed": "Claude 로그인에 실패했습니다. 다시 시도하세요.",
           "claudeCliNotFound": "Claude Code CLI를 찾을 수 없습니다. Claude Code를 설치하고 `{{command}}`가 {{pathVariable}}에 있는지 확인한 다음(방금 설치했다면 Orca를 다시 시작) 다시 시도하세요."
         },
-        "StatusBarUsageFormatSetting": {
-          "reset": "초기화",
-          "previewLabel": "미리보기",
-          "previewBuiltin": "Orca의 기본 제공 형식을 사용하려면 비워 두세요.",
-          "placeholder": {
-            "provider": "공급자 이름",
-            "plan": "요금제 (Codex)",
-            "windows": "구간 비율",
-            "reset": "초기화까지 남은 시간, 예: 3h 15m",
-            "resetAt": "초기화 시각, 예: 20:50",
-            "optional": "안의 자리표시자가 비어 있으면 생략됨",
-            "namedUsagePools": "이름이 지정된 사용량 풀(예: Antigravity 및 Cursor 요금제 풀)"
-          }
-        },
         "RepositoryRemoveProjectSection": {
           "filesNoteVmRecipe": "VM 레시피가 환경과 파일의 삭제 여부를 결정합니다.",
           "filesNote": "파일은 디스크에 남으므로 나중에 다시 추가할 수 있습니다.",
@@ -15755,7 +15604,7 @@
           "notConfiguredHelp": "아래에서 DeepSeek API 키를 저장하거나 환경 변수 DEEPSEEK_API_KEY를 설정하세요.",
           "usingEnvHelp": "Orca는 이 컴퓨터의 환경 변수 DEEPSEEK_API_KEY를 읽습니다. 아래에서 키를 저장하면 해당 키를 대신 사용합니다.",
           "keySaveFailed": "DeepSeek API 키를 업데이트하지 못했습니다.",
-          "subtitle": "상태 표시줄과 모바일에서 DeepSeek API 선불 잔액을 확인하세요.",
+          "subtitle": "사이드바과 모바일에서 DeepSeek API 선불 잔액을 확인하세요.",
           "title": "DeepSeek API",
           "consoleLink": "API 키 받기",
           "detailsUnavailable": "DeepSeek API 키 세부 정보는 Orca를 실행 중인 컴퓨터에서만 읽을 수 있습니다.",
@@ -17824,7 +17673,7 @@
           "9883b58693": "Orca 모바일 닫기",
           "fb5f28330e": "사이드바에 표시",
           "c669abcf8f": "사이드바에서 숨기기",
-          "e1c7b4a92d": "설정 > 모바일에서 구성하세요.",
+          "e1c7b4a92d": "더 보기 → 사이드바 편집에서 바로가기를 복원할 수 있습니다.",
           "f3d8e5b71a": "사이드바에 바로가기를 다시 추가합니다."
         },
         "PhoneCarousel": {
@@ -20355,7 +20204,8 @@
           "hostEmpty": "{{hostLabel}}에는 자동화가 없습니다.",
           "searchNoMatch": "검색어와 일치하는 자동화가 없습니다.",
           "filtersNoMatch": "필터와 일치하는 자동화가 없습니다.",
-          "allHostsEmpty": "로드된 호스트 전체에 자동화가 없음"
+          "allHostsEmpty": "로드된 호스트 전체에 자동화가 없음",
+          "getStarted": "프로젝트와 에이전트를 선택하고 작업 내용과 실행 일정을 설정하세요. 자동화를 열면 각 실행 결과를 확인할 수 있습니다."
         },
         "hostNotice": {
           "loading": "호스트 로드 중…",
@@ -26843,6 +26693,13 @@
     "projectSessions": {
       "openInSplitView": "분할 보기",
       "splitNeedsAnotherSession": "분할 보기로 열 다른 세션을 선택하세요"
+    },
+    "more": {
+      "button": "더 보기",
+      "editSidebar": "사이드바 편집…",
+      "editDialogTitle": "사이드바 편집",
+      "editDialogDescription": "사이드바에 표시할 항목을 선택하세요. 숨긴 항목은 더 보기에서 열 수 있습니다.",
+      "done": "완료"
     }
   },
   "editor": {

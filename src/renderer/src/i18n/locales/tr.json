@@ -403,6 +403,13 @@
     "projectSessions": {
       "openInSplitView": "Bölünmüş görünüm",
       "splitNeedsAnotherSession": "Bölünmüş görünüm için başka bir oturum seçin"
+    },
+    "more": {
+      "button": "Diğer",
+      "editSidebar": "Kenar çubuğunu düzenle…",
+      "editDialogTitle": "Kenar çubuğunu düzenle",
+      "editDialogDescription": "Kenar çubuğunda gösterilecek öğeleri seçin. Gizli öğelere Diğer menüsünden erişebilirsiniz.",
+      "done": "Bitti"
     }
   },
   "app": {
@@ -1129,7 +1136,6 @@
       "chatVoice": "Sohbet ve ses girişi",
       "bots": "Botlar",
       "orchestration": "Çoklu ajan yönetimi",
-      "automations": "Otomasyonlar",
       "browser": "Tarayıcı",
       "computerUse": "Bilgisayar kontrolü",
       "skillsMcp": "Beceriler ve MCP",
@@ -1293,30 +1299,6 @@
         "russian": "Русский",
         "turkish": "Türkçe",
         "german": "Deutsch"
-      },
-      "statusBar": {
-        "claudeToggleDescription": "Etkin çalışma alanının token ve maliyet kullanımı.",
-        "codexToggleDescription": "Etkin çalışma alanının token ve maliyet kullanımı.",
-        "geminiToggleDescription": "Etkin çalışma alanının token ve maliyet kullanımı.",
-        "opencodeGoToggleDescription": "Etkin çalışma alanının token ve maliyet kullanımı.",
-        "kimiToggleDescription": "Etkin çalışma alanının abonelik kullanımı.",
-        "minimaxToggleDescription": "Etkin çalışma alanının abonelik kullanımı.",
-        "sshToggleDescription": "SSH ve uzak Orca ana makinelerinin bağlantı durumu.",
-        "resourceUsageToggleDescription": "CPU, bellek, oturumlar, arka plan hizmeti kontrolleri ve disk taramaları için Kaynak Yöneticisini açın.",
-        "portsToggleDescription": "Çalışma alanı portlarını ve dış dinleyicileri görün.",
-        "grokToggleDescription": "Grok CLI hesabınız üzerinden kullanılan haftalık krediler.",
-        "cursorToggleDescription": "cursor-agent veya Cursor IDE oturumunuzun plan kullanımı.",
-        "zcodeToggleDescription": "Kullanılan Coding Plan kotası.",
-        "museToggleDescription": "Muse CLI abonelik kotası.",
-        "gitBlameTitle": "Git blame",
-        "gitBlameDescription": "İmlecin bulunduğu satırı en son kimin değiştirdiğini durum çubuğunda göster.",
-        "gitBlameKeywordBlame": "blame",
-        "gitBlameKeywordAuthor": "yazar",
-        "gitBlameKeywordCommit": "commit",
-        "gitBlameToggleDescription": "Geçerli satırı en son kimin, ne zaman değiştirdiğini görün. Commit'i açmak için tıklayın.",
-        "antigravityToggleDescription": "Etkin çalışma alanının abonelik kullanımı.",
-        "copilotToggleDescription": "Copilot CLI hesabınızda kalan yapay zekâ kredileri.",
-        "deepseekToggleDescription": "Ön ödemeli API bakiyesi."
       },
       "menuBarIcon": {
         "description": "macOS menü çubuğundan Orca'ya erişin ve etkinliği kontrol edin.",
@@ -3514,7 +3496,6 @@
       "openLinks": "Web bağlantılarını açma",
       "pageDefaults": "Sayfa varsayılanları",
       "profilesAndCookies": "Profiller ve çerezler",
-      "providerUsage": "Sağlayıcı kullanımı",
       "publicLinks": "Herkese açık bağlantılar",
       "reading": "İletileri okuma",
       "remoteInput": "Uzaktan giriş",
@@ -3529,9 +3510,13 @@
       "systemAccess": "Sistem erişimi ve otomasyon",
       "terminalLimits": "Geri kaydırma ve oturum sınırları",
       "typography": "Yazı tipi ve düzen",
-      "usageFormat": "Kullanım görünümü",
-      "workers": "Çalışan davranışı",
-      "workspaceIndicators": "Çalışma alanı göstergeleri"
+      "workers": "Çalışan davranışı"
+    },
+    "usageDisplay": {
+      "overview": "Kullanıma genel bakış",
+      "title": "Görüntüleme ayarları",
+      "providers": "Kenar çubuğundaki sağlayıcılar",
+      "description": "Kenar çubuğunun kullanım panelinde gösterilecek sağlayıcıları seçin. Bazı sağlayıcıları gizlediğinizde kullanım güncellemeleri de duraklatılır."
     }
   },
   "menu": {
@@ -3546,11 +3531,9 @@
     "appearance": "Görünüm",
     "toggleLeftSidebar": "Sol Kenar Çubuğunu Aç/Kapat",
     "toggleRightSidebar": "Sağ Kenar Çubuğunu Aç/Kapat",
-    "showStatusBar": "Durum Çubuğunu Göster",
     "showTasksButton": "Görevler Düğmesini Göster",
     "showAutomationsButton": "Otomasyonlar Düğmesini Göster",
     "showMobileButton": "Orca Mobil Düğmesini Göster",
-    "showTitlebarAppName": "Başlık Çubuğunda Uygulama Adını Göster",
     "view": "Görünüm",
     "reload": "Yenile",
     "forceReload": "Zorla Yenile",
@@ -4959,8 +4942,6 @@
         "tasksDescription": "Sağlayıcıları bağlayın, Linear becerisini yükleyin ve Görevler bölümünde nelerin görüneceğini seçin.",
         "artifactsTitle": "Artifact'ler",
         "artifactsDescription": "HTML ve Markdown dosyalarını ekibinizle paylaşın ve genel bağlantılarını yönetin.",
-        "automationsTitle": "Otomasyonlar",
-        "automationsDescription": "Ajan işini zamanlayın ve Otomasyonlar'ın kenar çubuğunda görünüp görünmeyeceğini seçin.",
         "shareSkillsTitle": "Becerileri paylaş",
         "shareSkillsDescription": "Becerilerinizi listelenmemiş bir bağlantıyla paylaşın. Bağlantıya sahip olan herkes onları yükleyebilir."
       },
@@ -8360,7 +8341,7 @@
         },
         "GrokUsagePane": {
           "g8h9i0j1k2": "Grok kullanımı",
-          "b2d3e4f5c6": "Grok CLI OAuth'tan (~/.grok/auth.json) haftalık abonelik kredileri. Durum çubuğuyla aynı kaynak.",
+          "b2d3e4f5c6": "Haftalık abonelik kredilerinizi görmek için Grok CLI’da oturum açın.",
           "c3e4f5a6b7": "Hesaplar bölümünde ayarla",
           "h9i0j1k2l3": " • {{value0}}",
           "i0j1k2l3m4": "Grok kullanımını yenile",
@@ -10682,7 +10663,7 @@
               "description": "İsteğe bağlı geçersiz kılma. Orca önce /connect ile kaydedilen anahtarı, ardından OPENCODE_API_KEY değerini kontrol eder.",
               "label": "OpenCode Go API anahtarı",
               "placeholder": "/connect ile kaydedilen anahtarı veya OPENCODE_API_KEY değerini kullanmak için boş bırakın",
-              "help": "Durum çubuğunda OpenCode Go kullanımını gösterin. Yalnızca eski OpenCode Black hesapları için oturum çerezi gerekir.",
+              "help": "Kenar çubuğunda OpenCode Go kullanımını gösterin. Yalnızca eski OpenCode Black hesapları için oturum çerezi gerekir.",
               "checking": "Kontrol ediliyor…",
               "unavailable": "Durum bilgisi kullanılamıyor",
               "9447604f08": "OpenCode Go API Anahtarı"
@@ -10768,7 +10749,6 @@
         "AppearancePane": {
           "b707773a0d": "Pencereyi kapattığınızda Orca tepside çalışmaya devam eder. Linux'ta tepsi algılanmazsa Orca küçültülür.",
           "0cd9b8228f": "Dock'ta ve pencere değiştiricide görünür.",
-          "61d842eca0": "Orca Mobile, kenar çubuğundan gizlendiğinde Araç kutusunda kalır.",
           "dc29f3cc0d": "Kenar Çubuğu",
           "ef89200c1f": "bir terminal bölmesinde değilken.",
           "fd89b5487c": "Açık",
@@ -10787,9 +10767,8 @@
             "tintOpacityRange": "0 ile {{max}} arası"
           },
           "interfaceTitle": "Arayüz",
-          "windowSidebarSummary": "Kenar çubuğu, durum çubuğu ve dosya gezgini",
+          "windowSidebarSummary": "Pencere, kenar çubuğu ve dosya gezgini",
           "gitIgnoredGlossary": ".gitignore ile eşleşen dosyalar.",
-          "statusBarDescription": "Gösterilecek göstergeleri seçin.",
           "showPinnedWorktreesInGroups": {
             "title": "Sabitlenmiş worktree'leri listelerinde tut",
             "description": "Sabitlenmiş worktree'leri Sabitlenenler'in yanı sıra Tümü, Proje, Durum ve PR listelerinde de gösterin."
@@ -10799,10 +10778,8 @@
           "173edfb768": "Arayüz Yakınlaştırma",
           "907888cd09": "Uygulama Simgesi",
           "8e374ce9a3": "Dosya Gezgini",
-          "3a5d06686d": "Durum Çubuğu",
           "7be0027489": "Otomasyonlar düğmesini göster",
-          "8063dd3b6b": "Başlık çubuğunda uygulama adı",
-          "d2b4ddbea0": "Orca Mobile Düğmesini Göster",
+          "d2b4ddbea0": "Manta Mobile Düğmesini Göster",
           "657a7230a2": "Arayüz yazı tipi",
           "95a5581f66": "Kapatınca Tepsiye Küçült",
           "e90c5d745a": "Pencere ve Kenar Çubuğu"
@@ -11477,10 +11454,7 @@
           "installOutro": " üzerinden yükleyin, ardından aşağıdan eşleştirin.",
           "androidApkLabel": "Android APK",
           "e7a3ae8c4e": "Mobil",
-          "174f4a3c6d": "Terminalleri ve ajanları telefonunuzdan kontrol edin.",
-          "682293cadf": "Sol kenar çubuğunun üst kısmında Orca Mobile düğmesini gösterin.",
-          "d4f2b65f30": "Kenar çubuğunda Orca Mobile kısayolunu gösterin.",
-          "49089c92b3": "Orca Mobile Düğmesini Göster"
+          "174f4a3c6d": "Terminalleri ve ajanları telefonunuzdan kontrol edin."
         },
         "NotificationsPane": {
           "2772d2f257": "Tetikleyen worktree zaten görünürken bildirimleri atlayın.",
@@ -12599,7 +12573,6 @@
         },
         "accounts": {
           "search": {
-            "86edc96bc9": "durum çubuğu",
             "e949b08ffb": "hız sınırı",
             "7e67d7d1b6": "wrk",
             "421c6be25e": "id",
@@ -12656,8 +12629,7 @@
                 "cursor": "cursor",
                 "usage": "kullanım",
                 "spend": "harcama",
-                "rateLimit": "kullanım sınırı",
-                "statusBar": "durum çubuğu"
+                "rateLimit": "kullanım sınırı"
               },
               "39bbdebe13": "Cursor Kullanımı"
             },
@@ -12692,7 +12664,7 @@
             },
             "deepseek": {
               "title": "DeepSeek API",
-              "description": "DeepSeek API ön ödemeli bakiyenizi durum çubuğunda ve mobilde takip edin.",
+              "description": "DeepSeek API ön ödemeli bakiyenizi kenar çubuğunda ve mobilde takip edin.",
               "kw": {
                 "deepseek": "deepseek",
                 "dsh": "dsh",
@@ -12805,27 +12777,16 @@
             "1f2880a9d5": "orca",
             "2cfb3420c0": "uygulama simgesi",
             "e80c2af428": "Dock'ta ve pencere değiştiricide görünür.",
-            "839fb1e3ed": "araç kutusu",
             "ac79fe4a04": "göster",
             "648eeada79": "gizle",
             "6cf5f54ce1": "düğme",
             "5bff6a2ef0": "kenar çubuğu",
-            "5e5b8878bf": "telefon",
             "74618577c7": "mobil",
-            "682293cadf": "Sol kenar çubuğunun üstünde Orca Mobile düğmesini gösterin.",
-            "4c920ab2d1": "zamanlama",
             "58f4e22fa2": "otomasyon",
             "b186f3cefb": "otomasyonlar",
-            "ae13a0d340": "Sol kenar çubuğunun üstünde Otomasyonlar düğmesini gösterin.",
-            "6b846424cc": "linear",
-            "2ee4810f38": "github",
             "0d5a74b606": "görevler",
-            "9a248333c7": "Sol kenar çubuğunun üstünde Görevler düğmesini gösterin.",
-            "a895d0f938": "marka",
-            "51f957ce39": "ad",
             "36e006efc1": "uygulama",
             "bed343b03e": "başlık çubuğu",
-            "18b4c4c30b": "Başlık çubuğunda Orca'yı gösterin.",
             "c1bca1885a": "dosya gezgini",
             "9f2df826ac": "yok sayıldı",
             "08c86bf58e": "gitignore",
@@ -12847,46 +12808,18 @@
             "262fe1d24f": "koyu",
             "0709c794f7": "Orca'nın uygulama penceresinde nasıl göründüğünü seçin.",
             "71e06350b4": "Tema",
-            "dc02c8759d": "çalışma alanı",
-            "43cfba3b95": "sunucu",
-            "46d21eef62": "localhost",
-            "006e67b279": "portlar",
-            "896eb53fd4": "durum çubuğu",
-            "0ececfa190": "Durum çubuğunda canlı çalışma alanı portlarını gösterin.",
-            "cf409b6c4d": "Portlar",
-            "cb1cc62cf8": "alan",
-            "90bdc043ea": "disk",
             "96b4fb0064": "terminal",
-            "4ddbde4999": "cpu",
-            "4355f18ac6": "bellek",
-            "9c4d5f0894": "yönetici",
-            "c690a15849": "kaynak",
-            "81ef5abc2f": "Durum çubuğundan CPU, bellek, terminaller ve çalışma alanı disk kullanımını kontrol edin.",
             "fe192b060e": "sunucu",
-            "f4997e0f8a": "bağlantı",
-            "a278406ed5": "uzak",
-            "6ecad74eb3": "ssh",
-            "f17d66d0d2": "Durum çubuğunda uzak sunucu bağlantı durumunu gösterin.",
             "35565867cb": "moonshot",
             "de586def95": "abonelik",
             "00a028f25f": "kullanım",
-            "40e5c3c285": "kimi",
-            "c927a155d5": "Durum çubuğunda Kimi abonelik kullanımını gösterin.",
             "25e51b62ee": "hız sınırı",
             "d9e7cef86f": "çerez",
-            "d16378a88f": "minimax",
-            "e46178eb1b": "Durum çubuğunda MiniMax abonelik kullanımını gösterin.",
             "edbf0f63a0": "maliyet",
             "afbb6a3767": "token'lar",
-            "d77537b580": "opencode-go",
             "a9d56852eb": "opencode",
-            "7f72de7cbe": "Durum çubuğunda OpenCode Go token ve maliyet kullanımını gösterin.",
             "97957e374e": "openai",
-            "8dfd676c28": "codex",
-            "e9e4412545": "Durum çubuğunda Codex token ve maliyet kullanımını gösterin.",
             "dea0a9a665": "anthropic",
-            "c9fe3a7876": "claude",
-            "de50c6f516": "Durum çubuğunda Claude token ve maliyet kullanımını gösterin.",
             "language": {
               "locale": "yerel ayar",
               "i18n": "i18n",
@@ -12922,12 +12855,9 @@
               "pr": "pr",
               "duplicate": "yinelenen"
             },
-            "e7d1b0f3a5": "Grok CLI OAuth'tan haftalık kredi kullanımını gösterin.",
-            "d6c0a9e2f4": "grok",
             "c5b9f8d1e3": "xai",
             "usagePercentageDisplayTitle": "Kullanım yüzdeleri",
             "usagePercentageDisplayDescription": "Kullanımı kullanılan veya kalan yüzde olarak gösterin.",
-            "zcodeUsageDescription": "Durum çubuğunda ZCode Coding Plan kota kullanımını gösterin.",
             "zcode": "zcode",
             "zai": "zai",
             "glm": "glm",
@@ -12940,61 +12870,34 @@
               "background": "arka plan"
             },
             "cursor": {
-              "description": "Bu bilgisayardaki Cursor oturumundan Cursor plan kullanımını gösterin.",
-              "kw": {
-                "cursor": "cursor"
-              },
               "34f2b8c539": "Cursor Kullanımı"
             },
             "matchTerminal": "Terminalle Eşleştir",
             "37e6b58b0e": "UI Yakınlaştırma",
             "931c53cd16": "Claude Kullanımı",
-            "1b404ee6ad": "Orca Mobile Düğmesini Göster",
             "183e6b8ef9": "ZCode Kullanımı",
             "d408ece868": "Kapatınca Sistem Tepsisine Küçült",
             "585be839e9": "Gemini Kullanımı",
             "20e7d30150": "OpenCode Go Kullanımı",
             "ca64c95969": "Grok Kullanımı",
-            "7f5d534f81": "Otomasyonlar düğmesini göster",
-            "fb2353b8dd": "Başlık çubuğunda uygulama adı",
             "4af9002a0c": "Git Tarafından Yok Sayılan Dosyaları Göster",
-            "b8dc238d07": "Kaynak Yöneticisi",
-            "20b33a61c8": "Uzak Sunucular",
             "40c10c4deb": "Codex Kullanımı",
             "19aa904233": "Uygulama Simgesi",
-            "9bc701a4d1": "Görevler düğmesini göster",
             "c29089716e": "Kimi Kullanımı",
             "96e32c1118": "MiniMax Kullanımı",
             "aff6e6afdf": "Arayüz yazı tipi",
-            "museUsageDescription": "Muse abonelik kotasını durum çubuğunda göster.",
-            "muse": "muse",
             "meta": "meta",
-            "statusBarUsageFormat": {
-              "title": "Kullanım biçimi",
-              "description": "Her sağlayıcının durum çubuğundaki kullanımını biçimlendirmek için yer tutucuları kullanın.",
-              "format": "biçim",
-              "template": "şablon",
-              "placeholder": "yer tutucu"
-            },
             "e8d2710689": "Muse kullanımı",
             "ba1f9d39a6": "Antigravity kullanımı",
-            "antigravityUsageDescription": "Durum çubuğunda Antigravity abonelik kullanımını gösterin.",
-            "antigravityKeyword": "antigravity",
             "51b0ccd6a2": "google",
-            "2804a920ad": "gemini",
-            "9660c5b2f1": "Durum çubuğunda Gemini token ve maliyet kullanımını gösterin.",
             "copilot": {
-              "description": "GitHub Copilot CLI yapay zekâ kredilerini durum çubuğunda göster.",
               "title": "GitHub Copilot kullanımı",
               "kw": {
-                "copilot": "copilot",
                 "github": "github",
                 "aic": "yapay zekâ kredileri"
               }
             },
             "deepseekTitle": "DeepSeek bakiyesi",
-            "deepseekDescription": "DeepSeek API ön ödemeli bakiyenizi durum çubuğunda gösterin.",
-            "deepseek": "deepseek",
             "balance": "bakiye"
           }
         },
@@ -13731,16 +13634,8 @@
               "f213400800": "mobil",
               "671eb4173c": "Terminalleri ve ajanları telefonunuzdan kontrol edin.",
               "ffd52a96e4": "Mobil",
-              "682293cadf": "Sol kenar çubuğunun üstünde Orca Mobil düğmesini gösterin.",
               "e4f4daea0e": "aktarım",
-              "5d5af8e041": "iphone",
-              "74618577c7": "mobil",
-              "5e5b8878bf": "telefon",
-              "5bff6a2ef0": "kenar çubuğu",
-              "6cf5f54ce1": "düğme",
-              "648eeada79": "gizle",
-              "ac79fe4a04": "göster",
-              "b305668a18": "Orca Mobil Düğmesini Göster"
+              "5d5af8e041": "iphone"
             }
           }
         },
@@ -15454,7 +15349,6 @@
           "linkStepDescription": "Yayınladıktan sonra bağlantıyı kopyalayıp ekibinize gönderin.",
           "manageStepTitle": "Orca'da yönetin",
           "manageStepDescription": "Bağlantıları önizlemek veya kaldırmak için Artifact'leri kenar çubuğundan açın.",
-          "showButtonDescription": "Artifact'ler kısayolunu kenar çubuğunda gösterin.",
           "openArtifactsDescriptionV2": "Hesabınız üzerinden paylaşılan bağlantıları önizleyin, kopyalayın ve yönetin.",
           "signInTitle": "Artifact paylaşmak için oturum açın",
           "signInDescription": "Artifact yüklemek ve herkese açık bağlantılarını yönetmek için Orca hesabınızı kullanın.",
@@ -15472,9 +15366,6 @@
           "keywordPublish": "yayınla",
           "keywordPublic": "herkese açık",
           "keywordPermission": "izin",
-          "keywordHtml": "HTML",
-          "keywordMarkdown": "Markdown",
-          "keywordUpload": "yükle",
           "09f41ce46c": "Artifact'ler düğmesini göster",
           "7b2b114099": "Artifact'leri aç"
         },
@@ -15511,26 +15402,6 @@
           "keywordRelay": "relay",
           "keywordCloud": "bulut",
           "mdmManaged": "Kuruluşunuz bu cihazda oturum açmanızı zorunlu kılıyor."
-        },
-        "automations": {
-          "showButtonDescription": "Otomasyonlar kısayolunu kenar çubuğunda gösterin.",
-          "howItWorksTitle": "Otomasyonlar nasıl çalışır",
-          "howItWorksDescription": "Ajan çalışmalarını zamanlayın ve sonuçlarını bir arada inceleyin.",
-          "defineStepTitle": "İşi tanımlayın",
-          "defineStepDescription": "Bir proje, ajan, istem ve zamanlama seçin.",
-          "runStepTitle": "Orca her çalıştırmayı başlatır",
-          "runStepDescription": "Her çalıştırma yeni bir çalışma alanında başlar.",
-          "reviewStepTitle": "Sonuçları inceleyin",
-          "reviewStepDescription": "Son çalıştırmaları inceleyin ve istediğiniz zaman işi devam ettirin.",
-          "openAutomationsDescription": "Zamanlamalar oluşturun ve son çalıştırmaları inceleyin.",
-          "title": "Otomasyonlar",
-          "description": "Ajan çalışmasını zamanlayın ve Otomasyonlar'ın kenar çubuğunda görünüp görünmeyeceğini seçin.",
-          "keywordAutomations": "otomasyonlar",
-          "keywordSchedule": "zamanlama",
-          "keywordAgent": "ajan",
-          "keywordRuns": "çalıştırmalar",
-          "d92f253d2d": "Otomasyonlar düğmesini göster",
-          "9cb6e73d53": "Otomasyonları aç"
         },
         "AgentAwakeSetting": {
           "on": "Açık",
@@ -15591,7 +15462,6 @@
           "confirmUnshare": "Paylaşımdan kaldırmayı onayla",
           "unshare": "Paylaşımdan kaldır",
           "showButton": "Beceriler düğmesini göster",
-          "showButtonDescription": "Beceriler kısayolunu kenar çubuğunda gösterin.",
           "keywordSkills": "beceriler",
           "keywordShare": "paylaş",
           "keywordBundle": "paket",
@@ -15684,7 +15554,7 @@
           "noAllowance": "Copilot bu hesap için bir yapay zekâ kredisi kotası bildirmedi.",
           "refreshUsage": "Kullanımı yenile",
           "resets": "Sıfırlanma: {{when}}",
-          "usageDescription": "Durum çubuğu kalan yapay zekâ kredilerinizi gösterir. Chat ve Completions, kullanım ayrıntılarında görünür.",
+          "usageDescription": "Kenar çubuğu kalan yapay zekâ kredilerinizi gösterir. Chat ve Completions, kullanım ayrıntılarında görünür.",
           "usageLabel": "Kullanım",
           "usageTitle": "Yapay zekâ kredileri",
           "ghMismatch": "GitHub CLI’da @{{ghLogin}} olarak oturum açık. @{{copilotLogin}} için Copilot CLI önbelleği kullanılıyor.",
@@ -15939,7 +15809,7 @@
           "keySaved": "GLM Coding Plan API anahtarı kaydedildi.",
           "keySaveFailed": "GLM Coding Plan kimlik bilgisi güncellenemedi.",
           "title": "GLM Coding Plan",
-          "subtitle": "Z.AI veya Zhipu API anahtarıyla durum çubuğunda GLM Coding Plan kullanımını gösterin. ZCode CLI gerekmez.",
+          "subtitle": "Z.AI veya Zhipu API anahtarıyla kenar çubuğunda GLM Coding Plan kullanımını gösterin. ZCode CLI gerekmez.",
           "consoleLink": "API anahtarı al",
           "keyStored": "API anahtarı kaydedildi · {{value0}}",
           "keyStoredHelp": "Yerel olarak saklanır ve yalnızca kullanım bilgilerini yenilemek için seçili siteye gönderilir. ZCode CLI oturumundan önceliklidir.",
@@ -15960,7 +15830,7 @@
           "forgetKey": "Anahtarı unut",
           "keyHelp": "Kodlama aracınızın plan anahtarını kullanın. Siteyi değiştirmek, Orca'nın anahtarı gönderdiği yeri değiştirir.",
           "usageTitle": "Plan kullanımı",
-          "usageDescription": "Bağlı Coding Plan için durum çubuğu kullanım döngüsüyle yenilenen canlı kota dönemleri.",
+          "usageDescription": "Bağlı Coding Plan için kenar çubuğu kullanım döngüsüyle yenilenen canlı kota dönemleri.",
           "planLevel": "Plan: {{value0}}",
           "hostOnly": "Plan sitesini ve API anahtarını Orca'nın çalıştığı bilgisayardaki masaüstü uygulamasından değiştirin.",
           "detailsUnavailable": "Plan kimlik bilgisi ayrıntıları yalnızca Orca'nın çalıştığı bilgisayarda okunabilir.",
@@ -16804,20 +16674,6 @@
           "claudeSignInFailed": "Claude oturumu açılamadı. Yeniden deneyin.",
           "claudeCliNotFound": "Claude Code CLI bulunamadı. Claude Code'u yükleyin ve `{{command}}` komutunun {{pathVariable}} üzerinde bulunduğundan emin olun (yeni yüklediyseniz Orca'yı yeniden başlatın), ardından yeniden deneyin."
         },
-        "StatusBarUsageFormatSetting": {
-          "reset": "Sıfırla",
-          "previewLabel": "Önizleme",
-          "previewBuiltin": "Orca’nın yerleşik biçimini kullanmak için boş bırakın.",
-          "placeholder": {
-            "provider": "sağlayıcı adı",
-            "plan": "abonelik planı (Codex)",
-            "windows": "kullanım aralığının yüzdesi",
-            "reset": "sıfırlamaya kalan süre, ör. 3 sa 15 dk",
-            "resetAt": "sıfırlama saati, ör. 20:50",
-            "optional": "içindeki yer tutuculardan biri boşsa bu bölüm gösterilmez",
-            "namedUsagePools": "adlandırılmış kullanım havuzları, örn. Antigravity ve Cursor plan havuzları"
-          }
-        },
         "DeepSeekAccountsSection": {
           "usingEnvOnHostHelp": "Orca, DEEPSEEK_API_KEY değişkenini {{host}} ortamından okur. Bunun yerine aşağıda kaydedeceğiniz anahtarı kullanabilirsiniz.",
           "keyStoredOnHostHelpNoName": "Anahtar uzak sunucuda saklanır ve bakiye sorgulamak için bu sunucudan yalnızca api.deepseek.com adresine gönderilir. Kaydedilen anahtar DEEPSEEK_API_KEY değişkeninden önceliklidir.",
@@ -16828,7 +16684,7 @@
           "notConfiguredHelp": "Aşağıda bir DeepSeek API anahtarı kaydedin veya ortamınızda DEEPSEEK_API_KEY değişkenini ayarlayın.",
           "usingEnvHelp": "Orca, DEEPSEEK_API_KEY değişkenini bu bilgisayarın ortamından okur. Bunun yerine aşağıda kaydedeceğiniz anahtarı kullanabilirsiniz.",
           "keySaveFailed": "DeepSeek API anahtarı güncellenemedi.",
-          "subtitle": "DeepSeek API ön ödemeli bakiyenizi durum çubuğunda ve mobilde takip edin.",
+          "subtitle": "DeepSeek API ön ödemeli bakiyenizi kenar çubuğunda ve mobilde takip edin.",
           "title": "DeepSeek API",
           "consoleLink": "API anahtarı al",
           "detailsUnavailable": "DeepSeek API anahtarı ayrıntıları yalnızca Orca'nın çalıştığı bilgisayarda okunabilir.",
@@ -18895,7 +18751,7 @@
           "9883b58693": "Orca Mobile'ı kapat",
           "fb5f28330e": "Kenar çubuğunda göster",
           "c669abcf8f": "Kenar çubuğundan gizle",
-          "e1c7b4a92d": "Ayarlar > Mobil bölümünden yapılandırın.",
+          "e1c7b4a92d": "Kısayolu geri getirmek için Diğer → Kenar çubuğunu düzenle yolunu izleyin.",
           "f3d8e5b71a": "Kısayolu kenar çubuğuna geri ekler."
         },
         "PhoneCarousel": {
@@ -21383,7 +21239,8 @@
           "hostEmpty": "{{hostLabel}} üzerinde otomasyon yok",
           "searchNoMatch": "Aramanızla eşleşen otomasyon yok",
           "filtersNoMatch": "Filtrelerinizle eşleşen otomasyon yok",
-          "allHostsEmpty": "Yüklenen sunucularda otomasyon yok"
+          "allHostsEmpty": "Yüklenen sunucularda otomasyon yok",
+          "getStarted": "Proje ve aracı seçin, görevi açıklayın ve zamanlamayı ayarlayın. Her çalıştırmanın sonucunu görmek için otomasyonu açın."
         },
         "hostNotice": {
           "loading": "Sunucu yükleniyor…",

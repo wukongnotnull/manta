@@ -64,7 +64,7 @@ export function renderGeminiAccountsSection(
             updateSettings({
               geminiCliOAuthEnabled: checked
             })
-            // Usage polls only while its status bar item shows; older profiles saved a list without it.
+            // Older profiles may lack Gemini in the sidebar usage list.
             const ui = useAppStore.getState()
             if (checked && !ui.statusBarItems.includes('gemini')) {
               ui.toggleStatusBarItem('gemini')

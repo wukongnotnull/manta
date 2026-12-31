@@ -1,5 +1,4 @@
 import { getArtifactsSettingsSearchEntries } from '@/components/settings/artifacts/artifacts-settings-search'
-import { getAutomationsSettingsSearchEntries } from '@/components/settings/automations/automations-settings-search'
 import { buildBrowserSettingsSections } from './settings-navigation-browser-sections'
 import {
   getCommitMessageAiPaneSearchEntries,
@@ -21,7 +20,6 @@ import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import {
   BookOpen,
-  Clock,
   Files,
   ClockCounterClockwise as History,
   GitBranch,
@@ -41,17 +39,6 @@ export function buildWorkflowSettingsSections(
 ): SettingsNavSection[] {
   const showDesktopOnlySettings = !isWebClient
   return [
-    {
-      id: 'automations',
-      title: t('auto.hooks.useSettingsNavigationMetadata.automationsTitle', 'Automations'),
-      description: t(
-        'auto.hooks.useSettingsNavigationMetadata.automationsDescription',
-        'Schedule agent work and choose whether Automations appears in the sidebar.'
-      ),
-      icon: Clock,
-      searchEntries: getAutomationsSettingsSearchEntries(),
-      group: 'workflows'
-    },
     {
       id: 'artifacts',
       tabTitle: t('settings.tabs.artifacts', 'Artifacts'),

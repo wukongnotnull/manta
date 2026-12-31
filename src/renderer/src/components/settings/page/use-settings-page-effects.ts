@@ -6,8 +6,7 @@ import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client
 import { useEffect } from 'react'
 import { useSettingsKeyboardNavigation } from '../navigation/use-settings-keyboard-navigation'
 import { ORCA_AUTOMATIC_UPDATE_PREPARE_EVENT } from '../../../../../shared/updater/updater-renderer-events'
-import { useAppStore } from '../../../store/index'
-import { resolveAppearanceAccordionDeepLink } from '../appearance/appearance-usage-percentage-search'
+import { resolveSettingsDisplayTarget } from '../navigation/settings-display-targets'
 import { registerWindowCloseGuard } from '../../../app-shell/shutdown/window-close-request-coordinator'
 import { isIntentionalAppRestartInProgress } from '@/app-shell/updates/updater-beforeunload'
 import {
@@ -129,29 +128,23 @@ export function useSettingsPageEffects(
       return
     }
 
+    const destination = resolveSettingsDisplayTarget(settingsNavigationTarget)
     const paneSectionId = getSettingsSectionId(
-      settingsNavigationTarget.pane,
-      settingsNavigationTarget.repoId,
+      destination.pane,
+      destination.repoId,
       repoIdToRepresentative,
-      settingsNavigationTarget.sectionId
+      destination.sectionId
     )
-    if (settingsNavigationTarget.intent === 'toggle' && activeSectionId === paneSectionId) {
+    if (destination.intent === 'toggle' && activeSectionId === paneSectionId) {
       clearSettingsTarget()
       void closeSettingsPageWithPromptGuard()
       return
     }
     // Select the repo’s host before scrolling so host-specific anchors exist.
-    const targetRepoId = resolveSettingsTargetRepoId(
-      settingsNavigationTarget,
-      repoIdToHostSelection.keys()
-    )
+    const targetRepoId = resolveSettingsTargetRepoId(destination, repoIdToHostSelection.keys())
     if (targetRepoId) {
-      const hostSelection = settingsNavigationTarget.hostId
-        ? getSettingsTargetHostSelection(
-            settingsProjectList,
-            targetRepoId,
-            settingsNavigationTarget.hostId
-          )
+      const hostSelection = destination.hostId
+        ? getSettingsTargetHostSelection(settingsProjectList, targetRepoId, destination.hostId)
         : repoIdToHostSelection.get(targetRepoId)
       if (hostSelection) {
         setSettingsProjectHostSelection(
@@ -161,48 +154,39 @@ export function useSettingsPageEffects(
         )
       }
     }
-    if (settingsNavigationTarget.pane === 'repo') {
-      setProjectSubPage(resolveProjectSubPage(settingsNavigationTarget.sectionId))
+    if (destination.pane === 'repo') {
+      setProjectSubPage(resolveProjectSubPage(destination.sectionId))
     } else if (paneSectionId === 'general') {
-      setGeneralSubPage(resolveGeneralSubPage(settingsNavigationTarget.sectionId))
-    } else if (settingsNavigationTarget.pane === 'mcp-servers') {
-      setMcpServerSubPage(
-        mcpServerSubPageFromNavigation(settingsNavigationTarget, settingsHostScope.target)
-      )
+      setGeneralSubPage(resolveGeneralSubPage(destination.sectionId))
+    } else if (destination.pane === 'mcp-servers') {
+      setMcpServerSubPage(mcpServerSubPageFromNavigation(destination, settingsHostScope.target))
     }
     cancelSettingsListReveal()
-    consumeSettingsNavigation(settingsNavigationTarget)
+    consumeSettingsNavigation(destination)
     // A newer navigation supersedes any focus an earlier deep link is still waiting to give.
     cancelPendingSettingsTargetFocus({ pendingFocusTargetRef, pendingFocusWatchRef })
     pendingNavSectionRef.current = paneSectionId
     pendingScrollTargetRef.current =
-      settingsNavigationTarget.pane === 'bots' || settingsNavigationTarget.pane === 'mcp-servers'
+      destination.pane === 'bots' || destination.pane === 'mcp-servers'
         ? paneSectionId
-        : (settingsNavigationTarget.sectionId ?? paneSectionId)
-    if (settingsNavigationTarget.focusFirstControl && settingsNavigationTarget.sectionId) {
+        : (destination.sectionId ?? paneSectionId)
+    if (destination.focusFirstControl && destination.sectionId) {
       holdSettingsTargetFocusRequest(
         { pendingFocusTargetRef, pendingFocusWatchRef },
-        settingsNavigationTarget.sectionId
+        destination.sectionId
       )
     }
     setHighlightedSettingsTarget(
-      settingsNavigationTarget.pane === 'developer-permissions' &&
-        settingsNavigationTarget.sectionId
-        ? { id: settingsNavigationTarget.sectionId }
+      destination.pane === 'developer-permissions' && destination.sectionId
+        ? { id: destination.sectionId }
         : null
     )
 
-    if (settingsNavigationTarget.pane === 'appearance') {
-      const accordion = resolveAppearanceAccordionDeepLink(settingsNavigationTarget.sectionId)
-      if (accordion) {
-        useAppStore.getState().setAppearanceAccordionDeepLink(accordion)
-      }
-    }
-    if (settingsNavigationTarget.intent === 'add-quick-command') {
+    if (destination.intent === 'add-quick-command') {
       setQuickCommandAddIntentSignal((signal) => signal + 1)
-    } else if (settingsNavigationTarget.intent === 'add-ssh-host') {
+    } else if (destination.intent === 'add-ssh-host') {
       setSshHostAddIntentSignal((signal) => signal + 1)
-    } else if (settingsNavigationTarget.intent === 'add-remote-orca-server') {
+    } else if (destination.intent === 'add-remote-orca-server') {
       setRemoteServerAddIntentSignal((signal) => signal + 1)
     }
     setMountedSectionIds((previous) => {

@@ -1,3 +1,4 @@
+import { UsageDisplaySettings } from '../usage/UsageDisplaySettings'
 import { StatsPane } from '../../stats/StatsPane'
 import { TerminalAppearanceSection } from '../terminal/appearance/TerminalAppearanceSection'
 import { AppearancePane } from '../appearance/AppearancePane'
@@ -23,7 +24,6 @@ export function renderAppearanceSettingsSection(
   if (
     id !== 'appearance' &&
     id !== 'appearance-window' &&
-    id !== 'appearance-status' &&
     id !== 'appearance-fonts' &&
     id !== 'terminal-appearance'
   ) {
@@ -183,6 +183,18 @@ export function renderStatsSettingsSection(
   t: Translate = translate
 ): React.JSX.Element {
   const { model, navigation, view } = context
+  if (model.activeSectionId === 'usage-display') {
+    const entries = navigation.getSectionSearchEntries('usage-display')
+    return (
+      <SettingsSection
+        id="usage-display"
+        title={t('settings.usageDisplay.title', 'Display settings')}
+        searchEntries={entries}
+      >
+        <UsageDisplaySettings entries={entries} />
+      </SettingsSection>
+    )
+  }
   const hostTarget = model.settingsHostScope.target
   const hostName =
     hostTarget.kind === 'environment'

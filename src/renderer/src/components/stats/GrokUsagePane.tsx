@@ -53,7 +53,7 @@ export function GrokUsagePane(): React.JSX.Element {
             <p className="text-sm text-muted-foreground">
               {t(
                 'auto.components.stats.GrokUsagePane.b2d3e4f5c6',
-                'Weekly subscription credits from Grok CLI OAuth (~/.grok/auth.json). Same source as the status bar.'
+                'Sign in to Grok CLI to see your weekly subscription credits.'
               )}
             </p>
           </div>

@@ -118,7 +118,6 @@
       "chatVoice": "聊天与语音输入",
       "bots": "机器人",
       "orchestration": "多智能体编排",
-      "automations": "自动化",
       "browser": "浏览器",
       "computerUse": "电脑操控",
       "skillsMcp": "技能与 MCP",
@@ -282,30 +281,6 @@
         "russian": "Русский",
         "turkish": "Türkçe",
         "german": "Deutsch"
-      },
-      "statusBar": {
-        "claudeToggleDescription": "当前工作区的 Token 用量与费用。",
-        "codexToggleDescription": "当前工作区的 Token 用量与费用。",
-        "geminiToggleDescription": "当前工作区的 Token 用量与费用。",
-        "opencodeGoToggleDescription": "当前工作区的 Token 用量与费用。",
-        "kimiToggleDescription": "当前工作区的订阅用量。",
-        "minimaxToggleDescription": "当前工作区的订阅用量。",
-        "sshToggleDescription": "显示 SSH 和远程 Manta 主机的连接状态。",
-        "resourceUsageToggleDescription": "查看 CPU、内存和磁盘占用，管理会话和守护进程。",
-        "portsToggleDescription": "查看工作区端口和外部进程监听的端口。",
-        "grokToggleDescription": "通过 Grok CLI 账户使用的每周额度。",
-        "cursorToggleDescription": "来自 cursor-agent 或 Cursor IDE 登录的套餐用量。",
-        "zcodeToggleDescription": "已用的 Coding Plan 配额。",
-        "museToggleDescription": "来自 Muse CLI 的订阅配额。",
-        "gitBlameTitle": "Git blame",
-        "gitBlameDescription": "在状态栏中显示光标所在行的最后修改者",
-        "gitBlameKeywordBlame": "追溯",
-        "gitBlameKeywordAuthor": "作者",
-        "gitBlameKeywordCommit": "提交",
-        "gitBlameToggleDescription": "显示当前行的最后修改人和时间。点击可查看提交。",
-        "antigravityToggleDescription": "当前工作区的订阅用量。",
-        "deepseekToggleDescription": "API 预付余额。",
-        "copilotToggleDescription": "Copilot CLI 账户剩余的 AI 额度。"
       },
       "menuBarIcon": {
         "description": "从 macOS 菜单栏打开 Manta，查看运行状态。",
@@ -2505,7 +2480,6 @@
       "openLinks": "打开网页链接",
       "pageDefaults": "页面默认设置",
       "profilesAndCookies": "配置文件与 Cookie",
-      "providerUsage": "提供商用量",
       "publicLinks": "公开链接",
       "reading": "消息阅读与预览",
       "remoteInput": "远程输入",
@@ -2520,9 +2494,13 @@
       "systemAccess": "系统访问与自动化",
       "terminalLimits": "回滚与会话上限",
       "typography": "字体与排版",
-      "usageFormat": "用量显示方式",
-      "workers": "执行智能体的规则",
-      "workspaceIndicators": "工作区指示器"
+      "workers": "执行智能体的规则"
+    },
+    "usageDisplay": {
+      "overview": "用量概览",
+      "title": "显示设置",
+      "providers": "侧边栏用量",
+      "description": "选择要在侧边栏显示的提供商。隐藏部分提供商后，Manta 会暂停刷新其用量。"
     }
   },
   "menu": {
@@ -2537,11 +2515,9 @@
     "appearance": "外观",
     "toggleLeftSidebar": "显示/隐藏左侧边栏",
     "toggleRightSidebar": "显示/隐藏右侧边栏",
-    "showStatusBar": "显示状态栏",
     "showTasksButton": "显示任务按钮",
     "showAutomationsButton": "显示自动化按钮",
     "showMobileButton": "显示 Orca Mobile 按钮",
-    "showTitlebarAppName": "显示标题栏应用名称",
     "view": "查看",
     "reload": "重新加载",
     "forceReload": "强制重新加载",
@@ -3964,8 +3940,6 @@
         "tasksDescription": "连接提供商、安装 Linear 技能，并选择任务中显示的内容",
         "artifactsTitle": "产物",
         "artifactsDescription": "与团队分享 HTML 和 Markdown 文件，并管理其公开链接",
-        "automationsTitle": "自动化",
-        "automationsDescription": "安排智能体工作，并控制侧边栏是否显示自动化",
         "shareSkillsTitle": "分享技能",
         "shareSkillsDescription": "通过非公开链接分享技能，任何拥有链接的人都可以安装"
       },
@@ -7420,7 +7394,7 @@
         },
         "GrokUsagePane": {
           "g8h9i0j1k2": "Grok 使用量",
-          "b2d3e4f5c6": "来自 Grok CLI OAuth(~/.grok/auth.json)的每周订阅额度，与状态栏使用同一来源",
+          "b2d3e4f5c6": "登录 Grok CLI 后，即可查看每周订阅额度。",
           "c3e4f5a6b7": "在账户中设置",
           "h9i0j1k2l3": " • {{value0}}",
           "i0j1k2l3m4": "刷新 Grok 使用量",
@@ -8446,7 +8420,7 @@
           "fee535205b": "任务",
           "d599269755": "从侧边栏隐藏",
           "artifacts": "产物",
-          "skills": "技能与插件",
+          "skills": "技能",
           "extensions": "扩展"
         },
         "SidebarRepositoryFilterSection": {
@@ -9739,7 +9713,7 @@
               "description": "可选的覆盖设置。Orca 优先检查 /connect 保存的密钥，其次检查 OPENCODE_API_KEY。",
               "label": "OpenCode Go API 密钥",
               "placeholder": "留空以使用 /connect 或 OPENCODE_API_KEY 保存的密钥",
-              "help": "在状态栏显示 OpenCode Go 用量。只有旧版 OpenCode Black 账户需要会话 Cookie。",
+              "help": "在侧边栏显示 OpenCode Go 用量。只有旧版 OpenCode Black 账户需要会话 Cookie。",
               "checking": "正在检查…",
               "unavailable": "状态不可用",
               "9447604f08": "OpenCode Go API 密钥"
@@ -9824,7 +9798,6 @@
         },
         "AppearancePane": {
           "0cd9b8228f": "显示在程序坞和窗口切换器中。",
-          "61d842eca0": "隐藏后仍可从工具箱打开 Manta Mobile。",
           "dc29f3cc0d": "侧边栏",
           "ef89200c1f": "（终端窗格除外）",
           "fd89b5487c": "浅色",
@@ -9844,9 +9817,8 @@
           },
           "b707773a0d": "关闭窗口后让 Orca 继续在托盘中运行。在未检测到托盘的 Linux 上，Orca 会最小化。",
           "interfaceTitle": "界面",
-          "windowSidebarSummary": "侧边栏、状态栏和文件浏览器",
+          "windowSidebarSummary": "窗口、侧边栏和文件浏览器",
           "gitIgnoredGlossary": "与 .gitignore 匹配的文件",
-          "statusBarDescription": "选择要显示的指示器。",
           "showPinnedWorktreesInGroups": {
             "title": "在原分组中显示已固定的工作树",
             "description": "固定后，工作树仍显示在“全部”“项目”“状态”和“PR”中。"
@@ -9856,9 +9828,7 @@
           "173edfb768": "界面缩放",
           "907888cd09": "应用程序图标",
           "8e374ce9a3": "文件浏览器",
-          "3a5d06686d": "状态栏",
           "7be0027489": "显示自动化按钮",
-          "8063dd3b6b": "在标题栏显示应用名",
           "d2b4ddbea0": "显示移动端按钮",
           "657a7230a2": "界面字体",
           "95a5581f66": "关闭时最小化到托盘",
@@ -10493,12 +10463,9 @@
           "b5a2ed83ff": "App Store",
           "e7a3ae8c4e": "移动端",
           "174f4a3c6d": "用手机控制终端和智能体",
-          "682293cadf": "在侧边栏顶部显示移动端入口。",
-          "d4f2b65f30": "从侧边栏打开移动端连接设置。",
           "installIntro": "安装 Manta Mobile，请选择",
           "installOutro": "，然后在下方配对。",
-          "androidApkLabel": "Android APK",
-          "49089c92b3": "显示移动端按钮"
+          "androidApkLabel": "Android APK"
         },
         "NotificationsPane": {
           "2772d2f257": "如果屏幕上已显示触发事件的工作树，跳过这条通知。",
@@ -11607,7 +11574,6 @@
         },
         "accounts": {
           "search": {
-            "86edc96bc9": "状态栏",
             "e949b08ffb": "速率限制",
             "7e67d7d1b6": "沃克",
             "421c6be25e": "ID",
@@ -11664,7 +11630,6 @@
                 "cursor": "cursor",
                 "rateLimit": "速率限制",
                 "spend": "支出",
-                "statusBar": "状态栏",
                 "usage": "用量"
               },
               "39bbdebe13": "Cursor 用量"
@@ -11689,7 +11654,7 @@
             "be3a748ebb": "Claude 账户",
             "9b6ce52c36": "MiniMax 用量",
             "deepseek": {
-              "description": "在状态栏和手机上查看你的 DeepSeek API 预付余额",
+              "description": "在侧边栏或手机上查看 DeepSeek API 预付余额",
               "kw": {
                 "balance": "余额",
                 "deepseek": "deepseek",
@@ -11812,27 +11777,16 @@
             "1f2880a9d5": "orca",
             "2cfb3420c0": "应用程序图标",
             "e80c2af428": "显示在程序坞和窗口切换器中。",
-            "839fb1e3ed": "工具箱",
             "ac79fe4a04": "显示",
             "648eeada79": "隐藏",
             "6cf5f54ce1": "按钮",
             "5bff6a2ef0": "侧边栏",
-            "5e5b8878bf": "手机",
             "74618577c7": "移动端",
-            "682293cadf": "在侧边栏顶部显示移动端入口。",
-            "4c920ab2d1": "日程",
             "58f4e22fa2": "自动化",
             "b186f3cefb": "自动化",
-            "ae13a0d340": "在左侧边栏顶部显示“自动化”按钮",
-            "6b846424cc": "Linear",
-            "2ee4810f38": "GitHub",
             "0d5a74b606": "任务",
-            "9a248333c7": "在左侧边栏顶部显示“任务”按钮",
-            "a895d0f938": "品牌",
-            "51f957ce39": "名称",
             "36e006efc1": "应用程序",
             "bed343b03e": "标题栏",
-            "18b4c4c30b": "在标题栏中显示 Orca",
             "c1bca1885a": "文件浏览器",
             "9f2df826ac": "被忽略",
             "08c86bf58e": "吉蒂诺尔",
@@ -11854,46 +11808,18 @@
             "262fe1d24f": "深色",
             "0709c794f7": "选择 Orca 在应用程序窗口中的外观",
             "71e06350b4": "主题",
-            "dc02c8759d": "工作区",
-            "43cfba3b95": "服务器",
-            "46d21eef62": "本地主机",
-            "006e67b279": "端口",
-            "896eb53fd4": "状态栏",
-            "0ececfa190": "在状态栏中显示实时工作区端口",
-            "cf409b6c4d": "端口",
-            "cb1cc62cf8": "空间",
-            "90bdc043ea": "磁盘",
             "96b4fb0064": "终端",
-            "4ddbde4999": "CPU",
-            "4355f18ac6": "内存",
-            "9c4d5f0894": "经理",
-            "c690a15849": "资源",
-            "81ef5abc2f": "从状态栏查看 CPU、内存、终端和工作区磁盘用量。",
             "fe192b060e": "主机",
-            "f4997e0f8a": "联系",
-            "a278406ed5": "远程",
-            "6ecad74eb3": "SSH",
-            "f17d66d0d2": "在状态栏显示远程主机连接状态",
             "35565867cb": "moonshot",
             "de586def95": "订阅",
             "00a028f25f": "用量",
-            "40e5c3c285": "kimi",
-            "c927a155d5": "在状态栏中显示 Kimi 订阅使用情况",
             "25e51b62ee": "速率限制",
             "d9e7cef86f": "Cookie",
-            "d16378a88f": "minimax",
-            "e46178eb1b": "在状态栏中显示 MiniMax 订阅使用情况",
             "edbf0f63a0": "成本",
             "afbb6a3767": "Token",
-            "d77537b580": "opencode-go",
             "a9d56852eb": "opencode",
-            "7f72de7cbe": "在状态栏中显示 OpenCode Go Token 和成本使用情况",
             "97957e374e": "开放伊",
-            "8dfd676c28": "codex",
-            "e9e4412545": "在状态栏中显示 Codex Token 和成本使用情况",
             "dea0a9a665": "anthropic",
-            "c9fe3a7876": "claude",
-            "de50c6f516": "在状态栏中显示 Claude Token 和成本使用情况",
             "language": {
               "locale": "区域设置",
               "i18n": "国际化",
@@ -11930,8 +11856,6 @@
               "pr": "PR",
               "duplicate": "重复"
             },
-            "e7d1b0f3a5": "显示来自 Grok CLI OAuth 的 Grok 每周额度使用情况",
-            "d6c0a9e2f4": "grok",
             "c5b9f8d1e3": "xai",
             "usagePercentageDisplayTitle": "用量百分比",
             "usagePercentageDisplayDescription": "选择显示已用比例还是剩余比例。",
@@ -11944,66 +11868,38 @@
               "background": "后台"
             },
             "cursor": {
-              "description": "显示来自此电脑上 Cursor 登录的 Cursor 套餐用量",
-              "kw": {
-                "cursor": "cursor"
-              },
               "34f2b8c539": "Cursor 用量"
             },
-            "zcodeUsageDescription": "在状态栏中显示 ZCode 编码计划配额使用情况",
             "zcode": "零码",
             "zai": "在",
             "glm": "格鲁姆",
             "matchTerminal": "匹配终端",
             "37e6b58b0e": "界面缩放",
             "931c53cd16": "Claude 用量",
-            "1b404ee6ad": "显示移动端按钮",
             "183e6b8ef9": "ZCode 用量",
             "d408ece868": "关闭时最小化到托盘",
             "585be839e9": "Gemini 用量",
             "20e7d30150": "OpenCode Go 用量",
             "ca64c95969": "Grok 用量",
-            "7f5d534f81": "显示自动化按钮",
-            "fb2353b8dd": "在标题栏显示应用名",
             "4af9002a0c": "显示 Git 忽略的文件",
-            "b8dc238d07": "资源管理器",
-            "20b33a61c8": "远程主机",
             "40c10c4deb": "Codex 用量",
             "19aa904233": "应用程序图标",
-            "9bc701a4d1": "显示任务按钮",
             "c29089716e": "Kimi 用量",
             "96e32c1118": "MiniMax 用量",
             "aff6e6afdf": "界面字体",
-            "statusBarUsageFormat": {
-              "title": "用量格式",
-              "description": "用下方占位符自定义状态栏文本。留空使用默认格式。",
-              "format": "格式",
-              "template": "模板",
-              "placeholder": "占位符"
-            },
-            "museUsageDescription": "在状态栏中显示 Muse 订阅配额",
-            "muse": "muse",
             "meta": "meta",
             "e8d2710689": "Muse 用量",
             "ba1f9d39a6": "Antigravity 用量",
-            "antigravityUsageDescription": "在状态栏中显示 Antigravity 订阅使用情况",
-            "antigravityKeyword": "antigravity",
             "51b0ccd6a2": "google",
-            "2804a920ad": "gemini",
-            "9660c5b2f1": "在状态栏中显示 Gemini Token 和成本使用情况",
             "deepseekTitle": "DeepSeek 余额",
-            "deepseekDescription": "在状态栏中显示你的 DeepSeek API 预付余额",
             "balance": "余额",
             "copilot": {
               "title": "GitHub Copilot 用量",
-              "description": "在状态栏中显示 GitHub Copilot CLI 的 AI 额度",
               "kw": {
                 "aic": "AI 额度",
-                "copilot": "copilot",
                 "github": "github"
               }
-            },
-            "deepseek": "deepseek"
+            }
           }
         },
         "auto": {
@@ -12739,16 +12635,8 @@
               "f213400800": "移动端",
               "671eb4173c": "通过手机控制终端和智能体",
               "ffd52a96e4": "移动端",
-              "682293cadf": "在左侧边栏顶部显示 Orca Mobile 按钮",
               "e4f4daea0e": "中继",
-              "5d5af8e041": "iPhone",
-              "74618577c7": "移动端",
-              "5e5b8878bf": "手机",
-              "5bff6a2ef0": "侧边栏",
-              "6cf5f54ce1": "按钮",
-              "648eeada79": "隐藏",
-              "ac79fe4a04": "显示",
-              "b305668a18": "显示 Orca Mobile 按钮"
+              "5d5af8e041": "iPhone"
             }
           }
         },
@@ -14611,7 +14499,6 @@
           "linkStepDescription": "发布后，复制链接并发给需要查看的人。",
           "manageStepTitle": "管理已发布的链接",
           "manageStepDescription": "在“产物”中预览内容或移除链接。",
-          "showButtonDescription": "从侧边栏打开产物。",
           "openArtifactsDescriptionV2": "预览已发布的产物，复制或移除公开链接。",
           "signInTitle": "登录以分享产物",
           "signInDescription": "登录 Manta 后，可上传产物并管理公开链接。",
@@ -14629,9 +14516,6 @@
           "keywordPublish": "发布",
           "keywordPublic": "公开",
           "keywordPermission": "权限",
-          "keywordHtml": "HTML",
-          "keywordMarkdown": "Markdown",
-          "keywordUpload": "上传",
           "09f41ce46c": "显示产物按钮",
           "7b2b114099": "打开产物"
         },
@@ -14669,26 +14553,6 @@
           "keywordCloud": "云",
           "mdmManaged": "你的组织要求在此设备上登录。"
         },
-        "automations": {
-          "showButtonDescription": "从侧边栏直接打开自动化。",
-          "howItWorksTitle": "创建和查看自动化",
-          "howItWorksDescription": "让智能体按计划执行任务，并集中查看每次运行的结果。",
-          "defineStepTitle": "设置任务和时间",
-          "defineStepDescription": "选择项目和智能体，填写提示词并设置运行时间。",
-          "runStepTitle": "按计划运行",
-          "runStepDescription": "Manta 会为每次运行新建一个工作区。",
-          "reviewStepTitle": "检查运行结果",
-          "reviewStepDescription": "查看最近的运行记录，需要时可接着处理。",
-          "openAutomationsDescription": "创建运行计划，查看最近的执行记录。",
-          "title": "自动化",
-          "description": "安排智能体工作，并选择是否在侧边栏显示自动化",
-          "keywordAutomations": "自动化",
-          "keywordSchedule": "计划",
-          "keywordAgent": "智能体",
-          "keywordRuns": "运行",
-          "d92f253d2d": "显示自动化按钮",
-          "9cb6e73d53": "打开自动化"
-        },
         "shareSkills": {
           "description": "通过非公开链接分享技能，任何拥有链接的人都可以安装",
           "allowAgentPublishing": "允许智能体和 Manta CLI 发布技能链接",
@@ -14725,7 +14589,6 @@
           "confirmUnshare": "确认取消分享",
           "unshare": "取消分享",
           "showButton": "显示“技能”按钮",
-          "showButtonDescription": "从侧边栏直接打开技能。",
           "keywordSkills": "技能",
           "keywordShare": "分享",
           "keywordBundle": "技能包",
@@ -14857,7 +14720,7 @@
           "keySaved": "GLM Coding Plan API 密钥已保存",
           "keySaveFailed": "GLM Coding Plan 凭据更新失败",
           "title": "GLM Coding Plan",
-          "subtitle": "使用 Z.AI 或智谱 API 密钥，在状态栏显示 GLM Coding Plan 用量。无需 ZCode CLI。",
+          "subtitle": "使用 Z.AI 或智谱 API 密钥，在侧边栏显示 GLM Coding Plan 用量。无需 ZCode CLI。",
           "consoleLink": "获取 API 密钥",
           "keyStored": "API 密钥已保存 · {{value0}}",
           "keyStoredHelp": "仅保存在本地，并只发送到所选站点用于用量刷新，优先级高于 ZCode CLI 登录",
@@ -14878,7 +14741,7 @@
           "forgetKey": "忘记密钥",
           "keyHelp": "使用编程工具的套餐密钥。切换站点会改变 Orca 发送密钥的目标地址。",
           "usageTitle": "套餐用量",
-          "usageDescription": "已关联 Coding Plan 的实时配额窗口，随状态栏用量周期刷新",
+          "usageDescription": "已关联 Coding Plan 的各时段配额会随用量数据一起刷新。",
           "planLevel": "套餐：{{value0}}",
           "hostOnly": "请在运行 Orca 的电脑上的桌面应用中更改套餐站点和 API 密钥",
           "detailsUnavailable": "计划凭据详细信息只能在运行 Orca 的计算机上读取",
@@ -15791,20 +15654,6 @@
           "claudeSignInFailed": "Claude 登录失败，请重试",
           "claudeCliNotFound": "找不到 Claude Code CLI。请安装 Claude Code，并确保 `{{command}}` 位于 {{pathVariable}} 中（如果刚刚安装，请重启 Orca），然后重试。"
         },
-        "StatusBarUsageFormatSetting": {
-          "reset": "重置",
-          "previewLabel": "预览",
-          "previewBuiltin": "留空以使用 Orca 的内置格式",
-          "placeholder": {
-            "provider": "提供商名称",
-            "plan": "套餐（Codex）",
-            "windows": "时间窗口的已用或剩余百分比",
-            "reset": "距重置的时间，例如 3h 15m",
-            "resetAt": "重置时刻，例如 20:50",
-            "optional": "其中的占位符为空时省略该组",
-            "namedUsagePools": "命名用量池，例如 Antigravity 和 Cursor 套餐池"
-          }
-        },
         "editorTypography": {
           "fontSizeUnit": "px",
           "lineHeightAuto": "自动",
@@ -15867,7 +15716,7 @@
           "terminalWarning_one": "此项目中已打开的 {{count}} 个终端将被关闭。"
         },
         "DeepSeekAccountsSection": {
-          "subtitle": "在状态栏和手机上查看你的 DeepSeek API 预付余额",
+          "subtitle": "在侧边栏或手机上查看 DeepSeek API 预付余额",
           "consoleLink": "获取 API 密钥",
           "detailsUnavailable": "DeepSeek API 密钥详情仅可在运行 Orca 的电脑上读取",
           "keyStored": "API 密钥已保存",
@@ -15918,7 +15767,7 @@
           "statusLoadFailed": "无法读取 Copilot CLI 登录信息",
           "refreshUsage": "刷新用量",
           "usageTitle": "AI 额度",
-          "usageDescription": "状态栏显示你剩余的 AI 额度。Chat 和 Completions 会显示在用量详情中",
+          "usageDescription": "在侧边栏查看剩余 AI 额度，在用量详情中查看聊天和代码补全的用量。",
           "aicRemaining": "剩余 AI 额度",
           "resets": "{{when}} 重置",
           "staleUsage": "上次已知用量 — 最近一次刷新失败：{{reason}}",
@@ -17972,7 +17821,7 @@
           "9883b58693": "关闭 Orca 手机",
           "fb5f28330e": "在侧边栏中显示",
           "c669abcf8f": "从侧边栏隐藏",
-          "e1c7b4a92d": "在设置 > 移动端连接中配置",
+          "e1c7b4a92d": "可在「更多」中的「编辑侧边栏」恢复显示。",
           "f3d8e5b71a": "将快捷方式添加回左侧边栏"
         },
         "PhoneCarousel": {
@@ -20504,7 +20353,8 @@
           "hostEmpty": "{{hostLabel}} 上没有自动化",
           "searchNoMatch": "没有与搜索内容匹配的自动化",
           "filtersNoMatch": "没有符合筛选条件的自动化",
-          "allHostsEmpty": "已加载的主机中没有自动化"
+          "allHostsEmpty": "已加载的主机中没有自动化",
+          "getStarted": "选择项目和智能体，填写任务并设置运行时间。创建后，打开自动化即可查看每次运行的结果。"
         },
         "hostNotice": {
           "loading": "正在加载主机…",
@@ -27292,7 +27142,7 @@
       "button": "更多",
       "editSidebar": "编辑侧边栏…",
       "editDialogTitle": "编辑侧边栏",
-      "editDialogDescription": "选择显示在侧边栏中的导航项，隐藏的项仍可在“更多”中访问。",
+      "editDialogDescription": "选择要显示的入口。隐藏的入口仍可从「更多」打开。",
       "done": "完成"
     },
     "usage": {

@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { isWebClientLocation } from '../../../app-shell/platform/web-client-location'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { isRuntimeHostContactRevoked } from '../../../../../shared/remote-runtime/host-status/runtime-host-status'
@@ -36,18 +37,27 @@ export function useAvailableStatusBarToggles<T extends { id: StatusBarItem }>(
       )
   )
   const effectiveDetectedAgentIds = hasRemoteEnvironments ? null : detectedAgentIds
-  return toggles.filter((t) => {
-    if (t.id === 'antigravity') {
-      return isAntigravityStatusBarItemAvailable(
-        effectiveDetectedAgentIds,
-        antigravity,
-        antigravityTarget,
-        hasAntigravityAccounts
-      )
-    }
-    if (t.id === 'zcode') {
-      return isZcodeStatusBarItemAvailable(effectiveDetectedAgentIds, zcodePlanApiKeyConfigured)
-    }
-    return isStatusBarItemAvailable(t.id, effectiveDetectedAgentIds)
-  })
+  const antigravityAvailable = isAntigravityStatusBarItemAvailable(
+    effectiveDetectedAgentIds,
+    antigravity,
+    antigravityTarget,
+    hasAntigravityAccounts
+  )
+  const zcodeAvailable = isZcodeStatusBarItemAvailable(
+    effectiveDetectedAgentIds,
+    zcodePlanApiKeyConfigured
+  )
+  return useMemo(
+    () =>
+      toggles.filter(({ id }) => {
+        if (id === 'antigravity') {
+          return antigravityAvailable
+        }
+        if (id === 'zcode') {
+          return zcodeAvailable
+        }
+        return isStatusBarItemAvailable(id, effectiveDetectedAgentIds)
+      }),
+    [toggles, effectiveDetectedAgentIds, antigravityAvailable, zcodeAvailable]
+  )
 }

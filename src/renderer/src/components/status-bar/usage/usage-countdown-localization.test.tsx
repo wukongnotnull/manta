@@ -11,7 +11,6 @@ import type {
   RateLimitWindow
 } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
 import { ZcodeUsageWindowView } from '../../settings/accounts/usage/zcode-plan-usage-windows'
-import { StatusBarUsageFormatSetting } from '../../settings/appearance/StatusBarUsageFormatSetting'
 import { formatResetCreditExpiry } from './provider-usage-labels'
 import { ProviderPanel } from './provider-usage-panel'
 import {
@@ -89,27 +88,23 @@ afterEach(async () => {
   vi.useRealTimers()
 })
 
-it('rebuilds mounted template values and the fixed settings preview when the active catalog changes', async () => {
+it('rebuilds mounted template values when the active catalog changes', async () => {
   useAppStore.setState({ statusBarUsageFormat: { template: TEMPLATE } })
   const usage = limits(usageWindow(10080, NOW + 57 * HOUR))
   const view = render(
     <TranslationScopeProvider>
       <ProviderSegment p={usage} display="used" />
       <ProviderSegment p={limits(null)} display="used" />
-      <StatusBarUsageFormatSetting format={{ template: TEMPLATE }} onChange={() => {}} />
     </TranslationScopeProvider>
   )
 
   expect(view.getByText('Claude 3h 54m | 7d: 2d 9h')).toBeTruthy()
   expect(view.getByText('Claude 3h 54m')).toBeTruthy()
-  expect(view.getByText('Claude 3h 15m | 7d: 2d 15h')).toBeTruthy()
 
   await selectLanguage('fr')
   const frenchIntlLocale = getIntlLocale()
   expect(view.getByText('Claude 3h 54min | 7d: 2j 9h')).toBeTruthy()
   expect(view.getByText('Claude 3h 54min')).toBeTruthy()
-  expect(view.getByText('Claude 3h 15min | 7d: 2j 15h')).toBeTruthy()
-  expect(view.getByText('temps restant avant réinitialisation, p. ex. 3h 15min')).toBeTruthy()
 
   act(() => {
     i18n.addResourceBundle(
@@ -123,7 +118,6 @@ it('rebuilds mounted template values and the fixed settings preview when the act
 
   expect(getIntlLocale()).toBe(frenchIntlLocale)
   expect(view.getByText('Claude 3h 54mn | 7d: 2j 9h')).toBeTruthy()
-  expect(view.getByText('Claude 3h 15mn | 7d: 2j 15h')).toBeTruthy()
 })
 
 it('uses the active duration notation in verbose chips, warning pools, expiry and Z.ai rows', async () => {

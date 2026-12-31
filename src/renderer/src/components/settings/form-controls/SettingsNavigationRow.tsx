@@ -3,6 +3,7 @@ import type React from 'react'
 import { CaretRight as ChevronRight } from '@phosphor-icons/react'
 
 export function SettingsNavigationRow({
+  ref,
   icon,
   title,
   description,
@@ -13,6 +14,7 @@ export function SettingsNavigationRow({
   showChevron = true,
   onClick
 }: {
+  ref?: React.Ref<HTMLButtonElement>
   icon?: React.ReactNode
   title: string
   description?: string
@@ -27,6 +29,7 @@ export function SettingsNavigationRow({
   return (
     // oxlint-disable-next-line manta/shared-controls -- custom settings navigation row, not a shared Button treatment.
     <button
+      ref={ref}
       type="button"
       data-settings-row=""
       data-settings-row-hover=""

@@ -335,7 +335,7 @@ export function RemoteCliUsageAccountsSection({
           title={t('auto.components.settings.CopilotAccountsSection.usageTitle', 'AI credits')}
           description={t(
             'auto.components.settings.CopilotAccountsSection.usageDescription',
-            'The status bar shows your remaining AI credits. Chat and Completions appear in usage details.'
+            'The sidebar shows your remaining AI credits. Chat and Completions appear in usage details.'
           )}
           keywords={keywords}
           className="py-3"

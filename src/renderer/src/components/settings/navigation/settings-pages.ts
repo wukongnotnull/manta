@@ -57,8 +57,7 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
   settingsPage('common', 'appearance', 'appearance', 'Appearance', [
     'appearance',
     'appearance-fonts',
-    'appearance-window',
-    'appearance-status'
+    'appearance-window'
   ]),
   settingsPage('common', 'notifications', 'notifications', 'Notifications'),
   settingsPage('common', 'keyboard-shortcuts', 'keyboardShortcuts', 'Keyboard shortcuts', [
@@ -68,7 +67,7 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
 
   settingsPage('agents', 'agent-catalog', 'agentCatalog', 'Agent catalog'),
   settingsPage('agents', 'accounts', 'providerAccounts', 'AI provider accounts'),
-  settingsPage('agents', 'usage', 'usage', 'Usage statistics', ['stats']),
+  settingsPage('agents', 'usage', 'usage', 'Usage statistics', ['stats', 'usage-display']),
   settingsPage('agents', 'chat-voice', 'chatVoice', 'Chat & voice input', [
     'chat-style',
     'chat',
@@ -117,7 +116,6 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
   settingsPage('workspace', 'mobile-emulator', 'mobileEmulator', 'Mobile device emulator'),
 
   settingsPage('workflows', 'bots', 'bots', 'Bots'),
-  settingsPage('workflows', 'automations', 'automations', 'Automations'),
   settingsPage('workflows', 'orchestration', 'orchestration', 'Multi-agent orchestration'),
 
   settingsPage('connections', 'integrations', 'integrations', 'Service integrations', [
