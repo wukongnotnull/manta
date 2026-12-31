@@ -1224,9 +1224,10 @@
       "usage": "Использование"
     },
     "agentCatalog": {
-      "defaultsSearchDescription": "Настройте параметры агентов по умолчанию, обновления CLI и поведение на этом компьютере.",
+      "defaults": "По умолчанию",
+      "behaviorSearchDescription": "Управляйте историей агентов и их поведением на этом компьютере.",
       "settingsLink": "Настройки → Каталог агентов",
-      "searchDescription": "Устанавливайте агентов и настраивайте команды запуска."
+      "searchDescription": "Настраивайте параметры по умолчанию и обновления CLI, устанавливайте агентов и меняйте команды запуска."
     },
     "chat": {
       "permissionsAgentsLink": "Настройки → Агенты",
@@ -2422,10 +2423,10 @@
       "askRemoveAccess": "Спрашивать перед отзывом доступа",
       "askRemoveAccessDescription": "Запрашивать подтверждение перед отзывом доступа к Bot у пользователя, которому вы его предоставили.",
       "permissionDefaultShort": "По умолчанию",
-      "permissionDefaultTooltip": "Из раздела «Настройки → Агенты»",
-      "permissionDefaultTooltipOnHost": "Из раздела «Настройки → Агенты» (сервер: {{host}})",
-      "permissionDefaultTooltipFallback": "Из раздела «Настройки → Агенты». Агент {{agent}} не поддерживает режим «{{configured}}» и запустится в режиме «{{mode}}».",
-      "permissionDefaultTooltipFallbackOnHost": "Из раздела «Настройки → Агенты» (сервер: {{host}}). Агент {{agent}} не поддерживает режим «{{configured}}» и запустится в режиме «{{mode}}».",
+      "permissionDefaultTooltip": "Из раздела «Настройки → Каталог агентов»",
+      "permissionDefaultTooltipOnHost": "Из раздела «Настройки → Каталог агентов» (сервер: {{host}})",
+      "permissionDefaultTooltipFallback": "Из раздела «Настройки → Каталог агентов». Агент {{agent}} не поддерживает режим «{{configured}}» и запустится в режиме «{{mode}}».",
+      "permissionDefaultTooltipFallbackOnHost": "Из раздела «Настройки → Каталог агентов» (сервер: {{host}}). Агент {{agent}} не поддерживает режим «{{configured}}» и запустится в режиме «{{mode}}».",
       "permissionOwnDescription": "Используются собственные настройки разрешений агента {{agent}}",
       "permissionPinned": "Бот {{name}} всегда запускается в режиме «{{mode}}»",
       "permissionReset": "Сбросить до значения по умолчанию",

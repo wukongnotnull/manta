@@ -13,14 +13,15 @@ import { agentCatalogRowInitiallyExpanded } from './agent-catalog-row-expansion'
 import { AgentCatalogRowHost } from './AgentCatalogRowHost'
 import type { AgentCatalogRowHost as RowHost } from './agent-catalog-row-placement'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
+import { useSettingsTargetReveal } from '../../section-layout/settings-target-highlight'
 import { SettingsBadge } from '../../form-controls/SettingsFormControls'
 import { SettingsGroup, SettingsGroupScrollRows } from '../../section-layout/SettingsGroup'
 import { AGENTS_INSTALLED_SECTION_ID } from '../agent-settings-navigation'
 
-type AgentCatalogTab = 'installed' | 'available'
+type AgentCatalogTab = 'defaults' | 'installed' | 'available'
 
 export function AgentDetectionCatalog({
-  catalogPage = false,
+  defaults,
   detectedAgents,
   undetectedAgents,
   detectionPending,
@@ -31,7 +32,7 @@ export function AgentDetectionCatalog({
   onRefresh,
   getRowProps
 }: {
-  catalogPage?: boolean
+  defaults?: { group: React.ReactNode; cliUpdates: React.ReactNode }
   detectedAgents: AgentCatalogEntry[]
   undetectedAgents: AgentCatalogEntry[]
   detectionPending: boolean
@@ -43,6 +44,7 @@ export function AgentDetectionCatalog({
   getRowProps: (agent: AgentCatalogEntry, isDetected: boolean) => AgentCatalogRowProps
 }): React.JSX.Element {
   const t = useTranslate()
+  const catalogPage = defaults !== undefined
   const sectionRef = useRef<HTMLElement>(null)
   const toolbarRef = useRef<HTMLDivElement>(null)
   const contentScroll = useSettingsContentScrollElement()
@@ -51,7 +53,10 @@ export function AgentDetectionCatalog({
   const availableBody = useRef<HTMLDivElement>(null)
   const [hosts] = useState(() => new Map<TuiAgent, RowHost>())
   const [expandedByAgent, setExpandedByAgent] = useState<Partial<Record<TuiAgent, boolean>>>({})
-  const [tab, setTab] = useState<AgentCatalogTab>('installed')
+  const [tab, setTab] = useState<AgentCatalogTab>(catalogPage ? 'defaults' : 'installed')
+  const revealDefaults = useSettingsTargetReveal<HTMLDivElement>(() => setTab('defaults'))
+  const revealInstalled = useSettingsTargetReveal<HTMLDivElement>(() => setTab('installed'))
+  const showingList = tab !== 'defaults'
   const [queries, setQueries] = useState({ installed: '', available: '' })
   const sections = (
     [
@@ -165,7 +170,6 @@ export function AgentDetectionCatalog({
         data-agent-inventory-state={
           detectionFailed ? 'failed' : detectionPending ? 'pending' : 'ready'
         }
-        id={AGENTS_INSTALLED_SECTION_ID}
         tabIndex={-1}
         className={cn('scroll-mt-8 outline-none', catalogPage ? '-mt-5' : 'space-y-3')}
       >
@@ -178,19 +182,28 @@ export function AgentDetectionCatalog({
           }
           value={tab}
           onValueChange={(value) => {
-            if (value === 'installed' || value === 'available') {
+            if (value === 'defaults' || value === 'installed' || value === 'available') {
               pageScroll?.scrollTo({ top: 0 })
               setTab(value)
             }
           }}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <div
+              ref={revealInstalled}
+              id={AGENTS_INSTALLED_SECTION_ID}
+              className="flex min-w-0 flex-wrap items-center gap-2"
+            >
               <TabsList
                 size="sm"
                 className="max-w-full"
                 aria-label={t('auto.components.settings.Settings.8afa676615', 'Agents')}
               >
+                {catalogPage && (
+                  <TabsTrigger value="defaults" data-agent-catalog-tab="defaults">
+                    {t('settings.agentCatalog.defaults', 'Defaults')}
+                  </TabsTrigger>
+                )}
                 <TabsTrigger
                   value="installed"
                   data-agent-catalog-tab="installed"
@@ -222,32 +235,34 @@ export function AgentDetectionCatalog({
                 </SettingsBadge>
               ) : null}
             </div>
-            <Button
-              type="button"
-              variant="ghost-muted"
-              size="toolbar"
-              onClick={onRefresh}
-              disabled={isRefreshing}
-              title={
-                activeServerEnvironmentId
-                  ? t(
-                      'auto.components.settings.AgentsPane.25a41a9aad',
-                      'Re-detect agents installed on this server'
-                    )
-                  : t(
-                      'auto.components.settings.AgentsPane.13647f9f80',
-                      'Re-read your shell PATH and re-detect installed agents'
-                    )
-              }
-              className="shrink-0"
-            >
-              <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
-              {isRefreshing
-                ? t('auto.components.settings.AgentsPane.c9b33eb5c0', 'Refreshing…')
-                : t('auto.components.settings.AgentsPane.0d9e293a02', 'Refresh')}
-            </Button>
+            {showingList && (
+              <Button
+                type="button"
+                variant="ghost-muted"
+                size="toolbar"
+                onClick={onRefresh}
+                disabled={isRefreshing}
+                title={
+                  activeServerEnvironmentId
+                    ? t(
+                        'auto.components.settings.AgentsPane.25a41a9aad',
+                        'Re-detect agents installed on this server'
+                      )
+                    : t(
+                        'auto.components.settings.AgentsPane.13647f9f80',
+                        'Re-read your shell PATH and re-detect installed agents'
+                      )
+                }
+                className="shrink-0"
+              >
+                <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
+                {isRefreshing
+                  ? t('auto.components.settings.AgentsPane.c9b33eb5c0', 'Refreshing…')
+                  : t('auto.components.settings.AgentsPane.0d9e293a02', 'Refresh')}
+              </Button>
+            )}
           </div>
-          {catalogPage && (
+          {catalogPage && showingList && (
             <AgentCatalogSearch
               query={queries[tab]}
               onChange={(query) => {
@@ -257,6 +272,12 @@ export function AgentDetectionCatalog({
             />
           )}
         </Tabs>
+        {catalogPage && (
+          <div ref={revealDefaults} hidden={showingList} className="space-y-10 pt-3">
+            {defaults.group}
+            {defaults.cliUpdates}
+          </div>
+        )}
         {(!catalogPage || tab === 'installed') &&
           detectedAgents.length === 0 &&
           !detectionPending &&
@@ -311,13 +332,13 @@ export function AgentDetectionCatalog({
         ))}
       </section>
 
-      {detectionPending && !detectionFailed && (
+      {showingList && detectionPending && !detectionFailed && (
         <div className="flex items-center justify-center py-6 text-sm text-muted-foreground">
           {t('auto.components.settings.AgentsPane.d83834f5e6', 'Detecting installed agents…')}
         </div>
       )}
 
-      {detectionFailed && (
+      {showingList && detectionFailed && (
         <div className="flex items-start justify-between gap-3 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive">
           <span className="flex min-w-0 items-start gap-2">
             <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />

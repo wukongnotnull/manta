@@ -10,7 +10,7 @@ export function AgentLaunchSettingsLoading({
   view: AgentLaunchSettingsView
 }): React.JSX.Element {
   const t = useTranslate()
-  if (view === 'catalog') {
+  if (view !== 'both') {
     return (
       <div
         role="status"

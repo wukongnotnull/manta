@@ -1140,9 +1140,10 @@
       "usage": "Kullanım"
     },
     "agentCatalog": {
-      "defaultsSearchDescription": "Ajan varsayılanlarını, CLI güncellemelerini ve yerel davranışı ayarlayın.",
+      "defaults": "Varsayılanlar",
+      "behaviorSearchDescription": "Ajan geçmişini ve yerel davranışı yönetin.",
       "settingsLink": "Ayarlar → Ajan kataloğu",
-      "searchDescription": "Ajanları yükleyin ve başlatma komutlarını özelleştirin."
+      "searchDescription": "Varsayılanları ve CLI güncellemelerini ayarlayın, ajanları yükleyin ve başlatma komutlarını özelleştirin."
     },
     "chat": {
       "permissionsAgentsLink": "Ayarlar → Ajanlar",
@@ -2612,10 +2613,10 @@
       "askRemoveAccess": "Erişimi kaldırmadan önce sor",
       "askRemoveAccessDescription": "Bir botu paylaştığınız biri erişimini kaybetmeden önce onay iste.",
       "permissionDefaultShort": "Varsayılan",
-      "permissionDefaultTooltip": "Ayarlar → Ajanlar bölümünden",
-      "permissionDefaultTooltipOnHost": "{{host}} üzerindeki Ayarlar → Ajanlar bölümünden",
-      "permissionDefaultTooltipFallback": "Ayarlar → Ajanlar bölümünden. {{agent}} için {{configured}} ayarı olmadığından {{mode}} modunda başlar.",
-      "permissionDefaultTooltipFallbackOnHost": "{{host}} üzerindeki Ayarlar → Ajanlar bölümünden. {{agent}} için {{configured}} ayarı olmadığından {{mode}} modunda başlar.",
+      "permissionDefaultTooltip": "Ayarlar → Ajan kataloğu bölümünden",
+      "permissionDefaultTooltipOnHost": "{{host}} üzerindeki Ayarlar → Ajan kataloğu bölümünden",
+      "permissionDefaultTooltipFallback": "Ayarlar → Ajan kataloğu bölümünden. {{agent}} için {{configured}} ayarı olmadığından {{mode}} modunda başlar.",
+      "permissionDefaultTooltipFallbackOnHost": "{{host}} üzerindeki Ayarlar → Ajan kataloğu bölümünden. {{agent}} için {{configured}} ayarı olmadığından {{mode}} modunda başlar.",
       "permissionOwnDescription": "{{agent}} ajanının kendi izin ayarlarını kullanır",
       "permissionPinned": "{{name}} her zaman {{mode}} modunda başlar",
       "permissionReset": "Varsayılana sıfırla",

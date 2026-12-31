@@ -1140,9 +1140,10 @@
       "usage": "Nutzung"
     },
     "agentCatalog": {
-      "defaultsSearchDescription": "Agentenvorgaben, CLI-Updates und lokales Verhalten konfigurieren.",
+      "defaults": "Vorgaben",
+      "behaviorSearchDescription": "Agentenverlauf und lokales Verhalten verwalten.",
       "settingsLink": "Einstellungen → Agentenkatalog",
-      "searchDescription": "Agenten installieren und Startbefehle anpassen."
+      "searchDescription": "Vorgaben und CLI-Updates konfigurieren, Agenten installieren und Startbefehle anpassen."
     },
     "chat": {
       "permissionsAgentsLink": "Einstellungen → Agenten",
@@ -2622,10 +2623,10 @@
       "memoryAlreadySaved": "Diese Erinnerung ist bereits gespeichert.",
       "memoryNoFact": "Gib zuerst ein paar Wörter ein.",
       "permissionDefaultShort": "Standard",
-      "permissionDefaultTooltip": "Aus Einstellungen → Agenten",
-      "permissionDefaultTooltipOnHost": "Aus Einstellungen → Agenten auf {{host}}",
-      "permissionDefaultTooltipFallback": "Aus Einstellungen → Agenten. Da {{agent}} den Modus {{configured}} nicht unterstützt, startet der Agent im Modus {{mode}}.",
-      "permissionDefaultTooltipFallbackOnHost": "Aus Einstellungen → Agenten auf {{host}}. Da {{agent}} den Modus {{configured}} nicht unterstützt, startet der Agent im Modus {{mode}}.",
+      "permissionDefaultTooltip": "Aus Einstellungen → Agentenkatalog",
+      "permissionDefaultTooltipOnHost": "Aus Einstellungen → Agentenkatalog auf {{host}}",
+      "permissionDefaultTooltipFallback": "Aus Einstellungen → Agentenkatalog. Da {{agent}} den Modus {{configured}} nicht unterstützt, startet der Agent im Modus {{mode}}.",
+      "permissionDefaultTooltipFallbackOnHost": "Aus Einstellungen → Agentenkatalog auf {{host}}. Da {{agent}} den Modus {{configured}} nicht unterstützt, startet der Agent im Modus {{mode}}.",
       "permissionOwnDescription": "Verwendet die eigenen Berechtigungseinstellungen von {{agent}}",
       "permissionPinned": "{{name}} startet immer im Modus {{mode}}",
       "permissionReset": "Auf Standard zurücksetzen",

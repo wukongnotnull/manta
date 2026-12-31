@@ -48,7 +48,12 @@ import {
 } from './behavior/delete-agent-history-search'
 import { getDefaultAgentSearchEntry } from './launch/default-agent-search'
 import { translate } from '@/i18n/i18n'
-import { searchKeywords, translateSearchKeyword } from '../search/settings-search-keywords'
+import {
+  AGENT_DEFAULT_SURFACE_SECTION_ID,
+  AGENT_PERMISSIONS_SECTION_ID,
+  AGENT_CLI_UPDATES_SECTION_ID
+} from './agent-settings-navigation'
+import { translateSearchKeyword } from '../search/settings-search-keywords'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 
 type AgentsPaneSearchOptions = {
@@ -62,26 +67,60 @@ type AgentsPaneSearchOptions = {
 
 const DELETE_AGENT_HISTORY_SEARCH_ENTRY_ID = 'delete-agent-history'
 const DELETE_ORCA_CHATS_SEARCH_ENTRY_ID = 'delete-orca-chats'
-/** The top Chat or CLI control that sets this computer's default. */
-export const AGENT_DEFAULT_SURFACE_SECTION_ID = 'agents-default-surface'
-export const AGENT_PERMISSIONS_SECTION_ID = 'agents-permissions'
 const AGENT_WORKSPACE_TRUST_SEARCH_ENTRY_ID = 'agent-workspace-trust'
 const AGENT_RUNTIME_SEARCH_ENTRY_ID = 'agent-runtime'
 const CODEX_TERMINAL_SERVER_ISOLATION_SEARCH_ENTRY_ID = 'codex-terminal-server-isolation'
 const AGENT_CACHE_TIMER_DURATION_SEARCH_ENTRY_ID = 'agent-cache-timer-duration'
 
-const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
+export const getAgentDefaultsSearchEntries = createLocalizedCatalog(() => [
   {
-    title: translate('auto.components.settings.agents.search.bb9ad95777', 'Agents'),
+    targetSectionId: AGENT_DEFAULT_SURFACE_SECTION_ID,
+    title: translate('settings.agents.defaultSurfaceTitle', 'Default way to open agents'),
     description: translate(
-      'settings.agentCatalog.defaultsSearchDescription',
-      'Configure agent defaults, CLI updates, and local behavior.'
+      'settings.agents.defaultSurfaceDescription',
+      'The default for agents on this computer.'
     ),
-    keywords: searchKeywords([
-      { key: 'auto.components.settings.agents.search.96ba2373b6', fallback: 'agent' },
-      { key: 'auto.components.settings.agents.search.d8f3a8b8a0', fallback: 'default' }
-    ])
+    keywords: [
+      ...translateSearchKeyword('settings.appearance.chat.title', 'Chat UI'),
+      ...translateSearchKeyword('settings.chat.providers.searchTerminal', 'terminal'),
+      ...translateSearchKeyword('settings.chat.providers.searchCli', 'CLI')
+    ]
   },
+  getDefaultAgentSearchEntry(),
+  {
+    targetSectionId: AGENT_PERMISSIONS_SECTION_ID,
+    title: translate('auto.components.settings.agents.search.788559d398', 'Agent permissions'),
+    description: translate(
+      'settings.agents.permissionsSearchDescription',
+      'Choose Approve for me, Full access, or each agent’s own permission settings.'
+    ),
+    keywords: [
+      ...translateSearchKeyword('auto.components.settings.agents.search.permission', 'permission'),
+      ...translateSearchKeyword(
+        'auto.components.settings.agents.search.permissions',
+        'permissions'
+      ),
+      ...translateSearchKeyword('auto.components.settings.agents.search.yolo', 'yolo'),
+      ...translateSearchKeyword('auto.components.settings.agents.search.manual', 'manual'),
+      ...translateSearchKeyword('settings.agents.permissionEachOwn', "Each agent's own settings"),
+      ...translateSearchKeyword('settings.agents.approveForMe', 'approve for me'),
+      ...translateSearchKeyword(
+        'components.native-chat.composer.permissionFullAccess',
+        'Full access'
+      ),
+      ...translateSearchKeyword('auto.components.settings.agents.search.skip', 'skip'),
+      ...translateSearchKeyword('auto.components.settings.agents.search.checks', 'checks')
+    ]
+  },
+  {
+    targetSectionId: AGENT_CLI_UPDATES_SECTION_ID,
+    title: getAgentCliUpdateCheckTitle(),
+    description: getAgentCliUpdateCheckDescription(),
+    keywords: getAgentCliUpdateCheckSearchKeywords()
+  }
+])
+
+const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
   {
     title: translate('auto.components.settings.agents.search.1523c4190f', 'Agent runtime'),
     id: AGENT_RUNTIME_SEARCH_ENTRY_ID,
@@ -110,27 +149,9 @@ const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
     ]
   },
   {
-    targetSectionId: AGENT_DEFAULT_SURFACE_SECTION_ID,
-    title: translate('settings.agents.defaultSurfaceTitle', 'Default way to open agents'),
-    description: translate(
-      'settings.agents.defaultSurfaceDescription',
-      'The default for agents on this computer.'
-    ),
-    keywords: [
-      ...translateSearchKeyword('settings.appearance.chat.title', 'Chat UI'),
-      ...translateSearchKeyword('settings.chat.providers.searchTerminal', 'terminal'),
-      ...translateSearchKeyword('settings.chat.providers.searchCli', 'CLI')
-    ]
-  },
-  {
     title: getAgentStatusHooksTitle(),
     description: getAgentStatusHooksDescription(),
     keywords: getAgentStatusHooksSearchKeywords()
-  },
-  {
-    title: getAgentCliUpdateCheckTitle(),
-    description: getAgentCliUpdateCheckDescription(),
-    keywords: getAgentCliUpdateCheckSearchKeywords()
   },
   {
     id: 'claude-subagent-navigation',
@@ -164,32 +185,6 @@ const getAllAgentsPaneSearchEntries = createLocalizedCatalog(() => [
   },
   getAgentAwakeSearchEntry(),
   getKeepScreenOnSearchEntry(),
-  getDefaultAgentSearchEntry(),
-  {
-    targetSectionId: AGENT_PERMISSIONS_SECTION_ID,
-    title: translate('auto.components.settings.agents.search.788559d398', 'Agent permissions'),
-    description: translate(
-      'settings.agents.permissionsSearchDescription',
-      'Choose Approve for me, Full access, or each agent’s own permission settings.'
-    ),
-    keywords: [
-      ...translateSearchKeyword('auto.components.settings.agents.search.permission', 'permission'),
-      ...translateSearchKeyword(
-        'auto.components.settings.agents.search.permissions',
-        'permissions'
-      ),
-      ...translateSearchKeyword('auto.components.settings.agents.search.yolo', 'yolo'),
-      ...translateSearchKeyword('auto.components.settings.agents.search.manual', 'manual'),
-      ...translateSearchKeyword('settings.agents.permissionEachOwn', "Each agent's own settings"),
-      ...translateSearchKeyword('settings.agents.approveForMe', 'approve for me'),
-      ...translateSearchKeyword(
-        'components.native-chat.composer.permissionFullAccess',
-        'Full access'
-      ),
-      ...translateSearchKeyword('auto.components.settings.agents.search.skip', 'skip'),
-      ...translateSearchKeyword('auto.components.settings.agents.search.checks', 'checks')
-    ]
-  },
   ...getAgentCacheTimerSearchEntries(),
   {
     ...getAgentCacheTimerDurationSearchEntry(),

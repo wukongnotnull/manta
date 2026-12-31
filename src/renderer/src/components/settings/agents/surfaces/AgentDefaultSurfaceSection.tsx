@@ -6,7 +6,7 @@ import { useImmediateMutation } from '@/hooks/useImmediateMutation'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import { trackAgentDefaultSurfaceChanged } from '../../../feature-tips/feature-tip-telemetry'
-import { AGENT_DEFAULT_SURFACE_SECTION_ID } from '../agents-search'
+import { AGENT_DEFAULT_SURFACE_SECTION_ID } from '../agent-settings-navigation'
 import {
   SettingsRow,
   SettingsSegmentedControl,

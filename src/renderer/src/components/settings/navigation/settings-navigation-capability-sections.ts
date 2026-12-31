@@ -4,7 +4,10 @@ import {
   getAgentCatalogSearchEntries,
   getAgentCatalogKeywords
 } from '@/components/settings/agents/agent-catalog-search'
-import { getAgentsPaneSearchEntries } from '@/components/settings/agents/agents-search'
+import {
+  getAgentDefaultsSearchEntries,
+  getAgentsPaneSearchEntries
+} from '@/components/settings/agents/agents-search'
 import { getComputerUsePaneSearchEntries } from '@/components/settings/computer-use/computer-use-search'
 import { getGeneralPaneSearchEntries } from '@/components/settings/general/general-search'
 import { getIntegrationsPaneSearchEntries } from '@/components/settings/integrations/integrations-search'
@@ -51,8 +54,8 @@ export function buildCapabilitySettingsSections(
       id: 'agents',
       title: t('auto.hooks.useSettingsNavigationMetadata.b49abbd2f7', 'Agents'),
       description: t(
-        'settings.agentCatalog.defaultsSearchDescription',
-        'Configure agent defaults, CLI updates, and local behavior.'
+        'settings.agentCatalog.behaviorSearchDescription',
+        'Manage agent history and local behavior.'
       ),
       icon: Bot,
       searchEntries: getAgentsPaneSearchEntries({
@@ -70,11 +73,11 @@ export function buildCapabilitySettingsSections(
       title: t('settings.pages.agentCatalog', 'Agent catalog'),
       description: t(
         'settings.agentCatalog.searchDescription',
-        'Install agents and customize launch commands.'
+        'Configure defaults and CLI updates, install agents, and customize launch commands.'
       ),
       icon: ListBullets,
       searchKeywords: getAgentCatalogKeywords(),
-      searchEntries: getAgentCatalogSearchEntries(),
+      searchEntries: [...getAgentDefaultsSearchEntries(), ...getAgentCatalogSearchEntries()],
       group: 'capabilities'
     },
     ...(mcpServersAvailable

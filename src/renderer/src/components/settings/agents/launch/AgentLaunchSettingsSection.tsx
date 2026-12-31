@@ -58,7 +58,7 @@ export function AgentLaunchSettingsSection({
           view={view}
         />
       ) : !hostScope.available ? (
-        <AgentLaunchDefaultsUnavailable>
+        <AgentLaunchDefaultsUnavailable cliUpdates={view === 'both' ? null : view.cliUpdates}>
           <SettingsHostScopeUnavailableNotice />
         </AgentLaunchDefaultsUnavailable>
       ) : (

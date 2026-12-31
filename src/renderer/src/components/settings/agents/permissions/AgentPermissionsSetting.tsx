@@ -5,7 +5,7 @@ import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../ui/tooltip'
 import { SettingsRow } from '../../form-controls/SettingsFormControls'
-import { AGENT_PERMISSIONS_SECTION_ID } from '../agents-search'
+import { AGENT_PERMISSIONS_SECTION_ID } from '../agent-settings-navigation'
 import { AgentPermissionModeMenu } from './AgentPermissionModeMenu'
 import { agentPermissionModeLabel } from './agent-permission-mode-label'
 

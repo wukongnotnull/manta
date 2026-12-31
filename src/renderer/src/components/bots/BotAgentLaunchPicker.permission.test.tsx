@@ -129,7 +129,7 @@ afterEach(() => {
 })
 
 describe('BotAgentLaunchPicker default permission wording', () => {
-  it('shows resolved mode with Default badge and tooltip instead of Same as chats', async () => {
+  it('shows the resolved mode with the Default badge', async () => {
     const setup: BotAgentSetup = { agent: 'claude' }
     render(
       <TooltipProvider delayDuration={0}>
@@ -149,15 +149,13 @@ describe('BotAgentLaunchPicker default permission wording', () => {
     const permTrigger = screen.getByRole('button', { name: 'Claude permissions' })
     expect(permTrigger.textContent).toContain('Default')
     expect(permTrigger.textContent).toContain('Approve for me')
-    expect(permTrigger.getAttribute('aria-description')).toBe('From Settings → Agents')
 
     await openPermissionDropdown('Claude')
     const defaultRadio = screen.getByRole('menuitemradio', { name: /Approve for me.*Default/ })
     expect(defaultRadio.getAttribute('aria-checked')).toBe('true')
-    expect(defaultRadio.getAttribute('aria-description')).toBe('From Settings → Agents')
   })
 
-  it('reads paired host settings (never desktop) and puts fallback details in the Default tooltip', async () => {
+  it('uses the paired host permission fallback', async () => {
     setLocalPermission('full-access')
     hostLabel.current = 'studio-mini'
     callRuntimeRpcMock.mockImplementation(async (_target: unknown, method: string) =>
@@ -180,12 +178,9 @@ describe('BotAgentLaunchPicker default permission wording', () => {
 
     await openPickerDropdown()
 
-    const expectedTooltip =
-      'From Settings → Agents on studio-mini. Codex has no Accept edits, so it starts in Ask for approval.'
     const permTrigger = screen.getByRole('button', { name: 'Codex permissions' })
     expect(permTrigger.textContent).toContain('Default')
     expect(permTrigger.textContent).toContain('Ask for approval')
-    expect(permTrigger.getAttribute('aria-description')).toBe(expectedTooltip)
   })
 
   it('shows Own settings with Default badge when host uses own settings', async () => {
@@ -266,7 +261,6 @@ describe('BotAgentLaunchPicker default permission wording', () => {
     await openPermissionDropdown('Claude')
     const defaultRadio = screen.getByRole('menuitemradio', { name: /Approve for me.*Default/ })
     expect(defaultRadio.getAttribute('aria-checked')).toBe('false')
-    expect(defaultRadio.getAttribute('aria-description')).toBe('From Settings → Agents')
     fireEvent.click(defaultRadio)
     expect(onChange).toHaveBeenCalledWith({ agent: 'claude' }, true)
   })

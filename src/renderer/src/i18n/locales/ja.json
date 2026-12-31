@@ -82,9 +82,10 @@
       "usage": "使用状況"
     },
     "agentCatalog": {
-      "defaultsSearchDescription": "Agent のデフォルト、CLI の更新、ローカルでの動作を設定します。",
+      "defaults": "デフォルト設定",
+      "behaviorSearchDescription": "Agent の履歴とローカルでの動作を管理します。",
       "settingsLink": "設定 → エージェントカタログ",
-      "searchDescription": "エージェントをインストールし、起動コマンドをカスタマイズします。"
+      "searchDescription": "デフォルトと CLI 更新の設定、エージェントのインストール、起動コマンドのカスタマイズを行います。"
     },
     "chat": {
       "launch": {
@@ -1580,10 +1581,10 @@
       "memoryAlreadySaved": "その内容はすでにメモリーにあります。",
       "memoryNoFact": "まず言葉を入力してください。",
       "permissionDefaultShort": "デフォルト",
-      "permissionDefaultTooltip": "「設定 → Agent」の設定を使用",
-      "permissionDefaultTooltipOnHost": "{{host}} の「設定 → Agent」の設定を使用",
-      "permissionDefaultTooltipFallback": "「設定 → Agent」の設定を使用します。{{agent}} には {{configured}} がないため、{{mode}} で起動します。",
-      "permissionDefaultTooltipFallbackOnHost": "{{host}} の「設定 → Agent」の設定を使用します。{{agent}} には {{configured}} がないため、{{mode}} で起動します。",
+      "permissionDefaultTooltip": "「設定 → エージェントカタログ」の設定を使用",
+      "permissionDefaultTooltipOnHost": "{{host}} の「設定 → エージェントカタログ」の設定を使用",
+      "permissionDefaultTooltipFallback": "「設定 → エージェントカタログ」の設定を使用します。{{agent}} には {{configured}} がないため、{{mode}} で起動します。",
+      "permissionDefaultTooltipFallbackOnHost": "{{host}} の「設定 → エージェントカタログ」の設定を使用します。{{agent}} には {{configured}} がないため、{{mode}} で起動します。",
       "permissionOwnDescription": "{{agent}} 独自の権限設定を使用します",
       "permissionPinned": "{{name}} は常に {{mode}} で起動します",
       "permissionReset": "デフォルトに戻す",

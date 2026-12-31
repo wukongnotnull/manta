@@ -159,7 +159,7 @@ export function HostAgentLaunchSettings({
   }
   if (read.kind !== 'ready') {
     return (
-      <AgentLaunchDefaultsUnavailable>
+      <AgentLaunchDefaultsUnavailable cliUpdates={view === 'both' ? null : view.cliUpdates}>
         <div
           data-agent-settings-state={read.kind}
           className="space-y-2 text-sm text-muted-foreground"

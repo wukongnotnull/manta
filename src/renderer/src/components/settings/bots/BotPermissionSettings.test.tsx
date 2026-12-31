@@ -63,8 +63,6 @@ function renderWithTooltip(ui: React.ReactNode) {
   return render(<TooltipProvider delayDuration={0}>{ui}</TooltipProvider>)
 }
 
-const openSettingsTarget = vi.fn()
-const openSettingsPage = vi.fn()
 const PAIRED_HOST_ID = toRuntimeExecutionHostId('env1')
 
 function setLocalPermission(
@@ -80,14 +78,11 @@ beforeEach(() => {
   hostOffline.current = false
   hostLabel.current = null
   readHostSettings.mockReset()
-  openSettingsTarget.mockReset()
-  openSettingsPage.mockReset()
+
   setLocalPermission('auto')
   useAppStore.setState({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: hook reads id and createdAt only.
-    runtimeEnvironments: [{ id: 'env1', createdAt: 1 }] as never,
-    openSettingsTarget,
-    openSettingsPage
+    runtimeEnvironments: [{ id: 'env1', createdAt: 1 }] as never
   })
 })
 
@@ -145,7 +140,7 @@ describe('resolveNewChatPermissionForSettings', () => {
 })
 
 describe('BotPermissionSettings', () => {
-  it('follows the local default with a clickable Default badge, tooltip text, and Default row marker', () => {
+  it('follows the local default until the selection changes', () => {
     const bot = makeBot({ agent: 'claude', hostId: 'local' })
     const update = vi.fn(async () => bot)
     renderWithTooltip(
@@ -162,22 +157,6 @@ describe('BotPermissionSettings', () => {
     const autoRow = screen.getByRole('radio', { name: /Approve for me/ })
     expect(autoRow.getAttribute('aria-checked')).toBe('true')
     expect(autoRow.getAttribute('tabindex')).toBe('0')
-
-    // Default badge sits outside role="radio", carries the tooltip text, and opens Settings → Agents.
-    const badge = screen.getByRole('button', { name: 'Default' })
-    expect(badge.closest('[role="radio"]')).toBeNull()
-    expect(badge.getAttribute('aria-description')).toBe('From Settings → Agents')
-    // No separate source line rendered inline under the mode.
-    expect(screen.queryByText('From Settings → Agents')).toBeNull()
-
-    fireEvent.click(badge)
-    expect(update).not.toHaveBeenCalled()
-    expect(openSettingsTarget).toHaveBeenCalledWith({
-      pane: 'agents',
-      repoId: null,
-      hostScope: { kind: 'local' }
-    })
-    expect(openSettingsPage).toHaveBeenCalledTimes(1)
 
     // Arrow key moves selection to next mode in the radiogroup.
     fireEvent.keyDown(autoRow, { key: 'ArrowDown' })
@@ -216,7 +195,7 @@ describe('BotPermissionSettings', () => {
     expect(update).toHaveBeenLastCalledWith({ permissionMode: null })
   })
 
-  it('reads paired host settings (never desktop) and puts fallback details in the Default badge tooltip', async () => {
+  it('uses the paired host permission fallback', async () => {
     setLocalPermission('full-access')
     hostLabel.current = 'studio-mini'
     readHostSettings.mockResolvedValue({
@@ -239,26 +218,6 @@ describe('BotPermissionSettings', () => {
     expect(screen.getByTestId('row-value').textContent).toBe('Default Ask for approval')
     const askRow = screen.getByRole('radio', { name: /Ask for approval/ })
     expect(askRow.getAttribute('aria-checked')).toBe('true')
-
-    const badge = screen.getByRole('button', { name: 'Default' })
-    const expectedTooltip =
-      'From Settings → Agents on studio-mini. Codex has no Accept edits, so it starts in Ask for approval.'
-    expect(badge.getAttribute('aria-description')).toBe(expectedTooltip)
-    // Fallback text is in the tooltip, not a separate inline line.
-    expect(screen.queryByText(expectedTooltip)).toBeNull()
-
-    // Keyboard focus (Tab) opens the tooltip with the fallback text.
-    fireEvent.keyDown(document, { key: 'Tab' })
-    fireEvent.focus(badge)
-    expect(await screen.findByRole('tooltip')).toBeTruthy()
-    expect(screen.getByRole('tooltip').textContent).toBe(expectedTooltip)
-
-    fireEvent.click(badge)
-    expect(openSettingsTarget).toHaveBeenCalledWith({
-      pane: 'agents',
-      repoId: null,
-      hostScope: { kind: 'environment', environmentId: 'env1' }
-    })
   })
 
   it('shows a tagged Own settings row when host uses Own settings and clicking it resets', () => {
@@ -307,7 +266,6 @@ describe('BotPermissionSettings', () => {
     expect(screen.getByTestId('row-value').textContent).toBe('studio-mini offline')
     expect(screen.getByText(/can’t read studio-mini right now/)).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Default' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Settings → Agents' })).toBeNull()
     for (const radio of screen.getAllByRole('radio')) {
       expect(radio.getAttribute('aria-checked')).toBe('false')
     }

@@ -23,21 +23,27 @@ export function AgentLaunchDefaultsGroup({
 }
 
 export function AgentLaunchDefaultsUnavailable({
-  children
+  children,
+  cliUpdates
 }: {
   children: React.ReactNode
+  cliUpdates: React.ReactNode
 }): React.JSX.Element {
   const leadingRow = useContext(AgentLaunchDefaultsLeadingRowContext)
-  if (!leadingRow) {
-    return <>{children}</>
-  }
   return (
-    <NewAgentsGroup>
-      {leadingRow}
-      <div data-settings-row="" className="py-3">
-        {children}
-      </div>
-    </NewAgentsGroup>
+    <>
+      {leadingRow ? (
+        <NewAgentsGroup>
+          {leadingRow}
+          <div data-settings-row="" className="py-3">
+            {children}
+          </div>
+        </NewAgentsGroup>
+      ) : (
+        children
+      )}
+      {cliUpdates}
+    </>
   )
 }
 

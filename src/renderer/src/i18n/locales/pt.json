@@ -2180,9 +2180,10 @@
       "usage": "Uso"
     },
     "agentCatalog": {
-      "defaultsSearchDescription": "Configure os padrões dos agentes, as atualizações da CLI e o comportamento local.",
+      "defaults": "Padrões",
+      "behaviorSearchDescription": "Gerencie o histórico dos agentes e o comportamento local.",
       "settingsLink": "Configurações → Catálogo de agentes",
-      "searchDescription": "Instale agentes e personalize os comandos de inicialização."
+      "searchDescription": "Configure os padrões e as atualizações da CLI, instale agentes e personalize os comandos de inicialização."
     },
     "appearance": {
       "language": {
@@ -3714,10 +3715,10 @@
       "soulDoubleClickHint": "Clique duas vezes para editar",
       "soulEmpty": "Nenhuma instrução ainda. Clique duas vezes ou selecione Editar para escrever.",
       "permissionDefaultShort": "Padrão",
-      "permissionDefaultTooltip": "De Configurações → Agentes",
-      "permissionDefaultTooltipOnHost": "De Configurações → Agentes em {{host}}",
-      "permissionDefaultTooltipFallback": "De Configurações → Agentes. {{agent}} não possui {{configured}}, então inicia em {{mode}}.",
-      "permissionDefaultTooltipFallbackOnHost": "De Configurações → Agentes em {{host}}. {{agent}} não possui {{configured}}, então inicia em {{mode}}.",
+      "permissionDefaultTooltip": "De Configurações → Catálogo de agentes",
+      "permissionDefaultTooltipOnHost": "De Configurações → Catálogo de agentes em {{host}}",
+      "permissionDefaultTooltipFallback": "De Configurações → Catálogo de agentes. {{agent}} não possui {{configured}}, então inicia em {{mode}}.",
+      "permissionDefaultTooltipFallbackOnHost": "De Configurações → Catálogo de agentes em {{host}}. {{agent}} não possui {{configured}}, então inicia em {{mode}}.",
       "permissionOwnDescription": "Usa as configurações de permissão do próprio {{agent}}",
       "permissionPinned": "{{name}} sempre inicia em {{mode}}",
       "permissionReset": "Restaurar padrão",

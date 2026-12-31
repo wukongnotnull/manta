@@ -82,9 +82,10 @@
       "usage": "用量"
     },
     "agentCatalog": {
-      "defaultsSearchDescription": "设置智能体默认值、CLI 更新和本机行为。",
+      "defaults": "默认设置",
+      "behaviorSearchDescription": "管理智能体历史记录和本机行为。",
       "settingsLink": "设置 → 智能体目录",
-      "searchDescription": "安装智能体并自定义启动命令。"
+      "searchDescription": "设置智能体默认值和 CLI 更新，安装智能体并自定义启动命令。"
     },
     "chat": {
       "permissionsAgentsLink": "设置 → 智能体",
@@ -1596,10 +1597,10 @@
       "askRemoveAccess": "移除访问权限前询问",
       "askRemoveAccessDescription": "在与你共享 bot 的人失去访问权限之前进行确认",
       "permissionDefaultShort": "默认",
-      "permissionDefaultTooltip": "来自「设置 → 智能体」",
-      "permissionDefaultTooltipOnHost": "来自 {{host}} 上的「设置 → 智能体」",
-      "permissionDefaultTooltipFallback": "来自「设置 → 智能体」。{{agent}} 不支持 {{configured}}，因此会以 {{mode}} 模式启动。",
-      "permissionDefaultTooltipFallbackOnHost": "来自 {{host}} 上的「设置 → 智能体」。{{agent}} 不支持 {{configured}}，因此会以 {{mode}} 模式启动。",
+      "permissionDefaultTooltip": "来自「设置 → 智能体目录」",
+      "permissionDefaultTooltipOnHost": "来自 {{host}} 上的「设置 → 智能体目录」",
+      "permissionDefaultTooltipFallback": "来自「设置 → 智能体目录」。{{agent}} 不支持 {{configured}}，因此会以 {{mode}} 模式启动。",
+      "permissionDefaultTooltipFallbackOnHost": "来自 {{host}} 上的「设置 → 智能体目录」。{{agent}} 不支持 {{configured}}，因此会以 {{mode}} 模式启动。",
       "permissionOwnDescription": "使用 {{agent}} 自身的权限设置",
       "permissionPinned": "{{name}} 始终以 {{mode}} 模式启动",
       "permissionReset": "重置为默认值",

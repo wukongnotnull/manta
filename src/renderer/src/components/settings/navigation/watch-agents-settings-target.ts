@@ -1,6 +1,7 @@
 import type { MutableRefObject } from 'react'
 import {
   AGENT_SETTINGS_TARGET_WAIT_MS,
+  AGENTS_INSTALLED_SECTION_ID,
   agentSettingsInventoryState,
   isAgentSettingsLayoutPending,
   isAgentSettingsRowId
@@ -88,7 +89,10 @@ export function watchAgentsSettingsDeepLinkTarget(args: {
     if (revealTarget && !isAgentRow) {
       requestSettingsTargetReveal(revealTarget)
     }
-    setHighlightedSettingsTarget({ id: scrollTargetId })
+    // The selected tab already marks a jump to the installed list.
+    if (scrollTargetId !== AGENTS_INSTALLED_SECTION_ID) {
+      setHighlightedSettingsTarget({ id: scrollTargetId })
+    }
     focusRevealedTarget(scrollTargetId)
     if (isAgentRow) {
       scrollSubsectionIntoView(scrollTargetId, container)

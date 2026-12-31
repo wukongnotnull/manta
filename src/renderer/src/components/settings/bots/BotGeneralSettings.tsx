@@ -27,6 +27,7 @@ import {
   SettingsControlsOffContext,
   SettingsInsetGroup
 } from '@/components/bots/settings-view/BotSettingsRows'
+import { AGENT_PERMISSIONS_SECTION_ID } from '../agents/agent-settings-navigation'
 import { openAgentSettingsAction } from '@/components/settings/navigation/open-agent-settings'
 import { useTranslate } from '@/i18n/use-translate'
 import { openBotChat } from '@/lib/bot-catalog'
@@ -149,7 +150,7 @@ export function useBotPermissionRowValue(bot: Bot, computer: string): React.Reac
   )
 }
 
-/** The bot's starting permission for new sessions; follows Settings → Agents unless pinned. */
+/** The bot's starting permission for new sessions; follows the agent catalog defaults unless pinned. */
 export function BotPermissionSettings({
   bot,
   update
@@ -165,7 +166,11 @@ export function BotPermissionSettings({
   const fallbackComputer = useBotComputerName(bot)
   const computer = computerLabel ?? fallbackComputer
   const defaultPermission = useBotDefaultPermission(bot, { readWhenPinned: true })
-  const openAgents = openAgentSettingsAction(botTarget(bot), t, 'agents').onClick
+  const openAgents = openAgentSettingsAction(
+    botTarget(bot),
+    t,
+    AGENT_PERMISSIONS_SECTION_ID
+  ).onClick
   const support = agentChatPermissionModes(bot.agent)
   const asksNoApprovals = chatAsksNoApprovals(bot.agent)
   const saved =
@@ -196,11 +201,11 @@ export function BotPermissionSettings({
   const agentsLink =
     controlsOff || offline ? (
       <span className="whitespace-nowrap">
-        {t('settings.chat.permissionsAgentsLink', 'Settings → Agents')}
+        {t('settings.agentCatalog.settingsLink', 'Settings → Agent catalog')}
       </span>
     ) : (
       <Button variant="link" size="inlineInherit" type="button" onClick={openAgents}>
-        {t('settings.chat.permissionsAgentsLink', 'Settings → Agents')}
+        {t('settings.agentCatalog.settingsLink', 'Settings → Agent catalog')}
       </Button>
     )
 

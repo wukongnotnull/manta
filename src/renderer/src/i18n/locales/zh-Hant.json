@@ -1188,9 +1188,10 @@
       "usage": "用量"
     },
     "agentCatalog": {
-      "defaultsSearchDescription": "設定代理程式預設值、CLI 更新和本機行為。",
+      "defaults": "預設設定",
+      "behaviorSearchDescription": "管理代理程式歷史記錄和本機行為。",
       "settingsLink": "設定 → 代理程式目錄",
-      "searchDescription": "安裝代理程式並自訂啟動命令。"
+      "searchDescription": "設定代理程式預設值和 CLI 更新，安裝代理程式並自訂啟動命令。"
     },
     "chat": {
       "permissionsAgentsLink": "設定 → 代理程式",
@@ -2351,10 +2352,10 @@
       "memoryAlreadySaved": "這條已經在記憶裡了",
       "memoryNoFact": "請先輸入一些文字",
       "permissionDefaultShort": "預設",
-      "permissionDefaultTooltip": "來自「設定 → 代理程式」",
-      "permissionDefaultTooltipOnHost": "來自 {{host}} 上的「設定 → 代理程式」",
-      "permissionDefaultTooltipFallback": "來自「設定 → 代理程式」。{{agent}} 不支援 {{configured}}，因此會以 {{mode}} 模式啟動。",
-      "permissionDefaultTooltipFallbackOnHost": "來自 {{host}} 上的「設定 → 代理程式」。{{agent}} 不支援 {{configured}}，因此會以 {{mode}} 模式啟動。",
+      "permissionDefaultTooltip": "來自「設定 → 代理程式目錄」",
+      "permissionDefaultTooltipOnHost": "來自 {{host}} 上的「設定 → 代理程式目錄」",
+      "permissionDefaultTooltipFallback": "來自「設定 → 代理程式目錄」。{{agent}} 不支援 {{configured}}，因此會以 {{mode}} 模式啟動。",
+      "permissionDefaultTooltipFallbackOnHost": "來自 {{host}} 上的「設定 → 代理程式目錄」。{{agent}} 不支援 {{configured}}，因此會以 {{mode}} 模式啟動。",
       "permissionOwnDescription": "使用 {{agent}} 自身的權限設定",
       "permissionPinned": "{{name}} 一律以 {{mode}} 模式啟動",
       "permissionReset": "重設為預設值",

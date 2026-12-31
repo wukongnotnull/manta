@@ -2294,10 +2294,10 @@
       "description": "Your AI teammate with a name, memory and automations.",
       "slackConnected": "Connected",
       "permissionDefaultShort": "Default",
-      "permissionDefaultTooltip": "From Settings → Agents",
-      "permissionDefaultTooltipOnHost": "From Settings → Agents on {{host}}",
-      "permissionDefaultTooltipFallback": "From Settings → Agents. {{agent}} has no {{configured}}, so it starts in {{mode}}.",
-      "permissionDefaultTooltipFallbackOnHost": "From Settings → Agents on {{host}}. {{agent}} has no {{configured}}, so it starts in {{mode}}.",
+      "permissionDefaultTooltip": "From Settings → Agent catalog",
+      "permissionDefaultTooltipOnHost": "From Settings → Agent catalog on {{host}}",
+      "permissionDefaultTooltipFallback": "From Settings → Agent catalog. {{agent}} has no {{configured}}, so it starts in {{mode}}.",
+      "permissionDefaultTooltipFallbackOnHost": "From Settings → Agent catalog on {{host}}. {{agent}} has no {{configured}}, so it starts in {{mode}}.",
       "permissionOwnDescription": "Uses {{agent}}’s own permission settings",
       "permissionPinned": "{{name}} always starts in {{mode}}",
       "permissionReset": "Reset to default",
@@ -3569,9 +3569,10 @@
       "usage": "Usage"
     },
     "agentCatalog": {
-      "defaultsSearchDescription": "Configure agent defaults, CLI updates, and local behavior.",
+      "defaults": "Defaults",
+      "behaviorSearchDescription": "Manage agent history and local behavior.",
       "settingsLink": "Settings → Agent catalog",
-      "searchDescription": "Install agents and customize launch commands."
+      "searchDescription": "Configure defaults and CLI updates, install agents, and customize launch commands."
     }
   },
   "menu": {

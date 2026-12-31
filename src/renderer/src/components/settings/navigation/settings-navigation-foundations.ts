@@ -9,10 +9,7 @@ import type {
   SettingsNavTarget
 } from '@/components/settings/navigation/settings-navigation-types'
 import type { SettingsDeepLinkTargetWatch } from './settings-deep-link-target-watcher'
-import {
-  AGENTS_INSTALLED_SECTION_ID,
-  isAgentSettingsRowId
-} from '../agents/agent-settings-navigation'
+import { isAgentCatalogTarget } from '../agents/agent-settings-navigation'
 import { botSettingsSectionId } from '../bots/bot-settings-section-ids'
 import {
   cancelSettingsListReveal,
@@ -43,11 +40,7 @@ export function getSettingsSectionId(
       : repoIdToRepresentative.values().next().value
     return firstRepoId ? `repo-${firstRepoId}` : 'general'
   }
-  if (
-    pane === 'agents' &&
-    sectionId &&
-    (isAgentSettingsRowId(sectionId) || sectionId === AGENTS_INSTALLED_SECTION_ID)
-  ) {
+  if (pane === 'agents' && sectionId && isAgentCatalogTarget(sectionId)) {
     return 'agent-catalog'
   }
   return pane

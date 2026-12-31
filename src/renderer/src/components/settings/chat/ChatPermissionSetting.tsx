@@ -1,3 +1,4 @@
+import { AGENT_PERMISSIONS_SECTION_ID } from '../agents/agent-settings-navigation'
 import { useChatPermissionSettings } from './use-chat-permission-settings'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import {
@@ -53,7 +54,13 @@ export function ChatPermissionSetting({
               variant="link"
               size="xs"
               disabled={!supported}
-              onClick={() => openSettingsTarget({ pane: 'agent-catalog', repoId: null })}
+              onClick={() =>
+                openSettingsTarget({
+                  pane: 'agent-catalog',
+                  repoId: null,
+                  sectionId: AGENT_PERMISSIONS_SECTION_ID
+                })
+              }
             >
               {t('settings.agentCatalog.settingsLink', 'Settings → Agent catalog')}
             </Button>

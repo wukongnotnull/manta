@@ -82,9 +82,10 @@
       "usage": "Uso"
     },
     "agentCatalog": {
-      "defaultsSearchDescription": "Configura los valores predeterminados de los agentes, las actualizaciones de la CLI y el comportamiento local.",
+      "defaults": "Predeterminados",
+      "behaviorSearchDescription": "Gestiona el historial de los agentes y su comportamiento local.",
       "settingsLink": "Configuración → Catálogo de agentes",
-      "searchDescription": "Instala agentes y personaliza los comandos de inicio."
+      "searchDescription": "Configura los valores predeterminados y las actualizaciones de la CLI, instala agentes y personaliza los comandos de inicio."
     },
     "chat": {
       "permissionsAgentsLink": "Configuración → Agentes",
@@ -1432,10 +1433,10 @@
       "memoryAlreadySaved": "Ese dato ya está en la memoria.",
       "memoryNoFact": "Escribe algunas palabras primero.",
       "permissionDefaultShort": "Predeterminado",
-      "permissionDefaultTooltip": "De Configuración → Agentes",
-      "permissionDefaultTooltipOnHost": "De Configuración → Agentes en {{host}}",
-      "permissionDefaultTooltipFallback": "De Configuración → Agentes. {{agent}} no tiene {{configured}}, así que se inicia en {{mode}}.",
-      "permissionDefaultTooltipFallbackOnHost": "De Configuración → Agentes en {{host}}. {{agent}} no tiene {{configured}}, así que se inicia en {{mode}}.",
+      "permissionDefaultTooltip": "De Configuración → Catálogo de agentes",
+      "permissionDefaultTooltipOnHost": "De Configuración → Catálogo de agentes en {{host}}",
+      "permissionDefaultTooltipFallback": "De Configuración → Catálogo de agentes. {{agent}} no tiene {{configured}}, así que se inicia en {{mode}}.",
+      "permissionDefaultTooltipFallbackOnHost": "De Configuración → Catálogo de agentes en {{host}}. {{agent}} no tiene {{configured}}, así que se inicia en {{mode}}.",
       "permissionOwnDescription": "Usa la configuración de permisos propia de {{agent}}",
       "permissionPinned": "{{name}} siempre se inicia en {{mode}}",
       "permissionReset": "Restablecer al valor predeterminado",

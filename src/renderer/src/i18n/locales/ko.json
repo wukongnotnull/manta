@@ -82,9 +82,10 @@
       "usage": "사용량"
     },
     "agentCatalog": {
-      "defaultsSearchDescription": "에이전트 기본값, CLI 업데이트 및 로컬 동작을 설정합니다.",
+      "defaults": "기본 설정",
+      "behaviorSearchDescription": "에이전트 기록과 로컬 동작을 관리합니다.",
       "settingsLink": "설정 → 에이전트 목록",
-      "searchDescription": "에이전트를 설치하고 실행 명령을 사용자 지정합니다."
+      "searchDescription": "기본값과 CLI 업데이트를 설정하고 에이전트를 설치하거나 실행 명령을 변경합니다."
     },
     "chat": {
       "permissionsAgentsLink": "설정 → 에이전트",
@@ -1379,10 +1380,10 @@
       "memoryAlreadySaved": "이미 메모리에 있는 내용입니다.",
       "memoryNoFact": "먼저 내용을 입력하세요.",
       "permissionDefaultShort": "기본값",
-      "permissionDefaultTooltip": "설정 → 에이전트에서 가져옴",
-      "permissionDefaultTooltipOnHost": "{{host}}의 설정 → 에이전트에서 가져옴",
-      "permissionDefaultTooltipFallback": "설정 → 에이전트에서 가져옵니다. {{agent}}에 {{configured}} 모드가 없어 {{mode}} 모드로 시작합니다.",
-      "permissionDefaultTooltipFallbackOnHost": "{{host}}의 설정 → 에이전트에서 가져옵니다. {{agent}}에 {{configured}} 모드가 없어 {{mode}} 모드로 시작합니다.",
+      "permissionDefaultTooltip": "설정 → 에이전트 목록에서 가져옴",
+      "permissionDefaultTooltipOnHost": "{{host}}의 설정 → 에이전트 목록에서 가져옴",
+      "permissionDefaultTooltipFallback": "설정 → 에이전트 목록에서 가져옵니다. {{agent}}에 {{configured}} 모드가 없어 {{mode}} 모드로 시작합니다.",
+      "permissionDefaultTooltipFallbackOnHost": "{{host}}의 설정 → 에이전트 목록에서 가져옵니다. {{agent}}에 {{configured}} 모드가 없어 {{mode}} 모드로 시작합니다.",
       "permissionOwnDescription": "{{agent}}의 자체 권한 설정을 사용합니다",
       "permissionPinned": "{{name}}은(는) 항상 {{mode}} 모드로 시작합니다",
       "permissionReset": "기본값으로 재설정",

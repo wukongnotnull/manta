@@ -1,7 +1,7 @@
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
 import { AccountsPane } from '../accounts/AccountsPane'
 import { getProviderAccountsOwnerKey } from '@/runtime/provider-accounts/observations/runtime-provider-accounts-client'
-import { AgentsPane } from '../agents/AgentsPane'
+import { AgentCliUpdatesGroup, AgentsPane } from '../agents/AgentsPane'
 import { AgentLaunchSettingsSection } from '../agents/launch/AgentLaunchSettingsSection'
 import { AgentLaunchDefaultsLeadingRowContext } from '../agents/launch/AgentLaunchDefaultsGroup'
 import { AgentDefaultSurfaceSection } from '../agents/surfaces/AgentDefaultSurfaceSection'
@@ -28,38 +28,23 @@ export function renderAgentsSettingsSection(
       id="agents"
       title={t('auto.components.settings.Settings.8afa676615', 'Agents')}
       description={t(
-        'settings.agentCatalog.defaultsSearchDescription',
-        'Configure agent defaults, CLI updates, and local behavior.'
+        'settings.agentCatalog.behaviorSearchDescription',
+        'Manage agent history and local behavior.'
       )}
       searchEntries={navigation.getSectionSearchEntries('agents')}
     >
       {view.isSectionMounted('agents') ? (
-        <div className="space-y-10">
-          {/* A web page's server is set from a desktop; its caption names "this computer". */}
-          <AgentLaunchDefaultsLeadingRowContext
-            value={
-              model.showDesktopOnlySettings || model.settingsHostScope.target.kind === 'local' ? (
-                <AgentDefaultSurfaceSection
-                  key={runtimeTargetEnvironmentId(model.settingsHostScope.target) ?? 'local'}
-                  settings={model.settings}
-                  hostScope={model.settingsHostScope}
-                />
-              ) : null
-            }
-          >
-            <AgentsPane
-              settings={model.settings}
-              updateSettings={model.updateSettings}
-              hostScope={model.settingsHostScope}
-              showDeleteAgentHistory
-              includeCatalog={false}
-              wslSupportedPlatform={terminal.localWslSupportedPlatform}
-              wslAvailable={terminal.localWindowsRuntimeCapabilities.wslAvailable}
-              wslDistros={terminal.localWindowsRuntimeCapabilities.wslDistros}
-              wslCapabilitiesLoading={terminal.localWindowsRuntimeCapabilities.isLoading}
-            />
-          </AgentLaunchDefaultsLeadingRowContext>
-        </div>
+        <AgentsPane
+          settings={model.settings}
+          updateSettings={model.updateSettings}
+          hostScope={model.settingsHostScope}
+          showDeleteAgentHistory
+          includeLaunchSettings={false}
+          wslSupportedPlatform={terminal.localWslSupportedPlatform}
+          wslAvailable={terminal.localWindowsRuntimeCapabilities.wslAvailable}
+          wslDistros={terminal.localWindowsRuntimeCapabilities.wslDistros}
+          wslCapabilitiesLoading={terminal.localWindowsRuntimeCapabilities.isLoading}
+        />
       ) : null}
     </SettingsSection>
   )
@@ -76,17 +61,36 @@ export function renderAgentCatalogSettingsSection(
       title={t('settings.pages.agentCatalog', 'Agent catalog')}
       description={t(
         'settings.agentCatalog.searchDescription',
-        'Install agents and customize launch commands.'
+        'Configure defaults and CLI updates, install agents, and customize launch commands.'
       )}
       searchEntries={navigation.getSectionSearchEntries('agent-catalog')}
     >
       {view.isSectionMounted('agent-catalog') ? (
-        <AgentLaunchSettingsSection
-          view="catalog"
-          settings={model.settings}
-          updateSettings={model.updateSettings}
-          hostScope={model.settingsHostScope}
-        />
+        <AgentLaunchDefaultsLeadingRowContext
+          value={
+            model.showDesktopOnlySettings || model.settingsHostScope.target.kind === 'local' ? (
+              <AgentDefaultSurfaceSection
+                key={runtimeTargetEnvironmentId(model.settingsHostScope.target) ?? 'local'}
+                settings={model.settings}
+                hostScope={model.settingsHostScope}
+              />
+            ) : null
+          }
+        >
+          <AgentLaunchSettingsSection
+            view={{
+              cliUpdates: (
+                <AgentCliUpdatesGroup
+                  settings={model.settings}
+                  hostScope={model.settingsHostScope}
+                />
+              )
+            }}
+            settings={model.settings}
+            updateSettings={model.updateSettings}
+            hostScope={model.settingsHostScope}
+          />
+        </AgentLaunchDefaultsLeadingRowContext>
       ) : null}
     </SettingsSection>
   )

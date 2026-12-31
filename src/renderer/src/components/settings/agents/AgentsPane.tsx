@@ -1,3 +1,4 @@
+import { AGENT_CLI_UPDATES_SECTION_ID } from './agent-settings-navigation'
 import { useConsentFleet } from './agent-cli-consent-fleet'
 import { BulkCliConsent } from './BulkCliConsent'
 import { Question as CircleHelp, Info, Lock } from '@phosphor-icons/react'
@@ -71,8 +72,8 @@ type AgentsPaneProps = AgentSettingProps & {
   hostScope: SettingsHostScope
   /** Settings > Agents only; the New Workspace composer's Agents dialog leaves out this destructive switch. */
   showDeleteAgentHistory?: boolean
-  /** Settings catalog page owns the installed/available lists; the composer dialog still shows them. */
-  includeCatalog?: boolean
+  /** The workspace dialog also includes the launch settings and CLI updates. */
+  includeLaunchSettings?: boolean
   wslSupportedPlatform?: boolean
   wslAvailable?: boolean
   wslDistros?: string[]
@@ -84,35 +85,25 @@ export function AgentsPane({
   updateSettings,
   hostScope,
   showDeleteAgentHistory = false,
-  includeCatalog = true,
+  includeLaunchSettings = true,
   wslSupportedPlatform,
   wslAvailable,
   wslDistros,
   wslCapabilitiesLoading
 }: AgentsPaneProps): React.JSX.Element {
-  const t = useTranslate()
   return (
     <div className="space-y-10">
-      <AgentLaunchSettingsSection
-        settings={settings}
-        updateSettings={updateSettings}
-        hostScope={hostScope}
-        view={includeCatalog ? 'both' : 'defaults'}
-      />
-      <SettingsGroup>
-        <SearchableSetting
-          className="@container"
-          title={getAgentCliUpdateCheckTitle(t)}
-          description={getAgentCliUpdateCheckDescription(t)}
-          keywords={getAgentCliUpdateCheckSearchKeywords()}
-        >
-          {isPairedWebClientWindow() ? (
-            <AgentCliUpdateCheckSetting settings={settings} />
-          ) : (
-            <MachineUpdates settings={settings} hostScope={hostScope} />
-          )}
-        </SearchableSetting>
-      </SettingsGroup>
+      {includeLaunchSettings && (
+        <>
+          <AgentLaunchSettingsSection
+            settings={settings}
+            updateSettings={updateSettings}
+            hostScope={hostScope}
+            view="both"
+          />
+          <AgentCliUpdatesGroup settings={settings} hostScope={hostScope} />
+        </>
+      )}
       <SettingsGroup>
         <CodexHistorySharingSetting
           settings={settings}
@@ -265,6 +256,30 @@ export function ClaudeSubagentNavigationSetting({
       }
       ariaLabel={title}
     />
+  )
+}
+
+export function AgentCliUpdatesGroup({
+  settings,
+  hostScope
+}: Pick<AgentsPaneProps, 'settings' | 'hostScope'>): React.JSX.Element {
+  const t = useTranslate()
+  return (
+    <SettingsGroup>
+      <SearchableSetting
+        className="@container"
+        id={AGENT_CLI_UPDATES_SECTION_ID}
+        title={getAgentCliUpdateCheckTitle(t)}
+        description={getAgentCliUpdateCheckDescription(t)}
+        keywords={getAgentCliUpdateCheckSearchKeywords()}
+      >
+        {isPairedWebClientWindow() ? (
+          <AgentCliUpdateCheckSetting settings={settings} />
+        ) : (
+          <MachineUpdates settings={settings} hostScope={hostScope} />
+        )}
+      </SearchableSetting>
+    </SettingsGroup>
   )
 }
 

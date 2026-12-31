@@ -711,9 +711,10 @@
       "usage": "Utilisation"
     },
     "agentCatalog": {
-      "defaultsSearchDescription": "Configurer les valeurs par défaut des agents, les mises à jour de la CLI et le comportement local.",
+      "defaults": "Par défaut",
+      "behaviorSearchDescription": "Gérer l’historique des agents et leur comportement local.",
       "settingsLink": "Paramètres → Catalogue d’agents",
-      "searchDescription": "Installer des agents et personnaliser les commandes de lancement."
+      "searchDescription": "Configurer les valeurs par défaut et les mises à jour CLI, installer des agents et personnaliser leurs commandes de lancement."
     },
     "chat": {
       "permissionsAgentsLink": "Paramètres → Agents",
@@ -2061,10 +2062,10 @@
       "composioKey": "Clé Composio",
       "composioKeyDescription": "Tous les bots de cet ordinateur partagent cette clé. Composio conserve vos connexions aux applications.",
       "permissionDefaultShort": "Par défaut",
-      "permissionDefaultTooltip": "Depuis Paramètres → Agents",
-      "permissionDefaultTooltipOnHost": "Depuis Paramètres → Agents sur {{host}}",
-      "permissionDefaultTooltipFallback": "Depuis Paramètres → Agents. Le mode {{configured}} est indisponible pour {{agent}}, qui démarre donc en mode {{mode}}.",
-      "permissionDefaultTooltipFallbackOnHost": "Depuis Paramètres → Agents sur {{host}}. Le mode {{configured}} est indisponible pour {{agent}}, qui démarre donc en mode {{mode}}.",
+      "permissionDefaultTooltip": "Depuis Paramètres → Catalogue d’agents",
+      "permissionDefaultTooltipOnHost": "Depuis Paramètres → Catalogue d’agents sur {{host}}",
+      "permissionDefaultTooltipFallback": "Depuis Paramètres → Catalogue d’agents. Le mode {{configured}} est indisponible pour {{agent}}, qui démarre donc en mode {{mode}}.",
+      "permissionDefaultTooltipFallbackOnHost": "Depuis Paramètres → Catalogue d’agents sur {{host}}. Le mode {{configured}} est indisponible pour {{agent}}, qui démarre donc en mode {{mode}}.",
       "permissionOwnDescription": "Utilise les paramètres d’autorisation propres à {{agent}}",
       "permissionPinned": "{{name}} démarre toujours en mode {{mode}}",
       "permissionReset": "Rétablir la valeur par défaut",

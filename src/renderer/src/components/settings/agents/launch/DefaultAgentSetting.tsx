@@ -13,7 +13,7 @@ import {
   SelectValue
 } from '../../../ui/select'
 import { SettingsRow } from '../../form-controls/SettingsFormControls'
-import { AGENT_DEFAULT_SECTION_ID } from './default-agent-search'
+import { AGENT_DEFAULT_SECTION_ID } from '../agent-settings-navigation'
 import {
   DEFAULT_AGENT_AUTO_VALUE,
   DEFAULT_AGENT_BLANK_VALUE,
