@@ -24,6 +24,7 @@
     "pending": "Loading extensions…",
     "disabled": "This extension is disabled.",
     "needsReview": "Review this extension before opening it.",
+    "workerStopped": "The background process stopped. You can restart the extension from its details page.",
     "unavailable": "This extension tab is unavailable.",
     "manageUnavailable": "Manage extensions",
     "frame": {

@@ -223,8 +223,7 @@ export function registerPluginHandlers(
     return handlePluginPanelStateRequest(
       {
         pluginsDataDir: getPluginsDataDir(pluginService.options.userDataPath),
-        boundWorkspace: (token) =>
-          pluginService.panels.sessionCaller(owner, token)?.extensionTab?.worktreeId,
+        boundWorkspace: (token) => pluginService.panels.sessionCaller(owner, token)?.extensionTab,
         resolveComponentsPanel: (token) => pluginService.panels.componentsPanelPlugin(owner, token)
       },
       args

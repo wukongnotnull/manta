@@ -11,13 +11,15 @@ export type PushChannel = {
 export function acceptsTabEvent(
   tab: ExtensionTabBinding | undefined,
   event: string,
-  data: object
+  data: object,
+  hostId?: string | null
 ): boolean {
   if (!tab || event === 'editor.typography.changed') {
     return true
   }
   return (
     event === 'agent.status.changed' &&
+    (tab.executionHostId ?? 'local') === hostId &&
     !!tab.worktreeId &&
     'workspaceId' in data &&
     data.workspaceId === tab.worktreeId

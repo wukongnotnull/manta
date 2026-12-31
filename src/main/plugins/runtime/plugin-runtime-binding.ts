@@ -3,7 +3,12 @@ import { toWireWorkspaceId } from '../../runtime/session-tabs/person/person-work
 import type { AgentStatusOrchestrationContext } from '../../../shared/agent-status/contracts/agent-status-types'
 import { savedWorkspaceCatalog } from '../../persistence/profile-save-domains'
 import type { PluginAgentStatusChangedPayload } from '../../../shared/plugins/events/plugin-events'
-import { PLUGIN_WORKSPACE_TERMINAL_LIMIT } from '../../../shared/plugins/workers/plugin-host-api-workspace-context'
+import { getConnectionExecutionHostId } from '../../../shared/execution-host/execution-host'
+import {
+  captureExtensionHost,
+  listWorkspaceTerminals,
+  readTabWorkspace
+} from './extension-tab-workspace'
 import type { PluginRuntimeDelegate } from '../workers/host-api/plugin-host-service-bindings'
 import type { PluginService } from '../plugin-service'
 import { installPluginHookRunner } from '../hooks/plugin-hook-participants'
@@ -20,7 +25,6 @@ import type { DispatcherOptions } from '../../runtime/rpc/dispatcher'
 import { DEFAULT_RPC_DISPATCH_CONFIG } from '../../runtime/rpc/methods/eager-rpc-method-registry'
 import type { PluginRuntimeRpc } from '../workers/host-api/plugin-host-runtime-call'
 import {
-  pluginWorkspaceTerminal,
   projectPluginWorkspaceContext,
   terminalForPane,
   type PluginAgentStatusRow,
@@ -29,7 +33,7 @@ import {
 } from '../workers/host-api/plugin-workspace-projection'
 
 type PluginEvents = {
-  emitEvent(event: PluginEventName, payload: unknown): void
+  emitEvent(event: PluginEventName, payload: unknown, hostId?: string | null): void
   /** Whether any approved worker or open panel listens, so unheard events cost nothing. */
   wantsEvent(event: PluginEventName): boolean
   refreshExtensionTabs?(): void
@@ -87,6 +91,10 @@ export function pluginRuntimeDelegate(
   return {
     ...(callRuntime ? { callRuntime } : {}),
     resolveActiveWorktreeContext: (bound) => runtime.resolveActiveWorktreeContext(bound),
+    listPairedExtensionAgents: (hostId, worktreeId) =>
+      runtime.listPairedExtensionAgents?.(hostId, worktreeId) ?? Promise.resolve([]),
+    listPairedExtensionTerminals: (hostId, worktreeId) =>
+      runtime.listPairedExtensionTerminals?.(hostId, worktreeId) ?? Promise.resolve([]),
     listTerminals: (...args) => runtime.listTerminals(...args),
     sendTerminal: (...args) => runtime.sendTerminal(...args),
     dispatchPluginNotification: (input) => runtime.dispatchPluginNotification(input),
@@ -144,18 +152,6 @@ export function bindPluginRuntime(
   return delegate
 }
 
-async function listWorkspaceTerminals(
-  delegate: PluginRuntimeDelegate,
-  worktreeId: string
-): Promise<PluginWorkspaceTerminal[]> {
-  const { terminals } = await delegate.listTerminals(
-    `id:${worktreeId}`,
-    PLUGIN_WORKSPACE_TERMINAL_LIMIT,
-    { includeVisualLayouts: false }
-  )
-  return terminals.map(pluginWorkspaceTerminal)
-}
-
 /**
  * `agent.status.changed` with the pane's `terminalId` and title, in arrival order. The lookup runs
  * only while some plugin listens: events queued behind a slow lookup share one terminal listing per
@@ -164,8 +160,16 @@ async function listWorkspaceTerminals(
 export function createPluginAgentStatusForwarder(
   delegate: PluginRuntimeDelegate,
   events: PluginEvents
-): (project: () => PluginAgentStatusChangedPayload | null, terminalHandle?: string) => void {
-  type Pending = { payload: PluginAgentStatusChangedPayload; terminalHandle?: string }
+): (
+  project: () => PluginAgentStatusChangedPayload | null,
+  terminalHandle?: string,
+  connectionId?: string | null
+) => void {
+  type Pending = {
+    payload: PluginAgentStatusChangedPayload
+    terminalHandle?: string
+    host: ReturnType<typeof captureExtensionHost>
+  }
   const pending: Pending[] = []
   let draining = false
   const drain = async (): Promise<void> => {
@@ -175,7 +179,7 @@ export function createPluginAgentStatusForwarder(
       while (pending.length > 0) {
         const batch = pending.splice(0)
         const lookups = new Map<string, Promise<PluginWorkspaceTerminal[]>>()
-        for (const { payload, terminalHandle } of batch) {
+        for (const { payload, terminalHandle, host } of batch) {
           // Why: each listing refreshes every PTY provider and host. Interest is rechecked here,
           // not only on admission, so a backlog left by a closed panel stops running inventories.
           if (!events.wantsEvent('agent.status.changed')) {
@@ -183,19 +187,24 @@ export function createPluginAgentStatusForwarder(
             return
           }
           const { workspaceId } = payload
-          let lookup = workspaceId ? lookups.get(workspaceId) : undefined
-          if (workspaceId && !lookup) {
-            lookup = listWorkspaceTerminals(delegate, workspaceId).catch(() => [])
-            lookups.set(workspaceId, lookup)
+          const key = JSON.stringify([host?.id, workspaceId])
+          let lookup = lookups.get(key)
+          if (host && workspaceId && !lookup) {
+            lookup = listWorkspaceTerminals(delegate, workspaceId, host.id).catch(() => [])
+            lookups.set(key, lookup)
           }
           const terminals = lookup ? await lookup : []
           const terminal = terminalForPane(terminals, { paneKey: payload.paneKey, terminalHandle })
           try {
-            events.emitEvent('agent.status.changed', {
-              ...payload,
-              ...(terminal ? { terminalId: terminal.id } : {}),
-              ...(terminal?.title ? { title: terminal.title } : {})
-            })
+            events.emitEvent(
+              'agent.status.changed',
+              {
+                ...payload,
+                ...(terminal ? { terminalId: terminal.id } : {}),
+                ...(terminal?.title ? { title: terminal.title } : {})
+              },
+              host?.current() ? host.id : null
+            )
           } catch {
             // Why: one failed delivery must not drop the rest of the batch or strand the queue.
           }
@@ -206,7 +215,7 @@ export function createPluginAgentStatusForwarder(
       draining = false
     }
   }
-  return (project, terminalHandle) => {
+  return (project, terminalHandle, connectionId) => {
     if (!events.wantsEvent('agent.status.changed')) {
       return
     }
@@ -214,7 +223,11 @@ export function createPluginAgentStatusForwarder(
     if (!payload) {
       return
     }
-    pending.push({ payload, terminalHandle })
+    pending.push({
+      payload,
+      terminalHandle,
+      host: captureExtensionHost(getConnectionExecutionHostId(connectionId))
+    })
     if (!draining) {
       draining = true
       void drain()
@@ -233,7 +246,14 @@ export async function readPluginWorkspaceChange(
   change: { context: PluginWorkspaceContext }
   worktreeId: string | null
 }> {
-  const context = await delegate.resolveActiveWorktreeContext(bound).catch(() => null)
+  if (bound) {
+    const snapshot = await readTabWorkspace(delegate, bound)
+    return {
+      change: { context: snapshot?.context ?? null },
+      worktreeId: snapshot?.worktreeId ?? null
+    }
+  }
+  const context = await delegate.resolveActiveWorktreeContext().catch(() => null)
   const terminals = context
     ? await listWorkspaceTerminals(delegate, context.worktreeId).catch(() => [])
     : []

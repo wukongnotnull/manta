@@ -11,6 +11,7 @@ import {
 import { usePluginViewCaptureStore } from '@/store/plugins/capture/plugin-view-capture'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
+import { openExtensionDetails } from '@/components/plugins/state/extension-detail-request'
 import { DOCK_ZONE_IDS, type ChatDockLayout } from './chat-dock-layout-state'
 import { registerExtensionTab, reloadExtensionTab } from './extension-tab-actions'
 import { createNonSecureContextUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
@@ -121,6 +122,10 @@ function MissingTab({ id }: { id: string }) {
     s.plugins.find((e) => e.panels.some((p) => p.tabKey === id))
   )
   const loading = status === 'loading' || status === 'idle'
+  const failedWorker =
+    extension?.status === 'errored' &&
+    extension.execution === 'trusted-worker' &&
+    !extension.blockedByKillList
   return (
     <div
       role="status"
@@ -132,10 +137,25 @@ function MissingTab({ id }: { id: string }) {
           ? t('extensionTabs.disabled', 'This extension is disabled.')
           : extension?.status === 'pending'
             ? t('extensionTabs.needsReview', 'Review this extension before opening it.')
-            : t('extensionTabs.unavailable', 'This extension tab is unavailable.')}
+            : failedWorker
+              ? t(
+                  'extensionTabs.workerStopped',
+                  'The background process stopped. You can restart the extension from its details page.'
+                )
+              : t('extensionTabs.unavailable', 'This extension tab is unavailable.')}
       {!loading && (
-        <Button size="sm" variant="outline" onClick={() => appStoreActions.openPluginsPage()}>
-          {t('extensionTabs.manageUnavailable', 'Manage extensions')}
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() =>
+            failedWorker
+              ? openExtensionDetails({ extensionKey: extension.pluginKey, settings: false })
+              : appStoreActions.openPluginsPage()
+          }
+        >
+          {failedWorker
+            ? t('extensionTabs.details', 'View extension details')
+            : t('extensionTabs.manageUnavailable', 'Manage extensions')}
         </Button>
       )}
     </div>

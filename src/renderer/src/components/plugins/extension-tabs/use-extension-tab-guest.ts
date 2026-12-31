@@ -75,7 +75,7 @@ export function useExtensionTabGuest(
       recordExtensionTabFailure(extensionKey, id, failure)
       detach()
       stopped = true
-      deferred = !visibility.current
+      deferred = !visibility.current && failure !== 'TAB_CRASH_LIMIT'
       setState({ failure })
     }
     async function load(): Promise<void> {
@@ -91,6 +91,7 @@ export function useExtensionTabGuest(
         return
       }
       const request = ++generation
+      let readFailure: TabFailure = 'TAB_LOAD_ERROR'
       const result = await api
         .readPanelEntry({
           pluginKey: extensionKey,
@@ -98,7 +99,13 @@ export function useExtensionTabGuest(
           theme: currentPluginFrameTheme(),
           extensionTab: { executionHostId, instanceId, sessionKey, worktreeId }
         })
-        .catch(() => null)
+        .catch((error: unknown) => {
+          // Electron prefixes the error message with the IPC method.
+          if (error instanceof Error && error.message.endsWith('TAB_ISOLATION_REQUIRED')) {
+            readFailure = 'TAB_ISOLATION_REQUIRED'
+          }
+          return null
+        })
       if (disposed || request !== generation) {
         if (current?.sessionToken !== result?.sessionToken) {
           release(result?.sessionToken)
@@ -106,7 +113,7 @@ export function useExtensionTabGuest(
         return
       }
       if (!result) {
-        fail('TAB_LOAD_ERROR')
+        fail(readFailure)
         return
       }
       const guest = usablePluginFrameGuest(result.guest)

@@ -22,6 +22,7 @@ import type { UISliceGet, UISliceSet } from './ui-slice-contract'
 
 export type ChatDockActions = {
   chatDockLayoutBySessionId: Record<string, ChatDockLayout>
+  receiveChatDockLayout: (sessionKey: string, layout: ChatDockLayout) => void
   openChatDockExtension: (sessionKey: string, id: string, zone?: DockZoneId) => void
   openChatDockKind: (
     sessionKey: string,
@@ -72,6 +73,8 @@ export function createUiDockActions(set: UISliceSet, _get: UISliceGet): ChatDock
   return {
     chatDockLayoutBySessionId: {},
 
+    receiveChatDockLayout: (sessionKey, layout) =>
+      set(transitionDockLayout(sessionKey, () => layout)),
     openChatDockExtension: (sessionKey, id, zone) =>
       set(transitionDockLayout(sessionKey, (layout) => openDockExtensionTab(layout, id, zone))),
 

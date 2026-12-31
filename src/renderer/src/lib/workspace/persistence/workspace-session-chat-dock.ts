@@ -7,7 +7,7 @@ import {
 import { isPluginPanelTabKey } from '../../../../../shared/plugins/frames/plugin-tab-key'
 
 // Old readers discard a whole layout if even one tab kind is unknown.
-function persist(layout: ChatDockLayout): PersistedChatDockLayout {
+export function persistChatDockLayout(layout: ChatDockLayout): PersistedChatDockLayout {
   const zones = { ...layout.zones }
   const extensionTabs: NonNullable<PersistedChatDockLayout['extensionTabs']> = []
   for (const zone of DOCK_ZONE_IDS) {
@@ -34,7 +34,7 @@ function persist(layout: ChatDockLayout): PersistedChatDockLayout {
   return { ...layout, zones, version: 1, ...(extensionTabs.length ? { extensionTabs } : {}) }
 }
 
-function restore({
+export function restoreChatDockLayout({
   version: _version,
   extensionTabs,
   ...layout
@@ -66,7 +66,7 @@ export function buildPersistedChatDockLayouts(
 ): Record<string, PersistedChatDockLayout> | undefined {
   const entries = Object.entries(layouts).filter(([sessionKey]) => sessionKey !== 'new-session')
   return entries.length
-    ? Object.fromEntries(entries.map(([key, layout]) => [key, persist(layout)]))
+    ? Object.fromEntries(entries.map(([key, layout]) => [key, persistChatDockLayout(layout)]))
     : undefined
 }
 
@@ -74,6 +74,6 @@ export function runtimeChatDockLayouts(
   layouts: Record<string, PersistedChatDockLayout> | undefined
 ): Record<string, ChatDockLayout> {
   return Object.fromEntries(
-    Object.entries(layouts ?? {}).map(([key, layout]) => [key, restore(layout)])
+    Object.entries(layouts ?? {}).map(([key, layout]) => [key, restoreChatDockLayout(layout)])
   )
 }

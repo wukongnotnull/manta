@@ -1,6 +1,7 @@
+import type { readTabWorkspace } from '../../runtime/extension-tab-workspace'
 import type { ExtensionTabWorkspace } from '../../../../shared/plugins/frames/extension-tab'
 import { EXTENSION_TAB_HANDLERS } from './extension-tab-methods'
-import { z } from 'zod'
+import { EXTENSION_WORKSPACE_HANDLERS } from './extension-workspace-methods'
 import {
   isPluginHostMethodName,
   PLUGIN_HOST_API,
@@ -8,13 +9,7 @@ import {
   type PluginHostMethodName,
   type PluginJsonValue
 } from '../../../../shared/plugins/workers/plugin-host-api'
-import {
-  projectPluginWorkspaceAgents,
-  pluginFrameWorkspaceContext,
-  projectPluginWorkspaceContext,
-  type PluginAgentStatusRow,
-  type PluginWorkspaceTerminal
-} from './plugin-workspace-projection'
+import type { PluginAgentStatusRow, PluginWorkspaceTerminal } from './plugin-workspace-projection'
 import type { PluginHostCallScope } from './plugin-host-call-scope'
 import type { PluginDataArea } from '../../../../shared/plugins/workers/plugin-panel-bridge-protocol'
 import {
@@ -33,11 +28,7 @@ import { PLUGIN_WORKSPACE_CREATE_HANDLERS } from './plugin-host-workspace-create
 import { PLUGIN_AUTOMATION_HANDLERS } from './plugin-host-automation-bindings'
 import { PLUGIN_AGENT_HISTORY_HANDLERS } from './plugin-host-agent-history-bindings'
 import { PLUGIN_PROJECT_VISIBILITY_HANDLERS } from './plugin-host-project-visibility-binding'
-import {
-  pluginHostRpc as rpc,
-  pluginWorkspaceSelector as workspaceSelector,
-  type PluginRuntimeRpc
-} from './plugin-host-runtime-call'
+import type { PluginRuntimeRpc } from './plugin-host-runtime-call'
 import type { PluginAppearanceService } from '../../appearance/plugin-appearance-service'
 import type { PluginEditorTypographySource } from '../../appearance/plugin-editor-typography'
 import { PluginHostCallError } from './plugin-host-call-scope'
@@ -76,6 +67,7 @@ export type PluginDesktopFrameServices = {
 }
 
 export type PluginHostServices = {
+  readTabWorkspace?(tab: ExtensionTabWorkspace): ReturnType<typeof readTabWorkspace>
   extensionDataDir?: string
   appearance?: PluginAppearanceService | null
   /** This Orca's own editor settings; absent where no profile is loaded (relay conformance). */
@@ -138,7 +130,6 @@ export type PluginHostServices = {
 
 const api = PLUGIN_HOST_API
 
-const worktreeShowAnswer = z.object({ worktree: z.object({ id: z.string() }) })
 const OK = { ok: true } as const
 
 const HANDLERS: Record<PluginHostMethodName, BoundPluginHostMethod> = {
@@ -164,45 +155,7 @@ const HANDLERS: Record<PluginHostMethodName, BoundPluginHostMethod> = {
     }
     return services.editorTypography.read()
   }),
-  'workspace.readContext': bind(
-    api['workspace.readContext'],
-    async (_params, { services, surface, scope }) => {
-      const context = await services.resolveActiveWorktreeContext(scope.extensionTab)
-      // A remote host may be unreachable; its workspace context still exists, so omit only its terminals.
-      const terminals = context
-        ? await services.listWorktreeTerminals(context.worktreeId).catch(() => [])
-        : []
-      const projected = projectPluginWorkspaceContext(context, terminals)
-      return surface === 'worker' ? projected : pluginFrameWorkspaceContext(projected)
-    }
-  ),
-  'agents.list': bind(api['agents.list'], async (params, { services, scope }) => {
-    const worktreeId = params?.workspaceId
-      ? worktreeShowAnswer.parse(
-          await rpc(services)(
-            'worktree.show',
-            { worktree: workspaceSelector(params.workspaceId), matchFolderWorkspaces: true },
-            scope.signal ? { signal: scope.signal } : {}
-          )
-        ).worktree.id
-      : (await services.resolveActiveWorktreeContext(scope.extensionTab))?.worktreeId
-    if (scope.extensionTab && worktreeId && scope.extensionTab.worktreeId !== worktreeId) {
-      throw new PluginHostCallError('not_permitted', 'workspace does not own this tab')
-    }
-    if (!worktreeId) {
-      return { agents: [] }
-    }
-    const terminals = await services.listWorktreeTerminals(worktreeId).catch(() => [])
-    return {
-      agents: projectPluginWorkspaceAgents(
-        worktreeId,
-        terminals,
-        services.listAgentStatuses(),
-        // Only read when the workspace has agents: it reads the orchestration database.
-        () => services.listAgentTaskTitles?.() ?? new Map()
-      )
-    }
-  }),
+  ...EXTENSION_WORKSPACE_HANDLERS,
   'terminal.sendText': bind(api['terminal.sendText'], async (params, { services, scope }) => {
     const context = await services.resolveActiveWorktreeContext()
     if (!context) {

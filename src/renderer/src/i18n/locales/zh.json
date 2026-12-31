@@ -24,6 +24,7 @@
     "pending": "正在加载扩展…",
     "disabled": "此扩展已停用。",
     "needsReview": "打开之前，请先审核此扩展。",
+    "workerStopped": "后台进程已停止。可在扩展详情页重启此扩展。",
     "unavailable": "此扩展标签页当前不可用。",
     "manageUnavailable": "管理扩展",
     "frame": {

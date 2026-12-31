@@ -1,4 +1,5 @@
-import { PLUGIN_WORKSPACE_TERMINAL_LIMIT } from '../../../../shared/plugins/workers/plugin-host-api'
+import type { PairedExtensionAgent } from '../../../runtime/terminal/wait/active-worktree-context-fallback'
+import { listWorkspaceTerminals, readTabWorkspace } from '../../runtime/extension-tab-workspace'
 import type { PluginHostServices, PluginDesktopFrameServices } from './plugin-host-method-bindings'
 import type { PluginPanelBridgeServices } from './plugin-host-panel-method-bindings'
 import type { PluginStatusBarState } from '../../status-bar/plugin-status-bar-state'
@@ -12,11 +13,7 @@ import { pluginSettingDefaults } from '../../../../shared/plugins/contributions/
 import { PluginSecretsStore, pluginSecretsProtection } from '../../storage/plugin-secrets-store'
 import { PluginKvStore } from '../../storage/plugin-storage-store'
 import type { TerminalInputKind } from '../../../../shared/terminal/input/terminal-input-kind'
-import {
-  pluginWorkspaceTerminal,
-  type PluginAgentStatusRow,
-  type PluginListedTerminal
-} from './plugin-workspace-projection'
+import type { PluginAgentStatusRow, PluginListedTerminal } from './plugin-workspace-projection'
 import type { PluginAppearanceService } from '../../appearance/plugin-appearance-service'
 import type { PluginEditorTypographySource } from '../../appearance/plugin-editor-typography'
 
@@ -31,6 +28,8 @@ export type PluginRuntimeDelegate = {
     branch: string
     displayName: string
   } | null>
+  listPairedExtensionAgents?(hostId: string, worktreeId: string): Promise<PairedExtensionAgent[]>
+  listPairedExtensionTerminals?(hostId: string, worktreeId: string): Promise<PluginListedTerminal[]>
   listTerminals(
     worktreeSelector?: string,
     limit?: number,
@@ -97,14 +96,8 @@ export function bindPluginHostServices(input: {
         displayName: context.displayName
       }
     },
-    listWorktreeTerminals: async (worktreeId) => {
-      const result = await delegate.listTerminals(
-        `id:${worktreeId}`,
-        PLUGIN_WORKSPACE_TERMINAL_LIMIT,
-        { includeVisualLayouts: false }
-      )
-      return result.terminals.slice(0, PLUGIN_WORKSPACE_TERMINAL_LIMIT).map(pluginWorkspaceTerminal)
-    },
+    readTabWorkspace: (tab) => readTabWorkspace(delegate, tab),
+    listWorktreeTerminals: (worktreeId) => listWorkspaceTerminals(delegate, worktreeId),
     listAgentStatuses: () => delegate.listAgentStatuses?.() ?? [],
     listAgentTaskTitles: () => {
       try {

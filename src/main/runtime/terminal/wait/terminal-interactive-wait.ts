@@ -20,7 +20,7 @@ import { TERMINAL_INTERACTIVE_WAIT_PROBE_TIMEOUT_MS } from './terminal-interacti
 import { parsePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
 import {
   resolveContextTarget,
-  activeWorkspaceSelectorScopes,
+  resolveCatalogContext,
   resolveRemoteWorkspaceContext,
   type ActiveWorkspaceContext,
   type PairedWorkspaceContextSource
@@ -148,6 +148,14 @@ export abstract class OrcaRuntimeWithGetTerminalInteractiveWait extends OrcaRunt
   /** Paired servers' workspace rows the desktop holds; set while relay hosts are attached. */
   private pairedWorkspaceContexts: PairedWorkspaceContextSource | null = null
 
+  async listPairedExtensionTerminals(hostId: string, worktreeId: string) {
+    return this.pairedWorkspaceContexts?.listPairedExtensionTerminals?.(hostId, worktreeId) ?? []
+  }
+
+  async listPairedExtensionAgents(hostId: string, worktreeId: string) {
+    return this.pairedWorkspaceContexts?.listPairedExtensionAgents?.(hostId, worktreeId) ?? []
+  }
+
   setPairedWorkspaceContextSource(source: PairedWorkspaceContextSource | null): void {
     this.pairedWorkspaceContexts = source
   }
@@ -162,19 +170,11 @@ export abstract class OrcaRuntimeWithGetTerminalInteractiveWait extends OrcaRunt
       return null
     }
     const { worktreeId, hostId } = target
-    for (const scope of activeWorkspaceSelectorScopes(hostId)) {
-      try {
-        const resolved = await this.resolveWorkspaceSelector(`id:${worktreeId}`, scope)
-        return {
-          worktreeId: resolved.id,
-          ...(resolved.identity ? { identityKey: resolved.identity.key } : {}),
-          path: resolved.git.path,
-          branch: resolved.git.branch,
-          displayName: resolved.displayName
-        }
-      } catch {
-        // A remote worktree is not in the local catalog; project what the stored row knows.
-      }
+    const context = await resolveCatalogContext(worktreeId, hostId, !!bound, (selector, scope) =>
+      this.resolveWorkspaceSelector(selector, scope)
+    )
+    if (context) {
+      return context
     }
     return resolveRemoteWorkspaceContext(
       this.store,

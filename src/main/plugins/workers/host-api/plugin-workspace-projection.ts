@@ -40,7 +40,9 @@ export type PluginListedTerminal = Pick<
   RuntimeTerminalSummary,
   'handle' | 'title' | 'paneTitle' | 'recordedPaneKey'
 > &
-  Partial<Pick<RuntimeTerminalSummary, 'tabId' | 'leafId'>>
+  Partial<
+    Pick<RuntimeTerminalSummary, 'tabId' | 'leafId' | 'executionHostId' | 'worktreeId' | 'verdict'>
+  >
 
 export function pluginWorkspaceTerminal(terminal: PluginListedTerminal): PluginWorkspaceTerminal {
   return {

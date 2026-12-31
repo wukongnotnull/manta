@@ -1,3 +1,5 @@
+import type { ResolvedWorktree } from '../../workspaces/catalog/runtime-worktree-path-identity'
+import type { AgentStatusState } from '../../../../shared/agent-status/contracts/agent-status-types'
 import type { ExtensionTabWorkspace } from '../../../../shared/plugins/frames/extension-tab'
 import {
   getRepoExecutionHostId,
@@ -41,18 +43,33 @@ export function activeSessionWorkspaceId(
  * answer: a stale local stamp, e.g. after the repo moved hosts, must not turn into null.
  */
 export function activeWorkspaceSelectorScopes(
-  hostId: ExecutionHostId | undefined
+  hostId: ExecutionHostId | undefined,
+  strict = false
 ): ({ requiredHostId: ExecutionHostId } | undefined)[] {
   if (hostId === undefined) {
     return [undefined]
   }
-  return hostId === LOCAL_EXECUTION_HOST_ID
+  return hostId === LOCAL_EXECUTION_HOST_ID && !strict
     ? [{ requiredHostId: hostId }, undefined]
     : [{ requiredHostId: hostId }]
 }
 
+export type PairedExtensionAgent = {
+  paneKey: string
+  address?: string
+  agentType?: string | null
+  state: AgentStatusState
+  stateStartedAt: number
+  restoredUnconfirmed?: boolean
+}
+
 /** What `MobileRelayHostCatalog.workspaceContext` answers: a paired server's listed workspace. */
 export type PairedWorkspaceContextSource = {
+  listPairedExtensionAgents?(hostId: string, worktreeId: string): Promise<PairedExtensionAgent[]>
+  listPairedExtensionTerminals?(
+    hostId: string,
+    worktreeId: string
+  ): Promise<{ handle: string; title: string | null }[]>
   workspaceContext(
     hostId: ExecutionHostId,
     worktreeId: string
@@ -176,17 +193,40 @@ export function resolveContextTarget(
   bound?: ExtensionTabWorkspace
 ) {
   const worktreeId = bound ? bound.worktreeId : activeSessionWorkspaceId(session)
-  const requestedHost = bound?.executionHostId
-  const hostId = requestedHost
-    ? parseExecutionHostId(requestedHost)?.id
-    : !bound || worktreeId === activeSessionWorkspaceId(session)
-      ? (session?.activeWorkspaceExecutionHostId ?? undefined)
-      : undefined
-  if (requestedHost && !hostId) {
+  const hostId = bound
+    ? parseExecutionHostId(bound.executionHostId ?? LOCAL_EXECUTION_HOST_ID)?.id
+    : (session?.activeWorkspaceExecutionHostId ?? undefined)
+  if (bound && !hostId) {
     return null
   }
   if (!worktreeId) {
     return null
   }
   return { worktreeId, hostId }
+}
+
+export async function resolveCatalogContext(
+  worktreeId: string,
+  hostId: ExecutionHostId | undefined,
+  strict: boolean,
+  resolve: (
+    selector: string,
+    scope?: { requiredHostId: ExecutionHostId }
+  ) => Promise<ResolvedWorktree>
+): Promise<ActiveWorkspaceContext | null> {
+  for (const scope of activeWorkspaceSelectorScopes(hostId, strict)) {
+    try {
+      const resolved = await resolve(`id:${worktreeId}`, scope)
+      return {
+        worktreeId: resolved.id,
+        ...(resolved.identity ? { identityKey: resolved.identity.key } : {}),
+        path: resolved.git.path,
+        branch: resolved.git.branch,
+        displayName: resolved.displayName
+      }
+    } catch {
+      // A remote worktree is not in the local catalog; project what the stored row knows.
+    }
+  }
+  return null
 }

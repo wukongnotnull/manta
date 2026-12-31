@@ -61,12 +61,12 @@ export function registerPluginFrameEntryHandlers(
     await pluginService.whenReady()
     const isolated = isPluginFrameIsolationEnabled(store.getSettings())
     // Why no shell for guests: the guest loads (and main verifies) its own document.
-    if (frame.extensionTab && !isolated) {
-      return null
-    }
     const guest = isolated
       ? await preparePluginFrameGuest(frame.pluginKey, frame.surface, frame.id)
       : undefined
+    if (frame.extensionTab && !guest) {
+      throw new Error('TAB_ISOLATION_REQUIRED')
+    }
     if (isolated && !guest) {
       return null
     }

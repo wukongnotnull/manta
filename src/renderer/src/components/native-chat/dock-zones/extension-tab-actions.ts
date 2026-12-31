@@ -20,6 +20,7 @@ import {
 } from '../../../../../shared/plugins/frames/plugin-tab-key'
 import { extensionTabSourceView, extensionTabTargetSessionKey } from './extension-tab-target'
 import { DOCK_ZONE_IDS, type DockZoneId, type ChatDockLayout } from './chat-dock-layout-state'
+import { syncExtensionTabLayouts } from './extension-tab-window-sync'
 import { recordExtensionTabOpen } from './extension-tab-recents'
 
 const empty = new Set<string>()
@@ -147,6 +148,7 @@ export function ExtensionTabServices(): null {
   const confirm = useConfirmationDialog()
   useEffect(() => {
     ask = confirm
+    const stopLayoutSync = syncExtensionTabLayouts()
     const guard = registerWindowCloseGuard(() =>
       confirmDiscard([...useDirty.getState().values()].reduce((n, ids) => n + ids.size, 0))
     )
@@ -216,6 +218,7 @@ export function ExtensionTabServices(): null {
     })
     return () => {
       ask = undefined
+      stopLayoutSync()
       guard()
       actions?.()
       removed?.()

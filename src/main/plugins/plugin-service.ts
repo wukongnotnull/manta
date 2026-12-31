@@ -284,7 +284,7 @@ export class PluginService {
     const item = this.findApprovedPlugin(key)
     return invokePluginWorkerCommand(key, item, this.workerController, ...args)
   }
-  readonly refreshExtensionTabs = () => this.panelBridge.refreshExtensionTabs()
+  readonly refreshExtensionTabs = (hostId?: string) => this.panelBridge.refreshExtensionTabs(hostId)
 
   wantsEvent(event: PluginEventName): boolean {
     return (
@@ -293,10 +293,10 @@ export class PluginService {
     )
   }
 
-  emitEvent(event: PluginEventName, payload: unknown): void {
+  emitEvent(event: PluginEventName, payload: unknown, hostId?: string | null): void {
     if (this.options.isPluginSystemEnabled() && !this.disposed) {
       deliverPluginEvent({ event, payload, ...this.eventDelivery })
-      this.panelBridge.publishEvent(event, payload)
+      this.panelBridge.publishEvent(event, payload, { hostId })
     }
   }
 

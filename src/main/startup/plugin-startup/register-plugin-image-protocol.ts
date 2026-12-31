@@ -1,4 +1,6 @@
 import { protocol } from 'electron'
+import { toRuntimeExecutionHostId } from '../../../shared/execution-host/execution-host'
+import { onRuntimeEnvironmentStatusPublished } from '../../ipc/runtime-environments/status/runtime-environment-status-owner'
 import type { DesktopCore } from '../../core-desktop/desktop-core'
 import type { Store } from '../../persistence/loading-store/store'
 import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
@@ -104,7 +106,8 @@ export function bindMainProcessPluginRuntimeAndEvents(input: {
     agentHookServer.subscribeEnrichedStatus((enriched) => {
       forwardAgentStatus(
         () => projectPluginAgentStatusChangedPayload(enriched, store),
-        enriched.terminalHandle
+        enriched.terminalHandle,
+        enriched.connectionId
       )
     })
   )
@@ -114,6 +117,24 @@ export function bindMainProcessPluginRuntimeAndEvents(input: {
       events: pluginService,
       onSessionWritten: (listener) => store.onWorkspaceSessionWritten(listener),
       onStateWritten: (listener) => store.onStateWritten(listener)
+    })
+  )
+  const reachable = new Map<string, boolean>()
+  registerRollback(
+    onRuntimeEnvironmentStatusPublished(({ environmentId, verification, retired }) => {
+      if (verification === 'checking' && !retired) {
+        return
+      }
+      const available = verification === 'verified' && !retired
+      const previous = reachable.get(environmentId)
+      if (retired) {
+        reachable.delete(environmentId)
+      } else {
+        reachable.set(environmentId, available)
+      }
+      if (previous !== available) {
+        pluginService.refreshExtensionTabs(toRuntimeExecutionHostId(environmentId))
+      }
     })
   )
   registerRollback(runtime.onWorktreeLifecycle(emitPluginWorktreeLifecycle))

@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import type { ExtensionTabWorkspace } from '../../../../shared/plugins/frames/extension-tab'
 import {
   pluginDeclarativeStoredValueSchema,
   type PluginDeclarativeStoredValue
@@ -15,8 +16,11 @@ import { PluginKvStore } from '../../storage/plugin-storage-store'
  */
 
 /** Workspace ids are paths; a short digest keeps store keys small and path-free. */
-function workspacePrefix(workspace: string): string {
-  return `workspace/${createHash('sha256').update(workspace).digest('hex').slice(0, 16)}/`
+function workspacePrefix(workspace: string, hostId?: string): string {
+  const remote = hostId && hostId !== 'local'
+  const identifier = remote ? JSON.stringify([hostId, workspace]) : workspace
+  const digest = createHash('sha256').update(identifier).digest('hex').slice(0, 16)
+  return remote ? `workspace-host/${digest}/` : `workspace/${digest}/`
 }
 
 function readScope(
@@ -39,7 +43,7 @@ function readScope(
 export function handlePluginPanelStateRequest(
   dependencies: {
     pluginsDataDir: string
-    boundWorkspace?: (token: string) => string | null | undefined
+    boundWorkspace?: (token: string) => ExtensionTabWorkspace | undefined
     /** The plugin behind a live components-panel session of this owner, or null. */
     resolveComponentsPanel: (sessionToken: string) => string | null
   },
@@ -50,10 +54,9 @@ export function handlePluginPanelStateRequest(
     return { ok: false, error: 'malformed panel state request' }
   }
   const request = parsed.data
-  const workspace = dependencies.boundWorkspace?.(request.sessionToken)
-  if (workspace !== undefined) {
-    request.workspace = workspace
-  }
+  const bound = dependencies.boundWorkspace?.(request.sessionToken)
+  const workspace = bound ? bound.worktreeId : request.workspace
+  const scope = workspace ? workspacePrefix(workspace, bound?.executionHostId) : null
   const pluginKey = dependencies.resolveComponentsPanel(request.sessionToken)
   if (!pluginKey) {
     return { ok: false, error: 'invalid panel session' }
@@ -65,18 +68,15 @@ export function handlePluginPanelStateRequest(
       ok: true,
       state: {
         plugin: readScope(all, 'plugin/'),
-        workspace: request.workspace ? readScope(all, workspacePrefix(request.workspace)) : {}
+        workspace: scope ? readScope(all, scope) : {}
       }
     }
   }
   for (const entry of request.entries) {
-    if (entry.scope === 'workspace' && !request.workspace) {
+    if (entry.scope === 'workspace' && !scope) {
       continue
     }
-    const prefix =
-      entry.scope === 'plugin' || !request.workspace
-        ? 'plugin/'
-        : workspacePrefix(request.workspace)
+    const prefix = entry.scope === 'plugin' || !scope ? 'plugin/' : scope
     const written = store.set(`${prefix}${entry.key}`, {
       version: entry.version,
       value: entry.value
