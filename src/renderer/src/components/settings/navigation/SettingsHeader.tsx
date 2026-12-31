@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
-import { ArrowLeft, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../ui/button'
+import { SettingsBackButton } from './SettingsBackButton'
 
 type SettingsHeaderProps = {
   navigationToggle?: ReactNode
@@ -38,7 +39,7 @@ export function SettingsHeader({
 
 export type SettingsContentHeadingProps = {
   title: string
-  back?: { label: string; onBack: () => void }
+  back?: ComponentProps<typeof SettingsBackButton>
 }
 
 export function SettingsContentHeading({
@@ -46,25 +47,11 @@ export function SettingsContentHeading({
   back
 }: SettingsContentHeadingProps): React.JSX.Element {
   return (
-    <div className="flex min-w-0 items-center justify-between gap-3">
+    <div className="flex min-w-0 items-center gap-2">
+      {back ? <SettingsBackButton {...back} /> : null}
       <h2 className="min-w-0 truncate text-sm font-semibold" title={title}>
         {title}
       </h2>
-      {back ? (
-        <Button
-          type="button"
-          variant="ghost"
-          size="toolbar"
-          className="h-auto min-h-7 max-w-1/2 text-muted-foreground"
-          onClick={back.onBack}
-          title={back.label}
-        >
-          <ArrowLeft className="size-3.5" />
-          <span className="line-clamp-2 text-start wrap-anywhere whitespace-normal">
-            {back.label}
-          </span>
-        </Button>
-      ) : null}
     </div>
   )
 }
