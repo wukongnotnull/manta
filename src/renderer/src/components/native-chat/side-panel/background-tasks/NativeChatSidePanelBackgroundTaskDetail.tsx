@@ -49,11 +49,11 @@ export function NativeChatSidePanelBackgroundTaskDetail({
 }) {
   const t = useTranslate()
   const locale = useIntlLocale()
+  const panel = useContext(BackgroundTaskPanelContext)
   const back = useRef<HTMLButtonElement>(null)
   useLayoutEffect(() => {
     back.current?.focus({ preventScroll: true })
-  }, [])
-  const panel = useContext(BackgroundTaskPanelContext)
+  }, [panel?.request])
   const transcript = panel?.transcript
   const stop = panel?.stop
   const stopId = backgroundTaskRowStopId(row, supportsTaskStop)
@@ -63,7 +63,7 @@ export function NativeChatSidePanelBackgroundTaskDetail({
       ? row.providerId
       : undefined
   const output =
-    row.kind !== 'agent' && row.providerId && source
+    row.kind !== 'agent' && (row.providerId || (row.kind === 'command' && view)) && source
       ? workerDockProviderRow(t, row, view, source.sessionId, false)
       : null
   const name = agentChildRowName(row)

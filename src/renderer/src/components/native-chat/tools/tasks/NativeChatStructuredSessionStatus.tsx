@@ -1,4 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { OpenBackgroundTaskContext } from '../../side-panel/background-tasks/native-chat-background-task-transcript'
+import { structuredReadOwnerKey } from '../../session/structured/read/structured-agent-session-read-owner-registry'
+import { workerDockIsAgentKind } from './dock/worker-dock-labels'
 import { useWorkerDockProviderDetails } from './dock/use-worker-dock-provider-details'
 import type { RuntimeClientTarget } from '../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { useNativeChatPinnedWorkerApprovals } from '../../worker-approvals/native-chat-worker-approval-feed'
@@ -149,6 +152,7 @@ export function NativeChatStructuredSessionStatus(props: {
       })),
     [workerIdentities, ownerActionsAvailable]
   )
+  const openTask = useContext(OpenBackgroundTaskContext)
   const providerDetails = useWorkerDockProviderDetails({ sessionId: props.sessionId, target })
   // Other chats rows are read-only counts; with the feed lost they could be stale, so none show.
   const elsewhere = feed.available ? feed.snapshot?.elsewhere : undefined
@@ -226,7 +230,15 @@ export function NativeChatStructuredSessionStatus(props: {
         onStop={stop.onStop}
         currentAgentId={props.currentAgentId ?? null}
         onShowAgent={(providerId) => openNativeChatSubagent(props.paneKey, providerId)}
-        onShowProviderDetails={providerDetails.open}
+        onShowProviderDetails={(row, opener) => {
+          if (!openTask || workerDockIsAgentKind(row.kind)) {
+            providerDetails.open(row, opener)
+            return
+          }
+          expandedDetail.clear()
+          setExpanded(null)
+          openTask({ ownerKey: structuredReadOwnerKey(props.sessionId, target), row })
+        }}
       />
       {providerDetails.dialog}
       {failure ? (

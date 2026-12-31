@@ -6,11 +6,14 @@ import type {
 import type { AgentSessionLatestTurn } from '../../../../../shared/agent-session/agent-session-wire'
 import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
 import { useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { appStoreActions } from '@/store/actions'
 import { NativeChatActivityPanel } from './NativeChatActivityPanel'
 import { useNativeChatActivityOpen } from './native-chat-activity-open'
 import {
   BackgroundTaskPanelContext,
-  type BackgroundTaskPanel
+  OpenBackgroundTaskContext,
+  type BackgroundTaskPanel,
+  type BackgroundTaskRequest
 } from '../side-panel/background-tasks/native-chat-background-task-transcript'
 import { ChatDockSurface } from '../dock-zones/ChatDockSurface'
 import { useReserveCollapsedSidebarHeaderSpace } from '../pane/actions/use-reserve-collapsed-sidebar-header-space'
@@ -66,6 +69,19 @@ export function NativeChatActivityFrame({
   // A side chat drawn in the side panel must not draw that panel again inside itself.
   const embedded = useContext(NativeChatEmbeddedSideChatContext)
   const viewTab = useContext(NativeChatViewTabContext)
+  const sessionKey = viewTab?.conversation
+  const [request, setRequest] = useState<BackgroundTaskRequest | null>(null)
+  const clearRequest = useCallback(() => setRequest(null), [])
+  const openTask = useCallback(
+    (task: BackgroundTaskRequest) => {
+      if (sessionKey) {
+        setRequest(task)
+        appStoreActions.setChatDockExpandedZone(sessionKey, null)
+        appStoreActions.openChatDockKind(sessionKey, 'background-tasks')
+      }
+    },
+    [sessionKey]
+  )
   const reserveCollapsedSidebarHeaderSpace = useReserveCollapsedSidebarHeaderSpace(worktreeId, {
     tabId: viewTab?.tabId
   })
@@ -101,20 +117,22 @@ export function NativeChatActivityFrame({
       ) : null}
     </div>
   )
-  if (!viewTab?.conversation) {
+  if (!sessionKey) {
     return center
   }
   return (
     <NativeChatSideChatSourceContext value={source}>
-      <BackgroundTaskPanelContext value={taskPanel}>
+      <BackgroundTaskPanelContext value={taskPanel && { ...taskPanel, request, clearRequest }}>
         <ChatDockSurface
-          sessionKey={viewTab.conversation}
+          sessionKey={sessionKey}
           worktreeId={worktreeId}
           paneKey={controller.paneKey}
           backgroundTaskInventory={controller.backgroundTaskInventory}
           reserveCollapsedSidebarHeaderSpace={reserveCollapsedSidebarHeaderSpace}
         >
-          {center}
+          <OpenBackgroundTaskContext value={taskPanel && openTask}>
+            {center}
+          </OpenBackgroundTaskContext>
         </ChatDockSurface>
       </BackgroundTaskPanelContext>
     </NativeChatSideChatSourceContext>

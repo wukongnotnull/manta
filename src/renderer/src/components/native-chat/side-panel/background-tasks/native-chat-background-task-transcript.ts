@@ -1,5 +1,6 @@
 import { createContext } from 'react'
 import type { StructuredSessionTaskStop } from '../../tools/tasks/use-structured-session-task-stop'
+import type { WorkerDockRowView } from '../../tools/tasks/dock/WorkerDockRow'
 import type { NativeChatMessageListProps } from '../../native-chat-message-list-props'
 import type { useNativeChatStructuredSessionController } from '../../use-native-chat-structured-session-controller'
 
@@ -27,4 +28,19 @@ export type BackgroundTaskPanel = {
   stop: StructuredSessionTaskStop
 }
 
-export const BackgroundTaskPanelContext = createContext<BackgroundTaskPanel | null>(null)
+export type BackgroundTaskRequest = {
+  ownerKey: string
+  row: WorkerDockRowView
+}
+
+export const OpenBackgroundTaskContext = createContext<
+  ((request: BackgroundTaskRequest) => void) | null
+>(null)
+
+export const BackgroundTaskPanelContext = createContext<
+  | (BackgroundTaskPanel & {
+      request: BackgroundTaskRequest | null
+      clearRequest: () => void
+    })
+  | null
+>(null)

@@ -28,6 +28,18 @@ export function providerRowState(row: AgentChildRowModel): WorkerDockRowView['st
   }
 }
 
+export function workerDockProviderRowId(
+  sessionId: string,
+  row: AgentChildRowModel,
+  view: AgentChildWorkView | undefined
+): string {
+  return JSON.stringify([
+    sessionId,
+    row.kind,
+    view ? `${row.id}:${view.invocation.invocationId}:${view.invocation.generation}` : row.id
+  ])
+}
+
 export function workerDockProviderRow(
   t: Translate,
   row: AgentChildRowModel,
@@ -37,11 +49,7 @@ export function workerDockProviderRow(
 ): WorkerDockRowView {
   const state = providerRowState(row)
   return {
-    id: JSON.stringify([
-      sessionId,
-      row.kind,
-      view ? `${row.id}:${view.invocation.invocationId}:${view.invocation.generation}` : row.id
-    ]),
+    id: workerDockProviderRowId(sessionId, row, view),
     dispatchId: row.id,
     source: sessionId,
     kind: row.kind,

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ListChecks } from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useNow } from '@/lib/window-activity/use-now'
@@ -11,11 +11,13 @@ import {
 import { chatPaneKey } from '../../../../../../shared/agent-session/view/chat-pane-address'
 import { useStructuredSessionChildRowContext } from '@/components/native-chat/tools/tasks/use-structured-session-child-row-context'
 import type { AgentSessionBackgroundTaskState } from '../../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
-import { inventoryRows } from './native-chat-side-panel-background-task-model'
+import { inventoryRows, retainedTaskFailure } from './native-chat-side-panel-background-task-model'
 import { BackgroundTaskRows } from './NativeChatSidePanelBackgroundTaskRows'
 import { NativeChatSidePanelBackgroundTaskDetail } from './NativeChatSidePanelBackgroundTaskDetail'
+import { workerDockProviderRowId } from '../../tools/tasks/dock/worker-dock-provider-row'
+import { BackgroundTaskPanelContext } from './native-chat-background-task-transcript'
 
-type Selection = { rowId: string; key: string }
+type Selection = { rowId: string; key: string; failure?: AgentChildRowModel }
 
 export function NativeChatSidePanelBackgroundTasks({
   paneKey,
@@ -29,8 +31,10 @@ export function NativeChatSidePanelBackgroundTasks({
   const t = useTranslate()
   const locale = useIntlLocale()
   const owner = useNativeChatVisualOwner()
-  const source = inventory && owner && chatPaneKey(owner.sessionId) === paneKey ? owner : null
+  const source = owner && chatPaneKey(owner.sessionId) === paneKey ? owner : null
   const ownerKey = source && structuredReadOwnerKey(source.sessionId, source.target)
+  const panel = useContext(BackgroundTaskPanelContext)
+  const request = panel?.request
   const [selection, setSelection] = useState<Selection | null>(null)
   const list = useRef<HTMLDivElement>(null)
   const returnTo = useRef<Selection | null>(null)
@@ -64,12 +68,33 @@ export function NativeChatSidePanelBackgroundTasks({
   function open(row: AgentChildRowModel) {
     setSelection({ rowId: row.id, key: task(row).key })
   }
-  const row = selection && allRows.find((entry) => entry.id === selection.rowId)
-  const selected = row && task(row)
+  const rowId = request?.row.dispatchId ?? selection?.rowId
+  const failure = request ? retainedTaskFailure(request.row) : selection?.failure
+  const row = failure ?? (rowId && allRows.find((entry) => entry.id === rowId))
+  const selected = row ? task(row) : null
   // Never retarget an open command to a different invocation or host.
-  if (selection && selected?.key !== selection.key) {
+  if (!request && selection && selected?.key !== selection.key) {
     setSelection(null)
   }
+  useLayoutEffect(() => {
+    if (!request || !panel) {
+      return
+    }
+    if (
+      source &&
+      ownerKey === request.ownerKey &&
+      selected &&
+      (failure ||
+        (selected.row.providerId === request.row.providerId &&
+          workerDockProviderRowId(source.sessionId, selected.row, selected.view) ===
+            request.row.id))
+    ) {
+      setSelection({ rowId: selected.row.id, key: selected.key, failure })
+    } else {
+      setSelection(null)
+    }
+    panel.clearRequest()
+  }, [failure, ownerKey, panel, request, selected, source])
   const back = () => {
     returnTo.current = selection
     setSelection(null)
@@ -87,7 +112,7 @@ export function NativeChatSidePanelBackgroundTasks({
       ?.focus({ preventScroll: true })
   }, [selection])
 
-  if (rows.length === 0 && !inventory?.incomplete) {
+  if (!selected && rows.length === 0 && !inventory?.incomplete) {
     return (
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
         <ListChecks className="mb-1.5 size-5 text-chat-hint" />
