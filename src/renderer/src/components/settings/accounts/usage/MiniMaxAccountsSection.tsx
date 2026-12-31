@@ -59,7 +59,6 @@ export function MiniMaxAccountsSection({
       usageOnly
       name="MiniMax"
       limits={miniMaxRateLimits}
-      configured={configured}
       icon={<MiniMaxIcon size={16} />}
       title={t('auto.components.settings.AccountsPane.5d63bbfbec', 'MiniMax')}
       description={t(

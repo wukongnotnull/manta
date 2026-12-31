@@ -22,7 +22,6 @@ export function renderOpenCodeAccountsSection(
       usageOnly
       name="OpenCode Go"
       limits={model.openCodeUsage}
-      configured={Boolean(settings.opencodeSessionCookie || model.openCodeConfigured)}
       icon={<OpenCodeGoIcon size={16} />}
       title={t('auto.components.settings.AccountsPane.4ac10b4d08', 'OpenCode Go')}
       description={t(

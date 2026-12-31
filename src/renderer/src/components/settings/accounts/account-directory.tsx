@@ -1,10 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
-import {
-  CaretRight as ChevronRight,
-  ArrowClockwise as RefreshCw,
-  MagnifyingGlass as Search,
-  X
-} from '@phosphor-icons/react'
+import { ArrowClockwise as RefreshCw, MagnifyingGlass as Search, X } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { ImeInput } from '@/lib/text-input/ime/ime-text-field'
 import { cn } from '@/lib/class-names'
@@ -25,14 +20,11 @@ import { HostAccountSignInPrompt } from './sign-in/HostAccountSignInPrompt'
 import { CodexLoginLinkNotice } from './codex/CodexLoginLinkNotice'
 import type { AccountsPaneSectionModel } from './accounts-pane-types'
 
-function revealHeader(group: HTMLElement | null, focus: boolean) {
+function revealHeader(group: HTMLElement) {
   requestAnimationFrame(() => {
-    const header = group?.querySelector<HTMLButtonElement>('[data-slot="collapsible-trigger"]')
-    if (!header || !group) {
+    const header = group.querySelector<HTMLButtonElement>('[data-slot="collapsible-trigger"]')
+    if (!header) {
       return
-    }
-    if (focus) {
-      header.focus({ preventScroll: true })
     }
     header.scrollIntoView({ block: 'nearest' })
     const transitions = group.parentElement
@@ -69,9 +61,7 @@ export function AccountDirectory({
   const input = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
   const [selection, select] = useState<string | null | undefined>()
-  const [all, setAll] = useState(false)
   const root = useRef<HTMLDivElement>(null)
-  const body = useRef<HTMLDivElement>(null)
   const narrow = useIsNarrowerThan(root, 576)
   const initial =
     model.visibleCodexAccounts.length || !model.visibleClaudeAccounts.length
@@ -80,15 +70,12 @@ export function AccountDirectory({
   const crowded =
     narrow && Math.max(model.visibleCodexAccounts.length, model.visibleClaudeAccounts.length) > 4
   const expanded = selection === undefined ? (crowded ? null : initial) : selection
-  const reveal = (id: string | null, focus = false) => {
+  const reveal = (id: string | null) => {
     const group = id && document.getElementById(id)
-    if (group && group.hasAttribute('data-provider-setup')) {
-      setAll(true)
-    }
     select(id)
     setQuery('')
     if (group) {
-      revealHeader(group, focus)
+      revealHeader(group)
     }
   }
   const revealAddition = (id: string) => {
@@ -243,49 +230,9 @@ export function AccountDirectory({
         </div>
       )}
       <AccountQuery value={filter}>
-        <ProviderDirectory value={{ expanded, reveal, all, searchingSettings, controls }}>
-          <SettingsGroup
-            bodyRef={body}
-            bodyClassName="py-1.5"
-            className="not-has-[[data-provider-result]]:hidden"
-          >
+        <ProviderDirectory value={{ expanded, reveal, searchingSettings, controls }}>
+          <SettingsGroup bodyClassName="py-1.5" className="not-has-[[data-provider-result]]:hidden">
             {children}
-            {!filter && !searchingSettings && (
-              <div className="-mx-2 hidden py-1 [[data-settings-group-body]:has(>[data-provider-setup])>&]:block">
-                <Button
-                  variant="ghost"
-                  size="menu-item"
-                  className="h-10 w-full justify-start"
-                  aria-expanded={all}
-                  onClick={() => {
-                    setAll(!all)
-                    if (!all) {
-                      revealHeader(
-                        body.current?.querySelector<HTMLElement>('[data-provider-setup]') ?? null,
-                        true
-                      )
-                    } else if (
-                      expanded &&
-                      document.getElementById(expanded)?.hasAttribute('data-provider-setup')
-                    ) {
-                      reveal(null)
-                    }
-                  }}
-                >
-                  <span className="flex items-center gap-2">
-                    <span className="flex size-6 items-center justify-center">
-                      <ChevronRight
-                        className={cn(
-                          'size-4 transition-transform duration-150 motion-reduce:transition-none',
-                          all && 'rotate-90'
-                        )}
-                      />
-                    </span>
-                    {t('accounts.directory.more', 'More providers')}
-                  </span>
-                </Button>
-              </div>
-            )}
           </SettingsGroup>
           {filter && (
             <div

@@ -156,7 +156,6 @@ export function CopilotAccountsSection(): React.JSX.Element {
       usageOnly
       name="GitHub Copilot"
       limits={copilotUsage}
-      configured={signedIn}
       icon={<AgentIcon agent="copilot" size={16} />}
       title={t('auto.components.settings.CopilotAccountsSection.title', 'GitHub Copilot')}
       description={t(

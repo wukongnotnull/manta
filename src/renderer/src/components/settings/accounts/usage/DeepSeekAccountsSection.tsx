@@ -90,7 +90,6 @@ export function DeepSeekAccountsSection({
       usageOnly
       name="DeepSeek API"
       limits={deepseekRateLimits}
-      configured={apiKeyConfigured || envKeyConfigured}
       icon={<AgentIcon agent="dsh" size={16} />}
       title={t('auto.components.settings.DeepSeekAccountsSection.title', 'DeepSeek API')}
       description={t(

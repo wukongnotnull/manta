@@ -191,7 +191,6 @@ export function ManagedDataAccountsSection({
       current={
         error && !state ? t('accounts.directory.loadError', 'Could not load accounts') : current
       }
-      configured={accounts.length > 0 || Boolean(error)}
       matches={Boolean(showSystem || showSetup)}
       matchedCount={
         query ? accounts.filter((account) => match(accountSearchText(account))).length : undefined

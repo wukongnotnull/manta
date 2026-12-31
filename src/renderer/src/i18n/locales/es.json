@@ -27594,7 +27594,6 @@
       "keep": "Las sesiones en ejecución permanecen en la cuenta anterior.",
       "loadError": "No se pudieron cargar las cuentas",
       "loading": "Cargando cuentas…",
-      "more": "Más proveedores",
       "multiple": "{{value0}} activas",
       "noWsl": "WSL no está disponible en este host.",
       "order": "Arrastra para definir la prioridad. Aún puedes cambiar a cuentas pausadas manualmente.",

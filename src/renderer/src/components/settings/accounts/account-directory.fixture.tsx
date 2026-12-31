@@ -101,7 +101,6 @@ function makeModel(searchQuery: string): AccountsPaneSectionModel {
     codexAccountUsage: indexAccountUsageObservations(reading('codex', 100, 'work'), [
       { accountId: 'ops', rateLimits: reading('codex', 30, 'ops') }
     ]),
-    openCodeConfigured: true,
     openCodeUsage: {
       ...reading('opencode-go', 0),
       session: null,

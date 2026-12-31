@@ -106,7 +106,6 @@ export function ZcodePlanAccountsSection({
       usageOnly
       name="GLM Coding Plan ZCode"
       limits={usage}
-      configured={apiKeyConfigured}
       icon={<AgentIcon agent="zcode" size={16} />}
       title={t('auto.components.settings.ZcodePlanAccountsSection.title', 'GLM Coding Plan')}
       description={t(

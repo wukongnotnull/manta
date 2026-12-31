@@ -80,7 +80,6 @@ export function GrokAccountsSection(): React.JSX.Element {
       usageOnly
       name="Grok (xAI)"
       limits={grokUsage}
-      configured={signedIn}
       icon={<AgentIcon agent="grok" size={16} />}
       title={t('auto.components.settings.GrokAccountsSection.a1b2c3d4e5', 'Grok (xAI)')}
       description={t(

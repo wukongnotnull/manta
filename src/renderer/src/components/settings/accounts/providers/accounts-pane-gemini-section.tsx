@@ -22,7 +22,6 @@ export function renderGeminiAccountsSection(
       usageOnly
       name="Gemini CLI"
       limits={model.geminiUsage}
-      configured={settings.geminiCliOAuthEnabled}
       icon={<AgentIcon agent="gemini" size={16} />}
       title={t('auto.components.settings.AccountsPane.0c64dc2a64', 'Gemini CLI (legacy)')}
       description={t(

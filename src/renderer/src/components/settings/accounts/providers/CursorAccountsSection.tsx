@@ -124,7 +124,6 @@ export function CursorAccountsSection(): React.JSX.Element {
       usageOnly
       name="Cursor"
       limits={cursorUsage}
-      configured={signedIn}
       icon={<AgentIcon agent="cursor" size={16} />}
       title={t('auto.components.settings.CursorAccountsSection.title', 'Cursor')}
       description={t(

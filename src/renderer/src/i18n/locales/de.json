@@ -28240,7 +28240,6 @@
       "keep": "Laufende Sitzungen bleiben beim vorherigen Konto.",
       "loadError": "Konten konnten nicht geladen werden",
       "loading": "Konten werden geladen…",
-      "more": "Weitere Anbieter",
       "multiple": "{{value0}} aktiv",
       "noWsl": "WSL ist auf diesem Host nicht verfügbar.",
       "order": "Ziehen, um die Priorität festzulegen. Du kannst weiterhin manuell zu pausierten Konten wechseln.",

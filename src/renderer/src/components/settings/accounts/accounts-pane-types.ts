@@ -169,7 +169,6 @@ export type AccountsPaneSectionModel = {
     | null
   geminiUsage?: ProviderRateLimits | null
   openCodeUsage?: ProviderRateLimits | null
-  openCodeConfigured?: boolean
   codexRateLimits: ProviderRateLimits | null
   codexRateLimitTarget: RateLimitRuntimeTarget
   /** Readings by the account slot each one names, never by roster selection. */

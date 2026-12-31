@@ -28762,7 +28762,6 @@
       "keep": "As sessões em execução permanecem na conta anterior.",
       "loadError": "Não foi possível carregar as contas",
       "loading": "Carregando contas…",
-      "more": "Mais provedores",
       "multiple": "{{value0}} ativas",
       "noWsl": "O WSL não está disponível neste host.",
       "order": "Arraste para definir a prioridade. Você ainda pode trocar para contas pausadas manualmente.",

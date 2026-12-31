@@ -172,7 +172,6 @@ export function RemoteCliUsageAccountsSection({
       usageOnly
       name={header.title}
       limits={usage}
-      configured={signedIn}
       icon={<AgentIcon agent={meta.agent} size={16} />}
       title={header.title}
       description={header.description}
