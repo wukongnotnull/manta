@@ -123,6 +123,24 @@ export function openDockKind(
   }
 }
 
+export function openDockExtensionTab(
+  layout: ChatDockLayout,
+  id: string,
+  zone?: DockZoneId
+): ChatDockLayout {
+  const existing = findTabZone(layout, id)
+  const target = zone ?? existing ?? 'side'
+  const next =
+    existing === target
+      ? setDockZoneActive(layout, target, id)
+      : putTab(layout, target, { kind: 'extension', id })
+  const expandedZone = next.expandedZone === target ? target : null
+  if (next.visible && !next.launcherSummoned && expandedZone === next.expandedZone) {
+    return next
+  }
+  return { ...next, visible: true, launcherSummoned: false, expandedZone }
+}
+
 /** Opens a group of singleton kinds in `zone` (default: side) and focuses `activeKind`. */
 export function openDockKinds(
   layout: ChatDockLayout,

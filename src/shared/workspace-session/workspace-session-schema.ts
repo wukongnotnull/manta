@@ -62,6 +62,17 @@ const dockZoneStateSchema = lazyZodSchema(() =>
 const persistedChatDockLayoutSchema = lazyZodSchema(() =>
   z.object({
     version: z.literal(1),
+    extensionTabs: salvagedOptional(
+      'extensionTabs',
+      salvagingArray(
+        z.object({
+          zone: dockZoneIdSchema,
+          index: z.number().int().nonnegative(),
+          id: z.string().min(1).max(1024),
+          active: z.boolean()
+        })
+      )
+    ),
     zones: z.partialRecord(dockZoneIdSchema, dockZoneStateSchema),
     sizes: z.partialRecord(dockZoneIdSchema, z.number().finite().min(0).max(1)),
     expandedZone: dockZoneIdSchema.nullable(),

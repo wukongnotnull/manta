@@ -4,6 +4,7 @@ import {
   closeDockTab,
   closeOtherDockTabs,
   moveDockTab,
+  openDockExtensionTab,
   openDockKind,
   openDockKinds,
   reorderDockTab,
@@ -21,6 +22,7 @@ import type { UISliceGet, UISliceSet } from './ui-slice-contract'
 
 export type ChatDockActions = {
   chatDockLayoutBySessionId: Record<string, ChatDockLayout>
+  openChatDockExtension: (sessionKey: string, id: string, zone?: DockZoneId) => void
   openChatDockKind: (
     sessionKey: string,
     kind: NativeChatSidePanelKind,
@@ -69,6 +71,9 @@ function transitionDockLayout(
 export function createUiDockActions(set: UISliceSet, _get: UISliceGet): ChatDockActions {
   return {
     chatDockLayoutBySessionId: {},
+
+    openChatDockExtension: (sessionKey, id, zone) =>
+      set(transitionDockLayout(sessionKey, (layout) => openDockExtensionTab(layout, id, zone))),
 
     openChatDockKind: (sessionKey, kind, zone, id) =>
       set(transitionDockLayout(sessionKey, (layout) => openDockKind(layout, kind, zone, id))),

@@ -27,7 +27,7 @@ export type DockZoneId = (typeof DOCK_ZONE_IDS)[number]
 export type ChatDockTab = {
   /** Backing record id for terminal/browser; the kind itself for derived kinds. */
   id: string
-  kind: NativeChatSidePanelKind
+  kind: NativeChatSidePanelKind | 'extension'
 }
 
 export type DockZoneState = {
@@ -47,4 +47,7 @@ export type ChatDockLayout = {
   launcherSummoned: boolean
 }
 
-export type PersistedChatDockLayout = ChatDockLayout & { version: 1 }
+export type PersistedChatDockLayout = ChatDockLayout & {
+  version: 1
+  extensionTabs?: { zone: DockZoneId; index: number; id: string; active: boolean }[]
+}
