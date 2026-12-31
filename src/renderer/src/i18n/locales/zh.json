@@ -22944,6 +22944,13 @@
         "percentLabel": "上下文已用 {{percent}}%"
       },
       "dismissDeliveryNotice": "关闭",
+      "selection": {
+        "quote": "引用",
+        "reply": "回复 {{name}}",
+        "send": "发送回复",
+        "add": "添加到输入框",
+        "remove": "移除引用"
+      },
       "addSelectionToChat": "添加到聊天",
       "messageNotSent": "消息未发送",
       "userMessage": {

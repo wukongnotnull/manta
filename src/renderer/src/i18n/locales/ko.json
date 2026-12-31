@@ -22701,6 +22701,13 @@
       },
       "dismissDeliveryNotice": "닫기",
       "editDeliveryNotice": "편집",
+      "selection": {
+        "quote": "인용",
+        "reply": "{{name}}에게 답장",
+        "send": "답장 보내기",
+        "add": "입력창에 추가",
+        "remove": "인용 삭제"
+      },
       "addSelectionToChat": "채팅에 추가",
       "messageNotSent": "메시지가 전송되지 않음",
       "userMessage": {

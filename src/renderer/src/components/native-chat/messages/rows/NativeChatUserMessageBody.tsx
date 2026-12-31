@@ -1,4 +1,6 @@
 // The words of something the person said in the chat: their prompts, and their comments on items.
+import { splitQuotes } from '../../selection-quotes/selection-quote'
+import { SelectionQuoteCard } from '../../selection-quotes/SelectionQuoteCard'
 import type { RuntimeFileOperationArgs } from '@/runtime/files/runtime-file-client-types'
 import { NativeChatMarkdown } from '../../markdown/NativeChatMarkdown'
 import { NativeChatCodeBlock } from '../../markdown/code/NativeChatCodeBlock'
@@ -36,17 +38,25 @@ export function NativeChatUserMessageBody({
         structured={structuredAttachments}
         runtimeContext={runtimeContext}
         stagedScope={stagedScope}
-        renderText={(text) => (
-          <NativeChatMarkdown
-            rowKey={messageId}
-            data-native-chat-find-entry={messageId}
-            content={text}
-            variant="document"
-            slackMentions={drawnMarkdown !== undefined}
-            className="text-sm"
-            renderCodeBlock={NativeChatCodeBlock}
-          />
-        )}
+        renderText={(body) =>
+          splitQuotes(body).map((text, index) =>
+            typeof text !== 'string' ? (
+              <SelectionQuoteCard key={index} quote={text} />
+            ) : !text.trim() ? null : (
+              <div key={index} data-native-chat-quote-source="">
+                <NativeChatMarkdown
+                  rowKey={messageId}
+                  data-native-chat-find-entry={messageId}
+                  content={text}
+                  variant="document"
+                  slackMentions={drawnMarkdown !== undefined}
+                  className="text-sm"
+                  renderCodeBlock={NativeChatCodeBlock}
+                />
+              </div>
+            )
+          )
+        }
       />
     </NativeChatUserMessageFold>
   )

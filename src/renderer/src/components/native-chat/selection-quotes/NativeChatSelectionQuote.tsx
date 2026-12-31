@@ -1,4 +1,5 @@
-import type { RefObject } from 'react'
+import { SelectionActions, SelectionReply } from './SelectionReply'
+import { useState, type RefObject } from 'react'
 import { copySelectedTextFromUserInput } from '@/lib/clipboard/copy-selected-text-from-user-input'
 import { useAppStore } from '../../../store/index'
 import type { NativeChatComposerHandle } from '../composer/native-chat-composer-types'
@@ -7,7 +8,7 @@ import {
   readNativeChatQuotableSelection
 } from '../../../../../shared/native-chat/input/quotes/native-chat-quote-selection'
 import { readNativeChatTranscriptSelection } from './native-chat-transcript-selection'
-import { SelectionAddToChatPopover } from './SelectionAddToChatPopover'
+import { SelectionAddToChatPopover, type QuoteRequest } from './SelectionAddToChatPopover'
 
 function copyTranscriptSelectionOnSelect(root: HTMLElement): void {
   if (!useAppStore.getState().settings?.terminalClipboardOnSelect) {
@@ -21,7 +22,10 @@ function copyTranscriptSelectionOnSelect(root: HTMLElement): void {
 }
 
 /** A box a selection is quoted into: chat's composer, or an item's comment box. */
-export type NativeChatQuoteTarget = Pick<NativeChatComposerHandle, 'acceptsText' | 'appendText'>
+export type NativeChatQuoteTarget = Pick<
+  NativeChatComposerHandle,
+  'acceptsText' | 'appendText' | 'agentLabel' | 'sendQuote'
+>
 
 /** The quote target of a box built on chat's composer. */
 export function composerQuoteTarget(
@@ -36,14 +40,27 @@ export function composerQuoteTarget(
 export function NativeChatSelectionQuote({
   rootRef,
   composerRef,
-  enabled
+  enabled,
+  chat
 }: {
+  chat?: boolean
   rootRef: RefObject<HTMLElement | null>
   composerRef: RefObject<NativeChatQuoteTarget | null>
   enabled: boolean
 }): React.JSX.Element {
+  const [reply, setReply] = useState<QuoteRequest | null>(null)
+  if (reply && chat) {
+    return <SelectionReply request={reply} composerRef={composerRef} close={() => setReply(null)} />
+  }
   return (
     <SelectionAddToChatPopover
+      renderActions={
+        chat
+          ? (request, close) => (
+              <SelectionActions request={request} close={close} reply={() => setReply(request)} />
+            )
+          : undefined
+      }
       rootRef={rootRef}
       enabled={enabled}
       readQuotable={(root) =>

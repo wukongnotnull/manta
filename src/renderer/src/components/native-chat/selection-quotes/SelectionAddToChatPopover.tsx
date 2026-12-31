@@ -10,7 +10,9 @@ import { isSameSelection, readSelectionEnds } from './selection-ends'
 // Why: shown at once, a double-click's action would sit under the pointer and take the third click.
 const DOUBLE_CLICK_SETTLE_MS = 500
 
-type QuoteRequest = {
+export type QuoteRequest = {
+  range: Range
+  messageId: string
   text: string
   anchor: { getBoundingClientRect: () => DOMRect; contextElement?: Element }
 }
@@ -22,12 +24,14 @@ export function SelectionAddToChatPopover({
   rootRef,
   enabled,
   readQuotable,
+  renderActions,
   onSelectionSettled,
   onAdd
 }: {
   rootRef: RefObject<HTMLElement | null>
   enabled: boolean
   readQuotable: (root: HTMLElement) => QuotableSelection | null
+  renderActions?: (request: QuoteRequest, close: () => void) => React.ReactNode
   /** Runs once per changed selection, before the offer is read. */
   onSelectionSettled?: (root: HTMLElement) => void
   /** `button` is where the offer was clicked, for a surface that opens a menu from it. */
@@ -41,6 +45,7 @@ export function SelectionAddToChatPopover({
   const readLatestQuotable = useEffectEvent(readQuotable)
   const settleSelection = useEffectEvent((root: HTMLElement) => onSelectionSettled?.(root))
 
+  const chatActions = Boolean(renderActions)
   useEffect(() => {
     const root = rootRef.current
     if (!enabled || !root) {
@@ -89,12 +94,33 @@ export function SelectionAddToChatPopover({
           return
         }
         const { text, range } = quotable
+        const node = range.commonAncestorContainer
+        const tree = node.getRootNode()
+        const parent =
+          tree instanceof ShadowRoot
+            ? tree.host
+            : node instanceof Element
+              ? node
+              : node.parentElement
+        const source = parent?.closest(
+          '[data-native-chat-message-id],[data-native-chat-find-entry]'
+        )
+        const messageId =
+          source?.getAttribute('data-native-chat-message-id') ??
+          source?.getAttribute('data-native-chat-find-entry') ??
+          ''
+        if (chatActions && (!messageId || parent?.closest('[data-native-chat-root]') !== root)) {
+          show(null)
+          return
+        }
         const held = range.getBoundingClientRect()
         const end = [...range.getClientRects()].at(-1) ?? held
-        const dx = (point?.x ?? end.right) - held.left
-        const dy = (point?.y ?? end.top) - held.top
+        const dx = chatActions ? held.width / 2 : (point?.x ?? end.right) - held.left
+        const dy = chatActions ? 0 : (point?.y ?? end.top) - held.top
         show({
           text,
+          messageId,
+          range: range.cloneRange(),
           anchor: {
             getBoundingClientRect: () => {
               const now = range.getBoundingClientRect()
@@ -142,7 +168,7 @@ export function SelectionAddToChatPopover({
       window.removeEventListener('blur', close)
       removeResizeListener()
     }
-  }, [enabled, rootRef])
+  }, [enabled, rootRef, chatActions])
 
   return (
     <Popover open={request !== null} onOpenChange={(open) => !open && setRequest(null)}>
@@ -150,7 +176,7 @@ export function SelectionAddToChatPopover({
       {request ? (
         <PopoverContent
           ref={contentRef}
-          align="start"
+          align={renderActions ? 'center' : 'start'}
           side="top"
           sideOffset={6}
           collisionPadding={8}
@@ -162,20 +188,24 @@ export function SelectionAddToChatPopover({
           // Never takes focus itself, so it must not keep the composer from taking it.
           data-focus-behavior="page"
         >
-          <div className="p-0.5">
-            <Button
-              variant="ghost"
-              size="xs"
-              onClick={(event) => {
-                // Taken or not (the composer may have locked since), the offer is spent.
-                setRequest(null)
-                onAdd(request.text, event.currentTarget.getBoundingClientRect())
-              }}
-            >
-              <Quote />
-              {t('components.native-chat.addSelectionToChat', 'Add to chat')}
-            </Button>
-          </div>
+          {renderActions ? (
+            renderActions(request, () => setRequest(null))
+          ) : (
+            <div className="p-0.5">
+              <Button
+                variant="ghost"
+                size="xs"
+                onClick={(event) => {
+                  // Taken or not (the composer may have locked since), the offer is spent.
+                  setRequest(null)
+                  onAdd(request.text, event.currentTarget.getBoundingClientRect())
+                }}
+              >
+                <Quote />
+                {t('components.native-chat.addSelectionToChat', 'Add to chat')}
+              </Button>
+            </div>
+          )}
         </PopoverContent>
       ) : null}
     </Popover>

@@ -25095,6 +25095,13 @@
         "noSessionContext": "Nenhum contexto de bate-papo está disponível."
       },
       "dismissDeliveryNotice": "Dispensar",
+      "selection": {
+        "quote": "Citar",
+        "reply": "Responder a {{name}}",
+        "send": "Enviar resposta",
+        "add": "Adicionar à mensagem",
+        "remove": "Remover citação"
+      },
       "addSelectionToChat": "Adicionar ao chat",
       "messageNotSent": "Mensagem não enviada",
       "userMessage": {

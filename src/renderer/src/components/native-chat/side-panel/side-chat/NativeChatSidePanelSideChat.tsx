@@ -1,4 +1,18 @@
-import { Activity, Suspense, useContext, useMemo, useState } from 'react'
+import { NativeChatPromptEditor } from '../../composer/editor/NativeChatPromptEditor'
+import {
+  writeNativeChatComposerText,
+  type NativeChatComposerInput
+} from '../../composer/editor/native-chat-composer-input'
+import {
+  Activity,
+  Suspense,
+  useContext,
+  useMemo,
+  useState,
+  useLayoutEffect,
+  useRef,
+  useSyncExternalStore
+} from 'react'
 import {
   ArrowUp,
   Spinner as Loader2,
@@ -16,8 +30,6 @@ import {
   structuredAgentSessionOwnerForTab,
   structuredAgentSessionTargetForHost
 } from '@/runtime/native-chat/session-ownership/structured-agent-session-owner'
-import type { Tab } from '../../../../../../shared/workspace-layout/tab-groups/tab-types'
-import { isStructuredTab } from '../../../../../../shared/agent-session/view/structured-agent-session-tab'
 import { NativeChatViewTabContext } from '../../pane/ownership/native-chat-view-memory'
 import { NativeChatPaneLifetime } from '../../pane/ownership/native-chat-pane-lifetime'
 import { NativeChatHostOutageOwner } from '../../host-access/native-chat-host-outage-owner'
@@ -30,29 +42,11 @@ import {
 import {
   setNativeChatSideChatLink,
   useNativeChatSideChatLink,
-  type NativeChatSideChatLink
+  findSideChatTab,
+  type SideChatTab
 } from './native-chat-side-chat-links'
 
 const NativeChatView = lazy(() => import('../../NativeChatView'))
-
-type SideChatTab = Tab & {
-  contentType: 'agent-session'
-  agentSessionAgent: NonNullable<Tab['agentSessionAgent']>
-}
-
-function findSideChatTab(
-  tabs: readonly Tab[] | undefined,
-  link: NativeChatSideChatLink
-): SideChatTab | null {
-  const tab = tabs?.find(
-    (entry) =>
-      isStructuredTab(entry) &&
-      entry.entityId === link.sessionId &&
-      (entry.executionHostId === undefined || entry.executionHostId === link.executionHostId)
-  )
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the isStructuredTab and agentSessionAgent checks above narrow the tab to the side-chat shape.
-  return tab && isStructuredTab(tab) && tab.agentSessionAgent ? (tab as SideChatTab) : null
-}
 
 function SideChatEmpty({ title, body }: { title: string; body?: string }): React.JSX.Element {
   return (
@@ -67,7 +61,28 @@ function SideChatEmpty({ title, body }: { title: string; body?: string }): React
 /** Before the first question: the fork doesn't exist yet, so its composer stands in here. */
 function SideChatStart({ source }: { source: NativeChatSideChatSource }): React.JSX.Element {
   const t = useTranslate()
-  const [draft, setDraft] = useState('')
+  const saved = source.question
+  const input = useRef<NativeChatComposerInput>(null)
+  const revision = useSyncExternalStore(saved.subscribe, saved.revision)
+  const [draft, setDraft] = useState(saved.read)
+  useLayoutEffect(() => {
+    if (!revision && !saved.read()) {
+      return
+    }
+    // Tiptap mounts React node views synchronously, after this commit.
+    let active = true
+    queueMicrotask(() => {
+      if (!active || !input.current) {
+        return
+      }
+      const text = saved.read()
+      setDraft(text)
+      writeNativeChatComposerText(input.current, text, text.length)
+    })
+    return () => {
+      active = false
+    }
+  }, [revision, saved])
   const [error, setError] = useState<string | null>(null)
   const { sideChat } = source
   const unavailable = sideChat
@@ -85,6 +100,7 @@ function SideChatStart({ source }: { source: NativeChatSideChatSource }): React.
       if ('refused' in result) {
         setError(result.refused)
       } else if (result.started) {
+        saved.edit('')
         setDraft('')
       }
     })
@@ -113,28 +129,37 @@ function SideChatStart({ source }: { source: NativeChatSideChatSource }): React.
           </p>
         ) : null}
         <div className="flex items-end gap-2 rounded-2xl border border-chat-composer-border bg-chat-composer-surface py-1.5 pr-1.5 pl-3">
-          <textarea
-            rows={1}
-            value={draft}
-            aria-label={t('components.native-chat.sidePanel.sideChatPrompt', 'Side chat prompt')}
-            placeholder={t(
-              'components.native-chat.sidePanel.sideChatPlaceholder',
-              'Ask a quick question'
-            )}
-            className="field-sizing-content max-h-40 min-h-7 min-w-0 flex-1 resize-none border-0 bg-transparent py-1 text-sm leading-5 text-chat-foreground-strong outline-none placeholder:text-chat-hint"
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={(event) => {
-              if (
-                event.key === 'Enter' &&
-                !event.shiftKey &&
-                !event.nativeEvent.isComposing &&
-                event.keyCode !== 229
-              ) {
-                event.preventDefault()
-                send()
-              }
-            }}
-          />
+          <div className="min-w-0 flex-1">
+            <NativeChatPromptEditor
+              inputRef={input}
+              disabled={opening}
+              initialValue=""
+              onSelect={() => {}}
+              aria-label={t('components.native-chat.sidePanel.sideChatPrompt', 'Side chat prompt')}
+              placeholder={t(
+                'components.native-chat.sidePanel.sideChatPlaceholder',
+                'Ask a quick question'
+              )}
+              className="scrollbar-sleek overflow-y-auto max-h-40 min-h-7 min-w-0 flex-1 resize-none border-0 bg-transparent py-1 text-sm leading-5 text-chat-foreground-strong outline-none placeholder:text-chat-hint"
+              onChange={(field) => {
+                saved.edit(field.value)
+                setDraft(field.value)
+              }}
+              onKeyDownCapture={(event) => {
+                if (
+                  event.key === 'Enter' &&
+                  !(event.target instanceof HTMLButtonElement) &&
+                  !event.shiftKey &&
+                  !event.nativeEvent.isComposing &&
+                  event.keyCode !== 229
+                ) {
+                  event.preventDefault()
+                  event.stopPropagation()
+                  send()
+                }
+              }}
+            />
+          </div>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -238,7 +263,11 @@ export function NativeChatSidePanelSideChat({ visible }: { visible: boolean }): 
     )
   }
   if (!tab) {
-    return <SideChatStart key={source.sessionId} source={source} />
+    return (
+      <NativeChatComposerEditorOwner key={source.sessionId}>
+        <SideChatStart source={source} />
+      </NativeChatComposerEditorOwner>
+    )
   }
   const newLabel = t('components.native-chat.sidePanel.newSideChat', 'New side chat')
   return (

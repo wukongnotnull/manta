@@ -250,6 +250,7 @@ export function useNativeChatContextMenu({
       <DropdownMenu open={enabled && state.open && hasItems} onOpenChange={setOpen} modal={false}>
         {/* Mounted here as the menu root adds no DOM; it steps aside while the menu is open. */}
         <NativeChatSelectionQuote
+          chat
           rootRef={rootRef}
           composerRef={composerRef}
           enabled={enabled && !(state.open && hasItems)}

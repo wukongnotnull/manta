@@ -24013,6 +24013,13 @@
       },
       "dismissDeliveryNotice": "關閉",
       "editDeliveryNotice": "編輯",
+      "selection": {
+        "quote": "引用",
+        "reply": "回覆 {{name}}",
+        "send": "傳送回覆",
+        "add": "加入輸入框",
+        "remove": "移除引用"
+      },
       "addSelectionToChat": "新增到聊天",
       "messageNotSent": "訊息未傳送",
       "userMessage": {

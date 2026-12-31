@@ -1,8 +1,10 @@
-import { createContext, useLayoutEffect, useSyncExternalStore } from 'react'
+import { createSideChatQuestion } from './side-chat-question'
+import { createContext, useMemo, useLayoutEffect, useSyncExternalStore } from 'react'
 import type { NativeChatSideChat } from '../../messages/actions/use-native-chat-side-chat'
 
 /** The chat whose side panel this is, and how it starts a side chat. */
 export type NativeChatSideChatSource = {
+  question: ReturnType<typeof createSideChatQuestion>
   sessionId: string
   worktreeId: string | null
   /** Undefined where this chat can't fork. */
@@ -36,8 +38,13 @@ export function useReportNativeChatSideChatSource(
   sessionId: string,
   sideChat: NativeChatSideChat | undefined
 ): void {
+  const owner = useMemo(
+    () => ({ tabId, sessionId, question: createSideChatQuestion() }),
+    [sessionId, tabId]
+  )
   useLayoutEffect(() => {
-    const source = { sessionId, sideChat }
+    const { tabId, sessionId, question } = owner
+    const source = { sessionId, sideChat, question }
     sourcesByTab.set(tabId, source)
     notify()
     return () => {
@@ -46,7 +53,7 @@ export function useReportNativeChatSideChatSource(
         notify()
       }
     }
-  }, [sessionId, sideChat, tabId])
+  }, [owner, sideChat])
 }
 
 export function useNativeChatSideChatSourceForTab(tabId: string | null): ReportedSource | null {

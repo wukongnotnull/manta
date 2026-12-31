@@ -24663,6 +24663,13 @@
       },
       "dismissDeliveryNotice": "Скрыть",
       "editDeliveryNotice": "Изменить",
+      "selection": {
+        "quote": "Цитировать",
+        "reply": "Ответить {{name}}",
+        "send": "Отправить ответ",
+        "add": "Добавить в поле ввода",
+        "remove": "Удалить цитату"
+      },
       "addSelectionToChat": "Добавить в чат",
       "messageNotSent": "Сообщение не отправлено",
       "userMessage": {

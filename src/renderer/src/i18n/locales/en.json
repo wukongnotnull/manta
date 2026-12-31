@@ -24196,6 +24196,13 @@
       },
       "dismissDeliveryNotice": "Dismiss",
       "editDeliveryNotice": "Edit",
+      "selection": {
+        "quote": "Quote",
+        "reply": "Reply to {{name}}",
+        "send": "Send reply",
+        "add": "Add to prompt",
+        "remove": "Remove quote"
+      },
       "addSelectionToChat": "Add to chat",
       "messageNotSent": "Message not sent",
       "userMessage": {

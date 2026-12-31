@@ -1,3 +1,4 @@
+import { NativeChatQuoteNode } from './NativeChatQuoteNode'
 import StarterKit from '@tiptap/starter-kit'
 import type { Extensions } from '@tiptap/react'
 import { translate } from '@/i18n/i18n'
@@ -35,6 +36,7 @@ export function nativeChatPromptExtensions(): Extensions {
       trailingNode: false
     }),
     NativeChatAgentReference,
+    NativeChatQuoteNode,
     ...nativeChatPromptPills,
     NativeChatSideChat.configure({
       placeholder: () =>

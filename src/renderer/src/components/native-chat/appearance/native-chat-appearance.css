@@ -115,7 +115,8 @@
 }
 
 /* On the root only: descendants inherit it as highlight styles, which costs no per-element style work. */
-.native-chat-appearance::selection {
+.native-chat-appearance::selection,
+.native-chat-appearance::highlight(manta-chat-quote) {
   background-color: var(--chat-selection-surface);
   color: var(--chat-selection-foreground, var(--chat-source-foreground));
 }

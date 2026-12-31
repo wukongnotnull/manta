@@ -1,3 +1,4 @@
+import { QUOTE_NODE, splitQuotes } from '../../selection-quotes/selection-quote'
 import type { JSONContent } from '@tiptap/react'
 import type { AgentJournalSkillRef } from '../../../../../../shared/agent-session/journal/agent-session-journal-types'
 import { agentReferenceToken } from '../../../../../../shared/orchestration/mailbox/orchestration-agent-reference'
@@ -78,6 +79,32 @@ export function openingPromptContent(document: JSONContent | undefined, text: st
 }
 
 export function promptTextContent(text: string): JSONContent {
+  if (!text.includes('#manta-quote-')) {
+    return plainContent(text)
+  }
+  const content: JSONContent[] = []
+  const parts = splitQuotes(text)
+  for (const [index, part] of parts.entries()) {
+    if (typeof part !== 'string') {
+      content.push({
+        type: 'paragraph',
+        content: [{ type: QUOTE_NODE, attrs: { token: part.token } }]
+      })
+    } else {
+      const blocks = plainContent(part).content ?? []
+      if (content.length) {
+        blocks.shift()
+      }
+      content.push(...blocks)
+      if (index < parts.length - 1) {
+        content.pop()
+      }
+    }
+  }
+  return { type: 'doc', content }
+}
+
+function plainContent(text: string): JSONContent {
   return promptDocument(text, (line) =>
     splitImageReferences(line).flatMap((part) =>
       typeof part === 'string'

@@ -121,6 +121,8 @@ export type NativeChatComposerProps = {
 }
 
 export type NativeChatComposerHandle = {
+  sendQuote?: (text: string) => Promise<boolean>
+  agentLabel?: string
   resend?: (text: string, imagePaths?: string[]) => boolean
   insertAgentReferences: (references: OrchestrationAgentReference[]) => boolean
   isComposing?: () => boolean

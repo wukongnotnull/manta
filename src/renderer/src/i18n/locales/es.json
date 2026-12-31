@@ -22624,6 +22624,13 @@
       },
       "dismissDeliveryNotice": "Descartar",
       "editDeliveryNotice": "Editar",
+      "selection": {
+        "quote": "Citar",
+        "reply": "Responder a {{name}}",
+        "send": "Enviar respuesta",
+        "add": "Añadir al mensaje",
+        "remove": "Quitar cita"
+      },
       "addSelectionToChat": "Añadir al chat",
       "messageNotSent": "Mensaje no enviado",
       "userMessage": {

@@ -24,10 +24,7 @@ import { useNativeChatFileDrops } from '../attachments/intake/use-native-chat-fi
 import { useNativeChatComposerKeyDown } from './editor/use-native-chat-composer-keydown'
 import { useNativeChatSendLifecycle } from '../session/terminal/send/use-native-chat-send-lifecycle'
 import { useNativeChatComposerSessionOptions } from './controls/use-native-chat-composer-session-options'
-import {
-  useNativeChatDictation,
-  nativeChatDictationFieldProps
-} from './editor/use-native-chat-dictation'
+import * as dictation from './editor/use-native-chat-dictation'
 import { useNativeChatWorktreeSpawnSend } from './submit/spawn-worktree-from-chat-send'
 import { useImeEnterGestureOwnership } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { useNativeChatComposerAppMenuSelection } from './focus/use-native-chat-composer-app-menu-selection'
@@ -186,6 +183,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
     const localHandle = useRef<C.NativeChatComposerHandle>(null)
     const root = useRef<HTMLDivElement>(null)
     const handlePasteEvent = useNativeChatComposerHandle(localHandle, {
+      quoteTransport: editSession || inputOwnedByCard ? null : structuredTransport,
       resend: (text, imagePaths) => !structuredTransport && sendPty({ text, imagePaths }),
       attachmentScopeKey: draftScopeKey,
       acceptsImages: structuredTransport?.acceptsImages !== false,
@@ -363,7 +361,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       flushPendingAttachments: attachments.flushPendingAttachments
     })
 
-    const dict = useNativeChatDictation(textareaRef, disabled)
+    const dict = dictation.useNativeChatDictation(textareaRef, disabled)
     const contextUsage = useNativeChatContextUsageSummary(structuredTransport)
     const hideChrome = Boolean(editSession || launchPrompt || hideWorkspaceFooter)
     const resolvedComposerHeader = useNativeChatComposerHeader({
@@ -396,7 +394,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
             {...{ steerPreview: steerChord.preview, onSteerPreview: steerChord.runPreview }}
             {...{ sessionOptionsSurface: sessionOptions.surface }}
             composerHeader={resolvedComposerHeader}
-            {...{ ...sendButton, ...nativeChatDictationFieldProps(dict), ...draftEvents }}
+            {...{ ...sendButton, ...dictation.nativeChatDictationFieldProps(dict), ...draftEvents }}
             positionTarget={editSession ? undefined : terminalTabId}
             placeholderHint={unavailableHint}
             idleHint={afterStop ? undefined : mentions.hint}

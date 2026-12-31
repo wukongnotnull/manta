@@ -23793,6 +23793,13 @@
         "noSessionContext": "Sohbet bağlamı yok."
       },
       "dismissDeliveryNotice": "Kapat",
+      "selection": {
+        "quote": "Alıntıla",
+        "reply": "{{name}} için yanıt",
+        "send": "Yanıtı gönder",
+        "add": "İsteme ekle",
+        "remove": "Alıntıyı kaldır"
+      },
       "addSelectionToChat": "Sohbete ekle",
       "messageNotSent": "Mesaj gönderilmedi",
       "userMessage": {

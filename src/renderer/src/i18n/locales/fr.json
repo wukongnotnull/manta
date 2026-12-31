@@ -23602,6 +23602,13 @@
       },
       "dismissDeliveryNotice": "Ignorer",
       "editDeliveryNotice": "Modifier",
+      "selection": {
+        "quote": "Citer",
+        "reply": "Répondre à {{name}}",
+        "send": "Envoyer la réponse",
+        "add": "Ajouter au message",
+        "remove": "Retirer la citation"
+      },
       "addSelectionToChat": "Ajouter au chat",
       "messageNotSent": "Message non envoyé",
       "userMessage": {

@@ -1,9 +1,30 @@
+import { isStructuredTab } from '../../../../../../shared/agent-session/view/structured-agent-session-tab'
+import type { Tab } from '../../../../../../shared/workspace-layout/tab-groups/tab-types'
 import { useSyncExternalStore } from 'react'
 import {
   parseExecutionHostId,
   type ExecutionHostId
 } from '../../../../../../shared/execution-host/execution-host'
 import { appStoreActions } from '@/store/actions'
+
+export type SideChatTab = Tab & {
+  contentType: 'agent-session'
+  agentSessionAgent: NonNullable<Tab['agentSessionAgent']>
+}
+
+export function findSideChatTab(
+  tabs: readonly Tab[] | undefined,
+  link: NativeChatSideChatLink
+): SideChatTab | null {
+  const tab = tabs?.find(
+    (entry) =>
+      isStructuredTab(entry) &&
+      entry.entityId === link.sessionId &&
+      (entry.executionHostId === undefined || entry.executionHostId === link.executionHostId)
+  )
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the isStructuredTab and agentSessionAgent checks above narrow the tab to the side-chat shape.
+  return tab && isStructuredTab(tab) && tab.agentSessionAgent ? (tab as SideChatTab) : null
+}
 
 /** The fork a chat's side chat lives in. */
 export type NativeChatSideChatLink = { sessionId: string; executionHostId: ExecutionHostId }

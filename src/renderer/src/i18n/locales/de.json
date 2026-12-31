@@ -23809,6 +23809,13 @@
       },
       "dismissDeliveryNotice": "Ausblenden",
       "editDeliveryNotice": "Bearbeiten",
+      "selection": {
+        "quote": "Zitieren",
+        "reply": "Antwort an {{name}}",
+        "send": "Antwort senden",
+        "add": "Zur Eingabe hinzufügen",
+        "remove": "Zitat entfernen"
+      },
       "addSelectionToChat": "Zum Chat hinzufügen",
       "messageNotSent": "Nachricht nicht gesendet",
       "userMessage": {

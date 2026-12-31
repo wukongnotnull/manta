@@ -22686,6 +22686,13 @@
       },
       "dismissDeliveryNotice": "閉じる",
       "editDeliveryNotice": "編集",
+      "selection": {
+        "quote": "引用",
+        "reply": "{{name}} に返信",
+        "send": "返信を送信",
+        "add": "入力欄に追加",
+        "remove": "引用を削除"
+      },
       "addSelectionToChat": "チャットに追加",
       "messageNotSent": "メッセージは送信されませんでした",
       "userMessage": {
