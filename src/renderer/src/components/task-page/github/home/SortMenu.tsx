@@ -62,7 +62,7 @@ export function SortMenu({
         {/* oxlint-disable-next-line manta/shared-controls -- compact segmented-row trigger */}
         <button
           type="button"
-          className="flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 text-[12px] text-muted-foreground hover:bg-accent/60"
+          className="flex cursor-pointer items-center gap-1 rounded-md h-6 px-2 text-[11.5px] leading-normal text-muted-foreground hover:bg-accent/60"
         >
           {field === 'created'
             ? directions[order]
@@ -79,7 +79,7 @@ export function SortMenu({
                     ? t('tasksUi.most', 'Most reactions')
                     : t('tasksUi.least', 'Least reactions')
                   : fields[field]}{' '}
-          <CaretDown className="size-2.5" />
+          <CaretDown className="size-[9px]" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-48">

@@ -32,18 +32,16 @@ export function Pill({
       aria-pressed={radioTab == null ? active : undefined}
       onClick={onClick}
       className={cn(
-        'h-[26px] max-w-full truncate cursor-pointer rounded-full px-[11px] text-[12px] transition-colors focus-visible:shadow-control-focus focus-visible:outline-none',
+        'h-[26px] max-w-full truncate cursor-pointer rounded-full px-[11px] text-[12px] leading-normal font-medium transition-colors focus-visible:shadow-control-focus focus-visible:outline-none',
         active
-          ? 'bg-card font-medium text-foreground shadow-sm'
+          ? 'bg-card text-foreground shadow-sm'
           : 'bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground'
       )}
     >
       {label}
       {count != null ? (
-        <span
-          className={cn('tabular-nums', active ? 'text-foreground/70' : 'text-muted-foreground')}
-        >
-          {' '}
+        <span className={cn('tabular-nums text-muted-foreground', radioTab != null && 'ml-1.5')}>
+          {radioTab == null && ' '}
           {count.toLocaleString(intlLocale)}
         </span>
       ) : null}
@@ -61,8 +59,13 @@ export function PillRow({
   radio?: boolean
 }): React.JSX.Element {
   return (
-    <div className="flex items-start gap-3">
-      <span className="w-[52px] whitespace-nowrap shrink-0 pt-1.5 text-[11.5px] font-medium text-muted-foreground">
+    <div className={cn('flex gap-3', radio ? 'items-center' : 'items-start')}>
+      <span
+        className={cn(
+          'w-[52px] whitespace-nowrap shrink-0 text-[11.5px] leading-normal font-medium text-muted-foreground',
+          !radio && 'pt-1.5'
+        )}
+      >
         {label}
       </span>
       <div
@@ -82,7 +85,7 @@ export function PillRow({
               }
             : undefined
         }
-        className="flex min-w-0 flex-wrap items-center gap-y-1 rounded-2xl bg-muted p-[3px]"
+        className="flex min-w-0 flex-wrap items-center gap-x-0.5 gap-y-1 rounded-2xl bg-muted p-[3px]"
       >
         {children}
       </div>
@@ -103,25 +106,25 @@ export function FacetSelect({
 }): React.JSX.Element {
   if (options.length === 0) {
     return (
-      <span className="flex items-center gap-1 px-1 text-[12px] text-muted-foreground/70">
+      <span className="flex items-center gap-1 px-2 text-[12px] leading-normal text-muted-foreground">
         {label}
-        <ChevronDown className="size-2.5" />
+        <ChevronDown className="size-[9px]" />
       </span>
     )
   }
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        {/* oxlint-disable-next-line manta/shared-controls -- the 12px facet trigger with a 10px chevron matches the prototype's filter row, below shared control sizes. */}
+        {/* oxlint-disable-next-line manta/shared-controls -- the 11.5px facet trigger with a 9px chevron matches the prototype's filter row, below shared control sizes. */}
         <button
           type="button"
           className={cn(
-            'flex cursor-pointer items-center gap-1 rounded-md border-0 bg-transparent px-1.5 py-1 text-[12px] transition-colors hover:bg-accent/60',
+            'flex cursor-pointer items-center gap-1 rounded-md border-0 bg-transparent h-6 px-2 text-[11.5px] leading-normal transition-colors hover:bg-accent/60',
             value ? 'font-medium text-foreground' : 'text-muted-foreground'
           )}
         >
           {value ? `${label}: ${value}` : label}
-          <ChevronDown className="size-2.5" />
+          <ChevronDown className="size-[9px]" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

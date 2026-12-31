@@ -202,7 +202,7 @@ export function GitHubTypeSituation({
             }
           }}
         >
-          <Search className="pointer-events-none mx-0.5 size-3.5 shrink-0 text-muted-foreground" />
+          <Search className="pointer-events-none mx-0.5 size-[13px] shrink-0 text-muted-foreground" />
           {chips.map((chip) => (
             <span
               key={`${chip.qual}:${chip.value}`}
@@ -226,7 +226,7 @@ export function GitHubTypeSituation({
           <input
             ref={inputRef}
             type="text"
-            className="min-w-[110px] flex-1 border-0 bg-transparent px-0.5 py-[2px] text-[12.5px] text-foreground outline-none placeholder:text-muted-foreground"
+            className="min-w-[110px] flex-1 border-0 bg-transparent px-0.5 py-[2px] text-[12.5px] leading-normal text-foreground outline-none placeholder:text-muted-foreground"
             placeholder={t(
               'auto.components.TaskPage.typeSearch.placeholder',
               'Search title or number'
@@ -281,7 +281,10 @@ export function GitHubTypeSituation({
           ) : null}
         </div>
         {data && (
-          <span role="status" className="text-[12px] text-muted-foreground tabular-nums">
+          <span
+            role="status"
+            className="text-[12px] leading-normal text-muted-foreground tabular-nums"
+          >
             {data.rows.length !== pool.length &&
               t('tasksUi.matches', '{{total}} matches · ', { total: data.rows.length })}
             {t('tasksUi.loaded', '{{loaded}} loaded locally · {{total}} in repositories', {

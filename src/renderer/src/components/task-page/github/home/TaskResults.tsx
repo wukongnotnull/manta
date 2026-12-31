@@ -113,7 +113,7 @@ export function TaskResults({
         <Button
           size="sm"
           variant="ghost"
-          className="w-full justify-start text-xs text-muted-foreground"
+          className="h-[30px] w-full justify-start gap-1.5 rounded-lg px-3 py-1.5 text-xs leading-normal font-normal text-muted-foreground tabular-nums"
           onClick={expand}
         >
           {t('tasksUi.expand', 'Show {{total}} more', { total: hidden })}

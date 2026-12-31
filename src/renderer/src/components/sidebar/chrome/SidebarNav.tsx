@@ -125,10 +125,10 @@ const SidebarNav = React.memo(function SidebarNav({
 
   return (
     <div
-      className="flex flex-col gap-0.5 px-2.5 pt-2.5 pb-1.5"
+      className="flex flex-col gap-0.5 px-2.5 pb-1.5"
       data-contextual-tour-target="sidebar-navigation"
     >
-      <div className={cn('relative', !newSessionOnly && 'mb-1')}>
+      <div className="relative">
         {/* oxlint-disable-next-line manta/shared-controls -- sidebar nav rows are composite rows (icon, label, absolute trailing hover controls) using the sidebarNavigation row chrome, not shared button treatments. */}
         <button
           type="button"

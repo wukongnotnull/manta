@@ -135,7 +135,7 @@ export function GitHubTasksHome({
     >
       <div className={cn('mx-auto', tab !== 'boards' && 'max-w-[1000px]')}>
         <div className="mt-0 mb-1 flex items-center gap-3 @max-[30rem]/rail-page:gap-1">
-          <h1 className="font-prose text-[26px] font-medium text-foreground">
+          <h1 className="font-prose text-[26px] leading-normal font-medium text-foreground">
             {t('worktreeJumpPalette.tasksHeader', 'Tasks')}
           </h1>
           <TaskPageSourceBar model={model} />
@@ -220,7 +220,7 @@ export function GitHubTasksHome({
               aria-current={tab === item.id ? 'page' : undefined}
               onClick={() => selectTab(item.id)}
               className={cn(
-                'relative flex cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent pt-1 pb-2 text-[13.5px] transition-colors',
+                'relative flex cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent pt-1 pb-2 text-[13.5px] leading-normal transition-colors',
                 tab === item.id
                   ? 'font-medium text-foreground'
                   : 'text-muted-foreground hover:text-foreground/80'
@@ -228,7 +228,7 @@ export function GitHubTasksHome({
             >
               {item.label}
               {item.badge != null && item.badge > 0 ? (
-                <span className="rounded-full bg-card px-1.5 py-0.5 text-[11px] text-muted-foreground tabular-nums">
+                <span className="rounded-full bg-card px-1.5 py-0.5 text-[11px] leading-normal text-muted-foreground tabular-nums">
                   {item.badge.toLocaleString(intlLocale)}
                 </span>
               ) : null}

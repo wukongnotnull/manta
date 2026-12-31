@@ -7,6 +7,7 @@ import type { OverviewLoader } from './use-task-overview'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { GitHubInbox } from './GitHubInbox'
+import { TaskPageListChrome } from '../../ListChrome'
 import { TypeRow } from './TypeRow'
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
 import type { GitHubWorkItem } from '../../../../../../shared/github/work-items/work-item-types'
@@ -219,6 +220,7 @@ function SampleTasks({ issues = false }: { issues?: boolean }) {
   } as unknown as TaskPageComposerActionsModel
   return (
     <div className="@container/rail-page bg-background text-foreground">
+      <TaskPageListChrome model={sample} />
       <GitHubTasksHome
         loadOverview={sampleOverview}
         model={sample}

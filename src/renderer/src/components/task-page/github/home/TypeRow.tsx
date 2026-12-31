@@ -41,10 +41,12 @@ export function TypeRow({
           {item.state === 'merged' ? <GitMerge className="size-3" /> : <Check className="size-3" />}
         </span>
       ) : null}
-      <span className="shrink-0 font-mono text-[12px] text-muted-foreground">#{item.number}</span>
+      <span className="shrink-0 font-mono text-[12px] leading-normal text-muted-foreground">
+        #{item.number}
+      </span>
       <span
         className={cn(
-          'min-w-0 flex-1 truncate text-[13px]',
+          'min-w-0 flex-1 truncate text-[13px] leading-normal',
           closed ? 'text-foreground/70' : 'text-foreground'
         )}
       >
@@ -64,11 +66,11 @@ export function TypeRow({
         <TaskLabel key={label} label={label} color={item.labelColors?.[label]} dense />
       ))}
       {item.author ? (
-        <span className="hidden shrink-0 text-[11px] text-muted-foreground @min-[40rem]/rail-page:inline">
+        <span className="hidden shrink-0 text-[11px] leading-normal text-muted-foreground @min-[40rem]/rail-page:inline">
           @{item.author}
         </span>
       ) : null}
-      <span className="shrink-0 @max-[36rem]/rail-page:hidden text-[11px] text-muted-foreground">
+      <span className="shrink-0 @max-[36rem]/rail-page:hidden text-[11px] leading-normal text-muted-foreground">
         {formatRelativeTime(item.updatedAt)}
       </span>
     </TaskRowShell>

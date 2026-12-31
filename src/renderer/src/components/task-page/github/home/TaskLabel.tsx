@@ -13,7 +13,7 @@ export function TaskLabel({
     <span
       className={cn(
         'max-w-32 truncate rounded-full border border-border/60 px-1.5 py-0.5 text-[10.5px] text-muted-foreground',
-        dense && 'hidden shrink-0 text-[10px] @min-[48rem]/rail-page:inline-block'
+        dense && 'hidden shrink-0 text-[10px] leading-normal @min-[48rem]/rail-page:inline-block'
       )}
       style={
         hue
