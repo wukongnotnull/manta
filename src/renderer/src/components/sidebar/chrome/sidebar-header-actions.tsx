@@ -151,11 +151,11 @@ export function SidebarHeaderActions({
     <div className="flex shrink-0 items-center gap-1" data-sidebar-header-actions="">
       {agentsViewActive ? null : (
         <>
-          <QuickStatusSortButton preserveWorkspaceBoardOpen />
           <SidebarGroupAndSortMenu
             preserveWorkspaceBoardOpen
             onMenuOpenChange={onWorkspaceBoardMenuOpenChange}
           />
+          <QuickStatusSortButton preserveWorkspaceBoardOpen />
         </>
       )}
       <div ref={activityOptionsTarget} className="flex size-6 shrink-0 items-center empty:hidden" />
