@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react'
+import React, { Suspense, useState } from 'react'
 import { FunnelSimple } from '@phosphor-icons/react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import {
@@ -148,13 +148,34 @@ function PlaceholderShowItems(): React.JSX.Element {
   )
 }
 
-export function SidebarGroupAndSortMenu({
-  preserveWorkspaceBoardOpen = false,
-  onMenuOpenChange
-}: {
+const ArchivedSessionsDialog = lazy(() => import('./ArchivedSessionsDialog'), {
+  reloadKey: 'archived-sessions-dialog'
+})
+
+type GroupAndSortProps = {
   preserveWorkspaceBoardOpen?: boolean
   onMenuOpenChange?: (open: boolean) => void
-}): React.JSX.Element {
+}
+
+export function SidebarGroupAndSortMenu(props: GroupAndSortProps): React.JSX.Element {
+  const [archiveOpen, setArchiveOpen] = useState(false)
+  return (
+    <>
+      <GroupAndSortOptions {...props} onViewArchived={() => setArchiveOpen(true)} />
+      {archiveOpen && (
+        <Suspense fallback={null}>
+          <ArchivedSessionsDialog onClose={() => setArchiveOpen(false)} />
+        </Suspense>
+      )}
+    </>
+  )
+}
+
+function GroupAndSortOptions({
+  preserveWorkspaceBoardOpen = false,
+  onMenuOpenChange,
+  onViewArchived
+}: GroupAndSortProps & { onViewArchived: () => void }): React.JSX.Element {
   const t = useTranslate()
   useUiLanguageRevision()
   const groupBy = useAppStoreKey('groupBy')
@@ -378,7 +399,7 @@ export function SidebarGroupAndSortMenu({
         {t('sidebar.groupAndSort.resetDefaults', 'Reset to defaults')}
       </DropdownMenuItem>
       <DropdownMenuItem disabled>{t('sidebar.groupAndSort.viewAll', 'View all')}</DropdownMenuItem>
-      <DropdownMenuItem disabled>
+      <DropdownMenuItem onSelect={onViewArchived}>
         {t('sidebar.groupAndSort.viewArchived', 'View archived')}
       </DropdownMenuItem>
     </SidebarOptionsPopover>

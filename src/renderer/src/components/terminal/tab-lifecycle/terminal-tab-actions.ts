@@ -61,6 +61,7 @@ type CloseTerminalTabOptions = {
   preserveWorktreeSelection?: boolean
   beforeClose?: () => boolean
   onClosed?: () => void
+  onHostClose?: (closed: boolean) => void
   onCancel?: () => void
 } & (
   | { reason: TerminalTabCloseIntent; hostCloseReason?: never }
@@ -80,6 +81,10 @@ export function closeTerminalTab(tabId: string, options: CloseTerminalTabOptions
   )
   const target = resolveTerminalCloseTarget(state, tabId, precomputedCloseState)
   if (!target) {
+    if (options.onHostClose) {
+      options.onHostClose(false)
+      return
+    }
     if (storeReason !== 'pty-exit') {
       // Why: late explicit cleanup must still revoke tab-scoped resume authority after PTY exit removed the row.
       state.closeTab(tabId, {
@@ -207,7 +212,7 @@ export function closeTerminalTab(tabId: string, options: CloseTerminalTabOptions
         ? { precomputedRetirementPlan: options.precomputedRetirementPlan }
         : {})
     })
-    void closeWebRuntimeSessionTab({
+    const completed = closeWebRuntimeSessionTab({
       worktreeId: owningWorktreeId,
       tabId: hostBackedTabId,
       environmentId: runtimeEnvironmentId,
@@ -223,6 +228,12 @@ export function closeTerminalTab(tabId: string, options: CloseTerminalTabOptions
           ? { force: true }
           : {})
     })
+    if (options.onHostClose) {
+      void completed.then(
+        (outcome) => options.onHostClose?.(outcome !== 'failed'),
+        () => options.onHostClose?.(false)
+      )
+    }
     if (!closingEmbeddedTerminal) {
       retireNativeChatSessionEmbeddedBacking(terminalSessionDockKey(terminalTabId))
     }
@@ -309,4 +320,5 @@ export function closeTerminalTab(tabId: string, options: CloseTerminalTabOptions
     }
   }
   options?.onClosed?.()
+  options.onHostClose?.(true)
 }

@@ -94,7 +94,11 @@ export async function connectIpcPty(
     // Fence before spawning: redeployed relays recycle IDs, so earlier buffered state belongs to a previous PTY lifetime.
     const priorIncarnationFence = currentPreHandlerPtySequence()
     const spawnResult = await spawnIpcPty(transportOptions, options, admittedSessionId)
-    settleAgentLaunchPaneStart(transportOptions.tabId, transportOptions.leafId, spawnResult.id)
+    settleAgentLaunchPaneStart(
+      transportOptions.tabId,
+      transportOptions.leafId,
+      spawnResult.agentResumeUnavailable || spawnResult.agentResumeRefused ? null : spawnResult.id
+    )
     // Any resolved spawn or cold restore is live under this id, even if this transport was destroyed meanwhile.
     markTerminalProviderSessionLive(spawnResult.id)
     const retireDisposedFreshSpawn = async (): Promise<void> => {

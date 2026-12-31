@@ -156,6 +156,8 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
     tabId: row.tab.id,
     paneKey: row.paneKey,
     isUnread: isUnvisited,
+    title: primaryTitle,
+    workspaceName: [worktreeName, branchName].filter(Boolean).join(' · '),
     onRename: () => setEditing(true),
     onActivate: activateSession,
     onDeleteChat

@@ -42,6 +42,7 @@ export type SessionRowMenuActions = {
   onOpenInSplit: () => void
   onOpenTerminal: () => void
   onClose: () => void
+  onArchive: () => void
   onDelete: () => void
 }
 
@@ -187,7 +188,9 @@ function SessionRowMenuItems({
       <Item onSelect={actions.onClose}>
         {t('sidebar.projectSessions.closeSession', 'Close session')}
       </Item>
-      <Item disabled>{t('sidebar.projectSessions.archiveSession', 'Archive')}</Item>
+      <Item onSelect={actions.onArchive}>
+        {t('sidebar.projectSessions.archiveSession', 'Archive')}
+      </Item>
       {actions.sessionEntityId ? (
         <Item variant="destructive" onSelect={actions.onDelete}>
           {t('sidebar.projectSessions.deleteSession', 'Delete session')}

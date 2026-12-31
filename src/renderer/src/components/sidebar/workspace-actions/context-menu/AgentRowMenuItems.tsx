@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Folder, ArrowSquareOut as SquareArrowOutUpRight } from '@phosphor-icons/react'
+import { Archive, Folder, ArrowSquareOut as SquareArrowOutUpRight } from '@phosphor-icons/react'
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -8,6 +8,9 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
+import { useArchiveSession } from '@/lib/agent-session/archive/use-archive-session'
+import { useAgentRowConversationName } from '@/components/dashboard/rows/use-agent-row-conversation-name'
+import { getAgentRowPrimaryText } from '../../../../../../shared/agent-status/presentation/agent-row-primary-text'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
 import { CopyTabIdMenuItem } from '@/components/tab-bar/pane-actions/CopyTabIdMenuItem'
@@ -94,6 +97,12 @@ function AgentRowMenuItems({
   onClose: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const onArchive = useArchiveSession({
+    worktreeId,
+    tabId: target.agent.tab.id,
+    paneKey: target.agent.paneKey,
+    title: useAgentRowConversationName(target.agent) ?? getAgentRowPrimaryText(target.agent.entry)
+  })
   const live = useRef(true)
   useEffect(() => {
     live.current = true
@@ -115,6 +124,12 @@ function AgentRowMenuItems({
           reference={tab.reference}
           label={t('components.sidebar.agentRowMenu.copyId', 'Copy ID')}
         />
+      ) : null}
+      {target.agent.rowSource !== 'subagent' ? (
+        <DropdownMenuItem onSelect={onArchive}>
+          <Archive className="size-3.5" />
+          {t('sidebar.projectSessions.archiveSession', 'Archive')}
+        </DropdownMenuItem>
       ) : null}
       {tab?.localChat ? (
         <NativeChatCliForkMenuItems

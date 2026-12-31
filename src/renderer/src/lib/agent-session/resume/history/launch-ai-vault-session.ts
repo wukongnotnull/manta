@@ -10,11 +10,16 @@ import { getSavedTerminalSessionName } from '@/lib/agent-session/history/session
 import { setWebRuntimeTabProps } from '@/runtime/hosted-terminals/actions/web-runtime-tab-properties'
 import { createWebRuntimeSessionTerminal } from '@/runtime/hosted-terminals/creation/web-runtime-terminal-creation'
 import { isWebRuntimeSessionActive } from '@/runtime/web-session-tabs-sync/identity/web-runtime-session-environment'
-import type { AiVaultAgent } from '../../../../../../shared/ai-vault/contracts/ai-vault-types'
+import {
+  isAiVaultAgent,
+  type AiVaultAgent
+} from '../../../../../../shared/ai-vault/contracts/ai-vault-types'
 import type {
   AgentProviderSessionMetadata,
+  ResumableTuiAgent,
   SleepingAgentLaunchConfig
 } from '../../../../../../shared/agent-session/lifecycle/agent-session-resume'
+import type { StartupCommandDelivery } from '../../../../../../shared/agent-launch/startup/codex-startup-delivery'
 import type { TabSplitDirection } from '@/store/slices/tabs/tabs-slice-contract'
 import type { WebRuntimeTerminalCreateOutcome } from '@/runtime/hosted-terminals/creation/terminal-create-contracts'
 
@@ -22,8 +27,9 @@ export type LaunchAiVaultSessionInNewTabResult =
   | { tabId: string }
   | { tabId: null; runtimeLaunch: Promise<WebRuntimeTerminalCreateOutcome> }
 
-export function launchAiVaultSessionInNewTab(args: {
-  agent: AiVaultAgent
+type ResumeTabArgs = {
+  agent: AiVaultAgent | ResumableTuiAgent
+  startupCommandDelivery?: StartupCommandDelivery
   worktreeId: string
   command: string
   cwd?: string
@@ -33,7 +39,17 @@ export function launchAiVaultSessionInNewTab(args: {
   providerSession?: AgentProviderSessionMetadata
   targetGroupId?: string
   splitDirection?: TabSplitDirection
-}): LaunchAiVaultSessionInNewTabResult {
+}
+
+export function launchAiVaultSessionInNewTab(
+  args: ResumeTabArgs & { agent: AiVaultAgent }
+): LaunchAiVaultSessionInNewTabResult {
+  return launchResumedTerminal(args)
+}
+
+export function launchResumedTerminal(
+  args: ResumeTabArgs & { savedResumeLeafId?: string }
+): LaunchAiVaultSessionInNewTabResult {
   const store = useAppStore.getState()
   const savedName = savedNameForResume(store, args)
   // Why both paths split: the runtime path used to return first and drop the split (#22791).
@@ -56,6 +72,9 @@ export function launchAiVaultSessionInNewTab(args: {
         agentSessionKind: 'resume',
         launchAgent: args.agent,
         command: args.command,
+        ...(args.startupCommandDelivery
+          ? { startupCommandDelivery: args.startupCommandDelivery }
+          : {}),
         ...(args.cwd ? { cwd: args.cwd } : {}),
         ...(args.env ? { env: args.env } : {}),
         ...(args.envToDelete ? { envToDelete: args.envToDelete } : {}),
@@ -88,10 +107,17 @@ export function launchAiVaultSessionInNewTab(args: {
   }
 
   const tab = store.createTab(args.worktreeId, args.targetGroupId, undefined, {
+    ...(args.savedResumeLeafId ? { initialLeafId: args.savedResumeLeafId } : {}),
     ...(split ? { split } : {}),
     ...(args.cwd ? { startupCwd: args.cwd } : {}),
     pendingStartup: {
+      ...(args.savedResumeLeafId
+        ? { resumeOrigin: 'saved' as const, resumeSource: { cancelled: false } }
+        : {}),
       command: args.command,
+      ...(args.startupCommandDelivery
+        ? { startupCommandDelivery: args.startupCommandDelivery }
+        : {}),
       ...(args.env ? { env: args.env } : {}),
       ...(args.envToDelete ? { envToDelete: args.envToDelete } : {}),
       ...(args.launchConfig ? { launchConfig: args.launchConfig, launchAgent: args.agent } : {}),
@@ -118,14 +144,14 @@ export function launchAiVaultSessionInNewTab(args: {
 function savedNameForResume(
   state: ReturnType<typeof useAppStore.getState>,
   args: {
-    agent: AiVaultAgent
+    agent: AiVaultAgent | ResumableTuiAgent
     worktreeId: string
     providerSession?: AgentProviderSessionMetadata
   }
 ): string | null {
   const sessionId = args.providerSession?.id
   const executionHostId = getKnownExecutionHostIdForWorktree(state, args.worktreeId)
-  return sessionId && executionHostId
+  return sessionId && executionHostId && isAiVaultAgent(args.agent)
     ? getSavedTerminalSessionName(executionHostId, args.agent, sessionId)
     : null
 }

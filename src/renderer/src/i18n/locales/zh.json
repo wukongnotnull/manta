@@ -27065,6 +27065,21 @@
       "botUnavailable": "无法加载 Bot",
       "workspaceRemoved": "源工作区已移除"
     },
+    "sessionArchive": {
+      "success": "已归档会话",
+      "confirmTitle": "归档此会话？",
+      "confirmBody": "归档会关闭会话，可能中断正在执行的任务。重新打开会话时，已中断的任务不会自动继续。",
+      "unavailable": "尚无可靠的会话恢复信息，暂时无法归档。原标签已保留。",
+      "saveFailed": "无法保存归档记录，会话仍保持打开。",
+      "closeFailed": "无法关闭会话，请重新归档。",
+      "restoreFailed": "无法重新打开会话，已保留归档记录。",
+      "title": "已归档会话",
+      "search": "按标题搜索",
+      "restore": "取消归档",
+      "empty": "暂无已归档会话",
+      "noMatch": "没有匹配的会话",
+      "readFailed": "无法加载已归档会话。"
+    },
     "projectSessions": {
       "closeSession": "关闭会话",
       "deleteSession": "删除会话",

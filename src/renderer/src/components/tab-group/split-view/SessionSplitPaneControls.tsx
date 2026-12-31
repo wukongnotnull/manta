@@ -89,6 +89,7 @@ export function SessionSplitPaneTitle({
           groupId={groupId}
           tabId={tabId}
           paneKey={paneKey}
+          title={title}
           onRename={() => setEditing(true)}
         />
       ) : null}
@@ -153,8 +154,14 @@ function SplitPaneMenu({
   groupId,
   tabId,
   paneKey,
+  title,
   onRename
-}: PaneProps & { tabId: string; paneKey: string; onRename: () => void }): React.JSX.Element {
+}: PaneProps & {
+  tabId: string
+  paneKey: string
+  title: string
+  onRename: () => void
+}): React.JSX.Element {
   const t = useTranslate()
   const deleteChat = useDeleteOrcaChat()
   const worktreePath = useWorktreeById(worktreeId)?.path
@@ -167,6 +174,7 @@ function SplitPaneMenu({
     worktreePath,
     tabId,
     paneKey,
+    title,
     isUnread: acknowledgedAt < attentionAt,
     onRename,
     onActivate: () => focusWorkspacePane(worktreeId, groupId),

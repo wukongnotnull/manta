@@ -468,6 +468,21 @@
       "editDialogDescription": "Choose which navigation items appear in the sidebar. Hidden items remain available under More.",
       "done": "Done"
     },
+    "sessionArchive": {
+      "success": "Session archived",
+      "confirmTitle": "Archive this session?",
+      "confirmBody": "Closing this session may stop ongoing work. Reopening it will not restart interrupted tasks.",
+      "unavailable": "No reliable resume information is available yet. The tab was left open.",
+      "saveFailed": "Could not save the archive. The session is still open.",
+      "closeFailed": "Could not close the session. Try archiving it again.",
+      "restoreFailed": "Could not reopen this session. It remains archived.",
+      "title": "Archived sessions",
+      "search": "Search by title",
+      "restore": "Unarchive",
+      "empty": "No archived sessions",
+      "noMatch": "No matching sessions",
+      "readFailed": "Could not load archived sessions."
+    },
     "projectSessions": {
       "closeSession": "Close session",
       "deleteSession": "Delete session",

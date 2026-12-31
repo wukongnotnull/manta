@@ -17,6 +17,14 @@ function retirementKey(target: RuntimeClientTarget, worktreeId: string, sessionI
   return `${target.kind}:${target.kind === 'environment' ? target.environmentId : 'local'}:${worktreeId}:${sessionId}`
 }
 
+export function pendingSessionRetirement(
+  target: RuntimeClientTarget,
+  worktreeId: string,
+  sessionId: string
+): Promise<boolean> | undefined {
+  return inFlightRetirements.get(retirementKey(target, worktreeId, sessionId))
+}
+
 export function resolveStructuredSessionHostTabId(sessionId: string, tabId?: string): string {
   return tabId && isReopenedChatTabId(tabId) ? tabId : structuredAgentSessionHostTabId(sessionId)
 }

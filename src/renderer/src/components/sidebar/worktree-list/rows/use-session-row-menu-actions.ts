@@ -1,4 +1,5 @@
 import { closeSessionWithExtensionTabs } from '@/components/native-chat/dock-zones/extension-session-close'
+import { useArchiveSession } from '@/lib/agent-session/archive/use-archive-session'
 import { useCallback } from 'react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
@@ -20,6 +21,8 @@ export function useSessionRowMenuActions({
   tabId,
   paneKey,
   isUnread,
+  title,
+  workspaceName,
   onRename,
   onActivate,
   onDeleteChat
@@ -29,11 +32,14 @@ export function useSessionRowMenuActions({
   /** The terminal or chat tab the session runs in. */
   tabId: string
   paneKey: string
+  title: string
+  workspaceName?: string
   isUnread: boolean
   onRename: () => void
   onActivate: () => void
   onDeleteChat: ReturnType<typeof useDeleteOrcaChat>
 }): SessionRowMenuActions {
+  const onArchive = useArchiveSession({ worktreeId, tabId, paneKey, title, workspaceName })
   const structuredTab = useAppStoreEntry('unifiedTabsByWorktree', worktreeId, (tabs) => {
     const tab = workspaceTabById(tabs, tabId)
     return tab?.contentType === 'agent-session' ? tab : undefined
@@ -87,6 +93,7 @@ export function useSessionRowMenuActions({
     onOpenInSplit: () => openSessionInSplit({ worktreeId, tabId, activate: onActivate }),
     onOpenTerminal: handleOpenTerminalInWorktree,
     onClose: handleCloseSession,
+    onArchive,
     onDelete: () => void handleDeleteSession()
   }
 }
