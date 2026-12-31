@@ -20,6 +20,12 @@ CI runs everything on every push, and this machine is shared with other agents. 
 
 - **Tests are the exception.** Prove a change by running it (app via CDP screenshot, CLI, script), not by committing a test. Commit one only for logic where a silent regression is costly: parsers/codecs/round-trips, security boundaries (escaping, path traversal, auth, crypto), persistence/migrations/data loss, concurrency or state-machine invariants, cross-platform paths. It must call real code with minimal mocks, hardcode its expectations, and fail if the fix is reverted; prefer one invariant over many examples. Never test UI behavior ("button does X"), wiring/IPC glue, mock calls, copy, constants, or timing. Critical user flows belong in the golden E2E journeys (`tests/e2e/golden-journeys`), not unit tests. Delete low-value tests you touch instead of updating them. Perf contracts: `*.performance.test.*` only ([rules](./docs/agents-md-refs/test-antipatterns.md#perf-contracts)); more in [anti-patterns](./docs/agents-md-refs/test-antipatterns.md).
 
+# Terminology (hard rule)
+
+- The Manta **extension system** is upstream Orca's `plugins` system (`src/*/plugins`, `contributes`, host API). In all prose — docs, UI copy, reports, commit messages, replies — call it the "extension system" / 「扩展系统」 and its units "extensions" / 「扩展」. Never say "plugin system" / 「插件系统」 or 「插件」.
+- Code identifiers inherited from upstream (`plugins/`, `PluginManifest`, `orca plugin` CLI) stay as-is; the rule covers wording, not renames.
+- Chromium extensions in the built-in browser are 「浏览器扩展」 / "browser extensions", never bare 「扩展」.
+
 # Upstream Sync
 
 - Sync only business logic from `upstream`. Never import upstream UI, UX, or design system changes.
