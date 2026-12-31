@@ -26713,6 +26713,7 @@
     }
   },
   "sidebar": {
+    "developmentOnly": "仅开发版",
     "worktreeCardsIntroNotice": {
       "classicTitle": "试用极简卡片",
       "v1Title": "了解极简卡片",

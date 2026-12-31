@@ -191,6 +191,7 @@
     "failed": "Failed to open the file."
   },
   "sidebar": {
+    "developmentOnly": "Dev only",
     "botsSplit": {
       "resize": "Resize bots and projects"
     },

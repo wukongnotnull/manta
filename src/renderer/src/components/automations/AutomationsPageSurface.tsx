@@ -1,3 +1,4 @@
+import { DevelopmentPageBadge } from '@/components/rail-page/DevelopmentPageBadge'
 import { useBots } from '@/lib/bot-catalog'
 import { automationTargetLabel } from './authoring/automation-bot-target-label'
 import React, { useMemo, useRef } from 'react'
@@ -138,6 +139,7 @@ export function AutomationsPageSurface({
   const { label, count, tabs } = useAutomationsListChrome(controller)
   const header = (actions?: React.ReactNode): React.ReactNode => (
     <RailPageHeader
+      badge={<DevelopmentPageBadge view="automations" />}
       title={label}
       count={count}
       actions={actions}

@@ -1,3 +1,4 @@
+import { DevelopmentPageBadge } from '@/components/rail-page/DevelopmentPageBadge'
 import type React from 'react'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
@@ -155,6 +156,7 @@ export function EditSidebarDialog({
                 />
                 <Icon className="size-4 shrink-0 text-foreground/80" />
                 <span className="truncate">{item.label}</span>
+                <DevelopmentPageBadge view={item.id} />
               </label>
             )
           })}

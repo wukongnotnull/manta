@@ -1,3 +1,4 @@
+import { DevelopmentPageBadge } from '@/components/rail-page/DevelopmentPageBadge'
 import React, { useState } from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import { DotsThree as MoreHorizontal } from '@phosphor-icons/react'
@@ -66,6 +67,7 @@ export function SidebarMoreNavButton({
               >
                 <Icon className="size-4 shrink-0" />
                 <span className="flex-1 truncate">{item.label}</span>
+                <DevelopmentPageBadge view={item.id} />
               </DropdownMenuItem>
             )
           })}

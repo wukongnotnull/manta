@@ -1,3 +1,4 @@
+import { DevelopmentPageBadge } from '@/components/rail-page/DevelopmentPageBadge'
 import { Plus } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -83,6 +84,7 @@ export function AutomationsPageListPanel({
   return (
     <>
       <RailPageHeader
+        badge={<DevelopmentPageBadge view="automations" />}
         title={title}
         count={count}
         className={AUTOMATIONS_FLUSH_BAND_CLASS}

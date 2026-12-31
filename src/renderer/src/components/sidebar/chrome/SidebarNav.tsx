@@ -1,3 +1,4 @@
+import { DevelopmentPageBadge } from '@/components/rail-page/DevelopmentPageBadge'
 import React from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import {
@@ -204,9 +205,10 @@ const SidebarNav = React.memo(function SidebarNav({
                           !artifactsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
                         )}
                       />
-                      <span className="flex-1">
+                      <span className="min-w-0 flex-1 truncate">
                         {t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts')}
                       </span>
+                      <DevelopmentPageBadge view="artifacts" />
                     </button>
                   </ContextMenuTrigger>
                   <HideSidebarMenu onHide={hideArtifactsButton} />
@@ -273,9 +275,10 @@ const SidebarNav = React.memo(function SidebarNav({
                           !automationsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
                         )}
                       />
-                      <span className="flex-1">
+                      <span className="min-w-0 flex-1 truncate">
                         {t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations')}
                       </span>
+                      <DevelopmentPageBadge view="automations" />
                     </button>
                   </ContextMenuTrigger>
                   <HideSidebarMenu onHide={hideAutomationsButton} />

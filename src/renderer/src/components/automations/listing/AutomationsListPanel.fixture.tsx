@@ -1,3 +1,4 @@
+import { DevelopmentPageBadge } from '@/components/rail-page/DevelopmentPageBadge'
 import { Plus } from '@phosphor-icons/react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { stubBots } from '../../../component-fixtures/fixture-bots'
@@ -109,6 +110,7 @@ function Page({
     <div style={{ height }}>
       <RailPage>
         <RailPageHeader
+          badge={<DevelopmentPageBadge view="automations" />}
           title="Automations"
           count={count}
           className={AUTOMATIONS_FLUSH_BAND_CLASS}

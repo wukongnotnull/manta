@@ -1,3 +1,4 @@
+import { DevelopmentPageBadge } from '@/components/rail-page/DevelopmentPageBadge'
 import React, { createContext, useContext, useRef } from 'react'
 import { PageBackButton } from '../ui/page-back-button'
 import { cn } from '@/lib/class-names'
@@ -40,7 +41,10 @@ export function AutomationsPageFrame({
     <>
       <RailPageBand>
         <div ref={headerRef} className="flex min-w-0 flex-1 items-center gap-3">
-          <div className="flex min-w-0 flex-1 items-center">{nav}</div>
+          <div className="flex min-w-0 flex-1 items-center">
+            {nav}
+            <DevelopmentPageBadge view="automations" />
+          </div>
           {actions ? (
             <div className="flex shrink-0 items-center gap-2">{actions({ compact })}</div>
           ) : null}

@@ -130,6 +130,7 @@
     "failed": "無法開啟檔案。"
   },
   "sidebar": {
+    "developmentOnly": "僅開發版",
     "botsSplit": {
       "resize": "調整機器人與專案的大小"
     },
