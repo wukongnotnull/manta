@@ -1,8 +1,14 @@
-import { useMemo } from 'react'
+import { useContext, useMemo } from 'react'
 import { ListChecks } from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useNow } from '@/lib/window-activity/use-now'
 import { useWorktreeAgentRows } from '@/components/sidebar/workspace-card/activity/useWorktreeAgentRows'
+import { useNativeChatVisualOwner } from '../../media/visuals/native-chat-visual-owner'
+import { openNativeChatSubagent } from '../../subagents/native-chat-open-subagent'
+import { NativeChatSubagentSheetHost } from '../../subagents/NativeChatSubagentSheetLayer'
+import { useWorkerDockProviderDetails } from '../../tools/tasks/dock/use-worker-dock-provider-details'
+import { workerDockProviderRow } from '../../tools/tasks/dock/worker-dock-provider-row'
+import { chatPaneKey } from '../../../../../../shared/agent-session/view/chat-pane-address'
 import {
   structuredSessionChildRowContext,
   useStructuredSessionChildRowContext
@@ -14,7 +20,7 @@ import {
   workspaceEntryRows,
   type SessionRows
 } from './native-chat-side-panel-background-task-model'
-import { SessionGroup } from './NativeChatSidePanelBackgroundTaskRows'
+import { SessionGroup, type TaskAction } from './NativeChatSidePanelBackgroundTaskRows'
 
 export function NativeChatSidePanelBackgroundTasks({
   worktreeId,
@@ -29,6 +35,9 @@ export function NativeChatSidePanelBackgroundTasks({
 }) {
   const t = useTranslate()
   const locale = useIntlLocale()
+  const sheet = useContext(NativeChatSubagentSheetHost)
+  const owner = useNativeChatVisualOwner()
+  const source = visible && owner && chatPaneKey(owner.sessionId) === paneKey ? owner : null
   const currentContext = useStructuredSessionChildRowContext(
     paneKey ?? '',
     visible && Boolean(paneKey) && inventory?.children !== undefined
@@ -39,6 +48,7 @@ export function NativeChatSidePanelBackgroundTasks({
     () => (inventory ? inventoryRows(inventory, currentContext) : []),
     [currentContext, inventory]
   )
+  const details = useWorkerDockProviderDetails(currentRows.length ? source : null)
   const otherSessions = useMemo<SessionRows[]>(() => {
     const sessions: SessionRows[] = []
     const seen = new Set<string>()
@@ -102,6 +112,25 @@ export function NativeChatSidePanelBackgroundTasks({
   )
   const now = useNow(1000, visible && runningCount > 0)
 
+  const taskAction: TaskAction = (row) => {
+    const { providerId } = row
+    if (!providerId) {
+      return undefined
+    }
+    if (row.kind === 'agent') {
+      return paneKey && sheet?.paneKey === paneKey
+        ? () => openNativeChatSubagent(paneKey, providerId)
+        : undefined
+    }
+    if (!source || !inventory) {
+      return undefined
+    }
+    return (opener) => {
+      const view = inventory.children?.find((child) => child.id === row.id)
+      details.open(workerDockProviderRow(t, row, view, source.sessionId, false), opener)
+    }
+  }
+
   if (sessions.length === 0) {
     return (
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
@@ -134,9 +163,16 @@ export function NativeChatSidePanelBackgroundTasks({
       </div>
       <div className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto pb-2">
         {sessions.map((session) => (
-          <SessionGroup key={session.id} session={session} now={now} locale={locale} />
+          <SessionGroup
+            key={session.id}
+            session={session}
+            now={now}
+            locale={locale}
+            taskAction={session.id === paneKey ? taskAction : undefined}
+          />
         ))}
       </div>
+      {details.dialog}
     </div>
   )
 }

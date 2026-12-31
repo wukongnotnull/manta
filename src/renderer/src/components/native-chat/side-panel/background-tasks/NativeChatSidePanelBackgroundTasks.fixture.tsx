@@ -51,7 +51,7 @@ const INVENTORY = {
       membership: 'settled',
       outcome: 'failed',
       settledAt: minutes(2),
-      lastMessage: 'The sample endpoint did not answer.',
+      lastMessage: 'The sample endpoint did not answer. Check the server log before trying again.',
       stoppable: false
     })
   ]
@@ -69,6 +69,14 @@ export const tasks = defineFixture({
       />
     </div>
   )
+})
+
+export const expanded = defineFixture({
+  ...tasks,
+  width: 280,
+  interact: (frame) => {
+    frame.querySelector<HTMLButtonElement>('[data-task-state="failed"]')?.click()
+  }
 })
 
 export const empty = defineFixture({
