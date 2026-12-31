@@ -3052,7 +3052,6 @@
         "update": "Güncelle",
         "retry": "Yeniden dene",
         "skipDelay": "Gecikmeyi atla",
-        "restart": "Yeniden başlat",
         "checkForUpdates": "Güncellemeleri denetle"
       },
       "channel": {
@@ -3564,7 +3563,6 @@
     }
   },
   "menu": {
-    "checkForUpdates": "Güncellemeleri Kontrol Et...",
     "settings": "Ayarlar",
     "exploreOrca": "Orca'yı Keşfet",
     "reportCrash": "Çökme Bildir...",
@@ -5290,7 +5288,6 @@
         "c996e2962c": "Görüşme",
         "b3c156dd51": "Yenile",
         "9bfb4a24d7": "tarafından",
-        "30c97083c2": "GitLab iş öğesi ayrıntısı",
         "e089f62594": "MR !{{value0}} merge edildi",
         "865ea2703e": "MR !{{value0}} yeniden açıldı",
         "9b11cd233f": "MR !{{value0}} kapatıldı",
@@ -5308,7 +5305,6 @@
         "f23ea85341": "çözüldü",
         "6de8ce0cc6": "{{value0}} gerekli",
         "22511537d2": "Onaylandı",
-        "3a051b8ade": "İş öğesi",
         "32f8bef818": "Günlük çıktısı yok.",
         "4168eb2c51": "Çöz",
         "commentTooLarge": "Yorum, güvenli şekilde gönderilemeyecek kadar büyük.",
@@ -5333,7 +5329,6 @@
         "51bed73f88": "Öncelik yok",
         "7a96985ca0": "Kapat",
         "76513c7898": "Jira sorunu önizlemesini kapat",
-        "857bd2f88f": "Seçili sorunu önizleyin, düzenleyin ve üzerinde çalışmaya başlayın.",
         "0cc62bd690": "İstemi kopyala",
         "80efa101c5": "Önerilen branch adını kopyala",
         "38839801e8": "Anahtarı kopyala",
@@ -5342,7 +5337,6 @@
         "fa132c8aed": "Yorum eklenemedi.",
         "ea21952aa3": "Jira sorunu güncellenemedi.",
         "666cfdd835": "Bilinmiyor",
-        "ef21405c6d": "Jira sorunu",
         "commentTooLarge": "Yorum, güvenli şekilde gönderilemeyecek kadar büyük."
       },
       "Landing": {
@@ -5880,7 +5874,6 @@
         "8aba10579d": "Atananlar",
         "d4c2830063": "GitLab iş öğelerini yenile",
         "c679af7ad9": "Yapılacaklarımı yenile",
-        "dfd72673e7": "Proje seçimi kaydedilemedi.",
         "b797bdd7c3": "Aramayı temizle",
         "jiraTextMatchesNotice": "Metin eşleşmeleri gösteriliyor. Jira bu aramayı JQL olarak çalıştıramadı.",
         "99c2755218": "Sorun arayın veya JQL girin; ör. project = ABC",
@@ -5895,7 +5888,6 @@
         "jiraSiteLabel": "Jira sitesi",
         "d09b7631b7": "Jira sitesi değiştirilemedi.",
         "8029e2bd4d": "Linear'da açmak için bir Linear takımı seçin",
-        "609532fae7": "Varsayılan görev kaynağı kaydedilemedi.",
         "4826fd1ad8": "Kapat · Esc",
         "1a06219d5c": "Görevleri kapat",
         "3f594861a5": "Takım seçimi kaydedilemedi.",
@@ -6056,8 +6048,6 @@
         "gitlabInvolvementEveryone": "Herkes",
         "gitlabInvolvementReviewing": "İncelemelerim",
         "gitlabViewTodos": "Yapılacaklarım",
-        "startWorkspaceFromMr": "MR {{number}} üzerinden çalışma alanı başlat",
-        "startWorkspaceFromIssue": "Sorun {{number}} üzerinden çalışma alanı başlat",
         "shownCount_other": "{{count}} gösteriliyor",
         "shownCount_one": "{{count}} gösteriliyor",
         "linearProjectPlaceholder": "Proje",
@@ -9422,8 +9412,6 @@
           "c86d83b5c3": "Yeni",
           "1b5c41caee": "Manta Mobile",
           "f323383e9a": "Otomasyonlar",
-          "c39ab10000": "Linear görevlerini aç",
-          "196c1b5362": "GitLab görevlerini aç",
           "fee535205b": "Görevler",
           "d599269755": "Kenar çubuğundan gizle",
           "artifacts": "Artifact'ler",
@@ -9444,7 +9432,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Orca'yı Yeniden Başlat",
-          "29c56f30ee": "Güncellemeleri Kontrol Et",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Değişiklik Günlüğü",
           "cdc87f897e": "Belgeler",
@@ -9453,7 +9440,6 @@
           "a428c25998": "Ayarlar",
           "2991a0106c": "Yardım",
           "4e8f5710d3": "Orca yeniden başlatılamadı.",
-          "5161eef55d": "Orca yeniden başlatılıyor…",
           "c4f8e1b72a": "X",
           "docsPlanned": "Planlandı"
         },
@@ -28614,7 +28600,6 @@
       "serveUpdateIncomplete": "Sunucu güncellemesi tamamlanmadı: {{reason}}"
     },
     "automatic": {
-      "downloading": "Orca {{version}} indiriliyor…",
       "installing": "Orca {{version}} kuruluyor…",
       "restarting": "Orca otomatik olarak yeniden başlayacak."
     },

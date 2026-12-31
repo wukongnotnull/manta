@@ -261,7 +261,7 @@ export const issueHeader = defineFixture({
 export const gallery = defineFixture({
   width: 1080,
   render: () => (
-    <div className="@container/rail-page project-gallery">
+    <div data-project-gallery="" className="@container/rail-page">
       <div className="mx-auto max-w-[1000px]">
         <ProjectPickerSection label="Browse all">
           {['Desktop', 'Design system', 'Core'].map((title, index) => (

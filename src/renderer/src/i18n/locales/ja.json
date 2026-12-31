@@ -14,11 +14,11 @@
     "inProgress": "ダウンロード中",
     "restartTitle": "Manta を再起動しますか？",
     "interrupt": "ダウンロードは {{percent}} 完了しています。再起動すると中断される場合があります。",
-    "work": "実行中のエージェントやターミナルコマンドが中断される場合があります。",
+    "work": "再起動すると、実行中の Agent やターミナルコマンドが中断される場合があります。",
     "continue": "ダウンロードを続行",
     "later": "後で再起動",
     "anyway": "そのまま再起動",
-    "wait": "エージェントツールの更新が完了するまでお待ちください。",
+    "wait": "Agent ツールの更新が完了するまでお待ちください。",
     "refused": "インストールできません。更新の詳細を確認してください。",
     "failed": "更新に失敗しました",
     "notes": "リリースノートを表示",
@@ -1989,7 +1989,6 @@
         "update": "更新",
         "retry": "再試行",
         "skipDelay": "遅延をスキップ",
-        "restart": "再起動",
         "checkForUpdates": "アップデートを確認"
       },
       "channel": {
@@ -2501,7 +2500,6 @@
     }
   },
   "menu": {
-    "checkForUpdates": "アップデートを確認…",
     "settings": "設定",
     "exploreOrca": "Orca を探索",
     "reportCrash": "クラッシュを報告…",
@@ -4227,7 +4225,6 @@
         "c996e2962c": "会話",
         "b3c156dd51": "更新",
         "9bfb4a24d7": "による",
-        "30c97083c2": "GitLab 作業項目の詳細",
         "e089f62594": "MR をマージしました !{{value0}}",
         "865ea2703e": "MR を再開しました !{{value0}}",
         "9b11cd233f": "MR を終了しました !{{value0}}",
@@ -4245,7 +4242,6 @@
         "f23ea85341": "解決済み",
         "6de8ce0cc6": "{{value0}}は必須です",
         "22511537d2": "承認された",
-        "3a051b8ade": "作業項目",
         "32f8bef818": "ログは出力されません。",
         "4168eb2c51": "解決",
         "commentTooLarge": "コメントが大きすぎるため安全に送信できません。",
@@ -4270,7 +4266,6 @@
         "51bed73f88": "優先順位なし",
         "7a96985ca0": "閉じる",
         "76513c7898": "Jira Issue のプレビューを閉じる",
-        "857bd2f88f": "選択した Issue をプレビュー・編集し、そこから作業を開始します。",
         "0cc62bd690": "プロンプトをコピー",
         "80efa101c5": "提案されたブランチ名をコピーします",
         "38839801e8": "キーをコピーする",
@@ -4279,7 +4274,6 @@
         "fa132c8aed": "コメントの追加に失敗しました。",
         "ea21952aa3": "Jira Issue を更新できませんでした。",
         "666cfdd835": "不明",
-        "ef21405c6d": "Jira Issue",
         "commentTooLarge": "コメントが大きすぎるため安全に送信できません。"
       },
       "Landing": {
@@ -4803,7 +4797,6 @@
         "8aba10579d": "担当者",
         "d4c2830063": "GitLab 作業項目を更新する",
         "c679af7ad9": "Todo を更新する",
-        "dfd72673e7": "プロジェクトの選択を保存できませんでした。",
         "b797bdd7c3": "検索をクリア",
         "jiraTextMatchesNotice": "テキスト一致を表示しています。Jira はこの検索を JQL として実行できませんでした。",
         "99c2755218": "Issue を検索するか JQL を入力、例: project = ABC",
@@ -4818,7 +4811,6 @@
         "jiraSiteLabel": "Jira サイト",
         "d09b7631b7": "Jira サイトの切り替えに失敗しました。",
         "8029e2bd4d": "Linear で開く Linear チームを 1 つ選択",
-        "609532fae7": "デフォルトのタスクソースを保存できませんでした。",
         "4826fd1ad8": "閉じる・Esc",
         "1a06219d5c": "タスクを閉じる",
         "3f594861a5": "チーム選択を保存できませんでした。",
@@ -4979,8 +4971,6 @@
         "gitlabInvolvementEveryone": "全員",
         "gitlabInvolvementReviewing": "レビュー担当",
         "gitlabViewTodos": "自分の ToDo",
-        "startWorkspaceFromMr": "MR {{number}} からワークスペースを開始",
-        "startWorkspaceFromIssue": "Issue {{number}} からワークスペースを開始",
         "shownCount_other": "{{count}} 件表示",
         "linearProjectPlaceholder": "プロジェクト",
         "labelCount_other": "{{count}} 個のラベル",
@@ -8314,8 +8304,6 @@
           "c86d83b5c3": "新機能",
           "1b5c41caee": "Manta モバイル",
           "f323383e9a": "自動化",
-          "c39ab10000": "Linear タスクを開く",
-          "196c1b5362": "GitLab タスクを開く",
           "fee535205b": "タスク",
           "d599269755": "サイドバーから非表示",
           "artifacts": "アーティファクト",
@@ -8336,7 +8324,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Orca を再起動",
-          "29c56f30ee": "アップデートをチェックする",
           "5687ab246a": "GitHub",
           "5f83d86d92": "変更履歴",
           "cdc87f897e": "ドキュメント",
@@ -8345,7 +8332,6 @@
           "a428c25998": "設定",
           "2991a0106c": "ヘルプ",
           "4e8f5710d3": "Orca を再起動できませんでした。",
-          "5161eef55d": "Orca を再起動しています…",
           "c4f8e1b72a": "X",
           "docsPlanned": "予定"
         },
@@ -28715,7 +28701,6 @@
       "serveUpdateIncomplete": "サーバーのアップデートが完了しませんでした: {{reason}}"
     },
     "automatic": {
-      "downloading": "Orca {{version}} をダウンロード中…",
       "installing": "Orca {{version}} をインストール中…",
       "restarting": "Orca は自動的に再起動します。"
     },

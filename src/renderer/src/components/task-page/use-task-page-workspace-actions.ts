@@ -138,21 +138,15 @@ export function useTaskPageWorkspaceActions<Model extends TaskPageWorkspaceActio
     },
     [openComposerForGitLabItem]
   )
-  const nextModel = model as typeof model & {
-    openComposerForItem: typeof openComposerForItem
-    handleUseWorkItem: typeof handleUseWorkItem
-    githubTaskAttachments: typeof githubTaskAttachments
-    handleOpenOrUseGitHubWorkItem: typeof handleOpenOrUseGitHubWorkItem
-    openComposerForGitLabItem: typeof openComposerForGitLabItem
-    handleUseGitLabItem: typeof handleUseGitLabItem
+  return {
+    ...model,
+    openComposerForItem,
+    handleUseWorkItem,
+    githubTaskAttachments,
+    handleOpenOrUseGitHubWorkItem,
+    openComposerForGitLabItem,
+    handleUseGitLabItem
   }
-  nextModel.openComposerForItem = openComposerForItem
-  nextModel.handleUseWorkItem = handleUseWorkItem
-  nextModel.githubTaskAttachments = githubTaskAttachments
-  nextModel.handleOpenOrUseGitHubWorkItem = handleOpenOrUseGitHubWorkItem
-  nextModel.openComposerForGitLabItem = openComposerForGitLabItem
-  nextModel.handleUseGitLabItem = handleUseGitLabItem
-  return nextModel
 }
 export type TaskPageWorkspaceActionsModel = ReturnType<
   typeof useTaskPageWorkspaceActions<TaskPageSearchActionsModel>

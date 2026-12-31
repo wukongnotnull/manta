@@ -3211,7 +3211,6 @@
         "retry": "Retry",
         "skipDelay": "Skip delay",
         "checkHeldNow": "Check for {{version}} now. Your delay setting stays the same.",
-        "restart": "Restart",
         "checkForUpdates": "Check for updates"
       },
       "channel": {
@@ -3794,7 +3793,6 @@
     }
   },
   "menu": {
-    "checkForUpdates": "Check for Updates...",
     "settings": "Settings",
     "exploreOrca": "Explore Orca",
     "reportCrash": "Report Crash...",
@@ -5534,7 +5532,6 @@
         "c996e2962c": "Conversation",
         "b3c156dd51": "Refresh",
         "9bfb4a24d7": "by",
-        "30c97083c2": "GitLab work item detail",
         "e089f62594": "Merged MR !{{value0}}",
         "865ea2703e": "Reopened MR !{{value0}}",
         "9b11cd233f": "Closed MR !{{value0}}",
@@ -5552,7 +5549,6 @@
         "f23ea85341": "resolved",
         "6de8ce0cc6": "{{value0}} required",
         "22511537d2": "Approved",
-        "3a051b8ade": "Work item",
         "32f8bef818": "No log output.",
         "4168eb2c51": "Resolve",
         "commentTooLarge": "Comment is too large to submit safely.",
@@ -5577,7 +5573,6 @@
         "51bed73f88": "No priority",
         "7a96985ca0": "Close",
         "76513c7898": "Close Jira issue preview",
-        "857bd2f88f": "Preview, edit, and start work from the selected issue.",
         "0cc62bd690": "Copy prompt",
         "80efa101c5": "Copy suggested branch name",
         "38839801e8": "Copy key",
@@ -5586,7 +5581,6 @@
         "fa132c8aed": "Failed to add comment.",
         "ea21952aa3": "Failed to update Jira issue.",
         "666cfdd835": "Unknown",
-        "ef21405c6d": "Jira issue",
         "commentTooLarge": "Comment is too large to submit safely."
       },
       "Landing": {
@@ -6125,7 +6119,6 @@
         "8aba10579d": "Assignees",
         "d4c2830063": "Refresh GitLab work items",
         "c679af7ad9": "Refresh My Todos",
-        "dfd72673e7": "Failed to save project selection.",
         "b797bdd7c3": "Clear search",
         "jiraTextMatchesNotice": "Showing text matches. Jira couldn't run this search as JQL.",
         "99c2755218": "Search issues or enter JQL, e.g. project = ABC",
@@ -6140,7 +6133,6 @@
         "jiraSiteLabel": "Jira site",
         "d09b7631b7": "Failed to switch Jira site.",
         "8029e2bd4d": "Select one Linear team to open in Linear",
-        "609532fae7": "Failed to save default task source.",
         "4826fd1ad8": "Close · Esc",
         "1a06219d5c": "Close tasks",
         "3f594861a5": "Failed to save team selection.",
@@ -6301,8 +6293,6 @@
         "gitlabInvolvementEveryone": "Everyone",
         "gitlabInvolvementReviewing": "Reviewing",
         "gitlabViewTodos": "My Todos",
-        "startWorkspaceFromMr": "Start workspace from MR {{number}}",
-        "startWorkspaceFromIssue": "Start workspace from issue {{number}}",
         "shownCount_other": "{{count}} shown",
         "linearProjectPlaceholder": "Project",
         "labelCount_one": "{{count}} label",
@@ -6359,9 +6349,6 @@
           "placeholder": "Search title or number",
           "aria": "Search",
           "clearAll": "Clear all filters"
-        },
-        "repos": {
-          "label": "Repositories"
         },
         "state": {
           "label": "State",
@@ -9755,8 +9742,6 @@
           "c86d83b5c3": "New",
           "1b5c41caee": "Manta Mobile",
           "f323383e9a": "Automations",
-          "c39ab10000": "Open Linear tasks",
-          "196c1b5362": "Open GitLab tasks",
           "fee535205b": "Tasks",
           "d599269755": "Hide from sidebar",
           "artifacts": "Artifacts",
@@ -9778,7 +9763,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Restart Orca",
-          "29c56f30ee": "Check for Updates",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Changelog",
           "cdc87f897e": "Docs",
@@ -9787,7 +9771,6 @@
           "a428c25998": "Settings",
           "2991a0106c": "Help",
           "4e8f5710d3": "Couldn't restart Orca.",
-          "5161eef55d": "Restarting Orca…",
           "c4f8e1b72a": "X",
           "docsPlanned": "Planned"
         },
@@ -29247,7 +29230,6 @@
       "serveUpdateIncomplete": "The server update did not complete: {{reason}}"
     },
     "automatic": {
-      "downloading": "Downloading Orca {{version}}…",
       "installing": "Installing Orca {{version}}…",
       "restarting": "Orca will restart automatically."
     },

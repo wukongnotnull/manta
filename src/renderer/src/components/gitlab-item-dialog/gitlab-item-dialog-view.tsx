@@ -69,12 +69,7 @@ export function GitLabItemDialogView({
 
   return (
     <section className="mx-auto flex h-full min-h-0 w-full max-w-[1000px] flex-col">
-      <Button
-        size="sm"
-        variant="ghost"
-        className="mt-2 self-start text-muted-foreground"
-        onClick={onClose}
-      >
+      <Button size="sm" variant="ghost-muted" className="mt-2 self-start" onClick={onClose}>
         <CaretLeft className="size-4" />
         {t('tasksUi.back', 'Back')}
       </Button>

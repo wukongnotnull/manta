@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 import { ArrowBendUpLeft, CaretDown, CaretRight, X } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
@@ -23,25 +24,30 @@ export function SelectionQuoteCard({
       contentEditable={false}
       className="my-1 inline-flex w-full min-w-0 items-start gap-1 border-l-2 border-border pl-2 align-middle text-xs text-muted-foreground"
     >
-      <button
+      <Button
         type="button"
         aria-expanded={expanded}
-        className="flex min-w-0 flex-1 items-start gap-1 text-left hover:text-foreground"
+        variant="ghost-muted"
+        size="inlineText"
+        className="min-w-0 flex-1"
         onClick={() => setExpanded(!expanded)}
       >
-        <Toggle aria-hidden className="mt-1 size-3 shrink-0" />
-        <span className={expanded ? 'whitespace-pre-wrap break-words' : 'truncate'}>
-          {quote.text}
+        <span className="flex min-w-0 flex-1 items-start gap-1 text-left">
+          <Toggle aria-hidden className="mt-1 size-3 shrink-0" />
+          <span className={expanded ? 'whitespace-pre-wrap break-words' : 'truncate'}>
+            {quote.text}
+          </span>
         </span>
-      </button>
+      </Button>
       {missing && (
         <span role="status">
           {t('components.native-chat.reply.originalUnavailable', 'Message unavailable')}
         </span>
       )}
-      <button
+      <Button
         type="button"
-        className="flex size-5 shrink-0 items-center justify-center rounded hover:bg-muted hover:text-foreground"
+        variant="ghost-muted"
+        size="icon-xxs"
         title={label}
         aria-label={label}
         onClick={(event) => {
@@ -57,7 +63,7 @@ export function SelectionQuoteCard({
         }}
       >
         {remove ? <X className="size-3.5" /> : <ArrowBendUpLeft className="size-3.5" />}
-      </button>
+      </Button>
     </span>
   )
 }

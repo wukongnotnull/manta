@@ -3298,6 +3298,15 @@
       "subagents_other": "{{count}} subagents"
     }
   },
+  "desktopUpdate": {
+    "check": "Check for Updates",
+    "checking": "Checking for updates…",
+    "details": "View update details",
+    "downloading": "Downloading update",
+    "installing": "Installing…",
+    "latest": "Up to date",
+    "retryCheck": "Check again"
+  },
   "editor": {
     "pdfExport": {
       "errors": {

@@ -2,9 +2,9 @@ import type { TaskPageComposerActionsModel } from './use-task-page-composer-acti
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
+import { ArrowSquareOut as ExternalLink, CaretDown, Check } from '@phosphor-icons/react'
 import { toast } from 'sonner'
-import { CaretDown, Check } from '@phosphor-icons/react'
+
 import {
   DropdownMenu,
   DropdownMenuTrigger,

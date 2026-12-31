@@ -8,7 +8,7 @@ export function DevelopmentPageBadge({ view }: { view: string }): React.JSX.Elem
     return null
   }
   return (
-    <Badge variant="compactMuted" className="h-5 px-1.5 py-0">
+    <Badge variant="compactMuted" className="h-5">
       {t('sidebar.developmentOnly', 'Dev only')}
     </Badge>
   )

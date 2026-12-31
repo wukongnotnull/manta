@@ -289,7 +289,11 @@ export default function ProjectPicker({
     />
   )
   if (gallery) {
-    return <div className="project-gallery mx-auto w-full max-w-[1000px]">{content}</div>
+    return (
+      <div data-project-gallery="" className="mx-auto w-full max-w-[1000px]">
+        {content}
+      </div>
+    )
   }
   return (
     <Popover open={open} onOpenChange={setOpen}>

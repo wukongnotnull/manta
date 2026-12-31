@@ -2666,7 +2666,6 @@
         "update": "Mettre à jour",
         "retry": "Réessayer",
         "skipDelay": "Ignorer le délai",
-        "restart": "Redémarrer",
         "checkForUpdates": "Rechercher des mises à jour"
       },
       "channel": {
@@ -3183,7 +3182,6 @@
     }
   },
   "menu": {
-    "checkForUpdates": "Rechercher les mises à jour...",
     "settings": "Paramètres",
     "exploreOrca": "Découvrir Orca",
     "reportCrash": "Signaler un plantage...",
@@ -4941,7 +4939,6 @@
         "c996e2962c": "Conversation",
         "b3c156dd51": "Actualiser",
         "9bfb4a24d7": "par",
-        "30c97083c2": "Détail de l'élément de travail GitLab",
         "e089f62594": "MR !{{value0}} fusionnée",
         "865ea2703e": "MR !{{value0}} rouverte",
         "9b11cd233f": "MR !{{value0}} fermée",
@@ -4959,7 +4956,6 @@
         "f23ea85341": "résolu",
         "6de8ce0cc6": "{{value0}} requis",
         "22511537d2": "Approuvé",
-        "3a051b8ade": "Élément de travail",
         "32f8bef818": "Aucune sortie de log.",
         "4168eb2c51": "Résoudre",
         "commentTooLarge": "Le commentaire est trop volumineux pour être envoyé sans risque.",
@@ -4986,7 +4982,6 @@
         "51bed73f88": "Aucune priorité",
         "7a96985ca0": "Fermer",
         "76513c7898": "Fermer l'aperçu du ticket Jira",
-        "857bd2f88f": "Prévisualisez, modifiez et démarrez le travail depuis le ticket sélectionné.",
         "0cc62bd690": "Copier le prompt",
         "80efa101c5": "Copier le nom de branche suggéré",
         "38839801e8": "Copier la clé",
@@ -4995,7 +4990,6 @@
         "fa132c8aed": "Échec de l'ajout du commentaire.",
         "ea21952aa3": "Échec de la mise à jour du ticket Jira.",
         "666cfdd835": "Inconnu",
-        "ef21405c6d": "Ticket Jira",
         "commentTooLarge": "Le commentaire est trop volumineux pour être envoyé sans risque."
       },
       "Landing": {
@@ -5521,7 +5515,6 @@
         "8aba10579d": "Assignés",
         "d4c2830063": "Actualiser les éléments de travail GitLab",
         "c679af7ad9": "Actualiser mes todos",
-        "dfd72673e7": "Échec de l'enregistrement de la sélection de projets.",
         "b797bdd7c3": "Effacer la recherche",
         "jiraTextMatchesNotice": "Résultats textuels affichés. Jira n'a pas pu exécuter cette recherche en JQL.",
         "99c2755218": "Recherchez des issues ou saisissez du JQL, ex. project = ABC",
@@ -5536,7 +5529,6 @@
         "jiraSiteLabel": "Site Jira",
         "d09b7631b7": "Échec du changement de site Jira.",
         "8029e2bd4d": "Sélectionnez une équipe Linear à ouvrir dans Linear",
-        "609532fae7": "Échec de l'enregistrement de la source de tâches par défaut.",
         "4826fd1ad8": "Fermer · Esc",
         "1a06219d5c": "Fermer les tâches",
         "3f594861a5": "Échec de l'enregistrement de la sélection d'équipe.",
@@ -5697,8 +5689,6 @@
         "gitlabInvolvementEveryone": "Tout le monde",
         "gitlabInvolvementReviewing": "En relecture",
         "gitlabViewTodos": "Mes tâches",
-        "startWorkspaceFromMr": "Démarrer un espace de travail depuis la MR {{number}}",
-        "startWorkspaceFromIssue": "Démarrer un espace de travail depuis l’issue {{number}}",
         "shownCount_one": "{{count}} affiché",
         "shownCount_other": "{{count}} affichés",
         "shownCount_many": "{{count}} affichés",
@@ -9169,8 +9159,6 @@
           "c86d83b5c3": "Nouveau",
           "1b5c41caee": "Manta Mobile",
           "f323383e9a": "Automatisations",
-          "c39ab10000": "Ouvrir les tâches Linear",
-          "196c1b5362": "Ouvrir les tâches GitLab",
           "fee535205b": "Tâches",
           "d599269755": "Masquer de la barre latérale",
           "artifacts": "Artefacts",
@@ -9192,7 +9180,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Redémarrer Orca",
-          "29c56f30ee": "Rechercher des mises à jour",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Journal des modifications",
           "cdc87f897e": "Docs",
@@ -9201,7 +9188,6 @@
           "a428c25998": "Paramètres",
           "2991a0106c": "Aide",
           "4e8f5710d3": "Impossible de redémarrer Orca.",
-          "5161eef55d": "Redémarrage d'Orca…",
           "c4f8e1b72a": "X",
           "docsPlanned": "Prévu"
         },
@@ -29379,7 +29365,6 @@
       "rateLimitedInMinutesSignedOut_many": "Limite de débit GitHub atteinte. Réessayez dans environ {{count}} minutes ou exécutez `gh auth login` pour qu'Orca puisse utiliser la limite plus élevée de votre compte."
     },
     "automatic": {
-      "downloading": "Téléchargement d'Orca {{version}}…",
       "installing": "Installation d'Orca {{version}}…",
       "restarting": "Orca va redémarrer automatiquement."
     },

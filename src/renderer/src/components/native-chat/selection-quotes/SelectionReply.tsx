@@ -3,7 +3,7 @@ import { ArrowUp } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
+import { getScreenSubmitShortcutLabel } from '@/lib/keyboard/screen-submit-shortcut'
 import { useTranslate } from '@/i18n/use-translate'
 import type { NativeChatQuoteTarget } from './NativeChatSelectionQuote'
 import type { QuoteRequest } from './SelectionAddToChatPopover'
@@ -57,10 +57,12 @@ export function SelectionActions({
 
 export function SelectionReply({
   request,
+  name,
   composerRef,
   close
 }: {
   request: QuoteRequest
+  name: string
   composerRef: RefObject<NativeChatQuoteTarget | null>
   close: () => void
 }): React.JSX.Element {
@@ -87,7 +89,7 @@ export function SelectionReply({
     }
   }, [request.range])
   const placeholder = t('components.native-chat.selection.reply', 'Reply to {{name}}', {
-    name: composerRef.current?.agentLabel ?? ''
+    name
   })
   const sendLabel = t('components.native-chat.selection.send', 'Send reply')
   const payload = () => quoteToken(request.messageId, request.text) + value
@@ -130,7 +132,7 @@ export function SelectionReply({
         sideOffset={8}
         collisionPadding={8}
         data-focus-behavior="page"
-        className="w-80 max-w-[calc(100vw-1rem)] px-3 py-2"
+        className="w-80 max-w-[calc(100vw-1rem)]"
         onCloseAutoFocus={(event) => event.preventDefault()}
         onOpenAutoFocus={(event) => {
           event.preventDefault()
@@ -209,7 +211,7 @@ export function SelectionReply({
                 <span>{t('components.native-chat.selection.add', 'Add to prompt')}</span>
                 <kbd>↵</kbd>
                 <span>{sendLabel}</span>
-                <kbd>{getShortcutPlatform() === 'darwin' ? '⌘' : 'Ctrl+'}↵</kbd>
+                <kbd>{getScreenSubmitShortcutLabel()}</kbd>
               </div>
             </TooltipContent>
           </Tooltip>

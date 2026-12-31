@@ -2049,7 +2049,6 @@
         "update": "更新",
         "retry": "重试",
         "skipDelay": "跳过延迟",
-        "restart": "重启",
         "checkForUpdates": "检查更新"
       },
       "channel": {
@@ -2573,7 +2572,6 @@
     }
   },
   "menu": {
-    "checkForUpdates": "检查更新...",
     "settings": "设置",
     "exploreOrca": "探索 Orca",
     "reportCrash": "报告崩溃...",
@@ -4313,7 +4311,6 @@
         "c996e2962c": "对话",
         "b3c156dd51": "刷新",
         "9bfb4a24d7": "由",
-        "30c97083c2": "GitLab 工作项详细信息",
         "e089f62594": "合并 MR !{{value0}}",
         "865ea2703e": "已重新打开 MR !{{value0}}",
         "9b11cd233f": "已关闭 MR !{{value0}}",
@@ -4331,7 +4328,6 @@
         "f23ea85341": "已解决",
         "6de8ce0cc6": "需要 {{value0}}",
         "22511537d2": "已批准",
-        "3a051b8ade": "工作项",
         "32f8bef818": "无日志输出",
         "4168eb2c51": "解决",
         "commentTooLarge": "评论过长，无法安全提交，",
@@ -4356,7 +4352,6 @@
         "51bed73f88": "无优先级",
         "7a96985ca0": "关闭",
         "76513c7898": "关闭 Jira 议题预览",
-        "857bd2f88f": "预览、编辑并从选定的议题开始工作",
         "0cc62bd690": "复制提示",
         "80efa101c5": "复制建议的分支名称",
         "38839801e8": "复制键",
@@ -4365,7 +4360,6 @@
         "fa132c8aed": "添加评论失败",
         "ea21952aa3": "无法更新 Jira 议题",
         "666cfdd835": "未知",
-        "ef21405c6d": "Jira 议题",
         "commentTooLarge": "评论过长，无法安全提交"
       },
       "Landing": {
@@ -4888,7 +4882,6 @@
         "8aba10579d": "负责人",
         "d4c2830063": "刷新 GitLab 工作项",
         "c679af7ad9": "刷新我的待办事项",
-        "dfd72673e7": "无法保存项目选择",
         "b797bdd7c3": "清除搜索",
         "jiraTextMatchesNotice": "正在显示文本匹配结果，Jira 无法将此搜索作为 JQL 运行",
         "99c2755218": "搜索议题或输入 JQL，例如 project = ABC",
@@ -4903,7 +4896,6 @@
         "jiraSiteLabel": "Jira 站点",
         "d09b7631b7": "切换 Jira 站点失败",
         "8029e2bd4d": "选择一个 Linear 团队以在 Linear 中打开",
-        "609532fae7": "无法保存默认任务源",
         "4826fd1ad8": "关闭 · Esc",
         "1a06219d5c": "关闭任务",
         "3f594861a5": "无法保存团队选择",
@@ -5064,8 +5056,6 @@
         "gitlabInvolvementEveryone": "所有人",
         "gitlabInvolvementReviewing": "审阅中",
         "gitlabViewTodos": "我的待办",
-        "startWorkspaceFromMr": "从 MR {{number}} 启动工作区",
-        "startWorkspaceFromIssue": "从议题 {{number}} 启动工作区",
         "shownCount_other": "已显示 {{count}} 项",
         "linearProjectPlaceholder": "项目",
         "labelCount_other": "{{count}} 个标签",
@@ -5123,9 +5113,6 @@
           "assigned": "指派给我",
           "involves": "涉及我",
           "review": "评审请求"
-        },
-        "repos": {
-          "label": "你的仓库"
         },
         "state": {
           "label": "状态",
@@ -8479,8 +8466,6 @@
           "c86d83b5c3": "新功能",
           "1b5c41caee": "Manta 手机端",
           "f323383e9a": "自动化",
-          "c39ab10000": "打开 Linear 任务",
-          "196c1b5362": "打开 GitLab 任务",
           "fee535205b": "任务",
           "d599269755": "从侧边栏隐藏",
           "artifacts": "产物",
@@ -8502,7 +8487,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "重启 Orca",
-          "29c56f30ee": "检查更新",
           "5687ab246a": "GitHub",
           "5f83d86d92": "变更日志",
           "cdc87f897e": "文档",
@@ -8511,7 +8495,6 @@
           "a428c25998": "设置",
           "2991a0106c": "帮助",
           "4e8f5710d3": "无法重新启动 Orca",
-          "5161eef55d": "正在重启 Orca…",
           "c4f8e1b72a": "X",
           "docsPlanned": "计划中"
         },
@@ -29318,7 +29301,6 @@
       "serveUpdateIncomplete": "服务器更新未完成：{{reason}}"
     },
     "automatic": {
-      "downloading": "正在下载 Orca {{version}}…",
       "installing": "正在安装 Orca {{version}}…",
       "restarting": "Orca 将自动重启"
     },
