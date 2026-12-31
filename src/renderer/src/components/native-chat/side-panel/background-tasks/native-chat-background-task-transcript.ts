@@ -1,4 +1,5 @@
 import { createContext } from 'react'
+import type { StructuredSessionTaskStop } from '../../tools/tasks/use-structured-session-task-stop'
 import type { NativeChatMessageListProps } from '../../native-chat-message-list-props'
 import type { useNativeChatStructuredSessionController } from '../../use-native-chat-structured-session-controller'
 
@@ -21,5 +22,9 @@ export function chatTranscriptProps(
   }
 }
 
-export type BackgroundTaskTranscript = ReturnType<typeof chatTranscriptProps>
-export const BackgroundTaskTranscriptContext = createContext<BackgroundTaskTranscript | null>(null)
+export type BackgroundTaskPanel = {
+  transcript: ReturnType<typeof chatTranscriptProps> | null
+  stop: StructuredSessionTaskStop
+}
+
+export const BackgroundTaskPanelContext = createContext<BackgroundTaskPanel | null>(null)

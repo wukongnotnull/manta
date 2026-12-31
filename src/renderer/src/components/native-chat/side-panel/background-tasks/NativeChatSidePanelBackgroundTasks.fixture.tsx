@@ -61,12 +61,7 @@ export const tasks = defineFixture({
   width: 360,
   render: () => (
     <div className="flex h-[420px] flex-col bg-chat-canvas">
-      <NativeChatSidePanelBackgroundTasks
-        worktreeId={null}
-        paneKey={null}
-        inventory={INVENTORY}
-        visible
-      />
+      <NativeChatSidePanelBackgroundTasks paneKey={null} inventory={INVENTORY} visible />
     </div>
   )
 })
@@ -83,12 +78,7 @@ export const empty = defineFixture({
   width: 360,
   render: () => (
     <div className="flex h-[240px] flex-col bg-chat-canvas">
-      <NativeChatSidePanelBackgroundTasks
-        worktreeId={null}
-        paneKey={null}
-        inventory={null}
-        visible
-      />
+      <NativeChatSidePanelBackgroundTasks paneKey={null} inventory={null} visible />
     </div>
   )
 })

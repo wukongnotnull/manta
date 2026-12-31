@@ -11,21 +11,27 @@ import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-ke
 import { isEditableTarget } from '@/lib/text-input/focus/editable-target'
 import type { AgentChildWorkView } from '../../../../../../shared/agent-status/child-work/agent-status-child-work-view'
 import type { AgentChildRowModel } from '../../../../../../shared/agent-status/presentation/agent-child-row-model'
-import { backgroundTaskRowMeta } from '../../../../../../shared/agent-status/presentation/background-tasks/background-task-roster'
+import {
+  backgroundTaskRowMeta,
+  backgroundTaskRowStopId
+} from '../../../../../../shared/agent-status/presentation/background-tasks/background-task-roster'
 import type { NativeChatVisualOwner } from '../../media/visuals/native-chat-visual-owner'
 import { NativeChatMessageList } from '../../NativeChatMessageList'
 import { NativeChatInSubagentSheet } from '../../subagents/native-chat-subagent-sheet-context'
 import { workerDockKindLabel } from '../../tools/tasks/dock/worker-dock-labels'
 import { workerDockProviderRow } from '../../tools/tasks/dock/worker-dock-provider-row'
 import { WorkerDockProviderOutput } from '../../tools/tasks/dock/WorkerDockProviderOutput'
-import { BackgroundTaskTranscriptContext } from './native-chat-background-task-transcript'
-import { stateClass, type SessionRows } from './native-chat-side-panel-background-task-model'
+import { sayBackgroundTaskTranslated as sayTask } from '../../tools/tasks/background-task-words-text'
+import { BackgroundTaskPanelContext } from './native-chat-background-task-transcript'
+import { stateClass } from './native-chat-side-panel-background-task-model'
 import { taskTimes } from './NativeChatSidePanelBackgroundTaskRows'
 
 export function NativeChatSidePanelBackgroundTaskDetail({
   row,
   view,
-  session,
+  paneKey,
+  hostClockOffsetMs,
+  supportsTaskStop,
   source,
   now,
   onBack,
@@ -33,7 +39,9 @@ export function NativeChatSidePanelBackgroundTaskDetail({
 }: {
   row: AgentChildRowModel
   view?: AgentChildWorkView
-  session: SessionRows
+  paneKey?: string | null
+  hostClockOffsetMs: number
+  supportsTaskStop: boolean
   source: NativeChatVisualOwner | null
   now: number
   onBack: () => void
@@ -45,9 +53,15 @@ export function NativeChatSidePanelBackgroundTaskDetail({
   useLayoutEffect(() => {
     back.current?.focus({ preventScroll: true })
   }, [])
-  const transcript = useContext(BackgroundTaskTranscriptContext)
+  const panel = useContext(BackgroundTaskPanelContext)
+  const transcript = panel?.transcript
+  const stop = panel?.stop
+  const stopId = backgroundTaskRowStopId(row, supportsTaskStop)
+  const stopping = stop?.stoppingAll || (stopId !== null && stop?.stoppingTaskIds.has(stopId))
   const agentId =
-    row.kind === 'agent' && transcript?.paneKey === session.id ? row.providerId : undefined
+    row.kind === 'agent' && transcript && transcript.paneKey === paneKey
+      ? row.providerId
+      : undefined
   const output =
     row.kind !== 'agent' && row.providerId && source
       ? workerDockProviderRow(t, row, view, source.sessionId, false)
@@ -57,12 +71,12 @@ export function NativeChatSidePanelBackgroundTaskDetail({
   const detail = agentChildRowDetailText(row, now)
   const emptyDetail =
     row.detail?.kind === 'operation' || row.detail?.kind === 'message' ? detail : undefined
-  const meta = backgroundTaskRowMeta(row, now - session.hostClockOffsetMs)
+  const meta = backgroundTaskRowMeta(row, now - hostClockOffsetMs)
   const dateTime = useMemo(
     () => new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'medium' }),
     [locale]
   )
-  const times = taskTimes(row, session.hostClockOffsetMs, dateTime)
+  const times = taskTimes(row, hostClockOffsetMs, dateTime)
   const backLabel = t('components.native-chat.question.back', 'Back')
   return (
     <section
@@ -101,11 +115,13 @@ export function NativeChatSidePanelBackgroundTaskDetail({
             {agentId ? name : kind}
           </h3>
           <div
-            className="mt-0.5 flex min-w-0 items-center gap-1 text-2xs text-chat-hint"
+            className="mt-0.5 flex min-w-0 items-center gap-1 overflow-hidden text-2xs text-chat-hint"
             title={times}
           >
-            <span className={stateClass(row)}>{agentStateLabel(row.displayState, t)}</span>
-            {meta ? <span className="shrink-0 tabular-nums">· {meta}</span> : null}
+            <span className={`shrink-0 ${stateClass(row)}`}>
+              {agentStateLabel(row.displayState, t)}
+            </span>
+            {meta ? <span className="truncate tabular-nums">· {meta}</span> : null}
             {row.model ? (
               <span className="truncate" title={row.model}>
                 · {row.model}
@@ -113,6 +129,23 @@ export function NativeChatSidePanelBackgroundTaskDetail({
             ) : null}
           </div>
         </div>
+        {stop && stopId && stopId.trim() ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="xs"
+            disabled={stopping}
+            aria-label={stopping ? undefined : sayTask('stopTask', { value0: name })}
+            onClick={(event) => {
+              if (event.currentTarget === document.activeElement) {
+                back.current?.focus({ preventScroll: true })
+              }
+              stop.onStop(stopId)
+            }}
+          >
+            {stopping ? t('components.native-chat.status.stopping', 'Stopping…') : sayTask('stop')}
+          </Button>
+        ) : null}
       </div>
       {agentId && transcript ? (
         <NativeChatInSubagentSheet value>

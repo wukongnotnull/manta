@@ -77,6 +77,7 @@ export function useStructuredNativeChatSubagents({
     />
   ) : null
   return {
+    taskStop: stop,
     layer: {
       paneKey,
       // A rewind or a /clear replaces the conversation, which closes the sheet like a new session. Unknown while a

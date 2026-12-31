@@ -1,28 +1,17 @@
 import type { AgentSessionBackgroundTaskState } from '../../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
 import {
   buildAgentChildRowModels,
-  buildLegacyAgentChildRowModels,
   buildLegacyTaskRowModels,
   type AgentChildRowContext,
   type AgentChildRowModel
 } from '../../../../../../shared/agent-status/presentation/agent-child-row-model'
 import type { WorkerDockGlyph as WorkerDockGlyphKind } from '@/components/native-chat/tools/tasks/dock/worker-dock-card-order'
-import { structuredSessionChildRowContext } from '@/components/native-chat/tools/tasks/use-structured-session-child-row-context'
-import type { DashboardAgentRow } from '@/components/dashboard/rows/dashboard-agent-row'
 
 const REPORTED_ROW_CONTEXT: AgentChildRowContext = {
   parentEvidenceFresh: true,
   transportObservation: 'live',
   parentObservedAt: 0,
   hostClockOffsetMs: 0
-}
-
-export type SessionRows = {
-  id: string
-  title: string
-  rows: AgentChildRowModel[]
-  hostClockOffsetMs: number
-  incomplete?: boolean
 }
 
 export function inventoryRows(
@@ -34,38 +23,12 @@ export function inventoryRows(
     : buildLegacyTaskRowModels(inventory.tasks ?? [], inventory.settledTasks ?? [])
 }
 
-export function workspaceEntryRows(row: DashboardAgentRow, now: number): AgentChildRowModel[] {
-  const context = structuredSessionChildRowContext(row.entry, now)
-  return row.entry.children !== undefined
-    ? buildAgentChildRowModels(row.entry.children, context)
-    : buildLegacyAgentChildRowModels(row.entry.subagents ?? [], context)
-}
-
 function hasLiveWork(row: AgentChildRowModel): boolean {
   return !row.settled || row.owned.some(hasLiveWork)
 }
 
-function eachRow(
-  rows: readonly AgentChildRowModel[],
-  visit: (row: AgentChildRowModel) => void
-): void {
-  for (const row of rows) {
-    visit(row)
-    eachRow(row.owned, visit)
-  }
-}
-
-export function countRows(
-  rows: readonly AgentChildRowModel[],
-  predicate: (row: AgentChildRowModel) => boolean
-): number {
-  let count = 0
-  eachRow(rows, (row) => {
-    if (predicate(row)) {
-      count += 1
-    }
-  })
-  return count
+export function countRows(rows: readonly AgentChildRowModel[]): number {
+  return rows.reduce((count, row) => count + 1 + countRows(row.owned), 0)
 }
 
 export function splitRows(rows: readonly AgentChildRowModel[]): {

@@ -2,7 +2,6 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ListChecks } from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useNow } from '@/lib/window-activity/use-now'
-import { useWorktreeAgentRows } from '@/components/sidebar/workspace-card/activity/useWorktreeAgentRows'
 import { useNativeChatVisualOwner } from '../../media/visuals/native-chat-visual-owner'
 import { structuredReadOwnerKey } from '../../session/structured/read/structured-agent-session-read-owner-registry'
 import {
@@ -10,29 +9,19 @@ import {
   type AgentChildRowModel
 } from '../../../../../../shared/agent-status/presentation/agent-child-row-model'
 import { chatPaneKey } from '../../../../../../shared/agent-session/view/chat-pane-address'
-import {
-  structuredSessionChildRowContext,
-  useStructuredSessionChildRowContext
-} from '@/components/native-chat/tools/tasks/use-structured-session-child-row-context'
+import { useStructuredSessionChildRowContext } from '@/components/native-chat/tools/tasks/use-structured-session-child-row-context'
 import type { AgentSessionBackgroundTaskState } from '../../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
-import {
-  countRows,
-  inventoryRows,
-  workspaceEntryRows,
-  type SessionRows
-} from './native-chat-side-panel-background-task-model'
-import { SessionGroup } from './NativeChatSidePanelBackgroundTaskRows'
+import { inventoryRows } from './native-chat-side-panel-background-task-model'
+import { BackgroundTaskRows } from './NativeChatSidePanelBackgroundTaskRows'
 import { NativeChatSidePanelBackgroundTaskDetail } from './NativeChatSidePanelBackgroundTaskDetail'
 
-type Selection = { sessionId: string; rowId: string; key: string }
+type Selection = { rowId: string; key: string }
 
 export function NativeChatSidePanelBackgroundTasks({
-  worktreeId,
   paneKey,
   inventory,
   visible
 }: {
-  worktreeId: string | null
   paneKey?: string | null
   inventory: AgentSessionBackgroundTaskState | null | undefined
   visible: boolean
@@ -49,98 +38,34 @@ export function NativeChatSidePanelBackgroundTasks({
     paneKey ?? '',
     visible && Boolean(paneKey) && inventory?.children !== undefined
   )
-  const freshnessNow = useNow(30_000, visible)
-  const workspaceRows = useWorktreeAgentRows(worktreeId ?? '', visible && Boolean(worktreeId))
-  const currentRows = useMemo(
+  const hostClockOffsetMs = currentContext?.hostClockOffsetMs ?? 0
+  const rows = useMemo(
     () => (inventory ? inventoryRows(inventory, currentContext) : []),
     [currentContext, inventory]
   )
-  const otherSessions = useMemo<SessionRows[]>(() => {
-    const sessions: SessionRows[] = []
-    const seen = new Set<string>()
-    for (const row of workspaceRows) {
-      if (
-        row.rowSource !== 'live' ||
-        (row.paneKey === paneKey && inventory != null) ||
-        seen.has(row.paneKey)
-      ) {
-        continue
-      }
-      seen.add(row.paneKey)
-      const rows = workspaceEntryRows(row, freshnessNow)
-      if (rows.length === 0) {
-        continue
-      }
-      const context = structuredSessionChildRowContext(row.entry, freshnessNow)
-      sessions.push({
-        id: row.paneKey,
-        title: row.entry.terminalTitle || row.tab.title,
-        rows,
-        hostClockOffsetMs: context.hostClockOffsetMs
-      })
-    }
-    return sessions
-  }, [freshnessNow, inventory, paneKey, workspaceRows])
-  const sessions = useMemo<SessionRows[]>(() => {
-    const current =
-      currentRows.length > 0
-        ? [
-            {
-              id: paneKey ?? 'current',
-              title: t('components.agentSessionContinuation.untitledSession', 'Current session'),
-              rows: currentRows,
-              hostClockOffsetMs: currentContext?.hostClockOffsetMs ?? 0,
-              ...(inventory?.incomplete ? { incomplete: true } : {})
-            }
-          ]
-        : []
-    return [...current, ...otherSessions]
-  }, [
-    currentContext?.hostClockOffsetMs,
-    currentRows,
-    inventory?.incomplete,
-    otherSessions,
-    paneKey,
-    t
-  ])
-  const runningCount = useMemo(
-    () =>
-      sessions.reduce(
-        (total, session) => total + countRows(session.rows, (row) => !row.settled),
-        0
-      ),
-    [sessions]
-  )
-  const settledCount = useMemo(
-    () =>
-      sessions.reduce((total, session) => total + countRows(session.rows, (row) => row.settled), 0),
-    [sessions]
-  )
+  const allRows = useMemo(() => flattenAgentChildRowModels(rows), [rows])
+  const runningCount = useMemo(() => allRows.filter((row) => !row.settled).length, [allRows])
   const now = useNow(1000, visible && runningCount > 0)
 
-  function task(session: SessionRows, row: AgentChildRowModel) {
-    const current = session.rows === currentRows
-    const view = current ? inventory?.children?.find((child) => child.id === row.id) : undefined
+  function task(row: AgentChildRowModel) {
+    const view = inventory?.children?.find((child) => child.id === row.id)
     const key = JSON.stringify([
-      worktreeId,
+      source?.worktreeId,
       paneKey,
       ownerKey,
-      session.id,
       row.id,
       row.kind,
       row.providerId,
       view?.invocation.invocationId,
       view?.invocation.generation
     ])
-    return { key, session, row, view, source: current ? source : null }
+    return { key, row, view }
   }
-  function open(session: SessionRows, row: AgentChildRowModel) {
-    setSelection({ sessionId: session.id, rowId: row.id, key: task(session, row).key })
+  function open(row: AgentChildRowModel) {
+    setSelection({ rowId: row.id, key: task(row).key })
   }
-  const session = selection ? sessions.find((entry) => entry.id === selection.sessionId) : undefined
-  const rows = session && flattenAgentChildRowModels(session.rows)
-  const row = rows?.find((entry) => entry.id === selection?.rowId)
-  const selected = session && row && task(session, row)
+  const row = selection && allRows.find((entry) => entry.id === selection.rowId)
+  const selected = row && task(row)
   // Never retarget an open command to a different invocation or host.
   if (selection && selected?.key !== selection.key) {
     setSelection(null)
@@ -157,12 +82,12 @@ export function NativeChatSidePanelBackgroundTasks({
     returnTo.current = null
     list.current
       ?.querySelector<HTMLElement>(
-        `[data-task-session="${CSS.escape(previous.sessionId)}"] [data-side-panel-background-task="${CSS.escape(previous.rowId)}"]`
+        `[data-side-panel-background-task="${CSS.escape(previous.rowId)}"]`
       )
       ?.focus({ preventScroll: true })
   }, [selection])
 
-  if (sessions.length === 0) {
+  if (rows.length === 0 && !inventory?.incomplete) {
     return (
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
         <ListChecks className="mb-1.5 size-5 text-chat-hint" />
@@ -176,12 +101,11 @@ export function NativeChatSidePanelBackgroundTasks({
   const runningSummary = t('components.native-chat.workerDock.runningCount', '{{count}} running', {
     count: runningCount
   })
-  const totalCount = runningCount + settledCount
   const totalSummary = t(
     'components.native-chat.backgroundTasks.headerTotal',
     '{{count}} background tasks',
     {
-      count: totalCount,
+      count: allRows.length,
       defaultValue_one: '{{count}} background task'
     }
   )
@@ -192,8 +116,10 @@ export function NativeChatSidePanelBackgroundTasks({
           key={selected.key}
           row={selected.row}
           view={selected.view}
-          session={selected.session}
-          source={selected.source}
+          paneKey={paneKey}
+          hostClockOffsetMs={hostClockOffsetMs}
+          supportsTaskStop={inventory?.supportsTaskStop === true}
+          source={source}
           now={now}
           onBack={back}
           onOpenAgent={(agentId) => {
@@ -201,9 +127,11 @@ export function NativeChatSidePanelBackgroundTasks({
               back()
               return
             }
-            const agent = rows?.find((item) => item.kind === 'agent' && item.providerId === agentId)
+            const agent = allRows.find(
+              (item) => item.kind === 'agent' && item.providerId === agentId
+            )
             if (agent) {
-              open(selected.session, agent)
+              open(agent)
             }
           }}
         />
@@ -221,15 +149,21 @@ export function NativeChatSidePanelBackgroundTasks({
         hidden={Boolean(selected)}
         className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto pb-2"
       >
-        {sessions.map((session) => (
-          <SessionGroup
-            key={session.id}
-            session={session}
-            now={now}
-            locale={locale}
-            onOpen={(row) => open(session, row)}
-          />
-        ))}
+        {inventory?.incomplete ? (
+          <p className="px-3 pt-2 text-2xs text-status-warning-text">
+            {t(
+              'components.native-chat.workerDock.unlistedDetail',
+              'Some background work isn’t listed here'
+            )}
+          </p>
+        ) : null}
+        <BackgroundTaskRows
+          rows={rows}
+          hostClockOffsetMs={hostClockOffsetMs}
+          now={now}
+          locale={locale}
+          onOpen={open}
+        />
       </div>
     </div>
   )

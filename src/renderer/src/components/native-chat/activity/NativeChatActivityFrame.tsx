@@ -9,8 +9,8 @@ import { useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } f
 import { NativeChatActivityPanel } from './NativeChatActivityPanel'
 import { useNativeChatActivityOpen } from './native-chat-activity-open'
 import {
-  BackgroundTaskTranscriptContext,
-  type BackgroundTaskTranscript
+  BackgroundTaskPanelContext,
+  type BackgroundTaskPanel
 } from '../side-panel/background-tasks/native-chat-background-task-transcript'
 import { ChatDockSurface } from '../dock-zones/ChatDockSurface'
 import { useReserveCollapsedSidebarHeaderSpace } from '../pane/actions/use-reserve-collapsed-sidebar-header-space'
@@ -37,12 +37,12 @@ const ACTIVITY_PANEL_FLOATING_WIDTH = 760
 export function NativeChatActivityFrame({
   controller,
   worktreeId,
-  taskTranscript = null,
+  taskPanel = null,
   children
 }: {
   controller: NativeChatActivityController
   worktreeId: string | null
-  taskTranscript?: BackgroundTaskTranscript | null
+  taskPanel?: BackgroundTaskPanel | null
   children: React.ReactNode
 }): React.JSX.Element {
   const [open, setOpen] = useNativeChatActivityOpen()
@@ -106,7 +106,7 @@ export function NativeChatActivityFrame({
   }
   return (
     <NativeChatSideChatSourceContext value={source}>
-      <BackgroundTaskTranscriptContext value={taskTranscript}>
+      <BackgroundTaskPanelContext value={taskPanel}>
         <ChatDockSurface
           sessionKey={viewTab.conversation}
           worktreeId={worktreeId}
@@ -116,7 +116,7 @@ export function NativeChatActivityFrame({
         >
           {center}
         </ChatDockSurface>
-      </BackgroundTaskTranscriptContext>
+      </BackgroundTaskPanelContext>
     </NativeChatSideChatSourceContext>
   )
 }

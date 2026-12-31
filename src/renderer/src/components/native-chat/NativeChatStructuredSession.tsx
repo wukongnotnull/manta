@@ -260,7 +260,10 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
             <NativeChatActivityFrame
               controller={controller}
               worktreeId={ownerWorktreeId ?? null}
-              taskTranscript={viewState.kind === 'ready' ? transcript : null}
+              taskPanel={{
+                transcript: viewState.kind === 'ready' ? transcript : null,
+                stop: subagents.taskStop
+              }}
             >
               {nativeChatPaneHeader(activeProps, ownerWorktreeId, colorScheme)}
               <NativeChatWorkerAutoCloseBanner pane={activeProps} />

@@ -201,7 +201,6 @@ export function DockZoneContent({
         <NativeChatSidePanelSideChat visible={visible} />
       ) : tab.kind === 'background-tasks' ? (
         <NativeChatSidePanelBackgroundTasks
-          worktreeId={worktreeId}
           paneKey={paneKey}
           inventory={backgroundTaskInventory}
           visible={visible}

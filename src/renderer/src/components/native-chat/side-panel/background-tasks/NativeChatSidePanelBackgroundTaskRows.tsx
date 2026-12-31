@@ -16,8 +16,7 @@ import {
   countRows,
   glyphFor,
   splitRows,
-  stateClass,
-  type SessionRows
+  stateClass
 } from './native-chat-side-panel-background-task-model'
 
 type OpenTask = (row: AgentChildRowModel) => void
@@ -127,8 +126,8 @@ function TaskSection({
   return (
     <section className="py-1">
       <div className="flex items-center justify-between px-3 pb-1 pt-1.5">
-        <h4 className="m-0 text-2xs font-medium uppercase tracking-wide text-chat-hint">{label}</h4>
-        <span className="text-2xs tabular-nums text-chat-hint">{countRows(rows, () => true)}</span>
+        <h3 className="m-0 text-2xs font-medium uppercase tracking-wide text-chat-hint">{label}</h3>
+        <span className="text-2xs tabular-nums text-chat-hint">{countRows(rows)}</span>
       </div>
       {rows.map((row) => (
         <TaskRow key={row.id} row={row} depth={0} context={context} />
@@ -137,42 +136,28 @@ function TaskSection({
   )
 }
 
-export function SessionGroup({
-  session,
+export function BackgroundTaskRows({
+  rows,
+  hostClockOffsetMs,
   now,
   locale,
   onOpen
 }: {
-  session: SessionRows
+  rows: readonly AgentChildRowModel[]
+  hostClockOffsetMs: number
   now: number
   locale: string
   onOpen: OpenTask
 }) {
   const t = useTranslate()
-  const { running, settled } = useMemo(() => splitRows(session.rows), [session.rows])
+  const { running, settled } = useMemo(() => splitRows(rows), [rows])
   const dateTime = useMemo(
     () => new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'medium' }),
     [locale]
   )
-  const context = { now, hostClockOffsetMs: session.hostClockOffsetMs, dateTime, onOpen }
+  const context = { now, hostClockOffsetMs, dateTime, onOpen }
   return (
-    <section
-      data-task-session={session.id}
-      className="border-b border-chat-composer-border/70 pb-1 last:border-b-0"
-    >
-      <div className="flex min-w-0 items-baseline justify-between gap-2 px-3 pb-0.5 pt-2.5">
-        <h3 className="m-0 min-w-0 truncate text-xs font-medium text-chat-foreground-strong">
-          {session.title}
-        </h3>
-        {session.incomplete ? (
-          <span className="shrink-0 text-2xs text-status-warning-text">
-            {t(
-              'components.native-chat.workerDock.unlistedDetail',
-              'Some background work isn’t listed here'
-            )}
-          </span>
-        ) : null}
-      </div>
+    <>
       <TaskSection
         label={t('components.native-chat.workerDock.running', 'Running')}
         rows={running}
@@ -183,6 +168,6 @@ export function SessionGroup({
         rows={settled}
         context={context}
       />
-    </section>
+    </>
   )
 }
