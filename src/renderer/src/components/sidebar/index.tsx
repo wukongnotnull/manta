@@ -17,7 +17,6 @@ import {
 } from '@/lib/workspace/ownership/window-ownership-client'
 import { setSidebarLiveWidth } from './chrome/sidebar-live-width'
 import { useSidebarHoverReveal } from './chrome/use-sidebar-hover-reveal'
-import { LazySetupScriptPromptCard } from './setup-script-prompts/LazySetupScriptPromptCard'
 import { WorktreeListGate } from './worktree-list/listing/WorktreeListGate'
 import WslMovedProjectsSection from '../wsl-move/WslMovedProjectsSection'
 import HiddenProjectsSection from './hidden-projects/HiddenProjectsSection'
@@ -355,11 +354,8 @@ function Sidebar({
                 <SidebarSectionDragOverlay sidebarStyle={leftSidebarStyle} />
               </DndContext>
 
-              {/* Popped-out windows omit setup prompts, update pills, and the bottom settings/footer bar. */}
               {setScoped ? null : (
                 <div className="relative mt-auto shrink-0">
-                  <LazySetupScriptPromptCard />
-
                   <SidebarToolbar
                     workspaceBoardAvailable={workspaceBoardAvailable}
                     workspaceBoardOpen={workspaceBoardOpen}
