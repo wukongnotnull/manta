@@ -21,6 +21,7 @@ import {
   clipboardImageCopyErrorDescription,
   imageCopyFailedMessage
 } from '@/lib/clipboard/images/clipboard-image-copy'
+import { ImagePreviewArrows } from '../viewer-viewport/ImagePreviewArrows'
 import { IMAGE_VIEWER_ZOOM_STEP } from '../viewer-viewport/image-viewer-zoom'
 import { imageClipboardPngDataUrl } from './image-png-export'
 import type { PanZoomSize } from '../../../../../shared/document-preview/pan-zoom-view'
@@ -48,13 +49,13 @@ type PanZoomImageDialogProps = Omit<
    *  image downloads; the image stays mounted underneath so it can load. */
   loadingFallback?: React.ReactNode
   toolbarActions?: React.ReactNode
-  /** In a set of images: steps back or on, by the toolbar arrows or ← and →. Null at that end; both
+  /** In a set of images: steps back or on, by the buttons or ← and →. Null at that end; both
    *  omitted for a lone image, which shows no arrows. */
   onPrevious?: (() => void) | null
   onNext?: (() => void) | null
   /** Identifies the image shown when its source can repeat: two equal URLs still start fitted. */
   imageKey?: string
-  /** Beside the arrows, e.g. the set's position. */
+  /** The set’s position in the toolbar. */
   stepStatus?: React.ReactNode
   /** Stays mounted while images change, e.g. a live region that announces each step. */
   liveContent?: React.ReactNode
@@ -204,6 +205,9 @@ export function PanZoomImageDialog({
           onClose={close}
           closeOnBackdrop={!busy}
         />
+        {gallery && (onPrevious || onNext) ? (
+          <ImagePreviewArrows onPrevious={onPrevious} onNext={onNext} />
+        ) : null}
         {liveContent}
       </DialogContent>
     </Dialog>
@@ -247,6 +251,7 @@ function PanZoomImageCanvas({
   | 'onImageLoad'
 > & { onClose: () => void; closeOnBackdrop: boolean }): React.JSX.Element {
   const t = useTranslate()
+  const hasSteps = onPrevious !== undefined || onNext !== undefined
   const [loaded, setLoaded] = useState<{ src: string; size: PanZoomSize } | null>(null)
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
   // The source whose load or error last fired: until then the image is still on its way.
@@ -319,7 +324,7 @@ function PanZoomImageCanvas({
             </span>
           ) : null}
           <div className="pointer-events-auto ml-auto flex shrink-0 items-center gap-0.5 rounded-md border border-border bg-background p-0.5 shadow-xs">
-            {onPrevious !== undefined || onNext !== undefined ? (
+            {hasSteps && !gallery ? (
               <>
                 <ToolbarButton
                   label={t('auto.components.editor.PanZoomImageDialog.previous', 'Previous image')}
@@ -337,6 +342,10 @@ function PanZoomImageCanvas({
                 >
                   <ChevronRight />
                 </ToolbarButton>
+              </>
+            ) : null}
+            {hasSteps ? (
+              <>
                 {stepStatus}
                 <span aria-hidden className="mx-0.5 h-4 w-px bg-border" />
               </>

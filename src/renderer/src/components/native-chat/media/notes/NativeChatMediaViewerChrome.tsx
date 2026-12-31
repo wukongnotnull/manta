@@ -1,8 +1,6 @@
 import { useRef } from 'react'
 import { toast } from 'sonner'
 import {
-  CaretLeft as ChevronLeft,
-  CaretRight as ChevronRight,
   Chat as MessageSquare,
   X,
   MagnifyingGlassPlus as ZoomIn,
@@ -14,6 +12,7 @@ import { Button } from '@/components/ui/button'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { ImagePreviewArrows } from '@/components/editor/viewer-viewport/ImagePreviewArrows'
 import type { PanZoomViewport } from '@/components/editor/viewer-viewport/use-pan-zoom-viewport'
 import { NativeChatMediaViewerFileActions } from './NativeChatMediaViewerFileActions'
 import type { NativeChatMediaViewerLayout } from './use-native-chat-media-viewer-narrow'
@@ -109,7 +108,7 @@ export function NativeChatMediaViewerTopBar({
   )
 }
 
-/** Floating dock anchored below the image (clamped to the stage bottom): step, zoom, Annotate/Done, Notes, Copy, and Download. */
+/** Keep the sides of the picture clear for placing notes while annotating. */
 export function NativeChatMediaViewerDock({
   title,
   src,
@@ -163,6 +162,15 @@ export function NativeChatMediaViewerDock({
 }): React.JSX.Element {
   const t = useTranslate()
   const dockWrapperRef = useRef<HTMLDivElement>(null)
+  const sideStep = !annotating && !step?.blockedReason ? step : null
+  const counter = step ? (
+    <span className="min-w-9 px-1 text-center text-xs whitespace-nowrap text-media-paper-foreground/85 tabular-nums">
+      {t('components.native-chat.notes.imageIndex', '{{index}} / {{total}}', {
+        index: step.index + 1,
+        total: step.count
+      })}
+    </span>
+  ) : null
   const zoomPercent = Math.round(panZoom.scale * 100)
   const canToggleZoom = panZoom.scale > 0 && (!panZoom.isFitted || panZoom.canZoomIn)
   const toggleZoom = (): void => {
@@ -214,7 +222,7 @@ export function NativeChatMediaViewerDock({
     }
   }
 
-  return (
+  const dock = (
     <div
       ref={dockWrapperRef}
       style={dockStyle}
@@ -258,45 +266,15 @@ export function NativeChatMediaViewerDock({
         }}
         className="pointer-events-auto flex items-center gap-1 rounded-xl border border-media-surface-border bg-media-surface p-1 shadow-floating backdrop-blur-md"
       >
-        {step && step.count > 1 ? (
-          <>
-            <Button
-              type="button"
-              // Not `disabled`: a disabled button shows no tooltip, and this one says why.
-              aria-disabled={!step.previous}
-              onClick={() => step.previous?.()}
-              aria-label={t('auto.components.editor.PanZoomImageDialog.previous', 'Previous image')}
-              title={
-                step.blockedReason ??
-                t('auto.components.editor.PanZoomImageDialog.previous', 'Previous image')
-              }
-              variant="media-dock-ghost"
-              size="icon-toolbar"
-            >
-              <ChevronLeft className="size-4" />
-            </Button>
-            <span className="min-w-9 px-1 text-center text-xs whitespace-nowrap text-media-paper-foreground/85 tabular-nums">
-              {t('components.native-chat.notes.imageIndex', '{{index}} / {{total}}', {
-                index: step.index + 1,
-                total: step.count
-              })}
-            </span>
-            <Button
-              type="button"
-              aria-disabled={!step.next}
-              onClick={() => step.next?.()}
-              aria-label={t('auto.components.editor.PanZoomImageDialog.next', 'Next image')}
-              title={
-                step.blockedReason ??
-                t('auto.components.editor.PanZoomImageDialog.next', 'Next image')
-              }
-              variant="media-dock-ghost"
-              size="icon-toolbar"
-            >
-              <ChevronRight className="size-4" />
-            </Button>
-          </>
-        ) : null}
+        {step && !sideStep ? (
+          <ImagePreviewArrows
+            onPrevious={step.previous}
+            onNext={step.next}
+            dock={{ counter, blockedReason: step.blockedReason }}
+          />
+        ) : (
+          counter
+        )}
         <Button
           type="button"
           variant="media-dock-ghost"
@@ -359,6 +337,14 @@ export function NativeChatMediaViewerDock({
         />
       </div>
     </div>
+  )
+  return (
+    <>
+      {sideStep ? (
+        <ImagePreviewArrows onPrevious={sideStep.previous} onNext={sideStep.next} />
+      ) : null}
+      {dock}
+    </>
   )
 }
 
