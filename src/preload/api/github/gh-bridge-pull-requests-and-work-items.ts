@@ -172,6 +172,7 @@ export const ghPullRequestsAndWorkItemsApi = {
     query?: string
     page?: number
     noCache?: boolean
+    taskOverview?: 'issue' | 'pr'
     wakeWslDistro?: boolean
   }): Promise<ListWorkItemsResult<Omit<GitHubWorkItem, 'repoId'>>> =>
     ipcRenderer.invoke('gh:listWorkItems', args),

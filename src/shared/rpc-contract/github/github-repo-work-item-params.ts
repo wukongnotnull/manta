@@ -8,7 +8,8 @@ export const WorkItemsList = lazyZodSchema(() =>
     limit: OptionalFiniteNumber,
     query: OptionalString,
     page: z.number().int().positive().optional(),
-    noCache: z.boolean().optional()
+    noCache: z.boolean().optional(),
+    taskOverview: z.enum(['issue', 'pr']).optional()
   })
 )
 

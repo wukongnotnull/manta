@@ -1,7 +1,7 @@
 import React from 'react'
 import {
   ArrowLeft,
-  ArrowRight,
+  ArrowUpRight,
   CaretLeft as ChevronLeft,
   Copy,
   ArrowSquareOut as ExternalLink,
@@ -26,7 +26,7 @@ import { formatRelativeTime, getStateLabel } from '@/components/github/work-item
 import { cn } from '@/lib/class-names'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
-import { getSolidStateTone } from '../presentation/state-badge'
+import { TaskLabel } from '@/components/task-page/github/home/TaskLabel'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import type { PullRequestStateActions } from '../actions/pull-request-state-actions'
 
@@ -69,7 +69,7 @@ export function PullRequestPageHeader({
   const stateBadgeItem = { ...workItem, state: localState }
   const workspaceLabel = hasAttachedWorkspace
     ? t('auto.components.PullRequestPage.c9e7094a7b', 'Resume workspace')
-    : t('auto.components.PullRequestPage.71a3c0f9d2', 'Start workspace')
+    : t('auto.components.TaskPage.inbox.start', 'Start')
   const workspaceActionLabel = hasAttachedWorkspace
     ? t('auto.components.PullRequestPage.a459866967', 'Resume workspace attached to PR')
     : t('auto.components.PullRequestPage.25690a3855', 'Start workspace from PR')
@@ -90,29 +90,19 @@ export function PullRequestPageHeader({
             <Button
               type="button"
               variant="ghost"
-              size="icon-toolbar"
-              className="-ml-1.5"
+              size="sm"
+              className="-ml-1 gap-1 px-1 text-[12.5px]"
               onClick={onClose}
               aria-label={backLabel}
             >
-              <ChevronLeft className="size-4" />
+              <ChevronLeft className="size-3" />
+              {backLabel}
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>
             {backLabel}
           </TooltipContent>
         </Tooltip>
-        {ownerRepo ? (
-          <>
-            <span className="min-w-0 truncate @max-lg:hidden">
-              {ownerRepo.owner}
-              <span className="mx-1 text-muted-foreground/40">/</span>
-              <span className="text-foreground">{ownerRepo.repo}</span>
-            </span>
-            <span className="text-muted-foreground/40 @max-lg:hidden">·</span>
-          </>
-        ) : null}
-        <span className="shrink-0 font-mono">#{workItem.number}</span>
         <span className="min-w-0 flex-1" />
         {/* Why: Orca cannot submit a review yet, so this opens the PR's review on GitHub. */}
         {canReview ? (
@@ -136,36 +126,6 @@ export function PullRequestPageHeader({
             </TooltipContent>
           </Tooltip>
         ) : null}
-        {/* Why: the status strip holds the page's one primary action, so these header actions stay outline. */}
-        <Button
-          type="button"
-          variant="outline"
-          size="toolbar"
-          className="@max-lg:hidden"
-          onClick={onOpenOrUsePR}
-          aria-label={workspaceActionLabel}
-        >
-          <ArrowRight className="size-3.5" />
-          {workspaceLabel}
-        </Button>
-        {/* Why: at narrow widths the label drops; a workspace icon so it cannot read as "next pull request". */}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-toolbar"
-              className="hidden @max-lg:inline-flex"
-              onClick={onOpenOrUsePR}
-              aria-label={workspaceActionLabel}
-            >
-              <FolderKanban className="size-4" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={6}>
-            {workspaceLabel}
-          </TooltipContent>
-        </Tooltip>
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button
@@ -189,10 +149,6 @@ export function PullRequestPageHeader({
               <Copy className="size-4" />
               {t('auto.components.PullRequestPage.347034903a', 'Copy GitHub link')}
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => openAppHttpLink(workItem.url)}>
-              <ExternalLink className="size-4" />
-              {t('auto.components.PullRequestPage.8ecda455a0', 'Open on GitHub')}
-            </DropdownMenuItem>
             {canClose ? (
               <>
                 <DropdownMenuSeparator />
@@ -210,22 +166,41 @@ export function PullRequestPageHeader({
         </DropdownMenu>
       </div>
 
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 px-6 text-[12px] text-muted-foreground">
+        <GitPullRequestClosed className="size-3" />
+        Pull Request ·{' '}
+        {ownerRepo && (
+          <span className="font-mono text-[11.5px]">
+            {ownerRepo.owner}/{ownerRepo.repo}
+          </span>
+        )}
+        <span className="font-mono">#{workItem.number}</span> ·{' '}
+        <span
+          className={cn(
+            'inline-flex items-center gap-1',
+            localState === 'open' && 'text-status-success'
+          )}
+        >
+          {localState === 'open' ? (
+            <span className="size-1.5 rounded-full bg-current" />
+          ) : (
+            <Icon className="size-3" />
+          )}
+          {getStateLabel(stateBadgeItem, t)}
+        </span>
+      </div>
       <h1
-        className="line-clamp-2 break-words px-6 pt-1 font-prose text-[22px] font-semibold leading-snug text-foreground"
+        className="line-clamp-2 break-words px-6 mt-2.5 tracking-[-0.01em] font-prose text-[22px] font-semibold leading-snug text-foreground"
         title={workItem.title}
       >
+        {localState === 'draft' && (
+          <span className="text-muted-foreground">
+            {t('auto.components.TaskPage.inbox.draft', '[Draft]')}{' '}
+          </span>
+        )}
         {workItem.title}
       </h1>
       <div className="flex h-[34px] min-w-0 items-center gap-2.5 overflow-hidden whitespace-nowrap px-6 text-[12px] text-muted-foreground">
-        <span
-          className={cn(
-            'inline-flex h-5 shrink-0 items-center gap-1 rounded-full px-2 font-medium',
-            getSolidStateTone(stateBadgeItem)
-          )}
-        >
-          <Icon className="size-3" />
-          {getStateLabel(stateBadgeItem, t)}
-        </span>
         <span className="flex min-w-0 shrink-[3] items-center gap-1.5 @max-lg:hidden">
           {workItem.author ? (
             <GitHubUserAvatar
@@ -293,9 +268,30 @@ export function PullRequestPageHeader({
             <span className="truncate">{attachedWorkspaceLabel}</span>
           </span>
         ) : null}
-        <span className="shrink-0 @max-2xl:hidden">
+        <span className="shrink-0 @max-lg:hidden">
           {formatRelativeTime(workItem.updatedAt, intlLocale)}
         </span>
+      </div>
+      {workItem.labels.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 px-6 pb-2">
+          {workItem.labels.map((label) => (
+            <TaskLabel key={label} label={label} color={workItem.labelColors?.[label]} />
+          ))}
+        </div>
+      )}
+      <div className="flex flex-wrap items-center gap-2 px-6 pt-2 pb-4">
+        <Button size="sm" aria-label={workspaceActionLabel} onClick={onOpenOrUsePR}>
+          {workspaceLabel}
+          <ArrowUpRight className="size-[11px]" />
+        </Button>
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={(event) => openAppHttpLink(workItem.url, { event })}
+        >
+          {t('auto.components.PullRequestPage.8ecda455a0', 'Open on GitHub')}
+          <ExternalLink className="size-[11px]" />
+        </Button>
       </div>
     </div>
   )

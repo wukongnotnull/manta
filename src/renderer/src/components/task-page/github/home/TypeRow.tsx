@@ -1,3 +1,4 @@
+import { TaskLabel } from './TaskLabel'
 import type { GitHubWorkItem } from '../../../../../../shared/github/work-items/work-item-types'
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
 
@@ -60,12 +61,7 @@ export function TypeRow({
         </span>
       ) : null}
       {item.labels.slice(0, 2).map((label) => (
-        <span
-          key={label}
-          className="hidden shrink-0 rounded-full border border-border/60 px-1.5 py-0.5 text-[10px] text-muted-foreground @min-[48rem]/rail-page:inline-block"
-        >
-          {label}
-        </span>
+        <TaskLabel key={label} label={label} color={item.labelColors?.[label]} dense />
       ))}
       {item.author ? (
         <span className="hidden shrink-0 text-[11px] text-muted-foreground @min-[40rem]/rail-page:inline">

@@ -1,3 +1,9 @@
+import { GitHubItemDialogIssueHeader } from '@/components/github-item-dialog/open-dialog/github-item-dialog-issue-header'
+import {
+  ProjectPickerRow,
+  ProjectPickerSection
+} from '@/components/github-project/picker/ProjectPickerPanels'
+import type { OverviewLoader } from './use-task-overview'
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { GitHubInbox } from './GitHubInbox'
@@ -55,7 +61,8 @@ const assignedIssue = item({
   type: 'issue',
   title: '任务页在空仓库状态下闪烁骨架屏',
   url: 'https://github.com/wukongnotnull/manta/issues/388',
-  labels: ['bug', 'ui']
+  labels: ['bug', 'ui'],
+  labelColors: { bug: 'd73a4a', ui: '1d76db' }
 })
 const assignedPr = item({
   number: 391,
@@ -132,7 +139,7 @@ const sampleRepos = [
     issueSourcePreference: 'upstream'
   }
 ]
-const sampleScope = new Set(['repo-1', 'repo-2'])
+const sampleScope = new Set(['repo-1', 'repo-2', 'repo-3'])
 const unreachable = new Set<string>()
 async function sampleTasks(_repos: unknown, _limit: number, _display: number, query: string) {
   return {
@@ -146,6 +153,26 @@ async function sampleTasks(_repos: unknown, _limit: number, _display: number, qu
     githubUnavailable: false
   }
 }
+const sampleOverview: OverviewLoader = async (_, kind) => ({
+  partial: false,
+  pages: sampleRepos.map((r, i) => ({
+    repoId: r.id,
+    repo: { owner: i === 2 ? 'example' : 'demo', repo: r.displayName },
+    viewer: 'wukongnotnull',
+    remote: i === 2 ? 'upstream' : 'origin',
+    open: 12 + i,
+    closed: 54 + i,
+    items: (kind === 'issues' ? [assignedIssue] : [reviewPr, authoringPr]).map((item) => ({
+      ...item,
+      id: item.id + i,
+      repoId: r.id,
+      number: item.number + i,
+      url: `https://github.com/demo/${r.displayName}/${kind === 'issues' ? 'issues' : 'pull'}/${
+        item.number + i
+      }`
+    }))
+  }))
+})
 function SampleTasks({ issues = false }: { issues?: boolean }) {
   const navigation = useGitHubNavigation()
   const [search, setSearch] = useState('is:issue is:open')
@@ -193,6 +220,7 @@ function SampleTasks({ issues = false }: { issues?: boolean }) {
   return (
     <div className="@container/rail-page bg-background text-foreground">
       <GitHubTasksHome
+        loadOverview={sampleOverview}
         model={sample}
         navigation={issues ? { ...navigation, tab: 'issues' } : navigation}
       />
@@ -202,3 +230,49 @@ function SampleTasks({ issues = false }: { issues?: boolean }) {
 export const homeWide = defineFixture({ width: 1280, render: () => <SampleTasks /> })
 export const homeNarrow = defineFixture({ width: 360, render: () => <SampleTasks /> })
 export const issueFilters = defineFixture({ width: 900, render: () => <SampleTasks issues /> })
+
+export const issueHeader = defineFixture({
+  width: 760,
+  render: () => (
+    <TooltipProvider>
+      <GitHubItemDialogIssueHeader
+        workItem={assignedIssue}
+        refreshing={false}
+        canRefreshTask
+        refreshUnsupported={false}
+        backLabel="Back"
+        onClose={noop}
+        linkCopied={false}
+        setLinkCopyButtonRef={noop}
+        handleCopyWorkItemLink={async () => {}}
+        issueAttachedWorkspace={null}
+        handleOpenOrUseIssueWorkspace={noop}
+        onUse={noop}
+        localState="open"
+        effectiveRepoId={null}
+        repoPath={null}
+        issueAttachedWorkspaceLabel={null}
+      />
+    </TooltipProvider>
+  )
+})
+export const gallery = defineFixture({
+  width: 1080,
+  render: () => (
+    <div className="@container/rail-page project-gallery">
+      <div className="mx-auto max-w-[1000px]">
+        <ProjectPickerSection label="Browse all">
+          {['Desktop', 'Design system', 'Core'].map((title, index) => (
+            <ProjectPickerRow
+              key={title}
+              title={title}
+              subtitle="demo"
+              itemCount={10 + index}
+              onClick={noop}
+            />
+          ))}
+        </ProjectPickerSection>
+      </div>
+    </div>
+  )
+})

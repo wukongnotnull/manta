@@ -59,7 +59,8 @@ export const GITHUB_REPO_WORK_ITEM_METHODS = [
         params.limit,
         params.query,
         params.page,
-        params.noCache
+        params.noCache,
+        params.taskOverview
       )
   }),
   defineMethod({

@@ -6,6 +6,7 @@ import type { ListWorkItemsResult } from '../../../../shared/github/work-items/w
 import type { IssueSourcePreference } from '../../../../shared/repository/repo-types'
 import { isGitHubWorkItemsQueryTooLarge } from '../../../../shared/github/work-items/work-items-query-bounds'
 import { parseTaskQuery } from '../../../../shared/work-items/task-query'
+import { readTaskOverview } from './task-overview'
 import { acquire, release } from '../../execution/github-operation-slots'
 
 import { resolveIssueGitHubApiRepositorySource } from '../../repositories/github-api-repository'
@@ -21,7 +22,8 @@ export async function listWorkItems(
   preference?: IssueSourcePreference,
   connectionId?: string | null,
   noCache?: boolean,
-  localGitOptions: LocalGitExecOptions = {}
+  localGitOptions: LocalGitExecOptions = {},
+  taskOverview?: 'issue' | 'pr'
 ): Promise<ListWorkItemsResult<MainWorkItem>> {
   return withGitHubRepoExecution(repoPath, connectionId, localGitOptions, async () => {
     const trimmedQuery = query?.trim() ?? ''
@@ -49,6 +51,25 @@ export async function listWorkItems(
       (await isTaskRepositoryIneligible(repoPath, 'github', connectionId, localGitOptions))
     await acquire()
     try {
+      if (taskOverview === 'issue' || taskOverview === 'pr') {
+        const sources = {
+          issues: issueOwnerRepo,
+          prs: prOwnerRepo,
+          originCandidate: prResolved.originCandidate,
+          upstreamCandidate: prResolved.upstreamCandidate
+        }
+        return {
+          items: [],
+          sources,
+          taskOverview: await readTaskOverview(
+            repoPath,
+            connectionId,
+            localGitOptions,
+            prResolved,
+            taskOverview
+          )
+        }
+      }
       // Preserve fetch failures for IPC; an empty fallback would hide per-repo outages.
       const partial = !trimmedQuery
         ? await listRecentWorkItems(

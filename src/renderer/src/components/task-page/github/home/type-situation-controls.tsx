@@ -11,11 +11,13 @@ import {
 export function Pill({
   label,
   count,
+  radioTab,
   active,
   onClick
 }: {
   label: string
   count?: number
+  radioTab?: number
   active: boolean
   onClick: () => void
 }): React.JSX.Element {
@@ -24,7 +26,10 @@ export function Pill({
     // oxlint-disable-next-line manta/shared-controls -- segmented filter is a bespoke prototype control.
     <button
       type="button"
-      aria-pressed={active}
+      role={radioTab == null ? undefined : 'radio'}
+      tabIndex={radioTab}
+      aria-checked={radioTab == null ? undefined : active}
+      aria-pressed={radioTab == null ? active : undefined}
       onClick={onClick}
       className={cn(
         'h-[26px] max-w-full truncate cursor-pointer rounded-full px-[11px] text-[12px] transition-colors focus-visible:shadow-control-focus focus-visible:outline-none',
@@ -48,17 +53,37 @@ export function Pill({
 
 export function PillRow({
   label,
-  children
+  children,
+  radio = false
 }: {
   label: string
   children: React.ReactNode
+  radio?: boolean
 }): React.JSX.Element {
   return (
     <div className="flex items-start gap-3">
-      <span className="w-32 @max-[30rem]/rail-page:w-20 shrink-0 pt-1.5 text-[11.5px] font-medium text-muted-foreground">
+      <span className="w-[52px] whitespace-nowrap shrink-0 pt-1.5 text-[11.5px] font-medium text-muted-foreground">
         {label}
       </span>
-      <div className="flex min-w-0 flex-wrap items-center gap-y-1 rounded-2xl bg-muted p-[3px]">
+      <div
+        role={radio ? 'radiogroup' : 'group'}
+        aria-label={label}
+        onKeyDown={
+          radio
+            ? (e) => {
+                if (!['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+                  return
+                }
+                const buttons = e.currentTarget.querySelectorAll('button')
+                const next = buttons[e.target === buttons[0] ? 1 : 0]
+                e.preventDefault()
+                next?.focus()
+                next?.click()
+              }
+            : undefined
+        }
+        className="flex min-w-0 flex-wrap items-center gap-y-1 rounded-2xl bg-muted p-[3px]"
+      >
         {children}
       </div>
     </div>

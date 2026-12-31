@@ -43,6 +43,8 @@ export type GitHubWorkItem = {
   stateReason?: GitHubIssueStateReason | null
   url: string
   labels: string[]
+  labelColors?: Record<string, string>
+  reactionCounts?: Record<string, number>
   updatedAt: string
   /** Cross-repo lists merge on it; older hosts omit it. */
   createdAt?: string
@@ -107,9 +109,18 @@ export type GitHubWorkItemDetails = {
   assignees?: string[]
 }
 
+export type TaskRemotePage<T> = {
+  repo: GitHubRepositoryIdentity
+  viewer: string
+  open: number
+  closed: number
+  items: T[]
+  remote: 'origin' | 'upstream'
+}
 /** Piggyback issue/PR sources on Tasks refresh to avoid another IPC round trip. Per-source failures preserve successful items;
  * render items alongside error banners (e.g. private upstream 403), never discard the other side’s success. */
 export type ListWorkItemsResult<T> = {
+  taskOverview?: { pages: TaskRemotePage<T>[]; partial: boolean }
   items: T[]
   sources: {
     /** Affirmative other-forge identity; absent on unresolved or legacy results. */

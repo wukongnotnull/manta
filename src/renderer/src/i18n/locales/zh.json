@@ -1,5 +1,18 @@
 {
   "tasksUi": {
+    "entries": "{{total}} 个条目",
+    "created": "创建时间",
+    "updated": "最后更新",
+    "comments": "评论总数",
+    "match": "最佳匹配",
+    "reactions": "表情反应",
+    "order": "顺序",
+    "expand": "展开其余 {{total}} 条",
+    "viewAll": "在 GitHub 上查看全部 {{total}} 个",
+    "matches": "匹配 {{total}} 条 · ",
+    "loaded": "本机已载入 {{loaded}} 条 · 仓库共 {{total}} 条",
+    "most": "表情最多",
+    "least": "表情最少",
     "connect": "连接",
     "open": "打开",
     "back": "返回",

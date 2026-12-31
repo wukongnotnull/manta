@@ -46,6 +46,7 @@ export type GitHubWorkItemsListArgs = {
   query?: string
   page?: number
   noCache?: true
+  taskOverview?: 'issue' | 'pr'
   /** Local IPC only: a remote host gates its own reads. */
   wakeWslDistro?: boolean
 }

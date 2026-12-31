@@ -95,6 +95,7 @@ function ProjectBrowseRows(props: Props): React.JSX.Element {
             return (
               <ProjectPickerRow
                 key={key}
+                itemCount={match?.itemCount}
                 title={match?.title ?? `#${project.number}`}
                 subtitle={project.owner}
                 zombie={projectSettings.lastViewByProject[key]?.viewId == null}
@@ -138,6 +139,7 @@ function ProjectBrowseRows(props: Props): React.JSX.Element {
         {props.filteredBrowse.map((project) => (
           <ProjectPickerRow
             key={githubProjectIdentityKey(project)}
+            itemCount={project.itemCount}
             title={project.title}
             subtitle={project.owner}
             onClick={() =>

@@ -1,63 +1,125 @@
-import { Check, CaretDown as ChevronDown } from '@phosphor-icons/react'
+import { Check, CaretDown } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
 import type { TypeSortKey } from './github-type-query'
+import { reactions, type LocalSort } from './task-rows'
 import { useTranslate } from '@/i18n/use-translate'
-
-const SORT_KEYS: TypeSortKey[] = [
-  'created-desc',
-  'created-asc',
-  'updated-desc',
-  'updated-asc',
-  'comments-desc',
-  'comments-asc'
-]
 
 export function SortMenu({
   sort,
+  local,
+  enabled,
   onPick
 }: {
   sort: TypeSortKey | null
-  onPick: (key: TypeSortKey | null) => void
-}): React.JSX.Element {
+  local?: LocalSort
+  enabled: boolean
+  onPick: (key: TypeSortKey | null, custom?: LocalSort) => void
+}) {
   const t = useTranslate()
-  const labels: Record<TypeSortKey, string> = {
-    'created-desc': t('auto.components.TaskPage.sort.newest', 'Newest'),
-    'created-asc': t('auto.components.TaskPage.sort.oldest', 'Oldest'),
-    'updated-desc': t('auto.components.TaskPage.sort.recentlyUpdated', 'Recently updated'),
-    'updated-asc': t(
-      'auto.components.TaskPage.sort.leastRecentlyUpdated',
-      'Least recently updated'
-    ),
-    'comments-desc': t('auto.components.TaskPage.sort.mostCommented', 'Most commented'),
-    'comments-asc': t('auto.components.TaskPage.sort.leastCommented', 'Least commented')
+  const fields = {
+    created: t('tasksUi.created', 'Created on'),
+    updated: t('tasksUi.updated', 'Last updated'),
+    comments: t('tasksUi.comments', 'Total comments'),
+    bestmatch: t('tasksUi.match', 'Best match'),
+    reactions: t('tasksUi.reactions', 'Reactions')
   }
-  const current = sort ?? 'created-desc'
+  const order = local?.order ?? (sort?.endsWith('-asc') ? 'asc' : 'desc')
+  const field =
+    local?.field ??
+    (sort?.startsWith('comments')
+      ? 'comments'
+      : sort?.startsWith('updated')
+        ? 'updated'
+        : 'created')
+  const directions = {
+    asc: t('auto.components.TaskPage.sort.oldest', 'Oldest'),
+    desc: t('auto.components.TaskPage.sort.newest', 'Newest')
+  }
+  const pick = (
+    by: keyof typeof fields,
+    dir: 'asc' | 'desc' = order,
+    reaction = local?.reaction ?? 'THUMBS_UP'
+  ) => {
+    if (by === 'reactions' || by === 'bestmatch') {
+      onPick(null, { field: by, order: dir, reaction })
+    } else {
+      onPick(by === 'created' && dir === 'desc' ? null : `${by}-${dir}`)
+    }
+  }
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        {/* oxlint-disable-next-line manta/shared-controls -- the 12px sort trigger with a 10px chevron matches the prototype filter row, below shared control sizes. */}
+        {/* oxlint-disable-next-line manta/shared-controls -- compact segmented-row trigger */}
         <button
           type="button"
-          className="flex cursor-pointer items-center gap-1 rounded-md border-0 bg-transparent px-1.5 py-1 text-[12px] text-muted-foreground transition-colors hover:bg-accent/60"
+          className="flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 text-[12px] text-muted-foreground hover:bg-accent/60"
         >
-          {labels[current]}
-          <ChevronDown className="size-2.5" />
+          {field === 'created'
+            ? directions[order]
+            : field === 'updated'
+              ? order === 'desc'
+                ? t('auto.components.TaskPage.sort.recentlyUpdated', 'Recently updated')
+                : t('auto.components.TaskPage.sort.leastRecentlyUpdated', 'Least recently updated')
+              : field === 'comments'
+                ? order === 'desc'
+                  ? t('auto.components.TaskPage.sort.mostCommented', 'Most commented')
+                  : t('auto.components.TaskPage.sort.leastCommented', 'Least commented')
+                : field === 'reactions'
+                  ? order === 'desc'
+                    ? t('tasksUi.most', 'Most reactions')
+                    : t('tasksUi.least', 'Least reactions')
+                  : fields[field]}{' '}
+          <CaretDown className="size-2.5" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="min-w-48">
         <DropdownMenuLabel>{t('auto.components.TaskPage.sort.by', 'Sort by')}</DropdownMenuLabel>
-        {SORT_KEYS.map((key) => (
-          <DropdownMenuItem key={key} onClick={() => onPick(key === 'created-desc' ? null : key)}>
-            <span className="flex-1">{labels[key]}</span>
-            {current === key ? <Check className="size-3.5" /> : null}
-          </DropdownMenuItem>
-        ))}
+        {(['created', 'updated', 'comments', 'bestmatch'] as const).map((key) =>
+          key === 'bestmatch' && !enabled ? null : (
+            <DropdownMenuItem key={key} onSelect={() => pick(key)}>
+              <span className="flex-1">{fields[key]}</span>
+              {field === key && <Check />}
+            </DropdownMenuItem>
+          )
+        )}
+        {enabled && (
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>
+              {fields.reactions}
+              {field === 'reactions' && <Check />}
+            </DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              {Object.entries(reactions).map(([name, emoji]) => (
+                <DropdownMenuItem key={name} onSelect={() => pick('reactions', order, name)}>
+                  {emoji}
+                  {field === 'reactions' && name === local?.reaction && <Check />}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        )}
+        {field !== 'bestmatch' && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel>{t('tasksUi.order', 'Order')}</DropdownMenuLabel>
+            {(['asc', 'desc'] as const).map((key) => (
+              <DropdownMenuItem key={key} onSelect={() => pick(field, key)}>
+                <span className="flex-1">{directions[key]}</span>
+                {order === key && <Check />}
+              </DropdownMenuItem>
+            ))}
+          </>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   )

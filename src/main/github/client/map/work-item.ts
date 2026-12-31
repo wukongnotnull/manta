@@ -28,6 +28,7 @@ export function mapIssueWorkItem(
       'state_reason' in item ? item.state_reason : item.stateReason
     ),
     url: String(item.html_url ?? item.url ?? ''),
+    ...labelColors(item.labels),
     labels: Array.isArray(item.labels)
       ? item.labels
           .map((label) =>
@@ -88,6 +89,7 @@ export function mapPullRequestWorkItem(
             ? 'draft'
             : 'open',
     url: String(item.html_url ?? item.url ?? ''),
+    ...labelColors(item.labels),
     labels: Array.isArray(item.labels)
       ? item.labels
           .map((label) =>
@@ -153,4 +155,20 @@ export function mapPullRequestWorkItem(
       : {}),
     ...(isCrossRepository !== null ? { isCrossRepository } : {})
   }
+}
+
+function labelColors(labels: unknown) {
+  const colors = new Map<string, string>()
+  if (Array.isArray(labels)) {
+    for (const label of labels) {
+      if (
+        typeof label?.name === 'string' &&
+        typeof label.color === 'string' &&
+        /^[a-f0-9]{6}$/i.test(label.color)
+      ) {
+        colors.set(label.name, label.color)
+      }
+    }
+  }
+  return colors.size ? { labelColors: Object.fromEntries(colors) } : {}
 }

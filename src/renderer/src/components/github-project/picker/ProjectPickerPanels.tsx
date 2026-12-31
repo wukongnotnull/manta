@@ -1,5 +1,11 @@
 import React from 'react'
-import { Warning as AlertTriangle, Spinner as Loader, PushPin as Pin } from '@phosphor-icons/react'
+import {
+  Kanban,
+  ArrowUpRight,
+  Warning as AlertTriangle,
+  Spinner as Loader,
+  PushPin as Pin
+} from '@phosphor-icons/react'
 import { GhAuthErrorHelp } from '../auth-errors/GhAuthErrorHelp'
 import { projectViewErrorMessage } from '../auth-errors/project-view-error-copy'
 import { cn } from '@/lib/class-names'
@@ -19,7 +25,7 @@ export function ProjectPickerSection({
   children: React.ReactNode
 }): React.JSX.Element {
   return (
-    <div className="py-1 [.project-gallery_&]:grid [.project-gallery_&]:grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] [.project-gallery_&]:gap-2.5">
+    <div className="py-1 [.project-gallery_&]:grid [.project-gallery_&]:pt-2 [.project-gallery_&]:grid-cols-1 @min-[40rem]/rail-page:[.project-gallery_&]:grid-cols-2 @min-[64rem]/rail-page:[.project-gallery_&]:grid-cols-3 [.project-gallery_&]:gap-2.5">
       <div className="col-span-full px-2 pb-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
         {label}
       </div>
@@ -31,6 +37,7 @@ export function ProjectPickerSection({
 export function ProjectPickerRow({
   title,
   subtitle,
+  itemCount,
   onClick,
   zombie,
   canPin,
@@ -39,6 +46,7 @@ export function ProjectPickerRow({
 }: {
   title: string
   subtitle: string
+  itemCount?: number
   onClick: () => void
   zombie?: boolean
   canPin?: boolean
@@ -47,13 +55,30 @@ export function ProjectPickerRow({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="group flex min-w-0 items-center gap-2 rounded px-2 py-1 hover:bg-muted/50 [.project-gallery_&]:rounded-xl [.project-gallery_&]:bg-card [.project-gallery_&]:p-4 [.project-gallery_&]:shadow-sm [.project-gallery_&]:hover:bg-accent">
-      <button type="button" onClick={onClick} className="flex min-w-0 flex-1 flex-col text-left">
-        <span className="truncate text-sm">{title}</span>
-        <span className="truncate text-[10px] text-muted-foreground">{subtitle}</span>
+    <div className="group flex min-w-0 items-center gap-2 rounded px-2 py-1 hover:bg-muted/50 [.project-gallery_&]:rounded-xl [.project-gallery_&]:border [.project-gallery_&]:border-border [.project-gallery_&]:bg-muted [.project-gallery_&]:px-4 [.project-gallery_&]:py-3 [.project-gallery_&]:hover:bg-card [.project-gallery_&]:relative">
+      <button
+        type="button"
+        onClick={onClick}
+        title={subtitle}
+        className="flex min-w-0 flex-1 items-center gap-3 text-left [.project-gallery_&]:after:absolute [.project-gallery_&]:after:inset-0"
+      >
+        <span className="hidden size-8 shrink-0 items-center justify-center rounded-lg bg-card [.project-gallery_&]:flex">
+          <Kanban className="size-[15px]" />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="truncate text-sm [.project-gallery_&]:text-[13.5px] [.project-gallery_&]:font-medium">
+            {title}
+          </span>
+          <span className="truncate text-[10px] text-muted-foreground [.project-gallery_&]:mt-0.5 [.project-gallery_&]:text-[11.5px]">
+            {itemCount == null
+              ? subtitle
+              : t('tasksUi.entries', '{{total}} items', { total: itemCount })}
+          </span>
+        </span>
+        <ArrowUpRight className="hidden size-[13px] shrink-0 text-muted-foreground [.project-gallery_&]:block" />
       </button>
       {zombie ? (
-        <div className="flex items-center gap-1">
+        <div className="relative flex items-center gap-1">
           <AlertTriangle className="size-3.5 text-amber-500" />
           <button
             type="button"
@@ -68,7 +93,7 @@ export function ProjectPickerRow({
         <button
           type="button"
           title={t('auto.components.github.project.ProjectPicker.8ab5447c64', 'Pin')}
-          className="can-hover:opacity-0 group-hover:opacity-100"
+          className="relative can-hover:opacity-0 group-hover:opacity-100"
           onClick={onPin}
         >
           <Pin className="size-3.5" />

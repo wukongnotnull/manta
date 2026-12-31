@@ -1,3 +1,4 @@
+import { TaskLabel } from './TaskLabel'
 import type { GitHubWorkItem } from '../../../../../../shared/github/work-items/work-item-types'
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
 import type { GitHubInboxData } from './use-github-inbox'
@@ -122,12 +123,7 @@ function InboxAssignedRow({
             {workItemRepoFullName(item)}
           </span>
           {item.labels.slice(0, 3).map((label) => (
-            <span
-              key={label}
-              className="rounded-full border border-border/60 px-1.5 py-0.5 text-[10.5px]"
-            >
-              {label}
-            </span>
+            <TaskLabel key={label} label={label} color={item.labelColors?.[label]} />
           ))}
         </span>
       </span>

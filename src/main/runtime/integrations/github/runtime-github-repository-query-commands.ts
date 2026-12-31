@@ -36,7 +36,8 @@ export class RuntimeGitHubRepositoryQueryCommands {
     limit?: number,
     query?: string,
     page?: number,
-    noCache?: boolean
+    noCache?: boolean,
+    taskOverview?: 'issue' | 'pr'
   ): Promise<ListWorkItemsResult<MainWorkItem>> {
     const repo = await this.deps.resolveRepo(repoSelector)
     return listWorkItems(
@@ -47,7 +48,8 @@ export class RuntimeGitHubRepositoryQueryCommands {
       repo.issueSourcePreference,
       getRepoRoutingConnectionId(repo),
       noCache,
-      ...this.deps.getLocalGitArgs(repo)
+      this.deps.getLocalGitArgs(repo)[0],
+      taskOverview
     )
   }
 

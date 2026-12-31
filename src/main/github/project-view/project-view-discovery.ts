@@ -28,6 +28,7 @@ type RawViewerDiscovery = {
       pageInfo?: { hasNextPage?: boolean; endCursor?: string | null }
       nodes?: ({
         id?: string
+        items?: { totalCount?: number }
         number?: number
         title?: string
         url?: string
@@ -40,7 +41,13 @@ type RawViewerDiscovery = {
         login?: string
         projectsV2?: {
           pageInfo?: { hasNextPage?: boolean; endCursor?: string | null }
-          nodes?: ({ id?: string; number?: number; title?: string; url?: string } | null)[]
+          nodes?: ({
+            id?: string
+            items?: { totalCount?: number }
+            number?: number
+            title?: string
+            url?: string
+          } | null)[]
         }
       } | null)[]
     }
@@ -74,7 +81,7 @@ export async function listAccessibleProjects(
           projectsV2(first:${DISCOVERY_PROJECTS_PER_ORG}${afterArg}) {
             pageInfo { hasNextPage endCursor }
             nodes {
-              id number title url
+              id number title url items(first:1){totalCount}
               owner { __typename ... on Organization { login } ... on User { login } }
             }
           }
@@ -117,6 +124,7 @@ export async function listAccessibleProjects(
         ownerType,
         number: n.number,
         title: n.title ?? '',
+        itemCount: n.items?.totalCount,
         url: n.url ?? '',
         source: 'viewer'
       })
@@ -146,7 +154,7 @@ export async function listAccessibleProjects(
               login
               projectsV2(first:${DISCOVERY_PROJECTS_PER_ORG}) {
                 pageInfo { hasNextPage endCursor }
-                nodes { id number title url }
+                nodes { id number title url items(first:1){totalCount} }
               }
             }
           }
@@ -191,6 +199,7 @@ export async function listAccessibleProjects(
           ownerType: 'organization',
           number: n.number,
           title: n.title ?? '',
+          itemCount: n.items?.totalCount,
           url: n.url ?? '',
           source: `org:${login}`
         })

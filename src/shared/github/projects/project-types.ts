@@ -195,6 +195,7 @@ export type GitHubProjectTable = {
 }
 
 export type GitHubProjectSummary = {
+  itemCount?: number
   id: string
   host?: string
   owner: string

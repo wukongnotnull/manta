@@ -1,11 +1,24 @@
 {
   "tasksUi": {
+    "entries": "{{total}} items",
+    "created": "Created on",
+    "updated": "Last updated",
+    "comments": "Total comments",
+    "match": "Best match",
+    "reactions": "Reactions",
+    "order": "Order",
+    "expand": "Show {{total}} more",
+    "viewAll": "View all {{total}} on GitHub",
+    "matches": "{{total}} matches · ",
+    "loaded": "{{loaded}} loaded locally · {{total}} in repositories",
+    "most": "Most reactions",
+    "least": "Least reactions",
     "connect": "Connect",
     "open": "Open",
     "back": "Back",
     "filters": "Filters",
-    "own": "Your repositories",
-    "upstream": "Upstream repositories",
+    "own": "Yours",
+    "upstream": "Upstream",
     "newWorkspace": "New workspace",
     "partial": "Some tasks could not be loaded. Refresh to retry."
   },
@@ -6340,7 +6353,7 @@
           "assigned": "Assigned to me",
           "involves": "Involves me",
           "review": "Review requests",
-          "label": "Relationship"
+          "label": "Role"
         },
         "typeSearch": {
           "placeholder": "Search title or number",

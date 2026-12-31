@@ -6,7 +6,6 @@ import {
   getInitialTaskRepoSelection,
   getTaskProjectPickerGroups
 } from '../../../../shared/work-items/task-repo-selection'
-import { isUpstreamTaskRepo } from './task-repo-scope'
 import { areStringSetsEqual } from '@/components/task-page/task-page-string-set-equality'
 import { buildSelectedReposKey } from '@/components/task-page/task-page-work-item-pagination'
 import {
@@ -45,25 +44,14 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
   const eligibleRepos = useMemo(() => getTaskEligibleRepos(repos), [repos])
 
   const provider = pageData.taskSource ?? settings?.defaultTaskSource ?? 'github'
-  const defaultRepos = useMemo(() => {
-    if (
-      provider !== 'github' ||
-      pageData.preselectedRepoId ||
-      settings?.defaultRepoSelection?.length
-    ) {
-      return eligibleRepos
-    }
-    const own = eligibleRepos.filter((repo) => !isUpstreamTaskRepo(repo))
-    return own
-  }, [provider, eligibleRepos, pageData.preselectedRepoId, settings?.defaultRepoSelection])
   const resolvedInitialSelection = useMemo<ReadonlySet<string>>(
     () =>
       getInitialTaskRepoSelection(
-        defaultRepos,
+        eligibleRepos,
         pageData.preselectedRepoId,
         settings?.defaultRepoSelection
       ),
-    [defaultRepos, pageData.preselectedRepoId, settings?.defaultRepoSelection]
+    [eligibleRepos, pageData.preselectedRepoId, settings?.defaultRepoSelection]
   )
   const [scopes, setScopes] = useState<Partial<Record<TaskProvider, ReadonlySet<string>>>>({})
   const repoSelection = scopes[provider] ?? resolvedInitialSelection

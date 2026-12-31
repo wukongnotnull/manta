@@ -18,6 +18,8 @@ import { resolveNewIssueOpenSeed } from '@/components/task-page/task-page-new-is
 import { effectiveIssueSource } from '@/components/github/IssueSourceSelector'
 import { useAppStore } from '@/store/index'
 
+import { useTaskOverview, type OverviewLoader, type TaskKind } from './use-task-overview'
+import type { TaskView } from './task-rows'
 type TabId = 'inbox' | 'issues' | 'prs' | 'boards'
 
 export function useGitHubNavigation() {
@@ -25,18 +27,24 @@ export function useGitHubNavigation() {
   const searches = useRef<Partial<Record<TabId, string>>>({})
   const scopes = useRef<Partial<Record<TabId, ReadonlySet<string>>>>({})
   const offsets = useRef<Partial<Record<TabId, number>>>({})
-  return { tab, setTab, searches, scopes, offsets }
+  const [views, setViews] = useState<Partial<Record<TaskKind, TaskView>>>({})
+  return { views, setViews, tab, setTab, searches, scopes, offsets }
 }
 export function GitHubTasksHome({
   model,
-  navigation
+  navigation,
+  loadOverview
 }: {
+  loadOverview?: OverviewLoader
   navigation: ReturnType<typeof useGitHubNavigation>
   model: TaskPageComposerActionsModel
 }): React.JSX.Element {
   const t = useTranslate()
   const intlLocale = useIntlLocale()
   const { tab, setTab, searches, scopes, offsets } = navigation
+  const [refreshId, refreshOverview] = useState(0)
+  const kind = tab === 'issues' || tab === 'prs' ? tab : null
+  const overview = useTaskOverview(model, kind, refreshId, loadOverview)
   const scroller = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const node = scroller.current
@@ -99,6 +107,7 @@ export function GitHubTasksHome({
   ]
 
   const refresh = () => {
+    refreshOverview((n) => n + 1)
     inbox.refresh()
     model.handleRefreshGithubTasks()
   }
@@ -257,8 +266,18 @@ export function GitHubTasksHome({
             pending={inbox.pending}
           />
         ) : null}
-        {tab === 'issues' ? <GitHubTypeSituation model={model} kind="issues" /> : null}
-        {tab === 'prs' ? <GitHubTypeSituation model={model} kind="prs" /> : null}
+        {kind && (
+          <GitHubTypeSituation
+            key={kind}
+            model={model}
+            kind={kind}
+            overview={overview}
+            view={navigation.views[kind] ?? {}}
+            update={(patch) =>
+              navigation.setViews((old) => ({ ...old, [kind]: { ...old[kind], ...patch } }))
+            }
+          />
+        )}
         {tab === 'boards' ? (
           <div className="mt-1 flex h-[75dvh] min-h-[420px] flex-col overflow-hidden">
             <ProjectViewWrapper

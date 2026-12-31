@@ -1,10 +1,9 @@
 import React from 'react'
 import {
-  ArrowRight,
+  ArrowUpRight,
   Check,
   CaretDown as ChevronDown,
   CaretLeft as ChevronLeft,
-  CircleDashed,
   Circle as CircleDot,
   Copy,
   ArrowSquareOut as ExternalLink,
@@ -24,8 +23,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { cn } from '@/lib/class-names'
 import { parseGitHubItemRepository as parseOwnerRepoFromItemUrl } from '../../../../../shared/github/work-items/work-item-target'
 import { formatRelativeTime } from '@/components/github/work-item-state-presentation'
-import { Trans } from 'react-i18next'
-import { i18n } from '@/i18n/i18n'
+import { TaskLabel } from '@/components/task-page/github/home/TaskLabel'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
 import { WorkItemIssueSourceIndicator } from './work-item-issue-source-indicator'
@@ -71,36 +69,21 @@ export function GitHubItemDialogIssueHeader({
   const t = useTranslate()
   const intlLocale = useIntlLocale()
   const ownerRepo = parseOwnerRepoFromItemUrl(workItem.url)
-  const issueStateBadgeTone =
-    localState === 'closed' ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'
-
   return (
     <>
-      <div className="flex-none px-6 py-2.5">
+      <div className="flex-none px-6 pt-1">
         <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
           <Button
             type="button"
             variant="ghost"
             size="sm"
             onClick={onClose}
-            className="-ml-2 h-7 gap-1 px-2 text-muted-foreground hover:text-foreground"
+            className="-ml-1 h-7 gap-1 px-1 text-[12.5px] text-muted-foreground hover:text-foreground"
             aria-label={backLabel}
           >
-            <ChevronLeft className="size-4" />
+            <ChevronLeft className="size-3" />
             {backLabel}
           </Button>
-          <span className="text-border">·</span>
-          {ownerRepo ? (
-            <>
-              <span className="truncate">
-                <span className="text-muted-foreground">{ownerRepo.owner}</span>
-                <span className="mx-1 text-muted-foreground/60">/</span>
-                <span className="font-medium text-foreground">{ownerRepo.repo}</span>
-              </span>
-              <span className="text-muted-foreground/60">·</span>
-            </>
-          ) : null}
-          <span className="font-mono text-muted-foreground">#{workItem.number}</span>
           <div className="ml-auto flex items-center gap-1">
             {refreshTask ? (
               <Tooltip>
@@ -152,33 +135,37 @@ export function GitHubItemDialogIssueHeader({
                   : t('auto.components.GitHubItemDialog.c43fe79ee0', 'Copy GitHub link')}
               </TooltipContent>
             </Tooltip>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  onClick={(event) => openAppHttpLink(workItem.url, { event })}
-                  aria-label={t('auto.components.GitHubItemDialog.3fdf777817', 'Open on GitHub')}
-                >
-                  <ExternalLink className="size-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom" sideOffset={6}>
-                {t('auto.components.GitHubItemDialog.3fdf777817', 'Open on GitHub')}
-              </TooltipContent>
-            </Tooltip>
           </div>
         </div>
       </div>
 
-      <div className="flex-none border-b border-border/60 px-6 py-3">
-        <div className="flex items-start gap-4">
-          <h1 className="min-w-0 flex-1 font-prose text-[22px] font-semibold leading-tight text-foreground">
+      <div className="flex-none px-6 pt-1.5 pb-4">
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px] text-muted-foreground">
+          <CircleDot className="size-3" />
+          Issue ·{' '}
+          {ownerRepo && (
+            <span className="font-mono text-[11.5px]">
+              {ownerRepo.owner}/{ownerRepo.repo}
+            </span>
+          )}
+          <span className="font-mono">#{workItem.number}</span> ·{' '}
+          {localState === 'closed' ? (
+            <span className="inline-flex items-center gap-1">
+              <Check className="size-[11px]" />
+              {t('auto.components.GitHubItemDialog.ab050dffec', 'Closed')}
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 text-status-success">
+              <span className="size-1.5 rounded-full bg-current" />
+              {t('auto.components.GitHubItemDialog.dc1ca081a8', 'Open')}
+            </span>
+          )}
+        </div>
+        <div className="mt-2.5 flex flex-col items-start gap-2">
+          <h1 className="min-w-0 flex-1 font-prose text-[22px] font-semibold leading-snug tracking-[-0.01em] text-foreground">
             <span className="break-words">{workItem.title}</span>
-            <span className="ml-2 font-light text-muted-foreground">#{workItem.number}</span>
           </h1>
-          <div className="flex shrink-0 items-center gap-2">
-            {/* Keep Orca’s primary workspace action prominent. */}
+          <div className="order-last mt-2 flex flex-wrap items-center gap-2">
             {issueAttachedWorkspace ? (
               <DropdownMenu modal={false}>
                 <ButtonGroup>
@@ -193,7 +180,7 @@ export function GitHubItemDialogIssueHeader({
                     )}
                   >
                     {t('auto.components.GitHubItemDialog.726db41722', 'Open workspace')}
-                    <ArrowRight className="size-3.5" />
+                    <ArrowUpRight className="size-[11px]" />
                   </Button>
                   <DropdownMenuTrigger asChild>
                     <Button
@@ -213,10 +200,6 @@ export function GitHubItemDialogIssueHeader({
                     <Plus className="size-4" />
                     {t('auto.components.GitHubItemDialog.36182aa57f', 'Start new workspace')}
                   </DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => openAppHttpLink(workItem.url)}>
-                    <ExternalLink className="size-4" />
-                    {t('auto.components.GitHubItemDialog.3fdf777817', 'Open on GitHub')}
-                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
@@ -227,67 +210,50 @@ export function GitHubItemDialogIssueHeader({
                 className="gap-1.5 whitespace-nowrap"
                 aria-label={t('auto.components.GitHubItemDialog.0ab4664a8b', 'Start workspace')}
               >
-                {t('auto.components.GitHubItemDialog.0ab4664a8b', 'Start workspace')}
-                <ArrowRight className="size-3.5" />
+                {t('auto.components.TaskPage.inbox.start', 'Start')}
+                <ArrowUpRight className="size-[11px]" />
               </Button>
             )}
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={(event) => openAppHttpLink(workItem.url, { event })}
+            >
+              {t('auto.components.GitHubItemDialog.3fdf777817', 'Open on GitHub')}
+              <ExternalLink className="size-[11px]" />
+            </Button>
           </div>
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
-          <span
-            className={cn(
-              'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-medium',
-              issueStateBadgeTone
+          <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-muted-foreground">
+            {workItem.author && <span>@{workItem.author}</span>}
+            {workItem.createdAt && (
+              <span>· {formatRelativeTime(workItem.createdAt, intlLocale)}</span>
             )}
-          >
-            {localState === 'closed' ? (
-              <CircleDashed className="size-3.5" />
-            ) : (
-              <CircleDot className="size-3.5" />
-            )}
-            {localState === 'closed'
-              ? t('auto.components.GitHubItemDialog.ab050dffec', 'Closed')
-              : t('auto.components.GitHubItemDialog.dc1ca081a8', 'Open')}
-          </span>
-          <span className="flex flex-wrap items-center gap-1.5">
             <span>
-              <Trans
-                i18n={i18n}
-                defaults={t(
-                  'auto.components.GitHubItemDialog.authorOpenedThisIssue',
-                  '<author/> opened this issue'
-                )}
-                components={{
-                  author: (
-                    <span className="font-semibold text-foreground">
-                      {workItem.author ??
-                        t('auto.components.GitHubItemDialog.773ff70035', 'unknown')}
-                    </span>
-                  )
-                }}
-              />
-            </span>
-            <span className="text-muted-foreground/80">
               {t(
                 'auto.components.GitHubItemDialog.middotUpdatedRelativeTime',
                 '· updated {{time}}',
-                {
-                  time: formatRelativeTime(workItem.updatedAt, intlLocale)
-                }
+                { time: formatRelativeTime(workItem.updatedAt, intlLocale) }
               )}
             </span>
-          </span>
-          <WorkItemIssueSourceIndicator
-            url={workItem.url}
-            repoId={effectiveRepoId}
-            repoPath={repoPath}
-          />
-          {issueAttachedWorkspaceLabel ? (
-            <span className="inline-flex min-w-0 items-center gap-1.5">
-              <FolderKanban className="size-3.5 shrink-0" />
-              <span className="truncate">{issueAttachedWorkspaceLabel}</span>
-            </span>
-          ) : null}
+            <WorkItemIssueSourceIndicator
+              url={workItem.url}
+              repoId={effectiveRepoId}
+              repoPath={repoPath}
+            />
+            {issueAttachedWorkspaceLabel ? (
+              <span className="inline-flex min-w-0 items-center gap-1.5">
+                <FolderKanban className="size-3.5 shrink-0" />
+                <span className="truncate">{issueAttachedWorkspaceLabel}</span>
+              </span>
+            ) : null}
+          </div>
+          {workItem.labels.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {workItem.labels.map((label) => (
+                <TaskLabel key={label} label={label} color={workItem.labelColors?.[label]} />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </>

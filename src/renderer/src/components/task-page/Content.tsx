@@ -45,7 +45,7 @@ export function TaskPageContent({
             repoPath={dialogRepoPath}
             repoId={dialogWorkItem.repoId}
             sourceContext={dialogSourceContext}
-            backLabel={t('auto.components.TaskPage.backToPullRequests', 'Pull requests')}
+            backLabel={t('tasksUi.back', 'Back')}
             onUse={(item) => {
               setDialogWorkItem(null)
               handleUseWorkItem(item)
@@ -62,7 +62,7 @@ export function TaskPageContent({
                 repoPath={dialogRepoPath}
                 repoId={dialogWorkItem.repoId}
                 sourceContext={dialogSourceContext}
-                backLabel={t('auto.components.TaskPage.backToGitHubList', 'GitHub list')}
+                backLabel={t('tasksUi.back', 'Back')}
                 onUse={(item) => {
                   setDialogWorkItem(null)
                   handleUseWorkItem(item)

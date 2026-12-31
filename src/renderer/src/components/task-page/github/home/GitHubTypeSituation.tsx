@@ -7,11 +7,12 @@ import {
   type TypeSituationKey
 } from './github-type-query'
 import { workItemRepoFullName } from './GitHubInbox'
-import { PaginationBar } from '../../PaginationBar'
+import { taskRows, type TaskView } from './task-rows'
+import type { useTaskOverview } from './use-task-overview'
 import { useTranslate } from '@/i18n/use-translate'
-import { MagnifyingGlass as Search, X, Circle as CircleDot } from '@phosphor-icons/react'
+import { MagnifyingGlass as Search, X } from '@phosphor-icons/react'
 import { Pill, PillRow, FacetSelect } from './type-situation-controls'
-import { TypeRow } from './TypeRow'
+import { TaskResults } from './TaskResults'
 import { SortMenu } from './SortMenu'
 import { RepositoryFilters } from './RepositoryFilters'
 import { useCommitQuery } from './use-commit-query'
@@ -23,16 +24,28 @@ type Model = TaskPageComposerActionsModel
 
 export function GitHubTypeSituation({
   model,
-  kind
+  kind,
+  view,
+  update,
+  overview
 }: {
+  view: TaskView
+  update: (patch: Partial<TaskView>) => void
+  overview: ReturnType<typeof useTaskOverview>
   model: Model
   kind: 'issues' | 'prs'
 }): React.JSX.Element {
   const t = useTranslate()
   const scope = kind === 'prs' ? 'pr' : 'issue'
   const commit = useCommitQuery(model)
-  const applied = model.appliedTaskSearch
+  const pages = overview?.pages.length ? overview.pages : undefined
+  const selected = pages?.filter(
+    (p) => model.repoSelection.has(p.repoId) && p.remote === (view.upstream ? 'upstream' : 'origin')
+  )
+  const applied = pages && view.search !== undefined ? view.search : model.appliedTaskSearch
   const query = useMemo(() => readTypeQuery(applied), [applied])
+  const data = selected ? taskRows(selected, query, view.sort) : null
+  const sort = view.sort ? `${view.sort.field}-${view.sort.order}` : query.sort
   const [text, setText] = useState(query.freeText)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -47,18 +60,44 @@ export function GitHubTypeSituation({
   const [expanded, setExpanded] = useState(false)
   const patch = useCallback(
     (next: Partial<TypeQueryModel>) => {
-      commit(writeTypeQuery({ ...query, ...next }, scope))
-    },
-    [commit, query, scope]
-  )
-  const submitText = useCallback(
-    (value: string) => {
-      const trimmed = value.trim()
-      if (trimmed !== query.freeText) {
-        patch({ freeText: trimmed })
+      const search = writeTypeQuery({ ...query, ...next }, scope)
+      update({
+        expanded: false,
+        search: pages ? search : undefined,
+        ...('sort' in next ? { sort: undefined } : {})
+      })
+      if (!pages) {
+        commit(search)
       }
     },
-    [patch, query.freeText]
+    [commit, query, scope, update, pages]
+  )
+  const submitText = useCallback(
+    (value: string, force = false) => {
+      const trimmed = value.trim()
+      if (trimmed === query.freeText) {
+        return
+      }
+      if (!force && /(?:^|\s)(is|author|label|assignee|sort):\S*$/.test(value)) {
+        return
+      }
+      if (/(?:^|\s)(is|author|label|assignee|sort):\S+/.test(trimmed)) {
+        const parsed = readTypeQuery(trimmed)
+        patch({
+          ...(/(?:^|\s)is:(open|closed|merged)\b/.test(trimmed) ? { state: parsed.state } : {}),
+          ...(parsed.author ? { author: parsed.author } : {}),
+          ...(parsed.assignee ? { assignee: parsed.assignee } : {}),
+          ...(parsed.situation !== 'all' ? { situation: parsed.situation } : {}),
+          ...(parsed.sort ? { sort: parsed.sort } : {}),
+          labels: [...new Set([...query.labels, ...parsed.labels])],
+          freeText: parsed.freeText
+        })
+        setText(parsed.freeText)
+        return
+      }
+      patch({ freeText: trimmed })
+    },
+    [patch, query]
   )
   useTaskSearchDebouncedApply(text, !composing && !model.dialogWorkItem, submitText)
 
@@ -80,21 +119,24 @@ export function GitHubTypeSituation({
   const selection = model.repoSelection
   const defaultScope = model.resolvedInitialSelection
   const scopeChanged =
-    selection.size !== defaultScope.size || [...selection].some((id) => !defaultScope.has(id))
+    view.upstream ||
+    selection.size !== defaultScope.size ||
+    [...selection].some((id) => !defaultScope.has(id))
   const filterCount = [
     query.state !== 'open',
     query.situation !== 'all',
     scopeChanged,
     query.author,
     query.assignee,
-    query.sort,
+    sort,
     ...query.labels
   ].filter(Boolean).length
 
+  const pool = data?.pool ?? model.filteredWorkItems
   const vocab = useMemo(() => {
-    const items = model.filteredWorkItems
+    const items = pool
     const authors = [
-      ...new Set(items.map((i) => i.author).filter((a): a is string => Boolean(a)))
+      ...new Set(pool.map((i) => i.author).filter((a): a is string => Boolean(a)))
     ].sort()
     const assignees = [
       ...new Set(items.flatMap((i) => (i.assignees ?? []).map((a) => a.login).filter(Boolean)))
@@ -107,7 +149,7 @@ export function GitHubTypeSituation({
     }
     const labels = [...labelCount.entries()].sort((a, b) => b[1] - a[1]).map(([name]) => name)
     return { authors, assignees, labels }
-  }, [model.filteredWorkItems])
+  }, [pool])
 
   const chips: { qual: string; value: string; clear: () => void }[] = [
     ...(query.state !== 'all'
@@ -124,32 +166,29 @@ export function GitHubTypeSituation({
     ...(query.assignee
       ? [{ qual: 'assignee', value: query.assignee, clear: () => patch({ assignee: null }) }]
       : []),
-    ...(query.sort ? [{ qual: 'sort', value: query.sort, clear: () => patch({ sort: null }) }] : [])
+    ...(sort ? [{ qual: 'sort', value: sort, clear: () => patch({ sort: null }) }] : [])
   ]
   const dirty = filterCount > 0 || text.trim() !== '' || query.freeText !== ''
   const clearAll = (): void => {
-    commit(
-      writeTypeQuery(
-        {
-          state: 'open',
-          situation: 'all',
-          author: null,
-          assignee: null,
-          labels: [],
-          sort: null,
-          freeText: ''
-        },
-        scope
-      )
-    )
+    update({
+      sort: undefined,
+      upstream: false,
+      expanded: false,
+      search: `is:${scope} is:open`
+    })
+    if (!pages) {
+      commit(`is:${scope} is:open`)
+    }
     setText('')
     if (scopeChanged) {
       model.setRepoSelection(defaultScope)
     }
   }
 
-  const items = model.filteredWorkItems
-  const multiRepo = new Set(items.map((i) => workItemRepoFullName(i))).size > 1
+  const pending = !overview && model.taskPickerRepos.length > 0
+  const all = pending ? [] : (data?.rows ?? (view.upstream ? [] : model.filteredWorkItems))
+  const items = data && !view.expanded && !query.freeText ? all.slice(0, 15) : all
+  const multiRepo = new Set(pool.map((i) => workItemRepoFullName(i))).size > 1
 
   return (
     <div className="min-w-0">
@@ -198,10 +237,20 @@ export function GitHubTypeSituation({
             onCompositionEnd={() => setComposing(false)}
             onBlur={() => {
               if (!composing) {
-                submitText(text)
+                submitText(text, true)
               }
             }}
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => {
+              const raw = e.target.value
+              setText(raw)
+              if (
+                !composing &&
+                /\s$/.test(raw) &&
+                /(?:^|\s)(is|author|label|assignee|sort):\S+\s/.test(raw)
+              ) {
+                submitText(raw)
+              }
+            }}
             onKeyDown={(e) => {
               if (e.key !== 'Enter') {
                 return
@@ -215,7 +264,7 @@ export function GitHubTypeSituation({
                 return
               }
               e.preventDefault()
-              submitText(text)
+              submitText(text, true)
             }}
           />
           {dirty ? (
@@ -231,8 +280,17 @@ export function GitHubTypeSituation({
             </button>
           ) : null}
         </div>
+        {data && (
+          <span role="status" className="text-[12px] text-muted-foreground tabular-nums">
+            {data.rows.length !== pool.length &&
+              t('tasksUi.matches', '{{total}} matches · ', { total: data.rows.length })}
+            {t('tasksUi.loaded', '{{loaded}} loaded locally · {{total}} in repositories', {
+              loaded: pool.length,
+              total: data.total.toLocaleString()
+            })}
+          </span>
+        )}
       </div>
-
       <Button
         type="button"
         className="mb-2 @min-[40rem]/rail-page:hidden"
@@ -245,7 +303,7 @@ export function GitHubTypeSituation({
       </Button>
       <div className={expanded ? '' : '@max-[40rem]/rail-page:hidden'}>
         <div className="space-y-2">
-          <PillRow label={t('auto.components.TaskPage.situation.label', 'Relationship')}>
+          <PillRow label={t('auto.components.TaskPage.situation.label', 'Role')}>
             {situations.map((s) => (
               <Pill
                 key={s.key}
@@ -265,18 +323,27 @@ export function GitHubTypeSituation({
               />
             ))}
           </PillRow>
-          <RepositoryFilters model={model} />
+          <RepositoryFilters
+            model={model}
+            pages={pages}
+            upstream={view.upstream}
+            onRemote={(upstream) => update({ upstream, expanded: false })}
+          />
         </div>
 
-        <div className="mt-2 mb-1 flex flex-wrap items-center gap-3">
-          <PillRow label={t('auto.components.TaskPage.state.label', 'State')}>
+        <div className="mt-2 mb-3 flex flex-wrap items-center gap-3">
+          <PillRow radio label={t('auto.components.TaskPage.state.label', 'State')}>
             <Pill
               label={t('auto.components.TaskPage.state.open', 'Open')}
+              count={data?.open}
+              radioTab={query.state === 'closed' ? -1 : 0}
               active={query.state === 'open'}
               onClick={() => patch({ state: 'open' })}
             />
             <Pill
               label={t('auto.components.TaskPage.state.closed', 'Closed')}
+              count={data?.closed}
+              radioTab={query.state === 'closed' ? 0 : -1}
               active={query.state === 'closed'}
               onClick={() => patch({ state: 'closed' })}
             />
@@ -310,90 +377,32 @@ export function GitHubTypeSituation({
               })
             }
           />
-          <SortMenu sort={query.sort} onPick={(key) => patch({ sort: key })} />
+          <SortMenu
+            enabled={!!data}
+            local={view.sort}
+            sort={query.sort}
+            onPick={(key, custom) => {
+              patch({ sort: key })
+              update({ sort: custom })
+            }}
+          />
         </div>
       </div>
-      {!model.tasksError && !model.githubUnavailable && model.unresolvedSourceRepos.length > 0 && (
-        <p role="status" className="py-2 text-xs text-status-warning-text">
-          {t('tasksUi.partial', 'Some tasks could not be loaded. Refresh to retry.')}
-        </p>
-      )}
-      {model.tasksError ? (
-        <div className="border-b border-border px-2 py-3 text-sm text-destructive wrap-anywhere">
-          {model.tasksError}
-        </div>
-      ) : null}
-      {!model.tasksError && model.githubUnavailable ? (
-        <div
-          role="alert"
-          className="border-b border-border/50 bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
-        >
-          {t(
-            'auto.components.TaskPage.75a38d7df8',
-            'GitHub data is temporarily unavailable. Its API may be down, rate-limited, or unreachable. Please try again shortly.'
-          )}
-        </div>
-      ) : null}
-
-      {/* rows */}
-      {model.showGitHubTaskSkeletons && !items.length ? (
-        <div className="flex flex-col">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="flex items-center gap-3 px-3 py-2">
-              <div className="h-3 w-10 animate-pulse rounded bg-muted/70" />
-              <div className="h-3.5 flex-1 animate-pulse rounded bg-muted/70" />
-              <div className="h-3 w-16 animate-pulse rounded bg-muted/60" />
-            </div>
-          ))}
-        </div>
-      ) : items.length === 0 && !model.tasksError && !model.githubUnavailable ? (
-        <div className="flex flex-col items-center gap-1.5 py-14 text-center">
-          <CircleDot className="size-5 text-muted-foreground" />
-          <div className="text-[13.5px] font-medium text-foreground">
-            {kind === 'prs'
-              ? t('auto.components.TaskPage.empty.noMatchingPrs', 'No matching pull requests')
-              : t('auto.components.TaskPage.empty.noMatchingIssues', 'No matching issues')}
-          </div>
-          <div className="text-[12.5px] text-muted-foreground">
-            {t(
-              'auto.components.TaskPage.empty.adjustFilters',
-              'Try adjusting the search or filters'
-            )}
-          </div>
-          {dirty && (
-            <Button variant="ghost" size="sm" onClick={clearAll}>
-              {t('auto.components.TaskPage.typeSearch.clearAll', 'Clear all filters')}
-            </Button>
-          )}
-        </div>
-      ) : (
-        <div className="flex flex-col">
-          {items.map((item) => (
-            <TypeRow
-              key={`${item.repoId}:${item.repoHostId ?? ''}:${item.id}`}
-              item={item}
-              showRepo={multiRepo}
-              model={model}
-            />
-          ))}
-        </div>
-      )}
-
-      {items.length > 0 && !model.showGitHubTaskSkeletons && model.totalPages > 1 ? (
-        <PaginationBar
-          currentPage={model.currentPage}
-          totalPages={model.totalPages}
-          loadingTarget={model.loadingTargetPage}
-          disabled={model.githubListRevalidating}
-          onPageChange={(page) => {
-            if (model.pages[page] !== null && model.pages[page] !== undefined) {
-              model.setCurrentPage(page)
-            } else {
-              void model.handleLoadNextPage(page)
-            }
-          }}
-        />
-      ) : null}
+      <TaskResults
+        model={model}
+        kind={kind}
+        dirty={dirty}
+        clearAll={clearAll}
+        items={items}
+        multiRepo={multiRepo}
+        pending={pending}
+        overview={!!data}
+        partial={overview?.partial}
+        hidden={all.length - items.length}
+        expand={() => update({ expanded: true })}
+        single={selected?.length === 1 ? selected[0] : undefined}
+        total={data?.total}
+      />
     </div>
   )
 }

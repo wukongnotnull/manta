@@ -69,7 +69,7 @@ export function TaskRowShell({
   )
 
   return (
-    <div className="group/taskrow flex min-w-0 items-center rounded-lg transition-colors hover:bg-accent/60">
+    <div className="group/taskrow relative flex min-w-0 items-center rounded-lg transition-colors hover:bg-accent/60">
       {/* oxlint-disable-next-line manta/shared-controls -- a native button cannot nest the row's own start action; the row needs button semantics on a container. */}
       <div
         role="button"
@@ -83,18 +83,21 @@ export function TaskRowShell({
         }}
         className={cn(
           'flex min-w-0 flex-1 cursor-pointer items-center gap-3 @max-[30rem]/rail-page:gap-1.5 rounded-lg text-left focus-visible:outline-none focus-visible:shadow-control-focus',
-          dense ? 'px-3 py-1.5' : 'px-4 py-3'
+          dense ? 'px-3 py-1.5' : 'px-4 py-3',
+          attached.length === 1 ? 'pr-28' : dense ? 'pr-11' : 'pr-[72px]'
         )}
       >
         {children}
       </div>
-      <TaskWorkspaceAction
-        attached={attached}
-        dense={dense}
-        startLabel={startLabel}
-        onOpen={(id) => model.handleOpenOrUseGitHubWorkItem(item, id)}
-        onCreate={() => model.handleUseWorkItem(item)}
-      />
+      <div className="absolute right-0 top-1/2 z-[2] -translate-y-1/2">
+        <TaskWorkspaceAction
+          attached={attached}
+          dense={dense}
+          startLabel={startLabel}
+          onOpen={(id) => model.handleOpenOrUseGitHubWorkItem(item, id)}
+          onCreate={() => model.handleUseWorkItem(item)}
+        />
+      </div>
     </div>
   )
 }

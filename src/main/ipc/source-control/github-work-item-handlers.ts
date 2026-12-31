@@ -102,6 +102,7 @@ export function registerGitHubWorkItemHandlers(store: Store, ipc: IpcHandleRegis
         query?: string
         page?: number
         noCache?: boolean
+        taskOverview?: 'issue' | 'pr'
         /** A Tasks Refresh/Retry/search or single-repo open: a user act that may start the distro. */
         wakeWslDistro?: boolean
       }
@@ -120,7 +121,8 @@ export function registerGitHubWorkItemHandlers(store: Store, ipc: IpcHandleRegis
             repo.issueSourcePreference,
             getGitHubRepoConnectionId(repo),
             args.noCache,
-            ...getGitHubLocalGitOptionArgs(store, repo)
+            getGitHubLocalGitOptionArgs(store, repo)[0],
+            args.taskOverview
           ),
         { wake: args.wakeWslDistro === true }
       )

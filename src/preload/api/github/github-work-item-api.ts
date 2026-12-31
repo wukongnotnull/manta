@@ -116,6 +116,7 @@ export type GithubWorkItemApi = {
     query?: string
     page?: number
     noCache?: boolean
+    taskOverview?: 'issue' | 'pr'
     wakeWslDistro?: boolean
   }) => Promise<ListWorkItemsResult<Omit<GitHubWorkItem, 'repoId'>>>
   updateIssue: (
