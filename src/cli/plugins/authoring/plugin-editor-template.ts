@@ -75,7 +75,7 @@ export function editor(input: PluginTemplateInput): PluginTemplate {
     description:
       'Custom editor in TypeScript on the document session, with a Node test (needs --approve to load)',
     files: {
-      'orca-plugin.json': manifest(input, `Edits ${extension} files.`, {
+      'manta-extension.json': manifest(input, `Edits ${extension} files.`, {
         execution: 'sandboxed-ui',
         pluginApi: 1,
         contributes: {

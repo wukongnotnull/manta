@@ -112,8 +112,8 @@ export function hasAutomationRunBackgroundWork(
 
 function automationCommands(automationId: string, runId: string): string {
   return [
-    `Check status: orca automations runs --id ${automationId}`,
-    `Cancel run: orca automations cancel-run --id ${automationId} --run ${runId}`
+    `Check status: manta automations runs --id ${automationId}`,
+    `Cancel run: manta automations cancel-run --id ${automationId} --run ${runId}`
   ].join('\n')
 }
 

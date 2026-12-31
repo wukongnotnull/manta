@@ -15,7 +15,7 @@ function handoffIntro(): string {
     'Use {{command}}. If the skill is missing, run "{{install}}".',
     {
       command: HANDOFF_COMMAND,
-      install: `orca skills get ${ORCA_CLI_SKILL_NAME}`
+      install: `manta skills get ${ORCA_CLI_SKILL_NAME}`
     }
   )
 }

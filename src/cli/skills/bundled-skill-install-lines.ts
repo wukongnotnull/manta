@@ -1,4 +1,5 @@
-// Text for `orca skills install|update` plans and results.
+import { publicSkillName } from './bundled-skill-guide-table'
+// Text for `manta skills install|update` plans and results.
 import type {
   BundledSkillOp,
   BundledSkillOpOutcome,
@@ -109,7 +110,7 @@ export function hasReplaceableLeave(plan: BundledSkillPlan): boolean {
 
 export function describePlan(plan: BundledSkillPlan): string[] {
   return plan.skills.flatMap((entry) => [
-    entry.name,
+    publicSkillName(entry.name),
     ...entry.ops.map((op) => `  ${op.path}: ${describePlanOp(op)}`)
   ])
 }

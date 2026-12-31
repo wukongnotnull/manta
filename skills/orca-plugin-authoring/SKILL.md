@@ -1,12 +1,12 @@
 ---
 name: orca-plugin-authoring
 description: >-
-  Build, debug, test, and publish Manta plugins end to end: app, terminal, and icon themes,
+  Build, debug, test, and publish Manta extensions end to end: app, terminal, and icon themes,
   syntaxes, language packs, custom editors, HTML or TSX components sidebar panels, palette
   commands and shortcuts, and Node worker commands that react to workspace and agent events.
-  Use when the user asks to make, change, fix, or ship a Manta plugin, to add a panel,
-  command, theme, editor, or language to Manta, or works in a folder with an orca-plugin.json.
-  Use `orca-cli` only to list, enable, or disable plugins that are already installed.
+  Use when the user asks to make, change, fix, or ship a Manta extension, to add a panel,
+  command, theme, editor, or language to Manta, or works in a folder with a manta-extension.json.
+  Use `orca-cli` only to list, enable, or disable extensions that are already installed.
 ---
 
 # Manta Plugin Authoring

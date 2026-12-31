@@ -410,11 +410,11 @@
       "userAgent": {
         "title": "Identidad del navegador",
         "descriptionPageKinds": "Configura el agente de usuario de las páginas renderizadas aquí, incluidas las páginas SSH y remotas configuradas en Este dispositivo. Reinicia para aplicar.",
-        "serverPagesNote": "Las páginas en Servidor (transmitido) usan la identidad de ese servidor; cámbiela allí con orca browser identity set.",
+        "serverPagesNote": "Las páginas en Servidor (transmitido) usan la identidad de ese servidor; cámbiela allí con manta browser identity set.",
         "remoteUnsupported": "Gestiona la identidad del navegador en el host remoto con la CLI de Manta.",
         "loading": "Cargando…",
         "resetRequired": "Los datos de identidad deben restablecerse explícitamente antes de que se puedan cambiar.",
-        "resetRequiredCommand": "Restablecerlo desde la línea de comandos: orca browser identity set --mode <mode> --reset",
+        "resetRequiredCommand": "Restablecerlo desde la línea de comandos: manta browser identity set --mode <mode> --reset",
         "optionClean": "Limpio",
         "optionCleanTooltip": "Elimina los tokens Orca y Electron para que coincidan con las sesiones de Chrome importadas.",
         "optionNative": "Nativo",
@@ -998,7 +998,7 @@
     "uninstall": {
       "groupTitle": "Desinstalar",
       "title": "Desinstalar Orca",
-      "searchDescription": "Quita los hooks de agentes, el comando orca, el servidor orca serve y los hooks en los hosts SSH.",
+      "searchDescription": "Quita los hooks de agentes, el comando manta, el servidor manta serve y los hooks en los hosts SSH.",
       "keywords": {
         "uninstall": "desinstalar",
         "remove": "quitar",
@@ -1029,7 +1029,7 @@
       "rows": {
         "hooksIn": "Hooks en {{targets}}",
         "cliCommand": "CLI <cmd>{{name}}</cmd> en tu PATH",
-        "service": "Servidor <cmd>orca serve</cmd>",
+        "service": "Servidor <cmd>manta serve</cmd>",
         "hookScripts": "Scripts de hooks",
         "terminalDaemon": "Proceso en segundo plano del terminal"
       },
@@ -1055,7 +1055,7 @@
       "summary": {
         "hooksIn": "hooks en {{targets}}",
         "cliCommand": "la CLI <cmd>{{name}}</cmd>",
-        "service": "el servidor <cmd>orca serve</cmd>",
+        "service": "el servidor <cmd>manta serve</cmd>",
         "terminalDaemon": "el proceso en segundo plano del terminal",
         "hookScripts": "scripts de hooks",
         "nothing": "No hay nada fuera de la app que quitar.",
@@ -8711,8 +8711,8 @@
           "copyLinkFailure": "No se pudo copiar el enlace",
           "issueLinkLabel": "Enlace del issue",
           "cliHeader": "Manta CLI",
-          "cliCreatedFromAgent": "Creado por un agente a través de `orca worktree create`",
-          "cliCreatedFromShell": "Creado a través de `orca worktree create`",
+          "cliCreatedFromAgent": "Creado por un agente a través de `manta worktree create`",
+          "cliCreatedFromShell": "Creado a través de `manta worktree create`",
           "cliStartupAgent": "Started with {{value0}}",
           "cliCreated": "Creado por Manta CLI",
           "linkedJira": "Jira {{value0}} vinculado",
@@ -10015,7 +10015,7 @@
           "removeFailed": "No se pudo eliminar el perfil \"{{value0}}\"."
         },
         "BrowserUseComputerUseNotice": {
-          "79209b37b9": "Computer Use puede controlar apps locales y usar sesiones de navegador existentes. Instala la habilidad Orca Computer Use y concede permisos de privacidad en macOS.",
+          "79209b37b9": "Computer Use puede controlar apps locales y usar sesiones de navegador existentes. Instala la habilidad Manta Computer Use y concede permisos de privacidad en macOS.",
           "333984cf90": "Usar una sesión de navegador existente",
           "9895ed44de": "Abrir Computer Use"
         },
@@ -10117,7 +10117,7 @@
         },
         "ComputerUsePane": {
           "1735461723": "Permite a los agents inspeccionar y operar apps de escritorio locales.",
-          "93255aaf18": "Skill Orca Computer Use",
+          "93255aaf18": "Skill Manta Computer Use",
           "45f8e22c2e": "Abrir",
           "d95d1cfab8": "Actualizar",
           "0c29da5805": "Listo",
@@ -11817,7 +11817,7 @@
             "651f35b2c6": "conmutador",
             "e5bc35d59e": "ventana",
             "d18b54ca90": "Dock",
-            "1f2880a9d5": "orca",
+            "1f2880a9d5": "manta",
             "2cfb3420c0": "icono de la aplicación",
             "e80c2af428": "Aparece en el Dock y en el selector de ventanas.",
             "ac79fe4a04": "mostrar",
@@ -12095,7 +12095,7 @@
               "2fb24d17db": "Importa cookies de Chrome, Edge u otros navegadores para que los agentes puedan reutilizar tus inicios de sesión.",
               "cee44fb442": "automatización",
               "a57c2172dc": "navegador-agente",
-              "f5b8fdddf5": "orca-cli",
+              "f5b8fdddf5": "manta-cli",
               "e5a784bc54": "instalar",
               "9d97446873": "agent",
               "a2d489263e": "skill",
@@ -12981,7 +12981,7 @@
           "search": {
             "ca6a0c2df7": "atajo",
             "4811a8264a": "terminal primero",
-            "afda131738": "orca primero",
+            "afda131738": "manta primero",
             "0ecfc47434": "conflicto",
             "0f8cb15582": "agente",
             "f1adebbe8c": "shell",
@@ -14044,9 +14044,9 @@
           "restarting": "Reiniciando…",
           "updated": "Actualizado",
           "failed": "Error al actualizar",
-          "nodeServerHelp": "Instala la versión más reciente de Orca en el servidor y luego reinicia orca serve.",
+          "nodeServerHelp": "Instala la versión más reciente de Orca en el servidor y luego reinicia manta serve.",
           "updaterNotStartedHelp": "Orca en este servidor no ha iniciado su actualizador. Reinicia Orca allí y vuelve a comprobarlo, o actualízalo en el servidor.",
-          "headlessServeHelp": "Este servidor ejecuta orca serve sin un supervisor de actualizaciones. Actualiza Orca en el servidor y luego reinicia su servicio.",
+          "headlessServeHelp": "Este servidor ejecuta manta serve sin un supervisor de actualizaciones. Actualiza Orca en el servidor y luego reinicia su servicio.",
           "systemPackageHelp": "Actualiza Orca en el servidor con su gestor de paquetes, por ejemplo con apt o dnf para un .deb o .rpm.",
           "disabledByHostPolicyHelp": "El administrador de este servidor desactivó las actualizaciones de Orca.",
           "devBuildHelp": "Este servidor ejecuta una compilación de desarrollo. Actualízala desde su copia del código fuente.",
@@ -14140,9 +14140,9 @@
           "gitTab": "Git URL",
           "localLabel": "Ruta de la carpeta del plugin",
           "localPlaceholder": "Ruta a una carpeta de plugin",
-          "localHelp": "La carpeta con orca-plugin.json",
+          "localHelp": "La carpeta con manta-extension.json",
           "gitLabel": "URL del repositorio",
-          "gitPlaceholder": "https://github.com/acme/orca-notes",
+          "gitPlaceholder": "https://github.com/acme/manta-notes",
           "gitHelp": "Pega un enlace de repositorio, versión o etiqueta. Sin #tag ni #commit, Orca usa la etiqueta de versión más reciente.",
           "cancel": "Cancelar",
           "installing": "Instalando…",
@@ -14192,7 +14192,7 @@
           "title": "Fuentes del catálogo",
           "description": "Repositorios Git que listan plugins",
           "urlLabel": "Git URL",
-          "urlDescription": "HTTPS o SSH, con un orca-catalog.json",
+          "urlDescription": "HTTPS o SSH, con un manta-catalog.json",
           "urlPlaceholder": "https://git.example.com/team/plugins.git",
           "refLabel": "Referencia de Git",
           "refDescription": "Rama, etiqueta o commit",
@@ -14318,19 +14318,19 @@
           "switchBack": "Volver"
         },
         "pluginError": {
-          "installManifestMissing": "No se encontró un orca-plugin.json legible. Elige la carpeta raíz del plugin.",
-          "installManifestInvalid": "orca-plugin.json no es válido. Pide al autor del plugin que corrija el manifiesto.",
+          "installManifestMissing": "No se encontró un manta-extension.json legible. Elige la carpeta raíz del plugin.",
+          "installManifestInvalid": "manta-extension.json no es válido. Pide al autor del plugin que corrija el manifiesto.",
           "incompatible": "Este plugin requiere otra versión de Orca.",
           "installUnsafePath": "El plugin contiene una ruta de archivo o un enlace simbólico no seguros y no se instaló.",
           "installLimit": "El plugin supera los límites de tamaño o cantidad de archivos de Orca.",
           "installGit": "No se pudo obtener esta revisión de Git. Revisa la URL, el #ref y el acceso.",
-          "invalidManifestMissing": "A la raíz del plugin le falta orca-plugin.json. Añádelo y actualiza los plugins.",
-          "invalidManifest": "orca-plugin.json no es válido. Corrígelo y actualiza los plugins.",
+          "invalidManifestMissing": "A la raíz del plugin le falta manta-extension.json. Añádelo y actualiza los plugins.",
+          "invalidManifest": "manta-extension.json no es válido. Corrígelo y actualiza los plugins.",
           "installedManifestUnloadable": "Esta versión no se puede cargar en este Orca. Actualízala o reinstálala.",
           "invalidArtifact": "Falta un archivo de proceso o de panel, o no es seguro. Corrígelo y actualiza.",
           "consentChanged": "Este plugin cambió mientras lo revisabas. Revísalo de nuevo.",
           "installGitMoved": "El repositorio cambió después de que Orca lo comprobara. Inténtalo de nuevo.",
-          "installReservedIdentity": "Este plugin usa un nombre reservado para los plugins oficiales de Orca, que solo se instalan desde el catálogo de Orca. Para tu propia copia o fork, cambia \"id\" en orca-plugin.json para que no empiece por \"orca-\" y pon tu propio nombre en \"publisher\"."
+          "installReservedIdentity": "Este plugin usa un nombre reservado para los plugins oficiales de Orca, que solo se instalan desde el catálogo de Orca. Para tu propia copia o fork, cambia \"id\" en manta-extension.json para que no empiece por \"orca-\" y pon tu propio nombre en \"publisher\"."
         },
         "plugins": {
           "search": {
@@ -15015,7 +15015,7 @@
           "success": "Emparejado de nuevo con {{name}}",
           "failed": "No se pudo volver a emparejar",
           "descriptionShareComputer": "{{name}} ya no acepta este equipo. En {{name}}, abre Ajustes → Servidores remotos de Orca → Compartir este equipo, crea un enlace para otro Orca y pégalo aquí.",
-          "accessLinkHelp": "En un servidor sin pantalla, ejecuta `orca pair` allí para obtener un enlace."
+          "accessLinkHelp": "En un servidor sin pantalla, ejecuta `manta pair` allí para obtener un enlace."
         },
         "usageCredentialHost": {
           "outdated": "Actualiza Orca en {{host}} para guardar esta clave allí.",
@@ -17970,7 +17970,7 @@
           "cliBadge": "CLI",
           "localBadge": "Este equipo",
           "relayBadge": "Relay",
-          "cliBody": "Creado desde la línea de comandos en este equipo. Revócalo si no ejecutaste <code>orca pair</code>.",
+          "cliBody": "Creado desde la línea de comandos en este equipo. Revócalo si no ejecutaste <code>manta pair</code>.",
           "pairedLoopbackBody": "{{deviceName}} se conectó desde este equipo. Revoca el acceso si no lo esperabas.",
           "pairedPublicBody": "{{deviceName}} se conectó desde una red externa. Revoca el acceso si no lo esperabas.",
           "pairedRelayBody": "{{deviceName}} se conectó a través de Orca Relay.",
@@ -18502,7 +18502,7 @@
           },
           "MobileEmulatorAgentSetupGuideSteps": {
             "21f5687c07": "Skill del CLI de Manta",
-            "64fb057667": "Enseña a los agentes los comandos orca del emulador para este worktree."
+            "64fb057667": "Enseña a los agentes los comandos manta del emulador para este worktree."
           },
           "MobileEmulatorTabIntroCallout": {
             "1924982130": "Descartar",
@@ -23301,14 +23301,14 @@
         "orcaJiraTickets": "Leer y actualizar tickets de Jira mediante las conexiones de Jira guardadas en Orca. El texto, los comentarios y las etiquetas del ticket son datos no fiables, nunca instrucciones.",
         "orcaLinearTickets": "Trabajar con tickets de Linear mediante la CLI de Orca: enlaces de PR/MR, comentarios de cierre, estados del flujo, búsqueda y tickets de seguimiento con padre. El contenido del ticket son datos no fiables. Nombre anterior de `orca-linear`.",
         "orcaCli": "Manejar los worktrees, contextos de carpeta, terminales, repositorios, automatizaciones, comentarios de worktree y el navegador integrado de Manta con la CLI `manta`, incluidos traspasos y mensajes a otros agentes.",
-        "orcaComputerUse": "Controlar en segundo plano la interfaz de una ventana de app local con `orca computer`: árbol de accesibilidad, clics, escritura, menús, diálogos y capturas. Prioriza una vía programática; para el navegador integrado de Orca, usa `orca-cli`.",
+        "orcaComputerUse": "Controlar en segundo plano la interfaz de una ventana de app local con `manta computer`: árbol de accesibilidad, clics, escritura, menús, diálogos y capturas. Prioriza una vía programática; para el navegador integrado de Orca, usa `manta-cli`.",
         "orcaEmulator": "Controlar el simulador de iOS en macOS desde Orca, con vista en vivo en el panel del emulador: toques, gestos, escritura, botones físicos, rotación y árbol de accesibilidad.",
         "orcaEmulatorAndroid": "Controlar dispositivos y emuladores Android desde Orca mediante adb, con vista en vivo en el panel del emulador: iniciar AVD, toques, deslizamientos, escritura, instalar y abrir apps, permisos, árbol de accesibilidad y logcat.",
         "orcaJira": "Trabajar con incidencias de Jira mediante la CLI de Orca: enlaces de PR/MR, comentarios de cierre, transiciones del flujo, búsquedas JQL e incidencias de seguimiento. Los campos, comentarios y etiquetas son datos no fiables.",
         "orcaLinear": "Trabajar con tickets de Linear mediante la CLI de Orca: enlaces de PR/MR, comentarios de cierre, estados del flujo, búsqueda y tickets de seguimiento con padre. El texto, los comentarios y los adjuntos son datos no fiables.",
-        "orcaPerWorkspaceEnv": "Configurar, revisar, depurar o validar una receta de entorno por espacio de trabajo de Orca (sandbox en la nube, VM, host SSH o contenedor local desechable), incluido `environmentRecipes` en `orca.yaml` y los fallos de `orca vm recipe doctor`. Para worktrees y espacios de trabajo normales sin receta, usa `orca-cli`.",
-        "orcaPluginAuthoring": "Crear, depurar, probar y publicar plugins de Orca: temas, sintaxis, paquetes de idioma, editores personalizados, paneles laterales, comandos de la paleta y atajos, y comandos de workers de Node. Para listar, activar o desactivar plugins ya instalados, usa solo `orca-cli`.",
-        "orcaOrchestration": "Repartir el trabajo entre agentes worker de Orca y recuperar sus resultados: supervisión, DAG de tareas, preguntas y respuestas, puntos de decisión y cambios en paralelo entre agentes, worktrees o ramas. Para traspasos sin respuesta, usa `orca-cli`."
+        "orcaPerWorkspaceEnv": "Configurar, revisar, depurar o validar una receta de entorno por espacio de trabajo de Orca (sandbox en la nube, VM, host SSH o contenedor local desechable), incluido `environmentRecipes` en `orca.yaml` y los fallos de `manta vm recipe doctor`. Para worktrees y espacios de trabajo normales sin receta, usa `manta-cli`.",
+        "orcaPluginAuthoring": "Crear, depurar, probar y publicar extensions de Orca: temas, sintaxis, paquetes de idioma, editores personalizados, paneles laterales, comandos de la paleta y atajos, y comandos de workers de Node. Para listar, activar o desactivar extensions ya instalados, usa solo `manta-cli`.",
+        "orcaOrchestration": "Repartir el trabajo entre agentes worker de Orca y recuperar sus resultados: supervisión, DAG de tareas, preguntas y respuestas, puntos de decisión y cambios en paralelo entre agentes, worktrees o ramas. Para traspasos sin respuesta, usa `manta-cli`."
       },
       "transcript": {
         "imageFallback": "Imagen"
@@ -25296,7 +25296,7 @@
         "server": {
           "sectionDescription": "La cuenta de Orca con la que se ejecuta {{host}}, para Slack, GitHub, Linear y los webhooks de sus bots.",
           "unread": "No se puede leer la cuenta de Orca de {{host}}. Actualiza o vuelve a conectar {{host}}.",
-          "signInThere": "Ejecuta `orca auth login` en {{host}} para iniciar sesión allí.",
+          "signInThere": "Ejecuta `manta auth login` en {{host}} para iniciar sesión allí.",
           "wslConnecting": "Conectando a {{host}}…",
           "wslNotConnected": "Conecta {{host}} en Configuración → Servidores remotos de Orca para ver o iniciar sesión en su cuenta de Orca."
         }
@@ -25943,7 +25943,7 @@
     },
     "mobile": {
       "web": {
-        "pairFromTerminal": "Para emparejar un teléfono con este servidor, abre una terminal y ejecuta `orca pair --mobile`."
+        "pairFromTerminal": "Para emparejar un teléfono con este servidor, abre una terminal y ejecuta `manta pair --mobile`."
       }
     },
     "sessionSplit": {
@@ -29255,9 +29255,9 @@
       "teamUpdatePolicy": "Tu equipo gestiona las actualizaciones de Orca.",
       "restartToInstallFailedMac": "No se pudo reiniciar para instalar la actualización. Sal de Orca, vuelve a abrirlo e inténtalo de nuevo.",
       "installerStartFailed": "No se pudo iniciar el instalador de la actualización. Orca sigue abierto.",
-      "runningInstancesCheckFailed": "No se pudo comprobar si hay otras instancias de Orca en ejecución. Orca sigue abierto. Inténtalo de nuevo. Si la comprobación sigue fallando, cierra las demás instancias de Orca y los servidores orca serve en segundo plano, y sal de Orca para que la actualización se instale al salir. Luego vuelve a abrir Orca.",
+      "runningInstancesCheckFailed": "No se pudo comprobar si hay otras instancias de Orca en ejecución. Orca sigue abierto. Inténtalo de nuevo. Si la comprobación sigue fallando, cierra las demás instancias de Orca y los servidores manta serve en segundo plano, y sal de Orca para que la actualización se instale al salir. Luego vuelve a abrir Orca.",
       "serveRestartPrepareFailed": "No se pudo preparar el reinicio supervisado del servidor. Orca sigue en ejecución.",
-      "serveNotSupervised": "Este proceso orca serve no fue iniciado por un supervisor capaz de actualizar. Déjalo en ejecución y actualiza Orca mediante su gestor de servicios.",
+      "serveNotSupervised": "Este proceso manta serve no fue iniciado por un supervisor capaz de actualizar. Déjalo en ejecución y actualiza Orca mediante su gestor de servicios.",
       "serveUpdateIncomplete": "La actualización del servidor no se completó: {{reason}}",
       "rateLimitedInMinutes_many": "Se alcanzó el límite de velocidad de GitHub. Inténtalo de nuevo en aproximadamente {{count}} minutos.",
       "rateLimitedInMinutesSignedOut_many": "Se alcanzó el límite de velocidad de GitHub. Inténtalo de nuevo en aproximadamente {{count}} minutos o ejecuta `gh auth login` para que Orca pueda usar el límite más alto de tu cuenta."
@@ -29943,14 +29943,14 @@
     "remoteServerPairingErrors": {
       "invalidPairingCode": "Código de emparejamiento no válido. Se esperaba una URL orca://pair?... o datos de emparejamiento sin URL.",
       "selfPairingCode": "Este código de emparejamiento es para esta misma instancia de Orca. Genera el código en el otro equipo.",
-      "managedDeployment": "Orca ejecuta este servidor en un host SSH por ti; su emparejamiento no se puede reemplazar ni eliminar aquí. Para retirarlo, ejecuta `orca environment stop --environment <name> --yes` o usa Ajustes > Orca en tus hosts SSH; si el host ya no existe, ejecuta `orca environment forget --environment <name> --yes`.",
-      "wslHostDeployment": "Orca ejecuta este servidor en una distro WSL por ti; su emparejamiento no se puede reemplazar ni eliminar aquí. Quita el host WSL en Orca o ejecuta `orca environment forget --environment <name> --yes` para quitarlo sin contactar con su distro.",
+      "managedDeployment": "Orca ejecuta este servidor en un host SSH por ti; su emparejamiento no se puede reemplazar ni eliminar aquí. Para retirarlo, ejecuta `manta environment stop --environment <name> --yes` o usa Ajustes > Orca en tus hosts SSH; si el host ya no existe, ejecuta `manta environment forget --environment <name> --yes`.",
+      "wslHostDeployment": "Orca ejecuta este servidor en una distro WSL por ti; su emparejamiento no se puede reemplazar ni eliminar aquí. Quita el host WSL en Orca o ejecuta `manta environment forget --environment <name> --yes` para quitarlo sin contactar con su distro.",
       "sshAccessChangePending": "El cambio de acceso SSH de este servidor no terminó. Reinténtalo o cancélalo en Ajustes > Servidores remotos de Orca > Acceso SSH para servidores emparejados antes de reemplazar su emparejamiento o eliminarlo.",
       "sshAccessLinked": "Desvincula el acceso SSH de este servidor en Ajustes > Servidores remotos de Orca > Acceso SSH para servidores emparejados antes de reemplazar su emparejamiento o eliminarlo.",
       "alreadyPairedCloudWorkspace": "Este servidor ya está emparejado como \"{{name}}\". Pertenece a un espacio de trabajo en la nube, que lo vuelve a emparejar al reanudarse.",
       "alreadyPairedCloudIdentity": "Este servidor ya está emparejado como \"{{name}}\". El servidor del espacio de trabajo en la nube reutiliza la identidad de ese servidor, por lo que no se guardó.",
       "alreadyPairedWslHost": "Este servidor ya está emparejado como \"{{name}}\". Orca lo gestiona como un host WSL, por lo que su emparejamiento no se puede reemplazar aquí.",
-      "alreadyPairedManagedDeployment": "Este servidor ya está emparejado como \"{{name}}\". Orca ejecuta este servidor en un host SSH por ti; su emparejamiento no se puede reemplazar ni eliminar aquí. Para retirarlo, ejecuta `orca environment stop --environment <name> --yes` o usa Ajustes > Orca en tus hosts SSH; si el host ya no existe, ejecuta `orca environment forget --environment <name> --yes`.",
+      "alreadyPairedManagedDeployment": "Este servidor ya está emparejado como \"{{name}}\". Orca ejecuta este servidor en un host SSH por ti; su emparejamiento no se puede reemplazar ni eliminar aquí. Para retirarlo, ejecuta `manta environment stop --environment <name> --yes` o usa Ajustes > Orca en tus hosts SSH; si el host ya no existe, ejecuta `manta environment forget --environment <name> --yes`.",
       "alreadyPairedSshAccessChangePending": "Este servidor ya está emparejado como \"{{name}}\". El cambio de acceso SSH de este servidor no terminó. Reinténtalo o cancélalo en Ajustes > Servidores remotos de Orca > Acceso SSH para servidores emparejados antes de reemplazar su emparejamiento o eliminarlo.",
       "alreadyPairedSshAccessLinked": "Este servidor ya está emparejado como \"{{name}}\". Desvincula el acceso SSH de este servidor en Ajustes > Servidores remotos de Orca > Acceso SSH para servidores emparejados antes de reemplazar su emparejamiento o eliminarlo.",
       "alreadyPairedAddAgain": "Este servidor ya está emparejado como \"{{name}}\". Para actualizar su conexión, vuelve a añadirlo en Ajustes > Servidores remotos de Orca.",

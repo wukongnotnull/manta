@@ -8,6 +8,7 @@ import {
   resolveHelpPath,
   validateCommandAndFlags
 } from './arguments/args'
+import { normalizeSessionSelectors } from './public-names'
 import { specPaths } from './discovery/command-spec'
 import { readOrcaCliVersion } from './cli-version'
 import { dispatch } from './dispatch/dispatch'
@@ -113,6 +114,7 @@ export async function runCliMain(
   try {
     // Report invalid commands before runtime lookup can mask them with connection errors.
     validateCommandAndFlags(COMMAND_SPECS, parsed)
+    normalizeSessionSelectors(parsed.commandPath, parsed.flags)
     if (isInertAntigravityMcpConnect(parsed.commandPath, parsed.flags, process.env)) {
       const { serveNoTools } = await import('../main/mcp-servers/agent-files/mcp-connect-bridge.js')
       await serveNoTools(readOrcaCliVersion() ?? '0.0.0')

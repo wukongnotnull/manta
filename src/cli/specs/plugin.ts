@@ -26,7 +26,7 @@ export const PLUGIN_AUTHORING_COMMAND_SPECS: CommandSpec[] = [
       'Writes into a new or empty folder (a .git folder is allowed) and never overwrites; it runs no Git, package install or extension code.',
       'theme, terminal-theme, icon-theme, syntax and language-pack are content only: loading them never needs approval.',
       'editor and panel run code in a sandboxed frame: loading them prints the access they ask for and needs --approve.',
-      'components is a panel written in TSX with Manta components and no build step; it also writes the editor typings to .orca/types (see `manta extension types`).',
+      'components is a panel written in TSX with Manta components and no build step; it also writes the editor typings to .manta/types (see `manta extension types`).',
       'worker-panel is a components panel plus its own TypeScript worker (`main`): requests, posts and storage typed by one src/protocol.ts, with panel and worker tests for `manta extension test`. It needs --approve to load.',
       'hook is a worker-only guard on `terminal.send` that refuses dangerous commands and fails closed (`onError: "deny"`), with a test for `manta extension test`. It needs --approve to load.',
       'The id defaults to the folder name. Leave out --publisher: Manta names the publisher after the repository owner (or `local` for a folder). Pass it only to support Manta older than 1.4.246, and then it must be that owner.',
@@ -48,7 +48,7 @@ export const PLUGIN_AUTHORING_COMMAND_SPECS: CommandSpec[] = [
     allowedFlags: [...LOCAL_COMMAND_FLAGS, 'dir'],
     positionalArgs: ['dir'],
     notes: [
-      'Writes .orca/types/orca/index.d.ts and .orca/types/tsconfig.json; extend it from the extension tsconfig (`"extends": "./.orca/types/tsconfig.json"`). `.orca/` ignores itself in Git, and Manta skips it when loading a development folder.',
+      'Writes editor declarations and .manta/types/tsconfig.json; extend it from the extension tsconfig (`"extends": "./.manta/types/tsconfig.json"`). `.manta/` ignores itself in Git, and Manta skips it when loading a development folder.',
       'The typings match the Manta this CLI belongs to. `manta extension dev load` rewrites them for folders that use TypeScript or components panels.',
       'Runs on the machine that runs this command; it does not reach the Manta app.',
       EXIT_CODES_NOTE
@@ -63,8 +63,8 @@ export const PLUGIN_AUTHORING_COMMAND_SPECS: CommandSpec[] = [
     positionalArgs: ['dir'],
     notes: [
       "Not sandboxed: this runs the extension's code and tests on this machine with your user's full access, outside Manta's extension sandbox. Run it only on code you trust.",
-      'Runs every *.test.ts(x) (also .mts, .js, .jsx, .mjs) under the folder, skipping node_modules, .orca, dist and dot-folders. The folder defaults to the current one.',
-      "Uses Node's built-in test runner (node:test), or the extension's own vitest when it has one in node_modules. No config: `orca` and `orca/testing` resolve to the files this Manta ships, and sources are transpiled and imported exactly as Manta loads them.",
+      'Runs every *.test.ts(x) (also .mts, .js, .jsx, .mjs) under the folder, skipping node_modules, dist and dot-folders. The folder defaults to the current one.',
+      "Uses Node's built-in test runner (node:test), or the extension's own vitest when it has one in node_modules. No config: the host API and testing modules resolve to the files this Manta ships, and sources are transpiled and imported exactly as Manta loads them.",
       'Runs on the `node` on PATH when it is 20.6 or newer, else on the Node built into Manta, so no Node install is needed. It does not reach the Manta app.',
       "Exit code: the runner's (0 when every test passes). With --json the runner output goes to stderr and one result object to stdout."
     ],
@@ -88,7 +88,7 @@ export const PLUGIN_AUTHORING_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['plugin', 'validate'],
     summary: 'Check an extension folder, manifest or catalog the way Manta will load it',
-    usage: 'manta extension validate <dir|orca-plugin.json|orca-catalog.json> [--json]',
+    usage: 'manta extension validate <dir|manta-extension.json|manta-catalog.json> [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, 'path'],
     positionalArgs: ['path'],
     notes: [
@@ -119,7 +119,7 @@ export const PLUGIN_AUTHORING_COMMAND_SPECS: CommandSpec[] = [
     allowedFlags: [...LOCAL_COMMAND_FLAGS, 'path'],
     positionalArgs: ['path'],
     notes: [
-      'Validates like `manta extension validate`, then hashes the files of HEAD (not the working tree) the way install does, and prints the `releases` entry to paste into orca-catalog.json, plus the `source.path` when the extension is a subdirectory of its repository.',
+      'Validates like `manta extension validate`, then hashes the files of HEAD (not the working tree) the way install does, and prints the `releases` entry to paste into manta-catalog.json, plus the `source.path` when the extension is a subdirectory of its repository.',
       'Offline; runs only local read-only Git and never runs extension code. Uncommitted changes are left out, with a note.',
       'Fails with plugin_invalid when the folder is invalid, and with invalid_argument when it is not committed in a Git repository or HEAD has no installable release.',
       EXIT_CODES_NOTE
@@ -227,7 +227,7 @@ export const PLUGIN_RUNTIME_COMMAND_SPECS: CommandSpec[] = [
     allowedFlags: [...GLOBAL_FLAGS, 'dir', 'approve', 'check', ...WATCH_CAPTURE_FLAGS],
     positionalArgs: ['dir'],
     notes: [
-      'The inner loop: loads the folder like `manta extension dev load` (refreshing its .orca/types), then prints each log line its panels, editors and worker write, every reload a save causes, and status changes such as errored or invalid with the error.',
+      'The inner loop: loads the folder like `manta extension dev load` (refreshing its .manta/types), then prints each log line its panels, editors and worker write, every reload a save causes, and status changes such as errored or invalid with the error.',
       'A first load that needs approval, run in a terminal without --json, shows the grants and asks `Approve and load? [y/N]`; yes loads it with that fingerprint and keeps watching. Anything else, --json or no terminal (agents, pipes) fails like `manta extension dev load` (exit 3, with the re-run command).',
       'When an edit asks for new access it prints the `manta extension dev reload <dir> --approve <fingerprint>` command to run from another shell; this one keeps watching.',
       'Ctrl-C unloads the folder (unless it was loaded before this command) and exits 0; a second Ctrl-C exits at once. If the connection to Manta drops it says so and exits 1.',
@@ -241,7 +241,7 @@ export const PLUGIN_RUNTIME_COMMAND_SPECS: CommandSpec[] = [
     examples: [
       'manta extension dev watch .',
       'manta extension dev watch ./todo-panel --check',
-      'manta extension dev watch ./todo-panel --check --shot ./.orca/shots',
+      'manta extension dev watch ./todo-panel --check --shot ./.manta/shots',
       'manta extension dev watch ./notes-editor --json'
     ]
   },
@@ -254,7 +254,7 @@ export const PLUGIN_RUNTIME_COMMAND_SPECS: CommandSpec[] = [
     notes: [
       'Adds the folder to Settings → Extensions → Development folders on the Manta host; it overrides an installed extension with the same key.',
       'Manta reloads the extension when its files change. For an approved panel, editor or worker, later code edits run without asking again; new access does not.',
-      '.ts, .tsx, .mts and .jsx files load without a build step. When the folder uses them (or components panels) and is on this machine, this also refreshes its .orca/types typings, like `manta extension types`.',
+      '.ts, .tsx, .mts and .jsx files load without a build step. When the folder uses them (or components panels) and is on this machine, this also refreshes its .manta/types typings, like `manta extension types`.',
       APPROVE_NOTE,
       'Without approval the folder stays loaded but nothing in it runs.',
       'With --environment the folder is a path on that Manta server; pass it absolute.',

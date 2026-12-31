@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 import './runtime/app-launch/packaged-cli-interpreter'
+import { applyMantaCliEnvironment } from './public-names'
+
+applyMantaCliEnvironment(process.env)
 
 // The SSH bridge runs here, but ORCA_CLI_CWD carries the remote caller's directory.
 function resolveInvocationCwd(): string {

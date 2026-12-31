@@ -14,10 +14,10 @@ const LAUNCHER_AT_RUN_POSITION = new RegExp(
 )
 
 function plainLauncher(match: string, runPrefix: string | undefined): string {
-  return runPrefix === undefined ? match : `${runPrefix}orca`
+  return runPrefix === undefined ? match : `${runPrefix}manta`
 }
 
-/** A shell tool's command as the owner reads it: the launcher reads `orca` where it runs, and a search for it stays as written. Display only. */
+/** A shell tool's command as the owner reads it: the launcher reads `manta` where it runs, and a search for it stays as written. Display only. */
 export function orcaCliDisplayToolInput(
   toolName: string | null | undefined,
   input: string

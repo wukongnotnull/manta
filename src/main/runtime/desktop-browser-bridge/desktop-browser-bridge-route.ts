@@ -151,7 +151,7 @@ export async function routeDesktopBrowserBridgeRpc(options: {
   ) {
     throw new BrowserError(
       DESKTOP_BROWSER_BRIDGE_NOT_FORWARDED_CODE,
-      'The Orca desktop sharing its browser is too old for atomic `orca mouse click`. Update Orca on that desktop.'
+      'The Manta desktop sharing its browser is too old for atomic `manta mouse click`. Update Manta on that desktop.'
     )
   }
   if (
@@ -163,7 +163,7 @@ export async function routeDesktopBrowserBridgeRpc(options: {
   ) {
     throw new BrowserError(
       DESKTOP_BROWSER_BRIDGE_NOT_FORWARDED_CODE,
-      'The Orca desktop sharing its browser is too old for positioned mouse down/up. Update Orca on that desktop or run `orca mouse move` first.'
+      'The Manta desktop sharing its browser is too old for positioned mouse down/up. Update Manta on that desktop or run `manta mouse move` first.'
     )
   }
   if (!options.registry.newestAttachmentServes(forwardedMethod)) {
@@ -249,10 +249,10 @@ function notForwardedReason(method: string): string {
     return "An SSH host can't read the desktop clipboard."
   }
   if (method === 'browser.clipboardWrite') {
-    return "An SSH host can't use the desktop clipboard. Use orca type or orca fill instead."
+    return "An SSH host can't use the desktop clipboard. Use manta type or manta fill instead."
   }
   if (method === 'browser.exec') {
-    return "An SSH host can't run raw agent-browser commands on the desktop. Use the named orca browser commands instead."
+    return "An SSH host can't run raw agent-browser commands on the desktop. Use the named manta browser commands instead."
   }
   if (method === 'browser.certificate.proceed') {
     return 'Only someone at the desktop can accept a certificate warning in its browser.'

@@ -132,32 +132,32 @@
     {
       "name": "orca-per-workspace-env",
       "sourcePath": "skills/orca-per-workspace-env",
-      "packageDigest": "d596541265774a7b216a2b26e6768dbd4d5c73af0fbb81e059d1ad292e5a4296",
+      "packageDigest": "3dd3612d522201c38a2e5da6624d357a5f387aad587c74b175c0f8df2a297600",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3109,
+          "size": 3118,
           "executable": false,
           "classification": "text",
-          "exactSha256": "70ac7c72b766e37943d9efefe702d4234f735e0bfe2887cd7bb72c13b570e4ec",
-          "textNormalizedSha256": "70ac7c72b766e37943d9efefe702d4234f735e0bfe2887cd7bb72c13b570e4ec",
-          "identitySha256": "70ac7c72b766e37943d9efefe702d4234f735e0bfe2887cd7bb72c13b570e4ec"
+          "exactSha256": "52fc548a1410ebd3d7d498be249438c6c818d15cd84766861edc66c2e38666ce",
+          "textNormalizedSha256": "52fc548a1410ebd3d7d498be249438c6c818d15cd84766861edc66c2e38666ce",
+          "identitySha256": "52fc548a1410ebd3d7d498be249438c6c818d15cd84766861edc66c2e38666ce"
         }
       ]
     },
     {
       "name": "orca-plugin-authoring",
       "sourcePath": "skills/orca-plugin-authoring",
-      "packageDigest": "4dec1168a6b8eac4640cf227706c0824ac76565c2c56a16111bb03043ad170fe",
+      "packageDigest": "0242b2783c8be09c60dc1b695eb906cfa963315e2fe6e955541b336eee6bfd0e",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3173,
+          "size": 3185,
           "executable": false,
           "classification": "text",
-          "exactSha256": "c6813df4061ad5719c00f82905ad46f2386024892a0eddbff40a7943dc61cfaa",
-          "textNormalizedSha256": "c6813df4061ad5719c00f82905ad46f2386024892a0eddbff40a7943dc61cfaa",
-          "identitySha256": "c6813df4061ad5719c00f82905ad46f2386024892a0eddbff40a7943dc61cfaa"
+          "exactSha256": "a67e3bfa5ab07e9f2c973972b43d89142e5c9032f611e185f8476a09b047755a",
+          "textNormalizedSha256": "a67e3bfa5ab07e9f2c973972b43d89142e5c9032f611e185f8476a09b047755a",
+          "identitySha256": "a67e3bfa5ab07e9f2c973972b43d89142e5c9032f611e185f8476a09b047755a"
         }
       ]
     },

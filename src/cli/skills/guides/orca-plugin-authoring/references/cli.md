@@ -8,7 +8,7 @@ Use the selected Manta executable wherever a command starts with `manta`. Every 
 - `manta extension types <dir> [--json]`: Write the TypeScript typings for Manta extensions into an extension folder
 - `manta extension test [dir] [--json]`: Run an extension's own tests on this machine, unsandboxed: only for code you trust
 - `manta extension check [dir] [--json]`: Validate an extension, render each components panel once on this machine (unsandboxed: only for code you trust), and statically check each custom editor
-- `manta extension validate <dir|orca-plugin.json|orca-catalog.json> [--json]`: Check an extension folder, manifest or catalog the way Manta will load it
+- `manta extension validate <dir|manta-extension.json|manta-catalog.json> [--json]`: Check an extension folder, manifest or catalog the way Manta will load it
 - `manta extension inspect <dir> [--json]`: Show what an extension folder contributes, the access it asks for, and its content hash
 - `manta extension release-entry <dir> [--json]`: Print the catalog release entry for an extension folder's committed HEAD
 - `manta extension list [--json]`: List extensions on the Manta host with their status and access level

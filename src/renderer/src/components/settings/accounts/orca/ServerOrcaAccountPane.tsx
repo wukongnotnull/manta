@@ -91,7 +91,7 @@ export function ServerOrcaAccountPane({
           <p className="basis-full text-xs text-muted-foreground">
             {t(
               'components.settings.orcaAccount.server.signInThere',
-              'Run `orca auth login` on {{host}} to sign it in.',
+              'Run `manta auth login` on {{host}} to sign it in.',
               { host }
             )}
           </p>

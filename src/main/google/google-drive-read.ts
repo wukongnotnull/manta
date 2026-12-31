@@ -110,8 +110,8 @@ async function fileText(
   }
   throw new GoogleToolError(
     file.mimeType === FOLDER_TYPE
-      ? 'That is a folder. `orca drive list <folder>` shows what is in it.'
-      : `Orca can't show a ${file.mimeType} file as text. Save it with \`orca drive read ${link ? `"${link}"` : file.id} --download\`.`
+      ? 'That is a folder. `manta drive list <folder>` shows what is in it.'
+      : `Manta can't show a ${file.mimeType} file as text. Save it with \`manta drive read ${link ? `"${link}"` : file.id} --download\`.`
   )
 }
 

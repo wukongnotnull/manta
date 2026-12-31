@@ -7,7 +7,7 @@ const SKILL_UPDATE_NOTE =
   'A copy with extra files or other differences may be skipped.'
 const SKILL_REPLACE_NOTE =
   'Use --force to replace skipped copies where possible. ' +
-  'Manta moves each copy it replaces, including any extra files, to ~/.agents/.orca-skill-backups first, ' +
+  'Manta moves each copy it replaces, including any extra files, to the agent skill backup directory first, ' +
   'and prints where each one went.'
 
 export const SKILL_COMMAND_SPECS: CommandSpec[] = [
@@ -68,7 +68,7 @@ export const SKILL_COMMAND_SPECS: CommandSpec[] = [
       'Use --json for a deterministic object containing canonical topic metadata and content.'
     ],
     examples: [
-      'manta skills get orca-cli',
+      'manta skills get manta-cli',
       'manta skills get orchestration --full',
       'manta skills get orchestration --references',
       'manta skills get orchestration --reference recovery-and-cleanup'
@@ -100,9 +100,9 @@ export const SKILL_COMMAND_SPECS: CommandSpec[] = [
       'Omit --skill and --all to list installable skill names.'
     ],
     examples: [
-      'manta skills install --skill orca-cli --skill orchestration',
-      'manta skills install --skill orca-cli --local',
-      'manta skills install --skill orca-cli --agent claude,codex',
+      'manta skills install --skill manta-cli --skill orchestration',
+      'manta skills install --skill manta-cli --local',
+      'manta skills install --skill manta-cli --agent claude,codex',
       'manta skills install --all --dry-run'
     ]
   },
@@ -127,7 +127,7 @@ export const SKILL_COMMAND_SPECS: CommandSpec[] = [
     ],
     examples: [
       'manta skills update --all',
-      'manta skills update --skill orca-cli --dry-run',
+      'manta skills update --skill manta-cli --dry-run',
       'manta skills update --all --force'
     ]
   }

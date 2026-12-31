@@ -138,8 +138,8 @@ export const PLUGIN_INSTALL_METHODS = [
           {
             pluginKey: params.pluginKey,
             nextSteps: [
-              'Plugins bundled with Orca cannot be removed; disable them with `orca plugin disable`.',
-              'Remove a development folder with `orca plugin dev unload`.'
+              'Extensions bundled with Manta cannot be removed; disable them with `manta extension disable`.',
+              'Remove a development folder with `manta extension dev unload`.'
             ]
           }
         )

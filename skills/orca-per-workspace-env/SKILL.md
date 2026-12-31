@@ -4,8 +4,8 @@ description: >-
   Set up, review, debug, or validate a Manta per-workspace environment recipe: the
   on-demand, disposable runtime (cloud sandbox, VM, SSH host, or local container)
   Manta creates fresh for each workspace. Use to stand up a new recipe end to end,
-  fix an `environmentRecipes` entry in `orca.yaml`, scaffold provider lifecycle
-  scripts, or resolve an `manta vm recipe doctor` failure. Use `orca-cli` for
+  fix an `environmentRecipes` entry in the project YAML file, scaffold provider lifecycle
+  scripts, or resolve a `manta vm recipe doctor` failure. Use `orca-cli` for
   ordinary worktree and workspace creation with no recipe involved.
 ---
 

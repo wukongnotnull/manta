@@ -122,9 +122,9 @@ describe('a worker start cut before its agent ran', () => {
       state: 'failed',
       blockedReason: 'terminal_host_cap',
       lastError: expect.stringContaining(
-        "Orca refused the worker's terminal because this host is at its terminal limit (256 of 256 terminals in use)."
+        "Manta refused the worker's terminal because this host is at its terminal limit (256 of 256 terminals in use)."
       ),
-      nextCommands: ['orca orchestration worker-list --terminal-state reclaimable --json']
+      nextCommands: ['manta orchestration worker-list --terminal-state reclaimable --json']
     })
     const mailbox = dispatchReportMailbox(db, db.getDispatchContextById(dispatch.id)!)
     const told = db
@@ -132,7 +132,7 @@ describe('a worker start cut before its agent ran', () => {
       .find((message) => message.payload?.includes(dispatch.id))
     expect(told?.subject).toBe("Worker couldn't start")
     expect(told?.body).toContain(
-      `couldn't start task "work" (${dispatch.task_id}): Orca refused the worker's terminal because this host is at its terminal limit (256 of 256 terminals in use).`
+      `couldn't start task "work" (${dispatch.task_id}): Manta refused the worker's terminal because this host is at its terminal limit (256 of 256 terminals in use).`
     )
     expect(told?.body).toContain('`orchestration worker-release --dispatch <dispatch_id>`')
     expect(told?.body).not.toMatch(/lost|gone/)

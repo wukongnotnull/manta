@@ -1,4 +1,4 @@
-/** File helpers shared by the `orca plugin create` templates. */
+/** File helpers shared by the `manta extension create` templates. */
 
 import { localPluginPublisher } from '../../../shared/plugins/installation/plugin-publisher-derivation'
 
@@ -50,15 +50,15 @@ manta extension validate .
 manta extension dev watch .    # loads this folder into Manta and prints its logs and reloads; Ctrl-C unloads it
 \`\`\`
 
-Manta names the publisher after where the plugin is installed from: the GitHub or GitLab owner of
+Manta names the publisher after where the extension is installed from: the GitHub or GitLab owner of
 its repository, or \`local\` for a folder. See
-https://github.com/stablyai/orca/blob/main/docs/reference/plugin-authoring.md.
+\`manta extension --help\` for more commands.
 `
 }
 
 // Why -text: Git must not rewrite line endings, or the content hash differs per checkout.
-// `.orca/` holds the typings `orca plugin types` writes; they are regenerated, never committed.
+// `.manta/` holds the typings `manta extension types` writes; they are regenerated, never committed.
 export const COMMON_FILES = {
   '.gitattributes': '* -text\n',
-  '.gitignore': 'node_modules/\n.orca/\n'
+  '.gitignore': 'node_modules/\n.manta/\n'
 }

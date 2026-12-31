@@ -14,7 +14,7 @@ export function spawnMenuBarChild(
         dirname(process.execPath),
         '..',
         'Resources',
-        'Orca Menu Bar.app',
+        'Manta Menu Bar.app',
         'Contents',
         'MacOS',
         'orca-menu-bar'

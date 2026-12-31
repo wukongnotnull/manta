@@ -1,3 +1,4 @@
+import { displaySessionAddress } from '../../public-names'
 import type { CliStatusCaller } from '../../../shared/orchestration/orchestration-caller-status'
 import type { CliStatusResult } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 
@@ -16,7 +17,7 @@ export function formatCliStatus(status: CliStatusResult): string {
     `runtimeId: ${status.runtime.runtimeId ?? 'none'}`,
     `graphState: ${status.graph.state}`,
     ...(status.runtime.degradations ?? []).map((degradation) => `degraded: ${degradation.message}`),
-    ...(status.caller === undefined ? [] : [`orcaSessionId: ${formatStatusCaller(status.caller)}`])
+    ...(status.caller === undefined ? [] : [`mantaSessionId: ${formatStatusCaller(status.caller)}`])
   ].join('\n')
 }
 
@@ -24,7 +25,7 @@ function formatStatusCaller(caller: CliStatusCaller): string {
   if ('refusal' in caller) {
     return `none (refused: ${caller.refusal.code})`
   }
-  return `${caller.orcaSessionId}${caller.live ? '' : ' (not live)'}`
+  return `${displaySessionAddress(caller.orcaSessionId)}${caller.live ? '' : ' (not live)'}`
 }
 
 function formatRestarting(restarting: NonNullable<CliStatusResult['app']['restarting']>): string {

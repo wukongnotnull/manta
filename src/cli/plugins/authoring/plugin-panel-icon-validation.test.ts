@@ -23,7 +23,7 @@ beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), 'orca-panel-icon-check-'))
   dir = join(root, 'plugin')
   await createPluginFromTemplate({ dir, template: 'panel', publisher: 'acme' })
-  manifest = JSON.parse(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
+  manifest = JSON.parse(await readFile(join(dir, 'manta-extension.json'), 'utf8'))
 })
 
 afterEach(async () => {
@@ -37,7 +37,7 @@ async function writeManifest(icon: unknown, overrides: Record<string, unknown> =
     ...overrides,
     contributes: { panels: [{ ...panels[0], icon }] }
   }
-  await writeFile(join(dir, 'orca-plugin.json'), JSON.stringify(next))
+  await writeFile(join(dir, 'manta-extension.json'), JSON.stringify(next))
 }
 
 async function discoveredIcon(): Promise<unknown> {
@@ -70,7 +70,7 @@ it(
       expect(await discoveredIcon()).toEqual(icon)
     }
   },
-  // Each case writes a plugin and runs full validation and discovery, slow on a loaded runner.
+  // Each case writes an extension and runs full validation and discovery, slow on a loaded runner.
   60_000
 )
 
@@ -115,7 +115,7 @@ it(
       expect(await discoveredIcon()).toBeUndefined()
     }
   },
-  // Each case writes a plugin and runs full validation and discovery, slow on a loaded runner.
+  // Each case writes an extension and runs full validation and discovery, slow on a loaded runner.
   60_000
 )
 
@@ -129,7 +129,7 @@ it(
       expect(report.errors.join('\n'), JSON.stringify(icon)).toContain('contributes.panels[0].icon')
     }
   },
-  // Each case writes a plugin and runs full validation and discovery, slow on a loaded runner.
+  // Each case writes an extension and runs full validation and discovery, slow on a loaded runner.
   60_000
 )
 
@@ -146,7 +146,7 @@ it('warns that a 2-unit stroke is thin in a viewBox larger than 48', async () =>
 it('keeps manifest text in icon warnings on one line', async () => {
   const { panels } = templateSchema.parse(manifest).contributes
   await writeFile(
-    join(dir, 'orca-plugin.json'),
+    join(dir, 'manta-extension.json'),
     JSON.stringify({
       ...manifest,
       contributes: {
@@ -162,12 +162,12 @@ it('keeps manifest text in icon warnings on one line', async () => {
 
 it('reports icon warnings through validate:plugin', async () => {
   await writeManifest({ path: 'M0 0L1' })
-  const raw = JSON.parse(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
+  const raw = JSON.parse(await readFile(join(dir, 'manta-extension.json'), 'utf8'))
   expect(pluginManifestWarnings(raw)).toContainEqual(
     expect.stringContaining('Showing the puzzle icon instead')
   )
   await writeManifest('x.svg', { manifestVersion: 1 })
-  const legacy = JSON.parse(await readFile(join(dir, 'orca-plugin.json'), 'utf8'))
+  const legacy = JSON.parse(await readFile(join(dir, 'manta-extension.json'), 'utf8'))
   expect(pluginManifestWarnings(legacy)).toEqual([
     expect.stringContaining('file icons are not supported')
   ])
@@ -194,7 +194,7 @@ it(
       }
     }
   },
-  // Each case writes a plugin and runs full validation and discovery, slow on a loaded runner.
+  // Each case writes an extension and runs full validation and discovery, slow on a loaded runner.
   60_000
 )
 
@@ -202,7 +202,7 @@ it('reports a repeated icon warning once, and logs it once across discovery refr
   const { panels } = templateSchema.parse(manifest).contributes
   const broken = { ...panels[0], icon: { path: 'M0 0L1' } }
   await writeFile(
-    join(dir, 'orca-plugin.json'),
+    join(dir, 'manta-extension.json'),
     JSON.stringify({
       ...manifest,
       contributes: { panels: [broken, { ...broken, id: 'second' }] }

@@ -135,9 +135,9 @@ export const PLUGIN_AUTHORING_HANDLERS: Record<string, CommandHandler> = {
       ctx,
       { path: dir, files },
       [
-        `Wrote Manta plugin typings into ${dir}:`,
+        `Wrote Manta extension typings into ${dir}:`,
         ...files.map((file) => `  ${file}`),
-        'Extend them from tsconfig.json: { "extends": "./.orca/types/tsconfig.json" }'
+        `Extend them from tsconfig.json: { "extends": "./${files.find((file) => file.endsWith('/tsconfig.json'))}" }`
       ].join('\n')
     )
   },

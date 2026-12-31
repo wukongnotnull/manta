@@ -53,7 +53,7 @@ export function hook(input: PluginTemplateInput): PluginTemplate {
     description:
       'Worker-only hook that refuses dangerous terminal commands, with a test (needs --approve to load)',
     files: {
-      'orca-plugin.json': manifest(input, 'Refuses dangerous commands sent to terminals.', {
+      'manta-extension.json': manifest(input, 'Refuses dangerous commands sent to terminals.', {
         execution: 'trusted-worker',
         pluginApi: 1,
         main: 'src/worker.ts',
@@ -65,7 +65,7 @@ export function hook(input: PluginTemplateInput): PluginTemplate {
       'tsconfig.json': json({ extends: `./${PLUGIN_TYPES_DIR}/tsconfig.json`, include: ['src'] }),
       'README.md': readme(
         input,
-        `A guard (\`src/worker.ts\`) on the \`terminal.send\` hook: before Manta, the CLI or a plugin types text into a terminal, the worker can refuse it with \`{ deny }\` or pass it on. \`"onError": "deny"\` in \`orca-plugin.json\` makes a crash or timeout refuse the send too. \`manta extension test .\` runs \`src/worker.test.ts\` with \`orca/testing\`; with the folder loaded, \`manta extension dev hook . terminal.send --data '{"terminalId":"t1","text":"rm -rf /","enter":true,"inputKind":"driving"}'\` prints what the chain decides.`
+        `A guard (\`src/worker.ts\`) on the \`terminal.send\` hook: before Manta, the CLI or an extension types text into a terminal, the worker can refuse it with \`{ deny }\` or pass it on. \`"onError": "deny"\` in \`manta-extension.json\` makes a crash or timeout refuse the send too. \`manta extension test .\` runs \`src/worker.test.ts\` with \`orca/testing\`; with the folder loaded, \`manta extension dev hook . terminal.send --data '{"terminalId":"t1","text":"rm -rf /","enter":true,"inputKind":"driving"}'\` prints what the chain decides.`
       ),
       ...COMMON_FILES
     }

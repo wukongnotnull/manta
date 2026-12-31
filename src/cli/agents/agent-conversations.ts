@@ -23,7 +23,7 @@ import {
 } from '../../shared/agent-conversations/agent-conversation-contracts'
 import { AGENT_STATUS_STATES } from '../../shared/agent-status/contracts/agent-status-types'
 import type { RuntimeWorktreeRecord } from '../../shared/worktree/catalog/runtime-worktree-contracts'
-import { ORCA_SESSION_ADDRESS_PREFIX } from '../../shared/agent-session/identity/orca-session-address-prefix'
+import { MANTA_SESSION_ADDRESS_PREFIX } from '../public-names'
 import {
   AGENT_SESSION_UNATTACHED_REFUSAL_CODE,
   isUnattachedAgentSessionReadRefusal
@@ -107,7 +107,7 @@ async function callAgentMethod<TResult>(client: RuntimeClient, method: string, p
 
 function address(row: { orcaSessionId: string | null }): string {
   return row.orcaSessionId
-    ? `${ORCA_SESSION_ADDRESS_PREFIX}${row.orcaSessionId}`
+    ? `${MANTA_SESSION_ADDRESS_PREFIX}${row.orcaSessionId}`
     : 'none yet (Manta names a terminal agent after its first report)'
 }
 
@@ -143,7 +143,7 @@ function formatAgentList(result: WithAnnotatedHostScope<AgentListResult>): strin
 }
 
 function formatAgentShow(result: AgentShowResult): string {
-  const id = `${ORCA_SESSION_ADDRESS_PREFIX}${result.orcaSessionId}`
+  const id = `${MANTA_SESSION_ADDRESS_PREFIX}${result.orcaSessionId}`
   if (result.places.length === 0) {
     return `Agent ${id} (${result.kind}) isn't open in any workspace right now.`
   }

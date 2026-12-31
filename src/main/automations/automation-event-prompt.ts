@@ -27,12 +27,12 @@ function googleLines(event: AutomationRunEvent): string[] {
     const messageId = event.key.startsWith(prefix) ? event.key.slice(prefix.length) : ''
     if (/^[A-Za-z0-9]+$/.test(messageId)) {
       return [
-        `\`orca gmail read gmail:msg:${messageId} --account ${google.account}\` reads just this email.`,
-        `\`orca gmail read ${google.ref} --account ${google.account}\` reads the full conversation.`
+        `\`manta gmail read gmail:msg:${messageId} --account ${google.account}\` reads just this email.`,
+        `\`manta gmail read ${google.ref} --account ${google.account}\` reads the full conversation.`
       ]
     }
   }
-  const read = event.source === 'gmail' ? 'orca gmail read' : 'orca calendar get'
+  const read = event.source === 'gmail' ? 'manta gmail read' : 'manta calendar get'
   return [
     `Google account ${google.account}: \`${read} ${google.ref} --account ${google.account}\` reads it in full.`
   ]

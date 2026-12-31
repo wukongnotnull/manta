@@ -8,7 +8,11 @@ import { getDefaultUserDataPath } from '../runtime/profile/metadata'
 import { getPresentNonBlankRepeatedStringFlag } from '../arguments/flags'
 import { writeStdoutLine } from '../output/stdout-line'
 import { skillsCliAgentAliases } from './skills-cli-agent-aliases'
-import { loadCanonicalGuides, type BundledSkillGuide } from './bundled-skill-guide-table'
+import {
+  loadCanonicalGuides,
+  publicSkillName,
+  type BundledSkillGuide
+} from './bundled-skill-guide-table'
 import {
   collapseHomePath,
   skillBackupDirectory
@@ -97,7 +101,7 @@ function resolveSelectedSkillNames(
     if (!guide) {
       throw new RuntimeClientError(
         'invalid_argument',
-        `Unknown skill "${requested}". Available skills: ${guides.map((g) => g.name).join(', ')}`
+        `Unknown skill "${requested}". Available skills: ${guides.map((g) => publicSkillName(g.name)).join(', ')}`
       )
     }
     canonicalNames.add(guide.name)
@@ -151,7 +155,7 @@ export function createSkillMutationHandler(verb: SkillMutationVerb): CommandHand
       writeStdoutLine(
         json
           ? JSON.stringify({ availableSkills: names }, null, 2)
-          : formatSkillSelectionHelp(verb, names)
+          : formatSkillSelectionHelp(verb, names.map(publicSkillName))
       )
       return
     }
@@ -255,7 +259,7 @@ export function createSkillMutationHandler(verb: SkillMutationVerb): CommandHand
       return
     }
     const lines = result.skills.flatMap((outcome, index) => [
-      `${outcome.name}: ${summary.skills[index].line}`,
+      `${publicSkillName(outcome.name)}: ${summary.skills[index].line}`,
       ...outcome.ops.flatMap((op) =>
         describeOutcomeOpLines(
           outcome.name,

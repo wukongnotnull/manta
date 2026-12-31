@@ -3,6 +3,8 @@ import { RuntimeClientError } from '../runtime/connection/types'
 import { writeStdoutLine } from '../output/stdout-line'
 import {
   loadCanonicalGuides,
+  publicGuideText,
+  publicSkillName,
   requireTopic,
   type BundledSkillGuide,
   type BundledSkillGuideReference
@@ -67,7 +69,7 @@ function requireReferences(guide: BundledSkillGuide): readonly BundledSkillGuide
   if (guide.references.length === 0) {
     throw new RuntimeClientError(
       'invalid_argument',
-      `Guide "${guide.name}" has no bundled references.`
+      `Guide "${publicSkillName(guide.name)}" has no bundled references.`
     )
   }
   return guide.references
@@ -100,14 +102,14 @@ async function requireReference(
       .join(', ')
     throw new RuntimeClientError(
       'invalid_argument',
-      `Unknown reference "${requested}" for ${guide.name}. Available: ${available}`
+      `Unknown reference "${requested}" for ${publicSkillName(guide.name)}. Available: ${available}`
     )
   }
   const markdown = await gate(match.markdown)
   if (markdown.trim().length === 0) {
     throw new RuntimeClientError(
       'invalid_argument',
-      `Reference "${requested}" for ${guide.name} is unavailable: the Manta feature it covers is turned off on this host.`
+      `Reference "${requested}" for ${publicSkillName(guide.name)} is unavailable: the Manta feature it covers is turned off on this host.`
     )
   }
   return { name: match.name, markdown }
@@ -159,7 +161,7 @@ export const SKILL_GUIDE_GET_HANDLER: Record<string, CommandHandler> = {
               null,
               2
             )
-          : reference.markdown
+          : publicGuideText(reference.markdown, guides)
       )
       return
     }
@@ -172,7 +174,7 @@ export const SKILL_GUIDE_GET_HANDLER: Record<string, CommandHandler> = {
     writeStdoutLine(
       json
         ? JSON.stringify({ name: guide.name, full: selection.full, markdown }, null, 2)
-        : markdown
+        : publicGuideText(markdown, guides)
     )
   }
 }

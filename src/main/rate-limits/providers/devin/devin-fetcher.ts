@@ -17,7 +17,7 @@ const GET_USER_STATUS_PATH = '/exa.seat_management_pb.SeatManagementService/GetU
 const API_TIMEOUT_MS = 10_000
 
 export const DEVIN_SIGNED_OUT_MESSAGE =
-  'Not signed in to Devin — run `devin` to sign in or add an account with `orca account add --agent devin`'
+  'Not signed in to Devin — run `devin` to sign in or add an account with `manta account add --agent devin`'
 export const DEVIN_EXPIRED_MESSAGE =
   'Devin sign-in expired — run `devin` to sign in again or switch accounts in Settings'
 

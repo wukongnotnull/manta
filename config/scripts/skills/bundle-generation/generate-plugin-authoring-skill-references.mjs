@@ -388,7 +388,7 @@ function renderManifest({ schema, fieldDocs }) {
     reserved(contributes.properties[key])
   )
   return document(
-    'orca-plugin.json fields',
+    'manta-extension.json fields',
     [
       `\`Since\` records the upstream Orca release that first read a field. Every field works from \`engines.manta\` \`>=0.3.15\`; do not copy \`Since\` values into it. Orca refuses unknown keys at every level. File paths are ${pathRules.replace(/^Relative/u, 'relative')}`,
       ''

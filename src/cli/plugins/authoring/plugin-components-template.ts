@@ -59,7 +59,7 @@ export function components(input: PluginTemplateInput): PluginTemplate {
     description:
       'Right-sidebar panel written in TSX with Manta components, no build step (needs --approve to load)',
     files: {
-      'orca-plugin.json': manifest(input, 'A sidebar panel built from Manta components.', {
+      'manta-extension.json': manifest(input, 'A sidebar panel built from Manta components.', {
         execution: 'sandboxed-ui',
         pluginApi: 1,
         contributes: {

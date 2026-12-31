@@ -9,7 +9,7 @@ export const PLUGIN_DEV_HOOK_COMMAND_SPEC: CommandSpec = {
   allowedFlags: [...GLOBAL_FLAGS, 'target', 'event', 'data'],
   positionalArgs: ['target', 'event'],
   notes: [
-    "Runs the worker's `orca.hooks.on` handlers with that extension as the only one in the chain, under the same deadline and checks as a real hook; nothing in Manta acts on the result. The extension must be an approved development extension listing the hook in contributes.hooks.",
+    "Runs the worker's `hooks.on` handlers with that extension as the only one in the chain, under the same deadline and checks as a real hook; nothing in Manta acts on the result. The extension must be an approved development extension listing the hook in contributes.hooks.",
     "--data is the hook's event as JSON (the host API reference lists them). Prints `{ pluginKey, event, decision }`, where decision is `{ kind: 'continue', event }` or `{ kind: 'deny', reason }`. A timeout or throw counts as passing and shows in `manta extension logs`."
   ],
   examples: [
@@ -26,8 +26,8 @@ export const PLUGIN_DEV_REQUEST_COMMAND_SPEC: CommandSpec = {
   allowedFlags: [...GLOBAL_FLAGS, 'target', 'name', 'data', 'panel', 'timeout-ms'],
   positionalArgs: ['target', 'name'],
   notes: [
-    "Runs the handler the worker registered with `orca.panels.handle(name, …)` through the same bridge an open panel's `plugin.request` uses: the extension must be an approved development extension with `main`, and its worker starts if it is not running.",
-    '--data is the input as JSON; without it the handler gets null, as `plugin.request(name)` sends. --panel sets the caller panel id the handler sees (default `orca-cli`); --timeout-ms is how long the handler may take (default 30000, at most 120000).',
+    "Runs the handler the worker registered with `panels.handle(name, …)` through the same bridge an open panel's `plugin.request` uses: the extension must be an approved development extension with `main`, and its worker starts if it is not running.",
+    '--data is the input as JSON; without it the handler gets null, as `plugin.request(name)` sends. --panel sets the caller panel id the handler sees (default `manta-cli`); --timeout-ms is how long the handler may take (default 30000, at most 120000).',
     "Prints `{ pluginKey, name, result }`. A handler error fails with `plugin_request_failed` and the worker's code in `requestCode` (`unknown_method` when nothing handles the name, `timeout`, `unavailable`, or the code the handler threw).",
     'Installed extensions are refused; load the folder with `manta extension dev load` first.'
   ],
@@ -44,7 +44,7 @@ export const EXTENSION_DEV_EMIT_COMMAND_SPEC: CommandSpec = {
   allowedFlags: [...GLOBAL_FLAGS, 'target', 'event', 'data'],
   positionalArgs: ['target', 'event'],
   notes: [
-    "Runs the worker's `orca.events.on` handlers and the extension's open panels' `orca.on` handlers without the real trigger, under the normal rules: the extension must be an approved development extension granted the event's capability. The worker hears it when it lists the event in contributes.events (it starts if it is not running); an open panel hears it once it has subscribed. It is refused when nothing listens.",
+    "Runs the worker's `events.on` handlers and the extension's open panels' `on` handlers without the real trigger, under the normal rules: the extension must be an approved development extension granted the event's capability. The worker hears it when it lists the event in contributes.events (it starts if it is not running); an open panel hears it once it has subscribed. It is refused when nothing listens.",
     "--data is the payload as JSON, checked against the event's schema (the host API reference lists them). An unknown event is refused with the list of events.",
     'Prints `{ pluginKey, event, delivered: { worker, panels } }`: whether the worker got it and how many open panels did. Handler errors go to `manta extension logs` and `manta extension dev watch`.',
     'Installed extensions are refused; load the folder with `manta extension dev load` first.'

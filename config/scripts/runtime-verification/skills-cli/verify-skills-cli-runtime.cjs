@@ -219,12 +219,16 @@ function verifySkillsCliRuntime(outDir, artifactRoot = dirname(outDir), options 
   }
   const list = parseJson('skills list', runCli(absoluteOutDir, ['skills', 'list', '--json']))
   const topicNames = new Set(list.topics?.map((topic) => topic.name))
-  for (const topic of ['orca-cli', 'orca-computer-use']) {
+  for (const [topic, publicName] of [
+    ['orca-cli', 'manta-cli'],
+    ['orca-computer-use', 'manta-computer-use']
+  ]) {
     if (!topicNames.has(topic)) {
       throw new Error(`[verify-skills-cli-runtime] skills list omitted ${topic}`)
     }
     const guide = runCli(absoluteOutDir, ['skills', 'get', topic])
-    if (!guide.includes(`name: ${topic}`)) {
+    const current = runCli(absoluteOutDir, ['skills', 'get', publicName])
+    if (guide !== current || !current.includes(`name: ${publicName}`)) {
       throw new Error(`[verify-skills-cli-runtime] skills get ${topic} returned the wrong guide`)
     }
   }
@@ -235,7 +239,7 @@ function verifySkillsCliRuntime(outDir, artifactRoot = dirname(outDir), options 
       'skills',
       'install',
       '--skill',
-      'orca-cli',
+      'manta-cli',
       '--agent',
       'codex',
       '--dry-run',
@@ -250,7 +254,7 @@ function verifySkillsCliRuntime(outDir, artifactRoot = dirname(outDir), options 
     throw new Error('[verify-skills-cli-runtime] a dry-run reported execution')
   }
 
-  return { closureFiles: closure.length, commands: 5 }
+  return { closureFiles: closure.length, commands: 7 }
 }
 
 if (require.main === module) {

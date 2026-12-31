@@ -33,7 +33,7 @@ async function addByteOrderMark(path: string): Promise<void> {
 
 async function panelWithBomManifest(): Promise<string> {
   const dir = await pluginFromTemplate('panel')
-  await addByteOrderMark(join(dir, 'orca-plugin.json'))
+  await addByteOrderMark(join(dir, 'manta-extension.json'))
   return dir
 }
 
@@ -45,7 +45,7 @@ afterEach(async () => {
   await rm(root, { recursive: true, force: true })
 })
 
-it('loads and validates an orca-plugin.json saved with a UTF-8 BOM', async () => {
+it('loads and validates a manta-extension.json saved with a UTF-8 BOM', async () => {
   const dir = await panelWithBomManifest()
   const [plugin] = await discoverPlugins({
     pluginsDir: join(root, 'installed'),
@@ -79,7 +79,7 @@ it('prints no catalog release entry for a committed manifest with a UTF-8 BOM', 
   expect(report.note).toContain('without BOM')
 })
 
-// Why both: Orca reads these files, but `orca plugin validate` still rejects them for older releases.
+// Why both: Orca reads these files, but `manta extension validate` still rejects them for older releases.
 it('validates a theme saved with a UTF-8 BOM as an error but reads it at runtime', async () => {
   const dir = await pluginFromTemplate('theme')
   await addByteOrderMark(join(dir, 'themes', 'dark.json'))
@@ -97,7 +97,7 @@ it('validates a theme saved with a UTF-8 BOM as an error but reads it at runtime
 
 it('validates a VM recipe saved with a UTF-8 BOM as an error but reads it at runtime', async () => {
   const dir = await pluginFromTemplate('theme')
-  const manifestPath = join(dir, 'orca-plugin.json')
+  const manifestPath = join(dir, 'manta-extension.json')
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
   manifest.execution = 'declarative'
   manifest.contributes.vmRecipes = [{ path: 'cloud.json' }]
