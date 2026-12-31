@@ -2446,7 +2446,7 @@
         "chat": "“{{title}}” sohbeti",
         "aChat": "Bir sohbet",
         "chatFrom": "{{chat}} · Kaynak: {{source}}",
-        "kept": "Orca · {{chat}} üzerine yazdı",
+        "kept": "Manta · {{chat}} üzerine yazdı",
         "owner": "Siz, Ayarlar üzerinden",
         "bot": "Unutma işlemi · {{chat}} sohbetinden",
         "undo": "Geri al",
@@ -7782,9 +7782,9 @@
             "cabdc2a9e0": "Claude oturum açma kimlik bilgileri okunamadı.",
             "a7517cccb6": "Claude kullanımı şu anda kullanılamıyor.",
             "e2c6a4f917": "Yenilemek için Grok'u çalıştırın",
-            "d1b7f509ac": "Orca'yı çalıştıran bilgisayarda bir terminalde grok komutunu çalıştırın ve başlamasını bekleyin. İstenirse oturum açmayı tamamlayın, ardından kullanım bilgilerini almayı yeniden deneyin. Sohbet mesajı göndermenize gerek yok.",
+            "d1b7f509ac": "Manta'yı çalıştıran bilgisayarda bir terminalde grok komutunu çalıştırın ve başlamasını bekleyin. İstenirse oturum açmayı tamamlayın, ardından kullanım bilgilerini almayı yeniden deneyin. Sohbet mesajı göndermenize gerek yok.",
             "f90b3d7a16": "Yenilemek için Kimi'yi çalıştırın",
-            "a37e8c15d4": "Orca'yı çalıştıran bilgisayarda bir terminalde kimi'yi çalıştırın, başlamasını bekleyin, ardından kullanımı tekrar deneyin.",
+            "a37e8c15d4": "Manta'yı çalıştıran bilgisayarda bir terminalde kimi'yi çalıştırın, başlamasını bekleyin, ardından kullanımı tekrar deneyin.",
             "fbc80d8be2": "Zen bakiyesi",
             "c03c61f53f": "Bakiye",
             "f6a27a3c0a": "{{value0}} kullanılabilir",
@@ -7809,7 +7809,7 @@
             "cursor": {
               "expired": {
                 "label": "Oturum açma süresi doldu",
-                "message": "Orca'nın çalıştığı bilgisayarda bir terminalde cursor-agent login komutunu çalıştırın, ardından kullanım bilgilerini yeniden yüklemeyi deneyin."
+                "message": "Manta'nın çalıştığı bilgisayarda bir terminalde cursor-agent login komutunu çalıştırın, ardından kullanım bilgilerini yeniden yüklemeyi deneyin."
               },
               "plan": "Plan"
             },
@@ -32828,7 +32828,7 @@
         "unsupported": "Bu uygulama henüz desteklenmiyor.",
         "unavailable": "Bu uygulamaya ulaşılamıyor. Adresi kontrol edip yeniden deneyin.",
         "noTool": "Bu botta artık o araç yok.",
-        "desktopOnly": "{{host}} üzerindeki Orca’dan oturum açın.",
+        "desktopOnly": "{{host}} üzerindeki Manta’dan oturum açın.",
         "denied": "Erişime izin verilmedi.",
         "expired": "Oturum açmanın süresi doldu. Yeniden deneyin.",
         "couldNotSignIn": "Oturum açılamadı. Yeniden deneyin."
@@ -33387,9 +33387,9 @@
       "namesMore": "{{names}} ve {{count}} tane daha",
       "stepCreate": "Bot oluştur",
       "stepReply": "İlk mesaj",
-      "projectsReading": "Projeler: Orca'da neleriniz olduğuna bakılıyor…",
+      "projectsReading": "Projeler: Manta'da neleriniz olduğuna bakılıyor…",
       "projectsDone": "Projelerinize bakıldı",
-      "projectsNone": "Orca'da henüz proje yok",
+      "projectsNone": "Manta'da henüz proje yok",
       "projectsOne": "1 proje bulundu: {{names}}",
       "projectsMany": "{{count}} proje bulundu: {{names}}",
       "githubReading": "GitHub: açık PR'larınız okunuyor…",

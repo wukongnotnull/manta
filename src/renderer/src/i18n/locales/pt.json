@@ -3624,7 +3624,7 @@
         "chat": "Chat “{{title}}”",
         "aChat": "Um chat",
         "chatFrom": "{{chat}} · de {{source}}",
-        "kept": "Orca · {{chat}} sobrescreveu",
+        "kept": "Manta · {{chat}} sobrescreveu",
         "owner": "Você, em Configurações",
         "bot": "Esquecer, de {{chat}}",
         "undo": "Desfazer",
@@ -6685,9 +6685,9 @@
             "cabdc2a9e0": "Não foi possível ler as credenciais de login do Claude.",
             "a7517cccb6": "O uso do Claude está indisponível agora.",
             "e2c6a4f917": "Execute o Grok para atualizar",
-            "d1b7f509ac": "Execute o grok em um terminal no computador que está executando o Orca e espere ele iniciar. Se solicitado, conclua o login e depois tente o uso novamente. Não é necessário enviar uma mensagem de chat.",
+            "d1b7f509ac": "Execute o grok em um terminal no computador que está executando o Manta e espere ele iniciar. Se solicitado, conclua o login e depois tente o uso novamente. Não é necessário enviar uma mensagem de chat.",
             "f90b3d7a16": "Execute o Kimi para atualizar",
-            "a37e8c15d4": "Execute o kimi em um terminal no computador que está executando o Orca e espere ele iniciar, depois tente o uso novamente.",
+            "a37e8c15d4": "Execute o kimi em um terminal no computador que está executando o Manta e espere ele iniciar, depois tente o uso novamente.",
             "minimax": {
               "expired": {
                 "label": "Login expirado",
@@ -6723,7 +6723,7 @@
             "cursor": {
               "expired": {
                 "label": "Login expirado",
-                "message": "Execute cursor-agent login em um terminal no computador que executa o Orca e tente consultar o uso novamente."
+                "message": "Execute cursor-agent login em um terminal no computador que executa o Manta e tente consultar o uso novamente."
               },
               "plan": "Plano"
             },
@@ -34063,7 +34063,7 @@
         "unsupported": "Este app ainda não é compatível.",
         "unavailable": "Não foi possível alcançar este app. Verifique o endereço e tente novamente.",
         "noTool": "Este bot não tem mais essa ferramenta.",
-        "desktopOnly": "Faça login pelo Orca em {{host}}.",
+        "desktopOnly": "Faça login pelo Manta em {{host}}.",
         "denied": "O acesso não foi permitido.",
         "expired": "O login expirou. Tente novamente.",
         "couldNotSignIn": "Não foi possível fazer login. Tente novamente."
@@ -34205,9 +34205,9 @@
       "namesMore": "{{names}} e mais {{count}}",
       "stepCreate": "Criar bot",
       "stepReply": "Primeira mensagem",
-      "projectsReading": "Projetos: vendo o que você tem no Orca…",
+      "projectsReading": "Projetos: vendo o que você tem no Manta…",
       "projectsDone": "Analisou seus projetos",
-      "projectsNone": "Nenhum projeto no Orca ainda",
+      "projectsNone": "Nenhum projeto no Manta ainda",
       "projectsOne": "Encontrado 1 projeto: {{names}}",
       "projectsMany": "Encontrados {{count}} projetos: {{names}}",
       "githubReading": "GitHub: lendo seus PRs abertos…",

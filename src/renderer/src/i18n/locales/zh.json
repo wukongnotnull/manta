@@ -1450,7 +1450,7 @@
         "chat": "聊天“{{title}}”",
         "aChat": "某个聊天",
         "chatFrom": "{{chat}} · 来自 {{source}}",
-        "kept": "Orca · 被 {{chat}} 覆盖",
+        "kept": "Manta · 被 {{chat}} 覆盖",
         "owner": "你，在设置中",
         "bot": "“忘记”，来自 {{chat}}",
         "undo": "撤销",
@@ -6839,9 +6839,9 @@
             "cabdc2a9e0": "无法读取 Claude 登录凭据",
             "a7517cccb6": "Claude 用量目前不可用",
             "e2c6a4f917": "运行 Grok 以刷新",
-            "d1b7f509ac": "在运行 Orca 的电脑上的终端中运行 grok，并等待其启动，如有提示，请完成登录，然后重试用量检查，你无需发送聊天消息",
+            "d1b7f509ac": "在运行 Manta 的电脑上的终端中运行 grok，并等待其启动，如有提示，请完成登录，然后重试用量检查，你无需发送聊天消息",
             "f90b3d7a16": "运行 Kimi 以刷新",
-            "a37e8c15d4": "在运行 Orca 的电脑上的终端中运行 kimi，等待其启动，然后重试用量检查",
+            "a37e8c15d4": "在运行 Manta 的电脑上的终端中运行 kimi，等待其启动，然后重试用量检查",
             "minimax": {
               "expired": {
                 "label": "登录已过期",
@@ -6857,7 +6857,7 @@
             "cursor": {
               "expired": {
                 "label": "登录已过期",
-                "message": "请在运行 Orca 的电脑上的终端中运行 cursor-agent login，然后重新刷新用量"
+                "message": "请在运行 Manta 的电脑上的终端中运行 cursor-agent login，然后重新刷新用量"
               },
               "plan": "套餐"
             },
@@ -32515,9 +32515,9 @@
       "namesMore": "{{names}} 以及另外 {{count}} 个",
       "stepCreate": "创建 bot",
       "stepReply": "首条消息",
-      "projectsReading": "项目：正在查看你在 Orca 中的项目…",
+      "projectsReading": "项目：正在查看你在 Manta 中的项目…",
       "projectsDone": "已查看你的项目",
-      "projectsNone": "Orca 中还没有项目",
+      "projectsNone": "Manta 中还没有项目",
       "projectsOne": "找到 1 个项目：{{names}}",
       "projectsMany": "找到 {{count}} 个项目：{{names}}",
       "githubReading": "GitHub：正在读取你未关闭的 PR…",
@@ -34502,7 +34502,7 @@
         "unsupported": "暂不支持此应用",
         "unavailable": "无法连接此应用。请检查地址后重试",
         "noTool": "这个机器人已经没有那个工具了",
-        "desktopOnly": "请在 {{host}} 上的 Orca 中登录",
+        "desktopOnly": "请在 {{host}} 上的 Manta 中登录",
         "denied": "未获得访问授权",
         "expired": "登录已过期。请重试",
         "couldNotSignIn": "无法登录。请重试"

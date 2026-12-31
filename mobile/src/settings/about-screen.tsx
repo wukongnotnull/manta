@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { View, Text } from 'react-native'
 import { Globe } from 'lucide-react-native'
 import Svg, { Path } from 'react-native-svg'
+import { MAIN_RELEASE_REPO } from '../../../src/shared/updater/release-channel'
 import { MantaLogo } from '../components/icons/MantaLogo'
 import { LIST_LEADING_INSET, ListRow } from '../components/list/ListGroup'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
@@ -62,24 +63,24 @@ export default function AboutScreen({
       <SettingsSection first separatorInset={LIST_LEADING_INSET}>
         <ListRow
           key="website"
-          title="orca.dev"
+          title="waytoai.cn"
           leading={<Globe size={18} color={colors.textSecondary} />}
-          accessibilityLabel={t('settings.aboutScreen.website', 'Orca website')}
-          onPress={() => openLink('https://orca.dev')}
+          accessibilityLabel={t('settings.aboutScreen.website', 'Manta website')}
+          onPress={() => openLink('https://waytoai.cn')}
         />
         <ListRow
           key="source"
-          title="stablyai/orca"
+          title={MAIN_RELEASE_REPO}
           leading={<GithubIcon size={18} />}
-          accessibilityLabel={t('settings.aboutScreen.sourceCode', 'Orca source code')}
-          onPress={() => openLink('https://github.com/stablyai/orca')}
+          accessibilityLabel={t('settings.aboutScreen.sourceCode', 'Manta source code')}
+          onPress={() => openLink(`https://github.com/${MAIN_RELEASE_REPO}`)}
         />
         <ListRow
           key="social"
-          title="@orca_build"
+          title="@wukongnotnull"
           leading={<XIcon size={18} />}
-          accessibilityLabel={t('settings.aboutScreen.socialProfile', 'Orca on X')}
-          onPress={() => openLink('https://x.com/orca_build')}
+          accessibilityLabel={t('settings.aboutScreen.socialProfile', 'Manta on X')}
+          onPress={() => openLink('https://x.com/wukongnotnull')}
         />
       </SettingsSection>
 

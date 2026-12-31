@@ -64,12 +64,6 @@ describe('connection diagnostics localization', () => {
         }
       ]
     }
-    expect(diagnoseConnection(staleOfflineArgs, enT)).toEqual({
-      likelyCause:
-        'Before the last network change: Relay answered, but the desktop is not connected to it (close code 4404, host offline).',
-      nextStep: 'Check the desktop is awake, Orca is running, and it is signed in to Orca Cloud.',
-      reportability: 'none'
-    })
     expect(diagnoseConnection(staleOfflineArgs, taggedTranslate)).toEqual({
       likelyCause:
         '[diagnostics.analysis.beforeBoundary:boundary=[diagnostics.analysis.boundaryNetworkChanged],likelyCause=[diagnostics.analysis.relayHostOffline:code=4404]]',

@@ -1,3 +1,4 @@
+import { MAIN_RELEASE_REPO } from '../../../../src/shared/updater/release-channel'
 import { isGooglePlayInstall, useWallAppUpdate } from '../../app-update/use-wall-app-update'
 import { openExternalLink } from '../../platform/external-links/external-link'
 import { leaveHostRoute } from '../../host-route-exit'
@@ -12,8 +13,8 @@ import type { MobileWebBundleCompatVerdict } from '../../transport/web-bundle/mo
 import type { PageRouteRefusalVerdict } from '../../mobile-web-shell/routing/page-route-policy'
 import { HostUpdateNotice } from '../../host-update-notice/HostUpdateNotice'
 
-const RELEASES_URL = 'https://github.com/stablyai/orca/releases'
-const IOS_APP_STORE_URL = 'itms-apps://apps.apple.com/app/orca-ide/id6766130217'
+const RELEASES_URL = `https://github.com/${MAIN_RELEASE_REPO}/releases`
+const IOS_APP_STORE_URL = 'itms-apps://apps.apple.com/app/id6766130217'
 const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=dev.orca.app'
 
 // Protocol/bundle/page-route walls are terminal: no native workspace fallback; update the relevant app or bundle.
@@ -78,7 +79,7 @@ function mobileUpdateChannelTarget(t: Translate): { label: string; url: string }
 function blockTitle(remedy: Exclude<BlockRemedy, 'update-desktop'>, t: Translate): string {
   switch (remedy) {
     case 'update-mobile':
-      return t('components.protocolBlockScreen.updateMobileTitle', 'Update Orca Mobile')
+      return t('components.protocolBlockScreen.updateMobileTitle', 'Update Manta Mobile')
     case 'refresh-bundle':
       return t(
         'components.protocolBlockScreen.refreshWorkspaceTitle',
@@ -103,17 +104,17 @@ function blockBody(
       case 'app-store':
         return t(
           'components.protocolBlockScreen.mobileTooOldAppStore',
-          'This host needs a newer Orca Mobile app. Update Orca Mobile from the App Store, then try this host again.'
+          'This host needs a newer Manta Mobile app. Update Manta Mobile from the App Store, then try this host again.'
         )
       case 'google-play':
         return t(
           'components.protocolBlockScreen.mobileTooOldGooglePlay',
-          'This host needs a newer Orca Mobile app. Update Orca Mobile from Google Play, then try this host again.'
+          'This host needs a newer Manta Mobile app. Update Manta Mobile from Google Play, then try this host again.'
         )
       case 'github-releases':
         return t(
           'components.protocolBlockScreen.mobileTooOldGitHubReleases',
-          'This host needs a newer Orca Mobile app. Update Orca Mobile from GitHub Releases, then try this host again.'
+          'This host needs a newer Manta Mobile app. Update Manta Mobile from GitHub Releases, then try this host again.'
         )
     }
   }
@@ -121,17 +122,17 @@ function blockBody(
     case 'app-store':
       return t(
         'components.protocolBlockScreen.workspaceNeedsUpdateAppStore',
-        "This host's mobile workspace needs a newer Orca Mobile app. Update Orca Mobile from the App Store, then try this host again."
+        "This host's mobile workspace needs a newer Manta Mobile app. Update Manta Mobile from the App Store, then try this host again."
       )
     case 'google-play':
       return t(
         'components.protocolBlockScreen.workspaceNeedsUpdateGooglePlay',
-        "This host's mobile workspace needs a newer Orca Mobile app. Update Orca Mobile from Google Play, then try this host again."
+        "This host's mobile workspace needs a newer Manta Mobile app. Update Manta Mobile from Google Play, then try this host again."
       )
     case 'github-releases':
       return t(
         'components.protocolBlockScreen.workspaceNeedsUpdateGitHubReleases',
-        "This host's mobile workspace needs a newer Orca Mobile app. Update Orca Mobile from GitHub Releases, then try this host again."
+        "This host's mobile workspace needs a newer Manta Mobile app. Update Manta Mobile from GitHub Releases, then try this host again."
       )
   }
 }
@@ -142,7 +143,7 @@ export function useMobileUpdateLink(): { label: string; url: string } {
   const mobileUpdate = useWallAppUpdate()
   return mobileUpdate
     ? {
-        label: t('components.protocolBlockScreen.getVersion', 'Get Orca {{version}}', {
+        label: t('components.protocolBlockScreen.getVersion', 'Get Manta {{version}}', {
           version: mobileUpdate.version
         }),
         url: mobileUpdate.url
@@ -177,7 +178,7 @@ function DesktopUpdateWall({ reachable }: { reachable: boolean }) {
         computer
         feature={t(
           'components.protocolBlockScreen.desktopUpdateFeature',
-          'This phone needs a newer Orca there. On the computer, open Orca and check for updates.'
+          'This phone needs a newer Manta there. On the computer, open Manta and check for updates.'
         )}
         {...(reachable ? { recheck: back } : { unreachable: back })}
       />

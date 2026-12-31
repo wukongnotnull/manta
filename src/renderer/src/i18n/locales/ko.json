@@ -1115,7 +1115,7 @@
         "chat": "채팅 “{{title}}”",
         "aChat": "채팅",
         "chatFrom": "{{chat}} · 출처: {{source}}",
-        "kept": "Orca · {{chat}}에서 덮어씀",
+        "kept": "Manta · {{chat}}에서 덮어씀",
         "owner": "나(설정에서)",
         "bot": "{{chat}}에서 잊음",
         "undo": "실행 취소",
@@ -6689,9 +6689,9 @@
             "cabdc2a9e0": "Claude 로그인 자격 증명을 읽을 수 없습니다.",
             "a7517cccb6": "현재 Claude 사용량을 확인할 수 없습니다.",
             "e2c6a4f917": "Grok을 실행하여 새로고침",
-            "d1b7f509ac": "Orca를 실행하는 컴퓨터의 터미널에서 grok을 실행하고 시작될 때까지 기다리세요. 메시지가 표시되면 로그인을 완료한 후 사용량 조회를 다시 시도하세요. 채팅 메시지를 보낼 필요는 없습니다.",
+            "d1b7f509ac": "Manta를 실행하는 컴퓨터의 터미널에서 grok을 실행하고 시작될 때까지 기다리세요. 메시지가 표시되면 로그인을 완료한 후 사용량 조회를 다시 시도하세요. 채팅 메시지를 보낼 필요는 없습니다.",
             "f90b3d7a16": "Kimi를 실행하여 새로고침",
-            "a37e8c15d4": "Orca를 실행하는 컴퓨터의 터미널에서 kimi를 실행하고 시작될 때까지 기다린 후 사용량 조회를 다시 시도하세요.",
+            "a37e8c15d4": "Manta를 실행하는 컴퓨터의 터미널에서 kimi를 실행하고 시작될 때까지 기다린 후 사용량 조회를 다시 시도하세요.",
             "fbc80d8be2": "Zen 잔액",
             "c03c61f53f": "잔액",
             "f6a27a3c0a": "{{value0}} 사용 가능",
@@ -6716,7 +6716,7 @@
             "cursor": {
               "expired": {
                 "label": "로그인 만료",
-                "message": "Orca가 실행 중인 컴퓨터의 터미널에서 cursor-agent login을 실행한 뒤 사용량을 다시 시도하세요."
+                "message": "Manta가 실행 중인 컴퓨터의 터미널에서 cursor-agent login을 실행한 뒤 사용량을 다시 시도하세요."
               },
               "plan": "플랜"
             },
@@ -32952,9 +32952,9 @@
       "namesMore": "{{names}} 외 {{count}}개",
       "stepCreate": "봇 만들기",
       "stepReply": "첫 메시지",
-      "projectsReading": "프로젝트: Orca에 무엇이 있는지 확인 중…",
+      "projectsReading": "프로젝트: Manta에 무엇이 있는지 확인 중…",
       "projectsDone": "프로젝트 확인함",
-      "projectsNone": "Orca에 아직 프로젝트가 없음",
+      "projectsNone": "Manta에 아직 프로젝트가 없음",
       "projectsOne": "프로젝트 1개 찾음: {{names}}",
       "projectsMany": "프로젝트 {{count}}개 찾음: {{names}}",
       "githubReading": "GitHub: 열린 PR 읽는 중…",
@@ -33955,7 +33955,7 @@
         "unsupported": "이 앱은 아직 지원되지 않습니다.",
         "unavailable": "이 앱에 연결할 수 없습니다. 주소를 확인한 뒤 다시 시도하세요.",
         "noTool": "이 봇에 더 이상 그 도구가 없습니다.",
-        "desktopOnly": "{{host}}의 Orca에서 로그인하세요.",
+        "desktopOnly": "{{host}}의 Manta에서 로그인하세요.",
         "denied": "액세스가 허용되지 않았습니다.",
         "expired": "로그인이 만료되었습니다. 다시 시도하세요.",
         "couldNotSignIn": "로그인할 수 없습니다. 다시 시도하세요."

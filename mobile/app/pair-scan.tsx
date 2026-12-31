@@ -366,7 +366,7 @@ export default function PairScanScreen() {
         <View style={[styles.cameraFoot, { paddingBottom: insets.bottom + spacing.lg }]}>
           <CameraFootFade />
           <Text style={styles.cameraHint}>
-            {t('app.pairScan.pointAtCode', 'Point at the code in Orca on your computer')}
+            {t('app.pairScan.pointAtCode', 'Point at the code in Manta on your computer')}
           </Text>
           <Pressable
             style={({ pressed }) => [styles.cameraPaste, pressed && pressedStyle]}
@@ -401,10 +401,7 @@ export default function PairScanScreen() {
           'app.pairScan.pasteCodeMessage',
           'Copy the code shown under the QR on your computer.'
         )}
-        placeholder={t(
-          'app.pairScan.pasteCodePlaceholder',
-          'orca://pair?code=... or paste the code'
-        )}
+        placeholder={t('app.pairScan.pasteCodePlaceholder', 'Pairing link or code')}
         onSubmit={handlePasteSubmit}
         onCancel={() => setPasteVisible(false)}
       />

@@ -2,7 +2,7 @@
   {
     "filePath": "mobile/app/mobile-onboarding.tsx",
     "kind": "jsx-text",
-    "text": "Orca",
+    "text": "Manta",
     "dynamic": false,
     "count": 1
   },
@@ -238,13 +238,6 @@
     "count": 3
   },
   {
-    "filePath": "mobile/src/home/MobileHomeTopBar.tsx",
-    "kind": "jsx-text",
-    "text": "Orca",
-    "dynamic": false,
-    "count": 1
-  },
-  {
     "filePath": "mobile/src/mobile-web-shell/diagnostics/shell-bridge-log-lines.ts",
     "kind": "object-property:message",
     "text": "Web shell bridge:",
@@ -261,7 +254,7 @@
   {
     "filePath": "mobile/src/onboarding/NotificationOnboardingPreview.tsx",
     "kind": "jsx-text",
-    "text": "Orca",
+    "text": "Manta",
     "dynamic": false,
     "count": 1
   },
@@ -338,28 +331,21 @@
   {
     "filePath": "mobile/src/settings/about-screen.tsx",
     "kind": "jsx-attribute:title",
-    "text": "@orca_build",
+    "text": "@wukongnotnull",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/settings/about-screen.tsx",
     "kind": "jsx-attribute:title",
-    "text": "orca.dev",
+    "text": "waytoai.cn",
     "dynamic": false,
     "count": 1
   },
   {
     "filePath": "mobile/src/settings/about-screen.tsx",
     "kind": "jsx-text",
-    "text": "Orca",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "mobile/src/settings/about-screen.tsx",
-    "kind": "jsx-attribute:title",
-    "text": "stablyai/orca",
+    "text": "Manta",
     "dynamic": false,
     "count": 1
   },

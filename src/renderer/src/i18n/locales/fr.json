@@ -1783,7 +1783,7 @@
         "chat": "Chat « {{title}} »",
         "aChat": "Un chat",
         "chatFrom": "{{chat}} · depuis {{source}}",
-        "kept": "Orca · {{chat}} l'a écrasée",
+        "kept": "Manta · {{chat}} l'a écrasée",
         "owner": "Vous, dans les paramètres",
         "bot": "Oubli, depuis {{chat}}",
         "undo": "Annuler",
@@ -7439,9 +7439,9 @@
             "cabdc2a9e0": "Les identifiants de connexion Claude n'ont pas pu être lus.",
             "a7517cccb6": "L'utilisation de Claude est indisponible pour le moment.",
             "e2c6a4f917": "Exécutez Grok pour actualiser",
-            "d1b7f509ac": "Exécutez grok dans un terminal sur l'ordinateur qui fait tourner Orca et attendez son démarrage. Si demandé, terminez la connexion, puis réessayez l'utilisation. Inutile d'envoyer un message.",
+            "d1b7f509ac": "Exécutez grok dans un terminal sur l'ordinateur qui fait tourner Manta et attendez son démarrage. Si demandé, terminez la connexion, puis réessayez l'utilisation. Inutile d'envoyer un message.",
             "f90b3d7a16": "Exécutez Kimi pour actualiser",
-            "a37e8c15d4": "Exécutez kimi dans un terminal sur l'ordinateur qui fait tourner Orca et attendez son démarrage, puis réessayez l'utilisation.",
+            "a37e8c15d4": "Exécutez kimi dans un terminal sur l'ordinateur qui fait tourner Manta et attendez son démarrage, puis réessayez l'utilisation.",
             "minimax": {
               "expired": {
                 "label": "Connexion expirée",
@@ -7457,7 +7457,7 @@
             "cursor": {
               "expired": {
                 "label": "Connexion expirée",
-                "message": "Exécutez cursor-agent login dans un terminal sur l'ordinateur qui exécute Orca, puis réessayez."
+                "message": "Exécutez cursor-agent login dans un terminal sur l'ordinateur qui exécute Manta, puis réessayez."
               },
               "plan": "Forfait"
             },
@@ -33089,9 +33089,9 @@
       "namesMore": "{{names}} et {{count}} de plus",
       "stepCreate": "Créer le bot",
       "stepReply": "Premier message",
-      "projectsReading": "Projets : examen de ce que vous avez dans Orca…",
+      "projectsReading": "Projets : examen de ce que vous avez dans Manta…",
       "projectsDone": "Vos projets examinés",
-      "projectsNone": "Aucun projet dans Orca pour l’instant",
+      "projectsNone": "Aucun projet dans Manta pour l’instant",
       "projectsOne": "1 projet trouvé : {{names}}",
       "projectsMany": "{{count}} projets trouvés : {{names}}",
       "githubReading": "GitHub : lecture de vos PR ouvertes…",
@@ -33920,7 +33920,7 @@
         "unsupported": "Cette app n’est pas encore prise en charge.",
         "unavailable": "Impossible de joindre cette app. Vérifiez l’adresse, puis réessayez.",
         "noTool": "Ce bot n’a plus cet outil.",
-        "desktopOnly": "Connectez-vous depuis Orca sur {{host}}.",
+        "desktopOnly": "Connectez-vous depuis Manta sur {{host}}.",
         "denied": "L’accès n’a pas été autorisé.",
         "expired": "La connexion a expiré. Réessayez.",
         "couldNotSignIn": "Connexion impossible. Réessayez."

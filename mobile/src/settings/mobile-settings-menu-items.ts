@@ -11,6 +11,7 @@ import {
   Terminal,
   Wrench
 } from 'lucide-react-native'
+import { MAIN_RELEASE_REPO } from '../../../src/shared/updater/release-channel'
 import type { MobileSettingsMenuItem } from './mobile-settings-menu'
 import type { Translate } from '../i18n/mobile-i18n'
 
@@ -109,7 +110,7 @@ export function mobileSettingsMenuGroups({
         label: t('settings.menuScreen.support', 'Support'),
         icon: LifeBuoy,
         external: true,
-        onPress: () => openExternal('https://github.com/stablyai/orca/issues')
+        onPress: () => openExternal(`https://github.com/${MAIN_RELEASE_REPO}/issues`)
       }
     ]
   ]

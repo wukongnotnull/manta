@@ -36,7 +36,7 @@ export function MobileHomeEmptyState(props: {
           title={t('home.emptyState.connectComputer', 'Connect your computer')}
           message={t(
             'home.emptyState.openSettingsMobile',
-            'Open Orca on your computer, then Settings → Mobile.'
+            'Open Manta on your computer, then Settings → Mobile.'
           )}
         />
       </ScrollView>
@@ -59,10 +59,7 @@ export function MobileHomeEmptyState(props: {
           'app.pairScan.pasteCodeMessage',
           'Copy the code shown under the QR on your computer.'
         )}
-        placeholder={t(
-          'app.pairScan.pasteCodePlaceholder',
-          'orca://pair?code=... or paste the code'
-        )}
+        placeholder={t('app.pairScan.pasteCodePlaceholder', 'Pairing link or code')}
         onSubmit={(code) => {
           setPasting(false)
           props.onPasteCode(code)

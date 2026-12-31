@@ -2361,7 +2361,7 @@
         "chat": "Chat „{{title}}“",
         "aChat": "Ein Chat",
         "chatFrom": "{{chat}} · von {{source}}",
-        "kept": "Orca · {{chat}} hat es überschrieben",
+        "kept": "Manta · {{chat}} hat es überschrieben",
         "owner": "Du, in den Einstellungen",
         "bot": "{{chat}} · Vergessen",
         "undo": "Rückgängig gemacht",
@@ -7779,9 +7779,9 @@
             "cabdc2a9e0": "Die Zugangsdaten für die Claude-Anmeldung konnten nicht gelesen werden.",
             "a7517cccb6": "Die Claude-Nutzung ist derzeit nicht verfügbar.",
             "e2c6a4f917": "Grok zum Aktualisieren ausführen",
-            "d1b7f509ac": "grok in einem Terminal auf dem Computer ausführen, auf dem Orca läuft, und den Start abwarten. Falls erforderlich, die Anmeldung abschließen und anschließend den Abruf der Nutzung erneut versuchen. Es muss keine Chatnachricht gesendet werden.",
+            "d1b7f509ac": "grok in einem Terminal auf dem Computer ausführen, auf dem Manta läuft, und den Start abwarten. Falls erforderlich, die Anmeldung abschließen und anschließend den Abruf der Nutzung erneut versuchen. Es muss keine Chatnachricht gesendet werden.",
             "f90b3d7a16": "Kimi zum Aktualisieren ausführen",
-            "a37e8c15d4": "kimi in einem Terminal auf dem Computer ausführen, auf dem Orca läuft, und den Start abwarten. Anschließend den Abruf der Nutzung erneut versuchen.",
+            "a37e8c15d4": "kimi in einem Terminal auf dem Computer ausführen, auf dem Manta läuft, und den Start abwarten. Anschließend den Abruf der Nutzung erneut versuchen.",
             "minimax": {
               "expired": {
                 "label": "Anmeldung abgelaufen",
@@ -7797,7 +7797,7 @@
             "cursor": {
               "expired": {
                 "label": "Anmeldung abgelaufen",
-                "message": "cursor-agent login in einem Terminal auf dem Computer ausführen, auf dem Orca läuft, und anschließend den Abruf der Nutzung erneut versuchen."
+                "message": "cursor-agent login in einem Terminal auf dem Computer ausführen, auf dem Manta läuft, und anschließend den Abruf der Nutzung erneut versuchen."
               },
               "plan": "Tarif"
             },
@@ -32706,9 +32706,9 @@
       "namesMore": "{{names}} und {{count}} weitere",
       "stepCreate": "Bot erstellen",
       "stepReply": "Erste Nachricht",
-      "projectsReading": "Projekte: Ich sehe mir an, was du in Orca hast…",
+      "projectsReading": "Projekte: Ich sehe mir an, was du in Manta hast…",
       "projectsDone": "Deine Projekte angesehen",
-      "projectsNone": "Noch keine Projekte in Orca",
+      "projectsNone": "Noch keine Projekte in Manta",
       "projectsOne": "1 Projekt gefunden: {{names}}",
       "projectsMany": "{{count}} Projekte gefunden: {{names}}",
       "githubReading": "GitHub: deine offenen PRs werden gelesen…",
@@ -33814,7 +33814,7 @@
         "unsupported": "Diese App wird noch nicht unterstützt.",
         "unavailable": "Diese App ist nicht erreichbar. Prüfe die Adresse und versuche es dann erneut.",
         "noTool": "Dieser Bot hat dieses Tool nicht mehr.",
-        "desktopOnly": "Melde dich in Orca auf {{host}} an.",
+        "desktopOnly": "Melde dich in Manta auf {{host}} an.",
         "denied": "Der Zugriff wurde nicht erlaubt.",
         "expired": "Die Anmeldung ist abgelaufen. Versuche es erneut.",
         "couldNotSignIn": "Anmeldung nicht möglich. Versuche es erneut."

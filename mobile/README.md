@@ -1,10 +1,10 @@
-# Orca Mobile
+# Manta Mobile
 
-React Native companion app for Orca. Monitor worktrees, view terminal output, and send commands from your phone.
+React Native companion app for Manta. Monitor worktrees, view terminal output, and send commands from your phone.
 
 Local development uses two processes:
 
-- Orca desktop/Electron from the repo root. This hosts the mobile WebSocket RPC server on port `6768`.
+- Manta desktop/Electron from the repo root. This hosts the mobile WebSocket RPC server on port `6768` by default. If that port is busy, use the address shown in Settings > Mobile.
 - Expo Metro from `mobile/`. This serves the React Native app on port `8081`.
 
 Unless a command says otherwise, run mobile app commands from the `mobile/` directory.
@@ -19,12 +19,14 @@ The Node commands `pnpm rpc:diff` and `pnpm rpc:record` use a development depend
 - Expo Go on your phone, or a development client build when native modules are needed
 - Phone and desktop on the same LAN when testing a physical phone
 
-## Start Desktop Orca
+## Start Desktop Manta
 
 From the repository root:
 
 ```bash
 pnpm install
+pnpm -C mobile install --frozen-lockfile
+pnpm build:mobile-web
 pnpm dev
 ```
 
@@ -34,7 +36,7 @@ Confirm the mobile RPC server is listening:
 lsof -nP -iTCP:6768 -sTCP:LISTEN
 ```
 
-Restart `pnpm dev` after changing Electron main-process code. Metro hot reload only applies to the mobile JavaScript bundle.
+Restart `pnpm dev` after changing Electron main-process code. Metro refreshes the native shell, Home and Settings. For workspace and chat pages, run `pnpm build:mobile-web` again from the repo root. Use **Reconnect** on the paired development host to load the latest build.
 
 ## Start The Mobile App
 
@@ -69,12 +71,12 @@ generated from older inputs. Expo caches iOS Simulator builds only, not physical
 `pnpm native fingerprint` prints the current hashes. On pull requests, the `Mobile native fingerprint`
 job reports in its summary whether the PR changes them, which means dev clients need a native rebuild.
 
-## Pair With Desktop Orca
+## Pair With Desktop Manta
 
-1. Open Orca desktop.
+1. Open Manta desktop.
 2. Go to Settings > Mobile.
 3. Scan the pairing QR code from the mobile app.
-4. Confirm the mobile host endpoint is `ws://<desktop-ip>:6768`.
+4. Check that the mobile host uses the port shown in Settings > Mobile. The default is `6768`.
 
 For the Android emulator, use `ws://10.0.2.2:6768`. For a physical phone, use the desktop LAN IP, for example `ws://192.168.0.179:6768`.
 
@@ -91,18 +93,19 @@ If the phone has a stale host entry, remove it from the app and pair again.
 
 ### iOS Simulator
 
-1. Install Xcode from the App Store
-2. Run `pnpm start --ios` to open in iOS Simulator
+1. Install Xcode and boot an iPhone simulator.
+2. From `mobile/`, run `pnpm native ensure ios` to install the Manta development build.
+3. Run `pnpm start --dev-client --localhost --ios` to open it with Metro.
 
 ## Physical Phone Debugging
 
 The phone can be inspected through the connected device tooling:
 
 ```bash
-orca snapshot --json
-orca click --element @e3 --json
-orca fill --element @e1 --value "ls" --json
-orca screenshot --json
+manta snapshot --json
+manta click --element @e3 --json
+manta fill --element @e1 --value "ls" --json
+manta screenshot --json
 ```
 
 Use `snapshot` first to find the current element refs, then click/fill those refs. After mobile file edits, Metro usually hot reloads automatically, but navigating out of and back into the session screen can be useful because it re-runs `terminal.subscribe`.
@@ -262,7 +265,7 @@ To exercise the block screen locally: set `MIN_COMPATIBLE_DESKTOP_VERSION = 999`
 
 ## Mock Server
 
-Develop the mobile app without a running Orca desktop instance:
+Develop the mobile app without a running Manta desktop instance:
 
 ```bash
 pnpm mock-server           # starts mock WebSocket server on port 6768
@@ -285,10 +288,10 @@ Read on every request, so behaviour can be flipped mid-session without a restart
 - `MOCK_TERMINAL_LIST_MODE_FILE` (default `orca-mock-terminal-list-mode` in the system temporary directory) — `omit` returns an empty terminal list, `other` returns a list that omits the chat handle, anything else lists it.
 - `MOCK_TERMINAL_STREAM_MODE_FILE` (default `orca-mock-terminal-stream-mode` in the system temporary directory) — `dead` answers a subscribe with `subscribed` then `end` (a gone PTY), which is what exercises the rearm bound and terminal prune; anything else streams normally.
 
-## Connecting to Real Orca
+## Connecting to Real Manta
 
-1. Start Orca desktop with WebSocket transport enabled
-2. In Orca, go to Settings > Mobile and scan the QR code with this app
+1. Start Manta desktop with WebSocket transport enabled
+2. In Manta, go to Settings > Mobile and scan the QR code with this app
 3. The QR encodes the connection endpoint, device token, and TLS fingerprint
 
 ## Project Structure

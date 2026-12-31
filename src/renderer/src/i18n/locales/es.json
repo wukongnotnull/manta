@@ -1154,7 +1154,7 @@
         "chat": "Chat «{{title}}»",
         "aChat": "Un chat",
         "chatFrom": "{{chat}} · desde {{source}}",
-        "kept": "Orca · {{chat}} la sobrescribió",
+        "kept": "Manta · {{chat}} la sobrescribió",
         "owner": "Tú, en Ajustes",
         "bot": "Olvidar, desde {{chat}}",
         "undo": "Deshacer",
@@ -6813,9 +6813,9 @@
             "cabdc2a9e0": "No se pudieron leer las credenciales de inicio de sesión de Claude.",
             "a7517cccb6": "El uso de Claude no está disponible ahora.",
             "e2c6a4f917": "Ejecute Grok para actualizar",
-            "d1b7f509ac": "Ejecute grok en una terminal en la computadora que ejecuta Orca y espere a que se inicie. Si se le solicita, complete el inicio de sesión y luego vuelva a intentar el uso. No es necesario enviar un mensaje de chat.",
+            "d1b7f509ac": "Ejecute grok en una terminal en la computadora que ejecuta Manta y espere a que se inicie. Si se le solicita, complete el inicio de sesión y luego vuelva a intentar el uso. No es necesario enviar un mensaje de chat.",
             "f90b3d7a16": "Ejecute Kimi para actualizar",
-            "a37e8c15d4": "Ejecute kimi en una terminal en la computadora que ejecuta Orca y espere a que se inicie, luego vuelva a intentar usarlo.",
+            "a37e8c15d4": "Ejecute kimi en una terminal en la computadora que ejecuta Manta y espere a que se inicie, luego vuelva a intentar usarlo.",
             "usage": {
               "noSubscription": {
                 "label": "Sin suscripción"
@@ -6824,7 +6824,7 @@
             "cursor": {
               "expired": {
                 "label": "Inicio de sesión caducado",
-                "message": "Ejecuta cursor-agent login en una terminal del equipo donde se ejecuta Orca y vuelve a intentar consultar el uso."
+                "message": "Ejecuta cursor-agent login en una terminal del equipo donde se ejecuta Manta y vuelve a intentar consultar el uso."
               },
               "plan": "Plan"
             },
@@ -33538,9 +33538,9 @@
       "namesMore": "{{names}} y {{count}} más",
       "stepCreate": "Crear bot",
       "stepReply": "Primer mensaje",
-      "projectsReading": "Proyectos: viendo lo que tienes en Orca…",
+      "projectsReading": "Proyectos: viendo lo que tienes en Manta…",
       "projectsDone": "Revisé tus proyectos",
-      "projectsNone": "Aún no hay proyectos en Orca",
+      "projectsNone": "Aún no hay proyectos en Manta",
       "projectsOne": "Encontré 1 proyecto: {{names}}",
       "projectsMany": "Encontré {{count}} proyectos: {{names}}",
       "githubReading": "GitHub: leyendo tus PR abiertos…",
@@ -34544,7 +34544,7 @@
         "unsupported": "Esta app aún no es compatible.",
         "unavailable": "No se puede contactar con esta app. Revisa la dirección e inténtalo de nuevo.",
         "noTool": "Este bot ya no tiene esa herramienta.",
-        "desktopOnly": "Inicia sesión desde Orca en {{host}}.",
+        "desktopOnly": "Inicia sesión desde Manta en {{host}}.",
         "denied": "No se permitió el acceso.",
         "expired": "El inicio de sesión caducó. Inténtalo de nuevo.",
         "couldNotSignIn": "No se pudo iniciar sesión. Inténtalo de nuevo."

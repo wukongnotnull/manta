@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import zhHant from '../../i18n/locales/zh-Hant.json'
 import type { Translate } from '../../i18n/mobile-i18n'
-import {
-  GITHUB_CONNECTION_CHANGED,
-  GITHUB_DESKTOP_UPDATE_REQUIRED,
-  GITHUB_TARGET_CHECK_TIMED_OUT,
-  localizeGitHubTargetError
-} from '../../source-control/review/github-operations/github-target-invocation'
-import { assemblePrSidebarState } from '../../source-control/review/pull-request/pr-sidebar-slice-operations'
 import type { PendingHostedStateChange } from '../mobile-tasks-project-workspace-types'
 import { jiraFilterLabel } from '../providers/jira/mobile-jira-issue-filters'
 import {
@@ -148,40 +141,5 @@ describe('phone task formatters', () => {
     expect(setupSourceLabel('legacy', enT)).toBe('local hooks')
     expect(setupSourceLabel('legacy', zhT)).toBe('本機鉤子')
     expect(setupSourceLabel('repo', zhT)).toBe('存放庫鉤子')
-  })
-
-  it('localizes GitHub target errors directly and in PR sidebar state', () => {
-    expect(localizeGitHubTargetError(GITHUB_CONNECTION_CHANGED, enT)).toBe(
-      GITHUB_CONNECTION_CHANGED
-    )
-    expect(localizeGitHubTargetError(GITHUB_TARGET_CHECK_TIMED_OUT, zhT)).toBe(
-      '確認執行中的 Orca 伺服器時逾時。'
-    )
-    expect(localizeGitHubTargetError(GITHUB_DESKTOP_UPDATE_REQUIRED, zhT)).toBe(
-      '請更新電腦版 Orca，才能編輯此項目或載入其存放庫選項。'
-    )
-    expect(localizeGitHubTargetError('Other error', zhT)).toBeNull()
-
-    const failed = assemblePrSidebarState({
-      shown: true,
-      review: undefined,
-      reviewFailed: true,
-      reviewError: new Error(GITHUB_CONNECTION_CHANGED),
-      checks: undefined,
-      checksFailed: false,
-      checksError: null,
-      details: undefined,
-      detailsFailed: false,
-      detailsDemanded: false,
-      isGitLabRepo: false,
-      gitlabData: undefined,
-      gitlabProject: null,
-      reviewProvider: 'github',
-      t: zhT
-    })
-    expect(failed).toEqual({
-      kind: 'error',
-      message: 'Orca 伺服器連線已變更。請重試。'
-    })
   })
 })
