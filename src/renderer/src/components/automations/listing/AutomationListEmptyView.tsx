@@ -40,7 +40,7 @@ export function AutomationListEmptyView({
     >
       <p className="text-sm text-foreground">{state.title}</p>
       {state.kind === 'host-empty' || state.kind === 'all-hosts-empty' ? (
-        <p className="max-w-prose text-xs leading-relaxed">
+        <p className="max-w-prose text-xs leading-relaxed text-balance">
           {t(
             'auto.components.automations.emptyState.getStarted',
             'Choose a project and agent, describe the task and set a schedule. Open the automation to review each run.'
