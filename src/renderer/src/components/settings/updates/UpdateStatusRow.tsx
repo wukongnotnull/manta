@@ -367,20 +367,22 @@ function UpdateStatusAction({
     case 'download':
       return (
         <Button type="button" size="sm" onClick={onDownload}>
-          {t('settings.about.action.update', 'Update')}
+          {model.line.kind === 'failed'
+            ? t('desktopUpdate.retryDownload', 'Retry download')
+            : t('desktopUpdate.download', 'Download update')}
         </Button>
       )
     case 'restart':
       return (
         <Button type="button" size="sm" disabled={disabled} onClick={onRestart}>
           {spinner}
-          {t('settings.about.action.restart', 'Restart')}
+          {t('desktopUpdate.install', 'Restart and update')}
         </Button>
       )
     case 'retry-install':
       return (
         <Button type="button" variant="outline" size="sm" onClick={onRestart}>
-          {t('settings.about.action.retry', 'Retry')}
+          {t('desktopUpdate.retryInstall', 'Retry installation')}
         </Button>
       )
     case 'quit':

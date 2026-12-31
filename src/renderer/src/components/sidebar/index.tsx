@@ -18,7 +18,6 @@ import {
 import { setSidebarLiveWidth } from './chrome/sidebar-live-width'
 import { useSidebarHoverReveal } from './chrome/use-sidebar-hover-reveal'
 import { LazySetupScriptPromptCard } from './setup-script-prompts/LazySetupScriptPromptCard'
-import { SidebarUpdatePillGate } from './updates/SidebarUpdatePillGate'
 import { WorktreeListGate } from './worktree-list/listing/WorktreeListGate'
 import WslMovedProjectsSection from '../wsl-move/WslMovedProjectsSection'
 import HiddenProjectsSection from './hidden-projects/HiddenProjectsSection'
@@ -360,7 +359,6 @@ function Sidebar({
               {setScoped ? null : (
                 <div className="relative mt-auto shrink-0">
                   <LazySetupScriptPromptCard />
-                  <SidebarUpdatePillGate />
 
                   <SidebarToolbar
                     workspaceBoardAvailable={workspaceBoardAvailable}

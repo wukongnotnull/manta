@@ -1,3 +1,4 @@
+import { useDesktopRestartRequests } from '@/hooks/ipc-events/native-app/app-restart-request-ipc-bridge'
 import { ModalBoundary, OverlayBoundary } from './root-surfaces/app-root-surface-boundaries'
 import { LazyBackgroundService } from './LazyBackgroundService'
 import { OnboardingLanguageLoading } from '../components/onboarding/OnboardingLanguageLoading'
@@ -93,6 +94,7 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
   const t = useTranslate()
   const languageReady = useLanguageReadiness((state) => state.ready)
   const { mountedLazyModalIds, shouldMountAddRepoDialog } = useLazyModalMounts()
+  useDesktopRestartRequests(languageReady)
   usePrefetchAvatarCapability()
   useLocalAgentCliUpdateCheck()
   const activeView = useAppStoreKey('activeView')

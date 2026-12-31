@@ -294,7 +294,9 @@ export abstract class UpdaterCheckState extends UpdaterStatus {
       state: 'error',
       ...coded,
       userInitiated,
-      ...(this.currentStatus.state === 'downloading' ? { failurePhase: 'download' } : {})
+      ...(this.currentStatus.state === 'downloading'
+        ? { failurePhase: 'download', version: this.currentStatus.version }
+        : {})
     })
   }
 

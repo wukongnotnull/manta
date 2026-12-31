@@ -69,8 +69,8 @@ export class UpdaterSetup extends UpdaterDownloadInstall {
     this.checkForUpdatesInBackground()
   }
 
-  checkForUpdatesFromMenu(options?: UpdateCheckOptions): void {
-    super.checkForUpdatesFromMenu(options)
+  checkForUpdatesFromMenu(options?: UpdateCheckOptions, desktop = true): void {
+    super.checkForUpdatesFromMenu(options, desktop)
   }
 
   downloadUpdate(automatic = false): void {

@@ -13,7 +13,8 @@ import { isPendingTeamRestart, ReleaseFeedPreflightError } from './updater-state
 import type { UpdateCheckVariant } from './updater-types'
 
 export abstract class UpdaterMenuChecks extends UpdaterScheduling {
-  protected checkForUpdatesFromMenu(options?: UpdateCheckOptions): void {
+  protected downloadManualOffer = false
+  protected checkForUpdatesFromMenu(options?: UpdateCheckOptions, desktop = true): void {
     if (
       this.pendingQuitAndInstallTimer ||
       this.quitAndInstallInProgress ||
@@ -81,6 +82,7 @@ export abstract class UpdaterMenuChecks extends UpdaterScheduling {
 
     const checkAlreadyInFlight =
       this.backgroundCheckLaunchPending || this.currentStatus.state === 'checking'
+    this.downloadManualOffer = desktop && !targetTag
     this.userInitiatedCheck = true
     // Manual checks are campaign-independent; clear the marker so dismiss cannot consume a nudge.
     this.activeUpdateNudgeId = null

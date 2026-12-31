@@ -1,3 +1,4 @@
+import { shouldMountUpdateCardForStatus } from '@/app-shell/root-surfaces/update-notification-visibility'
 import { useMemo, useState, useSyncExternalStore } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
@@ -167,7 +168,7 @@ export function useStatusBarAttention(): StatusBarAttention {
   const notices = useMemo(
     () =>
       [
-        appUpdateNotice(updateStatus, t),
+        shouldMountUpdateCardForStatus(updateStatus) ? appUpdateNotice(updateStatus, t) : null,
         serverUpdatesNotice([...serverUpdates.values()], serversRunning, t),
         wslRuntimeUpdatesNotice(wslPendingHostIds, t),
         skillUpdateNotice(skillRun, t)

@@ -1,3 +1,6 @@
+import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
+import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
+import { guardedRestart } from '@/app-shell/updates/desktop-update-actions'
 import React, { useState } from 'react'
 import { toast } from 'sonner'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
@@ -33,6 +36,7 @@ export type HelpMenuDividers = 'default' | 'grouped'
 export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): HelpMenuController {
   const [languageOpen, setLanguageOpen] = useState(false)
   const [languageDialogMounted, setLanguageDialogMounted] = useState(false)
+  const confirm = useConfirmationDialog()
   const t = useTranslate()
   const [isRestartingOrca, setIsRestartingOrca] = useState(false)
   const mountedRef = useMountedRef()
@@ -44,16 +48,24 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
       return
     }
     setIsRestartingOrca(true)
-    toast.info(t('auto.components.sidebar.SidebarSettingsHelpMenu.5161eef55d', 'Restarting Orca…'))
-    void window.api.app.restart().catch((error) => {
-      if (mountedRef.current) {
-        setIsRestartingOrca(false)
-        toast.error(
-          t('auto.components.sidebar.SidebarSettingsHelpMenu.4e8f5710d3', "Couldn't restart Orca."),
-          { description: readIpcErrorDetail(error) }
-        )
-      }
-    })
+    void guardedRestart(confirm, false)
+      .then((started) => {
+        if ((!started || !isMainWindow()) && mountedRef.current) {
+          setIsRestartingOrca(false)
+        }
+      })
+      .catch((error) => {
+        if (mountedRef.current) {
+          setIsRestartingOrca(false)
+          toast.error(
+            t(
+              'auto.components.sidebar.SidebarSettingsHelpMenu.4e8f5710d3',
+              "Couldn't restart Orca."
+            ),
+            { description: readIpcErrorDetail(error) }
+          )
+        }
+      })
   }
 
   const handleMenuOpenChange = (open: boolean): void => {

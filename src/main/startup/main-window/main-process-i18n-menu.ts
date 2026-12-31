@@ -1,3 +1,10 @@
+import { setUpdaterMenuRefresh } from '../../updater/updater-service-slot'
+import { rebuildSystemTrayMenu } from '../../tray/system-tray'
+import {
+  setDesktopMenuVersion,
+  runUserInitiatedUpdateCheck,
+  refreshDesktopUpdateMenus
+} from '../../menu/desktop-update-menu'
 import { app, BrowserWindow } from 'electron'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
 import { MAIN_WINDOW_KEY } from '../../../shared/window-ownership/window-claims'
@@ -37,7 +44,6 @@ import { mainProcessState as state } from '../main-process-state'
 import {
   getAppMenuQuitHandlers,
   openSettingsFromSystemMenu,
-  runUserInitiatedUpdateCheck,
   sendOpenCrashReport,
   sendOpenFeatureTour,
   sendOpenWorktreePalette
@@ -232,6 +238,13 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
   await setMainUiLanguage(settingsSource.getSettings().uiLanguage)
   logStartupMilestone('i18n-ready')
   wireWindowMenuRegistrySync()
+  setDesktopMenuVersion(app.getVersion())
+  setUpdaterMenuRefresh(() =>
+    refreshDesktopUpdateMenus(() => {
+      scheduleRebuildAppMenu()
+      rebuildSystemTrayMenu()
+    })
+  )
   registerAppMenu({
     appMenuLabel: state.devInstanceIdentity?.name ?? app.name,
     ...getAppMenuQuitHandlers(),

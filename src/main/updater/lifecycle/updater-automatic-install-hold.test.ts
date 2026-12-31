@@ -71,6 +71,23 @@ describe('automatic install held for live sessions', () => {
     vi.useRealTimers()
   })
 
+  it('downloads a manual offer without scheduling an automatic restart even in auto mode', async () => {
+    hasAutomaticInstallBlockingWork.mockReturnValue(false)
+    const updater = new UpdaterSetup()
+    updater.setupAutoUpdater(null, {
+      getAutomaticUpdateMode: () => 'auto',
+      getLastUpdateCheckAt: Date.now
+    })
+    updater.checkForUpdatesFromMenu()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(updater.getUpdateStatus()).toMatchObject({ state: 'downloading', version: '1.1.0' })
+    autoUpdater.emit('update-downloaded', { version: '1.1.0', files: [] })
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(updater.getUpdateStatus()).toMatchObject({ state: 'downloaded', version: '1.1.0' })
+    expect(updater.getUpdateStatus()).not.toHaveProperty('installing')
+    expect(autoUpdater.quitAndInstall).not.toHaveBeenCalled()
+  })
+
   it('keeps a held update ready, then installs it on a later check once sessions end', async () => {
     const updater = new UpdaterSetup()
     updater.setupAutoUpdater(null, {

@@ -55,17 +55,21 @@ function hasRunningChat(): boolean {
 /** Quit and the running-work opt-out consent to local process termination (#524); warn for SSH relay work that may die after detach grace, including unverifiable hosts. Paired runtimes retain terminals across window close and quit (#29916), and local probe failures have no transport ambiguity. */
 export async function assessWindowCloseRunningWork(params: {
   isQuitting: boolean
+  restart?: boolean
 }): Promise<WindowCloseRunningWork> {
   const state = useAppStore.getState()
   const remoteWorkOnly =
-    params.isQuitting || state.settings?.skipCloseTerminalWithRunningProcessConfirm === true
+    !params.restart &&
+    (params.isQuitting || state.settings?.skipCloseTerminalWithRunningProcessConfirm === true)
   const ptyIds = new Set(
     ownWorkspaceValues(state.tabsByWorktree)
       .flatMap((worktreeTabs) => worktreeTabs ?? [])
       .flatMap((tab) => collectTabPtyIds(state, tab.id))
   )
-  const candidatePtyIds = [...ptyIds].filter((ptyId) =>
-    remoteWorkOnly ? parseAppSshPtyId(ptyId) !== null : !isRemoteRuntimePtyId(ptyId)
+  const candidatePtyIds = [...ptyIds].filter(
+    (ptyId) =>
+      params.restart ||
+      (remoteWorkOnly ? parseAppSshPtyId(ptyId) !== null : !isRemoteRuntimePtyId(ptyId))
   )
   const probes = candidatePtyIds.length
     ? await probePtyRunningWork(candidatePtyIds, { timeoutMs: WINDOW_CLOSE_PROBE_TIMEOUT_MS })
@@ -73,7 +77,9 @@ export async function assessWindowCloseRunningWork(params: {
   if (probes.some((probe) => probe.verdict === 'live') || (!remoteWorkOnly && hasRunningChat())) {
     return { kind: 'running' }
   }
-  if (probes.some((probe) => probe.remote && probe.verdict === 'unverifiable')) {
+  if (
+    probes.some((probe) => (params.restart || probe.remote) && probe.verdict === 'unverifiable')
+  ) {
     return { kind: 'unverifiable' }
   }
   return { kind: 'none' }

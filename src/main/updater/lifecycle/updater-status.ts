@@ -1,3 +1,4 @@
+import { notifyUpdaterMenuChange } from '../updater-service-slot'
 import { app } from 'electron'
 import { loadElectronAutoUpdater, type ElectronAutoUpdater } from '../electron-updater-loader'
 import { statusesEqual } from '../releases/updater-fallback'
@@ -288,6 +289,7 @@ export abstract class UpdaterStatus extends BaseUpdaterState {
     }
     this.currentStatus = decoratedStatus
     this.sendToMainWindow('updater:status', decoratedStatus)
+    notifyUpdaterMenuChange()
   }
 
   protected abstract finishActiveUpdateCheckAttempt(): void

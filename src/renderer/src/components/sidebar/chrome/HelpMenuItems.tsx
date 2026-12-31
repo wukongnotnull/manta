@@ -1,4 +1,14 @@
+import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
+import { runDesktopUpdate } from '@/app-shell/updates/desktop-update-actions'
+import {
+  updateMenuAction,
+  updateMenuBusy,
+  updateMenuLabel,
+  updateMenuHint
+} from '../../../../../shared/updater/update-menu'
+import { getReleaseNotesUrlForVersion } from '../../../../../shared/updater/release-channel'
 import React from 'react'
+import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import {
   BookOpen,
   ArrowSquareOut as ExternalLink,
@@ -7,7 +17,10 @@ import {
   Translate as Languages,
   Spinner as Loader2,
   ChatCenteredText as MessageSquareText,
-  ArrowClockwise as RefreshCw,
+  ArrowsClockwise as RefreshCw,
+  Check,
+  DownloadSimple,
+  WarningCircle,
   ArrowClockwise as RotateCw,
   Scroll as ScrollText,
   XLogo
@@ -76,7 +89,42 @@ export function HelpMenuItems({
   const languageName = useCurrentUiLanguageName()
   const updateStatus = useAppStoreKey('updateStatus')
   const updateCheckModifiersRef = React.useRef(NO_UPDATE_CHECK_MODIFIERS)
-  const updateCheckHint = getUpdateCheckHint()
+  const confirm = useConfirmationDialog()
+  const [version, setVersion] = React.useState('')
+  const [latest, setLatest] = React.useState(false)
+  const initialStatus = React.useRef(updateStatus)
+  React.useEffect(() => {
+    void window.api.updater.getVersion().then(setVersion).catch(console.warn)
+  }, [])
+  React.useEffect(() => {
+    const showLatest =
+      updateStatus !== initialStatus.current &&
+      updateStatus.state === 'not-available' &&
+      updateStatus.userInitiated === true
+    setLatest(showLatest)
+    if (!showLatest) {
+      return
+    }
+    const timer = window.setTimeout(() => setLatest(false), 3000)
+    return () => window.clearTimeout(timer)
+  }, [updateStatus])
+  const action = updateMenuAction(updateStatus, latest)
+  const ready = action === 'install' || action === 'retryInstall'
+  const hint = updateMenuHint(updateStatus, version)
+  const notes =
+    'version' in updateStatus && updateStatus.source !== 'local' ? updateStatus.version : null
+  const Icon =
+    action === 'latest'
+      ? Check
+      : action === 'checking' || action === 'installing'
+        ? Loader2
+        : ready
+          ? RotateCw
+          : updateStatus.state === 'error'
+            ? WarningCircle
+            : action === 'download' || action === 'downloading'
+              ? DownloadSimple
+              : RefreshCw
 
   const openShortcutsSettings = (): void => {
     openSettingsTarget({ pane: 'shortcuts', repoId: null })
@@ -92,10 +140,13 @@ export function HelpMenuItems({
     }
   }
 
-  const handleCheckForUpdates = (): void => {
+  const handleCheckForUpdates = (event: Event): void => {
+    if (!ready && action !== 'details') {
+      event.preventDefault()
+    }
     const modifiers = updateCheckModifiersRef.current
     updateCheckModifiersRef.current = NO_UPDATE_CHECK_MODIFIERS
-    void window.api.updater.check(getUpdateCheckClickOptions(modifiers))
+    void runDesktopUpdate(action, confirm, getUpdateCheckClickOptions(modifiers))
   }
 
   // Dividers that only the standalone Help menu shows.
@@ -143,25 +194,45 @@ export function HelpMenuItems({
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.c4f8e1b72a', 'X')}
         <ExternalLink className="ml-auto size-3 text-muted-foreground" />
       </DropdownMenuItem>
-      <DropdownMenuSeparator />
-      <DropdownMenuItem
-        disabled={updateStatus.state === 'checking' || updateStatus.state === 'downloading'}
-        onPointerDown={handleCheckForUpdatesPointerDown}
-        onSelect={handleCheckForUpdates}
-        title={updateCheckHint}
-      >
-        {updateStatus.state === 'checking' ? (
-          <Loader2 className="size-3.5 animate-spin" />
-        ) : (
-          <RefreshCw className="size-3.5" />
-        )}
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.29c56f30ee', 'Check for Updates')}
-      </DropdownMenuItem>
-      {innerSeparator}
-      <DropdownMenuItem onSelect={onRestartOrca} disabled={isRestartingOrca}>
-        <RotateCw className="size-3.5" />
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1', 'Restart Orca')}
-      </DropdownMenuItem>
+      {!isPairedWebClientWindow() && (
+        <>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
+            disabled={updateMenuBusy(action) || isRestartingOrca}
+            onPointerDown={handleCheckForUpdatesPointerDown}
+            onSelect={handleCheckForUpdates}
+            title={action === 'check' || action === 'retryCheck' ? getUpdateCheckHint() : hint}
+            className={
+              ready ? 'text-brand-clay focus:text-brand-clay' : 'data-[disabled]:opacity-100'
+            }
+          >
+            <Icon
+              className={
+                action === 'checking' || action === 'installing'
+                  ? 'size-3.5 animate-spin motion-reduce:animate-none'
+                  : 'size-3.5'
+              }
+            />
+            <span aria-live="polite">{updateMenuLabel(action, t)}</span>
+            <DropdownMenuShortcut className="min-w-0 truncate tabular-nums" title={hint}>
+              {hint}
+            </DropdownMenuShortcut>
+          </DropdownMenuItem>
+          {notes && (
+            <ExternalMenuItem
+              label={t('desktopUpdate.notes', 'View release notes')}
+              url={getReleaseNotesUrlForVersion(notes)}
+              icon={<ScrollText className="size-3.5" />}
+            />
+          )}
+          {!ready && updateStatus.state !== 'downloaded' && !updateStatus.installOnQuit && (
+            <DropdownMenuItem onSelect={onRestartOrca} disabled={isRestartingOrca}>
+              <RotateCw className="size-3.5" />
+              {t('auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1', 'Restart Orca')}
+            </DropdownMenuItem>
+          )}
+        </>
+      )}
     </>
   )
 }

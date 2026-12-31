@@ -30,6 +30,8 @@ export const updaterApi = {
   getInstallReadiness: (expectedVersion) =>
     ipcRenderer.invoke('updater:getInstallReadiness', expectedVersion),
 
+  onMenuAction: (callback) =>
+    subscribeToIpc('updater:menuAction', (_event, action, version) => callback(action, version)),
   onStatus: (callback) => {
     const listener = (_event: Electron.IpcRendererEvent, status: UpdateStatus) => callback(status)
     return subscribeToIpc('updater:status', listener)

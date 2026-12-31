@@ -1,3 +1,5 @@
+import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
+import { guardedRestart } from '@/app-shell/updates/desktop-update-actions'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {
@@ -29,6 +31,7 @@ export function FeedbackUpdatePromptDialog({
   onSendAnyway,
   onClose
 }: FeedbackUpdatePromptDialogProps): React.JSX.Element {
+  const confirm = useConfirmationDialog()
   const t = useTranslate()
   // Mounted only while asking, so download progress does not re-render the feedback dialog.
   const update = useAppStoreKey('updateStatus', (updateStatus) => getKnownNewerUpdate(updateStatus))
@@ -47,7 +50,7 @@ export function FeedbackUpdatePromptDialog({
   // An automatic install restarts as soon as the download finishes, so warn while downloading too.
   const restartAhead = update?.state === 'downloading' || update?.state === 'downloaded'
   const restartToUpdate = (): void => {
-    void window.api.updater.quitAndInstall().catch((error: unknown) => {
+    void guardedRestart(confirm, true).catch((error: unknown) => {
       console.error('Failed to restart to update before sending feedback:', error)
     })
   }

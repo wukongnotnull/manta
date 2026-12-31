@@ -1,3 +1,5 @@
+import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
+import { guardedRestart } from '@/app-shell/updates/desktop-update-actions'
 import { useState } from 'react'
 import type React from 'react'
 import { ArrowClockwise as RotateCw } from '@phosphor-icons/react'
@@ -6,6 +8,7 @@ import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 
 export function TilingModeRestartBanner(): React.JSX.Element {
+  const confirm = useConfirmationDialog()
   const t = useTranslate()
   const [restarting, setRestarting] = useState(false)
   const mountedRef = useMountedRef()
@@ -16,7 +19,9 @@ export function TilingModeRestartBanner(): React.JSX.Element {
     }
     setRestarting(true)
     try {
-      await window.api.app.restart()
+      if (!(await guardedRestart(confirm, false)) && mountedRef.current) {
+        setRestarting(false)
+      }
     } catch {
       if (mountedRef.current) {
         setRestarting(false)

@@ -174,7 +174,7 @@ function getPrimaryModel(
         line: { kind: 'downloading', version: status.version, percent: status.percent },
         action: act('progress'),
         details: null,
-        notesVersion: null
+        notesVersion: notesFor(status, status.version)
       }
     case 'downloaded':
       if (status.installing) {
@@ -205,7 +205,9 @@ function getPrimaryModel(
           ? act('check', false, stuck)
           : canRetryInstall
             ? act('retry-install')
-            : act('retry-check')
+            : status.failurePhase === 'download'
+              ? act('download')
+              : act('retry-check')
       if (status.installBlock) {
         return {
           line: { kind: 'install-blocked' },

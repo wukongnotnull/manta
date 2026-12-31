@@ -1,3 +1,9 @@
+import { useAppStoreKey } from '@/store/use-app-store-keys'
+import {
+  updateMenuAction,
+  updateMenuLabel,
+  updateMenuHint
+} from '../../../../../shared/updater/update-menu'
 import React from 'react'
 import { Question as CircleHelp, Gear as Settings } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
@@ -33,6 +39,13 @@ export function SidebarSettingsHelpMenu({
   projectScoped?: boolean
 } = {}): React.JSX.Element {
   const t = useTranslate()
+  const status = useAppStoreKey('updateStatus')
+  const help = t('auto.components.sidebar.SidebarSettingsHelpMenu.2991a0106c', 'Help')
+  const marked =
+    status.state === 'available' ||
+    status.state === 'downloaded' ||
+    status.state === 'error' ||
+    status.state === 'downloading'
   const openSettingsPage = appStoreActions.openSettingsPage
   return (
     <div className="flex items-center gap-1">
@@ -69,10 +82,47 @@ export function SidebarSettingsHelpMenu({
             variant="ghost"
             size="icon-xs"
             type="button"
-            aria-label={t('auto.components.sidebar.SidebarSettingsHelpMenu.2991a0106c', 'Help')}
-            className="text-muted-foreground"
+            aria-label={
+              marked
+                ? [
+                    help,
+                    updateMenuLabel(updateMenuAction(status), t),
+                    updateMenuHint(status, '')
+                  ].join(' ')
+                : help
+            }
+            className="relative text-muted-foreground"
           >
             <CircleHelp className="size-3.5" />
+            {status.state === 'downloading' ? (
+              <svg
+                aria-hidden
+                className="pointer-events-none absolute size-5 -rotate-90 text-brand-clay"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              >
+                <circle cx="10" cy="10" r="9" opacity=".2" />
+                <circle
+                  cx="10"
+                  cy="10"
+                  r="9"
+                  pathLength="100"
+                  strokeDasharray="100"
+                  strokeDashoffset={100 - Math.min(100, Math.max(0, status.percent))}
+                />
+              </svg>
+            ) : marked ? (
+              <span
+                aria-hidden
+                className={
+                  status.state === 'error'
+                    ? 'absolute right-0 top-0 size-1.5 rounded-full bg-status-warning-foreground'
+                    : 'absolute right-0 top-0 size-1.5 rounded-full bg-brand-clay'
+                }
+              />
+            ) : null}
           </Button>
         }
       />

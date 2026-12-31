@@ -1,3 +1,4 @@
+import { desktopUpdateMenuItem } from './desktop-update-menu'
 import { BrowserWindow, Menu, app } from 'electron'
 import { getEffectiveKeybindingsForAction } from '../../shared/keybindings/effective'
 import type { KeybindingActionId, KeybindingOverrides } from '../../shared/keybindings/types'
@@ -77,8 +78,7 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
   // Share modifier-click release-channel routing across platform-specific update menu locations.
   const checkForUpdatesItem: Electron.MenuItemConstructorOptions = {
     id: CHECK_FOR_UPDATES_ID,
-    enabled: !pendingUpdaterSetupRegistration(),
-    label: translateMain('menu.checkForUpdates', 'Check for Updates...'),
+    ...desktopUpdateMenuItem(),
     click: (_menuItem, _window, event) => {
       const modifierClick = !event.triggeredByAccelerator
       const localBuild = isMac && modifierClick && event.altKey === true
@@ -293,12 +293,7 @@ let lastRegisterOptions: RegisterAppMenuOptions | null = null
 export function registerAppMenu(options: RegisterAppMenuOptions): void {
   lastRegisterOptions = options
   buildAndApplyMenu(options)
-  void pendingUpdaterSetupRegistration()?.then(() => {
-    const item = Menu.getApplicationMenu()?.getMenuItemById(CHECK_FOR_UPDATES_ID)
-    if (item) {
-      item.enabled = true
-    }
-  })
+  void pendingUpdaterSetupRegistration()?.then(rebuildAppMenu)
 }
 
 /** Rebuild from the latest options because Electron does not reactively update checked state. */

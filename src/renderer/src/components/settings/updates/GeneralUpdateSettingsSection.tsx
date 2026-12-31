@@ -1,3 +1,5 @@
+import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
+import { guardedRestart } from '@/app-shell/updates/desktop-update-actions'
 import type React from 'react'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
@@ -35,6 +37,7 @@ export function GeneralUpdateSettingsSection({
   about?: boolean
   onAbout?: () => void
 } = {}): React.JSX.Element {
+  const confirm = useConfirmationDialog()
   const t = useTranslate()
   const updateStatus = useAppStoreKey('updateStatus')
   // Why: searching the card's name (or its old About name) means the whole card, not rows that also match.
@@ -103,7 +106,7 @@ export function GeneralUpdateSettingsSection({
   }, [])
 
   const handleRestartToUpdate = (): void => {
-    void window.api.updater.quitAndInstall().catch((error: unknown) => {
+    void guardedRestart(confirm, true).catch((error: unknown) => {
       setFailedRestartTarget(installTarget)
       // Read the status now, not when the click happened: macOS may have staged it meanwhile.
       if (!useAppStore.getState().updateStatus.installOnQuit) {

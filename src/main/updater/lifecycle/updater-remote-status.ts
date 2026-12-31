@@ -90,7 +90,7 @@ export abstract class UpdaterRemoteStatus extends UpdaterNudge {
   ): RemoteServerUpdaterSnapshot {
     this.assertRemoteServerUpdateAvailable()
     this.assertRemoteUpdaterIdle()
-    this.checkForUpdatesFromMenu(options)
+    this.checkForUpdatesFromMenu(options, false)
     const snapshot = this.getRemoteServerUpdaterSnapshot(runtimeId)
     const targetTag = options?.targetTag?.trim()
     return targetTag ? { ...snapshot, pinnedVersion: normalizeTagToVersion(targetTag) } : snapshot

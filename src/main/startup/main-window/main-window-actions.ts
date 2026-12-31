@@ -5,13 +5,12 @@ import {
   type MessageBoxOptions,
   type MessageBoxReturnValue
 } from 'electron'
-import type { UpdateCheckOptions } from '../../../shared/updater/update-status-types'
+import { runUserInitiatedUpdateCheck } from '../../menu/desktop-update-menu'
 import type { AppMenuQuitHandlers } from '../../menu/app-menu-quit-item'
 import { recordCrashBreadcrumb } from '../../crash-reporting/breadcrumbs/crash-breadcrumb-store'
 import {
   isNativeUpdateInstallUnderWay,
-  isQuittingForUpdate,
-  loadUpdaterService
+  isQuittingForUpdate
 } from '../../updater/updater-service-slot'
 import {
   createSystemTray,
@@ -252,16 +251,6 @@ export async function quitAfterRendererStoppedAllSessions(
   // Why reveal: the window may have been hidden while Kill all ran, and a quit-time save prompt must show.
   quitFromSystemTray()
   return true
-}
-
-export function runUserInitiatedUpdateCheck(options?: UpdateCheckOptions): void {
-  void import('../../updater/lifecycle/main-window-updater')
-    .then(({ ensureAutoUpdaterConfigured }) => ensureAutoUpdaterConfigured())
-    .then(() => loadUpdaterService())
-    .then((updaterService) => updaterService.checkForUpdatesFromMenu(options))
-    .catch((error: unknown) => {
-      console.warn('[updater] menu update check failed:', error)
-    })
 }
 
 export function getSystemTrayOptions(): SystemTrayOptions | null {

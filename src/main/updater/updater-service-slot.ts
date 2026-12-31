@@ -41,3 +41,15 @@ export function applyTeamPolicyBeforeQuit(): void {
 export function applyAutomaticUpdatesSetting(): void {
   registered?.applyAutomaticUpdatesSetting()
 }
+
+let menuRefresh: (() => void) | undefined
+export function setUpdaterMenuRefresh(refresh: () => void): void {
+  menuRefresh = refresh
+}
+export function notifyUpdaterMenuChange(): void {
+  try {
+    menuRefresh?.()
+  } catch (error) {
+    console.warn('[updater] Could not refresh native menus', error)
+  }
+}

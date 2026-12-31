@@ -100,7 +100,17 @@ export abstract class UpdaterDownloadInstall extends UpdaterInstallAdmission {
           ? { ...status, automaticDownload: true }
           : status
     )
-    if (required && status.state === 'available' && !status.externallyManaged) {
+    // A manual check may download an ordinary release, but never opts into automatic restart.
+    const manual =
+      !backgroundCheck &&
+      this.downloadManualOffer &&
+      eligible &&
+      this.updateInstallMode === 'interactive' &&
+      this.activeUpdateSource === 'release' &&
+      this.currentStatus.state === 'available' &&
+      status.state === 'available' &&
+      this.currentStatus.version === status.version
+    if ((required || manual) && status.state === 'available' && !status.externallyManaged) {
       this.downloadUpdate()
     } else if (autoDownload) {
       this.downloadAvailableUpdateAutomatically()

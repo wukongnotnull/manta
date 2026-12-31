@@ -6,6 +6,7 @@ import type {
   UpdateCheckOptions,
   UpdateStatus
 } from '../../../shared/updater/update-status-types'
+import type { UpdateMenuAction } from '../../../shared/updater/update-menu'
 import type { ReleaseChannel } from '../../../shared/updater/release-channel'
 
 export type UpdaterApi = {
@@ -29,6 +30,7 @@ export type UpdaterApi = {
     options?: { force?: boolean }
   ) => Promise<ReleaseBuildListResult>
 
+  onMenuAction?: (callback: (action: UpdateMenuAction, version?: string) => void) => () => void
   onStatus: (callback: (status: UpdateStatus) => void) => () => void
   onClearDismissal: (callback: () => void) => () => void
 }
