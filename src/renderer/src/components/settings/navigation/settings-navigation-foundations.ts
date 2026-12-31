@@ -235,7 +235,8 @@ export function scrollSubsectionIntoView(
   // Keep the group's context when a search result is already in view.
   if (
     scrollMode === 'if-needed' &&
-    parseSettingsTitleTargetId(targetId) !== null &&
+    (parseSettingsTitleTargetId(targetId) !== null ||
+      target.hasAttribute('data-settings-fallback-for')) &&
     targetRect.top >= visibleTop &&
     targetRect.bottom <= containerRect.bottom
   ) {
