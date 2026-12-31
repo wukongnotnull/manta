@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import React from 'react'
 import {
   Kanban,
@@ -56,27 +57,31 @@ export function ProjectPickerRow({
   const t = useTranslate()
   return (
     <div className="group flex min-w-0 items-center gap-2 rounded px-2 py-1 hover:bg-muted/50 [[data-project-gallery]_&]:rounded-xl [[data-project-gallery]_&]:border [[data-project-gallery]_&]:border-border [[data-project-gallery]_&]:bg-muted [[data-project-gallery]_&]:px-4 [[data-project-gallery]_&]:py-3 [[data-project-gallery]_&]:hover:bg-card [[data-project-gallery]_&]:relative">
-      <button
+      <Button
+        variant="hit-zone"
+        size="inlineInherit"
         type="button"
         onClick={onClick}
         title={subtitle}
-        className="flex min-w-0 flex-1 items-center gap-3 text-left [[data-project-gallery]_&]:after:absolute [[data-project-gallery]_&]:after:inset-0"
+        className="min-w-0 flex-1"
       >
-        <span className="hidden size-8 shrink-0 items-center justify-center rounded-lg bg-card [[data-project-gallery]_&]:flex">
-          <Kanban className="size-[15px]" />
-        </span>
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-sm [[data-project-gallery]_&]:text-[13.5px] [[data-project-gallery]_&]:font-medium">
-            {title}
+        <span className="flex min-w-0 flex-1 items-center gap-3 text-left [[data-project-gallery]_&]:after:absolute [[data-project-gallery]_&]:after:inset-0">
+          <span className="hidden size-8 shrink-0 items-center justify-center rounded-lg bg-card [[data-project-gallery]_&]:flex">
+            <Kanban className="size-[15px]" />
           </span>
-          <span className="truncate text-[10px] text-muted-foreground [[data-project-gallery]_&]:mt-0.5 [[data-project-gallery]_&]:text-[11.5px]">
-            {itemCount == null
-              ? subtitle
-              : t('tasksUi.entries', '{{total}} items', { total: itemCount })}
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="truncate text-sm [[data-project-gallery]_&]:text-[13.5px] [[data-project-gallery]_&]:font-medium">
+              {title}
+            </span>
+            <span className="truncate text-[10px] text-muted-foreground [[data-project-gallery]_&]:mt-0.5 [[data-project-gallery]_&]:text-[11.5px]">
+              {itemCount == null
+                ? subtitle
+                : t('tasksUi.entries', '{{total}} items', { total: itemCount })}
+            </span>
           </span>
+          <ArrowUpRight className="hidden size-[13px] shrink-0 text-muted-foreground [[data-project-gallery]_&]:block" />
         </span>
-        <ArrowUpRight className="hidden size-[13px] shrink-0 text-muted-foreground [[data-project-gallery]_&]:block" />
-      </button>
+      </Button>
       {zombie ? (
         <div className="relative flex items-center gap-1">
           <AlertTriangle className="size-3.5 text-amber-500" />
@@ -90,14 +95,17 @@ export function ProjectPickerRow({
         </div>
       ) : null}
       {canPin ? (
-        <button
-          type="button"
-          title={t('auto.components.github.project.ProjectPicker.8ab5447c64', 'Pin')}
-          className="relative can-hover:opacity-0 group-hover:opacity-100"
-          onClick={onPin}
-        >
-          <Pin className="size-3.5" />
-        </button>
+        <span className="relative can-hover:opacity-0 group-hover:opacity-100 focus-within:opacity-100">
+          <Button
+            variant="ghost-muted"
+            size="icon-xxs"
+            type="button"
+            title={t('auto.components.github.project.ProjectPicker.8ab5447c64', 'Pin')}
+            onClick={onPin}
+          >
+            <Pin className="size-3.5" />
+          </Button>
+        </span>
       ) : null}
     </div>
   )

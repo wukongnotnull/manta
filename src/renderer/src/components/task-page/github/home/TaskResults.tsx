@@ -1,7 +1,7 @@
 import type { TaskPageComposerActionsModel as Model } from '../../use-task-page-composer-actions'
 import type { RemotePage, TaskKind } from './use-task-overview'
 import { PaginationBar } from '../../PaginationBar'
-import { useTranslate } from '@/i18n/use-translate'
+import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { Circle as CircleDot, GitPullRequest, ArrowUpRight, CaretDown } from '@phosphor-icons/react'
 import { TypeRow } from './TypeRow'
 import { Button } from '@/components/ui/button'
@@ -35,6 +35,7 @@ export function TaskResults({
   total?: number
 }) {
   const t = useTranslate()
+  const locale = useIntlLocale()
   const EmptyIcon = kind === 'prs' ? GitPullRequest : CircleDot
   const error = pending || overview ? null : model.tasksError
   const unavailable = !pending && !overview && model.githubUnavailable
@@ -111,9 +112,9 @@ export function TaskResults({
 
       {hidden > 0 ? (
         <Button
-          size="sm"
-          variant="ghost"
-          className="h-[30px] w-full justify-start gap-1.5 rounded-lg px-3 py-1.5 text-xs leading-normal font-normal text-muted-foreground tabular-nums"
+          size="menu-item"
+          variant="ghost-muted"
+          className="w-full justify-start"
           onClick={expand}
         >
           {t('tasksUi.expand', 'Show {{total}} more', { total: hidden })}
@@ -126,7 +127,9 @@ export function TaskResults({
           target="_blank"
           rel="noreferrer"
         >
-          {t('tasksUi.viewAll', 'View all {{total}} on GitHub', { total: total?.toLocaleString() })}
+          {t('tasksUi.viewAll', 'View all {{total}} on GitHub', {
+            total: total?.toLocaleString(locale)
+          })}
           <ArrowUpRight className="size-[11px]" />
         </a>
       ) : null}

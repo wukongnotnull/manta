@@ -45,10 +45,11 @@ export function SortMenu({
     asc: t('auto.components.TaskPage.sort.oldest', 'Oldest'),
     desc: t('auto.components.TaskPage.sort.newest', 'Newest')
   }
+  const defaultReaction = local?.reaction ?? 'THUMBS_UP'
   const pick = (
     by: keyof typeof fields,
     dir: 'asc' | 'desc' = order,
-    reaction = local?.reaction ?? 'THUMBS_UP'
+    reaction = defaultReaction
   ) => {
     if (by === 'reactions' || by === 'bestmatch') {
       onPick(null, { field: by, order: dir, reaction })

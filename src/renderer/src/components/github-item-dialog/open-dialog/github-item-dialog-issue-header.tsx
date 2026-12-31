@@ -75,10 +75,10 @@ export function GitHubItemDialogIssueHeader({
         <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
           <Button
             type="button"
-            variant="ghost"
+            variant="ghost-muted"
             size="sm"
             onClick={onClose}
-            className="-ml-1 h-7 gap-1 px-1 text-[12.5px] text-muted-foreground hover:text-foreground"
+            className="-ml-1"
             aria-label={backLabel}
           >
             <ChevronLeft className="size-3" />
@@ -142,7 +142,7 @@ export function GitHubItemDialogIssueHeader({
       <div className="flex-none px-6 pt-1.5 pb-4">
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px] text-muted-foreground">
           <CircleDot className="size-3" />
-          Issue ·{' '}
+          {t('auto.components.GitHubItemDialog.3e544d966d', 'Issue')} ·{' '}
           {ownerRepo && (
             <span className="font-mono text-[11.5px]">
               {ownerRepo.owner}/{ownerRepo.repo}

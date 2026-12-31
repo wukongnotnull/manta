@@ -89,9 +89,9 @@ export function PullRequestPageHeader({
           <TooltipTrigger asChild>
             <Button
               type="button"
-              variant="ghost"
+              variant="ghost-muted"
               size="sm"
-              className="-ml-1 gap-1 px-1 text-[12.5px]"
+              className="-ml-1"
               onClick={onClose}
               aria-label={backLabel}
             >
@@ -168,7 +168,7 @@ export function PullRequestPageHeader({
 
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 px-6 text-[12px] text-muted-foreground">
         <GitPullRequestClosed className="size-3" />
-        Pull Request ·{' '}
+        {t('auto.components.GitHubItemDialog.a2495e4784', 'Pull request')} ·{' '}
         {ownerRepo && (
           <span className="font-mono text-[11.5px]">
             {ownerRepo.owner}/{ownerRepo.repo}

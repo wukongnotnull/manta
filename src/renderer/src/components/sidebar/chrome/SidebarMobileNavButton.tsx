@@ -25,14 +25,16 @@ export function SidebarMobileNavButton({ active }: { active: boolean }): React.J
     <ContextMenu>
       <ContextMenuTrigger asChild>
         <div className={sidebarNavigation({ active: active, layout: 'split' })}>
-          <button
+          <Button
+            variant="hit-zone"
+            size="chat-nav"
             type="button"
             onClick={() => {
               mobileOnboardingBadge.dismiss()
               openMobilePage()
             }}
             aria-current={active ? 'page' : undefined}
-            className="flex min-h-[38px] min-w-0 flex-1 items-center gap-2 rounded-lg px-2.5 py-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-worktree-sidebar-ring"
+            className="min-w-0 flex-1"
           >
             <Smartphone
               className={cn('size-4 shrink-0', !active && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME)}
@@ -45,7 +47,7 @@ export function SidebarMobileNavButton({ active }: { active: boolean }): React.J
                 {t('auto.components.sidebar.SidebarNav.c86d83b5c3', 'New')}
               </span>
             ) : null}
-          </button>
+          </Button>
           {mobileOnboardingBadge.hasPairedDevice ? (
             <Tooltip>
               <TooltipTrigger asChild>

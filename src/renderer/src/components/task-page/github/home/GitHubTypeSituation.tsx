@@ -9,7 +9,7 @@ import {
 import { workItemRepoFullName } from './GitHubInbox'
 import { taskRows, type TaskView } from './task-rows'
 import type { useTaskOverview } from './use-task-overview'
-import { useTranslate } from '@/i18n/use-translate'
+import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { MagnifyingGlass as Search, X } from '@phosphor-icons/react'
 import { Pill, PillRow, FacetSelect } from './type-situation-controls'
 import { TaskResults } from './TaskResults'
@@ -21,6 +21,23 @@ import { useTaskSearchDebouncedApply } from '../../use-task-search-debounced-app
 import { shouldSuppressEnterSubmit } from '@/lib/workspace/creation/new-workspace-enter-guard'
 
 type Model = TaskPageComposerActionsModel
+
+function filterOptions(items: Model['filteredWorkItems']) {
+  const authors = [
+    ...new Set(items.map((i) => i.author).filter((a): a is string => Boolean(a)))
+  ].sort()
+  const assignees = [
+    ...new Set(items.flatMap((i) => (i.assignees ?? []).map((a) => a.login).filter(Boolean)))
+  ].sort()
+  const labelCount = new Map<string, number>()
+  for (const item of items) {
+    for (const label of item.labels) {
+      labelCount.set(label, (labelCount.get(label) ?? 0) + 1)
+    }
+  }
+  const labels = [...labelCount.entries()].sort((a, b) => b[1] - a[1]).map(([name]) => name)
+  return { authors, assignees, labels }
+}
 
 export function GitHubTypeSituation({
   model,
@@ -36,6 +53,7 @@ export function GitHubTypeSituation({
   kind: 'issues' | 'prs'
 }): React.JSX.Element {
   const t = useTranslate()
+  const locale = useIntlLocale()
   const scope = kind === 'prs' ? 'pr' : 'issue'
   const commit = useCommitQuery(model)
   const pages = overview?.pages.length ? overview.pages : undefined
@@ -133,23 +151,7 @@ export function GitHubTypeSituation({
   ].filter(Boolean).length
 
   const pool = data?.pool ?? model.filteredWorkItems
-  const vocab = useMemo(() => {
-    const items = pool
-    const authors = [
-      ...new Set(pool.map((i) => i.author).filter((a): a is string => Boolean(a)))
-    ].sort()
-    const assignees = [
-      ...new Set(items.flatMap((i) => (i.assignees ?? []).map((a) => a.login).filter(Boolean)))
-    ].sort()
-    const labelCount = new Map<string, number>()
-    for (const item of items) {
-      for (const label of item.labels) {
-        labelCount.set(label, (labelCount.get(label) ?? 0) + 1)
-      }
-    }
-    const labels = [...labelCount.entries()].sort((a, b) => b[1] - a[1]).map(([name]) => name)
-    return { authors, assignees, labels }
-  }, [pool])
+  const vocab = filterOptions(pool)
 
   const chips: { qual: string; value: string; clear: () => void }[] = [
     ...(query.state !== 'all'
@@ -289,7 +291,7 @@ export function GitHubTypeSituation({
               t('tasksUi.matches', '{{total}} matches · ', { total: data.rows.length })}
             {t('tasksUi.loaded', '{{loaded}} loaded locally · {{total}} in repositories', {
               loaded: pool.length,
-              total: data.total.toLocaleString()
+              total: data.total.toLocaleString(locale)
             })}
           </span>
         )}
