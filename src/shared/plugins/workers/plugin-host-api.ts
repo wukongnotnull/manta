@@ -152,7 +152,7 @@ export const PLUGIN_HOST_API = {
     result: notificationsShowResult
   }),
   'storage.get': spec({
-    summary: "Reads a JSON value from the plugin's private store; null when absent.",
+    summary: "Reads a JSON value from the extension's private store; null when absent.",
     since: 0,
     scope: 'plugin-private',
     capability: 'storage:own',
@@ -163,7 +163,7 @@ export const PLUGIN_HOST_API = {
     result: stored.storageGetResult
   }),
   'storage.set': spec({
-    summary: "Writes a JSON value to the plugin's private store.",
+    summary: "Writes a JSON value to the extension's private store.",
     since: 0,
     scope: 'plugin-private',
     capability: 'storage:own',
@@ -174,7 +174,7 @@ export const PLUGIN_HOST_API = {
     result: stored.storageSetResult
   }),
   'storage.delete': spec({
-    summary: "Removes a key from the plugin's private store.",
+    summary: "Removes a key from the extension's private store.",
     since: 0,
     scope: 'plugin-private',
     capability: 'storage:own',
@@ -185,7 +185,7 @@ export const PLUGIN_HOST_API = {
     result: stored.storageDeleteResult
   }),
   'storage.keys': spec({
-    summary: "Lists the keys in the plugin's private store.",
+    summary: "Lists the keys in the extension's private store.",
     since: 0,
     scope: 'plugin-private',
     capability: 'storage:own',
@@ -196,7 +196,7 @@ export const PLUGIN_HOST_API = {
     result: stored.storageKeysResult
   }),
   'secrets.get': spec({
-    summary: "Reads a secret from the plugin's encrypted secrets file; null when absent.",
+    summary: "Reads a secret from the extension's encrypted secrets file; null when absent.",
     since: 0,
     scope: 'plugin-private',
     capability: 'secrets:own',
@@ -207,7 +207,7 @@ export const PLUGIN_HOST_API = {
     result: stored.secretsGetResult
   }),
   'secrets.set': spec({
-    summary: "Stores a secret in the plugin's encrypted secrets file.",
+    summary: "Stores a secret in the extension's encrypted secrets file.",
     since: 0,
     scope: 'plugin-private',
     capability: 'secrets:own',
@@ -218,7 +218,7 @@ export const PLUGIN_HOST_API = {
     result: stored.secretsSetResult
   }),
   'secrets.delete': spec({
-    summary: "Removes a secret from the plugin's encrypted secrets file.",
+    summary: "Removes a secret from the extension's encrypted secrets file.",
     since: 0,
     scope: 'plugin-private',
     capability: 'secrets:own',
@@ -241,7 +241,7 @@ export const PLUGIN_HOST_API = {
     result: stored.secretsProtectionResult
   }),
   'settings.get': spec({
-    summary: 'Reads every setting the plugin owns.',
+    summary: 'Reads every setting the extension owns.',
     since: 0,
     scope: 'plugin-private',
     capability: 'settings:own',
@@ -252,7 +252,7 @@ export const PLUGIN_HOST_API = {
     result: stored.settingsGetResult
   }),
   'settings.set': spec({
-    summary: 'Writes one setting the plugin owns.',
+    summary: 'Writes one setting the extension owns.',
     since: 0,
     scope: 'plugin-private',
     capability: 'settings:own',
@@ -264,7 +264,7 @@ export const PLUGIN_HOST_API = {
   }),
   'shell.openExternal': spec({
     summary:
-      'Opens an http:, https: or mailto: URL in the default browser. Needs a click or key press in the frame; desktop app only. Orca asks the person before an http(s) host the plugin was not allowed; `opened` is false if they cancel.',
+      'Opens an http:, https: or mailto: URL in the default browser. Needs a click or key press in the frame; desktop app only. Manta asks the person before an http(s) host the extension was not allowed; `opened` is false if they cancel.',
     since: 1,
     scope: 'desktop',
     capability: null,
@@ -276,7 +276,7 @@ export const PLUGIN_HOST_API = {
   }),
   'files.saveAs': spec({
     summary:
-      "Offers data (a string or ArrayBuffer, up to 64 MiB) in Orca's save dialog; the plugin never learns the path. Needs a click or key press in the frame; desktop app only.",
+      "Offers data (a string or ArrayBuffer, up to 64 MiB) in Manta's save dialog; the extension never learns the path. Needs a click or key press in the frame; desktop app only.",
     since: 1,
     scope: 'desktop',
     capability: null,

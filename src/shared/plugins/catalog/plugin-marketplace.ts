@@ -58,8 +58,8 @@ const gitSourceFields = {
     .max(32 * 1024)
     .refine(isAllowedPluginGitUrl, 'git URL must use HTTPS or SSH')
     .meta(
-      pluginFieldDoc('HTTPS or SSH URL of the plugin repository.', NEXT, [
-        'https://github.com/acme/orca-gleam-syntax.git'
+      pluginFieldDoc('HTTPS or SSH URL of the extension repository.', NEXT, [
+        'https://github.com/acme/manta-gleam-syntax.git'
       ])
     ),
   // Why: marketplace installs must first resolve a named ref to an exact
@@ -94,9 +94,9 @@ const catalogGitSourceFields = {
     .optional()
     .meta(
       pluginFieldDoc(
-        'Directory inside the repository that holds `orca-plugin.json`, so one repository can publish many plugins. Use `/` separators, with no leading `/`, `.` or `..`. Omit when the plugin is the repository root.',
+        'Directory inside the repository that holds `manta-extension.json`, so one repository can publish many extensions. Use `/` separators, with no leading `/`, `.` or `..`. Omit when the extension is the repository root.',
         NEXT,
-        ['plugins/gleam-syntax']
+        ['extensions/gleam-syntax']
       )
     )
 }
@@ -104,7 +104,7 @@ const catalogGitSourceFields = {
 // Why strip-unknown in v2: a later optional source field must not make older clients drop the entry.
 export const catalogV2GitSourceSchema = z
   .object(catalogGitSourceFields)
-  .meta({ id: 'CatalogGitSource', description: 'Where the plugin source lives.' })
+  .meta({ id: 'CatalogGitSource', description: 'Where the extension source lives.' })
 
 // Why regex then refine: the regex is the published `pattern`; the refine adds length and
 // reserved-name rules without reporting a bad key twice.
@@ -121,7 +121,7 @@ export const marketplaceEntryFields = {
     )
     .meta(
       pluginFieldDoc(
-        "`<publisher>.<id>`: the publisher is the repository owner, lowercased (Orca installs under this key, whatever the manifest's deprecated `publisher` says), and the id is the manifest's `id`. Each half is at most 64 characters, and the reserved names `constructor` and `prototype` are refused.",
+        "`<publisher>.<id>`: the publisher is the repository owner, lowercased (Manta installs under this key, whatever the manifest's deprecated `publisher` says), and the id is the manifest's `id`. Each half is at most 64 characters, and the reserved names `constructor` and `prototype` are refused.",
         NEXT,
         ['acme.gleam-syntax']
       )
@@ -191,10 +191,10 @@ const pluginMarketplaceListingEntrySchema = z
 
 export const marketplaceHeaderFields = {
   name: safePluginDisplayText(z.string().min(1).max(256)).meta(
-    pluginFieldDoc('Catalog display name.', NEXT, ['Orca Plugins'])
+    pluginFieldDoc('Catalog display name.', NEXT, ['Manta Extensions'])
   ),
   owner: marketplaceOwnerSchema.meta(
-    pluginFieldDoc('Account that publishes the catalog.', NEXT, ['stablyai'])
+    pluginFieldDoc('Account that publishes the catalog.', NEXT, ['wukongnotnull'])
   )
 }
 

@@ -17,7 +17,7 @@ export const pluginNewFileContributionSchema = z
   .object({
     id: pluginIdSchema.meta(
       pluginFieldDoc(
-        "New-file id, unique among this plugin's new files. The reserved names `constructor` and `prototype` are refused.",
+        "New-file id, unique among this extension's new files. The reserved names `constructor` and `prototype` are refused.",
         PLUGIN_MANIFEST_V2_SINCE,
         ['drawing']
       )
@@ -31,7 +31,7 @@ export const pluginNewFileContributionSchema = z
     ),
     extension: pluginFileExtensionSchema.meta(
       pluginFieldDoc(
-        'Suffix, with the dot, of the untitled file it creates. The file opens in whatever editor takes that suffix, such as a custom editor from this plugin.',
+        'Suffix, with the dot, of the untitled file it creates. The file opens in whatever editor takes that suffix, such as a custom editor from this extension.',
         PLUGIN_MANIFEST_V2_SINCE,
         ['.excalidraw']
       )
@@ -49,7 +49,7 @@ export const pluginNewFileContributionSchema = z
       .optional()
       .meta(
         pluginPathFieldDoc(
-          `Square image shown beside the menu item. Defaults to the plugin icon. ${PLUGIN_ICON_RULE_TEXT}`,
+          `Square image shown beside the menu item. Defaults to the extension icon. ${PLUGIN_ICON_RULE_TEXT}`,
           PLUGIN_MANIFEST_V2_SINCE,
           ['images/editor-icon.png']
         )

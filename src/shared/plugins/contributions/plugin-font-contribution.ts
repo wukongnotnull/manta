@@ -101,7 +101,7 @@ export const pluginFontContributionSchema = z
       )
       .meta(
         pluginFieldDoc(
-          'Family name shown in the font pickers. Orca adds the plugin id, so a plugin font never replaces an installed or built-in font of the same name.',
+          'Family name shown in the font pickers. Manta adds the extension id, so an extension font never replaces an installed or built-in font of the same name.',
           SINCE,
           ['Geist']
         )
@@ -112,7 +112,7 @@ export const pluginFontContributionSchema = z
       .max(PLUGIN_FONT_FACE_LIMIT)
       .meta(
         pluginFieldDoc(
-          `The family's files, at most ${PLUGIN_FONT_FACE_LIMIT}. All of a plugin's font files together may be at most ${PLUGIN_FONTS_TOTAL_MAX_BYTES / 1024 / 1024} MB.`,
+          `The family's files, at most ${PLUGIN_FONT_FACE_LIMIT}. All of an extension's font files together may be at most ${PLUGIN_FONTS_TOTAL_MAX_BYTES / 1024 / 1024} MB.`,
           SINCE
         )
       )

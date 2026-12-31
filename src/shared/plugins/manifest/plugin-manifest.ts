@@ -66,14 +66,14 @@ const authorFields = {
     .optional()
     .meta(pluginFieldDoc('Author homepage.', V1, ['https://example.com']))
 }
-const authorDoc = pluginFieldDoc('Who maintains the plugin.', V1)
+const authorDoc = pluginFieldDoc('Who maintains the extension.', V1)
 const enginesFields = {
   manta: orcaEngineRangeSchema.meta(
     pluginFieldDoc('Oldest Manta release this extension runs on, as `>=x.y.z`.', V1, ['>=0.3.15'])
   )
 }
 const enginesDoc = pluginFieldDoc(
-  'Host versions this plugin supports. Older hosts refuse to load it.',
+  'Host versions this extension supports. Older hosts refuse to load it.',
   V1
 )
 
@@ -81,7 +81,7 @@ const enginesDoc = pluginFieldDoc(
 const pluginManifestFields = {
   id: pluginIdSchema.meta(
     pluginFieldDoc(
-      'Plugin id, kebab-case. The install identity is `<publisher>.<id>`, where Orca derives the publisher from the repository owner. The reserved names `constructor` and `prototype` are refused.',
+      'Extension id, kebab-case. The install identity is `<publisher>.<id>`, where Manta derives the publisher from the repository owner. The reserved names `constructor` and `prototype` are refused.',
       V1,
       ['gleam-syntax']
     )
@@ -89,7 +89,7 @@ const pluginManifestFields = {
   // Why both ids: bare-id global uniqueness is unverifiable without a registry.
   publisher: pluginIdSchema.meta(
     pluginFieldDoc(
-      "Publisher slug, kebab-case. Must be the GitHub or GitLab user or organization that owns the repository (`acme` for `github.com/acme/gleam-syntax`), or the official and community catalogs reject the listing. The reserved names `constructor` and `prototype` are refused. The publishers `stablyai`, `official`, `anthropic`, `openai`, `github` and any starting `orca` (any case), and ids starting `orca-`, install only from Orca's official catalog.",
+      "Publisher slug, kebab-case. Must be the GitHub or GitLab user or organization that owns the repository (`acme` for `github.com/acme/gleam-syntax`), or the official and community catalogs reject the listing. The reserved names `constructor` and `prototype` are refused. The publishers `stablyai`, `official`, `anthropic`, `openai`, `github` and any starting `orca` (any case), and ids starting `orca-`, install only from Manta's official catalog.",
       V1,
       ['acme']
     )
@@ -100,24 +100,24 @@ const pluginManifestFields = {
   version: z
     .string()
     .regex(SEMVER_RE, 'must be semver')
-    .meta(pluginFieldDoc('Plugin version, semver.', V1, ['1.2.0'])),
+    .meta(pluginFieldDoc('Extension version, semver.', V1, ['1.2.0'])),
   description: safePluginDisplayText(z.string().max(4096))
     .optional()
-    .meta(pluginFieldDoc('One or two sentences shown in the plugin list.', V1)),
+    .meta(pluginFieldDoc('One or two sentences shown in the extension list.', V1)),
   author: z.object(authorFields).optional().meta(authorDoc),
   repository: z
     .string()
     .max(2048)
     .optional()
     .meta(
-      pluginFieldDoc('Source repository URL.', V1, ['https://github.com/acme/orca-gleam-syntax'])
+      pluginFieldDoc('Source repository URL.', V1, ['https://github.com/acme/manta-gleam-syntax'])
     ),
   ...pluginManifestDetailFields,
   icon: pluginRelativePathSchema
     .optional()
     .meta(
       pluginPathFieldDoc(
-        `Square image shown beside the plugin name. ${PLUGIN_ICON_RULE_TEXT}`,
+        `Square image shown beside the extension name. ${PLUGIN_ICON_RULE_TEXT}`,
         V1,
         ['assets/icon.png']
       )
@@ -127,7 +127,7 @@ const pluginManifestFields = {
     .optional()
     .meta(
       pluginPathFieldDoc(
-        `Node entry run in an out-of-process plugin worker: a \`.js\`/\`.mjs\` module, or a \`.ts\`/\`.mts\` module that Orca transpiles when it loads. Requires the \`trusted-worker\` execution profile, and is required by it, by \`contributes.events\`, by \`contributes.hooks\` and by any command without an \`action\`.`,
+        `Node entry run in an out-of-process extension worker: a \`.js\`/\`.mjs\` module, or a \`.ts\`/\`.mts\` module that Manta transpiles when it loads. Requires the \`trusted-worker\` execution profile, and is required by it, by \`contributes.events\`, by \`contributes.hooks\` and by any command without an \`action\`.`,
         V1,
         ['dist/main.mjs']
       )
@@ -137,15 +137,15 @@ const pluginManifestFields = {
     .strict()
     // Why prefault: runs `{}` through the schema, so every family's own default applies.
     .prefault({})
-    .meta(pluginFieldDoc('What the plugin adds to Orca. Every point defaults to empty.', V1)),
+    .meta(pluginFieldDoc('What the extension adds to Manta. Every point defaults to empty.', V1)),
   capabilities: z
     .array(pluginCapabilitySchema)
     .max(32)
     .default([])
-    .meta(pluginFieldDoc('Host APIs the plugin asks the user to grant. At most 32.', V1))
+    .meta(pluginFieldDoc('Host APIs the extension asks the user to grant. At most 32.', V1))
 }
 
-const pluginApiDoc = 'Major version of the plugin host API this plugin targets.'
+const pluginApiDoc = 'Major version of the extension host API this extension targets.'
 
 const pluginManifestV1Object = z.object({
   manifestVersion: z.literal(1),
@@ -160,13 +160,13 @@ export const pluginManifestV2Object = z
       .string()
       .max(2048)
       .optional()
-      .meta(pluginFieldDoc('JSON Schema URL for editor completion. Ignored by Orca.', NEXT)),
+      .meta(pluginFieldDoc('JSON Schema URL for editor completion. Ignored by Manta.', NEXT)),
     manifestVersion: z
       .literal(2)
-      .meta(pluginFieldDoc('Manifest format. Use 2 for new plugins.', NEXT)),
+      .meta(pluginFieldDoc('Manifest format. Use 2 for new extensions.', NEXT)),
     execution: pluginExecutionProfileSchema.meta(
       pluginFieldDoc(
-        'Most authority the plugin needs, least first: `data` (themes, syntaxes, translations), `declarative` (commands, shortcuts, recipes), `sandboxed-ui` (panels), `trusted-worker` (`main`, events and hooks). Contributions beyond it fail validation.',
+        'Most authority the extension needs, least first: `data` (themes, syntaxes, translations), `declarative` (commands, shortcuts, recipes), `sandboxed-ui` (panels), `trusted-worker` (`main`, events and hooks). Contributions beyond it fail validation.',
         NEXT,
         ['data']
       )
@@ -176,7 +176,7 @@ export const pluginManifestV2Object = z
     publisher: pluginIdSchema.optional().meta({
       deprecated: true,
       ...pluginFieldDoc(
-        `Deprecated: leave it out. Orca derives the publisher from where the plugin comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (\`acme\` for \`github.com/acme/gleam-syntax\`), and \`local\` for a folder. A value here is ignored for catalog and Git installs. Reserved owners (\`stablyai\`, \`official\`, \`anthropic\`, \`openai\`, \`github\` and any starting \`orca\`) and ids starting \`orca-\` install only from Orca's official catalog.`,
+        `Deprecated: leave it out. Manta derives the publisher from where the extension comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (\`acme\` for \`github.com/acme/gleam-syntax\`), and \`local\` for a folder. A value here is ignored for catalog and Git installs. Reserved owners (\`stablyai\`, \`official\`, \`anthropic\`, \`openai\`, \`github\` and any starting \`orca\`) and ids starting \`orca-\` install only from Manta's official catalog.`,
         V1,
         ['acme']
       )
@@ -190,7 +190,7 @@ export const pluginManifestV2Object = z
       .optional()
       .meta(
         pluginFieldDoc(
-          `${pluginApiDoc} Optional (defaults to 1), and refused on \`data\` and \`declarative\` plugins, which never call it.`,
+          `${pluginApiDoc} Optional (defaults to 1), and refused on \`data\` and \`declarative\` extensions, which never call it.`,
           V1
         )
       )

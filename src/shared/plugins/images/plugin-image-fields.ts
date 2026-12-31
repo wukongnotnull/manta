@@ -90,7 +90,7 @@ export const pluginManifestImageFields = {
     .strictObject({
       path: pluginRelativePathSchema.meta(
         pluginPathFieldDoc(
-          `Cover image shown on the plugin page, 16:10 recommended (1600×1000). ${imageRuleText('cover')}`,
+          `Cover image shown on the extension page, 16:10 recommended (1600×1000). ${imageRuleText('cover')}`,
           NEXT,
           ['images/cover.png']
         )
@@ -98,7 +98,7 @@ export const pluginManifestImageFields = {
       alt: altSchema
     })
     .optional()
-    .meta(pluginFieldDoc('Wide image at the top of the plugin page.', NEXT)),
+    .meta(pluginFieldDoc('Wide image at the top of the extension page.', NEXT)),
   screenshots: z
     .array(
       z
@@ -123,16 +123,16 @@ export const pluginManifestImageFields = {
             .enum(['light', 'dark'])
             .optional()
             .meta(
-              pluginFieldDoc('Show this screenshot only with a light or dark Orca theme.', NEXT)
+              pluginFieldDoc('Show this screenshot only with a light or dark Manta theme.', NEXT)
             )
         })
-        .meta({ id: 'Screenshot', description: 'One screenshot of the plugin in use.' })
+        .meta({ id: 'Screenshot', description: 'One screenshot of the extension in use.' })
     )
     .max(PLUGIN_SCREENSHOT_LIMIT)
     .optional()
     .meta(
       pluginFieldDoc(
-        `Screenshots for the plugin page, at most ${PLUGIN_SCREENSHOT_LIMIT}. All images together may be at most ${PLUGIN_IMAGES_TOTAL_MAX_BYTES / 1024 / 1024} MB.`,
+        `Screenshots for the extension page, at most ${PLUGIN_SCREENSHOT_LIMIT}. All images together may be at most ${PLUGIN_IMAGES_TOTAL_MAX_BYTES / 1024 / 1024} MB.`,
         NEXT
       )
     )
@@ -155,7 +155,9 @@ const catalogImageSchema = lazyZodSchema(() =>
       sha256: z
         .string()
         .regex(/^[0-9a-f]{64}$/, 'must be a lowercase SHA-256 hex digest')
-        .meta(pluginFieldDoc("SHA-256 of the file's bytes; Orca refuses bytes that differ.", NEXT)),
+        .meta(
+          pluginFieldDoc("SHA-256 of the file's bytes; Manta refuses bytes that differ.", NEXT)
+        ),
       width: z
         .number()
         .int()
@@ -188,7 +190,7 @@ export const pluginCatalogImagesSchema = lazyZodSchema(() => {
     })
     .meta({
       id: 'CatalogImages',
-      description: `Images extracted from the release by catalog CI, which re-encodes them and strips metadata. Same rules as the manifest: icon ${imageRuleText('icon')} Cover ${imageRuleText('cover')} Screenshots ${imageRuleText('screenshot')} Images must not imitate Orca's trust badges.`
+      description: `Images extracted from the release by catalog CI, which re-encodes them and strips metadata. Same rules as the manifest: icon ${imageRuleText('icon')} Cover ${imageRuleText('cover')} Screenshots ${imageRuleText('screenshot')} Images must not imitate Manta's trust badges.`
     })
 })
 

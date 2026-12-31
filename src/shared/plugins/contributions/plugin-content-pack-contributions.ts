@@ -50,7 +50,7 @@ export const pluginLanguagePackContributionSchema = lazyZodSchema(() =>
     .object({
       locale: pluginLocaleIdSchema.meta(
         pluginFieldDoc(
-          'BCP 47 locale the pack translates Orca into. Each locale appears once, ignoring case.',
+          'BCP 47 locale the pack translates Manta into. Each locale appears once, ignoring case.',
           PLUGIN_SCHEMA_SINCE_V1,
           ['pt-BR']
         )
@@ -64,7 +64,7 @@ export const pluginLanguagePackContributionSchema = lazyZodSchema(() =>
         .optional()
         .meta(
           pluginFieldDoc(
-            'Native-language name for the Settings picker. Omitted packs show `{locale} — {pluginKey}`.',
+            'Native-language name for the Settings picker. Omitted packs show `{locale} — {extensionKey}`.',
             PLUGIN_MANIFEST_V2_SINCE,
             ['Português (Brasil)']
           )
@@ -79,7 +79,7 @@ export const pluginKeybindingContributionSchema = lazyZodSchema(() =>
     .object({
       command: pluginCommandIdSchema.meta(
         pluginFieldDoc(
-          'Id of a command this plugin contributes in `contributes.commands`.',
+          'Id of a command this extension contributes in `contributes.commands`.',
           PLUGIN_SCHEMA_SINCE_V1,
           ['jupyter.restartKernel']
         )
@@ -90,7 +90,7 @@ export const pluginKeybindingContributionSchema = lazyZodSchema(() =>
         .max(128)
         .meta(
           pluginFieldDoc(
-            'Key chord Orca recognizes, such as `Mod+Shift+K`. `Mod` is Cmd on macOS and Ctrl elsewhere. Each chord may be bound once on every platform.',
+            'Key chord Manta recognizes, such as `Mod+Shift+K`. `Mod` is Cmd on macOS and Ctrl elsewhere. Each chord may be bound once on every platform.',
             PLUGIN_SCHEMA_SINCE_V1,
             ['Mod+Shift+K']
           )
@@ -139,7 +139,7 @@ export const pluginThemeContributionSchema = lazyZodSchema(() =>
     .object({
       id: pluginIdSchema.meta(
         pluginFieldDoc(
-          'Theme id, unique within its family in this plugin. The reserved names `constructor` and `prototype` are refused.',
+          'Theme id, unique within its family in this extension. The reserved names `constructor` and `prototype` are refused.',
           PLUGIN_MANIFEST_V2_SINCE,
           ['dusk']
         )
@@ -170,7 +170,7 @@ export const pluginSyntaxContributionSchema = lazyZodSchema(() =>
     .object({
       id: pluginIdSchema.meta(
         pluginFieldDoc(
-          "Language id, unique among this plugin's syntaxes. The reserved names `constructor` and `prototype` are refused.",
+          "Language id, unique among this extension's syntaxes. The reserved names `constructor` and `prototype` are refused.",
           PLUGIN_MANIFEST_V2_SINCE,
           ['gleam']
         )
@@ -180,7 +180,7 @@ export const pluginSyntaxContributionSchema = lazyZodSchema(() =>
       ),
       scopeName: pluginGrammarScopeSchema.meta(
         pluginFieldDoc(
-          "The grammar's root TextMate scope, unique among this plugin's syntaxes.",
+          "The grammar's root TextMate scope, unique among this extension's syntaxes.",
           PLUGIN_MANIFEST_V2_SINCE,
           ['source.gleam']
         )

@@ -104,11 +104,11 @@ export const PLUGIN_PLANNED_CONTRIBUTION_POINTS: Readonly<
   taskSources:
     'Issue and task providers such as Asana, Linear or Jira, declared as data that a worker fills with tasks.',
   connections:
-    'Account providers with a host-run sign-in, so a plugin never handles credentials itself.',
+    'Account providers with a host-run sign-in, so an extension never handles credentials itself.',
   agentHarnesses:
     'New coding-agent harnesses described as data: how to launch them and read their status.',
   sidebarCards: 'Declarative left-sidebar cards with fixed layouts whose values a worker updates.',
-  skills: 'Agent skills shipped as files that Orca installs for the agents it launches.'
+  skills: 'Agent skills shipped as files that Manta installs for the agents it launches.'
 }
 
 function reservedList(purpose: string) {
@@ -158,13 +158,13 @@ export const pluginContributesFields = {
   events: contributionList(
     pluginEventContributionSchema,
     PLUGIN_EVENT_SUBSCRIPTION_LIMIT,
-    'Events delivered to the plugin worker.',
+    'Events delivered to the extension worker.',
     V1
   ),
   hooks: contributionList(
     pluginHookContributionSchema,
     PLUGIN_HOOK_LIMIT,
-    'Hooks the worker runs before or after Orca acts; Orca waits only on plugins that list one.',
+    'Hooks the worker runs before or after Manta acts; Manta waits only on extensions that list one.',
     PLUGIN_HOOKS_SINCE
   ),
   languagePacks: contributionList(
@@ -230,19 +230,19 @@ export const pluginContributesFields = {
   settings: contributionList(
     pluginSettingContributionSchema,
     PLUGIN_SETTING_LIMIT,
-    'Settings Orca shows under the plugin in Settings; code reads them with `settings.get` (`settings:own`).',
+    'Settings Manta shows under the extension in Settings; code reads them with `settings.get` (`settings:own`).',
     PLUGIN_PANEL_BRIDGE_SINCE
   ),
   statusBarItems: contributionList(
     pluginStatusBarItemContributionSchema,
     PLUGIN_STATUS_BAR_ITEM_LIMIT,
-    'Items in the status bar; pressing one runs its `command`, and a worker changes them with `statusBar.update`. With `main`, the worker runs for as long as the plugin is enabled.',
+    'Items in the status bar; pressing one runs its `command`, and a worker changes them with `statusBar.update`. With `main`, the worker runs for as long as the extension is enabled.',
     PLUGIN_STATUS_BAR_SINCE
   ),
   mcpServers: contributionList(
     pluginMcpServerContributionSchema,
     PLUGIN_MCP_SERVER_LIMIT,
-    'MCP servers Orca offers to the agents it launches on this host, listed under From plugins in Settings → MCP servers.',
+    'MCP servers Manta offers to the agents it launches on this host, listed under From extensions in Settings → MCP servers.',
     PLUGIN_MCP_SERVERS_SINCE
   )
 } satisfies Record<PluginContributionPoint, z.ZodType>

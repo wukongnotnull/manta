@@ -70,7 +70,10 @@ export const pluginCapabilitySchema = z
     })
   })
   .strict()
-  .meta({ id: 'Capability', description: 'A host API the plugin may call once the user consents.' })
+  .meta({
+    id: 'Capability',
+    description: 'A host API the extension may call once the user consents.'
+  })
 
 export type PluginCapability = z.infer<typeof pluginCapabilitySchema>
 

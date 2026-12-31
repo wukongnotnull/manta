@@ -14,7 +14,7 @@
     "catalogVersion": {
       "type": "number",
       "const": 2,
-      "description": "Catalog format. Raised only for a change older Orca cannot ignore; a newer Orca reads this one.",
+      "description": "Catalog format. Raised only for a change older Manta cannot ignore; a newer Manta reads this one.",
       "x-orca-since": "1.4.245"
     },
     "name": {
@@ -23,7 +23,7 @@
       "maxLength": 256,
       "description": "Catalog display name.",
       "x-orca-since": "1.4.245",
-      "examples": ["Orca Plugins"]
+      "examples": ["Manta Extensions"]
     },
     "owner": {
       "type": "string",
@@ -32,7 +32,7 @@
       "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$",
       "description": "Account that publishes the catalog.",
       "x-orca-since": "1.4.245",
-      "examples": ["stablyai"]
+      "examples": ["wukongnotnull"]
     },
     "extensions": {
       "maxItems": 2048,
@@ -52,7 +52,7 @@
         "id": {
           "type": "string",
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*\\.[a-z0-9]+(?:-[a-z0-9]+)*$",
-          "description": "`<publisher>.<id>`: the publisher is the repository owner, lowercased (Orca installs under this key, whatever the manifest's deprecated `publisher` says), and the id is the manifest's `id`. Each half is at most 64 characters, and the reserved names `constructor` and `prototype` are refused.",
+          "description": "`<publisher>.<id>`: the publisher is the repository owner, lowercased (Manta installs under this key, whatever the manifest's deprecated `publisher` says), and the id is the manifest's `id`. Each half is at most 64 characters, and the reserved names `constructor` and `prototype` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["acme.gleam-syntax"]
         },
@@ -60,7 +60,7 @@
           "$ref": "#/$defs/CatalogGitSource"
         },
         "ownerId": {
-          "description": "GitHub's numeric id of the repository owner, recorded the first time the plugin was listed. Names can be renamed or re-registered; this id cannot. Informational: Orca does not read it yet, and older Orca ignores it.",
+          "description": "GitHub's numeric id of the repository owner, recorded the first time the extension was listed. Names can be renamed or re-registered; this id cannot. Informational: Manta does not read it yet, and older Manta ignores it.",
           "x-orca-since": "1.4.246",
           "examples": [1234567],
           "type": "integer",
@@ -99,7 +99,7 @@
         }
       },
       "required": ["id", "source", "releases"],
-      "description": "One installable plugin."
+      "description": "One installable extension."
     },
     "CatalogGitSource": {
       "type": "object",
@@ -114,9 +114,9 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 32768,
-          "description": "HTTPS or SSH URL of the plugin repository.",
+          "description": "HTTPS or SSH URL of the extension repository.",
           "x-orca-since": "1.4.245",
-          "examples": ["https://github.com/acme/orca-gleam-syntax.git"]
+          "examples": ["https://github.com/acme/manta-gleam-syntax.git"]
         },
         "ref": {
           "type": "string",
@@ -127,16 +127,16 @@
           "examples": ["main"]
         },
         "path": {
-          "description": "Directory inside the repository that holds `orca-plugin.json`, so one repository can publish many plugins. Use `/` separators, with no leading `/`, `.` or `..`. Omit when the plugin is the repository root.",
+          "description": "Directory inside the repository that holds `manta-extension.json`, so one repository can publish many extensions. Use `/` separators, with no leading `/`, `.` or `..`. Omit when the extension is the repository root.",
           "x-orca-since": "1.4.245",
-          "examples": ["plugins/gleam-syntax"],
+          "examples": ["extensions/gleam-syntax"],
           "type": "string",
           "maxLength": 1024,
           "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:\\/[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$"
         }
       },
       "required": ["kind", "url", "ref"],
-      "description": "Where the plugin source lives."
+      "description": "Where the extension source lives."
     },
     "CatalogRelease": {
       "type": "object",
@@ -152,13 +152,13 @@
         "commit": {
           "type": "string",
           "pattern": "^[0-9a-f]{40}$",
-          "description": "Full SHA-1 commit Orca checks out for this release.",
+          "description": "Full SHA-1 commit Manta checks out for this release.",
           "x-orca-since": "1.4.245"
         },
         "contentHash": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$",
-          "description": "SHA-256 of the plugin's installed files, as Orca computes it at install.",
+          "description": "SHA-256 of the extension's installed files, as Manta computes it at install.",
           "x-orca-since": "1.4.245"
         },
         "execution": {
@@ -176,7 +176,7 @@
           "examples": ["0.3.15"]
         },
         "types": {
-          "description": "Optional; Orca derives it from `contributes` and `execution`. When present, every kind of contribution the release carries, matching its manifest exactly. `instructions` needs the `declarative` profile or higher, `panel` and `editor` need `sandboxed-ui`, and `worker` needs `trusted-worker`.",
+          "description": "Optional; Manta derives it from `contributes` and `execution`. When present, every kind of contribution the release carries, matching its manifest exactly. `instructions` needs the `declarative` profile or higher, `panel` and `editor` need `sandboxed-ui`, and `worker` needs `trusted-worker`.",
           "x-orca-since": "1.4.245",
           "examples": [["syntax"]],
           "uniqueItems": true,
@@ -199,7 +199,7 @@
           }
         },
         "name": {
-          "description": "The manifest's `name`, so Orca can suggest the plugin before downloading it.",
+          "description": "The manifest's `name`, so Manta can suggest the extension before downloading it.",
           "x-orca-since": "1.4.245",
           "examples": ["Gleam"],
           "type": "string",
@@ -215,15 +215,15 @@
           "pattern": "^\\(?[A-Za-z0-9][A-Za-z0-9.+-]*(?: (?:AND|OR|WITH) \\(?[A-Za-z0-9][A-Za-z0-9.+-]*\\)?)*\\)?$"
         },
         "repository": {
-          "description": "Source repository page, https only. Orca links it, and its README at the release `commit` and `source.path`, when it is a github.com or gitlab.com repository of the plugin's publisher, so it must contain that commit.",
+          "description": "Source repository page, https only. Manta links it, and its README at the release `commit` and `source.path`, when it is a github.com or gitlab.com repository of the extension's publisher, so it must contain that commit.",
           "x-orca-since": "1.4.245",
-          "examples": ["https://github.com/acme/orca-gleam-syntax"],
+          "examples": ["https://github.com/acme/manta-gleam-syntax"],
           "type": "string",
           "maxLength": 2048,
           "pattern": "^https:\\/\\/\\S+$"
         },
         "sourceUnavailable": {
-          "description": "Set when the release's `repository` is gone and `source` serves an archived copy, so Orca links `source` instead.",
+          "description": "Set when the release's `repository` is gone and `source` serves an archived copy, so Manta links `source` instead.",
           "x-orca-since": "1.4.246",
           "examples": [true],
           "type": "boolean",
@@ -277,7 +277,7 @@
           }
         },
         "contributes": {
-          "description": "What the release adds, as the listing shows it. Generate it with the catalog tooling; Orca refuses an install whose manifest says otherwise.",
+          "description": "What the release adds, as the listing shows it. Generate it with the catalog tooling; Manta refuses an install whose manifest says otherwise.",
           "x-orca-since": "1.4.245",
           "maxItems": 64,
           "type": "array",
@@ -286,7 +286,7 @@
           }
         },
         "capabilities": {
-          "description": "Every capability the release asks for. Orca refuses an install whose manifest asks for different ones.",
+          "description": "Every capability the release asks for. Manta refuses an install whose manifest asks for different ones.",
           "x-orca-since": "1.4.245",
           "examples": [["notifications:show"]],
           "maxItems": 15,
@@ -313,7 +313,7 @@
           }
         },
         "fileTypes": {
-          "description": "Extensions, without the dot, that this release opens. Orca suggests the plugin when such a file has no viewer.",
+          "description": "Extensions, without the dot, that this release opens. Manta suggests the extension when such a file has no viewer.",
           "x-orca-since": "1.4.245",
           "type": "array",
           "items": {
@@ -322,7 +322,7 @@
           }
         },
         "editorFileTypes": {
-          "description": "The `fileTypes` this release opens in a custom editor. Orca suggests the plugin for such a file even when it already opens it as text.",
+          "description": "The `fileTypes` this release opens in a custom editor. Manta suggests the extension for such a file even when it already opens it as text.",
           "x-orca-since": "1.4.245",
           "type": "array",
           "items": {
@@ -332,7 +332,7 @@
         }
       },
       "required": ["version", "commit", "contentHash", "execution", "minimumManta"],
-      "description": "The exact release the catalog vouches for. Orca refuses bytes that differ."
+      "description": "The exact release the catalog vouches for. Manta refuses bytes that differ."
     },
     "CatalogImages": {
       "type": "object",
@@ -354,7 +354,7 @@
         }
       },
       "additionalProperties": false,
-      "description": "Images extracted from the release by catalog CI, which re-encodes them and strips metadata. Same rules as the manifest: icon PNG, WEBP, static, at least 128×128, square, at most 256 KB. Cover PNG, JPEG, WEBP, static, at least 800×500, at most 1024 KB. Screenshots PNG, JPEG, WEBP, static, at least 1280×800, at most 1536 KB. Images must not imitate Orca's trust badges."
+      "description": "Images extracted from the release by catalog CI, which re-encodes them and strips metadata. Same rules as the manifest: icon PNG, WEBP, static, at least 128×128, square, at most 256 KB. Cover PNG, JPEG, WEBP, static, at least 800×500, at most 1024 KB. Screenshots PNG, JPEG, WEBP, static, at least 1280×800, at most 1536 KB. Images must not imitate Manta's trust badges."
     },
     "CatalogImage": {
       "type": "object",
@@ -364,7 +364,7 @@
           "minLength": 1,
           "maxLength": 1024,
           "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$",
-          "description": "File in the catalog repository, relative to its root. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "File in the catalog repository, relative to its root. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["assets/acme.gleam/cover.png"]
         },
@@ -379,7 +379,7 @@
         "sha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$",
-          "description": "SHA-256 of the file's bytes; Orca refuses bytes that differ.",
+          "description": "SHA-256 of the file's bytes; Manta refuses bytes that differ.",
           "x-orca-since": "1.4.245"
         },
         "width": {
@@ -485,7 +485,7 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 160,
-          "description": "What the item is called in Orca.",
+          "description": "What the item is called in Manta.",
           "x-orca-since": "1.4.245",
           "examples": ["Dusk"]
         },
@@ -498,7 +498,7 @@
         }
       },
       "required": ["kind", "name"],
-      "description": "One thing the release adds to Orca."
+      "description": "One thing the release adds to Manta."
     }
   }
 }

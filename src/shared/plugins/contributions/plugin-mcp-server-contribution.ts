@@ -28,7 +28,7 @@ export const pluginMcpServerContributionSchema = z
       .regex(BOT_TOOL_NAME_PATTERN)
       .meta(
         pluginFieldDoc(
-          'Server name agents see, unique in this plugin: letters, digits, `-` and `_`, at most 64.',
+          'Server name agents see, unique in this extension: letters, digits, `-` and `_`, at most 64.',
           SINCE,
           ['datadog']
         )
@@ -64,7 +64,7 @@ export const pluginMcpServerContributionSchema = z
   })
   .meta({
     id: 'McpServerContribution',
-    description: 'An MCP server Orca offers to the agents it launches, beside the user’s own.'
+    description: 'An MCP server Manta offers to the agents it launches, beside the user’s own.'
   })
 
 export type PluginMcpServerContribution = z.infer<typeof pluginMcpServerContributionSchema>

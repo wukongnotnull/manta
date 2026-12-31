@@ -11,29 +11,29 @@ Add `"$schema": "https://raw.githubusercontent.com/wukongnotnull/manta/main/docs
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `$schema` | string | no | 1.4.245 | JSON Schema URL for editor completion. Ignored by Orca. |
-| `manifestVersion` | `2` | yes | 1.4.245 | Manifest format. Use 2 for new plugins. |
-| `execution` | `"data"` \| `"declarative"` \| `"sandboxed-ui"` \| `"trusted-worker"` | yes | 1.4.245 | Most authority the plugin needs, least first: `data` (themes, syntaxes, translations), `declarative` (commands, shortcuts, recipes), `sandboxed-ui` (panels), `trusted-worker` (`main`, events and hooks). Contributions beyond it fail validation. Example: `"data"` |
-| `id` | string | yes | 1.4.160 | Plugin id, kebab-case. The install identity is `<publisher>.<id>`, where Orca derives the publisher from the repository owner. The reserved names `constructor` and `prototype` are refused. Example: `"gleam-syntax"` |
-| `publisher` | string | no | 1.4.160 | Deprecated: leave it out. Orca derives the publisher from where the plugin comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (`acme` for `github.com/acme/gleam-syntax`), and `local` for a folder. A value here is ignored for catalog and Git installs. Reserved owners (`stablyai`, `official`, `anthropic`, `openai`, `github` and any starting `orca`) and ids starting `orca-` install only from Orca's official catalog. Example: `"acme"` |
+| `$schema` | string | no | 1.4.245 | JSON Schema URL for editor completion. Ignored by Manta. |
+| `manifestVersion` | `2` | yes | 1.4.245 | Manifest format. Use 2 for new extensions. |
+| `execution` | `"data"` \| `"declarative"` \| `"sandboxed-ui"` \| `"trusted-worker"` | yes | 1.4.245 | Most authority the extension needs, least first: `data` (themes, syntaxes, translations), `declarative` (commands, shortcuts, recipes), `sandboxed-ui` (panels), `trusted-worker` (`main`, events and hooks). Contributions beyond it fail validation. Example: `"data"` |
+| `id` | string | yes | 1.4.160 | Extension id, kebab-case. The install identity is `<publisher>.<id>`, where Manta derives the publisher from the repository owner. The reserved names `constructor` and `prototype` are refused. Example: `"gleam-syntax"` |
+| `publisher` | string | no | 1.4.160 | Deprecated: leave it out. Manta derives the publisher from where the extension comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (`acme` for `github.com/acme/gleam-syntax`), and `local` for a folder. A value here is ignored for catalog and Git installs. Reserved owners (`stablyai`, `official`, `anthropic`, `openai`, `github` and any starting `orca`) and ids starting `orca-` install only from Manta's official catalog. Example: `"acme"` |
 | `name` | string | yes | 1.4.160 | Display name. Example: `"Gleam"` |
-| `version` | string | yes | 1.4.160 | Plugin version, semver. Example: `"1.2.0"` |
-| `description` | string | no | 1.4.160 | One or two sentences shown in the plugin list. |
-| `author` | object | no | 1.4.160 | Who maintains the plugin. |
+| `version` | string | yes | 1.4.160 | Extension version, semver. Example: `"1.2.0"` |
+| `description` | string | no | 1.4.160 | One or two sentences shown in the extension list. |
+| `author` | object | no | 1.4.160 | Who maintains the extension. |
 | `author.name` | string | yes | 1.4.160 | Author or organization name. Example: `"Acme"` |
 | `author.url` | string | no | 1.4.160 | Author homepage. Example: `"https://example.com"` |
-| `repository` | string | no | 1.4.160 | Source repository URL. Example: `"https://github.com/acme/orca-gleam-syntax"` |
+| `repository` | string | no | 1.4.160 | Source repository URL. Example: `"https://github.com/acme/manta-gleam-syntax"` |
 | `license` | string | no | 1.4.245 | SPDX license expression. Example: `"MIT"` |
 | `homepage` | string | no | 1.4.245 | Project homepage, https only. Example: `"https://example.com/gleam"` |
-| `icon` | string | no | 1.4.160 | Square image shown beside the plugin name. PNG, WEBP, static, at least 128×128, square, at most 256 KB. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"assets/icon.png"` |
-| `engines` | object | yes | 1.4.160 | Host versions this plugin supports. Older hosts refuse to load it. |
+| `icon` | string | no | 1.4.160 | Square image shown beside the extension name. PNG, WEBP, static, at least 128×128, square, at most 256 KB. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"assets/icon.png"` |
+| `engines` | object | yes | 1.4.160 | Host versions this extension supports. Older hosts refuse to load it. |
 | `engines.manta` | string | yes | 1.4.160 | Oldest Manta release this extension runs on, as `>=x.y.z`. Example: `">=0.3.15"` |
-| `main` | string | no | 1.4.160 | Node entry run in an out-of-process plugin worker: a `.js`/`.mjs` module, or a `.ts`/`.mts` module that Orca transpiles when it loads. Requires the `trusted-worker` execution profile, and is required by it, by `contributes.events`, by `contributes.hooks` and by any command without an `action`. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"dist/main.mjs"` |
-| `contributes` | object | no | 1.4.160 | What the plugin adds to Orca. Every point defaults to empty. |
+| `main` | string | no | 1.4.160 | Node entry run in an out-of-process extension worker: a `.js`/`.mjs` module, or a `.ts`/`.mts` module that Manta transpiles when it loads. Requires the `trusted-worker` execution profile, and is required by it, by `contributes.events`, by `contributes.hooks` and by any command without an `action`. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"dist/main.mjs"` |
+| `contributes` | object | no | 1.4.160 | What the extension adds to Manta. Every point defaults to empty. |
 | `contributes.panels` | [PanelContribution](#panelcontribution)[] | no | 1.4.160 | Sidebar panels. At most 64. |
 | `contributes.commands` | [CommandContribution](#commandcontribution)[] | no | 1.4.160 | Command palette entries. At most 256. |
-| `contributes.events` | [EventContribution](#eventcontribution)[] | no | 1.4.160 | Events delivered to the plugin worker. At most 5. |
-| `contributes.hooks` | [HookContribution](#hookcontribution)[] | no | 1.4.248 | Hooks the worker runs before or after Orca acts; Orca waits only on plugins that list one. At most 8. |
+| `contributes.events` | [EventContribution](#eventcontribution)[] | no | 1.4.160 | Events delivered to the extension worker. At most 5. |
+| `contributes.hooks` | [HookContribution](#hookcontribution)[] | no | 1.4.248 | Hooks the worker runs before or after Manta acts; Manta waits only on extensions that list one. At most 8. |
 | `contributes.languagePacks` | [LanguagePackContribution](#languagepackcontribution)[] | no | 1.4.160 | Interface translations. At most 16. |
 | `contributes.keybindings` | [KeybindingContribution](#keybindingcontribution)[] | no | 1.4.160 | Keyboard shortcuts for contributed commands. At most 256. |
 | `contributes.vmRecipes` | [VmRecipeContribution](#vmrecipecontribution)[] | no | 1.4.160 | Virtual machine environment recipes. At most 64. |
@@ -44,20 +44,20 @@ Add `"$schema": "https://raw.githubusercontent.com/wukongnotnull/manta/main/docs
 | `contributes.syntaxes` | [SyntaxContribution](#syntaxcontribution)[] | no | 1.4.245 | Syntax highlighting for editor languages. At most 16. |
 | `contributes.customEditors` | [CustomEditorContribution](#customeditorcontribution)[] | no | 1.4.245 | Editors that open files of given types in the editor tab. At most 16. |
 | `contributes.newFiles` | [NewFileContribution](#newfilecontribution)[] | no | 1.4.245 | Untitled files the user can create from the + menu and the command palette. At most 16. |
-| `contributes.settings` | [SettingContribution](#settingcontribution)[] | no | 1.4.246 | Settings Orca shows under the plugin in Settings; code reads them with `settings.get` (`settings:own`). At most 64. |
-| `contributes.statusBarItems` | [StatusBarItemContribution](#statusbaritemcontribution)[] | no | 1.4.248 | Items in the status bar; pressing one runs its `command`, and a worker changes them with `statusBar.update`. With `main`, the worker runs for as long as the plugin is enabled. At most 8. |
-| `contributes.mcpServers` | [McpServerContribution](#mcpservercontribution)[] | no | 1.4.276 | MCP servers Orca offers to the agents it launches on this host, listed under From plugins in Settings → MCP servers. At most 16. |
+| `contributes.settings` | [SettingContribution](#settingcontribution)[] | no | 1.4.246 | Settings Manta shows under the extension in Settings; code reads them with `settings.get` (`settings:own`). At most 64. |
+| `contributes.statusBarItems` | [StatusBarItemContribution](#statusbaritemcontribution)[] | no | 1.4.248 | Items in the status bar; pressing one runs its `command`, and a worker changes them with `statusBar.update`. With `main`, the worker runs for as long as the extension is enabled. At most 8. |
+| `contributes.mcpServers` | [McpServerContribution](#mcpservercontribution)[] | no | 1.4.276 | MCP servers Manta offers to the agents it launches on this host, listed under From extensions in Settings → MCP servers. At most 16. |
 | `contributes.agentHarnesses` | any[] | no | 1.4.245 | Reserved for coding-agent harness definitions; must be empty until their format is defined. |
 | `contributes.skills` | any[] | no | 1.4.245 | Reserved for agent skills; must be empty until their format is defined. |
 | `contributes.taskSources` | any[] | no | 1.4.245 | Reserved for task sources; must be empty until their format is defined. |
 | `contributes.connections` | any[] | no | 1.4.245 | Reserved for account connections; must be empty until their format is defined. |
 | `contributes.sidebarCards` | any[] | no | 1.4.245 | Reserved for sidebar cards; must be empty until their format is defined. |
-| `capabilities` | [Capability](#capability)[] | no | 1.4.160 | Host APIs the plugin asks the user to grant. At most 32. |
-| `cover` | object | no | 1.4.245 | Wide image at the top of the plugin page. |
-| `cover.path` | string | yes | 1.4.245 | Cover image shown on the plugin page, 16:10 recommended (1600×1000). PNG, JPEG, WEBP, static, at least 800×500, at most 1024 KB. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"images/cover.png"` |
+| `capabilities` | [Capability](#capability)[] | no | 1.4.160 | Host APIs the extension asks the user to grant. At most 32. |
+| `cover` | object | no | 1.4.245 | Wide image at the top of the extension page. |
+| `cover.path` | string | yes | 1.4.245 | Cover image shown on the extension page, 16:10 recommended (1600×1000). PNG, JPEG, WEBP, static, at least 800×500, at most 1024 KB. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"images/cover.png"` |
 | `cover.alt` | string | yes | 1.4.245 | What the image shows, for screen readers. Required. Example: `"The Dusk theme on a terminal"` |
-| `screenshots` | [Screenshot](#screenshot)[] | no | 1.4.245 | Screenshots for the plugin page, at most 6. All images together may be at most 8 MB. |
-| `pluginApi` | `1` | no | 1.4.160 | Major version of the plugin host API this plugin targets. Optional (defaults to 1), and refused on `data` and `declarative` plugins, which never call it. |
+| `screenshots` | [Screenshot](#screenshot)[] | no | 1.4.245 | Screenshots for the extension page, at most 6. All images together may be at most 8 MB. |
+| `pluginApi` | `1` | no | 1.4.160 | Major version of the extension host API this extension targets. Optional (defaults to 1), and refused on `data` and `declarative` extensions, which never call it. |
 
 ## PanelContribution
 
@@ -65,12 +65,12 @@ A sidebar panel. Requires the `sandboxed-ui` execution profile or higher.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes | 1.4.160 | Panel id, unique among this plugin's panels. The reserved names `constructor` and `prototype` are refused. Example: `"dashboard"` |
+| `id` | string | yes | 1.4.160 | Panel id, unique among this extension's panels. The reserved names `constructor` and `prototype` are refused. Example: `"dashboard"` |
 | `title` | string | yes | 1.4.160 | Title shown on the panel tab and its tooltip. Example: `"Dashboard"` |
-| `icon` | `"activity"` \| `"bar-chart-3"` \| `"bell"` \| `"blocks"` \| `"book"` \| `"bot"` \| `"bug"` \| `"calendar"` \| `"cloud"` \| `"code"` \| `"database"` \| `"file-text"` \| `"flag"` \| `"folder"` \| `"gauge"` \| `"globe"` \| `"hammer"` \| `"layers"` \| `"lightbulb"` \| `"package"` \| `"plug"` \| `"puzzle"` \| `"rocket"` \| `"star"` \| `"terminal"` \| `"wrench"` \| `"zap"` \| `"add"` \| `"remove"` \| `"delete"` \| `"edit"` \| `"refresh"` \| `"search"` \| `"settings"` \| `"check"` \| `"close"` \| `"info"` \| `"warning"` \| `"error"` \| `"open-external"` \| `"copy"` \| `"download"` \| `"upload"` \| `"play"` \| `"pause"` \| `"stop"` \| `"more"` \| `"expand"` \| `"collapse"` \| `"next"` \| `"filter"` \| `"branch"` \| `"file"` \| `"agent"` \| `"link"` \| object | no | 1.4.160 | Icon shown in the right-sidebar activity bar. Defaults to `puzzle`. Either a built-in name, or (manifest format 2) an object with inline SVG path data that Orca draws in the theme color: `path` (required; up to 4096 characters of SVG path data starting with `M`, separated only by spaces, tabs, line breaks and commas), `viewBox` (`"0 0 W H"`, W and H from 1 to 1024; default `"0 0 24 24"`) and `mode` (`stroke`, the default, draws a 2-unit outline with round caps and joins like Lucide, which assumes a viewBox of about 24, so validation warns when W or H is above 48; `fill` fills the shape). Unknown keys are refused. SVG files are not supported. In format 2, an object icon that isn't a valid path icon, or a string ending in `.svg`, shows `puzzle` with a warning; any other value (a misspelled name, `null`, an array, a number or a boolean) is a manifest error. Format 1 shows `puzzle` with a warning for any icon that isn't a built-in name. Orca draws a single `<path>`: for an icon made of several `<path>` elements or other shapes (`<circle>`, `<rect>`, `<line>`), convert each shape to path commands and join every `d` into one `path`. Example: `{ "path": "M4 4h16v16H4z", "mode": "stroke" }`. Example: `"database"` |
-| `entry` | string | yes | 1.4.160 | What the panel runs: an HTML page for `ui: "html"`, a `.js`/`.mjs` module for `ui: "components"`. Either may instead be a `.ts`/`.tsx`/`.mts`/`.jsx` file, which Orca transpiles when it loads (an `html` panel then gets a generated page around it). It is trusted code: install panels you trust. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"dist/panel.html"` |
-| `ui` | `"html"` \| `"components"` | no | 1.4.246 | How the panel draws its UI. `html` (default) shows `entry` as a web page in an isolated frame; `components` runs `entry` as a hidden module and Orca draws the component tree it returns with its own controls. Example: `"components"` |
-| `whenHidden` | `"close"` \| `"keep"` | no | 1.4.291 | What happens to the panel page while it is hidden (another sidebar tab is picked, or the sidebar is closed). `close` (default) closes the page; it loads again when the panel is shown. `keep` keeps the page running, so it comes back without reloading, with its scroll position and inputs. Only `html` panels keep a page: a `components` panel ignores `keep`, with a warning. `keep` is a hint, not a promise: Orca keeps only a few hidden pages and still closes one to make room for another, after it stays hidden for a long time, or when the plugin changes, is disabled or its page crashes. A closed page gets no notice, so save as you go. Do not rely on `document.visibilityState`, `visibilitychange` or slowed timers to learn that the panel is hidden: a kept page may see none of them and keep running at full speed, so keep its background work light. A kept page holds its memory the whole time, so use `keep` only when a reload loses something people care about. Example: `"keep"` |
+| `icon` | `"activity"` \| `"bar-chart-3"` \| `"bell"` \| `"blocks"` \| `"book"` \| `"bot"` \| `"bug"` \| `"calendar"` \| `"cloud"` \| `"code"` \| `"database"` \| `"file-text"` \| `"flag"` \| `"folder"` \| `"gauge"` \| `"globe"` \| `"hammer"` \| `"layers"` \| `"lightbulb"` \| `"package"` \| `"plug"` \| `"puzzle"` \| `"rocket"` \| `"star"` \| `"terminal"` \| `"wrench"` \| `"zap"` \| `"add"` \| `"remove"` \| `"delete"` \| `"edit"` \| `"refresh"` \| `"search"` \| `"settings"` \| `"check"` \| `"close"` \| `"info"` \| `"warning"` \| `"error"` \| `"open-external"` \| `"copy"` \| `"download"` \| `"upload"` \| `"play"` \| `"pause"` \| `"stop"` \| `"more"` \| `"expand"` \| `"collapse"` \| `"next"` \| `"filter"` \| `"branch"` \| `"file"` \| `"agent"` \| `"link"` \| object | no | 1.4.160 | Icon shown in the right-sidebar activity bar. Defaults to `puzzle`. Either a built-in name, or (manifest format 2) an object with inline SVG path data that Manta draws in the theme color: `path` (required; up to 4096 characters of SVG path data starting with `M`, separated only by spaces, tabs, line breaks and commas), `viewBox` (`"0 0 W H"`, W and H from 1 to 1024; default `"0 0 24 24"`) and `mode` (`stroke`, the default, draws a 2-unit outline with round caps and joins like Lucide, which assumes a viewBox of about 24, so validation warns when W or H is above 48; `fill` fills the shape). Unknown keys are refused. SVG files are not supported. In format 2, an object icon that isn't a valid path icon, or a string ending in `.svg`, shows `puzzle` with a warning; any other value (a misspelled name, `null`, an array, a number or a boolean) is a manifest error. Format 1 shows `puzzle` with a warning for any icon that isn't a built-in name. Manta draws a single `<path>`: for an icon made of several `<path>` elements or other shapes (`<circle>`, `<rect>`, `<line>`), convert each shape to path commands and join every `d` into one `path`. Example: `{ "path": "M4 4h16v16H4z", "mode": "stroke" }`. Example: `"database"` |
+| `entry` | string | yes | 1.4.160 | What the panel runs: an HTML page for `ui: "html"`, a `.js`/`.mjs` module for `ui: "components"`. Either may instead be a `.ts`/`.tsx`/`.mts`/`.jsx` file, which Manta transpiles when it loads (an `html` panel then gets a generated page around it). It is trusted code: install panels you trust. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"dist/panel.html"` |
+| `ui` | `"html"` \| `"components"` | no | 1.4.246 | How the panel draws its UI. `html` (default) shows `entry` as a web page in an isolated frame; `components` runs `entry` as a hidden module and Manta draws the component tree it returns with its own controls. Example: `"components"` |
+| `whenHidden` | `"close"` \| `"keep"` | no | 1.4.291 | What happens to the panel page while it is hidden (another sidebar tab is picked, or the sidebar is closed). `close` (default) closes the page; it loads again when the panel is shown. `keep` keeps the page running, so it comes back without reloading, with its scroll position and inputs. Only `html` panels keep a page: a `components` panel ignores `keep`, with a warning. `keep` is a hint, not a promise: Manta keeps only a few hidden pages and still closes one to make room for another, after it stays hidden for a long time, or when the extension changes, is disabled or its page crashes. A closed page gets no notice, so save as you go. Do not rely on `document.visibilityState`, `visibilitychange` or slowed timers to learn that the panel is hidden: a kept page may see none of them and keep running at full speed, so keep its background work light. A kept page holds its memory the whole time, so use `keep` only when a reload loses something people care about. Example: `"keep"` |
 
 ## CommandContribution
 
@@ -78,11 +78,11 @@ A command palette entry. Requires the `declarative` execution profile or higher.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes | 1.4.160 | Command id, unique among this plugin's commands. Dotted namespaces are allowed. Example: `"jupyter.restartKernel"` |
+| `id` | string | yes | 1.4.160 | Command id, unique among this extension's commands. Dotted namespaces are allowed. Example: `"jupyter.restartKernel"` |
 | `title` | string | yes | 1.4.160 | Title shown in the command palette. Example: `"Restart kernel"` |
 | `when` | `"global"` \| `"workspace"` | no | 1.4.160 | Where the command is available. `workspace` hides it when no workspace is active. Defaults to `global`. |
-| `action` | `"worktree.history.back"` \| `"worktree.history.forward"` \| `"sidebar.left.toggle"` \| `"sidebar.sleepingWorkspaces.toggle"` \| `"floatingWorkspace.maximize"` \| `"tab.rename"` \| `"workspace.rename"` \| `"workspace.openBoard"` \| `"view.tasks"` \| `"sidebar.right.toggle"` \| `"sidebar.explorer.toggle"` \| `"sidebar.search.toggle"` \| `"sidebar.sourceControl.toggle"` \| `"sidebar.checks.toggle"` \| `"sidebar.ports.toggle"` | no | 1.4.160 | Built-in Orca action this command runs. A command with an action is declarative and never starts the plugin worker; one without needs `main`. Example: `"view.tasks"` |
-| `replaces` | `"worktree.history.back"` \| `"worktree.history.forward"` \| `"sidebar.left.toggle"` \| `"sidebar.sleepingWorkspaces.toggle"` \| `"floatingWorkspace.maximize"` \| `"tab.rename"` \| `"workspace.rename"` \| `"workspace.openBoard"` \| `"view.tasks"` \| `"sidebar.right.toggle"` \| `"sidebar.explorer.toggle"` \| `"sidebar.search.toggle"` \| `"sidebar.sourceControl.toggle"` \| `"sidebar.checks.toggle"` \| `"sidebar.ports.toggle"` | no | 1.4.248 | Built-in Orca action this worker command runs in place of, from its shortcut, the palette or a menu. To also run Orca’s own, the command calls `commands.run` with the action (`workspace:write`); that never reaches a replacement. If the worker fails or takes over 2 s, Orca runs its own. The person sees it before approving and can turn it off in Settings; when two plugins replace one action, the one installed first does. Example: `"view.tasks"` |
+| `action` | `"worktree.history.back"` \| `"worktree.history.forward"` \| `"sidebar.left.toggle"` \| `"sidebar.sleepingWorkspaces.toggle"` \| `"floatingWorkspace.maximize"` \| `"tab.rename"` \| `"workspace.rename"` \| `"workspace.openBoard"` \| `"view.tasks"` \| `"sidebar.right.toggle"` \| `"sidebar.explorer.toggle"` \| `"sidebar.search.toggle"` \| `"sidebar.sourceControl.toggle"` \| `"sidebar.checks.toggle"` \| `"sidebar.ports.toggle"` | no | 1.4.160 | Built-in Manta action this command runs. A command with an action is declarative and never starts the extension worker; one without needs `main`. Example: `"view.tasks"` |
+| `replaces` | `"worktree.history.back"` \| `"worktree.history.forward"` \| `"sidebar.left.toggle"` \| `"sidebar.sleepingWorkspaces.toggle"` \| `"floatingWorkspace.maximize"` \| `"tab.rename"` \| `"workspace.rename"` \| `"workspace.openBoard"` \| `"view.tasks"` \| `"sidebar.right.toggle"` \| `"sidebar.explorer.toggle"` \| `"sidebar.search.toggle"` \| `"sidebar.sourceControl.toggle"` \| `"sidebar.checks.toggle"` \| `"sidebar.ports.toggle"` | no | 1.4.248 | Built-in Manta action this worker command runs in place of, from its shortcut, the palette or a menu. To also run Manta’s own, the command calls `commands.run` with the action (`workspace:write`); that never reaches a replacement. If the worker fails or takes over 2 s, Manta runs its own. The person sees it before approving and can turn it off in Settings; when two extensions replace one action, the one installed first does. Example: `"view.tasks"` |
 
 ## EventContribution
 
@@ -90,16 +90,16 @@ An event subscription. Requires `main`, the `trusted-worker` execution profile a
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `on` | `"workspace.created"` \| `"workspace.removed"` \| `"agent.status.changed"` \| `"workspace.changed"` \| `"editor.typography.changed"` | yes | 1.4.160 | Event delivered to the plugin worker. |
+| `on` | `"workspace.created"` \| `"workspace.removed"` \| `"agent.status.changed"` \| `"workspace.changed"` \| `"editor.typography.changed"` | yes | 1.4.160 | Event delivered to the extension worker. |
 
 ## HookContribution
 
-A hook Orca runs through the worker before (or after) it acts. Requires `main` and the `trusted-worker` execution profile.
+A hook Manta runs through the worker before (or after) it acts. Requires `main` and the `trusted-worker` execution profile.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
 | `event` | `"terminal.send"` \| `"workspace.create.before"` \| `"workspace.create.after"` \| `"agent.launch.before"` \| `"agent.prompt.before"` \| `"agent.tool.before"` \| `"agent.tool.after"` \| `"editor.save.before"` | yes | 1.4.248 | Hook the worker handles with `orca.hooks.on`. |
-| `onError` | `"pass"` \| `"deny"` | no | 1.4.248 | What Orca does when this plugin's hook throws, times out, crashes or does not start: `pass` (the default) carries on as if it passed; `deny` refuses the action, naming the plugin, so a guard fails closed. Ignored for hooks that only observe. |
+| `onError` | `"pass"` \| `"deny"` | no | 1.4.248 | What Manta does when this extension's hook throws, times out, crashes or does not start: `pass` (the default) carries on as if it passed; `deny` refuses the action, naming the extension, so a guard fails closed. Ignored for hooks that only observe. |
 
 ## LanguagePackContribution
 
@@ -107,9 +107,9 @@ An interface translation.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `locale` | string | yes | 1.4.160 | BCP 47 locale the pack translates Orca into. Each locale appears once, ignoring case. Example: `"pt-BR"` |
-| `path` | string | yes | 1.4.160 | JSON file of translated interface strings. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"locales/pt-BR.json"` |
-| `displayName` | string | no | 1.4.245 | Native-language name for the Settings picker. Omitted packs show `{locale} — {pluginKey}`. Example: `"Português (Brasil)"` |
+| `locale` | string | yes | 1.4.160 | BCP 47 locale the pack translates Manta into. Each locale appears once, ignoring case. Example: `"pt-BR"` |
+| `path` | string | yes | 1.4.160 | JSON file of translated interface strings. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"locales/pt-BR.json"` |
+| `displayName` | string | no | 1.4.245 | Native-language name for the Settings picker. Omitted packs show `{locale} — {extensionKey}`. Example: `"Português (Brasil)"` |
 
 ## KeybindingContribution
 
@@ -117,8 +117,8 @@ A keyboard shortcut for a command.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `command` | string | yes | 1.4.160 | Id of a command this plugin contributes in `contributes.commands`. Example: `"jupyter.restartKernel"` |
-| `key` | string | yes | 1.4.160 | Key chord Orca recognizes, such as `Mod+Shift+K`. `Mod` is Cmd on macOS and Ctrl elsewhere. Each chord may be bound once on every platform. Example: `"Mod+Shift+K"` |
+| `command` | string | yes | 1.4.160 | Id of a command this extension contributes in `contributes.commands`. Example: `"jupyter.restartKernel"` |
+| `key` | string | yes | 1.4.160 | Key chord Manta recognizes, such as `Mod+Shift+K`. `Mod` is Cmd on macOS and Ctrl elsewhere. Each chord may be bound once on every platform. Example: `"Mod+Shift+K"` |
 | `when` | `"global"` \| `"workspace"` | no | 1.4.160 | Where the shortcut is active; must match its command's `when`. |
 
 ## VmRecipeContribution
@@ -127,7 +127,7 @@ A virtual machine environment recipe.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `path` | string | yes | 1.4.160 | JSON environment recipe file, listed once. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"recipes/ubuntu.json"` |
+| `path` | string | yes | 1.4.160 | JSON environment recipe file, listed once. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"recipes/ubuntu.json"` |
 
 ## ThemeContribution
 
@@ -135,9 +135,9 @@ A titled theme file.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes | 1.4.245 | Theme id, unique within its family in this plugin. The reserved names `constructor` and `prototype` are refused. Example: `"dusk"` |
+| `id` | string | yes | 1.4.245 | Theme id, unique within its family in this extension. The reserved names `constructor` and `prototype` are refused. Example: `"dusk"` |
 | `title` | string | yes | 1.4.245 | Name shown in the theme picker. Example: `"Dusk"` |
-| `path` | string | yes | 1.4.245 | JSON theme file, at most 16 KiB. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"themes/dusk.json"` |
+| `path` | string | yes | 1.4.245 | JSON theme file, at most 16 KiB. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"themes/dusk.json"` |
 
 ## FontContribution
 
@@ -145,8 +145,8 @@ A font family the user can pick for the terminal, editor or interface. It applie
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `family` | string | yes | 1.4.253 | Family name shown in the font pickers. Orca adds the plugin id, so a plugin font never replaces an installed or built-in font of the same name. Example: `"Geist"` |
-| `faces` | [FontFaceContribution](#fontfacecontribution)[] | yes | 1.4.253 | The family's files, at most 8. All of a plugin's font files together may be at most 8 MB. |
+| `family` | string | yes | 1.4.253 | Family name shown in the font pickers. Manta adds the extension id, so an extension font never replaces an installed or built-in font of the same name. Example: `"Geist"` |
+| `faces` | [FontFaceContribution](#fontfacecontribution)[] | yes | 1.4.253 | The family's files, at most 8. All of an extension's font files together may be at most 8 MB. |
 
 ## FontFaceContribution
 
@@ -154,7 +154,7 @@ One file of a font family.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `path` | string | yes | 1.4.253 | WOFF or WOFF2 file, at most 2 MB; its first bytes must match its extension. TTF, OTF and font collections are refused. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"fonts/Geist-Variable.woff2"` |
+| `path` | string | yes | 1.4.253 | WOFF or WOFF2 file, at most 2 MB; its first bytes must match its extension. TTF, OTF and font collections are refused. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"fonts/Geist-Variable.woff2"` |
 | `weight` | string | no | 1.4.253 | CSS weight this file draws, or a range for a variable font. Defaults to `400`. Example: `"400"` |
 | `style` | `"normal"` \| `"italic"` | no | 1.4.253 | Whether this file is the italic face. Defaults to `normal`. |
 
@@ -164,11 +164,11 @@ Syntax highlighting for one language.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes | 1.4.245 | Language id, unique among this plugin's syntaxes. The reserved names `constructor` and `prototype` are refused. Example: `"gleam"` |
+| `id` | string | yes | 1.4.245 | Language id, unique among this extension's syntaxes. The reserved names `constructor` and `prototype` are refused. Example: `"gleam"` |
 | `title` | string | yes | 1.4.245 | Language name shown in the editor. Example: `"Gleam"` |
-| `scopeName` | string | yes | 1.4.245 | The grammar's root TextMate scope, unique among this plugin's syntaxes. Example: `"source.gleam"` |
-| `path` | string | yes | 1.4.245 | TextMate grammar JSON file. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"syntaxes/gleam.tmLanguage.json"` |
-| `configuration` | string | no | 1.4.245 | Language configuration JSON file: comments, brackets and auto-closing pairs. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"syntaxes/language-configuration.json"` |
+| `scopeName` | string | yes | 1.4.245 | The grammar's root TextMate scope, unique among this extension's syntaxes. Example: `"source.gleam"` |
+| `path` | string | yes | 1.4.245 | TextMate grammar JSON file. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"syntaxes/gleam.tmLanguage.json"` |
+| `configuration` | string | no | 1.4.245 | Language configuration JSON file: comments, brackets and auto-closing pairs. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"syntaxes/language-configuration.json"` |
 | `extensions` | string[] | no | 1.4.245 | File-name suffixes, with the dot, this language opens, ignoring case. A longer suffix such as `.excalidraw.json` wins over a shorter one, and a file named only the suffix never matches. At most 32. Example: `[".gleam"]` |
 | `filenames` | string[] | no | 1.4.245 | Exact file names this language opens, ignoring case; a name beats any extension. Names must be portable: no path separators, `.`, `..` or characters Windows forbids. At most 32. Example: `["gleam.toml"]` |
 
@@ -178,15 +178,15 @@ An editor for the listed files, shown in the editor tab beside Source. It must l
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes | 1.4.245 | Editor id, unique among this plugin's custom editors. The reserved names `constructor` and `prototype` are refused. Example: `"excalidraw"` |
+| `id` | string | yes | 1.4.245 | Editor id, unique among this extension's custom editors. The reserved names `constructor` and `prototype` are refused. Example: `"excalidraw"` |
 | `title` | string | yes | 1.4.245 | Name shown in the editor's view toggle beside Source, and on the tab of a file it opens. Example: `"Excalidraw"` |
-| `icon` | string | no | 1.4.245 | Square image shown on the tab of a file this editor opens. Defaults to the plugin icon. PNG, WEBP, static, at least 128×128, square, at most 256 KB. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"images/editor-icon.png"` |
+| `icon` | string | no | 1.4.245 | Square image shown on the tab of a file this editor opens. Defaults to the extension icon. PNG, WEBP, static, at least 128×128, square, at most 256 KB. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"images/editor-icon.png"` |
 | `extensions` | string[] | no | 1.4.245 | File-name suffixes, with the dot, this editor opens, ignoring case. A longer suffix such as `.excalidraw.json` wins over a shorter one, and a file named only the suffix never matches. At most 32. Example: `[".excalidraw",".excalidraw.json"]` |
 | `filenames` | string[] | no | 1.4.245 | Exact file names this editor opens, ignoring case; a name beats any extension. Names must be portable: no path separators, `.`, `..` or characters Windows forbids. At most 32. Example: `[]` |
-| `entry` | string | yes | 1.4.245 | HTML file rendered inside an editor frame, like a panel, or a `.ts`/`.tsx` module that Orca transpiles and loads in a generated page. It receives the open document and posts edits back; it never gets a file path or file system. It is trusted code: install editors you trust. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"editor/index.html"` |
-| `priority` | `"default"` \| `"option"` | no | 1.4.245 | `default` (the default) opens matching files in this editor; `option` only offers it in the view toggle, so files open in Source. Files Orca opens itself (such as `.json`, `.ts`, `.md`, `.csv`, `.yaml`, lockfiles and `.env` files) always behave as `option`; a longer suffix such as `.sketch.json` is not one of them and opens by default. Example: `"default"` |
+| `entry` | string | yes | 1.4.245 | HTML file rendered inside an editor frame, like a panel, or a `.ts`/`.tsx` module that Manta transpiles and loads in a generated page. It receives the open document and posts edits back; it never gets a file path or file system. It is trusted code: install editors you trust. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"editor/index.html"` |
+| `priority` | `"default"` \| `"option"` | no | 1.4.245 | `default` (the default) opens matching files in this editor; `option` only offers it in the view toggle, so files open in Source. Files Manta opens itself (such as `.json`, `.ts`, `.md`, `.csv`, `.yaml`, lockfiles and `.env` files) always behave as `option`; a longer suffix such as `.sketch.json` is not one of them and opens by default. Example: `"default"` |
 | `contentKind` | `"text"` \| `"bytes"` | no | 1.4.245 | `text` (the default) sends the file as text and accepts full-text edits. `bytes` sends the file's raw bytes, for binary formats such as spreadsheets, and accepts full-byte edits. Example: `"bytes"` |
-| `frame` | `"any"` \| `"isolated"` | no | 1.4.248 | `any` (the default) runs in whatever frame the client gives. `isolated` runs only in the desktop app's isolated frame, never the browser-client fallback: browser clients, and desktop with isolated frames switched off, open the file in Source with a notice that the editor needs the Orca desktop app. Example: `"isolated"` |
+| `frame` | `"any"` \| `"isolated"` | no | 1.4.248 | `any` (the default) runs in whatever frame the client gives. `isolated` runs only in the desktop app's isolated frame, never the browser-client fallback: browser clients, and desktop with isolated frames switched off, open the file in Source with a notice that the editor needs the Manta desktop app. Example: `"isolated"` |
 
 ## NewFileContribution
 
@@ -194,19 +194,19 @@ A kind of untitled file the user can create from the tab bar + menu or the comma
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes | 1.4.245 | New-file id, unique among this plugin's new files. The reserved names `constructor` and `prototype` are refused. Example: `"drawing"` |
+| `id` | string | yes | 1.4.245 | New-file id, unique among this extension's new files. The reserved names `constructor` and `prototype` are refused. Example: `"drawing"` |
 | `title` | string | yes | 1.4.245 | Menu item shown in the tab bar + menu and the command palette. Example: `"New Excalidraw drawing"` |
-| `extension` | string | yes | 1.4.245 | Suffix, with the dot, of the untitled file it creates. The file opens in whatever editor takes that suffix, such as a custom editor from this plugin. Example: `".excalidraw"` |
-| `template` | string | no | 1.4.245 | UTF-8 file copied into the new file, at most 256 KB. Without one the file starts empty. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"templates/empty.excalidraw"` |
-| `icon` | string | no | 1.4.245 | Square image shown beside the menu item. Defaults to the plugin icon. PNG, WEBP, static, at least 128×128, square, at most 256 KB. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"images/editor-icon.png"` |
+| `extension` | string | yes | 1.4.245 | Suffix, with the dot, of the untitled file it creates. The file opens in whatever editor takes that suffix, such as a custom editor from this extension. Example: `".excalidraw"` |
+| `template` | string | no | 1.4.245 | UTF-8 file copied into the new file, at most 256 KB. Without one the file starts empty. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"templates/empty.excalidraw"` |
+| `icon` | string | no | 1.4.245 | Square image shown beside the menu item. Defaults to the extension icon. PNG, WEBP, static, at least 128×128, square, at most 256 KB. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"images/editor-icon.png"` |
 
 ## SettingContribution
 
-A setting shown under the plugin in Settings. Requires the `settings:own` capability, which is also how code reads it.
+A setting shown under the extension in Settings. Requires the `settings:own` capability, which is also how code reads it.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `key` | string | yes | 1.4.246 | Key code reads and writes, unique in this plugin. Example: `"apiUrl"` |
+| `key` | string | yes | 1.4.246 | Key code reads and writes, unique in this extension. Example: `"apiUrl"` |
 | `title` | string | yes | 1.4.246 | Label shown in Settings. Example: `"Server URL"` |
 | `description` | string | no | 1.4.246 | Help text shown under the label. |
 | `type` | `"string"` \| `"number"` \| `"integer"` \| `"boolean"` | yes | 1.4.246 | JSON Schema type of the value. Example: `"string"` |
@@ -225,21 +225,21 @@ An item in the status bar. Requires the `declarative` profile; a `trusted-worker
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `id` | string | yes | 1.4.248 | Item id, unique among this plugin's status bar items; `statusBar.update` names it. Example: `"blocked-count"` |
+| `id` | string | yes | 1.4.248 | Item id, unique among this extension's status bar items; `statusBar.update` names it. Example: `"blocked-count"` |
 | `text` | string | no | 1.4.248 | Short label shown in the status bar. Example: `"3 blocked"` |
 | `icon` | `"activity"` \| `"bar-chart-3"` \| `"bell"` \| `"blocks"` \| `"book"` \| `"bot"` \| `"bug"` \| `"calendar"` \| `"cloud"` \| `"code"` \| `"database"` \| `"file-text"` \| `"flag"` \| `"folder"` \| `"gauge"` \| `"globe"` \| `"hammer"` \| `"layers"` \| `"lightbulb"` \| `"package"` \| `"plug"` \| `"puzzle"` \| `"rocket"` \| `"star"` \| `"terminal"` \| `"wrench"` \| `"zap"` \| `"add"` \| `"remove"` \| `"delete"` \| `"edit"` \| `"refresh"` \| `"search"` \| `"settings"` \| `"check"` \| `"close"` \| `"info"` \| `"warning"` \| `"error"` \| `"open-external"` \| `"copy"` \| `"download"` \| `"upload"` \| `"play"` \| `"pause"` \| `"stop"` \| `"more"` \| `"expand"` \| `"collapse"` \| `"next"` \| `"filter"` \| `"branch"` \| `"file"` \| `"agent"` \| `"link"` | no | 1.4.248 | Icon shown before the text, from the panel icon set. Example: `"bell"` |
 | `tone` | `"neutral"` \| `"accent"` \| `"success"` \| `"warning"` \| `"danger"` | no | 1.4.248 | Colour of the item. Defaults to `neutral`. Example: `"warning"` |
-| `tooltip` | string | no | 1.4.248 | Shown on hover. Defaults to the plugin name. |
+| `tooltip` | string | no | 1.4.248 | Shown on hover. Defaults to the extension name. |
 | `alignment` | `"left"` \| `"right"` | no | 1.4.300 | Side of the status bar the item appears on. Defaults to `right`. Example: `"left"` |
-| `command` | string | no | 1.4.248 | Id of a command this plugin contributes in `contributes.commands`, run when the item is pressed. Example: `"guard.showLog"` |
+| `command` | string | no | 1.4.248 | Id of a command this extension contributes in `contributes.commands`, run when the item is pressed. Example: `"guard.showLog"` |
 
 ## McpServerContribution
 
-An MCP server Orca offers to the agents it launches, beside the user’s own.
+An MCP server Manta offers to the agents it launches, beside the user’s own.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `name` | string | yes | 1.4.276 | Server name agents see, unique in this plugin: letters, digits, `-` and `_`, at most 64. Example: `"datadog"` |
+| `name` | string | yes | 1.4.276 | Server name agents see, unique in this extension: letters, digits, `-` and `_`, at most 64. Example: `"datadog"` |
 | `url` | string | no | 1.4.276 | Streamable HTTP address of a remote server. Give either `url` or `command`. Example: `"https://mcp.datadoghq.com/mcp"` |
 | `command` | string | no | 1.4.276 | Executable that starts a local (stdio) server. Example: `"npx"` |
 | `args` | string[] | no | 1.4.276 | Arguments for `command`. Example: `["-y","@acme/mcp-server"]` |
@@ -247,7 +247,7 @@ An MCP server Orca offers to the agents it launches, beside the user’s own.
 
 ## Capability
 
-A host API the plugin may call once the user consents.
+A host API the extension may call once the user consents.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
@@ -255,39 +255,39 @@ A host API the plugin may call once the user consents.
 
 ## Screenshot
 
-One screenshot of the plugin in use.
+One screenshot of the extension in use.
 
 | Field | Type | Required | Since | Description |
 | --- | --- | --- | --- | --- |
-| `path` | string | yes | 1.4.245 | Screenshot, 16:10 recommended (up to 2560×1600). PNG, JPEG, WEBP, static, at least 1280×800, at most 1536 KB. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused. Example: `"images/editor.png"` |
+| `path` | string | yes | 1.4.245 | Screenshot, 16:10 recommended (up to 2560×1600). PNG, JPEG, WEBP, static, at least 1280×800, at most 1536 KB. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"images/editor.png"` |
 | `alt` | string | yes | 1.4.245 | What the image shows, for screen readers. Required. Example: `"The Dusk theme on a terminal"` |
 | `caption` | string | no | 1.4.245 | Short caption under the screenshot. Example: `"Gleam in the editor"` |
-| `theme` | `"light"` \| `"dark"` | no | 1.4.245 | Show this screenshot only with a light or dark Orca theme. |
+| `theme` | `"light"` \| `"dark"` | no | 1.4.245 | Show this screenshot only with a light or dark Manta theme. |
 
 ## Versions and compatibility
 
-- **What runs is strict.** Orca refuses a manifest with any key it does not know, at every level, so an older Orca never silently ignores something a plugin relies on.
+- **What runs is strict.** Manta refuses a manifest with any key it does not know, at every level, so an older Manta never silently ignores something an extension relies on.
 - **`engines.manta` is the only version gate.** Declare the oldest Manta release the extension supports, such as `>=0.3.15`. Every field in this reference works from that baseline; the `Since` column records upstream Orca releases and does not constrain `engines.manta`. An older Manta reports "requires Manta >=X (this is Y)".
-- **`pluginApi` is optional.** It names the major version of the host API ([reference](plugin-host-api.md)), which only grows within major 1; Orca refuses a major it does not implement. Only `sandboxed-ui` and `trusted-worker` plugins call that API, so `data` and `declarative` plugins must leave it out.
-- **`terminal:send` needs `trusted-worker`.** Panels get no host method that types into a terminal, so Orca refuses the capability on any other profile instead of asking the user to grant something the plugin can never use.
+- **`pluginApi` is optional.** It names the major version of the host API ([reference](plugin-host-api.md)), which only grows within major 1; Manta refuses a major it does not implement. Only `sandboxed-ui` and `trusted-worker` extensions call that API, so `data` and `declarative` extensions must leave it out.
+- **`terminal:send` needs `trusted-worker`.** Panels get no host method that types into a terminal, so Manta refuses the capability on any other profile instead of asking the user to grant something the extension can never use.
 - **New fields, contribution points and values are additive.** They arrive with a `Since` version; nothing else changes. `manifestVersion` rises only if an existing field changes meaning.
 - **Deprecation.** A field to be removed is marked deprecated here and keeps working for at least one release; it is removed only together with a higher `engines.manta` requirement, and its name is never reused.
-- **Reserved contribution points.** `contributes.agentHarnesses`, `skills`, `taskSources`, `connections` and `sidebarCards` are held for planned features and must stay empty until their format is defined. Each will arrive as an additive point with its own `Since`, without a new manifest format. `skills` keeps the meaning agent-plugin formats such as Claude Code's give it; `agents` stays unclaimed because those formats use it for subagent files.
+- **Reserved contribution points.** `contributes.agentHarnesses`, `skills`, `taskSources`, `connections` and `sidebarCards` are held for planned features and must stay empty until their format is defined. Each will arrive as an additive point with its own `Since`, without a new manifest format. `skills` keeps the meaning coding-agent skill formats such as Claude Code's give it; `agents` stays unclaimed because those formats use it for subagent files.
 
 ## Planned contribution points
 
-Each reserved point is planned as declared data that Orca renders and enforces, never arbitrary plugin UI. The intended shapes, which may still change:
+Each reserved point is planned as declared data that Manta renders and enforces, never arbitrary extension UI. The intended shapes, which may still change:
 
 - `taskSources`: Issue and task providers such as Asana, Linear or Jira, declared as data that a worker fills with tasks.
-- `connections`: Account providers with a host-run sign-in, so a plugin never handles credentials itself.
+- `connections`: Account providers with a host-run sign-in, so an extension never handles credentials itself.
 - `agentHarnesses`: New coding-agent harnesses described as data: how to launch them and read their status.
 - `sidebarCards`: Declarative left-sidebar cards with fixed layouts whose values a worker updates.
-- `skills`: Agent skills shipped as files that Orca installs for the agents it launches.
+- `skills`: Agent skills shipped as files that Manta installs for the agents it launches.
 
 ## Legacy format 1
 
-Orca still loads `"manifestVersion": 1` manifests (read since 1.4.160), but new plugins should use format 2. Format 1 differs in three ways:
+Manta still loads `"manifestVersion": 1` manifests (read since 1.4.160), but new extensions should use format 2. Format 1 differs in three ways:
 
-- It has no `execution` field. Orca derives the least profile that can run what the manifest declares.
+- It has no `execution` field. Manta derives the least profile that can run what the manifest declares.
 - Unknown top-level keys are ignored instead of rejected.
 - The published JSON Schema does not describe it, so editors offer no completion for it.

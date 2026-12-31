@@ -32,7 +32,7 @@ export const pluginStatusBarItemDisplayFields = {
     .meta(pluginFieldDoc('Colour of the item. Defaults to `neutral`.', SINCE, ['warning'])),
   tooltip: safePluginDisplayText(z.string().max(PLUGIN_STATUS_BAR_TOOLTIP_MAX_LENGTH))
     .optional()
-    .meta(pluginFieldDoc('Shown on hover. Defaults to the plugin name.', SINCE))
+    .meta(pluginFieldDoc('Shown on hover. Defaults to the extension name.', SINCE))
 }
 
 export const pluginStatusBarItemContributionSchema = lazyZodSchema(() =>
@@ -40,7 +40,7 @@ export const pluginStatusBarItemContributionSchema = lazyZodSchema(() =>
     .object({
       id: pluginIdSchema.meta(
         pluginFieldDoc(
-          "Item id, unique among this plugin's status bar items; `statusBar.update` names it.",
+          "Item id, unique among this extension's status bar items; `statusBar.update` names it.",
           SINCE,
           ['blocked-count']
         )
@@ -60,7 +60,7 @@ export const pluginStatusBarItemContributionSchema = lazyZodSchema(() =>
         .optional()
         .meta(
           pluginFieldDoc(
-            'Id of a command this plugin contributes in `contributes.commands`, run when the item is pressed.',
+            'Id of a command this extension contributes in `contributes.commands`, run when the item is pressed.',
             SINCE,
             ['guard.showLog']
           )

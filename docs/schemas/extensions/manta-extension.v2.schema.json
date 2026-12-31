@@ -6,7 +6,7 @@
   "type": "object",
   "properties": {
     "$schema": {
-      "description": "JSON Schema URL for editor completion. Ignored by Orca.",
+      "description": "JSON Schema URL for editor completion. Ignored by Manta.",
       "x-orca-since": "1.4.245",
       "type": "string",
       "maxLength": 2048
@@ -14,13 +14,13 @@
     "manifestVersion": {
       "type": "number",
       "const": 2,
-      "description": "Manifest format. Use 2 for new plugins.",
+      "description": "Manifest format. Use 2 for new extensions.",
       "x-orca-since": "1.4.245"
     },
     "execution": {
       "type": "string",
       "enum": ["data", "declarative", "sandboxed-ui", "trusted-worker"],
-      "description": "Most authority the plugin needs, least first: `data` (themes, syntaxes, translations), `declarative` (commands, shortcuts, recipes), `sandboxed-ui` (panels), `trusted-worker` (`main`, events and hooks). Contributions beyond it fail validation.",
+      "description": "Most authority the extension needs, least first: `data` (themes, syntaxes, translations), `declarative` (commands, shortcuts, recipes), `sandboxed-ui` (panels), `trusted-worker` (`main`, events and hooks). Contributions beyond it fail validation.",
       "x-orca-since": "1.4.245",
       "examples": ["data"]
     },
@@ -28,13 +28,13 @@
       "type": "string",
       "maxLength": 64,
       "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-      "description": "Plugin id, kebab-case. The install identity is `<publisher>.<id>`, where Orca derives the publisher from the repository owner. The reserved names `constructor` and `prototype` are refused.",
+      "description": "Extension id, kebab-case. The install identity is `<publisher>.<id>`, where Manta derives the publisher from the repository owner. The reserved names `constructor` and `prototype` are refused.",
       "x-orca-since": "1.4.160",
       "examples": ["gleam-syntax"]
     },
     "publisher": {
       "deprecated": true,
-      "description": "Deprecated: leave it out. Orca derives the publisher from where the plugin comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (`acme` for `github.com/acme/gleam-syntax`), and `local` for a folder. A value here is ignored for catalog and Git installs. Reserved owners (`stablyai`, `official`, `anthropic`, `openai`, `github` and any starting `orca`) and ids starting `orca-` install only from Orca's official catalog.",
+      "description": "Deprecated: leave it out. Manta derives the publisher from where the extension comes from, the way a Go module is named by its repository path: the repository owner for the official and community catalogs and for Git URL installs (`acme` for `github.com/acme/gleam-syntax`), and `local` for a folder. A value here is ignored for catalog and Git installs. Reserved owners (`stablyai`, `official`, `anthropic`, `openai`, `github` and any starting `orca`) and ids starting `orca-` install only from Manta's official catalog.",
       "x-orca-since": "1.4.160",
       "examples": ["acme"],
       "type": "string",
@@ -52,18 +52,18 @@
     "version": {
       "type": "string",
       "pattern": "^(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|\\d*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$",
-      "description": "Plugin version, semver.",
+      "description": "Extension version, semver.",
       "x-orca-since": "1.4.160",
       "examples": ["1.2.0"]
     },
     "description": {
-      "description": "One or two sentences shown in the plugin list.",
+      "description": "One or two sentences shown in the extension list.",
       "x-orca-since": "1.4.160",
       "type": "string",
       "maxLength": 4096
     },
     "author": {
-      "description": "Who maintains the plugin.",
+      "description": "Who maintains the extension.",
       "x-orca-since": "1.4.160",
       "type": "object",
       "properties": {
@@ -89,7 +89,7 @@
     "repository": {
       "description": "Source repository URL.",
       "x-orca-since": "1.4.160",
-      "examples": ["https://github.com/acme/orca-gleam-syntax"],
+      "examples": ["https://github.com/acme/manta-gleam-syntax"],
       "type": "string",
       "maxLength": 2048
     },
@@ -110,7 +110,7 @@
       "pattern": "^https:\\/\\/\\S+$"
     },
     "icon": {
-      "description": "Square image shown beside the plugin name. PNG, WEBP, static, at least 128×128, square, at most 256 KB. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+      "description": "Square image shown beside the extension name. PNG, WEBP, static, at least 128×128, square, at most 256 KB. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
       "x-orca-since": "1.4.160",
       "examples": ["assets/icon.png"],
       "type": "string",
@@ -132,11 +132,11 @@
       },
       "required": ["manta"],
       "additionalProperties": false,
-      "description": "Host versions this plugin supports. Older hosts refuse to load it.",
+      "description": "Host versions this extension supports. Older hosts refuse to load it.",
       "x-orca-since": "1.4.160"
     },
     "main": {
-      "description": "Node entry run in an out-of-process plugin worker: a `.js`/`.mjs` module, or a `.ts`/`.mts` module that Orca transpiles when it loads. Requires the `trusted-worker` execution profile, and is required by it, by `contributes.events`, by `contributes.hooks` and by any command without an `action`. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+      "description": "Node entry run in an out-of-process extension worker: a `.js`/`.mjs` module, or a `.ts`/`.mts` module that Manta transpiles when it loads. Requires the `trusted-worker` execution profile, and is required by it, by `contributes.events`, by `contributes.hooks` and by any command without an `action`. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
       "x-orca-since": "1.4.160",
       "examples": ["dist/main.mjs"],
       "type": "string",
@@ -145,7 +145,7 @@
       "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$"
     },
     "contributes": {
-      "description": "What the plugin adds to Orca. Every point defaults to empty.",
+      "description": "What the extension adds to Manta. Every point defaults to empty.",
       "x-orca-since": "1.4.160",
       "default": {},
       "type": "object",
@@ -172,7 +172,7 @@
         },
         "events": {
           "default": [],
-          "description": "Events delivered to the plugin worker. At most 5.",
+          "description": "Events delivered to the extension worker. At most 5.",
           "x-orca-since": "1.4.160",
           "maxItems": 5,
           "type": "array",
@@ -182,7 +182,7 @@
         },
         "hooks": {
           "default": [],
-          "description": "Hooks the worker runs before or after Orca acts; Orca waits only on plugins that list one. At most 8.",
+          "description": "Hooks the worker runs before or after Manta acts; Manta waits only on extensions that list one. At most 8.",
           "x-orca-since": "1.4.248",
           "maxItems": 8,
           "type": "array",
@@ -291,7 +291,7 @@
         },
         "settings": {
           "default": [],
-          "description": "Settings Orca shows under the plugin in Settings; code reads them with `settings.get` (`settings:own`). At most 64.",
+          "description": "Settings Manta shows under the extension in Settings; code reads them with `settings.get` (`settings:own`). At most 64.",
           "x-orca-since": "1.4.246",
           "maxItems": 64,
           "type": "array",
@@ -301,7 +301,7 @@
         },
         "statusBarItems": {
           "default": [],
-          "description": "Items in the status bar; pressing one runs its `command`, and a worker changes them with `statusBar.update`. With `main`, the worker runs for as long as the plugin is enabled. At most 8.",
+          "description": "Items in the status bar; pressing one runs its `command`, and a worker changes them with `statusBar.update`. With `main`, the worker runs for as long as the extension is enabled. At most 8.",
           "x-orca-since": "1.4.248",
           "maxItems": 8,
           "type": "array",
@@ -311,7 +311,7 @@
         },
         "mcpServers": {
           "default": [],
-          "description": "MCP servers Orca offers to the agents it launches on this host, listed under From plugins in Settings → MCP servers. At most 16.",
+          "description": "MCP servers Manta offers to the agents it launches on this host, listed under From extensions in Settings → MCP servers. At most 16.",
           "x-orca-since": "1.4.276",
           "maxItems": 16,
           "type": "array",
@@ -359,7 +359,7 @@
     },
     "capabilities": {
       "default": [],
-      "description": "Host APIs the plugin asks the user to grant. At most 32.",
+      "description": "Host APIs the extension asks the user to grant. At most 32.",
       "x-orca-since": "1.4.160",
       "maxItems": 32,
       "type": "array",
@@ -368,7 +368,7 @@
       }
     },
     "cover": {
-      "description": "Wide image at the top of the plugin page.",
+      "description": "Wide image at the top of the extension page.",
       "x-orca-since": "1.4.245",
       "type": "object",
       "properties": {
@@ -377,7 +377,7 @@
           "minLength": 1,
           "maxLength": 1024,
           "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$",
-          "description": "Cover image shown on the plugin page, 16:10 recommended (1600×1000). PNG, JPEG, WEBP, static, at least 800×500, at most 1024 KB. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "Cover image shown on the extension page, 16:10 recommended (1600×1000). PNG, JPEG, WEBP, static, at least 800×500, at most 1024 KB. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["images/cover.png"]
         },
@@ -394,7 +394,7 @@
       "additionalProperties": false
     },
     "screenshots": {
-      "description": "Screenshots for the plugin page, at most 6. All images together may be at most 8 MB.",
+      "description": "Screenshots for the extension page, at most 6. All images together may be at most 8 MB.",
       "x-orca-since": "1.4.245",
       "maxItems": 6,
       "type": "array",
@@ -403,7 +403,7 @@
       }
     },
     "pluginApi": {
-      "description": "Major version of the plugin host API this plugin targets. Optional (defaults to 1), and refused on `data` and `declarative` plugins, which never call it.",
+      "description": "Major version of the extension host API this extension targets. Optional (defaults to 1), and refused on `data` and `declarative` extensions, which never call it.",
       "x-orca-since": "1.4.160",
       "type": "number",
       "const": 1
@@ -419,7 +419,7 @@
           "type": "string",
           "maxLength": 64,
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-          "description": "Panel id, unique among this plugin's panels. The reserved names `constructor` and `prototype` are refused.",
+          "description": "Panel id, unique among this extension's panels. The reserved names `constructor` and `prototype` are refused.",
           "x-orca-since": "1.4.160",
           "examples": ["dashboard"]
         },
@@ -432,7 +432,7 @@
           "examples": ["Dashboard"]
         },
         "icon": {
-          "description": "Icon shown in the right-sidebar activity bar. Defaults to `puzzle`. Either a built-in name, or (manifest format 2) an object with inline SVG path data that Orca draws in the theme color: `path` (required; up to 4096 characters of SVG path data starting with `M`, separated only by spaces, tabs, line breaks and commas), `viewBox` (`\"0 0 W H\"`, W and H from 1 to 1024; default `\"0 0 24 24\"`) and `mode` (`stroke`, the default, draws a 2-unit outline with round caps and joins like Lucide, which assumes a viewBox of about 24, so validation warns when W or H is above 48; `fill` fills the shape). Unknown keys are refused. SVG files are not supported. In format 2, an object icon that isn't a valid path icon, or a string ending in `.svg`, shows `puzzle` with a warning; any other value (a misspelled name, `null`, an array, a number or a boolean) is a manifest error. Format 1 shows `puzzle` with a warning for any icon that isn't a built-in name. Orca draws a single `<path>`: for an icon made of several `<path>` elements or other shapes (`<circle>`, `<rect>`, `<line>`), convert each shape to path commands and join every `d` into one `path`. Example: `{ \"path\": \"M4 4h16v16H4z\", \"mode\": \"stroke\" }`.",
+          "description": "Icon shown in the right-sidebar activity bar. Defaults to `puzzle`. Either a built-in name, or (manifest format 2) an object with inline SVG path data that Manta draws in the theme color: `path` (required; up to 4096 characters of SVG path data starting with `M`, separated only by spaces, tabs, line breaks and commas), `viewBox` (`\"0 0 W H\"`, W and H from 1 to 1024; default `\"0 0 24 24\"`) and `mode` (`stroke`, the default, draws a 2-unit outline with round caps and joins like Lucide, which assumes a viewBox of about 24, so validation warns when W or H is above 48; `fill` fills the shape). Unknown keys are refused. SVG files are not supported. In format 2, an object icon that isn't a valid path icon, or a string ending in `.svg`, shows `puzzle` with a warning; any other value (a misspelled name, `null`, an array, a number or a boolean) is a manifest error. Format 1 shows `puzzle` with a warning for any icon that isn't a built-in name. Manta draws a single `<path>`: for an icon made of several `<path>` elements or other shapes (`<circle>`, `<rect>`, `<line>`), convert each shape to path commands and join every `d` into one `path`. Example: `{ \"path\": \"M4 4h16v16H4z\", \"mode\": \"stroke\" }`.",
           "x-orca-since": "1.4.160",
           "examples": ["database"],
           "x-orca-enum-since": {
@@ -558,19 +558,19 @@
           "minLength": 1,
           "maxLength": 1024,
           "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$",
-          "description": "What the panel runs: an HTML page for `ui: \"html\"`, a `.js`/`.mjs` module for `ui: \"components\"`. Either may instead be a `.ts`/`.tsx`/`.mts`/`.jsx` file, which Orca transpiles when it loads (an `html` panel then gets a generated page around it). It is trusted code: install panels you trust. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "What the panel runs: an HTML page for `ui: \"html\"`, a `.js`/`.mjs` module for `ui: \"components\"`. Either may instead be a `.ts`/`.tsx`/`.mts`/`.jsx` file, which Manta transpiles when it loads (an `html` panel then gets a generated page around it). It is trusted code: install panels you trust. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.160",
           "examples": ["dist/panel.html"]
         },
         "ui": {
-          "description": "How the panel draws its UI. `html` (default) shows `entry` as a web page in an isolated frame; `components` runs `entry` as a hidden module and Orca draws the component tree it returns with its own controls.",
+          "description": "How the panel draws its UI. `html` (default) shows `entry` as a web page in an isolated frame; `components` runs `entry` as a hidden module and Manta draws the component tree it returns with its own controls.",
           "x-orca-since": "1.4.246",
           "examples": ["components"],
           "type": "string",
           "enum": ["html", "components"]
         },
         "whenHidden": {
-          "description": "What happens to the panel page while it is hidden (another sidebar tab is picked, or the sidebar is closed). `close` (default) closes the page; it loads again when the panel is shown. `keep` keeps the page running, so it comes back without reloading, with its scroll position and inputs. Only `html` panels keep a page: a `components` panel ignores `keep`, with a warning. `keep` is a hint, not a promise: Orca keeps only a few hidden pages and still closes one to make room for another, after it stays hidden for a long time, or when the plugin changes, is disabled or its page crashes. A closed page gets no notice, so save as you go. Do not rely on `document.visibilityState`, `visibilitychange` or slowed timers to learn that the panel is hidden: a kept page may see none of them and keep running at full speed, so keep its background work light. A kept page holds its memory the whole time, so use `keep` only when a reload loses something people care about.",
+          "description": "What happens to the panel page while it is hidden (another sidebar tab is picked, or the sidebar is closed). `close` (default) closes the page; it loads again when the panel is shown. `keep` keeps the page running, so it comes back without reloading, with its scroll position and inputs. Only `html` panels keep a page: a `components` panel ignores `keep`, with a warning. `keep` is a hint, not a promise: Manta keeps only a few hidden pages and still closes one to make room for another, after it stays hidden for a long time, or when the extension changes, is disabled or its page crashes. A closed page gets no notice, so save as you go. Do not rely on `document.visibilityState`, `visibilitychange` or slowed timers to learn that the panel is hidden: a kept page may see none of them and keep running at full speed, so keep its background work light. A kept page holds its memory the whole time, so use `keep` only when a reload loses something people care about.",
           "x-orca-since": "1.4.291",
           "examples": ["keep"],
           "type": "string",
@@ -589,7 +589,7 @@
           "minLength": 1,
           "maxLength": 256,
           "pattern": "^[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*$",
-          "description": "Command id, unique among this plugin's commands. Dotted namespaces are allowed.",
+          "description": "Command id, unique among this extension's commands. Dotted namespaces are allowed.",
           "x-orca-since": "1.4.160",
           "examples": ["jupyter.restartKernel"]
         },
@@ -612,7 +612,7 @@
           "enum": ["global", "workspace"]
         },
         "action": {
-          "description": "Built-in Orca action this command runs. A command with an action is declarative and never starts the plugin worker; one without needs `main`.",
+          "description": "Built-in Manta action this command runs. A command with an action is declarative and never starts the extension worker; one without needs `main`.",
           "x-orca-since": "1.4.160",
           "examples": ["view.tasks"],
           "enum": [
@@ -655,7 +655,7 @@
           "pattern": "^[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*$"
         },
         "replaces": {
-          "description": "Built-in Orca action this worker command runs in place of, from its shortcut, the palette or a menu. To also run Orca’s own, the command calls `commands.run` with the action (`workspace:write`); that never reaches a replacement. If the worker fails or takes over 2 s, Orca runs its own. The person sees it before approving and can turn it off in Settings; when two plugins replace one action, the one installed first does.",
+          "description": "Built-in Manta action this worker command runs in place of, from its shortcut, the palette or a menu. To also run Manta’s own, the command calls `commands.run` with the action (`workspace:write`); that never reaches a replacement. If the worker fails or takes over 2 s, Manta runs its own. The person sees it before approving and can turn it off in Settings; when two extensions replace one action, the one installed first does.",
           "x-orca-since": "1.4.248",
           "examples": ["view.tasks"],
           "enum": [
@@ -697,7 +697,7 @@
             "workspace.changed",
             "editor.typography.changed"
           ],
-          "description": "Event delivered to the plugin worker.",
+          "description": "Event delivered to the extension worker.",
           "x-orca-since": "1.4.160",
           "x-orca-enum-since": {
             "workspace.created": "1.4.245",
@@ -741,7 +741,7 @@
           }
         },
         "onError": {
-          "description": "What Orca does when this plugin's hook throws, times out, crashes or does not start: `pass` (the default) carries on as if it passed; `deny` refuses the action, naming the plugin, so a guard fails closed. Ignored for hooks that only observe.",
+          "description": "What Manta does when this extension's hook throws, times out, crashes or does not start: `pass` (the default) carries on as if it passed; `deny` refuses the action, naming the extension, so a guard fails closed. Ignored for hooks that only observe.",
           "x-orca-since": "1.4.248",
           "type": "string",
           "enum": ["pass", "deny"]
@@ -749,7 +749,7 @@
       },
       "required": ["event"],
       "additionalProperties": false,
-      "description": "A hook Orca runs through the worker before (or after) it acts. Requires `main` and the `trusted-worker` execution profile."
+      "description": "A hook Manta runs through the worker before (or after) it acts. Requires `main` and the `trusted-worker` execution profile."
     },
     "LanguagePackContribution": {
       "type": "object",
@@ -759,7 +759,7 @@
           "minLength": 2,
           "maxLength": 35,
           "pattern": "^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
-          "description": "BCP 47 locale the pack translates Orca into. Each locale appears once, ignoring case.",
+          "description": "BCP 47 locale the pack translates Manta into. Each locale appears once, ignoring case.",
           "x-orca-since": "1.4.160",
           "examples": ["pt-BR"]
         },
@@ -768,12 +768,12 @@
           "minLength": 1,
           "maxLength": 1024,
           "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$",
-          "description": "JSON file of translated interface strings. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "JSON file of translated interface strings. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.160",
           "examples": ["locales/pt-BR.json"]
         },
         "displayName": {
-          "description": "Native-language name for the Settings picker. Omitted packs show `{locale} — {pluginKey}`.",
+          "description": "Native-language name for the Settings picker. Omitted packs show `{locale} — {extensionKey}`.",
           "x-orca-since": "1.4.245",
           "examples": ["Português (Brasil)"],
           "type": "string",
@@ -793,7 +793,7 @@
           "minLength": 1,
           "maxLength": 256,
           "pattern": "^[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*$",
-          "description": "Id of a command this plugin contributes in `contributes.commands`.",
+          "description": "Id of a command this extension contributes in `contributes.commands`.",
           "x-orca-since": "1.4.160",
           "examples": ["jupyter.restartKernel"]
         },
@@ -801,7 +801,7 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 128,
-          "description": "Key chord Orca recognizes, such as `Mod+Shift+K`. `Mod` is Cmd on macOS and Ctrl elsewhere. Each chord may be bound once on every platform.",
+          "description": "Key chord Manta recognizes, such as `Mod+Shift+K`. `Mod` is Cmd on macOS and Ctrl elsewhere. Each chord may be bound once on every platform.",
           "x-orca-since": "1.4.160",
           "examples": ["Mod+Shift+K"]
         },
@@ -828,7 +828,7 @@
           "minLength": 1,
           "maxLength": 1024,
           "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$",
-          "description": "JSON environment recipe file, listed once. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "JSON environment recipe file, listed once. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.160",
           "examples": ["recipes/ubuntu.json"]
         }
@@ -844,7 +844,7 @@
           "type": "string",
           "maxLength": 64,
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-          "description": "Theme id, unique within its family in this plugin. The reserved names `constructor` and `prototype` are refused.",
+          "description": "Theme id, unique within its family in this extension. The reserved names `constructor` and `prototype` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["dusk"]
         },
@@ -861,7 +861,7 @@
           "minLength": 1,
           "maxLength": 1024,
           "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$",
-          "description": "JSON theme file, at most 16 KiB. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "JSON theme file, at most 16 KiB. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["themes/dusk.json"]
         }
@@ -876,7 +876,7 @@
         "family": {
           "type": "string",
           "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9 _.-]{0,46}[A-Za-z0-9])?$",
-          "description": "Family name shown in the font pickers. Orca adds the plugin id, so a plugin font never replaces an installed or built-in font of the same name.",
+          "description": "Family name shown in the font pickers. Manta adds the extension id, so an extension font never replaces an installed or built-in font of the same name.",
           "x-orca-since": "1.4.253",
           "examples": ["Geist"]
         },
@@ -887,7 +887,7 @@
           "items": {
             "$ref": "#/$defs/FontFaceContribution"
           },
-          "description": "The family's files, at most 8. All of a plugin's font files together may be at most 8 MB.",
+          "description": "The family's files, at most 8. All of an extension's font files together may be at most 8 MB.",
           "x-orca-since": "1.4.253"
         }
       },
@@ -910,7 +910,7 @@
               "pattern": "\\.woff2?$"
             }
           ],
-          "description": "WOFF or WOFF2 file, at most 2 MB; its first bytes must match its extension. TTF, OTF and font collections are refused. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "WOFF or WOFF2 file, at most 2 MB; its first bytes must match its extension. TTF, OTF and font collections are refused. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.253",
           "examples": ["fonts/Geist-Variable.woff2"]
         },
@@ -939,7 +939,7 @@
           "type": "string",
           "maxLength": 64,
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-          "description": "Language id, unique among this plugin's syntaxes. The reserved names `constructor` and `prototype` are refused.",
+          "description": "Language id, unique among this extension's syntaxes. The reserved names `constructor` and `prototype` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["gleam"]
         },
@@ -955,7 +955,7 @@
           "type": "string",
           "maxLength": 128,
           "pattern": "^[A-Za-z][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+)+$",
-          "description": "The grammar's root TextMate scope, unique among this plugin's syntaxes.",
+          "description": "The grammar's root TextMate scope, unique among this extension's syntaxes.",
           "x-orca-since": "1.4.245",
           "examples": ["source.gleam"]
         },
@@ -964,12 +964,12 @@
           "minLength": 1,
           "maxLength": 1024,
           "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$",
-          "description": "TextMate grammar JSON file. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "TextMate grammar JSON file. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["syntaxes/gleam.tmLanguage.json"]
         },
         "configuration": {
-          "description": "Language configuration JSON file: comments, brackets and auto-closing pairs. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "Language configuration JSON file: comments, brackets and auto-closing pairs. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["syntaxes/language-configuration.json"],
           "type": "string",
@@ -1015,7 +1015,7 @@
           "type": "string",
           "maxLength": 64,
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-          "description": "Editor id, unique among this plugin's custom editors. The reserved names `constructor` and `prototype` are refused.",
+          "description": "Editor id, unique among this extension's custom editors. The reserved names `constructor` and `prototype` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["excalidraw"]
         },
@@ -1028,7 +1028,7 @@
           "examples": ["Excalidraw"]
         },
         "icon": {
-          "description": "Square image shown on the tab of a file this editor opens. Defaults to the plugin icon. PNG, WEBP, static, at least 128×128, square, at most 256 KB. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "Square image shown on the tab of a file this editor opens. Defaults to the extension icon. PNG, WEBP, static, at least 128×128, square, at most 256 KB. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["images/editor-icon.png"],
           "type": "string",
@@ -1067,12 +1067,12 @@
           "minLength": 1,
           "maxLength": 1024,
           "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$",
-          "description": "HTML file rendered inside an editor frame, like a panel, or a `.ts`/`.tsx` module that Orca transpiles and loads in a generated page. It receives the open document and posts edits back; it never gets a file path or file system. It is trusted code: install editors you trust. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "HTML file rendered inside an editor frame, like a panel, or a `.ts`/`.tsx` module that Manta transpiles and loads in a generated page. It receives the open document and posts edits back; it never gets a file path or file system. It is trusted code: install editors you trust. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["editor/index.html"]
         },
         "priority": {
-          "description": "`default` (the default) opens matching files in this editor; `option` only offers it in the view toggle, so files open in Source. Files Orca opens itself (such as `.json`, `.ts`, `.md`, `.csv`, `.yaml`, lockfiles and `.env` files) always behave as `option`; a longer suffix such as `.sketch.json` is not one of them and opens by default.",
+          "description": "`default` (the default) opens matching files in this editor; `option` only offers it in the view toggle, so files open in Source. Files Manta opens itself (such as `.json`, `.ts`, `.md`, `.csv`, `.yaml`, lockfiles and `.env` files) always behave as `option`; a longer suffix such as `.sketch.json` is not one of them and opens by default.",
           "x-orca-since": "1.4.245",
           "examples": ["default"],
           "type": "string",
@@ -1086,7 +1086,7 @@
           "enum": ["text", "bytes"]
         },
         "frame": {
-          "description": "`any` (the default) runs in whatever frame the client gives. `isolated` runs only in the desktop app's isolated frame, never the browser-client fallback: browser clients, and desktop with isolated frames switched off, open the file in Source with a notice that the editor needs the Orca desktop app.",
+          "description": "`any` (the default) runs in whatever frame the client gives. `isolated` runs only in the desktop app's isolated frame, never the browser-client fallback: browser clients, and desktop with isolated frames switched off, open the file in Source with a notice that the editor needs the Manta desktop app.",
           "x-orca-since": "1.4.248",
           "examples": ["isolated"],
           "type": "string",
@@ -1104,7 +1104,7 @@
           "type": "string",
           "maxLength": 64,
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-          "description": "New-file id, unique among this plugin's new files. The reserved names `constructor` and `prototype` are refused.",
+          "description": "New-file id, unique among this extension's new files. The reserved names `constructor` and `prototype` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["drawing"]
         },
@@ -1120,12 +1120,12 @@
           "type": "string",
           "maxLength": 64,
           "pattern": "^\\.[A-Za-z0-9_+-]+(?:\\.[A-Za-z0-9_+-]+)*$",
-          "description": "Suffix, with the dot, of the untitled file it creates. The file opens in whatever editor takes that suffix, such as a custom editor from this plugin.",
+          "description": "Suffix, with the dot, of the untitled file it creates. The file opens in whatever editor takes that suffix, such as a custom editor from this extension.",
           "x-orca-since": "1.4.245",
           "examples": [".excalidraw"]
         },
         "template": {
-          "description": "UTF-8 file copied into the new file, at most 256 KB. Without one the file starts empty. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "UTF-8 file copied into the new file, at most 256 KB. Without one the file starts empty. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["templates/empty.excalidraw"],
           "type": "string",
@@ -1134,7 +1134,7 @@
           "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$"
         },
         "icon": {
-          "description": "Square image shown beside the menu item. Defaults to the plugin icon. PNG, WEBP, static, at least 128×128, square, at most 256 KB. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "Square image shown beside the menu item. Defaults to the extension icon. PNG, WEBP, static, at least 128×128, square, at most 256 KB. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["images/editor-icon.png"],
           "type": "string",
@@ -1153,7 +1153,7 @@
         "key": {
           "type": "string",
           "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
-          "description": "Key code reads and writes, unique in this plugin.",
+          "description": "Key code reads and writes, unique in this extension.",
           "x-orca-since": "1.4.246",
           "examples": ["apiUrl"]
         },
@@ -1254,7 +1254,7 @@
       },
       "required": ["key", "title", "type"],
       "additionalProperties": false,
-      "description": "A setting shown under the plugin in Settings. Requires the `settings:own` capability, which is also how code reads it."
+      "description": "A setting shown under the extension in Settings. Requires the `settings:own` capability, which is also how code reads it."
     },
     "StatusBarItemContribution": {
       "type": "object",
@@ -1263,7 +1263,7 @@
           "type": "string",
           "maxLength": 64,
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
-          "description": "Item id, unique among this plugin's status bar items; `statusBar.update` names it.",
+          "description": "Item id, unique among this extension's status bar items; `statusBar.update` names it.",
           "x-orca-since": "1.4.248",
           "examples": ["blocked-count"]
         },
@@ -1345,7 +1345,7 @@
           "enum": ["neutral", "accent", "success", "warning", "danger"]
         },
         "tooltip": {
-          "description": "Shown on hover. Defaults to the plugin name.",
+          "description": "Shown on hover. Defaults to the extension name.",
           "x-orca-since": "1.4.248",
           "type": "string",
           "maxLength": 256
@@ -1358,7 +1358,7 @@
           "enum": ["left", "right"]
         },
         "command": {
-          "description": "Id of a command this plugin contributes in `contributes.commands`, run when the item is pressed.",
+          "description": "Id of a command this extension contributes in `contributes.commands`, run when the item is pressed.",
           "x-orca-since": "1.4.248",
           "examples": ["guard.showLog"],
           "type": "string",
@@ -1377,7 +1377,7 @@
         "name": {
           "type": "string",
           "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
-          "description": "Server name agents see, unique in this plugin: letters, digits, `-` and `_`, at most 64.",
+          "description": "Server name agents see, unique in this extension: letters, digits, `-` and `_`, at most 64.",
           "x-orca-since": "1.4.276",
           "examples": ["datadog"]
         },
@@ -1422,7 +1422,7 @@
       },
       "required": ["name"],
       "additionalProperties": false,
-      "description": "An MCP server Orca offers to the agents it launches, beside the user’s own."
+      "description": "An MCP server Manta offers to the agents it launches, beside the user’s own."
     },
     "Capability": {
       "type": "object",
@@ -1469,7 +1469,7 @@
       },
       "required": ["kind"],
       "additionalProperties": false,
-      "description": "A host API the plugin may call once the user consents."
+      "description": "A host API the extension may call once the user consents."
     },
     "Screenshot": {
       "type": "object",
@@ -1479,7 +1479,7 @@
           "minLength": 1,
           "maxLength": 1024,
           "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$",
-          "description": "Screenshot, 16:10 recommended (up to 2560×1600). PNG, JPEG, WEBP, static, at least 1280×800, at most 1536 KB. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
+          "description": "Screenshot, 16:10 recommended (up to 2560×1600). PNG, JPEG, WEBP, static, at least 1280×800, at most 1536 KB. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
           "x-orca-since": "1.4.245",
           "examples": ["images/editor.png"]
         },
@@ -1500,7 +1500,7 @@
           "maxLength": 120
         },
         "theme": {
-          "description": "Show this screenshot only with a light or dark Orca theme.",
+          "description": "Show this screenshot only with a light or dark Manta theme.",
           "x-orca-since": "1.4.245",
           "type": "string",
           "enum": ["light", "dark"]
@@ -1508,7 +1508,7 @@
       },
       "required": ["path", "alt"],
       "additionalProperties": false,
-      "description": "One screenshot of the plugin in use."
+      "description": "One screenshot of the extension in use."
     }
   }
 }

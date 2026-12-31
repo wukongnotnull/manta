@@ -64,7 +64,7 @@ export const pluginCatalogEntrySchema = lazyZodSchema(() =>
         .catch(undefined)
         .meta(
           pluginFieldDoc(
-            "GitHub's numeric id of the repository owner, recorded the first time the plugin was listed. Names can be renamed or re-registered; this id cannot. Informational: Orca does not read it yet, and older Orca ignores it.",
+            "GitHub's numeric id of the repository owner, recorded the first time the extension was listed. Names can be renamed or re-registered; this id cannot. Informational: Manta does not read it yet, and older Manta ignores it.",
             PLUGIN_DERIVED_PUBLISHER_SINCE,
             [1_234_567]
           )
@@ -99,7 +99,7 @@ export const pluginCatalogEntrySchema = lazyZodSchema(() =>
           maxItems: PLUGIN_CATALOG_RELEASE_LIMIT
         })
     })
-    .meta({ id: 'CatalogEntry', description: 'One installable plugin.' })
+    .meta({ id: 'CatalogEntry', description: 'One installable extension.' })
 )
 
 const catalogVersionSchema = lazyZodSchema(() =>
@@ -107,7 +107,7 @@ const catalogVersionSchema = lazyZodSchema(() =>
     .literal(PLUGIN_CATALOG_VERSION)
     .meta(
       pluginFieldDoc(
-        'Catalog format. Raised only for a change older Orca cannot ignore; a newer Orca reads this one.',
+        'Catalog format. Raised only for a change older Manta cannot ignore; a newer Manta reads this one.',
         NEXT
       )
     )

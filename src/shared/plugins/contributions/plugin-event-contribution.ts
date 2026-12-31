@@ -59,7 +59,7 @@ export function pluginEventCapabilityGranted(
 export const pluginEventContributionSchema = z
   .object({
     on: z.enum(PLUGIN_EVENT_NAMES).meta({
-      ...pluginFieldDoc('Event delivered to the plugin worker.', PLUGIN_SCHEMA_SINCE_V1),
+      ...pluginFieldDoc('Event delivered to the extension worker.', PLUGIN_SCHEMA_SINCE_V1),
       [PLUGIN_ENUM_SINCE_KEY]: PLUGIN_EVENT_SINCE
     })
   })

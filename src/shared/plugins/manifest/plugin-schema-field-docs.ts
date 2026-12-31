@@ -37,7 +37,7 @@ type PluginFieldDoc = {
 // Why one suffix: these rules are enforced at runtime only (a pattern cannot express them), so
 // every path field states them where an editor shows the field.
 export const PLUGIN_PATH_RUNTIME_RULES =
-  'Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.'
+  'Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.'
 
 /** pluginFieldDoc for a plugin-relative path field. */
 export function pluginPathFieldDoc(

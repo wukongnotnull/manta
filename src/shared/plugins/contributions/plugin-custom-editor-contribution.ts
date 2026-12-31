@@ -26,7 +26,7 @@ export const pluginCustomEditorContributionSchema = z
   .object({
     id: pluginIdSchema.meta(
       pluginFieldDoc(
-        "Editor id, unique among this plugin's custom editors. The reserved names `constructor` and `prototype` are refused.",
+        "Editor id, unique among this extension's custom editors. The reserved names `constructor` and `prototype` are refused.",
         PLUGIN_MANIFEST_V2_SINCE,
         ['excalidraw']
       )
@@ -42,7 +42,7 @@ export const pluginCustomEditorContributionSchema = z
       .optional()
       .meta(
         pluginPathFieldDoc(
-          `Square image shown on the tab of a file this editor opens. Defaults to the plugin icon. ${PLUGIN_ICON_RULE_TEXT}`,
+          `Square image shown on the tab of a file this editor opens. Defaults to the extension icon. ${PLUGIN_ICON_RULE_TEXT}`,
           PLUGIN_MANIFEST_V2_SINCE,
           ['images/editor-icon.png']
         )
@@ -53,7 +53,7 @@ export const pluginCustomEditorContributionSchema = z
     }),
     entry: pluginRelativePathSchema.meta(
       pluginPathFieldDoc(
-        `HTML file rendered inside an editor frame, like a panel, or a \`.ts\`/\`.tsx\` module that Orca transpiles and loads in a generated page. It receives the open document and posts edits back; it never gets a file path or file system. It is trusted code: install editors you trust.`,
+        `HTML file rendered inside an editor frame, like a panel, or a \`.ts\`/\`.tsx\` module that Manta transpiles and loads in a generated page. It receives the open document and posts edits back; it never gets a file path or file system. It is trusted code: install editors you trust.`,
         PLUGIN_MANIFEST_V2_SINCE,
         ['editor/index.html']
       )
@@ -63,7 +63,7 @@ export const pluginCustomEditorContributionSchema = z
       .optional()
       .meta(
         pluginFieldDoc(
-          '`default` (the default) opens matching files in this editor; `option` only offers it in the view toggle, so files open in Source. Files Orca opens itself (such as `.json`, `.ts`, `.md`, `.csv`, `.yaml`, lockfiles and `.env` files) always behave as `option`; a longer suffix such as `.sketch.json` is not one of them and opens by default.',
+          '`default` (the default) opens matching files in this editor; `option` only offers it in the view toggle, so files open in Source. Files Manta opens itself (such as `.json`, `.ts`, `.md`, `.csv`, `.yaml`, lockfiles and `.env` files) always behave as `option`; a longer suffix such as `.sketch.json` is not one of them and opens by default.',
           PLUGIN_MANIFEST_V2_SINCE,
           ['default']
         )
@@ -83,7 +83,7 @@ export const pluginCustomEditorContributionSchema = z
       .optional()
       .meta(
         pluginFieldDoc(
-          "`any` (the default) runs in whatever frame the client gives. `isolated` runs only in the desktop app's isolated frame, never the browser-client fallback: browser clients, and desktop with isolated frames switched off, open the file in Source with a notice that the editor needs the Orca desktop app.",
+          "`any` (the default) runs in whatever frame the client gives. `isolated` runs only in the desktop app's isolated frame, never the browser-client fallback: browser clients, and desktop with isolated frames switched off, open the file in Source with a notice that the editor needs the Manta desktop app.",
           PLUGIN_EDITOR_FRAME_SINCE,
           ['isolated']
         )

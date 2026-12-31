@@ -24,7 +24,7 @@ export const pluginSettingContributionSchema = lazyZodSchema(() =>
         .string()
         .regex(/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/, 'starts with a letter; letters, digits, . _ -')
         .meta(
-          pluginFieldDoc('Key code reads and writes, unique in this plugin.', SINCE, ['apiUrl'])
+          pluginFieldDoc('Key code reads and writes, unique in this extension.', SINCE, ['apiUrl'])
         ),
       title: safePluginDisplayText(z.string().min(1).max(120)).meta(
         pluginFieldDoc('Label shown in Settings.', SINCE, ['Server URL'])
@@ -100,7 +100,7 @@ export const pluginSettingContributionSchema = lazyZodSchema(() =>
     .meta({
       id: 'SettingContribution',
       description:
-        'A setting shown under the plugin in Settings. Requires the `settings:own` capability, which is also how code reads it.'
+        'A setting shown under the extension in Settings. Requires the `settings:own` capability, which is also how code reads it.'
     })
 )
 
