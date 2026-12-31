@@ -11,7 +11,7 @@ test('opens agent defaults and switches between both agent catalog lists @golden
   await waitForSessionReady(orcaPage)
   await dismissSetupScriptPrompts(orcaPage)
   await orcaPage.getByRole('button', { name: /^Settings/ }).click()
-  await orcaPage.getByRole('button', { name: 'Agents', exact: true }).click()
+  await orcaPage.getByRole('button', { name: 'Behavior & history', exact: true }).click()
   const defaults = orcaPage.locator('#agents-default-agent')
   const installed = orcaPage.getByRole('tab', { name: /^Installed/ })
   const available = orcaPage.getByRole('tab', { name: /^Available to install/ })

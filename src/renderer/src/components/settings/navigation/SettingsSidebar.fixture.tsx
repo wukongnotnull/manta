@@ -16,7 +16,7 @@ import {
   ShareNetwork as Share2,
   Shield,
   DeviceMobile as Smartphone,
-  Sparkle as Sparkles,
+  ListBullets,
   Terminal,
   Wrench
 } from '@phosphor-icons/react'
@@ -40,7 +40,8 @@ const MOCK_GROUPS = [
     id: 'agents',
     title: 'Agents',
     sections: [
-      { id: 'agents', title: 'Agents', icon: Sparkles },
+      { id: 'agent-catalog', title: 'Agent catalog', icon: ListBullets },
+      { id: 'agents', title: 'Behavior & history', icon: Bot },
       { id: 'accounts', title: 'AI Provider Accounts', icon: KeyRound },
       { id: 'bots', title: 'Bots', icon: Bot },
       { id: 'chat', title: 'Chat & voice', icon: MessageSquare },

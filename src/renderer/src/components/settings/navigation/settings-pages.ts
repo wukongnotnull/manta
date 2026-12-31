@@ -36,18 +36,18 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     members: ['general', 'advanced', 'experimental', 'dev']
   },
   {
-    id: 'agents',
-    group: 'agents',
-    titleKey: 'settings.pages.agents',
-    titleDefault: 'Agents',
-    members: ['agents']
-  },
-  {
     id: 'agent-catalog',
     group: 'agents',
     titleKey: 'settings.pages.agentCatalog',
     titleDefault: 'Agent catalog',
     members: ['agent-catalog']
+  },
+  {
+    id: 'agents',
+    group: 'agents',
+    titleKey: 'settings.pages.agents',
+    titleDefault: 'Behavior & history',
+    members: ['agents']
   },
   {
     id: 'accounts',

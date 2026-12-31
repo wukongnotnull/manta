@@ -58,7 +58,7 @@
         "app": "应用"
       },
       "general": "通用",
-      "agents": "智能体",
+      "agents": "行为与历史",
       "agentCatalog": "智能体目录",
       "chatVoice": "聊天与语音",
       "bots": "机器人",
@@ -88,7 +88,7 @@
       "searchDescription": "设置智能体默认值和 CLI 更新，安装智能体并自定义启动命令。"
     },
     "chat": {
-      "permissionsAgentsLink": "设置 → 智能体",
+      "permissionsAgentsLink": "设置 → 智能体目录",
       "permissionsTitle": "新聊天的权限",
       "permissionsAgentList": "新聊天的权限（按智能体）",
       "permissionsDescription": "仅适用于新聊天。各智能体的默认设置位于设置 → 智能体目录",
@@ -981,7 +981,7 @@
         "appImage": "退出 Orca，然后删除 <path>{{path}}</path>"
       },
       "openUninstaller": "打开卸载程序",
-      "agentStatusOff": "智能体状态已关闭，除非你在“设置 → 智能体”中重新开启，否则 Orca 不会再添加钩子",
+      "agentStatusOff": "智能体状态已关闭，除非你在“设置 → 行为与历史”中重新开启，否则 Orca 不会再添加钩子",
       "loadFailed": "Orca 无法检查它安装了哪些内容",
       "tryAgain": "重试",
       "keeps": "项目、工作树和 Orca 设置会保留",
@@ -3411,12 +3411,12 @@
         }
       },
       "claudeAgentRowView": {
-        "subagentNavigationSetup": "在“设置 → 智能体”中启用 Claude CLI 子智能体快捷键，然后在 Orca 中启动 Claude 2.1.300+。检查 keybindings.json 是否仍将 Ctrl+Alt+G、H 或 V 绑定到 command:orca-agent-view。",
+        "subagentNavigationSetup": "在“设置 → 行为与历史”中启用 Claude CLI 子智能体快捷键，然后在 Orca 中启动 Claude 2.1.300+。检查 keybindings.json 是否仍将 Ctrl+Alt+G、H 或 V 绑定到 command:orca-agent-view。",
         "permissionPrompt": "请先回应 Claude 的权限提示，再切换智能体",
         "openParentConversation": "打开父级对话",
         "parentViewFailed": "Claude 无法打开父级对话，请在 Claude 窗格中重试",
         "childViewFailed": "Claude 无法打开此智能体，请在 Claude 窗格中重试",
-        "parentNavigationSetup": "Claude 无法打开父级对话，请在“设置 → 智能体”中启用子智能体导航，然后在此窗格中重启 Claude",
+        "parentNavigationSetup": "Claude 无法打开父级对话，请在“设置 → 行为与历史”中启用子智能体导航，然后在此窗格中重启 Claude",
         "subagentNavigationPolicyBlocked": "你所在组织的 Claude 策略阻止了插件，因此 Orca 无法从侧边栏打开子智能体。"
       },
       "wslHostWindowsDriveRefusal": {
@@ -22056,7 +22056,7 @@
         "agentCommandFailed": "设置 → 智能体目录中{{agent}}的“命令”未能启动 {{agent}}：{{detail}}。请修改或重置命令",
         "runtimeNotInstalled": "运行此聊天的计算机上未安装 {{agent}}，请在最新版本的 Orca 中从聊天里安装",
         "fullAccessAsRoot": "{{agent}} 以 root 身份运行时不会使用完全访问。请在运行此聊天的计算机的“设置”→“智能体目录”中为 {{agent}} 选择其他权限，然后开始新的聊天",
-        "botToolsNeedStatusHooks": "{{agent}} bots 需要智能体状态钩子：bot 的工具正是通过它们以 bot 身份运行。请在“设置 → 智能体”中为 {{agent}} 开启，然后开始新聊天。",
+        "botToolsNeedStatusHooks": "{{agent}} bots 需要智能体状态钩子：bot 的工具正是通过它们以 bot 身份运行。请在“设置 → 行为与历史”中为 {{agent}} 开启，然后开始新聊天。",
         "botToolsGatewayOutdated": "{{agent}} 的网关仍在运行旧版 Orca 插件，因此此机器人的工具无法以机器人身份运行。请运行 `hermes gateway stop`，然后开始新的聊天",
         "launchPreparationFailed": "Orca 无法在运行此聊天的计算机上准备启动 {{agent}}",
         "conversationOpenInTerminal": "{{agent}} 已在另一个终端中运行此对话。请退出那里的 {{agent}} 或关闭该终端，然后在这里继续",
@@ -33849,7 +33849,7 @@
       "reachComputer": "你在 {{computer}} 上的文件、命令和账户",
       "reachComputerDetail": "以你的身份，在下方权限允许的范围内",
       "reachPermission": "新对话以“{{mode}}”模式开始",
-      "reachPermissionUnknown": "新对话按「设置 → 智能体」中的配置开始",
+      "reachPermissionUnknown": "新对话按「设置 → 智能体目录」中的配置开始",
       "permissionFellBack": "{{agent}} 没有“{{mode}}”模式，因此 {{name}} 使用“请求批准”模式",
       "codexAsk": "Codex 沙盒：请求获批前为只读",
       "codexOwnSandbox": "Codex 使用其已配置的沙盒",
@@ -35572,8 +35572,8 @@
       "deleted_one": "已删除 {{count, number}} 个旧聊天",
       "deleted_other": "已删除 {{count, number}} 个旧聊天",
       "confirmTitle": "释放 {{size}} 空间？",
-      "confirmDescription_one": "将删除你已移除工作区中的 {{count, number}} 个聊天。此后 Orca 也会自动清理这些聊天（可在 <settingsLink>设置 > 智能体</settingsLink> 中关闭）。当前工作区中的聊天会保留。",
-      "confirmDescription_other": "将删除你已移除工作区中的 {{count, number}} 个聊天。此后 Orca 也会自动清理这些聊天（可在 <settingsLink>设置 > 智能体</settingsLink> 中关闭）。当前工作区中的聊天会保留。",
+      "confirmDescription_one": "将删除你已移除工作区中的 {{count, number}} 个聊天。此后 Orca 也会自动清理这些聊天（可在 <settingsLink>设置 > 行为与历史</settingsLink> 中关闭）。当前工作区中的聊天会保留。",
+      "confirmDescription_other": "将删除你已移除工作区中的 {{count, number}} 个聊天。此后 Orca 也会自动清理这些聊天（可在 <settingsLink>设置 > 行为与历史</settingsLink> 中关闭）。当前工作区中的聊天会保留。",
       "freeUpSpace": "释放空间",
       "deletedWorkspacesTitle": "已删除的工作区中仍有约 {{size}} 的聊天记录",
       "deletedWorkspacesDescription": "移除它们以释放空间。"

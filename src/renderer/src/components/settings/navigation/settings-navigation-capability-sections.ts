@@ -51,8 +51,20 @@ export function buildCapabilitySettingsSections(
   const showDesktopOnlySettings = !isWebClient
   return [
     {
+      id: 'agent-catalog',
+      title: t('settings.pages.agentCatalog', 'Agent catalog'),
+      description: t(
+        'settings.agentCatalog.searchDescription',
+        'Configure defaults and CLI updates, install agents, and customize launch commands.'
+      ),
+      icon: ListBullets,
+      searchKeywords: getAgentCatalogKeywords(),
+      searchEntries: [...getAgentDefaultsSearchEntries(), ...getAgentCatalogSearchEntries()],
+      group: 'capabilities'
+    },
+    {
       id: 'agents',
-      title: t('auto.hooks.useSettingsNavigationMetadata.b49abbd2f7', 'Agents'),
+      title: t('settings.pages.agents', 'Behavior & history'),
       description: t(
         'settings.agentCatalog.behaviorSearchDescription',
         'Manage agent history and local behavior.'
@@ -66,18 +78,6 @@ export function buildCapabilitySettingsSections(
         includeCodexTerminalServerIsolation: !isWebClient,
         includeAgentCacheTimerDuration: promptCacheTimerEnabled
       }),
-      group: 'capabilities'
-    },
-    {
-      id: 'agent-catalog',
-      title: t('settings.pages.agentCatalog', 'Agent catalog'),
-      description: t(
-        'settings.agentCatalog.searchDescription',
-        'Configure defaults and CLI updates, install agents, and customize launch commands.'
-      ),
-      icon: ListBullets,
-      searchKeywords: getAgentCatalogKeywords(),
-      searchEntries: [...getAgentDefaultsSearchEntries(), ...getAgentCatalogSearchEntries()],
       group: 'capabilities'
     },
     ...(mcpServersAvailable

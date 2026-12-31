@@ -26,7 +26,7 @@ export function renderAgentsSettingsSection(
   return (
     <SettingsSection
       id="agents"
-      title={t('auto.components.settings.Settings.8afa676615', 'Agents')}
+      title={t('settings.pages.agents', 'Behavior & history')}
       description={t(
         'settings.agentCatalog.behaviorSearchDescription',
         'Manage agent history and local behavior.'

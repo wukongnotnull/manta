@@ -687,7 +687,7 @@
         "app": "Application"
       },
       "general": "Général",
-      "agents": "Agents",
+      "agents": "Comportement et historique",
       "agentCatalog": "Catalogue d’agents",
       "chatVoice": "Chat et voix",
       "bots": "Bots",
@@ -717,7 +717,7 @@
       "searchDescription": "Configurer les valeurs par défaut et les mises à jour CLI, installer des agents et personnaliser leurs commandes de lancement."
     },
     "chat": {
-      "permissionsAgentsLink": "Paramètres → Agents",
+      "permissionsAgentsLink": "Paramètres → Catalogue d’agents",
       "permissionsTitle": "Autorisations pour les nouveaux chats",
       "permissionsAgentList": "Autorisations pour les nouveaux chats, par agent",
       "permissionsDescription": "S’applique uniquement aux nouveaux chats. Les agents ouverts dans un terminal utilisent Paramètres → Catalogue d’agents → Autorisations des agents.",
@@ -1634,7 +1634,7 @@
         "appImage": "Quittez Orca, puis supprimez <path>{{path}}</path>."
       },
       "openUninstaller": "Ouvrir le programme de désinstallation",
-      "agentStatusOff": "Le statut des agents est désactivé. Orca ne rajoutera pas de hooks, sauf si vous l'activez dans Paramètres → Agents.",
+      "agentStatusOff": "Le statut des agents est désactivé. Orca ne rajoutera pas de hooks, sauf si vous l'activez dans Paramètres → Comportement et historique.",
       "loadFailed": "Orca n'a pas pu vérifier ce qu'il a installé.",
       "tryAgain": "Réessayer",
       "keeps": "Les projets, les worktrees et les paramètres d'Orca sont conservés.",
@@ -4090,8 +4090,8 @@
         "openParentConversation": "Ouvrir la conversation parente",
         "parentViewFailed": "Claude n'a pas pu ouvrir la conversation parente. Réessayez dans le volet Claude.",
         "childViewFailed": "Claude n'a pas pu ouvrir cet agent. Réessayez dans le volet Claude.",
-        "parentNavigationSetup": "Claude n'a pas pu ouvrir la conversation parente. Activez la navigation entre sous-agents dans Paramètres → Agents, puis redémarrez Claude dans ce volet.",
-        "subagentNavigationSetup": "Activez les raccourcis des sous-agents Claude CLI dans Paramètres → Agents, puis lancez Claude 2.1.300+ dans Orca. Vérifiez que keybindings.json associe toujours Ctrl+Alt+G, H ou V à command:orca-agent-view.",
+        "parentNavigationSetup": "Claude n'a pas pu ouvrir la conversation parente. Activez la navigation entre sous-agents dans Paramètres → Comportement et historique, puis redémarrez Claude dans ce volet.",
+        "subagentNavigationSetup": "Activez les raccourcis des sous-agents Claude CLI dans Paramètres → Comportement et historique, puis lancez Claude 2.1.300+ dans Orca. Vérifiez que keybindings.json associe toujours Ctrl+Alt+G, H ou V à command:orca-agent-view.",
         "permissionPrompt": "Répondez à la demande d’autorisation de Claude avant de changer d’agent.",
         "subagentNavigationPolicyBlocked": "La politique Claude de votre organisation bloque les plugins ; Orca ne peut donc pas ouvrir les sous-agents depuis la barre latérale."
       },
@@ -22736,7 +22736,7 @@
         "agentCommandFailed": "La Commande de {{agent}} dans Paramètres → Catalogue d’agents n’a pas lancé {{agent}} : {{detail}}. Modifiez-la ou réinitialisez-la.",
         "runtimeNotInstalled": "{{agent}} n'est pas installé sur l'ordinateur qui exécute ce chat. Installez-le depuis le chat dans une version récente d'Orca.",
         "fullAccessAsRoot": "{{agent}} n'utilisera pas l'Accès complet tant qu'il s'exécute en tant que root. Choisissez une autre autorisation pour {{agent}} dans Paramètres → Catalogue d’agents pour l'ordinateur qui exécute ce chat, puis démarrez un nouveau chat.",
-        "botToolsNeedStatusHooks": "Les bots {{agent}} ont besoin des Hooks de statut des agents : c'est grâce à eux que les outils d'un bot agissent en tant que ce bot. Activez-les pour {{agent}} dans Paramètres → Agents, puis démarrez une nouvelle discussion.",
+        "botToolsNeedStatusHooks": "Les bots {{agent}} ont besoin des Hooks de statut des agents : c'est grâce à eux que les outils d'un bot agissent en tant que ce bot. Activez-les pour {{agent}} dans Paramètres → Comportement et historique, puis démarrez une nouvelle discussion.",
         "botToolsGatewayOutdated": "La passerelle de {{agent}} exécute encore une ancienne version du plugin Orca, donc les outils de ce bot ne peuvent pas agir en tant que ce bot. Exécutez `hermes gateway stop`, puis démarrez une nouvelle discussion.",
         "launchPreparationFailed": "Orca n'a pas pu préparer le démarrage de {{agent}} sur l'ordinateur qui exécute ce chat.",
         "conversationOpenInTerminal": "{{agent}} exécute déjà cette conversation dans un autre terminal. Quittez {{agent}} là-bas ou fermez ce terminal pour continuer ici.",
@@ -33000,7 +33000,7 @@
       "reachComputer": "Vos fichiers, commandes et comptes sur {{computer}}",
       "reachComputerDetail": "En votre nom, dans la limite de l’autorisation ci-dessous.",
       "reachPermission": "Les nouvelles conversations démarrent en mode {{mode}}",
-      "reachPermissionUnknown": "Les nouvelles conversations démarrent selon vos réglages dans Paramètres → Agents",
+      "reachPermissionUnknown": "Les nouvelles conversations démarrent selon vos réglages dans Paramètres → Catalogue d’agents",
       "permissionFellBack": "{{agent}} n’a pas de mode {{mode}}, donc {{name}} utilise Demander l’approbation.",
       "codexAsk": "Sandbox Codex : lecture seule jusqu’à l’approbation d’une demande.",
       "codexOwnSandbox": "Codex utilise sa sandbox configurée.",
@@ -35636,14 +35636,14 @@
       "deleted_one": "{{count, number}} ancien chat supprimé",
       "deleted_other": "{{count, number}} anciens chats supprimés",
       "confirmTitle": "Libérer {{size}} ?",
-      "confirmDescription_one": "Supprime {{count, number}} chat provenant d'espaces de travail que vous avez déjà supprimés. Orca les supprimera également automatiquement à l'avenir (vous pouvez désactiver cette option dans <settingsLink>Paramètres > Agents</settingsLink>). Les chats de vos espaces de travail actuels sont conservés.",
-      "confirmDescription_other": "Supprime {{count, number}} chats provenant d'espaces de travail que vous avez déjà supprimés. Orca les supprimera également automatiquement à l'avenir (vous pouvez désactiver cette option dans <settingsLink>Paramètres > Agents</settingsLink>). Les chats de vos espaces de travail actuels sont conservés.",
+      "confirmDescription_one": "Supprime {{count, number}} chat provenant d'espaces de travail que vous avez déjà supprimés. Orca les supprimera également automatiquement à l'avenir (vous pouvez désactiver cette option dans <settingsLink>Paramètres > Comportement et historique</settingsLink>). Les chats de vos espaces de travail actuels sont conservés.",
+      "confirmDescription_other": "Supprime {{count, number}} chats provenant d'espaces de travail que vous avez déjà supprimés. Orca les supprimera également automatiquement à l'avenir (vous pouvez désactiver cette option dans <settingsLink>Paramètres > Comportement et historique</settingsLink>). Les chats de vos espaces de travail actuels sont conservés.",
       "freeUpSpace": "Libérer de l'espace",
       "deletedWorkspacesTitle": "Vous avez environ {{size}} de chats provenant d'espaces de travail supprimés",
       "deletedWorkspacesDescription": "Libérez de l'espace en les supprimant.",
       "left_many": "{{count, number}} chats n'ont pas été supprimés cette fois-ci.",
       "deleted_many": "{{count, number}} anciens chats supprimés",
-      "confirmDescription_many": "Supprime {{count, number}} chats provenant d'espaces de travail que vous avez déjà supprimés. Orca les supprimera également automatiquement à l'avenir (vous pouvez désactiver cette option dans <settingsLink>Paramètres > Agents</settingsLink>). Les chats de vos espaces de travail actuels sont conservés."
+      "confirmDescription_many": "Supprime {{count, number}} chats provenant d'espaces de travail que vous avez déjà supprimés. Orca les supprimera également automatiquement à l'avenir (vous pouvez désactiver cette option dans <settingsLink>Paramètres > Comportement et historique</settingsLink>). Les chats de vos espaces de travail actuels sont conservés."
     },
     "hiddenTabs": {
       "title": "Économisez la mémoire des onglets inactifs",

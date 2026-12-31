@@ -1116,7 +1116,7 @@
         "app": "Uygulama"
       },
       "general": "Genel",
-      "agents": "Ajanlar",
+      "agents": "Davranış ve geçmiş",
       "agentCatalog": "Ajan kataloğu",
       "chatVoice": "Sohbet ve ses",
       "bots": "Botlar",
@@ -1146,7 +1146,7 @@
       "searchDescription": "Varsayılanları ve CLI güncellemelerini ayarlayın, ajanları yükleyin ve başlatma komutlarını özelleştirin."
     },
     "chat": {
-      "permissionsAgentsLink": "Ayarlar → Ajanlar",
+      "permissionsAgentsLink": "Ayarlar → Ajan kataloğu",
       "permissionsTitle": "Yeni sohbetlerin izinleri",
       "permissionsAgentList": "Yeni sohbetlerin izinleri, ajana göre",
       "permissionsDescription": "Yalnızca yeni sohbetler için geçerlidir. Ajana özel varsayılanlar Ayarlar → Ajan kataloğu bölümündedir.",
@@ -2008,7 +2008,7 @@
         "appImage": "Orca’dan çıkın, ardından <path>{{path}}</path> dosyasını silin."
       },
       "openUninstaller": "Kaldırma programını aç",
-      "agentStatusOff": "Ajan durumu kapalı. Ayarlar → Ajanlar bölümünden açmadığınız sürece Orca kancaları yeniden eklemez.",
+      "agentStatusOff": "Ajan durumu kapalı. Ayarlar → Davranış ve geçmiş bölümünden açmadığınız sürece Orca kancaları yeniden eklemez.",
       "loadFailed": "Orca kendi kurduğu bileşenleri denetleyemedi.",
       "tryAgain": "Yeniden deneyin",
       "keeps": "Projeler, worktree'ler ve Orca ayarları korunur.",
@@ -4460,12 +4460,12 @@
         }
       },
       "claudeAgentRowView": {
-        "subagentNavigationSetup": "Ayarlar → Ajanlar bölümünde Claude CLI alt ajan kısayollarını açın, ardından Orca'da Claude 2.1.300+ başlatın. keybindings.json dosyasında Ctrl+Alt+G, H veya V tuşlarının hâlâ command:orca-agent-view komutuna atandığını kontrol edin.",
+        "subagentNavigationSetup": "Ayarlar → Davranış ve geçmiş bölümünde Claude CLI alt ajan kısayollarını açın, ardından Orca'da Claude 2.1.300+ başlatın. keybindings.json dosyasında Ctrl+Alt+G, H veya V tuşlarının hâlâ command:orca-agent-view komutuna atandığını kontrol edin.",
         "permissionPrompt": "Ajanlar arasında geçiş yapmadan önce Claude'un izin istemini yanıtlayın.",
         "openParentConversation": "Üst konuşmayı aç",
         "parentViewFailed": "Claude, üst konuşmayı açamadı. Claude bölmesinde yeniden deneyin.",
         "childViewFailed": "Claude bu ajanı açamadı. Claude bölmesinde yeniden deneyin.",
-        "parentNavigationSetup": "Claude, üst konuşmayı açamadı. Ayarlar → Ajanlar bölümünden alt ajanlar arasında gezinmeyi etkinleştirin, ardından bu bölmede Claude’u yeniden başlatın.",
+        "parentNavigationSetup": "Claude, üst konuşmayı açamadı. Ayarlar → Davranış ve geçmiş bölümünden alt ajanlar arasında gezinmeyi etkinleştirin, ardından bu bölmede Claude’u yeniden başlatın.",
         "subagentNavigationPolicyBlocked": "Kuruluşunuzun Claude politikası eklentileri engellediği için Orca, alt ajanları kenar çubuğundan açamaz."
       },
       "wslHostWindowsDriveRefusal": {
@@ -22925,7 +22925,7 @@
         "agentCommandFailed": "Ayarlar → Ajan kataloğu bölümündeki {{agent}} Komut ayarı {{agent}} uygulamasını başlatmadı: {{detail}}. Değiştirin veya sıfırlayın.",
         "runtimeNotInstalled": "Bu sohbetin çalıştığı bilgisayarda {{agent}} yüklü değil. Orca'nın güncel bir sürümünde sohbet içinden yükleyin.",
         "fullAccessAsRoot": "{{agent}}, root olarak çalışırken Tam erişim iznini kullanmaz. Bu sohbeti çalıştıran bilgisayarda Ayarlar → Ajan kataloğu bölümünden {{agent}} için başka bir izin seçin, ardından yeni bir sohbet başlatın.",
-        "botToolsNeedStatusHooks": "{{agent}} botları ajan durumu hook'larına ihtiyaç duyar: bir botun araçları bunlar sayesinde bot olarak çalışır. Ayarlar → Ajanlar bölümünden {{agent}} için açın, ardından yeni bir sohbet başlatın.",
+        "botToolsNeedStatusHooks": "{{agent}} botları ajan durumu hook'larına ihtiyaç duyar: bir botun araçları bunlar sayesinde bot olarak çalışır. Ayarlar → Davranış ve geçmiş bölümünden {{agent}} için açın, ardından yeni bir sohbet başlatın.",
         "botToolsGatewayOutdated": "{{agent}} ağ geçidi hâlâ Orca eklentisinin eski bir sürümüyle çalışıyor, bu yüzden bu botun araçları bot olarak çalışamıyor. `hermes gateway stop` komutunu çalıştırın, ardından yeni bir sohbet başlatın.",
         "launchPreparationFailed": "Orca, bu sohbeti çalıştıran bilgisayarda {{agent}} başlatmayı hazırlayamadı.",
         "conversationOpenInTerminal": "{{agent}} bu sohbeti zaten başka bir terminalde yürütüyor. Burada devam etmek için o terminalde {{agent}} uygulamasından çıkın veya terminali kapatın.",
@@ -31783,7 +31783,7 @@
       "reachComputer": "{{computer}} üzerindeki dosyalarınız, komutlarınız ve hesaplarınız",
       "reachComputerDetail": "Aşağıdaki iznin sınırları içinde sizin adınıza işlem yapar.",
       "reachPermission": "Yeni sohbetler {{mode}} modunda başlar",
-      "reachPermissionUnknown": "Yeni sohbetler Ayarlar → Ajanlar bölümündeki ayarla başlar",
+      "reachPermissionUnknown": "Yeni sohbetler Ayarlar → Ajan kataloğu bölümündeki ayarla başlar",
       "permissionFellBack": "{{agent}} ajanında {{mode}} modu bulunmadığından {{name}}, “Onay iste” modunu kullanır.",
       "codexAsk": "Codex korumalı ortamı: Bir istek onaylanana kadar salt okunur.",
       "codexOwnSandbox": "Codex, yapılandırılmış korumalı ortamını kullanır.",
@@ -34800,8 +34800,8 @@
       "deleted_one": "{{count, number}} eski sohbet silindi",
       "deleted_other": "{{count, number}} eski sohbet silindi",
       "confirmTitle": "{{size}} yer açılsın mı?",
-      "confirmDescription_one": "Zaten sildiğiniz çalışma alanlarından {{count, number}} sohbeti siler. Orca bunları bundan sonra otomatik olarak da silecektir (bunu <settingsLink>Ayarlar > Ajanlar</settingsLink> bölümünden kapatabilirsiniz). Mevcut çalışma alanlarınızdaki sohbetler korunur.",
-      "confirmDescription_other": "Zaten sildiğiniz çalışma alanlarından {{count, number}} sohbeti siler. Orca bunları bundan sonra otomatik olarak da silecektir (bunu <settingsLink>Ayarlar > Ajanlar</settingsLink> bölümünden kapatabilirsiniz). Mevcut çalışma alanlarınızdaki sohbetler korunur.",
+      "confirmDescription_one": "Zaten sildiğiniz çalışma alanlarından {{count, number}} sohbeti siler. Orca bunları bundan sonra otomatik olarak da silecektir (bunu <settingsLink>Ayarlar > Davranış ve geçmiş</settingsLink> bölümünden kapatabilirsiniz). Mevcut çalışma alanlarınızdaki sohbetler korunur.",
+      "confirmDescription_other": "Zaten sildiğiniz çalışma alanlarından {{count, number}} sohbeti siler. Orca bunları bundan sonra otomatik olarak da silecektir (bunu <settingsLink>Ayarlar > Davranış ve geçmiş</settingsLink> bölümünden kapatabilirsiniz). Mevcut çalışma alanlarınızdaki sohbetler korunur.",
       "freeUpSpace": "Yer aç",
       "deletedWorkspacesTitle": "Silinen çalışma alanlarından yaklaşık {{size}} boyutunda sohbetiniz var",
       "deletedWorkspacesDescription": "Bunları kaldırarak yer açın."

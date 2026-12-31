@@ -58,7 +58,7 @@
         "app": "アプリ"
       },
       "general": "一般",
-      "agents": "Agent",
+      "agents": "動作と履歴",
       "agentCatalog": "エージェントカタログ",
       "chatVoice": "チャットと音声",
       "bots": "ボット",
@@ -97,7 +97,7 @@
         "cliDescription": "新規 Agent はデフォルトで CLI で開きます。",
         "toggle": "デフォルトでチャット UI を使用"
       },
-      "permissionsAgentsLink": "設定 → Agent",
+      "permissionsAgentsLink": "設定 → エージェントカタログ",
       "permissionsTitle": "新しいチャットの権限",
       "permissionsAgentList": "新しいチャットの権限（Agent 別）",
       "permissionsDescription": "新しいチャットにのみ適用されます。ターミナルで開くAgentには、設定 → エージェントカタログ → Agentの権限が適用されます。",
@@ -1169,7 +1169,7 @@
         "appImage": "Orca を終了してから、<path>{{path}}</path> を削除してください。"
       },
       "openUninstaller": "アンインストーラーを開く",
-      "agentStatusOff": "Agent ステータスはオフです。「設定 → Agent」でオンにしない限り、Orca がフックを再び追加することはありません。",
+      "agentStatusOff": "Agent ステータスはオフです。「設定 → 動作と履歴」でオンにしない限り、Orca がフックを再び追加することはありません。",
       "loadFailed": "Orca はインストールしたものを確認できませんでした。",
       "tryAgain": "再試行",
       "keeps": "プロジェクト、ワークツリー、Orca の設定は残ります。",
@@ -3396,8 +3396,8 @@
         "openParentConversation": "親の会話を開く",
         "parentViewFailed": "Claude は親の会話を開けませんでした。Claude ペインでもう一度お試しください。",
         "childViewFailed": "Claude はこの Agent を開けませんでした。Claude ペインでもう一度お試しください。",
-        "parentNavigationSetup": "Claude は親の会話を開けませんでした。設定 → Agent でサブ Agent ナビゲーションを有効にしてから、このペインで Claude を再起動してください。",
-        "subagentNavigationSetup": "「設定 → Agent」で Claude CLI のサブ Agent ショートカットを有効にし、Orca で Claude 2.1.300 以降を起動してください。keybindings.json で Ctrl+Alt+G、H、V のいずれかが command:orca-agent-view に割り当てられていることを確認してください。",
+        "parentNavigationSetup": "Claude は親の会話を開けませんでした。設定 → 動作と履歴 でサブ Agent ナビゲーションを有効にしてから、このペインで Claude を再起動してください。",
+        "subagentNavigationSetup": "「設定 → 動作と履歴」で Claude CLI のサブ Agent ショートカットを有効にし、Orca で Claude 2.1.300 以降を起動してください。keybindings.json で Ctrl+Alt+G、H、V のいずれかが command:orca-agent-view に割り当てられていることを確認してください。",
         "permissionPrompt": "Agent を切り替える前に、Claude の権限確認に応答してください。",
         "subagentNavigationPolicyBlocked": "組織の Claude ポリシーでプラグインがブロックされているため、Orca はサイドバーからサブ Agent を開けません。"
       },
@@ -21871,7 +21871,7 @@
         "agentCommandFailed": "設定 → エージェントカタログ にある {{agent}} の「コマンド」で {{agent}} を起動できませんでした: {{detail}}。コマンドを変更するかリセットしてください。",
         "runtimeNotInstalled": "{{agent}} はこのチャットを実行しているコンピューターにインストールされていません。最新バージョンの Orca でチャットからインストールしてください。",
         "fullAccessAsRoot": "{{agent}} は root として実行されている間はフルアクセスを使用しません。このチャットを実行しているコンピューターの [設定 → エージェントカタログ] で {{agent}} に別の権限を選択してから、新しいチャットを開始してください。",
-        "botToolsNeedStatusHooks": "{{agent}} のボットにはAgent 状態フックが必要です。ボットのツールはこれによってボットとして動作します。[設定 → Agent] で {{agent}} のフックをオンにしてから、新しいチャットを開始してください。",
+        "botToolsNeedStatusHooks": "{{agent}} のボットにはAgent 状態フックが必要です。ボットのツールはこれによってボットとして動作します。[設定 → 動作と履歴] で {{agent}} のフックをオンにしてから、新しいチャットを開始してください。",
         "botToolsGatewayOutdated": "{{agent}} のゲートウェイがまだ古い Orca プラグインで動作しているため、このボットのツールはボットとして動作できません。`hermes gateway stop` を実行してから、新しいチャットを開始してください。",
         "launchPreparationFailed": "Orca は、このチャットを実行しているコンピューターで {{agent}} の起動を準備できませんでした。",
         "conversationOpenInTerminal": "{{agent}} は別のターミナルですでにこの会話を実行しています。そちらの {{agent}} を終了するか、そのターミナルを閉じて、ここで続けてください。",
@@ -35014,8 +35014,8 @@
       "deleted_one": "{{count, number}} 件の古いチャットを削除しました",
       "deleted_other": "{{count, number}} 件の古いチャットを削除しました",
       "confirmTitle": "{{size}} を解放しますか？",
-      "confirmDescription_one": "すでに削除したワークスペースのチャット {{count, number}} 件を削除します。今後も Orca が自動的に削除します（<settingsLink>設定 > Agent</settingsLink>でオフにできます）。現在のワークスペースのチャットは残ります。",
-      "confirmDescription_other": "すでに削除したワークスペースのチャット {{count, number}} 件を削除します。今後も Orca が自動的に削除します（<settingsLink>設定 > Agent</settingsLink>でオフにできます）。現在のワークスペースのチャットは残ります。",
+      "confirmDescription_one": "すでに削除したワークスペースのチャット {{count, number}} 件を削除します。今後も Orca が自動的に削除します（<settingsLink>設定 > 動作と履歴</settingsLink>でオフにできます）。現在のワークスペースのチャットは残ります。",
+      "confirmDescription_other": "すでに削除したワークスペースのチャット {{count, number}} 件を削除します。今後も Orca が自動的に削除します（<settingsLink>設定 > 動作と履歴</settingsLink>でオフにできます）。現在のワークスペースのチャットは残ります。",
       "freeUpSpace": "空き容量を増やす",
       "deletedWorkspacesTitle": "削除済みワークスペースのチャットが約 {{size}} あります",
       "deletedWorkspacesDescription": "削除して空き容量を増やしましょう。"

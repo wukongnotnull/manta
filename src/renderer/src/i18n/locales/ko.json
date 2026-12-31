@@ -58,7 +58,7 @@
         "app": "앱"
       },
       "general": "일반",
-      "agents": "에이전트",
+      "agents": "동작 및 기록",
       "agentCatalog": "에이전트 목록",
       "chatVoice": "채팅 및 음성",
       "bots": "봇",
@@ -88,7 +88,7 @@
       "searchDescription": "기본값과 CLI 업데이트를 설정하고 에이전트를 설치하거나 실행 명령을 변경합니다."
     },
     "chat": {
-      "permissionsAgentsLink": "설정 → 에이전트",
+      "permissionsAgentsLink": "설정 → 에이전트 목록",
       "permissionsTitle": "새 채팅의 권한",
       "permissionsAgentList": "새 채팅의 권한(에이전트별)",
       "permissionsDescription": "새 채팅에만 적용됩니다. 에이전트별 기본값은 설정 → 에이전트 목록에 있습니다.",
@@ -968,7 +968,7 @@
         "appImage": "Orca를 종료한 뒤 <path>{{path}}</path>을(를) 삭제하세요."
       },
       "openUninstaller": "제거 프로그램 열기",
-      "agentStatusOff": "에이전트 상태가 꺼져 있습니다. 설정 → 에이전트에서 켜지 않으면 Orca가 훅을 다시 추가하지 않습니다.",
+      "agentStatusOff": "에이전트 상태가 꺼져 있습니다. 설정 → 동작 및 기록에서 켜지 않으면 Orca가 훅을 다시 추가하지 않습니다.",
       "loadFailed": "Orca가 설치한 항목을 확인하지 못했습니다.",
       "tryAgain": "다시 시도",
       "keeps": "프로젝트, 워크트리, Orca 설정은 유지됩니다.",
@@ -3396,8 +3396,8 @@
         "openParentConversation": "상위 대화 열기",
         "parentViewFailed": "Claude가 상위 대화를 열지 못했습니다. Claude 창에서 다시 시도하세요.",
         "childViewFailed": "Claude가 이 에이전트를 열지 못했습니다. Claude 창에서 다시 시도하세요.",
-        "parentNavigationSetup": "Claude가 상위 대화를 열지 못했습니다. 설정 → 에이전트에서 서브에이전트 이동을 켠 뒤 이 창에서 Claude를 다시 시작하세요.",
-        "subagentNavigationSetup": "설정 → 에이전트에서 Claude CLI 하위 에이전트 단축키를 켠 후 Orca에서 Claude 2.1.300+를 실행하세요. keybindings.json에서 Ctrl+Alt+G, H 또는 V가 여전히 command:orca-agent-view에 연결되어 있는지 확인하세요.",
+        "parentNavigationSetup": "Claude가 상위 대화를 열지 못했습니다. 설정 → 동작 및 기록에서 서브에이전트 이동을 켠 뒤 이 창에서 Claude를 다시 시작하세요.",
+        "subagentNavigationSetup": "설정 → 동작 및 기록에서 Claude CLI 하위 에이전트 단축키를 켠 후 Orca에서 Claude 2.1.300+를 실행하세요. keybindings.json에서 Ctrl+Alt+G, H 또는 V가 여전히 command:orca-agent-view에 연결되어 있는지 확인하세요.",
         "permissionPrompt": "에이전트를 전환하기 전에 Claude의 권한 요청에 응답하세요.",
         "subagentNavigationPolicyBlocked": "조직의 Claude 정책이 플러그인을 차단하므로 Orca가 사이드바에서 하위 에이전트를 열 수 없습니다."
       },
@@ -21881,7 +21881,7 @@
         "agentCommandFailed": "설정 → 에이전트 목록에서 {{agent}}의 명령이 {{agent}}을(를) 시작하지 못했습니다: {{detail}}. 명령을 변경하거나 초기화하세요.",
         "runtimeNotInstalled": "{{agent}}이(가) 이 채팅을 실행하는 컴퓨터에 설치되어 있지 않습니다. 최신 버전의 Orca에서 채팅을 통해 설치하세요.",
         "fullAccessAsRoot": "{{agent}}은(는) root로 실행되는 동안 전체 액세스를 사용하지 않습니다. 이 채팅을 실행하는 컴퓨터의 설정 → 에이전트 목록에서 {{agent}}에 다른 권한을 선택한 다음 새 채팅을 시작하세요.",
-        "botToolsNeedStatusHooks": "{{agent}} 봇에는 에이전트 상태 훅이 필요합니다. 봇의 도구는 이 훅을 통해 봇으로 동작합니다. 설정 → 에이전트에서 {{agent}}에 대해 켠 다음 새 채팅을 시작하세요.",
+        "botToolsNeedStatusHooks": "{{agent}} 봇에는 에이전트 상태 훅이 필요합니다. 봇의 도구는 이 훅을 통해 봇으로 동작합니다. 설정 → 동작 및 기록에서 {{agent}}에 대해 켠 다음 새 채팅을 시작하세요.",
         "botToolsGatewayOutdated": "{{agent}}의 게이트웨이가 아직 이전 버전의 Orca 플러그인으로 실행 중이라 이 봇의 도구가 봇으로 동작할 수 없습니다. `hermes gateway stop`을 실행한 다음 새 채팅을 시작하세요.",
         "launchPreparationFailed": "Orca가 이 채팅을 실행하는 컴퓨터에서 {{agent}} 시작을 준비하지 못했습니다.",
         "conversationOpenInTerminal": "{{agent}}이(가) 다른 터미널에서 이미 이 대화를 실행 중입니다. 그곳에서 {{agent}}을(를) 종료하거나 해당 터미널을 닫은 후 여기서 계속하세요.",
@@ -35041,8 +35041,8 @@
       "deleted_one": "오래된 채팅 {{count, number}}개 삭제됨",
       "deleted_other": "오래된 채팅 {{count, number}}개 삭제됨",
       "confirmTitle": "{{size}}를 확보할까요?",
-      "confirmDescription_one": "이미 삭제한 워크스페이스의 채팅 {{count, number}}개를 삭제합니다. 앞으로 Orca가 이를 자동으로 삭제합니다(<settingsLink>설정 > 에이전트</settingsLink>에서 끌 수 있음). 현재 워크스페이스의 채팅은 유지됩니다.",
-      "confirmDescription_other": "이미 삭제한 워크스페이스의 채팅 {{count, number}}개를 삭제합니다. 앞으로 Orca가 이를 자동으로 삭제합니다(<settingsLink>설정 > 에이전트</settingsLink>에서 끌 수 있음). 현재 워크스페이스의 채팅은 유지됩니다.",
+      "confirmDescription_one": "이미 삭제한 워크스페이스의 채팅 {{count, number}}개를 삭제합니다. 앞으로 Orca가 이를 자동으로 삭제합니다(<settingsLink>설정 > 동작 및 기록</settingsLink>에서 끌 수 있음). 현재 워크스페이스의 채팅은 유지됩니다.",
+      "confirmDescription_other": "이미 삭제한 워크스페이스의 채팅 {{count, number}}개를 삭제합니다. 앞으로 Orca가 이를 자동으로 삭제합니다(<settingsLink>설정 > 동작 및 기록</settingsLink>에서 끌 수 있음). 현재 워크스페이스의 채팅은 유지됩니다.",
       "freeUpSpace": "공간 확보",
       "deletedWorkspacesTitle": "삭제된 워크스페이스의 채팅이 약 {{size}} 있습니다",
       "deletedWorkspacesDescription": "제거하여 공간을 확보하세요."

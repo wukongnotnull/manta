@@ -1258,7 +1258,7 @@
   },
   "settings": {
     "chat": {
-      "permissionsAgentsLink": "Settings → Agents",
+      "permissionsAgentsLink": "Settings → Agent catalog",
       "permissionsTitle": "Permissions for new chats",
       "permissionsAgentList": "Permissions for new chats, by agent",
       "permissionsDescription": "New chats only. Agent-specific defaults are in Settings → Agent catalog.",
@@ -2689,7 +2689,7 @@
         "appImage": "Quit Orca, then delete <path>{{path}}</path>."
       },
       "openUninstaller": "Open uninstaller",
-      "agentStatusOff": "Agent status is off. Orca won't add hooks again unless you turn it on in Settings → Agents.",
+      "agentStatusOff": "Agent status is off. Orca won't add hooks again unless you turn it on in Settings → Behavior & history.",
       "loadFailed": "Orca could not check what it installed.",
       "tryAgain": "Try again",
       "keeps": "Projects, worktrees and Orca settings stay.",
@@ -3545,7 +3545,7 @@
         "app": "App"
       },
       "general": "General",
-      "agents": "Agents",
+      "agents": "Behavior & history",
       "agentCatalog": "Agent catalog",
       "chatVoice": "Chat & voice",
       "bots": "Bots",
@@ -4628,9 +4628,9 @@
         "openParentConversation": "Open parent conversation",
         "parentViewFailed": "Claude could not open the parent conversation. Try again in the Claude pane.",
         "childViewFailed": "Claude could not open this agent. Try again in the Claude pane.",
-        "parentNavigationSetup": "Claude could not open the parent conversation. Enable subagent navigation in Settings → Agents, then restart Claude in this pane.",
+        "parentNavigationSetup": "Claude could not open the parent conversation. Enable subagent navigation in Settings → Behavior & history, then restart Claude in this pane.",
         "subagentNavigationPolicyBlocked": "Your organization’s Claude policy blocks plugins, so Orca can’t open subagents from the sidebar.",
-        "subagentNavigationSetup": "Enable Claude CLI subagent shortcuts in Settings → Agents, then launch Claude 2.1.300+ in Orca. Check that keybindings.json still binds Ctrl+Alt+G, H, or V to command:orca-agent-view.",
+        "subagentNavigationSetup": "Enable Claude CLI subagent shortcuts in Settings → Behavior & history, then launch Claude 2.1.300+ in Orca. Check that keybindings.json still binds Ctrl+Alt+G, H, or V to command:orca-agent-view.",
         "permissionPrompt": "Answer Claude’s permission prompt before switching agents."
       },
       "wslHostWindowsDriveRefusal": {
@@ -23270,7 +23270,7 @@
         "runtimeNotInstalled": "{{agent}} isn't installed on the computer running this chat. Install it from the chat in a current version of Orca.",
         "autoPermissionUnavailable": "{{agent}} doesn't offer Approve for me on this computer or account. Choose another permission, then retry your message.",
         "fullAccessAsRoot": "{{agent}} won't use Full access while it runs as root. Choose another permission for {{agent}} in Settings → Agent catalog for the computer running this chat, then start a new chat.",
-        "botToolsNeedStatusHooks": "{{agent}} bots need Agent status hooks: they are how a bot's tools act as the bot. Turn them on for {{agent}} in Settings → Agents, then start a new chat.",
+        "botToolsNeedStatusHooks": "{{agent}} bots need Agent status hooks: they are how a bot's tools act as the bot. Turn them on for {{agent}} in Settings → Behavior & history, then start a new chat.",
         "botToolsGatewayOutdated": "{{agent}}'s gateway is still running an older copy of Orca's plugin, so this bot's tools can't act as the bot. Run `hermes gateway stop`, then start a new chat.",
         "launchPreparationFailed": "Orca couldn't prepare {{agent}} to start on the computer running this chat.",
         "conversationOpenElsewhere": "Another Codex window, terminal or chat has this conversation open. Close it there and try again.",
@@ -32043,7 +32043,7 @@
       "reachComputer": "Your files, commands and accounts on {{computer}}",
       "reachComputerDetail": "As you, as far as the permission below allows.",
       "reachPermission": "New conversations start in {{mode}}",
-      "reachPermissionUnknown": "New conversations start from Settings → Agents",
+      "reachPermissionUnknown": "New conversations start from Settings → Agent catalog",
       "permissionFellBack": "{{agent}} has no {{mode}} mode, so {{name}} uses Ask for approval.",
       "codexAsk": "Codex sandbox: read-only until a request is approved.",
       "codexOwnSandbox": "Codex uses its configured sandbox.",
@@ -35632,8 +35632,8 @@
       "deleted_one": "Deleted {{count, number}} old chat",
       "deleted_other": "Deleted {{count, number}} old chats",
       "confirmTitle": "Free up {{size}}?",
-      "confirmDescription_one": "Deletes {{count, number}} chat from workspaces you've already deleted. Orca will also delete them automatically from now on (you can turn it off in <settingsLink>Settings > Agents</settingsLink>). Chats in your current workspaces stay.",
-      "confirmDescription_other": "Deletes {{count, number}} chats from workspaces you've already deleted. Orca will also delete them automatically from now on (you can turn it off in <settingsLink>Settings > Agents</settingsLink>). Chats in your current workspaces stay.",
+      "confirmDescription_one": "Deletes {{count, number}} chat from workspaces you've already deleted. Orca will also delete them automatically from now on (you can turn it off in <settingsLink>Settings > Behavior & history</settingsLink>). Chats in your current workspaces stay.",
+      "confirmDescription_other": "Deletes {{count, number}} chats from workspaces you've already deleted. Orca will also delete them automatically from now on (you can turn it off in <settingsLink>Settings > Behavior & history</settingsLink>). Chats in your current workspaces stay.",
       "freeUpSpace": "Free up space",
       "deletedWorkspacesTitle": "You have about {{size}} of chats from deleted workspaces",
       "deletedWorkspacesDescription": "Free up space by removing them."

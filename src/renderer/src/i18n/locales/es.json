@@ -58,7 +58,7 @@
         "app": "Aplicación"
       },
       "general": "General",
-      "agents": "Agentes",
+      "agents": "Comportamiento e historial",
       "agentCatalog": "Catálogo de agentes",
       "chatVoice": "Chat y voz",
       "bots": "Bots",
@@ -88,7 +88,7 @@
       "searchDescription": "Configura los valores predeterminados y las actualizaciones de la CLI, instala agentes y personaliza los comandos de inicio."
     },
     "chat": {
-      "permissionsAgentsLink": "Configuración → Agentes",
+      "permissionsAgentsLink": "Configuración → Catálogo de agentes",
       "permissionsTitle": "Permisos para chats nuevos",
       "permissionsAgentList": "Permisos para chats nuevos, por agente",
       "permissionsDescription": "Se aplica solo a chats nuevos. Los agentes que abres en una terminal usan Configuración → Catálogo de agentes → Permisos de agentes.",
@@ -1005,7 +1005,7 @@
         "appImage": "Sal de Orca y luego elimina <path>{{path}}</path>."
       },
       "openUninstaller": "Abrir el desinstalador",
-      "agentStatusOff": "El estado de los agentes está desactivado. Orca no volverá a agregar hooks a menos que lo actives en Ajustes → Agentes.",
+      "agentStatusOff": "El estado de los agentes está desactivado. Orca no volverá a agregar hooks a menos que lo actives en Ajustes → Comportamiento e historial.",
       "loadFailed": "Orca no pudo comprobar lo que instaló.",
       "tryAgain": "Volver a intentarlo",
       "keeps": "Los proyectos, los worktrees y los ajustes de Orca se conservan.",
@@ -3458,12 +3458,12 @@
         }
       },
       "claudeAgentRowView": {
-        "subagentNavigationSetup": "Activa los atajos de subagentes de Claude CLI en Configuración → Agentes y luego inicia Claude 2.1.300+ en Orca. Comprueba que keybindings.json siga asignando Ctrl+Alt+G, H o V a command:orca-agent-view.",
+        "subagentNavigationSetup": "Activa los atajos de subagentes de Claude CLI en Configuración → Comportamiento e historial y luego inicia Claude 2.1.300+ en Orca. Comprueba que keybindings.json siga asignando Ctrl+Alt+G, H o V a command:orca-agent-view.",
         "permissionPrompt": "Responde a la solicitud de permiso de Claude antes de cambiar de agente.",
         "openParentConversation": "Abrir la conversación principal",
         "parentViewFailed": "Claude no pudo abrir la conversación principal. Vuelve a intentarlo en el panel de Claude.",
         "childViewFailed": "Claude no pudo abrir este agente. Vuelve a intentarlo en el panel de Claude.",
-        "parentNavigationSetup": "Claude no pudo abrir la conversación principal. Activa la navegación de subagentes en Ajustes → Agentes y reinicia Claude en este panel.",
+        "parentNavigationSetup": "Claude no pudo abrir la conversación principal. Activa la navegación de subagentes en Ajustes → Comportamiento e historial y reinicia Claude en este panel.",
         "subagentNavigationPolicyBlocked": "La política de Claude de tu organización bloquea los plugins, por lo que Orca no puede abrir subagentes desde la barra lateral."
       },
       "dropFailureReason": {
@@ -22107,7 +22107,7 @@
         "agentCommandFailed": "El Comando de {{agent}} en Configuración → Catálogo de agentes no inició {{agent}}: {{detail}}. Cámbialo o restablécelo.",
         "runtimeNotInstalled": "{{agent}} no está instalado en el equipo que ejecuta este chat. Instálelo desde el chat en una versión actual de Orca.",
         "fullAccessAsRoot": "{{agent}} no usará Acceso total mientras se ejecute como root. Elija otro permiso para {{agent}} en Configuración → Catálogo de agentes para el equipo que ejecuta este chat y luego inicie un chat nuevo.",
-        "botToolsNeedStatusHooks": "Los bots de {{agent}} necesitan los Hooks de estado del agente: son lo que permite que las herramientas de un bot actúen como el bot. Actívalos para {{agent}} en Configuración → Agentes y luego inicia un chat nuevo.",
+        "botToolsNeedStatusHooks": "Los bots de {{agent}} necesitan los Hooks de estado del agente: son lo que permite que las herramientas de un bot actúen como el bot. Actívalos para {{agent}} en Configuración → Comportamiento e historial y luego inicia un chat nuevo.",
         "botToolsGatewayOutdated": "El gateway de {{agent}} todavía ejecuta una versión anterior del plugin de Orca, así que las herramientas de este bot no pueden actuar como el bot. Ejecuta `hermes gateway stop` y luego inicia un chat nuevo.",
         "launchPreparationFailed": "Orca no pudo preparar el inicio de {{agent}} en el equipo que ejecuta este chat.",
         "conversationOpenInTerminal": "{{agent}} ya está ejecutando esta conversación en otra terminal. Sal de {{agent}} allí o cierra esa terminal para continuar aquí.",
@@ -33416,7 +33416,7 @@
       "reachComputer": "Tus archivos, comandos y cuentas en {{computer}}",
       "reachComputerDetail": "Como tú, hasta donde lo permita el permiso de abajo.",
       "reachPermission": "Las conversaciones nuevas empiezan en {{mode}}",
-      "reachPermissionUnknown": "Las conversaciones nuevas empiezan con lo configurado en Configuración → Agentes",
+      "reachPermissionUnknown": "Las conversaciones nuevas empiezan con lo configurado en Configuración → Catálogo de agentes",
       "permissionFellBack": "{{agent}} no tiene modo {{mode}}, así que {{name}} usa Pedir aprobación.",
       "codexAsk": "Sandbox de Codex: solo lectura hasta que se apruebe una solicitud.",
       "codexOwnSandbox": "Codex usa su sandbox configurado.",
@@ -35636,14 +35636,14 @@
       "deleted_one": "Se eliminó {{count, number}} chat antiguo",
       "deleted_other": "Se eliminaron {{count, number}} chats antiguos",
       "confirmTitle": "¿Liberar {{size}}?",
-      "confirmDescription_one": "Elimina {{count, number}} chat de espacios de trabajo que ya eliminaste. A partir de ahora, Orca también los eliminará automáticamente (puedes desactivarlo en <settingsLink>Configuración > Agentes</settingsLink>). Los chats de tus espacios de trabajo actuales se conservan.",
-      "confirmDescription_other": "Elimina {{count, number}} chats de espacios de trabajo que ya eliminaste. A partir de ahora, Orca también los eliminará automáticamente (puedes desactivarlo en <settingsLink>Configuración > Agentes</settingsLink>). Los chats de tus espacios de trabajo actuales se conservan.",
+      "confirmDescription_one": "Elimina {{count, number}} chat de espacios de trabajo que ya eliminaste. A partir de ahora, Orca también los eliminará automáticamente (puedes desactivarlo en <settingsLink>Configuración > Comportamiento e historial</settingsLink>). Los chats de tus espacios de trabajo actuales se conservan.",
+      "confirmDescription_other": "Elimina {{count, number}} chats de espacios de trabajo que ya eliminaste. A partir de ahora, Orca también los eliminará automáticamente (puedes desactivarlo en <settingsLink>Configuración > Comportamiento e historial</settingsLink>). Los chats de tus espacios de trabajo actuales se conservan.",
       "freeUpSpace": "Liberar espacio",
       "deletedWorkspacesTitle": "Tienes aproximadamente {{size}} en chats de espacios de trabajo eliminados",
       "deletedWorkspacesDescription": "Libera espacio eliminándolos.",
       "left_many": "No se eliminaron {{count, number}} chats esta vez.",
       "deleted_many": "Se eliminaron {{count, number}} chats antiguos",
-      "confirmDescription_many": "Elimina {{count, number}} chats de espacios de trabajo que ya eliminaste. A partir de ahora, Orca también los eliminará automáticamente (puedes desactivarlo en <settingsLink>Configuración > Agentes</settingsLink>). Los chats de tus espacios de trabajo actuales se conservan."
+      "confirmDescription_many": "Elimina {{count, number}} chats de espacios de trabajo que ya eliminaste. A partir de ahora, Orca también los eliminará automáticamente (puedes desactivarlo en <settingsLink>Configuración > Comportamiento e historial</settingsLink>). Los chats de tus espacios de trabajo actuales se conservan."
     },
     "hiddenTabs": {
       "title": "Ahorra memoria de las pestañas inactivas",

@@ -1164,7 +1164,7 @@
         "app": "應用程式"
       },
       "general": "一般",
-      "agents": "代理程式",
+      "agents": "行為與歷史",
       "agentCatalog": "代理程式目錄",
       "chatVoice": "聊天與語音",
       "bots": "機器人",
@@ -1194,7 +1194,7 @@
       "searchDescription": "設定代理程式預設值和 CLI 更新，安裝代理程式並自訂啟動命令。"
     },
     "chat": {
-      "permissionsAgentsLink": "設定 → 代理程式",
+      "permissionsAgentsLink": "設定 → 代理程式目錄",
       "permissionsTitle": "新聊天的權限",
       "permissionsAgentList": "新聊天的權限（依代理程式）",
       "permissionsDescription": "僅適用於新聊天。各代理程式的預設設定位於「設定 → 代理程式目錄」。",
@@ -2455,7 +2455,7 @@
         "appImage": "結束 Orca，然後刪除 <path>{{path}}</path>。"
       },
       "openUninstaller": "開啟解除安裝程式",
-      "agentStatusOff": "「代理程式狀態鉤子」已關閉。除非你到「設定 → 代理程式」重新開啟，否則 Orca 不會再加入鉤子。",
+      "agentStatusOff": "「代理程式狀態鉤子」已關閉。除非你到「設定 → 行為與歷史」重新開啟，否則 Orca 不會再加入鉤子。",
       "loadFailed": "Orca 無法檢查它安裝了哪些項目。",
       "tryAgain": "再試一次",
       "keeps": "專案、工作樹和 Orca 設定會保留。",
@@ -4511,8 +4511,8 @@
         "openParentConversation": "開啟上層對話",
         "parentViewFailed": "Claude 無法開啟上層對話。請在 Claude 窗格中再試一次。",
         "childViewFailed": "Claude 無法開啟此代理程式。請在 Claude 窗格中再試一次。",
-        "parentNavigationSetup": "Claude 無法開啟上層對話。請在「設定 → 代理程式」中啟用子代理程式導覽，然後在此窗格中重新啟動 Claude。",
-        "subagentNavigationSetup": "請在「設定 → 代理程式」中啟用 Claude CLI 子代理程式快速鍵，再於 Orca 中啟動 Claude 2.1.300+。請確認 keybindings.json 仍將 Ctrl+Alt+G、H 或 V 繫結至 command:orca-agent-view。",
+        "parentNavigationSetup": "Claude 無法開啟上層對話。請在「設定 → 行為與歷史」中啟用子代理程式導覽，然後在此窗格中重新啟動 Claude。",
+        "subagentNavigationSetup": "請在「設定 → 行為與歷史」中啟用 Claude CLI 子代理程式快速鍵，再於 Orca 中啟動 Claude 2.1.300+。請確認 keybindings.json 仍將 Ctrl+Alt+G、H 或 V 繫結至 command:orca-agent-view。",
         "permissionPrompt": "切換代理程式前，請先回應 Claude 的權限提示。",
         "subagentNavigationPolicyBlocked": "你所屬組織的 Claude 原則封鎖了外掛程式，因此 Orca 無法從側邊欄開啟子代理程式。"
       },
@@ -23149,7 +23149,7 @@
         "agentCommandFailed": "{{agent}} 在「設定 → 代理程式目錄」中的命令未能啟動 {{agent}}：{{detail}}。請修改或重設。",
         "runtimeNotInstalled": "執行此聊天的電腦上未安裝 {{agent}}。請在新版 Orca 中從聊天裡安裝。",
         "fullAccessAsRoot": "{{agent}} 以 root 身分執行時不會使用「完整存取權」。請在執行此聊天的電腦上，前往「設定 → 代理程式目錄」為 {{agent}} 選擇其他權限，然後開始新的聊天。",
-        "botToolsNeedStatusHooks": "{{agent}} 機器人需要代理程式狀態鉤子：機器人的工具正是透過它們以機器人身分運作。請在「設定 → 代理程式」中為 {{agent}} 開啟，然後開始新的聊天。",
+        "botToolsNeedStatusHooks": "{{agent}} 機器人需要代理程式狀態鉤子：機器人的工具正是透過它們以機器人身分運作。請在「設定 → 行為與歷史」中為 {{agent}} 開啟，然後開始新的聊天。",
         "botToolsGatewayOutdated": "{{agent}} 的閘道仍在執行舊版 Orca 外掛，因此此機器人的工具無法以機器人身分運作。請執行 `hermes gateway stop`，然後開始新的聊天。",
         "launchPreparationFailed": "Orca 無法在執行此聊天的電腦上準備啟動 {{agent}}。",
         "conversationOpenInTerminal": "{{agent}} 已在另一個終端機中執行此對話。請在該處結束 {{agent}} 或關閉該終端機，以便在此繼續。",
@@ -35306,8 +35306,8 @@
       "deleted_one": "已刪除 {{count, number}} 則舊聊天",
       "deleted_other": "已刪除 {{count, number}} 則舊聊天",
       "confirmTitle": "要釋放 {{size}} 空間嗎？",
-      "confirmDescription_one": "刪除來自你已刪除工作區的 {{count, number}} 則聊天。從現在起，Orca 也會自動刪除這些聊天（你可以在「<settingsLink>設定 > 代理程式</settingsLink>」中關閉）。目前工作區中的聊天會保留。",
-      "confirmDescription_other": "刪除來自你已刪除工作區的 {{count, number}} 則聊天。從現在起，Orca 也會自動刪除這些聊天（你可以在「<settingsLink>設定 > 代理程式</settingsLink>」中關閉）。目前工作區中的聊天會保留。",
+      "confirmDescription_one": "刪除來自你已刪除工作區的 {{count, number}} 則聊天。從現在起，Orca 也會自動刪除這些聊天（你可以在「<settingsLink>設定 > 行為與歷史</settingsLink>」中關閉）。目前工作區中的聊天會保留。",
+      "confirmDescription_other": "刪除來自你已刪除工作區的 {{count, number}} 則聊天。從現在起，Orca 也會自動刪除這些聊天（你可以在「<settingsLink>設定 > 行為與歷史</settingsLink>」中關閉）。目前工作區中的聊天會保留。",
       "freeUpSpace": "釋放空間",
       "deletedWorkspacesTitle": "已刪除的工作區中還有約 {{size}} 的聊天記錄",
       "deletedWorkspacesDescription": "移除這些記錄即可釋放空間。"

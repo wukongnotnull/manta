@@ -163,11 +163,11 @@ export async function viewClaudeAgentFromRow(agent: DashboardAgentRow): Promise<
           : parentDestination
             ? translate(
                 'auto.lib.claudeAgentRowView.parentNavigationSetup',
-                'Claude could not open the parent conversation. Enable subagent navigation in Settings → Agents, then restart Claude in this pane.'
+                'Claude could not open the parent conversation. Enable subagent navigation in Settings → Behavior & history, then restart Claude in this pane.'
               )
             : translate(
                 'auto.lib.claudeAgentRowView.subagentNavigationSetup',
-                'Enable Claude CLI subagent shortcuts in Settings → Agents, then launch Claude 2.1.300+ in Orca. Check that keybindings.json still binds Ctrl+Alt+G, H, or V to command:orca-agent-view.'
+                'Enable Claude CLI subagent shortcuts in Settings → Behavior & history, then launch Claude 2.1.300+ in Orca. Check that keybindings.json still binds Ctrl+Alt+G, H, or V to command:orca-agent-view.'
               )
       )
     } else {
