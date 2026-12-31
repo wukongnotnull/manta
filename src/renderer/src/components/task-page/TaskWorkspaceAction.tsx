@@ -44,7 +44,7 @@ export function TaskWorkspaceAction({
           data-contextual-tour-target="tasks-start-workspace"
         >
           {attached.length ? t('tasksUi.open', 'Open') : startLabel}
-          <ArrowUpRight className="size-3" />
+          <ArrowUpRight className="size-[11px]" />
         </Button>
       )}
       {attached.length > 0 && (

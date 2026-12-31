@@ -56,7 +56,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { AutomationTemplateEmptyState } from '../authoring/AutomationTemplateEmptyState'
 import { AutomationListToolbar } from './AutomationListToolbar'
 import { useAutomationListGroups } from './use-automation-list-groups'
-import { AUTOMATIONS_MEASURE_CLASS } from '../AutomationsPageFrame'
+import { RAIL_PAGE_LIST_WIDTH } from '@/components/rail-page/RailPageTitle'
 
 /** The prototype's measure: one centered column the title, controls and cards all share. */
 export type AutomationsListPanelProps = {
@@ -307,19 +307,14 @@ export function AutomationsListPanel(props: AutomationsListPanelProps): React.JS
         data-contextual-tour-target="automations-list"
         className="scrollbar-sleek min-h-0 flex-1 overflow-auto"
       >
-        <div className={AUTOMATIONS_MEASURE_CLASS}>
-          <header className="pt-5">
-            <h1 className="text-title font-semibold tracking-tight">
-              {t('auto.components.automations.AutomationsPage.77c2778945', 'Automations')}
-            </h1>
-            <p className="mt-1 text-footnote text-muted-foreground">
-              {t(
-                'auto.components.automations.AutomationsPage.introDescription',
-                'Trigger agents on a schedule or when events arrive. Runs execute in background workspaces.'
-              )}
-            </p>
-          </header>
-          <div className="mt-3 flex h-9 items-stretch">{tabs}</div>
+        <div className={RAIL_PAGE_LIST_WIDTH}>
+          <p className="sr-only">
+            {t(
+              'auto.components.automations.AutomationsPage.introDescription',
+              'Trigger agents on a schedule or when events arrive. Runs execute in background workspaces.'
+            )}
+          </p>
+          <div className="flex h-9 items-stretch">{tabs}</div>
           <div ref={toolbarRef} className="flex items-center gap-2 pt-2.5">
             <AutomationListToolbar
               listSearchQuery={listSearchQuery}

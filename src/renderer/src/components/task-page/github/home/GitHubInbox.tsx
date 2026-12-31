@@ -51,19 +51,19 @@ function InboxPrRow({
     >
       <span className="min-w-0 flex-1">
         <span className="flex min-w-0 items-baseline gap-2">
-          <span className="shrink-0 font-mono text-[12.5px] text-muted-foreground">
+          <span className="shrink-0 font-mono text-[12.5px] text-control-placeholder">
             #{pr.number}
           </span>
           <span className="truncate text-[13.5px] text-foreground">
             {pr.state === 'draft' ? (
-              <span className="text-muted-foreground">
+              <span className="text-control-placeholder">
                 {t('auto.components.TaskPage.inbox.draft', '[Draft]')}{' '}
               </span>
             ) : null}
             {pr.title}
           </span>
         </span>
-        <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] text-muted-foreground">
+        <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] text-control-placeholder">
           {flavor === 'review' && pr.author ? <span>@{pr.author}</span> : null}
           <span className="max-w-full truncate font-mono text-[11px]">
             {workItemRepoFullName(pr)}
@@ -82,7 +82,7 @@ function InboxPrRow({
           )}
         </span>
       </span>
-      <span className="shrink-0 @max-[36rem]/rail-page:hidden text-[11.5px] text-muted-foreground">
+      <span className="shrink-0 pr-14 @max-[36rem]/rail-page:hidden text-[11.5px] text-control-placeholder">
         {formatRelativeTime(pr.updatedAt)}
       </span>
     </TaskRowShell>
@@ -104,7 +104,7 @@ function InboxAssignedRow({
       model={model}
       startLabel={t('auto.components.TaskPage.inbox.start', 'Start')}
     >
-      <span className="mt-0.5 shrink-0 self-start pt-0.5 text-muted-foreground">
+      <span className="mt-0.5 shrink-0 self-start pt-0.5 text-control-placeholder">
         {item.type === 'pr' ? (
           <GitPullRequest className="size-3.5" />
         ) : (
@@ -113,12 +113,12 @@ function InboxAssignedRow({
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex min-w-0 items-baseline gap-2">
-          <span className="shrink-0 font-mono text-[12.5px] text-muted-foreground">
+          <span className="shrink-0 font-mono text-[12.5px] text-control-placeholder">
             #{item.number}
           </span>
           <span className="truncate text-[13.5px] text-foreground">{item.title}</span>
         </span>
-        <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] text-muted-foreground">
+        <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] text-control-placeholder">
           <span className="max-w-full truncate font-mono text-[11px]">
             {workItemRepoFullName(item)}
           </span>
@@ -127,7 +127,7 @@ function InboxAssignedRow({
           ))}
         </span>
       </span>
-      <span className="shrink-0 @max-[36rem]/rail-page:hidden text-[11.5px] text-muted-foreground">
+      <span className="shrink-0 pr-14 @max-[36rem]/rail-page:hidden text-[11.5px] text-control-placeholder">
         {formatRelativeTime(item.updatedAt)}
       </span>
     </TaskRowShell>
@@ -149,7 +149,7 @@ export function GitHubInbox({
   const total = data.review.length + data.authoring.length + data.assigned.length
   if (!pending && !failed && total === 0) {
     return (
-      <div className="flex items-center justify-center gap-2 py-16 text-[13.5px] text-muted-foreground">
+      <div className="flex items-center justify-center gap-2 py-16 text-[13.5px] text-control-placeholder">
         <Check className="size-4 text-status-success" />
         {t('auto.components.TaskPage.inbox.allDone', 'Nothing needs your attention')}
       </div>
@@ -219,7 +219,7 @@ export function GitHubInbox({
           {/* oxlint-disable-next-line manta/shared-controls -- the quiet connect-sources footer action is a bespoke 12.5px hint row, not a shared button treatment. */}
           <button
             type="button"
-            className="flex cursor-pointer items-center gap-1.5 border-0 bg-transparent text-[12.5px] text-muted-foreground transition-colors hover:text-foreground/80"
+            className="flex cursor-pointer items-center gap-1.5 border-0 bg-transparent text-[12.5px] text-control-placeholder transition-colors hover:text-foreground/80"
             onClick={() => model.setJiraConnectOpen(true)}
           >
             <Plug className="size-3.5" />

@@ -31,16 +31,12 @@ export function Pill({
       aria-checked={radioTab == null ? undefined : active}
       aria-pressed={radioTab == null ? active : undefined}
       onClick={onClick}
-      className={cn(
-        'h-[26px] max-w-full truncate cursor-pointer rounded-full px-[11px] text-[12px] leading-normal font-medium transition-colors focus-visible:shadow-control-focus focus-visible:outline-none',
-        active
-          ? 'bg-card text-foreground shadow-sm'
-          : 'bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground'
-      )}
+      data-state={active ? 'on' : 'off'}
+      className="cds-choice h-[26px] max-w-full truncate cursor-pointer bg-transparent px-[11px] text-[12px] leading-normal transition-colors focus-visible:shadow-control-focus focus-visible:outline-none"
     >
       {label}
       {count != null ? (
-        <span className={cn('tabular-nums text-muted-foreground', radioTab != null && 'ml-1.5')}>
+        <span className={cn('tabular-nums text-control-placeholder', radioTab != null && 'ml-1.5')}>
           {radioTab == null && ' '}
           {count.toLocaleString(intlLocale)}
         </span>
@@ -62,7 +58,7 @@ export function PillRow({
     <div className={cn('flex gap-3', radio ? 'items-center' : 'items-start')}>
       <span
         className={cn(
-          'w-[52px] whitespace-nowrap shrink-0 text-[11.5px] leading-normal font-medium text-muted-foreground',
+          'w-[52px] whitespace-nowrap shrink-0 text-[11.5px] leading-normal font-medium text-control-placeholder',
           !radio && 'pt-1.5'
         )}
       >
@@ -85,7 +81,7 @@ export function PillRow({
               }
             : undefined
         }
-        className="flex min-w-0 flex-wrap items-center gap-x-0.5 gap-y-1 rounded-2xl bg-muted p-[3px]"
+        className="cds-choice-track flex min-w-0 flex-wrap items-center gap-x-0.5 gap-y-1 rounded-2xl p-[3px]"
       >
         {children}
       </div>
@@ -106,7 +102,7 @@ export function FacetSelect({
 }): React.JSX.Element {
   if (options.length === 0) {
     return (
-      <span className="flex items-center gap-1 px-2 text-[12px] leading-normal text-muted-foreground">
+      <span className="flex items-center gap-1 px-2 text-[12px] leading-normal text-control-placeholder">
         {label}
         <ChevronDown className="size-[9px]" />
       </span>

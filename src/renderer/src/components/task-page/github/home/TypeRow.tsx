@@ -31,7 +31,7 @@ export function TypeRow({
     >
       {closed ? (
         <span
-          className="shrink-0 text-muted-foreground"
+          className="shrink-0 text-control-placeholder"
           title={
             item.state === 'merged'
               ? t('auto.components.TaskPage.inbox.merged', 'Merged')
@@ -41,24 +41,24 @@ export function TypeRow({
           {item.state === 'merged' ? <GitMerge className="size-3" /> : <Check className="size-3" />}
         </span>
       ) : null}
-      <span className="shrink-0 font-mono text-[12px] leading-normal text-muted-foreground">
+      <span className="shrink-0 font-mono text-[12px] leading-normal text-control-placeholder">
         #{item.number}
       </span>
       <span
         className={cn(
           'min-w-0 flex-1 truncate text-[13px] leading-normal',
-          closed ? 'text-foreground/70' : 'text-foreground'
+          closed ? 'text-muted-foreground' : 'text-foreground'
         )}
       >
         {item.state === 'draft' ? (
-          <span className="text-muted-foreground">
+          <span className="text-control-placeholder">
             {t('auto.components.TaskPage.inbox.draft', '[Draft]')}{' '}
           </span>
         ) : null}
         {item.title}
       </span>
       {showRepo && repoFull ? (
-        <span className="hidden shrink-0 font-mono text-[10.5px] text-muted-foreground @min-[56rem]/rail-page:inline">
+        <span className="hidden shrink-0 font-mono text-[10.5px] text-control-placeholder @min-[56rem]/rail-page:inline">
           {repoFull.split('/')[1] ?? repoFull}
         </span>
       ) : null}
@@ -66,11 +66,11 @@ export function TypeRow({
         <TaskLabel key={label} label={label} color={item.labelColors?.[label]} dense />
       ))}
       {item.author ? (
-        <span className="hidden shrink-0 text-[11px] leading-normal text-muted-foreground @min-[40rem]/rail-page:inline">
+        <span className="hidden shrink-0 text-[11px] leading-normal text-control-placeholder @min-[40rem]/rail-page:inline">
           @{item.author}
         </span>
       ) : null}
-      <span className="shrink-0 @max-[36rem]/rail-page:hidden text-[11px] leading-normal text-muted-foreground">
+      <span className="shrink-0 pr-8 @max-[36rem]/rail-page:hidden text-[11px] leading-normal text-control-placeholder">
         {formatRelativeTime(item.updatedAt)}
       </span>
     </TaskRowShell>

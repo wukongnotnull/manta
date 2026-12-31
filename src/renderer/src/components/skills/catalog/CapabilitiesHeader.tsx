@@ -1,3 +1,4 @@
+import { RailPageTitle } from '@/components/rail-page/RailPageTitle'
 import {
   Download,
   ClockCounterClockwise as History,
@@ -56,28 +57,11 @@ export function CapabilitiesHeader({
     'Share skills'
   )
   return (
-    <div className="pt-5 pb-1">
+    <div className="pt-2 pb-1">
       <div className="flex items-center gap-2.5">
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon-toolbar"
-              onClick={onClose}
-              aria-label={t('auto.components.skills.SkillsPage.closeSkills', 'Close skills')}
-              data-rail-page-close=""
-              className="-ml-2 self-start mt-0.5"
-            >
-              <X className="size-4" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={6}>
-            {t('auto.components.skills.SkillsPage.closeTooltip', 'Close · Esc')}
-          </TooltipContent>
-        </Tooltip>
-        <h1 className="min-w-0 flex-1 truncate font-prose text-[26px] leading-8 font-medium tracking-tight text-foreground">
+        <RailPageTitle className="flex-1">
           {t('auto.components.skills.CapabilitiesHeader.title', 'Skills & plugins')}
-        </h1>
+        </RailPageTitle>
         <div className="flex shrink-0 items-center gap-1.5">
           <RailPageRefreshButton
             label={t('auto.components.skills.SkillsPage.cb142070b4', 'Refresh')}
@@ -125,10 +109,26 @@ export function CapabilitiesHeader({
             aria-label={installLabel}
             onClick={onInstallFromLink}
           />
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon-toolbar"
+                onClick={onClose}
+                aria-label={t('auto.components.skills.SkillsPage.closeSkills', 'Close skills')}
+                data-rail-page-close=""
+              >
+                <X className="size-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" sideOffset={6}>
+              {t('auto.components.skills.SkillsPage.closeTooltip', 'Close · Esc')}
+            </TooltipContent>
+          </Tooltip>
         </div>
       </div>
       {sourceEntries.length > 0 || hostLabel ? (
-        <div className="mt-1 flex min-w-0 items-center gap-1.5 pl-8 text-xs text-muted-foreground">
+        <div className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
           {sourceEntries.length > 0 ? (
             <SkillsSourcesPopover entries={sourceEntries} scannedCount={scannedSourceCount} />
           ) : null}

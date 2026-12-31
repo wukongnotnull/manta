@@ -202,31 +202,31 @@ export function GitHubTypeSituation({
             }
           }}
         >
-          <Search className="pointer-events-none mx-0.5 size-[13px] shrink-0 text-muted-foreground" />
+          <Search className="pointer-events-none mx-0.5 size-[13px] shrink-0 text-control-placeholder" />
           {chips.map((chip) => (
             <span
               key={`${chip.qual}:${chip.value}`}
-              className="inline-flex max-w-full select-none items-center gap-[3px] rounded-full border border-border/60 bg-muted py-[1px] pl-2 pr-1 font-mono text-[11.5px] leading-tight"
+              className="inline-flex max-w-full select-none items-center gap-[3px] rounded-full border border-border bg-card py-[1px] pl-2 pr-1 font-mono text-[11.5px] leading-tight"
             >
-              <span className="text-muted-foreground">{chip.qual}:</span>
+              <span className="text-control-placeholder">{chip.qual}:</span>
               <span className="truncate font-medium text-foreground">{chip.value}</span>
-              {/* oxlint-disable-next-line manta/shared-controls -- a 10px chip-dismiss control inside an 11.5px filter chip is below every shared icon size. */}
+              {/* oxlint-disable-next-line manta/shared-controls -- a 9px chip-dismiss control inside an 11.5px filter chip is below every shared icon size. */}
               <button
                 type="button"
                 aria-label={t('auto.components.TaskPage.search.removeFilter', 'Remove {{chip}}', {
                   chip: `${chip.qual}:${chip.value}`
                 })}
                 onClick={chip.clear}
-                className="flex cursor-pointer items-center border-0 bg-transparent p-[1px] leading-none text-muted-foreground hover:text-foreground"
+                className="flex cursor-pointer items-center border-0 bg-transparent p-[1px] leading-none text-control-placeholder hover:text-foreground"
               >
-                <X className="size-2.5" />
+                <X className="size-[9px]" />
               </button>
             </span>
           ))}
           <input
             ref={inputRef}
             type="text"
-            className="min-w-[110px] flex-1 border-0 bg-transparent px-0.5 py-[2px] text-[12.5px] leading-normal text-foreground outline-none placeholder:text-muted-foreground"
+            className="min-w-[110px] flex-1 border-0 bg-transparent px-0.5 py-[2px] text-[12.5px] leading-normal text-foreground outline-none placeholder:text-control-placeholder"
             placeholder={t(
               'auto.components.TaskPage.typeSearch.placeholder',
               'Search title or number'
@@ -274,16 +274,16 @@ export function GitHubTypeSituation({
               aria-label={t('auto.components.TaskPage.typeSearch.clearAll', 'Clear all filters')}
               title={t('auto.components.TaskPage.typeSearch.clearAll', 'Clear all filters')}
               onClick={clearAll}
-              className="flex cursor-pointer items-center rounded-full border-0 bg-transparent p-0.5 leading-none text-muted-foreground hover:text-foreground"
+              className="flex cursor-pointer items-center rounded-full border-0 bg-transparent p-0.5 leading-none text-control-placeholder hover:text-foreground"
             >
-              <X className="size-3" />
+              <X className="size-[11px]" />
             </button>
           ) : null}
         </div>
         {data && (
           <span
             role="status"
-            className="text-[12px] leading-normal text-muted-foreground tabular-nums"
+            className="text-[12px] leading-normal text-control-placeholder tabular-nums"
           >
             {data.rows.length !== pool.length &&
               t('tasksUi.matches', '{{total}} matches · ', { total: data.rows.length })}

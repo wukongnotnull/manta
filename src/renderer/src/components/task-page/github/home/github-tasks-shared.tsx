@@ -69,7 +69,7 @@ export function TaskRowShell({
   )
 
   return (
-    <div className="group/taskrow relative flex min-w-0 items-center rounded-lg transition-colors hover:bg-accent/60">
+    <div className="group/taskrow relative flex min-w-0 items-center rounded-lg transition-colors hover:bg-control-ghost-hover">
       {/* oxlint-disable-next-line manta/shared-controls -- a native button cannot nest the row's own start action; the row needs button semantics on a container. */}
       <div
         role="button"
@@ -84,7 +84,13 @@ export function TaskRowShell({
         className={cn(
           'flex min-w-0 flex-1 cursor-pointer items-center gap-3 @max-[30rem]/rail-page:gap-1.5 rounded-lg text-left focus-visible:outline-none focus-visible:shadow-control-focus',
           dense ? 'px-3 py-1.5' : 'px-4 py-3',
-          attached.length === 1 ? 'pr-28' : dense ? 'pr-11' : 'pr-[72px]'
+          attached.length === 1
+            ? dense
+              ? 'pr-28 @min-[36rem]/rail-page:pr-20'
+              : 'pr-28 @min-[36rem]/rail-page:pr-14'
+            : dense
+              ? '@max-[36rem]/rail-page:pr-11'
+              : '@max-[36rem]/rail-page:pr-[72px]'
         )}
       >
         {children}
@@ -114,10 +120,10 @@ export function TaskSectionHead({
   const intlLocale = useIntlLocale()
   return (
     <div className="flex items-center gap-1.5 px-1 pt-4 pb-1.5">
-      <span className="text-muted-foreground [&>svg]:size-3.5">{icon}</span>
+      <span className="text-control-placeholder [&>svg]:size-3.5">{icon}</span>
       <span className="text-[12.5px] font-medium text-foreground/80">{title}</span>
       {count != null && count > 0 ? (
-        <span className="text-[11.5px] text-muted-foreground tabular-nums">
+        <span className="text-[11.5px] text-control-placeholder tabular-nums">
           {count.toLocaleString(intlLocale)}
         </span>
       ) : null}

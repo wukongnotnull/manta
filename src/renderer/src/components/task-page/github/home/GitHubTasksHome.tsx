@@ -1,3 +1,4 @@
+import { RailPageTitle } from '@/components/rail-page/RailPageTitle'
 import { useState, useRef, useLayoutEffect } from 'react'
 import { RepositoryFilters } from './RepositoryFilters'
 import { TaskPageSourceBar } from '../../SourceBar'
@@ -138,9 +139,7 @@ export function GitHubTasksHome({
     >
       <div className={cn('mx-auto', tab !== 'boards' && 'max-w-[1000px]')}>
         <div className="mt-0 mb-1 flex items-center gap-3 @max-[30rem]/rail-page:gap-1">
-          <h1 className="font-prose text-[26px] leading-normal font-medium text-foreground">
-            {t('worktreeJumpPalette.tasksHeader', 'Tasks')}
-          </h1>
+          <RailPageTitle>{t('worktreeJumpPalette.tasksHeader', 'Tasks')}</RailPageTitle>
           <TaskPageSourceBar model={model} />
           <div className="flex-1" />
           <Tooltip>
@@ -226,12 +225,12 @@ export function GitHubTasksHome({
                 'relative flex cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent pt-1 pb-2 text-[13.5px] leading-normal transition-colors',
                 tab === item.id
                   ? 'font-medium text-foreground'
-                  : 'text-muted-foreground hover:text-foreground/80'
+                  : 'text-control-placeholder hover:text-muted-foreground'
               )}
             >
               {item.label}
               {item.badge != null && item.badge > 0 ? (
-                <span className="rounded-full bg-card px-1.5 py-0.5 text-[11px] leading-normal text-muted-foreground tabular-nums">
+                <span className="rounded-full bg-card px-1.5 py-0.5 text-[11px] leading-normal text-control-placeholder tabular-nums">
                   {item.badge.toLocaleString(intlLocale)}
                 </span>
               ) : null}
@@ -245,7 +244,7 @@ export function GitHubTasksHome({
         {model.taskSourceAvailabilityNotice && (
           <p
             role="status"
-            className="py-2 text-xs text-muted-foreground"
+            className="py-2 text-xs text-control-placeholder"
             title={model.taskSourceAvailabilityNotice.title}
           >
             {model.taskSourceAvailabilityNotice.label}
@@ -253,7 +252,7 @@ export function GitHubTasksHome({
         )}
         {tab === 'inbox' && model.selectedRepos.length === 0 ? (
           <div className="space-y-3 py-6">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-control-placeholder">
               {t(
                 'auto.components.taskPageEmptyState.noProjectSourcesTitle',
                 'No project sources selected'

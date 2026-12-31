@@ -1,15 +1,7 @@
 import React, { createContext, useCallback, useContext, useRef } from 'react'
 import { useComposedRefs } from 'radix-ui/internal'
+import { RailPageTitleBar } from './RailPageTitle'
 import { cn } from '@/lib/class-names'
-
-/**
- * One frame for every rail page (Tasks, Automations, Artifacts, Skills, Plugins): a flush surface with a 52px
- * header band, an optional 42px toolbar band, an optional notice band and the page's own body. Narrow (page under
- * 640px) is a container query only, so a resize never re-parents a control or drops focus.
- *
- * `--rail-page-gutter` is the one side edge every band, row and hairline lines up with (24px; 16px narrow).
- * Scrollers are never padded: rows pad themselves from the variable, so sticky cells and hairlines stay aligned.
- */
 
 const RailPageContext = createContext<React.RefObject<HTMLElement | null> | null>(null)
 
@@ -68,11 +60,13 @@ export function RailPage({
   children,
   className,
   as: Root = 'div',
+  titleBar = false,
   ...props
 }: {
   children: React.ReactNode
   className?: string
   as?: 'div' | 'main'
+  titleBar?: boolean
 } & Omit<React.HTMLAttributes<HTMLElement>, 'className' | 'children'>): React.JSX.Element {
   const rootRef = useRef<HTMLElement>(null)
   const attachRoot = useCallback((element: HTMLElement | null) => {
@@ -93,6 +87,7 @@ export function RailPage({
           )}
           {...props}
         >
+          {titleBar && <RailPageTitleBar />}
           {children}
         </Root>
       </div>

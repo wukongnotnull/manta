@@ -78,13 +78,13 @@ export function TaskResults({
         </div>
       ) : items.length === 0 && !error && !unavailable ? (
         <div className="flex flex-col items-center gap-1.5 py-14 text-center">
-          <EmptyIcon className="size-5 text-muted-foreground" />
+          <EmptyIcon className="size-5 text-control-placeholder" />
           <div className="text-[13.5px] font-medium text-foreground">
             {kind === 'prs'
               ? t('auto.components.TaskPage.empty.noMatchingPrs', 'No matching pull requests')
               : t('auto.components.TaskPage.empty.noMatchingIssues', 'No matching issues')}
           </div>
-          <div className="text-[12.5px] text-muted-foreground">
+          <div className="text-[12.5px] text-control-placeholder">
             {t(
               'auto.components.TaskPage.empty.adjustFilters',
               'Try adjusting the search or filters'

@@ -1,3 +1,4 @@
+import { RAIL_PAGE_LIST_WIDTH, RailPageTitle } from '@/components/rail-page/RailPageTitle'
 import React from 'react'
 import {
   SpinnerGap as LoaderCircle,
@@ -72,35 +73,13 @@ export function RailPageHeader({
   className?: string
 }): React.JSX.Element {
   return (
-    <RailPageBand className={className}>
+    <RailPageBand
+      className={cn(RAIL_PAGE_LIST_WIDTH, 'mt-2 mb-5 h-auto min-h-[39px] border-0', className)}
+    >
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
-        {close ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-toolbar"
-                onClick={close.onClose}
-                aria-label={close.label}
-                data-rail-page-close=""
-              >
-                <X className="size-4" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={6}>
-              {close.tooltip}
-            </TooltipContent>
-          </Tooltip>
-        ) : null}
-        <h1
-          {...headingProps}
-          className={cn(
-            'min-w-0 truncate text-[15px] font-semibold tracking-tight outline-none',
-            headingProps?.className
-          )}
-        >
+        <RailPageTitle {...headingProps} className={cn('outline-none', headingProps?.className)}>
           {title}
-        </h1>
+        </RailPageTitle>
         {typeof count === 'number' || badge ? (
           <div className="flex shrink-0 items-center gap-1.5">
             {typeof count === 'number' ? <RailPageCount value={count} /> : null}
@@ -109,7 +88,7 @@ export function RailPageHeader({
         ) : null}
         {scope ? (
           // Reserve a compact scope before truncating the title, then give the picker spare width.
-          <div className="flex min-w-0 max-w-max grow shrink-0 basis-[min(calc(var(--spacing)*64),70%)] items-center gap-1.5">
+          <div className="flex min-w-0 max-w-max grow shrink basis-[min(calc(var(--spacing)*64),70%)] items-center gap-1.5">
             {scope}
           </div>
         ) : null}
@@ -123,6 +102,24 @@ export function RailPageHeader({
         ) : null}
       </div>
       {actions ? <div className="flex shrink-0 items-center gap-1.5">{actions}</div> : null}
+      {close ? (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon-toolbar"
+              onClick={close.onClose}
+              aria-label={close.label}
+              data-rail-page-close=""
+            >
+              <X className="size-4" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={6}>
+            {close.tooltip}
+          </TooltipContent>
+        </Tooltip>
+      ) : null}
     </RailPageBand>
   )
 }

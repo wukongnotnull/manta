@@ -31,7 +31,7 @@ import {
   type AutomationRunsStatusFilter
 } from './automation-runs-dashboard-model'
 import { AutomationRunsTable } from './AutomationRunsTable'
-import { AUTOMATIONS_MEASURE_CLASS } from '../AutomationsPageFrame'
+import { RAIL_PAGE_LIST_WIDTH } from '@/components/rail-page/RailPageTitle'
 
 const STATUS_LABELS: Record<AutomationRunsStatusFilter, { key: string; fallback: string }> = {
   all: { key: 'allStatuses', fallback: 'All statuses' },
@@ -124,19 +124,14 @@ export function AutomationRunsDashboard({
     <>
       <RailPageNotice>{notice}</RailPageNotice>
       <RailPageBody>
-        <div className={cn(AUTOMATIONS_MEASURE_CLASS, 'flex min-h-0 flex-1 flex-col')}>
-          <header className="shrink-0 pt-5">
-            <h1 className="text-title font-semibold tracking-tight">
-              {t('auto.components.automations.AutomationsPage.77c2778945', 'Automations')}
-            </h1>
-            <p className="mt-1 text-footnote text-muted-foreground">
-              {t(
-                'auto.components.automations.AutomationsPage.introDescription',
-                'Trigger agents on a schedule or when events arrive. Runs execute in background workspaces.'
-              )}
-            </p>
-          </header>
-          <div className="mt-3 flex h-9 shrink-0 items-stretch">{tabs}</div>
+        <div className={cn(RAIL_PAGE_LIST_WIDTH, 'flex min-h-0 flex-1 flex-col')}>
+          <p className="sr-only">
+            {t(
+              'auto.components.automations.AutomationsPage.introDescription',
+              'Trigger agents on a schedule or when events arrive. Runs execute in background workspaces.'
+            )}
+          </p>
+          <div className="flex h-9 shrink-0 items-stretch">{tabs}</div>
           <div className="flex shrink-0 items-center gap-2 pt-2.5">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

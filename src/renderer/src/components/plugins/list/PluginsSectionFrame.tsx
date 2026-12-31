@@ -49,10 +49,11 @@ export function PluginsSectionFrame({
     )
   }
   return (
-    <RailPage as="main" aria-label={presentation.title} data-plugins-page="">
+    <RailPage as="main" titleBar={!pageOpen} aria-label={presentation.title} data-plugins-page="">
       {/* Like Settings, a plugin's own page brings its own header and actions. */}
       {pageOpen ? null : (
         <RailPageHeader
+          className="mb-2 max-w-[1184px]"
           title={presentation.title}
           count={count}
           close={{
@@ -64,7 +65,15 @@ export function PluginsSectionFrame({
         />
       )}
       <RailPageScroll as="section" className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto">
-        <div className="rail-page-row-gutter flex flex-col gap-6 py-6">{children}</div>
+        <div
+          className={
+            pageOpen
+              ? 'rail-page-row-gutter flex flex-col gap-6 py-6'
+              : 'mx-auto flex max-w-[1184px] flex-col gap-6 px-8 pb-8 @max-[40rem]/rail-page:px-4'
+          }
+        >
+          {children}
+        </div>
       </RailPageScroll>
     </RailPage>
   )

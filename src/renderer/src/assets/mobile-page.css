@@ -1,13 +1,8 @@
 /* Scoped under .mobile-page-root. */
 
 .mobile-page-root .mp-page-toolbar {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
-  z-index: 3;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
@@ -64,9 +59,9 @@
 /* ---------- flat page layout ---------- */
 .mobile-page-root .mp-body {
   box-sizing: border-box;
-  max-width: 1060px;
+  max-width: 1064px;
   margin: 0 auto;
-  padding: 68px 40px 88px;
+  padding: 8px 32px 88px;
 }
 
 .mobile-page-root .mp-columns {
@@ -1400,7 +1395,7 @@
 /* Container rules follow viewport rules: the app sidebar changes page width without changing the viewport. */
 @container (max-width: 920px) {
   .mobile-page-root .mp-body {
-    padding: 60px 24px 64px;
+    padding: 8px 32px 64px;
   }
 
   .mobile-page-root .mp-columns {
@@ -1416,6 +1411,12 @@
 
   .mobile-page-root .mp-main {
     max-width: none;
+  }
+}
+
+@container (max-width: 640px) {
+  .mobile-page-root .mp-body {
+    padding-inline: 16px;
   }
 }
 

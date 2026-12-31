@@ -196,7 +196,7 @@ export default function SkillsPage(): React.JSX.Element {
   }
 
   return (
-    <RailPage as="main">
+    <RailPage as="main" titleBar>
       {selectionMode ? (
         <SkillsPageSelectionHeader
           deleting={deleting}
@@ -219,7 +219,10 @@ export default function SkillsPage(): React.JSX.Element {
         />
       ) : null}
       <RailPageScroll as="section" className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-[1080px] px-4 pb-8 sm:px-8" data-skills-page-list="true">
+        <div
+          className="mx-auto max-w-[1144px] px-8 pb-8 @max-[40rem]/rail-page:px-4"
+          data-skills-page-list="true"
+        >
           {!selectionMode ? (
             <CapabilitiesHeader
               refreshing={refreshing}

@@ -398,7 +398,7 @@ export function AutomationsPageSurface({
         }
       />
       <AutomationsPageNoticeContext.Provider value={ownerNotice}>
-        <RailPage>{renderPage()}</RailPage>
+        <RailPage titleBar>{renderPage()}</RailPage>
       </AutomationsPageNoticeContext.Provider>
     </main>
   )
