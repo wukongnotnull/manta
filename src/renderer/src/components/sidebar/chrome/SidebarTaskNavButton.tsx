@@ -1,12 +1,6 @@
 import React from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
-import {
-  EyeSlash as EyeOff,
-  GithubLogo as Github,
-  GitlabLogo as Gitlab,
-  List
-} from '@phosphor-icons/react'
-import { JiraIcon } from '@/components/icons/JiraIcon'
+import { EyeSlash as EyeOff, GitlabLogo as Gitlab, List } from '@phosphor-icons/react'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import {
   ContextMenu,
@@ -197,14 +191,6 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
             </span>
           </button>
           <span className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1 can-hover:pointer-events-none can-hover:opacity-0 can-hover:group-hover:pointer-events-auto can-hover:group-hover:opacity-100 can-hover:group-focus-within:pointer-events-auto can-hover:group-focus-within:opacity-100">
-            {visibleTaskProviders.includes('github') ? (
-              <TaskProviderShortcut
-                label={t('auto.components.sidebar.SidebarNav.0ccba862b8', 'Open GitHub tasks')}
-                onOpen={() => openTaskPage({ taskSource: 'github' })}
-              >
-                <Github className="size-3.5" aria-hidden />
-              </TaskProviderShortcut>
-            ) : null}
             {visibleTaskProviders.includes('gitlab') ? (
               <TaskProviderShortcut
                 label={t('auto.components.sidebar.SidebarNav.196c1b5362', 'Open GitLab tasks')}
@@ -219,14 +205,6 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
                 onOpen={() => openTaskPage({ taskSource: 'linear' })}
               >
                 <LinearIcon className="size-3.5" />
-              </TaskProviderShortcut>
-            ) : null}
-            {visibleTaskProviders.includes('jira') ? (
-              <TaskProviderShortcut
-                label={t('auto.components.sidebar.SidebarNav.e7ad3c540d', 'Open Jira tasks')}
-                onOpen={() => openTaskPage({ taskSource: 'jira' })}
-              >
-                <JiraIcon className="size-3.5" />
               </TaskProviderShortcut>
             ) : null}
           </span>
