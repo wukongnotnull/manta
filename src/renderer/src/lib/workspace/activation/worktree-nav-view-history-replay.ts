@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 import { useAppStore } from '@/store/index'
 import type { WorktreeNavHistoryViewEntry } from '@/store/slices/ui/workspace-navigation-history'
 
@@ -9,7 +10,7 @@ export function applyWorktreeNavViewEntry(entry: WorktreeNavHistoryViewEntry): v
     entry === 'artifacts' ||
     entry === 'skills'
   ) {
-    if (entry === 'automations') {
+    if (entry === 'automations' && automationsPageEnabled) {
       // Why: Back/Forward is a user navigation; the page focuses its title once it settles.
       useAppStore.setState({ automationsPageFocusTitleOnOpen: true })
     }
@@ -17,6 +18,9 @@ export function applyWorktreeNavViewEntry(entry: WorktreeNavHistoryViewEntry): v
     return
   }
   if (typeof entry === 'object' && entry.kind === 'automations-page') {
+    if (!automationsPageEnabled) {
+      return
+    }
     // Why: the page owns its sub-page state; it applies this request and clears it.
     useAppStore.setState({
       activeView: 'automations',

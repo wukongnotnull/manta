@@ -1,9 +1,10 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 // What an import brought over (`orca bot import done`): each thing created, with a way to open it, what stayed
 // in the old app, and when to turn the paused automations on.
 import { Check } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { useAppStore } from '@/store'
+import { appStoreActions } from '@/store/actions'
 import { openBotSettings } from '@/components/bots/bot-settings-open'
 import type { BotImportDone } from '../../../../shared/bots/bot-import-cards'
 import { NativeChatCardAvatar, NativeChatCardFrame } from './NativeChatCardFrame'
@@ -19,7 +20,7 @@ function opener(entry: Created, botId: string): (() => void) | null {
       return () => openBotSettings(botId, place)
     }
     case 'automations':
-      return () => useAppStore.getState().openAutomationsPage()
+      return automationsPageEnabled ? appStoreActions.openAutomationsPage : null
     case 'abilities':
     case 'tools':
     case 'other':

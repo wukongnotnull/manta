@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 import { useMemo } from 'react'
 import { useNativeChatViewGuard } from '../pane/ownership/native-chat-view-memory'
 import { useNow } from '@/lib/window-activity/use-now'
@@ -39,7 +40,8 @@ function WaitActions({
   label: { open: string; cancel: string }
 }): React.JSX.Element | null {
   const activity = useBotActivity(bot)
-  const exists = activity.automations.some((row) => row.automation.id === automationId)
+  const exists =
+    automationsPageEnabled && activity.automations.some((row) => row.automation.id === automationId)
   const waiting = activity.waits?.some((row) => row.automation.id === automationId)
   // Kept with the chat tab: a row released mid-cancel returns still cancelling.
   const [busy, setBusy] = useNativeChatViewGuard(`wait-cancel:${automationId}`, false)

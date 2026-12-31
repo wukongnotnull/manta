@@ -53,14 +53,18 @@ export function getSidebarNavItems(
       onSelect: () => openTaskPage(),
       onToggle: (checked) => void updateSettings({ showTasksButton: checked })
     },
-    {
-      id: 'artifacts',
-      label: t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts'),
-      icon: Files,
-      visible: visibility.artifacts,
-      onSelect: openArtifactsPage,
-      onToggle: (checked) => void updateSettings({ showArtifactsButton: checked })
-    },
+    ...(visibility.artifacts !== null
+      ? [
+          {
+            id: 'artifacts',
+            label: t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts'),
+            icon: Files,
+            visible: visibility.artifacts,
+            onSelect: openArtifactsPage,
+            onToggle: (checked: boolean) => void updateSettings({ showArtifactsButton: checked })
+          }
+        ]
+      : []),
     {
       id: 'skills',
       label: t('auto.components.sidebar.SidebarNav.skills', 'Skills'),
@@ -81,14 +85,18 @@ export function getSidebarNavItems(
           }
         ]
       : []),
-    {
-      id: 'automations',
-      label: t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations'),
-      icon: Clock,
-      visible: visibility.automations,
-      onSelect: openAutomationsPage,
-      onToggle: (checked) => void updateSettings({ showAutomationsButton: checked })
-    },
+    ...(visibility.automations !== null
+      ? [
+          {
+            id: 'automations',
+            label: t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations'),
+            icon: Clock,
+            visible: visibility.automations,
+            onSelect: openAutomationsPage,
+            onToggle: (checked: boolean) => void updateSettings({ showAutomationsButton: checked })
+          }
+        ]
+      : []),
     {
       id: 'mobile',
       label: t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Manta Mobile'),

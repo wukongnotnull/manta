@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 // One of Orca's asks in a bot's Needs you group, in an item row's anatomy: a glyph for its kind and its
 // title on one line; what it asks in the hover card. The row body opens where it was asked; hover or focus shows the same action
 // named. Asks have no checkbox, age or status menu: answering happens where they were asked.
@@ -213,10 +214,14 @@ export const StoppedForSignInRow = memo(function StoppedForSignInRow({
       kind="stopped"
       title={automation.name}
       detail={t('bots.needs.runSignIn', 'Couldn’t run until you sign in.')}
-      action={{
-        label: t('bots.needs.openRun', 'Open run'),
-        onOpen: () => openBotAutomation(hostId, automation.id, latestRunId ?? null)
-      }}
+      action={
+        automationsPageEnabled
+          ? {
+              label: t('bots.needs.openRun', 'Open run'),
+              onOpen: () => openBotAutomation(hostId, automation.id, latestRunId ?? null)
+            }
+          : null
+      }
     />
   )
 })

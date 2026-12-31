@@ -1,3 +1,4 @@
+import { isPageAvailable } from '@/lib/page-availability'
 import { isProjectGroupHookTrustKey } from '../../../../../shared/workspace-setup/hooks/workspace-hook-owner'
 import { normalizeExplorerDisplayRootByWorktree } from '../../../../../shared/file-listing/file-explorer-display-root'
 import type { AppState } from '../../types'
@@ -134,7 +135,7 @@ export function sanitizeHydratedActiveView(
   webClient = isWebClientLocation()
 ): TopLevelView {
   // Why: older data (pre-activeView) or a view a different build doesn't have falls back to terminal rather than rendering nothing.
-  if (!isTopLevelView(value)) {
+  if (!isTopLevelView(value) || !isPageAvailable(value)) {
     return 'terminal'
   }
   // Why: a paired web client reads the desktop's last view, but plugins run only in the desktop app.

@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 import type { ReactNode } from 'react'
 import { useNativeChatViewGuard } from './pane/ownership/native-chat-view-memory'
 import { Spinner as Loader2 } from '@phosphor-icons/react'
@@ -105,6 +106,7 @@ function RecentRuns({
             variant="picker-item"
             size="picker-item"
             className="items-baseline"
+            disabled={!automationsPageEnabled}
             onClick={() => openBotAutomation(hostId, automationId, run.id)}
           >
             <span className="min-w-0 truncate text-sm text-foreground">{run.title}</span>
@@ -265,7 +267,7 @@ export function NativeChatAutomationCardDetails({
           onRan={reload}
         />
       )}
-      {details.status === 'deleted' ? null : (
+      {!automationsPageEnabled || details.status === 'deleted' ? null : (
         <Button
           type="button"
           variant="link"

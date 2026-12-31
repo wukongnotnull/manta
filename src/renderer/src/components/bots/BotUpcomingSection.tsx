@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 // Automations in a bot's Activity panel: Tidy memory, Look around, automations and waits, failed first,
 // then running, then soonest; paused ones last. Five automations show, then "All N automations", which
 // opens the Automations page filtered to this bot. Folded, the rows
@@ -84,7 +85,8 @@ export function BotUpcomingSection({
 }): React.JSX.Element {
   const t = useTranslate()
   const ordered = useAutomationCardOrder(rows, hiddenKeys)
-  const { shown, listed, listedPaused } = botAutomationCardView(ordered)
+  const { shown: preview, listed, listedPaused } = botAutomationCardView(ordered)
+  const shown = automationsPageEnabled ? preview : ordered
   const shownKeys = new Set(shown.map((row) => row.key))
   const foldedRows = ordered.filter(
     (row) =>
@@ -277,7 +279,7 @@ export function BotUpcomingSection({
         }
       >
         {shown.map((row) => item(row, false))}
-        {listed > AUTOMATION_CARD_CAP ? (
+        {automationsPageEnabled && listed > AUTOMATION_CARD_CAP ? (
           // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
           <button
             type="button"

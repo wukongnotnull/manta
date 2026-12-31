@@ -1,3 +1,4 @@
+import { isPageAvailable } from '@/lib/page-availability'
 import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { routeAppViewToMainWindow } from '@/lib/workspace/ownership/route-app-view-to-main-window'
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
@@ -38,7 +39,11 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
     previousViewBeforeNewSession: 'terminal',
     previousViewBeforePlugins: 'terminal',
     previousViewBeforeArtifacts: 'terminal',
-    setActiveView: (view) => set({ activeView: view }),
+    setActiveView: (view) => {
+      if (isPageAvailable(view)) {
+        set({ activeView: view })
+      }
+    },
     taskPageData: {},
     taskResumeState: undefined,
     taskListPosition: null,

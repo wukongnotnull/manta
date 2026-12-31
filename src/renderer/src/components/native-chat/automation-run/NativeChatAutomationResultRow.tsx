@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 import { useTranslate } from '@/i18n/use-translate'
 import { openBotAutomation } from '@/components/bots/bot-automation-open'
 import { useBotForChat } from '@/components/bots/bot-workspace'
@@ -82,21 +83,23 @@ export function NativeChatAutomationResultRow({
                   name: note.botName
                 })}
         </p>
-        <div className="mt-2">
-          <button
-            type="button"
-            className={RUN_LINK_BUTTON}
-            onClick={() =>
-              openBotAutomation(
-                getRuntimeTargetHostId(owner?.target ?? { kind: 'local' }),
-                note.automationId,
-                note.runId
-              )
-            }
-          >
-            {t('components.native-chat.automationResult.openRun', COPY.openRun)}
-          </button>
-        </div>
+        {automationsPageEnabled ? (
+          <div className="mt-2">
+            <button
+              type="button"
+              className={RUN_LINK_BUTTON}
+              onClick={() =>
+                openBotAutomation(
+                  getRuntimeTargetHostId(owner?.target ?? { kind: 'local' }),
+                  note.automationId,
+                  note.runId
+                )
+              }
+            >
+              {t('components.native-chat.automationResult.openRun', COPY.openRun)}
+            </button>
+          </div>
+        ) : null}
       </>
     </NativeChatAutomationRowFrame>
   )

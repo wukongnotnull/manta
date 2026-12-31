@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 import {
   KEPT_PROMPT_VIEWS,
   useNativeChatViewGuard
@@ -120,7 +121,8 @@ function RunActions({
   const exists = useBotActivity(bot).automations.some(
     (row) => row.automation.id === run.automation.id
   )
-  const openOn = state === 'not-started' && exists ? bot?.hostId : undefined
+  const openOn =
+    automationsPageEnabled && state === 'not-started' && exists ? bot?.hostId : undefined
   if (!openOn && !instructions && !copyEvent) {
     return null
   }

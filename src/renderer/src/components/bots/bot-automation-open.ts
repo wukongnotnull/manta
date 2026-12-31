@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 import { useAppStore } from '@/store'
 import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { routeAppViewToMainWindow } from '@/lib/workspace/ownership/route-app-view-to-main-window'
@@ -10,6 +11,9 @@ export function openBotAutomation(
   automationId: string,
   runId: string | null
 ): void {
+  if (!automationsPageEnabled) {
+    return
+  }
   if (!isMainWindow()) {
     routeAppViewToMainWindow({
       view: 'automations',
@@ -27,6 +31,9 @@ export function openBotAutomation(
  * leaving before the page applies it, or opening the page any other way, drops it.
  */
 export function openBotAutomations(bot: AutomationListBotFilter): void {
+  if (!automationsPageEnabled) {
+    return
+  }
   if (!isMainWindow()) {
     routeAppViewToMainWindow({
       view: 'automations',

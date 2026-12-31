@@ -1,3 +1,4 @@
+import { artifactsPageEnabled, automationsPageEnabled } from '@/lib/page-availability'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 
@@ -11,10 +12,10 @@ export function shouldShowMobileButton(
 export function getSidebarButtonVisibility(settings: GlobalSettings | null) {
   return {
     tasks: settings?.showTasksButton !== false,
-    artifacts: settings?.showArtifactsButton === true,
+    artifacts: artifactsPageEnabled ? settings?.showArtifactsButton === true : null,
     skills: settings?.showSkillsButton === true,
     extensions: isWebClientLocation() ? null : settings?.showPluginsButton === true,
-    automations: settings?.showAutomationsButton !== false,
+    automations: automationsPageEnabled ? settings?.showAutomationsButton !== false : null,
     mobile: shouldShowMobileButton(settings)
   }
 }

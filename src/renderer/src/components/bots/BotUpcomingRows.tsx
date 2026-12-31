@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 // The Automations section's rows: Look around, Tidy memory, automations and waits, one line each. The
 // leading icon is the state (failed, can't run, running, paused), details sit in the hover card, and
 // Pause/Resume, Run now and the row's other commands show on hover or focus. Folded, only trouble stays.
@@ -227,7 +228,7 @@ function AutomationRow({
               ...(card.mark?.kind === 'ran' ? [{ text: ranText(card.mark.at, now) }] : [])
             ]
       }}
-      onOpen={open}
+      onOpen={automationsPageEnabled ? open : undefined}
       contextMenu={deleteItem ? [deleteItem] : undefined}
       actions={
         <>
@@ -243,13 +244,15 @@ function AutomationRow({
                 },
                 toggle
               ],
-              [
-                {
-                  icon: <ArrowUpRight />,
-                  label: t('bots.automations.openOnPage', 'Open on Automations page'),
-                  onSelect: () => openBotAutomation(bot.hostId, automation.id, null)
-                }
-              ],
+              automationsPageEnabled
+                ? [
+                    {
+                      icon: <ArrowUpRight />,
+                      label: t('bots.automations.openOnPage', 'Open on Automations page'),
+                      onSelect: () => openBotAutomation(bot.hostId, automation.id, null)
+                    }
+                  ]
+                : [],
               deleteItem ? [deleteItem] : []
             ]}
           />

@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 // One worker under its chat in the Chats tab, one line; or a search's worker hit, its chat on line 2.
 import { XCircle as CircleX } from '@phosphor-icons/react'
 import { AgentStateDot } from '@/components/agent/status/AgentStateDot'
@@ -128,7 +129,7 @@ export function botChatTreeWorkerOpen(
   worker: BotChatTreeWorker
 ): (() => void) | undefined {
   const { run, dispatchId, worktreeId } = worker
-  if (run) {
+  if (run && automationsPageEnabled) {
     return () => openBotAutomation(bot.hostId, run.automationId, run.runId)
   }
   if (dispatchId && !worker.neverStarted) {

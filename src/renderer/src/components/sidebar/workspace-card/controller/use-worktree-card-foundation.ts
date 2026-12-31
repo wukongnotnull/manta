@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 import React, { useCallback, useMemo, useState } from 'react'
 
 import { DEFAULT_AGENT_ACTIVITY_DISPLAY_MODE } from '../../../../../../shared/agent-status/presentation/agent-activity-display-mode'
@@ -204,8 +205,8 @@ export function useWorktreeCardFoundation({
     handleEditIssue,
     handleManageLinks,
     handleEditComment,
-    handleOpenAutomation,
-    handleOpenAutomationRun,
+    handleOpenAutomation: automationsPageEnabled ? handleOpenAutomation : undefined,
+    handleOpenAutomationRun: automationsPageEnabled ? handleOpenAutomationRun : undefined,
     deleteState,
     conflictOperation,
     remoteBranchConflict,

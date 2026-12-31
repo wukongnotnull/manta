@@ -1,3 +1,4 @@
+import { artifactsPageEnabled, automationsPageEnabled } from '@/lib/page-availability'
 import type { SettingsSearchEntry } from '../search/settings-search'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import { translate } from '@/i18n/i18n'
@@ -124,19 +125,23 @@ export const getSidebarShortcutTitles = createLocalizedCatalog(() => [
     'auto.components.settings.AppearancePane.e0f9902e18',
     'Show Tasks button'
   ),
-  ...translateSearchKeyword(
-    'auto.components.settings.AppearancePane.7be0027489',
-    'Show Automations button'
-  ),
+  ...(automationsPageEnabled
+    ? translateSearchKeyword(
+        'auto.components.settings.AppearancePane.7be0027489',
+        'Show Automations button'
+      )
+    : []),
   ...translateSearchKeyword(
     'auto.components.settings.AppearancePane.d2b4ddbea0',
     'Show Manta Mobile button',
     { aliases: ['Show Mobile button'] }
   ),
-  ...translateSearchKeyword(
-    'auto.components.settings.artifacts.09f41ce46c',
-    'Show artifacts button'
-  ),
+  ...(artifactsPageEnabled
+    ? translateSearchKeyword(
+        'auto.components.settings.artifacts.09f41ce46c',
+        'Show artifacts button'
+      )
+    : []),
   ...translateSearchKeyword(
     'auto.components.settings.shareSkills.showButton',
     'Show Skills button'
@@ -162,11 +167,15 @@ export const getEditSidebarEntry = createLocalizedCatalog(() => ({
     ...translateSearchKeyword('auto.components.settings.appearance.search.ac79fe4a04', 'show'),
     ...translateSearchKeyword('auto.components.settings.appearance.search.74618577c7', 'mobile'),
     ...translateSearchKeyword('auto.components.settings.appearance.search.0d5a74b606', 'tasks'),
-    ...translateSearchKeyword(
-      'auto.components.settings.appearance.search.b186f3cefb',
-      'automations'
-    ),
-    ...translateSearchKeyword('auto.components.settings.artifacts.keywordArtifacts', 'artifacts'),
+    ...(automationsPageEnabled
+      ? translateSearchKeyword(
+          'auto.components.settings.appearance.search.b186f3cefb',
+          'automations'
+        )
+      : []),
+    ...(artifactsPageEnabled
+      ? translateSearchKeyword('auto.components.settings.artifacts.keywordArtifacts', 'artifacts')
+      : []),
     ...translateSearchKeyword('auto.components.settings.shareSkills.keywordSkills', 'skills')
   ]
 }))

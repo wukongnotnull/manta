@@ -1,3 +1,4 @@
+import { artifactsPageEnabled, automationsPageEnabled } from '@/lib/page-availability'
 import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { routeAppViewToMainWindow } from '@/lib/workspace/ownership/route-app-view-to-main-window'
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
@@ -46,6 +47,9 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
     automationsPageFocusTitleOnOpen: false,
     setAutomationsPageFocusTitleOnOpen: (value) => set({ automationsPageFocusTitleOnOpen: value }),
     openAutomationsPage: () => {
+      if (!automationsPageEnabled) {
+        return
+      }
       if (!isMainWindow()) {
         routeAppViewToMainWindow({ view: 'automations' })
         return
@@ -138,6 +142,9 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
     },
     clearPendingSkillsSharedView: () => set({ pendingSkillsSharedView: false }),
     openArtifactsPage: () => {
+      if (!artifactsPageEnabled) {
+        return
+      }
       if (!isMainWindow()) {
         routeAppViewToMainWindow({ view: 'artifacts' })
         return

@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 // One chat in the Chats tab: one folded row; its chevron shows the workers it started, capped and stepped.
 import { Fragment, useState } from 'react'
 import { CaretRight as ChevronRight } from '@phosphor-icons/react'
@@ -245,8 +246,10 @@ export function BotChatTreeGroup({
     setLimit(next)
   }
   // A press only opens the chat, the open one too; the chevron alone folds. A double-click opens once.
+  const canOpen =
+    !chat.run || automationsPageEnabled || Boolean(chat.run.worktreeId && chat.run.paneKey)
   const pressRow = (event: { detail: number }): void => {
-    if (event.detail <= 1) {
+    if (canOpen && event.detail <= 1) {
       openWorkspaceChatRow(bot, chat, workspaceId)
     }
   }
@@ -265,6 +268,7 @@ export function BotChatTreeGroup({
               .filter(Boolean)
               .join(' · ')}
             className="absolute inset-0 rounded-md focus-visible:outline-none focus-visible:shadow-control-focus"
+            disabled={!canOpen}
             onClick={pressRow}
             // A held key repeats its click; it must not open the chat again and again.
             onKeyDown={(event) => {

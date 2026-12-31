@@ -1,3 +1,4 @@
+import { automationsPageEnabled } from '@/lib/page-availability'
 // The rows of a bot's Needs you group: Orca's asks (approvals, then the rest, in botNow's order), then
 // the items the bot set to Needs you. Five rows, then Show N more; approvals never fold. Rows leave as
 // soon as their need clears where Orca reads it, and only focus that leaves with a row moves.
@@ -130,7 +131,7 @@ function permission(t: Translate, tool: string | null): string {
 const paneOpener = (row: BotSessionActivityRow, bot: BotOnHost): (() => void) | null =>
   row.kind === 'worker'
     ? botWorkerRowOpener(row, botTarget(bot))
-    : row.kind === 'run'
+    : row.kind === 'run' && automationsPageEnabled
       ? () => openBotAutomation(bot.hostId, row.automationId, row.runId)
       : null
 
