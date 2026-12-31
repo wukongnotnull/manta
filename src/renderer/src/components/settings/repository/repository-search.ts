@@ -19,6 +19,7 @@ import { getRepositoryBrowserProfileSearchEntry } from './RepositoryBrowserProfi
 import { getRepositoryWorkspaceCleanupSearchEntries } from './workspace-cleanup/repository-workspace-cleanup-search'
 
 type RepositoryPaneSearchOptions = {
+  jiraConnected?: boolean
   isLocalWindowsProject?: boolean
   windowsRuntimeSupported?: boolean
 }
@@ -74,10 +75,6 @@ function getRepositorySearchParts(
   }
   const icon = {
     title: t('auto.components.settings.repository.search.0fe07b9e90', 'Project icon'),
-    description: t(
-      'auto.components.settings.repository.search.a1f3a2bd47',
-      'Project icon and color used in the sidebar and tabs.'
-    ),
     keywords: [
       repo.displayName,
       ...translateSearchKeyword(
@@ -87,14 +84,7 @@ function getRepositorySearchParts(
       ...translateSearchKeyword(
         'auto.components.settings.repository.search.b2546efab5',
         'repository icon'
-      ),
-      ...translateSearchKeyword('auto.components.settings.repository.search.8d045419b1', 'color'),
-      ...translateSearchKeyword('auto.components.settings.repository.search.6d8de2f090', 'hex'),
-      ...translateSearchKeyword('auto.components.settings.repository.search.c1075178cf', 'badge'),
-      ...translateSearchKeyword('auto.components.settings.repository.search.cb4b4de666', 'avatar'),
-      ...translateSearchKeyword('auto.components.settings.repository.search.9dc60d7f6d', 'github'),
-      ...translateSearchKeyword('auto.components.settings.repository.search.1e73e840ff', 'emoji'),
-      ...translateSearchKeyword('auto.components.settings.repository.search.27733eb6c1', 'favicon')
+      )
     ]
   }
   const github = !isFolder
@@ -234,14 +224,16 @@ export function getRepositoryPaneSearchEntries(
   }
   add('worktrees', getRepositoryFormatterSearchEntry(t))
   add('agents', parts.agentTrust, parts.browserProfile)
-  add('general', parts.jira, parts.displayName, parts.icon)
+  entries.push(parts.displayName, parts.icon, parts.sidebarVisibility)
+  if (repo.defaultJiraProject || options.jiraConnected) {
+    entries.push(parts.jira)
+  }
   add('source-control', parts.github, parts.fork)
   add('hosts', parts.projectRuntime)
   if (!isFolderRepo(repo)) {
     add('worktrees', ...getRepositoryGitWorktreeSearchEntries(repo, t))
     add('hooks', ...getRepositoryWorkspaceCleanupSearchEntries(repo, t))
   }
-  add('general', parts.sidebarVisibility)
   entries.push(parts.removeProject)
   add('source-control', ...(parts.sourceControlAi ?? []))
   add('mcp', ...(parts.mcp ?? []))
@@ -256,13 +248,7 @@ export function getRepositoryPaneSearchMetadata(
 ) {
   const parts = getRepositorySearchParts(repo, options, t)
   const worktrees = isFolderRepo(repo) ? undefined : getRepositoryGitWorktreeSearchMetadata(repo, t)
-  const identity = [
-    parts.agentTrust,
-    parts.browserProfile,
-    parts.jira,
-    parts.displayName,
-    parts.icon
-  ]
+  const identity = [parts.agentTrust, parts.browserProfile, parts.jira]
   if (parts.github) {
     identity.push(parts.github)
   }
@@ -278,7 +264,11 @@ export function getRepositoryPaneSearchMetadata(
   return {
     identity,
     removeProject: parts.removeProject,
-    sidebarVisibility: parts.sidebarVisibility,
+    header: {
+      displayName: parts.displayName,
+      icon: parts.icon,
+      sidebarVisibility: parts.sidebarVisibility
+    },
     projectRuntime: parts.projectRuntime ? [parts.projectRuntime] : [],
     sparsePresets: worktrees?.sparsePresets ?? [],
     sharedPaths: worktrees?.sharedPaths ?? [],

@@ -924,12 +924,6 @@
         "deleteFailed": "无法删除已发送的诊断信息"
       }
     },
-    "repository": {
-      "iconPickErrors": {
-        "notPng": "仓库图标必须是 PNG 文件",
-        "tooLarge": "仓库图标图片不得超过 256 KB"
-      }
-    },
     "editor": {
       "remoteJsonSchemas": "下载 JSON Schema",
       "remoteJsonSchemasDescription": "下载校验和补全所需的 Schema 与文件名映射。工作区已有的 Schema 可离线使用。",
@@ -2276,7 +2270,6 @@
         "hostUnsupported": "请更新 {{host}} 上的 Orca 以在那里管理密钥。"
       },
       "hub": {
-        "general": "通用",
         "members": "仓库与文件夹",
         "secrets": "密钥与环境",
         "hooks": "钩子与清理",
@@ -2291,7 +2284,6 @@
         "secretCount_one": "{{count}} 个密钥",
         "secretCount_other": "{{count}} 个密钥",
         "none": "无",
-        "generalDesc": "显示名称、图标、Jira 项目与侧边栏可见性",
         "contextGroup": "项目上下文",
         "membersDesc": "本项目包含的 Git 仓库与非 Git 文件夹",
         "secretsDesc": "声明的密钥名称与主机本地凭据库绑定",
@@ -2302,9 +2294,6 @@
         "hostsDesc": "各主机的环境准备与本地运行时偏好",
         "agentsDesc": "文件夹信任策略与共享浏览器配置",
         "sourceControlDesc": "Fork 同步、GitHub 账户与 AI 提交设置"
-      },
-      "general": {
-        "identityDesc": "名称、图标以及项目级默认值。"
       },
       "worktrees": {
         "defaultsTitle": "工作树默认值",
@@ -2318,7 +2307,13 @@
         "members": "成员",
         "repositories": "仓库",
         "folders": "文件夹"
-      }
+      },
+      "iconSaveFailed": "无法保存项目图标",
+      "renameFailed": "无法重命名项目",
+      "rename": "重命名「{{name}}」",
+      "showInSidebar": "在侧边栏中显示",
+      "actions": "项目操作",
+      "sharedVisibility": "此操作会影响连接到这台主机的所有人。"
     },
     "projectGroup": {
       "upgradedToMultiRepo": "已将“{{name}}”升级为多仓库项目",
@@ -10720,44 +10715,14 @@
           "saveIssueCommandFailed": "保存 GitHub 议题命令失败。"
         },
         "RepositoryIconPicker": {
-          "2b7d27b93c": "使用 {{value0}} 仓库颜色",
-          "useRepoIcon": "使用 {{value0}} 仓库图标",
-          "fde066a63b": "PNG 上传必须为 256KB 或更小",
-          "cc1286e263": "网站图标",
-          "03ca1a4e9b": "example.com",
-          "381b4844fd": "上传PNG",
-          "7da623abcc": "默认使用 — GitHub 始终提供一个，即使所有者尚未设置自定义图像",
-          "c490787d24": "表情符号",
           "b2d7fd2116": "图标",
-          "2d8bd302fa": "头像",
-          "913c55833d": "自定义仓库颜色 {{value0}}",
-          "0e5f0693c1": "选择自定义仓库颜色",
-          "642dc29c6d": "颜色",
-          "549d126081": "重置",
-          "d71df44587": "无法解析 GitHub 仓库",
-          "f79972271a": "找不到此仓库的 GitHub 远程",
-          "4d039317f4": "网站图标",
-          "acf31559a0": "输入有效的网站 URL",
-          "868c5c9b56": "无法导入仓库图标",
-          "emojiTooLongForRepoIcon": "此表情符号无法用作仓库图标",
-          "currentEmojiSelection": "当前：{{value0}}",
           "searchEmojiPlaceholder": "搜索表情符号",
-          "custom": "自定义",
-          "githubAvatar": "GitHub 头像",
-          "customImage": "自定义图片",
-          "emojiDescription": "{{emoji}} 表情符号",
-          "lucideDescription": "使用仓库颜色的{{label}}图标",
-          "defaultIcon": "默认",
-          "cc76342291": "使用 GitHub 头像",
-          "43bf3709dd": "项目图标",
-          "autoColor": "自动颜色（与其他项目区分开）",
-          "lettersDescription": "字母“{{text}}”"
+          "43bf3709dd": "项目图标"
         },
         "RepositoryPane": {
           "15a99d9b9f": "相对路径从该项目根解析",
           "e63bb96a9b": "新工作树的项目特定目录",
           "8984d06520": "创建工作树时的默认基本分支或引用",
-          "e641c359de": "侧边栏和选项卡中使用的项目图标和颜色",
           "b0a0c14a1c": "侧边栏和选项卡的项目特定显示详细信息",
           "removeProjectAllHosts": "在所有已配置的主机上从 Orca 中移除该项目",
           "removeProjectCheckout": "从 Orca 中移除此仓库副本，此项目的其他副本将保留",
@@ -10786,12 +10751,10 @@
           "hide": "隐藏",
           "externalWorktreesGlobal": "全局默认：{{value0}}",
           "useGlobal": "使用全局设置",
-          "07deadaa00": "显示名称",
           "41ccd99b57": "项目运行时",
           "38df44846b": "默认工作树基础",
           "077dc18a4a": "使用全局",
           "5ff7788414": "工作树位置",
-          "e856e61455": "项目图标",
           "hostHealth": {
             "connecting": "正在连接到主机",
             "disconnected": "连接此主机以设置项目",
@@ -12835,15 +12798,8 @@
             "9811f3d152": "分支",
             "f41cef5083": "基本参考",
             "f571081ec4": "创建工作树时的默认基本分支或引用",
-            "27733eb6c1": "图标",
-            "1e73e840ff": "表情符号",
-            "cb4b4de666": "头像",
-            "c1075178cf": "徽章",
-            "6d8de2f090": "十六进制",
-            "8d045419b1": "颜色",
             "b2546efab5": "存储库图标",
             "6438a94c63": "项目图标",
-            "a1f3a2bd47": "侧边栏和选项卡中使用的项目图标和颜色",
             "cd73b976d7": "存储库名称",
             "92af66c7ce": "项目名称",
             "883aad2801": "侧边栏和选项卡的项目特定显示详细信息",
@@ -17408,26 +17364,12 @@
           "forkOf": "{{repo}} 的 Fork"
         },
         "ProjectPeek": {
-          "faviconPlaceholder": "用来获取网站图标的网址",
           "folderProject": "文件夹 · 不是 Git 仓库",
           "forkOf": "{{value0}} 的 Fork",
-          "lettersInput": "最多 2 个字母",
-          "lettersPlaceholder": "1–2 个字母",
           "noRemote": "本地 Git 仓库 · 没有远程仓库",
           "openRemote": "在浏览器中打开 {{value0}}",
           "openSettings": "打开设置",
-          "openUpstream": "在浏览器中打开 {{value0}}",
-          "resetDone": "图标和颜色已重置",
-          "styleLetters": "字母",
-          "styleImage": "图片",
-          "undo": "撤销",
-          "useLetters": "使用“{{value0}}”",
-          "noIconFound": "未找到图标",
-          "githubAvatar": "GitHub 头像",
-          "websiteIcon": "网站图标",
-          "fetchIcon": "获取",
-          "uploadTooLarge": "超过 256 KB",
-          "options": "选项"
+          "openUpstream": "在浏览器中打开 {{value0}}"
         }
       },
       "pet": {
@@ -26951,8 +26893,7 @@
       "show": "显示",
       "showAriaLabel": "在侧边栏中显示 {{name}}",
       "settingsTitle": "在侧边栏中隐藏",
-      "settingsDescription": "在侧边栏、项目选择器和工作区切换器中隐藏此主机上的项目副本，其终端、智能体和自动化会继续运行；在已配对的 Orca 服务器上，此操作会对连接到该服务器的所有人隐藏该项目",
-      "settingsToggleLabel": "在侧边栏中隐藏 {{name}}",
+      "settingsDescription": "项目选择器和工作区切换器也会隐藏此项目。正在运行的任务不受影响。",
       "keywordHide": "隐藏",
       "keywordHidden": "已隐藏",
       "keywordSidebar": "侧边栏",
@@ -26960,7 +26901,6 @@
       "sectionTitle": "已隐藏的项目（{{count}}）",
       "allHidden": "所有项目都已隐藏，可从下方的“已隐藏的项目”中重新显示",
       "undoGone": "{{name}} 已从 Orca 中移除",
-      "settingsGroup": "侧边栏",
       "showOnHostAriaLabel": "在侧边栏中显示 {{host}} 上的 {{name}}",
       "keywordShow": "显示",
       "keywordUnhide": "取消隐藏"

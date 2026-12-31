@@ -3831,12 +3831,6 @@
         "refreshAdded_other": "Added {{count}} repositories from folder"
       }
     },
-    "repository": {
-      "iconPickErrors": {
-        "notPng": "Repo icons must be PNG files.",
-        "tooLarge": "Repo icon image must be 256KB or smaller."
-      }
-    },
     "shortcuts": {
       "actions": {
         "tab": {

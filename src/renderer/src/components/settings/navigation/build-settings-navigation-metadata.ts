@@ -45,6 +45,7 @@ export function buildSettingsNavigationMetadata(
     showAgentDashboardExperiment = false,
     showBunAotRuntimeExperiment = false,
     isLinearConnected = false,
+    projectScope,
     accountSelfDeleteAvailable = false,
     mcpServersAvailable = false,
     defaultWorktreeHostAvailable = false,
@@ -102,6 +103,7 @@ export function buildSettingsNavigationMetadata(
       bunAotRuntime: showBunAotRuntimeExperiment
     },
     isLinearConnected,
+    projectScope,
     accountSelfDeleteAvailable,
     mcpServersAvailable,
     defaultWorktreeHostAvailable,

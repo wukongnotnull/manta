@@ -4,6 +4,7 @@ import { getProjectGroupingSettings } from '../../../../../../shared/project/gro
 import React, { useCallback, useEffect, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { useAppStore } from '@/store'
+import { openProjectSettings } from '@/components/repo/open-project-settings'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { selectSidebarChildrenByParentIdentity } from '@/store/slices/worktrees/metadata/cross-store-lineage-parents'
 import { useShallow } from '@/store/shallow'
@@ -67,11 +68,6 @@ const ignoreViewportPending = (): void => {}
 
 const getAppStoreState = (): ReturnType<typeof useAppStore.getState> => useAppStore.getState()
 
-const handleOpenRepoSettings = (projectId: string, sectionId?: string): void => {
-  const state = getAppStoreState()
-  state.openSettingsTarget({ pane: 'repo', repoId: projectId, ...(sectionId ? { sectionId } : {}) })
-  state.openSettingsPage()
-}
 const handleOpenWorktreeVisibility = (repo: Repo): void => {
   getAppStoreState().openModal('worktree-visibility', {
     repoId: repo.id,
@@ -344,7 +340,7 @@ const WorktreeList = React.memo(function WorktreeList({
         recordSectionToggleScrollAnchorRef={recordSectionToggleScrollAnchorRef}
         collapsedGroups={rowModel.chromeCollapsedGroups}
         handleCreateForRepo={openHeaderCreateComposer}
-        handleOpenRepoSettings={handleOpenRepoSettings}
+        handleOpenRepoSettings={openProjectSettings}
         handleOpenWorktreeVisibility={handleOpenWorktreeVisibility}
         handleShowImportedWorktrees={externalWorktreeCards.handleShowImportedWorktrees}
         handleKeepImportedWorktreesHidden={externalWorktreeCards.handleKeepImportedWorktreesHidden}

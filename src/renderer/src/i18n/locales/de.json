@@ -319,8 +319,7 @@
       "show": "Anzeigen",
       "showAriaLabel": "{{name}} in der Seitenleiste anzeigen",
       "settingsTitle": "Aus der Seitenleiste ausblenden",
-      "settingsDescription": "Blendet die Kopie des Projekts auf diesem Host in der Seitenleiste, den Projektauswahlen und der Arbeitsbereichsauswahl aus. Die zugehörigen Terminals, Agenten und Automatisierungen laufen weiter. Auf einem gekoppelten Orca-Server wird es dadurch für alle ausgeblendet, die mit diesem Server verbunden sind.",
-      "settingsToggleLabel": "{{name}} aus der Seitenleiste ausblenden",
+      "settingsDescription": "Blendet das Projekt auch in der Projekt- und Arbeitsbereichsauswahl aus. Laufende Aufgaben werden fortgesetzt.",
       "keywordHide": "Ausblenden",
       "keywordHidden": "Ausgeblendet",
       "keywordSidebar": "Seitenleiste",
@@ -328,7 +327,6 @@
       "sectionTitle": "Ausgeblendete Projekte ({{count}})",
       "allHidden": "Alle Projekte sind ausgeblendet. Unter „Ausgeblendete Projekte“ unten lässt sich eines wieder anzeigen.",
       "undoGone": "{{name}} wurde aus Orca entfernt.",
-      "settingsGroup": "Seitenleiste",
       "showOnHostAriaLabel": "{{name}} auf {{host}} in der Seitenleiste anzeigen",
       "keywordShow": "Anzeigen",
       "keywordUnhide": "Wieder einblenden"
@@ -2096,12 +2094,6 @@
         "deleteFailed": "Gesendete Diagnosedaten konnten nicht gelöscht werden"
       }
     },
-    "repository": {
-      "iconPickErrors": {
-        "notPng": "Repository-Symbole müssen PNG-Dateien sein.",
-        "tooLarge": "Das Bild für das Repository-Symbol darf höchstens 256 KB groß sein."
-      }
-    },
     "editor": {
       "remoteJsonSchemas": "JSON-Schemas herunterladen",
       "remoteJsonSchemasDescription": "Schemas und Dateinamen-Zuordnungen für Validierung und Vervollständigung abrufen. Arbeitsbereich-Schemas funktionieren offline.",
@@ -3292,7 +3284,6 @@
         "hostUnsupported": "Aktualisiere Orca auf {{host}}, um dort Geheimnisse zu verwalten."
       },
       "hub": {
-        "general": "Allgemein",
         "members": "Repositorys & Ordner",
         "secrets": "Secrets & Umgebung",
         "hooks": "Hooks & Bereinigung",
@@ -3307,7 +3298,6 @@
         "secretCount_one": "{{count}} Secret",
         "secretCount_other": "{{count}} Secrets",
         "none": "Keine",
-        "generalDesc": "Anzeigename, Symbol, Jira-Projekt und Sichtbarkeit in der Seitenleiste",
         "contextGroup": "Projektkontext",
         "membersDesc": "Git-Repositorys und Nicht-Git-Ordner in diesem Projekt",
         "secretsDesc": "Deklarierte Secret-Namen und Host-lokale Tresor-Bindungen",
@@ -3318,9 +3308,6 @@
         "hostsDesc": "Host-Einrichtungen und lokale Laufzeiteinstellungen",
         "agentsDesc": "Ordner-Vertrauensrichtlinie und gemeinsames Browser-Profil",
         "sourceControlDesc": "Fork-Synchronisierung, GitHub-Konto und KI-Commit-Einstellungen"
-      },
-      "general": {
-        "identityDesc": "Name, Symbol und projektweite Standards."
       },
       "worktrees": {
         "defaultsTitle": "Worktree-Standards",
@@ -3334,7 +3321,13 @@
         "members": "Mitglieder",
         "repositories": "Repositorys",
         "folders": "Ordner"
-      }
+      },
+      "iconSaveFailed": "Das Projektsymbol konnte nicht gespeichert werden.",
+      "renameFailed": "Das Projekt konnte nicht umbenannt werden.",
+      "rename": "{{name}} umbenennen",
+      "showInSidebar": "In der Seitenleiste anzeigen",
+      "actions": "Projektaktionen",
+      "sharedVisibility": "Dies betrifft alle, die mit diesem Host verbunden sind."
     },
     "projectGroup": {
       "upgradedToMultiRepo": "„{{name}}“ zu einem Multi-Repo-Projekt hochgestuft",
@@ -11709,44 +11702,14 @@
           "saveIssueCommandFailed": "GitHub-Issue-Befehl konnte nicht gespeichert werden."
         },
         "RepositoryIconPicker": {
-          "2b7d27b93c": "Repository-Farbe {{value0}} verwenden",
-          "useRepoIcon": "Repository-Symbol {{value0}} verwenden",
-          "fde066a63b": "PNG-Uploads dürfen höchstens 256 KB groß sein.",
-          "cc1286e263": "Favicon",
-          "03ca1a4e9b": "example.com",
-          "381b4844fd": "PNG hochladen",
-          "7da623abcc": "Wird standardmäßig verwendet – GitHub stellt immer eines bereit, auch wenn kein eigenes Bild vom Eigentümer festgelegt wurde.",
-          "c490787d24": "Emoji",
           "b2d7fd2116": "Symbol",
-          "2d8bd302fa": "Avatar",
-          "913c55833d": "Benutzerdefinierte Repository-Farbe {{value0}}",
-          "0e5f0693c1": "Benutzerdefinierte Repository-Farbe auswählen",
-          "642dc29c6d": "Farbe",
-          "549d126081": "Zurücksetzen",
-          "d71df44587": "Das GitHub-Repository konnte nicht ermittelt werden.",
-          "f79972271a": "Kein GitHub-Remote für dieses Repository gefunden.",
-          "4d039317f4": "Website-Favicon",
-          "acf31559a0": "Eine gültige Website-URL eingeben.",
-          "868c5c9b56": "Importieren des Repository-Symbols fehlgeschlagen",
-          "emojiTooLongForRepoIcon": "Dieses Emoji kann nicht als Repository-Symbol verwendet werden.",
-          "currentEmojiSelection": "Aktuell: {{value0}}",
           "searchEmojiPlaceholder": "Emoji suchen",
-          "cc76342291": "GitHub-Avatar verwenden",
-          "43bf3709dd": "Projektsymbol",
-          "custom": "Benutzerdefiniert",
-          "githubAvatar": "GitHub-Avatar",
-          "customImage": "Eigenes Bild",
-          "emojiDescription": "Emoji {{emoji}}",
-          "lucideDescription": "Symbol {{label}} in Repo-Farbe",
-          "defaultIcon": "Standard",
-          "autoColor": "Automatische Farbe (unterscheidet sich von anderen Projekten)",
-          "lettersDescription": "Buchstaben „{{text}}“"
+          "43bf3709dd": "Projektsymbol"
         },
         "RepositoryPane": {
           "15a99d9b9f": "Relative Pfade werden ausgehend von diesem Projektstammverzeichnis aufgelöst.",
           "e63bb96a9b": "Projektspezifisches Verzeichnis für neue Worktrees.",
           "8984d06520": "Standard-Basis-Branch oder Referenz beim Erstellen von Worktrees.",
-          "e641c359de": "Projektsymbol und -farbe für die Seitenleiste und Tabs.",
           "b0a0c14a1c": "Projektspezifische Anzeigedetails für die Seitenleiste und Tabs.",
           "removeProjectAllHosts": "Dieses Projekt auf allen konfigurierten Hosts aus Orca entfernen.",
           "removeProjectCheckout": "Diesen Checkout aus Orca entfernen. Andere Checkouts dieses Projekts bleiben erhalten.",
@@ -11775,12 +11738,10 @@
           "hide": "Ausblenden",
           "externalWorktreesGlobal": "Globaler Standard: {{value0}}",
           "useGlobal": "Globale Einstellung verwenden",
-          "07deadaa00": "Anzeigename",
           "41ccd99b57": "Projektlaufzeitumgebung",
           "38df44846b": "Standardbasis für Worktrees",
           "077dc18a4a": "Globale Einstellung verwenden",
           "5ff7788414": "Worktree-Speicherort",
-          "e856e61455": "Projektsymbol",
           "hostHealth": {
             "connecting": "Verbindung zum Host wird hergestellt",
             "disconnected": "Verbinde diesen Host, um Projekte einzurichten",
@@ -13831,15 +13792,8 @@
             "9811f3d152": "Branch",
             "f41cef5083": "Basis-Ref",
             "f571081ec4": "Standard-Basis-Branch oder Referenz beim Erstellen von Worktrees.",
-            "27733eb6c1": "Favicon",
-            "1e73e840ff": "Emoji",
-            "cb4b4de666": "Avatar",
-            "c1075178cf": "Abzeichen",
-            "6d8de2f090": "Hexadezimal",
-            "8d045419b1": "Farbe",
             "b2546efab5": "Repository-Symbol",
             "6438a94c63": "Projektsymbol",
-            "a1f3a2bd47": "Projektsymbol und -farbe für die Seitenleiste und Tabs.",
             "cd73b976d7": "Repository-Name",
             "92af66c7ce": "Projektname",
             "883aad2801": "Projektspezifische Anzeigedetails für die Seitenleiste und Tabs.",
@@ -18342,21 +18296,7 @@
           "noRemote": "Lokales Git-Repo · kein Remote",
           "openUpstream": "{{value0}} im Browser öffnen",
           "forkOf": "Fork von {{value0}}",
-          "resetDone": "Symbol und Farbe zurückgesetzt",
-          "undo": "Rückgängig",
-          "styleLetters": "Buchstaben",
-          "styleImage": "Bild",
-          "faviconPlaceholder": "Website für Favicon",
-          "lettersInput": "Bis zu 2 Buchstaben",
-          "lettersPlaceholder": "1–2 Buchstaben",
-          "useLetters": "„{{value0}}“ verwenden",
-          "openSettings": "Einstellungen öffnen",
-          "noIconFound": "Kein Symbol gefunden",
-          "githubAvatar": "GitHub-Avatar",
-          "websiteIcon": "Website-Symbol",
-          "fetchIcon": "Abrufen",
-          "uploadTooLarge": "Über 256 KB",
-          "options": "Optionen"
+          "openSettings": "Einstellungen öffnen"
         }
       },
       "pet": {

@@ -7,9 +7,10 @@ const ProjectPeek = lazy(() =>
   import('./ProjectPeek').then((module) => ({ default: module.ProjectPeek }))
 )
 
-/** On the first-ever open, onOpenAutoFocus fires before the lazy chunk renders a tab to land on;
- *  once the peek mounts, move focus off the container onto the active style tab it meant to reach. */
-function FocusActiveTabAfterLateMount({
+const ICON_FOCUS_TARGET = 'button[aria-pressed][tabindex="0"]'
+
+// The first open may finish loading after Radix has focused the empty popover.
+function FocusIconAfterLateMount({
   contentRef
 }: {
   contentRef: React.RefObject<HTMLDivElement | null>
@@ -19,9 +20,7 @@ function FocusActiveTabAfterLateMount({
     if (!content || document.activeElement !== content) {
       return
     }
-    content
-      .querySelector<HTMLElement>('[role="tab"][data-state="active"]')
-      ?.focus({ preventScroll: true })
+    content.querySelector<HTMLElement>(ICON_FOCUS_TARGET)?.focus({ preventScroll: true })
   }, [contentRef])
   return null
 }
@@ -34,7 +33,9 @@ const stopPropagation = (event: React.SyntheticEvent): void => event.stopPropaga
 // app chrome; keep keyboard focus cycling through the popover's own controls.
 function cycleFocus(event: React.KeyboardEvent, root: HTMLElement | null): void {
   const focusables = root
-    ? Array.from(root.querySelectorAll<HTMLElement>('button:not(:disabled), [href], input'))
+    ? Array.from(
+        root.querySelectorAll<HTMLElement>('button:not(:disabled):not([tabindex="-1"]), [href]')
+      )
     : []
   if (focusables.length === 0) {
     return
@@ -48,7 +49,7 @@ function cycleFocus(event: React.KeyboardEvent, root: HTMLElement | null): void 
   queueMicrotask(() => next?.focus())
 }
 
-/** Clicking a project's mark opens its card to change the icon and color. */
+/** Clicking a project's mark opens its card to change the icon. */
 export function ProjectPeekPopover({
   repo,
   children,
@@ -83,7 +84,7 @@ export function ProjectPeekPopover({
       ) {
         return
       }
-      // The custom-color popover and tooltips portal out of the card but belong to it.
+      // Icon tooltips portal out of the card.
       if (target instanceof Element && target.closest('[data-radix-popper-content-wrapper]')) {
         return
       }
@@ -113,14 +114,11 @@ export function ProjectPeekPopover({
         className="w-[296px] max-w-[calc(100vw-2rem)]"
         // Why: marks the popover as a row control so a host card's details hover stands down while it's used.
         data-activity-thread-control=""
-        // Why: Radix would focus the header action first; landing on the current style tab puts keys where editing starts.
         onOpenAutoFocus={(event) => {
-          const tab = contentRef.current?.querySelector<HTMLElement>(
-            '[role="tab"][data-state="active"]'
-          )
-          if (tab) {
+          const icon = contentRef.current?.querySelector<HTMLElement>(ICON_FOCUS_TARGET)
+          if (icon) {
             event.preventDefault()
-            tab.focus({ preventScroll: true })
+            icon.focus({ preventScroll: true })
           }
         }}
         onPointerDown={stopPropagation}
@@ -141,7 +139,7 @@ export function ProjectPeekPopover({
         {open ? (
           <Suspense fallback={null}>
             <ProjectPeek repo={repo} onRequestClose={requestClose} />
-            <FocusActiveTabAfterLateMount contentRef={contentRef} />
+            <FocusIconAfterLateMount contentRef={contentRef} />
           </Suspense>
         ) : null}
       </PopoverContent>

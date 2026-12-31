@@ -42,20 +42,6 @@ export function useRepoMarkAppearance(repo: RepoMarkRepo): RepoMarkAppearance {
   )
 }
 
-/** What Auto would pick for this project right now, so the Auto swatch can preview it. */
-export function useRepoAutoMarkColor(repo: RepoMarkRepo): string {
-  const repos = useAppStoreKey('repos')
-  const key = repoMarkKey(repo)
-  return React.useMemo(() => {
-    const asAuto = repos.map((candidate) =>
-      repoMarkKey(candidate) === key
-        ? { ...candidate, badgeColor: DEFAULT_REPO_BADGE_COLOR }
-        : candidate
-    )
-    return resolveRepoMarkAppearances(asAuto).get(key)?.color ?? DEFAULT_REPO_BADGE_COLOR
-  }, [repos, key])
-}
-
 // Why: icons and emoji sit on a faint fill with a hairline edge so they read as a mark like letters do.
 const GLYPH_FILL_PERCENT = 16
 const GLYPH_BORDER_PERCENT = 25

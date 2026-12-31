@@ -23,14 +23,18 @@ export function useJiraProjectInventory(source: JiraProjectInventorySource, enab
       return
     }
     let cancelled = false
+    let connected = false
     const target = source.kind === 'task-source' ? taskSourceRuntimeTarget(source) : source
     void jiraStatusForTarget(target)
-      .then(async (status) => ({
-        source,
-        connected: status.connected,
-        projects: status.connected ? await jiraListProjectsForTarget(target, 'all') : [],
-        error: null
-      }))
+      .then(async (status) => {
+        connected = status.connected
+        return {
+          source,
+          connected,
+          projects: connected ? await jiraListProjectsForTarget(target, 'all') : [],
+          error: null
+        }
+      })
       .then((next) => {
         if (!cancelled) {
           setInventory(next)
@@ -40,7 +44,7 @@ export function useJiraProjectInventory(source: JiraProjectInventorySource, enab
         if (!cancelled) {
           setInventory({
             source,
-            connected: false,
+            connected,
             projects: [],
             error: readIpcErrorDetail(error) ?? String(error)
           })

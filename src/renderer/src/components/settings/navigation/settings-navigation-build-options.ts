@@ -1,3 +1,4 @@
+import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { SettingsSearchEntry } from '../search/settings-search'
 import type { ProjectGroupSettingsEntry } from '../repository/hooks/use-supported-group-hook-settings'
 import type { ProjectGroupingModel } from '../../../../../shared/sidebar-list/sections/project-section-grouping'
@@ -30,6 +31,12 @@ export type SettingsNavigationBuildOptions = {
   /** Opt-in-only experiments stay searchable only while the user has them on. */
   optInOnlyExperiments: OptInOnlyExperimentVisibility
   isLinearConnected: boolean
+  projectScope?: {
+    hostSelection: Readonly<Record<string, ExecutionHostId>>
+    setupSelection: Readonly<Record<string, string>>
+    fallbackHostId?: ExecutionHostId
+    jiraConnectedContextKey: string | null
+  }
   /** Signed-in desktop with the server's `account.selfDelete` capability flag. */
   accountSelfDeleteAvailable?: boolean
   /** This computer or the default host serves `mcpServers.*`. */

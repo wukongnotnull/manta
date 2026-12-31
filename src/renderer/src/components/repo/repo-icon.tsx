@@ -1,7 +1,7 @@
 import React from 'react'
 import {
   Robot as Bot,
-  Package as Box,
+  Cube as Box,
   BracketsCurly as Braces,
   Briefcase,
   Buildings as Building2,

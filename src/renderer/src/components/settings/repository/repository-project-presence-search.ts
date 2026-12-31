@@ -30,14 +30,14 @@ export function getRepositoryPresenceSearchEntries(
     title: t('sidebar.hiddenProjects.settingsTitle', 'Hide from sidebar'),
     description: t(
       'sidebar.hiddenProjects.settingsDescription',
-      "Hides this host's copy of the project from the sidebar, project pickers and the workspace switcher. Its terminals, agents and automations keep running. On a paired Orca server, this hides it for everyone connected to that server."
+      'Also hides this project in project pickers and the workspace switcher. Running tasks continue.'
     ),
     keywords: [
       repo.displayName,
       ...translateSearchKeyword('sidebar.hiddenProjects.keywordHide', 'hide'),
       ...translateSearchKeyword('sidebar.hiddenProjects.keywordHidden', 'hidden'),
       ...translateSearchKeyword('sidebar.hiddenProjects.keywordSidebar', 'sidebar'),
-      // Restoring is the same switch, so "show" and "unhide" must find it too.
+      // Both actions open the same menu.
       ...translateSearchKeyword('sidebar.hiddenProjects.keywordShow', 'show'),
       ...translateSearchKeyword('sidebar.hiddenProjects.keywordUnhide', 'unhide')
     ]

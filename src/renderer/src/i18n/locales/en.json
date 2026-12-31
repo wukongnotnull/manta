@@ -380,8 +380,7 @@
       "show": "Show",
       "showAriaLabel": "Show {{name}} in the sidebar",
       "settingsTitle": "Hide from sidebar",
-      "settingsDescription": "Hides this host's copy of the project from the sidebar, project pickers and the workspace switcher. Its terminals, agents and automations keep running. On a paired Orca server, this hides it for everyone connected to that server.",
-      "settingsToggleLabel": "Hide {{name}} from the sidebar",
+      "settingsDescription": "Also hides this project in project pickers and the workspace switcher. Running tasks continue.",
       "keywordHide": "hide",
       "keywordHidden": "hidden",
       "keywordSidebar": "sidebar",
@@ -389,7 +388,6 @@
       "sectionTitle": "Hidden projects ({{count}})",
       "allHidden": "Every project is hidden. Show one from Hidden projects below.",
       "undoGone": "{{name}} was removed from Orca.",
-      "settingsGroup": "Sidebar",
       "showOnHostAriaLabel": "Show {{name}} on {{host}} in the sidebar",
       "keywordShow": "show",
       "keywordUnhide": "unhide"
@@ -2254,12 +2252,6 @@
         "deleteFailed": "Could not delete sent diagnostics"
       }
     },
-    "repository": {
-      "iconPickErrors": {
-        "notPng": "Repo icons must be PNG files.",
-        "tooLarge": "Repo icon image must be 256KB or smaller."
-      }
-    },
     "editor": {
       "remoteJsonSchemas": "Download JSON schemas",
       "remoteJsonSchemasDescription": "Fetch schemas and filename mappings for validation and completion. Workspace schemas work offline.",
@@ -3450,7 +3442,6 @@
         "hostUnsupported": "Update Orca on {{host}} to manage secrets there."
       },
       "hub": {
-        "general": "General",
         "members": "Repositories & folders",
         "secrets": "Secrets & environment",
         "hooks": "Hooks & cleanup",
@@ -3465,7 +3456,6 @@
         "secretCount_one": "{{count}} secret",
         "secretCount_other": "{{count}} secrets",
         "none": "None",
-        "generalDesc": "Display name, icon, Jira project, and sidebar visibility",
         "contextGroup": "Project context",
         "membersDesc": "Git repositories and non-git folders included in this project",
         "secretsDesc": "Declared secret names and host-local vault bindings",
@@ -3476,9 +3466,6 @@
         "hostsDesc": "Host setups and local runtime preferences",
         "agentsDesc": "Folder trust policy and shared browser profile",
         "sourceControlDesc": "Fork sync, GitHub account, and AI commit settings"
-      },
-      "general": {
-        "identityDesc": "Name, icon, and project-wide defaults."
       },
       "worktrees": {
         "defaultsTitle": "Worktree defaults",
@@ -3492,7 +3479,13 @@
         "members": "members",
         "repositories": "repositories",
         "folders": "folders"
-      }
+      },
+      "iconSaveFailed": "Could not save the project icon.",
+      "renameFailed": "Could not rename the project.",
+      "rename": "Rename {{name}}",
+      "showInSidebar": "Show in sidebar",
+      "actions": "Project actions",
+      "sharedVisibility": "This affects everyone connected to this host."
     },
     "projectGroup": {
       "upgradedToMultiRepo": "Upgraded \"{{name}}\" to a Multi-Repo Project",
@@ -12017,44 +12010,14 @@
           "saveIssueCommandFailed": "Failed to save GitHub issue command."
         },
         "RepositoryIconPicker": {
-          "2b7d27b93c": "Use {{value0}} repo color",
-          "useRepoIcon": "Use {{value0}} repo icon",
-          "fde066a63b": "PNG uploads must be 256KB or smaller.",
-          "cc1286e263": "Favicon",
-          "03ca1a4e9b": "example.com",
-          "381b4844fd": "Upload PNG",
-          "7da623abcc": "Used by default — GitHub always provides one, even when the owner hasn't set a custom image.",
-          "c490787d24": "Emoji",
           "b2d7fd2116": "Icon",
-          "2d8bd302fa": "Avatar",
-          "913c55833d": "Custom repo color {{value0}}",
-          "0e5f0693c1": "Choose custom repo color",
-          "642dc29c6d": "Color",
-          "549d126081": "Reset",
-          "d71df44587": "Failed to resolve the GitHub repo.",
-          "f79972271a": "No GitHub remote found for this repo.",
-          "4d039317f4": "Website favicon",
-          "acf31559a0": "Enter a valid website URL.",
-          "868c5c9b56": "Failed to import repo icon",
-          "emojiTooLongForRepoIcon": "This emoji can't be used as a repo icon.",
-          "currentEmojiSelection": "Current: {{value0}}",
           "searchEmojiPlaceholder": "Search emoji",
-          "custom": "Custom",
-          "githubAvatar": "GitHub avatar",
-          "customImage": "Custom image",
-          "emojiDescription": "{{emoji}} emoji",
-          "lucideDescription": "{{label}} icon with repo color",
-          "defaultIcon": "Default",
-          "cc76342291": "Use GitHub avatar",
-          "43bf3709dd": "Project icon",
-          "autoColor": "Automatic color (kept distinct from other projects)",
-          "lettersDescription": "Letters “{{text}}”"
+          "43bf3709dd": "Project icon"
         },
         "RepositoryPane": {
           "15a99d9b9f": "Relative paths resolve from this project root.",
           "e63bb96a9b": "Project-specific directory for new worktrees.",
           "8984d06520": "Default base branch or ref when creating worktrees.",
-          "e641c359de": "Project icon and color used in the sidebar and tabs.",
           "b0a0c14a1c": "Project-specific display details for the sidebar and tabs.",
           "removeProjectAllHosts": "Remove this project from Orca on all configured hosts.",
           "removeProjectCheckout": "Remove this checkout from Orca. Other checkouts of this project stay.",
@@ -12083,12 +12046,10 @@
           "hide": "Hide",
           "externalWorktreesGlobal": "Global default: {{value0}}",
           "useGlobal": "Use global",
-          "07deadaa00": "Display name",
           "41ccd99b57": "Project runtime",
           "38df44846b": "Default worktree base",
           "077dc18a4a": "Use global",
           "5ff7788414": "Worktree location",
-          "e856e61455": "Project icon",
           "hostHealth": {
             "connecting": "Connecting to host",
             "disconnected": "Connect this host to set up projects",
@@ -14139,15 +14100,8 @@
             "9811f3d152": "branch",
             "f41cef5083": "base ref",
             "f571081ec4": "Default base branch or ref when creating worktrees.",
-            "27733eb6c1": "favicon",
-            "1e73e840ff": "emoji",
-            "cb4b4de666": "avatar",
-            "c1075178cf": "badge",
-            "6d8de2f090": "hex",
-            "8d045419b1": "color",
             "b2546efab5": "repository icon",
             "6438a94c63": "project icon",
-            "a1f3a2bd47": "Project icon and color used in the sidebar and tabs.",
             "cd73b976d7": "repository name",
             "92af66c7ce": "project name",
             "883aad2801": "Project-specific display details for the sidebar and tabs.",
@@ -18650,21 +18604,7 @@
           "noRemote": "Local git repo · no remote",
           "openUpstream": "Open {{value0}} in browser",
           "forkOf": "Fork of {{value0}}",
-          "resetDone": "Icon and color reset",
-          "undo": "Undo",
-          "styleLetters": "Letters",
-          "styleImage": "Image",
-          "faviconPlaceholder": "Website for favicon",
-          "lettersInput": "Up to 2 letters",
-          "lettersPlaceholder": "1–2 letters",
-          "useLetters": "Use “{{value0}}”",
-          "openSettings": "Open Settings",
-          "noIconFound": "No icon found",
-          "githubAvatar": "GitHub avatar",
-          "websiteIcon": "Website icon",
-          "fetchIcon": "Fetch",
-          "uploadTooLarge": "Over 256 KB",
-          "options": "Options"
+          "openSettings": "Open Settings"
         }
       },
       "pet": {

@@ -5,7 +5,6 @@ import {
   Key as KeyRound,
   Laptop,
   Plug,
-  SlidersHorizontal as Settings2,
   ShieldCheck,
   Terminal
 } from '@phosphor-icons/react'
@@ -18,7 +17,6 @@ import { SettingsGroup } from '../../section-layout/SettingsGroup'
 import { SettingsNavigationRow } from '../../form-controls/SettingsNavigationRow'
 
 export type ProjectSettingsSubpage =
-  | 'general'
   | 'members'
   | 'secrets'
   | 'hooks'
@@ -31,7 +29,7 @@ export type ProjectSettingsSubpage =
 export function resolveProjectSubPage(
   sectionId: string | null | undefined
 ): ProjectSettingsSubpage | null {
-  if (!sectionId) {
+  if (!sectionId || sectionId.endsWith('-icon')) {
     return null
   }
   if (sectionId === 'project-secrets') {
@@ -43,9 +41,6 @@ export function resolveProjectSubPage(
   if (sectionId.includes('source-control')) {
     return 'source-control'
   }
-  if (sectionId.endsWith('-icon')) {
-    return 'general'
-  }
   if (sectionId.includes('mcp')) {
     return 'mcp'
   }
@@ -54,8 +49,6 @@ export function resolveProjectSubPage(
 
 export function getProjectSubPageTitle(subpage: ProjectSettingsSubpage, t: Translate): string {
   switch (subpage) {
-    case 'general':
-      return t('settings.project.hub.general', 'General')
     case 'members':
       return t('settings.project.hub.members', 'Repositories & folders')
     case 'secrets':
@@ -82,6 +75,8 @@ type ProjectSettingsHubProps = {
   hooksSupported: boolean
   isLocalWindowsProject: boolean
   onOpenSubpage: (page: ProjectSettingsSubpage) => void
+  header: React.ReactNode
+  jiraSection: React.ReactNode
   removeSection: React.ReactNode
 }
 
@@ -92,6 +87,8 @@ export function ProjectSettingsHub({
   hooksSupported,
   isLocalWindowsProject,
   onOpenSubpage,
+  header,
+  jiraSection,
   removeSection
 }: ProjectSettingsHubProps): React.JSX.Element {
   const t = useTranslate()
@@ -122,70 +119,57 @@ export function ProjectSettingsHub({
   const secretsValue =
     envSecretParts.length > 0 ? envSecretParts.join(' · ') : t('settings.project.hub.none', 'None')
 
-  const hasContextRows = true
-
   return (
     <div className="space-y-7">
-      <SettingsGroup>
-        <SettingsNavigationRow
-          icon={<Settings2 className="size-4" />}
-          title={t('settings.project.hub.general', 'General')}
-          description={t(
-            'settings.project.hub.generalDesc',
-            'Display name, icon, Jira project, and sidebar visibility'
-          )}
-          onClick={() => onOpenSubpage('general')}
-        />
-      </SettingsGroup>
+      {header}
 
-      {hasContextRows ? (
-        <SettingsGroup title={t('settings.project.hub.contextGroup', 'Project context')}>
-          {project ? (
-            <SettingsNavigationRow
-              icon={<FolderGit2 className="size-4" />}
-              title={t('settings.project.hub.members', 'Repositories & folders')}
-              description={t(
-                'settings.project.hub.membersDesc',
-                'Git repositories and non-git folders included in this project'
-              )}
-              value={membersValue}
-              onClick={() => onOpenSubpage('members')}
-            />
-          ) : null}
-          {project ? (
-            <SettingsNavigationRow
-              icon={<KeyRound className="size-4" />}
-              title={t('settings.project.hub.secrets', 'Secrets & environment')}
-              description={t(
-                'settings.project.hub.secretsDesc',
-                'Declared secret names and host-local vault bindings'
-              )}
-              value={secretsValue}
-              onClick={() => onOpenSubpage('secrets')}
-            />
-          ) : null}
+      <SettingsGroup title={t('settings.project.hub.contextGroup', 'Project context')}>
+        {project ? (
           <SettingsNavigationRow
-            icon={<Plug className="size-4" />}
-            title={t('settings.project.hub.mcp', 'MCP servers')}
+            icon={<FolderGit2 className="size-4" />}
+            title={t('settings.project.hub.members', 'Repositories & folders')}
             description={t(
-              'settings.project.hub.mcpDesc',
-              'Inherits global MCP servers; toggle overrides for this project'
+              'settings.project.hub.membersDesc',
+              'Git repositories and non-git folders included in this project'
             )}
-            onClick={() => onOpenSubpage('mcp')}
+            value={membersValue}
+            onClick={() => onOpenSubpage('members')}
           />
-          {hooksSupported ? (
-            <SettingsNavigationRow
-              icon={<Terminal className="size-4" />}
-              title={t('settings.project.hub.hooks', 'Hooks & cleanup')}
-              description={t(
-                'settings.project.hub.hooksDesc',
-                'Setup and archive scripts, orca.yaml, and workspace cleanup'
-              )}
-              onClick={() => onOpenSubpage('hooks')}
-            />
-          ) : null}
-        </SettingsGroup>
-      ) : null}
+        ) : null}
+        {project ? (
+          <SettingsNavigationRow
+            icon={<KeyRound className="size-4" />}
+            title={t('settings.project.hub.secrets', 'Secrets & environment')}
+            description={t(
+              'settings.project.hub.secretsDesc',
+              'Declared secret names and host-local vault bindings'
+            )}
+            value={secretsValue}
+            onClick={() => onOpenSubpage('secrets')}
+          />
+        ) : null}
+        <SettingsNavigationRow
+          icon={<Plug className="size-4" />}
+          title={t('settings.project.hub.mcp', 'MCP servers')}
+          description={t(
+            'settings.project.hub.mcpDesc',
+            'Inherits global MCP servers; toggle overrides for this project'
+          )}
+          onClick={() => onOpenSubpage('mcp')}
+        />
+        {hooksSupported ? (
+          <SettingsNavigationRow
+            icon={<Terminal className="size-4" />}
+            title={t('settings.project.hub.hooks', 'Hooks & cleanup')}
+            description={t(
+              'settings.project.hub.hooksDesc',
+              'Setup and archive scripts, orca.yaml, and workspace cleanup'
+            )}
+            onClick={() => onOpenSubpage('hooks')}
+          />
+        ) : null}
+        {jiraSection}
+      </SettingsGroup>
 
       <SettingsGroup title={t('settings.project.hub.workspaceHostsGroup', 'Workspace & hosts')}>
         <SettingsNavigationRow

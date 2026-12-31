@@ -875,12 +875,6 @@
         "deleteFailed": "전송한 진단 정보를 삭제하지 못했습니다"
       }
     },
-    "repository": {
-      "iconPickErrors": {
-        "notPng": "저장소 아이콘은 PNG 파일이어야 합니다.",
-        "tooLarge": "저장소 아이콘 이미지는 256 KB 이하여야 합니다."
-      }
-    },
     "editor": {
       "remoteJsonSchemas": "JSON 스키마 다운로드",
       "remoteJsonSchemasDescription": "검증 및 자동 완성용 스키마와 파일 이름 매핑을 가져옵니다. 워크스페이스 스키마는 오프라인에서도 작동합니다.",
@@ -2227,7 +2221,6 @@
         "hostUnsupported": "{{host}}에서 시크릿을 관리하려면 해당 호스트의 Orca를 업데이트하세요."
       },
       "hub": {
-        "general": "일반",
         "members": "저장소 및 폴더",
         "secrets": "시크릿 및 환경",
         "hooks": "훅 및 정리",
@@ -2242,7 +2235,6 @@
         "secretCount_one": "시크릿 {{count}}개",
         "secretCount_other": "시크릿 {{count}}개",
         "none": "없음",
-        "generalDesc": "표시 이름, 아이콘, Jira 프로젝트 및 사이드바 표시 여부",
         "contextGroup": "프로젝트 컨텍스트",
         "membersDesc": "이 프로젝트에 포함된 Git 저장소 및 비-Git 폴더",
         "secretsDesc": "선언된 시크릿 이름과 호스트 로컬 보관함 바인딩",
@@ -2253,9 +2245,6 @@
         "hostsDesc": "호스트 설정 및 로컬 런타임 기본 설정",
         "agentsDesc": "폴더 신뢰 정책 및 공유 브라우저 프로필",
         "sourceControlDesc": "포크 동기화, GitHub 계정 및 AI 커밋 설정"
-      },
-      "general": {
-        "identityDesc": "이름, 아이콘 및 프로젝트 전체 기본값입니다."
       },
       "worktrees": {
         "defaultsTitle": "워크트리 기본값",
@@ -2269,7 +2258,13 @@
         "members": "구성원",
         "repositories": "저장소",
         "folders": "폴더"
-      }
+      },
+      "iconSaveFailed": "프로젝트 아이콘을 저장하지 못했습니다.",
+      "renameFailed": "프로젝트 이름을 변경하지 못했습니다.",
+      "rename": "{{name}} 이름 바꾸기",
+      "showInSidebar": "사이드바에 표시",
+      "actions": "프로젝트 작업",
+      "sharedVisibility": "이 호스트에 연결된 모든 사용자에게 적용됩니다."
     },
     "projectGroup": {
       "upgradedToMultiRepo": "\"{{name}}\"을(를) 멀티 저장소 프로젝트로 업그레이드했습니다",
@@ -10572,44 +10567,14 @@
           "saveIssueCommandFailed": "GitHub 이슈 명령을 저장하지 못했습니다."
         },
         "RepositoryIconPicker": {
-          "2b7d27b93c": "{{value0}} 저장소 색상 사용",
-          "useRepoIcon": "{{value0}} 저장소 아이콘 사용",
-          "fde066a63b": "PNG 업로드는 256KB 이하여야 합니다.",
-          "cc1286e263": "파비콘",
-          "03ca1a4e9b": "example.com",
-          "381b4844fd": "PNG 업로드",
-          "7da623abcc": "기본적으로 사용됨 — GitHub는 소유자가 사용자 지정 이미지를 설정하지 않은 경우에도 항상 하나를 제공합니다.",
-          "c490787d24": "이모지",
           "b2d7fd2116": "아이콘",
-          "2d8bd302fa": "아바타",
-          "913c55833d": "사용자 지정 저장소 색상 {{value0}}",
-          "0e5f0693c1": "사용자 지정 저장소 색상 선택",
-          "642dc29c6d": "색상",
-          "549d126081": "재설정",
-          "d71df44587": "GitHub 저장소를 확인하지 못했습니다.",
-          "f79972271a": "이 저장소에 대한 GitHub 원격을 찾을 수 없습니다.",
-          "4d039317f4": "웹사이트 파비콘",
-          "acf31559a0": "유효한 웹사이트 URL을 입력하세요.",
-          "868c5c9b56": "저장소 아이콘을 가져오지 못했습니다.",
-          "emojiTooLongForRepoIcon": "이 이모지는 저장소 아이콘으로 사용할 수 없습니다.",
-          "currentEmojiSelection": "현재: {{value0}}",
           "searchEmojiPlaceholder": "이모지 검색",
-          "custom": "사용자 지정",
-          "githubAvatar": "GitHub 아바타",
-          "customImage": "사용자 지정 이미지",
-          "emojiDescription": "{{emoji}} 이모지",
-          "lucideDescription": "저장소 색상의 {{label}} 아이콘",
-          "defaultIcon": "기본값",
-          "cc76342291": "GitHub 아바타 사용",
-          "43bf3709dd": "프로젝트 아이콘",
-          "autoColor": "자동 색상(다른 프로젝트와 구분되게 유지)",
-          "lettersDescription": "글자 “{{text}}”"
+          "43bf3709dd": "프로젝트 아이콘"
         },
         "RepositoryPane": {
           "15a99d9b9f": "상대 경로는 이 프로젝트 루트에서 확인됩니다.",
           "e63bb96a9b": "새 워크트리에 대한 프로젝트별 디렉터리입니다.",
           "8984d06520": "워크트리를 생성할 때 사용할 기본 기준 브랜치 또는 참조입니다.",
-          "e641c359de": "사이드바와 탭에 사용되는 프로젝트 아이콘과 색상입니다.",
           "b0a0c14a1c": "사이드바 및 탭에 대한 프로젝트별 표시 세부 정보입니다.",
           "removeProjectAllHosts": "구성된 모든 호스트의 Orca에서 이 프로젝트를 제거합니다.",
           "removeProjectCheckout": "Orca에서 이 체크아웃을 제거합니다. 이 프로젝트의 다른 체크아웃은 유지됩니다.",
@@ -10638,12 +10603,10 @@
           "hide": "숨기기",
           "externalWorktreesGlobal": "전역 기본값: {{value0}}",
           "useGlobal": "전역 설정 사용",
-          "07deadaa00": "표시 이름",
           "41ccd99b57": "프로젝트 런타임",
           "38df44846b": "기본 워크트리 기준 참조",
           "077dc18a4a": "전역 설정 사용",
           "5ff7788414": "워크트리 위치",
-          "e856e61455": "프로젝트 아이콘",
           "hostHealth": {
             "connecting": "호스트에 연결 중",
             "disconnected": "프로젝트를 설정하려면 이 호스트에 연결하세요",
@@ -12687,15 +12650,8 @@
             "9811f3d152": "브랜치",
             "f41cef5083": "기준 참조",
             "f571081ec4": "워크트리를 생성할 때 사용할 기본 기준 브랜치 또는 참조입니다.",
-            "27733eb6c1": "파비콘",
-            "1e73e840ff": "이모지",
-            "cb4b4de666": "아바타",
-            "c1075178cf": "배지",
-            "6d8de2f090": "16진수",
-            "8d045419b1": "색상",
             "b2546efab5": "저장소 아이콘",
             "6438a94c63": "프로젝트 아이콘",
-            "a1f3a2bd47": "사이드바와 탭에 사용되는 프로젝트 아이콘과 색상입니다.",
             "cd73b976d7": "저장소 이름",
             "92af66c7ce": "프로젝트 이름",
             "883aad2801": "사이드바 및 탭에 대한 프로젝트별 표시 세부 정보입니다.",
@@ -17265,21 +17221,7 @@
           "noRemote": "로컬 git 저장소 · 원격 없음",
           "openUpstream": "브라우저에서 {{value0}} 열기",
           "forkOf": "{{value0}}의 포크",
-          "resetDone": "아이콘과 색상이 재설정됨",
-          "undo": "실행 취소",
-          "styleLetters": "글자",
-          "styleImage": "이미지",
-          "faviconPlaceholder": "파비콘을 가져올 웹사이트",
-          "lettersInput": "최대 2글자",
-          "lettersPlaceholder": "1–2글자",
-          "useLetters": "“{{value0}}” 사용",
-          "openSettings": "설정 열기",
-          "noIconFound": "아이콘을 찾을 수 없음",
-          "githubAvatar": "GitHub 아바타",
-          "websiteIcon": "웹사이트 아이콘",
-          "fetchIcon": "가져오기",
-          "uploadTooLarge": "256KB 초과",
-          "options": "옵션"
+          "openSettings": "설정 열기"
         }
       },
       "pet": {
@@ -26540,8 +26482,7 @@
       "show": "표시",
       "showAriaLabel": "사이드바에 {{name}} 표시",
       "settingsTitle": "사이드바에서 숨기기",
-      "settingsDescription": "이 호스트의 프로젝트 사본을 사이드바, 프로젝트 선택기, 워크스페이스 전환기에서 숨깁니다. 터미널, 에이전트, 자동화는 계속 실행됩니다. 페어링된 Orca 서버에서는 해당 서버에 연결된 모든 사용자에게 숨겨집니다.",
-      "settingsToggleLabel": "사이드바에서 {{name}} 숨기기",
+      "settingsDescription": "프로젝트 선택기와 작업 공간 전환기에서도 이 프로젝트가 숨겨집니다. 실행 중인 작업은 계속됩니다.",
       "keywordHide": "숨기기",
       "keywordHidden": "숨김",
       "keywordSidebar": "사이드바",
@@ -26549,7 +26490,6 @@
       "sectionTitle": "숨긴 프로젝트 ({{count}}개)",
       "allHidden": "모든 프로젝트가 숨겨져 있습니다. 아래의 숨긴 프로젝트에서 표시하세요.",
       "undoGone": "{{name}}이(가) Orca에서 제거되었습니다.",
-      "settingsGroup": "사이드바",
       "showOnHostAriaLabel": "사이드바에 {{host}}의 {{name}} 표시",
       "keywordShow": "표시",
       "keywordUnhide": "숨김 해제"

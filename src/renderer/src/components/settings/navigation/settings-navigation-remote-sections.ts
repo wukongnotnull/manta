@@ -1,3 +1,6 @@
+import { getEnvironmentRuntimeContextKey } from '@/runtime/hosts/observations/provider-runtime-context'
+import { taskSourceRuntimeTarget } from '@/lib/work-items/task-source-runtime-target'
+import { getRepoExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { projectGroupHookOwner } from '../../../../../shared/workspace-setup/hooks/workspace-hook-owner'
 import { getRepositoryGitHooksSearchEntries } from '@/components/settings/repository/hooks/repository-git-hooks-search-entries'
 import { getAdvancedPaneSearchEntries } from '@/components/settings/advanced/advanced-search'
@@ -6,7 +9,11 @@ import { getExperimentalPaneSearchEntries } from '@/components/settings/advanced
 import { getWslHostsSearchEntries } from '@/components/settings/wsl/hosts/wsl-hosts-search'
 import { getPrivacyPaneSearchEntries } from '@/components/settings/privacy/privacy-search'
 import { getRepositoryPaneSearchEntries } from '@/components/settings/repository/repository-search'
-import { buildSettingsProjectList } from '@/components/settings/navigation/settings-project-list'
+import {
+  buildSettingsProjectList,
+  getSettingsEntryHostSelection,
+  getSettingsProjectHostRepo
+} from '@/components/settings/navigation/settings-project-list'
 import { getSettingsGroupSectionId } from '@/components/settings/navigation/settings-project-tree'
 import { groupSettingsCheckoutsByHost } from './settings-checkout-list'
 import { getSshPaneSearchEntries } from '@/components/settings/ssh/ssh-search'
@@ -144,6 +151,7 @@ export function buildProjectSettingsSections(
   {
     isLocalWindowsHost,
     repos,
+    projectScope,
     projectGroups = [],
     projectGrouping
   }: SettingsNavigationBuildOptions,
@@ -171,18 +179,39 @@ export function buildProjectSettingsSections(
     }),
     ...buildSettingsProjectList(repos, projectGrouping).map((settingsProject) => {
       const { project, representativeRepoId, setups } = settingsProject
-      const representativeRepo = reposById.get(representativeRepoId) ?? repos[0]
+      let repo = reposById.get(representativeRepoId) ?? repos[0]
+      if (projectScope && setups.length > 1) {
+        const { hostSelection, setupSelection, fallbackHostId } = projectScope
+        const { hostId, setupId } = getSettingsEntryHostSelection(
+          settingsProject,
+          hostSelection,
+          setupSelection
+        )
+        repo =
+          getSettingsProjectHostRepo(settingsProject, repos, hostId, setupId, fallbackHostId) ??
+          repo
+      }
       const hostCount = groupSettingsCheckoutsByHost(setups).length
       const hostSummary =
         hostCount > 1
           ? t('auto.hooks.useSettingsNavigationMetadata.projectHostsSummary', '{{value0}} hosts', {
               value0: hostCount
             })
-          : (setups[0]?.path ?? representativeRepo.path)
+          : (setups[0]?.path ?? repo.path)
+      const jiraTarget = taskSourceRuntimeTarget({
+        hostId: getRepoExecutionHostId(repo)
+      })
       const searchEntries = getRepositoryPaneSearchEntries(
-        representativeRepo,
+        repo,
         // Local projects live on this desktop, whichever host the Settings scope shows.
-        { windowsRuntimeSupported: isLocalWindowsHost },
+        {
+          windowsRuntimeSupported: isLocalWindowsHost,
+          jiraConnected:
+            projectScope?.jiraConnectedContextKey ===
+            getEnvironmentRuntimeContextKey(
+              jiraTarget.kind === 'environment' ? jiraTarget.environmentId : null
+            )
+        },
         t
       )
       return {

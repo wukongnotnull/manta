@@ -319,8 +319,7 @@
       "show": "顯示",
       "showAriaLabel": "在側邊欄中顯示 {{name}}",
       "settingsTitle": "從側邊欄隱藏",
-      "settingsDescription": "從側邊欄、專案選擇器和工作區切換器中隱藏此主機上的專案副本。其終端機、代理程式和自動化會繼續執行。在已配對的 Orca 伺服器上，這會對連線至該伺服器的所有人隱藏此專案副本。",
-      "settingsToggleLabel": "從側邊欄隱藏 {{name}}",
+      "settingsDescription": "專案選擇器和工作區切換器也會隱藏此專案。執行中的工作不受影響。",
       "keywordHide": "隱藏",
       "keywordHidden": "已隱藏",
       "keywordSidebar": "側邊欄",
@@ -328,7 +327,6 @@
       "sectionTitle": "已隱藏的專案（{{count}}）",
       "allHidden": "所有專案都已隱藏。可從下方的「已隱藏的專案」中顯示一個專案。",
       "undoGone": "{{name}} 已從 Orca 中移除。",
-      "settingsGroup": "側邊欄",
       "showOnHostAriaLabel": "在側邊欄中顯示 {{host}} 上的 {{name}}",
       "keywordShow": "顯示",
       "keywordUnhide": "取消隱藏"
@@ -1981,12 +1979,6 @@
         "deleteFailed": "無法刪除已傳送的診斷資訊"
       }
     },
-    "repository": {
-      "iconPickErrors": {
-        "notPng": "存放庫圖示必須是 PNG 檔案。",
-        "tooLarge": "存放庫圖示圖片不得超過 256 KB。"
-      }
-    },
     "editor": {
       "remoteJsonSchemas": "下載 JSON Schema",
       "remoteJsonSchemasDescription": "擷取結構描述與檔案名稱對應，用於驗證與自動補全。工作區結構描述可離線使用。",
@@ -3333,7 +3325,6 @@
         "hostUnsupported": "請更新 {{host}} 上的 Orca，以便管理該處的機密。"
       },
       "hub": {
-        "general": "一般",
         "members": "存放庫與資料夾",
         "secrets": "機密與環境",
         "hooks": "掛鉤與清理",
@@ -3348,7 +3339,6 @@
         "secretCount_one": "{{count}} 個機密",
         "secretCount_other": "{{count}} 個機密",
         "none": "無",
-        "generalDesc": "顯示名稱、圖示、Jira 專案與側邊欄顯示狀態",
         "contextGroup": "專案上下文",
         "membersDesc": "此專案包含的 Git 存放庫與非 Git 資料夾",
         "secretsDesc": "已宣告的機密名稱與主機本機保險庫繫結",
@@ -3359,9 +3349,6 @@
         "hostsDesc": "主機設定與本機執行環境偏好設定",
         "agentsDesc": "資料夾信任原則與共用瀏覽器設定檔",
         "sourceControlDesc": "Fork 同步、GitHub 帳戶與 AI 提交設定"
-      },
-      "general": {
-        "identityDesc": "名稱、圖示與全專案預設值。"
       },
       "worktrees": {
         "defaultsTitle": "工作樹預設值",
@@ -3375,7 +3362,13 @@
         "members": "成員",
         "repositories": "存放庫",
         "folders": "資料夾"
-      }
+      },
+      "iconSaveFailed": "無法儲存專案圖示",
+      "renameFailed": "無法重新命名專案",
+      "rename": "重新命名「{{name}}」",
+      "showInSidebar": "在側邊欄中顯示",
+      "actions": "專案操作",
+      "sharedVisibility": "此操作會影響連線至這台主機的所有人。"
     },
     "projectGroup": {
       "upgradedToMultiRepo": "已將「{{name}}」升級為多存放庫專案",
@@ -11754,44 +11747,14 @@
           "saveIssueCommandFailed": "無法儲存 GitHub 議題命令。"
         },
         "RepositoryIconPicker": {
-          "2b7d27b93c": "使用 {{value0}} 存放庫顏色",
-          "useRepoIcon": "使用 {{value0}} 存放庫圖示",
-          "fde066a63b": "PNG 上傳必須為 256KB 或更小。",
-          "cc1286e263": "網站圖示",
-          "03ca1a4e9b": "example.com",
-          "381b4844fd": "上傳 PNG",
-          "7da623abcc": "預設使用 — GitHub 始終提供一個，即使所有者尚未設定自訂影像。",
-          "c490787d24": "表情符號",
           "b2d7fd2116": "圖示",
-          "2d8bd302fa": "頭像",
-          "913c55833d": "自訂存放庫顏色 {{value0}}",
-          "0e5f0693c1": "選擇自訂存放庫顏色",
-          "642dc29c6d": "顏色",
-          "549d126081": "重設",
-          "d71df44587": "無法解析 GitHub 存放庫。",
-          "f79972271a": "找不到此存放庫的 GitHub 遠端。",
-          "4d039317f4": "網站圖示",
-          "acf31559a0": "輸入有效的網站 URL。",
-          "868c5c9b56": "無法匯入存放庫圖示",
-          "emojiTooLongForRepoIcon": "此表情符號無法用作存放庫圖示。",
-          "currentEmojiSelection": "目前：{{value0}}",
           "searchEmojiPlaceholder": "搜尋表情符號",
-          "custom": "自訂",
-          "githubAvatar": "GitHub 頭像",
-          "customImage": "自訂圖片",
-          "emojiDescription": "{{emoji}} 表情符號",
-          "lucideDescription": "{{label}} 圖示（使用存放庫顏色）",
-          "defaultIcon": "預設",
-          "cc76342291": "使用 GitHub 頭像",
-          "43bf3709dd": "專案圖示",
-          "autoColor": "自動配色（與其他專案保持區別）",
-          "lettersDescription": "文字「{{text}}」"
+          "43bf3709dd": "專案圖示"
         },
         "RepositoryPane": {
           "15a99d9b9f": "相對路徑從該專案根解析。",
           "e63bb96a9b": "新工作樹的專案特定目錄。",
           "8984d06520": "建立工作樹時的預設基底分支或參照。",
-          "e641c359de": "側邊欄和分頁中使用的專案圖示和顏色。",
           "b0a0c14a1c": "側邊欄和分頁的專案特定顯示詳細資訊。",
           "removeProjectAllHosts": "從所有已設定主機的 Orca 中刪除該專案。",
           "removeProjectCheckout": "從 Orca 中刪除此檢出。此專案的其他檢出將保留。",
@@ -11820,12 +11783,10 @@
           "hide": "隱藏",
           "externalWorktreesGlobal": "全域預設值：{{value0}}",
           "useGlobal": "使用全域",
-          "07deadaa00": "顯示名稱",
           "41ccd99b57": "專案執行環境",
           "38df44846b": "預設工作樹基底",
           "077dc18a4a": "使用全域",
           "5ff7788414": "工作樹位置",
-          "e856e61455": "專案圖示",
           "hostHealth": {
             "connecting": "正在連線到主機",
             "disconnected": "請先連線此主機再設定專案",
@@ -13876,15 +13837,8 @@
             "9811f3d152": "分支",
             "f41cef5083": "基底參照",
             "f571081ec4": "建立工作樹時的預設基底分支或參照。",
-            "27733eb6c1": "圖示",
-            "1e73e840ff": "表情符號",
-            "cb4b4de666": "頭像",
-            "c1075178cf": "徽章",
-            "6d8de2f090": "十六進位",
-            "8d045419b1": "顏色",
             "b2546efab5": "存放庫圖示",
             "6438a94c63": "專案圖示",
-            "a1f3a2bd47": "側邊欄和分頁中使用的專案圖示和顏色。",
             "cd73b976d7": "存放庫名稱",
             "92af66c7ce": "專案名稱",
             "883aad2801": "側邊欄和分頁的專案特定顯示詳細資訊。",
@@ -18387,21 +18341,7 @@
           "noRemote": "本機 Git 存放庫 · 沒有遠端",
           "openUpstream": "在瀏覽器中開啟 {{value0}}",
           "forkOf": "{{value0}} 的 Fork",
-          "resetDone": "已重設圖示和顏色",
-          "undo": "復原",
-          "styleLetters": "文字",
-          "styleImage": "圖片",
-          "faviconPlaceholder": "網站網址（用來取得網站圖示）",
-          "lettersInput": "最多 2 個字元",
-          "lettersPlaceholder": "1–2 個字元",
-          "useLetters": "使用「{{value0}}」",
-          "openSettings": "開啟設定",
-          "noIconFound": "找不到圖示",
-          "githubAvatar": "GitHub 頭像",
-          "websiteIcon": "網站圖示",
-          "fetchIcon": "取得",
-          "uploadTooLarge": "超過 256 KB",
-          "options": "選項"
+          "openSettings": "開啟設定"
         }
       },
       "pet": {

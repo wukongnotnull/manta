@@ -85,11 +85,11 @@ export function RepoHeaderProjectActionsMenuContent({
           : t('sidebar.projectSessions.newChatSession', 'New chat session')}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
-      <DropdownMenuItem onSelect={() => actions.onOpenRepoSettings(repo.id)}>
+      <DropdownMenuItem onSelect={() => actions.onOpenRepoSettings(repo)}>
         {t('auto.components.sidebar.WorktreeList.2cdffbc728', 'Project Settings')}
       </DropdownMenuItem>
       <DropdownMenuItem
-        onSelect={() => actions.onOpenRepoSettings(repo.id, getRepositoryIconSectionId(repo.id))}
+        onSelect={() => actions.onOpenRepoSettings(repo, getRepositoryIconSectionId(repo.id))}
       >
         {t('auto.components.sidebar.WorktreeList.e82d3589a1', 'Change Project Icon')}
       </DropdownMenuItem>

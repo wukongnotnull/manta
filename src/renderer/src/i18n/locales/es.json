@@ -884,12 +884,6 @@
         "deleteFailed": "No se pudieron eliminar los diagnósticos enviados"
       }
     },
-    "repository": {
-      "iconPickErrors": {
-        "notPng": "Los iconos del repositorio deben ser archivos PNG.",
-        "tooLarge": "La imagen del icono del repositorio debe tener un tamaño máximo de 256 KB."
-      }
-    },
     "editor": {
       "remoteJsonSchemas": "Descargar esquemas JSON",
       "remoteJsonSchemasDescription": "Descarga esquemas y asignaciones de nombres de archivo para validar y autocompletar. Los esquemas del espacio de trabajo funcionan sin conexión.",
@@ -2278,7 +2272,6 @@
         "hostUnsupported": "Actualiza Orca en {{host}} para gestionar secretos allí."
       },
       "hub": {
-        "general": "General",
         "members": "Repositorios y carpetas",
         "secrets": "Secretos y entorno",
         "hooks": "Hooks y limpieza",
@@ -2293,7 +2286,6 @@
         "secretCount_one": "{{count}} secreto",
         "secretCount_other": "{{count}} secretos",
         "none": "Ninguno",
-        "generalDesc": "Nombre visible, icono, proyecto de Jira y visibilidad en la barra lateral",
         "contextGroup": "Contexto del proyecto",
         "membersDesc": "Repositorios Git y carpetas sin Git incluidos en este proyecto",
         "secretsDesc": "Nombres de secretos declarados y vínculos de bóveda locales del host",
@@ -2307,9 +2299,6 @@
         "memberCount_many": "{{count}} miembros",
         "secretCount_many": "{{count}} secretos"
       },
-      "general": {
-        "identityDesc": "Nombre, icono y valores predeterminados del proyecto."
-      },
       "worktrees": {
         "defaultsTitle": "Valores predeterminados de worktrees",
         "defaultsDesc": "Rama predeterminada, directorio y visibilidad para nuevos worktrees."
@@ -2322,7 +2311,13 @@
         "members": "miembros",
         "repositories": "repositorios",
         "folders": "carpetas"
-      }
+      },
+      "iconSaveFailed": "No se pudo guardar el icono del proyecto.",
+      "renameFailed": "No se pudo cambiar el nombre del proyecto.",
+      "rename": "Cambiar el nombre de {{name}}",
+      "showInSidebar": "Mostrar en la barra lateral",
+      "actions": "Acciones del proyecto",
+      "sharedVisibility": "Esto afecta a todas las personas conectadas a este host."
     },
     "projectGroup": {
       "upgradedToMultiRepo": "Se actualizó \"{{name}}\" a un proyecto multirrepo",
@@ -10804,44 +10799,14 @@
           "saveIssueCommandFailed": "Error al guardar el comando de incidencias de GitHub."
         },
         "RepositoryIconPicker": {
-          "2b7d27b93c": "Usar {{value0}} como color del repositorio",
-          "useRepoIcon": "Usar {{value0}} como icono del repositorio",
-          "fde066a63b": "Las cargas PNG deben tener un tamaño de 256 KB o menos.",
-          "cc1286e263": "Favicon",
-          "03ca1a4e9b": "example.com",
-          "381b4844fd": "Subir PNG",
-          "7da623abcc": "Se usa de forma predeterminada: GitHub siempre proporciona uno, incluso cuando el propietario no configuró una imagen personalizada.",
-          "c490787d24": "Emoji",
           "b2d7fd2116": "Icono",
-          "2d8bd302fa": "Avatar",
-          "913c55833d": "Color de repositorio personalizado {{value0}}",
-          "0e5f0693c1": "Elige un color de repositorio personalizado",
-          "642dc29c6d": "Color",
-          "549d126081": "Restablecer",
-          "d71df44587": "No se pudo resolver el repositorio de GitHub.",
-          "f79972271a": "No se encontró ningún control remoto de GitHub para este repositorio.",
-          "4d039317f4": "Favicon del sitio web",
-          "acf31559a0": "Ingresa una URL de sitio web válida.",
-          "868c5c9b56": "No se pudo importar el icono del repositorio",
-          "emojiTooLongForRepoIcon": "Este emoji no se puede usar como icono del repositorio.",
-          "currentEmojiSelection": "Actual: {{value0}}",
           "searchEmojiPlaceholder": "Buscar emoji",
-          "cc76342291": "Usar avatar de GitHub",
-          "43bf3709dd": "Icono del proyecto",
-          "custom": "Personalizado",
-          "githubAvatar": "Avatar de GitHub",
-          "customImage": "Imagen personalizada",
-          "emojiDescription": "Emoji {{emoji}}",
-          "lucideDescription": "Icono {{label}} con el color del repositorio",
-          "defaultIcon": "Predeterminado",
-          "autoColor": "Color automático (distinto del de otros proyectos)",
-          "lettersDescription": "Letras «{{text}}»"
+          "43bf3709dd": "Icono del proyecto"
         },
         "RepositoryPane": {
           "15a99d9b9f": "Las rutas relativas se resuelven desde la raíz de este proyecto.",
           "e63bb96a9b": "Directorio específico del proyecto para nuevos worktrees.",
           "8984d06520": "Rama o ref base predeterminada al crear worktrees.",
-          "e641c359de": "Ícono y color del proyecto utilizados en la barra lateral y las pestañas.",
           "b0a0c14a1c": "Detalles de visualización específicos del proyecto para la barra lateral y las pestañas.",
           "removeProjectAllHosts": "Eliminar este proyecto de Orca en todos los hosts configurados.",
           "removeProjectCheckout": "Eliminar este checkout de Orca. Los demás checkouts de este proyecto se conservan.",
@@ -10870,12 +10835,10 @@
           "hide": "Ocultar",
           "externalWorktreesGlobal": "Valor global predeterminado: {{value0}}",
           "useGlobal": "Usar valor global",
-          "07deadaa00": "Nombre para mostrar",
           "41ccd99b57": "Runtime del proyecto",
           "38df44846b": "Base de worktree predeterminada",
           "077dc18a4a": "Usar global",
           "5ff7788414": "Ubicación del worktree",
-          "e856e61455": "Icono de proyecto",
           "hostHealth": {
             "connecting": "Conectando con el host",
             "disconnected": "Conecta este host para configurar proyectos",
@@ -12919,15 +12882,8 @@
             "9811f3d152": "rama",
             "f41cef5083": "ref base",
             "f571081ec4": "Rama base o ref predeterminada al crear worktrees.",
-            "27733eb6c1": "favicon",
-            "1e73e840ff": "emoji",
-            "cb4b4de666": "avatar",
-            "c1075178cf": "insignia",
-            "6d8de2f090": "hex",
-            "8d045419b1": "color",
             "b2546efab5": "icono del repositorio",
             "6438a94c63": "icono de proyecto",
-            "a1f3a2bd47": "Ícono y color del proyecto utilizados en la barra lateral y las pestañas.",
             "cd73b976d7": "nombre del repositorio",
             "92af66c7ce": "nombre del proyecto",
             "883aad2801": "Detalles de visualización específicos del proyecto para la barra lateral y las pestañas.",
@@ -17548,21 +17504,7 @@
           "noRemote": "Repositorio git local · sin remoto",
           "openUpstream": "Abrir {{value0}} en el navegador",
           "forkOf": "Fork de {{value0}}",
-          "resetDone": "Icono y color restablecidos",
-          "undo": "Deshacer",
-          "styleLetters": "Letras",
-          "styleImage": "Imagen",
-          "faviconPlaceholder": "Sitio web para el favicon",
-          "lettersInput": "Hasta 2 letras",
-          "lettersPlaceholder": "1–2 letras",
-          "useLetters": "Usar «{{value0}}»",
-          "openSettings": "Abrir Ajustes",
-          "noIconFound": "No se encontró ningún icono",
-          "githubAvatar": "Avatar de GitHub",
-          "websiteIcon": "Icono del sitio web",
-          "fetchIcon": "Obtener",
-          "uploadTooLarge": "Más de 256 KB",
-          "options": "Opciones"
+          "openSettings": "Abrir Ajustes"
         }
       },
       "pet": {
@@ -27754,8 +27696,7 @@
       "show": "Mostrar",
       "showAriaLabel": "Mostrar {{name}} en la barra lateral",
       "settingsTitle": "Ocultar de la barra lateral",
-      "settingsDescription": "Oculta la copia del proyecto en este host de la barra lateral, los selectores de proyectos y el selector de espacios de trabajo. Sus terminales, agentes y automatizaciones siguen ejecutándose. En un servidor Orca vinculado, lo oculta para todas las personas conectadas a ese servidor.",
-      "settingsToggleLabel": "Ocultar {{name}} de la barra lateral",
+      "settingsDescription": "También oculta este proyecto en los selectores de proyectos y de espacios de trabajo. Las tareas en curso continúan.",
       "keywordHide": "ocultar",
       "keywordHidden": "oculto",
       "keywordSidebar": "barra lateral",
@@ -27763,7 +27704,6 @@
       "sectionTitle": "Proyectos ocultos ({{count}})",
       "allHidden": "Todos los proyectos están ocultos. Muestra uno desde Proyectos ocultos, más abajo.",
       "undoGone": "{{name}} se quitó de Orca.",
-      "settingsGroup": "Barra lateral",
       "showOnHostAriaLabel": "Mostrar {{name}} en {{host}} en la barra lateral",
       "keywordShow": "mostrar",
       "keywordUnhide": "volver a mostrar"

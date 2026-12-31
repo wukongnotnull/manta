@@ -3,21 +3,14 @@ import { CaretLeft as ChevronLeft } from '@phosphor-icons/react'
 import type { OrcaHooks } from '../../../../../../shared/workspace-setup/orca-yaml-hook-types'
 import type { Project, ProjectUpdateArgs } from '../../../../../../shared/project/project-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
-import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { SourceControlAiSettingsPatch } from '../../../../../../shared/source-control/ai/settings/source-control-ai-settings-types'
 import { isFolderRepo } from '../../../../../../shared/repository/repo-kind'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
-import { Label } from '../../../ui/label'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
 import type { SettingsSearchEntry } from '../../search/settings-search'
 import type { RepositoryPaneRepoUpdate } from '../repository-pane-repo-update'
-import { getRepositoryIconSectionId } from '../repository-settings-targets'
-import { RepositoryIconPicker } from '../identity/RepositoryIconPicker'
-import { RepoSettingsDraftInput } from '../RepositorySettingsDraftInput'
-import { RepositoryJiraProjectSection } from '../RepositoryJiraProjectSection'
-import { RepositorySidebarVisibilitySection } from '../RepositorySidebarVisibilitySection'
 import { RepositoryWorkspaceCleanupSection } from '../workspace-cleanup/RepositoryWorkspaceCleanupSection'
 import { RepositoryWorktreeDefaultsSection } from '../worktrees/RepositoryWorktreeDefaultsSection'
 import { WorktreeSymlinksSection } from '../worktrees/WorktreeSymlinksSection'
@@ -45,7 +38,6 @@ type ProjectSettingsSubpageViewProps = {
   repo: Repo
   project: Project | null
   yamlHooks: OrcaHooks | null
-  selectedHostId: ExecutionHostId
   settings: GlobalSettings | null
   repoOwnerSettings: GlobalSettings | null
   isLocalWindowsProject: boolean
@@ -54,7 +46,6 @@ type ProjectSettingsSubpageViewProps = {
   wslCapabilitiesLoading: boolean
   runtimeSessionSummary: ProjectRuntimeSessionSummary
   projectRuntimeEntries: SettingsSearchEntry[]
-  sidebarVisibilityEntry: SettingsSearchEntry
   hooksSection: React.ReactNode
   updateSelectedRepo: (repoId: string, updates: RepositoryPaneRepoUpdate) => void | Promise<boolean>
   updateProject?: (
@@ -69,8 +60,7 @@ type ProjectSettingsSubpageViewProps = {
 export function ProjectSettingsSubpageView(
   props: ProjectSettingsSubpageViewProps
 ): React.JSX.Element {
-  const { subpage, repo, project, yamlHooks, selectedHostId, updateSelectedRepo, updateProject } =
-    props
+  const { subpage, repo, project, yamlHooks, updateSelectedRepo, updateProject } = props
   const t = useTranslate()
   const [openProviderDialog, setOpenProviderDialog] = useState<SecretProviderDialogKind>(null)
   const isFolder = isFolderRepo(repo)
@@ -78,50 +68,6 @@ export function ProjectSettingsSubpageView(
 
   let content: React.ReactNode = null
   switch (subpage) {
-    case 'general':
-      content = (
-        <>
-          <SettingsGroup
-            title={t('auto.components.settings.RepositoryPane.499a437335', 'Identity')}
-            description={t(
-              'settings.project.general.identityDesc',
-              'Name, icon, and project-wide defaults.'
-            )}
-          >
-            <div data-settings-row="" className="space-y-2 py-3.5">
-              <Label htmlFor={`repo-display-name-${repo.id}`} className="text-sm font-semibold">
-                {t('auto.components.settings.RepositoryPane.07deadaa00', 'Display name')}
-              </Label>
-              <RepoSettingsDraftInput
-                id={`repo-display-name-${repo.id}`}
-                repoId={repo.id}
-                storeValue={repo.displayName}
-                onTextChange={(text) => updateSelectedRepo(repo.id, { displayName: text })}
-                className="h-9 text-sm"
-              />
-            </div>
-            <div
-              data-settings-row=""
-              className="space-y-2 py-3.5"
-              id={getRepositoryIconSectionId(repo.id)}
-            >
-              <RepositoryIconPicker repo={repo} updateRepo={updateSelectedRepo} />
-            </div>
-            <RepositoryJiraProjectSection
-              key={`${selectedHostId}:${repo.id}`}
-              repo={repo}
-              updateRepo={updateSelectedRepo}
-              forceVisible
-            />
-          </SettingsGroup>
-          <RepositorySidebarVisibilitySection
-            repo={repo}
-            searchEntry={props.sidebarVisibilityEntry}
-            forceVisible
-          />
-        </>
-      )
-      break
     case 'members':
       content = (
         <ProjectMembersSection

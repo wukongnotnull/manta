@@ -21,7 +21,8 @@ import { WorktreeSymlinksSection } from './worktrees/WorktreeSymlinksSection'
 import { SparsePresetSettingsSection } from './worktrees/SparsePresetSettingsSection'
 import { RepositorySourceControlAiSection } from './source-control/RepositorySourceControlAiSection'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
-import { RepositorySidebarVisibilitySection } from './RepositorySidebarVisibilitySection'
+import { ProjectSettingsHeader } from './project/ProjectSettingsHeader'
+import { RepositoryJiraProjectSection } from './RepositoryJiraProjectSection'
 import { RepositoryRemoveProjectSection } from './RepositoryRemoveProjectSection'
 import { matchesSettingsSearch } from '../search/settings-search'
 import { useAppStore } from '@/store/index'
@@ -173,7 +174,7 @@ export function RepositoryPane({
     sourceControlAi: sourceControlAiEntries,
     projectRuntime: projectRuntimeEntries,
     removeProject: removeProjectEntry,
-    sidebarVisibility: sidebarVisibilityEntry
+    header: headerEntries
   } = getRepositoryPaneSearchMetadata(repo, { isLocalWindowsProject }, t)
 
   const hooksSection =
@@ -196,7 +197,18 @@ export function RepositoryPane({
     ) : null
 
   // Lead with identity, then frequently edited setup commands, before secondary repository controls.
+  const header = (
+    <ProjectSettingsHeader
+      key={`header:${selectedHostId}:${repo.id}`}
+      repo={repo}
+      entries={headerEntries}
+      updateRepo={updateSelectedRepo}
+    />
+  )
   const visibleSections = [
+    forceFullPaneForRepoMatch || matchesSettingsSearch(searchQuery, Object.values(headerEntries))
+      ? header
+      : null,
     forceFullPaneForRepoMatch || matchesSettingsSearch(searchQuery, identityEntries) ? (
       <SettingsGroup
         key="identity"
@@ -287,14 +299,6 @@ export function RepositoryPane({
     forceFullPaneForRepoMatch || matchesSettingsSearch(searchQuery, mcpEntries) ? (
       <RepositoryMcpSection key={`mcp-configs:${selectedHostId}:${repo.id}`} repo={repo} />
     ) : null,
-    forceFullPaneForRepoMatch || matchesSettingsSearch(searchQuery, [sidebarVisibilityEntry]) ? (
-      <RepositorySidebarVisibilitySection
-        key="sidebar-visibility"
-        repo={repo}
-        searchEntry={sidebarVisibilityEntry}
-        forceVisible={forceFullPaneForRepoMatch}
-      />
-    ) : null,
     // Last on the page: removal is rare and should not sit above everyday settings.
     forceFullPaneForRepoMatch || matchesSettingsSearch(searchQuery, [removeProjectEntry]) ? (
       <RepositoryRemoveProjectSection
@@ -332,6 +336,15 @@ export function RepositoryPane({
             hooksSupported={hooksSupported}
             isLocalWindowsProject={isLocalWindowsProject}
             onOpenSubpage={setActiveSubpage}
+            header={header}
+            jiraSection={
+              <RepositoryJiraProjectSection
+                key={`${selectedHostId}:${repo.id}`}
+                repo={repo}
+                updateRepo={updateSelectedRepo}
+                forceVisible
+              />
+            }
             removeSection={removeSection}
           />
         </div>
@@ -344,7 +357,6 @@ export function RepositoryPane({
           repo={repo}
           project={project}
           yamlHooks={yamlHooks}
-          selectedHostId={selectedHostId}
           settings={settings}
           repoOwnerSettings={repoOwnerSettings}
           isLocalWindowsProject={isLocalWindowsProject}
@@ -353,7 +365,6 @@ export function RepositoryPane({
           wslCapabilitiesLoading={wslCapabilitiesLoading}
           runtimeSessionSummary={runtimeSessionSummary}
           projectRuntimeEntries={projectRuntimeEntries}
-          sidebarVisibilityEntry={sidebarVisibilityEntry}
           hooksSection={hooksSection}
           updateSelectedRepo={updateSelectedRepo}
           updateProject={updateProject}

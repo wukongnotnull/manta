@@ -4,6 +4,7 @@ import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useSupportedGroupHookSettings } from '../repository/hooks/use-supported-group-hook-settings'
 import { useMemo } from 'react'
+import { getRuntimeTargetHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import { isMacUserAgent, isWindowsUserAgent } from '@/app-shell/platform/user-agent-platform'
 import { useLinearProviderConnected } from '@/lib/work-items/linear/useLinearProviderConnected'
 import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
@@ -89,6 +90,13 @@ export function useSettingsNavigationMetadata(
   const isWindows = isWindowsUserAgent()
   const isWebClient = isWebClientLocation()
   const isLinearConnected = useLinearProviderConnected()
+  const hostSelection = useAppStoreKey('settingsProjectHostSelection')
+  const setupSelection = useAppStoreKey('settingsProjectSetupSelection')
+  const fallbackHostId = pickedHost ? getRuntimeTargetHostId(pickedHost) : undefined
+  const jiraConnectedContextKey = useAppStoreFields(
+    ['jiraStatusContextKey', 'jiraStatus'],
+    (state) => (state.jiraStatus.connected ? state.jiraStatusContextKey : null)
+  )
   const accountSelfDeleteAvailable = useAppStoreKey(
     'orcaProfileAuthStatus',
     (orcaProfileAuthStatus) =>
@@ -169,6 +177,12 @@ export function useSettingsNavigationMetadata(
               showAgentDashboardExperiment: optInOnlyExperiments.agentDashboard,
               showBunAotRuntimeExperiment: optInOnlyExperiments.bunAotRuntime,
               isLinearConnected,
+              projectScope: {
+                hostSelection,
+                setupSelection,
+                fallbackHostId,
+                jiraConnectedContextKey
+              },
               accountSelfDeleteAvailable,
               mcpServersAvailable,
               defaultWorktreeHostAvailable,
@@ -211,6 +225,10 @@ export function useSettingsNavigationMetadata(
       optInOnlyExperiments.agentDashboard,
       optInOnlyExperiments.bunAotRuntime,
       isLinearConnected,
+      hostSelection,
+      setupSelection,
+      fallbackHostId,
+      jiraConnectedContextKey,
       accountSelfDeleteAvailable,
       mcpServersAvailable,
       defaultWorktreeHostAvailable,

@@ -312,8 +312,7 @@
       "show": "Göster",
       "showAriaLabel": "{{name}} projesini kenar çubuğunda göster",
       "settingsTitle": "Kenar çubuğunda gizle",
-      "settingsDescription": "Projenin bu sunucudaki kopyasını kenar çubuğunda, proje seçicilerinde ve çalışma alanı değiştiricisinde gizler. Terminalleri, ajanları ve otomasyonları çalışmaya devam eder. Eşleştirilmiş bir Orca sunucusunda bu işlem, projeyi o sunucuya bağlı herkes için gizler.",
-      "settingsToggleLabel": "{{name}} projesini kenar çubuğunda gizle",
+      "settingsDescription": "Bu projeyi proje ve çalışma alanı seçicilerinde de gizler. Çalışan görevler devam eder.",
       "keywordHide": "gizle",
       "keywordHidden": "gizli",
       "keywordSidebar": "kenar çubuğu",
@@ -321,7 +320,6 @@
       "sectionTitle": "Gizli projeler ({{count}})",
       "allHidden": "Tüm projeler gizli. Aşağıdaki Gizli projeler bölümünden birini gösterin.",
       "undoGone": "{{name}} Orca'dan kaldırıldı.",
-      "settingsGroup": "Kenar Çubuğu",
       "showOnHostAriaLabel": "{{host}} sunucusundaki {{name}} projesini kenar çubuğunda göster",
       "keywordShow": "göster",
       "keywordUnhide": "gizlemeyi kaldır"
@@ -1932,12 +1930,6 @@
         "deleteFailed": "Gönderilen tanılama bilgileri silinemedi"
       }
     },
-    "repository": {
-      "iconPickErrors": {
-        "notPng": "Repo simgeleri PNG dosyaları olmalıdır.",
-        "tooLarge": "Repo simgesi görseli 256 KB veya daha küçük olmalıdır."
-      }
-    },
     "editor": {
       "remoteJsonSchemas": "JSON şemalarını indir",
       "remoteJsonSchemasDescription": "Doğrulama ve tamamlama için şemaları ve dosya adı eşlemelerini alın. Çalışma alanı şemaları çevrimdışı çalışır.",
@@ -3292,7 +3284,6 @@
         "hostUnsupported": "Gizli bilgileri orada yönetmek için {{host}} üzerinde Orca’yı güncelleyin."
       },
       "hub": {
-        "general": "Genel",
         "members": "Repository'ler ve klasörler",
         "secrets": "Gizli bilgiler ve ortam",
         "hooks": "Kancalar ve temizleme",
@@ -3307,7 +3298,6 @@
         "secretCount_one": "{{count}} gizli bilgi",
         "secretCount_other": "{{count}} gizli bilgi",
         "none": "Yok",
-        "generalDesc": "Görünen ad, simge, Jira projesi ve kenar çubuğu görünürlüğü",
         "contextGroup": "Proje bağlamı",
         "membersDesc": "Bu projeye dahil edilen Git repository'leri ve Git dışı klasörler",
         "secretsDesc": "Tanımlı gizli bilgi adları ve ana makineye özel kasa bağlamaları",
@@ -3318,9 +3308,6 @@
         "hostsDesc": "Ana makine kurulumları ve yerel çalışma zamanı tercihleri",
         "agentsDesc": "Klasör güven ilkesi ve paylaşılan tarayıcı profili",
         "sourceControlDesc": "Fork eşitleme, GitHub hesabı ve yapay zekâ ile commit ayarları"
-      },
-      "general": {
-        "identityDesc": "Ad, simge ve proje genelindeki varsayılanlar."
       },
       "worktrees": {
         "defaultsTitle": "Worktree varsayılanları",
@@ -3334,7 +3321,13 @@
         "members": "üyeler",
         "repositories": "depolar",
         "folders": "klasörler"
-      }
+      },
+      "iconSaveFailed": "Proje simgesi kaydedilemedi.",
+      "renameFailed": "Proje yeniden adlandırılamadı.",
+      "rename": "{{name}} projesini yeniden adlandır",
+      "showInSidebar": "Kenar çubuğunda göster",
+      "actions": "Proje işlemleri",
+      "sharedVisibility": "Bu işlem, bu ana makineye bağlı olan herkesi etkiler."
     },
     "projectGroup": {
       "upgradedToMultiRepo": "\"{{name}}\" Çok Repolu Proje'ye yükseltildi",
@@ -11715,44 +11708,14 @@
           "saveIssueCommandFailed": "GitHub sorun komutu kaydedilemedi."
         },
         "RepositoryIconPicker": {
-          "2b7d27b93c": "{{value0}} reposunun rengini kullan",
-          "useRepoIcon": "{{value0}} repo simgesini kullan",
-          "fde066a63b": "PNG yüklemeleri 256KB veya daha küçük olmalıdır.",
-          "cc1286e263": "Favicon",
-          "03ca1a4e9b": "example.com",
-          "381b4844fd": "PNG Yükle",
-          "7da623abcc": "Varsayılan olarak kullanılır - sahibi özel bir görsel ayarlamamış olsa bile GitHub her zaman bir tane sağlar.",
-          "c490787d24": "Emoji",
           "b2d7fd2116": "Simge",
-          "2d8bd302fa": "Avatar",
-          "913c55833d": "Özel repo rengi {{value0}}",
-          "0e5f0693c1": "Özel repo rengi seç",
-          "642dc29c6d": "Renk",
-          "549d126081": "Sıfırla",
-          "d71df44587": "GitHub reposu çözümlenemedi.",
-          "f79972271a": "Bu repo için GitHub remote'u bulunamadı.",
-          "4d039317f4": "Web sitesi favicon'u",
-          "acf31559a0": "Geçerli bir web sitesi URL'si girin.",
-          "868c5c9b56": "Repo simgesi içe aktarılamadı",
-          "emojiTooLongForRepoIcon": "Bu emoji, repo simgesi olarak kullanılamaz.",
-          "currentEmojiSelection": "Geçerli: {{value0}}",
           "searchEmojiPlaceholder": "Emoji ara",
-          "cc76342291": "GitHub Avatarını Kullan",
-          "43bf3709dd": "Proje simgesi",
-          "autoColor": "Otomatik renk (diğer projelerden farklı tutulur)",
-          "lettersDescription": "“{{text}}” harfleri",
-          "custom": "Özel",
-          "githubAvatar": "GitHub profil görseli",
-          "customImage": "Özel görsel",
-          "emojiDescription": "{{emoji}} emojisi",
-          "lucideDescription": "Repo renginde {{label}} simgesi",
-          "defaultIcon": "Varsayılan"
+          "43bf3709dd": "Proje simgesi"
         },
         "RepositoryPane": {
           "15a99d9b9f": "Göreli yollar bu proje kökünden çözümlenir.",
           "e63bb96a9b": "Yeni worktree'ler için projeye özel dizin.",
           "8984d06520": "Worktree oluştururken kullanılacak varsayılan temel branch veya ref.",
-          "e641c359de": "Kenar çubuğunda ve sekmelerde kullanılan proje simgesi ve rengi.",
           "b0a0c14a1c": "Kenar çubuğu ve sekmeler için projeye özel görünüm ayrıntıları.",
           "removeProjectAllHosts": "Bu projeyi yapılandırılmış tüm sunuculardaki Orca'dan kaldırın.",
           "removeProjectCheckout": "Bu checkout'u Orca'dan kaldırın. Bu projenin diğer checkout'ları korunur.",
@@ -11781,12 +11744,10 @@
           "hide": "Gizle",
           "externalWorktreesGlobal": "Genel varsayılan: {{value0}}",
           "useGlobal": "Genel ayarı kullan",
-          "07deadaa00": "Görünen Ad",
           "41ccd99b57": "Proje Çalışma Zamanı",
           "38df44846b": "Varsayılan Worktree Tabanı",
           "077dc18a4a": "Genel Ayarı Kullan",
           "5ff7788414": "Worktree Konumu",
-          "e856e61455": "Proje Simgesi",
           "hostHealth": {
             "connecting": "Ana makineye bağlanılıyor",
             "disconnected": "Projeleri kurmak için bu ana makineye bağlanın",
@@ -13837,15 +13798,8 @@
             "9811f3d152": "branch",
             "f41cef5083": "temel referans",
             "f571081ec4": "Worktree oluştururken kullanılacak varsayılan temel branch veya referans.",
-            "27733eb6c1": "favicon",
-            "1e73e840ff": "emoji",
-            "cb4b4de666": "avatar",
-            "c1075178cf": "rozet",
-            "6d8de2f090": "hex",
-            "8d045419b1": "renk",
             "b2546efab5": "repository simgesi",
             "6438a94c63": "proje simgesi",
-            "a1f3a2bd47": "Kenar çubuğunda ve sekmelerde kullanılan proje simgesi ve rengi.",
             "cd73b976d7": "repository adı",
             "92af66c7ce": "proje adı",
             "883aad2801": "Kenar çubuğu ve sekmeler için projeye özel görüntüleme ayrıntıları.",
@@ -18343,21 +18297,7 @@
           "noRemote": "Yerel Git repository’si · remote yok",
           "openUpstream": "{{value0}} adresini tarayıcıda aç",
           "forkOf": "{{value0}} fork’u",
-          "resetDone": "Simge ve renk sıfırlandı",
-          "undo": "Geri al",
-          "styleLetters": "Harfler",
-          "styleImage": "Görsel",
-          "faviconPlaceholder": "Favicon için web sitesi",
-          "lettersInput": "En fazla 2 harf",
-          "lettersPlaceholder": "1–2 harf",
-          "useLetters": "“{{value0}}” kullan",
-          "openSettings": "Ayarları Aç",
-          "noIconFound": "Simge bulunamadı",
-          "githubAvatar": "GitHub avatarı",
-          "websiteIcon": "Web sitesi simgesi",
-          "fetchIcon": "Getir",
-          "uploadTooLarge": "256 KB'tan büyük",
-          "options": "Seçenekler"
+          "openSettings": "Ayarları Aç"
         }
       },
       "pet": {

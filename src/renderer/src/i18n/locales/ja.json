@@ -1031,12 +1031,6 @@
         "deleteFailed": "送信済みの診断情報を削除できませんでした"
       }
     },
-    "repository": {
-      "iconPickErrors": {
-        "notPng": "リポジトリアイコンには PNG ファイルを使用してください。",
-        "tooLarge": "リポジトリアイコンの画像は 256 KB 以下にしてください。"
-      }
-    },
     "editor": {
       "remoteJsonSchemas": "JSON スキーマをダウンロード",
       "remoteJsonSchemasDescription": "検証と補完用のスキーマとファイル名の対応を取得します。ワークスペースのスキーマはオフラインでも使えます。",
@@ -2227,7 +2221,6 @@
         "hostUnsupported": "{{host}} でシークレットを管理するには、そのホストの Orca を更新してください。"
       },
       "hub": {
-        "general": "一般",
         "members": "リポジトリとフォルダー",
         "secrets": "シークレットと環境",
         "hooks": "フックとクリーンアップ",
@@ -2242,7 +2235,6 @@
         "secretCount_one": "{{count}} 個のシークレット",
         "secretCount_other": "{{count}} 個のシークレット",
         "none": "なし",
-        "generalDesc": "表示名、アイコン、Jira プロジェクト、サイドバーの表示設定",
         "contextGroup": "プロジェクトコンテキスト",
         "membersDesc": "このプロジェクトに含まれる Git リポジトリと非 Git フォルダー",
         "secretsDesc": "宣言されたシークレット名とホストローカルの保管庫バインディング",
@@ -2253,9 +2245,6 @@
         "hostsDesc": "ホストのセットアップとローカルランタイムの設定",
         "agentsDesc": "フォルダーの信頼ポリシーと共有ブラウザープロファイル",
         "sourceControlDesc": "フォーク同期、GitHub アカウント、AI コミット設定"
-      },
-      "general": {
-        "identityDesc": "名前、アイコン、プロジェクト全体のデフォルト設定。"
       },
       "worktrees": {
         "defaultsTitle": "ワークツリーのデフォルト",
@@ -2269,7 +2258,13 @@
         "members": "メンバー",
         "repositories": "リポジトリ",
         "folders": "フォルダー"
-      }
+      },
+      "iconSaveFailed": "プロジェクトのアイコンを保存できませんでした。",
+      "renameFailed": "プロジェクト名を変更できませんでした。",
+      "rename": "「{{name}}」の名前を変更",
+      "showInSidebar": "サイドバーに表示",
+      "actions": "プロジェクトの操作",
+      "sharedVisibility": "このホストに接続している全員に適用されます。"
     },
     "projectGroup": {
       "upgradedToMultiRepo": "「{{name}}」をマルチリポジトリプロジェクトにアップグレードしました",
@@ -10611,44 +10606,14 @@
           "saveIssueCommandFailed": "GitHub Issue コマンドの保存に失敗しました。"
         },
         "RepositoryIconPicker": {
-          "2b7d27b93c": "{{value0}} リポジトリカラーを使用する",
-          "useRepoIcon": "{{value0}} リポジトリアイコンを使用する",
-          "fde066a63b": "PNG アップロードは 256KB 以下である必要があります。",
-          "cc1286e263": "ファビコン",
-          "03ca1a4e9b": "example.com",
-          "381b4844fd": "PNG をアップロードする",
-          "7da623abcc": "デフォルトで使用 — 所有者がカスタムイメージを設定していない場合でも、GitHub は常にイメージを提供します。",
-          "c490787d24": "絵文字",
           "b2d7fd2116": "アイコン",
-          "2d8bd302fa": "アバター",
-          "913c55833d": "カスタムリポジトリの色 {{value0}}",
-          "0e5f0693c1": "カスタムリポジトリの色を選択する",
-          "642dc29c6d": "色",
-          "549d126081": "リセット",
-          "d71df44587": "GitHub リポジトリを解決できませんでした。",
-          "f79972271a": "このリポジトリの GitHub リモートが見つかりません。",
-          "4d039317f4": "ウェブサイトのファビコン",
-          "acf31559a0": "有効な Web サイトの URL を入力してください。",
-          "868c5c9b56": "リポジトリアイコンのインポートに失敗しました",
-          "emojiTooLongForRepoIcon": "この絵文字はリポジトリアイコンとして使用できません。",
-          "currentEmojiSelection": "現在: {{value0}}",
           "searchEmojiPlaceholder": "絵文字を検索",
-          "custom": "カスタム",
-          "githubAvatar": "GitHub アバター",
-          "customImage": "カスタム画像",
-          "emojiDescription": "{{emoji}} 絵文字",
-          "lucideDescription": "リポジトリカラーの {{label}} アイコン",
-          "defaultIcon": "デフォルト",
-          "cc76342291": "GitHub アバターを使用する",
-          "43bf3709dd": "プロジェクトアイコン",
-          "autoColor": "自動の色（他のプロジェクトと区別できる色）",
-          "lettersDescription": "文字「{{text}}」"
+          "43bf3709dd": "プロジェクトアイコン"
         },
         "RepositoryPane": {
           "15a99d9b9f": "相対パスは、このプロジェクトのルートから解決されます。",
           "e63bb96a9b": "新規ワークツリーのプロジェクト固有のディレクトリ。",
           "8984d06520": "ワークツリー作成時のデフォルトのベースブランチまたは参照。",
-          "e641c359de": "サイドバーとタブで使用されるプロジェクトのアイコンと色。",
           "b0a0c14a1c": "サイドバーとタブのプロジェクト固有の表示詳細。",
           "removeProjectAllHosts": "このプロジェクトを、設定済みのすべてのホストの Orca から削除します。",
           "removeProjectCheckout": "このチェックアウトを Orca から削除します。このプロジェクトの他のチェックアウトは残ります。",
@@ -10677,12 +10642,10 @@
           "hide": "非表示",
           "externalWorktreesGlobal": "グローバルデフォルト: {{value0}}",
           "useGlobal": "グローバル設定を使用",
-          "07deadaa00": "表示名",
           "41ccd99b57": "プロジェクトのランタイム",
           "38df44846b": "デフォルトのワークツリーベース",
           "077dc18a4a": "グローバルを使用する",
           "5ff7788414": "ワークツリーの場所",
-          "e856e61455": "プロジェクトアイコン",
           "hostHealth": {
             "connecting": "ホストに接続中",
             "disconnected": "プロジェクトを設定するにはこのホストに接続してください",
@@ -12726,15 +12689,8 @@
             "9811f3d152": "ブランチ",
             "f41cef5083": "基本参照",
             "f571081ec4": "ワークツリー作成時のデフォルトのベースブランチまたは参照。",
-            "27733eb6c1": "ファビコン",
-            "1e73e840ff": "絵文字",
-            "cb4b4de666": "アバター",
-            "c1075178cf": "バッジ",
-            "6d8de2f090": "16進数",
-            "8d045419b1": "色",
             "b2546efab5": "リポジトリアイコン",
             "6438a94c63": "プロジェクトアイコン",
-            "a1f3a2bd47": "サイドバーとタブで使用されるプロジェクトのアイコンと色。",
             "cd73b976d7": "リポジトリ名",
             "92af66c7ce": "プロジェクト名",
             "883aad2801": "サイドバーとタブのプロジェクト固有の表示詳細。",
@@ -17263,21 +17219,7 @@
           "noRemote": "ローカルの Git リポジトリ · リモートなし",
           "openUpstream": "{{value0}} をブラウザで開く",
           "forkOf": "{{value0}} のフォーク",
-          "resetDone": "アイコンと色をリセットしました",
-          "undo": "元に戻す",
-          "styleLetters": "文字",
-          "styleImage": "画像",
-          "faviconPlaceholder": "ファビコンを取得するウェブサイト",
-          "lettersInput": "2 文字まで",
-          "lettersPlaceholder": "1〜2 文字",
-          "useLetters": "「{{value0}}」を使用",
-          "openSettings": "設定を開く",
-          "noIconFound": "アイコンが見つかりません",
-          "githubAvatar": "GitHub アバター",
-          "websiteIcon": "Web サイトのアイコン",
-          "fetchIcon": "取得",
-          "uploadTooLarge": "256 KB を超えています",
-          "options": "オプション"
+          "openSettings": "設定を開く"
         }
       },
       "pet": {
@@ -26523,8 +26465,7 @@
       "show": "表示",
       "showAriaLabel": "{{name}} をサイドバーに表示",
       "settingsTitle": "サイドバーから非表示",
-      "settingsDescription": "このホスト上のこのプロジェクトを、サイドバー、プロジェクト選択、ワークスペースの切り替えから非表示にします。ターミナル、Agent、オートメーションは実行を続けます。ペアリング済みの Orca サーバーでは、そのサーバーに接続しているすべてのユーザーに対して非表示になります。",
-      "settingsToggleLabel": "{{name}} をサイドバーから非表示",
+      "settingsDescription": "プロジェクト選択画面とワークスペース切り替え画面でも非表示になります。実行中のタスクは継続します。",
       "keywordHide": "非表示にする",
       "keywordHidden": "非表示",
       "keywordSidebar": "サイドバー",
@@ -26532,7 +26473,6 @@
       "sectionTitle": "非表示のプロジェクト ({{count}})",
       "allHidden": "すべてのプロジェクトが非表示になっています。下の「非表示のプロジェクト」から表示してください。",
       "undoGone": "{{name}} は Orca から削除されました。",
-      "settingsGroup": "サイドバー",
       "showOnHostAriaLabel": "{{host}} の {{name}} をサイドバーに表示",
       "keywordShow": "表示",
       "keywordUnhide": "再表示"

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Kanban } from '@phosphor-icons/react'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { JiraProjectReference } from '../../../../../shared/jira/jira-project-reference'
 import { getRepoExecutionHostId } from '../../../../../shared/execution-host/execution-host'
@@ -18,13 +19,17 @@ export function RepositoryJiraProjectSection({
   repo: Repo
   updateRepo: (id: string, updates: { defaultJiraProject: JiraProjectReference | null }) => unknown
   forceVisible?: boolean
-}): React.JSX.Element {
+}): React.JSX.Element | null {
   const t = useTranslate()
   const hostId = getRepoExecutionHostId(repo)
   const source = useMemo(() => taskSourceRuntimeTarget({ hostId }), [hostId])
   const inventory = useJiraProjectInventory(source, true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  if (!repo.defaultJiraProject && !inventory.connected) {
+    return null
+  }
+
   const applyProject = async (project: JiraProjectReference | null) => {
     setSaving(true)
     setError(null)
@@ -61,13 +66,14 @@ export function RepositoryJiraProjectSection({
     }
   }
   const label = t('components.RepositoryJiraProjectSection.title', 'Default Jira project')
+  const description = t(
+    'components.RepositoryJiraProjectSection.description',
+    'Default Jira project for Tasks and issue selection. Override per worktree.'
+  )
   return (
     <SearchableSetting
       title={label}
-      description={t(
-        'components.RepositoryJiraProjectSection.description',
-        'Default Jira project for Tasks and issue selection. Override per worktree.'
-      )}
+      description={description}
       keywords={searchKeywords(
         [
           { key: 'components.RepositoryJiraProjectSection.keywordJira', fallback: 'jira' },
@@ -77,19 +83,28 @@ export function RepositoryJiraProjectSection({
         t
       )}
       forceVisible={forceVisible}
-      className="space-y-2 py-3"
+      className="@container/jira space-y-1 py-3"
     >
-      <p className="text-sm font-semibold">{label}</p>
-      <JiraProjectPicker
-        projects={inventory.projects}
-        value={repo.defaultJiraProject ?? null}
-        onChange={(project) => void applyProject(project)}
-        label={label}
-        emptyLabel={t('components.RepositoryJiraProjectSection.none', 'No default project')}
-        disabled={inventory.loading || saving}
-      />
+      <div className="flex flex-wrap items-center gap-3">
+        <Kanban className="size-4 shrink-0 text-muted-foreground" />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm">{label}</p>
+          <p className="mt-0.5 text-settings-detail leading-relaxed text-muted-foreground">
+            {description}
+          </p>
+        </div>
+        <JiraProjectPicker
+          projects={inventory.projects}
+          value={repo.defaultJiraProject ?? null}
+          onChange={(project) => void applyProject(project)}
+          label={label}
+          emptyLabel={t('components.RepositoryJiraProjectSection.none', 'No default project')}
+          triggerClassName="@sm/jira:w-auto @sm/jira:max-w-[45%]"
+          disabled={inventory.loading || saving}
+        />
+      </div>
       {!inventory.loading && !inventory.connected && !inventory.error ? (
-        <p className="text-xs text-muted-foreground">
+        <p className="pl-7 text-xs text-muted-foreground">
           {t(
             'components.RepositoryJiraProjectSection.connect',
             'Connect Jira in Integrations to choose a project.'
@@ -97,7 +112,7 @@ export function RepositoryJiraProjectSection({
         </p>
       ) : null}
       {error || inventory.error ? (
-        <p role="alert" className="text-xs text-destructive">
+        <p role="alert" className="pl-7 text-xs text-destructive">
           {error ?? inventory.error}
         </p>
       ) : null}

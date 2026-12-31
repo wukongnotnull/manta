@@ -230,7 +230,10 @@ function getSettingsContentHeading(
       }
     }
   }
-  if (id.startsWith('repo-') && model.projectSubPage && !model.settingsSearchQuery.trim()) {
+  if (id.startsWith('repo-')) {
+    if (!model.projectSubPage || model.settingsSearchQuery.trim()) {
+      return undefined
+    }
     return {
       title: getProjectSubPageTitle(model.projectSubPage, t),
       back: { label: backToPage(), onBack: () => model.setProjectSubPage(null) }
