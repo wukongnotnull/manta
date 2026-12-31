@@ -6,6 +6,7 @@ import {
   getInitialTaskRepoSelection,
   getTaskProjectPickerGroups
 } from '../../../../shared/work-items/task-repo-selection'
+import { isUpstreamTaskRepo } from './task-repo-scope'
 import { areStringSetsEqual } from '@/components/task-page/task-page-string-set-equality'
 import { buildSelectedReposKey } from '@/components/task-page/task-page-work-item-pagination'
 import {
@@ -43,16 +44,39 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
   } = model
   const eligibleRepos = useMemo(() => getTaskEligibleRepos(repos), [repos])
 
+  const provider = pageData.taskSource ?? settings?.defaultTaskSource ?? 'github'
+  const defaultRepos = useMemo(() => {
+    if (
+      provider !== 'github' ||
+      pageData.preselectedRepoId ||
+      settings?.defaultRepoSelection?.length
+    ) {
+      return eligibleRepos
+    }
+    const own = eligibleRepos.filter((repo) => !isUpstreamTaskRepo(repo))
+    return own
+  }, [provider, eligibleRepos, pageData.preselectedRepoId, settings?.defaultRepoSelection])
   const resolvedInitialSelection = useMemo<ReadonlySet<string>>(
     () =>
       getInitialTaskRepoSelection(
-        eligibleRepos,
+        defaultRepos,
         pageData.preselectedRepoId,
         settings?.defaultRepoSelection
       ),
-    [eligibleRepos, pageData.preselectedRepoId, settings?.defaultRepoSelection]
+    [defaultRepos, pageData.preselectedRepoId, settings?.defaultRepoSelection]
   )
-  const [repoSelection, setRepoSelection] = useState<ReadonlySet<string>>(resolvedInitialSelection)
+  const [scopes, setScopes] = useState<Partial<Record<TaskProvider, ReadonlySet<string>>>>({})
+  const repoSelection = scopes[provider] ?? resolvedInitialSelection
+  const setRepoSelection = useCallback(
+    (next: React.SetStateAction<ReadonlySet<string>>) => {
+      setScopes((previous) => ({
+        ...previous,
+        [provider]:
+          typeof next === 'function' ? next(previous[provider] ?? resolvedInitialSelection) : next
+      }))
+    },
+    [provider, resolvedInitialSelection]
+  )
   const taskPickerGroups = useMemo(
     () => getTaskProjectPickerGroups(eligibleRepos, repoSelection),
     [eligibleRepos, repoSelection]
@@ -75,7 +99,13 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
         pruned.add(id)
       }
     }
-    if (wasAll) {
+    if (provider === 'github' && pruned.size === 0) {
+      if (!areStringSetsEqual(repoSelection, resolvedInitialSelection)) {
+        setRepoSelection(resolvedInitialSelection)
+      }
+      return
+    }
+    if (wasAll && provider !== 'github') {
       const allNow = new Set(taskPickerRepos.map((repo) => repo.id))
       if (!areStringSetsEqual(allNow, repoSelection)) {
         setRepoSelection(allNow)
@@ -89,7 +119,14 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
     if (!areStringSetsEqual(normalized, repoSelection)) {
       setRepoSelection(normalized)
     }
-  }, [eligibleRepos, repoSelection, taskPickerRepos])
+  }, [
+    eligibleRepos,
+    repoSelection,
+    taskPickerRepos,
+    setRepoSelection,
+    provider,
+    resolvedInitialSelection
+  ])
   const selectedRepos = useMemo(
     () => eligibleRepos.filter((r) => repoSelection.has(r.id)),
     [eligibleRepos, repoSelection]

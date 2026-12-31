@@ -2,8 +2,9 @@ import type { GitHubWorkItem } from '../../../../../../shared/github/work-items/
 import { formatRelativeTime } from '../../task-page-source-context'
 import { cn } from '@/lib/class-names'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
-import { Button } from '@/components/ui/button'
-import { ArrowUpRight } from '@phosphor-icons/react'
+import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
+import { TaskWorkspaceAction } from '../../TaskWorkspaceAction'
+import { findGithubWorkItemWorkspaceAttachment } from '@/lib/work-items/github/github-work-item-workspace-attachment'
 
 export { formatRelativeTime }
 
@@ -19,19 +20,19 @@ export function ChecksBadge({
   }
   const map = {
     success: {
-      dot: 'bg-emerald-500',
+      dot: 'bg-status-success',
       text: t('auto.components.TaskPage.inbox.ciPassing', 'CI passing'),
-      tone: 'text-emerald-600 dark:text-emerald-400'
+      tone: 'text-status-success'
     },
     failure: {
-      dot: 'bg-red-500',
+      dot: 'bg-destructive',
       text: t('auto.components.TaskPage.inbox.ciFailing', 'CI failing'),
-      tone: 'text-red-600 dark:text-red-400'
+      tone: 'text-destructive'
     },
     pending: {
-      dot: 'bg-amber-500',
+      dot: 'bg-status-warning',
       text: t('auto.components.TaskPage.inbox.ciPending', 'CI pending'),
-      tone: 'text-amber-600 dark:text-amber-400'
+      tone: 'text-status-warning-text'
     }
   } as const
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the undefined check below handles statuses outside the map.
@@ -47,25 +48,28 @@ export function ChecksBadge({
   )
 }
 
-/**
- * One task row: the whole surface opens the detail, the hover 开始 button
- * starts a workspace. Loose density (inbox) is px-4 py-3, dense is px-3 py-1.5.
- */
 export function TaskRowShell({
   dense,
   onOpen,
-  onStart,
+  item,
+  model,
   startLabel,
   children
 }: {
   dense?: boolean
   onOpen: () => void
-  onStart?: () => void
+  item: GitHubWorkItem
+  model: TaskPageComposerActionsModel
   startLabel: string
   children: React.ReactNode
 }): React.JSX.Element {
+  const candidates = model.githubTaskAttachments?.get(`${item.type}:${item.number}`) ?? []
+  const attached = candidates.filter((w) =>
+    findGithubWorkItemWorkspaceAttachment([w], item.repoId, item.type, item.number, item.url)
+  )
+
   return (
-    <div className="group/taskrow relative rounded-lg transition-colors hover:bg-accent/60">
+    <div className="group/taskrow flex min-w-0 items-center rounded-lg transition-colors hover:bg-accent/60">
       {/* oxlint-disable-next-line manta/shared-controls -- a native button cannot nest the row's own start action; the row needs button semantics on a container. */}
       <div
         role="button"
@@ -78,35 +82,19 @@ export function TaskRowShell({
           }
         }}
         className={cn(
-          'flex w-full cursor-pointer items-center gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:shadow-control-focus',
+          'flex min-w-0 flex-1 cursor-pointer items-center gap-3 @max-[30rem]/rail-page:gap-1.5 rounded-lg text-left focus-visible:outline-none focus-visible:shadow-control-focus',
           dense ? 'px-3 py-1.5' : 'px-4 py-3'
         )}
       >
         {children}
       </div>
-      {onStart ? (
-        <span
-          className={cn(
-            'absolute top-1/2 right-2 z-[2] -translate-y-1/2',
-            dense
-              ? 'opacity-0 transition-opacity group-hover/taskrow:opacity-100 group-focus-within/taskrow:opacity-100'
-              : ''
-          )}
-        >
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            onClick={(event) => {
-              event.stopPropagation()
-              onStart()
-            }}
-          >
-            {startLabel}
-            <ArrowUpRight className="size-3" />
-          </Button>
-        </span>
-      ) : null}
+      <TaskWorkspaceAction
+        attached={attached}
+        dense={dense}
+        startLabel={startLabel}
+        onOpen={(id) => model.handleOpenOrUseGitHubWorkItem(item, id)}
+        onCreate={() => model.handleUseWorkItem(item)}
+      />
     </div>
   )
 }

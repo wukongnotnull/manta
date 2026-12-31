@@ -196,9 +196,9 @@ export function TaskPageGitLabFilters({
           onValueChange={setGitlabView}
           onReselect={setGitlabView}
           items={[
+            { value: 'todos', label: t('auto.components.TaskPage.gitlabViewTodos', 'My Todos') },
             { value: 'issues', label: t('auto.components.TaskPage.gitlabViewIssues', 'Issues') },
-            { value: 'mrs', label: t('auto.components.TaskPage.gitlabViewMrs', 'MRs') },
-            { value: 'todos', label: t('auto.components.TaskPage.gitlabViewTodos', 'My Todos') }
+            { value: 'mrs', label: t('auto.components.TaskPage.gitlabViewMrs', 'MRs') }
           ]}
         />
       }

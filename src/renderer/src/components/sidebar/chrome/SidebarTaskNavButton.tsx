@@ -1,7 +1,7 @@
 import React from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
-import { EyeSlash as EyeOff, GitlabLogo as Gitlab, List } from '@phosphor-icons/react'
-import { LinearIcon } from '@/components/icons/LinearIcon'
+import { EyeSlash as EyeOff, List } from '@phosphor-icons/react'
+import { getSourceOptions } from '@/components/task-page/task-page-localized-options'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -54,7 +54,7 @@ function TaskProviderShortcut({
         <button
           type="button"
           onClick={onOpen}
-          className="rounded p-0.5 text-muted-foreground/70 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-worktree-sidebar-ring"
+          className="grid size-5 place-items-center rounded-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:shadow-control-focus"
           aria-label={label}
         >
           {children}
@@ -191,22 +191,19 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
             </span>
           </button>
           <span className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1 can-hover:pointer-events-none can-hover:opacity-0 can-hover:group-hover:pointer-events-auto can-hover:group-hover:opacity-100 can-hover:group-focus-within:pointer-events-auto can-hover:group-focus-within:opacity-100">
-            {visibleTaskProviders.includes('gitlab') ? (
-              <TaskProviderShortcut
-                label={t('auto.components.sidebar.SidebarNav.196c1b5362', 'Open GitLab tasks')}
-                onOpen={() => openTaskPage({ taskSource: 'gitlab' })}
-              >
-                <Gitlab className="size-3.5" aria-hidden />
-              </TaskProviderShortcut>
-            ) : null}
-            {visibleTaskProviders.includes('linear') ? (
-              <TaskProviderShortcut
-                label={t('auto.components.sidebar.SidebarNav.c39ab10000', 'Open Linear tasks')}
-                onOpen={() => openTaskPage({ taskSource: 'linear' })}
-              >
-                <LinearIcon className="size-3.5" />
-              </TaskProviderShortcut>
-            ) : null}
+            {getSourceOptions()
+              .filter(
+                ({ id }) => id !== resolvedDefaultTaskSource && visibleTaskProviders.includes(id)
+              )
+              .map(({ id, Icon, label }) => (
+                <TaskProviderShortcut
+                  key={id}
+                  label={label}
+                  onOpen={() => openTaskPage({ taskSource: id })}
+                >
+                  <Icon className="size-3.5" />
+                </TaskProviderShortcut>
+              ))}
           </span>
         </div>
       </ContextMenuTrigger>

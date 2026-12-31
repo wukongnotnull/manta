@@ -1,7 +1,6 @@
 import React, { useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
-import * as VisuallyHidden from 'radix-ui/visually-hidden'
-import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
+
 import { hasBoundedCommentBodyText } from '@/lib/source-control/review/comments/comment-body-submit-state'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
@@ -14,7 +13,7 @@ import {
   type TaskSourceContext
 } from '../../../../../../shared/work-items/task-source-context'
 import { translate } from '@/i18n/i18n'
-import { useTranslate } from '@/i18n/use-translate'
+
 import { JiraIssueMetadataBar, JiraIssueWorkspaceHeader } from './jira-issue-workspace-chrome'
 import { JiraIssueCommentComposer, JiraIssueWorkspaceContent } from './jira-issue-workspace-content'
 import { useJiraIssueWorkspaceActions } from './jira-issue-workspace-actions'
@@ -42,7 +41,6 @@ export default function JiraIssueWorkspace({
   onClose,
   sourceContext
 }: JiraIssueWorkspaceProps): React.JSX.Element {
-  const t = useTranslate()
   const settings = useAppStoreKey('settings')
   const owner = useMemo(
     () => (sourceContext ? taskSourceRuntimeTarget(sourceContext) : defaultScopeHost(settings)),
@@ -187,79 +185,58 @@ export default function JiraIssueWorkspace({
   })
 
   return (
-    <Sheet open={issue !== null} onOpenChange={(open) => !open && onClose()}>
-      <SheetContent
-        side="right"
-        showCloseButton={false}
-        className="w-[min(92vw,780px)] p-0 sm:max-w-[780px]"
-        onOpenAutoFocus={(event) => event.preventDefault()}
-      >
-        <VisuallyHidden.Root asChild>
-          <SheetTitle>
-            {displayed?.title ?? t('auto.components.JiraIssueWorkspace.ef21405c6d', 'Jira issue')}
-          </SheetTitle>
-        </VisuallyHidden.Root>
-        <VisuallyHidden.Root asChild>
-          <SheetDescription>
-            {t(
-              'auto.components.JiraIssueWorkspace.857bd2f88f',
-              'Preview, edit, and start work from the selected issue.'
-            )}
-          </SheetDescription>
-        </VisuallyHidden.Root>
+    <>
+      {displayed ? (
+        <div className="mx-auto flex h-full min-h-0 w-full max-w-[760px] flex-col overflow-hidden bg-background">
+          <JiraIssueWorkspaceHeader
+            displayed={displayed}
+            issueLoading={issueLoading}
+            onUse={onUse}
+            onClose={onClose}
+          />
 
-        {displayed ? (
-          <div className="flex h-full min-h-0 flex-col overflow-hidden bg-background">
-            <JiraIssueWorkspaceHeader
-              displayed={displayed}
-              issueLoading={issueLoading}
-              onUse={onUse}
-              onClose={onClose}
-            />
+          <JiraIssueMetadataBar
+            key={metadataKey}
+            displayed={displayed}
+            pendingField={pendingField}
+            transitions={transitions}
+            transitionsLoading={transitionsLoading}
+            transitionsError={transitionsError}
+            reloadTransitions={() => void loadTransitions(displayed, requestIdRef.current)}
+            priorities={priorities}
+            sourceContext={sourceContext}
+            owner={owner}
+            runtimeContextKey={runtimeContextKey}
+            mutateIssue={mutateIssue}
+          />
 
-            <JiraIssueMetadataBar
-              key={metadataKey}
-              displayed={displayed}
-              pendingField={pendingField}
-              transitions={transitions}
-              transitionsLoading={transitionsLoading}
-              transitionsError={transitionsError}
-              reloadTransitions={() => void loadTransitions(displayed, requestIdRef.current)}
-              priorities={priorities}
-              sourceContext={sourceContext}
-              owner={owner}
-              runtimeContextKey={runtimeContextKey}
-              mutateIssue={mutateIssue}
-            />
+          <JiraIssueWorkspaceContent
+            displayed={displayed}
+            imageTarget={owner}
+            titleDraft={titleDraft}
+            setTitleDraft={setTitleDraft}
+            labelsDraft={labelsDraft}
+            setLabelsDraft={setLabelsDraft}
+            handleSaveTitle={handleSaveTitle}
+            handleSaveLabels={handleSaveLabels}
+            pendingField={pendingField}
+            comments={comments}
+            commentsError={commentsError}
+            commentsLoading={commentsLoading}
+            retryComments={() => void loadComments(displayed, requestIdRef.current)}
+            onUse={onUse}
+            actionItems={actionItems}
+          />
 
-            <JiraIssueWorkspaceContent
-              displayed={displayed}
-              imageTarget={owner}
-              titleDraft={titleDraft}
-              setTitleDraft={setTitleDraft}
-              labelsDraft={labelsDraft}
-              setLabelsDraft={setLabelsDraft}
-              handleSaveTitle={handleSaveTitle}
-              handleSaveLabels={handleSaveLabels}
-              pendingField={pendingField}
-              comments={comments}
-              commentsError={commentsError}
-              commentsLoading={commentsLoading}
-              retryComments={() => void loadComments(displayed, requestIdRef.current)}
-              onUse={onUse}
-              actionItems={actionItems}
-            />
-
-            <JiraIssueCommentComposer
-              commentDraft={commentDraft}
-              setCommentDraft={setCommentDraft}
-              commentSubmitting={commentSubmitting}
-              canSubmitComment={hasBoundedCommentBodyText(commentDraft)}
-              handleSubmitComment={() => void handleSubmitComment()}
-            />
-          </div>
-        ) : null}
-      </SheetContent>
-    </Sheet>
+          <JiraIssueCommentComposer
+            commentDraft={commentDraft}
+            setCommentDraft={setCommentDraft}
+            commentSubmitting={commentSubmitting}
+            canSubmitComment={hasBoundedCommentBodyText(commentDraft)}
+            handleSubmitComment={() => void handleSubmitComment()}
+          />
+        </div>
+      ) : null}
+    </>
   )
 }

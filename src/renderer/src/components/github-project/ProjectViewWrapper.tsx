@@ -3,6 +3,9 @@ import GitHubItemDialog from '@/components/github-item-dialog/open-dialog/github
 import { launchWorkItemDirect } from '@/lib/workspace/creation/work-item/launch-work-item-direct'
 import { projectViewCacheKeyTarget } from '@/store/github/cache/cache-identity'
 import { useTranslate } from '@/i18n/use-translate'
+import ProjectPicker from './picker/ProjectPicker'
+import { Button } from '@/components/ui/button'
+import { CaretLeft } from '@phosphor-icons/react'
 import ProjectViewList from './table/ProjectViewList'
 import ProjectBoard from './board/ProjectBoard'
 import ProjectRoadmap from './roadmap/ProjectRoadmap'
@@ -39,6 +42,8 @@ export default function ProjectViewWrapper({
     () => taskSourceRuntimeTarget({ hostId: sourceHostId }),
     [sourceHostId]
   )
+  const [browsing, setBrowsing] = React.useState(true)
+  const t = useTranslate()
   const tableState = useProjectViewTable(selectedRepoIds, sourceTarget)
   const rowActions = useProjectRowActions({
     table: tableState.table,
@@ -56,15 +61,40 @@ export default function ProjectViewWrapper({
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-      <ProjectViewToolbar tableState={tableState} />
-      {tableState.activeProject ? (
-        <ProjectViewTabStrip
-          views={tableState.views}
-          activeViewId={tableState.viewId ?? null}
-          onPick={(viewId) => void tableState.switchView(viewId)}
+      <div className={browsing ? 'min-h-0 flex-1 overflow-y-auto scrollbar-sleek' : 'hidden'}>
+        <ProjectPicker
+          gallery
+          sourceTarget={sourceTarget}
+          activeProject={tableState.activeProject}
+          onSelect={(selection) => {
+            setBrowsing(false)
+            void tableState.doFetch(selection, true)
+          }}
         />
-      ) : null}
-      <ProjectViewBody tableState={tableState} rowActions={rowActions} />
+      </div>
+      {!browsing && (
+        <>
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            className="self-start"
+            onClick={() => setBrowsing(true)}
+          >
+            <CaretLeft className="size-4" />
+            {t('tasksUi.back', 'Back')}
+          </Button>
+          <ProjectViewToolbar tableState={tableState} />
+          {tableState.activeProject ? (
+            <ProjectViewTabStrip
+              views={tableState.views}
+              activeViewId={tableState.viewId ?? null}
+              onPick={(viewId) => void tableState.switchView(viewId)}
+            />
+          ) : null}
+          <ProjectViewBody tableState={tableState} rowActions={rowActions} />
+        </>
+      )}
       <ProjectItemSlugDialog
         projectOrigin={slugOrigin}
         sourceTarget={slugSourceTarget ?? tableState.sourceTarget}

@@ -24,7 +24,8 @@ export function TypeRow({
     <TaskRowShell
       dense
       onOpen={() => model.openGitHubDetailPage(item)}
-      onStart={() => model.handleOpenOrUseGitHubWorkItem(item)}
+      item={item}
+      model={model}
       startLabel={t('auto.components.TaskPage.inbox.start', 'Start')}
     >
       {closed ? (
@@ -54,24 +55,24 @@ export function TypeRow({
         {item.title}
       </span>
       {showRepo && repoFull ? (
-        <span className="hidden shrink-0 font-mono text-[10.5px] text-muted-foreground lg:inline">
+        <span className="hidden shrink-0 font-mono text-[10.5px] text-muted-foreground @min-[56rem]/rail-page:inline">
           {repoFull.split('/')[1] ?? repoFull}
         </span>
       ) : null}
       {item.labels.slice(0, 2).map((label) => (
         <span
           key={label}
-          className="hidden shrink-0 rounded-full border border-border/60 px-1.5 py-0.5 text-[10px] text-muted-foreground md:inline-block"
+          className="hidden shrink-0 rounded-full border border-border/60 px-1.5 py-0.5 text-[10px] text-muted-foreground @min-[48rem]/rail-page:inline-block"
         >
           {label}
         </span>
       ))}
       {item.author ? (
-        <span className="hidden shrink-0 text-[11px] text-muted-foreground sm:inline">
+        <span className="hidden shrink-0 text-[11px] text-muted-foreground @min-[40rem]/rail-page:inline">
           @{item.author}
         </span>
       ) : null}
-      <span className="shrink-0 pr-8 text-[11px] text-muted-foreground">
+      <span className="shrink-0 @max-[36rem]/rail-page:hidden text-[11px] text-muted-foreground">
         {formatRelativeTime(item.updatedAt)}
       </span>
     </TaskRowShell>

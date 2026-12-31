@@ -292,7 +292,7 @@ function GitHubItemDialogItem({
   return (
     <div
       data-testid="github-item-detail"
-      className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-border/50 bg-background shadow-sm"
+      className="flex h-full min-h-0 flex-col overflow-hidden bg-background"
     >
       <GitHubWorkItemTargetContext.Provider value={targetContext}>
         {content}

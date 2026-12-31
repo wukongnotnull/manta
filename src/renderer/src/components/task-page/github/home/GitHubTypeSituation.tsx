@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
 import {
   readTypeQuery,
@@ -13,32 +13,13 @@ import { MagnifyingGlass as Search, X, Circle as CircleDot } from '@phosphor-ico
 import { Pill, PillRow, FacetSelect } from './type-situation-controls'
 import { TypeRow } from './TypeRow'
 import { SortMenu } from './SortMenu'
-import { normalizeTaskRepoSelection } from '../../../../../../shared/work-items/task-repo-selection'
-import { toast } from 'sonner'
+import { RepositoryFilters } from './RepositoryFilters'
+import { useCommitQuery } from './use-commit-query'
+import { Button } from '@/components/ui/button'
+import { useTaskSearchDebouncedApply } from '../../use-task-search-debounced-apply'
 import { shouldSuppressEnterSubmit } from '@/lib/workspace/creation/new-workspace-enter-guard'
 
 type Model = TaskPageComposerActionsModel
-
-function useCommitQuery(model: Model) {
-  const {
-    setTaskSearchInput,
-    setAppliedTaskSearch,
-    setActiveTaskPreset,
-    setTaskResumeState,
-    setTasksFiltering,
-    setTaskRefreshNonce,
-    filteredDraftResumeRef
-  } = model
-  return (query: string): void => {
-    filteredDraftResumeRef.current = null
-    setTaskSearchInput(query)
-    setAppliedTaskSearch(query)
-    setActiveTaskPreset(null)
-    setTaskResumeState({ githubItemsPreset: null, githubItemsQuery: query })
-    setTasksFiltering(true)
-    setTaskRefreshNonce((current: number) => current + 1)
-  }
-}
 
 export function GitHubTypeSituation({
   model,
@@ -62,17 +43,24 @@ export function GitHubTypeSituation({
     setText(readTypeQuery(applied).freeText)
   }
 
-  const patch = (next: Partial<TypeQueryModel>): void => {
-    commit(writeTypeQuery({ ...query, ...next }, scope))
-  }
-
-  const submitText = (value: string): void => {
-    const trimmed = value.trim()
-    if (trimmed === query.freeText) {
-      return
-    }
-    patch({ freeText: trimmed })
-  }
+  const [composing, setComposing] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const patch = useCallback(
+    (next: Partial<TypeQueryModel>) => {
+      commit(writeTypeQuery({ ...query, ...next }, scope))
+    },
+    [commit, query, scope]
+  )
+  const submitText = useCallback(
+    (value: string) => {
+      const trimmed = value.trim()
+      if (trimmed !== query.freeText) {
+        patch({ freeText: trimmed })
+      }
+    },
+    [patch, query.freeText]
+  )
+  useTaskSearchDebouncedApply(text, !composing && !model.dialogWorkItem, submitText)
 
   const situations: { key: TypeSituationKey; label: string }[] = [
     { key: 'all', label: t('auto.components.TaskPage.situation.all', 'All') },
@@ -89,19 +77,19 @@ export function GitHubTypeSituation({
       : [])
   ]
 
-  const repos = model.taskPickerRepos
   const selection = model.repoSelection
-  const allSelected = repos.length > 0 && repos.every((r) => selection.has(r.id))
-  const singleSelectedRepo =
-    selection.size === 1 ? repos.find((r) => selection.has(r.id)) : undefined
-
-  const selectRepo = (ids: ReadonlySet<string>, persist: string[] | null): void => {
-    const normalized = normalizeTaskRepoSelection(model.eligibleRepos, ids)
-    model.setRepoSelection(normalized)
-    void model.updateSettings({ defaultRepoSelection: persist }).catch(() => {
-      toast.error(t('auto.components.TaskPage.dfd72673e7', 'Failed to save project selection.'))
-    })
-  }
+  const defaultScope = model.resolvedInitialSelection
+  const scopeChanged =
+    selection.size !== defaultScope.size || [...selection].some((id) => !defaultScope.has(id))
+  const filterCount = [
+    query.state !== 'open',
+    query.situation !== 'all',
+    scopeChanged,
+    query.author,
+    query.assignee,
+    query.sort,
+    ...query.labels
+  ].filter(Boolean).length
 
   const vocab = useMemo(() => {
     const items = model.filteredWorkItems
@@ -138,15 +126,7 @@ export function GitHubTypeSituation({
       : []),
     ...(query.sort ? [{ qual: 'sort', value: query.sort, clear: () => patch({ sort: null }) }] : [])
   ]
-  const dirty =
-    query.state !== 'open' ||
-    query.situation !== 'all' ||
-    query.author !== null ||
-    query.assignee !== null ||
-    query.labels.length > 0 ||
-    query.sort !== null ||
-    query.freeText.trim() !== '' ||
-    !allSelected
+  const dirty = filterCount > 0 || text.trim() !== '' || query.freeText !== ''
   const clearAll = (): void => {
     commit(
       writeTypeQuery(
@@ -162,8 +142,9 @@ export function GitHubTypeSituation({
         scope
       )
     )
-    if (!allSelected) {
-      selectRepo(new Set(repos.map((r) => r.id)), null)
+    setText('')
+    if (scopeChanged) {
+      model.setRepoSelection(defaultScope)
     }
   }
 
@@ -186,10 +167,10 @@ export function GitHubTypeSituation({
           {chips.map((chip) => (
             <span
               key={`${chip.qual}:${chip.value}`}
-              className="inline-flex select-none items-center gap-[3px] rounded-full border border-border/60 bg-muted py-[1px] pl-2 pr-1 font-mono text-[11.5px] leading-tight"
+              className="inline-flex max-w-full select-none items-center gap-[3px] rounded-full border border-border/60 bg-muted py-[1px] pl-2 pr-1 font-mono text-[11.5px] leading-tight"
             >
               <span className="text-muted-foreground">{chip.qual}:</span>
-              <span className="font-medium text-foreground">{chip.value}</span>
+              <span className="truncate font-medium text-foreground">{chip.value}</span>
               {/* oxlint-disable-next-line manta/shared-controls -- a 10px chip-dismiss control inside an 11.5px filter chip is below every shared icon size. */}
               <button
                 type="button"
@@ -213,7 +194,13 @@ export function GitHubTypeSituation({
             )}
             aria-label={t('auto.components.TaskPage.typeSearch.aria', 'Search')}
             value={text}
-            onBlur={() => submitText(text)}
+            onCompositionStart={() => setComposing(true)}
+            onCompositionEnd={() => setComposing(false)}
+            onBlur={() => {
+              if (!composing) {
+                submitText(text)
+              }
+            }}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               if (e.key !== 'Enter') {
@@ -246,90 +233,91 @@ export function GitHubTypeSituation({
         </div>
       </div>
 
-      <div className="space-y-2">
-        <PillRow label={t('auto.components.TaskPage.situation.label', 'Relationship')}>
-          {situations.map((s) => (
-            <Pill
-              key={s.key}
-              label={s.label}
-              active={query.situation === s.key}
-              onClick={() => {
-                // A facet colliding with the new situation clears so the query stays meaningful.
-                const next: Partial<TypeQueryModel> = { situation: s.key }
-                if (s.key === 'authored') {
-                  next.author = null
-                }
-                if (s.key === 'assigned') {
-                  next.assignee = null
-                }
-                patch(next)
-              }}
-            />
-          ))}
-        </PillRow>
-        <PillRow label={t('auto.components.TaskPage.repos.label', 'Repositories')}>
-          <Pill
-            label={t('auto.components.TaskPage.situation.all', 'All')}
-            active={allSelected}
-            onClick={() => selectRepo(new Set(repos.map((r) => r.id)), null)}
-          />
-          {repos.map((repo) => (
-            <Pill
-              key={repo.id}
-              label={repo.displayName}
-              active={singleSelectedRepo?.id === repo.id}
-              onClick={() => selectRepo(new Set([repo.id]), [repo.id])}
-            />
-          ))}
-        </PillRow>
-      </div>
+      <Button
+        type="button"
+        className="mb-2 @min-[40rem]/rail-page:hidden"
+        size="sm"
+        variant="secondary"
+        aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}
+      >
+        {t('tasksUi.filters', 'Filters')} · {filterCount}
+      </Button>
+      <div className={expanded ? '' : '@max-[40rem]/rail-page:hidden'}>
+        <div className="space-y-2">
+          <PillRow label={t('auto.components.TaskPage.situation.label', 'Relationship')}>
+            {situations.map((s) => (
+              <Pill
+                key={s.key}
+                label={s.label}
+                active={query.situation === s.key}
+                onClick={() => {
+                  // A facet colliding with the new situation clears so the query stays meaningful.
+                  const next: Partial<TypeQueryModel> = { situation: s.key }
+                  if (s.key === 'authored') {
+                    next.author = null
+                  }
+                  if (s.key === 'assigned') {
+                    next.assignee = null
+                  }
+                  patch(next)
+                }}
+              />
+            ))}
+          </PillRow>
+          <RepositoryFilters model={model} />
+        </div>
 
-      <div className="mt-2 mb-1 flex flex-wrap items-center gap-3">
-        <PillRow label={t('auto.components.TaskPage.state.label', 'State')}>
-          <Pill
-            label={t('auto.components.TaskPage.state.open', 'Open')}
-            active={query.state === 'open'}
-            onClick={() => patch({ state: 'open' })}
+        <div className="mt-2 mb-1 flex flex-wrap items-center gap-3">
+          <PillRow label={t('auto.components.TaskPage.state.label', 'State')}>
+            <Pill
+              label={t('auto.components.TaskPage.state.open', 'Open')}
+              active={query.state === 'open'}
+              onClick={() => patch({ state: 'open' })}
+            />
+            <Pill
+              label={t('auto.components.TaskPage.state.closed', 'Closed')}
+              active={query.state === 'closed'}
+              onClick={() => patch({ state: 'closed' })}
+            />
+          </PillRow>
+          <div className="flex-1" />
+          <FacetSelect
+            label={t('auto.components.TaskPage.facet.author', 'Author')}
+            value={query.author}
+            options={vocab.authors}
+            onSelect={(v) =>
+              patch({
+                author: v === query.author ? null : v,
+                situation: query.situation === 'authored' ? 'all' : query.situation
+              })
+            }
           />
-          <Pill
-            label={t('auto.components.TaskPage.state.closed', 'Closed')}
-            active={query.state === 'closed'}
-            onClick={() => patch({ state: 'closed' })}
+          <FacetSelect
+            label={t('auto.components.TaskPage.facet.label', 'Label')}
+            value={query.labels[0] ?? null}
+            options={vocab.labels}
+            onSelect={(v) => patch({ labels: query.labels.includes(v) ? [] : [v] })}
           />
-        </PillRow>
-        <div className="flex-1" />
-        <FacetSelect
-          label={t('auto.components.TaskPage.facet.author', 'Author')}
-          value={query.author}
-          options={vocab.authors}
-          onSelect={(v) =>
-            patch({
-              author: v === query.author ? null : v,
-              situation: query.situation === 'authored' ? 'all' : query.situation
-            })
-          }
-        />
-        <FacetSelect
-          label={t('auto.components.TaskPage.facet.label', 'Label')}
-          value={query.labels[0] ?? null}
-          options={vocab.labels}
-          onSelect={(v) => patch({ labels: query.labels.includes(v) ? [] : [v] })}
-        />
-        <FacetSelect
-          label={t('auto.components.TaskPage.facet.assignee', 'Assignee')}
-          value={query.assignee}
-          options={vocab.assignees}
-          onSelect={(v) =>
-            patch({
-              assignee: v === query.assignee ? null : v,
-              situation: query.situation === 'assigned' ? 'all' : query.situation
-            })
-          }
-        />
-        <SortMenu sort={query.sort} onPick={(key) => patch({ sort: key })} />
+          <FacetSelect
+            label={t('auto.components.TaskPage.facet.assignee', 'Assignee')}
+            value={query.assignee}
+            options={vocab.assignees}
+            onSelect={(v) =>
+              patch({
+                assignee: v === query.assignee ? null : v,
+                situation: query.situation === 'assigned' ? 'all' : query.situation
+              })
+            }
+          />
+          <SortMenu sort={query.sort} onPick={(key) => patch({ sort: key })} />
+        </div>
       </div>
-
-      {/* banners: hard error first, then partial failures, both quiet */}
+      {!model.tasksError && !model.githubUnavailable && model.unresolvedSourceRepos.length > 0 && (
+        <p role="status" className="py-2 text-xs text-status-warning-text">
+          {t('tasksUi.partial', 'Some tasks could not be loaded. Refresh to retry.')}
+        </p>
+      )}
       {model.tasksError ? (
         <div className="border-b border-border px-2 py-3 text-sm text-destructive wrap-anywhere">
           {model.tasksError}
@@ -348,7 +336,7 @@ export function GitHubTypeSituation({
       ) : null}
 
       {/* rows */}
-      {model.showGitHubTaskSkeletons ? (
+      {model.showGitHubTaskSkeletons && !items.length ? (
         <div className="flex flex-col">
           {Array.from({ length: 12 }).map((_, i) => (
             <div key={i} className="flex items-center gap-3 px-3 py-2">
@@ -372,6 +360,11 @@ export function GitHubTypeSituation({
               'Try adjusting the search or filters'
             )}
           </div>
+          {dirty && (
+            <Button variant="ghost" size="sm" onClick={clearAll}>
+              {t('auto.components.TaskPage.typeSearch.clearAll', 'Clear all filters')}
+            </Button>
+          )}
         </div>
       ) : (
         <div className="flex flex-col">

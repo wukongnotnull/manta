@@ -252,7 +252,13 @@ function PullRequestPageItem({
   const showStatusStrip = workItem.type === 'pr' && !error
 
   const content = (
-    <div className="flex h-full min-h-0 flex-col">
+    <div
+      className={
+        tab === 'files'
+          ? 'flex h-full min-h-0 flex-col'
+          : 'mx-auto flex h-full min-h-0 w-full max-w-[1000px] flex-col'
+      }
+    >
       <PullRequestPageHeader
         workItem={workItem}
         displayWorkItem={displayWorkItem}
@@ -287,7 +293,11 @@ function PullRequestPageItem({
         />
       )}
 
-      <div className="min-h-0 flex-1">
+      <div
+        className={
+          tab === 'conversation' ? 'min-h-0 w-full max-w-[760px] flex-1' : 'min-h-0 flex-1'
+        }
+      >
         {error ? (
           <div className="px-4 py-6 text-[12px] text-destructive wrap-anywhere">{error}</div>
         ) : (

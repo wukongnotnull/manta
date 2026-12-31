@@ -1,11 +1,14 @@
 import type { TaskPageSearchActionsModel } from './use-task-page-search-actions'
-import { useCallback } from 'react'
+import { useCallback, useMemo } from 'react'
 import type { GitHubWorkItem } from '../../../../shared/github/work-items/work-item-types'
 import type { GitLabWorkItem } from '../../../../shared/gitlab/gitlab-types'
 import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
 import { useAppStore } from '@/store'
 import { getWorkItemRepo } from '@/lib/work-items/work-item-repo-row'
-import { findGithubWorkItemWorkspaceAttachment } from '@/lib/work-items/github/github-work-item-workspace-attachment'
+import {
+  buildGithubWorkItemWorkspaceAttachmentIndex,
+  findGithubWorkItemWorkspaceAttachment
+} from '@/lib/work-items/github/github-work-item-workspace-attachment'
 import { activateAndRevealWorktreeWithOutcome } from '@/lib/workspace/activation/worktree-activation'
 import { workspaceNavigationRequested } from '@/lib/workspace/activation/worktree-activation-outcome'
 import { toast } from 'sonner'
@@ -15,7 +18,10 @@ import {
   getGitLabWorkItemWorkspaceSeed
 } from './task-page-source-context'
 import { getTaskPageRepoSourceContext } from '../../lib/work-items/task-repo-source-context'
-type TaskPageWorkspaceActionsInput = Pick<TaskPageSearchActionsModel, 'repos' | 'openModal'>
+type TaskPageWorkspaceActionsInput = Pick<
+  TaskPageSearchActionsModel,
+  'repos' | 'openModal' | 'allWorktrees'
+>
 
 export function useTaskPageWorkspaceActions<Model extends TaskPageWorkspaceActionsInput>(
   model: Model
@@ -54,17 +60,26 @@ export function useTaskPageWorkspaceActions<Model extends TaskPageWorkspaceActio
     },
     [openComposerForItem]
   )
+  const githubTaskAttachments = useMemo(
+    () => buildGithubWorkItemWorkspaceAttachmentIndex(model.allWorktrees),
+    [model.allWorktrees]
+  )
   const handleOpenOrUseGitHubWorkItem = useCallback(
-    (item: GitHubWorkItem): void => {
+    (item: GitHubWorkItem, workspaceId?: string): void => {
       const currentAttached = findGithubWorkItemWorkspaceAttachment(
-        useAppStore.getState().allWorktrees(),
+        useAppStore
+          .getState()
+          .allWorktrees()
+          .filter((w) => !workspaceId || w.id === workspaceId),
         item.repoId,
         item.type,
         item.number,
         item.url
       )
       if (!currentAttached) {
-        handleUseWorkItem(item)
+        if (!workspaceId) {
+          handleUseWorkItem(item)
+        }
         return
       }
       const result = activateAndRevealWorktreeWithOutcome(currentAttached.id, {
@@ -126,12 +141,14 @@ export function useTaskPageWorkspaceActions<Model extends TaskPageWorkspaceActio
   const nextModel = model as typeof model & {
     openComposerForItem: typeof openComposerForItem
     handleUseWorkItem: typeof handleUseWorkItem
+    githubTaskAttachments: typeof githubTaskAttachments
     handleOpenOrUseGitHubWorkItem: typeof handleOpenOrUseGitHubWorkItem
     openComposerForGitLabItem: typeof openComposerForGitLabItem
     handleUseGitLabItem: typeof handleUseGitLabItem
   }
   nextModel.openComposerForItem = openComposerForItem
   nextModel.handleUseWorkItem = handleUseWorkItem
+  nextModel.githubTaskAttachments = githubTaskAttachments
   nextModel.handleOpenOrUseGitHubWorkItem = handleOpenOrUseGitHubWorkItem
   nextModel.openComposerForGitLabItem = openComposerForGitLabItem
   nextModel.handleUseGitLabItem = handleUseGitLabItem

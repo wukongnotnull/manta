@@ -37,6 +37,7 @@ import { useProjectPickerBrowse } from './useProjectPickerBrowse'
 import { appStoreActions } from '@/store/actions'
 
 type Props = {
+  gallery?: boolean
   activeProject: {
     owner: string
     ownerType: GitHubProjectOwnerType
@@ -57,6 +58,7 @@ const EMPTY_PROJECT_SETTINGS: GitHubProjectSettings = {
 
 export default function ProjectPicker({
   activeProject,
+  gallery = false,
   onSelect,
   sourceTarget
 }: Props): React.JSX.Element {
@@ -81,10 +83,10 @@ export default function ProjectPicker({
   const { loadBrowse } = browse
 
   useEffect(() => {
-    if (open && !viewPickFor) {
+    if ((gallery || open) && !viewPickFor) {
       void loadBrowse()
     }
-  }, [loadBrowse, open, viewPickFor])
+  }, [loadBrowse, open, viewPickFor, gallery])
 
   const updateProjectSettings = useCallback(
     async (mutate: (previous: GitHubProjectSettings) => GitHubProjectSettings) => {
@@ -131,10 +133,12 @@ export default function ProjectPicker({
       }
       onSelect(selection)
       setOpen(false)
-      setQuery('')
+      if (!gallery) {
+        setQuery('')
+      }
       setViewPickFor(null)
     },
-    [mountedRef, onSelect, updateProjectSettings]
+    [mountedRef, onSelect, updateProjectSettings, gallery]
   )
 
   const handleChooseProject = useCallback(
@@ -256,6 +260,37 @@ export default function ProjectPicker({
     ? `${activeProject.owner} / ${activeProject.title ?? `#${activeProject.number}`}`
     : t('projectViews.picker.chooseProject', 'Choose a project')
 
+  const content = viewPickFor ? (
+    <ProjectViewPickStep
+      loading={viewLoading}
+      views={viewList}
+      onPick={(view) => commitSelection({ ...viewPickFor, viewId: view.id })}
+      onBack={() => setViewPickFor(null)}
+    />
+  ) : (
+    <ProjectPickerBrowse
+      {...browse}
+      browseHost={browseHost}
+      filteredBrowse={filteredBrowse}
+      projectSettings={projectSettings}
+      query={query}
+      onQueryChange={setQuery}
+      onChooseProject={handleChooseProject}
+      onUpdateSettings={updateProjectSettings}
+      pasteInput={pasteInput}
+      pasteError={pasteError}
+      pasteBusy={pasteBusy}
+      canSubmitPasteInput={!pasteBusy && hasBoundedGitHubProjectRefInputText(pasteInput)}
+      onPasteInputChange={(input, error) => {
+        setPasteInput(input)
+        setPasteError(error)
+      }}
+      onPaste={handlePaste}
+    />
+  )
+  if (gallery) {
+    return <div className="project-gallery mx-auto w-full max-w-[1000px]">{content}</div>
+  }
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -269,34 +304,7 @@ export default function ProjectPicker({
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[360px] p-0" align="start">
-        {viewPickFor ? (
-          <ProjectViewPickStep
-            loading={viewLoading}
-            views={viewList}
-            onPick={(view) => commitSelection({ ...viewPickFor, viewId: view.id })}
-            onBack={() => setViewPickFor(null)}
-          />
-        ) : (
-          <ProjectPickerBrowse
-            {...browse}
-            browseHost={browseHost}
-            filteredBrowse={filteredBrowse}
-            projectSettings={projectSettings}
-            query={query}
-            onQueryChange={setQuery}
-            onChooseProject={handleChooseProject}
-            onUpdateSettings={updateProjectSettings}
-            pasteInput={pasteInput}
-            pasteError={pasteError}
-            pasteBusy={pasteBusy}
-            canSubmitPasteInput={!pasteBusy && hasBoundedGitHubProjectRefInputText(pasteInput)}
-            onPasteInputChange={(input, error) => {
-              setPasteInput(input)
-              setPasteError(error)
-            }}
-            onPaste={handlePaste}
-          />
-        )}
+        {content}
       </PopoverContent>
     </Popover>
   )

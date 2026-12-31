@@ -4,6 +4,10 @@ import { GitHubInbox } from './GitHubInbox'
 import { TypeRow } from './TypeRow'
 import type { TaskPageComposerActionsModel } from '../../use-task-page-composer-actions'
 import type { GitHubWorkItem } from '../../../../../../shared/github/work-items/work-item-types'
+import { useState } from 'react'
+import { GitHubTasksHome, useGitHubNavigation } from './GitHubTasksHome'
+import { getSourceOptions } from '../../task-page-localized-options'
+import { INBOX_REVIEW_QUERY, INBOX_AUTHORING_QUERY } from './use-github-inbox'
 
 const noop = (): void => {}
 // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: rows only call these handlers on click; the static fixture never fires them.
@@ -71,7 +75,7 @@ export const populated = defineFixture({
           data={{
             review: [reviewPr],
             authoring: [authoringPr, failingPr],
-            assigned: [assignedIssue, assignedPr]
+            assigned: [assignedIssue]
           }}
         />
       </div>
@@ -116,3 +120,85 @@ export const denseRows = defineFixture({
     </TooltipProvider>
   )
 })
+
+const sampleRepos = [
+  { id: 'repo-1', path: '/sample/client', displayName: 'client', kind: 'git' },
+  { id: 'repo-2', path: '/sample/design', displayName: 'design', kind: 'git' },
+  {
+    id: 'repo-3',
+    path: '/sample/core',
+    displayName: 'core',
+    kind: 'git',
+    issueSourcePreference: 'upstream'
+  }
+]
+const sampleScope = new Set(['repo-1', 'repo-2'])
+const unreachable = new Set<string>()
+async function sampleTasks(_repos: unknown, _limit: number, _display: number, query: string) {
+  return {
+    items:
+      query === INBOX_REVIEW_QUERY
+        ? [reviewPr]
+        : query === INBOX_AUTHORING_QUERY
+          ? [authoringPr, failingPr]
+          : [assignedIssue],
+    failedCount: 0,
+    githubUnavailable: false
+  }
+}
+function SampleTasks({ issues = false }: { issues?: boolean }) {
+  const navigation = useGitHubNavigation()
+  const [search, setSearch] = useState('is:issue is:open')
+  const [repoSelection, setRepoSelection] = useState(sampleScope)
+  const options = getSourceOptions()
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: this fixture provides only the task surface's read model and local actions.
+  const sample = {
+    ...model,
+    handleRefreshGithubTasks: noop,
+    closeTaskPage: noop,
+    taskSourceManuallyChangedRef: { current: false },
+    openTaskPage: noop,
+    setLinearConnectOpen: noop,
+    handleSelectGithubTaskKind: (kind: string) =>
+      setSearch(kind === 'issues' ? 'is:issue is:open' : 'is:pr is:open'),
+    setGithubMode: noop,
+    sourceOptions: options,
+    visibleSourceOptions: options,
+    preferredVisibleTaskProviders: options.map((o) => o.id),
+    taskSource: 'github',
+    taskSourceAvailabilityNoticeByProvider: {},
+    taskSourceContextSummary: { title: 'GitHub' },
+    selectedRepos: sampleRepos.slice(0, 2),
+    taskPickerRepos: sampleRepos,
+    repoSelection,
+    setRepoSelection,
+    resolvedInitialSelection: sampleScope,
+    unreachableTaskSourceHostIds: unreachable,
+    fetchWorkItemsAcrossRepos: sampleTasks,
+    projectModeVisible: true,
+    newIssueTargetRepo: sampleRepos[0],
+    filteredWorkItems: search.includes('is:pr') ? [reviewPr, authoringPr] : [assignedIssue],
+    appliedTaskSearch: search,
+    setAppliedTaskSearch: setSearch,
+    activeGithubTaskKind: search.includes('is:pr') ? 'prs' : 'issues',
+    githubMode: 'items',
+    setTaskSearchInput: noop,
+    setActiveTaskPreset: noop,
+    setTaskResumeState: noop,
+    setTasksFiltering: noop,
+    setTaskRefreshNonce: noop,
+    filteredDraftResumeRef: { current: null },
+    unresolvedSourceRepos: []
+  } as unknown as TaskPageComposerActionsModel
+  return (
+    <div className="@container/rail-page bg-background text-foreground">
+      <GitHubTasksHome
+        model={sample}
+        navigation={issues ? { ...navigation, tab: 'issues' } : navigation}
+      />
+    </div>
+  )
+}
+export const homeWide = defineFixture({ width: 1280, render: () => <SampleTasks /> })
+export const homeNarrow = defineFixture({ width: 360, render: () => <SampleTasks /> })
+export const issueFilters = defineFixture({ width: 900, render: () => <SampleTasks issues /> })

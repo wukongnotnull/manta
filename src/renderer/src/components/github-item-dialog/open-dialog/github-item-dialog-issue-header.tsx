@@ -76,7 +76,7 @@ export function GitHubItemDialogIssueHeader({
 
   return (
     <>
-      <div className="flex-none border-b border-border/60 bg-muted/30 px-6 py-2.5">
+      <div className="flex-none px-6 py-2.5">
         <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
           <Button
             type="button"
@@ -171,9 +171,9 @@ export function GitHubItemDialogIssueHeader({
         </div>
       </div>
 
-      <div className="flex-none border-b border-border/60 bg-card px-6 py-4">
+      <div className="flex-none border-b border-border/60 px-6 py-3">
         <div className="flex items-start gap-4">
-          <h1 className="min-w-0 flex-1 text-[28px] font-medium leading-tight text-foreground">
+          <h1 className="min-w-0 flex-1 font-prose text-[22px] font-semibold leading-tight text-foreground">
             <span className="break-words">{workItem.title}</span>
             <span className="ml-2 font-light text-muted-foreground">#{workItem.number}</span>
           </h1>

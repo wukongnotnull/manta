@@ -77,7 +77,21 @@ export function useTaskPageProviderState(model: TaskPageSourceAvailabilityModel)
   const [gitlabRefreshNonce, setGitlabRefreshNonce] = useState(0)
   const gitlabDialogItem = pageData.openGitLabWorkItem ?? null
 
-  const [gitlabView, setGitlabView] = useState<'issues' | 'mrs' | 'todos'>('mrs')
+  const [gitlabView, changeView] = useState<'issues' | 'mrs' | 'todos'>('todos')
+  const gitlabViews = useRef(
+    new Map<typeof gitlabView, { query: string; filter: typeof gitlabFilter }>()
+  )
+  const setGitlabView = (next: typeof gitlabView): void => {
+    if (next === gitlabView) {
+      return
+    }
+    gitlabViews.current.set(gitlabView, { query: gitlabSearchInput, filter: gitlabFilter })
+    const saved = gitlabViews.current.get(next)
+    setGitlabSearchInput(saved?.query ?? '')
+    setAppliedGitlabSearch(saved?.query ?? '')
+    setGitlabFilter(saved?.filter ?? 'opened')
+    changeView(next)
+  }
   const [gitlabTodos, setGitlabTodos] = useState<GitLabTodo[]>([])
   const [gitlabTodosLoading, setGitlabTodosLoading] = useState(false)
   const gitlabEmptyState = useMemo(

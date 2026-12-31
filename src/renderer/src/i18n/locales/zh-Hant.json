@@ -1,4 +1,14 @@
 {
+  "tasksUi": {
+    "connect": "連線",
+    "open": "開啟",
+    "back": "返回",
+    "filters": "篩選",
+    "own": "你的儲存庫",
+    "upstream": "上游儲存庫",
+    "newWorkspace": "新增工作區",
+    "partial": "部分任務載入失敗，請重新整理。"
+  },
   "desktopUpdate": {
     "check": "檢查更新",
     "checking": "正在檢查更新…",

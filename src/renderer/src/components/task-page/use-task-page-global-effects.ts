@@ -50,19 +50,15 @@ export function useTaskPageGlobalEffects(model: TaskPageJiraSummaryGenerationMod
     newJiraIssueOpen
   } = model
   const githubTasksBusy = githubListPending || tasksRefreshing || tasksFiltering
-  // GitHub and Linear details replace the list in-page; the Jira detail is a Sheet that owns Esc.
+  const closeDetail = taskSource === 'gitlab' ? model.closeGitLabDialog : closeTaskDetailPage
   const detailPageOpen =
+    (taskSource === 'jira' && Boolean(selectedJiraIssue)) ||
+    (taskSource === 'gitlab' && Boolean(model.gitlabDialogItem)) ||
     (taskSource === 'github' && Boolean(dialogWorkItem)) ||
     (taskSource === 'linear' && Boolean(selectedLinearIssue))
   useEffect(() => {
     // Why: when a modal is open, let it own Esc dismissal.
-    if (
-      selectedJiraIssue ||
-      newIssueOpen ||
-      newLinearIssueOpen ||
-      newJiraIssueOpen ||
-      activeModal !== 'none'
-    ) {
+    if (newIssueOpen || newLinearIssueOpen || newJiraIssueOpen || activeModal !== 'none') {
       return
     }
     const onKeyDown = (event: KeyboardEvent): void => {
@@ -81,7 +77,7 @@ export function useTaskPageGlobalEffects(model: TaskPageJiraSummaryGenerationMod
           return
         }
         event.preventDefault()
-        closeTaskDetailPage()
+        closeDetail()
         return
       }
 
@@ -103,13 +99,12 @@ export function useTaskPageGlobalEffects(model: TaskPageJiraSummaryGenerationMod
     return () => removeAppKeyListener('keydown', onKeyDown)
   }, [
     activeModal,
-    closeTaskDetailPage,
+    closeDetail,
     closeTaskPage,
     detailPageOpen,
     newIssueOpen,
     newLinearIssueOpen,
-    newJiraIssueOpen,
-    selectedJiraIssue
+    newJiraIssueOpen
   ])
   useEffect(() => {
     // The host owns freshness. Reopening Tasks can pick up an external install or sign-in.

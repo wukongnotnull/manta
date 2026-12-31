@@ -82,7 +82,7 @@ function ProjectBrowseRows(props: Props): React.JSX.Element {
   const t = useTranslate()
   const { projectSettings } = props
   return (
-    <div className="max-h-[340px] overflow-y-auto p-1 scrollbar-sleek">
+    <div className="max-h-[340px] [.project-gallery_&]:max-h-none overflow-y-auto p-1 scrollbar-sleek">
       {projectSettings.pinned.length > 0 ? (
         <ProjectPickerSection
           label={t('auto.components.github.project.ProjectPicker.707843206c', 'Pinned')}

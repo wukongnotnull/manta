@@ -21,22 +21,22 @@ export function Pill({
 }): React.JSX.Element {
   const intlLocale = useIntlLocale()
   return (
-    // oxlint-disable-next-line manta/shared-controls -- inverted-active filter pill (foreground fill on active) is a bespoke prototype control.
+    // oxlint-disable-next-line manta/shared-controls -- segmented filter is a bespoke prototype control.
     <button
       type="button"
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'cursor-pointer rounded-full border px-2.5 py-[3px] text-[12px] transition-colors',
+        'h-[26px] max-w-full truncate cursor-pointer rounded-full px-[11px] text-[12px] transition-colors focus-visible:shadow-control-focus focus-visible:outline-none',
         active
-          ? 'border-foreground/80 bg-foreground font-medium text-background'
-          : 'border-border/60 bg-transparent text-foreground/80 hover:bg-accent/60'
+          ? 'bg-card font-medium text-foreground shadow-sm'
+          : 'bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground'
       )}
     >
       {label}
       {count != null ? (
         <span
-          className={cn('tabular-nums', active ? 'text-background/70' : 'text-muted-foreground')}
+          className={cn('tabular-nums', active ? 'text-foreground/70' : 'text-muted-foreground')}
         >
           {' '}
           {count.toLocaleString(intlLocale)}
@@ -55,10 +55,12 @@ export function PillRow({
 }): React.JSX.Element {
   return (
     <div className="flex items-start gap-3">
-      <span className="w-[52px] shrink-0 pt-1.5 text-[11.5px] font-medium text-muted-foreground">
+      <span className="w-32 @max-[30rem]/rail-page:w-20 shrink-0 pt-1.5 text-[11.5px] font-medium text-muted-foreground">
         {label}
       </span>
-      <div className="flex flex-wrap items-center gap-1.5">{children}</div>
+      <div className="flex min-w-0 flex-wrap items-center gap-y-1 rounded-2xl bg-muted p-[3px]">
+        {children}
+      </div>
     </div>
   )
 }

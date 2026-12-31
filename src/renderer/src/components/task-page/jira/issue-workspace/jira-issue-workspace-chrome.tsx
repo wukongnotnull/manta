@@ -32,7 +32,7 @@ export function JiraIssueWorkspaceHeader({
   // Label the site by host: siteName is the connected account's name and read as the last editor.
   const siteHost = URL.parse(displayed.url)?.host
   return (
-    <div className="flex-none border-b border-border/50 bg-muted/30 px-4 py-3">
+    <div className="flex-none px-4 py-3">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
@@ -42,7 +42,7 @@ export function JiraIssueWorkspaceHeader({
             <span>{formatUiRelativeTimeFromDate(displayed.updatedAt, undefined, intlLocale)}</span>
             {issueLoading ? <LoaderCircle className="size-3 animate-spin" /> : null}
           </div>
-          <h2 className="mt-1 text-[20px] font-semibold leading-tight text-foreground">
+          <h2 className="mt-1 font-prose text-[22px] font-semibold leading-tight text-foreground">
             {displayed.title}
           </h2>
         </div>

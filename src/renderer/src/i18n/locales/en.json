@@ -1,4 +1,14 @@
 {
+  "tasksUi": {
+    "connect": "Connect",
+    "open": "Open",
+    "back": "Back",
+    "filters": "Filters",
+    "own": "Your repositories",
+    "upstream": "Upstream repositories",
+    "newWorkspace": "New workspace",
+    "partial": "Some tasks could not be loaded. Refresh to retry."
+  },
   "desktopUpdate": {
     "check": "Check for Updates",
     "checking": "Checking for updates…",

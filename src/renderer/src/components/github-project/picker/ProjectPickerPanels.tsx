@@ -19,8 +19,8 @@ export function ProjectPickerSection({
   children: React.ReactNode
 }): React.JSX.Element {
   return (
-    <div className="py-1">
-      <div className="px-2 pb-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+    <div className="py-1 [.project-gallery_&]:grid [.project-gallery_&]:grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] [.project-gallery_&]:gap-2.5">
+      <div className="col-span-full px-2 pb-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
         {label}
       </div>
       {children}
@@ -47,7 +47,7 @@ export function ProjectPickerRow({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="group flex items-center gap-2 rounded px-2 py-1 hover:bg-muted/50">
+    <div className="group flex min-w-0 items-center gap-2 rounded px-2 py-1 hover:bg-muted/50 [.project-gallery_&]:rounded-xl [.project-gallery_&]:bg-card [.project-gallery_&]:p-4 [.project-gallery_&]:shadow-sm [.project-gallery_&]:hover:bg-accent">
       <button type="button" onClick={onClick} className="flex min-w-0 flex-1 flex-col text-left">
         <span className="truncate text-sm">{title}</span>
         <span className="truncate text-[10px] text-muted-foreground">{subtitle}</span>

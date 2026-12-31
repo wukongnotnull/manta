@@ -4,7 +4,14 @@ import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { ArrowSquareOut as ExternalLink } from '@phosphor-icons/react'
 import { toast } from 'sonner'
-import { cn } from '@/lib/class-names'
+import { CaretDown, Check } from '@phosphor-icons/react'
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator
+} from '@/components/ui/dropdown-menu'
 import { LinearScopeSelector } from '@/components/task-page/source-selection/linear-scope-selector'
 import {
   Select,
@@ -22,7 +29,7 @@ export function TaskPageSourceBar({
   const t = useTranslate()
   const {
     openTaskPage,
-    updateSettings,
+    setJiraConnectOpen,
     selectJiraSite,
     linearConnected,
     jiraConnected,
@@ -49,68 +56,74 @@ export function TaskPageSourceBar({
     handleLinearTeamSelectionChange,
     handleLinearScopeOpen
   } = model
+  const options = model.sourceOptions ?? visibleSourceOptions
+  const current = options.find((source) => source.id === taskSource)
+  const needsConnection = (id: typeof taskSource) =>
+    (id === 'linear' && !linearConnected) || (id === 'jira' && !jiraConnected)
+  const available = visibleSourceOptions.filter((source) => !needsConnection(source.id))
+  const connect = options.filter(
+    (source) =>
+      needsConnection(source.id) && model.preferredVisibleTaskProviders?.includes(source.id)
+  )
+  const renderOption = (source: (typeof options)[number]) => {
+    const notice = taskSourceAvailabilityNoticeByProvider[source.id]
+    return (
+      <DropdownMenuItem
+        key={source.id}
+        data-task-source={source.id}
+        disabled={source.disabled || notice?.blocking}
+        title={notice?.label}
+        onSelect={() => {
+          if (source.id === 'linear' && !linearConnected) {
+            setLinearConnectOpen(true)
+            return
+          }
+          if (source.id === 'jira' && !jiraConnected) {
+            setJiraConnectOpen(true)
+            return
+          }
+          if (taskSource === source.id) {
+            return
+          }
+          taskSourceManuallyChangedRef.current = true
+          openTaskPage({ taskSource: source.id }, { recordTasksInteraction: false })
+        }}
+      >
+        <source.Icon className="size-3.5" />
+        {source.label}
+        {needsConnection(source.id) ? (
+          <span className="ml-auto text-xs text-muted-foreground">
+            {t('tasksUi.connect', 'Connect')}
+          </span>
+        ) : taskSource === source.id ? (
+          <Check className="ml-auto size-3.5" />
+        ) : null}
+      </DropdownMenuItem>
+    )
+  }
   return (
     <>
-      <div
-        className="flex shrink-0 items-center rounded-md border border-border p-0.5"
-        data-contextual-tour-target="tasks-source-filters"
-      >
-        {visibleSourceOptions.map((source) => {
-          const active = taskSource === source.id
-          const sourceAvailabilityNotice = taskSourceAvailabilityNoticeByProvider[source.id] ?? null
-          const sourceDisabled = source.disabled || sourceAvailabilityNotice?.blocking
-          return (
-            <Tooltip key={source.id}>
-              <TooltipTrigger asChild>
-                {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
-                <button
-                  type="button"
-                  disabled={sourceDisabled}
-                  onClick={() => {
-                    if (sourceAvailabilityNotice?.blocking) {
-                      return
-                    }
-                    taskSourceManuallyChangedRef.current = true
-                    openTaskPage(
-                      {
-                        taskSource: source.id
-                      },
-                      {
-                        recordTasksInteraction: false
-                      }
-                    )
-                    void updateSettings({
-                      defaultTaskSource: source.id
-                    }).catch(() => {
-                      toast.error(
-                        t(
-                          'auto.components.TaskPage.609532fae7',
-                          'Failed to save default task source.'
-                        )
-                      )
-                    })
-                  }}
-                  data-task-source={source.id}
-                  aria-label={sourceAvailabilityNotice?.label ?? source.label}
-                  aria-pressed={active}
-                  className={cn(
-                    'flex size-6 items-center justify-center rounded-sm transition focus-visible:outline-none focus-visible:shadow-control-focus',
-                    active
-                      ? 'bg-muted text-foreground'
-                      : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                    sourceDisabled && 'cursor-not-allowed opacity-55'
-                  )}
-                >
-                  <source.Icon className="size-3.5" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom" sideOffset={6}>
-                {sourceAvailabilityNotice?.label ?? source.label}
-              </TooltipContent>
-            </Tooltip>
-          )
-        })}
-      </div>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            data-contextual-tour-target="tasks-source-filters"
+            title={taskSourceContextSummary.title}
+            aria-label={current?.label}
+          >
+            {current && <current.Icon className="size-4" />}
+            <span className="@max-[30rem]/rail-page:hidden">{current?.label}</span>
+            <CaretDown className="size-3" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="min-w-44">
+          {available.map(renderOption)}
+          {available.length > 0 && connect.length > 0 && <DropdownMenuSeparator />}
+          {connect.map(renderOption)}
+        </DropdownMenuContent>
+      </DropdownMenu>
       {taskSource === 'linear' && linearConnected ? (
         <div className="flex min-w-0 items-center gap-1.5" title={taskSourceContextSummary.title}>
           <LinearScopeSelector

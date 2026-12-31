@@ -32,6 +32,8 @@ export function TaskPageListBands({
   return (
     <>
       <RailPageHeader
+        className="h-auto min-h-13 border-0 px-8 @max-[40rem]/rail-page:px-3"
+        headingProps={{ className: 'font-prose text-[26px] font-medium' }}
         title={t('worktreeJumpPalette.tasksHeader', 'Tasks')}
         close={{
           label: t('auto.components.TaskPage.1a06219d5c', 'Close tasks'),

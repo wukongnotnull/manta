@@ -109,8 +109,8 @@ function LinearIssueWorkspaceIssue({
         onUseIssue={handleUseIssue}
       />
       <div className="min-h-0 flex-1 overflow-y-auto scrollbar-sleek">
-        <div className="mx-auto grid w-full grid-cols-1 gap-10 px-7 py-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-10 xl:px-12">
-          <main className="min-w-0">
+        <div className="mx-auto grid w-full max-w-[1180px] grid-cols-1 gap-6 px-4 py-6 @min-[60rem]/rail-page:grid-cols-[minmax(0,1fr)_320px] @min-[60rem]/rail-page:px-8">
+          <main className="min-w-0 max-w-[760px]">
             <LinearIssueTextEditor issue={detail.displayed} sourceContext={sourceContext} />
             <LinearIssueSubIssues
               issue={detail.displayed}
@@ -142,9 +142,7 @@ function LinearIssueWorkspaceIssue({
 
   if (variant === 'page') {
     return (
-      <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-border/50 bg-background shadow-sm">
-        {content}
-      </div>
+      <div className="flex h-full min-h-0 flex-col overflow-hidden bg-background">{content}</div>
     )
   }
 
@@ -188,9 +186,7 @@ export default function LinearIssueWorkspace({
   const hostEnvId = useAppStoreKey('settings', (settings) => settings?.activeRuntimeEnvironmentId)
   if (!issue) {
     if (variant === 'page') {
-      return (
-        <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-border/50 bg-background shadow-sm" />
-      )
+      return <div className="flex h-full min-h-0 flex-col overflow-hidden bg-background" />
     }
     return <Sheet open={false} onOpenChange={(open) => !open && onClose()} />
   }

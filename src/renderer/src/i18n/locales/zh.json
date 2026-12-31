@@ -1,4 +1,14 @@
 {
+  "tasksUi": {
+    "connect": "连接",
+    "open": "打开",
+    "back": "返回",
+    "filters": "筛选",
+    "own": "你的仓库",
+    "upstream": "上游仓库",
+    "newWorkspace": "新建工作区",
+    "partial": "部分任务加载失败，请刷新重试。"
+  },
   "desktopUpdate": {
     "check": "检查更新",
     "checking": "正在检查更新…",

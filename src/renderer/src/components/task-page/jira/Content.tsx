@@ -112,151 +112,156 @@ export function TaskPageJiraContent({
     ) : (
       <div
         style={jiraListGridStyle(jiraColumns)}
-        className="@container flex min-h-0 max-h-full flex-col overflow-hidden bg-background"
+        className="@container flex min-h-0 flex-1 max-h-full flex-col overflow-hidden bg-background"
       >
-        <div className="flex min-h-10 flex-none flex-wrap items-center justify-between gap-3 border-b border-border/50 bg-muted/35 px-(--rail-page-gutter) py-1">
-          <div className="min-w-0 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-            {t('auto.components.TaskPage.63b2abd3aa', 'Jira issues')}
+        <div className={selectedJiraIssue ? 'hidden' : 'flex min-h-0 flex-1 flex-col'}>
+          <div className="flex min-h-10 flex-none flex-wrap items-center justify-between gap-3 border-b border-border/50 bg-muted/35 px-(--rail-page-gutter) py-1">
+            <div className="min-w-0 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+              {t('auto.components.TaskPage.63b2abd3aa', 'Jira issues')}
+            </div>
+            <TaskPageJiraViewControls
+              mode={jiraViewMode}
+              onModeChange={setJiraViewMode}
+              currentSprint={jiraCurrentSprint}
+              onCurrentSprintChange={setJiraCurrentSprint}
+              sprintDisabled={jiraHasWorkspace}
+            />
+            <div className="flex shrink-0 items-center gap-2 text-2xs text-muted-foreground">
+              <span>
+                {t('auto.components.TaskPage.shownCount', '{{count}} shown', {
+                  count: displayedJiraIssues.length,
+                  defaultValue_one: '{{count}} shown'
+                })}
+              </span>
+              {jiraViewMode === 'list' ? (
+                <JiraListColumnsMenu ids={jiraColumnIds} onToggle={toggleJiraColumn} />
+              ) : null}
+            </div>
           </div>
-          <TaskPageJiraViewControls
-            mode={jiraViewMode}
-            onModeChange={setJiraViewMode}
-            currentSprint={jiraCurrentSprint}
-            onCurrentSprintChange={setJiraCurrentSprint}
-            sprintDisabled={jiraHasWorkspace}
-          />
-          <div className="flex shrink-0 items-center gap-2 text-2xs text-muted-foreground">
-            <span>
-              {t('auto.components.TaskPage.shownCount', '{{count}} shown', {
-                count: displayedJiraIssues.length,
-                defaultValue_one: '{{count}} shown'
-              })}
-            </span>
+
+          <RailPageScroll
+            className={cn(
+              'min-h-0 flex-1 overflow-auto scrollbar-sleek',
+              // The board is capped at the visible height, so its horizontal scrollbar stays on screen.
+              jiraViewMode === 'board' && 'flex flex-col'
+            )}
+          >
             {jiraViewMode === 'list' ? (
-              <JiraListColumnsMenu ids={jiraColumnIds} onToggle={toggleJiraColumn} />
+              <TaskPageJiraSortControls
+                columns={jiraColumns}
+                direction={jiraOrderDirection}
+                onSort={handleJiraSort}
+                orderBy={jiraOrderBy}
+              />
             ) : null}
-          </div>
+
+            {jiraStatus.credentialError ? (
+              <div className="border-b border-border px-4 py-4 text-sm text-destructive">
+                {jiraStatus.credentialError}
+              </div>
+            ) : null}
+            {!jiraStatus.credentialError && jiraError ? (
+              <TaskPageJiraErrorBanner
+                error={jiraError}
+                open={jiraErrorDetailsOpen}
+                onOpenChange={setJiraErrorDetailsOpen}
+              />
+            ) : null}
+            <TaskPageJiraTextFallbackNotice
+              rejection={jiraStatus.credentialError ? null : jiraJqlRejection}
+            />
+
+            {jiraLoading && jiraIssues.length === 0 ? (
+              <div className="divide-y divide-border/50">
+                {Array.from({
+                  length: 6
+                }).map((_, i) => (
+                  <div key={i} className="px-(--rail-page-gutter) py-3">
+                    <div className="h-4 w-4/5 animate-pulse rounded bg-muted/70" />
+                    <div className="mt-2 h-3 w-3/5 animate-pulse rounded bg-muted/60" />
+                  </div>
+                ))}
+              </div>
+            ) : null}
+
+            {!jiraLoading &&
+            displayedJiraIssues.length === 0 &&
+            !jiraError &&
+            !jiraStatus.credentialError ? (
+              <div className="px-4 py-10 text-center">
+                <p className="text-sm font-medium text-foreground">
+                  {t('auto.components.TaskPage.eba87f2edb', 'No Jira issues found')}
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {jiraHasWorkspace
+                    ? t(
+                        'jira.workspace.empty',
+                        'Link a Jira issue to a workspace, or choose another view.'
+                      )
+                    : jiraSearchInput
+                      ? t(
+                          'auto.components.TaskPage.f51e254d35',
+                          'Try different search terms or JQL.'
+                        )
+                      : t(
+                          'auto.components.TaskPage.94d900518d',
+                          'No issues match the selected preset.'
+                        )}
+                </p>
+              </div>
+            ) : null}
+
+            {jiraViewMode === 'board' ? (
+              <TaskPageJiraBoardView
+                key={`${boardScopeKey}:${selectedJiraSiteId}`}
+                issues={sortedJiraIssues}
+                statusOrder={displayedJiraStatusOrder}
+                selectedIssue={selectedJiraIssue}
+                sourceContext={jiraTaskSourceContext}
+                target={boardTarget}
+                scopeKey={boardScopeKey}
+                columnOrderScopeKey={getJiraBoardColumnOrderScopeKey(
+                  jiraTaskSourceContext,
+                  boardTarget,
+                  displayedJiraProjectScope
+                )}
+                onOpenIssue={openJiraDetailPage}
+                onStartWorkspace={handleUseJiraItem}
+                showSiteContext={selectedJiraSiteId === 'all'}
+                loading={jiraLoading}
+                onRefresh={() => setJiraRefreshNonce((value) => value + 1)}
+              />
+            ) : (
+              <TaskPageJiraIssueList
+                getIssueWorkspaces={getJiraIssueWorkspaces}
+                onOpenWorkspace={(workspace) => {
+                  const result = activateAndRevealWorktreeWithOutcome(workspace.id, {
+                    navigationIntent: 'user-open',
+                    ...(workspace.hostId ? { executionHostId: workspace.hostId } : {})
+                  })
+                  if (!workspaceNavigationRequested(result)) {
+                    toast.error(
+                      t(
+                        'jira.workspace.openFailed',
+                        'Unable to open the workspace linked to this Jira issue.'
+                      )
+                    )
+                  }
+                }}
+                columns={jiraColumns}
+                formatUpdatedAt={formatRelativeTime}
+                getStatusTone={getJiraStatusTone}
+                issues={sortedJiraIssues}
+                onOpenIssue={openJiraDetailPage}
+                onStartWorkspace={handleUseJiraItem}
+                selectedIssue={selectedJiraIssue}
+                showSiteContext={selectedJiraSiteId === 'all'}
+                statusDirection={jiraOrderBy === 'status' ? jiraOrderDirection : 'asc'}
+                statusOrder={displayedJiraStatusOrder}
+              />
+            )}
+          </RailPageScroll>
         </div>
-
-        <RailPageScroll
-          className={cn(
-            'min-h-0 flex-1 overflow-auto scrollbar-sleek',
-            // The board is capped at the visible height, so its horizontal scrollbar stays on screen.
-            jiraViewMode === 'board' && 'flex flex-col'
-          )}
-        >
-          {jiraViewMode === 'list' ? (
-            <TaskPageJiraSortControls
-              columns={jiraColumns}
-              direction={jiraOrderDirection}
-              onSort={handleJiraSort}
-              orderBy={jiraOrderBy}
-            />
-          ) : null}
-
-          {jiraStatus.credentialError ? (
-            <div className="border-b border-border px-4 py-4 text-sm text-destructive">
-              {jiraStatus.credentialError}
-            </div>
-          ) : null}
-          {!jiraStatus.credentialError && jiraError ? (
-            <TaskPageJiraErrorBanner
-              error={jiraError}
-              open={jiraErrorDetailsOpen}
-              onOpenChange={setJiraErrorDetailsOpen}
-            />
-          ) : null}
-          <TaskPageJiraTextFallbackNotice
-            rejection={jiraStatus.credentialError ? null : jiraJqlRejection}
-          />
-
-          {jiraLoading && jiraIssues.length === 0 ? (
-            <div className="divide-y divide-border/50">
-              {Array.from({
-                length: 6
-              }).map((_, i) => (
-                <div key={i} className="px-(--rail-page-gutter) py-3">
-                  <div className="h-4 w-4/5 animate-pulse rounded bg-muted/70" />
-                  <div className="mt-2 h-3 w-3/5 animate-pulse rounded bg-muted/60" />
-                </div>
-              ))}
-            </div>
-          ) : null}
-
-          {!jiraLoading &&
-          displayedJiraIssues.length === 0 &&
-          !jiraError &&
-          !jiraStatus.credentialError ? (
-            <div className="px-4 py-10 text-center">
-              <p className="text-sm font-medium text-foreground">
-                {t('auto.components.TaskPage.eba87f2edb', 'No Jira issues found')}
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {jiraHasWorkspace
-                  ? t(
-                      'jira.workspace.empty',
-                      'Link a Jira issue to a workspace, or choose another view.'
-                    )
-                  : jiraSearchInput
-                    ? t('auto.components.TaskPage.f51e254d35', 'Try different search terms or JQL.')
-                    : t(
-                        'auto.components.TaskPage.94d900518d',
-                        'No issues match the selected preset.'
-                      )}
-              </p>
-            </div>
-          ) : null}
-
-          {jiraViewMode === 'board' ? (
-            <TaskPageJiraBoardView
-              key={`${boardScopeKey}:${selectedJiraSiteId}`}
-              issues={sortedJiraIssues}
-              statusOrder={displayedJiraStatusOrder}
-              selectedIssue={selectedJiraIssue}
-              sourceContext={jiraTaskSourceContext}
-              target={boardTarget}
-              scopeKey={boardScopeKey}
-              columnOrderScopeKey={getJiraBoardColumnOrderScopeKey(
-                jiraTaskSourceContext,
-                boardTarget,
-                displayedJiraProjectScope
-              )}
-              onOpenIssue={openJiraDetailPage}
-              onStartWorkspace={handleUseJiraItem}
-              showSiteContext={selectedJiraSiteId === 'all'}
-              loading={jiraLoading}
-              onRefresh={() => setJiraRefreshNonce((value) => value + 1)}
-            />
-          ) : (
-            <TaskPageJiraIssueList
-              getIssueWorkspaces={getJiraIssueWorkspaces}
-              onOpenWorkspace={(workspace) => {
-                const result = activateAndRevealWorktreeWithOutcome(workspace.id, {
-                  navigationIntent: 'user-open',
-                  ...(workspace.hostId ? { executionHostId: workspace.hostId } : {})
-                })
-                if (!workspaceNavigationRequested(result)) {
-                  toast.error(
-                    t(
-                      'jira.workspace.openFailed',
-                      'Unable to open the workspace linked to this Jira issue.'
-                    )
-                  )
-                }
-              }}
-              columns={jiraColumns}
-              formatUpdatedAt={formatRelativeTime}
-              getStatusTone={getJiraStatusTone}
-              issues={sortedJiraIssues}
-              onOpenIssue={openJiraDetailPage}
-              onStartWorkspace={handleUseJiraItem}
-              selectedIssue={selectedJiraIssue}
-              showSiteContext={selectedJiraSiteId === 'all'}
-              statusDirection={jiraOrderBy === 'status' ? jiraOrderDirection : 'asc'}
-              statusOrder={displayedJiraStatusOrder}
-            />
-          )}
-        </RailPageScroll>
         <JiraIssueWorkspace
           issue={selectedJiraIssue}
           onUse={handleUseJiraItem}

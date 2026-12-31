@@ -7,8 +7,13 @@ export function TaskPageFrame({
 }: {
   model: TaskPageComposerActionsModel
 }): React.JSX.Element | null {
+  const wide =
+    model.taskSource === 'github' ||
+    (model.taskSource === 'jira' && model.jiraViewMode === 'board') ||
+    (model.taskSource === 'linear' &&
+      (model.selectedLinearIssue || model.linearViewMode === 'board'))
   return (
-    <RailPage>
+    <RailPage className={wide ? '' : 'mx-auto w-full max-w-[1064px]'}>
       <TaskPageListChrome model={model} />
       <RailPageBody>
         <TaskPageContent model={model} />
