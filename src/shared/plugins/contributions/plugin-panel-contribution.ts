@@ -156,7 +156,7 @@ export const pluginPanelContributionSchema = z
       .optional()
       .meta(
         pluginFieldDoc(
-          'What happens to the panel page while it is hidden (another sidebar tab is picked, or the sidebar is closed). `close` (default) closes the page; it loads again when the panel is shown. `keep` keeps the page running, so it comes back without reloading, with its scroll position and inputs. Only `html` panels keep a page: a `components` panel ignores `keep`, with a warning. `keep` is a hint, not a promise: Manta keeps only a few hidden pages and still closes one to make room for another, after it stays hidden for a long time, or when the extension changes, is disabled or its page crashes. A closed page gets no notice, so save as you go. Do not rely on `document.visibilityState`, `visibilitychange` or slowed timers to learn that the panel is hidden: a kept page may see none of them and keep running at full speed, so keep its background work light. A kept page holds its memory the whole time, so use `keep` only when a reload loses something people care about.',
+          'What happens to the extension page when another tab is selected or the dock is hidden. `close` (default) closes the page; it loads again when the panel is shown. `keep` keeps the page running, so it comes back without reloading, with its scroll position and inputs. Only `html` panels keep a page: a `components` panel ignores `keep`, with a warning. `keep` is a hint, not a promise: Manta keeps only a few hidden pages and still closes one to make room for another, after it stays hidden for a long time, or when the extension changes, is disabled or its page crashes. A closed page gets no notice, so save as you go. Do not rely on `document.visibilityState`, `visibilitychange` or slowed timers to learn that the panel is hidden: a kept page may see none of them and keep running at full speed, so keep its background work light. A kept page holds its memory the whole time, so use `keep` only when a reload loses something people care about.',
           PLUGIN_PANEL_WHEN_HIDDEN_SINCE,
           ['keep']
         )
@@ -169,7 +169,8 @@ export const pluginPanelContributionSchema = z
   })
   .meta({
     id: 'PanelContribution',
-    description: 'A sidebar panel. Requires the `sandboxed-ui` execution profile or higher.'
+    description:
+      'An extension tab in a desktop session dock. Requires the `sandboxed-ui` execution profile or higher.'
   })
 
 export type PluginPanelContribution = z.infer<typeof pluginPanelContributionSchema>

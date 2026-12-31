@@ -1,41 +1,27 @@
-# Plugin listing policy
+# Manta 扩展上架检查
 
-These rules apply to every plugin listed in Orca's official and community catalogs and on the
-[plugin directory](https://orca.dev/plugins). For how to write and publish a plugin, see
-[Writing an Orca plugin](plugin-authoring.md).
+[开发指南](../extensions/README.md) / [分发与上架](../extensions/distribution.md)
 
-## Free to install and use
+提交前按下列清单自查。官方目录的接收方式及最终审核结论由 [Manta Extensions 维护者](https://github.com/wukongnotnull/manta-extensions#readme)决定。自建目录可另外说明团队的审核流程。
 
-Orca doesn't support paid plugins yet. A listed plugin must be free to install and use:
+## 使用条件
 
-- No paywalls, license keys, trials, or features locked behind a purchase or subscription.
-- A plugin may connect to a paid service the user already has, such as their own API account.
+- 检查扩展可免费安装和使用，不以试用期、购买、订阅或许可密钥解锁扩展功能。
+- 若连接用户已有的付费服务，提前说明账号要求、可能产生的服务费用及数据流向。
 
-## Publisher is the repository owner
+## 发布者与来源
 
-`publisher` must be the GitHub or GitLab user or organization that owns the plugin's repository, the same
-way Go module paths name their owner: `acme` for `github.com/acme/gleam-syntax`. See
-[Publisher names and trust](plugin-catalog.md#publisher-names-and-trust).
+- 清单通常省略已弃用的 `publisher`。核对目录条目的完整 ID、来源仓库和子目录。参见[发布者与信任](plugin-catalog.md#publisher-names-and-trust)。
+- 名称、图标和介绍不得冒充其他个人或组织，避免暗示未经授权的官方背书。
+- 说明作者、许可证和支持渠道。发布打包产物时附可审查的源码和构建步骤。
 
-## No impersonation
+## 安全和隐私
 
-Don't use another person's, company's or product's name, logo or brand in a way that suggests
-they made or endorse your plugin.
+- 逐项解释[权限](../extensions/capabilities.md)用途，尤其是本机后台执行、终端输入、历史记录、MCP 服务和 Agent 指令。移除不使用的能力。
+- 排除恶意代码、隐藏行为的混淆产物、跟踪与用户分析。不要在仓库、截图、日志或默认配置里带入个人资料和凭证。
+- 用模拟数据展示真实效果。名称、文案、图标、封面和截图不包含色情、暴力或其他露骨内容。
 
-## Safe code
+## 复现与反馈
 
-- No malware, and nothing that harms the user's machine, files or accounts.
-- No obfuscated or minified-to-hide code. Bundled output is fine if the source is in the
-  repository.
-- No tracking, analytics or data collection about the user.
-
-## No explicit content
-
-Names, descriptions, icons, covers and screenshots must not contain sexual, violent or otherwise
-explicit content.
-
-## Reports and removal
-
-Anyone can use **Report this plugin** on a plugin's directory page. A plugin that is reported and
-breaks these rules is removed from the listings. If it is harmful, Orca's kill list also disables
-copies that are already installed.
+- 提供可访问的固定提交、内容摘要、验证命令、平台与最低宿主版本，记录全新安装、更新和卸载结果。
+- 遇到异常时记录扩展标识、版本、来源和脱敏后的复现步骤，通过维护者公布的渠道反馈。涉及敏感数据或安全问题时，避免在公开反馈中附上原始资料。

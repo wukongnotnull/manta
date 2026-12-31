@@ -2,6 +2,10 @@
 
 Setup details beyond [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md).
 
+## Manta extension development
+
+Start with the [extension developer guide](extensions/README.md). When changing extension capabilities, follow its [documentation checklist](extensions/README.md#维护本指南) and verify the examples on the build you are documenting.
+
 ## Prerequisites
 
 Install Node 24, the pnpm version in `packageManager` in [`package.json`](../package.json), and the Bun version in [`config/.bun-version`](../config/.bun-version).

@@ -76,7 +76,7 @@ export function renderPluginHostApiReference(): string {
     '| --- | --- | --- | --- | --- | --- |',
     ...specs.map(
       (spec) =>
-        `| [\`${spec.name}\`](#${spec.name.replace('.', '').toLowerCase()}) | ${capabilityCell(spec)} | ${spec.surfaces.join(', ')} | ${spec.mutation ? 'yes' : 'no'} | ${version(spec.since)}${Object.entries(
+        `| [\`${spec.name}\`](#${spec.name.replaceAll('.', '').toLowerCase()}) | ${capabilityCell(spec)} | ${spec.surfaces.join(', ')} | ${spec.mutation ? 'yes' : 'no'} | ${version(spec.since)}${Object.entries(
           spec.paramsSince ?? {}
         )
           .map(([param, minor]) => ` (\`${param}\`: ${version(minor)})`)
@@ -169,9 +169,9 @@ export function renderPluginHostApiReference(): string {
     '- **Deprecation.** A method to be retired is marked deprecated in this table and keeps working for the rest of the major.',
     '- **New majors.** A breaking change ships as a new `pluginApi` major beside the old one. Manta refuses a manifest whose `pluginApi` names a major it does not implement with an update prompt instead of loading it against the wrong API.',
     '- **Detect, do not assume.** Check `orca.host.has(name)` or `orca.api.minor` before calling a method newer than the oldest Manta release you support; a call that slips through fails with `unknown_method`.',
-    `- **Checked at publish.** \`manta extension validate\` and \`pnpm validate:plugin\` read the literal method names your worker, panel and editor code passes to \`orca.host.call\` (comments ignored), and the Manta extension directory runs them against the latest Manta release. A method that release does not have fails the check unless the extension calls \`orca.host.has\` anywhere, and a proposed one fails unless the extension checks that name with a literal \`orca.host.has(name)\`; either is then a warning. A method the surface cannot call is a warning, since a text scan cannot see guards or which code a surface runs. A deprecated method is a warning that starts \`deprecated host method <name>\`.`,
+    `- **Local validation.** \`manta extension validate\` and \`pnpm validate:plugin\` read the literal method names your worker, panel and editor code passes to \`orca.host.call\` (comments ignored). A method missing from the validating build fails the check unless the extension calls \`orca.host.has\` anywhere, and a proposed one fails unless the extension checks that name with a literal \`orca.host.has(name)\`; either is then a warning. A method the surface cannot call is a warning, since a text scan cannot see guards or which code a surface runs. A deprecated method is a warning that starts \`deprecated host method <name>\`.`,
     '',
-    'Manta supports every minor listed here from `engines.manta` `>=0.3.15`.'
+    'Check methods with `host.has` on the target Manta build. API minor versions do not identify Manta releases. See [version compatibility](../extensions/tabs.md#版本兼容).'
   )
   return `${lines.join('\n')}\n`
 }

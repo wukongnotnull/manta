@@ -1,5 +1,9 @@
 # Extension tabs in Manta
 
+[中文开发指南](../extensions/README.md) · [扩展标签页教程](../extensions/tabs.md)
+
+Use a desktop build and CLI that support Host API 1.11 for the examples below. Older manifest validators may reject the `tabs.open` command before the extension runs.
+
 An extension tab is a tool in a desktop session’s dock. Users open it from the launcher, the
 dock’s **+** menu, search, the extension’s detail page, a command, or the CLI. A second open
 in the same session focuses the existing tab. Two sessions can have different instances of

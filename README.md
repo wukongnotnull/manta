@@ -30,7 +30,7 @@
 
 **快捷导航**
 
-[使用演示](#使用演示) | [快速开始](#快速开始) | [特性总览](#特性总览) | [技术架构](#技术架构) | [仓库结构](#仓库结构) | [感谢与合规](#感谢与合规) | [关于我](#关于我)
+[使用演示](#使用演示) | [快速开始](#快速开始) | [特性总览](#特性总览) | [扩展开发](docs/extensions/README.md) | [技术架构](#技术架构) | [仓库结构](#仓库结构) | [感谢与合规](#感谢与合规) | [关于我](#关于我)
 
 <br>
 
@@ -63,6 +63,10 @@ Manta    ❯ 【并行编排中】
 ### 普通用户（下载安装）
 
 前往 [Releases](https://github.com/wukongnotnull/manta/releases) 下载 macOS / Windows / Linux 安装包，装好即用。
+
+### 扩展开发者
+
+从[中文开发指南](docs/extensions/README.md)开始，用[两个文件创建第一个扩展标签页](docs/extensions/quick-start.md)。已有扩展可直接查阅[能力与权限](docs/extensions/capabilities.md)和[分发与上架](docs/extensions/distribution.md)。
 
 ### 开发者（源码运行）
 

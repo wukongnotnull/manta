@@ -16,7 +16,7 @@ export const PLUGIN_MANIFEST_POLICY_NOTES: readonly string[] = [
   '## Versions and compatibility',
   '',
   '- **What runs is strict.** Manta refuses a manifest with any key it does not know, at every level, so an older Manta never silently ignores something an extension relies on.',
-  '- **`engines.manta` is the only version gate.** Declare the oldest Manta release the extension supports, such as `>=0.3.15`. Every field in this reference works from that baseline; the `Since` column records upstream Orca releases and does not constrain `engines.manta`. An older Manta reports "requires Manta >=X (this is Y)".',
+  '- **`engines.manta` is the only version gate.** Declare the oldest Manta release the extension supports, such as `>=0.3.15`. The `Since` column records upstream field history. Validate the manifest on your oldest supported Manta build. New fields and actions such as `tabs.open` require a build that recognizes them. An older Manta reports "requires Manta >=X (this is Y)".',
   '- **`pluginApi` is optional.** It names the major version of the host API ([reference](plugin-host-api.md)), which only grows within major 1; Manta refuses a major it does not implement. Only `sandboxed-ui` and `trusted-worker` extensions call that API, so `data` and `declarative` extensions must leave it out.',
   '- **`terminal:send` needs `trusted-worker`.** Panels get no host method that types into a terminal, so Manta refuses the capability on any other profile instead of asking the user to grant something the extension can never use.',
   '- **New fields, contribution points and values are additive.** They arrive with a `Since` version; nothing else changes. `manifestVersion` rises only if an existing field changes meaning.',
