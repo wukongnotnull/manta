@@ -68,6 +68,17 @@ export function watchAgentsSettingsDeepLinkTarget(args: {
       agentTargetDeadlineRef.current = null
     }
   }
+  const agentRow = (): HTMLElement | null => getSettingsScrollTarget(scrollTargetId, container)
+  const requestHiddenAgentReveal = (): void => {
+    const row = agentRow()
+    if (!row || row.checkVisibility()) {
+      return
+    }
+    const inventory = root.querySelector<HTMLElement>('[data-agent-inventory-state]')
+    if (inventory && inventory.dataset.agentRevealTarget !== scrollTargetId) {
+      inventory.dataset.agentRevealTarget = scrollTargetId
+    }
+  }
   const revealAndScroll = (): void => {
     if (pendingScrollTargetRef.current !== scrollTargetId) {
       return
@@ -94,14 +105,31 @@ export function watchAgentsSettingsDeepLinkTarget(args: {
     cancelOnWheel: true,
     waitForLayout: true,
     observeAttributes: true,
-    isTargetPresent: () =>
-      isAgentRow
-        ? agentSettingsInventoryState(root) !== 'failed' &&
+    isTargetPresent: () => {
+      if (!isAgentRow) {
+        return (
+          !isAgentSettingsLayoutPending(root) &&
           getSettingsScrollTarget(scrollTargetId, container) !== null
-        : !isAgentSettingsLayoutPending(root) &&
-          getSettingsScrollTarget(scrollTargetId, container) !== null,
+        )
+      }
+      if (agentSettingsInventoryState(root) === 'failed') {
+        return false
+      }
+      requestHiddenAgentReveal()
+      const row = agentRow()
+      return row !== null && row.checkVisibility()
+    },
     isTargetUnavailable: isAgentRow
-      ? () => agentSettingsInventoryState(root) !== 'pending'
+      ? () => {
+          const state = agentSettingsInventoryState(root)
+          if (state === 'pending') {
+            return false
+          }
+          if (state === 'failed') {
+            return true
+          }
+          return agentRow() === null
+        }
       : undefined,
     onTargetPresent: revealAndScroll,
     onTimeout: () => {

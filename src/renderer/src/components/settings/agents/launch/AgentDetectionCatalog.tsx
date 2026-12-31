@@ -4,6 +4,7 @@ import type { AgentCatalogEntry } from '@/lib/agent-catalog/agent-catalog'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
+import { Tabs, TabsList, TabsTrigger } from '../../../ui/tabs'
 import type { AgentCatalogRowProps } from './AgentCatalogRow'
 import { agentCatalogRowInitiallyExpanded } from './agent-catalog-row-expansion'
 import { AgentCatalogRowHost } from './AgentCatalogRowHost'
@@ -12,6 +13,8 @@ import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui
 import { SettingsBadge } from '../../form-controls/SettingsFormControls'
 import { SettingsGroup, SettingsGroupScrollRows } from '../../section-layout/SettingsGroup'
 import { AGENTS_INSTALLED_SECTION_ID } from '../agents-search'
+
+type AgentCatalogTab = 'installed' | 'available'
 
 export function AgentDetectionCatalog({
   detectedAgents,
@@ -35,10 +38,12 @@ export function AgentDetectionCatalog({
   getRowProps: (agent: AgentCatalogEntry, isDetected: boolean) => AgentCatalogRowProps
 }): React.JSX.Element {
   const t = useTranslate()
+  const sectionRef = useRef<HTMLElement>(null)
   const installedBody = useRef<HTMLDivElement>(null)
   const availableBody = useRef<HTMLDivElement>(null)
   const [hosts] = useState(() => new Map<TuiAgent, RowHost>())
   const [expandedByAgent, setExpandedByAgent] = useState<Partial<Record<TuiAgent, boolean>>>({})
+  const [tab, setTab] = useState<AgentCatalogTab>('installed')
   const sections = [
     { agents: detectedAgents, installed: true },
     { agents: undetectedAgents, installed: false }
@@ -72,86 +77,135 @@ export function AgentDetectionCatalog({
       }
     }
   })
+  useLayoutEffect(() => {
+    const section = sectionRef.current
+    if (!section) {
+      return
+    }
+    const revealTarget = (): void => {
+      const targetId = section.dataset.agentRevealTarget
+      if (!targetId) {
+        return
+      }
+      const row = document.getElementById(targetId)
+      if (!row) {
+        return
+      }
+      if (availableBody.current?.contains(row)) {
+        setTab('available')
+      } else if (installedBody.current?.contains(row)) {
+        setTab('installed')
+      }
+    }
+    revealTarget()
+    const observer = new MutationObserver(revealTarget)
+    observer.observe(section, { attributes: true, attributeFilter: ['data-agent-reveal-target'] })
+    return () => observer.disconnect()
+  }, [])
+  useLayoutEffect(() => {
+    const section = sectionRef.current
+    const targetId = section?.dataset.agentRevealTarget
+    if (!section || !targetId) {
+      return
+    }
+    if (document.getElementById(targetId)?.checkVisibility()) {
+      delete section.dataset.agentRevealTarget
+    }
+  })
   return (
     <>
       {detectedAgents.length === 0 && !detectionPending && !detectionFailed && (
-        <div className="flex items-center justify-between gap-3 border-y border-border py-3 text-sm text-muted-foreground">
-          <span>
-            {t(
-              'auto.components.settings.AgentsPane.noAgentsDetected',
-              'No agents detected. If one is installed, the probe may have timed out.'
-            )}
-          </span>
-          <RefreshButton isRefreshing={isRefreshing} onRefresh={onRefresh} />
+        <div className="border-y border-border py-3 text-sm text-muted-foreground">
+          {t(
+            'auto.components.settings.AgentsPane.noAgentsDetected',
+            'No agents detected. If one is installed, the probe may have timed out.'
+          )}
         </div>
       )}
 
       <section
+        ref={sectionRef}
         data-agent-inventory-state={
           detectionFailed ? 'failed' : detectionPending ? 'pending' : 'ready'
         }
         id={AGENTS_INSTALLED_SECTION_ID}
         tabIndex={-1}
-        className="space-y-10 scroll-mt-8 outline-none"
+        className="space-y-3 scroll-mt-8 outline-none"
       >
+        <Tabs value={tab} onValueChange={(value) => setTab(value as AgentCatalogTab)}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <TabsList
+                size="sm"
+                className="max-w-full"
+                aria-label={t('auto.components.settings.Settings.8afa676615', 'Agents')}
+              >
+                <TabsTrigger
+                  value="installed"
+                  data-agent-catalog-tab="installed"
+                  className="overflow-visible"
+                >
+                  {t('auto.components.settings.AgentsPane.02e0143be5', 'Installed')}
+                  <SettingsBadge tone="accent">
+                    {detectedAgents.length}{' '}
+                    {t('auto.components.settings.AgentsPane.ed3e110e61', 'detected')}
+                  </SettingsBadge>
+                </TabsTrigger>
+                <TabsTrigger
+                  value="available"
+                  data-agent-catalog-tab="available"
+                  className="overflow-visible"
+                >
+                  {t('auto.components.settings.AgentsPane.e8da2af684', 'Available to install')}
+                  <SettingsBadge tone="muted">
+                    {undetectedAgents.length}{' '}
+                    {t('auto.components.settings.AgentsPane.024bd95089', 'agents')}
+                  </SettingsBadge>
+                </TabsTrigger>
+              </TabsList>
+              {activeServerName ? (
+                <SettingsBadge tone="muted">
+                  {t('auto.components.settings.AgentsPane.03e1a5081a', 'on {{value0}}', {
+                    value0: activeServerName
+                  })}
+                </SettingsBadge>
+              ) : null}
+            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              onClick={onRefresh}
+              disabled={isRefreshing}
+              title={
+                activeServerEnvironmentId
+                  ? t(
+                      'auto.components.settings.AgentsPane.25a41a9aad',
+                      'Re-detect agents installed on this server'
+                    )
+                  : t(
+                      'auto.components.settings.AgentsPane.13647f9f80',
+                      'Re-read your shell PATH and re-detect installed agents'
+                    )
+              }
+              className="h-7 shrink-0 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+            >
+              <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
+              {isRefreshing
+                ? t('auto.components.settings.AgentsPane.c9b33eb5c0', 'Refreshing…')
+                : t('auto.components.settings.AgentsPane.0d9e293a02', 'Refresh')}
+            </Button>
+          </div>
+        </Tabs>
         {sections.map(({ agents, installed }) => (
           <SettingsGroup
             key={installed ? 'installed' : 'available'}
-            className={agents.length === 0 ? 'hidden' : undefined}
+            className={
+              agents.length === 0 || tab !== (installed ? 'installed' : 'available')
+                ? 'hidden'
+                : undefined
+            }
             bodyClassName="py-1.5"
-            title={
-              installed ? (
-                <span className="flex flex-wrap items-center gap-2">
-                  {t('auto.components.settings.AgentsPane.02e0143be5', 'Installed')}
-                  <SettingsBadge tone="accent">
-                    {agents.length}{' '}
-                    {t('auto.components.settings.AgentsPane.ed3e110e61', 'detected')}
-                  </SettingsBadge>
-                  {activeServerName ? (
-                    <SettingsBadge tone="muted">
-                      {t('auto.components.settings.AgentsPane.03e1a5081a', 'on {{value0}}', {
-                        value0: activeServerName
-                      })}
-                    </SettingsBadge>
-                  ) : null}
-                </span>
-              ) : (
-                <span className="flex flex-wrap items-center gap-2 text-muted-foreground">
-                  {t('auto.components.settings.AgentsPane.e8da2af684', 'Available to install')}
-                  <SettingsBadge tone="muted">
-                    {agents.length} {t('auto.components.settings.AgentsPane.024bd95089', 'agents')}
-                  </SettingsBadge>
-                </span>
-              )
-            }
-            action={
-              installed ? (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="xs"
-                  onClick={onRefresh}
-                  disabled={isRefreshing}
-                  title={
-                    activeServerEnvironmentId
-                      ? t(
-                          'auto.components.settings.AgentsPane.25a41a9aad',
-                          'Re-detect agents installed on this server'
-                        )
-                      : t(
-                          'auto.components.settings.AgentsPane.13647f9f80',
-                          'Re-read your shell PATH and re-detect installed agents'
-                        )
-                  }
-                  className="h-7 gap-1.5 text-xs text-muted-foreground hover:text-foreground"
-                >
-                  <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
-                  {isRefreshing
-                    ? t('auto.components.settings.AgentsPane.c9b33eb5c0', 'Refreshing…')
-                    : t('auto.components.settings.AgentsPane.0d9e293a02', 'Refresh')}
-                </Button>
-              ) : undefined
-            }
           >
             <SettingsGroupScrollRows
               rowCount={agents.length}
@@ -210,30 +264,5 @@ export function AgentDetectionCatalog({
         </div>
       )}
     </>
-  )
-}
-
-function RefreshButton({
-  isRefreshing,
-  onRefresh
-}: {
-  isRefreshing: boolean
-  onRefresh: () => void
-}): React.JSX.Element {
-  const t = useTranslate()
-  return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="xs"
-      onClick={onRefresh}
-      disabled={isRefreshing}
-      className="h-7 shrink-0 gap-1.5 text-xs"
-    >
-      <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
-      {isRefreshing
-        ? t('auto.components.settings.AgentsPane.c9b33eb5c0', 'Refreshing…')
-        : t('auto.components.settings.AgentsPane.0d9e293a02', 'Refresh')}
-    </Button>
   )
 }

@@ -113,12 +113,20 @@ function AgentLists({ short = false }: { short?: boolean }): React.JSX.Element {
           <Button
             variant="outline"
             size="xs"
-            onClick={() =>
+            onClick={() => {
+              const last = shown.at(-1)!
+              if (!installed.has(last.id)) {
+                const tab = document.querySelector<HTMLElement>(
+                  '[data-agent-catalog-tab="available"]'
+                )
+                tab?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+                tab?.click()
+              }
               scrollSubsectionIntoView(
-                getSettingsTitleTargetId(shown.at(-1)!.label),
+                getSettingsTitleTargetId(last.label),
                 document.querySelector('[data-fixture-settings-page]')
               )
-            }
+            }}
           >
             Jump to last agent
           </Button>
@@ -158,6 +166,15 @@ function AgentLists({ short = false }: { short?: boolean }): React.JSX.Element {
 export const overflowing = defineFixture({ width: 860, render: () => <AgentLists /> })
 export const fitting = defineFixture({ width: 860, render: () => <AgentLists short /> })
 export const narrow = defineFixture({ width: 440, render: () => <AgentLists /> })
+export const available = defineFixture({
+  width: 860,
+  render: () => <AgentLists />,
+  interact: (frame) => {
+    const tab = frame.querySelector<HTMLElement>('[data-agent-catalog-tab="available"]')
+    tab?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+    tab?.click()
+  }
+})
 
 const expandSecondRow = (frame: HTMLElement): void => {
   frame.querySelectorAll<HTMLElement>('button[aria-controls][aria-label]')[1]?.click()
