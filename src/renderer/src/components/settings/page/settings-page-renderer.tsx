@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { SidebarSimple as PanelLeft } from '@phosphor-icons/react'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
@@ -185,54 +185,24 @@ function SettingsBackdrop({
   )
 }
 
-function SettingsPageTabs({
-  page,
-  activeId
-}: {
-  page: SettingsPageRow
-  activeId: string
-}): React.JSX.Element {
-  const list = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    const tabList = list.current
-    const viewport = tabList?.parentElement
-    if (!tabList || !viewport) {
-      return
-    }
-    const revealTab = (): void => {
-      if (viewport.scrollWidth > viewport.clientWidth) {
-        tabList
-          .querySelector('[aria-selected="true"]')
-          ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-      }
-    }
-    revealTab()
-    const resize = new ResizeObserver(revealTab)
-    resize.observe(viewport)
-    resize.observe(tabList)
-    return () => resize.disconnect()
-  }, [activeId])
-
+function SettingsPageTabs({ page }: { page: SettingsPageRow }): React.JSX.Element {
   return (
-    <div className="mx-5 shrink-0 overflow-x-auto scrollbar-sleek pt-5 sm:mx-7">
+    <div className="mx-5 min-w-0 shrink-0 pt-5 sm:mx-7">
       <TabsList
-        ref={list}
         aria-label={page.title}
         size="sm"
-        className="grid w-max grid-flow-col auto-cols-fr"
+        className="cds-choice-track max-w-full flex-wrap rounded-2xl before:hidden group-data-[orientation=horizontal]/tabs:h-auto"
       >
         {page.members.map(({ id, title, tabTitle }) => (
           <TabsTrigger
             key={id}
             value={id}
-            className={
-              page.members.length > 4
-                ? 'max-sm:group-data-[variant=default]/tabs-list:px-1'
-                : 'max-sm:group-data-[variant=default]/tabs-list:px-1.5'
-            }
+            className="cds-choice max-w-full flex-auto shrink-0 group-data-[variant=default]/tabs-list:h-auto max-sm:group-data-[variant=default]/tabs-list:px-1.5"
             onPointerEnter={() => preloadSettingsSectionGroup(id)}
           >
-            {tabTitle ?? title}
+            <span className="text-balance wrap-anywhere whitespace-normal">
+              {tabTitle ?? title}
+            </span>
           </TabsTrigger>
         ))}
       </TabsList>
@@ -332,6 +302,10 @@ export function renderSettingsPage(
 
           <Tabs
             value={model.activeSectionId}
+            // Focus follows pointer down and dialog dismissal. Only an explicit pick should prompt.
+            activationMode={
+              interactions.hasUnsavedSourceControlAiPromptChanges ? 'manual' : 'automatic'
+            }
             onValueChange={(id) => void actions.scrollToSection(id)}
             className="min-h-0 min-w-0 flex-1 gap-0 bg-transparent text-foreground"
           >
@@ -340,7 +314,7 @@ export function renderSettingsPage(
                 <SettingsContentHeading {...heading} />
               </div>
             ) : null}
-            {tabPage ? <SettingsPageTabs page={tabPage} activeId={model.activeSectionId} /> : null}
+            {tabPage ? <SettingsPageTabs page={tabPage} /> : null}
             <TabsContent
               value={model.activeSectionId}
               {...(tabPage

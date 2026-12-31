@@ -256,7 +256,7 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
         </Button>
         {t(
           'auto.components.settings.TasksPane.skillHint',
-          '. After Linear is connected, usage examples stay under Settings → Linear.'
+          '. Once you connect Linear, its tab here will show examples.'
         )}
       </p>
     </SettingsGroup>

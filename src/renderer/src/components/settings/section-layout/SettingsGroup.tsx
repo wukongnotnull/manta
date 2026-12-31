@@ -95,7 +95,17 @@ export function SettingsGroup({
     </div>
   )
   return (
-    <section data-settings-group="" className={cn('space-y-1', className)}>
+    <section
+      data-settings-group=""
+      className={cn(
+        'space-y-1',
+        !action &&
+          !description &&
+          !onHeaderClick &&
+          'has-[>[data-settings-group-card]>[data-settings-group-body]:empty]:hidden',
+        className
+      )}
+    >
       {title ? (
         <SettingsGroupHeader
           title={title}
@@ -131,7 +141,10 @@ export function SettingsGroupHeader({
       onClick={onClick}
     >
       <div className={cn('min-w-0 space-y-1', wrapAction && 'min-w-[min(15rem,100%)] flex-1')}>
-        <h3 data-settings-group-heading="" className="text-[13px] font-semibold text-foreground">
+        <h3
+          data-settings-group-heading=""
+          className="text-sm font-semibold leading-snug wrap-anywhere text-foreground"
+        >
           {title}
         </h3>
         {description ? (

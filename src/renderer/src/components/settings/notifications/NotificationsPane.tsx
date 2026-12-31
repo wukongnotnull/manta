@@ -128,7 +128,7 @@ export function NotificationsPane({
       {macPermissionState !== null ? (
         <MacNotificationPermissionCard state={macPermissionState} />
       ) : null}
-      <SettingsGroup>
+      <SettingsGroup title={t('settings.content.notificationDelivery', 'Desktop notifications')}>
         <NotificationSettingToggle
           label={t('auto.components.settings.NotificationsPane.9c41a0d367', 'Enable notifications')}
           description={t(
@@ -144,6 +144,44 @@ export function NotificationsPane({
           }}
         />
 
+        <NotificationSoundSection
+          notificationSettings={notificationSettings}
+          notificationsEnabled={notificationSettings.enabled}
+          volumeDraft={volumeDraft}
+          onVolumeDraftChange={setVolumeDraft}
+          onVolumeCommit={handleVolumeCommit}
+          onUpdateNotificationSettings={updateNotificationSettings}
+        />
+
+        <NotificationSettingToggle
+          label={t('auto.components.settings.NotificationsPane.badd7ed4cf', 'Mute while focused')}
+          description={t(
+            'auto.components.settings.NotificationsPane.2772d2f257',
+            'Skip notifications when the triggering worktree is already visible.'
+          )}
+          checked={notificationSettings.suppressWhenFocused}
+          disabled={!notificationSettings.enabled}
+          onToggle={() =>
+            void updateNotificationSettings({
+              suppressWhenFocused: !notificationSettings.suppressWhenFocused
+            })
+          }
+        />
+
+        <div data-settings-row="" className="flex flex-wrap items-center gap-2 py-2">
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={!notificationSettings.enabled}
+            onClick={() => void handleSendTestNotification()}
+            className="h-auto min-h-8 max-w-full whitespace-normal"
+          >
+            <BellRing className="size-3.5" />
+            {t('auto.components.settings.NotificationsPane.f5b0498e1f', 'Send test notification')}
+          </Button>
+        </div>
+      </SettingsGroup>
+      <SettingsGroup title={t('settings.content.notificationEvents', 'Notification events')}>
         <NotificationSettingToggle
           icon={<Bot className="size-4" />}
           label={t('auto.components.settings.NotificationsPane.0acae1066d', 'Agent task complete')}
@@ -245,45 +283,9 @@ export function NotificationsPane({
             }
           />
         ) : null}
-
-        <NotificationSoundSection
-          notificationSettings={notificationSettings}
-          notificationsEnabled={notificationSettings.enabled}
-          volumeDraft={volumeDraft}
-          onVolumeDraftChange={setVolumeDraft}
-          onVolumeCommit={handleVolumeCommit}
-          onUpdateNotificationSettings={updateNotificationSettings}
-        />
-
-        <NotificationSettingToggle
-          label={t('auto.components.settings.NotificationsPane.badd7ed4cf', 'Mute while focused')}
-          description={t(
-            'auto.components.settings.NotificationsPane.2772d2f257',
-            'Skip notifications when the triggering worktree is already visible.'
-          )}
-          checked={notificationSettings.suppressWhenFocused}
-          disabled={!notificationSettings.enabled}
-          onToggle={() =>
-            void updateNotificationSettings({
-              suppressWhenFocused: !notificationSettings.suppressWhenFocused
-            })
-          }
-        />
-
+      </SettingsGroup>
+      <SettingsGroup title={t('settings.content.resourceAlerts', 'In-app resource alerts')}>
         <PerfNoticeToggles settings={settings} />
-
-        <div data-settings-row="" className="flex flex-wrap items-center gap-2 py-2">
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={!notificationSettings.enabled}
-            onClick={() => void handleSendTestNotification()}
-            className="h-auto min-h-8 max-w-full whitespace-normal"
-          >
-            <BellRing className="size-3.5" />
-            {t('auto.components.settings.NotificationsPane.f5b0498e1f', 'Send test notification')}
-          </Button>
-        </div>
       </SettingsGroup>
     </>
   )

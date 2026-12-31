@@ -87,9 +87,10 @@ export function AgentsPane({
   wslDistros,
   wslCapabilitiesLoading
 }: AgentsPaneProps): React.JSX.Element {
+  const t = useTranslate()
   const hostSettings = { settings, updateSettings, hostScope }
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       {!behaviorOnly && (
         <>
           <AgentLaunchSettingsSection {...hostSettings} view="both" />
@@ -97,7 +98,10 @@ export function AgentsPane({
           <AgentHistorySettings {...hostSettings} />
         </>
       )}
-      <SettingsGroup title={translateLocalExecutionHostLabel()}>
+      <SettingsGroup
+        title={t('settings.content.agentLaunch', 'Launch & status')}
+        description={translateLocalExecutionHostLabel()}
+      >
         <AgentRuntimeSetting
           settings={settings}
           updateSettings={updateSettings}
@@ -114,23 +118,25 @@ export function AgentsPane({
         />
         <AgentStatusHooksSetting settings={settings} updateSettings={updateSettings} />
         <ClaudeSubagentNavigationSetting {...hostSettings} />
+        <AgentGeneratedTabTitlesSetting settings={settings} updateSettings={updateSettings} />
         {!isPairedWebClientWindow() ? (
-          <>
-            <AgentWorkspaceTrustSetting settings={settings} updateSettings={updateSettings} />
+          <AgentWorkspaceTrustSetting settings={settings} updateSettings={updateSettings} />
+        ) : null}
+      </SettingsGroup>
+      {!isPairedWebClientWindow() ? (
+        <>
+          <SettingsGroup title={t('settings.content.codexTerminal', 'Codex terminal sessions')}>
             <CodexTerminalServerIsolationSetting
               settings={settings}
               updateSettings={updateSettings}
             />
-          </>
-        ) : null}
-        <AgentGeneratedTabTitlesSetting settings={settings} updateSettings={updateSettings} />
-        {!isPairedWebClientWindow() ? (
-          <>
+          </SettingsGroup>
+          <SettingsGroup title={t('settings.content.sleep', 'Sleep & display')}>
             <AgentAwakeSetting settings={settings} updateSettings={updateSettings} />
             <KeepScreenOnSetting settings={settings} updateSettings={updateSettings} />
-          </>
-        ) : null}
-      </SettingsGroup>
+          </SettingsGroup>
+        </>
+      ) : null}
       <AgentCacheTimerSection settings={settings} updateSettings={updateSettings} />
     </div>
   )

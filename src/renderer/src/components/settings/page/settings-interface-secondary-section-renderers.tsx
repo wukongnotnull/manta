@@ -23,6 +23,7 @@ export function renderAppearanceSettingsSection(
   if (
     id !== 'appearance' &&
     id !== 'appearance-window' &&
+    id !== 'appearance-status' &&
     id !== 'appearance-fonts' &&
     id !== 'terminal-appearance'
   ) {

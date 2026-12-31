@@ -7,7 +7,7 @@ import {
   useHostSetting
 } from '../host-scope/use-host-setting'
 import { usePickedSettingsHostName } from '../host-scope/setting-scope-label'
-import { getLocalExecutionHostLabel } from '../../../../../shared/execution-host/execution-host'
+import { translateLocalExecutionHostLabel } from '@/runtime/hosts/display/execution-host-label'
 import {
   getNestedWorkerDepthDescription,
   getNestedWorkerDepthTitle
@@ -35,7 +35,7 @@ export function OrchestrationHostWorkerSettings({
   updateSettings
 }: OrchestrationHostWorkerSettingsProps): React.JSX.Element {
   const t = useTranslate()
-  const hostLabel = usePickedSettingsHostName() ?? getLocalExecutionHostLabel()
+  const hostLabel = usePickedSettingsHostName() ?? translateLocalExecutionHostLabel()
   const host = {
     owner: hostScope.target,
     available: hostScope.available,

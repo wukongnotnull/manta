@@ -171,6 +171,9 @@ export function AccountDirectory({
       ) : (
         <CodexLoginLinkNotice />
       )}
+      <h3 data-settings-group-heading="" className="pt-2 text-sm font-semibold leading-snug">
+        {t('settings.content.accountList', 'Accounts by provider')}
+      </h3>
       {!searchingSettings && (
         <div className="flex items-center gap-2">
           <div className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg bg-control-field pl-2.5 pr-1 text-muted-foreground has-[:focus-visible]:shadow-control-focus">

@@ -9,12 +9,20 @@ import type {
   SettingsNavTarget
 } from '@/components/settings/navigation/settings-navigation-types'
 import type { SettingsDeepLinkTargetWatch } from './settings-deep-link-target-watcher'
+import { getStatusBarEntries } from '../appearance/appearance-search'
 import { USAGE_PERCENTAGE_DISPLAY_SETTING_ID } from '../appearance/appearance-usage-percentage-search'
 import { WORKTREE_CARD_STYLE_SETTING_ID } from '../appearance/appearance-worktree-card-style-search'
 import { OSC52_CLIPBOARD_SETTING_ID } from '../../terminal-pane/clipboard/osc52-clipboard-setting-anchor'
 import { TERMINAL_THEME_MODE_SETTING_ID } from '../terminal/themes/terminal-theme-search'
 import { TERMINAL_MAC_YEN_SETTING_ID } from '../terminal/platform/terminal-advanced-platform-search'
 import { GENERAL_SETTING_OWNERS } from '../general/general-setting-anchors'
+import { getBrowserPaneSearchGroups } from '../browser/browser-pane-search'
+import { isSourceControlAiTarget } from '../source-control/source-control-ai-settings-targets'
+import {
+  getCommitMessageAiPaneSearchEntries,
+  getHostedReviewCreationDefaultsSearchEntry
+} from '../source-control/commit-message-ai-search'
+import { getGitProviderApiBudgetSearchEntries } from '../source-control/git-provider-api-budget-search'
 import { getAgentHistorySearchEntries } from '../agents/agents-search'
 import { getChatAppearanceSearchEntries } from '../appearance/chat/chat-appearance-search'
 import { isAgentCatalogTarget } from '../agents/agent-settings-navigation'
@@ -56,6 +64,34 @@ export function getSettingsSectionId(
   ) {
     return 'chat-style'
   }
+  if (pane === 'browser' && sectionId) {
+    if (sectionId === 'browser-suggest-sign-in-import') {
+      return 'browser-profiles'
+    }
+    const title = parseSettingsTitleTargetId(sectionId)
+    return (
+      Object.entries(getBrowserPaneSearchGroups()).find(([, entries]) =>
+        entries.some((entry) => entry.targetSectionId === sectionId || entry.title === title)
+      )?.[0] ?? pane
+    )
+  }
+  if (pane === 'git' && sectionId) {
+    const title = parseSettingsTitleTargetId(sectionId)
+    if (
+      isSourceControlAiTarget(sectionId) ||
+      (title && getCommitMessageAiPaneSearchEntries().some((entry) => entry.title === title))
+    ) {
+      return 'git-ai'
+    }
+    if (
+      [
+        getHostedReviewCreationDefaultsSearchEntry(),
+        ...getGitProviderApiBudgetSearchEntries()
+      ].some((entry) => entry.targetSectionId === sectionId || entry.title === title)
+    ) {
+      return 'git-reviews'
+    }
+  }
   if (pane === 'agents' && sectionId) {
     if (isAgentCatalogTarget(sectionId)) {
       return 'agent-catalog'
@@ -65,12 +101,18 @@ export function getSettingsSectionId(
       return 'agent-history'
     }
   }
-  if (pane === 'appearance') {
+  if ((pane === 'appearance' || pane === 'appearance-window') && sectionId) {
+    const title = parseSettingsTitleTargetId(sectionId)
+    if (
+      sectionId === USAGE_PERCENTAGE_DISPLAY_SETTING_ID ||
+      (title && getStatusBarEntries().some((entry) => entry.title === title))
+    ) {
+      return 'appearance-status'
+    }
     switch (sectionId) {
       case 'appearance-language':
       case 'appearance-language-row':
         return 'general'
-      case USAGE_PERCENTAGE_DISPLAY_SETTING_ID:
       case WORKTREE_CARD_STYLE_SETTING_ID:
         return 'appearance-window'
       case TERMINAL_THEME_MODE_SETTING_ID:

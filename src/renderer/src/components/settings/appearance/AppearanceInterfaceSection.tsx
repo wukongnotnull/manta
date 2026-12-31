@@ -2,6 +2,7 @@ import type React from 'react'
 
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { UIZoomControl } from './UIZoomControl'
+import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { ReduceVisualEffectsSetting } from './ReduceVisualEffectsSetting'
 import { getReduceVisualEffectsEntries } from './appearance-reduce-visual-effects-search'
@@ -93,75 +94,77 @@ export function AppearanceInterfaceSection({
   const themeLabel = t('auto.components.settings.AppearancePane.932ff1fbff', 'Theme')
   return (
     <>
-      <SearchableSetting
-        title={themeLabel}
-        description={themeEntry?.description}
-        keywords={themeEntry?.keywords}
-        forceVisible={forceVisiblePrimary}
-      >
-        <SettingsRow
-          label={themeLabel}
-          control={
-            <AppearanceThemeControl
-              label={themeLabel}
-              settings={settings}
-              updateSettings={updateSettings}
-              applyTheme={applyTheme}
+      <SettingsGroup title={t('settings.content.appTheme', 'App colors')}>
+        <SearchableSetting
+          title={themeLabel}
+          description={themeEntry?.description}
+          keywords={themeEntry?.keywords}
+          forceVisible={forceVisiblePrimary}
+        >
+          <SettingsRow
+            label={themeLabel}
+            control={
+              <AppearanceThemeControl
+                label={themeLabel}
+                settings={settings}
+                updateSettings={updateSettings}
+                applyTheme={applyTheme}
+              />
+            }
+          />
+        </SearchableSetting>
+
+        {themeSlots.map((slot) => (
+          <SearchableSetting
+            key={slot.base}
+            title={slot.title}
+            description={t(
+              'auto.components.settings.AppearanceInterfaceSection.themeSlot.description',
+              'App colors for this mode.'
+            )}
+            keywords={themeSlotEntries[slot.base].keywords}
+            forceVisible={forceVisiblePrimary}
+          >
+            <SettingsRow
+              label={slot.title}
+              control={
+                <AppearanceThemeSlotSelect
+                  base={slot.base}
+                  label={slot.title}
+                  settings={settings}
+                  updateSettings={updateSettings}
+                />
+              }
             />
-          }
-        />
-      </SearchableSetting>
-
-      {themeSlots.map((slot) => (
-        <SearchableSetting
-          key={slot.base}
-          title={slot.title}
-          description={t(
-            'auto.components.settings.AppearanceInterfaceSection.themeSlot.description',
-            'App colors for this mode.'
-          )}
-          keywords={themeSlotEntries[slot.base].keywords}
-          forceVisible={forceVisiblePrimary}
-        >
-          <SettingsRow
-            label={slot.title}
-            control={
-              <AppearanceThemeSlotSelect
-                base={slot.base}
-                label={slot.title}
-                settings={settings}
-                updateSettings={updateSettings}
-              />
-            }
-          />
-        </SearchableSetting>
-      ))}
-
-      {editorThemeSlots.map((slot) => (
-        <SearchableSetting
-          key={slot.base}
-          // The light row comes first, so it stands for both editor theme rows.
-          id={slot.base === 'light' ? APPEARANCE_EDITOR_THEME_SETTING_ID : undefined}
-          title={slot.title}
-          description={editorThemeEntry?.description}
-          keywords={editorThemeEntry?.keywords ?? []}
-          forceVisible={forceVisiblePrimary}
-        >
-          <SettingsRow
-            label={slot.title}
-            description={slot.description}
-            control={
-              <CodeEditorThemeSelect
-                base={slot.base}
-                label={slot.title}
-                settings={settings}
-                updateSettings={updateSettings}
-              />
-            }
-          />
-        </SearchableSetting>
-      ))}
-
+          </SearchableSetting>
+        ))}
+      </SettingsGroup>
+      <SettingsGroup title={t('settings.content.editorTheme', 'Editor colors')}>
+        {editorThemeSlots.map((slot) => (
+          <SearchableSetting
+            key={slot.base}
+            // The light row comes first, so it stands for both editor theme rows.
+            id={slot.base === 'light' ? APPEARANCE_EDITOR_THEME_SETTING_ID : undefined}
+            title={slot.title}
+            description={editorThemeEntry?.description}
+            keywords={editorThemeEntry?.keywords ?? []}
+            forceVisible={forceVisiblePrimary}
+          >
+            <SettingsRow
+              label={slot.title}
+              description={slot.description}
+              control={
+                <CodeEditorThemeSelect
+                  base={slot.base}
+                  label={slot.title}
+                  settings={settings}
+                  updateSettings={updateSettings}
+                />
+              }
+            />
+          </SearchableSetting>
+        ))}
+      </SettingsGroup>
       {pluginIconThemes.length > 0 ? (
         <SearchableSetting
           title={iconThemeTitle}

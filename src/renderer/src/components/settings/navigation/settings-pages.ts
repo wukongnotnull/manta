@@ -57,7 +57,8 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
   settingsPage('common', 'appearance', 'appearance', 'Appearance', [
     'appearance',
     'appearance-fonts',
-    'appearance-window'
+    'appearance-window',
+    'appearance-status'
   ]),
   settingsPage('common', 'notifications', 'notifications', 'Notifications'),
   settingsPage('common', 'keyboard-shortcuts', 'keyboardShortcuts', 'Keyboard shortcuts', [
@@ -102,8 +103,17 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     'quick-commands',
     'terminal-advanced'
   ]),
-  settingsPage('workspace', 'git-review', 'gitReview', 'Git & code review', ['git']),
-  settingsPage('workspace', 'browser', 'browser', 'Browser'),
+  settingsPage('workspace', 'git-review', 'gitReview', 'Git & code review', [
+    'git',
+    'git-reviews',
+    'git-ai'
+  ]),
+  settingsPage('workspace', 'browser', 'browser', 'Browser', [
+    'browser',
+    'browser-links',
+    'browser-profiles',
+    'browser-agent'
+  ]),
   settingsPage('workspace', 'mobile-emulator', 'mobileEmulator', 'Mobile device emulator'),
 
   settingsPage('workflows', 'bots', 'bots', 'Bots'),

@@ -1,9 +1,9 @@
+import { SettingsGroupHeader } from '../../section-layout/SettingsGroup'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Key as KeyRound, Plus } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { useTranslate } from '@/i18n/use-translate'
 import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
@@ -57,7 +57,7 @@ export function BrowserPasswordsSection(props: BrowserPasswordsSectionProps): Re
       title={entry.title}
       description={entry.description}
       keywords={entry.keywords}
-      className="space-y-3 py-3"
+      className="space-y-3 pb-3"
     >
       <BrowserPasswordsProfile key={props.browserProfileId} {...props} />
     </SearchableSetting>
@@ -226,7 +226,7 @@ function BrowserPasswordsProfile({
     <>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <div className="min-w-0 grow basis-44 space-y-0.5">
-          <Label>{getBrowserPasswordsSearchEntry(t).title}</Label>
+          <SettingsGroupHeader title={getBrowserPasswordsSearchEntry(t).title} />
           <p className="text-xs text-muted-foreground">
             {t(
               'settings.browser.passwords.profileDescription',

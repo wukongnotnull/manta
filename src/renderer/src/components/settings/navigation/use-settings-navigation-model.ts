@@ -169,7 +169,8 @@ export function useSettingsNavigationModel(
     ).map(({ item }) => item)
     const visible = [...rankedSections]
     for (const [id, dirty] of [
-      ['git', model.hasUnsavedCommitPromptChanges || model.hasUnsavedBranchPromptChanges],
+      ['git', model.hasUnsavedBranchPromptChanges],
+      ['git-ai', model.hasUnsavedCommitPromptChanges],
       ['chat', model.hasUnsavedChatPromptChanges]
     ] as const) {
       const section = navSectionById.get(id)

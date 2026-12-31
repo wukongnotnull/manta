@@ -16,13 +16,15 @@ import type {
 import { useTranslate } from '@/i18n/use-translate'
 import { browserExtensionFailureMessage } from './browser-extension-failure-message'
 import { Button } from '../../../ui/button'
-import { Label } from '../../../ui/label'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../ui/tooltip'
 import { useConfirmationDialog } from '../../../dismiss/confirmation/confirmation-dialog-context'
 import { describeUnsupportedBrowserExtensionFeatures } from '../../../browser-pane/assemble-chrome/extensions/browser-extension-permission-messages'
 import { browserExtensionRemovalDescription } from '../../../browser-pane/assemble-chrome/extensions/browser-extension-removal-description'
 import { SearchableSetting } from '../../section-layout/SearchableSetting'
-import { SETTINGS_GROUP_SCROLL_ROW_LIMIT } from '../../section-layout/SettingsGroup'
+import {
+  SETTINGS_GROUP_SCROLL_ROW_LIMIT,
+  SettingsGroupHeader
+} from '../../section-layout/SettingsGroup'
 import { cn } from '@/lib/class-names'
 import { Switch } from '@/components/ui/switch'
 import { getBrowserExtensionsSearchEntry } from './browser-extensions-search'
@@ -233,11 +235,11 @@ export function BrowserExtensionsSection({
       title={entry.title}
       description={entry.description}
       keywords={entry.keywords}
-      className="space-y-3 py-3"
+      className="space-y-3 pb-3"
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <div className="min-w-0 grow basis-44 space-y-0.5">
-          <Label>{entry.title}</Label>
+          <SettingsGroupHeader title={entry.title} />
           <p className="text-xs text-muted-foreground">
             {t(
               'settings.browser.extensions.profileDescription',

@@ -69,25 +69,45 @@ export function renderBrowserSettingsSection(
   t: Translate = translate
 ): React.JSX.Element | null {
   const { model, actions, navigation, view } = context
-  return model.showDesktopOnlySettings ? (
+  const id = model.activeSectionId
+  if (
+    !model.showDesktopOnlySettings ||
+    (id !== 'browser' &&
+      id !== 'browser-links' &&
+      id !== 'browser-profiles' &&
+      id !== 'browser-agent')
+  ) {
+    return null
+  }
+  const searchEntries = navigation.getSectionSearchEntries(id)
+  return (
     <SettingsSection
-      id="browser"
-      title={t('auto.components.settings.Settings.c46215ea03', 'Browser')}
-      description={t(
-        'auto.components.settings.Settings.ad9788036f',
-        'Home page, link routing, and session cookies.'
-      )}
-      searchEntries={navigation.getSectionSearchEntries('browser')}
+      id={id}
+      title={
+        id === 'browser'
+          ? t('auto.components.settings.Settings.c46215ea03', 'Browser')
+          : searchEntries[0]?.title
+      }
+      description={
+        id === 'browser'
+          ? t(
+              'auto.components.settings.Settings.ad9788036f',
+              'Home page, link routing, and session cookies.'
+            )
+          : undefined
+      }
+      searchEntries={searchEntries}
     >
-      {view.isSectionMounted('browser') ? (
+      {view.isSectionMounted(id) ? (
         <BrowserPane
+          section={id}
           settings={model.settings}
           updateSettings={model.updateSettings}
           onOpenComputerUse={actions.openComputerUseFromBrowser}
         />
       ) : null}
     </SettingsSection>
-  ) : null
+  )
 }
 
 export function renderMobileEmulatorSettingsSection(

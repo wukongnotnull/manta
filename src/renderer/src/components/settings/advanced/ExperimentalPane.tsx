@@ -104,8 +104,8 @@ export function ExperimentalPane({
   )
 
   return (
-    <div className="space-y-10">
-      <SettingsGroup>
+    <div className="space-y-6">
+      <SettingsGroup title={t('settings.content.interfaceMessages', 'Interface & messages')}>
         {showAgentDashboard ? (
           <AgentDashboardExperimentalSetting settings={settings} updateSettings={updateSettings} />
         ) : null}
@@ -142,6 +142,30 @@ export function ExperimentalPane({
           </SearchableSetting>
         ) : null}
 
+        {showSlackQuestionCards ? (
+          <SearchableSetting
+            title={slackQuestionCardsTitle}
+            description={slackQuestionCardsDescription}
+            keywords={getExperimentalSearchEntry().slackQuestionCards.keywords}
+            className="space-y-3 py-3"
+            id="experimental-slack-question-cards"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0 shrink space-y-0.5">
+                <Label>{slackQuestionCardsTitle}</Label>
+                <p className="text-xs text-muted-foreground">{slackQuestionCardsCopy}</p>
+              </div>
+              <Switch
+                aria-label={slackQuestionCardsTitle}
+                checked={slackQuestionCardsEnabled}
+                disabled={slackQuestionCardsDisabled}
+                onCheckedChange={(checked) => void slackQuestionCards.update(checked)}
+              />
+            </div>
+          </SearchableSetting>
+        ) : null}
+      </SettingsGroup>
+      <SettingsGroup title={t('settings.content.runtimeResources', 'Runtime & resources')}>
         {showAgentHibernation ? (
           <SearchableSetting
             title={t(
@@ -265,29 +289,6 @@ export function ExperimentalPane({
 
         {optInOnlyExperimentRows.bunAotRuntime ? (
           <BunAotRuntimeExperimentalSetting settings={settings} updateSettings={updateSettings} />
-        ) : null}
-
-        {showSlackQuestionCards ? (
-          <SearchableSetting
-            title={slackQuestionCardsTitle}
-            description={slackQuestionCardsDescription}
-            keywords={getExperimentalSearchEntry().slackQuestionCards.keywords}
-            className="space-y-3 py-3"
-            id="experimental-slack-question-cards"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0 shrink space-y-0.5">
-                <Label>{slackQuestionCardsTitle}</Label>
-                <p className="text-xs text-muted-foreground">{slackQuestionCardsCopy}</p>
-              </div>
-              <Switch
-                aria-label={slackQuestionCardsTitle}
-                checked={slackQuestionCardsEnabled}
-                disabled={slackQuestionCardsDisabled}
-                onCheckedChange={(checked) => void slackQuestionCards.update(checked)}
-              />
-            </div>
-          </SearchableSetting>
         ) : null}
       </SettingsGroup>
 

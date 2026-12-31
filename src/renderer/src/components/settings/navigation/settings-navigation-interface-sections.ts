@@ -1,6 +1,7 @@
 import {
   getAppearancePaneSearchEntries,
   getWindowSearchEntries,
+  getStatusBarEntries,
   getTypographyEntries,
   getZoomEntries
 } from '@/components/settings/appearance/appearance-search'
@@ -83,6 +84,17 @@ export function buildInterfaceSettingsSections(
         }),
         ...(worktreeCardStyleInSettings ? [getWorktreeCardStyleEntry()] : [])
       ],
+      group: 'interface'
+    },
+    {
+      id: 'appearance-status',
+      title: t('auto.components.settings.AppearancePane.3a5d06686d', 'Status bar'),
+      description: t(
+        'auto.components.settings.AppearancePane.statusBarDescription',
+        'Choose which indicators to show.'
+      ),
+      icon: Palette,
+      searchEntries: getStatusBarEntries(),
       group: 'interface'
     },
     {

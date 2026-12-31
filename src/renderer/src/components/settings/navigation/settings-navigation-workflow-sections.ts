@@ -1,7 +1,10 @@
 import { getArtifactsSettingsSearchEntries } from '@/components/settings/artifacts/artifacts-settings-search'
 import { getAutomationsSettingsSearchEntries } from '@/components/settings/automations/automations-settings-search'
-import { getBrowserPaneCombinedSearchEntries } from '@/components/settings/browser/browser-pane-search'
-import { getCommitMessageAiPaneSearchEntries } from '@/components/settings/source-control/commit-message-ai-search'
+import { buildBrowserSettingsSections } from './settings-navigation-browser-sections'
+import {
+  getCommitMessageAiPaneSearchEntries,
+  getHostedReviewCreationDefaultsSearchEntry
+} from '@/components/settings/source-control/commit-message-ai-search'
 import { getFloatingWorkspaceSearchEntries } from '@/components/settings/floating-workspaces/floating-workspace-search'
 import { getGitProviderApiBudgetSearchEntries } from '@/components/settings/source-control/git-provider-api-budget-search'
 import { getGitPaneSearchEntries } from '@/components/settings/source-control/git-search'
@@ -22,7 +25,6 @@ import {
   Files,
   ClockCounterClockwise as History,
   GitBranch,
-  Globe,
   Link,
   ListChecks,
   Layout as PanelsTopLeft,
@@ -123,18 +125,39 @@ export function buildWorkflowSettingsSections(
     },
     {
       id: 'git',
+      tabTitle: t('settings.content.gitBranches', 'Branches & changes'),
       title: t('auto.hooks.useSettingsNavigationMetadata.09607cb0fe', 'Git & Source Control'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.ab4b21b58e',
         'Branch naming, base refs, and Git AI Author.'
       ),
       icon: GitBranch,
-      // Git AI Author lives inside Git, so search metadata covers both surfaces.
+      searchEntries: getGitPaneSearchEntries(),
+      group: 'workflows'
+    },
+    {
+      id: 'git-reviews',
+      title: t('settings.content.gitReviews', 'Code review'),
+      description: t(
+        'settings.content.gitReviewsDescription',
+        'Create and refresh pull requests and check API limits.'
+      ),
+      icon: GitBranch,
       searchEntries: [
-        ...getGitPaneSearchEntries(),
-        ...getCommitMessageAiPaneSearchEntries(),
+        getHostedReviewCreationDefaultsSearchEntry(),
         ...getGitProviderApiBudgetSearchEntries()
       ],
+      group: 'workflows'
+    },
+    {
+      id: 'git-ai',
+      title: t('settings.content.gitAI', 'AI actions'),
+      description: t(
+        'auto.components.settings.SourceControlAiActionRecipeDefaults.cf01d41bce',
+        'Agent, CLI arguments, and command template used by each Source Control AI button.'
+      ),
+      icon: GitBranch,
+      searchEntries: getCommitMessageAiPaneSearchEntries(),
       group: 'workflows'
     },
     {
@@ -202,21 +225,7 @@ export function buildWorkflowSettingsSections(
       searchEntries: getQuickCommandsPaneSearchEntries(),
       group: 'workflows'
     },
-    ...(showDesktopOnlySettings
-      ? [
-          {
-            id: 'browser',
-            title: t('auto.hooks.useSettingsNavigationMetadata.8c197f74a1', 'Browser'),
-            description: t(
-              'auto.hooks.useSettingsNavigationMetadata.e815fd01bd',
-              'Home page, link routing, and session cookies.'
-            ),
-            icon: Globe,
-            searchEntries: getBrowserPaneCombinedSearchEntries(),
-            group: 'workflows'
-          }
-        ]
-      : []),
+    ...(showDesktopOnlySettings ? buildBrowserSettingsSections(t) : []),
     ...(showDesktopOnlySettings
       ? [
           {

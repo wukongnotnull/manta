@@ -25,7 +25,6 @@ import {
 } from './git-search'
 import { KeepLocalMainUpToDateSetting } from './KeepLocalMainUpToDateSetting'
 import { useTranslate } from '@/i18n/use-translate'
-import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { SettingsRow, SettingsSegmentedControl } from '../form-controls/SettingsFormControls'
 
 export function shouldShowAutoRenameBranchSetting(
@@ -115,11 +114,11 @@ export function GitPane({
   branchPromptDiscardSignal,
   settingsSearchQuery
 }: GitPaneProps): React.JSX.Element | null {
-  useUiLanguageRevision()
+  const t = useTranslate()
   const storeSearchQuery = useAppStoreKey('settingsSearchQuery')
   const searchQuery = settingsSearchQuery ?? storeSearchQuery
 
-  const visibleSections = [
+  const naming = [
     matchesSettingsSearch(searchQuery, getBranchPrefixSearchEntry()) ? (
       <BranchPrefixSetting
         // A fresh row per host, so one host's unsaved draft never shows on another.
@@ -137,6 +136,20 @@ export function GitPane({
         updateSettings={updateSettings}
       />
     ) : null,
+    shouldShowAutoRenameBranchSetting(searchQuery, hasUnsavedBranchPromptChanges) ? (
+      <AutoRenameBranchFromWorkSetting
+        key="auto-rename-branch-from-work"
+        settings={settings}
+        updateSettings={updateSettings}
+        writeSourceControlAiSettings={writeSourceControlAiSettings}
+        forceVisible={hasUnsavedBranchPromptChanges}
+        onBranchPromptDirtyChange={onBranchPromptDirtyChange}
+        branchPromptDiscardSignal={branchPromptDiscardSignal}
+        settingsSearchQuery={searchQuery}
+      />
+    ) : null
+  ].filter(Boolean)
+  const changes = [
     matchesSettingsSearch(searchQuery, getKeepLocalMainUpToDateSearchEntry()) ? (
       <KeepLocalMainUpToDateSetting
         key={`refresh-base-ref:${runtimeTargetEnvironmentId(hostScope.target) ?? 'local'}`}
@@ -158,24 +171,21 @@ export function GitPane({
         settings={settings}
         updateSettings={updateSettings}
       />
-    ) : null,
-    shouldShowAutoRenameBranchSetting(searchQuery, hasUnsavedBranchPromptChanges) ? (
-      <AutoRenameBranchFromWorkSetting
-        key="auto-rename-branch-from-work"
-        settings={settings}
-        updateSettings={updateSettings}
-        writeSourceControlAiSettings={writeSourceControlAiSettings}
-        forceVisible={hasUnsavedBranchPromptChanges}
-        onBranchPromptDirtyChange={onBranchPromptDirtyChange}
-        branchPromptDiscardSignal={branchPromptDiscardSignal}
-        settingsSearchQuery={searchQuery}
-      />
     ) : null
   ].filter(Boolean)
 
-  if (visibleSections.length === 0) {
-    return null
-  }
-
-  return <SettingsGroup>{visibleSections}</SettingsGroup>
+  return (
+    <>
+      {naming.length > 0 && (
+        <SettingsGroup title={t('settings.content.branchNaming', 'Branch naming')}>
+          {naming}
+        </SettingsGroup>
+      )}
+      {changes.length > 0 && (
+        <SettingsGroup title={t('settings.content.changeComparison', 'Changes & comparisons')}>
+          {changes}
+        </SettingsGroup>
+      )}
+    </>
+  )
 }

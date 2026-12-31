@@ -1,23 +1,18 @@
-import type { SourceControlAiSettings } from '../../../../../shared/source-control/ai/settings/source-control-ai-settings-types'
-import { Label } from '../../ui/label'
+import type {
+  SourceControlAiSettings,
+  SourceControlAiSettingsPatch
+} from '../../../../../shared/source-control/ai/settings/source-control-ai-settings-types'
+import { SettingsGroupHeader } from '../section-layout/SettingsGroup'
 import { Checkbox } from '../../ui/checkbox'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
-import { PR_CREATION_DEFAULTS_SETTING_ID } from './commit-message-ai-search'
+import {
+  getHostedReviewCreationDefaultsSearchEntry,
+  PR_CREATION_DEFAULTS_SETTING_ID
+} from './commit-message-ai-search'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 
 type HostedReviewDefaultKey = keyof NonNullable<SourceControlAiSettings['prCreationDefaults']>
-
-const KEYWORDS = [
-  'hosted review',
-  'pull request',
-  'merge request',
-  'pr',
-  'draft',
-  'template',
-  'generate',
-  'open'
-]
 
 function getHostedReviewDefaultRows(t: Translate = translate): {
   key: HostedReviewDefaultKey
@@ -70,16 +65,23 @@ function getHostedReviewDefaultRows(t: Translate = translate): {
 }
 
 export function HostedReviewCreationDefaults({
-  prDefaults,
-  onPrDefaultChange
+  config,
+  writeSourceControlAiSettings
 }: {
-  prDefaults: NonNullable<SourceControlAiSettings['prCreationDefaults']>
-  onPrDefaultChange: (key: HostedReviewDefaultKey, value: boolean) => void
-}): React.JSX.Element {
+  config: SourceControlAiSettings
+  writeSourceControlAiSettings: (patch: SourceControlAiSettingsPatch) => Promise<void>
+}): React.JSX.Element | null {
   const t = useTranslate()
+  if (!config.enabled) {
+    return null
+  }
+  const onPrDefaultChange = (key: HostedReviewDefaultKey, value: boolean): void => {
+    void writeSourceControlAiSettings((current) => ({
+      prCreationDefaults: { ...current.prCreationDefaults, [key]: value }
+    }))
+  }
   return (
     <SearchableSetting
-      key="pr-creation-defaults"
       id={PR_CREATION_DEFAULTS_SETTING_ID}
       title={t(
         'auto.components.settings.CommitMessageAiPane.2dafc7646e',
@@ -89,32 +91,30 @@ export function HostedReviewCreationDefaults({
         'auto.components.settings.CommitMessageAiPane.e9d46a544d',
         'Defaults used when the hosted-review composer opens.'
       )}
-      keywords={KEYWORDS}
-      className="space-y-3 py-3"
+      keywords={getHostedReviewCreationDefaultsSearchEntry().keywords}
+      className="space-y-1"
     >
-      <div className="space-y-0.5">
-        <Label>
-          {t(
-            'auto.components.settings.CommitMessageAiPane.2dafc7646e',
-            'Hosted-review creation defaults'
-          )}
-        </Label>
-        <p className="text-xs text-muted-foreground">
-          {t(
-            'auto.components.settings.CommitMessageAiPane.347094560b',
-            'Used by repositories that inherit global hosted-review defaults.'
-          )}
-        </p>
-      </div>
-      <div className="divide-y divide-border border-t border-border">
+      <SettingsGroupHeader
+        title={t(
+          'auto.components.settings.CommitMessageAiPane.2dafc7646e',
+          'Hosted-review creation defaults'
+        )}
+        description={t(
+          'auto.components.settings.CommitMessageAiPane.347094560b',
+          'Used by repositories that inherit global hosted-review defaults.'
+        )}
+      />
+      <div className="divide-y divide-border">
         {getHostedReviewDefaultRows(t).map((row) => (
           <label key={row.key} className="flex items-start justify-between gap-4 py-2.5">
             <span className="space-y-0.5">
-              <span className="block text-xs font-medium text-foreground">{row.label}</span>
-              <span className="block text-[11px] text-muted-foreground">{row.description}</span>
+              <span className="block text-footnote text-foreground">{row.label}</span>
+              <span className="block text-settings-detail text-muted-foreground">
+                {row.description}
+              </span>
             </span>
             <Checkbox
-              checked={prDefaults[row.key] === true}
+              checked={config.prCreationDefaults?.[row.key] === true}
               onCheckedChange={(next) => onPrDefaultChange(row.key, next === true)}
               className="mt-0.5"
             />

@@ -2,7 +2,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import { AppearanceChatSection } from '../appearance/chat/AppearanceChatSection'
 import { ChatBehaviorSetting } from './ChatBehaviorSetting'
 import { ChatNamingSetting } from './ChatNamingSetting'
-import { NativeChatInlineVisualsSetting } from './NativeChatInlineVisualsSetting'
 import { SettingsSection } from '../section-layout/SettingsSection'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { matchesSettingsSearch, type SettingsSearchEntry } from '../search/settings-search'
@@ -41,15 +40,13 @@ export function ChatAppearanceSettingsSection({
       title={t('settings.tabs.chatStyle', 'Chat appearance')}
       searchEntries={searchEntries}
     >
-      <SettingsGroup id="chat-appearance">
-        <AppearanceChatSection
-          settings={settings}
-          updateSettings={updateSettings}
-          fontSuggestions={fontSuggestions}
-          onRequestFontSuggestions={onRequestFontSuggestions}
-          forceVisiblePrimary={query.trim() === ''}
-        />
-      </SettingsGroup>
+      <AppearanceChatSection
+        settings={settings}
+        updateSettings={updateSettings}
+        fontSuggestions={fontSuggestions}
+        onRequestFontSuggestions={onRequestFontSuggestions}
+        forceVisiblePrimary={query.trim() === ''}
+      />
     </SettingsSection>
   )
 }
@@ -139,14 +136,8 @@ export function ChatSettingsSection({
               { title: getChatTurnActivityTitle(t) }
             ])}
           />
-          {showDesktopOnlySettings ? (
-            <NativeChatInlineVisualsSetting
-              settings={settings}
-              updateSettings={updateSettings}
-              forceVisible={matchesSettingsSearch(query, [{ title }])}
-            />
-          ) : null}
           <ChatBehaviorSetting
+            showDesktopOnlySettings={showDesktopOnlySettings}
             settings={settings}
             updateSettings={updateSettings}
             hostScope={hostScope}

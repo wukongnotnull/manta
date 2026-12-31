@@ -1,11 +1,15 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { useRuntimeStatusByEnvironmentId } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useAppStore } from '../../../store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { matchesSettingsSearch } from '../search/settings-search'
-import { getCachedBrowserPaneSearchEntries } from './browser-pane-search'
+import {
+  getBrowserPaneSearchEntry,
+  type BrowserPaneSearchEntryKey,
+  type BrowserSettingsSection
+} from './browser-pane-search'
 import { getBrowserLinkRoutingDescription } from './routing/browser-link-routing-copy'
 import { getBrowserUsePaneSearchEntries } from './use/browser-use-search'
 import { BrowserHomePageSetting } from './BrowserHomePageSetting'
@@ -24,7 +28,6 @@ import { BrowserUserAgentSetting } from './BrowserUserAgentSetting'
 import { BrowserSitePermissionsSetting } from './BrowserSitePermissionsSetting'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { BrowserSessionCookiesSection } from './profiles/BrowserSessionCookiesSection'
-import { cancelBrowserSessionCookieScrollFrames } from './profiles/browser-session-cookie-scroll-frames'
 import { BrowserNewProfileDialog } from './profiles/BrowserNewProfileDialog'
 import { BrowserExtensionsSection } from './extensions/BrowserExtensionsSection'
 import { getBrowserExtensionsSearchEntry } from './extensions/browser-extensions-search'
@@ -51,20 +54,21 @@ import {
   resolveAvailableBrowserSessionHostId
 } from './profiles/browser-session-host-selection'
 import { getDefaultBrowserProfileForHost } from '@/store/slices/browser/hosts/browser-host-state'
-import { motionSafeScrollBehavior } from '@/hooks/theme/usePrefersReducedMotion'
 import { appStoreActions } from '@/store/actions'
 
 type BrowserPaneProps = {
+  section: BrowserSettingsSection
   settings: GlobalSettings
   updateSettings: (updates: Partial<GlobalSettings>) => void
   onOpenComputerUse?: () => void
 }
 
 export function BrowserPane({
+  section,
   settings,
   updateSettings,
   onOpenComputerUse
-}: BrowserPaneProps): React.JSX.Element {
+}: BrowserPaneProps): React.JSX.Element | null {
   const t = useTranslate()
   const languageRevision = useUiLanguageRevision()
   const searchQuery = useAppStoreKey('settingsSearchQuery')
@@ -89,7 +93,6 @@ export function BrowserPane({
     createBrowserHomePageDraftState(persistedHomePageDraft)
   )
   const [newProfileDialogOpen, setNewProfileDialogOpen] = useState(false)
-  const sessionCookieScrollFrameIdsRef = useRef<number[]>([])
   const resolvedHomePageDraftState = resolveBrowserHomePageDraftState(
     homePageDraftState,
     persistedHomePageDraft
@@ -103,31 +106,25 @@ export function BrowserPane({
     setHomePageDraftState((current) => ({ ...current, value }))
   }
 
-  const setBrowserPaneRootNode = useCallback((node: HTMLDivElement | null) => {
-    if (node !== null) {
-      return
-    }
-    cancelBrowserSessionCookieScrollFrames(sessionCookieScrollFrameIdsRef)
-  }, [])
-
   const selectedSearchEngine = browserDefaultSearchEngine ?? 'google'
 
-  const browserSearchEntries = getCachedBrowserPaneSearchEntries()
-  const showHomePage = matchesSettingsSearch(searchQuery, [browserSearchEntries[0]])
-  const showSearchEngine = matchesSettingsSearch(searchQuery, [browserSearchEntries[1]])
-  const showDefaultZoom = matchesSettingsSearch(searchQuery, [browserSearchEntries[2]])
-  const showLinkRouting = matchesSettingsSearch(searchQuery, [browserSearchEntries[3]])
-  const showLinkRoutingModifier = matchesSettingsSearch(searchQuery, [browserSearchEntries[4]])
-  const showTerminalLinkActions = matchesSettingsSearch(searchQuery, [browserSearchEntries[5]])
-  const showLocalhostLabels = matchesSettingsSearch(searchQuery, [browserSearchEntries[6]])
-  const showCookies = matchesSettingsSearch(searchQuery, [browserSearchEntries[7]])
-  const showClientHostedRemote = matchesSettingsSearch(searchQuery, [browserSearchEntries[8]])
-  const showSshWorkspaceRouting = matchesSettingsSearch(searchQuery, [browserSearchEntries[9]])
-  const showUserAgent = matchesSettingsSearch(searchQuery, [browserSearchEntries[10]])
-  const showSitePermissions = matchesSettingsSearch(searchQuery, [browserSearchEntries[11]])
-  const showProfileScope = matchesSettingsSearch(searchQuery, [browserSearchEntries[12]])
-  const showLinkRoutingBackground = matchesSettingsSearch(searchQuery, [browserSearchEntries[13]])
-  const showLinkPlacement = matchesSettingsSearch(searchQuery, [browserSearchEntries[14]])
+  const matchesEntry = (key: BrowserPaneSearchEntryKey) =>
+    matchesSettingsSearch(searchQuery, getBrowserPaneSearchEntry(key))
+  const showHomePage = matchesEntry('homePage')
+  const showSearchEngine = matchesEntry('searchEngine')
+  const showDefaultZoom = matchesEntry('defaultZoom')
+  const showLinkRouting = matchesEntry('linkRouting')
+  const showLinkRoutingModifier = matchesEntry('linkRoutingModifier')
+  const showTerminalLinkActions = matchesEntry('terminalLinkActions')
+  const showLocalhostLabels = matchesEntry('localhostLabels')
+  const showCookies = matchesEntry('sessionCookies')
+  const showClientHostedRemote = matchesEntry('clientHostedRemote')
+  const showSshWorkspaceRouting = matchesEntry('sshWorkspaceRouting')
+  const showUserAgent = matchesEntry('userAgent')
+  const showSitePermissions = matchesEntry('sitePermissions')
+  const showProfileScope = matchesEntry('profileScope')
+  const showLinkRoutingBackground = matchesEntry('linkRoutingBackground')
+  const showLinkPlacement = matchesEntry('linkPlacement')
   const showPasswords = matchesSettingsSearch(searchQuery, [getBrowserPasswordsSearchEntry(t)])
   // Browser tabs run in this desktop app; the web client has none to free.
   const showMemorySaver =
@@ -200,34 +197,12 @@ export function BrowserPane({
     [setBrowserSessionHostId]
   )
 
-  const requestSessionCookieScrollFrame = (callback: FrameRequestCallback): void => {
-    let completed = false
-    let frameId: number | undefined
-    frameId = requestAnimationFrame((timestamp) => {
-      completed = true
-      if (frameId !== undefined) {
-        sessionCookieScrollFrameIdsRef.current = sessionCookieScrollFrameIdsRef.current.filter(
-          (pendingFrameId) => pendingFrameId !== frameId
-        )
-      }
-      callback(timestamp)
-    })
-    if (!completed) {
-      sessionCookieScrollFrameIdsRef.current.push(frameId)
-    }
-  }
-
-  const scrollToSessionCookies = (): void => {
-    cancelBrowserSessionCookieScrollFrames(sessionCookieScrollFrameIdsRef)
-    useAppStore.getState().setSettingsSearchQuery('')
-    requestSessionCookieScrollFrame(() => {
-      requestSessionCookieScrollFrame(() => {
-        const el = document.getElementById('browser-session-cookies')
-        if (!el) {
-          return
-        }
-        el.scrollIntoView({ behavior: motionSafeScrollBehavior(), block: 'start' })
-      })
+  const openProfiles = (): void => {
+    appStoreActions.setSettingsSearchQuery('')
+    appStoreActions.openSettingsTarget({
+      pane: 'browser-profiles',
+      repoId: null,
+      sectionId: 'browser-session-cookies'
     })
   }
 
@@ -239,29 +214,139 @@ export function BrowserPane({
     matchesSettingsSearch(searchQuery, [getBrowserExtensionsSearchEntry()]) &&
     selectedBrowserSessionHostId === LOCAL_EXECUTION_HOST_ID
 
-  return (
-    <div ref={setBrowserPaneRootNode} className="space-y-10">
-      {showBrowserUse ? (
-        <SettingsGroup>
-          <BrowserUseSetup
-            hostId={selectedBrowserSessionHostId}
-            onConfigureMoreBrowsers={scrollToSessionCookies}
-            onOpenComputerUse={onOpenComputerUse}
-          />
-        </SettingsGroup>
-      ) : null}
+  if (section === 'browser-agent') {
+    return showBrowserUse ? (
+      <SettingsGroup>
+        <BrowserUseSetup
+          hostId={selectedBrowserSessionHostId}
+          onConfigureMoreBrowsers={openProfiles}
+          onOpenComputerUse={onOpenComputerUse}
+        />
+      </SettingsGroup>
+    ) : null
+  }
 
-      {showHomePage ||
-      showSearchEngine ||
-      showDefaultZoom ||
-      showMemorySaver ||
-      showUserAgent ||
-      showSitePermissions ||
-      showLinkRouting ||
-      showLinkRoutingModifier ||
-      showLinkRoutingBackground ||
-      showLinkPlacement ? (
-        <SettingsGroup>
+  if (section === 'browser-links') {
+    return (
+      <>
+        {showLinkRouting ||
+        showLinkRoutingModifier ||
+        showLinkRoutingBackground ||
+        showLinkPlacement ? (
+          <SettingsGroup title={t('settings.content.openLinks', 'Opening web links')}>
+            <BrowserLinkRoutingGroup
+              settings={settings}
+              linkRoutingDescription={linkRoutingDescription}
+              isMac={isMac}
+              updateSettings={updateSettings}
+              showLinkRouting={showLinkRouting}
+              showModifier={showLinkRoutingModifier}
+              showBackground={showLinkRoutingBackground}
+              showPlacement={showLinkPlacement}
+            />
+          </SettingsGroup>
+        ) : null}
+
+        {showTerminalLinkActions ? (
+          <BrowserTerminalLinkActionsSetting
+            settings={settings}
+            isMac={isMac}
+            updateSettings={updateSettings}
+          />
+        ) : null}
+
+        {showClientHostedRemote || showSshWorkspaceRouting ? (
+          <SettingsGroup
+            id="browser-remote-browsing"
+            title={t('settings.browser.remoteBrowsing.heading', 'Remote browsing')}
+            description={t(
+              'settings.browser.remoteBrowsing.headingDescription',
+              'Choose where remote workspace pages render.'
+            )}
+          >
+            {showClientHostedRemote ? (
+              <BrowserClientHostedRemoteSetting
+                settings={settings}
+                updateSettings={updateSettings}
+              />
+            ) : null}
+
+            {showSshWorkspaceRouting ? (
+              <BrowserSshWorkspaceRoutingSetting
+                settings={settings}
+                updateSettings={updateSettings}
+              />
+            ) : null}
+          </SettingsGroup>
+        ) : null}
+      </>
+    )
+  }
+
+  if (section === 'browser-profiles') {
+    return (
+      <>
+        {showProfileScope || showCookies ? (
+          <SettingsGroup title={t('settings.content.profilesAndCookies', 'Profiles & cookies')}>
+            {showProfileScope ? (
+              <BrowserProfileScopeSetting settings={settings} updateSettings={updateSettings} />
+            ) : null}
+            {showCookies ? (
+              <BrowserSessionCookiesSection
+                defaultProfile={defaultProfile}
+                nonDefaultProfiles={nonDefaultProfiles}
+                detectedBrowsers={detectedBrowsers}
+                importState={browserSessionImportState}
+                hostOptions={browserSessionHostOptions}
+                selectedHostId={selectedBrowserSessionHostId}
+                activeProfileId={activeBrowserSessionProfileId}
+                onAddProfile={() => setNewProfileDialogOpen(true)}
+                onSelectHost={selectBrowserSessionHost}
+                onSelectDefaultProfile={() => setDefaultBrowserSessionProfileId(null)}
+                onSelectProfile={setDefaultBrowserSessionProfileId}
+                suggestSignInImport={settings.browserSuggestSignInImport !== false}
+                onToggleSuggestSignInImport={() =>
+                  updateSettings({
+                    browserSuggestSignInImport: settings.browserSuggestSignInImport === false
+                  })
+                }
+              />
+            ) : null}
+          </SettingsGroup>
+        ) : null}
+        {/* The vault lives on this computer only, so it follows the local host's profiles. */}
+        {showPasswordsSection ? (
+          <SettingsGroup>
+            <BrowserPasswordsSection
+              browserProfileId={activeBrowserSessionProfileId}
+              profileLabel={activeBrowserSessionProfileLabel}
+              settings={settings}
+              updateSettings={updateSettings}
+            />
+          </SettingsGroup>
+        ) : null}
+        {showExtensions ? (
+          <SettingsGroup>
+            <BrowserExtensionsSection
+              profileId={activeBrowserSessionProfileId}
+              profileLabel={activeBrowserSessionProfileLabel}
+              settings={settings}
+              updateSettings={updateSettings}
+            />
+          </SettingsGroup>
+        ) : null}
+        <BrowserNewProfileDialog
+          open={newProfileDialogOpen}
+          onOpenChange={setNewProfileDialogOpen}
+        />
+      </>
+    )
+  }
+
+  return (
+    <>
+      {showHomePage || showSearchEngine || showDefaultZoom || showLocalhostLabels ? (
+        <SettingsGroup title={t('settings.content.pageDefaults', 'Page defaults')}>
           {showHomePage ? (
             <BrowserHomePageSetting
               value={homePageDraft}
@@ -289,6 +374,16 @@ export function BrowserPane({
             />
           ) : null}
 
+          {showLocalhostLabels ? (
+            <BrowserLocalhostWorktreeLabelsSetting
+              settings={settings}
+              updateSettings={updateSettings}
+            />
+          ) : null}
+        </SettingsGroup>
+      ) : null}
+      {showMemorySaver || showUserAgent || showSitePermissions ? (
+        <SettingsGroup title={t('settings.content.siteSettings', 'Performance & site settings')}>
           {showMemorySaver ? (
             <BrowserMemorySaverSetting settings={settings} updateSettings={updateSettings} />
           ) : null}
@@ -296,111 +391,8 @@ export function BrowserPane({
           {showUserAgent ? <BrowserUserAgentSetting /> : null}
 
           {showSitePermissions ? <BrowserSitePermissionsSetting /> : null}
-
-          <BrowserLinkRoutingGroup
-            settings={settings}
-            linkRoutingDescription={linkRoutingDescription}
-            isMac={isMac}
-            updateSettings={updateSettings}
-            showLinkRouting={showLinkRouting}
-            showModifier={showLinkRoutingModifier}
-            showBackground={showLinkRoutingBackground}
-            showPlacement={showLinkPlacement}
-          />
         </SettingsGroup>
       ) : null}
-
-      {showTerminalLinkActions ? (
-        <BrowserTerminalLinkActionsSetting
-          settings={settings}
-          isMac={isMac}
-          updateSettings={updateSettings}
-        />
-      ) : null}
-
-      {showLocalhostLabels || showProfileScope ? (
-        <SettingsGroup>
-          {showLocalhostLabels ? (
-            <BrowserLocalhostWorktreeLabelsSetting
-              settings={settings}
-              updateSettings={updateSettings}
-            />
-          ) : null}
-
-          {showProfileScope ? (
-            <BrowserProfileScopeSetting settings={settings} updateSettings={updateSettings} />
-          ) : null}
-        </SettingsGroup>
-      ) : null}
-
-      {showClientHostedRemote || showSshWorkspaceRouting ? (
-        <SettingsGroup
-          title={t('settings.browser.remoteBrowsing.heading', 'Remote browsing')}
-          description={t(
-            'settings.browser.remoteBrowsing.headingDescription',
-            'Choose where remote workspace pages render.'
-          )}
-        >
-          {showClientHostedRemote ? (
-            <BrowserClientHostedRemoteSetting settings={settings} updateSettings={updateSettings} />
-          ) : null}
-
-          {showSshWorkspaceRouting ? (
-            <BrowserSshWorkspaceRoutingSetting
-              settings={settings}
-              updateSettings={updateSettings}
-            />
-          ) : null}
-        </SettingsGroup>
-      ) : null}
-
-      {showCookies || showPasswordsSection || showExtensions ? (
-        <SettingsGroup>
-          {showCookies ? (
-            <BrowserSessionCookiesSection
-              defaultProfile={defaultProfile}
-              nonDefaultProfiles={nonDefaultProfiles}
-              detectedBrowsers={detectedBrowsers}
-              importState={browserSessionImportState}
-              hostOptions={browserSessionHostOptions}
-              selectedHostId={selectedBrowserSessionHostId}
-              activeProfileId={activeBrowserSessionProfileId}
-              onAddProfile={() => setNewProfileDialogOpen(true)}
-              onSelectHost={selectBrowserSessionHost}
-              onSelectDefaultProfile={() => setDefaultBrowserSessionProfileId(null)}
-              onSelectProfile={setDefaultBrowserSessionProfileId}
-              suggestSignInImport={settings.browserSuggestSignInImport !== false}
-              onToggleSuggestSignInImport={() =>
-                updateSettings({
-                  browserSuggestSignInImport: settings.browserSuggestSignInImport === false
-                })
-              }
-            />
-          ) : null}
-
-          {/* The vault lives on this computer only, so it follows the local host's profiles. */}
-          {showPasswordsSection ? (
-            <BrowserPasswordsSection
-              browserProfileId={activeBrowserSessionProfileId}
-              profileLabel={activeBrowserSessionProfileLabel}
-              settings={settings}
-              updateSettings={updateSettings}
-            />
-          ) : null}
-
-          {/* Why local only: release 1 runs extensions in this computer's browser profiles. */}
-          {showExtensions ? (
-            <BrowserExtensionsSection
-              profileId={activeBrowserSessionProfileId}
-              profileLabel={activeBrowserSessionProfileLabel}
-              settings={settings}
-              updateSettings={updateSettings}
-            />
-          ) : null}
-        </SettingsGroup>
-      ) : null}
-
-      <BrowserNewProfileDialog open={newProfileDialogOpen} onOpenChange={setNewProfileDialogOpen} />
-    </div>
+    </>
   )
 }

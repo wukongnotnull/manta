@@ -99,7 +99,7 @@ describe('settings search section gates', () => {
 
   describe('CommitMessageAiPane', () => {
     it.each(['en', 'zh-Hant'] as const)(
-      'matches English aliases in %s UI for AI actions, hosted-review defaults, and custom command',
+      'matches English aliases in %s UI for AI actions and custom command',
       async (locale) => {
         await setLanguage(locale)
         const settings = createSettings()
@@ -110,18 +110,6 @@ describe('settings search section gates', () => {
             <CommitMessageAiPane settings={settings} updateSettings={noopUpdateSettings} />
           )
           expect(container.querySelector('[role="switch"]'), `query="${query}"`).not.toBeNull()
-          unmount()
-        }
-
-        for (const query of ['pull request', 'pr', 'draft', 'template', 'merge request']) {
-          useAppStore.setState({ settingsSearchQuery: query })
-          const { container, unmount } = renderWithI18n(
-            <CommitMessageAiPane settings={settings} updateSettings={noopUpdateSettings} />
-          )
-          expect(
-            container.querySelector('#source-control-pr-creation-defaults'),
-            `query="${query}"`
-          ).not.toBeNull()
           unmount()
         }
 
@@ -150,29 +138,12 @@ describe('settings search section gates', () => {
       expect(aiView.container.querySelector('[role="switch"]')).not.toBeNull()
       aiView.unmount()
 
-      useAppStore.setState({ settingsSearchQuery: '' })
-      for (const query of ['草稿', '範本', '合併請求', '託管審查建立預設值']) {
-        const prView = renderWithI18n(
-          <CommitMessageAiPane
-            settings={settings}
-            updateSettings={noopUpdateSettings}
-            settingsSearchQuery={query}
-          />
-        )
-        expect(
-          prView.container.querySelector('#source-control-pr-creation-defaults'),
-          `query="${query}"`
-        ).not.toBeNull()
-        prView.unmount()
-      }
-
       useAppStore.setState({ settingsSearchQuery: 'zzzz-no-match-999' })
       const emptyView = renderWithI18n(
         <CommitMessageAiPane settings={settings} updateSettings={noopUpdateSettings} />
       )
       expect(emptyView.container.querySelector('[role="switch"]')).toBeNull()
       expect(emptyView.container.querySelector('#source-control-ai-custom-command')).toBeNull()
-      expect(emptyView.container.querySelector('#source-control-pr-creation-defaults')).toBeNull()
       emptyView.unmount()
     })
   })

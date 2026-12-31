@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { Info } from '@phosphor-icons/react'
 import { SourceControlTextActionAgentPicker } from './text-actions/SourceControlTextActionAgentPicker'
 import type { SourceControlAiModelEdits } from '../../../../../shared/source-control/ai/settings/source-control-ai-action-model-edits'
 import type {
@@ -25,6 +26,7 @@ import { SourceControlActionVariableChips } from '../../source-control/SourceCon
 import { Button } from '../../ui/button'
 import { Input } from '../../ui/input'
 import { Label } from '../../ui/label'
+import { Popover, PopoverContent, PopoverTrigger } from '../../ui/popover'
 import type { ActionRecipeDraftValue } from './source-control-ai-action-recipe-draft'
 import {
   getActionDescriptions,
@@ -131,9 +133,12 @@ export function SourceControlActionRecipeRow<ActionId extends AiActionId>({
   const agentArgsPlaceholder =
     (!selectedAgent && defaultAgentArgsPlaceholder) || SOURCE_CONTROL_AGENT_ARGS_PLACEHOLDER
   const agentWarningText = getSourceControlActionAgentWarningText(actionId, selectedAgent, t)
+  const defaultAgentHint = !selectedAgent && defaultAgentSupportText
   const agentSupportText =
-    (!selectedAgent && defaultAgentSupportText) ||
-    getSourceControlActionAgentSupportText(actionId, t)
+    !defaultAgentHint && !agentWarningText
+      ? getSourceControlActionAgentSupportText(actionId, t)
+      : null
+  const supportLabel = t('settings.content.supportedAgents', 'Supported agents')
 
   return (
     <div
@@ -143,11 +148,39 @@ export function SourceControlActionRecipeRow<ActionId extends AiActionId>({
     >
       <div className="flex flex-col gap-3 @min-[480px]/recipe:flex-row @min-[480px]/recipe:items-start @min-[480px]/recipe:justify-between">
         <div className="min-w-0 space-y-0.5">
-          <p className="text-xs font-medium text-foreground">{getActionLabel(actionId, t)}</p>
-          <p className="text-[11px] text-muted-foreground">{getActionDescriptions()[actionId]}</p>
+          <div className="flex items-center gap-1">
+            <h4 className="text-footnote font-medium text-foreground">
+              {getActionLabel(actionId, t)}
+            </h4>
+            {agentSupportText ? (
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="muted-field-icon"
+                    size="icon-xs"
+                    className="size-5"
+                    aria-label={supportLabel}
+                  >
+                    <Info aria-hidden className="size-3.5" />
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent
+                  align="start"
+                  aria-label={supportLabel}
+                  className="w-80 max-w-[calc(100vw-2rem)]"
+                >
+                  <p className="p-3 text-settings-detail">{agentSupportText}</p>
+                </PopoverContent>
+              </Popover>
+            ) : null}
+          </div>
+          <p className="text-settings-detail text-muted-foreground">
+            {getActionDescriptions()[actionId]}
+          </p>
           {actionId === 'commitMessage' ? (
             // The global Commit message model is also the other text actions' fallback.
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-settings-detail text-muted-foreground">
               {t(
                 'auto.components.settings.source.control.action.recipe.options.commitMessageSharedModel',
                 'Pull request details, Branch name and Chat name inherit this model when set to “Same as default”.'
@@ -202,9 +235,9 @@ export function SourceControlActionRecipeRow<ActionId extends AiActionId>({
             />
           )}
           {agentWarningText ? (
-            <p className="text-[11px] text-destructive">{agentWarningText}</p>
-          ) : agentSupportText ? (
-            <p className="text-[11px] text-muted-foreground">{agentSupportText}</p>
+            <p className="text-settings-detail text-destructive">{agentWarningText}</p>
+          ) : defaultAgentHint ? (
+            <p className="text-settings-detail text-muted-foreground">{defaultAgentHint}</p>
           ) : null}
         </div>
       </div>
@@ -250,7 +283,7 @@ export function SourceControlActionRecipeRow<ActionId extends AiActionId>({
       <div className="mt-3 space-y-2">
         {repoOverrideNote}
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-settings-detail text-muted-foreground">
             {templateDirty
               ? t(
                   'auto.components.settings.SourceControlAiActionRecipeDefaults.817128d94e',

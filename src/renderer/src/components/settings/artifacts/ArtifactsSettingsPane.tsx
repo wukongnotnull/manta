@@ -1,3 +1,4 @@
+import { SettingsInstructions } from '../section-layout/SettingsInstructions'
 import { Files } from '@phosphor-icons/react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
@@ -150,8 +151,8 @@ export function ArtifactsSettingsPane({
   ]
 
   return (
-    <div className="space-y-10">
-      <SettingsGroup>
+    <div className="space-y-6">
+      <SettingsGroup title={t('settings.content.publicLinks', 'Public links')}>
         <SettingsSwitchRow
           label={t(
             'auto.components.settings.artifacts.allowPublishing',
@@ -203,54 +204,37 @@ export function ArtifactsSettingsPane({
             <OrcaSignInWaitNotice className="basis-full" />
           </section>
         ) : null}
-      </SettingsGroup>
-      <SettingsGroup
-        title={t('auto.components.settings.artifacts.howToTitle', 'How to use Artifacts')}
-        description={
-          teamBlocked || (!sharingEnabled && !showEnableInstructions)
-            ? undefined
-            : sharingEnabled
-              ? t(
-                  'auto.components.settings.artifacts.howToDescription',
-                  'Publish HTML or Markdown files as public links, then share them with your team.'
-                )
-              : t(
-                  'auto.components.settings.artifacts.howToDescriptionDisabled',
-                  'Enable artifact sharing above to publish HTML or Markdown files as public links.'
-                )
-        }
-        bodyClassName="py-4"
-      >
-        <div className="space-y-4">
-          {!teamBlocked && (
-            <ol className="space-y-3">
-              {howToSteps.map((step, index) => (
-                <li key={step.key} className="flex items-start gap-3">
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border/60 bg-muted/30 text-[11px] font-semibold text-muted-foreground">
-                    {index + 1}
-                  </span>
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <p className="text-sm font-medium">{step.title}</p>
-                    <p className="text-xs leading-relaxed text-muted-foreground">
-                      {step.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+        <SettingsNavigationRow
+          icon={<Files className="size-4" />}
+          title={t('auto.components.settings.artifacts.7b2b114099', 'Open artifacts')}
+          description={t(
+            'auto.components.settings.artifacts.openArtifactsDescriptionV2',
+            'Preview, copy, and manage links shared through your account.'
           )}
-
-          <SettingsNavigationRow
-            icon={<Files className="size-4" />}
-            title={t('auto.components.settings.artifacts.7b2b114099', 'Open artifacts')}
-            description={t(
-              'auto.components.settings.artifacts.openArtifactsDescriptionV2',
-              'Preview, copy, and manage links shared through your account.'
-            )}
-            onClick={openArtifactsPage}
-          />
-        </div>
+          onClick={openArtifactsPage}
+        />
       </SettingsGroup>
+      {!teamBlocked ? (
+        <SettingsGroup
+          title={t('auto.components.settings.artifacts.howToTitle', 'How to use Artifacts')}
+          description={
+            !sharingEnabled && !showEnableInstructions
+              ? undefined
+              : sharingEnabled
+                ? t(
+                    'auto.components.settings.artifacts.howToDescription',
+                    'Publish HTML or Markdown files as public links, then share them with your team.'
+                  )
+                : t(
+                    'auto.components.settings.artifacts.howToDescriptionDisabled',
+                    'Enable artifact sharing above to publish HTML or Markdown files as public links.'
+                  )
+          }
+          bodyClassName="pt-3"
+        >
+          <SettingsInstructions steps={howToSteps} />
+        </SettingsGroup>
+      ) : null}
     </div>
   )
 }

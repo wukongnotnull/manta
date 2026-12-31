@@ -10,6 +10,7 @@ import {
 } from './AppearanceInterfaceSection'
 import { AppearanceWindowSidebarSection } from './AppearanceWindowSidebarSection'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
+import { AppearanceStatusBarSection } from './AppearanceStatusBarSection'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { matchesSettingsSearch } from '../search/settings-search'
 import { useAppStore } from '../../../store/index'
@@ -31,7 +32,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
 
 type AppearancePaneProps = {
-  section: 'appearance' | 'appearance-fonts' | 'appearance-window'
+  section: 'appearance' | 'appearance-fonts' | 'appearance-window' | 'appearance-status'
   settings: GlobalSettings
   updateSettings: (updates: Partial<GlobalSettings>) => void
   applyTheme: (theme: 'system' | 'dark' | 'light') => void
@@ -65,7 +66,7 @@ export function AppearancePane({
     : undefined
 
   useLayoutEffect(() => {
-    if (!appearanceAccordionDeepLink || section !== 'appearance-window') {
+    if (!appearanceAccordionDeepLink || section !== 'appearance-status') {
       return
     }
     clearAppearanceAccordionDeepLink()
@@ -90,6 +91,9 @@ export function AppearancePane({
       </SettingsGroup>
     )
   }
+  if (section === 'appearance-status') {
+    return <AppearanceStatusBarSection />
+  }
   if (section === 'appearance-window') {
     return (
       <>
@@ -101,23 +105,19 @@ export function AppearancePane({
             supportsSystemTray={supportsSystemTray}
           />
         </SettingsGroup>
-        <SettingsGroup>
-          <AppearanceWindowSidebarSection
-            {...primary}
-            tilingWindowModeEntry={tilingWindowModeEntry}
-            worktreeCardStyleEntry={worktreeCardStyleEntry}
-            workspaceCardLayoutEntry={workspaceCardLayoutEntry}
-          />
-        </SettingsGroup>
+        <AppearanceWindowSidebarSection
+          {...primary}
+          tilingWindowModeEntry={tilingWindowModeEntry}
+          worktreeCardStyleEntry={worktreeCardStyleEntry}
+          workspaceCardLayoutEntry={workspaceCardLayoutEntry}
+        />
       </>
     )
   }
   const appIconMatches = matchesSettingsSearch(searchQuery, getAppIconEntries())
   return (
     <>
-      <SettingsGroup>
-        <AppearanceInterfaceSection {...primary} applyTheme={applyTheme} />
-      </SettingsGroup>
+      <AppearanceInterfaceSection {...primary} applyTheme={applyTheme} />
       {appIconMatches ? (
         <SettingsGroup>
           <SearchableSetting

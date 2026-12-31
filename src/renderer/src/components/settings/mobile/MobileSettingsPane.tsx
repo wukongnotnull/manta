@@ -40,7 +40,7 @@ export function MobileSettingsPane({
       : null
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       <SettingsGroup>
         <SearchableSetting
           title={t('auto.components.settings.MobileSettingsPane.e7a3ae8c4e', 'Mobile')}
@@ -80,7 +80,25 @@ export function MobileSettingsPane({
             <MobileRelayBetaNotice />
           </div>
         </SearchableSetting>
+      </SettingsGroup>
 
+      <SettingsGroup>
+        {remoteEnvironmentId !== null ? (
+          !hostScope.available ? (
+            <div className="py-4">
+              <SettingsHostScopeUnavailableNotice />
+            </div>
+          ) : (
+            <RemoteMobilePairingPane
+              key={remoteEnvironmentId}
+              environmentId={remoteEnvironmentId}
+            />
+          )
+        ) : (
+          <MobilePane />
+        )}
+      </SettingsGroup>
+      <SettingsGroup title={t('auto.components.settings.AppearancePane.dc29f3cc0d', 'Sidebar')}>
         <SearchableSetting
           title={t(
             'auto.components.settings.MobileSettingsPane.49089c92b3',
@@ -106,23 +124,6 @@ export function MobileSettingsPane({
             onChange={() => updateSettings({ showMobileButton: !showMobileButton })}
           />
         </SearchableSetting>
-      </SettingsGroup>
-
-      <SettingsGroup>
-        {remoteEnvironmentId !== null ? (
-          !hostScope.available ? (
-            <div className="py-4">
-              <SettingsHostScopeUnavailableNotice />
-            </div>
-          ) : (
-            <RemoteMobilePairingPane
-              key={remoteEnvironmentId}
-              environmentId={remoteEnvironmentId}
-            />
-          )
-        ) : (
-          <MobilePane />
-        )}
       </SettingsGroup>
     </div>
   )

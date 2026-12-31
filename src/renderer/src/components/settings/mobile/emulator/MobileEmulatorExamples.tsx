@@ -6,12 +6,6 @@ import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
 
-const EMULATOR_EXAMPLE_PROMPTS = [
-  'Using Orca CLI, attach to the active iPhone simulator, sign in with the test account, complete onboarding, and tell me where the flow feels confusing.',
-  'With Orca CLI, run through the mobile checkout flow from product search to confirmation, capture any broken screens, and summarize the exact step that fails.',
-  'Using Orca CLI, grant camera permission, scan a test QR code or inject a camera fixture, finish the account-linking flow, and report whether the app reaches the success state.'
-] as const
-
 async function copyPrompt(prompt: string): Promise<void> {
   try {
     await window.api.ui.writeClipboardText(prompt)
@@ -31,6 +25,20 @@ async function copyPrompt(prompt: string): Promise<void> {
 
 export function MobileEmulatorExamples(): React.JSX.Element {
   const t = useTranslate()
+  const examples = [
+    t(
+      'settings.content.emulatorExampleSetup',
+      'Use Manta CLI to sign in with a test account in the active emulator and review onboarding.'
+    ),
+    t(
+      'settings.content.emulatorExampleCheckout',
+      'Use Manta CLI to test mobile checkout from search to confirmation and capture any errors.'
+    ),
+    t(
+      'settings.content.emulatorExampleCamera',
+      'Use Manta CLI to scan a test QR code in the emulator and verify account linking.'
+    )
+  ]
   return (
     <div className="py-3">
       <div className="flex items-center gap-2">
@@ -49,9 +57,9 @@ export function MobileEmulatorExamples(): React.JSX.Element {
         )}
       </p>
       <ul className="mt-3 divide-y divide-border border-t border-border">
-        {EMULATOR_EXAMPLE_PROMPTS.map((prompt) => (
+        {examples.map((prompt) => (
           <li key={prompt} className="flex items-start gap-2 py-2">
-            <p className="flex-1 text-[11px] leading-relaxed text-foreground/90">
+            <p className="flex-1 text-settings-detail leading-relaxed text-foreground">
               {t('auto.components.settings.MobileEmulatorExamples.b525ff2b12', '"')}
               {prompt}
               {t('auto.components.settings.MobileEmulatorExamples.d151e25078', '"')}

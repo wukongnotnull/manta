@@ -5,12 +5,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../../../ui/tooltip'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 
-const EXAMPLE_PROMPTS: string[] = [
-  'Using Orca CLI, open https://github.com/notifications and click the first unread pull request.',
-  "Take a screenshot of my open Linear board with the Orca CLI and tell me what's blocked.",
-  'With Orca CLI, go to our staging app, log in (my cookies are imported), and verify the checkout flow works.'
-]
-
 async function handleCopyText(text: string, label: string): Promise<void> {
   try {
     await window.api.ui.writeClipboardText(text)
@@ -30,6 +24,20 @@ async function handleCopyText(text: string, label: string): Promise<void> {
 
 export function BrowserUseExamples(): React.JSX.Element {
   const t = useTranslate()
+  const examples = [
+    t(
+      'settings.content.browserExamplePr',
+      'Use Manta CLI to open my GitHub notifications and show the first unread pull request.'
+    ),
+    t(
+      'settings.content.browserExampleBoard',
+      'Use Manta CLI to capture the open Linear board and list blocked tasks.'
+    ),
+    t(
+      'settings.content.browserExampleCheckout',
+      'Use Manta CLI and my imported cookies to test checkout on the staging site.'
+    )
+  ]
   return (
     <div className="border-t border-border pt-4">
       <div className="flex items-center gap-2">
@@ -45,9 +53,9 @@ export function BrowserUseExamples(): React.JSX.Element {
         )}
       </p>
       <ul className="mt-3 divide-y divide-border border-t border-border">
-        {EXAMPLE_PROMPTS.map((prompt) => (
+        {examples.map((prompt) => (
           <li key={prompt} className="flex items-start gap-2 py-2">
-            <p className="min-w-0 flex-1 wrap-anywhere text-[11px] leading-relaxed text-foreground/90">
+            <p className="min-w-0 flex-1 wrap-anywhere text-settings-detail leading-relaxed text-foreground">
               {t('auto.components.settings.BrowserUseExamples.59722f31b4', '"')}
               {prompt}
               {t('auto.components.settings.BrowserUseExamples.b84807f228', '"')}

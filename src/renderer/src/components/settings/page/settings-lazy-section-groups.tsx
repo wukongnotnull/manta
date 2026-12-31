@@ -51,7 +51,7 @@ const SETUP_WORKFLOW_SECTIONS = new Set([
   'workspace-cleanup'
 ])
 
-const GIT_TASK_SECTIONS = new Set(['git', 'tasks'])
+const GIT_TASK_SECTIONS = new Set(['git', 'git-reviews', 'git-ai', 'tasks'])
 
 const INTERFACE_PRIMARY_SECTIONS = new Set([
   'terminal',
@@ -59,6 +59,9 @@ const INTERFACE_PRIMARY_SECTIONS = new Set([
   'terminal-advanced',
   'quick-commands',
   'browser',
+  'browser-links',
+  'browser-profiles',
+  'browser-agent',
   'mobile-emulator',
   'floating-workspace'
 ])
@@ -66,6 +69,7 @@ const INTERFACE_PRIMARY_SECTIONS = new Set([
 const INTERFACE_SECONDARY_SECTIONS = new Set([
   'appearance',
   'appearance-window',
+  'appearance-status',
   'appearance-fonts',
   'chat-style',
   'terminal-appearance',

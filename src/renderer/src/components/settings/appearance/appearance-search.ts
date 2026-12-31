@@ -284,7 +284,6 @@ export function getWindowSearchEntries(
     ...getTitlebarEntries(),
     ...(options.showTilingWindowMode ? [getTilingWindowModeEntry()] : []),
     ...getReduceVisualEffectsEntries(),
-    ...getStatusBarEntries(),
     ...getSidebarEntries(),
     ...(options.showWorkspaceCardLayout ? [getWorkspaceCardLayoutEntry()] : []),
     ...getSystemTrayEntries(options),

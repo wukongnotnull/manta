@@ -160,7 +160,7 @@ export function GeneralEditorSettingsSection({
         <EditorInsertFinalNewlineSetting settings={settings} updateSettings={updateSettings} />
         <EditorEndOfLineSetting settings={settings} updateSettings={updateSettings} />
       </SettingsGroup>
-      <SettingsGroup title={t('settings.general.editorGroups.editor', 'Editor')}>
+      <SettingsGroup title={t('settings.content.typography', 'Typography')}>
         <EditorFontFamilySetting
           settings={settings}
           updateSettings={updateSettings}
@@ -168,9 +168,10 @@ export function GeneralEditorSettingsSection({
           onRequestFontSuggestions={onRequestFontSuggestions}
         />
         <EditorTypographySettings settings={settings} updateSettings={updateSettings} />
+      </SettingsGroup>
+      <SettingsGroup title={t('settings.general.editorGroups.editor', 'Editor')}>
         <EditorKeybindingsSetting settings={settings} updateSettings={updateSettings} />
         <EditorWordWrapSetting settings={settings} updateSettings={updateSettings} />
-        <EditorJsonSchemasSetting settings={settings} updateSettings={updateSettings} />
         <SearchableSetting
           id={GENERAL_SETTING_ANCHORS.minimap}
           title={t('auto.components.settings.GeneralEditorSettingsSection.6690b1ffb9', 'Minimap')}
@@ -211,6 +212,7 @@ export function GeneralEditorSettingsSection({
             onChange={() => updateSettings({ editorInlineBlame: !settings.editorInlineBlame })}
           />
         </SearchableSetting>
+        <EditorJsonSchemasSetting settings={settings} updateSettings={updateSettings} />
       </SettingsGroup>
     </div>
   )
@@ -234,121 +236,134 @@ export function EditorDiffSettings({
     'Default diff file tree'
   )
   return (
-    <SettingsGroup title={t('settings.general.editorGroups.diffs', 'Diffs')}>
-      <SearchableSetting
-        id={GENERAL_SETTING_ANCHORS.diffView}
-        title={viewTitle}
-        description={t(
-          'auto.components.settings.GeneralEditorSettingsSection.b492397d34',
-          'Preferred presentation format for showing git diffs by default.'
-        )}
-        keywords={getGeneralEditorSettingKeywords(GENERAL_SETTING_ANCHORS.diffView)}
-        className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3"
-      >
-        <div className="min-w-0 grow basis-44 space-y-0.5">
-          <Label>{viewTitle}</Label>
-          <p className="text-xs text-muted-foreground">
-            {t(
-              'auto.components.settings.GeneralEditorSettingsSection.b492397d34',
-              'Preferred presentation format for showing git diffs by default.'
-            )}
-          </p>
-        </div>
-        <SettingsSegmentedControl
-          ariaLabel={viewTitle}
-          value={settings.diffDefaultView}
-          onChange={(option) => updateSettings({ diffDefaultView: option })}
-          options={[
-            {
-              value: 'inline',
-              label: t('auto.components.settings.GeneralEditorSettingsSection.05b6df93b3', 'Inline')
-            },
-            {
-              value: 'side-by-side',
-              label: t(
-                'auto.components.settings.GeneralEditorSettingsSection.12cbc0d0d6',
-                'Side-by-side'
-              )
+    <>
+      <SettingsGroup title={t('settings.general.editorGroups.diffs', 'Diffs')}>
+        <SearchableSetting
+          id={GENERAL_SETTING_ANCHORS.diffView}
+          title={viewTitle}
+          description={t(
+            'auto.components.settings.GeneralEditorSettingsSection.b492397d34',
+            'Preferred presentation format for showing git diffs by default.'
+          )}
+          keywords={getGeneralEditorSettingKeywords(GENERAL_SETTING_ANCHORS.diffView)}
+          className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3"
+        >
+          <div className="min-w-0 grow basis-44 space-y-0.5">
+            <Label>{viewTitle}</Label>
+            <p className="text-xs text-muted-foreground">
+              {t(
+                'auto.components.settings.GeneralEditorSettingsSection.b492397d34',
+                'Preferred presentation format for showing git diffs by default.'
+              )}
+            </p>
+          </div>
+          <SettingsSegmentedControl
+            ariaLabel={viewTitle}
+            value={settings.diffDefaultView}
+            onChange={(option) => updateSettings({ diffDefaultView: option })}
+            options={[
+              {
+                value: 'inline',
+                label: t(
+                  'auto.components.settings.GeneralEditorSettingsSection.05b6df93b3',
+                  'Inline'
+                )
+              },
+              {
+                value: 'side-by-side',
+                label: t(
+                  'auto.components.settings.GeneralEditorSettingsSection.12cbc0d0d6',
+                  'Side-by-side'
+                )
+              }
+            ]}
+          />
+        </SearchableSetting>
+        <SearchableSetting
+          id={GENERAL_SETTING_ANCHORS.diffTree}
+          title={treeTitle}
+          description={t(
+            'auto.components.settings.GeneralEditorSettingsSection.1b87897af9',
+            'Show or hide the file tree when opening combined diff views.'
+          )}
+          keywords={getGeneralEditorSettingKeywords(GENERAL_SETTING_ANCHORS.diffTree)}
+          className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3"
+        >
+          <div className="min-w-0 grow basis-44 space-y-0.5">
+            <Label>{treeTitle}</Label>
+            <p className="text-xs text-muted-foreground">
+              {t(
+                'auto.components.settings.GeneralEditorSettingsSection.1b87897af9',
+                'Show or hide the file tree when opening combined diff views.'
+              )}
+            </p>
+          </div>
+          <SettingsSegmentedControl
+            ariaLabel={treeTitle}
+            value={settings.combinedDiffFileTreeVisibleByDefault ? 'shown' : 'hidden'}
+            onChange={(option) =>
+              updateSettings({ combinedDiffFileTreeVisibleByDefault: option === 'shown' })
             }
-          ]}
-        />
-      </SearchableSetting>
-      <DiffFileEncodingSettings settings={settings} updateSettings={updateSettings} />
-      <DiffShowWhitespaceSetting settings={settings} updateSettings={updateSettings} />
-      <CollapseUnchangedRegionsSetting settings={settings} updateSettings={updateSettings} />
-      <SearchableSetting
-        id={GENERAL_SETTING_ANCHORS.diffWrap}
-        title={wrapTitle}
-        description={t(
-          'auto.components.settings.GeneralEditorSettingsSection.4aa4d9fb73',
-          'Wrap long lines in diff editors instead of requiring horizontal scrolling.'
-        )}
-        keywords={getGeneralEditorSettingKeywords(GENERAL_SETTING_ANCHORS.diffWrap)}
-        className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3"
-      >
-        <div className="min-w-0 grow basis-44 space-y-0.5">
-          <Label>{wrapTitle}</Label>
-          <p className="text-xs text-muted-foreground">
-            {t(
-              'auto.components.settings.GeneralEditorSettingsSection.4aa4d9fb73',
-              'Wrap long lines in diff editors instead of requiring horizontal scrolling.'
-            )}
-          </p>
-        </div>
-        <SettingsSegmentedControl
-          ariaLabel={wrapTitle}
-          value={settings.diffWordWrap ? 'on' : 'off'}
-          onChange={(option) => updateSettings({ diffWordWrap: option === 'on' })}
-          options={[
-            {
-              value: 'off',
-              label: t('auto.components.settings.GeneralEditorSettingsSection.bf16ef0af2', 'Off')
-            },
-            {
-              value: 'on',
-              label: t('auto.components.settings.GeneralEditorSettingsSection.3f6892f307', 'On')
-            }
-          ]}
-        />
-      </SearchableSetting>
-      <SearchableSetting
-        id={GENERAL_SETTING_ANCHORS.diffTree}
-        title={treeTitle}
-        description={t(
-          'auto.components.settings.GeneralEditorSettingsSection.1b87897af9',
-          'Show or hide the file tree when opening combined diff views.'
-        )}
-        keywords={getGeneralEditorSettingKeywords(GENERAL_SETTING_ANCHORS.diffTree)}
-        className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3"
-      >
-        <div className="min-w-0 grow basis-44 space-y-0.5">
-          <Label>{treeTitle}</Label>
-          <p className="text-xs text-muted-foreground">
-            {t(
-              'auto.components.settings.GeneralEditorSettingsSection.1b87897af9',
-              'Show or hide the file tree when opening combined diff views.'
-            )}
-          </p>
-        </div>
-        <SettingsSegmentedControl
-          ariaLabel={treeTitle}
-          value={settings.combinedDiffFileTreeVisibleByDefault ? 'shown' : 'hidden'}
-          onChange={(option) =>
-            updateSettings({ combinedDiffFileTreeVisibleByDefault: option === 'shown' })
-          }
-          options={[
-            {
-              value: 'shown',
-              label: t('auto.components.settings.GeneralEditorSettingsSection.73a09aad63', 'Shown')
-            },
-            {
-              value: 'hidden',
-              label: t('auto.components.settings.GeneralEditorSettingsSection.5a1ea6eaa2', 'Hidden')
-            }
-          ]}
-        />
-      </SearchableSetting>
-    </SettingsGroup>
+            options={[
+              {
+                value: 'shown',
+                label: t(
+                  'auto.components.settings.GeneralEditorSettingsSection.73a09aad63',
+                  'Shown'
+                )
+              },
+              {
+                value: 'hidden',
+                label: t(
+                  'auto.components.settings.GeneralEditorSettingsSection.5a1ea6eaa2',
+                  'Hidden'
+                )
+              }
+            ]}
+          />
+        </SearchableSetting>
+        <DiffShowWhitespaceSetting settings={settings} updateSettings={updateSettings} />
+        <CollapseUnchangedRegionsSetting settings={settings} updateSettings={updateSettings} />
+        <SearchableSetting
+          id={GENERAL_SETTING_ANCHORS.diffWrap}
+          title={wrapTitle}
+          description={t(
+            'auto.components.settings.GeneralEditorSettingsSection.4aa4d9fb73',
+            'Wrap long lines in diff editors instead of requiring horizontal scrolling.'
+          )}
+          keywords={getGeneralEditorSettingKeywords(GENERAL_SETTING_ANCHORS.diffWrap)}
+          className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3"
+        >
+          <div className="min-w-0 grow basis-44 space-y-0.5">
+            <Label>{wrapTitle}</Label>
+            <p className="text-xs text-muted-foreground">
+              {t(
+                'auto.components.settings.GeneralEditorSettingsSection.4aa4d9fb73',
+                'Wrap long lines in diff editors instead of requiring horizontal scrolling.'
+              )}
+            </p>
+          </div>
+          <SettingsSegmentedControl
+            ariaLabel={wrapTitle}
+            value={settings.diffWordWrap ? 'on' : 'off'}
+            onChange={(option) => updateSettings({ diffWordWrap: option === 'on' })}
+            options={[
+              {
+                value: 'off',
+                label: t('auto.components.settings.GeneralEditorSettingsSection.bf16ef0af2', 'Off')
+              },
+              {
+                value: 'on',
+                label: t('auto.components.settings.GeneralEditorSettingsSection.3f6892f307', 'On')
+              }
+            ]}
+          />
+        </SearchableSetting>
+      </SettingsGroup>
+      <SettingsGroup title={t('settings.content.encoding', 'File encoding')}>
+        <DiffFileEncodingSettings settings={settings} updateSettings={updateSettings} />
+      </SettingsGroup>
+    </>
   )
 }
 

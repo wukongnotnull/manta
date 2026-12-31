@@ -1,4 +1,6 @@
 import { CommitMessageAiPane } from '../source-control/CommitMessageAiPane'
+import { HostedReviewCreationDefaults } from '../source-control/HostedReviewCreationDefaults'
+import { readSourceControlAiSettings } from '../navigation/settings-navigation-foundations'
 import { GitPane } from '../source-control/GitPane'
 import { GitProviderApiBudgetPane } from '../source-control/GitProviderApiBudgetPane'
 import { TasksPane } from '../tasks/TasksPane'
@@ -13,18 +15,18 @@ export function renderGitSettingsSection(
 ): React.JSX.Element {
   const { model, interactions, navigation, view } = context
   return (
-    <SettingsSection
-      id="git"
-      title={t('auto.components.settings.Settings.d09b9d8f00', 'Git & source control')}
-      description={t(
-        'auto.components.settings.Settings.cfa34f4465',
-        'Branch naming, base refs, and Git AI Author.'
-      )}
-      searchEntries={navigation.getSectionSearchEntries('git')}
-      forceVisible={model.hasUnsavedCommitPromptChanges || model.hasUnsavedBranchPromptChanges}
-    >
-      {view.isSectionMounted('git') ? (
-        <>
+    <>
+      <SettingsSection
+        id="git"
+        title={t('auto.components.settings.Settings.d09b9d8f00', 'Git & source control')}
+        description={t(
+          'auto.components.settings.Settings.cfa34f4465',
+          'Branch naming, base refs, and Git AI Author.'
+        )}
+        searchEntries={navigation.getSectionSearchEntries('git')}
+        forceVisible={model.hasUnsavedBranchPromptChanges}
+      >
+        {view.isSectionMounted('git') ? (
           <GitPane
             settings={model.settings}
             updateSettings={model.updateSettings}
@@ -36,6 +38,35 @@ export function renderGitSettingsSection(
             branchPromptDiscardSignal={model.sourceControlAiPromptDiscardSignal}
             settingsSearchQuery={model.settingsSearchQuery}
           />
+        ) : null}
+      </SettingsSection>
+      <SettingsSection
+        id="git-reviews"
+        title={t('settings.content.gitReviews', 'Code review')}
+        searchEntries={navigation.getSectionSearchEntries('git-reviews')}
+      >
+        {view.isSectionMounted('git-reviews') ? (
+          <>
+            <HostedReviewCreationDefaults
+              config={readSourceControlAiSettings(model.settings)}
+              writeSourceControlAiSettings={interactions.writeSourceControlAiSettings}
+            />
+            <GitProviderApiBudgetPane
+              settingsSearchQuery={model.settingsSearchQuery}
+              hostScope={model.settingsHostScope}
+              settings={model.settings}
+              updateSettings={model.updateSettings}
+            />
+          </>
+        ) : null}
+      </SettingsSection>
+      <SettingsSection
+        id="git-ai"
+        title={t('settings.content.gitAI', 'AI actions')}
+        searchEntries={navigation.getSectionSearchEntries('git-ai')}
+        forceVisible={model.hasUnsavedCommitPromptChanges}
+      >
+        {view.isSectionMounted('git-ai') ? (
           <CommitMessageAiPane
             settings={model.settings}
             updateSettings={model.updateSettings}
@@ -44,15 +75,9 @@ export function renderGitSettingsSection(
             customPromptDiscardSignal={model.sourceControlAiPromptDiscardSignal}
             settingsSearchQuery={model.settingsSearchQuery}
           />
-          <GitProviderApiBudgetPane
-            settingsSearchQuery={model.settingsSearchQuery}
-            hostScope={model.settingsHostScope}
-            settings={model.settings}
-            updateSettings={model.updateSettings}
-          />
-        </>
-      ) : null}
-    </SettingsSection>
+        ) : null}
+      </SettingsSection>
+    </>
   )
 }
 

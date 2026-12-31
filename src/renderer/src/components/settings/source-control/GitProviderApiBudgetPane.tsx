@@ -78,6 +78,9 @@ export function GitProviderApiBudgetPane({
     return null
   }
 
-  // Put diagnostic budgets after everyday Git/AI controls.
-  return <SettingsGroup>{visibleSections}</SettingsGroup>
+  return (
+    <SettingsGroup title={t('settings.content.reviewUpdates', 'Updates & API limits')}>
+      {visibleSections}
+    </SettingsGroup>
+  )
 }

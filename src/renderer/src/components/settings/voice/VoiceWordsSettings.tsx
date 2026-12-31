@@ -25,12 +25,6 @@ export function VoiceWordsSettings({
           onUpdateVoiceSettings({ removeFillerWords: !voiceSettings.removeFillerWords })
         }
       />
-      <div data-settings-row="" className="py-3">
-        <VoiceVocabularySetting
-          voiceSettings={voiceSettings}
-          onUpdateVoiceSettings={onUpdateVoiceSettings}
-        />
-      </div>
       <SettingsSwitchRow
         label={t(
           'components.settings.voice.vocabulary.repoNameHint',
@@ -47,6 +41,12 @@ export function VoiceWordsSettings({
           })
         }
       />
+      <div data-settings-row="" className="py-3">
+        <VoiceVocabularySetting
+          voiceSettings={voiceSettings}
+          onUpdateVoiceSettings={onUpdateVoiceSettings}
+        />
+      </div>
     </SettingsGroup>
   )
 }

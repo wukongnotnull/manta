@@ -57,8 +57,8 @@ export function BotsSettingsPane({
     />
   )
   return (
-    <div className="flex flex-col gap-10">
-      <SettingsGroup>
+    <div className="flex flex-col gap-6">
+      <SettingsGroup title={t('settings.content.botMessages', 'Bots & messages')}>
         {enableRow}
         {enabled ? (
           <SettingsSwitchRow

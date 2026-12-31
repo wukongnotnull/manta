@@ -1,4 +1,6 @@
 import type React from 'react'
+import { useTranslate } from '@/i18n/use-translate'
+import { SettingsGroup } from '../section-layout/SettingsGroup'
 import type { StatusBarItem } from '../../../../../shared/ui-chrome/ui-chrome-types'
 import type { FeatureInteractionId } from '../../../../../shared/feature-education/interactions/feature-interaction-catalog'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
@@ -52,27 +54,35 @@ export function AppearanceStatusBarToggles({
   toggleStatusBarItem: (id: StatusBarItem) => void
   recordFeatureInteraction: (feature: FeatureInteractionId) => void
 }): React.JSX.Element {
+  const t = useTranslate()
+  const indicators = new Set<StatusBarItem>(['ssh', 'resource-usage', 'ports', 'git-blame'])
+  const renderToggle = (toggle: StatusBarToggleEntry) => (
+    <SearchableSetting
+      key={toggle.id}
+      title={toggle.title}
+      description={toggle.description}
+      keywords={toggle.keywords}
+    >
+      <SettingsSwitchRow
+        label={toggle.title}
+        description={toggle.toggleDescription}
+        checked={statusBarItems.includes(toggle.id)}
+        onChange={() => {
+          recordStatusBarToggleInteraction(toggle.id, recordFeatureInteraction)
+          toggleStatusBarItem(toggle.id)
+        }}
+        ariaLabel={toggle.title}
+      />
+    </SearchableSetting>
+  )
   return (
     <>
-      {toggles.map((toggle) => (
-        <SearchableSetting
-          key={toggle.id}
-          title={toggle.title}
-          description={toggle.description}
-          keywords={toggle.keywords}
-        >
-          <SettingsSwitchRow
-            label={toggle.title}
-            description={toggle.toggleDescription}
-            checked={statusBarItems.includes(toggle.id)}
-            onChange={() => {
-              recordStatusBarToggleInteraction(toggle.id, recordFeatureInteraction)
-              toggleStatusBarItem(toggle.id)
-            }}
-            ariaLabel={toggle.title}
-          />
-        </SearchableSetting>
-      ))}
+      <SettingsGroup title={t('settings.content.workspaceIndicators', 'Workspace indicators')}>
+        {toggles.filter((toggle) => indicators.has(toggle.id)).map(renderToggle)}
+      </SettingsGroup>
+      <SettingsGroup title={t('settings.content.providerUsage', 'Provider usage')}>
+        {toggles.filter((toggle) => !indicators.has(toggle.id)).map(renderToggle)}
+      </SettingsGroup>
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { SettingsInstructions } from '../../section-layout/SettingsInstructions'
 import { ArrowRight, BookOpen } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'
@@ -121,7 +122,7 @@ export function ShareSkillsSettingsPane({
   ]
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       <SettingsGroup
         title={t('auto.components.settings.shareSkills.linkTitle', 'Unlisted skill links')}
         description={t(
@@ -206,6 +207,17 @@ export function ShareSkillsSettingsPane({
             </Button>
           </section>
         ) : null}
+        {!isWebClient ? (
+          <SettingsNavigationRow
+            icon={<BookOpen className="size-4" />}
+            title={t('auto.components.settings.shareSkills.c07ba8ab0b', 'Open skills')}
+            description={t(
+              'auto.components.settings.shareSkills.openSkillsDescription',
+              'Publish a bundle, install from a link, or manage installed and shared skills.'
+            )}
+            onClick={openSkillsPage}
+          />
+        ) : null}
       </SettingsGroup>
 
       <SettingsGroup
@@ -214,37 +226,9 @@ export function ShareSkillsSettingsPane({
           'auto.components.settings.shareSkills.howToDescription',
           'Publish one skill or a bundle such as a collection of 30 skills behind one link.'
         )}
-        bodyClassName="py-4"
+        bodyClassName="pt-3"
       >
-        <div className="space-y-4">
-          <ol className="space-y-3">
-            {steps.map((step, index) => (
-              <li key={step.key} className="flex items-start gap-3">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border/60 bg-muted/30 text-[11px] font-semibold text-muted-foreground">
-                  {index + 1}
-                </span>
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <p className="text-sm font-medium">{step.title}</p>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {step.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          {!isWebClient ? (
-            <SettingsNavigationRow
-              icon={<BookOpen className="size-4" />}
-              title={t('auto.components.settings.shareSkills.c07ba8ab0b', 'Open skills')}
-              description={t(
-                'auto.components.settings.shareSkills.openSkillsDescription',
-                'Publish a bundle, install from a link, or manage installed and shared skills.'
-              )}
-              onClick={openSkillsPage}
-            />
-          ) : null}
-        </div>
+        <SettingsInstructions steps={steps} />
       </SettingsGroup>
     </div>
   )

@@ -19,7 +19,7 @@ import {
   type SourceControlActionId,
   type SourceControlAiActionDefaults
 } from '../../../../../shared/source-control/ai/recipes/source-control-ai-actions'
-import { Label } from '../../ui/label'
+import { SettingsGroupHeader } from '../section-layout/SettingsGroup'
 import { useRepos } from '@/store/repos/use-repository-catalog'
 import {
   summarizeReposOverridingActionRecipe,
@@ -211,17 +211,15 @@ export function SourceControlAiActionRecipeDefaults({
       title={ACTION_RECIPES_SEARCH_ENTRY.title}
       description={ACTION_RECIPES_SEARCH_ENTRY.description}
       keywords={ACTION_RECIPES_SEARCH_ENTRY.keywords}
-      className="space-y-3 py-3"
+      className="space-y-3"
     >
-      <div className="space-y-0.5">
-        <Label>{ACTION_RECIPES_SEARCH_ENTRY.title}</Label>
-        <p className="text-xs text-muted-foreground">
-          {t(
-            'auto.components.settings.SourceControlAiActionRecipeDefaults.bf84dea6af',
-            'Use variables to include context. Default follows your preferred agent.'
-          )}
-        </p>
-      </div>
+      <SettingsGroupHeader
+        title={ACTION_RECIPES_SEARCH_ENTRY.title}
+        description={t(
+          'auto.components.settings.SourceControlAiActionRecipeDefaults.bf84dea6af',
+          'Use variables to include context. Default follows your preferred agent.'
+        )}
+      />
       <div className="divide-y divide-border border-t border-border">
         {SOURCE_CONTROL_ACTION_IDS.map((actionId) => {
           const recipe = config.actions?.[actionId]

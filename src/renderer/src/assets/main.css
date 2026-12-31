@@ -678,19 +678,20 @@
       [aria-disabled='true'],
       :disabled,
       [aria-checked='true'],
-      [data-state='on']
+      [data-state='on'],
+      [aria-selected='true']
     ) {
     color: var(--cds-segmented-hover);
   }
 
-  .cds-choice:is([aria-checked='true'], [data-state='on']) {
+  .cds-choice:is([aria-checked='true'], [data-state='on'], [aria-selected='true']) {
     color: var(--cds-segmented-ink);
     font-weight: 500;
     anchor-name: --selected-choice;
   }
 
   .cds-choice-track::after,
-  .cds-choice:is([aria-checked='true'], [data-state='on']),
+  .cds-choice:is([aria-checked='true'], [data-state='on'], [aria-selected='true']),
   .cds-segments[data-orientation='horizontal'][data-has-selection]::before,
   .cds-segments[data-orientation='vertical'] > [aria-selected='true'] {
     background: var(--cds-segmented-thumb);
@@ -699,13 +700,17 @@
       0 1px 2px rgb(0 0 0 / 8%);
   }
 
-  /* Unlike equal-width tabs, radio labels can wrap and change width with locale. */
+  /* Wrapped choices and tabs follow the selected item’s position and width. */
   @supports (anchor-scope: --selected-choice) and (width: anchor-size(width)) {
     .cds-choice-track {
       anchor-scope: --selected-choice;
     }
 
-    .cds-choice-track:has(> [aria-checked='true'], > [data-state='on'])::after {
+    .cds-choice-track:has(
+        > [aria-checked='true'],
+        > [data-state='on'],
+        > [aria-selected='true']
+      )::after {
       content: '';
       position: absolute;
       position-anchor: --selected-choice;
@@ -718,7 +723,7 @@
       border-radius: inherit;
     }
 
-    .cds-choice:is([aria-checked='true'], [data-state='on']) {
+    .cds-choice:is([aria-checked='true'], [data-state='on'], [aria-selected='true']) {
       background: transparent;
       box-shadow: none;
     }
@@ -5132,7 +5137,11 @@ html.native-shell .app-layout {
     line-height: 1.375;
   }
 
-  & h3:is([class~='text-[15px]'], [class~='text-sm'][class~='font-semibold']) {
+  &
+    h3:not([data-settings-group-heading]):is(
+      [class~='text-[15px]'],
+      [class~='text-sm'][class~='font-semibold']
+    ) {
     font-size: var(--text-settings-heading);
     line-height: var(--text-settings-heading--line-height);
   }

@@ -111,7 +111,7 @@ export function OrchestrationPane({
       )}
       keywords={searchEntries[0].keywords}
       forceVisible
-      className="space-y-10"
+      className="space-y-6"
     >
       <SettingsGroup>
         <div className="py-4">
@@ -157,14 +157,16 @@ export function OrchestrationPane({
             }
           />
         </div>
-        {showLocalRuntimeSettings ? (
+      </SettingsGroup>
+      {showLocalRuntimeSettings ? (
+        <SettingsGroup title={t('settings.content.workers', 'Worker behavior')}>
           <OrchestrationHostWorkerSettings
             hostScope={hostScope}
             settings={settings}
             updateSettings={updateSettings}
           />
-        ) : null}
-      </SettingsGroup>
+        </SettingsGroup>
+      ) : null}
 
       {/* COMPAT(wsl-bridge): removed when WSL runs as an orcad host. */}
       {activeSkillRuntime.agentRuntime?.runtime === 'wsl' ? (

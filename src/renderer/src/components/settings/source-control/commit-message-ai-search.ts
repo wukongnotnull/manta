@@ -178,10 +178,29 @@ export const getHostedReviewCreationDefaultsSearchEntry = createLocalizedCatalog
   })
 )
 
+export const getCustomCommandSearchEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
+  title: translate('auto.components.settings.CommitMessageAiPane.47e45cbd5a', 'Custom command'),
+  description: translate(
+    'auto.components.settings.CommitMessageAiPane.1ef29f8c29',
+    'Command line Orca runs when a text recipe uses Custom command.'
+  ),
+  keywords: [
+    ...translateSearchKeyword('auto.components.settings.CommitMessageAiPane.25350d670f', 'custom'),
+    ...translateSearchKeyword('auto.components.settings.CommitMessageAiPane.54038660e0', 'command'),
+    ...translateSearchKeyword('auto.components.settings.CommitMessageAiPane.407d28bde6', 'cli'),
+    ...translateSearchKeyword('auto.components.settings.CommitMessageAiPane.1df7d71313', 'binary'),
+    ...translateSearchKeyword('auto.components.settings.CommitMessageAiPane.a69e1fe91a', 'prompt'),
+    ...translateSearchKeyword(
+      'auto.components.settings.CommitMessageAiPane.fc1a525fa5',
+      'placeholder'
+    )
+  ]
+}))
+
 export const getCommitMessageAiPaneSearchEntries = createLocalizedCatalog(
   (): SettingsSearchEntry[] => [
     getShowSourceControlAiActionsSearchEntry(),
     getActionRecipesSearchEntry(),
-    getHostedReviewCreationDefaultsSearchEntry()
+    getCustomCommandSearchEntry()
   ]
 )
