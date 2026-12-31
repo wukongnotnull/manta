@@ -324,7 +324,7 @@ export function AgentLaunchSettingsCatalog({
             includeDisabled: true
           })
         : undefined,
-      reserveOpensAsSlot: Boolean(local),
+      showOpensAsControl: view === 'both' && Boolean(local),
       install:
         !listedInstalled && chatCapable.has(agent.id) ? (
           <AgentInstallButton detectionTarget={detectionTarget} agent={agent.id} />

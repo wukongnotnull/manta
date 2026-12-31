@@ -37,7 +37,25 @@ export function getChatLaunchEntriesByKey(t: Translate = translate) {
           undefined,
           t
         ),
-        ...translateSearchKeyword('settings.chat.providers.searchAgents', 'agents', undefined, t)
+        ...translateSearchKeyword('settings.chat.providers.searchAgents', 'agents', undefined, t),
+        ...translateSearchKeyword(
+          'settings.chat.providers.title',
+          'Providers',
+          { aliases: ['provider'] },
+          t
+        ),
+        ...translateSearchKeyword(
+          'settings.agents.chatChoiceTitle',
+          'Open as chat or CLI',
+          undefined,
+          t
+        ),
+        ...translateSearchKeyword(
+          'settings.agents.chatChoiceDescription',
+          'Open each agent in chat or its CLI.',
+          undefined,
+          t
+        )
       ]
     }
   } satisfies Record<string, SettingsSearchEntry>

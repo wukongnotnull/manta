@@ -60,8 +60,7 @@ export type AgentCatalogRowProps = {
   environmentEditor?: React.ReactNode
   /** Whether new sessions open as a chat or the CLI; absent where this computer offers no choice. */
   opensAs?: AgentOpensAs
-  /** Leaves room for the Chat | CLI choice on rows without it, so columns line up. */
-  reserveOpensAsSlot?: boolean
+  showOpensAsControl?: boolean
   /** The downloaded chat program's install and sign-in, shown in the row's details. */
   chatRuntime?: React.ReactNode
   /** Update for the user's own CLI, shown while a newer release is out. */
@@ -100,7 +99,7 @@ export function AgentCatalogRow({
   permissionChoice,
   launchArgs = argsOverride,
   opensAs,
-  reserveOpensAsSlot = false,
+  showOpensAsControl = Boolean(opensAs),
   chatRuntime,
   cliUpdate,
   install,
@@ -234,17 +233,17 @@ export function AgentCatalogRow({
         </div>
 
         <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-3">
-          {opensAs ? (
-            <div className={cn(!isEnabled && 'opacity-40')}>
-              <AgentOpensAsControl label={label} opensAs={opensAs} disabled={!isEnabled} />
+          {showOpensAsControl && (
+            <div
+              aria-hidden={!opensAs || undefined}
+              className={cn(!opensAs && 'invisible max-sm:hidden', !isEnabled && 'opacity-40')}
+            >
+              <AgentOpensAsControl
+                label={label}
+                opensAs={opensAs ?? OPENS_AS_PLACEHOLDER}
+                disabled={!isEnabled}
+              />
             </div>
-          ) : (
-            reserveOpensAsSlot && (
-              // Keeps the switch and menu columns aligned with rows that have the choice.
-              <div aria-hidden className="invisible max-sm:hidden">
-                <AgentOpensAsControl label={label} opensAs={OPENS_AS_PLACEHOLDER} />
-              </div>
-            )
           )}
           {cliUpdate}
           {install}

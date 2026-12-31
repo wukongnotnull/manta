@@ -1,11 +1,6 @@
-import { AGENTS_INSTALLED_SECTION_ID, getAgentSettingsRowId } from './agent-settings-navigation'
+import { getAgentSettingsRowId } from './agent-settings-navigation'
 import { getAgentCatalog } from '@/lib/agent-catalog/agent-catalog'
-import { translate } from '@/i18n/i18n'
-import {
-  searchKeywords,
-  translateSearchKeyword,
-  uniqueKeywords
-} from '../search/settings-search-keywords'
+import { searchKeywords, uniqueKeywords } from '../search/settings-search-keywords'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 
 export const getAgentCatalogKeywords = createLocalizedCatalog(() => {
@@ -50,42 +45,11 @@ function expandAgentSearchText(value: string): string[] {
   return spaced === value ? [value] : [value, spaced]
 }
 
-const AGENT_CHAT_CHOICE_SEARCH_ENTRY_ID = 'agent-chat-choice'
-
-const getAllAgentCatalogSearchEntries = createLocalizedCatalog(() => [
-  ...getAgentCatalog().map((agent) => ({
+export const getAgentCatalogSearchEntries = createLocalizedCatalog(() =>
+  getAgentCatalog().map((agent) => ({
     title: agent.label,
     description: agent.cmd,
     targetSectionId: getAgentSettingsRowId(agent.id),
     keywords: [agent.id, agent.cmd, ...(agent.searchAliases ?? [])]
-  })),
-  {
-    id: AGENT_CHAT_CHOICE_SEARCH_ENTRY_ID,
-    targetSectionId: AGENTS_INSTALLED_SECTION_ID,
-    title: translate('settings.agents.chatChoiceTitle', 'Open as chat or CLI'),
-    description: translate(
-      'settings.agents.chatChoiceDescription',
-      'Open each agent in chat or its CLI.'
-    ),
-    keywords: [
-      ...translateSearchKeyword('settings.appearance.chat.title', 'Chat UI'),
-      ...translateSearchKeyword('settings.chat.providers.searchCli', 'CLI'),
-      ...translateSearchKeyword('settings.chat.providers.searchTerminal', 'terminal'),
-      ...translateSearchKeyword('settings.chat.providers.title', 'Providers', {
-        aliases: ['provider']
-      }),
-      ...translateSearchKeyword('settings.chat.providers.searchAgents', 'agents')
-    ]
-  }
-])
-
-export function getAgentCatalogSearchEntries({
-  includeAgentChatChoice = false
-}: {
-  includeAgentChatChoice?: boolean
-} = {}) {
-  return getAllAgentCatalogSearchEntries().filter(
-    (entry) =>
-      includeAgentChatChoice || !('id' in entry) || entry.id !== AGENT_CHAT_CHOICE_SEARCH_ENTRY_ID
-  )
-}
+  }))
+)

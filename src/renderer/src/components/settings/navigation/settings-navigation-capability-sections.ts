@@ -74,9 +74,7 @@ export function buildCapabilitySettingsSections(
       ),
       icon: ListBullets,
       searchKeywords: getAgentCatalogKeywords(),
-      searchEntries: getAgentCatalogSearchEntries({
-        includeAgentChatChoice: !isWebClient
-      }),
+      searchEntries: getAgentCatalogSearchEntries(),
       group: 'capabilities'
     },
     ...(mcpServersAvailable
