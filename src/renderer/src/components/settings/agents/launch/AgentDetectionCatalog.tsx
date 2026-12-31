@@ -5,6 +5,7 @@ import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
 import { Tabs, TabsList, TabsTrigger } from '../../../ui/tabs'
+import { useSettingsContentScrollElement } from '../../page/settings-content-scroll-element'
 import { matchesSettingsSearch } from '../../search/settings-search'
 import { AgentCatalogSearch } from './AgentCatalogSearch'
 import { getAgentCatalogCommand, type AgentCatalogRowProps } from './AgentCatalogRow'
@@ -43,6 +44,9 @@ export function AgentDetectionCatalog({
 }): React.JSX.Element {
   const t = useTranslate()
   const sectionRef = useRef<HTMLElement>(null)
+  const toolbarRef = useRef<HTMLDivElement>(null)
+  const contentScroll = useSettingsContentScrollElement()
+  const pageScroll = catalogPage ? contentScroll : null
   const installedBody = useRef<HTMLDivElement>(null)
   const availableBody = useRef<HTMLDivElement>(null)
   const [hosts] = useState(() => new Map<TuiAgent, RowHost>())
@@ -82,6 +86,23 @@ export function AgentDetectionCatalog({
       )
     })
   }
+  useLayoutEffect(() => {
+    const toolbar = toolbarRef.current
+    if (!toolbar || !pageScroll) {
+      return
+    }
+    const previous = pageScroll.style.scrollPaddingTop
+    const measure = (): void => {
+      pageScroll.style.scrollPaddingTop = `${toolbar.offsetHeight}px`
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(toolbar)
+    measure()
+    return () => {
+      observer.disconnect()
+      pageScroll.style.scrollPaddingTop = previous
+    }
+  }, [pageScroll])
   useLayoutEffect(() => {
     for (const { rows, body } of sections) {
       const parent = body.current
@@ -139,15 +160,6 @@ export function AgentDetectionCatalog({
   })
   return (
     <>
-      {detectedAgents.length === 0 && !detectionPending && !detectionFailed && (
-        <div className="border-y border-border py-3 text-sm text-muted-foreground">
-          {t(
-            'auto.components.settings.AgentsPane.noAgentsDetected',
-            'No agents detected. If one is installed, the probe may have timed out.'
-          )}
-        </div>
-      )}
-
       <section
         ref={sectionRef}
         data-agent-inventory-state={
@@ -155,12 +167,19 @@ export function AgentDetectionCatalog({
         }
         id={AGENTS_INSTALLED_SECTION_ID}
         tabIndex={-1}
-        className="space-y-3 scroll-mt-8 outline-none"
+        className={cn('scroll-mt-8 outline-none', catalogPage ? '-mt-5' : 'space-y-3')}
       >
         <Tabs
+          ref={toolbarRef}
+          className={
+            catalogPage
+              ? 'sticky top-0 z-20 -mx-2 gap-3 bg-dialog-surface px-2 pt-5 pb-3'
+              : undefined
+          }
           value={tab}
           onValueChange={(value) => {
             if (value === 'installed' || value === 'available') {
+              pageScroll?.scrollTo({ top: 0 })
               setTab(value)
             }
           }}
@@ -228,13 +247,27 @@ export function AgentDetectionCatalog({
                 : t('auto.components.settings.AgentsPane.0d9e293a02', 'Refresh')}
             </Button>
           </div>
+          {catalogPage && (
+            <AgentCatalogSearch
+              query={queries[tab]}
+              onChange={(query) => {
+                pageScroll?.scrollTo({ top: 0 })
+                setQueries((previous) => ({ ...previous, [tab]: query }))
+              }}
+            />
+          )}
         </Tabs>
-        {catalogPage && (
-          <AgentCatalogSearch
-            query={queries[tab]}
-            onChange={(query) => setQueries((previous) => ({ ...previous, [tab]: query }))}
-          />
-        )}
+        {(!catalogPage || tab === 'installed') &&
+          detectedAgents.length === 0 &&
+          !detectionPending &&
+          !detectionFailed && (
+            <div className="border-y border-border py-3 text-sm text-muted-foreground">
+              {t(
+                'auto.components.settings.AgentsPane.noAgentsDetected',
+                'No agents detected. If one is installed, the probe may have timed out.'
+              )}
+            </div>
+          )}
         {noMatches && !detectionPending && !detectionFailed && (
           <div role="status" className="py-6 text-center text-sm text-muted-foreground">
             {t('auto.components.agent.AgentCombobox.579c768bde', 'No agents match your search.')}

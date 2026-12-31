@@ -14,7 +14,10 @@ import {
   isAgentSettingsRowId
 } from '../agents/agent-settings-navigation'
 import { botSettingsSectionId } from '../bots/bot-settings-section-ids'
-import { cancelSettingsListReveal } from '../section-layout/settings-list-scroll'
+import {
+  cancelSettingsListReveal,
+  settingsScrollInset
+} from '../section-layout/settings-list-scroll'
 import { parseSettingsTitleTargetId } from '../section-layout/settings-target-highlight'
 
 export const SHORTCUTS_ESCAPE_CONFIRM_TOAST_ID = 'shortcuts-escape-confirm'
@@ -148,16 +151,17 @@ export function scrollSubsectionIntoView(
   }
   const containerRect = container.getBoundingClientRect()
   const targetRect = target.getBoundingClientRect()
+  const visibleTop = containerRect.top + settingsScrollInset(container)
   // Keep the group's context when a search result is already in view.
   if (
     scrollMode === 'if-needed' &&
     parseSettingsTitleTargetId(targetId) !== null &&
-    targetRect.top >= containerRect.top &&
+    targetRect.top >= visibleTop &&
     targetRect.bottom <= containerRect.bottom
   ) {
     return
   }
-  const targetTop = targetRect.top - containerRect.top + container.scrollTop
+  const targetTop = targetRect.top - visibleTop + container.scrollTop
   const maxScrollTop = Math.max(0, container.scrollHeight - container.clientHeight)
   container.scrollTo({ top: Math.min(Math.max(0, targetTop - 16), maxScrollTop) })
 }

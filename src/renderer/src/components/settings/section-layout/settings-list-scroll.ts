@@ -2,6 +2,10 @@
 const SETTINGS_REVEAL_EDGE_PADDING = 24
 let navigationRevision = 0
 
+export function settingsScrollInset(scroller: HTMLElement): number {
+  return Number.parseFloat(scroller.style.scrollPaddingTop) || 0
+}
+
 export function cancelSettingsListReveal(): void {
   navigationRevision += 1
 }
@@ -48,10 +52,11 @@ export function revealInSettingsList(target: HTMLElement, boundary?: HTMLElement
     scroller = findVerticalScroller(scroller, boundary)
   ) {
     const rect = target.getBoundingClientRect()
+    const inset = settingsScrollInset(scroller)
     scroller.scrollTop += settingsRevealDelta({
-      targetTop: rect.top - scroller.getBoundingClientRect().top,
+      targetTop: rect.top - scroller.getBoundingClientRect().top - inset,
       targetHeight: rect.height,
-      viewHeight: scroller.clientHeight
+      viewHeight: scroller.clientHeight - inset
     })
   }
 }
