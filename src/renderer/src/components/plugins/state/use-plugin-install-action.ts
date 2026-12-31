@@ -1,5 +1,6 @@
 // @protected-copy scope=file
 // Why: install refusals and the post-install review notice.
+import { confirmDiscardExtensionChanges } from '@/components/native-chat/dock-zones/extension-tab-actions'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import type {
@@ -145,6 +146,10 @@ export function usePluginInstallAction({
       // Why: an installed copy came from another repository; what replaces it waits for review.
       const moved = preview.repositoryMoved === true
       try {
+        if (!(await confirmDiscardExtensionChanges(pluginKey)) || !mountedRef.current) {
+          setPhase(pluginKey, null)
+          return
+        }
         const result = await window.api.plugins.installMarketplacePlugin({
           marketplaceSourceId: preview.marketplaceSourceId,
           marketplaceCommit: preview.marketplaceCommit,

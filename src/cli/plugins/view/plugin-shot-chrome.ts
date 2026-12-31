@@ -39,9 +39,17 @@ export function chromeShotRegion(ctx: HandlerContext): ChromeRegion | null {
   if (!statusBar && !window) {
     return null
   }
-  const other = ['panel', 'editor', 'scenario', 'act', 'width', 'height', 'in-place'].find((flag) =>
-    ctx.flags.has(flag)
-  )
+  const other = [
+    'tab',
+    'panel',
+    'session',
+    'editor',
+    'scenario',
+    'act',
+    'width',
+    'height',
+    'in-place'
+  ].find((flag) => ctx.flags.has(flag))
   if (other) {
     throw new RuntimeClientError(
       'invalid_argument',

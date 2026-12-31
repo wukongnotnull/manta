@@ -1,3 +1,8 @@
+import {
+  rememberExtensionTabDraft,
+  transferExtensionTabDraft
+} from '../native-chat/dock-zones/extension-tab-handoff'
+import { confirmDiscardSessionChanges } from '../native-chat/dock-zones/extension-tab-actions'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { translate } from '@/i18n/i18n'
@@ -106,6 +111,18 @@ function launchInExistingWorkspace(args: {
   if (args.surface === 'terminal' && outcome.surface.kind === 'local-terminal') {
     focusTerminalTabSurface(outcome.surface.tabId)
   }
+  const id = createNonSecureContextUuid()
+  rememberExtensionTabDraft(id)
+  const { surface, structuredSettlement } = outcome
+  if (structuredSettlement) {
+    void structuredSettlement.then((result) => {
+      if (result.kind === 'structured') {
+        transferExtensionTabDraft(id, args.worktreeId, result.sessionId)
+      }
+    })
+  } else if (surface.kind !== 'host-published') {
+    transferExtensionTabDraft(id, args.worktreeId, surface.tabId)
+  }
   finalizeSubmittedDraft(args.sentModel)
   return true
 }
@@ -146,6 +163,10 @@ export async function submitNewSessionDraft(args: {
     return false
   }
 
+  const discard = confirmDiscardSessionChanges('new-session')
+  if (discard && !(await discard)) {
+    return false
+  }
   const storedDraft = readNativeChatComposerDraft(NEW_SESSION_DRAFT_SCOPE_KEY)
   const projectedText = projectNativeChatPastedText(rawText, storedDraft.pastedTextFiles)
   const skillRefs =
@@ -252,6 +273,7 @@ export async function submitNewSessionDraft(args: {
       })
     }
 
+    rememberExtensionTabDraft(creationId)
     finalizeSubmittedDraft(sentModel)
     return true
   }

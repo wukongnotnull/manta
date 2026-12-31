@@ -1,3 +1,4 @@
+import { confirmDiscardExtensionChanges } from '@/components/native-chat/dock-zones/extension-tab-actions'
 import { isFloatingWorkspaceInSettings } from '../../../../../shared/settings/floating-workspace-cohort'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 // @protected-copy
@@ -207,6 +208,15 @@ export function PluginUpdateReviewToast({
     }
     setBusy(true)
     setFailure(null)
+    for (const notice of notices) {
+      if (
+        !landed.has(notice.pluginKey) &&
+        !(await confirmDiscardExtensionChanges(notice.pluginKey))
+      ) {
+        setBusy(false)
+        return
+      }
+    }
     const { approved, held, failed } = await installUpdates(
       notices.flatMap((notice) => {
         const preview = loaded.updates.get(notice.pluginKey)?.preview

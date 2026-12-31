@@ -1,22 +1,20 @@
+import { useExtensionTabTargetSessionKey } from '@/components/native-chat/dock-zones/extension-tab-target'
+import { toast } from 'sonner'
 import type { PluginHostPanel } from '../../../../../shared/plugins/plugin-list-entry'
 import { useTranslate } from '@/i18n/use-translate'
-import { useAppStore } from '@/store'
+import { translate } from '@/i18n/i18n'
 import { Button } from '../../ui/button'
 import {
-  leavePluginsForWorkspace,
-  pluginPanelUnavailableReason
-} from './plugin-contribution-action-availability'
+  canOpenExtensionTab,
+  openExtensionTab
+} from '@/components/native-chat/dock-zones/extension-tab-actions'
 
-/** Leaves Plugins for the workspace it came from and reveals the panel there. */
 export function openPluginPanelFromSettings(panel: Pick<PluginHostPanel, 'tabKey'>): void {
-  const state = useAppStore.getState()
-  // Why re-check: the store may have moved on since this rendered.
-  if (pluginPanelUnavailableReason(state)) {
-    return
+  if (!canOpenExtensionTab()) {
+    toast.info(translate('extensionTabs.needsSession', 'Choose a session to open this tab.'))
+  } else if (!openExtensionTab(panel.tabKey)) {
+    toast.info(translate('extensionTabs.unavailable', 'This extension tab is unavailable.'))
   }
-  leavePluginsForWorkspace(state)
-  state.setRightSidebarTab(panel.tabKey)
-  state.setRightSidebarOpen(true)
 }
 
 export function PluginContributionActionPanel({
@@ -25,24 +23,24 @@ export function PluginContributionActionPanel({
   panel: PluginHostPanel
 }): React.JSX.Element {
   const t = useTranslate()
-  const unavailableReason = useAppStore((state) => pluginPanelUnavailableReason(state))
+  const available = useExtensionTabTargetSessionKey() !== null
   return (
     <span className="flex items-center gap-2">
-      {unavailableReason ? (
-        <span className="text-xs text-muted-foreground">{unavailableReason}</span>
+      {!available ? (
+        <span className="text-xs text-muted-foreground">
+          {t('extensionTabs.needsSession', 'Choose a session to open this tab.')}
+        </span>
       ) : null}
       <Button
         variant="outline"
         size="xs"
-        disabled={unavailableReason !== null}
-        aria-label={t(
-          'auto.components.settings.PluginContributionActionPanel.openName',
-          'Open panel: {{value0}}',
-          { value0: panel.title }
-        )}
+        disabled={!available}
+        aria-label={t('extensionTabs.openNamed', 'Open extension tab {{name}}', {
+          name: panel.title
+        })}
         onClick={() => openPluginPanelFromSettings(panel)}
       >
-        {t('auto.components.settings.PluginContributionActionPanel.open', 'Open panel')}
+        {t('extensionTabs.open', 'Open extension tab')}
       </Button>
     </span>
   )

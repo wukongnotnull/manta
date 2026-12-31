@@ -1,3 +1,4 @@
+import { confirmDiscardExtensionChanges } from '@/components/native-chat/dock-zones/extension-tab-actions'
 import { isPluginAutoUpdateOn } from '../../../../../shared/plugins/catalog/plugin-update-policy'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -249,6 +250,9 @@ export function PluginsSettingsSection({
 
   const toggleEnabled = async (plugin: PluginHostListEntry): Promise<void> => {
     const enabled = isPluginEnabled(plugin)
+    if (enabled && !(await confirmDiscardExtensionChanges(plugin.pluginKey))) {
+      return
+    }
     setBusyPluginKeys((current) => new Set(current).add(plugin.pluginKey))
     try {
       const nextEnabled = !enabled
@@ -276,6 +280,9 @@ export function PluginsSettingsSection({
 
   // Required plugins reset the supervisor without writing a disabled preference.
   const restart = async (pluginKey: string): Promise<void> => {
+    if (!(await confirmDiscardExtensionChanges(pluginKey))) {
+      return
+    }
     setBusyPluginKeys((current) => new Set(current).add(pluginKey))
     try {
       if (!plugins.some((plugin) => plugin.pluginKey === pluginKey && plugin.requiredByTeam)) {
@@ -302,31 +309,22 @@ export function PluginsSettingsSection({
     }
   }
 
-  // Why one wrapper: a list mutation marks its plugin busy and shows a failure on the list.
-  const mutateList = async (
-    pluginKey: string,
-    request: () => Promise<PluginHostListEntry[]>
-  ): Promise<boolean> => {
+  const remove = async (pluginKey: string): Promise<void> => {
+    if (!(await confirmDiscardExtensionChanges(pluginKey))) {
+      return
+    }
     setBusyPluginKeys((current) => new Set(current).add(pluginKey))
     try {
-      applyCompletedMutation(await request())
-      return true
+      applyCompletedMutation(await window.api.plugins.remove({ pluginKey }))
+      if (mountedRef.current) {
+        setRemovePluginId(null)
+      }
     } catch (cause) {
       if (mountedRef.current) {
         setPluginListError(cause)
       }
-      return false
     } finally {
       clearBusy(pluginKey)
-    }
-  }
-
-  const remove = async (pluginKey: string): Promise<void> => {
-    if (
-      (await mutateList(pluginKey, () => window.api.plugins.remove({ pluginKey }))) &&
-      mountedRef.current
-    ) {
-      setRemovePluginId(null)
     }
   }
 

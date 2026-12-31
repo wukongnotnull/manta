@@ -25,13 +25,18 @@ export async function invokePluginWorkerCommand(
   commandId: string,
   args?: unknown,
   /** Epoch ms past which the caller stopped waiting, so a slow start must not run it late. */
-  startBy?: number
+  startBy?: number,
+  tabActivation?: string
 ): Promise<unknown> {
   if (!plugin) {
     throw new Error(`plugin ${pluginKey} is not enabled`)
   }
   const command = assertPluginWorkerCommand(plugin, commandId)
   const handle = await workers.ensure(plugin)
+  const invoke = () =>
+    tabActivation
+      ? handle.invokeCommand(commandId, args, tabActivation)
+      : handle.invokeCommand(commandId, args)
   if (!handle.commands.includes(commandId)) {
     throw new Error(`plugin ${pluginKey} registered no handler for ${commandId}`)
   }
@@ -41,9 +46,14 @@ export async function invokePluginWorkerCommand(
   if (startBy !== undefined && command.replaces !== undefined) {
     // Why: past startBy the renderer runs Orca's own action, so a handler that finishes later
     // must not run it again through commands.run.
-    return runPluginReplacementWithinDeadline(pluginKey, command.replaces, startBy, () =>
-      handle.invokeCommand(commandId, args)
-    )
+    return runPluginReplacementWithinDeadline(pluginKey, command.replaces, startBy, invoke)
   }
-  return handle.invokeCommand(commandId, args)
+  return invoke()
 }
+
+export type ExtensionCommandArgs = [
+  id: string,
+  args?: unknown,
+  startBy?: number,
+  activation?: string
+]

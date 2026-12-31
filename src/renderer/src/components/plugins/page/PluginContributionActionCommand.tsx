@@ -45,7 +45,7 @@ export function PluginContributionActionCommand({
   const [running, setRunning] = useState(false)
   const run = async (): Promise<void> => {
     setRunning(true)
-    if (command.handler.type === 'built-in') {
+    if (command.handler.type === 'built-in' && command.handler.action !== 'tabs.open') {
       // Why sync: built-in actions act on the app view, and their dispatcher reads it only after
       // the closed Plugins page commits.
       flushSync(() => leavePluginsForWorkspace(useAppStore.getState()))

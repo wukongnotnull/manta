@@ -1,3 +1,4 @@
+import { closeSessionWithExtensionTabs } from '@/components/native-chat/dock-zones/extension-session-close'
 import { useCallback } from 'react'
 import { hasUnsentBrowserNotes } from '@/store/slices/browser/annotations/browser-page-annotation'
 import { useAppStore } from '../../../store/index'
@@ -69,7 +70,7 @@ export function useTerminalBulkCloseActions(
           continue
         }
         if (unifiedTab?.contentType === 'agent-session') {
-          state.closeUnifiedTab(unifiedTab.id)
+          void closeSessionWithExtensionTabs(unifiedTab)
           continue
         }
         if ((state.tabsByWorktree[activeWorktreeId] ?? []).some((tab) => tab.id === id)) {

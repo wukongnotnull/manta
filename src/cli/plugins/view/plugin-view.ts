@@ -1,26 +1,28 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join, resolve } from 'node:path'
 import type { CommandHandler, HandlerContext } from '../../dispatch/dispatch'
-import { getOptionalPositiveIntegerFlag } from '../../arguments/flags'
 import { printPluginResult } from '../plugin-cli-output'
 import { RuntimeClientError } from '../../runtime/connection/types'
-import {
-  PLUGIN_SHOT_MAX_WIDTH,
-  PLUGIN_SHOT_MIN_WIDTH
-} from '../../../shared/rpc-contract/plugins/plugins-params'
-import {
-  parsePluginShotActs,
-  type PluginShotAct,
-  type PluginShotActResult
+import type {
+  PluginShotAct,
+  PluginShotActResult
 } from '../../../shared/plugins/view/plugin-shot-acts'
 import { callPlugins, requirePluginKey, resolveHostPluginPath, stringFlag } from '../plugin-runtime'
 import { defaultPluginShotsDir } from './plugin-shot-default-dir'
 import { takePluginScenarioShot } from './plugin-shot-scenario'
 import { runPluginEditorShot } from './plugin-shot-editor'
+import {
+  parseExtensionActs,
+  parseWidth,
+  parseTheme,
+  extensionTabTarget,
+  confirmExtensionSession
+} from './extension-tab-target'
 import { chromeShotRegion, runPluginChromeShot } from './plugin-shot-chrome'
 
 /** What `plugins.shot` answers; `png` is base64. */
 export type PluginShotReply = {
+  sessionKey?: string
   pluginKey: string
   panelId: string
   title: string
@@ -46,6 +48,7 @@ export type PluginShotReply = {
 export type PluginShotNotShown = { pluginKey: string; panelId: string; notShown: string }
 
 export type PluginShotSaved = {
+  sessionKey?: string
   path: string
   pluginKey: string
   panelId: string
@@ -66,7 +69,7 @@ export type PluginShotSaved = {
 }
 
 type PluginOpenReply =
-  | { pluginKey: string; kind: 'panel'; panelId: string; title: string }
+  | { pluginKey: string; kind: 'panel'; panelId: string; title: string; sessionKey?: string }
   | { pluginKey: string; kind: 'editor'; editorId: string; title: string; filePath: string }
 
 // Why above the host's 20s: the host waits up to 15s for the panel to draw, then captures.
@@ -90,26 +93,8 @@ export function resolveLocalShotPath(ctx: HandlerContext, value: string): string
   return isAbsolute(value) ? value : resolve(ctx.cwd, value)
 }
 
-function parseWidth(ctx: HandlerContext): number | undefined {
-  const width = getOptionalPositiveIntegerFlag(ctx.flags, 'width')
-  if (width !== undefined && (width < PLUGIN_SHOT_MIN_WIDTH || width > PLUGIN_SHOT_MAX_WIDTH)) {
-    throw new RuntimeClientError(
-      'invalid_argument',
-      `--width takes ${PLUGIN_SHOT_MIN_WIDTH} to ${PLUGIN_SHOT_MAX_WIDTH} pixels.`
-    )
-  }
-  return width
-}
-
-function parseTheme(ctx: HandlerContext): 'light' | 'dark' | undefined {
-  const theme = stringFlag(ctx, 'theme')
-  if (theme === undefined || theme === 'light' || theme === 'dark') {
-    return theme
-  }
-  throw new RuntimeClientError('invalid_argument', '--theme takes light or dark.')
-}
-
 type PluginShotRequest = {
+  sessionKey?: string
   pluginKey: string
   panelId?: string
   colorScheme?: 'light' | 'dark'
@@ -132,6 +117,7 @@ async function shoot(
   if ('notShown' in reply) {
     return { pluginKey: reply.pluginKey, panelId: reply.panelId, notShown: reply.notShown }
   }
+  confirmExtensionSession(params.sessionKey, reply.sessionKey)
   if (params.acts && !reply.actions) {
     throw new RuntimeClientError(
       'runtime_unsupported',
@@ -143,6 +129,7 @@ async function shoot(
   await writeFile(path, Buffer.from(reply.png, 'base64'))
   return {
     path,
+    ...(reply.sessionKey ? { sessionKey: reply.sessionKey } : {}),
     pluginKey: reply.pluginKey,
     panelId: reply.panelId,
     width: reply.width,
@@ -170,7 +157,7 @@ export async function takePluginShot(
   return shot
 }
 
-/** Captures only while the panel is the open right-sidebar tab; never opens or switches it. */
+/** Captures the requested session’s tab only while it is visible. */
 export function takePluginShotIfShown(
   ctx: HandlerContext,
   request: PluginShotRequest
@@ -205,18 +192,6 @@ export function formatPluginShot(shot: PluginShotSaved, requestedTheme?: string)
   ].join('\n')
 }
 
-function parseActs(ctx: HandlerContext): PluginShotAct[] | undefined {
-  const json = stringFlag(ctx, 'act')
-  if (json === undefined) {
-    return undefined
-  }
-  const parsed = parsePluginShotActs(json)
-  if (!parsed.ok) {
-    throw new RuntimeClientError('invalid_argument', `--act: ${parsed.error}.`)
-  }
-  return parsed.acts
-}
-
 async function scenarioShot(ctx: HandlerContext, scenario: string): Promise<void> {
   if (stringFlag(ctx, 'act') !== undefined) {
     throw new RuntimeClientError(
@@ -230,7 +205,7 @@ async function scenarioShot(ctx: HandlerContext, scenario: string): Promise<void
   }
   const colorScheme = parseTheme(ctx)
   const out = stringFlag(ctx, 'out')
-  const panelId = stringFlag(ctx, 'panel')
+  const { panelId } = extensionTabTarget(ctx)
   const width = parseWidth(ctx)
   const shot = await takePluginScenarioShot(ctx, {
     target,
@@ -246,26 +221,35 @@ async function scenarioShot(ctx: HandlerContext, scenario: string): Promise<void
 export const PLUGIN_VIEW_HANDLERS: Record<string, CommandHandler> = {
   'plugin open': async (ctx) => {
     const pluginKey = requirePluginKey(ctx)
-    const panelId = stringFlag(ctx, 'panel')
+    const target = extensionTabTarget(ctx)
     const editor = stringFlag(ctx, 'editor')
-    if (panelId !== undefined && editor !== undefined) {
-      throw new RuntimeClientError('invalid_argument', 'Pass --panel or --editor, not both.')
+    if (target.panelId !== undefined && editor !== undefined) {
+      throw new RuntimeClientError('invalid_argument', 'Choose one of --tab and --editor.')
     }
-    const result = await callPlugins<PluginOpenReply>(ctx, 'plugins.open', {
-      pluginKey,
-      ...(panelId === undefined ? {} : { panelId }),
-      ...(editor === undefined ? {} : { filePath: resolveHostPluginPath(ctx, editor) })
-    })
+    const result = await callPlugins<PluginOpenReply>(
+      ctx,
+      'plugins.open',
+      {
+        pluginKey,
+        ...target,
+        ...(editor === undefined ? {} : { filePath: resolveHostPluginPath(ctx, editor) })
+      },
+      { timeoutMs: 25_000 }
+    )
+    if (result.kind === 'panel') {
+      confirmExtensionSession(target.sessionKey, result.sessionKey)
+    }
     printPluginResult(
       ctx,
       result,
       result.kind === 'panel'
-        ? `Showing ${result.title} (${result.pluginKey}/${result.panelId}) in Orca's right sidebar.`
+        ? `Showing ${result.title} (${result.pluginKey}/${result.panelId}) in Manta.`
         : `Opened ${result.filePath} in ${result.title} (${result.pluginKey}/${result.editorId}).`
     )
   },
   'plugin shot': async (ctx) => {
     const region = chromeShotRegion(ctx)
+    const target = extensionTabTarget(ctx)
     const scenario = stringFlag(ctx, 'scenario')
     if (scenario !== undefined && stringFlag(ctx, 'editor') !== undefined) {
       throw new RuntimeClientError('invalid_argument', 'Pass --scenario or --editor, not both.')
@@ -283,8 +267,8 @@ export const PLUGIN_VIEW_HANDLERS: Record<string, CommandHandler> = {
     }
     const editor = stringFlag(ctx, 'editor')
     if (editor !== undefined) {
-      if (stringFlag(ctx, 'panel') !== undefined) {
-        throw new RuntimeClientError('invalid_argument', 'Pass --panel or --editor, not both.')
+      if (target.panelId !== undefined) {
+        throw new RuntimeClientError('invalid_argument', 'Choose one of --tab and --editor.')
       }
       await runPluginEditorShot(ctx, {
         editor,
@@ -301,12 +285,11 @@ export const PLUGIN_VIEW_HANDLERS: Record<string, CommandHandler> = {
       )
     }
     const pluginKey = requirePluginKey(ctx)
-    const panelId = stringFlag(ctx, 'panel')
     const width = parseWidth(ctx)
-    const acts = parseActs(ctx)
+    const acts = parseExtensionActs(ctx)
     const shot = await takePluginShot(ctx, {
       pluginKey,
-      ...(panelId === undefined ? {} : { panelId }),
+      ...target,
       ...(colorScheme === undefined ? {} : { colorScheme }),
       ...(width === undefined ? {} : { width }),
       ...(acts ? { acts } : {}),

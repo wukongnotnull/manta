@@ -1,3 +1,4 @@
+import { confirmDiscardSessionChanges } from '@/components/native-chat/dock-zones/extension-tab-actions'
 import {
   getTerminalNoticeLifetime,
   retireTerminalNoticeLifetime
@@ -49,6 +50,7 @@ type CloseTerminalTabOptions = {
   lifecyclePtyId?: string
   /** Skip modals for unattended/bulk/CLI/RPC paths and confirmed re-entry. */
   skipRunningProcessConfirm?: boolean
+  confirmedExtensionSession?: string
   captureRecentlyClosed?: boolean
   localPtyTeardownOwnedExternally?: boolean
   precomputedRetirementPlan?: TerminalTabRetirementPlan
@@ -137,6 +139,29 @@ export function closeTerminalTab(tabId: string, options: CloseTerminalTabOptions
       ...(options?.onCancel ? { onCancel: options.onCancel } : {})
     })
     return
+  }
+
+  if (
+    options.reason === 'user' &&
+    !closingEmbeddedTerminal &&
+    options.confirmedExtensionSession !== terminalTabId
+  ) {
+    const discard = confirmDiscardSessionChanges(terminalSessionDockKey(terminalTabId))
+    if (discard) {
+      void discard.then((accepted) => {
+        const current = resolveTerminalCloseTarget(useAppStore.getState(), tabId, undefined)
+        if (
+          !accepted ||
+          current?.terminalTabId !== terminalTabId ||
+          current.worktreeId !== owningWorktreeId
+        ) {
+          options.onCancel?.()
+          return
+        }
+        closeTerminalTab(tabId, { ...options, confirmedExtensionSession: terminalTabId })
+      })
+      return
+    }
   }
 
   if (options?.beforeClose && !options.beforeClose()) {

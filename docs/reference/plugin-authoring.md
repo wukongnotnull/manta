@@ -1,4 +1,7 @@
-# Writing an Orca plugin
+# Writing a Manta extension
+
+For session tools, start with [Extension tabs](extension-tabs.md). It covers HTML and Components, the
+current SDK, session state, user-triggered commands, and screenshots of a specific session.
 
 From an empty folder to a plugin anyone can install from a catalog. The field-by-field rules
 live in the generated references: [manifest](plugin-manifest.md), [catalog](plugin-catalog.md),
@@ -8,7 +11,7 @@ live in the generated references: [manifest](plugin-manifest.md), [catalog](plug
 
 ## 1. Write
 
-A plugin is a folder (in practice its own Git repository) with `orca-plugin.json` at the root.
+An extension is a folder with `manta-extension.json` at the root.
 Start from one of these, or scaffold one with `orca plugin create` (see [Validate](#3-validate)).
 Add the `$schema` line from `orca-gleam-syntax` to your manifest for editor completion.
 
@@ -107,20 +110,12 @@ Aborting the `signal` rejects the call with `cancelled`. Treat an error `code` y
 `action_failed`. Params are strict: a field the running Orca does not know is refused with
 `invalid_params`, so check `orca.host.has` or `orca.api.minor` before using a newer one.
 
-#### When a panel is hidden
+#### When an extension tab is hidden
 
-An html panel's page closes when another sidebar tab is picked or the sidebar is closed, and loads
-again when the panel is shown, so keep anything that must outlast it in storage or the worker. To
-keep the page running instead (a long form, a view that is slow to rebuild), set
-`"whenHidden": "keep"` on the panel. A `components` panel ignores `"keep"`, with a
-warning. It is a hint, not a promise: Orca keeps only a few hidden pages and still closes one to make
-room for another, after it stays hidden for a long time, or when the plugin changes, is disabled or
-its page crashes.
-
-A closed page gets no notice, so save as you go. Do not rely on `document.visibilityState`,
-`visibilitychange` or slowed timers to learn that your panel is hidden: a kept page may see none of
-them and keep running at full speed. Keep its polling, animation and other background work light. It
-also holds its memory the whole time it is hidden.
+By default Manta releases the page when its dock is hidden or a different tab is selected.
+HTML can request temporary retention with `"whenHidden": "keep"`. Components always close.
+Save recoverable data when it changes. A page may be released without a final callback.
+See [Visibility and state](extension-tabs.md#visibility-and-state) for lifecycle events and quotas.
 
 #### Files and assets
 
@@ -510,15 +505,11 @@ exits with code 3 and prints the command to re-run with `--approve` (with `--jso
 It never approves on its own. The re-run owns the folder the refused attempt added, so its
 Ctrl-C unloads it.
 
-### See the panel
+### Capture an extension tab
 
-`orca plugin shot <plugin-key>` saves a PNG of a panel exactly as Orca draws it, cropped to the
-panel, to `.orca/shots/<plugin-key>-<panel>.png` (or `--out <file>`): in the plugin folder when
-you run it inside one (the nearest `orca-plugin.json`, up to the repository root), else in the
-current folder. It opens the panel in the
-right sidebar, waits until the current code has drawn (a components panel's first tree, an HTML
-panel's page loaded; up to 15 seconds) and, for a components panel, until its host calls such as
-`plugin.request` have answered and redrawn (at most 3 seconds more), and captures it even while Orca's window is hidden or
+`manta extension shot <extension-key> --tab <id> --session <key> --out <file.png>` captures a
+specific tab in a desktop session. See [Extension tabs](extension-tabs.md) for the live workflow.
+Manta waits for the HTML document or the first Components tree and captures it even while hidden or
 behind others, without showing, raising or focusing it. `--width <px>` sizes the panel for that
 capture only. `--theme light|dark` paints Orca in that mode for that capture only, and only while
 its window is hidden or minimized: with the window on screen, the shot keeps the current theme
@@ -553,7 +544,7 @@ that need a gesture (`shell.openExternal`, `files.saveAs`) are refused.
 the way `orca plugin check` does, with the panel and its worker against a stand-in host, so the
 scenario's data never reaches the plugin's real panel, storage, settings or worker. Orca then
 draws the resulting tree in a preview of its own, apart from the plugin, and captures it; the
-right sidebar is not opened or switched. Like `orca plugin check`, it runs the plugin's code on
+session dock stays unchanged. Like `orca plugin check`, it runs the plugin's code on
 your machine without Orca's sandbox, so use it only on code you trust. Pass the plugin folder,
 or a development plugin's key when you run it inside that folder; installed plugins are refused.
 The result adds `replay: true` and `scenario`, `errors` lists what the render reported, and an
@@ -597,22 +588,12 @@ panel shot, without showing or focusing it, and take `--theme` (put back afterwa
 They write `.orca/shots/<plugin-key>-status-bar.png` or `-window.png`. On Linux an html panel's
 guest can come out blank in a `--window` shot; shoot the panel itself for it.
 
-When no workspace is showing, a panel shot selects one of this machine's workspaces in the hidden
-window first; it fails only when Orca has none.
+Use `manta extension dev watch . --shot ./.orca/shots --shot-tab <id> --session <key>` to
+capture each successful reload. The watcher skips captures when the tab is hidden, then resumes
+when the tab becomes visible. Use `--check` to validate before each capture.
 
-`orca plugin dev watch . --shot ./.orca/shots` opens one panel (the first, or
-`--shot-panel <id>`) in the right sidebar once, then after the load and after each reload that
-leaves the plugin running saves a fresh `<plugin-key>-<panel>.png` of it; with `--check`, the
-check runs first. It never switches the sidebar again: while you show another tab or close the
-sidebar it skips the shot and says so once (`shot_skipped`), and resumes when the panel is back.
-
-`orca plugin open <plugin-key> [--panel <id>]` shows a panel to you in the right sidebar, and
-`--editor <file>` opens a file in the plugin's custom editor. It never brings the window forward.
-
-Both need the Orca desktop app with a workspace showing; `orca serve` has no window and refuses
-them. A shot never changes the view, so while Orca shows Settings or another full page it fails
-with `no_workspace`. With `--environment`, the PNG (at most 5 MiB) comes back to the machine
-that ran the command.
+`manta extension open <extension-key> --tab <id> --session <key>` opens or focuses that tab.
+Use `--editor <file>` instead to open a custom editor. Capturing a live tab requires the desktop app.
 
 To keep a folder loaded without a terminal, use Settings instead:
 

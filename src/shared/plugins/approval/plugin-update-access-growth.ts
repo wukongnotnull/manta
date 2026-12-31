@@ -59,6 +59,9 @@ function entryIdentity(point: PluginContributionPoint, entry: unknown): string {
   if (point === 'commands') {
     const field = (key: string): unknown => (key in entry ? entry[key] : null)
     const identity = [field('id'), field('action'), field('when') ?? 'global']
+    if (entry.action === 'tabs.open') {
+      identity.push(field('tabId'))
+    }
     // Why only when set: commands from before `replaces` keep the identity they had.
     return JSON.stringify(
       entry.replaces === undefined ? identity : [...identity, field('replaces')]

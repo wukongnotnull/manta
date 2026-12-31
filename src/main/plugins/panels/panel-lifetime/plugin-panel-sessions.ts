@@ -1,6 +1,17 @@
+import type { ValidDiscoveredPlugin } from '../../discovery/plugin-discovery'
+import type { PluginPanelCaller } from '../../../../shared/plugins/workers/plugin-panel-bridge-protocol'
 import { randomBytes } from 'node:crypto'
 
+import type { ExtensionTabBinding } from '../../../../shared/plugins/frames/extension-tab'
+
+export type ExtensionTabInstance = ExtensionTabBinding & {
+  revision: string
+  visible: boolean
+  dirty?: boolean
+}
+
 export type PluginPanelSessionBinding = {
+  extensionTab?: ExtensionTabInstance
   pluginKey: string
   /** Which contribution list `contributionId` names; it also picks the callable methods. */
   surface: 'panel' | 'editor'
@@ -26,7 +37,12 @@ function bindingKey(ownerKey: string, binding: PluginPanelSessionBinding): strin
     binding.surface,
     binding.contributionId,
     binding.rootDir,
-    binding.manifestRevision
+    binding.manifestRevision,
+    binding.extensionTab?.instanceId,
+    binding.extensionTab?.sessionKey,
+    binding.extensionTab?.worktreeId,
+    binding.extensionTab?.executionHostId,
+    binding.extensionTab?.revision
   ])
 }
 
@@ -71,6 +87,7 @@ export class PluginPanelSessions {
       contributionId: session.contributionId,
       rootDir: session.rootDir,
       manifestRevision: session.manifestRevision,
+      ...(session.extensionTab ? { extensionTab: session.extensionTab } : {}),
       publicId: session.publicId
     }
   }
@@ -80,6 +97,23 @@ export class PluginPanelSessions {
     const session = this.sessions.get(token)
     if (session?.ownerKey === ownerKey) {
       this.delete(token, session)
+    }
+  }
+
+  hasDirtyTab(extensionKey: string): boolean {
+    for (const session of this.sessions.values()) {
+      if (session.pluginKey === extensionKey && session.extensionTab?.dirty) {
+        return true
+      }
+    }
+    return false
+  }
+
+  revokeStaleTabs(isCurrent: (binding: PluginPanelSessionBinding) => boolean): void {
+    for (const [token, session] of this.sessions) {
+      if (session.extensionTab && !isCurrent(session)) {
+        this.delete(token, session)
+      }
     }
   }
 
@@ -105,4 +139,42 @@ export class PluginPanelSessions {
     this.tokensByBinding.delete(bindingKey(session.ownerKey, session))
     this.onClosed(session.publicId)
   }
+}
+
+export function readAction(call: unknown): string {
+  try {
+    const action =
+      typeof call === 'object' && call !== null && 'action' in call ? call.action : null
+    return typeof action === 'string' ? action : ''
+  } catch {
+    return ''
+  }
+}
+
+export function extractSessionToken(call: unknown): string | null {
+  if (typeof call !== 'object' || call === null) {
+    return null
+  }
+  try {
+    const token = (call as { sessionToken?: unknown }).sessionToken
+    return typeof token === 'string' && token.length >= 32 && token.length <= 128 ? token : null
+  } catch {
+    return null
+  }
+}
+
+export function panelCaller(binding: ResolvedPluginPanelSession): PluginPanelCaller {
+  return { id: binding.publicId, surface: binding.surface, contributionId: binding.contributionId }
+}
+
+export function findFrameContribution(
+  plugin: ValidDiscoveredPlugin,
+  surface: PluginPanelSessionBinding['surface'],
+  id: string
+): { entry: string; ui?: string; frame?: string } | null {
+  const list =
+    surface === 'panel'
+      ? plugin.manifest.contributes.panels
+      : plugin.manifest.contributes.customEditors
+  return list.find((entry) => entry.id === id) ?? null
 }

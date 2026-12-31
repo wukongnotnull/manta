@@ -46,7 +46,10 @@ import {
   waitForPluginRefreshSettlement
 } from './activation/plugin-refresh-settlement'
 import { PluginReconciledRevisions } from './activation/plugin-reconciled-revisions'
-import { invokePluginWorkerCommand } from './commands/plugin-command-invocation'
+import {
+  invokePluginWorkerCommand,
+  type ExtensionCommandArgs
+} from './commands/plugin-command-invocation'
 import { deliverPluginEvent, pluginWorkersWantEvent } from './events/plugin-event-delivery'
 import type { PluginEventDeliveryContext } from './events/plugin-event-delivery'
 import { PluginInstallationState } from './installation/plugin-installation-state'
@@ -202,6 +205,7 @@ export class PluginService {
     await this.reconciled.reconcile(next, (plugin) =>
       isPluginApproved(enabled, plugin, consentLists)
     )
+    this.panels.revokeStaleTabs()
     const nextSpecs = collectApprovedWorkerSpecs(next, (plugin) => this.isRuntimeApproved(plugin))
     // Notify before slow shutdown so feature-off unmounts panels immediately.
     this.notifyChanged(true)
@@ -274,14 +278,13 @@ export class PluginService {
     return plugin ? capabilityKinds(plugin.manifest.capabilities) : null
   }
 
-  readonly executeHostCall = (
-    ...args: Parameters<PluginServiceHostCall>
-  ): ReturnType<PluginServiceHostCall> => this.hostCall(...args)
+  readonly executeHostCall: PluginServiceHostCall = (...args) => this.hostCall(...args)
 
-  invokeCommand(pluginKey: string, commandId: string, args?: unknown, startBy?: number) {
-    const [plugin, workers] = [this.findApprovedPlugin(pluginKey), this.workerController]
-    return invokePluginWorkerCommand(pluginKey, plugin, workers, commandId, args, startBy)
+  invokeCommand(key: string, ...args: ExtensionCommandArgs) {
+    const item = this.findApprovedPlugin(key)
+    return invokePluginWorkerCommand(key, item, this.workerController, ...args)
   }
+  readonly refreshExtensionTabs = () => this.panelBridge.refreshExtensionTabs()
 
   wantsEvent(event: PluginEventName): boolean {
     return (
@@ -323,6 +326,7 @@ export class PluginService {
       this.installed.discovered,
       (plugin) => this.activationState(plugin) === 'approved'
     )
+    this.panels.revokeStaleTabs()
     const nextSpecs = collectApprovedWorkerSpecs(this.installed.discovered, (plugin) =>
       this.isRuntimeApproved(plugin)
     )

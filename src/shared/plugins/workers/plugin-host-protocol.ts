@@ -58,6 +58,7 @@ export const pluginWorkerInitSchema = lazyZodSchema(() =>
 export const pluginWorkerInvokeParamsSchema = lazyZodSchema(() =>
   z.object({
     commandId: z.string().min(1),
+    tabActivation: z.string().uuid().optional(),
     args: z.unknown().optional()
   })
 )

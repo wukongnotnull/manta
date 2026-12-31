@@ -7,6 +7,7 @@ import { RuntimeClientError, RuntimeRpcFailureError } from '../../runtime/connec
 import { writeStdoutLine } from '../../output/stdout-line'
 import type { PluginHostListEntry } from '../../../shared/plugins/plugin-list-entry'
 import { CLI_BOOLEAN_FLAGS } from '../../../shared/cli/cli-argument-boundary'
+import { extensionTabTarget, confirmExtensionSession } from '../view/extension-tab-target'
 import { checkPluginDevFolder } from './plugin-dev-watch-check'
 import { pluginDevWatchConfirmFor } from './plugin-dev-watch-approval'
 import { pluginDevWatchShotPanel, type PluginDevWatchShotHost } from './plugin-dev-watch-shot'
@@ -28,7 +29,7 @@ import {
 export class PluginHostUnreachableError extends Error {}
 
 // Why: `dev reload` rejects watch-only flags; the old `--approve` is replaced by the new one.
-const WATCH_ONLY_FLAGS = new Set(['check', 'shot', 'shot-panel', 'approve'])
+const WATCH_ONLY_FLAGS = new Set(['check', 'shot', 'shot-panel', 'shot-tab', 'session', 'approve'])
 
 /** `orca … plugin dev watch <dir>` → `… plugin dev reload <dir>`, so approving keeps this session. */
 export function devReloadArgs(rawArgs: readonly string[]): string[] {
@@ -83,16 +84,33 @@ async function pollHost<T>(ctx: HandlerContext, method: string, params?: unknown
 function bindShotHost(
   ctx: HandlerContext,
   shotDir: string,
-  shotPanel: string | boolean | undefined
+  target: ReturnType<typeof extensionTabTarget>
 ): PluginDevWatchShotHost {
+  let sessionKey: string | undefined
   return {
-    panelOf: (entry) =>
-      pluginDevWatchShotPanel(entry, typeof shotPanel === 'string' ? shotPanel : undefined),
+    panelOf: (entry) => pluginDevWatchShotPanel(entry, target.panelId),
     open: async (pluginKey, panelId) => {
-      await callPlugins(ctx, 'plugins.open', { pluginKey, panelId })
+      const result = await callPlugins<{ sessionKey?: string }>(
+        ctx,
+        'plugins.open',
+        { ...target, pluginKey, panelId },
+        { timeoutMs: 25_000 }
+      )
+      confirmExtensionSession(target.sessionKey, result.sessionKey)
+      if (!result.sessionKey) {
+        throw new RuntimeClientError(
+          'runtime_unsupported',
+          'Manta did not report the session for this tab.'
+        )
+      }
+      sessionKey = result.sessionKey
     },
     take: async (pluginKey, panelId) => {
+      if (!sessionKey) {
+        return { notShown: 'The target session was not confirmed.' }
+      }
       const shot = await takePluginShotIfShown(ctx, {
+        sessionKey,
         pluginKey,
         panelId,
         outFor: (id) => defaultPluginShotPath(shotDir, pluginKey, id)
@@ -126,13 +144,16 @@ export function bindPluginDevWatchHost(ctx: HandlerContext, path: string): Plugi
   }
   const shotFlag = ctx.flags.get('shot')
   const shotDir = typeof shotFlag === 'string' ? resolveLocalShotPath(ctx, shotFlag) : null
-  const shotPanel = ctx.flags.get('shot-panel')
-  if (shotPanel !== undefined && shotDir === null) {
-    throw new RuntimeClientError('invalid_argument', '--shot-panel needs --shot <out-dir>.')
+  const target = extensionTabTarget(ctx, true)
+  if ((target.panelId || target.sessionKey) && shotDir === null) {
+    throw new RuntimeClientError(
+      'invalid_argument',
+      '--shot-tab and --session require --shot <out-dir>.'
+    )
   }
   return {
     ...(check ? { check: () => checkPluginDevFolder(path) } : {}),
-    ...(shotDir ? { shot: bindShotHost(ctx, shotDir, shotPanel) } : {}),
+    ...(shotDir ? { shot: bindShotHost(ctx, shotDir, target) } : {}),
     refreshTypes: () => refreshDevTypes(ctx, path),
     devLoad: (approvalFingerprint) =>
       callPlugins<DevLoadResult>(ctx, 'plugins.devLoad', {

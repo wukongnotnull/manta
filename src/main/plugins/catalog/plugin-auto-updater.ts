@@ -31,6 +31,7 @@ export const PLUGIN_AUTO_UPDATE_INTERVAL_MS = 6 * 60 * 60 * 1000
 export const PLUGIN_AUTO_UPDATE_HOLD_BACK_MS = 12 * 60 * 60 * 1000
 
 type AutoUpdatePluginService = {
+  panels?: { hasDirtyTab: (extensionKey: string) => boolean }
   readonly options: PluginPolicySource & Pick<PluginServiceOptions, 'userDataPath'>
   getDiscovered: () => readonly DiscoveredPlugin[]
   findValidPlugin: (pluginKey: string) => ValidDiscoveredPlugin | null
@@ -229,10 +230,17 @@ export class PluginAutoUpdater {
       pluginKey: plugin.pluginKey,
       pluginService,
       // Why at the last await: the user may turn auto-update off while this pass waits.
-      install: async () =>
-        this.options.isEnabled()
+      install: async () => {
+        if (pluginService.panels?.hasDirtyTab(plugin.pluginKey)) {
+          return {
+            ok: false,
+            error: 'automatic update deferred while an extension tab has unsaved changes'
+          }
+        }
+        return this.options.isEnabled()
           ? installer.install(preview, { requireInstalled: true, trigger: 'auto_update' })
-          : { ok: false, error: 'automatic updates were turned off' },
+          : { ok: false, error: 'automatic updates were turned off' }
+      },
       approve: this.options.approve
     })
     if (!outcome.ok) {

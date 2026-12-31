@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useExtensionDetailRequest } from '../state/extension-detail-request'
+import { useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
@@ -110,12 +111,31 @@ export function PluginManager({
       open(pluginKey)
     }
   })
-  const openEntry = (pluginKey: string): void => {
-    open(pluginKey)
-    if (plugins.find((plugin) => plugin.pluginKey === pluginKey)?.hasWorker) {
-      onShowLogs(pluginKey)
+  const openEntry = open
+  const detail = useExtensionDetailRequest((state) => state.request)
+  useEffect(() => {
+    if (!detail || pluginsLoading) {
+      return
     }
-  }
+    open(detail.extensionKey)
+    useExtensionDetailRequest.setState({
+      request: null,
+      settingsTarget: detail.settings ? detail.extensionKey : null
+    })
+  }, [detail, open, pluginsLoading])
+  const opened = plugins.find((entry) => entry.pluginKey === openKey)
+  const supportsLogs = Boolean(opened && (opened.hasWorker || opened.panels.length))
+  const loadLogs = useEffectEvent(onShowLogs)
+  useEffect(() => {
+    if (openKey && supportsLogs) {
+      loadLogs(openKey)
+    }
+    return () => {
+      if (openKey && useExtensionDetailRequest.getState().settingsTarget === openKey) {
+        useExtensionDetailRequest.setState({ settingsTarget: null })
+      }
+    }
+  }, [openKey, supportsLogs])
   const isFromInstallLink = useCallback(
     (pluginKey: string) => pluginKey === linkedKey && openKey === linkedKey,
     [linkedKey, openKey]
@@ -176,7 +196,10 @@ export function PluginManager({
   const rowHandlers: InstalledRowHandlers = {
     ...handlers,
     onOpen: openEntry,
-    onViewLogs: openEntry,
+    onViewLogs: (extensionKey) => {
+      useExtensionDetailRequest.setState({ logsTarget: extensionKey, settingsTarget: null })
+      openEntry(extensionKey)
+    },
     onCheckUpdate: (entry) => updateDialog.open([entry])
   }
   const cardHandlers: CatalogCardHandlers = {

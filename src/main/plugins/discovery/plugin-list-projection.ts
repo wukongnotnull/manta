@@ -273,6 +273,7 @@ export async function buildPluginList(
         })),
         statusBarItems: plugin.manifest.contributes.statusBarItems,
         hooks: plugin.manifest.contributes.hooks.map((hook) => hook.event),
+        ...(plugin.manifest.contributes.settings.length ? { hasSettings: true as const } : {}),
         hasWorker: Boolean(plugin.manifest.main),
         ...(await listExtensionSkills(plugin, service, consents.pluginConsents[plugin.pluginKey])),
         mcpServers: plugin.manifest.contributes.mcpServers.map(pluginMcpServerListing),

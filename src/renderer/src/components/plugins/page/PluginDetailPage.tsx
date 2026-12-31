@@ -1,6 +1,7 @@
 import { SettingsBackButton } from '@/components/settings/navigation/SettingsBackButton'
 import { pluginBlockCopy } from '../presentation/plugin-block-copy'
 import { pluginDisplayText } from '../../../../../shared/plugins/plugin-display-text'
+import { useExtensionDetailRequest } from '../state/extension-detail-request'
 import { Fragment, useEffect, useMemo, useRef } from 'react'
 import { SealCheck as BadgeCheck } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
@@ -133,12 +134,18 @@ export function PluginDetailPage({
     onConsent
   })
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const logsRef = useRef<HTMLDivElement>(null)
   const author = pluginAuthor(entry, t)
   const authorPlugins = useMemo(() => pluginsBySamePublisher(entry, entries), [entry, entries])
   const installCount = usePluginInstallCount(entry)
 
   useEffect(() => {
-    headingRef.current?.focus()
+    const showLogs = useExtensionDetailRequest.getState().logsTarget === entry.pluginKey
+    if (showLogs) {
+      useExtensionDetailRequest.setState({ logsTarget: null })
+    }
+    const target = showLogs && logsRef.current ? logsRef.current : headingRef.current
+    target?.focus()
   }, [entry.pluginKey])
 
   const controls = plugin
@@ -377,7 +384,15 @@ export function PluginDetailPage({
             />
           ) : null}
           <PluginReleaseNotes entry={entry} />
-          {plugin?.hasWorker ? <PluginLogsSection state={logsState} /> : null}
+          {plugin && (plugin.hasWorker || plugin.panels.length > 0) ? (
+            <div
+              ref={logsRef}
+              tabIndex={-1}
+              className="rounded-xl focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            >
+              <PluginLogsSection state={logsState} />
+            </div>
+          ) : null}
           {author ? (
             <PluginMoreFromAuthor
               author={author}

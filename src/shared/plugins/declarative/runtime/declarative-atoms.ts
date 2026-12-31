@@ -2,9 +2,9 @@
 
 const ATOM = Symbol.for('orca.declarative.atom')
 
-/** Where a keyed atom's value survives: `memory` (this panel run), `plugin`, `workspace`, or
- *  `storage`: the plugin's own storage under the atom's key, shared with its worker. */
-export type OrcaPersistScope = 'memory' | 'plugin' | 'workspace' | 'storage'
+/** Session values belong to this tab in one conversation. */
+export type OrcaPersistScope = 'memory' | 'plugin' | 'workspace' | 'storage' | 'session'
+type LiveScope = 'storage' | 'session'
 export type OrcaAtomOptions<T> = {
   persist?: OrcaPersistScope
   /** Bump when the stored shape changes; `migrate` then receives the older value. */
@@ -35,7 +35,7 @@ const ATOM_KEY = /^[A-Za-z0-9_.:-]{1,128}$/
 const keyed = new Map<string, OrcaAtom<unknown>>()
 /** Values from the host, by scope; atoms created later hydrate from it too. `memory` holds the
  *  keyed memory atoms of the guest a dev hot reload replaced. */
-type SnapshotScope = Exclude<OrcaPersistScope, 'storage'>
+type SnapshotScope = Exclude<OrcaPersistScope, LiveScope>
 const snapshot: Record<SnapshotScope, Map<string, OrcaStoredValue>> = {
   memory: new Map(),
   plugin: new Map(),
@@ -43,7 +43,8 @@ const snapshot: Record<SnapshotScope, Map<string, OrcaStoredValue>> = {
 }
 let onPersistedChange: ((atom: OrcaAtom<unknown>) => void) | null = null
 let onMemoryChange: ((atom: OrcaAtom<unknown>) => void) | null = null
-let onStorageAtom: ((key: string) => void) | null = null
+type StorageListener = (key: string, scope: LiveScope) => void
+let onStorageAtom: StorageListener | null = null
 
 /**
  * Plugin-written atoms, held weakly so discarded anonymous atoms and their payloads can be
@@ -101,7 +102,7 @@ export function resetAtoms(): void {
 type Stored<T> = { found: true; value: T } | { found: false }
 
 function stored<T>(inner: AtomState<T>): Stored<T> {
-  if (!inner.key || inner.persist === 'storage') {
+  if (!inner.key || inner.persist === 'storage' || inner.persist === 'session') {
     return { found: false }
   }
   const entry = snapshot[inner.persist].get(inner.key)
@@ -137,8 +138,8 @@ export function atom<T>(...args: [T] | [string, T, OrcaAtomOptions<T>?]): OrcaAt
     throw new Error(`atom key "${key}" is already used`)
   }
   const persist = options.persist ?? 'memory'
-  if (!['memory', 'plugin', 'workspace', 'storage'].includes(persist)) {
-    throw new TypeError('persist is "memory", "plugin", "workspace" or "storage"')
+  if (!['memory', 'plugin', 'workspace', 'storage', 'session'].includes(persist)) {
+    throw new TypeError('persist is "memory", "plugin", "workspace", "storage" or "session"')
   }
   const result = create(initial, {
     key,
@@ -152,8 +153,8 @@ export function atom<T>(...args: [T] | [string, T, OrcaAtomOptions<T>?]): OrcaAt
     inner.value = hydrated.value
   }
   keyed.set(key, result)
-  if (persist === 'storage') {
-    onStorageAtom?.(key)
+  if (persist === 'storage' || persist === 'session') {
+    onStorageAtom?.(key, persist)
   }
   return result
 }
@@ -248,7 +249,7 @@ export function trackAtomReads<R>(reads: Set<OrcaAtom<unknown>>, render: () => R
 }
 
 export type OrcaPersistedEntry = {
-  scope: 'plugin' | 'workspace' | 'storage'
+  scope: Exclude<OrcaPersistScope, 'memory'>
   key: string
   version: number
   value: unknown
@@ -282,19 +283,20 @@ export function watchMemoryAtoms(listener: ((atom: OrcaAtom<unknown>) => void) |
 }
 
 /** `storage` atoms: `listener` hears every key, those created before it was set included. */
-export function watchStorageAtoms(listener: ((key: string) => void) | null): void {
+export function watchStorageAtoms(listener: StorageListener | null): void {
   onStorageAtom = listener
   for (const [key, target] of keyed) {
-    if (listener && target[ATOM].persist === 'storage') {
-      listener(key)
+    const scope = target[ATOM].persist
+    if (listener && (scope === 'storage' || scope === 'session')) {
+      listener(key, scope)
     }
   }
 }
 
 /** The plugin's stored value for a `storage` atom; absent (`undefined`) restores the initial one. */
-export function applyStorageValue(key: string, value: unknown): void {
+export function applyStorageValue(key: string, value: unknown, scope: LiveScope = 'storage'): void {
   const inner = keyed.get(key)?.[ATOM]
-  if (inner?.persist === 'storage') {
+  if (inner?.persist === scope) {
     assign(inner, value === undefined ? inner.initial : value, false)
   }
 }

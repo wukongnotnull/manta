@@ -1,0 +1,33 @@
+import type { ExtensionTabBinding } from '../../../shared/plugins/frames/extension-tab'
+import type { PluginPanelPush } from '../../../shared/plugins/workers/plugin-panel-bridge-protocol'
+export type PushChannel = {
+  tab?: ExtensionTabBinding
+  lastContext?: string
+  generation: number
+  pluginKey: string
+  deliver: (push: PluginPanelPush) => void
+}
+
+export function acceptsTabEvent(
+  tab: ExtensionTabBinding | undefined,
+  event: string,
+  data: object
+): boolean {
+  if (!tab || event === 'editor.typography.changed') {
+    return true
+  }
+  return (
+    event === 'agent.status.changed' &&
+    !!tab.worktreeId &&
+    'workspaceId' in data &&
+    data.workspaceId === tab.worktreeId
+  )
+}
+
+export function tabEventPayload(channel: PushChannel, event: string, payload: unknown): unknown {
+  if (!channel.tab || event !== 'agent.status.changed' || !payload || typeof payload !== 'object') {
+    return payload
+  }
+  const { paneKey, terminalId, state, receivedAt, mainAgent } = payload as Record<string, unknown>
+  return { workspaceId: null, paneKey, terminalId, state, receivedAt, mainAgent }
+}

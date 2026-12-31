@@ -17,6 +17,7 @@ type Request = {
   dataDir: string
   extensionKey: string
   sessionKey: string
+  executionHostId?: string
   worktreeId: string | null
   tabId: string
   method: string
@@ -49,29 +50,31 @@ export function extensionTabStorage(input: Request): PluginHostCallOutcome {
     const transient = sessionKey === 'new-session'
     const values = transient ? { ...drafts.get(file) } : readValues(file)
     const session = sessionPrefix(sessionKey)
-    const prefix = session + sessionPrefix(JSON.stringify([worktreeId, tabId]))
+    const prefix =
+      session + sessionPrefix(JSON.stringify([input.executionHostId ?? 'local', worktreeId, tabId]))
     if (method === 'tabs.state.keys') {
       const keys = Object.keys(values)
         .filter((k) => k.startsWith(prefix))
         .map((k) => k.slice(prefix.length))
       return { ok: true, value: { keys } }
     }
-    const parsed = storageDeleteParams.safeParse(params)
-    const write = method === 'tabs.state.set' ? storageSetParams.safeParse(params) : null
-    if (!parsed.success && !write?.success) {
+    const parsed = (method === 'tabs.state.set' ? storageSetParams : storageDeleteParams).safeParse(
+      params
+    )
+    if (!parsed.success) {
       return failure('Invalid state parameters', 'invalid_params')
     }
-    const key = prefix + (parsed.success ? parsed.data.key : write?.data?.key)
+    const key = prefix + parsed.data.key
     if (method === 'tabs.state.get') {
       return { ok: true, value: { value: values[key] ?? null } }
     }
     if (method === 'tabs.state.delete') {
       delete values[key]
-    } else if (write?.success) {
-      if (Buffer.byteLength(JSON.stringify(write.data.value)) > 32 * 1024) {
+    } else if (method === 'tabs.state.set' && 'value' in parsed.data) {
+      if (Buffer.byteLength(JSON.stringify(parsed.data.value)) > 32 * 1024) {
         return failure('State value exceeds 32 KiB', 'too_large')
       }
-      values[key] = write.data.value
+      values[key] = parsed.data.value
       const keys = Object.keys(values)
       if (keys.length > PLUGIN_STORAGE_KEY_LIMIT) {
         return failure('Session state key limit reached', 'too_large')

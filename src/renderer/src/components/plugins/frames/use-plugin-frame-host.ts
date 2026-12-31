@@ -38,6 +38,7 @@ export function usePluginFrameHost(options: {
   onGuestGone?: () => void
   /** False while a kept panel is hidden: no pings, and nothing it sends counts as a user press. */
   visible?: boolean
+  extensionTabId?: string
 }): { onFrameLoad: () => void } {
   const {
     surface,
@@ -48,6 +49,7 @@ export function usePluginFrameHost(options: {
     declarative,
     consumeHostActivation,
     trackHostCall,
+    extensionTabId,
     visible = true
   } = options
   const [loadedFrameKey, setLoadedFrameKey] = useState<string | null>(null)
@@ -91,7 +93,9 @@ export function usePluginFrameHost(options: {
       allowsActivation: () => visibleRef.current,
       editor,
       declarative,
-      consumeHostActivation,
+      consumeHostActivation: consumeHostActivation
+        ? () => visibleRef.current && consumeHostActivation()
+        : undefined,
       trackHostCall
     }
     if (element instanceof HTMLIFrameElement) {
@@ -146,6 +150,18 @@ export function usePluginFrameHost(options: {
     trackHostCall,
     watchdog
   ])
+
+  useEffect(() => {
+    if (extensionTabId && frameKey && frameKey === loadedFrameKey) {
+      getFrameWindow()?.postMessage(pluginEvent('tabs.contextChanged', { id: extensionTabId }), '*')
+    }
+  }, [extensionTabId, frameKey, getFrameWindow, loadedFrameKey])
+
+  useEffect(() => {
+    if (extensionTabId && frameKey && frameKey === loadedFrameKey) {
+      getFrameWindow()?.postMessage(pluginEvent('tabs.visibilityChanged', { visible }), '*')
+    }
+  }, [extensionTabId, frameKey, getFrameWindow, loadedFrameKey, visible])
 
   // Worker posts, subscribed events and data changes for this panel, while its document lives.
   useEffect(() => {

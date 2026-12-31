@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MutableRefObject } from 'react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import type { PluginHostLogLine } from '../../../../../preload/api/plugins/plugin-host-api'
+import { withExtensionTabDiagnostics } from './extension-tab-diagnostics'
 import { useTranslate } from '@/i18n/use-translate'
 
 export type PluginLogsState = {
@@ -50,9 +51,10 @@ export function usePluginLogs(
       .getLogs({ pluginKey })
       .then((lines: PluginHostLogLine[]) => {
         if (mountedRef.current && requestsRef.current[pluginKey] === requestId) {
+          const entries = withExtensionTabDiagnostics(pluginKey, lines)
           setLogsByPlugin((current) => ({
             ...current,
-            [pluginKey]: { loading: false, lines }
+            [pluginKey]: { loading: false, lines: entries }
           }))
         }
       })

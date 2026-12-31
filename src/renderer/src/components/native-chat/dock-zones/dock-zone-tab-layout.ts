@@ -1,3 +1,5 @@
+import { PuzzlePiece } from '@phosphor-icons/react'
+import type { ExtensionTabItem } from './extension-tab-catalog'
 import type { ComponentType } from 'react'
 import { basename } from '@/lib/path'
 import type { useTranslate } from '@/i18n/use-translate'
@@ -26,8 +28,22 @@ export type DockZoneTabMeta = {
 export function resolveDockZoneTabMeta(
   tab: ChatDockTab,
   file: NativeChatSidePanelTabFile | null,
-  t: ReturnType<typeof useTranslate>
+  t: ReturnType<typeof useTranslate>,
+  extensionTab?: ExtensionTabItem,
+  extensionDirty = false
 ): DockZoneTabMeta {
+  if (tab.kind === 'extension') {
+    const label =
+      extensionTab?.label ?? tab.id.split('/').at(-1) ?? t('extensionTabs.tab', 'Extension tab')
+    return {
+      icon: extensionTab?.icon ?? PuzzlePiece,
+      iconKey: extensionTab?.iconKey ?? 'puzzle',
+      label,
+      name: extensionTab?.name ?? label,
+      preview: false,
+      dirty: extensionDirty
+    }
+  }
   const icon = NATIVE_CHAT_SIDE_PANEL_KIND_ICONS[tab.kind]
   const iconKey = tab.kind
   const label =

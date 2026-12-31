@@ -1,3 +1,4 @@
+import { confirmDiscardExtensionChanges } from '@/components/native-chat/dock-zones/extension-tab-actions'
 import React, { useState } from 'react'
 import { Power } from '@phosphor-icons/react'
 import { toast } from 'sonner'
@@ -25,6 +26,9 @@ async function disableActivityBarPlugin(
 ): Promise<void> {
   setDisabling(true)
   try {
+    if (!(await confirmDiscardExtensionChanges(pluginKey))) {
+      return
+    }
     const plugins = await window.api.plugins.setEnabled({ pluginKey, enabled: false })
     usePluginPanelsStore.getState().setPlugins(plugins)
   } catch {

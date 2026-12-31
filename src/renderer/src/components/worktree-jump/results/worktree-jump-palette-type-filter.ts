@@ -1,6 +1,7 @@
 import {
   BOT_PALETTE_SOURCE_ID,
-  BOT_TEMPLATE_PALETTE_SOURCE_ID
+  BOT_TEMPLATE_PALETTE_SOURCE_ID,
+  EXTENSION_TAB_PALETTE_SOURCE_ID
 } from '@/components/cmd-j/palette-extra-results'
 import type { PaletteItem } from '../worktree-jump-palette-model'
 
@@ -17,7 +18,7 @@ export type WorktreeJumpPaletteTypeFilter = (typeof WORKTREE_JUMP_PALETTE_TYPE_F
 
 type WorktreeJumpPaletteConcreteType = Exclude<WorktreeJumpPaletteTypeFilter, 'all'>
 
-/** Unknown extra sources stay in All; the two bot sources already map to real Manta types. */
+/** Unknown extra sources stay in All. */
 export function paletteTypeForItem(item: PaletteItem): WorktreeJumpPaletteConcreteType | null {
   switch (item.type) {
     case 'workspace-tab':
@@ -38,7 +39,10 @@ export function paletteTypeForItem(item: PaletteItem): WorktreeJumpPaletteConcre
       if (item.sourceId === BOT_PALETTE_SOURCE_ID) {
         return 'sessions'
       }
-      return item.sourceId === BOT_TEMPLATE_PALETTE_SOURCE_ID ? 'actions' : null
+      return item.sourceId === BOT_TEMPLATE_PALETTE_SOURCE_ID ||
+        item.sourceId === EXTENSION_TAB_PALETTE_SOURCE_ID
+        ? 'actions'
+        : null
   }
 }
 

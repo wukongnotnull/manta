@@ -1,3 +1,7 @@
+import type {
+  ExtensionTabAction,
+  ExtensionTabBinding
+} from '../../../shared/plugins/frames/extension-tab'
 import type { PluginBlockNotice } from '../../../shared/plugins/catalog/plugin-kill-list'
 import type { PluginHostImages } from '../../../shared/plugins/images/plugin-image-url'
 import type { EditorSaveHookDecision } from '../../../shared/plugins/events/plugin-editor-save-hook'
@@ -170,9 +174,16 @@ export type PluginsApi = {
   setEnabled: (args: { pluginKey: string; enabled: boolean }) => Promise<PluginHostListEntry[]>
   /** CSP-wrapped HTML for a sandboxed iframe; null if missing or disabled. */
   /** `theme`: the host's current one, baked into an isolated guest's first paint. */
+  releaseExtensionTab?: (sessionToken: string) => Promise<void>
+  shouldDiscardHiddenExtensionTabs?: () => Promise<boolean>
+  deleteExtensionTabSession?: (sessionKey: string) => Promise<void>
+  setExtensionTabVisible?: (sessionToken: string, visible: boolean) => Promise<void>
+  onExtensionTabAction?: (listener: (action: ExtensionTabAction) => void) => () => void
+  onExtensionTabRemoved?: (listener: (extensionKey: string) => void) => () => void
   readPanelEntry: (args: {
     pluginKey: string
     panelId: string
+    extensionTab?: ExtensionTabBinding
     theme?: PluginFrameTheme
   }) => Promise<PluginFrameEntry | null>
   /** CSP-wrapped custom editor HTML and its host-call session; null if missing or disabled. */
@@ -186,6 +197,7 @@ export type PluginsApi = {
   invokeCommand: (args: {
     pluginKey: string
     commandId: string
+    tabSessionKey?: string
     args?: unknown
     /** Refused unless the worker can start it within this many ms; older hosts ignore it. */
     timeoutMs?: number

@@ -70,3 +70,10 @@ export function pluginHostMethodSinceFor(
 ): number {
   return surface === 'worker' ? entry.since : Math.max(entry.since, entry.framesSince ?? 0)
 }
+
+/** Frame methods that only run on a click or key press in the frame (`userActivation`). */
+export const PLUGIN_FRAME_USER_METHODS = {
+  openExternal: 'shell.openExternal',
+  saveAs: 'files.saveAs',
+  openTab: 'tabs.open'
+} as const

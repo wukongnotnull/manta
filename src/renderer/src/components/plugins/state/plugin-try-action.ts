@@ -60,6 +60,18 @@ export function revealPluginIconTheme(apply: () => Promise<unknown>): void {
 const livePlugins = (pluginKey: string) =>
   usePluginPanelsStore.getState().plugins.filter((plugin) => plugin.pluginKey === pluginKey)
 
+async function tryExtensionTab(extensionKey: string): Promise<void> {
+  if (!livePlugins(extensionKey)[0]?.panels.length) {
+    await usePluginPanelsStore.getState().fetchPlugins()
+  }
+  const tab = livePlugins(extensionKey)[0]?.panels[0]
+  if (tab) {
+    openPluginPanelFromSettings(tab)
+  } else {
+    toast.info(translate('extensionTabs.unavailable', 'This extension tab is unavailable.'))
+  }
+}
+
 async function tryLanguagePack(pluginKey: string): Promise<void> {
   const entries = await usePluginLanguagePackStore.getState().fetchEntries()
   const pack = entries.find(
@@ -116,12 +128,7 @@ export function pluginTryAction(
     return () => void tryLanguagePack(pluginKey)
   }
   if (contributes.panels.length > 0) {
-    return () => {
-      const panel = livePlugins(pluginKey)[0]?.panels[0]
-      if (panel) {
-        fromSettingsToWorkspace(() => openPluginPanelFromSettings(panel))
-      }
-    }
+    return () => void tryExtensionTab(pluginKey)
   }
   if (contributes.commands.length > 0) {
     return () => {

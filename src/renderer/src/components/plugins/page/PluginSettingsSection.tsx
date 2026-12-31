@@ -1,4 +1,5 @@
-import { useId, useState } from 'react'
+import { useExtensionDetailRequest } from '../state/extension-detail-request'
+import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowCounterClockwise as RotateCcw } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -195,20 +196,36 @@ export function PluginSettingsSection({
 }): React.JSX.Element | null {
   const t = useTranslate()
   const { snapshot, errors, write } = usePluginDeclaredSettings(pluginKey, revision)
+  const section = useRef<HTMLDivElement>(null)
+  const requested = useExtensionDetailRequest((state) => state.settingsTarget === pluginKey)
+  useEffect(() => {
+    if (!requested || !snapshot || !section.current) {
+      return
+    }
+    section.current.scrollIntoView({ block: 'nearest' })
+    section.current.focus({ preventScroll: true })
+    useExtensionDetailRequest.setState({ settingsTarget: null })
+  }, [requested, snapshot])
   if (!snapshot || snapshot.settings.length === 0) {
     return null
   }
   return (
-    <DetailSection title={t('auto.components.settings.PluginSettingsSection.title', 'Settings')}>
-      {snapshot.settings.map((setting) => (
-        <SettingRow
-          key={setting.key}
-          setting={setting}
-          value={snapshot.values[setting.key]}
-          error={errors[setting.key]}
-          onWrite={(value) => write(setting.key, value)}
-        />
-      ))}
-    </DetailSection>
+    <div
+      ref={section}
+      tabIndex={-1}
+      className="rounded-xl focus-visible:ring-1 focus-visible:ring-ring"
+    >
+      <DetailSection title={t('auto.components.settings.PluginSettingsSection.title', 'Settings')}>
+        {snapshot.settings.map((setting) => (
+          <SettingRow
+            key={setting.key}
+            setting={setting}
+            value={snapshot.values[setting.key]}
+            error={errors[setting.key]}
+            onWrite={(value) => write(setting.key, value)}
+          />
+        ))}
+      </DetailSection>
+    </div>
   )
 }

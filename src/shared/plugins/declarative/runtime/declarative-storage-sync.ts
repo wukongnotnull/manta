@@ -25,20 +25,41 @@ export function createDeclarativeStorageSync(options: {
   dispose(): void
 } {
   const storage = options.bridge?.storage
+  const host = options.bridge?.host
+  let disposed = false
+  const session = {
+    async get(key: string) {
+      if (!host) {
+        throw new Error('Session storage unavailable')
+      }
+      const result = await host.call('tabs.state.get', { key })
+      if (!result || typeof result !== 'object' || !('value' in result)) {
+        throw new Error('Invalid session state')
+      }
+      return result.value
+    },
+    async set(key: string, value: unknown) {
+      if (!host) {
+        throw new Error('Session storage unavailable')
+      }
+      await host.call('tabs.state.set', { key, value })
+    }
+  }
   const loads = new Set<Promise<void>>()
   // A local write wins over a read still in flight from before it.
   const writtenSince = new Map<string, number>()
   let generation = 0
 
-  function load(key: string, first: boolean): void {
-    if (!storage) {
+  function load(key: string, first: boolean, scope: 'session' | 'storage' = 'storage'): void {
+    const source = scope === 'session' ? session : storage
+    if (!source) {
       return
     }
     const startedAt = generation
-    const task = storage
+    const task = source
       .get(key)
       .then((value) => {
-        if ((writtenSince.get(key) ?? -1) >= startedAt) {
+        if (disposed || (writtenSince.get(key) ?? -1) >= startedAt) {
           return
         }
         // Why: a refresh landing before a queued edit is written would replace the value that
@@ -49,16 +70,16 @@ export function createDeclarativeStorageSync(options: {
         } else if (options.queue.holds(key)) {
           return
         }
-        applyStorageValue(key, value ?? undefined)
+        applyStorageValue(key, value ?? undefined, scope)
       })
       .catch(options.report)
       .finally(() => loads.delete(task))
     loads.add(task)
   }
 
-  watchStorageAtoms((key) => {
+  watchStorageAtoms((key, scope) => {
     generation += 1
-    load(key, true)
+    load(key, true, scope)
   })
   const subscription: OrcaDisposable | undefined = storage?.onDidChange(({ key }) => {
     generation += 1
@@ -69,13 +90,14 @@ export function createDeclarativeStorageSync(options: {
     write(entries) {
       const rest: OrcaPersistedEntry[] = []
       for (const entry of entries) {
-        if (entry.scope !== 'storage') {
+        if (entry.scope !== 'storage' && entry.scope !== 'session') {
           rest.push(entry)
           continue
         }
         generation += 1
         writtenSince.set(entry.key, generation)
-        void storage?.set(entry.key, entry.value).catch(options.report)
+        const destination = entry.scope === 'session' ? session : storage
+        void destination?.set(entry.key, entry.value).catch(options.report)
       }
       return rest
     },
@@ -83,6 +105,7 @@ export function createDeclarativeStorageSync(options: {
       await Promise.all(loads)
     },
     dispose() {
+      disposed = true
       watchStorageAtoms(null)
       subscription?.dispose()
     }

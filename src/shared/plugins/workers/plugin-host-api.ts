@@ -1,3 +1,4 @@
+import { EXTENSION_TABS_API } from './extension-tabs-api'
 import { z } from 'zod'
 import type { PluginSurface } from '../frames/plugin-protocol'
 import * as stored from './plugin-host-api-storage-schemas'
@@ -67,12 +68,7 @@ export {
   type PluginJsonValue
 } from './plugin-host-api-storage-schemas'
 
-/** Frame methods that only run on a click or key press in the frame (`userActivation`). */
-export const PLUGIN_FRAME_USER_METHODS = {
-  openExternal: 'shell.openExternal',
-  saveAs: 'files.saveAs'
-} as const
-
+export { PLUGIN_FRAME_USER_METHODS } from './plugin-host-method-spec'
 export const PLUGIN_EXTERNAL_URL_MAX_LENGTH = 8192
 export const PLUGIN_EXTERNAL_URL_PROTOCOLS: readonly string[] = ['http:', 'https:', 'mailto:']
 export const PLUGIN_SAVE_AS_MAX_BYTES = 64 * 1024 * 1024
@@ -286,6 +282,7 @@ export const PLUGIN_HOST_API = {
     params: filesSaveAsParams,
     result: filesSaveAsResult
   }),
+  ...EXTENSION_TABS_API,
   ...PLUGIN_PANEL_BRIDGE_API,
   ...PLUGIN_WORKER_ACTIONS_API,
   ...PLUGIN_EDITOR_TYPOGRAPHY_API
@@ -332,7 +329,8 @@ export function pluginFrameMethodsFor(
   isolatedGuest: boolean
 ): PluginHostMethodName[] {
   return pluginHostMethodsFor(surface).filter(
-    (name) => isolatedGuest || PLUGIN_HOST_API[name].userActivation !== true
+    (name) =>
+      isolatedGuest || (!name.startsWith('tabs.') && PLUGIN_HOST_API[name].userActivation !== true)
   )
 }
 

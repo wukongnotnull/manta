@@ -2,7 +2,8 @@ import { create } from 'zustand'
 
 /** What `orca plugin shot` changes for one capture: never written to settings or the layout. */
 type PluginViewCaptureState = {
-  /** Right-sidebar panel width in CSS pixels, or null for the user's own. */
+  tabKey?: string
+  /** Extension tab width in CSS pixels, or null for the user's own. */
   panelWidth: number | null
   /** Paint Orca dark (true) or light (false), or null for the Appearance setting. */
   dark: boolean | null
@@ -16,6 +17,7 @@ type PluginViewCaptureState = {
   /** The shot whose overrides are on screen; only its `end` puts them back. */
   owner: string | null
   begin: (overrides: {
+    tabKey?: string
     owner?: string
     panelWidth: number | null
     dark: boolean | null
@@ -39,6 +41,7 @@ export const usePluginViewCaptureStore = create<PluginViewCaptureState>()((set) 
     set((state) => ({
       editorFileId: null,
       editorSize: null,
+      tabKey: undefined,
       ...overrides,
       owner: owner ?? null,
       capturing: true,
@@ -55,6 +58,7 @@ export const usePluginViewCaptureStore = create<PluginViewCaptureState>()((set) 
       owner !== undefined && state.owner !== owner
         ? state
         : {
+            tabKey: undefined,
             panelWidth: null,
             dark: null,
             capturing: false,

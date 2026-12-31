@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>JSON 工具箱</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 12px;
+        font:
+          13px system-ui,
+          sans-serif;
+        color: var(--orca-foreground);
+        background: var(--orca-background);
+        box-sizing: border-box;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      textarea,
+      button {
+        border: 0;
+        border-radius: 8px;
+        background: var(--orca-secondary);
+        color: inherit;
+        font: inherit;
+      }
+      textarea {
+        flex: 1;
+        resize: vertical;
+        min-height: 8em;
+        padding: 12px;
+        font:
+          13px/1.5 ui-monospace,
+          monospace;
+      }
+      div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        height: 28px;
+        padding: 0 10px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--orca-accent);
+      }
+      button:disabled {
+        opacity: 0.36;
+        cursor: default;
+      }
+      #save {
+        background: var(--orca-primary);
+        color: var(--orca-primary-foreground);
+      }
+      #save:hover:enabled {
+        opacity: 0.9;
+      }
+      :focus-visible {
+        outline: 2px solid var(--orca-ring);
+        outline-offset: 2px;
+      }
+      output {
+        color: var(--orca-muted-foreground);
+      }
+    </style>
+  </head>
+  <body>
+    <label for="source">JSON 内容</label>
+    <textarea id="source" spellcheck="false" placeholder='{"name":"Manta"}' disabled></textarea>
+    <div>
+      <button id="format" disabled>格式化</button>
+      <button id="compact" disabled>压缩</button>
+      <button id="save" disabled>保存草稿</button>
+    </div>
+    <output id="feedback" aria-live="polite">正在读取草稿…</output>
+    <script>
+      const { host } = window.orca
+      const input = document.getElementById('source')
+      const feedback = document.getElementById('feedback')
+      const format = document.getElementById('format')
+      const compact = document.getElementById('compact')
+      const save = document.getElementById('save')
+      let saved = ''
+      let dirty = false
+      let saving = false
+      const canSave = host.has('tabs.state.get') && host.has('tabs.state.set')
+      function update() {
+        const changed = input.value !== saved
+        save.disabled = saving || !canSave || !changed
+        format.disabled = compact.disabled = !input.value.trim()
+        if (dirty !== changed && host.has('tabs.setDirty')) {
+          host.call('tabs.setDirty', { dirty: changed }).catch(() => {
+            feedback.textContent = '无法同步未保存状态，请及时保存。'
+          })
+        }
+        dirty = changed
+        feedback.textContent = !canSave
+          ? '当前版本仅支持临时编辑。'
+          : dirty
+            ? '草稿尚未保存。'
+            : '草稿保存在本机会话中。'
+      }
+      async function load() {
+        try {
+          const value = canSave ? (await host.call('tabs.state.get', { key: 'draft' })).value : null
+          input.value = saved = typeof value === 'string' ? value : ''
+          input.disabled = false
+          update()
+          if (!saved && canSave) {
+            feedback.textContent = '请勿在草稿中保存密钥或凭证。'
+          }
+        } catch {
+          feedback.textContent = '草稿读取失败，请重新加载此标签页。'
+        }
+      }
+      function transform(spaces) {
+        try {
+          input.value = JSON.stringify(JSON.parse(input.value), null, spaces)
+          update()
+        } catch {
+          feedback.textContent = 'JSON 格式无效，请检查引号、括号和逗号。'
+        }
+      }
+      input.oninput = update
+      format.onclick = () => transform(2)
+      compact.onclick = () => transform(0)
+      save.onclick = async () => {
+        const value = input.value
+        save.disabled = saving = true
+        try {
+          await host.call('tabs.state.set', { key: 'draft', value })
+          saved = value
+          saving = false
+          update()
+        } catch {
+          saving = false
+          update()
+          feedback.textContent = '保存失败。请检查剩余空间和 32 KiB 的单值限制。'
+        }
+      }
+      void load()
+    </script>
+  </body>
+</html>

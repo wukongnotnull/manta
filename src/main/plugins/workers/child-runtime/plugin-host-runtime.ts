@@ -72,6 +72,7 @@ export function createPluginWorkerRuntime(
   const eventHandlers = tables.events
   const pendingHostCalls = createPluginWorkerPendingHostCalls(send)
   const runningCommands = new Map<number, AbortController>()
+  const commandActivation = new AsyncLocalStorage<string | undefined>()
   const activeHookSignal = new AsyncLocalStorage<AbortSignal>()
   let initialized = false
   let shuttingDown = false
@@ -96,7 +97,8 @@ export function createPluginWorkerRuntime(
     const hookSignal = activeHookSignal.getStore()
     const effective =
       signal && hookSignal ? AbortSignal.any([signal, hookSignal]) : (signal ?? hookSignal)
-    return pendingHostCalls.call(method, params, effective)
+    const activation = method === 'tabs.open' ? commandActivation.getStore() : undefined
+    return pendingHostCalls.call(method, activation ? { activation, params } : params, effective)
   }
 
   async function handleInit(input: PluginWorkerInit): Promise<void> {
@@ -152,7 +154,9 @@ export function createPluginWorkerRuntime(
       }
       try {
         const value = await withCancelSignal(request.id, (signal) =>
-          handler(parsed.data.args, { signal })
+          commandActivation.run(parsed.data.tabActivation, () =>
+            handler(parsed.data.args, { signal })
+          )
         )
         send(pluginResult(request.id, value))
       } catch (error) {

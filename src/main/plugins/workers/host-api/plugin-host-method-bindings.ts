@@ -1,3 +1,5 @@
+import type { ExtensionTabWorkspace } from '../../../../shared/plugins/frames/extension-tab'
+import { EXTENSION_TAB_HANDLERS } from './extension-tab-methods'
 import { z } from 'zod'
 import {
   isPluginHostMethodName,
@@ -74,10 +76,11 @@ export type PluginDesktopFrameServices = {
 }
 
 export type PluginHostServices = {
+  extensionDataDir?: string
   appearance?: PluginAppearanceService | null
   /** This Orca's own editor settings; absent where no profile is loaded (relay conformance). */
   editorTypography?: PluginEditorTypographySource | null
-  resolveActiveWorktreeContext(): Promise<PluginWorktreeContext | null>
+  resolveActiveWorktreeContext(bound?: ExtensionTabWorkspace): Promise<PluginWorktreeContext | null>
   listWorktreeTerminals(worktreeId: string): Promise<PluginWorkspaceTerminal[]>
   listAgentStatuses(): readonly PluginAgentStatusRow[]
   /** The title of the orchestration task each pane runs, by pane key (`tabId:leafId`); absent
@@ -139,6 +142,7 @@ const worktreeShowAnswer = z.object({ worktree: z.object({ id: z.string() }) })
 const OK = { ok: true } as const
 
 const HANDLERS: Record<PluginHostMethodName, BoundPluginHostMethod> = {
+  ...EXTENSION_TAB_HANDLERS,
   'appearance.read': bind(api['appearance.read'], async (_params, { services }) => {
     if (!services.appearance) {
       throw new PluginHostCallError('unavailable', 'desktop appearance service is unavailable')
@@ -162,8 +166,8 @@ const HANDLERS: Record<PluginHostMethodName, BoundPluginHostMethod> = {
   }),
   'workspace.readContext': bind(
     api['workspace.readContext'],
-    async (_params, { services, surface }) => {
-      const context = await services.resolveActiveWorktreeContext()
+    async (_params, { services, surface, scope }) => {
+      const context = await services.resolveActiveWorktreeContext(scope.extensionTab)
       // A remote host may be unreachable; its workspace context still exists, so omit only its terminals.
       const terminals = context
         ? await services.listWorktreeTerminals(context.worktreeId).catch(() => [])
@@ -181,7 +185,10 @@ const HANDLERS: Record<PluginHostMethodName, BoundPluginHostMethod> = {
             scope.signal ? { signal: scope.signal } : {}
           )
         ).worktree.id
-      : (await services.resolveActiveWorktreeContext())?.worktreeId
+      : (await services.resolveActiveWorktreeContext(scope.extensionTab))?.worktreeId
+    if (scope.extensionTab && worktreeId && scope.extensionTab.worktreeId !== worktreeId) {
+      throw new PluginHostCallError('not_permitted', 'workspace does not own this tab')
+    }
     if (!worktreeId) {
       return { agents: [] }
     }

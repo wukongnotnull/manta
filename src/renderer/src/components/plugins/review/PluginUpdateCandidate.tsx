@@ -57,7 +57,7 @@ const contributionGrowthLabel = (point: PluginContributionPoint, t: Translate): 
     return t('auto.components.settings.PluginUpdateAllDialog.newCommands', 'Commands')
   }
   if (point === 'panels') {
-    return t('auto.components.settings.PluginUpdateAllDialog.newPanels', 'Adds panels')
+    return t('extensionTabs.adds', 'Adds extension tabs')
   }
   if (point === 'events') {
     return t(

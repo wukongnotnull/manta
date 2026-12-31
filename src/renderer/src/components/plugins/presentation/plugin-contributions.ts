@@ -268,7 +268,7 @@ export function describePluginContributions(
       key: `panels:${index}`,
       kind: 'panels',
       title,
-      detail: t('auto.components.settings.PluginDetailSections.panel', 'Sidebar panel'),
+      detail: t('extensionTabs.tab', 'Extension tab'),
       tone: 'default'
     })
   }

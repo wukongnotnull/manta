@@ -6,16 +6,9 @@ import {
   type PluginViewReply,
   type PluginViewRequest
 } from '../../../../../shared/plugins/view/plugin-view-protocol'
-import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import { detectLanguage } from '../../../../../shared/editor-language/editor-language-detect'
-import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
-import { canShowRightSidebarForView } from '@/components/right-sidebar/visibility/right-sidebar-visibility'
 import { useAppStore } from '@/store/index'
 import { leavePluginsForWorkspace } from '../page/plugin-contribution-action-availability'
-import {
-  selectFolderWorkspaces,
-  selectWorktreesByRepo
-} from '@/store/workspaces/catalog/workspace-record-fields'
 import { usePluginPanelsStore } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import {
   collectActivePluginCustomEditors,
@@ -23,6 +16,7 @@ import {
 } from '@/store/plugins/file-editors/plugin-custom-editors'
 import { usePluginViewCaptureStore } from '@/store/plugins/capture/plugin-view-capture'
 import {
+  extensionGuestId,
   measurePluginPanelGuest,
   measurePluginPanelSurface,
   nextPaintedFrames,
@@ -30,13 +24,17 @@ import {
   waitForPluginPanelDraw
 } from './plugin-view-panel-settle'
 import { restoreActedPanel, settleAndActOnPanel } from './plugin-view-capture-acts'
-import { pluginPanelNotShownReason } from './plugin-view-shown'
+import { extensionTabNotShown, visibleExtensionSession } from './plugin-view-shown'
+import {
+  extensionTabTargetSessionKey,
+  openExtensionTab
+} from '../../native-chat/dock-zones/extension-tab-actions'
+import { extensionTabDrawKey } from '../extension-tabs/extension-tab-draw'
 import { endPluginShotReplay, replayPluginPanel } from './plugin-view-replay'
 import { showWorkspaceForFile } from './plugin-view-editor-workspace'
 import { captureOpenEditor } from './plugin-view-editor-capture'
 import { planEditorShotCleanup, runEditorShotCleanup } from './plugin-view-editor-shot-cleanup'
 import { captureChrome } from './plugin-view-chrome-capture'
-import { pickWorkspaceToShow } from './plugin-view-workspace-pick'
 import {
   openFolderWorkspace,
   openWorkspaceFile,
@@ -53,34 +51,8 @@ const fail = (requestId: string, code: string, message: string): Failure => ({
   message
 })
 
-const NO_WORKSPACE_MESSAGE =
-  'Orca shows plugin panels and editors beside an open workspace, and none is showing or could be selected.'
 const NO_EDITOR_WORKSPACE_MESSAGE =
   'No workspace shows the file, and Orca could not open its folder as a folder workspace.'
-
-/** `open` may leave Settings or Plugins for the workspace behind it; a capture never changes the view. */
-function showWorkspace(requestId: string, leaveSettings: boolean): Failure | null {
-  if (leaveSettings) {
-    leavePluginsForWorkspace(useAppStore.getState())
-  }
-  const shown = useAppStore.getState()
-  const pick =
-    canShowRightSidebarForView(shown.activeView) && !shown.activeWorktreeId
-      ? pickWorkspaceToShow(selectWorktreesByRepo(shown), selectFolderWorkspaces(shown))
-      : null
-  if (pick) {
-    // Renderer state only: the hidden window stays hidden, and no terminal is started.
-    activateAndRevealWorkspace(pick, {
-      providesInitialSurface: true,
-      executionHostId: LOCAL_EXECUTION_HOST_ID
-    })
-  }
-  const next = useAppStore.getState()
-  if (!canShowRightSidebarForView(next.activeView) || !next.activeWorktreeId) {
-    return fail(requestId, PLUGIN_VIEW_NO_WORKSPACE_CODE, NO_WORKSPACE_MESSAGE)
-  }
-  return null
-}
 
 async function openPanel(
   request: Extract<PluginViewRequest, { kind: 'open-panel' }>
@@ -98,40 +70,59 @@ async function openPanel(
   if (!known) {
     return fail(requestId, 'panel_unavailable', `This window does not list ${tabKey} yet.`)
   }
+  const sessionKey = request.sessionKey ?? extensionTabTargetSessionKey()
+  if (!sessionKey || (request.sessionKey && !visibleExtensionSession(sessionKey))) {
+    return fail(
+      requestId,
+      capture?.ifShown ? PLUGIN_VIEW_NOT_SHOWN_CODE : PLUGIN_VIEW_NO_WORKSPACE_CODE,
+      'Choose a visible Manta session first.'
+    )
+  }
+  const key = extensionTabDrawKey(sessionKey, tabKey)
   if (capture?.ifShown) {
-    // Never open or switch: the person may have moved on to another tab.
-    const away = pluginPanelNotShownReason(useAppStore.getState(), tabKey)
-    return away
-      ? fail(requestId, PLUGIN_VIEW_NOT_SHOWN_CODE, away)
-      : capturePanel(requestId, tabKey, capture)
+    const away = extensionTabNotShown(useAppStore.getState(), sessionKey, tabKey)
+    if (away) {
+      return fail(requestId, PLUGIN_VIEW_NOT_SHOWN_CODE, away)
+    }
+  } else if (!openExtensionTab(tabKey, { sessionKey })) {
+    return fail(requestId, 'panel_unavailable', 'This extension tab is unavailable.')
   }
-  const blocked = showWorkspace(requestId, capture === undefined)
-  if (blocked) {
-    return blocked
+  if (capture) {
+    return capturePanel(requestId, key, capture, sessionKey)
   }
-  const state = useAppStore.getState()
-  state.setRightSidebarTab(tabKey)
-  state.setRightSidebarOpen(true)
-  if (!capture) {
-    return { requestId, ok: true }
+  const draw = await waitForPluginPanelDraw(key, null, 15000)
+  await nextPaintedFrames()
+  if (
+    !draw.settled ||
+    !draw.value?.drawn ||
+    draw.value.failure ||
+    draw.value.issue ||
+    !measurePluginPanelSurface(key)
+  ) {
+    return fail(requestId, 'panel_failed', 'The extension tab did not finish rendering.')
   }
-  return capturePanel(requestId, tabKey, capture)
+  return { requestId, ok: true, sessionKey }
 }
 
 async function capturePanel(
   requestId: string,
   tabKey: string,
-  capture: PluginViewCapture
+  capture: PluginViewCapture,
+  sessionKey: string
 ): Promise<PluginViewReply> {
   const wantDark = capture.colorScheme === undefined ? null : capture.colorScheme === 'dark'
   usePluginViewCaptureStore.getState().begin({
+    tabKey,
     panelWidth: capture.width ?? null,
     dark: wantDark,
     ...(capture.captureId === undefined ? {} : { owner: capture.captureId })
   })
   const status = await waitForPluginPanelDraw(tabKey, capture.guestRevision, capture.timeoutMs)
+  if (!status.settled) {
+    return fail(requestId, 'panel_timeout', 'The extension tab did not finish rendering.')
+  }
   if (status.value?.failure) {
-    return fail(requestId, 'panel_failed', `The plugin panel ${status.value.failure}.`)
+    return fail(requestId, 'panel_failed', `The extension tab ${status.value.failure}.`)
   }
   await waitForColorScheme(wantDark)
   const prepared = await settleAndActOnPanel(tabKey, status.value?.ui, capture.acts)
@@ -150,14 +141,20 @@ async function capturePanel(
     rect = measurePluginPanelSurface(tabKey)
   }
   if (!rect) {
-    return fail(requestId, 'panel_hidden', 'The plugin panel is not on screen.')
+    return fail(requestId, 'panel_hidden', 'The extension tab is not on screen.')
   }
   const dark = document.documentElement.classList.contains('dark')
+  const guestContentsId = status.value?.ui === 'html' ? extensionGuestId(tabKey) : undefined
+  if (status.value?.ui === 'html' && !guestContentsId) {
+    return fail(requestId, 'panel_hidden', 'The extension tab has detached.')
+  }
   const guestRect = status.value?.ui === 'html' ? measurePluginPanelGuest(tabKey) : null
   return {
     requestId,
     ok: true,
+    sessionKey,
     panel: {
+      ...(guestContentsId ? { guestContentsId } : {}),
       rect,
       ui: status.value?.ui ?? 'components',
       guestUrl: status.value?.guestUrl ?? null,

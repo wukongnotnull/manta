@@ -30,6 +30,7 @@ it('keeps the previous tab snapshot on quota rejection and erases only the delet
     for (const other of [
       { tabId: 'other' },
       { worktreeId: 'B' },
+      { executionHostId: 'remote:other' },
       { sessionKey: 'remote:a' },
       { extensionKey: 'test.other' }
     ]) {

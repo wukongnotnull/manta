@@ -633,7 +633,8 @@
             "sidebar.search.toggle",
             "sidebar.sourceControl.toggle",
             "sidebar.checks.toggle",
-            "sidebar.ports.toggle"
+            "sidebar.ports.toggle",
+            "tabs.open"
           ],
           "x-orca-enum-since": {
             "worktree.history.back": "1.4.160",
@@ -656,6 +657,13 @@
           "minLength": 1,
           "maxLength": 256,
           "pattern": "^[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*$"
+        },
+        "tabId": {
+          "description": "Required with tabs.open. Names a tab declared by this extension. Requires a Manta build with extension tabs.",
+          "examples": ["usage"],
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
         },
         "replaces": {
           "description": "Built-in Manta action this worker command runs in place of, from its shortcut, the palette or a menu. To also run Manta’s own, the command calls `commands.run` with the action (`workspace:write`); that never reaches a replacement. If the worker fails or takes over 2 s, Manta runs its own. The person sees it before approving and can turn it off in Settings; when two extensions replace one action, the one installed first does.",

@@ -1,5 +1,6 @@
 import { heldLaunchConfig } from '../launch/launch-evidence'
 import type { TerminalIdentityReadContext } from '../query/terminal-identity-read-context'
+import type { ExtensionTabWorkspace } from '../../../../shared/plugins/frames/extension-tab'
 import { getRepoRoutingConnectionId } from '../../../../shared/execution-host/execution-host'
 import { OrcaRuntimeWithAdoptTerminalOrphansFromInventory } from '../adoption/adopt-terminal-orphans-from-inventory'
 import type {
@@ -18,7 +19,7 @@ import { withTimeout } from '../../../../shared/concurrency/promise-timeout-fall
 import { TERMINAL_INTERACTIVE_WAIT_PROBE_TIMEOUT_MS } from './terminal-interactive-probe-budget'
 import { parsePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
 import {
-  activeSessionWorkspaceId,
+  resolveContextTarget,
   activeWorkspaceSelectorScopes,
   resolveRemoteWorkspaceContext,
   type ActiveWorkspaceContext,
@@ -152,13 +153,15 @@ export abstract class OrcaRuntimeWithGetTerminalInteractiveWait extends OrcaRunt
   }
 
   /** The workspace the stored session focuses; null on the start screen, never another tab's. */
-  async resolveActiveWorktreeContext(): Promise<ActiveWorkspaceContext | null> {
+  async resolveActiveWorktreeContext(
+    bound?: ExtensionTabWorkspace
+  ): Promise<ActiveWorkspaceContext | null> {
     const session = this.store?.getWorkspaceSession?.()
-    const hostId = session?.activeWorkspaceExecutionHostId ?? undefined
-    const worktreeId = activeSessionWorkspaceId(session)
-    if (!worktreeId) {
+    const target = resolveContextTarget(session, bound)
+    if (!target) {
       return null
     }
+    const { worktreeId, hostId } = target
     for (const scope of activeWorkspaceSelectorScopes(hostId)) {
       try {
         const resolved = await this.resolveWorkspaceSelector(`id:${worktreeId}`, scope)

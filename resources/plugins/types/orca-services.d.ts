@@ -18,6 +18,8 @@ declare module 'orca' {
   /** Events a panel can subscribe to: the theme, and workspace and agent events (each needs the
    *  read capability of its domain: `workspace:read` or `agent:read`). */
   export type OrcaEvents = {
+    'tabs.visibilityChanged': { visible: boolean }
+    'tabs.contextChanged': { id: string }
     theme: { colorScheme: 'light' | 'dark' }
   } & PluginEvents
   export function on<E extends keyof OrcaEvents>(

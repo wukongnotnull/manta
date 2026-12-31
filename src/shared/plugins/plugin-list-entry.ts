@@ -109,7 +109,7 @@ export type PluginHostListEntry = {
     title: string
     // Why `worktree`: hosts from before the rename to `workspace` still send it.
     context: 'global' | 'workspace' | 'worktree'
-    handler: { type: 'built-in'; action: string } | { type: 'worker' }
+    handler: { type: 'built-in'; action: string; tabId?: string } | { type: 'worker' }
     keybindings: { key: string; when: 'global' | 'workspace' | 'worktree' }[]
     /** The built-in action it runs in place of; absent on older hosts. */
     replaces?: string
@@ -121,6 +121,7 @@ export type PluginHostListEntry = {
   /** The hooks its manifest lists, so a window can skip asking when none applies. Absent on older
    *  hosts. */
   hooks?: string[]
+  hasSettings?: true
   hasWorker: boolean
   /** The MCP servers its manifest adds, each with its URL or command line. Absent on older hosts. */
   skills?: readonly ExtensionSkillListing[]

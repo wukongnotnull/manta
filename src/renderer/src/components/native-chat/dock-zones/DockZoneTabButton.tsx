@@ -21,22 +21,12 @@ import {
   type ChatDockTab,
   type DockZoneId
 } from './chat-dock-layout-state'
-import { resolveDockZoneTabMeta } from './dock-zone-tab-layout'
+import type { DockZoneTabMeta } from './dock-zone-tab-layout'
+import { reloadExtensionTab } from './extension-tab-actions'
+import { openExtensionDetails } from '@/components/plugins/state/extension-detail-request'
+import { useExtensionTabCatalog } from './extension-tab-catalog'
 
-function zoneLabel(t: (key: string, fallback: string) => string, zone: DockZoneId): string {
-  switch (zone) {
-    case 'left':
-      return t('components.native-chat.dockZones.zone.left', 'Left')
-    case 'right':
-      return t('components.native-chat.dockZones.zone.right', 'Right')
-    case 'top':
-      return t('components.native-chat.dockZones.zone.top', 'Top')
-    case 'bottom':
-      return t('components.native-chat.dockZones.zone.bottom', 'Bottom')
-    case 'side':
-      return t('components.native-chat.dockZones.zone.side', 'Side panel')
-  }
-}
+import { dockZoneLabel as zoneLabel } from './dock-zone-label'
 
 export { zoneLabel as dockZoneLabel }
 
@@ -52,6 +42,37 @@ export type DockZoneTabCloseActions = {
   closeTab: (tabId: string) => void
   closeOtherTabs: (tabId: string) => void
   closeAllTabs: () => void
+}
+
+function ExtensionTabContextItems({ sessionKey, tabKey }: { sessionKey: string; tabKey: string }) {
+  const t = useTranslate()
+  const tab = useExtensionTabCatalog().get(tabKey)
+  if (!tab) {
+    return null
+  }
+  return (
+    <>
+      <ContextMenuSeparator />
+      <ContextMenuItem
+        disabled={!tab.available}
+        onSelect={() => reloadExtensionTab(sessionKey, tabKey)}
+      >
+        {t('extensionTabs.reload', 'Reload tab')}
+      </ContextMenuItem>
+      {tab.hasSettings ? (
+        <ContextMenuItem
+          onSelect={() => openExtensionDetails({ extensionKey: tab.extensionKey, settings: true })}
+        >
+          {t('extensionTabs.settings', 'Extension settings')}
+        </ContextMenuItem>
+      ) : null}
+      <ContextMenuItem
+        onSelect={() => openExtensionDetails({ extensionKey: tab.extensionKey, settings: false })}
+      >
+        {t('extensionTabs.details', 'View extension details')}
+      </ContextMenuItem>
+    </>
+  )
 }
 
 export function DockZoneTabContextMenu({
@@ -178,6 +199,9 @@ export function DockZoneTabContextMenu({
             </ContextMenuSub>
           </>
         ) : null}
+        {tab.kind === 'extension' ? (
+          <ExtensionTabContextItems sessionKey={sessionKey} tabKey={tab.id} />
+        ) : null}
       </ContextMenuContent>
     </ContextMenu>
   )
@@ -185,6 +209,7 @@ export function DockZoneTabContextMenu({
 
 export function DockZoneTabButton({
   tab,
+  meta,
   zone,
   index,
   count,
@@ -202,6 +227,7 @@ export function DockZoneTabButton({
   index: number
   count: number
   active: boolean
+  meta: DockZoneTabMeta
   iconOnly?: boolean
   shrinkable?: boolean
   layout: ChatDockLayout
@@ -211,7 +237,6 @@ export function DockZoneTabButton({
   closeActions: DockZoneTabCloseActions
 }): React.JSX.Element {
   const t = useTranslate()
-  const meta = resolveDockZoneTabMeta(tab, file, t)
   const Icon = meta.icon
 
   if (iconOnly) {
@@ -293,6 +318,7 @@ export function DockZoneTabButton({
           role="tab"
           aria-selected={active}
           aria-label={meta.name}
+          title={tab.kind === 'extension' ? meta.name : undefined}
           data-preview={meta.preview ? 'true' : undefined}
           tabIndex={active ? 0 : -1}
           className="inline-flex h-full min-w-0 items-center gap-1.5 px-0.5 whitespace-nowrap focus-visible:outline-none"

@@ -49,8 +49,8 @@ export function pluginDevWatchShotPanel(
     throw new RuntimeClientError(
       'invalid_argument',
       ids.length === 0
-        ? `--shot-panel: ${entry.pluginKey} has no panels.`
-        : `--shot-panel: ${entry.pluginKey} has no panel ${requested}; its panels: ${ids.join(', ')}.`
+        ? `--shot-tab: ${entry.pluginKey} has no extension tabs.`
+        : `--shot-tab: ${entry.pluginKey} has no tab ${requested}. Available tabs include ${ids.join(', ')}.`
     )
   }
   return requested

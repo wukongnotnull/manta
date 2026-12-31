@@ -1,11 +1,10 @@
+import { pluginFrameContentRevision } from '../development/plugin-dev-revision'
+import type { ExtensionTabAction } from '../../../shared/plugins/frames/extension-tab'
 import {
   panelActionCallSchema,
   type PluginFrameEntry
 } from '../../../shared/plugins/frames/plugin-frame-bridge'
-import type {
-  PluginHostCallOutcome,
-  PluginSurface
-} from '../../../shared/plugins/frames/plugin-protocol'
+import type { PluginHostCallOutcome } from '../../../shared/plugins/frames/plugin-protocol'
 import {
   admitPluginPanelCall,
   createPluginPanelCallAdmission,
@@ -16,7 +15,7 @@ import {
   type PluginFrameSurface
 } from '../../../shared/plugins/frames/plugin-panel-shell'
 import type { ValidDiscoveredPlugin } from '../discovery/plugin-discovery'
-import type { PluginHostCaller } from '../runtime/plugin-service-host-call'
+import type { PluginServiceHostCall } from '../runtime/plugin-service-host-call'
 import { getPluginHostMethodSpec } from '../../../shared/plugins/workers/plugin-host-api'
 import type { PluginContentVerifier } from '../artifacts/plugin-content-integrity'
 import { PLUGIN_PANEL_ENTRY_MAX_BYTES } from '../../../shared/plugins/frames/plugin-frame-entry-limits'
@@ -24,27 +23,27 @@ import { readContainedPluginArtifactText } from '../artifacts/plugin-contained-a
 import {
   PluginPanelSessions,
   type PluginPanelSessionBinding,
-  type ResolvedPluginPanelSession
+  findFrameContribution,
+  panelCaller,
+  readAction,
+  extractSessionToken
 } from './panel-lifetime/plugin-panel-sessions'
 import type { PluginPanelCaller } from '../../../shared/plugins/workers/plugin-panel-bridge-protocol'
 
 type PluginPanelControllerOptions = {
   resolveApprovedPlugin: (pluginKey: string) => ValidDiscoveredPlugin | null
   contentVerifier: Pick<PluginContentVerifier, 'verify'>
-  executeHostCall: (
-    pluginKey: string,
-    method: string,
-    params: unknown,
-    surface: PluginSurface,
-    caller?: PluginHostCaller
-  ) => Promise<PluginHostCallOutcome>
+  executeHostCall: PluginServiceHostCall
   log: (pluginKey: string) => (line: string) => void
   panelAdmission?: PluginPanelCallAdmission
   /** A session's public id once it can no longer be used (its panel's requests stop). */
   onSessionClosed?: (panelId: string) => void
 }
 
-type FrameOpenOptions = { shell?: boolean }
+type FrameOpenOptions = {
+  shell?: boolean
+  extensionTab?: PluginPanelSessionBinding['extensionTab']
+}
 
 type LoadedPluginPanel = {
   entry: { html: string; ui?: 'components' }
@@ -65,10 +64,18 @@ export class PluginPanelController {
   sessionCaller(
     ownerKey: string,
     sessionToken: string
-  ): { pluginKey: string; caller: PluginPanelCaller } | null {
+  ): {
+    pluginKey: string
+    caller: PluginPanelCaller
+    extensionTab?: PluginPanelSessionBinding['extensionTab']
+  } | null {
     const binding = this.sessions.resolve(ownerKey, sessionToken)
     return binding && this.isCurrent(binding)
-      ? { pluginKey: binding.pluginKey, caller: panelCaller(binding) }
+      ? {
+          pluginKey: binding.pluginKey,
+          caller: panelCaller(binding),
+          ...(binding.extensionTab ? { extensionTab: binding.extensionTab } : {})
+        }
       : null
   }
 
@@ -113,7 +120,7 @@ export class PluginPanelController {
     sessionToken: string
   ): { pluginKey: string; rootDir: string } | null {
     const binding = this.sessions.resolve(ownerKey, sessionToken)
-    if (!binding || binding.surface !== 'panel') {
+    if (!binding || binding.surface !== 'panel' || !this.isCurrent(binding)) {
       return null
     }
     const plugin = this.options.resolveApprovedPlugin(binding.pluginKey)
@@ -121,6 +128,16 @@ export class PluginPanelController {
     return plugin && plugin.rootDir === binding.rootDir && panel?.ui === 'components'
       ? { pluginKey: binding.pluginKey, rootDir: plugin.rootDir }
       : null
+  }
+
+  hasDirtyTab(key: string): boolean {
+    return this.sessions.hasDirtyTab(key)
+  }
+
+  revokeStaleTabs(deletedSession?: string): void {
+    this.sessions.revokeStaleTabs(
+      (binding) => binding.extensionTab?.sessionKey !== deletedSession && this.isCurrent(binding)
+    )
   }
 
   revokeSession(ownerKey: string, sessionToken: string): void {
@@ -134,9 +151,13 @@ export class PluginPanelController {
   async execute(
     ownerKey: string,
     call: unknown,
-    origin: { desktop?: boolean; callerWebContentsId?: number } = {}
+    origin: {
+      desktop?: boolean
+      callerWebContentsId?: number
+      sendTabAction?: (action: ExtensionTabAction) => void
+    } = {}
   ): Promise<PluginHostCallOutcome> {
-    const sessionToken = this.extractSessionToken(call)
+    const sessionToken = extractSessionToken(call)
     if (!sessionToken) {
       return { ok: false, code: 'invalid_request', error: 'invalid panel session' }
     }
@@ -146,7 +167,7 @@ export class PluginPanelController {
     }
     // Why: a dialog or browser tab on this machine must never answer a remote client's click.
     // Their own lane: a save carries a whole file, far past the 64 KiB message budget.
-    const userMethod = getPluginHostMethodSpec(this.readAction(call))?.userActivation === true
+    const userMethod = getPluginHostMethodSpec(readAction(call))?.userActivation === true
     if (userMethod && !origin.desktop) {
       return {
         ok: false,
@@ -167,7 +188,9 @@ export class PluginPanelController {
     if (!this.isCurrent(binding)) {
       return { ok: false, code: 'unavailable', error: 'panel session is no longer available' }
     }
-    return this.options.executeHostCall(
+    const stillOpen = () =>
+      !!this.sessions.resolve(ownerKey, sessionToken) && this.isCurrent(binding)
+    const result = await this.options.executeHostCall(
       binding.pluginKey,
       parsed.data.action,
       parsed.data.params,
@@ -175,9 +198,15 @@ export class PluginPanelController {
       {
         ...(origin.desktop ? { webContentsId: origin.callerWebContentsId } : {}),
         ...(origin.desktop && parsed.data.click ? { click: parsed.data.click } : {}),
+        ...(binding.extensionTab && origin.desktop
+          ? { extensionTab: binding.extensionTab, sendTabAction: origin.sendTabAction, stillOpen }
+          : {}),
         panel: panelCaller(binding)
       }
     )
+    return binding.extensionTab && !stillOpen()
+      ? { ok: false, code: 'cancelled', error: 'extension tab is no longer open' }
+      : result
   }
 
   private isCurrent(binding: PluginPanelSessionBinding): boolean {
@@ -186,6 +215,8 @@ export class PluginPanelController {
       plugin !== null &&
       plugin.rootDir === binding.rootDir &&
       JSON.stringify(plugin.manifest) === binding.manifestRevision &&
+      (!binding.extensionTab ||
+        pluginFrameContentRevision(plugin) === binding.extensionTab.revision) &&
       findFrameContribution(plugin, binding.surface, binding.contributionId) !== null
     )
   }
@@ -215,28 +246,6 @@ export class PluginPanelController {
     this.revokeAll()
   }
 
-  private readAction(call: unknown): string {
-    try {
-      const action =
-        typeof call === 'object' && call !== null && 'action' in call ? call.action : null
-      return typeof action === 'string' ? action : ''
-    } catch {
-      return ''
-    }
-  }
-
-  private extractSessionToken(call: unknown): string | null {
-    if (typeof call !== 'object' || call === null) {
-      return null
-    }
-    try {
-      const token = (call as { sessionToken?: unknown }).sessionToken
-      return typeof token === 'string' && token.length >= 32 && token.length <= 128 ? token : null
-    } catch {
-      return null
-    }
-  }
-
   private async openFrame(
     ownerKey: string,
     pluginKey: string,
@@ -251,6 +260,12 @@ export class PluginPanelController {
     const loaded = await this.load(pluginKey, surface, contributionId, options.shell !== false)
     if (!loaded || isCurrent?.() === false) {
       return null
+    }
+    if (options.extensionTab) {
+      loaded.binding.extensionTab = options.extensionTab
+      if (!this.isCurrent(loaded.binding)) {
+        return null
+      }
     }
     return { ...loaded.entry, sessionToken: this.sessions.issue(ownerKey, loaded.binding) }
   }
@@ -317,20 +332,4 @@ export class PluginPanelController {
       return null
     }
   }
-}
-
-function panelCaller(binding: ResolvedPluginPanelSession): PluginPanelCaller {
-  return { id: binding.publicId, surface: binding.surface, contributionId: binding.contributionId }
-}
-
-function findFrameContribution(
-  plugin: ValidDiscoveredPlugin,
-  surface: PluginPanelSessionBinding['surface'],
-  id: string
-): { entry: string; ui?: string; frame?: string } | null {
-  const list =
-    surface === 'panel'
-      ? plugin.manifest.contributes.panels
-      : plugin.manifest.contributes.customEditors
-  return list.find((entry) => entry.id === id) ?? null
 }

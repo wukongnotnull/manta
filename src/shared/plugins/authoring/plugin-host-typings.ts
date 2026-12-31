@@ -67,8 +67,13 @@ export function renderPluginHostMethodMembers(
         spec.deprecatedSince === undefined
           ? ''
           : ` @deprecated since ${version(spec.deprecatedSince)}.`
+      const docs = docComment(indent, `${spec.summary} ${since}${deprecated}`)
+      const member = `${indent}${JSON.stringify(name)}: { params: ${paramsText}; result: ${result}; surfaces: ${union(spec.surfaces)} }`
+      if (member.length <= 110) {
+        return `${docs}${member}\n`
+      }
       return [
-        docComment(indent, `${spec.summary} ${since}${deprecated}`),
+        docs,
         `${indent}${JSON.stringify(name)}: {\n`,
         `${indent}  params: ${paramsText}\n`,
         `${indent}  result: ${result}\n`,

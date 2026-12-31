@@ -32,6 +32,7 @@ type PluginEvents = {
   emitEvent(event: PluginEventName, payload: unknown): void
   /** Whether any approved worker or open panel listens, so unheard events cost nothing. */
   wantsEvent(event: PluginEventName): boolean
+  refreshExtensionTabs?(): void
 }
 
 type RuntimeDelegateSource = Omit<
@@ -85,7 +86,7 @@ export function pluginRuntimeDelegate(
 ): PluginRuntimeDelegate {
   return {
     ...(callRuntime ? { callRuntime } : {}),
-    resolveActiveWorktreeContext: () => runtime.resolveActiveWorktreeContext(),
+    resolveActiveWorktreeContext: (bound) => runtime.resolveActiveWorktreeContext(bound),
     listTerminals: (...args) => runtime.listTerminals(...args),
     sendTerminal: (...args) => runtime.sendTerminal(...args),
     dispatchPluginNotification: (input) => runtime.dispatchPluginNotification(input),
@@ -225,11 +226,14 @@ export function createPluginAgentStatusForwarder(
  * The `workspace.changed` payload for the context as it is now, plus the focused worktree id the
  * watcher dedupes on (kept out of the payload because it can embed a provider path).
  */
-export async function readPluginWorkspaceChange(delegate: PluginRuntimeDelegate): Promise<{
+export async function readPluginWorkspaceChange(
+  delegate: PluginRuntimeDelegate,
+  bound?: { worktreeId: string | null; executionHostId?: string }
+): Promise<{
   change: { context: PluginWorkspaceContext }
   worktreeId: string | null
 }> {
-  const context = await delegate.resolveActiveWorktreeContext().catch(() => null)
+  const context = await delegate.resolveActiveWorktreeContext(bound).catch(() => null)
   const terminals = context
     ? await listWorkspaceTerminals(delegate, context.worktreeId).catch(() => [])
     : []
@@ -264,6 +268,8 @@ export function watchPluginWorkspaceContext(input: {
     if (signature !== last) {
       last = signature
       input.events.emitEvent('workspace.changed', change)
+    } else {
+      input.events.refreshExtensionTabs?.()
     }
   }
   const schedule = (): void => {

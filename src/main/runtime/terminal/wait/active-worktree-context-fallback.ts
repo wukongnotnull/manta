@@ -1,3 +1,4 @@
+import type { ExtensionTabWorkspace } from '../../../../shared/plugins/frames/extension-tab'
 import {
   getRepoExecutionHostId,
   LOCAL_EXECUTION_HOST_ID,
@@ -163,4 +164,29 @@ export function resolveStoredWorkspaceContext(
 /** First nonempty, trimmed label; an empty final value stays empty. */
 function nonEmpty(...values: readonly (string | undefined)[]): string {
   return values.find((value) => value && value.trim().length > 0)?.trim() ?? ''
+}
+
+export function resolveContextTarget(
+  session:
+    | (NonNullable<Parameters<typeof activeSessionWorkspaceId>[0]> & {
+        activeWorkspaceExecutionHostId?: ExecutionHostId | null
+      })
+    | null
+    | undefined,
+  bound?: ExtensionTabWorkspace
+) {
+  const worktreeId = bound ? bound.worktreeId : activeSessionWorkspaceId(session)
+  const requestedHost = bound?.executionHostId
+  const hostId = requestedHost
+    ? parseExecutionHostId(requestedHost)?.id
+    : !bound || worktreeId === activeSessionWorkspaceId(session)
+      ? (session?.activeWorkspaceExecutionHostId ?? undefined)
+      : undefined
+  if (requestedHost && !hostId) {
+    return null
+  }
+  if (!worktreeId) {
+    return null
+  }
+  return { worktreeId, hostId }
 }

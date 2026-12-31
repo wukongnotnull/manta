@@ -53,16 +53,14 @@ export function buildPluginQuickActions(
       id: `plugin:${command.pluginKey}/${command.id}`,
       kind: 'action',
       title: command.title,
-      description: t(
-        'auto.components.cmd.j.pluginQuickActions.description',
-        '{{value0}} plugin command',
-        { value0: command.pluginName }
-      ),
+      description: t('extensionTabs.commandDescription', '{{value0}} extension command', {
+        value0: command.pluginName
+      }),
       icon: Blocks,
       verbKeywords: [
         command.title,
         command.pluginName,
-        t('auto.components.cmd.j.pluginQuickActions.keyword', 'plugin command')
+        t('extensionTabs.command', 'extension command')
       ],
       isAvailable: (context) =>
         isWorkspaceScopedPluginContext(command.context) && !context.activeWorktreeId

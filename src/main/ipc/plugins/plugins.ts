@@ -1,3 +1,5 @@
+import { registerExtensionTabHandlers } from './extension-tab-ipc'
+import { withExtensionTabActivation } from '../../plugins/commands/extension-tab-activation'
 import { ipcMain } from 'electron'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
@@ -47,6 +49,7 @@ const invokeCommandArgsSchema = lazyZodSchema(() =>
   z.object({
     pluginKey: z.string().min(1),
     commandId: z.string().min(1),
+    tabSessionKey: z.string().min(1).max(4096).optional(),
     args: z.unknown().optional(),
     /** Run only if the worker can start it within this many ms (a replacement's fallback). */
     timeoutMs: z.number().int().positive().max(60_000).optional()
@@ -169,6 +172,7 @@ export function registerPluginHandlers(
     },
     ipc
   )
+  registerExtensionTabHandlers(pluginService, ipc)
   registerPluginPanelPushHandlers(pluginService, ipc)
   registerPluginStatusBarHandlers(pluginService, ipc)
 
@@ -204,7 +208,8 @@ export function registerPluginHandlers(
       await pluginService.whenReady()
       return pluginService.panels.execute(rendererPanelOwner(event.sender.id), args, {
         desktop: true,
-        callerWebContentsId: event.sender.id
+        callerWebContentsId: event.sender.id,
+        sendTabAction: (action) => event.sender.send('extensions:tabAction', action)
       })
     }
   )
@@ -218,19 +223,41 @@ export function registerPluginHandlers(
     return handlePluginPanelStateRequest(
       {
         pluginsDataDir: getPluginsDataDir(pluginService.options.userDataPath),
+        boundWorkspace: (token) =>
+          pluginService.panels.sessionCaller(owner, token)?.extensionTab?.worktreeId,
         resolveComponentsPanel: (token) => pluginService.panels.componentsPanelPlugin(owner, token)
       },
       args
     )
   })
 
-  ipc.handle('plugins:invokeCommand', async (_event, args: unknown) => {
+  ipc.handle('plugins:invokeCommand', async ({ sender }, args: unknown) => {
     // Why before whenReady: the caller's deadline started when it asked, not when plugins loaded.
     const askedAt = Date.now()
     await pluginService.whenReady()
     const parsed = invokeCommandArgsSchema.parse(args)
     const startBy = parsed.timeoutMs === undefined ? undefined : askedAt + parsed.timeoutMs
-    return pluginService.invokeCommand(parsed.pluginKey, parsed.commandId, parsed.args, startBy)
+    const invoke = (activation?: string) =>
+      pluginService.invokeCommand(
+        parsed.pluginKey,
+        parsed.commandId,
+        parsed.args,
+        startBy,
+        activation
+      )
+    if (!parsed.tabSessionKey) {
+      return invoke()
+    }
+    return withExtensionTabActivation(
+      parsed.pluginKey,
+      parsed.tabSessionKey,
+      (action) => {
+        if (!sender.isDestroyed()) {
+          sender.send('extensions:tabAction', action)
+        }
+      },
+      invoke
+    )
   })
 
   ipc.handle('plugins:getLogs', async (_event, args: unknown) => {

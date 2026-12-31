@@ -1,3 +1,4 @@
+import { transferExtensionTabDraft } from '@/components/native-chat/dock-zones/extension-tab-handoff'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import { parseExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { runtimeEnvironmentIdOrLocalUnlessTwin } from '@/lib/workspace/ownership/worktree-runtime-owner'
@@ -30,6 +31,7 @@ export async function completeWorktreeCreation(args: {
     useAppStore.getState().removePendingWorktreeCreation(args.creationId, { cleanupVm: false })
   }
   if (!args.ownedElsewhere) {
+    transferExtensionTabDraft(args.creationId, args.worktreeId, args.primaryTabId)
     // Why: an agent the host planned but did not start has no tab to seed and is not the window's to start.
     const hostAgentMissing = args.hostPlannedStartup && !args.backendSpawned
     if (!args.structuredLaunchAccepted && !hostAgentMissing) {

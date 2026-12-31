@@ -1,3 +1,4 @@
+import { confirmDiscardExtensionChanges } from '@/components/native-chat/dock-zones/extension-tab-actions'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Spinner as Loader2 } from '@phosphor-icons/react'
 import { translate } from '@/i18n/i18n'
@@ -132,6 +133,12 @@ export function PluginUpdateAllDialog({
   const update = async (): Promise<void> => {
     setBusy(true)
     setFailure(null)
+    for (const { entry } of chosen) {
+      if (!(await confirmDiscardExtensionChanges(entry.pluginKey))) {
+        setBusy(false)
+        return
+      }
+    }
     const { approved, held, failed } = await installUpdates(
       chosen.flatMap(({ entry, preview }) =>
         preview

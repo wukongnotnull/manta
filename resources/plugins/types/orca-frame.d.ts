@@ -32,6 +32,8 @@ declare module 'orca/frame' {
   /** Payloads of `orca.on(event, handler)`: frame events, and workspace and agent events (each
    *  needs the read capability of its domain: `workspace:read` or `agent:read`). */
   export type FrameEvents = PluginEvents & {
+    'tabs.visibilityChanged': { visible: boolean }
+    'tabs.contextChanged': { id: string }
     /** The `--orca-*` variables and the `light`/`dark` class on `<html>` already changed. */
     theme: FrameTheme
     /** Custom editors: a new document; `orca.document.onDidChange` is the usual way to listen. */

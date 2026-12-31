@@ -39,11 +39,8 @@ import {
   pluginFrameWorkspaceContext
 } from '../workers/host-api/plugin-workspace-projection'
 
-type PushChannel = {
-  pluginKey: string
-  deliver: (push: PluginPanelPush) => void
-}
-
+import type { ExtensionTabBinding } from '../../../shared/plugins/frames/extension-tab'
+import { type PushChannel, acceptsTabEvent, tabEventPayload } from './extension-tab-channel'
 export type PluginPanelBridgeDependencies = {
   findApprovedPlugin: (pluginKey: string) => ValidDiscoveredPlugin | null
   grantedCapabilities: (pluginKey: string) => readonly PluginCapabilityKind[] | null
@@ -82,8 +79,13 @@ export class PluginPanelBridge {
   constructor(private readonly deps: PluginPanelBridgeDependencies) {}
 
   /** A renderer listens to one open panel; the returned function stops it. */
-  open(caller: PluginPanelCaller, pluginKey: string, deliver: PushChannel['deliver']): () => void {
-    const channel: PushChannel = { pluginKey, deliver }
+  open(
+    caller: PluginPanelCaller,
+    pluginKey: string,
+    deliver: PushChannel['deliver'],
+    tab?: ExtensionTabBinding
+  ): () => void {
+    const channel: PushChannel = { pluginKey, deliver, tab, generation: 0 }
     this.channels.set(caller.id, channel)
     void this.replay(caller.id)
     return () => {
@@ -133,14 +135,36 @@ export class PluginPanelBridge {
     }
     this.replays.delete(panelId)
     for (const event of owed) {
-      const { context } = (await readPluginWorkspaceChange(delegate)).change
+      const generation = ++channel.generation
+      const { context } = (await readPluginWorkspaceChange(delegate, channel.tab)).change
+      if (generation !== channel.generation) {
+        continue
+      }
       const payload = { context: pluginFrameWorkspaceContext(context) }
       if (
         this.channels.get(panelId) === channel &&
         this.subscriptions.get(panelId)?.has(event) &&
         pluginEventCapabilityGranted(event, this.deps.grantedCapabilities(channel.pluginKey))
       ) {
+        const signature = JSON.stringify(payload)
+        if (channel.tab && channel.lastContext === signature) {
+          continue
+        }
+        channel.lastContext = signature
         channel.deliver({ kind: 'event', event, payload })
+      }
+    }
+  }
+
+  refreshExtensionTabs(only?: string): void {
+    for (const [id, channel] of this.channels) {
+      if (
+        channel.tab &&
+        (!only || only === channel.pluginKey) &&
+        this.subscriptions.get(id)?.has('workspace.changed')
+      ) {
+        this.replays.set(id, new Set(['workspace.changed']))
+        void this.replay(id)
       }
     }
   }
@@ -155,11 +179,15 @@ export class PluginPanelBridge {
     if (!plugin?.manifest.main) {
       throw new PluginHostCallError('unavailable', 'this plugin has no worker to answer requests')
     }
+    const signal = request.signal ?? this.lifetime(request.caller.id).signal
     let worker: PluginWorkerHandle
     try {
       worker = await this.deps.ensureWorker(plugin)
     } catch (error) {
       throw new PluginHostCallError('unavailable', errorText(error))
+    }
+    if (signal.aborted) {
+      throw new PluginHostCallError('cancelled', 'extension tab closed')
     }
     let output: unknown
     try {
@@ -168,7 +196,7 @@ export class PluginPanelBridge {
         input: request.input,
         panel: request.caller,
         timeoutMs: request.timeoutMs ?? PLUGIN_PANEL_REQUEST_DEFAULT_TIMEOUT_MS,
-        signal: request.signal ?? this.lifetime(request.caller.id).signal
+        signal
       })
     } catch (error) {
       const code =
@@ -226,16 +254,22 @@ export class PluginPanelBridge {
     if (!projected.success) {
       return 0
     }
+    if (event === 'workspace.changed') {
+      this.refreshExtensionTabs(only?.pluginKey)
+    }
     const payload = pluginFrameEventPayload(event, projected.data)
     let delivered = 0
     for (const [panelId, channel] of this.channels) {
+      if (!acceptsTabEvent(channel.tab, event, projected.data)) {
+        continue
+      }
       if (
         (!only || channel.pluginKey === only.pluginKey) &&
         this.subscriptions.get(panelId)?.has(event) === true &&
         this.deps.findApprovedPlugin(channel.pluginKey) &&
         pluginEventCapabilityGranted(event, this.deps.grantedCapabilities(channel.pluginKey))
       ) {
-        channel.deliver({ kind: 'event', event, payload })
+        channel.deliver({ kind: 'event', event, payload: tabEventPayload(channel, event, payload) })
         delivered += 1
       }
     }

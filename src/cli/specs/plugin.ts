@@ -4,6 +4,7 @@ import { LOCAL_COMMAND_FLAGS } from '../arguments/args'
 import { PLUGIN_TEMPLATE_NAMES } from '../plugins/authoring/plugin-template-names'
 import { PLUGIN_DEV_HOOK_COMMAND_SPEC, PLUGIN_DEV_REQUEST_COMMAND_SPEC } from './plugin-dev-request'
 
+const WATCH_CAPTURE_FLAGS = ['shot', 'shot-panel', 'shot-tab', 'session']
 const TEMPLATES = PLUGIN_TEMPLATE_NAMES.join('|')
 
 const EXIT_CODES_NOTE =
@@ -205,10 +206,10 @@ export const PLUGIN_RUNTIME_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['plugin', 'dev', 'watch'],
-    summary: 'Load a plugin folder, then stream its logs and reloads until Ctrl-C',
+    summary: 'Load an extension folder, then stream logs and reloads until Ctrl-C',
     usage:
-      'orca plugin dev watch <dir> [--check] [--shot <out-dir> [--shot-panel <id>]] [--approve <fingerprint>] [--json]',
-    allowedFlags: [...GLOBAL_FLAGS, 'dir', 'approve', 'check', 'shot', 'shot-panel'],
+      'orca plugin dev watch <dir> [--check] [--shot <out-dir> [--shot-tab <id>] [--session <key>]] [--approve <fingerprint>] [--json]',
+    allowedFlags: [...GLOBAL_FLAGS, 'dir', 'approve', 'check', ...WATCH_CAPTURE_FLAGS],
     positionalArgs: ['dir'],
     notes: [
       'The inner loop: loads the folder like `orca plugin dev load` (refreshing its .orca/types), then prints each log line its panels, editors and worker write, every reload a save causes, and status changes such as errored or invalid with the error.',
@@ -216,7 +217,7 @@ export const PLUGIN_RUNTIME_COMMAND_SPECS: CommandSpec[] = [
       'When an edit asks for new access it prints the `orca plugin dev reload <dir> --approve <fingerprint>` command to run from another shell; this one keeps watching.',
       'Ctrl-C unloads the folder (unless it was loaded before this command) and exits 0; a second Ctrl-C exits at once. If the connection to Orca drops it says so and exits 1.',
       "--check runs `orca plugin check` after the load and after each reload and prints the result inline (one `check` event with --json; it fails while Orca does not run the plugin, such as pending approval, even if the panels render). Like `orca plugin check` it runs the plugin's code on this machine, unsandboxed, so use it on code you trust; it needs a local folder.",
-      '--shot <out-dir> opens one panel in the right sidebar once (the first, or --shot-panel <id>; an unknown id fails at start), then after the load and each reload that leaves the plugin running saves a PNG of it, like `orca plugin shot`, to <out-dir>/<plugin-key>-<panel>.png (overwritten; a `shot` event). It never switches the sidebar again: while you show another tab or close the sidebar it skips, with one `shot_skipped` event per time away, and resumes when the panel is back. With --check, the check runs first. Needs the Orca desktop app.',
+      '--shot <out-dir> opens the first extension tab or --shot-tab <id> and saves a PNG after each successful reload. --shot-panel remains an alias for --shot-tab. Use --session <key> to select the exact session. Otherwise the first open fixes the session for this watch. When that tab is hidden or its session is inactive, capture pauses until it is visible again.',
       '--json prints one JSON object per line: `loaded`, `log`, `reloaded`, `status`, `approval`, `check`, `shot`, `shot_skipped`, `warning`, `disconnected`, `unloaded` (field `type`). A failed first load prints the usual error envelope instead, on one line.',
       APPROVE_NOTE,
       'With --environment the folder is a path on that Orca server; pass it absolute.',

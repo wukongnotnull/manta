@@ -2,8 +2,13 @@ import type { AppState } from '@/store/types'
 import type { Tab } from '../../../shared/workspace-layout/tab-groups/tab-types'
 import { isStructuredTab } from '../../../shared/agent-session/view/structured-agent-session-tab'
 
+type FocusedTabState = Pick<
+  AppState,
+  'groupsByWorktree' | 'activeGroupIdByWorktree' | 'unifiedTabsByWorktree'
+>
+
 /** The tab the workspace's focused tab group shows. */
-export function selectFocusedTab(state: AppState, worktreeId: string | null): Tab | null {
+export function selectFocusedTab(state: FocusedTabState, worktreeId: string | null): Tab | null {
   if (!worktreeId) {
     return null
   }
@@ -14,13 +19,19 @@ export function selectFocusedTab(state: AppState, worktreeId: string | null): Ta
 }
 
 /** The native chat in the workspace's focused tab group, if that group shows one. */
-export function selectFocusedChatTab(state: AppState, worktreeId: string | null): Tab | null {
+export function selectFocusedChatTab(
+  state: FocusedTabState,
+  worktreeId: string | null
+): Tab | null {
   const tab = selectFocusedTab(state, worktreeId)
   return tab && isStructuredTab(tab) ? tab : null
 }
 
 /** The terminal session in the workspace's focused tab group, if that group shows one. */
-export function selectFocusedTerminalTab(state: AppState, worktreeId: string | null): Tab | null {
+export function selectFocusedTerminalTab(
+  state: FocusedTabState,
+  worktreeId: string | null
+): Tab | null {
   const tab = selectFocusedTab(state, worktreeId)
   return tab && tab.contentType === 'terminal' ? tab : null
 }

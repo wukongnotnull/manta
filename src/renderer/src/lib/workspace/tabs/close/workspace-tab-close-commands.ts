@@ -1,3 +1,4 @@
+import { closeSessionWithExtensionTabs } from '@/components/native-chat/dock-zones/extension-session-close'
 import { editorContentIsReferenced } from '@/store/slices/editor/tabs/workspace-editor-files'
 import { createNonSecureContextUuid as createBrowserUuid } from '../../../../../../shared/identifiers/non-secure-context-uuid'
 import type { Tab } from '../../../../../../shared/workspace-layout/tab-groups/tab-types'
@@ -53,18 +54,11 @@ export function createWorkspaceTabCloseCommands({
     }
     const whenEmptied = opts?.whenEmptied ?? null
     if (item.contentType === 'agent-session') {
-      const close = () => {
-        const state = useAppStore.getState()
-        // Checked when the close runs, not only when it was asked for: a hostless Home locks once this
-        // app's records arrive, which can land while admission or a confirmation is still pending.
-        const live = state.unifiedTabsByWorktree[worktreeId]?.find((tab) => tab.id === item.id)
-        if (isBotChatTab(live ?? item, state)) {
-          return
-        }
-        if (state.closeUnifiedTab(item.id)) {
-          whenEmptied?.()
-        }
-      }
+      const close = (current?: () => boolean) =>
+        closeSessionWithExtensionTabs(item, {
+          canClose: (live) => (current?.() ?? true) && !isBotChatTab(live, useAppStore.getState()),
+          onClosed: whenEmptied ?? undefined
+        })
       const state = useAppStore.getState()
       const live = state.unifiedTabsByWorktree[worktreeId]?.find((tab) => tab.id === item.id)
       const target = structuredAgentSessionTargetForTab(state, live ?? item)
@@ -84,11 +78,9 @@ export function createWorkspaceTabCloseCommands({
           (busy, attempt) =>
             new Promise<void>((resolve) => {
               const confirmed = () => {
-                try {
-                  if (attempt.current()) {
-                    close()
-                  }
-                } finally {
+                if (attempt.current()) {
+                  void close(() => attempt.current()).finally(resolve)
+                } else {
                   resolve()
                 }
               }
@@ -105,7 +97,7 @@ export function createWorkspaceTabCloseCommands({
             })
         )
       } else {
-        close()
+        void close()
       }
       return
     }
@@ -124,7 +116,10 @@ export function createWorkspaceTabCloseCommands({
       if (!plan.closesLocally || plan.localCloseReason === 'cleanup') {
         return
       }
-    } else if (item.contentType === 'simulator' || item.contentType === 'room') {
+    } else if (item.contentType === 'room') {
+      void closeSessionWithExtensionTabs(item, { onClosed: whenEmptied ?? undefined })
+      return
+    } else if (item.contentType === 'simulator') {
       closeUnifiedTab(item.id)
     } else {
       // Why: a custom editor frame may still hold edits the dirty check must see.

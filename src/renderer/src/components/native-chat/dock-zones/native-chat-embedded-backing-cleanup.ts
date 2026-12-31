@@ -169,6 +169,11 @@ export function cleanupOrphanedNativeChatEmbeddedBacking(
     return
   }
   for (const sessionKey of deletedOwnerSessionKeys) {
+    if (typeof window !== 'undefined') {
+      void window.api?.plugins?.deleteExtensionTabSession?.(sessionKey).catch(() => {
+        console.warn('Could not clear deleted session extension state')
+      })
+    }
     appStoreActions.deleteChatDockLayout(sessionKey)
   }
   const orphans = orphanedNativeChatEmbeddedBacking(useAppStore.getState(), deletedOwnerSessionKeys)

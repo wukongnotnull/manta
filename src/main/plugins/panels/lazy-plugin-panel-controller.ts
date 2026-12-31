@@ -60,6 +60,13 @@ export class LazyPluginPanelController implements PluginPanelControllerSurface {
   componentsPanelRoot: PluginPanelController['componentsPanelRoot'] = (ownerKey, sessionToken) =>
     this.controller?.componentsPanelRoot(ownerKey, sessionToken) ?? null
 
+  hasDirtyTab(key: string): boolean {
+    return this.controller?.hasDirtyTab(key) ?? false
+  }
+
+  revokeStaleTabs: PluginPanelController['revokeStaleTabs'] = (deletedSession) =>
+    this.controller?.revokeStaleTabs(deletedSession)
+
   revokeSession: PluginPanelController['revokeSession'] = (ownerKey, sessionToken) => {
     if (this.controller) {
       this.controller.revokeSession(ownerKey, sessionToken)

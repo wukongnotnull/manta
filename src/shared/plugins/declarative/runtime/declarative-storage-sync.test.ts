@@ -97,3 +97,47 @@ describe('storage atom refresh', () => {
     expect(storage.saved).toEqual([])
   })
 })
+
+it('keeps a session atom separate from extension storage under the same key', async () => {
+  const storage = storageBridge()
+  let session: unknown = 'session draft'
+  storage.bridge.host = {
+    async call(method, params) {
+      if (method === 'tabs.state.get') {
+        return { value: session }
+      }
+      if (
+        method === 'tabs.state.set' &&
+        params &&
+        typeof params === 'object' &&
+        'value' in params
+      ) {
+        session = params.value
+        return { ok: true }
+      }
+      throw new Error('Unexpected session operation')
+    }
+  }
+  const persistence = createDeclarativePersistence({
+    bridge: storage.bridge,
+    report: (error) => {
+      throw error
+    },
+    post: () => {
+      throw new Error('Session state reached shared persistence')
+    }
+  })
+  dispose = persistence.dispose
+  const draft = atom('session-draft', '', { persist: 'session' })
+  storage.resolveReads('unrelated')
+  await persistence.loaded()
+  expect(read(draft)).toBe('session draft')
+  storage.workerChanged('session-draft')
+  storage.resolveReads('shared draft')
+  await persistence.loaded()
+  expect(read(draft)).toBe('session draft')
+  set(draft, 'updated')
+  persistence.flush()
+  expect(session).toBe('updated')
+  expect(storage.saved).toEqual([])
+})

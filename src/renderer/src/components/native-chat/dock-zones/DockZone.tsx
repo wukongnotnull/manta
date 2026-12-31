@@ -1,3 +1,5 @@
+import { confirmCloseExtensionTabs, useDirtyExtensionTabKeys } from './extension-tab-actions'
+import { useExtensionTabCatalog } from './extension-tab-catalog'
 import { useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -33,13 +35,26 @@ export function useDockZoneCloseActions(
   const ownerTabId = useContext(NativeChatViewTabContext)?.tabId ?? null
   return useMemo(() => {
     const owner = { ownerSessionKey: sessionKey, ownerTabId }
+    const confirmBulkClose = (keep?: string): Promise<boolean> =>
+      confirmCloseExtensionTabs(
+        sessionKey,
+        zoneState?.tabs
+          .filter((tab) => tab.kind === 'extension' && tab.id !== keep)
+          .map((tab) => tab.id) ?? []
+      )
     const isTerminal = (tabId: string): boolean =>
       zoneState?.tabs.find((tab) => tab.id === tabId)?.kind === 'terminal'
     const otherTerminalOpen = (tabId: string): boolean =>
       zoneState?.tabs.some((tab) => tab.kind === 'terminal' && tab.id !== tabId) === true
     const anyTerminalOpen = zoneState?.tabs.some((tab) => tab.kind === 'terminal') === true
     return {
-      closeTab: (tabId) => {
+      closeTab: async (tabId) => {
+        if (
+          zoneState?.tabs.some((tab) => tab.id === tabId && tab.kind === 'extension') &&
+          !(await confirmCloseExtensionTabs(sessionKey, [tabId]))
+        ) {
+          return
+        }
         if (isTerminal(tabId)) {
           closeNativeChatSidePanelTerminals({
             owner,
@@ -49,7 +64,10 @@ export function useDockZoneCloseActions(
         }
         appStoreActions.closeChatDockTab(sessionKey, tabId)
       },
-      closeOtherTabs: (tabId) => {
+      closeOtherTabs: async (tabId) => {
+        if (!(await confirmBulkClose(tabId))) {
+          return
+        }
         if (otherTerminalOpen(tabId)) {
           closeNativeChatSidePanelTerminals({
             owner,
@@ -59,7 +77,10 @@ export function useDockZoneCloseActions(
         }
         appStoreActions.closeOtherChatDockTabs(sessionKey, tabId)
       },
-      closeAllTabs: () => {
+      closeAllTabs: async () => {
+        if (!(await confirmBulkClose())) {
+          return
+        }
         if (anyTerminalOpen) {
           closeNativeChatSidePanelTerminals({
             owner,
@@ -118,9 +139,15 @@ export function DockZone({
   const closeActions = useDockZoneCloseActions(sessionKey, zone, zoneState)
   const size = layout.sizes[zone]
 
+  const catalog = useExtensionTabCatalog()
+  const dirty = useDirtyExtensionTabKeys(sessionKey)
   const tabItems = zoneState.tabs.map((tab) => {
     const file = coordination.fileForTab(tab)
-    return { tab, file, meta: resolveDockZoneTabMeta(tab, file, t) }
+    return {
+      tab,
+      file,
+      meta: resolveDockZoneTabMeta(tab, file, t, catalog.get(tab.id), dirty.has(tab.id))
+    }
   })
   const iconKeys = tabItems.map(({ meta }) => meta.iconKey)
   const iconKeysSignature = iconKeys.join('\u001f')
@@ -238,6 +265,7 @@ export function DockZone({
             {displayMode === 'capsule' && activeTab ? (
               <DockZoneTabCapsule
                 tabs={zoneState.tabs}
+                items={tabItems}
                 activeTab={activeTab}
                 zone={zone}
                 layout={layout}
@@ -272,7 +300,7 @@ export function DockZone({
                   }
                 }}
               >
-                {tabItems.map(({ tab, file }, index) => {
+                {tabItems.map(({ tab, file, meta }, index) => {
                   const isActive = tab.id === activeTab?.id
                   return (
                     <DockZoneTabButton
@@ -287,6 +315,7 @@ export function DockZone({
                       layout={layout}
                       sessionKey={sessionKey}
                       file={file}
+                      meta={meta}
                       onKeepFileOpen={coordination.keepFileOpen}
                       closeActions={closeActions}
                     />
@@ -297,6 +326,8 @@ export function DockZone({
 
             <span ref={newTabTriggerRef} className="inline-flex shrink-0">
               <DockZoneNewTabMenu
+                sessionKey={sessionKey}
+                zone={zone}
                 availableKinds={availableKinds}
                 onOpenKind={(kind) => appStoreActions.openChatDockKind(sessionKey, kind, zone)}
               />

@@ -23,7 +23,7 @@ export function pluginTrustLabel(trust: PluginTrust, t: Translate = translate): 
     return trust.editor
       ? t('auto.components.settings.pluginConsentCopy.opensAndEditsFiles', 'Opens and edits files')
       : trust.sidebarPanel
-        ? t('auto.components.settings.pluginConsentCopy.addsPanel', 'Adds a panel')
+        ? t('extensionTabs.adds', 'Adds extension tabs')
         : t('auto.components.settings.pluginConsentCopy.runsPluginCode', 'Runs plugin code')
   }
   return t('auto.components.settings.pluginConsentCopy.contentOnly', 'Content only')

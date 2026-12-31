@@ -21,7 +21,10 @@ import type { PluginAppearanceService } from '../../appearance/plugin-appearance
 import type { PluginEditorTypographySource } from '../../appearance/plugin-editor-typography'
 
 export type PluginRuntimeDelegate = {
-  resolveActiveWorktreeContext(): Promise<{
+  resolveActiveWorktreeContext(bound?: {
+    worktreeId: string | null
+    executionHostId?: string
+  }): Promise<{
     worktreeId: string
     identityKey?: string
     path: string
@@ -69,6 +72,7 @@ export function bindPluginHostServices(input: {
   const declared = new Map((input.declaredSettings ?? []).map((setting) => [setting.key, setting]))
   const { delegate, pluginsDataDir } = input
   return {
+    extensionDataDir: pluginsDataDir,
     appearance: input.appearance ?? null,
     editorTypography: input.editorTypography ?? null,
     desktop: input.desktop ?? null,
@@ -79,8 +83,8 @@ export function bindPluginHostServices(input: {
       : null,
     runtimeRpc: delegate.callRuntime ?? null,
     renderer: input.renderer ?? null,
-    resolveActiveWorktreeContext: async () => {
-      const context = await delegate.resolveActiveWorktreeContext()
+    resolveActiveWorktreeContext: async (bound) => {
+      const context = await delegate.resolveActiveWorktreeContext(bound)
       if (!context) {
         return null
       }

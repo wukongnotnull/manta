@@ -1,0 +1,39 @@
+{
+  "manifestVersion": 2,
+  "execution": "sandboxed-ui",
+  "id": "usage-dashboard",
+  "name": "用量仪表盘",
+  "description": "查看当前工作区的终端用量与 Agent 状态。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "pluginApi": 1,
+  "contributes": {
+    "panels": [
+      {
+        "id": "usage",
+        "title": "用量仪表盘",
+        "icon": "bar-chart-3",
+        "entry": "src/dashboard.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "show",
+        "title": "打开用量仪表盘",
+        "action": "tabs.open",
+        "tabId": "usage"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "agent:read"
+    }
+  ]
+}

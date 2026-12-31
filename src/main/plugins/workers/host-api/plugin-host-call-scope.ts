@@ -1,3 +1,5 @@
+import type { ExtensionTabAction } from '../../../../shared/plugins/frames/extension-tab'
+import type { ExtensionTabInstance } from '../../panels/panel-lifetime/plugin-panel-sessions'
 import type { PluginErrorCode } from '../../../../shared/plugins/frames/plugin-protocol'
 import type { PluginPanelCaller } from '../../../../shared/plugins/workers/plugin-panel-bridge-protocol'
 import type { PluginLinkClick } from '../../../../shared/plugins/view/plugin-view-protocol'
@@ -8,6 +10,10 @@ import type { PluginLinkClick } from '../../../../shared/plugins/view/plugin-vie
  * write, a save dialog) never commits for a plugin that lost its approval meanwhile.
  */
 export type PluginHostCallScope = {
+  extensionTab?: ExtensionTabInstance
+  sendTabAction?: (action: ExtensionTabAction) => void
+  openFromCommand?: (id: string) => void
+  declaredTabs?: readonly string[]
   assertActive(): void
   /** The WebContents whose frame made the call (desktop IPC only): dialogs and budgets bind to it. */
   callerWebContentsId?: number

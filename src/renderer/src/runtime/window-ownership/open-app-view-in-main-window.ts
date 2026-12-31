@@ -1,3 +1,4 @@
+import { openExtensionDetails } from '@/components/plugins/state/extension-detail-request'
 import type { OpenInMainWindowRequest } from '../../../../shared/window-ownership/main-window-view-request'
 import { openBotAutomation, openBotAutomations } from '@/components/bots/bot-automation-open'
 import { isSettingsNavigationTarget } from '@/components/settings/navigation/settings-navigation-types'
@@ -42,7 +43,11 @@ function applyMainWindowViewRequest(request: OpenInMainWindowRequest): void {
       store.openMobilePage()
       return
     case 'plugins':
-      store.openPluginsPage()
+      if (request.extensionDetail) {
+        openExtensionDetails(request.extensionDetail)
+      } else {
+        store.openPluginsPage()
+      }
       return
     case 'activity':
       store.openActivityPage()

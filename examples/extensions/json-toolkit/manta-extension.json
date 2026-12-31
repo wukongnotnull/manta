@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 2,
+  "execution": "sandboxed-ui",
+  "id": "json-toolkit",
+  "name": "JSON 工具箱",
+  "description": "在本地格式化和压缩 JSON，按会话保存草稿。",
+  "version": "1.0.0",
+  "engines": {
+    "manta": ">=0.3.15"
+  },
+  "pluginApi": 1,
+  "contributes": {
+    "panels": [
+      {
+        "id": "json",
+        "title": "JSON 工具箱",
+        "icon": "code",
+        "entry": "index.html",
+        "whenHidden": "keep"
+      }
+    ],
+    "commands": [
+      {
+        "id": "show",
+        "title": "打开 JSON 工具箱",
+        "action": "tabs.open",
+        "tabId": "json"
+      }
+    ]
+  },
+  "capabilities": []
+}

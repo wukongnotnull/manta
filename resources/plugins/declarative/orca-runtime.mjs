@@ -127,7 +127,7 @@ function resetAtoms() {
   }
 }
 function stored(inner) {
-  if (!inner.key || inner.persist === "storage") {
+  if (!inner.key || inner.persist === "storage" || inner.persist === "session") {
     return { found: false };
   }
   const entry = snapshot[inner.persist].get(inner.key);
@@ -151,8 +151,8 @@ function atom(...args) {
     throw new Error(`atom key "${key}" is already used`);
   }
   const persist = options.persist ?? "memory";
-  if (!["memory", "plugin", "workspace", "storage"].includes(persist)) {
-    throw new TypeError('persist is "memory", "plugin", "workspace" or "storage"');
+  if (!["memory", "plugin", "workspace", "storage", "session"].includes(persist)) {
+    throw new TypeError('persist is "memory", "plugin", "workspace", "storage" or "session"');
   }
   const result = create(initial, {
     key,
@@ -166,8 +166,8 @@ function atom(...args) {
     inner.value = hydrated.value;
   }
   keyed.set(key, result);
-  if (persist === "storage") {
-    onStorageAtom?.(key);
+  if (persist === "storage" || persist === "session") {
+    onStorageAtom?.(key, persist);
   }
   return result;
 }
@@ -261,14 +261,15 @@ function watchMemoryAtoms(listener) {
 function watchStorageAtoms(listener) {
   onStorageAtom = listener;
   for (const [key, target] of keyed) {
-    if (listener && target[ATOM].persist === "storage") {
-      listener(key);
+    const scope = target[ATOM].persist;
+    if (listener && (scope === "storage" || scope === "session")) {
+      listener(key, scope);
     }
   }
 }
-function applyStorageValue(key, value) {
+function applyStorageValue(key, value, scope = "storage") {
   const inner = keyed.get(key)?.[ATOM];
-  if (inner?.persist === "storage") {
+  if (inner?.persist === scope) {
     assign(inner, value === void 0 ? inner.initial : value, false);
   }
 }
@@ -991,12 +992,16 @@ function createPersistQueue(options) {
   }
   return {
     add(target) {
-      const key = persistedEntry(target)?.key;
-      if (key === void 0) {
+      const entry = persistedEntry(target);
+      if (!entry) {
         return;
       }
-      pending.set(key, target);
-      timer ??= setTimeout(flush, PERSIST_DEBOUNCE_MS);
+      pending.set(entry.key, target);
+      if (entry.scope === "session") {
+        queueMicrotask(flush);
+      } else {
+        timer ??= setTimeout(flush, PERSIST_DEBOUNCE_MS);
+      }
     },
     holds: (key) => pending.has(key),
     drop: (key) => {
@@ -1009,16 +1014,37 @@ function createPersistQueue(options) {
 // src/shared/plugins/declarative/runtime/declarative-storage-sync.ts
 function createDeclarativeStorageSync(options) {
   const storage2 = options.bridge?.storage;
+  const host2 = options.bridge?.host;
+  let disposed = false;
+  const session = {
+    async get(key) {
+      if (!host2) {
+        throw new Error("Session storage unavailable");
+      }
+      const result = await host2.call("tabs.state.get", { key });
+      if (!result || typeof result !== "object" || !("value" in result)) {
+        throw new Error("Invalid session state");
+      }
+      return result.value;
+    },
+    async set(key, value) {
+      if (!host2) {
+        throw new Error("Session storage unavailable");
+      }
+      await host2.call("tabs.state.set", { key, value });
+    }
+  };
   const loads = /* @__PURE__ */ new Set();
   const writtenSince = /* @__PURE__ */ new Map();
   let generation = 0;
-  function load(key, first) {
-    if (!storage2) {
+  function load(key, first, scope = "storage") {
+    const source = scope === "session" ? session : storage2;
+    if (!source) {
       return;
     }
     const startedAt = generation;
-    const task = storage2.get(key).then((value) => {
-      if ((writtenSince.get(key) ?? -1) >= startedAt) {
+    const task = source.get(key).then((value) => {
+      if (disposed || (writtenSince.get(key) ?? -1) >= startedAt) {
         return;
       }
       if (first) {
@@ -1026,13 +1052,13 @@ function createDeclarativeStorageSync(options) {
       } else if (options.queue.holds(key)) {
         return;
       }
-      applyStorageValue(key, value ?? void 0);
+      applyStorageValue(key, value ?? void 0, scope);
     }).catch(options.report).finally(() => loads.delete(task));
     loads.add(task);
   }
-  watchStorageAtoms((key) => {
+  watchStorageAtoms((key, scope) => {
     generation += 1;
-    load(key, true);
+    load(key, true, scope);
   });
   const subscription = storage2?.onDidChange(({ key }) => {
     generation += 1;
@@ -1042,13 +1068,14 @@ function createDeclarativeStorageSync(options) {
     write(entries) {
       const rest = [];
       for (const entry of entries) {
-        if (entry.scope !== "storage") {
+        if (entry.scope !== "storage" && entry.scope !== "session") {
           rest.push(entry);
           continue;
         }
         generation += 1;
         writtenSince.set(entry.key, generation);
-        void storage2?.set(entry.key, entry.value).catch(options.report);
+        const destination = entry.scope === "session" ? session : storage2;
+        void destination?.set(entry.key, entry.value).catch(options.report);
       }
       return rest;
     },
@@ -1056,6 +1083,7 @@ function createDeclarativeStorageSync(options) {
       await Promise.all(loads);
     },
     dispose() {
+      disposed = true;
       watchStorageAtoms(null);
       subscription?.dispose();
     }

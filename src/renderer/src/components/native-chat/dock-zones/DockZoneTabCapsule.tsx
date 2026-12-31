@@ -7,10 +7,11 @@ import { appStoreActions } from '@/store/actions'
 import type { ChatDockLayout, ChatDockTab, DockZoneId } from './chat-dock-layout-state'
 import type { DockZoneFileCoordination } from './DockZoneContent'
 import { DockZoneTabContextMenu, type DockZoneTabCloseActions } from './DockZoneTabButton'
-import { resolveDockZoneTabMeta } from './dock-zone-tab-layout'
+import type { DockZoneTabMeta } from './dock-zone-tab-layout'
 
 export function DockZoneTabCapsule({
   tabs,
+  items,
   activeTab,
   zone,
   layout,
@@ -19,6 +20,7 @@ export function DockZoneTabCapsule({
   closeActions
 }: {
   tabs: readonly ChatDockTab[]
+  items: readonly { meta: DockZoneTabMeta }[]
   activeTab: ChatDockTab
   zone: DockZoneId
   layout: ChatDockLayout
@@ -40,11 +42,9 @@ export function DockZoneTabCapsule({
     tabs.findIndex((tab) => tab.id === activeTab.id)
   )
   const activeFile = coordination.fileForTab(activeTab)
-  const activeMeta = resolveDockZoneTabMeta(activeTab, activeFile, t)
+  const activeMeta = items[activeIndex].meta
   const ActiveIcon = activeMeta.icon
-  const anyOtherDirty = tabs.some(
-    (tab) => tab.id !== activeTab.id && coordination.fileForTab(tab)?.dirty === true
-  )
+  const anyOtherDirty = items.some(({ meta }, index) => index !== activeIndex && meta.dirty)
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -66,6 +66,7 @@ export function DockZoneTabCapsule({
           <button
             type="button"
             data-chat-dock-tab-capsule="true"
+            title={activeTab.kind === 'extension' ? activeMeta.name : undefined}
             aria-label={t(
               'components.native-chat.dockZones.switchTab',
               '{{name}} — Switch tab ({{count}} open)',
@@ -77,6 +78,11 @@ export function DockZoneTabCapsule({
             )}
             onKeyDown={(event) => {
               if (open) {
+                return
+              }
+              if (event.key === 'Delete' || event.key === 'Backspace') {
+                event.preventDefault()
+                closeActions.closeTab(activeTab.id)
                 return
               }
               if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
@@ -145,7 +151,7 @@ export function DockZoneTabCapsule({
         >
           {tabs.map((tab, index) => {
             const file = coordination.fileForTab(tab)
-            const meta = resolveDockZoneTabMeta(tab, file, t)
+            const meta = items[index].meta
             const Icon = meta.icon
             const isActive = tab.id === activeTab.id
             return (
@@ -177,6 +183,7 @@ export function DockZoneTabCapsule({
                     role="tab"
                     aria-selected={isActive}
                     aria-label={meta.name}
+                    title={tab.kind === 'extension' ? meta.name : undefined}
                     data-preview={meta.preview ? 'true' : undefined}
                     className={cn(
                       'flex h-full min-w-0 flex-1 items-center gap-2 text-left focus-visible:outline-none',

@@ -234,11 +234,11 @@ export async function startPluginWorker(
 
   return {
     commands,
-    invokeCommand(commandId, args) {
+    invokeCommand(commandId, args, tabActivation) {
       return sendPluginWorkerRequest(
         requests,
         WORKER_METHODS.invokeCommand,
-        { commandId, args },
+        { commandId, args, ...(tabActivation ? { tabActivation } : {}) },
         invokeTimeoutMs,
         commandId
       )

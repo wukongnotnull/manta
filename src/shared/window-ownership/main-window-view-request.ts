@@ -1,3 +1,4 @@
+import { isQualifiedPluginKey } from '../plugins/frames/plugin-tab-key'
 import type { ExecutionHostId } from '../execution-host/execution-host'
 import { isNonEmptyString, isPlainObject, parseExactHostId } from './window-claim-codec'
 
@@ -27,7 +28,13 @@ export type MainWindowAutomationBotFilter = {
   readonly hostId: ExecutionHostId
 }
 
+export type ExtensionDetailTarget = {
+  readonly extensionKey: string
+  readonly settings: boolean
+}
+
 export type OpenInMainWindowRequest = {
+  readonly extensionDetail?: ExtensionDetailTarget
   readonly view: MainWindowAppView
   readonly settingsTarget?: unknown
   readonly automationRunNavigation?: MainWindowAutomationRunNavigation
@@ -74,6 +81,20 @@ export function parseOpenInMainWindowRequest(raw: unknown): OpenInMainWindowRequ
   if (!isMainWindowAppView(view)) {
     return null
   }
+  const detail = raw.extensionDetail
+  let extensionDetail: ExtensionDetailTarget | undefined
+  if (detail !== undefined) {
+    if (
+      view !== 'plugins' ||
+      !isPlainObject(detail) ||
+      typeof detail.extensionKey !== 'string' ||
+      !isQualifiedPluginKey(detail.extensionKey) ||
+      typeof detail.settings !== 'boolean'
+    ) {
+      return null
+    }
+    extensionDetail = { extensionKey: detail.extensionKey, settings: detail.settings }
+  }
   const settingsTarget: unknown = 'settingsTarget' in raw ? raw.settingsTarget : undefined
   const automationRunNavigation =
     raw.automationRunNavigation !== undefined
@@ -91,6 +112,7 @@ export function parseOpenInMainWindowRequest(raw: unknown): OpenInMainWindowRequ
   }
   return {
     view,
+    ...(extensionDetail ? { extensionDetail } : {}),
     ...(settingsTarget !== undefined ? { settingsTarget } : {}),
     ...(automationRunNavigation ? { automationRunNavigation } : {}),
     ...(automationBotFilter ? { automationBotFilter } : {})

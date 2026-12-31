@@ -39,6 +39,7 @@ function readScope(
 export function handlePluginPanelStateRequest(
   dependencies: {
     pluginsDataDir: string
+    boundWorkspace?: (token: string) => string | null | undefined
     /** The plugin behind a live components-panel session of this owner, or null. */
     resolveComponentsPanel: (sessionToken: string) => string | null
   },
@@ -49,6 +50,10 @@ export function handlePluginPanelStateRequest(
     return { ok: false, error: 'malformed panel state request' }
   }
   const request = parsed.data
+  const workspace = dependencies.boundWorkspace?.(request.sessionToken)
+  if (workspace !== undefined) {
+    request.workspace = workspace
+  }
   const pluginKey = dependencies.resolveComponentsPanel(request.sessionToken)
   if (!pluginKey) {
     return { ok: false, error: 'invalid panel session' }

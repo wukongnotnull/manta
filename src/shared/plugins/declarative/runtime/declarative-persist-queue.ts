@@ -44,12 +44,17 @@ export function createPersistQueue(options: {
 
   return {
     add(target) {
-      const key = persistedEntry(target)?.key
-      if (key === undefined) {
+      const entry = persistedEntry(target)
+      if (!entry) {
         return
       }
-      pending.set(key, target)
-      timer ??= setTimeout(flush, PERSIST_DEBOUNCE_MS)
+      pending.set(entry.key, target)
+      // Switching tabs can unload the document before the usual debounce.
+      if (entry.scope === 'session') {
+        queueMicrotask(flush)
+      } else {
+        timer ??= setTimeout(flush, PERSIST_DEBOUNCE_MS)
+      }
     },
     holds: (key) => pending.has(key),
     drop: (key) => {

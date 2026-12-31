@@ -143,12 +143,18 @@ export const PluginOpenParams = lazyZodSchema(() =>
     .object({
       pluginKey: pluginKeyParam,
       panelId: contributionIdParam.optional(),
+      sessionKey: z.string().min(1).max(4096).optional(),
       /** Absolute path on the host. */
       filePath: devFolderPathParam.optional()
     })
-    .refine((params) => params.panelId === undefined || params.filePath === undefined, {
-      message: 'pass at most one of panelId or filePath'
-    })
+    .refine(
+      (params) =>
+        params.filePath === undefined ||
+        (params.panelId === undefined && params.sessionKey === undefined),
+      {
+        message: 'filePath cannot be combined with a tab or session'
+      }
+    )
 )
 
 export const PLUGIN_SHOT_MIN_WIDTH = 160
@@ -158,9 +164,10 @@ export const PluginShotParams = lazyZodSchema(() =>
   z.object({
     pluginKey: pluginKeyParam,
     panelId: contributionIdParam.optional(),
+    sessionKey: z.string().min(1).max(4096).optional(),
     colorScheme: z.enum(['light', 'dark']).optional(),
     width: z.number().int().min(PLUGIN_SHOT_MIN_WIDTH).max(PLUGIN_SHOT_MAX_WIDTH).optional(),
-    /** Capture only while the panel is the open right-sidebar tab; never open or switch to it. */
+    /** Capture only while the tab is visible in the requested session. */
     ifShown: z.boolean().optional(),
     /** Input to run on a components panel before the capture; older hosts strip it. */
     acts: pluginShotActsSchema.optional()

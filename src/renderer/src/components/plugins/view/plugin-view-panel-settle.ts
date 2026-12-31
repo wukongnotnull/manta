@@ -56,7 +56,7 @@ export async function nextPaintedFrames(): Promise<void> {
 export function measurePluginPanelSurface(
   tabKey: string
 ): { x: number; y: number; width: number; height: number } | null {
-  const surface = document.querySelector(`[data-plugin-panel-surface="${CSS.escape(tabKey)}"]`)
+  const surface = document.querySelector(`[data-extension-tab-surface="${CSS.escape(tabKey)}"]`)
   if (!surface) {
     return null
   }
@@ -68,7 +68,7 @@ export function measurePluginPanelSurface(
 export function measurePluginPanelGuest(
   tabKey: string
 ): { x: number; y: number; width: number; height: number } | null {
-  const surface = document.querySelector(`[data-plugin-panel-surface="${CSS.escape(tabKey)}"]`)
+  const surface = document.querySelector(`[data-extension-tab-surface="${CSS.escape(tabKey)}"]`)
   const guest = surface?.querySelector('webview')
   if (!guest) {
     return null
@@ -125,4 +125,19 @@ export async function waitForColorScheme(wantDark: boolean | null): Promise<void
     await nextFrame()
   }
   await nextPaintedFrames()
+}
+
+export function extensionGuestId(drawKey: string): number | undefined {
+  const frame = document.querySelector(
+    `[data-extension-tab-surface="${CSS.escape(drawKey)}"] webview`
+  )
+  if (!frame || !('getWebContentsId' in frame) || typeof frame.getWebContentsId !== 'function') {
+    return undefined
+  }
+  try {
+    const id: unknown = frame.getWebContentsId()
+    return typeof id === 'number' && Number.isInteger(id) && id > 0 ? id : undefined
+  } catch {
+    return undefined
+  }
 }

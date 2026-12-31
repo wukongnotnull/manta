@@ -80,12 +80,26 @@ export class LazyPluginPanelBridge {
     }
   }
 
+  refreshExtensionTabs(): void {
+    this.bridge?.refreshExtensionTabs()
+  }
+
   hasSubscribers(event: PluginEventName): boolean {
     return this.bridge?.hasSubscribers(event) ?? false
   }
 
   async request(request: PluginPanelRequest): ReturnType<PluginPanelBridge['request']> {
-    return (await this.load()).request(request)
+    const pending = { panelId: request.caller.id }
+    this.pendingPanelCalls.add(pending)
+    try {
+      const bridge = await this.load()
+      if (!this.pendingPanelCalls.has(pending) || this.disposed) {
+        throw new Error('extension tab closed')
+      }
+      return bridge.request(request)
+    } finally {
+      this.pendingPanelCalls.delete(pending)
+    }
   }
 
   onWorkerPost(pluginKey: string, post: PluginWorkerPanelPost): void {

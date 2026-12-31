@@ -125,6 +125,11 @@ export function DockZoneContent({
   const { filePreview, setFilePreview, setFileDirty, keepFileOpen, setMarkdownTabMeta } =
     coordination
   const ownerTabId = useContext(NativeChatViewTabContext)?.tabId ?? null
+  if (tab.kind === 'extension') {
+    return (
+      <div data-extension-anchor={tab.id} hidden={!active} className="min-h-0 min-w-0 flex-1" />
+    )
+  }
   const visible = zoneVisible && active
   return (
     <div role="tabpanel" hidden={!active} className="flex min-h-0 flex-1 flex-col">

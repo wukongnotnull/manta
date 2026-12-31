@@ -204,7 +204,7 @@ export function installedPluginControls(
     more: (
       <MoreButton name={entry.name}>
         {inPage ? null : <DetailsItem onSelect={() => handlers.onOpen(plugin.pluginKey)} />}
-        {plugin.hasWorker && !inPage ? (
+        {(plugin.hasWorker || plugin.panels.length > 0) && !inPage ? (
           <DropdownMenuItem onSelect={() => handlers.onViewLogs(plugin.pluginKey)}>
             <FileText />
             {t('auto.components.settings.PluginSettingsRow.viewLogs', 'View logs')}

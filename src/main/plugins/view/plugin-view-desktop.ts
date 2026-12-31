@@ -40,10 +40,11 @@ import {
 } from './plugin-view-target'
 
 export type PluginViewOpenResult =
-  | { pluginKey: string; kind: 'panel'; panelId: string; title: string }
+  | { pluginKey: string; kind: 'panel'; panelId: string; title: string; sessionKey: string }
   | { pluginKey: string; kind: 'editor'; editorId: string; title: string; filePath: string }
 
 export type PluginShotResult = {
+  sessionKey?: string
   pluginKey: string
   panelId: string
   title: string
@@ -80,11 +81,13 @@ export type PluginViewDesktop = {
   open(params: {
     pluginKey: string
     panelId?: string
+    sessionKey?: string
     filePath?: string
   }): Promise<PluginViewOpenResult>
   shot(params: {
     pluginKey: string
     panelId?: string
+    sessionKey?: string
     colorScheme?: PluginViewColorScheme
     width?: number
     ifShown?: boolean
@@ -116,7 +119,7 @@ export type PluginViewDesktopDeps = {
   shotScratchRoot?: () => string
 }
 
-const OPEN_TIMEOUT_MS = 10_000
+const OPEN_TIMEOUT_MS = 20_000
 // Why 15s: a cold components panel transpiles and boots its guest before the first tree.
 const RENDER_TIMEOUT_MS = 15_000
 const REPLY_GRACE_MS = 5_000
@@ -148,7 +151,7 @@ export function createPluginViewDesktop(deps: PluginViewDesktopDeps): PluginView
   }
 
   return {
-    open: async ({ pluginKey, panelId, filePath }) => {
+    open: async ({ pluginKey, panelId, sessionKey, filePath }) => {
       if (filePath !== undefined) {
         const editor = await resolvePluginViewEditor(deps.source, pluginKey, filePath)
         const target = await pluginEditorFileTarget(filePath)
@@ -178,14 +181,23 @@ export function createPluginViewDesktop(deps: PluginViewDesktopDeps): PluginView
       const panel = await resolvePluginViewPanel(deps.source, pluginKey, panelId)
       const reply = await requestPluginViewFromRenderer(
         requireContents(),
-        { kind: 'open-panel', pluginKey, panelId: panel.panelId },
+        { kind: 'open-panel', pluginKey, panelId: panel.panelId, sessionKey },
         OPEN_TIMEOUT_MS
       )
       const error = failed(reply)
       if (error) {
         throw error
       }
-      return { pluginKey, kind: 'panel', panelId: panel.panelId, title: panel.title }
+      if (!reply.ok || !reply.sessionKey || (sessionKey && reply.sessionKey !== sessionKey)) {
+        throw new Error('Manta could not confirm the target session.')
+      }
+      return {
+        pluginKey,
+        kind: 'panel',
+        panelId: panel.panelId,
+        title: panel.title,
+        sessionKey: reply.sessionKey
+      }
     },
 
     shotEditor: (params) => shootPluginEditor(deps, requireContents(), params),
@@ -194,7 +206,15 @@ export function createPluginViewDesktop(deps: PluginViewDesktopDeps): PluginView
     shotReplay: (params) =>
       shootPluginReplay({ contents: requireContents(), windowShown: deps.windowShown() }, params),
 
-    shot: async ({ pluginKey, panelId, colorScheme: requested, width, ifShown, acts }) => {
+    shot: async ({
+      pluginKey,
+      panelId,
+      sessionKey,
+      colorScheme: requested,
+      width,
+      ifShown,
+      acts
+    }) => {
       const panel = await resolvePluginViewPanel(deps.source, pluginKey, panelId)
       const contents = requireContents()
       const actRefusal = acts ? pluginShotActRefusal(panel.ui, deps.windowShown()) : null
@@ -218,6 +238,7 @@ export function createPluginViewDesktop(deps: PluginViewDesktopDeps): PluginView
                 kind: 'open-panel',
                 pluginKey,
                 panelId: panel.panelId,
+                sessionKey,
                 capture: {
                   guestRevision: panel.guestRevision,
                   ...(width === undefined ? {} : { width }),
@@ -242,14 +263,25 @@ export function createPluginViewDesktop(deps: PluginViewDesktopDeps): PluginView
             if (error) {
               throw error
             }
-            const drawn = reply.ok ? reply.panel : undefined
+            if (!reply.ok || !reply.sessionKey || (sessionKey && reply.sessionKey !== sessionKey)) {
+              throw new Error('Manta could not confirm the target session.')
+            }
+            const drawn = reply.panel
             if (!drawn) {
-              throw new Error('Orca did not report where the panel is drawn.')
+              throw new Error('Manta did not report where the tab is drawn.')
             }
             const guest =
               drawn.ui === 'html'
-                ? deps.guestsOf(pluginKey).find((each) => each.getURL() === drawn.guestUrl)
+                ? deps
+                    .guestsOf(pluginKey)
+                    .find(
+                      (each) =>
+                        each.id === drawn.guestContentsId && each.getURL() === drawn.guestUrl
+                    )
                 : undefined
+            if (drawn.ui === 'html' && drawn.guestUrl && !guest) {
+              throw new Error('The extension tab changed before capture.')
+            }
             await settlePluginFrameGuest(guest)
             const image = await capturePluginPanelPng(
               contents,
@@ -267,6 +299,7 @@ export function createPluginViewDesktop(deps: PluginViewDesktopDeps): PluginView
               panelId: panel.panelId,
               title: panel.title,
               ui: drawn.ui,
+              sessionKey: reply.sessionKey,
               png: image.png.toString('base64'),
               width: image.width,
               height: image.height,

@@ -1,4 +1,5 @@
 // Delete chat, the one flow every chat row's menu uses: the host that owns the chat deletes it.
+import { confirmDiscardSessionChanges } from '@/components/native-chat/dock-zones/extension-tab-actions'
 import { useCallback } from 'react'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
@@ -122,6 +123,10 @@ export function useDeleteOrcaChat(): (target: OrcaChatDeleteTarget) => Promise<b
         if (!confirmed) {
           return false
         }
+      }
+      const discard = confirmDiscardSessionChanges(`${target.hostId}:${target.sessionId}`)
+      if (discard && !(await discard)) {
+        return false
       }
       try {
         const result = await callStructuredAgentSession<OrcaChatDeleteResult>(

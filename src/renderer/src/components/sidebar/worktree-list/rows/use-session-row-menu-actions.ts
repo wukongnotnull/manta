@@ -1,3 +1,4 @@
+import { closeSessionWithExtensionTabs } from '@/components/native-chat/dock-zones/extension-session-close'
 import { useCallback } from 'react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
@@ -41,14 +42,14 @@ export function useSessionRowMenuActions({
   const handleCloseSession = useCallback(() => {
     const state = useAppStore.getState()
     if (structuredTab) {
-      state.closeUnifiedTab(structuredTab.id)
+      void closeSessionWithExtensionTabs(structuredTab)
       return
     }
     const matching = (workspaceTabs(state.unifiedTabsByWorktree, worktreeId) ?? []).find(
       (tab) => tab.id === tabId || tab.entityId === tabId
     )
     if (matching?.contentType === 'agent-session') {
-      state.closeUnifiedTab(matching.id)
+      void closeSessionWithExtensionTabs(matching)
       return
     }
     closeTerminalTab(matching?.entityId ?? tabId, { reason: 'user' })

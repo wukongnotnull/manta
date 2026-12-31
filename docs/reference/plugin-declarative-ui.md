@@ -63,6 +63,9 @@ export default function Panel() {
   capability): the worker reads the same value with `orca.storage.get(key)`, and a write from the
   worker or another panel updates the atom. Values are stored as they are, so `version` and
   `migrate` do not apply; atoms the module creates on load have their value before the first render.
+- `persist: 'session'` stores an atom in [the current extension tab](extension-tabs.md#visibility-and-state).
+  The host reads it before rendering. Its key shares the `tabs.state.*` namespace. Use plain JSON.
+  Versioning and migration hooks do not apply.
 - `derived(() => ...)` computes from other atoms; it is read-only.
 - `read(atom)` reads; reading while rendering subscribes the panel to it.
 - `set(atom, value)` stores a value as is, functions included; `update(atom, (previous) => next)` derives
@@ -70,9 +73,9 @@ export default function Panel() {
 
 ## Lifetime
 
-The module runs while its panel is the open right-sidebar tab, including while the sidebar is collapsed or
-Orca's window is hidden. Switching to another tab, closing the panel, disabling the plugin or reloading it
-ends the run; only persisted atoms carry over to the next one.
+The module runs when its extension tab is visible. Hiding or closing a Components tab ends
+the run. A subsequent mount restores its persisted atoms. Moving the visible tab between
+dock zones in the same window keeps the current instance.
 
 An optional `setup` export runs once, after persisted atoms load and before the first render:
 

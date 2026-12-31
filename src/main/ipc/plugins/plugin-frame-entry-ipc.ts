@@ -1,4 +1,8 @@
 import { ipcMain, type IpcMainInvokeEvent } from 'electron'
+import {
+  extensionTabBindingSchema,
+  type ExtensionTabBinding
+} from '../../../shared/plugins/frames/extension-tab'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import type { PluginFrameEntry } from '../../../shared/plugins/frames/plugin-frame-bridge'
@@ -18,6 +22,7 @@ const readPanelEntryArgsSchema = lazyZodSchema(() =>
   z.object({
     pluginKey: z.string().min(1),
     panelId: z.string().min(1),
+    extensionTab: extensionTabBindingSchema.optional(),
     theme: pluginFrameThemeSchema.optional()
   })
 )
@@ -32,7 +37,12 @@ const readCustomEditorEntryArgsSchema = lazyZodSchema(() =>
 
 export { rendererPanelOwner }
 
-type FrameRequest = { pluginKey: string; surface: 'panel' | 'editor'; id: string }
+type FrameRequest = {
+  pluginKey: string
+  surface: 'panel' | 'editor'
+  id: string
+  extensionTab?: ExtensionTabBinding
+}
 
 /** Desktop frame entries: an isolated guest, or (kill switch off) the srcdoc iframe document. */
 export function registerPluginFrameEntryHandlers(
@@ -51,7 +61,27 @@ export function registerPluginFrameEntryHandlers(
     await pluginService.whenReady()
     const isolated = isPluginFrameIsolationEnabled(store.getSettings())
     // Why no shell for guests: the guest loads (and main verifies) its own document.
-    const options = { shell: !isolated }
+    if (frame.extensionTab && !isolated) {
+      return null
+    }
+    const guest = isolated
+      ? await preparePluginFrameGuest(frame.pluginKey, frame.surface, frame.id)
+      : undefined
+    if (isolated && !guest) {
+      return null
+    }
+    const options = {
+      shell: !isolated,
+      ...(frame.extensionTab && guest
+        ? {
+            extensionTab: {
+              ...frame.extensionTab,
+              revision: new URL(guest.url).searchParams.get('rev') ?? '',
+              visible: false
+            }
+          }
+        : {})
+    }
     const { pluginKey, id } = frame
     const isCurrent = ownerLease.isCurrent
     // Why not revoke on a stale load: the owner key may already belong to a successor document.
@@ -59,16 +89,16 @@ export function registerPluginFrameEntryHandlers(
       frame.surface === 'panel'
         ? await pluginService.panels.open(ownerKey, pluginKey, id, isCurrent, options)
         : await pluginService.panels.openCustomEditor(ownerKey, pluginKey, id, isCurrent, options)
-    if (!entry || !isolated) {
-      return entry
+    if (entry && guest && frame.extensionTab) {
+      const session = pluginService.panels.sessionCaller(ownerKey, entry.sessionToken)
+      if (!session) {
+        return null
+      }
+      const url = new URL(guest.url)
+      url.searchParams.set('instance', session.caller.id)
+      return { ...entry, guest: { ...guest, url: url.href } }
     }
-    const guest = await preparePluginFrameGuest(pluginKey, frame.surface, id)
-    if (!guest) {
-      // Fail closed: with isolation on, the srcdoc iframe is never a fallback for a setup failure.
-      pluginService.panels.revokeSession(ownerKey, entry.sessionToken)
-      return null
-    }
-    return { ...entry, guest }
+    return entry && guest ? { ...entry, guest } : entry
   }
 
   ipc.handle('plugins:readPanelEntry', (event, args: unknown) => {
@@ -77,6 +107,7 @@ export function registerPluginFrameEntryHandlers(
     return openFrameEntry(event.sender, {
       pluginKey: parsed.pluginKey,
       surface: 'panel',
+      extensionTab: parsed.extensionTab,
       id: parsed.panelId
     })
   })

@@ -32,6 +32,7 @@ import {
   type ChatDockLayout,
   type DockZoneId
 } from './chat-dock-layout-state'
+import { ExtensionTabLayer } from './ExtensionTabLayer'
 import { DockZone } from './DockZone'
 import {
   ChatDockCoversLeadingCornerContext,
@@ -119,7 +120,7 @@ function useAvailableDockKinds(worktreeId: string | null): readonly NativeChatSi
   }, [bot, group, mobileEmulatorCreationEnabled, mobileEmulatorEnabled])
 }
 
-function allDockTabs(layout: ChatDockLayout): { kind: NativeChatSidePanelKind }[] {
+function allDockTabs(layout: ChatDockLayout) {
   return DOCK_ZONE_IDS.flatMap((zone) => layout.zones[zone]?.tabs ?? [])
 }
 
@@ -275,7 +276,8 @@ export function ChatDockSurface({
   return (
     <div
       ref={surfaceRef}
-      className="flex min-h-0 min-w-0 flex-1 flex-col"
+      className="relative flex min-h-0 min-w-0 flex-1 flex-col"
+      data-chat-dock-session={sessionKey}
       data-chat-dock-surface=""
     >
       {renderZone('top')}
@@ -322,6 +324,8 @@ export function ChatDockSurface({
             >
               <div className="flex min-w-0 items-center gap-1">
                 <DockZoneNewTabMenu
+                  sessionKey={sessionKey}
+                  zone="side"
                   availableKinds={availableKinds}
                   onOpenKind={(kind) => appStoreActions.openChatDockKind(sessionKey, kind, 'side')}
                 />
@@ -331,6 +335,7 @@ export function ChatDockSurface({
               />
             </div>
             <SidePanelLauncher
+              sessionKey={sessionKey}
               worktreeId={worktreeId}
               availableKinds={availableKinds}
               onOpenKind={(kind) => appStoreActions.openChatDockKind(sessionKey, kind, 'side')}
@@ -341,6 +346,14 @@ export function ChatDockSurface({
         {renderZone('right')}
       </div>
       {renderZone('bottom')}
+      {!isPairedWebClientWindow() && tabs.some((tab) => tab.kind === 'extension') && (
+        <ExtensionTabLayer
+          key={sessionKey}
+          layout={layout}
+          sessionKey={sessionKey}
+          worktreeId={worktreeId}
+        />
+      )}
     </div>
   )
 }

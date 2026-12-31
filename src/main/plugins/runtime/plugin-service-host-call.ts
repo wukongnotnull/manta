@@ -1,3 +1,6 @@
+import type { ExtensionTabAction } from '../../../shared/plugins/frames/extension-tab'
+import type { ExtensionTabInstance } from '../panels/panel-lifetime/plugin-panel-sessions'
+import { claimExtensionTabActivation } from '../commands/extension-tab-activation'
 import { capabilityKinds } from '../../../shared/plugins/capabilities/plugin-capabilities'
 import type { ValidDiscoveredPlugin } from '../discovery/plugin-discovery'
 import type { PluginAuditLog } from '../logging/plugin-audit-log'
@@ -65,6 +68,10 @@ function loadPluginHostCallRuntime(): Promise<PluginHostCallRuntime> {
 /** Who made a call: the open panel (frames only), and its host window's WebContents for desktop
  *  IPC calls. */
 export type PluginHostCaller = {
+  extensionTab?: ExtensionTabInstance
+  sendTabAction?: (action: ExtensionTabAction) => void
+  openFromCommand?: (id: string) => void
+  stillOpen?: () => boolean
   webContentsId?: number
   panel?: PluginPanelCaller
   click?: PluginLinkClick
@@ -86,6 +93,11 @@ export function createPluginHostCallScope(
 ): PluginHostCallScope {
   const manifestRevision = JSON.stringify(admitted.manifest)
   return {
+    ...(caller?.extensionTab
+      ? { extensionTab: caller.extensionTab, sendTabAction: caller.sendTabAction }
+      : {}),
+    ...(caller?.openFromCommand ? { openFromCommand: caller.openFromCommand } : {}),
+    declaredTabs: admitted.manifest.contributes.panels.map(({ id }) => id),
     callerWebContentsId: caller?.webContentsId,
     click: caller?.click,
     signal: caller?.signal,
@@ -94,6 +106,9 @@ export function createPluginHostCallScope(
     pluginName: admitted.manifest.name,
     assertActive() {
       // A refresh in flight is not a revocation; disable, consent, kill list and removal are.
+      if (caller?.stillOpen && !caller.stillOpen()) {
+        throw pluginHostCallRevoked()
+      }
       const current = findApprovedPlugin(admitted.pluginKey, true)
       if (
         !current ||
@@ -181,6 +196,22 @@ export function createPluginServiceHostCall(
   policy: (pluginKey: string, caller: PluginHostCaller | undefined) => PluginHostCallPolicy
 ): PluginServiceHostCall {
   return async (pluginKey, method, params, surface, caller) => {
+    if (surface === 'worker' && method === 'tabs.open') {
+      if (
+        !params ||
+        typeof params !== 'object' ||
+        !('activation' in params) ||
+        !('params' in params)
+      ) {
+        return { ok: false, code: 'not_permitted', error: 'a user command is required' }
+      }
+      const openFromCommand = claimExtensionTabActivation(pluginKey, params.activation)
+      if (!openFromCommand) {
+        return { ok: false, code: 'not_permitted', error: 'user command expired' }
+      }
+      caller = { ...caller, openFromCommand }
+      params = params.params
+    }
     const runtime = await loadPluginHostCallRuntime()
     return runtime.executePluginHostCallRequest({
       pluginKey,

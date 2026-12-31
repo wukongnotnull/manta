@@ -1,3 +1,4 @@
+import { confirmDiscardExtensionChanges } from '@/components/native-chat/dock-zones/extension-tab-actions'
 import { useState, type Dispatch, type MutableRefObject, type SetStateAction } from 'react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import { useTranslate } from '@/i18n/use-translate'
@@ -65,6 +66,9 @@ export function usePluginMarketplaceLifecycle({
   }
 
   const confirmRollback = async (pluginKey: string): Promise<void> => {
+    if (!(await confirmDiscardExtensionChanges(pluginKey))) {
+      return
+    }
     setBusyPluginKeys((current) => new Set(current).add(pluginKey))
     setRollbackError(null)
     try {

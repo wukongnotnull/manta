@@ -1,3 +1,7 @@
+import type {
+  ExtensionTabAction,
+  ExtensionTabBinding
+} from '../../../shared/plugins/frames/extension-tab'
 import { ipcRenderer } from 'electron'
 import { subscribePluginPanelPush } from './plugin-panel-push-bridge'
 import type {
@@ -41,9 +45,32 @@ export const pluginsApi = {
     ipcRenderer.invoke('plugins:consent', args),
   setEnabled: (args: { pluginKey: string; enabled: boolean }): Promise<PluginHostListEntry[]> =>
     ipcRenderer.invoke('plugins:setEnabled', args),
+  releaseExtensionTab: (sessionToken: string) =>
+    ipcRenderer.invoke('extensions:releaseTab', sessionToken),
+  setExtensionTabVisible: (sessionToken: string, visible: boolean) =>
+    ipcRenderer.invoke('extensions:setTabVisible', sessionToken, visible),
+  shouldDiscardHiddenExtensionTabs: () => ipcRenderer.invoke('extensions:shouldDiscardHiddenTabs'),
+  deleteExtensionTabSession: (sessionKey: string) =>
+    ipcRenderer.invoke('extensions:deleteTabSession', sessionKey),
+  onExtensionTabAction: (callback: (action: ExtensionTabAction) => void) => {
+    const listener = (_event: Electron.IpcRendererEvent, action: ExtensionTabAction) =>
+      callback(action)
+    ipcRenderer.on('extensions:tabAction', listener)
+    return () => {
+      ipcRenderer.removeListener('extensions:tabAction', listener)
+    }
+  },
+  onExtensionTabRemoved: (callback: (extensionKey: string) => void) => {
+    const listener = (_event: Electron.IpcRendererEvent, key: string) => callback(key)
+    ipcRenderer.on('extensions:tabRemoved', listener)
+    return () => {
+      ipcRenderer.removeListener('extensions:tabRemoved', listener)
+    }
+  },
   readPanelEntry: (args: {
     pluginKey: string
     panelId: string
+    extensionTab?: ExtensionTabBinding
     theme?: PluginFrameTheme
   }): Promise<PluginFrameEntry | null> => ipcRenderer.invoke('plugins:readPanelEntry', args),
   readCustomEditorEntry: (args: {
@@ -56,6 +83,7 @@ export const pluginsApi = {
   invokeCommand: (args: {
     pluginKey: string
     commandId: string
+    tabSessionKey?: string
     args?: unknown
     timeoutMs?: number
   }) => ipcRenderer.invoke('plugins:invokeCommand', args),

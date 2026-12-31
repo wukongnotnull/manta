@@ -1,3 +1,4 @@
+import { ExtensionTabLauncher } from '../dock-zones/ExtensionTabPicker'
 import { useTranslate } from '@/i18n/use-translate'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { useAppStoreEntry } from '@/store/use-app-store-keys'
@@ -12,10 +13,12 @@ import { NativeChatSidePanelDiffCount } from './changes/NativeChatSidePanelChang
 import { mergeUncommittedChanges, sumChanges } from './changes/native-chat-side-panel-changes'
 
 export function SidePanelLauncher({
+  sessionKey,
   worktreeId,
   availableKinds,
   onOpenKind
 }: {
+  sessionKey: string
   worktreeId: string | null
   availableKinds: readonly NativeChatSidePanelKind[]
   onOpenKind: (kind: NativeChatSidePanelKind) => void
@@ -78,6 +81,7 @@ export function SidePanelLauncher({
             </div>
           )
         })}
+        <ExtensionTabLauncher sessionKey={sessionKey} />
       </div>
     </div>
   )
