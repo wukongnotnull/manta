@@ -78,11 +78,18 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
     members: ['automations']
   },
   {
-    id: 'browser-computer-use',
+    id: 'browser',
     group: 'agents',
-    titleKey: 'settings.pages.browserComputerUse',
-    titleDefault: 'Browser & computer use',
-    members: ['browser', 'computer-use']
+    titleKey: 'settings.pages.browser',
+    titleDefault: 'Browser',
+    members: ['browser']
+  },
+  {
+    id: 'computer-use',
+    group: 'agents',
+    titleKey: 'settings.pages.computerUse',
+    titleDefault: 'Computer use',
+    members: ['computer-use']
   },
   {
     id: 'skills-mcp',
