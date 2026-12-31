@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { CaretRight } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
@@ -20,13 +20,28 @@ import {
   type SessionRows
 } from './native-chat-side-panel-background-task-model'
 
-export type TaskAction = (row: AgentChildRowModel) => ((opener: HTMLElement) => void) | undefined
+type OpenTask = (row: AgentChildRowModel) => void
 
 type TaskRowContext = {
   now: number
   hostClockOffsetMs: number
   dateTime: Intl.DateTimeFormat
-  taskAction?: TaskAction
+  onOpen: OpenTask
+}
+
+export function taskTimes(
+  row: AgentChildRowModel,
+  hostClockOffsetMs: number,
+  dateTime: Intl.DateTimeFormat
+) {
+  const startedAt = row.firstObservedAt > 0 ? row.firstObservedAt + hostClockOffsetMs : null
+  const settledAt = row.settledAt !== undefined ? row.settledAt + hostClockOffsetMs : null
+  const timestamp = startedAt ?? settledAt
+  return startedAt && settledAt && settledAt > startedAt
+    ? dateTime.formatRange(startedAt, settledAt)
+    : timestamp
+      ? dateTime.format(timestamp)
+      : undefined
 }
 
 function TaskRow({
@@ -39,47 +54,25 @@ function TaskRow({
   context: TaskRowContext
 }) {
   const t = useTranslate()
-  const { now, hostClockOffsetMs, dateTime, taskAction } = context
-  const open = taskAction?.(row)
-  const [expanded, setExpanded] = useState(false)
-  const showDetail = !open && expanded
-  const detailId = useId()
+  const { now, hostClockOffsetMs, dateTime, onOpen } = context
   const inset = 12 + depth * 14
   const name = agentChildRowName(row)
   const detail = agentChildRowDetailText(row, now)
   const meta = backgroundTaskRowMeta(row, now - hostClockOffsetMs)
   const state = agentStateLabel(row.displayState, t)
   const kind = workerDockKindLabel(t, row.kind)
-  const startedAt = row.firstObservedAt > 0 ? row.firstObservedAt + hostClockOffsetMs : null
-  const settledAt = row.settledAt !== undefined ? row.settledAt + hostClockOffsetMs : null
-  const timestamp = startedAt ?? settledAt
-  const times =
-    startedAt && settledAt && settledAt > startedAt
-      ? dateTime.formatRange(startedAt, settledAt)
-      : timestamp
-        ? dateTime.format(timestamp)
-        : undefined
   return (
     <>
       <Button
         type="button"
         variant="picker-item"
         size="picker-item"
-        data-side-panel-background-task=""
+        data-side-panel-background-task={row.id}
         data-task-state={row.displayState}
         className="flex items-start pr-3"
         style={{ paddingLeft: inset }}
-        title={times}
-        aria-haspopup={open ? 'dialog' : undefined}
-        aria-expanded={open ? undefined : expanded}
-        aria-controls={showDetail ? detailId : undefined}
-        onClick={(event) => {
-          if (open) {
-            open(event.currentTarget)
-          } else {
-            setExpanded(!expanded)
-          }
-        }}
+        title={taskTimes(row, hostClockOffsetMs, dateTime)}
+        onClick={() => onOpen(row)}
       >
         <span className="flex h-4 w-3 shrink-0 items-center justify-center">
           <WorkerDockGlyph glyph={glyphFor(row)} terminal={row.kind === 'command'} />
@@ -88,8 +81,7 @@ function TaskRow({
           <span className="flex min-w-0 items-center gap-2">
             <span
               className={cn(
-                'min-w-0 flex-1 text-chat-foreground-strong',
-                showDetail ? 'whitespace-pre-wrap wrap-anywhere' : 'truncate',
+                'min-w-0 flex-1 truncate text-chat-foreground-strong',
                 row.kind === 'command' ? 'font-mono text-2xs' : 'text-xs'
               )}
             >
@@ -103,7 +95,7 @@ function TaskRow({
             <span className="shrink-0">{kind}</span>
             <span aria-hidden="true">·</span>
             <span className={cn('shrink-0', stateClass(row))}>{state}</span>
-            {detail && !showDetail ? (
+            {detail ? (
               <>
                 <span aria-hidden="true">·</span>
                 <span className="min-w-0 truncate">{detail}</span>
@@ -111,23 +103,8 @@ function TaskRow({
             ) : null}
           </span>
         </span>
-        <CaretRight
-          aria-hidden
-          className={cn('size-3 self-center text-chat-hint', showDetail && 'rotate-90')}
-        />
+        <CaretRight aria-hidden className="size-3 self-center text-chat-hint" />
       </Button>
-      {showDetail ? (
-        <div
-          id={detailId}
-          className="select-text space-y-1 pt-1 pb-2 pr-3 text-xs leading-relaxed wrap-anywhere text-chat-foreground"
-          style={{ paddingLeft: inset + 20 }}
-        >
-          {detail ? <p className="whitespace-pre-wrap">{detail}</p> : null}
-          <p className="text-2xs text-chat-hint">
-            {[row.model, times].filter(Boolean).join(' · ') || row.providerId || row.id}
-          </p>
-        </div>
-      ) : null}
       {row.owned.map((owned) => (
         <TaskRow key={owned.id} row={owned} depth={depth + 1} context={context} />
       ))}
@@ -164,12 +141,12 @@ export function SessionGroup({
   session,
   now,
   locale,
-  taskAction
+  onOpen
 }: {
   session: SessionRows
   now: number
   locale: string
-  taskAction?: TaskAction
+  onOpen: OpenTask
 }) {
   const t = useTranslate()
   const { running, settled } = useMemo(() => splitRows(session.rows), [session.rows])
@@ -177,9 +154,12 @@ export function SessionGroup({
     () => new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'medium' }),
     [locale]
   )
-  const context = { now, hostClockOffsetMs: session.hostClockOffsetMs, dateTime, taskAction }
+  const context = { now, hostClockOffsetMs: session.hostClockOffsetMs, dateTime, onOpen }
   return (
-    <section className="border-b border-chat-composer-border/70 pb-1 last:border-b-0">
+    <section
+      data-task-session={session.id}
+      className="border-b border-chat-composer-border/70 pb-1 last:border-b-0"
+    >
       <div className="flex min-w-0 items-baseline justify-between gap-2 px-3 pb-0.5 pt-2.5">
         <h3 className="m-0 min-w-0 truncate text-xs font-medium text-chat-foreground-strong">
           {session.title}

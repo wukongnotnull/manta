@@ -8,6 +8,10 @@ import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agen
 import { useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { NativeChatActivityPanel } from './NativeChatActivityPanel'
 import { useNativeChatActivityOpen } from './native-chat-activity-open'
+import {
+  BackgroundTaskTranscriptContext,
+  type BackgroundTaskTranscript
+} from '../side-panel/background-tasks/native-chat-background-task-transcript'
 import { ChatDockSurface } from '../dock-zones/ChatDockSurface'
 import { useReserveCollapsedSidebarHeaderSpace } from '../pane/actions/use-reserve-collapsed-sidebar-header-space'
 import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
@@ -33,10 +37,12 @@ const ACTIVITY_PANEL_FLOATING_WIDTH = 760
 export function NativeChatActivityFrame({
   controller,
   worktreeId,
+  taskTranscript = null,
   children
 }: {
   controller: NativeChatActivityController
   worktreeId: string | null
+  taskTranscript?: BackgroundTaskTranscript | null
   children: React.ReactNode
 }): React.JSX.Element {
   const [open, setOpen] = useNativeChatActivityOpen()
@@ -100,15 +106,17 @@ export function NativeChatActivityFrame({
   }
   return (
     <NativeChatSideChatSourceContext value={source}>
-      <ChatDockSurface
-        sessionKey={viewTab.conversation}
-        worktreeId={worktreeId}
-        paneKey={controller.paneKey}
-        backgroundTaskInventory={controller.backgroundTaskInventory}
-        reserveCollapsedSidebarHeaderSpace={reserveCollapsedSidebarHeaderSpace}
-      >
-        {center}
-      </ChatDockSurface>
+      <BackgroundTaskTranscriptContext value={taskTranscript}>
+        <ChatDockSurface
+          sessionKey={viewTab.conversation}
+          worktreeId={worktreeId}
+          paneKey={controller.paneKey}
+          backgroundTaskInventory={controller.backgroundTaskInventory}
+          reserveCollapsedSidebarHeaderSpace={reserveCollapsedSidebarHeaderSpace}
+        >
+          {center}
+        </ChatDockSurface>
+      </BackgroundTaskTranscriptContext>
     </NativeChatSideChatSourceContext>
   )
 }

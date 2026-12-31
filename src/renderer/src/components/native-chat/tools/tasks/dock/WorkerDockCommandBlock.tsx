@@ -9,11 +9,13 @@ import { useTranslate } from '@/i18n/use-translate'
 export function WorkerDockCommandBlock({
   text,
   exact,
-  onCopy
+  onCopy,
+  inDialog
 }: {
   text: string
   exact: boolean
   onCopy: () => Promise<boolean>
+  inDialog: boolean
 }): React.JSX.Element {
   const t = useTranslate()
   const scroller = useRef<HTMLPreElement>(null)
@@ -31,17 +33,19 @@ export function WorkerDockCommandBlock({
   useLayoutEffect(() => {
     const withdrawn = hadExact.current && !exact
     hadExact.current = exact
-    const dialog = withdrawn ? root.current?.closest<HTMLElement>('[role="dialog"]') : null
-    if (!dialog) {
+    const container = withdrawn
+      ? root.current?.closest<HTMLElement>('[role="dialog"], [data-background-task-detail]')
+      : null
+    if (!container) {
       return
     }
     const block = scroller.current
     const active = document.activeElement
-    const copyHadFocus = !active || active === document.body || active === dialog
+    const copyHadFocus = !active || active === document.body || active === container
     const blockStopGone =
       block !== null && active === block && block.scrollHeight <= block.clientHeight + 1
     if (copyHadFocus || blockStopGone) {
-      dialog.querySelector<HTMLElement>('[data-slot="dialog-close"]')?.focus()
+      container.querySelector<HTMLElement>('[data-slot="dialog-close"], [data-task-back]')?.focus()
     }
   }, [exact])
   useLayoutEffect(() => {
@@ -83,24 +87,25 @@ export function WorkerDockCommandBlock({
   const label = copied
     ? t('components.native-chat.copyMessage.copied', 'Copied')
     : t('components.native-chat.workerDock.copyCommand', 'Copy command')
+  const command = (
+    <pre
+      ref={scroller}
+      // A tab stop while there is something to scroll, and for as long as it holds focus, so
+      // a resize that makes it fit never drops focus; the next Tab moves on as usual.
+      tabIndex={overflows || blockFocused ? 0 : undefined}
+      onFocus={() => setBlockFocused(true)}
+      onBlur={() => setBlockFocused(false)}
+      className={cn(
+        'max-h-[40vh] overflow-y-auto rounded-md bg-foreground/[0.035] p-2 text-left font-mono text-chat-code leading-[1.6] whitespace-pre-wrap text-foreground [overflow-wrap:anywhere] scrollbar-sleek focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-ring focus-visible:ring-inset',
+        exact && 'pr-8'
+      )}
+    >
+      {text}
+    </pre>
+  )
   return (
     <div ref={root} className="relative min-w-0" data-worker-dock-command="">
-      <DialogDescription asChild>
-        <pre
-          ref={scroller}
-          // A tab stop while there is something to scroll, and for as long as it holds focus, so
-          // a resize that makes it fit never drops focus; the next Tab moves on as usual.
-          tabIndex={overflows || blockFocused ? 0 : undefined}
-          onFocus={() => setBlockFocused(true)}
-          onBlur={() => setBlockFocused(false)}
-          className={cn(
-            'max-h-[40vh] overflow-y-auto rounded-md bg-foreground/[0.035] p-2 text-left font-mono text-chat-code leading-[1.6] whitespace-pre-wrap text-foreground [overflow-wrap:anywhere] scrollbar-sleek focus-visible:outline-none focus-visible:ring-[1.5px] focus-visible:ring-ring focus-visible:ring-inset',
-            exact && 'pr-8'
-          )}
-        >
-          {text}
-        </pre>
-      </DialogDescription>
+      {inDialog ? <DialogDescription asChild>{command}</DialogDescription> : command}
       {exact ? (
         // oxlint-disable-next-line manta/shared-controls -- composite control with custom layout and states, not a shared Button treatment.
         <button
@@ -110,7 +115,8 @@ export function WorkerDockCommandBlock({
           title={label}
           className={cn(
             // Centred on the block's right edge, the same column as the dialog's Close.
-            'absolute top-1.5 -right-3 flex size-6 items-center justify-center rounded-md bg-background/80 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:shadow-control-focus',
+            'absolute top-1.5 flex size-6 items-center justify-center rounded-md bg-background/80 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:shadow-control-focus',
+            inDialog ? '-right-3' : 'right-1',
             copied && 'text-status-success'
           )}
         >

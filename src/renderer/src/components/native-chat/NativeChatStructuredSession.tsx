@@ -54,6 +54,7 @@ import { useNativeChatStructuredComposerTransport } from '@/components/native-ch
 import { BotChatSwitchScopeContext, useBotChatHarnessSwitch } from '../bots/bot-chat-switch'
 import { NativeChatStructuredComposerTabStrips } from '@/components/native-chat/pane/actions/NativeChatStructuredComposerTabStrips'
 import { nativeChatPaneHeader } from '@/components/native-chat/pane/actions/NativeChatPaneHeader'
+import { chatTranscriptProps } from './side-panel/background-tasks/native-chat-background-task-transcript'
 import { NativeChatActivityFrame } from '@/components/native-chat/activity/NativeChatActivityFrame'
 import { NativeChatWorkerAutoCloseBanner } from '@/components/native-chat/worker-lifetime/NativeChatWorkerAutoCloseBanner'
 import { structuredAgentSessionReadFailureNotice } from '@/components/native-chat/messages/notices/structured-agent-session-read-failure-notice'
@@ -249,13 +250,18 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
     }
   }
   const colorScheme = surface.appearance.colorScheme
+  const transcript = chatTranscriptProps(controller, session, props.isVisible, imageRuntimeContext)
 
   return (
     <NativeChatAntigravityAuthProvider target={install.antigravityAuth}>
       <NativeChatSlackMirrorContext.Provider value={slackMirror}>
         <NativeChatSurface surface={surface} working={controller.isWorking} className="relative">
           <NativeChatSubagentSheetLayer {...subagents.layer}>
-            <NativeChatActivityFrame controller={controller} worktreeId={ownerWorktreeId ?? null}>
+            <NativeChatActivityFrame
+              controller={controller}
+              worktreeId={ownerWorktreeId ?? null}
+              taskTranscript={viewState.kind === 'ready' ? transcript : null}
+            >
               {nativeChatPaneHeader(activeProps, ownerWorktreeId, colorScheme)}
               <NativeChatWorkerAutoCloseBanner pane={activeProps} />
               <NativeChatDockTranscript>
@@ -293,16 +299,10 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
                                     find={surface.find}
                                     // A rewind or a /clear replaces the conversation; switching chats reuses the list.
                                     key={transcriptResetCount}
-                                    paneKey={paneKey}
+                                    {...transcript}
                                     ref={submits.messageListRef}
-                                    session={session}
-                                    journalItems={controller.journalItems}
-                                    journalSubmissions={controller.submissions}
-                                    journalLatestTurn={controller.latestTurn}
                                     journalHostWork={controller.hostWork}
-                                    subagentRoster={controller.subagentRoster}
                                     railOutline={controller.railOutline}
-                                    isVisible={props.isVisible}
                                     isWorking={controller.isWorking}
                                     expandSignal={false}
                                     workingStartedAt={controller.workingStartedAt}
@@ -311,7 +311,6 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
                                     turnActivity={controller.turnActivity}
                                     stopping={bot.stopControls.stopping}
                                     structuredAttachments
-                                    runtimeContext={imageRuntimeContext}
                                     deliveryNotices={deliveryNotices}
                                     {...{ turnBot, botHome: bot.kickoff, timedRows, transport }}
                                     workerChip={<NativeChatWorkerChipSlot />}

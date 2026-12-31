@@ -12,6 +12,8 @@ export const NATIVE_CHAT_SUBAGENT_SHEET_CLOSE_ATTRIBUTE = 'data-native-chat-suba
 export type NativeChatSubagentView = {
   agentId: string | null
   open: (agentId: string | null) => void
+  /** The task's latest update when its transcript has no steps yet. */
+  emptyDetail?: string
   /** The open view names the subagent that spawned it, which the header and Esc return to. */
   noteParent?: (parentId: string | null) => void
   /** Present on the sheet's view: what its header offers beyond the switcher. */

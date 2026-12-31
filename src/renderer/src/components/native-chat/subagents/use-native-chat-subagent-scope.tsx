@@ -209,6 +209,7 @@ export function useNativeChatSubagentView({
       ),
     [agentId, entry, handoff, history, own]
   )
+  const emptyDetail = view?.emptyDetail
   const endingRow = useMemo(() => {
     if (agentId === null) {
       return null
@@ -219,10 +220,14 @@ export function useNativeChatSubagentView({
       : nativeChatSubagentEndingMessage(
           agentId,
           ending,
-          ending.kind === 'aside' ? asideText(ending.aside, t) : '',
+          ending.kind === 'aside'
+            ? ending.aside === 'no-steps' && emptyDetail
+              ? emptyDetail
+              : asideText(ending.aside, t)
+            : '',
           entry?.settledAt
         )
-  }, [agentId, endingKey, entry?.settledAt, t])
+  }, [agentId, emptyDetail, endingKey, entry?.settledAt, t])
   const savedMessages = useMemo(
     () =>
       agentId === null
@@ -294,7 +299,6 @@ export function useNativeChatSubagentView({
           onOpen={open}
         />
       ) : null,
-    inSheet: view?.sheet !== undefined,
     messages,
     heads,
     savedMessages,
