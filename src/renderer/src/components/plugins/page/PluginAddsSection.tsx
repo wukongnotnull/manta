@@ -9,6 +9,7 @@ import { Fragment } from 'react'
 import { isWorkspaceScopedPluginContext } from '../../../../../shared/plugins/contributions/plugin-command-contribution'
 import {
   SquaresFour as Blocks,
+  BookOpen,
   Command,
   FileCode,
   FilePlus,
@@ -104,6 +105,7 @@ const CONTRIBUTION_ICON: Record<PluginContributionKind, React.ReactNode> = {
   panels: <PanelRight />,
   customEditors: <PenTool />,
   vmRecipes: <Server />,
+  skills: <BookOpen />,
   mcpServers: <Plug />,
   newFiles: <FilePlus />,
   statusBarItems: <PanelBottom />
@@ -275,6 +277,7 @@ function useContributionRowActions(
       case 'fonts':
       case 'customEditors':
       case 'vmRecipes':
+      case 'skills':
       case 'mcpServers':
       case 'statusBarItems':
         // Themes have "Use now" above; fonts are picked in Settings; the rest has nothing to try here.
@@ -315,7 +318,10 @@ export function PluginAddsSection({
           ...summaryContributionSource(summary, themePreview),
           // The fetched manifest's servers are what install binds, so they show what will run.
           ...(preview
-            ? { mcpServers: manifestContributionSource(preview.manifest).mcpServers }
+            ? {
+                skills: preview.manifest.contributes.skills ?? [],
+                mcpServers: manifestContributionSource(preview.manifest).mcpServers
+              }
             : {})
         }
       : preview

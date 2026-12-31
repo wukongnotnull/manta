@@ -7,6 +7,7 @@ import {
 import type { PluginManifest } from '../manifest/plugin-manifest'
 import type { PluginFileMatch } from './plugin-file-match'
 import { pluginMcpServerListing } from './plugin-mcp-server-contribution'
+import { extensionSkillSummaryDetail } from './extension-skill-contribution'
 import { pluginFieldDoc, PLUGIN_MANIFEST_V2_SINCE } from '../manifest/plugin-schema-field-docs'
 import { sliceAtCodeUnitLimit } from '../../text/surrogate-safe-text-slice'
 
@@ -104,7 +105,8 @@ export function pluginContributionSummary(
     ),
     // Each item's text, or its id when it shows only an icon.
     ...named('statusBarItems', c.statusBarItems, (item) => item.text || item.id),
-    ...named('mcpServers', c.mcpServers, (server) => server.name, pluginMcpServerSummaryDetail)
+    ...named('mcpServers', c.mcpServers, (server) => server.name, pluginMcpServerSummaryDetail),
+    ...named('skills', c.skills, (skill) => skill.name, extensionSkillSummaryDetail)
   ].slice(0, PLUGIN_CONTRIBUTION_SUMMARY_LIMIT)
 }
 

@@ -47,8 +47,12 @@ Use the lowest `execution` profile that covers the request; it decides what the 
 | A status bar item (a worker can update it)                                          | `declarative`; `contributes.statusBarItems`                         | `references/recipes.md`                          |
 | An MCP server for agents Orca launches                                              | `declarative`; `contributes.mcpServers`                             | hand-written; fields in `references/manifest.md` |
 
+Supply agent skills with `contributes.skills` on a v2 extension using at least `declarative` execution.
+Each entry needs a unique lowercase name and a directory path containing `SKILL.md`.
+Include supporting files in that directory. Changes to these files require approval.
+
 Examples are in `examples/plugins/` of github.com/stablyai/orca. Sidebar cards, task sources,
-connections and skills are reserved and not buildable yet: say so instead of faking
+and connections are reserved. Do not simulate
 them. A panel cannot type into a terminal; only a worker
 with `terminal:send` can.
 

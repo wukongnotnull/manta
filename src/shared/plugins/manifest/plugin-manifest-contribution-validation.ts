@@ -1,3 +1,4 @@
+import { validateSkillPaths } from '../contributions/extension-skill-contribution'
 import type { RefinementCtx } from 'zod'
 import { isPluginCommandAliasActionId } from '../contributions/plugin-command-actions'
 import { getKeybindingConflictIdentity } from '../../keybindings/matching-key'
@@ -12,6 +13,7 @@ type IdentifiedContribution = { id: string }
 type PathContribution = { path: string }
 
 type ContributionValidationManifest = {
+  manifestVersion: 1 | 2
   main?: string
   contributes: {
     panels: IdentifiedContribution[]
@@ -35,6 +37,7 @@ type ContributionValidationManifest = {
     settings: { key: string }[]
     statusBarItems: { id: string; command?: string }[]
     mcpServers: { name: string }[]
+    skills: { name: string; path: string }[]
   }
   capabilities: { kind: string }[]
 }
@@ -150,6 +153,21 @@ export function validatePluginManifestContributions(
     'MCP server name',
     ctx
   )
+  rejectDuplicateValues(
+    manifest.contributes.skills.map((skill) => skill.name),
+    String,
+    'skills',
+    'skill name',
+    ctx
+  )
+  if (manifest.manifestVersion === 1 && manifest.contributes.skills.length) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['contributes', 'skills'],
+      message: 'skills require manifest version 2'
+    })
+  }
+  validateSkillPaths(manifest.contributes.skills, ctx)
   rejectDuplicateValues(
     manifest.contributes.vmRecipes,
     (entry) => (entry as PathContribution).path,

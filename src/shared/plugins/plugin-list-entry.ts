@@ -1,3 +1,4 @@
+import type { ExtensionSkillListing } from './contributions/extension-skill-contribution'
 import type { PluginBlockNotice } from './catalog/plugin-kill-list'
 import type { PluginCatalogType } from './catalog/plugin-catalog-types'
 import type { PluginExecutionProfile } from './contributions/plugin-execution-profile'
@@ -122,6 +123,7 @@ export type PluginHostListEntry = {
   hooks?: string[]
   hasWorker: boolean
   /** The MCP servers its manifest adds, each with its URL or command line. Absent on older hosts. */
+  skills?: readonly ExtensionSkillListing[]
   mcpServers?: { name: string; detail: string }[]
   vmRecipes?: {
     id: string

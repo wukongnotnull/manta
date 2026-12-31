@@ -18,7 +18,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../../ui/co
 import { PluginConsentProvenance } from './PluginConsentProvenance'
 import { pluginKeyOwner } from './PluginUpdateIdentity'
 import { pluginPointsFromManifest, pluginTrust } from '../presentation/plugin-access-profile'
-import { pluginTrustWarnings } from '../presentation/plugin-consent-copy'
+import { extensionSkillWarning, pluginTrustWarnings } from '../presentation/plugin-consent-copy'
 import { pluginCapabilityDescription } from '../presentation/plugin-capability-presentation'
 import { editorGrowth, type EditorManifest } from './plugin-update-editor-growth'
 
@@ -173,11 +173,19 @@ export function updateChanges(
   // Why: a panel profile has no trust warning of its own, but its growth still asks again.
   const executionLines =
     growth?.execution && execution.length === 0 ? [contributionGrowthLabel('panels', t)] : execution
-  const contributions = (growth?.contributions ?? []).flatMap((point) =>
-    point === 'customEditors'
+  const contributions = (growth?.contributions ?? []).flatMap((point) => {
+    if (point === 'skills') {
+      return [
+        extensionSkillWarning(t),
+        ...preview.manifest.contributes.skills
+          .filter((skill) => !growth?.changedSkills || growth.changedSkills.includes(skill.name))
+          .map((skill) => `${skill.name} · ${skill.description || skill.path}`)
+      ]
+    }
+    return point === 'customEditors'
       ? editorGrowthLines(installedManifest, preview.manifest, t)
       : [contributionGrowthLabel(point, t)]
-  )
+  })
   // Why named: "Commands" alone would hide that one takes over an Orca action.
   const replacements = growth?.contributions.includes('commands')
     ? preview.manifest.contributes.commands.flatMap((command) =>

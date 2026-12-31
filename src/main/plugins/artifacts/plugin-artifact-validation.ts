@@ -8,6 +8,8 @@ import {
 import { parsePluginVmRecipeArtifact } from '../../../shared/plugins/artifacts/plugin-vm-recipe-artifact'
 import { PLUGIN_IMAGE_RULES } from '../../../shared/plugins/images/plugin-image-fields'
 import { PLUGIN_NEW_FILE_TEMPLATE_MAX_BYTES } from '../../../shared/plugins/contributions/plugin-new-file-contribution'
+import { EXTENSION_SKILL_MARKDOWN_MAX_BYTES } from '../../../shared/plugins/contributions/extension-skill-contribution'
+import { validateExtensionSkillDirectory } from '../contributions/extension-skill-identities'
 import { validatePluginImageArtifacts } from '../media/plugin-image-artifact-validation'
 import { validatePluginFontArtifacts } from '../media/plugin-font-files'
 import { PLUGIN_FONT_FILE_MAX_BYTES } from '../../../shared/plugins/contributions/plugin-font-contribution'
@@ -83,6 +85,14 @@ function declaredArtifactPaths(manifest: PluginManifest): DeclaredArtifact[] {
     ...c.vmRecipes.flatMap((recipe) =>
       declaredFile('VM recipe', recipe.path, PLUGIN_VM_RECIPE_MAX_BYTES)
     ),
+    ...c.skills.flatMap((skill): DeclaredArtifact[] => [
+      { label: `skill "${skill.name}"`, path: skill.path, kind: 'directory' },
+      ...declaredFile(
+        `skill "${skill.name}" SKILL.md`,
+        `${skill.path.replaceAll('\\', '/').replace(/\/+$/, '')}/SKILL.md`,
+        EXTENSION_SKILL_MARKDOWN_MAX_BYTES
+      )
+    ]),
     ...c.themes.flatMap((theme) =>
       declaredFile(`theme "${theme.id}"`, theme.path, PLUGIN_THEME_MAX_BYTES)
     ),
@@ -181,6 +191,17 @@ export async function validateDeclaredPluginArtifacts(
       return {
         ok: false,
         error: `${artifact.label} ${artifact.path}: ${error instanceof Error ? error.message : String(error)}`
+      }
+    }
+  }
+  for (const skill of manifest.contributes.skills) {
+    try {
+      await assertExactPathSpelling(rootDir, skill.path, listDirectory)
+      await validateExtensionSkillDirectory(rootDir, skill.path)
+    } catch (error) {
+      return {
+        ok: false,
+        error: `skill "${skill.name}" ${skill.path}: ${error instanceof Error ? error.message : String(error)}`
       }
     }
   }

@@ -127,7 +127,9 @@ export function pluginApprovalGrants(manifest: PluginManifest): PluginApprovalGr
   const execution = pluginExecutionProfile(manifest)
   return {
     execution,
-    executionDescription: EXECUTION_DESCRIPTIONS[execution],
+    executionDescription: manifest.contributes.skills.length
+      ? `${EXECUTION_DESCRIPTIONS[execution]} Installs agent skills on this host. Their instructions can guide agent actions across projects.`
+      : EXECUTION_DESCRIPTIONS[execution],
     capabilities: uniqueCapabilities(manifest.capabilities).map((capability) => ({
       kind: capability.kind,
       description: PLUGIN_CAPABILITY_DESCRIPTIONS[capability.kind]

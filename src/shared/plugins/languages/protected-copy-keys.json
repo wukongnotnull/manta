@@ -2009,6 +2009,8 @@
     "components.workspace.delete.unsavedEdits.discarded",
     "components.workspace.delete.unsavedEdits.line",
     "components.workspace.delete.unsavedEdits.moreFiles",
+    "extensionSkills.adds",
+    "extensionSkills.warning",
     "fileExplorer.trashFailed.description",
     "fileExplorer.trashFailed.titleRecycleBin",
     "fileExplorer.trashFailed.titleTrash",

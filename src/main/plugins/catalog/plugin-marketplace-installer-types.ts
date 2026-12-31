@@ -1,7 +1,10 @@
 import type { PluginBlockNotice } from '../../../shared/plugins/catalog/plugin-kill-list'
 import type { PluginManifest } from '../../../shared/plugins/manifest/plugin-manifest'
 import type { PluginHostImages } from '../../../shared/plugins/images/plugin-image-url'
-import type { PluginVmRecipeIdentities } from '../../../shared/plugins/approval/plugin-update-access-growth'
+import type {
+  ExtensionSkillIdentities,
+  PluginVmRecipeIdentities
+} from '../../../shared/plugins/approval/plugin-update-access-growth'
 import type { PluginInstallResult } from '../installation/plugin-install'
 import type { PluginMarketplaceListing } from './plugin-marketplace-service'
 
@@ -24,6 +27,8 @@ export type PluginMarketplaceInstallPreview = {
   images?: PluginHostImages
   /** What each recipe file can run, read before the staging tree is deleted; null if unreadable. */
   vmRecipeIdentities?: PluginVmRecipeIdentities
+  /** Each contributed skill's content digest, read before staging is deleted; null if unreadable. */
+  extensionSkillIdentities?: ExtensionSkillIdentities
   /** The catalog now points at a different repository than the installed copy came from. */
   repositoryMoved?: true
   /** The release's repository claim, as an install records it: catalog metadata, not authorship. */

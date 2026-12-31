@@ -1,3 +1,4 @@
+import type { ExtensionSkillListing } from '../../../../../shared/plugins/contributions/extension-skill-contribution'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { PluginContribution } from './plugin-contributions'
@@ -81,4 +82,45 @@ export function vmRecipeContributionRows(
     detail,
     tone: 'default'
   }))
+}
+
+export function extensionSkillRows(
+  skills: readonly ExtensionSkillListing[],
+  t: Translate
+): PluginContribution[] {
+  const rows: PluginContribution[] = []
+  for (const skill of skills) {
+    const issue =
+      skill.issue === 'modified-locally'
+        ? t('extensionSkills.edited', 'Kept your local changes')
+        : skill.issue === 'claimed-by-other-extension'
+          ? t('extensionSkills.claimed', 'Another extension provides this skill')
+          : skill.issue === 'existing-unowned'
+            ? t('extensionSkills.exists', 'Kept the existing skill with this name')
+            : skill.issue === 'provider-conflict'
+              ? t('extensionSkills.provider', 'Kept an existing copy in an agent folder')
+              : skill.issue === 'sync-failed'
+                ? t('extensionSkills.failed', 'Could not sync this skill')
+                : undefined
+    rows.push({
+      key: `skills:${skill.name}`,
+      kind: 'skills',
+      title: skill.name,
+      detail: [t('extensionSkills.label', 'Agent skill'), issue, skill.description ?? skill.path]
+        .filter(Boolean)
+        .join(' · '),
+      tone: issue ? 'warning' : 'default'
+    })
+  }
+  return rows
+}
+
+/** "recipes/ubuntu-dev.json" → "Ubuntu dev"; manifests name these files by path only. */
+export function nameFromContributionPath(path: string): string {
+  const file = path.split('/').pop() ?? path
+  const words = file
+    .replace(/\.json$/i, '')
+    .replace(/[-_.]+/g, ' ')
+    .trim()
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : path
 }

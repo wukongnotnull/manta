@@ -148,7 +148,12 @@ export function ensurePluginPanelsLoaded(): void {
   ensureRequiredPluginFailuresWatched()
   if (!changeSubscriptionStarted && window.api?.plugins?.onChanged) {
     changeSubscriptionStarted = true
-    window.api.plugins.onChanged(() => {
+    window.api.plugins.onChanged((event) => {
+      if (event?.skillsChanged) {
+        void import('@/hooks/skills/discovery/installed-agent-skill-discovery').then(
+          ({ notifyInstalledAgentSkillsChanged }) => notifyInstalledAgentSkillsChanged()
+        )
+      }
       void usePluginPanelsStore.getState().fetchPlugins()
     })
   }

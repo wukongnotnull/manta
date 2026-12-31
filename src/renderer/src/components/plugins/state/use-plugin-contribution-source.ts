@@ -53,6 +53,7 @@ function useInstalledPluginContributionSource(
       vmRecipes: plugin.vmRecipes?.map((recipe) => recipe.name) ?? [],
       newFiles: plugin.newFiles ?? [],
       statusBarItems: statusBarItemTitles(plugin.statusBarItems),
+      skills: plugin.skills ?? [],
       mcpServers: plugin.mcpServers ?? []
     }
   }, [plugin, appThemes, terminalThemes, iconThemes, syntaxes, languagePacks, failures])
@@ -116,7 +117,13 @@ export function useInstalledPluginContributions(
   const live = useInstalledPluginContributionSource(plugin)
   const manifest = useInstalledPluginManifest(plugin)
   return useMemo(
-    () => (hasLiveContent(live) || !manifest ? live : manifestContributionSource(manifest)),
+    () =>
+      hasLiveContent(live) || !manifest
+        ? live
+        : {
+            ...manifestContributionSource(manifest),
+            skills: live.skills.length ? live.skills : (manifest.contributes.skills ?? [])
+          },
     [live, manifest]
   )
 }

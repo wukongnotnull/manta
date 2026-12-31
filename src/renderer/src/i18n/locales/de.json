@@ -1,4 +1,14 @@
 {
+  "extensionSkills": {
+    "adds": "Fügt Agentenfähigkeiten hinzu",
+    "warning": "Installiert Fähigkeiten auf diesem Host. Ihre Anweisungen können Agenten in allen Projekten steuern. Neue oder geänderte Fähigkeiten erfordern eine Genehmigung.",
+    "label": "Agentenfähigkeit",
+    "edited": "Lokale Änderungen beibehalten",
+    "claimed": "Eine andere Erweiterung bietet diese Fähigkeit an",
+    "exists": "Vorhandene gleichnamige Fähigkeit beibehalten",
+    "provider": "Vorhandene Kopie im Agentenordner beibehalten",
+    "failed": "Synchronisierung fehlgeschlagen"
+  },
   "agentLaunch": {
     "connectSsh": "Verbinde dich mit dem SSH-Host dieses Arbeitsbereichs und versuche es erneut.",
     "sshUnavailable": "Der Terminalstart ist auf diesem SSH-Host nicht verfügbar. Öffne ein Terminal im Arbeitsbereich und starte den Agenten dort.",

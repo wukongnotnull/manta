@@ -1,3 +1,4 @@
+import type { ExtensionSkillListing } from '../../../../../shared/plugins/contributions/extension-skill-contribution'
 import type { PluginCatalogType } from '../../../../../shared/plugins/catalog/plugin-catalog-release'
 import { PLUGIN_LANGUAGE_PACK_MIN_COVERAGE } from '../../../../../shared/plugins/languages/plugin-language-pack-usability'
 import type { PluginContributionSummaryItem } from '../../../../../shared/plugins/contributions/plugin-contribution-summary'
@@ -13,6 +14,8 @@ import { languageDisplayName } from '@/i18n/ui-intl-formatters'
 import { customEditorTakeover } from './plugin-custom-editor-takeover'
 import { fileList } from './plugin-contribution-file-list'
 import {
+  extensionSkillRows,
+  nameFromContributionPath,
   fontContributionRows,
   mcpServerContributionRows,
   statusBarContributionRows,
@@ -65,6 +68,7 @@ export type PluginContributionSource = {
   newFiles: readonly { title: string; extension: string }[]
   statusBarItems: readonly string[]
   /** Each server's name with its URL or the command line that starts it. */
+  skills: readonly ExtensionSkillListing[]
   mcpServers: readonly { name: string; detail: string }[]
 }
 
@@ -80,17 +84,8 @@ export const EMPTY_CONTRIBUTION_SOURCE: PluginContributionSource = {
   vmRecipes: [],
   newFiles: [],
   statusBarItems: [],
+  skills: [],
   mcpServers: []
-}
-
-/** "recipes/ubuntu-dev.json" → "Ubuntu dev"; manifests name these files by path only. */
-export function nameFromContributionPath(path: string): string {
-  const file = path.split('/').pop() ?? path
-  const words = file
-    .replace(/\.json$/i, '')
-    .replace(/[-_.]+/g, ' ')
-    .trim()
-  return words ? words.charAt(0).toUpperCase() + words.slice(1) : path
 }
 
 export function manifestContributionSource(manifest: PluginManifest): PluginContributionSource {
@@ -116,6 +111,7 @@ export function manifestContributionSource(manifest: PluginManifest): PluginCont
     vmRecipes: contributes.vmRecipes.map((recipe) => nameFromContributionPath(recipe.path)),
     newFiles: contributes.newFiles,
     statusBarItems: statusBarItemTitles(contributes.statusBarItems),
+    skills: contributes.skills ?? [],
     mcpServers: contributes.mcpServers.map(pluginMcpServerListing)
   }
 }
@@ -159,6 +155,7 @@ export function summaryContributionSource(
     statusBarItems: of('statusBarItems').map((item) => item.name),
     // Why no detail: install checks a summary's names, not its details, so a catalog's address or
     // command line could differ from what runs.
+    skills: of('skills').map((item) => ({ name: item.name, path: item.detail ?? '' })),
     mcpServers: of('mcpServers').map((item) => ({ name: item.name, detail: '' }))
   }
 }
@@ -302,6 +299,7 @@ export function describePluginContributions(
     })
   }
   rows.push(...statusBarContributionRows(source.statusBarItems, t))
+  rows.push(...extensionSkillRows(source.skills, t))
   rows.push(...mcpServerContributionRows(source.mcpServers, t))
   rows.push(...vmRecipeContributionRows(source.vmRecipes, t))
   return rows

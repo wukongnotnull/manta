@@ -1,4 +1,14 @@
 {
+  "extensionSkills": {
+    "adds": "Adds agent skills",
+    "warning": "Installs skills on this host. Their instructions can guide agent actions across projects. New or changed skills require approval.",
+    "label": "Agent skill",
+    "edited": "Kept your local changes",
+    "claimed": "Another extension provides this skill",
+    "exists": "Kept the existing skill with this name",
+    "provider": "Kept an existing copy in an agent folder",
+    "failed": "Could not sync this skill"
+  },
   "queueBatch": {
     "changed": "The queue changed. Check the latest messages and try again.",
     "stopping": "Wait for the agent to stop before sending the queue.",

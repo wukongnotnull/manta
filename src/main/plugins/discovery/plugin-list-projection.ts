@@ -14,6 +14,7 @@ import { pluginInstalledHostImages } from '../media/plugin-manifest-images'
 import { markCommandReplacementOwners } from '../commands/plugin-command-replacement-owners'
 import type { PluginListProjectionContext } from './plugin-list-projection-context'
 import { listPluginVmRecipeCommands } from '../../../shared/plugins/artifacts/plugin-vm-recipe-artifact'
+import { extensionSkillListings } from '../contributions/extension-skill-listings'
 import { pluginMcpServerListing } from '../../../shared/plugins/contributions/plugin-mcp-server-contribution'
 import {
   isOfficialMarketplaceGitSource,
@@ -273,6 +274,12 @@ export async function buildPluginList(
         statusBarItems: plugin.manifest.contributes.statusBarItems,
         hooks: plugin.manifest.contributes.hooks.map((hook) => hook.event),
         hasWorker: Boolean(plugin.manifest.main),
+        ...(await extensionSkillListings(
+          plugin.rootDir,
+          plugin.manifest,
+          plugin.pluginKey,
+          service.extensionSkills
+        )),
         mcpServers: plugin.manifest.contributes.mcpServers.map(pluginMcpServerListing),
         vmRecipes: service.contentPacks.vmRecipes.preview(plugin.pluginKey).map(({ recipe }) => ({
           id: recipe.id,

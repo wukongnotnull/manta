@@ -1,3 +1,4 @@
+import { ExtensionChanges } from './events/extension-changes'
 import type { PluginEventName } from '../../shared/plugins/contributions/plugin-event-contribution'
 import {
   capabilityKinds,
@@ -40,7 +41,6 @@ import {
 } from './activation/plugin-activation-policy'
 import { createPluginContentPacks } from './contributions/plugin-content-pack-registry'
 import type { PluginServiceOptions } from './plugin-service-options'
-import type { PluginChangeEvent } from '../../shared/plugins/events/plugin-change-event'
 import {
   PluginDiscoveryTracker,
   waitForPluginRefreshSettlement
@@ -52,6 +52,10 @@ import type { PluginEventDeliveryContext } from './events/plugin-event-delivery'
 import { PluginInstallationState } from './installation/plugin-installation-state'
 
 export class PluginService {
+  private readonly changes = new ExtensionChanges()
+  readonly extensionSkills = this.changes.skills
+  readonly onChanged = this.changes.subscribe
+  private readonly notifyChanged = this.changes.notify
   readonly options: PluginServiceOptions
   private readonly audit: PluginAuditLog
   private readonly workerController: LazyPluginWorkerController
@@ -60,7 +64,6 @@ export class PluginService {
   readonly panels: LazyPluginPanelController
   readonly panelBridge: LazyPluginPanelBridge
   private readonly hostCall: PluginServiceHostCall
-  private readonly changeListeners = new Set<(event: PluginChangeEvent) => void>()
   private readonly discovery = new PluginDiscoveryTracker()
   private readonly housekeeping = new PluginServiceHousekeeping()
   private runtimeDelegate: PluginRuntimeDelegate | null = null
@@ -140,17 +143,6 @@ export class PluginService {
   readonly getCurrentDiscovery = this.discovery.getCurrentDiscovery
 
   readonly onDiscoveryCompleted = this.discovery.subscribe
-
-  onChanged(listener: (event: PluginChangeEvent) => void): () => void {
-    this.changeListeners.add(listener)
-    return () => this.changeListeners.delete(listener)
-  }
-
-  private notifyChanged(contentPacksChanged: boolean): void {
-    for (const listener of this.changeListeners) {
-      listener({ contentPacksChanged })
-    }
-  }
 
   readonly initialize = (): Promise<void> => (this.initPromise ??= this.refresh())
 

@@ -1,3 +1,4 @@
+import { cleanDisabledExtensionSkills } from '../../skills/extension-skill-host'
 import type { DesktopCore } from '../../core-desktop/desktop-core'
 import type { Store } from '../../persistence/loading-store/store'
 import type { PluginService } from '../../plugins/plugin-service'
@@ -73,7 +74,7 @@ export async function setupMainProcessPlugins(core: DesktopCore, store: Store): 
     unsubscribeTeamCapabilities = null
   }
 
-  const startDisabledMcpCleanup = (): void => {
+  const startDisabledCleanup = (): void => {
     if (
       disposed ||
       core.pluginService ||
@@ -84,6 +85,10 @@ export async function setupMainProcessPlugins(core: DesktopCore, store: Store): 
     }
     disabledCleanupAbort.abort()
     disabledCleanupAbort = new AbortController()
+    cleanDisabledExtensionSkills(
+      getAppEnvironment().getPath('userData'),
+      disabledCleanupAbort.signal
+    )
     startDisabledPluginMcpServerReconciliation(
       core,
       store,
@@ -201,7 +206,7 @@ export async function setupMainProcessPlugins(core: DesktopCore, store: Store): 
               !core.pluginService &&
               store.getSettings().pluginSystemEnabled !== true
             ) {
-              startDisabledMcpCleanup()
+              startDisabledCleanup()
             }
           }
         }
@@ -272,7 +277,7 @@ export async function setupMainProcessPlugins(core: DesktopCore, store: Store): 
     if (updates.pluginSystemEnabled === false) {
       pendingRuntimeActivation = false
       if (!core.pluginService && !inFlight) {
-        startDisabledMcpCleanup()
+        startDisabledCleanup()
       }
       return
     }
@@ -302,5 +307,5 @@ export async function setupMainProcessPlugins(core: DesktopCore, store: Store): 
       }
     })
   }
-  startDisabledMcpCleanup()
+  startDisabledCleanup()
 }

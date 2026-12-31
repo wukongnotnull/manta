@@ -9,6 +9,9 @@ export function pluginTrustLabel(trust: PluginTrust, t: Translate = translate): 
     return t('auto.components.settings.pluginConsentCopy.fullAccess', 'Full access')
   }
   if (trust.declarative) {
+    if (trust.skillsOnly) {
+      return t('extensionSkills.adds', 'Adds agent skills')
+    }
     if (trust.serversOnly) {
       return t('auto.components.settings.pluginConsentCopy.addsMcpServers', 'Adds MCP servers')
     }
@@ -26,6 +29,13 @@ export function pluginTrustLabel(trust: PluginTrust, t: Translate = translate): 
   return t('auto.components.settings.pluginConsentCopy.contentOnly', 'Content only')
 }
 
+export function extensionSkillWarning(t: Translate) {
+  return t(
+    'extensionSkills.warning',
+    'Installs skills on this host. Their instructions can guide agent actions across projects. New or changed skills require approval.'
+  )
+}
+
 /** Every warning that applies. Panels and editors are the publisher's code, not a sandbox. */
 export function pluginTrustWarnings(trust: PluginTrust, t: Translate = translate): string[] {
   const warnings: string[] = []
@@ -37,7 +47,10 @@ export function pluginTrustWarnings(trust: PluginTrust, t: Translate = translate
       )
     )
   }
-  if (trust.declarative) {
+  if (trust.skills) {
+    warnings.push(extensionSkillWarning(t))
+  }
+  if (trust.declarative && !trust.skillsOnly) {
     warnings.push(
       trust.serversOnly
         ? t(

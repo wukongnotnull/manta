@@ -1,4 +1,14 @@
 {
+  "extensionSkills": {
+    "adds": "Adiciona habilidades de agente",
+    "warning": "Instala habilidades neste host. As instruções podem orientar os agentes em todos os projetos. Habilidades novas ou alteradas exigem aprovação.",
+    "label": "Habilidade de agente",
+    "edited": "Alterações locais preservadas",
+    "claimed": "Outra extensão fornece esta habilidade",
+    "exists": "Habilidade existente com o mesmo nome preservada",
+    "provider": "Cópia existente na pasta do agente preservada",
+    "failed": "Não foi possível sincronizar esta habilidade"
+  },
   "agentLaunch": {
     "connectSsh": "Conecte-se ao host SSH deste espaço de trabalho e tente novamente.",
     "sshUnavailable": "A inicialização no terminal não está disponível neste host SSH. Abra um terminal no espaço de trabalho e inicie o agente nele.",

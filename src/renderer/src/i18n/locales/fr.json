@@ -1,4 +1,14 @@
 {
+  "extensionSkills": {
+    "adds": "Ajoute des compétences aux agents",
+    "warning": "Installe des compétences sur cet hôte. Leurs instructions peuvent orienter les agents dans tous les projets. Toute compétence nouvelle ou modifiée nécessite une approbation.",
+    "label": "Compétence d’agent",
+    "edited": "Modifications locales conservées",
+    "claimed": "Une autre extension fournit cette compétence",
+    "exists": "Compétence du même nom conservée",
+    "provider": "Copie existante du dossier de l’agent conservée",
+    "failed": "Synchronisation impossible"
+  },
   "agentLaunch": {
     "connectSsh": "Connectez-vous à l’hôte SSH de cet espace de travail, puis réessayez.",
     "sshUnavailable": "Le lancement dans un terminal est indisponible sur cet hôte SSH. Ouvrez un terminal dans l’espace de travail et démarrez-y l’agent.",

@@ -7,7 +7,7 @@ const SKILL_STAGING_NAME = /^\..+\.orca-/u
 export const CLAUDE_SYNC_SCRATCH_DIRECTORY_NAMES: readonly string[] = ['.trash', '.staging']
 
 export function isSkillStagingEntryName(name: string): boolean {
-  return SKILL_STAGING_NAME.test(name)
+  return SKILL_STAGING_NAME.test(name) || /^\.manta-ext-skill-(?:stage|old)-/.test(name)
 }
 
 export function isClaudeSyncScratchDirectory(name: string): boolean {

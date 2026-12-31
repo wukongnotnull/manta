@@ -50,8 +50,9 @@
 - `settings` (SettingContribution[], since 1.4.246): Settings Manta shows under the extension in Settings; code reads them with `settings.get` (`settings:own`). At most 64.
 - `statusBarItems` (StatusBarItemContribution[], since 1.4.248): Items in the status bar; pressing one runs its `command`, and a worker changes them with `statusBar.update`. With `main`, the worker runs for as long as the extension is enabled. At most 8.
 - `mcpServers` (McpServerContribution[], since 1.4.276): MCP servers Manta offers to the agents it launches on this host, listed under From extensions in Settings → MCP servers. At most 16.
+- `skills` (SkillContribution[], since 1.5.0): Agent skills shipped as directories that Manta installs into `~/.agents/skills` and detected agent skill folders on this host. At most 32.
 
-Reserved (must stay empty arrays): `agentHarnesses`, `skills`, `taskSources`, `connections`, `sidebarCards`.
+Reserved (must stay empty arrays): `agentHarnesses`, `taskSources`, `connections`, `sidebarCards`.
 
 ## PanelContribution
 
@@ -206,6 +207,14 @@ An MCP server Manta offers to the agents it launches, beside the user’s own.
 - `command` (string, since 1.4.276): Executable that starts a local (stdio) server.
 - `args` (string[], since 1.4.276): Arguments for `command`.
 - `env` (object, since 1.4.276): Environment variables for `command`; nothing secret.
+
+## SkillContribution
+
+An agent skill folder Manta installs for the agents it launches on this host.
+
+- `name` (string, required, since 1.5.0): Skill folder name under `~/.agents/skills`, unique in this extension: lowercase letters, digits and `-`, 1–64 characters.
+- `path` (string, required, since 1.5.0): Directory inside the extension containing `SKILL.md` and any supporting reference files.
+- `description` (string, since 1.5.0): Short summary shown in extension details and approval dialogs; falls back to `SKILL.md` when omitted.
 
 ## Capability
 

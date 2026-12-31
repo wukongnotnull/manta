@@ -57,6 +57,8 @@ export type PluginTrust = {
   recipesOnly: boolean
   /** Its only declarative contributions are MCP servers for your agents. */
   serversOnly: boolean
+  skills: boolean
+  skillsOnly: boolean
 }
 
 /** Contribution points a plugin is known to use; null when nothing verified says yet. */
@@ -64,7 +66,7 @@ type PluginKnownPoints = ReadonlySet<PluginContributionPoint> | null
 
 export function pluginPointsFromManifest(manifest: PluginManifest): Set<PluginContributionPoint> {
   return new Set(
-    PLUGIN_CONTRIBUTION_POINTS.filter((point) => manifest.contributes[point].length > 0)
+    PLUGIN_CONTRIBUTION_POINTS.filter((point) => (manifest.contributes[point]?.length ?? 0) > 0)
   )
 }
 
@@ -120,7 +122,9 @@ export function pluginTrust({
     editor: points?.has('customEditors') === true,
     sidebarPanel: points?.has('panels') === true,
     recipesOnly: only('vmRecipes'),
-    serversOnly: only('mcpServers')
+    serversOnly: only('mcpServers'),
+    skills: points?.has('skills') === true,
+    skillsOnly: only('skills')
   }
 }
 
@@ -131,18 +135,21 @@ const NOTHING_RUNS: PluginTrust = {
   editor: false,
   sidebarPanel: false,
   recipesOnly: false,
-  serversOnly: false
+  serversOnly: false,
+  skills: false,
+  skillsOnly: false
 }
 
 /** An installed plugin's trust, from its manifest once read, else what its list entry shows. */
 export function installedPluginTrust(
-  plugin: Pick<PluginHostListEntry, 'execution' | 'hasWorker' | 'panels'>,
+  plugin: Pick<PluginHostListEntry, 'execution' | 'hasWorker' | 'panels' | 'skills'>,
   manifest: PluginManifest | null | undefined
 ): PluginTrust {
-  return pluginTrust({
+  const trust = pluginTrust({
     execution: plugin.execution ?? null,
     // Why not the list's commands: it omits agents, so only the manifest can rule them out.
     points: manifest ? pluginPointsFromManifest(manifest) : null,
     hasWorker: plugin.hasWorker
   })
+  return !manifest && plugin.skills?.length ? { ...trust, skills: true } : trust
 }

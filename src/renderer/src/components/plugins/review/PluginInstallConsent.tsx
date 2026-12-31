@@ -1,3 +1,4 @@
+import { ExtensionSkillConsent } from './ExtensionSkillConsent'
 import { selectFloatingWorkspaceShortcutsActive } from '@/store/slices/keybindings/floating-workspace-shortcuts-selector'
 import {
   inactiveFloatingWorkspaceActionIds,
@@ -61,6 +62,7 @@ type PluginInstallConsentProps = {
   failed?: boolean
   onRetry?: () => void
   /** Installed only: its exact commands, shortcuts and recipe commands. */
+  skills?: PluginHostListEntry['skills']
   installed: PluginHostListEntry | null
   official: boolean
   publisher: string
@@ -98,6 +100,7 @@ export function PluginInstallConsent({
   failed = false,
   onRetry,
   installed,
+  skills = installed?.skills,
   official,
   publisher,
   managedByTeams,
@@ -165,7 +168,7 @@ export function PluginInstallConsent({
   const shownLeadLines = leadLines ?? [
     ...warnings,
     // Why settled: before its files are read, a plugin that runs code may still look sandboxed.
-    ...(settled
+    ...(settled && !trust.skills
       ? [
           t(
             'auto.components.settings.PluginInstallConsent.updatesKeepApproval',
@@ -216,6 +219,7 @@ export function PluginInstallConsent({
               ))}
             </div>
           </div>
+          {settled ? <ExtensionSkillConsent skills={skills} /> : null}
           <ConsentNotices
             changed={changed}
             conflicts={conflicts}

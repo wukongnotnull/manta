@@ -1,3 +1,4 @@
+import { previewExtensionContributions } from '../contributions/extension-skill-listings'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -102,12 +103,10 @@ export class PluginMarketplaceInstaller {
         stagingDirectory,
         inspection.manifest
       )
-      const vmRecipeIdentities =
-        inspection.manifest.contributes.vmRecipes.length > 0
-          ? await (
-              await import('../contributions/plugin-vm-recipe-identities')
-            ).readPluginVmRecipeIdentities(stagingDirectory, inspection.manifest)
-          : undefined
+      const contributions = await previewExtensionContributions(
+        stagingDirectory,
+        inspection.manifest
+      )
       const authorRepository = releaseAuthorRepository(listing.release)
       // Why every preview, not only updates: an install link to an installed plugin replaces it too.
       const moved = marketplaceInstallMoved(await this.readLockEntry(pluginKey), listing.source)
@@ -121,13 +120,12 @@ export class PluginMarketplaceInstaller {
         resolvedCommit,
         contentHash: inspection.contentHash,
         consentFingerprint: inspection.consentFingerprint,
-        manifest: inspection.manifest,
+        ...contributions,
         official: listing.official,
         ...(listing.managedByTeams ? { managedByTeams: listing.managedByTeams } : {}),
         bundled: listing.bundled,
         ...(listing.blockedByKillList ? { blockedByKillList: listing.blockedByKillList } : {}),
         ...(images ? { images } : {}),
-        ...(vmRecipeIdentities !== undefined ? { vmRecipeIdentities } : {}),
         ...(moved ? { repositoryMoved: true as const } : {}),
         // Why: the update review links history there; Orca's community mirror has no branches.
         ...(authorRepository ? { authorRepository } : {})

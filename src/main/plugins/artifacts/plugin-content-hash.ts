@@ -9,7 +9,7 @@ import { pluginPathSegmentError } from '../../../shared/plugins/installation/plu
 export const MAX_PLUGIN_FILES = 2_000
 export const MAX_PLUGIN_TOTAL_BYTES = 50 * 1024 * 1024
 
-type PluginFile = { path: string; size: number }
+type PluginFile = { path: string; size: number; executable: boolean }
 
 // Why dev only: an author's folder holds generated types, Git data and installed packages, at any
 // depth (a nested build/node_modules too); installed trees keep hashing everything but the root
@@ -29,14 +29,21 @@ async function collectFiles(
   dir: string,
   files: PluginFile[],
   counters: { entries: number; bytes: number },
-  skipped: ReadonlySet<string>
+  skipped: ReadonlySet<string>,
+  boundDirectories: readonly string[]
 ): Promise<string | null> {
   const entries = await readdir(dir, { withFileTypes: true })
   // localeCompare varies by locale/ICU; content identities must match across hosts.
   entries.sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0))
   for (const entry of entries) {
-    if ((dir === root && entry.name === '.git') || skipped.has(entry.name)) {
+    if (dir === root && entry.name === '.git') {
       continue
+    }
+    if (skipped.has(entry.name)) {
+      const path = `${relative(root, join(dir, entry.name)).replaceAll('\\', '/').toLowerCase()}/`
+      if (!boundDirectories.some((prefix) => path.startsWith(prefix) || prefix.startsWith(path))) {
+        continue
+      }
     }
     const segmentError = pluginPathSegmentError(entry.name)
     if (segmentError) {
@@ -52,7 +59,7 @@ async function collectFiles(
       return `symlink not allowed in plugin content: ${relative(root, full)}`
     }
     if (stat.isDirectory()) {
-      const error = await collectFiles(root, full, files, counters, skipped)
+      const error = await collectFiles(root, full, files, counters, skipped, boundDirectories)
       if (error) {
         return error
       }
@@ -61,7 +68,11 @@ async function collectFiles(
       if (counters.bytes > MAX_PLUGIN_TOTAL_BYTES) {
         return `plugin exceeds the ${MAX_PLUGIN_TOTAL_BYTES}-byte limit`
       }
-      files.push({ path: full, size: stat.size })
+      files.push({
+        path: full,
+        size: stat.size,
+        executable: process.platform !== 'win32' && (stat.mode & 0o111) !== 0
+      })
     } else {
       return `unsupported plugin entry type: ${relative(root, full)}`
     }
@@ -100,13 +111,21 @@ export async function hashPluginTree(
     fileDigests?: Map<string, string>
     devFolder?: boolean
     only?: ReadonlySet<string>
+    onlyPrefixes?: readonly string[]
   } = {}
 ): Promise<PluginTreeHashResult> {
   const files: PluginFile[] = []
   try {
     const counters = { entries: 0, bytes: 0 }
     const skipped = options.devFolder ? DEV_FOLDER_SKIPPED_DIRECTORIES : new Set<string>()
-    const error = await collectFiles(root, root, files, counters, skipped)
+    const error = await collectFiles(
+      root,
+      root,
+      files,
+      counters,
+      skipped,
+      options.onlyPrefixes ?? []
+    )
     if (error) {
       return { ok: false, error }
     }
@@ -119,7 +138,12 @@ export async function hashPluginTree(
       // Normalize separators so the same tree hashes identically on Windows.
       const rel = relative(root, file.path).replaceAll('\\', '/')
       // Why lowercased: macOS and Windows open `Orca-Plugin.json` for `orca-plugin.json`.
-      if (options.only && !options.only.has(rel.toLowerCase())) {
+      const lower = rel.toLowerCase()
+      if (
+        (options.only || options.onlyPrefixes) &&
+        !options.only?.has(lower) &&
+        !options.onlyPrefixes?.some((prefix) => lower.startsWith(prefix))
+      ) {
         continue
       }
       totalBytes += file.size
@@ -129,6 +153,9 @@ export async function hashPluginTree(
       }
       hashLength(hash, Buffer.byteLength(rel, 'utf8'))
       hash.update(rel, 'utf8')
+      if (options.onlyPrefixes?.some((prefix) => lower.startsWith(prefix))) {
+        hash.update(Buffer.from([file.executable ? 1 : 0]))
+      }
       hashLength(hash, file.size)
       const fileHash = options.fileDigests ? createHash('sha256') : null
       await hashFileBounded(hash, file, fileHash)

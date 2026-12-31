@@ -285,6 +285,7 @@ export function usePluginPageAction({
         failed={model.previewFailed}
         onRetry={model.retryPreview}
         installed={null}
+        skills={preview?.manifest.contributes.skills}
         official={listing.official}
         publisher={entry.publisher ?? ''}
         managedByTeams={listing.managedByTeams}

@@ -319,15 +319,18 @@
             "$ref": "#/$defs/McpServerContribution"
           }
         },
+        "skills": {
+          "default": [],
+          "description": "Agent skills shipped as directories that Manta installs into `~/.agents/skills` and detected agent skill folders on this host. At most 32.",
+          "x-orca-since": "1.5.0",
+          "maxItems": 32,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SkillContribution"
+          }
+        },
         "agentHarnesses": {
           "description": "Reserved for coding-agent harness definitions; must be empty until their format is defined.",
-          "x-orca-since": "1.4.245",
-          "maxItems": 0,
-          "type": "array",
-          "items": {}
-        },
-        "skills": {
-          "description": "Reserved for agent skills; must be empty until their format is defined.",
           "x-orca-since": "1.4.245",
           "maxItems": 0,
           "type": "array",
@@ -1423,6 +1426,38 @@
       "required": ["name"],
       "additionalProperties": false,
       "description": "An MCP server Manta offers to the agents it launches, beside the user’s own."
+    },
+    "SkillContribution": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "description": "Skill folder name under `~/.agents/skills`, unique in this extension: lowercase letters, digits and `-`, 1–64 characters.",
+          "x-orca-since": "1.5.0",
+          "examples": ["acme-code-review"]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$",
+          "description": "Directory inside the extension containing `SKILL.md` and any supporting reference files. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused.",
+          "x-orca-since": "1.5.0",
+          "examples": ["skills/acme-code-review"]
+        },
+        "description": {
+          "description": "Short summary shown in extension details and approval dialogs; falls back to `SKILL.md` when omitted.",
+          "x-orca-since": "1.5.0",
+          "examples": ["Review pull requests against Acme engineering standards."],
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": ["name", "path"],
+      "additionalProperties": false,
+      "description": "An agent skill folder Manta installs for the agents it launches on this host."
     },
     "Capability": {
       "type": "object",

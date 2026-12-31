@@ -1,4 +1,14 @@
 {
+  "extensionSkills": {
+    "adds": "Aracı becerileri ekler",
+    "warning": "Becerileri bu ana makineye yükler. Talimatları tüm projelerde aracı eylemlerini yönlendirebilir. Yeni veya değiştirilen beceriler için onay gerekir.",
+    "label": "Aracı becerisi",
+    "edited": "Yerel değişiklikleriniz korundu",
+    "claimed": "Bu beceriyi başka bir uzantı sağlıyor",
+    "exists": "Aynı adlı mevcut beceri korundu",
+    "provider": "Aracı klasöründeki mevcut kopya korundu",
+    "failed": "Bu beceri eşitlenemedi"
+  },
   "agentLaunch": {
     "connectSsh": "Bu çalışma alanının SSH ana bilgisayarına bağlanıp tekrar deneyin.",
     "sshUnavailable": "Bu SSH ana bilgisayarında aracıyı terminalde başlatma seçeneği kullanılamıyor. Çalışma alanında bir terminal açıp aracıyı orada başlatın.",

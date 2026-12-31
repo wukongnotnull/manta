@@ -1,10 +1,12 @@
 import {
   pluginUpdateAccessGrowth,
   pluginUpdateGrowsAccess,
+  type ExtensionSkillIdentities,
   type PluginUpdateAccessGrowth,
   type PluginVmRecipeIdentities
 } from '../../../shared/plugins/approval/plugin-update-access-growth'
 import { readPluginVmRecipeIdentities } from '../contributions/plugin-vm-recipe-identities'
+import { verifiedExtensionSkills } from '../contributions/extension-skill-sync-service'
 import {
   livePluginActivationState,
   type PluginPolicySource
@@ -31,12 +33,23 @@ export function readApprovedPredecessor(
 /** What a previewed update asks for beyond the installed plugin. */
 export async function readPreviewAccessGrowth(
   installed: ValidDiscoveredPlugin,
-  preview: Pick<PluginMarketplaceInstallPreview, 'manifest' | 'vmRecipeIdentities'>
+  preview: Pick<
+    PluginMarketplaceInstallPreview,
+    'manifest' | 'vmRecipeIdentities' | 'extensionSkillIdentities'
+  >
 ): Promise<PluginUpdateAccessGrowth> {
-  return pluginUpdateAccessGrowth(installed.manifest, preview.manifest, {
-    installed: await readPluginVmRecipeIdentities(installed.rootDir, installed.manifest),
-    next: preview.vmRecipeIdentities ?? null
-  })
+  return pluginUpdateAccessGrowth(
+    installed.manifest,
+    preview.manifest,
+    {
+      installed: await readPluginVmRecipeIdentities(installed.rootDir, installed.manifest),
+      next: preview.vmRecipeIdentities ?? null
+    },
+    {
+      installed: await verifiedExtensionSkills(installed).catch(() => null),
+      next: preview.extensionSkillIdentities ?? null
+    }
+  )
 }
 
 /**
@@ -47,6 +60,7 @@ async function carryPluginApprovalAcrossUpdate(input: {
   previous: ValidDiscoveredPlugin | null
   /** Read before the install, which may replace the previous version's files. */
   previousVmRecipes: PluginVmRecipeIdentities
+  previousSkills: ExtensionSkillIdentities
   installedFingerprint: string
   findValidPlugin: (pluginKey: string) => ValidDiscoveredPlugin | null
   isDisabled: (pluginKey: string) => boolean
@@ -67,8 +81,14 @@ async function carryPluginApprovalAcrossUpdate(input: {
     installed: input.previousVmRecipes,
     next: await readPluginVmRecipeIdentities(next.rootDir, next.manifest)
   }
+  const skills = {
+    installed: input.previousSkills,
+    next: await verifiedExtensionSkills(next).catch(() => null)
+  }
   if (
-    pluginUpdateGrowsAccess(pluginUpdateAccessGrowth(previous.manifest, next.manifest, vmRecipes))
+    pluginUpdateGrowsAccess(
+      pluginUpdateAccessGrowth(previous.manifest, next.manifest, vmRecipes, skills)
+    )
   ) {
     return false
   }
@@ -113,6 +133,9 @@ export async function installCatalogReleaseWithApproval(input: {
   const previousVmRecipes = predecessor
     ? await readPluginVmRecipeIdentities(predecessor.rootDir, predecessor.manifest)
     : null
+  const previousSkills = predecessor
+    ? await verifiedExtensionSkills(predecessor).catch(() => null)
+    : null
   const result = await input.install()
   if (!result.ok) {
     return result
@@ -128,6 +151,7 @@ export async function installCatalogReleaseWithApproval(input: {
     await carryPluginApprovalAcrossUpdate({
       previous: predecessor,
       previousVmRecipes,
+      previousSkills,
       installedFingerprint: result.consentFingerprint,
       findValidPlugin,
       isDisabled: (key) => pluginService.options.getDisabledPlugins().includes(key),

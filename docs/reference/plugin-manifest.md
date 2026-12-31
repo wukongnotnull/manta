@@ -47,8 +47,8 @@ Add `"$schema": "https://raw.githubusercontent.com/wukongnotnull/manta/main/docs
 | `contributes.settings` | [SettingContribution](#settingcontribution)[] | no | 1.4.246 | Settings Manta shows under the extension in Settings; code reads them with `settings.get` (`settings:own`). At most 64. |
 | `contributes.statusBarItems` | [StatusBarItemContribution](#statusbaritemcontribution)[] | no | 1.4.248 | Items in the status bar; pressing one runs its `command`, and a worker changes them with `statusBar.update`. With `main`, the worker runs for as long as the extension is enabled. At most 8. |
 | `contributes.mcpServers` | [McpServerContribution](#mcpservercontribution)[] | no | 1.4.276 | MCP servers Manta offers to the agents it launches on this host, listed under From extensions in Settings → MCP servers. At most 16. |
+| `contributes.skills` | [SkillContribution](#skillcontribution)[] | no | 1.5.0 | Agent skills shipped as directories that Manta installs into `~/.agents/skills` and detected agent skill folders on this host. At most 32. |
 | `contributes.agentHarnesses` | any[] | no | 1.4.245 | Reserved for coding-agent harness definitions; must be empty until their format is defined. |
-| `contributes.skills` | any[] | no | 1.4.245 | Reserved for agent skills; must be empty until their format is defined. |
 | `contributes.taskSources` | any[] | no | 1.4.245 | Reserved for task sources; must be empty until their format is defined. |
 | `contributes.connections` | any[] | no | 1.4.245 | Reserved for account connections; must be empty until their format is defined. |
 | `contributes.sidebarCards` | any[] | no | 1.4.245 | Reserved for sidebar cards; must be empty until their format is defined. |
@@ -245,6 +245,16 @@ An MCP server Manta offers to the agents it launches, beside the user’s own.
 | `args` | string[] | no | 1.4.276 | Arguments for `command`. Example: `["-y","@acme/mcp-server"]` |
 | `env` | object | no | 1.4.276 | Environment variables for `command`; nothing secret. |
 
+## SkillContribution
+
+An agent skill folder Manta installs for the agents it launches on this host.
+
+| Field | Type | Required | Since | Description |
+| --- | --- | --- | --- | --- |
+| `name` | string | yes | 1.5.0 | Skill folder name under `~/.agents/skills`, unique in this extension: lowercase letters, digits and `-`, 1–64 characters. Example: `"acme-code-review"` |
+| `path` | string | yes | 1.5.0 | Directory inside the extension containing `SKILL.md` and any supporting reference files. Relative to the extension root; `..` segments and Windows device names such as `CON` are refused. Example: `"skills/acme-code-review"` |
+| `description` | string | no | 1.5.0 | Short summary shown in extension details and approval dialogs; falls back to `SKILL.md` when omitted. Example: `"Review pull requests against Acme engineering standards."` |
+
 ## Capability
 
 A host API the extension may call once the user consents.
@@ -272,7 +282,13 @@ One screenshot of the extension in use.
 - **`terminal:send` needs `trusted-worker`.** Panels get no host method that types into a terminal, so Manta refuses the capability on any other profile instead of asking the user to grant something the extension can never use.
 - **New fields, contribution points and values are additive.** They arrive with a `Since` version; nothing else changes. `manifestVersion` rises only if an existing field changes meaning.
 - **Deprecation.** A field to be removed is marked deprecated here and keeps working for at least one release; it is removed only together with a higher `engines.manta` requirement, and its name is never reused.
-- **Reserved contribution points.** `contributes.agentHarnesses`, `skills`, `taskSources`, `connections` and `sidebarCards` are held for planned features and must stay empty until their format is defined. Each will arrive as an additive point with its own `Since`, without a new manifest format. `skills` keeps the meaning coding-agent skill formats such as Claude Code's give it; `agents` stays unclaimed because those formats use it for subagent files.
+- **Reserved contribution points.** `contributes.agentHarnesses`, `taskSources`, `connections` and `sidebarCards` are held for planned features and must stay empty until their format is defined. Each will arrive as an additive point with its own `Since`, without a new manifest format.
+
+## Agent skills
+
+Each `contributes.skills` entry names a unique, non-overlapping directory with a UTF-8 `SKILL.md` (up to 1 MiB). Use exact path casing and regular files only. Each skill may include up to 512 files, 4 MiB per file and 20 MiB total. Manta rejects symlinks.
+
+Approval covers the instructions and all supporting files. Manta installs approved skills under `~/.agents/skills` on the host and links them into detected agent folders. A pending update keeps the previous copy. Local edits and existing folders are preserved on update and removal.
 
 ## Planned contribution points
 
@@ -282,7 +298,6 @@ Each reserved point is planned as declared data that Manta renders and enforces,
 - `connections`: Account providers with a host-run sign-in, so an extension never handles credentials itself.
 - `agentHarnesses`: New coding-agent harnesses described as data: how to launch them and read their status.
 - `sidebarCards`: Declarative left-sidebar cards with fixed layouts whose values a worker updates.
-- `skills`: Agent skills shipped as files that Manta installs for the agents it launches.
 
 ## Legacy format 1
 

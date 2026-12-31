@@ -27,6 +27,7 @@ export type PluginUpdateAccessGrowth = {
   execution: PluginExecutionProfile | null
   /** Authority-bearing points that gained entries, e.g. a new global shortcut or panel. */
   contributions: PluginContributionPoint[]
+  changedSkills?: string[]
 }
 
 // Why data points are excluded: themes, syntaxes and translations act on nothing.
@@ -113,10 +114,14 @@ function customEditorsGrow(installed: readonly unknown[], next: readonly unknown
 /** Each recipe's authority (id, checkout mode, commands) from its file; null when unreadable. */
 export type PluginVmRecipeIdentities = readonly string[] | null
 
+/** Each contributed skill's name mapped to its content tree SHA-256; null when unreadable. */
+export type ExtensionSkillIdentities = ReadonlyMap<string, string> | null
+
 export function pluginUpdateAccessGrowth(
   installed: GrowthSubject,
   next: GrowthSubject,
-  vmRecipes?: { installed: PluginVmRecipeIdentities; next: PluginVmRecipeIdentities }
+  vmRecipes?: { installed: PluginVmRecipeIdentities; next: PluginVmRecipeIdentities },
+  skills?: { installed: ExtensionSkillIdentities; next: ExtensionSkillIdentities }
 ): PluginUpdateAccessGrowth {
   // Why whole entries: a same-kind grant with a wider scope is still more access.
   const held = new Set(installed.capabilities.map(canonicalizeCapability))
@@ -131,6 +136,12 @@ export function pluginUpdateAccessGrowth(
   const execution = pluginExecutionAllows(pluginExecutionProfile(installed), nextExecution)
     ? null
     : nextExecution
+  const changedSkills = (next.contributes.skills ?? [])
+    .filter(
+      ({ name }) =>
+        !skills?.next?.has(name) || skills.installed?.get(name) !== skills.next.get(name)
+    )
+    .map((skill) => skill.name)
   const contributions = AUTHORITY_POINTS.filter((point) => {
     if (point === 'customEditors') {
       return customEditorsGrow(
@@ -147,9 +158,18 @@ export function pluginUpdateAccessGrowth(
       const asked = vmRecipes?.next
       return !held || !asked || asked.some((recipe) => !held.includes(recipe))
     }
+    // Why digests: skill instructions live in files, so any new skill or modified file grows reach.
+    if (point === 'skills') {
+      return changedSkills.length > 0
+    }
     return (next.contributes[point] ?? []).some((entry) => !before.has(entryIdentity(point, entry)))
   })
-  return { capabilities, execution, contributions }
+  return {
+    capabilities,
+    execution,
+    contributions,
+    ...(changedSkills.length ? { changedSkills } : {})
+  }
 }
 
 export function pluginUpdateGrowsAccess(growth: PluginUpdateAccessGrowth): boolean {
