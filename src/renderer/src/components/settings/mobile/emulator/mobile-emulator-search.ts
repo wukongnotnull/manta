@@ -202,6 +202,13 @@ export const getMobileEmulatorSearchEntries = createLocalizedCatalog(() => [
       'auto.components.settings.MobileEmulatorAgentControlRow.c7f3fe0a6e',
       'Common emulator commands'
     ),
-    keywords: [...getUsageExampleSearchKeywords(), 'emulator cli']
+    keywords: [
+      ...getUsageExampleSearchKeywords(),
+      ...translateSearchKeyword(
+        'auto.components.settings.mobile.emulator.search.6b6407dc1f',
+        'emulator',
+        { aliases: ['emulator cli'] }
+      )
+    ]
   }
 ])

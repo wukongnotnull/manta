@@ -71,9 +71,9 @@ function ChatPermissionSummary({
           collisionPadding={16}
           aria-label={label}
           scrollable
-          className="w-80 max-w-[calc(100vw-2rem)] px-3 py-1"
+          className="w-80 max-w-[calc(100vw-2rem)]"
         >
-          <dl className="divide-y divide-border text-xs">
+          <dl className="divide-y divide-border px-3 py-1 text-xs">
             {exceptions.map(({ agent, mode: choice }) => (
               <div key={agent} className="flex flex-wrap justify-between gap-x-3 gap-y-1 py-2">
                 <dt>{TUI_AGENT_DISPLAY_NAMES[agent]}</dt>

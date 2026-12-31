@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Spinner as Loader2, ArrowClockwise as RefreshCw } from '@phosphor-icons/react'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
-import { cn } from '@/lib/class-names'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import { Badge } from '../../../ui/badge'
 import { Button } from '../../../ui/button'
@@ -56,13 +55,11 @@ function statusText(availability: EmulatorAvailability | null, t: Translate = tr
     : t('auto.components.settings.MobileEmulatorSettingsPane.d704fb5023', 'Needs setup')
 }
 
-function statusBadgeClassName(availability: EmulatorAvailability | null): string {
+function statusBadgeVariant(availability: EmulatorAvailability | null) {
   if (!availability) {
-    return 'border-border/50 bg-muted/30 text-muted-foreground'
+    return 'compactMuted'
   }
-  return availability.available
-    ? 'border-status-success-border bg-status-success-background text-status-success'
-    : 'border-destructive/30 bg-destructive/10 text-destructive'
+  return availability.available ? 'success' : 'destructive'
 }
 
 function availabilityDetail(
@@ -193,10 +190,7 @@ export function MobileEmulatorSettingsPane({
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <Badge
-                      variant="outline"
-                      className={cn('text-[11px]', statusBadgeClassName(availability))}
-                    >
+                    <Badge variant={statusBadgeVariant(availability)}>
                       {refreshing ? <Loader2 className="size-3 animate-spin" /> : null}
                       {statusText(availability, t)}
                     </Badge>

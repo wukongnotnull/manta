@@ -214,7 +214,14 @@ export const getCommitMessageAiPaneSearchEntries = createLocalizedCatalog(
       title: getSourceControlActionLabel(actionId),
       description: getActionDescriptions()[actionId],
       targetSectionId: getSourceControlAiActionRecipeSectionId(actionId),
-      keywords: [getActionRecipesSearchEntry().title, 'Git AI']
+      keywords: [
+        getActionRecipesSearchEntry().title,
+        ...translateSearchKeyword(
+          'auto.components.settings.commit.message.ai.search.c33cb1b982',
+          'ai',
+          { aliases: ['Git AI'] }
+        )
+      ]
     })),
     getCustomCommandSearchEntry()
   ]

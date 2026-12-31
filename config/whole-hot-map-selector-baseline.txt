@@ -195,7 +195,6 @@
 1 src/renderer/src/components/pet/PetOverlay.tsx:wildcard
 1 src/renderer/src/components/plugins/page/PluginAddsSection.tsx:wildcard
 1 src/renderer/src/components/plugins/page/PluginContributionActionNewFile.tsx:wildcard
-1 src/renderer/src/components/plugins/page/PluginContributionActionPanel.tsx:wildcard
 1 src/renderer/src/components/plugins/page/PluginContributionActionSyntax.tsx:wildcard
 1 src/renderer/src/components/plugins/review/PluginInstallConsent.tsx:wildcard
 1 src/renderer/src/components/provider-accounts/account-switch/AccountSwitchSessionTree.tsx:wildcard
@@ -273,7 +272,6 @@
 2 src/renderer/src/components/settings/chat/ChatAgentLaunchSettings.tsx:wildcard
 1 src/renderer/src/components/settings/chat/ChatNamingSetting.tsx:wildcard
 1 src/renderer/src/components/settings/general/DefaultWorktreeHostSetting.tsx:wildcard
-1 src/renderer/src/components/settings/general/GeneralPane.tsx:wildcard
 1 src/renderer/src/components/settings/general/project-runtime/use-wsl-runtime-retired.ts:wildcard
 2 src/renderer/src/components/settings/host-scope/SettingsProjectHostPicker.tsx:wildcard
 1 src/renderer/src/components/settings/host-scope/use-host-setting.ts:wildcard

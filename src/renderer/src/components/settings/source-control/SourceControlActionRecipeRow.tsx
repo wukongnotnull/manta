@@ -182,7 +182,7 @@ export function SourceControlActionRecipeRow<ActionId extends AiActionId>({
                 aria-expanded={expanded}
                 aria-controls={fieldIdPrefix}
                 onClick={() => setOpen(!open)}
-                className="-ms-2 h-auto min-h-8 min-w-0 flex-1 flex-wrap justify-start px-2 py-1 text-start text-footnote whitespace-normal"
+                className="-ms-2 h-auto min-h-8 min-w-0 flex-1 flex-wrap justify-start text-start whitespace-normal"
               >
                 <CaretRight
                   aria-hidden

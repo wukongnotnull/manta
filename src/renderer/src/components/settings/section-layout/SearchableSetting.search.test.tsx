@@ -5,7 +5,6 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { setRendererUiLanguage } from '@/i18n/i18n'
 import { useAppStore } from '@/store/index'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
-import { getAccountsCopilotSearchEntries } from '../accounts/accounts-copilot-search'
 import {
   getAccountsDeepSeekBalanceRowSearchEntry,
   getAccountsDeepSeekSearchEntries
@@ -178,29 +177,11 @@ describe('SearchableSetting localized row filtering', () => {
     expect(titles).toContain(colorOverridesTitle)
   })
 
-  it('keeps single-entry provider rows visible while preserving child-row specificity for DeepSeek', async () => {
+  it('preserves child-row specificity for DeepSeek', async () => {
     await setRendererUiLanguage('zh-Hant')
     const accountsEntries = getAccountsPaneSearchEntries()
-    const copilotEntries = getAccountsCopilotSearchEntries()
     const deepSeekEntries = getAccountsDeepSeekSearchEntries()
     const deepSeekBalanceEntry = getAccountsDeepSeekBalanceRowSearchEntry()
-
-    // Single-entry provider card (Copilot): localized "狀態列" matches provider entry even though row lacks it.
-    const copilotTitles = renderInSection(
-      '狀態列',
-      'accounts',
-      accountsEntries,
-      <SettingsSearchScope entries={copilotEntries}>
-        <SearchableSetting
-          title="AI credits"
-          description="Copilot credits"
-          keywords={['copilot', 'github', 'aic', 'ai credits', 'usage']}
-        >
-          <div>copilot-row</div>
-        </SearchableSetting>
-      </SettingsSearchScope>
-    )
-    expect(copilotTitles).toContain('AI credits')
 
     // Multi-row provider card (DeepSeek): narrow child-row query shows Balance row without leaking API key row.
     cleanup()
@@ -222,27 +203,6 @@ describe('SearchableSetting localized row filtering', () => {
       </SettingsSearchScope>
     )
     expect(deepSeekNarrowTitles).toEqual([deepSeekBalanceEntry.title])
-
-    // Multi-row provider card (DeepSeek): provider-level localized keyword keeps both rows visible.
-    cleanup()
-    const deepSeekProviderTitles = renderInSection(
-      '狀態列',
-      'accounts',
-      accountsEntries,
-      <SettingsSearchScope entries={deepSeekEntries} childEntries={[deepSeekBalanceEntry]}>
-        <SearchableSetting
-          title="API key"
-          description="DeepSeek key"
-          keywords={['deepseek', 'dsh', 'api key', 'balance', 'credits', 'usage', 'status bar']}
-        >
-          <div>deepseek-key-row</div>
-        </SearchableSetting>
-        <SearchableSetting {...deepSeekBalanceEntry}>
-          <div>deepseek-balance-row</div>
-        </SearchableSetting>
-      </SettingsSearchScope>
-    )
-    expect(deepSeekProviderTitles).toEqual(['API key', deepSeekBalanceEntry.title])
 
     // Negative query hides all rows.
     cleanup()

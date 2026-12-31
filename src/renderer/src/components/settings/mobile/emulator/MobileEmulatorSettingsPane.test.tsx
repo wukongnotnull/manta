@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from '@/components/ui/tooltip'
 import { cleanup, render, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getDefaultSettings } from '../../../../../../shared/orca-profiles/constants'
@@ -40,7 +41,8 @@ describe('MobileEmulatorSettingsPane availability probe', () => {
     const updateSettings = vi.fn(async () => {})
 
     const { rerender } = render(
-      <MobileEmulatorSettingsPane settings={settings} updateSettings={updateSettings} />
+      <MobileEmulatorSettingsPane settings={settings} updateSettings={updateSettings} />,
+      { wrapper: TooltipProvider }
     )
     expect(availabilityCalls()).toHaveLength(0)
 
