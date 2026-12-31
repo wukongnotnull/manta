@@ -1,0 +1,25 @@
+.native-chat-action-menu {
+  padding: 5px;
+  border-radius: var(--radius-xl);
+
+  & [role='menuitem'] {
+    padding: 6px 9px;
+    border-radius: var(--radius-lg);
+    font-size: 12.5px;
+  }
+
+  & [role='menuitem'] + [role='menuitem'] {
+    margin-top: 2px;
+  }
+
+  & [data-slot='dropdown-menu-item']:not([aria-busy='true']) > svg:first-child,
+  & [data-slot='dropdown-menu-sub-trigger'] > svg:first-child:not(:last-child),
+  & [data-slot='command-icon'] {
+    display: none;
+  }
+
+  & [data-slot='dropdown-menu-shortcut'] {
+    font-size: var(--text-xs);
+    padding-left: 0;
+  }
+}

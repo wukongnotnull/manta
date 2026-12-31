@@ -8,6 +8,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
+import { cn } from '@/lib/class-names'
 import type { TerminalQuickCommand } from '../../../../../shared/terminal/quick-commands/terminal-quick-command-types'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { isTerminalAgentQuickCommand } from '../../../../../shared/terminal/quick-commands/terminal-quick-commands'
@@ -24,6 +25,7 @@ type TerminalQuickCommandsSubmenuProps = {
   hostLoadFailed: boolean
   hostOwnershipPending: boolean
   repoLabel: string | null
+  contentClassName?: string
   /** Off where every command runs in a new tab, since that runs it even without Enter. */
   showInsertHint?: boolean
   onAdd: (hostId: ExecutionHostId) => void
@@ -101,6 +103,7 @@ export function TerminalQuickCommandsSubmenu({
   hostLoadFailed,
   hostOwnershipPending,
   repoLabel,
+  contentClassName,
   showInsertHint = true,
   onAdd,
   onClose,
@@ -118,7 +121,10 @@ export function TerminalQuickCommandsSubmenu({
       onSelect={() => onRun(command, getHostedTerminalQuickCommandKey(hostId, command.id))}
     >
       {isTerminalAgentQuickCommand(command) ? (
-        <span className="flex size-3.5 shrink-0 items-center justify-center text-muted-foreground">
+        <span
+          data-slot="command-icon"
+          className="flex size-3.5 shrink-0 items-center justify-center text-muted-foreground"
+        >
           <AgentIcon agent={command.agent} size={14} />
         </span>
       ) : (
@@ -139,7 +145,7 @@ export function TerminalQuickCommandsSubmenu({
         <Play fill="currentColor" />
         {t('auto.components.terminal.pane.TerminalContextMenu.ec85df5914', 'Quick Commands')}
       </DropdownMenuSubTrigger>
-      <DropdownMenuSubContent className="w-60">
+      <DropdownMenuSubContent className={cn('w-60', contentClassName)}>
         {nonEmptyHosts.length > 0 ? (
           showHostOwnership ? (
             nonEmptyHosts.map((host, index) => (

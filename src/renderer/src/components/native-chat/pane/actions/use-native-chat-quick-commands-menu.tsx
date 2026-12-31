@@ -20,7 +20,7 @@ import { useQuickCommandEditorPresence } from '../../../tab-bar/quick-commands/q
 
 type QuickCommandEditor = { hostId: ExecutionHostId; command: TerminalQuickCommand }
 type QuickCommandPane = { worktreeId: string; groupId: string }
-type QuickCommandMenuMode = 'submenu' | 'add-only'
+type QuickCommandMenuMode = 'chat-context' | 'submenu' | 'add-only'
 
 // Why: every retained chat mounts this hook, so it holds only the inert editor
 // state; menu data is read by components that live with the open menu content.
@@ -29,7 +29,7 @@ export function useNativeChatQuickCommandsMenu(
   close: () => void,
   /** Where focus lands when the editor closes; its opener (a menu row) is gone by then. */
   onEditorCloseAutoFocus?: (event: Event) => void,
-  mode: QuickCommandMenuMode = 'submenu'
+  mode: QuickCommandMenuMode = 'chat-context'
 ) {
   const [editor, setEditor] = useState<QuickCommandEditor | null>(null)
   // The dialog's unsaved text lives here; while it's open its workspace must keep its layout mounted.
@@ -106,6 +106,7 @@ function NativeChatQuickCommandsMenuItems({
   }
   return (
     <TerminalQuickCommandsSubmenu
+      contentClassName={mode === 'chat-context' ? 'native-chat-action-menu' : undefined}
       hosts={visibleHosts}
       hostLoadFailed={remoteHostLoadFailed}
       hostOwnershipPending={remoteHostPending}
