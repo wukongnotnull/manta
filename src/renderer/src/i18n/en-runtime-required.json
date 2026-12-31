@@ -758,6 +758,10 @@
             "workspaceCreate": "Create workspaces (new Git branches and worktrees) in your projects, local and SSH; a project's setup script runs as its settings say"
           }
         },
+        "PluginContributionActionPanel": {
+          "open": "Open panel",
+          "openName": "Open panel: {{value0}}"
+        },
         "PluginDevelopmentSection": {
           "title": "Development"
         },

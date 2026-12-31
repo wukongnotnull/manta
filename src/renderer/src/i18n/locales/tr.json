@@ -16333,7 +16333,6 @@
           "current": "Zaten yüklü",
           "newShortcuts": "Klavye kısayolları",
           "newCommands": "Komutlar",
-          "newPanels": "Paneller ekler",
           "newEvents": "Daha fazla Orca olayına tepki verir",
           "newRecipes": "Makine tarifleri",
           "newMcpServers": "MCP sunucuları",
@@ -16435,7 +16434,6 @@
           "typeIconTheme": "Dosya simgesi teması",
           "typeSyntax": "Söz dizimi vurgulama",
           "typeInstructions": "Ajan talimatları",
-          "typePanel": "Kenar çubuğu paneli",
           "typeWorker": "Arka plan kodu",
           "adds": "Orca'ya ekledikleri",
           "replaces": "{{value0}} için kısayolunuzun yerini alır",
@@ -16446,7 +16444,6 @@
           "accessFailed": "Erişim bilgisi okunamadı",
           "retry": "Tekrar dene",
           "customEditor": "Düzenleyici",
-          "panel": "Kenar çubuğu paneli",
           "recipe": "Makine tarifi",
           "mcpServer": "MCP sunucusu",
           "logs": "Günlükler",
@@ -16576,7 +16573,6 @@
         },
         "pluginConsentCopy": {
           "addsCommands": "Komut ekler",
-          "addsPanel": "Panel ekler",
           "contentOnly": "Yalnızca içerik",
           "fullAccess": "Tam erişim",
           "addsVmRecipes": "VM tarifleri ekler",
@@ -20812,8 +20808,6 @@
             }
           },
           "pluginQuickActions": {
-            "description": "{{value0}} eklenti komutu",
-            "keyword": "eklenti komutu",
             "newFileDescription": "Etkin çalışma alanında adsız bir {{value0}} dosyası oluşturur."
           }
         }

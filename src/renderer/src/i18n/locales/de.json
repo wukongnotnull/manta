@@ -16327,7 +16327,6 @@
           "current": "Bereits installiert",
           "newShortcuts": "Tastenkürzel",
           "newCommands": "Befehle",
-          "newPanels": "Fügt Panels hinzu",
           "newEvents": "Reagiert auf mehr Orca-Ereignisse",
           "newRecipes": "Maschinenrezepte",
           "newContributions": "Funktionen, die für dich handeln",
@@ -16429,7 +16428,6 @@
           "typeIconTheme": "Dateisymbol-Design",
           "typeSyntax": "Syntaxhervorhebung",
           "typeInstructions": "Agent-Anweisungen",
-          "typePanel": "Seitenleisten-Panel",
           "typeWorker": "Hintergrundcode",
           "adds": "Fügt Orca hinzu",
           "replaces": "Ersetzt dein Tastenkürzel für {{value0}}",
@@ -16440,7 +16438,6 @@
           "accessFailed": "Zugriff konnte nicht gelesen werden",
           "retry": "Erneut versuchen",
           "customEditor": "Editor",
-          "panel": "Seitenleistenbereich",
           "recipe": "Maschinenrezept",
           "logs": "Protokolle",
           "copyLogs": "Kopieren",
@@ -16570,7 +16567,6 @@
         },
         "pluginConsentCopy": {
           "addsCommands": "Fügt Befehle hinzu",
-          "addsPanel": "Fügt ein Panel hinzu",
           "contentOnly": "Nur Inhalte",
           "fullAccess": "Vollzugriff",
           "addsVmRecipes": "Fügt VM-Rezepte hinzu",
@@ -20811,8 +20807,6 @@
             }
           },
           "pluginQuickActions": {
-            "description": "Befehl des Plugins {{value0}}",
-            "keyword": "Plugin-Befehl",
             "newFileDescription": "Eine unbenannte {{value0}}-Datei im aktiven Arbeitsbereich erstellen."
           }
         }

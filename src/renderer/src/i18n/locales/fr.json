@@ -16207,13 +16207,11 @@
           "typeIconTheme": "Thème d’icônes de fichiers",
           "typeSyntax": "Coloration syntaxique",
           "typeInstructions": "Instructions pour les agents",
-          "typePanel": "Panneau latéral",
           "typeWorker": "Code en arrière-plan",
           "adds": "Ajoute à Orca",
           "replaces": "Remplace votre raccourci pour {{value0}}",
           "changeShortcuts": "Modifier dans Raccourcis",
           "command": "Commande",
-          "panel": "Panneau latéral",
           "recipe": "Recette de machine",
           "mcpServer": "Serveur MCP",
           "access": "Peut accéder à",
@@ -16290,7 +16288,6 @@
           "newCommands": "Commandes",
           "newContributions": "Fonctions qui agissent pour vous",
           "newEvents": "Réagit à davantage d’événements Orca",
-          "newPanels": "Ajoute des panneaux",
           "newRecipes": "Recettes de machine",
           "newMcpServers": "Serveurs MCP",
           "newShortcuts": "Raccourcis clavier",
@@ -16450,7 +16447,6 @@
         },
         "pluginConsentCopy": {
           "addsCommands": "Ajoute des commandes",
-          "addsPanel": "Ajoute un panneau",
           "contentOnly": "Contenu uniquement",
           "fullAccess": "Accès complet",
           "addsVmRecipes": "Ajoute des recettes de VM",
@@ -20669,8 +20665,6 @@
             }
           },
           "pluginQuickActions": {
-            "description": "commande du plugin {{value0}}",
-            "keyword": "commande de plugin",
             "newFileDescription": "Créer un fichier {{value0}} sans titre dans l’espace de travail actif."
           }
         }

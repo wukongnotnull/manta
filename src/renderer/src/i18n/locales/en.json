@@ -16665,13 +16665,11 @@
           "typeIconTheme": "File icon theme",
           "typeSyntax": "Syntax highlighting",
           "typeInstructions": "Agent instructions",
-          "typePanel": "Sidebar panel",
           "typeWorker": "Background code",
           "adds": "Adds to Orca",
           "replaces": "Replaces your shortcut for {{value0}}",
           "changeShortcuts": "Change in Shortcuts",
           "command": "Command",
-          "panel": "Sidebar panel",
           "recipe": "Machine recipe",
           "mcpServer": "MCP server",
           "access": "Can access",
@@ -16746,7 +16744,6 @@
           "current": "Already installed",
           "newShortcuts": "Keyboard shortcuts",
           "newCommands": "Commands",
-          "newPanels": "Adds panels",
           "newEvents": "Reacts to more Orca events",
           "newRecipes": "Machine recipes",
           "newMcpServers": "MCP servers",
@@ -16867,7 +16864,6 @@
         },
         "pluginConsentCopy": {
           "addsCommands": "Adds commands",
-          "addsPanel": "Adds a panel",
           "contentOnly": "Content only",
           "fullAccess": "Full access",
           "addsVmRecipes": "Adds VM recipes",
@@ -21111,8 +21107,6 @@
             }
           },
           "pluginQuickActions": {
-            "description": "{{value0}} plugin command",
-            "keyword": "plugin command",
             "newFileDescription": "Create an untitled {{value0}} file in the active workspace."
           }
         }

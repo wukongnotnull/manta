@@ -16881,7 +16881,6 @@
           "current": "Уже установлено",
           "newShortcuts": "Сочетания клавиш",
           "newCommands": "Команды",
-          "newPanels": "Добавляет панели",
           "newEvents": "Реагирует на больше событий Orca",
           "newRecipes": "Рецепты машин",
           "newMcpServers": "MCP-серверы",
@@ -16983,7 +16982,6 @@
           "typeIconTheme": "Тема значков файлов",
           "typeSyntax": "Подсветка синтаксиса",
           "typeInstructions": "Инструкции для агентов",
-          "typePanel": "Боковая панель",
           "typeWorker": "Фоновый код",
           "adds": "Добавляет в Orca",
           "replaces": "Заменяет ваше сочетание клавиш для «{{value0}}»",
@@ -16994,7 +16992,6 @@
           "accessFailed": "Не удалось прочитать доступ",
           "retry": "Повторить",
           "customEditor": "Редактор",
-          "panel": "Панель боковой панели",
           "recipe": "Рецепт машины",
           "mcpServer": "MCP-сервер",
           "logs": "Журналы",
@@ -17126,7 +17123,6 @@
         },
         "pluginConsentCopy": {
           "addsCommands": "Добавляет команды",
-          "addsPanel": "Добавляет панель",
           "contentOnly": "Только контент",
           "fullAccess": "Полный доступ",
           "addsVmRecipes": "Добавляет рецепты ВМ",
@@ -21472,8 +21468,6 @@
             }
           },
           "pluginQuickActions": {
-            "description": "Команда плагина {{value0}}",
-            "keyword": "команда плагина",
             "newFileDescription": "Создать безымянный файл {{value0}} в активном рабочем пространстве."
           }
         }

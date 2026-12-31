@@ -12804,7 +12804,6 @@
           "typeIconTheme": "Tema de ícones de arquivo",
           "typeSyntax": "Realce de sintaxe",
           "typeInstructions": "Instruções para agentes",
-          "typePanel": "Painel lateral",
           "typeWorker": "Código em segundo plano",
           "adds": "Adiciona ao Orca",
           "replaces": "Substitui seu atalho de {{value0}}",
@@ -12816,7 +12815,6 @@
           "retry": "Tentar de novo",
           "noAccessReach": "Nada fora dos próprios arquivos",
           "customEditor": "Editor",
-          "panel": "Painel da barra lateral",
           "recipe": "Receita de máquina",
           "logs": "Logs",
           "copyLogs": "Copiar",
@@ -12896,7 +12894,6 @@
           "newCommands": "Comandos",
           "newContributions": "Recursos que agem por você",
           "newEvents": "Reage a mais eventos do Orca",
-          "newPanels": "Adiciona painéis",
           "newRecipes": "Receitas de máquina",
           "newShortcuts": "Atalhos de teclado",
           "previewError": "Não foi possível ler esta atualização",
@@ -13102,7 +13099,6 @@
         },
         "pluginConsentCopy": {
           "addsCommands": "Adiciona comandos",
-          "addsPanel": "Adiciona um painel",
           "contentOnly": "Somente conteúdo",
           "fullAccess": "Acesso total",
           "addsVmRecipes": "Adiciona receitas de VM",
@@ -22376,8 +22372,6 @@
             }
           },
           "pluginQuickActions": {
-            "description": "Comando de plugin {{value0}}",
-            "keyword": "comando de plugin",
             "newFileDescription": "Cria um arquivo {{value0}} sem título no espaço de trabalho ativo."
           }
         }

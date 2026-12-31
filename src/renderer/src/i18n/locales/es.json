@@ -15578,13 +15578,11 @@
           "typeIconTheme": "Tema de iconos de archivo",
           "typeSyntax": "Resaltado de sintaxis",
           "typeInstructions": "Instrucciones para agentes",
-          "typePanel": "Panel lateral",
           "typeWorker": "Código en segundo plano",
           "adds": "Añade a Orca",
           "replaces": "Sustituye tu atajo de {{value0}}",
           "changeShortcuts": "Cambiar en Atajos",
           "command": "Comando",
-          "panel": "Panel lateral",
           "recipe": "Receta de máquina",
           "access": "Puede acceder a",
           "accessLoading": "Leyendo el plugin…",
@@ -15661,7 +15659,6 @@
           "newCommands": "Comandos",
           "newContributions": "Funciones que actúan por ti",
           "newEvents": "Reacciona a más eventos de Orca",
-          "newPanels": "Añade paneles",
           "newRecipes": "Recetas de máquina",
           "newShortcuts": "Atajos de teclado",
           "update": "Actualizar",
@@ -15821,7 +15818,6 @@
         },
         "pluginConsentCopy": {
           "addsCommands": "Agrega comandos",
-          "addsPanel": "Agrega un panel",
           "contentOnly": "Solo contenido",
           "fullAccess": "Acceso completo",
           "addsVmRecipes": "Agrega recetas de VM",
@@ -20040,8 +20036,6 @@
             }
           },
           "pluginQuickActions": {
-            "description": "Comando del plugin {{value0}}",
-            "keyword": "comando del plugin",
             "newFileDescription": "Crea un archivo {{value0}} sin título en el espacio de trabajo activo."
           }
         }

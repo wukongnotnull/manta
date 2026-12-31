@@ -16379,7 +16379,6 @@
           "current": "已安裝",
           "newShortcuts": "鍵盤快速鍵",
           "newCommands": "命令",
-          "newPanels": "新增面板",
           "newEvents": "回應更多 Orca 事件",
           "newRecipes": "虛擬機器環境範本",
           "newMcpServers": "MCP 伺服器",
@@ -16481,7 +16480,6 @@
           "typeIconTheme": "檔案圖示主題",
           "typeSyntax": "語法醒目提示",
           "typeInstructions": "代理程式指示",
-          "typePanel": "側邊欄面板",
           "typeWorker": "背景程式碼",
           "adds": "為 Orca 新增",
           "replaces": "取代你的「{{value0}}」快速鍵",
@@ -16492,7 +16490,6 @@
           "accessFailed": "無法讀取其存取權限",
           "retry": "重試",
           "customEditor": "編輯器",
-          "panel": "側邊欄面板",
           "recipe": "虛擬機器環境範本",
           "mcpServer": "MCP 伺服器",
           "logs": "記錄",
@@ -16622,7 +16619,6 @@
         },
         "pluginConsentCopy": {
           "addsCommands": "新增命令",
-          "addsPanel": "新增面板",
           "contentOnly": "僅內容",
           "fullAccess": "完整存取權限",
           "addsVmRecipes": "新增虛擬機器環境範本",
@@ -20863,8 +20859,6 @@
             }
           },
           "pluginQuickActions": {
-            "description": "{{value0}} 外掛命令",
-            "keyword": "外掛命令",
             "newFileDescription": "在目前的工作區中建立未命名的 {{value0}} 檔案。"
           }
         }

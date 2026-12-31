@@ -15349,13 +15349,11 @@
           "typeIconTheme": "파일 아이콘 테마",
           "typeSyntax": "구문 강조",
           "typeInstructions": "에이전트 지침",
-          "typePanel": "사이드바 패널",
           "typeWorker": "백그라운드 코드",
           "adds": "Orca에 추가되는 항목",
           "replaces": "{{value0}}의 단축키를 대체합니다",
           "changeShortcuts": "단축키에서 변경",
           "command": "명령",
-          "panel": "사이드바 패널",
           "recipe": "머신 레시피",
           "mcpServer": "MCP 서버",
           "access": "접근 가능 범위",
@@ -15432,7 +15430,6 @@
           "newCommands": "명령",
           "newContributions": "사용자를 대신해 동작하는 기능",
           "newEvents": "더 많은 Orca 이벤트에 반응합니다",
-          "newPanels": "패널을 추가합니다",
           "newRecipes": "머신 레시피",
           "newMcpServers": "MCP 서버",
           "newShortcuts": "키보드 단축키",
@@ -15591,7 +15588,6 @@
         },
         "pluginConsentCopy": {
           "addsCommands": "명령을 추가합니다",
-          "addsPanel": "패널을 추가합니다",
           "contentOnly": "콘텐츠만",
           "fullAccess": "전체 접근 권한",
           "addsVmRecipes": "VM 레시피를 추가합니다",
@@ -19741,8 +19737,6 @@
             }
           },
           "pluginQuickActions": {
-            "description": "{{value0}} 플러그인 명령",
-            "keyword": "플러그인 명령",
             "newFileDescription": "활성 워크스페이스에 제목 없는 {{value0}} 파일을 만듭니다."
           }
         }

@@ -15502,13 +15502,11 @@
           "typeIconTheme": "文件图标主题",
           "typeSyntax": "语法高亮",
           "typeInstructions": "智能体指令",
-          "typePanel": "侧边栏面板",
           "typeWorker": "后台代码",
           "adds": "为 Orca 添加",
           "replaces": "替换你为 {{value0}} 设置的快捷键",
           "changeShortcuts": "在“快捷键”中更改",
           "command": "命令",
-          "panel": "侧边栏面板",
           "recipe": "机器配方",
           "access": "可访问",
           "accessLoading": "正在读取插件…",
@@ -15585,7 +15583,6 @@
           "newCommands": "命令",
           "newContributions": "代你执行操作的功能",
           "newEvents": "响应更多 Orca 事件",
-          "newPanels": "添加面板",
           "newRecipes": "机器配方",
           "newShortcuts": "键盘快捷键",
           "update": "更新",
@@ -15712,7 +15709,6 @@
         },
         "pluginConsentCopy": {
           "addsCommands": "添加命令",
-          "addsPanel": "添加面板",
           "contentOnly": "仅内容",
           "fullAccess": "完全访问权限",
           "addsVmRecipes": "添加虚拟机配置",
@@ -19889,8 +19885,6 @@
             }
           },
           "pluginQuickActions": {
-            "description": "{{value0}} 插件命令",
-            "keyword": "插件命令",
             "newFileDescription": "在当前工作区中创建未命名的 {{value0}} 文件"
           }
         }

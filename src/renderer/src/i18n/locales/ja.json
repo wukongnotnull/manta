@@ -15349,13 +15349,11 @@
           "typeIconTheme": "ファイルアイコンのテーマ",
           "typeSyntax": "シンタックスハイライト",
           "typeInstructions": "Agent 向けの指示",
-          "typePanel": "サイドバーパネル",
           "typeWorker": "バックグラウンドコード",
           "adds": "Orca に追加されるもの",
           "replaces": "{{value0}} のショートカットを置き換えます",
           "changeShortcuts": "ショートカットで変更",
           "command": "コマンド",
-          "panel": "サイドバーパネル",
           "recipe": "マシンレシピ",
           "access": "アクセスできる範囲",
           "accessLoading": "プラグインを読み込み中…",
@@ -15432,7 +15430,6 @@
           "newCommands": "コマンド",
           "newContributions": "あなたの代わりに動作する機能",
           "newEvents": "より多くの Orca イベントに反応します",
-          "newPanels": "パネルを追加します",
           "newRecipes": "マシンレシピ",
           "newShortcuts": "キーボードショートカット",
           "update": "アップデート",
@@ -15591,7 +15588,6 @@
         },
         "pluginConsentCopy": {
           "addsCommands": "コマンドを追加します",
-          "addsPanel": "パネルを追加します",
           "contentOnly": "コンテンツのみ",
           "fullAccess": "フルアクセス",
           "addsVmRecipes": "VM レシピを追加します",
@@ -19739,8 +19735,6 @@
             }
           },
           "pluginQuickActions": {
-            "description": "{{value0}} プラグインのコマンド",
-            "keyword": "プラグインのコマンド",
             "newFileDescription": "アクティブなワークスペースに無題の {{value0}} ファイルを作成します。"
           }
         }
