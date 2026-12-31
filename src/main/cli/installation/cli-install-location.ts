@@ -13,7 +13,10 @@ import {
   type AppImageExtractionOptions
 } from '../appimage/appimage-extracted-root'
 import { resolveGenerationStableLauncherPath } from '../appimage/appimage-generation-stable-launcher'
-import { getBundledLauncherPath } from '../packaged-assets/bundled-cli-launcher-path'
+import {
+  findBundledLauncherForRegistration,
+  getBundledLauncherPath
+} from '../packaged-assets/bundled-cli-launcher-path'
 import {
   DEFAULT_MAC_COMMAND_PATH,
   MANTA_COMMAND_NAME,
@@ -154,6 +157,9 @@ export abstract class CliInstallLocation {
     defaultSpec: InstallSpec,
     launcherPath: string
   ): Promise<InstallSpec> {
+    if (this.platform === 'win32' && this.isPackaged && !this.commandPathOverride) {
+      return { ...defaultSpec, commandPath: launcherPath }
+    }
     if (
       this.commandPathOverride ||
       this.platform !== 'darwin' ||
@@ -274,11 +280,7 @@ export abstract class CliInstallLocation {
     if (this.isPackaged) {
       const stableLauncher =
         this.platform === 'linux' ? resolveGenerationStableLauncherPath(this.resourcesPath) : null
-      if (stableLauncher) {
-        return stableLauncher
-      }
-      const bundledPath = getBundledLauncherPath(this.platform, this.resourcesPath)
-      return bundledPath && existsSync(bundledPath) ? bundledPath : null
+      return stableLauncher ?? findBundledLauncherForRegistration(this.platform, this.resourcesPath)
     }
 
     return ensureDevLauncher({

@@ -4,7 +4,7 @@
  * resources/plugins/declarative/orca-testing.mjs, which imports the runtime from its own folder so
  * the panel and the kit share one `orca` module.
  */
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { parseJsonWithoutByteOrderMark } from '../../../text/byte-order-mark'
 import { createMockHost, type MockHost, type MockHostOptions } from './testing-host'
@@ -36,15 +36,18 @@ export type { TestElement, TestQuery, TreeSnapshot } from './testing-tree'
 /** The nearest extension manifest, starting at the working directory. */
 function nearestManifest(): Record<string, unknown> | null {
   for (let dir = process.cwd(); ; dir = dirname(dir)) {
-    try {
-      const current = join(dir, 'manta-extension.json')
-      const file = existsSync(current) ? current : join(dir, 'orca-plugin.json')
-      const manifest = parseJsonWithoutByteOrderMark(readFileSync(file, 'utf8'))
-      return isRecord(manifest) ? manifest : null
-    } catch {
-      if (dirname(dir) === dir) {
-        return null
+    for (const name of ['manta-extension.json', 'orca-plugin.json']) {
+      try {
+        const manifest = parseJsonWithoutByteOrderMark(readFileSync(join(dir, name), 'utf8'))
+        return isRecord(manifest) ? manifest : null
+      } catch (error) {
+        if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) {
+          break
+        }
       }
+    }
+    if (dirname(dir) === dir) {
+      return null
     }
   }
 }

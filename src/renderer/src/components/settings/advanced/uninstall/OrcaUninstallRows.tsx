@@ -127,7 +127,7 @@ function HookPath({ entry }: { entry: OrcaUninstallPath }): React.JSX.Element {
   }
   const place =
     entry.orcaData.kind === 'codex-account'
-      ? t('settings.uninstall.path.codexAccount', 'Orca-managed Codex account')
+      ? t('settings.uninstall.path.codexAccount', 'Manta-managed Codex account')
       : t('settings.uninstall.path.appData', 'Orca app data')
   return (
     <span className="block" title={entry.path}>

@@ -223,11 +223,12 @@ describe('rate-limit provider error catalog C', () => {
   it.each([
     ['desktop', '../../../renderer/src/i18n/locales'],
     ['mobile', '../../../../mobile/src/i18n/locales']
-  ])('renders byte-identical English and translated zh-Hant on %s', (_surface, dir) => {
+  ])('renders branded English and translated zh-Hant on %s', (surface, dir) => {
     const english = translatorFor(readJson(`${dir}/en.json`))
     const zhHant = readJson(`${dir}/zh-Hant.json`)
     for (const [, key, message] of CASES) {
-      expect(formatRateLimitUserFacingError(message, english), key).toBe(message)
+      const expected = surface === 'mobile' ? message.replaceAll('Orca', 'Manta') : message
+      expect(formatRateLimitUserFacingError(message, english), key).toBe(expected)
       expect(lookup(zhHant, fullKey(key)), key).toBeDefined()
       const translated = formatRateLimitUserFacingError(message, translatorFor(zhHant))
       expect(translated, key).not.toBe(message)

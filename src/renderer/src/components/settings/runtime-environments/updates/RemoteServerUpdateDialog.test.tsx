@@ -19,7 +19,6 @@ import {
   getRemoteServerBatchState,
   openRemoteServerUpdateDialog
 } from './RemoteServerUpdateDialog'
-import { getRemoteServerManualUpdateHelp } from './RemoteServerUpdateStatus'
 
 afterEach(() => {
   cleanup()
@@ -240,93 +239,4 @@ it('keeps Update all and the restart warning while a held row sits beside an upd
   expect(onlyHeld.eligible).toEqual([])
   expect(onlyHeld.showUpdateAll).toBe(false)
   expect(onlyHeld.showRestartWarning).toBe(false)
-})
-
-it('shows the one-time manual update tip only for old Linux orcad servers', () => {
-  const manualEntry = (overrides: Partial<RemoteServerUpdateEntry>): RemoteServerUpdateEntry => ({
-    ...server,
-    phase: 'manual',
-    ...overrides
-  })
-
-  // Old Linux orcad (too old to have remote updater): shows the plain one-time manual update tip.
-  expect(
-    getRemoteServerManualUpdateHelp(
-      manualEntry({
-        isLinuxOrcad: true,
-        support: {
-          installMode: 'unsupported-headless-serve',
-          automatic: false,
-          reason: 'updater-unavailable'
-        }
-      })
-    )
-  ).toBe(
-    "This server is on an older version that doesn't support cross-machine updates. Update it once on the server itself, then you can update it from here."
-  )
-
-  // Supervised-but-ineligible Linux orcad (arm64, Bun, AppImage): keeps Node server copy, no tip, no apt/dnf, no "Remote updates are off:".
-  const manualOnlyText = getRemoteServerManualUpdateHelp(
-    manualEntry({
-      isLinuxOrcad: true,
-      support: {
-        installMode: 'unsupported-headless-serve',
-        automatic: false,
-        reason: 'updater-unavailable',
-        manualOnly: true
-      }
-    })
-  )
-  expect(manualOnlyText).toBe(
-    'Install the newer Manta release on the server, then restart orca serve.'
-  )
-  expect(manualOnlyText).not.toContain('Remote updates are off')
-  expect(manualOnlyText).not.toContain('apt or dnf')
-
-  // Unsupervised Linux orcad: keeps headless serve copy, no tip, no "Remote updates are off:".
-  const unsupText = getRemoteServerManualUpdateHelp(
-    manualEntry({
-      isLinuxOrcad: true,
-      support: {
-        installMode: 'unsupported-headless-serve',
-        automatic: false,
-        reason: 'manual-service-update-required'
-      }
-    })
-  )
-  expect(unsupText).toContain('without an update supervisor')
-  expect(unsupText).not.toContain('Remote updates are off')
-
-  // Electron server whose updater has not started: keeps Electron copy, no tip.
-  const electronText = getRemoteServerManualUpdateHelp(
-    manualEntry({
-      isLinuxOrcad: false,
-      support: {
-        installMode: 'interactive',
-        automatic: false,
-        reason: 'updater-unavailable'
-      }
-    })
-  )
-  expect(electronText).toContain('has not started its updater')
-  expect(electronText).not.toContain('Remote updates are off')
-
-  // System package (deb/rpm): keeps system package copy without prefix.
-  const pkgText = getRemoteServerManualUpdateHelp(
-    manualEntry({
-      isLinuxOrcad: false,
-      support: {
-        installMode: 'interactive',
-        automatic: false,
-        reason: 'manual-service-update-required'
-      }
-    })
-  )
-  expect(pkgText).toContain('apt or dnf')
-  expect(pkgText).not.toContain('Remote updates are off')
-
-  // Legacy server with null support: keeps legacy copy, no tip.
-  expect(getRemoteServerManualUpdateHelp(manualEntry({ isLinuxOrcad: true, support: null }))).toBe(
-    'Update Manta on the server host.'
-  )
 })

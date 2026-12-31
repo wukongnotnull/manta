@@ -266,8 +266,8 @@ describe('automation run owner notices', () => {
         'run-42',
         RUN_CHAT_SESSION,
         'Run rm -rf build',
-        'orca automations runs --id auto-1',
-        'orca automations cancel-run --id auto-1 --run run-42'
+        'manta automations runs --id auto-1',
+        'manta automations cancel-run --id auto-1 --run run-42'
       ]) {
         expect(sent?.body).toContain(expected)
       }
@@ -310,8 +310,8 @@ describe('automation run owner notices', () => {
         priority: 'high'
       })
       expect(quiet?.body).toContain('10 min')
-      expect(quiet?.body).toContain('orca automations runs --id auto-1')
-      expect(quiet?.body).toContain('orca automations cancel-run --id auto-1 --run run-42')
+      expect(quiet?.body).toContain('manta automations runs --id auto-1')
+      expect(quiet?.body).toContain('manta automations cancel-run --id auto-1 --run run-42')
       expect(harness.notified).toHaveLength(2)
       afterRestart.abort()
     })

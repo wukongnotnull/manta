@@ -14264,19 +14264,19 @@
           "switchBack": "切换回去"
         },
         "pluginError": {
-          "installManifestMissing": "未找到可读的 manta-extension.json，请选择插件的根文件夹",
-          "installManifestInvalid": "manta-extension.json 无效，请要求插件作者修复清单",
+          "installManifestMissing": "找不到可读取的 manta-extension.json。请选择扩展的根目录。",
+          "installManifestInvalid": "manta-extension.json 无效。请联系扩展作者修复清单。",
           "incompatible": "此插件需要不同版本的 Orca",
           "installUnsafePath": "插件包含不安全的文件路径或符号链接，未安装",
           "installLimit": "插件超过 Orca 的安装大小或文件数量限制",
           "installGit": "无法获取此 Git 版本。请检查 URL、#ref 和访问权限",
-          "invalidManifestMissing": "插件根目录缺少 manta-extension.json，请添加它，然后刷新插件",
-          "invalidManifest": "manta-extension.json 无效，请修复它，然后刷新插件",
+          "invalidManifestMissing": "扩展根目录缺少 manta-extension.json。添加后请刷新扩展列表。",
+          "invalidManifest": "manta-extension.json 无效。修复后请刷新扩展列表。",
           "installedManifestUnloadable": "此版本无法在当前 Orca 中加载。请更新或重新安装",
           "invalidArtifact": "工作进程或面板文件缺失或不安全。修复后请刷新",
           "consentChanged": "你审查期间此插件发生了变化。请重新审查",
           "installGitMoved": "Orca 检查后仓库发生了变化。请重试",
-          "installReservedIdentity": "此插件使用了为 Orca 官方插件保留的名称，而官方插件只能从 Orca 的目录安装；如果这是你自己的副本或复刻版本，请修改 manta-extension.json 中的“id”，使其不以“orca-”开头，并将“publisher”设为你自己的名字"
+          "installReservedIdentity": "此名称仅供 Manta 官方扩展使用，官方扩展只能从 Manta 目录安装。如果你使用的是自己的副本或复刻版本，请修改 manta-extension.json 中的“id”，使其不以“orca-”开头，并将“publisher”设为自己的名字。"
         },
         "plugins": {
           "search": {

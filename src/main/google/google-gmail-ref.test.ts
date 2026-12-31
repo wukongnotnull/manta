@@ -27,10 +27,10 @@ describe('parseGmailRef', () => {
     expect(parseGmailRef(`${link(token)}?projector=1`)).toEqual({ kind: 'thread', id })
   })
 
-  it('refuses a token with no API id and points to search', () => {
+  it('refuses tokens without an API id and offers a message-id search', () => {
     // A "thread-a:" token (mail sent from the new UI), and consonants that decode to nothing.
     for (const token of ['FFNDWLvlXsCvcpmszhgMDVsFSpjtQQCM', 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB']) {
-      expect(() => parseGmailRef(link(token))).toThrow(/orca gmail search.*rfc822msgid:/)
+      expect(() => parseGmailRef(link(token))).toThrow(/gmail search.*rfc822msgid:/)
     }
   })
 })

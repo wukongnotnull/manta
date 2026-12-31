@@ -226,6 +226,7 @@ const buttonVariants = cva(
         'icon-round-compact':
           'size-6 rounded-lg pointer-coarse:size-8 pointer-coarse:rounded-[10px]',
         'icon-lg': 'size-10 rounded-xl',
+        'icon-lg-floating': 'size-10 rounded-full shadow-floating',
         // Matches the tab strip's 26px pill height (--pill-height).
         'strip-pill':
           "h-pill gap-1.5 rounded-md px-2 text-xs font-medium [&_svg:not([class*='size-'])]:size-3",

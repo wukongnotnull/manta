@@ -23,8 +23,8 @@ export function ImagePreviewArrows({
       <Button
         type="button"
         variant={dock ? 'media-dock-ghost' : 'media-tool'}
-        size={dock ? 'icon-toolbar' : 'icon-lg'}
-        className={dock ? undefined : 'pointer-events-auto rounded-full shadow-floating'}
+        size={dock ? 'icon-toolbar' : 'icon-lg-floating'}
+        className={dock ? undefined : 'pointer-events-auto'}
         data-image-step={direction}
         aria-label={label}
         aria-keyshortcuts={previous ? 'ArrowLeft' : 'ArrowRight'}
