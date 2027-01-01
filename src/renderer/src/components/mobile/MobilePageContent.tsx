@@ -6,7 +6,6 @@ import type { PairingNetworkInterface } from '../../../../shared/remote-runtime/
 import type { Platform } from './mobile-platform-copy'
 import type { PairedMobileDevice } from './paired-mobile-devices'
 import { getInstallCopy } from './mobile-platform-copy'
-import { MobilePageToolbar } from './MobilePageToolbar'
 import { MobileDevicesSection } from './MobileDevicesSection'
 import { MobilePairingCard } from './MobilePairingCard'
 import { MobileInstallSection } from './MobileInstallSection'
@@ -50,8 +49,6 @@ type MobilePageContentProps = {
   revokingDeviceIds: readonly string[]
   selectedAddress: string | undefined
   setPlatform: (platform: Platform) => void
-  showMobileButton: boolean
-  toggleMobileSidebarButton: () => void
 }
 
 export function MobilePageContent({
@@ -89,9 +86,7 @@ export function MobilePageContent({
   revokeDevice,
   revokingDeviceIds,
   selectedAddress,
-  setPlatform,
-  showMobileButton,
-  toggleMobileSidebarButton
+  setPlatform
 }: MobilePageContentProps): React.JSX.Element {
   const t = useTranslate()
   return (
@@ -99,15 +94,9 @@ export function MobilePageContent({
       <RailPageTitleBar />
       <div className="mobile-page-root scrollbar-sleek min-h-0">
         <div className="mp-body">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-            <RailPageTitle>
-              {t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Manta Mobile')}
-            </RailPageTitle>
-            <MobilePageToolbar
-              showMobileButton={showMobileButton}
-              onToggleMobileSidebarButton={toggleMobileSidebarButton}
-            />
-          </div>
+          <RailPageTitle className="mb-5">
+            {t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Manta Mobile')}
+          </RailPageTitle>
           <div className="mp-columns">
             <div className="mp-main">
               <h2 className="mp-title">

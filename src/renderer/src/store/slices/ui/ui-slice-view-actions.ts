@@ -151,6 +151,7 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
         routeAppViewToMainWindow({ view: 'mobile' })
         return
       }
+      get().recordViewVisit('mobile')
       set((state) => ({
         activeView: 'mobile',
         previousViewBeforeMobile:
@@ -159,7 +160,8 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
     },
     closeMobilePage: () =>
       set((state) => ({
-        activeView: state.previousViewBeforeMobile
+        activeView: state.previousViewBeforeMobile,
+        worktreeNavHistoryIndex: rewindHistoryIndexPastView(state, 'mobile')
       })),
     openPluginsPage: () => {
       if (!isMainWindow()) {

@@ -20516,14 +20516,6 @@
           "signInTitle": "O Orca Relay precisa de uma conta do Orca.",
           "signInBody": "Entre em Configurações > Conta do Orca para usar o Orca Relay, ou use LAN para parear pelo Tailscale ou na mesma rede Wi‑Fi."
         },
-        "MobilePageToolbar": {
-          "ad2284a9e2": "Fechar · Esc",
-          "9883b58693": "Fechar o Orca Mobile",
-          "fb5f28330e": "Mostrar na barra lateral",
-          "c669abcf8f": "Ocultar da barra lateral",
-          "e1c7b4a92d": "Para restaurar o atalho, escolha Mais → Editar barra lateral.",
-          "f3d8e5b71a": "Adiciona o atalho de volta à barra lateral."
-        },
         "CustomNetworkAddressDialog": {
           "title": "Endereço de rede personalizado",
           "description": "Anuncie um endereço que seu celular possa alcançar — por exemplo, um nome de host do Tailscale, endereço IP, ou URL de proxy reverso.",

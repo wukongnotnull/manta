@@ -18951,14 +18951,6 @@
           "pocketSubtitle": "Manta on iOS and Android mirrors your desktop sessions and approvals. Agents keep moving when you step away from your desk.",
           "pocketTitle": "Your agent, in your pocket."
         },
-        "MobilePageToolbar": {
-          "ad2284a9e2": "Close · Esc",
-          "9883b58693": "Close Orca Mobile",
-          "fb5f28330e": "Show in sidebar",
-          "c669abcf8f": "Hide from sidebar",
-          "e1c7b4a92d": "To restore the shortcut, choose More → Edit sidebar.",
-          "f3d8e5b71a": "Adds the shortcut back to the sidebar."
-        },
         "PhoneCarousel": {
           "96d651cb87": "Terminal session",
           "93217b41c1": "Worktree list",

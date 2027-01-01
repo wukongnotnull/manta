@@ -66,8 +66,6 @@ function baseProps(overrides: Partial<ContentProps> = {}): ContentProps {
     revokingDeviceIds: [],
     selectedAddress: '192.168.1.42',
     setPlatform: noop,
-    showMobileButton: true,
-    toggleMobileSidebarButton: noop,
     ...overrides
   } as ContentProps
 }

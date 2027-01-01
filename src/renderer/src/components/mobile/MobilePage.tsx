@@ -2,7 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import '@/assets/mobile-page.css'
 import { toast } from 'sonner'
 import { useMountedRef } from '@/hooks/useMountedRef'
-import { shouldShowMobileButton } from '@/components/sidebar/chrome/SidebarNav'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import type { Platform } from './mobile-platform-copy'
 import type { PairingNetworkInterface } from '../../../../shared/remote-runtime/pairing/pairing-address-auto-selection'
@@ -75,9 +74,6 @@ export default function MobilePage(): React.JSX.Element {
   const networkInterfacesRequestIdRef = useRef(0)
   const mountedRef = useMountedRef()
   const closeMobilePage = appStoreActions.closeMobilePage
-  const showMobileButton = useAppStoreFields(['settings'], (state) =>
-    shouldShowMobileButton(state.settings)
-  )
   const updateSettings = appStoreActions.updateSettings
   const { devices, devicesLoaded, revokeDevice, revokingDeviceIds } = useMobilePageDevices()
   const installQrUrl = useMobileInstallQr(platform)
@@ -276,19 +272,6 @@ export default function MobilePage(): React.JSX.Element {
   const pairingCodeShown = pairingUrl != null
   usePairingOfferExpiry(pairingCodeShown ? pairExpiresAt : null, () => void generatePairing(false))
 
-  const toggleMobileSidebarButton = useCallback(() => {
-    const nextShowMobileButton = !showMobileButton
-    void updateSettings({ showMobileButton: nextShowMobileButton })
-    if (!nextShowMobileButton) {
-      toast.message(
-        translate(
-          'auto.components.mobile.MobilePageToolbar.e1c7b4a92d',
-          'To restore the shortcut, choose More → Edit sidebar.'
-        )
-      )
-    }
-  }, [showMobileButton, updateSettings])
-
   useMobilePageEscape(closeMobilePage)
 
   // Show address waiting as busy separately from pairLoading, or a mode switch could regenerate before address resolution.
@@ -333,8 +316,6 @@ export default function MobilePage(): React.JSX.Element {
       revokingDeviceIds={revokingDeviceIds}
       selectedAddress={selectedAddress}
       setPlatform={setPlatform}
-      showMobileButton={showMobileButton}
-      toggleMobileSidebarButton={toggleMobileSidebarButton}
     />
   )
 }

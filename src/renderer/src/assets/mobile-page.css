@@ -1,17 +1,5 @@
 /* Scoped under .mobile-page-root. */
 
-.mobile-page-root .mp-page-toolbar {
-  max-width: min(100%, 22rem);
-}
-
-.mobile-page-root .mp-sidebar-toggle-btn {
-  max-width: 100%;
-  justify-content: flex-start;
-  font-weight: 600;
-  text-align: left;
-  white-space: normal;
-}
-
 .mobile-page-root {
   /* Use mobile-theme.ts tokens inside simulated device screens. */
   --mp-flow-card-padding: 24px;

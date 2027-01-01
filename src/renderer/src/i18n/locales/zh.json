@@ -17715,14 +17715,6 @@
           "pocketSubtitle": "iOS 与 Android 上的 Manta 镜像桌面端的会话与审批。离开工位时，agent 不会因此停摆。",
           "pocketTitle": "随身携带你的 agent"
         },
-        "MobilePageToolbar": {
-          "ad2284a9e2": "关闭 · Esc",
-          "9883b58693": "关闭 Orca 手机",
-          "fb5f28330e": "在侧边栏中显示",
-          "c669abcf8f": "从侧边栏隐藏",
-          "e1c7b4a92d": "可在「更多」中的「编辑侧边栏」恢复显示。",
-          "f3d8e5b71a": "将快捷方式添加回左侧边栏"
-        },
         "PhoneCarousel": {
           "96d651cb87": "终端会话",
           "93217b41c1": "工作树列表",
