@@ -46,6 +46,9 @@ Use `useAppStoreKey`, `useAppStoreEntry` or `useAppStoreFields` from `@/store/us
 
 - **All UI and UX work must follow the [`manta-ui`](https://github.com/wukongnotnull/manta-ui) skill**, including layout, color, typography, spacing, component selection, and interaction behavior. Invoke it before creating or changing UI; it is installed per machine at `.agents/skills/manta-ui/`.
 - If [`docs/STYLEGUIDE.md`](./docs/STYLEGUIDE.md) or existing Manta styles conflict with manta-ui, **manta-ui takes precedence**.
+- 对于前端界面，每种组件只维护一套共享代码。
+- 所有使用场景直接复用已有组件，禁止重复实现。
+- 差异化需求通过配置、变体或扩展共享组件解决。
 - Reuse compatible tokens from `src/renderer/src/assets/main.css` and shadcn primitives from `src/renderer/src/components/ui/`. Don't invent new color values, font sizes, or shadow tiers when a documented one already covers the role.
 
 # Electron UI Validation
