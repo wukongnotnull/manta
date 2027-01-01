@@ -197,6 +197,8 @@ export function NativeChatPaneHeader({
                 type="button"
                 variant="chat-tool"
                 size="icon-sm"
+                // Match the dock's px-2.5 including the chromeless header's 2px inset.
+                className="mr-[calc(var(--spacing)*2.5-2px)]"
                 aria-label={sidePanelLabel}
                 aria-pressed={false}
                 onClick={(event) => {
