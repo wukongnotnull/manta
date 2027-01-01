@@ -396,7 +396,7 @@ function ViewerBody({
           annotateReason={annotateReason}
           annotateHidden={phone || annotateHidden}
           aboveSheet={panelShown === 'sheet'}
-          toolbarActions={toolbarActions}
+          toolbarActions={annotating || hasNotes ? null : toolbarActions}
           onAnnotate={() => (annotating ? finishAnnotating() : startAnnotatingNow())}
           onShowNotes={() => setPanelHidden(false)}
           onOpenInEditor={onOpenInEditor ? () => void close(onOpenInEditor) : undefined}

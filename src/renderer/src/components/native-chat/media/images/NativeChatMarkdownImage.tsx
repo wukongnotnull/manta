@@ -215,6 +215,10 @@ function NativeChatMarkdownImagePreview({ src, alt }: MarkdownImageProps): React
             access: IMAGE_ACCESS
           }
         : null
+  const notes =
+    gallerySource?.kind === 'local'
+      ? { offset: 0, available: () => triggerRef.current?.isConnected === true }
+      : undefined
   const gallery = useNativeChatGalleryRecord(
     triggerRef,
     galleryMessageId && gallerySource
@@ -227,6 +231,7 @@ function NativeChatMarkdownImagePreview({ src, alt }: MarkdownImageProps): React
             title,
             label: name,
             source: gallerySource,
+            notes,
             validatedSrc: displaySrc,
             actions: canOfferActions ? { href: imageHref, isFile: Boolean(target) } : undefined
           }
@@ -337,10 +342,11 @@ function NativeChatMarkdownImagePreview({ src, alt }: MarkdownImageProps): React
           src={copySrc ?? null}
           validatedSrc={displaySrc}
           validatedPreviewSrc={displaySrc}
+          refreshingSrc={localImageStatus === 'loading' ? previewSrc : undefined}
           imageFailed={!displaySrc}
           copySrc={copyableNativeChatImageSrc(copySrc)}
-          annotatable={false}
-          annotateHidden
+          annotatable={Boolean(notes)}
+          annotateHidden={!notes}
           fallback={fallback}
           onCloseAutoFocus={(event) => {
             if (handingOff.current) {
