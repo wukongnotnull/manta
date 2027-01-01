@@ -589,38 +589,21 @@
   right: 8px;
   opacity: 0;
   transition: opacity 0.15s ease;
-  background: none;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  padding: 4px;
-  cursor: pointer;
-  color: var(--muted-foreground);
   display: flex;
-  align-items: center;
-  justify-content: center;
 }
 /* Sit left of the diagram's own expand button instead of over it. */
 .code-block-wrapper-diagram > .code-block-copy-btn {
   top: 0;
   right: 28px;
 }
-.code-block-wrapper:hover .code-block-copy-btn {
+.code-block-wrapper:hover .code-block-copy-btn,
+.code-block-copy-btn:focus-within {
   opacity: 1;
-}
-.code-block-copy-btn:hover {
-  background: var(--accent);
-  color: var(--foreground);
 }
 @media (hover: none) {
   .code-block-copy-btn {
     opacity: 1;
   }
-}
-
-.code-block-copy-label {
-  font-size: 11px;
-  margin-left: 3px;
-  font-family: var(--font-sans, sans-serif);
 }
 
 .markdown-body ul,

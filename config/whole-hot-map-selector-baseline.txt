@@ -6,7 +6,7 @@
 1 src/renderer/src/app-shell/chrome/HistorySwipeIndicator.tsx:wildcard
 1 src/renderer/src/app-shell/chrome/TitleBarOverlaySync.tsx:wildcard
 2 src/renderer/src/app-shell/chrome/TitlebarLeftControls.tsx:wildcard
-4 src/renderer/src/app-shell/chrome/use-app-chrome-layout.ts:wildcard
+3 src/renderer/src/app-shell/chrome/use-app-chrome-layout.ts:wildcard
 2 src/renderer/src/app-shell/chrome/window-move-back-action.ts:wildcard
 1 src/renderer/src/app-shell/root-surfaces/AppNotificationCards.tsx:wildcard
 2 src/renderer/src/app-shell/storage/use-app-session-persistence.ts:wildcard
