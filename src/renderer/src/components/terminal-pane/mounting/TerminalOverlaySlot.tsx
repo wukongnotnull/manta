@@ -140,6 +140,7 @@ export const TerminalOverlaySlot = memo(function TerminalOverlaySlot({
         <TerminalSessionDockContext value={sessionDock}>
           <ChatDockSurface
             sessionKey={dockSessionKey}
+            terminalTabId={terminalTabId}
             worktreeId={worktreeId}
             reserveCollapsedSidebarHeaderSpace={sessionDock.reserveCollapsedSidebarHeaderSpace}
           >

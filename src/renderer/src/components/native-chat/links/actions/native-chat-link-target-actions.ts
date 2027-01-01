@@ -4,6 +4,7 @@ import {
   type HttpLinkActionDestinations
 } from '@/lib/browser/navigation/http-link-destinations'
 import type { HttpLinkSourceOwner } from '@/lib/browser/navigation/http-link-routing'
+import { getWorkspaceFilePreviewPlan } from '@/lib/browser/documents/file-preview'
 import type { AppState } from '@/store/types'
 import {
   buildFileLinkActions,
@@ -20,6 +21,7 @@ import { openNativeChatWebLink } from './native-chat-web-link-actions'
 import { showFileLinkOpenFailureToast } from '@/lib/files/open/file-link-open-failure-toast'
 import type { Translate } from '@/i18n/use-translate'
 import { openFileInChatDock } from '../../dock-zones/chat-dock-file-open'
+import { openUrlInChatDock } from '../../dock-zones/chat-dock-web-open'
 
 export function resolveNativeChatHttpLinkRouting(
   state: AppState,
@@ -44,18 +46,25 @@ export function nativeChatFileOpenDeps(
   target: NativeChatResolvedFileLink,
   context: NativeChatFileLinkContext
 ): TerminalFileLinkActionDeps {
-  const { sourceTabId } = context
+  const { sourceTabId, worktreeId } = context
   return {
-    worktreeId: context.worktreeId,
+    worktreeId,
     worktreePath: context.worktreePath,
     runtimeEnvironmentId: context.runtimeEnvironmentId,
     hostFileOnly: true,
-    sourceTabId: context.sourceTabId,
+    sourceTabId,
     onOpenFailure: (failure) => showFileLinkOpenFailureToast(target.absolutePath, failure),
     ...(sourceTabId
       ? {
-          openInSourcePanel: (filePath: string) =>
-            openFileInChatDock(sourceTabId, filePath, context.worktreeId)
+          openInSourcePanel: (filePath, view) => {
+            if (view === 'files') {
+              return openFileInChatDock(sourceTabId, filePath, worktreeId)
+            }
+            const plan = getWorkspaceFilePreviewPlan(useAppStore.getState(), worktreeId, filePath)
+            return (
+              plan.status === 'browser-tab' && openUrlInChatDock(sourceTabId, plan.url, worktreeId)
+            )
+          }
         }
       : {}),
     ...(context.openInOwnerWindow ? { openInOwnerWindow: context.openInOwnerWindow } : {})

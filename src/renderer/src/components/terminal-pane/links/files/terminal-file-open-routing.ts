@@ -244,10 +244,9 @@ export function openDetectedFilePath(
           canOpenWithSystemDefault,
           ...(linkContext && !clientLocal ? { fileExecutionHostId } : {}),
           linkContext,
-          ...(explicitGroupRequest
-            ? { refuseOpenInSourceGroup: refuseExplicitNonEditorRoute }
-            : {}),
-          ...(explicitBrowser ? { onBrowserOpenFailure: reportBrowserOpenFailure } : {})
+          openInSourcePanel: pageDestination === 'orca' ? deps.openInSourcePanel : undefined,
+          refuseOpenInSourceGroup: explicitGroupRequest ? refuseExplicitNonEditorRoute : undefined,
+          onBrowserOpenFailure: explicitBrowser ? reportBrowserOpenFailure : undefined
         })
       ) {
         return
@@ -272,7 +271,7 @@ export function openDetectedFilePath(
       !clientLocal &&
       hostGrant === null &&
       (!statResult.escapesWorktree || canOpenWithSystemDefault) &&
-      deps.openInSourcePanel?.(mappedFilePath)
+      deps.openInSourcePanel?.(mappedFilePath, 'files')
     ) {
       return
     }

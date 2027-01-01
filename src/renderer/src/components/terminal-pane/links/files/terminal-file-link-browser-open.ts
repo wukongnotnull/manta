@@ -12,6 +12,8 @@ import type {
   BrowserLinkOpenContext,
   BrowserOpenOutcome
 } from '@/lib/browser/navigation/browser-link-destination'
+import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
+import type { TerminalFileOpenDeps } from './terminal-file-open-deps'
 
 export async function openResolvedHtmlFileInBrowser(
   params: FileBrowserLinkTarget & {
@@ -55,6 +57,7 @@ type TerminalHtmlFileBrowserTarget = FileBrowserLinkTarget & {
   clientLocal: boolean
   canOpenWithSystemDefault: boolean
   linkContext?: BrowserLinkOpenContext
+  openInSourcePanel?: TerminalFileOpenDeps['openInSourcePanel']
   refuseOpenInSourceGroup?: () => boolean
   /** Reports an outcome that showed no page; a superseded open is the newer click's to report. */
   onBrowserOpenFailure?: () => void
@@ -79,6 +82,15 @@ function reportBrowserOutcome(
 /** Returns true when the HTML link was opened or deliberately refused. */
 export function openTerminalHtmlFileInBrowser(params: TerminalHtmlFileBrowserTarget): boolean {
   if (params.canOpenWithSystemDefault) {
+    const sourceHostId = params.linkContext?.linkIntent?.hostId
+    if (
+      params.worktreeId === params.placementWorkspaceId &&
+      params.fileExecutionHostId === LOCAL_EXECUTION_HOST_ID &&
+      (!sourceHostId || sourceHostId === params.fileExecutionHostId) &&
+      params.openInSourcePanel?.(params.filePath, 'browser')
+    ) {
+      return true
+    }
     void openResolvedHtmlFileInBrowser(params).then(
       (outcome) => reportBrowserOutcome(params, outcome),
       () => reportBrowserOutcome(params, { status: 'failed' })

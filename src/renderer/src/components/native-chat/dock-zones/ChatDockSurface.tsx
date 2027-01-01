@@ -141,6 +141,7 @@ function cornerZone(layout: ChatDockLayout): DockZoneId | null {
  */
 export function ChatDockSurface({
   sessionKey,
+  terminalTabId,
   worktreeId,
   paneKey,
   backgroundTaskInventory,
@@ -148,6 +149,7 @@ export function ChatDockSurface({
   children
 }: {
   sessionKey: string
+  terminalTabId?: string
   worktreeId: string | null
   paneKey?: string | null
   backgroundTaskInventory?: AgentSessionBackgroundTaskState | null
@@ -197,11 +199,13 @@ export function ChatDockSurface({
     })
   }, [canPreviewFiles, fileOpenerKey, sessionKey, setFilePreview, worktreeId])
 
+  // Terminal-backed chats share the terminal's dock and have no NativeChatViewTabContext.
+  const webOpenerKey = ownerTabId ?? terminalTabId
   useEffect(() => {
-    if (!ownerTabId || !worktreeId) {
+    if (!webOpenerKey || !worktreeId) {
       return
     }
-    return registerChatDockWebOpener(ownerTabId, (url, linkWorktreeId) => {
+    return registerChatDockWebOpener(webOpenerKey, (url, linkWorktreeId) => {
       if (linkWorktreeId !== worktreeId) {
         return false
       }
@@ -218,10 +222,11 @@ export function ChatDockSurface({
       } catch {
         return false
       }
+      appStoreActions.setChatDockExpandedZone(sessionKey, null)
       appStoreActions.openChatDockKind(sessionKey, 'browser')
       return true
     })
-  }, [ownerTabId, sessionKey, worktreeId])
+  }, [ownerTabId, sessionKey, webOpenerKey, worktreeId])
 
   const corner = cornerZone(layout)
   const launcher = shouldShowDockLauncher(layout)

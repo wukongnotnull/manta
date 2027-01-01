@@ -50,8 +50,8 @@ export type TerminalFileOpenDeps = {
   explicitDestination?: ExplicitFileOpenDestination
   /** An explicit 'orca-browser' open that showed no page (refused, unsupported, failed or unroutable). */
   onBrowserOpenFailure?: () => void
-  /** Shows a file of deps.worktreeId in the source's own panel instead of an editor tab; true when it did. */
-  openInSourcePanel?: (filePath: string) => boolean
+  /** True when the source's own panel handled the file in the requested view. */
+  openInSourcePanel?: (filePath: string, view: 'files' | 'browser') => boolean
   /** Require the file to stay inside this folder (no cross-workspace fallback, host grant, symlink escape, or directory); it still opens in worktreeId. */
   confineTo?: ConfinedFolder
   onContainmentRefused?: (reason: 'outside-worktree' | 'is-directory') => void
