@@ -3,7 +3,6 @@ import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useClientHostedBrowserRows } from '@/runtime/browser/client-hosting/client-hosted-browser-row-state'
 import { isStructuredTab } from '../../../../../shared/agent-session/view/structured-agent-session-tab'
-import type { ActivityTerminalPortalTarget } from '../../activity/terminal-portal/activity-terminal-portal'
 import TerminalPaneOverlayLayer from '../../terminal-pane/mounting/TerminalPaneOverlayLayer'
 import AiVaultSessionDropLayer from '../../tab-group/drag/AiVaultSessionDropLayer'
 import type { HiddenTerminalPrewarm } from '../../terminal-pane/controller/terminal-pane-types'
@@ -29,7 +28,6 @@ export function WorkspacePaneOverlayLayers({
   hiddenTerminalPrewarm = null,
   shouldColdParkTerminalPanes,
   isForceParked,
-  activityTerminalPortals,
   backgroundMountTabIds,
   activationDeferredMountTabIds,
   mountRetainedBrowserOverlay,
@@ -45,7 +43,6 @@ export function WorkspacePaneOverlayLayers({
   hiddenTerminalPrewarm?: HiddenTerminalPrewarm | null
   shouldColdParkTerminalPanes: boolean
   isForceParked: boolean
-  activityTerminalPortals: ActivityTerminalPortalTarget[]
   backgroundMountTabIds: ReadonlySet<string> | null
   activationDeferredMountTabIds: ReadonlySet<string> | null
   mountRetainedBrowserOverlay: boolean
@@ -85,7 +82,6 @@ export function WorkspacePaneOverlayLayers({
         isForceParked={isForceParked}
         shouldMeasureHiddenWorktree={shouldMeasureHiddenWorktree}
         hiddenTerminalPrewarm={hiddenTerminalPrewarm}
-        activityTerminalPortals={activityTerminalPortals}
         backgroundMountTabIds={backgroundMountTabIds}
         activationDeferredMountTabIds={activationDeferredMountTabIds}
         ownsNativeChatToggleShortcut={ownsNativeChatToggleShortcut}

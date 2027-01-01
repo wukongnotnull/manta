@@ -1,10 +1,7 @@
 import React from 'react'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { isWorkspaceBoardKeepOpenTarget } from './use-workspace-kanban-outside-dismiss'
-import {
-  STATUS_BAR_RESERVE_HEIGHT,
-  WORKSPACE_TOP_CHROME_HEIGHT
-} from '../../../../app-shell/chrome/workspace-chrome-metrics'
+import { WORKSPACE_TOP_CHROME_HEIGHT } from '../../../../app-shell/chrome/workspace-chrome-metrics'
 import { resolveSidebarDrawerLeftEdge } from '../../chrome/sidebar-drawer-left-edge'
 import { trackWorkspaceBoardBounds, workspaceBoardSheetWidth } from './workspace-board-sheet-bounds'
 
@@ -18,7 +15,6 @@ type WorkspaceKanbanSheetProps = {
   preserveOpenForMenu: boolean
   sidebarOpen: boolean
   sidebarWidth: number
-  statusBarVisible: boolean
 }
 
 export default function WorkspaceKanbanSheet({
@@ -30,14 +26,12 @@ export default function WorkspaceKanbanSheet({
   open,
   preserveOpenForMenu,
   sidebarOpen,
-  sidebarWidth,
-  statusBarVisible
+  sidebarWidth
 }: WorkspaceKanbanSheetProps): React.JSX.Element {
   const { left: drawerLeft, leftCss: drawerLeftCss } = resolveSidebarDrawerLeftEdge({
     sidebarOpen,
     sidebarWidth
   })
-  const drawerBottom = `${statusBarVisible ? STATUS_BAR_RESERVE_HEIGHT : 0}px`
   const keepOpenForOutsideEvent = (event: {
     preventDefault: () => void
     detail: { originalEvent: Event }
@@ -77,7 +71,7 @@ export default function WorkspaceKanbanSheet({
         className="workspace-kanban-sheet-content bg-worktree-sidebar p-0 sm:max-w-none"
         overlayStyle={{
           top: WORKSPACE_TOP_CHROME_HEIGHT,
-          bottom: drawerBottom,
+          bottom: 0,
           left: drawerLeftCss,
           pointerEvents: 'none'
         }}
@@ -85,7 +79,7 @@ export default function WorkspaceKanbanSheet({
           ...leftSidebarStyle,
           left: drawerLeftCss,
           top: WORKSPACE_TOP_CHROME_HEIGHT,
-          bottom: drawerBottom,
+          bottom: 0,
           height: 'auto',
           width: workspaceBoardSheetWidth(drawerLeftCss)
         }}

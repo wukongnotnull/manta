@@ -9,7 +9,6 @@ import type { PublicKnownRuntimeEnvironment } from '../../../../../shared/remote
 import type { PendingWorktreeCreation } from '@/lib/workspace/creation/pending-worktree-creation'
 import PendingNativeChatCreation from '../../worktree-creation/PendingNativeChatCreation'
 import { NativeChatComposerWorkspace } from '../../native-chat/composer/controls/NativeChatComposerWorkspace'
-import { StatusBarSurface } from '../StatusBarSurface'
 
 function provider(percent: number): ProviderRateLimits {
   return {
@@ -154,7 +153,6 @@ function fixture(
           }
         : {}),
       rateLimits: local,
-      statusBarVisible: true,
       statusBarItems: ['claude'],
       detectedAgentIds: ['claude'],
       ensureDetectedAgents: async () => ['claude'],
@@ -178,14 +176,6 @@ function fixture(
         return { sendBinary: () => {}, unsubscribe: () => {} }
       }
     },
-    interact:
-      hostId === 'runtime:ubuntu'
-        ? (frame) => {
-            frame
-              .querySelector<HTMLButtonElement>('button[aria-label="Usage"]')
-              ?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))
-          }
-        : undefined,
     render: () => (
       <div className="flex h-[540px] flex-col bg-background">
         <div className="relative min-h-0 flex-1">
@@ -204,7 +194,6 @@ function fixture(
             </div>
           )}
         </div>
-        <StatusBarSurface floatingTerminalOpen={false} />
       </div>
     )
   })

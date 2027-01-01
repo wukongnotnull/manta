@@ -8,15 +8,13 @@ type AgentDashboardSidebarHostProps = {
   workspaceBoardOpen: boolean
   closeWorkspaceBoard: () => void
   leftSidebarStyle?: React.CSSProperties
-  statusBarVisible: boolean
 }
 
 export default function AgentDashboardSidebarHost({
   sidebarOpen,
   workspaceBoardOpen,
   closeWorkspaceBoard,
-  leftSidebarStyle,
-  statusBarVisible
+  leftSidebarStyle
 }: AgentDashboardSidebarHostProps): React.JSX.Element | null {
   const drawerOpen = useAppStoreKey('agentDashboardDrawerOpen')
   const setDrawerOpen = appStoreActions.setAgentDashboardDrawerOpen
@@ -37,7 +35,5 @@ export default function AgentDashboardSidebarHost({
     }
   }, [setDrawerOpen, workspaceBoardOpen])
 
-  return sidebarOpen ? (
-    <AgentDashboardDrawer leftSidebarStyle={leftSidebarStyle} statusBarVisible={statusBarVisible} />
-  ) : null
+  return sidebarOpen ? <AgentDashboardDrawer leftSidebarStyle={leftSidebarStyle} /> : null
 }

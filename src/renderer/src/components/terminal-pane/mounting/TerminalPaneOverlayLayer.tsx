@@ -5,10 +5,6 @@ import type { Tab, TabGroup } from '../../../../../shared/workspace-layout/tab-g
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
 import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
-import {
-  findActivityTerminalPortal,
-  type ActivityTerminalPortalTarget
-} from '../../activity/terminal-portal/activity-terminal-portal'
 import { getTerminalPrewarmWorktrees } from '../../terminal/worktree-prewarm/terminal-worktree-prewarm'
 import type { HiddenTerminalPrewarm } from '../controller/terminal-pane-types'
 import {
@@ -49,7 +45,6 @@ const EMPTY_OVERLAY = {
   focusedGroupId: undefined,
   splitPanes: false
 }
-const EMPTY_ACTIVITY_PORTALS: ActivityTerminalPortalTarget[] = []
 
 const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
   worktreeId,
@@ -59,7 +54,6 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
   isForceParked = false,
   shouldMeasureHiddenWorktree = false,
   hiddenTerminalPrewarm = null,
-  activityTerminalPortals = EMPTY_ACTIVITY_PORTALS,
   backgroundMountTabIds = null,
   activationDeferredMountTabIds = null,
   ownsNativeChatToggleShortcut = true
@@ -73,7 +67,6 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
   shouldMeasureHiddenWorktree?: boolean
   /** Hover intent: lay out (and later render) group-visible terminals while hidden. */
   hiddenTerminalPrewarm?: HiddenTerminalPrewarm | null
-  activityTerminalPortals?: ActivityTerminalPortalTarget[]
   /** Targeted mounts connect only these terminal tabs. */
   backgroundMountTabIds?: ReadonlySet<string> | null
   /** Activation-deferred or startup-held tabs; they have no pane, so parked watchers observe them at once. */
@@ -187,7 +180,6 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
     coldParkTerminalPanes,
     isForceParked,
     shouldMeasureHiddenWorktree,
-    activityTerminalPortals,
     parkedEquivalentMountTabIds
   })
 
@@ -206,8 +198,7 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
       if (
         assignments.get(id)?.isActiveInGroup &&
         shouldMountBackgroundWorktreeTab(backgroundMountTabIds, id) &&
-        !parkedTerminalTabIds.has(id) &&
-        !findActivityTerminalPortal(activityTerminalPortals, { worktreeId, tabId: id })
+        !parkedTerminalTabIds.has(id)
       ) {
         ids.add(id)
       }
@@ -256,10 +247,6 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
           ) : null
         }
         const isActive = Boolean(isVisible && assignment?.groupId === focusedGroupId)
-        const activityTerminalPortal = findActivityTerminalPortal(activityTerminalPortals, {
-          worktreeId,
-          tabId: terminalTab.id
-        })
         if (parkedTerminalTabIds.has(terminalTab.id)) {
           return null
         }
@@ -278,7 +265,6 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
             hiddenPrewarm={prewarmTabIds?.has(terminalTab.id) ? prewarm : null}
             hasSplitGroups={splitPanes}
             unfocusedSplitGroup={splitPanes && assignment?.groupId !== focusedGroupId}
-            activityTerminalPortal={activityTerminalPortal}
             onFocusOwningGroup={focusOwningGroup}
             consumeSuppressedPtyExit={consumeSuppressedPtyExit}
             captureEmptiedReaction={captureEmptiedReaction}

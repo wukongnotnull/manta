@@ -194,7 +194,7 @@ export function WorktreeListGate(props: WorktreeListProps): React.JSX.Element {
   }, [viewportPending, waitingForFocus])
 
   const projectsShortcut = useProjectsShortcutGate(hasList)
-  const releaseReveal = useHeldWorkspaceRevealRequest(hasList && !mounted ? 'projects' : null)
+  const releaseReveal = useHeldWorkspaceRevealRequest(hasList && !mounted)
 
   useEffect(() => {
     if (listed || startupCompleted) {

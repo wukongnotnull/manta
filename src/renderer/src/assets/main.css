@@ -2596,15 +2596,13 @@ body[data-modal-overlay-open]
   border-top-right-radius: 0;
 }
 
-/* Without the status bar below, keep a bottom frame band so the rounded bottom corners stay framed.
-   Driven by React data attributes rather than root :has() selectors so DOM edits inside panes never trigger shell-wide invalidation. */
-.app-shell-frame[data-shell-card][data-shell-card-no-status-bar]
+/* Frame the rounded bottom corners on inset pages. */
+.app-shell-frame[data-shell-card]
   :is([data-workspace-shell-content]:not([data-shell-card-settings]), [data-settings-card]) {
   margin-bottom: var(--shell-card-inset);
 }
 
-.app-shell-frame[data-shell-card][data-shell-workspace-flat][data-shell-card-no-status-bar]
-  [data-workspace-shell-content] {
+.app-shell-frame[data-shell-card][data-shell-workspace-flat] [data-workspace-shell-content] {
   margin-bottom: 0;
 }
 
@@ -2847,11 +2845,6 @@ body[data-modal-overlay-open]
 /* The strip sits on --tab-active-base here, so a docked tab's backing matches it too. */
 [data-shell-card] .terminal-tab-strip > [data-active-tab-dock] {
   --tab-dock-fill: var(--tab-active-base);
-}
-
-/* Keep live status updates on a thin layer instead of repainting the bottom workspace tile. */
-.app-layout > [data-orca-status-bar] {
-  will-change: opacity;
 }
 
 /* Reduce visual effects (#20936): no blur passes over the workspace, and solid floating surfaces. */

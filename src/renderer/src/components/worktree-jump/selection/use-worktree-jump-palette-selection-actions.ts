@@ -90,7 +90,6 @@ export function useWorktreeJumpPaletteSelectionActions({
       }
       const activation = activateAndRevealWorkspace(worktree.id, {
         navigationIntent: 'user-open',
-        showWorkspaceList: false,
         ...(executionHostId ? { executionHostId } : {})
       })
       if (!activation) {

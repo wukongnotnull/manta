@@ -11,7 +11,6 @@ import { appStoreActions } from '@/store/actions'
 
 type SidebarHeaderProps = {
   onWorkspaceBoardMenuOpenChange: (open: boolean) => void
-  activityOptionsTarget?: React.Ref<HTMLDivElement>
   /** Only with Bots present in main, or in popped-out windows where the header stays visible when folded. */
   collapsible?: boolean
   /** Enables dragging to reorder top-level sections; defaults to `collapsible`. */
@@ -29,7 +28,6 @@ type SidebarHeaderProps = {
 
 const SidebarHeader = React.memo(function SidebarHeader({
   onWorkspaceBoardMenuOpenChange,
-  activityOptionsTarget,
   collapsible = false,
   reorderable,
   flushTop = false,
@@ -41,11 +39,7 @@ const SidebarHeader = React.memo(function SidebarHeader({
 }: SidebarHeaderProps) {
   const t = useTranslate()
   const scopedWindow = projectScoped || windowScoped
-  const sidebarBody = useAppStoreKey('sidebarBody', (sidebarBody) =>
-    scopedWindow ? 'workspaces' : (sidebarBody ?? 'workspaces')
-  )
   const groupBy = useAppStoreKey('groupBy')
-  const agentsViewActive = sidebarBody === 'agents'
   const projectsCollapsed = useAppStoreKey(
     'collapsedGroups',
     (collapsedGroups) => collapsible && collapsedGroups.has(PROJECTS_SECTION_GROUP_KEY)
@@ -110,8 +104,6 @@ const SidebarHeader = React.memo(function SidebarHeader({
         projectsCollapsed ? null : (
           <SidebarHeaderActions
             onWorkspaceBoardMenuOpenChange={onWorkspaceBoardMenuOpenChange}
-            agentsViewActive={agentsViewActive}
-            activityOptionsTarget={activityOptionsTarget}
             projectScoped={projectScoped}
             windowScoped={scopedWindow}
           />

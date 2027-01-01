@@ -192,7 +192,6 @@ export function reconcileMountedWorktreeLruEviction(
     controller.backgroundMountRevision,
     controller.measurableBackgroundWorktreeIdsRef.current.size,
     controller.prewarmLeasesRef.current.size,
-    controller.activityTerminalPortals,
     controller.tabsByWorktree,
     controller.groupsByWorktree,
     controller.pendingStartupByTabId,
@@ -214,9 +213,6 @@ export function reconcileMountedWorktreeLruEviction(
   if (inputsEqual(recency.lastEvictionInputs, evictionInputs)) {
     return
   }
-  const activityPortalWorktreeIds = new Set(
-    controller.activityTerminalPortals.map((portal) => portal.worktreeId)
-  )
   const evictable: { id: string; touchedSeq: number }[] = []
   for (const id of mountedWorktreeIds) {
     // Check cheap worktree-level protections before touching per-tab parking or exemption checks.
@@ -227,7 +223,6 @@ export function reconcileMountedWorktreeLruEviction(
       controller.forceParkedTerminalWorktreeIds.has(id) ||
       controller.measurableBackgroundWorktreeIdsRef.current.has(id) ||
       controller.prewarmLeasesRef.current.has(id) ||
-      activityPortalWorktreeIds.has(id) ||
       hasAnyTerminalPaneSplitMountLeaseForWorktree(id) ||
       (storeState.browserTabsByWorktree[id]?.length ?? 0) > 0 ||
       getClientHostedBrowserRows(id).length > 0 ||

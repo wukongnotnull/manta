@@ -154,10 +154,6 @@ export const uiTabAndBrowserCommandsApi = {
     const listener = (_event: Electron.IpcRendererEvent) => callback()
     return subscribeToIpc('ui:ctrlTabKeyUp', listener)
   },
-  onToggleStatusBar: (callback: () => void): (() => void) => {
-    const listener = (_event: Electron.IpcRendererEvent) => callback()
-    return subscribeToIpc('ui:toggleStatusBar', listener)
-  },
   onMoveActiveTabToNewWindow: (callback: () => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent) => callback()
     return subscribeToIpc('ui:moveActiveTabToNewWindow', listener)

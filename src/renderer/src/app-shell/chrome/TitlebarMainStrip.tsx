@@ -2,7 +2,6 @@ import { ArrowsInSimple as Minimize2 } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TOGGLE_TERMINAL_PANE_EXPAND_EVENT } from '@/constants/terminal'
-import { ActivityTitlebarControls } from '../../components/activity/ActivityTitlebarControls'
 import { useAppStore } from '../../store/index'
 import { selectActiveTerminalChromeState } from './active-terminal-chrome-selector'
 import { hasCustomTitleBar } from './app-window-chrome'
@@ -25,9 +24,7 @@ export function TitlebarMainStrip({ layout }: { layout: AppChromeLayout }): Reac
 
   return (
     <>
-      {layout.activeView === 'activity' ? (
-        <ActivityTitlebarControls />
-      ) : layout.creationLayoutActive ? null : (
+      {layout.creationLayoutActive ? null : (
         <div
           ref={bindTitlebarTabsTarget}
           id="titlebar-tabs"

@@ -1,9 +1,7 @@
 import { terminalViewMountTabIds } from '../workspace-mounting/terminal-provider-probe-holds'
 import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
-import { createPortal } from 'react-dom'
 import TerminalPane from '../../terminal-pane/TerminalPane'
 import { TerminalRestoringPlaceholder } from '../../terminal-pane/mounting/TerminalRestoringPlaceholder'
-import { findActivityTerminalPortal } from '../../activity/terminal-portal/activity-terminal-portal'
 import { shouldMountBackgroundWorktreeTab } from '../workspace-mounting/background-terminal-worktree-mount'
 import type { TerminalController } from './use-terminal-controller'
 
@@ -16,7 +14,6 @@ export function TerminalLegacyTerminalPanes({
     activeTabId,
     activeTabType,
     activeView,
-    activityTerminalPortals,
     backgroundMountTabIdsByWorktreeRef,
     probeHoldsByWorktreeRef,
     effectiveParkedTerminalWorktreeIds,
@@ -79,43 +76,22 @@ export function TerminalLegacyTerminalPanes({
                       <TerminalRestoringPlaceholder key={tab.id} />
                     ) : null
                   }
-                  const activityTerminalPortal = findActivityTerminalPortal(
-                    activityTerminalPortals,
-                    {
-                      worktreeId: workspace.id,
-                      tabId: tab.id
-                    }
-                  )
-                  const isActivityPortalTab = activityTerminalPortal !== null
-                  if (
-                    shouldColdParkTerminalPanes &&
-                    !isActivityPortalTab &&
-                    !evictionExemptTerminalTabIds.has(tab.id)
-                  ) {
+                  if (shouldColdParkTerminalPanes && !evictionExemptTerminalTabIds.has(tab.id)) {
                     return null
                   }
-                  const terminalPane = (
+                  return (
                     <TerminalPane
                       key={`${tab.id}-${tab.generation ?? 0}`}
                       tabId={tab.id}
                       worktreeId={workspace.id}
                       cwd={tab.startupCwd ?? workspace.path}
-                      isActive={isActiveTerminalTab || activityTerminalPortal?.active === true}
-                      isVisible={isActiveTerminalTab || isActivityPortalTab}
-                      isWorktreeActive={isVisible || isActivityPortalTab}
-                      isolatedPaneKey={activityTerminalPortal?.paneKey ?? null}
+                      isActive={isActiveTerminalTab}
+                      isVisible={isActiveTerminalTab}
+                      isWorktreeActive={isVisible}
                       onPtyExit={(ptyId, exitCode) => handlePtyExit(tab.id, ptyId, exitCode)}
                       onCloseTab={(reason) => handleCloseTab(tab.id, reason)}
                     />
                   )
-                  if (activityTerminalPortal) {
-                    return createPortal(
-                      terminalPane,
-                      activityTerminalPortal.target,
-                      `activity-terminal-${tab.id}`
-                    )
-                  }
-                  return terminalPane
                 })}
             </div>
           )

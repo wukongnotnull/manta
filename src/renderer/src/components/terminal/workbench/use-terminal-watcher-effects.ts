@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react'
 import { useTerminalStartupActivation } from '../workspace-mounting/use-terminal-startup-activation'
 import { useTerminalParkingWorkspaceChanges } from '../../terminal-pane/parking/use-terminal-parking-workspace-changes'
 import { getTerminalTabOwnerWorktreeId } from '@/store/terminals/ownership/terminal-tab-owner-index'
-import { findActivityTerminalPortal } from '../../activity/terminal-portal/activity-terminal-portal'
 import {
   syncParkedTerminalTabWatchersForWorkspaces,
   type ParkedTerminalTabWatcherSyncEntry
@@ -33,7 +32,6 @@ export function useTerminalWatcherEffects(controller: TerminalColdActivationCont
     activeTabId,
     activeTabIdByWorktree,
     activeView,
-    activityTerminalPortals,
     anyMountedWorktreeHasLayout,
     backgroundMountRevision,
     backgroundMountTabIdsByWorktreeRef,
@@ -68,7 +66,6 @@ export function useTerminalWatcherEffects(controller: TerminalColdActivationCont
     previousWatcherInputs.current = {
       activeTabId,
       activeView,
-      activityTerminalPortals,
       anyMountedWorktreeHasLayout,
       backgroundMountRevision,
       effectiveParkedTerminalWorktreeIds,
@@ -116,11 +113,6 @@ export function useTerminalWatcherEffects(controller: TerminalColdActivationCont
         }
         if (startupTerminalTabHold) {
           dirty.add(startupTerminalTabHold.worktreeId)
-        }
-      }
-      if (previous.activityTerminalPortals !== activityTerminalPortals) {
-        for (const portal of [...previous.activityTerminalPortals, ...activityTerminalPortals]) {
-          dirty.add(portal.worktreeId)
         }
       }
       if (previous.effectiveParkedTerminalWorktreeIds !== effectiveParkedTerminalWorktreeIds) {
@@ -190,11 +182,7 @@ export function useTerminalWatcherEffects(controller: TerminalColdActivationCont
           effectiveParkedTerminalWorktreeIds.has(workspaceId)
         if (parked) {
           for (const tab of tabs) {
-            const activityTerminalPortal = findActivityTerminalPortal(activityTerminalPortals, {
-              worktreeId: workspaceId,
-              tabId: tab.id
-            })
-            if (!activityTerminalPortal && !evictionExemptTerminalTabIds.has(tab.id)) {
+            if (!evictionExemptTerminalTabIds.has(tab.id)) {
               mountedParkedTabIds.add(tab.id)
             }
           }
@@ -211,11 +199,7 @@ export function useTerminalWatcherEffects(controller: TerminalColdActivationCont
           if (
             deferredTabIds?.has(tab.id) &&
             !mountedParkedTabIds.has(tab.id) &&
-            canWatcherCoverParkedTerminalTab(workspaceId, tab) &&
-            !findActivityTerminalPortal(activityTerminalPortals, {
-              worktreeId: workspaceId,
-              tabId: tab.id
-            })
+            canWatcherCoverParkedTerminalTab(workspaceId, tab)
           ) {
             mountedParkedTabIds.add(tab.id)
           }
@@ -223,14 +207,7 @@ export function useTerminalWatcherEffects(controller: TerminalColdActivationCont
       }
       if (tabs.length > 0 && !mountedWorktreeIdsRef.current.has(workspaceId)) {
         const backgroundTabIds = tabs
-          .filter(
-            (tab) =>
-              canWatcherCoverParkedTerminalTab(workspaceId, tab) &&
-              !findActivityTerminalPortal(activityTerminalPortals, {
-                worktreeId: workspaceId,
-                tabId: tab.id
-              })
-          )
+          .filter((tab) => canWatcherCoverParkedTerminalTab(workspaceId, tab))
           .map((tab) => tab.id)
         if (backgroundTabIds.length > 0) {
           // CLI-created live terminals have never mounted a pane to consume host title facts.
@@ -251,7 +228,6 @@ export function useTerminalWatcherEffects(controller: TerminalColdActivationCont
     activationDeferredMountTabIdsByWorktreeRef,
     activeTabId,
     activeView,
-    activityTerminalPortals,
     activeTabIdByWorktree,
     anyMountedWorktreeHasLayout,
     backgroundMountRevision,

@@ -21,7 +21,6 @@ import type { FloatingWorkspacePanelState } from '../components/floating-termina
 // Skips the shell render each workspace switch causes; its props only change on toggle.
 const MemoFloatingTerminalToggleButton = memo(FloatingTerminalToggleButton)
 
-const Landing = lazy(() => import('../components/onboarding/landing/Landing'))
 const WorktreeCreationPanel = lazy(
   () => import('../components/worktree-creation/WorktreeCreationPanel')
 )
@@ -32,7 +31,6 @@ const TaskPage = lazy(() => import('../components/task-page/TaskPage'))
 const AutomationsPage = automationsPageEnabled
   ? lazy(() => import('../components/automations/AutomationsPage'))
   : null
-const ActivityPrototypePage = lazy(() => import('../components/activity/ActivityPrototypePage'))
 const Settings = lazy(() => import('../components/settings/Settings'))
 const SkillsPage = lazy(() => import('../components/skills/SkillsPage'))
 const ArtifactsPage = artifactsPageEnabled
@@ -98,7 +96,7 @@ function PendingCreationSurface(props: {
 }
 
 function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element {
-  const { activeView, hasActiveWorktree, activePendingCreationId, creationLayoutActive } = layout
+  const { activeView, activePendingCreationId, creationLayoutActive } = layout
   return (
     <>
       {activeView === 'settings' ? <Settings /> : null}
@@ -106,7 +104,6 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'artifacts' && ArtifactsPage ? <ArtifactsPage /> : null}
       {activeView === 'tasks' ? <TaskPage /> : null}
       {activeView === 'automations' && AutomationsPage ? <AutomationsPage /> : null}
-      {activeView === 'activity' ? <ActivityPrototypePage /> : null}
       {activeView === 'space' ? <WorkspaceSpacePage /> : null}
       {activeView === 'mobile' ? <MobilePage /> : null}
       {activeView === 'plugins' ? <PluginsPage /> : null}
@@ -121,13 +118,6 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
           creationId={activePendingCreationId}
           reserveCollapsedSidebarHeaderSpace={layout.leftTitlebarChromeLayout.isFloating}
         />
-      ) : null}
-      {activeView === 'terminal' &&
-      !hasActiveWorktree &&
-      !creationLayoutActive &&
-      !layout.workspaceWindowMode &&
-      !layout.botWindowMode ? (
-        <Landing />
       ) : null}
     </>
   )
@@ -174,7 +164,6 @@ export function AppWorkspaceShell(props: {
         data-shell-workspace-flat={
           layout.terminalWorkbenchVisible || layout.activeView !== 'terminal' ? '' : undefined
         }
-        data-shell-card-no-status-bar={layout.statusBarShown === false ? '' : undefined}
         data-workspace-window={layout.workspaceWindowMode ? '' : undefined}
         data-bot-window={layout.botWindowMode ? '' : undefined}
       >
@@ -245,7 +234,7 @@ export function AppWorkspaceShell(props: {
           </div>
         </div>
         {/* Why: outside the content column so the parked launcher stays above the right sidebar too; hide while Settings is shown (unless open) so it never covers Settings switches. */}
-        {floatingWorkspace.showToggleButton &&
+        {floatingWorkspace.enabled &&
         !capturingPluginShot &&
         (layout.activeView !== 'settings' || floatingWorkspace.open) ? (
           <MemoFloatingTerminalToggleButton

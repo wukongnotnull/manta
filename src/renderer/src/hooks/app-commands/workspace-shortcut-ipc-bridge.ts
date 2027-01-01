@@ -66,8 +66,6 @@ export function jumpToWorktreeIndexFromShortcut(index: number): void {
     }
     activateAndRevealWorkspace(target.id, {
       navigationIntent: 'user-open',
-      // Why: the digit addresses a workspace-list row, so show the list it acted on.
-      showWorkspaceList: true,
       ...(target.executionHostId ? { executionHostId: target.executionHostId } : {})
     })
   }
@@ -119,11 +117,4 @@ export function registerWorkspaceShortcutIpcBridge(unsubs: (() => void)[]): void
   unsubs.push(window.api.ui.onWorktreeHistoryNavigate(navigateWorktreeHistoryFromShortcut))
 
   unsubs.push(window.api.ui.onMoveActiveTabToNewWindow(moveActiveTabToNewWindow))
-
-  unsubs.push(
-    window.api.ui.onToggleStatusBar(() => {
-      const store = useAppStore.getState()
-      store.setStatusBarVisible(!store.statusBarVisible)
-    })
-  )
 }

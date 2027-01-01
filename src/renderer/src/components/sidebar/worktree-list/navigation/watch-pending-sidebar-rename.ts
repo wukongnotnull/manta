@@ -29,7 +29,7 @@ export function watchPendingSidebarRename(root: () => Node | null, cancel: () =>
     }
     cancel()
   }
-  const ui = ['activeView', 'activeModal', 'sidebarOpen', 'sidebarBody'] as const
+  const ui = ['activeView', 'activeModal', 'sidebarOpen'] as const
   const ids = ['activeWorkspaceKey', 'activeWorktreeId', 'activeWorkspaceExecutionHostId'] as const
   const unsubscribe = subscribeAppStoreKeys(
     [...ui, ...ids, 'activeTabId', 'activeTabType', 'activeFileId', 'activeBrowserTabId'],

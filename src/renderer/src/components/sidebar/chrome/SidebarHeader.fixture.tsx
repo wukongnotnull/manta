@@ -32,7 +32,6 @@ function projectsHeader(folded: boolean) {
     width: 312,
     store: {
       groupBy: 'repo',
-      sidebarBody: 'workspaces',
       collapsedGroups: new Set(folded ? [PROJECTS_SECTION_GROUP_KEY] : [])
     },
     render: () => (
@@ -52,8 +51,7 @@ export const open = projectsHeader(false)
 export const groupAndSortMenuOpen = defineFixture({
   width: 540,
   store: {
-    groupBy: 'repo',
-    sidebarBody: 'workspaces'
+    groupBy: 'repo'
   },
   render: () => <Header width={280} />,
   interact: async (frame) => {

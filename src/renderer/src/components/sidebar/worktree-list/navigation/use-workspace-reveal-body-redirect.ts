@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
+import { useCallback, useLayoutEffect, useRef } from 'react'
 import { readSidebarRevealTarget } from '@/components/sidebar/sidebar-reveal-target-state'
 import {
   SCROLL_TO_CURRENT_WORKSPACE_REVEAL_REQUEST_EVENT,
@@ -31,25 +31,23 @@ type HeldRequest = {
   targetKey: string | null
 }
 
-/** Projects waits for its listener. Agents redirects both sections to the workspaces body. */
+/** Hold workspace requests while the Projects list loads its reveal listener. */
 export function useHeldWorkspaceRevealRequest(
-  owner: 'projects' | 'agents' | null,
+  enabled: boolean,
   readTarget = readSidebarRevealTarget
 ): () => void {
   const pending = useRef<HeldRequest | null>(null)
   const listening = useRef(false)
 
   useLayoutEffect(() => {
-    if (!owner) {
+    if (!enabled) {
       return
     }
     listening.current = true
     const { pendingRevealWorktree, collapsedGroups } = useAppStore.getState()
     // A viewport failure can unmount the row watcher after the list replayed a rename.
     let replayedRename =
-      owner === 'projects' &&
-      pendingRevealWorktree?.beginRename &&
-      readTarget().section === 'projects'
+      pendingRevealWorktree?.beginRename && readTarget().section === 'projects'
         ? pendingRevealWorktree
         : null
     let captured = readRequests()
@@ -76,14 +74,11 @@ export function useHeldWorkspaceRevealRequest(
       const detail: ScrollToCurrentWorkspaceRevealRequestDetail | undefined =
         event instanceof CustomEvent ? event.detail : undefined
       const target = detail?.target?.type === 'sidebar-row' ? null : readTarget()
-      if (owner === 'projects' && target && target.section !== 'projects') {
+      if (target && target.section !== 'projects') {
         return
       }
       captured = readRequests()
       pending.current = { detail, targetKey: target && sidebarRevealTargetKey(target) }
-      if (owner === 'agents') {
-        appStoreActions.setSidebarBody('workspaces')
-      }
       if (detail && 'beginRename' in detail && detail.beginRename) {
         stopRename = watchHeldRename(cancel)
       }
@@ -93,7 +88,6 @@ export function useHeldWorkspaceRevealRequest(
       const state = useAppStore.getState()
       const next = state.collapsedGroups
       const projectsFolded =
-        owner === 'projects' &&
         (pending.current || replayedRename) &&
         next !== previous &&
         (changedCollapsedGroupKeys(previous, next) ?? [...next]).some(
@@ -115,11 +109,9 @@ export function useHeldWorkspaceRevealRequest(
       unsubscribe()
       stopRename?.()
       window.removeEventListener(SCROLL_TO_CURRENT_WORKSPACE_REVEAL_REQUEST_EVENT, onRequest)
-      if (owner === 'projects') {
-        pending.current = null
-      }
+      pending.current = null
     }
-  }, [owner, readTarget])
+  }, [enabled, readTarget])
 
   return useCallback(() => {
     listening.current = false
@@ -135,13 +127,4 @@ export function useHeldWorkspaceRevealRequest(
       new CustomEvent(SCROLL_TO_CURRENT_WORKSPACE_REVEAL_REQUEST_EVENT, { detail: request.detail })
     )
   }, [readTarget])
-}
-
-export function useWorkspaceRevealBodyRedirect(agentsBodyShowing: boolean): void {
-  const release = useHeldWorkspaceRevealRequest(agentsBodyShowing ? 'agents' : null)
-  useEffect(() => {
-    if (!agentsBodyShowing) {
-      release()
-    }
-  }, [agentsBodyShowing, release])
 }

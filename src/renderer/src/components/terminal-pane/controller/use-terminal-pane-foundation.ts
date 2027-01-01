@@ -37,7 +37,6 @@ export function useTerminalPaneFoundation(props: TerminalPaneProps) {
     isActive,
     isVisible = true,
     isWorktreeActive = isVisible,
-    isolatedPaneKey = null,
     showSplitButton = true,
     onPtyExit,
     onCloseTab
@@ -49,9 +48,6 @@ export function useTerminalPaneFoundation(props: TerminalPaneProps) {
     new Map()
   )
   const pendingPaneSizeRefreshFrameIdsRef = useRef<number[]>([])
-  const activityIsolationSnapshotRef = useRef<Map<HTMLElement, { display: string; flex: string }>>(
-    new Map()
-  )
   const paneTransportsRef = useRef<Map<number, PtyTransport>>(new Map())
   const paneCwdRef = useRef<PaneCwdMap>(new Map())
   const paneMode2031Ref = useRef<Map<number, boolean>>(new Map())
@@ -169,7 +165,6 @@ export function useTerminalPaneFoundation(props: TerminalPaneProps) {
     isActive,
     isVisible,
     isWorktreeActive,
-    isolatedPaneKey,
     showSplitButton,
     onPtyExit,
     onCloseTab,
@@ -178,7 +173,6 @@ export function useTerminalPaneFoundation(props: TerminalPaneProps) {
     expandedPaneIdRef,
     expandedStyleSnapshotRef,
     pendingPaneSizeRefreshFrameIdsRef,
-    activityIsolationSnapshotRef,
     paneTransportsRef,
     paneCwdRef,
     paneMode2031Ref,

@@ -12,7 +12,6 @@ function canPark(state: Parameters<typeof isTerminalActivationSpawnSettled>[0]):
     parkingEnabled: true,
     isVisible: false,
     shouldMeasureHiddenWorktree: false,
-    hasActivityTerminalPortal: false,
     hiddenSinceMs: 0,
     nowMs: 60_000,
     isActivationSpawnSettled: (tabId) => isTerminalActivationSpawnSettled(state, tabId)

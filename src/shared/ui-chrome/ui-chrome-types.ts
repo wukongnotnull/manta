@@ -75,7 +75,6 @@ export type StatusBarItem =
   | 'resource-usage'
   | 'ports'
   | 'git-blame'
-export type FloatingTerminalTriggerLocation = 'floating-button' | 'status-bar'
 
 export type TaskResumeState = {
   githubMode?: 'items' | 'project'
@@ -134,7 +133,6 @@ export type TopLevelView =
   | 'new-session'
   | 'settings'
   | 'tasks'
-  | 'activity'
   | 'automations'
   | 'space'
   | 'skills'

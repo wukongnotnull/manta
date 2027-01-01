@@ -5,7 +5,6 @@ import {
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
 import { normalizeUsageMachine } from '../../../../../shared/agent-usage/display/usage-machine'
 import { workspaceHostScopeForVisibleHosts } from '../../../../../shared/workspace-view/workspace-host-visibility'
-import { createAgentsViewPreferenceActions } from './ui-slice-agents-view-preference-actions'
 import {
   DEFAULT_AGENT_ACTIVITY_DISPLAY_MODE,
   normalizeAgentActivityDisplayMode
@@ -49,8 +48,6 @@ import { createGroupPreferenceActions } from './collapsed-group-toggle'
 export function createUiPreferenceActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
     gitGraphFiltersByWorktree: {},
-    sidebarBody: 'workspaces',
-    setSidebarBody: (body) => set({ sidebarBody: body }),
 
     ...createGroupPreferenceActions(set, get),
 
@@ -182,7 +179,12 @@ export function createUiPreferenceActions(set: UISliceSet, get: UISliceGet): Par
     filterRepoIds: [],
     setFilterRepoIds: (ids) => set({ filterRepoIds: ids }),
 
-    ...createAgentsViewPreferenceActions(set),
+    agentsVisibleHostIds: null,
+    setAgentsVisibleHostIds: (ids) => {
+      const agentsVisibleHostIds = normalizeVisibleExecutionHostIds(ids)
+      set({ agentsVisibleHostIds })
+      window.api.ui.set({ agentsVisibleHostIds }).catch(console.error)
+    },
 
     worktreeCardProperties: [...DEFAULT_WORKTREE_CARD_PROPERTIES],
     _worktreeCardModeDefaulted: true,
@@ -270,10 +272,6 @@ export function createUiPreferenceActions(set: UISliceSet, get: UISliceGet): Par
     agentDashboardDrawerOpen: false,
     setAgentDashboardDrawerOpen: (open) => set({ agentDashboardDrawerOpen: open }),
     statusBarVisible: false,
-    setStatusBarVisible: () => {
-      window.api.ui.set({ statusBarVisible: false }).catch(console.error)
-      set({ statusBarVisible: false })
-    },
     usagePercentageDisplay: DEFAULT_USAGE_PERCENTAGE_DISPLAY,
     setUsagePercentageDisplay: (display) => {
       const normalized = normalizeUsagePercentageDisplay(display)

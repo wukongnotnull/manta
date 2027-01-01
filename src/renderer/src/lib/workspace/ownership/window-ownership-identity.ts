@@ -46,7 +46,7 @@ export function isTabWindow(): boolean {
   return currentWindowKind() === 'tab'
 }
 
-/** Workspace and tab windows scope their sidebar to one workspace (plus its child lineage) and omit the status bar. */
+/** Workspace and tab windows scope their sidebar to one workspace and its child lineage. */
 export function isSingleWorkspaceWindow(): boolean {
   const kind = currentWindowKind()
   return kind === 'workspace' || kind === 'tab'

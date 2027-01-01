@@ -429,7 +429,7 @@ describe('bot sidebar and workspace open', () => {
     await vi.waitFor(() => expect(onOpened).toHaveBeenCalledOnce())
   })
 
-  it('still runs onOpened and reveals Home after fallback host activation when opened from Activity view', async () => {
+  it('still runs onOpened and reveals Home after fallback host activation when opened from the new session page', async () => {
     const hostActivate = Promise.withResolvers<unknown>()
     mocks.rpc.mockImplementation(async (_host, method) => {
       if (method === 'bots.chat.open') {
@@ -444,7 +444,7 @@ describe('bot sidebar and workspace open', () => {
       return {}
     })
 
-    useAppStore.setState({ activeView: 'activity', activeWorktreeId: null })
+    useAppStore.setState({ activeView: 'new-session', activeWorktreeId: null })
     const onOpened = vi.fn()
     openBotHomePanelFromSidebar(BOT, onOpened)
 

@@ -29,7 +29,6 @@ export function useTerminalParkingPass(
 ): void {
   const {
     activeView,
-    activityTerminalPortals,
     backgroundMountRevision,
     mountedWorktreeMembershipRevision = 0,
     parkedCaptureDoneRef,
@@ -74,11 +73,6 @@ export function useTerminalParkingPass(
       ) {
         for (const id of [...previous.visibleWorktreeIds, ...visibleWorktreeIds]) {
           dirty.add(id)
-        }
-      }
-      if (previous.activityTerminalPortals !== activityTerminalPortals) {
-        for (const portal of [...previous.activityTerminalPortals, ...activityTerminalPortals]) {
-          dirty.add(portal.worktreeId)
         }
       }
       if (previous.workspaceSurfaceIds !== workspaceSurfaceIds) {
@@ -256,7 +250,6 @@ export function useTerminalParkingPass(
       if (
         candidate.isVisible ||
         candidate.shouldMeasureHiddenWorktree ||
-        candidate.hasActivityTerminalPortal ||
         pass.nextParkedTerminalWorktreeIds.has(candidate.worktreeId)
       ) {
         continue
@@ -283,7 +276,6 @@ export function useTerminalParkingPass(
     revision,
     takeChangedWorkspaces,
     activeView,
-    activityTerminalPortals,
     backgroundMountRevision,
     mountedWorktreeMembershipRevision,
     parkedCaptureDoneRef,

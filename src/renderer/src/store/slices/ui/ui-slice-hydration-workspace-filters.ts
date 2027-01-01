@@ -8,10 +8,6 @@ import {
 } from '../../../../../shared/execution-host/execution-host'
 import { DEFAULT_HIDE_SLEEPING_WORKSPACES } from '../../../../../shared/workspace-view/sleeping-workspace-visibility'
 import { parsePersistedAutomationHostFilter } from '../../../../../shared/automations/ownership/automation-host-filter'
-import {
-  normalizeActivityGroupBy,
-  normalizeThreadReadFilter
-} from '../../../../../shared/agent-status/presentation/agents-view-thread-filters'
 import { preserveStringArrayIdentity } from './ui-slice-hydration-array-identity'
 import {
   normalizeHydratedVisibleWorkspaceHostIds,
@@ -20,15 +16,9 @@ import {
 
 export function hydrateWorkspaceFilters(
   ui: PersistedUIState,
-  s: Pick<AppState, 'agentsVisibleHostIds' | 'agentsFilterRepoIds' | 'botsVisibleHostIds'>,
+  s: Pick<AppState, 'agentsVisibleHostIds' | 'botsVisibleHostIds'>,
   validRepoIds: ReadonlySet<string>,
-  {
-    persistedFilterRepoIds,
-    persistedAgentsFilterRepoIds
-  }: {
-    persistedFilterRepoIds: string[]
-    persistedAgentsFilterRepoIds: string[]
-  },
+  persistedFilterRepoIds: string[],
   manualRepoOrder: ManualRepoOrderEntry[],
   orderedRepos: AppState['repos']
 ) {
@@ -66,20 +56,6 @@ export function hydrateWorkspaceFilters(
     botsVisibleHostIds: preserveStringArrayIdentity(
       s.botsVisibleHostIds,
       normalizeVisibleExecutionHostIds(ui.botsVisibleHostIds)
-    ),
-    agentsFilterRepoIds: preserveStringArrayIdentity(
-      s.agentsFilterRepoIds,
-      validRepoIds.size === 0
-        ? persistedAgentsFilterRepoIds
-        : persistedAgentsFilterRepoIds.filter((repoId) => validRepoIds.has(repoId))
-    ),
-    agentsHideWorkspacesFromOtherDevices: ui.agentsHideWorkspacesFromOtherDevices === true,
-    agentsHideAutomationGeneratedWorkspaces: ui.agentsHideAutomationGeneratedWorkspaces === true,
-    agentsHideCliCreatedWorkspaces: ui.agentsHideCliCreatedWorkspaces === true,
-    agentsShowChildAgents: ui.agentsShowChildAgents === true,
-    agentsCompactMode: ui.agentsCompactMode !== false,
-    agentsShowSearch: ui.agentsShowSearch !== false,
-    agentsReadFilter: normalizeThreadReadFilter(ui.agentsReadFilter),
-    agentsGroupBy: normalizeActivityGroupBy(ui.agentsGroupBy)
+    )
   }
 }

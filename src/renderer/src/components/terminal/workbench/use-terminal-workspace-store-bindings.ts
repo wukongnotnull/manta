@@ -1,11 +1,9 @@
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { useActivityTerminalPortals } from '../../activity/terminal-portal/activity-terminal-portal'
-import type { ActivityTerminalPortalTarget } from '../../activity/terminal-portal/activity-terminal-portal'
 import type { TerminalWorkspaceFoundation } from './use-terminal-workspace-foundation'
 import { appStoreActions } from '@/store/actions'
 
 export function useTerminalWorkspaceStoreBindings(controller: TerminalWorkspaceFoundation) {
-  const { activeView, renderedActiveWorktreeId } = controller
+  const { renderedActiveWorktreeId } = controller
   const activeTabId = useAppStoreKey('activeTabId')
   const activeTabIdByWorktree = useAppStoreKey('activeTabIdByWorktree')
   const createTab = appStoreActions.createTab
@@ -57,9 +55,6 @@ export function useTerminalWorkspaceStoreBindings(controller: TerminalWorkspaceF
   const tabBarOrder = useAppStoreKey('tabBarOrderByWorktree', (tabBarOrderByWorktree) =>
     renderedActiveWorktreeId ? tabBarOrderByWorktree[renderedActiveWorktreeId] : undefined
   )
-  const activityTerminalPortals: ActivityTerminalPortalTarget[] = useActivityTerminalPortals(
-    activeView === 'activity'
-  )
 
   return {
     activeTabId,
@@ -100,8 +95,7 @@ export function useTerminalWorkspaceStoreBindings(controller: TerminalWorkspaceF
     activeGroupIdByWorktree,
     ensureWorktreeRootGroup,
     reconcileWorktreeTabModel,
-    tabBarOrder,
-    activityTerminalPortals
+    tabBarOrder
   }
 }
 

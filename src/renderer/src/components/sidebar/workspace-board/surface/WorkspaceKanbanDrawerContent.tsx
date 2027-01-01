@@ -33,7 +33,6 @@ import { appStoreActions } from '@/store/actions'
 export default function WorkspaceKanbanDrawerContent({
   leftSidebarStyle,
   open,
-  statusBarVisible,
   dragPreview,
   preserveOpenForMenu,
   onOpenChange,
@@ -235,7 +234,6 @@ export default function WorkspaceKanbanDrawerContent({
       preserveOpenForMenu={preserveOpenForMenu}
       sidebarOpen={sidebarOpen}
       sidebarWidth={sidebarWidth}
-      statusBarVisible={statusBarVisible}
       headerProps={{
         selectedCount: renderedSelectedWorktrees.length,
         query,

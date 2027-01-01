@@ -29,7 +29,6 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
     activeView: 'new-session',
     previousViewBeforeTasks: 'terminal',
     previousViewBeforeSettings: 'terminal',
-    previousViewBeforeActivity: 'terminal',
     previousViewBeforeAutomations: 'terminal',
     previousViewBeforeSpace: 'terminal',
     previousViewBeforeSkills: 'terminal',

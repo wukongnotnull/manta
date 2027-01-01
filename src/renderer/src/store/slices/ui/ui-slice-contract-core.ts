@@ -137,7 +137,6 @@ export type UiViewHistory =
   | 'new-session'
   | 'settings'
   | 'tasks'
-  | 'activity'
   | 'automations'
   | 'space'
   | 'skills'
@@ -186,7 +185,6 @@ export type UISliceCore = {
   activeView: TopLevelView
   previousViewBeforeTasks: Exclude<UiViewHistory, 'tasks'>
   previousViewBeforeSettings: Exclude<UiViewHistory, 'settings'>
-  previousViewBeforeActivity: Exclude<UiViewHistory, 'activity'>
   previousViewBeforeAutomations: Exclude<UiViewHistory, 'automations'>
   previousViewBeforeSpace: Exclude<UiViewHistory, 'space'>
   previousViewBeforeSkills: Exclude<UiViewHistory, 'skills'>
@@ -208,8 +206,6 @@ export type UISliceCore = {
     options?: { recordTasksInteraction?: boolean }
   ) => void
   closeTaskPage: () => void
-  openActivityPage: () => void
-  closeActivityPage: () => void
   selectedAutomationId: string | null
   setSelectedAutomationId: (id: string | null) => void
   pendingAutomationRunNavigation: PendingAutomationRunNavigation | null

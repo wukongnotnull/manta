@@ -53,7 +53,6 @@ export function collectTerminalParkingPassCandidates(
 ) {
   const {
     activeView,
-    activityTerminalPortals,
     measurableBackgroundWorktreeIdsRef,
     measuringTerminalWorktreeIdsRef,
     mountedWorktreeIdsRef,
@@ -112,9 +111,6 @@ export function collectTerminalParkingPassCandidates(
     const isVisible = activeView === 'terminal' && visibleWorktreeIds.includes(worktreeId)
     const shouldMeasureHiddenWorktree =
       !isVisible && measurableBackgroundWorktreeIdsRef.current.has(worktreeId)
-    const hasActivityTerminalPortal = activityTerminalPortals.some(
-      (portal) => portal.worktreeId === worktreeId
-    )
     if (shouldMeasureHiddenWorktree) {
       measuringTerminalWorktreeIdsRef.current.add(worktreeId)
     } else {
@@ -126,7 +122,7 @@ export function collectTerminalParkingPassCandidates(
       }
       measuringTerminalWorktreeIdsRef.current.delete(worktreeId)
     }
-    if (isVisible || hasActivityTerminalPortal) {
+    if (isVisible) {
       terminalWorktreeHiddenSinceRef.current.delete(worktreeId)
       terminalWorktreeParkCooldownUntilRef.current.delete(worktreeId)
     } else if (
@@ -141,7 +137,6 @@ export function collectTerminalParkingPassCandidates(
       terminalTabs,
       isVisible,
       shouldMeasureHiddenWorktree,
-      hasActivityTerminalPortal,
       hiddenSinceMs: terminalWorktreeHiddenSinceRef.current.get(worktreeId) ?? null,
       parkCooldownUntilMs: terminalWorktreeParkCooldownUntilRef.current.get(worktreeId) ?? null
     }
@@ -164,7 +159,6 @@ export function collectTerminalParkingPassCandidates(
       worktreeId,
       isVisible,
       shouldMeasureHiddenWorktree,
-      hasActivityTerminalPortal,
       hiddenSinceMs: candidate.hiddenSinceMs,
       parkCooldownUntilMs: candidate.parkCooldownUntilMs,
       ordinaryParkingCovers: covered && canPark(null),
@@ -192,7 +186,6 @@ export function collectTerminalParkingPassCandidates(
       previousBudget.hiddenSinceMs !== budgetRow.hiddenSinceMs ||
       previousBudget.isVisible !== budgetRow.isVisible ||
       previousBudget.shouldMeasureHiddenWorktree !== budgetRow.shouldMeasureHiddenWorktree ||
-      previousBudget.hasActivityTerminalPortal !== budgetRow.hasActivityTerminalPortal ||
       previousBudget.parkCooldownUntilMs !== budgetRow.parkCooldownUntilMs ||
       previousBudget.ordinaryParkingCovers !== budgetRow.ordinaryParkingCovers ||
       previousBudget.hasPendingSpawnWork !== budgetRow.hasPendingSpawnWork ||

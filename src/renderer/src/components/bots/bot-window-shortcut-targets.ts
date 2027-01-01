@@ -117,7 +117,7 @@ export function computeBotWindowUnmountedRows(
   const childrenByParent = selectSidebarChildrenByParentIdentity(state, runtimeStatuses)
   const now = Date.now()
   const activeWorktreeId =
-    state.activeView === 'tasks' || state.activeView === 'activity'
+    state.activeView === 'tasks'
       ? null
       : getActiveSidebarWorkspaceId(state.activeWorkspaceKey, state.activeWorktreeId)
   const active = {

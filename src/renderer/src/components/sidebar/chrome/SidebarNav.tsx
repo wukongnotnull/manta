@@ -1,3 +1,4 @@
+import { selectVisibleAppView, visibleAppViewKeys } from '@/lib/workspace/visible-app-view'
 import { DevelopmentPageBadge } from '@/components/rail-page/DevelopmentPageBadge'
 import React from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
@@ -10,7 +11,7 @@ import {
   MagnifyingGlass as Search
 } from '@phosphor-icons/react'
 import { useTranslation } from 'react-i18next'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { useEffectiveLaunchSurface } from '@/components/new-session/launch-surface-hooks'
 import { cn } from '@/lib/class-names'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
@@ -97,7 +98,7 @@ const SidebarNav = React.memo(function SidebarNav({
   const openPluginsPage = appStoreActions.openPluginsPage
   const openModal = appStoreActions.openModal
   const updateSettings = appStoreActions.updateSettings
-  const activeView = useAppStoreKey('activeView')
+  const activeView = useAppStoreFields(visibleAppViewKeys, selectVisibleAppView)
   const showAgentDashboardButton = useAppStoreKey('settings', (settings) =>
     shouldShowAgentDashboardButton(settings)
   )

@@ -5,7 +5,6 @@ import { ContextualTourOverlay } from '@/components/contextual-tours/ContextualT
 import { Button } from '@/components/ui/button'
 import SidebarHeader from '../../chrome/SidebarHeader'
 import { useAppStore } from '@/store'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { ProjectsCollapseAllButton } from './ProjectsCollapseAllButton'
 import { useProjectsCollapseAllAnnouncement } from './use-projects-collapse-all-announcement'
 import { useProjectsCollapseShortcut } from './use-projects-collapse-shortcut'
@@ -19,12 +18,11 @@ function CollapseControl() {
 
 function AnnouncedProjects() {
   const [target, setTarget] = useState<HTMLDivElement | null>(null)
-  const sidebarBody = useAppStoreKey('sidebarBody')
   const announceProjectCollapse = useProjectsCollapseAllAnnouncement(Boolean(target))
   return (
     <div className="h-80 w-80 bg-worktree-sidebar">
       <SidebarHeader onWorkspaceBoardMenuOpenChange={() => {}} projectsCollapseTarget={setTarget} />
-      {target && sidebarBody !== 'agents' ? createPortal(<CollapseControl />, target) : null}
+      {target ? createPortal(<CollapseControl />, target) : null}
       <Button
         variant="ghost"
         className="w-full justify-start"
@@ -46,8 +44,7 @@ export const announcement = defineFixture({
   store: {
     persistedUIReady: true,
     contextualToursAutoEligible: false,
-    groupBy: 'repo',
-    sidebarBody: 'workspaces'
+    groupBy: 'repo'
   },
   render: () => <AnnouncedProjects />,
   interact: (frame) => frame.querySelector<HTMLButtonElement>('[data-fixture-project]')?.click()

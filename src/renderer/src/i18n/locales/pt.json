@@ -8971,7 +8971,7 @@
             "title": "Suspender agentes ociosos",
             "toggleLabel": "Alternar suspensão do agente"
           },
-          "ca2219fe5e": "Mostre um mascote no canto inferior direito. Use o menu do mascote na barra de status para trocá-lo, enviar uma imagem ou ocultá-lo.",
+          "ca2219fe5e": "Mostre um mascote no canto inferior direito.",
           "dd6f0a1d45": "Bichinho",
           "0e89a574ae": "Bichinho animado flutuante no canto inferior direito.",
           "nativeChat": {
@@ -22130,7 +22130,7 @@
         "68b235d264": "Reiniciar para Atualizar",
         "6714206e5a": "O Orca v{{value0}} foi baixado. Reinicie quando estiver pronto.",
         "93794ea932": "O Orca v{{value0}} está sendo baixado.",
-        "8acbdd3961": "Minimizar para a barra de status",
+        "8acbdd3961": "Minimizar",
         "17412483da": "Pronto para Instalar",
         "47126bcf57": "Baixar Manualmente",
         "3553a8672f": "Detalhes",

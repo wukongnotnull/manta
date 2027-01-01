@@ -127,7 +127,6 @@ it('defers never-viewed restored tabs with gone PTYs and skips unchanged retaine
       // Mirror deriveActiveSurfaceForWorktree: activeTabId / rememberedActiveTabId still point to
       // the hidden terminal tab even while the workspace's active unified tab is a chat tab.
       const immediateTabIds = collectImmediateActivationTerminalTabIds({
-        worktreeId,
         worktreeTabs: [tab],
         worktreeGroups: [{ activeTabId: `chat-tab-${i}` }],
         unifiedTabs: [
@@ -137,7 +136,6 @@ it('defers never-viewed restored tabs with gone PTYs and skips unchanged retaine
         currentActiveTabId: tabId,
         rememberedActiveTabId: tabId,
         currentActiveTabType: 'agent-session',
-        activityTerminalPortals: [],
         pendingStartupByTabId: state.pendingStartupByTabId
       })
       const isDeferrable = !immediateTabIds.has(tabId) && isUnboundRestoredTerminalTab(tab, state)
@@ -193,7 +191,6 @@ it('defers never-viewed restored tabs with gone PTYs and skips unchanged retaine
     bucketReads = 0
     for (const emptyWorktreeId of ['wt-empty-a', 'wt-empty-b']) {
       const immediateTabIds = collectImmediateActivationTerminalTabIds({
-        worktreeId: emptyWorktreeId,
         worktreeTabs: [],
         worktreeGroups: [{ activeTabId: `chat-${emptyWorktreeId}` }],
         unifiedTabs: [
@@ -202,7 +199,6 @@ it('defers never-viewed restored tabs with gone PTYs and skips unchanged retaine
         currentActiveTabId: null,
         rememberedActiveTabId: null,
         currentActiveTabType: 'agent-session',
-        activityTerminalPortals: [],
         pendingStartupByTabId: state.pendingStartupByTabId
       })
       planColdActivationTabDeferral({
@@ -283,7 +279,6 @@ it('defers never-viewed restored tabs with gone PTYs and skips unchanged retaine
 
     // First view of a deferred tab (switching the group's active unified tab to the terminal) admits it immediately.
     const firstViewImmediate = collectImmediateActivationTerminalTabIds({
-      worktreeId: 'wt-0',
       worktreeTabs: [{ id: 'tab-0' }],
       worktreeGroups: [{ activeTabId: 'term-unified-0' }],
       unifiedTabs: [
@@ -293,7 +288,6 @@ it('defers never-viewed restored tabs with gone PTYs and skips unchanged retaine
       currentActiveTabId: 'tab-0',
       rememberedActiveTabId: 'tab-0',
       currentActiveTabType: 'terminal',
-      activityTerminalPortals: [],
       pendingStartupByTabId: state.pendingStartupByTabId
     })
     revealActivationDeferredTabs({

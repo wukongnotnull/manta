@@ -38,7 +38,6 @@ export function TerminalSplitWorkspaceSurfaces({
     activationDeferredMountTabIdsByWorktreeRef,
     activeGroupIdByWorktree,
     activeView,
-    activityTerminalPortals,
     anyMountedWorktreeHasLayout,
     backgroundMountTabIdsByWorktreeRef,
     probeHoldsByWorktreeRef,
@@ -151,7 +150,6 @@ export function TerminalSplitWorkspaceSurfaces({
                 }
                 shouldColdParkTerminalPanes={shouldColdParkTerminalPanes}
                 isForceParked={forceParkedTerminalWorktreeIds.has(workspace.id)}
-                activityTerminalPortals={activityTerminalPortals}
                 backgroundMountTabIds={terminalViewMountTabIds(
                   probeHoldsByWorktreeRef.current,
                   backgroundMountTabIdsByWorktreeRef.current,

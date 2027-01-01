@@ -8,14 +8,9 @@ import {
   getStructuredAgentSessionTabs,
   type StructuredTab
 } from '@/components/native-chat/session/status/structured-agent-session-tabs'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { getIndexedRepoMap } from '@/store/repos/repository-catalog-index'
 import { getIndexedWorktreeMap } from '@/store/slices/worktrees/listing/worktree-catalog-index'
 import type { AppState } from '@/store/types'
-import {
-  getSettingsFocusedExecutionHostId,
-  type ExecutionHostId
-} from '../../../../../shared/execution-host/execution-host'
 import { advanceActivityTabs, type ActivityTabProjection } from '../events/activity-tab-projection'
 import {
   selectDetectedWorktreesByRepo,
@@ -51,16 +46,6 @@ export type AllAgentPaneThreadsStoreData = Pick<
   worktreeMap: ReturnType<typeof getIndexedWorktreeMap>
   repoMap: ReturnType<typeof getIndexedRepoMap>
   generatedTitlesEnabled: boolean
-}
-
-export type AgentPaneThreadsStoreData = AllAgentPaneThreadsStoreData & {
-  /** Focused-host fallback for hostless worktrees, shared by the scope filter and the row actions. */
-  defaultHostId: ExecutionHostId
-}
-
-/** Focused-host fallback for the scope filter and row actions; the unscoped list never reads it. */
-export function useAgentPaneThreadsDefaultHostId(): ExecutionHostId {
-  return useAppStoreKey('settings', (settings) => getSettingsFocusedExecutionHostId(settings))
 }
 
 // Window-wide so every consumer passes the same tab identities to the shared Activity projection.

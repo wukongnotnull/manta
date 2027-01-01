@@ -11,7 +11,6 @@ import { useAppStore } from '@/store/index'
 export type TerminalWorktreeParkingDebugVerdict = {
   worktreeId: string
   forceParked: boolean
-  hasActivityTerminalPortal: boolean
   hasPendingSpawnWork: boolean
   hiddenSinceMs: number | null
   isVisible: boolean

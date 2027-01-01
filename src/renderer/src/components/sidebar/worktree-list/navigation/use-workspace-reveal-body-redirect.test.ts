@@ -21,7 +21,7 @@ const project = { section: 'projects', worktreeId: 'same', executionHostId: 'loc
 
 function holdRequest(request: () => void, initial: SidebarRevealTarget = project) {
   let target = initial
-  const { result } = renderHook(() => useHeldWorkspaceRevealRequest('projects', () => target))
+  const { result } = renderHook(() => useHeldWorkspaceRevealRequest(true, () => target))
   request()
   return {
     select(next: SidebarRevealTarget) {

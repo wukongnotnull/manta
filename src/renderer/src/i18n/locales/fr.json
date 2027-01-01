@@ -5742,7 +5742,7 @@
         "68b235d264": "Redémarrer pour mettre à jour",
         "6714206e5a": "Orca v{{value0}} est téléchargée. Redémarrez quand vous êtes prêt.",
         "93794ea932": "Orca v{{value0}} est en cours de téléchargement.",
-        "8acbdd3961": "Réduire dans la barre d'état",
+        "8acbdd3961": "Réduire",
         "17412483da": "Prêt à installer",
         "47126bcf57": "Télécharger manuellement",
         "3553a8672f": "Dernière erreur",
@@ -10837,7 +10837,7 @@
             "title": "Mettre les agents inactifs en veille",
             "toggleLabel": "Activer la mise en veille des agents"
           },
-          "ca2219fe5e": "Affichez un compagnon en bas à droite. Utilisez son menu dans la barre d’état pour le changer, importer une image ou le masquer.",
+          "ca2219fe5e": "Affichez un compagnon en bas à droite.",
           "dd6f0a1d45": "Compagnon",
           "0e89a574ae": "Compagnon animé flottant dans le coin inférieur droit.",
           "nativeChat": {

@@ -6098,7 +6098,7 @@
         "68b235d264": "Güncellemek için Yeniden Başlat",
         "6714206e5a": "Orca v{{value0}} indirildi. Hazır olduğunuzda yeniden başlatın.",
         "93794ea932": "Orca v{{value0}} indiriliyor.",
-        "8acbdd3961": "Durum çubuğuna küçült",
+        "8acbdd3961": "Küçült",
         "17412483da": "Kuruluma Hazır",
         "47126bcf57": "Elle İndir",
         "3553a8672f": "Ayrıntılar",
@@ -11074,7 +11074,7 @@
             "title": "Boştaki ajanları uyut",
             "toggleLabel": "Ajan uykusunu aç/kapat"
           },
-          "ca2219fe5e": "Sağ altta bir evcil hayvan gösterin. Değiştirmek, görsel yüklemek veya gizlemek için durum çubuğundaki evcil hayvan menüsünü kullanın.",
+          "ca2219fe5e": "Sağ altta bir evcil hayvan gösterin.",
           "dd6f0a1d45": "Evcil Hayvan",
           "0e89a574ae": "Sağ alt köşede yüzen animasyonlu evcil hayvan.",
           "nativeChat": {

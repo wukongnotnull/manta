@@ -11,7 +11,6 @@ const RIGHT_SIDEBAR_SUPPRESSED_VIEWS = new Set<ActiveView>([
   'new-session',
   'settings',
   'tasks',
-  'activity',
   'automations',
   'space',
   'skills',

@@ -126,7 +126,7 @@ export function UpdateErrorCardContent({
           aria-label={
             closeKind === 'dismiss'
               ? t('auto.components.UpdateCard.a726967bd3', 'Dismiss')
-              : t('auto.components.UpdateCard.8acbdd3961', 'Minimize to status bar')
+              : t('auto.components.UpdateCard.8acbdd3961', 'Minimize')
           }
         >
           {closeKind === 'dismiss' ? <X className="size-3.5" /> : <Minus className="size-3.5" />}

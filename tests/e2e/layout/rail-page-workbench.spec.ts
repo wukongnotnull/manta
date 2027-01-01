@@ -731,7 +731,6 @@ test('The floating terminal and editor keep Find when Tasks is open', async ({ o
   await orcaPage.evaluate(() =>
     window.__store!.getState().updateSettings({
       floatingTerminalEnabled: true,
-      floatingTerminalTriggerLocation: 'floating-button',
       defaultTaskSource: 'github'
     })
   )

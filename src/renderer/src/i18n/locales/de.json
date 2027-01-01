@@ -6098,7 +6098,7 @@
         "68b235d264": "Zum Aktualisieren neu starten",
         "6714206e5a": "Orca v{{value0}} wurde heruntergeladen. Bei Gelegenheit neu starten.",
         "93794ea932": "Orca v{{value0}} wird heruntergeladen.",
-        "8acbdd3961": "In die Statusleiste minimieren",
+        "8acbdd3961": "Minimieren",
         "17412483da": "Bereit zur Installation",
         "47126bcf57": "Manuell herunterladen",
         "3553a8672f": "Details",
@@ -11068,7 +11068,7 @@
             "title": "Inaktive Agenten in den Ruhezustand versetzen",
             "toggleLabel": "Agenten-Ruhezustand umschalten"
           },
-          "ca2219fe5e": "Ein Haustier unten rechts anzeigen. Im Haustiermenü der Statusleiste ändern, ein Bild hochladen oder es ausblenden.",
+          "ca2219fe5e": "Ein Haustier unten rechts anzeigen.",
           "dd6f0a1d45": "Haustier",
           "0e89a574ae": "Schwebendes animiertes Haustier unten rechts.",
           "nativeChat": {

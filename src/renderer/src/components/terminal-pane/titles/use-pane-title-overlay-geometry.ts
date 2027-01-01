@@ -38,7 +38,6 @@ function readOverlayLayerOrigin(root: HTMLElement): { left: number; top: number 
 export function usePaneTitleOverlayGeometry({
   containerRef,
   expandedPaneId,
-  isolatedPaneKey,
   isVisible,
   managerRef,
   terminalManager,
@@ -53,7 +52,6 @@ export function usePaneTitleOverlayGeometry({
   TerminalPaneMountedController,
   | 'containerRef'
   | 'expandedPaneId'
-  | 'isolatedPaneKey'
   | 'isVisible'
   | 'managerRef'
   | 'terminalManager'
@@ -127,7 +125,6 @@ export function usePaneTitleOverlayGeometry({
     }
   }, [
     expandedPaneId,
-    isolatedPaneKey,
     isVisible,
     paneCount,
     paneLayoutRevision,

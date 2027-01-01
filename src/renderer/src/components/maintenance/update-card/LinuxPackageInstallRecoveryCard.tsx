@@ -171,7 +171,7 @@ export function LinuxPackageInstallRecoveryCard({
           size="icon"
           className="shrink-0 min-w-[44px] min-h-[44px] -m-2"
           onClick={onClose}
-          aria-label={t('auto.components.UpdateCard.8acbdd3961', 'Minimize to status bar')}
+          aria-label={t('auto.components.UpdateCard.8acbdd3961', 'Minimize')}
         >
           <Minus className="size-3.5" />
         </Button>

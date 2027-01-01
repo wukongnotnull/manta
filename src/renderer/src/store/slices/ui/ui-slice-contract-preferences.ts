@@ -3,10 +3,6 @@ import type { StatusBarUsageFormat } from '../../../../../shared/status-bar/stat
 import type { PersistedUIState } from '../../../../../shared/orca-profiles/persisted-ui-state-types'
 import type { BrowserDevToolsDockLayout } from '../../../../../shared/browser/devtools/browser-devtools-dock'
 import type {
-  ActivityGroupBy,
-  ThreadReadFilter
-} from '../../../../../shared/agent-status/presentation/agents-view-thread-filters'
-import type {
   AgentActivityDisplayMode,
   ManualRepoOrderEntry,
   ProjectOrderBy,
@@ -34,9 +30,6 @@ import type { BotItemActivityMark } from '../../../../../shared/bots/bot-item-ac
 
 export type UISlicePreferences = {
   gitGraphFiltersByWorktree?: PersistedUIState['gitGraphFiltersByWorktree']
-  /** Which list the sidebar body shows. Navigator-only; does not change the active view. */
-  sidebarBody: 'workspaces' | 'agents'
-  setSidebarBody: (body: UISlicePreferences['sidebarBody']) => void
   groupBy: 'none' | 'workspace-status' | 'repo' | 'pr-status' | 'date'
   setGroupBy: (g: UISlicePreferences['groupBy']) => void
   sortBy: 'name' | 'smart' | 'recent' | 'created' | 'repo' | 'manual'
@@ -102,28 +95,9 @@ export type UISlicePreferences = {
   toggleWorktreeNotificationsMuted: (worktreeId: string) => void
   filterRepoIds: readonly string[]
   setFilterRepoIds: (ids: readonly string[]) => void
-  /** Agents-view scope filters, independent from workspace navigation filters. */
+  /** Keep saved host filters consistent for older paired clients. */
   agentsVisibleHostIds: VisibleWorkspaceHostIds
   setAgentsVisibleHostIds: (ids: VisibleWorkspaceHostIds) => void
-  agentsFilterRepoIds: readonly string[]
-  setAgentsFilterRepoIds: (ids: readonly string[]) => void
-  agentsHideWorkspacesFromOtherDevices: boolean
-  setAgentsHideWorkspacesFromOtherDevices: (v: boolean) => void
-  agentsHideAutomationGeneratedWorkspaces: boolean
-  setAgentsHideAutomationGeneratedWorkspaces: (v: boolean) => void
-  agentsHideCliCreatedWorkspaces: boolean
-  setAgentsHideCliCreatedWorkspaces: (v: boolean) => void
-  agentsShowChildAgents: boolean
-  setAgentsShowChildAgents: (v: boolean) => void
-  agentsCompactMode: boolean
-  setAgentsCompactMode: (v: boolean) => void
-  agentsShowSearch: boolean
-  setAgentsShowSearch: (v: boolean) => void
-  agentsReadFilter: ThreadReadFilter
-  setAgentsReadFilter: (v: ThreadReadFilter) => void
-  agentsGroupBy: ActivityGroupBy
-  setAgentsGroupBy: (v: ActivityGroupBy) => void
-  /** Activity inbox status filter; kept while Activity is closed so reopening it shows the same filter. */
   collapsedGroups: Set<string>
   toggleCollapsedGroup: (key: string) => void
   setCollapsedGroups: (keys: Set<string>) => void
@@ -158,7 +132,6 @@ export type UISlicePreferences = {
   statusBarItems: StatusBarItem[]
   toggleStatusBarItem: (item: StatusBarItem) => void
   statusBarVisible: boolean
-  setStatusBarVisible: (v: boolean) => void
   usagePercentageDisplay: UsagePercentageDisplay
   setUsagePercentageDisplay: (display: UsagePercentageDisplay) => void
   statusBarUsageMode: StatusBarUsageMode

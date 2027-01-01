@@ -26,13 +26,11 @@ import type { VirtualizedScrollAnchor } from '@/lib/list-interaction/virtualized
 import { useSidebarProjectDrop } from './project-admission/drop/useSidebarProjectDrop'
 import { SidebarProjectDropOverlay } from './project-admission/drop/SidebarProjectDropOverlay'
 import { useWorkspaceBoardPanel } from './workspace-board/surface/useWorkspaceBoardPanel'
-import { useWorkspaceRevealBodyRedirect } from './worktree-list/navigation/use-workspace-reveal-body-redirect'
 import { useSidebarBotsShown } from './worktree-list/navigation/sidebar-keyboard-cycle-state'
 import { resolveLeftSidebarStyleVariables } from '@/app-shell/appearance/left-sidebar-appearance'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
 import { LoadingMarker, SidebarLoadingBoundary, SidebarLoadingStatus } from './SidebarLoadingStatus'
-import { SidebarActivityBody } from './sidebar-activity-body'
 import { LocalGitToolchainScanBanner } from '../repo/toolchain/LocalGitToolchainScanBanner'
 import { SeveredTerminalDaemonBanner } from '../maintenance/terminal-daemon/SeveredTerminalDaemonBanner'
 import { StalledTerminalDaemonBanner } from '../maintenance/terminal-daemon/StalledTerminalDaemonBanner'
@@ -92,17 +90,11 @@ function Sidebar({
   const tabWindow = isTabWindow()
   const workspaceScoped = isSingleWorkspaceWindow()
   const setScoped = projectScoped || botScoped || workspaceScoped
-  const sidebarBody = useAppStoreKey('sidebarBody', (s) =>
-    setScoped ? 'workspaces' : (s ?? 'workspaces')
-  )
   const showAgentDashboard = !setScoped && settings?.experimentalAgentDashboardPopout === true
   // Manta keeps the Workspace board entry point off; Bots lives in the compact nav button.
   const workspaceBoardAvailable = false
 
   const agentDashboardDrawerOpen = useAppStoreKey('agentDashboardDrawerOpen')
-  const agentReadFilter = useAppStoreKey('agentsReadFilter')
-  const agentGroupBy = useAppStoreKey('agentsGroupBy')
-  const [agentQuery, setAgentQuery] = React.useState('')
   const [expandedSection, setExpandedSection] = React.useState<'none' | 'sessions' | 'bots'>('none')
   const effectiveSessionsExpanded = !setScoped && expandedSection === 'sessions'
   const effectiveBotsExpanded = !setScoped && expandedSection === 'bots'
@@ -115,10 +107,7 @@ function Sidebar({
     () => setExpandedSection((prev) => (prev === 'bots' ? 'none' : 'bots')),
     []
   )
-  const [agentOptionsTarget, setAgentOptionsTarget] = React.useState<HTMLDivElement | null>(null)
   const [collapseTarget, setCollapseTarget] = React.useState<HTMLDivElement | null>(null)
-  const agentsScrollTopRef = React.useRef(0)
-  const statusBarVisible = useAppStoreKey('statusBarVisible')
   const leftSidebarStyle = useMemo(() => resolveLeftSidebarStyleVariables(settings), [settings])
   const { dropOwnerRef, dropHandlers, affordance } = useSidebarProjectDrop()
   const {
@@ -170,7 +159,6 @@ function Sidebar({
   const drawerCoversSeam =
     workspaceBoardRenderedOpen || (showAgentDashboard && agentDashboardDrawerOpen)
 
-  useWorkspaceRevealBodyRedirect(sidebarOpen && sidebarBody === 'agents')
   const projectsFirst = useAppStoreKey('sidebarProjectsFirst')
   const sidebarSectionDragSensors = useSidebarSectionDragSensors()
   const botsShown = useSidebarBotsShown(setScoped)
@@ -199,7 +187,7 @@ function Sidebar({
         projectsFirst={projectsFirst}
         expanded={effectiveBotsExpanded}
       >
-        <SidebarLoadingBoundary section="bots">
+        <SidebarLoadingBoundary>
           <MainSidebarBotsSection.WithFallback
             recoveryEnabled={sidebarRenderedOpen}
             sidebarOpen={sidebarRenderedOpen}
@@ -216,7 +204,6 @@ function Sidebar({
     <React.Fragment key="projects">
       <SidebarHeader
         onWorkspaceBoardMenuOpenChange={setWorkspaceBoardMenuOpen}
-        activityOptionsTarget={setAgentOptionsTarget}
         collapsible={botsShown && !effectiveSessionsExpanded}
         reorderable={botsShown && !effectiveSessionsExpanded}
         projectsCollapseTarget={setCollapseTarget}
@@ -230,53 +217,36 @@ function Sidebar({
           <StalledTerminalDaemonBanner />
         </>
       )}
-      {projectScoped ? null : (
-        <SidebarActivityBody
-          active={sidebarBody === 'agents'}
-          readFilter={agentReadFilter}
-          setReadFilter={appStoreActions.setAgentsReadFilter}
-          groupBy={agentGroupBy}
-          setGroupBy={appStoreActions.setAgentsGroupBy}
-          query={agentQuery}
-          setQuery={setAgentQuery}
-          optionsTarget={agentOptionsTarget}
-          scrollTopRef={agentsScrollTopRef}
-        />
-      )}
-      {sidebarBody !== 'agents' && (
+      {effectiveProjectsCollapsed ? null : (
         <>
-          {effectiveProjectsCollapsed ? null : (
-            <>
-              <LocalGitToolchainScanBanner />
-              <WslSidebarAskSlot />
-              <WorktreeCardsIntroNotice />
-            </>
-          )}
-          <SidebarProjectsListSlot
-            botsShown={botsShown && !effectiveSessionsExpanded}
-            collapsed={effectiveProjectsCollapsed}
-          >
-            <WorktreeListGate
-              visible={sidebarRenderedOpen && !effectiveProjectsCollapsed}
-              scrollOffsetRef={worktreeScrollOffsetRef}
-              scrollAnchorRef={worktreeScrollAnchorRef}
-              workspaceBoardOpen={workspaceBoardOpen}
-              onWorktreeCardClick={closeWorkspaceBoard}
-              // Omitted callbacks fall back to the no-op that turns the drag-to-board preview off.
-              {...(workspaceBoardAvailable
-                ? {
-                    onWorkspaceBoardDragPreviewStart: previewWorkspaceBoardFromDrag,
-                    onWorkspaceBoardDragPreviewCommit: solidifyWorkspaceBoardFromDrag,
-                    onWorkspaceBoardDragPreviewCancel: cancelWorkspaceBoardDragPreview
-                  }
-                : {})}
-              projectsCollapseTarget={collapseTarget}
-            />
-          </SidebarProjectsListSlot>
-          {effectiveProjectsCollapsed || projectScoped ? null : <WslMovedProjectsSection />}
-          {effectiveProjectsCollapsed || projectScoped ? null : <HiddenProjectsSection />}
+          <LocalGitToolchainScanBanner />
+          <WslSidebarAskSlot />
+          <WorktreeCardsIntroNotice />
         </>
       )}
+      <SidebarProjectsListSlot
+        botsShown={botsShown && !effectiveSessionsExpanded}
+        collapsed={effectiveProjectsCollapsed}
+      >
+        <WorktreeListGate
+          visible={sidebarRenderedOpen && !effectiveProjectsCollapsed}
+          scrollOffsetRef={worktreeScrollOffsetRef}
+          scrollAnchorRef={worktreeScrollAnchorRef}
+          workspaceBoardOpen={workspaceBoardOpen}
+          onWorktreeCardClick={closeWorkspaceBoard}
+          // Omitted callbacks fall back to the no-op that turns the drag-to-board preview off.
+          {...(workspaceBoardAvailable
+            ? {
+                onWorkspaceBoardDragPreviewStart: previewWorkspaceBoardFromDrag,
+                onWorkspaceBoardDragPreviewCommit: solidifyWorkspaceBoardFromDrag,
+                onWorkspaceBoardDragPreviewCancel: cancelWorkspaceBoardDragPreview
+              }
+            : {})}
+          projectsCollapseTarget={collapseTarget}
+        />
+      </SidebarProjectsListSlot>
+      {effectiveProjectsCollapsed || projectScoped ? null : <WslMovedProjectsSection />}
+      {effectiveProjectsCollapsed || projectScoped ? null : <HiddenProjectsSection />}
     </React.Fragment>
   )
   const sections = projectsFirst ? [projectsSection, botsSection] : [botsSection, projectsSection]
@@ -377,7 +347,6 @@ function Sidebar({
           <SidebarResizeSeam
             drawerCoversSeam={drawerCoversSeam}
             isResizing={isResizing}
-            statusBarVisible={statusBarVisible}
             onResizeStart={onResizeStart}
           />
         )}
@@ -388,7 +357,6 @@ function Sidebar({
         <WorkspaceKanbanDrawer
           leftSidebarStyle={leftSidebarStyle}
           open={workspaceBoardRenderedOpen}
-          statusBarVisible={statusBarVisible}
           dragPreview={workspaceBoardDragPreviewOpen}
           preserveOpenForMenu={workspaceBoardMenuOpen}
           onOpenChange={handleWorkspaceBoardOpenChange}
@@ -402,7 +370,6 @@ function Sidebar({
           workspaceBoardOpen={workspaceBoardOpen}
           closeWorkspaceBoard={closeWorkspaceBoard}
           leftSidebarStyle={leftSidebarStyle}
-          statusBarVisible={statusBarVisible}
         />
       ) : null}
     </TooltipProvider>

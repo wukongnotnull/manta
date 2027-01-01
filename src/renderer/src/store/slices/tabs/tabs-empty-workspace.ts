@@ -2,7 +2,7 @@ import type { AppState } from '../../types'
 import { workspaceEditorFiles } from '../editor/tabs/workspace-editor-files'
 import { hasSplitLandingGroup } from './split-landing-groups'
 
-// Last user-close lands on welcome; failed-create cleanup preserves selection.
+// Closing the last tab returns to the session composer. Failed creation preserves selection.
 type LandingState = Pick<
   AppState,
   | 'activeWorktreeId'

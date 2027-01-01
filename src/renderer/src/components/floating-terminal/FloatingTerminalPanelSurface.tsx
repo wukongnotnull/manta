@@ -12,7 +12,6 @@ import { FloatingTerminalWindowControls } from './FloatingTerminalWindowControls
 import type { useFloatingTerminalPanelController } from './use-floating-terminal-panel-controller'
 import type { Translate } from '@/i18n/use-translate'
 
-const NO_ACTIVITY_TERMINAL_PORTALS: [] = []
 // The w-16 grab area plus up to three icon-xs window controls.
 const WINDOW_CONTROLS_WIDTH = 160
 
@@ -163,7 +162,6 @@ export function renderFloatingTerminalPanelSurface(
                     shouldMeasureHiddenWorktree={false}
                     shouldColdParkTerminalPanes={false}
                     isForceParked={false}
-                    activityTerminalPortals={NO_ACTIVITY_TERMINAL_PORTALS}
                     backgroundMountTabIds={null}
                     activationDeferredMountTabIds={null}
                     mountRetainedBrowserOverlay={true}

@@ -18,28 +18,24 @@ import {
   type SidebarCycleOrigin
 } from './sidebar-section-keyboard-cycle'
 
-/** The workspace card shown as selected, and so where a step starts; full-page Tasks/Activity select none. */
+/** The workspace card shown as selected, and so where a step starts; full-page Tasks selects none. */
 export function selectSidebarCycleOrigin(
   state: Pick<AppState, 'activeView' | 'activeWorkspaceKey' | 'activeWorktreeId'>
 ): string | null {
-  return state.activeView === 'tasks' || state.activeView === 'activity'
+  return state.activeView === 'tasks'
     ? null
     : getActiveSidebarWorkspaceId(state.activeWorkspaceKey, state.activeWorktreeId)
 }
 
 /** The sidebar lists Bots, so Projects can be folded; known before the lazy Bots section mounts. */
 export function selectSidebarBotsShown(
-  state: Pick<AppState, 'sidebarBody' | 'settings' | 'orcaProfileAuthStatus'>
+  state: Pick<AppState, 'settings' | 'orcaProfileAuthStatus'>
 ): boolean {
-  return (
-    !isSecondaryAppWindow() &&
-    (state.sidebarBody ?? 'workspaces') !== 'agents' &&
-    selectBotsEnabled(state)
-  )
+  return !isSecondaryAppWindow() && selectBotsEnabled(state)
 }
 
 export function useSidebarBotsShown(setScoped: boolean): boolean {
-  return useAppStoreFields(['sidebarBody', 'settings', 'orcaProfileAuthStatus'], (s) =>
+  return useAppStoreFields(['settings', 'orcaProfileAuthStatus'], (s) =>
     !setScoped ? selectSidebarBotsShown(s) : false
   )
 }

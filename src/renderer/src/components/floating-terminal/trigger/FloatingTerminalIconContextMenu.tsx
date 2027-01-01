@@ -1,10 +1,5 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
-import {
-  EyeSlash as EyeOff,
-  Layout as PanelBottom,
-  Layout as PanelTop,
-  ArrowCounterClockwise as RotateCcw
-} from '@phosphor-icons/react'
+import { useCallback, useRef, useState } from 'react'
+import { EyeSlash as EyeOff, ArrowCounterClockwise as RotateCcw } from '@phosphor-icons/react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,27 +8,22 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { useAppStore } from '@/store/index'
-import type { FloatingTerminalTriggerLocation } from '../../../../../shared/ui-chrome/ui-chrome-types'
 import { useTranslate } from '@/i18n/use-translate'
-import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { resetFloatingTerminalPanelLayout } from '../geometry/floating-terminal-panel-layout-reset'
 import { appStoreActions } from '@/store/actions'
 
 type FloatingTerminalIconContextMenuProps = {
   children: React.ReactNode
-  currentLocation: FloatingTerminalTriggerLocation
   className?: string
   style?: React.CSSProperties
 }
 
 export function FloatingTerminalIconContextMenu({
   children,
-  currentLocation,
   className,
   style
 }: FloatingTerminalIconContextMenuProps): React.JSX.Element {
   const t = useTranslate()
-  const languageRevision = useUiLanguageRevision()
   const updateSettings = appStoreActions.updateSettings
   const [open, setOpen] = useState(false)
   const [menuPoint, setMenuPoint] = useState({ x: 0, y: 0 })
@@ -47,28 +37,6 @@ export function FloatingTerminalIconContextMenu({
       }
     }
   }, [])
-
-  const moveAction = useMemo(() => {
-    if (currentLocation === 'floating-button') {
-      return {
-        icon: <PanelBottom className="size-3.5" />,
-        label: t(
-          'auto.components.floating.terminal.FloatingTerminalIconContextMenu.0ee79e0674',
-          'Move to Status Bar'
-        ),
-        location: 'status-bar' as const
-      }
-    }
-    return {
-      icon: <PanelTop className="size-3.5" />,
-      label: t(
-        'auto.components.floating.terminal.FloatingTerminalIconContextMenu.763f5fa2c1',
-        'Move to Floating Button'
-      ),
-      location: 'floating-button' as const
-    }
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- translate() reads the UI language implicitly.
-  }, [currentLocation, languageRevision, t])
 
   return (
     <>
@@ -107,15 +75,6 @@ export function FloatingTerminalIconContextMenu({
           />
         </DropdownMenuTrigger>
         <DropdownMenuContent sideOffset={0} align="start">
-          <DropdownMenuItem
-            className="whitespace-nowrap"
-            onSelect={() => {
-              void updateSettings({ floatingTerminalTriggerLocation: moveAction.location })
-            }}
-          >
-            {moveAction.icon}
-            {moveAction.label}
-          </DropdownMenuItem>
           <DropdownMenuItem
             className="whitespace-nowrap"
             onSelect={resetFloatingTerminalPanelLayout}

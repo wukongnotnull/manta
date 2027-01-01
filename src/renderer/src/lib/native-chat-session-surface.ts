@@ -1,3 +1,4 @@
+import { selectVisibleAppView } from '@/lib/workspace/visible-app-view'
 import type { AppState } from '@/store/types'
 import type { Tab } from '../../../shared/workspace-layout/tab-groups/tab-types'
 import { isStructuredTab } from '../../../shared/agent-session/view/structured-agent-session-tab'
@@ -39,7 +40,7 @@ export function selectFocusedTerminalTab(
 /** Session and new-session pages (chat and terminal sessions), where the dock panel replaces the right sidebar. */
 export function isNativeChatSessionSurface(state: AppState): boolean {
   return (
-    state.activeView === 'new-session' ||
+    selectVisibleAppView(state) === 'new-session' ||
     (state.activeView === 'terminal' &&
       (selectFocusedChatTab(state, state.activeWorktreeId) !== null ||
         selectFocusedTerminalTab(state, state.activeWorktreeId) !== null))

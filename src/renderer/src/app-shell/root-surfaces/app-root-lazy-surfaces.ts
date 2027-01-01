@@ -8,9 +8,6 @@ export const WorkspaceCleanupDialog = lazy(
 export const DeleteOldOrcaChatsDialog = lazy(
   () => import('../../components/perf-notices/DeleteOldOrcaChatsDialog')
 )
-export const StatusBar = lazy(() =>
-  import('../../components/status-bar/StatusBar').then((module) => ({ default: module.StatusBar }))
-)
 export const FeatureWallModal = lazy(() => import('../../components/feature-wall/FeatureWallModal'))
 export const FeatureTipsModal = lazy(() => import('../../components/feature-tips/FeatureTipsModal'))
 export const AddRepoDialog = lazy(

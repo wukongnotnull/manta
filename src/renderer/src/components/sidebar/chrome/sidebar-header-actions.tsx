@@ -136,29 +136,20 @@ function QuickStatusSortButton({
 
 export function SidebarHeaderActions({
   onWorkspaceBoardMenuOpenChange,
-  agentsViewActive = false,
-  activityOptionsTarget,
   projectScoped = false,
   windowScoped = false
 }: {
   onWorkspaceBoardMenuOpenChange: (open: boolean) => void
-  agentsViewActive?: boolean
-  activityOptionsTarget?: React.Ref<HTMLDivElement>
   projectScoped?: boolean
   windowScoped?: boolean
 }): React.JSX.Element {
   return (
     <div className="flex shrink-0 items-center gap-1" data-sidebar-header-actions="">
-      {agentsViewActive ? null : (
-        <>
-          <SidebarGroupAndSortMenu
-            preserveWorkspaceBoardOpen
-            onMenuOpenChange={onWorkspaceBoardMenuOpenChange}
-          />
-          <QuickStatusSortButton preserveWorkspaceBoardOpen />
-        </>
-      )}
-      <div ref={activityOptionsTarget} className="flex size-6 shrink-0 items-center empty:hidden" />
+      <SidebarGroupAndSortMenu
+        preserveWorkspaceBoardOpen
+        onMenuOpenChange={onWorkspaceBoardMenuOpenChange}
+      />
+      <QuickStatusSortButton preserveWorkspaceBoardOpen />
       {/* Scoped windows need their create affordance; the main sidebar keeps Manta's layout. */}
       {projectScoped || windowScoped ? (
         <NewWorkspaceButton

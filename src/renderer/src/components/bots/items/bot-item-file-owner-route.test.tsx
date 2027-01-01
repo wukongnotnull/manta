@@ -70,7 +70,7 @@ beforeEach(() => {
   ownership()
   useAppStore.setState({
     openFileForLink,
-    activeView: 'activity',
+    activeView: 'new-session',
     folderWorkspaces: [
       makeFolderWorkspace({ id: 'fw-cos', name: 'Home', folderPath: '/home/bot' }),
       makeFolderWorkspace({ id: 'other', name: 'Other', folderPath: '/other' })
@@ -93,7 +93,7 @@ it.each(['other window', 'owned', 'tab share', 'visible workspace', 'system'])(
     ownership(scenario === 'owned' ? 'folder:other' : home, scenario === 'tab share')
     const visible = scenario === 'visible workspace'
     useAppStore.setState({
-      activeView: visible ? 'terminal' : 'activity',
+      activeView: visible ? 'terminal' : 'new-session',
       activeWorktreeId: visible ? 'folder:other' : null,
       settings: createGlobalSettingsFixture({
         terminalLinkClickBehavior: 'open',
@@ -155,7 +155,7 @@ it('routes image actions from the visible workspace or the remote bot home', asy
   expect(local).toHaveBeenCalledWith(url, expect.objectContaining({ worktreeId: 'folder:other' }))
   expect(openBot).not.toHaveBeenCalled()
 
-  useAppStore.setState({ activeView: 'activity' })
+  useAppStore.setState({ activeView: 'new-session' })
   await nativeChatLinkActions(url, context)?.primary.run()
   expect(openBot).toHaveBeenCalledExactlyOnceWith({
     botId: fixtureCos.id,

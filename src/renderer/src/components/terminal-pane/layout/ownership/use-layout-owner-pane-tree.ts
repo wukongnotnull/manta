@@ -57,7 +57,6 @@ export function useLayoutOwnerPaneTree(controller: TerminalPaneMountedController
   const {
     closePaneLocally,
     expandedPaneIdRef,
-    isolatedPaneKey,
     managerRef,
     paneTransportsRef,
     setTabLayout,
@@ -77,7 +76,7 @@ export function useLayoutOwnerPaneTree(controller: TerminalPaneMountedController
       }),
     [tabId]
   )
-  const zoomed = restoredLayout.expandedLeafId != null || isolatedPaneKey !== null
+  const zoomed = restoredLayout.expandedLeafId != null
   const wasZoomed = useRef(zoomed)
   useEffect(() => {
     // Collapsing writes the window's pre-zoom tree to the store; main's comes back from frames.
@@ -172,10 +171,10 @@ export function useLayoutOwnerPaneTree(controller: TerminalPaneMountedController
         if (!layout) {
           return
         }
-        const nextZoomed = layout.expandedLeafId != null || isolatedPaneKey !== null
+        const nextZoomed = layout.expandedLeafId != null
         reconcileLayout(layout, nextZoomed, redraws)
       }),
-    [isolatedPaneKey, reconcileLayout, redraws, tabId]
+    [reconcileLayout, redraws, tabId]
   )
 
   // Before paint: a pane main's frame adds is drawn in the frame that brought it, not one later.

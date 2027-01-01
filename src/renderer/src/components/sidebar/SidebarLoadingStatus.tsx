@@ -6,18 +6,16 @@ export function SidebarLoadingStatus({
   section,
   delayMs: initialDelayMs
 }: {
-  section: 'activity' | 'workspaces' | 'bots'
+  section: 'workspaces' | 'bots'
   delayMs?: number
 }): React.JSX.Element {
   const t = useTranslate()
   // Startup may finish while the same loading status is still mounted.
   const [delayMs] = useState(initialDelayMs)
   const label =
-    section === 'activity'
-      ? t('sidebar.loadingActivity', 'Loading activity…')
-      : section === 'bots'
-        ? t('sidebar.loadingBots', 'Loading bots…')
-        : t('sidebar.startupWorktreeRefresh.loading', 'Loading workspaces…')
+    section === 'bots'
+      ? t('sidebar.loadingBots', 'Loading bots…')
+      : t('sidebar.startupWorktreeRefresh.loading', 'Loading workspaces…')
   return <DelayedLoadingStatus label={label} delayMs={delayMs} className="mx-3 mb-2 empty:mb-0" />
 }
 
@@ -25,10 +23,8 @@ const LoadingRef = createContext<React.RefCallback<HTMLDivElement> | null>(null)
 
 // Ref detach and attach share a commit, so a handoff between fallbacks keeps the live region mounted.
 export function SidebarLoadingBoundary({
-  section,
   children
 }: {
-  section: 'activity' | 'bots'
   children: React.ReactNode
 }): React.JSX.Element {
   const [pending, setPending] = useState(0)
@@ -41,7 +37,7 @@ export function SidebarLoadingBoundary({
   }, [])
   return (
     <LoadingRef.Provider value={track}>
-      {pending > 0 && <SidebarLoadingStatus section={section} />}
+      {pending > 0 && <SidebarLoadingStatus section="bots" />}
       {children}
     </LoadingRef.Provider>
   )

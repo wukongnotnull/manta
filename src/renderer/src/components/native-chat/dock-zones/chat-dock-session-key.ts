@@ -1,4 +1,5 @@
 import type { workspaceOwnerKeys } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
+import { selectVisibleAppView, type visibleAppViewKeys } from '@/lib/workspace/visible-app-view'
 import type { AppState } from '@/store/types'
 import {
   selectFocusedTab,
@@ -18,8 +19,8 @@ export function terminalSessionDockKey(terminalTabId: string): string {
  */
 export function focusedChatDockSessionKey(
   state: Parameters<typeof selectFocusedTab>[0] &
-    Pick<AppState, 'activeView' | (typeof workspaceOwnerKeys)[number]>,
-  activeView = state.activeView
+    Pick<AppState, (typeof visibleAppViewKeys)[number] | (typeof workspaceOwnerKeys)[number]>,
+  activeView = selectVisibleAppView(state)
 ): string | null {
   if (activeView === 'new-session') {
     return 'new-session'

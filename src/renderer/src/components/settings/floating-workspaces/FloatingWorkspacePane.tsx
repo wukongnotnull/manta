@@ -2,15 +2,10 @@ import { useEffect, useId, useState } from 'react'
 import { FolderOpen } from '@phosphor-icons/react'
 import { floatingWorkspaceUnavailableReason } from '@/components/floating-terminal/workspace/floating-workspace-availability'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import type { FloatingTerminalTriggerLocation } from '../../../../../shared/ui-chrome/ui-chrome-types'
 import { Button } from '../../ui/button'
 import { Input } from '../../ui/input'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
-import {
-  SettingsRow,
-  SettingsSegmentedControl,
-  SettingsSwitchRow
-} from '../form-controls/SettingsFormControls'
+import { SettingsRow, SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import { getFloatingWorkspaceSearchEntries } from './floating-workspace-search'
 import { matchesSettingsSearch } from '../search/settings-search'
 import { useAppStore } from '../../../store/index'
@@ -160,46 +155,6 @@ export function FloatingWorkspacePane({
                 <FolderOpen className="size-4" />
               </Button>
             </div>
-          }
-        />
-
-        <SettingsRow
-          label={t(
-            'auto.components.settings.FloatingWorkspacePane.b9c2a85346',
-            'Toggle button location'
-          )}
-          description={t(
-            'auto.components.settings.FloatingWorkspacePane.3c900e26e5',
-            'The keyboard shortcut works regardless of where the toggle is shown.'
-          )}
-          control={
-            <SettingsSegmentedControl<FloatingTerminalTriggerLocation>
-              ariaLabel={t(
-                'auto.components.settings.FloatingWorkspacePane.b9c2a85346',
-                'Toggle button location'
-              )}
-              value={settings.floatingTerminalTriggerLocation ?? 'floating-button'}
-              onChange={(floatingTerminalTriggerLocation) => {
-                updateSettings({ floatingTerminalTriggerLocation })
-                useAppStore.getState().recordFeatureInteraction('floating-workspace')
-              }}
-              options={[
-                {
-                  value: 'floating-button',
-                  label: t(
-                    'auto.components.settings.FloatingWorkspacePane.73ac917638',
-                    'Floating button'
-                  )
-                },
-                {
-                  value: 'status-bar',
-                  label: t(
-                    'auto.components.settings.FloatingWorkspacePane.dd7eb9270a',
-                    'Status bar'
-                  )
-                }
-              ]}
-            />
           }
         />
       </SearchableSetting>

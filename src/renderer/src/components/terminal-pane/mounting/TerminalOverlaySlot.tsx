@@ -1,5 +1,4 @@
 import { memo, useMemo, useState } from 'react'
-import { createPortal } from 'react-dom'
 import { useAppStore } from '../../../store/index'
 import { isProvenProcessExit } from '../../../../../shared/terminal/pty/lifecycle/terminal-exit-cause'
 import { RetainedPaneHost } from '../../tab-group/retained-pane/RetainedPaneHost'
@@ -8,7 +7,6 @@ import { ChatDockSurface } from '../../native-chat/dock-zones/ChatDockSurface'
 import { terminalSessionDockKey } from '../../native-chat/dock-zones/chat-dock-session-key'
 import { useReserveCollapsedSidebarHeaderSpace } from '../../native-chat/pane/actions/use-reserve-collapsed-sidebar-header-space'
 import { TerminalSessionDockContext } from '../titles/terminal-session-dock-context'
-import type { ActivityTerminalPortalTarget } from '../../activity/terminal-portal/activity-terminal-portal'
 import TerminalPane from '../TerminalPane'
 import type { SchedulePanePrewarm } from '@/lib/pane-manager/terminal-rendering/pane-webgl-prewarm'
 import { closeTerminalTab } from '../../terminal/tab-lifecycle/terminal-tab-actions'
@@ -30,7 +28,6 @@ type TerminalOverlaySlotProps = {
   hasSplitGroups?: boolean
   /** Its group is one of several and not the focused one. */
   unfocusedSplitGroup?: boolean
-  activityTerminalPortal: ActivityTerminalPortalTarget | null
   onFocusOwningGroup: ((groupId: string) => void) | undefined
   consumeSuppressedPtyExit: (ptyId: string) => boolean
   /** Read when a close is requested; the returned reaction runs once it lands. */
@@ -50,7 +47,6 @@ export const TerminalOverlaySlot = memo(function TerminalOverlaySlot({
   hiddenPrewarm = null,
   hasSplitGroups = false,
   unfocusedSplitGroup = false,
-  activityTerminalPortal,
   onFocusOwningGroup,
   consumeSuppressedPtyExit,
   captureEmptiedReaction
@@ -77,18 +73,17 @@ export const TerminalOverlaySlot = memo(function TerminalOverlaySlot({
   }
 
   // Drop with the reveal in one render, or a later lease release re-runs resume and steals focus.
-  const prewarm = isVisible || activityTerminalPortal !== null ? null : hiddenPrewarm
+  const prewarm = isVisible ? null : hiddenPrewarm
   const terminalPane = (
     <TerminalPane
       key={`${terminalTabId}-${terminalGeneration ?? 0}`}
       tabId={terminalTabId}
       worktreeId={worktreeId}
       cwd={startupCwd ?? worktreePath}
-      isActive={isActive || activityTerminalPortal?.active === true}
+      isActive={isActive}
       // Retain TerminalPane outside reparented group subtrees to preserve TUI state; visibility still throttles hidden rendering.
-      isVisible={isVisible || activityTerminalPortal !== null}
-      isWorktreeActive={isWorktreeActive || activityTerminalPortal !== null}
-      isolatedPaneKey={activityTerminalPortal?.paneKey ?? null}
+      isVisible={isVisible}
+      isWorktreeActive={isWorktreeActive}
       measureWhileHidden={prewarm !== null}
       warmRendererWhileHidden={typeof prewarm === 'function' ? prewarm : undefined}
       onPtyExit={(ptyId, exitCode) => {
@@ -116,14 +111,6 @@ export const TerminalOverlaySlot = memo(function TerminalOverlaySlot({
       }}
     />
   )
-
-  if (activityTerminalPortal) {
-    return createPortal(
-      terminalPane,
-      activityTerminalPortal.target,
-      `activity-terminal-${terminalTabId}`
-    )
-  }
 
   return (
     <RetainedPaneHost

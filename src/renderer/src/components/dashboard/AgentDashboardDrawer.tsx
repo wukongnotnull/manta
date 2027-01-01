@@ -16,10 +16,7 @@ import {
   trackWorkspaceBoardBounds,
   workspaceBoardSheetWidth
 } from '../sidebar/workspace-board/surface/workspace-board-sheet-bounds'
-import {
-  STATUS_BAR_RESERVE_HEIGHT,
-  WORKSPACE_TOP_CHROME_HEIGHT
-} from '../../app-shell/chrome/workspace-chrome-metrics'
+import { WORKSPACE_TOP_CHROME_HEIGHT } from '../../app-shell/chrome/workspace-chrome-metrics'
 import { AgentDashboardSettingsMenu } from './settings/AgentDashboardSettingsMenu'
 import { useLiveDashboardSnapshot } from './snapshot/useLiveDashboardSnapshot'
 import { useAgentDashboardTelemetry } from './board/use-agent-dashboard-telemetry'
@@ -94,13 +91,11 @@ function AgentDashboardDrawerBody({
 
 type AgentDashboardDrawerProps = {
   leftSidebarStyle?: React.CSSProperties
-  statusBarVisible: boolean
 }
 
 /** Share the pop-out board in a non-modal sidebar companion sheet, leaving the rest of the app interactive. */
 export function AgentDashboardDrawer({
-  leftSidebarStyle,
-  statusBarVisible
+  leftSidebarStyle
 }: AgentDashboardDrawerProps): React.JSX.Element {
   const t = useTranslate()
   const open = useAppStoreKey('agentDashboardDrawerOpen')
@@ -195,7 +190,6 @@ export function AgentDashboardDrawer({
     sidebarWidth
   })
   // Reserve the same status-row space as App so the portal cannot cover its controls.
-  const drawerBottom = `${statusBarVisible ? STATUS_BAR_RESERVE_HEIGHT : 0}px`
 
   const guardSidebarInteraction = (
     event: CustomEvent<{ originalEvent: PointerEvent | FocusEvent }>
@@ -229,7 +223,7 @@ export function AgentDashboardDrawer({
         className="workspace-kanban-sheet-content bg-worktree-sidebar p-0 sm:max-w-none"
         overlayStyle={{
           top: WORKSPACE_TOP_CHROME_HEIGHT,
-          bottom: drawerBottom,
+          bottom: 0,
           left: drawerLeftCss,
           pointerEvents: 'none'
         }}
@@ -239,7 +233,7 @@ export function AgentDashboardDrawer({
           // expands from the sidebar edge instead of covering the sidebar.
           left: drawerLeftCss,
           top: WORKSPACE_TOP_CHROME_HEIGHT,
-          bottom: drawerBottom,
+          bottom: 0,
           height: 'auto',
           width: workspaceBoardSheetWidth(drawerLeftCss)
         }}

@@ -1,6 +1,7 @@
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { workspaceOwnerKeys } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
 import { useAppStore } from '@/store'
+import { selectVisibleAppView } from '@/lib/workspace/visible-app-view'
 import type { AppState } from '@/store/types'
 import { useAppStoreFieldsWhen } from '@/store/use-app-store-keys'
 import { focusedChatDockSessionKey } from './chat-dock-session-key'
@@ -12,6 +13,8 @@ import {
 const targetFields = [
   ...workspaceOwnerKeys,
   'activeView',
+  'activePendingCreationId',
+  'pendingWorktreeCreations',
   'previousViewBeforePlugins',
   'previousViewBeforeSettings',
   SEAM_WORKSPACE_RECORD_FIELDS[0],
@@ -30,7 +33,12 @@ export function extensionTabSourceView(state: TargetState): AppState['activeView
       view = state.previousViewBeforeSettings
     }
   }
-  return view
+  return selectVisibleAppView({
+    activeView: view,
+    activeWorktreeId: state.activeWorktreeId,
+    activePendingCreationId: state.activePendingCreationId,
+    pendingWorktreeCreations: state.pendingWorktreeCreations
+  })
 }
 
 function targetSession(state: TargetState): string | null {

@@ -200,10 +200,10 @@ export function createWorktreeJumpPaletteWorktreeHandler({
         matches.find((worktree) => worktree.repoId === state.activeRepoId) ?? matches[0]
       if (activeMatch) {
         const executionHostId = getPaletteWorktreeExecutionHostId(activeMatch)
-        const activation = activateAndRevealWorkspace(activeMatch.id, {
-          showWorkspaceList: false,
-          ...(executionHostId ? { executionHostId } : {})
-        })
+        const activation = activateAndRevealWorkspace(
+          activeMatch.id,
+          executionHostId ? { executionHostId } : {}
+        )
         if (!activation) {
           return
         }

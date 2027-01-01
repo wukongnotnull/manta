@@ -84,11 +84,11 @@ export function useBotSidebarEntryWorkspaces(
   lineageChildrenByParentIdentity: ReadonlyMap<string, Worktree[]>
   activeLine: Worktree | undefined
 } {
-  // Full-page Tasks/Activity views have no open workspace line, as in AttachedWorktreeCards.
+  // The Tasks page has no open workspace line, as in AttachedWorktreeCards.
   const activeWorktreeId = useAppStoreFields(
     ['activeView', 'activeWorkspaceKey', 'activeWorktreeId'],
     (s) =>
-      s.activeView === 'tasks' || s.activeView === 'activity'
+      s.activeView === 'tasks'
         ? null
         : getActiveSidebarWorkspaceId(s.activeWorkspaceKey, s.activeWorktreeId)
   )

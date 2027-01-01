@@ -125,7 +125,7 @@ export const navRowsMinimal = defineFixture({
 
 export const sessionsExpandedNewSessionRow = defineFixture({
   width: 288,
-  store: { settings: allNavButtons, groupBy: 'repo', sidebarBody: 'workspaces' },
+  store: { settings: allNavButtons, groupBy: 'repo' },
   render: () => (
     <div className="w-[288px] bg-worktree-sidebar pb-4">
       <SidebarNav newSessionOnly />

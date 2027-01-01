@@ -44,7 +44,6 @@ export function applyTerminalColdActivation(controller: TerminalParkingFoundatio
     activeTabId,
     activeTabIdByWorktree,
     activeWorktreeDeferralHostId,
-    activityTerminalPortals,
     backgroundMountTabIdsByWorktreeRef,
     groupsByWorktree,
     hydrationSucceeded,
@@ -86,14 +85,12 @@ export function applyTerminalColdActivation(controller: TerminalParkingFoundatio
       terminalParkingEnabled && terminalTitleSnapshotAuthorityEnabled
     const storeState = useAppStore.getState()
     const immediateTabIds = collectImmediateActivationTerminalTabIds({
-      worktreeId: renderedActiveWorktreeId,
       worktreeTabs,
       worktreeGroups: groupsByWorktree[renderedActiveWorktreeId] ?? [],
       unifiedTabs: storeState.unifiedTabsByWorktree[renderedActiveWorktreeId] ?? [],
       currentActiveTabId: activeTabId,
       rememberedActiveTabId: activeTabIdByWorktree[renderedActiveWorktreeId],
       currentActiveTabType: storeState.activeTabType,
-      activityTerminalPortals,
       pendingStartupByTabId
     })
     const holds = probeHoldsByWorktreeRef.current

@@ -87,7 +87,6 @@ export function createUiHydrationActions(set: UISliceSet, _get: UISliceGet): Par
             : withWslMovedRepoIds(listedRepoIds, s.wslMovedProjects)
         const validRepoHostIdentities = new Set(s.repos.map(getRepoHostIdentity))
         const persistedFilterRepoIds = sanitizePersistedRepoIds(ui.filterRepoIds)
-        const persistedAgentsFilterRepoIds = sanitizePersistedRepoIds(ui.agentsFilterRepoIds)
         // Why: pre-rename builds used sidekick* keys; read as fallback only so new pet* writes win after upgrade.
         const customPets = Array.isArray(ui.customPets)
           ? ui.customPets
@@ -138,7 +137,7 @@ export function createUiHydrationActions(set: UISliceSet, _get: UISliceGet): Par
             ui,
             s,
             validRepoIds,
-            { persistedFilterRepoIds, persistedAgentsFilterRepoIds },
+            persistedFilterRepoIds,
             manualRepoOrder,
             orderedRepos
           ),

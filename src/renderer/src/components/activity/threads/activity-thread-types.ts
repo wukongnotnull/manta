@@ -1,4 +1,3 @@
-import type { AgentListStatus as AgentDotState } from '../../../../../shared/agent-status/presentation/agent-list-status'
 import type {
   AgentStatusEntry,
   AgentStatusState,
@@ -7,7 +6,6 @@ import type {
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
 import type { Worktree } from '../../../../../shared/worktree/types'
-import type { ActivityPortalReadinessStatus } from '../terminal-portal/activity-portal-readiness-oscillation'
 
 type ActivityEventState = AgentStatusState
 export type ActivityHookLiveAgentState = Extract<
@@ -62,23 +60,3 @@ export type AgentPaneThread = {
   migrationUnsupportedPtyId?: string
   unread: boolean
 }
-
-export type ActivityThreadGroup = {
-  key: string
-  label: string
-  state?: AgentDotState
-  threads: AgentPaneThread[]
-}
-
-export type ActivityTerminalPortalReadiness = {
-  target: HTMLElement | null
-  paneKey: string | null
-  status: ActivityPortalReadinessStatus
-}
-
-export type ActivityTerminalPortalDomStatus = {
-  ready: boolean
-  unavailable: boolean
-}
-
-export type ActivityTerminalPortalSlotId = 'primary' | 'secondary'

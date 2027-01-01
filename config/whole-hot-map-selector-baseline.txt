@@ -13,11 +13,6 @@
 1 src/renderer/src/app-shell/storage/use-persisted-ui-writer.ts:wildcard
 2 src/renderer/src/attention/unread/UnreadDockBadgeSync.tsx:wildcard
 1 src/renderer/src/attention/useReadOnScreenAttention.ts:wildcard
-1 src/renderer/src/components/activity/events/useActivityUnreadCount.ts:wildcard
-1 src/renderer/src/components/activity/sidebar/SidebarAgentsList.tsx:wildcard
-1 src/renderer/src/components/activity/thread-preview/activity-thread-hover-card-summary.tsx:wildcard
-1 src/renderer/src/components/activity/threads/use-agent-pane-threads.ts:runtimeStatusByEnvironmentId
-1 src/renderer/src/components/activity/threads/use-agent-pane-threads.ts:wildcard
 1 src/renderer/src/components/agent-cli-update/use-agent-cli-update-groups.ts:wildcard
 1 src/renderer/src/components/agent-cli-update/use-local-agent-cli-update-check.ts:wildcard
 1 src/renderer/src/components/agent/AgentInstallOffers.tsx:wildcard
@@ -362,8 +357,6 @@
 1 src/renderer/src/components/source-control/BaseRefPicker.tsx:wildcard
 1 src/renderer/src/components/status-bar/attention/use-status-bar-attention.ts:wildcard
 1 src/renderer/src/components/status-bar/composition/StatusBarAccountControls.tsx:wildcard
-1 src/renderer/src/components/status-bar/composition/use-status-bar-controller.ts:wildcard
-2 src/renderer/src/components/status-bar/plugins/PluginStatusBarItems.tsx:wildcard
 13 src/renderer/src/components/status-bar/resources/use-resource-usage-status-controller.ts:wildcard
 2 src/renderer/src/components/status-bar/usage/UsageMachine.fixture.tsx:wildcard
 1 src/renderer/src/components/status-bar/usage/use-owner-usage-rate-limits.ts:wildcard

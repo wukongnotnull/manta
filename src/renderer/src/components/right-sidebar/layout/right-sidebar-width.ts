@@ -42,8 +42,7 @@ export function selectRightSidebarActivityBarWidth(state: {
   return state.activityBarPosition === 'side' ? RIGHT_SIDEBAR_SIDE_ACTIVITY_BAR_WIDTH : 0
 }
 
-const showsWorkspaceSidebarForView = (v: TopLevelView): boolean =>
-  v !== 'settings' && v !== 'activity' && v !== 'space'
+const showsWorkspaceSidebarForView = (v: TopLevelView): boolean => v !== 'settings' && v !== 'space'
 
 /** Window width the panel cannot take: its side activity bar plus the workspace list column. */
 export function selectRightSidebarOccupiedWidth(

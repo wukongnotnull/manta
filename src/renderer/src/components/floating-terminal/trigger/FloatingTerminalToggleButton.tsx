@@ -203,7 +203,6 @@ export function FloatingTerminalToggleButton({
 
   return (
     <FloatingTerminalIconContextMenu
-      currentLocation="floating-button"
       // Keep the toggle above the panel so overlapping areas remain clickable.
       className="fixed z-[46]"
       style={{ left: shown.left, top: shown.top }}

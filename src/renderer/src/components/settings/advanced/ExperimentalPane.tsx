@@ -127,7 +127,7 @@ export function ExperimentalPane({
                 <p className="text-xs text-muted-foreground">
                   {t(
                     'auto.components.settings.ExperimentalPane.ca2219fe5e',
-                    'Show a pet in the bottom right. Use the status bar pet menu to change it, upload an image or hide it.'
+                    'Show a pet in the bottom right.'
                   )}
                 </p>
               </div>

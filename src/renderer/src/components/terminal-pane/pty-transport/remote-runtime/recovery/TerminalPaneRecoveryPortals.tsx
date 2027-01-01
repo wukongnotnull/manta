@@ -134,15 +134,12 @@ export function TerminalPaneRecoveryPortals({
     clearHostRefusalErrors
   )
   const retryingOutageEnvironmentId = useRetryingOutageEnvironmentId(controller.worktreeId)
-  const isolated = controller.isolatedPaneKey !== null
   // Why: a pane waiting for SSH sign-in says so itself; "reconnecting" over it would be false.
   const awaitingSignInHere = managedPanes.some(
     (pane) => ptyRecoveryStatesByPaneId[pane.id]?.reason === 'ssh-sign-in'
   )
-  // Why not isolated panes: an Activity thread shows one pane away from this tab's surface.
   const canSpeak =
     controller.isVisible &&
-    !isolated &&
     !showSshReconnectOverlay &&
     !awaitingSignInHere &&
     !wslHostUnavailable &&
@@ -227,7 +224,6 @@ export function TerminalPaneRecoveryPortals({
             environmentId={paneEnvironmentId}
             // Why stopped panes too: a card flashing over the notice's hold is the overlap this avoids.
             heldByServer={
-              !isolated &&
               !awaitingSignIn &&
               !wslHostUnavailable &&
               pairingRefusedEnvironmentId === null &&

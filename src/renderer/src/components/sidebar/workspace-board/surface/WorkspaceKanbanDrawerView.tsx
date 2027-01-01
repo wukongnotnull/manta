@@ -22,7 +22,6 @@ type WorkspaceKanbanDrawerViewProps = {
   preserveOpenForMenu: boolean
   sidebarOpen: boolean
   sidebarWidth: number
-  statusBarVisible: boolean
 }
 
 export default function WorkspaceKanbanDrawerView(
@@ -38,7 +37,6 @@ export default function WorkspaceKanbanDrawerView(
       preserveOpenForMenu={props.preserveOpenForMenu}
       sidebarOpen={props.sidebarOpen}
       sidebarWidth={props.sidebarWidth}
-      statusBarVisible={props.statusBarVisible}
     >
       <WorkspaceKanbanDrawerHeader {...props.headerProps} />
       <div

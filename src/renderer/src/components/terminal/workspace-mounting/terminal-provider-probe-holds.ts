@@ -23,13 +23,7 @@ export function reconcileTerminalProbeHolds(controller: TerminalParkingFoundatio
     const mounts = new Set<string>()
     const waiting = new Set<string>()
     for (const tab of controller.tabsByWorktree[worktreeId] ?? []) {
-      if (
-        hold.tabIds.has(tab.id) &&
-        shouldDeferHiddenRestoredTab(tab, state) &&
-        !controller.activityTerminalPortals.some(
-          (portal) => portal.worktreeId === worktreeId && portal.tabId === tab.id
-        )
-      ) {
+      if (hold.tabIds.has(tab.id) && shouldDeferHiddenRestoredTab(tab, state)) {
         waiting.add(tab.id)
       } else if (!allowed || allowed.has(tab.id)) {
         mounts.add(tab.id)

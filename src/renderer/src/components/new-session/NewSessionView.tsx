@@ -2,9 +2,10 @@ import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } fr
 import { FolderPlus, Spinner as Loader2, SidebarSimple as PanelRight } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
+import { SessionPreflightNotice } from '../onboarding/landing/SessionPreflightNotice'
 import { parseExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -32,7 +33,6 @@ import { NATIVE_CHAT_APPEARANCE_ROOT_CLASS } from '@/components/native-chat/appe
 import { useNativeChatStoreAppearanceStyle } from '@/components/native-chat/appearance/use-native-chat-store-appearance-style'
 import { ChatDockSurface } from '@/components/native-chat/dock-zones/ChatDockSurface'
 import { isDockOnScreen } from '@/components/native-chat/dock-zones/chat-dock-layout-state'
-import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
 import { ChatHeaderSidebarSpacer } from '@/components/native-chat/dock-zones/chat-dock-leading-corner'
 import { NEW_SESSION_DRAFT_SCOPE_KEY, setNewSessionDraftProject } from './new-session-draft-store'
@@ -391,6 +391,7 @@ export default function NewSessionView({
                         hideWorkspaceFooter
                         sendSurface={sendSurface}
                       />
+                      {hostConnected && <SessionPreflightNotice hostId={selection.hostId} />}
                     </div>
                   </div>
                 </div>

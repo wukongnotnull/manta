@@ -244,7 +244,7 @@ export function createRemoveProjectBody(
             lastVisitedAtByWorktreeId: nextLastVisitedAtByWorktreeId,
             folderWorkspacePathStatuses: {},
             sortEpoch: s.sortEpoch + 1,
-            // Why: removing the last repo must reset activeView + clear activeWorktreeId so App renders Landing, not an empty settings/terminal pane.
+            // Return to the session composer when the last project is removed.
             ...(nextRepos.length === 0
               ? {
                   activeView: 'terminal' as const,

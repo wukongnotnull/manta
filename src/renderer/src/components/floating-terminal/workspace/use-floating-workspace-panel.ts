@@ -51,11 +51,6 @@ export function useFloatingWorkspacePanel() {
   )
   // Unhydrated null settings are not a user disable; wait for the atomic settings replacement.
   const settingsHydrated = useAppStoreKey('settings', (settings) => settings != null)
-  const triggerLocation = useAppStoreKey(
-    'settings',
-    (settings) => settings?.floatingTerminalTriggerLocation ?? 'floating-button'
-  )
-  const statusBarVisible = useAppStoreKey('statusBarVisible')
   const visibleTabCount = useAppStore(selectFloatingVisibleTabCount)
 
   // Return focus to the prior surface when hotkey-minimizing the overlay.
@@ -197,9 +192,6 @@ export function useFloatingWorkspacePanel() {
 
   const shouldMountPanel =
     enabled && isOwnedByThisWindow && (effectiveOpen || (enabledInSettings && visibleTabCount > 0))
-  // The status bar has no launcher when the saved setting is off.
-  const showToggleButton =
-    enabled && (!enabledInSettings || triggerLocation === 'floating-button' || !statusBarVisible)
   // Stable identity lets memoized root surfaces skip the App render each workspace switch causes.
   return useMemo(
     () => ({
@@ -210,7 +202,6 @@ export function useFloatingWorkspacePanel() {
       setOpenWithFocus,
       // Retain panes’ local state while closed once the floating workspace owns tabs.
       shouldMountPanel,
-      showToggleButton,
       tourInteractionSnapshotRef,
       visibleTabCount
     }),
@@ -221,7 +212,6 @@ export function useFloatingWorkspacePanel() {
       openMaximized,
       setOpenWithFocus,
       shouldMountPanel,
-      showToggleButton,
       visibleTabCount
     ]
   )

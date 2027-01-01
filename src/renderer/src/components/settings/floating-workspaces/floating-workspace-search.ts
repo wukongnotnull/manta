@@ -10,8 +10,8 @@ function buildFloatingWorkspaceSearchEntries(includeBrowser: boolean) {
         'Floating workspace'
       ),
       description: translate(
-        'auto.components.settings.floating.workspace.search.b96b5ee6cf',
-        'Set the starting folder and button position for the floating workspace.'
+        'auto.components.settings.FloatingWorkspacePane.37df688d6f',
+        'Enable the floating workspace and choose where new tabs start.'
       ),
       keywords: [
         ...translateSearchKeyword(
@@ -59,14 +59,6 @@ function buildFloatingWorkspaceSearchEntries(includeBrowser: boolean) {
         ...translateSearchKeyword(
           'auto.components.settings.floating.workspace.search.6765b85e48',
           'launch directory'
-        ),
-        ...translateSearchKeyword(
-          'auto.components.settings.floating.workspace.search.a452146574',
-          'toggle button'
-        ),
-        ...translateSearchKeyword(
-          'auto.components.settings.floating.workspace.search.94f4d013c8',
-          'status bar'
         )
       ]
     }

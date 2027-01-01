@@ -4,10 +4,6 @@ import { useShallow } from '@/store/shallow'
 import type { TerminalTab } from '../../../../../../shared/workspace-layout/terminal-tab-types'
 import { useAppStore } from '../../../../store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import {
-  findActivityTerminalPortal,
-  type ActivityTerminalPortalTarget
-} from '../../../activity/terminal-portal/activity-terminal-portal'
 import { getTerminalTabColdParkRecheckDelayMs } from '../retention/terminal-cold-park-recheck-deadlines'
 import {
   clearTerminalTabColdParkRecheckTimers,
@@ -63,7 +59,6 @@ export function useTerminalTabColdParking(args: {
   isForceParked?: boolean
   /** Keep hidden startup probes mounted for their first xterm fit. */
   shouldMeasureHiddenWorktree: boolean
-  activityTerminalPortals: ActivityTerminalPortalTarget[]
   /** Tabs with no pane in this mount, so parked watchers observe them at once. */
   parkedEquivalentMountTabIds?: ReadonlySet<string> | null
 }): ReadonlySet<string> {
@@ -76,7 +71,6 @@ export function useTerminalTabColdParking(args: {
     coldParkTerminalPanes,
     isForceParked = false,
     shouldMeasureHiddenWorktree,
-    activityTerminalPortals,
     parkedEquivalentMountTabIds
   } = args
   const parkingInputs = useTerminalParkingWorkspaceInputs(worktreeId)
@@ -135,11 +129,6 @@ export function useTerminalTabColdParking(args: {
     const nowMs = Date.now()
     const overrides = getTerminalParkingPolicyOverrides()
     const currentTerminalTabIds = new Set(terminalTabs.map((tab) => tab.id))
-    const portalTabIds = new Set(
-      activityTerminalPortals
-        .filter((portal) => portal.worktreeId === worktreeId)
-        .map((portal) => portal.tabId)
-    )
     for (const tabId of Array.from(terminalTabHiddenSinceRef.current.keys())) {
       if (!currentTerminalTabIds.has(tabId)) {
         terminalTabHiddenSinceRef.current.delete(tabId)
@@ -167,7 +156,6 @@ export function useTerminalTabColdParking(args: {
       assignments,
       isWorktreeActive,
       activeTerminalTabId,
-      portalTabIds,
       shouldMeasureHiddenWorktree,
       hiddenSinceByTabId: terminalTabHiddenSinceRef.current,
       activationOrder: terminalTabActivationOrderRef.current,
@@ -206,11 +194,7 @@ export function useTerminalTabColdParking(args: {
 
     const recheckDeadlineMsByTabId = new Map<string, number>()
     for (const candidate of candidates) {
-      if (
-        candidate.isVisible ||
-        candidate.hasActivityTerminalPortal ||
-        parkedTabIds.has(candidate.id)
-      ) {
+      if (candidate.isVisible || parkedTabIds.has(candidate.id)) {
         continue
       }
       const delayMs = getTerminalTabColdParkRecheckDelayMs({
@@ -235,7 +219,6 @@ export function useTerminalTabColdParking(args: {
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- semantic keys own the tab and assignment dependencies.
   }, [
-    activityTerminalPortals,
     activeTerminalTabId,
     isWorktreeActive,
     pendingStartupByTabId,
@@ -265,18 +248,12 @@ export function useTerminalTabColdParking(args: {
     for (const terminalTab of terminalTabs) {
       const assignment = assignments.get(terminalTab.id)
       const isVisible = Boolean(isWorktreeActive && assignment && assignment.isActiveInGroup)
-      const hasActivityTerminalPortal =
-        findActivityTerminalPortal(activityTerminalPortals, {
-          worktreeId,
-          tabId: terminalTab.id
-        }) !== null
       if (
         (coldParkTerminalPanes ||
           (!isVisible &&
             coldParkedTerminalTabIds.has(terminalTab.id) &&
             // Active worktree sleeping sessions need mountable panes for cold restore; worktree-level parks clear on activation.
             !sleepingRecordOwnedTabIds.has(terminalTab.id))) &&
-        !hasActivityTerminalPortal &&
         // Retain force-park exemptions to avoid orphaning live PTYs; ordinary parks require every tab restorable.
         !evictionExemptTerminalTabIds.has(terminalTab.id) &&
         // Why: CLI splits against a parked tab replay as soon as its exact pane remounts.
@@ -289,7 +266,6 @@ export function useTerminalTabColdParking(args: {
       // Unmounted parked-equivalent tabs have no pane, so watchers must observe them now rather than after the park delay.
       if (
         parkedEquivalentMountTabIds?.has(terminalTab.id) &&
-        !hasActivityTerminalPortal &&
         canWatcherCoverParkedTerminalTab(parkingInputs.worktreeId, terminalTab)
       ) {
         parked.add(terminalTab.id)
@@ -297,7 +273,6 @@ export function useTerminalTabColdParking(args: {
     }
     return parked
   }, [
-    activityTerminalPortals,
     assignments,
     coldParkTerminalPanes,
     coldParkedTerminalTabIds,
@@ -308,8 +283,7 @@ export function useTerminalTabColdParking(args: {
     sleepingRecordOwnedTabIds,
     terminalTabs,
     terminalPaneSplitMountLeaseTabIds,
-    parkingInputs,
-    worktreeId
+    parkingInputs
   ])
 
   // Damp the final rendered set because worktree parks and activation deferral bypass the cold-park candidate filter (#15136).

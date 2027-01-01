@@ -1,3 +1,4 @@
+import { selectVisibleAppView, visibleAppViewKeys } from '@/lib/workspace/visible-app-view'
 import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { getExplorerTreeView } from '@/store/slices/right-sidebar/right-sidebar-route'
 import { useShallow } from '@/store/shallow'
@@ -26,7 +27,7 @@ export type AppChromeLayout = ReturnType<typeof useAppChromeLayout>
 export function useAppChromeLayout() {
   const workspaceWindowMode = isSingleWorkspaceWindow()
   const botWindowMode = isBotWindow()
-  const activeView = useAppStoreKey('activeView')
+  const activeView = useAppStoreFields(visibleAppViewKeys, selectVisibleAppView)
   const savedSidebarOpen = useAppStoreKey('sidebarOpen')
   const sidebarWidth = useAppStoreKey('sidebarWidth')
   const sidebarOpen = savedSidebarOpen
@@ -34,7 +35,6 @@ export function useAppChromeLayout() {
   const rightSidebarTab = useAppStoreKey('rightSidebarTab')
   const rightSidebarExplorerView = useAppStore(getExplorerTreeView)
   const isFullScreen = useAppStoreKey('isFullScreen')
-  const statusBarVisible = useAppStoreKey('statusBarVisible')
   const { leftSidebarAppearanceMode, leftSidebarTintColor, leftSidebarTintOpacity } =
     useAppStoreFields(
       ['settings'],
@@ -100,9 +100,9 @@ export function useAppChromeLayout() {
     (activeView === 'terminal' || activeView === 'settings') &&
     hasActiveWorktree &&
     !creationLayoutActive
-  // Activity/Space own full pages and hide the workspace sidebar; Settings renders as a modal overlay.
-  const showSidebar = activeView !== 'activity' && activeView !== 'space'
-  // Tasks/Landing keep sidebar-width chrome when open; creation suppresses stacked chrome.
+  // Space hides the workspace sidebar; Settings renders as a modal overlay.
+  const showSidebar = activeView !== 'space'
+  // Tasks and new sessions keep sidebar-width chrome when open; creation suppresses stacked chrome.
   const stackedSidebarOpen =
     !workspaceChromeActive && !creationLayoutActive && showSidebar && sidebarOpen
   // Creation retains sidebar chrome; workspaceChromeActive gates the workspace tabs.
@@ -144,7 +144,6 @@ export function useAppChromeLayout() {
   const effectiveCollapsedSidebarHeaderWidth = collapsedSidebarHeaderWidth
   const showRightSidebarControls = canShowRightSidebarForView(activeView) && !nativeChatSurface
   const showTitlebarExpandButton = workspaceChromeActive && !hasTabBar && effectiveActiveTabExpanded
-  const statusBarShown = statusBarVisible && !workspaceWindowMode
 
   return useMemo(
     () => ({
@@ -170,7 +169,6 @@ export function useAppChromeLayout() {
       savedSidebarOpen,
       sidebarWidth,
       stackedSidebarOpen,
-      statusBarShown,
       // Retained workbench panes need a separate visibility condition.
       terminalWorkbenchVisible: workspaceChromeActive,
       titlebarLeftControlsRef,
@@ -199,7 +197,6 @@ export function useAppChromeLayout() {
       sidebarOpen,
       sidebarWidth,
       stackedSidebarOpen,
-      statusBarShown,
       workspaceChromeActive,
       workspaceWindowMode
     ]

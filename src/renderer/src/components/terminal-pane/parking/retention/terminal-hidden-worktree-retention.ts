@@ -121,7 +121,6 @@ export type TerminalWorktreeRetentionCandidate = {
   hiddenSinceMs: number | null
   isVisible: boolean
   shouldMeasureHiddenWorktree: boolean
-  hasActivityTerminalPortal: boolean
   /** Measure preserves TTL/rank age; cool-down prevents force-park immediately after its lease ends. */
   parkCooldownUntilMs?: number | null
   /** Ordinary cold parking can evict this worktree (park-eligible AND watcher-coverable) — the warm cap bounds it already. */
@@ -149,7 +148,6 @@ export function selectRetentionForceParkedTerminalWorktrees(
       worktree.hiddenSinceMs === null ||
       worktree.isVisible ||
       worktree.shouldMeasureHiddenWorktree ||
-      worktree.hasActivityTerminalPortal ||
       worktree.ordinaryParkingCovers ||
       worktree.hasPendingSpawnWork ||
       (worktree.parkCooldownUntilMs != null && args.nowMs < worktree.parkCooldownUntilMs) ||

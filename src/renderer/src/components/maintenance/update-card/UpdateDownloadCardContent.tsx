@@ -56,7 +56,7 @@ export function UpdateDownloadingContent({
           size="icon"
           className="size-6 shrink-0"
           onClick={onCollapse}
-          aria-label={t('auto.components.UpdateCard.8acbdd3961', 'Minimize to status bar')}
+          aria-label={t('auto.components.UpdateCard.8acbdd3961', 'Minimize')}
         >
           <Minus className="size-3.5" />
         </Button>
@@ -138,7 +138,7 @@ export function UpdateReadyToInstallContent({
             size="icon"
             className="size-7 shrink-0 min-w-[44px] min-h-[44px] -m-2"
             onClick={onClose}
-            aria-label={t('auto.components.UpdateCard.8acbdd3961', 'Minimize to status bar')}
+            aria-label={t('auto.components.UpdateCard.8acbdd3961', 'Minimize')}
           >
             <Minus className="size-3.5" />
           </Button>

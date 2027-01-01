@@ -19,7 +19,6 @@ export function canManuallyParkTerminalWorktreeRenderers(args: {
       // Explicit parking bypasses hysteresis while retaining the safety gates.
       isVisible: false,
       shouldMeasureHiddenWorktree: false,
-      hasActivityTerminalPortal: false,
       hiddenSinceMs: 0,
       nowMs: 0,
       coldParkDelayMs: 0

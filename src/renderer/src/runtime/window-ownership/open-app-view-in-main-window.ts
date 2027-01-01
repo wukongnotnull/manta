@@ -49,9 +49,6 @@ function applyMainWindowViewRequest(request: OpenInMainWindowRequest): void {
         store.openPluginsPage()
       }
       return
-    case 'activity':
-      store.openActivityPage()
-      return
     case 'app-update':
       store.setUpdateCardCollapsed(false)
   }

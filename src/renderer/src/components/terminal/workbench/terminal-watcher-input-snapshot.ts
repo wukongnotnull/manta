@@ -4,7 +4,6 @@ export type TerminalWatcherInputSnapshot = Pick<
   TerminalColdActivationController,
   | 'activeTabId'
   | 'activeView'
-  | 'activityTerminalPortals'
   | 'anyMountedWorktreeHasLayout'
   | 'backgroundMountRevision'
   | 'effectiveParkedTerminalWorktreeIds'

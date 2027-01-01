@@ -15,8 +15,6 @@ export type TerminalPaneProps = {
   measureWhileHidden?: boolean
   /** Keep WebGL attached in the laid-out hidden host so a likely reveal skips context and atlas setup. */
   warmRendererWhileHidden?: SchedulePanePrewarm
-  // Activity portals can isolate one split without changing expanded state or persistence.
-  isolatedPaneKey?: string | null
   // Why: one-off command terminals keep split shortcuts but hide the prominent header button.
   showSplitButton?: boolean
   onPtyExit: (ptyId: string, exitCode?: number) => void
