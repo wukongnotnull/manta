@@ -18935,7 +18935,7 @@
           "androidHelp": {
             "guide": "Install guide"
           },
-          "openAppAndScan": "Open Orca Mobile, tap <strong>Pair Desktop</strong>, and scan the code."
+          "openAppAndScan": "In the app, tap <strong>Pair Desktop</strong> and scan."
         },
         "MobilePage": {
           "e17393c6a3": "Phone preview",
@@ -19097,8 +19097,8 @@
           "okay": "Okay"
         },
         "MobileInstallSection": {
-          "needApp": "Don’t have the app yet? Install it first",
-          "scanInstall": "Scan this download QR with your phone’s camera, or open the store listing directly."
+          "needApp": "Install the app",
+          "scanInstall": "You can also copy the install link below and open it on your phone."
         }
       },
       "gitlab": {

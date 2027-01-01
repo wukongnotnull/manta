@@ -18675,7 +18675,7 @@
           "androidHelp": {
             "guide": "安裝指南"
           },
-          "openAppAndScan": "開啟 Orca Mobile，點選 <strong>配對電腦</strong>，然後掃描 QR 碼。"
+          "openAppAndScan": "開啟手機端，點選<strong>配對電腦</strong>後掃碼。"
         },
         "MobilePage": {
           "e17393c6a3": "手機預覽",
@@ -18837,8 +18837,8 @@
           "relayOnly": "僅限 Relay：配對時不會向你的 Wi‑Fi 或 Tailscale 網路開放這台電腦。"
         },
         "MobileInstallSection": {
-          "needApp": "還沒安裝 App？請先安裝",
-          "scanInstall": "用手機相機掃描此下載 QR 碼，或直接開啟商店頁面。"
+          "needApp": "掃碼安裝 App",
+          "scanInstall": "也可以複製下方的安裝連結，在手機上開啟。"
         }
       },
       "gitlab": {

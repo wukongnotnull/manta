@@ -20582,8 +20582,8 @@
           "relayOnly": "Somente Relay: o pareamento não abrirá este computador para sua rede Wi‑Fi ou Tailscale."
         },
         "MobileInstallSection": {
-          "needApp": "Ainda não tem o app? Instale-o primeiro",
-          "scanInstall": "Escaneie este QR de download com a câmera do seu celular ou abra a página da loja diretamente."
+          "needApp": "Instalar o aplicativo",
+          "scanInstall": "Você também pode copiar o link de instalação abaixo e abri-lo no celular."
         }
       },
       "PullRequestConfirmation": {

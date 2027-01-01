@@ -15,7 +15,7 @@ export function MobileAndroidInstallHelp({
       type="button"
       variant="link"
       size="xs"
-      className="mt-2 h-6 px-0 text-xs text-muted-foreground hover:text-foreground"
+      className="h-6 px-0 text-xs text-muted-foreground hover:text-foreground"
       onClick={onOpenGuide}
     >
       {t('auto.components.mobile.MobileHero.androidHelp.guide', 'Install guide')}

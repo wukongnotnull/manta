@@ -17699,7 +17699,7 @@
           "androidHelp": {
             "guide": "安装指南"
           },
-          "openAppAndScan": "打开 Orca Mobile，点按 <strong>配对桌面</strong>，然后扫描二维码"
+          "openAppAndScan": "打开手机端，点按<strong>配对桌面</strong>后扫码。"
         },
         "MobilePage": {
           "e17393c6a3": "手机预览",
@@ -17861,8 +17861,8 @@
           "relayOnly": "仅使用 Relay：配对时不会向你的 Wi‑Fi 或 Tailscale 网络开放此电脑。"
         },
         "MobileInstallSection": {
-          "needApp": "还没有安装 App？先安装",
-          "scanInstall": "用手机相机扫描这个下载二维码，或直接打开应用商店页面。"
+          "needApp": "扫码安装 App",
+          "scanInstall": "也可以复制下方的安装链接，在手机上打开。"
         }
       },
       "gitlab": {

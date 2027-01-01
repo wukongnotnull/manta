@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import '@/assets/mobile-page.css'
 import { toast } from 'sonner'
+import { DeviceMobile } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { PhoneCarousel } from './PhoneCarousel'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
@@ -32,6 +36,7 @@ import { appStoreActions } from '@/store/actions'
 
 export default function MobileDialog(): React.JSX.Element {
   const t = useTranslate()
+  const preview = t('auto.components.mobile.MobilePage.e17393c6a3', 'Phone preview')
   const returnFocus = useAppStoreKey('modalData', (data) => data.returnFocus)
   return (
     <Dialog open onOpenChange={(open) => !open && appStoreActions.closeModal()}>
@@ -49,12 +54,25 @@ export default function MobileDialog(): React.JSX.Element {
             restoreFocusOnClose(event, () => returnFocus())
           }
         }}
-        className="flex max-h-[calc(100dvh-3rem)] flex-col overflow-hidden sm:w-[calc(100%-3rem)] sm:max-w-5xl"
+        className="flex max-h-[calc(100dvh-3rem)] flex-col overflow-hidden sm:w-[calc(100%-3rem)] sm:max-w-3xl"
       >
-        <DialogHeader className="shrink-0 border-b px-5 py-4 text-left">
+        <DialogHeader className="shrink-0 flex-row items-center justify-between border-b py-3 pr-12 pl-5 text-left">
           <DialogTitle>
             {t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Manta Mobile')}
           </DialogTitle>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button type="button" size="sm" variant="ghost-muted">
+                <DeviceMobile className="size-3.5" />
+                {preview}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent align="end" aria-label={preview} className="w-auto p-4">
+              <div className="mobile-page-root mp-phone-preview" inert>
+                <PhoneCarousel />
+              </div>
+            </PopoverContent>
+          </Popover>
         </DialogHeader>
         <MobileDialogBody />
       </DialogContent>

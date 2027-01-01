@@ -18606,8 +18606,8 @@
           "relayOnly": "Relay uniquement : l’appairage n’ouvrira pas cet ordinateur à votre réseau Wi‑Fi ou Tailscale."
         },
         "MobileInstallSection": {
-          "needApp": "Vous n’avez pas encore l’app ? Installez-la d’abord",
-          "scanInstall": "Scannez ce QR de téléchargement avec l’appareil photo de votre téléphone, ou ouvrez directement la fiche du store."
+          "needApp": "Installer l’application",
+          "scanInstall": "Vous pouvez aussi copier le lien d’installation ci-dessous et l’ouvrir sur votre téléphone."
         }
       },
       "gitlab": {

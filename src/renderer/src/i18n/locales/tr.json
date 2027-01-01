@@ -18769,8 +18769,8 @@
           "relayOnly": "Yalnızca Relay: eşleştirme bu bilgisayarı Wi‑Fi veya Tailscale ağınıza açmaz."
         },
         "MobileInstallSection": {
-          "needApp": "Uygulama henüz yok mu? Önce onu yükleyin",
-          "scanInstall": "Bu indirme QR kodunu telefonunuzun kamerasıyla tarayın veya mağaza sayfasını doğrudan açın."
+          "needApp": "Uygulamayı yükle",
+          "scanInstall": "Aşağıdaki kurulum bağlantısını kopyalayıp telefonunuzda da açabilirsiniz."
         }
       },
       "gitlab": {

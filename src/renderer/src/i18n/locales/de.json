@@ -18768,8 +18768,8 @@
           "relayOnly": "Nur Relay: Beim Koppeln wird dieser Computer nicht für dein WLAN oder Tailscale-Netzwerk geöffnet."
         },
         "MobileInstallSection": {
-          "needApp": "Noch keine App? Installiere sie zuerst",
-          "scanInstall": "Scanne den Download-QR-Code mit der Kamera deines Telefons oder öffne den Store-Eintrag direkt."
+          "needApp": "App installieren",
+          "scanInstall": "Du kannst auch den Installationslink unten kopieren und auf deinem Smartphone öffnen."
         }
       },
       "gitlab": {

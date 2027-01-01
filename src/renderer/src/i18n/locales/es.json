@@ -17977,8 +17977,8 @@
           "relayOnly": "Solo Relay: el emparejamiento no abrirá este equipo a tu red Wi‑Fi ni a Tailscale."
         },
         "MobileInstallSection": {
-          "needApp": "¿Aún no tienes la app? Instálala primero",
-          "scanInstall": "Escanea este QR de descarga con la cámara de tu teléfono o abre la ficha de la tienda directamente."
+          "needApp": "Instalar la aplicación",
+          "scanInstall": "También puedes copiar el enlace de instalación de abajo y abrirlo en tu teléfono."
         }
       },
       "gitlab": {
