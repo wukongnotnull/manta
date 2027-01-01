@@ -9,6 +9,9 @@ import {
 import { isTeamUpdatesDisabled, type TeamUpdatePolicy } from '../releases/updater-release-policy'
 import { UpdaterBuildSelection } from '../releases/updater-build-selection'
 
+const ACTIVATION_CHECK_AGE_MS = 5 * 60 * 1000
+const HELP_MENU_CHECK_AGE_MS = 60 * 1000
+
 export abstract class UpdaterNudge extends UpdaterBuildSelection {
   protected async checkForUpdateNudge(): Promise<void> {
     if (!app.isPackaged) {
@@ -80,11 +83,29 @@ export abstract class UpdaterNudge extends UpdaterBuildSelection {
     }
     const lastCheck = options?.lastUpdateCheckAt ?? this._getLastUpdateCheckAt?.() ?? null
     const msSince = lastCheck === null ? Number.POSITIVE_INFINITY : Date.now() - lastCheck
-    if (msSince >= AUTO_UPDATE_CHECK_INTERVAL_MS || options?.forceImmediate) {
+    if (msSince >= ACTIVATION_CHECK_AGE_MS || options?.forceImmediate) {
       this.runBackgroundUpdateCheck()
       this.scheduleAutomaticUpdateCheck(AUTO_UPDATE_CHECK_INTERVAL_MS)
     } else {
       this.scheduleAutomaticUpdateCheck(AUTO_UPDATE_CHECK_INTERVAL_MS - msSince)
+    }
+  }
+
+  refreshUpdatesIfStale(trigger: 'activation' | 'help'): void {
+    if (
+      !this.autoUpdaterInitialized ||
+      !app.isPackaged ||
+      !this.areBackgroundUpdateChecksEnabled() ||
+      this.consecutiveAutomaticRetrySchedules > 0 ||
+      this.activeUpdateCheckAttemptId !== null ||
+      (this.currentStatus.state !== 'idle' && this.currentStatus.state !== 'not-available')
+    ) {
+      return
+    }
+    const lastCheck = Math.max(this.lastUpdateAttemptAt ?? 0, this._getLastUpdateCheckAt?.() ?? 0)
+    const maxAge = trigger === 'help' ? HELP_MENU_CHECK_AGE_MS : ACTIVATION_CHECK_AGE_MS
+    if (Date.now() - lastCheck >= maxAge && this.runBackgroundUpdateCheck()) {
+      this.scheduleAutomaticUpdateCheck(AUTO_UPDATE_CHECK_INTERVAL_MS)
     }
   }
 
@@ -93,27 +114,12 @@ export abstract class UpdaterNudge extends UpdaterBuildSelection {
     forceImmediate?: boolean
   }): void {
     void this.checkForUpdateNudge()
-    const checkDailyOnWake = () => {
+    const checkOnActivation = () => {
       void this.checkForUpdateNudge()
-      if (!this.areBackgroundUpdateChecksEnabled()) {
-        return
-      }
-      if (
-        this.backgroundCheckLaunchPending ||
-        this.currentStatus.state === 'checking' ||
-        this.currentStatus.state === 'downloading'
-      ) {
-        return
-      }
-      const lastCheck = this._getLastUpdateCheckAt?.() ?? null
-      const msSince = lastCheck === null ? Number.POSITIVE_INFINITY : Date.now() - lastCheck
-      if (msSince >= AUTO_UPDATE_CHECK_INTERVAL_MS) {
-        this.runBackgroundUpdateCheck()
-        this.scheduleAutomaticUpdateCheck(AUTO_UPDATE_CHECK_INTERVAL_MS)
-      }
+      this.refreshUpdatesIfStale('activation')
     }
-    powerMonitor.on('resume', checkDailyOnWake)
-    app.on('browser-window-focus', checkDailyOnWake)
+    powerMonitor.on('resume', checkOnActivation)
+    app.on('browser-window-focus', checkOnActivation)
     this.armAutomaticUpdateSchedules(options)
   }
 

@@ -94,7 +94,11 @@ export function HelpMenuItems({
   const [latest, setLatest] = React.useState(false)
   const initialStatus = React.useRef(updateStatus)
   React.useEffect(() => {
+    if (isPairedWebClientWindow()) {
+      return
+    }
     void window.api.updater.getVersion().then(setVersion).catch(console.warn)
+    void window.api.updater.refreshIfStale?.().catch(console.warn)
   }, [])
   React.useEffect(() => {
     const showLatest =
@@ -110,6 +114,7 @@ export function HelpMenuItems({
   }, [updateStatus])
   const action = updateMenuAction(updateStatus, latest)
   const ready = action === 'install' || action === 'retryInstall'
+  const hasUpdate = updateStatus.state === 'available' || updateStatus.state === 'downloaded'
   const hint = updateMenuHint(updateStatus, version)
   const notes =
     'version' in updateStatus && updateStatus.source !== 'local' ? updateStatus.version : null
@@ -214,7 +219,14 @@ export function HelpMenuItems({
               {updateMenuLabel(action, t)}
             </span>
             <DropdownMenuShortcut className="min-w-0" title={hint}>
-              <span className="block truncate tabular-nums">{hint}</span>
+              {hasUpdate ? (
+                <span className="flex min-w-0 items-center gap-1.5 text-brand-clay">
+                  <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand-clay" />
+                  <span className="truncate tabular-nums">{hint}</span>
+                </span>
+              ) : (
+                <span className="block truncate tabular-nums">{hint}</span>
+              )}
             </DropdownMenuShortcut>
           </DropdownMenuItem>
           {notes && (

@@ -67,6 +67,10 @@ export function checkForUpdates(): void {
   updater.checkForUpdates()
 }
 
+export function refreshUpdatesForHelpMenu(): void {
+  updater.refreshUpdatesIfStale('help')
+}
+
 export function checkForUpdatesFromMenu(options?: UpdateCheckOptions): void {
   updater.checkForUpdatesFromMenu(options)
 }

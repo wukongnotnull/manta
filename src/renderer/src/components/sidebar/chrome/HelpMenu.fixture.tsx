@@ -4,6 +4,7 @@ import { getDefaultSettings } from '../../../../../shared/orca-profiles/constant
 import { setRendererUiLanguage } from '@/i18n/i18n'
 import type { UiLanguage } from '../../../../../shared/i18n/ui-language'
 import { SidebarSettingsHelpMenu } from './SidebarSettingsHelpMenu'
+import { ConfirmationDialogProvider } from '@/components/dismiss/confirmation/confirmation-dialog'
 
 const POLL_LIMIT = 250
 
@@ -13,7 +14,9 @@ function HelpMenuAnchor(): React.JSX.Element {
   // Mirrors the sidebar footer: the help button at the bottom, its menu opening upward.
   return (
     <div className="flex h-[420px] items-end bg-background p-2">
-      <SidebarSettingsHelpMenu />
+      <ConfirmationDialogProvider>
+        <SidebarSettingsHelpMenu />
+      </ConfirmationDialogProvider>
     </div>
   )
 }
@@ -39,7 +42,7 @@ function helpMenuFixture(locale: UiLanguage, width: number) {
     interact: async (frame) => {
       Reflect.set(window.api, 'updater', {
         ...window.api.updater,
-        getVersion: async () => '1.4.276'
+        getVersion: async () => '0.3.22'
       })
       await setRendererUiLanguage(locale)
       await openHelpMenu(frame)
@@ -80,16 +83,23 @@ export const languageGridDialog = defineFixture({
   }
 })
 
+export const availableZh = defineFixture({
+  ...menuWithLanguageZh,
+  store: {
+    ...menuWithLanguageZh.store,
+    updateStatus: { state: 'available', version: '0.3.23', changelog: null }
+  }
+})
 export const downloadingZh = defineFixture({
   ...menuWithLanguageZh,
   store: {
     ...menuWithLanguageZh.store,
-    updateStatus: { state: 'downloading', version: '1.4.281', percent: 56 }
+    updateStatus: { state: 'downloading', version: '0.3.23', percent: 56 }
   }
 })
 export const readyZh = defineFixture({
   ...menuWithLanguageZh,
-  store: { ...menuWithLanguageZh.store, updateStatus: { state: 'downloaded', version: '1.4.281' } }
+  store: { ...menuWithLanguageZh.store, updateStatus: { state: 'downloaded', version: '0.3.23' } }
 })
 
 export const retryDownloadZh = defineFixture({
@@ -100,7 +110,7 @@ export const retryDownloadZh = defineFixture({
       state: 'error',
       message: 'Connection interrupted',
       failurePhase: 'download',
-      version: '1.4.281'
+      version: '0.3.23'
     }
   }
 })

@@ -1,4 +1,5 @@
 import { notifyUpdaterMenuChange } from '../updater-service-slot'
+import { broadcastToFullWindowsOrFallback } from '../../host/full-window-broadcast-port'
 import { app } from 'electron'
 import { loadElectronAutoUpdater, type ElectronAutoUpdater } from '../electron-updater-loader'
 import { statusesEqual } from '../releases/updater-fallback'
@@ -279,7 +280,7 @@ export abstract class UpdaterStatus extends BaseUpdaterState {
       // Deliver forced status before a queued check starts the next cycle.
       if (options?.force) {
         this.currentStatus = decoratedStatus
-        this.sendToMainWindow('updater:status', decoratedStatus)
+        broadcastToFullWindowsOrFallback(this.getMainWindow(), 'updater:status', decoratedStatus)
       }
       this.launchPendingUserInitiatedCheckAfterInFlight(pendingUserInitiatedCheckOptions)
       return
@@ -288,7 +289,7 @@ export abstract class UpdaterStatus extends BaseUpdaterState {
       return
     }
     this.currentStatus = decoratedStatus
-    this.sendToMainWindow('updater:status', decoratedStatus)
+    broadcastToFullWindowsOrFallback(this.getMainWindow(), 'updater:status', decoratedStatus)
     notifyUpdaterMenuChange()
   }
 

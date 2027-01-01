@@ -14,6 +14,7 @@ import { ensureAutoUpdaterConfigured } from './main-window-updater'
 const UPDATER_IPC_CHANNELS = [
   'updater:getStatus',
   'updater:getVersion',
+  'updater:refreshIfStale',
   'updater:check',
   'updater:download',
   'updater:quitAndInstall',
@@ -33,6 +34,10 @@ export function registerUpdaterHandlers(): void {
 
   ipcMain.handle('updater:getStatus', () => getLoadedUpdateStatus())
   ipcMain.handle('updater:getVersion', () => app.getVersion())
+  ipcMain.handle('updater:refreshIfStale', async () => {
+    await ensureAutoUpdaterConfigured()
+    return (await loadUpdaterService()).refreshUpdatesForHelpMenu()
+  })
   ipcMain.handle('updater:check', async (_event, options?: UpdateCheckOptions) => {
     await ensureAutoUpdaterConfigured()
     return (await loadUpdaterService()).checkForUpdatesFromMenu(options)

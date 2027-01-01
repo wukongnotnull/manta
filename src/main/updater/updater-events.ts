@@ -19,9 +19,11 @@ import { isExternallyManagedLinuxInstall } from './linux-package/linux-update-pa
 import * as linuxPackageRecovery from './linux-package/linux-package-update-recovery'
 import { preExtractDownloadedAppImageUpdate } from '../cli/appimage/appimage-copy-pre-extraction'
 import { prestageBunAotRuntimeForUpdate } from '../runtime/bun-aot-runtime-lifecycle'
-
-const AUTO_UPDATE_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000
-const AUTO_UPDATE_RETRY_INTERVAL_MS = 60 * 60 * 1000
+import {
+  AUTO_UPDATE_CHECK_INTERVAL_MS,
+  AUTO_UPDATE_RETRY_INTERVAL_MS,
+  OFFER_RECHECK_INTERVAL_MS
+} from './lifecycle/updater-state'
 
 export function registerAutoUpdaterHandlers({
   autoUpdater,
@@ -82,6 +84,16 @@ export function registerAutoUpdaterHandlers({
     sendStatus
   })
 
+  function completeReleaseCheck(retry: boolean, nextCheckMs: number): void {
+    if (retry) {
+      // Keep probing while the newest release is still publishing.
+      scheduleAutomaticUpdateCheck(AUTO_UPDATE_RETRY_INTERVAL_MS)
+      return
+    }
+    recordCompletedUpdateCheck()
+    scheduleAutomaticUpdateCheck(nextCheckMs)
+  }
+
   autoUpdater.on('checking-for-update', () => {
     if (!markUpdateCheckEventAttempt()) {
       return
@@ -103,6 +115,7 @@ export function registerAutoUpdaterHandlers({
     clearBackgroundCheckLaunchPending()
     const missingManifestFallback = consumeMissingManifestPrereleaseFallbackResult()
     const publishingWindowLastGoodCheck = getPublishingWindowLastGoodCheck()
+    const retry = Boolean(missingManifestFallback || publishingWindowLastGoodCheck)
     const wasUserInitiated = missingManifestFallback?.userInitiated ?? getUserInitiatedCheck()
     setUserInitiatedCheck(false)
 
@@ -122,15 +135,7 @@ export function registerAutoUpdaterHandlers({
       (compareVersions(info.version, app.getVersion()) <= 0 || daemonProtocolError)
     ) {
       clearAvailableUpdateContext()
-      if (missingManifestFallback || publishingWindowLastGoodCheck) {
-        // A missing primary manifest is transient; retain the short retry cadence.
-        scheduleAutomaticUpdateCheck(AUTO_UPDATE_RETRY_INTERVAL_MS)
-      } else {
-        recordCompletedUpdateCheck()
-        if (!wasUserInitiated) {
-          scheduleAutomaticUpdateCheck(AUTO_UPDATE_CHECK_INTERVAL_MS)
-        }
-      }
+      completeReleaseCheck(retry, AUTO_UPDATE_CHECK_INTERVAL_MS)
       sendStatus(
         getRetainedLinuxPackageManualInstallStatus() ?? {
           state: 'not-available',
@@ -164,15 +169,7 @@ export function registerAutoUpdaterHandlers({
         void prestageBunAotRuntimeForUpdate(info.version)
         // Dev jumps must not suppress real background checks by persisting lastUpdateCheckAt.
         if (!isLocalBuildCheck() && !isPinnedBuildCheck()) {
-          if (missingManifestFallback || publishingWindowLastGoodCheck) {
-            // Keep probing until the newest release finishes publishing.
-            scheduleAutomaticUpdateCheck(AUTO_UPDATE_RETRY_INTERVAL_MS)
-          } else {
-            recordCompletedUpdateCheck()
-            if (!wasUserInitiated) {
-              scheduleAutomaticUpdateCheck(AUTO_UPDATE_CHECK_INTERVAL_MS)
-            }
-          }
+          completeReleaseCheck(retry, OFFER_RECHECK_INTERVAL_MS)
         }
 
         publishUpdateOffer(
@@ -184,11 +181,7 @@ export function registerAutoUpdaterHandlers({
             ...(isExternallyManagedLinuxInstall() ? { externallyManaged: true } : {})
           },
           {
-            eligible:
-              !isLocalBuildCheck() &&
-              !isPinnedBuildCheck() &&
-              !missingManifestFallback &&
-              !publishingWindowLastGoodCheck,
+            eligible: !isLocalBuildCheck() && !isPinnedBuildCheck() && !retry,
             backgroundCheck: !wasUserInitiated && !getUserInitiatedCheck()
           }
         )
@@ -214,15 +207,10 @@ export function registerAutoUpdaterHandlers({
     setUserInitiatedCheck(false)
     clearAvailableUpdateContext()
     if (!localBuildCheck && !pinnedBuildCheck) {
-      if (missingManifestFallback || publishingWindowLastGoodCheck) {
-        // Transient publishing-window results must not defer checks for a full day.
-        scheduleAutomaticUpdateCheck(AUTO_UPDATE_RETRY_INTERVAL_MS)
-      } else {
-        recordCompletedUpdateCheck()
-        if (!wasUserInitiated) {
-          scheduleAutomaticUpdateCheck(AUTO_UPDATE_CHECK_INTERVAL_MS)
-        }
-      }
+      completeReleaseCheck(
+        Boolean(missingManifestFallback || publishingWindowLastGoodCheck),
+        AUTO_UPDATE_CHECK_INTERVAL_MS
+      )
     }
     const unsupportedSystemUpdate = getUnsupportedSystemUpdate(info, app.getVersion())
     // Preserve manual-install recovery when a recheck finds no newer release.

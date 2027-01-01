@@ -159,6 +159,7 @@ export abstract class UpdaterCheckState extends UpdaterStatus {
 
   protected beginUpdateCheckAttempt(): number {
     this.finishActiveUpdateCheckAttempt()
+    this.lastUpdateAttemptAt = Date.now()
     this.updateAvailableEventPendingAttemptId = null
     this.updateCheckAttemptSequence += 1
     this.activeUpdateCheckAttemptId = this.updateCheckAttemptSequence

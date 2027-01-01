@@ -162,7 +162,7 @@ export abstract class UpdaterScheduling extends UpdaterCheckFailure {
     this.sendSettledCheckStatus({ state: 'not-available', userInitiated })
   }
 
-  /** Offer a held release when it clears instead of up to a day later. */
+  /** Offer a held release when it clears without waiting for the next routine check. */
   private scheduleCheckWhenDelayedUpdateClears(): void {
     if (!this.delayedUpdate) {
       return

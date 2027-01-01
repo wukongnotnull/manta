@@ -12,8 +12,9 @@ import type { AutomaticUpdateMode } from '../../../shared/updater/automatic-upda
 import type { PrimaryEventSuppression, UpdateCheckVariant } from './updater-types'
 import type { TeamUpdateApproval, TeamUpdatePolicy } from '../releases/updater-release-policy'
 
-export const AUTO_UPDATE_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000
-export const AUTO_UPDATE_RETRY_INTERVAL_MS = 60 * 60 * 1000
+export const AUTO_UPDATE_CHECK_INTERVAL_MS = 15 * 60 * 1000
+export const AUTO_UPDATE_RETRY_INTERVAL_MS = 5 * 60 * 1000
+export const OFFER_RECHECK_INTERVAL_MS = 24 * 60 * 60 * 1000
 export const TEAM_POLICY_CHECK_RETRY_MS = 15_000
 // #7576: back off persistent feed failures up to this cap; completed checks reset the cadence.
 export const MAX_AUTO_UPDATE_RETRY_INTERVAL_MS = 6 * 60 * 60 * 1000
@@ -96,6 +97,7 @@ export abstract class UpdaterState {
   protected quitAndInstallNativeInvoked = false
   protected persistLastUpdateCheckAt: ((timestamp: number) => void) | null = null
   protected _getLastUpdateCheckAt: (() => number | null) | null = null
+  protected lastUpdateAttemptAt: number | null = null
   protected backgroundCheckLaunchPending = false
   // Retain promotion on the launch because its error event can precede the promise catch.
   protected backgroundCheckPromotedToUserInitiated = false

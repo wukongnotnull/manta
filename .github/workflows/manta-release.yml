@@ -286,6 +286,7 @@ jobs:
             cp "${EXE_FILE}.blockmap" "dist/${WIN_ASSET}.blockmap"
           fi
           sed -i "s|${EXE_BASE}|${WIN_ASSET}|g" dist/latest.yml
+          cp dist/latest.yml dist/stable.yml
           ls -lh dist/Manta-*-win-x64-setup.exe* dist/latest.yml
 
       - name: Upload Windows installer to Release
@@ -295,7 +296,7 @@ jobs:
         run: |
           TAG="${{ steps.meta.outputs.tag }}"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Manta $TAG" --generate-notes
-          gh release upload "$TAG" dist/Manta-*-win-x64-setup.exe* dist/latest.yml --clobber
+          gh release upload "$TAG" dist/Manta-*-win-x64-setup.exe* dist/latest.yml dist/stable.yml --clobber
 
   build-linux:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.platform == 'all' || inputs.platform == 'linux' }}
