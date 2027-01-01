@@ -4,6 +4,7 @@ import type { Translate } from '@/i18n/use-translate'
 import { basename } from '@/lib/path'
 import { getActivityThreadStatusPreview } from '@/lib/workspace/activity/activity-thread-display'
 import { resolveWorktreeBranchLabel } from '@/lib/workspace/display/worktree-default-display-name'
+import type { AgentDotState } from '../../../../../../shared/agent-dot-state'
 import { agentRowDisplayDotState } from '../../../../../../shared/agent-row-dot-state'
 import { agentListStatusNeedsYou } from '../../../../../../shared/agent-status/presentation/agent-list-status'
 import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
@@ -15,6 +16,7 @@ export type ProjectSessionRowPresentation = {
   statusSummary: string | null
   needsAttention: boolean
   isRunning: boolean
+  backgroundCommandLabel: string | null
   agentLabel: string
   worktreeName: string | null
   branchName: string | null
@@ -94,16 +96,17 @@ function normalizeComparable(value: string): string {
 
 function resolveStatusSummary({
   row,
+  dotState,
   primaryTitle,
   promptText,
   t
 }: {
   row: SessionRowStatus
+  dotState: AgentDotState
   primaryTitle: string
   promptText: string
   t: Translate
 }): { statusSummary: string | null; needsAttention: boolean } {
-  const dotState = agentRowDisplayDotState(row)
   const needsAttention = agentListStatusNeedsYou(dotState)
   const normalizedTitle = normalizeComparable(primaryTitle)
 
@@ -178,8 +181,10 @@ export function resolveProjectSessionRowPresentation({
   t: Translate
 }): ProjectSessionRowPresentation {
   const status = sessionRowStatus(row)
+  const dotState = agentRowDisplayDotState(status)
   const { statusSummary, needsAttention } = resolveStatusSummary({
     row: status,
+    dotState,
     primaryTitle,
     promptText,
     t
@@ -192,6 +197,13 @@ export function resolveProjectSessionRowPresentation({
     statusSummary,
     needsAttention,
     isRunning: row.rowSource === 'live' && status.state === 'working',
+    backgroundCommandLabel:
+      dotState === 'done' &&
+      row.rowSource === 'live' &&
+      row.state === 'working' &&
+      row.entry.backgroundCommandRunning
+        ? `${t('components.native-chat.backgroundTasks.command', 'Background command')} · ${t('sidebar.projectSessions.running', 'Running')}`
+        : null,
     agentLabel: formatAgentTypeLabel(row.agentType),
     worktreeName,
     branchName,

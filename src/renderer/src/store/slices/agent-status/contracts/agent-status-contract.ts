@@ -56,6 +56,7 @@ export type AgentStatusPayload = ParsedAgentStatusPayload & {
   subagentObservation?: AgentStatusEntry['subagentObservation']
   /** The host's child views for a structured session; see `AgentStatusEntry.children`. */
   children?: AgentStatusEntry['children']
+  backgroundCommandRunning?: AgentStatusEntry['backgroundCommandRunning']
   orchestration?: AgentStatusOrchestrationContext
   promptInteractionKey?: string
   restoredUnconfirmed?: boolean

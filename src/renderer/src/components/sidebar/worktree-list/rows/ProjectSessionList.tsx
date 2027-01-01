@@ -1,9 +1,7 @@
 import React, { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
-import { DotsThree as MoreHorizontal, Folder, GitBranch } from '@phosphor-icons/react'
+import { DotsThree as MoreHorizontal } from '@phosphor-icons/react'
 import { useAppStoreEntry, useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { agentAttentionTurnAt } from '@/attention/agent-attention-acknowledgement'
-import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
-import { WorktreeSplitIcon } from '@/components/icons/WorktreeSplitIcon'
 import type { DashboardAgentRow } from '@/components/dashboard/rows/dashboard-agent-row'
 import { useAgentRowConversationNaming } from '@/components/dashboard/rows/use-agent-row-conversation-name'
 import { useClaudeAgentRowView } from '@/components/dashboard/rows/use-claude-agent-row-view'
@@ -35,11 +33,10 @@ import { isFolderRepo } from '../../../../../../shared/repository/repo-kind'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { useFocusedAgentPaneKey } from '../../workspace-card/activity/focused-agent-row-highlight'
 import { activateWorktreeAgentPane } from '../../workspace-card/activity/use-worktree-agent-activation'
-import { MiddleTruncatedLabel } from './MiddleTruncatedLabel'
+import { ProjectSessionRowMeta } from './ProjectSessionRowMeta'
 import {
   resolveProjectSessionPrimaryTitle,
-  resolveProjectSessionRowPresentation,
-  splitMiddleTruncateLabel
+  resolveProjectSessionRowPresentation
 } from './project-session-row-presentation'
 import { useProjectSessionRows } from './use-project-session-rows'
 import { useSessionRowRename } from './use-session-row-rename'
@@ -79,15 +76,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
     promptText,
     agentType: row.agentType
   })
-  const {
-    statusSummary,
-    needsAttention,
-    isRunning,
-    agentLabel,
-    worktreeName,
-    branchName,
-    isFolderWorkspace
-  } = resolveProjectSessionRowPresentation({
+  const presentation = resolveProjectSessionRowPresentation({
     row,
     worktree,
     isFolderRepo: isNonGitFolderRepo,
@@ -95,8 +84,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
     promptText,
     t
   })
-  const hasLongWorktree = Boolean(worktreeName && splitMiddleTruncateLabel(worktreeName).tail)
-  const hasLongBranch = Boolean(branchName && splitMiddleTruncateLabel(branchName).tail)
+  const { statusSummary, needsAttention, isRunning, worktreeName, branchName } = presentation
 
   const { editing, setEditing, draftTitle, setDraftTitle, inputRef, commitRename, cancelRename } =
     useSessionRowRename(primaryTitle, row.tab.id)
@@ -243,43 +231,7 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
               {statusSummary}
             </span>
           ) : null}
-          <div className="flex min-w-0 items-center gap-1.5 pt-0.5 text-3xs leading-3.5 text-muted-foreground">
-            <span
-              className="inline-flex shrink-0 items-center"
-              title={agentLabel}
-              aria-label={agentLabel}
-            >
-              <AgentTypeIcon agentType={row.agentType} size={10} className="grayscale opacity-70" />
-            </span>
-            {worktreeName ? (
-              <span
-                className={cn(
-                  'inline-flex min-w-0 items-center gap-0.5',
-                  hasLongWorktree ? (hasLongBranch ? 'max-w-[46%] shrink' : 'shrink') : 'shrink-0'
-                )}
-                title={worktreeName}
-              >
-                {isFolderWorkspace ? (
-                  <Folder className="size-2.5 shrink-0 opacity-75" aria-hidden="true" />
-                ) : (
-                  <WorktreeSplitIcon className="size-2.5 shrink-0 opacity-75" />
-                )}
-                <MiddleTruncatedLabel text={worktreeName} />
-              </span>
-            ) : null}
-            {branchName ? (
-              <span
-                className={cn(
-                  'inline-flex min-w-0 items-center gap-0.5',
-                  hasLongBranch ? 'flex-1' : 'shrink-0'
-                )}
-                title={branchName}
-              >
-                <GitBranch className="size-2.5 shrink-0 opacity-75" aria-hidden="true" />
-                <MiddleTruncatedLabel text={branchName} />
-              </span>
-            ) : null}
-          </div>
+          <ProjectSessionRowMeta agentType={row.agentType} presentation={presentation} />
           {isRunning || isUnvisited ? (
             <span className="pointer-events-none absolute top-1.5 right-1.5 z-10 flex h-6 items-center bg-linear-to-l from-[var(--session-row-surface)] via-[var(--session-row-surface)] via-60% to-transparent pl-3 pr-1 can-hover:group-hover/session-row:hidden can-hover:group-focus-within/session-row:hidden can-hover:group-has-[[data-state=open]]/session-row:hidden">
               {isRunning ? (

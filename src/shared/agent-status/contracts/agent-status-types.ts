@@ -124,6 +124,8 @@ export type AgentStatusEntry = {
    *  (OSC, launch seeds), where readers fall back to `state`. */
   mainAgent?: AgentMainAgentStatus
   claudeTaskWakeupPending?: AgentStatusPayload['claudeTaskWakeupPending']
+  /** Command presence only. Monitoring can also mean a schedule or workflow. */
+  backgroundCommandRunning?: true
   /** The host's child-work views for this session, when it publishes them; child rows then read
    *  these instead of `subagents`. Absent from older hosts. */
   children?: AgentChildWorkView[]

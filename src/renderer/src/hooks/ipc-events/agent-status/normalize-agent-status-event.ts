@@ -23,6 +23,7 @@ export function normalizeAgentStatusEvent(
     interrupted: data.interrupted,
     sessionBoundary: data.sessionBoundary,
     turnCompletedAt: data.turnCompletedAt,
+    backgroundCommands: data.backgroundCommands,
     claudeTaskWakeupPending: data.claudeTaskWakeupPending,
     subagents: data.subagents,
     mainAgent: data.mainAgent

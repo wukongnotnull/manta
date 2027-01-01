@@ -8,8 +8,11 @@ import type { AgentStatusPayload } from '../contracts/agent-status-contract'
 export function liveEntryChildFields(
   existing: AgentStatusEntry | undefined,
   payload: AgentStatusPayload
-): Pick<AgentStatusEntry, 'subagents' | 'children'> {
+): Pick<AgentStatusEntry, 'subagents' | 'children' | 'backgroundCommandRunning'> {
   return {
+    ...(payload.backgroundCommandRunning || payload.backgroundCommands?.length
+      ? { backgroundCommandRunning: true }
+      : {}),
     subagents: agentSubagentsEqual(existing?.subagents, payload.subagents)
       ? existing?.subagents
       : payload.subagents,

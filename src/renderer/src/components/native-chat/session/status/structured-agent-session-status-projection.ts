@@ -123,10 +123,18 @@ export function projectStructuredSessionSummaryFields(
   // Before its first request a chat reads as a TUI after SessionStart: an idle session boundary, not a finished turn.
   const opened = !summary.status
   const { children, subagents } = childWorkFor(summary)
+  const childWork = children ?? summary.backgroundTasks
+  const backgroundCommandRunning =
+    observation === 'live' &&
+    childWork?.some(
+      (task) =>
+        task.kind === 'command' &&
+        (task.state === undefined || task.state === 'working' || task.state === 'monitoring')
+    )
   // Shared with `worktree ps`, so the CLI and this row cannot disagree about one session.
   const agentStatus = structuredAgentSessionAgentStatus({
     status: summary.status ?? 'idle',
-    childWork: children ?? summary.backgroundTasks,
+    childWork,
     turnOutcome: summary.turnOutcome,
     ...(summary.stopping ? { stopping: summary.stopping } : {}),
     ...(summary.awaitsAnswer ? { awaitsAnswer: summary.awaitsAnswer } : {}),
@@ -156,6 +164,7 @@ export function projectStructuredSessionSummaryFields(
     ...(summary.lastAssistantMessage ? { lastAssistantMessage: summary.lastAssistantMessage } : {}),
     ...(subagents ? { subagents } : {}),
     ...(children ? { children } : {}),
+    ...(backgroundCommandRunning ? { backgroundCommandRunning: true as const } : {}),
     ...(subagents || children ? { subagentObservation: observation } : {}),
     sessionBoundary: opened
   } as const
@@ -201,6 +210,7 @@ export function projectStatus(
     current.lastAssistantMessage === summary.lastAssistantMessage &&
     agentSubagentsEqual(current.subagents, subagents) &&
     agentChildWorkViewsEqual(current.children, children) &&
+    current.backgroundCommandRunning === desired.backgroundCommandRunning &&
     current.subagentObservation === desired.subagentObservation &&
     current.sessionBoundary === desired.sessionBoundary &&
     current.updatedAt === summary.updatedAt &&
