@@ -1,10 +1,5 @@
 import React from 'react'
-import {
-  CaretDown as ChevronDown,
-  CaretRight as ChevronRight,
-  ArrowClockwise as RefreshCw,
-  SlidersHorizontal as Settings2
-} from '@phosphor-icons/react'
+import { CaretRight, ArrowClockwise } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
@@ -15,7 +10,7 @@ import type { StatusBarUsageMode } from '../../../../../shared/status-bar/status
 import { createPoolGroupLabelIndex } from '../../../../../shared/agent-usage/display/grouped-usage-pool'
 import { getBlockedUsageWindows } from '../../../../../shared/agent-usage/rate-limits/rate-limit-spent-windows'
 import { formatPrepaidBalanceSummary } from '../../../../../shared/agent-usage/display/prepaid-balance-format'
-import { formatTimeAgo, ProviderIcon } from '../../status-bar/usage/provider-usage-labels'
+import { formatTimeAgo } from '../../status-bar/usage/provider-usage-labels'
 import { ProviderPanel } from '../../status-bar/usage/provider-usage-panel'
 import { UsageBar, UsageValue } from '../../status-bar/usage/usage-meter'
 import { formatPlanLabel } from '../../status-bar/usage/usage-roster-formatting'
@@ -32,7 +27,10 @@ import { formatBlockedUsageReason } from '../../status-bar/usage/usage-blocked-r
 import { PrepaidBalanceRosterSummary } from '../../status-bar/usage/PrepaidBalanceDetails'
 import { UsageNoteInfo } from '../../status-bar/usage/UsageNoteInfo'
 import { isOwnerNotSetUpPlaceholder } from '../../status-bar/usage/owner-usage-rate-limits'
-import { needsUsageRefresh } from '../../status-bar/usage/usage-row-actions'
+import {
+  canRefreshProviderUsage,
+  needsUsageRefresh
+} from '../../status-bar/usage/usage-row-actions'
 import type { OwnerUsageRateLimits } from '../../status-bar/usage/use-owner-usage-rate-limits'
 import { getAccountOwnerKey } from '../../status-bar/accounts/owner-account-rows'
 import { SidebarUsageClaudeActions } from './SidebarUsageClaudeActions'
@@ -107,14 +105,8 @@ export function SidebarUsageProviderRow({
     : t('auto.components.status.bar.tooltip.notYetUpdated', 'Not yet updated')
 
   return (
-    <div
-      data-sidebar-usage-provider={p.provider}
-      className={cn(
-        'group rounded-lg border border-transparent transition-colors duration-150 ease-swift',
-        expanded ? 'border-border/70 bg-card/70' : 'hover:bg-accent/55'
-      )}
-    >
-      <div className="flex items-start gap-1 px-2 py-2">
+    <div data-sidebar-usage-provider={p.provider}>
+      <div className="group flex items-start gap-1 rounded-lg pr-1.5 hover:bg-control-ghost-hover">
         <Button
           type="button"
           variant="hit-zone"
@@ -129,146 +121,130 @@ export function SidebarUsageProviderRow({
           }}
           className="min-w-0 flex-1"
         >
-          <span className="flex w-full min-w-0 flex-col gap-1.5 text-left">
-            <div className="flex min-w-0 items-center gap-1.5">
-              {placeholder ? (
-                <span className="size-3.5 shrink-0" aria-hidden="true" />
-              ) : expanded ? (
-                <ChevronDown
-                  className="size-3.5 shrink-0 text-muted-foreground"
-                  aria-hidden="true"
-                />
-              ) : (
-                <ChevronRight
-                  className="size-3.5 shrink-0 text-muted-foreground"
-                  aria-hidden="true"
-                />
-              )}
-              <ProviderIcon provider={p.provider} />
-              <span className="min-w-0 truncate text-footnote font-medium text-foreground">
+          <span className="flex w-full min-w-0 flex-col pl-2.25 text-left text-control-xs leading-4 text-muted-foreground">
+            <span className="flex h-8 min-w-0 items-center gap-1.5">
+              <CaretRight
+                className={cn(
+                  'size-2.75 text-control-placeholder motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-swift',
+                  placeholder && 'invisible',
+                  expanded && 'rotate-90'
+                )}
+                aria-hidden="true"
+              />
+              <span
+                className="truncate text-settings-detail font-medium text-foreground"
+                title={name}
+              >
                 {name}
               </span>
               {plan ? (
-                <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-3xs font-medium text-muted-foreground">
+                <span
+                  className="max-w-20 truncate rounded-sm bg-control-secondary px-1.5 py-px"
+                  title={plan}
+                >
                   {plan}
                 </span>
               ) : null}
 
-              {/* Right-aligned compact summary or non-usage status */}
-              <div className="ml-auto flex shrink-0 items-center gap-1.5">
-                {hasUsage && (isCompact || expanded) ? (
-                  headline ? (
-                    <span className={cn('flex items-center gap-1.5', pulseClass)}>
-                      <UsageBar
-                        usedPercent={headline.window.usedPercent}
-                        display={display}
-                        tone="health"
-                        className="h-[5px] w-12"
-                      />
-                      <UsageValue
-                        usedPercent={headline.window.usedPercent}
-                        display={display}
-                        className="w-8 text-right text-xs font-medium text-foreground"
-                      />
-                    </span>
-                  ) : p.prepaidBalance ? (
+              {headline ? (
+                <span className={cn('ml-auto flex shrink-0 items-center gap-2', pulseClass)}>
+                  <UsageBar
+                    usedPercent={headline.window.usedPercent}
+                    display={display}
+                    tone="health"
+                    className="h-1.5 w-12 bg-control-ghost-hover"
+                  />
+                  <UsageValue
+                    usedPercent={headline.window.usedPercent}
+                    display={display}
+                    className="w-8.5 text-right"
+                  />
+                </span>
+              ) : p.prepaidBalance && !showInlineBars ? (
+                <span className={cn('ml-auto truncate tabular-nums', pulseClass)}>
+                  {formatPrepaidBalanceSummary(p.prepaidBalance)}
+                </span>
+              ) : !hasUsage ? (
+                <span className={cn('ml-auto flex min-w-0 items-center gap-1', pulseClass)}>
+                  {state.statusLabel ? (
                     <span
-                      className={cn('text-xs font-medium tabular-nums text-foreground', pulseClass)}
+                      className="max-w-40 truncate text-xs text-control-placeholder"
+                      title={state.statusLabel}
                     >
-                      {formatPrepaidBalanceSummary(p.prepaidBalance)}
+                      {state.statusLabel}
                     </span>
-                  ) : null
-                ) : !hasUsage ? (
-                  <>
-                    {state.statusLabel ? (
-                      <span
-                        className={cn(
-                          'max-w-36 truncate text-2xs text-muted-foreground',
-                          pulseClass
-                        )}
-                      >
-                        {state.statusLabel}
-                      </span>
-                    ) : null}
-                    {state.note ? <UsageNoteInfo note={state.note} /> : null}
-                  </>
-                ) : null}
-              </div>
-            </div>
+                  ) : null}
+                  {state.note ? <UsageNoteInfo note={state.note} /> : null}
+                </span>
+              ) : null}
+            </span>
 
-            {/* Secondary detail line for API-key estimates / unavailable notes when collapsed */}
             {!hasUsage && !expanded && !isCompact && state.detail ? (
-              <div className="pl-5 text-2xs text-muted-foreground">{state.detail}</div>
+              <span className="pb-2 pl-4.25 text-control-placeholder">{state.detail}</span>
             ) : null}
 
-            {/* Detailed mode primary progress bars (health-toned) when collapsed */}
             {showInlineBars ? (
-              <div className={cn('space-y-1.5 pl-5', pulseClass)}>
+              <span className={cn('pb-2 pl-4.25', pulseClass)}>
                 {sections.length > 0 ? (
-                  <div className="space-y-1">
-                    {sections.map((section) => {
-                      const label = shortUsageLabel(p, section, false, t, poolContext)
-                      const isBlocked = Boolean(blocked?.has(section.window))
-                      const blockedTitle = isBlocked
-                        ? formatBlockedUsageReason(p, blocked?.get(section.window), now, t)
-                        : undefined
-                      const scopedTitle = formatScopedUsageTitle(
-                        p,
-                        { ...section, label },
-                        display,
-                        t
-                      )
-                      return (
-                        <div
-                          key={section.label}
-                          data-usage-window={section.label}
-                          title={
-                            scopedTitle && blockedTitle
-                              ? `${scopedTitle}. ${blockedTitle}`
-                              : (blockedTitle ?? scopedTitle)
-                          }
-                          className={cn('flex items-center gap-2', isBlocked && 'opacity-50')}
-                        >
-                          <span className="w-16 shrink-0 truncate text-2xs text-muted-foreground">
-                            {label}
-                          </span>
-                          <UsageBar
-                            usedPercent={section.window.usedPercent}
-                            display={display}
-                            tone={isBlocked ? 'plain' : 'health'}
-                            className="h-[5px] flex-1"
-                          />
-                          <UsageValue
-                            usedPercent={section.window.usedPercent}
-                            display={display}
-                            className="w-8 shrink-0 text-right text-2xs font-medium text-foreground"
-                          />
-                        </div>
-                      )
-                    })}
-                  </div>
+                  sections.map((section) => {
+                    const label = shortUsageLabel(p, section, false, t, poolContext)
+                    const isBlocked = Boolean(blocked?.has(section.window))
+                    const blockedTitle = isBlocked
+                      ? formatBlockedUsageReason(p, blocked?.get(section.window), now, t)
+                      : undefined
+                    const scopedTitle = formatScopedUsageTitle(p, { ...section, label }, display, t)
+                    return (
+                      <span
+                        key={section.label}
+                        data-usage-window={section.label}
+                        title={
+                          scopedTitle && blockedTitle
+                            ? `${scopedTitle}. ${blockedTitle}`
+                            : (blockedTitle ?? scopedTitle)
+                        }
+                        className={cn('flex items-center gap-2 py-0.75', isBlocked && 'opacity-50')}
+                      >
+                        <span className="w-19 shrink-0 truncate">{label}</span>
+                        <UsageBar
+                          usedPercent={section.window.usedPercent}
+                          display={display}
+                          tone={isBlocked ? 'plain' : 'health'}
+                          className="h-1.5 flex-1 bg-control-ghost-hover"
+                        />
+                        <UsageValue
+                          usedPercent={section.window.usedPercent}
+                          display={display}
+                          className="w-8.5 shrink-0 text-right"
+                        />
+                      </span>
+                    )
+                  })
                 ) : p.prepaidBalance ? (
                   <PrepaidBalanceRosterSummary balance={p.prepaidBalance} inset={false} />
                 ) : null}
                 {soonestReset ? (
-                  <div className="text-3xs text-muted-foreground">{soonestReset}</div>
+                  <span className="block pt-1 pb-0.5 text-control-placeholder">{soonestReset}</span>
                 ) : null}
-              </div>
+              </span>
             ) : null}
           </span>
         </Button>
 
-        {/* Trailing row actions (Sign in / Refresh) */}
-        <div className="flex shrink-0 items-center gap-0.5 pt-0.5">
+        <div className="flex h-8 shrink-0 items-center gap-1">
           {showSignIn ? (
-            <Button type="button" variant="secondary" size="xxs" onClick={onOpenAccounts}>
+            <Button
+              type="button"
+              variant="link-underlined"
+              size="inlineText"
+              onClick={onOpenAccounts}
+            >
               {t('auto.components.status.bar.StatusBar.c35af53b73', 'Sign in')}
             </Button>
           ) : null}
           {!placeholder ? (
             <span
               className={cn(
-                'inline-flex transition-opacity duration-150',
+                'inline-flex motion-safe:transition-opacity',
                 isRefreshing || showAlwaysRefresh || expanded
                   ? 'opacity-100'
                   : 'can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100'
@@ -276,24 +252,28 @@ export function SidebarUsageProviderRow({
             >
               <Button
                 type="button"
-                variant="ghost-muted"
-                size="icon-xs"
-                disabled={isRefreshing}
+                variant="ghost"
+                size="icon-xxs"
+                disabled={!actionsAvailable || isRefreshing || !canRefreshProviderUsage(p.provider)}
                 aria-label={t('sidebar.usage.refreshProvider', 'Refresh {{name}}', {
                   name
                 })}
                 onClick={onRefresh}
               >
-                <RefreshCw className={cn('size-3', isRefreshing && 'animate-spin')} />
+                <ArrowClockwise
+                  className={cn(
+                    'size-2.75 text-control-placeholder',
+                    isRefreshing && 'motion-safe:animate-spin'
+                  )}
+                />
               </Button>
             </span>
           ) : null}
         </div>
       </div>
 
-      {/* Inline expanded panel */}
       {expanded && !placeholder ? (
-        <div className="space-y-2.5 border-t border-border/60 bg-muted/20 px-3 py-2.5">
+        <div className="space-y-2 pr-2 pb-2 pl-6.5">
           <ProviderPanel
             p={p}
             embedded
@@ -327,11 +307,10 @@ export function SidebarUsageProviderRow({
             )
           ) : null}
 
-          <div className="flex items-center justify-between gap-2 border-t border-border/50 pt-2">
-            <span className="min-w-0 truncate text-3xs text-muted-foreground">{updatedAgo}</span>
+          <div className="flex flex-wrap items-center justify-between gap-x-1">
+            <span className="text-control-xs text-control-placeholder">{updatedAgo}</span>
             {actionsAvailable ? (
-              <Button type="button" variant="ghost-muted" size="xs" onClick={onOpenAccounts}>
-                <Settings2 className="size-3" aria-hidden="true" />
+              <Button type="button" variant="ghost" size="xs" onClick={onOpenAccounts}>
                 {t('sidebar.usage.manageInSettings', 'Manage in Settings')}
               </Button>
             ) : null}

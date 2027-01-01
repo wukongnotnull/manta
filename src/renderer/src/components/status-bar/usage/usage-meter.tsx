@@ -14,10 +14,7 @@ import { formatBareUsagePercentage } from './usage-percentage-label'
 import { usageBarClass, type UsageBarTone } from './usage-health-tone'
 import { appStoreActions } from '@/store/actions'
 
-/**
- * Track stays neutral; the fill is the displayed %. Only a provider's details card passes
- * tone="health" to color the fill by consumption; everywhere else it stays grey.
- */
+/** Width follows the display preference, while health always reflects consumption. */
 export function UsageBar({
   usedPercent,
   display,
@@ -37,7 +34,7 @@ export function UsageBar({
       className={cn('block overflow-hidden rounded-full', trackClassName, className)}
     >
       <span
-        className={`block h-full rounded-full transition-all duration-300 ${usageBarClass(usedPercent, tone)}`}
+        className={`block h-full rounded-full motion-safe:transition-[width] motion-safe:duration-300 motion-safe:ease-swift ${usageBarClass(usedPercent, tone)}`}
         style={{ width: `${getDisplayedUsagePercentage(usedPercent, display)}%` }}
       />
     </span>
@@ -74,9 +71,11 @@ export function useUsageDisplayLabel(display: UsagePercentageDisplay): string {
  * Inside a menu it must be a menu item: Radix menus swallow Tab, so a plain button is unreachable.
  */
 export function UsageDisplayToggle({
-  asMenuItem = false
+  asMenuItem = false,
+  variant = 'muted-field-icon'
 }: {
   asMenuItem?: boolean
+  variant?: 'muted-field-icon' | 'ghost'
 }): React.JSX.Element {
   const t = useTranslate()
   const display = normalizeUsagePercentageDisplay(useAppStoreKey('usagePercentageDisplay'))
@@ -90,7 +89,7 @@ export function UsageDisplayToggle({
   const button = (
     <Button
       type="button"
-      variant="muted-field-icon"
+      variant={variant}
       size="xs"
       title={actionLabel}
       // Why not aria-label: the accessible name must contain the visible "Used"/"Left" (WCAG 2.5.3).

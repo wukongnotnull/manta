@@ -78,14 +78,15 @@ export function SidebarUsageButton({
 
       {hasOpened ? (
         <PopoverContent
-          tone="panel"
           wheelScroll
           side="top"
           align="end"
           sideOffset={8}
           collisionPadding={COLLISION_PADDING}
+          aria-label={label}
+          data-sidebar-hover-hold=""
           data-testid="sidebar-usage-popover"
-          className="w-[380px] max-w-[calc(100vw-16px)]"
+          className="w-74 max-w-[calc(100vw-1rem)]"
         >
           <SidebarUsagePopoverContent
             controller={controller}

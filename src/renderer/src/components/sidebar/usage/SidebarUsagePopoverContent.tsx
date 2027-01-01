@@ -1,13 +1,7 @@
 import React, { useMemo, useState } from 'react'
-import {
-  ChartBar as BarChart3,
-  Gauge,
-  ListBullets as LayoutList,
-  List,
-  ArrowClockwise as RefreshCw,
-  Users
-} from '@phosphor-icons/react'
+import { Gauge, ListBullets, List, ArrowClockwise } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
+import { menuSeparatorVariants } from '@/components/ui/menu-item'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -67,28 +61,34 @@ export function SidebarUsagePopoverContent({
   const refreshBusy = isRefreshing || anyFetching
 
   return (
-    <div className="flex flex-col text-popover-foreground">
-      {/* Header */}
-      <div className="border-b border-border/70 px-3 py-2">
+    <div
+      data-usage-palette="menu"
+      className="flex max-h-(--radix-popover-content-available-height) flex-col [--foreground:var(--popover-foreground)]"
+    >
+      <div className="shrink-0 px-2.5 pt-2 pb-1.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-footnote font-semibold text-foreground">
+          <span className="min-w-0 truncate text-footnote font-medium">
             {t('sidebar.usage.title', 'Agent usage')}
           </span>
-          <div className="flex items-center gap-1">
-            <UsageDisplayToggle />
+          <div className="flex items-center gap-0.5 in-data-[suppress-initial-focus-ring]:[--cds-focus-glow:transparent]">
+            <UsageDisplayToggle variant="ghost" />
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
                   type="button"
-                  variant="ghost-muted"
-                  size="icon-xs"
+                  variant="ghost"
+                  size="icon-sm"
                   aria-label={densityLabel}
                   aria-pressed={isCompact}
                   onClick={() =>
                     appStoreActions.setStatusBarUsageMode(isCompact ? 'verbose' : 'compact')
                   }
                 >
-                  {isCompact ? <LayoutList className="size-3.5" /> : <List className="size-3.5" />}
+                  {isCompact ? (
+                    <ListBullets className="size-3.25" />
+                  ) : (
+                    <List className="size-3.25" />
+                  )}
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>
@@ -99,8 +99,8 @@ export function SidebarUsagePopoverContent({
               <TooltipTrigger asChild>
                 <Button
                   type="button"
-                  variant="ghost-muted"
-                  size="icon-xs"
+                  variant="ghost"
+                  size="icon-sm"
                   disabled={!actionsAvailable || refreshBusy}
                   aria-label={t(
                     'auto.components.status.bar.StatusBar.3325d996cb',
@@ -108,7 +108,9 @@ export function SidebarUsagePopoverContent({
                   )}
                   onClick={() => void handleRefresh()}
                 >
-                  <RefreshCw className={cn('size-3.5', refreshBusy && 'animate-spin')} />
+                  <ArrowClockwise
+                    className={cn('size-3.25', refreshBusy && 'motion-safe:animate-spin')}
+                  />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={4}>
@@ -124,8 +126,8 @@ export function SidebarUsagePopoverContent({
         ) : null}
       </div>
 
-      {/* Body */}
-      <div className="max-h-[min(440px,calc(var(--radix-popover-content-available-height,600px)-92px))] overflow-y-auto p-1.5 scrollbar-sleek">
+      <div className={menuSeparatorVariants()} aria-hidden="true" />
+      <div className="max-h-[470px] overflow-y-auto overscroll-contain px-1.25 py-0.5 scrollbar-sleek">
         {rosterProviders.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-2.5 px-4 py-8 text-center">
             <div className="flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground">
@@ -142,63 +144,51 @@ export function SidebarUsagePopoverContent({
                 )}
               </p>
             </div>
-            {actionsAvailable ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="xs"
-                onClick={() => handleOpenProviderAccounts(null, onClose)}
-              >
-                {t('auto.components.status.bar.StatusBar.75ded02687', 'Manage Accounts…')}
-              </Button>
-            ) : null}
           </div>
         ) : (
-          <div className="space-y-0.5">
-            {rosterProviders.map((provider) => {
-              const isExpanded = expandedProvider === provider.provider
-              return (
-                <SidebarUsageProviderRow
-                  key={provider.provider}
-                  provider={provider}
-                  display={usagePercentageDisplay}
-                  mode={statusBarUsageMode}
-                  now={now}
-                  expanded={isExpanded}
-                  onToggleExpand={() =>
-                    setExpandedProvider((current) =>
-                      current === provider.provider ? null : provider.provider
-                    )
-                  }
-                  isRefreshing={isProviderRefreshing(provider.provider)}
-                  actionsAvailable={actionsAvailable}
-                  canSignIn={canSignInFromUsageRow(provider.provider)}
-                  ownerUsage={ownerUsage}
-                  onRefresh={() => void handleRefreshProvider(provider.provider)}
-                  onOpenAccounts={() => handleOpenProviderAccounts(provider.provider, onClose)}
-                  onClosePopover={onClose}
-                />
-              )
-            })}
-          </div>
+          rosterProviders.map((provider) => (
+            <SidebarUsageProviderRow
+              key={provider.provider}
+              provider={provider}
+              display={usagePercentageDisplay}
+              mode={statusBarUsageMode}
+              now={now}
+              expanded={expandedProvider === provider.provider}
+              onToggleExpand={() =>
+                setExpandedProvider((current) =>
+                  current === provider.provider ? null : provider.provider
+                )
+              }
+              isRefreshing={isProviderRefreshing(provider.provider)}
+              actionsAvailable={actionsAvailable}
+              canSignIn={canSignInFromUsageRow(provider.provider)}
+              ownerUsage={ownerUsage}
+              onRefresh={() => void handleRefreshProvider(provider.provider)}
+              onOpenAccounts={() => handleOpenProviderAccounts(provider.provider, onClose)}
+              onClosePopover={onClose}
+            />
+          ))
         )}
       </div>
 
-      {/* Footer */}
       {actionsAvailable ? (
-        <div className="flex items-center justify-between gap-2 border-t border-border/70 px-2 py-1.5">
-          <UsageFooterAction
-            projectScoped={projectScoped}
-            onClick={() => handleOpenProviderAccounts(null, onClose)}
-          >
-            <Users className="size-3" aria-hidden="true" />
-            {t('sidebar.usage.manageAccounts', 'Manage accounts')}
-          </UsageFooterAction>
-          <UsageFooterAction projectScoped={projectScoped} onClick={() => handleOpenStats(onClose)}>
-            <BarChart3 className="size-3" aria-hidden="true" />
-            {t('sidebar.usage.detailedStats', 'Detailed stats')}
-          </UsageFooterAction>
-        </div>
+        <>
+          <div className={menuSeparatorVariants()} aria-hidden="true" />
+          <div className="flex shrink-0 flex-wrap items-center justify-between px-1.5 py-1">
+            <UsageFooterAction
+              projectScoped={projectScoped}
+              onClick={() => handleOpenProviderAccounts(null, onClose)}
+            >
+              {t('sidebar.usage.manageAccounts', 'Manage accounts')}
+            </UsageFooterAction>
+            <UsageFooterAction
+              projectScoped={projectScoped}
+              onClick={() => handleOpenStats(onClose)}
+            >
+              {t('sidebar.usage.detailedStats', 'Detailed stats')}
+            </UsageFooterAction>
+          </div>
+        </>
       ) : null}
     </div>
   )
@@ -215,7 +205,7 @@ function UsageFooterAction({
 }): React.JSX.Element {
   const t = useTranslate()
   const button = (
-    <Button type="button" variant="ghost-muted" size="xs" onClick={onClick}>
+    <Button type="button" variant="ghost" size="sm" onClick={onClick}>
       {children}
     </Button>
   )

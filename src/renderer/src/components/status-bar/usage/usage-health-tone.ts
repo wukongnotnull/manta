@@ -20,10 +20,10 @@ export function getUsageHealthTone(usedPercent: number): UsageHealthTone {
 }
 
 const BAR_CLASS: Record<UsageHealthTone, string> = {
-  healthy: 'bg-emerald-600 dark:bg-emerald-500',
+  healthy: 'bg-emerald-600 dark:bg-emerald-500 [[data-usage-palette=menu]_&]:bg-(--cds-success)',
   // Why 600 in light: yellow-500 barely separates from the light track.
-  warning: 'bg-yellow-600 dark:bg-yellow-500',
-  urgent: 'bg-red-500'
+  warning: 'bg-yellow-600 dark:bg-yellow-500 [[data-usage-palette=menu]_&]:bg-status-warning',
+  urgent: 'bg-red-500 [[data-usage-palette=menu]_&]:bg-destructive'
 }
 
 /** Grey fill for bars outside a provider's details card, where usage stays uncolored. */

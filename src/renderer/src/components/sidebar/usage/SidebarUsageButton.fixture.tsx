@@ -1,5 +1,6 @@
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { setRendererUiLanguage } from '@/i18n/i18n'
 import { createEmptyRateLimitState } from '../../../../../shared/agent-usage/rate-limits/rate-limit-state-factory'
 import type {
   ProviderRateLimits,
@@ -136,6 +137,31 @@ export const compactOpen = defineFixture({
     usagePercentageDisplay: 'remaining'
   },
   render: () => <UsagePopoverFrame />
+})
+
+export const compactZh = defineFixture({
+  ...compactOpen,
+  width: 336,
+  store: {
+    ...compactOpen.store,
+    usagePercentageDisplay: 'used',
+    rateLimits: createEmptyRateLimitState({
+      devin: makeProvider('devin', {
+        planType: 'Max',
+        weekly: makeWindow(100, 10080, 2 * 86400_000)
+      }),
+      antigravity: SEEDED_RATE_LIMITS.antigravity,
+      cursor: makeProvider('cursor', {
+        planType: 'Plus',
+        monthly: makeWindow(72, 43200, 12 * 86400_000)
+      }),
+      codex: makeProvider('codex', { planType: 'pro', session: makeWindow(2, 300, 3600_000) }),
+      claude: makeProvider('claude', { status: 'error', error: 'Not signed in' })
+    })
+  },
+  interact: async () => {
+    await setRendererUiLanguage('zh')
+  }
 })
 
 export const emptyOpen = defineFixture({
