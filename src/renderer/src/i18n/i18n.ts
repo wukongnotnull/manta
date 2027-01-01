@@ -40,8 +40,21 @@ const NON_DEFAULT_LOCALE_URLS: Record<Exclude<SupportedUiLocale, 'en'>, string> 
 
 const LOCALE_CATALOG_URLS = new Map<string, string>(Object.entries(NON_DEFAULT_LOCALE_URLS))
 
+// Bundled dev keeps the initial ?url asset after edits. Lazy raw imports track the JSON source.
+const devCatalogs =
+  import.meta.hot && import.meta.env.MODE === 'development'
+    ? import.meta.glob<string>(['./locales/*.json', '!./locales/en.json'], {
+        query: '?raw',
+        import: 'default'
+      })
+    : undefined
+
 // Built-in catalogs ship every CLDR plural form (sync:localization-catalog), so they load as-is.
-async function fetchLocaleCatalog(url: string): Promise<Record<string, unknown>> {
+async function fetchLocaleCatalog(language: string, url: string): Promise<Record<string, unknown>> {
+  const loadSource = devCatalogs?.[`./locales/${language}.json`]
+  if (loadSource) {
+    return JSON.parse(await loadSource())
+  }
   const response = await fetch(url, { cache: 'no-cache' })
   if (!response.ok) {
     throw new Error(`Language catalog request failed: ${response.status}`)
@@ -59,7 +72,7 @@ function loadLocaleCatalog(language: string): Promise<Record<string, unknown>> |
   if (pending || !url) {
     return pending
   }
-  const request = fetchLocaleCatalog(url).finally(() => {
+  const request = fetchLocaleCatalog(language, url).finally(() => {
     if (catalogRequests.get(language) === request) {
       catalogRequests.delete(language)
     }
