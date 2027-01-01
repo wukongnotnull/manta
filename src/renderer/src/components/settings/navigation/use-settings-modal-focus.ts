@@ -97,6 +97,17 @@ export function useSettingsModalFocus(
   // Read during the first render, before the search field's autoFocus moves it.
   const [invoker] = useState(() => document.activeElement)
 
+  useLayoutEffect(() => {
+    const frame = document.querySelector<HTMLElement>('.app-shell-frame')
+    if (!frame || frame.inert) {
+      return
+    }
+    frame.inert = true
+    return () => {
+      frame.inert = false
+    }
+  }, [])
+
   useEffect(() => {
     document.addEventListener('keydown', trapTab)
     return () => {

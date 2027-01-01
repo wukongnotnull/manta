@@ -1,4 +1,4 @@
-import { selectVisibleAppView, visibleAppViewKeys } from '@/lib/workspace/visible-app-view'
+import { selectVisiblePage, visiblePageKeys } from '@/lib/workspace/visible-app-view'
 import { DevelopmentPageBadge } from '@/components/rail-page/DevelopmentPageBadge'
 import React from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
@@ -95,7 +95,7 @@ const SidebarNav = React.memo(function SidebarNav({
   const openPluginsPage = appStoreActions.openPluginsPage
   const openModal = appStoreActions.openModal
   const updateSettings = appStoreActions.updateSettings
-  const activeView = useAppStoreFields(visibleAppViewKeys, selectVisibleAppView)
+  const activeView = useAppStoreFields(visiblePageKeys, selectVisiblePage)
   const showAgentDashboardButton = useAppStoreKey('settings', (settings) =>
     shouldShowAgentDashboardButton(settings)
   )

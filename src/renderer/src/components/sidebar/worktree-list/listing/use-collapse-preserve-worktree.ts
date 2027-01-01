@@ -1,7 +1,8 @@
+import { pageViewKeys, selectPageView } from '@/lib/workspace/visible-app-view'
 import { useCallback, useSyncExternalStore } from 'react'
 import { useStore } from 'zustand'
 import { useAppStateView } from '@/store/retained-views/app-state-view'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreFields } from '@/store/use-app-store-keys'
 import type { WorktreeGroupBy } from '../../../../../../shared/sidebar-list/row-types'
 import { useFocusedAgentPaneKey } from '../../workspace-card/activity/focused-agent-row-highlight'
 import {
@@ -15,7 +16,7 @@ export function useCollapsePreserveWorktreeId(
   worktreeId: string | null,
   groupBy: WorktreeGroupBy
 ): string | null {
-  const activeView = useAppStoreKey('activeView')
+  const activeView = useAppStoreFields(pageViewKeys, selectPageView)
   const needsFocusedSession = activeView === 'terminal' && groupBy === 'repo' && worktreeId !== null
   const focusedPaneKey = useFocusedAgentPaneKey(needsFocusedSession ? worktreeId : '')
   const store = useAppStateView()

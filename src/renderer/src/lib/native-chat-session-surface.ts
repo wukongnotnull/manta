@@ -38,10 +38,13 @@ export function selectFocusedTerminalTab(
 }
 
 /** Session and new-session pages (chat and terminal sessions), where the dock panel replaces the right sidebar. */
-export function isNativeChatSessionSurface(state: AppState): boolean {
+export function isNativeChatSessionSurface(
+  state: AppState,
+  view = selectVisibleAppView(state)
+): boolean {
   return (
-    selectVisibleAppView(state) === 'new-session' ||
-    (state.activeView === 'terminal' &&
+    view === 'new-session' ||
+    (view === 'terminal' &&
       (selectFocusedChatTab(state, state.activeWorktreeId) !== null ||
         selectFocusedTerminalTab(state, state.activeWorktreeId) !== null))
   )

@@ -1,10 +1,11 @@
+import { pageViewKeys, selectPageView } from '@/lib/workspace/visible-app-view'
 import { DevelopmentPageBadge } from '@/components/rail-page/DevelopmentPageBadge'
 import React, { useState } from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
 import { DotsThree as MoreHorizontal } from '@phosphor-icons/react'
 import { EditSidebarDialog, getSidebarNavItems } from './EditSidebarDialog'
 import type { SidebarButtonVisibility } from './sidebar-nav-visibility'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
@@ -27,7 +28,7 @@ export function SidebarMoreNavButton({
   const [menuOpen, setMenuOpen] = useState(false)
   const [editDialogOpen, setEditDialogOpen] = useState(false)
 
-  const activeView = useAppStoreKey('activeView')
+  const activeView = useAppStoreFields(pageViewKeys, selectPageView)
   const navItems = getSidebarNavItems(visibility, t)
   const hiddenItems = navItems.filter((item) => !item.visible)
   const hasActiveHiddenItem = hiddenItems.some((item) => item.id === activeView)

@@ -1,3 +1,4 @@
+import { pageViewKeys, selectPageView } from '@/lib/workspace/visible-app-view'
 import { Button } from '@/components/ui/button'
 import React from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
@@ -56,7 +57,7 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
   const t = useTranslate()
   const openTaskPage = appStoreActions.openTaskPage
   const updateSettings = appStoreActions.updateSettings
-  const activeView = useAppStoreKey('activeView')
+  const activeView = useAppStoreFields(pageViewKeys, selectPageView)
   const repos = useAppStoreKey('repos')
   const repoMap = useRepoMap()
   const showTasksButton = useAppStoreKey(

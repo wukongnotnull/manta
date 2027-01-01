@@ -1,3 +1,4 @@
+import { selectPageView } from '@/lib/workspace/visible-app-view'
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
 import { chatPaneKey } from '../../../../../../shared/agent-session/view/structured-agent-session-projection'
@@ -52,9 +53,10 @@ function getActivePaneKeyForWorktree(
 
 export function getFocusedAgentPaneKeyForWorktree(
   state: FocusedAgentRowHighlightState,
-  worktreeId: string
+  worktreeId: string,
+  view = state.activeView
 ): string | null {
-  if (state.activeView !== undefined && state.activeView !== 'terminal') {
+  if (view !== undefined && view !== 'terminal') {
     return null
   }
   if (state.activeWorktreeId !== worktreeId) {
@@ -78,5 +80,7 @@ export function getFocusedAgentPaneKeyForWorktree(
 }
 
 export function useFocusedAgentPaneKey(worktreeId: string): string | null {
-  return useAppStore((state) => getFocusedAgentPaneKeyForWorktree(state, worktreeId))
+  return useAppStore((state) =>
+    getFocusedAgentPaneKeyForWorktree(state, worktreeId, selectPageView(state))
+  )
 }

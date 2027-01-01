@@ -16,6 +16,7 @@ import {
   MobileDialogMount,
   SharedBotPendingPageHost
 } from './AppWorkspaceShellLazyHosts'
+import { ModalBoundary } from './root-surfaces/app-root-surface-boundaries'
 import { TitlebarLeftControls } from './chrome/TitlebarLeftControls'
 import { AppShellLeftColumn } from './chrome/AppShellLeftColumn'
 import { WindowDragStrip } from './chrome/WindowDragStrip'
@@ -64,7 +65,7 @@ function WorktreeSidebar({
     <RecoverableRenderErrorBoundary
       boundaryId="sidebar.worktrees"
       surface="sidebar"
-      resetKey={layout.activeView}
+      resetKey={layout.pageView}
       title={t('auto.App.1468601e7b', 'The workspace list hit an error.')}
       description={
         layout.leftTitlebarChromeLayout.shouldMount
@@ -99,24 +100,23 @@ function PendingCreationSurface(props: {
 }
 
 function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element {
-  const { activeView, activePendingCreationId, creationLayoutActive } = layout
+  const { pageView, activePendingCreationId, creationLayoutActive } = layout
   return (
     <>
-      {activeView === 'settings' ? <Settings /> : null}
-      {activeView === 'skills' ? <SkillsPage /> : null}
-      {activeView === 'artifacts' && ArtifactsPage ? <ArtifactsPage /> : null}
-      {activeView === 'tasks' ? <TaskPage /> : null}
-      {activeView === 'automations' && AutomationsPage ? <AutomationsPage /> : null}
-      {activeView === 'space' ? <WorkspaceSpacePage /> : null}
-      {activeView === 'plugins' ? <PluginsPage /> : null}
-      {activeView === 'new-session' ? (
+      {pageView === 'skills' ? <SkillsPage /> : null}
+      {pageView === 'artifacts' && ArtifactsPage ? <ArtifactsPage /> : null}
+      {pageView === 'tasks' ? <TaskPage /> : null}
+      {pageView === 'automations' && AutomationsPage ? <AutomationsPage /> : null}
+      {pageView === 'space' ? <WorkspaceSpacePage /> : null}
+      {pageView === 'plugins' ? <PluginsPage /> : null}
+      {pageView === 'new-session' ? (
         <NewSessionView
           reserveCollapsedSidebarHeaderSpace={layout.leftTitlebarChromeLayout.isFloating}
         />
       ) : null}
       <MobileDialogMount />
       <BotDialogMounts />
-      {activeView === 'terminal' && creationLayoutActive && activePendingCreationId ? (
+      {pageView === 'terminal' && creationLayoutActive && activePendingCreationId ? (
         <PendingCreationSurface
           creationId={activePendingCreationId}
           reserveCollapsedSidebarHeaderSpace={layout.leftTitlebarChromeLayout.isFloating}
@@ -147,14 +147,13 @@ export function AppWorkspaceShell(props: {
   )
 
   // Without an open sidebar, inset the card's left edge so its rounded corners stay framed.
-  const insetCardLeft =
-    !(layout.showSidebar && layout.sidebarOpen) && layout.activeView !== 'settings'
+  const insetCardLeft = !(layout.showSidebar && layout.sidebarOpen)
   return (
     // Avoid active-worktree reset keys that remount whole surfaces during wake.
     <RecoverableRenderErrorBoundary
       boundaryId="app.workspace-shell"
       surface="workspace-shell"
-      resetKey={layout.activeView}
+      resetKey={layout.pageView}
       title={t('auto.App.df1d56bf87', 'The workspace shell hit an error.')}
       description={t(
         'auto.App.8504ddf267',
@@ -165,7 +164,7 @@ export function AppWorkspaceShell(props: {
         className="app-shell-frame flex flex-row flex-1 min-h-0 overflow-hidden"
         data-shell-card=""
         data-shell-workspace-flat={
-          layout.terminalWorkbenchVisible || layout.activeView !== 'terminal' ? '' : undefined
+          layout.terminalWorkbenchVisible || layout.pageView !== 'terminal' ? '' : undefined
         }
         data-workspace-window={layout.workspaceWindowMode ? '' : undefined}
         data-bot-window={layout.botWindowMode ? '' : undefined}
@@ -183,7 +182,6 @@ export function AppWorkspaceShell(props: {
               className="flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden"
               data-workspace-shell-content=""
               data-shell-card-inset-left={insetCardLeft ? '' : undefined}
-              data-shell-card-settings={layout.activeView === 'settings' ? '' : undefined}
               data-shell-card-page={layout.terminalWorkbenchVisible ? undefined : ''}
             >
               {/* Why: overflow-clip (not hidden) so focus or scrollIntoView can't scroll the frame and expose a strip below the page. */}
@@ -218,9 +216,9 @@ export function AppWorkspaceShell(props: {
                   ) : null}
                   <Suspense fallback={null}>
                     <RecoverableRenderErrorBoundary
-                      boundaryId={`page.${layout.activeView}`}
+                      boundaryId={`page.${layout.pageView}`}
                       surface="page"
-                      resetKey={layout.activeView}
+                      resetKey={layout.pageView}
                       title={t('auto.App.b7a714db1e', 'This page hit an error.')}
                       description={t(
                         'auto.App.03a14f6b5b',
@@ -236,16 +234,20 @@ export function AppWorkspaceShell(props: {
             </div>
           </div>
         </div>
-        {/* Why: outside the content column so the parked launcher stays above the right sidebar too; hide while Settings is shown (unless open) so it never covers Settings switches. */}
-        {floatingWorkspace.enabled &&
-        !capturingPluginShot &&
-        (layout.activeView !== 'settings' || floatingWorkspace.open) ? (
+        {floatingWorkspace.enabled && !capturingPluginShot ? (
           <MemoFloatingTerminalToggleButton
             open={floatingWorkspace.open}
             onToggle={toggleFloatingWorkspace}
           />
         ) : null}
       </div>
+      {layout.activeView === 'settings' ? (
+        <ModalBoundary boundaryId="modal.settings">
+          <Suspense fallback={null}>
+            <Settings />
+          </Suspense>
+        </ModalBoundary>
+      ) : null}
     </RecoverableRenderErrorBoundary>
   )
 }

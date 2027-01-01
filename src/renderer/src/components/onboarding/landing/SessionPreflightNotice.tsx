@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { Warning as AlertTriangle, ArrowSquareOut as ExternalLink, X } from '@phosphor-icons/react'
-import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { pageViewKeys, selectPageView } from '@/lib/workspace/visible-app-view'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
 import {
   parseRoutableExecutionHostId,
@@ -22,7 +23,7 @@ export function SessionPreflightNotice({
 }: {
   hostId: ExecutionHostId
 }): React.JSX.Element | null {
-  const emptyWorkspace = useAppStoreKey('activeView', (view) => view === 'terminal')
+  const emptyWorkspace = useAppStoreFields(pageViewKeys, selectPageView) === 'terminal'
   const host = parseRoutableExecutionHostId(hostId)
   return emptyWorkspace && host && host.kind !== 'ssh' ? (
     <HostPreflightNotice environmentId={host.kind === 'runtime' ? host.environmentId : null} />

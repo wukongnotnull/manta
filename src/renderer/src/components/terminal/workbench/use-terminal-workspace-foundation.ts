@@ -1,3 +1,4 @@
+import { pageViewKeys, selectPageView } from '@/lib/workspace/visible-app-view'
 import { useMemo, useRef } from 'react'
 import { MountedTerminalWorktrees } from '../workspace-mounting/split-group-mount'
 import { parseWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
@@ -115,7 +116,7 @@ export function useTerminalWorkspaceFoundation() {
     () => new Set(workspaceSurfaceIds),
     [workspaceSurfaceIds]
   )
-  const activeView = useAppStoreKey('activeView')
+  const activeView = useAppStoreFields(pageViewKeys, selectPageView)
   // Root subscriptions track mount/parking transitions; LiveTerminalTabBar alone consumes title-only updates.
   const tabsByWorktree = useAppStoreKey('tabsByWorktree', (tabsByWorktree) =>
     terminalTopologyProjectionRef.current!.project(tabsByWorktree)

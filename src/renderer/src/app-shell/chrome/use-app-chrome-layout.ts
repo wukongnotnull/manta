@@ -1,4 +1,10 @@
-import { selectVisibleAppView, visibleAppViewKeys } from '@/lib/workspace/visible-app-view'
+import {
+  selectPageCreationShown,
+  selectVisibleAppView,
+  selectVisiblePage,
+  visibleAppViewKeys,
+  visiblePageKeys
+} from '@/lib/workspace/visible-app-view'
 import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { getExplorerTreeView } from '@/store/slices/right-sidebar/right-sidebar-route'
 import { useShallow } from '@/store/shallow'
@@ -6,7 +12,6 @@ import { SYNC_FIT_PANES_EVENT } from '@/constants/terminal'
 import { canShowRightSidebarForView } from '@/components/right-sidebar/visibility/right-sidebar-visibility'
 import { resolveLeftSidebarStyleVariables } from '@/app-shell/appearance/left-sidebar-appearance'
 import { resolveLeftTitlebarChromeLayout } from '@/app-shell/chrome/titlebar-left-chrome'
-import { selectWorktreeCreationSurfaceShown } from '@/lib/workspace/creation/worktree-creation-surface'
 import {
   isBotWindow,
   isSingleWorkspaceWindow
@@ -28,6 +33,7 @@ export function useAppChromeLayout() {
   const workspaceWindowMode = isSingleWorkspaceWindow()
   const botWindowMode = isBotWindow()
   const activeView = useAppStoreFields(visibleAppViewKeys, selectVisibleAppView)
+  const pageView = useAppStoreFields(visiblePageKeys, selectVisiblePage)
   const savedSidebarOpen = useAppStoreKey('sidebarOpen')
   const sidebarWidth = useAppStoreKey('sidebarWidth')
   const sidebarOpen = savedSidebarOpen
@@ -94,14 +100,12 @@ export function useAppChromeLayout() {
   // Lazy-mount for tabs, then retain hidden panes through temporary null selection during sleep/shutdown.
   const shouldMountTerminalWorkbench = canMountTerminalWorkbenchNow || hasMountedTerminalWorkbench
   // Creation owns faux chrome throughout; retain the previous workspace without its real chrome.
-  const creationLayoutActive = useAppStore(selectWorktreeCreationSurfaceShown)
-  const nativeChatSurface = useAppStore(isNativeChatSessionSurface)
+  const creationLayoutActive = useAppStoreFields(visiblePageKeys, selectPageCreationShown)
+  const nativeChatSurface = useAppStore((state) => isNativeChatSessionSurface(state, pageView))
   const workspaceChromeActive =
-    (activeView === 'terminal' || activeView === 'settings') &&
-    hasActiveWorktree &&
-    !creationLayoutActive
+    pageView === 'terminal' && hasActiveWorktree && !creationLayoutActive
   // Space hides the workspace sidebar; Settings renders as a modal overlay.
-  const showSidebar = activeView !== 'space'
+  const showSidebar = pageView !== 'space'
   // Tasks and new sessions keep sidebar-width chrome when open; creation suppresses stacked chrome.
   const stackedSidebarOpen =
     !workspaceChromeActive && !creationLayoutActive && showSidebar && sidebarOpen
@@ -142,12 +146,13 @@ export function useAppChromeLayout() {
   }, [isFullScreen, showSidebar, leftTitlebarChromeLayout.isFloating, sidebarOpen])
 
   const effectiveCollapsedSidebarHeaderWidth = collapsedSidebarHeaderWidth
-  const showRightSidebarControls = canShowRightSidebarForView(activeView) && !nativeChatSurface
+  const showRightSidebarControls = canShowRightSidebarForView(pageView) && !nativeChatSurface
   const showTitlebarExpandButton = workspaceChromeActive && !hasTabBar && effectiveActiveTabExpanded
 
   return useMemo(
     () => ({
       activeView,
+      pageView,
       activePendingCreationId,
       activeTabCanExpand,
       botWindowMode,
@@ -179,6 +184,7 @@ export function useAppChromeLayout() {
       activePendingCreationId,
       activeTabCanExpand,
       activeView,
+      pageView,
       botWindowMode,
       creationLayoutActive,
       effectiveCollapsedSidebarHeaderWidth,

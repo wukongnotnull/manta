@@ -2597,8 +2597,7 @@ body[data-modal-overlay-open]
 }
 
 /* Frame the rounded bottom corners on inset pages. */
-.app-shell-frame[data-shell-card]
-  :is([data-workspace-shell-content]:not([data-shell-card-settings]), [data-settings-card]) {
+.app-shell-frame[data-shell-card] [data-workspace-shell-content] {
   margin-bottom: var(--shell-card-inset);
 }
 
@@ -2687,30 +2686,6 @@ body[data-modal-overlay-open]
   margin-right: calc(-1 * var(--shell-card-inset));
 }
 
-/* Settings: the nav sidebar sits on the frame and the page body is the floating rounded card, so unframe the
-   outer wrapper around the sidebar and give [data-settings-card] the matching hairline border and radius. */
-[data-shell-card] [data-workspace-shell-content][data-shell-card-settings] {
-  margin: 0;
-  border: none;
-  border-radius: 0;
-  background-color: transparent;
-}
-
-[data-shell-card] .settings-view-shell:has(> [data-settings-sidebar]) {
-  background-color: var(--worktree-sidebar);
-}
-
-[data-shell-card] [data-settings-sidebar] {
-  border-right: none;
-}
-
-[data-shell-card] [data-settings-card] {
-  overflow: hidden;
-  border: 1px solid var(--sidebar-border);
-  border-radius: var(--shell-card-radius);
-  background-color: var(--background);
-}
-
 /* A tinted left sidebar differs from --shell-frame; fill behind the card's rounded left corners (both the
    docked header at top-left and the list at bottom-left) so untinted frame patches don't peek through. */
 [data-shell-card] [data-sidebar-content-shell][data-sidebar-tinted],
@@ -2749,12 +2724,6 @@ body[data-modal-overlay-open]
   [data-shell-card]
   [data-workspace-shell-content][data-shell-card-below-header]:not([data-shell-card-page])::before {
   background-color: transparent;
-}
-
-:root:is([data-window-material], [data-theme-background])
-  [data-shell-card]
-  [data-workspace-shell-content][data-shell-card-settings] {
-  background-color: var(--shell-frame);
 }
 
 :root:is([data-window-material], [data-theme-background])
@@ -3499,7 +3468,7 @@ html.native-shell .app-layout {
 }
 
 /* Hidden workspaces stay laid out at opacity 0; Chromium skips only visibility:hidden app-regions, so their strips would steal visible tab clicks. */
-[inert] [data-terminal-focus-release-surface='true'] {
+[inert]:not(.app-shell-frame) [data-terminal-focus-release-surface='true'] {
   visibility: hidden;
 }
 
