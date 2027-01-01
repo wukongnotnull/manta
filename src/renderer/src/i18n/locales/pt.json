@@ -6293,11 +6293,6 @@
       },
       "status": {
         "bar": {
-          "PortsStatusSegment": {
-            "portsAria_many": "Portas, {{count}} portas do espaço de trabalho",
-            "portsTooltipWithExternal_many": "Portas — {{count}} portas do espaço de trabalho · externas: {{externalCount}}",
-            "portsTooltip_many": "Portas — {{count}} portas do espaço de trabalho"
-          },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "Cancelar",
             "67c4ecda49": "Força o encerramento deste terminal. Qualquer trabalho não salvo no painel é perdido. Isso não pode ser desfeito.",
@@ -6336,9 +6331,7 @@
             "59b553e2aa": "Desconectar",
             "bf07aee59e": "Falha ao desconectar",
             "2c29e2de68": "Falha na conexão",
-            "runtime_connect_unavailable": "O host remoto não está acessível",
-            "moreSshHostMatches_many": "Mais {{count}} resultados. Continue digitando para refinar a busca.",
-            "moreSshHosts_many": "Buscar entre mais {{count}} hosts SSH…"
+            "runtime_connect_unavailable": "O host remoto não está acessível"
           },
           "StatusBar": {
             "75ded02687": "Gerenciar Contas…",
@@ -21612,9 +21605,7 @@
             "unverifiable": "Nenhuma atualização recente",
             "permission": "Precisa de atenção",
             "unconfirmed": "Não foi possível confirmar"
-          },
-          "threadListOptionsActiveFilters_many": "Opções da lista de threads ({{count}} filtros ativos)",
-          "activityOptionsFilterCount_many": "Opções de atividade ({{count}} filtros)"
+          }
         },
         "clearCompleted": {
           "undo": "Desfazer",
@@ -21632,10 +21623,7 @@
           "unreadCount_many": "{{count}} não lidos"
         },
         "ActivityThreadContextMenu": {
-          "copyPath": "Copiar caminho",
-          "markManyRead_many": "Marcar {{count}} agentes como lidos",
-          "markManyUnread_many": "Marcar {{count}} agentes como não lidos",
-          "clearMany_many": "Remover {{count}} agentes da lista"
+          "copyPath": "Copiar caminho"
         }
       },
       "emulator": {
