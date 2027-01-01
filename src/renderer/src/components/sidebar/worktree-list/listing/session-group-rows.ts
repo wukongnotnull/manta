@@ -22,6 +22,7 @@ import {
   getWorktreeAgentRowCreatedAt,
   getWorktreeAgentRowUpdatedAt
 } from '../../workspace-card/activity/worktree-agent-row-order'
+import { sessionRowStatus } from '../rows/session-row-status'
 import type { RenderRow } from './render-row'
 
 const EMPTY_ROWS: RenderRow[] = []
@@ -39,7 +40,7 @@ export function getSessionRowDateGroupKey(
 }
 
 export function getSessionRowStatusGroupId(row: DashboardAgentRow): SessionStatusGroupId {
-  return getSessionStatusGroupId(agentRowDisplayDotState(row))
+  return getSessionStatusGroupId(agentRowDisplayDotState(sessionRowStatus(row)))
 }
 
 export function getSessionRowStatusGroupKey(row: DashboardAgentRow): string {

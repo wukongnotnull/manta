@@ -67,7 +67,6 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
   const highlighted = view ? view.current && view.focused : row.paneKey === focusedPaneKey
   const acknowledgedAt = useAppStoreEntry('acknowledgedAgentsByPaneKey', row.paneKey) ?? 0
   const isUnvisited = row.rowSource === 'live' && acknowledgedAt < agentAttentionTurnAt(row.entry)
-  const isRunning = row.rowSource === 'live' && row.state === 'working'
   // A split pane shows it beside the focused one.
   const shownInSplit = useAppStoreFields(
     ['unifiedTabsByWorktree', 'groupsByWorktree', ...WORKSPACE_SPLIT_KEYS],
@@ -80,15 +79,22 @@ const ProjectSessionRow = React.memo(function ProjectSessionRow({
     promptText,
     agentType: row.agentType
   })
-  const { statusSummary, needsAttention, agentLabel, worktreeName, branchName, isFolderWorkspace } =
-    resolveProjectSessionRowPresentation({
-      row,
-      worktree,
-      isFolderRepo: isNonGitFolderRepo,
-      primaryTitle,
-      promptText,
-      t
-    })
+  const {
+    statusSummary,
+    needsAttention,
+    isRunning,
+    agentLabel,
+    worktreeName,
+    branchName,
+    isFolderWorkspace
+  } = resolveProjectSessionRowPresentation({
+    row,
+    worktree,
+    isFolderRepo: isNonGitFolderRepo,
+    primaryTitle,
+    promptText,
+    t
+  })
   const hasLongWorktree = Boolean(worktreeName && splitMiddleTruncateLabel(worktreeName).tail)
   const hasLongBranch = Boolean(branchName && splitMiddleTruncateLabel(branchName).tail)
 

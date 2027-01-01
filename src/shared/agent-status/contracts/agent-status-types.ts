@@ -123,6 +123,7 @@ export type AgentStatusEntry = {
   /** The main agent's own state; absent from old hosts and from writers that carry no main agent fact
    *  (OSC, launch seeds), where readers fall back to `state`. */
   mainAgent?: AgentMainAgentStatus
+  claudeTaskWakeupPending?: AgentStatusPayload['claudeTaskWakeupPending']
   /** The host's child-work views for this session, when it publishes them; child rows then read
    *  these instead of `subagents`. Absent from older hosts. */
   children?: AgentChildWorkView[]

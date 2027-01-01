@@ -9,10 +9,12 @@ import { agentListStatusNeedsYou } from '../../../../../../shared/agent-status/p
 import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
 import { projectGroupIdFromRepoId } from '../../../../../../shared/folder-workspaces/folder-workspace-worktree'
 import type { Worktree } from '../../../../../../shared/worktree/types'
+import { sessionRowStatus, type SessionRowStatus } from './session-row-status'
 
 export type ProjectSessionRowPresentation = {
   statusSummary: string | null
   needsAttention: boolean
+  isRunning: boolean
   agentLabel: string
   worktreeName: string | null
   branchName: string | null
@@ -96,7 +98,7 @@ function resolveStatusSummary({
   promptText,
   t
 }: {
-  row: DashboardAgentRow
+  row: SessionRowStatus
   primaryTitle: string
   promptText: string
   t: Translate
@@ -175,8 +177,9 @@ export function resolveProjectSessionRowPresentation({
   promptText: string
   t: Translate
 }): ProjectSessionRowPresentation {
+  const status = sessionRowStatus(row)
   const { statusSummary, needsAttention } = resolveStatusSummary({
-    row,
+    row: status,
     primaryTitle,
     promptText,
     t
@@ -188,6 +191,7 @@ export function resolveProjectSessionRowPresentation({
   return {
     statusSummary,
     needsAttention,
+    isRunning: row.rowSource === 'live' && status.state === 'working',
     agentLabel: formatAgentTypeLabel(row.agentType),
     worktreeName,
     branchName,
