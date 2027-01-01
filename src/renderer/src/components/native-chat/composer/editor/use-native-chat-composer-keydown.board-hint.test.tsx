@@ -3,6 +3,7 @@
 import React, { StrictMode, useState } from 'react'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { ConfirmationDialogProvider } from '@/components/dismiss/confirmation/confirmation-dialog'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store'
 import type { NativeChatFollowUpBehavior } from '../../../../../../shared/native-chat/input/composer/native-chat-follow-up-behavior'
@@ -76,7 +77,9 @@ it('stops a running turn on Escape while the "board moved" hint shows', () => {
   render(
     <StrictMode>
       <TooltipProvider>
-        <SidebarToolbar workspaceBoardOpen={false} onWorkspaceBoardToggle={() => {}} />
+        <ConfirmationDialogProvider>
+          <SidebarToolbar workspaceBoardOpen={false} onWorkspaceBoardToggle={() => {}} />
+        </ConfirmationDialogProvider>
         <Composer interrupt={interrupt} />
       </TooltipProvider>
     </StrictMode>

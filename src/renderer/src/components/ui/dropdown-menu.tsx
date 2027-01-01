@@ -60,15 +60,11 @@ function DropdownMenu({
   )
 }
 
-function DropdownMenuPortal({
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
+function DropdownMenuPortal(props: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
   return <DropdownMenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />
 }
 
-function DropdownMenuTrigger({
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
+function DropdownMenuTrigger(props: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
   return <DropdownMenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />
 }
 
@@ -148,6 +144,7 @@ function DropdownMenuItem({
     | 'launch'
     | 'combobox'
     | 'sortable'
+    | 'setting'
     | 'create'
     | 'account-row'
     | 'account-row-action'
@@ -161,6 +158,8 @@ function DropdownMenuItem({
       data-variant={variant}
       className={cn(
         menuItemVariants({ density: rowDensity, menu: 'dropdown' }),
+        variant === 'setting' &&
+          'cursor-pointer text-settings-detail data-[disabled]:opacity-45 data-[required=true]:text-muted-foreground data-[required=true]:data-[disabled]:opacity-100',
         'data-[variant=combobox]:h-8 data-[variant=combobox]:min-h-8 data-[variant=combobox]:px-2.5 data-[variant=combobox]:py-0',
         'data-[variant=create]:rounded-lg data-[variant=create]:px-2 data-[variant=create]:py-1.5 data-[variant=create]:text-xs data-[variant=create]:leading-5 data-[variant=create]:font-medium',
         'data-[variant=account-row]:min-h-9 data-[variant=account-row]:rounded-lg data-[variant=account-row]:focus:bg-transparent data-[variant=account-row]:data-[current=true]:bg-transparent dark:data-[variant=account-row]:focus:bg-transparent',

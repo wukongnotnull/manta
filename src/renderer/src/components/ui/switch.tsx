@@ -68,7 +68,7 @@ function Switch({
 
 type SwitchIndicatorProps = Omit<React.ComponentProps<'span'>, 'children'> & {
   checked: boolean
-  size?: 'default' | 'compact'
+  size?: 'default' | 'compact' | 'menu'
   thumbClassName?: string
 }
 
@@ -85,13 +85,23 @@ function SwitchIndicator({
       aria-hidden="true"
       data-slot="switch-indicator"
       data-state={state}
-      className={cn(trackClassName, size === 'compact' && compactTrackClassName, className)}
+      className={cn(
+        trackClassName,
+        size !== 'default' && compactTrackClassName,
+        size === 'menu' && 'data-[disabled=true]:opacity-45',
+        className
+      )}
       {...props}
     >
       <span
         data-slot="switch-thumb"
         data-state={state}
-        className={cn(thumbClassName, size === 'compact' && compactThumbClassName, thumbClasses)}
+        className={cn(
+          thumbClassName,
+          size !== 'default' && compactThumbClassName,
+          size === 'menu' && 'dark:data-[state=unchecked]:bg-muted-foreground',
+          thumbClasses
+        )}
       />
     </span>
   )

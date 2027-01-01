@@ -109,7 +109,7 @@ function KeepAwakeMenu({ sidebar }: { sidebar: boolean }): React.JSX.Element {
                 size="icon-xs"
                 type="button"
                 aria-label={ariaLabel}
-                className={active ? 'bg-control-ghost-selected' : undefined}
+                data-active={active}
               >
                 <Coffee
                   aria-hidden="true"
@@ -139,29 +139,27 @@ function KeepAwakeMenu({ sidebar }: { sidebar: boolean }): React.JSX.Element {
         align={sidebar ? 'start' : 'end'}
         sideOffset={8}
         collisionPadding={8}
-        className="flex w-60 max-w-[calc(100vw-1rem)] flex-col gap-0.5"
+        className="w-60 max-w-[calc(100vw-1rem)]"
       >
-        <DropdownMenuLabel className="flex items-center justify-between gap-2 text-control-xs text-control-placeholder">
-          <span>{title}</span>
-          {mode !== 'off' && <span className="shrink-0 text-xs font-normal">{status}</span>}
-        </DropdownMenuLabel>
-        <DropdownMenuRadioGroup
-          value={mode}
-          onValueChange={setMode}
-          className="flex flex-col gap-0.5 [&_svg]:size-3.25"
-        >
-          {(['on', 'auto', 'off'] as const).map((value) => (
-            <DropdownMenuRadioItem
-              key={value}
-              value={value}
-              className="cursor-pointer text-settings-detail"
-            >
-              {labels[value]}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
-        <KeepScreenOnMenuItem awakeOff={mode === 'off'} />
+        <div className="flex flex-col gap-0.5">
+          <DropdownMenuLabel>
+            <span className="flex items-center justify-between gap-2 text-control-xs text-control-placeholder">
+              <span>{title}</span>
+              {mode !== 'off' && <span className="shrink-0 text-xs font-normal">{status}</span>}
+            </span>
+          </DropdownMenuLabel>
+          <DropdownMenuRadioGroup value={mode} onValueChange={setMode}>
+            <div className="flex flex-col gap-0.5 [&_svg]:size-3.25">
+              {(['on', 'auto', 'off'] as const).map((value) => (
+                <DropdownMenuRadioItem key={value} value={value} className="cursor-pointer">
+                  <span className="text-settings-detail leading-4">{labels[value]}</span>
+                </DropdownMenuRadioItem>
+              ))}
+            </div>
+          </DropdownMenuRadioGroup>
+          <DropdownMenuSeparator />
+          <KeepScreenOnMenuItem awakeOff={mode === 'off'} />
+        </div>
       </DropdownMenuContent>
     </DropdownMenu>
   )

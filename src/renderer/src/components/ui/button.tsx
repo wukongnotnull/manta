@@ -69,7 +69,7 @@ const buttonVariants = cva(
         // `ghost-muted` for a quiet Remove that turns red only while hovered.
         'ghost-muted-destructive': 'text-muted-foreground hover:bg-accent hover:text-destructive',
         // `ghost-muted` for a Details toggle that stays filled while its list is open.
-        'ghost-muted-disclosure': `${mutedGhostButtonClasses} aria-expanded:bg-accent aria-expanded:text-accent-foreground`,
+        'ghost-muted-disclosure': `${mutedGhostButtonClasses} data-[active=true]:aria-[expanded=false]:bg-control-ghost-selected aria-expanded:bg-accent aria-expanded:text-accent-foreground`,
         // A row action over its hovered row's accent fill, where ghost's accent hover would not show.
         'ghost-on-accent': `text-accent-foreground hover:bg-foreground/10 ${disabledOnAccentButtonClasses}`,
         // `ghost-on-accent` at a clipped list's edge, where an outset ring would lose a side.

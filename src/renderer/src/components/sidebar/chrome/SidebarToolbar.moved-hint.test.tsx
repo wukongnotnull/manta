@@ -4,6 +4,7 @@ import React, { StrictMode } from 'react'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { Dialog } from 'radix-ui'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { ConfirmationDialogProvider } from '@/components/dismiss/confirmation/confirmation-dialog'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store'
 import SidebarToolbar from './SidebarToolbar'
@@ -47,7 +48,9 @@ function Harness({ children }: { children?: React.ReactNode }): React.JSX.Elemen
     <StrictMode>
       <TooltipProvider>
         <input aria-label="Composer" />
-        <SidebarToolbar workspaceBoardOpen={false} onWorkspaceBoardToggle={() => {}} />
+        <ConfirmationDialogProvider>
+          <SidebarToolbar workspaceBoardOpen={false} onWorkspaceBoardToggle={() => {}} />
+        </ConfirmationDialogProvider>
         {children}
       </TooltipProvider>
     </StrictMode>
