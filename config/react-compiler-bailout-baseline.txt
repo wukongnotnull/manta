@@ -164,7 +164,7 @@
 1 src/renderer/src/components/maintenance/terminal-daemon/SeveredTerminalDaemonBanner.tsx
 1 src/renderer/src/components/maintenance/terminal-daemon/StalledTerminalDaemonBanner.tsx
 8 src/renderer/src/components/maintenance/update-card/UpdateCard.tsx
-1 src/renderer/src/components/mobile/MobilePage.tsx
+1 src/renderer/src/components/mobile/MobileDialog.tsx
 1 src/renderer/src/components/mobile/WindowsFirewallNotice.tsx
 1 src/renderer/src/components/mobile/use-mobile-pairing-generation.ts
 1 src/renderer/src/components/native-chat-recovery/offers/native-chat-restart-runtimes.ts

@@ -11,6 +11,7 @@ import React from 'react'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import {
   BookOpen,
+  DeviceMobile,
   ArrowSquareOut as ExternalLink,
   GithubLogo as Github,
   Keyboard,
@@ -75,13 +76,15 @@ export function HelpMenuItems({
   isRestartingOrca,
   onRestartOrca,
   onOpenFeedback,
-  onOpenLanguage
+  onOpenLanguage,
+  onOpenMobile
 }: {
   dividers: HelpMenuDividers
   isRestartingOrca: boolean
   onRestartOrca: () => void
   onOpenFeedback: () => void
   onOpenLanguage: () => void
+  onOpenMobile: () => void
 }): React.JSX.Element {
   const t = useTranslate()
   const openSettingsPage = appStoreActions.openSettingsPage
@@ -170,6 +173,10 @@ export function HelpMenuItems({
           <DropdownMenuShortcut>{languageName}</DropdownMenuShortcut>
         </DropdownMenuItem>
       ) : null}
+      <DropdownMenuItem onSelect={onOpenMobile} aria-haspopup="dialog">
+        <DeviceMobile className="size-3.5" />
+        {t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Manta Mobile')}
+      </DropdownMenuItem>
       {innerSeparator}
       <DropdownMenuItem onSelect={onOpenFeedback}>
         <MessageSquareText className="size-3.5" />

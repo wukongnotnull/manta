@@ -25,8 +25,7 @@ const SETTINGS_CHANGED_WHITELIST_SET = new Set<string>(SETTINGS_CHANGED_WHITELIS
 // Electron menus do not react to settings; rebuild appearance checkboxes after writes.
 const APPEARANCE_MENU_KEYS: readonly (keyof GlobalSettings)[] = [
   'showTasksButton',
-  'showAutomationsButton',
-  'showMobileButton'
+  'showAutomationsButton'
 ]
 
 export async function applySettingsUpdateSideEffects(args: {

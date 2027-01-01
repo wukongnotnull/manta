@@ -49,6 +49,7 @@ export type UISliceContextual = {
     | 'worktree-visibility'
     | 'feature-wall'
     | 'bot-templates'
+    | 'mobile'
     | 'feature-tips'
     | 'new-workspace-composer'
     | 'confirm-orca-yaml-hooks'

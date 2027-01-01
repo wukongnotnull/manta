@@ -40,7 +40,7 @@ function applyMainWindowViewRequest(request: OpenInMainWindowRequest): void {
       store.openArtifactsPage()
       return
     case 'mobile':
-      store.openMobilePage()
+      store.openMobileDialog()
       return
     case 'plugins':
       if (request.extensionDetail) {

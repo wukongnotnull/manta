@@ -131,11 +131,6 @@ export const getSidebarShortcutTitles = createLocalizedCatalog(() => [
         'Show Automations button'
       )
     : []),
-  ...translateSearchKeyword(
-    'auto.components.settings.AppearancePane.d2b4ddbea0',
-    'Show Manta Mobile button',
-    { aliases: ['Show Mobile button'] }
-  ),
   ...(artifactsPageEnabled
     ? translateSearchKeyword(
         'auto.components.settings.artifacts.09f41ce46c',
@@ -165,7 +160,6 @@ export const getEditSidebarEntry = createLocalizedCatalog(() => ({
     ),
     ...translateSearchKeyword('auto.components.settings.appearance.search.6cf5f54ce1', 'button'),
     ...translateSearchKeyword('auto.components.settings.appearance.search.ac79fe4a04', 'show'),
-    ...translateSearchKeyword('auto.components.settings.appearance.search.74618577c7', 'mobile'),
     ...translateSearchKeyword('auto.components.settings.appearance.search.0d5a74b606', 'tasks'),
     ...(automationsPageEnabled
       ? translateSearchKeyword(

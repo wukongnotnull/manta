@@ -147,23 +147,13 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
         activeView: state.previousViewBeforeArtifacts,
         worktreeNavHistoryIndex: rewindHistoryIndexPastView(state, 'artifacts')
       })),
-    openMobilePage: () => {
+    openMobileDialog: (returnFocus) => {
       if (!isMainWindow()) {
         routeAppViewToMainWindow({ view: 'mobile' })
         return
       }
-      get().recordViewVisit('mobile')
-      set((state) => ({
-        activeView: 'mobile',
-        previousViewBeforeMobile:
-          state.activeView === 'mobile' ? state.previousViewBeforeMobile : state.activeView
-      }))
+      get().openModal('mobile', { returnFocus })
     },
-    closeMobilePage: () =>
-      set((state) => ({
-        activeView: state.previousViewBeforeMobile,
-        worktreeNavHistoryIndex: rewindHistoryIndexPastView(state, 'mobile')
-      })),
     openPluginsPage: () => {
       if (!isMainWindow()) {
         routeAppViewToMainWindow({ view: EXTENSIONS_VIEW })

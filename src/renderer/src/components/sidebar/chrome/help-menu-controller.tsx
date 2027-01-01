@@ -8,6 +8,7 @@ import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
 import type * as LanguageGridDialogModule from '@/components/languages/LanguageGridDialog'
+import { appStoreActions } from '@/store/actions'
 import { openFeedbackIssue } from './help-link-open'
 
 const loadLanguageGridDialog = (): Promise<typeof LanguageGridDialogModule> =>
@@ -25,6 +26,7 @@ const LazyHelpMenuItems = lazyWithRetry(
 
 /** Help's menu rows and dialogs, so the same Help can open from its own button or as a More submenu. */
 export type HelpMenuController = {
+  triggerRef: React.RefObject<HTMLButtonElement | null>
   items: React.ReactNode
   dialog: React.ReactNode
   handleMenuOpenChange: (open: boolean) => void
@@ -34,6 +36,7 @@ export type HelpMenuController = {
 export type HelpMenuDividers = 'default' | 'grouped'
 
 export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): HelpMenuController {
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
   const [languageOpen, setLanguageOpen] = useState(false)
   const [languageDialogMounted, setLanguageDialogMounted] = useState(false)
   const confirm = useConfirmationDialog()
@@ -83,7 +86,12 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
     setLanguageOpen(true)
   }
 
+  const handleOpenMobile = (): void => {
+    appStoreActions.openMobileDialog(() => triggerRef.current?.focus({ preventScroll: true }))
+  }
+
   return {
+    triggerRef,
     items: (
       <React.Suspense fallback={null}>
         <LazyHelpMenuItems
@@ -92,6 +100,7 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
           onRestartOrca={handleRestartOrca}
           onOpenFeedback={handleOpenFeedback}
           onOpenLanguage={handleOpenLanguage}
+          onOpenMobile={handleOpenMobile}
         />
       </React.Suspense>
     ),

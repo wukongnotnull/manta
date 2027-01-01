@@ -30,7 +30,9 @@ export function HelpMenuView({
     <DropdownMenu modal={false} open={menuOpen} onOpenChange={handleOpenChange}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
+          <DropdownMenuTrigger ref={controller.triggerRef} asChild>
+            {trigger}
+          </DropdownMenuTrigger>
         </TooltipTrigger>
         <TooltipContent side={side} sideOffset={side === 'top' ? 4 : 6}>
           {t('auto.components.sidebar.SidebarSettingsHelpMenu.2991a0106c', 'Help')}

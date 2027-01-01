@@ -10,8 +10,7 @@ const allNavButtons = {
   showAutomationsButton: true,
   showArtifactsButton: true,
   showSkillsButton: true,
-  showPluginsButton: true,
-  showMobileButton: true
+  showPluginsButton: true
 }
 
 export const navRows = defineFixture({
@@ -109,8 +108,7 @@ const allNavButtonsOff = {
   showAutomationsButton: false,
   showArtifactsButton: false,
   showSkillsButton: false,
-  showPluginsButton: false,
-  showMobileButton: false
+  showPluginsButton: false
 }
 
 export const navRowsMinimal = defineFixture({

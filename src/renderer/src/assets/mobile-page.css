@@ -33,17 +33,14 @@
   color: var(--foreground);
 }
 
-/* ---------- flat page layout ---------- */
 .mobile-page-root .mp-body {
-  box-sizing: border-box;
-  max-width: 1064px;
-  margin: 0 auto;
-  padding: 8px 32px 88px;
+  padding: 24px;
 }
 
 .mobile-page-root .mp-columns {
   display: flex;
   align-items: flex-start;
+  justify-content: space-between;
   gap: 36px;
 }
 
@@ -62,7 +59,6 @@
 }
 
 .mobile-page-root .mp-sub {
-  max-width: 520px;
   margin: 6px 0 0;
   color: var(--muted-foreground);
   font-size: 13px;
@@ -1369,12 +1365,8 @@
   }
 }
 
-/* Container rules follow viewport rules: the app sidebar changes page width without changing the viewport. */
+/* Adapt to the space available inside the dialog. */
 @container (max-width: 920px) {
-  .mobile-page-root .mp-body {
-    padding: 8px 32px 64px;
-  }
-
   .mobile-page-root .mp-columns {
     gap: 20px;
   }
@@ -1393,7 +1385,7 @@
 
 @container (max-width: 640px) {
   .mobile-page-root .mp-body {
-    padding-inline: 16px;
+    padding: 16px;
   }
 }
 

@@ -14,6 +14,7 @@ const HandToBotFlow = lazy(() =>
     default: module.HandToBotFlow
   }))
 )
+const MobileDialog = lazy(() => import('../components/mobile/MobileDialog'))
 const BotTemplatesDialog = lazy(() => import('../components/bots/templates/BotTemplatesDialog'))
 const BotShareReceiveFlow = lazy(() =>
   import('../components/bots/sharing/BotShareReceiveFlow').then((module) => ({
@@ -31,6 +32,15 @@ function BotShareReceiveMount(): React.JSX.Element | null {
   return request ? (
     <Suspense fallback={null}>
       <BotShareReceiveFlow key={request.key} request={request} />
+    </Suspense>
+  ) : null
+}
+
+export function MobileDialogMount(): React.JSX.Element | null {
+  const open = useAppStoreKey('activeModal', (activeModal) => activeModal === 'mobile')
+  return open ? (
+    <Suspense fallback={null}>
+      <MobileDialog />
     </Suspense>
   ) : null
 }

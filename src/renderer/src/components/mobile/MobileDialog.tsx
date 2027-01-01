@@ -2,11 +2,13 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import '@/assets/mobile-page.css'
 import { toast } from 'sonner'
 import { useMountedRef } from '@/hooks/useMountedRef'
-import { useAppStoreFields } from '@/store/use-app-store-keys'
+import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import type { Platform } from './mobile-platform-copy'
 import type { PairingNetworkInterface } from '../../../../shared/remote-runtime/pairing/pairing-address-auto-selection'
 import { translate } from '@/i18n/i18n'
-import { useMobilePageEscape } from './use-mobile-page-escape'
+import { useTranslate } from '@/i18n/use-translate'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { MobilePageContent } from './MobilePageContent'
 import { useMobileInstallQr } from './use-mobile-install-qr'
 import {
@@ -28,7 +30,39 @@ import {
 } from './use-mobile-pairing-address-preference'
 import { appStoreActions } from '@/store/actions'
 
-export default function MobilePage(): React.JSX.Element {
+export default function MobileDialog(): React.JSX.Element {
+  const t = useTranslate()
+  const returnFocus = useAppStoreKey('modalData', (data) => data.returnFocus)
+  return (
+    <Dialog open onOpenChange={(open) => !open && appStoreActions.closeModal()}>
+      <DialogContent
+        surface="panel"
+        aria-describedby={undefined}
+        onOpenAutoFocus={(event) => {
+          if (event.target instanceof HTMLElement) {
+            event.preventDefault()
+            event.target.focus({ preventScroll: true })
+          }
+        }}
+        onCloseAutoFocus={(event) => {
+          if (typeof returnFocus === 'function') {
+            restoreFocusOnClose(event, () => returnFocus())
+          }
+        }}
+        className="flex max-h-[calc(100dvh-3rem)] flex-col overflow-hidden sm:w-[calc(100%-3rem)] sm:max-w-5xl"
+      >
+        <DialogHeader className="shrink-0 border-b px-5 py-4 text-left">
+          <DialogTitle>
+            {t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Manta Mobile')}
+          </DialogTitle>
+        </DialogHeader>
+        <MobileDialogBody />
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function MobileDialogBody(): React.JSX.Element {
   const [platform, setPlatform] = useState<Platform>('ios')
 
   const [pairQrDataUrl, setPairQrDataUrl] = useState<string | null>(null)
@@ -73,7 +107,6 @@ export default function MobilePage(): React.JSX.Element {
   const pairingAddressSettled = addressedFlowVisit === pairingFlowVisit
   const networkInterfacesRequestIdRef = useRef(0)
   const mountedRef = useMountedRef()
-  const closeMobilePage = appStoreActions.closeMobilePage
   const updateSettings = appStoreActions.updateSettings
   const { devices, devicesLoaded, revokeDevice, revokingDeviceIds } = useMobilePageDevices()
   const installQrUrl = useMobileInstallQr(platform)
@@ -271,8 +304,6 @@ export default function MobilePage(): React.JSX.Element {
   // Refresh only a code on screen; the old one stays valid for a phone mid-scan.
   const pairingCodeShown = pairingUrl != null
   usePairingOfferExpiry(pairingCodeShown ? pairExpiresAt : null, () => void generatePairing(false))
-
-  useMobilePageEscape(closeMobilePage)
 
   // Show address waiting as busy separately from pairLoading, or a mode switch could regenerate before address resolution.
   const awaitingPairingAddress = canGenerate && !pairingAddressSettled

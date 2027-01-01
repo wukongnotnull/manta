@@ -8,8 +8,7 @@ const SIMPLE_VIEW_ENTRIES = [
   'automations',
   'artifacts',
   'skills',
-  EXTENSIONS_VIEW,
-  'mobile'
+  EXTENSIONS_VIEW
 ] as const satisfies readonly TopLevelView[]
 
 export type WorktreeNavHistorySimpleViewEntry = (typeof SIMPLE_VIEW_ENTRIES)[number]

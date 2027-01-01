@@ -132,17 +132,7 @@ export type NewWorkspaceDraft = {
   compareBaseRef?: string
 }
 
-export type UiViewHistory =
-  | 'terminal'
-  | 'new-session'
-  | 'settings'
-  | 'tasks'
-  | 'automations'
-  | 'space'
-  | 'skills'
-  | 'plugins'
-  | 'artifacts'
-  | 'mobile'
+export type UiViewHistory = TopLevelView
 
 export type DiffNotesSendMenuOpenRequest = {
   worktreeId: string
@@ -188,7 +178,6 @@ export type UISliceCore = {
   previousViewBeforeAutomations: Exclude<UiViewHistory, 'automations'>
   previousViewBeforeSpace: Exclude<UiViewHistory, 'space'>
   previousViewBeforeSkills: Exclude<UiViewHistory, 'skills'>
-  previousViewBeforeMobile: Exclude<UiViewHistory, 'mobile'>
   previousViewBeforeNewSession: Exclude<UiViewHistory, 'new-session'>
   previousViewBeforePlugins: Exclude<UiViewHistory, 'plugins'>
   previousViewBeforeArtifacts: Exclude<UiViewHistory, 'artifacts'>
@@ -245,8 +234,7 @@ export type UISliceCore = {
   clearPendingSkillsSharedView: () => void
   openArtifactsPage: () => void
   closeArtifactsPage: () => void
-  openMobilePage: () => void
-  closeMobilePage: () => void
+  openMobileDialog: (returnFocus?: () => void) => void
   openPluginsPage: () => void
   closePluginsPage: () => void
   openNewSessionView: () => void

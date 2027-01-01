@@ -9,7 +9,6 @@ import {
   Clock,
   Files,
   List,
-  DeviceMobile as Smartphone,
   type Icon as LucideIcon
 } from '@phosphor-icons/react'
 import { appStoreActions } from '@/store/actions'
@@ -42,7 +41,6 @@ export function getSidebarNavItems(
   const openSkillsPage = appStoreActions.openSkillsPage
   const openPluginsPage = appStoreActions.openPluginsPage
   const openAutomationsPage = appStoreActions.openAutomationsPage
-  const openMobilePage = appStoreActions.openMobilePage
   const updateSettings = appStoreActions.updateSettings
 
   return [
@@ -97,15 +95,7 @@ export function getSidebarNavItems(
             onToggle: (checked: boolean) => void updateSettings({ showAutomationsButton: checked })
           }
         ]
-      : []),
-    {
-      id: 'mobile',
-      label: t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Manta Mobile'),
-      icon: Smartphone,
-      visible: visibility.mobile,
-      onSelect: openMobilePage,
-      onToggle: (checked) => void updateSettings({ showMobileButton: checked })
-    }
+      : [])
   ]
 }
 

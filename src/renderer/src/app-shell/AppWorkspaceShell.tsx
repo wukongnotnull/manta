@@ -11,7 +11,11 @@ import { RecoverableRenderErrorBoundary } from '../components/error-boundaries/R
 import { FloatingTerminalToggleButton } from '../components/floating-terminal/trigger/FloatingTerminalToggleButton'
 import { TerminalWorkbenchContainer } from '../components/terminal/workbench/TerminalWorkbenchContainer'
 import type { VirtualizedScrollAnchor } from '../lib/list-interaction/virtualized-scrolling/useVirtualizedScrollAnchor'
-import { BotDialogMounts, SharedBotPendingPageHost } from './AppWorkspaceShellLazyHosts'
+import {
+  BotDialogMounts,
+  MobileDialogMount,
+  SharedBotPendingPageHost
+} from './AppWorkspaceShellLazyHosts'
 import { TitlebarLeftControls } from './chrome/TitlebarLeftControls'
 import { AppShellLeftColumn } from './chrome/AppShellLeftColumn'
 import { WindowDragStrip } from './chrome/WindowDragStrip'
@@ -37,7 +41,6 @@ const ArtifactsPage = artifactsPageEnabled
   ? lazy(() => import('../components/artifacts/ArtifactsPage'))
   : null
 const WorkspaceSpacePage = lazy(() => import('../components/workspace-space/WorkspaceSpacePage'))
-const MobilePage = lazy(() => import('../components/mobile/MobilePage'))
 const PluginsPage = lazy(() => import('../components/plugins/PluginsPage'))
 const NewSessionView = lazy(() => import('../components/new-session/NewSessionView'))
 const Terminal = lazy(
@@ -105,13 +108,13 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'tasks' ? <TaskPage /> : null}
       {activeView === 'automations' && AutomationsPage ? <AutomationsPage /> : null}
       {activeView === 'space' ? <WorkspaceSpacePage /> : null}
-      {activeView === 'mobile' ? <MobilePage /> : null}
       {activeView === 'plugins' ? <PluginsPage /> : null}
       {activeView === 'new-session' ? (
         <NewSessionView
           reserveCollapsedSidebarHeaderSpace={layout.leftTitlebarChromeLayout.isFloating}
         />
       ) : null}
+      <MobileDialogMount />
       <BotDialogMounts />
       {activeView === 'terminal' && creationLayoutActive && activePendingCreationId ? (
         <PendingCreationSurface

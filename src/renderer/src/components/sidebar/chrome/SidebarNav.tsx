@@ -24,7 +24,6 @@ import type { GlobalSettings } from '../../../../../shared/settings/global-setti
 import { useShallow } from '@/store/shallow'
 import { getSidebarButtonVisibility } from './sidebar-nav-visibility'
 import { openWorkspaceCreationComposerWithTourHandoff } from '../../contextual-tours/workspace-creation-tour-handoff'
-import { SidebarMobileNavButton } from './SidebarMobileNavButton'
 import { SidebarMoreNavButton } from './SidebarMoreNavButton'
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
 import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
@@ -32,8 +31,6 @@ import { formatKeybinding } from '../../../../../shared/keybindings/formatting'
 import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-create-target'
 import { appStoreActions } from '@/store/actions'
 import { SidebarTerminalSessionLauncher } from './SidebarTerminalSessionLauncher'
-
-export { shouldShowMobileButton } from './sidebar-nav-visibility'
 
 export function shouldShowAgentDashboardButton(
   settings: Partial<Pick<GlobalSettings, 'experimentalAgentDashboardPopout'>> | null | undefined
@@ -106,11 +103,9 @@ const SidebarNav = React.memo(function SidebarNav({
   const newSessionActive = activeView === 'new-session'
   const agentSurface = useEffectiveLaunchSurface()
   const automationsActive = activeView === 'automations'
-  const mobileActive = activeView === 'mobile'
   const artifactsActive = activeView === 'artifacts'
   const skillsActive = activeView === 'skills'
   const pluginsActive = activeView === 'plugins'
-  // The badge's paired-device lookup runs only while the list shows the Mobile row.
   const hideAutomationsButton = React.useCallback(() => {
     void updateSettings({ showAutomationsButton: false })
   }, [updateSettings])
@@ -290,7 +285,6 @@ const SidebarNav = React.memo(function SidebarNav({
                   <AgentDashboardSidebarEntry />
                 </React.Suspense>
               ) : null}
-              {visibility.mobile ? <SidebarMobileNavButton active={mobileActive} /> : null}
               <SidebarMoreNavButton visibility={visibility} />
             </>
           )}
