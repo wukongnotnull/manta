@@ -61,7 +61,7 @@ export function PluginCatalogLayout({
     <section
       ref={catalog}
       aria-label={t('auto.components.pluginCatalog.PluginCatalogLayout.title', 'Plugins')}
-      className="@container/plugin-list -mt-3 space-y-4"
+      className="@container/plugin-list space-y-4 [[data-settings-section]_&]:-mt-3"
     >
       <div ref={trackToolbarHeight} className="sticky top-0 z-20 mb-1 space-y-3 bg-background py-3">
         <div className="flex flex-wrap items-center gap-2">
