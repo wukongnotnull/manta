@@ -1,7 +1,7 @@
 import { isWindowsDesktopClient } from '@/lib/files/os-open/windows-path-access'
 import { useEffect, useMemo } from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
+import { useRuntimeHostStatusViewSelector } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { runtimeHostConnectionStateForEntry } from '@/runtime/hosts/connections/runtime-host-connection-state'
 import { isConnectedRuntimeHostState } from '../../../../../shared/remote-runtime/host-status/runtime-host-connection-state'
@@ -12,17 +12,17 @@ import {
 } from './landing-preflight-issues'
 import { appStoreActions } from '@/store/actions'
 
-export function useLandingPreflightRuntime(): { preflightIssues: PreflightIssue[] } {
+export function useLandingPreflightRuntime(environmentId: string | null): {
+  preflightIssues: PreflightIssue[]
+} {
   const repos = useAppStoreKey('repos')
   const preflightStatus = useAppStoreKey('preflightStatus')
   const refreshPreflightStatus = appStoreActions.refreshPreflightStatus
   const invalidatePreflightStatus = appStoreActions.invalidatePreflightStatus
-  const activeRuntimeState = useAppStoreWithHostStatuses((s, statuses) => {
-    const environmentId = s.settings?.activeRuntimeEnvironmentId?.trim()
+  const activeRuntimeState = useRuntimeHostStatusViewSelector(environmentId, (runtimeStatus) => {
     if (!environmentId) {
       return 'local'
     }
-    const runtimeStatus = statuses.get(environmentId)
     // Use transport reachability: an unverifiable probe nulls status without disconnecting the host.
     const reachability = runtimeStatus
       ? isConnectedRuntimeHostState(runtimeHostConnectionStateForEntry(runtimeStatus))

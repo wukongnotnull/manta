@@ -476,18 +476,6 @@
   "auto.components.WorktreeJumpPalette.worktreesHeader": {
     "ko": "워크스페이스"
   },
-  "auto.components.activity.ActivityPrototypePage.groupAgentActivityBy": {
-    "ko": "에이전트 활동 그룹화 기준"
-  },
-  "auto.components.activity.ActivityPrototypePage.8de7c5beaa": {
-    "ko": "터미널을 사용할 수 없음"
-  },
-  "auto.components.activity.ActivityPrototypePage.afdc2139a8": {
-    "ko": "에이전트 터미널이 닫혔습니다. 계속하려면 이 워크스페이스에서 새 터미널을 여세요."
-  },
-  "auto.components.activity.ActivityPrototypePage.b29191b3e0": {
-    "ko": "워크트리"
-  },
   "auto.components.agent.AgentCombobox.48c6a5a9b4": {
     "ko": "에이전트 검색..."
   },
@@ -3572,41 +3560,11 @@
   "auto.components.status.bar.ResourceUsageStatusSegment.0f9e50eb07": {
     "ko": "기타"
   },
-  "auto.components.status.bar.SshStatusSegment.3ad70e0365": {
-    "ko": "원격 호스트 관리…"
-  },
-  "auto.components.status.bar.SshStatusSegment.6e8a9a4242": {
-    "ko": "원격 호스트"
-  },
-  "auto.components.status.bar.SshStatusSegment.fdc57e9970": {
-    "ko": "원격 호스트 연결 상태"
-  },
-  "auto.components.status.bar.SshStatusSegment.remote_server": {
-    "ko": "원격 서버"
-  },
   "auto.components.status.bar.SshStatusSegment.runtime_connect_unavailable": {
     "ko": "원격 호스트에 연결할 수 없습니다."
   },
-  "auto.components.status.bar.SshStatusSegment.runtime_disconnect_failed": {
-    "ko": "연결 해제 실패"
-  },
-  "auto.components.status.bar.SshStatusSegment.runtime_last_close_reason": {
-    "ko": "닫힘: {{value0}}"
-  },
-  "auto.components.status.bar.SshStatusSegment.runtime_reconnect_attempt": {
-    "ko": "{{value0}}번째 시도"
-  },
-  "auto.components.status.bar.SshStatusSegment.runtime_reconnecting": {
-    "ko": "다시 연결 중"
-  },
-  "auto.components.status.bar.SshStatusSegment.runtime_unavailable": {
-    "ko": "연결 끊김"
-  },
   "auto.components.status.bar.SshTargetStatusRow.sshHost": {
     "ko": "SSH 호스트"
-  },
-  "auto.components.status.bar.StatusBar.24ac89df1a": {
-    "ko": "원격 호스트"
   },
   "auto.components.status.bar.StatusBar.25d8bbde69": {
     "ko": "재설정 사용 중…"
@@ -5372,14 +5330,8 @@
   "auto.components.settings.serverList.shareDialogDescriptionRuns": {
     "ko": "링크가 있는 사람은 링크를 무효화할 때까지 이 컴퓨터에서 사용자 권한으로 명령을 실행할 수 있습니다."
   },
-  "auto.components.status.bar.RuntimeHostStatusRow.access_revoked": {
-    "ko": "액세스 권한 해제됨"
-  },
   "auto.components.settings.RuntimeEnvironmentsPane.serverAccessRevoked": {
     "ko": "액세스 권한 해제됨"
-  },
-  "auto.components.status.bar.RuntimeHostStatusRow.access_revoked_summary": {
-    "ko": "이 서버가 이 컴퓨터의 액세스 권한을 해제했습니다."
   },
   "auto.components.settings.mobile.pane.search.905c65a308": {
     "ko": "해제"

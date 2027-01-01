@@ -10,7 +10,7 @@ import { useHelpMenuController, type HelpMenuController } from './help-menu-cont
 
 /** Help's dropdown around an existing controller; the controller's owner renders `controller.dialog` once. */
 export function HelpMenuView({
-  controller,
+  controller: { handleMenuOpenChange, triggerRef, items },
   trigger,
   side,
   align
@@ -23,14 +23,14 @@ export function HelpMenuView({
   const t = useTranslate()
   const [menuOpen, setMenuOpen] = useState(false)
   const handleOpenChange = (open: boolean): void => {
-    controller.handleMenuOpenChange(open)
+    handleMenuOpenChange(open)
     setMenuOpen(open)
   }
   return (
     <DropdownMenu modal={false} open={menuOpen} onOpenChange={handleOpenChange}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <DropdownMenuTrigger ref={controller.triggerRef} asChild>
+          <DropdownMenuTrigger ref={triggerRef} asChild>
             {trigger}
           </DropdownMenuTrigger>
         </TooltipTrigger>
@@ -44,7 +44,7 @@ export function HelpMenuView({
         sideOffset={8}
         className="w-60 max-w-[calc(100vw-1rem)]"
       >
-        {controller.items}
+        {items}
       </DropdownMenuContent>
     </DropdownMenu>
   )

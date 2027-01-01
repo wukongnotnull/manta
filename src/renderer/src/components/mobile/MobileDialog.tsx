@@ -56,7 +56,7 @@ export default function MobileDialog(): React.JSX.Element {
         }}
         className="flex max-h-[calc(100dvh-3rem)] flex-col overflow-hidden sm:w-[calc(100%-3rem)] sm:max-w-3xl"
       >
-        <DialogHeader className="shrink-0 flex-row items-center justify-between border-b py-3 pr-12 pl-5 text-left">
+        <DialogHeader variant="toolbar">
           <DialogTitle>
             {t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Manta Mobile')}
           </DialogTitle>
@@ -67,8 +67,8 @@ export default function MobileDialog(): React.JSX.Element {
                 {preview}
               </Button>
             </PopoverTrigger>
-            <PopoverContent align="end" aria-label={preview} className="w-auto p-4">
-              <div className="mobile-page-root mp-phone-preview" inert>
+            <PopoverContent align="end" aria-label={preview} className="w-auto">
+              <div className="mobile-page-root mp-phone-preview m-4" inert>
                 <PhoneCarousel />
               </div>
             </PopoverContent>

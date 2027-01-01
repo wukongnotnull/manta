@@ -187,7 +187,6 @@
       "quitDuringMoveDescription": "Ein Projekt wird auf seinen WSL-Host verschoben. Trotzdem beenden? Das Verschieben wird beim nächsten Start rückgängig gemacht.",
       "quitDuringMoveConfirm": "Trotzdem beenden"
     },
-    "loadingActivity": "Aktivität wird geladen…",
     "loadingBots": "Bots werden geladen…",
     "startupWorktreeRefresh": {
       "loading": "Arbeitsbereiche werden gesucht…"
@@ -1097,11 +1096,7 @@
     "jsonSchemaProblems": "JSON-Probleme",
     "jsonSchemaProblemsTruncated": "Erste {{shown}} von {{total}} werden angezeigt",
     "gitBlame": {
-      "uncommitted": "Nicht committete Änderungen",
-      "openCommitFailed": "Commit-Diff konnte nicht geladen werden",
-      "statusAriaLabel": "Git Blame: {{summary}}",
-      "openCommitHint": "Klicken, um den Commit zu öffnen",
-      "statusBarItem": "Git Blame"
+      "uncommitted": "Nicht committete Änderungen"
     },
     "reloadFromDisk": {
       "tooltipPaused": "Von Datenträger neu laden · automatisches Neuladen pausiert",
@@ -3574,7 +3569,6 @@
     "toggleRightSidebar": "Sitzungsseitenleiste ein-/ausblenden",
     "showTasksButton": "Schaltfläche „Aufgaben“ anzeigen",
     "showAutomationsButton": "Schaltfläche „Automatisierungen“ anzeigen",
-    "showMobileButton": "Schaltfläche „Orca Mobile“ anzeigen",
     "view": "Ansicht",
     "reload": "Neu laden",
     "forceReload": "Neuladen erzwingen",
@@ -3692,8 +3686,6 @@
       "f02d37278a": "In der Einführung ist ein Fehler aufgetreten.",
       "acd66311dc": "Falls nach dem erneuten Versuch weiterhin Diagnosedaten benötigt werden, das Hilfemenü verwenden.",
       "722d03aa62": "Im Dialog für Absturzberichte ist ein Fehler aufgetreten.",
-      "8a023cea1f": "Die Statusleiste erneut laden, um ihre Bedienelemente neu einzubinden.",
-      "2e8ff36f94": "In der Statusleiste ist ein Fehler aufgetreten.",
       "7cbfbf622f": "Den schwebenden Arbeitsbereich erneut laden oder schließen und wieder öffnen.",
       "1b3024bcd6": "Im schwebenden Arbeitsbereich ist ein Fehler aufgetreten.",
       "03a14f6b5b": "Die Seite erneut laden oder einen anderen Bereich von Orca öffnen.",
@@ -5338,24 +5330,13 @@
         "commentTooLarge": "Der Kommentar ist zu groß, um ihn sicher zu senden."
       },
       "Landing": {
-        "f9eaa9e12d": "Projekt hinzufügen",
-        "6ca6ff404e": "MANTA",
-        "520304a067": "Manta-Logo",
-        "c1cf168479": "Ausblenden",
         "00cee697c1": "\"gh auth login\" in einem Terminal ausführen, um das GitHub-Konto zu verbinden.",
         "9f96d018b7": "GitHub CLI ist nicht authentifiziert",
         "73e1ad4282": "Orca verwendet die GitHub CLI (gh), um Pull Requests, Issues und Checks anzuzeigen.",
         "5beaef5f9e": "GitHub CLI ist nicht installiert",
         "b673e7cf1b": "Git ist für Git-Projekte, die Quellcodeverwaltung und die Verwaltung von Arbeitsbereichen erforderlich.",
         "e5b7296d9d": "Git ist nicht installiert",
-        "cd21242762": "Zum Einstieg ein Projekt hinzufügen.",
-        "9c00bd4adf": "Zum Einstieg einen Arbeitsbereich in der Seitenleiste auswählen.",
-        "0d0ace8861": "Stern auf GitHub vergeben",
-        "ec43b38ba7": "Auf GitHub mit einem Stern markiert",
-        "157bb5ecbb": "GitHub öffnen",
         "preflightDismiss": "Ausblenden",
-        "moveUpWorkspace": "Vorherigen Arbeitsbereich auswählen",
-        "moveDownWorkspace": "Nächsten Arbeitsbereich auswählen",
         "installGit": "Git installieren",
         "installGitHubCli": "GitHub CLI installieren",
         "learnMore": "Mehr erfahren"
@@ -5886,7 +5867,6 @@
         "jiraSiteLabel": "Jira-Website",
         "d09b7631b7": "Die Jira-Website konnte nicht gewechselt werden.",
         "8029e2bd4d": "Ein Linear-Team zum Öffnen in Linear auswählen",
-        "4826fd1ad8": "Schließen · Esc",
         "1a06219d5c": "Aufgaben schließen",
         "3f594861a5": "Teamauswahl konnte nicht gespeichert werden.",
         "d0d570b306": "Linear-Arbeitsbereich konnte nicht gewechselt werden.",
@@ -7408,41 +7388,6 @@
       },
       "status": {
         "bar": {
-          "PetStatusSegment": {
-            "3668339495": "{{value0}} entfernen",
-            "cd8c6c654c": "Haustiereinstellungen…",
-            "ed176ad68f": ".codex-pet-Paket importieren…",
-            "59b5955621": "Eigenes hochladen…",
-            "0608ad02a2": "Haustier auswählen",
-            "b75484a01a": "Haustiergröße",
-            "c6aa805b1b": "px",
-            "2f7bbaa457": "Größe",
-            "34c25dfe9c": "Haustier",
-            "aec479308a": "Haustiermenü",
-            "cef0ab4636": "Import des Haustierpakets fehlgeschlagen",
-            "2021d4f6db": "Der Import eines Haustierpakets erfordert einen vollständigen Neustart der App (bloßes Neuladen reicht nicht).",
-            "f395c9a685": "Dateiimport fehlgeschlagen",
-            "e6234bcc17": "Das Hochladen eines eigenen Haustiers erfordert einen vollständigen Neustart der App (bloßes Neuladen reicht nicht).",
-            "6d0a8cd179": "Haustier anzeigen",
-            "1fbc51cc77": "Haustier ausblenden",
-            "petFallbackLabel": "Haustier",
-            "petHiddenLabel": "{{pet}} ausgeblendet"
-          },
-          "PortsStatusSegment": {
-            "4ebf90c12e": "Keine externen Ports erkannt",
-            "7dac3ecc9d": "Externe Ports",
-            "95495019ed": "Port-Scan auf {{value0}} nicht verfügbar: {{value1}}",
-            "c22ea609fd": "Ports",
-            "3a87d54dfb": "Keine Ports im Arbeitsbereich erkannt",
-            "c174bbbfed": "Ports im Arbeitsbereich werden gesucht…",
-            "2b84c4d11f": "{{value0}} im Arbeitsbereich · {{value1}} extern",
-            "portsAria_one": "Ports, {{count}} Port im Arbeitsbereich",
-            "portsAria_other": "Ports, {{count}} Ports im Arbeitsbereich",
-            "portsTooltipWithExternal_one": "Ports — {{count}} Port im Arbeitsbereich · {{externalCount}} extern",
-            "portsTooltipWithExternal_other": "Ports — {{count}} Ports im Arbeitsbereich · {{externalCount}} extern",
-            "portsTooltip_one": "Ports — {{count}} Port im Arbeitsbereich",
-            "portsTooltip_other": "Ports — {{count}} Ports im Arbeitsbereich"
-          },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "Abbrechen",
             "67c4ecda49": "Erzwingt das Beenden dieses Terminals. Alle ungespeicherten Änderungen im Bereich gehen verloren. Dies kann nicht rückgängig gemacht werden.",
@@ -7478,41 +7423,12 @@
             "e9a5d3c2b1f0": "{{value0}} zwangsweise beenden?"
           },
           "SshStatusSegment": {
-            "3ad70e0365": "Remote-Hosts verwalten…",
-            "6e8a9a4242": "Remote-Hosts",
-            "fdc57e9970": "Verbindungsstatus der Remote-Hosts",
             "59b553e2aa": "Verbindung trennen",
-            "63f36455cc": "Verbinden",
             "bf07aee59e": "Trennen fehlgeschlagen",
             "2c29e2de68": "Verbindung fehlgeschlagen",
-            "remote_server": "Remote-Server",
-            "runtime_checking": "Wird geprüft",
-            "runtime_online": "Verbunden",
-            "runtime_unavailable_transport_up": "Orca nicht verfügbar",
-            "runtime_unavailable": "Getrennt",
-            "runtime_connect_unavailable": "Remote-Host ist nicht erreichbar",
-            "runtime_disconnect_failed": "Trennen fehlgeschlagen",
-            "runtime_reconnecting": "Wird erneut verbunden",
-            "runtime_last_close_reason": "Geschlossen: {{value0}}",
-            "runtime_reconnect_attempt": "Versuch {{value0}}",
-            "runtime_workspace_window_closed": "Arbeitsbereichsfenster geschlossen",
-            "searchSshHosts": "SSH-Hosts suchen…",
-            "noMatchingSshHosts": "Keine passenden SSH-Hosts.",
-            "moreSshHostMatches_one": "{{count}} weiterer Treffer. Zur Eingrenzung weitertippen.",
-            "moreSshHostMatches_other": "{{count}} weitere Treffer. Zur Eingrenzung weitertippen.",
-            "moreSshHosts_one": "{{count}} weiteren SSH-Host suchen…",
-            "moreSshHosts_other": "Unter {{count}} weiteren SSH-Hosts suchen…"
+            "runtime_connect_unavailable": "Remote-Host ist nicht erreichbar"
           },
           "StatusBar": {
-            "9659e38343": "Ports",
-            "d1e1a7a6bf": "Ressourcenverwaltung",
-            "24ac89df1a": "Remote-Hosts",
-            "5e59007df4": "Kimi-Nutzung",
-            "8c86cd77b0": "OpenCode Go-Nutzung",
-            "c1df0d67ec": "Gemini-Nutzung",
-            "c0909c686e": "Codex-Nutzung",
-            "3885eb74d8": "Claude-Nutzung",
-            "c8857b40f7": "Nutzungsdaten aktualisieren",
             "75ded02687": "Konten verwalten…",
             "ff0fbe9311": "Aktiv",
             "38b5647724": "Codex-Nutzung: Laufzeitumgebung",
@@ -7535,18 +7451,13 @@
             "6d1042aa6f": "Für das aktive Konto wird ein Credit zum Zurücksetzen des Codex-Ratenlimits verbraucht. Das aktuelle Nutzungslimit wird sofort zurückgesetzt.",
             "f077f586db": "Nicht erneut fragen",
             "c0e972d726": "Abbrechen",
-            "3bbf140864": "MiniMax-Nutzung",
             "remoteServerLabel": "Remote-Server",
-            "grokUsageMenu": "Grok-Nutzung",
-            "floatingTerminalNewActivity": "{{label}}, neue Aktivität",
             "4fba7dc1e7": "{{value0}} Guthaben",
             "codexSignInSuccess": "Bei Codex angemeldet",
             "codexSignInError": "Anmeldung bei Codex fehlgeschlagen. Bitte erneut versuchen.",
             "codexSignInSuccessOnRuntime": "Bei Codex für {{runtime}} angemeldet",
             "codexSignInFailedOnRuntime": "Anmeldung bei Codex für {{runtime}} fehlgeschlagen.",
-            "cursorUsageMenu": "Cursor-Nutzung",
             "hiddenUsageProviders": "Außerdem: {{value0}}",
-            "zcodeUsageMenu": "ZCode-Nutzung",
             "rateLimitResetsUnsupportedWsl_one": "{{count}} Ratenlimit-Zurücksetzung verfügbar · noch nicht in WSL",
             "rateLimitResetsUnsupportedWsl_other": "{{count}} Ratenlimit-Zurücksetzungen verfügbar · noch nicht in WSL",
             "rateLimitResetsAvailable_one": "{{count}} Ratenlimit-Zurücksetzung verfügbar",
@@ -7560,10 +7471,6 @@
             "signedOutAccounts": "Abgemeldet",
             "addAnotherAccount": "Weiteres Konto hinzufügen…",
             "windowWeeks": "{{value0}} Wo.",
-            "museUsageMenu": "Muse-Nutzung",
-            "antigravityUsageMenu": "Antigravity-Nutzung",
-            "copilotUsageMenu": "Copilot-Nutzung",
-            "deepseekUsageMenu": "DeepSeek-Guthaben",
             "retryReset": "Erneut versuchen",
             "retryResetTooltip": "Die Zurücksetzung wurde nicht abgeschlossen. Beim erneuten Versuch wird keine zweite Zurücksetzung verbraucht.",
             "useResetTooltip_one": "Verbraucht 1 Zurücksetzung von insgesamt {{count}}",
@@ -7601,17 +7508,6 @@
             "claudeUseMultiKindTooltip_other": "Verbraucht 1 Zurücksetzung von insgesamt {{count}}",
             "claudeLimitResetsAvailable_one": "{{count}} Zurücksetzung verfügbar",
             "claudeLimitResetsAvailable_other": "{{count}} Zurücksetzungen verfügbar"
-          },
-          "StatusBarUsageEmptyCta": {
-            "828c764a79": "Konto verbinden",
-            "caa0f39811": "Unterstützt:",
-            "97957ad3a3": "Konten bei KI-Anbietern verbinden, um deren Nutzung in Echtzeit anzuzeigen und einfach zwischen Konten zu wechseln.",
-            "9a542f46c7": "In der Statusleiste ausblenden",
-            "84c3b15dca": "Nutzungslimits der Agenten",
-            "d663430cf9": "Nutzungserfassung konfigurieren",
-            "remoteLabel": "Keine Nutzung auf {{host}}",
-            "remoteNoUsageYet": "Noch keine Nutzung. Dort anmelden.",
-            "remoteAccounts": "Konten"
           },
           "SkillUpdateStatusSegment": {
             "runningLabel": "Skills werden aktualisiert",
@@ -7713,24 +7609,6 @@
             "selectedCount_other": "{{count}} ausgewählt",
             "reclaimableSize": "{{size}} freigebbar",
             "scanning": "Scan läuft"
-          },
-          "ports": {
-            "status": {
-              "popover": {
-                "rows": {
-                  "a49ea79246": "Zum Worktree wechseln",
-                  "f2b813345f": "Arbeitsbereich nicht verfügbar",
-                  "0e72c8d9fb": "Prozess beenden",
-                  "536d48a5dc": "{{value0}} kopieren",
-                  "085f4f0334": "Im Browser öffnen",
-                  "e4a709548c": "Ports konnten nicht aktualisiert werden",
-                  "acdb6df590": "Prozess auf {{value0}} beendet",
-                  "480d8f2347": "{{value0}} kopiert",
-                  "b854ec9ff5": "Browser konnte nicht geöffnet werden",
-                  "unknownProcess": "Unbekannter Prozess"
-                }
-              }
-            }
           },
           "provider": {
             "extra": {
@@ -7844,17 +7722,9 @@
             "remaining": "{{value0}}% verbleibend",
             "bare": "{{value0}}%"
           },
-          "UsagePercentageDisplayChangeNotice": {
-            "title": "Nutzung zeigt jetzt den Verbrauch in %",
-            "body": "Lieber den verbleibenden Anteil anzeigen? In den Einstellungen ändern.",
-            "dismiss": "Ausblenden",
-            "openSettings": "Einstellungen öffnen",
-            "gotIt": "Verstanden"
-          },
           "UsageRosterPanel": {
             "wslUsageNotShown": "WSL-Nutzung wird noch nicht angezeigt",
             "title": "Nutzung",
-            "openDetails": "Nutzungsdetails öffnen",
             "notSignedIn": "nicht angemeldet",
             "allAgents": "alle Agenten",
             "usageDetails": "Nutzungsdetails und Verlauf",
@@ -7912,31 +7782,6 @@
             "onDescription": "Immer an",
             "autoDescription": "Nur wenn ein Agent arbeitet"
           },
-          "RuntimeHostStatusRow": {
-            "previous_connection_closed": "Die vorherige Verbindung wurde geschlossen",
-            "workspace_window_closed": "Das Arbeitsbereichsfenster ist geschlossen",
-            "checking_host": "Orca prüft, ob dieser Host erreichbar ist",
-            "restoring_connection": "Orca versucht, die Verbindung wiederherzustellen",
-            "host_unreachable": "Orca ist auf diesem Host nicht erreichbar",
-            "runtime_unavailable": "Die SSH-Verbindung besteht, aber die Manta-Laufzeitumgebung ist nicht verfügbar",
-            "runtime_unavailable_explanation": "Der Remote-Host läuft möglicherweise noch; nur die Verbindung zur Manta-Laufzeitumgebung ist nicht verfügbar.",
-            "contact_note": "Der Host läuft möglicherweise noch; nur die Manta-Verbindung ist nicht verfügbar.",
-            "last_connected": "Zuletzt verbunden: {{value0}}",
-            "reconnect_attempt": "Versuch {{value0}}",
-            "access_revoked": "Zugriff widerrufen",
-            "access_revoked_summary": "Dieser Server hat den Zugriff für diesen Computer widerrufen",
-            "access_revoked_explanation": "Mit einem neuen Kopplungslink vom Server erneut koppeln, um die Verbindung wiederherzustellen.",
-            "managed_access_revoked_explanation": "Orca konnte die Kopplung über SSH nicht wiederherstellen. Verbinden, um es erneut zu versuchen.",
-            "connect_access_revoked_explanation": "Verbinden, um es erneut zu versuchen.",
-            "update_required": "Update erforderlich",
-            "update_required_summary": "Manta-Versionen sind nicht kompatibel",
-            "update_required_explanation": "Orca auf diesem Computer oder auf dem Server aktualisieren und anschließend erneut verbinden.",
-            "repair": "Erneut koppeln…",
-            "open_settings": "Einstellungen öffnen…",
-            "server_replaced": "Anderer Server",
-            "server_replaced_summary": "Auf diesem Host läuft jetzt ein anderer Manta-Server als der, mit dem dieser Computer gekoppelt wurde",
-            "server_replaced_explanation": "Orca verbindet sich als ein anderer SSH-Benutzer mit dem Host oder dessen Server wurde neu installiert. Öffne unter Einstellungen › Entfernte Manta-Server das Menü ⋯ dieses Servers und wähle „Vergessen…“. Verbinde dann den SSH-Host, um ihn mit seinem aktuellen Server zu koppeln."
-          },
           "NativeChatResumeStatusSegment": {
             "resumingProgressLabel": "Agenten werden fortgesetzt: {{value0}}/{{value1}}",
             "chatsFailedLabel_one": "{{count}} Agent konnte nicht fortgesetzt werden",
@@ -7947,10 +7792,6 @@
             "labelCount_other": "{{count}} Agenten zum Fortsetzen",
             "checkLabelCount_one": "{{count}} Agent zu prüfen",
             "checkLabelCount_other": "{{count}} Agenten zu prüfen"
-          },
-          "StatusBarUsageChangeNotices": {
-            "compactTitle": "Nutzungsanzeige ist jetzt kompakt",
-            "compactBody": "Eine Hauptkennzahl pro Anbieter. Im Menü „Nutzung“ <detailed>Detailliert</detailed> auswählen, um weitere Limits anzuzeigen."
           },
           "usageUnitLabel": {
             "used": "Verbraucht",
@@ -7968,10 +7809,6 @@
           },
           "runtimeTargets": {
             "wslDefault": "WSL-Standard"
-          },
-          "floatingWorkspace": {
-            "minimize": "Schwebenden Arbeitsbereich minimieren",
-            "show": "Schwebenden Arbeitsbereich anzeigen"
           },
           "workspaceSpaceGitRefresh": {
             "ownerUnavailable": "Der Besitzer des Arbeitsbereichs ist nicht mehr verfügbar"
@@ -8426,8 +8263,6 @@
           "aee7b99cc6": "Über Link installieren",
           "allSources": "Alle",
           "clearFilters": "Filter zurücksetzen",
-          "closeSkills": "Skills schließen",
-          "closeTooltip": "Schließen · Esc",
           "moreActions": "Weitere Aktionen",
           "sharedLinks": "Geteilte Links",
           "emptyCopy": "Die durchsuchten Skill-Ordner sind leer. Ein geteiltes Paket installieren oder nach dem Hinzufügen eines Skills aktualisieren.",
@@ -9403,7 +9238,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "Suchen",
-          "c86d83b5c3": "Neu",
           "1b5c41caee": "Manta Mobile",
           "f323383e9a": "Automatisierungen",
           "fee535205b": "Aufgaben",
@@ -10790,7 +10624,6 @@
           "907888cd09": "App-Symbol",
           "8e374ce9a3": "Datei-Explorer",
           "7be0027489": "Schaltfläche „Automatisierungen“ anzeigen",
-          "d2b4ddbea0": "Schaltfläche „Manta Mobile“ anzeigen",
           "657a7230a2": "Oberflächenschrift",
           "95a5581f66": "Beim Schließen in den Infobereich minimieren",
           "e90c5d745a": "Fenster und Seitenleiste"
@@ -11107,17 +10940,13 @@
           }
         },
         "FloatingWorkspacePane": {
-          "3c900e26e5": "Das Tastenkürzel funktioniert unabhängig davon, wo die Umschaltfläche angezeigt wird.",
           "505001823e": "Verzeichnis für den schwebenden Arbeitsbereich auswählen",
           "81afb79785": "Neue schwebende Terminals starten hier. Notizen bleiben im schwebenden Arbeitsbereich von Orca.",
           "41eb95f7f0": "Zeigt die Schaltfläche und das Panel des schwebenden Arbeitsbereichs an.",
           "37df688d6f": "Den schwebenden Arbeitsbereich aktivieren und festlegen, wo neue Tabs starten.",
           "172d1d75c3": "Schwebenden Arbeitsbereich aktivieren",
           "2374e81dd8": "Schwebender Arbeitsbereich",
-          "73ac917638": "Schwebende Schaltfläche",
-          "7cedc178d6": "Terminal-Verzeichnis",
-          "b9c2a85346": "Position der Umschaltfläche",
-          "dd7eb9270a": "Statusleiste"
+          "7cedc178d6": "Terminal-Verzeichnis"
         },
         "AgentCacheTimerSection": {
           "05de84a104": "1 Stunde",
@@ -12727,7 +12556,6 @@
             "648eeada79": "Ausblenden",
             "6cf5f54ce1": "Schaltfläche",
             "5bff6a2ef0": "Seitenleiste",
-            "74618577c7": "mobil",
             "58f4e22fa2": "Automatisierung",
             "b186f3cefb": "Automatisierungen",
             "0d5a74b606": "Aufgaben",
@@ -13162,8 +12990,6 @@
         "floating": {
           "workspace": {
             "search": {
-              "94f4d013c8": "Statusleiste",
-              "a452146574": "Umschaltfläche",
               "6765b85e48": "Startverzeichnis",
               "a38bfc3f77": "Schnell-Panel",
               "52db6e3baf": "Notizen",
@@ -13175,7 +13001,6 @@
               "ebeedb2f6a": "Schnell-Terminal",
               "6f183fa1b9": "Schwebendes Terminal",
               "a08e482f6d": "Schwebender Arbeitsbereich",
-              "b96b5ee6cf": "Startordner und Position der Schaltfläche für den schwebenden Arbeitsbereich festlegen.",
               "0eb607e5ef": "Schwebender Arbeitsbereich"
             }
           }
@@ -18582,7 +18407,6 @@
           "65b3f2e8bc": "Wird generiert…",
           "27735e5f4e": "QR-Code zum Koppeln",
           "010dddcf27": "Kopplungscode kopieren",
-          "4c1df4eba7": "Scannen nicht möglich?",
           "85067b9e06": "Netzwerkschnittstellen aktualisieren",
           "dfd2aa9d5d": "Netzwerk",
           "3241f3c26a": "QR-Code zur Installation",
@@ -18618,9 +18442,7 @@
           "4e1eb5d55c": "Gerätezugriff konnte nicht widerrufen werden",
           "diagnosticsCopied": "Diagnosedaten kopiert",
           "diagnosticsCopyFailed": "Diagnosedaten konnten nicht kopiert werden",
-          "addDevice": "Gerät hinzufügen",
-          "pocketSubtitle": "Manta auf iOS und Android spiegelt deine Desktop-Sitzungen und -Freigaben. Agenten arbeiten weiter, wenn du nicht am Schreibtisch bist.",
-          "pocketTitle": "Dein Agent in deiner Tasche."
+          "addDevice": "Gerät hinzufügen"
         },
         "PhoneCarousel": {
           "96d651cb87": "Terminal-Sitzung",
@@ -18794,8 +18616,6 @@
         "terminal": {
           "FloatingTerminalIconContextMenu": {
             "8e7d775287": "Schwebenden Arbeitsbereich ausblenden",
-            "763f5fa2c1": "Zur schwebenden Schaltfläche verschieben",
-            "0ee79e0674": "In die Statusleiste verschieben",
             "a2fbd81c1b": "Position/Größe zurücksetzen"
           },
           "FloatingTerminalOrchestrationDialog": {
@@ -21367,38 +21187,6 @@
       },
       "activity": {
         "ActivityPrototypePage": {
-          "cf780197a1": "Agenten auswählen, um dessen Aktivität anzuzeigen",
-          "e3db9892f6": "Noch keine Aktivität.",
-          "1b633f5c1e": "Terminal wird verbunden…",
-          "8de7c5beaa": "Terminal nicht verfügbar",
-          "866083500b": "Zum Ändern der Größe ziehen",
-          "443690186e": "Größe der Aktivitäts-Thread-Liste ändern",
-          "7cd632006b": "Keine Agentenaktivitäten entsprechen diesen Filtern.",
-          "a2b4437bfb": "Aktivität von {{value0}}",
-          "023ff75afe": "Alle als gelesen markieren",
-          "f70e4bec47": "Kompaktmodus",
-          "db8a1878b5": "Optionen für die Thread-Liste",
-          "d1a88df9a8": "Nur ungelesene Threads anzeigen",
-          "f6396e1f85": "Agent",
-          "b29191b3e0": "Worktree",
-          "8c3b621ddf": "Projekt",
-          "4a3986b200": "Status",
-          "770d458144": "Gruppieren nach",
-          "groupAgentActivityBy": "Agentenaktivität gruppieren nach",
-          "795cbf26e2": "Filtern…",
-          "4616ea39fd": "Zum Arbeitsbereich wechseln",
-          "markThreadRead": "Thread als gelesen markieren",
-          "59b131fbd9": "Thread als ungelesen markieren",
-          "5651b216c6": "Unbekanntes Projekt",
-          "22b22034bc": "Ein eigenständiges Terminal ist in der Aktivitätsansicht nicht verfügbar.",
-          "afdc2139a8": "Das Agententerminal wurde geschlossen. Zum Fortfahren ein neues Terminal in diesem Arbeitsbereich öffnen.",
-          "clearCompleted": "Abgeschlossene entfernen",
-          "none": "Keine",
-          "search": "Suchen",
-          "showUnreadOnly": "Nur ungelesene anzeigen",
-          "showChildAgents": "Untergeordnete Agenten anzeigen",
-          "activityOptions": "Aktivitätsoptionen",
-          "showSearch": "Suche anzeigen",
           "interrupted": "Unterbrochen",
           "state": {
             "working": "In Arbeit",
@@ -21411,13 +21199,7 @@
             "unverifiable": "Keine aktuelle Meldung",
             "unconfirmed": "Bestätigung nicht möglich",
             "permission": "Aufmerksamkeit erforderlich"
-          },
-          "filtersSection": "Filter",
-          "viewSection": "Ansicht",
-          "threadListOptionsActiveFilters_one": "Optionen für die Thread-Liste ({{count}} Filter aktiv)",
-          "threadListOptionsActiveFilters_other": "Optionen für die Thread-Liste ({{count}} Filter aktiv)",
-          "activityOptionsFilterCount_one": "Aktivitätsoptionen ({{count}} Filter)",
-          "activityOptionsFilterCount_other": "Aktivitätsoptionen ({{count}} Filter)"
+          }
         },
         "clearCompleted": {
           "undo": "Rückgängig machen",
@@ -21429,42 +21211,11 @@
           "standaloneTerminal": "Eigenständiges Terminal"
         },
         "ActivityTitlebarControls": {
-          "d6a8de3934": "Agenten",
-          "dc708f3eff": "Agenten schließen",
           "unreadCount_one": "{{count}} ungelesen",
           "unreadCount_other": "{{count}} ungelesen"
         },
-        "ActivityScopeFilterControls": {
-          "resetScope": "Alle Hosts und Projekte anzeigen",
-          "hideAutomationCreated": "Durch Automatisierungen erstellte ausblenden",
-          "hideCliCreated": "Per CLI erstellte ausblenden",
-          "hideOtherClientsAria": "Agenten in Arbeitsbereichen ausblenden, die von anderen Manta-Clients auf gemeinsam genutzten entfernten Servern erstellt wurden",
-          "hideOtherClients": "Agenten anderer Clients ausblenden"
-        },
-        "ActivityThreadHoverCard": {
-          "jumpToWorkspace": "Zum Arbeitsbereich wechseln"
-        },
-        "ActivityThreadRow": {
-          "clearNotification": "Benachrichtigung entfernen"
-        },
         "ActivityThreadContextMenu": {
-          "copyTitle": "Titel kopieren",
-          "copyPath": "Pfad kopieren",
-          "open": "Öffnen",
-          "markRead": "Als gelesen markieren",
-          "markUnread": "Als ungelesen markieren",
-          "goToWorkspace": "Zum Arbeitsbereich wechseln",
-          "clear": "Aus der Liste entfernen",
-          "agentSection": "Agent",
-          "markManyRead_one": "{{count}} Agenten als gelesen markieren",
-          "markManyRead_other": "{{count}} Agenten als gelesen markieren",
-          "markManyUnread_one": "{{count}} Agenten als ungelesen markieren",
-          "markManyUnread_other": "{{count}} Agenten als ungelesen markieren",
-          "clearMany_one": "{{count}} Agenten aus der Liste entfernen",
-          "clearMany_other": "{{count}} Agenten aus der Liste entfernen",
-          "clearMany": "{{count}} Agenten aus der Liste entfernen",
-          "markManyRead": "{{count}} Agenten als gelesen markieren",
-          "markManyUnread": "{{count}} Agenten als ungelesen markieren"
+          "copyPath": "Pfad kopieren"
         }
       },
       "confirmation": {
@@ -22256,9 +22007,6 @@
         },
         "pluginNameDisambiguation": {
           "nameWithPublisher": "{{value0}} ({{value1}})"
-        },
-        "PluginsPage": {
-          "close": "Plugins schließen"
         },
         "PluginBrowseAll": {
           "sortLabel": "Plugins sortieren",
@@ -27248,13 +26996,6 @@
       "title": "Push erzwingen",
       "description": "Dadurch können Commits anderer auf {{upstream}} überschrieben werden.",
       "descriptionRemote": "Dadurch können Commits anderer auf dem Remote überschrieben werden."
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "Agenten sind leichter zu finden",
-      "description": "Die Agentenansicht hat jetzt einen eigenen Tab in der Seitenleiste. Aktivitäten und Filter bleiben erhalten.",
-      "dismiss": "Verstanden"
     }
   },
   "rendererRecovery": {
@@ -34964,9 +34705,6 @@
       "needAttention_other": "{{count}} benötigen Aufmerksamkeit",
       "busy": "Beschäftigt",
       "busyOn": "Beschäftigt: {{names}}"
-    },
-    "plugins": {
-      "unavailableOnPage": "Auf dieser Seite nicht verfügbar"
     },
     "usage": {
       "blockedUntilReset": "Gesperrt, bis das Limit ({{window}}) in {{duration}} zurückgesetzt wird",

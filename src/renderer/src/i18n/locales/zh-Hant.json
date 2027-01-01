@@ -214,7 +214,6 @@
       "quitDuringMoveDescription": "有專案正在移至其 WSL 主機。仍要結束嗎？下次啟動時會復原此次移動。",
       "quitDuringMoveConfirm": "仍要結束"
     },
-    "loadingActivity": "正在載入活動…",
     "loadingBots": "正在載入 bots…",
     "createProject": {
       "errors": {
@@ -1145,11 +1144,7 @@
     "jsonSchemaProblems": "JSON 問題",
     "jsonSchemaProblemsTruncated": "顯示前 {{shown}} 項，共 {{total}} 項",
     "gitBlame": {
-      "uncommitted": "未提交的變更",
-      "openCommitFailed": "無法載入提交差異",
-      "statusAriaLabel": "Git Blame：{{summary}}",
-      "openCommitHint": "按一下以開啟提交",
-      "statusBarItem": "Git Blame"
+      "uncommitted": "未提交的變更"
     },
     "reloadFromDisk": {
       "tooltipPaused": "從磁碟重新載入 · 自動重新載入已暫停",
@@ -3639,7 +3634,6 @@
     "toggleRightSidebar": "切換工作階段側面板",
     "showTasksButton": "顯示任務按鈕",
     "showAutomationsButton": "顯示自動化按鈕",
-    "showMobileButton": "顯示 Orca Mobile 按鈕",
     "view": "檢視",
     "reload": "重新載入",
     "forceReload": "強制重新載入",
@@ -3757,8 +3751,6 @@
       "f02d37278a": "入門引導遇到錯誤。",
       "acd66311dc": "如果你仍需要診斷，請在重試後使用「說明」選單。",
       "722d03aa62": "當機報告對話方塊出現錯誤。",
-      "8a023cea1f": "重試狀態列以重新掛載其控制項。",
-      "2e8ff36f94": "狀態列出現錯誤。",
       "7cbfbf622f": "重試浮動工作區或關閉並重新開啟它。",
       "1b3024bcd6": "浮動工作區遇到錯誤。",
       "03a14f6b5b": "重試此頁面，或導覽到其他 Orca 介面。",
@@ -5403,24 +5395,13 @@
         "commentTooLarge": "留言過長，無法安全提交。"
       },
       "Landing": {
-        "f9eaa9e12d": "新增專案",
-        "6ca6ff404e": "MANTA",
-        "520304a067": "Manta 標誌",
-        "c1cf168479": "隱藏",
         "00cee697c1": "在終端機中執行「gh auth login」以連結你的 GitHub 帳戶。",
         "9f96d018b7": "GitHub CLI 未經過身分驗證",
         "73e1ad4282": "Orca 使用 GitHub CLI (gh) 來顯示 PR、議題和檢查。",
         "5beaef5f9e": "GitHub CLI 未安裝",
         "b673e7cf1b": "Git 專案、原始碼控制和工作區管理需要 Git。",
         "e5b7296d9d": "未安裝 Git",
-        "cd21242762": "新增一個專案即可開始。",
-        "9c00bd4adf": "從側邊欄中選擇一個工作區開始。",
-        "0d0ace8861": "在 GitHub 上加星標",
-        "ec43b38ba7": "已在 GitHub 上加星標",
-        "157bb5ecbb": "開啟 GitHub",
         "preflightDismiss": "關閉",
-        "moveUpWorkspace": "選取上一個工作區",
-        "moveDownWorkspace": "選取下一個工作區",
         "installGit": "安裝 Git",
         "installGitHubCli": "安裝 GitHub CLI",
         "learnMore": "瞭解更多"
@@ -5951,7 +5932,6 @@
         "jiraSiteLabel": "Jira 網站",
         "d09b7631b7": "切換 Jira 網站失敗。",
         "8029e2bd4d": "選擇一個 Linear 團隊以在 Linear 中開啟",
-        "4826fd1ad8": "關閉 · Esc",
         "1a06219d5c": "關閉任務",
         "3f594861a5": "無法儲存團隊選擇。",
         "d0d570b306": "無法切換 Linear 工作區。",
@@ -7473,41 +7453,6 @@
       },
       "status": {
         "bar": {
-          "PetStatusSegment": {
-            "3668339495": "刪除 {{value0}}",
-            "cd8c6c654c": "寵物設定…",
-            "ed176ad68f": "匯入 .codex-pet 套件…",
-            "59b5955621": "上傳你自己的…",
-            "0608ad02a2": "選擇寵物",
-            "b75484a01a": "寵物尺寸",
-            "c6aa805b1b": "像素",
-            "2f7bbaa457": "尺寸",
-            "34c25dfe9c": "寵物",
-            "aec479308a": "寵物選單",
-            "cef0ab4636": "匯入寵物套件失敗",
-            "2021d4f6db": "匯入寵物套件需要完全重新啟動應用程式（不僅是重新載入）。",
-            "f395c9a685": "匯入檔案失敗",
-            "e6234bcc17": "自訂寵物上傳需要完全重新啟動應用程式（不僅是重新載入）。",
-            "6d0a8cd179": "顯示寵物",
-            "1fbc51cc77": "隱藏寵物",
-            "petFallbackLabel": "寵物",
-            "petHiddenLabel": "{{pet}} 已隱藏"
-          },
-          "PortsStatusSegment": {
-            "4ebf90c12e": "未偵測到外部連接埠",
-            "7dac3ecc9d": "外部連接埠",
-            "95495019ed": "{{value0}} 上無法進行連接埠掃描：{{value1}}",
-            "c22ea609fd": "連接埠",
-            "3a87d54dfb": "未偵測到工作區連接埠",
-            "c174bbbfed": "正在掃描工作區連接埠...",
-            "2b84c4d11f": "工作區連接埠：{{value0}} · 外部連接埠：{{value1}}",
-            "portsAria_other": "連接埠，{{count}} 個工作區連接埠",
-            "portsTooltipWithExternal_other": "連接埠 — {{count}} 個工作區連接埠 · {{externalCount}} 個外部連接埠",
-            "portsTooltip_other": "連接埠 — {{count}} 個工作區連接埠",
-            "portsAria_one": "連接埠，{{count}} 個工作區連接埠",
-            "portsTooltipWithExternal_one": "連接埠 — {{count}} 個工作區連接埠 · {{externalCount}} 個外部連接埠",
-            "portsTooltip_one": "連接埠 — {{count}} 個工作區連接埠"
-          },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "取消",
             "67c4ecda49": "強制結束此終端機。窗格中所有未儲存的工作都會遺失。這無法復原。",
@@ -7543,41 +7488,12 @@
             "e9a5d3c2b1f0": "終止 {{value0}}？"
           },
           "SshStatusSegment": {
-            "3ad70e0365": "管理遠端主機…",
-            "6e8a9a4242": "遠端主機",
-            "fdc57e9970": "遠端主機連線狀態",
             "59b553e2aa": "中斷連線",
-            "63f36455cc": "連線",
             "bf07aee59e": "中斷連線失敗",
             "2c29e2de68": "連線失敗",
-            "remote_server": "遠端伺服器",
-            "runtime_checking": "檢查中",
-            "runtime_online": "已連線",
-            "runtime_unavailable_transport_up": "Orca 不可用",
-            "runtime_unavailable": "已中斷連線",
-            "runtime_connect_unavailable": "遠端主機不可達",
-            "runtime_disconnect_failed": "中斷連線失敗",
-            "runtime_reconnecting": "重新連線中",
-            "runtime_last_close_reason": "已關閉：{{value0}}",
-            "runtime_reconnect_attempt": "第 {{value0}} 次嘗試",
-            "runtime_workspace_window_closed": "工作區視窗已關閉",
-            "searchSshHosts": "搜尋 SSH 主機…",
-            "noMatchingSshHosts": "沒有符合的 SSH 主機。",
-            "moreSshHostMatches_one": "還有 {{count}} 個符合的主機。繼續輸入以縮小範圍。",
-            "moreSshHostMatches_other": "還有 {{count}} 個符合的主機。繼續輸入以縮小範圍。",
-            "moreSshHosts_one": "搜尋另外 {{count}} 個 SSH 主機…",
-            "moreSshHosts_other": "搜尋另外 {{count}} 個 SSH 主機…"
+            "runtime_connect_unavailable": "遠端主機不可達"
           },
           "StatusBar": {
-            "9659e38343": "連接埠",
-            "d1e1a7a6bf": "資源管理員",
-            "24ac89df1a": "遠端主機",
-            "5e59007df4": "Kimi 用量",
-            "8c86cd77b0": "OpenCode Go 用量",
-            "c1df0d67ec": "Gemini 用量",
-            "c0909c686e": "Codex 用量",
-            "3885eb74d8": "Claude 用量",
-            "c8857b40f7": "重新整理用量資料",
             "75ded02687": "管理帳戶…",
             "ff0fbe9311": "目前",
             "38b5647724": "Codex 用量執行環境",
@@ -7601,10 +7517,7 @@
             "confirmHostReset": "這會為 {{host}} 上的 {{account}} 使用一次 Codex 速率限制重設額度，並立即重設該帳戶目前的用量限額。",
             "f077f586db": "不再詢問",
             "c0e972d726": "取消",
-            "3bbf140864": "MiniMax 用量",
             "remoteServerLabel": "遠端伺服器",
-            "grokUsageMenu": "Grok 用量",
-            "floatingTerminalNewActivity": "{{label}}，有新活動",
             "4fba7dc1e7": "餘額 {{value0}}",
             "4025a6f62f": "無限制",
             "a95969101f_one": "額度：{{value0}}",
@@ -7613,17 +7526,13 @@
             "codexSignInError": "Codex 登入失敗。請再試一次。",
             "codexSignInSuccessOnRuntime": "已在 {{runtime}} 上登入 Codex",
             "codexSignInFailedOnRuntime": "在 {{runtime}} 上登入 Codex 失敗。",
-            "cursorUsageMenu": "Cursor 用量",
             "hiddenUsageProviders": "另有：{{value0}}",
-            "zcodeUsageMenu": "ZCode 用量",
             "rateLimitResetsUnsupportedWsl_other": "可重設速率限制 {{count}} 次 · 尚不支援 WSL",
             "rateLimitResetsAvailable_other": "可重設速率限制 {{count}} 次",
             "signedOutAccounts": "已登出",
             "addAnotherAccount": "新增其他帳戶…",
             "staleCodexSessions_other": "{{count}} 個 Codex 工作階段仍在使用舊帳戶。",
             "windowWeeks": "{{value0}} 週",
-            "museUsageMenu": "Muse 用量",
-            "antigravityUsageMenu": "Antigravity 用量",
             "retryReset": "重試",
             "retryResetTooltip": "重設未完成，重試不會再用掉一次重設。",
             "useResetTooltip_one": "使用 {{count}} 次重設中的 1 次",
@@ -7659,8 +7568,6 @@
             "claudeConfirmActiveReset": "這將為目前使用中的帳戶使用 1 次{{kind}}，並{{effect}}。",
             "claudeConfirmActiveResetCount": "這將為目前使用中的帳戶使用 {{count}} 次{{kind}}中的 1 次，並{{effect}}。",
             "staleCodexSessions_one": "{{count}} 個 Codex 工作階段仍在使用舊帳戶。",
-            "deepseekUsageMenu": "DeepSeek 餘額",
-            "copilotUsageMenu": "Copilot 用量",
             "resetMinuteSuffix": "分",
             "resetHourSuffix": "時",
             "resetDaySuffix": "天",
@@ -7669,17 +7576,6 @@
             "claudeUseMultiKindTooltip_other": "使用 {{count}} 次重設中的 1 次",
             "claudeLimitResetsAvailable_one": "可重設 {{count}} 次",
             "claudeLimitResetsAvailable_other": "可重設 {{count}} 次"
-          },
-          "StatusBarUsageEmptyCta": {
-            "828c764a79": "連結帳戶",
-            "caa0f39811": "支援：",
-            "97957ad3a3": "連結 AI 供應商帳戶，即可即時檢視用量並在帳戶間快速切換。",
-            "9a542f46c7": "從狀態列隱藏",
-            "84c3b15dca": "代理程式用量限制",
-            "d663430cf9": "設定用量追蹤",
-            "remoteLabel": "{{host}} 上沒有用量資料",
-            "remoteNoUsageYet": "尚無用量。請在該主機上登入。",
-            "remoteAccounts": "帳戶"
           },
           "SkillUpdateStatusSegment": {
             "runningLabel": "正在更新技能",
@@ -7781,24 +7677,6 @@
             "removedFromSpace_one": "已從空間中移除 {{count}} 個工作區。",
             "topLevelItems_one": "{{formattedCount}} 個頂層項目",
             "selectedCount_one": "已選取 {{count}} 項"
-          },
-          "ports": {
-            "status": {
-              "popover": {
-                "rows": {
-                  "a49ea79246": "轉到工作樹",
-                  "f2b813345f": "工作區不可用",
-                  "0e72c8d9fb": "停止行程",
-                  "536d48a5dc": "複製 {{value0}}",
-                  "085f4f0334": "在瀏覽器中開啟",
-                  "e4a709548c": "重新整理連接埠失敗",
-                  "acdb6df590": "已停止 {{value0}} 上的行程",
-                  "480d8f2347": "已複製 {{value0}}",
-                  "b854ec9ff5": "無法開啟瀏覽器",
-                  "unknownProcess": "未知行程"
-                }
-              }
-            }
           },
           "provider": {
             "extra": {
@@ -7912,17 +7790,9 @@
             "remaining": "剩餘 {{value0}}%",
             "bare": "{{value0}}%"
           },
-          "UsagePercentageDisplayChangeNotice": {
-            "title": "用量現在顯示已用百分比",
-            "body": "更喜歡剩餘額度？請在設定中變更。",
-            "dismiss": "關閉",
-            "openSettings": "開啟設定",
-            "gotIt": "知道了"
-          },
           "UsageRosterPanel": {
             "wslUsageNotShown": "尚未顯示 WSL 用量",
             "title": "用量",
-            "openDetails": "開啟用量詳細資訊",
             "notSignedIn": "未登入",
             "allAgents": "所有代理程式",
             "usageDetails": "用量詳細資訊與歷程記錄",
@@ -7980,31 +7850,6 @@
             "onDescription": "一律開啟",
             "autoDescription": "僅在代理程式工作時"
           },
-          "RuntimeHostStatusRow": {
-            "previous_connection_closed": "之前的連線關閉了",
-            "workspace_window_closed": "工作區視窗已關閉",
-            "checking_host": "Orca 正在檢查該主機是否可達",
-            "restoring_connection": "Orca 正在嘗試恢復連線",
-            "host_unreachable": "在此主機上無法存取 Orca",
-            "runtime_unavailable": "SSH 傳輸已連線，但 Orca 執行環境不可用",
-            "runtime_unavailable_explanation": "遠端主機可能仍在運作；僅 Orca 執行環境連線不可用。",
-            "contact_note": "主機可能仍在運作；僅 Orca 連線不可用。",
-            "last_connected": "最後連線 {{value0}}",
-            "reconnect_attempt": "第 {{value0}} 次嘗試",
-            "access_revoked": "存取權已撤銷",
-            "access_revoked_summary": "此伺服器已撤銷這台電腦的存取權限",
-            "access_revoked_explanation": "使用伺服器提供的新配對連結重新配對，即可重新連線。",
-            "managed_access_revoked_explanation": "Orca 無法透過 SSH 與此伺服器重新配對。請連線以重試。",
-            "connect_access_revoked_explanation": "請連線以重試。",
-            "update_required": "需要更新",
-            "update_required_summary": "Orca 版本不相容",
-            "update_required_explanation": "請更新這台電腦或伺服器上的 Orca，再重新連線。",
-            "repair": "重新配對…",
-            "open_settings": "開啟設定…",
-            "server_replaced": "不同的伺服器",
-            "server_replaced_summary": "此主機目前執行的 Orca 伺服器與此電腦配對的伺服器不同",
-            "server_replaced_explanation": "Orca 正以其他 SSH 使用者連線至主機，或其伺服器已重新安裝。請在「設定」›「遠端 Orca 伺服器」中開啟此伺服器的 ⋯ 選單並選擇「忘記…」，然後連線至 SSH 主機以配對目前的伺服器。"
-          },
           "NativeChatResumeStatusSegment": {
             "resumingProgressLabel": "正在恢復代理程式 {{value0}}/{{value1}}",
             "chatsFailedLabel_other": "{{count}} 個代理程式恢復失敗",
@@ -8015,10 +7860,6 @@
             "resumedLabelCount_one": "已恢復 {{count}} 個代理程式",
             "checkLabelCount_one": "{{count}} 個代理程式待檢查",
             "labelCount_one": "{{count}} 個代理程式待恢復"
-          },
-          "StatusBarUsageChangeNotices": {
-            "compactTitle": "用量顯示現已精簡",
-            "compactBody": "每個服務供應商顯示一個主要指標。在用量選單中選擇「<detailed>詳細</detailed>」即可檢視更多限額。"
           },
           "usageUnitLabel": {
             "used": "已用",
@@ -8036,10 +7877,6 @@
           },
           "runtimeTargets": {
             "wslDefault": "WSL 預設值"
-          },
-          "floatingWorkspace": {
-            "minimize": "最小化浮動工作區",
-            "show": "顯示浮動工作區"
           },
           "workspaceSpaceGitRefresh": {
             "ownerUnavailable": "工作區擁有者已無法使用"
@@ -8494,8 +8331,6 @@
           "aee7b99cc6": "從連結安裝",
           "allSources": "全部",
           "clearFilters": "清除篩選",
-          "closeSkills": "關閉技能",
-          "closeTooltip": "關閉 · Esc",
           "moreActions": "更多操作",
           "sharedLinks": "共用連結",
           "emptyCopy": "掃描的技能資料夾為空。安裝共用套件，或新增技能後重新整理。",
@@ -9471,7 +9306,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "搜尋",
-          "c86d83b5c3": "新功能",
           "1b5c41caee": "Manta Mobile",
           "f323383e9a": "自動化",
           "fee535205b": "任務",
@@ -10859,7 +10693,6 @@
           "907888cd09": "應用程式圖示",
           "8e374ce9a3": "檔案瀏覽器",
           "7be0027489": "顯示自動化按鈕",
-          "d2b4ddbea0": "顯示 Manta Mobile 按鈕",
           "657a7230a2": "介面字型",
           "95a5581f66": "關閉時最小化到系統匣",
           "e90c5d745a": "視窗與側邊欄"
@@ -11176,17 +11009,13 @@
           }
         },
         "FloatingWorkspacePane": {
-          "3c900e26e5": "無論切換按鈕顯示在何處，鍵盤快速鍵都有效。",
           "505001823e": "選擇浮動工作區目錄",
           "81afb79785": "新浮動終端機從此處啟動。筆記仍留在 Orca 的浮動工作區中。",
           "41eb95f7f0": "顯示浮動工作區按鈕和面板。",
           "37df688d6f": "啟用浮動工作區並選擇新分頁的開始位置。",
           "172d1d75c3": "啟用浮動工作區",
           "2374e81dd8": "浮動工作區",
-          "73ac917638": "浮動按鈕",
-          "7cedc178d6": "終端機目錄",
-          "b9c2a85346": "切換按鈕位置",
-          "dd7eb9270a": "狀態列"
+          "7cedc178d6": "終端機目錄"
         },
         "AgentCacheTimerSection": {
           "05de84a104": "1 小時",
@@ -12796,7 +12625,6 @@
             "648eeada79": "隱藏",
             "6cf5f54ce1": "按鈕",
             "5bff6a2ef0": "側邊欄",
-            "74618577c7": "行動版",
             "58f4e22fa2": "自動化",
             "b186f3cefb": "自動化",
             "0d5a74b606": "任務",
@@ -13231,8 +13059,6 @@
         "floating": {
           "workspace": {
             "search": {
-              "94f4d013c8": "狀態列",
-              "a452146574": "切換按鈕",
               "6765b85e48": "啟動目錄",
               "a38bfc3f77": "快速面板",
               "52db6e3baf": "筆記",
@@ -13244,7 +13070,6 @@
               "ebeedb2f6a": "快速終端機",
               "6f183fa1b9": "浮動終端機",
               "a08e482f6d": "浮動工作區",
-              "b96b5ee6cf": "設定浮動工作區的起始資料夾與按鈕位置。",
               "0eb607e5ef": "浮動工作區"
             }
           }
@@ -18651,7 +18476,6 @@
           "65b3f2e8bc": "產生…",
           "27735e5f4e": "配對 QR Code",
           "010dddcf27": "複製配對碼",
-          "4c1df4eba7": "無法掃描？",
           "85067b9e06": "重新整理網路介面",
           "dfd2aa9d5d": "網路",
           "3241f3c26a": "安裝 QR Code",
@@ -18687,9 +18511,7 @@
           "4e1eb5d55c": "撤銷裝置失敗",
           "diagnosticsCopied": "已複製診斷資訊",
           "diagnosticsCopyFailed": "無法複製診斷資訊",
-          "addDevice": "新增裝置",
-          "pocketSubtitle": "iOS 與 Android 上的 Manta 會映射桌面端的 Session 與審批。離開座位時，agent 不會因此停擺。",
-          "pocketTitle": "隨身帶著你的 agent"
+          "addDevice": "新增裝置"
         },
         "PhoneCarousel": {
           "96d651cb87": "終端機工作階段",
@@ -18863,8 +18685,6 @@
         "terminal": {
           "FloatingTerminalIconContextMenu": {
             "8e7d775287": "隱藏浮動工作區",
-            "763f5fa2c1": "移至浮動按鈕",
-            "0ee79e0674": "移至狀態列",
             "a2fbd81c1b": "重設位置/大小"
           },
           "FloatingTerminalOrchestrationDialog": {
@@ -21436,38 +21256,6 @@
       },
       "activity": {
         "ActivityPrototypePage": {
-          "cf780197a1": "選擇一個代理程式以檢視其活動",
-          "e3db9892f6": "還沒有活動。",
-          "1b633f5c1e": "正在連線至終端機...",
-          "8de7c5beaa": "終端機無法使用",
-          "866083500b": "拖曳以調整大小",
-          "443690186e": "調整活動討論串清單的大小",
-          "7cd632006b": "沒有符合這些篩選條件的代理程式活動。",
-          "a2b4437bfb": "{{value0}} 活動",
-          "023ff75afe": "標記全部已讀",
-          "f70e4bec47": "精簡模式",
-          "db8a1878b5": "討論串清單選項",
-          "d1a88df9a8": "僅顯示未讀討論串",
-          "f6396e1f85": "代理程式",
-          "b29191b3e0": "工作樹",
-          "8c3b621ddf": "專案",
-          "4a3986b200": "狀態",
-          "770d458144": "分組依據",
-          "groupAgentActivityBy": "代理程式活動的分組依據",
-          "795cbf26e2": "篩選...",
-          "4616ea39fd": "跳至工作區",
-          "markThreadRead": "將討論串標示為已讀",
-          "59b131fbd9": "將討論串標示為未讀",
-          "5651b216c6": "未知專案",
-          "22b22034bc": "獨立終端機在活動中不可用。",
-          "afdc2139a8": "代理程式終端機已關閉。在此工作區中開啟一個新終端機以繼續。",
-          "clearCompleted": "清除已完成",
-          "none": "無",
-          "search": "搜尋",
-          "showUnreadOnly": "僅顯示未讀",
-          "showChildAgents": "顯示子代理程式",
-          "activityOptions": "活動選項",
-          "showSearch": "顯示搜尋",
           "interrupted": "已中斷",
           "state": {
             "working": "執行中",
@@ -21480,13 +21268,7 @@
             "unverifiable": "暫無近期更新",
             "unconfirmed": "無法確認",
             "permission": "需注意"
-          },
-          "filtersSection": "篩選條件",
-          "viewSection": "檢視",
-          "threadListOptionsActiveFilters_other": "討論串清單選項（{{count}} 個篩選條件已啟用）",
-          "activityOptionsFilterCount_other": "活動選項（{{count}} 個篩選條件）",
-          "threadListOptionsActiveFilters_one": "討論串清單選項（{{count}} 個篩選條件已啟用）",
-          "activityOptionsFilterCount_one": "活動選項（{{count}} 個篩選條件）"
+          }
         },
         "clearCompleted": {
           "undo": "復原",
@@ -21498,42 +21280,11 @@
           "standaloneTerminal": "獨立終端機"
         },
         "ActivityTitlebarControls": {
-          "d6a8de3934": "代理程式",
-          "dc708f3eff": "關閉代理程式",
           "unreadCount_other": "{{count}} 則未讀",
           "unreadCount_one": "{{count}} 則未讀"
         },
-        "ActivityScopeFilterControls": {
-          "resetScope": "顯示所有主機和專案",
-          "hideAutomationCreated": "隱藏自動化建立的工作區",
-          "hideCliCreated": "隱藏 CLI 建立的工作區",
-          "hideOtherClientsAria": "隱藏共用遠端伺服器上由其他 Orca 用戶端建立的工作區中的代理程式",
-          "hideOtherClients": "隱藏其他用戶端的代理程式"
-        },
-        "ActivityThreadHoverCard": {
-          "jumpToWorkspace": "跳至工作區"
-        },
-        "ActivityThreadRow": {
-          "clearNotification": "清除通知"
-        },
         "ActivityThreadContextMenu": {
-          "copyTitle": "複製標題",
-          "copyPath": "複製路徑",
-          "open": "開啟",
-          "markRead": "標記為已讀",
-          "markUnread": "標記為未讀",
-          "goToWorkspace": "轉到工作區",
-          "clear": "從清單中清除",
-          "agentSection": "代理程式",
-          "markManyRead_one": "將 {{count}} 個代理程式標記為已讀",
-          "markManyRead_other": "將 {{count}} 個代理程式標記為已讀",
-          "markManyUnread_one": "將 {{count}} 個代理程式標記為未讀",
-          "markManyUnread_other": "將 {{count}} 個代理程式標記為未讀",
-          "clearMany_one": "從清單中清除 {{count}} 個代理程式",
-          "clearMany_other": "從清單中清除 {{count}} 個代理程式",
-          "clearMany": "從清單中清除 {{count}} 個代理程式",
-          "markManyRead": "將 {{count}} 個代理程式標記為已讀",
-          "markManyUnread": "將 {{count}} 個代理程式標記為未讀"
+          "copyPath": "複製路徑"
         }
       },
       "confirmation": {
@@ -22325,9 +22076,6 @@
         },
         "pluginNameDisambiguation": {
           "nameWithPublisher": "{{value0}}（{{value1}}）"
-        },
-        "PluginsPage": {
-          "close": "關閉外掛"
         },
         "PluginBrowseAll": {
           "sortLabel": "排序外掛",
@@ -27515,13 +27263,6 @@
       "title": "強制推送",
       "description": "這可能會覆寫 {{upstream}} 上其他人的提交。",
       "descriptionRemote": "這可能會覆寫遠端上其他人的提交。"
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "代理程式更容易找到了",
-      "description": "代理程式檢視現在是側邊欄的專用分頁。你的活動和篩選條件都會保留。",
-      "dismiss": "知道了"
     }
   },
   "rendererRecovery": {
@@ -35317,9 +35058,6 @@
     "hostOutdated": "請更新此工作區所在伺服器上的 Orca，以便在視窗間移動其分頁。"
   },
   "statusBar": {
-    "plugins": {
-      "unavailableOnPage": "在此頁面無法使用"
-    },
     "attention": {
       "agents": "代理程式",
       "updates": "更新",

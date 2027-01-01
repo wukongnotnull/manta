@@ -1,8 +1,11 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { Warning as AlertTriangle, ArrowSquareOut as ExternalLink, X } from '@phosphor-icons/react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
-import { getRuntimeTargetHostId } from '@/runtime/rpc/targets/runtime-client-target'
-import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
+import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
+import {
+  parseRoutableExecutionHostId,
+  type ExecutionHostId
+} from '../../../../../shared/execution-host/execution-host'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import {
   dismissPreflightIssue,
@@ -20,15 +23,22 @@ export function SessionPreflightNotice({
   hostId: ExecutionHostId
 }): React.JSX.Element | null {
   const emptyWorkspace = useAppStoreKey('activeView', (view) => view === 'terminal')
-  return emptyWorkspace ? <HostPreflightNotice hostId={hostId} /> : null
+  const host = parseRoutableExecutionHostId(hostId)
+  return emptyWorkspace && host && host.kind !== 'ssh' ? (
+    <HostPreflightNotice environmentId={host.kind === 'runtime' ? host.environmentId : null} />
+  ) : null
 }
 
-function HostPreflightNotice({ hostId }: { hostId: ExecutionHostId }): React.JSX.Element | null {
+function HostPreflightNotice({
+  environmentId
+}: {
+  environmentId: string | null
+}): React.JSX.Element | null {
   const repos = useAppStoreKey('repos')
-  const { preflightIssues } = useLandingPreflightRuntime()
+  const { preflightIssues } = useLandingPreflightRuntime(environmentId)
   const matchesHost = useAppStoreKey(
     'preflightStatusHost',
-    (host) => host !== null && getRuntimeTargetHostId(host.target) === hostId
+    (host) => host !== null && runtimeTargetEnvironmentId(host.target) === environmentId
   )
   return matchesHost && preflightIssues.length ? (
     <PreflightBanner issues={preflightIssues} repos={repos} />

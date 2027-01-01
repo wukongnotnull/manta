@@ -130,7 +130,6 @@
 1 src/renderer/src/components/file-actions/quick-open/quick-open-file-list.ts
 1 src/renderer/src/components/floating-terminal/geometry/use-floating-terminal-panel-geometry.ts
 6 src/renderer/src/components/floating-terminal/state/use-floating-terminal-panel-local-state.ts
-1 src/renderer/src/components/floating-terminal/trigger/FloatingTerminalIconContextMenu.tsx
 3 src/renderer/src/components/floating-terminal/trigger/FloatingTerminalToggleButton.tsx
 1 src/renderer/src/components/github-item-dialog/discuss-item/comment-reply-form.tsx
 1 src/renderer/src/components/github-item-dialog/discuss-item/conversation-tab.tsx
@@ -495,7 +494,6 @@
 1 src/renderer/src/components/terminal-pane/input/paste/use-terminal-pane-paste-listeners.ts
 1 src/renderer/src/components/terminal-pane/layout/close/use-terminal-pane-close-actions.ts
 1 src/renderer/src/components/terminal-pane/layout/expand/use-terminal-pane-expand-event.ts
-1 src/renderer/src/components/terminal-pane/layout/isolation/use-terminal-pane-activity-isolation.ts
 1 src/renderer/src/components/terminal-pane/layout/reconciliation/use-host-terminal-layout-reconciliation.ts
 1 src/renderer/src/components/terminal-pane/links/use-terminal-link-routing-preference.ts
 1 src/renderer/src/components/terminal-pane/mobile-driver/TerminalPaneMobileDriverPortals.tsx

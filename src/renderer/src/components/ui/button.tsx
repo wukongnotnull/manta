@@ -29,6 +29,9 @@ const buttonVariants = cva(
   "cds-button inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg cursor-pointer text-footnote font-medium whitespace-nowrap select-none motion-reduce:transition-none outline-none focus-visible:shadow-focus-glow focus-visible:ring-[1.5px] focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-35 aria-disabled:opacity-35 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
+      pressFeedback: {
+        fill: 'active:scale-none active:bg-control-ghost-selected!'
+      },
       variant: {
         default: primaryButtonClasses,
         combobox: SELECT_FIELD_CLASS,
@@ -254,7 +257,7 @@ const Button = React.forwardRef<
       asChild?: boolean
     }
 >(function Button(
-  { className, variant = 'default', size = 'default', asChild = false, ...props },
+  { className, variant = 'default', size = 'default', pressFeedback, asChild = false, ...props },
   ref
 ) {
   const Comp = asChild ? Slot.Root : 'button'
@@ -265,7 +268,7 @@ const Button = React.forwardRef<
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, pressFeedback, className }))}
       {...props}
     />
   )

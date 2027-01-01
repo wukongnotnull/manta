@@ -23,8 +23,8 @@ export function ChatDockToggleButton({
           type="button"
           variant={placement === 'terminal' ? 'pane-title' : 'chat-tool'}
           size="icon-sm"
+          pressFeedback="fill"
           className={cn(
-            'active:scale-none active:bg-control-ghost-selected!',
             // Match the dock's px-2.5 including the chromeless header's 2px inset.
             placement === 'chat' && 'mr-[calc(var(--spacing)*2.5-2px)]'
           )}

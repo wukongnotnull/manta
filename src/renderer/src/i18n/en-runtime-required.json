@@ -186,23 +186,6 @@
         "resultsFound_other": "{{count}} results found."
       },
       "activity": {
-        "ActivityPrototypePage": {
-          "activityOptionsFilterCount_one": "Activity options ({{count}} filter)",
-          "activityOptionsFilterCount_other": "Activity options ({{count}} filters)",
-          "threadListOptionsActiveFilters_one": "Thread list options ({{count}} filter active)",
-          "threadListOptionsActiveFilters_other": "Thread list options ({{count}} filters active)"
-        },
-        "ActivityThreadContextMenu": {
-          "clearMany": "Clear {{count}} Agents from List",
-          "clearMany_one": "Clear {{count}} Agent from List",
-          "clearMany_other": "Clear {{count}} Agents from List",
-          "markManyRead": "Mark {{count}} Agents Read",
-          "markManyRead_one": "Mark {{count}} Agent Read",
-          "markManyRead_other": "Mark {{count}} Agents Read",
-          "markManyUnread": "Mark {{count}} Agents Unread",
-          "markManyUnread_one": "Mark {{count}} Agent Unread",
-          "markManyUnread_other": "Mark {{count}} Agents Unread"
-        },
         "ActivityTitlebarControls": {
           "unreadCount_one": "{{count}} unread",
           "unreadCount_other": "{{count}} unread"
@@ -1166,14 +1149,6 @@
             "resumedLabelCount_one": "{{count}} agent resumed",
             "resumedLabelCount_other": "{{count}} agents resumed"
           },
-          "PortsStatusSegment": {
-            "portsAria_one": "Ports, {{count}} workspace port",
-            "portsAria_other": "Ports, {{count}} workspace ports",
-            "portsTooltipWithExternal_one": "Ports — {{count}} workspace port · {{externalCount}} external",
-            "portsTooltipWithExternal_other": "Ports — {{count}} workspace ports · {{externalCount}} external",
-            "portsTooltip_one": "Ports — {{count}} workspace port",
-            "portsTooltip_other": "Ports — {{count}} workspace ports"
-          },
           "RemoteServerUpdateStatusSegment": {
             "failedCount_one": "{{count}} server update failed",
             "failedCount_other": "{{count}} server updates failed",
@@ -1183,12 +1158,6 @@
           "SkillUpdateStatusSegment": {
             "runningSkills_one": "Updating {{count}} skill…",
             "runningSkills_other": "Updating {{count}} skills…"
-          },
-          "SshStatusSegment": {
-            "moreSshHostMatches_one": "{{count}} more match. Keep typing to narrow it down.",
-            "moreSshHostMatches_other": "{{count}} more matches. Keep typing to narrow them down.",
-            "moreSshHosts_one": "Find {{count}} more SSH host…",
-            "moreSshHosts_other": "Find among {{count}} more SSH hosts…"
           },
           "StatusBar": {
             "a95969101f_one": "{{value0}} credit",

@@ -268,7 +268,7 @@ function DialogHeader({
   className,
   variant = 'default',
   ...props
-}: React.ComponentProps<'div'> & { variant?: 'default' | 'edge' }) {
+}: React.ComponentProps<'div'> & { variant?: 'default' | 'edge' | 'toolbar' }) {
   const { unified, hasCloseButton } = useDialogLayout()
   return (
     <div
@@ -277,6 +277,8 @@ function DialogHeader({
         'flex flex-col gap-2 text-center sm:text-left',
         unified && 'gap-0.5 text-left',
         variant === 'edge' && '-mx-5 border-b border-border px-5 pb-3.5',
+        variant === 'toolbar' &&
+          'shrink-0 flex-row items-center justify-between border-b py-3 pr-12 pl-5 text-left',
         hasCloseButton && '[&>[data-slot=dialog-title]]:pr-8',
         className
       )}

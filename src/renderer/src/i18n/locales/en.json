@@ -272,7 +272,6 @@
       "quitDuringMoveDescription": "A project is moving to its WSL host. Quit anyway? The move will be undone at next launch.",
       "quitDuringMoveConfirm": "Quit anyway"
     },
-    "loadingActivity": "Loading activity…",
     "loadingBots": "Loading bots…",
     "startupWorktreeRefresh": {
       "loading": "Loading workspaces…"
@@ -1308,11 +1307,7 @@
     "jsonSchemaProblems": "JSON problems",
     "jsonSchemaProblemsTruncated": "Showing first {{shown}} of {{total}}",
     "gitBlame": {
-      "uncommitted": "Uncommitted changes",
-      "openCommitFailed": "Failed to load commit diff",
-      "statusAriaLabel": "Git blame: {{summary}}",
-      "openCommitHint": "Click to open the commit",
-      "statusBarItem": "Git Blame"
+      "uncommitted": "Uncommitted changes"
     },
     "reloadFromDisk": {
       "tooltipPaused": "Reload from Disk · auto-reload paused",
@@ -3804,7 +3799,6 @@
     "toggleRightSidebar": "Toggle Session Side Panel",
     "showTasksButton": "Show Tasks Button",
     "showAutomationsButton": "Show Automations Button",
-    "showMobileButton": "Show Orca Mobile Button",
     "view": "View",
     "reload": "Reload",
     "forceReload": "Force Reload",
@@ -3936,8 +3930,6 @@
       "f02d37278a": "Onboarding hit an error.",
       "acd66311dc": "Use the Help menu after retrying if you still need diagnostics.",
       "722d03aa62": "The crash report dialog hit an error.",
-      "8a023cea1f": "Retry the status bar to remount its controls.",
-      "2e8ff36f94": "The status bar hit an error.",
       "7cbfbf622f": "Retry the floating workspace or close and reopen it.",
       "1b3024bcd6": "The floating workspace hit an error.",
       "03a14f6b5b": "Retry the page or navigate to another Orca surface.",
@@ -5582,24 +5574,13 @@
         "commentTooLarge": "Comment is too large to submit safely."
       },
       "Landing": {
-        "f9eaa9e12d": "Add project",
-        "6ca6ff404e": "MANTA",
-        "520304a067": "Manta logo",
-        "c1cf168479": "Hide",
         "00cee697c1": "Run \"gh auth login\" in a terminal to connect your GitHub account.",
         "9f96d018b7": "GitHub CLI is not authenticated",
         "73e1ad4282": "Orca uses the GitHub CLI (gh) to show pull requests, issues, and checks.",
         "5beaef5f9e": "GitHub CLI is not installed",
         "b673e7cf1b": "Git is required for Git projects, source control, and workspace management.",
         "e5b7296d9d": "Git is not installed",
-        "cd21242762": "Add a project to get started.",
-        "9c00bd4adf": "Select a workspace from the sidebar to begin.",
-        "0d0ace8861": "Star on GitHub",
-        "ec43b38ba7": "Starred on GitHub",
-        "157bb5ecbb": "Open GitHub",
         "preflightDismiss": "Dismiss",
-        "moveUpWorkspace": "Move up workspace",
-        "moveDownWorkspace": "Move down workspace",
         "installGit": "Install Git",
         "installGitHubCli": "Install GitHub CLI",
         "learnMore": "Learn more"
@@ -6130,7 +6111,6 @@
         "jiraSiteLabel": "Jira site",
         "d09b7631b7": "Failed to switch Jira site.",
         "8029e2bd4d": "Select one Linear team to open in Linear",
-        "4826fd1ad8": "Close · Esc",
         "1a06219d5c": "Close tasks",
         "3f594861a5": "Failed to save team selection.",
         "d0d570b306": "Failed to switch Linear workspace.",
@@ -7716,41 +7696,6 @@
       },
       "status": {
         "bar": {
-          "PetStatusSegment": {
-            "3668339495": "Remove {{value0}}",
-            "cd8c6c654c": "Pet settings…",
-            "ed176ad68f": "Import .codex-pet bundle…",
-            "59b5955621": "Upload your own…",
-            "0608ad02a2": "Choose pet",
-            "b75484a01a": "Pet size",
-            "c6aa805b1b": "px",
-            "2f7bbaa457": "Size",
-            "34c25dfe9c": "Pet",
-            "aec479308a": "Pet menu",
-            "cef0ab4636": "Failed to import pet bundle",
-            "2021d4f6db": "Pet bundle import needs a full app restart (not just reload).",
-            "f395c9a685": "Failed to import file",
-            "e6234bcc17": "Custom pet upload needs a full app restart (not just reload).",
-            "6d0a8cd179": "Show pet",
-            "1fbc51cc77": "Hide pet",
-            "petFallbackLabel": "Pet",
-            "petHiddenLabel": "{{pet}} hidden"
-          },
-          "PortsStatusSegment": {
-            "4ebf90c12e": "No external ports detected",
-            "7dac3ecc9d": "External Ports",
-            "95495019ed": "Port scan unavailable on {{value0}}: {{value1}}",
-            "c22ea609fd": "Ports",
-            "3a87d54dfb": "No workspace ports detected",
-            "c174bbbfed": "Scanning for workspace ports...",
-            "2b84c4d11f": "{{value0}} workspace · {{value1}} external",
-            "portsAria_one": "Ports, {{count}} workspace port",
-            "portsAria_other": "Ports, {{count}} workspace ports",
-            "portsTooltipWithExternal_one": "Ports — {{count}} workspace port · {{externalCount}} external",
-            "portsTooltipWithExternal_other": "Ports — {{count}} workspace ports · {{externalCount}} external",
-            "portsTooltip_one": "Ports — {{count}} workspace port",
-            "portsTooltip_other": "Ports — {{count}} workspace ports"
-          },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "Cancel",
             "67c4ecda49": "Force-quits this terminal. Any unsaved work in the pane is lost. This can't be undone.",
@@ -7786,41 +7731,12 @@
             "e9a5d3c2b1f0": "Kill {{value0}}?"
           },
           "SshStatusSegment": {
-            "3ad70e0365": "Manage Remote Hosts…",
-            "6e8a9a4242": "Remote Hosts",
-            "fdc57e9970": "Remote host connection status",
             "59b553e2aa": "Disconnect",
-            "63f36455cc": "Connect",
             "bf07aee59e": "Disconnect failed",
             "2c29e2de68": "Connection failed",
-            "remote_server": "Remote Server",
-            "runtime_checking": "Checking",
-            "runtime_online": "Connected",
-            "runtime_unavailable_transport_up": "Orca unavailable",
-            "runtime_unavailable": "Disconnected",
-            "runtime_connect_unavailable": "Remote host is not reachable",
-            "runtime_disconnect_failed": "Disconnect failed",
-            "runtime_reconnecting": "Reconnecting",
-            "runtime_last_close_reason": "Closed: {{value0}}",
-            "runtime_reconnect_attempt": "Attempt {{value0}}",
-            "runtime_workspace_window_closed": "Workspace window closed",
-            "searchSshHosts": "Search SSH hosts…",
-            "noMatchingSshHosts": "No SSH hosts match.",
-            "moreSshHostMatches_one": "{{count}} more match. Keep typing to narrow it down.",
-            "moreSshHostMatches_other": "{{count}} more matches. Keep typing to narrow them down.",
-            "moreSshHosts_one": "Find {{count}} more SSH host…",
-            "moreSshHosts_other": "Find among {{count}} more SSH hosts…"
+            "runtime_connect_unavailable": "Remote host is not reachable"
           },
           "StatusBar": {
-            "9659e38343": "Ports",
-            "d1e1a7a6bf": "Resource Manager",
-            "24ac89df1a": "Remote Hosts",
-            "5e59007df4": "Kimi Usage",
-            "8c86cd77b0": "OpenCode Go Usage",
-            "c1df0d67ec": "Gemini Usage",
-            "c0909c686e": "Codex Usage",
-            "3885eb74d8": "Claude Usage",
-            "c8857b40f7": "Refresh usage data",
             "75ded02687": "Manage Accounts…",
             "ff0fbe9311": "Active",
             "38b5647724": "Codex usage runtime",
@@ -7848,10 +7764,7 @@
             "confirmHostReset": "This uses one Codex rate-limit reset credit for {{account}} on {{host}} and resets its current usage limit immediately.",
             "f077f586db": "Don't ask again",
             "c0e972d726": "Cancel",
-            "3bbf140864": "MiniMax Usage",
             "remoteServerLabel": "Remote server",
-            "grokUsageMenu": "Grok Usage",
-            "floatingTerminalNewActivity": "{{label}}, new activity",
             "4fba7dc1e7": "{{value0}} bal",
             "4025a6f62f": "Unlimited",
             "a95969101f_one": "{{value0}} credit",
@@ -7860,9 +7773,7 @@
             "codexSignInError": "Codex sign-in failed. Please try again.",
             "codexSignInSuccessOnRuntime": "Signed in to Codex on {{runtime}}",
             "codexSignInFailedOnRuntime": "Codex sign-in failed on {{runtime}}.",
-            "cursorUsageMenu": "Cursor Usage",
             "hiddenUsageProviders": "Also: {{value0}}",
-            "zcodeUsageMenu": "ZCode Usage",
             "rateLimitResetsUnsupportedAntigravity_one": "{{count}} reset available · claim in Antigravity",
             "rateLimitResetsUnsupportedAntigravity_other": "{{count}} resets available · claim in Antigravity",
             "rateLimitResetsUnsupportedWsl_one": "{{count}} reset available · not in WSL yet",
@@ -7900,10 +7811,6 @@
             "staleCodexSessions_one": "{{count}} Codex session is still on the old account.",
             "staleCodexSessions_other": "{{count}} Codex sessions are still on the old account.",
             "windowWeeks": "{{value0}}wk",
-            "museUsageMenu": "Muse Usage",
-            "antigravityUsageMenu": "Antigravity Usage",
-            "deepseekUsageMenu": "DeepSeek Balance",
-            "copilotUsageMenu": "Copilot Usage",
             "resetMinuteSuffix": "m",
             "resetHourSuffix": "h",
             "resetDaySuffix": "d",
@@ -7912,17 +7819,6 @@
             "claudeUseMultiKindTooltip_other": "Uses 1 of {{count}} resets",
             "claudeLimitResetsAvailable_one": "{{count}} reset available",
             "claudeLimitResetsAvailable_other": "{{count}} resets available"
-          },
-          "StatusBarUsageEmptyCta": {
-            "828c764a79": "Connect an account",
-            "caa0f39811": "Supports:",
-            "97957ad3a3": "Connect your AI provider accounts to see their usage in real time and easily switch between accounts.",
-            "9a542f46c7": "Hide from status bar",
-            "84c3b15dca": "Agent usage limits",
-            "d663430cf9": "Configure usage tracking",
-            "remoteLabel": "No usage on {{host}}",
-            "remoteNoUsageYet": "No usage yet. Sign in there.",
-            "remoteAccounts": "Accounts"
           },
           "SkillUpdateStatusSegment": {
             "runningLabel": "Updating skills",
@@ -8024,24 +7920,6 @@
             "selectedCount_other": "{{count}} selected",
             "reclaimableSize": "{{size}} reclaimable",
             "scanning": "Scanning"
-          },
-          "ports": {
-            "status": {
-              "popover": {
-                "rows": {
-                  "a49ea79246": "Go to Worktree",
-                  "f2b813345f": "Workspace unavailable",
-                  "0e72c8d9fb": "Stop Process",
-                  "536d48a5dc": "Copy {{value0}}",
-                  "085f4f0334": "Open in Browser",
-                  "e4a709548c": "Failed to refresh ports",
-                  "acdb6df590": "Stopped process on {{value0}}",
-                  "480d8f2347": "Copied {{value0}}",
-                  "b854ec9ff5": "Failed to open browser",
-                  "unknownProcess": "Unknown process"
-                }
-              }
-            }
           },
           "provider": {
             "extra": {
@@ -8155,17 +8033,9 @@
             "remaining": "{{value0}}% left",
             "bare": "{{value0}}%"
           },
-          "UsagePercentageDisplayChangeNotice": {
-            "title": "Usage now shows % used",
-            "body": "Prefer remaining? Change it in Settings.",
-            "dismiss": "Dismiss",
-            "openSettings": "Open Settings",
-            "gotIt": "Got it"
-          },
           "UsageRosterPanel": {
             "wslUsageNotShown": "WSL usage isn't shown yet",
             "title": "Usage",
-            "openDetails": "Open usage details",
             "notSignedIn": "not signed in",
             "allAgents": "all agents",
             "usageDetails": "Usage details & history",
@@ -8223,31 +8093,6 @@
             "onDescription": "Always on",
             "autoDescription": "Only while an agent is working"
           },
-          "RuntimeHostStatusRow": {
-            "previous_connection_closed": "The previous connection closed",
-            "workspace_window_closed": "The workspace window is closed",
-            "checking_host": "Orca is checking whether this host is reachable",
-            "restoring_connection": "Orca is trying to restore the connection",
-            "host_unreachable": "Orca isn’t reachable on this host",
-            "runtime_unavailable": "SSH transport is connected, but the Orca runtime is unavailable",
-            "runtime_unavailable_explanation": "The remote host may still be running; only the Orca runtime connection is unavailable.",
-            "contact_note": "The host may still be running; only the Orca connection is unavailable.",
-            "last_connected": "Last connected {{value0}}",
-            "reconnect_attempt": "Attempt {{value0}}",
-            "access_revoked": "Access revoked",
-            "access_revoked_summary": "This server revoked access for this computer",
-            "access_revoked_explanation": "Re-pair with a new pairing link from the server to reconnect.",
-            "managed_access_revoked_explanation": "Orca couldn't pair with it again over SSH. Connect to try again.",
-            "connect_access_revoked_explanation": "Connect to try again.",
-            "update_required": "Update required",
-            "update_required_summary": "Orca versions are not compatible",
-            "update_required_explanation": "Update Orca on this computer or on the server, then connect again.",
-            "repair": "Re-pair…",
-            "open_settings": "Open settings…",
-            "server_replaced": "Different server",
-            "server_replaced_summary": "This host now runs a different Orca server than the one this computer paired with",
-            "server_replaced_explanation": "Orca connects to the host as a different SSH user, or its server was reinstalled. In Settings › Remote Orca Servers, open the ⋯ menu on this server and choose Forget…, then connect the SSH host to pair with its current server."
-          },
           "NativeChatResumeStatusSegment": {
             "resumingProgressLabel": "Resuming agents {{value0}}/{{value1}}",
             "chatsFailedLabel_one": "{{count}} agent failed to resume",
@@ -8258,10 +8103,6 @@
             "checkLabelCount_other": "{{count}} agents to check",
             "labelCount_one": "{{count}} agent to resume",
             "labelCount_other": "{{count}} agents to resume"
-          },
-          "StatusBarUsageChangeNotices": {
-            "compactTitle": "Usage display is now compact",
-            "compactBody": "One headline metric per provider. Choose <detailed>Detailed</detailed> in the Usage menu to show more limits."
           },
           "usageUnitLabel": {
             "used": "Used",
@@ -8279,10 +8120,6 @@
           },
           "runtimeTargets": {
             "wslDefault": "WSL default"
-          },
-          "floatingWorkspace": {
-            "minimize": "Minimize Floating Workspace",
-            "show": "Show Floating Workspace"
           },
           "workspaceSpaceGitRefresh": {
             "ownerUnavailable": "Workspace owner is no longer available"
@@ -8754,8 +8591,6 @@
           "aee7b99cc6": "Install from link",
           "allSources": "All",
           "clearFilters": "Clear filters",
-          "closeSkills": "Close skills",
-          "closeTooltip": "Close · Esc",
           "moreActions": "More actions",
           "sharedLinks": "Shared links",
           "emptyCopy": "The scanned skill folders are empty. Install a shared bundle, or refresh after adding a skill.",
@@ -9731,7 +9566,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "Search",
-          "c86d83b5c3": "New",
           "1b5c41caee": "Manta Mobile",
           "f323383e9a": "Automations",
           "fee535205b": "Tasks",
@@ -11119,7 +10953,6 @@
           "907888cd09": "App icon",
           "8e374ce9a3": "File explorer",
           "7be0027489": "Show Automations button",
-          "d2b4ddbea0": "Show Manta Mobile button",
           "657a7230a2": "Interface font",
           "95a5581f66": "Minimize to tray on close",
           "e90c5d745a": "Window & sidebar"
@@ -11436,17 +11269,13 @@
           }
         },
         "FloatingWorkspacePane": {
-          "3c900e26e5": "The keyboard shortcut works regardless of where the toggle is shown.",
           "505001823e": "Choose floating workspace directory",
           "81afb79785": "New floating terminals start here. Notes stay in Orca’s floating workspace.",
           "41eb95f7f0": "Shows the floating workspace button and panel.",
           "37df688d6f": "Enable the floating workspace and choose where new tabs start.",
           "172d1d75c3": "Enable floating workspace",
           "2374e81dd8": "Floating workspace",
-          "73ac917638": "Floating button",
-          "7cedc178d6": "Terminal directory",
-          "b9c2a85346": "Toggle button location",
-          "dd7eb9270a": "Status bar"
+          "7cedc178d6": "Terminal directory"
         },
         "AgentCacheTimerSection": {
           "05de84a104": "1 hour",
@@ -13056,7 +12885,6 @@
             "648eeada79": "hide",
             "6cf5f54ce1": "button",
             "5bff6a2ef0": "sidebar",
-            "74618577c7": "mobile",
             "58f4e22fa2": "automation",
             "b186f3cefb": "automations",
             "0d5a74b606": "tasks",
@@ -13491,8 +13319,6 @@
         "floating": {
           "workspace": {
             "search": {
-              "94f4d013c8": "status bar",
-              "a452146574": "toggle button",
               "6765b85e48": "launch directory",
               "a38bfc3f77": "quick panel",
               "52db6e3baf": "notes",
@@ -13504,7 +13330,6 @@
               "ebeedb2f6a": "quick terminal",
               "6f183fa1b9": "floating terminal",
               "a08e482f6d": "floating workspace",
-              "b96b5ee6cf": "Set the starting folder and button position for the floating workspace.",
               "0eb607e5ef": "Floating workspace"
             }
           }
@@ -18911,7 +18736,6 @@
           "65b3f2e8bc": "Generating…",
           "27735e5f4e": "Pairing QR",
           "010dddcf27": "Copy pairing code",
-          "4c1df4eba7": "Can't scan?",
           "85067b9e06": "Refresh network interfaces",
           "dfd2aa9d5d": "Network",
           "3241f3c26a": "Install QR",
@@ -18947,9 +18771,7 @@
           "4e1eb5d55c": "Failed to revoke device",
           "diagnosticsCopied": "Diagnostics copied",
           "diagnosticsCopyFailed": "Failed to copy diagnostics",
-          "addDevice": "Add a device",
-          "pocketSubtitle": "Manta on iOS and Android mirrors your desktop sessions and approvals. Agents keep moving when you step away from your desk.",
-          "pocketTitle": "Your agent, in your pocket."
+          "addDevice": "Add a device"
         },
         "PhoneCarousel": {
           "96d651cb87": "Terminal session",
@@ -19123,8 +18945,6 @@
         "terminal": {
           "FloatingTerminalIconContextMenu": {
             "8e7d775287": "Hide Floating Workspace",
-            "763f5fa2c1": "Move to Floating Button",
-            "0ee79e0674": "Move to Status Bar",
             "a2fbd81c1b": "Reset position/size"
           },
           "FloatingTerminalOrchestrationDialog": {
@@ -21697,38 +21517,6 @@
       },
       "activity": {
         "ActivityPrototypePage": {
-          "cf780197a1": "Select an agent to view its activity",
-          "e3db9892f6": "No activity yet.",
-          "1b633f5c1e": "Connecting terminal...",
-          "8de7c5beaa": "Terminal unavailable",
-          "866083500b": "Drag to resize",
-          "443690186e": "Resize activity thread list",
-          "7cd632006b": "No agent activity matches these filters.",
-          "a2b4437bfb": "{{value0}} activity",
-          "023ff75afe": "Mark all read",
-          "f70e4bec47": "Compact mode",
-          "db8a1878b5": "Thread list options",
-          "d1a88df9a8": "Show unread threads only",
-          "f6396e1f85": "Agent",
-          "b29191b3e0": "Worktree",
-          "8c3b621ddf": "Project",
-          "4a3986b200": "Status",
-          "770d458144": "Group by",
-          "groupAgentActivityBy": "Group agent activity by",
-          "795cbf26e2": "Filter...",
-          "4616ea39fd": "Jump to workspace",
-          "markThreadRead": "Mark thread as read",
-          "59b131fbd9": "Mark thread unread",
-          "5651b216c6": "Unknown project",
-          "22b22034bc": "Standalone terminal unavailable in Activity.",
-          "afdc2139a8": "Agent terminal closed. Open a new terminal in this workspace to continue.",
-          "clearCompleted": "Clear completed",
-          "none": "None",
-          "search": "Search",
-          "showUnreadOnly": "Show unread only",
-          "showChildAgents": "Show child agents",
-          "activityOptions": "Activity options",
-          "showSearch": "Show search",
           "interrupted": "Interrupted",
           "state": {
             "working": "Working",
@@ -21741,13 +21529,7 @@
             "unverifiable": "No recent update",
             "unconfirmed": "Couldn’t confirm",
             "permission": "Needs attention"
-          },
-          "filtersSection": "Filters",
-          "viewSection": "View",
-          "threadListOptionsActiveFilters_one": "Thread list options ({{count}} filter active)",
-          "threadListOptionsActiveFilters_other": "Thread list options ({{count}} filters active)",
-          "activityOptionsFilterCount_one": "Activity options ({{count}} filter)",
-          "activityOptionsFilterCount_other": "Activity options ({{count}} filters)"
+          }
         },
         "clearCompleted": {
           "undo": "Undo",
@@ -21759,42 +21541,11 @@
           "standaloneTerminal": "Standalone terminal"
         },
         "ActivityTitlebarControls": {
-          "d6a8de3934": "agents",
-          "dc708f3eff": "Close agents",
           "unreadCount_one": "{{count}} unread",
           "unreadCount_other": "{{count}} unread"
         },
-        "ActivityScopeFilterControls": {
-          "resetScope": "Show all hosts and projects",
-          "hideAutomationCreated": "Hide automation-created",
-          "hideCliCreated": "Hide CLI-created",
-          "hideOtherClientsAria": "Hide agents in workspaces created from other Orca clients on shared remote servers",
-          "hideOtherClients": "Hide other-client agents"
-        },
-        "ActivityThreadHoverCard": {
-          "jumpToWorkspace": "Jump to workspace"
-        },
-        "ActivityThreadRow": {
-          "clearNotification": "Clear notification"
-        },
         "ActivityThreadContextMenu": {
-          "copyTitle": "Copy Title",
-          "copyPath": "Copy Path",
-          "open": "Open",
-          "markRead": "Mark Read",
-          "markUnread": "Mark Unread",
-          "goToWorkspace": "Go to Workspace",
-          "clear": "Clear from List",
-          "agentSection": "Agent",
-          "markManyRead_one": "Mark {{count}} Agent Read",
-          "markManyRead_other": "Mark {{count}} Agents Read",
-          "markManyUnread_one": "Mark {{count}} Agent Unread",
-          "markManyUnread_other": "Mark {{count}} Agents Unread",
-          "clearMany_one": "Clear {{count}} Agent from List",
-          "clearMany_other": "Clear {{count}} Agents from List",
-          "clearMany": "Clear {{count}} Agents from List",
-          "markManyRead": "Mark {{count}} Agents Read",
-          "markManyUnread": "Mark {{count}} Agents Unread"
+          "copyPath": "Copy Path"
         }
       },
       "confirmation": {
@@ -22613,9 +22364,6 @@
         },
         "pluginNameDisambiguation": {
           "nameWithPublisher": "{{value0}} ({{value1}})"
-        },
-        "PluginsPage": {
-          "close": "Close plugins"
         },
         "PluginBrowseAll": {
           "sortLabel": "Sort plugins",
@@ -27852,13 +27600,6 @@
       "title": "Force Push",
       "description": "This can overwrite other people’s commits on {{upstream}}.",
       "descriptionRemote": "This can overwrite other people’s commits on the remote."
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "Agents are easier to find",
-      "description": "Your Agents view is now a dedicated sidebar tab. Your activity and filters are preserved.",
-      "dismiss": "Got it"
     }
   },
   "rendererRecovery": {
@@ -35619,9 +35360,6 @@
       "needAttention_other": "{{count}} need attention",
       "busy": "Busy",
       "busyOn": "Busy: {{names}}"
-    },
-    "plugins": {
-      "unavailableOnPage": "Not available on this page"
     },
     "usage": {
       "blockedUntilReset": "Blocked until the {{window}} limit resets in {{duration}}",
