@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest'
 import {
+  appendPromptDocumentText,
+  openingPromptContent,
   promptTextContent,
   promptLeafString
 } from '../composer/editor/native-chat-prompt-document-text'
@@ -8,13 +10,14 @@ import { quoteToken, splitQuotes } from './selection-quote'
 it('round-trips interleaved selections as atomic quotes without consuming the replies', () => {
   const draft = `草稿\n\n${quoteToken('a/1', 'first\n\n  > nested')}回应\n\n${quoteToken('b', 'second')}done`
   const blocks = promptTextContent(draft).content ?? []
-  const leaves = blocks.flatMap((block) => block.content ?? [])
-  expect(leaves.map((node) => node.type)).toEqual([
-    'text',
-    'nativeChatSelectionQuote',
-    'text',
-    'nativeChatSelectionQuote',
-    'text'
+  expect(blocks.map((block) => block.content?.map((node) => node.type))).toEqual([
+    ['text'],
+    [],
+    ['nativeChatSelectionQuote'],
+    ['text'],
+    [],
+    ['nativeChatSelectionQuote'],
+    ['text']
   ])
   const restored = blocks
     .map((block) =>
@@ -31,4 +34,15 @@ it('round-trips interleaved selections as atomic quotes without consuming the re
     { messageId: 'b', text: 'second' },
     '\n\ndone'
   ])
+})
+
+it('keeps one editable line after a quote across draft appends and restores', () => {
+  const first = quoteToken('a', 'one')
+  const draft = first + quoteToken('b', 'two')
+  const document = appendPromptDocumentText(promptTextContent(first), first, draft)
+  expect(
+    openingPromptContent(document, '').content?.map((block) =>
+      block.content?.map((node) => promptLeafString(node.type, node.attrs, node.text)).join('')
+    )
+  ).toEqual(['> [Quote](#manta-quote-a)\n> one\n', '> [Quote](#manta-quote-b)\n> two\n', ''])
 })

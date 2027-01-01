@@ -1,4 +1,8 @@
-import { QUOTE_NODE, splitQuotes } from '../../selection-quotes/selection-quote'
+import {
+  foldQuoteSeparators,
+  QUOTE_NODE,
+  splitQuotes
+} from '../../selection-quotes/selection-quote'
 import type { JSONContent } from '@tiptap/react'
 import type { AgentJournalSkillRef } from '../../../../../../shared/agent-session/journal/agent-session-journal-types'
 import { agentReferenceToken } from '../../../../../../shared/orchestration/mailbox/orchestration-agent-reference'
@@ -70,14 +74,14 @@ export function restorePromptBotMentions(document: JSONContent): JSONContent {
   return changed ? { ...document, content } : document
 }
 
-/** All text-to-document paths must reconstruct image chips, bot mentions and pending-paste pills. */
 /** The editor's opening content: an adopted draft's document with bot pills restored, else its text. */
 export function openingPromptContent(document: JSONContent | undefined, text: string): JSONContent {
   return document
-    ? restorePromptBotMentions(promptParagraphLines(document))
+    ? foldQuoteSeparators(restorePromptBotMentions(promptParagraphLines(document)))
     : promptTextContent(text)
 }
 
+/** All text-to-document paths must reconstruct image chips, bot mentions and pending-paste pills. */
 export function promptTextContent(text: string): JSONContent {
   if (!text.includes('#manta-quote-')) {
     return plainContent(text)
@@ -101,7 +105,7 @@ export function promptTextContent(text: string): JSONContent {
       }
     }
   }
-  return { type: 'doc', content }
+  return foldQuoteSeparators({ type: 'doc', content })
 }
 
 function plainContent(text: string): JSONContent {
@@ -245,7 +249,14 @@ export function appendPromptDocumentText(
       }
     }
     if (content.length > 0 && block) {
-      const [first, ...rest] = promptTextContent(after.slice(kept.length)).content ?? []
+      const suffix = after.slice(kept.length)
+      // Rebuild a trailing quote with the new separator instead of counting its newline twice.
+      const quote = content.length === 1 ? content[0] : undefined
+      if (quote?.type === QUOTE_NODE && typeof quote.attrs?.token === 'string') {
+        const tail = promptTextContent(quote.attrs.token.trimEnd() + suffix)
+        return { ...document, content: [...blocks, ...(tail.content ?? [])] }
+      }
+      const [first, ...rest] = promptTextContent(suffix).content ?? []
       return {
         ...document,
         content: [
