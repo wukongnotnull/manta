@@ -2637,7 +2637,6 @@
       "title": "保持螢幕開啟",
       "description": "Orca 讓此電腦保持喚醒時，螢幕會保持開啟。關閉此設定後，螢幕可以關閉並鎖定。",
       "descriptionRequired": "此電腦在螢幕關閉後可能會進入睡眠，因此 Orca 讓電腦保持喚醒時也會保持螢幕開啟。",
-      "menuDescription": "不讓螢幕關閉",
       "menuRequired": "此電腦需要螢幕開啟才能保持喚醒",
       "keywordScreen": "螢幕",
       "keywordLock": "鎖定"
@@ -7975,15 +7974,11 @@
           },
           "CaffeinateStatusSegment": {
             "active": "生效中",
+            "idle": "閒置",
             "inactive": "未生效",
             "ariaLabel": "{{title}}，{{status}}",
-            "tooltipOn": "保持電腦處於喚醒狀態：開啟",
-            "tooltipAutoActive": "保持電腦處於喚醒狀態：生效中",
-            "tooltipAutoIdle": "保持電腦處於喚醒狀態：閒置",
-            "tooltipOff": "保持電腦處於喚醒狀態：關閉",
-            "onDescription": "讓這台電腦持續處於喚醒狀態",
-            "autoDescription": "代理程式工作時防止電腦進入睡眠狀態",
-            "offDescription": "允許正常的系統睡眠行為"
+            "onDescription": "一律開啟",
+            "autoDescription": "僅在代理程式工作時"
           },
           "RuntimeHostStatusRow": {
             "previous_connection_closed": "之前的連線關閉了",

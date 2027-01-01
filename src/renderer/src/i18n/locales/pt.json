@@ -3801,7 +3801,6 @@
       "title": "Manter a tela ligada",
       "description": "A tela fica ligada enquanto o Orca mantém este computador ativo. Com esta opção desativada, a tela pode desligar e bloquear.",
       "descriptionRequired": "Este computador pode ser suspenso quando a tela desliga, então o Orca a deixa ligada sempre que mantém o computador ativo.",
-      "menuDescription": "Não deixar a tela desligar",
       "menuRequired": "Este computador precisa dela ligada para ficar ativo",
       "keywordScreen": "tela",
       "keywordLock": "bloqueio"
@@ -6828,15 +6827,11 @@
           },
           "CaffeinateStatusSegment": {
             "active": "Ativo",
+            "idle": "Ocioso",
             "inactive": "Inativo",
             "ariaLabel": "{{title}}, {{status}}",
-            "tooltipOn": "Manter o computador ativo: Ativado",
-            "tooltipAutoActive": "Manter o computador ativo: Ativo",
-            "tooltipAutoIdle": "Manter o computador ativo: Inativo",
-            "tooltipOff": "Manter o computador ativo: Desativado",
-            "onDescription": "Manter este computador ativo continuamente",
-            "autoDescription": "Permanecer ativo enquanto um agente está trabalhando",
-            "offDescription": "Permitir o comportamento normal de suspensão do sistema"
+            "onDescription": "Sempre ativo",
+            "autoDescription": "Só enquanto um agente trabalha"
           },
           "RuntimeHostStatusRow": {
             "previous_connection_closed": "A conexão anterior foi encerrada",

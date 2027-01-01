@@ -1677,7 +1677,6 @@
       "title": "画面をオンのままにする",
       "description": "Orca がこのコンピュータをスリープさせない間、画面をオンのままにします。この設定がオフの場合、画面はオフになり、ロックされることがあります。",
       "descriptionRequired": "このコンピュータは画面がオフになるとスリープすることがあるため、スリープさせない間は Orca が画面をオンのままにします。",
-      "menuDescription": "画面がオフにならないようにします",
       "menuRequired": "スリープを防ぐにはオンが必要です",
       "keywordScreen": "画面",
       "keywordLock": "ロック"
@@ -6428,15 +6427,11 @@
           },
           "CaffeinateStatusSegment": {
             "active": "アクティブ",
+            "idle": "待機中",
             "inactive": "非アクティブ",
             "ariaLabel": "{{title}}、{{status}}",
-            "tooltipOn": "コンピュータをスリープさせない: オン",
-            "tooltipAutoActive": "コンピュータをスリープさせない: アクティブ",
-            "tooltipAutoIdle": "コンピュータをスリープさせない: アイドル",
-            "tooltipOff": "コンピュータをスリープさせない: オフ",
-            "onDescription": "このコンピュータを常にスリープさせない",
-            "autoDescription": "Agent の作業中はスリープさせない",
-            "offDescription": "通常のシステムスリープを許可する"
+            "onDescription": "常にオン",
+            "autoDescription": "Agent の作業中のみ"
           },
           "StatusBar": {
             "9659e38343": "ポート",

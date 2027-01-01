@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Coffee } from '@phosphor-icons/react'
+import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,8 +15,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
 import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/orca-profiles/orca-cloud-team-policy'
-import { translate } from '@/i18n/i18n'
-import { useTranslate, type Translate } from '@/i18n/use-translate'
+import { useTranslate } from '@/i18n/use-translate'
 import {
   getAgentAwakeModeLabel,
   getAgentAwakeTitle
@@ -23,72 +23,43 @@ import {
 import {
   computerAwakeSettingsForMode,
   normalizeComputerAwakeMode,
-  type ComputerAwakeMode,
   type ComputerAwakeStatus
 } from '../../../../shared/app-lifecycle/computer-awake-mode'
 import { KeepScreenOnMenuItem } from './KeepScreenOnMenuItem'
 import { STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS } from './composition/status-bar-context-menu-policy'
 import { appStoreActions } from '@/store/actions'
 
-const INACTIVE_STATUS: ComputerAwakeStatus = {
-  mode: 'off',
-  active: false
-}
-
-function activityLabel(active: boolean, t: Translate = translate): string {
-  return active
-    ? t('auto.components.status.bar.CaffeinateStatusSegment.active', 'Active')
-    : t('auto.components.status.bar.CaffeinateStatusSegment.inactive', 'Inactive')
-}
-
-function tooltipLabel(mode: ComputerAwakeMode, active: boolean, t: Translate = translate): string {
-  if (mode === 'on') {
-    return t(
-      'auto.components.status.bar.CaffeinateStatusSegment.tooltipOn',
-      'Keep computer awake: On'
-    )
-  }
-  if (mode === 'auto') {
-    return active
-      ? t(
-          'auto.components.status.bar.CaffeinateStatusSegment.tooltipAutoActive',
-          'Keep computer awake: Active'
-        )
-      : t(
-          'auto.components.status.bar.CaffeinateStatusSegment.tooltipAutoIdle',
-          'Keep computer awake: Idle'
-        )
-  }
-  return t(
-    'auto.components.status.bar.CaffeinateStatusSegment.tooltipOff',
-    'Keep computer awake: Off'
-  )
-}
-
-export function CaffeinateStatusSegment(): React.JSX.Element | null {
-  const t = useTranslate()
+export function CaffeinateStatusSegment({
+  placement = 'status-bar'
+}: {
+  placement?: 'sidebar' | 'status-bar'
+}): React.JSX.Element | null {
   const blocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.keepAwake)
-  const configuredMode = useAppStoreKey('settings', (settings) =>
+  if (isPairedWebClientWindow() || blocked || !window.api?.agentAwake) {
+    return null
+  }
+  return <KeepAwakeMenu sidebar={placement === 'sidebar'} />
+}
+
+function KeepAwakeMenu({ sidebar }: { sidebar: boolean }): React.JSX.Element {
+  const t = useTranslate()
+  const mode = useAppStoreKey('settings', (settings) =>
     normalizeComputerAwakeMode(
       settings?.computerAwakeMode,
       settings?.keepComputerAwakeWhileAgentsRun
     )
   )
-  const updateSettings = appStoreActions.updateSettings
-  const [serviceStatus, setServiceStatus] = useState<ComputerAwakeStatus>(INACTIVE_STATUS)
+  const [serviceStatus, setServiceStatus] = useState<ComputerAwakeStatus | null>(null)
 
   useEffect(() => {
     let mounted = true
-    const unsubscribe = window.api.agentAwake.onChanged((status) => {
-      if (mounted) {
-        setServiceStatus(status)
-      }
-    })
+    const unsubscribe = window.api.agentAwake.onChanged(setServiceStatus)
     void window.api.agentAwake
       .getStatus()
       .then((status) => {
         if (mounted) {
-          setServiceStatus(status)
+          // A live update can arrive before the initial snapshot.
+          setServiceStatus((current) => current ?? status)
         }
       })
       .catch(() => {})
@@ -98,23 +69,33 @@ export function CaffeinateStatusSegment(): React.JSX.Element | null {
     }
   }, [])
 
-  if (isPairedWebClientWindow() || blocked) {
-    return null
-  }
-
-  const mode = serviceStatus.mode === configuredMode ? serviceStatus.mode : configuredMode
-  const active =
-    serviceStatus.mode === configuredMode ? serviceStatus.active : configuredMode === 'on'
+  const active = serviceStatus?.mode === mode && serviceStatus.active
   const title = getAgentAwakeTitle(t)
-  const statusText = `${getAgentAwakeModeLabel(mode, t)} · ${activityLabel(active, t)}`
+  const labels = {
+    on: t('auto.components.status.bar.CaffeinateStatusSegment.onDescription', 'Always on'),
+    auto: t(
+      'auto.components.status.bar.CaffeinateStatusSegment.autoDescription',
+      'Only while an agent is working'
+    ),
+    off: getAgentAwakeModeLabel('off', t)
+  }
+  const status = active
+    ? t('auto.components.status.bar.CaffeinateStatusSegment.active', 'Active')
+    : {
+        on: t('auto.components.status.bar.CaffeinateStatusSegment.inactive', 'Inactive'),
+        auto: t('auto.components.status.bar.CaffeinateStatusSegment.idle', 'Idle'),
+        off: labels.off
+      }[mode]
   const ariaLabel = t(
     'auto.components.status.bar.CaffeinateStatusSegment.ariaLabel',
     '{{title}}, {{status}}',
-    { title, status: statusText }
+    { title, status: mode === 'off' ? status : `${labels[mode]} · ${status}` }
   )
 
   const setMode = (nextMode: string): void => {
-    void updateSettings(computerAwakeSettingsForMode(normalizeComputerAwakeMode(nextMode)))
+    void appStoreActions.updateSettings(
+      computerAwakeSettingsForMode(normalizeComputerAwakeMode(nextMode))
+    )
   }
 
   return (
@@ -122,67 +103,53 @@ export function CaffeinateStatusSegment(): React.JSX.Element | null {
       <Tooltip>
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              {...STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS}
-              className="inline-flex cursor-pointer items-center rounded px-1 py-0.5 text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
-              aria-label={ariaLabel}
-            >
-              {/* Icon only: the mode and whether it is keeping awake are in the tooltip and menu. */}
-              <Coffee className={`size-3 ${active ? 'text-foreground' : ''}`} />
-            </button>
+            {sidebar ? (
+              <Button
+                variant="ghost-muted-disclosure"
+                size="icon-xs"
+                type="button"
+                aria-label={ariaLabel}
+                className={active ? 'bg-selected' : undefined}
+              >
+                <Coffee
+                  aria-hidden="true"
+                  weight={active ? 'fill' : 'regular'}
+                  className={active ? 'size-3.5 text-brand-clay' : 'size-3.5'}
+                />
+              </Button>
+            ) : (
+              <button
+                type="button"
+                {...STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS}
+                className="inline-flex cursor-pointer items-center rounded px-1 py-0.5 text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground"
+                aria-label={ariaLabel}
+              >
+                <Coffee className={`size-3 ${active ? 'text-foreground' : ''}`} />
+              </button>
+            )}
           </DropdownMenuTrigger>
         </TooltipTrigger>
-        <TooltipContent side="top" sideOffset={6}>
-          {tooltipLabel(mode, active, t)}
+        <TooltipContent side="top" sideOffset={sidebar ? 4 : 6}>
+          {ariaLabel}
         </TooltipContent>
       </Tooltip>
       <DropdownMenuContent
-        {...STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS}
+        {...(sidebar ? { 'data-sidebar-hover-hold': '' } : STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS)}
         side="top"
-        align="end"
+        align={sidebar ? 'start' : 'end'}
         sideOffset={8}
-        className="w-64"
+        collisionPadding={8}
+        className="w-60 max-w-[calc(100vw-1rem)]"
       >
         <DropdownMenuLabel className="flex items-center justify-between gap-3">
           <span>{title}</span>
-          <span className="font-normal text-muted-foreground">{statusText}</span>
+          <span className="font-normal">{status}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuRadioGroup value={mode} onValueChange={setMode}>
-          <DropdownMenuRadioItem value="on" className="py-1.5">
-            <span className="flex flex-col">
-              <span>{getAgentAwakeModeLabel('on', t)}</span>
-              <span className="text-[11px] font-normal text-muted-foreground">
-                {t(
-                  'auto.components.status.bar.CaffeinateStatusSegment.onDescription',
-                  'Keep this computer awake continuously'
-                )}
-              </span>
-            </span>
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="auto" className="py-1.5">
-            <span className="flex flex-col">
-              <span>{getAgentAwakeModeLabel('auto', t)}</span>
-              <span className="text-[11px] font-normal text-muted-foreground">
-                {t(
-                  'auto.components.status.bar.CaffeinateStatusSegment.autoDescription',
-                  'Stay awake while an agent is working'
-                )}
-              </span>
-            </span>
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="off" className="py-1.5">
-            <span className="flex flex-col">
-              <span>{getAgentAwakeModeLabel('off', t)}</span>
-              <span className="text-[11px] font-normal text-muted-foreground">
-                {t(
-                  'auto.components.status.bar.CaffeinateStatusSegment.offDescription',
-                  'Allow normal system sleep behavior'
-                )}
-              </span>
-            </span>
-          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="on">{labels.on}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="auto">{labels.auto}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="off">{labels.off}</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
         <KeepScreenOnMenuItem awakeOff={mode === 'off'} />

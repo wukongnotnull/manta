@@ -14,17 +14,18 @@ export function KeepScreenOnMenuItem({ awakeOff }: { awakeOff: boolean }): React
     <DropdownMenuCheckboxItem
       checked={!awakeOff && (needsScreenOn || keepScreenOn)}
       disabled={awakeOff || needsScreenOn}
+      className={needsScreenOn ? 'text-muted-foreground data-[disabled]:opacity-100' : undefined}
       onCheckedChange={(checked) => {
         void appStoreActions.updateSettings({ keepScreenOn: checked === true })
       }}
     >
       <span className="flex flex-col">
         <span>{getKeepScreenOnTitle(t)}</span>
-        <span className="text-[11px] font-normal text-muted-foreground">
-          {needsScreenOn
-            ? t('settings.keepScreenOn.menuRequired', 'This computer needs it on to stay awake')
-            : t('settings.keepScreenOn.menuDescription', 'Don’t let the screen turn off')}
-        </span>
+        {needsScreenOn && (
+          <span className="text-2xs">
+            {t('settings.keepScreenOn.menuRequired', 'This computer needs it on to stay awake')}
+          </span>
+        )}
       </span>
     </DropdownMenuCheckboxItem>
   )

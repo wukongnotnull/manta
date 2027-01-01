@@ -2162,7 +2162,6 @@
       "title": "Garder l’écran allumé",
       "description": "L’écran reste allumé pendant qu’Orca empêche la mise en veille de cet ordinateur. Si cette option est désactivée, l’écran peut s’éteindre et se verrouiller.",
       "descriptionRequired": "Cet ordinateur peut se mettre en veille quand son écran s’éteint. Orca garde donc l’écran allumé tant qu’il empêche la mise en veille.",
-      "menuDescription": "Ne pas laisser l’écran s’éteindre",
       "menuRequired": "Nécessaire pour que cet ordinateur reste éveillé",
       "keywordScreen": "écran",
       "keywordLock": "verrouillage"
@@ -7589,15 +7588,11 @@
           },
           "CaffeinateStatusSegment": {
             "active": "Actif",
+            "idle": "En attente",
             "inactive": "Inactif",
             "ariaLabel": "{{title}}, {{status}}",
-            "tooltipOn": "Empêcher la mise en veille de l'ordinateur : Activé",
-            "tooltipAutoActive": "Empêcher la mise en veille de l'ordinateur : Actif",
-            "tooltipAutoIdle": "Empêcher la mise en veille de l'ordinateur : Inactif",
-            "tooltipOff": "Empêcher la mise en veille de l'ordinateur : Désactivé",
-            "onDescription": "Maintenir cet ordinateur éveillé en permanence",
-            "autoDescription": "Rester éveillé pendant qu'un agent travaille",
-            "offDescription": "Autoriser le comportement de veille normal du système"
+            "onDescription": "Toujours activé",
+            "autoDescription": "Quand un agent travaille"
           },
           "RuntimeHostStatusRow": {
             "previous_connection_closed": "La connexion précédente a été fermée",

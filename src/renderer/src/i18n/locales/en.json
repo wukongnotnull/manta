@@ -2922,7 +2922,6 @@
       "title": "Keep the screen on",
       "description": "The screen stays on while Orca keeps this computer awake. When this is off, the screen can turn off and lock.",
       "descriptionRequired": "This computer can go to sleep when its screen turns off, so Orca keeps the screen on whenever it keeps the computer awake.",
-      "menuDescription": "Don’t let the screen turn off",
       "menuRequired": "This computer needs it on to stay awake",
       "keywordScreen": "screen",
       "keywordLock": "lock"
@@ -8218,15 +8217,11 @@
           },
           "CaffeinateStatusSegment": {
             "active": "Active",
+            "idle": "Idle",
             "inactive": "Inactive",
             "ariaLabel": "{{title}}, {{status}}",
-            "tooltipOn": "Keep computer awake: On",
-            "tooltipAutoActive": "Keep computer awake: Active",
-            "tooltipAutoIdle": "Keep computer awake: Idle",
-            "tooltipOff": "Keep computer awake: Off",
-            "onDescription": "Keep this computer awake continuously",
-            "autoDescription": "Stay awake while an agent is working",
-            "offDescription": "Allow normal system sleep behavior"
+            "onDescription": "Always on",
+            "autoDescription": "Only while an agent is working"
           },
           "RuntimeHostStatusRow": {
             "previous_connection_closed": "The previous connection closed",

@@ -2728,7 +2728,6 @@
       "title": "Bildschirm eingeschaltet lassen",
       "description": "Der Bildschirm bleibt an, während Orca diesen Computer wach hält. Ist dies deaktiviert, kann er sich ausschalten und gesperrt werden.",
       "descriptionRequired": "Dieser Computer kann in den Ruhezustand wechseln, wenn sich der Bildschirm ausschaltet. Deshalb lässt Orca den Bildschirm an, solange es den Computer wach hält.",
-      "menuDescription": "Bildschirm nicht ausschalten lassen",
       "menuRequired": "Dieser Computer bleibt nur so wach",
       "keywordScreen": "Bildschirm",
       "keywordLock": "Sperre"
@@ -7907,15 +7906,11 @@
           },
           "CaffeinateStatusSegment": {
             "active": "Aktiv",
+            "idle": "Leerlauf",
             "inactive": "Inaktiv",
             "ariaLabel": "{{title}}, {{status}}",
-            "tooltipOn": "Computer wach halten: Ein",
-            "tooltipAutoActive": "Computer wach halten: Aktiv",
-            "tooltipAutoIdle": "Computer wach halten: Inaktiv",
-            "tooltipOff": "Computer wach halten: Aus",
-            "onDescription": "Diesen Computer dauerhaft wach halten",
-            "autoDescription": "Wach bleiben, solange ein Agent arbeitet",
-            "offDescription": "Normalen Systemruhezustand zulassen"
+            "onDescription": "Immer an",
+            "autoDescription": "Nur wenn ein Agent arbeitet"
           },
           "RuntimeHostStatusRow": {
             "previous_connection_closed": "Die vorherige Verbindung wurde geschlossen",

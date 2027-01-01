@@ -1,6 +1,7 @@
 import React from 'react'
 import { Kanban } from '@phosphor-icons/react'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
+import { CaffeinateStatusSegment } from '@/components/status-bar/CaffeinateStatusSegment'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 import { ScrollToCurrentWorkspaceToolbarButton } from '../worktree-list/navigation/ScrollToCurrentWorkspaceToolbarButton'
@@ -34,6 +35,7 @@ const SidebarToolbar = React.memo(function SidebarToolbar({
       <div className="flex items-center justify-between border-t border-worktree-sidebar-border px-2 py-1.5">
         <div className="flex min-w-0 items-center gap-1">
           <SidebarSettingsHelpMenu projectScoped={projectScoped} />
+          <CaffeinateStatusSegment placement="sidebar" />
         </div>
         <div className="flex items-center gap-1">
           <SidebarUsageButton projectScoped={projectScoped} />

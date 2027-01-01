@@ -2081,7 +2081,6 @@
       "title": "保持屏幕常亮",
       "description": "Manta 阻止休眠时也会保持屏幕常亮。关闭后，屏幕仍可熄灭和锁定。",
       "descriptionRequired": "此电脑在屏幕关闭后可能会休眠，因此 Orca 在防止电脑休眠时会保持屏幕常亮。",
-      "menuDescription": "不让屏幕关闭",
       "menuRequired": "此电脑需要屏幕常亮才能不休眠",
       "keywordScreen": "屏幕",
       "keywordLock": "锁定"
@@ -6578,15 +6577,11 @@
           },
           "CaffeinateStatusSegment": {
             "active": "生效中",
+            "idle": "空闲",
             "inactive": "未生效",
             "ariaLabel": "{{title}}，{{status}}",
-            "onDescription": "始终防止此电脑进入睡眠状态",
-            "autoDescription": "智能体工作时防止电脑进入睡眠状态",
-            "offDescription": "允许系统正常进入睡眠状态",
-            "tooltipOn": "保持电脑唤醒：开启",
-            "tooltipAutoActive": "保持电脑唤醒：生效中",
-            "tooltipAutoIdle": "保持电脑唤醒：空闲",
-            "tooltipOff": "保持电脑唤醒：关闭"
+            "onDescription": "始终开启",
+            "autoDescription": "仅智能体工作时"
           },
           "StatusBar": {
             "9659e38343": "端口",

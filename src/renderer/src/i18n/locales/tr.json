@@ -2752,7 +2752,6 @@
       "title": "Ekranı açık tut",
       "description": "Orca bu bilgisayarı uyanık tutarken ekran açık kalır. Bu ayar kapalıyken ekran kapanabilir ve kilitlenebilir.",
       "descriptionRequired": "Bu bilgisayar ekranı kapandığında uykuya geçebilir; bu yüzden Orca bilgisayarı uyanık tutarken ekranı da açık tutar.",
-      "menuDescription": "Ekranın kapanmasına izin verme",
       "menuRequired": "Bu bilgisayarın uyanık kalması için gerekli",
       "keywordScreen": "ekran",
       "keywordLock": "kilit"
@@ -7910,15 +7909,11 @@
           },
           "CaffeinateStatusSegment": {
             "active": "Etkin",
+            "idle": "Boşta",
             "inactive": "Etkin Değil",
             "ariaLabel": "{{title}}, {{status}}",
-            "tooltipOn": "Bilgisayarı uyanık tut: Açık",
-            "tooltipAutoActive": "Bilgisayarı uyanık tut: Etkin",
-            "tooltipAutoIdle": "Bilgisayarı uyanık tut: Boşta",
-            "tooltipOff": "Bilgisayarı uyanık tut: Kapalı",
-            "onDescription": "Bu bilgisayarı sürekli uyanık tut",
-            "autoDescription": "Bir ajan çalışırken uyanık kal",
-            "offDescription": "Normal sistem uyku davranışına izin ver"
+            "onDescription": "Her zaman açık",
+            "autoDescription": "Yalnızca ajan çalışırken"
           },
           "RuntimeHostStatusRow": {
             "previous_connection_closed": "Önceki bağlantı kapandı",
