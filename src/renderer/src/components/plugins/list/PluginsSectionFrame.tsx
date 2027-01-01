@@ -56,11 +56,6 @@ export function PluginsSectionFrame({
           className="mb-2 max-w-[1184px]"
           title={presentation.title}
           count={count}
-          close={{
-            label: t('auto.components.plugins.PluginsPage.close', 'Close plugins'),
-            tooltip: t('auto.components.skills.SkillsPage.closeTooltip', 'Close · Esc'),
-            onClose
-          }}
           actions={headerAction}
         />
       )}

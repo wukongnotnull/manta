@@ -176,23 +176,6 @@ export function GitHubTasksHome({
             <Plus className="size-3.5" />
             <span className="@max-[30rem]/rail-page:hidden">{t('common.new', 'New')}</span>
           </Button>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-toolbar"
-                aria-label={t('auto.components.TaskPage.4826fd1ad8', 'Close · Esc')}
-                className="@max-[30rem]/rail-page:hidden"
-                onClick={model.closeTaskPage}
-              >
-                <X className="size-4" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={6}>
-              {t('auto.components.TaskPage.4826fd1ad8', 'Close · Esc')}
-            </TooltipContent>
-          </Tooltip>
           <div className="@min-[30rem]/rail-page:hidden">
             <RailPageMoreMenu>
               <DropdownMenuItem

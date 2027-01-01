@@ -230,7 +230,6 @@ export default function SkillsPage(): React.JSX.Element {
               sourceEntries={sourceEntries}
               scannedSourceCount={scannedSkillSourceCount(sourceEntries)}
               hostLabel={local ? null : hostLabel}
-              onClose={closeSkillsPage}
               onStartShare={() => startSelection('share')}
               deleteSupported={deleteFlow.supported}
               deleteUnsupportedReason={deleteFlow.unsupportedReason}

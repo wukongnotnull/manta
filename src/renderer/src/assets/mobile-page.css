@@ -1,13 +1,6 @@
 /* Scoped under .mobile-page-root. */
 
 .mobile-page-root .mp-page-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.mobile-page-root .mp-page-toolbar-primary {
   max-width: min(100%, 22rem);
 }
 
@@ -17,10 +10,6 @@
   font-weight: 600;
   text-align: left;
   white-space: normal;
-}
-
-.mobile-page-root .mp-page-toolbar-close {
-  margin-top: 1px;
 }
 
 .mobile-page-root {

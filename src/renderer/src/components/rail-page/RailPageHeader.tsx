@@ -3,8 +3,7 @@ import React from 'react'
 import {
   SpinnerGap as LoaderCircle,
   DotsThree as MoreHorizontal,
-  ArrowClockwise as RefreshCw,
-  X
+  ArrowClockwise as RefreshCw
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
@@ -51,7 +50,6 @@ export function RailPageHeader({
   headingProps,
   count,
   badge,
-  close,
   scope,
   meta,
   metaTitle,
@@ -64,7 +62,6 @@ export function RailPageHeader({
   count?: number | null
   /** Optional non-interactive tag after the count (e.g. Alpha). */
   badge?: React.ReactNode
-  close?: { label: string; tooltip: string; onClose: () => void }
   scope?: React.ReactNode
   /** Muted context text after the scope; hidden when narrow. */
   meta?: React.ReactNode
@@ -102,24 +99,6 @@ export function RailPageHeader({
         ) : null}
       </div>
       {actions ? <div className="flex shrink-0 items-center gap-1.5">{actions}</div> : null}
-      {close ? (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon-toolbar"
-              onClick={close.onClose}
-              aria-label={close.label}
-              data-rail-page-close=""
-            >
-              <X className="size-4" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={6}>
-            {close.tooltip}
-          </TooltipContent>
-        </Tooltip>
-      ) : null}
     </RailPageBand>
   )
 }

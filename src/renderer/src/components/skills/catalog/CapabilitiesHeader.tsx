@@ -4,10 +4,8 @@ import {
   ClockCounterClockwise as History,
   Link as Link2,
   ShareNetwork as Share2,
-  Trash as Trash2,
-  X
+  Trash as Trash2
 } from '@phosphor-icons/react'
-import { Button } from '@/components/ui/button'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -25,7 +23,6 @@ export function CapabilitiesHeader({
   sourceEntries,
   scannedSourceCount,
   hostLabel,
-  onClose,
   refreshing,
   onRefresh,
   onStartShare,
@@ -39,7 +36,6 @@ export function CapabilitiesHeader({
   sourceEntries: readonly SkillSourceInventoryEntry[]
   scannedSourceCount: number
   hostLabel: string | null
-  onClose: () => void
   refreshing: boolean
   onRefresh: () => void
   onStartShare: () => void
@@ -109,22 +105,6 @@ export function CapabilitiesHeader({
             aria-label={installLabel}
             onClick={onInstallFromLink}
           />
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-toolbar"
-                onClick={onClose}
-                aria-label={t('auto.components.skills.SkillsPage.closeSkills', 'Close skills')}
-                data-rail-page-close=""
-              >
-                <X className="size-4" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={6}>
-              {t('auto.components.skills.SkillsPage.closeTooltip', 'Close · Esc')}
-            </TooltipContent>
-          </Tooltip>
         </div>
       </div>
       {sourceEntries.length > 0 || hostLabel ? (
