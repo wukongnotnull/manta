@@ -1,5 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FolderPlus, Spinner as Loader2, SidebarSimple as PanelRight } from '@phosphor-icons/react'
+import { FolderPlus, Spinner as Loader2 } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { useAppStore } from '@/store'
 import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
@@ -8,7 +8,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import { SessionPreflightNotice } from '../onboarding/landing/SessionPreflightNotice'
 import { parseExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { PaneCard } from '@/components/tab-group/panel/PaneCard'
 import {
   normalizeSyntaxColorScheme,
@@ -32,6 +31,7 @@ import { NativeChatPaneFileDropSurface } from '@/components/native-chat/attachme
 import { NATIVE_CHAT_APPEARANCE_ROOT_CLASS } from '@/components/native-chat/appearance/native-chat-appearance-style'
 import { useNativeChatStoreAppearanceStyle } from '@/components/native-chat/appearance/use-native-chat-store-appearance-style'
 import { ChatDockSurface } from '@/components/native-chat/dock-zones/ChatDockSurface'
+import { ChatDockToggleButton } from '@/components/native-chat/dock-zones/ChatDockToggleButton'
 import { isDockOnScreen } from '@/components/native-chat/dock-zones/chat-dock-layout-state'
 import { appStoreActions } from '@/store/actions'
 import { ChatHeaderSidebarSpacer } from '@/components/native-chat/dock-zones/chat-dock-leading-corner'
@@ -264,7 +264,6 @@ export default function NewSessionView({
   const draftDockSessionKey = 'new-session'
   const dockLayout = useAppStoreEntry('chatDockLayoutBySessionId', draftDockSessionKey)
   const dockToggleShown = !isDockOnScreen(dockLayout)
-  const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
 
   return (
     <div data-new-session-view="" className="absolute inset-0 flex min-h-0 flex-col bg-shell-frame">
@@ -298,25 +297,12 @@ export default function NewSessionView({
                     <ChatHeaderSidebarSpacer reserve={reserveHeaderSpace} />
                     {dockToggleShown ? (
                       <div className="ml-auto flex shrink-0 items-center">
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <Button
-                              type="button"
-                              variant="chat-tool"
-                              size="icon-sm"
-                              aria-label={sidePanelLabel}
-                              aria-pressed={false}
-                              onClick={() =>
-                                appStoreActions.setChatDockVisible(draftDockSessionKey, true)
-                              }
-                            >
-                              <PanelRight className="size-4 -scale-x-100" />
-                            </Button>
-                          </TooltipTrigger>
-                          <TooltipContent side="bottom" sideOffset={4}>
-                            {sidePanelLabel}
-                          </TooltipContent>
-                        </Tooltip>
+                        <ChatDockToggleButton
+                          placement="new-session"
+                          onClick={() =>
+                            appStoreActions.setChatDockVisible(draftDockSessionKey, true)
+                          }
+                        />
                       </div>
                     ) : null}
                   </div>

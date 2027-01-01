@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { ListBullets as LayoutList, SidebarSimple as PanelRight } from '@phosphor-icons/react'
+import { ListBullets as LayoutList } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -31,6 +31,7 @@ import {
   SessionSplitPaneTitle
 } from '../../../tab-group/split-view/SessionSplitPaneControls'
 import { NativeChatStartedInStrip } from '../NativeChatStartedInStrip'
+import { ChatDockToggleButton } from '../../dock-zones/ChatDockToggleButton'
 import { ChatHeaderSidebarSpacer } from '../../dock-zones/chat-dock-leading-corner'
 import { isDockOnScreen } from '../../dock-zones/chat-dock-layout-state'
 import { useReserveCollapsedSidebarHeaderSpace } from './use-reserve-collapsed-sidebar-header-space'
@@ -113,7 +114,6 @@ export function NativeChatPaneHeader({
     groupId
   })
   const activityLabel = t('components.native-chat.activity.toggle', 'Activity panel')
-  const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
   const documentDark = useDocumentDarkTheme()
   const light = colorScheme ? colorScheme === 'light' : !documentDark
   // Whose Home this chat is: on a shared agent the Home slot is the viewer's own.
@@ -191,32 +191,17 @@ export function NativeChatPaneHeader({
           <SessionSplitPaneExpandButton worktreeId={worktreeId} groupId={groupId} />
         ) : null}
         {dockToggleShown ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                variant="chat-tool"
-                size="icon-sm"
-                // Match the dock's px-2.5 including the chromeless header's 2px inset.
-                className="mr-[calc(var(--spacing)*2.5-2px)]"
-                aria-label={sidePanelLabel}
-                aria-pressed={false}
-                onClick={(event) => {
-                  event.stopPropagation()
-                  if (bot) {
-                    toggleBotSidePanel()
-                  } else {
-                    appStoreActions.setChatDockVisible(dockSessionKey, true)
-                  }
-                }}
-              >
-                <PanelRight className="size-4 -scale-x-100" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={4}>
-              {sidePanelLabel}
-            </TooltipContent>
-          </Tooltip>
+          <ChatDockToggleButton
+            placement="chat"
+            onClick={(event) => {
+              event.stopPropagation()
+              if (bot) {
+                toggleBotSidePanel()
+              } else {
+                appStoreActions.setChatDockVisible(dockSessionKey, true)
+              }
+            }}
+          />
         ) : null}
       </div>
     </div>

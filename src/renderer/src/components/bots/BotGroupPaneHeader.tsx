@@ -1,7 +1,4 @@
 import { useMemo } from 'react'
-import { SidebarSimple as PanelRight } from '@phosphor-icons/react'
-import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useDocumentDarkTheme } from '@/hooks/theme/use-document-dark-theme'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
@@ -11,6 +8,7 @@ import type { Bot } from '../../../../shared/bot-types'
 import type { BotGroup } from '../../../../shared/bots/bot-group'
 import { botGroupFaces } from '../../../../shared/bots/bot-group-face-layout'
 import { NativeChatSettingsButton } from '../native-chat/appearance/NativeChatSettingsButton'
+import { ChatDockToggleButton } from '../native-chat/dock-zones/ChatDockToggleButton'
 import { ChatHeaderSidebarSpacer } from '../native-chat/dock-zones/chat-dock-leading-corner'
 import { isDockOnScreen } from '../native-chat/dock-zones/chat-dock-layout-state'
 import { BOT_GROUP_DEFAULT_SIDE_PANEL_KINDS } from '../native-chat/side-panel/native-chat-side-panel-kinds'
@@ -52,7 +50,6 @@ export function BotGroupPaneHeader({
   const dockLayout = useAppStoreEntry('chatDockLayoutBySessionId', dockSessionKey)
   const dockOpen = isDockOnScreen(dockLayout)
   const dockToggleShown = !dockOpen
-  const sidePanelLabel = t('components.native-chat.sidePanel.toggle', 'Side panel')
 
   const toggleGroupSidePanel = (): void => {
     const currentLayout = useAppStore.getState().chatDockLayoutBySessionId[dockSessionKey]
@@ -116,26 +113,13 @@ export function BotGroupPaneHeader({
       ) : null}
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
         {dockToggleShown ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                variant="chat-tool"
-                size="icon-sm"
-                aria-label={sidePanelLabel}
-                aria-pressed={false}
-                onClick={(event) => {
-                  event.stopPropagation()
-                  toggleGroupSidePanel()
-                }}
-              >
-                <PanelRight className="size-4 -scale-x-100" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={4}>
-              {sidePanelLabel}
-            </TooltipContent>
-          </Tooltip>
+          <ChatDockToggleButton
+            placement="chat"
+            onClick={(event) => {
+              event.stopPropagation()
+              toggleGroupSidePanel()
+            }}
+          />
         ) : null}
       </div>
     </div>

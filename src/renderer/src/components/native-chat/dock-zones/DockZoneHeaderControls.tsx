@@ -1,10 +1,10 @@
 import { useState } from 'react'
+import { ChatDockToggleButton } from './ChatDockToggleButton'
 import { ExtensionTabMenu, ExtensionTabPicker } from './ExtensionTabPicker'
 import type { DockZoneId } from './chat-dock-layout-state'
 import {
   ArrowsOutSimple as Maximize2,
   ArrowsInSimple as Minimize2,
-  SidebarSimple as PanelRight,
   Plus
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
@@ -101,7 +101,6 @@ export function DockZoneWindowButtons({
   const expandLabel = expanded
     ? t('components.native-chat.sidePanel.restore', 'Restore side panel')
     : t('components.native-chat.sidePanel.expand', 'Expand side panel')
-  const hideLabel = t('components.native-chat.sidePanel.hide', 'Hide side panel')
   return (
     <div className="flex shrink-0 items-center gap-0.5">
       {onToggleExpanded ? (
@@ -123,24 +122,7 @@ export function DockZoneWindowButtons({
           </TooltipContent>
         </Tooltip>
       ) : null}
-      {onHide ? (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="chat-tool"
-              size="icon-sm"
-              aria-label={hideLabel}
-              onClick={onHide}
-            >
-              <PanelRight className="size-4 -scale-x-100" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={4}>
-            {hideLabel}
-          </TooltipContent>
-        </Tooltip>
-      ) : null}
+      {onHide ? <ChatDockToggleButton placement="dock" onClick={onHide} /> : null}
     </div>
   )
 }
