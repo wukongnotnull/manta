@@ -1,4 +1,3 @@
-import { useRef } from 'react'
 import { toast } from 'sonner'
 import {
   Chat as MessageSquare,
@@ -121,9 +120,7 @@ export function NativeChatMediaViewerDock({
   annotateReason,
   annotateHidden,
   aboveSheet = false,
-  pictureBottom = null,
-  frozenTop = null,
-  onFreezeTop,
+  toolbarActions,
   onAnnotate,
   onShowNotes,
   onOpenInEditor,
@@ -143,11 +140,7 @@ export function NativeChatMediaViewerDock({
   annotateHidden: boolean
   /** Narrow notes sheet covers the bottom; keep a tighter 12px margin above it. */
   aboveSheet?: boolean
-  /** Stage-relative Y coordinate of the rendered picture bottom, so short images keep the dock nearby. */
-  pictureBottom?: number | null
-  /** Locked top coordinate while the pointer is using the dock, so stepping or zooming never shifts buttons under it. */
-  frozenTop?: number | null
-  onFreezeTop?: (top: number | null) => void
+  toolbarActions?: React.ReactNode
   onAnnotate: () => void
   onShowNotes: () => void
   /** A video opened from a link: its editor tab, in place of Copy and Download. */
@@ -161,7 +154,6 @@ export function NativeChatMediaViewerDock({
   notice?: string | null
 }): React.JSX.Element {
   const t = useTranslate()
-  const dockWrapperRef = useRef<HTMLDivElement>(null)
   const sideStep = !annotating && !step?.blockedReason ? step : null
   const counter = step ? (
     <span className="min-w-9 px-1 text-center text-xs whitespace-nowrap text-media-paper-foreground/85 tabular-nums">
@@ -202,33 +194,12 @@ export function NativeChatMediaViewerDock({
       ? t('components.native-chat.notes.title', 'Notes')
       : t('components.native-chat.notes.annotate', 'Annotate')
 
-  const dockMargin = aboveSheet ? '0.75rem' : '1rem'
-  const followsPicture = notice === undefined
-  const desiredTop = followsPicture
-    ? (frozenTop ?? (pictureBottom !== null ? Math.round(pictureBottom + 16) : null))
-    : null
-  // Dock height is p-1 (0.5rem) + h-7 buttons (1.75rem) + 2px border = 2.25rem + 2px.
-  const dockStyle =
-    desiredTop !== null
-      ? {
-          top: `min(calc(100% - ${dockMargin} - 2.25rem - 2px), ${Math.max(48, desiredTop)}px)`
-        }
-      : undefined
   const zoomClickZoomsIn = panZoom.isFitted || panZoom.zoom < 1 - 1e-3
-  // Taller docks with a notice stay bottom-aligned when the notes sheet shrinks the stage.
-  const lockDockPosition = (): void => {
-    if (frozenTop === null && followsPicture && dockWrapperRef.current) {
-      onFreezeTop?.(dockWrapperRef.current.offsetTop)
-    }
-  }
-
   const dock = (
     <div
-      ref={dockWrapperRef}
-      style={dockStyle}
       className={cn(
-        'pointer-events-none absolute left-1/2 z-20 flex w-full max-w-[calc(100%-1.5rem)] -translate-x-1/2 flex-col items-center gap-1.5',
-        desiredTop === null && (aboveSheet ? 'bottom-3' : 'bottom-4')
+        '@container/dock pointer-events-none absolute left-1/2 z-20 flex w-full max-w-[calc(100%-1.5rem)] -translate-x-1/2 flex-col items-center gap-1.5',
+        aboveSheet ? 'bottom-3' : 'bottom-4'
       )}
     >
       {notice !== undefined ? (
@@ -253,18 +224,7 @@ export function NativeChatMediaViewerDock({
             ? t('components.native-chat.notes.videoControls', 'Video controls')
             : t('components.native-chat.notes.controls', 'Image controls')
         }
-        onPointerEnter={(event) => {
-          if (event.pointerType === 'mouse') {
-            lockDockPosition()
-          }
-        }}
-        onPointerDown={lockDockPosition}
-        onPointerLeave={(event) => {
-          if (event.pointerType === 'mouse') {
-            onFreezeTop?.(null)
-          }
-        }}
-        className="pointer-events-auto flex items-center gap-1 rounded-xl border border-media-surface-border bg-media-surface p-1 shadow-floating backdrop-blur-md"
+        className="pointer-events-auto flex items-center gap-1 rounded-xl border border-media-surface-border bg-media-surface p-1 shadow-floating backdrop-blur-md @max-[22rem]/dock:gap-0.5"
       >
         {step && !sideStep ? (
           <ImagePreviewArrows
@@ -290,7 +250,13 @@ export function NativeChatMediaViewerDock({
           ) : (
             <ZoomOut aria-hidden className="size-3.5" />
           )}
-          <span aria-live="polite" className="min-w-7 text-center tabular-nums">
+          <span
+            aria-live="polite"
+            className={cn(
+              'min-w-7 text-center tabular-nums',
+              step && !sideStep && '@max-[22rem]/dock:sr-only'
+            )}
+          >
             {zoomLabel}
           </span>
         </Button>
@@ -298,6 +264,7 @@ export function NativeChatMediaViewerDock({
           <Button
             type="button"
             aria-label={annotateLabel}
+            aria-keyshortcuts={annotating ? 'Escape' : 'C'}
             aria-pressed={annotating}
             aria-disabled={!canAnnotate}
             title={canAnnotate ? annotateLabel : (annotateReason ?? undefined)}
@@ -308,7 +275,7 @@ export function NativeChatMediaViewerDock({
             <MessageSquare aria-hidden className="size-3.5" />
             <span className="max-[480px]:hidden">{annotateLabel}</span>
             <ShortcutKeyCombo
-              className="max-[480px]:hidden"
+              className="max-[480px]:hidden @max-[26rem]/dock:hidden"
               size="compact"
               keys={[annotating ? 'Esc' : 'C']}
               onFill={annotating}
@@ -335,6 +302,7 @@ export function NativeChatMediaViewerDock({
           onOpenInEditor={onOpenInEditor}
           noteCount={noteCount}
         />
+        {toolbarActions}
       </div>
     </div>
   )
@@ -365,12 +333,10 @@ export function NativeChatMediaNotesHolder({
   return (
     <div
       className={cn(
-        'absolute z-10',
+        'z-10 flex',
         narrow
-          ? 'inset-x-0 bottom-0 flex max-h-[54%] flex-col'
-          : compact
-            ? 'top-12 right-0 flex max-h-[calc(100%-6rem)]'
-            : 'top-12 right-3 flex max-h-[calc(100%-6rem)]'
+          ? 'relative mt-auto max-h-[54%] shrink-0 flex-col'
+          : cn('absolute top-12 max-h-[calc(100%-6rem)]', compact ? 'right-0' : 'right-3')
       )}
     >
       <NativeChatMediaNotesPanel
@@ -386,10 +352,12 @@ export function NativeChatMediaNotesHolder({
 
 /** Reads the image's natural size off screen, so the viewer can lay it out and draw on it. */
 export function NativeChatMediaImageLoader({
+  title,
   src,
   onLoaded,
   onError
 }: {
+  title: string
   src: string
   /** The file is missing or isn't an image: the viewer shows its fallback instead. */
   onError: () => void
@@ -398,7 +366,7 @@ export function NativeChatMediaImageLoader({
   return (
     <img
       src={src}
-      alt=""
+      alt={title}
       className="hidden"
       onError={onError}
       onLoad={(event) => {

@@ -9,7 +9,6 @@ import { basename } from '../../../../lib/path'
 import type { NativeChatBlock } from '../../../../../../shared/native-chat/native-chat-types'
 import { nativeChatCapturedImageIndex } from './native-chat-captured-image'
 import { NativeChatMediaViewer } from '../notes/NativeChatMediaViewer'
-import { nominateNativeChatMediaViewerTile } from '../notes/use-native-chat-media-viewer-focus'
 import {
   nativeChatSentNotesNumberMax,
   type NativeChatNotesSource
@@ -71,8 +70,7 @@ export function NativeChatImageViewer({
   runtimeContext,
   stagedScope,
   opener,
-  notesOffset = 0,
-  startAnnotating = false
+  notesOffset = 0
 }: {
   blocks: readonly ImageRef[]
   /** The image shown; null when closed. */
@@ -87,8 +85,6 @@ export function NativeChatImageViewer({
   opener?: React.RefObject<Element | null>
   /** Marks already drawn into these images when they are sent marked copies; new ones follow. */
   notesOffset?: number
-  /** Opens ready to place notes, as Annotate in the chat's image set asks. */
-  startAnnotating?: boolean
 }): React.JSX.Element {
   const block = index === null ? undefined : blocks[index]
   const sessionId = useNativeChatVisualOwner()?.sessionId
@@ -152,7 +148,6 @@ export function NativeChatImageViewer({
       annotatable={opener !== undefined && !read.external && !stagedNow}
       annotateHidden={stagedNow}
       offset={notesOffset}
-      startAnnotating={startAnnotating}
       onPrevious={step(-1)}
       onNext={step(1)}
       position={index === null ? undefined : { index, count: blocks.length }}
@@ -238,35 +233,21 @@ export function NativeChatImageAttachments({
 }): React.JSX.Element | null {
   const enablePreview = enablePreviewProp ?? runtimeContext !== undefined
   const t = useTranslate()
-  // Opened from the chat's image set by Annotate: the viewer starts ready to place notes.
-  const [annotateOnOpen, setAnnotateOnOpen] = useState(false)
   const [loadedRemoteUrls, setLoadedRemoteUrls] = useState<ReadonlySet<string>>(() => new Set())
   const markRemoteLoaded = (url: string): void => {
     setLoadedRemoteUrls((current) => (current.has(url) ? current : new Set([...current, url])))
   }
-  // The image set can outlive this row (scrolled out of range): only a mounted row takes Annotate.
-  const mounted = useRef(false)
-  useLayoutEffect(() => {
-    mounted.current = true
-    return () => {
-      mounted.current = false
-    }
-  }, [])
   const images = blocks.filter((block) => block.type === 'image-ref')
   const contextOf = useStoredImageContexts(images, runtimeContext, stagedScope)
   const tiles = transcriptImageTiles(images, contextOf, loadedRemoteUrls)
   const { candidates, previews, register, selected, setViewing, viewer } =
     useNativeChatImagePreviews(enablePreview ? tiles : [], true)
-  const viewableImages = candidates.map(({ block }) => block)
-  if (!selected && annotateOnOpen) {
-    setAnnotateOnOpen(false)
-  }
-  // Annotate from the image set acts on the row's images as they are when it is pressed.
-  const latestAllImages = useRef(images)
-  const latestViewableImages = useRef(viewableImages)
+  const notesOffset = nativeChatSentNotesNumberMax(
+    blocks.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join('\n')
+  )
+  const latestCandidates = useRef<readonly ImageRef[]>([])
   useLayoutEffect(() => {
-    latestAllImages.current = images
-    latestViewableImages.current = viewableImages
+    latestCandidates.current = candidates.map(({ block }) => block)
   })
   const group = useRef<HTMLDivElement>(null)
   const messageId = useContext(NativeChatGalleryMessageContext)
@@ -275,10 +256,24 @@ export function NativeChatImageAttachments({
   const shown =
     galleryMessageId && candidates.some(({ key }) => previews.get(key))
       ? candidates.flatMap(({ block, key }) => {
-          const image = galleryAttachment(block, contextOf(block))
-          return image
-            ? [{ block, image: { ...image, validatedSrc: previews.get(key) ?? undefined } }]
-            : []
+          const context = contextOf(block)
+          const image = galleryAttachment(block, context)
+          if (!image) {
+            return []
+          }
+          // A captured image can outlive its row or become ambiguous after a reorder.
+          const notes =
+            image.source.kind === 'local' && context !== LOCAL_STAGED_IMAGE_CONTEXT
+              ? {
+                  offset: notesOffset,
+                  available: () =>
+                    Boolean(group.current?.isConnected) &&
+                    nativeChatCapturedImageIndex(latestCandidates.current, block) !== -1
+                }
+              : undefined
+          return [
+            { block, image: { ...image, notes, validatedSrc: previews.get(key) ?? undefined } }
+          ]
         })
       : []
   const gallery = useNativeChatGalleryRecord(
@@ -288,19 +283,7 @@ export function NativeChatImageAttachments({
           kind: 'group',
           messageId: galleryMessageId,
           blocks: shown.map(({ block }) => block),
-          images: shown.map(({ image }) => image),
-          annotate: (block) => {
-            const tileAt = nativeChatCapturedImageIndex(latestAllImages.current, block)
-            const at = nativeChatCapturedImageIndex(latestViewableImages.current, block)
-            if (!mounted.current || at === -1 || tileAt === -1) {
-              return false
-            }
-            setAnnotateOnOpen(true)
-            // Esc in the viewer returns to this image's unfiltered tile position.
-            nominateNativeChatMediaViewerTile(group.current, tileAt)
-            setViewing(tileAt, latestAllImages.current)
-            return true
-          }
+          images: shown.map(({ image }) => image)
         }
       : null
   )
@@ -353,10 +336,7 @@ export function NativeChatImageAttachments({
         runtimeContext={contextOf(selected?.block)}
         stagedScope={stagedScope}
         opener={group}
-        startAnnotating={annotateOnOpen}
-        notesOffset={nativeChatSentNotesNumberMax(
-          blocks.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join('\n')
-        )}
+        notesOffset={notesOffset}
       />
     </div>
   )

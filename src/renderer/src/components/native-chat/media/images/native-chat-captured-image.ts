@@ -35,11 +35,9 @@ export function nativeChatFollowedImageIndex(
   return nativeChatCapturedImageIndex(images, block)
 }
 
-/** The message's viewer state: which image is open, followed by identity as the images change, and
- *  what opens one by its place among `from` (the images as they are now, by default). */
 export function useNativeChatFollowedImage(
   images: readonly ImageRef[]
-): [number | null, (index: number | null, from?: readonly ImageRef[]) => void] {
+): [number | null, (index: number | null) => void] {
   const [viewed, setViewed] = useState<{ block: ImageRef; index: number } | null>(null)
   const followed = viewed ? nativeChatFollowedImageIndex(images, viewed.block, viewed.index) : -1
   // Where it moved is where it is from now on: the next change is followed from there.
@@ -50,8 +48,8 @@ export function useNativeChatFollowedImage(
       setViewed(block ? { block, index: followed } : null)
     }
   }, [followed, images, moved])
-  const setViewing = (index: number | null, from: readonly ImageRef[] = images): void => {
-    const block = index === null ? undefined : from[index]
+  const setViewing = (index: number | null): void => {
+    const block = index === null ? undefined : images[index]
     setViewed(block && index !== null ? { block, index } : null)
   }
   return [followed === -1 ? null : followed, setViewing]

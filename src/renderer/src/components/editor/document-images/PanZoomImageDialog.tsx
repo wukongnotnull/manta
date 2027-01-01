@@ -16,12 +16,10 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
-import { cn } from '@/lib/class-names'
 import {
   clipboardImageCopyErrorDescription,
   imageCopyFailedMessage
 } from '@/lib/clipboard/images/clipboard-image-copy'
-import { ImagePreviewArrows } from '../viewer-viewport/ImagePreviewArrows'
 import { IMAGE_VIEWER_ZOOM_STEP } from '../viewer-viewport/image-viewer-zoom'
 import { imageClipboardPngDataUrl } from './image-png-export'
 import type { PanZoomSize } from '../../../../../shared/document-preview/pan-zoom-view'
@@ -48,7 +46,6 @@ type PanZoomImageDialogProps = Omit<
   /** Shown over the image from when it has a source until it loads or fails, e.g. while a remote
    *  image downloads; the image stays mounted underneath so it can load. */
   loadingFallback?: React.ReactNode
-  toolbarActions?: React.ReactNode
   /** In a set of images: steps back or on, by the buttons or ← and →. Null at that end; both
    *  omitted for a lone image, which shows no arrows. */
   onPrevious?: (() => void) | null
@@ -57,15 +54,6 @@ type PanZoomImageDialogProps = Omit<
   imageKey?: string
   /** The set’s position in the toolbar. */
   stepStatus?: React.ReactNode
-  /** Stays mounted while images change, e.g. a live region that announces each step. */
-  liveContent?: React.ReactNode
-  /** Steps across a chat's images: keeps room for the title and wraps toolbar controls on narrow windows. */
-  gallery?: boolean
-  canCopy?: boolean
-  /** The image failed to load or decode; it shows `fallback` from then on. */
-  onImageError?: () => void
-  /** The shown image finished loading, e.g. to offer Copy only once it is on screen. */
-  onImageLoad?: () => void
 }
 
 export async function copyImageAsPng(
@@ -114,16 +102,10 @@ export function PanZoomImageDialog({
   background,
   fallback,
   loadingFallback,
-  toolbarActions,
   onPrevious,
   onNext,
   imageKey,
   stepStatus,
-  liveContent,
-  gallery = false,
-  canCopy = true,
-  onImageError,
-  onImageLoad,
   onCloseAutoFocus,
   onKeyDown,
   busy,
@@ -194,21 +176,12 @@ export function PanZoomImageDialog({
           background={background}
           fallback={fallback}
           loadingFallback={loadingFallback}
-          toolbarActions={toolbarActions}
           onPrevious={onPrevious}
           onNext={onNext}
           stepStatus={stepStatus}
-          gallery={gallery}
-          canCopy={canCopy}
-          onImageError={onImageError}
-          onImageLoad={onImageLoad}
           onClose={close}
           closeOnBackdrop={!busy}
         />
-        {gallery && (onPrevious || onNext) ? (
-          <ImagePreviewArrows onPrevious={onPrevious} onNext={onNext} />
-        ) : null}
-        {liveContent}
       </DialogContent>
     </Dialog>
   )
@@ -222,14 +195,9 @@ function PanZoomImageCanvas({
   background,
   fallback,
   loadingFallback,
-  toolbarActions,
   onPrevious,
   onNext,
   stepStatus,
-  gallery,
-  canCopy,
-  onImageError,
-  onImageLoad,
   onClose,
   closeOnBackdrop
 }: Pick<
@@ -241,14 +209,9 @@ function PanZoomImageCanvas({
   | 'background'
   | 'fallback'
   | 'loadingFallback'
-  | 'toolbarActions'
   | 'onPrevious'
   | 'onNext'
   | 'stepStatus'
-  | 'gallery'
-  | 'canCopy'
-  | 'onImageError'
-  | 'onImageLoad'
 > & { onClose: () => void; closeOnBackdrop: boolean }): React.JSX.Element {
   const t = useTranslate()
   const hasSteps = onPrevious !== undefined || onNext !== undefined
@@ -287,13 +250,11 @@ function PanZoomImageCanvas({
           }
           if (imageSrc) {
             setSettledSrc(imageSrc)
-            onImageLoad?.()
           }
         }}
         onError={() => {
           setSettledSrc(imageSrc)
           setFailedSrc(imageSrc)
-          onImageError?.()
         }}
       />
       {loading ? (
@@ -304,27 +265,18 @@ function PanZoomImageCanvas({
       {/* These dialogs can open outside the app tooltip provider. */}
       <TooltipProvider>
         {/* Below the titlebar, clear of native window controls. */}
-        <div
-          className={cn(
-            'pointer-events-none absolute inset-x-3 top-12 flex items-start gap-3',
-            // Narrow windows move the toolbar under the title rather than squeeze the name away.
-            gallery && 'flex-wrap justify-end'
-          )}
-        >
+        <div className="pointer-events-none absolute inset-x-3 top-12 flex items-start gap-3">
           {showTitle ? (
             <span
               aria-hidden
               // A hit target, so a click on the title never reaches the canvas and closes it.
-              className={cn(
-                'pointer-events-auto truncate rounded-md border border-border bg-background px-2 py-1 text-sm text-foreground shadow-xs',
-                gallery ? 'mr-auto min-w-[10ch]' : 'min-w-0'
-              )}
+              className="pointer-events-auto min-w-0 truncate rounded-md border border-border bg-background px-2 py-1 text-sm text-foreground shadow-xs"
             >
               {title}
             </span>
           ) : null}
           <div className="pointer-events-auto ml-auto flex shrink-0 items-center gap-0.5 rounded-md border border-border bg-background p-0.5 shadow-xs">
-            {hasSteps && !gallery ? (
+            {hasSteps ? (
               <>
                 <ToolbarButton
                   label={t('auto.components.editor.PanZoomImageDialog.previous', 'Previous image')}
@@ -373,14 +325,13 @@ function PanZoomImageCanvas({
             </ToolbarButton>
             <ToolbarButton
               label={t('auto.components.editor.PanZoomImageDialog.copyPng', 'Copy as PNG')}
-              disabled={!canCopy || !imageSrc || !content}
+              disabled={!imageSrc || !content}
               onClick={() =>
-                canCopy && imageSrc && content && void copyImageAsPng(imageSrc, content, background)
+                imageSrc && content && void copyImageAsPng(imageSrc, content, background)
               }
             >
               <Copy />
             </ToolbarButton>
-            {toolbarActions}
             <ToolbarButton
               label={t('auto.components.editor.PanZoomImageDialog.close', 'Close')}
               onClick={onClose}

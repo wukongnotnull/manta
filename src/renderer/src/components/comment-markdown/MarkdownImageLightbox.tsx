@@ -18,10 +18,7 @@ type ExpandableMarkdownImageProps = {
   triggerAttributes?: Record<`data-${string}`, string | undefined>
   triggerRef?: React.Ref<HTMLButtonElement>
   triggerStyle?: React.CSSProperties
-  dialogProps?: Omit<
-    React.ComponentProps<typeof PanZoomImageDialog>,
-    'open' | 'onOpenChange' | 'src' | 'title' | 'showTitle'
-  >
+  renderDialog?: (open: boolean, onOpenChange: (next: boolean) => void) => React.ReactNode
 }
 
 /** Delegate lightbox focus, Escape and focus restoration to the shared pan/zoom dialog. */
@@ -40,7 +37,7 @@ export function ExpandableMarkdownImage({
   triggerAttributes,
   triggerRef,
   triggerStyle,
-  dialogProps
+  renderDialog
 }: ExpandableMarkdownImageProps): React.JSX.Element {
   const t = useTranslate()
   const [internalOpen, setInternalOpen] = React.useState(false)
@@ -90,14 +87,11 @@ export function ExpandableMarkdownImage({
           <span className="text-sm text-muted-foreground">{label}</span>
         )}
       </button>
-      <PanZoomImageDialog
-        {...dialogProps}
-        open={open}
-        onOpenChange={setOpen}
-        src={src}
-        title={label}
-        showTitle
-      />
+      {renderDialog ? (
+        renderDialog(open, setOpen)
+      ) : (
+        <PanZoomImageDialog open={open} onOpenChange={setOpen} src={src} title={label} showTitle />
+      )}
     </>
   )
 }

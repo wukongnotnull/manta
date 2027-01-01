@@ -1,6 +1,5 @@
 import { FileText } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -39,16 +38,17 @@ export function NativeChatImageActionsMenu({
     : t('components.native-chat.imagePreview.linkActions', 'Link actions')
   return (
     <DropdownMenu open={open} onOpenChange={onOpenChange} modal={false}>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <DropdownMenuTrigger asChild>
-            <Button type="button" variant="ghost" size="icon-sm" aria-label={label}>
-              <FileText />
-            </Button>
-          </DropdownMenuTrigger>
-        </TooltipTrigger>
-        <TooltipContent side="bottom">{label}</TooltipContent>
-      </Tooltip>
+      <DropdownMenuTrigger asChild>
+        <Button
+          type="button"
+          variant="media-dock-ghost"
+          size="icon-toolbar"
+          aria-label={label}
+          title={label}
+        >
+          <FileText className="size-3.5" />
+        </Button>
+      </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
         onCloseAutoFocus={(event) => {

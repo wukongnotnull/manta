@@ -26,6 +26,7 @@ import {
 } from './native-chat-markdown-image-owner'
 import { nativeChatLinkActions } from '../../links/actions/native-chat-link-target-actions'
 import { useNativeChatImageOriginal } from './native-chat-image-original'
+import { NativeChatMediaViewer } from '../notes/NativeChatMediaViewer'
 import { NativeChatImageActionsMenu } from './NativeChatImageActionsMenu'
 import {
   NativeChatGalleryMessageContext,
@@ -326,28 +327,42 @@ function NativeChatMarkdownImagePreview({ src, alt }: MarkdownImageProps): React
           }
         }
       }}
-      dialogProps={{
-        fallback,
-        canCopy: Boolean(copySrc),
-        onCloseAutoFocus: (event) => {
-          if (handingOff.current) {
-            event.preventDefault()
+      renderDialog={(show, onOpenChange) => (
+        <NativeChatMediaViewer
+          open={show}
+          onOpenChange={onOpenChange}
+          title={title}
+          source={{ url: src }}
+          opener={triggerRef}
+          src={copySrc ?? null}
+          validatedSrc={displaySrc}
+          validatedPreviewSrc={displaySrc}
+          imageFailed={!displaySrc}
+          copySrc={copyableNativeChatImageSrc(copySrc)}
+          annotatable={false}
+          annotateHidden
+          fallback={fallback}
+          onCloseAutoFocus={(event) => {
+            if (handingOff.current) {
+              event.preventDefault()
+            }
+          }}
+          onInteractOutside={keepPreviewOpenForChatMenu}
+          toolbarActions={
+            canOfferActions ? (
+              <NativeChatImageActionsMenu
+                href={imageHref}
+                fileLinkContext={fileLinkContext}
+                isFile={Boolean(target)}
+                open={menuOpen}
+                onOpenChange={setMenuOpen}
+                onRun={runAction}
+                restoresFocus={() => !handingOff.current && open}
+              />
+            ) : null
           }
-        },
-        onInteractOutside: keepPreviewOpenForChatMenu,
-        ...copyAttributes,
-        toolbarActions: canOfferActions ? (
-          <NativeChatImageActionsMenu
-            href={imageHref}
-            fileLinkContext={fileLinkContext}
-            isFile={Boolean(target)}
-            open={menuOpen}
-            onOpenChange={setMenuOpen}
-            onRun={runAction}
-            restoresFocus={() => !handingOff.current && open}
-          />
-        ) : null
-      }}
+        />
+      )}
     />
   )
 }

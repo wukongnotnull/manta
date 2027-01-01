@@ -64,9 +64,11 @@ export function handleNativeChatMediaViewportKey(
   event: React.KeyboardEvent<HTMLDivElement>,
   {
     panZoom,
+    stepping,
     annotating,
     onPlace
   }: {
+    stepping?: boolean
     panZoom: Pick<PanZoomViewport, 'zoomBy' | 'fit' | 'isFitted' | 'canZoomIn' | 'canZoomOut'>
     annotating: boolean
     onPlace: (mark: NativeChatNoteMark) => void
@@ -77,6 +79,9 @@ export function handleNativeChatMediaViewportKey(
     return false
   }
   const arrow = ARROWS[event.key]
+  if (stepping && arrow?.[0] && !event.shiftKey) {
+    return false
+  }
   if (arrow && !panZoom.isFitted) {
     const step = event.shiftKey ? PAN_STEP_PX * LARGE_PAN_STEPS : PAN_STEP_PX
     // The viewport's own wheel handling pans and keeps the image in bounds.
@@ -175,7 +180,11 @@ export function handleNativeChatMediaDialogKey(
   const typing =
     event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLInputElement
   // A control inside already acted on this key (the playback bar's Space): acting again would undo it.
-  if (typing || event.defaultPrevented) {
+  if (
+    typing ||
+    event.defaultPrevented ||
+    (event.target instanceof Element && event.target.closest('[role="menu"],[role="listbox"]'))
+  ) {
     return
   }
   // Space plays or pauses, except on a button, where it presses that button instead.

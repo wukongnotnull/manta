@@ -14,13 +14,18 @@ export type NativeChatMediaViewerProps = {
   imageKey?: string
   imageFailed?: boolean
   onRetryImage?: () => void
-  onImageRejected?: () => void
+  onImageRejected?: (reason: 'decode' | 'unavailable') => void
   title: string
   source: NativeChatNotesSource
   opener: React.RefObject<Element | null>
   initialNotes?: readonly NativeChatMediaNote[]
   offset?: number
   fallback?: React.ReactNode
+  loadingFallback?: React.ReactNode
+  toolbarActions?: React.ReactNode
+  gallery?: { descriptionId: string; liveContent: React.ReactNode }
+  onCloseAutoFocus?: (event: Event) => void
+  beforeAnnotate?: () => boolean
   annotatable?: boolean
   annotateHidden?: boolean
   startAnnotating?: boolean

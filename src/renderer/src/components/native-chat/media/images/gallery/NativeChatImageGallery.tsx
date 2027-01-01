@@ -94,11 +94,11 @@ export function NativeChatImageGallery({
   const fence = owner ? galleryFence(owner) : null
   const [records] = useState(() => new WeakMap<Element, NativeChatGalleryRecord>())
   const [session, setSession] = useState<GallerySession | null>(null)
-  const latest = useRef({ fence, owner, slots })
+  const latest = useRef({ fence, owner, slots, session })
   const notice = useRef<string | number | undefined>(undefined)
 
   useLayoutEffect(() => {
-    latest.current = { fence, owner, slots }
+    latest.current = { fence, owner, slots, session }
   })
 
   const controller = useMemo<NativeChatGalleryController>(
@@ -244,9 +244,15 @@ export function NativeChatImageGallery({
           onBlocked={() => step(session.direction ?? 'next', true)}
           onClose={close}
           onCloseAutoFocus={(event) => {
+            // Radix restores focus after unmount, once the close reason has been committed.
+            const closed = latest.current.session
+            if (!closed || closed.open) {
+              event.preventDefault()
+              return
+            }
             if (!event.defaultPrevented) {
               event.preventDefault()
-              restoreFocus(session)
+              restoreFocus(closed)
             }
             setSession(null)
           }}

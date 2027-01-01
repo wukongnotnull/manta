@@ -45,7 +45,8 @@ export function NativeChatMediaViewerPicture({
   imageLoadedSrc,
   onImageLoaded,
   onImageError,
-  fallback
+  fallback,
+  loadingFallback
 }: {
   kind: 'image' | 'video'
   src: string | null
@@ -75,11 +76,13 @@ export function NativeChatMediaViewerPicture({
   onImageLoaded: (loaded: NativeChatMediaLoaded & { src: string }) => void
   onImageError: () => void
   fallback?: React.ReactNode
+  loadingFallback?: React.ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
   const isVideo = kind === 'video'
   const shown = isVideo ? (broken ? null : src) : imageLoadedSrc
   const laidOut = Boolean(shown && view)
+  const loading = !shown && (!src || /^https?:/i.test(src)) ? loadingFallback : undefined
   const style: React.CSSProperties = view
     ? {
         width: view.size.width * view.scale,
@@ -133,6 +136,7 @@ export function NativeChatMediaViewerPicture({
       {!isVideo && src && imageLoadedSrc !== src && !broken ? (
         <NativeChatMediaImageLoader
           key={src}
+          title={title}
           src={src}
           onLoaded={({ size, image }) =>
             onImageLoaded({ src, size, frame: async () => ({ image, ...size }) })
@@ -140,7 +144,7 @@ export function NativeChatMediaViewerPicture({
           onError={onImageError}
         />
       ) : null}
-      {!laidOut && (isVideo || !src || broken) ? (
+      {!laidOut && (isVideo || !src || broken || loading) ? (
         <div className="flex size-full items-center justify-center">
           {isVideo && broken ? (
             <span className="text-sm text-media-canvas-foreground">
@@ -150,7 +154,7 @@ export function NativeChatMediaViewerPicture({
               )}
             </span>
           ) : (
-            fallback
+            (loading ?? fallback)
           )}
         </div>
       ) : null}

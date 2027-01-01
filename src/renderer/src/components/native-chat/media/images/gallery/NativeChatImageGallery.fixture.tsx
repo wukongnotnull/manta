@@ -74,10 +74,12 @@ async function settle(): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, 300))
 }
 
-async function open(name: string): Promise<void> {
+async function open(name: string, expectedGroups = ACROSS.length): Promise<void> {
   const deadline = performance.now() + 5000
   let button = document.querySelector<HTMLButtonElement>(`button[aria-label$="${name}"]`)
-  while (!button && performance.now() < deadline) {
+  const ready = () =>
+    document.querySelectorAll('[data-native-chat-gallery-item]').length >= expectedGroups
+  while ((!button || !ready()) && performance.now() < deadline) {
     await new Promise((resolve) => setTimeout(resolve, 50))
     button = document.querySelector<HTMLButtonElement>(`button[aria-label$="${name}"]`)
   }
@@ -101,11 +103,34 @@ function opened(width: number, layout: Layout, name: string) {
     width,
     render: () => <Chat {...layout} />,
     interact: async () => {
-      await open(name)
+      await open(name, layout.messages.length)
       await settle()
     }
   })
 }
+
+export const localImage = defineFixture({
+  width: 1280,
+  setup: () => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 1440
+    canvas.height = 960
+    const ctx = canvas.getContext('2d')!
+    ctx.fillStyle = COLORS[1]
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+    ctx.font = '112px sans-serif'
+    ctx.fillStyle = 'white'
+    ctx.textAlign = 'center'
+    ctx.fillText('image 2', 720, 510)
+    const content = canvas.toDataURL().split(',')[1]
+    window.api.fs.readFile = async () => ({ isBinary: true, mimeType: 'image/png', content })
+  },
+  render: () => <Chat messages={ACROSS} local={1} />,
+  interact: async () => {
+    await open('local-step-2.png')
+    await settle()
+  }
+})
 
 export const middle360 = opened(360, { messages: ACROSS }, 'step-2.png')
 export const middle640 = opened(640, { messages: ACROSS }, 'step-2.png')
