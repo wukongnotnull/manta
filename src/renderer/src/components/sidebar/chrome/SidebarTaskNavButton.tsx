@@ -195,7 +195,10 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
           <span className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1 can-hover:pointer-events-none can-hover:opacity-0 can-hover:group-hover:pointer-events-auto can-hover:group-hover:opacity-100 can-hover:group-focus-within:pointer-events-auto can-hover:group-focus-within:opacity-100">
             {getSourceOptions()
               .filter(
-                ({ id }) => id !== resolvedDefaultTaskSource && visibleTaskProviders.includes(id)
+                ({ id }) =>
+                  id !== 'jira' &&
+                  id !== resolvedDefaultTaskSource &&
+                  visibleTaskProviders.includes(id)
               )
               .map(({ id, Icon, label }) => (
                 <TaskProviderShortcut
