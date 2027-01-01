@@ -7654,14 +7654,6 @@
       },
       "status": {
         "bar": {
-          "PortsStatusSegment": {
-            "portsAria_few": "Порты, {{count}} порта рабочего пространства",
-            "portsAria_many": "Порты, {{count}} портов рабочего пространства",
-            "portsTooltipWithExternal_few": "Порты — {{count}} порта рабочего пространства · внешних: {{externalCount}}",
-            "portsTooltipWithExternal_many": "Порты — {{count}} портов рабочего пространства · внешних: {{externalCount}}",
-            "portsTooltip_few": "Порты — {{count}} порта рабочего пространства",
-            "portsTooltip_many": "Порты — {{count}} портов рабочего пространства"
-          },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "Отмена",
             "67c4ecda49": "Принудительно завершает этот терминал. Все несохранённые данные панели будут потеряны. Это действие нельзя отменить.",
@@ -7700,11 +7692,7 @@
             "59b553e2aa": "Отключить",
             "bf07aee59e": "Не удалось отключиться",
             "2c29e2de68": "Не удалось подключиться",
-            "runtime_connect_unavailable": "Удалённый сервер недоступен",
-            "moreSshHostMatches_few": "Ещё {{count}} совпадения. Продолжайте ввод, чтобы сузить поиск.",
-            "moreSshHostMatches_many": "Ещё {{count}} совпадений. Продолжайте ввод, чтобы сузить поиск.",
-            "moreSshHosts_few": "Найти среди ещё {{count}} SSH-серверов…",
-            "moreSshHosts_many": "Найти среди ещё {{count}} SSH-серверов…"
+            "runtime_connect_unavailable": "Удалённый сервер недоступен"
           },
           "StatusBar": {
             "75ded02687": "Управление учётными записями…",
@@ -21890,11 +21878,7 @@
             "unverifiable": "Давно не было обновлений",
             "unconfirmed": "Не удалось подтвердить",
             "permission": "Требует внимания"
-          },
-          "threadListOptionsActiveFilters_few": "Параметры списка обсуждений ({{count}} активных фильтра)",
-          "threadListOptionsActiveFilters_many": "Параметры списка обсуждений ({{count}} активных фильтров)",
-          "activityOptionsFilterCount_few": "Параметры событий ({{count}} фильтра)",
-          "activityOptionsFilterCount_many": "Параметры событий ({{count}} фильтров)"
+          }
         },
         "clearCompleted": {
           "undo": "Отменить действие",
@@ -21914,13 +21898,7 @@
           "unreadCount_many": "Непрочитанных: {{count}}"
         },
         "ActivityThreadContextMenu": {
-          "copyPath": "Копировать путь",
-          "markManyRead_few": "Отметить агентов прочитанными: {{count}}",
-          "markManyRead_many": "Отметить агентов прочитанными: {{count}}",
-          "markManyUnread_few": "Отметить агентов непрочитанными: {{count}}",
-          "markManyUnread_many": "Отметить агентов непрочитанными: {{count}}",
-          "clearMany_few": "Убрать агентов из списка: {{count}}",
-          "clearMany_many": "Убрать агентов из списка: {{count}}"
+          "copyPath": "Копировать путь"
         }
       },
       "confirmation": {

@@ -7048,11 +7048,6 @@
       },
       "status": {
         "bar": {
-          "PortsStatusSegment": {
-            "portsAria_many": "Ports, {{count}} ports de l’espace de travail",
-            "portsTooltipWithExternal_many": "Ports — {{count}} ports de l’espace de travail · externes : {{externalCount}}",
-            "portsTooltip_many": "Ports — {{count}} ports de l’espace de travail"
-          },
           "ResourceUsageStatusSegment": {
             "946d9f94d0": "Annuler",
             "67c4ecda49": "Force la fermeture de ce terminal. Tout travail non enregistré dans le volet est perdu. Action irréversible.",
@@ -7091,9 +7086,7 @@
             "59b553e2aa": "Déconnecter",
             "bf07aee59e": "Échec de la déconnexion",
             "2c29e2de68": "Échec de la connexion",
-            "runtime_connect_unavailable": "Hôte distant injoignable",
-            "moreSshHostMatches_many": "{{count}} autres résultats. Continuez à taper pour affiner.",
-            "moreSshHosts_many": "Chercher parmi {{count}} autres hôtes SSH…"
+            "runtime_connect_unavailable": "Hôte distant injoignable"
           },
           "StatusBar": {
             "75ded02687": "Gérer les comptes…",
@@ -21073,9 +21066,7 @@
             "unverifiable": "Aucune mise à jour récente",
             "unconfirmed": "Impossible de confirmer",
             "permission": "A besoin d'attention"
-          },
-          "threadListOptionsActiveFilters_many": "Options de la liste des fils ({{count}} filtres actifs)",
-          "activityOptionsFilterCount_many": "Options d’activité ({{count}} filtres)"
+          }
         },
         "ActivityTitlebarControls": {
           "unreadCount_one": "{{count}} non lu",
@@ -21093,10 +21084,7 @@
           "standaloneTerminal": "Terminal autonome"
         },
         "ActivityThreadContextMenu": {
-          "copyPath": "Copier le chemin",
-          "markManyRead_many": "Marquer {{count}} agents comme lus",
-          "markManyUnread_many": "Marquer {{count}} agents comme non lus",
-          "clearMany_many": "Retirer {{count}} agents de la liste"
+          "copyPath": "Copier le chemin"
         }
       },
       "confirmation": {
