@@ -6,7 +6,6 @@ export const sidebarNavigation = cva(
     variants: {
       layout: {
         page: 'min-h-[38px] items-center px-2.5',
-        split: 'group items-center gap-0',
         settings: 'min-h-8 items-center px-3 py-1',
         settingsModal: 'min-h-8 items-center gap-2.5 px-2.5 py-1 text-[13px]',
         result: 'items-start px-3 py-1.5'
