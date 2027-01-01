@@ -24293,7 +24293,7 @@
       "worktreeMenu": {
         "baseBranchLabel": "基准分支",
         "cancel": "取消",
-        "carryContext": "新建或切换worktree时携带当前会话上下文",
+        "carryContext": "新建或切换工作树时携带当前会话上下文",
         "copyPath": "复制路径",
         "createAndSwitch": "创建并切换",
         "createImmediate": "立即新建工作树…",
