@@ -14,7 +14,10 @@ import {
   type LocalPathOpenOwner
 } from './local-path-open-guard'
 import { getResolvedExecutionHostIdForWorktree } from '../../workspace/ownership/resolved-worktree-execution-host'
-import type { WorktreeRuntimeOwnerState } from '../../workspace/ownership/worktree-runtime-owner-state'
+import type {
+  WorktreeRuntimeOwnerState,
+  workspaceOwnerKeys
+} from '../../workspace/ownership/worktree-runtime-owner-state'
 import { getConnectionIdFromState } from '../../workspace/ownership/connection-owner-resolution'
 import type { AppState } from '@/store/types'
 
@@ -51,7 +54,7 @@ export function getWorkspaceFileRevealOwner(
 
 /** Owner of an open editor file, as the editor header resolves it for Reveal and Copy Path. */
 export function getOpenFileRevealOwner(
-  state: AppState,
+  state: Pick<AppState, (typeof workspaceOwnerKeys)[number]>,
   file: {
     worktreeId: string
     externalSshTargetId?: string | null

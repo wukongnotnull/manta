@@ -1,3 +1,4 @@
+import { SidePanelEmptyState } from '../SidePanelEmptyState'
 import { useEffect, useMemo, useState } from 'react'
 import {
   Check,
@@ -43,16 +44,6 @@ type Listing =
       compare: GitBranchCompareSummary | null
     }
   | { status: 'error'; message: string }
-
-function Empty({ title, body }: { title: string; body?: string }): React.JSX.Element {
-  return (
-    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
-      <GitCompare className="mb-1.5 size-5 text-chat-hint" />
-      <div className="text-sm font-medium text-chat-foreground-strong">{title}</div>
-      {body ? <p className="m-0 max-w-60 text-xs leading-relaxed text-chat-hint">{body}</p> : null}
-    </div>
-  )
-}
 
 /** Keeps the shown listing, and the open diffs it feeds, when a poll reports the same changes. */
 function nextListing(
@@ -185,7 +176,8 @@ export function NativeChatSidePanelChanges({
 
   if (!target) {
     return (
-      <Empty
+      <SidePanelEmptyState
+        icon={GitCompare}
         title={t('components.native-chat.sidePanel.noWorkspaceTitle', 'No workspace folder')}
         body={t(
           'components.native-chat.sidePanel.changesNoWorkspaceBody',
@@ -196,7 +188,8 @@ export function NativeChatSidePanelChanges({
   }
   if (isFolder) {
     return (
-      <Empty
+      <SidePanelEmptyState
+        icon={GitCompare}
         title={t('components.native-chat.sidePanel.notGitTitle', 'Not a Git repository')}
         body={t(
           'components.native-chat.sidePanel.notGitBody',
@@ -326,7 +319,10 @@ export function NativeChatSidePanelChanges({
             )}
         </p>
       ) : changes.length === 0 ? (
-        <Empty title={t('components.native-chat.sidePanel.noChanges', 'No changes')} />
+        <SidePanelEmptyState
+          icon={GitCompare}
+          title={t('components.native-chat.sidePanel.noChanges', 'No changes')}
+        />
       ) : (
         <div className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto">
           {changes.map((change) => (

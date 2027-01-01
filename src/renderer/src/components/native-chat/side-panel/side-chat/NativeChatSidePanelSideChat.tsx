@@ -1,3 +1,4 @@
+import { SidePanelEmptyState } from '../SidePanelEmptyState'
 import { NativeChatPromptEditor } from '../../composer/editor/NativeChatPromptEditor'
 import {
   writeNativeChatComposerText,
@@ -47,16 +48,6 @@ import {
 } from './native-chat-side-chat-links'
 
 const NativeChatView = lazy(() => import('../../NativeChatView'))
-
-function SideChatEmpty({ title, body }: { title: string; body?: string }): React.JSX.Element {
-  return (
-    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
-      <MessageCircle className="mb-1.5 size-5 text-chat-hint" />
-      <div className="text-sm font-medium text-chat-foreground-strong">{title}</div>
-      {body ? <p className="m-0 max-w-64 text-xs leading-relaxed text-chat-hint">{body}</p> : null}
-    </div>
-  )
-}
 
 /** Before the first question: the fork doesn't exist yet, so its composer stands in here. */
 function SideChatStart({ source }: { source: NativeChatSideChatSource }): React.JSX.Element {
@@ -109,7 +100,9 @@ function SideChatStart({ source }: { source: NativeChatSideChatSource }): React.
   const hint = error ?? unavailable
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <SideChatEmpty
+      <SidePanelEmptyState
+        icon={MessageCircle}
+        wide
         title={t('components.native-chat.sidePanel.sideChatEmptyTitle', 'Ask a quick question')}
         body={t(
           'components.native-chat.sidePanel.sideChatEmptyBody',
@@ -253,7 +246,9 @@ export function NativeChatSidePanelSideChat({ visible }: { visible: boolean }): 
   )
   if (!source) {
     return (
-      <SideChatEmpty
+      <SidePanelEmptyState
+        icon={MessageCircle}
+        wide
         title={t('components.native-chat.sidePanel.sideChat', 'Side chat')}
         body={t(
           'components.native-chat.sidePanel.sideChatNoSource',
@@ -291,7 +286,9 @@ export function NativeChatSidePanelSideChat({ visible }: { visible: boolean }): 
         </Tooltip>
       </div>
       {shownInPane ? (
-        <SideChatEmpty
+        <SidePanelEmptyState
+          icon={MessageCircle}
+          wide
           title={t('components.native-chat.sidePanel.sideChat', 'Side chat')}
           body={t(
             'components.native-chat.sidePanel.sideChatInPane',

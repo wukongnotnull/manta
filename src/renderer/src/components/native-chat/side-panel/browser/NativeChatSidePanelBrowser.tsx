@@ -1,3 +1,4 @@
+import { SidePanelEmptyState } from '../SidePanelEmptyState'
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { Globe } from '@phosphor-icons/react'
 import BrowserPane from '@/components/browser-pane/assemble-chrome/browser-workspace-pane'
@@ -16,16 +17,6 @@ import {
 } from './native-chat-side-panel-browser'
 import { NativeChatViewTabContext } from '../../pane/ownership/native-chat-view-memory'
 import { DRAFT_EMBEDDED_OWNER_SESSION_KEY } from '../../../../../../shared/native-chat/embedded-owner-session-key'
-
-function BrowserEmpty({ title, body }: { title: string; body?: string }): React.JSX.Element {
-  return (
-    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
-      <Globe className="mb-1.5 size-5 text-chat-hint" />
-      <div className="text-sm font-medium text-chat-foreground-strong">{title}</div>
-      {body ? <p className="m-0 max-w-60 text-xs leading-relaxed text-chat-hint">{body}</p> : null}
-    </div>
-  )
-}
 
 function EmbeddedBrowserWorkspace({
   browserTab,
@@ -104,7 +95,8 @@ function EmbeddedBrowserHost({
 
   if (!browserTab) {
     return createError && visible ? (
-      <BrowserEmpty
+      <SidePanelEmptyState
+        icon={Globe}
         title={t('components.native-chat.sidePanel.browser', 'Browser')}
         body={createError}
       />
@@ -200,7 +192,8 @@ export function NativeChatSidePanelBrowser({
         />
       ))}
       {worktreeId ? null : (
-        <BrowserEmpty
+        <SidePanelEmptyState
+          icon={Globe}
           title={t('components.native-chat.sidePanel.noWorkspaceTitle', 'No workspace folder')}
         />
       )}

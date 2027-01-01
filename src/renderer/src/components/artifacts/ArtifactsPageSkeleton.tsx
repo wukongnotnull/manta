@@ -1,9 +1,6 @@
+import { SkeletonBar } from '@/components/ui/SkeletonBar'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
-
-function SkeletonBar({ className }: { className?: string }): React.JSX.Element {
-  return <div className={cn('animate-pulse rounded bg-muted/60', className)} />
-}
 
 const CARD_SKELETONS = [
   { id: 'card-1', name: 'w-36', detail: 'w-28' },

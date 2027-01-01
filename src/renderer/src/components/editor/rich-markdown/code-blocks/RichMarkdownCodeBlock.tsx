@@ -1,22 +1,14 @@
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore
-} from 'react'
+import React, { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 import type { Editor } from '@tiptap/core'
 import { NodeViewContent, NodeViewWrapper } from '@tiptap/react'
 import type { NodeViewProps } from '@tiptap/react'
-import { Copy, Check } from '@phosphor-icons/react'
+import { MarkdownCodeCopyButton } from '../../markdown/MarkdownCodeCopyButton'
 import MermaidBlock from '../../diagrams/MermaidBlock'
 import { useMermaidDiagramExpand } from '../../diagrams/use-mermaid-diagram-expand'
 import { DocumentMarkdownImageCarousel } from '../../document-images/MarkdownImageCarousel'
 import { resolveDocumentCarouselSrc } from '../../document-images/markdown-image-carousel-export'
 import { useTranslate } from '@/i18n/use-translate'
-import { toCodeClipboardText } from '@/lib/clipboard/clipboard-line-endings'
 import { recomputeOn } from '@/lib/recompute-on'
 import {
   isMarkdownCarouselLanguage,
@@ -85,33 +77,12 @@ export function RichMarkdownCodeBlock({
 }: NodeViewProps): React.JSX.Element {
   const t = useTranslate()
   const language = (node.attrs.language as string) || ''
-  const [copied, setCopied] = useState(false)
   // ProseMirror mounts every node view; defer full language options so large documents avoid per-block DOM cost on each keystroke.
   const [languageListMounted, setLanguageListMounted] = useState(false)
-  const copiedResetTimerRef = useRef<number | null>(null)
-  // Clipboard IPC may settle after unmount; do not start an orphan reset timer.
-  const isMountedRef = useRef(false)
   const expandMermaidDiagram = useMermaidDiagramExpand()
 
   const isMermaid = language === 'mermaid'
   const isCarousel = isMarkdownCarouselLanguage(language)
-
-  const clearCopiedResetTimer = useCallback((): void => {
-    if (copiedResetTimerRef.current !== null) {
-      window.clearTimeout(copiedResetTimerRef.current)
-      copiedResetTimerRef.current = null
-    }
-  }, [])
-
-  const setCopyButtonRef = useCallback(
-    (node: HTMLButtonElement | null) => {
-      isMountedRef.current = node !== null
-      if (node === null) {
-        clearCopiedResetTimer()
-      }
-    },
-    [clearCopiedResetTimer]
-  )
 
   const mountLanguageList = useCallback(() => {
     if (languageListMounted) {
@@ -126,29 +97,6 @@ export function RichMarkdownCodeBlock({
       updateAttributes({ language: e.target.value })
     },
     [updateAttributes]
-  )
-
-  const handleCopy = useCallback(
-    (e: React.MouseEvent) => {
-      e.stopPropagation()
-      void window.api.ui
-        .writeClipboardText(toCodeClipboardText(node.textContent))
-        .then(() => {
-          if (!isMountedRef.current) {
-            return
-          }
-          clearCopiedResetTimer()
-          setCopied(true)
-          copiedResetTimerRef.current = window.setTimeout(() => {
-            copiedResetTimerRef.current = null
-            setCopied(false)
-          }, 1500)
-        })
-        .catch(() => {
-          // Clipboard permission failures must not disrupt editing.
-        })
-    },
-    [clearCopiedResetTimer, node]
   )
 
   return (
@@ -179,26 +127,7 @@ export function RichMarkdownCodeBlock({
           </option>
         ) : null}
       </select>
-      <button
-        ref={setCopyButtonRef}
-        type="button"
-        className="code-block-copy-btn"
-        contentEditable={false}
-        onClick={handleCopy}
-        aria-label={t('auto.components.editor.RichMarkdownCodeBlock.c72beafc0f', 'Copy code')}
-        title={t('auto.components.editor.RichMarkdownCodeBlock.c72beafc0f', 'Copy code')}
-      >
-        {copied ? (
-          <>
-            <Check size={14} />
-            <span className="code-block-copy-label">
-              {t('auto.components.editor.RichMarkdownCodeBlock.232d9ed853', 'Copied')}
-            </span>
-          </>
-        ) : (
-          <Copy size={14} />
-        )}
-      </button>
+      <MarkdownCodeCopyButton inEditor getText={() => node.textContent} />
       <NodeViewContent<'pre'> as="pre" />
       {/* Keep Mermaid and carousel source editable; the rendered view below is read-only output. */}
       {isMermaid && node.textContent.trim() && (

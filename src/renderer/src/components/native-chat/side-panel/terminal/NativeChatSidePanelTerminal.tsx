@@ -1,3 +1,4 @@
+import { SidePanelEmptyState } from '../SidePanelEmptyState'
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { Terminal as TerminalIcon } from '@phosphor-icons/react'
 import TerminalPane from '@/components/terminal-pane/TerminalPane'
@@ -13,32 +14,6 @@ import {
   ensureNativeChatSidePanelTerminal,
   selectNativeChatSidePanelTerminal
 } from './native-chat-side-panel-terminal'
-
-function TerminalEmpty({
-  title,
-  body,
-  restartLabel,
-  onRestart
-}: {
-  title: string
-  body?: string
-  restartLabel?: string
-  onRestart?: () => void
-}): React.JSX.Element {
-  return (
-    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
-      <TerminalIcon className="mb-1.5 size-5 text-chat-hint" />
-      <div className="text-sm font-medium text-chat-foreground-strong">{title}</div>
-      {body ? <p className="m-0 max-w-60 text-xs leading-relaxed text-chat-hint">{body}</p> : null}
-      {restartLabel && onRestart ? (
-        <Button type="button" variant="chat-tool" size="xs" className="mt-2" onClick={onRestart}>
-          {restartLabel}
-        </Button>
-      ) : null}
-    </div>
-  )
-}
-
 function EmbeddedTerminalHost({
   worktreeId,
   ownerTabId,
@@ -77,15 +52,25 @@ function EmbeddedTerminalHost({
   if (!terminalTab) {
     if (closed && visible) {
       return (
-        <TerminalEmpty
+        <SidePanelEmptyState
+          icon={TerminalIcon}
           title={t('components.native-chat.sidePanel.terminalClosed', 'Terminal closed')}
-          restartLabel={t('components.native-chat.sidePanel.restartTerminal', 'Restart terminal')}
-          onRestart={() => setClosed(false)}
-        />
+        >
+          <Button
+            type="button"
+            variant="chat-tool"
+            size="xs"
+            className="mt-2"
+            onClick={() => setClosed(false)}
+          >
+            {t('components.native-chat.sidePanel.restartTerminal', 'Restart terminal')}
+          </Button>
+        </SidePanelEmptyState>
       )
     }
     return createError && visible ? (
-      <TerminalEmpty
+      <SidePanelEmptyState
+        icon={TerminalIcon}
         title={t('components.native-chat.sidePanel.terminal', 'Terminal')}
         body={createError}
       />
@@ -214,7 +199,8 @@ export function NativeChatSidePanelTerminal({
         />
       ))}
       {worktreeId ? null : (
-        <TerminalEmpty
+        <SidePanelEmptyState
+          icon={TerminalIcon}
           title={t('components.native-chat.sidePanel.noWorkspaceTitle', 'No workspace folder')}
         />
       )}

@@ -1,25 +1,18 @@
-import type React from 'react'
 import {
-  ArrowsInLineVertical,
-  Check,
-  Code,
-  Copy,
-  Eye,
-  ListBullets,
-  ListDashes,
-  SpinnerGap as LoaderCircle,
-  PenNib as PenTool,
-  FloppyDisk as Save
-} from '@phosphor-icons/react'
+  SidePanelDocumentActions,
+  SidePanelDocumentPath,
+  SidePanelTreeActions,
+  UnsavedChangesDot
+} from '../SidePanelToolbarControls'
+import type React from 'react'
+import { Code, Eye, PenNib as PenTool } from '@phosphor-icons/react'
 import type { CustomEditorToggleValue } from '@/components/editor/view-mode/EditorViewToggle'
 import {
   customEditorKeyOfToggle,
   customEditorToggleValue
 } from '@/components/editor/view-mode/custom-editor-toggle'
 import type { ActivePluginCustomEditor } from '@/store/plugins/file-editors/plugin-custom-editors'
-import { Button } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/segmented-control'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { basename } from '@/lib/path'
 import {
@@ -29,44 +22,6 @@ import {
 import type { SidePanelFileView } from './NativeChatSidePanelFiles'
 
 const NO_CUSTOM_EDITORS: readonly ActivePluginCustomEditor[] = []
-
-function ToolbarButton({
-  label,
-  pressed,
-  disabled,
-  onClick,
-  children
-}: {
-  label: string
-  pressed?: boolean
-  disabled?: boolean
-  onClick: () => void
-  children: React.ReactNode
-}): React.JSX.Element {
-  const button = (
-    <Button
-      type="button"
-      variant="chat-tool"
-      size="icon-sm"
-      aria-label={label}
-      aria-pressed={pressed}
-      disabled={disabled}
-      onClick={onClick}
-    >
-      {children}
-    </Button>
-  )
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        {disabled ? <span className="inline-flex">{button}</span> : button}
-      </TooltipTrigger>
-      <TooltipContent side="bottom" sideOffset={4}>
-        {label}
-      </TooltipContent>
-    </Tooltip>
-  )
-}
 
 export function NativeChatSidePanelFilesToolbar({
   previewPath,
@@ -191,25 +146,6 @@ export function NativeChatSidePanelFilesToolbar({
             : t('components.native-chat.sidePanel.fileCodeMode', 'Code')
         }
       ]
-  const copyLabel = copied
-    ? t('components.native-chat.copyMessage.copied', 'Copied')
-    : t('components.native-chat.sidePanel.copyFileContents', 'Copy file contents')
-  const saveLabel = saving
-    ? t('components.native-chat.sidePanel.savingFile', 'Saving…')
-    : justSaved && !isDirty
-      ? t('components.native-chat.sidePanel.savedFile', 'Saved')
-      : t('components.native-chat.sidePanel.saveFile', 'Save file')
-  const collapseAllLabel = t(
-    'components.native-chat.sidePanel.collapseAllFolders',
-    'Collapse all folders'
-  )
-  const treeLabel = t('components.native-chat.sidePanel.showFileTree', 'Show file tree')
-  const tocLabel = isTableOfContentsDisabled
-    ? t(
-        'auto.components.editor.EditorPanelHeader.146cb5473c',
-        'Table of Contents is available in rich or preview mode'
-      )
-    : t('auto.components.editor.EditorPanelHeader.5447c4f68f', 'Table of Contents')
 
   return (
     <div
@@ -223,41 +159,25 @@ export function NativeChatSidePanelFilesToolbar({
       >
         {previewPath ? (
           <>
-            {fileDir ? (
-              <>
-                <span className="path-display-prefix text-chat-hint">{fileDir}</span>
-                <span aria-hidden="true" className="shrink-0 px-1 text-chat-hint/60">
-                  /
-                </span>
-              </>
-            ) : null}
-            <span className="path-display-file font-medium text-chat-foreground-strong">
-              {basename(previewPath)}
-            </span>
-            {showSave && isDirty ? (
-              <span
-                className="ml-1.5 size-1.5 shrink-0 rounded-full bg-primary"
-                title={t('components.native-chat.sidePanel.unsavedChanges', 'Unsaved changes')}
-                aria-label={t('components.native-chat.sidePanel.unsavedChanges', 'Unsaved changes')}
-              />
-            ) : null}
+            <SidePanelDocumentPath relativeDir={fileDir} title={basename(previewPath)} />
+            {showSave && isDirty ? <UnsavedChangesDot className="ml-1.5" /> : null}
           </>
         ) : null}
       </div>
       <div className="flex shrink-0 items-center gap-0.5">
         {previewPath ? (
-          <>
-            {showSave ? (
-              <ToolbarButton label={saveLabel} disabled={saving || !isDirty} onClick={onSave}>
-                {saving ? (
-                  <LoaderCircle className="size-3.5 animate-spin" />
-                ) : justSaved && !isDirty ? (
-                  <Check className="size-3.5" />
-                ) : (
-                  <Save className="size-3.5" />
-                )}
-              </ToolbarButton>
-            ) : null}
+          <SidePanelDocumentActions
+            isDirty={isDirty}
+            saving={saving}
+            justSaved={justSaved}
+            onSave={showSave ? onSave : undefined}
+            showTableOfContents={showTableOfContents}
+            isTableOfContentsDisabled={isTableOfContentsDisabled}
+            onToggleTableOfContents={showMarkdownActions ? onToggleTableOfContents : undefined}
+            copied={copied}
+            onCopy={onCopy}
+            canCopy={canCopy}
+          >
             <SegmentedControl<ViewControlValue>
               value={activeViewValue}
               onChange={(next) => {
@@ -271,27 +191,14 @@ export function NativeChatSidePanelFilesToolbar({
               ariaLabel={t('components.native-chat.sidePanel.fileViewMode', 'File view mode')}
               options={viewOptions}
             />
-            {showMarkdownActions ? (
-              <ToolbarButton
-                label={tocLabel}
-                pressed={showTableOfContents && !isTableOfContentsDisabled}
-                disabled={isTableOfContentsDisabled}
-                onClick={onToggleTableOfContents}
-              >
-                <ListDashes className="size-3.5" />
-              </ToolbarButton>
-            ) : null}
-            <ToolbarButton label={copyLabel} disabled={!canCopy} onClick={onCopy}>
-              {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-            </ToolbarButton>
-          </>
+          </SidePanelDocumentActions>
         ) : null}
-        <ToolbarButton label={collapseAllLabel} disabled={!canCollapseAll} onClick={onCollapseAll}>
-          <ArrowsInLineVertical className="size-3.5" />
-        </ToolbarButton>
-        <ToolbarButton label={treeLabel} pressed={treeVisible} onClick={onToggleTree}>
-          <ListBullets className="size-3.5" />
-        </ToolbarButton>
+        <SidePanelTreeActions
+          canCollapseAllFolders={canCollapseAll}
+          onCollapseAllFolders={onCollapseAll}
+          showFileTree={treeVisible}
+          onToggleFileTree={onToggleTree}
+        />
         <SidePanelFilesActionsMenu
           treeVisible={treeVisible}
           canCollapseAll={canCollapseAll}

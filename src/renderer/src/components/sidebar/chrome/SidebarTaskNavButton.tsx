@@ -1,19 +1,14 @@
 import { Button } from '@/components/ui/button'
 import React from 'react'
 import { sidebarNavigation } from '@/components/ui/sidebar-navigation'
-import { EyeSlash as EyeOff, List } from '@phosphor-icons/react'
+import { List } from '@phosphor-icons/react'
 import { getSourceOptions } from '@/components/task-page/task-page-localized-options'
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuTrigger
-} from '@/components/ui/context-menu'
+import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { PER_REPO_FETCH_LIMIT } from '../../../../../shared/work-items/work-item-pagination'
 import { getLocalPreflightContext } from '@/runtime/hosts/preflight/local-preflight-context'
 import { cn } from '@/lib/class-names'
-import { SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-nav-controls'
+import { HideSidebarMenu, SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-nav-controls'
 import { useAppStore } from '@/store/index'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { useRepoMap } from '@/store/repos/use-repository-catalog'
@@ -27,18 +22,6 @@ import {
 } from '../../../../../shared/work-items/task-providers'
 import { localPreflightContextKey } from '../../../runtime/hosts/preflight/local-preflight-context-key'
 import { appStoreActions } from '@/store/actions'
-
-function HideTaskSidebarMenu({ onHide }: { onHide: () => void }): React.JSX.Element {
-  const t = useTranslate()
-  return (
-    <ContextMenuContent>
-      <ContextMenuItem onSelect={onHide}>
-        <EyeOff className="size-3.5" />
-        {t('auto.components.sidebar.SidebarNav.d599269755', 'Hide from sidebar')}
-      </ContextMenuItem>
-    </ContextMenuContent>
-  )
-}
 
 function TaskProviderShortcut({
   label,
@@ -212,7 +195,7 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
           </span>
         </div>
       </ContextMenuTrigger>
-      <HideTaskSidebarMenu onHide={hideTasksButton} />
+      <HideSidebarMenu onHide={hideTasksButton} />
     </ContextMenu>
   )
 }

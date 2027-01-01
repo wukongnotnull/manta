@@ -1,9 +1,8 @@
+import { SidePanelFileLocationMenuItems } from '../SidePanelFileLocationMenuItems'
 import type React from 'react'
 import {
   CaretRight,
-  Copy,
   DotsThree as MoreHorizontal,
-  ArrowSquareOut as ExternalLink,
   FileArrowDown as FileDown
 } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
@@ -21,26 +20,16 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-import { LocalOnlyMenuHint } from '@/components/ui/local-only-menu-hint'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { exportRenderedMarkdownToPdf } from '@/components/editor/markdown/export/export-active-markdown'
 import { useTranslate } from '@/i18n/use-translate'
-import { isRevealOrEditorOpenBlocked } from '@/lib/files/os-open/local-path-open-guard'
-import {
-  getRevealInFileManagerLabel,
-  getWorkspaceFileRevealOwner,
-  revealInFileManager
-} from '@/lib/files/os-open/reveal-in-file-manager'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
-import { getConnectionIdFromState } from '@/lib/workspace/ownership/connection-owner-resolution'
-import { workspaceOwnerKeys } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
 import { appStoreActions } from '@/store/actions'
-import { useAppStoreFieldsWhen, useAppStoreKey } from '@/store/use-app-store-keys'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
   EDITOR_TAB_SIZE_OPTIONS,
   resolveEditorTabSize
 } from '../../../../../../shared/editor/editor-typography'
-import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
 import { SidePanelFileTreeMenuItems } from './SidePanelFileTreeMenuItems'
 import { SidePanelTocMenuItems } from '../markdown/SidePanelTocMenuItems'
 
@@ -48,45 +37,6 @@ export type SidePanelFilesActionFile = {
   filePath: string
   relativePath: string
   worktreeId: string
-}
-
-function SidePanelFilesLocationItems({
-  file
-}: {
-  file: SidePanelFilesActionFile
-}): React.JSX.Element {
-  const t = useTranslate()
-  const revealOwner = useAppStoreFieldsWhen(
-    true,
-    workspaceOwnerKeys,
-    (state) =>
-      getWorkspaceFileRevealOwner(state, file.worktreeId, {
-        connectionId: getConnectionIdFromState(state, file.worktreeId)
-      }),
-    LOCAL_EXECUTION_HOST_ID
-  )
-  const revealBlocked = isRevealOrEditorOpenBlocked(revealOwner)
-
-  return (
-    <>
-      <DropdownMenuItem
-        disabled={revealBlocked}
-        onSelect={() => void revealInFileManager(file.filePath, revealOwner)}
-      >
-        <ExternalLink />
-        {getRevealInFileManagerLabel(t)}
-        {revealBlocked ? <LocalOnlyMenuHint /> : null}
-      </DropdownMenuItem>
-      <DropdownMenuItem onSelect={() => void window.api.ui.writeClipboardText(file.filePath)}>
-        <Copy />
-        {t('auto.components.editor.EditorPanelHeader.7c08a1f990', 'Copy Path')}
-      </DropdownMenuItem>
-      <DropdownMenuItem onSelect={() => void window.api.ui.writeClipboardText(file.relativePath)}>
-        <Copy />
-        {t('auto.components.editor.EditorPanelHeader.269ce4842b', 'Copy Relative Path')}
-      </DropdownMenuItem>
-    </>
-  )
 }
 
 export function SidePanelFilesActionsMenu({
@@ -250,7 +200,7 @@ export function SidePanelFilesActionsMenu({
         {file ? (
           <>
             <DropdownMenuSeparator />
-            <SidePanelFilesLocationItems file={file} />
+            <SidePanelFileLocationMenuItems file={file} worktreeId={file.worktreeId} />
             {isEditableMarkdown && canShowFrontmatterToggle ? (
               <DropdownMenuCheckboxItem
                 checked={frontmatterVisible}

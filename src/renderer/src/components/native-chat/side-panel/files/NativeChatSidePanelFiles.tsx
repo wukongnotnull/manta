@@ -1,3 +1,4 @@
+import { SidePanelEmptyState } from '../SidePanelEmptyState'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { FolderOpen, SpinnerGap as LoaderCircle } from '@phosphor-icons/react'
 import { useTranslate } from '@/i18n/use-translate'
@@ -187,18 +188,14 @@ export function NativeChatSidePanelFiles({
 
   if (!worktreeId || !root) {
     return (
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
-        <FolderOpen className="mb-1.5 size-5 text-chat-hint" />
-        <div className="text-sm font-medium text-chat-foreground-strong">
-          {t('components.native-chat.sidePanel.noWorkspaceTitle', 'No workspace folder')}
-        </div>
-        <p className="m-0 max-w-60 text-xs leading-relaxed text-chat-hint">
-          {t(
-            'components.native-chat.sidePanel.noWorkspaceBody',
-            'Choose a workspace for this chat to browse its files.'
-          )}
-        </p>
-      </div>
+      <SidePanelEmptyState
+        icon={FolderOpen}
+        title={t('components.native-chat.sidePanel.noWorkspaceTitle', 'No workspace folder')}
+        body={t(
+          'components.native-chat.sidePanel.noWorkspaceBody',
+          'Choose a workspace for this chat to browse its files.'
+        )}
+      />
     )
   }
 

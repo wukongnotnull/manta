@@ -14,10 +14,7 @@ import { getAvailableTerminalThemeOptions } from '@/lib/terminal/appearance/term
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '../../../ui/button'
-import {
-  SettingsSegmentedControl,
-  SettingsSwitchRow
-} from '../../form-controls/SettingsFormControls'
+import { SettingsSwitchRow } from '../../form-controls/SettingsFormControls'
 import { SettingsHostScopeUnavailableNotice } from '../../host-scope/SettingsHostScopePicker'
 import type { SettingsHostScope } from '../../host-scope/settings-host-scope'
 import {
@@ -32,7 +29,7 @@ import { searchKeywords } from '../../search/settings-search-keywords'
 import { SettingsGroupSubsection } from '../../section-layout/SettingsGroup'
 import { TerminalSettingsPreview } from '../appearance/TerminalSettingsPreview'
 import { ThemePicker } from './TerminalThemePicker'
-import { TERMINAL_THEME_MODE_SETTING_ID } from './terminal-theme-search'
+import { TerminalThemeModeSetting } from './TerminalThemeModeSetting'
 
 type HostTerminalThemeSettings = Pick<
   HostOwnedSettings,
@@ -200,45 +197,7 @@ export function ServerTerminalThemeSection({
         </div>
       ) : null}
 
-      <SearchableSetting
-        id={TERMINAL_THEME_MODE_SETTING_ID}
-        title={t('auto.components.settings.TerminalThemeSections.2318e07c68', 'Theme mode')}
-        keywords={searchKeywords(
-          [
-            { key: 'auto.components.settings.terminal.search.f66a7cf715', fallback: 'terminal' },
-            { key: 'auto.components.settings.terminal.search.0ce176909a', fallback: 'theme' },
-            { key: 'auto.components.settings.terminal.search.f785374072', fallback: 'dark' },
-            { key: 'auto.components.settings.terminal.search.411229c636', fallback: 'light' }
-          ],
-          t
-        )}
-        forceVisible
-      >
-        <div className="space-y-2">
-          <p className="text-xs font-medium text-muted-foreground">
-            {t('auto.components.settings.TerminalThemeSections.2318e07c68', 'Theme mode')}
-          </p>
-          <SettingsSegmentedControl
-            value={target}
-            onChange={setTarget}
-            ariaLabel={t(
-              'auto.components.settings.TerminalThemeSections.target_aria',
-              'Terminal theme mode'
-            )}
-            equalWidth
-            options={[
-              {
-                value: 'dark',
-                label: t('auto.components.settings.TerminalThemeSections.target_dark', 'Dark')
-              },
-              {
-                value: 'light',
-                label: t('auto.components.settings.TerminalThemeSections.target_light', 'Light')
-              }
-            ]}
-          />
-        </div>
-      </SearchableSetting>
+      <TerminalThemeModeSetting target={target} onChange={setTarget} />
 
       {isLightTarget ? (
         <SearchableSetting

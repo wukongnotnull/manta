@@ -1,7 +1,7 @@
 import type { JSX } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 
-export function CursorIcon(): JSX.Element {
+export function CursorIcon({ subtleShadow = false }: { subtleShadow?: boolean }): JSX.Element {
   return (
     <svg
       width={16}
@@ -9,7 +9,11 @@ export function CursorIcon(): JSX.Element {
       viewBox="0 0 16 16"
       aria-hidden
       focusable="false"
-      className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]"
+      className={
+        subtleShadow
+          ? 'drop-shadow-[0_1px_1px_rgba(0,0,0,0.3)]'
+          : 'drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]'
+      }
     >
       <path
         d="M2 1.5 L2 12 L5 9 L7.2 14.5 L9.5 13.6 L7.3 8 L11.5 8 Z"

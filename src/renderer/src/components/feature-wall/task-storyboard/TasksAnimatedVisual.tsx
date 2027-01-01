@@ -1,3 +1,4 @@
+import { CursorIcon } from '../storyboard-interaction/storyboard-glyphs'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { JSX } from 'react'
 import { ArrowRight, Circle as CircleDot } from '@phosphor-icons/react'
@@ -37,27 +38,6 @@ const PRESS_MS = 360
 const CREATING_MS = 2000
 const READY_MS = 2400
 const RESET_MS = 500
-
-function CursorIcon(): JSX.Element {
-  return (
-    <svg
-      width={16}
-      height={16}
-      viewBox="0 0 16 16"
-      aria-hidden
-      focusable="false"
-      className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.3)]"
-    >
-      <path
-        d="M2 1.5 L2 12 L5 9 L7.2 14.5 L9.5 13.6 L7.3 8 L11.5 8 Z"
-        fill="#fff"
-        stroke="#18181b"
-        strokeWidth={1}
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
 
 type CursorTarget =
   | { kind: 'hidden' }
@@ -331,7 +311,7 @@ export function TasksAnimatedVisual(props: { reducedMotion: boolean }): JSX.Elem
         style={{ transform: `translate(${cursor.x}px, ${cursor.y}px)` }}
       >
         <div className="relative">
-          <CursorIcon />
+          <CursorIcon subtleShadow />
           {phase.kind === 'pressing' ? <FeatureWallClickRing key={rippleKey} /> : null}
         </div>
       </div>

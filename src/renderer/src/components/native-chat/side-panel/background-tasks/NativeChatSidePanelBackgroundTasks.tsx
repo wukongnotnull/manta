@@ -1,3 +1,4 @@
+import { SidePanelEmptyState } from '../SidePanelEmptyState'
 import { useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ListChecks } from '@phosphor-icons/react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
@@ -114,12 +115,10 @@ export function NativeChatSidePanelBackgroundTasks({
 
   if (!selected && rows.length === 0 && !inventory?.incomplete) {
     return (
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
-        <ListChecks className="mb-1.5 size-5 text-chat-hint" />
-        <div className="text-sm font-medium text-chat-foreground-strong">
-          {t('components.native-chat.taskList.empty', 'No tasks')}
-        </div>
-      </div>
+      <SidePanelEmptyState
+        icon={ListChecks}
+        title={t('components.native-chat.taskList.empty', 'No tasks')}
+      />
     )
   }
 

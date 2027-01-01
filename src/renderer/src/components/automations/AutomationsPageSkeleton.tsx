@@ -1,12 +1,9 @@
+import { SkeletonBar } from '@/components/ui/SkeletonBar'
 import React from 'react'
 import { RailPageBody, RailPageNotice, RailPageScroll } from '@/components/rail-page/RailPage'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { AUTOMATIONS_MEASURE_CLASS } from './AutomationsPageFrame'
-
-function SkeletonBar({ className }: { className?: string }): React.JSX.Element {
-  return <div className={cn('animate-pulse rounded bg-muted/60', className)} />
-}
 
 const CARD_SKELETONS = [
   { id: 'row-1', nameWidth: 'w-32', descriptionWidth: 'w-56', pillWidth: 'w-16' },

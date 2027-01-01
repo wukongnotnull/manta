@@ -1,7 +1,5 @@
-import React, { useCallback, useRef, useState } from 'react'
-import { Copy, Check } from '@phosphor-icons/react'
-import { useTranslate } from '@/i18n/use-translate'
-import { toCodeClipboardText } from '@/lib/clipboard/clipboard-line-endings'
+import React from 'react'
+import { MarkdownCodeCopyButton } from '../../markdown/MarkdownCodeCopyButton'
 
 type CodeBlockCopyButtonProps = React.HTMLAttributes<HTMLPreElement> & {
   children?: React.ReactNode
@@ -13,30 +11,7 @@ export default function CodeBlockCopyButton({
   wrapInPre = true,
   ...props
 }: CodeBlockCopyButtonProps): React.JSX.Element {
-  const t = useTranslate()
-  const [copied, setCopied] = useState(false)
-  const copiedResetTimerRef = useRef<number | null>(null)
-  // Clipboard IPC may settle after unmount; do not start an orphan reset timer.
-  const isMountedRef = useRef(false)
-
-  const clearCopiedResetTimer = useCallback((): void => {
-    if (copiedResetTimerRef.current !== null) {
-      window.clearTimeout(copiedResetTimerRef.current)
-      copiedResetTimerRef.current = null
-    }
-  }, [])
-
-  const setCopyButtonRef = useCallback(
-    (node: HTMLButtonElement | null) => {
-      isMountedRef.current = node !== null
-      if (node === null) {
-        clearCopiedResetTimer()
-      }
-    },
-    [clearCopiedResetTimer]
-  )
-
-  const handleCopy = useCallback(() => {
+  function getText(): string {
     // Extract raw text from react-markdown’s nested code children so the clipboard receives no markup.
     let text = ''
     React.Children.forEach(children, (child) => {
@@ -48,48 +23,15 @@ export default function CodeBlockCopyButton({
       }
     })
 
-    void window.api.ui
-      .writeClipboardText(toCodeClipboardText(text))
-      .then(() => {
-        if (!isMountedRef.current) {
-          return
-        }
-        clearCopiedResetTimer()
-        setCopied(true)
-        copiedResetTimerRef.current = window.setTimeout(() => {
-          copiedResetTimerRef.current = null
-          setCopied(false)
-        }, 1500)
-      })
-      .catch(() => {
-        // Clipboard permission failures must not disrupt the preview.
-      })
-  }, [children, clearCopiedResetTimer])
+    return text
+  }
 
   return (
     <div
       className={wrapInPre ? 'code-block-wrapper' : 'code-block-wrapper code-block-wrapper-diagram'}
     >
       {wrapInPre ? <pre {...props}>{children}</pre> : children}
-      <button
-        ref={setCopyButtonRef}
-        type="button"
-        className="code-block-copy-btn"
-        onClick={handleCopy}
-        aria-label={t('auto.components.editor.CodeBlockCopyButton.1f9f4def45', 'Copy code')}
-        title={t('auto.components.editor.CodeBlockCopyButton.1f9f4def45', 'Copy code')}
-      >
-        {copied ? (
-          <>
-            <Check size={14} />
-            <span className="code-block-copy-label">
-              {t('auto.components.editor.CodeBlockCopyButton.28921f5bf9', 'Copied')}
-            </span>
-          </>
-        ) : (
-          <Copy size={14} />
-        )}
-      </button>
+      <MarkdownCodeCopyButton getText={getText} />
     </div>
   )
 }

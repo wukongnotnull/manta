@@ -1,10 +1,6 @@
+import { SidePanelFileLocationMenuItems } from '../SidePanelFileLocationMenuItems'
 import type React from 'react'
-import {
-  Copy,
-  ArrowSquareOut as ExternalLink,
-  FileArrowDown as FileDown,
-  DotsThree as MoreHorizontal
-} from '@phosphor-icons/react'
+import { FileArrowDown as FileDown, DotsThree as MoreHorizontal } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -14,21 +10,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-import { LocalOnlyMenuHint } from '@/components/ui/local-only-menu-hint'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { exportRenderedMarkdownToPdf } from '@/components/editor/markdown/export/export-active-markdown'
 import { useTranslate } from '@/i18n/use-translate'
-import { isRevealOrEditorOpenBlocked } from '@/lib/files/os-open/local-path-open-guard'
-import {
-  getRevealInFileManagerLabel,
-  getWorkspaceFileRevealOwner,
-  revealInFileManager
-} from '@/lib/files/os-open/reveal-in-file-manager'
-import { getConnectionIdFromState } from '@/lib/workspace/ownership/connection-owner-resolution'
-import { workspaceOwnerKeys } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
 import { appStoreActions } from '@/store/actions'
-import { useAppStoreFieldsWhen, useAppStoreKey } from '@/store/use-app-store-keys'
-import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { SidePanelFileTreeMenuItems } from '../files/SidePanelFileTreeMenuItems'
 import { SidePanelTocMenuItems } from './SidePanelTocMenuItems'
 
@@ -37,46 +23,6 @@ export type SidePanelMarkdownActionFile = {
   filePath: string
   relativePath: string
   worktreeId?: string | null
-}
-
-function SidePanelFileLocationMenuItems({
-  file
-}: {
-  file: SidePanelMarkdownActionFile
-}): React.JSX.Element {
-  const t = useTranslate()
-  const isWorkspaceFile = file.kind === 'workspace' && Boolean(file.worktreeId)
-  const revealOwner = useAppStoreFieldsWhen(
-    isWorkspaceFile,
-    workspaceOwnerKeys,
-    (state) =>
-      getWorkspaceFileRevealOwner(state, file.worktreeId ?? null, {
-        connectionId: getConnectionIdFromState(state, file.worktreeId ?? null)
-      }),
-    LOCAL_EXECUTION_HOST_ID
-  )
-  const revealBlocked = isRevealOrEditorOpenBlocked(revealOwner)
-
-  return (
-    <>
-      <DropdownMenuItem
-        disabled={revealBlocked}
-        onSelect={() => void revealInFileManager(file.filePath, revealOwner)}
-      >
-        <ExternalLink />
-        {getRevealInFileManagerLabel(t)}
-        {revealBlocked ? <LocalOnlyMenuHint /> : null}
-      </DropdownMenuItem>
-      <DropdownMenuItem onSelect={() => void window.api.ui.writeClipboardText(file.filePath)}>
-        <Copy />
-        {t('auto.components.editor.EditorPanelHeader.7c08a1f990', 'Copy Path')}
-      </DropdownMenuItem>
-      <DropdownMenuItem onSelect={() => void window.api.ui.writeClipboardText(file.relativePath)}>
-        <Copy />
-        {t('auto.components.editor.EditorPanelHeader.269ce4842b', 'Copy Relative Path')}
-      </DropdownMenuItem>
-    </>
-  )
 }
 
 export function SidePanelMarkdownActionsMenu({
@@ -181,7 +127,10 @@ export function SidePanelMarkdownActionsMenu({
         ) : null}
         {file ? (
           <>
-            <SidePanelFileLocationMenuItems file={file} />
+            <SidePanelFileLocationMenuItems
+              file={file}
+              worktreeId={file.kind === 'workspace' ? file.worktreeId || null : null}
+            />
             <DropdownMenuSeparator />
           </>
         ) : null}

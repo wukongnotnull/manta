@@ -1,3 +1,4 @@
+import { SidePanelEmptyState } from '../SidePanelEmptyState'
 import { useEffect, useState } from 'react'
 import { DeviceMobile as Smartphone } from '@phosphor-icons/react'
 import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
@@ -7,16 +8,6 @@ const EmulatorPane = lazyWithPreload(() => import('@/components/emulator-pane/Em
   reloadKey: 'native-chat-side-panel-emulator',
   canRecover: () => false
 })
-
-function EmulatorEmpty({ title, body }: { title: string; body?: string }): React.JSX.Element {
-  return (
-    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 px-6 text-center">
-      <Smartphone className="mb-1.5 size-5 text-chat-hint" />
-      <div className="text-sm font-medium text-chat-foreground-strong">{title}</div>
-      {body ? <p className="m-0 max-w-60 text-xs leading-relaxed text-chat-hint">{body}</p> : null}
-    </div>
-  )
-}
 
 function EmbeddedEmulatorHost({
   worktreeId,
@@ -64,7 +55,8 @@ export function NativeChatSidePanelEmulator({
         <EmbeddedEmulatorHost key={id} worktreeId={id} visible={visible && id === worktreeId} />
       ))}
       {worktreeId ? null : (
-        <EmulatorEmpty
+        <SidePanelEmptyState
+          icon={Smartphone}
           title={t('components.native-chat.sidePanel.noWorkspaceTitle', 'No workspace folder')}
         />
       )}

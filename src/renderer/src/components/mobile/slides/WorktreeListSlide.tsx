@@ -1,3 +1,4 @@
+import { PlusIcon, ChevronLeftIcon } from './SlideIcons'
 import { cn } from '../../../lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -221,14 +222,6 @@ function WorktreeRow({
   )
 }
 
-function ChevronLeftIcon(): React.JSX.Element {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-      <path d="m15 18-6-6 6-6" />
-    </svg>
-  )
-}
-
 function FilterIcon(): React.JSX.Element {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -269,15 +262,6 @@ function UserCircleIcon(): React.JSX.Element {
       <circle cx="12" cy="12" r="10" />
       <path d="M18 20a6 6 0 0 0-12 0" />
       <circle cx="12" cy="10" r="4" />
-    </svg>
-  )
-}
-
-function PlusIcon(): React.JSX.Element {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-      <path d="M5 12h14" />
-      <path d="M12 5v14" />
     </svg>
   )
 }
