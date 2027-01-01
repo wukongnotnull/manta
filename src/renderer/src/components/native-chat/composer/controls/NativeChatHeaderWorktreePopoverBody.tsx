@@ -226,10 +226,10 @@ export function NativeChatHeaderWorktreePopoverBody({
               checked={carryContext}
               onCheckedChange={(next) => onCarryContextChange(next === true)}
             />
-            <span className="truncate">
+            <span className="text-balance">
               {t(
                 'components.native-chat.worktreeMenu.carryContext',
-                'Carry current chat context when switching worktrees'
+                'Carry chat context when creating or switching worktrees'
               )}
             </span>
           </label>

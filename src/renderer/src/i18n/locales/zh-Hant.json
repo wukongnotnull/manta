@@ -25333,7 +25333,7 @@
       "worktreeMenu": {
         "baseBranchLabel": "基準分支",
         "cancel": "取消",
-        "carryContext": "切換工作樹時攜帶目前對話脈絡",
+        "carryContext": "新增或切換工作樹時攜帶目前對話脈絡",
         "copyPath": "複製路徑",
         "createAndSwitch": "建立並切換",
         "createImmediate": "立即新增工作樹…",

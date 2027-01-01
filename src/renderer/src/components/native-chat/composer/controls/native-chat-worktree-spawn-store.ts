@@ -116,7 +116,7 @@ const CARRY_CONTEXT_STORAGE_KEY = 'manta:native-chat:worktree-switch-carry-conte
 let carryContextValue: boolean | null = null
 const carryContextListeners = new Set<() => void>()
 
-function readCarryContext(): boolean {
+export function readNativeChatWorktreeCarryContext(): boolean {
   if (carryContextValue !== null) {
     return carryContextValue
   }
@@ -130,7 +130,7 @@ function readCarryContext(): boolean {
 }
 
 function writeCarryContext(next: boolean): void {
-  if (readCarryContext() === next) {
+  if (readNativeChatWorktreeCarryContext() === next) {
     return
   }
   carryContextValue = next
@@ -152,6 +152,10 @@ function subscribeCarryContext(listener: () => void): () => void {
 }
 
 export function useNativeChatWorktreeCarryContext(): [boolean, (enabled: boolean) => void] {
-  const enabled = useSyncExternalStore(subscribeCarryContext, readCarryContext, () => false)
+  const enabled = useSyncExternalStore(
+    subscribeCarryContext,
+    readNativeChatWorktreeCarryContext,
+    () => false
+  )
   return [enabled, writeCarryContext]
 }

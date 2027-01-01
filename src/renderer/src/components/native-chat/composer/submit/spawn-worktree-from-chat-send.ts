@@ -7,6 +7,7 @@ import {
   isAgentChatPermissionMode
 } from '../../../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 import type { SessionOptionDescriptor } from '../../../../../../shared/native-chat/input/native-chat-session-options'
+import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
 import { isStructuredAgentSessionHostCommand } from '../../../../../../shared/agent-session/view/structured-agent-session-composer'
 import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import { resolveAgentSessionLaunchRoute } from '@/lib/agent-session/launch/routing/agent-session-launch-plan'
@@ -16,11 +17,13 @@ import { resolvePreferredChatAgent } from '@/lib/workspace/creation/open-project
 import { getSuggestedCreatureName } from '@/components/sidebar/workspace-creation/naming/worktree-name-suggestions'
 import { createNativeChatComposerWorkspaceSelector } from '../controls/native-chat-composer-workspace'
 import {
+  readNativeChatWorktreeCarryContext,
   readNativeChatWorktreeSpawn,
   readNativeChatWorktreeSpawnBaseBranch,
   setNativeChatWorktreeSpawn
 } from '../controls/native-chat-worktree-spawn-store'
 import { promptSkillRefs } from '../editor/native-chat-prompt-document'
+import { buildWorktreeHandoffDraftText } from '../handoff/native-chat-handoff-draft-transfer'
 import {
   readNativeChatComposerDraft,
   updateNativeChatComposerDraft
@@ -45,6 +48,7 @@ function readSnapshotSelectOption(
 export function useNativeChatWorktreeSpawnSend(
   args: UseNativeChatStructuredComposerSendArgs &
     Parameters<typeof useNativeChatPtyComposerSend>[0] & {
+      messages: readonly NativeChatMessage[] | undefined
       sessionOptionsSnapshot: readonly SessionOptionDescriptor[]
     }
 ): {
@@ -57,6 +61,7 @@ export function useNativeChatWorktreeSpawnSend(
     agent,
     draftScopeKey,
     imageAttachments,
+    messages,
     structuredTransport,
     classifySend,
     clearSkillOrigin,
@@ -150,6 +155,13 @@ export function useNativeChatWorktreeSpawnSend(
         linkedPR: null,
         fallbackName
       })
+      const quickPrompt = buildWorktreeHandoffDraftText({
+        rawDraft: projectedText,
+        sourceWorktreeId: workspace.worktreeId,
+        hasHistory: Boolean(messages?.length),
+        carryContext: readNativeChatWorktreeCarryContext(),
+        messages: messages ?? []
+      })
       const executionHostId = workspace.hostId
       const agentLaunchRoute = resolveAgentSessionLaunchRoute(state, {
         agent: targetAgent,
@@ -159,7 +171,7 @@ export function useNativeChatWorktreeSpawnSend(
           repoId: workspace.repoId,
           ...(executionHostId ? { executionHostId } : {})
         },
-        prompt: projectedText,
+        prompt: quickPrompt,
         promptDelivery: 'auto-submit'
       })
 
@@ -192,7 +204,7 @@ export function useNativeChatWorktreeSpawnSend(
         pendingFirstAgentMessageRename: true,
         note: '',
         startupPlan: null,
-        quickPrompt: projectedText,
+        quickPrompt,
         promptDelivery: 'auto-submit',
         quickTelemetry: null
       })
@@ -212,6 +224,7 @@ export function useNativeChatWorktreeSpawnSend(
       clearImageAttachments,
       clearSkillOrigin,
       draftScopeKey,
+      messages,
       sessionOptionsSnapshot,
       setCaret,
       setDraft,

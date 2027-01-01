@@ -245,6 +245,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
     }
     const { sendStructured, sendPty } = useNativeChatWorktreeSpawnSend({
       draftScopeKey,
+      messages: recallSource?.messages,
       ...ptyCommandRouting,
       draft,
       imageAttachments,
