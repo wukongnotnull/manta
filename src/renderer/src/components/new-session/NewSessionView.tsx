@@ -293,7 +293,7 @@ export default function NewSessionView({
                 <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
                   <div
                     data-pane-window-header=""
-                    className="relative z-20 flex h-[var(--orca-pane-title-height)] shrink-0 items-center px-2"
+                    className="relative z-20 flex h-[var(--orca-pane-title-height)] shrink-0 items-center border-b border-transparent pr-2.5 pl-2"
                   >
                     <ChatHeaderSidebarSpacer reserve={reserveHeaderSpace} />
                     {dockToggleShown ? (
