@@ -16,20 +16,16 @@ import {
 } from './automations-page-location'
 import type { WindowOwnershipSnapshot as OwnershipSnap } from '../../../../../shared/window-ownership/window-claims'
 import { isLiveWorkspaceHistoryEntry } from './workspace-navigation-live-entry'
+import {
+  isSimpleViewEntry,
+  type WorktreeNavHistorySimpleViewEntry
+} from './workspace-history-views'
 
 // Why: bound per-session history growth; 50 keeps goBack/goForward's linear scans cheap yet is never hit in normal use.
 export const MAX_WORKSPACE_HISTORY = 50
 
 // Why: entries may be page sentinels, not just worktree IDs; names keep the "worktree" prefix for call-site stability.
-const SIMPLE_VIEW_ENTRIES = [
-  'new-session',
-  'tasks',
-  'automations',
-  'artifacts',
-  'skills',
-  'mobile'
-] as const
-export type WorktreeNavHistorySimpleViewEntry = (typeof SIMPLE_VIEW_ENTRIES)[number]
+export type { WorktreeNavHistorySimpleViewEntry } from './workspace-history-views'
 export type WorktreeNavHistoryTaskDetailEntry =
   | {
       kind: 'task-detail'
@@ -95,15 +91,6 @@ export function setWorktreeNavActivator(fn: ActivateFn | null): void {
 // Why: injected to avoid an import cycle — the UI slice already depends on this module.
 export function setWorktreeNavViewActivator(fn: ViewActivateFn | null): void {
   viewActivator = fn
-}
-
-function isSimpleViewEntry(
-  entry: WorktreeNavHistoryEntry
-): entry is WorktreeNavHistorySimpleViewEntry {
-  return (
-    typeof entry === 'string' &&
-    SIMPLE_VIEW_ENTRIES.includes(entry as WorktreeNavHistorySimpleViewEntry)
-  )
 }
 
 // Why: view entries count as live unconditionally — findWorktreeById can't resolve page sentinels.

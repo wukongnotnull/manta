@@ -3,6 +3,7 @@ import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { routeAppViewToMainWindow } from '@/lib/workspace/ownership/route-app-view-to-main-window'
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
 import { rewindHistoryIndexPastView } from './workspace-navigation-history'
+import { EXTENSIONS_VIEW } from './workspace-history-views'
 import { isAutomationsHistoryEntry } from './automations-page-location'
 import { appendAutomationsPageEntry } from './automations-page-history'
 
@@ -165,22 +166,24 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       })),
     openPluginsPage: () => {
       if (!isMainWindow()) {
-        routeAppViewToMainWindow({ view: 'plugins' })
+        routeAppViewToMainWindow({ view: EXTENSIONS_VIEW })
         return
       }
+      get().recordViewVisit(EXTENSIONS_VIEW)
       set((state) => ({
-        activeView: 'plugins',
-        // Why: returning from Settings opened over Plugins must not make the two pages close into each other.
+        activeView: EXTENSIONS_VIEW,
+        // Why: returning from Settings opened over Extensions must not make the two pages close into each other.
         previousViewBeforePlugins:
-          state.activeView === 'plugins' ||
-          (state.activeView === 'settings' && state.previousViewBeforeSettings === 'plugins')
+          state.activeView === EXTENSIONS_VIEW ||
+          (state.activeView === 'settings' && state.previousViewBeforeSettings === EXTENSIONS_VIEW)
             ? state.previousViewBeforePlugins
             : state.activeView
       }))
     },
     closePluginsPage: () =>
       set((state) => ({
-        activeView: state.previousViewBeforePlugins
+        activeView: state.previousViewBeforePlugins,
+        worktreeNavHistoryIndex: rewindHistoryIndexPastView(state, EXTENSIONS_VIEW)
       })),
     openNewSessionView: () => {
       get().recordViewVisit('new-session')

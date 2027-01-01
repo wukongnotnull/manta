@@ -1,4 +1,5 @@
 import { markFullResync } from '@/store/record-transitions/keyed-record-transitions'
+import { isSimpleViewEntry } from '@/store/slices/ui/workspace-history-views'
 import {
   selectDetectedWorktreesByRepo,
   selectFolderWorkspaces
@@ -185,6 +186,10 @@ export function createWorkspaceTerminalHydrationActions(
         // Index once: flattening tabs per persisted layout costs O(tabs × layouts).
         const allTabs = Object.values(tabsByWorktree).flat()
         const tabById = buildByIdIndex(allTabs)
+        const worktreeNavHistory = activeWorktreeId ? [activeWorktreeId] : []
+        if (isSimpleViewEntry(s.activeView)) {
+          worktreeNavHistory.push(s.activeView)
+        }
         const hydrated: WorkspaceHydrationPatch = {
           activeRepoId,
           activeWorktreeId,
@@ -240,9 +245,8 @@ export function createWorkspaceTerminalHydrationActions(
             s.unverifiedPtyLossTabIds,
             validTabIds
           ),
-          // Why: seed hydrated active worktrees so the first activation has a Back target.
-          worktreeNavHistory: activeWorktreeId ? [activeWorktreeId] : [],
-          worktreeNavHistoryIndex: activeWorktreeId ? 0 : -1,
+          worktreeNavHistory,
+          worktreeNavHistoryIndex: worktreeNavHistory.length - 1,
           ptyIdsByTabId: markFullResync(
             Object.fromEntries(allTabs.map((tab) => [tab.id, []] as const)),
             'hydration'
