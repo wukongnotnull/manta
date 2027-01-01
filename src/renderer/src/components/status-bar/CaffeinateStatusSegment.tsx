@@ -109,7 +109,7 @@ function KeepAwakeMenu({ sidebar }: { sidebar: boolean }): React.JSX.Element {
                 size="icon-xs"
                 type="button"
                 aria-label={ariaLabel}
-                className={active ? 'bg-selected' : undefined}
+                className={active ? 'bg-control-ghost-selected' : undefined}
               >
                 <Coffee
                   aria-hidden="true"
@@ -139,17 +139,26 @@ function KeepAwakeMenu({ sidebar }: { sidebar: boolean }): React.JSX.Element {
         align={sidebar ? 'start' : 'end'}
         sideOffset={8}
         collisionPadding={8}
-        className="w-60 max-w-[calc(100vw-1rem)]"
+        className="flex w-60 max-w-[calc(100vw-1rem)] flex-col gap-0.5"
       >
-        <DropdownMenuLabel className="flex items-center justify-between gap-3">
+        <DropdownMenuLabel className="flex items-center justify-between gap-2 text-control-xs text-control-placeholder">
           <span>{title}</span>
-          <span className="font-normal">{status}</span>
+          {mode !== 'off' && <span className="shrink-0 text-xs font-normal">{status}</span>}
         </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuRadioGroup value={mode} onValueChange={setMode}>
-          <DropdownMenuRadioItem value="on">{labels.on}</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="auto">{labels.auto}</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="off">{labels.off}</DropdownMenuRadioItem>
+        <DropdownMenuRadioGroup
+          value={mode}
+          onValueChange={setMode}
+          className="flex flex-col gap-0.5 [&_svg]:size-3.25"
+        >
+          {(['on', 'auto', 'off'] as const).map((value) => (
+            <DropdownMenuRadioItem
+              key={value}
+              value={value}
+              className="cursor-pointer text-settings-detail"
+            >
+              {labels[value]}
+            </DropdownMenuRadioItem>
+          ))}
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
         <KeepScreenOnMenuItem awakeOff={mode === 'off'} />
