@@ -5,6 +5,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useKnownNoBot } from '@/lib/bot-known-no-bot'
 import { BotSidebarNewMenu } from './BotSidebarNewMenu'
+import { BOT_SIDEBAR_TITLE } from './bot-sidebar-title'
 import { SidebarBotsEmptyState } from './SidebarBotsEmptyState'
 
 const noop = (): void => {}
@@ -56,7 +57,7 @@ export function SidebarBotsEmptySection({
       onFocus={onIntent}
     >
       <SidebarSectionHeader
-        title={t('bots.section.title', 'Bots')}
+        title={BOT_SIDEBAR_TITLE}
         sectionId="bots"
         reorderable={reorderable && !botsExpanded}
         fold={

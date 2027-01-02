@@ -32629,7 +32629,6 @@
     "section": {
       "scrollLeft": "Desplazar a la izquierda · {{amount}} ocultos",
       "scrollRight": "Desplazar a la derecha · {{amount}} ocultos",
-      "title": "Bots",
       "newBot": "Nuevo bot",
       "startFromScratch": "Empezar de cero",
       "emptyCardTitle": "Tu compañero de equipo con IA",

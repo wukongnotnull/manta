@@ -32096,7 +32096,6 @@
     "section": {
       "scrollLeft": "左にスクロール · 非表示 {{amount}} 件",
       "scrollRight": "右にスクロール · 非表示 {{amount}} 件",
-      "title": "Bots",
       "newBot": "新規ボット",
       "startFromScratch": "最初から作成",
       "emptyCardTitle": "あなたの AI チームメイト",

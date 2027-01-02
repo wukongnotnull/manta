@@ -10,6 +10,7 @@ import { BotCollapsedPreview } from './BotCollapsedPreview'
 import { BotsCollapseAllButton } from './BotsCollapseAllButton'
 import { BotSidebarHeaderTools } from './BotSidebarHeaderTools'
 import { BotSidebarNewMenu } from './BotSidebarNewMenu'
+import { BOT_SIDEBAR_TITLE } from './bot-sidebar-title'
 import type { useBotCollapseAll } from './use-bot-collapse-all'
 
 export function BotSidebarSectionHeader({
@@ -78,7 +79,7 @@ export function BotSidebarSectionHeader({
   ) : null
   return (
     <SidebarSectionHeader
-      title={t('bots.section.title', 'Bots')}
+      title={BOT_SIDEBAR_TITLE}
       sectionId="bots"
       reorderable={!windowScoped && reorderable && !botsExpanded}
       flushTop={windowScoped}

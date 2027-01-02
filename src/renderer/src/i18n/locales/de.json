@@ -31800,7 +31800,6 @@
     "section": {
       "scrollLeft": "Nach links scrollen · {{amount}} ausgeblendet",
       "scrollRight": "Nach rechts scrollen · {{amount}} ausgeblendet",
-      "title": "Bots",
       "newBot": "Neuer Bot",
       "startFromScratch": "Ohne Vorlage starten",
       "emptyCardTitle": "Dein KI-Teammitglied",

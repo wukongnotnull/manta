@@ -32057,7 +32057,6 @@
     "section": {
       "scrollLeft": "왼쪽으로 스크롤 · 숨겨진 봇 {{amount}}개",
       "scrollRight": "오른쪽으로 스크롤 · 숨겨진 봇 {{amount}}개",
-      "title": "Bots",
       "newBot": "새 봇",
       "startFromScratch": "처음부터 시작",
       "emptyCardTitle": "나의 AI 팀원",

@@ -33614,7 +33614,6 @@
     "section": {
       "scrollLeft": "向左滚动 · 隐藏 {{amount}} 个",
       "scrollRight": "向右滚动 · 隐藏 {{amount}} 个",
-      "title": "助手",
       "newBot": "新建助手",
       "startFromScratch": "从空白开始",
       "emptyCardTitle": "你的 AI 助手",
