@@ -3900,6 +3900,9 @@
     }
   },
   "session": {
+    "archive": {
+      "history": "Oturum yönetimi"
+    },
     "accessoryKeys": {
       "dismissKeyboard": "Klavyeyi gizle",
       "sendKey": "{{label}} gönder",

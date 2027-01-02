@@ -191,7 +191,9 @@ function MobileAgentSessionHistoryPanelContent({
               ? t('session.archive.title', 'Archived sessions')
               : pickingHandoff
                 ? t('agentHistory.handoff.title', 'Hand off to agent')
-                : t('agentHistory.panel.title', 'Agent history')
+                : origin === 'settings'
+                  ? t('session.archive.history', 'Session management')
+                  : t('agentHistory.panel.title', 'Agent history')
           }
           subtitle={
             worktreeId === '_all'

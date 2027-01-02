@@ -283,7 +283,7 @@ export function renderConversationHistory(
   return (
     <SettingsSection
       id="conversation-history"
-      title={t('sidebar.sessionArchive.history', 'Session history')}
+      title={t('settings.pages.sessions', 'Session management')}
       description={t(
         'sidebar.sessionArchive.historyHint',
         'Find, resume or delete earlier conversations.'

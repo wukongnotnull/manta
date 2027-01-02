@@ -3899,7 +3899,7 @@
   },
   "session": {
     "archive": {
-      "history": "工作階段歷史記錄",
+      "history": "工作階段管理",
       "title": "已封存的工作階段",
       "archived": "已封存",
       "success": "已封存工作階段",

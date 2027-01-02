@@ -2947,7 +2947,7 @@
   },
   "session": {
     "archive": {
-      "history": "Session history",
+      "history": "Session management",
       "title": "Archived sessions",
       "archived": "Archived",
       "success": "Session archived",

@@ -65,6 +65,7 @@ export default function AiVaultPanel({
   workspace,
   initialQuery = '',
   initialAgents,
+  showTitle,
   headerAction,
   onSessionOpened,
   resumeHere
@@ -293,6 +294,7 @@ export default function AiVaultPanel({
         sessionLimit={sessionLimit}
         adjustmentCount={viewAdjustmentCount}
         searchInputRef={searchInputRef}
+        showTitle={showTitle}
         headerAction={headerAction}
         onSearchKeyDown={
           keyboardRows ? (event) => listKeyboardRef.current?.handleKeyDown(event) : undefined

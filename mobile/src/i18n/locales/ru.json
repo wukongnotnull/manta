@@ -4112,6 +4112,9 @@
     }
   },
   "session": {
+    "archive": {
+      "history": "Управление сеансами"
+    },
     "accessoryKeys": {
       "dismissKeyboard": "Скрыть клавиатуру",
       "sendKey": "Отправить {{label}}",

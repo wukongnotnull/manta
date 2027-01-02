@@ -18,7 +18,7 @@ export default function SessionHistoryBrowser() {
   useEffect(() => watchArchiveChanges(() => {}), [])
   return (
     <div className="flex h-[60dvh] min-h-0 flex-col overflow-hidden rounded-lg border border-border">
-      <AiVaultPanel onSessionOpened={opened} />
+      <AiVaultPanel showTitle={false} onSessionOpened={opened} />
     </div>
   )
 }

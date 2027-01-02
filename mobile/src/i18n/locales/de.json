@@ -3900,6 +3900,9 @@
     }
   },
   "session": {
+    "archive": {
+      "history": "Sitzungsverwaltung"
+    },
     "accessoryKeys": {
       "dismissKeyboard": "Tastatur ausblenden",
       "sendKey": "{{label}} senden",

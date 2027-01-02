@@ -52,7 +52,7 @@ export default function SettingsMenuScreen({
           {
             id: 'history',
             icon: History,
-            label: t('session.archive.history', 'Session history'),
+            label: t('session.archive.history', 'Session management'),
             onPress: () =>
               void loadHostCatalog()
                 .then((catalog) => {
@@ -71,7 +71,7 @@ export default function SettingsMenuScreen({
       />
       <ActionSheetModal
         visible={!!choices}
-        title={t('session.archive.history', 'Session history')}
+        title={t('session.archive.history', 'Session management')}
         onClose={() => setChoices(null)}
         actions={(choices ?? []).map((host) => ({
           id: host.id,

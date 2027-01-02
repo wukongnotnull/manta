@@ -34,6 +34,7 @@ type AiVaultPanelHeaderProps = {
   sessionLimit: AiVaultSessionLimit
   adjustmentCount: number
   searchInputRef?: Ref<HTMLInputElement>
+  showTitle?: boolean
   headerAction?: ReactNode
   /** Sees search keys first; a handled key is default-prevented. */
   onSearchKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void
@@ -66,6 +67,7 @@ export function AiVaultPanelHeader({
   sessionLimit,
   adjustmentCount,
   searchInputRef,
+  showTitle = true,
   headerAction,
   onSearchKeyDown,
   onQueryChange,
@@ -84,18 +86,20 @@ export function AiVaultPanelHeader({
     <div className="shrink-0 border-b border-sidebar-border px-2.5 py-2">
       <div className="flex items-center gap-1.5">
         <div className="min-w-0 flex-1">
-          <div className="truncate text-xs font-semibold text-foreground">
-            {/* Why: below 300px the header competes with fixed controls, so compact copy prevents overlap. */}
-            <span className="@max-[300px]/ai-vault:hidden">
-              {t(
-                'auto.components.right.sidebar.AiVaultPanel.sessionHistory',
-                'Agent Session History'
-              )}
-            </span>
-            <span className="hidden @max-[300px]/ai-vault:inline">
-              {t('auto.components.right.sidebar.AiVaultPanel.agents', 'Agents')}
-            </span>
-          </div>
+          {showTitle && (
+            <div className="truncate text-xs font-semibold text-foreground">
+              {/* Why: below 300px the header competes with fixed controls, so compact copy prevents overlap. */}
+              <span className="@max-[300px]/ai-vault:hidden">
+                {t(
+                  'auto.components.right.sidebar.AiVaultPanel.sessionHistory',
+                  'Agent Session History'
+                )}
+              </span>
+              <span className="hidden @max-[300px]/ai-vault:inline">
+                {t('auto.components.right.sidebar.AiVaultPanel.agents', 'Agents')}
+              </span>
+            </div>
+          )}
           <div className="truncate text-[11px] text-muted-foreground">
             {searching || hasScanResult
               ? t('sessionSearch.panel.indexedHistory', 'Indexed history')

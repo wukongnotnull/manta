@@ -3902,6 +3902,9 @@
     }
   },
   "session": {
+    "archive": {
+      "history": "세션 관리"
+    },
     "accessoryKeys": {
       "dismissKeyboard": "키보드 닫기",
       "sendKey": "{{label}} 보내기",

@@ -3896,6 +3896,9 @@
     }
   },
   "session": {
+    "archive": {
+      "history": "セッション管理"
+    },
     "accessoryKeys": {
       "dismissKeyboard": "キーボードを閉じる",
       "sendKey": "{{label}} を送信",

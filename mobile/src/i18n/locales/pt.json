@@ -4006,6 +4006,9 @@
     }
   },
   "session": {
+    "archive": {
+      "history": "Gerenciamento de sessões"
+    },
     "accessoryKeys": {
       "dismissKeyboard": "Ocultar teclado",
       "sendKey": "Enviar {{label}}",

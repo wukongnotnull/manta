@@ -70,6 +70,7 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
   settingsPage('common', 'account', 'settings.pages.account', 'Manta account', ['orca-account']),
 
   settingsPage('agents', 'agent-catalog', 'settings.pages.agentCatalog', 'Agent catalog'),
+  settingsPage('agents', 'conversation-history', 'settings.pages.sessions', 'Session management'),
   settingsPage('agents', 'accounts', 'settings.pages.providerAccounts', 'AI provider accounts'),
   settingsPage('agents', 'usage', 'settings.pages.usage', 'Usage statistics', [
     'stats',
@@ -82,7 +83,6 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
   ]),
   settingsPage('agents', 'agents', 'settings.pages.agents', 'Behavior & history', [
     'agents',
-    'conversation-history',
     'agent-history',
     'session-history'
   ]),
