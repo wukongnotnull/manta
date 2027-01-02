@@ -10,6 +10,7 @@ import {
   DropdownMenuShortcut
 } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
+import { useArchiveSession } from '@/lib/agent-session/archive/use-archive-session'
 import { useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { NativeChatProviderSessionIdMenuItem } from './NativeChatProviderSessionIdMenuItem'
 import { NativeChatCopyOrcaSessionIdMenuItem } from './NativeChatCopyOrcaSessionIdMenuItem'
@@ -32,6 +33,7 @@ export function NativeChatStructuredPaneMenuItems({
   const closeShortcut = useShortcutLabel('tab.close')
   // Why: hashing the key inside the selector would rerun it on every store write.
   const paneKey = chatPaneKey(pane.sessionId)
+  const onArchive = useArchiveSession({ worktreeId: pane.worktreeId, tabId: pane.tabId, paneKey })
   const providerSessionId = useAgentStatus(paneKey)?.providerSession?.id
   return (
     <>
@@ -57,12 +59,19 @@ export function NativeChatStructuredPaneMenuItems({
           ) : null}
         </>
       ) : null}
-      {actions.canClosePane ? (
+      {actions.canArchive ? (
+        <>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={onArchive}>
+            {t('sidebar.projectSessions.archiveSession', 'Archive')}
+          </DropdownMenuItem>
+        </>
+      ) : actions.canClosePane ? (
         <>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={actions.onClosePane}>
             <X />
-            {actions.closeLabel}
+            {t('auto.components.terminal.pane.TerminalContextMenu.8c17d6786d', 'Close Pane')}
             <DropdownMenuShortcut>{closeShortcut}</DropdownMenuShortcut>
           </DropdownMenuItem>
         </>

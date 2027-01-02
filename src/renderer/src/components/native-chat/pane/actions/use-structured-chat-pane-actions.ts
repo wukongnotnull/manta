@@ -5,7 +5,7 @@ import { runNativeChatSplitTarget } from '../routing/native-chat-layout-actions'
 import { useBotForChatTab } from '../../../bots/bot-workspace'
 import { isBotHomeTab } from '../../../../../../shared/bots/bot-home-tab'
 import type { Tab, TabGroup } from '../../../../../../shared/workspace-layout/tab-groups/tab-types'
-import { useTranslate } from '@/i18n/use-translate'
+import { isPersonWorkspaceKey } from '../../../../../../shared/workspace/identity/person-workspace-key'
 
 const EMPTY_TABS: Tab[] = []
 const EMPTY_GROUPS: TabGroup[] = []
@@ -23,7 +23,6 @@ export function canCloseChatPane(
 }
 
 export function useStructuredChatPaneActions(tabId: string, worktreeId: string, groupId: string) {
-  const t = useTranslate()
   const tabs = useAppStoreEntry('unifiedTabsByWorktree', worktreeId, (value) => value ?? EMPTY_TABS)
   const groups = useAppStoreEntry('groupsByWorktree', worktreeId, (value) => value ?? EMPTY_GROUPS)
   const groupTabs = useMemo(() => tabs.filter((tab) => tab.groupId === groupId), [tabs, groupId])
@@ -33,17 +32,16 @@ export function useStructuredChatPaneActions(tabId: string, worktreeId: string, 
   const bot = useBotForChatTab(worktreeId, tab?.executionHostId)
   const lockedHome = tab !== undefined && isBotHomeTab(tab, bot)
   const { closeItem } = useTabGroupTabCloseCommands({ worktreeId })
-  const closeLabel =
-    groups.length < 2 || groupTabs.length > 1
-      ? t('auto.components.tab.bar.SortableTab.95db5f2f7d', 'Close tab')
-      : t('auto.components.terminal.pane.TerminalContextMenu.8c17d6786d', 'Close Pane')
+  const canClose =
+    tab?.contentType === 'agent-session' && canCloseChatPane(groups.length, tab, lockedHome)
+  const closesPane = groups.length > 1 && groupTabs.length === 1
   return {
     onSplitRight: () =>
       runNativeChatSplitTarget({ kind: 'workspace-tab', unifiedTabId: tabId, groupId }, 'right'),
     onSplitDown: () =>
       runNativeChatSplitTarget({ kind: 'workspace-tab', unifiedTabId: tabId, groupId }, 'down'),
-    canClosePane: canCloseChatPane(groups.length, tab, lockedHome),
-    closeLabel,
+    canClosePane: canClose && closesPane,
+    canArchive: canClose && !closesPane && !isPersonWorkspaceKey(worktreeId),
     onClosePane: () => closeItem(tabId)
   }
 }

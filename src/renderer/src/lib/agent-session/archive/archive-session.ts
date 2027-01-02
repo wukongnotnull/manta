@@ -6,6 +6,7 @@ import { translate } from '@/i18n/i18n'
 import { basename } from '@/lib/path'
 import { useAppStore } from '@/store'
 import { guardPinnedTabClose } from '@/store/slices/tabs/closing/pinned-tab-close-guard'
+import { readStructuredChatTabName } from '@/runtime/native-chat/naming/structured-chat-tab-name'
 import {
   structuredAgentSessionOwnerForTab,
   structuredAgentSessionTargetForHost
@@ -40,7 +41,7 @@ export type ArchiveTarget = {
   worktreeId: string
   tabId: string
   paneKey: string
-  title: string
+  title?: string
   workspaceName?: string
 }
 
@@ -55,7 +56,11 @@ function capture(target: ArchiveTarget) {
   }
   const worktree = state.getKnownWorktreeById(worktreeId, tab.executionHostId)
   const common = {
-    title: target.title.trim() || tab.customLabel || tab.label,
+    title:
+      target.title?.trim() ||
+      (tab.contentType === 'agent-session'
+        ? readStructuredChatTabName(tab, state)
+        : tab.customLabel || tab.label),
     workspaceName:
       target.workspaceName || worktree?.displayName || basename(worktree?.path ?? worktreeId),
     worktreeId,
