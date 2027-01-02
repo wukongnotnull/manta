@@ -1,6 +1,6 @@
-import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
+import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
 
-export const LazyEditorFileTabContextMenu = lazyWithRetry(
+export const LazyEditorFileTabContextMenu = lazyWithPreload(
   () => import('./EditorFileTabContextMenu').then((m) => ({ default: m.EditorFileTabContextMenu })),
   { reloadKey: 'editor-file-tab-context-menu' }
 )

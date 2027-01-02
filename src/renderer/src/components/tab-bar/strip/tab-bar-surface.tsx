@@ -1,6 +1,6 @@
 import React from 'react'
 import { CaretLeft as ChevronLeft, CaretRight as ChevronRight, Plus } from '@phosphor-icons/react'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
@@ -36,15 +36,15 @@ import {
 function TabBarNewTabMenuContentHost(
   menuProps: TabBarNewTabMenuContentProps
 ): React.JSX.Element | null {
-  const hasOpened = useLatchedOpen(menuProps.createMenu.newTabMenuOpen)
+  const hasOpened = useLazyMenuMount(
+    menuProps.createMenu.newTabMenuOpen,
+    LazyTabBarNewTabMenuContent,
+    menuProps.createMenu.setNewTabMenuOpen
+  )
   if (!hasOpened) {
     return null
   }
-  return (
-    <React.Suspense fallback={null}>
-      <LazyTabBarNewTabMenuContent {...menuProps} />
-    </React.Suspense>
-  )
+  return <LazyTabBarNewTabMenuContent {...menuProps} />
 }
 
 export function renderTabBarSurface(

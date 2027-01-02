@@ -1,4 +1,4 @@
-import React, { Suspense, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { DotsThree as MoreHorizontal } from '@phosphor-icons/react'
 import type {
   ActivityBarPosition,
@@ -12,11 +12,11 @@ import { RIGHT_SIDEBAR_HEADER_NO_DRAG_CLASS_NAME } from '../layout/right-sidebar
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { keepPaneFocusPressProps } from '@/lib/overlay-interaction/focus-keeping-press'
-import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { activityItemAriaLabel, activityItemTooltip } from './activity-bar-item-names'
 
-const LazyTopActivityOverflowMenuContent = lazyWithRetry(
+const LazyTopActivityOverflowMenuContent = lazyWithPreload(
   () =>
     import('./top-activity-overflow-menu-content').then((module) => ({
       default: module.TopActivityOverflowMenuContent
@@ -102,7 +102,7 @@ export function TopActivityOverflowMenu({
   const triggerRef = useRef<HTMLButtonElement>(null)
   const focusBeforeOpenRef = useRef<Element | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
-  const hasOpenedMenu = useLatchedOpen(menuOpen)
+  const hasOpenedMenu = useLazyMenuMount(menuOpen, LazyTopActivityOverflowMenuContent, setMenuOpen)
   const holdsActiveTab = items.some((item) => item.id === activeTab)
   // A steady green "all checks passed" is not a flag; failing or running checks are.
   const hiddenChecksStatus =
@@ -163,21 +163,19 @@ export function TopActivityOverflowMenu({
         </button>
       </DropdownMenuTrigger>
       {hasOpenedMenu ? (
-        <Suspense fallback={null}>
-          <LazyTopActivityOverflowMenuContent
-            items={items}
-            activeTab={activeTab}
-            onSelect={onSelect}
-            checksStatus={checksStatus}
-            arrangementItems={arrangementItems}
-            activityBarPosition={activityBarPosition}
-            onChangeActivityBarPosition={onChangeActivityBarPosition}
-            isBotPage={isBotPage}
-            stripItemIds={stripItemIds}
-            triggerRef={triggerRef}
-            focusBeforeOpenRef={focusBeforeOpenRef}
-          />
-        </Suspense>
+        <LazyTopActivityOverflowMenuContent
+          items={items}
+          activeTab={activeTab}
+          onSelect={onSelect}
+          checksStatus={checksStatus}
+          arrangementItems={arrangementItems}
+          activityBarPosition={activityBarPosition}
+          onChangeActivityBarPosition={onChangeActivityBarPosition}
+          isBotPage={isBotPage}
+          stripItemIds={stripItemIds}
+          triggerRef={triggerRef}
+          focusBeforeOpenRef={focusBeforeOpenRef}
+        />
       ) : null}
     </DropdownMenu>
   )

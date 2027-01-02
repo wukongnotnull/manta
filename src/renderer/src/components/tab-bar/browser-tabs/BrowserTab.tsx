@@ -3,8 +3,8 @@ import { useSortable } from '@dnd-kit/sortable'
 import { SpeakerHigh as Volume2, SpeakerX as VolumeX } from '@phosphor-icons/react'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { Button } from '@/components/ui/button'
-import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { TabHoverCard } from '../strip/TabHoverCard'
 import '../../../../../shared/orca-profiles/constants'
 import { redactKagiSessionToken } from '../../../../../shared/browser/navigation/browser-url'
@@ -34,7 +34,7 @@ import {
 import { useBrowserPagesHaveHeldPrompt } from '../../browser-pane/page-prompts/browser-page-prompt-held-state'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 
-const LazyBrowserTabContextMenu = lazyWithRetry(
+const LazyBrowserTabContextMenu = lazyWithPreload(
   () => import('./BrowserTabContextMenu').then((m) => ({ default: m.BrowserTabContextMenu })),
   { reloadKey: 'browser-tab-context-menu' }
 )
@@ -76,7 +76,7 @@ export default function BrowserTab({
 }): React.JSX.Element {
   const t = useTranslate()
   const [menuOpen, setMenuOpen] = useState(false)
-  const hasOpenedMenu = useLatchedOpen(menuOpen)
+  const hasOpenedMenu = useLazyMenuMount(menuOpen, LazyBrowserTabContextMenu, setMenuOpen)
 
   const tabLabel = getBrowserTabLabel(tab, t)
   const audible = useAppStoreFields(['browserPagesByWorkspace', 'browserAudiblePageIds'], (s) =>
@@ -255,23 +255,21 @@ export default function BrowserTab({
         </div>
       </ContextMenuTrigger>
       {hasOpenedMenu ? (
-        <React.Suspense fallback={null}>
-          <LazyBrowserTabContextMenu
-            tab={tab}
-            unifiedTabId={dragData.unifiedTabId}
-            groupId={dragData.groupId}
-            isPinned={isPinned}
-            tabCount={tabCount}
-            showAudioControl={showAudioControl}
-            toggleAudioMutedLabel={toggleAudioMutedLabel}
-            onToggleAudioMuted={() => setBrowserTabAudioMuted(tab.id, !audioMuted)}
-            onDuplicate={onDuplicate}
-            onTogglePin={onTogglePin}
-            onClose={onClose}
-            onCloseOthers={onCloseOthers}
-            onOpenExternally={(url) => void window.api.shell.openUrl(url)}
-          />
-        </React.Suspense>
+        <LazyBrowserTabContextMenu
+          tab={tab}
+          unifiedTabId={dragData.unifiedTabId}
+          groupId={dragData.groupId}
+          isPinned={isPinned}
+          tabCount={tabCount}
+          showAudioControl={showAudioControl}
+          toggleAudioMutedLabel={toggleAudioMutedLabel}
+          onToggleAudioMuted={() => setBrowserTabAudioMuted(tab.id, !audioMuted)}
+          onDuplicate={onDuplicate}
+          onTogglePin={onTogglePin}
+          onClose={onClose}
+          onCloseOthers={onCloseOthers}
+          onOpenExternally={(url) => void window.api.shell.openUrl(url)}
+        />
       ) : null}
     </ContextMenu>
   )

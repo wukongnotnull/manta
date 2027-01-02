@@ -1,7 +1,6 @@
-import { Suspense } from 'react'
 import { Robot as Bot, CaretDown as ChevronDown } from '@phosphor-icons/react'
-import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { restoreFocusOnClose } from '@/lib/overlay-interaction/overlay-focus-ownership'
 import { useAppStore } from '../../../store/index'
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
@@ -21,7 +20,7 @@ import {
 import { useNewTabAgentMenuRows } from '../../agent/launch-menu/use-new-tab-agent-menu-rows'
 import { useTabAgentMenuLaunch } from '../../agent/launch-menu/use-tab-agent-menu-launch'
 
-const QuickLaunchAgentMenuItems = lazy(() =>
+const QuickLaunchAgentMenuItems = lazyWithPreload(() =>
   import('../../agent/launch-menu/AgentMenuItems').then((module) => ({
     default: module.QuickLaunchAgentMenuItems
   }))
@@ -59,7 +58,7 @@ export function LandingDefaultAgentItem({
   onPickerClosed: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const pickerMounted = useLatchedOpen(pickerOpen)
+  const pickerMounted = useLazyMenuMount(pickerOpen, QuickLaunchAgentMenuItems, onPickerOpenChange)
   // Host statuses decide whether the default opens as chat; the live route reads them from their owner.
   const defaultAgent = useAppStoreWithHostStatuses((state) =>
     readNewAgentTabDefault(state, worktreeId)
@@ -100,7 +99,11 @@ export function LandingDefaultAgentItem({
       {defaultAgent ? <AgentIcon agent={defaultAgent} size={16} /> : <Bot />}
       <span className="min-w-0 flex-1 truncate">{label}</span>
       <DropdownMenu open={pickerOpen} onOpenChange={onPickerOpenChange}>
-        <DropdownMenuTrigger asChild>
+        <DropdownMenuTrigger
+          asChild
+          onPointerEnter={QuickLaunchAgentMenuItems.preload}
+          onFocus={QuickLaunchAgentMenuItems.preload}
+        >
           {/* oxlint-disable-next-line manta/shared-controls -- custom chrome inside an asChild trigger slot, not a shared Button treatment. */}
           <button
             type="button"
@@ -121,13 +124,11 @@ export function LandingDefaultAgentItem({
             onClick={(event) => event.stopPropagation()}
             onCloseAutoFocus={(event) => restoreFocusOnClose(event, onPickerClosed)}
           >
-            <Suspense fallback={null}>
-              <QuickLaunchAgentMenuItems
-                worktreeId={worktreeId}
-                groupId={groupId}
-                onFocusTerminal={focusTerminalTabSurface}
-              />
-            </Suspense>
+            <QuickLaunchAgentMenuItems
+              worktreeId={worktreeId}
+              groupId={groupId}
+              onFocusTerminal={focusTerminalTabSurface}
+            />
           </DropdownMenuContent>
         ) : null}
       </DropdownMenu>

@@ -1,14 +1,14 @@
 import React, { useState } from 'react'
 import { DotsThree as Ellipsis, Spinner as Loader2 } from '@phosphor-icons/react'
-import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
+import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { useTranslate } from '@/i18n/use-translate'
 import type { HostHeaderRow } from '../../../../../../shared/sidebar-list/hosts/host-section-rows'
 
-const LazyHostSectionHeaderMenuBody = lazyWithRetry(
+const LazyHostSectionHeaderMenuBody = lazyWithPreload(
   () =>
     import('./HostSectionHeaderMenuBody').then((module) => ({
       default: module.HostSectionHeaderMenuBody
@@ -20,7 +20,7 @@ export function HostSectionHeaderMenu({ row }: { row: HostHeaderRow }): React.JS
   const t = useTranslate()
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
-  const hasOpened = useLatchedOpen(open)
+  const hasOpened = useLazyMenuMount(open, LazyHostSectionHeaderMenuBody, setOpen)
 
   return (
     <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
@@ -53,11 +53,7 @@ export function HostSectionHeaderMenu({ row }: { row: HostHeaderRow }): React.JS
           {t('auto.components.sidebar.HostSectionHeaderMenu.6b7c8d9e10', 'Host actions')}
         </TooltipContent>
       </Tooltip>
-      {hasOpened ? (
-        <React.Suspense fallback={null}>
-          <LazyHostSectionHeaderMenuBody row={row} onBusyChange={setBusy} />
-        </React.Suspense>
-      ) : null}
+      {hasOpened ? <LazyHostSectionHeaderMenuBody row={row} onBusyChange={setBusy} /> : null}
     </DropdownMenu>
   )
 }

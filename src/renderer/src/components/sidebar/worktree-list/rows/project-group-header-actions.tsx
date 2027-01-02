@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { DotsThree as Ellipsis, Plus } from '@phosphor-icons/react'
-import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -17,7 +17,7 @@ import {
   stopRepoHeaderKeyboardToggle
 } from './header-event-guards'
 
-const LazyProjectGroupHeaderMenuContent = lazyWithRetry(
+const LazyProjectGroupHeaderMenuContent = lazyWithPreload(
   () =>
     import('./ProjectGroupHeaderMenuContent').then((module) => ({
       default: module.ProjectGroupHeaderMenuContent
@@ -45,7 +45,7 @@ export function ProjectGroupHeaderMenu({
 }): React.JSX.Element {
   const t = useTranslate()
   const [open, setOpen] = useState(false)
-  const hasOpened = useLatchedOpen(open)
+  const hasOpened = useLazyMenuMount(open, LazyProjectGroupHeaderMenuContent, setOpen)
   return (
     <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
@@ -68,17 +68,15 @@ export function ProjectGroupHeaderMenu({
         </Button>
       </DropdownMenuTrigger>
       {hasOpened ? (
-        <React.Suspense fallback={null}>
-          <LazyProjectGroupHeaderMenuContent
-            groupId={groupId}
-            hostId={hostId}
-            label={label}
-            projectGroup={projectGroup}
-            onRefreshProjectGroup={onRefreshProjectGroup}
-            onRename={onRename}
-            onDelete={onDelete}
-          />
-        </React.Suspense>
+        <LazyProjectGroupHeaderMenuContent
+          groupId={groupId}
+          hostId={hostId}
+          label={label}
+          projectGroup={projectGroup}
+          onRefreshProjectGroup={onRefreshProjectGroup}
+          onRename={onRename}
+          onDelete={onDelete}
+        />
       ) : null}
     </DropdownMenu>
   )

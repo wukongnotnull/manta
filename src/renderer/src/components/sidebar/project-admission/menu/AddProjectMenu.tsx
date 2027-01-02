@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react'
-import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
+import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
@@ -9,7 +10,7 @@ import {
 } from '../../host-admission/ssh/AddRemoteHostDialog'
 import type { AddRepoDialogEntryRequest } from '../dialog/add-repo-dialog-types'
 
-const LazyAddProjectMenuOpenContent = lazyWithRetry(
+const LazyAddProjectMenuOpenContent = lazyWithPreload(
   () =>
     import('./AddProjectMenuOpenContent').then((module) => ({
       default: module.AddProjectMenuOpenContent
@@ -72,6 +73,7 @@ export function AddProjectMenu({
     [controlledOpen, onOpenChange]
   )
 
+  const mounted = useLazyMenuMount(open, LazyAddProjectMenuOpenContent, handleOpenChange)
   const handleRemoteHostModeChange = useCallback(
     (nextMode: AddRemoteHostMode | null) => {
       setAddRemoteHostMode(nextMode)
@@ -95,24 +97,22 @@ export function AddProjectMenu({
         ) : (
           <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
         )}
-        {open ? (
-          <React.Suspense fallback={null}>
-            <LazyAddProjectMenuOpenContent
-              defaultHostId={defaultHostId}
-              onOpenEntryRequest={onOpenEntryRequest}
-              onBeforeLaunchAction={onBeforeLaunchAction}
-              onOpenRemoteHostDialog={onOpenRemoteHostDialog ?? handleRemoteHostModeChange}
-              onNavigateBack={onNavigateBack}
-              onCloseAutoFocus={onCloseAutoFocus}
-              onCloseMenu={() => handleOpenChange(false)}
-              autoFocusFirstItem={autoFocusFirstItem}
-              side={side}
-              align={align}
-              sideOffset={sideOffset}
-              preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
-              rowVariant={rowVariant}
-            />
-          </React.Suspense>
+        {open && mounted ? (
+          <LazyAddProjectMenuOpenContent
+            defaultHostId={defaultHostId}
+            onOpenEntryRequest={onOpenEntryRequest}
+            onBeforeLaunchAction={onBeforeLaunchAction}
+            onOpenRemoteHostDialog={onOpenRemoteHostDialog ?? handleRemoteHostModeChange}
+            onNavigateBack={onNavigateBack}
+            onCloseAutoFocus={onCloseAutoFocus}
+            onCloseMenu={() => handleOpenChange(false)}
+            autoFocusFirstItem={autoFocusFirstItem}
+            side={side}
+            align={align}
+            sideOffset={sideOffset}
+            preserveWorkspaceBoardOpen={preserveWorkspaceBoardOpen}
+            rowVariant={rowVariant}
+          />
         ) : null}
       </DropdownMenu>
       {!onOpenRemoteHostDialog ? (

@@ -1,7 +1,7 @@
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { chatPaneAddressTabId } from '../../../../../shared/agent-session/view/structured-agent-session-projection'
 import React, { useCallback, useEffect } from 'react'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { ArrowsInSimple as Minimize2 } from '@phosphor-icons/react'
 import { stripLeadingAgentTitleDecoration } from '../../../../../shared/agent-status/title/agent-title-decoration'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
@@ -117,7 +117,7 @@ export default function SortableTab({
     onOpenChange: setMenuOpen,
     onComplete
   } = useSortableTabContextMenu()
-  const hasOpenedMenu = useLatchedOpen(menuOpen)
+  const hasOpenedMenu = useLazyMenuMount(menuOpen, LazySortableTabContextMenu, setMenuOpen)
   const {
     isEditing,
     renameValue,
@@ -357,38 +357,36 @@ export default function SortableTab({
       </ContextMenuTrigger>
 
       {hasOpenedMenu ? (
-        <React.Suspense fallback={null}>
-          <LazySortableTabContextMenu
-            open={menuOpen}
-            sessionSwitchOpening={openingId}
-            onSessionSwitchComplete={onComplete}
-            tab={tab}
-            unifiedTabId={unifiedTabId}
-            groupId={groupId}
-            isActive={isActive}
-            tabCount={tabCount}
-            hasTabsToRight={hasTabsToRight}
-            hasTabsToLeft={hasTabsToLeft}
-            isPinned={isPinned}
-            closable={closable}
-            canPin={canPin}
-            canContinueInTerminal={canContinueInTerminal}
-            onActivate={onActivate}
-            onClose={onClose}
-            onCloseOthers={onCloseOthers}
-            onCloseToRight={onCloseToRight}
-            onCloseToLeft={onCloseToLeft}
-            onCloseSplitPane={onCloseSplitPane}
-            onRenameOpen={handleRenameOpen}
-            onSetTabColor={onSetTabColor}
-            onTogglePin={onTogglePin}
-            canToggleViewMode={canToggleViewMode}
-            isChatView={isChatView}
-            onToggleViewMode={onToggleViewMode}
-            canSplitTerminal={canSplitTerminal}
-            nativeChat={nativeChat}
-          />
-        </React.Suspense>
+        <LazySortableTabContextMenu
+          open={menuOpen}
+          sessionSwitchOpening={openingId}
+          onSessionSwitchComplete={onComplete}
+          tab={tab}
+          unifiedTabId={unifiedTabId}
+          groupId={groupId}
+          isActive={isActive}
+          tabCount={tabCount}
+          hasTabsToRight={hasTabsToRight}
+          hasTabsToLeft={hasTabsToLeft}
+          isPinned={isPinned}
+          closable={closable}
+          canPin={canPin}
+          canContinueInTerminal={canContinueInTerminal}
+          onActivate={onActivate}
+          onClose={onClose}
+          onCloseOthers={onCloseOthers}
+          onCloseToRight={onCloseToRight}
+          onCloseToLeft={onCloseToLeft}
+          onCloseSplitPane={onCloseSplitPane}
+          onRenameOpen={handleRenameOpen}
+          onSetTabColor={onSetTabColor}
+          onTogglePin={onTogglePin}
+          canToggleViewMode={canToggleViewMode}
+          isChatView={isChatView}
+          onToggleViewMode={onToggleViewMode}
+          canSplitTerminal={canSplitTerminal}
+          nativeChat={nativeChat}
+        />
       ) : null}
       {naming ? (
         <React.Suspense fallback={null}>

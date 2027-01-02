@@ -1,8 +1,8 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import { useRepoSshGate } from '@/lib/workspace/catalog/use-repo-ssh-gate'
 import { DotsThree as Ellipsis, Plus } from '@phosphor-icons/react'
-import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -25,7 +25,7 @@ import {
   type ResolvedProjectWindowEntry
 } from './RepoHeaderWindowMenuItems'
 
-const LazyRepoHeaderProjectActionsMenuContent = lazyWithRetry(
+const LazyRepoHeaderProjectActionsMenuContent = lazyWithPreload(
   () =>
     import('./RepoHeaderProjectActionsMenuContent').then((module) => ({
       default: module.RepoHeaderProjectActionsMenuContent
@@ -77,7 +77,6 @@ export function RepoHeaderMenuScope({
   const [resolvedWindowEntries, setResolvedWindowEntries] = useState<
     readonly ResolvedProjectWindowEntry[] | null
   >(null)
-  const hasOpenedContextMenu = useLatchedOpen(open && anchorPoint !== null)
 
   const requestOpen = useCallback(
     (point: { x: number; y: number } | null): void => {
@@ -104,6 +103,11 @@ export function RepoHeaderMenuScope({
     [requestOpen]
   )
 
+  const hasOpenedContextMenu = useLazyMenuMount(
+    open && anchorPoint !== null,
+    LazyRepoHeaderProjectActionsMenuContent,
+    handleOpenChange
+  )
   const buttonMenuOpen = open && anchorPoint === null
   const contextValue = useMemo<RepoHeaderMenuContextValue>(
     () => ({
@@ -145,20 +149,18 @@ export function RepoHeaderMenuScope({
               />
             </DropdownMenuTrigger>
             {hasOpenedContextMenu ? (
-              <React.Suspense fallback={null}>
-                <LazyRepoHeaderProjectActionsMenuContent
-                  repo={repo}
-                  hostRepos={hostRepos}
-                  label={label}
-                  pinHost={pinHost}
-                  hostLocalized={hostLocalized}
-                  projectGroups={projectGroups}
-                  actions={actions}
-                  resolvedWindowEntries={resolvedWindowEntries}
-                  align="start"
-                  sideOffset={0}
-                />
-              </React.Suspense>
+              <LazyRepoHeaderProjectActionsMenuContent
+                repo={repo}
+                hostRepos={hostRepos}
+                label={label}
+                pinHost={pinHost}
+                hostLocalized={hostLocalized}
+                projectGroups={projectGroups}
+                actions={actions}
+                resolvedWindowEntries={resolvedWindowEntries}
+                align="start"
+                sideOffset={0}
+              />
             ) : null}
           </DropdownMenu>
         ) : null}
@@ -206,7 +208,7 @@ export const RepoHeaderProjectActionsMenu = React.memo(function RepoHeaderProjec
   const open = scope ? scope.buttonMenuOpen : localOpen
   const onOpenChange = scope ? scope.onButtonOpenChange : handleLocalOpenChange
   const resolvedWindowEntries = scope ? scope.resolvedWindowEntries : localResolved
-  const hasOpened = useLatchedOpen(open)
+  const hasOpened = useLazyMenuMount(open, LazyRepoHeaderProjectActionsMenuContent, onOpenChange)
 
   return (
     <DropdownMenu modal={false} open={open} onOpenChange={onOpenChange}>
@@ -238,18 +240,16 @@ export const RepoHeaderProjectActionsMenu = React.memo(function RepoHeaderProjec
         </TooltipContent>
       </Tooltip>
       {hasOpened ? (
-        <React.Suspense fallback={null}>
-          <LazyRepoHeaderProjectActionsMenuContent
-            repo={repo}
-            hostRepos={hostRepos}
-            label={label}
-            pinHost={pinHost}
-            hostLocalized={hostLocalized}
-            projectGroups={projectGroups}
-            actions={actions}
-            resolvedWindowEntries={resolvedWindowEntries}
-          />
-        </React.Suspense>
+        <LazyRepoHeaderProjectActionsMenuContent
+          repo={repo}
+          hostRepos={hostRepos}
+          label={label}
+          pinHost={pinHost}
+          hostLocalized={hostLocalized}
+          projectGroups={projectGroups}
+          actions={actions}
+          resolvedWindowEntries={resolvedWindowEntries}
+        />
       ) : null}
     </DropdownMenu>
   )

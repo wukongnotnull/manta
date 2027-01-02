@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useState } from 'react'
-import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { useAppStore } from '@/store/index'
 import {
   LOCAL_EXECUTION_HOST_ID,
@@ -38,7 +38,7 @@ import { AgentRowMenuTargetContext, type AgentRowMenuTarget } from './agent-row-
 
 const AGENT_ROW_MENU_OPEN_ATTR = 'data-agent-row-menu-open'
 
-const LazyWorktreeContextMenuPopup = lazyWithRetry(
+const LazyWorktreeContextMenuPopup = lazyWithPreload(
   () =>
     import('./WorktreeContextMenuPopup').then((module) => ({
       default: module.WorktreeContextMenuPopup
@@ -80,8 +80,10 @@ export default function WorktreeContextMenuView({ model }: { model: WorktreeCont
     row?.setAttribute(AGENT_ROW_MENU_OPEN_ATTR, '')
     return () => row?.removeAttribute(AGENT_ROW_MENU_OPEN_ATTR)
   }, [agentRow])
-  const hasOpenedPopup = useLatchedOpen(
-    menuOpen || model.createGroupDialogOpen || Boolean(model.parentPicker)
+  const hasOpenedPopup = useLazyMenuMount(
+    menuOpen || model.createGroupDialogOpen || Boolean(model.parentPicker),
+    LazyWorktreeContextMenuPopup,
+    handleMenuOpenChange
   )
 
   function handleMenuOpenChange(open: boolean): void {
@@ -201,22 +203,20 @@ export default function WorktreeContextMenuView({ model }: { model: WorktreeCont
         </AgentRowMenuTargetContext.Provider>
       </WorktreeContextMenuPortalScope.Provider>
       {hasOpenedPopup ? (
-        <React.Suspense fallback={null}>
-          <LazyWorktreeContextMenuPopup
-            model={model}
-            openedFromAgentRow={openedFromAgentRow}
-            agentRow={matchedRow}
-            // Chromium reports Shift+F10 as a mouse context menu with no button.
-            openedFromKeyboard={
-              openEvent instanceof PointerEvent &&
-              (openEvent.pointerType === '' ||
-                (openEvent.pointerType === 'mouse' && openEvent.button === -1))
-            }
-            workspaceClaim={openedWorkspaceClaim}
-            windowDestinations={windowDestinations}
-            onMenuOpenChange={handleMenuOpenChange}
-          />
-        </React.Suspense>
+        <LazyWorktreeContextMenuPopup
+          model={model}
+          openedFromAgentRow={openedFromAgentRow}
+          agentRow={matchedRow}
+          // Chromium reports Shift+F10 as a mouse context menu with no button.
+          openedFromKeyboard={
+            openEvent instanceof PointerEvent &&
+            (openEvent.pointerType === '' ||
+              (openEvent.pointerType === 'mouse' && openEvent.button === -1))
+          }
+          workspaceClaim={openedWorkspaceClaim}
+          windowDestinations={windowDestinations}
+          onMenuOpenChange={handleMenuOpenChange}
+        />
       ) : null}
     </div>
   )

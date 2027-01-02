@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { DotsThree as Ellipsis, Plus } from '@phosphor-icons/react'
-import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -14,7 +14,7 @@ import {
   stopRepoHeaderKeyboardToggle
 } from './header-event-guards'
 
-const LazyWorktreeSubgroupActionsMenuContent = lazyWithRetry(
+const LazyWorktreeSubgroupActionsMenuContent = lazyWithPreload(
   () =>
     import('./WorktreeSubgroupActionsMenuContent').then((module) => ({
       default: module.WorktreeSubgroupActionsMenuContent
@@ -31,7 +31,7 @@ export const WorktreeSubgroupHeaderButtons = React.memo(function WorktreeSubgrou
 }): React.JSX.Element {
   const t = useTranslate()
   const [open, setOpen] = useState(false)
-  const hasOpened = useLatchedOpen(open)
+  const hasOpened = useLazyMenuMount(open, LazyWorktreeSubgroupActionsMenuContent, setOpen)
   const moreLabel = t('sidebar.projectSessions.moreOptions', 'More options')
   const surface = useEffectiveLaunchSurface()
   const createLabel = t(
@@ -69,11 +69,7 @@ export const WorktreeSubgroupHeaderButtons = React.memo(function WorktreeSubgrou
             {moreLabel}
           </TooltipContent>
         </Tooltip>
-        {hasOpened ? (
-          <React.Suspense fallback={null}>
-            <LazyWorktreeSubgroupActionsMenuContent worktree={worktree} />
-          </React.Suspense>
-        ) : null}
+        {hasOpened ? <LazyWorktreeSubgroupActionsMenuContent worktree={worktree} /> : null}
       </DropdownMenu>
       <Tooltip>
         <TooltipTrigger asChild>

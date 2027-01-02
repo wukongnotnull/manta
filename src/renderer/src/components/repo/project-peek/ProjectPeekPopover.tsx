@@ -1,30 +1,10 @@
-import React, { Suspense } from 'react'
-import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
+import React from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import type { Repo } from '../../../../../shared/repository/repo-types'
-
-const ProjectPeek = lazy(() =>
-  import('./ProjectPeek').then((module) => ({ default: module.ProjectPeek }))
-)
+import { ProjectPeek } from './ProjectPeek'
 
 const ICON_FOCUS_TARGET = 'button[aria-pressed][tabindex="0"]'
-
-// The first open may finish loading after Radix has focused the empty popover.
-function FocusIconAfterLateMount({
-  contentRef
-}: {
-  contentRef: React.RefObject<HTMLDivElement | null>
-}): null {
-  React.useEffect(() => {
-    const content = contentRef.current
-    if (!content || document.activeElement !== content) {
-      return
-    }
-    content.querySelector<HTMLElement>(ICON_FOCUS_TARGET)?.focus({ preventScroll: true })
-  }, [contentRef])
-  return null
-}
 
 // Why: the content portals out of the DOM but React still bubbles its events to the card underneath,
 // which would select, drag, or rename the workspace on every edit click.
@@ -140,12 +120,7 @@ export function ProjectPeekPopover({
         }}
         onDragStart={stopPropagation}
       >
-        {open ? (
-          <Suspense fallback={null}>
-            <ProjectPeek repo={repo} onRequestClose={requestClose} />
-            <FocusIconAfterLateMount contentRef={contentRef} />
-          </Suspense>
-        ) : null}
+        <ProjectPeek repo={repo} onRequestClose={requestClose} />
       </PopoverContent>
     </Popover>
   )

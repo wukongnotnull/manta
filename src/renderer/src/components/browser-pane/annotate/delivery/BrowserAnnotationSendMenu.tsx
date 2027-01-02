@@ -1,3 +1,5 @@
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
+import { ReviewNotesSendMenuContent } from '@/components/editor/review-note-delivery/review-notes-send-menu-loader'
 import React from 'react'
 import {
   DropdownMenu,
@@ -51,11 +53,20 @@ export function BrowserAnnotationSendMenu({
   size?: SendNotesButtonSize
 }): React.JSX.Element | null {
   const clearConfirm = useClearNotesConfirm()
+  const mounted = useLazyMenuMount(
+    open && annotationCount > 0,
+    ReviewNotesSendMenuContent,
+    onOpenChange
+  )
   return (
     <>
       {annotationCount > 0 ? (
         <DropdownMenu modal={false} open={open} onOpenChange={onOpenChange}>
-          <DropdownMenuTrigger asChild>
+          <DropdownMenuTrigger
+            asChild
+            onPointerEnter={ReviewNotesSendMenuContent.preload}
+            onFocus={ReviewNotesSendMenuContent.preload}
+          >
             <SendNotesButton
               count={sendableCount}
               // An empty prompt means every annotation is already on its way.
@@ -63,27 +74,29 @@ export function BrowserAnnotationSendMenu({
               size={size}
             />
           </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="start"
-            className="min-w-[180px]"
-            onInteractOutside={preventAgentSendTargetOutsideDismiss}
-            onPointerDownOutside={preventAgentSendTargetOutsideDismiss}
-          >
-            <BrowserAnnotationSendMenuContent
-              worktreeId={worktreeId}
-              groupId={groupId}
-              prompt={prompt}
-              includePageDetails={includePageDetails}
-              onIncludePageDetailsChange={onIncludePageDetailsChange}
-              onPromptDelivered={onPromptDelivered}
-              onPromptHandedOff={onPromptHandedOff}
-              canSendPrompt={canSendPrompt}
-            />
-            <NotesMenuCopyClearItems
-              onCopy={onCopy}
-              onClear={() => clearConfirm.requestClear(createClearRequest())}
-            />
-          </DropdownMenuContent>
+          {mounted ? (
+            <DropdownMenuContent
+              align="start"
+              className="min-w-[180px]"
+              onInteractOutside={preventAgentSendTargetOutsideDismiss}
+              onPointerDownOutside={preventAgentSendTargetOutsideDismiss}
+            >
+              <BrowserAnnotationSendMenuContent
+                worktreeId={worktreeId}
+                groupId={groupId}
+                prompt={prompt}
+                includePageDetails={includePageDetails}
+                onIncludePageDetailsChange={onIncludePageDetailsChange}
+                onPromptDelivered={onPromptDelivered}
+                onPromptHandedOff={onPromptHandedOff}
+                canSendPrompt={canSendPrompt}
+              />
+              <NotesMenuCopyClearItems
+                onCopy={onCopy}
+                onClear={() => clearConfirm.requestClear(createClearRequest())}
+              />
+            </DropdownMenuContent>
+          ) : null}
         </DropdownMenu>
       ) : null}
       {clearConfirm.dialog}

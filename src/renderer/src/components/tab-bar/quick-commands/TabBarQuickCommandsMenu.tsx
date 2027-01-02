@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react'
 import { CaretDown as ChevronDown, Play } from '@phosphor-icons/react'
-import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { DropdownMenu, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
@@ -19,7 +19,7 @@ import type {
   TerminalQuickCommandHost
 } from '@/lib/terminal/quick-commands/use-terminal-quick-command-hosts'
 
-const LazyTabBarQuickCommandsMenuContent = lazyWithRetry(
+const LazyTabBarQuickCommandsMenuContent = lazyWithPreload(
   () =>
     import('./TabBarQuickCommandsMenuContent').then((module) => ({
       default: module.TabBarQuickCommandsMenuContent
@@ -59,7 +59,6 @@ export function TabBarQuickCommandsMenu({
   const t = useTranslate()
   const openMenuShortcutCombos = useShortcutKeyComboDetails('tab.openQuickCommandsMenu')
   const [menuOpen, setMenuOpen] = useState(false)
-  const hasOpenedMenu = useLatchedOpen(menuOpen)
   const [moreCommandsTooltipOpen, setMoreCommandsTooltipOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement | null>(null)
   const focusBeforeOpenRef = useRef<HTMLElement | null>(null)
@@ -92,6 +91,11 @@ export function TabBarQuickCommandsMenu({
       setMoreCommandsTooltipOpen(false)
     },
     [onMenuOpen]
+  )
+  const hasOpenedMenu = useLazyMenuMount(
+    menuOpen,
+    LazyTabBarQuickCommandsMenuContent,
+    handleOpenChange
   )
   const closeMenu = useCallback((): void => {
     handleOpenChange(false)
@@ -202,26 +206,24 @@ export function TabBarQuickCommandsMenu({
           </TooltipContent>
         </Tooltip>
         {hasOpenedMenu ? (
-          <React.Suspense fallback={null}>
-            <LazyTabBarQuickCommandsMenuContent
-              isFocused={isFocused}
-              menuOpen={menuOpen}
-              repoCommands={repoCommands}
-              globalCommands={globalCommands}
-              mostRecent={mostRecent}
-              addHosts={addHosts}
-              hostLoadFailed={hostLoadFailed}
-              hostOwnershipPending={hostOwnershipPending}
-              triggerRef={triggerRef}
-              focusBeforeOpenRef={focusBeforeOpenRef}
-              interactedOutsideRef={interactedOutsideRef}
-              onCloseMenu={closeMenu}
-              onRunAndClose={runAndClose}
-              onAddCommand={onAddCommand}
-              onEditCommand={onEditCommand}
-              onDeleteCommand={onDeleteCommand}
-            />
-          </React.Suspense>
+          <LazyTabBarQuickCommandsMenuContent
+            isFocused={isFocused}
+            menuOpen={menuOpen}
+            repoCommands={repoCommands}
+            globalCommands={globalCommands}
+            mostRecent={mostRecent}
+            addHosts={addHosts}
+            hostLoadFailed={hostLoadFailed}
+            hostOwnershipPending={hostOwnershipPending}
+            triggerRef={triggerRef}
+            focusBeforeOpenRef={focusBeforeOpenRef}
+            interactedOutsideRef={interactedOutsideRef}
+            onCloseMenu={closeMenu}
+            onRunAndClose={runAndClose}
+            onAddCommand={onAddCommand}
+            onEditCommand={onEditCommand}
+            onDeleteCommand={onDeleteCommand}
+          />
         ) : null}
       </DropdownMenu>
     </div>

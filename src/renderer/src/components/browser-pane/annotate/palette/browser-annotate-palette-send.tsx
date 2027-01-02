@@ -1,3 +1,5 @@
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
+import { ReviewNotesSendMenuContent } from '@/components/editor/review-note-delivery/review-notes-send-menu-loader'
 import { CaretDown as ChevronDown, PaperPlaneTilt as Send } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
@@ -47,6 +49,7 @@ export function BrowserAnnotatePaletteNotes({
     'auto.components.browser.pane.BrowserPane.95af781091',
     'Send feedback to an agent'
   )
+  const mounted = useLazyMenuMount(sendOpen, ReviewNotesSendMenuContent, onSendOpenChange)
   return (
     <>
       <Button
@@ -63,7 +66,11 @@ export function BrowserAnnotatePaletteNotes({
         {short ? count : countLabel}
       </Button>
       <DropdownMenu modal={false} open={sendOpen} onOpenChange={onSendOpenChange}>
-        <DropdownMenuTrigger asChild>
+        <DropdownMenuTrigger
+          asChild
+          onPointerEnter={ReviewNotesSendMenuContent.preload}
+          onFocus={ReviewNotesSendMenuContent.preload}
+        >
           <Button
             size={short ? 'icon-xs' : 'xs'}
             className="shrink-0"
@@ -76,16 +83,18 @@ export function BrowserAnnotatePaletteNotes({
             {short ? null : <ChevronDown className="size-3.5" />}
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent
-          align="end"
-          side={side}
-          sideOffset={menuOffset}
-          className="min-w-[180px]"
-          onInteractOutside={preventAgentSendTargetOutsideDismiss}
-          onPointerDownOutside={preventAgentSendTargetOutsideDismiss}
-        >
-          {sendMenu}
-        </DropdownMenuContent>
+        {mounted ? (
+          <DropdownMenuContent
+            align="end"
+            side={side}
+            sideOffset={menuOffset}
+            className="min-w-[180px]"
+            onInteractOutside={preventAgentSendTargetOutsideDismiss}
+            onPointerDownOutside={preventAgentSendTargetOutsideDismiss}
+          >
+            {sendMenu}
+          </DropdownMenuContent>
+        ) : null}
       </DropdownMenu>
     </>
   )

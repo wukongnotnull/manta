@@ -4,10 +4,10 @@ import {
   readOwnedDiffComments,
   type DiffCommentOwner
 } from '@/store/slices/diff-comments/diff-comment-owner'
-import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { PaperPlaneTilt as Send } from '@phosphor-icons/react'
-import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { ReviewNotesSendMenuContent } from '@/components/editor/review-note-delivery/review-notes-send-menu-loader'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import type { AgentSendPopoverTargetMode } from '@/store/slices/ui/ui-slice-contract-core'
 import {
   DropdownMenu,
@@ -21,12 +21,6 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { SendNotesButton, type SendNotesButtonSize } from './SendNotesButton'
-
-const ReviewNotesSendMenuContent = lazy(() =>
-  import('./ReviewNotesSendMenuContent').then((module) => ({
-    default: module.ReviewNotesSendMenuContent
-  }))
-)
 import type { DiffCommentDeliverySnapshot } from '@/store/slices/diff-comments/create-diff-comments-slice'
 import {
   diffCommentSendKey,
@@ -113,7 +107,6 @@ export function NotesSendMenu<TNote extends DiffCommentDeliverySnapshot>({
 }: NotesSendMenuProps<TNote>): React.JSX.Element | null {
   const t = useTranslate()
   const [sendMenuOpen, setSendMenuOpen] = useState(false)
-  const sendMenuMounted = useLatchedOpen(sendMenuOpen)
   const targetModeId = useMemo(() => buildNotesSendTargetModeId(modeIdParts), [modeIdParts])
   const ownsTargetMode = useAppStateValue((s) => s.agentSendPopoverTargetMode?.id === targetModeId)
   const inFlightVersion = useNotesInFlightVersion()
@@ -226,6 +219,11 @@ export function NotesSendMenu<TNote extends DiffCommentDeliverySnapshot>({
   )
 
   const effectiveSendMenuOpen = sendMenuOpen && ownsTargetMode
+  const sendMenuMounted = useLazyMenuMount(
+    effectiveSendMenuOpen,
+    ReviewNotesSendMenuContent,
+    handleOpenChange
+  )
   const openPrompts = useMemo(
     () =>
       effectiveSendMenuOpen
@@ -287,7 +285,11 @@ export function NotesSendMenu<TNote extends DiffCommentDeliverySnapshot>({
   }
 
   const trigger = batchTrigger ? (
-    <DropdownMenuTrigger asChild>
+    <DropdownMenuTrigger
+      asChild
+      onPointerEnter={ReviewNotesSendMenuContent.preload}
+      onFocus={ReviewNotesSendMenuContent.preload}
+    >
       <SendNotesButton
         count={requestedScope?.notes.length ?? 0}
         sending={!hasDeliverableNotes}
@@ -300,7 +302,11 @@ export function NotesSendMenu<TNote extends DiffCommentDeliverySnapshot>({
   ) : (
     <Tooltip>
       <TooltipTrigger asChild>
-        <DropdownMenuTrigger asChild>
+        <DropdownMenuTrigger
+          asChild
+          onPointerEnter={ReviewNotesSendMenuContent.preload}
+          onFocus={ReviewNotesSendMenuContent.preload}
+        >
           <button
             type="button"
             className={cn(
@@ -351,39 +357,35 @@ export function NotesSendMenu<TNote extends DiffCommentDeliverySnapshot>({
                     <NoteScopeMenuRow label={scope.label} count={scope.notes.length} />
                   </DropdownMenuSubTrigger>
                   <DropdownMenuSubContent className="min-w-[180px]">
-                    <Suspense fallback={null}>
-                      <ReviewNotesSendMenuContent
-                        worktreeId={worktreeId}
-                        groupId={groupId}
-                        prompt={openPrompts?.get(scope.id) ?? ''}
-                        promptDelivery="submit-after-ready"
-                        launchSource="notes_send"
-                        canSendPrompt={canSendNotes(scope.notes)}
-                        onPromptDelivered={() => markDelivered(scope.notes)}
-                        onPromptHandedOff={holdInFlight(scope.notes)}
-                      />
-                    </Suspense>
+                    <ReviewNotesSendMenuContent
+                      worktreeId={worktreeId}
+                      groupId={groupId}
+                      prompt={openPrompts?.get(scope.id) ?? ''}
+                      promptDelivery="submit-after-ready"
+                      launchSource="notes_send"
+                      canSendPrompt={canSendNotes(scope.notes)}
+                      onPromptDelivered={() => markDelivered(scope.notes)}
+                      onPromptHandedOff={holdInFlight(scope.notes)}
+                    />
                   </DropdownMenuSubContent>
                 </DropdownMenuSub>
               ))}
             </>
           ) : (
-            <Suspense fallback={null}>
-              <ReviewNotesSendMenuContent
-                worktreeId={worktreeId}
-                groupId={groupId}
-                prompt={(defaultScope && openPrompts?.get(defaultScope.id)) ?? ''}
-                promptDelivery="submit-after-ready"
-                launchSource="notes_send"
-                canSendPrompt={canSendNotes(defaultScope?.notes ?? [])}
-                onPromptDelivered={() => {
-                  if (defaultScope) {
-                    markDelivered(defaultScope.notes)
-                  }
-                }}
-                onPromptHandedOff={holdInFlight(defaultScope?.notes ?? [])}
-              />
-            </Suspense>
+            <ReviewNotesSendMenuContent
+              worktreeId={worktreeId}
+              groupId={groupId}
+              prompt={(defaultScope && openPrompts?.get(defaultScope.id)) ?? ''}
+              promptDelivery="submit-after-ready"
+              launchSource="notes_send"
+              canSendPrompt={canSendNotes(defaultScope?.notes ?? [])}
+              onPromptDelivered={() => {
+                if (defaultScope) {
+                  markDelivered(defaultScope.notes)
+                }
+              }}
+              onPromptHandedOff={holdInFlight(defaultScope?.notes ?? [])}
+            />
           )}
           {menuFooter}
         </DropdownMenuContent>

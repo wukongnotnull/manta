@@ -1,7 +1,7 @@
 import { editorTabWorkspace } from '@/store/slices/editor/tabs/workspace-editor-files'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
 import { useSortable } from '@dnd-kit/sortable'
 import { TabRenameInput } from '../strip/TabRenameInput'
 import { TabHoverCard } from '../strip/TabHoverCard'
@@ -98,7 +98,7 @@ export default function EditorFileTab({
     (settings) => file.isPreview === true && settings?.editorPreviewTabsEnabled !== false
   )
   const [menuOpen, setMenuOpen] = useState(false)
-  const hasOpenedMenu = useLatchedOpen(menuOpen)
+  const hasOpenedMenu = useLazyMenuMount(menuOpen, LazyEditorFileTabContextMenu, setMenuOpen)
   const [isRenaming, setIsRenaming] = useState(false)
   const renameInputRef = useRef<HTMLInputElement>(null)
   const renameFocusFrameRef = useRef<number | null>(null)
@@ -355,33 +355,31 @@ export default function EditorFileTab({
       </ContextMenuTrigger>
 
       {hasOpenedMenu ? (
-        <React.Suspense fallback={null}>
-          <LazyEditorFileTabContextMenu
-            file={file}
-            unifiedTabId={dragData.unifiedTabId}
-            groupId={dragData.groupId}
-            isPinned={isPinned}
-            isRenaming={isRenaming}
-            hasTabsToRight={hasTabsToRight}
-            hasTabsToLeft={hasTabsToLeft}
-            tabCount={tabCount}
-            canRename={canRename}
-            canShowMarkdownPreview={canShowMarkdownPreview}
-            resolvedLanguage={resolvedLanguage}
-            repoConnectionId={repo?.connectionId ?? null}
-            skipMenuFocusRestoreRef={skipMenuFocusRestoreRef}
-            onActivate={onActivate}
-            onOpenRenameInput={openRenameInput}
-            onTogglePin={onTogglePin}
-            onClose={onClose}
-            onCloseOthers={onCloseOthers}
-            onCloseAll={onCloseAll}
-            onCloseToRight={onCloseToRight}
-            onCloseToLeft={onCloseToLeft}
-            onCloseSplitPane={onCloseSplitPane}
-            onOpenMarkdownPreview={openMarkdownPreview}
-          />
-        </React.Suspense>
+        <LazyEditorFileTabContextMenu
+          file={file}
+          unifiedTabId={dragData.unifiedTabId}
+          groupId={dragData.groupId}
+          isPinned={isPinned}
+          isRenaming={isRenaming}
+          hasTabsToRight={hasTabsToRight}
+          hasTabsToLeft={hasTabsToLeft}
+          tabCount={tabCount}
+          canRename={canRename}
+          canShowMarkdownPreview={canShowMarkdownPreview}
+          resolvedLanguage={resolvedLanguage}
+          repoConnectionId={repo?.connectionId ?? null}
+          skipMenuFocusRestoreRef={skipMenuFocusRestoreRef}
+          onActivate={onActivate}
+          onOpenRenameInput={openRenameInput}
+          onTogglePin={onTogglePin}
+          onClose={onClose}
+          onCloseOthers={onCloseOthers}
+          onCloseAll={onCloseAll}
+          onCloseToRight={onCloseToRight}
+          onCloseToLeft={onCloseToLeft}
+          onCloseSplitPane={onCloseSplitPane}
+          onOpenMarkdownPreview={openMarkdownPreview}
+        />
       ) : null}
     </ContextMenu>
   )
