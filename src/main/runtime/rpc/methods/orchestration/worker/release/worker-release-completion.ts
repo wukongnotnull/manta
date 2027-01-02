@@ -15,11 +15,16 @@ import { inspectWorkerTerminal } from '../observation/worker-observation'
 import { orchestrationTimestampToMs } from '../output/worker-output'
 import {
   archiveSummary,
+  retainUnproven,
   receiptForUnchangedRelease,
   unknownWriteApplied
 } from './worker-terminal-resource-presentation'
 import { classifyWorkerTerminalCloseError } from './worker-release-close-error'
-import { workerTerminalLeaseIsCurrent } from './worker-terminal-release-lease'
+import {
+  holdsReleaseIntent,
+  isStillReleasing,
+  workerTerminalLeaseIsCurrent
+} from './worker-terminal-release-lease'
 import { resolveStructuredWorkerForDispatch } from '../../structured-workers/orchestration-structured-worker-lifecycle'
 import { stopStructuredWorkerForRelease } from './structured-worker-release-stop'
 import { structuredWorkerSessionForgotten } from '../../../../../orchestration/terminal-authority/structured-sessions/structured-worker-session-forgotten'
@@ -224,16 +229,36 @@ async function completeWorkerTerminalReleaseOnce(
         archiveStatus
       })
     }
-    const rollback = resource.auto_release_at ? saveFinishedWorker(runtime, releasing) : undefined
-    if (rollback === null) {
-      return retainUnproven(db, dispatchId, resource.id)
+    const rollback = releasing.auto_release_at
+      ? await saveFinishedWorker(runtime, releasing)
+      : undefined
+    if (rollback !== undefined) {
+      const live = db.getWorkerTerminalResource(resource.id)
+      if (
+        !live ||
+        !isStillReleasing(live, dispatchId) ||
+        !isStillReleasing(yieldAutoReleaseToWorkingAgent(runtime, live), dispatchId)
+      ) {
+        await rollback?.()
+        return receiptForUnchangedRelease(dispatchId, db.getWorkerTerminalResource(resource.id))
+      }
+      if (
+        !rollback ||
+        !workerTerminalLeaseIsCurrent(runtime, db, dispatchId, live, terminalHandle)
+      ) {
+        await rollback?.()
+        return retainUnproven(db, dispatchId, resource.id)
+      }
     }
-    const close = await runtime.closeTerminal(terminalHandle).catch((error: unknown) => {
-      rollback?.()
-      throw error
-    })
+    let close
+    try {
+      close = await runtime.closeTerminal(terminalHandle)
+    } finally {
+      if (!close?.ptyKilled) {
+        await rollback?.()
+      }
+    }
     if (!close.ptyKilled) {
-      rollback?.()
       const reason = describeUnconfirmedAgentStop(close)
       const unknown = db.markWorkerTerminalReleaseUnknown(resource.id, reason, dispatchId)
       if (!unknownWriteApplied(unknown, dispatchId)) {
@@ -295,32 +320,4 @@ async function completeWorkerTerminalReleaseOnce(
   }
   runtime.notifyMessageArrived(`dispatch:${dispatchId}`, 'status')
   return { dispatchId, state: 'released', processAction: closed, archive: archiveSummary(released) }
-}
-
-function retainUnproven(
-  db: OrchestrationDb,
-  dispatchId: string,
-  resourceId: string
-): WorkerReleaseReceipt {
-  return receiptForUnchangedRelease(
-    dispatchId,
-    db.revertWorkerTerminalReleaseToRetained(resourceId, 'identity_unproven', dispatchId)
-  )
-}
-
-/** This dispatch still owns the row and a release of it is under way: requested or closing. */
-function holdsReleaseIntent(resource: WorkerTerminalResourceRow, dispatchId: string): boolean {
-  return (
-    resource.owner_dispatch_id === dispatchId &&
-    resource.ownership_state === 'owned' &&
-    (resource.release_state === 'requested' || resource.release_state === 'releasing')
-  )
-}
-
-function isStillReleasing(resource: WorkerTerminalResourceRow, dispatchId: string): boolean {
-  return (
-    resource.owner_dispatch_id === dispatchId &&
-    resource.ownership_state === 'owned' &&
-    resource.release_state === 'releasing'
-  )
 }

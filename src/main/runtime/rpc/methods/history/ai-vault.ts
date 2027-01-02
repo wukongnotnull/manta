@@ -227,7 +227,7 @@ export const AI_VAULT_METHODS = [
         row.providerSession.transcriptPath === params.filePath
       if (ctx.clientKind === 'mobile') {
         ownerOnly(ctx, 'Only the owner can delete archived sessions.')
-        if (ctx.callerScope?.kind === 'bot-share' || !hostArchive().all().some(matches)) {
+        if (ctx.callerScope?.kind === 'bot-share' || !(await hostArchive().all()).some(matches)) {
           throw new Error('Archived transcript required')
         }
       }
@@ -240,7 +240,7 @@ export const AI_VAULT_METHODS = [
         : null
       const result = hostFailed ?? (await runtime.deleteAiVaultSession(params))
       if (result.outcome === 'deleted') {
-        hostArchive().forget(matches)
+        await hostArchive().forget(matches)
       }
       return result
     }

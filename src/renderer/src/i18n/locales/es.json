@@ -27618,7 +27618,6 @@
     "settings": {
       "delete": "Borrar",
       "thisComputer": "esta computadora",
-      "open": "Abierto",
       "updateServer": "Actualizar servidor",
       "saveError": "No se pudo guardar. Reintenta.",
       "advanced": "Avanzado",
@@ -27642,7 +27641,6 @@
       "remoteServers": "Servidores remotos de Orca",
       "showMore": "Mostrar {{count}} más",
       "showFewer": "Mostrar menos",
-      "openInSidebar": "Abrir en la barra lateral",
       "openInSidebarCopy": "Escribe lo que recuerdes o pídele a un agente: «encuentra la sesión donde arreglamos el tiempo de espera de inicio de sesión».",
       "enableOnAll": "Activar en todos los equipos",
       "wslHostNotRunning": "No está en ejecución. Inícialo para cambiar la búsqueda de sesiones.",

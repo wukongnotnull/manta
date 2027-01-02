@@ -16,7 +16,7 @@ export const STRUCTURED_AGENT_SESSION_DELETE_METHOD = defineLayoutWriteMethod({
     ownerOnly(ctx, 'Only the owner deletes chats, in Orca.')
     const result = await deleteOrcaChat(ctx.runtime, params.sessionId)
     if (result.outcome === 'deleted' || result.reason === 'not-found') {
-      hostArchive().forget((row) => row.kind === 'chat' && row.sessionId === params.sessionId)
+      await hostArchive().forget((row) => row.kind === 'chat' && row.sessionId === params.sessionId)
     }
     return result
   }

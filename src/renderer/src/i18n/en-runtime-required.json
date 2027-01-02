@@ -3560,10 +3560,6 @@
     }
   },
   "sessionHistory": {
-    "settings": {
-      "open": "Open",
-      "openInSidebar": "Open in the sidebar"
-    },
     "status": {
       "roots_one": "{{count}} session folder could not be checked.",
       "roots_other": "{{count}} session folders could not be checked.",
@@ -3955,15 +3951,9 @@
         "targetNotFolder": "\"{{name}}\" already exists at this location and is not a folder."
       }
     },
-    "groupAndSort": {
-      "viewArchived": "View archived"
-    },
     "projectSessions": {
       "newChatSessionForProject": "New chat session in {{value0}}",
       "newTerminalSessionForProject": "New terminal session in {{value0}}"
-    },
-    "sessionArchive": {
-      "deleteWithWorkspace": "Also delete archived sessions in the selected workspaces"
     },
     "windowMenu": {
       "openCountInNewWindow_one": "Open {{count}} Workspace in New Window",

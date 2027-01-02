@@ -5045,9 +5045,6 @@
   "auto.components.settings.Settings.6855b0f77d": {
     "ko": "Orca를 병렬 에이전트 작업에 유용하게 만드는 핵심 워크플로를 완료합니다."
   },
-  "sessionHistory.settings.open": {
-    "ko": "열기"
-  },
   "auto.components.settings.automations.keywordRuns": {
     "ko": "실행"
   },

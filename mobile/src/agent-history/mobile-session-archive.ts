@@ -1,9 +1,12 @@
-import { isAiVaultAgent } from '../../../src/shared/ai-vault/contracts/ai-vault-types'
-import { archiveIdentity } from '../../../src/shared/agent-session/session-archive'
+import {
+  isAiVaultAgent,
+  type AiVaultSession
+} from '../../../src/shared/ai-vault/contracts/ai-vault-types'
 import type { OrcaChatDeleteResult } from '../../../src/shared/agent-session/chat-deletion/orca-chat-delete'
 import type { AiVaultDeleteSessionResult } from '../../../src/shared/ai-vault/contracts/ai-vault-session-deletion'
 import { useEffect, useState } from 'react'
 import {
+  archiveIdentity,
   fetchArchives,
   readArchiveRecord,
   type ArchiveRecord,
@@ -15,7 +18,6 @@ import {
   normalizeAgentProviderSession
 } from '../../../src/shared/agent-session/lifecycle/agent-session-resume'
 import { providerSessionLocatorIdentifies } from '../../../src/shared/agent-session/lifecycle/resume/agent-provider-session-equality'
-import type { AiVaultSession } from '../../../src/shared/ai-vault/contracts/ai-vault-types'
 import type { MobileSessionTab } from '../session/tabs/mobile-session-tabs'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
 import { callAgentSession } from '../session/native-chat/agent-session/mobile-structured-agent-session-rpc'

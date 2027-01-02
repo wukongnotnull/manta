@@ -59,7 +59,7 @@ export type ChatHistorySweepDeps = {
     shouldDelete: (target: ChatHistoryTarget) => Promise<boolean>,
     stillGone: () => Promise<boolean>
   ) => Promise<ChatHistorySweepResult>
-  listNativeChats?: () => readonly AgentSessionRecord[]
+  listNativeChats?: () => readonly AgentSessionRecord[] | Promise<readonly AgentSessionRecord[]>
   forgetNativeChats?: (
     chats: AgentSessionRecord[],
     shouldForget: (chat: AgentSessionRecord) => Promise<boolean>

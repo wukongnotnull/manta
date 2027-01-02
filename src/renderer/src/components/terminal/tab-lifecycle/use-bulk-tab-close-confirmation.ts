@@ -7,6 +7,8 @@ import {
   type BulkTabCloseScope
 } from '../../../../../shared/workspace-layout/tab-groups/bulk-tab-close-confirmation'
 
+const loadBatchArchive = () => import('@/lib/agent-session/archive/batch-archive')
+
 export function useBulkTabCloseConfirmation(worktreeId: string | null) {
   const confirm = useConfirmationDialog()
   return useCallback(
@@ -35,13 +37,11 @@ export function useBulkTabCloseConfirmation(worktreeId: string | null) {
           closeTabs
         )
       if (scope !== 'editors' && worktreeId) {
-        void import('@/lib/agent-session/archive/batch-archive').then(
-          async ({ tryArchiveBatch }) => {
-            if (!(await tryArchiveBatch(worktreeId, selectTabIds, closeTabs, confirm))) {
-              await run()
-            }
+        void loadBatchArchive().then(async ({ tryArchiveBatch }) => {
+          if (!(await tryArchiveBatch(worktreeId, selectTabIds, closeTabs, confirm))) {
+            await run()
           }
-        )
+        })
       } else {
         void run()
       }

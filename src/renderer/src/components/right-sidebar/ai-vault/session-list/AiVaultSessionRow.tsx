@@ -1,4 +1,4 @@
-import { useSyncExternalStore as useArchiveStatus } from 'react'
+import { useCallback, useSyncExternalStore as useArchiveStatus, type DragEvent } from 'react'
 import { subscribeToArchive } from '@/lib/agent-session/archive/session-archive-store'
 import { historyArchive } from '@/lib/agent-session/archive/history-archive'
 import {
@@ -8,8 +8,6 @@ import {
 import { isBotGroupMemberSession } from '../../../../../../shared/bots/bot-group'
 import { isAntigravityReferenceSession } from '../../../../../../shared/agent-session/lifecycle/provider-handles/antigravity-session-origin'
 import type { AiVaultSubagentResumeActions } from './AiVaultSessionSubagents'
-import { useCallback } from 'react'
-import type React from 'react'
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { cn } from '@/lib/class-names'
 import {
@@ -149,7 +147,7 @@ export function VaultSessionRow({
     ? t('auto.components.right.sidebar.AiVaultSessionRow.hideDetails', 'Hide Details')
     : t('auto.components.right.sidebar.AiVaultSessionRow.showDetails', 'Show Details')
   const startResumeDrag = useCallback(
-    (event: React.DragEvent<HTMLElement>): void => {
+    (event: DragEvent<HTMLElement>): void => {
       event.stopPropagation()
       if (!draggable) {
         event.preventDefault()

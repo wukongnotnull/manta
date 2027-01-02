@@ -27447,9 +27447,7 @@
       "remoteServers": "Orca 遠端伺服器",
       "showMore": "顯示另外 {{count}} 個",
       "showFewer": "顯示較少",
-      "openInSidebar": "在側邊欄開啟",
       "openInSidebarCopy": "輸入你記得的內容，或請代理程式「找出我們修正登入逾時的那個工作階段」。",
-      "open": "開啟",
       "enableOnAll": "在所有電腦上啟用",
       "wslHostNotRunning": "未執行。請先啟動以變更工作階段搜尋。",
       "wslHostUnavailable": "目前無法使用。"

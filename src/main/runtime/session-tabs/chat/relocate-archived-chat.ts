@@ -48,10 +48,10 @@ export async function relocateArchivedChat(
   }
   const authority = await prepare(target)
   try {
-    authority.check()
-    if (!hostArchive().run({ action: 'current', entry }).applied) {
+    if (!(await hostArchive().run({ action: 'current', entry })).applied) {
       return false
     }
+    authority.check()
     const moved = await store.rekeyWorkspaceLocations([
       {
         archivedSessionId: entry.sessionId,

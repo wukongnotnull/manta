@@ -5,15 +5,15 @@ import type { WorkerTerminalResourceRow } from '../../../../../orchestration/ter
 import type { WorkerTerminalReleaseRuntime } from '../../../../../orchestration/terminal-authority/release/worker-terminal-release-runtime'
 import { parsePaneKey } from '../../../../../../../shared/workspace-layout/stable-pane-id'
 import { isResumableTuiAgent } from '../../../../../../../shared/agent-session/lifecycle/agent-session-resume'
-import { isPersonWorkspaceKey } from '../../../../../../../shared/workspace/identity/person-workspace-key'
+import { isArchivableWorkspace } from '../../../../../../../shared/agent-session/session-archive'
 
-export function saveFinishedWorker(
+export async function saveFinishedWorker(
   runtime: WorkerTerminalReleaseRuntime,
   row: WorkerTerminalResourceRow,
   chat?: { sessionId: string; agent?: string; worktreeId: string }
 ) {
   const worktreeId = chat?.worktreeId ?? row.worktree_id
-  if (!worktreeId || isPersonWorkspaceKey(worktreeId)) {
+  if (!isArchivableWorkspace(worktreeId)) {
     return null
   }
   const resume = readWorkerResumeSession(row)
@@ -26,12 +26,16 @@ export function saveFinishedWorker(
     return null
   }
   const tabId = chat?.sessionId ?? (row.pane_key ? parsePaneKey(row.pane_key)?.tabId : undefined)
-  const tab = runtime.savedTabsForWorktree?.(worktreeId).find((t) => t.entityId === tabId)
+  const savedTab = () =>
+    runtime.savedTabsForWorktree?.(worktreeId).find((t) => t.entityId === tabId)
+  const tab = savedTab()
   if (tab?.isPinned) {
     return null
   }
   const store = hostArchive()
-  const entry = store.run({
+  const {
+    entries: [entry]
+  } = await store.run({
     action: 'save',
     entry: {
       ...identity,
@@ -42,6 +46,11 @@ export function saveFinishedWorker(
       pinned: false,
       automatic: true
     }
-  }).entries[0]
-  return () => store.run({ action: 'remove', entry })
+  })
+  const rollback = () => store.run({ action: 'remove', entry })
+  if (savedTab()?.isPinned) {
+    await rollback()
+    return null
+  }
+  return rollback
 }

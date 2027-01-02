@@ -1,6 +1,6 @@
 import { mobileCloseFeedback } from '../../agent-history/mobile-archive-notice'
 import { saveMobileTabArchive } from './mobile-tab-archive'
-import { mobileArchive } from '../../agent-history/mobile-session-archive'
+import { canArchiveMobileTab, mobileArchive } from '../../agent-history/mobile-session-archive'
 import type { ArchiveRecord } from '../../../../src/shared/agent-session/session-archive'
 import {
   pendingSelectionHandle,
@@ -200,7 +200,7 @@ export function useMobileSessionCloseActions(scope: MobileSessionContentCreateAc
       }
     }
     try {
-      if (!options.expectedTerminal) {
+      if (!options.expectedTerminal && (options.batch || canArchiveMobileTab(tab))) {
         saved = await saveMobileTabArchive(client, hostId, worktreeId, tab, !!options.batch, () =>
           sessionTabsRef.current.find((candidate) => candidate.id === tab.id)
         )

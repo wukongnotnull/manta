@@ -1,7 +1,9 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
-import { writeFileAtomically } from '../../filesystem/atomic-file-publication'
+import { writeOwnerOnlyFileDurable } from '../../filesystem/owner-only-durable-file-write'
+import { runKeyedSerializedOperation } from '../../../shared/concurrency/keyed-serialized-operations'
+import { isDefinitiveAbsence } from '../../../shared/errors/definitive-filesystem-absence'
 import {
   archiveIdentity,
   readArchiveRecord,
@@ -11,14 +13,36 @@ import {
 } from '../../../shared/agent-session/session-archive'
 
 type State = { entries: ArchiveRecord[]; removed: Record<string, number> }
+const queues = new Map<string, Promise<void>>()
+
+function isArchiveFile(value: unknown): value is { entries: unknown[]; removed: State['removed'] } {
+  return (
+    !!value &&
+    typeof value === 'object' &&
+    'entries' in value &&
+    Array.isArray(value.entries) &&
+    'removed' in value &&
+    !!value.removed &&
+    typeof value.removed === 'object' &&
+    !Array.isArray(value.removed) &&
+    Object.values(value.removed).every(Number.isSafeInteger)
+  )
+}
+
 export class SessionArchive {
   constructor(private readonly file: string) {}
-  private read(): State {
-    if (!existsSync(this.file)) {
-      return { entries: [], removed: {} }
+  private async read(): Promise<State> {
+    let text: string
+    try {
+      text = await readFile(this.file, 'utf8')
+    } catch (error) {
+      if (isDefinitiveAbsence(error)) {
+        return { entries: [], removed: {} }
+      }
+      throw error
     }
-    const raw = JSON.parse(readFileSync(this.file, 'utf8')) as State
-    if (!Array.isArray(raw.entries) || !raw.removed) {
+    const raw: unknown = JSON.parse(text)
+    if (!isArchiveFile(raw)) {
       throw new Error('Unreadable archive')
     }
     return {
@@ -33,13 +57,18 @@ export class SessionArchive {
     }
   }
   private write(state: State) {
-    writeFileAtomically(this.file, JSON.stringify(state), { mode: 0o600 })
+    return writeOwnerOnlyFileDurable(this.file, JSON.stringify(state))
   }
-  all(): ArchiveRecord[] {
-    return this.read().entries
+  private withState<T>(operation: (state: State) => Promise<T> | T): Promise<T> {
+    return runKeyedSerializedOperation(queues, this.file, async () => operation(await this.read()))
+  }
+  all(): Promise<ArchiveRecord[]> {
+    return this.withState((state) => state.entries)
   }
   forget(predicate: (entry: ArchiveRecord) => boolean) {
-    const state = this.read()
+    return this.withState((state) => this.remove(state, predicate))
+  }
+  private async remove(state: State, predicate: (entry: ArchiveRecord) => boolean) {
     const before = state.entries.length
     state.entries = state.entries.filter((entry) => {
       if (!predicate(entry)) {
@@ -49,11 +78,13 @@ export class SessionArchive {
       return false
     })
     if (state.entries.length !== before) {
-      this.write(state)
+      await this.write(state)
     }
   }
-  run(request: ArchiveRequest): ArchiveReply {
-    const state = this.read()
+  run(request: ArchiveRequest): Promise<ArchiveReply> {
+    return this.withState((state) => this.apply(state, request))
+  }
+  private async apply(state: State, request: ArchiveRequest): Promise<ArchiveReply> {
     if (request.action === 'list') {
       const offset = request.offset ?? 0
       const entries: ArchiveRecord[] = []
@@ -77,7 +108,7 @@ export class SessionArchive {
     }
     if (action === 'remove') {
       if (matches) {
-        this.forget((v) => archiveIdentity(v) === key)
+        await this.remove(state, (v) => archiveIdentity(v) === key)
       }
       return { applied: matches, entries: [] }
     }
@@ -98,7 +129,7 @@ export class SessionArchive {
       (a, b) => b.archivedAt - a.archivedAt
     )
     delete state.removed[key]
-    this.write(state)
+    await this.write(state)
     return { applied: true, entries: [saved] }
   }
 }

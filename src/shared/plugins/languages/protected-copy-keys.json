@@ -2476,6 +2476,7 @@
     "shell.uncConfirm.detail",
     "shell.uncConfirm.open",
     "shell.uncConfirm.title",
+    "sidebar.sessionArchive.deleteWithWorkspace",
     "sourceControl.discard.delete",
     "sourceControl.discard.deleteUntrackedFileDescription",
     "sourceControl.discard.deleteUntrackedFilesDescription",

@@ -10,7 +10,15 @@ import type { ExecutionHostId } from '../../../../../shared/execution-host/execu
 let entries: ArchivedSession[] | undefined
 export function cachedArchives() {
   if (!entries) {
-    entries = listArchivedSessions() ?? []
+    const current = listArchivedSessions()
+    if (
+      !current ||
+      typeof window === 'undefined' ||
+      typeof window.addEventListener !== 'function'
+    ) {
+      return current ?? []
+    }
+    entries = current
     subscribeToArchive(() => {
       entries = listArchivedSessions() ?? []
     })

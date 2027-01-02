@@ -1,3 +1,4 @@
+import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import { structuredAgentSessionTargetForHost } from '@/runtime/native-chat/session-ownership/structured-agent-session-owner'
 import { useAppStore } from '@/store'
@@ -113,12 +114,13 @@ export function watchArchiveChanges(refresh: (offline: ExecutionHostId[]) => voi
       }
     })
   }
-  update()
-  const timer = window.setInterval(update, 15000)
-  window.addEventListener('focus', update)
+  const stop = installWindowVisibilityInterval({
+    intervalMs: 15000,
+    run: update,
+    slowWhileUnfocused: true
+  })
   return () => {
     active = false
-    window.clearInterval(timer)
-    window.removeEventListener('focus', update)
+    stop()
   }
 }

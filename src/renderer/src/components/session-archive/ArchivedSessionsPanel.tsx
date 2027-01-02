@@ -1,4 +1,5 @@
-import { DotsThree } from '@phosphor-icons/react'
+import { DotsThree, MagnifyingGlass, PushPin } from '@phosphor-icons/react'
+import { HostCombobox } from '@/components/host-picker/HostCombobox'
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -28,7 +29,6 @@ import { useShallow } from '@/store/shallow'
 import { deleteArchiveLog } from '@/lib/agent-session/archive/delete-archive'
 import { toast } from 'sonner'
 import { useEffect, useState, type Ref } from 'react'
-import { MagnifyingGlass, PushPin } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
@@ -42,24 +42,44 @@ import { restoreArchivedSession } from '@/lib/agent-session/archive/restore-arch
 import { selectExecutionHostDisplayLabel } from '@/runtime/hosts/display/execution-host-display-label'
 import { useAppStoreFields, useAppStoreFieldsWhen } from '@/store/use-app-store-keys'
 
-function useArchiveHostLabel(hostId: ArchivedSession['hostId']) {
-  const t = useTranslate()
-  return useAppStoreFields(
-    [
-      'settings',
-      'runtimeEnvironments',
-      'runtimeStatusByEnvironmentId',
-      'sshTargetLabels',
-      'removedSshTargetLabels',
-      'sshStateByEnvironment'
-    ],
-    (state) => selectExecutionHostDisplayLabel(state, hostId, { t })
-  )
-}
+const hostLabelFields = [
+  'settings',
+  'runtimeEnvironments',
+  'runtimeStatusByEnvironmentId',
+  'sshTargetLabels',
+  'removedSshTargetLabels',
+  'sshStateByEnvironment'
+] as const
 
-function ArchiveHostOption({ id }: { id: ArchivedSession['hostId'] }) {
-  const label = useArchiveHostLabel(id)
-  return <SelectItem value={id}>{label}</SelectItem>
+function ArchiveHostFilter({
+  hosts,
+  value,
+  onChange
+}: {
+  hosts: ArchivedSession['hostId'][]
+  value: string
+  onChange: (host: string) => void
+}) {
+  const t = useTranslate()
+  const all = t('sidebar.sessionArchive.hosts', 'All hosts')
+  const labels = useAppStoreFields(
+    hostLabelFields,
+    useShallow((state) => hosts.map((id) => selectExecutionHostDisplayLabel(state, id, { t })))
+  )
+  const options = [
+    { id: 'all', label: all },
+    ...hosts.map((id, index) => ({ id, label: labels[index] }))
+  ]
+  return (
+    <HostCombobox
+      className="min-w-0 flex-1"
+      value={value}
+      onChange={onChange}
+      options={options}
+      placeholder={all}
+      searchFrom={8}
+    />
+  )
 }
 
 function ArchiveRow({
@@ -76,7 +96,9 @@ function ArchiveRow({
   failed?: 'gone' | 'workspace-missing'
 }): React.JSX.Element {
   const t = useTranslate()
-  const host = useArchiveHostLabel(entry.hostId)
+  const host = useAppStoreFields(hostLabelFields, (state) =>
+    selectExecutionHostDisplayLabel(state, entry.hostId, { t })
+  )
   const label = t('sidebar.sessionArchive.restore', 'Restore')
   const [target, setTarget] = useState('')
   const choices = useAppStoreFieldsWhen(
@@ -259,8 +281,6 @@ export function ArchivedSessionsPanel({
           'Could not delete the session. Its archive entry was kept.'
         )
       )
-    } finally {
-      setBusy(false)
     }
   }
   async function restore(entry: ArchivedSession, worktreeId?: string): Promise<void> {
@@ -292,17 +312,7 @@ export function ArchivedSessionsPanel({
         />
       </div>
       <div className="flex gap-2">
-        <Select value={host} onValueChange={setHost}>
-          <SelectTrigger className="min-w-0 flex-1">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">{t('sidebar.sessionArchive.hosts', 'All hosts')}</SelectItem>
-            {hosts.map((id) => (
-              <ArchiveHostOption key={id} id={id} />
-            ))}
-          </SelectContent>
-        </Select>
+        <ArchiveHostFilter hosts={hosts} value={host} onChange={setHost} />
         <Select value={source} onValueChange={setSource}>
           <SelectTrigger>
             <SelectValue />
@@ -332,7 +342,7 @@ export function ArchivedSessionsPanel({
               busy={busy}
               failed={failed?.key === archiveKey(entry) ? failed.reason : undefined}
               onRestore={(id) => void restore(entry, id)}
-              onDelete={(only) => void remove(entry, only)}
+              onDelete={(only) => void remove(entry, only).finally(() => setBusy(false))}
             />
           ))}
         </ul>

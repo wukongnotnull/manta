@@ -643,7 +643,6 @@
       "newSection": "New section",
       "resetDefaults": "Reset to defaults",
       "viewAll": "View all",
-      "viewArchived": "View archived",
       "activity1d": "1d",
       "activity3d": "3d",
       "activity7d": "7d",
@@ -27769,9 +27768,7 @@
       "remoteServers": "Orca remote servers",
       "showMore": "Show {{count}} more",
       "showFewer": "Show fewer",
-      "openInSidebar": "Open in the sidebar",
       "openInSidebarCopy": "Type what you remember, or ask an agent: “find the session where we fixed the login timeout.”",
-      "open": "Open",
       "enableOnAll": "Enable everywhere",
       "wslHostNotRunning": "Not running. Start it to change session search.",
       "wslHostUnavailable": "Not available right now."

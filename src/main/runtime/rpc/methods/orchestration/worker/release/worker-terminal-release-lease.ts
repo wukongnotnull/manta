@@ -54,3 +54,23 @@ function structuredWorkerTerminalLeaseIsCurrent(
     !db.workerTerminalResourceHasIdentityConflict(resource.id)
   )
 }
+
+/** This dispatch still owns the row and a release of it is under way: requested or closing. */
+export function holdsReleaseIntent(
+  resource: WorkerTerminalResourceRow,
+  dispatchId: string
+): boolean {
+  return (
+    resource.owner_dispatch_id === dispatchId &&
+    resource.ownership_state === 'owned' &&
+    (resource.release_state === 'requested' || resource.release_state === 'releasing')
+  )
+}
+
+export function isStillReleasing(resource: WorkerTerminalResourceRow, dispatchId: string): boolean {
+  return (
+    resource.owner_dispatch_id === dispatchId &&
+    resource.ownership_state === 'owned' &&
+    resource.release_state === 'releasing'
+  )
+}

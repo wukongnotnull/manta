@@ -26882,8 +26882,7 @@
       "expandAll": "全部展开",
       "newSection": "新建分区",
       "resetDefaults": "恢复默认",
-      "viewAll": "查看全部",
-      "viewArchived": "查看已归档"
+      "viewAll": "查看全部"
     },
     "sessionStatus": {
       "needsAttention": "需要关注",
@@ -27680,9 +27679,7 @@
       "remoteServers": "Orca 远程服务器",
       "showMore": "再显示 {{count}} 个",
       "showFewer": "收起",
-      "openInSidebar": "在侧边栏中打开",
       "openInSidebarCopy": "输入你记得的内容，或询问智能体：“查找我们修复登录超时问题的那个会话”",
-      "open": "打开",
       "enableOnAll": "在所有电脑上启用",
       "wslHostNotRunning": "未运行。启动后可更改会话搜索。",
       "wslHostUnavailable": "目前不可用。",

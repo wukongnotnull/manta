@@ -53,7 +53,7 @@ export function useWorkspaceArchiveDeletion(
       />
       {t(
         'sidebar.sessionArchive.deleteWithWorkspace',
-        'Also delete archived sessions in these workspaces'
+        'Also delete archived sessions in the selected workspaces'
       )}
     </label>
   )

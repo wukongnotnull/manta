@@ -188,7 +188,7 @@ export async function sweepNativeChatsWithTelemetry(input: {
   parentIds: Set<string>
   botsRoot?: string | null
   botsRootPaths: readonly string[]
-  listNativeChats?: () => readonly AgentSessionRecord[]
+  listNativeChats?: () => readonly AgentSessionRecord[] | Promise<readonly AgentSessionRecord[]>
   forgetNativeChats?: (
     chats: AgentSessionRecord[],
     shouldForget: (chat: AgentSessionRecord) => Promise<boolean>
@@ -222,7 +222,7 @@ export async function sweepNativeChatsWithTelemetry(input: {
     }
   }
   const candidates: { path: string; chat: AgentSessionRecord }[] = []
-  for (const record of listNativeChats()) {
+  for (const record of await listNativeChats()) {
     const classified = classifyNativeChatForSweep(record, input.now, input.botsRootPaths)
     if (classified.kind === 'candidate') {
       candidates.push({ path: classified.path, chat: record })

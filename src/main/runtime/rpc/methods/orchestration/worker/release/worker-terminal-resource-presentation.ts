@@ -151,3 +151,14 @@ export function receiptForUnchangedRelease(
 export function unknownWriteApplied(row: WorkerTerminalResourceRow, dispatchId: string): boolean {
   return row.owner_dispatch_id === dispatchId && row.release_state === 'unknown'
 }
+
+export function retainUnproven(
+  db: OrchestrationDb,
+  dispatchId: string,
+  resourceId: string
+): WorkerReleaseReceipt {
+  return receiptForUnchangedRelease(
+    dispatchId,
+    db.revertWorkerTerminalReleaseToRetained(resourceId, 'identity_unproven', dispatchId)
+  )
+}

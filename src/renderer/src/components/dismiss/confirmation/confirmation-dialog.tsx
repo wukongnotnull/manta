@@ -17,6 +17,12 @@ const LazyConfirmationDialogSurface = lazyWithRetry(
   { reloadKey: 'confirmation-dialog-surface' }
 )
 
+function syncInitialArchives() {
+  void import('@/lib/agent-session/archive/host-archive-client').then(({ syncArchives }) =>
+    syncArchives()
+  )
+}
+
 export function ConfirmationDialogProvider({
   children
 }: {
@@ -64,11 +70,7 @@ export function ConfirmationDialogProvider({
   }, [])
 
   useEffect(() => registerArchivePrompt(confirm), [confirm])
-  useEffect(() => {
-    void import('@/lib/agent-session/archive/host-archive-client').then(({ syncArchives }) =>
-      syncArchives()
-    )
-  }, [])
+  useEffect(syncInitialArchives, [])
   const settleRequest = useCallback(
     (
       request: ConfirmationDialogRequest,

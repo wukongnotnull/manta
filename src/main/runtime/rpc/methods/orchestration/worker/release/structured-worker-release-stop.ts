@@ -53,37 +53,49 @@ export async function stopStructuredWorkerForRelease(args: {
     return settleStructuredRelease(args)
   }
   // Once Sleep has judged the admission, it is spent: a close now would skip the turn check.
-  let rollback: (() => unknown) | undefined
-  const stop =
-    slept === 'not_applicable'
-      ? await stopStructuredWorker(
-          structured,
-          runtime,
-          admitClose
-            ? {
-                admitClose: (work) => {
-                  if (!work.sessionId || !admitClose(work)) {
-                    return false
-                  }
-                  const cancel = saveFinishedWorker(runtime, resource, {
-                    sessionId: work.sessionId,
-                    agent: structured.agent ?? undefined,
-                    worktreeId: structured.worktreeId
-                  })
-                  if (!cancel) {
-                    db.deferWorkerTerminalAutoRelease(resource.id)
-                    return false
-                  }
-                  rollback = cancel
-                  return true
-                },
-                closesHeldTab: true
-              }
-            : undefined
-        )
-      : { stopped: false, closeAttempted: slept === 'unproven' }
+  const sessionId =
+    slept === 'not_applicable' && admitClose
+      ? requireRunningStructuredWorker(structured).sessionId
+      : undefined
+  const rollback = sessionId
+    ? await saveFinishedWorker(runtime, resource, {
+        sessionId,
+        agent: structured.agent ?? undefined,
+        worktreeId: structured.worktreeId
+      })
+    : undefined
+  const defer = () => {
+    const current = db.getWorkerTerminalResource(resource.id)
+    if (current?.owner_dispatch_id === dispatchId) {
+      db.deferWorkerTerminalAutoRelease(resource.id)
+    }
+    return false
+  }
+  if (rollback === null) {
+    defer()
+    return receiptForUnchangedRelease(dispatchId, db.getWorkerTerminalResource(resource.id))
+  }
+  let stop
+  try {
+    stop =
+      slept === 'not_applicable'
+        ? await stopStructuredWorker(
+            structured,
+            runtime,
+            admitClose
+              ? {
+                  admitClose: (work) => (work.sessionId === sessionId ? admitClose(work) : defer()),
+                  closesHeldTab: true
+                }
+              : undefined
+          )
+        : { stopped: false, closeAttempted: slept === 'unproven' }
+  } finally {
+    if (!stop?.stopped) {
+      await rollback?.()
+    }
+  }
   if (!stop.stopped) {
-    rollback?.()
     const current = db.getWorkerTerminalResource(resource.id)
     if (current?.owner_dispatch_id !== dispatchId || current.release_state !== 'releasing') {
       // Refused in the session lane: Keep open, a new turn, a fall back to manual release, or another custody.

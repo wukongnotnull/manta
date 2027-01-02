@@ -41,15 +41,17 @@ export function archiveIdentity(entry: ArchiveRecord, hostId?: string): string {
   ])
 }
 
+export function isArchivableWorkspace(id: unknown): id is string {
+  return typeof id === 'string' && id.length > 0 && !isPersonWorkspaceKey(id)
+}
+
 export function readArchiveRecord(value: unknown): ArchiveRecord | null {
   if (!value || typeof value !== 'object') {
     return null
   }
   const v = value as Record<string, unknown>
   if (
-    typeof v.worktreeId !== 'string' ||
-    !v.worktreeId ||
-    isPersonWorkspaceKey(v.worktreeId) ||
+    !isArchivableWorkspace(v.worktreeId) ||
     typeof v.title !== 'string' ||
     typeof v.workspaceName !== 'string' ||
     typeof v.pinned !== 'boolean' ||

@@ -48,9 +48,9 @@ export function deleteChatHistoryOfDeletedWorkspaces(
     listSessions: createHostChatHistorySessionLister(listCodexHomes, now),
     deleteSessions: async (allTargets, shouldDelete, stillGone) => {
       const protectedLogs = new Set(
-        hostArchive()
-          .all()
-          .map((row) => (row.kind === 'terminal' ? row.providerSession.transcriptPath : undefined))
+        (await hostArchive().all()).map((row) =>
+          row.kind === 'terminal' ? row.providerSession.transcriptPath : undefined
+        )
       )
       const targets = allTargets.filter((t) => !protectedLogs.has(t.filePath))
       const isCodex = (target: ChatHistoryTarget): boolean => target.agent === 'codex'
@@ -74,11 +74,9 @@ export function deleteChatHistoryOfDeletedWorkspaces(
           : empty
       return buildSplitTranscriptResult(others.length, swept, codex.length, rollouts)
     },
-    listNativeChats: () => {
+    listNativeChats: async () => {
       const protectedChats = new Set(
-        hostArchive()
-          .all()
-          .map((row) => (row.kind === 'chat' ? row.sessionId : undefined))
+        (await hostArchive().all()).map((row) => (row.kind === 'chat' ? row.sessionId : undefined))
       )
       return listHostNativeChats().filter(
         (chat) =>

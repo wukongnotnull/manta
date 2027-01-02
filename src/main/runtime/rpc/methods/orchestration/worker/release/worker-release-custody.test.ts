@@ -1,4 +1,8 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it, vi, onTestFinished } from 'vitest'
+import * as profilePaths from '../../../../../../orca-profiles/profile-storage-paths'
 import type { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
 import type { OrcaRuntimeService } from '../../../../../orca-runtime'
 import '../../../../../orchestration/db/contract-constants'
@@ -47,6 +51,23 @@ describe('worker release stays within its own custody', () => {
   const loseWorkerTerminal: WorkerReleaseFixture['loseWorkerTerminal'] = (listing) =>
     fixture.loseWorkerTerminal(listing)
   const goneAfterSettle = () => fixture.goneAfterSettle()
+
+  async function claimAutomaticRelease() {
+    const dir = mkdtempSync(join(tmpdir(), 'manta-worker-archive-'))
+    onTestFinished(() => rmSync(dir, { recursive: true, force: true }))
+    vi.spyOn(profilePaths, 'getProfileUserDataPath').mockReturnValue(dir)
+    vi.spyOn(runtime, 'isWorkerAgentInTurn').mockReturnValue(false)
+    const { dispatchId } = await startSettledWorker()
+    fixture.saveSession(db.getWorkerTerminalResourceByOwner(dispatchId)!.id, 'worker-resume')
+    db.db
+      .prepare(
+        `UPDATE worker_terminal_resources SET auto_release_at = datetime('now', '-1 minute'),
+           auto_release_dispatch_id = owner_dispatch_id WHERE owner_dispatch_id = ?`
+      )
+      .run(dispatchId)
+    expect(db.claimDueWorkerTerminalAutoReleases(Date.now())).toBe(1)
+    return dispatchId
+  }
 
   it('shares one proof between two joined releases of a finished worker; only one reports released', async () => {
     setup()
@@ -249,15 +270,7 @@ describe('worker release stays within its own custody', () => {
     'reports the Keep open that won during an automatic close (%s), and announces no release',
     async (outcome) => {
       setup()
-      vi.spyOn(runtime, 'isWorkerAgentInTurn').mockReturnValue(false)
-      const { dispatchId } = await startSettledWorker()
-      db.db
-        .prepare(
-          `UPDATE worker_terminal_resources SET auto_release_at = datetime('now', '-1 minute'),
-             auto_release_dispatch_id = owner_dispatch_id WHERE owner_dispatch_id = ?`
-        )
-        .run(dispatchId)
-      expect(db.claimDueWorkerTerminalAutoReleases(Date.now())).toBe(1)
+      const dispatchId = await claimAutomaticRelease()
       const closing = deferred<{ handle: string; tabId: string; ptyKilled: boolean }>()
       vi.mocked(runtime.closeTerminal).mockImplementationOnce(() => closing.promise)
       const notified = vi.mocked(runtime.notifyMessageArrived).mock.calls.length
@@ -326,15 +339,7 @@ describe('worker release stays within its own custody', () => {
     'answers a held automatic close that fails ($failure; Keep open, Allow Auto-Close and a fresh release joined: $toggled) from the row as it is now',
     async ({ toggled, failure }) => {
       setup()
-      vi.spyOn(runtime, 'isWorkerAgentInTurn').mockReturnValue(false)
-      const { dispatchId } = await startSettledWorker()
-      db.db
-        .prepare(
-          `UPDATE worker_terminal_resources SET auto_release_at = datetime('now', '-1 minute'),
-             auto_release_dispatch_id = owner_dispatch_id WHERE owner_dispatch_id = ?`
-        )
-        .run(dispatchId)
-      expect(db.claimDueWorkerTerminalAutoReleases(Date.now())).toBe(1)
+      const dispatchId = await claimAutomaticRelease()
       const closing = deferred<{ handle: string; tabId: string; ptyKilled: boolean }>()
       vi.mocked(runtime.closeTerminal).mockImplementationOnce(() => closing.promise)
 
@@ -392,15 +397,7 @@ describe('worker release stays within its own custody', () => {
     "reports a close that lost custody (%s) as transferred, never with the successor's state or error",
     async (outcome) => {
       setup()
-      vi.spyOn(runtime, 'isWorkerAgentInTurn').mockReturnValue(false)
-      const { dispatchId } = await startSettledWorker()
-      db.db
-        .prepare(
-          `UPDATE worker_terminal_resources SET auto_release_at = datetime('now', '-1 minute'),
-             auto_release_dispatch_id = owner_dispatch_id WHERE owner_dispatch_id = ?`
-        )
-        .run(dispatchId)
-      expect(db.claimDueWorkerTerminalAutoReleases(Date.now())).toBe(1)
+      const dispatchId = await claimAutomaticRelease()
       const closing = deferred<{ handle: string; tabId: string; ptyKilled: boolean }>()
       vi.mocked(runtime.closeTerminal).mockImplementationOnce(() => closing.promise)
       const notified = vi.mocked(runtime.notifyMessageArrived).mock.calls.length

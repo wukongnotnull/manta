@@ -24,7 +24,7 @@ import {
 } from '@/runtime/workspace-layout/intents/layout-owner-pending-tabs'
 import { isAgentSessionId } from '../../../../../shared/agent-session/identity/agent-session-id'
 import { chatPaneKey } from '../../../../../shared/agent-session/view/chat-pane-address'
-import { isPersonWorkspaceKey } from '../../../../../shared/workspace/identity/person-workspace-key'
+import { isArchivableWorkspace } from '../../../../../shared/agent-session/session-archive'
 import type { Tab } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import { getStructuredAgentSessionLaunchLifecycle } from '../launch/structured-agent-session-launch-registry'
 import { admitStructuredAgentSession } from '../structured-agent-session-busy'
@@ -53,7 +53,7 @@ export function capture(target: ArchiveTarget) {
   const tab = workspaceTabs(state.unifiedTabsByWorktree, worktreeId)?.find(
     (item) => item.id === tabId || (item.contentType === 'terminal' && item.entityId === tabId)
   )
-  if (!tab || isPendingTab(tab.id) || isPersonWorkspaceKey(worktreeId)) {
+  if (!tab || isPendingTab(tab.id) || !isArchivableWorkspace(worktreeId)) {
     return null
   }
   const worktree = state.getKnownWorktreeById(worktreeId, tab.executionHostId)

@@ -27073,9 +27073,7 @@
       "remoteServers": "Orca リモートサーバー",
       "showMore": "{{count}} をもっと見る",
       "showFewer": "表示数を減らす",
-      "openInSidebar": "サイドバーで開く",
       "openInSidebarCopy": "覚えていることを入力するか、Agent に「ログインタイムアウトを修正したセッションを見つけてください」と尋ねます。",
-      "open": "オープン",
       "enableOnAll": "すべての端末で有効化",
       "wslHostNotRunning": "実行中ではありません。セッション検索を変更するには起動してください。",
       "wslHostUnavailable": "現在利用できません。"
