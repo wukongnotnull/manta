@@ -210,7 +210,6 @@ export function useTerminalPaneChatProjection({
     chatPaneOwnsTabWideLaunchDraft,
     activePaneIsChatLeaf,
     activeAgentId,
-    resolveAgentForLeaf,
     activePaneCanContinueInNewSession,
     contextMenuCanContinueInNewSession,
     activePaneCanResumeInChat,

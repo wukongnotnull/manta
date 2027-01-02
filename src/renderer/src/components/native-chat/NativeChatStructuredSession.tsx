@@ -4,7 +4,6 @@ import { NativeChatPairedServerAskStack } from './paired-server-asks/NativeChatP
 import { NativeChatUsageLimitActionsProvider } from './usage/NativeChatUsageLimitActions'
 import { NativeChatStructuredDockFooter } from './pane/dock/NativeChatStructuredDockFooter'
 import { NativeChatOrcaStopContext } from './messages/notices/native-chat-orca-stop-context'
-import { useNativeChatHandOff } from './pane/actions/use-native-chat-hand-off'
 import { useNativeChatStructuredPaneNotices } from '@/components/native-chat/messages/notices/use-native-chat-structured-pane-notices'
 import { useNativeChatSessionSwapState } from './pane/ownership/use-native-chat-session-swap-state'
 import { useStructuredChatLiveSession } from './session/structured/use-structured-chat-live-session'
@@ -126,16 +125,8 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
   // Final read refusal replaces the pane because no existing action can succeed.
   const viewState = selectNativeChatViewState(session, { readRetries: readFailure?.final !== true })
   const imageRuntimeContext = useNativeChatImageRuntimeContext(props.tabId)
-  const handOff = useNativeChatHandOff({
-    pane: activeProps,
-    directory: fileLinkContext,
-    messages: controller.messages,
-    epoch: controller.epoch,
-    focusComposer
-  })
   const paneCommands = useStructuredNativeChatPaneCommands({
     pane: activeProps,
-    handOff,
     sessionContext: controller,
     ownerWorktreeId,
     composerRef,
@@ -400,7 +391,6 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
               </NativeChatUsageLimitActionsProvider>
             </NativeChatActivityFrame>
           </NativeChatSubagentSheetLayer>
-          {handOff.dialog}
           <NativeChatRewindDialogHost controller={controller.rewind.dialogController} />
         </NativeChatSurface>
       </NativeChatSlackMirrorContext.Provider>
