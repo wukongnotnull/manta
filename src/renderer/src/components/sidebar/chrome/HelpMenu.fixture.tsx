@@ -21,17 +21,10 @@ function HelpMenuAnchor(): React.JSX.Element {
   )
 }
 
-async function openHelpMenu(frame: HTMLElement): Promise<void> {
+function openHelpMenu(frame: HTMLElement): void {
   frame
     .querySelector<HTMLButtonElement>('button[aria-haspopup="menu"]')
     ?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))
-  // The items chunk is lazy; wait for it rather than settling on the empty menu.
-  for (let attempt = 0; attempt < POLL_LIMIT; attempt += 1) {
-    if (frame.ownerDocument.querySelector('[role="menuitem"]')) {
-      return
-    }
-    await sleep(20)
-  }
 }
 
 function helpMenuFixture(locale: UiLanguage, width: number) {
@@ -45,7 +38,7 @@ function helpMenuFixture(locale: UiLanguage, width: number) {
         getVersion: async () => '0.3.22'
       })
       await setRendererUiLanguage(locale)
-      await openHelpMenu(frame)
+      openHelpMenu(frame)
     }
   })
 }
@@ -62,7 +55,7 @@ export const languageGridDialog = defineFixture({
   render: () => <HelpMenuAnchor />,
   interact: async (frame) => {
     await setRendererUiLanguage('zh')
-    await openHelpMenu(frame)
+    openHelpMenu(frame)
     for (let attempt = 0; attempt < POLL_LIMIT; attempt += 1) {
       const languageItem = Array.from(
         frame.ownerDocument.querySelectorAll<HTMLElement>('[role="menuitem"]')

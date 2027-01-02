@@ -9,6 +9,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { readIpcErrorDetail } from '@/runtime/errors/ipc-error'
 import type * as LanguageGridDialogModule from '@/components/languages/LanguageGridDialog'
 import { appStoreActions } from '@/store/actions'
+import { HelpMenuItems } from './HelpMenuItems'
 import { openFeedbackIssue } from './help-link-open'
 
 const loadLanguageGridDialog = (): Promise<typeof LanguageGridDialogModule> =>
@@ -17,11 +18,6 @@ const loadLanguageGridDialog = (): Promise<typeof LanguageGridDialogModule> =>
 const LanguageGridDialog = lazyWithRetry(
   () => loadLanguageGridDialog().then((module) => ({ default: module.LanguageGridDialog })),
   { reloadKey: 'language-grid-dialog' }
-)
-
-const LazyHelpMenuItems = lazyWithRetry(
-  () => import('./HelpMenuItems').then((module) => ({ default: module.HelpMenuItems })),
-  { reloadKey: 'help-menu-items' }
 )
 
 /** Help's menu rows and dialogs, so the same Help can open from its own button or as a More submenu. */
@@ -93,16 +89,14 @@ export function useHelpMenuController(dividers: HelpMenuDividers = 'default'): H
   return {
     triggerRef,
     items: (
-      <React.Suspense fallback={null}>
-        <LazyHelpMenuItems
-          dividers={dividers}
-          isRestartingOrca={isRestartingOrca}
-          onRestartOrca={handleRestartOrca}
-          onOpenFeedback={handleOpenFeedback}
-          onOpenLanguage={handleOpenLanguage}
-          onOpenMobile={handleOpenMobile}
-        />
-      </React.Suspense>
+      <HelpMenuItems
+        dividers={dividers}
+        isRestartingOrca={isRestartingOrca}
+        onRestartOrca={handleRestartOrca}
+        onOpenFeedback={handleOpenFeedback}
+        onOpenLanguage={handleOpenLanguage}
+        onOpenMobile={handleOpenMobile}
+      />
     ),
     dialog: languageDialogMounted ? (
       <React.Suspense fallback={null}>
