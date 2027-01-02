@@ -1,4 +1,4 @@
-import { CaretDown, Check, X } from '@phosphor-icons/react'
+import { CaretDown, Check } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useTranslate } from '@/i18n/use-translate'
@@ -6,7 +6,11 @@ import { cn } from '@/lib/class-names'
 import { appStoreActions } from '@/store/actions'
 import type { ChatDockLayout, ChatDockTab, DockZoneId } from './chat-dock-layout-state'
 import type { DockZoneFileCoordination } from './DockZoneContent'
-import { DockZoneTabContextMenu, type DockZoneTabCloseActions } from './DockZoneTabButton'
+import {
+  DockZoneTabCloseButton,
+  DockZoneTabContextMenu,
+  type DockZoneTabCloseActions
+} from './DockZoneTabButton'
 import type { DockZoneTabMeta } from './dock-zone-tab-layout'
 
 export function DockZoneTabCapsule({
@@ -171,7 +175,7 @@ export function DockZoneTabCapsule({
               >
                 <div
                   className={cn(
-                    'group flex h-7 items-center gap-1 rounded-md pr-1 pl-2 text-sm transition-colors',
+                    'flex h-7 items-center gap-1 rounded-md pr-1 pl-2 text-sm transition-colors',
                     isActive
                       ? 'bg-chat-composer-border/35 text-chat-foreground-strong'
                       : 'text-chat-foreground hover:bg-chat-composer-border/20 hover:text-chat-foreground-strong'
@@ -213,25 +217,14 @@ export function DockZoneTabCapsule({
                     ) : null}
                     {isActive ? <Check className="size-3.5 shrink-0 text-primary" /> : null}
                   </button>
-                  {/* oxlint-disable-next-line manta/shared-controls -- compact size-5 close control embedded inside tab list row. */}
-                  <button
-                    type="button"
-                    aria-label={t(
-                      'components.native-chat.sidePanel.closeNamedTab',
-                      'Close tab {{name}}',
-                      { name: meta.name }
-                    )}
-                    className={cn(
-                      'inline-flex size-5 shrink-0 items-center justify-center rounded-md text-chat-hint transition-opacity hover:bg-chat-composer-border/35 hover:text-chat-foreground-strong focus-visible:opacity-100 focus-visible:outline-none',
-                      isActive ? 'opacity-80' : 'opacity-0 group-hover:opacity-100'
-                    )}
+                  <DockZoneTabCloseButton
+                    active={isActive}
+                    name={meta.name}
                     onClick={(event) => {
                       event.stopPropagation()
                       closeActions.closeTab(tab.id)
                     }}
-                  >
-                    <X className="size-3" />
-                  </button>
+                  />
                 </div>
               </DockZoneTabContextMenu>
             )

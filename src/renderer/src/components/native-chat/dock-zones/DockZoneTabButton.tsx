@@ -1,5 +1,6 @@
 import { X } from '@phosphor-icons/react'
-import type { ReactNode } from 'react'
+import type { MouseEventHandler, ReactNode } from 'react'
+import { Button } from '@/components/ui/button'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -207,6 +208,34 @@ export function DockZoneTabContextMenu({
   )
 }
 
+export function DockZoneTabCloseButton({
+  active,
+  name,
+  onClick
+}: {
+  active: boolean
+  name: string
+  onClick: MouseEventHandler<HTMLButtonElement>
+}): React.JSX.Element | null {
+  const t = useTranslate()
+  if (!active) {
+    return null
+  }
+  return (
+    <Button
+      type="button"
+      variant="chat-tool"
+      size="icon-xxs"
+      aria-label={t('components.native-chat.sidePanel.closeNamedTab', 'Close tab {{name}}', {
+        name
+      })}
+      onClick={onClick}
+    >
+      <X className="size-3" />
+    </Button>
+  )
+}
+
 export function DockZoneTabButton({
   tab,
   meta,
@@ -321,7 +350,11 @@ export function DockZoneTabButton({
           title={tab.kind === 'extension' ? meta.name : undefined}
           data-preview={meta.preview ? 'true' : undefined}
           tabIndex={active ? 0 : -1}
-          className="inline-flex h-full min-w-0 items-center gap-1.5 px-0.5 whitespace-nowrap focus-visible:outline-none"
+          className={cn(
+            'inline-flex h-full min-w-0 items-center gap-1.5 pl-0.5 whitespace-nowrap focus-visible:outline-none',
+            // Keep the close button and gap inside the inactive tab's hit area without shifting titles.
+            active ? 'pr-0.5' : 'pr-6'
+          )}
           onClick={() => appStoreActions.setChatDockZoneActive(sessionKey, zone, tab.id)}
         >
           <Icon className="size-3.5 shrink-0" />
@@ -333,17 +366,11 @@ export function DockZoneTabButton({
             />
           ) : null}
         </button>
-        {/* oxlint-disable-next-line manta/shared-controls -- a size-5 close control embedded inside tab chrome is below every shared icon size. */}
-        <button
-          type="button"
-          aria-label={t('components.native-chat.sidePanel.closeNamedTab', 'Close tab {{name}}', {
-            name: meta.name
-          })}
-          className="inline-flex size-5 shrink-0 items-center justify-center rounded-md text-chat-hint hover:bg-chat-composer-border/30 hover:text-chat-foreground-strong"
+        <DockZoneTabCloseButton
+          active={active}
+          name={meta.name}
           onClick={() => closeActions.closeTab(tab.id)}
-        >
-          <X className="size-3" />
-        </button>
+        />
       </span>
     </DockZoneTabContextMenu>
   )
