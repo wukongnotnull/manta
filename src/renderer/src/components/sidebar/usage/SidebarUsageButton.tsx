@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
-import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { useSidebarAgentUsage } from './use-sidebar-agent-usage'
 import { SidebarUsagePopoverContent } from './SidebarUsagePopoverContent'
@@ -52,21 +51,8 @@ export function SidebarUsageButton({
               size="icon-xs"
               data-testid="sidebar-usage-button"
               aria-label={warningHint ? `${label} (${warningHint})` : label}
-              className="group/usage relative"
             >
               <Gauge className="size-3.5" aria-hidden="true" />
-              {controller.worstHealthTone ? (
-                <span
-                  data-sidebar-usage-dot={controller.worstHealthTone}
-                  aria-hidden="true"
-                  className={cn(
-                    'pointer-events-none absolute top-[3.5px] right-[3px] size-1 rounded-full ring-1 ring-worktree-sidebar transition-shadow group-hover/usage:ring-accent group-aria-expanded/usage:ring-accent',
-                    controller.worstHealthTone === 'urgent'
-                      ? 'bg-destructive/85'
-                      : 'bg-status-warning'
-                  )}
-                />
-              ) : null}
             </Button>
           </PopoverTrigger>
         </TooltipTrigger>
