@@ -28672,7 +28672,7 @@
       "tabNewSimulator": "新規モバイルエミュレータタブ",
       "tabNewMarkdown": "新規 Markdown タブ",
       "tabOpenMarkdown": "Markdown タブを開く",
-      "tabClose": "アクティブなタブを閉じる",
+      "tabClose": "現在のチャットをアーカイブするか、現在のタブを閉じる",
       "tabCloseAll": "すべてのエディタータブを閉じる",
       "tabRename": "アクティブなタブの名前を変更",
       "tabReopenClosed": "閉じたタブを再度開く",

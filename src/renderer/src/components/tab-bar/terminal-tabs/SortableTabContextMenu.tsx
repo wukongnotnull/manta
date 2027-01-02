@@ -155,7 +155,9 @@ export function SortableTabContextMenu({
       <ContextMenuSeparator />
       <ContextMenuItem onSelect={() => closable && onClose(tab.id)} disabled={!closable}>
         {t('auto.components.tab.bar.SortableTabContextMenu.89359a36f7', 'Close')}
-        {closeShortcut ? <ContextMenuShortcut>{closeShortcut}</ContextMenuShortcut> : null}
+        {closeShortcut && !nativeChat ? (
+          <ContextMenuShortcut>{closeShortcut}</ContextMenuShortcut>
+        ) : null}
       </ContextMenuItem>
       <ContextMenuItem onSelect={() => onCloseOthers(tab.id)} disabled={tabCount <= 1}>
         {t('auto.components.tab.bar.SortableTabContextMenu.8d16f9cd30', 'Close Others')}

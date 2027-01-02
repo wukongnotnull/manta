@@ -36,6 +36,7 @@ export function handleTerminalWorkspaceKeyDown(
 ): void {
   const {
     activeWorktreeId,
+    handleArchiveSession: archiveChat,
     handleCloseAllFiles,
     handleNewBrowserTab,
     handleNewBrowserTabSplitRight,
@@ -201,7 +202,7 @@ export function handleTerminalWorkspaceKeyDown(
     if (previewOwnsClose || sidePanelTerminalOwnsClose || floatingWorkspaceFocused) {
       return
     }
-    if (dispatchWorkspaceTabCommand({ type: 'close', context })) {
+    if (dispatchWorkspaceTabCommand({ type: 'close', context, archiveChat })) {
       event.preventDefault()
       notifyTerminalCapture('tab.close')
     }

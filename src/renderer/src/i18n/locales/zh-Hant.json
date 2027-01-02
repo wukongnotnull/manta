@@ -29042,7 +29042,7 @@
       "tabNewSimulator": "新增行動裝置模擬器分頁",
       "tabNewMarkdown": "新增 Markdown 分頁",
       "tabOpenMarkdown": "開啟 Markdown 分頁",
-      "tabClose": "關閉目前分頁",
+      "tabClose": "封存目前對話或關閉目前分頁",
       "tabCloseAll": "關閉所有編輯器分頁",
       "tabRename": "重新命名目前分頁",
       "tabReopenClosed": "重新開啟已關閉的分頁",

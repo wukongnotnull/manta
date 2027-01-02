@@ -29655,7 +29655,7 @@
       "tabNewSimulator": "New mobile emulator tab",
       "tabNewMarkdown": "New markdown tab",
       "tabOpenMarkdown": "Open markdown tab",
-      "tabClose": "Close active tab",
+      "tabClose": "Archive active chat or close active tab",
       "tabCloseAll": "Close all editor tabs",
       "tabRename": "Rename active tab",
       "tabReopenClosed": "Reopen closed tab",

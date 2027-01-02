@@ -4,6 +4,9 @@ import {
   type Tab
 } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import { useAppStore } from '@/store/index'
+import type { ArchiveTarget } from '@/lib/agent-session/archive/archive-session'
+import { chatPaneKey } from '../../../../../shared/agent-session/view/chat-pane-address'
+import { chatTabCloseAction } from './close/chat-tab-close-action'
 import {
   guardPinnedTabClose,
   resolvePinnedTabLabel
@@ -43,6 +46,8 @@ export type WorkspaceTabCommand =
       /** The workspace holding keyboard focus when it is not the active one (the floating panel). */
       worktreeId?: string
       context?: KeybindingContext
+      /** Only the workspace shortcut archives chats. Explicit tab closes stay ordinary closes. */
+      archiveChat?: (target: ArchiveTarget) => void
       skipEmptyCheck?: boolean
       bulk?: boolean
     }
@@ -214,10 +219,21 @@ export function dispatchWorkspaceTabCommand(command: WorkspaceTabCommand): boole
     if (isBotChatTab(tab, state)) {
       return true
     }
-    const commands = createWorkspaceTabCloseCommands({
-      worktreeId: target.worktreeId,
-      groupTabs: state.unifiedTabsByWorktree[target.worktreeId] ?? []
-    })
+    const groupTabs = state.unifiedTabsByWorktree[target.worktreeId] ?? []
+    if (
+      command.archiveChat &&
+      tab.contentType === 'agent-session' &&
+      chatTabCloseAction(tab, groupTabs, state.groupsByWorktree[target.worktreeId]?.length ?? 0) ===
+        'archive'
+    ) {
+      command.archiveChat({
+        worktreeId: target.worktreeId,
+        tabId: tab.id,
+        paneKey: chatPaneKey(tab.entityId)
+      })
+      return true
+    }
+    const commands = createWorkspaceTabCloseCommands({ worktreeId: target.worktreeId, groupTabs })
     if ((command.bulk || command.skipEmptyCheck) && tab.isPinned) {
       return true
     }

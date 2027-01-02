@@ -29221,7 +29221,7 @@
       "tabNewSimulator": "Nova aba de emulador mobile",
       "tabNewMarkdown": "Nova aba de Markdown",
       "tabOpenMarkdown": "Abrir aba de Markdown",
-      "tabClose": "Fechar aba ativa",
+      "tabClose": "Arquivar a conversa ativa ou fechar a aba ativa",
       "tabCloseAll": "Fechar todas as abas do editor",
       "tabRename": "Renomear aba ativa",
       "tabReopenClosed": "Reabrir aba fechada",

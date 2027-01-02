@@ -29214,7 +29214,7 @@
       "tabNewSimulator": "Nueva pestaña de emulador móvil",
       "tabNewMarkdown": "Nueva pestaña de Markdown",
       "tabOpenMarkdown": "Abrir pestaña de Markdown",
-      "tabClose": "Cerrar pestaña activa",
+      "tabClose": "Archivar el chat activo o cerrar la pestaña activa",
       "tabCloseAll": "Cerrar todas las pestañas del editor",
       "tabRename": "Renombrar pestaña activa",
       "tabReopenClosed": "Reabrir pestaña cerrada",

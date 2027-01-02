@@ -147,10 +147,10 @@ export const KEYBINDING_DEFINITION_CORE_2: readonly KeybindingDefinition[] = [
   },
   {
     id: 'tab.close',
-    title: 'Close active tab',
+    title: 'Archive active chat or close active tab',
     group: 'Tabs',
     scope: 'tabs',
-    searchKeywords: ['shortcut', 'close', 'tab', 'pane'],
+    searchKeywords: ['shortcut', 'close', 'tab', 'pane', 'archive', 'chat', 'session'],
     defaultBindings: platformBindings(['Mod+W'])
   },
   {

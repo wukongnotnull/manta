@@ -11,7 +11,8 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { useArchiveSession } from '@/lib/agent-session/archive/use-archive-session'
-import { useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
+import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
+import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../../shared/workspace/identity/floating-workspace-id'
 import { NativeChatProviderSessionIdMenuItem } from './NativeChatProviderSessionIdMenuItem'
 import { NativeChatCopyOrcaSessionIdMenuItem } from './NativeChatCopyOrcaSessionIdMenuItem'
 import { useStructuredChatPaneActions } from './use-structured-chat-pane-actions'
@@ -30,7 +31,7 @@ export function NativeChatStructuredPaneMenuItems({
 }): React.JSX.Element {
   const t = useTranslate()
   const actions = useStructuredChatPaneActions(pane.tabId, pane.worktreeId, pane.groupId)
-  const closeShortcut = useShortcutLabel('tab.close')
+  const closeShortcut = useOptionalShortcutLabel('tab.close')
   // Why: hashing the key inside the selector would rerun it on every store write.
   const paneKey = chatPaneKey(pane.sessionId)
   const onArchive = useArchiveSession({ worktreeId: pane.worktreeId, tabId: pane.tabId, paneKey })
@@ -64,6 +65,9 @@ export function NativeChatStructuredPaneMenuItems({
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={onArchive}>
             {t('sidebar.projectSessions.archiveSession', 'Archive')}
+            {closeShortcut && pane.worktreeId !== FLOATING_TERMINAL_WORKTREE_ID ? (
+              <DropdownMenuShortcut>{closeShortcut}</DropdownMenuShortcut>
+            ) : null}
           </DropdownMenuItem>
         </>
       ) : actions.canClosePane ? (
@@ -72,7 +76,7 @@ export function NativeChatStructuredPaneMenuItems({
           <DropdownMenuItem variant="destructive" onSelect={actions.onClosePane}>
             <X />
             {t('auto.components.terminal.pane.TerminalContextMenu.8c17d6786d', 'Close Pane')}
-            <DropdownMenuShortcut>{closeShortcut}</DropdownMenuShortcut>
+            {closeShortcut ? <DropdownMenuShortcut>{closeShortcut}</DropdownMenuShortcut> : null}
           </DropdownMenuItem>
         </>
       ) : null}
