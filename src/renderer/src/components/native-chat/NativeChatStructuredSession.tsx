@@ -313,7 +313,6 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
                                     awaitingInput={prompt === null ? null : 'shown'}
                                     turnActivity={controller.turnActivity}
                                     stopping={bot.stopControls.stopping}
-                                    structuredAttachments
                                     deliveryNotices={deliveryNotices}
                                     {...{ turnBot, botHome: bot.kickoff, timedRows, transport }}
                                     workerChip={<NativeChatWorkerChipSlot />}

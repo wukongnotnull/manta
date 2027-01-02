@@ -1,4 +1,10 @@
 import type { AgentSessionBackgroundTaskState } from '../../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
+import type {
+  NativeChatMessage,
+  NativeChatSubagentEntry
+} from '../../../../../../shared/native-chat/native-chat-types'
+import { namedSubagents } from '../../../../../../shared/native-chat/transcript/subagents/native-chat-subagent-items'
+import { normalizeSubagentState } from '../../../../../../shared/native-chat/transcript/subagents/native-chat-subagent-summary'
 import {
   buildAgentChildRowModels,
   buildLegacyTaskRowModels,
@@ -22,6 +28,40 @@ export function inventoryRows(
   return inventory.children !== undefined
     ? buildAgentChildRowModels(inventory.children, context ?? REPORTED_ROW_CONTEXT)
     : buildLegacyTaskRowModels(inventory.tasks ?? [], inventory.settledTasks ?? [])
+}
+
+/** A transcript can outlive the host's task inventory. It grants no authority to stop a run. */
+export function transcriptAgentRow(
+  agentId: string,
+  messages: readonly NativeChatMessage[],
+  entry: NativeChatSubagentEntry | undefined,
+  unnamed: string
+): AgentChildRowModel {
+  if (!entry) {
+    for (const message of messages) {
+      entry = message.blocks.flatMap(namedSubagents).find((agent) => agent.id === agentId)
+      if (entry) {
+        break
+      }
+    }
+  }
+  const state = entry ? normalizeSubagentState(entry.state) : 'unverifiable'
+  return {
+    id: agentId,
+    providerId: agentId,
+    kind: 'agent',
+    name: entry?.label ?? unnamed,
+    displayState: state === 'completed' ? 'done' : state === 'stopped' ? 'interrupted' : state,
+    model: entry?.model,
+    totalTokens: entry?.tokens,
+    detail: entry?.lastMessage ? { kind: 'message', text: entry.lastMessage } : null,
+    firstObservedAt: entry?.startedAt ?? 0,
+    recencyAt: entry?.settledAt ?? entry?.startedAt ?? 0,
+    settledAt: entry?.settledAt,
+    settled: state !== 'working',
+    canStop: false,
+    owned: []
+  }
 }
 
 /** The dock retains failures independently of the session inventory, without a live task handle. */

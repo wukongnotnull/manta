@@ -5,7 +5,20 @@ import {
 import type { NativeChatStructuredComposerTransport } from '../composer/submit/native-chat-structured-composer-transport'
 import { NativeChatWaitingAgentMailRowsContext } from '../queue/NativeChatWaitingAgentMailActions'
 import { slackPeopleOf } from '../../../../../shared/connectors/slack-mention-tokens'
-import { useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState
+} from 'react'
+import {
+  OpenBackgroundTaskContext,
+  ReportTerminalTranscriptContext
+} from '../side-panel/background-tasks/native-chat-background-task-transcript'
 import {
   projectionBesideStreamedText,
   rowsBesideStreamedText
@@ -101,7 +114,30 @@ export function NativeChatSubagentTranscripts({
     (agentId: string | null) => openNativeChatSubagent(paneKey, agentId),
     [paneKey]
   )
-  const main = useMemo<NativeChatSubagentView>(() => ({ agentId: null, open }), [open])
+  const openTask = useContext(OpenBackgroundTaskContext)
+  const reportTerminal = useContext(ReportTerminalTranscriptContext)
+  const { session, runtimeContext } = props
+  const isVisible = props.isVisible ?? true
+  useLayoutEffect(() => {
+    if (!reportTerminal) {
+      return
+    }
+    reportTerminal({ paneKey, session, runtimeContext, isVisible })
+    return () => reportTerminal(null)
+  }, [reportTerminal, paneKey, session, runtimeContext, isVisible])
+  const main = useMemo<NativeChatSubagentView>(
+    () => ({
+      agentId: null,
+      open: (agentId) => {
+        if (openTask && agentId !== null) {
+          openTask({ paneKey, agentId })
+        } else {
+          open(agentId)
+        }
+      }
+    }),
+    [openTask, paneKey, open]
+  )
   const titleId = useId()
   const showWaiting = useCallback(
     (agentId: string | null) =>
@@ -122,7 +158,6 @@ export function NativeChatSubagentTranscripts({
           },
     [open, openId, paneKey, showWaiting, stop, titleId, waiting]
   )
-  const isVisible = props.isVisible ?? true
   // Paused under the sheet, the conversation keeps the rows and messages it last drew until they
   // change besides streamed text, so it projects nothing each live window and never rewinds text.
   const mainItems = useHeldWhileHidden(props.journalItems, shown !== null, rowsBesideStreamedText)

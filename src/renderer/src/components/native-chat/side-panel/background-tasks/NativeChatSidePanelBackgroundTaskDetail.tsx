@@ -153,7 +153,6 @@ export function NativeChatSidePanelBackgroundTaskDetail({
           <NativeChatMessageList
             {...transcript}
             subagentView={{ agentId, open: onOpenAgent, emptyDetail }}
-            structuredAttachments
             isWorking={false}
             expandSignal={false}
           />

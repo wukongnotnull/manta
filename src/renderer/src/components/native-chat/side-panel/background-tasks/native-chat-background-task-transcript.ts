@@ -1,4 +1,5 @@
-import { createContext } from 'react'
+import { createContext, useCallback, useState } from 'react'
+import { appStoreActions } from '@/store/actions'
 import type { StructuredSessionTaskStop } from '../../tools/tasks/use-structured-session-task-stop'
 import type { WorkerDockRowView } from '../../tools/tasks/dock/WorkerDockRow'
 import type { NativeChatMessageListProps } from '../../native-chat-message-list-props'
@@ -18,24 +19,65 @@ export function chatTranscriptProps(
     journalSubmissions: controller.submissions,
     journalLatestTurn: controller.latestTurn,
     subagentRoster: controller.subagentRoster,
+    structuredAttachments: true,
     runtimeContext,
     isVisible
   }
 }
 
+type TaskTranscript = Pick<
+  NativeChatMessageListProps,
+  | 'session'
+  | 'journalItems'
+  | 'journalSubmissions'
+  | 'journalLatestTurn'
+  | 'subagentRoster'
+  | 'structuredAttachments'
+  | 'runtimeContext'
+  | 'isVisible'
+> & { paneKey: string }
+
 export type BackgroundTaskPanel = {
-  transcript: ReturnType<typeof chatTranscriptProps> | null
-  stop: StructuredSessionTaskStop
+  transcript: TaskTranscript | null
+  stop?: StructuredSessionTaskStop
 }
 
-export type BackgroundTaskRequest = {
-  ownerKey: string
-  row: WorkerDockRowView
-}
+type BackgroundTaskRequest =
+  | { ownerKey: string; row: WorkerDockRowView }
+  | { paneKey: string; agentId: string }
+
+export const ReportTerminalTranscriptContext = createContext<
+  ((transcript: TaskTranscript | null) => void) | null
+>(null)
 
 export const OpenBackgroundTaskContext = createContext<
   ((request: BackgroundTaskRequest) => void) | null
 >(null)
+
+export function useBackgroundTaskDock(
+  sessionKey: string,
+  taskPanel: BackgroundTaskPanel | null,
+  terminal: boolean,
+  hasTaskTab: boolean
+) {
+  const [request, setRequest] = useState<BackgroundTaskRequest | null>(null)
+  const [terminalTranscript, setTerminalTranscript] = useState<TaskTranscript | null>(null)
+  const clearRequest = useCallback(() => setRequest(null), [])
+  const openTask = useCallback(
+    (task: BackgroundTaskRequest) => {
+      setRequest(task)
+      appStoreActions.setChatDockExpandedZone(sessionKey, null)
+      appStoreActions.openChatDockKind(sessionKey, 'background-tasks')
+    },
+    [sessionKey]
+  )
+  const panel = taskPanel ?? (terminalTranscript && { transcript: terminalTranscript })
+  return {
+    openTask: taskPanel || terminal ? openTask : null,
+    reportTerminalTranscript: terminal && hasTaskTab ? setTerminalTranscript : null,
+    panel: panel && { ...panel, request, clearRequest }
+  }
+}
 
 export const BackgroundTaskPanelContext = createContext<
   | (BackgroundTaskPanel & {

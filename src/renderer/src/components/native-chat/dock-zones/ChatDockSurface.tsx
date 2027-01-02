@@ -24,6 +24,13 @@ import {
 } from '../side-panel/browser/native-chat-side-panel-browser'
 import { NativeChatViewTabContext } from '../pane/ownership/native-chat-view-memory'
 import { SidePanelLauncher } from '../side-panel/NativeChatSidePanelLauncher'
+import {
+  BackgroundTaskPanelContext,
+  OpenBackgroundTaskContext,
+  ReportTerminalTranscriptContext,
+  useBackgroundTaskDock,
+  type BackgroundTaskPanel
+} from '../side-panel/background-tasks/native-chat-background-task-transcript'
 import { appStoreActions } from '@/store/actions'
 import {
   DOCK_ZONE_IDS,
@@ -145,6 +152,7 @@ export function ChatDockSurface({
   worktreeId,
   paneKey,
   backgroundTaskInventory,
+  taskPanel = null,
   reserveCollapsedSidebarHeaderSpace = false,
   children
 }: {
@@ -153,6 +161,7 @@ export function ChatDockSurface({
   worktreeId: string | null
   paneKey?: string | null
   backgroundTaskInventory?: AgentSessionBackgroundTaskState | null
+  taskPanel?: BackgroundTaskPanel | null
   /** The surface's top-left corner lies under the collapsed sidebar's floating controls. */
   reserveCollapsedSidebarHeaderSpace?: boolean
   children: React.ReactNode
@@ -167,6 +176,12 @@ export function ChatDockSurface({
   const launcherRef = useRef<HTMLElement | null>(null)
 
   const tabs = allDockTabs(layout)
+  const tasks = useBackgroundTaskDock(
+    sessionKey,
+    taskPanel,
+    Boolean(terminalTabId),
+    tabs.some((tab) => tab.kind === 'background-tasks')
+  )
   const browserOpen = tabs.some((tab) => tab.kind === 'browser')
   const browserWasOpen = useRef(browserOpen)
   useEffect(() => {
@@ -263,7 +278,7 @@ export function ChatDockSurface({
           layout={layout}
           sessionKey={sessionKey}
           worktreeId={worktreeId}
-          paneKey={paneKey}
+          paneKey={paneKey ?? tasks.panel?.transcript?.paneKey}
           backgroundTaskInventory={backgroundTaskInventory}
           availableKinds={availableKinds}
           coordination={coordination}
@@ -278,7 +293,7 @@ export function ChatDockSurface({
     )
   }
 
-  return (
+  const surface = (
     <div
       ref={surfaceRef}
       className="relative flex min-h-0 min-w-0 flex-1 flex-col"
@@ -301,7 +316,11 @@ export function ChatDockSurface({
           style={{ minWidth: CHAT_RESERVED_MIN_WIDTH }}
         >
           <ChatDockCoversLeadingCornerContext value={leadingZone !== null}>
-            <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
+            <OpenBackgroundTaskContext value={tasks.openTask}>
+              <ReportTerminalTranscriptContext value={tasks.reportTerminalTranscript}>
+                <div className="flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>
+              </ReportTerminalTranscriptContext>
+            </OpenBackgroundTaskContext>
           </ChatDockCoversLeadingCornerContext>
         </div>
         {launcher && layout.visible ? (
@@ -361,4 +380,5 @@ export function ChatDockSurface({
       )}
     </div>
   )
+  return <BackgroundTaskPanelContext value={tasks.panel}>{surface}</BackgroundTaskPanelContext>
 }
