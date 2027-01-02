@@ -27183,6 +27183,11 @@
     "failed": "No se pudo abrir el archivo."
   },
   "sidebar": {
+    "sessionArchive": {
+      "all": "Todas las sesiones",
+      "title": "Sesiones archivadas",
+      "description": "Busca, restaura o elimina sesiones archivadas."
+    },
     "botsSplit": {
       "resize": "Ajustar el tamaño de las secciones de bots y proyectos"
     },

@@ -120,6 +120,11 @@
     "failed": "Dosya açılamadı."
   },
   "sidebar": {
+    "sessionArchive": {
+      "all": "Tüm oturumlar",
+      "title": "Arşivlenmiş oturumlar",
+      "description": "Arşivlenmiş oturumları arayın, geri yükleyin veya silin."
+    },
     "worktreeCardsIntroNotice": {
       "dismiss": "Şimdi değil",
       "switchLabel": "Kart stili",

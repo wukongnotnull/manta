@@ -120,6 +120,11 @@
     "failed": "Die Datei konnte nicht geöffnet werden."
   },
   "sidebar": {
+    "sessionArchive": {
+      "all": "Alle Sitzungen",
+      "title": "Archivierte Sitzungen",
+      "description": "Archivierte Sitzungen suchen, wiederherstellen oder löschen."
+    },
     "botsSplit": {
       "resize": "Höhe der Abschnitte für Bots und Projekte ändern"
     },

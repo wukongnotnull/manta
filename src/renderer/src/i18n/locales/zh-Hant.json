@@ -144,6 +144,8 @@
   },
   "sidebar": {
     "sessionArchive": {
+      "all": "全部工作階段",
+      "description": "搜尋、還原或刪除已封存的工作階段。",
       "history": "工作階段歷史記錄",
       "title": "已封存的工作階段",
       "archived": "已封存",

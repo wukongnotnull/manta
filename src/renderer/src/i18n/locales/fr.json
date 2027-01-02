@@ -26652,6 +26652,11 @@
     }
   },
   "sidebar": {
+    "sessionArchive": {
+      "all": "Toutes les sessions",
+      "title": "Sessions archivées",
+      "description": "Recherchez, restaurez ou supprimez des sessions archivées."
+    },
     "botsSplit": {
       "resize": "Redimensionner les bots et les projets"
     },

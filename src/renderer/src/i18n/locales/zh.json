@@ -26744,6 +26744,8 @@
       "workspaceRemoved": "源工作区已移除"
     },
     "sessionArchive": {
+      "all": "全部会话",
+      "description": "搜索、恢复或删除已归档会话。",
       "success": "会话已归档",
       "confirmTitle": "归档此会话？",
       "confirmBody": "归档会关闭会话，可能中断正在执行的任务。重新打开会话时，已中断的任务不会自动继续。",

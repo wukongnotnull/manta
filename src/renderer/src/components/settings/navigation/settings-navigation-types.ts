@@ -66,6 +66,7 @@ const SETTINGS_NAV_TARGETS = [
   'orchestration',
   'artifacts',
   'conversation-history',
+  'archived-sessions',
   'session-history',
   'share-skills',
   'shared-links',

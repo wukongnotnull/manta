@@ -249,6 +249,8 @@ export function renderSettingsPage(
   const { model, interactions, navigation, actions, view } = context
   const { compact, navigationOpen, setNavigationOpen, browseButtonRef } = interactions
   const heading = getSettingsContentHeading(context, t)
+  const fillContent =
+    view.isFocusedShortcutsPane || view.activePageRow?.id === 'conversation-history'
   const tabPage =
     view.activePageRow && view.activePageRow.members.length > 1 && !heading?.back
       ? view.activePageRow
@@ -323,14 +325,14 @@ export function renderSettingsPage(
               data-settings-active-section={model.activeSectionId}
               tabIndex={-1}
               // Why a stable gutter: pages that start or stop scrolling must not shift sideways.
-              variant={view.isFocusedShortcutsPane ? 'settings-fill' : 'settings-scroll'}
+              variant={fillContent ? 'settings-fill' : 'settings-scroll'}
               className="min-h-0 flex-1"
             >
               <div
                 className={cn(
                   'mx-auto flex w-full max-w-none flex-col px-5 py-5 sm:px-7',
                   'gap-6',
-                  view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-12'
+                  fillContent ? 'h-full pb-6' : 'pb-12'
                 )}
               >
                 {navigation.visibleNavSections.length === 0 ? (

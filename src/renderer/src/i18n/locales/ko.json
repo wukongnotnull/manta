@@ -26009,6 +26009,11 @@
     }
   },
   "sidebar": {
+    "sessionArchive": {
+      "all": "모든 세션",
+      "title": "보관된 세션",
+      "description": "보관된 세션을 검색, 복원 또는 삭제합니다."
+    },
     "botsSplit": {
       "resize": "봇 및 프로젝트 영역 크기 조정"
     },

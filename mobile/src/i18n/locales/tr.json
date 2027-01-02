@@ -3901,6 +3901,8 @@
   },
   "session": {
     "archive": {
+      "all": "Tüm oturumlar",
+      "title": "Arşivlenmiş oturumlar",
       "history": "Oturum yönetimi"
     },
     "accessoryKeys": {

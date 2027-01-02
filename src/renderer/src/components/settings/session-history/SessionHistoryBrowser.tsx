@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { ArchivedSessionsPanel } from '@/components/session-archive/ArchivedSessionsPanel'
 import AiVaultPanel from '@/components/right-sidebar/ai-vault/panel/AiVaultPanel'
 import { useAppStore } from '@/store'
 import { appStoreActions } from '@/store/actions'
@@ -14,11 +15,22 @@ function opened() {
     })
   }
 }
-export default function SessionHistoryBrowser() {
+
+function AllSessions() {
   useEffect(() => watchArchiveChanges(() => {}), [])
+  return <AiVaultPanel showTitle={false} onSessionOpened={opened} />
+}
+
+export default function SessionHistoryBrowser({ archived }: { archived: boolean }) {
   return (
-    <div className="flex h-[60dvh] min-h-0 flex-col overflow-hidden rounded-lg border border-border">
-      <AiVaultPanel showTitle={false} onSessionOpened={opened} />
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-border">
+      {archived ? (
+        <div className="flex min-h-0 flex-1 flex-col gap-3 p-3">
+          <ArchivedSessionsPanel onRestored={opened} />
+        </div>
+      ) : (
+        <AllSessions />
+      )}
     </div>
   )
 }

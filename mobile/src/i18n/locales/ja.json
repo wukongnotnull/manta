@@ -3897,6 +3897,8 @@
   },
   "session": {
     "archive": {
+      "all": "すべてのセッション",
+      "title": "アーカイブ済みセッション",
       "history": "セッション管理"
     },
     "accessoryKeys": {

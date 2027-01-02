@@ -653,6 +653,11 @@
     }
   },
   "sidebar": {
+    "sessionArchive": {
+      "all": "Todas as sessões",
+      "title": "Sessões arquivadas",
+      "description": "Pesquise, restaure ou exclua sessões arquivadas."
+    },
     "projectsSection": {
       "collapse": "Recolher {{title}}",
       "expand": "Expandir {{title}}"

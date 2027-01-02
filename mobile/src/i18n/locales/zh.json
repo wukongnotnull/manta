@@ -3899,6 +3899,7 @@
   },
   "session": {
     "archive": {
+      "all": "全部会话",
       "history": "会话管理",
       "title": "已归档会话",
       "archived": "已归档",

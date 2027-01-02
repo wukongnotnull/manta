@@ -19,6 +19,7 @@ import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import {
+  Archive,
   BookOpen,
   Files,
   ClockCounterClockwise as History,
@@ -92,6 +93,7 @@ export function buildWorkflowSettingsSections(
       : []),
     {
       id: 'conversation-history',
+      tabTitle: t('sidebar.sessionArchive.all', 'All sessions'),
       title: t('settings.pages.sessions', 'Session management'),
       description: t(
         'sidebar.sessionArchive.historyHint',
@@ -99,6 +101,17 @@ export function buildWorkflowSettingsSections(
       ),
       icon: History,
       searchKeywords: [t('sidebar.sessionArchive.history', 'Session history')],
+      searchEntries: [],
+      group: 'workflows'
+    },
+    {
+      id: 'archived-sessions',
+      title: t('sidebar.sessionArchive.title', 'Archived sessions'),
+      description: t(
+        'sidebar.sessionArchive.description',
+        'Search, restore or delete archived sessions.'
+      ),
+      icon: Archive,
       searchEntries: [],
       group: 'workflows'
     },

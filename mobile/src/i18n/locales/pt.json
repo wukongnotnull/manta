@@ -4007,6 +4007,8 @@
   },
   "session": {
     "archive": {
+      "all": "Todas as sessões",
+      "title": "Sessões arquivadas",
       "history": "Gerenciamento de sessões"
     },
     "accessoryKeys": {

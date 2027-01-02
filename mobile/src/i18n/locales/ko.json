@@ -3903,6 +3903,8 @@
   },
   "session": {
     "archive": {
+      "all": "모든 세션",
+      "title": "보관된 세션",
       "history": "세션 관리"
     },
     "accessoryKeys": {

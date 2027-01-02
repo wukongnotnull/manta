@@ -4,20 +4,10 @@ import type { ArchiveRecord } from '../../../src/shared/agent-session/session-ar
 import { deleteMobileArchive } from './mobile-session-archive'
 import { useMemo, useState } from 'react'
 import { View } from 'react-native'
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
-import {
-  ChevronLeft,
-  History,
-  ListFilter,
-  MessageSquarePlus,
-  Play,
-  RefreshCw
-} from 'lucide-react-native'
-import { triggerSelection } from '../platform/haptics/haptics'
-import { NavBar } from '../components/nav-bar/NavBar'
-import { NavBarButton } from '../components/nav-bar/NavBarButton'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { History, MessageSquarePlus, Play } from 'lucide-react-native'
+import { AgentHistoryHeader, type SessionManagementTab } from './AgentHistoryHeader'
 import { useWorkspaceClient } from '../worktree/execution-hosts/use-workspace-client'
-import { useWorkspaceRouteHandoff } from '../navigation/workspace-route-handoff'
 import { getWorktreeLabel } from '../worktree/row-presentation/worktree-label'
 import * as AiVault from '../../../src/shared/ai-vault/contracts/ai-vault-types'
 import { useMobileAgentHistoryState } from './use-mobile-agent-history-state'
@@ -80,7 +70,6 @@ function MobileAgentSessionHistoryPanelContent({
 }: MobileAgentSessionHistoryPanelProps) {
   const styles = useThemedStyles(stylesSheet)
   const t = useMobileTranslation()
-  const router = useWorkspaceRouteHandoff()
   const { client, state: connState } = useWorkspaceClient(hostId)
   const claimResumeOwnership = useMobileResumeOperationOwnership(
     hostId,
@@ -116,7 +105,8 @@ function MobileAgentSessionHistoryPanelContent({
     retry
   } = useMobileAgentHistoryState({ hostId, worktreeId, worktrees, worktreesLoaded, projectSetups })
 
-  const archived = origin === 'archive'
+  const [tab, setTab] = useState<SessionManagementTab>('all')
+  const archived = origin === 'archive' || (origin === 'settings' && tab === 'archived')
   const [deleteEntry, setDeleteEntry] = useState<ArchiveRecord | null>(null)
   const [filters, setFilters] = useState(false)
   const { sessions, setRows, unavailable, activeArchive, setSource, sourceLabel } =
@@ -177,58 +167,22 @@ function MobileAgentSessionHistoryPanelContent({
 
   return (
     <View style={styles.container}>
-      <SafeAreaView style={styles.header} edges={['top']}>
-        <NavBar
-          leading={
-            <NavBarButton
-              icon={ChevronLeft}
-              onPress={() => router.back()}
-              accessibilityLabel={t('common.back', 'Back')}
-            />
-          }
-          title={
-            archived
-              ? t('session.archive.title', 'Archived sessions')
-              : pickingHandoff
-                ? t('agentHistory.handoff.title', 'Hand off to agent')
-                : origin === 'settings'
-                  ? t('session.archive.history', 'Session management')
-                  : t('agentHistory.panel.title', 'Agent history')
-          }
-          subtitle={
-            worktreeId === '_all'
-              ? archived && unavailable
-                ? t('session.archive.offline', 'Archive unavailable')
-                : undefined
-              : worktreeLabel
-          }
-          // The bar's line is the busy state for a tapped Refresh too.
-          refreshing={showRefreshLine || refreshing}
-          trailing={
-            archived ? (
-              <NavBarButton
-                icon={ListFilter}
-                accessibilityLabel={t('session.archive.sources', 'All archive types')}
-                onPress={() => setFilters(true)}
-              />
-            ) : (
-              // The page's list can't be pulled in the WebView, and an empty one has nothing to pull.
-              <NavBarButton
-                icon={RefreshCw}
-                onPress={() => {
-                  triggerSelection()
-                  void onRefresh()
-                }}
-                disabled={refreshing || connState !== 'connected'}
-                accessibilityLabel={t(
-                  'agentHistory.panel.refreshSessions',
-                  'Refresh agent sessions'
-                )}
-              />
-            )
-          }
-        />
-      </SafeAreaView>
+      <AgentHistoryHeader
+        origin={origin}
+        archived={archived}
+        onTabChange={setTab}
+        subtitle={
+          worktreeId === '_all'
+            ? archived && unavailable
+              ? t('session.archive.offline', 'Archive unavailable')
+              : undefined
+            : worktreeLabel
+        }
+        refreshing={showRefreshLine || refreshing}
+        refreshDisabled={refreshing || connState !== 'connected'}
+        onRefresh={onRefresh}
+        onFilter={() => setFilters(true)}
+      />
 
       {screenState.kind === 'loading' ? (
         <MobileStateView

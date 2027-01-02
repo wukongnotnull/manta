@@ -515,6 +515,8 @@
       "done": "Done"
     },
     "sessionArchive": {
+      "all": "All sessions",
+      "description": "Search, restore or delete archived sessions.",
       "success": "Session archived",
       "confirmTitle": "Archive this session?",
       "confirmBody": "Closing this session may stop ongoing work. Reopening it will not restart interrupted tasks.",

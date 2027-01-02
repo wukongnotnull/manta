@@ -15,6 +15,10 @@ export const stylesSheet = themedStyleSheet((colors) => ({
   header: {
     backgroundColor: colors.bgBase
   },
+  tabs: {
+    marginHorizontal: LIST_ROW_PADDING,
+    marginBottom: spacing.sm
+  },
   separator: {
     height: StyleSheet.hairlineWidth,
     marginLeft: LIST_LEADING_INSET,

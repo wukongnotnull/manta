@@ -4113,6 +4113,8 @@
   },
   "session": {
     "archive": {
+      "all": "Все сеансы",
+      "title": "Архивные сеансы",
       "history": "Управление сеансами"
     },
     "accessoryKeys": {

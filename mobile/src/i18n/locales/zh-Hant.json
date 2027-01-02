@@ -3899,6 +3899,7 @@
   },
   "session": {
     "archive": {
+      "all": "全部工作階段",
       "history": "工作階段管理",
       "title": "已封存的工作階段",
       "archived": "已封存",

@@ -276,23 +276,28 @@ export function renderSharedLinksSettingsSection(
 }
 
 const SessionHistoryBrowser = lazyHistory(() => import('../session-history/SessionHistoryBrowser'))
-export function renderConversationHistory(
-  { navigation, view }: SettingsRenderContext,
-  t: Translate
-) {
+export function renderSessionManagement({ model, navigation, view }: SettingsRenderContext) {
+  const { activePageRow } = view
+  if (activePageRow?.id !== 'conversation-history') {
+    return null
+  }
+  const section = activePageRow.members.find(({ id }) => id === model.activeSectionId)
+  if (!section) {
+    return null
+  }
+  const { id, title, tabTitle, description } = section
   return (
     <SettingsSection
-      id="conversation-history"
-      title={t('settings.pages.sessions', 'Session management')}
-      description={t(
-        'sidebar.sessionArchive.historyHint',
-        'Find, resume or delete earlier conversations.'
-      )}
-      searchEntries={navigation.getSectionSearchEntries('conversation-history')}
+      id={id}
+      title={tabTitle ?? title}
+      description={description}
+      className="flex min-h-0 flex-1 flex-col"
+      bodyClassName="min-h-0 flex-1 overflow-hidden"
+      searchEntries={navigation.getSectionSearchEntries(id)}
     >
-      {view.isSectionMounted('conversation-history') ? (
+      {view.isSectionMounted(id) ? (
         <HistorySuspense fallback={null}>
-          <SessionHistoryBrowser />
+          <SessionHistoryBrowser archived={id === 'archived-sessions'} />
         </HistorySuspense>
       ) : null}
     </SettingsSection>

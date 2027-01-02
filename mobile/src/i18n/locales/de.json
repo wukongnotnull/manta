@@ -3901,6 +3901,8 @@
   },
   "session": {
     "archive": {
+      "all": "Alle Sitzungen",
+      "title": "Archivierte Sitzungen",
       "history": "Sitzungsverwaltung"
     },
     "accessoryKeys": {
