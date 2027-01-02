@@ -1,4 +1,5 @@
 import { defineFixture } from '@/component-fixtures/component-fixture'
+import { stubBots } from '@/component-fixtures/fixture-bots'
 import { acceptedAgentStatuses } from '@/store/slices/agent-status/status-ownership/accepted-agent-statuses'
 import { makeStructuredChatTab, makeTabGroup } from '@/store/slices/tabs/tab-group.test-fixture'
 import { makeWorktree } from '@/store/slices/worktrees/worktree.test-fixture'
@@ -218,6 +219,7 @@ const store: Partial<AppState> = {
 export const runningDots = defineFixture({
   width: 300,
   store,
+  setup: () => stubBots([]),
   render: () => (
     <ConfirmationDialogProvider>
       <div className="bg-worktree-sidebar py-1 text-worktree-sidebar-foreground">
@@ -363,6 +365,7 @@ const terminalLaunchStore: Partial<AppState> = {
 export const terminalLaunch = defineFixture({
   width: 300,
   store: terminalLaunchStore,
+  setup: () => stubBots([]),
   render: () => (
     <ConfirmationDialogProvider>
       <div className="bg-worktree-sidebar py-1 text-worktree-sidebar-foreground">

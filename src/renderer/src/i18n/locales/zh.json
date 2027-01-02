@@ -26758,7 +26758,6 @@
       "readFailed": "无法加载已归档会话。"
     },
     "projectSessions": {
-      "closeSession": "关闭会话",
       "deleteSession": "删除会话",
       "empty": "暂无会话",
       "newSessionForProject": "在 {{value0}} 中新建会话",

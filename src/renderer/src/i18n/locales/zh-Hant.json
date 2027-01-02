@@ -447,7 +447,6 @@
       "workspaceRemoved": "來源工作區已移除"
     },
     "projectSessions": {
-      "closeSession": "關閉對話",
       "deleteSession": "刪除對話",
       "empty": "尚無對話",
       "newSessionForProject": "在 {{value0}} 中開始新對話",

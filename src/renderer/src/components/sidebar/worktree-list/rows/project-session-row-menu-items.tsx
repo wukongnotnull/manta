@@ -41,7 +41,6 @@ export type SessionRowMenuActions = {
   onRename: () => void
   onOpenInSplit: () => void
   onOpenTerminal: () => void
-  onClose: () => void
   onArchive: () => void
   onDelete: () => void
 }
@@ -185,9 +184,6 @@ function SessionRowMenuItems({
         </SubContent>
       </Sub>
       <Separator />
-      <Item onSelect={actions.onClose}>
-        {t('sidebar.projectSessions.closeSession', 'Close session')}
-      </Item>
       <Item onSelect={actions.onArchive}>
         {t('sidebar.projectSessions.archiveSession', 'Archive')}
       </Item>

@@ -530,7 +530,6 @@
       "readFailed": "Could not load archived sessions."
     },
     "projectSessions": {
-      "closeSession": "Close session",
       "deleteSession": "Delete session",
       "empty": "No sessions yet",
       "newSessionForProject": "New session in {{value0}}",
