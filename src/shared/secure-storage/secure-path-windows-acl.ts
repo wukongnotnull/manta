@@ -44,6 +44,17 @@ export async function restrictWindowsDirectoryAsync(dirPath: string): Promise<bo
   return 'error' in security ? false : restrictAsync(security, dirPath, true)
 }
 
+/** Staged writes tolerate a missing addon, but never publish after a failed restriction. */
+export async function restrictWindowsStagedPath(
+  targetPath: string,
+  isDirectory: boolean
+): Promise<void> {
+  const security = availableSecurity(targetPath, await loadWindowsSecurityAsync())
+  if (security && !(await restrictAsync(security, targetPath, isDirectory))) {
+    throw new Error(`Could not restrict ${targetPath} to its owner`)
+  }
+}
+
 /** Restricts one file on the thread pool; never rejects, resolves whether the DACL holds. */
 export function restrictWindowsFile(filePath: string): Promise<boolean> {
   const security = securityFor(filePath)
@@ -153,7 +164,13 @@ function violationOf(
 let reportedLoadFailure = false
 
 function securityFor(targetPath: string): WindowsSecurity | null {
-  const loaded = loadWindowsSecurity()
+  return availableSecurity(targetPath, loadWindowsSecurity())
+}
+
+function availableSecurity(
+  targetPath: string,
+  loaded: WindowsSecurity | { error: string }
+): WindowsSecurity | null {
   if ('error' in loaded) {
     // Once per process: a missing addon is a packaging fault, and every secure write would repeat it.
     if (!reportedLoadFailure) {
