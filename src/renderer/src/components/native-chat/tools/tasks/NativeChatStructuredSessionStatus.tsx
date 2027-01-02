@@ -1,7 +1,6 @@
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { OpenBackgroundTaskContext } from '../../side-panel/background-tasks/native-chat-background-task-transcript'
 import { structuredReadOwnerKey } from '../../session/structured/read/structured-agent-session-read-owner-registry'
-import { workerDockIsAgentKind } from './dock/worker-dock-labels'
 import { useWorkerDockProviderDetails } from './dock/use-worker-dock-provider-details'
 import type { RuntimeClientTarget } from '../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { useNativeChatPinnedWorkerApprovals } from '../../worker-approvals/native-chat-worker-approval-feed'
@@ -229,9 +228,11 @@ export function NativeChatStructuredSessionStatus(props: {
         }}
         onStop={stop.onStop}
         currentAgentId={props.currentAgentId ?? null}
-        onShowAgent={(providerId) => openNativeChatSubagent(props.paneKey, providerId)}
+        onShowAgent={
+          openTask ? undefined : (providerId) => openNativeChatSubagent(props.paneKey, providerId)
+        }
         onShowProviderDetails={(row, opener) => {
-          if (!openTask || workerDockIsAgentKind(row.kind)) {
+          if (!openTask) {
             providerDetails.open(row, opener)
             return
           }

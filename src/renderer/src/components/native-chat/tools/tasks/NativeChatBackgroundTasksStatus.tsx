@@ -42,7 +42,7 @@ export function NativeChatBackgroundTasksStatus(liveProps: {
   expanded: boolean
   onExpandedChange: (expanded: boolean) => void
   onStop: (taskId?: string) => void
-  /** Open a listed agent's own view. */
+  /** Chats without a task panel open live subagents in their own sheet. */
   onShowAgent?: (providerId: string) => void
   onShowProviderDetails?: (row: WorkerDockRowView, opener: HTMLElement) => void
   /** The agent whose view the pane shows. */
@@ -168,11 +168,10 @@ export function NativeChatBackgroundTasksStatus(liveProps: {
       onOpen={(row, opener) => {
         if (row.kind === 'worker') {
           props.onOpenWorker?.(row, opener)
-        } else if (row.kind !== 'agent' || row.settlement) {
-          // Only an agent's activity streams into the conversation, filed under the provider's id.
+        } else if (row.kind === 'agent' && !row.settlement && row.providerId && props.onShowAgent) {
+          props.onShowAgent(row.providerId)
+        } else {
           props.onShowProviderDetails?.(row, opener)
-        } else if (row.providerId) {
-          props.onShowAgent?.(row.providerId)
         }
       }}
       onAction={(row, action) => {

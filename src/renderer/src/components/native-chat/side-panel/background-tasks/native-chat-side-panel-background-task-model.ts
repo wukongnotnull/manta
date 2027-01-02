@@ -26,7 +26,7 @@ export function inventoryRows(
 
 /** The dock retains failures independently of the session inventory, without a live task handle. */
 export function retainedTaskFailure(row: WorkerDockRowView): AgentChildRowModel | undefined {
-  if (!row.settlement || row.kind === 'worker' || row.kind === 'agent') {
+  if (!row.settlement || row.kind === 'worker') {
     return undefined
   }
   return {
