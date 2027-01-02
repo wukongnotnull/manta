@@ -19,6 +19,7 @@ export type TerminalContextMenuProps = {
   menuPoint: { x: number; y: number }
   menuOpenedAtRef: React.RefObject<number>
   canClosePane: boolean
+  archivePane?: boolean
   closePaneLabel: string
   canExpandPane: boolean
   menuPaneIsExpanded: boolean

@@ -140,7 +140,7 @@ export function useMobileAgentHistoryState(params: MobileAgentHistoryStateParams
   const forceReconnect = useForceReconnect()
   const queryClient = useQueryClient()
   const exec = useWorkspaceExecutionHost() ?? 'local'
-  const [scope, setScope] = useState<AiVaultScope>('workspace')
+  const [scope, setScope] = useState<AiVaultScope>(worktreeId === '_all' ? 'all' : 'workspace')
   const [refreshing, setRefreshing] = useState(false)
 
   const activeWorktree = useMemo(

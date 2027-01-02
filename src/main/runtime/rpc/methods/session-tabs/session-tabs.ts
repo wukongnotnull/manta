@@ -1,3 +1,6 @@
+import { SessionArchiveParams } from '../../../../../shared/rpc-contract/session-tabs/session-archive-params'
+import { hostArchive } from '../../../session-tabs/session-archive'
+import { ownerOnly } from '../bots-caller-gates'
 import { isDeepStrictEqual } from 'node:util'
 import { readCreatedWorkspaceLaunch } from '../../../../agent-launch/agent-launch-created-workspace'
 import { getExplicitWorktreeIdSelector } from '../../../workspaces/catalog/runtime-worktree-selection'
@@ -36,6 +39,25 @@ import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../../../shared/sidebar-list/
 
 export const SESSION_TAB_METHODS = [
   SESSION_TAB_LIST_METHOD,
+  defineMethod({
+    name: 'session.archive',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: SessionArchiveParams,
+    handler: async (params, ctx) => {
+      ownerOnly(ctx, 'Only the owner can access session archives.')
+      if (ctx.callerScope?.kind === 'bot-share') {
+        throw new Error('Private archive')
+      }
+      if (params.action === 'relocate') {
+        return {
+          applied: await ctx.runtime.relocateArchivedChat(params.entry, params.workspaceId),
+          entries: []
+        }
+      }
+      return hostArchive().run(params)
+    }
+  }),
   defineMethod({
     name: 'session.tabs.listAll',
     permission: 'workspace',

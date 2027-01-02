@@ -1,3 +1,5 @@
+import { relocateArchivedChat } from './relocate-archived-chat'
+import type { ArchiveRecord } from '../../../../shared/agent-session/session-archive'
 import { prepareStructuredWorkspaceAuthority } from './structured-workspace-authority'
 import type { AgentSessionExecutionLocation } from '../../../../shared/agent-session/lifecycle/agent-session-record'
 import { OrcaRuntimeWithStructuredSessionAccountHome } from './structured-session-account-home'
@@ -65,6 +67,16 @@ export abstract class StructuredSessionWorkspaceScope extends OrcaRuntimeWithStr
   prepareStructuredAgentSessionRevealWorkspace(location: AgentSessionExecutionLocation) {
     return prepareStructuredWorkspaceAuthority(this.requireStore(), location, (repo) =>
       this.listRepoWorktreesForResolution(repo)
+    )
+  }
+
+  async relocateArchivedChat(entry: ArchiveRecord, workspaceId: string) {
+    return relocateArchivedChat(
+      entry,
+      workspaceId,
+      await this.openAgentSessionRecordStore(),
+      (location) => this.prepareStructuredAgentSessionRevealWorkspace(location),
+      (selector) => this.resolveStructuredAgentSessionLocation(selector)
     )
   }
 

@@ -1,3 +1,6 @@
+import type { ArchiveRecord } from '../../../../../shared/agent-session/session-archive'
+import { hostArchive } from '../../../session-tabs/session-archive'
+import { ownerOnly } from '../bots-caller-gates'
 import { prepareStructuredChatCliFork } from '../../../../ai-vault/structured-sessions/structured-chat-cli-fork'
 import { writeAiVaultSessionHandoffSnapshot } from '../../../../ai-vault/session-handoff-snapshot'
 import { prepareAiVaultSessionHandoffPrompts } from '../../../../ai-vault/session-handoff-prompt'
@@ -215,7 +218,19 @@ export const AI_VAULT_METHODS = [
     permission: 'workspace',
     share: 'not-shared',
     params: AiVaultDeleteSessionParams,
-    handler: async (params, { runtime }) => {
+    handler: async (params, ctx) => {
+      const { runtime } = ctx
+      const matches = (row: ArchiveRecord) =>
+        row.kind === 'terminal' &&
+        row.agent === params.agent &&
+        row.providerSession.id === params.sessionId &&
+        row.providerSession.transcriptPath === params.filePath
+      if (ctx.clientKind === 'mobile') {
+        ownerOnly(ctx, 'Only the owner can delete archived sessions.')
+        if (ctx.callerScope?.kind === 'bot-share' || !hostArchive().all().some(matches)) {
+          throw new Error('Archived transcript required')
+        }
+      }
       const hostFailed = hasAppEnvironment()
         ? await ensureAntigravitySlotDeleteOwnership(params, () =>
             ensurePersistedStructuredAgentSessionHostUnlessRefused(() =>
@@ -223,7 +238,11 @@ export const AI_VAULT_METHODS = [
             )
           )
         : null
-      return hostFailed ?? runtime.deleteAiVaultSession(params)
+      const result = hostFailed ?? (await runtime.deleteAiVaultSession(params))
+      if (result.outcome === 'deleted') {
+        hostArchive().forget(matches)
+      }
+      return result
     }
   })
 ]

@@ -1,3 +1,6 @@
+import { useSyncExternalStore as useArchiveStatus } from 'react'
+import { subscribeToArchive } from '@/lib/agent-session/archive/session-archive-store'
+import { historyArchive } from '@/lib/agent-session/archive/history-archive'
 import {
   orcaChatGroupDeleteReason,
   useOrcaChatDeleteHostReason
@@ -113,6 +116,7 @@ export function VaultSessionRow({
   /** Set in `/resume`'s picker: a click resumes the row, and the row offers no other action. */
   onPick?: () => void
 }) {
+  const archived = useArchiveStatus(subscribeToArchive, () => !!historyArchive(session))
   const t = useTranslate()
   const resumeLabel = isAntigravityReferenceSession(session)
     ? t('aiVault.continueInCli', 'Continue in CLI')
@@ -214,6 +218,11 @@ export function VaultSessionRow({
           }}
         >
           {forked ? <ForkMarkedName name={title} /> : title}
+          {archived ? (
+            <span className="ml-2 text-xs text-muted-foreground">
+              {t('sidebar.sessionArchive.archived', 'Archived')}
+            </span>
+          ) : null}
         </div>
         <SessionRowTrailingActions
           session={session}

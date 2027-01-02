@@ -21,7 +21,6 @@ function isWorkspaceViewShown(state: AppState): boolean {
 export function useTerminalKeyboardShortcuts(controller: TerminalActivationController): void {
   const {
     activeWorktreeId,
-    handleArchiveSession,
     handleCloseAllFiles,
     handleNewBrowserTab,
     handleNewBrowserTabSplitRight,
@@ -60,7 +59,6 @@ export function useTerminalKeyboardShortcuts(controller: TerminalActivationContr
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- preserve the original listener refresh contract across extraction.
   }, [
     activeWorktreeId,
-    handleArchiveSession,
     handleNewBrowserTab,
     handleNewBrowserTabSplitRight,
     handleNewSimulatorTab,

@@ -114,7 +114,6 @@
       "waitingForHost": "Warten auf Host…"
     },
     "worktreeNavigationActions": {
-      "agentSessionHistory": "Verlauf der Agentensitzungen",
       "sourceControl": "Quellcodeverwaltung"
     },
     "resume": {
@@ -4256,8 +4255,6 @@
       "items": "Einträge"
     },
     "headerMoreActionsSheet": {
-      "agentHistory": "Agentenverlauf",
-      "agentHistoryHint": "Agentensitzungen durchsuchen und fortsetzen",
       "checks": "Checks"
     },
     "markdownReader": {

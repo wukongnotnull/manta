@@ -118,7 +118,7 @@ export function settleRemoteReportsInRelayAcknowledgment(
       terminalOutcome,
       'worker_report_settled'
     )
-    if (params.armAutoRelease) {
+    if (params.armAutoRelease && terminalOutcome === 'succeeded') {
       this.armWorkerTerminalAutoReleaseStatement(params.dispatchId)
     }
   }

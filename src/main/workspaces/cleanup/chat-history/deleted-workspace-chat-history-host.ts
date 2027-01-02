@@ -1,3 +1,4 @@
+import { hostArchive } from '../../../runtime/session-tabs/session-archive'
 import type { RuntimeStore } from '../../../runtime/construction/runtime-store-contract'
 import { deleteHostAiVaultSessionsPermanently } from '../../../ai-vault/deletion/host-session-delete'
 import {
@@ -45,7 +46,13 @@ export function deleteChatHistoryOfDeletedWorkspaces(
     prepareTargets: (targets) =>
       prepareCodexRolloutWriterLocks(writerLocks, targets, listCodexHomes, signal),
     listSessions: createHostChatHistorySessionLister(listCodexHomes, now),
-    deleteSessions: async (targets, shouldDelete, stillGone) => {
+    deleteSessions: async (allTargets, shouldDelete, stillGone) => {
+      const protectedLogs = new Set(
+        hostArchive()
+          .all()
+          .map((row) => (row.kind === 'terminal' ? row.providerSession.transcriptPath : undefined))
+      )
+      const targets = allTargets.filter((t) => !protectedLogs.has(t.filePath))
       const isCodex = (target: ChatHistoryTarget): boolean => target.agent === 'codex'
       const others = targets.filter((target) => !isCodex(target))
       const codex = targets.filter(isCodex)
@@ -67,9 +74,18 @@ export function deleteChatHistoryOfDeletedWorkspaces(
           : empty
       return buildSplitTranscriptResult(others.length, swept, codex.length, rollouts)
     },
-    listNativeChats: onlyOrcaChats
-      ? () => listHostNativeChats().filter((chat) => onlyOrcaChats.has(chat.sessionId))
-      : listHostNativeChats,
+    listNativeChats: () => {
+      const protectedChats = new Set(
+        hostArchive()
+          .all()
+          .map((row) => (row.kind === 'chat' ? row.sessionId : undefined))
+      )
+      return listHostNativeChats().filter(
+        (chat) =>
+          (!onlyOrcaChats || onlyOrcaChats.has(chat.sessionId)) &&
+          !protectedChats.has(chat.sessionId)
+      )
+    },
     forgetNativeChats: (chats, shouldForget) =>
       forgetHostNativeChats(chats, shouldForget, options?.orcaChatDeletion),
     isEnabled: () =>

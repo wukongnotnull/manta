@@ -7,11 +7,13 @@ import { TabCloseGlyph } from '../strip/TabCloseGlyph'
 
 export function SortableTabCloseButton({
   tabTitle,
+  archive,
   isActive,
   isPinned,
   onClose
 }: {
   tabTitle: string
+  archive?: boolean
   isActive: boolean
   isPinned: boolean
   onClose: () => void
@@ -30,9 +32,14 @@ export function SortableTabCloseButton({
         size="icon-xs"
         className="size-4"
         // Why: stable accessible name lets E2E drive the real close path instead of calling the store.
-        aria-label={t('auto.components.tab.bar.SortableTab.6df69d9388', 'Close tab {{value0}}', {
-          value0: tabTitle
-        })}
+        title={archive ? t('sidebar.sessionArchive.action', 'Archive session') : undefined}
+        aria-label={
+          archive
+            ? `${t('sidebar.sessionArchive.action', 'Archive session')} ${tabTitle}`
+            : t('auto.components.tab.bar.SortableTab.6df69d9388', 'Close tab {{value0}}', {
+                value0: tabTitle
+              })
+        }
         type="button"
         data-tab-close-button="true"
         {...keepFocusPressProps}
@@ -53,7 +60,7 @@ export function SortableTabCloseButton({
           onClose()
         }}
       >
-        <TabCloseGlyph isPinned={isPinned} />
+        <TabCloseGlyph archive={archive} isPinned={isPinned} />
       </Button>
     </span>
   )

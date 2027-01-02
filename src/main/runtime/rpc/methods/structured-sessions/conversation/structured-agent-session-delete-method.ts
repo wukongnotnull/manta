@@ -1,3 +1,4 @@
+import { hostArchive } from '../../../../session-tabs/session-archive'
 import { defineLayoutWriteMethod } from '../../../layout-write-method'
 import { OptionsParams } from '../../../../../../shared/rpc-contract/structured-agent-session/structured-agent-session-params'
 import { deleteOrcaChat } from '../../../../../native-chat/chat-deletion/orca-chat-delete'
@@ -13,6 +14,10 @@ export const STRUCTURED_AGENT_SESSION_DELETE_METHOD = defineLayoutWriteMethod({
   handler: async (params, ctx) => {
     requireStructuredCapability(ctx)
     ownerOnly(ctx, 'Only the owner deletes chats, in Orca.')
-    return deleteOrcaChat(ctx.runtime, params.sessionId)
+    const result = await deleteOrcaChat(ctx.runtime, params.sessionId)
+    if (result.outcome === 'deleted' || result.reason === 'not-found') {
+      hostArchive().forget((row) => row.kind === 'chat' && row.sessionId === params.sessionId)
+    }
+    return result
   }
 })

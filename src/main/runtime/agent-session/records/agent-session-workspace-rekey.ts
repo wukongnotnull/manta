@@ -13,6 +13,8 @@ import {
 import type { AgentSessionStoreState } from './agent-session-store-state'
 
 export type AgentSessionWorkspaceRekey = {
+  /** Recovery of one archived chat must never move its siblings or a live owner. */
+  archivedSessionId?: string
   fromWorkspaceId: string
   toWorkspaceId: string
   toWorkspaceKind: AgentSessionWorkspaceKind
@@ -27,10 +29,12 @@ export type AgentSessionWorkspaceRekeyApplied = {
 }
 
 export function matchesAgentSessionWorkspaceRekey(
-  record: Pick<AgentSessionRecord, 'location'>,
+  record: Pick<AgentSessionRecord, 'location' | 'sessionId' | 'lease'>,
   entry: AgentSessionWorkspaceRekey
 ): boolean {
   return (
+    (!entry.archivedSessionId ||
+      (record.sessionId === entry.archivedSessionId && record.lease.claimStatus === 'released')) &&
     entry.fromWorkspaceId !== entry.toWorkspaceId &&
     record.location.workspaceId === entry.fromWorkspaceId &&
     (entry.executionHostId === undefined ||

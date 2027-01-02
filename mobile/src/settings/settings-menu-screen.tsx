@@ -1,3 +1,7 @@
+import { History } from 'lucide-react-native'
+import { useState } from 'react'
+import { loadHostCatalog } from '../host-catalog/host-store'
+import { ActionSheetModal } from '../components/sheets/ActionSheetModal'
 import type { ReactNode } from 'react'
 import { useRouter } from 'expo-router'
 import { DefaultAgentViewCard } from './default-agent-view-card'
@@ -25,6 +29,9 @@ export default function SettingsMenuScreen({
 }) {
   const t = useMobileTranslation()
   const router = useRouter()
+  const [choices, setChoices] = useState<{ id: string; name: string }[] | null>(null)
+  const browse = (id: string) =>
+    push('/h/' + encodeURIComponent(id) + '/agent-history/_all?origin=settings')
   const preference = useMobileAppearancePreference()
   const [hosts, looks, surfaces, help] = mobileSettingsMenuGroups({
     push,
@@ -38,7 +45,42 @@ export default function SettingsMenuScreen({
       title={t('common.settings', 'Settings')}
       onBack={onBack ?? (() => router.back())}
     >
-      <MobileSettingsSection first items={hosts} />
+      <MobileSettingsSection
+        first
+        items={[
+          ...hosts,
+          {
+            id: 'history',
+            icon: History,
+            label: t('session.archive.history', 'Session history'),
+            onPress: () =>
+              void loadHostCatalog()
+                .then((catalog) => {
+                  const available = catalog.filter((h) => h.profile)
+                  if (available.length === 1) {
+                    browse(available[0].id)
+                  } else if (!available.length) {
+                    push('/host-settings')
+                  } else {
+                    setChoices(available)
+                  }
+                })
+                .catch(() => push('/host-settings'))
+          }
+        ]}
+      />
+      <ActionSheetModal
+        visible={!!choices}
+        title={t('session.archive.history', 'Session history')}
+        onClose={() => setChoices(null)}
+        actions={(choices ?? []).map((host) => ({
+          id: host.id,
+          label: host.name,
+          icon: History,
+          closeBeforePress: true,
+          onPress: () => browse(host.id)
+        }))}
+      />
       <MobileSettingsSection items={looks} />
       <SettingsSection>
         <DefaultAgentViewCard />

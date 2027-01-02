@@ -1,3 +1,7 @@
+import { mobileCloseFeedback } from '../../agent-history/mobile-archive-notice'
+import { saveMobileTabArchive } from './mobile-tab-archive'
+import { mobileArchive } from '../../agent-history/mobile-session-archive'
+import type { ArchiveRecord } from '../../../../src/shared/agent-session/session-archive'
 import {
   pendingSelectionHandle,
   pendingSelectionTabId,
@@ -68,7 +72,6 @@ export function useMobileSessionCloseActions(scope: MobileSessionContentCreateAc
     subscribeToTerminal,
     fetchTerminals,
     fetchSessionTabs,
-    showToast,
     switchSessionTab,
     switchSessionTabRef
   } = scope
@@ -77,18 +80,7 @@ export function useMobileSessionCloseActions(scope: MobileSessionContentCreateAc
   const supportsExpectedChatRename = useOptionalRouteCapability(
     AGENT_SESSION_RENAME_EXPECTED_NAME_RUNTIME_CAPABILITY
   )
-  // A refused or lost close keeps the tab, so say so rather than leave the tap unanswered.
-  function showCloseFailed(code?: string) {
-    showToast(
-      code === 'runtime_unavailable'
-        ? translate(
-            'session.useCloseActions.closeFailedDesktopNotReady',
-            "Couldn't close the tab. Manta on your computer is still loading. Try again in a moment."
-          )
-        : translate('session.useCloseActions.closeFailed', "Couldn't close the tab. Try again."),
-      2400
-    )
-  }
+  const { reportArchive, showCloseFailed } = mobileCloseFeedback(scope)
   // Throws on refusal so the sheet keeps the typed name and offers Retry.
   async function handleRename(
     value: string,
@@ -179,12 +171,13 @@ export function useMobileSessionCloseActions(scope: MobileSessionContentCreateAc
   async function handleCloseSessionTab(
     tab: MobileSessionTab,
     closingTogether: readonly string[] = [tab.id],
-    options: { expectedTerminal?: string } = {}
+    options: { expectedTerminal?: string; batch?: ArchiveRecord[] } = {}
   ): Promise<boolean> {
     if (!client) {
       return false
     }
     let closed = false
+    let saved: ArchiveRecord | undefined
     const closingTerminal =
       tab.type === 'terminal' ? createClosingTerminalTab(tab, terminalRowHandlesRef.current) : null
     if (closingTerminal) {
@@ -207,6 +200,11 @@ export function useMobileSessionCloseActions(scope: MobileSessionContentCreateAc
       }
     }
     try {
+      if (!options.expectedTerminal) {
+        saved = await saveMobileTabArchive(client, hostId, worktreeId, tab, !!options.batch, () =>
+          sessionTabsRef.current.find((candidate) => candidate.id === tab.id)
+        )
+      }
       const reply = await sessionTabClose.request(client, {
         worktree: `id:${worktreeId}`,
         tabId: tab.id,
@@ -220,7 +218,7 @@ export function useMobileSessionCloseActions(scope: MobileSessionContentCreateAc
         keepTab(reply.ok ? undefined : reply.error.code)
       } else {
         const chatScope = mobileNativeChatScopeKey(hostId, worktreeId, tab.id)
-        if (chatScope && response.value.retirementConfirmed) {
+        if (!saved && chatScope && response.value.retirementConfirmed) {
           closeMobileNativeChatTabDraft(chatScope)
         }
         if (tab.type === 'markdown') {
@@ -285,10 +283,20 @@ export function useMobileSessionCloseActions(scope: MobileSessionContentCreateAc
           setActiveHandle(null)
         }
         closed = true
+        if (saved) {
+          if (options.batch) {
+            options.batch.push(saved)
+          } else {
+            reportArchive([saved])
+          }
+        }
       }
     } catch {
       keepTab()
     } finally {
+      if (saved && !closed) {
+        await mobileArchive(client, { action: 'remove', entry: saved }).catch(() => undefined)
+      }
       if (closingTerminal) {
         closingTerminalTabsRef.current.delete(closingTerminal)
       }
@@ -296,6 +304,7 @@ export function useMobileSessionCloseActions(scope: MobileSessionContentCreateAc
     return closed
   }
   return {
+    reportArchive,
     handleRename,
     terminalRenameWrite,
     chatRenameWrite,

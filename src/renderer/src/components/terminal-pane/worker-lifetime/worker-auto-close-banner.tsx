@@ -34,13 +34,13 @@ export function workerAutoCloseBannerProps(
   ) : countdown === null ? (
     t(
       'components.orchestration.workerAutoClose.bannerRunning',
-      'Closes {{minutes}} min after finishing',
+      'Archives {{minutes}} min after success',
       { minutes }
     )
   ) : (
     t(
       'components.orchestration.workerAutoClose.bannerFinished',
-      'Finished · closes in {{countdown}}',
+      'Finished · archives in {{countdown}}',
       { countdown }
     )
   )
@@ -60,7 +60,7 @@ export function workerAutoCloseBannerProps(
         : [
             t(
               'components.orchestration.workerAutoClose.bannerFinishedShort',
-              'Closes in {{countdown}}',
+              'Archives in {{countdown}}',
               { countdown }
             )
           ]
@@ -72,7 +72,7 @@ export function workerAutoCloseBannerProps(
         ? ''
         : t(
             'components.orchestration.workerAutoClose.bannerFinishedStatus',
-            'Worker finished · closes soon'
+            'Worker finished · archives soon'
           ),
     tone: 'quiet',
     // Why only unbound: a bound terminal is not a worker; its title already names the worker it closes with.

@@ -114,7 +114,6 @@
       "waitingForHost": "正在等待主機…"
     },
     "worktreeNavigationActions": {
-      "agentSessionHistory": "代理程式歷史記錄",
       "sourceControl": "原始碼控制"
     },
     "resume": {
@@ -3899,6 +3898,29 @@
     }
   },
   "session": {
+    "archive": {
+      "history": "工作階段歷史記錄",
+      "title": "已封存的工作階段",
+      "archived": "已封存",
+      "success": "已封存工作階段",
+      "others": "封存其他工作階段",
+      "mixed": "封存工作階段並關閉其他分頁",
+      "offline": "無法連線至封存主機",
+      "manual": "手動",
+      "auto": "自動",
+      "restore": "還原",
+      "bulkBody": "將封存 {{archive}} 個工作階段，關閉 {{ordinary}} 個其他分頁，保留 {{keep}} 個受保護的分頁。執行中的工作可能中斷。",
+      "deleteFailed": "無法刪除工作階段，已保留封存記錄。",
+      "sources": "全部來源",
+      "archive": "封存",
+      "stop": "封存並中斷工作？",
+      "stopBody": "還原工作階段後不會自動繼續中斷的工作。",
+      "delete": "刪除工作階段",
+      "deleteBody": "將永久刪除工作階段記錄。",
+      "many": "已封存 {{count}} 個工作階段",
+      "partial": "已封存 {{count}} 個工作階段，{{failed}} 個失敗，仍保持開啟",
+      "undo": "復原"
+    },
     "accessoryKeys": {
       "dismissKeyboard": "收起鍵盤",
       "sendKey": "傳送 {{label}}",
@@ -4254,8 +4276,6 @@
       "items": "項目"
     },
     "headerMoreActionsSheet": {
-      "agentHistory": "代理程式歷史記錄",
-      "agentHistoryHint": "瀏覽並恢復代理程式工作階段",
       "checks": "檢查項目"
     },
     "markdownReader": {

@@ -1,26 +1,18 @@
+import { restoredMobileSession } from './mobile-session-archive'
 import { useCallback, useRef, useState } from 'react'
 import { useHostUpdateToast } from '../host-update-notice/HostUpdateNotice'
 import { openMobileAgentHistoryChat } from './open-mobile-agent-history-chat'
 import { mobileStructuredSessionOpenMessage } from '../session/native-chat/agent-session/mobile-structured-session-open-message'
-import { prepareMobileHistoryResumeTarget } from './mobile-history-resume-target-preparation'
 import { useResumedHistoryTerminalOpener } from './open-resumed-history-terminal'
 import { useWorkspaceRouteHandoff } from '../navigation/workspace-route-handoff'
+import { createMobileAiVaultResumeMutationRegistry } from './ai-vault-resume-launch'
 import {
-  buildMobileAiVaultResumeLaunch,
-  createMobileAiVaultResumeMutationRegistry,
-  readMobileAiVaultResumeHost,
-  readMobileRuntimeTerminalWindowsShell,
-  resumeAiVaultSessionInTerminal
-} from './ai-vault-resume-launch'
-import {
-  aiVaultResumeRefusalText,
-  prepareMobileAiVaultSessionResume
-} from './ai-vault-resume-preparation'
-import { hostViewModeForNewAgentTab } from '../storage/session-view-preferences'
+  resumeHistoryTerminal,
+  createMobileAiVaultResumeMutationId
+} from './resume-history-terminal'
+import { aiVaultResumeRefusalText } from './ai-vault-resume-preparation'
 import { triggerError, triggerSelection } from '../platform/haptics/haptics'
 import type * as AiVault from '../../../src/shared/ai-vault/contracts/ai-vault-types'
-import { agentHistoryHostStatusRead } from './mobile-agent-history-operations'
-import { interpretOrThrowRefusalMessage } from '../transport/rpc/rpc-refusal-message'
 import { useTransientToast } from '../components/feedback/TransientToast'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import type { RpcClient } from '../transport/rpc/rpc-client-contract'
@@ -89,6 +81,7 @@ export function useAgentHistorySessionResume({
             hostId,
             assertCurrentOwner,
             opened: (href) => {
+              void restoredMobileSession(client, session).catch(() => undefined)
               router.replace(href)
             },
             failed: (reason, workspaceKind) => {
@@ -115,51 +108,15 @@ export function useAgentHistorySessionResume({
           triggerError()
           return
         }
-        // Read at resume, not on open: the Windows shell setting can change while connected.
-        const statusReply = await agentHistoryHostStatusRead.request(client)
-        assertCurrentOwner()
-        const hostStatus = interpretOrThrowRefusalMessage(
-          () => agentHistoryHostStatusRead.interpret(statusReply),
-          t('agentHistory.useAgentHistoryState.hostUnreachable', 'Unable to reach host')
-        )
-        const resumeHost = readMobileAiVaultResumeHost(hostStatus)
-        const preparedTarget = await prepareMobileHistoryResumeTarget({
+        const { target, resumed } = await resumeHistoryTerminal(
           client,
           session,
           worktreeId,
           worktrees,
-          hostPlatform: resumeHost.platform,
           assertCurrentOwner,
-          unknownPlatformMessage: () =>
-            t('agentHistory.panel.unknownHostPlatform', 'Unable to determine host platform.')
-        })
-        if (preparedTarget.status !== 'ready') {
-          setResumeMessage(preparedTarget.message)
-          triggerError()
-          return
-        }
-        const { target, platform, settings } = preparedTarget
-
-        const preparedSession = await prepareMobileAiVaultSessionResume(client, session)
-        assertCurrentOwner()
-        const launch = buildMobileAiVaultResumeLaunch({
-          session: preparedSession,
-          workspacePlatform: platform,
-          hostTerminalWindowsShell: readMobileRuntimeTerminalWindowsShell(hostStatus),
-          settings
-        })
-        const resumed = await resumeAiVaultSessionInTerminal(
-          client,
-          target.worktreeId,
-          {
-            ...launch,
-            hostCapabilities: resumeHost.capabilities,
-            clientMutationId: resumeMutationRegistryRef.current.claim(session.id),
-            viewMode: await hostViewModeForNewAgentTab(launch.launchAgent)
-          },
-          assertCurrentOwner
+          resumeMutationRegistryRef.current
         )
-        resumeMutationRegistryRef.current.releaseOnSuccess(session.id)
+        void restoredMobileSession(client, session).catch(() => undefined)
         // The host accepted the resume; a cutover now only stops navigation.
         try {
           assertCurrentOwner()
@@ -209,10 +166,4 @@ export function useAgentHistorySessionResume({
     setBusySessionId,
     isBusy
   }
-}
-
-function createMobileAiVaultResumeMutationId(sessionId: string): string {
-  const sessionPart = sessionId.replace(/[^a-zA-Z0-9_.:-]/g, '_').slice(0, 64) || 'session'
-  const randomPart = Math.random().toString(36).slice(2, 10)
-  return `ai-vault-resume:${sessionPart}:${Date.now().toString(36)}:${randomPart}`
 }

@@ -939,6 +939,7 @@ import {
 } from './projects/repo-params'
 import { ReferenceFind, ReferenceList } from './references/reference-params'
 import { BrowserTarget, ExpectUrlBrowserTarget } from './rpc-param-primitives'
+import { SessionArchiveParams } from './session-tabs/session-archive-params'
 import { OpenFileTab } from './session-tabs/session-tab-open-file-params'
 import {
   SessionTabsSubscribeAllParams,
@@ -2442,6 +2443,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'runtime.clientEvents.subscribe': ClientEventsSubscribeParams,
   'runtime.clientEvents.unsubscribe': ClientEventsUnsubscribeParams,
   'runtimeEnvironment.wakeRecipeVm': RecipeVmWakeParams,
+  'session.archive': SessionArchiveParams,
   'session.readTerminalScrollback': SessionReadTerminalScrollbackParams,
   'session.tabs.activate': BotLinkActivateTab,
   'session.tabs.close': CloseTab,

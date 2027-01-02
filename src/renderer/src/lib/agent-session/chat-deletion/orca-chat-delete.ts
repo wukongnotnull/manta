@@ -1,3 +1,4 @@
+import { retireMatchingArchive } from '../archive/history-archive'
 // Delete chat, the one flow every chat row's menu uses: the host that owns the chat deletes it.
 import { confirmDiscardSessionChanges } from '@/components/native-chat/dock-zones/extension-tab-actions'
 import { useCallback } from 'react'
@@ -32,6 +33,7 @@ export type OrcaChatDeleteTarget = {
   sessionId: string
   /** The pairing that listed the chat (Session History's row); else the current one when asked. */
   pairingRevision?: number
+  confirmedByWorkspaceDeletion?: boolean
 }
 
 const SETTINGS_SECTION_ID = 'general-skip-delete-chat-confirm'
@@ -96,7 +98,7 @@ export function useDeleteOrcaChat(): (target: OrcaChatDeleteTarget) => Promise<b
         toast.error(hostUpdateReason(hostLabel))
         return false
       }
-      if (!state.settings?.skipDeleteChatConfirm) {
+      if (!target.confirmedByWorkspaceDeletion && !state.settings?.skipDeleteChatConfirm) {
         const confirmed = await confirm({
           title: translate('chats.delete.title', 'Delete this chat?'),
           description: hostLabel
@@ -139,6 +141,10 @@ export function useDeleteOrcaChat(): (target: OrcaChatDeleteTarget) => Promise<b
         )
         // Not found: another delete got there first, so the chat is gone all the same.
         if (result.outcome === 'deleted' || result.reason === 'not-found') {
+          retireMatchingArchive(
+            target.hostId,
+            (entry) => entry.kind === 'chat' && entry.sessionId === target.sessionId
+          )
           retireNativeChatSessionEmbeddedBacking(`${target.hostId}:${target.sessionId}`)
           return true
         }

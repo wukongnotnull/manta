@@ -118,7 +118,6 @@
       "waitingForHost": "Ожидание сервера…"
     },
     "worktreeNavigationActions": {
-      "agentSessionHistory": "История сессий агентов",
       "sourceControl": "Управление версиями"
     },
     "resume": {
@@ -4510,8 +4509,6 @@
       "itemsNeedYou": "Элементы, вас ждут: {{count}}"
     },
     "headerMoreActionsSheet": {
-      "agentHistory": "История агентов",
-      "agentHistoryHint": "Просмотр и возобновление сессий агентов",
       "checks": "Проверки"
     },
     "markdownReader": {

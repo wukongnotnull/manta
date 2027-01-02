@@ -1,3 +1,5 @@
+import { requestArchive } from '@/lib/agent-session/archive/request-archive'
+import { chatPaneKey } from '../../../../../../shared/agent-session/view/chat-pane-address'
 import { admitStructuredAgentSession } from '@/lib/agent-session/structured-agent-session-busy'
 import { useAppStore } from '@/store/index'
 import { isBotGroupMemberSession } from '../../../../../../shared/bots/bot-group'
@@ -279,7 +281,17 @@ function findChatTab(here: AiVaultResumeHere): Tab | undefined {
 function closeReplacedChat(here: AiVaultReplacement): void {
   const tab = findChatTab(here)
   if (tab && here.current()) {
-    // Direct close: the pin prompt belongs to the close commands, and this replacement was chosen.
-    useAppStore.getState().closeUnifiedTab(tab.id)
+    queueMicrotask(
+      () =>
+        void requestArchive(
+          {
+            tabId: tab.id,
+            worktreeId: tab.worktreeId,
+            paneKey: chatPaneKey(tab.entityId),
+            confirmed: true
+          },
+          here.confirm
+        )
+    )
   }
 }

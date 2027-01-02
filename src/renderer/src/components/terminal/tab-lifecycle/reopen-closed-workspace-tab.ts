@@ -21,7 +21,10 @@ export function reopenClosedWorkspaceTab(activeWorktreeId: string | null): void 
   // A server workspace's closed tabs are its main's to reopen.
   const owner = runtimeEnvironmentIdForWorkspaceOwner(state, { workspaceId: worktreeId })
   const environmentId = owner?.kind === 'resolved' ? owner.environmentId?.trim() : undefined
-  if (!environmentId) {
+  if (
+    !environmentId ||
+    typeof state.recentlyClosedTabKindsByWorktree[worktreeId]?.[0] === 'object'
+  ) {
     if (state.reopenClosedTab(worktreeId)) {
       reveal()
     }

@@ -1,4 +1,5 @@
-import { closeSessionWithExtensionTabs } from '@/components/native-chat/dock-zones/extension-session-close'
+import { requestArchive } from '@/lib/agent-session/archive/request-archive'
+import { chatPaneKey } from '../../../../../shared/agent-session/view/chat-pane-address'
 import { useCallback } from 'react'
 import { hasUnsentBrowserNotes } from '@/store/slices/browser/annotations/browser-page-annotation'
 import { useAppStore } from '../../../store/index'
@@ -23,7 +24,7 @@ export function useTerminalBulkCloseActions(
   >
 ) {
   const { activeWorktreeId, closeTab, queueEditorCloseRequests } = controller
-  const confirmBulkClose = useBulkTabCloseConfirmation()
+  const confirmBulkClose = useBulkTabCloseConfirmation(activeWorktreeId)
   const closeTabBarTabsNow = useCallback(
     (tabIds: string[]) => {
       if (!activeWorktreeId) {
@@ -70,7 +71,11 @@ export function useTerminalBulkCloseActions(
           continue
         }
         if (unifiedTab?.contentType === 'agent-session') {
-          void closeSessionWithExtensionTabs(unifiedTab)
+          void requestArchive({
+            worktreeId: activeWorktreeId,
+            tabId: unifiedTab.id,
+            paneKey: chatPaneKey(unifiedTab.entityId)
+          })
           continue
         }
         if ((state.tabsByWorktree[activeWorktreeId] ?? []).some((tab) => tab.id === id)) {
@@ -125,9 +130,7 @@ export function useTerminalBulkCloseActions(
       } else if (scope === 'left') {
         ids = order.slice(0, index)
       }
-      const tabs = state.unifiedTabsByWorktree[activeWorktreeId] ?? []
-      const pinnedIds = new Set(tabs.flatMap((tab) => (tab.isPinned ? [tab.id, tab.entityId] : [])))
-      return ids.filter((id) => !pinnedIds.has(id))
+      return ids
     },
     [activeWorktreeId]
   )

@@ -243,6 +243,21 @@ function WorkspaceOptionsContent({
         trailing={done}
       />
 
+      {controller.hostId ? (
+        <ListGroup>
+          <ListRow
+            title={t('session.archive.title', 'Archived sessions')}
+            onPress={() => {
+              onDone()
+              controller.actions.navigateFromHostList(
+                '/h/' +
+                  encodeURIComponent(controller.hostId ?? '') +
+                  '/agent-history/_all?origin=archive'
+              )
+            }}
+          />
+        </ListGroup>
+      ) : null}
       {sections.map(({ section, options }, index) => {
         const sectionLabel = sectionLabels[section]
         const bareRows: ReactNode[] = []

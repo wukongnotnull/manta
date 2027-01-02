@@ -91,6 +91,26 @@ export function buildWorkflowSettingsSections(
         ]
       : []),
     {
+      id: 'conversation-history',
+      tabTitle: t('sidebar.sessionArchive.history', 'Session history'),
+      title: t('sidebar.sessionArchive.history', 'Session history'),
+      description: t(
+        'sidebar.sessionArchive.historyHint',
+        'Find, resume or delete earlier conversations.'
+      ),
+      icon: History,
+      searchEntries: [
+        {
+          title: t('sidebar.sessionArchive.history', 'Session history'),
+          description: t(
+            'sidebar.sessionArchive.historyHint',
+            'Find, resume or delete earlier conversations.'
+          )
+        }
+      ],
+      group: 'workflows'
+    },
+    {
       id: 'session-history',
       tabTitle: t('settings.tabs.search', 'Session search'),
       title: t('sessionHistory.settings.title', 'Agent Session Search'),

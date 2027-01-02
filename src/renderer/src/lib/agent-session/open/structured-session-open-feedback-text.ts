@@ -2,6 +2,21 @@ import { translate } from '@/i18n/i18n'
 
 /** The open remedies' words, so labelled opens (the orchestration panel) say the same thing. */
 export const structuredSessionOpenFeedbackText = {
+  removedWorkspace: (kind?: string) =>
+    kind === 'folder'
+      ? translate(
+          'auto.lib.activateAiVaultStructuredSession.folderWorkspaceRemoved',
+          'The folder workspace was removed.'
+        )
+      : kind === 'project'
+        ? translate(
+            'auto.lib.activateAiVaultStructuredSession.projectRemoved',
+            'The project was removed from Orca.'
+          )
+        : translate(
+            'auto.lib.activateAiVaultStructuredSession.worktreeDeleted',
+            'The worktree was deleted.'
+          ),
   gone: () =>
     translate(
       'auto.lib.activateAiVaultStructuredSession.gone',

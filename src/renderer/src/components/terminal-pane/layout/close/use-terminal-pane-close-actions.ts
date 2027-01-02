@@ -1,3 +1,5 @@
+import { terminalTargets } from '@/lib/agent-session/archive/terminal-targets'
+import { requestArchive } from '@/lib/agent-session/archive/request-archive'
 import { captureTerminalPaneNoticeRetirement } from '../../mounting/terminal-pane-notice-retirement'
 import { useTerminalSelectionSearch } from '../../search/use-terminal-selection-search'
 import { useCallback, useEffect, useRef } from 'react'
@@ -153,6 +155,14 @@ export function useTerminalPaneCloseActions(controller: TerminalPaneBindingContr
     (paneId: number) => {
       if ((managerRef.current?.getPanes().length ?? 0) <= 1) {
         executeClosePane(paneId, 'user')
+        return
+      }
+      const leaf = managerRef.current?.getLeafId(paneId)
+      const target = leaf
+        ? terminalTargets(controller.worktreeId, controller.tabId, leaf)[0]
+        : undefined
+      if (target) {
+        void requestArchive(target)
         return
       }
       const transport = paneTransportsRef.current.get(paneId)

@@ -82,6 +82,7 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
   ]),
   settingsPage('agents', 'agents', 'settings.pages.agents', 'Behavior & history', [
     'agents',
+    'conversation-history',
     'agent-history',
     'session-history'
   ]),

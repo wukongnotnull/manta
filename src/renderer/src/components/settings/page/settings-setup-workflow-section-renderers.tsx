@@ -1,3 +1,4 @@
+import { lazy as lazyHistory, Suspense as HistorySuspense } from 'react'
 import { CliSection } from '../cli/install/CliSection'
 import {
   GeneralWorkspaceSettingsSection,
@@ -270,6 +271,30 @@ export function renderSharedLinksSettingsSection(
       searchEntries={navigation.getSectionSearchEntries('shared-links')}
     >
       {view.isSectionMounted('shared-links') ? <SharedLinksSettingsPane /> : null}
+    </SettingsSection>
+  )
+}
+
+const SessionHistoryBrowser = lazyHistory(() => import('../session-history/SessionHistoryBrowser'))
+export function renderConversationHistory(
+  { navigation, view }: SettingsRenderContext,
+  t: Translate
+) {
+  return (
+    <SettingsSection
+      id="conversation-history"
+      title={t('sidebar.sessionArchive.history', 'Session history')}
+      description={t(
+        'sidebar.sessionArchive.historyHint',
+        'Find, resume or delete earlier conversations.'
+      )}
+      searchEntries={navigation.getSectionSearchEntries('conversation-history')}
+    >
+      {view.isSectionMounted('conversation-history') ? (
+        <HistorySuspense fallback={null}>
+          <SessionHistoryBrowser />
+        </HistorySuspense>
+      ) : null}
     </SettingsSection>
   )
 }

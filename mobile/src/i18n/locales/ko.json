@@ -114,7 +114,6 @@
       "waitingForHost": "호스트 대기 중…"
     },
     "worktreeNavigationActions": {
-      "agentSessionHistory": "에이전트 기록",
       "sourceControl": "소스 제어"
     },
     "resume": {
@@ -4258,8 +4257,6 @@
       "items": "항목"
     },
     "headerMoreActionsSheet": {
-      "agentHistory": "에이전트 기록",
-      "agentHistoryHint": "에이전트 세션 탐색 및 재개",
       "checks": "체크"
     },
     "markdownReader": {

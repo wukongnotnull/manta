@@ -5,14 +5,14 @@ import { searchKeywords } from '../search/settings-search-keywords'
 export function getWorkerAutoReleaseTitle(t: Translate = translate): string {
   return t(
     'auto.components.settings.OrchestrationPane.workerAutoReleaseTitle',
-    'Auto-close finished workers'
+    'Auto-archive successful workers'
   )
 }
 
 export function getWorkerAutoReleaseDescription(t: Translate = translate): string {
   return t(
     'auto.components.settings.OrchestrationPane.workerAutoReleaseDescription',
-    'Close the worker’s terminal or chat 2 minutes after it finishes unless you choose Keep open. More work resets the timer.'
+    'Archive the worker’s terminal or chat after 2 idle minutes following success. More work restarts the timer. Choose Keep open to cancel. Failed tasks stay open.'
   )
 }
 

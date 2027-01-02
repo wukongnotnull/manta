@@ -4,7 +4,6 @@ import type { MobilePalette } from '../theme/mobile-theme'
 import type { ExecutionHostId } from '../../../src/shared/execution-host/execution-host'
 import { workspaceRouteHref } from '../navigation/workspace-execution-host'
 import { MOBILE_AI_VAULT_CAPABILITY } from './agent-history-capability'
-import { MobileAgentSessionHistoryIcon } from './MobileAgentSessionHistoryIcon'
 import type { Translate } from '../i18n/mobile-i18n'
 import { readAgentLaunchSupport } from '../session/agent-launch/agent-launch-request'
 import { AI_VAULT_SESSION_HANDOFF_RUNTIME_CAPABILITY } from '../../../src/shared/ai-vault/contracts/ai-vault-runtime-capabilities'
@@ -59,13 +58,6 @@ export function buildWorktreeNavigationActions(args: Args): ActionSheetAction[] 
     )
     args.onDone()
   }
-  actions.push({
-    id: 'agentSessionHistory',
-    label: args.t('agentHistory.worktreeNavigationActions.agentSessionHistory', 'Agent history'),
-    renderIcon: () =>
-      MobileAgentSessionHistoryIcon({ size: 16, color: args.colors.textSecondary, strokeWidth: 2 }),
-    onPress: () => openHistory()
-  })
   // History picks the session to hand off; the new agent starts through the host's durable launch.
   const launch = readAgentLaunchSupport(args.hostCapabilities)
   if (

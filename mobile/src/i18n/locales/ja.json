@@ -114,7 +114,6 @@
       "waitingForHost": "ホストの接続待ち…"
     },
     "worktreeNavigationActions": {
-      "agentSessionHistory": "Agent セッション履歴",
       "sourceControl": "ソース管理"
     },
     "resume": {
@@ -4252,8 +4251,6 @@
       "items": "アイテム"
     },
     "headerMoreActionsSheet": {
-      "agentHistory": "Agent の履歴",
-      "agentHistoryHint": "Agent セッションを閲覧・再開",
       "checks": "チェック"
     },
     "markdownReader": {

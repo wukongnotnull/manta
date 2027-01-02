@@ -1,48 +1,20 @@
-import { providerSessionLocatorIdentifies } from '../../../../../shared/agent-session/lifecycle/resume/agent-provider-session-equality'
-import { isAgentSessionId } from '../../../../../shared/agent-session/identity/agent-session-id'
 import {
-  isResumableTuiAgent,
-  normalizeAgentProviderSession,
-  type AgentProviderSessionMetadata,
-  type ResumableTuiAgent
-} from '../../../../../shared/agent-session/lifecycle/agent-session-resume'
+  archiveIdentity,
+  readArchiveRecord,
+  type ArchiveRecord
+} from '../../../../../shared/agent-session/session-archive'
 import {
   parseExecutionHostId,
   type ExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
-
-export type ArchivedTerminal = {
-  kind: 'terminal'
-  agent: ResumableTuiAgent
-  providerSession: AgentProviderSessionMetadata
-}
-
-export type ArchivedSession = {
-  hostId: ExecutionHostId
-  worktreeId: string
-  workspaceName: string
-  title: string
-  archivedAt: number
-  pinned: boolean
-} & ({ kind: 'chat'; sessionId: string } | ArchivedTerminal)
-
+export type { ArchivedTerminal } from '../../../../../shared/agent-session/session-archive'
+export type ArchivedSession = ArchiveRecord & { hostId: ExecutionHostId; synced?: boolean }
 const PREFIX = 'manta.sessionArchive.v1.'
 const changes = new EventTarget()
 
 // One key per conversation so independent windows never rewrite each other's archive.
 export function archiveKey(entry: ArchivedSession): string {
-  const identity =
-    entry.kind === 'chat'
-      ? [entry.sessionId]
-      : [
-          entry.agent,
-          entry.providerSession.key,
-          entry.providerSession.id,
-          providerSessionLocatorIdentifies(entry.agent)
-            ? entry.providerSession.transcriptPath
-            : null
-        ]
-  return PREFIX + JSON.stringify([entry.hostId, entry.worktreeId, entry.kind, ...identity])
+  return PREFIX + archiveIdentity(entry, entry.hostId)
 }
 
 const active = new Set<string>()
@@ -86,20 +58,9 @@ function decode(raw: string): ArchivedSession | null {
   ) {
     return null
   }
-  const common = {
-    hostId: host.id,
-    worktreeId: data.worktreeId,
-    workspaceName: data.workspaceName,
-    title: data.title,
-    archivedAt: data.archivedAt,
-    pinned: data.pinned
-  }
-  if (data.kind === 'chat' && isAgentSessionId(data.sessionId)) {
-    return { ...common, kind: 'chat', sessionId: data.sessionId }
-  }
-  const providerSession = normalizeAgentProviderSession(data.providerSession)
-  return data.kind === 'terminal' && isResumableTuiAgent(data.agent) && providerSession
-    ? { ...common, kind: 'terminal', agent: data.agent, providerSession }
+  const record = readArchiveRecord(data)
+  return record
+    ? { ...record, hostId: host.id, ...(data.synced === true ? { synced: true } : {}) }
     : null
 }
 

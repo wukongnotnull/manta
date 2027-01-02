@@ -1,8 +1,7 @@
 import { useAgentStatus } from '@/runtime/agent-status/use-agent-status'
 import {
   CaretDown as PanelBottomClose,
-  SidebarSimple as PanelRightClose,
-  X
+  SidebarSimple as PanelRightClose
 } from '@phosphor-icons/react'
 import {
   DropdownMenuItem,
@@ -12,7 +11,6 @@ import {
 import { useTranslate } from '@/i18n/use-translate'
 import { useArchiveSession } from '@/lib/agent-session/archive/use-archive-session'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
-import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../../shared/workspace/identity/floating-workspace-id'
 import { NativeChatProviderSessionIdMenuItem } from './NativeChatProviderSessionIdMenuItem'
 import { NativeChatCopyOrcaSessionIdMenuItem } from './NativeChatCopyOrcaSessionIdMenuItem'
 import { useStructuredChatPaneActions } from './use-structured-chat-pane-actions'
@@ -65,17 +63,6 @@ export function NativeChatStructuredPaneMenuItems({
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={onArchive}>
             {t('sidebar.projectSessions.archiveSession', 'Archive')}
-            {closeShortcut && pane.worktreeId !== FLOATING_TERMINAL_WORKTREE_ID ? (
-              <DropdownMenuShortcut>{closeShortcut}</DropdownMenuShortcut>
-            ) : null}
-          </DropdownMenuItem>
-        </>
-      ) : actions.canClosePane ? (
-        <>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onSelect={actions.onClosePane}>
-            <X />
-            {t('auto.components.terminal.pane.TerminalContextMenu.8c17d6786d', 'Close Pane')}
             {closeShortcut ? <DropdownMenuShortcut>{closeShortcut}</DropdownMenuShortcut> : null}
           </DropdownMenuItem>
         </>

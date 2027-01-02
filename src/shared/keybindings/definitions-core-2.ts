@@ -177,10 +177,10 @@ export const KEYBINDING_DEFINITION_CORE_2: readonly KeybindingDefinition[] = [
   },
   {
     id: 'tab.reopenClosed',
-    title: 'Reopen closed tab',
+    title: 'Reopen closed tab or restore archived session',
     group: 'Tabs',
     scope: 'tabs',
-    searchKeywords: ['shortcut', 'tab', 'reopen', 'restore', 'closed'],
+    searchKeywords: ['shortcut', 'tab', 'reopen', 'restore', 'closed', 'archive'],
     defaultBindings: platformBindings(['Mod+Shift+T'])
   },
   {

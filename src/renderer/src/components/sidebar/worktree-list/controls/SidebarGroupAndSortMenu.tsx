@@ -1,5 +1,5 @@
 import React, { Suspense, useState } from 'react'
-import { FunnelSimple } from '@phosphor-icons/react'
+import { Archive, FunnelSimple } from '@phosphor-icons/react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import {
   DropdownMenuCheckboxItem,
@@ -400,7 +400,8 @@ function GroupAndSortOptions({
       </DropdownMenuItem>
       <DropdownMenuItem disabled>{t('sidebar.groupAndSort.viewAll', 'View all')}</DropdownMenuItem>
       <DropdownMenuItem onSelect={onViewArchived}>
-        {t('sidebar.groupAndSort.viewArchived', 'View archived')}
+        <Archive />
+        {t('sidebar.sessionArchive.title', 'Archived sessions')}
       </DropdownMenuItem>
     </SidebarOptionsPopover>
   )

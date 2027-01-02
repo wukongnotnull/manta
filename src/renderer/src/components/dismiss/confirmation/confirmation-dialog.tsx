@@ -1,3 +1,4 @@
+import { registerArchivePrompt } from '@/lib/agent-session/archive/request-archive'
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
@@ -62,6 +63,12 @@ export function ConfirmationDialogProvider({
     })
   }, [])
 
+  useEffect(() => registerArchivePrompt(confirm), [confirm])
+  useEffect(() => {
+    void import('@/lib/agent-session/archive/host-archive-client').then(({ syncArchives }) =>
+      syncArchives()
+    )
+  }, [])
   const settleRequest = useCallback(
     (
       request: ConfirmationDialogRequest,

@@ -1,12 +1,11 @@
 import { useCallback } from 'react'
 import { useAppStore } from '../../../store/index'
-import { captureWorkspaceEmptiedReaction } from '../../../lib/workspace/tabs/close/workspace-emptied-reaction'
+import { closeSplitPane } from '@/lib/workspace/split-view/close-split-pane'
 import { isEditorTabContentType } from '@/store/slices/editor/tabs/editor-tab-content-type'
 import { useBulkTabCloseConfirmation } from '../../terminal/tab-lifecycle/use-bulk-tab-close-confirmation'
 import { displayedTabOrder } from '../../bots/bot-home-tab-order'
 import { directionalCloseIds } from './directional-close-ids'
 import type { BulkTabCloseScope } from '../../../../../shared/workspace-layout/tab-groups/bulk-tab-close-confirmation'
-import { appStoreActions } from '@/store/actions'
 
 export function useTabGroupCloseScopeCommands({
   groupId,
@@ -19,8 +18,7 @@ export function useTabGroupCloseScopeCommands({
   closeItem: (itemId: string, opts?: { skipEmptyCheck?: boolean }) => void
   closeMany: (itemIds: string[]) => void
 }) {
-  const closeEmptyGroup = appStoreActions.closeEmptyGroup
-  const confirmBulkClose = useBulkTabCloseConfirmation()
+  const confirmBulkClose = useBulkTabCloseConfirmation(worktreeId)
   const selectTabIds = useCallback(
     (scope: BulkTabCloseScope, itemId?: string): string[] => {
       const state = useAppStore.getState()
@@ -42,7 +40,7 @@ export function useTabGroupCloseScopeCommands({
         return []
       }
       if (scope === 'others') {
-        return tabs.filter((tab) => tab.id !== itemId && !tab.isPinned).map((tab) => tab.id)
+        return tabs.filter((tab) => tab.id !== itemId).map((tab) => tab.id)
       }
       // Left and right of a tab as the bar draws them, with a bot's pinned Home first wherever it is stored.
       return directionalCloseIds(
@@ -55,18 +53,7 @@ export function useTabGroupCloseScopeCommands({
     [groupId, worktreeId]
   )
 
-  const closeGroup = useCallback(() => {
-    const whenEmptied = captureWorkspaceEmptiedReaction(worktreeId)
-    const items = [...(useAppStore.getState().unifiedTabsByWorktree[worktreeId] ?? [])].filter(
-      (item) => item.groupId === groupId
-    )
-    for (const item of items) {
-      closeItem(item.id, { skipEmptyCheck: true })
-    }
-    // Why: closing tabs doesn't remove the group shell; empty split groups are layout state, collapse the placeholder pane here.
-    closeEmptyGroup(worktreeId, groupId)
-    whenEmptied()
-  }, [closeEmptyGroup, closeItem, groupId, worktreeId])
+  const closeGroup = useCallback(() => closeSplitPane(worktreeId, groupId), [worktreeId, groupId])
 
   const closeAllEditorTabsInGroup = useCallback(() => {
     confirmBulkClose(

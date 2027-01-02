@@ -6,6 +6,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import type { TerminalContextMenuProps } from './TerminalContextMenu'
 import {
+  Archive,
   Clipboard,
   Copy,
   Eraser,
@@ -39,6 +40,7 @@ import { CopyOrcaIdMenuItem } from '../../native-chat/pane/actions/NativeChatCop
 export function TerminalContextMenuItems({
   onOpenChange,
   canClosePane,
+  archivePane,
   closePaneLabel,
   canExpandPane,
   menuPaneIsExpanded,
@@ -255,8 +257,11 @@ export function TerminalContextMenuItems({
       {canClosePane && (
         <>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onSelect={onClosePane}>
-            <X />
+          <DropdownMenuItem
+            variant={archivePane ? undefined : 'destructive'}
+            onSelect={onClosePane}
+          >
+            {archivePane ? <Archive /> : <X />}
             {closePaneLabel}
             <DropdownMenuShortcut>{shortcuts.close}</DropdownMenuShortcut>
           </DropdownMenuItem>

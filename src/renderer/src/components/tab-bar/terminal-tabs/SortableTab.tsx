@@ -1,3 +1,4 @@
+import { terminalTargets } from '@/lib/agent-session/archive/terminal-targets'
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { chatPaneAddressTabId } from '../../../../../shared/agent-session/view/structured-agent-session-projection'
 import React, { useCallback, useEffect } from 'react'
@@ -298,6 +299,9 @@ export default function SortableTab({
       )}
       {!isEditing && closable && (
         <SortableTabCloseButton
+          archive={
+            !!nativeChat || (!!tabAgent && terminalTargets(tab.worktreeId, tab.id).length > 0)
+          }
           tabTitle={fork?.markedTitle ?? tabTitle}
           isActive={isActive}
           isPinned={isPinned}

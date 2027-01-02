@@ -1,4 +1,8 @@
-import type { TerminalTabCloseReason } from '@/store/terminals/retirement/terminal-tab-retirement'
+import type { PrecomputedTerminalCloseState } from './terminal-close-target'
+import type {
+  TerminalTabRetirementPlan,
+  TerminalTabCloseReason
+} from '@/store/terminals/retirement/terminal-tab-retirement'
 import type { RuntimeSessionTabCloseReason } from '../../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 
 /**
@@ -23,3 +27,29 @@ export function terminalTabCloseWireReason(
 ): RuntimeSessionTabCloseReason {
   return intent === 'requested' ? 'user' : intent
 }
+
+export type CloseTerminalTabOptions = {
+  force?: boolean
+  rejectPinned?: boolean
+  /** PTY whose lifecycle event initiated the host close. */
+  lifecyclePtyId?: string
+  /** Skip modals for unattended/bulk/CLI/RPC paths and confirmed re-entry. */
+  skipRunningProcessConfirm?: boolean
+  confirmedExtensionSession?: string
+  captureRecentlyClosed?: boolean
+  localPtyTeardownOwnedExternally?: boolean
+  precomputedRetirementPlan?: TerminalTabRetirementPlan
+  precomputedCloseState?: PrecomputedTerminalCloseState
+  /** The PTY the caller's own action already agreed to stop; only the tab's other work asks. */
+  consentedPtyId?: string
+  /** Keep the worktree selected when this empties it, for a caller about to open its replacement. */
+  preserveWorktreeSelection?: boolean
+  beforeClose?: () => boolean
+  onClosed?: () => void
+  onHostClose?: (closed: boolean) => void
+  onCancel?: () => void
+} & (
+  | { reason: TerminalTabCloseIntent; hostCloseReason?: never }
+  /** Host-only lifecycle reason; local pin guards see no reason, so this must not bypass them. */
+  | { reason?: never; hostCloseReason: TerminalTabCloseReason }
+)

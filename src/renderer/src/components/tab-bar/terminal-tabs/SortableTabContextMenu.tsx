@@ -1,3 +1,5 @@
+import { useAppStoreEntry } from '@/store/use-app-store-keys'
+import { terminalTargets } from '@/lib/agent-session/archive/terminal-targets'
 import {
   ContextMenuItem,
   ContextMenuSeparator,
@@ -79,6 +81,15 @@ export function SortableTabContextMenu({
   nativeChat
 }: SortableTabContextMenuProps): React.JSX.Element {
   const t = useTranslate()
+  const archive = !!nativeChat || terminalTargets(tab.worktreeId, tab.id).length > 0
+  const tabs = useAppStoreEntry('unifiedTabsByWorktree', tab.worktreeId)
+  const others =
+    tabs?.filter((v) => v.groupId === groupId && v.id !== unifiedTabId && !v.isPinned) ?? []
+  const count = others.filter(
+    (v) =>
+      v.contentType === 'agent-session' ||
+      (v.contentType === 'terminal' && terminalTargets(v.worktreeId, v.entityId).length)
+  ).length
   const keybindings = useAppStoreKey('keybindings')
   const splitRightShortcut = formatShortcutLabel('terminal.splitRight', keybindings)
   const splitDownShortcut = formatShortcutLabel('terminal.splitDown', keybindings)
@@ -140,7 +151,7 @@ export function SortableTabContextMenu({
       ) : null}
       {onAllowAutoClose ? (
         <ContextMenuItem onSelect={onAllowAutoClose}>
-          {t('components.tab.bar.SortableTabContextMenu.allowAutoClose', 'Allow Auto-Close')}
+          {t('components.tab.bar.SortableTabContextMenu.allowAutoClose', 'Allow Auto-Archive')}
         </ContextMenuItem>
       ) : null}
       <CopyTabIdMenuItem
@@ -154,13 +165,17 @@ export function SortableTabContextMenu({
       />
       <ContextMenuSeparator />
       <ContextMenuItem onSelect={() => closable && onClose(tab.id)} disabled={!closable}>
-        {t('auto.components.tab.bar.SortableTabContextMenu.89359a36f7', 'Close')}
-        {closeShortcut && !nativeChat ? (
-          <ContextMenuShortcut>{closeShortcut}</ContextMenuShortcut>
-        ) : null}
+        {archive
+          ? t('sidebar.projectSessions.archiveSession', 'Archive')
+          : t('auto.components.tab.bar.SortableTabContextMenu.89359a36f7', 'Close')}
+        {closeShortcut ? <ContextMenuShortcut>{closeShortcut}</ContextMenuShortcut> : null}
       </ContextMenuItem>
       <ContextMenuItem onSelect={() => onCloseOthers(tab.id)} disabled={tabCount <= 1}>
-        {t('auto.components.tab.bar.SortableTabContextMenu.8d16f9cd30', 'Close Others')}
+        {count
+          ? count === others.length
+            ? t('sidebar.sessionArchive.others', 'Archive other sessions')
+            : t('sidebar.sessionArchive.mixed', 'Archive sessions and close other tabs')
+          : t('auto.components.tab.bar.SortableTabContextMenu.8d16f9cd30', 'Close Others')}
       </ContextMenuItem>
       <CloseSplitPaneMenuItem menuKind="context" onCloseSplitPane={onCloseSplitPane} />
       <ContextMenuSeparator />

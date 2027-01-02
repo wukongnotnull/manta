@@ -1,7 +1,18 @@
+import { useMobileArchiveHistory } from './use-mobile-archive-history'
+import { ConfirmModal } from '../components/sheets/ConfirmModal'
+import type { ArchiveRecord } from '../../../src/shared/agent-session/session-archive'
+import { deleteMobileArchive } from './mobile-session-archive'
 import { useMemo, useState } from 'react'
 import { View } from 'react-native'
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
-import { ChevronLeft, History, MessageSquarePlus, Play, RefreshCw } from 'lucide-react-native'
+import {
+  ChevronLeft,
+  History,
+  ListFilter,
+  MessageSquarePlus,
+  Play,
+  RefreshCw
+} from 'lucide-react-native'
 import { triggerSelection } from '../platform/haptics/haptics'
 import { NavBar } from '../components/nav-bar/NavBar'
 import { NavBarButton } from '../components/nav-bar/NavBarButton'
@@ -105,7 +116,17 @@ function MobileAgentSessionHistoryPanelContent({
     retry
   } = useMobileAgentHistoryState({ hostId, worktreeId, worktrees, worktreesLoaded, projectSetups })
 
-  const sessions = screenState.kind === 'ready' ? screenState.sessions : EMPTY_SESSIONS
+  const archived = origin === 'archive'
+  const [deleteEntry, setDeleteEntry] = useState<ArchiveRecord | null>(null)
+  const [filters, setFilters] = useState(false)
+  const { sessions, setRows, unavailable, activeArchive, setSource, sourceLabel } =
+    useMobileArchiveHistory(
+      client,
+      connState === 'connected',
+      screenState.kind === 'ready' ? screenState.sessions : null,
+      archived,
+      actionSession
+    )
   // The filter sheet keeps the last loaded sessions' agents while a newly picked scope loads.
   const [sheetSessions, setSheetSessions] = useState(sessions)
   if (screenState.kind === 'ready' && sheetSessions !== sessions) {
@@ -166,24 +187,43 @@ function MobileAgentSessionHistoryPanelContent({
             />
           }
           title={
-            pickingHandoff
-              ? t('agentHistory.handoff.title', 'Hand off to agent')
-              : t('agentHistory.panel.title', 'Agent history')
+            archived
+              ? t('session.archive.title', 'Archived sessions')
+              : pickingHandoff
+                ? t('agentHistory.handoff.title', 'Hand off to agent')
+                : t('agentHistory.panel.title', 'Agent history')
           }
-          subtitle={worktreeLabel}
+          subtitle={
+            worktreeId === '_all'
+              ? archived && unavailable
+                ? t('session.archive.offline', 'Archive unavailable')
+                : undefined
+              : worktreeLabel
+          }
           // The bar's line is the busy state for a tapped Refresh too.
           refreshing={showRefreshLine || refreshing}
           trailing={
-            // The page's list can't be pulled in the WebView, and an empty one has nothing to pull.
-            <NavBarButton
-              icon={RefreshCw}
-              onPress={() => {
-                triggerSelection()
-                void onRefresh()
-              }}
-              disabled={refreshing || connState !== 'connected'}
-              accessibilityLabel={t('agentHistory.panel.refreshSessions', 'Refresh agent sessions')}
-            />
+            archived ? (
+              <NavBarButton
+                icon={ListFilter}
+                accessibilityLabel={t('session.archive.sources', 'All archive types')}
+                onPress={() => setFilters(true)}
+              />
+            ) : (
+              // The page's list can't be pulled in the WebView, and an empty one has nothing to pull.
+              <NavBarButton
+                icon={RefreshCw}
+                onPress={() => {
+                  triggerSelection()
+                  void onRefresh()
+                }}
+                disabled={refreshing || connState !== 'connected'}
+                accessibilityLabel={t(
+                  'agentHistory.panel.refreshSessions',
+                  'Refresh agent sessions'
+                )}
+              />
+            )
           }
         />
       </SafeAreaView>
@@ -294,10 +334,23 @@ function MobileAgentSessionHistoryPanelContent({
             ? [
                 {
                   id: 'resume',
-                  label: t('agentHistory.actions.resume', 'Resume'),
+                  label: activeArchive
+                    ? t('session.archive.restore', 'Restore')
+                    : t('agentHistory.actions.resume', 'Resume'),
                   icon: Play,
                   onPress: () => void onResumeSession(actionSession)
                 },
+                ...(activeArchive
+                  ? [
+                      {
+                        id: 'delete',
+                        destructive: true,
+                        closeBeforePress: true,
+                        label: t('session.archive.delete', 'Delete session'),
+                        onPress: () => setDeleteEntry(activeArchive)
+                      }
+                    ]
+                  : []),
                 {
                   id: 'handoff',
                   label: t('agentHistory.handoff.title', 'Hand off to agent'),
@@ -309,10 +362,52 @@ function MobileAgentSessionHistoryPanelContent({
             : []
         }
       />
+      <ActionSheetModal
+        visible={filters}
+        title={t('session.archive.title', 'Archived sessions')}
+        onClose={() => setFilters(false)}
+        actions={(['all', 'manual', 'auto'] as const).map((id) => ({
+          id,
+          label:
+            id === 'all'
+              ? t('session.archive.sources', 'All archive types')
+              : sourceLabel(id === 'auto'),
+          onPress: () => setSource(id)
+        }))}
+      />
+      <ConfirmModal
+        visible={!!deleteEntry}
+        destructive
+        title={t('session.archive.delete', 'Delete session')}
+        message={t('session.archive.deleteBody', 'This permanently deletes the conversation.')}
+        confirmLabel={t('chats.delete.action', 'Delete')}
+        onCancel={() => setDeleteEntry(null)}
+        onConfirm={() => {
+          const entry = deleteEntry
+          setDeleteEntry(null)
+          if (!client || !entry) {
+            return
+          }
+          void deleteMobileArchive(client, entry)
+            .catch(() => false)
+            .then((ok) => {
+              if (!ok) {
+                setResumeMessage(
+                  t(
+                    'session.archive.deleteFailed',
+                    'Could not delete the session. Its archive entry was kept.'
+                  )
+                )
+              } else {
+                setRows((current) => current.filter((row) => row !== entry))
+                onRefresh()
+              }
+            })
+        }}
+      />
       {handoff.sheet ? <AgentHistoryHandoffDrawer {...handoff.sheet} /> : null}
     </View>
   )
 }
 
-const EMPTY_SESSIONS: AiVault.AiVaultSession[] = []
 const EMPTY_ISSUES: AiVault.AiVaultScanIssue[] = []

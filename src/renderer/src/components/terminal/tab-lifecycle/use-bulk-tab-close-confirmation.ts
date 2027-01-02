@@ -7,7 +7,7 @@ import {
   type BulkTabCloseScope
 } from '../../../../../shared/workspace-layout/tab-groups/bulk-tab-close-confirmation'
 
-export function useBulkTabCloseConfirmation() {
+export function useBulkTabCloseConfirmation(worktreeId: string | null) {
   const confirm = useConfirmationDialog()
   return useCallback(
     (
@@ -15,25 +15,37 @@ export function useBulkTabCloseConfirmation() {
       selectTabIds: () => string[],
       closeTabs: (tabIds: string[]) => void
     ): void => {
-      void closeTabsAfterConfirmation(
-        selectTabIds,
-        () => {
-          const titles = {
-            others: translate('components.tab.bar.bulkClose.others', COPY.title.others),
-            right: translate('components.tab.bar.bulkClose.right', COPY.title.right),
-            left: translate('components.tab.bar.bulkClose.left', COPY.title.left),
-            editors: translate('components.tab.bar.bulkClose.editors', COPY.title.editors)
+      const run = () =>
+        closeTabsAfterConfirmation(
+          selectTabIds,
+          () => {
+            const titles = {
+              others: translate('components.tab.bar.bulkClose.others', COPY.title.others),
+              right: translate('components.tab.bar.bulkClose.right', COPY.title.right),
+              left: translate('components.tab.bar.bulkClose.left', COPY.title.left),
+              editors: translate('components.tab.bar.bulkClose.editors', COPY.title.editors)
+            }
+            return confirm({
+              title: titles[scope],
+              description: translate('components.tab.bar.bulkClose.description', COPY.description),
+              confirmLabel: translate('components.tab.bar.bulkClose.confirm', COPY.confirm),
+              confirmVariant: 'destructive'
+            })
+          },
+          closeTabs
+        )
+      if (scope !== 'editors' && worktreeId) {
+        void import('@/lib/agent-session/archive/batch-archive').then(
+          async ({ tryArchiveBatch }) => {
+            if (!(await tryArchiveBatch(worktreeId, selectTabIds, closeTabs, confirm))) {
+              await run()
+            }
           }
-          return confirm({
-            title: titles[scope],
-            description: translate('components.tab.bar.bulkClose.description', COPY.description),
-            confirmLabel: translate('components.tab.bar.bulkClose.confirm', COPY.confirm),
-            confirmVariant: 'destructive'
-          })
-        },
-        closeTabs
-      )
+        )
+      } else {
+        void run()
+      }
     },
-    [confirm]
+    [confirm, worktreeId]
   )
 }

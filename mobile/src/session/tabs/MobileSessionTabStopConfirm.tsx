@@ -1,3 +1,4 @@
+import { canArchiveMobileTab } from '../../agent-history/mobile-session-archive'
 import { useEffect, useRef, useState } from 'react'
 import { ConfirmModal } from '../../components/sheets/ConfirmModal'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
@@ -38,8 +39,27 @@ export function useMobileSessionTabStopConfirm(
   }
   const title = stop?.title ?? ''
   const count = stop?.tabs.length ?? 0
-  const copy =
-    stop?.kind === 'finished'
+  const archive = stop?.tabs.filter(canArchiveMobileTab).length ?? 0
+  const copy = archive
+    ? {
+        title:
+          stop?.kind === 'finished'
+            ? t('session.archive.archive', 'Archive')
+            : t('session.archive.stop', 'Archive and interrupt work?'),
+        message:
+          count > 1
+            ? t(
+                'session.archive.bulkBody',
+                'Archive {{archive}} sessions, close {{ordinary}} other tabs and keep {{keep}} protected tabs. Running work may be interrupted.',
+                { archive, ordinary: count - archive, keep: 0 }
+              )
+            : t(
+                'session.archive.stopBody',
+                'Interrupted work will not restart when you restore the session.'
+              ),
+        confirm: t('session.archive.archive', 'Archive')
+      }
+    : stop?.kind === 'finished'
       ? {
           title:
             count === 1
@@ -77,7 +97,7 @@ export function useMobileSessionTabStopConfirm(
       title={copy.title}
       message={copy.message}
       confirmLabel={copy.confirm}
-      destructive
+      destructive={!archive}
       onConfirm={() => {
         const named = stop?.tabs ?? []
         const closing =

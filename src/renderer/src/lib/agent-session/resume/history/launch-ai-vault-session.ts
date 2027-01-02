@@ -1,3 +1,6 @@
+import { retireMatchingArchive } from '../../archive/history-archive'
+import { agentProviderSessionsEqual } from '../../../../../../shared/agent-session/lifecycle/resume/agent-provider-session-equality'
+import { getResolvedExecutionHostIdForWorktree } from '@/lib/workspace/ownership/resolved-worktree-execution-host'
 import { useAppStore } from '@/store/index'
 import { persistAgentLaunchTabOrder } from '@/lib/agent-session/launch/pane/launch-agent-tab-order'
 import '@/diagnostics/telemetry/telemetry'
@@ -51,6 +54,18 @@ export function launchResumedTerminal(
   args: ResumeTabArgs & { savedResumeLeafId?: string }
 ): LaunchAiVaultSessionInNewTabResult {
   const store = useAppStore.getState()
+  const unarchive = () => {
+    const owner = getResolvedExecutionHostIdForWorktree(store, args.worktreeId)
+    if (owner && args.providerSession && !args.savedResumeLeafId) {
+      retireMatchingArchive(
+        owner,
+        (row) =>
+          row.kind === 'terminal' &&
+          row.agent === args.agent &&
+          agentProviderSessionsEqual(row.agent, row.providerSession, args.providerSession)
+      )
+    }
+  }
   const savedName = savedNameForResume(store, args)
   // Why both paths split: the runtime path used to return first and drop the split (#22791).
   const split =
@@ -88,6 +103,7 @@ export function launchResumedTerminal(
     )
     const observedRuntimeLaunch = runtimeLaunch.then((outcome) => {
       if (outcome.status === 'created') {
+        unarchive()
         if (savedName && outcome.mirroredTabId) {
           // The mirrored tab may not be here yet; name it on its host, which republishes the name.
           setWebRuntimeTabProps({
@@ -136,6 +152,7 @@ export function launchResumedTerminal(
 
   persistAgentLaunchTabOrder(args.worktreeId, tab.id)
 
+  unarchive()
   return { tabId: tab.id }
 }
 

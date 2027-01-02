@@ -1,5 +1,4 @@
 import { useCallback } from 'react'
-import { useRequestSessionArchive } from '@/lib/agent-session/archive/use-archive-session'
 import { useAppStore } from '../../../store/index'
 import { isProvenProcessExit } from '../../../../../shared/terminal/pty/lifecycle/terminal-exit-cause'
 import { closeTerminalTab } from './terminal-tab-actions'
@@ -10,7 +9,6 @@ import type { TerminalCreateController } from './use-terminal-create-actions'
 
 export function useTerminalCloseActions(controller: TerminalCreateController) {
   const { consumeSuppressedPtyExit } = controller
-  const handleArchiveSession = useRequestSessionArchive()
   const handleCloseTab = useCallback((tabId: string, reason: TerminalTabCloseIntent) => {
     closeTerminalTab(tabId, { reason })
   }, [])
@@ -41,7 +39,7 @@ export function useTerminalCloseActions(controller: TerminalCreateController) {
     [consumeSuppressedPtyExit]
   )
 
-  return { handleArchiveSession, handleCloseTab, handleCloseBrowserTab, handlePtyExit }
+  return { handleCloseTab, handleCloseBrowserTab, handlePtyExit }
 }
 
 export type TerminalCloseController = TerminalCreateController &

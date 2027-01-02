@@ -1,3 +1,4 @@
+import { terminalTargets } from '@/lib/agent-session/archive/terminal-targets'
 import { useState } from 'react'
 import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
 import { useLazyMenuMount } from '@/components/ui/use-lazy-menu-mount'
@@ -146,6 +147,11 @@ export function TerminalPaneSurface({
     contextMenu.setOpen
   )
 
+  const leaf =
+    contextMenu.open && contextMenu.menuPaneId !== null
+      ? terminalManager?.getLeafId(contextMenu.menuPaneId)
+      : undefined
+  const archivePane = !!leaf && terminalTargets(worktreeId, tabId, leaf).length > 0
   return (
     <>
       <div
@@ -232,7 +238,12 @@ export function TerminalPaneSurface({
             showSplitButton,
             isTabPinned
           })}
-          closePaneLabel={terminalPaneCloseLabel(contextMenu.paneCount, t)}
+          archivePane={archivePane}
+          closePaneLabel={
+            archivePane
+              ? t('sidebar.projectSessions.archiveSession', 'Archive')
+              : terminalPaneCloseLabel(contextMenu.paneCount, t)
+          }
           canExpandPane={contextMenu.paneCount > 1}
           canEqualizePaneSizes={contextMenu.paneCount > 1 && expandedPaneId === null}
           menuPaneIsExpanded={

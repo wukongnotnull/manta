@@ -1,3 +1,9 @@
+import { getStructuredAgentSessionStatusFeed } from '@/runtime/native-chat/status/structured-agent-session-status-feed'
+import { readNativeChatComposerDraft } from '@/components/native-chat/drafts/native-chat-composer-draft-store'
+import { structuredAgentSessionDraftScopeKey } from '@/components/native-chat/drafts/native-chat-draft-scope'
+import { getStructuredAgentSessionPendingSends } from '@/components/native-chat/session/structured/delivery/structured-agent-session-pending-sends'
+import { saveToHost, forgetArchive } from './host-archive-client'
+import { notifyArchived, rememberArchived } from './archive-notices'
 import { toast } from 'sonner'
 import { isBotChatTab } from '@/components/bots/bot-workspace'
 import type { ConfirmationDialogContextValue } from '@/components/dismiss/confirmation/confirmation-dialog-context'
@@ -29,13 +35,7 @@ import {
   closeArchivedTerminal,
   terminalArchiveNeedsConfirmation
 } from './archived-terminal'
-import {
-  archiveKey,
-  saveArchivedSession,
-  withArchiveLock,
-  type ArchivedSession
-} from './session-archive-store'
-import { restoreArchivedSession } from './restore-archived-session'
+import { archiveKey, withArchiveLock, type ArchivedSession } from './session-archive-store'
 
 export type ArchiveTarget = {
   worktreeId: string
@@ -43,9 +43,11 @@ export type ArchiveTarget = {
   paneKey: string
   title?: string
   workspaceName?: string
+  bulk?: boolean
+  confirmed?: boolean
 }
 
-function capture(target: ArchiveTarget) {
+export function capture(target: ArchiveTarget) {
   const { worktreeId, tabId, paneKey } = target
   const state = useAppStore.getState()
   const tab = workspaceTabs(state.unifiedTabsByWorktree, worktreeId)?.find(
@@ -65,6 +67,7 @@ function capture(target: ArchiveTarget) {
       target.workspaceName || worktree?.displayName || basename(worktree?.path ?? worktreeId),
     worktreeId,
     pinned: tab.isPinned === true,
+    project: state.repos.find((repo) => repo.id === worktree?.repoId)?.displayName,
     archivedAt: Date.now()
   }
   if (tab.contentType === 'agent-session') {
@@ -81,7 +84,24 @@ function capture(target: ArchiveTarget) {
     ) {
       return null
     }
-    return { tab, entry: { ...common, kind: 'chat' as const, sessionId, hostId }, terminal: null }
+    const owner = structuredAgentSessionTargetForHost(hostId)
+    const summary = owner
+      ? getStructuredAgentSessionStatusFeed(owner).getSnapshot().get(sessionId)
+      : undefined
+    const draft = readNativeChatComposerDraft(structuredAgentSessionDraftScopeKey(sessionId))
+    const empty =
+      summary?.status === null &&
+      !summary.latestPrompt &&
+      !summary.hostExecutionOwned &&
+      !draft.text &&
+      !draft.images.length &&
+      !getStructuredAgentSessionPendingSends(sessionId).length
+    return {
+      tab,
+      entry: { ...common, kind: 'chat' as const, sessionId, hostId, agent: summary?.agent },
+      terminal: null,
+      empty
+    }
   }
   if (tab.contentType !== 'terminal') {
     return null
@@ -111,7 +131,9 @@ async function closeChat(
   tab: Tab,
   entry: ArchivedSession,
   confirm: ConfirmationDialogContextValue,
-  save: () => boolean
+  save: () => Promise<boolean>,
+  valid: () => boolean,
+  approved: boolean
 ): Promise<boolean> {
   const owner = structuredAgentSessionTargetForHost(entry.hostId)
   if (!owner) {
@@ -119,11 +141,14 @@ async function closeChat(
   }
   let settlement: Promise<boolean> | undefined
   await admitStructuredAgentSession(tab.worktreeId, tab, 'archive', async (busy, attempt) => {
-    if (busy && !(await confirmInterruption(confirm, attempt.signal))) {
+    if (busy && !approved && !(await confirmInterruption(confirm, attempt.signal))) {
+      return
+    }
+    if (!attempt.current() || !(await save())) {
       return
     }
     await closeSessionWithExtensionTabs(tab, {
-      canClose: () => attempt.current() && (busy || !attempt.busy()) && save(),
+      canClose: () => attempt.current() && (busy || !attempt.busy()) && valid(),
       onClosed: () => {
         const retirement = pendingSessionRetirement(owner, tab.worktreeId, tab.entityId)
         const layout = new Promise<string | null>((resolve) => afterPendingTab(tab.id, resolve))
@@ -149,42 +174,55 @@ function unavailable(): void {
 export async function archiveSession(
   target: ArchiveTarget,
   confirm: ConfirmationDialogContextValue
-): Promise<void> {
+): Promise<ArchivedSession | undefined> {
   const original = capture(target)
   if (!original) {
     unavailable()
     return
   }
-  await withArchiveLock(original.entry, () => archiveCaptured(target, original, confirm))
+  if (target.bulk && original.entry.pinned) {
+    return
+  }
+  return withArchiveLock(original.entry, () => archiveCaptured(target, original, confirm))
 }
 
 async function archiveCaptured(
   target: ArchiveTarget,
   original: NonNullable<ReturnType<typeof capture>>,
   confirm: ConfirmationDialogContextValue
-): Promise<void> {
+): Promise<ArchivedSession | undefined> {
   const { entry, terminal, tab } = original
   const key = archiveKey(entry)
-  let rollback: (() => void) | undefined
-  let approved = false
-  const save = (): boolean => {
+  let saved = false
+  let approved =
+    !!target.confirmed ||
+    !!target.bulk ||
+    useAppStore.getState().settings?.skipCloseTerminalWithRunningProcessConfirm === true
+  const valid = () => {
     const live = capture(target)
-    if (
-      !live ||
-      live.tab.id !== tab.id ||
-      live.tab.createdAt !== tab.createdAt ||
-      archiveKey(live.entry) !== key ||
-      live.entry.pinned !== entry.pinned ||
-      live.terminal?.split !== terminal?.split ||
-      live.terminal?.ptyId !== terminal?.ptyId ||
-      (live.terminal?.busy && !approved)
-    ) {
+    return (
+      !!live &&
+      live.tab.id === tab.id &&
+      live.tab.createdAt === tab.createdAt &&
+      archiveKey(live.entry) === key &&
+      live.entry.pinned === entry.pinned &&
+      live.terminal?.split === terminal?.split &&
+      live.terminal?.ptyId === terminal?.ptyId &&
+      (!live.terminal?.busy || approved) &&
+      (!original.empty || live.empty === true)
+    )
+  }
+  const save = async () => {
+    if (!valid()) {
       unavailable()
       return false
     }
+    if (original.empty) {
+      return true
+    }
     try {
-      entry.archivedAt = Date.now()
-      rollback = saveArchivedSession(entry)
+      await saveToHost(entry)
+      saved = true
       return true
     } catch {
       toast.error(
@@ -198,29 +236,31 @@ async function archiveCaptured(
   }
   if (
     entry.pinned &&
-    !(await new Promise<boolean>((resolve) => {
+    !(await new Promise<boolean>((resolve) =>
       guardPinnedTabClose({
         isPinned: true,
         tabLabel: entry.title,
         onClose: () => resolve(true),
         onCancel: () => resolve(false)
       })
-    }))
+    ))
   ) {
     return
   }
-  if (terminal && (await terminalArchiveNeedsConfirmation(terminal))) {
+  if (terminal && !approved && (await terminalArchiveNeedsConfirmation(terminal))) {
     approved = await confirmInterruption(confirm)
     if (!approved) {
       return
     }
   }
-  const closed = terminal
-    ? await closeArchivedTerminal(terminal, save)
-    : await closeChat(tab, entry, confirm, save)
-  if (!closed) {
-    if (rollback) {
-      rollback()
+  let closed = false
+  try {
+    closed = terminal
+      ? (await save()) && (await closeArchivedTerminal(terminal, valid))
+      : await closeChat(tab, entry, confirm, save, valid, approved || !!original.empty)
+  } finally {
+    if (!closed && saved) {
+      await forgetArchive(entry)
       toast.error(
         translate(
           'sidebar.sessionArchive.closeFailed',
@@ -228,12 +268,13 @@ async function archiveCaptured(
         )
       )
     }
+  }
+  if (!closed || !saved) {
     return
   }
-  toast.success(translate('sidebar.sessionArchive.success', 'Session archived'), {
-    action: {
-      label: translate('common.undo', 'Undo'),
-      onClick: () => void restoreArchivedSession(entry)
-    }
-  })
+  rememberArchived(entry)
+  if (!target.bulk) {
+    notifyArchived([entry])
+  }
+  return entry
 }

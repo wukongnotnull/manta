@@ -1,3 +1,4 @@
+import { canArchiveMobileTab } from '../../agent-history/mobile-session-archive'
 import { Fragment, memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { MobileForkMarkedName } from '../fork/MobileForkMarkedName'
 import { mobileForkAccessibleName } from '../fork/mobile-fork-marked-name'
@@ -177,7 +178,12 @@ export const MobileSessionSidebarTabs = memo(function MobileSessionSidebarTabs({
           .filter(Boolean)
           .join(', ')}
         current={row.tab.id === activeSessionTabId}
-        closeLabel={closeLabel(row.title)}
+        archive={canArchiveMobileTab(row.tab)}
+        closeLabel={
+          canArchiveMobileTab(row.tab)
+            ? t('session.archive.archive', 'Archive') + ' ' + row.title
+            : closeLabel(row.title)
+        }
         onPress={() => onPick(row.tab)}
         onClose={() => closeRows(row.tab.id, [row])}
         onCurrentLayout={onCurrentLayout}
@@ -220,7 +226,12 @@ export const MobileSessionSidebarTabs = memo(function MobileSessionSidebarTabs({
           ]
             .filter(Boolean)
             .join(', ')}
-          closeLabel={closeLabel(splitTitle)}
+          archive={panes.some((row) => canArchiveMobileTab(row.tab))}
+          closeLabel={
+            panes.some((row) => canArchiveMobileTab(row.tab))
+              ? t('session.archive.archive', 'Archive') + ' ' + splitTitle
+              : closeLabel(splitTitle)
+          }
           onPress={() => onPick(target.tab)}
           onClose={() => closeRows(splitKey, panes)}
         >

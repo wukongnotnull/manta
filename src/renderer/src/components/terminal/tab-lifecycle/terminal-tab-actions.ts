@@ -1,3 +1,4 @@
+import { requestTerminalArchive } from '@/lib/agent-session/archive/terminal-targets'
 import { confirmDiscardSessionChanges } from '@/components/native-chat/dock-zones/extension-tab-actions'
 import {
   getTerminalNoticeLifetime,
@@ -16,10 +17,6 @@ import {
   resolvePinnedTabLabel,
   shouldConfirmPinnedTabClose
 } from '@/store/slices/tabs/closing/pinned-tab-close-guard'
-import type {
-  TerminalTabCloseReason,
-  TerminalTabRetirementPlan
-} from '@/store/terminals/retirement/terminal-tab-retirement'
 import {
   guardRunningTerminalClose,
   shouldConfirmRunningTerminalClose
@@ -31,7 +28,7 @@ import { getTerminalIncarnationHandle } from './terminal-close-incarnation'
 import {
   terminalTabCloseStoreReason,
   terminalTabCloseWireReason,
-  type TerminalTabCloseIntent
+  type CloseTerminalTabOptions
 } from './terminal-tab-close-intent'
 import { isEmbeddedTerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-embedded'
 import { terminalSessionDockKey } from '@/components/native-chat/dock-zones/chat-dock-session-key'
@@ -39,35 +36,8 @@ import { retireNativeChatSessionEmbeddedBacking } from '@/components/native-chat
 import {
   getWorktreeTerminalTabIds,
   resolveTerminalCloseTarget,
-  validatePrecomputedTerminalCloseState,
-  type PrecomputedTerminalCloseState
+  validatePrecomputedTerminalCloseState
 } from './terminal-close-target'
-
-type CloseTerminalTabOptions = {
-  force?: boolean
-  rejectPinned?: boolean
-  /** PTY whose lifecycle event initiated the host close. */
-  lifecyclePtyId?: string
-  /** Skip modals for unattended/bulk/CLI/RPC paths and confirmed re-entry. */
-  skipRunningProcessConfirm?: boolean
-  confirmedExtensionSession?: string
-  captureRecentlyClosed?: boolean
-  localPtyTeardownOwnedExternally?: boolean
-  precomputedRetirementPlan?: TerminalTabRetirementPlan
-  precomputedCloseState?: PrecomputedTerminalCloseState
-  /** The PTY the caller's own action already agreed to stop; only the tab's other work asks. */
-  consentedPtyId?: string
-  /** Keep the worktree selected when this empties it, for a caller about to open its replacement. */
-  preserveWorktreeSelection?: boolean
-  beforeClose?: () => boolean
-  onClosed?: () => void
-  onHostClose?: (closed: boolean) => void
-  onCancel?: () => void
-} & (
-  | { reason: TerminalTabCloseIntent; hostCloseReason?: never }
-  /** Host-only lifecycle reason; local pin guards see no reason, so this must not bypass them. */
-  | { reason?: never; hostCloseReason: TerminalTabCloseReason }
-)
 
 /** Every caller declares its intent: an undeclared close must never reach a host as the user's (#37245). */
 export function closeTerminalTab(tabId: string, options: CloseTerminalTabOptions): void {
@@ -169,6 +139,12 @@ export function closeTerminalTab(tabId: string, options: CloseTerminalTabOptions
     }
   }
 
+  if (
+    !closingEmbeddedTerminal &&
+    requestTerminalArchive(owningWorktreeId, terminalTabId, options)
+  ) {
+    return
+  }
   if (options?.beforeClose && !options.beforeClose()) {
     options.onCancel?.()
     return

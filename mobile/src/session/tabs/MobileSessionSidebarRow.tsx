@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 import { Pressable, Text, View, type HostInstance } from 'react-native'
 import { MotionView } from '../../components/motion/css-transition'
-import { ChevronRight, X } from 'lucide-react-native'
+import { Archive, ChevronRight, X } from 'lucide-react-native'
 import { pressFeedbackStyle } from '../../components/controls/press-feedback'
 import { TailClippedText } from '../../components/list/TailClippedText'
 import { AgentStateDot } from '../../agents/presentation/AgentStateDot'
@@ -18,6 +18,7 @@ export function SidebarRow({
   current = false,
   pane = false,
   closeLabel,
+  archive,
   opensPage = false,
   onPress,
   onClose,
@@ -29,6 +30,7 @@ export function SidebarRow({
   /** A split's pane, indented under its tab. */
   pane?: boolean
   closeLabel?: string
+  archive?: boolean
   opensPage?: boolean
   onPress: () => void
   onClose?: () => void
@@ -82,7 +84,11 @@ export function SidebarRow({
                 onClose()
               }}
             >
-              <X size={13} color={colors.textMuted} strokeWidth={2.2} />
+              {archive ? (
+                <Archive size={14} color={colors.textMuted} />
+              ) : (
+                <X size={13} color={colors.textMuted} strokeWidth={2.2} />
+              )}
             </Pressable>
           ) : opensPage ? (
             <View style={sidebarRowStyles.close}>

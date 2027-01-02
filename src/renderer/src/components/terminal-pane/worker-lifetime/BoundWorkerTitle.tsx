@@ -40,18 +40,18 @@ export function BoundWorkerTitle({
   )
   const line =
     countdown === null
-      ? t('components.orchestration.workerAutoClose.boundRunning', 'Closes with {{worker}}', {
+      ? t('components.orchestration.workerAutoClose.boundRunning', 'Archives with {{worker}}', {
           worker: NAME_SLOT
         })
       : density === 'compact'
         ? t(
             'components.orchestration.workerAutoClose.boundFinishedShort',
-            '{{worker}} · closes in {{countdown}}',
+            '{{worker}} · archives in {{countdown}}',
             { worker: NAME_SLOT, countdown }
           )
         : t(
             'components.orchestration.workerAutoClose.boundFinished',
-            '{{worker}} finished · closes in {{countdown}}',
+            '{{worker}} finished · archives in {{countdown}}',
             { worker: NAME_SLOT, countdown }
           )
   const [leading, trailing = ''] = line.split(NAME_SLOT)

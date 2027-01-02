@@ -10,10 +10,8 @@ import {
   RotateCw,
   SquareChevronRight
 } from 'lucide-react-native'
-import { MobileAgentSessionHistoryIcon } from '../agent-history/MobileAgentSessionHistoryIcon'
 import type { ActionSheetAction } from '../components/sheets/ActionSheetModal'
 import { PullDownMenu } from '../components/nav-bar/PullDownMenu'
-import { useMobileColors } from '../theme/use-mobile-color-scheme'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { useMobileBrowserProfiles } from '../browser/tab-navigation/use-mobile-browser-profiles'
 import { browserSessionProfileLabel } from '../../../src/shared/browser/profiles/browser-session-profile-label'
@@ -44,7 +42,6 @@ type Props = {
 
 /** The header's one menu, from ⋯ or the title: this tab's actions, the workspace's, then Close. */
 export function MobileSessionHeaderMoreMenu({ controller, anchorRef, align }: Props) {
-  const colors = useMobileColors()
   const t = useMobileTranslation()
   const hostUpdateLine = useHostUpdateToast().message
   const {
@@ -54,8 +51,6 @@ export function MobileSessionHeaderMoreMenu({ controller, anchorRef, align }: Pr
     isFloatingWorkspaceRoute,
     headerMoreActionsTarget,
     setHeaderMoreActionsTarget,
-    showAgentSessionHistoryAction,
-    openAgentSessionHistory,
     canSplitTerminals,
     terminalSplitActive,
     setShowTerminalLayout,
@@ -112,22 +107,6 @@ export function MobileSessionHeaderMoreMenu({ controller, anchorRef, align }: Pr
       : null
   // Files, Source control and Checks live in the tabs sidebar.
   const workspace: ActionSheetAction[] = [
-    ...(showAgentSessionHistoryAction
-      ? [
-          {
-            id: 'agentHistory',
-            label: t('session.headerMoreActionsSheet.agentHistory', 'Agent history'),
-            hint: t(
-              'session.headerMoreActionsSheet.agentHistoryHint',
-              'Browse and resume agent sessions'
-            ),
-            renderIcon: () => (
-              <MobileAgentSessionHistoryIcon size={17} color={colors.textPrimary} strokeWidth={2} />
-            ),
-            onPress: openAgentSessionHistory
-          }
-        ]
-      : []),
     // Desktop hides quick commands where there is no repo to run them in.
     ...(!isFolderWorkspaceRoute && !isFloatingWorkspaceRoute
       ? [

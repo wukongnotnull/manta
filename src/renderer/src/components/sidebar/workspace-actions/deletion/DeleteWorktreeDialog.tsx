@@ -1,3 +1,4 @@
+import { useWorkspaceArchiveDeletion } from './use-workspace-archive-deletion'
 import React, { useCallback, useMemo, useState } from 'react'
 import { DialogWarning } from '@/components/ui/dialog-parts'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
@@ -88,10 +89,7 @@ const DeleteWorktreeDialog = React.memo(function DeleteWorktreeDialog() {
         : worktreeIds.map((id) => ({ id, hostId: undefined })),
     [worktreeDeleteIdentities, worktreeIds]
   )
-  const onDeleted =
-    typeof modalData.onDeleted === 'function'
-      ? (modalData.onDeleted as (targets: WorktreeRemovalTarget[]) => void)
-      : null
+  const { onDeleted, archiveOption } = useWorkspaceArchiveDeletion(modalData, worktreeIds)
   const forceOnConfirm = modalData.forceOnConfirm !== false
   const { worktree, worktrees } = useDeleteWorktreeDialogTargets({
     allWorktrees,
@@ -374,6 +372,7 @@ const DeleteWorktreeDialog = React.memo(function DeleteWorktreeDialog() {
           />
         ) : null}
 
+        {!isMainWorktree && archiveOption(isDeleting || isSavingForcePreference)}
         {taskWarning ? <DialogWarning>{taskWarning}</DialogWarning> : null}
         {error}
 

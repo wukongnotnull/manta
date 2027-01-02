@@ -34,6 +34,7 @@ export function useMobileSessionBulkClose(scope: MobileSessionCloseActionsModel)
     null
   )
   // Kept once answered, so the confirm's words hold still while it slides away.
+  const [details, setDetails] = useState({ archive: 0, ordinary: 0, keep: 0 })
   const [bulkCloseCount, setBulkCloseCount] = useState(0)
   const resolveBulkCloseConfirm = (confirmed: boolean) => {
     answerBulkClose?.(confirmed)
@@ -41,21 +42,30 @@ export function useMobileSessionBulkClose(scope: MobileSessionCloseActionsModel)
   }
   const bulkCloseConfirm = {
     visible: answerBulkClose !== null,
-    title:
-      bulkCloseCount === 1
+    title: details.archive
+      ? t('session.archive.mixed', 'Archive sessions and close other tabs')
+      : bulkCloseCount === 1
         ? t('session.bulkTabClose.titleOthers_one', 'Close {{count}} other tab?', {
             count: bulkCloseCount
           })
         : t('session.bulkTabClose.titleOthers_other', 'Close {{count}} other tabs?', {
             count: bulkCloseCount
           }),
-    confirmLabel:
-      bulkCloseCount === 1
+    message: details.archive
+      ? t(
+          'session.archive.bulkBody',
+          'Archive {{archive}} sessions, close {{ordinary}} other tabs and keep {{keep}} protected tabs. Running work may be interrupted.',
+          details
+        )
+      : undefined,
+    confirmLabel: details.archive
+      ? t('common.continue', 'Continue')
+      : bulkCloseCount === 1
         ? t('session.bulkTabClose.confirm_one', 'Close {{count}} tab', { count: bulkCloseCount })
         : t('session.bulkTabClose.confirm_other', 'Close {{count}} tabs', {
             count: bulkCloseCount
           }),
-    destructive: true,
+    destructive: !details.archive,
     onConfirm: () => resolveBulkCloseConfirm(true),
     onCancel: () => resolveBulkCloseConfirm(false)
   }
@@ -65,8 +75,10 @@ export function useMobileSessionBulkClose(scope: MobileSessionCloseActionsModel)
     activeSessionTabIdRef,
     switchSessionTab,
     closeSessionTab: handleCloseSessionTab,
-    confirmBulkClose: (count) =>
+    reportArchive: scope.reportArchive,
+    confirmBulkClose: (count, counts) =>
       new Promise<boolean>((resolve) => {
+        setDetails(counts)
         setBulkCloseCount(count)
         setAnswerBulkClose(() => resolve)
       })

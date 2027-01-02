@@ -1,3 +1,4 @@
+import { saveFinishedWorker } from './worker-session-archive'
 import type { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
 import type {
   WorkerTerminalArchiveKind,
@@ -223,8 +224,16 @@ async function completeWorkerTerminalReleaseOnce(
         archiveStatus
       })
     }
-    const close = await runtime.closeTerminal(terminalHandle)
+    const rollback = resource.auto_release_at ? saveFinishedWorker(runtime, releasing) : undefined
+    if (rollback === null) {
+      return retainUnproven(db, dispatchId, resource.id)
+    }
+    const close = await runtime.closeTerminal(terminalHandle).catch((error: unknown) => {
+      rollback?.()
+      throw error
+    })
     if (!close.ptyKilled) {
+      rollback?.()
       const reason = describeUnconfirmedAgentStop(close)
       const unknown = db.markWorkerTerminalReleaseUnknown(resource.id, reason, dispatchId)
       if (!unknownWriteApplied(unknown, dispatchId)) {

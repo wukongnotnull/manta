@@ -1,7 +1,6 @@
 import {
   liveWorkerTerminalAutoReleaseAt,
   type WorkerTerminalResourceRow,
-  WORKER_RELEASABLE_STATES,
   WORKER_TERMINAL_AUTO_RELEASE_LIVE_SQL
 } from '../../terminal-authority/release/worker-terminal-ownership'
 import { WORKER_AUTO_CLOSE_GRACE_MS } from '../../../../../shared/orchestration/workers/worker-auto-close'
@@ -9,7 +8,7 @@ import type { OrchestrationDb } from '../orchestration-db'
 import { WORKER_TERMINAL_RESOURCE_COLUMN_LIST } from '../row-column-lists'
 import { exposeUtcTimestamp, toSqliteUtcTimestamp } from '../utc-timestamp'
 
-const RELEASABLE_STATES_SQL = WORKER_RELEASABLE_STATES.map((state) => `'${state}'`).join(', ')
+const RELEASABLE_STATES_SQL = "'succeeded'"
 
 // The owner Dispatch, local or a paired host's attachment, finished in a state Orca may close.
 export const OWNER_RELEASABLE_SQL = `(
@@ -225,7 +224,7 @@ export function admitWorkerChatReleaseClose(
 /** Reads only terminals with a deadline, through their deadline index, not every unreleased terminal. */
 export const NEXT_WORKER_TERMINAL_AUTO_RELEASE_SQL = `SELECT MIN(at) AS at FROM (
   SELECT MIN(auto_release_at) AS at FROM worker_terminal_resources INDEXED BY idx_worker_terminal_resources_auto_release
-   WHERE ${WORKER_TERMINAL_AUTO_RELEASE_LIVE_SQL}
+   WHERE ${WORKER_TERMINAL_AUTO_RELEASE_LIVE_SQL} AND ${OWNER_RELEASABLE_SQL}
   UNION ALL
   SELECT MIN(home_auto_release_at) FROM federated_dispatches
    WHERE home_auto_release_state = 'armed' AND home_auto_release_at IS NOT NULL

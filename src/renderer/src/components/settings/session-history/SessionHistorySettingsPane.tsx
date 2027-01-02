@@ -15,7 +15,6 @@ import { translateLocalExecutionHostLabel } from '@/runtime/hosts/display/execut
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
-import { SettingsRow } from '../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { SessionSearchAdvancedSection } from './SessionSearchAdvancedSection'
 import { SessionHistoryComputerRow } from './SessionHistoryComputerRow'
@@ -51,8 +50,6 @@ export function SessionHistorySettingsPane({
   const intlLocale = useIntlLocale()
   const policy = resolveAiVaultSearchSettings(settings)
   const isWebClient = isWebClientLocation()
-  const closeSettingsPage = appStoreActions.closeSettingsPage
-  const showAiVaultSearch = appStoreActions.showAiVaultSearch
   const markFeatureTipsSeen = appStoreActions.markFeatureTipsSeen
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -247,24 +244,6 @@ export function SessionHistorySettingsPane({
           )
         }))}
       />
-      {isWebClient ? null : (
-        <SettingsRow
-          label={t('sessionHistory.settings.openInSidebar', 'Open in the sidebar')}
-          control={
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                showAiVaultSearch()
-                closeSettingsPage()
-              }}
-            >
-              {t('sessionHistory.settings.open', 'Open')}
-            </Button>
-          }
-        />
-      )}
       <SessionSearchAdvancedSection
         enabled={policy.enabled}
         disabled={isWebClient}

@@ -648,8 +648,7 @@
       "loadFailed": "Unable to load agent sessions"
     },
     "worktreeNavigationActions": {
-      "sourceControl": "Source control",
-      "agentSessionHistory": "Agent history"
+      "sourceControl": "Source control"
     },
     "resume": {
       "hostConnectionChanged": "Host connection changed. Retry resume.",
@@ -2947,6 +2946,29 @@
     }
   },
   "session": {
+    "archive": {
+      "history": "Session history",
+      "title": "Archived sessions",
+      "archived": "Archived",
+      "success": "Session archived",
+      "others": "Archive other sessions",
+      "mixed": "Archive sessions and close other tabs",
+      "offline": "Archive unavailable",
+      "manual": "Manual",
+      "auto": "Automatic",
+      "restore": "Restore",
+      "bulkBody": "Archive {{archive}} sessions, close {{ordinary}} other tabs and keep {{keep}} protected tabs. Running work may be interrupted.",
+      "deleteFailed": "Could not delete the session. Its archive entry was kept.",
+      "sources": "All archive types",
+      "archive": "Archive",
+      "stop": "Archive and interrupt work?",
+      "stopBody": "Interrupted work will not restart when you restore the session.",
+      "delete": "Delete session",
+      "deleteBody": "This permanently deletes the conversation.",
+      "many": "Archived {{count}} sessions",
+      "partial": "Archived {{count}}, kept open {{failed}}",
+      "undo": "Undo"
+    },
     "browserTabActionSheet": {
       "hardReload": "Hard reload"
     },
@@ -3065,8 +3087,6 @@
       "items": "Items"
     },
     "headerMoreActionsSheet": {
-      "agentHistory": "Agent history",
-      "agentHistoryHint": "Browse and resume agent sessions",
       "checks": "Checks"
     },
     "routeScreen": {

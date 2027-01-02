@@ -248,7 +248,11 @@ export function settleWorkerReportInTransaction(
   for (const sibling of siblingDispatchIds) {
     this.closeQuestionsForDispatch(sibling)
   }
-  if (reportingWorker && this.workerAutoReleaseEnabled?.() !== false) {
+  if (
+    params.outcome === 'succeeded' &&
+    reportingWorker &&
+    this.workerAutoReleaseEnabled?.() !== false
+  ) {
     this.armWorkerTerminalAutoReleaseStatement(params.dispatchId)
   }
   recordAcceptedReportFact(this, params)

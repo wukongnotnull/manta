@@ -1,4 +1,6 @@
-import { CopyX, X } from 'lucide-react-native'
+import type { ArchiveRecord } from '../../../../src/shared/agent-session/session-archive'
+import { canArchiveMobileTab } from '../../agent-history/mobile-session-archive'
+import { Archive, CopyX, X } from 'lucide-react-native'
 import type { MarkdownDocState } from '../../files/session-documents/session-document-state'
 import type { MobileSessionTab } from './mobile-session-tabs'
 import type { ActionSheetAction } from '../../components/sheets/ActionSheetModal'
@@ -12,8 +14,16 @@ type BulkCloseSheetDeps = {
   markdownDocs: ReadonlyMap<string, MarkdownDocState>
   activeSessionTabIdRef: { readonly current: string | null }
   switchSessionTab: (tab: MobileSessionTab) => void
-  closeSessionTab: (tab: MobileSessionTab) => Promise<unknown>
-  confirmBulkClose: (count: number) => Promise<boolean>
+  closeSessionTab: (
+    tab: MobileSessionTab,
+    ids: readonly string[],
+    options: { batch: ArchiveRecord[] }
+  ) => Promise<unknown>
+  reportArchive: (batch: ArchiveRecord[], failed: number) => void
+  confirmBulkClose: (
+    count: number,
+    details: { archive: number; ordinary: number; keep: number }
+  ) => Promise<boolean>
 }
 
 // Pass tab ids so long-press sheets share bulk-close orchestration without retaining full tabs.
@@ -39,9 +49,17 @@ export function createBulkCloseSheetActions(deps: BulkCloseSheetDeps) {
     if (activeWasTargeted) {
       deps.switchSessionTab(anchor)
     }
+    const batch: ArchiveRecord[] = []
+    let failed = 0
     for (const target of targets) {
-      await deps.closeSessionTab(target)
+      if (!selectClosable(anchor.id).some((candidate) => candidate.id === target.id)) {
+        continue
+      }
+      if (!(await deps.closeSessionTab(target, tabIds, { batch })) && canArchiveMobileTab(target)) {
+        failed++
+      }
     }
+    deps.reportArchive(batch, failed)
   }
 
   return (anchorTabId: string | null | undefined): ActionSheetAction[] => {
@@ -52,12 +70,18 @@ export function createBulkCloseSheetActions(deps: BulkCloseSheetDeps) {
     if (!anchor || selectClosable(anchor.id).length === 0) {
       return []
     }
+    const targets = selectClosable(anchor.id)
+    const count = targets.filter(canArchiveMobileTab).length
     return [
       {
         id: 'closeOtherTabs',
-        label: translate('session.bulkCloseSheetActions.closeOtherTabs', 'Close other tabs'),
-        icon: CopyX,
-        destructive: true,
+        label: count
+          ? count === targets.length
+            ? translate('session.archive.others', 'Archive other sessions')
+            : translate('session.archive.mixed', 'Archive sessions and close other tabs')
+          : translate('session.bulkCloseSheetActions.closeOtherTabs', 'Close other tabs'),
+        icon: count ? Archive : CopyX,
+        destructive: !count,
         // Why: the confirm is its own native Modal; wait for this sheet to unmount (#10331).
         closeBeforePress: true,
         onPress: () => {
@@ -66,7 +90,12 @@ export function createBulkCloseSheetActions(deps: BulkCloseSheetDeps) {
             // A split counts once, as the bar and the sheet count it.
             () =>
               deps.confirmBulkClose(
-                countMobileSessionDesktopTabs(selectClosable(anchor.id).map((tab) => ({ tab })))
+                countMobileSessionDesktopTabs(targets.map((tab) => ({ tab }))),
+                {
+                  archive: count,
+                  ordinary: targets.length - count,
+                  keep: Math.max(0, deps.sessionTabsRef.current.length - 1 - targets.length)
+                }
               ),
             (tabIds) => void bulkClose(anchor, tabIds)
           )
@@ -83,9 +112,11 @@ export function createCloseWithBulkActions(
   return (target: MobileSessionTab): ActionSheetAction[] => [
     {
       id: 'close',
-      label: translate('session.tabMenu.closeTab', 'Close tab'),
-      icon: X,
-      destructive: true,
+      label: canArchiveMobileTab(target)
+        ? translate('session.archive.archive', 'Archive')
+        : translate('session.tabMenu.closeTab', 'Close tab'),
+      icon: canArchiveMobileTab(target) ? Archive : X,
+      destructive: !canArchiveMobileTab(target),
       onPress: () => void closeSessionTab(target)
     },
     ...bulkActions(target.id)

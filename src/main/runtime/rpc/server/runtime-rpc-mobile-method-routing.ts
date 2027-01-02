@@ -72,6 +72,7 @@ export const EXECUTION_HOST_METHODS = [
   'connector.slackMirror.post',
   'connector.slackMirror.status',
   // Transcripts live on the host that ran the agent, which is also where resume launches it.
+  'aiVault.deleteSession',
   'aiVault.listSessions',
   'aiVault.prepareSessionHandoffPrompt',
   'aiVault.prepareSessionResume',
@@ -271,6 +272,7 @@ export const EXECUTION_HOST_METHODS = [
   'status.get',
   'session.readTerminalScrollback',
   'session.tabs.activate',
+  'session.archive',
   'session.tabs.close',
   'session.tabs.closeLifecycle',
   'session.tabs.createTerminal',

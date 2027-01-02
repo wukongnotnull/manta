@@ -114,7 +114,6 @@
       "waitingForHost": "Sunucu bekleniyor…"
     },
     "worktreeNavigationActions": {
-      "agentSessionHistory": "Ajan Oturum Geçmişi",
       "sourceControl": "Kaynak Kontrolü"
     },
     "resume": {
@@ -4250,8 +4249,6 @@
       "itemsNeedYou": "Öğeler, {{count}} tanesi sizi bekliyor"
     },
     "headerMoreActionsSheet": {
-      "agentHistory": "Ajan Geçmişi",
-      "agentHistoryHint": "Ajan oturumlarına göz atın ve kaldığınız yerden devam edin",
       "checks": "Kontroller"
     },
     "markdownReader": {

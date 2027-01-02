@@ -116,7 +116,6 @@
       "waitingForHost": "En attente de l'hôte…"
     },
     "worktreeNavigationActions": {
-      "agentSessionHistory": "Historique des sessions d'agent",
       "sourceControl": "Contrôle de code source"
     },
     "resume": {
@@ -4383,8 +4382,6 @@
       "items": "Éléments"
     },
     "headerMoreActionsSheet": {
-      "agentHistory": "Historique des agents",
-      "agentHistoryHint": "Parcourir et reprendre des sessions d'agent",
       "checks": "Vérifications"
     },
     "markdownReader": {

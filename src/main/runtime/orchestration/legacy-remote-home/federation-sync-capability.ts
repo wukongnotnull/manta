@@ -11,7 +11,6 @@ import { STRUCTURED_WORKER_HANDLE_PREFIX } from '../../../../shared/orchestratio
 import type { FederationRuntime } from '../federation/federation-runtime'
 import type { FederatedDispatchRow } from '../db/orchestration-records'
 import { getOrchestrationPeerCapabilityCache } from '../federation/orchestration-peer-capability-cache'
-import { WORKER_RELEASABLE_STATES } from '../terminal-authority/release/worker-terminal-ownership'
 
 export async function resolveFederatedLifecycleSettlementCapability(
   runtime: FederationRuntime,
@@ -69,7 +68,7 @@ export async function armHomeAutoReleaseForOlderHost(
     !federated.remote_terminal_handle ||
     federated.remote_terminal_handle.startsWith(STRUCTURED_WORKER_HANDLE_PREFIX) ||
     !worker ||
-    !WORKER_RELEASABLE_STATES.includes(worker.state) ||
+    worker.state !== 'succeeded' ||
     worker.stage === 'released'
   ) {
     return

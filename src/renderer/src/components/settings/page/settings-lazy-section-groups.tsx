@@ -46,6 +46,7 @@ const SETUP_WORKFLOW_SECTIONS = new Set([
   'artifacts',
   'share-skills',
   'shared-links',
+  'conversation-history',
   'session-history',
   'workspace-cleanup'
 ])
@@ -111,6 +112,7 @@ const LazySetupWorkflowGroup = lazyWithPreload(() =>
           {m.renderArtifactsSettingsSection(context, t)}
           {m.renderShareSkillsSettingsSection(context, t)}
           {m.renderSharedLinksSettingsSection(context, t)}
+          {m.renderConversationHistory(context, t)}
           {m.renderSessionHistorySettingsSection(context, t)}
         </>
       )

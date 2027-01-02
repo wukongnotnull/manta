@@ -114,7 +114,6 @@
       "waitingForHost": "正在等待主机…"
     },
     "worktreeNavigationActions": {
-      "agentSessionHistory": "智能体会话历史",
       "sourceControl": "源代码控制"
     },
     "resume": {
@@ -3899,6 +3898,29 @@
     }
   },
   "session": {
+    "archive": {
+      "history": "会话历史",
+      "title": "已归档会话",
+      "archived": "已归档",
+      "success": "会话已归档",
+      "others": "归档其他会话",
+      "mixed": "归档会话并关闭其他标签页",
+      "offline": "无法连接归档主机",
+      "manual": "手动",
+      "auto": "自动",
+      "restore": "恢复",
+      "bulkBody": "将归档 {{archive}} 个会话，关闭 {{ordinary}} 个其他标签页，保留 {{keep}} 个受保护的标签页。正在运行的任务可能中断。",
+      "deleteFailed": "会话删除失败，已保留归档记录。",
+      "sources": "全部来源",
+      "archive": "归档",
+      "stop": "归档并中断任务？",
+      "stopBody": "恢复会话后，已中断的任务不会自动继续。",
+      "delete": "删除会话",
+      "deleteBody": "将永久删除会话记录。",
+      "many": "已归档 {{count}} 个会话",
+      "partial": "已归档 {{count}} 个会话，{{failed}} 个未成功，仍保持打开",
+      "undo": "撤销"
+    },
     "accessoryKeys": {
       "dismissKeyboard": "关闭键盘",
       "sendKey": "发送 {{label}}",
@@ -4254,8 +4276,6 @@
       "items": "事项"
     },
     "headerMoreActionsSheet": {
-      "agentHistory": "智能体历史记录",
-      "agentHistoryHint": "浏览并恢复智能体会话",
       "checks": "检查项"
     },
     "markdownReader": {

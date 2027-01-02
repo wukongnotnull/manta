@@ -1,7 +1,7 @@
+import { retireMatchingArchive } from '../archive/history-archive'
 import { openDesktopStructuredSessionInteraction } from './open-existing-structured-session'
 import type { StructuredSessionOpenAdapterDeps } from './open-existing-structured-session'
 import { showAgentPaneUnavailable } from '@/components/terminal-pane/agent-status/stale-agent-row'
-import { translate } from '@/i18n/i18n'
 import { toast } from 'sonner'
 import { activateAndRevealWorktree } from '../../workspace/activation/worktree-activation'
 import { activateWslMovedWorkspace } from '../../workspace/activation/wsl-moved-chat-activation'
@@ -138,6 +138,7 @@ type DesktopStructuredSessionOpenOptions = {
   target?: RuntimeClientTarget
   pairedServer?: string
   allowPairedRedirect?: boolean
+  restoringArchive?: boolean
   deps?: StructuredSessionActivationDeps
   locate?: StructuredSessionOpenDeps['locate']
   feedback?: StructuredSessionOpenFeedback
@@ -205,6 +206,12 @@ async function openDesktopStructuredSessionWhileCurrent(
     })
   }
   if (!redirect) {
+    if (result.kind === 'opened' && !options.restoringArchive) {
+      retireMatchingArchive(
+        pairedHostId ?? LOCAL_EXECUTION_HOST_ID,
+        (entry) => entry.kind === 'chat' && entry.sessionId === result.target.sessionId
+      )
+    }
     return result
   }
   const redirectOptions = (host: RuntimeClientTarget, onHost: StructuredSessionOpenFeedback) => ({
@@ -257,22 +264,7 @@ function presentDesktopStructuredSession(
   } else if (result.kind === 'failed') {
     const agent = source.kind === 'sender' ? (source.displayName ?? '') : (source.agent ?? '')
     if (result.failure.reason === 'workspace-missing') {
-      toast.error(
-        result.failure.workspaceKind === 'folder'
-          ? translate(
-              'auto.lib.activateAiVaultStructuredSession.folderWorkspaceRemoved',
-              'The folder workspace was removed.'
-            )
-          : result.failure.workspaceKind === 'project'
-            ? translate(
-                'auto.lib.activateAiVaultStructuredSession.projectRemoved',
-                'The project was removed from Orca.'
-              )
-            : translate(
-                'auto.lib.activateAiVaultStructuredSession.worktreeDeleted',
-                'The worktree was deleted.'
-              )
-      )
+      toast.error(structuredSessionOpenFeedbackText.removedWorkspace(result.failure.workspaceKind))
     } else if (
       deps.ended &&
       (result.failure.reason === 'gone' ||

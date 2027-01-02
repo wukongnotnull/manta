@@ -1,3 +1,4 @@
+import { historyArchive, retireMatchingArchive } from '@/lib/agent-session/archive/history-archive'
 import { useCallback, useRef } from 'react'
 import { toast } from 'sonner'
 import type { AiVaultSession } from '../../../../../../shared/ai-vault/contracts/ai-vault-types'
@@ -159,6 +160,10 @@ export function useAiVaultSessionDeleteAction({
         if (result.outcome !== 'deleted') {
           // Use one failure message rather than exposing raw main-side reasons.
           throw new Error(result.outcome)
+        }
+        const archived = historyArchive(session)
+        if (archived) {
+          retireMatchingArchive(archived.hostId, (v) => v === archived)
         }
         forgetAiVaultSessionResult(session.id)
         onDeleted?.(session)
