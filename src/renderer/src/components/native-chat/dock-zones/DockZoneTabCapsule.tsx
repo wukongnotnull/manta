@@ -175,7 +175,7 @@ export function DockZoneTabCapsule({
               >
                 <div
                   className={cn(
-                    'flex h-7 items-center gap-1 rounded-md pr-1 pl-2 text-sm transition-colors',
+                    'group/dock-tab flex h-7 items-center gap-1 rounded-md pr-1 pl-2 text-sm transition-colors',
                     isActive
                       ? 'bg-chat-composer-border/35 text-chat-foreground-strong'
                       : 'text-chat-foreground hover:bg-chat-composer-border/20 hover:text-chat-foreground-strong'

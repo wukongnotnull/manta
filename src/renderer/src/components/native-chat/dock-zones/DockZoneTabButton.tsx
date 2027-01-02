@@ -216,16 +216,16 @@ export function DockZoneTabCloseButton({
   active: boolean
   name: string
   onClick: MouseEventHandler<HTMLButtonElement>
-}): React.JSX.Element | null {
+}): React.JSX.Element {
   const t = useTranslate()
-  if (!active) {
-    return null
-  }
   return (
     <Button
       type="button"
       variant="chat-tool"
       size="icon-xxs"
+      className={
+        active ? undefined : 'invisible group-hover/dock-tab:visible [@media(hover:none)]:hidden'
+      }
       aria-label={t('components.native-chat.sidePanel.closeNamedTab', 'Close tab {{name}}', {
         name
       })}
@@ -333,7 +333,7 @@ export function DockZoneTabButton({
     >
       <span
         className={cn(
-          'inline-flex h-7 min-w-0 items-center gap-0.5 rounded-lg border pr-0.5 pl-2 text-sm transition-colors',
+          'group/dock-tab inline-flex h-7 min-w-0 items-center gap-0.5 rounded-lg border pr-0.5 pl-2 text-sm transition-colors',
           shrinkable ? 'max-w-full shrink' : 'shrink-0',
           meta.preview && 'italic',
           active
@@ -351,9 +351,9 @@ export function DockZoneTabButton({
           data-preview={meta.preview ? 'true' : undefined}
           tabIndex={active ? 0 : -1}
           className={cn(
-            'inline-flex h-full min-w-0 items-center gap-1.5 pl-0.5 whitespace-nowrap focus-visible:outline-none',
-            // Keep the close button and gap inside the inactive tab's hit area without shifting titles.
-            active ? 'pr-0.5' : 'pr-6'
+            'inline-flex h-full min-w-0 items-center gap-1.5 px-0.5 whitespace-nowrap focus-visible:outline-none',
+            // On touch screens the inactive tab owns the close button's space.
+            !active && '[@media(hover:none)]:pr-6'
           )}
           onClick={() => appStoreActions.setChatDockZoneActive(sessionKey, zone, tab.id)}
         >
