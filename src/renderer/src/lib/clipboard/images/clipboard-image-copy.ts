@@ -8,10 +8,7 @@ export async function copyImageToClipboard(blob: Blob): Promise<void> {
 }
 
 export function imageCopyFailedMessage(): string {
-  return translate(
-    'auto.components.editor.PanZoomImageDialog.copyPngFailed',
-    'Could not copy image'
-  )
+  return translate('components.imageViewer.copyPngFailed', 'Could not copy image')
 }
 
 /** Explains a refused image copy; IPC prefixes main's message, so match it anywhere. */

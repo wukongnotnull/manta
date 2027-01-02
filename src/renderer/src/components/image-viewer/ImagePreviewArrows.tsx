@@ -16,8 +16,8 @@ export function ImagePreviewArrows({
     const previous = direction === 'previous'
     const step = previous ? onPrevious : onNext
     const label = previous
-      ? t('auto.components.editor.PanZoomImageDialog.previous', 'Previous image')
-      : t('auto.components.editor.PanZoomImageDialog.next', 'Next image')
+      ? t('components.imageViewer.previous', 'Previous image')
+      : t('components.imageViewer.next', 'Next image')
     const Icon = previous ? CaretLeft : CaretRight
     return (
       <Button

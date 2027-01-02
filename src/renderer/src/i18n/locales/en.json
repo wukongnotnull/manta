@@ -19639,12 +19639,8 @@
           "fb0ae4f3c0": "No preview"
         },
         "ImageViewer": {
-          "3c9217f5a6": "Zoom in",
-          "be27304574": "Zoom out",
           "3ef9551ba2": "Loading preview...",
           "d9d2944855": "Failed to load file preview",
-          "fitToView": "Fit to view",
-          "actualSize": "Actual size",
           "expand": "Expand image"
         },
         "IpynbViewer": {
@@ -19765,17 +19761,6 @@
         },
         "DiagramViewerModal": {
           "title": "Diagram"
-        },
-        "PanZoomImageDialog": {
-          "zoomOut": "Zoom out",
-          "zoomIn": "Zoom in",
-          "fit": "Fit to screen",
-          "close": "Close",
-          "copiedPng": "Copied as PNG",
-          "copyPngFailed": "Could not copy image",
-          "copyPng": "Copy as PNG",
-          "previous": "Previous image",
-          "next": "Next image"
         },
         "MermaidBlock": {
           "dcc132e691": "Diagram error:",
@@ -25162,23 +25147,16 @@
         "annotateUnavailable": "Notes can’t be drawn on this image.",
         "atTime": "at {{time}}",
         "clear": "Clear",
-        "close": "Close",
         "closeEditor": "Close editor",
-        "controls": "Image controls",
-        "copied": "Copied as PNG",
-        "copy": "Copy image",
         "discard": "Discard",
         "discardNew": "Discard note {{number}}",
         "done": "Done",
-        "download": "Download",
         "editNote": "Edit note {{number}}: {{text}}",
         "emptyBox": "Drag to box an area",
         "emptyPin": "Click to pin a spot",
-        "fit": "Fit",
         "frameLimit": "Up to 8 video frames per message. Close to add these notes first, or add this note at a time that already has notes.",
         "hide": "Hide notes",
         "hint": "Click to pin, drag to box",
-        "imageIndex": "{{index}} / {{total}}",
         "keepEditing": "Keep editing",
         "markLabel": "Note {{number}}: {{text}}",
         "markUnadded": "Note {{number}}, not added yet",
@@ -25200,8 +25178,6 @@
         "stepBlocked": "Close or clear notes to move between images",
         "title": "Notes",
         "undo": "Undo",
-        "zoomIn": "Zoom in",
-        "zoomToggleLabel": "{{current}} — {{action}}",
         "annotateTooLarge": "This image is too large to draw notes on (over 33 megapixels).",
         "imageChanged": "Image changed. Clear notes to add new ones.",
         "imageChangedDraft": "Image changed. Discard this note to see the new image.",
@@ -25225,7 +25201,6 @@
         "seek": "Position",
         "speed": "Playback speed {{speed}}×",
         "noLength": "Notes need a video with a known length.",
-        "videoControls": "Video controls",
         "videoNotLocal": "Notes on video frames work for videos in workspaces on this computer, not on SSH hosts or paired servers.",
         "zoomWhileAnnotating": "Notes go on the whole frame",
         "seekValue": "{{time}} of {{duration}}",
@@ -26923,6 +26898,26 @@
       "expand": "Expand split view",
       "showAll": "Show all split views",
       "showHidden": "Show {{hidden}} hidden"
+    },
+    "imageViewer": {
+      "zoomOut": "Zoom out",
+      "zoomIn": "Zoom in",
+      "fit": "Fit to screen",
+      "close": "Close",
+      "copiedPng": "Copied as PNG",
+      "copyPngFailed": "Could not copy image",
+      "copyPng": "Copy as PNG",
+      "previous": "Previous image",
+      "next": "Next image",
+      "fitToView": "Fit to view",
+      "actualSize": "Actual size",
+      "fitLabel": "Fit",
+      "controls": "Image controls",
+      "copy": "Copy image",
+      "download": "Download",
+      "imageIndex": "{{index}} / {{total}}",
+      "zoomToggleLabel": "{{current}} — {{action}}",
+      "videoControls": "Video controls"
     }
   },
   "dashboardPopout": {

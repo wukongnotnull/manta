@@ -3,7 +3,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import type { PanZoomSize } from '../../../../../shared/document-preview/pan-zoom-view'
 import { svgMarkupDataUri } from '../../../../../shared/file-preview/svg-document'
-import { PanZoomImageDialog } from '../document-images/PanZoomImageDialog'
+import { ImagePreviewDialog } from '@/components/image-viewer/ImagePreviewDialog'
 import { appStoreActions } from '@/store/actions'
 
 function readSvgImage(svg: string): { xml: string; size: PanZoomSize } | null {
@@ -32,7 +32,7 @@ export default function DiagramViewerModal(): React.JSX.Element {
   const url = useMemo(() => (image ? svgMarkupDataUri(image.xml) : null), [image])
 
   return (
-    <PanZoomImageDialog
+    <ImagePreviewDialog
       open
       onOpenChange={(open) => !open && closeModal()}
       src={url}

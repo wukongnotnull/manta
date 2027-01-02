@@ -19295,12 +19295,8 @@
           "fb0ae4f3c0": "Önizleme yok"
         },
         "ImageViewer": {
-          "3c9217f5a6": "Yakınlaştır",
-          "be27304574": "Uzaklaştır",
           "3ef9551ba2": "Önizleme yükleniyor...",
           "d9d2944855": "Dosya önizlemesi yüklenemedi",
-          "fitToView": "Görünüme sığdır",
-          "actualSize": "Gerçek boyut",
           "expand": "Görseli büyüt"
         },
         "IpynbViewer": {
@@ -19421,17 +19417,6 @@
         },
         "DiagramViewerModal": {
           "title": "Diyagram"
-        },
-        "PanZoomImageDialog": {
-          "zoomOut": "Uzaklaştır",
-          "zoomIn": "Yakınlaştır",
-          "fit": "Ekrana sığdır",
-          "close": "Kapat",
-          "copyPng": "PNG olarak kopyala",
-          "copiedPng": "PNG olarak kopyalandı",
-          "copyPngFailed": "Görsel kopyalanamadı",
-          "previous": "Önceki görsel",
-          "next": "Sonraki görsel"
         },
         "MermaidBlock": {
           "dcc132e691": "Diyagram hatası:",
@@ -24671,22 +24656,16 @@
         "atTime": "{{time}} anında",
         "captureFailed": "Bu kare yakalanamadı. Yeniden denemek için tekrar işaretle.",
         "clear": "Temizle",
-        "close": "Kapat",
         "closeEditor": "Düzenleyiciyi kapat",
-        "copied": "PNG olarak kopyalandı",
-        "copy": "Görseli kopyala",
         "discard": "Sil",
         "discardNew": "{{number}} numaralı notu sil",
         "done": "Bitti",
-        "download": "İndir",
         "editNote": "{{number}} numaralı notu düzenle: {{text}}",
         "emptyBox": "Bir alanı çerçevelemek için sürükleyin",
         "emptyPin": "Bir noktayı işaretlemek için tıklayın",
-        "fit": "Sığdır",
         "frameLimit": "Mesaj başına en fazla 8 video karesi. Önce kapatarak bu notları ekleyin ya da bu notu zaten not bulunan bir ana ekleyin.",
         "hide": "Notları gizle",
         "hint": "İşaret için tıklayın, çerçeve için sürükleyin",
-        "imageIndex": "{{index}} / {{total}}",
         "keepEditing": "Düzenlemeye devam et",
         "markLabel": "Not {{number}}: {{text}}",
         "markUnadded": "Not {{number}}, henüz eklenmedi",
@@ -24711,7 +24690,6 @@
         "undo": "Geri al",
         "videoLoading": "Video yükleniyor…",
         "videoUnavailable": "Bu video burada oynatılamıyor.",
-        "zoomIn": "Yakınlaştır",
         "annotateTooLarge": "Bu görsel not çizmek için çok büyük (33 megapikselden fazla).",
         "imageChanged": "Görsel değişti. Yeni not eklemek için notları temizleyin.",
         "imageChangedDraft": "Görsel değişti. Yeni görseli görmek için bu notu atın.",
@@ -24729,7 +24707,6 @@
         "openInEditor": "Düzenleyicide aç",
         "pause": "Duraklat",
         "noLength": "Notlar için uzunluğu bilinen bir video gerekir.",
-        "videoControls": "Video denetimleri",
         "videoNotLocal": "Video karelerine not ekleme, bu bilgisayardaki çalışma alanlarında bulunan videolarda çalışır; SSH sunucularında veya eşlenmiş sunucularda çalışmaz.",
         "zoomWhileAnnotating": "Notlar karenin tamamına eklenir",
         "seekValue": "{{time}} / {{duration}}",
@@ -24749,10 +24726,8 @@
         "copyNotes": "Notları kopyala",
         "notesCopied": "Notlar kopyalandı. Sil, notları mesaja eklemeden kapatır.",
         "notesCopyFailed": "Notlar kopyalanamadı.",
-        "controls": "Görsel denetimleri",
         "removed": "{{count}} kaldırıldı",
-        "showNotes": "Notları göster ({{count}})",
-        "zoomToggleLabel": "{{current}} — {{action}}"
+        "showNotes": "Notları göster ({{count}})"
       },
       "attachment": {
         "preview": "Eki önizle"
@@ -26302,6 +26277,26 @@
       "expand": "Bölünmüş görünümü genişlet",
       "showAll": "Tüm bölünmüş görünümleri göster",
       "showHidden": "Gizli {{hidden}} görünümü göster"
+    },
+    "imageViewer": {
+      "zoomOut": "Uzaklaştır",
+      "zoomIn": "Yakınlaştır",
+      "fit": "Ekrana sığdır",
+      "close": "Kapat",
+      "copyPng": "PNG olarak kopyala",
+      "copiedPng": "PNG olarak kopyalandı",
+      "copyPngFailed": "Görsel kopyalanamadı",
+      "previous": "Önceki görsel",
+      "next": "Sonraki görsel",
+      "fitToView": "Görünüme sığdır",
+      "actualSize": "Gerçek boyut",
+      "fitLabel": "Sığdır",
+      "controls": "Görsel denetimleri",
+      "copy": "Görseli kopyala",
+      "download": "İndir",
+      "imageIndex": "{{index}} / {{total}}",
+      "zoomToggleLabel": "{{current}} — {{action}}",
+      "videoControls": "Video denetimleri"
     }
   },
   "dashboardPopout": {

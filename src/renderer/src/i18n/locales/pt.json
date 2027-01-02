@@ -16682,12 +16682,8 @@
           "4dedd55efa": "Mostrar Espaço em Branco"
         },
         "ImageViewer": {
-          "3c9217f5a6": "Aumentar zoom",
-          "be27304574": "Diminuir zoom",
           "3ef9551ba2": "Carregando pré-visualização...",
           "d9d2944855": "Falha ao carregar a pré-visualização do arquivo",
-          "fitToView": "Ajustar à visualização",
-          "actualSize": "Tamanho real",
           "expand": "Expandir imagem"
         },
         "MarkdownTemplatePicker": {
@@ -16978,17 +16974,6 @@
         },
         "DiagramViewerModal": {
           "title": "Diagrama"
-        },
-        "PanZoomImageDialog": {
-          "zoomOut": "Diminuir zoom",
-          "zoomIn": "Aumentar zoom",
-          "fit": "Ajustar à tela",
-          "close": "Fechar",
-          "copyPng": "Copiar como PNG",
-          "copiedPng": "Copiado como PNG",
-          "copyPngFailed": "Não foi possível copiar a imagem",
-          "previous": "Imagem anterior",
-          "next": "Próxima imagem"
         },
         "richMarkdownImageInsertionFeedback": {
           "importedFileKept": "A inserção da imagem foi cancelada porque o destino mudou. O arquivo importado foi mantido.",
@@ -25974,22 +25959,16 @@
         "atTime": "em {{time}}",
         "captureFailed": "Não foi possível capturar este quadro. Marque de novo para tentar outra vez.",
         "clear": "Limpar",
-        "close": "Fechar",
         "closeEditor": "Fechar editor",
-        "copied": "Copiada como PNG",
-        "copy": "Copiar imagem",
         "discard": "Descartar",
         "discardNew": "Descartar nota {{number}}",
         "done": "Concluído",
-        "download": "Baixar",
         "editNote": "Editar nota {{number}}: {{text}}",
         "emptyBox": "Arraste para enquadrar uma área",
         "emptyPin": "Clique para marcar um ponto",
-        "fit": "Ajustar",
         "frameLimit": "Até 8 quadros de vídeo por mensagem. Feche primeiro para adicionar estas notas ou adicione esta nota em um momento que já tenha notas.",
         "hide": "Ocultar notas",
         "hint": "Clique para marcar, arraste para enquadrar",
-        "imageIndex": "{{index}} / {{total}}",
         "keepEditing": "Continuar editando",
         "markLabel": "Nota {{number}}: {{text}}",
         "markUnadded": "Nota {{number}}, ainda não adicionada",
@@ -26016,7 +25995,6 @@
         "undo": "Desfazer",
         "videoLoading": "Carregando vídeo…",
         "videoUnavailable": "Este vídeo não pode ser reproduzido aqui.",
-        "zoomIn": "Aumentar zoom",
         "annotateTooLarge": "Esta imagem é grande demais para desenhar notas (mais de 33 megapixels).",
         "imageChanged": "A imagem mudou. Limpe as notas para adicionar novas.",
         "imageChangedDraft": "A imagem mudou. Descarte esta nota para ver a nova imagem.",
@@ -26034,7 +26012,6 @@
         "openInEditor": "Abrir no editor",
         "pause": "Pausar",
         "noLength": "As notas precisam de um vídeo com duração conhecida.",
-        "videoControls": "Controles de vídeo",
         "videoNotLocal": "Notas em quadros de vídeo funcionam para vídeos em espaços de trabalho neste computador, não em hosts SSH nem em servidores pareados.",
         "zoomWhileAnnotating": "As notas vão no quadro inteiro",
         "seekValue": "{{time}} de {{duration}}",
@@ -26054,10 +26031,8 @@
         "copyNotes": "Copiar notas",
         "notesCopied": "Notas copiadas. Descartar fecha sem adicioná-las à mensagem.",
         "notesCopyFailed": "Não foi possível copiar as notas.",
-        "controls": "Controles de imagem",
         "removed": "{{count}} removida(s)",
-        "showNotes": "Mostrar notas ({{count}})",
-        "zoomToggleLabel": "{{current}} — {{action}}"
+        "showNotes": "Mostrar notas ({{count}})"
       },
       "attachment": {
         "preview": "Visualizar anexo"
@@ -27650,6 +27625,26 @@
       "expand": "Expandir visualização dividida",
       "showAll": "Mostrar todas as visualizações divididas",
       "showHidden": "Mostrar {{hidden}} ocultas"
+    },
+    "imageViewer": {
+      "zoomOut": "Diminuir zoom",
+      "zoomIn": "Aumentar zoom",
+      "fit": "Ajustar à tela",
+      "close": "Fechar",
+      "copyPng": "Copiar como PNG",
+      "copiedPng": "Copiado como PNG",
+      "copyPngFailed": "Não foi possível copiar a imagem",
+      "previous": "Imagem anterior",
+      "next": "Próxima imagem",
+      "fitToView": "Ajustar à visualização",
+      "actualSize": "Tamanho real",
+      "fitLabel": "Ajustar",
+      "controls": "Controles de imagem",
+      "copy": "Copiar imagem",
+      "download": "Baixar",
+      "imageIndex": "{{index}} / {{total}}",
+      "zoomToggleLabel": "{{current}} — {{action}}",
+      "videoControls": "Controles de vídeo"
     }
   },
   "csv": {

@@ -19294,12 +19294,8 @@
           "fb0ae4f3c0": "Keine Vorschau"
         },
         "ImageViewer": {
-          "3c9217f5a6": "Vergrößern",
-          "be27304574": "Verkleinern",
           "3ef9551ba2": "Vorschau wird geladen…",
           "d9d2944855": "Dateivorschau konnte nicht geladen werden",
-          "fitToView": "An Ansicht anpassen",
-          "actualSize": "Originalgröße",
           "expand": "Bild vergrößert anzeigen"
         },
         "IpynbViewer": {
@@ -19425,17 +19421,6 @@
         },
         "DiagramViewerModal": {
           "title": "Diagramm"
-        },
-        "PanZoomImageDialog": {
-          "zoomOut": "Verkleinern",
-          "zoomIn": "Vergrößern",
-          "fit": "An Bildschirm anpassen",
-          "close": "Schließen",
-          "copyPng": "Als PNG kopieren",
-          "copiedPng": "Als PNG kopiert",
-          "copyPngFailed": "Bild konnte nicht kopiert werden",
-          "previous": "Vorheriges Bild",
-          "next": "Nächstes Bild"
         },
         "MermaidBlock": {
           "dcc132e691": "Diagrammfehler:",
@@ -24685,22 +24670,16 @@
         "atTime": "bei {{time}}",
         "captureFailed": "Dieses Bild konnte nicht erfasst werden. Setze die Markierung erneut.",
         "clear": "Leeren",
-        "close": "Schließen",
         "closeEditor": "Editor schließen",
-        "copied": "Als PNG kopiert",
-        "copy": "Bild kopieren",
         "discard": "Verwerfen",
         "discardNew": "Notiz {{number}} verwerfen",
         "done": "Fertig",
-        "download": "Herunterladen",
         "editNote": "Notiz {{number}} bearbeiten: {{text}}",
         "emptyBox": "Ziehen, um einen Bereich zu markieren",
         "emptyPin": "Klicken, um eine Stelle zu markieren",
-        "fit": "Einpassen",
         "frameLimit": "Höchstens 8 Videobilder pro Nachricht. Schließe zuerst, um diese Notizen hinzuzufügen, oder füge die Notiz zu einem Zeitpunkt hinzu, der schon Notizen hat.",
         "hide": "Notizen ausblenden",
         "hint": "Klicken für eine Markierung, ziehen für einen Rahmen",
-        "imageIndex": "{{index}} / {{total}}",
         "keepEditing": "Weiter bearbeiten",
         "markLabel": "Notiz {{number}}: {{text}}",
         "markUnadded": "Notiz {{number}}, noch nicht hinzugefügt",
@@ -24725,7 +24704,6 @@
         "undo": "Rückgängig",
         "videoLoading": "Video wird geladen…",
         "videoUnavailable": "Dieses Video kann hier nicht abgespielt werden.",
-        "zoomIn": "Vergrößern",
         "annotateTooLarge": "Dieses Bild ist zu groß, um Notizen darauf zu zeichnen (über 33 Megapixel).",
         "imageChanged": "Das Bild wurde geändert. Notizen leeren, um neue hinzuzufügen.",
         "imageChangedDraft": "Das Bild wurde geändert. Diese Notiz verwerfen, um das neue Bild zu sehen.",
@@ -24743,7 +24721,6 @@
         "openInEditor": "Im Editor öffnen",
         "pause": "Pause",
         "noLength": "Notizen brauchen ein Video mit bekannter Länge.",
-        "videoControls": "Videosteuerung",
         "videoNotLocal": "Notizen zu Videobildern gibt es für Videos in Workspaces auf diesem Computer, nicht auf SSH-Hosts oder gekoppelten Servern.",
         "zoomWhileAnnotating": "Notizen gelten für das ganze Bild",
         "seekValue": "{{time}} von {{duration}}",
@@ -24763,10 +24740,8 @@
         "copyNotes": "Notizen kopieren",
         "notesCopied": "Notizen kopiert. Verwerfen schließt, ohne sie zur Nachricht hinzuzufügen.",
         "notesCopyFailed": "Die Notizen konnten nicht kopiert werden.",
-        "controls": "Bildsteuerung",
         "removed": "{{count}} entfernt",
-        "showNotes": "Notizen anzeigen ({{count}})",
-        "zoomToggleLabel": "{{current}} – {{action}}"
+        "showNotes": "Notizen anzeigen ({{count}})"
       },
       "attachment": {
         "preview": "Vorschau des Anhangs anzeigen"
@@ -26316,6 +26291,26 @@
       "expand": "Geteilte Ansicht erweitern",
       "showAll": "Alle geteilten Ansichten anzeigen",
       "showHidden": "{{hidden}} ausgeblendete anzeigen"
+    },
+    "imageViewer": {
+      "zoomOut": "Verkleinern",
+      "zoomIn": "Vergrößern",
+      "fit": "An Bildschirm anpassen",
+      "close": "Schließen",
+      "copyPng": "Als PNG kopieren",
+      "copiedPng": "Als PNG kopiert",
+      "copyPngFailed": "Bild konnte nicht kopiert werden",
+      "previous": "Vorheriges Bild",
+      "next": "Nächstes Bild",
+      "fitToView": "An Ansicht anpassen",
+      "actualSize": "Originalgröße",
+      "fitLabel": "Einpassen",
+      "controls": "Bildsteuerung",
+      "copy": "Bild kopieren",
+      "download": "Herunterladen",
+      "imageIndex": "{{index}} / {{total}}",
+      "zoomToggleLabel": "{{current}} – {{action}}",
+      "videoControls": "Videosteuerung"
     }
   },
   "dashboardPopout": {

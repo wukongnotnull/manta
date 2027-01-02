@@ -17,7 +17,7 @@ import {
   resolveDocumentCarouselSrc,
   type MarkdownCarouselImageContext
 } from './markdown-image-carousel-export'
-import { PanZoomImageDialog } from './PanZoomImageDialog'
+import { ImagePreviewDialog } from '@/components/image-viewer/ImagePreviewDialog'
 import type { LocalImageSrcStatus } from './local-image-src-status'
 import { useLocalImageSrcResult } from './useLocalImageSrc'
 
@@ -121,7 +121,7 @@ export function MarkdownImageCarousel({
             type="button"
             variant="ghost"
             size="icon-sm"
-            aria-label={t('auto.components.editor.PanZoomImageDialog.previous', 'Previous image')}
+            aria-label={t('components.imageViewer.previous', 'Previous image')}
             onClick={() => step(-1)}
           >
             <ChevronLeft aria-hidden="true" />
@@ -134,7 +134,7 @@ export function MarkdownImageCarousel({
             type="button"
             variant="ghost"
             size="icon-sm"
-            aria-label={t('auto.components.editor.PanZoomImageDialog.next', 'Next image')}
+            aria-label={t('components.imageViewer.next', 'Next image')}
             onClick={() => step(1)}
           >
             <ChevronRight aria-hidden="true" />
@@ -223,7 +223,7 @@ function DocumentCarouselLightbox({
   const multi = images.length > 1
 
   return (
-    <PanZoomImageDialog
+    <ImagePreviewDialog
       open
       onOpenChange={onOpenChange}
       src={src}
@@ -233,18 +233,11 @@ function DocumentCarouselLightbox({
         image.alt.trim() ||
         t('auto.components.sidebar.MarkdownImageLightbox.image', 'Image')
       }
-      showTitle
       onPrevious={
         multi ? () => onActiveChange((active + images.length - 1) % images.length) : undefined
       }
       onNext={multi ? () => onActiveChange((active + 1) % images.length) : undefined}
-      stepStatus={
-        multi ? (
-          <span className="px-1.5 text-xs text-muted-foreground tabular-nums">
-            {active + 1} / {images.length}
-          </span>
-        ) : undefined
-      }
+      position={{ index: active, count: images.length }}
       loadingFallback={spinner}
       fallback={
         status === 'loading' ? (
@@ -259,7 +252,7 @@ function DocumentCarouselLightbox({
   )
 }
 
-/** Shared carousel for desktop Markdown preview and rich editor, with local/remote resolution, PDF export, and PanZoom lightbox. */
+/** Shared carousel for desktop Markdown preview and rich editor, with local/remote resolution, PDF export, and shared image preview. */
 export function DocumentMarkdownImageCarousel({
   images,
   imageContext,

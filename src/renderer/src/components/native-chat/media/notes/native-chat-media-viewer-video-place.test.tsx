@@ -39,7 +39,6 @@ vi.mock('./video/use-native-chat-video-notes', () => ({
   })
 }))
 vi.mock('./video/NativeChatVideoTransport', () => ({ NativeChatVideoTransport: () => null }))
-vi.mock('./NativeChatMediaViewerPicture', () => ({ NativeChatMediaViewerPicture: () => null }))
 
 import { NativeChatMediaViewer } from './NativeChatMediaViewer'
 

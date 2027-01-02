@@ -19395,12 +19395,8 @@
           "fb0ae4f3c0": "無預覽"
         },
         "ImageViewer": {
-          "3c9217f5a6": "放大",
-          "be27304574": "縮小",
           "3ef9551ba2": "正在載入預覽...",
           "d9d2944855": "無法載入檔案預覽",
-          "fitToView": "符合視窗大小",
-          "actualSize": "實際大小",
           "expand": "放大圖片"
         },
         "IpynbViewer": {
@@ -19521,17 +19517,6 @@
         },
         "DiagramViewerModal": {
           "title": "圖表"
-        },
-        "PanZoomImageDialog": {
-          "zoomOut": "縮小",
-          "zoomIn": "放大",
-          "fit": "符合螢幕大小",
-          "close": "關閉",
-          "copyPng": "複製為 PNG",
-          "previous": "上一張圖片",
-          "next": "下一張圖片",
-          "copiedPng": "已複製為 PNG",
-          "copyPngFailed": "無法複製圖片"
         },
         "MermaidBlock": {
           "dcc132e691": "圖表錯誤：",
@@ -24945,22 +24930,16 @@
         "atTime": "{{time}} 處",
         "captureFailed": "無法擷取此畫面。請重新標記以重試。",
         "clear": "清除",
-        "close": "關閉",
         "closeEditor": "關閉編輯器",
-        "copied": "已複製為 PNG",
-        "copy": "複製圖片",
         "discard": "捨棄",
         "discardNew": "捨棄備註 {{number}}",
         "done": "完成",
-        "download": "下載",
         "editNote": "編輯備註 {{number}}：{{text}}",
         "emptyBox": "拖曳以框選區域",
         "emptyPin": "點按以標記位置",
-        "fit": "符合視窗",
         "frameLimit": "每則訊息最多包含 8 個影片影格。請先關閉以加入這些備註，或在已有備註的時間點新增此備註。",
         "hide": "隱藏備註",
         "hint": "點按新增標記，拖曳框選區域",
-        "imageIndex": "{{index}} / {{total}}",
         "keepEditing": "繼續編輯",
         "markLabel": "備註 {{number}}：{{text}}",
         "markUnadded": "備註 {{number}}，尚未新增",
@@ -24983,7 +24962,6 @@
         "undo": "復原",
         "videoLoading": "正在載入影片…",
         "videoUnavailable": "此影片無法在此播放。",
-        "zoomIn": "放大",
         "annotateTooLarge": "這張圖片太大，無法繪製備註（超過 3300 萬像素）。",
         "imageChanged": "圖片已變更。請先清除備註，再新增備註。",
         "imageChangedDraft": "圖片已變更。請捨棄這則備註以查看新圖片。",
@@ -25001,7 +24979,6 @@
         "openInEditor": "在編輯器中開啟",
         "pause": "暫停",
         "noLength": "需要已知長度的影片才能加入備註。",
-        "videoControls": "影片控制項",
         "videoNotLocal": "影片畫面備註適用於這台電腦上工作區中的影片，不適用於 SSH 主機或已配對伺服器上的影片。",
         "zoomWhileAnnotating": "備註會加在整個畫面上",
         "seekValue": "{{time}} / {{duration}}",
@@ -25021,12 +24998,10 @@
         "copyNotes": "複製備註",
         "notesCopied": "備註已複製。捨棄會關閉且不將其加入訊息。",
         "notesCopyFailed": "無法複製備註。",
-        "controls": "圖片控制項",
         "removed": "已移除 {{count}} 則",
         "removed_one": "已移除 {{count}} 則",
         "showNotes": "顯示備註（{{count}}）",
-        "showNotes_one": "顯示備註（{{count}}）",
-        "zoomToggleLabel": "{{current}} — {{action}}"
+        "showNotes_one": "顯示備註（{{count}}）"
       },
       "attachment": {
         "preview": "預覽附件"
@@ -26615,6 +26590,26 @@
       "expand": "展開分割畫面",
       "showAll": "顯示所有分割畫面",
       "showHidden": "顯示其餘 {{hidden}} 個"
+    },
+    "imageViewer": {
+      "zoomOut": "縮小",
+      "zoomIn": "放大",
+      "fit": "符合螢幕大小",
+      "close": "關閉",
+      "copyPng": "複製為 PNG",
+      "previous": "上一張圖片",
+      "next": "下一張圖片",
+      "copiedPng": "已複製為 PNG",
+      "copyPngFailed": "無法複製圖片",
+      "fitToView": "符合視窗大小",
+      "actualSize": "實際大小",
+      "fitLabel": "符合視窗",
+      "controls": "圖片控制項",
+      "copy": "複製圖片",
+      "download": "下載",
+      "imageIndex": "{{index}} / {{total}}",
+      "zoomToggleLabel": "{{current}} — {{action}}",
+      "videoControls": "影片控制項"
     }
   },
   "dashboardPopout": {

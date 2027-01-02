@@ -1,5 +1,5 @@
 import React from 'react'
-import { PanZoomImageDialog } from '@/components/editor/document-images/PanZoomImageDialog'
+import { ImagePreviewDialog } from '@/components/image-viewer/ImagePreviewDialog'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 
@@ -90,7 +90,7 @@ export function ExpandableMarkdownImage({
       {renderDialog ? (
         renderDialog(open, setOpen)
       ) : (
-        <PanZoomImageDialog open={open} onOpenChange={setOpen} src={src} title={label} showTitle />
+        <ImagePreviewDialog open={open} onOpenChange={setOpen} src={src} title={label} />
       )}
     </>
   )

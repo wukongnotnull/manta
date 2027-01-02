@@ -18214,12 +18214,8 @@
           "fb0ae4f3c0": "プレビューなし"
         },
         "ImageViewer": {
-          "3c9217f5a6": "ズームイン",
-          "be27304574": "ズームアウト",
           "3ef9551ba2": "プレビューを読み込んでいます…",
           "d9d2944855": "ファイルプレビューのロードに失敗しました",
-          "fitToView": "画面に合わせる",
-          "actualSize": "実際のサイズ",
           "expand": "画像を拡大表示"
         },
         "IpynbViewer": {
@@ -18345,17 +18341,6 @@
         },
         "DiagramViewerModal": {
           "title": "図"
-        },
-        "PanZoomImageDialog": {
-          "zoomOut": "ズームアウト",
-          "zoomIn": "ズームイン",
-          "fit": "画面に合わせる",
-          "close": "閉じる",
-          "copyPng": "PNG としてコピー",
-          "copiedPng": "PNG としてコピーしました",
-          "copyPngFailed": "画像をコピーできませんでした",
-          "previous": "前の画像",
-          "next": "次の画像"
         },
         "MermaidBlock": {
           "dcc132e691": "図のエラー:",
@@ -23597,22 +23582,16 @@
         "atTime": "{{time}} 時点",
         "captureFailed": "このフレームをキャプチャできませんでした。もう一度マークしてください。",
         "clear": "クリア",
-        "close": "閉じる",
         "closeEditor": "エディターを閉じる",
-        "copied": "PNG としてコピーしました",
-        "copy": "画像をコピー",
         "discard": "破棄",
         "discardNew": "メモ {{number}} を破棄",
         "done": "完了",
-        "download": "ダウンロード",
         "editNote": "メモ {{number}} を編集: {{text}}",
         "emptyBox": "ドラッグで範囲を囲む",
         "emptyPin": "クリックで位置をピン留め",
-        "fit": "全体表示",
         "frameLimit": "1 件のメッセージに含められる動画フレームは 8 つまでです。先に閉じてこれらのメモを追加するか、すでにメモがある時点にこのメモを追加してください。",
         "hide": "メモを隠す",
         "hint": "クリックでピン、ドラッグで範囲",
-        "imageIndex": "{{index}} / {{total}}",
         "keepEditing": "編集を続ける",
         "markLabel": "メモ {{number}}: {{text}}",
         "markUnadded": "メモ {{number}}（未追加）",
@@ -23635,7 +23614,6 @@
         "undo": "元に戻す",
         "videoLoading": "動画を読み込み中…",
         "videoUnavailable": "この動画はここでは再生できません。",
-        "zoomIn": "拡大",
         "annotateTooLarge": "この画像は大きすぎるためメモを描けません（3,300万画素超）。",
         "imageChanged": "画像が変更されました。新しいメモを追加するには、メモをクリアしてください。",
         "imageChangedDraft": "画像が変更されました。新しい画像を表示するには、このメモを破棄してください。",
@@ -23653,7 +23631,6 @@
         "openInEditor": "エディターで開く",
         "pause": "一時停止",
         "noLength": "メモを付けるには長さが分かる動画が必要です。",
-        "videoControls": "動画コントロール",
         "videoNotLocal": "動画フレームへのメモは、このコンピュータ上のワークスペースにある動画で使えます。SSH ホストやペアリングしたサーバー上の動画では使えません。",
         "zoomWhileAnnotating": "メモはフレーム全体に付けます",
         "seekValue": "{{time}} / {{duration}}",
@@ -23673,12 +23650,10 @@
         "copyNotes": "メモをコピー",
         "notesCopied": "メモをコピーしました。破棄すると、メッセージに追加せずに閉じます。",
         "notesCopyFailed": "メモをコピーできませんでした。",
-        "controls": "画像コントロール",
         "removed": "{{count}} 件削除済み",
         "removed_one": "{{count}} 件削除済み",
         "showNotes": "メモを表示（{{count}}）",
-        "showNotes_one": "メモを表示（{{count}}）",
-        "zoomToggleLabel": "{{current}} — {{action}}"
+        "showNotes_one": "メモを表示（{{count}}）"
       },
       "attachment": {
         "preview": "添付ファイルをプレビュー"
@@ -25239,6 +25214,26 @@
       "expand": "分割表示を拡大",
       "showAll": "すべての分割表示を表示",
       "showHidden": "非表示の {{hidden}} 件を表示"
+    },
+    "imageViewer": {
+      "zoomOut": "ズームアウト",
+      "zoomIn": "ズームイン",
+      "fit": "画面に合わせる",
+      "close": "閉じる",
+      "copyPng": "PNG としてコピー",
+      "copiedPng": "PNG としてコピーしました",
+      "copyPngFailed": "画像をコピーできませんでした",
+      "previous": "前の画像",
+      "next": "次の画像",
+      "fitToView": "画面に合わせる",
+      "actualSize": "実際のサイズ",
+      "fitLabel": "全体表示",
+      "controls": "画像コントロール",
+      "copy": "画像をコピー",
+      "download": "ダウンロード",
+      "imageIndex": "{{index}} / {{total}}",
+      "zoomToggleLabel": "{{current}} — {{action}}",
+      "videoControls": "動画コントロール"
     }
   },
   "dashboardPopout": {

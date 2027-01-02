@@ -1,62 +1,12 @@
-import { IMAGE_VIEWER_ZOOM_STEP } from '@/components/editor/viewer-viewport/image-viewer-zoom'
-import type {
-  PanZoomCursor,
-  PanZoomViewport
-} from '@/components/editor/viewer-viewport/use-pan-zoom-viewport'
+import {
+  handleImageStepKey,
+  handleImageViewportKey
+} from '@/components/image-viewer/image-viewer-keys'
+import type { PanZoomViewport } from '@/components/editor/viewer-viewport/use-pan-zoom-viewport'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import { keybindingMatchesInput } from '../../../../../../shared/keybindings/matching-input'
 import type { NativeChatNoteMark } from './native-chat-media-notes'
 import type { NativeChatNotesEditor } from './use-native-chat-notes-editor'
-
-export const MEDIA_VIEWER_CURSOR_CLASS: Record<PanZoomCursor, string> = {
-  'zoom-in': 'cursor-zoom-in',
-  'zoom-out': 'cursor-zoom-out',
-  grab: 'cursor-grab',
-  grabbing: 'cursor-grabbing'
-}
-
-export type NativeChatMediaViewerStep = {
-  previous: (() => void) | null
-  next: (() => void) | null
-  index: number
-  count: number
-  blockedReason: string | null
-}
-
-/** Builds gallery step actions; stepping waits while notes are in progress so none are dropped. */
-export function buildNativeChatMediaViewerStep({
-  position,
-  onPrevious,
-  onNext,
-  canStep,
-  blockedReason
-}: {
-  position?: { index: number; count: number }
-  onPrevious?: (() => void) | null
-  onNext?: (() => void) | null
-  canStep: boolean
-  blockedReason: string
-}): NativeChatMediaViewerStep | null {
-  if (!position || position.count <= 1 || (onPrevious === undefined && onNext === undefined)) {
-    return null
-  }
-  return {
-    previous: canStep ? (onPrevious ?? null) : null,
-    next: canStep ? (onNext ?? null) : null,
-    ...position,
-    blockedReason: canStep ? null : blockedReason
-  }
-}
-
-const PAN_STEP_PX = 60
-/** Shift+arrow pans this many ordinary steps at once. */
-const LARGE_PAN_STEPS = 5
-const ARROWS: Record<string, [number, number]> = {
-  ArrowLeft: [-1, 0],
-  ArrowRight: [1, 0],
-  ArrowUp: [0, -1],
-  ArrowDown: [0, 1]
-}
 
 /** Keys on the focused media viewport: arrows pan a zoomed image, + − 0 zoom and fit, and Enter pins
  *  the middle of what is in view while annotating. True when the key was used. */
@@ -78,32 +28,7 @@ export function handleNativeChatMediaViewportKey(
   if (event.target !== event.currentTarget || event.altKey || event.metaKey || event.ctrlKey) {
     return false
   }
-  const arrow = ARROWS[event.key]
-  if (stepping && arrow?.[0] && !event.shiftKey) {
-    return false
-  }
-  if (arrow && !panZoom.isFitted) {
-    const step = event.shiftKey ? PAN_STEP_PX * LARGE_PAN_STEPS : PAN_STEP_PX
-    // The viewport's own wheel handling pans and keeps the image in bounds.
-    event.currentTarget.dispatchEvent(
-      new WheelEvent('wheel', {
-        deltaX: arrow[0] * step,
-        deltaY: arrow[1] * step,
-        cancelable: true
-      })
-    )
-    return true
-  }
-  if ((event.key === '+' || event.key === '=') && panZoom.canZoomIn) {
-    panZoom.zoomBy(IMAGE_VIEWER_ZOOM_STEP)
-    return true
-  }
-  if (event.key === '-' && panZoom.canZoomOut) {
-    panZoom.zoomBy(1 / IMAGE_VIEWER_ZOOM_STEP)
-    return true
-  }
-  if (event.key === '0') {
-    panZoom.fit()
+  if (handleImageViewportKey(event, { panZoom, stepping })) {
     return true
   }
   if (event.key === 'Enter' && annotating) {
@@ -220,12 +145,7 @@ export function handleNativeChatMediaDialogKey(
     }
     return
   }
-  if (step && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
-    const go = event.key === 'ArrowLeft' ? step.previous : step.next
-    if (go && !event.altKey && !event.metaKey && !event.ctrlKey) {
-      event.preventDefault()
-      go()
-    }
+  if (handleImageStepKey(event, step)) {
     return
   }
   if (matches('Shift+C') && annotating) {

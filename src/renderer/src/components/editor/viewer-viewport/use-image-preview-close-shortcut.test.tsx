@@ -7,7 +7,7 @@ import { addAppKeyListener, removeAppKeyListener } from '@/lib/keyboard/app-keyb
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import { NativeChatMediaViewer } from '@/components/native-chat/media/notes/NativeChatMediaViewer'
 import { ActivityPortalContainer } from '@/components/ui/activity-portal-container'
-import { PanZoomImageDialog } from '../document-images/PanZoomImageDialog'
+import { ImagePreviewDialog } from '@/components/image-viewer/ImagePreviewDialog'
 
 const SRC =
   'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/%3E'
@@ -121,7 +121,7 @@ it('leaves the chord to the workspace modal gate while a dialog is above the vie
 it('a busy document image preview keeps the chord from the workspace without closing', async () => {
   const onOpenChange = vi.fn()
   const view = render(
-    <PanZoomImageDialog open onOpenChange={onOpenChange} src={SRC} title="a.png" busy />
+    <ImagePreviewDialog open onOpenChange={onOpenChange} src={SRC} title="a.png" busy />
   )
 
   const busyEvent = await pressTabClose()
@@ -130,7 +130,7 @@ it('a busy document image preview keeps the chord from the workspace without clo
   expect(busyEvent.defaultPrevented).toBe(true)
   expect(workspaceListener).not.toHaveBeenCalled()
 
-  view.rerender(<PanZoomImageDialog open onOpenChange={onOpenChange} src={SRC} title="a.png" />)
+  view.rerender(<ImagePreviewDialog open onOpenChange={onOpenChange} src={SRC} title="a.png" />)
   await pressTabClose()
 
   expect(onOpenChange).toHaveBeenCalledWith(false)

@@ -4,11 +4,11 @@ import {
   CLIPBOARD_IMAGE_TOO_LARGE_ERROR,
   assertClipboardImageByteLengthWithinLimit,
   assertClipboardImageDimensionsWithinLimit
-} from '../../../../../shared/clipboard/clipboard-image'
-import type { PanZoomSize } from '../../../../../shared/document-preview/pan-zoom-view'
-import { MEDIA_PREVIEW_SCHEME } from '../../../../../shared/file-preview/media-preview-scheme'
-import { svgMarkupDataUri } from '../../../../../shared/file-preview/svg-document'
-import { blobToBase64, convertImageBlobToPng } from '../../../lib/clipboard/images/image-blob-png'
+} from '../../../../shared/clipboard/clipboard-image'
+import type { PanZoomSize } from '../../../../shared/document-preview/pan-zoom-view'
+import { MEDIA_PREVIEW_SCHEME } from '../../../../shared/file-preview/media-preview-scheme'
+import { svgMarkupDataUri } from '../../../../shared/file-preview/svg-document'
+import { blobToBase64, convertImageBlobToPng } from '@/lib/clipboard/images/image-blob-png'
 
 const PREFERRED_PIXEL_RATIO = 2
 // Chromium returns a blank canvas when a side exceeds this.

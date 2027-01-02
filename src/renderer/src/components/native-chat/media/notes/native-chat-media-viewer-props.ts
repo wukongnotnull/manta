@@ -1,7 +1,8 @@
+import type { ImageNavigation } from '@/components/image-viewer/image-viewer-keys'
 import type { DialogContent } from '@/components/ui/dialog'
 import type { NativeChatMediaNote, NativeChatNotesSource } from './native-chat-media-notes'
 
-export type NativeChatMediaViewerProps = {
+export type NativeChatMediaViewerProps = ImageNavigation & {
   open: boolean
   onOpenChange: (open: boolean) => void
   src: string | null
@@ -31,9 +32,6 @@ export type NativeChatMediaViewerProps = {
   startAnnotating?: boolean
   onInteractOutside?: React.ComponentProps<typeof DialogContent>['onInteractOutside']
   copySrc?: string
-  onPrevious?: (() => void) | null
-  position?: { index: number; count: number }
-  onNext?: (() => void) | null
   /** A video: played under its frame, with each note on the frame it was made on. */
   kind?: 'image' | 'video'
   /** A video opened from a link: its editor tab, reached through Close so no note is dropped. */

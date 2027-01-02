@@ -1,28 +1,13 @@
-import { Button } from '@/components/ui/button'
-import {
-  Image as ImageIcon,
-  ArrowsOutSimple as Maximize2,
-  ArrowCounterClockwise as RotateCcw,
-  MagnifyingGlassPlus as ZoomIn,
-  MagnifyingGlassMinus as ZoomOut
-} from '@phosphor-icons/react'
+import { Image as ImageIcon, ArrowsOutSimple as Maximize2 } from '@phosphor-icons/react'
+import { ImageViewer } from '@/components/image-viewer/ImageViewer'
 import { type JSX, Suspense, type SyntheticEvent, useMemo, useState } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { cn } from '@/lib/class-names'
 import type { EditorTabViewStateOwner } from '../model-lifetime/retention/editor-view-state-cache'
 import type { ViewerFocusPane } from '../commands/use-viewer-pending-focus'
-import { IMAGE_VIEWER_ZOOM_STEP } from '../viewer-viewport/image-viewer-zoom'
 import type { PanZoomSize } from '../../../../../shared/document-preview/pan-zoom-view'
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuTrigger
-} from '@/components/ui/context-menu'
-import { copyImageAsPng, PanZoomImageDialog } from './PanZoomImageDialog'
-import { PanZoomImageSurface } from './PanZoomImageSurface'
+import { ImagePreviewDialog } from '@/components/image-viewer/ImagePreviewDialog'
 import { usePanZoomViewport } from '../viewer-viewport/use-pan-zoom-viewport'
-import { useViewerZoomCommands } from '../viewer-viewport/use-viewer-zoom-commands'
 import { useSvgObjectUrl } from './use-svg-object-url'
 import { useTranslate } from '@/i18n/use-translate'
 import { buildImageDataUri } from '../../../../../shared/file-preview/image-data-uri'
@@ -60,7 +45,7 @@ type ImageViewerProps = {
   focusPane?: ViewerFocusPane | null
 }
 
-export default function ImageViewer({
+export default function DocumentImageViewer({
   content = '',
   svgSource,
   src,
@@ -235,7 +220,6 @@ function FilledImage({
   panZoomCacheKey?: string | null
   viewStateOwner?: EditorTabViewStateOwner
 } & ImageLoadHandlers): JSX.Element {
-  const t = useTranslate()
   const panZoom = usePanZoomViewport({
     content: imageSize,
     upscale: isVector,
@@ -243,88 +227,29 @@ function FilledImage({
     cacheKey: panZoomCacheKey,
     cacheOwner: viewStateOwner
   })
-  useViewerZoomCommands(panZoom, 'pane')
-  const zoomPercent = Math.round(panZoom.scale * 100)
-
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <ContextMenu>
-        <ContextMenuTrigger asChild disabled={!imageSize}>
-          <div className="relative min-h-0 flex-1">
-            <PanZoomImageSurface
-              panZoom={panZoom}
-              src={previewSrc}
-              alt={filename}
-              content={imageSize}
-              className="absolute inset-0 bg-muted/20"
-              onLoad={onLoad}
-              onError={onError}
-            />
-          </div>
-        </ContextMenuTrigger>
-        <ContextMenuContent>
-          <ContextMenuItem
-            onSelect={() => imageSize && void copyImageAsPng(previewSrc, imageSize, undefined)}
-          >
-            {t('auto.components.browser.pane.BrowserPane.copyImage', 'Copy Image')}
-          </ContextMenuItem>
-        </ContextMenuContent>
-      </ContextMenu>
-      <div className="flex items-center gap-4 border-t px-4 py-2 text-xs text-muted-foreground">
-        <div className="flex items-center gap-1">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            onClick={() => panZoom.zoomBy(1 / IMAGE_VIEWER_ZOOM_STEP)}
-            disabled={!panZoom.canZoomOut}
-            title={t('auto.components.editor.ImageViewer.be27304574', 'Zoom out')}
-          >
-            <ZoomOut size={14} />
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            onClick={panZoom.fit}
-            disabled={panZoom.isFitted}
-            title={t('auto.components.editor.ImageViewer.fitToView', 'Fit to view')}
-          >
-            <RotateCcw size={14} />
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            onClick={() => panZoom.zoomBy(IMAGE_VIEWER_ZOOM_STEP)}
-            disabled={!panZoom.canZoomIn}
-            title={t('auto.components.editor.ImageViewer.3c9217f5a6', 'Zoom in')}
-          >
-            <ZoomIn size={14} />
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="xs"
-            className="ml-1"
-            onClick={panZoom.showActualSize}
-            disabled={!imageSize || zoomPercent === 100}
-            title={t('auto.components.editor.ImageViewer.actualSize', 'Actual size')}
-          >
-            {imageSize ? `${zoomPercent}%` : '—'}
-          </Button>
-        </div>
-        <span className="min-w-0 truncate" title={filename}>
-          {filename}
-        </span>
-        {imageSize && (
-          <span>
-            {Math.round(imageSize.width)} x {Math.round(imageSize.height)}
+    <ImageViewer
+      variant="pane"
+      panZoom={panZoom}
+      src={previewSrc}
+      title={filename}
+      size={imageSize}
+      onLoad={onLoad}
+      onError={onError}
+      footer={
+        <>
+          <span className="min-w-0 truncate" title={filename}>
+            {filename}
           </span>
-        )}
-        <span>{estimatedSize}</span>
-      </div>
-    </div>
+          {imageSize && (
+            <span>
+              {Math.round(imageSize.width)} x {Math.round(imageSize.height)}
+            </span>
+          )}
+          <span>{estimatedSize}</span>
+        </>
+      }
+    />
   )
 }
 
@@ -363,13 +288,12 @@ function IntrinsicImage({
       >
         <Maximize2 className="size-3.5" />
       </button>
-      <PanZoomImageDialog
+      <ImagePreviewDialog
         open={expanded}
         onOpenChange={setExpanded}
         src={previewSrc}
         size={imageSize}
         title={filename}
-        showTitle
       />
     </div>
   )
