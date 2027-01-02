@@ -62,6 +62,26 @@ export function sharedModulesToMerge(metafile, entryOutputPath) {
       )
       .map(([path]) => path)
   )
+  const excluded = new Set(
+    Object.entries(outputs)
+      .filter(([path]) => !boot.has(path) && !merged.has(path))
+      .flatMap(([, output]) => Object.keys(output.inputs))
+  )
+  // Unrelated modules can share a chunk when the same routes use them. Check actual static dependencies.
+  const importsExcludedModule = (path) => {
+    const reached = new Set(Object.keys(outputs[path].inputs))
+    for (const input of reached) {
+      if (excluded.has(input) || !inputs[input]?.imports) {
+        return true
+      }
+      for (const dependency of inputs[input].imports) {
+        if (dependency.kind !== 'dynamic-import') {
+          reached.add(dependency.path)
+        }
+      }
+    }
+    return false
+  }
   const importsUnmerged = (path) =>
     outputs[path].imports.some(
       ({ kind, path: imported }) =>
@@ -70,7 +90,7 @@ export function sharedModulesToMerge(metafile, entryOutputPath) {
   for (let dropped = true; dropped;) {
     dropped = false
     for (const path of merged) {
-      if (importsUnmerged(path)) {
+      if (importsUnmerged(path) && importsExcludedModule(path)) {
         merged.delete(path)
         dropped = true
       }
